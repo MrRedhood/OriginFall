@@ -3,6 +3,7 @@ extends Node3D
 ## Render-only local view: maximum 24 active plots, shared exact species meshes.
 ## A label identifies the planted site until germination or when art is absent.
 ## No stock, simulation, calendar, or growth authority is owned here.
+const OrchardVisuals=preload("res://game/scripts/city_orchard_visuals.gd")
 const MAX_VISIBLE:=24
 const GERMINATION_DAYS:=21
 const MATURITY_DAYS:=730
@@ -18,7 +19,7 @@ func refresh(world,rows:Array,day:int,mesh_provider:Callable)->void:
 	var requested:Dictionary={}
 	for row in rows:
 		if expected.size()>=MAX_VISIBLE:break
-		if row.get("state") not in ["growing","ready"]:continue
+		if row.get("state") not in (["growing","ready","season_wait","orchard_rest"] if row.get("orchard",false) else ["growing","ready"]):continue
 		var id:String=row.id
 		expected[id]=true
 		var node:Node3D=visible_plots.get(id)
@@ -28,6 +29,7 @@ func refresh(world,rows:Array,day:int,mesh_provider:Callable)->void:
 			var xy:Array=world.local_xy(float(row.lat),float(row.lon))
 			var sample:Dictionary=world.sample(float(row.lat),float(row.lon),180+day)
 			node.position=Vector3(xy[0],float(sample.height)-world.anchor_height,xy[1])
+			node.set_meta("ground_height",float(sample.height))
 			var art:=MeshInstance3D.new()
 			art.name="SpeciesArt";node.add_child(art)
 			var label:=Label3D.new();label.name="PlotLabel"
@@ -43,7 +45,12 @@ func refresh(world,rows:Array,day:int,mesh_provider:Callable)->void:
 		var age:=clampi(int(row.get("growth_days",day-int(row.planted_day))),0,required)
 		if age>=germ:
 			var progress:=float(age-germ)/float(required-germ)
-			if asset=="PLT-000027":
+			if row.get("orchard",false):
+				art.mesh=OrchardVisuals.mesh(asset)
+				art.scale=Vector3.ONE*lerpf(.07,1.0,progress)
+				var local:Array=world.local_xy(float(row.lat),float(row.lon))
+				node.position=Vector3(local[0],float(node.get_meta("ground_height",world.anchor_height))-world.anchor_height,local[1])
+			elif asset=="PLT-000027":
 				if art.mesh==null and mesh_provider.is_valid():
 					if not requested.has(asset):requested[asset]=mesh_provider.call()
 					art.mesh=requested[asset]
@@ -67,6 +74,8 @@ func refresh(world,rows:Array,day:int,mesh_provider:Callable)->void:
 		else:
 			art.mesh=null;label.position.y=1.0
 		label.text="%s • %s"%[id,str(row.get("name","Hazel"))+" harvest ready" if row.state=="ready" else "%d %sdays to first crop"%[int(row.days_remaining),"suitable " if row.has("asset") else ""]]
+		if row.get("orchard",false) and int(row.mature_day)>=0:
+			label.text="%s • %s"%[str(row.name),"fruit ready" if row.state=="ready" else "season harvested" if row.state=="orchard_rest" else "%d/%d fruit days"%[int(row.fruit_days),int(row.fruit_required)]]
 	for id in visible_plots.keys():
 		if not expected.has(id):
 			visible_plots[id].queue_free();visible_plots.erase(id)

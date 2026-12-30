@@ -1,0 +1,361 @@
+{
+  "resources": {
+    "civilian_stock_hot_stone_boiling_basket": {
+      "id": "civilian_stock_hot_stone_boiling_basket",
+      "name": "Hot-stone boiling basket",
+      "category": "Construction products",
+      "era": "Stone Age",
+      "source": "Exact authored civilian inventory model FOD-000004; stock produced only at a compatible built Basket Weaving Hut.",
+      "acquisition": "Complete the exact material craft recipe with owned inputs, required technology, compatible operating workplace and actual elapsed labor. Game units represent whole stock objects or one depicted set, not measured object mass.",
+      "uses": "Distinct civilian equipment/prop inventory stock. No automatic cooking, processing, equipment installation, storage capacity, freight capacity, water handling, sanitation, power or other operating effect is simulated by possession.",
+      "source_document": "docs/assets/food_status.md"
+    },
+    "civilian_stock_clay_cooking_pot": {
+      "id": "civilian_stock_clay_cooking_pot",
+      "name": "Clay cooking pot",
+      "category": "Construction products",
+      "era": "Neolithic",
+      "source": "Exact authored civilian inventory model FOD-000005; stock produced only at a compatible built Village Pottery Kiln.",
+      "acquisition": "Complete the exact material craft recipe with owned inputs, required technology, compatible operating workplace and actual elapsed labor. Game units represent whole stock objects or one depicted set, not measured object mass.",
+      "uses": "Distinct civilian equipment/prop inventory stock. No automatic cooking, processing, equipment installation, storage capacity, freight capacity, water handling, sanitation, power or other operating effect is simulated by possession.",
+      "source_document": "docs/assets/food_status.md"
+    },
+    "civilian_stock_stone_grinding_slab": {
+      "id": "civilian_stock_stone_grinding_slab",
+      "name": "Stone grinding slab",
+      "category": "Construction products",
+      "era": "Classical",
+      "source": "Exact authored civilian inventory model FOD-000006; stock produced only at a compatible built Stonecutting Workshop.",
+      "acquisition": "Complete the exact material craft recipe with owned inputs, required technology, compatible operating workplace and actual elapsed labor. Game units represent whole stock objects or one depicted set, not measured object mass.",
+      "uses": "Distinct civilian equipment/prop inventory stock. No automatic cooking, processing, equipment installation, storage capacity, freight capacity, water handling, sanitation, power or other operating effect is simulated by possession.",
+      "source_document": "docs/assets/food_status.md"
+    },
+    "civilian_stock_hand_quern": {
+      "id": "civilian_stock_hand_quern",
+      "name": "Hand quern",
+      "category": "Construction products",
+      "era": "Classical",
+      "source": "Exact authored civilian inventory model FOD-000007; stock produced only at a compatible built Stonecutting Workshop.",
+      "acquisition": "Complete the exact material craft recipe with owned inputs, required technology, compatible operating workplace and actual elapsed labor. Game units represent whole stock objects or one depicted set, not measured object mass.",
+      "uses": "Distinct civilian equipment/prop inventory stock. No automatic cooking, processing, equipment installation, storage capacity, freight capacity, water handling, sanitation, power or other operating effect is simulated by possession.",
+      "source_document": "docs/assets/food_status.md"
+    },
+    "civilian_stock_fermentation_vessel": {
+      "id": "civilian_stock_fermentation_vessel",
+      "name": "Fermentation vessel",
+      "category": "Construction products",
+      "era": "Neolithic",
+      "source": "Exact authored civilian inventory model FOD-000010; stock produced only at a compatible built Village Pottery Kiln.",
+      "acquisition": "Complete the exact material craft recipe with owned inputs, required technology, compatible operating workplace and actual elapsed labor. Game units represent whole stock objects or one depicted set, not measured object mass.",
+      "uses": "Distinct civilian equipment/prop inventory stock. No automatic cooking, processing, equipment installation, storage capacity, freight capacity, water handling, sanitation, power or other operating effect is simulated by possession.",
+      "source_document": "docs/assets/food_status.md"
+    },
+    "civilian_stock_clay_griddle": {
+      "id": "civilian_stock_clay_griddle",
+      "name": "Clay griddle",
+      "category": "Construction products",
+      "era": "Neolithic",
+      "source": "Exact authored civilian inventory model FOD-000012; stock produced only at a compatible built Village Pottery Kiln.",
+      "acquisition": "Complete the exact material craft recipe with owned inputs, required technology, compatible operating workplace and actual elapsed labor. Game units represent whole stock objects or one depicted set, not measured object mass.",
+      "uses": "Distinct civilian equipment/prop inventory stock. No automatic cooking, processing, equipment installation, storage capacity, freight capacity, water handling, sanitation, power or other operating effect is simulated by possession.",
+      "source_document": "docs/assets/food_status.md"
+    },
+    "civilian_stock_spit_roasting_frame": {
+      "id": "civilian_stock_spit_roasting_frame",
+      "name": "Spit roasting frame",
+      "category": "Construction products",
+      "era": "Industrial",
+      "source": "Exact authored civilian inventory model FOD-000013; stock produced only at a compatible built Timber Frame Construction Workshop.",
+      "acquisition": "Complete the exact material craft recipe with owned inputs, required technology, compatible operating workplace and actual elapsed labor. Game units represent whole stock objects or one depicted set, not measured object mass.",
+      "uses": "Distinct civilian equipment/prop inventory stock. No automatic cooking, processing, equipment installation, storage capacity, freight capacity, water handling, sanitation, power or other operating effect is simulated by possession.",
+      "source_document": "docs/assets/food_status.md"
+    },
+    "civilian_stock_woven_food_basket": {
+      "id": "civilian_stock_woven_food_basket",
+      "name": "Woven food basket",
+      "category": "Construction products",
+      "era": "Stone Age",
+      "source": "Exact authored civilian inventory model FOD-000015; stock produced only at a compatible built Basket Weaving Hut.",
+      "acquisition": "Complete the exact material craft recipe with owned inputs, required technology, compatible operating workplace and actual elapsed labor. Game units represent whole stock objects or one depicted set, not measured object mass.",
+      "uses": "Distinct civilian equipment/prop inventory stock. No automatic cooking, processing, equipment installation, storage capacity, freight capacity, water handling, sanitation, power or other operating effect is simulated by possession.",
+      "source_document": "docs/assets/food_status.md"
+    },
+    "civilian_stock_mortar_and_pestle": {
+      "id": "civilian_stock_mortar_and_pestle",
+      "name": "Mortar and pestle",
+      "category": "Construction products",
+      "era": "Classical",
+      "source": "Exact authored civilian inventory model FOD-000016; stock produced only at a compatible built Stonecutting Workshop.",
+      "acquisition": "Complete the exact material craft recipe with owned inputs, required technology, compatible operating workplace and actual elapsed labor. Game units represent whole stock objects or one depicted set, not measured object mass.",
+      "uses": "Distinct civilian equipment/prop inventory stock. No automatic cooking, processing, equipment installation, storage capacity, freight capacity, water handling, sanitation, power or other operating effect is simulated by possession.",
+      "source_document": "docs/assets/food_status.md"
+    },
+    "civilian_stock_butchery_block": {
+      "id": "civilian_stock_butchery_block",
+      "name": "Butchery block",
+      "category": "Construction products",
+      "era": "Industrial",
+      "source": "Exact authored civilian inventory model FOD-000037; stock produced only at a compatible built Timber Frame Construction Workshop.",
+      "acquisition": "Complete the exact material craft recipe with owned inputs, required technology, compatible operating workplace and actual elapsed labor. Game units represent whole stock objects or one depicted set, not measured object mass.",
+      "uses": "Distinct civilian equipment/prop inventory stock. No automatic cooking, processing, equipment installation, storage capacity, freight capacity, water handling, sanitation, power or other operating effect is simulated by possession.",
+      "source_document": "docs/assets/food_status.md"
+    },
+    "civilian_stock_bread_kneading_table": {
+      "id": "civilian_stock_bread_kneading_table",
+      "name": "Bread kneading table",
+      "category": "Construction products",
+      "era": "Industrial",
+      "source": "Exact authored civilian inventory model FOD-000111; stock produced only at a compatible built Timber Frame Construction Workshop.",
+      "acquisition": "Complete the exact material craft recipe with owned inputs, required technology, compatible operating workplace and actual elapsed labor. Game units represent whole stock objects or one depicted set, not measured object mass.",
+      "uses": "Distinct civilian equipment/prop inventory stock. No automatic cooking, processing, equipment installation, storage capacity, freight capacity, water handling, sanitation, power or other operating effect is simulated by possession.",
+      "source_document": "docs/assets/food_status.md"
+    },
+    "civilian_stock_wooden_freight_pallet_stack": {
+      "id": "civilian_stock_wooden_freight_pallet_stack",
+      "name": "Wooden freight pallet stack",
+      "category": "Construction products",
+      "era": "Industrial",
+      "source": "Exact authored civilian inventory model APE-000034; stock produced only at a compatible built Timber Frame Construction Workshop.",
+      "acquisition": "Complete the exact material craft recipe with owned inputs, required technology, compatible operating workplace and actual elapsed labor. Game units represent whole stock objects or one depicted set, not measured object mass.",
+      "uses": "Distinct civilian equipment/prop inventory stock. No automatic cooking, processing, equipment installation, storage capacity, freight capacity, water handling, sanitation, power or other operating effect is simulated by possession.",
+      "source_document": "docs/assets/advanced_civilian_stock_034_041_status.md"
+    }
+  },
+  "recipes": [
+    {
+      "id": "prepare_civilian_stock_hot_stone_boiling_basket",
+      "name": "Prepare Hot-stone boiling basket",
+      "inputs": {
+        "common_reed_fiber": 6,
+        "willow_twig": 3,
+        "river_pebble": 3
+      },
+      "outputs": {
+        "civilian_stock_hot_stone_boiling_basket": 1
+      },
+      "loss_units": 11,
+      "era": "Stone Age",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_clay_cooking_pot",
+      "name": "Prepare Clay cooking pot",
+      "inputs": {
+        "alluvial_clay": 8,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "civilian_stock_clay_cooking_pot": 1
+      },
+      "loss_units": 9,
+      "era": "Neolithic",
+      "tech": "ceramic.basic",
+      "workstation": "BLD-000040",
+      "min_hours": 7,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_stone_grinding_slab",
+      "name": "Prepare Stone grinding slab",
+      "inputs": {
+        "basalt": 8,
+        "cobble": 2
+      },
+      "outputs": {
+        "civilian_stock_stone_grinding_slab": 1
+      },
+      "loss_units": 9,
+      "era": "Classical",
+      "tech": "stone.cut",
+      "workstation": "BLD-000195",
+      "min_hours": 6,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_hand_quern",
+      "name": "Prepare Hand quern",
+      "inputs": {
+        "basalt": 9,
+        "oak_branch": 2
+      },
+      "outputs": {
+        "civilian_stock_hand_quern": 1
+      },
+      "loss_units": 10,
+      "era": "Classical",
+      "tech": "stone.cut",
+      "workstation": "BLD-000195",
+      "min_hours": 8,
+      "labor_hours": 7,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_fermentation_vessel",
+      "name": "Prepare Fermentation vessel",
+      "inputs": {
+        "alluvial_clay": 10,
+        "dry_firewood": 3,
+        "common_reed_fiber": 2
+      },
+      "outputs": {
+        "civilian_stock_fermentation_vessel": 1
+      },
+      "loss_units": 14,
+      "era": "Neolithic",
+      "tech": "ceramic.basic",
+      "workstation": "BLD-000040",
+      "min_hours": 9,
+      "labor_hours": 8,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_clay_griddle",
+      "name": "Prepare Clay griddle",
+      "inputs": {
+        "alluvial_clay": 6,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "civilian_stock_clay_griddle": 1
+      },
+      "loss_units": 7,
+      "era": "Neolithic",
+      "tech": "ceramic.basic",
+      "workstation": "BLD-000040",
+      "min_hours": 6,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_spit_roasting_frame",
+      "name": "Prepare Spit roasting frame",
+      "inputs": {
+        "oak_branch": 6,
+        "common_reed_fiber": 3
+      },
+      "outputs": {
+        "civilian_stock_spit_roasting_frame": 1
+      },
+      "loss_units": 8,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_woven_food_basket",
+      "name": "Prepare Woven food basket",
+      "inputs": {
+        "common_reed_fiber": 6,
+        "willow_twig": 3
+      },
+      "outputs": {
+        "civilian_stock_woven_food_basket": 1
+      },
+      "loss_units": 8,
+      "era": "Stone Age",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 4,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_mortar_and_pestle",
+      "name": "Prepare Mortar and pestle",
+      "inputs": {
+        "basalt": 8,
+        "cobble": 2
+      },
+      "outputs": {
+        "civilian_stock_mortar_and_pestle": 1
+      },
+      "loss_units": 9,
+      "era": "Classical",
+      "tech": "stone.cut",
+      "workstation": "BLD-000195",
+      "min_hours": 7,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_butchery_block",
+      "name": "Prepare Butchery block",
+      "inputs": {
+        "oak_log": 5,
+        "oak_plank": 3,
+        "oak_branch": 1
+      },
+      "outputs": {
+        "civilian_stock_butchery_block": 1
+      },
+      "loss_units": 8,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 6,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_bread_kneading_table",
+      "name": "Prepare Bread kneading table",
+      "inputs": {
+        "oak_plank": 8,
+        "timber_beam": 3,
+        "linen_cloth": 2
+      },
+      "outputs": {
+        "civilian_stock_bread_kneading_table": 1
+      },
+      "loss_units": 12,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 8,
+      "labor_hours": 7,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_wooden_freight_pallet_stack",
+      "name": "Prepare Wooden freight pallet stack",
+      "inputs": {
+        "oak_plank": 9,
+        "timber_beam": 3,
+        "oak_branch": 2
+      },
+      "outputs": {
+        "civilian_stock_wooden_freight_pallet_stack": 1
+      },
+      "loss_units": 13,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 6,
+      "labor_hours": 5,
+      "max_workers": 2
+    }
+  ],
+  "visuals": {
+    "civilian_stock_hot_stone_boiling_basket": "FOD-000004",
+    "civilian_stock_clay_cooking_pot": "FOD-000005",
+    "civilian_stock_stone_grinding_slab": "FOD-000006",
+    "civilian_stock_hand_quern": "FOD-000007",
+    "civilian_stock_fermentation_vessel": "FOD-000010",
+    "civilian_stock_clay_griddle": "FOD-000012",
+    "civilian_stock_spit_roasting_frame": "FOD-000013",
+    "civilian_stock_woven_food_basket": "FOD-000015",
+    "civilian_stock_mortar_and_pestle": "FOD-000016",
+    "civilian_stock_butchery_block": "FOD-000037",
+    "civilian_stock_bread_kneading_table": "FOD-000111",
+    "civilian_stock_wooden_freight_pallet_stack": "APE-000034"
+  }
+}

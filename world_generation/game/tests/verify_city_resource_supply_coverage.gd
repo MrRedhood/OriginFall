@@ -1,6 +1,7 @@
 extends "res://game/tests/verify_construction.gd"
 const Supply=preload("res://game/scripts/city_resource_supply_coverage.gd")
 const Loose=preload("res://game/scripts/loose_sources.gd")
+const Orchards=preload("res://game/scripts/city_orchards.gd")
 const Botanical=preload("res://game/scripts/botanical_clipping.gd")
 const Seeds=preload("res://game/scripts/wild_seed_sites.gd")
 const Farms=preload("res://game/scripts/city_crop_farms.gd")
@@ -95,6 +96,11 @@ func run()->void:
 		var output:=str(Farms.CROPS[seed].get("output",seed))
 		check(not has_kind(model.describe(seed,owner,stock,new_context),"wild_seed") and has_kind(model.describe(seed,owner,stock,specialty_context),"wild_seed"),"Revision12 exact finite crop propagule "+seed)
 		check(model.describe(output,owner,stock,specialty_context).routes.any(func(r):return r.kind=="farm" and r.get("input_id")==seed),"Exact new specialty field source "+output)
+	var orchard_context={"camp":true,"city_v2":true,"flora_revision":13}
+	for asset in Orchards.SPECIES:
+		var tree:Array=Orchards.SPECIES[asset]
+		check(not has_kind(model.describe(tree[0],owner,stock,specialty_context),"wild_seed") and has_kind(model.describe(tree[0],owner,stock,orchard_context),"wild_seed"),"Revision13 exact orchard seed route "+tree[0])
+		check(model.describe(tree[1],owner,stock,orchard_context).routes.any(func(r):return r.kind=="cultivation" and r.get("input_id")==tree[0] and r.get("asset_id")==asset),"Exact growing orchard fruit route "+tree[1])
 	for asset in Hunt.BASIC:
 		for id in Hunt.BASIC[asset]:check(has_kind(model.describe(id,owner,stock,context),"hunting"),"Finite hunting product route "+id)
 	for asset in Hunt.SPECIAL:

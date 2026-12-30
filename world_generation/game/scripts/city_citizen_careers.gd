@@ -4,6 +4,9 @@ extends RefCounted
 ## alone never produce jobs, crime accusations, companies or legal powers.
 const SCHEMA:=3
 const HAUL_SCHEMA:=4
+const SURFACE_SCHEMA:=5
+const MARKET_SCHEMA:=6
+const MAX_SURFACE_WORKERS:=32
 const MAX_HAUL_WORKERS:=32
 const MAX_WATER_WORKERS:=32
 const MAX_WATER_TRANSFER:=10
@@ -13,8 +16,8 @@ const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const MAX_DAY:=40000000
 const MAX_PEOPLE:=4096
 const MAX_EVENTS:=256
-const SUPPORTED:={"guard":"Guard","watch":"Watch guard","police":"Police officer","teacher":"Teacher","builder":"Builder","farmer":"Farmer","hunter":"Hunter","craftsman":"Production craftsman","care_worker":"Care worker","water_collector":"Water collector","hauler":"Hauler"}
-const INTERESTS:={"guard":"Guard","watch":"Watch guard","police":"Police officer","teacher":"Teacher","builder":"Builder","farmer":"Farmer","hunter":"Hunter","lawyer":"Lawyer","business_owner":"Business owner","leader":"Community leader","scholar":"Scholar","artisan":"Artisan","craftsman":"Production craftsman","care_worker":"Care worker","water_collector":"Water collector","hauler":"Hauler"}
+const SUPPORTED:={"guard":"Guard","watch":"Watch guard","police":"Police officer","teacher":"Teacher","builder":"Builder","farmer":"Farmer","hunter":"Hunter","craftsman":"Production craftsman","care_worker":"Care worker","water_collector":"Water collector","hauler":"Hauler","surface_collector":"Surface collector","merchant":"Merchant"}
+const INTERESTS:={"guard":"Guard","watch":"Watch guard","police":"Police officer","teacher":"Teacher","builder":"Builder","farmer":"Farmer","hunter":"Hunter","lawyer":"Lawyer","business_owner":"Business owner","leader":"Community leader","scholar":"Scholar","artisan":"Artisan","craftsman":"Production craftsman","care_worker":"Care worker","water_collector":"Water collector","hauler":"Hauler","surface_collector":"Surface collector","merchant":"Merchant"}
 var _world
 var _owner
 var last_day:=0
@@ -41,12 +44,12 @@ func _score(id:String,role:String)->int:
 func preferences(entity_id:String)->Array[String]:
 	var roles:Array[String]=[]
 	for role in INTERESTS:
-		if role!="hauler":roles.append(role)
+		if role not in ["hauler","surface_collector","merchant"]:roles.append(role)
 	roles.sort_custom(func(a,b):
 		var av:=_score(entity_id,a);var bv:=_score(entity_id,b)
 		return av>bv if av!=bv else a<b)
 	# Additional logistics occupation never reorders the historical preference ladder.
-	roles.append("hauler")
+	roles.append("hauler");roles.append("surface_collector");roles.append("merchant")
 	return roles
 
 func willing(entity_id:String,role:String,_education=null)->bool:
@@ -257,7 +260,11 @@ func occupied_work_ids(day:int)->Array:
 ## supplies occupied/excluded identities; this owner independently validates adulthood,
 ## willingness, current workday and deterministic continuity preference.
 func haul_candidates(day:int,blocked:Array,survival,education=null,limit:int=MAX_HAUL_WORKERS)->Array:
-	if survival==null or day!=last_day+1 or day!=_owner.current_day() or _owner.pending_work() or not (survival.synchronized(day-1) or survival.synchronized(day)) or limit<0 or limit>MAX_HAUL_WORKERS or blocked.size()>MAX_PEOPLE:return []
+	return _local_candidates(day,blocked,survival,education,limit,"hauler",MAX_HAUL_WORKERS)
+func surface_candidates(day:int,blocked:Array,survival,education=null,limit:int=MAX_SURFACE_WORKERS)->Array:
+	return _local_candidates(day,blocked,survival,education,limit,"surface_collector",MAX_SURFACE_WORKERS)
+func _local_candidates(day:int,blocked:Array,survival,education,limit:int,role:String,maximum:int)->Array:
+	if survival==null or day!=last_day+1 or day!=_owner.current_day() or _owner.pending_work() or not (survival.synchronized(day-1) or survival.synchronized(day)) or limit<0 or limit>maximum or blocked.size()>MAX_PEOPLE:return []
 	if _plan.get("day",-1)==day and (not bool(_plan.base_done) or not bool(_plan.hunt_done) or not bool(_plan.water_done)):return []
 	var occupied:Dictionary={}
 	for id in occupied_work_ids(day):occupied[id]=true
@@ -267,10 +274,10 @@ func haul_candidates(day:int,blocked:Array,survival,education=null,limit:int=MAX
 	if workforce.size()>MAX_DAILY_WORKERS:return []
 	for c in workforce:
 		var id:String=str(c.get("entity_id","")) if c is Dictionary else str(c)
-		if not c is Dictionary or not _adult_at(c,day) or occupied.has(id) or seen.has(id) or not willing(id,"hauler",education):continue
+		if not c is Dictionary or not _adult_at(c,day) or occupied.has(id) or seen.has(id) or not willing(id,role,education):continue
 		seen[id]=true;pool.append(id)
 	pool.sort()
-	return _take(pool,"hauler",limit)
+	return _take(pool,role,limit)
 
 func _haul_rows(haul,day:int)->Variant:
 	if haul==null:return []
@@ -296,10 +303,23 @@ func _haul_rows(haul,day:int)->Variant:
 		seen[row.entity_id]=true;checked.append(row)
 	return checked
 
+func _surface_rows(surface,day:int)->Variant:
+	if surface==null:return []
+	if not surface.has_method("daily_assignments") or not surface.has_method("proof"):return null
+	var rows:Variant=surface.daily_assignments(day)
+	if not rows is Array or rows.size()>MAX_SURFACE_WORKERS:return null
+	var seen:Dictionary={}
+	for row in rows:
+		if not row is Dictionary or row.size()!=8 or not row.get("entity_id") is String or row.entity_id.is_empty() or seen.has(row.entity_id) or not row.get("station") is String or not _whole(row.get("day"),day,day) or not _whole(row.get("units"),1,2) or not row.get("source_id") is String or not row.get("resource_id") is String or not row.get("request_id") is String or not row.get("receipt_id") is String:return null
+		var building:Dictionary=_owner.get_instance(row.station)
+		if building.is_empty() or _owner.definition(str(building.definition_id)).get("role")!="surface_collection" or surface.proof(row.entity_id,day)!=row:return null
+		seen[row.entity_id]=true
+	return rows
+
 func synchronized(day:int)->bool:return last_day==day
 func last_profession(id:String)->String:return str(SUPPORTED.get(_records.get(id,{}).get("last_role",""),""))
 
-func _actual_shifts(education,safety,civic=null,named:Dictionary={},haul=null,day:int=0,hygiene=null)->Dictionary:
+func _actual_shifts(education,safety,civic=null,named:Dictionary={},haul=null,day:int=0,hygiene=null,surface=null,market=null)->Dictionary:
 	var out:Dictionary=named.duplicate(true)
 	if education!=null:
 		for row in education.teacher_assignments():
@@ -323,6 +343,18 @@ func _actual_shifts(education,safety,civic=null,named:Dictionary={},haul=null,da
 		var id:String=row.entity_id
 		if out.has(id):return {"ok":false}
 		out[id]={"role":"hauler","station":str(row.station)}
+	var surface_rows:Variant=_surface_rows(surface,day)
+	if surface_rows==null:return {"ok":false}
+	for row in surface_rows:
+		var id:String=row.entity_id
+		if out.has(id):return {"ok":false}
+		out[id]={"role":"surface_collector","station":str(row.station)}
+	if market!=null:
+		var rows:Variant=market.staff_assignments(day)
+		if not rows is Array or rows.size()>8:return {"ok":false}
+		for row in rows:
+			if not row is Dictionary or not row.get("entity_id") is String or not row.get("station") is String or row.get("role")!="merchant" or out.has(row.entity_id):return {"ok":false}
+			out[row.entity_id]={"role":"merchant","station":str(row.station)}
 	return {"ok":true,"shifts":out}
 
 func _people(survival)->Dictionary:
@@ -337,10 +369,10 @@ func _adult_at(p:Dictionary,day:int)->bool:
 func _event(p:Dictionary,id:String,role:String,day:int)->Dictionary:
 	return {"key":"career:%s:%d"%[id,day],"day":day,"kind":"event","entity_id":id,"name":str(p.display_name),"role":role,"text":"%s chose and worked a shift as %s."%[str(p.display_name),SUPPORTED[role]]}
 
-func advance_day(day:int,survival,education,safety,civic=null,haul=null,hygiene=null)->Dictionary:
+func advance_day(day:int,survival,education,safety,civic=null,haul=null,hygiene=null,surface=null,market=null)->Dictionary:
 	if day==last_day:
-		if hygiene!=null:
-			var actual_replay:=_actual_shifts(education,safety,civic,_last_plan.get("worked",{}),haul,day,hygiene)
+		if hygiene!=null or surface!=null or market!=null:
+			var actual_replay:=_actual_shifts(education,safety,civic,_last_plan.get("worked",{}),haul,day,hygiene,surface,market)
 			if not actual_replay.ok or actual_replay.shifts!=_shifts:return {"ok":false,"reason":"Conflicting repeated comfort staff shifts."}
 		if haul!=null:
 			var rows:Variant=_haul_rows(haul,day)
@@ -353,20 +385,20 @@ func advance_day(day:int,survival,education,safety,civic=null,haul=null,hygiene=
 			if prior!=replay:return {"ok":false,"reason":"Conflicting repeated haul shift."}
 		return {"ok":true,"day":day,"events":[]}
 	if day!=last_day+1 or day>MAX_DAY or survival==null or _owner==null or _owner.current_day()!=day or _owner.pending_work() or not (survival.synchronized(day-1) or survival.synchronized(day)):return {"ok":false,"reason":"Careers require a completed day boundary."}
-	if education!=null and not education.synchronized(day) or safety!=null and not safety.synchronized(day) or civic!=null and not civic.synchronized(day) or haul!=null and int(haul.last_day)!=day or hygiene!=null and not hygiene.synchronized(day):return {"ok":false,"reason":"Careers wait for actual work-owner shifts."}
+	if education!=null and not education.synchronized(day) or safety!=null and not safety.synchronized(day) or civic!=null and not civic.synchronized(day) or haul!=null and int(haul.last_day)!=day or hygiene!=null and not hygiene.synchronized(day) or surface!=null and not surface.synchronized(day) or market!=null and not market.synchronized(day):return {"ok":false,"reason":"Careers wait for actual work-owner shifts."}
 	var people:=_people(survival)
 	if people.size()>MAX_PEOPLE:return {"ok":false,"reason":"Citizen career limit exceeded."}
 	var named:Dictionary={}
 	if int(_plan.get("day",-1))==day:
 		if not bool(_plan.base_done) or not bool(_plan.hunt_done) or not bool(_plan.water_done):return {"ok":false,"reason":"Named workday remains unfinished."}
 		named=_plan.worked
-	var actual:=_actual_shifts(education,safety,civic,named,haul,day,hygiene)
+	var actual:=_actual_shifts(education,safety,civic,named,haul,day,hygiene,surface,market)
 	if not actual.ok:return {"ok":false,"reason":"Overlapping/invalid citizen shifts."}
 	var shifts:Dictionary=actual.shifts
 	var ids:=shifts.keys();ids.sort()
 	for id in ids:
 		var shift:Dictionary=shifts[id]
-		if not people.has(id) or not _adult_at(people[id],day) or not willing(id,shift.role,education) or (shift.role=="hauler" and id in occupied_work_ids(day)):return {"ok":false,"reason":"Invalid or unwilling actual career placement "+id}
+		if not people.has(id) or not _adult_at(people[id],day) or not willing(id,shift.role,education) or (shift.role in ["hauler","surface_collector","merchant"] and id in occupied_work_ids(day)):return {"ok":false,"reason":"Invalid or unwilling actual career placement "+id}
 	# Advance state only after every shift is validated.
 	var events:Array=[]
 	for id in ids:
@@ -422,12 +454,16 @@ func report_since(day:int,_survival=null)->Array:
 func snapshot()->Dictionary:
 	var schema:=SCHEMA
 	for r in _records.values():
-		if r.roles.has("hauler"):schema=HAUL_SCHEMA;break
+		if r.roles.has("merchant"):schema=MARKET_SCHEMA;break
+		if r.roles.has("surface_collector"):schema=maxi(schema,SURFACE_SCHEMA)
+		if r.roles.has("hauler"):schema=maxi(schema,HAUL_SCHEMA)
 	return {"schema":schema,"start_day":start_day,"last_day":last_day,"records":_records.duplicate(true),"shifts":_shifts.duplicate(true),"events":_events.duplicate(true),"plan":_plan.duplicate(true),"last_plan":_last_plan.duplicate(true)}
 
-func restore(raw,completed_day:int,survival,education=null,safety=null,civic=null,production=null,farms=null,hunt_state:Dictionary={},water_service=null,haul=null,hygiene=null)->bool:
+func restore(raw,completed_day:int,survival,education=null,safety=null,civic=null,production=null,farms=null,hunt_state:Dictionary={},water_service=null,haul=null,hygiene=null,surface=null,market=null)->bool:
 	if raw==null or raw=={}:
+		if market!=null and not market.lifetime_assignments().is_empty():return false
 		if hygiene!=null and not hygiene.expected_reservation_ids().is_empty():return false
+		if surface!=null and not surface.lifetime_assignments().is_empty():return false
 		# Pre-career saves never had a named haul service. Do not silently
 		# erase actual recorded logistics work from a malformed new save.
 		if haul!=null and haul.has_method("lifetime_assignments") and not haul.lifetime_assignments().is_empty():return false
@@ -443,7 +479,7 @@ func restore(raw,completed_day:int,survival,education=null,safety=null,civic=nul
 			if p.size()!=13 or not _whole(p.get("day"),1,MAX_DAY) or not _whole(raw.get("last_day"),0,MAX_DAY):return false
 			var completed:=int(p.day)<=int(raw.last_day)
 			p.water_authorized=completed;p.water_done=completed;p.water_offered=[];p.water_receipts=[]
-	if not raw is Dictionary or raw.size()!=8 or not _whole(raw.get("schema"),SCHEMA,HAUL_SCHEMA) or not _whole(raw.get("start_day"),0,completed_day) or not _whole(raw.get("last_day"),int(raw.start_day),completed_day):return false
+	if not raw is Dictionary or raw.size()!=8 or not _whole(raw.get("schema"),SCHEMA,MARKET_SCHEMA) or not _whole(raw.get("start_day"),0,completed_day) or not _whole(raw.get("last_day"),int(raw.start_day),completed_day):return false
 	var first:=int(raw.start_day);var final_day:=int(raw.last_day)
 	if final_day<completed_day-1 or not raw.get("records") is Dictionary or raw.records.size()>MAX_PEOPLE or not raw.get("shifts") is Dictionary or not raw.get("events") is Array or raw.events.size()>MAX_EVENTS:return false
 	var people:=_people(survival)
@@ -460,7 +496,9 @@ func restore(raw,completed_day:int,survival,education=null,safety=null,civic=nul
 		var total:=0;var min_day:=final_day;var max_day:=0;var roles:Dictionary={}
 		for role in r.roles:
 			var rr=r.roles[role]
-			if role=="hauler" and (int(raw.schema)!=HAUL_SCHEMA or haul==null):return false
+			if role=="hauler" and (int(raw.schema)<HAUL_SCHEMA or haul==null):return false
+			if role=="surface_collector" and (int(raw.schema)<SURFACE_SCHEMA or surface==null):return false
+			if role=="merchant" and (int(raw.schema)!=MARKET_SCHEMA or market==null):return false
 			if not willing(id,role,education) or not rr is Dictionary or rr.size()!=3 or not _whole(rr.get("first"),int(r.first_day),int(r.last_day)) or not _whole(rr.get("last"),int(rr.first),int(r.last_day)) or not _whole(rr.get("days"),1,int(rr.last)-int(rr.first)+1):return false
 			total+=int(rr.days);min_day=mini(min_day,int(rr.first));max_day=maxi(max_day,int(rr.last))
 			roles[role]={"first":int(rr.first),"last":int(rr.last),"days":int(rr.days)}
@@ -472,10 +510,10 @@ func restore(raw,completed_day:int,survival,education=null,safety=null,civic=nul
 		if not shift is Dictionary or shift.size()!=2 or not shift.get("station") is String or str(shift.station).is_empty() or not normalized.has(id) or normalized[id].last_day!=final_day or normalized[id].last_role!=shift.get("role"):return false
 		shifts[id]=shift.duplicate(true)
 	# On matching completed work-owner days require exact identities and roles.
-	if final_day>first and (education==null or education.synchronized(final_day)) and (safety==null or safety.synchronized(final_day)) and (civic==null or civic.synchronized(final_day)) and (hygiene==null or hygiene.synchronized(final_day)):
-		var actual:=_actual_shifts(education,safety,civic,raw.last_plan.get("worked",{}),haul,final_day,hygiene)
+	if final_day>first and (education==null or education.synchronized(final_day)) and (safety==null or safety.synchronized(final_day)) and (civic==null or civic.synchronized(final_day)) and (hygiene==null or hygiene.synchronized(final_day)) and (surface==null or surface.last_day in [final_day,final_day+1]) and (market==null or market.last_day in [final_day,final_day+1]):
+		var actual:=_actual_shifts(education,safety,civic,raw.last_plan.get("worked",{}),haul,final_day,hygiene,surface,market)
 		if not actual.ok or actual.shifts!=shifts:return false
-	if not _validate_haul_history(haul,normalized,people,first,final_day,int(raw.schema)):return false
+	if not _validate_haul_history(haul,normalized,people,first,final_day,int(raw.schema)) or not _validate_surface_history(surface,haul,normalized,people,first,final_day,int(raw.schema)) or not _validate_market_history(market,haul,surface,normalized,people,first,final_day,int(raw.schema)):return false
 	var events:Array=[];var prior_day:=first;var prior_id:=""
 	for e in raw.events:
 		if not e is Dictionary or not _whole(e.get("day"),first+1,final_day) or not e.get("entity_id") is String or not normalized.has(e.entity_id) or not SUPPORTED.has(e.get("role")) or not normalized[e.entity_id].roles.has(e.role):return false
@@ -493,8 +531,8 @@ func _validate_haul_history(haul,records:Dictionary,people:Dictionary,first:int,
 	var claimed:Dictionary={}
 	for id in records:
 		if records[id].roles.has("hauler"):claimed[id]=records[id].roles.hauler
-	if haul==null:return claimed.is_empty() and schema==SCHEMA
-	if not haul.has_method("lifetime_assignments"):return claimed.is_empty() and schema==SCHEMA and _haul_rows(haul,final_day)==[]
+	if haul==null:return claimed.is_empty() and schema!=HAUL_SCHEMA
+	if not haul.has_method("lifetime_assignments"):return claimed.is_empty() and schema!=HAUL_SCHEMA and _haul_rows(haul,final_day)==[]
 	var rows:Variant=haul.lifetime_assignments()
 	if not rows is Array or rows.size()>32768:return false
 	var actual:Dictionary={};var seen:Dictionary={}
@@ -509,7 +547,52 @@ func _validate_haul_history(haul,records:Dictionary,people:Dictionary,first:int,
 		seen[key]=true
 		var stat:Dictionary=actual.get(id,{"first":day,"last":day,"days":0})
 		stat.first=mini(int(stat.first),day);stat.last=maxi(int(stat.last),day);stat.days+=1;actual[id]=stat
-	return actual==claimed and (schema==HAUL_SCHEMA)==(not claimed.is_empty())
+	return actual==claimed and (schema>=SURFACE_SCHEMA or (schema==HAUL_SCHEMA)==(not claimed.is_empty()))
+
+func _validate_surface_history(surface,haul,records:Dictionary,people:Dictionary,first:int,final_day:int,schema:int)->bool:
+	var claimed:Dictionary={}
+	for id in records:
+		if records[id].roles.has("surface_collector"):claimed[id]=records[id].roles.surface_collector
+	if surface==null:return claimed.is_empty() and schema!=SURFACE_SCHEMA
+	var rows:Variant=surface.lifetime_assignments()
+	if not rows is Array or rows.size()>16384:return false
+	var actual:Dictionary={};var seen:Dictionary={}
+	if haul!=null and haul.has_method("lifetime_assignments"):
+		for r in haul.lifetime_assignments():
+			if r is Dictionary:seen[str(r.get("day"))+":"+str(r.get("entity_id"))]=true
+	for r in rows:
+		if not r is Dictionary or not _whole(r.get("day"),1,MAX_DAY) or not r.get("entity_id") is String:return false
+		var day:=int(r.day);var id:String=r.entity_id
+		if day<=first:return false
+		if not people.has(id) or not _adult_at(people[id],day) or not willing(id,"surface_collector") or surface.proof(id,day)!=r:return false
+		var key:=str(day)+":"+id
+		if seen.has(key):return false
+		seen[key]=true
+		if day>final_day:continue
+		var stat:Dictionary=actual.get(id,{"first":day,"last":day,"days":0})
+		stat.last=maxi(int(stat.last),day);stat.first=mini(int(stat.first),day);stat.days+=1;actual[id]=stat
+	return actual==claimed and (schema==MARKET_SCHEMA or (schema==SURFACE_SCHEMA)==(not claimed.is_empty()))
+
+func _validate_market_history(market,haul,surface,records:Dictionary,people:Dictionary,first:int,final_day:int,schema:int)->bool:
+	var claimed:Dictionary={}
+	for id in records:
+		if records[id].roles.has("merchant"):claimed[id]=records[id].roles.merchant
+	if market==null:return claimed.is_empty() and schema!=MARKET_SCHEMA
+	var seen:Dictionary={}
+	for prior in [haul,surface]:
+		if prior==null or not prior.has_method("lifetime_assignments"):continue
+		for row in prior.lifetime_assignments():
+			if row is Dictionary:seen[str(row.get("day"))+":"+str(row.get("entity_id"))]=true
+	for row in market.lifetime_participants(final_day):
+		var key:=str(row.day)+":"+str(row.entity_id)
+		if seen.has(key):return false
+		seen[key]=true
+	var actual:Variant=market.lifetime_assignments(final_day)
+	if not actual is Dictionary or actual.size()>MAX_PEOPLE:return false
+	for id in actual:
+		var row:Dictionary=actual[id]
+		if not people.has(id) or not willing(id,"merchant") or not _whole(row.get("first"),first+1,final_day) or not _whole(row.get("last"),int(row.first),final_day) or not _whole(row.get("days"),1,int(row.last)-int(row.first)+1) or not _adult_at(people[id],int(row.first)) or not _adult_at(people[id],int(row.last)):return false
+	return actual==claimed and (schema==MARKET_SCHEMA)==(not claimed.is_empty())
 
 func _normalize_plan(p:Dictionary)->Dictionary:
 	if p.is_empty():return {}

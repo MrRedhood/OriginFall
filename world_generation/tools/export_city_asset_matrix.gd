@@ -17,7 +17,7 @@ func _run()->void:
 	var session:=Session.new()
 	var ecology:=Ecology.new()
 	# Explicit current audit scope, deliberately not a historical-save migration.
-	if not world.configure_virtual(20261230,1500000,4,12) or not catalog.valid or not session.configure(world,catalog) or not ecology.initialize(world):
+	if not world.configure_virtual(20261230,1500000,5,13) or not catalog.valid or not session.configure(world,catalog) or not ecology.initialize(world):
 		printerr("Current world/catalog did not configure");quit(1);return
 	var profiles:=Profiles.new(catalog)
 	profiles.construction_catalog=session.construction

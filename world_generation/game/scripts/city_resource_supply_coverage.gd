@@ -12,6 +12,7 @@ const Shed=preload("res://game/scripts/wildlife_shed_stock.gd")
 const Hunt=preload("res://game/scripts/citizen_hunting.gd")
 const Seeds=preload("res://game/scripts/wild_seed_sites.gd")
 const Farms=preload("res://game/scripts/city_crop_farms.gd")
+const Orchards=preload("res://game/scripts/city_orchards.gd")
 const Culture=preload("res://game/scripts/cultivation.gd")
 const Water=preload("res://game/scripts/local_water_service.gd")
 const Camp=preload("res://game/scripts/settler_camp.gd")
@@ -75,6 +76,10 @@ func _build(revision:int,city_v2:bool)->void:
 		for asset in collection:
 			var crop:Dictionary=collection[asset]
 			_route(str(crop.resource),"cultivation","Cultivate exact owned seed or fruit input, wait for suitable growth conditions and make a legitimate finite first harvest.",asset,{"input_id":str(crop.get("input",crop.resource))})
+	if city_v2 and revision>=Orchards.REVISION:
+		for asset in Orchards.SPECIES:
+			var tree:Array=Orchards.SPECIES[asset]
+			_route(str(tree[1]),"cultivation","Plant the exact owned tree propagule after basic agriculture research, wait through its perennial juvenile suitable days, and collect mature finite annual seasonal fruit. The same tree remains living.",asset,{"input_id":tree[0]})
 	if city_v2:
 		_route(Volcanic.RESOURCE,"nearby","Nearby: V2 finite dry volcanic-margin fragments, when an otherwise-empty loose-source cell passes seeded local terrain checks. Not a quarry, ore reserve or guaranteed spawn.",Volcanic.ASSET)
 		for id in Seeds.stock_for_revision(revision):

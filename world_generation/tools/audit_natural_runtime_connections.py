@@ -35,6 +35,9 @@ def main():
     cultivated = set(re.findall(r'^\s*"(PLT-\d+)":\{"resource":', cultivation, re.M))
     cultivated.add(re.search(r'^const ASSET:="(PLT-\d+)"', cultivation, re.M)[1])
     farm_by_asset = {asset: stock for stock, asset in field_assets.items()}
+    orchard_text = (root / "game/scripts/city_orchards.gd").read_text()
+    orchard_by_asset = {asset: stock for asset, stock in re.findall(r'^\s*"(PLT-\d+)":\["([^"]+)"', orchard_text, re.M)}
+    assert len(orchard_by_asset) == 9
     # Read direct physical source evidence from the existing loose-source
     # owner, not a name match to rocks or deposit meshes.
     surface_stock = {"river_pebble", "river_gravel", "river_sand", "alluvial_clay",
@@ -60,6 +63,8 @@ def main():
             status = "wild_habitat_growth"
         elif ident in farm_by_asset:
             status = "field_growth_proxy_visual"
+        elif ident in orchard_by_asset:
+            status = "perennial_orchard_proxy_visual"
         elif generation == "marine_candidate_only":
             status = "marine_candidate_not_spawned"
         elif ident.startswith(("PRS-", "TRN-")):
@@ -75,13 +80,14 @@ def main():
             "current_finite_gather_actions": access.get("current_actions", []) if wild else [],
             "later_era_gather_actions": access.get("later_era_actions", []) if wild else [],
             "field_propagule": farm_by_asset.get(ident),
+            "orchard_propagule": orchard_by_asset.get(ident),
             "individual_cultivation": ident in cultivated,
             "exact_resource_ids": resources,
             "existing_loose_source_resource": [r for r in resources if r in surface_stock],
             "existing_recipe_output_resource": [r for r in resources if r in exact_recipe_outputs],
         }
     assert set(farm_by_asset) <= set(result)
-    assert all(result[i]["natural_art_binding"] and result[i]["lifecycle_profile"] for i in farm_by_asset)
+    assert all(result[i]["natural_art_binding"] and result[i]["lifecycle_profile"] for i in set(farm_by_asset)|set(orchard_by_asset))
     counts = dict(collections.Counter(r["status"] for r in result.values()))
     payload = {"schema": 1, "scope": "Existing PLT/CRP/PRS/TRN profiles; static exact registry evidence. Field art IDs are cycle metadata and bounded plot visual proxies, not dedicated models placed per crop tile. Geological source stocks are not spawned art or whole deposits.",
                "counts": counts, "rows": result}

@@ -3,6 +3,7 @@ const Profiles=preload("res://game/scripts/asset_profiles.gd")
 const Session=preload("res://game/scripts/independent_session.gd")
 const World=preload("res://game/scripts/virtual_world.gd")
 const CropFarm=preload("res://game/scripts/city_crop_farms.gd")
+const Orchards=preload("res://game/scripts/city_orchards.gd")
 const Ecology=preload("res://game/scripts/animal_ecology.gd")
 const Roster=preload("res://game/scripts/v1_roster_policy.gd")
 const Catalog=preload("res://production_catalog.gd")
@@ -19,7 +20,7 @@ func run()->void:
 	var profiles:=Profiles.new(catalog)
 	ck(not profiles._connections._loaded,"Connection index stays lazy until queried")
 	var world:=World.new()
-	ck(world.configure_virtual(20261230,1500000,4,12),"Actual virtual world configured")
+	ck(world.configure_virtual(20261230,1500000,5,13),"Actual virtual world configured")
 	var session:=Session.new()
 	ck(session.configure(world,catalog),"All current gameplay definitions configure")
 	profiles.construction_catalog=session.construction
@@ -52,13 +53,16 @@ func run()->void:
 	ck(profiles.inspect("CIT-SPC-000001-adolescent-female-01").gameplay_connection.kind=="living","Actual admitted citizen appearance")
 	ck(profiles.inspect("FAU-000006").gameplay_connection.kind=="living","Existing selected wildlife model")
 	ck(profiles.inspect("FAU-000001").gameplay_connection.kind=="reference","Unadmitted elephant does not become an entity")
-	for id in Roster.REV2_MODELS.keys()+Roster.REV3_MODELS.keys()+Roster.REV4_MODELS.keys():
+	for id in Roster.REV2_MODELS.keys()+Roster.REV3_MODELS.keys()+Roster.REV4_MODELS.keys()+Roster.REV5_MODELS.keys():
 		ck(profiles.inspect(id).gameplay_connection.kind=="living","Actual fresh roster admits "+str(id))
 	ck(profiles.inspect("FAU-000116").gameplay_connection.kind=="living","Revision1 starfish retained")
 	for crop in CropFarm.CROP_ASSETS:
 		var id:String=CropFarm.CROP_ASSETS[crop]
 		var link:Dictionary=profiles.inspect(id).gameplay_connection
 		ck(link.kind=="living" and link.get("crop_resource_id")==crop,"Exact field-capable crop advertised as cultivation "+id)
+	for orchard_id in Orchards.SPECIES:
+		var orchard:Dictionary=profiles.inspect(orchard_id).gameplay_connection
+		ck(orchard.kind=="living" and orchard.get("orchard_resource_id")==Orchards.SPECIES[orchard_id][0],"Exact perennial orchard advertised with propagation identity "+orchard_id)
 	var guide:=Guide.new()
 	root.add_child(guide);guide.asset_catalog=profiles;guide.bind(catalog);guide.bind_workshop(session.construction,session.production,func():return {})
 	guide.open_asset_browser()

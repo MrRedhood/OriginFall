@@ -3,7 +3,10 @@ extends RefCounted
 ## Small independent horticulture owner. One raw canonical nut is committed to
 ## a marked site; after the documented species juvenile period a finite first
 ## harvest can be recovered. No automatic inventory credit or on-view growth.
-## No OriginAI, labor/farm economy, crop-era unlock, or repeat orchard yields.
+## Legacy one-time plots are unchanged; the separate V2 perennial orchard owner
+## shares this calendar, physical stock and local occupation boundary.
+const Orchards=preload("res://game/scripts/city_orchards.gd")
+const ORCHARD_SCHEMA:=6
 const Calendar=preload("res://game/scripts/settlement_calendar.gd")
 const CITY_SEASON_POLICY:="city_crop_seasons_v1"
 const SCHEMA:=1
@@ -56,6 +59,7 @@ var utility # same existing non-potable rainwater service, not a second owner
 var irrigation_receipts:Dictionary={}
 var collection_used:Dictionary={} # derived counts by original local collection receipt
 var rows:Dictionary={}
+var orchards
 var valid:=false
 var berry_valid:=false
 var seed_valid:=false
@@ -64,6 +68,7 @@ var weather_bases:Dictionary={} # derived per-plot only, never persisted
 
 func _init(w,p,c,water_service=null)->void:
 	world=w;stock=p;construction=c;utility=water_service
+	orchards=Orchards.new(w,p,c)
 	valid=world!=null and stock!=null and construction!=null and stock.catalog.valid and stock.catalog.has_resource(RESOURCE)
 	if valid:
 		var profiles=JSON.parse_string(FileAccess.get_file_as_string("res://data/plant_ecology_profiles.json"))
@@ -146,7 +151,7 @@ func _active(row:Dictionary,day:int)->bool:return _state(row,day) in ["growing",
 func synchronized(day:int)->bool:
 	for row in rows.values():
 		if not _crop(row).is_empty() and _state(row,day)=="growing" and int(row.checked_day)<day:return false
-	return true
+	return orchards.synchronized(day)
 
 # Reuse the authoritative climate calculation from immutable local baseline
 # geography. Actual daily sample_base temperature has the same seasonal
@@ -242,7 +247,8 @@ func advance_budget(day:int,budget:int)->Dictionary:
 		if int(row.growth_days)>=int(crop.growth):
 			row.mature_day=next;weather_bases.erase(id)
 		elif next>=int(row.planted_day)+int(crop.deadline):weather_bases.erase(id)
-	return {"complete":synchronized(day),"work":work}
+	var extra:Dictionary=orchards.advance_budget(day,maxi(0,budget-work))
+	return {"complete":synchronized(day),"work":work+int(extra.work)}
 
 func _boundary(day:int)->bool:
 	return valid and day>=0 and day<=MAX_GAME_DAY and construction.current_day()==day and not construction.pending_work() and not stock.is_tick_pending() and stock.clock==day*24 and synchronized(day)
@@ -282,24 +288,39 @@ func _physical_site(lat:float,lon:float,day:int)->String:
 	if site.get("result")!="suitable":return "Planting requires stable dry low-slope ground without a marked hazard"
 	return ""
 
-func obstruction(lat:float,lon:float,radius:float,day:int)->String:
+func has_plots()->bool:return not rows.is_empty() or not orchards.rows.is_empty()
+func orchard_external_ids()->Array:return orchards.expected_external_ids()
+func orchard_reservation_ids()->Array:return orchards.expected_reservation_ids()
+func _legacy_obstruction(lat:float,lon:float,radius:float,day:int)->String:
 	if not _coords(lat,lon) or not is_finite(radius) or radius<0:return ""
 	for id in rows:
 		var row:Dictionary=rows[id]
 		if _active(row,day) and world.distance_m(lat,lon,float(row.lat),float(row.lon))<radius+RADIUS_M+1.0:return str(id)
 	return ""
 
-func _natural_obstruction(lat:float,lon:float,_ecology=null)->bool:
+func obstruction(lat:float,lon:float,radius:float,day:int)->String:
+	var old:=_legacy_obstruction(lat,lon,radius,day)
+	return old if not old.is_empty() else orchards.obstruction(lat,lon,radius,day)
+func _orchard_clear(lat:float,lon:float,radius:float,day:int)->bool:
+	return _legacy_obstruction(lat,lon,radius,day).is_empty() and not _natural_obstruction(lat,lon,null,radius)
+func _orchard_history_clear(lat:float,lon:float,radius:float,start:int,end:int)->bool:
+	if _natural_obstruction(lat,lon,null,radius):return false
+	for prior in rows.values():
+		if _occupation_end(prior)<=start or int(prior.planted_day)>=end:continue
+		if world.distance_m(lat,lon,float(prior.lat),float(prior.lon))<radius+RADIUS_M+1.0:return false
+	return true
+
+func _natural_obstruction(lat:float,lon:float,_ecology=null,radius:float=RADIUS_M)->bool:
 	# Check the small procedural neighborhood against actual canonical plants.
 	# Refuse even a removed/felled canonical site: its own seed bank may
 	# recover later and must not be silently displaced by this independent trial.
 	var view=world.render_snapshot()
 	view.set_anchor(lat,lon)
-	for z in range(-1,1):
-		for x in range(-1,1):
+	for z in range(-1,2 if radius>RADIUS_M else 1):
+		for x in range(-1,2 if radius>RADIUS_M else 1):
 			for row in view.natural_instances(Vector2i(x,z),180):
 				if not str(row.get("id","")).begins_with("PLANT:") or not row.has("lat") or not row.has("lon"):continue
-				if world.distance_m(lat,lon,float(row.lat),float(row.lon))>RADIUS_M+2.0:continue
+				if world.distance_m(lat,lon,float(row.lat),float(row.lon))>radius+2.0:continue
 				return true
 	return false
 
@@ -313,7 +334,7 @@ func plant(lat:float,lon:float,day:int,ecology)->Dictionary:
 	var active:=0
 	for row in rows.values():
 		if _active(row,day):active+=1
-	if active>=MAX_ACTIVE:return {"ok":false,"reason":"Active cultivation limit reached"}
+	if active+orchards.active_count(day)>=MAX_ACTIVE:return {"ok":false,"reason":"Active cultivation limit reached"}
 	var site:=_physical_site(lat,lon,day)
 	if not site.is_empty():return {"ok":false,"reason":site}
 	if not construction.vegetation_occupation(lat,lon,RADIUS_M).is_empty():return {"ok":false,"reason":"Existing construction occupies this plot"}
@@ -331,7 +352,13 @@ func plant(lat:float,lon:float,day:int,ecology)->Dictionary:
 	if _city_seasons():rows[id]["seasonal_policy"]=CITY_SEASON_POLICY
 	return {"ok":true,"id":id,"reason":"Planted one owned hazelnut","mature_day":day+MATURITY_DAYS}
 
-func plant_crop(asset:String,lat:float,lon:float,day:int,ecology)->Dictionary:
+func plant_crop(asset:String,lat:float,lon:float,day:int,ecology,era:String="",techs:Array=[])->Dictionary:
+	if Orchards.SPECIES.has(asset):
+		if not _boundary(day) or ecology==null or ecology.world!=world:return {"ok":false,"reason":"Wait for actual completed world calendar"}
+		var old_active:=0
+		for row in rows.values():
+			if _active(row,day):old_active+=1
+		return orchards.plant(asset,lat,lon,day,era,techs,old_active,_orchard_clear)
 	if not _boundary(day) or not synchronized(day):return {"ok":false,"reason":"Wait for the authoritative game calendar"}
 	if ecology==null or ecology.world!=world:return {"ok":false,"reason":"No authoritative living world"}
 	if not _available_crop(asset):return {"ok":false,"reason":"No authorized Stone Age seed-bearing crop route (Neolithic seeds remain locked)"}
@@ -342,7 +369,7 @@ func plant_crop(asset:String,lat:float,lon:float,day:int,ecology)->Dictionary:
 	var active:=0
 	for row in rows.values():
 		if _active(row,day):active+=1
-	if active>=MAX_ACTIVE:return {"ok":false,"reason":"Active cultivation limit reached"}
+	if active+orchards.active_count(day)>=MAX_ACTIVE:return {"ok":false,"reason":"Active cultivation limit reached"}
 	var site:=_crop_site(asset,lat,lon,day)
 	if not site.is_empty():return {"ok":false,"reason":site}
 	if not construction.vegetation_occupation(lat,lon,RADIUS_M).is_empty() or not obstruction(lat,lon,RADIUS_M,day).is_empty() or _natural_obstruction(lat,lon,ecology):return {"ok":false,"reason":"Choose an empty suitable plot clear of construction and natural plants"}
@@ -356,6 +383,9 @@ func plant_crop(asset:String,lat:float,lon:float,day:int,ecology)->Dictionary:
 	return {"ok":true,"id":id,"reason":"Planted one owned exact "+str(crop.input_name) if _exact_seed_crop(asset) else "Planted one owned raw "+str(crop.name)+" game propagule","suitable_days_required":int(crop.growth)}
 
 func harvest(id:String,actor_lat:float,actor_lon:float,day:int)->Dictionary:
+	if id.begins_with("ORCHARD-"):
+		if not _boundary(day):return {"ok":false,"reason":"Wait for actual completed cultivation calendar"}
+		return orchards.harvest(id,actor_lat,actor_lon,day)
 	if not _boundary(day):return {"ok":false,"reason":"Wait for the authoritative game calendar"}
 	if not _coords(actor_lat,actor_lon) or not rows.has(id):return {"ok":false,"reason":"Unknown plot or invalid viewpoint"}
 	var row:Dictionary=rows[id]
@@ -369,7 +399,7 @@ func harvest(id:String,actor_lat:float,actor_lon:float,day:int)->Dictionary:
 	row.harvest_day=day
 	return {"ok":true,"id":id,"units":units,"reason":"Recovered finite first harvest"}
 
-func view(actor_lat:float,actor_lon:float,day:int)->Dictionary:
+func view(actor_lat:float,actor_lon:float,day:int,era:String="",techs:Array=[])->Dictionary:
 	var all:Array=[]
 	if valid and _coords(actor_lat,actor_lon):
 		for row in rows.values():
@@ -398,9 +428,19 @@ func view(actor_lat:float,actor_lon:float,day:int)->Dictionary:
 			crop["season_allowed"]=Calendar.sow_allowed(crop.asset,day)
 			crop["sow_season"]=Calendar.names(Calendar.SOW.get(crop.asset,[]))
 			crop["harvest_season"]=Calendar.names(Calendar.HARVEST.get(crop.asset,[]))
+	var orchard:Dictionary=orchards.view(actor_lat,actor_lon,day,era,techs)
+	var current_active:int=orchards.active_count(day)
+	for row in rows.values():
+		if _active(row,day):current_active+=1
+	for crop in orchard.crops:crop["capacity_allowed"]=orchards.rows.size()<Orchards.MAX_RECORDS and current_active<MAX_ACTIVE
+	all.append_array(orchard.plots);crop_options.append_array(orchard.crops)
 	return {"crops":crop_options,"raw_rainwater":stock.available(RAINWATER) if _water_supported() else 0,"irrigation_supported":_water_supported(),"available":stock.available(RESOURCE) if valid else 0,"ready":_boundary(day),"plots":all,"history_count":rows.size(),"max_history":MAX_RECORDS,"maturity_days":MATURITY_DAYS,"yield_units":YIELD_UNITS,"flora_revision":world.flora_revision() if valid and world.has_method("flora_revision") else -1}
 
 func snapshot()->Dictionary:
+	if not orchards.rows.is_empty():return {"schema":ORCHARD_SCHEMA,"base":{} if rows.is_empty() else _base_snapshot(),"orchards":orchards.snapshot()}
+	return _base_snapshot()
+
+func _base_snapshot()->Dictionary:
 	for row in rows.values():
 		if PROCESSED_SEED_CROPS.has(row.get("asset","")):
 			var processed:Dictionary={"schema":PROCESSED_SEED_CROP_SCHEMA,"policy":BERRY_POLICY,"seed_policy":SEED_CROP_POLICY,"processed_seed_policy":PROCESSED_SEED_CROP_POLICY,"rows":rows.duplicate(true)}
@@ -469,6 +509,27 @@ func _valid_water_receipts(raw:Dictionary,plot_rows:Dictionary,service_day:int)-
 	return true
 
 func restore(raw:Dictionary,day:int,production_data:Dictionary,service_day:int=-1)->bool:
+	if service_day<0:service_day=day
+	var base:Dictionary=raw;var trees:Dictionary={}
+	if raw.get("schema")==ORCHARD_SCHEMA:
+		if raw.size()!=3 or not raw.get("base") is Dictionary or not raw.get("orchards") is Dictionary:return false
+		base=raw.base;trees=raw.orchards
+	if not _restore_base(base,day,production_data,service_day) or not orchards.restore(trees,day,service_day,production_data,_orchard_history_clear):return false
+	if raw.get("schema")==ORCHARD_SCHEMA and orchards.rows.is_empty():return false
+	# All historical admissions, not only the current frame, share the cap.
+	var changes:Array=[]
+	for row in rows.values():
+		changes.append([int(row.planted_day),1]);changes.append([_occupation_end(row),-1])
+	for row in orchards.rows.values():
+		changes.append([int(row.planted_day),1]);changes.append([orchards._end(row),-1])
+	changes.sort_custom(func(a,b):return a[0]<b[0] if a[0]!=b[0] else a[1]<b[1])
+	var active:=0
+	for q in changes:
+		active+=int(q[1])
+		if active>MAX_ACTIVE:return false
+	return true
+
+func _restore_base(raw:Dictionary,day:int,production_data:Dictionary,service_day:int=-1)->bool:
 	# Detached-owner preflight. Old hazel-only schema remains byte-compatible.
 	# New mixed rows independently revalidate exact species, climate history,
 	# debit, harvest receipt, and bounded active footprint.

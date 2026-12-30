@@ -475,6 +475,20 @@
         "FAU-000055",
         "FAU-000056"
       ]
+    },
+    {
+      "path": "assets/runtime/fauna/Priority_Ecology_Final.glb",
+      "ids": [
+        "PAN-000059",
+        "PAN-000060"
+      ],
+      "budget": 150,
+      "source_bytes": 2627120,
+      "sha256": "9839c3396e341366f23edf19e2c50b4e072cbc94a7929327210f77008207771d",
+      "v5_extra_ids": [
+        "PAN-000059",
+        "PAN-000060"
+      ]
     }
   ],
   "buildings": [

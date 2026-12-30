@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "kind": "v5_fauna_pack",
+  "roster_revision": 5,
+  "pack": {
+    "repository_path": "assets/runtime/fauna/Priority_Ecology_Final.glb",
+    "target": "animal_assets/Priority_Ecology_Final.glb",
+    "runtime_path": "res://animal_assets/Priority_Ecology_Final.glb",
+    "kind": "animal",
+    "ids": [
+      "PAN-000059",
+      "PAN-000060"
+    ],
+    "sha256": "9839c3396e341366f23edf19e2c50b4e072cbc94a7929327210f77008207771d",
+    "bytes": 2627120,
+    "original_geometry_verified": true
+  }
+}

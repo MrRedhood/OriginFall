@@ -33,7 +33,7 @@ var _route_cursor: int = 0
 var _region_order: Array = []
 var _route_order: Array = []
 var _stock_orders: Dictionary = {}
-var _order_dirty := true
+var _order_dirty := false
 var _active_min := Vector2i(-1, -1)
 var _active_max := Vector2i(-1, -1)
 
@@ -55,7 +55,7 @@ func configure(world_seed: int, regions_per_side: int = REGION_COUNT) -> void:
 	_region_order.clear()
 	_route_order.clear()
 	_stock_orders.clear()
-	_order_dirty = true
+	_order_dirty = false
 	_active_min = Vector2i(-1, -1)
 	_active_max = Vector2i(-1, -1)
 
@@ -103,7 +103,9 @@ func register_region(region: Vector2i, population: int = 0, seasonal_permille: A
 	_regions[key] = {"population": population, "last_sim_day": day, "owner": "coarse", "seasons": seasonal_permille.duplicate(), "stocks": {}}
 	_population += population
 	_stock_orders[key] = []
-	_order_dirty = true
+	# Preserve the historical lexicographic cursor order incrementally.
+	# Admission, not the first budgeted render-frame tick, owns the index update.
+	_region_order.insert(_region_order.bsearch(key), key)
 	return true
 
 ## Finite source stock is supplied explicitly, not inferred from terrain rendering.
@@ -140,7 +142,7 @@ func register_route(id: String, from: Vector2i, to: Vector2i, resource: String, 
 	if not _integer(capacity, 0, MAX_RATE) or not _integer(decay_permille, 0, 1000) or not _integer(loss_permille, 0, 1000):
 		return false
 	_routes[id] = {"src": src, "dst": dst, "resource": resource, "capacity": capacity, "decay": decay_permille, "loss": loss_permille, "lost": 0, "moved": 0, "decay_remainder": 0, "loss_remainder": 0}
-	_order_dirty = true
+	_route_order.insert(_route_order.bsearch(id), id)
 	return true
 
 ## Explicit ownership handoff: the active owner must opt in, not be inferred

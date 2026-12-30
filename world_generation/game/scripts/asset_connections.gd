@@ -8,6 +8,7 @@ const MAX_IDS:=20000
 const Nonbuilding=preload("res://game/scripts/city_nonbuilding_assets.gd")
 const HaulCatalog=preload("res://game/scripts/city_haul_catalog.gd")
 const Crops=preload("res://game/scripts/city_crop_farms.gd")
+const Orchards=preload("res://game/scripts/city_orchards.gd")
 const KINDS:={"build":"Build blueprint","living":"Living / cultivation","stock":"Inventory-linked","reference":"Reference only","transport":"Working carriers"}
 var _rows:Dictionary={}
 var _loaded:=false
@@ -61,7 +62,7 @@ func load_index(reference_rows:Array)->bool:
 	var checked:Dictionary={}
 	for entry in reference_rows:
 		var id:String=str(entry[0]);var row:Variant=raw.rows.get(id)
-		if checked.has(id) or not row is Array or row.size()!=3 or not row[0] is Array or row[0].size()>32 or not (row[1] is int or row[1] is float) or float(row[1])!=floorf(float(row[1])) or int(row[1])< -1 or int(row[1])>12 or row[2] not in ["","fauna_spawn","fauna_life","citizen","natural_visual","vehicle_visual"]:return false
+		if checked.has(id) or not row is Array or row.size()!=3 or not row[0] is Array or row[0].size()>32 or not (row[1] is int or row[1] is float) or float(row[1])!=floorf(float(row[1])) or int(row[1])< -1 or int(row[1])>13 or row[2] not in ["","fauna_spawn","fauna_life","citizen","natural_visual","vehicle_visual"]:return false
 		var exact:Array[String]=[]
 		for resource in row[0]:
 			if not resource is String or resource.is_empty() or resource in exact:return false
@@ -87,6 +88,7 @@ func kind(id:String)->String:
 		elif core in ["fauna_spawn","fauna_life"]:return "living"
 		if core=="citizen":return "living"
 		if core=="natural_visual" and int(row[1])>=0 and int(row[1])<=int(_world.flora_revision()):return "living"
+		if Orchards.SPECIES.has(id) and _world.virtual_contract()=="originfall.virtual_square.v2" and int(_world.flora_revision())>=Orchards.REVISION:return "living"
 		if _crop.has(id) and _world.virtual_contract()=="originfall.virtual_square.v2" and Crops.crop_supported_at_revision(str(_crop[id]),int(_world.flora_revision())):return "living"
 	if not row[0].is_empty():return "stock"
 	return "reference"
@@ -108,7 +110,13 @@ func details(id:String,profile:Dictionary)->Dictionary:
 		"build":
 			reason="Actual %s blueprint in this world; construction requires the shown research, terrain, materials, labor and applicable OriginCoin budget."%str(_buildings[id]).replace("_"," ")
 		"living":
-			if _crop.has(id):
+			if Orchards.SPECIES.has(id):
+				var spec:Array=Orchards.SPECIES[id]
+				reason="Exact perennial orchard asset. Owned propagation stock, basic agriculture, suitable climate and years of growth required; harvest once per eligible year."
+				if str(spec[0]) not in exact:exact.append(str(spec[0]))
+				if str(spec[1]) not in exact:exact.append(str(spec[1]))
+				detail["orchard_resource_id"]=str(spec[0])
+			elif _crop.has(id):
 				var crop:String=_crop[id]
 				reason="Exact crop-field visual linked to the real seasonal cultivation owner. Owned propagation stock, suitable land, labor and growing time are required."
 				if crop not in exact:exact.append(crop)

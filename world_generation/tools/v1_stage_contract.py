@@ -27,6 +27,11 @@ FAUNA4_IDS = {f"FAU-{n:06d}" for n in (37,38,39,41,42,43,44,45,46,47,48,50,52,53
 FAUNA4_SOURCE = "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb"
 FAUNA4_SHA256 = "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5"
 FAUNA4_BYTES = 3890764
+FAUNA5_PATH = Path("game/data/v5_fauna_pack.json")
+FAUNA5_IDS = {"PAN-000059","PAN-000060"}
+FAUNA5_SOURCE = "assets/runtime/fauna/Priority_Ecology_Final.glb"
+FAUNA5_SHA256 = "9839c3396e341366f23edf19e2c50b4e072cbc94a7929327210f77008207771d"
+FAUNA5_BYTES = 2627120
 MAX_V1_PACKS = 240
 MAX_V1_RAW_BYTES = 300 * 1024**2
 SHA_RE = re.compile(r"[a-f0-9]{64}")
@@ -98,6 +103,18 @@ def read_core(project):
         if ext.get("schema")!=1 or ext.get("kind")!="v4_fauna_pack" or ext.get("roster_revision")!=4 or not isinstance(pack,dict) or pack.get("repository_path")!=FAUNA4_SOURCE or pack.get("sha256")!=FAUNA4_SHA256 or pack.get("bytes")!=FAUNA4_BYTES or pack.get("ids")!=sorted(FAUNA4_IDS) or pack.get("kind")!="animal" or pack.get("target")!="animal_assets/Wildlife_Terrestrial_037_001.glb":
             raise ValueError("Invalid revision-4 fauna pack descriptor")
         rows.append({**pack,"roster_revision":4})
+    if (project/FAUNA5_PATH).is_file():
+        ext=read(project/FAUNA5_PATH)
+        pack=ext.get("pack",{})
+        if ext.get("schema")!=1 or ext.get("kind")!="v5_fauna_pack" or ext.get("roster_revision")!=5 or not isinstance(pack,dict) or pack.get("repository_path")!=FAUNA5_SOURCE or pack.get("sha256")!=FAUNA5_SHA256 or pack.get("bytes")!=FAUNA5_BYTES or pack.get("ids")!=sorted(FAUNA5_IDS) or pack.get("kind")!="animal" or pack.get("target")!="animal_assets/Priority_Ecology_Final.glb" or pack.get("original_geometry_verified") is not True:
+            raise ValueError("Invalid revision-5 original fauna pack descriptor")
+        rows.append({**pack,"roster_revision":5})
+    elif (project/GEOMETRY_PLAN_PATH).is_file():
+        # A newer committed plan explicitly calls for this original pack.
+        # Do not silently drop it when the checked descriptor is missing.
+        plan=read(project/GEOMETRY_PLAN_PATH)
+        if any(row.get("path")==FAUNA5_SOURCE for row in plan.get("lods",[])):
+            raise ValueError("Missing revision-5 original fauna pack descriptor")
     if len(rows)>MAX_V1_PACKS:raise ValueError("V1 pack count exceeds bounded staging budget")
     out={}
     targets=set()
@@ -114,7 +131,7 @@ def read_core(project):
         out[rp.as_posix()]={"repo_path":rp.as_posix(),"target":tp.as_posix(),
                             "sha256":digest(row["sha256"],"core source"),
                             "expected_bytes":count(row["bytes"],"source bytes"),
-                            "kind":row["kind"],"ids":row["ids"],"roster_revision":row.get("roster_revision",0)}
+                            "kind":row["kind"],"ids":row["ids"],"roster_revision":row.get("roster_revision",0),"original_geometry_verified":row.get("roster_revision")==5 and row.get("repository_path")==FAUNA5_SOURCE and row.get("original_geometry_verified") is True}
     if sum(x["expected_bytes"] for x in out.values())>MAX_V1_RAW_BYTES:
         raise ValueError("V1 canonical pack bytes exceed bounded staging budget")
     return doc,out
@@ -201,7 +218,9 @@ def selected_assets(project, require_complete_geometry=True):
         # Juvenile animal geometry retains existing lifecycle bindings for V1,
         # unless a reviewed overlay exists.
         required=row["kind"] in {"citizen","vehicle","animal"}
-        if required and geometry is None:
+        if row.get("original_geometry_verified",False) and geometry is not None:
+            raise ValueError("Original verified role must not have a generated geometry overlay")
+        if required and geometry is None and not row.get("original_geometry_verified",False):
             missing.append(canonical)
         if geometry:
             row.update(geometry)
@@ -252,6 +271,13 @@ def approved_card_pages(project):
     data=read(path)
     if data.get("schema")!=1 or not isinstance(data.get("pages"),list) or not 0<len(data["pages"])<=16:
         raise ValueError("Unsupported V1 preview card index")
+    core_path=project/CORE_PATH
+    if not core_path.is_file() or data.get("roster_sha256")!=sha256(core_path):
+        raise ValueError("V1 card index is not bound to the exact current roster")
+    core=read(core_path)
+    active={row["id"] for row in core.get("buildings",[]) if row.get("state")=="active"}
+    if not active or not isinstance(data.get("cards"),dict) or set(data["cards"])!=active:
+        raise ValueError("V1 card identity coverage differs from active construction roster")
     out=[]
     seen=set()
     total=0

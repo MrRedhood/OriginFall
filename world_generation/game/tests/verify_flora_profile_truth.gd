@@ -7,6 +7,7 @@ const Catalog=preload("res://production_catalog.gd")
 const Habitat=preload("res://habitats.gd")
 const Loose=preload("res://game/scripts/loose_sources.gd")
 const Session=preload("res://game/scripts/independent_session.gd")
+const Orchards=preload("res://game/scripts/city_orchards.gd")
 const Farms=preload("res://game/scripts/city_crop_farms.gd")
 const BindingCatalog=preload("res://game/scripts/gather_binding_catalog.gd")
 var checks:=0
@@ -52,6 +53,7 @@ func run()->void:
 			totals[generation]=int(totals.get(generation,0))+1
 			ck(p.name==raw[aid].name and p.plant_access.generation==generation,"Exact asset and generation classification "+aid)
 			ck(p.plant=={"growth_days":s.growth_ticks,"germination_days":s.germination_days,"lifespan_days":s.lifespan_days,"edible":s.edible_capacity,"wood":s.wood_capacity,"nectar":s.nectar_capacity},"Biological timing/capacity unchanged "+aid)
+			var orchard_crop:bool=Orchards.SPECIES.has(aid)
 			var field_crop:bool=aid in (Farms.VEGETABLE_CROPS+Farms.FIELD12_CROPS).map(func(seed):return Farms.CROP_ASSETS[seed])
 			var natural:bool=generation in ["terrestrial_legacy","supplemental_revision_1","supplemental_revision_2","supplemental_revision_3","supplemental_revision_4","supplemental_revision_5","supplemental_revision_6","supplemental_revision_7_aquatic","supplemental_revision_9","supplemental_revision_10"]
 			var current:Array=[];var later:Array=[]
@@ -70,9 +72,9 @@ func run()->void:
 			if not current.is_empty():accessible_plants+=1
 			active_actions+=current.size();locked_actions+=later.size()
 			var panel_text:=ProfilePanel.profile_text(p)
-			ck(panel_text.contains("Biological capacity (not player inventory)") and p.observed.is_empty() and (p.acquire.contains("Field Cultivation") if field_crop else p.acquire.contains("Local Cultivation") if aid in ["PLT-000005","PLT-000008","PLT-000027","PLT-000042","PLT-000061"] else p.acquire.contains("No player planting command")),"Static profile truthful about owned stock and exact planting routes "+aid)
+			ck(panel_text.contains("Biological capacity (not player inventory)") and p.observed.is_empty() and (p.acquire.contains("Perennial Orchard") if orchard_crop else p.acquire.contains("Field Cultivation") if field_crop else p.acquire.contains("Local Cultivation") if aid in ["PLT-000005","PLT-000008","PLT-000027","PLT-000042","PLT-000061"] else p.acquire.contains("No player planting command")),"Static profile truthful about owned stock and exact planting routes "+aid)
 			if not p.linked_resources.is_empty():ck(panel_text.contains("Catalog-linked resources (not availability or inventory)"),"Catalog links do not imply access "+aid)
-			if not natural:ck((p.acquire.contains("No direct wild plant collection") if field_crop else p.acquire.contains("No playable source")) and current.is_empty(),"Unspawnable plant has no action claim "+aid)
+			if not natural:ck((p.acquire.contains("No direct wild plant collection") if (field_crop or orchard_crop) else p.acquire.contains("No playable source")) and current.is_empty(),"Unspawnable plant has no action claim "+aid)
 			if generation=="supplemental_revision_1":ck(p.find.contains("revisions 1 and 2") and p.find.contains("Historical revision 0 and reference worlds"),"Exact conditional revision "+aid)
 			if generation=="supplemental_revision_2":ck(p.find.contains("revision 2") and p.find.contains("published revision 1"),"Exact conditional rev2 only "+aid)
 			if generation=="supplemental_revision_3":ck(p.find.contains("revision 3") and p.find.contains("Published revisions 0, 1 and 2 and reference worlds"),"Exact conditional rev3 onward "+aid)

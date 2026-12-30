@@ -140,7 +140,11 @@ func _select(index:int)->void:
 		selected="";details.text="No nearby cultivation plot.";harvest_button.disabled=true;irrigation_button.disabled=true;return
 	var row:Dictionary=current_rows[index]
 	selected=row.id
-	if row.has("asset"):
+	if row.get("orchard",false):
+		details.text="%s • living perennial tree • planted day %d\n%d/%d suitable juvenile days • %s"%[row.name,row.planted_day,row.growth_days,row.required_days,str(row.state).replace("_"," ").capitalize()]
+		if int(row.mature_day)>=0:details.text+="\nFruit development: %d/%d suitable days • harvested seasons: %d\nTree remains until its modeled lifespan ends on day %d."%[int(row.fruit_days),int(row.fruit_required),int(row.harvest_count),int(row.end_day)]
+		else:details.text+="\nWeather-limited juvenile growth; no instant crop."
+	elif row.has("asset"):
 		details.text="%s • planted day %d\n%d/%d suitable days • %s"%[row.name,row.planted_day,row.growth_days,row.required_days,row.state.capitalize()]
 		if int(row.mature_day)>=0:details.text+="\nFirst crop day %d • collect through day %d"%[row.mature_day,int(row.window_end)-1]
 		elif row.state=="growing":
@@ -155,9 +159,13 @@ func _select(index:int)->void:
 func _select_crop(index:int)->void:
 	if index<0 or index>=crop_options.size():plant_button.disabled=true;return
 	var crop:Dictionary=crop_options[index];selected_asset=crop.asset
-	plant_button.disabled=not crop_ready or int(crop.available)<1 or not bool(crop.get("season_allowed",true))
+	var cap_ready:=boundary_ready and bool(crop.get("capacity_allowed",false)) if crop.get("orchard",false) else crop_ready
+	plant_button.disabled=not cap_ready or int(crop.available)<1 or not bool(crop.get("season_allowed",true))
 	plant_button.text="Plant owned %s here • %d available"%[str(crop.get("input_name",crop.name)).to_lower(),int(crop.available)]
-	if crop.get("processed_seed",false):
+	if crop.get("orchard",false):
+		overview.text="%s: plant one owned exact %s after basic agriculture research. %d suitable juvenile days, then %d suitable fruit days before a finite %d-unit seasonal harvest. Tree remains living and can fruit in a later year; no automatic seeds."%[crop.name,crop.input_name,crop.growth,crop.fruit_required,crop.yield]
+		if not crop.get("research_allowed",false):overview.text+="\nRequires purchased basic agriculture research."
+	elif crop.get("processed_seed",false):
 		overview.text="%s: consumes one owned exact %s, recovered through the verified Forest Fruit and Nut Gathering Hut seed-only recipe. %d suitable in-game days and a finite %d-unit first raw stock harvest within %d days of maturity. No instant growth, separate seed grant, food safety claim or Neolithic unlock."%[crop.name,crop.input_name,crop.growth,crop.yield,crop.window]
 	elif crop.get("seed_stock",false):
 		overview.text="%s: consumes one owned exact %s, not harvested leaves. %d suitable in-game days, one finite %d-unit leaf harvest within %d days of maturity; no seed multiplication. Requires version 8 mature seed collection."%[crop.name,crop.input_name,crop.growth,crop.yield,crop.window]

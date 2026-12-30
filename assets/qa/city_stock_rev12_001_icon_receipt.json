@@ -1,0 +1,1020 @@
+{
+  "schema": 1,
+  "policy": "exact_authored_city_stock_icon_cells_rev12",
+  "target": "assets/icons/food/city_stock_rev12_001.png",
+  "sha256": "bea59ad9f7958e401b77ed099d96edc0f1cf08cca9842295389d10cf08636b58",
+  "bytes": 415936,
+  "dimensions": [
+    1024,
+    768
+  ],
+  "sources": {
+    "assets/icons/advanced/advanced_civilian_stock_034_041_icons.png": {
+      "sha256": "ca2f05f3139994f046845f038c9f60ac5bc08faef31abfd978a1536fa2d8f47a",
+      "qa_path": "assets/qa/advanced_civilian_stock_034_041_manifest.json",
+      "qa_sha256": "4aff4d79280afb186ec0ecb3ae44ae2f72868c9185550dbbc1509228006b5662",
+      "dimensions": [
+        1024,
+        128
+      ],
+      "layout_path": "assets/icons/advanced/advanced_civilian_stock_034_041_icons.json",
+      "layout_sha256": "5b4c8f9a82df244725ca46ba875723330fae0ddf639b04daf1d604d88744399b"
+    },
+    "assets/runtime/map_icons/Food_Exterior_Props_001_map.png": {
+      "sha256": "6b46991be03a7b775c4ce4eca2fde952ffba79080b3290ee9727b38bc46ff655",
+      "qa_path": "assets/qa/food_exterior_props_001_manifest.json",
+      "qa_sha256": "5bd477bb10ce2a557256cab62adfa4e0c4a648f854e9b4e6c645e00d15fe1e28",
+      "dimensions": [
+        640,
+        256
+      ]
+    },
+    "assets/runtime/map_icons/Food_Exterior_Processing_002_map.png": {
+      "sha256": "6c0b61f86773a621e274f13e84a3c9dff6d351474c28470c34befe941a8deb2d",
+      "qa_path": "assets/qa/food_exterior_processing_002_manifest.json",
+      "qa_sha256": "5ddb420f07aa546dde502bfbedf43ad5ba4c15d40e76c6cd231bb5b61a29151d",
+      "dimensions": [
+        640,
+        256
+      ]
+    },
+    "assets/runtime/map_icons/Food_Storage_Service_Objects_003_map.png": {
+      "sha256": "89e6456e1fcbb677ca919f3779c3363df3343827851988041a96ef15ada9f20f",
+      "qa_path": "assets/qa/food_storage_service_objects_003_manifest.json",
+      "qa_sha256": "a023ab597a54c099311a50f938ed3e0249f0b60e6f747be7ce30c6ad91cb1e2c",
+      "dimensions": [
+        640,
+        256
+      ]
+    },
+    "assets/icons/food/priority_food_026_050.png": {
+      "sha256": "a2b393ce2ab6bd51f3cbeb4160a6ca6c442be8ae7d7fd24e7e264f95e27b3ed7",
+      "qa_path": "assets/qa/priority_food_026_050_rows.json",
+      "qa_sha256": "635eed5e63f46a2f0f3632ae07d51279db24044652a470277ee03ac632e24c1f",
+      "dimensions": [
+        640,
+        640
+      ]
+    },
+    "assets/icons/food/priority_food_051_075.png": {
+      "sha256": "073a81e0bfb9b33c1acbf57f28a3bb506f4e8d47badf3bc478520b446f93cbae",
+      "qa_path": "assets/qa/priority_food_051_075_rows.json",
+      "qa_sha256": "e745456a27cf3b4a1e9329597bca782a34641784d92739663fa3c70611a11cc2",
+      "dimensions": [
+        640,
+        640
+      ]
+    },
+    "assets/icons/food/priority_food_076_100.png": {
+      "sha256": "8e3f45bbc5ed007d46904d824576b33412910669e0c38bc65c11dbcff3ef1ff6",
+      "qa_path": "assets/qa/priority_food_076_100_rows.json",
+      "qa_sha256": "cf1a184ff6a97975e321e3a8d42e0090f6ed7cce41a8769003c5e768b6fb0822",
+      "dimensions": [
+        640,
+        640
+      ]
+    },
+    "assets/icons/food/priority_food_101_125.png": {
+      "sha256": "83073bd3b7afaae1fc891591b901fe5b9593328398f64e508ef1abfaccf89fd5",
+      "qa_path": "assets/qa/priority_food_101_125_rows.json",
+      "qa_sha256": "5645fb26297d15f9690600d0a5481633ed822ff2f8839efffbdc03d83233a942",
+      "dimensions": [
+        640,
+        640
+      ]
+    },
+    "assets/icons/food/priority_food_126_150.png": {
+      "sha256": "a56b0a55b40838175e3f58ccb7483024437847b19dface164d86ac453b747ac9",
+      "qa_path": "assets/qa/priority_food_126_150_rows.json",
+      "qa_sha256": "ed8f25249b8aebcbd0f9a4fc533b9f91ba910acb5a9c07348c5e3ce62d943672",
+      "dimensions": [
+        640,
+        640
+      ]
+    },
+    "assets/icons/food/priority_food_151_175.png": {
+      "sha256": "8afee9d34dffaaa30f58c9de0e56bd9cab90ffdbb3de1aac7578f014744be22e",
+      "qa_path": "assets/qa/priority_food_151_175_rows.json",
+      "qa_sha256": "5ae3353bc5367af74047717f6e247c4c44cfd91372af691b45a09c5473ac9e71",
+      "dimensions": [
+        640,
+        640
+      ]
+    },
+    "assets/icons/food/priority_food_201_225.png": {
+      "sha256": "e540544b19ee760ca05e9386ad846ea575ba2f4c2e7d101e615a01e2f45ae556",
+      "qa_path": "assets/qa/priority_food_201_225_rows.json",
+      "qa_sha256": "20c840e9f4455054143fe9b2f8adc505f2ff67959bff0d22d36c7912d9c68f2a",
+      "dimensions": [
+        640,
+        640
+      ]
+    },
+    "assets/icons/food/priority_food_251_275.png": {
+      "sha256": "3ddc9b6566753400cced7bdf1850f11a0b7e13d526270de0942c297133e491b9",
+      "qa_path": "assets/qa/priority_food_251_275_rows.json",
+      "qa_sha256": "25136818f0ff3500dca98cfe3c2e6dc9653145a338acef503993114a72625358",
+      "dimensions": [
+        640,
+        640
+      ]
+    },
+    "assets/icons/food/priority_food_276_300.png": {
+      "sha256": "d4be37e30c3532071f8676f1f001ec0df1851f21ee29279f0361ca5bf017a15b",
+      "qa_path": "assets/qa/priority_food_276_300_rows.json",
+      "qa_sha256": "9d151697b067502d14f0cd90ad445bd3265ce37a0ed45330e49e80932bf79c2b",
+      "dimensions": [
+        640,
+        640
+      ]
+    },
+    "assets/icons/food/priority_food_stocks_061_080.png": {
+      "sha256": "3c7090559d5086a0a6dbcf58b6c514e3b13363525886d881b1a33824b61cab8d",
+      "qa_path": "assets/qa/priority_food_stocks_061_080_rows.json",
+      "qa_sha256": "b6814e0ef92d8da23daa2b3b51bff038117a5240e99171faf6d0960ea53adea9",
+      "dimensions": [
+        640,
+        512
+      ]
+    }
+  },
+  "cells": [
+    {
+      "asset_id": "FOD-000004",
+      "resource_id": "civilian_stock_hot_stone_boiling_basket",
+      "authored_asset_name": "Hot-stone boiling basket",
+      "canonical_stock_name": "Hot-stone boiling basket",
+      "source_png": "assets/runtime/map_icons/Food_Exterior_Props_001_map.png",
+      "source_rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "52dfb0fcb957ce022c071a499c2dff3198d6bb0907511fb287d611425b6809ae",
+      "target_rect": [
+        0,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "FOD-000005",
+      "resource_id": "civilian_stock_clay_cooking_pot",
+      "authored_asset_name": "Clay cooking pot",
+      "canonical_stock_name": "Clay cooking pot",
+      "source_png": "assets/runtime/map_icons/Food_Exterior_Props_001_map.png",
+      "source_rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "e36eaff68c1b614bd9a68cf350b791f6e2b12d5c6c2ee622d489d5f64c7d00b4",
+      "target_rect": [
+        128,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "FOD-000006",
+      "resource_id": "civilian_stock_stone_grinding_slab",
+      "authored_asset_name": "Stone grinding slab",
+      "canonical_stock_name": "Stone grinding slab",
+      "source_png": "assets/runtime/map_icons/Food_Exterior_Props_001_map.png",
+      "source_rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "6929d684d260be3dc070cc494c011a8a2d635db136f78395ed0cf8d7228c6a48",
+      "target_rect": [
+        256,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "FOD-000007",
+      "resource_id": "civilian_stock_hand_quern",
+      "authored_asset_name": "Hand quern",
+      "canonical_stock_name": "Hand quern",
+      "source_png": "assets/runtime/map_icons/Food_Exterior_Props_001_map.png",
+      "source_rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "e747bd6602804d3670707157bb63fb8266c56f2bcfaa3a2c9bfba67a1fae7030",
+      "target_rect": [
+        384,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "FOD-000010",
+      "resource_id": "civilian_stock_fermentation_vessel",
+      "authored_asset_name": "Fermentation vessel",
+      "canonical_stock_name": "Fermentation vessel",
+      "source_png": "assets/runtime/map_icons/Food_Exterior_Props_001_map.png",
+      "source_rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "6198dfbf5d87401d3066f1700b8853083899f9d8041875451e5f08cbd9c90990",
+      "target_rect": [
+        512,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "FOD-000012",
+      "resource_id": "civilian_stock_clay_griddle",
+      "authored_asset_name": "Clay griddle",
+      "canonical_stock_name": "Clay griddle",
+      "source_png": "assets/runtime/map_icons/Food_Exterior_Props_001_map.png",
+      "source_rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "68dd19b1b09a22770ea766b6b073029df959381685157749acba178ff559dd53",
+      "target_rect": [
+        640,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "FOD-000013",
+      "resource_id": "civilian_stock_spit_roasting_frame",
+      "authored_asset_name": "Spit roasting frame",
+      "canonical_stock_name": "Spit roasting frame",
+      "source_png": "assets/runtime/map_icons/Food_Exterior_Props_001_map.png",
+      "source_rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "af7d337ff9e52bbb98910de1930c399c52bc12a23a9aec46409e8e0437a3236d",
+      "target_rect": [
+        768,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "FOD-000015",
+      "resource_id": "civilian_stock_woven_food_basket",
+      "authored_asset_name": "Woven food basket",
+      "canonical_stock_name": "Woven food basket",
+      "source_png": "assets/runtime/map_icons/Food_Exterior_Props_001_map.png",
+      "source_rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "8a41581e3beee7ba2f33514661d355e54c5487e0b57f765f8ec50e45e1ad2d62",
+      "target_rect": [
+        896,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "FOD-000016",
+      "resource_id": "civilian_stock_mortar_and_pestle",
+      "authored_asset_name": "Mortar and pestle",
+      "canonical_stock_name": "Mortar and pestle",
+      "source_png": "assets/runtime/map_icons/Food_Exterior_Props_001_map.png",
+      "source_rect": [
+        512,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "f08295085c50d445c277d412735bc7cf0b1373aed1042e92defca5c2a79693fa",
+      "target_rect": [
+        0,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "FOD-000037",
+      "resource_id": "civilian_stock_butchery_block",
+      "authored_asset_name": "Butchery block",
+      "canonical_stock_name": "Butchery block",
+      "source_png": "assets/runtime/map_icons/Food_Exterior_Processing_002_map.png",
+      "source_rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "160f68464b529f8c5527e9e8faa4b77f325cfe4285eae4146e2830bba34bd741",
+      "target_rect": [
+        128,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "FOD-000111",
+      "resource_id": "civilian_stock_bread_kneading_table",
+      "authored_asset_name": "Bread kneading table",
+      "canonical_stock_name": "Bread kneading table",
+      "source_png": "assets/runtime/map_icons/Food_Storage_Service_Objects_003_map.png",
+      "source_rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "7cd139d2715cc976731694297eb645cd1df1d14e3afb78dbea5db83a6b9f5867",
+      "target_rect": [
+        256,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000031",
+      "resource_id": "dish_medu_vada",
+      "authored_asset_name": "Medu vada",
+      "canonical_stock_name": "Medu vada",
+      "source_png": "assets/icons/food/priority_food_026_050.png",
+      "source_rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "7f037f58d6e02eff604332708b387df72d0174ca8b674db8ac4e4d41f11eae7d",
+      "target_rect": [
+        384,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000035",
+      "resource_id": "dish_pongal",
+      "authored_asset_name": "Pongal",
+      "canonical_stock_name": "Pongal",
+      "source_png": "assets/icons/food/priority_food_026_050.png",
+      "source_rect": [
+        512,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "a22eb871cbed175a3eb9fe1141d7ba95b9b676ebfbefa52235648a3c0b0366ef",
+      "target_rect": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000036",
+      "resource_id": "dish_ven_pongal",
+      "authored_asset_name": "Ven pongal",
+      "canonical_stock_name": "Ven pongal",
+      "source_png": "assets/icons/food/priority_food_026_050.png",
+      "source_rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "15bfa9c7a1909a324a4e1348ecd64b9168f70fbffd4edd805367d77d1f432f2e",
+      "target_rect": [
+        640,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000043",
+      "resource_id": "dish_puttu",
+      "authored_asset_name": "Puttu",
+      "canonical_stock_name": "Puttu",
+      "source_png": "assets/icons/food/priority_food_026_050.png",
+      "source_rect": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "9f7ff467cd85de5addabf76adf319965a4d99ac498c00e5009e117eb9cebea75",
+      "target_rect": [
+        768,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000044",
+      "resource_id": "dish_appam",
+      "authored_asset_name": "Appam",
+      "canonical_stock_name": "Appam",
+      "source_png": "assets/icons/food/priority_food_026_050.png",
+      "source_rect": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "dd338550b929e18d418013d1b2babc4567b9e5875619f6ed24e156ed39652993",
+      "target_rect": [
+        896,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000045",
+      "resource_id": "dish_idiyappam",
+      "authored_asset_name": "Idiyappam",
+      "canonical_stock_name": "Idiyappam",
+      "source_png": "assets/icons/food/priority_food_026_050.png",
+      "source_rect": [
+        512,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "e8b86cb7b3c29cab7eb2283786aa10ead0e1442822b322cbe0cde3a2fe9991d7",
+      "target_rect": [
+        0,
+        256,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000060",
+      "resource_id": "dish_panta_bhat",
+      "authored_asset_name": "Panta bhat",
+      "canonical_stock_name": "Panta bhat",
+      "source_png": "assets/icons/food/priority_food_051_075.png",
+      "source_rect": [
+        512,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "8af8d19d326c818a5035b89fd5c2f7bf5857ee6d5bae593d2616b6fd6a5edd5c",
+      "target_rect": [
+        128,
+        256,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000070",
+      "resource_id": "dish_cholar_dal",
+      "authored_asset_name": "Cholar dal",
+      "canonical_stock_name": "Cholar dal",
+      "source_png": "assets/icons/food/priority_food_051_075.png",
+      "source_rect": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "c04a7c701149e7d96b58525c3d6d66ef1ca890248d738632df76843945377027",
+      "target_rect": [
+        256,
+        256,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000071",
+      "resource_id": "dish_patishapta",
+      "authored_asset_name": "Patishapta",
+      "canonical_stock_name": "Patishapta",
+      "source_png": "assets/icons/food/priority_food_051_075.png",
+      "source_rect": [
+        512,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "2972b272e7ebee123445eb41a435d86b44a1aef78daf67491a974bb4457ad88d",
+      "target_rect": [
+        384,
+        256,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000074",
+      "resource_id": "dish_dhokar_dalna",
+      "authored_asset_name": "Dhokar dalna",
+      "canonical_stock_name": "Dhokar dalna",
+      "source_png": "assets/icons/food/priority_food_051_075.png",
+      "source_rect": [
+        256,
+        512,
+        128,
+        128
+      ],
+      "rgba_sha256": "cf0b6b7c05910491683e6dd034fa792ba557ed10381ccae603e400ad0e754b5e",
+      "target_rect": [
+        512,
+        256,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000079",
+      "resource_id": "dish_undhiyu",
+      "authored_asset_name": "Undhiyu",
+      "canonical_stock_name": "Undhiyu",
+      "source_png": "assets/icons/food/priority_food_076_100.png",
+      "source_rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "05a8f68f580a22d1dcea63daa06a765c67f16f4a3309883c10bccbc78ce07280",
+      "target_rect": [
+        640,
+        256,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000082",
+      "resource_id": "dish_handvo",
+      "authored_asset_name": "Handvo",
+      "canonical_stock_name": "Handvo",
+      "source_png": "assets/icons/food/priority_food_076_100.png",
+      "source_rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "43b94cb742b40256f58f4c611a65eb61f40d2e78b8ecf05df31b02386ea36865",
+      "target_rect": [
+        768,
+        256,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000094",
+      "resource_id": "dish_modak",
+      "authored_asset_name": "Modak",
+      "canonical_stock_name": "Modak",
+      "source_png": "assets/icons/food/priority_food_076_100.png",
+      "source_rect": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "981004baa963e7218d0e6d92d84b9e0c3edd7a80c54bd1367773c16845151c0b",
+      "target_rect": [
+        896,
+        256,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000103",
+      "resource_id": "dish_dal_bafla",
+      "authored_asset_name": "Dal bafla",
+      "canonical_stock_name": "Dal bafla",
+      "source_png": "assets/icons/food/priority_food_101_125.png",
+      "source_rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "126ae66fe5ea5e4ce0bd7074b54ca1b3a73f7c99233c9be00d8c5b3a2e68a04a",
+      "target_rect": [
+        0,
+        384,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000104",
+      "resource_id": "dish_bafla",
+      "authored_asset_name": "Bafla",
+      "canonical_stock_name": "Bafla",
+      "source_png": "assets/icons/food/priority_food_101_125.png",
+      "source_rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "992460280923c2981221f60581935f250e99e19a8aa0da5b62fae46442dc7ae3",
+      "target_rect": [
+        128,
+        384,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000106",
+      "resource_id": "dish_indori_sev",
+      "authored_asset_name": "Indori sev",
+      "canonical_stock_name": "Indori sev",
+      "source_png": "assets/icons/food/priority_food_101_125.png",
+      "source_rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "294ff529d45471579d044df51c53ba1e48ccab606d048df3d092b3da851f8701",
+      "target_rect": [
+        256,
+        384,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000107",
+      "resource_id": "dish_khopra_patties",
+      "authored_asset_name": "Khopra patties",
+      "canonical_stock_name": "Khopra patties",
+      "source_png": "assets/icons/food/priority_food_101_125.png",
+      "source_rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "2dd7b33b3a78d3202ea039e3611642d616b8e1fabcb2ab7151225cac825b394e",
+      "target_rect": [
+        384,
+        384,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000112",
+      "resource_id": "dish_dhuskha",
+      "authored_asset_name": "Dhuskha",
+      "canonical_stock_name": "Dhuskha",
+      "source_png": "assets/icons/food/priority_food_101_125.png",
+      "source_rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "caff6b5c80dedd5b0cf30498b27dd7ef571116297cf78b0c5b079eb53a23ff23",
+      "target_rect": [
+        512,
+        384,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000122",
+      "resource_id": "dish_tungrymbai",
+      "authored_asset_name": "Tungrymbai",
+      "canonical_stock_name": "Tungrymbai",
+      "source_png": "assets/icons/food/priority_food_101_125.png",
+      "source_rect": [
+        128,
+        512,
+        128,
+        128
+      ],
+      "rgba_sha256": "4d5c120fe60ca2aa1cbeddc1ebf39936320500a93830c2bc64defa9027b55e90",
+      "target_rect": [
+        640,
+        384,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000124",
+      "resource_id": "dish_northeastern_thukpa",
+      "authored_asset_name": "Northeastern thukpa",
+      "canonical_stock_name": "Northeastern thukpa",
+      "source_png": "assets/icons/food/priority_food_101_125.png",
+      "source_rect": [
+        384,
+        512,
+        128,
+        128
+      ],
+      "rgba_sha256": "5e2d85066c0f91a91d14f8a666a7f85749690ce13af4b37bdbf9e48ac05a6d4a",
+      "target_rect": [
+        768,
+        384,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000136",
+      "resource_id": "dish_risotto_alla_milanese",
+      "authored_asset_name": "Risotto alla milanese",
+      "canonical_stock_name": "Risotto alla milanese",
+      "source_png": "assets/icons/food/priority_food_126_150.png",
+      "source_rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "b23cb122208e20e3cd46ebf2a04708b317cd3fcd0b09ec354837018ce7ceef02",
+      "target_rect": [
+        896,
+        384,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000138",
+      "resource_id": "dish_gnocchi",
+      "authored_asset_name": "Gnocchi",
+      "canonical_stock_name": "Gnocchi",
+      "source_png": "assets/icons/food/priority_food_126_150.png",
+      "source_rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "65e3efe62e67de6d6b51ed5a23381b7ccb42f8d18d751bbc6f36cd60dcfe7a24",
+      "target_rect": [
+        0,
+        512,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000155",
+      "resource_id": "dish_ratatouille",
+      "authored_asset_name": "Ratatouille",
+      "canonical_stock_name": "Ratatouille",
+      "source_png": "assets/icons/food/priority_food_151_175.png",
+      "source_rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "f833cef5c08f8351032c65893c5ad9e40ac3f44762951eaf2238b917f853b133",
+      "target_rect": [
+        128,
+        512,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000225",
+      "resource_id": "dish_apple_crumble",
+      "authored_asset_name": "Apple crumble",
+      "canonical_stock_name": "Apple crumble",
+      "source_png": "assets/icons/food/priority_food_201_225.png",
+      "source_rect": [
+        256,
+        512,
+        128,
+        128
+      ],
+      "rgba_sha256": "6935e8fa671e770642eecc5d428f9dc518b8a31b00fb970dbb75ab1f41b13340",
+      "target_rect": [
+        256,
+        512,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000265",
+      "resource_id": "dish_esquites",
+      "authored_asset_name": "Esquites",
+      "canonical_stock_name": "Esquites",
+      "source_png": "assets/icons/food/priority_food_251_275.png",
+      "source_rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "f9ba548f0ed75fb33f6524841fa3e6e005e1b456aceb8ac08d12767c57e4e6c2",
+      "target_rect": [
+        384,
+        512,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000293",
+      "resource_id": "dish_fufu",
+      "authored_asset_name": "Fufu",
+      "canonical_stock_name": "Fufu",
+      "source_png": "assets/icons/food/priority_food_276_300.png",
+      "source_rect": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "9f203a2a8a072c0ab3e7cba4b84096972d1f225f4a1a515a696da3ca9120e59d",
+      "target_rect": [
+        512,
+        512,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000299",
+      "resource_id": "dish_moroccan_couscous",
+      "authored_asset_name": "Moroccan couscous",
+      "canonical_stock_name": "Moroccan couscous",
+      "source_png": "assets/icons/food/priority_food_276_300.png",
+      "source_rect": [
+        384,
+        512,
+        128,
+        128
+      ],
+      "rgba_sha256": "9efdb4735b5199dc5084e2b5238b88e28ccaa5984acad32b16ace33ce315c981",
+      "target_rect": [
+        640,
+        512,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFS-000065",
+      "resource_id": "wheat_grain_flakes",
+      "authored_asset_name": "Grain flake stock",
+      "canonical_stock_name": "Wheat grain flakes",
+      "source_png": "assets/icons/food/priority_food_stocks_061_080.png",
+      "source_rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "674f6b1c20c84d713de01c68c4615de4577ae86a28c7433140c1d7d1440ea373",
+      "target_rect": [
+        768,
+        512,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFS-000066",
+      "resource_id": "wheat_puffed_grain",
+      "authored_asset_name": "Puffed grain stock",
+      "canonical_stock_name": "Wheat puffed grain",
+      "source_png": "assets/icons/food/priority_food_stocks_061_080.png",
+      "source_rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "f7e451606dce7f4dda00e3653756e6ca6639dbd9a6cac2c16652182448fca7a3",
+      "target_rect": [
+        896,
+        512,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFS-000067",
+      "resource_id": "wheat_sprouted_grain",
+      "authored_asset_name": "Sprouted grain food stock",
+      "canonical_stock_name": "Wheat sprouted grain",
+      "source_png": "assets/icons/food/priority_food_stocks_061_080.png",
+      "source_rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "afa2c161c27a83a7598513774f8c214cb5e6361d1f1d423f633513a3046e34ed",
+      "target_rect": [
+        0,
+        640,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFS-000068",
+      "resource_id": "wheat_dry_noodles",
+      "authored_asset_name": "Dry noodle bundle",
+      "canonical_stock_name": "Wheat dry noodles",
+      "source_png": "assets/icons/food/priority_food_stocks_061_080.png",
+      "source_rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "7ac5bf22d607b6e73356b82e59918c1ef650a22d674e876cd7f3e28994ea9b2e",
+      "target_rect": [
+        128,
+        640,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFS-000069",
+      "resource_id": "wheat_fresh_noodles",
+      "authored_asset_name": "Fresh noodle nests",
+      "canonical_stock_name": "Wheat fresh noodles",
+      "source_png": "assets/icons/food/priority_food_stocks_061_080.png",
+      "source_rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "7102d8079eaf7841f60b1972de1371938360e0e6a98405cda1716e09d3b572c8",
+      "target_rect": [
+        256,
+        640,
+        128,
+        128
+      ]
+    }
+  ],
+  "reused_existing_cells": [
+    {
+      "asset_id": "APE-000034",
+      "resource_id": "civilian_stock_wooden_freight_pallet_stack",
+      "authored_asset_name": "Wooden freight pallet stack",
+      "canonical_stock_name": "Wooden freight pallet stack",
+      "source_png": "assets/icons/advanced/advanced_civilian_stock_034_041_icons.png",
+      "source_rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "3b6e3771eab8eb57d052a0e443164c3e19f1d0d2d42a822b33ee6ddb8507ea2c",
+      "existing_pack": "advanced_civilian_stock_034_041_icons.png"
+    }
+  ]
+}

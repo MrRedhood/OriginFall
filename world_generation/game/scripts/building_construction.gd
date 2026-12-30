@@ -25,6 +25,8 @@ const RawWaterCatalog=preload("res://game/scripts/city_raw_water_catalog.gd")
 const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
+const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
+const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
@@ -262,13 +264,17 @@ func _valid_def(r:Dictionary,production)->bool:
 		if r!=RecipeVariants.definition(id):return false
 	elif RawWaterCatalog.has(id):
 		if r!=RawWaterCatalog.definition(id):return false
+	elif SnackCatalog.has(id):
+		if r!=SnackCatalog.definition(id):return false
+	elif SurfaceCatalog.has(id):
+		if r!=SurfaceCatalog.definition(id):return false
 	elif PracticalSchool.has(id):
 		if r!=PracticalSchool.definition(id):return false
 	elif HygieneCatalog.has(id):
 		if r!=HygieneCatalog.definition(id):return false
 	elif Lights.has(id):
 		if r!=Lights.definition(id):return false
-	elif bool(r.get("procedural_practical_school",false)) or bool(r.get("procedural_hygiene_care",false)) or bool(r.get("procedural_outdoor_light",false)) or bool(r.get("procedural_raw_water_tank",false)) or bool(r.get("procedural_recipe_variant",false)) or bool(r.get("procedural_haul_endpoint",false)) or bool(r.get("procedural_special_storage",false)) or bool(r.get("procedural_civic_variant",false)) or bool(r.get("procedural_housing",false)) or bool(r.get("procedural_industry",false)) or bool(r.get("procedural_storage",false)) or bool(r.get("procedural_training",false)) or bool(r.get("procedural_safety",false)) or bool(r.get("procedural_plot",false)) or bool(r.get("procedural_path",false)) or not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
+	elif bool(r.get("procedural_snack_market",false)) or bool(r.get("procedural_surface_worksite",false)) or bool(r.get("procedural_practical_school",false)) or bool(r.get("procedural_hygiene_care",false)) or bool(r.get("procedural_outdoor_light",false)) or bool(r.get("procedural_raw_water_tank",false)) or bool(r.get("procedural_recipe_variant",false)) or bool(r.get("procedural_haul_endpoint",false)) or bool(r.get("procedural_special_storage",false)) or bool(r.get("procedural_civic_variant",false)) or bool(r.get("procedural_housing",false)) or bool(r.get("procedural_industry",false)) or bool(r.get("procedural_storage",false)) or bool(r.get("procedural_training",false)) or bool(r.get("procedural_safety",false)) or bool(r.get("procedural_plot",false)) or bool(r.get("procedural_path",false)) or not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
 	if not r.get("mesh_roles",null) is Dictionary:return false
 	var operation_blockers = r.get("operation_blockers",[])
 	if not operation_blockers is Array or operation_blockers.size()>16:return false
@@ -1481,6 +1487,32 @@ func local_light_view(instance_id:String,lat:float,lon:float,day:int)->Dictionar
 	if data.is_empty():return {}
 	data["ready"]=_cache_boundary(day) and service.last_day==day and _coord_valid(lat,lon) and _world.distance_m(lat,lon,row.lat,row.lon)<=160.0
 	return data
+
+var _snack_market_ref:WeakRef
+func set_snack_market(provider)->void:
+	_snack_market_ref=weakref(provider) if provider!=null else null
+func local_snack_market_view(instance_id:String,day:int)->Dictionary:
+	if _snack_market_ref==null:return {}
+	var service=_snack_market_ref.get_ref()
+	var row:Dictionary=_records.get(instance_id,{})
+	if service==null or row.is_empty() or not SnackCatalog.has(str(row.definition_id)):return {}
+	var products:Dictionary=SnackCatalog.products(str(row.definition_id))
+	var stock_rows:Array=[]
+	for product in products:
+		stock_rows.append({"resource":str(_stock.resource(product).get("name",product)),"owned":_stock.available(product),"price":int(products[product])})
+	var sales:int=0;var coin:=0
+	for sale in service.sales_on_day(day):
+		if sale.station==instance_id:sales+=1;coin+=int(sale.price)
+	return {"operational":is_operational(instance_id),"settled":_cache_boundary(day) and service.last_day==day,"sales":sales,"coin":coin,"products":stock_rows}
+
+var _surface_worksites_ref:WeakRef
+func set_surface_worksites(provider)->void:
+	_surface_worksites_ref=weakref(provider) if provider!=null else null
+func local_surface_view(instance_id:String,lat:float,lon:float,day:int,era:String)->Dictionary:
+	if _surface_worksites_ref==null:return {}
+	var service=_surface_worksites_ref.get_ref()
+	if service==null:return {}
+	return service.view(instance_id,lat,lon,day,era)
 
 var _raw_tanks_ref:WeakRef
 func set_raw_tanks(provider)->void:

@@ -144,6 +144,14 @@ var _haul_button:Button
 var _basket_poll_elapsed:=0.0
 var _basket_poll_key:Array=[]
 var _raw_water_panel
+var _surface_panel:VBoxContainer
+var _surface_label:Label
+var _surface_picker:OptionButton
+var _surface_bind:Button
+var _surface_clear:Button
+var _surface_rows:Array=[]
+var _surface_choice:=""
+var _surface_signature:=""
 var _light_label:Label
 var _light_toggle:Button
 var _light_enabled:=true
@@ -379,6 +387,18 @@ func _build_ui()->void:
 	_water_label=_info(col,52)
 	_collect_water=_button(col,"Collect raw rainwater",_collect_selected_water)
 	_raw_water_panel=RawWaterPanel.new();col.add_child(_raw_water_panel);_raw_water_panel.configure(_send);_raw_water_panel.hide()
+	_surface_panel=VBoxContainer.new();col.add_child(_surface_panel);_surface_panel.hide()
+	_surface_label=Label.new();_surface_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_surface_panel.add_child(_surface_label)
+	_surface_picker=OptionButton.new();_surface_picker.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_surface_panel.add_child(_surface_picker)
+	_surface_bind=_button(_surface_panel,"Assign selected finite source",func():
+		if not _guard_binding() or _surface_bind.disabled or _surface_choice.is_empty():return
+		_send({"action":"surface_bind","instance_id":_current_instance,"source_id":_surface_choice}))
+	_surface_clear=_button(_surface_panel,"Stop collection",func():
+		if _guard_binding() and not _surface_clear.disabled:_send({"action":"surface_clear","instance_id":_current_instance}))
+	_surface_picker.item_selected.connect(func(i):
+		if i<0 or i>=_surface_rows.size():return
+		_surface_choice=str(_surface_rows[i].id)
+		_surface_bind.disabled=not bool(_surface_rows[i].bind_ready))
 	_light_label=Label.new();_light_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;col.add_child(_light_label);_light_label.hide()
 	_light_toggle=_button(col,"Toggle outdoor light",func():
 		if _guard_binding() and not _light_toggle.disabled:_send({"action":"set_outdoor_light","instance_id":_current_instance,"enabled":not _light_enabled}))
@@ -429,6 +449,8 @@ func set_mobile_touch_style(height:float,font:int)->void:
 			control.add_theme_font_size_override("font_size",font)
 	if _basket_panel!=null:_basket_panel.set_mobile_touch_style(height,font)
 	if _raw_water_panel!=null:_raw_water_panel.set_mobile_touch_style(height,font)
+	if _surface_panel!=null:
+		for control in [_surface_picker,_surface_bind,_surface_clear]:control.custom_minimum_size.y=height;control.add_theme_font_size_override("font_size",font)
 	if _light_toggle!=null:_light_toggle.custom_minimum_size.y=height;_light_toggle.add_theme_font_size_override("font_size",font)
 	if _haul_button!=null:_haul_button.custom_minimum_size.y=height;_haul_button.add_theme_font_size_override("font_size",font)
 	if _route_strip_panel!=null:_route_strip_panel.set_mobile_touch_style(height,font)
@@ -981,6 +1003,7 @@ func _refresh_instance()->void:
 	_project_progress.hide()
 	_water_label.hide();_collect_water.hide();_collect_water.disabled=true
 	if _raw_water_panel!=null:_raw_water_panel.hide()
+	if _surface_panel!=null:_surface_panel.hide()
 	if _light_label!=null:_light_label.hide();_light_toggle.hide()
 	if _current_instance.is_empty():
 		_demolish.hide();_demolish_info.hide();_demolition_ticket={}
@@ -1011,6 +1034,20 @@ func _refresh_instance()->void:
 	_set_crew.disabled=b.status not in ["planned","building","repairing"] or _authority.pending_work()
 	_cancel.disabled=b.status not in ["planned","building"] or _authority.pending_work()
 	_repair.disabled=b.status!="complete" or float(b.condition)>=10000 or _authority.pending_work() or (_production.has_method("station_busy") and _production.station_busy(_current_instance))
+	if _authority.has_method("local_snack_market_view"):
+		var retail_context:=_ctx()
+		var retail:Dictionary=_authority.local_snack_market_view(_current_instance,int(retail_context.get("day",_authority.current_day())))
+		if not retail.is_empty():
+			_work_label.text+="\n\nOptional prepared-food retail · %d paid purchases today, %d OriginCoin returned to treasury."%[int(retail.sales),int(retail.coin)]
+			if not bool(retail_context.get("origincoin",{}).get("active",false)):_work_label.text+="\nRequires researched OriginCoin."
+			if not bool(retail.operational) or not bool(retail.settled):_work_label.text+="\nComplete the site and local day."
+			_work_label.text+="\nOwned stock (essential rations protected):"
+			for product in retail.products:_work_label.text+="\n%s · %d owned · %d OriginCoin each"%[str(product.resource),int(product.owned),int(product.price)]
+	if _surface_panel!=null and _authority.has_method("local_surface_view"):
+		var ctx:=_ctx()
+		if ctx.has("lat") and ctx.has("lon"):
+			var surface:Dictionary=_authority.local_surface_view(_current_instance,float(ctx.lat),float(ctx.lon),int(ctx.get("day",_authority.current_day())),str(ctx.get("era","Stone Age")))
+			if not surface.is_empty():_refresh_surface_panel(surface)
 	if _authority.has_method("local_light_view"):
 		var c:=_ctx()
 		if c.has("lat") and c.has("lon"):
@@ -1034,6 +1071,27 @@ func _refresh_instance()->void:
 				_water_label.show()
 				_water_label.text="Local raw-water buffer %d / %d • In transit %d\nSpent %d • %d units per accepted felt job"%[utility.remaining,utility.capacity,utility.in_transit,utility.spent,utility.required_per_felt]
 
+
+func _refresh_surface_panel(view:Dictionary)->void:
+	_surface_panel.show()
+	var selected:Dictionary=view.get("selected",{})
+	var details:="Finite surface collection • up to %d willing workers, %d units per shift. No ore excavation."%[int(view.worker_limit),int(view.units_per_worker)]
+	if not selected.is_empty():details+="\nAssigned: %s · %d units remain · %d currently available"%[str(selected.resource),int(selected.stock),int(selected.available)]
+	if not view.get("reason","").is_empty():details+="\n"+str(view.reason)
+	_surface_label.text=details
+	# Only the bounded authoritative local search results. Rebuild the menu
+	# when its data changes, not during every render refresh.
+	var signature:=JSON.stringify([view.id,view.candidates], "", true, true)
+	if signature!=_surface_signature:
+		_surface_signature=signature
+		_surface_rows=view.candidates.duplicate(true)
+		var index:=_fill(_surface_picker,_surface_rows,_surface_choice,func(r):return "%s · %d stock · %dm%s"%[str(r.resource),int(r.stock),roundi(float(r.distance_m)),"" if bool(r.bind_ready) else " (Unavailable)"],"No nearby eligible sources")
+		_surface_choice=str(_surface_rows[index].id) if index>=0 else ""
+	var chosen:Dictionary={}
+	for row in _surface_rows:
+		if row.id==_surface_choice:chosen=row;break
+	_surface_bind.disabled=not bool(view.ready) or not bool(chosen.get("bind_ready",false))
+	_surface_clear.disabled=not bool(view.ready) or view.binding.is_empty()
 
 func _refresh_recipe_list()->void:
 	if not _guard_binding():return

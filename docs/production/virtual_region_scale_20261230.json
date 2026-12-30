@@ -1,0 +1,189 @@
+{
+  "scope": "Synthetic explicitly registered coarse economy, Linux host Godot headless; not actual rendered inhabitants or physical Android RAM/FPS",
+  "date": "2026-12-30",
+  "engine": "Godot 4.8.stable.official.6b1d9928d",
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "processor": "",
+  "checks_each": 49714,
+  "before": [
+    {
+      "budget_2048": {
+        "calls": 8,
+        "first_usec": 6348,
+        "max_usec": 6348,
+        "p50_usec": 5161,
+        "p95_usec": 6348,
+        "p99_usec": 6348,
+        "wall_usec": 38256,
+        "work": 14970
+      },
+      "days": 30,
+      "frame_budget_128": {
+        "calls": 117,
+        "first_usec": 495,
+        "max_usec": 697,
+        "p50_usec": 292,
+        "p95_usec": 524,
+        "p99_usec": 637,
+        "wall_usec": 38798,
+        "work": 14970
+      },
+      "save_bytes": 83198,
+      "scenario_regions": 100,
+      "setup_usec": 2528,
+      "state_hash": "492036caf2b8bb121b84bc49f052e5e44416f66a3a85315291db08deaaab6104",
+      "stock_records": 300,
+      "synthetic_population": 1000
+    },
+    {
+      "budget_2048": {
+        "calls": 61,
+        "first_usec": 7428,
+        "max_usec": 49609,
+        "p50_usec": 8341,
+        "p95_usec": 12548,
+        "p99_usec": 49609,
+        "wall_usec": 563388,
+        "work": 123000
+      },
+      "days": 30,
+      "frame_budget_128": {
+        "calls": 961,
+        "first_usec": 864,
+        "max_usec": 3281,
+        "p50_usec": 436,
+        "p95_usec": 843,
+        "p99_usec": 2485,
+        "wall_usec": 509785,
+        "work": 123000
+      },
+      "save_bytes": 692895,
+      "scenario_regions": 1000,
+      "setup_usec": 44888,
+      "state_hash": "a39d02973af7bf5bd91c837397f94c124c73be6f18720c3859bf4ab772a455e7",
+      "stock_records": 3000,
+      "synthetic_population": 10000
+    },
+    {
+      "budget_2048": {
+        "calls": 45,
+        "first_usec": 6726,
+        "max_usec": 9347,
+        "p50_usec": 6568,
+        "p95_usec": 8176,
+        "p99_usec": 9347,
+        "wall_usec": 295707,
+        "work": 90200
+      },
+      "days": 2,
+      "frame_budget_128": {
+        "calls": 705,
+        "first_usec": 12209,
+        "max_usec": 12209,
+        "p50_usec": 399,
+        "p95_usec": 695,
+        "p99_usec": 1707,
+        "wall_usec": 342598,
+        "work": 90200
+      },
+      "save_bytes": 6754665,
+      "scenario_regions": 22500,
+      "setup_usec": 395217,
+      "state_hash": "6f925609542b533f02181b4016fc54f383e14ffc2059bdce2c4b9d63c8919a22",
+      "stock_records": 22500,
+      "synthetic_population": 225000
+    }
+  ],
+  "after": [
+    {
+      "budget_2048": {
+        "calls": 8,
+        "first_usec": 5803,
+        "max_usec": 5888,
+        "p50_usec": 5125,
+        "p95_usec": 5888,
+        "p99_usec": 5888,
+        "wall_usec": 38655,
+        "work": 14970
+      },
+      "days": 30,
+      "frame_budget_128": {
+        "calls": 117,
+        "first_usec": 406,
+        "max_usec": 1018,
+        "p50_usec": 300,
+        "p95_usec": 474,
+        "p99_usec": 781,
+        "wall_usec": 38805,
+        "work": 14970
+      },
+      "save_bytes": 83198,
+      "scenario_regions": 100,
+      "setup_usec": 2383,
+      "state_hash": "492036caf2b8bb121b84bc49f052e5e44416f66a3a85315291db08deaaab6104",
+      "stock_records": 300,
+      "synthetic_population": 1000
+    },
+    {
+      "budget_2048": {
+        "calls": 61,
+        "first_usec": 7306,
+        "max_usec": 35293,
+        "p50_usec": 7951,
+        "p95_usec": 12543,
+        "p99_usec": 35293,
+        "wall_usec": 550263,
+        "work": 123000
+      },
+      "days": 30,
+      "frame_budget_128": {
+        "calls": 961,
+        "first_usec": 492,
+        "max_usec": 3350,
+        "p50_usec": 459,
+        "p95_usec": 1199,
+        "p99_usec": 2369,
+        "wall_usec": 556749,
+        "work": 123000
+      },
+      "save_bytes": 692895,
+      "scenario_regions": 1000,
+      "setup_usec": 19235,
+      "state_hash": "a39d02973af7bf5bd91c837397f94c124c73be6f18720c3859bf4ab772a455e7",
+      "stock_records": 3000,
+      "synthetic_population": 10000
+    },
+    {
+      "budget_2048": {
+        "calls": 45,
+        "first_usec": 9175,
+        "max_usec": 10310,
+        "p50_usec": 9248,
+        "p95_usec": 9904,
+        "p99_usec": 10310,
+        "wall_usec": 406885,
+        "work": 90200
+      },
+      "days": 2,
+      "frame_budget_128": {
+        "calls": 705,
+        "first_usec": 788,
+        "max_usec": 1331,
+        "p50_usec": 602,
+        "p95_usec": 662,
+        "p99_usec": 728,
+        "wall_usec": 427588,
+        "work": 90200
+      },
+      "save_bytes": 6754665,
+      "scenario_regions": 22500,
+      "setup_usec": 537819,
+      "state_hash": "6f925609542b533f02181b4016fc54f383e14ffc2059bdce2c4b9d63c8919a22",
+      "stock_records": 22500,
+      "synthetic_population": 225000
+    }
+  ],
+  "change": "Maintain deterministic lexicographic order during registration; remove full sort from first frame-budgeted tick. Restores still rebuild derived index once.",
+  "measurement_note": "Single measured pass per variant in shared cloud environment; latency varies. No guarantee of overall speedup or phone performance."
+}

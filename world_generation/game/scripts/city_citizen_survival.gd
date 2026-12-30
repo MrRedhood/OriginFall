@@ -10,7 +10,8 @@ const MAX_DAY:=40000000
 const WATER_IDS:=[ "potable_water","spring_water","well_water","river_freshwater","stream_freshwater","lake_freshwater","rainwater","desalinated_water" ]
 const FOOD_FIRST:=[ "camp_fruit_nut_ration","camp_dried_wild_forage","flatbread","leavened_bread","grain_porridge","dried_fruit","dried_fish","smoked_meat","hazelnut","deer_meat","rabbit_meat" ]
 const EDIBLE_NUTS:=[ "hazelnut","chestnut","walnut","pine_nut","hickory_nut","pecan","coconut","brazil_nut","macadamia_nut" ]
-const PREPARED_FOOD:=[ "flatbread","leavened_bread","dried_fish","smoked_meat","cheese","yogurt","dried_fruit","fruit_jam","pickled_vegetables","grain_porridge","canned_beans","canned_fish","dish_arepas","dish_baguette","dish_bajra_rotla","dish_coconut_rice","dish_cornbread","dish_dhokla","dish_fafda","dish_frijoles_refritos","dish_gallo_pinto","dish_ghugni","dish_gorditas","dish_idli","dish_injera","dish_jalebi","dish_luchi","dish_makki_di_roti","dish_nordic_rye_bread","dish_pitha_assamese","dish_pithe","dish_plain_dosa","dish_puran_poli","dish_radhaballabhi","dish_sattu_paratha","dish_sel_roti","dish_tamarind_rice","dish_thalipeeth","dish_thekua","dish_upma","dish_aloo_paratha","dish_aloo_pitika","dish_alur_dom","dish_arroz_rojo","dish_baingan_bharta","dish_begun_bhaja","dish_bharli_vangi","dish_bisi_bele_bath","dish_bruschetta","dish_caldo_verde","dish_colcannon","dish_dal_dhokli","dish_dalma","dish_jollof_rice","dish_kootu","dish_lemon_rice","dish_litti_chokha","dish_masala_dosa","dish_minestrone","dish_mooli_paratha","dish_northeastern_momos","dish_pan_con_tomate","dish_rajma_chawal","dish_sambar","dish_santula","dish_sev_tameta","dish_shiro_wat","dish_thoran","dish_uttapam" ]
+const PREPARED_FOOD:=[ "flatbread","leavened_bread","dried_fish","smoked_meat","cheese","yogurt","dried_fruit","fruit_jam","pickled_vegetables","grain_porridge","canned_beans","canned_fish","dish_arepas","dish_baguette","dish_bajra_rotla","dish_coconut_rice","dish_cornbread","dish_dhokla","dish_fafda","dish_frijoles_refritos","dish_gallo_pinto","dish_ghugni","dish_gorditas","dish_idli","dish_injera","dish_jalebi","dish_luchi","dish_makki_di_roti","dish_nordic_rye_bread","dish_pitha_assamese","dish_pithe","dish_plain_dosa","dish_puran_poli","dish_radhaballabhi","dish_sattu_paratha","dish_sel_roti","dish_tamarind_rice","dish_thalipeeth","dish_thekua","dish_upma","dish_aloo_paratha","dish_aloo_pitika","dish_alur_dom","dish_arroz_rojo","dish_baingan_bharta","dish_begun_bhaja","dish_bharli_vangi","dish_bisi_bele_bath","dish_bruschetta","dish_caldo_verde","dish_colcannon","dish_dal_dhokli","dish_dalma","dish_jollof_rice","dish_kootu","dish_lemon_rice","dish_litti_chokha","dish_masala_dosa","dish_minestrone","dish_mooli_paratha","dish_northeastern_momos","dish_pan_con_tomate","dish_rajma_chawal","dish_sambar","dish_santula","dish_sev_tameta","dish_shiro_wat","dish_thoran","dish_uttapam","dish_appam","dish_apple_crumble","dish_bafla","dish_cholar_dal","dish_dal_bafla","dish_dhokar_dalna","dish_dhuskha","dish_esquites","dish_fufu","dish_gnocchi","dish_handvo","dish_idiyappam","dish_indori_sev","dish_khopra_patties","dish_medu_vada","dish_modak","dish_moroccan_couscous","dish_northeastern_thukpa","dish_panta_bhat","dish_patishapta","dish_pongal","dish_puttu","dish_ratatouille","dish_risotto_alla_milanese","dish_tungrymbai","dish_undhiyu","dish_ven_pongal","wheat_grain_flakes","wheat_puffed_grain","wheat_sprouted_grain" ]
+const RAW_ORCHARD13:=["peach","plum","apricot","cherry","orange","pomegranate","mango"]
 const RAW_FIELD12:=["kale","pineapple"]
 const RAW_VEGETABLES:=["carrot","turnip","beetroot","radish","cabbage","lettuce","cucumber","tomato","spinach"]
 const RAW_MEALS:=[ "deer_meat","rabbit_meat","boar_meat","bison_meat","reindeer_meat","wild_bird_meat","wild_bird_egg","cow_milk","beef","sheep_milk","mutton","goat_milk","goat_meat","chicken_meat","chicken_egg" ]
@@ -49,7 +50,7 @@ func _init(world,production,construction,camp)->void:
 			var meta:Dictionary=production.catalog.resource(id)
 			# Raw seed/cutting stocks, materials, hides, fat and inedible plant
 			# anatomy are intentionally not accepted as ready meal stock.
-			if str(meta.get("category",""))=="Wild fruits" and id not in ["elderberry","sloe","hawthorn_berry","rose_hip","tamarind_pod"] or id in EDIBLE_NUTS or id in PREPARED_FOOD or id in RAW_MEALS or (id in RAW_VEGETABLES and world!=null and world.has_method("flora_revision") and int(world.flora_revision())>=11) or (id in RAW_FIELD12 and world!=null and world.has_method("flora_revision") and int(world.flora_revision())>=12):
+			if str(meta.get("category",""))=="Wild fruits" and id not in ["elderberry","sloe","hawthorn_berry","rose_hip","tamarind_pod"] or id in EDIBLE_NUTS or id in PREPARED_FOOD or id in RAW_MEALS or (id in RAW_VEGETABLES and world!=null and world.has_method("flora_revision") and int(world.flora_revision())>=11) or (id in RAW_FIELD12 and world!=null and world.has_method("flora_revision") and int(world.flora_revision())>=12) or (id in RAW_ORCHARD13 and world!=null and world.has_method("flora_revision") and int(world.flora_revision())>=13):
 				_food_ids.append(id)
 
 static func _initial_state()->Dictionary:
@@ -57,6 +58,13 @@ static func _initial_state()->Dictionary:
 
 func _stable_ids()->Array:
 	var ids:=states.keys();ids.sort();return ids
+
+# Read-only exact current ration-compatible owned food count; retail
+# cannot spend the daily survival buffer. No separate resource allowlist.
+func ration_food_available()->int:
+	var total:=0
+	for resource in _food_ids:total+=_stock.available(resource)
+	return total
 
 func synchronized(day:int)->bool:return last_day==day
 func living_count()->int:

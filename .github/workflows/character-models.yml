@@ -136,6 +136,8 @@ jobs:
             /world_generation/tools/build_asset_profile_search.py
             /world_generation/tools/run_profession_props_godot_qa.sh
             /world_generation/tools/run_magic_godot_qa.sh
+            /world_generation/tools/run_camp_ration_qa.sh
+            /world_generation/game/data/asset_connections.json
             /assets/runtime/machinery/Profession_Equipment_*.glb
             /assets/runtime/wearables/Legacy_Priority_Wearables_148_157.glb
             /assets/icons/machinery/profession_equipment_icons.png
@@ -150,6 +152,7 @@ jobs:
             /world_generation/game/data/city_housing_expansion.json
             /world_generation/game/data/city_specialized_storage.json
             /world_generation/game/data/city_material_stockpiles.json
+            /world_generation/game/data/city_surface_worksites.json
             /world_generation/game/data/city_outdoor_lighting.json
             /world_generation/game/data/building_definitions.json
             /docs/assets/citizen_species_006_010/
@@ -424,7 +427,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          GODOT_BIN="$GODOT_BIN" bash assets/authoring/food_stocks/run_camp_ration_qa.sh "$GITHUB_WORKSPACE" 2>&1 | tee "$RUNNER_TEMP/model-reports/camp-ration.log"
+          GODOT_BIN="$GODOT_BIN" bash world_generation/tools/run_camp_ration_qa.sh "$GITHUB_WORKSPACE" 2>&1 | tee "$RUNNER_TEMP/model-reports/camp-ration.log"
           grep -F "RATION_GODOT_PASS" "$RUNNER_TEMP/model-reports/camp-ration.log"
           if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:|leaked at exit' "$RUNNER_TEMP/model-reports/camp-ration.log"; then exit 1; fi
       - name: Upload verified model receipts

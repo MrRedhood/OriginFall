@@ -74,7 +74,8 @@ jobs:
           cp -a world_generation/game/tests "$project/game/"
           cp -a world_generation/tests "$project/"
           cp world_generation/game/data/city_prepared_dishes.json "$project/tests/fixtures/"
-          cp world_generation/game/data/{city_prepared_dishes_rev11,city_apparel_stock}.json "$project/game/data/"
+          cp world_generation/game/data/city_prepared_dishes.json "$project/game/data/"
+          cp world_generation/game/data/{city_prepared_dishes_rev11,city_apparel_stock,city_food_stock_rev12,city_ordinary_stock}.json "$project/game/data/"
           echo "CODING_PROJECT=$project" >> "$GITHUB_ENV"
       - name: Actual coding, UX and independent game regression
         shell: bash
@@ -151,7 +152,8 @@ jobs:
           cp -a world_generation/game/tests "$project/game/"
           cp -a world_generation/tests "$project/"
           cp world_generation/game/data/city_prepared_dishes.json "$project/tests/fixtures/"
-          cp world_generation/game/data/{city_prepared_dishes_rev11,city_apparel_stock}.json "$project/game/data/"
+          cp world_generation/game/data/city_prepared_dishes.json "$project/game/data/"
+          cp world_generation/game/data/{city_prepared_dishes_rev11,city_apparel_stock,city_food_stock_rev12,city_ordinary_stock}.json "$project/game/data/"
           cp world_generation/game/scripts/test_*.gd "$project/game/scripts/"
           # These two station-profile suites need authoring evidence excluded
           # from the production APK. Stage the fixed exact file for QA only.

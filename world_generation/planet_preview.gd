@@ -1383,6 +1383,9 @@ func _visible_region_status()->String:
 	if workshop!=null and workshop.hygiene!=null:
 		var comfort:Dictionary=workshop.hygiene.view()
 		summary+="\n\nPublic wash and comfort: %d wash visits · %d herbal supply visits · %d actual staff."%[int(comfort.today.wash),int(comfort.today.herbal),comfort.staff.size()]
+	if workshop!=null and workshop.snack_market!=null:
+		var retail:Dictionary=workshop.snack_market.view()
+		summary+="\n\nOptional snack retail: %d purchases today · %d OriginCoin returned to communal treasury · %d lifetime paid sales."%[retail.sales.size(),int(retail.coin_today),int(retail.total_sales)]
 	if workshop!=null and workshop.leisure!=null:
 		var leisure:Dictionary=workshop.leisure.view()
 		summary+="\n\nCommunal wellbeing: %d voluntary visits today · %d venue types used."%[leisure.visits_today.size(),leisure.total_by_venue.size()]
@@ -1790,6 +1793,10 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 		if result.ok:
 			living.message=str(result.reason)
 			cultivation_last_refresh=-1000
+	elif str(cmd.get("action","")) in ["surface_bind","surface_clear"]:
+		var ctx:=_workshop_context()
+		if ctx.is_empty():return {"ok":false,"reason":"Select an actual collection worksite."}
+		result=workshop.command_surface_worksite(cmd,float(ctx.lat),float(ctx.lon),_current_game_day())
 	elif str(cmd.get("action",""))=="set_outdoor_light":
 		var ctx:=_workshop_context()
 		if ctx.is_empty():return {"ok":false,"reason":"Select an actual lamp."}
@@ -1814,7 +1821,7 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 	else:result=workshop.command(cmd,_current_game_day())
 	if result.get("ok",false):
 		_virtual_marker_dirty=true
-		if city_journal!=null and str(cmd.get("action","")) in ["set_origincoin_tax","place","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest","demolish","haul_assemble","haul_cancel_assembly","haul_request","haul_cancel","raw_tank_transfer","raw_tank_withdraw","raw_tank_cancel"]:
+		if city_journal!=null and str(cmd.get("action","")) in ["set_origincoin_tax","place","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest","demolish","haul_assemble","haul_cancel_assembly","haul_request","haul_cancel","raw_tank_transfer","raw_tank_withdraw","raw_tank_cancel","surface_bind","surface_clear"]:
 			var action:String=str(cmd.action)
 			var text:String=str(result.get("reason",""))
 			if action=="demolish":
@@ -1904,6 +1911,14 @@ func _city_journal_tick()->void:
 		if workshop.haul!=null:
 			var assignments:Array=workshop.haul.daily_assignments(d)
 			if not assignments.is_empty():city_journal.record(d,"%d named workers completed real carrier assembly or travel work."%assignments.size(),"result")
+		if workshop.surface_worksites!=null:
+			var surface_shifts:Array=workshop.surface_worksites.daily_assignments(d)
+			if not surface_shifts.is_empty():
+				var collected_units:=0
+				for shift in surface_shifts:collected_units+=int(shift.units)
+				city_journal.record(d,"%d surface collectors brought %d finite material units to the settlement."%[surface_shifts.size(),collected_units],"result")
+		if workshop.snack_market!=null:
+			for event in workshop.snack_market.report_since(prior_day):city_journal.record(int(event.day),str(event.text),"event")
 		if workshop.hygiene!=null:
 			for event in workshop.hygiene.report_since(prior_day):city_journal.record(int(event.day),str(event.text),"event")
 		if workshop.leisure!=null:
@@ -2066,7 +2081,7 @@ func _cultivation_species_mesh(asset:String="PLT-000027",stage:String="R1")->Mes
 
 func _refresh_cultivation_local(day_now:int)->void:
 	if cultivation_projection==null or workshop==null or not workshop.ready or workshop.cultivation==null:return
-	if workshop.cultivation.rows.is_empty():
+	if not workshop.cultivation.has_plots():
 		if not cultivation_projection.visible_plots.is_empty():cultivation_projection.clear_view()
 		return
 	var now:=Time.get_ticks_msec()
@@ -2360,8 +2375,8 @@ func _start_new()->void:
 func _prepare_initial_world(seed:int,restore:bool=false):
 	var use_virtual:=requested_virtual and not restore
 	var virtual_side:int=VirtualCoordinates.SIDE_M
-	var fauna_revision:=4 if use_virtual else 0
-	var flora_version:=World.FLORA_SPECIALTY_FIELDS if use_virtual else World.FLORA_SEED_STOCK
+	var fauna_revision:=5 if use_virtual else 0
+	var flora_version:=World.FLORA_PERENNIAL_ORCHARDS if use_virtual else World.FLORA_SEED_STOCK
 	if restore:
 		# The checked payload identifies its world contract. A damaged current
 		# generation may use previous metadata as a hint but never auto-loads it.
@@ -2376,7 +2391,7 @@ func _prepare_initial_world(seed:int,restore:bool=false):
 				if use_virtual:
 					fauna_revision=FaunaRoster.revision_for_saved_digest(saved.data.get("ecology",{}).get("v1_fauna_roster_sha256"))
 					flora_version=World.saved_flora_revision(saved.data,seed)
-					if fauna_revision<0 or flora_version not in [World.FLORA_SEED_STOCK,World.FLORA_WILD_EXPANSION,World.FLORA_BOTANICAL_CLIPPING,World.FLORA_VEGETABLE_SEEDS,World.FLORA_SPECIALTY_FIELDS] or (virtual_side==VirtualCoordinates.LEGACY_SIDE_M and (fauna_revision!=0 or flora_version!=World.FLORA_SEED_STOCK)):return {"recovery_required":true}
+					if fauna_revision<0 or flora_version not in [World.FLORA_SEED_STOCK,World.FLORA_WILD_EXPANSION,World.FLORA_BOTANICAL_CLIPPING,World.FLORA_VEGETABLE_SEEDS,World.FLORA_SPECIALTY_FIELDS,World.FLORA_PERENNIAL_ORCHARDS] or (virtual_side==VirtualCoordinates.LEGACY_SIDE_M and (fauna_revision!=0 or flora_version!=World.FLORA_SEED_STOCK)):return {"recovery_required":true}
 				break
 	if restore and _v1_package() and not use_virtual:return {"recovery_required":true}
 	if use_virtual:

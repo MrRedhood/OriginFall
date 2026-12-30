@@ -98,8 +98,17 @@ def main() -> None:
     p.add_argument("--dishes", type=Path, default=ROOT / "game/data/city_prepared_dishes_rev11.json")
     p.add_argument("--apparel", type=Path, default=ROOT / "game/data/city_apparel_stock.json")
     p.add_argument("--check", action="store_true")
+    p.add_argument("--historical", action="store_true", help="Verify archived 742 data without writing it.")
     args = p.parse_args()
     catalog = build(json.loads(args.dishes.read_text()), json.loads(args.apparel.read_text()))
+    if args.historical:
+        archived = ROOT / "tests/fixtures/production_catalog_742.json"
+        encoded = json.dumps(catalog, ensure_ascii=False, indent=2) + "\n"
+        assert archived.read_text() == encoded, archived
+        print("Exact 742 stock predecessor reproducible")
+        return
+    if (ROOT / "tests/fixtures/production_catalog_742.json").is_file() and not args.check:
+        raise ValueError("Active catalog has a successor; verify archived 742 with --historical")
     for name, body in [("production_catalog.json", catalog), ("production_dependency_report.json", catalog["dependency_report"])]:
         path = ROOT / "data" / name
         encoded = json.dumps(body, ensure_ascii=False, indent=2) + "\n"

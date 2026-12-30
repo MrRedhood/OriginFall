@@ -1,0 +1,1095 @@
+{
+  "resources": {
+    "rice_flour": {
+      "id": "rice_flour",
+      "name": "Rice flour",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Finite owned stock prepared at Rice Grinding Mill. Specific intermediate food ingredient, no separate authored visual claim.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regular owned rice is processed at the same verified grinding mill.",
+      "uses": "Game ingredient stock requiring subsequent preparation or appropriate recipe; not a ready ration. Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "game/data/building_definitions.json"
+    },
+    "wheat_grain_flakes": {
+      "id": "wheat_grain_flakes",
+      "name": "Wheat grain flakes",
+      "category": "Food products",
+      "era": "Neolithic",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFS-000065.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Wheat grain flakes: Flattened grain food stock, not planting seeds.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "docs/assets/priority_food_stocks_status.md"
+    },
+    "wheat_puffed_grain": {
+      "id": "wheat_puffed_grain",
+      "name": "Wheat puffed grain",
+      "category": "Food products",
+      "era": "Neolithic",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFS-000066.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Wheat puffed grain: Expanded grain product for processed-food storage.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "docs/assets/priority_food_stocks_status.md"
+    },
+    "wheat_sprouted_grain": {
+      "id": "wheat_sprouted_grain",
+      "name": "Wheat sprouted grain",
+      "category": "Food products",
+      "era": "Neolithic",
+      "source": "Finite owned stock prepared at Fermentation House. Exact authored visual PFS-000067.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Wheat sprouted grain: Edible sprouted grain stock, distinct from dry sowing seeds.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "docs/assets/priority_food_stocks_status.md"
+    },
+    "wheat_fresh_noodles": {
+      "id": "wheat_fresh_noodles",
+      "name": "Wheat fresh noodles",
+      "category": "Food products",
+      "era": "Neolithic",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFS-000069.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Wheat fresh noodles: Fresh noodle ingredient portions, distinct from dry bundles.",
+      "uses": "Game ingredient stock requiring subsequent preparation or appropriate recipe; not a ready ration. Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "docs/assets/priority_food_stocks_status.md"
+    },
+    "wheat_dry_noodles": {
+      "id": "wheat_dry_noodles",
+      "name": "Wheat dry noodles",
+      "category": "Food products",
+      "era": "Neolithic",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFS-000068.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Wheat dry noodles: Dry noodle ingredient bundles for stored food and cooking.",
+      "uses": "Game ingredient stock requiring subsequent preparation or appropriate recipe; not a ready ration. Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "docs/assets/priority_food_stocks_status.md"
+    },
+    "dish_medu_vada": {
+      "id": "dish_medu_vada",
+      "name": "Medu vada",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFD-000031.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Ring-shaped savory lentil fritters. South India cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_pongal": {
+      "id": "dish_pongal",
+      "name": "Pongal",
+      "category": "Food products",
+      "era": "Industrial",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFD-000035.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Soft rice-and-lentil preparation. South India cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_ven_pongal": {
+      "id": "dish_ven_pongal",
+      "name": "Ven pongal",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFD-000036.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Savory soft rice and lentils, distinct from sweet pongal. South India cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_puttu": {
+      "id": "dish_puttu",
+      "name": "Puttu",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFD-000043.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Cylinder of steamed rice flour and coconut. South India cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_appam": {
+      "id": "dish_appam",
+      "name": "Appam",
+      "category": "Food products",
+      "era": "Industrial",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFD-000044.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Soft centered bowl-shaped rice pancake with thin edges. South India cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_idiyappam": {
+      "id": "dish_idiyappam",
+      "name": "Idiyappam",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFD-000045.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Fine steamed rice noodles gathered into nests. South India cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_panta_bhat": {
+      "id": "dish_panta_bhat",
+      "name": "Panta bhat",
+      "category": "Food products",
+      "era": "Neolithic",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFD-000060.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Cooked rice served soaked or rested in water. East India cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_cholar_dal": {
+      "id": "dish_cholar_dal",
+      "name": "Cholar dal",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFD-000070.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Bengal-style split chickpea dal. East India cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_patishapta": {
+      "id": "dish_patishapta",
+      "name": "Patishapta",
+      "category": "Food products",
+      "era": "Industrial",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFD-000071.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Rolled thin crepe with sweet filling. East India cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_dhokar_dalna": {
+      "id": "dish_dhokar_dalna",
+      "name": "Dhokar dalna",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFD-000074.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Lentil cakes served in gravy. East India cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_undhiyu": {
+      "id": "dish_undhiyu",
+      "name": "Undhiyu",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFD-000079.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Mixed winter vegetables in a spiced preparation. West India cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_handvo": {
+      "id": "dish_handvo",
+      "name": "Handvo",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Finite owned stock prepared at Community Bread Oven. Exact authored visual PFD-000082.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Savory lentil-and-rice batter cake with a crust. West India cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_modak": {
+      "id": "dish_modak",
+      "name": "Modak",
+      "category": "Food products",
+      "era": "Industrial",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFD-000094.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Pleated dumpling with sweet filling. West India cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_dal_bafla": {
+      "id": "dish_dal_bafla",
+      "name": "Dal bafla",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Finite owned stock prepared at Community Bread Oven. Exact authored visual PFD-000103.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Round baked or roasted wheat dumplings with dal. Central & Northeast India cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_bafla": {
+      "id": "dish_bafla",
+      "name": "Bafla",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Finite owned stock prepared at Community Bread Oven. Exact authored visual PFD-000104.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Round wheat dumplings with a browned crust. Central & Northeast India cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_indori_sev": {
+      "id": "dish_indori_sev",
+      "name": "Indori sev",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFD-000106.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Fine crispy gram-flour strands. Central & Northeast India cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_khopra_patties": {
+      "id": "dish_khopra_patties",
+      "name": "Khopra patties",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFD-000107.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Rounded savory patties with coconut filling. Central & Northeast India cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_dhuskha": {
+      "id": "dish_dhuskha",
+      "name": "Dhuskha",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFD-000112.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Fried rice-and-lentil batter rounds. Central & Northeast India cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_tungrymbai": {
+      "id": "dish_tungrymbai",
+      "name": "Tungrymbai",
+      "category": "Food products",
+      "era": "Neolithic",
+      "source": "Finite owned stock prepared at Fermentation House. Exact authored visual PFD-000122.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Fermented soybean preparation associated with Khasi cuisine. Central & Northeast India cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_northeastern_thukpa": {
+      "id": "dish_northeastern_thukpa",
+      "name": "Northeastern thukpa",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFD-000124.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Noodle soup with vegetables or meat. Central & Northeast India cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_risotto_alla_milanese": {
+      "id": "dish_risotto_alla_milanese",
+      "name": "Risotto alla milanese",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFD-000136.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Golden saffron-style creamy rice dish. Italy cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_gnocchi": {
+      "id": "dish_gnocchi",
+      "name": "Gnocchi",
+      "category": "Food products",
+      "era": "Neolithic",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFD-000138.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Small soft dumpling-shaped pasta portions. Italy cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_ratatouille": {
+      "id": "dish_ratatouille",
+      "name": "Ratatouille",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFD-000155.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Stewed mixed vegetables associated with southern France. France cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_apple_crumble": {
+      "id": "dish_apple_crumble",
+      "name": "Apple crumble",
+      "category": "Food products",
+      "era": "Industrial",
+      "source": "Finite owned stock prepared at Community Bread Oven. Exact authored visual PFD-000225.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Apple filling beneath a crumb topping. Britain & Northern Europe cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_esquites": {
+      "id": "dish_esquites",
+      "name": "Esquites",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFD-000265.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Seasoned loose corn kernels served in a cup. Mexico & Central America cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_fufu": {
+      "id": "dish_fufu",
+      "name": "Fufu",
+      "category": "Food products",
+      "era": "Neolithic",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFD-000293.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Smooth molded starchy dough accompaniment. South America & Africa cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_moroccan_couscous": {
+      "id": "dish_moroccan_couscous",
+      "name": "Moroccan couscous",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Finite owned stock prepared at Communal Fire Hearth. Exact authored visual PFD-000299.",
+      "acquisition": "Complete the exact reviewed abstract game recipe using owned ingredients, completed compatible workplace, knowledge and elapsed work. Regional seasonings/variants abstracted; Small steamed semolina granules served with vegetables or meat. South America & Africa cuisine reference.",
+      "uses": "Prepared game settlement food stock; Abstract units make no real-world nutritional, safety or culinary-process claim.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    }
+  },
+  "recipes": [
+    {
+      "id": "prepare_rice_flour",
+      "name": "Prepare Rice flour",
+      "inputs": {
+        "rice": 10
+      },
+      "outputs": {
+        "rice_flour": 8
+      },
+      "loss_units": 2,
+      "era": "Bronze Age",
+      "tech": "food.mill",
+      "workstation": "BLD-000315",
+      "min_hours": 2,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_wheat_grain_flakes",
+      "name": "Prepare Wheat grain flakes",
+      "inputs": {
+        "bread_wheat": 8,
+        "river_freshwater": 2,
+        "dry_firewood": 1
+      },
+      "outputs": {
+        "wheat_grain_flakes": 6
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_wheat_puffed_grain",
+      "name": "Prepare Wheat puffed grain",
+      "inputs": {
+        "bread_wheat": 8,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "wheat_puffed_grain": 6
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_wheat_sprouted_grain",
+      "name": "Prepare Wheat sprouted grain",
+      "inputs": {
+        "bread_wheat": 8,
+        "river_freshwater": 3
+      },
+      "outputs": {
+        "wheat_sprouted_grain": 7
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "food.ferment",
+      "workstation": "BLD-000077",
+      "min_hours": 48,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_wheat_fresh_noodles",
+      "name": "Prepare Wheat fresh noodles",
+      "inputs": {
+        "wheat_flour": 8,
+        "river_freshwater": 3
+      },
+      "outputs": {
+        "wheat_fresh_noodles": 8
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_wheat_dry_noodles",
+      "name": "Prepare Wheat dry noodles",
+      "inputs": {
+        "wheat_fresh_noodles": 8,
+        "dry_firewood": 1
+      },
+      "outputs": {
+        "wheat_dry_noodles": 5
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000031",
+      "min_hours": 24,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_medu_vada",
+      "name": "Prepare Medu vada",
+      "inputs": {
+        "urad_bean_seed": 6,
+        "onion": 2,
+        "ginger_rhizome": 1,
+        "sesame_oil": 2,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_medu_vada": 5
+      },
+      "loss_units": 10,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 8,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_pongal",
+      "name": "Prepare Pongal",
+      "inputs": {
+        "rice": 5,
+        "mung_bean": 3,
+        "refined_sugar": 2,
+        "coconut": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_pongal": 5
+      },
+      "loss_units": 10,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_ven_pongal",
+      "name": "Prepare Ven pongal",
+      "inputs": {
+        "rice": 5,
+        "mung_bean": 4,
+        "ginger_rhizome": 1,
+        "sesame_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_ven_pongal": 5
+      },
+      "loss_units": 10,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_puttu",
+      "name": "Prepare Puttu",
+      "inputs": {
+        "rice_flour": 6,
+        "coconut": 3,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_puttu": 5
+      },
+      "loss_units": 8,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_appam",
+      "name": "Prepare Appam",
+      "inputs": {
+        "rice": 6,
+        "coconut": 3,
+        "refined_sugar": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_appam": 5
+      },
+      "loss_units": 9,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 30,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_idiyappam",
+      "name": "Prepare Idiyappam",
+      "inputs": {
+        "rice_flour": 8,
+        "sesame_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_idiyappam": 5
+      },
+      "loss_units": 8,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_panta_bhat",
+      "name": "Prepare Panta bhat",
+      "inputs": {
+        "rice": 8,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_panta_bhat": 5
+      },
+      "loss_units": 7,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 12,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_cholar_dal",
+      "name": "Prepare Cholar dal",
+      "inputs": {
+        "chickpea_seed": 6,
+        "coconut": 2,
+        "ginger_rhizome": 1,
+        "mustard_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_cholar_dal": 5
+      },
+      "loss_units": 9,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_patishapta",
+      "name": "Prepare Patishapta",
+      "inputs": {
+        "rice_flour": 4,
+        "wheat_flour": 3,
+        "coconut": 3,
+        "refined_sugar": 2,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_patishapta": 5
+      },
+      "loss_units": 12,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_dhokar_dalna",
+      "name": "Prepare Dhokar dalna",
+      "inputs": {
+        "lentil_flour": 5,
+        "potato": 3,
+        "tomato": 2,
+        "ginger_rhizome": 1,
+        "mustard_oil": 2,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_dhokar_dalna": 5
+      },
+      "loss_units": 12,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 8,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_undhiyu",
+      "name": "Prepare Undhiyu",
+      "inputs": {
+        "yam_tuber": 3,
+        "sweet_potato_tuber": 3,
+        "eggplant": 3,
+        "cowpea": 2,
+        "ginger_rhizome": 1,
+        "sesame_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_undhiyu": 5
+      },
+      "loss_units": 12,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 8,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_handvo",
+      "name": "Prepare Handvo",
+      "inputs": {
+        "rice": 5,
+        "lentil": 3,
+        "squash": 3,
+        "sesame_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_handvo": 5
+      },
+      "loss_units": 11,
+      "era": "Bronze Age",
+      "tech": "food.baking",
+      "workstation": "BLD-000078",
+      "min_hours": 30,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_modak",
+      "name": "Prepare Modak",
+      "inputs": {
+        "rice_flour": 5,
+        "coconut": 3,
+        "refined_sugar": 2,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_modak": 5
+      },
+      "loss_units": 9,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_dal_bafla",
+      "name": "Prepare Dal bafla",
+      "inputs": {
+        "wheat_flour": 5,
+        "lentil": 4,
+        "ginger_rhizome": 1,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_dal_bafla": 5
+      },
+      "loss_units": 10,
+      "era": "Bronze Age",
+      "tech": "food.baking",
+      "workstation": "BLD-000078",
+      "min_hours": 8,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_bafla",
+      "name": "Prepare Bafla",
+      "inputs": {
+        "wheat_flour": 8,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_bafla": 5
+      },
+      "loss_units": 8,
+      "era": "Bronze Age",
+      "tech": "food.baking",
+      "workstation": "BLD-000078",
+      "min_hours": 6,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_indori_sev",
+      "name": "Prepare Indori sev",
+      "inputs": {
+        "chickpea_flour": 7,
+        "turmeric_powder": 1,
+        "sunflower_oil": 2,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_indori_sev": 5
+      },
+      "loss_units": 9,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_khopra_patties",
+      "name": "Prepare Khopra patties",
+      "inputs": {
+        "potato": 6,
+        "coconut": 3,
+        "sesame_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_khopra_patties": 5
+      },
+      "loss_units": 9,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_dhuskha",
+      "name": "Prepare Dhuskha",
+      "inputs": {
+        "rice": 5,
+        "lentil": 4,
+        "mustard_oil": 2,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_dhuskha": 5
+      },
+      "loss_units": 10,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_tungrymbai",
+      "name": "Prepare Tungrymbai",
+      "inputs": {
+        "soybean": 8,
+        "river_freshwater": 2
+      },
+      "outputs": {
+        "dish_tungrymbai": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.ferment",
+      "workstation": "BLD-000077",
+      "min_hours": 48,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_northeastern_thukpa",
+      "name": "Prepare Northeastern thukpa",
+      "inputs": {
+        "wheat_fresh_noodles": 5,
+        "cabbage": 3,
+        "carrot": 2,
+        "leek": 2,
+        "ginger_rhizome": 1,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_northeastern_thukpa": 5
+      },
+      "loss_units": 13,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_risotto_alla_milanese",
+      "name": "Prepare Risotto alla milanese",
+      "inputs": {
+        "rice": 7,
+        "saffron_crocus_stigma": 1,
+        "onion": 2,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_risotto_alla_milanese": 5
+      },
+      "loss_units": 10,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_gnocchi",
+      "name": "Prepare Gnocchi",
+      "inputs": {
+        "potato": 6,
+        "wheat_flour": 3,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_gnocchi": 5
+      },
+      "loss_units": 8,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_ratatouille",
+      "name": "Prepare Ratatouille",
+      "inputs": {
+        "squash": 3,
+        "eggplant": 3,
+        "tomato": 3,
+        "onion": 2,
+        "garlic": 1,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_ratatouille": 5
+      },
+      "loss_units": 12,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 7,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_apple_crumble",
+      "name": "Prepare Apple crumble",
+      "inputs": {
+        "wild_apple": 6,
+        "wheat_flour": 3,
+        "refined_sugar": 2,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_apple_crumble": 5
+      },
+      "loss_units": 11,
+      "era": "Industrial",
+      "tech": "food.baking",
+      "workstation": "BLD-000078",
+      "min_hours": 6,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_esquites",
+      "name": "Prepare Esquites",
+      "inputs": {
+        "maize": 7,
+        "lime": 1,
+        "onion": 1,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_esquites": 5
+      },
+      "loss_units": 9,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_fufu",
+      "name": "Prepare Fufu",
+      "inputs": {
+        "cassava_root": 5,
+        "yam_tuber": 4,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_fufu": 5
+      },
+      "loss_units": 8,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_moroccan_couscous",
+      "name": "Prepare Moroccan couscous",
+      "inputs": {
+        "durum_wheat_semolina": 5,
+        "carrot": 2,
+        "squash": 2,
+        "chickpea_seed": 2,
+        "onion": 1,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_moroccan_couscous": 5
+      },
+      "loss_units": 12,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 7,
+      "labor_hours": 4,
+      "max_workers": 2
+    }
+  ],
+  "visuals": {
+    "wheat_grain_flakes": "PFS-000065",
+    "wheat_puffed_grain": "PFS-000066",
+    "wheat_sprouted_grain": "PFS-000067",
+    "wheat_fresh_noodles": "PFS-000069",
+    "wheat_dry_noodles": "PFS-000068",
+    "dish_medu_vada": "PFD-000031",
+    "dish_pongal": "PFD-000035",
+    "dish_ven_pongal": "PFD-000036",
+    "dish_puttu": "PFD-000043",
+    "dish_appam": "PFD-000044",
+    "dish_idiyappam": "PFD-000045",
+    "dish_panta_bhat": "PFD-000060",
+    "dish_cholar_dal": "PFD-000070",
+    "dish_patishapta": "PFD-000071",
+    "dish_dhokar_dalna": "PFD-000074",
+    "dish_undhiyu": "PFD-000079",
+    "dish_handvo": "PFD-000082",
+    "dish_modak": "PFD-000094",
+    "dish_dal_bafla": "PFD-000103",
+    "dish_bafla": "PFD-000104",
+    "dish_indori_sev": "PFD-000106",
+    "dish_khopra_patties": "PFD-000107",
+    "dish_dhuskha": "PFD-000112",
+    "dish_tungrymbai": "PFD-000122",
+    "dish_northeastern_thukpa": "PFD-000124",
+    "dish_risotto_alla_milanese": "PFD-000136",
+    "dish_gnocchi": "PFD-000138",
+    "dish_ratatouille": "PFD-000155",
+    "dish_apple_crumble": "PFD-000225",
+    "dish_esquites": "PFD-000265",
+    "dish_fufu": "PFD-000293",
+    "dish_moroccan_couscous": "PFD-000299"
+  },
+  "edible": [
+    "wheat_grain_flakes",
+    "wheat_puffed_grain",
+    "wheat_sprouted_grain",
+    "dish_medu_vada",
+    "dish_pongal",
+    "dish_ven_pongal",
+    "dish_puttu",
+    "dish_appam",
+    "dish_idiyappam",
+    "dish_panta_bhat",
+    "dish_cholar_dal",
+    "dish_patishapta",
+    "dish_dhokar_dalna",
+    "dish_undhiyu",
+    "dish_handvo",
+    "dish_modak",
+    "dish_dal_bafla",
+    "dish_bafla",
+    "dish_indori_sev",
+    "dish_khopra_patties",
+    "dish_dhuskha",
+    "dish_tungrymbai",
+    "dish_northeastern_thukpa",
+    "dish_risotto_alla_milanese",
+    "dish_gnocchi",
+    "dish_ratatouille",
+    "dish_apple_crumble",
+    "dish_esquites",
+    "dish_fufu",
+    "dish_moroccan_couscous"
+  ],
+  "unpictured": [
+    "rice_flour"
+  ]
+}

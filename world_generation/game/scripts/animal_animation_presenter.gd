@@ -150,7 +150,22 @@ func _load_v1_far_bindings() -> bool:
     var extra:Dictionary=_bindings.get(V1Roster.EXTENSION_ID,{})
     if extra.get("repository_path")==V1Roster.EXTENSION_SOURCE and extra.get("lods",[]).has(V1Roster.EXTENSION_ID+"_R2"):
         _v1_far_bindings[V1Roster.EXTENSION_ID]={"node":V1Roster.EXTENSION_ID+"_R2","triangles":V1Roster.EXTENSION_R2_TRIANGLES}
-    for id in V1Roster.REV2_MODELS.keys()+V1Roster.REV3_MODELS.keys()+V1Roster.REV4_MODELS.keys():
+    # Revision 5 is an exact original compact pack: both original R2 nodes
+    # already meet the strict limit. No generated derivative is claimed.
+    var original:=V1Roster.revision5_pack()
+    if original.is_empty():
+        _last_error="Missing verified original ecology pack descriptor"
+        _v1_far_bindings.clear()
+        return false
+    for id in V1Roster.REV5_MODELS:
+        var row:Dictionary=_bindings.get(id,{})
+        var spec:Array=V1Roster.shared_spec(id)
+        if row.get("repository_path")!=spec[0] or not row.get("lods",[]).has(id+"_R2") or _v1_far_bindings.has(id):
+            _last_error="Invalid original ecology role: "+id
+            _v1_far_bindings.clear()
+            return false
+        _v1_far_bindings[id]={"node":id+"_R2","triangles":int(spec[3])}
+    for id in V1Roster.REV2_MODELS.keys()+V1Roster.REV3_MODELS.keys()+V1Roster.REV4_MODELS.keys()+V1Roster.REV5_MODELS.keys():
         if not _v1_far_bindings.has(id):
             _last_error="Missing shared expansion static geometry: "+id
             _v1_far_bindings.clear()

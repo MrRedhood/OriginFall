@@ -14,7 +14,7 @@ func run()->void:
 	var visuals:=Visuals.new()
 	var spec:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(SPEC if FileAccess.file_exists(SPEC) else "res://tests/fixtures/city_prepared_dishes.json"))
 	check(spec.visuals.size()==28,"Exact reviewed dish cohort, no extra art aliases")
-	check(visuals.index.packs.size()==27,"Three bounded exact derivative atlases under icon pack cap")
+	check(visuals.index.packs.size()==28,"Four bounded exact derivative atlases under icon pack cap")
 	var used_rects:Dictionary={}
 	for rid in spec.visuals:
 		var id:String=spec.visuals[rid]

@@ -4,6 +4,8 @@ extends RefCounted
 ## remain in the workshop. No automatic technology grants from age alone.
 const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
+const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
+const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const Camp=preload("res://game/scripts/settler_camp.gd")
 const STARTER_SCHOOL:="BLD-000031" # historical communal hearth, open-air learning circle
 # Each level earns on one shared clock regardless of duplicate buildings.
@@ -37,7 +39,8 @@ const BRANCH_PURPOSE:={
 	"material":"Material-saving construction methods.",
 	"demolition":"Recovery of materials from completed buildings.",
 	"currency":"OriginCoin exchange mediums; settlements use goods and barter before currency.",
-	"lighting":"Fueled outdoor lighting and oil fixtures. Actual owned fuel supports visual night emission."
+	"lighting":"Fueled outdoor lighting and oil fixtures. Actual owned fuel supports visual night emission.",
+	"surface":"Finite surface-material worksites; actual local stock and named collection shifts."
 }
 const StockGroups=preload("res://game/scripts/settlement_stock_categories.gd")
 const SPECIAL:={"BLD-000873":"education_school","BLD-000874":"education_school","BLD-000875":"education_school","BLD-000883":"education_advanced","BLD-000884":"education_advanced","BLD-000885":"education_advanced","BLD-000801":"medicine_novice","BLD-000811":"medicine_novice","BLD-000871":"education_school","BLD-000872":"education_school","BLD-000881":"education_school","BLD-000882":"education_school","PBL-000046":"education_university","PBL-000047":"education_university","BLD-000921":"education_advanced","BLD-000922":"education_advanced","BLD-000923":"education_advanced","BLD-000924":"education_advanced","BLD-000925":"education_university","BLD-000926":"education_university","BLD-000927":"education_university","BLD-000864":"construction_organization","BLD-000865":"construction_organization","BLD-000869":"construction_mechanization","BLD-910003":"medicine_novice","BLD-000116":"medicine_novice","BLD-910009":"medicine_intermediate","BLD-000841":"medicine_intermediate","BLD-000821":"medicine_intermediate","PBL-000039":"medicine_advanced","PBL-000040":"medicine_advanced","PBL-000045":"education_school","BLD-910001":"education_advanced","BLD-910011":"education_advanced","BLD-910015":"education_university","BLD-000928":"education_university","BLD-000929":"education_university","PBL-000115":"agriculture_basic","PBL-000114":"agriculture_irrigated","PBL-000113":"agriculture_irrigated","PBL-000208":"agriculture_specialized","PBL-000209":"agriculture_specialized","PBL-000119":"agriculture_specialized","BLD-000036":"safety_watch","BLD-920010":"safety_police"}
@@ -168,9 +171,16 @@ func bind(owner,catalog,base:Array)->void:
 		lighting.methods=["Build actual funded outdoor fire fixtures. Each lit night consumes owned fuel."];_tag(lighting,"Lighting")
 		var oil:=_node("outdoor_oil_lighting","Outdoor Oil Lighting",ages.find("Bronze Age"),5,"outdoor_lighting")
 		oil.methods=["Fund actual oil lanterns with owned sesame oil. No electricity or automatic fuel."];_tag(oil,"Lighting")
+	if not owner.definition("BLD-001703").is_empty():
+		var surface:=_node("surface_collection","Specialized Surface Collection",ages.find("Neolithic"),3)
+		surface.methods=["Work a selected finite local geological source using available willing named collectors. No deep mining."];_tag(surface,"Materials")
 	for d in owner.definitions():
 		var rank:=maxi(0,ages.find(Camp.required(d,ages,true)))
 		var gate:String=SPECIAL.get(d.id,"")
+		if SnackCatalog.has(str(d.id)):
+			gate=SnackCatalog.gate(str(d.id))
+			_node(gate,str(ages[rank])+" Food",rank,3+rank*2)
+		if SurfaceCatalog.has(str(d.id)) and "research.surface_collection" in d.techs:gate="surface_collection"
 		if Lights.has(str(d.id)):
 			if "research.outdoor_oil_lighting" in d.techs:gate="outdoor_oil_lighting"
 			elif "research.outdoor_lighting" in d.techs:gate="outdoor_lighting"

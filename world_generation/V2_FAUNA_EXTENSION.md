@@ -10,13 +10,13 @@ seeded terrain fails habitat checks. The original archive is preserved.
 
 ## Save and startup contract
 
-* `configure_virtual(seed,side_m,fauna_revision=0)`: revisions 1, 2 and 3 are supported
+* `configure_virtual(seed,side_m,fauna_revision=0)`: revisions 1–5 are supported
   only for the 1,500,000 m V2 world. Revision 0 is the unchanged default
   for direct compatibility/test callers. The initial extension started new V2 worlds with
   revision 1; revision 2 supersedes this for new games (see below).
 * The existing ecology snapshot field `v1_fauna_roster_sha256` selects the
   exact policy before ecology initialization; `revision_for_saved_digest`
-  returns 0, 1, 2, 3, or -1 (unknown). The original revision-0 digest and historical
+  returns 0–5, or -1 (unknown). The original revision-0 digest and historical
   population are not rewritten.
 * Loading the wrong revision is rejected before mutating ecological state.
   There is no automatic upgrade of existing saved worlds.
@@ -276,3 +276,63 @@ legacy source preexistence, and failure for a tampered or missing descriptor.
 Revision 4: 62 selection IDs, 76 total lifecycle model IDs (66 original
 primary +10 dedicated juvenile). 90 original primary and 22 dedicated
 juvenile visuals remain outside the mobile roster.
+
+## Revision 5: verified original compact fish-school and honeybee cohorts
+
+Revision 5 introduces just two existing nonfictional cohort models from one
+already-authored shared pack, `Priority_Ecology_Final.glb`. Existing
+freshwater and warm vegetated-land habitat rules, cohort identity and biology
+remain the only authorities. The exact revision-5 digest is
+`3b666cafd716a89fc0de70d5b4e566bb9e2c8bb0e8ea04bf98afc4f3aff1f3d7`.
+Previous save-policy digests 0–4 are unaffected. Revision 5 can be selected
+only for a V2 world, and old snapshots are never silently upgraded.
+
+| ID | Existing model | R1 tris | R2 tris | Habitat sites / actual normal spawned |
+|---|---|---:|---:|---:|
+| PAN-000059 | Wild river fish school | 456 | 150 | 248 / 4 |
+| PAN-000060 | Honeybee colony and hive | 172 | 100 | 1932 / 4 |
+
+The existing river-fish freshwater-depth and bee warm-vegetated-land rules
+admit the two models only where actual seeded habitat permits. Their
+represented population remains one bounded ecological cohort record (the
+existing 1–12 represented count) and does not create human citizens or
+multiple actor identities. The existing model approximations are retained;
+this does not add new detailed pollination, honey production or biological
+claims.
+
+Both authored R2 roles already meet the cap. Blender 4.3.2 geometry verifier
+reports `existing_verified` for both (zero degenerate triangles, invalid
+skin vertices or bad UV accessors). R1 and R2 have no skin; the V2 renderer
+uses actual static MultiMeshes. The exact original GLB is the actual mobile
+staged payload, 2,627,120 bytes, SHA-256
+`9839c3396e341366f23edf19e2c50b4e072cbc94a7929327210f77008207771d`.
+Both original 1024×1024 PNG atlases satisfy the atlas cap; the texture
+pipeline independently preserves the exact GLB hash/bytes. No derivative
+geometry file or fake overlay is emitted. The dedicated rev5 descriptor
+permits only this exact verified original source, IDs and hash.
+
+Current V1 stage canonical raw GLB payload: 253,397,236 bytes,
+145 packs (prior 250,770,116 B /144 packs). Existing 300 MiB/240
+core cap and 360 MiB source cap remain unchanged. The integrated legacy
+selection already contains the exact same original pack (one of 205 packs);
+zero additional GLB bytes against its 421 MiB bound. This adds just one lazy
+compact pack and does not raise any runtime cache or active entity limit.
+
+Actual tests:
+
+- `verify_v2_fauna_revision5.gd`: **3,461/3,461** across the same three
+  real virtual world seeds, exact old/new digest selection, actual normal
+  fish and bee cohort admission, seven completed game days with actual
+  plant stock and 256-unit work limits, preserved represented counts and
+  deterministic snapshot round trips, atomic cross-revision rejection.
+- `verify_v2_shared_fauna_render.gd`: **573/573** exact imported
+  original/derivative pack checks for all 44 extension roles, including
+  real fish/bee R1/R2/R1 changes and one bounded instance per cohort.
+- `test_v5_fauna_stage.py`: **2/2** exact source staging and fail-closed
+  tampered/missing original descriptor; previous stage test 2/2 and
+  existing texture pipeline 7/7.
+
+Revision 5: 64 selection IDs and 78 lifecycle model IDs (68 primary +
+10 dedicated juvenile). The other 88 primary and 22 dedicated juvenile
+visuals remain outside the current mobile roster. Physical Android
+performance and production-level scientific ecology remain unverified.

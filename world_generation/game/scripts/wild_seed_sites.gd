@@ -18,10 +18,14 @@ const FIELD12_REVISION:=12
 const FIELD12_POLICY:="virtual_specialty_field_propagule_empty_extension_v1"
 const FIELD12_CHANCE:=.09
 const FIELD12_STOCK:=["sweet_potato_tuber","cassava_stem_cutting","yam_tuber","parsnip_seed","leek_seed","kale_seed","squash_seed","okra_seed","sugar_beet_seed","pineapple_crown","turmeric_rhizome","saffron_crocus_corm","coriander_seed","dill_seed","lupin_seed","vetiver_slip"]
-const ALL_STOCK:=ORIGINAL_STOCK+EXTENDED_STOCK+VEGETABLE_STOCK+FIELD12_STOCK
+const ORCHARD_REVISION:=13
+const ORCHARD_POLICY:="virtual_perennial_orchard_propagule_empty_extension_v1"
+const ORCHARD_CHANCE:=.085
+const ORCHARD_STOCK:=["peach_pit","plum_pit","apricot_pit","cherry_pit","orange_seed","lemon_seed","lime_seed","pomegranate_seed","mango_seed"]
+const ALL_STOCK:=ORIGINAL_STOCK+EXTENDED_STOCK+VEGETABLE_STOCK+FIELD12_STOCK+ORCHARD_STOCK
 
 static func stock_for_revision(revision:int)->Array:
-	return ALL_STOCK if revision>=FIELD12_REVISION else ORIGINAL_STOCK+EXTENDED_STOCK+VEGETABLE_STOCK if revision>=VEGETABLE_REVISION else ORIGINAL_STOCK+EXTENDED_STOCK
+	return ALL_STOCK if revision>=ORCHARD_REVISION else ORIGINAL_STOCK+EXTENDED_STOCK+VEGETABLE_STOCK+FIELD12_STOCK if revision>=FIELD12_REVISION else ORIGINAL_STOCK+EXTENDED_STOCK+VEGETABLE_STOCK if revision>=VEGETABLE_REVISION else ORIGINAL_STOCK+EXTENDED_STOCK
 
 
 static func enabled(world)->bool:
@@ -131,6 +135,26 @@ static func _field12_options(base:Dictionary)->Array[String]:
 				if id not in out:out.append(id)
 	return out
 
+const ORCHARD_RULES=[
+	[[2,4],6.0,29.0,.30,["peach_pit","plum_pit","cherry_pit"]],
+	[[2,4,5],8.0,32.0,.26,["apricot_pit","pomegranate_seed"]],
+	[[1,2,5,11,14],15.0,35.0,.32,["orange_seed","lemon_seed"]],
+	[[1,5,11,14],17.0,36.0,.36,["lime_seed","mango_seed"]]
+]
+static func orchard_contract()->Dictionary:
+	return {"revision":ORCHARD_REVISION,"policy":ORCHARD_POLICY,"chance":ORCHARD_CHANCE,"cell_m":CELL_M,"capacity":[1,4],"rules":ORCHARD_RULES}
+static func _orchard_options(base:Dictionary)->Array[String]:
+	if base.get("water","none")!="none" or int(base.get("ocean",0))>0:return []
+	var biome:=int(base.get("biome",-1));var temperature:=float(base.get("temp",-100));var wet:=float(base.get("moisture",0))
+	if not is_finite(temperature) or not is_finite(wet):return []
+	var out:Array[String]=[]
+	for rule in ORCHARD_RULES:
+		if biome in rule[0] and temperature>=rule[1] and temperature<=rule[2] and wet>=rule[3]:
+			for id in rule[4]:
+				if id not in out:out.append(id)
+	return out
+
+
 static func definition(world,id:String)->Dictionary:
 	if not enabled(world) or id.length()>96:return {}
 	var parts:=id.split(":")
@@ -156,7 +180,12 @@ static func definition(world,id:String)->Dictionary:
 	if world.has_method("flora_revision") and int(world.flora_revision())>=FIELD12_REVISION:
 		field12_sig=(FIELD12_POLICY+":"+id).sha256_text()
 		field12_hit=float(field12_sig.substr(0,8).hex_to_int())/4294967296.0<FIELD12_CHANCE
-	if not old_hit and not extra_hit and not vegetable_hit and not field12_hit:return {}
+	var orchard_sig:=""
+	var orchard_hit:=false
+	if world.has_method("flora_revision") and int(world.flora_revision())>=ORCHARD_REVISION:
+		orchard_sig=(ORCHARD_POLICY+":"+id).sha256_text()
+		orchard_hit=float(orchard_sig.substr(0,8).hex_to_int())/4294967296.0<ORCHARD_CHANCE
+	if not old_hit and not extra_hit and not vegetable_hit and not field12_hit and not orchard_hit:return {}
 	var pt:Array=world.from_global_meters(minf((float(x)+0.5)*CELL_M,side-0.5),minf((float(z)+0.5)*CELL_M,side-0.5))
 	if pt.size()!=2:return {}
 	var base:Dictionary=world.sample_base(float(pt[0]),float(pt[1]),180)
@@ -172,6 +201,9 @@ static func definition(world,id:String)->Dictionary:
 	if options.is_empty() and field12_hit:
 		options=_field12_options(base)
 		signature=field12_sig;policy=FIELD12_POLICY
+	if options.is_empty() and orchard_hit:
+		options=_orchard_options(base)
+		signature=orchard_sig;policy=ORCHARD_POLICY
 	if options.is_empty():return {}
 	var ix:=clampi(floori(float(signature.substr(8,8).hex_to_int())/4294967296.0*options.size()),0,options.size()-1)
 	var capacity:=1+clampi(floori(float(signature.substr(16,8).hex_to_int())/4294967296.0*4.0),0,3)

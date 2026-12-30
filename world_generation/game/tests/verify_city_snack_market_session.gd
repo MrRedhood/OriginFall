@@ -1,0 +1,36 @@
+extends "res://game/tests/verify_city_communal_leisure_session.gd"
+const Shops=preload("res://game/scripts/city_snack_market_catalog.gd")
+func run()->void:
+	var w:=Virtual.new();ck(w.configure_virtual(20261230,1500000,0,9),"Actual seeded V2 terrain")
+	var e:=Ecology.new();ck(e.initialize(w,Plants.new(w.world_seed)),"Actual ecology authority")
+	var s:=Session.new();ck(s.configure(w) and s.ensure_gathering(e),"Actual V2 full configured workshop")
+	var count:int=s.definitions.records.size();var prior_count:=count-4
+	ck(count==727 and prior_count==723 and 723 in s.definitions.compatible_prefix_counts and s.definitions.records.slice(prior_count,count).map(func(d):return d.id)==Shops.IDS,"Exact previous catalog prefix plus four markets")
+	var camp:=_safe_camp(w)
+	ck(not camp.is_empty() and s.found_camp(camp[0],camp[1]) and s.snack_market!=null and not s.money.active(),"Actual 30-person barter-era arrival")
+	if camp.is_empty():quit(1);return
+	var prior:Dictionary=s.definitions.duplicate(true);prior.records.resize(prior_count);prior.compatible_prefix_counts=prior.compatible_prefix_counts.filter(func(n):return n<prior_count)
+	var old_owner:=Construction.new();var old_stock:=Stock.new(s.catalog)
+	ck(old_stock.restore(s.production.snapshot()) and old_owner.configure(w,old_stock,prior,0,2),"Exact earlier construction owner")
+	old_owner.assign_camp(camp)
+	var old:Dictionary=_checkpoint(w,s,e);old.erase("snack_market");old.construction.catalog_fingerprint=old_owner.catalog_fingerprint()
+	var migrated:Dictionary=s.load_snapshot(JSON.parse_string(JSON.stringify(old,"",true,true)))
+	ck(not migrated.is_empty() and s.snack_market.synchronized(0) and s.snack_market.expected_money_receipts().is_empty(),"Previous exact 723-catalog save without market migrates without invented coins, staff or stock")
+	if migrated.is_empty():quit(1);return
+	e=migrated.ecology
+	day_to(e,s,1)
+	ck(s.synchronized(1) and s.snack_market.synchronized(1) and s.snack_market.sales_on_day(1).is_empty() and not s.money.active(),"Actual complete first barter-era day, no fabricated market")
+	var current:=_checkpoint(w,s,e)
+	ck(current.has("snack_market") and not current.citizen_money.has("market_payments") and int(current.citizen_money.schema)<7 and int(current.citizen_careers.schema)<6,"Current no-market checkpoint retains established older money/career schema")
+	var restored:Dictionary=s.load_snapshot(JSON.parse_string(JSON.stringify(current,"",true,true)))
+	ck(not restored.is_empty() and s.snack_market.snapshot()==current.snack_market and s.money.audit().valid,"Actual current complete JSON checkpoint exact restore")
+	if restored.is_empty():quit(1);return
+	e=restored.ecology;day_to(e,s,2)
+	var target:=_checkpoint(w,s,e)
+	var replay:Dictionary=s.load_snapshot(current)
+	ck(not replay.is_empty(),"Exact current checkpoint replay")
+	if replay.is_empty():quit(1);return
+	e=replay.ecology;day_to(e,s,2)
+	ck(JSON.stringify(_checkpoint(w,s,e),"",true,true)==JSON.stringify(target,"",true,true) and s.production.audit().valid and s.money.audit().valid,"Actual deterministic full next-day continuation")
+	print("CITY_SNACK_MARKET_SESSION_QA checks=",checks," failures=",failures," predecessor=",prior_count," active=",count)
+	quit(1 if failures else 0)

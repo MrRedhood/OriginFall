@@ -18,6 +18,15 @@ from pathlib import Path
 # All timeouts include any engine/world initialization and are adjustable only
 # through the global bounded multiplier. Tests retain their own inner deadlines.
 CORE = {
+    'game/tests/verify_virtual_region_scale.gd': ('VIRTUAL_REGION_SCALE_QA ', 180),
+    'game/tests/verify_city_snack_market_session.gd': ('CITY_SNACK_MARKET_SESSION_QA ', 360),
+    'game/tests/verify_city_snack_market.gd': ('CITY_SNACK_MARKET_QA ', 360),
+    'game/tests/verify_city_surface_worksites.gd': ('CITY_SURFACE_WORKSITE_QA ', 360),
+    'game/tests/verify_city_surface_worksites_session.gd': ('CITY_SURFACE_WORKSITE_SESSION_QA ', 360),
+    'game/tests/verify_city_rev12_stock_visual_links.gd': ('CITY_REV12_STOCK_VISUAL_LINKS_QA ', 360),
+    'game/tests/verify_city_food_ordinary_stock.gd': ('CITY_FOOD_ORDINARY_STOCK_QA ', 360),
+    'game/tests/verify_perennial_orchards_rev13.gd': ('PERENNIAL_ORCHARD_QA ', 360),
+    'game/tests/verify_v2_fauna_revision5.gd': ('V2_FAUNA_REVISION5_QA ', 360),
     'game/tests/verify_city_practical_school_session.gd': ('CITY_PRACTICAL_SCHOOL_SESSION_QA ', 360),
     'game/tests/verify_city_rev11_stock_visual_links.gd': ('CITY_REV11_STOCK_VISUAL_LINKS_QA ', 360),
     'game/tests/verify_city_practical_schools.gd': ('CITY_PRACTICAL_SCHOOLS_QA ', 360),
