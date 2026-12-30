@@ -341,6 +341,9 @@ func run()->void:
 	check(scene.workshop.safety.view().guard_count==2 and scene.workshop.safety.view().police_count==0,"Actual starting day has two guards and no unresearched police")
 	check(scene._visible_region_status().contains("Public safety") and scene.workshop.safety.view().risk_permille<350,"World status displays staffing and actual theft deterrence")
 	check(scene.workshop.careers.synchronized(scene._current_game_day()) and scene.workshop.careers.view().current_counts.guard==scene.workshop.safety.view().guard_count,"Career owner reflects actual staffed guard shifts")
+	var finance:Dictionary=scene.workshop.money.view()
+	check(finance.valid and finance.total==12000 and finance.accounts==30 and finance.last_totals.wages_paid==3*scene.workshop.safety.view().guard_count,"Real guard shifts earn salary from conserved finite treasury")
+	check(scene._visible_region_status().contains("Settlement finances"),"World status displays actual money ledger")
 	var research_view:Dictionary=scene.workshop.research_view()
 	print("ORIGINFALL_V2_RESEARCH families=",research_view.node_count," branches=",research_view.branch_count," gated_buildings=",scene.workshop.research.gates.size())
 	check(research_view.catalog_valid and research_view.node_count>0 and research_view.max_nodes==20000 and research_view.max_branches==500,"Live research catalog and bounded expansion capacity")
@@ -352,7 +355,7 @@ func run()->void:
 	if saved.code=="payload":
 		var view:Dictionary=saved.data.view
 		check(not C.to_meters(view.virtual_position).is_empty() and str(view.virtual_region_state.seed)==str(SEED),"canonical coordinate and equation checkpoint persisted")
-		check(view.has("city_journal") and view.has("city_calendar_credit") and saved.data.has("research") and saved.data.has("citizen_careers") and saved.data.has("citizen_education"),"Journal, accelerated clock credit, research, careers and education persisted")
+		check(view.has("city_journal") and view.has("city_calendar_credit") and saved.data.has("research") and saved.data.has("citizen_careers") and saved.data.has("citizen_education") and saved.data.has("citizen_money"),"Journal, accelerated clock credit, research, careers, education and money persisted")
 		var bad_research:Dictionary=saved.data.duplicate(true);bad_research.research.spent=999
 		check(scene.workshop.load_snapshot(bad_research).is_empty(),"Invalid research point balance rejected atomically")
 		var malformed:Dictionary=saved.data.duplicate(true)
@@ -455,7 +458,7 @@ func run()->void:
 				check(await wait_for(func():return reopened.workshop_save=="",30000),"Extinct world saved")
 				var final_save:=Workshop._read_verified_payload(path)
 				var final_restored:Dictionary=reopened.workshop._restore_validated(final_save.data) if final_save.code=="payload" else {}
-				check(not final_restored.is_empty() and final_restored.survival.living_count()==0 and final_restored.construction.crew_capacity()==0 and final_restored.safety.last_day==reopened._current_game_day(),"Death and safety state remain exact through actual checksummed save restoration")
+				check(not final_restored.is_empty() and final_restored.survival.living_count()==0 and final_restored.construction.crew_capacity()==0 and final_restored.safety.last_day==reopened._current_game_day() and final_restored.money.view().valid and final_restored.money.view().accounts==30,"Death, safety and money state remain exact through actual checksummed save restoration")
 
 	if ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1":
 		# A checksummed legacy metadata fixture must be protected, not

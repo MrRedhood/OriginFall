@@ -1347,6 +1347,10 @@ func _visible_region_status()->String:
 	if workshop!=null and workshop.education!=null:
 		var study:Dictionary=workshop.education.view();summary+="\n\nEducation • last day %d"%int(study.day)
 		for tier in study.tiers:summary+="\n%s: %d attending, %d graduated"%[str(tier).capitalize(),int(study.tiers[tier].attending),int(study.tiers[tier].graduates)]
+	if workshop!=null and workshop.money!=null:
+		var finances:Dictionary=workshop.money.view()
+		var today:Dictionary=finances.last_totals
+		summary+="\n\nSettlement finances (credits) • day %d\nTreasury: %d · private wallets: %d\nWages paid: %d · living costs paid: %d · unpaid living costs: %d\nPublic money misconduct: %d cases · %d recovered · %d outstanding"%[int(finances.day),int(finances.treasury),int(finances.private_total),int(today.get("wages_paid",0)),int(today.get("living_cost_paid",0)),int(today.get("living_cost_unpaid",0)),int(finances.misconduct_cases),int(finances.recovered),int(finances.outstanding_diverted)]
 	return summary
 
 func _inspect_candidates()->Array:
@@ -1403,6 +1407,9 @@ func inspect_screen(pos:Vector2)->Dictionary:
 			observed["Education completed"]=", ".join(graduations) if not graduations.is_empty() else "None recorded"
 			if int(learning.dropout_day)>0 and int(learning.resume_day)==0:observed["Study status"]="Dropped out"
 			elif learning.next_tier!="complete":observed["Next study stage"]=str(learning.next_tier).capitalize()
+		if workshop!=null and workshop.money!=null:
+			var wallet:Dictionary=workshop.money.profile(str(hit.id))
+			observed["Personal credits"]=int(wallet.balance);observed["Wages (last day)"]=int(wallet.last_income);observed["Wages (lifetime)"]=int(wallet.total_income);observed["Living costs (last day)"]=int(wallet.last_living_cost)
 	elif hit.kind=="building" and workshop!=null:
 		var state:Dictionary=workshop.construction.progress(hit.id)
 		observed={"Construction status":state.get("status","unknown"),"Current stage":state.get("stage_name",""),"Labor":"%d / %d"%[int(state.get("labor_done",0)),int(state.get("labor_total",0))],"Condition":"%.1f%%"%float(state.get("condition_percent",0))}
@@ -1820,6 +1827,8 @@ func _city_journal_tick()->void:
 			for event in workshop.education.report_since(prior_day,workshop.survival):city_journal.record(int(event.day),str(event.text),"event")
 		if workshop.careers!=null:
 			for event in workshop.careers.report_since(prior_day):city_journal.record(int(event.day),str(event.text),"event")
+		if workshop.money!=null:
+			for event in workshop.money.report_since(prior_day,workshop.survival):city_journal.record(int(event.day),str(event.text),"event")
 		if workshop.gathering!=null:
 			var ecology=workshop.gathering.ecology
 			for hunt in ecology.hunting_state.records.values():
