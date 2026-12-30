@@ -1,0 +1,216 @@
+{
+  "baseline": "9472efce1a22c5bee10be250eb228207fc0b7312",
+  "scope": "Combined Phase4 core local actual imported legacy stage. One mistaken test path tests/verify_save_recovery.gd was corrected to exact game/tests path and passed; no production or test change. Non-counter suites still passed exit0; optional reference-enabled stage independently verified by agent. No physical Android claims.",
+  "suites": [
+    {
+      "suite": "verify_asset_connections",
+      "passed": true,
+      "explicit_assertions": 5275,
+      "marker": "ASSET_CONNECTIONS_QA checks=5275 failures=0 counts={\"build\":813,\"living\":333,\"reference\":2750,\"stock\":377,\"transport\":2}",
+      "log_sha256": "6d3b026b77dcb59c6fe2994acede999eabde3f3e5c27ef005204521206f1b490"
+    },
+    {
+      "suite": "verify_city_blueprint_planning",
+      "passed": true,
+      "explicit_assertions": 280,
+      "marker": "CITY_BLUEPRINT_PLANNING_QA checks=280 failures=0 plans=9 state_hash=c03bec4ebecbc7b8294ef2be3c62d91a4295d1e613dfd1e44c8d9bab784706be",
+      "log_sha256": "9842096058e0da00450bd54fc5c2339c6dc4a4362116088da3bcb9b3b052ef98"
+    },
+    {
+      "suite": "verify_city_blueprint_session",
+      "passed": true,
+      "explicit_assertions": 21,
+      "marker": "CITY_BLUEPRINT_SESSION_QA checks=21 failures=0 plans=4 saved_hash=10d26aee6947c97e6533a30eca2d0f3e5b25945b471e1e195ce978e0c2a9b913 replay_hash=85b2751399c4ec305f6b4a07370cb9f08ddaf988f4fcbf431833c8ed61e26093",
+      "log_sha256": "cff8368a315c859253c6ec6594dd5982891d499f1c84f030da273ed9ac40a2f2"
+    },
+    {
+      "suite": "verify_city_citizen_families",
+      "passed": true,
+      "explicit_assertions": 59,
+      "marker": "CITY_CITIZEN_FAMILIES_QA checks=59 failures=0 births=1 first_birth=366 pregnant=0",
+      "log_sha256": "e567b50704f5fdd0b49f5085983dd49e161fca8e75d2c5c60b44826f801a81f4"
+    },
+    {
+      "suite": "verify_city_citizen_money",
+      "passed": true,
+      "explicit_assertions": 1530,
+      "marker": "CITY_MONEY_QA checks=1530 failures=0",
+      "log_sha256": "32a57e9f653d546572bbf129242469b627bf5209c6ab2ce01b077229473f61f5"
+    },
+    {
+      "suite": "verify_city_citizen_survival",
+      "passed": true,
+      "explicit_assertions": 206,
+      "marker": "CITY_CITIZEN_SURVIVAL_QA checks=206 failures=0",
+      "log_sha256": "1d168d65562dd7b3fac535098dbb7d471b6687690868209bba9596695263c26f"
+    },
+    {
+      "suite": "verify_city_crisis",
+      "passed": true,
+      "explicit_assertions": 857,
+      "marker": "CITY_CRISIS_QA checks=857 failures=0",
+      "log_sha256": "dd918416836820296f99eed2e1bfdc939a77ab7a3cfece53ea5a5186869cf82c"
+    },
+    {
+      "suite": "verify_city_crisis_session",
+      "passed": true,
+      "explicit_assertions": 14,
+      "marker": "CITY_CRISIS_SESSION_QA checks=14 failures=0 day=3 digest=cc05ac8e6f399769acc67980f4e1c33bbbfa3870c68295b94fcaf938f25f6770",
+      "log_sha256": "63d0d6dd9cbe47fe5520cb96796ecb86071d0c6fd3ebf2dcb2e119ea20168549"
+    },
+    {
+      "suite": "verify_city_crop_weather",
+      "passed": true,
+      "explicit_assertions": 41,
+      "marker": "CITY_CROP_WEATHER_QA checks=41 failures=0",
+      "log_sha256": "5e56cd787f9bd6ab1350a51fc1bf63aafed62d62832a56ec48a2aa6cc84894e5"
+    },
+    {
+      "suite": "verify_city_haul_panel",
+      "passed": true,
+      "explicit_assertions": 66,
+      "marker": "CITY_HAUL_PANEL_QA checks=66 failures=0",
+      "log_sha256": "8b5920c9fde7cd368189a1fc99de9dcbc041614b5d42056dffea9d43ebc4f85f"
+    },
+    {
+      "suite": "verify_city_haul_presenter",
+      "passed": true,
+      "explicit_assertions": 229,
+      "marker": "CITY_HAUL_PRESENTER_QA checks=229 failures=0",
+      "log_sha256": "0487fa7b02d295e1e55b4097753c764221f71b47175a906cac480c7c7841caa3"
+    },
+    {
+      "suite": "verify_city_legacy_migrations",
+      "passed": true,
+      "explicit_assertions": 1833,
+      "marker": "CITY_LEGACY_MIGRATION_QA checks=1833 failures=0",
+      "log_sha256": "a681f7c872710a972c0fde09ed9230c4612d6e0ba8b8a7cbc1b1be887bff5d7f"
+    },
+    {
+      "suite": "verify_city_local_haul",
+      "passed": true,
+      "explicit_assertions": 149,
+      "marker": "CITY_LOCAL_HAUL_QA checks=149 failures=0 endpoints=2 carriers=2 jobs=4 completed_vehicles=2",
+      "log_sha256": "a9719f682a45f7907b1e5f9f9ac6107a8d10ba8bd9f742876f9842d414112fa4"
+    },
+    {
+      "suite": "verify_city_planning_ui",
+      "passed": true,
+      "explicit_assertions": 31,
+      "marker": "CITY_PLANNING_UI_QA checks=31 failures=0",
+      "log_sha256": "4566dc2a519da0f38bb3219901e3f27b9ee21dcad29e79f84829116dfe168595"
+    },
+    {
+      "suite": "verify_city_playability",
+      "passed": true,
+      "explicit_assertions": 13577,
+      "marker": "CITY_PLAYABILITY_QA checks=13577 failures=0 counts={\"buildings\":{\"playable\":815,\"reference_only\":1545},\"recipes\":{\"playable\":742,\"reference_only\":100},\"research\":{\"playable\":87,\"reference_only\":6},\"resources\":{\"playable\":848,\"reference_only\":1733},\"technology_tokens\":{\"playable\":27,\"reference_only\":11}} source_chain=611 manifest_sha256=dce73e9ae6efd26486f3e64c96572306754fe849971b01385ae80aead3408d8f",
+      "log_sha256": "22a325f67e958df193186c597ad141a9733e00494928505bed1d977fc7471c1c"
+    },
+    {
+      "suite": "verify_city_regional_haul",
+      "passed": true,
+      "explicit_assertions": 120,
+      "marker": "CITY_REGIONAL_HAUL_QA checks=120 failures=0",
+      "log_sha256": "3f08e3d98d825a60adb371d82a38af2219b8bf6569c5cd664a3843462577367b"
+    },
+    {
+      "suite": "verify_city_regional_session",
+      "passed": true,
+      "explicit_assertions": 26,
+      "marker": "CITY_REGIONAL_SESSION_QA checks=26 failures=0",
+      "log_sha256": "444734b772a6a7376fa787cc9f8ea7854128172988008ae3bcbcb43d06d46de1"
+    },
+    {
+      "suite": "verify_city_resource_supply_coverage",
+      "passed": true,
+      "explicit_assertions": 280,
+      "marker": "CITY_RESOURCE_SUPPLY_QA checks=280 failures=0 routes={ \"available\": 1, \"conditional_route\": 735, \"opening_supply_only\": 0, \"recipe_reference_only\": 57, \"reference_only\": 1788 }",
+      "log_sha256": "1c6f02fdcfde79c3682285fe72ec008e9ab96a12e9144fe625208df2558f2633"
+    },
+    {
+      "suite": "verify_city_tax_decision",
+      "passed": true,
+      "explicit_assertions": 33,
+      "marker": "CITY_TAX_DECISION_QA checks=33 failures=0 rate=70 wellbeing=51.0",
+      "log_sha256": "29eb9f267f11ba555c473dbee15f55a696f683ae364a3e84c8f20ee5149841a6"
+    },
+    {
+      "suite": "verify_city_tax_wellbeing",
+      "passed": true,
+      "explicit_assertions": 174,
+      "marker": "CITY_TAX_WELLBEING_QA checks=174 failures=0",
+      "log_sha256": "a5dbc29a0e914de0d139bb57c9b7878d97694f269c8b1e5f861792b475b9a999"
+    },
+    {
+      "suite": "verify_granite_margin_stock",
+      "passed": true,
+      "explicit_assertions": 50,
+      "marker": "GRANITE_MARGIN_QA checks=50 failures=0 site=SITE:20261230:43811966:87579011:granite capacity=8 collected=3",
+      "log_sha256": "9f127a130528722f13bc0acc7d8738c62c407e96074215716f830277e632d332"
+    },
+    {
+      "suite": "verify_lazy_world_guide",
+      "passed": true,
+      "explicit_assertions": 13,
+      "marker": "LAZY_GUIDE checks=13 failures=0 old_eager_usec=111419 hidden_bind_usec=39 resources=2581 recipes=842",
+      "log_sha256": "aa255fd634d0a76e31f6af2b3650d914764ea22a7b3ad5a44b557dbb4ed69389"
+    },
+    {
+      "suite": "verify_long_calendar",
+      "passed": true,
+      "explicit_assertions": null,
+      "marker": null,
+      "log_sha256": "f2f7a9f7d515bf18f543657033df2bc9e95bdc5db5c23f95ed254b2e83160b57"
+    },
+    {
+      "suite": "verify_optional_content_profiles",
+      "passed": true,
+      "explicit_assertions": 21,
+      "marker": "OPTIONAL_CONTENT_PROFILE_QA checks=21 failures=0 enabled=false groups=0 canonical_assets=4275",
+      "log_sha256": "89e0a9dea110d033072d087c3afe6b97f8dde6914205d19dd27324718eb9d65e"
+    },
+    {
+      "suite": "verify_production",
+      "passed": true,
+      "explicit_assertions": null,
+      "marker": null,
+      "log_sha256": "1b1b888d7695422b3261baa792fca03c31ec341e6a6e4c063a7e5beac277230e"
+    },
+    {
+      "suite": "verify_real_camera_gestures",
+      "passed": true,
+      "explicit_assertions": 54,
+      "marker": "REAL_CAMERA_GESTURES checks=54 failures=0",
+      "log_sha256": "b057298bf83e8ca4e16784fb1912c068d020dcd1bc86c1f0bc405d95fbc80224"
+    },
+    {
+      "suite": "verify_save_recovery",
+      "passed": true,
+      "explicit_assertions": 55,
+      "marker": "SAVE_RECOVERY_QA tested=55 errors=0 actual_tree=PLANT:20261227:50718072:40507732 actual_units=240 loose=10 first_sha=38295ba9dc66b023192b22084edc15d4292543faaf376f6932bae35dba13a31e second_sha=962be17c920635456d6a56c457a289f3c7bf8a6bee6f090a1a262a9ff937e5b3",
+      "log_sha256": "d93d335925b8b39c0d0a648b4dbd53a025a7fe11325fcac8624e40c47523027f"
+    },
+    {
+      "suite": "verify_virtual_game_entry",
+      "passed": true,
+      "explicit_assertions": 188,
+      "marker": "VIRTUAL_GAME_ENTRY_QA checks=188 failures=0 retained_detail_nodes=5 metrics={\"active_triangles\":68982,\"auto_quality\":false,\"background_regions\":{\"active_owned_regions\":1,\"addressable_regions\":22500,\"background_tick_usec\":10,\"coarse_regions\":0,\"day\":1,\"pending_day\":0,\"population\":30,\"regions\":1,\"resource_records\":0,\"routes\":0},\"background_tick_usec\":10,\"building_batches\":{\"active_triangles\":0,\"buckets\":0,\"instances\":0,\"surface_submissions\":0,\"updated_buckets\":0},\"calendar_target\":0,\"citizen_lod\":",
+      "log_sha256": "c9c66b523e2df7915cdabdae4e8955253bfa6d3831764bea9c1b32c4a33f9d35"
+    },
+    {
+      "suite": "verify_wild_seed_search",
+      "passed": true,
+      "explicit_assertions": 3091,
+      "marker": "WILD_SEED_SEARCH_QA checks=3091 failures=0 candidate_cells=2500 suitable=1299 discoveries=346 resource_types=40 quantity_variants=4 seed_differences=599",
+      "log_sha256": "bcdcdadb13bdd12095678d65aa5119774b5d4f4e7a8f9c05307f581061bf6672"
+    },
+    {
+      "suite": "verify_world_hud_layout",
+      "passed": true,
+      "explicit_assertions": 751,
+      "marker": "WORLD HUD LAYOUT checks=751 failures=0 sizes=[{\"clock\":[503.0,546.0,188.0,48.0],\"construction\":[560.0,128.0,390.0,410.0],\"hud_bottom\":120.0,\"size\":[960,600]},{\"clock\":[755.714294433594,666.0,210.428588867188,48.0],\"construction\":[880.0,128.0,390.0,530.0],\"hud_bottom\":120.0,\"size\":[1280,720]},{\"clock\":[411.571441650391,446.0,165.142852783203,48.0],\"construction\":[400.0,128.0,390.0,310.0],\"hud_bottom\":120.0,\"size\":[800,500]},{\"clock\":[423.0,372.0,168.0,48.0],\"construction\":[320.0,128.0,390.0,236.0",
+      "log_sha256": "0d5610636c426a1f781d57c389fa7aedb8743ba43d0d79efd78a92fab78d6115"
+    }
+  ]
+}

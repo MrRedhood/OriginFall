@@ -5,7 +5,9 @@ extends RefCounted
 ## remains reserved until completion, so cancellation never teleports cargo.
 ## This service consumes only willing named workers offered by the daily owner.
 const Assets=preload("res://game/scripts/city_haul_catalog.gd")
+const Regional=preload("res://game/scripts/city_regional_route.gd")
 const SCHEMA:=1
+const REGIONAL_SCHEMA:=2
 const MAX_DAY:=40000000
 const MAX_VEHICLES:=64
 const MAX_JOBS:=2048
@@ -15,6 +17,8 @@ const MAX_HISTORY:=32768
 const REACH:=160.0
 const ASSEMBLY_PREFIX:="haul:assembly:"
 const CARGO_PREFIX:="haul:cargo:"
+const LOSS_PREFIX:="haul:loss:"
+const MAX_ENDPOINT_VIEWS:=64
 var world
 var stock
 var owner
@@ -30,6 +34,14 @@ var _history_by_worker:Dictionary={}
 # Derived bounded lists; ordinary work does not scan completed job history.
 var _assembling:Array[String]=[]
 var _active_jobs:Array[String]=[]
+var _regional_completed_by_day:Dictionary={}
+# Derived immutable-corridor cache and endpoint index. No world stock or
+# authoritative route state is duplicated here.
+var _regional_corridors:Dictionary={}
+var _corridor_cache:Dictionary={}
+var _corridor_order:Array[String]=[]
+var _endpoint_count:=-1
+var _endpoint_ids:Array[String]=[]
 
 func _init(w,p,c,cache)->void:
 	world=w;stock=p;owner=c;storage=cache
@@ -50,14 +62,10 @@ func _vehicle_id(serial:int)->String:return "CARRIER-%08d"%serial
 func _job_id(serial:int)->String:return "HAUL-%08d"%serial
 func _assembly_receipt(serial:int)->String:return ASSEMBLY_PREFIX+"%08d"%serial
 func _cargo_receipt(serial:int)->String:return CARGO_PREFIX+"%08d"%serial
+func _loss_receipt(serial:int)->String:return LOSS_PREFIX+"%08d"%serial
 func _active_status(status:String)->bool:return status in ["queued","outbound","returning"]
 func needs_workers()->bool:
-	if worker_history.size()>=MAX_HISTORY:return false
-	for v in vehicles.values():
-		if v.status=="assembling":return true
-	for row in jobs.values():
-		if _active_status(str(row.status)):return true
-	return false
+	return worker_history.size()<MAX_HISTORY and (not _assembling.is_empty() or not _active_jobs.is_empty())
 func _active_count()->int:return _active_jobs.size()
 func _site(id:String,working:bool=true)->Dictionary:
 	var b:Dictionary=owner.get_instance(id)
@@ -124,30 +132,129 @@ func cancel_assembly(id:String,lat:float,lon:float,day:int)->Dictionary:
 	row.status="cancelled";row.cancelled_day=day;_assembling.erase(id)
 	return {"ok":true,"replayed":false}
 
-func haul_quote(source:String,destination:String,lot_id:String,vehicle_id:String,lat:float,lon:float,day:int)->Dictionary:
+func _regional_geometry(a:Dictionary,b:Dictionary)->Dictionary:
+	var geometry:=Regional.endpoints(world,a,b)
+	if geometry.is_empty():return {}
+	var first:Dictionary=a if str(a.id)<str(b.id) else b
+	var second:Dictionary=b if first==a else a
+	var key:String=str(geometry.corridor)+":"+JSON.stringify([first.lat,first.lon,second.lat,second.lon],"",true,true)
+	if not _corridor_cache.has(key):
+		var surveyed:=Regional.corridor(world,a,b)
+		_corridor_cache[key]=int(surveyed.get("roughness_permille",-1))
+		_corridor_order.append(key)
+		if _corridor_order.size()>Regional.MAX_CORRIDORS:
+			_corridor_cache.erase(_corridor_order.pop_front())
+	var roughness:int=_corridor_cache[key]
+	if roughness<0:return {}
+	geometry["roughness_permille"]=roughness
+	return geometry
+
+func _regional_pair_load(pair:String)->int:
+	var count:=0
+	for id in _active_jobs:
+		if jobs[id].get("regional",{}).get("pair","")==pair:count+=1
+	return count
+
+func _speed(row:Dictionary,spec:Dictionary)->int:
+	return int(row.get("regional",{}).get("speed_m",spec.travel_m))
+
+func _route_open(row:Dictionary,a:Dictionary,b:Dictionary,spec:Dictionary,day:int)->bool:
+	if not row.has("regional"):return _dry_route(a,b,day)
+	var geometry:=_regional_geometry(a,b)
+	if geometry.is_empty() or geometry.corridor!=row.regional.corridor or int(geometry.distance_m)!=int(row.distance_m) or int(geometry.roughness_permille)!=int(row.regional.roughness_permille):return false
+	var speed:=_speed(row,spec)
+	var next:=maxi(0,int(row.progress_m)-speed) if row.status=="returning" else mini(int(row.distance_m),int(row.progress_m)+speed)
+	return Regional.weather_open(world,a,b,int(row.progress_m),next,int(row.distance_m),day)
+
+# Existing capacity is shared with local haul. Remote rows are scalar
+# destinations; only nearby sources expose their actual reservable lots.
+func endpoint_views(lat:float,lon:float,day:int)->Array:
+	if not _boundary(day) or not _pos(lat,lon):return []
+	var count:int=owner.instance_count(true)
+	if count!=_endpoint_count:
+		_endpoint_ids=[]
+		for b in owner.list_instances(true):
+			if Assets.has(str(b.definition_id)):_endpoint_ids.append(str(b.id))
+		_endpoint_ids.sort();_endpoint_count=count
+	var nearest:Array=[]
+	var radius:float=Regional.MAX_DISTANCE_M+REACH if Regional.enabled(world) else REACH*2.0
+	for id in _endpoint_ids:
+		var b:=_site(id,false)
+		if b.is_empty():continue
+		var distance:float=world.distance_m(lat,lon,float(b.lat),float(b.lon))
+		if not is_finite(distance) or distance>radius:continue
+		var candidate:Dictionary={"distance":distance,"id":id,"building":b}
+		nearest.insert(nearest.bsearch_custom(candidate,func(a,b):return float(a.distance)<float(b.distance) if a.distance!=b.distance else str(a.id)<str(b.id)),candidate)
+		if nearest.size()>MAX_ENDPOINT_VIEWS:nearest.pop_back()
+	var rows:Array=[]
+	for candidate in nearest:
+		var b:Dictionary=candidate.building
+		if float(candidate.distance)<=REACH*2.0:
+			var row:Dictionary=owner.local_cache_view(str(b.id),lat,lon,day)
+			if not row.is_empty():rows.append(row)
+		else:
+			var summary:Dictionary=storage.summary(str(b.id),str(b.definition_id))
+			summary.merge({"id":str(b.id),"definition_id":str(b.definition_id),"storage_name":Assets.definition(str(b.definition_id)).name,"distance_m":float(candidate.distance),"ready":false,"lots":[],"choices":[]},true)
+			rows.append(summary)
+	return rows
+
+func freight_activation_serial()->int:
+	var serial:=0
+	for row in jobs.values():
+		if row.has("regional"):serial=maxi(serial,int(row.serial))
+	return serial
+
+func freight_contract_rows()->Array:
+	var rows:Array=[]
+	for row in jobs.values():
+		if row.has("regional"):rows.append({"id":str(row.id),"serial":int(row.serial),"day":int(row.requested_day),"amount":int(row.regional.fee_amount),"required":Regional.freight_fee(int(row.distance_m))})
+	return rows
+
+func haul_quote(source:String,destination:String,lot_id:String,vehicle_id:String,lat:float,lon:float,day:int,money=null)->Dictionary:
 	if not _boundary(day):return _fail("Wait for completed logistics calendar")
 	if source==destination or not vehicles.has(vehicle_id):return _fail("Select distinct endpoints and built carrier")
 	var a:=_site(source);var b:=_site(destination)
 	var v:Dictionary=vehicles[vehicle_id];var spec:=Assets.vehicle(v.type)
-	if not _near(a,lat,lon) or not _near(b,lat,lon) or v.status!="ready" or str(v.location)!=source or not str(v.active_job).is_empty():return _fail("Operational nearby stores and idle carrier at source required")
-	if not _dry_route(a,b,day):return _fail("Local dry cargo route is inaccessible")
-	if job_serial>=MAX_JOBS or _active_count()>=MAX_ACTIVE:return _fail("Local cargo queue limit reached")
+	if not _near(a,lat,lon) or b.is_empty() or v.status!="ready" or str(v.location)!=source or not str(v.active_job).is_empty():return _fail("Operational owned depots and idle carrier near source required")
+	if job_serial>=MAX_JOBS or _active_count()>=MAX_ACTIVE:return _fail("Cargo queue limit reached")
 	var lot:Dictionary=storage.haul_lot(source,lot_id)
 	if lot.is_empty() or int(lot.units)>int(spec.load):return _fail("Choose a whole available lot within carrier capacity")
 	if not storage.haul_destination_available(stock,destination,str(b.definition_id),str(lot.resource),int(lot.units)):return _fail("Destination cannot hold this owned cargo lot")
 	var travel:=maxi(1,ceili(_distance(a,b)))
-	return {"ok":true,"source":source,"destination":destination,"lot_id":lot_id,"resource":lot.resource,"units":int(lot.units),"carrier":v.type,"distance_m":travel,"required_shifts":ceili(float(travel)/float(spec.travel_m)),"workers":spec.crew,"next_serial":job_serial+1}
+	var result:Dictionary={"ok":true,"source":source,"destination":destination,"lot_id":lot_id,"resource":lot.resource,"units":int(lot.units),"carrier":v.type,"distance_m":travel,"required_shifts":ceili(float(travel)/float(spec.travel_m)),"workers":spec.crew,"next_serial":job_serial+1}
+	if _distance(a,b)<=REACH:
+		if not _near(b,lat,lon) or not _dry_route(a,b,day):return _fail("Local dry cargo route is inaccessible")
+		return result
+	var geometry:=_regional_geometry(a,b)
+	if geometry.is_empty():return _fail("Regional freight needs a surveyed dry corridor between distinct 10 km regions, at most 30 km; waterways and steep routes require future crossings")
+	if not _regional_corridors.has(geometry.corridor) and _regional_corridors.size()>=Regional.MAX_CORRIDORS:return _fail("Regional corridor history limit reached")
+	if _regional_pair_load(geometry.pair)>=Regional.MAX_CONVOYS_PER_PAIR:return _fail("Regional route at capacity; wait for an existing caravan")
+	var speed:=Regional.speed(geometry,str(v.type));var rate:=Regional.spoilage_rate(stock.catalog,str(lot.resource))
+	var fee:int=Regional.freight_fee(travel) if money!=null and money.active() else 0
+	if speed<=0 or rate<0:return _fail("Unsupported regional carrier or cargo")
+	if money!=null and not money.can_freight_fee(fee,day):return _fail("Insufficient public OriginCoin freight budget. Required %d."%fee)
+	if stock.receipt_capacity_remaining()<3:return _fail("Production receipt limit reached; retain existing cargo history")
+	result.required_shifts=ceili(float(travel)/speed)
+	result["regional"]={"source_region":int(geometry.source_region),"destination_region":int(geometry.destination_region),"corridor":str(geometry.corridor),"pair":str(geometry.pair),"roughness_permille":int(geometry.roughness_permille),"speed_m":speed,"spoilage_rate":rate,"loss_units":0,"fee_amount":fee}
+	result["estimated_loss"]=Regional.loss(int(lot.units),rate,day+1,day+int(result.required_shifts))
+	return result
 
-func request(source:String,destination:String,lot_id:String,vehicle_id:String,lat:float,lon:float,day:int,serial:int)->Dictionary:
+func request(source:String,destination:String,lot_id:String,vehicle_id:String,lat:float,lon:float,day:int,serial:int,money=null)->Dictionary:
 	var id:=_job_id(serial)
 	if jobs.has(id):
 		var old:Dictionary=jobs[id]
 		return {"ok":true,"job":old.duplicate(true),"replayed":true} if old.source==source and old.destination==destination and old.source_lot==lot_id and old.vehicle_id==vehicle_id else _fail("Conflicting haul request")
 	if serial!=job_serial+1:return _fail("Invalid cargo serial")
-	var q:=haul_quote(source,destination,lot_id,vehicle_id,lat,lon,day)
+	var q:=haul_quote(source,destination,lot_id,vehicle_id,lat,lon,day,money)
 	if not q.ok:return q
 	if not storage.prepare_haul(stock,source,lot_id,destination,str(_site(destination).definition_id),id):return _fail("Cargo lot or receiving slot changed")
+	if q.has("regional") and int(q.regional.fee_amount)>0:
+		if money==null or not money.charge_freight_fee(id,int(q.regional.fee_amount),day):
+			storage.cancel_queued_haul(lot_id,destination,id)
+			return _fail("Regional freight fee could not be reconciled; cargo unchanged")
 	var row:Dictionary={"id":id,"serial":serial,"source":source,"destination":destination,"source_lot":lot_id,"vehicle_id":vehicle_id,"resource":q.resource,"units":q.units,"distance_m":q.distance_m,"progress_m":0,"outbound_steps":0,"return_steps":0,"requested_day":day,"dispatch_day":-1,"cancel_day":-1,"resolved_day":-1,"status":"queued","delivery_receipt":"","last_work_day":-1,"last_workers":[]}
+	if q.has("regional"):
+		row["regional"]=q.regional.duplicate(true);_regional_corridors[q.regional.corridor]=true
 	jobs[id]=row;job_serial=serial;vehicles[vehicle_id].active_job=id;_active_jobs.append(id)
 	return {"ok":true,"job":row.duplicate(true),"replayed":false}
 
@@ -161,6 +268,7 @@ func cancel(id:String,lat:float,lon:float,day:int)->Dictionary:
 		row.status="cancelled";row.resolved_day=day;vehicles[row.vehicle_id].active_job="";_active_jobs.erase(id)
 	else:row.status="returning"
 	row.cancel_day=day
+	if row.status=="cancelled":_index_regional_completion(row)
 	return {"ok":true,"replayed":false,"return_required":row.status=="returning"}
 
 func lifetime_assignments()->Array:return worker_history.duplicate(true)
@@ -192,11 +300,33 @@ func _finish(row:Dictionary,day:int,returning:bool)->bool:
 	var destination:String=row.source if returning else row.destination
 	var b:=_site(destination)
 	if b.is_empty():return false
-	var receipt:String=storage.finish_haul(stock,_cargo_receipt(row.serial),destination,str(b.definition_id),row.id,str(row.resource),int(row.units),str(row.source),str(row.destination))
-	if receipt.is_empty():return false
+	var receipt:=""
+	if row.has("regional"):
+		var lost:=Regional.loss(int(row.units),int(row.regional.spoilage_rate),int(row.dispatch_day),day)
+		var result:Dictionary=storage.finish_regional_haul(stock,_cargo_receipt(row.serial),destination,str(b.definition_id),row.id,str(row.resource),int(row.units),str(row.source),str(row.destination),lost,_loss_receipt(row.serial) if lost>0 else "")
+		if not result.get("ok",false):return false
+		receipt=str(result.receipt);row.regional.loss_units=lost
+	else:
+		receipt=storage.finish_haul(stock,_cargo_receipt(row.serial),destination,str(b.definition_id),row.id,str(row.resource),int(row.units),str(row.source),str(row.destination))
+		if receipt.is_empty():return false
 	row.delivery_receipt=receipt;row.resolved_day=day;row.status="cancelled" if returning else "delivered"
+	_index_regional_completion(row)
 	var v:Dictionary=vehicles[row.vehicle_id];v.location=destination;v.active_job="";_active_jobs.erase(str(row.id))
 	return true
+
+func _regional_receipt_preflight(pool:Array)->bool:
+	# When any regional job operates, reserve enough remaining receipt slots
+	# for all possible dispatches/final deliveries in this bounded work lay
+	# before changing workers or cargo. Avoid technical-limit spoilage.
+	if pool.is_empty() or not _active_jobs.any(func(id):return jobs[id].has("regional")):return true
+	var needed:=0
+	for id in _active_jobs:
+		var row:Dictionary=jobs[id]
+		if row.status=="queued":needed+=1
+		var spec:=Assets.vehicle(str(vehicles[row.vehicle_id].type));var speed:=_speed(row,spec)
+		if (row.status=="returning" and int(row.progress_m)<=speed) or (row.status!="returning" and int(row.distance_m)-int(row.progress_m)<=speed):
+			needed+=2 if row.has("regional") else 1
+	return needed<=stock.receipt_capacity_remaining()
 
 func advance_day(day:int,worker_ids:Array)->Dictionary:
 	# Caller is the trusted named-work allocator, never a player command.
@@ -210,6 +340,7 @@ func advance_day(day:int,worker_ids:Array)->Dictionary:
 			if not seen.has(row.entity_id):return _fail("Conflicting repeated named haul shift")
 		return {"ok":true,"day":day,"assignments":daily_assignments(day),"replayed":true}
 	if owner.current_day()!=day or owner.pending_work() or stock.is_tick_pending() or int(stock.clock)!=day*24:return _fail("Finish construction and production day first")
+	if not _regional_receipt_preflight(pool):return _fail("Production receipt limit reached; regional cargo day retained without new work or spoilage")
 	# Stable creation order. One allocation per offered identity; no
 	# concurrent state changes, no hidden unnamed work. Stop before the
 	# bounded historical proof ledger fills rather than discard evidence.
@@ -230,7 +361,7 @@ func advance_day(day:int,worker_ids:Array)->Dictionary:
 		if not _active_status(str(row.status)):continue
 		var a:=_site(row.source,row.status!="outbound");var b:=_site(row.destination,row.status!="returning")
 		var spec:=Assets.vehicle(vehicles[row.vehicle_id].type)
-		if a.is_empty() or b.is_empty() or pool.size()<int(spec.crew) or worker_history.size()+actual.size()+int(spec.crew)>MAX_HISTORY or not _dry_route(a,b,day):continue
+		if a.is_empty() or b.is_empty() or pool.size()<int(spec.crew) or worker_history.size()+actual.size()+int(spec.crew)>MAX_HISTORY or not _route_open(row,a,b,spec,day):continue
 		if row.status=="queued":
 			if not storage.dispatch_haul(stock,str(row.source),str(a.definition_id),str(row.source_lot),row.id,_cargo_receipt(n)):continue
 			row.status="outbound";row.dispatch_day=day
@@ -238,13 +369,29 @@ func advance_day(day:int,worker_ids:Array)->Dictionary:
 		row.last_workers=_take(pool,int(spec.crew));row.last_work_day=day
 		for worker in row.last_workers:actual.append({"entity_id":worker,"station":row.id,"action":"return cargo" if returning else "haul cargo","day":day})
 		if returning:
-			row.return_steps+=1;row.progress_m=maxi(0,int(row.progress_m)-int(spec.travel_m))
+			row.return_steps+=1;row.progress_m=maxi(0,int(row.progress_m)-_speed(row,spec))
 			if int(row.progress_m)==0:_finish(row,day,true)
 		else:
-			row.outbound_steps+=1;row.progress_m=mini(int(row.distance_m),int(row.progress_m)+int(spec.travel_m))
+			row.outbound_steps+=1;row.progress_m=mini(int(row.distance_m),int(row.progress_m)+_speed(row,spec))
 			if int(row.progress_m)==int(row.distance_m):_finish(row,day,false)
 	last_day=day;_record_history(actual)
 	return {"ok":true,"day":day,"assignments":daily_assignments(day),"replayed":false}
+
+func _index_regional_completion(row:Dictionary)->void:
+	if not row.has("regional") or int(row.resolved_day)<0:return
+	var day:=int(row.resolved_day)
+	var ids:Array=_regional_completed_by_day.get(day,[])
+	ids.append(str(row.id));ids.sort();_regional_completed_by_day[day]=ids
+
+func regional_report(day:int)->Array:
+	# Derived from persisted authoritative job history, no global job scan.
+	# Use the resolved day once at the journal boundary.
+	var rows:Array=[]
+	for id in _regional_completed_by_day.get(day,[]):
+		var row:Dictionary=jobs[id]
+		var loss:=int(row.regional.loss_units)
+		rows.append({"id":id,"day":day,"resource":row.resource,"units":int(row.units)-loss,"lost":loss,"status":row.status,"dispatched":int(row.dispatch_day)>=0,"source":row.source,"destination":row.destination,"fee":int(row.regional.fee_amount)})
+	return rows
 
 func view(day:int)->Dictionary:
 	var rows:Array=[]
@@ -252,15 +399,17 @@ func view(day:int)->Dictionary:
 	for n in range(job_serial,maxi(0,job_serial-32),-1):
 		var id:=_job_id(n)
 		if not id in _active_jobs:rows.append(jobs[id].duplicate(true))
-	return {"day":last_day,"ready":day==last_day,"vehicles":vehicles.values().duplicate(true),"jobs":rows,"job_count":jobs.size(),"next_vehicle_serial":vehicle_serial+1,"next_job_serial":job_serial+1,"active_jobs":_active_count(),"history_full":worker_history.size()>=MAX_HISTORY}
+	return {"day":last_day,"ready":day==last_day,"vehicles":vehicles.values().duplicate(true),"jobs":rows,"job_count":jobs.size(),"next_vehicle_serial":vehicle_serial+1,"next_job_serial":job_serial+1,"active_jobs":_active_count(),"history_full":worker_history.size()>=MAX_HISTORY,"regional_enabled":Regional.enabled(world),"regional_corridors":_regional_corridors.size(),"regional_corridor_limit":Regional.MAX_CORRIDORS}
 func reservation_ids()->Array:
 	var ids:Array=[]
 	for row in vehicles.values():ids.append(_assembly_receipt(row.serial))
 	for row in jobs.values():
-		if int(row.dispatch_day)>=0:ids.append(_cargo_receipt(row.serial))
+		if int(row.dispatch_day)>=0:
+			ids.append(_cargo_receipt(row.serial))
+			if int(row.get("regional",{}).get("loss_units",0))>0:ids.append(_loss_receipt(row.serial))
 	return ids
 func snapshot()->Dictionary:
-	return {"schema":SCHEMA,"day":last_day,"vehicle_serial":vehicle_serial,"job_serial":job_serial,"vehicles":vehicles.duplicate(true),"jobs":jobs.duplicate(true),"worker_history":worker_history.duplicate(true)}
+	return {"schema":REGIONAL_SCHEMA if not _regional_corridors.is_empty() else SCHEMA,"day":last_day,"vehicle_serial":vehicle_serial,"job_serial":job_serial,"vehicles":vehicles.duplicate(true),"jobs":jobs.duplicate(true),"worker_history":worker_history.duplicate(true)}
 func _receipt(id:String,requirements:Dictionary,status:String,hour:int=-1)->bool:
 	var r:Dictionary=stock.reservation(id)
 	return r.get("status")==status and r.get("requirements")==requirements and (hour<0 or int(r.get("hour",-1))==hour)
@@ -274,7 +423,7 @@ func _workers(row:Dictionary,day:int,count:int)->bool:
 		seen[id]=true
 	return true
 func _decode_history(raw:Array,vs:Dictionary,js:Dictionary,day:int)->Dictionary:
-	var counts:Dictionary={};var groups:Dictionary={};var latest:Dictionary={};var decoded:Array=[];var summaries:Dictionary={}
+	var counts:Dictionary={};var groups:Dictionary={};var ordered_groups:Array=[];var latest:Dictionary={};var decoded:Array=[];var summaries:Dictionary={}
 	var prev_day:=-1;var prev_worker:=""
 	for source in raw:
 		if not source is Dictionary or source.size()!=4 or not _id_ok(source.get("entity_id")) or not source.get("station") is String or source.get("action") not in ["assemble","haul cargo","return cargo"] or not _whole(source.get("day"),1,day):return {}
@@ -294,23 +443,55 @@ func _decode_history(raw:Array,vs:Dictionary,js:Dictionary,day:int)->Dictionary:
 				if int(j.cancel_day)<0 or at<=int(j.cancel_day):return {}
 			elif int(j.cancel_day)>=0 and at>int(j.cancel_day):return {}
 		var key:=station+":"+str(at)
-		if not groups.has(key):groups[key]={"station":station,"action":action,"day":at,"workers":[],"required":required}
+		if not groups.has(key):
+			groups[key]={"station":station,"action":action,"day":at,"workers":[],"required":required}
+			ordered_groups.append(groups[key])
 		var group:Dictionary=groups[key]
 		if group.action!=action or group.workers.size()>=required:return {}
 		group.workers.append(worker)
 		if not latest.has(station) or at>=int(latest[station].day):latest[station]=group
 		var normalized:Dictionary=source.duplicate(true);normalized.day=at;decoded.append(normalized)
 		var summary:Dictionary=summaries.get(worker,{"days":0,"last_day":-1});summary.days+=1;summary.last_day=at;summaries[worker]=summary
-	for group in groups.values():
+	# History is already sorted by day and stable worker identity. Replay
+	# each complete regional crew group in that chronological order against
+	# the same validated geometry, speed and climate used by live movement.
+	# Keep local/legacy haul decoding unchanged.
+	var regional_progress:Dictionary={}
+	var regional_sites:Dictionary={}
+	for group in ordered_groups:
 		if group.workers.size()!=int(group.required):return {}
 		var key:String=group.station+"|"+group.action
 		counts[key]=int(counts.get(key,0))+1
+		if group.action=="assemble":continue
+		var j:Dictionary=js[group.station]
+		if not j.has("regional"):continue
+		var at:int=group.day
+		var returning:bool=group.action=="return cargo"
+		var prior:int=regional_progress.get(group.station,0)
+		var distance:int=j.distance_m
+		var speed:int=j.regional.speed_m
+		if not regional_progress.has(group.station):
+			if returning or at!=int(j.dispatch_day):return {}
+			regional_sites[group.station]=[_site(j.source,false),_site(j.destination,false)]
+		if returning:
+			if prior<=0 or prior>=distance or int(j.cancel_day)<0 or at<=int(j.cancel_day):return {}
+		elif prior>=distance or int(j.cancel_day)>=0 and at>int(j.cancel_day):return {}
+		var next:int=maxi(0,prior-speed) if returning else mini(distance,prior+speed)
+		var endpoints:Array=regional_sites[group.station]
+		if endpoints[0].is_empty() or endpoints[1].is_empty() or not Regional.weather_open(world,endpoints[0],endpoints[1],prior,next,distance,at):return {}
+		# A physical endpoint completes exactly one directional trip. It
+		# cannot be passed earlier, worked twice, or reversed after arrival.
+		if (returning and next==0) or (not returning and next==distance):
+			if int(j.resolved_day)!=at or j.status!=("cancelled" if returning else "delivered"):return {}
+		regional_progress[group.station]=next
 	for id in vs:
 		var v:Dictionary=vs[id]
 		if int(counts.get(id+"|assemble",0))!=int(v.assembly_steps):return {}
 	for id in js:
 		var j:Dictionary=js[id]
 		if int(counts.get(id+"|haul cargo",0))!=int(j.outbound_steps) or int(counts.get(id+"|return cargo",0))!=int(j.return_steps):return {}
+		if j.has("regional"):
+			if int(regional_progress.get(id,0))!=int(j.progress_m) or regional_progress.has(id)!=(int(j.dispatch_day)>=0):return {}
 	for station in vs.keys()+js.keys():
 		var state:Dictionary=vs[station] if vs.has(station) else js[station]
 		if not latest.has(station):
@@ -323,10 +504,11 @@ func restore(raw:Variant,day:int)->bool:
 	if not valid or day<0 or day>MAX_DAY:return false
 	if raw==null:
 		for id in stock.validation_reservation_ids():
-			if str(id).begins_with(ASSEMBLY_PREFIX) or str(id).begins_with(CARGO_PREFIX):return false
+			if str(id).begins_with(ASSEMBLY_PREFIX) or str(id).begins_with(CARGO_PREFIX) or str(id).begins_with(LOSS_PREFIX):return false
 		last_day=day;return true
-	if not raw is Dictionary or raw.size()!=7 or raw.get("schema")!=SCHEMA or not _whole(raw.get("day"),day,day) or not _whole(raw.get("vehicle_serial"),0,MAX_VEHICLES) or not _whole(raw.get("job_serial"),0,MAX_JOBS) or not raw.get("vehicles") is Dictionary or raw.vehicles.size()!=int(raw.vehicle_serial) or not raw.get("jobs") is Dictionary or raw.jobs.size()!=int(raw.job_serial) or not raw.get("worker_history") is Array or raw.worker_history.size()>MAX_HISTORY:return false
+	if not raw is Dictionary or raw.size()!=7 or not _whole(raw.get("schema"),SCHEMA,REGIONAL_SCHEMA) or not _whole(raw.get("day"),day,day) or not _whole(raw.get("vehicle_serial"),0,MAX_VEHICLES) or not _whole(raw.get("job_serial"),0,MAX_JOBS) or not raw.get("vehicles") is Dictionary or raw.vehicles.size()!=int(raw.vehicle_serial) or not raw.get("jobs") is Dictionary or raw.jobs.size()!=int(raw.job_serial) or not raw.get("worker_history") is Array or raw.worker_history.size()>MAX_HISTORY:return false
 	var restored_vehicles:Dictionary={};var restored_jobs:Dictionary={};var expected:Dictionary={};var locations:Dictionary={};var vehicle_end_day:Dictionary={};var active_vehicle:Dictionary={};var claims:Array=[];var last_workers_seen:Dictionary={};var used_source:Dictionary={};var arrival_receipts:Dictionary={}
+	var restored_corridors:Dictionary={};var pair_history:Dictionary={}
 	for n in range(1,int(raw.vehicle_serial)+1):
 		var id:=_vehicle_id(n);var v:Variant=raw.vehicles.get(id)
 		if not v is Dictionary or v.get("id")!=id or not _whole(v.get("serial"),n,n) or not v.get("type") is String or not v.get("depot") is String or not v.get("location") is String or not v.get("active_job") is String or v.get("status") not in ["assembling","ready","cancelled"] or not _whole(v.get("created_day"),0,day) or not _whole(v.get("built_day"),-1,day) or not _whole(v.get("cancelled_day"),-1,day):return false
@@ -356,12 +538,32 @@ func restore(raw:Variant,day:int)->bool:
 		if not row is Dictionary or row.get("id")!=id or not _whole(row.get("serial"),n,n) or not row.get("source") is String or not row.get("destination") is String or row.source==row.destination or not row.get("source_lot") is String or not row.get("vehicle_id") is String or not restored_vehicles.has(row.vehicle_id) or not row.get("resource") is String or not row.get("delivery_receipt") is String or row.get("status") not in ["queued","outbound","returning","delivered","cancelled"]:return false
 		var v:Dictionary=restored_vehicles[row.vehicle_id];var spec:=Assets.vehicle(v.type)
 		var a:=_site(row.source,false);var b:=_site(row.destination,false)
-		if a.is_empty() or b.is_empty() or v.status!="ready" or locations[row.vehicle_id]!=row.source or active_vehicle.has(row.vehicle_id) or not _whole(row.get("units"),1,int(spec.load)) or not _whole(row.get("distance_m"),1,int(REACH)) or int(row.distance_m)!=ceili(_distance(a,b)) or not _whole(row.get("requested_day"),int(vehicle_end_day[row.vehicle_id]),day) or not _whole(row.get("dispatch_day"),-1,day) or not _whole(row.get("cancel_day"),-1,day) or not _whole(row.get("resolved_day"),-1,day) or not _whole(row.get("progress_m"),0,int(row.distance_m)) or not _whole(row.get("outbound_steps"),0,day) or not _whole(row.get("return_steps"),0,day) or not _workers(row,day,int(spec.crew)):return false
+		if a.is_empty() or b.is_empty() or v.status!="ready" or locations[row.vehicle_id]!=row.source or active_vehicle.has(row.vehicle_id) or not _whole(row.get("units"),1,int(spec.load)) or not _whole(row.get("distance_m"),1,Regional.MAX_DISTANCE_M if row.has("regional") else int(REACH)) or int(row.distance_m)!=ceili(_distance(a,b)) or not _whole(row.get("requested_day"),int(vehicle_end_day[row.vehicle_id]),day) or not _whole(row.get("dispatch_day"),-1,day) or not _whole(row.get("cancel_day"),-1,day) or not _whole(row.get("resolved_day"),-1,day) or not _whole(row.get("progress_m"),0,int(row.distance_m)) or not _whole(row.get("outbound_steps"),0,day) or not _whole(row.get("return_steps"),0,day) or not _workers(row,day,int(spec.crew)):return false
+		var regional:Dictionary={}
+		if row.has("regional"):
+			if raw.schema!=REGIONAL_SCHEMA or not row.regional is Dictionary or row.regional.size()!=9:return false
+			var geometry:=_regional_geometry(a,b)
+			if geometry.is_empty():return false
+			var speed:=Regional.speed(geometry,str(v.type))
+			var rate:=Regional.spoilage_rate(stock.catalog,str(row.resource))
+			var required_fee:=Regional.freight_fee(int(row.distance_m))
+			var r:Dictionary=row.regional
+			if r.get("source_region")!=geometry.source_region or r.get("destination_region")!=geometry.destination_region or r.get("corridor")!=geometry.corridor or r.get("pair")!=geometry.pair or r.get("roughness_permille")!=geometry.roughness_permille or speed<=0 or r.get("speed_m")!=speed or rate<0 or r.get("spoilage_rate")!=rate or not _whole(r.get("loss_units"),0,int(row.units)) or not _whole(r.get("fee_amount"),0,required_fee) or int(r.fee_amount) not in [0,required_fee]:return false
+			regional={"source_region":int(r.source_region),"destination_region":int(r.destination_region),"corridor":str(r.corridor),"pair":str(r.pair),"roughness_permille":int(r.roughness_permille),"speed_m":speed,"spoilage_rate":rate,"loss_units":int(r.loss_units),"fee_amount":int(r.fee_amount)}
+			restored_corridors[regional.corridor]=true
+			if restored_corridors.size()>Regional.MAX_CORRIDORS:return false
+			# Stable request order, remove completed or cancelled earlier
+			# trips before admitting this historical pair reservation.
+			var prior:Array=pair_history.get(regional.pair,[])
+			prior=prior.filter(func(done):return int(done)<0 or int(done)>int(row.requested_day))
+			if prior.size()>=Regional.MAX_CONVOYS_PER_PAIR:return false
+			prior.append(int(row.resolved_day));pair_history[regional.pair]=prior
 		var req:Dictionary={row.resource:int(row.units)};var cargo:=_cargo_receipt(n)
 		var original:Dictionary=stock.reservation(row.source_lot)
 		if not str(row.source_lot).begins_with("cache:"+str(row.source)+":") or original.get("requirements")!=req or int(original.get("hour",-1))>int(row.requested_day)*24:return false
 		var steps:int=int(row.outbound_steps)+int(row.return_steps)
-		var computed:=maxi(0,mini(int(row.distance_m),int(row.outbound_steps)*int(spec.travel_m))-int(row.return_steps)*int(spec.travel_m))
+		var speed:=int(regional.speed_m) if not regional.is_empty() else int(spec.travel_m)
+		var computed:=maxi(0,mini(int(row.distance_m),int(row.outbound_steps)*speed)-int(row.return_steps)*speed)
 		if computed!=int(row.progress_m) or steps>day-int(row.requested_day) or (steps==0)!=(int(row.last_work_day)<0):return false
 		var dispatched:=int(row.dispatch_day)>=0
 		if dispatched:
@@ -372,6 +574,16 @@ func restore(raw:Variant,day:int)->bool:
 			if not _receipt(cargo,req,"reserved" if active else "released",int(row.dispatch_day)*24):return false
 			expected[cargo]=true
 		elif not stock.reservation(cargo).is_empty() or steps!=0:return false
+		var lost:=0
+		if not regional.is_empty():
+			if dispatched and row.status in ["delivered","cancelled"]:
+				lost=Regional.loss(int(row.units),int(regional.spoilage_rate),int(row.dispatch_day),int(row.resolved_day))
+			if int(regional.loss_units)!=lost:return false
+			if lost>0:
+				var lost_id:=_loss_receipt(n)
+				if not _receipt(lost_id,{str(row.resource):lost},"consumed",int(row.resolved_day)*24):return false
+				expected[lost_id]=true
+			elif not stock.reservation(_loss_receipt(n)).is_empty():return false
 		match str(row.status):
 			"queued":
 				if dispatched or int(row.cancel_day)!=-1 or int(row.resolved_day)!=-1 or not row.delivery_receipt.is_empty() or original.status!="reserved":return false
@@ -387,9 +599,13 @@ func restore(raw:Variant,day:int)->bool:
 				elif not dispatched or int(row.cancel_day)!=-1 or int(row.return_steps)!=0 or int(row.progress_m)!=int(row.distance_m):return false
 				if dispatched:
 					var endpoint:String=row.source if returned else row.destination
-					var delivered:Dictionary=stock.reservation(row.delivery_receipt)
-					if arrival_receipts.has(row.delivery_receipt) or int(row.last_work_day)!=int(row.resolved_day) or not row.delivery_receipt.begins_with("cache:"+endpoint+":") or delivered.get("status") not in ["reserved","released"] or delivered.get("requirements")!=req or int(delivered.get("hour",-1))!=int(row.resolved_day)*24:return false
-					arrival_receipts[row.delivery_receipt]=true
+					if int(row.last_work_day)!=int(row.resolved_day):return false
+					var delivered_units:int=int(row.units)-lost
+					if delivered_units>0:
+						var delivered:Dictionary=stock.reservation(row.delivery_receipt)
+						if arrival_receipts.has(row.delivery_receipt) or not row.delivery_receipt.begins_with("cache:"+endpoint+":") or delivered.get("status") not in ["reserved","released"] or delivered.get("requirements")!={str(row.resource):delivered_units} or int(delivered.get("hour",-1))!=int(row.resolved_day)*24:return false
+						arrival_receipts[row.delivery_receipt]=true
+					elif not row.delivery_receipt.is_empty():return false
 				elif not returned or not row.delivery_receipt.is_empty() or int(row.cancel_day)!=int(row.resolved_day):return false
 				locations[row.vehicle_id]=row.source if returned else row.destination
 				vehicle_end_day[row.vehicle_id]=row.resolved_day
@@ -402,20 +618,23 @@ func restore(raw:Variant,day:int)->bool:
 				last_workers_seen[worker]=true
 		var normalized:Dictionary=row.duplicate(true)
 		for key in ["serial","units","distance_m","progress_m","outbound_steps","return_steps","requested_day","dispatch_day","cancel_day","resolved_day","last_work_day"]:normalized[key]=int(normalized[key])
+		if not regional.is_empty():normalized["regional"]=regional
 		restored_jobs[id]=normalized
-	if claims.size()>MAX_ACTIVE:return false
+	if claims.size()>MAX_ACTIVE or (raw.schema==REGIONAL_SCHEMA)!=(not restored_corridors.is_empty()):return false
 	for id in restored_vehicles:
 		var v:Dictionary=restored_vehicles[id]
 		if v.location!=locations[id] or v.active_job!=active_vehicle.get(id,""):return false
 	for id in stock.validation_reservation_ids():
-		if (str(id).begins_with(ASSEMBLY_PREFIX) or str(id).begins_with(CARGO_PREFIX)) and not expected.has(id):return false
+		if (str(id).begins_with(ASSEMBLY_PREFIX) or str(id).begins_with(CARGO_PREFIX) or str(id).begins_with(LOSS_PREFIX)) and not expected.has(id):return false
 	var history:=_decode_history(raw.worker_history,restored_vehicles,restored_jobs,day)
 	if history.is_empty() or not storage.restore_haul_claims(stock,claims):return false
 	worker_history=history.rows;_history_by_worker=history.summaries
 	vehicles=restored_vehicles;jobs=restored_jobs;vehicle_serial=int(raw.vehicle_serial);job_serial=int(raw.job_serial);last_day=day
-	_assembling.clear();_active_jobs.clear()
+	_regional_corridors=restored_corridors;_endpoint_count=-1;_endpoint_ids.clear()
+	_assembling.clear();_active_jobs.clear();_regional_completed_by_day.clear()
 	for id in vehicles:
 		if vehicles[id].status=="assembling":_assembling.append(id)
 	for id in jobs:
 		if _active_status(str(jobs[id].status)):_active_jobs.append(id)
+		else:_index_regional_completion(jobs[id])
 	return true

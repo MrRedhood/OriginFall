@@ -1,5 +1,5 @@
 extends Node3D
-## Read-only rendering of committed, paid local carriers. No simulation step,
+## Read-only rendering of committed, paid local/regional carriers. No simulation step,
 ## ownership change, fabricated driver, free equipment or future interpolation.
 ## Local authority already bounds carrier count to 64; choose nearest 32.
 const Assets=preload("res://game/scripts/city_haul_catalog.gd")
@@ -66,7 +66,7 @@ static func projected_rows(world,haul,focus_lat:float,focus_lon:float,radius:flo
 			var src:=_endpoint(haul.owner,str(job.get("source","")));var dst:=_endpoint(haul.owner,str(job.get("destination","")))
 			if src.is_empty() or dst.is_empty() or v.location!=job.source or not _finite_number(job.get("distance_m")) or not _finite_number(job.get("progress_m")):continue
 			var distance:=float(job.distance_m);var moved:=float(job.progress_m)
-			if distance<=0 or distance>MAX_RADIUS_M or moved<0 or moved>distance or (job.status=="queued" and moved!=0):continue
+			if distance<=0 or distance>(Haul.Regional.MAX_DISTANCE_M if job.has("regional") else MAX_RADIUS_M) or moved<0 or moved>distance or (job.status=="queued" and moved!=0):continue
 			progress=moved/distance
 			status=str(job.status)
 			lat=lerpf(float(src.lat),float(dst.lat),progress)

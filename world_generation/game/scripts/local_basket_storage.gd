@@ -204,17 +204,28 @@ func dispatch_haul(stock,source:String,source_type:String,lot_id:String,token:St
 	return true
 
 func finish_haul(stock,receipt:String,endpoint:String,endpoint_type:String,token:String,resource:String,units:int,source:String,destination:String)->String:
-	if not _claimed(source,token,units) or not _claimed(destination,token,units) or endpoint not in [source,destination] or not HaulAssets.has(endpoint_type) or not _eligible(stock,resource,endpoint_type) or serial>=MAX_SERIAL:return ""
+	var result:=_finish_cargo(stock,receipt,endpoint,endpoint_type,token,resource,units,source,destination,false,0,"")
+	return str(result.get("receipt","")) if result.get("ok",false) else ""
+
+func finish_regional_haul(stock,receipt:String,endpoint:String,endpoint_type:String,token:String,resource:String,units:int,source:String,destination:String,lost:int,loss_receipt:String)->Dictionary:
+	return _finish_cargo(stock,receipt,endpoint,endpoint_type,token,resource,units,source,destination,true,lost,loss_receipt)
+
+func _finish_cargo(stock,receipt:String,endpoint:String,endpoint_type:String,token:String,resource:String,units:int,source:String,destination:String,regional:bool,lost:int,loss_receipt:String)->Dictionary:
+	if not _claimed(source,token,units) or not _claimed(destination,token,units) or endpoint not in [source,destination] or not HaulAssets.has(endpoint_type) or not _eligible(stock,resource,endpoint_type) or serial>=MAX_SERIAL or lost<0 or lost>units or (not regional and lost!=0):return {}
 	var requirements:Dictionary={resource:units}
 	var old:Dictionary=stock.reservation(receipt)
-	if old.get("status")!="reserved" or old.get("requirements")!=requirements:return ""
+	if old.get("status")!="reserved" or old.get("requirements")!=requirements:return {}
 	var rows:Dictionary=active.get(endpoint,{})
-	if _units(rows)+_incoming_units(endpoint)>capacity_for(endpoint_type) or rows.size()+_incoming_count(endpoint)>MAX_ACTIVE_LOTS_PER_SITE:return ""
-	var key:=_key(endpoint,serial+1)
-	if not stock.relocate_local_cargo(receipt,key):return ""
-	rows[key]={"resource":resource,"units":units};active[endpoint]=rows;serial+=1
+	if _units(rows)+_incoming_units(endpoint)>capacity_for(endpoint_type) or rows.size()+_incoming_count(endpoint)>MAX_ACTIVE_LOTS_PER_SITE:return {}
+	var delivered:=units-lost
+	var key:=_key(endpoint,serial+1) if delivered>0 else ""
+	if regional:
+		if not stock.settle_regional_cargo(receipt,key,loss_receipt,lost):return {}
+	elif not stock.relocate_local_cargo(receipt,key):return {}
+	if delivered>0:
+		rows[key]={"resource":resource,"units":delivered};active[endpoint]=rows;serial+=1
 	_release_claim(source,token);_release_claim(destination,token)
-	return key
+	return {"ok":true,"receipt":key,"delivered":delivered,"lost":lost}
 
 func restore_haul_claims(stock,claims:Array)->bool:
 	# Validate all expected locks and incoming capacities against ledger-derived

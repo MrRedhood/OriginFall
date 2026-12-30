@@ -64,7 +64,7 @@ func run()->void:
 	panel.refresh()
 	for i in panel.crops.size():
 		if panel.crops[i].id=="bread_wheat":panel.crop_choices.select(i);panel.crop_choices.item_selected.emit(i);break
-	check(not panel.sow_button.disabled,"Real crop quote enables valid sow button")
+	check(not panel.sow_button.disabled and panel.crop_details.text.contains("Potential wheat straw: 400"),"Real crop quote enables valid sow button and shows exact undamaged residue forecast")
 	panel.sow_button.pressed.emit()
 	check(farms.active.has(general) and panel.sow_button.disabled and panel.details.text.contains("Sowing"),"Actual crop UI signal dispatches authoritative sow order and refreshes progress")
 	check(p.available("bread_wheat")==2,"Exactly one seed unit consumed per tile")
@@ -94,7 +94,7 @@ func run()->void:
 			check(not panel.harvest_button.disabled,"Completed seasonal crop enables actual harvest control")
 			panel.harvest_button.pressed.emit()
 			check(int(farms.rows[farms.active[general]].harvest_order_day)==day and panel.harvest_button.disabled,"Actual harvest UI signal orders work and disables repeat");break
-	check(p.available("bread_wheat")==1,"No crop outputs before any completed harvest labor")
+	check(p.available("bread_wheat")==1 and p.available("bread_wheat_straw")==0,"No crop outputs or straw before any completed harvest labor")
 	check(int(farms.rows[farms._cycle_id(1)].harvest_order_day)>=0,"Harvest order existed")
 	var before_harvest:=day
 	while day<before_harvest+20 and int(farms.rows[farms._cycle_id(1)].harvest_day)<0:
@@ -104,7 +104,7 @@ func run()->void:
 	check(int(row.harvest_day)>before_harvest and p.available("bread_wheat")==1201,"Finite 1200 wheat units credited once only after labor")
 	check(not farms.harvest(general,day).ok,"Duplicate completed harvest rejected")
 	var expected_ids:=farms.expected_external_ids()
-	check(expected_ids.size()==1 and farms.expected_reservation_ids().size()==4,"One reconciled harvest and four real seed debits")
+	check(expected_ids.size()==2 and farms.expected_reservation_ids().size()==4 and p.available("bread_wheat_straw")==400 and int(p.snapshot().external[farms._straw_receipt(row.id)].quantity)==400,"One atomic reconciled 1200-grain and 400-straw harvest; four real seed debits")
 	var saved:=farms.snapshot();var saved_stock:Dictionary=p.snapshot();var again:=Farm.new(w,p,owner)
 	check(again.restore(JSON.parse_string(JSON.stringify(saved)),day,saved_stock),"Round-trip validates crop history and exact ownership receipts")
 	check(JSON.stringify(again.snapshot())==JSON.stringify(saved),"Round-trip state exact")
@@ -114,6 +114,8 @@ func run()->void:
 	check(not again.restore(bad,day,saved_stock),"Tampered deterministic suitable-day progress rejected")
 	var missing:Dictionary=saved_stock.duplicate(true);missing.external.erase(expected_ids[0])
 	check(not again.restore(saved,day,missing),"Missing harvest receipt rejected")
+	missing=saved_stock.duplicate(true);missing.external.erase(farms._straw_receipt(row.id))
+	check(not again.restore(saved,day,missing),"Missing co-product receipt rejected")
 	check(not again.restore({},day,saved_stock),"Lost farm snapshot with outstanding farm receipts rejected")
 	check(p.audit().valid,"Actual stock conservation audit")
 	check(catalog.has_resource(Farm.CROPS.cotton_seed.output) and catalog.has_resource(Farm.CROPS.flax_seed.output),"Actual cotton boll and flax stalk harvest feed existing production routes")

@@ -63,6 +63,18 @@ def main():
                 raw_data.append("assets/"+rel)
         missing_data=set(raw_data)-set(names)
         need(not missing_data,"FileAccess raw data missing from APK: "+str(sorted(missing_data)[:10]))
+        # A generated reference-pack index is separate from canonical Git
+        # data. Check its exact bytes inside the actual APK, never just presence.
+        optional=manifest.get("optional_content")
+        if optional is not None:
+            index_name="assets/game/data/optional_content_index.json"
+            receipt_rows=[row for row in manifest["runtime_sources"] if row["path"]==index_name.removeprefix("assets/")]
+            need(len(receipt_rows)==1 and receipt_rows[0].get("generated_external_reference_index") is True,
+                 "Missing external optional index provenance")
+            need(index_name in names and z.getinfo(index_name).file_size<=128*1024,"Missing/over-budget optional APK index")
+            raw=z.read(index_name)
+            need(len(raw)==optional["index_bytes"] and hashlib.sha256(raw).hexdigest()==optional["index_sha256"]==receipt_rows[0]["sha256"],
+                 "Optional APK index differs from explicitly compiled lock")
         # Exported imported resources must retain their exact original-path .import
         # or .remap record. Do not allow the original binary pack to disappear silently.
         missing_packs=[]

@@ -1,0 +1,52 @@
+{
+  "base_commit": "9472efce1a22c5bee10be250eb228207fc0b7312",
+  "depends_on": "Phase 4 crisis session integration (optional existing local context unchanged)",
+  "runtime": "Godot 4.8.stable.official.6b1d9928d host Linux headless imported V2",
+  "queue_cap": 8,
+  "area_cell_limit": 36,
+  "daily_visited_cell_limit": 64,
+  "daily_raw_cell_checks_limit": 288,
+  "actual_fixture": {
+    "population": 30,
+    "orders": [
+      {
+        "task": "wood",
+        "tiles": 36
+      },
+      {
+        "task": "stone",
+        "tiles": 36
+      },
+      {
+        "task": "herbs",
+        "tiles": 4
+      }
+    ],
+    "first_day_workers": 28,
+    "first_day_tasks": 3,
+    "first_day_actual_receipts": 46,
+    "first_day_pending_partials": 2,
+    "completed_day": 3,
+    "cumulative_worker_shifts": 84,
+    "unique_source_receipts": 152,
+    "state_sha256": "6d15eab4553d07501ceebec8397414c9da5c6a9a95bea01dd7e0b9eacdf5f1ac"
+  },
+  "verified_assertions": {
+    "verify_city_area_queue": 281,
+    "verify_wild_seed_search": 3091,
+    "verify_city_crisis_session": 14,
+    "verify_city_hygiene_session": 11,
+    "verify_city_communal_leisure_session": 28,
+    "verify_livestock_economy": 182,
+    "verify_virtual_game_entry": 188
+  },
+  "failures": 0,
+  "limitations": [
+    "Area work uses the existing local source-owner and abstract daily shift; no new wage role, no new long-distance route simulation.",
+    "One animal search/capture/escort remains exclusive. Resource searches can be queued and share daily workers.",
+    "Inaccessible cells are checked but do not yield stock; unsurveyed cells remain pending. Previously credited resources are never rolled back by cancellation.",
+    "View path/last textual report remain transient; pending rectangles, cursor and current calendar-day allocation proof persist.",
+    "Host verification, not physical Android latency or RAM measurements."
+  ],
+  "distinct_assertions_passed": 3795
+}

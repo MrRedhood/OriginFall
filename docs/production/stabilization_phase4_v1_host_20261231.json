@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "scope": "host_headless_v1_exact_phase3_derivatives_plus_phase4_uncommitted_source_overlay",
+  "baseline_source_commit": "9472efce1a22c5bee10be250eb228207fc0b7312",
+  "asset_packs": 174,
+  "raw_glb_bytes": 221781168,
+  "verified_git_blobs": 669,
+  "etc2_textures": 462,
+  "actual_etc2_import_bytes": 89495472,
+  "rgba8_equivalent_bytes": 645775968,
+  "citizen_binary_tiers": 78,
+  "noncitizen_reproducible_geometry_packs": 84,
+  "python_pack_unit_checks": 36,
+  "suites": [
+    {
+      "suite": "verify_city_planning_ui",
+      "marker": "CITY_PLANNING_UI_QA",
+      "checks": 31,
+      "failures": 0,
+      "log_sha256": "4566dc2a519da0f38bb3219901e3f27b9ee21dcad29e79f84829116dfe168595"
+    },
+    {
+      "suite": "verify_city_tax_decision",
+      "marker": "CITY_TAX_DECISION_QA",
+      "checks": 33,
+      "failures": 0,
+      "log_sha256": "7bd91526f20411da815754927c5a3899655adee8dc9ff41a60155b9611ab1829"
+    },
+    {
+      "suite": "verify_city_blueprint_planning",
+      "marker": "CITY_BLUEPRINT_PLANNING_QA",
+      "checks": 280,
+      "failures": 0,
+      "log_sha256": "16bf356994a092bb51cd18ae5f6634f5a77498dd86c44a92f97ae491df8e8f78"
+    },
+    {
+      "suite": "verify_city_blueprint_session",
+      "marker": "CITY_BLUEPRINT_SESSION_QA",
+      "checks": 21,
+      "failures": 0,
+      "log_sha256": "cff8368a315c859253c6ec6594dd5982891d499f1c84f030da273ed9ac40a2f2"
+    },
+    {
+      "suite": "verify_city_crisis",
+      "marker": "CITY_CRISIS_QA",
+      "checks": 857,
+      "failures": 0,
+      "log_sha256": "dd918416836820296f99eed2e1bfdc939a77ab7a3cfece53ea5a5186869cf82c"
+    },
+    {
+      "suite": "verify_city_crop_weather",
+      "marker": "CITY_CROP_WEATHER_QA",
+      "checks": 41,
+      "failures": 0,
+      "log_sha256": "4ca73b27bfe70e02258ae39fc77faecb2496b108f23ec4a8726385deece600e3"
+    },
+    {
+      "suite": "verify_city_crisis_session",
+      "marker": "CITY_CRISIS_SESSION_QA",
+      "checks": 14,
+      "failures": 0,
+      "log_sha256": "63d0d6dd9cbe47fe5520cb96796ecb86071d0c6fd3ebf2dcb2e119ea20168549"
+    },
+    {
+      "suite": "verify_city_regional_haul",
+      "marker": "CITY_REGIONAL_HAUL_QA",
+      "checks": 120,
+      "failures": 0,
+      "log_sha256": "4bbfb029c87d43e63acb38a830ec9ea90cf7846cc707531c3d08769a24d6618f"
+    },
+    {
+      "suite": "verify_city_regional_haul_boundaries",
+      "marker": "CITY_REGIONAL_HAUL_BOUNDARY_QA",
+      "checks": 139,
+      "failures": 0,
+      "log_sha256": "0ed0bd0835f1dcd691c49d3875b7012ae229a338fd9ae0ba64a956b02a48b781"
+    },
+    {
+      "suite": "verify_granite_margin_stock",
+      "marker": "GRANITE_MARGIN_QA",
+      "checks": 50,
+      "failures": 0,
+      "log_sha256": "9f127a130528722f13bc0acc7d8738c62c407e96074215716f830277e632d332"
+    },
+    {
+      "suite": "verify_optional_content_profiles",
+      "marker": "OPTIONAL_CONTENT_PROFILE_QA",
+      "checks": 21,
+      "failures": 0,
+      "log_sha256": "89e0a9dea110d033072d087c3afe6b97f8dde6914205d19dd27324718eb9d65e"
+    },
+    {
+      "suite": "verify_virtual_game_entry",
+      "marker": "VIRTUAL_GAME_ENTRY_QA",
+      "checks": 243,
+      "failures": 0,
+      "log_sha256": "10b0f9f9599cbadc747d91fbf0977b1ea57e98316a728b0b6eb020e4de82b76f"
+    },
+    {
+      "suite": "verify_v2_mobile_lod",
+      "marker": "V2_MOBILE_LOD_QA",
+      "checks": 1840,
+      "failures": 0,
+      "log_sha256": "568052e9fd7ccc58990e656d42119ebeca4357798771bea45aa0384f5caa7c7c"
+    },
+    {
+      "suite": "verify_city_area_queue",
+      "marker": "CITY_AREA_QUEUE_QA",
+      "checks": 281,
+      "failures": 0,
+      "log_sha256": "0c853f5d221acbfc429454c4fd2265040e43d6de31c38921aba5834c7fbea049"
+    },
+    {
+      "suite": "verify_city_wheat_residue",
+      "marker": "CITY_WHEAT_RESIDUE_QA",
+      "checks": 61,
+      "failures": 0,
+      "log_sha256": "2569e28af6f87d4a323c765b912fa0a84a92f4eddb9bdba7e674338468003e1c"
+    },
+    {
+      "suite": "verify_city_wheat_residue_session",
+      "marker": "CITY_WHEAT_RESIDUE_SESSION_QA",
+      "checks": 25,
+      "failures": 0,
+      "log_sha256": "01d4e6a43f01b1f93d04abbe929a72aeb664e2323a04726c19bf58c50ad3a3e6"
+    },
+    {
+      "suite": "verify_crisis_newborn_exposure",
+      "marker": "CITY_CRISIS_NEWBORN_QA",
+      "checks": 28,
+      "failures": 0,
+      "log_sha256": "491b24ff967ee30f9c5d5b4d8820f6e26e6e50ee9555a7f8c6b686b7d1bb11de"
+    },
+    {
+      "suite": "verify_city_regional_chronology",
+      "marker": "CITY_REGIONAL_CHRONOLOGY_QA",
+      "checks": 32,
+      "failures": 0,
+      "log_sha256": "e86c36008fc92484a53b6e16e07c0852fe247aa6fb7c4309008cbb2e8162d4f2"
+    },
+    {
+      "suite": "verify_planning_probe_host.final",
+      "marker": "PLANNING_PROBE_HOST_QA",
+      "checks": 18,
+      "failures": 0,
+      "log_sha256": "78374d2b9cdedabe2216e345010589688c2a2f29f1780d72b3a0893ad5345882"
+    }
+  ],
+  "passed_suites": 19,
+  "explicit_assertions": 4135,
+  "failed_assertions": 0,
+  "physical_device_verified": false,
+  "final_exact_ci_verified": false,
+  "overlay_source_sha256": "8057f92dc81e82905228f04f3f0a38f705e02a988682aa7766d0a6908bb0918d",
+  "plan_probe_source_sha256": "840ea99d6829c7ef4b4b3ebfd89fe24529e78fb31f6263d0a1f001838c46a71c",
+  "plan_probe_fixture_sha256": "4172192f0337c1a35a80210fb95126706ee38a18de4460313861f7a74448ee7f",
+  "plan_probe": {
+    "window_px": [
+      640,
+      320
+    ],
+    "panel_bounds_px": [
+      434,
+      29,
+      637,
+      287
+    ],
+    "close_height_px": 48,
+    "inspect_height_px": 48,
+    "coverage_samples": 181,
+    "coverage_triangles": 324,
+    "coverage_hidden_after_close": true
+  },
+  "resolved_failures": [
+    "Standalone 640x320 physical sizing oracle fixed: prior 279/280, final280/280",
+    "Superseded host planning observer required redundant catalog click; actual Android catalog smoke retains independent strict gate, final host Plan18/18"
+  ],
+  "excluded": [
+    "Historical ordinary full regional trade session: legacy-only fixture not staged; regional route, boundary and chronology tested in V1"
+  ]
+}

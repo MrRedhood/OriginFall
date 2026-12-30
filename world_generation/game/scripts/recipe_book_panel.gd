@@ -9,6 +9,7 @@ const UITheme=preload("res://game/ui/workbench_theme.gd")
 ## content. Read-only; never grants tech, stock, station or production rights.
 const AssetGroups=preload("res://game/scripts/settlement_asset_categories.gd")
 const AssetArt=preload("res://game/ui/colony_art.gd")
+const OptionalProfiles=preload("res://game/scripts/optional_content_profiles.gd")
 const PAGE_SIZE:=50
 var catalog
 var construction_catalog
@@ -31,6 +32,8 @@ var era_filter:OptionButton
 var station_filter:OptionButton
 var category_filter:OptionButton
 var connection_filter:OptionButton
+var optional_pack_filter:OptionButton
+var _optional_members:Dictionary={}
 var _connection_row:HBoxContainer
 var _asset_link_row:HBoxContainer
 var _asset_resource_picker:OptionButton
@@ -108,6 +111,8 @@ func bind(data)->void:
 	if is_instance_valid(dependency):dependency.model.bind(catalog,asset_catalog,visuals);_leave_dependency(false)
 	_workflow.bind(data);_all_resources.clear();_all_assets.clear();_filtered.clear()
 	_resource_rows_loaded=false;_recipe_rows_loaded=false;_asset_rows_loaded=false;_asset_group=""
+	_optional_members.clear()
+	if is_instance_valid(optional_pack_filter):optional_pack_filter.clear();optional_pack_filter.hide()
 	_needs_filter=true;selected_id="";_reset_icon_selection()
 	if timer!=null:timer.stop()
 	if ready_ui and visible:_filter()
@@ -128,13 +133,28 @@ func _ensure_rows(selected_mode:int)->void:
 	elif selected_mode==2 and not _asset_rows_loaded and asset_catalog!=null:
 		_asset_rows_loaded=true
 		var categories:Dictionary={}
+		var known:Dictionary={}
 		for row in asset_catalog.reference_rows():
+			known[row[0]]=true
 			categories[row[2]]=true
 			_all_assets.append({"id":row[0],"name":row[1],"category":row[2],"group":AssetGroups.group(row[2]),"search":("%s %s %s %s"%[row[0],row[1],row[2],row[3]]).to_lower()})
 		category_filter.clear();category_filter.add_item("All asset categories");category_filter.set_item_metadata(0,"")
 		var names:Array=categories.keys();names.sort()
 		for category in names:
 			category_filter.add_item(category);category_filter.set_item_metadata(category_filter.item_count-1,category)
+		_load_optional_packs(known)
+
+func _load_optional_packs(known:Dictionary)->void:
+	_optional_members.clear();optional_pack_filter.clear()
+	var result:=OptionalProfiles.load_checked(known)
+	optional_pack_filter.add_item("All reference packs");optional_pack_filter.set_item_metadata(0,"")
+	for group in result.get("groups",[]):
+		_optional_members[group.id]=group.members
+		optional_pack_filter.add_item("%s · %s (%d)"%[group.title,group.kind,group.members.size()])
+		var index:=optional_pack_filter.item_count-1
+		optional_pack_filter.set_item_metadata(index,group.id)
+		optional_pack_filter.get_popup().set_item_tooltip(index,group.description+" · Reference collection only; no gameplay unlock or new stock.")
+	optional_pack_filter.select(0)
 
 func bind_wildlife_observations(provider:Callable)->void:
 	_wildlife_rows=provider
@@ -154,6 +174,7 @@ func open_asset_browser()->void:
 	if not ready_ui:return
 	mode.select(2);search.text="";_ensure_rows(2)
 	if is_instance_valid(connection_filter):connection_filter.select(0)
+	if optional_pack_filter.item_count>0:optional_pack_filter.select(0)
 	_select_asset_group("All");show()
 
 func _select_asset_group(group:String)->void:
@@ -190,6 +211,8 @@ func _ready()->void:
 	for key in ["","build","living","stock","reference","transport"]:connection_filter.add_item("All connections" if key.is_empty() else preload("res://game/scripts/asset_connections.gd").KINDS[key]);connection_filter.set_item_metadata(connection_filter.item_count-1,key)
 	connection_filter.item_selected.connect(func(_i):_filter())
 	_connection_row.hide()
+	optional_pack_filter=OptionButton.new();optional_pack_filter.name="OptionalReferencePack";optional_pack_filter.fit_to_longest_item=false;optional_pack_filter.clip_text=true;optional_pack_filter.custom_minimum_size=Vector2(0,44);col.add_child(optional_pack_filter);optional_pack_filter.hide()
+	optional_pack_filter.item_selected.connect(func(_i):_filter())
 	_asset_group_scroll=ScrollContainer.new();_asset_group_scroll.name="AssetGroupIcons";_asset_group_scroll.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;_asset_group_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_AUTO;_asset_group_scroll.custom_minimum_size.y=58;col.add_child(_asset_group_scroll)
 	var groups:=HBoxContainer.new();_asset_group_scroll.add_child(groups)
 	for group in AssetGroups.GROUPS:
@@ -275,13 +298,13 @@ func wants_fullscreen_guide(available_physical_height:float)->bool:
 func set_mobile_touch_style(touch:float,font:int)->void:
 	if not ready_ui or _touch_style==Vector2(touch,font):return
 	_touch_style=Vector2(touch,font)
-	var controls:Array=[_close_button,dependency_button,mode,search,era_filter,station_filter,category_filter,prev,next,gather_choices,gather_button,station_choices,station_button]
+	var controls:Array=[_close_button,dependency_button,mode,search,era_filter,station_filter,category_filter,optional_pack_filter,prev,next,gather_choices,gather_button,station_choices,station_button]
 	controls.append_array(_asset_group_buttons)
 	controls.append_array([connection_filter,_asset_build_button,_asset_resource_picker,_asset_resource_button])
 	_asset_group_scroll.custom_minimum_size.y=touch+14.0
 	for b in controls:
 		b.custom_minimum_size=Vector2(touch,touch);b.add_theme_font_size_override("font_size",font)
-	for picker in [mode,era_filter,station_filter,category_filter,gather_choices,station_choices]:
+	for picker in [mode,era_filter,station_filter,category_filter,optional_pack_filter,gather_choices,station_choices]:
 		picker.fit_to_longest_item=false;picker.clip_text=true
 		picker.get_popup().add_theme_font_size_override("font_size",font)
 		picker.get_popup().add_theme_constant_override("v_separation",maxi(8,ceili(touch-picker.get_theme_font("font").get_height(font))))
@@ -317,6 +340,7 @@ func _filter()->void:
 	_ensure_rows(mode.selected);_needs_filter=false
 	workflow_row.visible=mode.selected==1
 	_connection_row.visible=mode.selected==2
+	optional_pack_filter.visible=mode.selected==2 and optional_pack_filter.item_count>1
 	if mode.selected==2 and asset_catalog!=null and asset_catalog.has_method("connection_counts"):
 		var counts:Dictionary=asset_catalog.connection_counts()
 		for i in range(1,connection_filter.item_count):
@@ -328,7 +352,10 @@ func _filter()->void:
 		_page=0;_render_page();return
 	var rows:Array[Dictionary]=_wildlife_rows.call() if mode.selected==3 and _wildlife_rows.is_valid() else (_all_assets if mode.selected==2 else _all_resources)
 	var category:String=str(category_filter.get_selected_metadata()) if mode.selected==2 and category_filter.selected>=0 else ""
+	var pack:String=str(optional_pack_filter.get_selected_metadata()) if mode.selected==2 and optional_pack_filter.selected>0 else ""
+	var members:Dictionary=_optional_members.get(pack,{})
 	for r in rows:
+		if not pack.is_empty() and not members.has(r.id):continue
 		if not category.is_empty() and r.get("category","")!=category:continue
 		if mode.selected==2 and not _asset_group.is_empty() and r.get("group","")!=_asset_group:continue
 		if mode.selected==2 and connection_filter.selected>0 and asset_catalog!=null and asset_catalog.has_method("connection_kind") and asset_catalog.connection_kind(str(r.id))!=str(connection_filter.get_selected_metadata()):continue
@@ -467,6 +494,7 @@ func open_asset_reference(id:String)->bool:
 	mode.select(2);_asset_group="";search.text=id;timer.stop();_ensure_rows(2)
 	if category_filter.item_count>0:category_filter.select(0)
 	if is_instance_valid(connection_filter):connection_filter.select(0)
+	if optional_pack_filter.item_count>0:optional_pack_filter.select(0)
 	_filter()
 	if not select_reference(id):return false
 	show();return true
@@ -483,6 +511,7 @@ func find_asset_reference(query:String)->int:
 	mode.select(2);_asset_group="";search.text=query;_ensure_rows(2)
 	if category_filter.item_count>0:category_filter.select(0)
 	if is_instance_valid(connection_filter):connection_filter.select(0)
+	if optional_pack_filter.item_count>0:optional_pack_filter.select(0)
 	_filter()
 	return _filtered.size()
 

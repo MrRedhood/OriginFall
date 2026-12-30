@@ -1,0 +1,119 @@
+{
+  "base_commit": "9472efce1a22c5bee10be250eb228207fc0b7312",
+  "counts_before": {
+    "buildings": {
+      "playable": 815,
+      "reference_only": 1545
+    },
+    "recipes": {
+      "playable": 742,
+      "reference_only": 100
+    },
+    "research": {
+      "playable": 87,
+      "reference_only": 6
+    },
+    "resources": {
+      "playable": 847,
+      "reference_only": 1734
+    },
+    "technology_tokens": {
+      "playable": 27,
+      "reference_only": 11
+    }
+  },
+  "counts_after": {
+    "buildings": {
+      "playable": 815,
+      "reference_only": 1545
+    },
+    "recipes": {
+      "playable": 742,
+      "reference_only": 100
+    },
+    "research": {
+      "playable": 87,
+      "reference_only": 6
+    },
+    "resources": {
+      "playable": 848,
+      "reference_only": 1733
+    },
+    "technology_tokens": {
+      "playable": 27,
+      "reference_only": 11
+    }
+  },
+  "abstract_chain_before": 610,
+  "abstract_chain_after": 611,
+  "operational_with_unwitnessed_materials_before": 165,
+  "operational_with_unwitnessed_materials_after": 134,
+  "sole_missing_material_closed_ids": [
+    "BLD-000042",
+    "BLD-000045",
+    "BLD-000075",
+    "BLD-000195",
+    "BLD-000196",
+    "BLD-000301",
+    "BLD-000303",
+    "BLD-000304",
+    "BLD-000305",
+    "BLD-000308",
+    "BLD-000311",
+    "BLD-000312",
+    "BLD-000313",
+    "BLD-000314",
+    "BLD-000315",
+    "BLD-000317",
+    "BLD-000318",
+    "BLD-000319",
+    "BLD-000507",
+    "BLD-000510",
+    "BLD-000531",
+    "BLD-000537",
+    "BLD-001021",
+    "BLD-001025",
+    "BLD-001081",
+    "BLD-001661",
+    "BLD-001666",
+    "BLD-001671",
+    "BLD-001676",
+    "BLD-001711",
+    "BLD-001712"
+  ],
+  "resource_id": "granite",
+  "scope": "Additive finite previously empty V2 mountain-margin source. No new material, feature count, deposit, recipe, building or game canon changes. Reachability is not an economic guarantee; test actual seeded collection and consumption with known non-granite stock fixture and explicit existing research entitlement.",
+  "runner_registration": "'game/tests/verify_granite_margin_stock.gd': ('GRANITE_MARGIN_QA ', 360),",
+  "files": [
+    {
+      "path": "world_generation/game/scripts/city_resource_supply_coverage.gd",
+      "base_sha256": "14af3224bd29f54ab5876ba5a4b95968d6c8d311d7982e57011e3735b82207cc",
+      "new_sha256": "f1fa314fd3112077e08b84769ee70f4fa99998a3ebcac8a8b7c3ed4597853a8d",
+      "bytes": 12569
+    },
+    {
+      "path": "world_generation/game/scripts/granite_margin_stock.gd",
+      "base_sha256": null,
+      "new_sha256": "1c8e7678ebf990626d2c7579563b850be91543403e8e559ca45ebe9d70bc830f",
+      "bytes": 2155
+    },
+    {
+      "path": "world_generation/game/scripts/loose_sources.gd",
+      "base_sha256": "c72aa2c129c7b05d03628bd3d305ed889314eae5ef709ee8d2bef477837d1817",
+      "new_sha256": "1680c920ae95c006c9758c49d05dc5f71094fad1b1f67038c4d5fe74a99578db",
+      "bytes": 36252
+    },
+    {
+      "path": "world_generation/game/tests/verify_granite_margin_stock.gd",
+      "base_sha256": null,
+      "new_sha256": "6c001fa705a6df7db37eb893c814e9a82d7c7c9a3c140d079c9cb83f5beb596a",
+      "bytes": 14093
+    },
+    {
+      "path": "world_generation/tests/fixtures/city_playability_manifest.json",
+      "base_sha256": "8fe8b1cd5c1200c29bc22ffb887b7e7f5740ef772da1a3f5e29dd6d49d5932f1",
+      "new_sha256": "dce73e9ae6efd26486f3e64c96572306754fe849971b01385ae80aead3408d8f",
+      "bytes": 104861
+    }
+  ]
+}

@@ -5,6 +5,8 @@ extends RefCounted
 ## copies of stable IDs + versioned commands. A future adapter must replace these
 ## local owners, never run two authoritative ledgers for the same stock.
 const RouteStrip=preload("res://game/scripts/route_strip_planner.gd")
+const Blueprint=preload("res://game/scripts/city_blueprint_planner.gd")
+const PlanningCoverage=preload("res://game/scripts/city_planning_coverage.gd")
 const ProductionCatalog=preload("res://production_catalog.gd")
 const Production=preload("res://production_engine.gd")
 const Construction=preload("res://game/scripts/building_construction.gd")
@@ -166,7 +168,7 @@ func configure(w,catalog_override=null)->bool:
 	world=w
 	camp=null
 	research=null
-	pasture_trip={};pasture_notice="";area_order={};area_report="";search_walks={}
+	pasture_trip={};pasture_notice="";area_order={};area_queue=[];area_progress={};_area_daily_shift={};area_report="";search_walks={}
 	farms=null
 	survival=null
 	safety=null
@@ -407,6 +409,11 @@ func _research_day(day:int)->void:
 			if not collected.ok:last_error=str(collected.reason);return
 		if not careers.record_water(day,water_service):last_error="Named water collection reconciliation failed";return
 	var occupied:Array=careers.occupied_work_ids(day) if named else []
+	# A bounded area shift may already have committed before a later owner
+	# returned pending/error. Preserve its actual consumed worker slots.
+	if named and int(_area_daily_shift.get("day",-1))==day:
+		for id in _area_daily_shift.workers:
+			if id not in occupied:occupied.append(id)
 	if named:used=0
 	if safety!=null and not safety.synchronized(day):
 		var order:Dictionary=safety.advance_day(day,survival,current_techs(),current_era(),used,careers,occupied)
@@ -484,7 +491,11 @@ func _research_day(day:int)->void:
 				var visit:Dictionary=leisure.advance_day(day,survival,current_techs(),current_era(),occupied,benefits.keys())
 				if not visit.ok:last_error=str(visit.reason);return
 			for id in leisure.benefits():benefits[id]=maxi(int(benefits.get(id,0)),int(leisure.benefits()[id]))
-		var ration:Dictionary=survival.advance_day(day,tax,benefits)
+		# Actual completed sanitation visits and positive OriginCoin tax
+		# payments, not mere facility ownership or a nominal tax setting.
+		var washed:Array=hygiene.washed_ids() if hygiene!=null else []
+		var taxed:Array=money.taxed_ids(day) if money!=null else []
+		var ration:Dictionary=survival.advance_day(day,tax,benefits,washed,taxed)
 		if not ration.ok:last_error=str(ration.reason);return
 	if survival!=null and construction.crew_capacity()!=survival.workforce_capacity():
 		if not construction.reconcile_city_workforce(survival.workforce_capacity()):last_error="Unable to reconcile surviving workforce";return
@@ -595,7 +606,14 @@ func command_local_water(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)
 const SEARCH_TASKS:=["wood","stone","seeds","crops","herbs","animals"]
 # Transient presentation feed. No stock, worker or save ownership.
 var search_walks:Dictionary={}
+# Legacy head remains exactly the six-field area_order. Additional entries,
+# progress and the completed current-day worker proof are optional save rows.
+const MAX_AREA_ORDERS:=8
+const MAX_AREA_VISITS_PER_DAY:=64
 var area_order:Dictionary={}
+var area_queue:Array=[]
+var area_progress:Dictionary={} # stable order key -> checked raw cell prefix
+var _area_daily_shift:Dictionary={}
 var area_report:=""
 
 func _valid_area(order:Variant,day:int)->bool:
@@ -607,19 +625,85 @@ func _valid_area(order:Variant,day:int)->bool:
 		if not (value is int or value is float) or not is_finite(value) or value<0 or value>100000000 or value!=int(value):return false
 	return order.day<=day and order.w>=1 and order.w<=6 and order.h>=1 and order.h<=6 and (order.x+order.w)*32<=world.side_length_m and (order.z+order.h)*32<=world.side_length_m
 
+func _validate_area_queue(head:Variant,tail:Variant,progress:Variant,day:int,escort:bool)->Dictionary:
+	if not _valid_area(head,day) or not tail is Array or tail.size()>=MAX_AREA_ORDERS or not progress is Dictionary or progress.size()>MAX_AREA_ORDERS:return {}
+	if head.is_empty() and (not tail.is_empty() or not progress.is_empty()):return {}
+	var all:Array=[] if head.is_empty() else [head]+tail
+	if escort and not all.is_empty():return {}
+	var normalized:Array=[];var checked:Dictionary={};var keys:Dictionary={};var previous:=-1
+	for row in all:
+		if not _valid_area(row,day) or row.is_empty() or int(row.day)<previous or (row.task=="animals" and all.size()!=1):return {}
+		for other in normalized:
+			if _area_overlap(other,row):return {}
+		previous=int(row.day);var order:=_normalize_area(row);normalized.append(order);keys[_area_key(order)]=int(order.w)*int(order.h)
+	for key in progress:
+		if not key is String or not keys.has(key) or not _whole(progress[key],1,int(keys[key])-1):return {}
+		checked[key]=int(progress[key])
+	return {"head":normalized[0] if not normalized.is_empty() else {},"tail":normalized.slice(1),"progress":checked}
+
+func _valid_area_shift(raw:Variant,day:int,people,serial:int,receipts:Dictionary,busy:Array)->bool:
+	if not raw is Dictionary:return false
+	if raw.is_empty():return true
+	if raw.size()!=4 or people==null or not _whole(raw.get("day"),day,day) or day<1 or not raw.get("workers") is Array or raw.workers.is_empty() or raw.workers.size()>Survival.Families.MAX_LIVING:return false
+	if not _whole(raw.get("first_receipt"),1,serial+1) or not _whole(raw.get("last_receipt"),0,serial) or int(raw.first_receipt)>int(raw.last_receipt)+1 or int(raw.last_receipt)-int(raw.first_receipt)+1>MAX_AREA_VISITS_PER_DAY*3:return false
+	var seen:Dictionary={}
+	for id in raw.workers:
+		if not id is String or seen.has(id) or id in busy or not people.states.has(id):return false
+		var st:Dictionary=people.states[id];var p:Dictionary=people.families.people[id]
+		if int(p.joined_day)>=day or not people.families.adult(id,day) or int(st.death_day)>=0 and int(st.death_day)<day:return false
+		seen[id]=true
+	for n in range(int(raw.first_receipt),int(raw.last_receipt)+1):
+		var receipt:Dictionary=receipts.get("manual:"+str(n),{})
+		if receipt.is_empty() or int(receipt.get("day",-1))!=day:return false
+	return true
+
+func _area_orders()->Array:
+	return ([area_order]+area_queue) if not area_order.is_empty() else []
+func pending_area_count()->int:return 0 if area_order.is_empty() else 1+area_queue.size()
+func _area_key(order:Dictionary)->String:
+	return "%s:%d:%d:%d:%d:%d"%[str(order.task),int(order.x),int(order.z),int(order.w),int(order.h),int(order.day)]
+func _area_overlap(a:Dictionary,b:Dictionary)->bool:
+	return int(a.x)<int(b.x)+int(b.w) and int(b.x)<int(a.x)+int(a.w) and int(a.z)<int(b.z)+int(b.h) and int(b.z)<int(a.z)+int(a.h)
+func _normalize_area(order:Dictionary)->Dictionary:
+	var out:=order.duplicate(true)
+	for field in ["x","z","w","h","day"]:out[field]=int(out[field])
+	return out
+func _set_area_orders(orders:Array)->void:
+	area_order=orders[0] if not orders.is_empty() else {}
+	area_queue=orders.slice(1) if orders.size()>1 else []
+	var retained:Dictionary={}
+	for order in orders:
+		var key:=_area_key(order)
+		if area_progress.has(key):retained[key]=area_progress[key]
+	area_progress=retained
+
 func queue_area(task:String,lat:float,lon:float,w:int,h:int,day:int)->Dictionary:
 	if not ready or camp==null or gathering==null or not synchronized(day) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for the settlement to finish its day"}
-	if not area_order.is_empty() or not pasture_trip.is_empty():return {"ok":false,"reason":"A search is already underway"}
+	var existing:=_area_orders()
+	if existing.size()>=MAX_AREA_ORDERS:return {"ok":false,"reason":"Search queue full (%d pending)"%MAX_AREA_ORDERS}
+	# Livestock capture/escort has its own staged authority and remains
+	# exclusive until completed. Resource work orders may run in parallel.
+	if not pasture_trip.is_empty() or (task=="animals" and not existing.is_empty()) or existing.any(func(row):return row.task=="animals"):return {"ok":false,"reason":"Complete the single animal-search/escort order first"}
 	var cell:String=Ecology.AnimalSites.cell_id(world,lat,lon)
 	if cell.is_empty():return {"ok":false,"reason":"Tap wilderness on the map"}
 	var parts:=cell.split(":")
 	var order:={"x":int(parts[2]),"z":int(parts[3]),"w":w,"h":h,"day":day,"task":task}
 	if not _valid_area(order,day):return {"ok":false,"reason":"Choose an area inside the world"}
+	for row in existing:
+		if _area_overlap(row,order):return {"ok":false,"reason":"Search area overlaps a pending order; choose distinct terrain"}
 	if task=="animals" and not construction.list_instances().any(func(r):return r.definition_id in Plots.LIVESTOCK_IDS and construction.structurally_ready(r.id)):
 		return {"ok":false,"reason":"Finish a compatible pasture first"}
-	area_order=order
+	existing.append(order);_set_area_orders(existing)
 	area_report="";pasture_notice=""
-	return {"ok":true,"reason":"Queued • "+task+" • all idle adults next workday"}
+	return {"ok":true,"reason":"Queued • %s • %d/%d pending; idle adults share next workday"%[task,pending_area_count(),MAX_AREA_ORDERS],"pending":pending_area_count()}
+
+func cancel_area_orders(day:int)->Dictionary:
+	if not ready or not synchronized(day) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for the settlement to finish its day"}
+	var count:=pending_area_count()
+	if count==0:return {"ok":false,"reason":"No pending wilderness area orders"}
+	_set_area_orders([])
+	area_report="Cancelled %d pending search order(s); collected resources and completed work remain."%count
+	return {"ok":true,"reason":area_report,"pending":0}
 
 func _idle_searchers(day:int,excluded:Array)->Array:
 	return survival.idle_search_ids(day,excluded) if survival!=null else []
@@ -633,32 +717,30 @@ func _area_take(source:String,pt:Array,quantity:int,totals:Dictionary)->void:
 		loose_serial+=1
 		totals[q.resource_id]=int(totals.get(q.resource_id,0))+n
 
-func _area_shift(day:int,workers:Array,occupied:Array)->void:
-	if area_order.is_empty() or day<=int(area_order.day) or workers.is_empty() or not loose._boundary():return
-	var order:=area_order
-	var points:Array=[]
-	for z in int(order.h):
-		for x in int(order.w):
-			var pt:Array=world.from_global_meters((int(order.x)+x)*32+16,(int(order.z)+z)*32+16)
-			if pt.size()==2 and Ecology.AnimalSites.accessible(world,pt[0],pt[1],day) and construction.vegetation_occupation(pt[0],pt[1],2.0).is_empty():points.append(pt)
-	if points.is_empty():
-		area_order={};area_report="No accessible wilderness • choose open dry land";return
+# Scan a bounded raw-cell prefix. Unsurveyed cells remain pending rather
+# than granting every cell's yield to a single worker. Existing finite loose
+# receipts and terrain eligibility are still the only stock source.
+func _area_points(order:Dictionary,day:int,slots:int)->Dictionary:
+	var key:=_area_key(order);var cursor:=int(area_progress.get(key,0));var points:Array=[]
+	var total:=int(order.w)*int(order.h)
+	while cursor<total and points.size()<slots:
+		var x:=int(order.x)+cursor%int(order.w);var z:=int(order.z)+floori(float(cursor)/int(order.w));cursor+=1
+		var pt:Array=world.from_global_meters(x*32+16,z*32+16)
+		if pt.size()==2 and Ecology.AnimalSites.accessible(world,pt[0],pt[1],day) and construction.vegetation_occupation(pt[0],pt[1],2.0).is_empty():points.append(pt)
+	return {"points":points,"cursor":cursor,"total":total}
+
+func _area_collect(order:Dictionary,day:int,workers:Array,points:Array,occupied:Array)->String:
 	occupied.append_array(workers)
-	search_walks={}
-	for index in workers.size():
-		var destination:Array=points[index%points.size()]
-		search_walks[workers[index]]={"point":destination.duplicate(),"day":day,"task":order.task}
-	area_order={}
-	var totals:Dictionary={}
-	var task:String=order.task
-	var life=gathering.ecology
-	var limit:=points.size()
-	var searched:=0
-	for i in limit:
+	for i in workers.size():
+		var destination:Array=points[i%points.size()]
+		search_walks[workers[i]]={"point":destination.duplicate(),"day":day,"task":order.task}
+	var totals:Dictionary={};var task:String=order.task;var life=gathering.ecology
+	for i in points.size():
 		var pt:Array=points[i]
 		var cell:String=Ecology.AnimalSites.cell_id(world,pt[0],pt[1])
-		var crew:=maxi(1,1+floori(float(workers.size()-1-i)/limit))
-		searched+=1
+		# Every searched cell has at least one actual assigned citizen. Extra
+		# coworkers at the same cell improve yield within the old caps.
+		var crew:=1+floori(float(workers.size()-1-i)/points.size())
 		_area_take("wood:"+cell,pt,mini(8,crew*(2 if task=="wood" else 1)),totals)
 		_area_take("stone:"+cell,pt,mini(8,crew*(2 if task=="stone" else 1)),totals)
 		if task=="seeds":_area_take(cell,pt,4,totals)
@@ -670,15 +752,61 @@ func _area_shift(day:int,workers:Array,occupied:Array)->void:
 			_pasture_shift(day,[workers[i%workers.size()]],[])
 	var lines:=PackedStringArray()
 	for key in totals:lines.append("%d %s"%[totals[key],catalog.resource_name(key)])
-	area_report="%d citizens • %d cells • %s"%[workers.size(),searched,", ".join(lines)]
-	if task in ["seeds","herbs","crops"] and totals.keys().all(func(k):return k in ["oak_branch","cobble"]):area_report+=" • no "+task+" found"
-	if task=="animals" and pasture_trip.is_empty():area_report+=" • no compatible animal captured"
+	var report:="%s • %d citizens • %d cells • %s"%[task,workers.size(),points.size(),", ".join(lines) if not lines.is_empty() else "no stock found"]
+	if task in ["seeds","herbs","crops"] and totals.keys().all(func(k):return k in ["oak_branch","cobble"]):report+=" • no "+task+" found"
+	if task=="animals" and pasture_trip.is_empty():report+=" • no compatible animal captured"
+	return report
+
+func _area_shift(day:int,workers:Array,occupied:Array)->void:
+	if int(_area_daily_shift.get("day",-1))==day:
+		for id in _area_daily_shift.workers:
+			if id not in occupied:occupied.append(id)
+		return
+	if area_order.is_empty() or workers.is_empty() or not loose._boundary():return
+	var allowed:Dictionary={}
+	for id in _idle_searchers(day,occupied):allowed[id]=true
+	var pool:Array=[]
+	for id in workers:
+		if allowed.has(id):pool.append(id);allowed.erase(id)
+	if pool.is_empty():return
+	var orders:=_area_orders();var due:Array=[]
+	for order in orders:
+		if day>int(order.day):due.append(order)
+	if due.is_empty():return
+	# Preserve FIFO queue identity; rotate daily admission among due orders
+	# so a shortage of workers cannot give the oldest area every shift.
+	var offset:=posmod(day-int(due[0].day)-1,due.size())
+	due=due.slice(offset)+due.slice(0,offset)
+	var all_workers:Array=[];var done:Dictionary={};var reports:Array[String]=[]
+	var first_receipt:=loose_serial+1;var remaining_visits:=MAX_AREA_VISITS_PER_DAY;search_walks={}
+	for index in due.size():
+		if pool.is_empty() or remaining_visits<=0:break
+		var order:Dictionary=due[index];var key:=_area_key(order)
+		var count:=ceili(float(pool.size())/float(due.size()-index))
+		var slots:=mini(count,ceili(float(remaining_visits)/float(due.size()-index)))
+		var surveyed:=_area_points(order,day,slots)
+		if surveyed.points.is_empty():
+			done[key]=true;reports.append(str(order.task)+" • no accessible remaining wilderness");continue
+		remaining_visits-=surveyed.points.size()
+		var crew:Array=pool.slice(0,count);pool=pool.slice(count)
+		all_workers.append_array(crew)
+		var report:=_area_collect(order,day,crew,surveyed.points,occupied)
+		if int(surveyed.cursor)>=int(surveyed.total) or not pasture_trip.is_empty():done[key]=true
+		else:
+			area_progress[key]=int(surveyed.cursor)
+			report+=" • %d/%d cells checked; remaining queued"%[int(surveyed.cursor),int(surveyed.total)]
+		reports.append(report)
+	_set_area_orders(orders.filter(func(order):return not done.has(_area_key(order))))
+	area_report="\n".join(reports)
+	if not all_workers.is_empty():_area_daily_shift={"day":day,"workers":all_workers,"first_receipt":first_receipt,"last_receipt":loose_serial}
 
 var pasture_trip:Dictionary={}
 var pasture_notice:=""
 
 func _pasture_report()->String:
-	if not area_order.is_empty():return "Waiting for idle citizens • "+str(area_order.task)
+	if not area_order.is_empty():
+		var waiting:="%d/%d pending • next: %s (%d/%d cells checked)"%[pending_area_count(),MAX_AREA_ORDERS,str(area_order.task),int(area_progress.get(_area_key(area_order),0)),int(area_order.w)*int(area_order.h)]
+		return (area_report+"\n"+waiting).strip_edges()
 	if pasture_trip.is_empty():return (area_report+" "+pasture_notice).strip_edges()
 	var phase:String=["Waiting for a citizen to search","Tracks found • capture pending","Captured • escorting home"][int(pasture_trip.phase)]
 	return phase+" · "+str(pasture_trip.worker)
@@ -780,6 +908,8 @@ func cultivation_view(actor_lat:float,actor_lon:float,day:int)->Dictionary:
 	if cultivation==null:return {}
 	var result:Dictionary=cultivation.view(actor_lat,actor_lon,day,current_era(),current_techs())
 	result["pasture_report"]=_pasture_report()
+	result["pending_area_count"]=pending_area_count()
+	result["max_area_orders"]=MAX_AREA_ORDERS
 	result["seed_search"]=Tiles.enabled(world) and camp!=null and loose!=null
 	result["seed_search_ready"]=bool(result.seed_search) and synchronized(day)
 	if farms!=null:result["farms"]=farms.view(day,current_techs(),current_era())
@@ -805,6 +935,17 @@ func command_cultivation(ecology,raw:Dictionary,actor_lat:float,actor_lon:float,
 		"irrigate_crop":
 			if raw.get("id") is String:return cultivation.irrigate(raw.id,actor_lat,actor_lon,day)
 	return {"ok":false,"reason":"Invalid cultivation command"}
+
+func planning_coverage(point:Variant,mode:String,day:int)->Dictionary:
+	return PlanningCoverage.view(self,point,mode,day)
+
+func blueprint_copy(a:Variant,b:Variant,day:int)->Dictionary:
+	if _site_read_guard.is_valid() and not bool(_site_read_guard.call()):return Blueprint.fail("Wait for the authoritative living world boundary.")
+	return Blueprint.copy(self,a,b,day)
+
+func blueprint_quote(request:Variant,day:int)->Dictionary:
+	if _site_read_guard.is_valid() and not bool(_site_read_guard.call()):return {"ok":false,"pending":true,"reason":"Wait for authoritative living world and workshop boundary","rows":[]}
+	return Blueprint.quote(self,request,day)
 
 func route_strip_quote(request:Dictionary,day:int)->Dictionary:
 	if (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"pending":true,"reason":"Wait for authoritative living world and workshop boundary","rows":[]}
@@ -844,6 +985,8 @@ func command_raw_water_tank(raw:Dictionary,actor_lat:float,actor_lon:float,day:i
 
 func haul_view(actor_lat:float,actor_lon:float,day:int)->Dictionary:
 	if haul==null or not synchronized(day) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for an active settled city."}
+	if Haul.Regional.enabled(world):
+		return {"ok":true,"haul":haul.view(day),"endpoints":haul.endpoint_views(actor_lat,actor_lon,day)}
 	var rows:Array=[]
 	for b in construction.building_view_nearest(actor_lat,actor_lon,320.0,48,HaulCatalog.IDS):
 		if not HaulCatalog.has(str(b.definition_id)) or b.status not in ["complete","repairing"]:continue
@@ -857,7 +1000,7 @@ func haul_quote(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)->Diction
 		"haul_assemble_quote":
 			if raw.get("depot") is String and raw.get("type") is String:return haul.assembly_quote(raw.depot,raw.type,actor_lat,actor_lon,day,current_techs(),current_era())
 		"haul_request_quote":
-			if raw.get("source") is String and raw.get("destination") is String and raw.get("lot_id") is String and raw.get("vehicle_id") is String:return haul.haul_quote(raw.source,raw.destination,raw.lot_id,raw.vehicle_id,actor_lat,actor_lon,day)
+			if raw.get("source") is String and raw.get("destination") is String and raw.get("lot_id") is String and raw.get("vehicle_id") is String:return haul.haul_quote(raw.source,raw.destination,raw.lot_id,raw.vehicle_id,actor_lat,actor_lon,day,money)
 	return {"ok":false,"reason":"Invalid haul quote."}
 
 func command_haul(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)->Dictionary:
@@ -868,7 +1011,7 @@ func command_haul(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)->Dicti
 		"haul_cancel_assembly":
 			if raw.get("vehicle_id") is String:return haul.cancel_assembly(raw.vehicle_id,actor_lat,actor_lon,day)
 		"haul_request":
-			if raw.get("source") is String and raw.get("destination") is String and raw.get("lot_id") is String and raw.get("vehicle_id") is String and _whole(raw.get("serial"),1,Haul.MAX_JOBS):return haul.request(raw.source,raw.destination,raw.lot_id,raw.vehicle_id,actor_lat,actor_lon,day,int(raw.serial))
+			if raw.get("source") is String and raw.get("destination") is String and raw.get("lot_id") is String and raw.get("vehicle_id") is String and _whole(raw.get("serial"),1,Haul.MAX_JOBS):return haul.request(raw.source,raw.destination,raw.lot_id,raw.vehicle_id,actor_lat,actor_lon,day,int(raw.serial),money)
 		"haul_cancel":
 			if raw.get("job_id") is String:return haul.cancel(raw.job_id,actor_lat,actor_lon,day)
 	return {"ok":false,"reason":"Invalid haul command."}
@@ -893,7 +1036,7 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 		var result:Dictionary=research.buy(raw.research_id,camp.rank,expected_day)
 		if result.ok:
 			_refresh_age()
-			if money!=null and not money.sync_currency(current_techs(),survival,expected_day):
+			if money!=null and not money.sync_currency(current_techs(),survival,expected_day,haul):
 				return {"ok":false,"reason":"Currency synchronization failed; save validation required."}
 		return result
 	if raw.get("action")=="set_origincoin_tax":
@@ -903,6 +1046,9 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 		var definition_id:String=str(raw.get("definition_id",raw.get("target_definition_id","")))
 		var lock:String=research.locked_building(definition_id)
 		if not lock.is_empty():return {"ok":false,"reason":"Research required: "+lock}
+	if raw.get("action")=="paste_blueprint":
+		if _site_read_guard.is_valid() and not bool(_site_read_guard.call()):return {"ok":false,"reason":"Wait for the authoritative world boundary"}
+		return Blueprint.submit(self,raw,expected_day)
 	if raw.get("action")=="plan_route_strip":
 		if _site_read_guard.is_valid() and not bool(_site_read_guard.call()):return {"ok":false,"reason":"Wait for the authoritative world boundary"}
 		return RouteStrip.submit(self,raw,expected_day)
@@ -956,6 +1102,11 @@ func snapshot(ecology)->Dictionary:
 	if not ensure_gathering(ecology):return {}
 	var data:Dictionary={"schema":SCHEMA,"world_seed":str(world.world_seed),"atlas":world.atlas_hash(),"environment":world.environment_hash(),"preview_mode":"independent_manual_workshop","ecology":ecology.snapshot(),"production":production.snapshot(),"construction":construction.snapshot(),"gathering":gathering.snapshot(),"gather_serial":gather_serial,"loose":loose.snapshot(),"loose_serial":loose_serial,"water_service":water_service.snapshot()}
 	if not area_order.is_empty():data["area_order"]=area_order.duplicate(true)
+	if not area_queue.is_empty():data["area_queue"]=area_queue.duplicate(true)
+	if not area_progress.is_empty():data["area_progress"]=area_progress.duplicate(true)
+	# Only a real completed calendar boundary is an authoritative shift.
+	if int(_area_daily_shift.get("day",-1))==construction.current_day():data["area_shift"]=_area_daily_shift.duplicate(true)
+	elif not area_queue.is_empty() or not area_progress.is_empty():data["area_shift"]={}
 	if not pasture_trip.is_empty():data["pasture_trip"]=pasture_trip.duplicate(true)
 	if raw_tanks!=null:data["raw_water_tanks"]=raw_tanks.snapshot()
 	if world.flora_revision()!=WorldFlora.FLORA_LEGACY:
@@ -1653,7 +1804,8 @@ func _restore_validated(data:Dictionary)->Dictionary:
 	var next_money=null
 	if next_survival!=null:
 		next_money=CityMoney.new(world,next_construction)
-		if not next_money.restore(data.get("citizen_money",{}),next_construction.current_day(),next_survival,next_careers,next_safety,next_market):return {}
+		if not next_money.restore(data.get("citizen_money",{}),next_construction.current_day(),next_survival,next_careers,next_safety,next_market,next_haul):return {}
+		if not next_survival.validate_tax_history(next_money):return {}
 	elif data.has("citizen_money"):return {}
 	# Restore only proved old delivery identities on a settled calendar.
 	# The new owner starts here with no historical feed or product receipts.
@@ -1739,8 +1891,26 @@ func _restore_validated(data:Dictionary)->Dictionary:
 		if not next_district.restore(next_construction,world,data.district,true):return {}
 		if not next_construction.follow_calendar(next_district):return {}
 	if not _valid_pasture_trip(data.get("pasture_trip",{}),next_ecology,next_construction,next_survival):return {}
-	if not _valid_area(data.get("area_order",{}),next_construction.current_day()) or (data.has("area_order") and (next_camp==null or data.has("pasture_trip"))):return {}
-	return {"area_order":data.get("area_order",{}).duplicate(true),"pasture_trip":data.get("pasture_trip",{}).duplicate(true),"camp":next_camp,"research":next_research,"survival":next_survival,"safety":next_safety,"education":next_education,"civic":next_civic,"hygiene":next_hygiene,"surface_worksites":next_surface,"snack_market":next_market,"leisure":next_leisure,"haul":next_haul,"lighting":next_lighting,"careers":next_careers,"money":next_money,"workday":next_workday,"workday_preused":next_preused,"workday_hunt_used":next_hunt_used,"wildlife_observations":observations,"district":next_district,"production":next_stock,"construction":next_construction,"plants":next_plants,"ecology":next_ecology,"gathering":next_gather,"gather_serial":int(serial),"loose":next_loose,"loose_serial":int(lserial),"water_service":next_water,"raw_tanks":next_raw_tanks,"cultivation":next_cultivation,"farms":next_farms,"quotas":next_quota,"view":view.duplicate(true)}
+	if (data.has("area_queue") or data.has("area_progress")) and not data.has("area_shift"):return {}
+	var areas:=_validate_area_queue(data.get("area_order",{}),data.get("area_queue",[]),data.get("area_progress",{}),next_construction.current_day(),data.has("pasture_trip"))
+	if areas.is_empty() or (not areas.head.is_empty() and next_camp==null):return {}
+	var area_busy:Array=[];var area_day:int=next_construction.current_day()
+	if next_careers!=null:
+		area_busy.append_array(next_careers.occupied_work_ids(area_day))
+		if next_careers.synchronized(area_day):area_busy.append_array(next_careers.view().actual_shifts.keys())
+	if next_education!=null and next_education.synchronized(area_day):
+		for student in next_education.view().attendance:area_busy.append(str(student.entity_id))
+	if next_civic!=null and next_civic.synchronized(area_day):area_busy.append_array(next_civic.benefits().keys())
+	if next_hygiene!=null and next_hygiene.synchronized(area_day):area_busy.append_array(next_hygiene.benefits().keys())
+	if next_market!=null and next_market.synchronized(area_day):area_busy.append_array(next_market.benefits().keys())
+	if next_leisure!=null and next_leisure.synchronized(area_day):area_busy.append_array(next_leisure.benefits().keys())
+	if next_ecology.husbandry.last_day==area_day:
+		for pen in next_ecology.husbandry.pens.values():area_busy.append_array(pen.keepers)
+	if not _valid_area_shift(data.get("area_shift",{}),area_day,next_survival,int(lserial),data.loose.receipts,area_busy):return {}
+	var area_shift:Dictionary=data.get("area_shift",{}).duplicate(true)
+	if not area_shift.is_empty():
+		for field in ["day","first_receipt","last_receipt"]:area_shift[field]=int(area_shift[field])
+	return {"area_order":areas.head,"area_queue":areas.tail,"area_progress":areas.progress,"area_shift":area_shift,"pasture_trip":data.get("pasture_trip",{}).duplicate(true),"camp":next_camp,"research":next_research,"survival":next_survival,"safety":next_safety,"education":next_education,"civic":next_civic,"hygiene":next_hygiene,"surface_worksites":next_surface,"snack_market":next_market,"leisure":next_leisure,"haul":next_haul,"lighting":next_lighting,"careers":next_careers,"money":next_money,"workday":next_workday,"workday_preused":next_preused,"workday_hunt_used":next_hunt_used,"wildlife_observations":observations,"district":next_district,"production":next_stock,"construction":next_construction,"plants":next_plants,"ecology":next_ecology,"gathering":next_gather,"gather_serial":int(serial),"loose":next_loose,"loose_serial":int(lserial),"water_service":next_water,"raw_tanks":next_raw_tanks,"cultivation":next_cultivation,"farms":next_farms,"quotas":next_quota,"view":view.duplicate(true)}
 
 func load_snapshot(data:Dictionary)->Dictionary:
 	var validated:=_restore_validated(data)
@@ -1755,7 +1925,7 @@ func _apply_restored(validated:Dictionary,generation:String)->Dictionary:
 	wildlife_observations=validated.wildlife_observations
 	# The candidate owner/calendar pair was already validated and bound during restore.
 	# Do not retroactively invalidate valid historical buildings. Rebind only new placement assessment.
-	area_order=validated.area_order;area_report="";search_walks={}
+	area_order=validated.area_order;area_queue=validated.area_queue;area_progress=validated.area_progress;_area_daily_shift=validated.area_shift;area_report="";search_walks={}
 	pasture_trip=validated.pasture_trip;pasture_notice=""
 	_bind_site_clearance(validated.ecology)
 	validated["restore_generation"]=generation

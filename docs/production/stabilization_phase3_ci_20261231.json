@@ -1,0 +1,904 @@
+{
+  "commit": "9472efce1a22c5bee10be250eb228207fc0b7312",
+  "workflow": 52824000778,
+  "strict_workflow": 52824000784,
+  "strict_suites_passed": 298,
+  "strict_report_artifact": 18274514499,
+  "physical_device_verified": false,
+  "normal_emulator_runtime": [
+    {
+      "api": 24,
+      "apk_abi": "x86_64",
+      "translated_execution": false,
+      "ok": true,
+      "total_pss_kib": 444776,
+      "apk_sha256": "44426e9baf74462075bfcc0cf757bcd2437b44f0236d38fbd25f3a2c4d861c77",
+      "measurement_scope": "Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred",
+      "artifact_id": 18270714223,
+      "archive_sha256": "00c99843f538e5894a4e16407fbf3014c1c28c317a24fca6b64f84f93e5c4e9a",
+      "elapsed_ms": 23913,
+      "startup_p95_ms": 86.0
+    },
+    {
+      "api": 30,
+      "apk_abi": "x86_64",
+      "translated_execution": false,
+      "ok": true,
+      "total_pss_kib": 581616,
+      "apk_sha256": "44426e9baf74462075bfcc0cf757bcd2437b44f0236d38fbd25f3a2c4d861c77",
+      "measurement_scope": "Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred",
+      "artifact_id": 18271034457,
+      "archive_sha256": "fe135ebb635afcb6488c220e1cb1871ef843458ac91e8addae30ca26fa1f8af2",
+      "elapsed_ms": 24659,
+      "startup_p95_ms": 59.0
+    },
+    {
+      "api": 35,
+      "apk_abi": "arm64-v8a",
+      "translated_execution": true,
+      "ok": true,
+      "total_pss_kib": 893900,
+      "apk_sha256": "78ede73912f500da8f4b007ace9a701d9115d1d7450ccfd15370e460a5be9b5a",
+      "measurement_scope": "Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred",
+      "artifact_id": 18272516573,
+      "archive_sha256": "41a531db1b7ccde110b3a2782039d4e06488cd00499344032cd66edb115f61de",
+      "elapsed_ms": 56024,
+      "startup_p95_ms": 81.0
+    },
+    {
+      "api": 30,
+      "apk_abi": "armeabi-v7a",
+      "translated_execution": true,
+      "ok": true,
+      "total_pss_kib": 653183,
+      "apk_sha256": "ddb80533c631368b8c40c4dbfe85d254ea8b6b9e06e888fcb6f316cb0a29b360",
+      "measurement_scope": "Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred",
+      "artifact_id": 18273225579,
+      "archive_sha256": "d1705e5b2de9da59c3b2d5cbbe95c2084e58c8b47b79bc46e125e91c9ee75603",
+      "elapsed_ms": 63561,
+      "startup_p95_ms": 85.0
+    }
+  ],
+  "android_telemetry": {
+    "runtime": {
+      "schema": 1,
+      "ok": true,
+      "qa_only": true,
+      "physical_device_verified": false,
+      "status": "runtime_verified",
+      "device": {
+        "api": 24,
+        "model": "Android SDK built for x86_64",
+        "hardware": "ranchu",
+        "primary_abi": "x86_64",
+        "apk_abi": "x86_64",
+        "native_bridge": "0",
+        "translated_execution": false,
+        "emulator_detected": true,
+        "execution_kind": "emulator_native",
+        "operator_physical_confirmation": false,
+        "physical_device_verified": false,
+        "device_ram_kib": 3079132
+      },
+      "checks": 72,
+      "samples": 3,
+      "apk_sha256": "4a2f81d21d037b1e522dd7f88162964fd2ed6b98219a92127912f5bdc59f48bf",
+      "measurement_scope": "Disposable API24 native x86_64 emulator rendering; not physical Android hardware"
+    },
+    "collector": {
+      "schema": 1,
+      "ok": true,
+      "status": "complete",
+      "device": {
+        "api": 24,
+        "model": "Android SDK built for x86_64",
+        "hardware": "ranchu",
+        "primary_abi": "x86_64",
+        "apk_abi": "x86_64",
+        "native_bridge": "0",
+        "translated_execution": false,
+        "emulator_detected": true,
+        "execution_kind": "emulator_native",
+        "operator_physical_confirmation": false,
+        "physical_device_verified": false,
+        "device_ram_kib": 3079132
+      },
+      "package": "com.originfall.telemetryqa",
+      "requested_speeds": [
+        1,
+        8,
+        120
+      ],
+      "requested_seconds": 15,
+      "window_km": 12,
+      "samples": [
+        {
+          "auto_quality": false,
+          "display_backend": "Android",
+          "duration_seconds": 15.03023,
+          "end_day": 2,
+          "fps_cap": 60,
+          "frames": 212,
+          "max_ms": 399.697,
+          "observed_process_hz": 14.1049072436017,
+          "os": "Android",
+          "p50_ms": 65.325,
+          "p95_ms": 95.637,
+          "p99_ms": 122.136,
+          "physical_device_verified": false,
+          "quality": "low",
+          "renderer": "gl_compatibility",
+          "requested_seconds": 15.0,
+          "sample_cap_reached": false,
+          "sample_id": "11709106",
+          "schema": 1,
+          "speed": 1.0,
+          "start_day": 0,
+          "window_km": 12,
+          "counter_samples": 25,
+          "sampled_peaks": {
+            "active_citizens": 30.0,
+            "active_triangles": 251843.0,
+            "allocated_citizen_actors": 30.0,
+            "allocated_citizen_r0": 4.0,
+            "allocated_citizen_triangles": 21399.0,
+            "background_tick_usec": 32.0,
+            "citizen_r0": 4.0,
+            "citizen_r1": 26.0,
+            "citizen_r2": 0.0,
+            "detailed_chunks": 25.0,
+            "draw_calls": 305.0,
+            "engine_static_bytes": 282286348.0,
+            "engine_static_peak_bytes": 282692024.0,
+            "fps": 16.0,
+            "loaded_chunks": 61.0,
+            "reported_vram_bytes": 37893880.0,
+            "submitted_primitives": 34029.0
+          },
+          "device_completion_epoch": 1798660025.787,
+          "android_os": {
+            "estimated_device_start_epoch": 1798660010.75677,
+            "device_completion_epoch": 1798660025.787,
+            "fully_contained_samples": 6,
+            "overlapping_samples": 7,
+            "observed_peak_pss_kib": 415041,
+            "observed_peak_thermal_status": null,
+            "samples": [
+              {
+                "device_epoch_before": 1798660012,
+                "device_epoch_after": 1798660012,
+                "pss_kib": 412939,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798660014,
+                "device_epoch_after": 1798660015,
+                "pss_kib": 413307,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798660017,
+                "device_epoch_after": 1798660017,
+                "pss_kib": 413722,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798660019,
+                "device_epoch_after": 1798660019,
+                "pss_kib": 413822,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798660021,
+                "device_epoch_after": 1798660021,
+                "pss_kib": 414842,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798660023,
+                "device_epoch_after": 1798660023,
+                "pss_kib": 415041,
+                "thermal": null
+              }
+            ],
+            "scope": "Sampled process PSS and Android thermal-service status, not continuous peaks, CPU/GPU frequency or GPU VRAM. Device wall-clock log completion time bounds the estimate."
+          }
+        },
+        {
+          "auto_quality": false,
+          "display_backend": "Android",
+          "duration_seconds": 15.03459,
+          "end_day": 6,
+          "fps_cap": 60,
+          "frames": 199,
+          "max_ms": 420.263,
+          "observed_process_hz": 13.2361441183298,
+          "os": "Android",
+          "p50_ms": 69.553,
+          "p95_ms": 146.473,
+          "p99_ms": 315.197,
+          "physical_device_verified": false,
+          "quality": "low",
+          "renderer": "gl_compatibility",
+          "requested_seconds": 15.0,
+          "sample_cap_reached": false,
+          "sample_id": "26924096",
+          "schema": 1,
+          "speed": 8.0,
+          "start_day": 2,
+          "window_km": 12,
+          "counter_samples": 24,
+          "sampled_peaks": {
+            "active_citizens": 30.0,
+            "active_triangles": 255385.0,
+            "allocated_citizen_actors": 31.0,
+            "allocated_citizen_r0": 5.0,
+            "allocated_citizen_triangles": 23498.0,
+            "background_tick_usec": 30.0,
+            "citizen_r0": 4.0,
+            "citizen_r1": 26.0,
+            "citizen_r2": 0.0,
+            "detailed_chunks": 25.0,
+            "draw_calls": 329.0,
+            "engine_static_bytes": 282445034.0,
+            "engine_static_peak_bytes": 299014366.0,
+            "fps": 15.0,
+            "loaded_chunks": 61.0,
+            "reported_vram_bytes": 37942302.0,
+            "submitted_primitives": 35319.0
+          },
+          "device_completion_epoch": 1798660040.97,
+          "android_os": {
+            "estimated_device_start_epoch": 1798660025.93541,
+            "device_completion_epoch": 1798660040.97,
+            "fully_contained_samples": 7,
+            "overlapping_samples": 7,
+            "observed_peak_pss_kib": 415299,
+            "observed_peak_thermal_status": null,
+            "samples": [
+              {
+                "device_epoch_before": 1798660026,
+                "device_epoch_after": 1798660026,
+                "pss_kib": 414677,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798660028,
+                "device_epoch_after": 1798660028,
+                "pss_kib": 415201,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798660030,
+                "device_epoch_after": 1798660030,
+                "pss_kib": 415299,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798660032,
+                "device_epoch_after": 1798660033,
+                "pss_kib": 415235,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798660035,
+                "device_epoch_after": 1798660035,
+                "pss_kib": 415251,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798660037,
+                "device_epoch_after": 1798660037,
+                "pss_kib": 415183,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798660039,
+                "device_epoch_after": 1798660039,
+                "pss_kib": 415211,
+                "thermal": null
+              }
+            ],
+            "scope": "Sampled process PSS and Android thermal-service status, not continuous peaks, CPU/GPU frequency or GPU VRAM. Device wall-clock log completion time bounds the estimate."
+          }
+        },
+        {
+          "auto_quality": false,
+          "display_backend": "Android",
+          "duration_seconds": 15.005716,
+          "end_day": 10,
+          "fps_cap": 60,
+          "frames": 203,
+          "max_ms": 353.09,
+          "observed_process_hz": 13.5281781955623,
+          "os": "Android",
+          "p50_ms": 68.93,
+          "p95_ms": 114.767,
+          "p99_ms": 236.826,
+          "physical_device_verified": false,
+          "quality": "low",
+          "renderer": "gl_compatibility",
+          "requested_seconds": 15.0,
+          "sample_cap_reached": false,
+          "sample_id": "42056973",
+          "schema": 1,
+          "speed": 120.0,
+          "start_day": 6,
+          "window_km": 12,
+          "counter_samples": 25,
+          "sampled_peaks": {
+            "active_citizens": 30.0,
+            "active_triangles": 255385.0,
+            "allocated_citizen_actors": 30.0,
+            "allocated_citizen_r0": 4.0,
+            "allocated_citizen_triangles": 21397.0,
+            "background_tick_usec": 191.0,
+            "citizen_r0": 4.0,
+            "citizen_r1": 26.0,
+            "citizen_r2": 0.0,
+            "detailed_chunks": 25.0,
+            "draw_calls": 326.0,
+            "engine_static_bytes": 281704985.0,
+            "engine_static_peak_bytes": 299014366.0,
+            "fps": 15.0,
+            "loaded_chunks": 61.0,
+            "reported_vram_bytes": 37863662.0,
+            "submitted_primitives": 35135.0
+          },
+          "device_completion_epoch": 1798660056.083,
+          "android_os": {
+            "estimated_device_start_epoch": 1798660041.0772839,
+            "device_completion_epoch": 1798660056.083,
+            "fully_contained_samples": 7,
+            "overlapping_samples": 7,
+            "observed_peak_pss_kib": 415455,
+            "observed_peak_thermal_status": null,
+            "samples": [
+              {
+                "device_epoch_before": 1798660042,
+                "device_epoch_after": 1798660042,
+                "pss_kib": 415259,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798660044,
+                "device_epoch_after": 1798660044,
+                "pss_kib": 415327,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798660046,
+                "device_epoch_after": 1798660046,
+                "pss_kib": 415207,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798660048,
+                "device_epoch_after": 1798660049,
+                "pss_kib": 415247,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798660051,
+                "device_epoch_after": 1798660051,
+                "pss_kib": 415263,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798660053,
+                "device_epoch_after": 1798660053,
+                "pss_kib": 415275,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798660055,
+                "device_epoch_after": 1798660055,
+                "pss_kib": 415455,
+                "thermal": null
+              }
+            ],
+            "scope": "Sampled process PSS and Android thermal-service status, not continuous peaks, CPU/GPU frequency or GPU VRAM. Device wall-clock log completion time bounds the estimate."
+          }
+        }
+      ],
+      "os_polls": [
+        {
+          "device_epoch_before": 1798659999,
+          "device_epoch_after": 1798659999,
+          "pss_kib": 55878,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660001,
+          "device_epoch_after": 1798660001,
+          "pss_kib": 221445,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660003,
+          "device_epoch_after": 1798660003,
+          "pss_kib": 360844,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660005,
+          "device_epoch_after": 1798660006,
+          "pss_kib": 377552,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660008,
+          "device_epoch_after": 1798660008,
+          "pss_kib": 400983,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660010,
+          "device_epoch_after": 1798660010,
+          "pss_kib": 412647,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660012,
+          "device_epoch_after": 1798660012,
+          "pss_kib": 412939,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660014,
+          "device_epoch_after": 1798660015,
+          "pss_kib": 413307,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660017,
+          "device_epoch_after": 1798660017,
+          "pss_kib": 413722,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660019,
+          "device_epoch_after": 1798660019,
+          "pss_kib": 413822,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660021,
+          "device_epoch_after": 1798660021,
+          "pss_kib": 414842,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660023,
+          "device_epoch_after": 1798660023,
+          "pss_kib": 415041,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660026,
+          "device_epoch_after": 1798660026,
+          "pss_kib": 414677,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660028,
+          "device_epoch_after": 1798660028,
+          "pss_kib": 415201,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660030,
+          "device_epoch_after": 1798660030,
+          "pss_kib": 415299,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660032,
+          "device_epoch_after": 1798660033,
+          "pss_kib": 415235,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660035,
+          "device_epoch_after": 1798660035,
+          "pss_kib": 415251,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660037,
+          "device_epoch_after": 1798660037,
+          "pss_kib": 415183,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660039,
+          "device_epoch_after": 1798660039,
+          "pss_kib": 415211,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660042,
+          "device_epoch_after": 1798660042,
+          "pss_kib": 415259,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660044,
+          "device_epoch_after": 1798660044,
+          "pss_kib": 415327,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660046,
+          "device_epoch_after": 1798660046,
+          "pss_kib": 415207,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660048,
+          "device_epoch_after": 1798660049,
+          "pss_kib": 415247,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660051,
+          "device_epoch_after": 1798660051,
+          "pss_kib": 415263,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660053,
+          "device_epoch_after": 1798660053,
+          "pss_kib": 415275,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660055,
+          "device_epoch_after": 1798660055,
+          "pss_kib": 415455,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798660057,
+          "device_epoch_after": 1798660058,
+          "pss_kib": 219991,
+          "thermal": null
+        }
+      ],
+      "physical_device_verified": false,
+      "completed_before_collector": 0
+    }
+  },
+  "build_report": {
+    "artifact_id": 18272571847,
+    "archive_sha256": "505c2f61070b27f2b02d5e0a359603cb24a11e0ab6c0fcd67fd0c26c85572fe6",
+    "headless_soak": {
+      "display": "headless",
+      "failures": 0,
+      "reports": [
+        {
+          "auto_quality": false,
+          "counter_samples": 30,
+          "device_completion_epoch": null,
+          "display_backend": "headless",
+          "duration_seconds": 15.007938,
+          "end_day": 2,
+          "fps_cap": 60,
+          "frames": 879,
+          "max_ms": 249.451,
+          "observed_process_hz": 58.5690052824046,
+          "os": "Linux",
+          "p50_ms": 16.671,
+          "p95_ms": 19.383,
+          "p99_ms": 19.739,
+          "physical_device_verified": false,
+          "quality": "low",
+          "renderer": "gl_compatibility",
+          "requested_seconds": 15.0,
+          "sample_cap_reached": false,
+          "sample_id": "4744997",
+          "sampled_peaks": {
+            "active_citizens": 30.0,
+            "active_triangles": 251843.0,
+            "allocated_citizen_actors": 30.0,
+            "allocated_citizen_r0": 4.0,
+            "allocated_citizen_triangles": 21399.0,
+            "background_tick_usec": 7.0,
+            "citizen_r0": 4.0,
+            "citizen_r1": 26.0,
+            "citizen_r2": 0.0,
+            "detailed_chunks": 25.0,
+            "draw_calls": null,
+            "engine_static_bytes": 301422599.0,
+            "engine_static_peak_bytes": 302158271.0,
+            "fps": null,
+            "loaded_chunks": 61.0,
+            "reported_vram_bytes": null,
+            "submitted_primitives": null
+          },
+          "schema": 1,
+          "speed": 1.0,
+          "start_day": 0,
+          "window_km": 12
+        },
+        {
+          "auto_quality": false,
+          "counter_samples": 27,
+          "device_completion_epoch": null,
+          "display_backend": "headless",
+          "duration_seconds": 15.010039,
+          "end_day": 22,
+          "fps_cap": 60,
+          "frames": 842,
+          "max_ms": 191.659,
+          "observed_process_hz": 56.0957902907514,
+          "os": "Linux",
+          "p50_ms": 16.668,
+          "p95_ms": 19.819,
+          "p99_ms": 51.874,
+          "physical_device_verified": false,
+          "quality": "low",
+          "renderer": "gl_compatibility",
+          "requested_seconds": 15.0,
+          "sample_cap_reached": false,
+          "sample_id": "19771206",
+          "sampled_peaks": {
+            "active_citizens": 30.0,
+            "active_triangles": 255385.0,
+            "allocated_citizen_actors": 30.0,
+            "allocated_citizen_r0": 4.0,
+            "allocated_citizen_triangles": 21399.0,
+            "background_tick_usec": 16.0,
+            "citizen_r0": 4.0,
+            "citizen_r1": 26.0,
+            "citizen_r2": 0.0,
+            "detailed_chunks": 25.0,
+            "draw_calls": null,
+            "engine_static_bytes": 301599471.0,
+            "engine_static_peak_bytes": 318092723.0,
+            "fps": null,
+            "loaded_chunks": 61.0,
+            "reported_vram_bytes": null,
+            "submitted_primitives": null
+          },
+          "schema": 1,
+          "speed": 8.0,
+          "start_day": 2,
+          "window_km": 12
+        },
+        {
+          "auto_quality": false,
+          "counter_samples": 29,
+          "device_completion_epoch": null,
+          "display_backend": "headless",
+          "duration_seconds": 15.006095,
+          "end_day": 70,
+          "fps_cap": 60,
+          "frames": 901,
+          "max_ms": 52.642,
+          "observed_process_hz": 60.0422694911634,
+          "os": "Linux",
+          "p50_ms": 16.671,
+          "p95_ms": 23.418,
+          "p99_ms": 24.189,
+          "physical_device_verified": false,
+          "quality": "low",
+          "renderer": "gl_compatibility",
+          "requested_seconds": 15.0,
+          "sample_cap_reached": false,
+          "sample_id": "34846463",
+          "sampled_peaks": {
+            "active_citizens": 30.0,
+            "active_triangles": 254929.0,
+            "allocated_citizen_actors": 30.0,
+            "allocated_citizen_r0": 4.0,
+            "allocated_citizen_triangles": 21397.0,
+            "background_tick_usec": 17.0,
+            "citizen_r0": 4.0,
+            "citizen_r1": 26.0,
+            "citizen_r2": 0.0,
+            "detailed_chunks": 25.0,
+            "draw_calls": null,
+            "engine_static_bytes": 300792995.0,
+            "engine_static_peak_bytes": 318092723.0,
+            "fps": null,
+            "loaded_chunks": 61.0,
+            "reported_vram_bytes": null,
+            "submitted_primitives": null
+          },
+          "schema": 1,
+          "speed": 120.0,
+          "start_day": 22,
+          "window_km": 12
+        }
+      ],
+      "samples": 3
+    },
+    "gles_soak": {
+      "display": "rendered",
+      "failures": 0,
+      "reports": [
+        {
+          "auto_quality": false,
+          "counter_samples": 28,
+          "device_completion_epoch": null,
+          "display_backend": "X11",
+          "duration_seconds": 15.021471,
+          "end_day": 2,
+          "fps_cap": 60,
+          "frames": 444,
+          "max_ms": 291.43,
+          "observed_process_hz": 29.5576911209295,
+          "os": "Linux",
+          "p50_ms": 31.81,
+          "p95_ms": 37.917,
+          "p99_ms": 43.351,
+          "physical_device_verified": false,
+          "quality": "low",
+          "renderer": "gl_compatibility",
+          "requested_seconds": 15.0,
+          "sample_cap_reached": false,
+          "sample_id": "11630444",
+          "sampled_peaks": {
+            "active_citizens": 30.0,
+            "active_triangles": 251843.0,
+            "allocated_citizen_actors": 30.0,
+            "allocated_citizen_r0": 4.0,
+            "allocated_citizen_triangles": 21399.0,
+            "background_tick_usec": 8.0,
+            "citizen_r0": 4.0,
+            "citizen_r1": 26.0,
+            "citizen_r2": 0.0,
+            "detailed_chunks": 25.0,
+            "draw_calls": 330.0,
+            "engine_static_bytes": 292893676.0,
+            "engine_static_peak_bytes": 293061594.0,
+            "fps": 33.0,
+            "loaded_chunks": 61.0,
+            "reported_vram_bytes": 43051259.0,
+            "submitted_primitives": 40704.0
+          },
+          "schema": 1,
+          "speed": 1.0,
+          "start_day": 0,
+          "window_km": 12
+        },
+        {
+          "auto_quality": false,
+          "counter_samples": 27,
+          "device_completion_epoch": null,
+          "display_backend": "X11",
+          "duration_seconds": 15.014171,
+          "end_day": 9,
+          "fps_cap": 60,
+          "frames": 398,
+          "max_ms": 372.663,
+          "observed_process_hz": 26.5082900680963,
+          "os": "Linux",
+          "p50_ms": 33.536,
+          "p95_ms": 42.523,
+          "p99_ms": 202.805,
+          "physical_device_verified": false,
+          "quality": "low",
+          "renderer": "gl_compatibility",
+          "requested_seconds": 15.0,
+          "sample_cap_reached": false,
+          "sample_id": "26689069",
+          "sampled_peaks": {
+            "active_citizens": 30.0,
+            "active_triangles": 255385.0,
+            "allocated_citizen_actors": 31.0,
+            "allocated_citizen_r0": 5.0,
+            "allocated_citizen_triangles": 23498.0,
+            "background_tick_usec": 9.0,
+            "citizen_r0": 4.0,
+            "citizen_r1": 26.0,
+            "citizen_r2": 0.0,
+            "detailed_chunks": 25.0,
+            "draw_calls": 349.0,
+            "engine_static_bytes": 293113222.0,
+            "engine_static_peak_bytes": 309514044.0,
+            "fps": 32.0,
+            "loaded_chunks": 61.0,
+            "reported_vram_bytes": 43085649.0,
+            "submitted_primitives": 43748.0
+          },
+          "schema": 1,
+          "speed": 8.0,
+          "start_day": 2,
+          "window_km": 12
+        },
+        {
+          "auto_quality": false,
+          "counter_samples": 27,
+          "device_completion_epoch": null,
+          "display_backend": "X11",
+          "duration_seconds": 15.005845,
+          "end_day": 18,
+          "fps_cap": 60,
+          "frames": 434,
+          "max_ms": 149.375,
+          "observed_process_hz": 28.9220633693071,
+          "os": "Linux",
+          "p50_ms": 33.685,
+          "p95_ms": 40.416,
+          "p99_ms": 43.9,
+          "physical_device_verified": false,
+          "quality": "low",
+          "renderer": "gl_compatibility",
+          "requested_seconds": 15.0,
+          "sample_cap_reached": false,
+          "sample_id": "41748405",
+          "sampled_peaks": {
+            "active_citizens": 30.0,
+            "active_triangles": 255157.0,
+            "allocated_citizen_actors": 30.0,
+            "allocated_citizen_r0": 4.0,
+            "allocated_citizen_triangles": 21397.0,
+            "background_tick_usec": 8.0,
+            "citizen_r0": 4.0,
+            "citizen_r1": 26.0,
+            "citizen_r2": 0.0,
+            "detailed_chunks": 25.0,
+            "draw_calls": 346.0,
+            "engine_static_bytes": 292236776.0,
+            "engine_static_peak_bytes": 309514044.0,
+            "fps": 30.0,
+            "loaded_chunks": 61.0,
+            "reported_vram_bytes": 42987041.0,
+            "submitted_primitives": 43836.0
+          },
+          "schema": 1,
+          "speed": 120.0,
+          "start_day": 9,
+          "window_km": 12
+        }
+      ],
+      "samples": 3
+    },
+    "stage": {
+      "schema": 1,
+      "content_tier": "v1",
+      "source_commit": "9472efce1a22c5bee10be250eb228207fc0b7312",
+      "source_git_verification": "verified_exact_commit",
+      "verified_git_blob_count": 669,
+      "raw_glb_bytes": 221781168,
+      "runtime_data_bytes": 15196053,
+      "icon_bytes": 6615006,
+      "source_raw_glb_bytes": 283253100,
+      "geometry_raw_glb_bytes": 278714536,
+      "staged_runtime_derivatives": true,
+      "geometry_provenance": "generated_hash_verified_against_overlay",
+      "export_project_sha256": "ec58f40346cf6f85cc878430e99bd0605be169845ef19660aacbbb1d3b8d721c"
+    },
+    "textures": {
+      "schema": 1,
+      "content_tier": "v1",
+      "phase": "verified_actual_etc2_files",
+      "texture_count": 462,
+      "embedded_images_covered": 461,
+      "standalone_3d_textures": 1,
+      "textures_above_class_cap": 0,
+      "raw_rgba8_equivalent_with_mips": 645775968,
+      "estimated_etc2_upper_bound_with_mips": 161462912,
+      "actual_etc2_ctex_bytes": 89495472,
+      "measurement_scope": "Theoretical all-texture GPU-equivalent estimate, not resident RAM or measured device memory. Actual compressed .ctex disk bytes verified after reimport; actual Android GPU residency requires hardware profiling.",
+      "unchanged_staged_glb_sha256": true,
+      "unchanged_source_glb_sha256": false,
+      "ui_icons_untouched": true
+    },
+    "qa_only_static": {
+      "bytes": 203837909,
+      "exact_normal_runtime_payloads": 820,
+      "launcher_activity": "com.godot.game.GodotAppLauncher",
+      "min_api": 24,
+      "native_abi": "x86_64",
+      "normal_apk_sha256": "44426e9baf74462075bfcc0cf757bcd2437b44f0236d38fbd25f3a2c4d861c77",
+      "package": "com.originfall.telemetryqa",
+      "physical_device_verified": false,
+      "qa_only": true,
+      "schema": 1,
+      "sha256": "4a2f81d21d037b1e522dd7f88162964fd2ed6b98219a92127912f5bdc59f48bf"
+    }
+  }
+}

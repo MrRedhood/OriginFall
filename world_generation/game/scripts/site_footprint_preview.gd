@@ -12,6 +12,7 @@ var current:Dictionary={}
 var updates:=0
 var _strip_markers:Array[Node3D]=[]
 const MAX_STRIP_SEGMENTS:=8
+const MAX_BLUEPRINT_ROWS:=24
 
 func _ready()->void:
 	marker=MeshInstance3D.new();marker.name="QuotedSiteOutline";marker.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -29,8 +30,16 @@ func clear()->void:
 		if is_instance_valid(outline):outline.clear();outline.hide()
 
 func show_strip(world,rows:Array,day:int)->bool:
+	return _show_many(world,rows,day,MAX_STRIP_SEGMENTS,"strip")
+
+# Bounded blueprint preview uses the exact existing terrain-following outline
+# for each quoted site, never loads 24 full art packs or grants placement.
+func show_blueprint(world,rows:Array,day:int)->bool:
+	return _show_many(world,rows,day,MAX_BLUEPRINT_ROWS,"blueprint")
+
+func _show_many(world,rows:Array,day:int,limit:int,label:String)->bool:
 	_hide_preview()
-	if rows.is_empty() or rows.size()>MAX_STRIP_SEGMENTS:
+	if rows.is_empty() or rows.size()>limit:
 		clear();return false
 	if is_instance_valid(marker):marker.hide()
 	if is_instance_valid(orientation_marker):orientation_marker.hide()
@@ -43,7 +52,7 @@ func show_strip(world,rows:Array,day:int)->bool:
 		if not rows[i] is Dictionary or not outline.show_quote(world,rows[i],day):
 			clear();return false
 		outline.show()
-	current={"strip":rows.duplicate(true),"day":day,"seed":str(world.world_seed)};updates+=1
+	current={label:rows.duplicate(true),"day":day,"seed":str(world.world_seed)};updates+=1
 	return true
 
 func show_quote(world,quote:Dictionary,day:int)->bool:

@@ -2,6 +2,8 @@ extends Node3D
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const HaulPanel=preload("res://game/scripts/city_haul_panel.gd")
+const BlueprintPanel=preload("res://game/scripts/city_blueprint_panel.gd")
+const PlanningCoverageMesh=preload("res://game/scripts/city_planning_coverage_mesh.gd")
 const HaulPresenter=preload("res://game/scripts/city_haul_presenter.gd")
 const GeographyObserved=preload("res://game/scripts/geography_observed.gd")
 signal world_return
@@ -25,6 +27,7 @@ const CivilCalendar=preload("res://game/scripts/settlement_calendar.gd")
 const SettlementJournal=preload("res://game/scripts/settlement_event_journal.gd")
 var city_journal
 var _journal_poll_ms:=-1000
+var _journal_tax_choice_active:=false
 const VirtualRegionState=preload("res://game/scripts/virtual_region_state.gd")
 const VirtualBenchmark=preload("res://game/scripts/virtual_benchmark_overlay.gd")
 const VirtualMarkers=preload("res://game/scripts/virtual_structure_markers.gd")
@@ -112,6 +115,19 @@ func _virtual_ready()->bool:
 			hud_layout.configure_city_research(_city_research_view,_city_research_buy)
 			hud_layout.configure_city_finance(_city_finance_view,_city_tax_rate)
 			hud_layout.configure_city_workforce(_city_workforce_view)
+			if not is_instance_valid(planning_panel):
+				planning_coverage_mesh=PlanningCoverageMesh.new();add_child(planning_coverage_mesh)
+				planning_panel=BlueprintPanel.new()
+				planning_panel.theme=UITheme.create_city()
+				planning_panel.add_theme_stylebox_override("panel",UITheme.city_panel(10,8))
+				ui_root.add_child(planning_panel)
+				planning_panel.configure(func():return workshop,_planning_point,_planning_dispatch)
+				planning_panel.quote_changed.connect(_show_blueprint_quote)
+				planning_panel.coverage_changed.connect(_show_planning_coverage)
+				planning_panel.visibility_changed.connect(_refresh_virtual_benchmark_visibility)
+				ui_root.resized.connect(_layout_planning_panel)
+				_layout_planning_panel()
+			hud_layout.configure_city_planning(_open_planning_panel)
 	new_button.text="New world"
 	virtual_horizon=VirtualHorizon.new();virtual_horizon.name="VirtualHorizon";add_child(virtual_horizon)
 	virtual_horizon.configure(world,render_window_km)
@@ -130,10 +146,10 @@ func _refresh_virtual_benchmark_visibility()->void:
 	# previews, card menus, map gestures, or real modal actions.
 	var want:=camp_picker==null and not map_open
 	if want:
-		for panel in [profile_panel,construction_panel,build_catalog,recipe_book,gather_panel,cultivation_panel,haul_panel,leave_dialog,recovery_dialog,repair_dialog]:
+		for panel in [profile_panel,construction_panel,build_catalog,recipe_book,gather_panel,cultivation_panel,haul_panel,planning_panel,leave_dialog,recovery_dialog,repair_dialog]:
 			if is_instance_valid(panel) and panel.visible:want=false;break
 	if want and hud_layout!=null:
-		for dialog in [hud_layout._details,hud_layout._calendar,hud_layout._world_dialog,hud_layout._needs_dialog,hud_layout._economy_dialog,hud_layout._stock_dialog,hud_layout._journal_dialog,hud_layout._research_dialog]:
+		for dialog in [hud_layout._details,hud_layout._calendar,hud_layout._world_dialog,hud_layout._needs_dialog,hud_layout._economy_dialog,hud_layout._stock_dialog,hud_layout._journal_dialog,hud_layout._research_dialog,hud_layout._finance_dialog,hud_layout._workforce_dialog]:
 			if is_instance_valid(dialog) and dialog.visible:want=false;break
 	if virtual_benchmark.visible==want:return
 	if virtual_benchmark.has_method("set_interaction_enabled"):
@@ -322,6 +338,8 @@ const ConstructionPanel=preload("res://game/scripts/construction_panel.gd")
 const CultivationPanel=preload("res://game/scripts/cultivation_panel.gd")
 var cultivation_panel
 var haul_panel
+var planning_panel
+var planning_coverage_mesh
 var haul_presenter
 var haul_last_refresh:=-1000
 var haul_last_anchor:Array=[]
@@ -388,6 +406,7 @@ var last_pick_ms:=-1000
 const MIN_CITY_ZOOM:=5.0
 const FOLLOW_START_ZOOM:=12.0
 var followed_citizen_id:=""
+var _follow_profile_day:=-1
 var follow_button:Button
 var _follow_stream_target:=Vector3(INF,INF,INF)
 var _follow_caption:=""
@@ -745,6 +764,7 @@ func _place_camp()->void:
 	settler_view.begin_arrival(world,workshop.camp,workshop.construction,target,zoom)
 
 func _toggle_map()->void:
+	_hide_planning_panel()
 	_stop_citizen_follow()
 	if haul_panel!=null:haul_panel.hide()
 	_camera_gestures.reset()
@@ -775,6 +795,7 @@ func _season()->void:
 	if living!=null:living.request_days(91)
 
 func _jump(lat:float,lon:float,keep_gesture:bool=false)->void:
+	_hide_planning_panel()
 	_stop_citizen_follow()
 	if haul_panel!=null:haul_panel.hide()
 	if site_footprint!=null:site_footprint.clear()
@@ -1446,6 +1467,19 @@ func _inspect_candidates()->Array:
 	if haul_presenter!=null:candidates.append_array(haul_presenter.inspection_candidates())
 	return candidates
 
+func _citizen_health_observed(id:String)->Dictionary:
+	if workshop==null or workshop.survival==null:return {}
+	var st:Dictionary=workshop.survival.states.get(id,{})
+	var resident:Dictionary=workshop.survival.resident_profile(id)
+	if st.is_empty() or resident.is_empty():return {}
+	var crisis:Dictionary=workshop.survival.crisis_status(id)
+	var age:int=int(resident.age_years)
+	var illness:int=int(crisis.get("illness_days",0))
+	var status:="Child; not in workforce" if age<18 else "Voluntary income-tax strike" if crisis.get("tax_strike",false) else "Illness leave" if illness>0 else "Withholding labor" if st.withholding else "Available for work"
+	return {"Hunger deficit":int(st.hunger),"Water deficit":int(st.thirst),"Wellbeing":int(st.wellbeing),
+		"Work status":status,"Age (game years)":age,"Relationship":str(resident.get("relationship_status","single")).capitalize() if age>=18 else "Not applicable",
+		"Sanitation illness":"Recovering; %d game day(s) remaining"%illness if illness>0 else "No current modeled illness"}
+
 func inspect_screen(pos:Vector2)->Dictionary:
 	if map_open or camera==null:return {}
 	var hit:=Pick.nearest(camera.project_ray_origin(pos),camera.project_ray_normal(pos),_inspect_candidates())
@@ -1471,16 +1505,7 @@ func inspect_screen(pos:Vector2)->Dictionary:
 					if Industry.is_specialized(str(building.get("definition_id",""))):observed["Current duty"]=Industry.profession(str(building.definition_id))
 			if not str(career.last_profession).is_empty():observed["Last recorded profession"]=str(career.last_profession)
 			observed["Career aspiration"]=str(career.preferred)
-		if workshop!=null and workshop.survival!=null:
-			var st:Dictionary=workshop.survival.states.get(str(hit.id),{})
-			if not st.is_empty():
-				observed["Hunger deficit"]=int(st.hunger);observed["Water deficit"]=int(st.thirst);observed["Wellbeing"]=int(st.wellbeing);observed["Work status"]="Withholding labor" if st.withholding else "Available for work"
-				for resident in workshop.survival.all_residents():
-					if str(resident.entity_id)!=str(hit.id):continue
-					observed["Age (game years)"]=int(resident.age_years)
-					observed["Relationship"]=str(resident.get("relationship_status","single")).capitalize() if int(resident.age_years)>=18 else "Not applicable"
-					if int(resident.age_years)<18:observed["Work status"]="Child; not in workforce"
-					break
+		observed.merge(_citizen_health_observed(str(hit.id)),true)
 		if workshop!=null and workshop.education!=null:
 			var learning:Dictionary=workshop.education.profile(str(hit.id))
 			var graduations:Array=learning.graduated
@@ -1508,6 +1533,7 @@ func _tap_profile(pos:Vector2)->void:
 	last_pick_ms=Time.get_ticks_msec()
 	var selected:=inspect_screen(pos)
 	if not selected.is_empty():
+		_hide_planning_panel()
 		construction_panel.hide();recipe_book.hide();gather_panel.hide()
 		if cultivation_panel!=null:cultivation_panel.hide()
 		if haul_panel!=null:haul_panel.hide()
@@ -1523,6 +1549,7 @@ func _start_citizen_follow(entity_id:String)->bool:
 	var sample:Dictionary=settler_view.follow_sample(entity_id)
 	if sample.is_empty():return false
 	followed_citizen_id=entity_id
+	_follow_profile_day=-1
 	_follow_stream_target=Vector3(INF,INF,INF)
 	zoom=minf(zoom,FOLLOW_START_ZOOM)
 	settler_refresh=0.0
@@ -1531,6 +1558,7 @@ func _start_citizen_follow(entity_id:String)->bool:
 
 func _stop_citizen_follow()->void:
 	followed_citizen_id=""
+	_follow_profile_day=-1
 	_follow_stream_target=Vector3(INF,INF,INF)
 	_follow_caption=""
 	if is_instance_valid(follow_button):follow_button.hide()
@@ -1561,8 +1589,12 @@ func _update_citizen_follow()->void:
 		follow_button.position=Vector2((ui_root.size.x-follow_button.size.x)*.5,(hud_layout.hud_bottom if hud_layout!=null else 90.0)+8.0)
 		follow_button.show()
 	if profile_panel!=null and profile_panel.visible and str(profile_panel.current.get("instance_id",""))==followed_citizen_id:
-		if str(profile_panel.current.get("observed",{}).get("Follow activity",""))!=str(sample.activity):
-			profile_panel.update_action_observed({"Follow activity":sample.activity})
+		var updates:Dictionary={}
+		if str(profile_panel.current.get("observed",{}).get("Follow activity",""))!=str(sample.activity):updates["Follow activity"]=sample.activity
+		if workshop!=null and workshop.survival!=null and workshop.survival.last_day!=_follow_profile_day:
+			_follow_profile_day=workshop.survival.last_day
+			updates.merge(_citizen_health_observed(followed_citizen_id),true)
+		if not updates.is_empty():profile_panel.update_action_observed(updates)
 
 func _input(e:InputEvent)->void:
 	# Raw observation does not consume GUI events. It sees releases and extra
@@ -1602,16 +1634,20 @@ var _area_origin:=Vector2i(-1,-1)
 var _area_rect:=Rect2i()
 
 func _area_control(action:String,task:String)->Dictionary:
+	if action=="cancel_pending":
+		if workshop==null or worker!=null or living==null or living.focus_job!=null:return {"ok":false,"reason":"Wait for the settled world"}
+		return workshop.cancel_area_orders(_current_game_day())
+	var result:Dictionary={"ok":true,"reason":""}
 	if action=="send":
 		if not _area_rect.has_area() or not cultivation_panel.visible or living==null or living.focus_job!=null or not living.ready_for_life or worker!=null:return {"ok":false,"reason":"Select settled terrain first"}
 		var pt:Array=world.from_global_meters(_area_rect.position.x*32+16,_area_rect.position.y*32+16)
 		if pt.size()!=2:return {"ok":false,"reason":"Outside the map"}
-		var result:Dictionary=workshop.queue_area(task,pt[0],pt[1],_area_rect.size.x,_area_rect.size.y,_current_game_day())
+		result=workshop.queue_area(task,pt[0],pt[1],_area_rect.size.x,_area_rect.size.y,_current_game_day())
 		if not result.ok:return result
 	_area_pointer=-2;_area_rect=Rect2i()
 	_camera_gestures.reset()
 	if site_footprint!=null:site_footprint.clear()
-	return {"ok":true,"reason":"Order queued for idle citizens" if action=="send" else ""}
+	return result
 
 func _area_input(e:InputEvent)->bool:
 	if e.device==InputEvent.DEVICE_ID_EMULATION or not is_instance_valid(cultivation_panel) or not cultivation_panel.visible or not cultivation_panel.area_pick.button_pressed:return false
@@ -1737,6 +1773,7 @@ func _shift_chunk_keys(source:Dictionary,delta:Vector2i)->Dictionary:
 	return shifted
 
 func _rebase_virtual(x:float,z:float)->void:
+	if is_instance_valid(planning_coverage_mesh):planning_coverage_mesh.clear()
 	var old_origin:Vector2i=world.origin_chunk
 	var geo:Array=world.from_global_meters(x,z)
 	world.set_anchor(geo[0],geo[1])
@@ -1957,9 +1994,18 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 		result=workshop.command_local_water(cmd,float(ctx.lat),float(ctx.lon),_current_game_day())
 		if result.ok:living.message="Collected %d raw rainwater units (not potable)"%int(result.units)
 	else:result=workshop.command(cmd,_current_game_day())
+	if cmd.get("action","")=="paste_blueprint" and result.get("planned_ids",[]) is Array and not result.get("planned_ids",[]).is_empty():
+		_virtual_marker_dirty=true
+		if city_journal!=null:
+			for id in result.planned_ids:
+				var row:Dictionary=workshop.construction.get_instance(str(id))
+				if not row.is_empty():
+					var definition:Dictionary=workshop.construction.definition(str(row.get("definition_id","")))
+					city_journal.track_project(str(id),str(definition.get("name","Building")))
+			city_journal.record(_current_game_day(),str(result.get("reason","District plans accepted.")),"result")
 	if result.get("ok",false):
 		_virtual_marker_dirty=true
-		if city_journal!=null and str(cmd.get("action","")) in ["set_origincoin_tax","place","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest","demolish","haul_assemble","haul_cancel_assembly","haul_request","haul_cancel","raw_tank_transfer","raw_tank_withdraw","raw_tank_cancel","surface_bind","surface_clear","portable_relocate","portable_cancel"]:
+		if city_journal!=null and not (_journal_tax_choice_active and str(cmd.get("action",""))=="set_origincoin_tax") and str(cmd.get("action","")) in ["set_origincoin_tax","place","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest","demolish","haul_assemble","haul_cancel_assembly","haul_request","haul_cancel","raw_tank_transfer","raw_tank_withdraw","raw_tank_cancel","surface_bind","surface_clear","portable_relocate","portable_cancel"]:
 			var action:String=str(cmd.action)
 			var text:String=str(result.get("reason",""))
 			if action=="demolish":
@@ -1997,6 +2043,7 @@ func _wildlife_reference_rows()->Array[Dictionary]:
 	return workshop.wildlife_observations.list_reference(living.ecology)
 
 func _toggle_recipe_book()->void:
+	_hide_planning_panel()
 	if haul_panel!=null:haul_panel.hide()
 	if recipe_book==null:return
 	if cultivation_panel!=null:cultivation_panel.hide()
@@ -2018,6 +2065,7 @@ func _show_site_quote(quote:Dictionary)->void:
 func _city_journal_tick()->void:
 	if city_journal==null or workshop==null or not workshop.ready or workshop.camp==null or not _economy_settled():return
 	var d:=_current_game_day()
+	if is_instance_valid(planning_coverage_mesh) and planning_coverage_mesh.visible and planning_coverage_mesh.report_day!=d:planning_coverage_mesh.clear()
 	var ms:=Time.get_ticks_msec()
 	if city_journal.last_day!=d:
 		var prior_day:int=city_journal.last_day
@@ -2049,6 +2097,16 @@ func _city_journal_tick()->void:
 		if workshop.haul!=null:
 			var assignments:Array=workshop.haul.daily_assignments(d)
 			if not assignments.is_empty():city_journal.record(d,"%d named workers completed real carrier assembly or travel work."%assignments.size(),"result")
+			for completed_day in range(maxi(0,prior_day+1),mini(d,prior_day+366)+1):
+				for cargo in workshop.haul.regional_report(completed_day):
+					var resource:String=workshop.catalog.resource_name(str(cargo.resource))
+					var destination:String=str(cargo.destination) if cargo.status=="delivered" else str(cargo.source)
+					var depot:Dictionary=workshop.construction.get_instance(destination)
+					var depot_name:String=str(workshop.construction.definition(str(depot.get("definition_id",""))).get("name",destination)) if not depot.is_empty() else destination
+					var text:="Regional freight delivered %d %s to %s."%[int(cargo.units),resource,depot_name] if cargo.status=="delivered" else "Regional freight returned %d %s to %s."%[int(cargo.units),resource,depot_name] if cargo.dispatched else "Regional freight cancelled before departure; no cargo moved."
+					if int(cargo.lost)>0:text+=" Spoilage: %d units."%int(cargo.lost)
+					if int(cargo.fee)>0:text+=" Freight charge: %d OriginCoin."%int(cargo.fee)
+					city_journal.record(completed_day,text,"result")
 		if workshop.surface_worksites!=null:
 			var surface_shifts:Array=workshop.surface_worksites.daily_assignments(d)
 			if not surface_shifts.is_empty():
@@ -2080,32 +2138,59 @@ func _city_journal_tick()->void:
 					if not claim.is_empty():items.append("%d %s"%[int(claim.units),workshop.catalog.resource_name(str(claim.resource_id))])
 				if not items.is_empty():city_journal.record(int(hunt.day),"Hunting expedition returned: "+", ".join(items),"result")
 		if workshop.farms!=null:
+			for event in workshop.farms.report_since(prior_day):city_journal.record(int(event.day),str(event.text),"event")
 			for cycle in workshop.farms.rows.values():
 				var harvested:int=int(cycle.harvest_day)
 				if harvested>prior_day and harvested<=d:
 					var crop:Dictionary=workshop.farms.CROPS[cycle.crop]
-					var units:int=int(cycle.area)*int(crop.yield)
-					city_journal.record(harvested,"Farm harvest completed: %d %s."%[units,workshop.catalog.resource_name(str(crop.get("output",cycle.crop)))],"result")
-				var expired:int=int(cycle.expired_day)
-				if expired>prior_day and expired<=d:city_journal.record(expired,"Field crop expired before harvest: "+str(workshop.farms.CROPS[cycle.crop].name),"event")
+					var units:int=workshop.farms.harvested_units(str(cycle.id))
+					var straw:int=workshop.farms.harvested_straw_units(str(cycle.id))
+					var caption:="Farm harvest completed: %d %s"%[units,workshop.catalog.resource_name(str(crop.get("output",cycle.crop)))]
+					if straw>0:caption+=" and %d wheat straw"%straw
+					city_journal.record(harvested,caption+".","result")
+
 		var point:Array=workshop.camp.point
 		var climate:Dictionary=world.sample(point[0],point[1],180+d).get("climate",{})
 		var hazard:="Storm" if climate.get("storm",false) else "Drought" if climate.get("drought",false) else "Freezing conditions" if climate.get("freeze",false) else ""
 		city_journal.observe_calendar(d,workshop.living_population(),hazard)
 	elif ms-_journal_poll_ms<500:return
 	_journal_poll_ms=ms
+	if workshop.money!=null and workshop.survival!=null:
+		city_journal.observe_tax_pressure(d,workshop.money.active() and not workshop.extinct(),int(workshop.money.tax_rate),workshop.survival.mean_wellbeing())
 	city_journal.observe_projects(d,_settlement_needs_view(),workshop.construction)
 
 func _city_journal_view()->Dictionary:
 	if city_journal==null:return {}
 	var ready:=_economy_settled()
-	var available:int=int(workshop.construction.workforce_snapshot().available) if ready else 0
-	return {"day":_current_game_day(),"entries":city_journal.entries,"pending":city_journal.pending,"available_workers":available,"ready":ready}
+	var available:int=int(workshop.construction.workforce_snapshot().available) if ready and not city_journal.is_tax_pending() else 0
+	var state:Dictionary={"day":_current_game_day(),"entries":city_journal.entries,"pending":city_journal.pending,"available_workers":available,"ready":ready}
+	if city_journal.is_tax_pending() and workshop.money!=null and workshop.survival!=null:
+		state["tax_rate"]=int(workshop.money.tax_rate)
+		state["wellbeing"]=workshop.survival.mean_wellbeing()
+		state["policy_valid"]=SettlementJournal.tax_pressure(workshop.money.active(),state.tax_rate,state.wellbeing) and not workshop.extinct()
+		state["tax_strikers"]=int(workshop.survival.crisis_view().tax_strikers)
+	return state
 
 func _city_journal_choice(choice:String)->void:
-	if city_journal==null or city_journal.pending.is_empty() or choice not in ["one","two","defer"] or not _economy_settled():return
+	if city_journal==null or city_journal.pending.is_empty() or not _economy_settled():return
 	var d:=_current_game_day()
 	var id:String=str(city_journal.pending.id)
+	if city_journal.is_tax_pending():
+		if choice not in ["relief","retain","defer"] or workshop.money==null or workshop.survival==null or workshop.extinct():return
+		var old_rate:int=workshop.money.tax_rate
+		var pressure:bool=SettlementJournal.tax_pressure(workshop.money.active(),old_rate,workshop.survival.mean_wellbeing())
+		if not pressure:
+			city_journal.observe_tax_pressure(d,workshop.money.active(),old_rate,workshop.survival.mean_wellbeing())
+			return
+		var new_rate:=old_rate-10 if choice=="relief" else old_rate
+		var result:Dictionary={}
+		if choice=="relief":
+			_journal_tax_choice_active=true
+			result=_city_tax_rate(new_rate)
+			_journal_tax_choice_active=false
+		city_journal.resolve_tax(d,choice,result,old_rate,new_rate)
+		return
+	if choice not in ["one","two","defer"]:return
 	if choice=="defer":
 		city_journal.resolve(d,choice,{});return
 	var current:Dictionary=workshop.construction.get_instance(id)
@@ -2156,9 +2241,12 @@ func _city_workforce_view()->Dictionary:
 				var specialty:Dictionary=workshop.careers.workplace_specialty(id,workshop.production)
 				if not str(specialty.get("recipe_name","")).is_empty():station+=" · "+str(specialty.recipe_name)
 		var row:Dictionary={"id":id,"name":str(person.display_name),"age":int(person.age_years),"role":status,"station":station,"preference":"" if child else str(workshop.careers.profile(id).get("preferred",""))}
+		var crisis:Dictionary=workshop.survival.crisis_status(id)
+		if int(crisis.get("illness_days",0))>0:row["health_note"]="Ill; %d game day(s) remaining"%int(crisis.illness_days)
+		if crisis.get("tax_strike",false):row["labor_note"]="Voluntary income-tax strike"
 		if active_money and not child:row["paid"]=int(workshop.money.profile(id).get("last_income",0))
 		residents.append(row);counts[status]=int(counts.get(status,0))+1
-	return {"day":int(careers.get("day",0)),"population":residents.size(),"available":available.size(),"worked":actual.size(),"counts":counts,"residents":residents}
+	return {"day":int(careers.get("day",0)),"population":residents.size(),"available":available.size(),"worked":actual.size(),"counts":counts,"residents":residents,"crisis":workshop.survival.crisis_view()}
 
 func _city_finance_view()->Dictionary:
 	if workshop==null or workshop.money==null:return {}
@@ -2186,7 +2274,58 @@ func _city_status()->Dictionary:
 	var temperature:Variant=_city_temperature
 	return {"population":population,"temperature":temperature,"origincoin":workshop.money.purchase_state() if workshop!=null and workshop.money!=null else {},"research_points":workshop.research.points() if workshop!=null and workshop.research!=null else 0,"calendar_catching_up":living!=null and living.city_calendar_credit>=12.0}
 
+func _layout_planning_panel()->void:
+	if is_instance_valid(planning_panel) and is_instance_valid(ui_root):
+		planning_panel.layout_for_viewport(ui_root.size)
+
+func _hide_planning_panel()->void:
+	if is_instance_valid(planning_panel) and planning_panel.visible:planning_panel.close_panel()
+
+func _open_planning_panel()->void:
+	if not is_instance_valid(planning_panel) or workshop==null or not workshop.ready or camp_picker!=null or map_open:return
+	_stop_citizen_follow()
+	if planning_panel.visible:
+		planning_panel.close_panel();return
+	if is_instance_valid(build_catalog) and build_catalog.visible:build_catalog._dismiss()
+	if hud_layout!=null:hud_layout.close_details_if_open()
+	for panel in [construction_panel,recipe_book,gather_panel,cultivation_panel,haul_panel]:
+		if is_instance_valid(panel):panel.hide()
+	if is_instance_valid(profile_panel):profile_panel.close_profile()
+	ui_root.move_child(planning_panel,-1)
+	_layout_planning_panel()
+	planning_panel.open_for_world()
+	_refresh_virtual_benchmark_visibility()
+
+func _planning_point()->Array:
+	if map_open or camp_picker!=null or not _economy_settled():return []
+	var ctx:=_workshop_context()
+	if not ctx.has("lat") or not ctx.has("lon"):return []
+	return [float(ctx.lat),float(ctx.lon)]
+
+func _planning_dispatch(raw:Dictionary,requested_day:int)->Dictionary:
+	if requested_day!=_current_game_day() or not _economy_settled() or map_open or camp_picker!=null:
+		return {"ok":false,"reason":"Calendar or site preparation changed. Review the district again."}
+	if raw.get("action")!="paste_blueprint":return {"ok":false,"reason":"Invalid planning action."}
+	return _workshop_command(raw)
+
+func _show_blueprint_quote(quote:Dictionary)->void:
+	if site_footprint==null:return
+	if not is_instance_valid(planning_panel) or not planning_panel.visible or map_open or worker!=null or quote.is_empty():
+		site_footprint.clear();return
+	if is_instance_valid(planning_coverage_mesh):planning_coverage_mesh.clear()
+	var rows:Variant=quote.get("rows",[])
+	if not rows is Array or not site_footprint.show_blueprint(world,rows,day):site_footprint.clear()
+
+func _show_planning_coverage(data:Dictionary)->void:
+	if not is_instance_valid(planning_coverage_mesh):return
+	if not is_instance_valid(planning_panel) or not planning_panel.visible or map_open or worker!=null or data.is_empty():
+		planning_coverage_mesh.clear();return
+	if site_footprint!=null:site_footprint.clear()
+	planning_coverage_mesh.show_coverage(world,data,day)
+
+
 func _open_build_category(group:String)->void:
+	_hide_planning_panel()
 	_stop_citizen_follow()
 	if workshop==null or not workshop.ready:return
 	if group=="Assets":
@@ -2205,6 +2344,7 @@ func _open_build_category(group:String)->void:
 	if build_catalog.visible:build_catalog.open_category(group)
 
 func _toggle_workshop()->void:
+	_hide_planning_panel()
 	_stop_citizen_follow()
 	if haul_panel!=null:haul_panel.hide()
 	if workshop==null or not workshop.ready:return
@@ -2251,6 +2391,7 @@ func _haul_quote(raw:Dictionary)->Dictionary:
 	return workshop.haul_quote(raw,float(ctx.lat),float(ctx.lon),_current_game_day())
 
 func _open_haul_panel()->void:
+	_hide_planning_panel()
 	if haul_panel==null or workshop==null or workshop.haul==null or map_open or camp_picker!=null:return
 	if is_instance_valid(build_catalog) and build_catalog.visible:build_catalog._dismiss()
 	construction_panel.hide();recipe_book.hide();gather_panel.hide();cultivation_panel.hide();profile_panel.close_profile()
@@ -2273,6 +2414,7 @@ func _cultivation_view()->Dictionary:
 	return workshop.cultivation_view(float(ctx.lat),float(ctx.lon),_current_game_day())
 
 func _toggle_cultivation()->void:
+	_hide_planning_panel()
 	_stop_citizen_follow()
 	if haul_panel!=null:haul_panel.hide()
 	if cultivation_panel==null or workshop==null or not workshop.ready or map_open:return
@@ -2605,5 +2747,6 @@ func _notification(what:int)->void:
 			if not recipe_book.handle_back():recipe_book.hide()
 		elif gather_panel!=null and gather_panel.visible:gather_panel.hide()
 		elif cultivation_panel!=null and cultivation_panel.visible:cultivation_panel.hide()
+		elif is_instance_valid(planning_panel) and planning_panel.visible:planning_panel.close_panel()
 		elif haul_panel!=null and haul_panel.visible:haul_panel.hide()
 		elif is_instance_valid(leave_dialog) and worker==null:leave_dialog.popup_centered()

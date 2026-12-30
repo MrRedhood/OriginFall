@@ -8,6 +8,8 @@ const SCHEMA:=4
 const HAUL_SCHEMA:=5
 const SURFACE_SCHEMA:=6
 const MARKET_SCHEMA:=7
+const FREIGHT_SCHEMA:=8
+const MAX_FREIGHT_FEES:=2048
 const MAX_MARKET_SALES:=16384
 const V6_PAY:={"guard":3,"watch":4,"police":6,"teacher":5,"builder":4,"farmer":3,"hunter":4,"craftsman":5,"care_worker":5,"water_collector":3,"hauler":3,"surface_collector":3}
 const V5_PAY:={"guard":3,"watch":4,"police":6,"teacher":5,"builder":4,"farmer":3,"hunter":4,"craftsman":5,"care_worker":5,"water_collector":3,"hauler":3}
@@ -51,6 +53,8 @@ var _market_payments:Dictionary={}
 var _market_by_person:Dictionary={}
 var _market_day:int=-1
 var _market_batch_count:=0
+var _freight_fees:Dictionary={}
+var _freight_cutoff:=0
 
 func _init(world,construction)->void:_world=world;_owner=construction
 func synchronized(day:int)->bool:return last_day==day
@@ -80,7 +84,7 @@ func _max_serial()->int:
 	var n:=0
 	for r in _owner.list_instances(true):n=maxi(n,_serial(str(r.id)))
 	return n
-func sync_currency(techs:Array,survival,day:int)->bool:
+func sync_currency(techs:Array,survival,day:int,haul=null)->bool:
 	if survival==null or _owner==null or day!=last_day or not survival.synchronized(day) or day!=_owner.current_day() or _owner.pending_work():return false
 	var selected:=_currency_stage(techs)
 	if selected< -1:return false
@@ -91,6 +95,7 @@ func sync_currency(techs:Array,survival,day:int)->bool:
 		var people:=_people(survival)
 		if people.size()>MAX_PEOPLE:return false
 		treasury=TOTAL_CREDITS;unlock_day=day;_fee_start_day=day;_activation_serial=_max_serial()
+		_freight_cutoff=int(haul.freight_activation_serial()) if haul!=null else 0
 		stage_index=selected
 		if not _initialize_accounts(people):return false
 	else:stage_index=selected
@@ -119,6 +124,19 @@ static func building_price(definition:Dictionary)->int:
 func can_purchase(amount:int,day:int)->bool:
 	if day!=last_day or day!=_owner.current_day() or _owner.pending_work() or amount<0:return false
 	return amount==0 if not active() else amount>0 and amount<=public_balance and _purchases.size()<MAX_PURCHASES
+## Nonrefundable regional freight scheduling fee. This is a real
+## transfer from public tax funds to the existing communal operating
+## treasury, not foreign customs revenue or a grant of new currency.
+func can_freight_fee(amount:int,day:int)->bool:
+	if day!=last_day or day!=_owner.current_day() or _owner.pending_work() or amount<0 or amount>3:return false
+	return amount==0 if not active() else amount>0 and amount<=public_balance and _freight_fees.size()<MAX_FREIGHT_FEES
+
+func charge_freight_fee(job_id:String,amount:int,day:int)->bool:
+	var suffix:=job_id.trim_prefix("HAUL-")
+	if not active() or not can_freight_fee(amount,day) or not job_id.begins_with("HAUL-") or not suffix.is_valid_int() or int(suffix)<=_freight_cutoff or int(suffix)>MAX_FREIGHT_FEES or job_id!="HAUL-%08d"%int(suffix) or _freight_fees.has(job_id):return false
+	public_balance-=amount;treasury+=amount;_freight_fees[job_id]={"day":day,"amount":amount}
+	return true
+
 func _record_price(row:Dictionary)->int:
 	if row.is_empty():return 0
 	return building_price(_owner.placement_definition(str(row.definition_id),row.get("plot_width",0),row.get("plot_depth",0)))
@@ -302,6 +320,22 @@ func advance_day(day:int,survival,careers,_safety=null)->Dictionary:
 	_last_totals={"wages_paid":total_paid,"wages_due":total_due,"living_cost_paid":total_cost,"living_cost_unpaid":total_unpaid,"tax_collected":total_tax}
 	return {"ok":true,"day":day,"events":events}
 
+# Authoritative completed daily positive tax receipts; no inferred income or
+# broad per-citizen profile construction. Striking adults need not pay again.
+func taxed_ids(day:int)->Array:
+	var out:Array=[]
+	if not active() or last_day!=day:return out
+	for id in _accounts:
+		if int(_accounts[id].last_tax)>0:out.append(id)
+	out.sort();return out
+
+func has_paid_tax(id:String)->bool:return active() and int(_accounts.get(id,{}).get("tax_paid",0))>0
+func has_tax_history()->bool:
+	if not active():return false
+	for a in _accounts.values():
+		if int(a.tax_paid)>0:return true
+	return false
+
 func profile(id:String)->Dictionary:
 	var a:Dictionary=_accounts.get(id,_new_account(0))
 	var income:=0;var due:=0
@@ -323,8 +357,10 @@ func audit()->Dictionary:
 		if not bool(r.voided):spending+=int(r.amount)
 	var market_total:=0
 	for n in _market_by_person.values():market_total+=int(n)
+	var freight_spent:=0
+	for r in _freight_fees.values():freight_spent+=int(r.amount)
 	var expected:=TOTAL_CREDITS if active() else 0
-	return {"market_spent":market_total,"market_sales":_market_payments.size(),"valid":valid and public_balance>=0 and tax-spending==public_balance and treasury+private_total+public_balance==expected,"treasury":treasury,"private_total":private_total,"public_balance":public_balance,"total":treasury+private_total+public_balance,"initial_total":expected,"tax_collected":tax,"purchase_spent":spending}
+	return {"market_spent":market_total,"market_sales":_market_payments.size(),"valid":valid and public_balance>=0 and tax-spending-freight_spent==public_balance and treasury+private_total+public_balance==expected,"treasury":treasury,"private_total":private_total,"public_balance":public_balance,"total":treasury+private_total+public_balance,"initial_total":expected,"tax_collected":tax,"purchase_spent":spending,"freight_spent":freight_spent,"freight_fees":_freight_fees.size()}
 
 func view()->Dictionary:
 	var r:=audit();r.merge(purchase_state(),true);r["purchases"]=_purchases.size();r["day"]=last_day;r["accounts"]=_accounts.size();r["salary_rates"]=PAY.duplicate();r["adult_living_cost"]=ADULT_COST;r["child_living_cost"]=CHILD_COST;r["last_totals"]=_last_totals.duplicate()
@@ -349,6 +385,7 @@ func snapshot()->Dictionary:
 		if int(a.due.get("merchant",0))>0 or int(a.paid.get("merchant",0))>0:schema=MARKET_SCHEMA;break
 		if int(a.due.get("surface_collector",0))>0 or int(a.paid.get("surface_collector",0))>0:schema=maxi(schema,SURFACE_SCHEMA)
 		if int(a.due.get("hauler",0))>0 or int(a.paid.get("hauler",0))>0:schema=maxi(schema,HAUL_SCHEMA)
+	if not _freight_fees.is_empty() or _freight_cutoff>0:schema=FREIGHT_SCHEMA
 	if schema==SCHEMA:
 		for a in accounts.values():a.due.erase("hauler");a.paid.erase("hauler")
 	if schema<SURFACE_SCHEMA:
@@ -356,15 +393,20 @@ func snapshot()->Dictionary:
 	if schema<MARKET_SCHEMA:
 		for a in accounts.values():a.due.erase("merchant");a.paid.erase("merchant")
 	var result:Dictionary={"schema":schema,"start_day":start_day,"last_day":last_day,"treasury":treasury,"accounts":accounts,"cases":_cases.duplicate(true),"last_shifts":_last_shifts.duplicate(true),"last_totals":_last_totals.duplicate(true),"currency":{"stage":stage_index,"unlock_day":unlock_day,"stage_days":_stage_days.duplicate(),"legacy":_legacy_currency,"activation_serial":_activation_serial,"fee_start_day":_fee_start_day,"public_balance":public_balance,"tax_rate":tax_rate,"purchases":_purchases.duplicate(true)}}
-	if schema==MARKET_SCHEMA:result["market_payments"]=_market_payments.duplicate(true)
+	if schema>=MARKET_SCHEMA:result["market_payments"]=_market_payments.duplicate(true)
+	if schema==FREIGHT_SCHEMA:result["regional_freight"]={"activation_serial":_freight_cutoff,"fees":_freight_fees.duplicate(true)}
 	return result
 func _worked(careers,id:String,role:String,day:int)->bool:
 	var work:Dictionary=careers.profile(id).get("work_history",{}).get(role,{})
 	return not work.is_empty() and int(work.first)<=day and int(work.last)>=day and int(work.days)>0
 
-func restore(raw,completed_day:int,survival,careers,safety=null,market=null)->bool:
+func restore(raw,completed_day:int,survival,careers,safety=null,market=null,haul=null)->bool:
 	if raw==null or raw=={}:
 		if market!=null and not market.expected_money_receipts().is_empty():return false
+		if haul!=null:
+			for row in haul.freight_contract_rows():
+				if int(row.amount)!=0:return false
+		_freight_fees={};_freight_cutoff=0
 		_market_payments={};_market_by_person={};_market_day=-1;_market_batch_count=0
 		# Pre-money save starts in barter, not an unsolicited endowment.
 		start_day=completed_day;last_day=completed_day;treasury=0;_accounts={};_cases={};_last_shifts={};_last_totals={}
@@ -420,18 +462,24 @@ func restore(raw,completed_day:int,survival,careers,safety=null,market=null)->bo
 			for role in V6_PAY:
 				if not a.paid.has(role) or not a.due.has(role):return false
 			a.paid.merchant=0;a.due.merchant=0
-	if not raw is Dictionary or raw.size()!=10 or raw.get("schema")!=MARKET_SCHEMA or not raw.get("market_payments") is Dictionary or raw.market_payments.size()>MAX_MARKET_SALES or not _whole(raw.get("start_day"),0,completed_day) or not _whole(raw.get("last_day"),int(raw.start_day),completed_day) or not _whole(raw.get("treasury"),0,TOTAL_CREDITS):return false
+	if raw is Dictionary and raw.get("schema")==MARKET_SCHEMA:
+		if raw.size()!=10:return false
+		raw=raw.duplicate(true);raw.schema=FREIGHT_SCHEMA;raw["regional_freight"]={"activation_serial":0,"fees":{}}
+	if not raw is Dictionary or raw.size()!=11 or raw.get("schema")!=FREIGHT_SCHEMA or not raw.get("regional_freight") is Dictionary or not raw.get("market_payments") is Dictionary or raw.market_payments.size()>MAX_MARKET_SALES or not _whole(raw.get("start_day"),0,completed_day) or not _whole(raw.get("last_day"),int(raw.start_day),completed_day) or not _whole(raw.get("treasury"),0,TOTAL_CREDITS):return false
 	var start:=int(raw.start_day);var final_day:=int(raw.last_day)
 	if not raw.get("accounts") is Dictionary or raw.accounts.size()>MAX_PEOPLE or not raw.get("cases") is Dictionary or raw.cases.size()>MAX_CASES or not raw.get("last_shifts") is Dictionary or not raw.get("last_totals") is Dictionary:return false
 	if not raw.get("currency") is Dictionary:return false
 	var cur:Dictionary=raw.currency
 	if cur.size()!=9 or not _whole(cur.get("stage"),-1,3) or not cur.get("stage_days") is Array or cur.stage_days.size()!=4 or not cur.get("legacy") is bool or not _whole(cur.get("activation_serial"),0,MAX_PURCHASES) or not _whole(cur.get("public_balance"),0,TOTAL_CREDITS) or not _whole(cur.get("tax_rate"),0,MAX_TAX_RATE) or not cur.get("purchases") is Dictionary or cur.purchases.size()>MAX_PURCHASES:return false
 	var stage:=int(cur.stage)
+	var freight:Dictionary=raw.regional_freight
+	if freight.size()!=2 or not _whole(freight.get("activation_serial"),0,MAX_FREIGHT_FEES) or not freight.get("fees") is Dictionary or freight.fees.size()>MAX_FREIGHT_FEES:return false
+	var freight_cutoff:=int(freight.activation_serial)
 	if stage<0:
 		for d in cur.stage_days:
 			if not _whole(d,-1,-1):return false
-		if raw.treasury!=0 or cur.get("unlock_day")!=-1 or cur.get("fee_start_day")!=-1 or cur.legacy or cur.public_balance!=0 or cur.tax_rate!=0 or cur.activation_serial!=0 or not cur.purchases.is_empty() or not raw.accounts.is_empty() or not raw.cases.is_empty() or not raw.last_shifts.is_empty() or not raw.last_totals.is_empty() or not raw.market_payments.is_empty() or (market!=null and not market.expected_money_receipts().is_empty()) or final_day<completed_day-1:return false
-		return restore({},final_day,survival,careers,safety,market) and _restore_barter_start(start)
+		if raw.treasury!=0 or cur.get("unlock_day")!=-1 or cur.get("fee_start_day")!=-1 or cur.legacy or cur.public_balance!=0 or cur.tax_rate!=0 or cur.activation_serial!=0 or not cur.purchases.is_empty() or not raw.accounts.is_empty() or not raw.cases.is_empty() or not raw.last_shifts.is_empty() or not raw.last_totals.is_empty() or not raw.market_payments.is_empty() or freight_cutoff!=0 or not freight.fees.is_empty() or (market!=null and not market.expected_money_receipts().is_empty()) or final_day<completed_day-1:return false
+		return restore({},final_day,survival,careers,safety,market,haul) and _restore_barter_start(start)
 	if not _whole(cur.get("unlock_day"),start,final_day) or not _whole(cur.get("fee_start_day"),int(cur.unlock_day),final_day):return false
 	var first:=int(cur.unlock_day)
 	if not bool(cur.legacy) and int(cur.fee_start_day)!=first:return false
@@ -533,11 +581,30 @@ func restore(raw,completed_day:int,survival,careers,safety=null,market=null)->bo
 		if r.voided and buildings[id].status!="cancelled":return false
 		if not r.voided:spent+=int(r.amount)
 		purchase_rows[id]={"day":int(r.day),"amount":int(r.amount),"voided":bool(r.voided)}
-	if tax_total-spent!=int(cur.public_balance):return false
+	var expected_freight:Dictionary={};var freight_spent:=0;var cutoff_seen:=freight_cutoff==0
+	if haul!=null:
+		for row in haul.freight_contract_rows():
+			var request_day:int=row.day
+			var serial:int=row.serial
+			var amount:int=row.amount
+			if serial<=freight_cutoff:
+				if request_day>first or amount!=0:return false
+				if serial==freight_cutoff:cutoff_seen=true
+			else:
+				if request_day<first or request_day>final_day or amount!=int(row.required) or amount<1 or amount>3:return false
+				expected_freight[str(row.id)]={"day":request_day,"amount":amount}
+	if not cutoff_seen or freight.fees.size()!=expected_freight.size():return false
+	for id in expected_freight:
+		var r=freight.fees.get(id)
+		var wanted:Dictionary=expected_freight[id]
+		if not r is Dictionary or r.size()!=2 or r.get("day")!=wanted.day or r.get("amount")!=wanted.amount:return false
+		freight_spent+=int(wanted.amount)
+	if tax_total-spent-freight_spent!=int(cur.public_balance):return false
 	start_day=start;last_day=final_day;treasury=int(raw.treasury);_accounts=normalized;_cases=cases;_last_shifts=raw.last_shifts.duplicate(true);_last_totals={}
 	for key in raw.last_totals:_last_totals[key]=int(raw.last_totals[key])
 	stage_index=stage;unlock_day=first;_stage_days=days;_legacy_currency=bool(cur.legacy);_activation_serial=cutoff;_fee_start_day=fee_day;public_balance=int(cur.public_balance);tax_rate=int(cur.tax_rate);_purchases=purchase_rows
 	_market_payments=market_rows;_market_by_person=market_by_person;_market_day=latest_market;_market_batch_count=int(market_days.get(latest_market,0))
+	_freight_fees=expected_freight;_freight_cutoff=freight_cutoff
 	return true
 
 func _restore_barter_start(day:int)->bool:

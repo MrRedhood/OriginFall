@@ -196,10 +196,10 @@ jobs:
           cp world_generation/game/data/city_prepared_dishes.json "$stage/game/data/"
           cp world_generation/game/data/{city_prepared_dishes_rev11,city_apparel_stock,city_food_stock_rev12,city_ordinary_stock,city_household_stock,city_orchard_processing,city_textile_prop_stock}.json "$stage/game/data/"
           cp world_generation/game/tests/city_stock_icon_compaction_fixture.gd "$stage/game/tests/"
-          cp world_generation/game/tests/{verify_city_portable_session,verify_city_orchard_processing,verify_city_orchard_textile_visual_links,verify_city_portable_shelters,verify_industrial_fields_rev15,verify_v2_fauna_revision7,verify_city_public_leisure,verify_city_specialty_meals,verify_city_specialty_public_session,verify_city_adobe_construction,verify_city_adobe_material_catalog,verify_city_household_orchard_catalog,verify_city_household_stock_visual_links,verify_city_prepared_meals,verify_city_prepared_meal_session,verify_perennial_orchards_rev14,verify_v2_fauna_revision6,verify_city_snack_market_session,verify_virtual_region_scale,verify_city_snack_market,verify_city_surface_worksites,verify_city_surface_worksites_session,verify_city_rev12_stock_visual_links,verify_city_food_ordinary_stock,verify_perennial_orchards_rev13,verify_v2_fauna_revision5,verify_city_practical_school_session,verify_city_rev11_stock_visual_links,verify_city_practical_schools,verify_city_material_stockpiles,verify_city_stock_extension,verify_specialty_fields_rev12,verify_v2_fauna_revision4,verify_city_vegetable_seed_catalog,verify_vegetable_fields_rev11,verify_city_hygiene_care,verify_city_hygiene_session,verify_city_pfd_visual_links,verify_city_outdoor_lighting,verify_city_outdoor_lighting_session,verify_v2_flora_revision10,verify_city_prepared_dishes,verify_v2_fauna_revision3,verify_city_recipe_variants,verify_city_raw_water_tanks,verify_city_raw_water_session,verify_settler_pause_arrival,verify_flora_profile_truth,verify_v2_flora_revision9,verify_city_communal_leisure,verify_city_communal_leisure_session,verify_city_local_haul,verify_city_haul_panel,verify_city_haul_presenter,verify_city_haul_careers,verify_stone_age_bootstrap,verify_city_specialized_storage,verify_v2_fauna_revision2,verify_volcanic_margin_stock,verify_city_resource_supply_coverage,verify_asset_connections,verify_city_housing_expansion,verify_city_nonbuilding_assets,verify_expanded_crop_assets,verify_crop_visuals,verify_v2_fauna_extension,verify_living_catalog_identity,verify_city_civic_variants,verify_construction,verify_city_calendar_research,verify_construction_tiles,verify_city_crop_farms,verify_wild_seed_search,verify_citizen_hunting,verify_city_citizen_survival,verify_city_public_safety,verify_construction_upgrades,verify_city_citizen_families,verify_city_citizen_education,verify_city_citizen_careers,verify_city_citizen_money,verify_city_tax_wellbeing,verify_city_civic_services,verify_city_storage,verify_city_named_work,verify_city_industry_catalog,verify_staffed_water_service,verify_city_water_careers,verify_virtual_game_entry,verify_virtual_world,verify_complete_asset_guide,verify_v2_mobile_lod,verify_virtual_region_state,verify_virtual_multimesh_buckets,verify_virtual_structure_markers,verify_v1_roster_policy,verify_v1_virtual_fauna,verify_v1_build_catalog,verify_housing_redevelopment,verify_colony_catalog,verify_building_static_batch,verify_async_world_menu}.gd "$stage/game/tests/"
+          cp world_generation/game/tests/{verify_city_portable_session,verify_city_orchard_processing,verify_city_orchard_textile_visual_links,verify_city_portable_shelters,verify_industrial_fields_rev15,verify_v2_fauna_revision7,verify_city_public_leisure,verify_city_specialty_meals,verify_city_specialty_public_session,verify_city_adobe_construction,verify_city_adobe_material_catalog,verify_city_household_orchard_catalog,verify_city_household_stock_visual_links,verify_city_prepared_meals,verify_city_prepared_meal_session,verify_perennial_orchards_rev14,verify_v2_fauna_revision6,verify_city_snack_market_session,verify_virtual_region_scale,verify_city_snack_market,verify_city_surface_worksites,verify_city_surface_worksites_session,verify_city_rev12_stock_visual_links,verify_city_food_ordinary_stock,verify_perennial_orchards_rev13,verify_v2_fauna_revision5,verify_city_practical_school_session,verify_city_rev11_stock_visual_links,verify_city_practical_schools,verify_city_material_stockpiles,verify_city_stock_extension,verify_specialty_fields_rev12,verify_v2_fauna_revision4,verify_city_vegetable_seed_catalog,verify_vegetable_fields_rev11,verify_city_hygiene_care,verify_city_hygiene_session,verify_city_pfd_visual_links,verify_city_outdoor_lighting,verify_city_outdoor_lighting_session,verify_v2_flora_revision10,verify_city_prepared_dishes,verify_v2_fauna_revision3,verify_city_recipe_variants,verify_city_raw_water_tanks,verify_city_raw_water_session,verify_settler_pause_arrival,verify_flora_profile_truth,verify_v2_flora_revision9,verify_city_communal_leisure,verify_city_communal_leisure_session,verify_city_local_haul,verify_city_regional_haul,verify_city_regional_haul_boundaries,verify_city_regional_chronology,verify_city_haul_panel,verify_city_haul_presenter,verify_city_haul_careers,verify_stone_age_bootstrap,verify_city_specialized_storage,verify_v2_fauna_revision2,verify_volcanic_margin_stock,verify_granite_margin_stock,verify_city_resource_supply_coverage,verify_asset_connections,verify_city_housing_expansion,verify_city_nonbuilding_assets,verify_expanded_crop_assets,verify_crop_visuals,verify_v2_fauna_extension,verify_living_catalog_identity,verify_city_civic_variants,verify_construction,verify_city_calendar_research,verify_construction_tiles,verify_city_crop_farms,verify_wild_seed_search,verify_citizen_hunting,verify_city_citizen_survival,verify_city_public_safety,verify_construction_upgrades,verify_city_citizen_families,verify_city_citizen_education,verify_city_citizen_careers,verify_city_citizen_money,verify_city_tax_wellbeing,verify_city_tax_decision,verify_city_blueprint_planning,verify_city_blueprint_session,verify_city_planning_ui,verify_optional_content_profiles,verify_city_crisis,verify_city_crisis_session,verify_city_area_queue,verify_crisis_newborn_exposure,verify_city_crop_weather,verify_city_wheat_residue,verify_city_wheat_residue_session,verify_city_civic_services,verify_city_storage,verify_city_named_work,verify_city_industry_catalog,verify_staffed_water_service,verify_city_water_careers,verify_virtual_game_entry,verify_virtual_world,verify_complete_asset_guide,verify_v2_mobile_lod,verify_virtual_region_state,verify_virtual_multimesh_buckets,verify_virtual_structure_markers,verify_v1_roster_policy,verify_v1_virtual_fauna,verify_v1_build_catalog,verify_housing_redevelopment,verify_colony_catalog,verify_building_static_batch,verify_async_world_menu}.gd "$stage/game/tests/"
           cp world_generation/character_qa/verify_citizen_v1_lod.gd "$stage/tests/"
           cp world_generation/tests/verify_preview_map_probe_host.gd "$stage/tests/"
-          cp world_generation/tools/{verify_virtual_benchmark_soak,virtual_benchmark_soak_harness}.gd "$stage/tests/"
+          cp world_generation/tools/{verify_virtual_benchmark_soak,virtual_benchmark_soak_harness,verify_planning_probe_host}.gd "$stage/tests/"
           cp world_generation/tools/{verify_v1_fauna_roles,verify_v1_fauna_batches,verify_v1_fauna_lod_policy,verify_v1_living_fauna_lods}.gd "$stage/tests/"
           run_contract() {
             local rel=$1 marker=$2 label=$3
@@ -207,7 +207,7 @@ jobs:
             local user_args=()
             # This host oracle intentionally requires the export-only probe
             # flag. Do not bypass its startup assertion or simulate markers.
-            if [[ "$rel" == "tests/verify_preview_map_probe_host.gd" ]]; then user_args=(-- --preview-map-probe); fi
+            if [[ "$rel" == "tests/verify_preview_map_probe_host.gd" || "$rel" == "tests/verify_planning_probe_host.gd" ]]; then user_args=(-- --preview-map-probe); fi
             if [[ "$rel" == "game/tests/verify_city_haul_presenter.gd" ]]; then user_args=(-- --render); fi
             python3 world_generation/tools/run_preview_measured.py --log "$reports/$label.log" --report "$reports/$label-metrics.json" --timeout 360 -- "$@" --path "$stage" --script "res://$rel" "${user_args[@]}"
             grep -E "^$marker .*failures=0( |$)" "$reports/$label.log"
@@ -229,6 +229,18 @@ jobs:
             "game/tests/verify_city_citizen_careers.gd:CITY_CAREERS_QA"
             "game/tests/verify_city_citizen_money.gd:CITY_MONEY_QA"
             "game/tests/verify_city_tax_wellbeing.gd:CITY_TAX_WELLBEING_QA"
+            "game/tests/verify_city_tax_decision.gd:CITY_TAX_DECISION_QA"
+            "game/tests/verify_city_blueprint_planning.gd:CITY_BLUEPRINT_PLANNING_QA"
+            "game/tests/verify_city_blueprint_session.gd:CITY_BLUEPRINT_SESSION_QA"
+            "game/tests/verify_city_planning_ui.gd:CITY_PLANNING_UI_QA"
+            "game/tests/verify_optional_content_profiles.gd:OPTIONAL_CONTENT_PROFILE_QA"
+            "game/tests/verify_city_crisis.gd:CITY_CRISIS_QA"
+            "game/tests/verify_city_crisis_session.gd:CITY_CRISIS_SESSION_QA"
+            "game/tests/verify_city_area_queue.gd:CITY_AREA_QUEUE_QA"
+            "game/tests/verify_crisis_newborn_exposure.gd:CITY_CRISIS_NEWBORN_QA"
+            "game/tests/verify_city_crop_weather.gd:CITY_CROP_WEATHER_QA"
+            "game/tests/verify_city_wheat_residue.gd:CITY_WHEAT_RESIDUE_QA"
+            "game/tests/verify_city_wheat_residue_session.gd:CITY_WHEAT_RESIDUE_SESSION_QA"
             "game/tests/verify_city_civic_services.gd:CITY_CIVIC_SERVICES_QA"
             "game/tests/verify_city_storage.gd:CITY_STORAGE_QA"
             "game/tests/verify_city_named_work.gd:CITY_NAMED_WORK_QA"
@@ -288,10 +300,14 @@ jobs:
             "game/tests/verify_city_communal_leisure.gd:CITY_LEISURE_QA"
             "game/tests/verify_city_communal_leisure_session.gd:CITY_LEISURE_SESSION_QA"
             "game/tests/verify_city_local_haul.gd:CITY_LOCAL_HAUL_QA"
+            "game/tests/verify_city_regional_haul.gd:CITY_REGIONAL_HAUL_QA"
+            "game/tests/verify_city_regional_haul_boundaries.gd:CITY_REGIONAL_HAUL_BOUNDARY_QA"
+            "game/tests/verify_city_regional_chronology.gd:CITY_REGIONAL_CHRONOLOGY_QA"
             "game/tests/verify_city_haul_panel.gd:CITY_HAUL_PANEL_QA"
             "game/tests/verify_city_haul_presenter.gd:CITY_HAUL_PRESENTER_QA"
             "game/tests/verify_city_haul_careers.gd:CITY_HAUL_CAREERS_QA"
             "game/tests/verify_volcanic_margin_stock.gd:VOLCANIC_MARGIN_QA"
+            "game/tests/verify_granite_margin_stock.gd:GRANITE_MARGIN_QA"
             "game/tests/verify_city_resource_supply_coverage.gd:CITY_RESOURCE_SUPPLY_QA"
             "game/tests/verify_city_housing_expansion.gd:CITY_HOUSING_QA"
             "game/tests/verify_city_nonbuilding_assets.gd:CITY_NONBUILDING_ASSET_QA"
@@ -314,6 +330,7 @@ jobs:
             "game/tests/verify_colony_catalog.gd:COLONY_BUILD_QA"
             "game/tests/verify_building_static_batch.gd:BUILDING_STATIC_BATCH_QA"
             "tests/verify_preview_map_probe_host.gd:PREVIEW_MAP_PROBE_HOST"
+            "tests/verify_planning_probe_host.gd:PLANNING_PROBE_HOST_QA"
             "tests/verify_citizen_v1_lod.gd:V1_CITIZEN_IMPORT_QA"
             "tests/verify_v1_fauna_roles.gd:V1_FAUNA_RENDER_QA"
             "tests/verify_v1_fauna_batches.gd:V1_FAUNA_BATCH_QA"
@@ -337,6 +354,7 @@ jobs:
           export LIBGL_ALWAYS_SOFTWARE=1
           run_contract tests/verify_v1_fauna_batches.gd V1_FAUNA_BATCH_QA v1-fauna-batches-gles xvfb-run -a "$GODOT_BIN" --audio-driver Dummy
           run_contract game/tests/verify_v1_build_catalog.gd V1_BUILD_CATALOG_QA v1-build-catalog-gles xvfb-run -a "$GODOT_BIN" --audio-driver Dummy
+          run_contract game/tests/verify_city_planning_ui.gd CITY_PLANNING_UI_QA v1-planning-ui-gles xvfb-run -a "$GODOT_BIN" --audio-driver Dummy
           mkdir -p "$RUNNER_TEMP/soak-render-data" "$RUNNER_TEMP/soak-render-cache" "$RUNNER_TEMP/soak-render-config"
           XDG_DATA_HOME="$RUNNER_TEMP/soak-render-data" XDG_CACHE_HOME="$RUNNER_TEMP/soak-render-cache" XDG_CONFIG_HOME="$RUNNER_TEMP/soak-render-config" run_contract tests/verify_virtual_benchmark_soak.gd VIRTUAL_BENCHMARK_SOAK_QA v1-soak-gles xvfb-run -a "$GODOT_BIN" --audio-driver Dummy
           python3 world_generation/tools/test_android_soak_telemetry.py --godot-log "$reports/v1-soak-gles.log" rendered | tee "$reports/v1-soak-gles-wire.log"

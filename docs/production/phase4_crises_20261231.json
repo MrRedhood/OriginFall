@@ -1,0 +1,73 @@
+{
+  "base_commit": "9472efce1a22c5bee10be250eb228207fc0b7312",
+  "engine": "Godot 4.8.stable.official.6b1d9928d (Linux host headless)",
+  "tests": {
+    "verify_city_crisis": 857,
+    "verify_city_crop_weather": 41,
+    "verify_city_crisis_session": 14,
+    "verify_city_citizen_survival": 206,
+    "verify_city_tax_wellbeing": 174,
+    "verify_city_citizen_families": 59,
+    "verify_city_crop_farms": 63,
+    "verify_city_citizen_money": 1530,
+    "verify_city_hygiene_care": 166,
+    "verify_city_hygiene_session": 11,
+    "verify_city_communal_leisure_session": 28,
+    "verify_expanded_crop_assets": 141,
+    "verify_citizen_render_projection": 37
+  },
+  "distinct_assertions_passed": 3327,
+  "failures": 0,
+  "disease_fixture": {
+    "population": 30,
+    "unsafe_ration_kind": "rainwater",
+    "days_observed": 35,
+    "peak_ill": 11,
+    "person_days_ill_no_wash": 164,
+    "person_days_ill_paid_wash": 73,
+    "actual_wash_visits": 192,
+    "active_restore_day": 8,
+    "protected_source_recovery_day": 43,
+    "recovered_workforce": 30,
+    "replay_sha256": "4ca267a570107c57c516ab442b5e899e6b58607bf9d78e3bd88828827dc17daf"
+  },
+  "tax_fixture": {
+    "population": 30,
+    "high_rate_pct": 80,
+    "reduced_rate_pct": 0,
+    "first_strike_day": 12,
+    "peak_strikers": 8,
+    "actual_taxed_shifts": 56,
+    "tax_collected": 128,
+    "conserved_origincoin": 12000,
+    "recovered_workforce": 30
+  },
+  "crop_fixture": {
+    "tiles": 400,
+    "drought_growth_days": 12,
+    "damage_bp": 2000,
+    "baseline_legacy_harvest": 1200,
+    "actual_harvest": 960,
+    "lost_potential_harvest": 240,
+    "active_restore_day": 256,
+    "harvest_day": 369,
+    "damage_warnings": 1,
+    "current_sha256": "3757cca8e457c1d3dee7d753fd86d643b193dc290502329215f2f2629b0a4964",
+    "legacy_sha256": "96a1489146f6fbe80b1d9e9976a59dfee75213fc9b9487a559b08247228e5fb8"
+  },
+  "full_actual_session": {
+    "day": 3,
+    "population": 30,
+    "state_sha256": "cc05ac8e6f399769acc67980f4e1c33bbbfa3870c68295b94fcaf938f25f6770",
+    "includes_legacy_nested_schema_migration": true,
+    "fabricated_resource_credits": 0
+  },
+  "limitations": [
+    "Abstract local independent settlement model; no clinical diagnosis, pathogen catalog, medical treatment or disease mortality added.",
+    "Water source exposure classification is game policy; not a real-world drinking-water safety claim. Wash service is preventive, not a cure.",
+    "Tax strike starts only after actual positive wage-income tax; no violence, crime, forced participation or loss of physical stock from tax.",
+    "Current crop-cycle weather damage occurs during growth only; isolated bad weather delays growth but does not reduce yield. No new climate hazards or crop assets.",
+    "Legacy pre-upgrade crop cycles retain previous promised yield and actual past receipts.",
+    "Host regression only, not physical Android FPS or memory certification."
+  ]
+}

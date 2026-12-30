@@ -1,0 +1,220 @@
+extends PanelContainer
+## Touch-first local district clipboard and completed-day planning grid.
+## UI retains a bounded template only for this owner, never a save draft or
+## copied resource ledger. Camera remains independently controlled by player.
+const Coverage=preload("res://game/scripts/city_planning_coverage.gd")
+const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
+signal quote_changed(quote:Dictionary)
+signal coverage_changed(data:Dictionary)
+signal closed
+var _session_provider:Callable
+var _point_provider:Callable
+var _dispatch:Callable
+var _bound_session
+var _owner_revision:=-1
+var _first:Array=[]
+var _layout:Dictionary={}
+var _request:Dictionary={}
+var _quote:Dictionary={}
+var _rotation:=0
+var _quoted_day:=-1
+var _elapsed:=0.0
+var _built:=false
+var _layout_area:=Vector2.ZERO
+var _layout_size:=Vector2.ZERO
+var _status:Label
+var _bill:Label
+var _copy_first:Button
+var _copy_second:Button
+var _rotate:Button
+var _review:Button
+var _confirm:Button
+var _accept:CheckBox
+var _overlay_mode:OptionButton
+var _overlay_grid:GridContainer
+var _overlay_summary:Label
+var _overlay_cells:Array=[]
+var _overlay_refresh:Button
+
+func configure(session_provider:Callable,point_provider:Callable,dispatch:Callable=Callable())->void:
+	_session_provider=session_provider;_point_provider=point_provider;_dispatch=dispatch
+	if not _built:_build()
+	_reset()
+	hide()
+func _label(parent:Control,value:String)->Label:
+	var label:=Label.new();label.text=value;label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;label.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	parent.add_child(label);return label
+func _button(parent:Control,caption:String,name_value:String,action:Callable)->Button:
+	var b:=Button.new();b.text=caption;b.name=name_value;b.custom_minimum_size.y=48;b.size_flags_horizontal=Control.SIZE_EXPAND_FILL;b.pressed.connect(action);parent.add_child(b);return b
+func _build()->void:
+	_built=true;name="DistrictPlanning"
+	custom_minimum_size=Vector2(260,160)
+	clip_contents=true
+	var frame:=VBoxContainer.new();frame.size_flags_horizontal=Control.SIZE_EXPAND_FILL;frame.size_flags_vertical=Control.SIZE_EXPAND_FILL;add_child(frame)
+	var top:=HBoxContainer.new();frame.add_child(top);_label(top,"District planning")
+	var close:=_button(top,"Close","PlanningClose",close_panel);close.size_flags_horizontal=Control.SIZE_SHRINK_END
+	var tabs:=TabContainer.new();tabs.name="PlanningTabs";tabs.size_flags_vertical=Control.SIZE_EXPAND_FILL;frame.add_child(tabs)
+	var blue_scroll:=ScrollContainer.new();blue_scroll.name="Copy & paste";blue_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;tabs.add_child(blue_scroll)
+	var blue:=VBoxContainer.new();blue.size_flags_horizontal=Control.SIZE_EXPAND_FILL;blue_scroll.add_child(blue)
+	_label(blue,"Move camera to first and opposite district corners; copy 1–24 full tile footprints. Then move to the destination center. Pause the calendar if needed to review.")
+	_copy_first=_button(blue,"Set first corner","PlanningFirst",_capture_first)
+	_copy_second=_button(blue,"Copy to opposite corner","PlanningCopy",_capture_second)
+	_rotate=_button(blue,"Rotate: 0°","PlanningRotate",_change_rotation)
+	_review=_button(blue,"Review paste here","PlanningReview",_review_destination)
+	_accept=CheckBox.new();_accept.text="Accept displayed site cautions";_accept.custom_minimum_size.y=48;_accept.toggled.connect(func(_v):_update_buttons());blue.add_child(_accept)
+	_confirm=_button(blue,"Plan reviewed district","PlanningPaste",_confirm_paste)
+	_button(blue,"Clear clipboard","PlanningClear",_reset)
+	_status=_label(blue,"Select the first corner.")
+	_bill=_label(blue,"")
+	var overlay_scroll:=ScrollContainer.new();overlay_scroll.name="Local overlays";overlay_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;tabs.add_child(overlay_scroll)
+	var overlay:=VBoxContainer.new();overlay.size_flags_horizontal=Control.SIZE_EXPAND_FILL;overlay_scroll.add_child(overlay)
+	_overlay_mode=OptionButton.new();_overlay_mode.name="PlanningLayer";_overlay_mode.custom_minimum_size.y=48
+	for label in ["Raw-water proximity","Hygiene / comfort","Service sites","Construction bottlenecks"]:_overlay_mode.add_item(label)
+	_overlay_mode.item_selected.connect(func(_i):_refresh_overlay());overlay.add_child(_overlay_mode)
+	_overlay_refresh=_button(overlay,"Inspect current camera area","PlanningOverlayRefresh",_refresh_overlay)
+	var grid_wrap:=CenterContainer.new();overlay.add_child(grid_wrap)
+	_overlay_grid=GridContainer.new();_overlay_grid.columns=Coverage.GRID;_overlay_grid.add_theme_constant_override("h_separation",2);_overlay_grid.add_theme_constant_override("v_separation",2);grid_wrap.add_child(_overlay_grid)
+	for i in Coverage.GRID*Coverage.GRID:
+		var cell:=ColorRect.new();cell.custom_minimum_size=Vector2(22,22);cell.color=Color("#52605d");cell.mouse_filter=Control.MOUSE_FILTER_IGNORE;_overlay_grid.add_child(cell);_overlay_cells.append(cell)
+	_overlay_summary=_label(overlay,"Select a layer and inspect the current camera area.")
+	set_process(true)
+func _session():
+	return _session_provider.call() if _session_provider.is_valid() else null
+func _sync_owner()->bool:
+	var session=_session()
+	var revision:=int(session.construction.view_binding_revision()) if session!=null and session.ready and session.construction!=null else -1
+	if session!=_bound_session or revision!=_owner_revision:
+		_bound_session=session;_owner_revision=revision;_reset()
+	return session!=null and session.ready and revision>=0
+func _point()->Array:
+	if not _point_provider.is_valid():return []
+	var value:Variant=_point_provider.call()
+	if value is Array and value.size()==2:return value.duplicate()
+	return []
+## `area` is the safe UI root's usable viewport. Keep a nonmodal camera
+## lane visible on the left; all long content scrolls, even at 640×320.
+func layout_for_viewport(area:Vector2)->void:
+	if not area.is_finite() or area.x<=0 or area.y<=0:return
+	_layout_area=area
+	_apply_layout()
+	call_deferred("_apply_layout")
+func _apply_layout()->void:
+	var area:=_layout_area
+	if area==Vector2.ZERO:return
+	var width:=minf(380.0,maxf(272.0,area.x*.43))
+	width=minf(width,maxf(120.0,area.x-12.0))
+	set_anchors_preset(Control.PRESET_TOP_LEFT)
+	position=Vector2(maxf(0.0,area.x-width-6.0),minf(54.0,area.y*.17))
+	_layout_size=Vector2(width,maxf(160.0,area.y-position.y-minf(62.0,area.y*.19)))
+	# Godot's logical canvas can be scaled down on narrow phones. Match
+	# the HUD's actual 48-pixel touch target, not a fixed logical height.
+	var scale:=1.0
+	var canvas:=get_parent() as Control
+	# Standalone layout/test callers can supply a logical area that is not
+	# their actual viewport. Only the real matching canvas applies stretch.
+	if is_instance_valid(canvas) and canvas.size.is_equal_approx(area):
+		var actual_scale:=Geometry.window_from_local(canvas).y.length()
+		if is_finite(actual_scale) and actual_scale>=.25:scale=actual_scale
+	var touch:=maxf(48.0,ceilf(48.0/scale))
+	for control in [_copy_first,_copy_second,_rotate,_review,_confirm,_accept,_overlay_refresh,_overlay_mode,find_child("PlanningClose",true,false),find_child("PlanningClear",true,false)]:
+		if is_instance_valid(control):control.custom_minimum_size.y=touch
+	var tabs:=find_child("PlanningTabs",true,false) as TabContainer
+	if is_instance_valid(tabs):tabs.get_tab_bar().custom_minimum_size.y=touch
+	size=_layout_size
+
+func open_for_world()->void:
+	if not _built:_build()
+	_sync_owner();show();_update_buttons();call_deferred("_apply_layout")
+func close_panel()->void:
+	hide();_forget_quote();coverage_changed.emit({});closed.emit()
+func _forget_quote()->void:
+	_request={};_quote={};_elapsed=0.0;_quoted_day=-1
+	if is_instance_valid(_accept):_accept.set_pressed_no_signal(false)
+	quote_changed.emit({})
+func _reset()->void:
+	_first=[];_layout={};_rotation=0;_forget_quote()
+	if is_instance_valid(_status):_status.text="Select the first corner.";_bill.text=""
+	coverage_changed.emit({})
+	if is_instance_valid(_overlay_summary):
+		_overlay_summary.text="Select a layer and inspect the current camera area."
+		for cell in _overlay_cells:cell.color=Color("#52605d")
+	_update_buttons()
+func _update_buttons()->void:
+	if not _built or not is_instance_valid(_confirm):return
+	var available:bool=_bound_session!=null and _bound_session.ready
+	_copy_first.disabled=not available;_copy_second.disabled=not available or _first.is_empty()
+	_rotate.disabled=_layout.is_empty();_rotate.text="Rotate: %d°"%_rotation
+	_review.disabled=not available or _layout.is_empty();_accept.visible=bool(_quote.get("conditional",false))
+	_confirm.disabled=not bool(_quote.get("ok",false)) or (_accept.visible and not _accept.button_pressed)
+func _capture_first()->void:
+	if not _sync_owner():return
+	_first=_point();_layout={};_forget_quote();_bill.text=""
+	_status.text="First corner captured. Move to the opposite corner." if not _first.is_empty() else "No valid map center."
+	_update_buttons()
+func _capture_second()->void:
+	if not _sync_owner() or _first.is_empty():return
+	var day:int=_bound_session.construction.current_day();var r:Dictionary=_bound_session.blueprint_copy(_first,_point(),day)
+	_layout=r.get("layout",{});_forget_quote();_rotation=0
+	_status.text=str(r.get("reason","Copy failed."));_bill.text=""
+	_update_buttons()
+func _change_rotation()->void:
+	_rotation=posmod(_rotation+90,360);_forget_quote();_status.text="Rotation changed. Review destination again.";_bill.text="";_update_buttons()
+func _review_destination()->void:
+	if not _sync_owner() or _layout.is_empty():return
+	var anchor:=_point()
+	if anchor.is_empty():_status.text="No map position.";return
+	_request={"layout":_layout.duplicate(true),"anchor":anchor,"rotation":_rotation}
+	_quoted_day=_bound_session.construction.current_day();_accept.set_pressed_no_signal(false);_review_current()
+func _review_current()->void:
+	if _request.is_empty() or _bound_session==null:return
+	_quote=_bound_session.blueprint_quote(_request,_quoted_day)
+	_status.text=str(_quote.get("reason","Review unavailable."));_render_bill();_update_buttons();quote_changed.emit(_quote.duplicate(true))
+func _render_bill()->void:
+	if _quote.get("rows",[]).is_empty():_bill.text="";return
+	var lines:Array[String]=["%d plans · %d × %d tiles · %d crew-hours (base)"%[int(_quote.get("count",0)),int(_quote.get("width",0)),int(_quote.get("depth",0)),int(_quote.get("labor_hours",0))],"OriginCoin: %d / %d available"%[int(_quote.get("origincoin_price",0)),int(_quote.get("origincoin_available",0))]]
+	for row in _quote.rows:
+		var notes:Array=[];notes.append_array(row.get("blockers",[]));notes.append_array(row.get("cautions",[]))
+		lines.append("%s — %s%s"%[str(row.name),str(row.status)," · "+"; ".join(notes) if not notes.is_empty() else ""])
+	var ids:Array=_quote.get("materials",{}).keys();ids.sort()
+	lines.append("Materials: required / available / missing")
+	for id in ids:lines.append("%s: %d / %d / %d"%[str(id).replace("_"," "),int(_quote.materials[id]),int(_quote.available[id]),int(_quote.shortage.get(id,0))])
+	_bill.text="\n".join(lines)
+func _confirm_paste()->void:
+	if not _sync_owner() or _confirm.disabled:return
+	var raw:Dictionary={"api":1,"action":"paste_blueprint","request":_request.duplicate(true),"token":str(_quote.get("token","")),"accept_conditional":_accept.button_pressed}
+	var result:Dictionary=_dispatch.call(raw,_quoted_day) if _dispatch.is_valid() else _bound_session.command(raw,_quoted_day)
+	_forget_quote();_bill.text=""
+	_status.text=str(result.get("reason","Placement rejected."))
+	if result.get("planned_ids",[]) is Array and not result.get("planned_ids",[]).is_empty():_bill.text="Accepted: "+", ".join(result.planned_ids)
+	_update_buttons()
+func _refresh_overlay()->void:
+	if not _sync_owner():return
+	if not _request.is_empty():_forget_quote();_update_buttons()
+	var mode:String=Coverage.MODES[_overlay_mode.selected];var point:=_point();var day:int=_bound_session.construction.current_day()
+	var data:Dictionary=_bound_session.planning_coverage(point,mode,day)
+	if not data.ok:_overlay_summary.text=str(data.reason);coverage_changed.emit({});return
+	var palette:=[Color("#53605d"),Color("#b87765"),Color("#d1ad68"),Color("#5da88c")]
+	if mode=="bottlenecks":palette=[Color("#53605d"),Color("#5da88c"),Color("#d1ad68"),Color("#b87765")]
+	for i in _overlay_cells.size():
+		var cell:Dictionary=data.cells[i];_overlay_cells[i].color=Color("#292f36") if cell.outside else palette[clampi(int(cell.grade),0,3)]
+	var legend:="Gray: none · red: not operational · amber: no daily evidence · green: stock/staff/visits" if mode!="bottlenecks" else "Gray: none · green: active · amber: crew/repair delay · red: missing material"
+	var lines:Array[String]=["Day %d · 9 × 9 cells, 40m each · %d nearby sites"%[day,int(data.site_count)],"Center cell = camera. "+legend,str(data.scope),str(data.reason)]
+	for key in data.summary:
+		if data.summary[key] is Array:
+			for row in data.summary[key]:lines.append("%s: missing %d now, %d total"%[row.id,row.missing_now,row.missing_total])
+		else:lines.append("%s: %s"%[str(key).replace("_"," "),str(data.summary[key])])
+	for row in data.sites.slice(0,12):lines.append("%s • %s%s"%[row.name,row.status," · "+str(row.blocker) if not str(row.get("blocker","")).is_empty() else ""])
+	_overlay_summary.text="\n".join(lines)
+	coverage_changed.emit(data.duplicate(true))
+func _process(delta:float)->void:
+	if not visible or not _built:return
+	# The first TabContainer minimum-size pass may grow the window before
+	# its scroll children settle. Restore the safe viewport dimensions.
+	if _layout_size!=Vector2.ZERO and (size.x>_layout_size.x+.5 or size.y>_layout_size.y+.5):_apply_layout()
+	if not _sync_owner():return
+	if _request.is_empty():return
+	if int(_bound_session.construction.current_day())!=_quoted_day:
+		_forget_quote();_status.text="Calendar changed. Review destination again.";_update_buttons();return
+	if not bool(_quote.get("pending",false)):return
+	_elapsed+=delta
+	if _elapsed>=.8:_elapsed=0.0;_review_current()

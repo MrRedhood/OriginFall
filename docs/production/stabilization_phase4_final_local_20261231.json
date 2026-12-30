@@ -1,0 +1,304 @@
+{
+  "baseline": "9472efce1a22c5bee10be250eb228207fc0b7312",
+  "scope": "Final merged Phase4 actual imported legacy stage, before remote CI. Host planning probe initially failed on a parse type and unrelated host catalog fixture; fixed explicit Window type, host routing probes only planning while real Android smoke still verifies actual catalog close before planning. All final actual tests below, no ignored diagnostic. Physical Android hardware unverified.",
+  "suites": [
+    {
+      "suite": "verify_city_area_queue",
+      "passed": true,
+      "explicit_assertions": 281,
+      "marker": "CITY_AREA_QUEUE_QA checks=281 failures=0",
+      "log_sha256": "0c853f5d221acbfc429454c4fd2265040e43d6de31c38921aba5834c7fbea049"
+    },
+    {
+      "suite": "verify_city_blueprint_planning",
+      "passed": true,
+      "explicit_assertions": 280,
+      "marker": "CITY_BLUEPRINT_PLANNING_QA checks=280 failures=0 plans=9 state_hash=c03bec4ebecbc7b8294ef2be3c62d91a4295d1e613dfd1e44c8d9bab784706be",
+      "log_sha256": "37177d624065ac9c2b4cb8d119b96f192446f15cf8feb99eb65cfd25e5bf5864"
+    },
+    {
+      "suite": "verify_city_crisis_session",
+      "passed": true,
+      "explicit_assertions": 14,
+      "marker": "CITY_CRISIS_SESSION_QA checks=14 failures=0 day=3 digest=cc05ac8e6f399769acc67980f4e1c33bbbfa3870c68295b94fcaf938f25f6770",
+      "log_sha256": "63d0d6dd9cbe47fe5520cb96796ecb86071d0c6fd3ebf2dcb2e119ea20168549"
+    },
+    {
+      "suite": "verify_city_crop_farms",
+      "passed": true,
+      "explicit_assertions": 64,
+      "marker": "CITY_CROP_FARM_QA checks=64 failures=0",
+      "log_sha256": "f6a3c960db5398b81941197b3b12a614ad0d4054f28cd9819f84f3afc1b4ad2a"
+    },
+    {
+      "suite": "verify_city_crop_weather",
+      "passed": true,
+      "explicit_assertions": 41,
+      "marker": "CITY_CROP_WEATHER_QA checks=41 failures=0",
+      "log_sha256": "4ca73b27bfe70e02258ae39fc77faecb2496b108f23ec4a8726385deece600e3"
+    },
+    {
+      "suite": "verify_city_legacy_migrations",
+      "passed": true,
+      "explicit_assertions": 1833,
+      "marker": "CITY_LEGACY_MIGRATION_QA checks=1833 failures=0",
+      "log_sha256": "8f997f27c1105f58b53f0536d403489b6fd956b611c17185549a5e90e8f57a3a"
+    },
+    {
+      "suite": "verify_city_planning_ui",
+      "passed": true,
+      "explicit_assertions": 31,
+      "marker": "CITY_PLANNING_UI_QA checks=31 failures=0",
+      "log_sha256": "4566dc2a519da0f38bb3219901e3f27b9ee21dcad29e79f84829116dfe168595"
+    },
+    {
+      "suite": "verify_city_playability",
+      "passed": true,
+      "explicit_assertions": 13577,
+      "marker": "CITY_PLAYABILITY_QA checks=13577 failures=0 counts={\"buildings\":{\"playable\":815,\"reference_only\":1545},\"recipes\":{\"playable\":742,\"reference_only\":100},\"research\":{\"playable\":87,\"reference_only\":6},\"resources\":{\"playable\":849,\"reference_only\":1732},\"technology_tokens\":{\"playable\":27,\"reference_only\":11}} source_chain=612 manifest_sha256=1afaf9b149f85796b52a92f7d0256424be01df9c7aa8998667301ed9ffda3d",
+      "log_sha256": "afc1eb7c1067329f57571ad4854ad3c8a754c1492c3502e55d9cfd6e4742a17d"
+    },
+    {
+      "suite": "verify_city_regional_chronology",
+      "passed": true,
+      "explicit_assertions": 32,
+      "marker": "CITY_REGIONAL_CHRONOLOGY_QA checks=32 failures=0",
+      "log_sha256": "e86c36008fc92484a53b6e16e07c0852fe247aa6fb7c4309008cbb2e8162d4f2"
+    },
+    {
+      "suite": "verify_city_regional_haul",
+      "passed": true,
+      "explicit_assertions": 120,
+      "marker": "CITY_REGIONAL_HAUL_QA checks=120 failures=0",
+      "log_sha256": "cd31899fea9f0b81593e484beb33ce87ab08c36003771de64b70b4c786d7e158"
+    },
+    {
+      "suite": "verify_city_regional_haul_boundaries",
+      "passed": true,
+      "explicit_assertions": 139,
+      "marker": "CITY_REGIONAL_HAUL_BOUNDARY_QA checks=139 failures=0",
+      "log_sha256": "4d06557dc63a112a5e2a5cee2451497a76cb734536c58c5052a89b70d65f2dce"
+    },
+    {
+      "suite": "verify_city_regional_session",
+      "passed": true,
+      "explicit_assertions": 26,
+      "marker": "CITY_REGIONAL_SESSION_QA checks=26 failures=0",
+      "log_sha256": "958168624ba9bd6f641083c8ee74d1ed9b417755ecf9e8ffcb561665725dd2c2"
+    },
+    {
+      "suite": "verify_city_tax_decision",
+      "passed": true,
+      "explicit_assertions": 33,
+      "marker": "CITY_TAX_DECISION_QA checks=33 failures=0 rate=70 wellbeing=51.0",
+      "log_sha256": "b4fd8c0cc9834b6cb5150b6bb24886483f78fcff84fd8f34575f820ed1d0fc4c"
+    },
+    {
+      "suite": "verify_city_wheat_residue",
+      "passed": true,
+      "explicit_assertions": 61,
+      "marker": "CITY_WHEAT_RESIDUE_QA checks=61 failures=0",
+      "log_sha256": "2569e28af6f87d4a323c765b912fa0a84a92f4eddb9bdba7e674338468003e1c"
+    },
+    {
+      "suite": "verify_city_wheat_residue_session",
+      "passed": true,
+      "explicit_assertions": 25,
+      "marker": "CITY_WHEAT_RESIDUE_SESSION_QA checks=25 failures=0 actual_harvest_day=347 wheat=27 straw=9 damage_bp=0 checkpoint_sha256=a268d39fc296f5ba0f0e45f9d1b26264b5d9871217e07adab9eeb939849108ca",
+      "log_sha256": "01d4e6a43f01b1f93d04abbe929a72aeb664e2323a04726c19bf58c50ad3a3e6"
+    },
+    {
+      "suite": "verify_crisis_newborn_exposure",
+      "passed": true,
+      "explicit_assertions": 28,
+      "marker": "CITY_CRISIS_NEWBORN_QA checks=28 failures=0 birth_day=366 newborn=born-000001",
+      "log_sha256": "491b24ff967ee30f9c5d5b4d8820f6e26e6e50ee9555a7f8c6b686b7d1bb11de"
+    },
+    {
+      "suite": "verify_optional_content_profiles",
+      "passed": true,
+      "explicit_assertions": 21,
+      "marker": "OPTIONAL_CONTENT_PROFILE_QA checks=21 failures=0 enabled=false groups=0 canonical_assets=4275",
+      "log_sha256": "89e0a9dea110d033072d087c3afe6b97f8dde6914205d19dd27324718eb9d65e"
+    },
+    {
+      "suite": "verify_real_camera_gestures",
+      "passed": true,
+      "explicit_assertions": 54,
+      "marker": "REAL_CAMERA_GESTURES checks=54 failures=0",
+      "log_sha256": "deb935efb5ed8789a8c513ffa647e48ef3c8e8b31987369fc24407747bb4d9d7"
+    },
+    {
+      "suite": "verify_virtual_game_entry",
+      "passed": true,
+      "explicit_assertions": 188,
+      "marker": "VIRTUAL_GAME_ENTRY_QA checks=188 failures=0 retained_detail_nodes=5 metrics={\"active_triangles\":66942,\"auto_quality\":false,\"background_regions\":{\"active_owned_regions\":1,\"addressable_regions\":22500,\"background_tick_usec\":11,\"coarse_regions\":0,\"day\":1,\"pending_day\":0,\"population\":30,\"regions\":1,\"resource_records\":0,\"routes\":0},\"background_tick_usec\":11,\"building_batches\":{\"active_triangles\":0,\"buck",
+      "log_sha256": "3d520ea4c90a18d9d77e806ee428e82d238b5000416c6a45e36279b230a060f4"
+    },
+    {
+      "suite": "verify_wild_seed_search",
+      "passed": true,
+      "explicit_assertions": 3091,
+      "marker": "WILD_SEED_SEARCH_QA checks=3091 failures=0 candidate_cells=2500 suitable=1299 discoveries=346 resource_types=40 quantity_variants=4 seed_differences=599",
+      "log_sha256": "50a8e2db459f4897718d1eb9cb026f4263afd6221f0bc19b6c77b6b5b04774b8"
+    }
+  ],
+  "planning_observer": {
+    "checks": 18,
+    "failures": 0,
+    "actual_receipts": [
+      {
+        "button": [
+          335,
+          285
+        ],
+        "catalog_closed": false,
+        "coverage_hidden": true,
+        "pause": [
+          29,
+          27
+        ],
+        "paused": false,
+        "sequence": 1,
+        "settled": true,
+        "state": "ready"
+      },
+      {
+        "button": [
+          335,
+          285
+        ],
+        "catalog_closed": false,
+        "coverage_hidden": true,
+        "pause": [
+          29,
+          27
+        ],
+        "paused": true,
+        "sequence": 2,
+        "settled": true,
+        "state": "ready"
+      },
+      {
+        "bounds": [
+          434,
+          29,
+          637,
+          287
+        ],
+        "catalog_closed": false,
+        "close": [
+          617,
+          57
+        ],
+        "close_px_height": 48,
+        "overlay_tab": [
+          543,
+          107
+        ],
+        "paused": true,
+        "sequence": 3,
+        "settled": true,
+        "state": "opened",
+        "window": [
+          640,
+          320
+        ],
+        "window_origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "bounds": [
+          434,
+          29,
+          637,
+          287
+        ],
+        "catalog_closed": false,
+        "close": [
+          617,
+          57
+        ],
+        "close_px_height": 48,
+        "overlay_tab": [
+          543,
+          107
+        ],
+        "paused": true,
+        "refresh": [
+          533,
+          205
+        ],
+        "refresh_px_height": 48,
+        "sequence": 4,
+        "settled": true,
+        "state": "overlay",
+        "window": [
+          640,
+          320
+        ],
+        "window_origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "bounds": [
+          434,
+          29,
+          637,
+          287
+        ],
+        "catalog_closed": false,
+        "close": [
+          617,
+          57
+        ],
+        "close_px_height": 48,
+        "mode": "water",
+        "overlay_tab": [
+          543,
+          107
+        ],
+        "paused": true,
+        "refresh": [
+          533,
+          205
+        ],
+        "refresh_px_height": 48,
+        "samples": 181,
+        "sequence": 5,
+        "settled": true,
+        "state": "coverage",
+        "triangles": 324,
+        "window": [
+          640,
+          320
+        ],
+        "window_origin": [
+          0,
+          0
+        ]
+      },
+      {
+        "button": [
+          335,
+          285
+        ],
+        "catalog_closed": false,
+        "coverage_hidden": true,
+        "pause": [
+          29,
+          27
+        ],
+        "paused": true,
+        "sequence": 6,
+        "settled": true,
+        "state": "closed"
+      }
+    ],
+    "log_sha256": "ad5d9d4e7e727ab3d3e0fb8f00c2787628583cde304b50fa8bcc013fd837bcc5"
+  }
+}

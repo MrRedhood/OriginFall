@@ -9,6 +9,7 @@ const Binding=preload("res://game/scripts/gather_binding_catalog.gd")
 const Loose=preload("res://game/scripts/loose_sources.gd")
 const Botanical=preload("res://game/scripts/botanical_clipping.gd")
 const Volcanic=preload("res://game/scripts/volcanic_margin_stock.gd")
+const Granite=preload("res://game/scripts/granite_margin_stock.gd")
 const Wildlife=preload("res://game/scripts/animal_ecology.gd")
 const Shed=preload("res://game/scripts/wildlife_shed_stock.gd")
 const Hunt=preload("res://game/scripts/citizen_hunting.gd")
@@ -85,6 +86,7 @@ func _build(revision:int,city_v2:bool)->void:
 			_route(str(tree[1]),"cultivation","Plant the exact owned tree propagule after basic agriculture research, wait through its perennial juvenile suitable days, and collect mature finite annual seasonal fruit. The same tree remains living.",asset,{"input_id":tree[0]})
 	if city_v2:
 		_route(Volcanic.RESOURCE,"nearby","Nearby: V2 finite dry volcanic-margin fragments, when an otherwise-empty loose-source cell passes seeded local terrain checks. Not a quarry, ore reserve or guaranteed spawn.",Volcanic.ASSET)
+		_route(Granite.RESOURCE,"nearby","Nearby: V2 finite procedurally placed granite fragments in eligible otherwise-empty dry foothill cells adjoining actual alpine terrain. Collection requires safe local access, remains capped at three units per site per day, and never implies a mapped deposit, quarry or guaranteed spawn.",Granite.ASSET)
 		for id in Seeds.stock_for_revision(revision):
 			_route(id,"wild_seed","Wilderness seed search on the actual current eligible cell. Seeded random outcome may yield nothing or another crop; no targeted or guaranteed reward.")
 		for seed in Farms.CROPS:
@@ -92,6 +94,7 @@ func _build(revision:int,city_v2:bool)->void:
 			var crop:Dictionary=Farms.CROPS[seed]
 			var out:=str(crop.get("output",seed))
 			_route(out,"farm","Operate a suitable %s crop field, sow owned %s, meet crop season/growth conditions and allocate actual harvest labor."%[crop.kind,seed],str(Farms.CROP_ASSETS.get(seed,"")),{"input_id":seed,"field_kind":crop.kind})
+		_route(Farms.STRAW_RESOURCE,"farm","New bread-wheat cycles on an operational general field can yield actual weather-adjusted straw when the mature grain harvest work completes. Requires owned wheat seed and labor; grain and straw are credited together only if both fit. No conversion of harvested grain, retroactive residue or guaranteed stock.",str(Farms.CROP_ASSETS.get("bread_wheat","")),{"input_id":"bread_wheat","field_kind":"general"})
 		for asset in Hunt.BASIC:
 			for id in Hunt.BASIC[asset]:
 				_route(id,"hunting","Actual citizen hunting expeditions may acquire finite products from eligible wild adult deer/rabbits; nearby animals, free willing workers and hunting knowledge are required.",asset)

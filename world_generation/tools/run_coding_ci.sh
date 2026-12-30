@@ -69,5 +69,17 @@ run independent-session 300 'INDEPENDENT QA' --script res://game/tests/verify_in
 run chronology 240 'DISTRICT_CALENDAR_FIX' --script res://game/tests/verify_originai_calendar_chronology.gd
 run save-recovery 300 'SAVE_RECOVERY_QA' --script res://game/tests/verify_save_recovery.gd
 run city-legacy-migrations 360 'CITY_LEGACY_MIGRATION_QA' --script res://game/tests/verify_city_legacy_migrations.gd
+run city-crisis-session 240 'CITY_CRISIS_SESSION_QA' --script res://game/tests/verify_city_crisis_session.gd
+run city-crisis-newborn 240 'CITY_CRISIS_NEWBORN_QA' --script res://game/tests/verify_crisis_newborn_exposure.gd
+run city-area-queue 240 'CITY_AREA_QUEUE_QA' --script res://game/tests/verify_city_area_queue.gd
+run city-wheat-residue-session 360 'CITY_WHEAT_RESIDUE_SESSION_QA' --script res://game/tests/verify_city_wheat_residue_session.gd
+run city-blueprint-session 240 'CITY_BLUEPRINT_SESSION_QA' --script res://game/tests/verify_city_blueprint_session.gd
+run city-tax-decision 360 'CITY_TAX_DECISION_QA' --script res://game/tests/verify_city_tax_decision.gd
+run city-planning-ui 360 'CITY_PLANNING_UI_QA' --script res://game/tests/verify_city_planning_ui.gd
+run optional-profile-default 120 'OPTIONAL_CONTENT_PROFILE_QA' --script res://game/tests/verify_optional_content_profiles.gd
 run long-calendar 600 '"simulated_days":365' --script res://game/tests/verify_long_calendar.gd
+run city-regional-haul 360 'CITY_REGIONAL_HAUL_QA' --script res://game/tests/verify_city_regional_haul.gd
+run city-regional-session 360 'CITY_REGIONAL_SESSION_QA' --script res://game/tests/verify_city_regional_session.gd
+run city-regional-haul-boundaries 360 'CITY_REGIONAL_HAUL_BOUNDARY_QA' --script res://game/tests/verify_city_regional_haul_boundaries.gd
+run city-regional-chronology 360 'CITY_REGIONAL_CHRONOLOGY_QA' --script res://game/tests/verify_city_regional_chronology.gd
 echo ORIGINFALL_CODING_CI_PASS

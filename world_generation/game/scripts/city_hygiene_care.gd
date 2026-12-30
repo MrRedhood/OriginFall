@@ -1,6 +1,7 @@
 extends RefCounted
 ## Abstract voluntary wash/comfort services using finite owned stocks and
-## actual named staff. This is not a medical or sanitation treatment model.
+## actual named staff. Completed washing mitigates abstract game exposure;
+## no real-world diagnosis, medical treatment or potability claim.
 const Facilities=preload("res://game/scripts/city_hygiene_catalog.gd")
 const Survival=preload("res://game/scripts/city_citizen_survival.gd")
 const SCHEMA:=1
@@ -60,12 +61,20 @@ func benefits()->Dictionary:
 	var out:Dictionary={}
 	for r in _visits:out[r.entity_id]=Facilities.relief(r.definition_id)
 	return out
+# Only actual completed water-funded wash visits mitigate exposure. Herbal
+# comfort visits are not classified as sanitation or disease treatment.
+func washed_ids()->Array:
+	var out:Array=[]
+	for visit in _visits:
+		if Facilities.kind(visit.definition_id)=="wash":out.append(str(visit.entity_id))
+	return out
+
 func expected_reservation_ids()->Dictionary:
 	var out:Dictionary={}
 	for day in _history:out[_receipt(int(day))]=true
 	return out
 func view()->Dictionary:
-	return {"day":last_day,"visits":_visits.duplicate(true),"staff":_staff.duplicate(true),"today":_record(_visits),"supplies_used_today":_requirements(_record(_visits)),"scope":"Abstract wash/comfort, nonpotable rainwater and owned supply items; essential rations protected. No disease or cure."}
+	return {"day":last_day,"visits":_visits.duplicate(true),"staff":_staff.duplicate(true),"today":_record(_visits),"supplies_used_today":_requirements(_record(_visits)),"scope":"Abstract wash/comfort, nonpotable rainwater and owned supply items; essential rations protected. Completed wash visits mitigate abstract in-game exposure; no diagnosis, cure, or drinking-water treatment."}
 func report_since(day:int)->Array:
 	if last_day<=day or _visits.is_empty():return []
 	var counts:=_record(_visits);var names:Array[String]=[]

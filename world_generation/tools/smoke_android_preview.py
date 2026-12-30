@@ -283,6 +283,37 @@ def verify_build_catalog(process,out,camp):
     observe("closed")
     return {"opened":opened,"scrolled":moved,"roads":roads}
 
+def verify_city_planning(process,out):
+    marker="ORIGINFALL_PLANNING_STATE "
+    def observe(state,seq=0,predicate=lambda _r:True):
+        return find_marker(process,marker,time.monotonic()+35,lambda r:r.get("state")==state and r.get("sequence",0)>seq and predicate(r))
+    ready=observe("ready",predicate=lambda r:r.get("catalog_closed") is True)
+    if not ready.get("paused"):
+        tap(ready["pause"])
+        ready=observe("ready",ready["sequence"],lambda r:r.get("paused") is True and r.get("settled") is True)
+    elif not ready.get("settled"):
+        ready=observe("ready",ready["sequence"],lambda r:r.get("paused") is True and r.get("settled") is True)
+    tap(ready["button"])
+    opened=observe("opened",ready["sequence"])
+    bounds=opened.get("bounds",[]);window=opened.get("window",[]);origin=opened.get("window_origin",[])
+    if (len(bounds)!=4 or len(window)!=2 or len(origin)!=2 or not (origin[0]-2<=bounds[0]<bounds[2]<=origin[0]+window[0]+2 and origin[1]-2<=bounds[1]<bounds[3]<=origin[1]+window[1]+2)
+            or opened.get("close_px_height",0)<47 or "overlay_tab" not in opened):
+        raise RuntimeError(f"Planning panel unsafe or undersized on actual Android: {opened}")
+    screenshot(out/"district_planning.png")
+    tap(opened["overlay_tab"])
+    overlay=observe("overlay",opened["sequence"])
+    if overlay.get("refresh_px_height",0)<47:
+        raise RuntimeError(f"Coverage inspection target too small: {overlay}")
+    tap(overlay["refresh"])
+    coverage=observe("coverage",overlay["sequence"])
+    if coverage.get("mode")!="water" or coverage.get("triangles")!=324 or coverage.get("samples")!=181:
+        raise RuntimeError(f"Real bounded terrain coverage missing: {coverage}")
+    screenshot(out/"district_coverage.png")
+    tap(coverage["close"])
+    closed=observe("closed",coverage["sequence"])
+    if closed.get("coverage_hidden") is not True:raise RuntimeError("Closing planning left the world overlay active")
+    return {"opened":opened,"overlay":overlay,"coverage":coverage,"closed":closed}
+
 def verify_actual_planet_map(process,out):
     # The active entry point now creates the finite square world. Keep the
     # legacy helper predicate for archived-mode fixtures, but do not accept
@@ -577,11 +608,12 @@ def main():
         visual=screenshot_world_pixels(a.output/"reference_world.png")
         context["camp"]=verify_camp_placement(current_pid,a.output)
         context["catalog"]=verify_build_catalog(current_pid,a.output,context["camp"])
+        context["planning"]=verify_city_planning(current_pid,a.output)
         context["virtual_map"]=verify_actual_planet_map(current_pid,a.output)
         mem=shell("dumpsys","meminfo",APP,timeout=60)
         (a.output/"meminfo.txt").write_text(mem)
         pss_match=re.search(r"TOTAL PSS:\s*(\d+)",mem) or re.search(r"^\s*TOTAL\s+(\d+)",mem,re.M)
-        context.update({"ok":True,"status":"runtime_verified","pid":int(current_pid),"probe":report,"total_pss_kib":int(pss_match.group(1)) if pss_match else None,"apk_sha256":static["sha256"],"test_path":"actual APK install + launcher + adb touch Play + seed input + Start New + Place campfire + 30 visible settlers + 1500 km square virtual map","measurement_scope":"Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred","visual_world_band":visual})
+        context.update({"ok":True,"status":"runtime_verified","pid":int(current_pid),"probe":report,"total_pss_kib":int(pss_match.group(1)) if pss_match else None,"apk_sha256":static["sha256"],"test_path":"actual APK install + launcher + adb touch Play + seed input + Start New + Place campfire + 30 visible settlers + district planning and water coverage touch + 1500 km square virtual map","measurement_scope":"Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred","visual_world_band":visual})
         logs=logs_for_pid(current_pid)
         if visual["exact_black_fraction"]>0.20:
             context["startup_verified"]=True

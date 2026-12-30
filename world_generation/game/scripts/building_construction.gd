@@ -110,6 +110,7 @@ var _defs: Dictionary = {}
 var _housing_styles:Dictionary={} # derived grouped verified archetypes
 var _housing_mechanics:Dictionary={} # derived exact signatures, never persisted
 var _catalog: Dictionary = {}
+var _catalog_hash:="" # immutable copied catalog, derived lazily per configure
 var _records: Dictionary = {}
 var _portable_destinations:Dictionary={} # derived bounded occupied destination reservations
 var _basket_storage=BasketStorage.new()
@@ -149,7 +150,7 @@ func configure(world, production, catalog:Dictionary, initial_day:int=0, crew_to
 	_daily_workforce=null
 	_district_tick_target=-1
 	_named_workday=-1;_named_crew_caps={}
-	_world=world;_stock=production;_defs=validated;_catalog=catalog.duplicate(true)
+	_world=world;_stock=production;_defs=validated;_catalog=catalog.duplicate(true);_catalog_hash=""
 	_build_housing_styles()
 	camp_center=[];_records={};_portable_destinations={};_basket_storage=BasketStorage.new();_occupied_cells.clear();_clear_nearest_cache();_occupation_rank=0;_serial=0;_recipe_serial=0;_pending={};_day=initial_day;_crew_total=crew_total;_world_seed=int(world.world_seed)
 	_calendar_enabled=false
@@ -819,6 +820,52 @@ func building_choice_rows()->Array:
 		if r.status=="cancelled":continue
 		out.append({"id":str(r.id),"definition_id":str(r.definition_id),"name":str(_defs[r.definition_id].name)})
 	return out
+
+## On-demand bounded planning overlay read. Spatial broad phase is exact
+## for the existing metric world; no frame update or simulation scheduling.
+func planning_sites(lat:float,lon:float,radius:float,ids:Array,unfinished:bool=false)->Dictionary:
+	if _world==null or not _coord_valid(lat,lon) or not is_finite(radius) or radius<1 or radius>600 or ids.size()>128:return {"rows":[],"truncated":false}
+	var near:Array=[];var count:=0
+	for bucket in _local_center_buckets(lat,lon):
+		for id in bucket:
+			var r:Dictionary=_records[id]
+			if r.status=="cancelled" or (unfinished and r.status not in ["planned","building","repairing"]) or (not unfinished and r.definition_id not in ids):continue
+			var dist:=float(_world.distance_m(lat,lon,r.lat,r.lon))
+			if not is_finite(dist) or dist>radius:continue
+			count+=1
+			var candidate:Array=[dist,str(id)]
+			if near.size()==128 and not _view_nearer(candidate,near.back()):continue
+			near.insert(near.bsearch_custom(candidate,_view_nearer),candidate)
+			if near.size()>128:near.pop_back()
+	var rows:Array=[]
+	for pair in near:
+		var r:Dictionary=_records[pair[1]]
+		rows.append({"id":str(r.id),"definition_id":str(r.definition_id),"name":str(_defs[r.definition_id].name),"lat":float(r.lat),"lon":float(r.lon),"status":str(r.status),"crew":int(r.crew),"operational":is_operational(r.id)})
+	return {"rows":rows,"truncated":count>128,"total":count}
+
+## Explicit clipboard capture (not a periodic render query). Only compact,
+## current tile geometry is returned; records with partial footprint or
+## active relocation must be resolved instead of silently omitted.
+func blueprint_selection(bounds:Dictionary,limit:int)->Dictionary:
+	if not tile_placement_enabled() or not Tiles.valid_rectangle(bounds) or limit<1 or limit>24:return _result(false,"Invalid bounded selection")
+	var rows:Array=[]
+	for r in _records.values():
+		if r.status=="cancelled":continue
+		if not r.has("tiles"):
+			# Legacy pre-lattice records may still exist on a compatible save.
+			# Do not silently omit one crossing the requested district.
+			var pos:Array=_world.global_meters(r.lat,r.lon)
+			if pos.size()==2:
+				var radius:=_record_radius(r)
+				if pos[0]+radius>bounds.x and pos[0]-radius<bounds.x+bounds.width and pos[1]+radius>bounds.z and pos[1]-radius<bounds.z+bounds.depth:return _result(false,"Selection crosses a legacy building without an exact tile footprint. Copy a tile-based area instead.")
+			continue
+		var t:Dictionary=r.tiles
+		if not Tiles.overlaps(t,bounds):continue
+		if t.x<bounds.x or t.z<bounds.z or t.x+t.width>bounds.x+bounds.width or t.z+t.depth>bounds.z+bounds.depth:return _result(false,"A building crosses the selection edge. Adjust the two corners.")
+		if Portable.active(r):return _result(false,"A moving portable building cannot be copied until relocation finishes.")
+		if rows.size()>=limit:return _result(false,"Selection exceeds %d building blueprints. Select a smaller district."%limit)
+		rows.append({"definition_id":str(r.definition_id),"x":int(t.x-bounds.x),"z":int(t.z-bounds.z),"width":int(t.width),"depth":int(t.depth),"orientation_deg":int(r.orientation_deg),"material_plan":str(r.get("material_plan",MaterialPlans.STANDARD)),"plot_width":int(r.get("plot_width",0)),"plot_depth":int(r.get("plot_depth",0))})
+	return _result(true,"",{"rows":rows})
 
 func list_instances(include_cancelled:bool=false)->Array:
 	var out:Array=[]
@@ -1668,7 +1715,11 @@ func restore(data:Dictionary)->bool:
 	return true
 
 func catalog_fingerprint()->String:
-	return JSON.stringify(_catalog).sha256_text()
+	# Exact same immutable copied catalog bytes as all earlier save versions.
+	# Avoid serializing thousands of definitions for every blueprint review
+	# and save. configure() is the sole writer and invalidates this cache.
+	if _catalog_hash.is_empty():_catalog_hash=JSON.stringify(_catalog).sha256_text()
+	return _catalog_hash
 
 func _predecessor_definition_ids(fingerprint:String)->Dictionary:
 	# No arbitrary legacy hash allowlist. Recompute exact prior catalog from unchanged prefix,

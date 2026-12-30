@@ -124,6 +124,7 @@ var _research_message:=""
 var _research_signature:=""
 var _workforce_provider:Callable
 var _workforce_button:Button
+var _planning_button:Button
 var _workforce_dialog:Control
 var _workforce_summary:Label
 var _workforce_search:LineEdit
@@ -481,6 +482,9 @@ func _refresh_workforce()->void:
 	if signature==_workforce_signature:return
 	_workforce_signature=signature
 	_workforce_summary.text="Day %d · %d residents · %d available adults · %d recorded shifts"%[int(state.get("day",0)),int(state.get("population",0)),int(state.get("available",0)),int(state.get("worked",0))]
+	var crisis:Dictionary=state.get("crisis",{})
+	if int(crisis.get("ill",0))>0 or int(crisis.get("tax_strikers",0))>0:
+		_workforce_summary.text+=" · %d ill · %d tax strikes"%[int(crisis.get("ill",0)),int(crisis.get("tax_strikers",0))]
 	var counts:Dictionary=state.get("counts",{})
 	var options:Array=counts.keys();options.sort();options.push_front("All")
 	if _workforce_role not in options:_workforce_role="All"
@@ -500,6 +504,8 @@ func _refresh_workforce()->void:
 		var detail:="%s · age %d · %s"%[row.name,int(row.age),row.role]
 		if not str(row.station).is_empty():detail+=" · "+str(row.station)
 		if row.has("paid"):detail+=" · %d OC paid"%int(row.paid)
+		if row.has("health_note"):detail+=" · "+str(row.health_note)
+		if row.has("labor_note"):detail+=" · "+str(row.labor_note)
 		if not str(row.preference).is_empty() and str(row.role)=="No recorded shift":detail+=" · prefers "+str(row.preference)
 		lines.append(detail);found+=1
 	if found==0:lines.append("No residents matching this filter.")
@@ -544,7 +550,23 @@ func _refresh_finance()->void:
 		_finance_detail.text="Resource economy · currency not invented.\nBuildings and survival require actual materials. Research Cloth currency first, then metal coins, paper notes and digital OriginCoin in order."
 		return
 	var today:Dictionary=state.get("last_totals",{})
-	_finance_detail.text="OriginCoin · %s\nPublic construction budget: %d\nWage reserve: %d · Personal wallets: %d\nCurrent tax: %d%% · Lifetime tax collected: %d\nLatest wages: %d · Paid living expenses: %d\nMean wellbeing: %.1f / 100\nHigher taxes lower happiness. Income taxes fund new blueprints; materials and labor are still required."%[str(state.get("stage","")),int(state.get("public_balance",0)),int(state.get("treasury",0)),int(state.get("private_total",0)),int(state.get("tax_rate",0)),int(state.get("tax_collected",0)),int(today.get("wages_paid",0)),int(today.get("living_cost_paid",0)),float(state.get("wellbeing",0.0))]
+	_finance_detail.text="OriginCoin · %s\nPublic construction budget: %d\nWage reserve: %d · Personal wallets: %d\nCurrent tax: %d%% · Lifetime tax collected: %d\nLatest wages: %d · Paid living expenses: %d\nMean wellbeing: %.1f / 100\nHigher taxes lower happiness. Income taxes fund new blueprints and regional freight; materials and labor are still required."%[str(state.get("stage","")),int(state.get("public_balance",0)),int(state.get("treasury",0)),int(state.get("private_total",0)),int(state.get("tax_rate",0)),int(state.get("tax_collected",0)),int(today.get("wages_paid",0)),int(today.get("living_cost_paid",0)),float(state.get("wellbeing",0.0))]
+	if int(state.get("freight_spent",0))>0:_finance_detail.text+="\nLifetime regional freight charges: %d OriginCoin (public to communal treasury)."%int(state.freight_spent)
+
+# Optional city planning controls use the existing scrollable dock and
+# physical touch budget. Only the actual planning owner binds this action.
+func configure_city_planning(open_panel:Callable)->void:
+	if not _city_mode or not open_panel.is_valid() or is_instance_valid(_planning_button):return
+	_planning_button=Button.new()
+	_planning_button.name="CityPlanning"
+	_planning_button.text="Plan"
+	_planning_button.tooltip_text="Blueprints, district layout and service coverage"
+	_city_button(_planning_button,null,false)
+	_city_dock_row.add_child(_planning_button)
+	_city_dock_row.move_child(_planning_button,mini(4,_city_dock_row.get_child_count()-1))
+	_planning_button.pressed.connect(open_panel)
+	_planning_button.visible=not _choosing_camp
+	_queue_layout()
 
 func configure_city_journal(provider:Callable,dispatch:Callable)->void:
 	_journal_provider=provider;_journal_dispatch=dispatch
@@ -571,7 +593,11 @@ func _open_journal()->void:
 	_popup(_journal_dialog,Vector2(650,450));_refresh_journal()
 
 func _choose_journal(choice:String)->void:
-	if _journal_dispatch.is_valid():_journal_dispatch.call(choice)
+	if _journal_dispatch.is_valid() and _journal_provider.is_valid():
+		var state:Dictionary=_journal_provider.call()
+		if str(state.get("pending",{}).get("id",""))=="policy:tax":
+			choice="relief" if choice=="one" else "retain" if choice=="two" else choice
+		_journal_dispatch.call(choice)
 	_refresh_journal()
 
 func _refresh_journal()->void:
@@ -595,11 +621,18 @@ func _refresh_journal()->void:
 	if not _journal_dialog.visible:return
 	_journal_options.visible=urgent
 	var available:int=int(state.get("available_workers",0))
-	_journal_choices[0].disabled=available<1 or not bool(state.get("ready",false))
-	_journal_choices[1].disabled=available<2 or not bool(state.get("ready",false))
-	_journal_choices[2].disabled=not bool(state.get("ready",false))
+	var tax_policy:bool=str(pending.get("id",""))=="policy:tax"
+	_journal_choices[0].text="Lower tax" if tax_policy else "Assign 1"
+	_journal_choices[1].text="Keep tax" if tax_policy else "Assign 2"
+	var ready:bool=bool(state.get("ready",false))
+	var policy_valid:bool=bool(state.get("policy_valid",false))
+	_journal_choices[0].disabled=not ready or (not policy_valid if tax_policy else available<1)
+	_journal_choices[1].disabled=not ready or (not policy_valid if tax_policy else available<2)
+	_journal_choices[2].disabled=not ready
 	var lines:PackedStringArray=[]
-	if urgent:lines.append("DECISION: "+str(pending.name)+" needs workers. Available: "+str(available)+". Assigning crew schedules real work; resources and labor time are still required.")
+	if urgent and tax_policy:
+		lines.append("DECISION: Income tax %d%%; average wellbeing %.1f/100. Actual workers striking over tax: %d. Reduce the rate by 10 percentage points, retain it, or postpone. The next day's income tax uses the new rate; wellbeing recovers through actual simulation."%[int(state.get("tax_rate",0)),float(state.get("wellbeing",0)),int(state.get("tax_strikers",0))])
+	elif urgent:lines.append("DECISION: "+str(pending.name)+" needs workers. Available: "+str(available)+". Assigning crew schedules real work; resources and labor time are still required.")
 	for i in range(rows.size()-1,-1,-1):
 		var row:Dictionary=rows[i]
 		var stamp:=SettlementCalendar.date(int(row.day))
@@ -627,6 +660,7 @@ func choosing_camp(active:bool)->void:
 		if is_instance_valid(_research_button):_research_button.visible=not active
 		if is_instance_valid(_finance_button):_finance_button.visible=not active
 		if is_instance_valid(_workforce_button):_workforce_button.visible=not active
+		if is_instance_valid(_planning_button):_planning_button.visible=not active
 	_queue_layout()
 
 func _short_label(caption:String,color:Color,points:int)->Label:
@@ -1171,7 +1205,7 @@ func _layout_city_header(left:float,right:float,top:float,bottom:float,width:flo
 	_city_dock_scroll.position=Vector2(left,_action_top);_city_dock_scroll.size=Vector2(width,dock_h)
 	for child in _city_dock_row.get_children():
 		if child is Button:
-			child.custom_minimum_size=Vector2(_touch*1.6 if child in [_research_button,_finance_button,_workforce_button] else _touch,_touch)
+			child.custom_minimum_size=Vector2(_touch*1.6 if child in [_research_button,_finance_button,_workforce_button,_planning_button] else _touch,_touch)
 			child.add_theme_constant_override("icon_max_width",roundi(_touch*.52))
 	_city_stock_scroll.position=Vector2(left,hud_bottom+6.0)
 	var journal_h:=_touch+3.0 if is_instance_valid(_journal_button) and not _choosing_camp else 0.0

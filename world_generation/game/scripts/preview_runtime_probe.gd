@@ -42,6 +42,9 @@ var _map_last_at:=0
 var _map_sequence:=0
 var _map_deadline:=0
 var _camp_reported:=false
+var _planning_sig:=""
+var _planning_seen_open:=false
+var _planning_sequence:=0
 var _catalog_state:=""
 var _pending_catalog:=""
 var _catalog_frame:=0
@@ -227,6 +230,56 @@ func _observe_catalog(scene:Node)->void:
 		"swipe":[roundi(start.x),roundi(start.y),roundi(end.x),roundi(end.y)],
 		"roads":_center(catalog.tabs[catalog.GROUPS.find("Roads")]),"close":_center(catalog.close_button)},catalog.matches.map(func(d):return str(d.id)))
 
+# Observational only: Android QA presses the same Plan, pause, tab,
+# inspect and close controls as the player, never injected owner commands.
+func _observe_planning(scene:Node)->void:
+	if not _camp_reported or scene.build_catalog.is_visible_in_tree():return
+	var panel=_p(scene,"planning_panel")
+	var hud=_p(scene,"hud_layout")
+	var button=_p(hud,"_planning_button")
+	var pause=_p(hud,"_pause_button")
+	if not panel is Control or not button is Button or not pause is Button:return
+	var state:Dictionary={"state":"closed" if _planning_seen_open else "ready","paused":scene.living.game_speed==0.0,"settled":scene._economy_settled(),"catalog_closed":_catalog_state=="closed"}
+	if panel.is_visible_in_tree():
+		_planning_seen_open=true
+		var close:=panel.find_child("PlanningClose",true,false) as Button
+		var tabs:=panel.find_child("PlanningTabs",true,false) as TabContainer
+		if close==null or tabs==null or close.size.y<=0:return
+		var first:=ScreenGeometry.point(panel,Vector2.ZERO)
+		var last:=ScreenGeometry.point(panel,panel.size)
+		state["state"]="opened"
+		state["close"]=_center(close)
+		state["close_px_height"]=roundi(close.size.y*ScreenGeometry.window_from_local(close).y.length())
+		state["bounds"]=[roundi(first.x),roundi(first.y),roundi(last.x),roundi(last.y)]
+		var window:Window=panel.get_window()
+		state["window"]=[window.size.x,window.size.y]
+		state["window_origin"]=[window.position.x,window.position.y] if OS.get_name()=="Android" else [0,0]
+		var bar:=tabs.get_tab_bar()
+		if bar.tab_count>1:
+			var tab_rect:=bar.get_tab_rect(1)
+			var point:=ScreenGeometry.point(bar,tab_rect.get_center())
+			state["overlay_tab"]=[roundi(point.x),roundi(point.y)]
+		if tabs.current_tab==1:
+			var refresh:=panel.find_child("PlanningOverlayRefresh",true,false) as Button
+			if refresh==null or not refresh.is_visible_in_tree() or refresh.size.y<=0:return
+			state["state"]="overlay"
+			state["refresh"]=_center(refresh)
+			state["refresh_px_height"]=roundi(refresh.size.y*ScreenGeometry.window_from_local(refresh).y.length())
+			var overlay=_p(scene,"planning_coverage_mesh")
+			if overlay is MeshInstance3D and overlay.is_visible_in_tree():
+				state["state"]="coverage"
+				state["triangles"]=int(overlay.triangles);state["samples"]=int(overlay.samples);state["mode"]=str(overlay.current_mode)
+	else:
+		if not button.is_visible_in_tree() or button.size.y<=0:return
+		state["button"]=_center(button)
+		state["pause"]=_center(pause)
+		var overlay=_p(scene,"planning_coverage_mesh")
+		state["coverage_hidden"]=not is_instance_valid(overlay) or not overlay.is_visible_in_tree()
+	var sig:=JSON.stringify(state)
+	if sig==_planning_sig:return
+	_planning_sig=sig;_planning_sequence+=1;state["sequence"]=_planning_sequence
+	print("ORIGINFALL_PLANNING_STATE ",JSON.stringify(state))
+
 func _observe_map()->void:
 	if not _map_probe_enabled or _map_probe_done:return
 	var now:=Time.get_ticks_msec()
@@ -244,6 +297,7 @@ func _observe_map()->void:
 	if not visible_map:
 		_observe_camp(scene)
 		_observe_catalog(scene)
+		_observe_planning(scene)
 	var world=_p(scene,"world")
 	var data:Dictionary={"seed":str(_p(world,"world_seed","")),"map_visible":visible_map,"expanded":bool(map.expanded),"hidden_3d":map.get_viewport().disable_3d,"zoom":map.overview_zoom,"center":[map.center_uv.x,map.center_uv.y],"camera":[map.camera_uv.x,map.camera_uv.y],"accepted_points":map.accepted_points,"texture":[int(map.texture.get_width()),int(map.texture.get_height())],"chunks":_safe_count(_p(scene,"chunks",{})),"buttons":{}}
 	var is_virtual:bool=world!=null and world.has_method("virtual_contract")

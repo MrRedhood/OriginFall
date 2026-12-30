@@ -8,6 +8,7 @@ const BOTANICAL_SCHEMA:=6
 const Botanical=preload("res://game/scripts/botanical_clipping.gd")
 const WildSeedSites=preload("res://game/scripts/wild_seed_sites.gd")
 const VolcanicMargin=preload("res://game/scripts/volcanic_margin_stock.gd")
+const GraniteMargin=preload("res://game/scripts/granite_margin_stock.gd")
 const BAMBOO_SCHEMA:=3
 const REED_POOL_SCHEMA:=2
 const LEGACY_SCHEMA:=1
@@ -41,6 +42,7 @@ func _init(source_ecology,stock_backend)->void:
 	for id in CALDERA_CHOICES:
 		if not production.catalog.has_resource(id):return
 	if not production.catalog.has_resource(VolcanicMargin.RESOURCE):return
+	if WildSeedSites.enabled(world) and not production.catalog.has_resource(GraniteMargin.RESOURCE):return
 	if Botanical.enabled(world):
 		for asset in Botanical.PRODUCTS:
 			if not production.catalog.has_resource(str(Botanical.PRODUCTS[asset][0])):return
@@ -110,7 +112,9 @@ static func geographic_source(world,row:int,col:int)->Dictionary:
 		# Explicitly additive to the original source identity resolver. No
 		# original occupied source is rerolled; accepted historical sites and
 		# receipts remain exact. Negative queries were never persisted.
-		return VolcanicMargin.candidate(world,row,col,lat,lon,s)
+		var volcanic:=VolcanicMargin.candidate(world,row,col,lat,lon,s)
+		if not volcanic.is_empty():return volcanic
+		return GraniteMargin.candidate(world,row,col,lat,lon,s)
 	var capacity:=20+floori(n*17) if kind=="water" else 10+floori(n*13)
 	var source_id:="SITE:%s:%s:%s:%s"%[world.world_seed,row,col,resource]
 	var evidence:="Actual freshwater sampled point" if kind=="water" else "Actual eligible terrestrial landform; finite loose surface material only"
@@ -293,6 +297,9 @@ func quote(id:String,lat:float,lon:float,era:String,permitted:bool=false,crew:bo
 		if not WildSeedSites.accessible(world,lat,lon,clock) or not WildSeedSites.accessible(world,float(d.lat),float(d.lon),clock):return {"ready":false,"reason":"Wilderness seed search requires dry accessible ground without deep snow or storm"}
 	if d.resource_id==VolcanicMargin.RESOURCE and d.evidence.contains(VolcanicMargin.POLICY) and _wild_seed_occupation_guard.is_valid() and not str(_wild_seed_occupation_guard.call(float(d.lat),float(d.lon),0.0)).is_empty():
 		return {"ready":false,"reason":"Volcanic surface fragment is covered by construction"}
+	if d.resource_id==GraniteMargin.RESOURCE and d.evidence.contains(GraniteMargin.POLICY):
+		if _wild_seed_occupation_guard.is_valid() and not str(_wild_seed_occupation_guard.call(float(d.lat),float(d.lon),0.0)).is_empty():return {"ready":false,"reason":"Granite surface fragment is covered by construction"}
+		if not WildSeedSites.accessible(world,lat,lon,clock) or not WildSeedSites.accessible(world,float(d.lat),float(d.lon),clock):return {"ready":false,"reason":"Granite fragments require accessible dry ground without deep snow or storm"}
 	if not sites.has(pool_id) and not _new_allowed(d):return {"ready":false,"reason":"No mature named tree for initial detached litter"}
 	var dist:float=world.distance_m(lat,lon,float(d.lat),float(d.lon))
 	if not is_finite(dist) or dist>REACH_M:return {"ready":false,"reason":"Loose material outside gathering reach"}
@@ -475,6 +482,7 @@ func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)-
 		var requested:Dictionary=d if r.source_id==pool_id else _definition(r.source_id,life_save.plant_locations)
 		if requested.is_empty() or r.get("resource_id")!=requested.get("resource_id") or not _whole(r.get("units"),1,int(d.capacity)) or not _whole(r.get("day"),int(s.sites[pool_id].registered_day),int(s.clock)) or not _whole(r.get("production_hour"),0,int(stock_save.get("clock",-1))):return false
 		if d.kind=="wild_seed" and (int(r.units)!=int(d.capacity) or int(r.day)!=int(s.sites[pool_id].registered_day) or not WildSeedSites.accessible(world,float(d.lat),float(d.lon),int(r.day))):return false
+		if d.resource_id==GraniteMargin.RESOURCE and d.evidence.contains(GraniteMargin.POLICY) and not WildSeedSites.accessible(world,float(d.lat),float(d.lon),int(r.day)):return false
 		if not stock_save.external.has(r.receipt_id) or seen.has(r.receipt_id):return false
 		var ext:Dictionary=stock_save.external[r.receipt_id]
 		if ext.get("resource")!=r.resource_id or ext.get("quantity")!=r.units or ext.get("hour")!=r.production_hour:return false

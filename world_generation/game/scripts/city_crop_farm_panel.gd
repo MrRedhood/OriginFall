@@ -67,12 +67,15 @@ func _select_field(index:int)->void:
 		details.text+="\nSowing %d%% · growth %d%% · harvest %d%%"%[floori(100.0*float(cycle.sow_progress)),floori(100.0*float(cycle.growth_progress)),floori(100.0*float(cycle.harvest_progress))]
 		if int(cycle.get("sown_day",-1))>=0:details.text+="\nSown on game day %d"%int(cycle.sown_day)
 		if int(cycle.get("mature_day",-1))>=0:details.text+=" · mature day %d"%int(cycle.mature_day)
+		if int(cycle.get("weather_damage_bp",0))>0:details.text+="\nWeather loss: %.1f%% · expected %d of %d units"%[float(cycle.weather_damage_bp)/100.0,int(cycle.harvest_units),int(cycle.base_harvest_units)]
+		if cycle.has("straw_harvest_units"):details.text+="\nExpected straw: %d of %d game units (weather-adjusted). Both outputs must fit stock capacity."%[int(cycle.straw_harvest_units),int(cycle.straw_base_units)]
 		if cycle.get("status")=="harvesting":details.text+="\nHarvest work reserved for this field. Stock arrives only after completion."
 	else:
 		var last:Dictionary=field.get("last_cycle",{})
 		if not last.is_empty():
 			details.text+="\nPrevious %s: %s"%[str(last.name),str(last.status).capitalize()]
 			if last.status=="harvested":details.text+=" • %d %s credited on day %d"%[int(last.harvest_units),str(last.output_name),int(last.harvest_day)]
+			if last.status=="harvested" and last.has("straw_harvest_units"):details.text+=" + %d straw credited"%int(last.straw_harvest_units)
 		else:details.text+="\nNo crop cycle."
 	harvest_button.disabled=not panel_ready or not bool(field.get("harvest_ready",false));harvest_button.tooltip_text=str(field.get("harvest_reason",""))
 	if harvest_button.disabled and not cycle.is_empty() and not str(field.get("harvest_reason","")).is_empty():details.text+="\nHarvest: "+str(field.harvest_reason)
@@ -90,6 +93,7 @@ func _select_crop(index:int)->void:
 		selected_crop="";sow_button.disabled=true;crop_details.text="";return
 	var crop:Dictionary=crops[index];selected_crop=str(crop.id)
 	crop_details.text="%d owned %s units committed • %d suitable growth days\nSow: %s · Harvest: %s\nExpected raw harvest: %d %s"%[int(crop.seed_units),str(crop.get("input_name","planting stock")),int(crop.growth_days),str(crop.sow_seasons),str(crop.harvest_seasons),int(crop.harvest_units),str(crop.output_name)]
+	if crop.has("straw_base_units"):crop_details.text+="\nPotential wheat straw: %d game units; actual harvest depends on weather, work and stock space."%int(crop.straw_base_units)
 	var reason:=str(crop.get("reason",""))
 	if not reason.is_empty():crop_details.text+="\n"+reason
 	sow_button.text="Order sowing • %d units"%int(crop.seed_units)

@@ -1,5 +1,5 @@
 extends PanelContainer
-## Touch-only presentation of existing local haul authorities. Provider and
+## Touch-only presentation of the same local and regional haul authority. Provider and
 ## quote callbacks never mutate the world. The command dispatcher is the
 ## sole write path and supplies trusted actor/time/context itself.
 signal closed
@@ -80,7 +80,7 @@ func _build()->void:
 	theme=ThemeUI.create_city();add_theme_stylebox_override("panel",ThemeUI.city_panel())
 	var column:=VBoxContainer.new();column.add_theme_constant_override("separation",8);add_child(column)
 	var header:=HBoxContainer.new();column.add_child(header)
-	var heading:=Label.new();heading.text="Local cargo • carriers";heading.size_flags_horizontal=Control.SIZE_EXPAND_FILL;heading.add_theme_font_size_override("font_size",18);header.add_child(heading)
+	var heading:=Label.new();heading.text="Cargo • carriers & routes";heading.size_flags_horizontal=Control.SIZE_EXPAND_FILL;heading.add_theme_font_size_override("font_size",18);header.add_child(heading)
 	refresh_button=Button.new();refresh_button.name="HaulRefresh";refresh_button.text="Refresh";refresh_button.custom_minimum_size=Vector2(72,48);header.add_child(refresh_button);refresh_button.pressed.connect(func():refresh(true))
 	close_button=Button.new();close_button.name="HaulClose";close_button.text="Close";close_button.custom_minimum_size=Vector2(64,48);header.add_child(close_button)
 	close_button.pressed.connect(func():hide();closed.emit())
@@ -187,6 +187,7 @@ func refresh(force:bool=false)->void:
 	_jobs=_indexed(_haul.get("jobs",[]),MAX_JOBS)
 	var day:=int(_haul.get("day",0))
 	status_label.text="Day %d · %d active cargo jobs. Whole owned lots only; no free materials or instant delivery."%[day,int(_haul.get("active_jobs",0))]
+	if _haul.get("regional_enabled",false):status_label.text+=" Nearby depots use local shifts; dry interregional corridors use abstract caravan days."
 	if not panel_ready:status_label.text+="\n"+str(_state.get("reason","Wait for a completed logistics calendar and valid V2 settlement."))
 	var endpoints:Array=[];var depots:=_endpoints.keys();depots.sort()
 	for id in depots:
@@ -263,7 +264,7 @@ func _review_carrier()->void:
 					var r:Dictionary=_endpoints[id]
 					if id==_source or not Assets.has(str(r.get("definition_id",""))):continue
 					var free:=maxi(0,int(r.get("capacity",0))-int(r.get("used",0))-int(r.get("incoming",0)))
-					destinations.append({"id":id,"label":"%s · %d free units"%[_endpoint_name(id),free]})
+					destinations.append({"id":id,"label":"%s · %d free units%s"%[_endpoint_name(id),free," · %.1f km away"%(float(r.distance_m)/1000.0) if float(r.get("distance_m",0))>REACH_M else ""]})
 	cancel_assembly_button.visible=not carrier.is_empty() and carrier.get("status")=="assembling"
 	_fill(lot_picker,lot_rows,"No unreserved compatible whole lot")
 	_fill(destination_picker,destinations,"No other cargo endpoint")
@@ -282,11 +283,17 @@ func _review_request()->void:
 	if lot.is_empty():
 		route_details.text="Store an owned whole cargo lot at %s. Locked lots or loads above carrier capacity cannot be sent."%_endpoint_name(_source);return
 	if _id(destination_picker).is_empty():
-		route_details.text="Choose another completed receiving depot within a passable local route.";return
+		route_details.text="Choose another completed receiving depot. Distinct regions within a surveyed dry 30 km corridor may use caravan freight.";return
 	_request_quote=_read_quote(_haul_command())
 	var text_value:="%d %s · source %s\nLot: %s\nDestination: %s"%[int(lot.units),str(lot.get("name",_resource_name(str(lot.resource)))),_endpoint_name(_source),str(lot.id),_endpoint_name(_id(destination_picker))]
 	if bool(_request_quote.get("ok",false)):
-		text_value+="\n%d m · %d named workers per shift · at least %d completed travel shifts. Source lot and receiving capacity are reserved; no stock arrives until actual delivery."%[int(_request_quote.get("distance_m",0)),int(_request_quote.get("workers",0)),int(_request_quote.get("required_shifts",0))]
+		if _request_quote.has("regional"):
+			var route:Dictionary=_request_quote.regional
+			text_value+="\nRegional caravan · %.2f km · regions %d → %d. %d named workers per shift · at least %d game days; storms and worker shortages can delay."%[float(_request_quote.distance_m)/1000.0,int(route.source_region),int(route.destination_region),int(_request_quote.workers),int(_request_quote.required_shifts)]
+			text_value+="\nEstimated spoilage %d units in uninterrupted travel; waiting and physical return may increase loss. Destination and return capacity remain reserved until settlement."%int(_request_quote.estimated_loss)
+			text_value+="\nFreight toll: %d OriginCoin from public tax funds to operating treasury, nonrefundable once requested."%int(route.fee_amount) if int(route.fee_amount)>0 else "\nBarter-era freight: no OriginCoin toll; real carrier, crew, stored cargo and travel still required."
+		else:
+			text_value+="\n%d m · %d named workers per shift · at least %d completed travel shifts. Source lot and receiving capacity are reserved; no stock arrives until actual delivery."%[int(_request_quote.get("distance_m",0)),int(_request_quote.get("workers",0)),int(_request_quote.get("required_shifts",0))]
 		request_button.disabled=not dispatch.is_valid() or int(_request_quote.get("next_serial",0))<=0
 	else:text_value+="\n"+str(_request_quote.get("reason","Route unavailable."))
 	route_details.text=text_value
@@ -301,12 +308,19 @@ func _review_job()->void:
 	var moved:=clampi(int(job.get("progress_m",0)),0,travel)
 	progress.value=100.0*float(moved)/float(travel)
 	job_details.text="%s · %s\n%s × %d · carrier %s\nFrom %s\nTo %s\n%d / %d m from source · %d outbound shifts · %d return shifts"%[str(job.id),_status_text(state),_resource_name(str(job.get("resource",""))),int(job.get("units",0)),str(job.get("vehicle_id","")),_endpoint_name(str(job.get("source",""))),_endpoint_name(str(job.get("destination",""))),moved,travel,int(job.get("outbound_steps",0)),int(job.get("return_steps",0))]
+	if job.has("regional"):
+		var route:Dictionary=job.regional
+		job_details.text+="\nRegional route %d → %d · max %d m per working day. Toll paid: %d OriginCoin."%[int(route.source_region),int(route.destination_region),int(route.speed_m),int(route.fee_amount)]
 	match state:
 		"queued":job_details.text+="\nCargo still reserved at source; cancellation unlocks it."
 		"outbound":job_details.text+="\nCargo currently in transit. Cancellation requests a real return journey."
 		"returning":job_details.text+="\nReturning cargo toward the original source; await a completed return."
-		"delivered":job_details.text+="\nDelivery completed on day %d. Existing owned lot arrived at destination."%int(job.get("resolved_day",-1))
-		"cancelled":job_details.text+="\nCancelled on day %d. Owned cargo remained at or returned to source."%int(job.get("resolved_day",-1))
+		"delivered":
+			job_details.text+="\nDelivery completed on day %d. Surviving owned cargo arrived at destination."%int(job.get("resolved_day",-1))
+		"cancelled":job_details.text+="\nCancelled on day %d. Surviving owned cargo remained at or returned to source."%int(job.get("resolved_day",-1))
+	if job.has("regional") and state in ["delivered","cancelled"]:
+		var lost:int=int(job.regional.loss_units)
+		job_details.text+="\nActual conservation: %d surviving, %d spoiled of %d original units."%[int(job.units)-lost,lost,int(job.units)]
 	cancel_job_button.disabled=not panel_ready or not dispatch.is_valid() or state not in ["queued","outbound"] or not _endpoint_near(str(job.get("source","")))
 	cancel_job_button.text="Request return journey" if state=="outbound" else "Cancel queued cargo"
 

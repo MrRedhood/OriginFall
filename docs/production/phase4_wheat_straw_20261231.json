@@ -1,0 +1,235 @@
+{
+  "scope": "Atomic V2 bread_wheat harvest residue; no new asset, resource, recipe or canonical era; existing cycles grandfathered",
+  "files": [
+    {
+      "path": "world_generation/production_engine.gd",
+      "base_sha256": "4b66d6fc77d65937cea11dbee517f1cf4797d79ca4d61c2c158e68ce340712f5",
+      "sha256": "2cd52257bb55291714717bac17001b1dd78206ee922c1200cb156e024536d23a",
+      "bytes": 35620
+    },
+    {
+      "path": "world_generation/game/scripts/city_crop_farms.gd",
+      "base_sha256": "e3f12765639d5a697958bc3c3492ec529cbeddd54f08a0772e8227b58c895043",
+      "sha256": "73a5035ca4f35930335d0f7e2910cb0e49e40701ba94ca654f6931723365f6f9",
+      "bytes": 45962
+    },
+    {
+      "path": "world_generation/game/scripts/city_crop_farm_panel.gd",
+      "base_sha256": "804b42b7bd0528d7594387507e88548332c115b6a5862d7a4d48e24240efca66",
+      "sha256": "4c96524e9754ad407d8b3580a174cec8fae6f547ebb6552003fc8da7f45cbe76",
+      "bytes": 7244
+    },
+    {
+      "path": "world_generation/game/scripts/city_resource_supply_coverage.gd",
+      "base_sha256": "f1fa314fd3112077e08b84769ee70f4fa99998a3ebcac8a8b7c3ed4597853a8d",
+      "sha256": "f53323eb812c95dbf906aa97d0999987048a5162479ce4f84383a8d451fe3bf8",
+      "bytes": 13013
+    },
+    {
+      "path": "world_generation/game/tests/verify_city_crop_farms.gd",
+      "base_sha256": "02e025365d6d59104c80a377650291a20e3491a7edcee58b132659ead9464404",
+      "sha256": "0708818c49994e3ab9bc3919078bfd2afaa11f82cf5f190f0f8d396715b53a23",
+      "bytes": 10105
+    },
+    {
+      "path": "world_generation/game/tests/verify_city_crop_weather.gd",
+      "base_sha256": "f1b09277baec7691ce1b49a900e506f170131300a36ff86f8ae0f6637dac929d",
+      "sha256": "f56f17ea6d35ad6ad1aa0604dadd0c66943887328a9c2447ab40ebea21af83f1",
+      "bytes": 7341
+    },
+    {
+      "path": "world_generation/game/tests/verify_city_wheat_residue.gd",
+      "base_sha256": null,
+      "sha256": "7461d00354ed679afe8667d9fabafe6c0a6477ed04cfced758e0a88e2e9b5466",
+      "bytes": 10336
+    },
+    {
+      "path": "world_generation/game/tests/verify_city_wheat_residue_session.gd",
+      "base_sha256": null,
+      "sha256": "e13c1489efec049fa519490bc6f13d7ff251be39e145c9a9160c8302a8501947",
+      "bytes": 9620
+    },
+    {
+      "path": "world_generation/tests/fixtures/city_playability_manifest.json",
+      "base_sha256": "dce73e9ae6efd26486f3e64c96572306754fe849971b01385ae80aead3408d8f",
+      "sha256": "1afaf9b149f85796b52a92f7d0256424be01df9c7aa8998667301ed9ffda3d04",
+      "bytes": 104861
+    }
+  ],
+  "counts": {
+    "before": {
+      "buildings": {
+        "playable": 815,
+        "reference_only": 1545
+      },
+      "recipes": {
+        "playable": 742,
+        "reference_only": 100
+      },
+      "research": {
+        "playable": 87,
+        "reference_only": 6
+      },
+      "resources": {
+        "playable": 848,
+        "reference_only": 1733
+      },
+      "technology_tokens": {
+        "playable": 27,
+        "reference_only": 11
+      }
+    },
+    "after": {
+      "buildings": {
+        "playable": 815,
+        "reference_only": 1545
+      },
+      "recipes": {
+        "playable": 742,
+        "reference_only": 100
+      },
+      "research": {
+        "playable": 87,
+        "reference_only": 6
+      },
+      "resources": {
+        "playable": 849,
+        "reference_only": 1732
+      },
+      "technology_tokens": {
+        "playable": 27,
+        "reference_only": 11
+      }
+    },
+    "witness_before": 611,
+    "witness_after": 612,
+    "blocked_before": 134,
+    "blocked_after": 93,
+    "newly_closed_buildings": [
+      "BLD-000011",
+      "BLD-001281",
+      "BLD-001282",
+      "BLD-001283",
+      "BLD-001284",
+      "BLD-001285",
+      "BLD-001286",
+      "BLD-001287",
+      "BLD-001288",
+      "BLD-001289",
+      "BLD-001290",
+      "BLD-001401",
+      "BLD-001402",
+      "BLD-001403",
+      "BLD-001404",
+      "BLD-001405",
+      "BLD-001406",
+      "BLD-001407",
+      "BLD-001408",
+      "BLD-001409",
+      "BLD-001410",
+      "BLD-001531",
+      "BLD-001532",
+      "BLD-001533",
+      "BLD-001534",
+      "BLD-001535",
+      "BLD-001536",
+      "BLD-001537",
+      "BLD-001538",
+      "BLD-001539",
+      "BLD-001540",
+      "BLD-001541",
+      "BLD-001542",
+      "BLD-001543",
+      "BLD-001544",
+      "BLD-001545",
+      "BLD-001546",
+      "BLD-001547",
+      "BLD-001548",
+      "BLD-001549",
+      "BLD-001550"
+    ]
+  },
+  "tests": [
+    {
+      "log": "crop_pilot.log",
+      "sha256": "f6a3c960db5398b81941197b3b12a614ad0d4054f28cd9819f84f3afc1b4ad2a",
+      "checks": 64,
+      "failures": 0
+    },
+    {
+      "log": "verify_city_crop_weather.log",
+      "sha256": "4ca73b27bfe70e02258ae39fc77faecb2496b108f23ec4a8726385deece600e3",
+      "checks": 41,
+      "failures": 0
+    },
+    {
+      "log": "verify_city_crisis_session.log",
+      "sha256": "63d0d6dd9cbe47fe5520cb96796ecb86071d0c6fd3ebf2dcb2e119ea20168549",
+      "checks": 14,
+      "failures": 0
+    },
+    {
+      "log": "verify_expanded_crop_assets.log",
+      "sha256": "ab66dbb35de24e9e5cb3ccc21e13fb80391b16f30ecc356e3cf12718320ac983",
+      "checks": 141,
+      "failures": 0
+    },
+    {
+      "log": "verify_city_resource_supply_coverage.log",
+      "sha256": "14ffa0fda75ceb9827292839d1fe28c59c6e48c242619416cee25eae93bb71e3",
+      "checks": 280,
+      "failures": 0
+    },
+    {
+      "log": "wheat_residue_cottage.log",
+      "sha256": "2569e28af6f87d4a323c765b912fa0a84a92f4eddb9bdba7e674338468003e1c",
+      "checks": 61,
+      "failures": 0
+    },
+    {
+      "log": "wheat_full_session_final.log",
+      "sha256": "01d4e6a43f01b1f93d04abbe929a72aeb664e2323a04726c19bf58c50ad3a3e6",
+      "checks": 25,
+      "failures": 0
+    },
+    {
+      "log": "classifier_final_read.log",
+      "sha256": "5466f7930de2f4fb1b6b37835040a701fe8bdc884c5ebe1814ddd3a83ac0b88a",
+      "checks": 13577,
+      "failures": 0
+    }
+  ],
+  "runner_additions": {
+    "game/tests/verify_city_wheat_residue.gd": [
+      "CITY_WHEAT_RESIDUE_QA ",
+      360
+    ],
+    "game/tests/verify_city_wheat_residue_session.gd": [
+      "CITY_WHEAT_RESIDUE_SESSION_QA ",
+      360
+    ]
+  },
+  "actual_yields": {
+    "400_tile_20_percent_damage": {
+      "grain": 960,
+      "straw": 320
+    },
+    "400_tile_no_damage": {
+      "grain": 1200,
+      "straw": 400
+    },
+    "9_tile_full_session": {
+      "grain": 27,
+      "straw": 9,
+      "harvest_day": 347,
+      "checkpoint_sha256": "a268d39fc296f5ba0f0e45f9d1b26264b5d9871217e07adab9eeb939849108ca"
+    },
+    "wattle_daub_cottage": {
+      "building_id": "BLD-000011",
+      "harvested_straw": 400,
+      "consumed_straw": 22,
+      "remaining_straw": 378
+    }
+  },
+  "policy": "One abstract straw unit/tile pre-damage, weather scaled, no retroactive credits or loss of legacy crops; bounded atomic receipts and capacity checks. Abstract source-chain witness is conditional, not guarantee of actual availability."
+}

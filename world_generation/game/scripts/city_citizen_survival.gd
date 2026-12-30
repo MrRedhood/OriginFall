@@ -3,7 +3,15 @@ extends RefCounted
 ## Food/water are drawn only from the same finite production ledger as crafting.
 ## Day-level abstract exposure, wellbeing, and nonviolent work refusal.
 ## Not a clinical model, not a crime simulator, and never a second stock ledger.
-const SCHEMA:=2
+const SCHEMA:=3
+# Abstract game-health risk, not clinical diagnosis: untreated surface/rain
+# rations increase exposure; completed washing and protected-source rations
+# reduce it. Illness temporarily reduces labor, but does not itself kill.
+const EXPOSED_WATER_IDS:=["river_freshwater","stream_freshwater","lake_freshwater","rainwater"]
+const EXPOSURE_LIMIT:=12
+const EXPOSURE_ONSET:=7
+const ILLNESS_MAX_DAYS:=7
+const CRISIS_FIELDS:=["basic_withholding","tax_strike","sanitation_exposure","illness_days"]
 const Families=preload("res://game/scripts/city_citizen_families.gd")
 const MAX_EVENTS:=96
 const MAX_DAY:=40000000
@@ -55,7 +63,7 @@ func _init(world,production,construction,camp)->void:
 				_food_ids.append(id)
 
 static func _initial_state()->Dictionary:
-	return {"hunger":0,"thirst":0,"cold":0,"heat":0,"wellbeing":75,"withholding":false,"sheltered":false,"death_day":-1,"cause":"","profession":""}
+	return {"hunger":0,"thirst":0,"cold":0,"heat":0,"wellbeing":75,"withholding":false,"sheltered":false,"death_day":-1,"cause":"","profession":"","basic_withholding":false,"tax_strike":false,"sanitation_exposure":0,"illness_days":0}
 
 func _stable_ids()->Array:
 	var ids:=states.keys();ids.sort();return ids
@@ -85,6 +93,11 @@ func _resident_row(id:String)->Dictionary:
 	row["wellbeing"]=int(st.wellbeing)
 	row["alive"]=int(st.death_day)<0;row["death_day"]=int(st.death_day);row["cause"]=str(st.cause);row["profession"]=str(st.profession)
 	return row
+# Direct inspector lookup needs only one exact resident projection; never
+# materialize the lifetime registry just because the player tapped one mesh.
+func resident_profile(id:String)->Dictionary:
+	return _resident_row(id) if states.has(id) and families.people.has(id) else {}
+
 func all_residents()->Array[Dictionary]:
 	var out:Array[Dictionary]=[]
 	for id in _stable_ids():out.append(_resident_row(id))
@@ -143,6 +156,27 @@ func workforce_residents()->Array[Dictionary]:
 	for id in _stable_ids():
 		if int(states[id].death_day)<0 and not bool(states[id].withholding) and families.adult(id,last_day):out.append(_resident_row(id))
 	return out
+# Only actual living identities contribute; minors can be ill but never
+# participate in a strike or count against an adult labor authorization.
+func crisis_view()->Dictionary:
+	var out:Dictionary={"day":last_day,"ill":0,"ill_adults":0,"tax_strikers":0,"exposed":0}
+	for id in states:
+		var st:Dictionary=states[id]
+		if int(st.death_day)>=0:continue
+		if int(st.illness_days)>0:
+			out.ill+=1
+			if families.adult(id,last_day):out.ill_adults+=1
+		if st.tax_strike:out.tax_strikers+=1
+		if int(st.sanitation_exposure)>=EXPOSURE_ONSET:out.exposed+=1
+	return out
+
+# Small optional profile query; no change to the full resident row or
+# bounded render projection. Unknown/dead IDs expose no current symptoms.
+func crisis_status(id:String)->Dictionary:
+	var st:Dictionary=states.get(id,{})
+	if st.is_empty() or int(st.death_day)>=0:return {}
+	return {"illness_days":int(st.illness_days),"tax_strike":bool(st.tax_strike),"basic_withholding":bool(st.basic_withholding)}
+
 func mean_wellbeing()->float:
 	var count:=0
 	var total:=0
@@ -186,7 +220,15 @@ func _allocate(ids:Array,food_ids:Array[String],field:String,day:int)->Dictionar
 	var people:Dictionary={}
 	var ordered:=_order(ids,field,day)
 	for i in fed:people[ordered[i]]=true
-	return {"requirements":requirements,"people":people,"count":fed}
+	# Assign the exact consumed lots to the same ordered ration recipients.
+	# This introduces no stock, no alternate water ledger and no extra draw.
+	var exposed:Dictionary={};var at:=0
+	for resource in requirements:
+		var amount:int=int(requirements[resource])
+		if resource in EXPOSED_WATER_IDS:
+			for i in range(at,at+amount):exposed[ordered[i]]=true
+		at+=amount
+	return {"requirements":requirements,"people":people,"count":fed,"exposed":exposed}
 
 func _housing_capacity()->int:
 	if _construction==null or _camp==null or _camp.point.size()!=2:return 0
@@ -245,7 +287,18 @@ static func _daily_wellbeing(previous:int,distress:int,tax_percent:int)->int:
 	if previous>target:return maxi(target,previous-2)
 	return mini(target,previous+2)
 
-func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={})->Dictionary:
+# Stable independent streams; neither issue is randomly tied to personality
+# labels, mental illness or crime. The daily rate and actual paid taxes are
+# provided by the owner of the existing OriginCoin ledger.
+func _crisis_roll(id:String,day:int,label:String)->int:
+	return ("%s:crisis:%s:%d:%s"%[str(_world.world_seed),id,day,label]).sha256_text().left(8).hex_to_int()%1000
+
+func _names(names:Array)->String:
+	var excerpt:Array=names.slice(0,3)
+	for i in excerpt.size():excerpt[i]=str(excerpt[i]).left(40)
+	return ", ".join(excerpt)+(" and %d others"%(names.size()-excerpt.size()) if names.size()>excerpt.size() else "")
+
+func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={},washed_ids:Variant=null,taxed_ids:Array=[])->Dictionary:
 	if tax_percent<0 or tax_percent>100:return {"ok":false,"reason":"Tax percentage outside 0..100."}
 	if day==last_day:return {"ok":true,"day":day,"living":living_count(),"workforce":workforce_capacity(),"food":0,"water":0,"deaths":[],"births":[],"events":[]}
 	if day!=last_day+1 or day>MAX_DAY or _camp==null or _camp.point.size()!=2 or _construction.current_day()!=day or _stock.clock!=day*24 or _stock.is_tick_pending():
@@ -255,6 +308,19 @@ func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={})->Dictio
 	if civic_benefits.size()>48:return {"ok":false,"reason":"Too many civic-service visits."}
 	for id in civic_benefits:
 		if not id is String or not states.has(id) or int(states[id].death_day)>=0 or not _whole(civic_benefits[id],1,3):return {"ok":false,"reason":"Invalid civic-service visit."}
+	# Omitted service context is the legacy/headless caller contract. The
+	# modern session always supplies its completed daily wash identities,
+	# including an empty list when no operational service actually ran.
+	if washed_ids!=null and (not washed_ids is Array or washed_ids.size()>48):return {"ok":false,"reason":"Invalid completed wash service identities."}
+	if taxed_ids.size()>Families.MAX_LIVING:return {"ok":false,"reason":"Too many paid tax identities."}
+	var washed:Dictionary={};var taxed:Dictionary={}
+	if washed_ids!=null:
+		for id in washed_ids:
+			if not id is String or washed.has(id) or not states.has(id) or int(states[id].death_day)>=0:return {"ok":false,"reason":"Invalid completed wash service identity."}
+			washed[id]=true
+	for id in taxed_ids:
+		if not id is String or taxed.has(id) or not states.has(id) or int(states[id].death_day)>=0 or not families.adult(id,day) or tax_percent==0:return {"ok":false,"reason":"Invalid paid tax identity."}
+		taxed[id]=true
 	var ids:Array=[]
 	for id in _stable_ids():
 		if int(states[id].death_day)<0:ids.append(id)
@@ -298,6 +364,9 @@ func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={})->Dictio
 	for id in ids:
 		for field in before:before[field]=maxi(int(before[field]),int(states[id][field]))
 	var starts:Array[String]=[];var ends:Array[String]=[]
+	var strike_starts:Array[String]=[];var strike_ends:Array[String]=[]
+	var ill_starts:Array[String]=[];var ill_ends:Array[String]=[]
+	var previous_ill:int=crisis_view().ill
 	for id in ids:
 		var st:Dictionary=states[id]
 		var person_index:=str(id).get_slice("-",1).to_int()
@@ -310,26 +379,55 @@ func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={})->Dictio
 		st.thirst=maxi(0,int(st.thirst)-2) if hydrated else mini(100,int(st.thirst)+ (2 if temp>heat_limit+8 else 1))
 		st.cold=mini(100,int(st.cold)+_severity(cold_limit-temp)) if temp<cold_limit else maxi(0,int(st.cold)-2)
 		st.heat=mini(100,int(st.heat)+_severity(temp-heat_limit)) if temp>heat_limit else maxi(0,int(st.heat)-2)
-		var distress:=int(not fed)*3+int(not hydrated)*5+int(temp<cold_limit or temp>heat_limit)*4
+		# Sanitation exposure is explicitly tied to today's consumed source,
+		# actual absence of daily wash service and already-ill residents.
+		# The seven-day threshold prevents any single risky ration from
+		# instantly causing an outbreak. Actual washing is preventive only.
+		var had_illness:=int(st.illness_days)>0
+		var prior_strike:bool=st.tax_strike
+		var risky:bool=washed_ids!=null and water.exposed.has(id) and not washed.has(id)
+		st.sanitation_exposure=mini(EXPOSURE_LIMIT,int(st.sanitation_exposure)+1) if risky else maxi(0,int(st.sanitation_exposure)-2)
+		if had_illness:
+			st.illness_days=maxi(0,int(st.illness_days)-(2 if hydrated and not risky else 1))
+		elif risky and day-start_day>=EXPOSURE_ONSET and int(st.sanitation_exposure)>=EXPOSURE_ONSET:
+			var susceptibility:=clampi(25+5*(int(st.sanitation_exposure)-EXPOSURE_ONSET)+previous_ill*4+(15 if not adult else 0),0,160)
+			if _crisis_roll(id,day,"illness")<susceptibility:
+				st.illness_days=3+_crisis_roll(id,day,"duration")%5
+				st.sanitation_exposure=0
+		var distress:=int(not fed)*3+int(not hydrated)*5+int(temp<cold_limit or temp>heat_limit)*4+int(int(st.illness_days)>0)*2
 		st.wellbeing=_daily_wellbeing(int(st.wellbeing),distress,tax_percent if adult else 0)
 		# A care visit is a small comfort effect, never a cure. Even the
 		# largest visit cannot offset the minimum actual deprivation loss.
 		st.wellbeing=mini(100,int(st.wellbeing)+mini(int(civic_benefits.get(id,0)),2 if distress>0 else 3))
 		# Actual unmet necessities, not a presumed mental diagnosis, drive
 		# temporary voluntary withdrawal of work. No violent behavior.
-		var prior:bool=st.withholding
-		if not adult:st.withholding=false
-		elif prior:
-			st.withholding=not (int(st.hunger)<=2 and int(st.thirst)<=1 and int(st.cold)<=3 and int(st.heat)<=3)
-		else:st.withholding=(int(st.hunger)>=7+person_index%3 or int(st.thirst)>=4+person_index%3 or int(st.cold)>=8+person_index%3 or int(st.heat)>=8+person_index%3) and int(st.wellbeing)<=32+person_index%9
+		var prior_basic:bool=st.basic_withholding
+		if not adult:st.basic_withholding=false
+		elif prior_basic:
+			st.basic_withholding=not (int(st.hunger)<=2 and int(st.thirst)<=1 and int(st.cold)<=3 and int(st.heat)<=3)
+		else:st.basic_withholding=(int(st.hunger)>=7+person_index%3 or int(st.thirst)>=4+person_index%3 or int(st.cold)>=8+person_index%3 or int(st.heat)>=8+person_index%3) and int(st.wellbeing)<=32+person_index%9
+		# Only adults with real positive paid income tax may start a strike.
+		# A striking worker can remain on strike even when wages stop; reduce
+		# the rate or improve confidence to permit an independent return.
+		if not adult:st.tax_strike=false
+		elif prior_strike:st.tax_strike=tax_percent>40 and int(st.wellbeing)<65
+		else:st.tax_strike=tax_percent>=65 and taxed.has(id) and not st.basic_withholding and int(st.illness_days)==0 and int(st.wellbeing)<=50+_crisis_roll(id,0,"tolerance")%8 and _crisis_roll(id,day,"strike")<250
+		st.withholding=adult and (st.basic_withholding or st.tax_strike or int(st.illness_days)>0)
 		var cause:=_cause(id,st,day,families)
 		if not cause.is_empty():
-			st.death_day=day;st.cause=cause;st.withholding=false;st.sheltered=false
+			st.death_day=day;st.cause=cause;st.withholding=false;st.sheltered=false;st.basic_withholding=false;st.tax_strike=false;st.illness_days=0;st.sanitation_exposure=0
 			st.profession=str(_people[id].get("profession","")).left(80)
 			deaths.append(_death_row(id));continue
-		if bool(st.withholding)!=prior:
-			if st.withholding:starts.append(str(_people[id].display_name))
-			else:ends.append(str(_people[id].display_name))
+		var name:String=str(_people[id].display_name)
+		if bool(st.basic_withholding)!=prior_basic:
+			if st.basic_withholding:starts.append(name)
+			else:ends.append(name)
+		if bool(st.tax_strike)!=prior_strike:
+			if st.tax_strike:strike_starts.append(name)
+			else:strike_ends.append(name)
+		if (int(st.illness_days)>0)!=had_illness:
+			if int(st.illness_days)>0:ill_starts.append(name)
+			else:ill_ends.append(name)
 	var risks:Dictionary={"hunger":12,"thirst":3,"cold":7,"heat":7}
 	var labels:Dictionary={"hunger":"Prolonged hunger puts survival at risk. Provide food.", "thirst":"Danger: sustained lack of water can become fatal. Replenish water now.", "cold":"Danger: prolonged cold exposure. Build usable shelter and protect residents.", "heat":"Danger: prolonged extreme heat. Provide shelter and water."}
 	for field in risks:
@@ -337,8 +435,12 @@ func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={})->Dictio
 		for id in ids:current=maxi(current,int(states[id][field]))
 		if int(before[field])<int(risks[field]) and current>=int(risks[field]):
 			events.append(_append_event(day,"survival:"+str(field)+"_danger:"+str(day),labels[field]))
-	if not starts.is_empty():events.append(_append_event(day,"protest:start:"+str(day),"%d resident%s stopped work in protest over unmet basic needs: %s."%[starts.size(),"" if starts.size()==1 else "s",", ".join(starts)]))
-	if not ends.is_empty():events.append(_append_event(day,"protest:end:"+str(day),"%d resident%s returned to work after their basic needs improved: %s."%[ends.size(),"" if ends.size()==1 else "s",", ".join(ends)]))
+	if not starts.is_empty():events.append(_append_event(day,"protest:start:"+str(day),"%d resident%s withheld labor over unmet basic needs: %s."%[starts.size(),"" if starts.size()==1 else "s",_names(starts)]))
+	if not ends.is_empty():events.append(_append_event(day,"protest:end:"+str(day),"%d resident%s ended basic-needs work refusal: %s. Other obligations may still prevent work."%[ends.size(),"" if ends.size()==1 else "s",_names(ends)]))
+	if not ill_starts.is_empty():events.append(_append_event(day,"crisis:illness_start:"+str(day),"Sanitation illness: %d resident(s) became ill after sustained exposure: %s. Provide protected-source water and actual wash services."%[ill_starts.size(),_names(ill_starts)]))
+	if not ill_ends.is_empty():events.append(_append_event(day,"crisis:illness_end:"+str(day),"%d resident(s) recovered from sanitation illness: %s."%[ill_ends.size(),_names(ill_ends)]))
+	if not strike_starts.is_empty():events.append(_append_event(day,"crisis:strike_start:"+str(day),"%d adult worker(s) independently began a nonviolent income-tax strike at %d%%: %s."%[strike_starts.size(),tax_percent,_names(strike_starts)]))
+	if not strike_ends.is_empty():events.append(_append_event(day,"crisis:strike_end:"+str(day),"%d adult worker(s) ended their income-tax strike: %s. Other needs may still prevent work."%[strike_ends.size(),_names(strike_ends)]))
 	var food_stock:=0;var water_stock:=0
 	for resource in _food_ids:food_stock+=_stock.available(resource)
 	for resource in _water_ids:water_stock+=_stock.available(resource)
@@ -362,6 +464,15 @@ static func _cause(id:String,st:Dictionary,day:int,life)->String:
 	if life.age_days(id,day)>=int(life.people[id].lifespan_days):return "old age"
 	return ""
 
+# Full-session restore checks the actual OriginCoin owner, after both
+# ledgers pass their own validations. Nominal high tax alone is insufficient.
+func validate_tax_history(money)->bool:
+	for id in states:
+		if states[id].tax_strike and (money==null or not money.has_paid_tax(id)):return false
+	for event in _events:
+		if str(event.key).begins_with("crisis:strike_") and (money==null or not money.has_tax_history()):return false
+	return true
+
 func snapshot()->Dictionary:
 	return {"schema":SCHEMA,"families":families.snapshot(),"start_day":start_day,"last_day":last_day,"states":states.duplicate(true),"events":_events.duplicate(true),"ration_days":ration_days,"total_food":total_food,"total_water":total_water,"summary":last_summary.duplicate(true)}
 
@@ -381,6 +492,7 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 		candidate=raw
 	else:return false
 	var legacy:bool=candidate.get("schema")==1
+	var crisis_legacy:bool=legacy or candidate.get("schema")==2
 	if candidate.size()!=(9 if legacy else 10) or not _whole(candidate.get("schema"),1,SCHEMA) or not _whole(candidate.get("last_day"),maxi(0,completed_day-1),completed_day) or not _whole(candidate.get("start_day"),0,int(candidate.last_day)):return false
 	var first:=int(candidate.start_day);var day:=int(candidate.last_day)
 	if not _whole(candidate.get("ration_days"),0,day-first) or not _whole(candidate.get("total_food"),0,(day-first)*Families.MAX_LIVING) or not _whole(candidate.get("total_water"),0,(day-first)*Families.MAX_LIVING):return false
@@ -394,29 +506,37 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 	var ids:Array=next_families.people.keys();ids.sort()
 	for id in ids:
 		var st:Variant=candidate.states.get(id)
-		if not st is Dictionary or st.size()!=10:return false
+		if not st is Dictionary or st.size()!=(10 if crisis_legacy else 14):return false
+		if crisis_legacy:
+			st=st.duplicate(true)
+			st.basic_withholding=st.get("withholding",false);st.tax_strike=false;st.sanitation_exposure=0;st.illness_days=0
 		for field in ["hunger","thirst","cold","heat","wellbeing"]:
 			if not _whole(st.get(field),0,100):return false
 		if not st.get("withholding") is bool or not st.get("sheltered") is bool or not _whole(st.get("death_day"),-1,day) or not st.get("cause") is String or not st.get("profession") is String:return false
+		if not st.get("basic_withholding") is bool or not st.get("tax_strike") is bool or not _whole(st.get("sanitation_exposure"),0,EXPOSURE_LIMIT) or not _whole(st.get("illness_days"),0,ILLNESS_MAX_DAYS):return false
 		var dead:=int(st.death_day)>=0
 		var person:Dictionary=next_families.people[id]
 		var historical_day:=int(st.death_day) if dead else day
 		var expected_cause:=_cause(id,st,historical_day,next_families)
-		if not dead and st.withholding and not next_families.adult(id,day):return false
+		var adult:bool=next_families.adult(id,day)
+		if not adult and (st.withholding or st.basic_withholding or st.tax_strike):return false
+		if st.withholding!=(adult and (st.basic_withholding or st.tax_strike or int(st.illness_days)>0)):return false
+		if dead and (st.basic_withholding or st.tax_strike or int(st.illness_days)>0 or int(st.sanitation_exposure)>0):return false
 		if dead:
 			if int(st.death_day)<=first or int(st.death_day)<int(person.joined_day) or st.cause not in CAUSES or st.withholding or st.sheltered:return false
 			if st.profession!=str(person.get("profession","")).left(80):return false
 			if st.cause!=expected_cause:return false
 		elif not st.cause.is_empty() or not st.profession.is_empty() or not expected_cause.is_empty():return false
 		var copy:Dictionary=st.duplicate(true)
-		for field in ["hunger","thirst","cold","heat","wellbeing","death_day"]:copy[field]=int(copy[field])
+		for field in ["hunger","thirst","cold","heat","wellbeing","death_day","sanitation_exposure","illness_days"]:copy[field]=int(copy[field])
 		restored[id]=copy
 	var restored_events:Array=[];var keys:Dictionary={};var previous_day:=first
 	for row in candidate.events:
 		if not row is Dictionary or row.size()!=4 or not _whole(row.get("day"),previous_day,day) or int(row.day)<=first or row.get("kind")!="event" or not row.get("key") is String or not row.get("text") is String or row.text.is_empty() or row.text.length()>512:return false
 		var suffix:=":"+str(int(row.day))
 		var prefix:String=str(row.key).trim_suffix(suffix)
-		if str(row.key)!=prefix+suffix or prefix not in ["protest:start","protest:end","survival:food_shortage","survival:food_rations_restored","survival:water_shortage","survival:water_rations_restored","survival:hunger_danger","survival:thirst_danger","survival:cold_danger","survival:heat_danger"] or keys.has(row.key):return false
+		if str(row.key)!=prefix+suffix or prefix not in ["protest:start","protest:end","survival:food_shortage","survival:food_rations_restored","survival:water_shortage","survival:water_rations_restored","survival:hunger_danger","survival:thirst_danger","survival:cold_danger","survival:heat_danger","crisis:illness_start","crisis:illness_end","crisis:strike_start","crisis:strike_end"] or keys.has(row.key):return false
+		if crisis_legacy and prefix.begins_with("crisis:"):return false
 		keys[row.key]=true;previous_day=int(row.day)
 		restored_events.append({"key":row.key,"day":previous_day,"kind":"event","text":row.text})
 	var summary:Dictionary=candidate.summary.duplicate(true)
@@ -451,7 +571,7 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 	for change_day in change_days:
 		population_at+=int(changes[change_day])
 		population_totals.append(population_at)
-	var receipt_ids:Dictionary={};var counted_food:=0;var counted_water:=0
+	var receipt_ids:Dictionary={};var counted_food:=0;var counted_water:=0;var exposed_water_days:Array[int]=[]
 	var prefix:="survival:%s:"%str(_world.world_seed)
 	for id in production_data.reservations:
 		if not str(id).begins_with("survival:"):continue
@@ -462,18 +582,38 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 		if ration_day<=first or ration_day>day or str(id)!=_receipt(ration_day):return false
 		var receipt:Variant=production_data.reservations[id]
 		if not receipt is Dictionary or receipt.get("status")!="consumed" or not _whole(receipt.get("hour"),ration_day*24,ration_day*24) or not receipt.get("requirements") is Dictionary or receipt.requirements.is_empty():return false
-		var ration_food:=0;var ration_water:=0
+		var ration_food:=0;var ration_water:=0;var exposed:=false
 		for resource in receipt.requirements:
 			var amount:Variant=receipt.requirements[resource]
 			if not _whole(amount,1,Families.MAX_LIVING):return false
 			if resource in _food_ids:ration_food+=int(amount)
-			elif resource in _water_ids:ration_water+=int(amount)
+			elif resource in _water_ids:
+				ration_water+=int(amount)
+				if resource in EXPOSED_WATER_IDS:exposed=true
 			else:return false
 		var change_index:int=change_days.bsearch(ration_day,false)-1
 		var alive_before:int=population_totals[change_index] if change_index>=0 else 0
 		if ration_food>alive_before or ration_water>alive_before:return false
 		counted_food+=ration_food;counted_water+=ration_water;receipt_ids[id]=true
+		if exposed:exposed_water_days.append(ration_day)
 	if receipt_ids.size()!=int(candidate.ration_days) or counted_food!=int(candidate.total_food) or counted_water!=int(candidate.total_water):return false
+	# A resident cannot acquire exposure before their actual first eligible
+	# ration day. Shared receipt days give conservative upper bounds (not
+	# invented individual histories). After the last possibly risky ration,
+	# exposure falls at least two/day and illness at least one/day.
+	exposed_water_days.sort()
+	for person_id in restored:
+		var st:Dictionary=restored[person_id]
+		var opens:int=maxi(first,int(next_families.people[person_id].joined_day))
+		var eligible:int=exposed_water_days.size()-exposed_water_days.bsearch(opens,false)
+		var gap:int=day-int(exposed_water_days.back()) if eligible>0 else EXPOSURE_LIMIT+ILLNESS_MAX_DAYS
+		if int(st.sanitation_exposure)>mini(eligible,maxi(0,EXPOSURE_LIMIT-gap*2)):return false
+		if int(st.illness_days)>0 and (eligible<EXPOSURE_ONSET or int(st.illness_days)>maxi(0,ILLNESS_MAX_DAYS-gap)):return false
+	for event in restored_events:
+		if not str(event.key).begins_with("crisis:illness_"):continue
+		var through:int=exposed_water_days.bsearch(int(event.day),false)
+		if through<EXPOSURE_ONSET:return false
+		if str(event.key).begins_with("crisis:illness_start:") and int(exposed_water_days[through-1])!=int(event.day):return false
 	families=next_families;_people=families.people
 	states=restored;_events=restored_events;_ration_ids=receipt_ids
 	start_day=first;last_day=day;ration_days=receipt_ids.size();total_food=counted_food;total_water=counted_water;last_summary=summary

@@ -24,6 +24,7 @@ var area_box:VBoxContainer
 var area_task:OptionButton
 var area_pick:Button
 var area_send:Button
+var area_cancel_pending:Button
 var area_size:Label
 var area_control:Callable
 const AREA_ACTIONS:=["wood","stone","seeds","crops","herbs","animals"]
@@ -42,7 +43,7 @@ func _area_controls(col:Control)->void:
 	area_pick.toggled.connect(func(enabled):
 		area_selection(0,0)
 		if area_control.is_valid():area_control.call("choose" if enabled else "cancel",""))
-	area_send=Button.new();area_send.text="Send all idle citizens";area_send.custom_minimum_size.y=44;area_box.add_child(area_send)
+	area_send=Button.new();area_send.text="Queue area search";area_send.custom_minimum_size.y=44;area_box.add_child(area_send)
 	area_send.pressed.connect(func():
 		if not area_control.is_valid():return
 		var result:Dictionary=area_control.call("send",AREA_ACTIONS[area_task.selected])
@@ -50,6 +51,11 @@ func _area_controls(col:Control)->void:
 		if result.ok:
 			area_pick.set_pressed_no_signal(false);area_send.disabled=true
 		refresh())
+	area_cancel_pending=Button.new();area_cancel_pending.text="Cancel pending search orders";area_cancel_pending.custom_minimum_size.y=44;area_box.add_child(area_cancel_pending);area_cancel_pending.hide()
+	area_cancel_pending.pressed.connect(func():
+		if not area_control.is_valid():return
+		var result:Dictionary=area_control.call("cancel_pending","")
+		area_size.text=result.reason;refresh())
 	area_selection(0,0)
 	visibility_changed.connect(func():
 		if not visible and area_pick.button_pressed:area_pick.button_pressed=false)
@@ -137,10 +143,17 @@ func refresh()->void:
 	var v:Dictionary=provider.call() if provider.is_valid() else {}
 	boundary_ready=bool(v.get("ready",false))
 	area_box.visible=area_control.is_valid()
+	# Terrain selection is a read-only preview; keep it cancellable even
+	# while a world boundary is pending or the queue is full. The authoritative
+	# send command rejects any actual unavailable queue admission.
+	var pending:=int(v.get("pending_area_count",0))
+	area_cancel_pending.visible=area_box.visible and pending>0
+	area_cancel_pending.disabled=not bool(v.get("seed_search_ready",false))
+	area_cancel_pending.text="Cancel %d pending search order(s)"%pending
 	seed_search_button.visible=not area_box.visible and bool(v.get("seed_search",false));seed_search_button.disabled=not bool(v.get("seed_search_ready",false))
 	pasture_report.visible=seed_search_button.visible or area_box.visible
 	pasture_report.text=str(v.get("pasture_report",""))
-	if pasture_report.text.is_empty():pasture_report.text="Idle adults collect wood and stones. Other finds vary. Animals need a compatible pen within 1.5 km."
+	if pasture_report.text.is_empty():pasture_report.text="Queue distinct areas; idle adults share the work. Other finds vary. Animals need a compatible pen within 1.5 km and one active escort."
 	animal_search_button.visible=seed_search_button.visible;animal_search_button.disabled=seed_search_button.disabled
 	_farm_state=v.get("farms",{})
 	if field_panel!=null:field_panel.refresh()

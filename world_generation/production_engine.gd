@@ -57,6 +57,8 @@ func _receipt_capacity_available(required:int=1)->bool:
 func _receipt_available(id:String)->bool:
 	return _receipt_identity_available(id) and _receipt_capacity_available()
 
+func receipt_capacity_remaining()->int:return MAX_RECEIPTS-_external.size()-_reservations.size()
+
 func resource(id:String)->Dictionary:return catalog.resource(id)
 func recipe(id:String)->Dictionary:return catalog.recipe(id)
 func list_recipes(era:String="",workstation:String="")->Array[Dictionary]:return catalog.list_recipes(era,workstation)
@@ -94,6 +96,34 @@ func credit_external(id:String,quantity:int,receipt_id:String)->bool:
 	var req:Dictionary={};req[id]=quantity
 	if not _credit_fits(req):return _fail("Stock capacity exceeded")
 	_add(req);_external[receipt_id]={"resource":id,"quantity":quantity,"hour":clock}
+	return true
+
+## A newly completed bread-wheat field may supply grain and its actual
+## aboveground straw at the same day boundary. The farm owner computes the
+## weather-adjusted yield and owns all progression. No intermediary partial
+## stock is visible; this internal transaction cannot be invoked by UI.
+func commit_wheat_harvest(harvest_id:String,grain:int,straw:int)->bool:
+	if not _ready() or clock%24!=0:return _fail("Invalid crop harvest boundary")
+	var parts:=harvest_id.split(":")
+	if parts.size()!=4 or parts[0]!="farm" or not parts[1].is_valid_int() or not parts[2].begins_with("FIELD-CYCLE-") or parts[3]!="harvest":return _fail("Invalid wheat harvest receipt")
+	var serial:=parts[2].trim_prefix("FIELD-CYCLE-")
+	if serial.length()!=5 or not serial.is_valid_int() or int(serial)<1 or parts[2]!="FIELD-CYCLE-%05d"%int(serial):return _fail("Invalid wheat cycle identity")
+	var prefix:=harvest_id.trim_suffix(":harvest")
+	var seed:Dictionary=_reservations.get(prefix+":seed",{})
+	if seed.get("status")!="consumed" or not seed.get("requirements") is Dictionary or seed.requirements.size()!=1 or not _whole(seed.requirements.get("bread_wheat"),1,40000) or not _whole(seed.get("hour"),0,clock-1):return _fail("No exact consumed wheat planting stock")
+	var area:=int(seed.requirements.bread_wheat)
+	# Preserve 3 grain units/tile baseline and existing 0–50% weather-loss
+	# calibration; the farm validates the precise per-cycle weather history.
+	if grain<maxi(1,area*3/2) or grain>area*3 or straw!=grain/3:return _fail("Invalid wheat/straw quantity relationship")
+	var straw_id:=prefix+":straw"
+	if not _receipt_identity_available(harvest_id) or not _receipt_identity_available(straw_id):return _fail("Duplicate or invalid wheat harvest receipts")
+	if not _receipt_capacity_available(2 if straw>0 else 1):return _fail("Not enough receipt capacity for complete wheat harvest")
+	var req:Dictionary={"bread_wheat":grain}
+	if straw>0:req["bread_wheat_straw"]=straw
+	if not _valid_units(req) or not _credit_fits(req):return _fail("Wheat and straw must both fit owned stock capacity")
+	_add(req)
+	_external[harvest_id]={"resource":"bread_wheat","quantity":grain,"hour":clock}
+	if straw>0:_external[straw_id]={"resource":"bread_wheat_straw","quantity":straw,"hour":clock}
 	return true
 
 ## Atomic raw-water source acquisition into exclusive held ownership. No
@@ -197,6 +227,27 @@ func relocate_local_cargo(source_receipt:String,destination_receipt:String)->boo
 	_reservations[destination_receipt]={"status":"reserved","requirements":req.duplicate(true),"hour":clock}
 	_economy_revision+=1
 	return true
+
+## Reconcile a real regional cargo reservation atomically into its
+## surviving destination cache lot and immutable consumed spoilage receipt.
+## Available inventory remains unchanged; no charge can be applied twice.
+func settle_regional_cargo(source_receipt:String,destination_receipt:String,loss_receipt:String,lost:int)->bool:
+	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
+	if not source_receipt.begins_with("haul:cargo:") or not _reservations.has(source_receipt) or _reservations[source_receipt].status!="reserved":return _fail("Invalid or unavailable regional cargo receipt")
+	var req:Dictionary=_reservations[source_receipt].requirements
+	if not _valid_units(req) or req.size()!=1:return _fail("Regional cargo requires an exact single-resource lot")
+	var resource:String=req.keys()[0]
+	var total:int=int(req[resource])
+	if lost<0 or lost>total:return _fail("Invalid cargo spoilage quantity")
+	var delivered:=total-lost
+	if (delivered>0 and (not destination_receipt.begins_with("cache:") or not _receipt_identity_available(destination_receipt))) or (delivered==0 and not destination_receipt.is_empty()):return _fail("Invalid or duplicate regional destination receipt")
+	if (lost>0 and (loss_receipt!="haul:loss:"+source_receipt.trim_prefix("haul:cargo:") or not _receipt_identity_available(loss_receipt))) or (lost==0 and not loss_receipt.is_empty()):return _fail("Invalid or duplicate regional spoilage receipt")
+	var required:=(1 if delivered>0 else 0)+(1 if lost>0 else 0)
+	if not _receipt_capacity_available(required):return _fail("Production receipt limit reached; regional cargo retained")
+	_reservations[source_receipt].status="released"
+	if delivered>0:_reservations[destination_receipt]={"status":"reserved","requirements":{resource:delivered},"hour":clock}
+	if lost>0:_reservations[loss_receipt]={"status":"consumed","requirements":{resource:lost},"hour":clock}
+	_economy_revision+=1;return true
 
 func quote(recipe_id:String,workstation:String,techs:Array,era:String,workers:int=1,station_instance:String="")->Dictionary:
 	var r:=recipe(recipe_id);var reasons:Array[String]=[];var missing:Dictionary={}

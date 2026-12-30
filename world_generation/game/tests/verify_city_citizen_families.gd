@@ -154,6 +154,8 @@ func run()->void:
 	check(b.survival.pregnancy_count()==0 and b.survival.birth_count()==0 and b.survival.living_count()==30,"No births or pregnancies when actual spare shelter is absent")
 	# The previous survival schema has no historical birth or age records.
 	var legacy:Dictionary=b.survival.snapshot();legacy.erase("families");legacy.schema=1;legacy.summary.erase("births")
+	for st in legacy.states.values():
+		for field in Survival.CRISIS_FIELDS:st.erase(field)
 	var migrated:=Survival.new(b.world,b.stock,b.owner,b.camp)
 	check(migrated.restore(JSON.parse_string(JSON.stringify(legacy)),b.survival.last_day,b.stock.snapshot()) and migrated.birth_count()==0 and migrated.living_count()==30,"Schema 1 preserves actual prior population without inventing historical births")
 	print("CITY_CITIZEN_FAMILIES_QA checks=",tested," failures=",failed," births=",a.survival.birth_count()," first_birth=",birth_day," pregnant=",a.survival.pregnancy_count())

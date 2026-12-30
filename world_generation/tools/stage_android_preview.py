@@ -359,7 +359,13 @@ def main():
     ap.add_argument("--geometry-root",type=Path,help="Separate generated V1 geometry output root; all files must match committed overlay hashes exactly")
     ap.add_argument("--from-staged", action="store_true", help="Use local verified already-staged packs, not repo sources")
     ap.add_argument("--extra-natural-dir", type=Path, help="Local missing natural pack cache, only known bound filenames")
+    ap.add_argument("--optional-pack-root", type=Path, help="Explicit local JSON-only reference pack directory")
+    ap.add_argument("--optional-pack-lock", type=Path, help="Exact opt-in lock for reference packs; omitted means disabled")
     args = ap.parse_args()
+    if bool(args.optional_pack_root) != bool(args.optional_pack_lock):
+        ap.error("Both optional-pack-root and optional-pack-lock are required for explicit opt-in")
+    if args.optional_pack_lock and (not args.source_commit or args.manifest_only or args.from_staged):
+        ap.error("Optional packs require ordinary staging from an exact source commit; no prior-stage injection")
     if args.source_commit and not re.fullmatch(r"[a-f0-9]{40}",args.source_commit):
         ap.error("--source-commit requires a full Git SHA")
     root = args.repo_root.resolve()
@@ -371,11 +377,12 @@ def main():
     icons = manifest_icons(project)
     if args.manifest_only:
         # Initial workflow sparse checkout already includes exact runtime source/data dirs.
-        for pattern in sorted({"/" + x["repo_path"] for x in assets+icons} | ({"/"+x["geometry_repo_path"] for x in assets if x.get("geometry_repo_path")} if not args.geometry_root else set()) | ({"/"+p for p in geometry_evidence_paths(project)} if args.content_tier=="v1" else set())):
+        for pattern in sorted({"/world_generation/tools/optional_content_packs.py"} | {"/" + x["repo_path"] for x in assets+icons} | ({"/"+x["geometry_repo_path"] for x in assets if x.get("geometry_repo_path")} if not args.geometry_root else set()) | ({"/"+p for p in geometry_evidence_paths(project)} if args.content_tier=="v1" else set())):
             print(pattern)
         return
     if not args.output:
         ap.error("--output required for staging")
+    from optional_content_packs import compile_packs, OUTPUT_INDEX, DISABLED
     dest = args.output.resolve()
     if dest.exists():
         raise FileExistsError("Export stage directory must be new; will not overwrite")
@@ -407,6 +414,14 @@ def main():
             raise FileNotFoundError(f"Missing required runtime source {rel}")
     validate_refs(project, paths, assets+icons, overrides)
     data_size = sum((project / p).stat().st_size for p in paths if ".json" == p.suffix or p.suffix == ".gz")
+    optional_index = project / OUTPUT_INDEX
+    if optional_index.stat().st_size > 256 or read_json(optional_index) != DISABLED:
+        raise ValueError("Source optional content index must be the disabled canonical sentinel")
+    optional_raw, optional_receipt = (None,None)
+    if args.optional_pack_lock:
+        optional_raw, optional_receipt = compile_packs(project, args.optional_pack_root, args.optional_pack_lock,
+                                                       args.source_commit, args.content_tier)
+        data_size += len(optional_raw) - optional_index.stat().st_size
     if data_size > MAX_DATA_BYTES:
         raise ValueError("Runtime data budget exceeded")
     src_total = 0
@@ -456,6 +471,7 @@ def main():
             raise ValueError("Exact repository build cannot substitute uncommitted export harness files")
         files={str((project/rel).relative_to(root)):project/rel for rel in paths}
         files.update({item["repo_path"]:Path(item["_src"]) for item in assets+icons})
+        files["world_generation/tools/optional_content_packs.py"]=root/"world_generation/tools/optional_content_packs.py"
         if not args.geometry_root:
             files.update({item["geometry_repo_path"]:Path(item["_geometry"]) for item in assets if "_geometry" in item})
         elif args.content_tier=="v1":
@@ -494,6 +510,17 @@ def main():
         if re.fullmatch(r"game/ui/(?:exteriors|v1_build_cards)_[0-9]{2}\.webp", rel.as_posix()):
             prepare_exterior_import(dst)
         report["runtime_sources"].append(row)
+    if optional_receipt is not None:
+        report["optional_content"] = optional_receipt
+        row = next(row for row in report["runtime_sources"] if row["path"] == OUTPUT_INDEX.as_posix())
+        # Preserve exact Git provenance of the disabled source separately;
+        # external opt-in bytes are never represented as tracked source.
+        row["canonical_sha256"] = row["sha256"]
+        row["canonical_git_blob_sha1"] = row.pop("verified_git_blob_sha1")
+        (dest / OUTPUT_INDEX).write_bytes(optional_raw)
+        row.update({"sha256":sha256(dest/OUTPUT_INDEX),"bytes":len(optional_raw),"generated_external_reference_index":True})
+        if row["sha256"] != optional_receipt["index_sha256"]:
+            raise ValueError("Optional content index copy integrity failed")
     for item in assets+icons:
         dst = dest / item["target"]
         dst.parent.mkdir(parents=True, exist_ok=True)
@@ -546,6 +573,12 @@ def main():
     # runs unchanged; no auto gameplay, stock grants, remote connection or UI automation.
     config = dest / "project.godot"
     settings = config.read_text(encoding="utf-8")
+    if re.search(r"^config/optional_content_sha256=",settings,re.MULTILINE):
+        raise ValueError("Source project must not pre-enable an optional index")
+    if optional_receipt and optional_receipt["enabled_count"]:
+        settings=settings.replace("[application]\n",'[application]\nconfig/optional_content_sha256="'+optional_receipt["index_sha256"]+'"\n',1)
+        if 'config/optional_content_sha256="'+optional_receipt["index_sha256"]+'"' not in settings:
+            raise ValueError("Missing optional content export setting")
     if args.content_tier=="v1":
         if re.search(r"^config/v1_content_tier=",settings,re.MULTILINE):
             settings=re.sub(r"^config/v1_content_tier=.*$",'config/v1_content_tier="v1"',settings,flags=re.MULTILINE)

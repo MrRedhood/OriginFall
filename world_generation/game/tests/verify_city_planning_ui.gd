@@ -1,0 +1,113 @@
+extends SceneTree
+const Menu=preload("res://game/ui/world_menu_controller.tscn")
+const Camp=preload("res://tests/fixtures/confirm_camp.gd")
+const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
+var checks:=0
+var failures:=0
+func ck(ok:bool,message:String)->void:
+	checks+=1
+	if not ok:failures+=1;printerr("FAIL: "+message)
+func wait_until(p:Callable,ms:int)->bool:
+	var deadline:=Time.get_ticks_msec()+ms
+	while not p.call() and Time.get_ticks_msec()<deadline:await create_timer(.05).timeout
+	return p.call()
+func center(scene,geo:Array)->bool:
+	var xy:Array=scene.world.local_xy(geo[0],geo[1])
+	scene.target.x=xy[0];scene.target.z=xy[1]
+	scene._camera_input_dirty=true;scene._flush_camera_input()
+	await process_frame
+	return await wait_until(func():return scene._economy_settled(),30000)
+func _initialize()->void:call_deferred("run")
+func run()->void:
+	root.size=Vector2i(960,600)
+	var controller=Menu.instantiate();root.add_child(controller);current_scene=controller
+	await process_frame
+	controller.menu.show_play();controller.menu.seed_editor.text="20261227"
+	if controller.storage.save_exists(20261227):printerr("FAIL: Test requires isolated data");quit(1);return
+	controller.menu._start_new()
+	var scene=controller.world
+	ck(scene!=null and await wait_until(func():return scene.workshop!=null and scene.workshop.ready and scene.camp_picker!=null,60000),"Actual city ready")
+	if scene==null or scene.camp_picker==null:quit(1);return
+	ck(is_instance_valid(scene.planning_panel) and is_instance_valid(scene.hud_layout._planning_button) and not scene.hud_layout._planning_button.visible,"Planning cannot interrupt camp arrival")
+	ck(await Camp.place(self,scene),"Actual camp placement")
+	scene.living.game_speed=0.0
+	ck(await wait_until(func():return scene._economy_settled() and scene.settler_view.actors.size()==30 and scene.settler_view._arriving.is_empty(),90000),"Real thirty-person settled city")
+	if failures:controller.queue_free();await process_frame;quit(1);return
+	var w=scene.workshop
+	var day:int=scene._current_game_day()
+	var definition:Dictionary=w.construction.definition("BLD-000003")
+	var stock:Dictionary={}
+	for phase in definition.stages:
+		for id in phase.materials:stock[id]=int(stock.get(id,0))+int(phase.materials[id])*4
+	for id in stock:ck(w.production.credit_external(str(id),int(stock[id]),"test:planning-ui:"+str(id)),"Finite labeled site supplies")
+	var placed:Dictionary={}
+	var camp:Array=w.camp.point
+	for radius in [8.0,12.0,16.0,22.0,28.0,34.0,42.0,48.0]:
+		for i in 24:
+			var angle:=float(i)*TAU/24.0
+			var point:Array=scene.world.geodesic(camp[0],camp[1],cos(angle)*radius,sin(angle)*radius)
+			var result:Dictionary=scene._workshop_command({"api":1,"action":"place","definition_id":"BLD-000003","lat":point[0],"lon":point[1],"orientation_deg":0,"accept_conditional":true})
+			if result.get("ok",false):placed=result.instance;break
+		if not placed.is_empty():break
+	ck(not placed.is_empty() and placed.has("tiles"),"Actual paid-requirements shelter plan for source")
+	if placed.is_empty():controller.queue_free();await process_frame;quit(1);return
+	var bounds:Dictionary=placed.tiles
+	var geo_a:Array=scene.world.from_global_meters(float(bounds.x)+.1,float(bounds.z)+.1)
+	var geo_b:Array=scene.world.from_global_meters(float(bounds.x+bounds.width)-.1,float(bounds.z+bounds.depth)-.1)
+	var hud=scene.hud_layout
+	ck(hud._planning_button.visible,"Actual mobile planning control after camp")
+	hud._planning_button.pressed.emit();var panel=scene.planning_panel
+	ck(panel.visible and not scene.virtual_benchmark.visible,"Real Plan button opens tool and shelters benchmarking UI")
+	root.size=Vector2i(640,320)
+	for i in 6:await process_frame
+	ck(Rect2(Vector2.ZERO,scene.ui_root.size).grow(1).encloses(panel.get_global_rect()) and panel.position.x>=200,"Compact side panel remains in bounds with camera lane")
+	ck(panel._copy_first.custom_minimum_size.y*Geometry.window_from_local(panel._copy_first).y.length()>=47.5 and panel._review.custom_minimum_size.y*Geometry.window_from_local(panel._review).y.length()>=47.5,"Actual scaled mobile planning touch target sizes")
+	ck(await center(scene,geo_a),"Camera moved to source first corner")
+	panel._copy_first.pressed.emit()
+	ck(await center(scene,geo_b),"Camera moved to opposite source corner")
+	panel._copy_second.pressed.emit()
+	ck(panel._layout.get("rows",[]).size()==1,"Actual camera controls capture exact single source footprint")
+	if panel._layout.is_empty():controller.queue_free();await process_frame;quit(1);return
+	panel._rotate.pressed.emit()
+	ck(panel._rotation==90,"Real rotation control updates plan")
+	var before_count:int=w.construction.instance_count(true)
+	var before_stock:Dictionary=w.production.inventory_snapshot()
+	var success:=false
+	for radius in [18.0,28.0,42.0,60.0,78.0]:
+		for i in 12:
+			var angle:=float(i)*TAU/12.0
+			var point:Array=scene.world.geodesic(camp[0],camp[1],cos(angle)*radius,sin(angle)*radius)
+			if not await center(scene,point):continue
+			panel._review.pressed.emit()
+			if panel._quote.get("pending",false):await wait_until(func():return not panel._quote.get("pending",false),4000)
+			if panel._quote.get("ok",false):success=true;break
+		if success:break
+	ck(success,"Actual reviewed legal paste destination")
+	if not success:controller.queue_free();await process_frame;quit(1);return
+	var rows:Array=panel._quote.rows
+	ck(scene.site_footprint.current.get("blueprint",[])==rows and scene.site_footprint._strip_markers.size()>=rows.size(),"Trusted multi-footprint terrain preview rendered")
+	ck(w.construction.instance_count(true)==before_count and w.production.inventory_snapshot()==before_stock,"Review never copies ownership, stock or built progress")
+	var oversized:Array=[]
+	for i in 25:oversized.append(rows[0])
+	ck(not scene.site_footprint.show_blueprint(scene.world,oversized,scene.day) and scene.site_footprint.current.is_empty(),"Strict 24-outline cap")
+	panel._review.pressed.emit()
+	if panel._quote.get("pending",false):await wait_until(func():return not panel._quote.get("pending",false),4000)
+	if panel._accept.visible:panel._accept.button_pressed=true
+	panel._confirm.pressed.emit()
+	ck(w.construction.instance_count(true)==before_count+1 and w.production.inventory_snapshot()==before_stock,"Actual paste creates one ordinary planned structure; no duplicated materials")
+	ck(w.construction.get_instance(str(placed.id))==placed,"Source structure unchanged")
+	ck(scene.city_journal.entries.any(func(e):return str(e.text).contains("district sites")),"Ordinary city journal records actual district plan")
+	ck(scene.site_footprint.current.is_empty(),"Confirmation clears preview")
+	panel._overlay_refresh.pressed.emit()
+	ck(panel._overlay_cells.size()==81 and panel._overlay_summary.text.contains("9 × 9"),"Actual bounded service coverage grid")
+	ck(scene.planning_coverage_mesh.visible and scene.planning_coverage_mesh.triangles==324 and scene.planning_coverage_mesh.samples==181,"Single actual terrain-following 81-cell world overlay with shared bounded samples")
+	var overlay:Dictionary=w.planning_coverage(scene._planning_point(),"water",scene._current_game_day())
+	var bad_overlay:Dictionary=overlay.duplicate(true);bad_overlay.cells.append(overlay.cells[0])
+	ck(not scene.planning_coverage_mesh.show_coverage(scene.world,bad_overlay,scene.day) and not scene.planning_coverage_mesh.visible,"Oversized world overlay rejected without geometry")
+	panel._overlay_refresh.pressed.emit()
+	ck(scene.planning_coverage_mesh.visible,"Refresh restores only valid actual coverage")
+	panel.close_panel()
+	ck(not panel.visible and not scene.planning_coverage_mesh.visible and scene.site_footprint.current.is_empty(),"Close clears footprint and coverage and restores world")
+	ck(w.production.audit().valid and w.living_population()==30,"Population and production conserved")
+	print("CITY_PLANNING_UI_QA checks=",checks," failures=",failures)
+	controller.queue_free();await process_frame;await process_frame;quit(1 if failures else 0)

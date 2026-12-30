@@ -4,6 +4,9 @@ extends RefCounted
 const Calendar=preload("res://game/scripts/settlement_calendar.gd")
 const MAX_ENTRIES:=96
 const MAX_PROJECTS:=128
+const TAX_DECISION_ID:="policy:tax"
+const TAX_DECISION_NAME:="Tax pressure"
+const TAX_DECISION_COOLDOWN:=30
 var entries:Array=[]
 var pending:Dictionary={}
 var seen:Dictionary={}
@@ -46,7 +49,7 @@ func observe_projects(day:int,needs:Dictionary,construction)->void:
 		if status in ["complete","cancelled"]:
 			record(day,str(tracked[id])+" "+("completed." if status=="complete" else "cancelled."),"result")
 			tracked.erase(id)
-	if not pending.is_empty():
+	if not pending.is_empty() and not is_tax_pending():
 		var state:Dictionary=construction.get_instance(str(pending.id))
 		if state.is_empty() or state.get("status") not in ["planned","building","repairing"] or int(state.get("crew",0))>0:
 			record(day,str(pending.name)+" no longer needs a crew decision.","result")
@@ -56,18 +59,57 @@ func observe_projects(day:int,needs:Dictionary,construction)->void:
 		if row.get("kind")!="project" or row.get("title")!="Awaiting crew":continue
 		var id:String=str(row.id)
 		if seen.has(id) and day-int(seen[id])<30:continue
-		if seen.size()>=MAX_PROJECTS and not seen.has(id):
-			var oldest:=str(seen.keys()[0]);seen.erase(oldest)
-		seen[id]=day
+		_remember(id,day)
 		pending={"id":id,"name":str(row.name).left(120),"day":day}
 		record(day,"Decision: "+pending.name+" needs a construction crew.","decision")
 		break
+
+# Policy and construction proposals share a bounded journal, not a new
+# economic authority. The historical pending schema stays exactly three fields.
+func _remember(id:String,day:int)->void:
+	if seen.size()>=MAX_PROJECTS and not seen.has(id):
+		var oldest:=str(seen.keys()[0]);seen.erase(oldest)
+	seen[id]=day
+
+func is_tax_pending()->bool:
+	return str(pending.get("id",""))==TAX_DECISION_ID
+
+static func tax_pressure(active:bool,rate:int,wellbeing:float)->bool:
+	return active and rate>=50 and rate<=100 and is_finite(wellbeing) and wellbeing>=0.0 and wellbeing<=60.0
+
+func observe_tax_pressure(day:int,active:bool,rate:int,wellbeing:float)->void:
+	if day<0:return
+	var pressure:=tax_pressure(active,rate,wellbeing)
+	if is_tax_pending():
+		if not pressure:
+			record(day,"Tax pressure no longer meets the policy review threshold.","result")
+			pending={}
+		return
+	if not pending.is_empty() or not pressure:return
+	if seen.has(TAX_DECISION_ID) and day-int(seen[TAX_DECISION_ID])<TAX_DECISION_COOLDOWN:return
+	_remember(TAX_DECISION_ID,day)
+	pending={"id":TAX_DECISION_ID,"name":TAX_DECISION_NAME,"day":day}
+	record(day,"Decision: %d%% income tax and %.1f/100 wellbeing. Review the tax policy."%[rate,wellbeing],"decision")
+
+# The caller has already validated the real money owner and submitted its
+# normal tax command. Only that accepted result may be reported as a change.
+func resolve_tax(day:int,choice:String,result:Dictionary,old_rate:int,new_rate:int)->void:
+	if not is_tax_pending() or choice not in ["relief","retain","defer"]:return
+	if choice=="relief":
+		if not bool(result.get("ok",false)) or old_rate<50 or old_rate>100 or new_rate!=old_rate-10:
+			record(day,"Tax adjustment refused: "+str(result.get("reason","Policy boundary changed")),"result")
+			return
+		record(day,"Tax pressure: income tax reduced from %d%% to %d%%; effective next game day."%[old_rate,new_rate],"result")
+	elif choice=="retain":record(day,"Tax pressure: player retained the current %d%% tax policy."%old_rate,"result")
+	else:record(day,"Tax pressure: player postponed the tax decision.","result")
+	_remember(TAX_DECISION_ID,day)
+	pending={}
 
 func track_project(id:String,name:String)->void:
 	if not id.is_empty() and tracked.size()<MAX_PROJECTS:tracked[id]=name.left(120)
 
 func resolve(day:int,choice:String,result:Dictionary)->void:
-	if pending.is_empty():return
+	if pending.is_empty() or is_tax_pending():return
 	var name:String=str(pending.name)
 	if choice=="defer":
 		record(day,name+": player postponed the crew decision.","result")
@@ -102,6 +144,7 @@ static func valid_snapshot(raw:Variant,day:int)->bool:
 	if not raw.pending.is_empty():
 		var p:Dictionary=raw.pending
 		if p.size()!=3 or not p.get("id") is String or p.id.length()>64 or not p.get("name") is String or p.name.length()>120 or not _integer(p.get("day"),0,day) or not raw.seen.has(p.id):return false
+		if p.id.begins_with("policy:") and (p.id!=TAX_DECISION_ID or p.name!=TAX_DECISION_NAME or int(raw.seen[p.id])!=int(p.day)):return false
 	return true
 
 func restore(raw:Dictionary,day:int)->bool:
