@@ -142,10 +142,11 @@ func run()->void:
 		# Inject only a completed pen into the construction fixture. The terrain,
 		# stock, resident, admission, search and building operation checks are real.
 		var yard:Array=w.geodesic(stray_site.lat,stray_site.lon,48,0)
-		var pen:Dictionary={"id":"test_pen","definition_id":"PBL-000104","status":"complete","condition":1000,"plot_width":10,"plot_depth":10,"lat":yard[0],"lon":yard[1]}
+		var pen:Dictionary={"id":"test_pen","definition_id":"PBL-000104","status":"complete","condition":10000,"plot_width":10,"plot_depth":10,"lat":yard[0],"lon":yard[1]}
 		ui_session.construction._records[pen.id]=pen
-		ck(not ui_session.construction.is_operational(pen.id),"Empty completed pasture is inactive")
+		ck(ui_session.construction.structurally_ready(pen.id) and not ui_session.construction.is_operational(pen.id),"Empty completed pasture is inactive")
 		var queued:Dictionary=ui_session.search_wild_animals(stray_site.lat,stray_site.lon,0)
+		print("PASTURE_QUEUE ",queued)
 		ck(queued.ok and ui_life.entities.size()==before,"Selected wilderness cell queues a search only")
 		var citizen:String=ui_session.survival.workforce_residents()[0].entity_id
 		ui_session._pasture_shift(1,[],[])
@@ -158,11 +159,14 @@ func run()->void:
 		pen.condition=0
 		ui_session._pasture_shift(3,[citizen],[])
 		ck(ui_life.entities.size()==before and not ui_life.managed_receipts.has(stray_site.receipt),"Interrupted return leaves the pasture empty")
-		pen.condition=1000
+		pen.condition=10000
 		ui_session.pasture_trip=saved_trip
 		ui_session._pasture_shift(3,[citizen],[])
 		ck(ui_session.construction.is_operational(pen.id) and ui_life.entities.size()==before+1 and ui_life.managed_receipts.has(stray_site.receipt),"Only completed citizen escort activates pasture")
 		ck(ui_session.production.inventory_snapshot()==stock_before,"No inventory minted")
+		ui_session.pasture_trip=saved_trip.duplicate(true)
+		ui_session._pasture_shift(4,[citizen],[])
+		ck(ui_life.entities.size()==before+1,"Already escorted site cannot deliver twice")
 		var restored_life:=Ecology.new()
 		ck(restored_life.initialize(w,Plants.new(w.world_seed),null,false) and restored_life.restore(ui_life.snapshot()) and restored_life.pasture_count(pen)==1,"Delivered animal and home survive reload")
 		ui_session.construction._records.erase(pen.id)
