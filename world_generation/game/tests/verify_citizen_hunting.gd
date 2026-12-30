@@ -119,7 +119,7 @@ func check_named_hunt(w)->void:
 	check(not career.record_hunt(day,true,e.hunting_state),"No invented hunt without actual attempt")
 	var result:Dictionary=e.advance_citizen_hunt(camp,owner,stock,["stone_tools"],"Stone Age",day,0,2)
 	check(result.ok,"Actual procedural hunt performed")
-	check(career.record_hunt(day,true,e.hunting_state) and career.advance_day(day,registry,null,null).ok,"Named actual hunting receipt recorded")
+	check(career.record_hunt(day,true,e.hunting_state) and career.authorize_water(day,0).is_empty() and career.record_water(day,null) and career.advance_day(day,registry,null,null).ok,"Named actual hunting receipt recorded")
 	registry.day=day
 	check(career.view().current_counts.hunter==2 and stock.audit().valid,"Two actual distinct hunters; physical stock conserved")
 	var saved:Dictionary=career.snapshot()

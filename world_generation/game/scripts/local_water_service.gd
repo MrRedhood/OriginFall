@@ -16,6 +16,8 @@ const MAX_EVAP_PER_DAY:=2
 const FELT_WATER:=2
 const REACH_M:=160.0
 const MAX_TRANSFER:=10
+const MAX_STAFFED_WORKERS:=32
+const WATER_IDS:=["potable_water","spring_water","well_water","river_freshwater","stream_freshwater","lake_freshwater","rainwater","desalinated_water"]
 const MAX_BASINS:=1024
 const MAX_DELIVERIES:=10000
 const MAX_ACTIVE_DELIVERIES:=64
@@ -38,6 +40,8 @@ var collections:Dictionary={}
 var deliveries:Dictionary={}
 var felt_receipts:Dictionary={}
 var collection_serial:=0
+var staffed_day:=-1
+var _staffed_assignments:Array[Dictionary]=[]
 var delivery_serial:=0
 var active_delivery_ids:Array[String]=[]
 var _restore_proof:Dictionary={}
@@ -155,6 +159,7 @@ func _step_basin(id:String,day:int)->void:
 func _local_land_route(a:Array,b:Array,day:int)->bool:
 	var distance:float=world.distance_m(a[0],a[1],b[0],b[1])
 	if not is_finite(distance) or distance>REACH_M:return false
+	if world.has_method("valid_location") and (not world.valid_location(a[0],a[1]) or not world.valid_location(b[0],b[1])):return false
 	var dl:=fposmod(float(b[1])-float(a[1])+PI,TAU)-PI
 	var bearing:=atan2(sin(dl)*cos(float(b[0])),cos(float(a[0]))*sin(float(b[0]))-sin(float(a[0]))*cos(float(b[0]))*cos(dl))
 	# Bounded dry-route assessment for manual local hauling, not a general
@@ -162,7 +167,7 @@ func _local_land_route(a:Array,b:Array,day:int)->bool:
 	var segments:=maxi(1,ceili(distance/10.0))
 	for i in range(segments+1):
 		var stride:=distance*float(i)/segments
-		var p:Array=world.geodesic(a[0],a[1],stride*sin(bearing),stride*cos(bearing))
+		var p:Array=[lerpf(a[0],b[0],float(i)/segments),lerpf(a[1],b[1],float(i)/segments)] if world.has_method("virtual_contract") else world.geodesic(a[0],a[1],stride*sin(bearing),stride*cos(bearing))
 		var sample:Dictionary=world.sample(p[0],p[1],180+day)
 		var cost:float=sample.get("travel_cost",INF)
 		if sample.get("water","unknown")!="none" or not is_finite(cost) or cost>4.0 or "steep terrain" in sample.get("hazards",[]):return false
@@ -211,11 +216,14 @@ func basin_quote(id:String,lat:float,lon:float,day:int)->Dictionary:
 	return {"ok":true,"instance_id":id,"resource_id":RESOURCE,"available":available,"capacity":BASIN_CAPACITY,"potable":false}
 
 func collect(id:String,units:int,lat:float,lon:float,day:int,request_serial:int)->Dictionary:
+	return _collect(id,units,lat,lon,day,request_serial,"")
+
+func _collect(id:String,units:int,lat:float,lon:float,day:int,request_serial:int,worker_id:String)->Dictionary:
 	if request_serial<1 or request_serial>MAX_COLLECTIONS:return _fail("Invalid collection serial")
 	var key:="manual:"+str(request_serial)
 	if collections.has(key):
 		var old:Dictionary=collections[key]
-		if old.instance_id!=id or int(old.units)!=units:return _fail("Conflicting collection replay")
+		if old.instance_id!=id or int(old.units)!=units or old.get("worker_id","")!=worker_id:return _fail("Conflicting collection replay")
 		var result:=old.duplicate(true);result.ok=true;result.replayed=true;return result
 	if request_serial!=collection_serial+1 or units<1 or units>MAX_TRANSFER:return _fail("Invalid collection quantity or order")
 	var q:=basin_quote(id,lat,lon,day)
@@ -225,8 +233,81 @@ func collect(id:String,units:int,lat:float,lon:float,day:int,request_serial:int)
 		return _fail("Production destination cannot accept collection")
 	var b:Dictionary=basins[id];b.remaining-=units;b.collected+=units
 	var row={"request_id":key,"receipt_id":receipt_id,"instance_id":id,"resource_id":RESOURCE,"units":units,"day":day,"production_hour":int(production.clock)}
+	if not worker_id.is_empty():row.worker_id=worker_id
 	collections[key]=row;collection_serial=request_serial
 	var result:=row.duplicate(true);result.ok=true;result.replayed=false;return result
+
+func _worker_id_ok(id:Variant)->bool:
+	if not id is String or id.is_empty() or id.length()>128:return false
+	for c in id:
+		if not c in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:_-":return false
+	return true
+
+func staffed_assignments(day:int)->Array[Dictionary]:
+	return _staffed_assignments.duplicate(true) if day==staffed_day else []
+
+func staffed_receipt(receipt_id:String)->Dictionary:
+	var prefix:=_collection_id(0).trim_suffix("0")
+	if not receipt_id.begins_with(prefix):return {}
+	var suffix:=receipt_id.substr(prefix.length())
+	if not suffix.is_valid_int() or suffix.length()>8:return {}
+	var serial:=int(suffix)
+	if serial<1 or serial>MAX_COLLECTIONS or receipt_id!=_collection_id(serial):return {}
+	var row:Dictionary=collections.get("manual:"+str(serial),{})
+	if not row.has("worker_id"):return {}
+	return {"day":int(row.day),"entity_id":str(row.worker_id),"building_id":str(row.instance_id),"units":int(row.units),"receipt_id":str(row.receipt_id)}
+
+func _staffed_result(day:int,replayed:bool)->Dictionary:
+	var rows:=staffed_assignments(day)
+	var units:=0
+	for row in rows:units+=int(row.units)
+	return {"ok":true,"day":day,"assignments":rows,"collected":units,"replayed":replayed}
+
+func collect_for_workers(day:int,worker_ids:Array,lat:float,lon:float,target_units:int)->Dictionary:
+	# Only the session's daily named-work authority may supply admitted free
+	# workers. No citizen is hired, moved or assigned by this utility owner.
+	# One bounded raw-water shift per person; physical stock and receipts are
+	# exactly shared with manual basin collection and felt service.
+	if not _boundary(day) or day<1 or not _pos(lat,lon) or target_units<0 or target_units>production.MAX_STOCK or worker_ids.size()>MAX_STAFFED_WORKERS:return _fail("Invalid staffed collection boundary")
+	var seen:Dictionary={}
+	for id in worker_ids:
+		if not _worker_id_ok(id) or seen.has(id):return _fail("Invalid or duplicate water worker")
+		seen[id]=true
+	if staffed_day==day:
+		for row in _staffed_assignments:
+			if not seen.has(row.entity_id):return _fail("Conflicting staffed collection replay")
+		return _staffed_result(day,true)
+	if staffed_day>day:return _fail("Stale water collection shift")
+	staffed_day=day;_staffed_assignments.clear()
+	var owned:=0
+	for id in WATER_IDS:
+		if production.catalog.has_resource(id):owned+=production.available(id)
+	var needed:=maxi(0,target_units-owned)
+	if needed==0 or worker_ids.is_empty():return _staffed_result(day,false)
+	# Preselect sites once. Tie breaks use stable construction IDs; no scan
+	# of all terrain or creation of a groundwater source. This is a bounded
+	# abstract round-trip from the authoritative settlement, not NPC travel.
+	var candidates:Array[String]=[]
+	var ids:Array=basins.keys();ids.sort()
+	for id in ids:
+		var q:=basin_quote(str(id),lat,lon,day)
+		if q.ok and _local_land_route([lat,lon],_basin_pos(str(id)),day):candidates.append(str(id))
+		if candidates.size()>=MAX_STAFFED_WORKERS:break
+	var index:=0
+	for worker in worker_ids:
+		if needed<=0 or collection_serial>=MAX_COLLECTIONS:break
+		while index<candidates.size():
+			var id:=candidates[index]
+			var q:=basin_quote(id,lat,lon,day)
+			if not q.ok:index+=1;continue
+			var units:=mini(MAX_TRANSFER,mini(needed,int(q.available)))
+			var result:=_collect(id,units,lat,lon,day,collection_serial+1,worker)
+			if not result.ok:return _staffed_result(day,false)
+			_staffed_assignments.append({"entity_id":worker,"building_id":id,"units":units,"receipt_id":result.receipt_id})
+			needed-=units
+			break
+		if index>=candidates.size():break
+	return _staffed_result(day,false)
 
 func _incoming(id:String)->int:
 	var units:=0
@@ -307,7 +388,7 @@ func finish_felt(job_id:String,accepted:bool)->void:
 		stations[receipt.station].remaining+=int(receipt.units);felt_receipts.erase(job_id)
 
 func snapshot()->Dictionary:
-	return {"schema":SCHEMA,"rules":"finite_local_rawwater_felt_v1","seed":str(world.world_seed),"clock":clock,"pending":pending,"pending_ids":pending_ids.duplicate(),"cursor":cursor,"basins":basins.duplicate(true),"stations":stations.duplicate(true),"collections":collections.duplicate(true),"collection_serial":collection_serial,"deliveries":deliveries.duplicate(true),"delivery_serial":delivery_serial,"felt_receipts":felt_receipts.duplicate(true)}
+	return {"schema":SCHEMA,"rules":"finite_local_rawwater_felt_v1","seed":str(world.world_seed),"clock":clock,"pending":pending,"pending_ids":pending_ids.duplicate(),"cursor":cursor,"basins":basins.duplicate(true),"stations":stations.duplicate(true),"collections":collections.duplicate(true),"collection_serial":collection_serial,"staffed_day":staffed_day,"deliveries":deliveries.duplicate(true),"delivery_serial":delivery_serial,"felt_receipts":felt_receipts.duplicate(true)}
 
 func _felt_proof(raw:Dictionary)->Variant:
 	# Preflight only against exact restored production jobs. Full local source,
@@ -373,6 +454,8 @@ func restore(s:Dictionary)->bool:
 	var proof:Variant=_felt_proof(s)
 	if proof==null:return false
 	var today:int=int(s.clock);var upper_day:=today+(1 if s.pending else 0)
+	if not _whole(s.get("staffed_day",-1),-1,today) or s.get("staffed_day",-1)==0:return false
+	var saved_staffed_day:int=int(s.get("staffed_day",-1));var saved_assignments:Array[Dictionary]=[];var staff_seen:Dictionary={};var staff_seen_day:=-1
 	if upper_day>construction.current_day():return false
 	var basin_collect:Dictionary={};var basin_dispatch:Dictionary={};var basin_return:Dictionary={}
 	var station_deliver:Dictionary={};var station_spent:Dictionary={};var station_incoming:Dictionary={};var station_references:Dictionary={}
@@ -412,6 +495,12 @@ func restore(s:Dictionary)->bool:
 		if not r is Dictionary or r.get("request_id")!=id or r.get("receipt_id")!=_collection_id(n) or r.get("resource_id")!=RESOURCE or not s.basins.has(r.get("instance_id")) or not _whole(r.get("units"),1,MAX_TRANSFER):return false
 		if not _whole(r.get("day"),int(s.basins[r.instance_id].registered_day)+1,today) or int(r.day)<previous_day or r.get("production_hour")!=int(r.day)*24:return false
 		previous_day=int(r.day)
+		if r.has("worker_id"):
+			if not _worker_id_ok(r.worker_id) or int(r.day)>saved_staffed_day:return false
+			if staff_seen_day!=int(r.day):staff_seen_day=int(r.day);staff_seen.clear()
+			if staff_seen.has(r.worker_id) or staff_seen.size()>=MAX_STAFFED_WORKERS:return false
+			staff_seen[r.worker_id]=true
+			if int(r.day)==saved_staffed_day:saved_assignments.append({"entity_id":str(r.worker_id),"building_id":str(r.instance_id),"units":int(r.units),"receipt_id":str(r.receipt_id)})
 		if not external.has(r.receipt_id):return false
 		var ext:Dictionary=external[r.receipt_id]
 		if ext.resource!=RESOURCE or ext.quantity!=r.units or ext.hour!=r.production_hour:return false
@@ -492,6 +581,7 @@ func restore(s:Dictionary)->bool:
 	for id in deliveries:
 		if deliveries[id].status in ["in_transit","waiting"]:active_delivery_ids.append(id)
 	active_delivery_ids.sort()
+	staffed_day=saved_staffed_day;_staffed_assignments=saved_assignments
 	collection_serial=int(s.collection_serial);delivery_serial=int(s.delivery_serial);clock=today;pending=bool(s.pending);cursor=int(s.cursor);pending_ids.assign(s.pending_ids);_restore_proof={}
 	return true
 

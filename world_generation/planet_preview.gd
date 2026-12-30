@@ -1351,6 +1351,11 @@ func _visible_region_status()->String:
 	if workshop!=null and workshop.education!=null:
 		var study:Dictionary=workshop.education.view();summary+="\n\nEducation • last day %d"%int(study.day)
 		for tier in study.tiers:summary+="\n%s: %d attending, %d graduated"%[str(tier).capitalize(),int(study.tiers[tier].attending),int(study.tiers[tier].graduates)]
+	if workshop!=null and workshop.water_service!=null:
+		var shifts:Array=workshop.water_service.staffed_assignments(workshop.water_service.clock)
+		var volume:=0
+		for shift in shifts:volume+=int(shift.units)
+		summary+="\n\nRainwater collection: %d active collectors · %d actual raw water units moved today."%[shifts.size(),volume]
 	if workshop!=null and workshop.civic!=null:
 		var care:Dictionary=workshop.civic.view()
 		summary+="\n\nSupportive care: %d actual visits · %d staffed workplaces · %d lifetime clinic / %d hospital visits."%[int(care.visits_today),care.staff.size(),int(care.total_clinic_visits),int(care.total_hospital_visits)]
@@ -1845,6 +1850,13 @@ func _city_journal_tick()->void:
 			for event in workshop.careers.report_since(prior_day):city_journal.record(int(event.day),str(event.text),"event")
 		if workshop.civic!=null:
 			for event in workshop.civic.report_since(prior_day):city_journal.record(int(event.day),str(event.text),"event")
+		if workshop.water_service!=null:
+			var collectors:Array=workshop.water_service.staffed_assignments(d)
+			if not collectors.is_empty():
+				var units:=0
+				for collector in collectors:units+=int(collector.units)
+				city_journal.record(d,"%d water collectors carried %d raw rainwater units from working catchments."%[collectors.size(),units],"result")
+
 		if workshop.money!=null:
 			for event in workshop.money.report_since(prior_day,workshop.survival):city_journal.record(int(event.day),str(event.text),"event")
 		if workshop.gathering!=null:

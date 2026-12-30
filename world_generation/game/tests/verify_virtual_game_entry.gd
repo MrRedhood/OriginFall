@@ -369,6 +369,7 @@ func run()->void:
 	var roster:Dictionary=scene._city_workforce_view()
 	check(roster.worked==scene.workshop.careers.view().actual_shifts.size() and roster.population==30 and roster.counts.get("Guard",0)==scene.workshop.safety.view().guard_count,"Workforce roster reconciles actual named jobs and population")
 	check(scene.workshop.civic.view().visits_today==0 and scene._visible_region_status().contains("Supportive care"),"Unbuilt healthcare grants no wellbeing service")
+	check(scene.workshop.water_service.staffed_assignments(scene._current_game_day()).is_empty() and scene._visible_region_status().contains("Rainwater collection: 0 active collectors"),"Unbuilt catchment grants no water collection or fake job")
 
 	var finance:Dictionary=scene.workshop.money.view()
 	check(finance.valid and not finance.active and finance.total==0 and finance.accounts==0 and finance.tax_collected==0,"Real starting guard shifts use resource economy before money research")

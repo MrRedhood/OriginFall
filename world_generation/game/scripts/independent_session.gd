@@ -320,7 +320,7 @@ func _already_spent_workers(day:int)->int:
 	return maxi(0,workday_preused-int(construction.workforce_snapshot().used))
 
 func _research_day(day:int)->void:
-	if research==null or camp==null or not _base_synchronized(day):return
+	if research==null or camp==null or not _base_synchronized(day) or synchronized(day):return
 	var named:bool=careers!=null and careers.has_workday(day)
 	if named and not careers.finish_base_work(day,production,farms):last_error="Named daily work reconciliation failed";return
 	var used:int=_already_spent_workers(day)+(farms.crew_spent_today if farms!=null else 0)
@@ -331,6 +331,17 @@ func _research_day(day:int)->void:
 		if int(gathering.ecology.hunting_state.attempts)>attempts:workday_hunt_used=2
 		used+=workday_hunt_used
 	if named and not careers.record_hunt(day,workday_hunt_used==2,gathering.ecology.hunting_state if gathering!=null and gathering.ecology!=null else {}):last_error="Named hunting work reconciliation failed";return
+	if named:
+		var target_water:int=2*survival.living_count()
+		var held_water:=0
+		for resource in Survival.WATER_IDS:
+			if catalog.has_resource(resource):held_water+=production.available(resource)
+		var offers:=32 if water_service!=null and not water_service.basins.is_empty() and held_water<target_water else 0
+		var water_workers:Array=careers.authorize_water(day,offers)
+		if water_service!=null:
+			var collected:Dictionary=water_service.collect_for_workers(day,water_workers,float(camp.point[0]),float(camp.point[1]),target_water)
+			if not collected.ok:last_error=str(collected.reason);return
+		if not careers.record_water(day,water_service):last_error="Named water collection reconciliation failed";return
 	var occupied:Array=careers.occupied_work_ids(day) if named else []
 	if named:used=0
 	if safety!=null and not safety.synchronized(day):
@@ -1089,7 +1100,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 	var next_careers=null
 	if next_survival!=null:
 		next_careers=Careers.new(world,next_construction)
-		if not next_careers.restore(data.get("citizen_careers",{}),next_construction.current_day(),next_survival,next_education,next_safety,next_civic,next_stock,next_farms,next_ecology.hunting_state):return {}
+		if not next_careers.restore(data.get("citizen_careers",{}),next_construction.current_day(),next_survival,next_education,next_safety,next_civic,next_stock,next_farms,next_ecology.hunting_state,next_water):return {}
 	elif data.has("citizen_careers"):return {}
 	var next_money=null
 	if next_survival!=null:

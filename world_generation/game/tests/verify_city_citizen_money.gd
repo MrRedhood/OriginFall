@@ -114,6 +114,10 @@ func run()->void:
 			if not Money.PREVIOUS_PAY.has(role):a.paid.erase(role);a.due.erase(role)
 	var migrated2:=Money.new(world,owner)
 	check(migrated2.restore(schema2,240,registry,careers,safety) and migrated2.snapshot()==saved,"Exact previous OriginCoin ledger migration with expanded role maps")
+	var schema3:Dictionary=raw.duplicate(true);schema3.schema=3
+	for a in schema3.accounts.values():a.paid.erase("water_collector");a.due.erase("water_collector")
+	var migrated3:=Money.new(world,owner)
+	check(migrated3.restore(schema3,240,registry,careers,safety) and migrated3.snapshot()==saved,"Exact previous nine-role OriginCoin ledger migration without water wages")
 	check(loaded.validate_currency(tech_currency,purchased),"Loaded stage matches paid research")
 	var fake_days:=purchased.duplicate();fake_days.currency_paper=119
 	check(not loaded.validate_currency(tech_currency,fake_days),"Wrong currency research date rejected")

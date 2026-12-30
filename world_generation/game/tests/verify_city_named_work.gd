@@ -67,6 +67,7 @@ func run()->void:
 	check(careers.finish_base_work(next,p,farms),"Actual labor receipt reconciliation")
 	check(careers.authorize_hunt(next)==true,"Two free willing hunters are available")
 	check(careers.record_hunt(next,false),"No hunt attempted means no named hunter income")
+	check(careers.authorize_water(next,0).is_empty() and careers.record_water(next,null),"No water service means explicit zero collection")
 	var used_ids:=careers.occupied_work_ids(next)
 	var safety:=Safety.new(w,p,owner,camp);check(safety.restore({},day,p.snapshot(),null),"Legacy safety checkout")
 	var patrol:Dictionary=safety.advance_day(next,registry,["wood.basic"],"Neolithic",0,careers,used_ids)
@@ -88,6 +89,11 @@ func run()->void:
 	var raw:=careers.snapshot()
 	var restored:=Career.new(w,owner)
 	check(restored.restore(JSON.parse_string(JSON.stringify(raw)),next,registry,null,safety,null,p,farms),"Completed named receipts reconcile against actual owners")
+	var legacy:Dictionary=raw.duplicate(true);legacy.schema=2
+	for key in ["plan","last_plan"]:
+		for extension_key in ["water_authorized","water_done","water_offered","water_receipts"]:legacy[key].erase(extension_key)
+	var migrated:=Career.new(w,owner)
+	check(migrated.restore(legacy,next,registry,null,safety,null,p,farms) and migrated.snapshot()==raw,"Previous named plan schema migrates without fabricated water shifts")
 	var bad:=raw.duplicate(true)
 	bad.last_plan.worked["invented"]={"role":"builder","station":building}
 	check(not restored.restore(bad,next,registry,null,safety,null,p,farms),"Fabricated named work rejected")
@@ -109,5 +115,5 @@ func run()->void:
 		check(advance(refuse_owner,1,128,true) and refuse_career.finish_base_work(1,refuse_stock),"No unauthorized physical work")
 		var r:Dictionary=refuse_owner.get_instance(refusal.instance.id)
 		check(r.stage_index==0 and r.stage_labor==0 and r.crew==1 and r.receipt.is_empty(),"Actual progress zero while requested maximum remains one")
-		check(refuse_career.record_hunt(1,false) and refuse_career.advance_day(1,refuse_registry,null,null).ok and refuse_career.view().current_counts.builder==0,"No unperformed shift or fabricated builder")
+		check(refuse_career.record_hunt(1,false) and refuse_career.authorize_water(1,0).is_empty() and refuse_career.record_water(1,null) and refuse_career.advance_day(1,refuse_registry,null,null).ok and refuse_career.view().current_counts.builder==0,"No unperformed shift or fabricated builder")
 	print("CITY_NAMED_WORK_QA checks=%d failures=%d"%[tested,failed]);quit(1 if failed else 0)
