@@ -1,0 +1,1069 @@
+{
+  "schema": 1,
+  "source_candidate": "07495641b0ed300a2bc020c1827d5327bc247da7",
+  "scope": "Godot4.8 actual read-only runtime compiler, exact manifest checked; playable means owner-backed mechanism, not all inputs attainable. Existing test and game code unchanged. Role inventory excludes arbitrary category guesses.",
+  "catalog_checks": 13583,
+  "counts": {
+    "buildings": {
+      "playable": 815,
+      "reference_only": 1545
+    },
+    "recipes": {
+      "playable": 743,
+      "reference_only": 100
+    },
+    "research": {
+      "playable": 87,
+      "reference_only": 6
+    },
+    "resources": {
+      "playable": 850,
+      "reference_only": 1731
+    },
+    "technology_tokens": {
+      "playable": 27,
+      "reference_only": 11
+    }
+  },
+  "source_chain_witnesses": 613,
+  "compiler_manifest_sha256": "871063cbf52bf50212befd18cbba08aa09393eff6767c30a1ff27bcb51fbf7d5",
+  "full_compiler_report_sha256": "9887e35348d42ef9d157d478181959d19b9d2a7d731a8f54dff4a49328f1eaa8",
+  "building_roles": {
+    "civic": {
+      "playable": 54,
+      "reference_only": 12
+    },
+    "exterior": {
+      "playable": 0,
+      "reference_only": 1507
+    },
+    "farm": {
+      "playable": 6,
+      "reference_only": 0
+    },
+    "lighting": {
+      "playable": 7,
+      "reference_only": 0
+    },
+    "livestock": {
+      "playable": 6,
+      "reference_only": 0
+    },
+    "path": {
+      "playable": 1,
+      "reference_only": 0
+    },
+    "processing": {
+      "playable": 146,
+      "reference_only": 25
+    },
+    "road": {
+      "playable": 1,
+      "reference_only": 0
+    },
+    "safety": {
+      "playable": 2,
+      "reference_only": 0
+    },
+    "sanitation": {
+      "playable": 0,
+      "reference_only": 1
+    },
+    "shelter": {
+      "playable": 519,
+      "reference_only": 0
+    },
+    "storage": {
+      "playable": 58,
+      "reference_only": 0
+    },
+    "surface_collection": {
+      "playable": 7,
+      "reference_only": 0
+    },
+    "training": {
+      "playable": 3,
+      "reference_only": 0
+    },
+    "water": {
+      "playable": 5,
+      "reference_only": 0
+    }
+  },
+  "era_distribution": {
+    "Bronze Age": {
+      "playable": 56,
+      "reference_only": 13
+    },
+    "Classical": {
+      "playable": 43,
+      "reference_only": 74
+    },
+    "Copper Age": {
+      "playable": 18,
+      "reference_only": 69
+    },
+    "Far Future": {
+      "playable": 0,
+      "reference_only": 12
+    },
+    "Industrial": {
+      "playable": 32,
+      "reference_only": 196
+    },
+    "Iron Age": {
+      "playable": 0,
+      "reference_only": 57
+    },
+    "Medieval": {
+      "playable": 4,
+      "reference_only": 7
+    },
+    "Modern": {
+      "playable": 19,
+      "reference_only": 203
+    },
+    "Neolithic": {
+      "playable": 587,
+      "reference_only": 829
+    },
+    "Space Age": {
+      "playable": 1,
+      "reference_only": 43
+    },
+    "Stone Age": {
+      "playable": 55,
+      "reference_only": 42
+    }
+  },
+  "operational_buildings_with_material_gaps": 93,
+  "missing_material_frequencies": {
+    "lime_mortar": 56,
+    "glass_pane": 38,
+    "concrete_mix": 32,
+    "structural_steel_beam": 32,
+    "steel_rebar": 6,
+    "wrought_iron": 4,
+    "cast_bronze": 3,
+    "aluminum_ingot": 2
+  },
+  "exact_missing_material_backlog": [
+    {
+      "building_id": "BLD-000016",
+      "effects": [
+        "housing"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000019",
+      "effects": [
+        "housing"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000020",
+      "effects": [
+        "housing"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000027",
+      "effects": [
+        "owned_storage"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000030",
+      "effects": [
+        "owned_storage"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000114",
+      "effects": [
+        "manual_recipe"
+      ],
+      "missing_material_routes": [
+        "lime_mortar",
+        "wrought_iron"
+      ]
+    },
+    {
+      "building_id": "BLD-000158",
+      "effects": [
+        "manual_recipe"
+      ],
+      "missing_material_routes": [
+        "wrought_iron"
+      ]
+    },
+    {
+      "building_id": "BLD-000191",
+      "effects": [
+        "manual_recipe"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "steel_rebar",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "BLD-000197",
+      "effects": [
+        "manual_recipe"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "steel_rebar",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "BLD-000200",
+      "effects": [
+        "owned_storage"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000403",
+      "effects": [
+        "manual_recipe"
+      ],
+      "missing_material_routes": [
+        "lime_mortar",
+        "wrought_iron"
+      ]
+    },
+    {
+      "building_id": "BLD-000541",
+      "effects": [
+        "owned_storage"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000542",
+      "effects": [
+        "owned_storage"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000543",
+      "effects": [
+        "owned_storage"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000544",
+      "effects": [
+        "owned_storage"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000545",
+      "effects": [
+        "owned_storage"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000546",
+      "effects": [
+        "owned_storage"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000547",
+      "effects": [
+        "owned_storage"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000548",
+      "effects": [
+        "owned_storage"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000549",
+      "effects": [
+        "owned_storage"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000550",
+      "effects": [
+        "owned_storage"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000674",
+      "effects": [
+        "raw_water_storage"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000694",
+      "effects": [
+        "raw_water_storage"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000733",
+      "effects": [
+        "owned_storage"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000821",
+      "effects": [
+        "staffed_hygiene"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000841",
+      "effects": [
+        "manual_recipe"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000865",
+      "effects": [
+        "construction_training"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000869",
+      "effects": [
+        "construction_training"
+      ],
+      "missing_material_routes": [
+        "glass_pane",
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000871",
+      "effects": [
+        "education"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000872",
+      "effects": [
+        "education"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000873",
+      "effects": [
+        "education"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000874",
+      "effects": [
+        "education"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000875",
+      "effects": [
+        "education"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000881",
+      "effects": [
+        "education"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000882",
+      "effects": [
+        "education"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000883",
+      "effects": [
+        "education"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000884",
+      "effects": [
+        "education"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000885",
+      "effects": [
+        "education"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000921",
+      "effects": [
+        "research_speed_bonus"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000922",
+      "effects": [
+        "research_speed_bonus"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000923",
+      "effects": [
+        "research_speed_bonus"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000924",
+      "effects": [
+        "research_speed_bonus"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000925",
+      "effects": [
+        "research_speed_bonus"
+      ],
+      "missing_material_routes": [
+        "glass_pane",
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000926",
+      "effects": [
+        "research_speed_bonus"
+      ],
+      "missing_material_routes": [
+        "glass_pane",
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000927",
+      "effects": [
+        "research_speed_bonus"
+      ],
+      "missing_material_routes": [
+        "glass_pane",
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-000928",
+      "effects": [
+        "research_speed_bonus"
+      ],
+      "missing_material_routes": [
+        "aluminum_ingot",
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "BLD-000929",
+      "effects": [
+        "research_speed_bonus"
+      ],
+      "missing_material_routes": [
+        "aluminum_ingot",
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "BLD-001038",
+      "effects": [
+        "owned_storage"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-001083",
+      "effects": [
+        "manual_recipe"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "steel_rebar",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "BLD-001086",
+      "effects": [
+        "manual_recipe"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "steel_rebar",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "BLD-001088",
+      "effects": [
+        "manual_recipe"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "steel_rebar",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "BLD-001089",
+      "effects": [
+        "manual_recipe"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "steel_rebar",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "BLD-001621",
+      "effects": [
+        "housing"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "BLD-001622",
+      "effects": [
+        "housing"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "BLD-001623",
+      "effects": [
+        "housing"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "BLD-001624",
+      "effects": [
+        "housing"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "BLD-001625",
+      "effects": [
+        "housing"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "BLD-001626",
+      "effects": [
+        "housing"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "BLD-001627",
+      "effects": [
+        "housing"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "BLD-001628",
+      "effects": [
+        "housing"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "BLD-001629",
+      "effects": [
+        "housing"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "BLD-001630",
+      "effects": [
+        "housing"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "BLD-001634",
+      "effects": [
+        "housing"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "BLD-001644",
+      "effects": [
+        "housing"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "BLD-003066",
+      "effects": [
+        "communal_leisure"
+      ],
+      "missing_material_routes": [
+        "glass_pane",
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-003761",
+      "effects": [
+        "housing"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "BLD-007006",
+      "effects": [
+        "communal_leisure"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-007011",
+      "effects": [
+        "communal_leisure"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-007016",
+      "effects": [
+        "staffed_hygiene"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-007021",
+      "effects": [
+        "communal_leisure"
+      ],
+      "missing_material_routes": [
+        "glass_pane",
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-007026",
+      "effects": [
+        "communal_leisure"
+      ],
+      "missing_material_routes": [
+        "glass_pane",
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "BLD-007151",
+      "effects": [
+        "housing"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "BLD-920010",
+      "effects": [
+        "staffed_safety"
+      ],
+      "missing_material_routes": [
+        "glass_pane",
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "LGT-000011",
+      "effects": [
+        "fuelled_outdoor_lighting"
+      ],
+      "missing_material_routes": [
+        "cast_bronze"
+      ]
+    },
+    {
+      "building_id": "LGT-000019",
+      "effects": [
+        "fuelled_outdoor_lighting"
+      ],
+      "missing_material_routes": [
+        "cast_bronze"
+      ]
+    },
+    {
+      "building_id": "LGT-000022",
+      "effects": [
+        "fuelled_outdoor_lighting"
+      ],
+      "missing_material_routes": [
+        "cast_bronze"
+      ]
+    },
+    {
+      "building_id": "LGT-000035",
+      "effects": [
+        "fuelled_outdoor_lighting"
+      ],
+      "missing_material_routes": [
+        "wrought_iron"
+      ]
+    },
+    {
+      "building_id": "PBL-000005",
+      "effects": [
+        "staffed_retail"
+      ],
+      "missing_material_routes": [
+        "glass_pane",
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "PBL-000014",
+      "effects": [
+        "manual_recipe"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "PBL-000018",
+      "effects": [
+        "manual_recipe"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "PBL-000020",
+      "effects": [
+        "manual_recipe"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "PBL-000023",
+      "effects": [
+        "manual_recipe"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "PBL-000024",
+      "effects": [
+        "manual_recipe"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "PBL-000029",
+      "effects": [
+        "manual_recipe"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "PBL-000030",
+      "effects": [
+        "manual_recipe"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "PBL-000033",
+      "effects": [
+        "manual_recipe"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "PBL-000039",
+      "effects": [
+        "supportive_care"
+      ],
+      "missing_material_routes": [
+        "glass_pane",
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "PBL-000045",
+      "effects": [
+        "education"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "PBL-000046",
+      "effects": [
+        "education"
+      ],
+      "missing_material_routes": [
+        "glass_pane",
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "PBL-000047",
+      "effects": [
+        "education"
+      ],
+      "missing_material_routes": [
+        "glass_pane",
+        "lime_mortar"
+      ]
+    },
+    {
+      "building_id": "PBL-000151",
+      "effects": [
+        "manual_recipe"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "PBL-000157",
+      "effects": [
+        "manual_recipe"
+      ],
+      "missing_material_routes": [
+        "concrete_mix",
+        "glass_pane",
+        "structural_steel_beam"
+      ]
+    },
+    {
+      "building_id": "PBL-000194",
+      "effects": [
+        "communal_leisure"
+      ],
+      "missing_material_routes": [
+        "lime_mortar"
+      ]
+    }
+  ]
+}
