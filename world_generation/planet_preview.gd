@@ -1781,6 +1781,11 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 		if result.ok:
 			living.accept_gather_visual(result.source_id,result.asset,result.kind)
 			living.message="Cleared actual tree; recovered %d %s units"%[int(result.units),str(result.resource_id)]
+	elif str(cmd.get("action",""))=="search_wild_animals":
+		var ctx:=_workshop_context()
+		if ctx.is_empty() or cmd.size()!=2 or cmd.get("api")!=1:return {"ok":false,"reason":"Select a real wilderness location"}
+		result=workshop.search_wild_animals(float(ctx.lat),float(ctx.lon),_current_game_day())
+		if result.get("ok",false):living.message=str(result.reason)
 	elif str(cmd.get("action",""))=="search_wild_seeds":
 		var ctx:=_workshop_context()
 		if ctx.is_empty():return {"ok":false,"reason":"Select a real wilderness location"}
