@@ -53,3 +53,7 @@ Started [coding and independent CI run 55](https://github.com/MrRedhood/OriginFa
 ## 2026-12-30 • Research unlock guidance
 
 `world_generation/game/scripts/settlement_research.gd` and `world_hud_layout.gd` show remaining era, prerequisite and RP shortfall on paged rows. Purchases still use the ledger. Extended calendar and virtual entry tests. Godot 4.8 passed isolated ledger and extracted HUD controls for blocked, ready, purchased and empty results. Production workflow restored in `14004ab5`. Run 55 predates this guidance.
+
+## 2026-12-30 • Full-game research and placement checkpoint
+
+[Run 57](https://github.com/MrRedhood/OriginFall/actions/runs/52701636627) passed after restoring Godot import omitted in focused run 56. Calendar fixture 376/376, full V2 game entry 177/177, live placement touch 16/16. V2 reported 750 construction definitions, 707 gated buildings, 80 research families and 20 branches. The smaller calendar fixture reports 69 families, 15 branches, 103 gates, 520 linked recipes and 36 grants. Keep these scopes separate. Production workflow restored unchanged.
