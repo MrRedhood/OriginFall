@@ -10,7 +10,12 @@
   "rendered_log_sha256": "6b94a3155630e4cfe75062769f65ab99558f0c2f9d6cc25341ae8f16e816e612",
   "rendered_exit_code": 1,
   "rendered_failure": "FAIL: Test requires isolated data",
-  "root_cause": "Rendered repeat shared user data with preceding headless test using seed 20261227; existing isolation guard aborted before new-world launch.",
+  "root_cause": "Rendered planning repeat shared user data with preceding async menu test that explicitly saved seed 20261227; the existing isolation guard aborted before new-world launch. Actual same-stage reproduction: async menu 64/64, shared XDG planning exit 1, fresh XDG planning 31/31. Repeating planning alone in shared XDG did not reproduce the failure.",
   "correction": "Unique fresh XDG data/cache/config directories only for the rendered planning repeat. No assertions or game logic altered.",
-  "corrected_ci": "pending"
+  "corrected_ci": {
+    "run": 52845671310,
+    "result": "success",
+    "rendered_planning_checks": 31,
+    "artifact_id": 18281132724
+  }
 }
