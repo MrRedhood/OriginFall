@@ -37,3 +37,7 @@ Preserve exact originals, byte lengths and SHA-256, avoid duplicates, record any
 ## 2026-12-30 • Live placement regression
 
 Branch `fix/live-placement-tile-quote`, commit `03358ee6`. Updated `world_generation/game/tests/verify_real_live_placement_touch.gd` to derive expected tile coordinates from the camera, wait for the requested rotation and retain both marker assertions. No gameplay change. Source readback passed. Main job 163084157443 failed four waits before this change. Recheck normal and slow frames in Godot 4.8. Branch pushes do not trigger main CI.
+
+## 2026-12-30 • Research catalog totals
+
+`game/scripts/settlement_research.gd` indexes unique grant and recipe IDs on rebuild. Queries expose those totals, building gates and purchased family counts independently of filters. Added actual catalog assertions in `game/tests/verify_city_calendar_research.gd` under `world_generation`. Godot 4.8 isolated two-family test passed shared IDs, paid purchase, one-row pagination, empty search results and index reset. Full city fixture pending.
