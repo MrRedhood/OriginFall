@@ -778,6 +778,69 @@
       "evidence": "first_person/animals/elephant/candidates/qa/elephant_binary_qa.json",
       "published_commit": "f6a5a2115a11cebd8e90fa8a7c20d87d9cbd4390",
       "ci_run": 52645492058
+    },
+    "BLD-000049": {
+      "priority": 91,
+      "status": "candidate_verified_published",
+      "variant": "BLD-000049_FP_PILOT",
+      "scope": "Open orchard shelter, real fruit sorting and packing areas, woven stock baskets",
+      "evidence": "first_person/facilities/candidates/qa_batch7/orchard_care/facility_binary_qa.json",
+      "published_commit": "0c005b6b0d021a547e3c13388cf2254f32ba7e1c",
+      "ci_run": 52646752821
+    },
+    "BLD-000818": {
+      "priority": 92,
+      "status": "candidate_verified_published",
+      "variant": "BLD-000818_FP_PILOT",
+      "scope": "Source-shaped pediatric clinic and octagonal annex, 8 accessible areas, actual collision and scenic furnishings",
+      "evidence": "first_person/facilities/candidates/qa_batch7/pediatrics/facility_binary_qa.json",
+      "published_commit": "0c005b6b0d021a547e3c13388cf2254f32ba7e1c",
+      "ci_run": 52646752821
+    },
+    "BLD-000884": {
+      "priority": 93,
+      "status": "candidate_verified_published",
+      "variant": "BLD-000884_FP_PILOT",
+      "scope": "Timber clerestory carpentry workshop and masonry classroom, seven accessible work areas",
+      "evidence": "first_person/facilities/candidates/qa_batch7/carpentry_school/facility_binary_qa.json",
+      "published_commit": "0c005b6b0d021a547e3c13388cf2254f32ba7e1c",
+      "ci_run": 52646752821
+    },
+    "BLD-000021": {
+      "priority": 94,
+      "status": "candidate_verified_published",
+      "variant": "BLD-000021_FP_STORAGE_MASTER/R0/R1/R2",
+      "scope": "Six lidded woven baskets on raised platform and pale timber roof",
+      "evidence": "first_person/props/storage_carrying/candidates/qa/storage_binary_qa.json",
+      "published_commit": "15042234da4d59e0747d601e529384a3b29fb8d0",
+      "ci_run": 52648049788
+    },
+    "BLD-000118": {
+      "priority": 95,
+      "status": "candidate_verified_published",
+      "variant": "BLD-000118_FP_STORAGE_MASTER/R0/R1/R2",
+      "scope": "Six posts, layered radial reed canopy, four physical open baskets; exterior only",
+      "evidence": "first_person/props/storage_carrying/candidates/qa/storage_binary_qa.json",
+      "published_commit": "15042234da4d59e0747d601e529384a3b29fb8d0",
+      "ci_run": 52648049788
+    },
+    "HUT-000101": {
+      "priority": 96,
+      "status": "candidate_verified_published",
+      "variant": "HUT-000101_FP_STORAGE_MASTER/R0/R1/R2",
+      "scope": "Sage painted metal refuse barrel, actual closed lid and rolled metal rings",
+      "evidence": "first_person/props/storage_carrying/candidates/qa/storage_binary_qa.json",
+      "published_commit": "15042234da4d59e0747d601e529384a3b29fb8d0",
+      "ci_run": 52648049788
+    },
+    "VEH-000004": {
+      "priority": 97,
+      "status": "candidate_verified_published",
+      "variant": "VEH-000004_FP_STORAGE_MASTER/R0/R1/R2",
+      "scope": "Actual open woven rectangular handbarrow tray and two carrying handles, no wheels",
+      "evidence": "first_person/props/storage_carrying/candidates/qa/storage_binary_qa.json",
+      "published_commit": "15042234da4d59e0747d601e529384a3b29fb8d0",
+      "ci_run": 52648049788
     }
   }
 }
