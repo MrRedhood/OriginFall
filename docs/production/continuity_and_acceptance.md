@@ -145,3 +145,7 @@ Run 67 passed 3,087 wilderness assertions including all 21 species on full packs
 ## 2026-12-30 • Verified growing crews and tap selection
 
 [Run 68](https://github.com/MrRedhood/OriginFall/actions/runs/52711611826) passed 3,090 wilderness checks and 186 virtual game entry checks. Synthetic second generation reached 130 eligible adults. With one each assigned, withheld, deceased and busy, 126 remained eligible. Full-content habitat samples found all 21 domestic species. Tap selection, drag, cancel, queued save, reload, wood and stone receipts verified. Daily simulated shifts, no new walking animation. One active order, one escorted animal at a time. Reduced V1 roster and physical Android performance not validated by this run.
+
+## 2026-12-30 • Android domestic coverage
+
+The V1 staging script adds only missing managed adult models from the checked animation registry. The renderer uses R1 for these search-only packs, including static distance batches. No native roster expansion. Measured the extra canonical R1 models at 296–490 triangles each. Both tiers now require all 21 species in the wilderness check. Export validation pending.
