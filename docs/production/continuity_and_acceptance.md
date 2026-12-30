@@ -85,3 +85,7 @@ Added All plans to the research-enabled build browser with available cards first
 ## 2026-12-30 • Seeded animal discoveries
 
 Animal ecology uses the crop grid with a separate deterministic 10% candidate roll, climate filtering, one adult per qualifying site and an existing managed admission receipt with zero supplied feed. Reports up to three live unowned animals within 160 m. No species, stock or coordinates supplied by the player. Session guard mirrors seed search. Validation pending.
+
+## 2026-12-30 • Animal search control
+
+Cultivation now offers Search wilderness for animals alongside seeds. The planet preview resolves position and day, rejects extra fields and reports sightings. No automatic pasture transfer.
