@@ -10,13 +10,13 @@ seeded terrain fails habitat checks. The original archive is preserved.
 
 ## Save and startup contract
 
-* `configure_virtual(seed,side_m,fauna_revision=0)`: revisions 1–5 are supported
+* `configure_virtual(seed,side_m,fauna_revision=0)`: revisions 1–6 are supported
   only for the 1,500,000 m V2 world. Revision 0 is the unchanged default
   for direct compatibility/test callers. The initial extension started new V2 worlds with
   revision 1; revision 2 supersedes this for new games (see below).
 * The existing ecology snapshot field `v1_fauna_roster_sha256` selects the
   exact policy before ecology initialization; `revision_for_saved_digest`
-  returns 0–5, or -1 (unknown). The original revision-0 digest and historical
+  returns 0–6, or -1 (unknown). The original revision-0 digest and historical
   population are not rewritten.
 * Loading the wrong revision is rejected before mutating ecological state.
   There is no automatic upgrade of existing saved worlds.
@@ -336,3 +336,83 @@ Revision 5: 64 selection IDs and 78 lifecycle model IDs (68 primary +
 10 dedicated juvenile). The other 88 primary and 22 dedicated juvenile
 visuals remain outside the current mobile roster. Physical Android
 performance and production-level scientific ecology remain unverified.
+
+## Revision 6: two additional exact authored aquatic packs
+
+Revision 6 adds 14 existing aquatic wildlife model IDs through two additional
+compact authored packs. The existing procedural water categories, depth and
+temperature envelopes, lifecycle keys and survival behaviors remain the
+sole authority. Both packs contain only the specified existing IDs and require
+no separately staged juvenile dependency. No marine habitat, population or
+scientific behavior is fabricated. Exact revision-6 digest:
+`603a5c4f4eafb8534a251dccc2692f7f7471747a63796403e11e99c5425a5c53`.
+Revision 0–5 digests remain byte-for-byte unchanged. Old worlds select their
+saved exact revision; fresh V2 worlds can select 6.
+
+| ID | Existing model | R1 tris | R2 tris | Real suitable sites / normal spawned |
+|---|---|---:|---:|---:|
+| FAU-000081 | Dolphin | 456 | 148 | 338 / 1 |
+| FAU-000082 | Orca | 456 | 149 | 295 / 1 |
+| FAU-000083 | Blue whale | 456 | 148 | 295 / 3 |
+| FAU-000084 | Humpback whale | 456 | 148 | 295 / 2 |
+| FAU-000085 | Sperm whale | 456 | 148 | 295 / 1 |
+| FAU-000086 | Great white shark | 456 | 148 | 295 / 2 |
+| FAU-000088 | Hammerhead shark | 456 | 148 | 309 / 1 |
+| FAU-000089 | Whale shark | 456 | 148 | 309 / 3 |
+| FAU-000090 | Manta ray | 456 | 148 | 309 / 3 |
+| FAU-000091 | Stingray | 456 | 148 | 311 / 1 |
+| FAU-000109 | Seal | 456 | 148 | 27 / 1 |
+| FAU-000111 | Walrus | 456 | 148 | 27 / 1 |
+| FAU-000124 | Manatee | 456 | 148 | 128 / 2 |
+| FAU-000125 | Platypus | 456 | 148 | 207 / 1 |
+
+Exact canonical sources:
+- `Wildlife_Aquatic_037_001.glb`, 2,126,664 B, SHA-256
+  `8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24`.
+- `Wildlife_Aquatic_003.glb`, 913,836 B, SHA-256
+  `b139e45ed9a0be826dc0d7b4c6328cc4398e4d94656fa0a0472ea6368b9f5b2d`.
+
+Blender 4.3.2 compact geometry derivatives:
+- Large aquatic geometry: 2,183,216 B,
+  `f6b197df431ffe64d452b31d97b717406b75c3cb305bea7d2acada244773dc0c`.
+- Small aquatic geometry: 937,064 B,
+  `bc8d0fa3b476b241fa0f9a973419477c051de58753bfbc7ed4532af157a6a5b6`.
+
+All new R2 meshes have zero degenerate triangles, bad skin vertices and
+invalid UV records. Existing original unskinned R1 and skinned R0 geometry
+are unmodified; V2 compact rendering uses the static R1/R2 roles.
+Actual standard texture derivative (four 1024×1024 atlas images across the
+two packs; only proven opaque albedo PNGs converted to JPEG):
+- Large pack 1,495,696 B,
+  `b534311e55db4441d7ae66926ca0cf4353d930f6beeaa8d59358615b0b552ab3`.
+- Small pack 665,856 B,
+  `7b3f2403b899cd3c14ca14a8725476cbbd95ec048a6a4264a118b7eae93da801`.
+
+Current selected V1 stage canonical raw bytes 256,437,736 B (previous
+253,397,236 B; +3,040,500). 147 packs (previous 145), existing 300 MiB/240
+core and 360 MiB source cap unchanged. Actual combined additional final
+texture-derivative GLB payload is 2,161,552 bytes. The integrated legacy
+selection already includes both original packs (205-pack selection); this
+adds zero bytes to its 421 MiB cap. New packs are on-demand, with unchanged
+mesh/pack/visible actor limits.
+
+Actual Godot 4.8 verification:
+- `verify_v2_fauna_revision6.gd` **3,588/3,588** across three actual seeded
+  virtual worlds (42981, 20261230, 712553). All 14 genuine natural cohorts
+  appear through normal patch activation, actual one-day survival work
+  respects the 256-unit work budget, progressed ecosystem round trips
+  preserve their persistent identities and all old/new save revisions are
+  rejected atomically when mismatched.
+- `verify_v2_shared_fauna_render.gd` **756/756** actual imported compact
+  geometry and texture-derivative tests for all 58 extension model IDs, with
+  R1/R2/R1 transition checks and static cached model roles bounded ≤68.
+- Stage cap and selected exact source/hash checks passed, including
+  `test_v6_fauna_stage.py` **2/2**, previous revision-5 stage **3/3**,
+  revision-4 stage **2/2**, and existing texture pipeline **7/7**. The
+  existing exact current card-index validation also passes after the
+  building roster/card refresh.
+
+Revision 6: **78 selection IDs / 92 lifecycle model IDs** (82 primary,
+10 juvenile). Another 74 primary and 22 dedicated juvenile visuals remain
+outside the mobile roster. Original ecological approximations are not
+scientifically validated; physical Android performance remains unverified.

@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "policy": "exact_authored_city_household_stock_icon_cells",
+  "target": "assets/icons/wearables/city_household_stock_001.png",
+  "sha256": "9dbfe67e82d768fab0cc53c3a4306b834959157063fb899863606d2e56517802",
+  "bytes": 124721,
+  "dimensions": [
+    1024,
+    256
+  ],
+  "sources": {
+    "assets/runtime/map_icons/Household_Exterior_Hygiene_001_map.png": {
+      "sha256": "cc1d5e469b3f148c93d536e20afdf2a3db1e8d907c29a148dbf2f977f8efc10b",
+      "qa_path": "assets/qa/household_exterior_hygiene_001_manifest.json",
+      "qa_sha256": "18c1ad79c0265801075de42f572ceecebe541360976b2ec4782e3db7e1d3fb3a",
+      "dimensions": [
+        640,
+        256
+      ]
+    },
+    "assets/runtime/map_icons/Household_Water_Utility_002_map.png": {
+      "sha256": "0247e1f7ba9c554cfd34c375430df7db36d7155f67e6bf4cc3ecb95e6814b225",
+      "qa_path": "assets/qa/household_water_utility_002_manifest.json",
+      "qa_sha256": "087761923ead86d1b507b2f784739be04fc3262cf3cbf73c3744ab2abf4f9e80",
+      "dimensions": [
+        640,
+        256
+      ]
+    },
+    "assets/icons/wearables/priority_footwear_001_010_icons.png": {
+      "sha256": "451993aa87d65c211014404fcf4b47e84d8f6d6c2a78cc8ac3c135a7f3412cf8",
+      "qa_path": "assets/qa/priority_footwear_001_010_manifest.json",
+      "qa_sha256": "feeb3b8f77b76bbc9f76e22061659e86b5f20315d76108bdf21c80f2c51e858a",
+      "dimensions": [
+        1024,
+        256
+      ],
+      "layout_path": "assets/icons/wearables/priority_footwear_001_010_icons.json",
+      "layout_sha256": "9e8fac089aee908caf85501130e9cdaf239192da117eb5b2b085b4c4e491b23a"
+    },
+    "assets/icons/wearables/priority_apparel_041_050_icons.png": {
+      "sha256": "7ce2ccf4729e8294d95f173cd8420fc6c16fe0993b8654d22854d5bb06b83d8b",
+      "qa_path": "assets/qa/priority_apparel_041_050_manifest.json",
+      "qa_sha256": "8c3144639c568397a3cc28a171e42423bba575b85fbcaa144994d33e5c502386",
+      "dimensions": [
+        1024,
+        256
+      ],
+      "layout_path": "assets/icons/wearables/priority_apparel_041_050_icons.json",
+      "layout_sha256": "ee8baf08fb310229411d8f180f4a8295a7ea0ad94ec680fc493b88ba80f71602"
+    },
+    "assets/icons/wearables/priority_apparel_061_070_icons.png": {
+      "sha256": "0e12320c3f39f1092212d56f9f0c94ccdb92827ebb679d6631b885134db4d098",
+      "qa_path": "assets/qa/priority_apparel_061_070_manifest.json",
+      "qa_sha256": "8d1290256a08ed9367230885b8328c0b35e6681381e49e711a62fc9b61fa66e5",
+      "dimensions": [
+        1024,
+        256
+      ],
+      "layout_path": "assets/icons/wearables/priority_apparel_061_070_icons.json",
+      "layout_sha256": "1ab2b8af2028f486a5a7c202645808e88c49657868648b583c3ddb064316b750"
+    },
+    "assets/icons/wearables/priority_components_071_080_icons.png": {
+      "sha256": "a2c338a63e5db56ab264a4fba454673403ceb17e237d754af1802a67c9d60bc3",
+      "qa_path": "assets/qa/priority_components_071_080_manifest.json",
+      "qa_sha256": "5278e358bf97b193fcd0f62f441387e22bb06432fc8d57a6e10ed57dcde0ef2e",
+      "dimensions": [
+        1024,
+        256
+      ],
+      "layout_path": "assets/icons/wearables/priority_components_071_080_icons.json",
+      "layout_sha256": "dfc189e002a788a701410f4a7244f524fe67bbd7bcfb6934f47f5d0ea390a9a6"
+    },
+    "assets/icons/wearables/legacy_priority_wearables_108_117_icons.png": {
+      "sha256": "4c92e84290fa2f019c44791d5ff9c863e72276b62ff3220712220e3735822ca9",
+      "qa_path": "assets/qa/legacy_priority_wearables_108_117_manifest.json",
+      "qa_sha256": "2c4f5ca3310714b4c8f93357b7558c3012d349bf3365ca4922287078f223dc38",
+      "dimensions": [
+        1024,
+        256
+      ],
+      "layout_path": "assets/icons/wearables/legacy_priority_wearables_108_117_icons.json",
+      "layout_sha256": "4f867792b8727137e58e242fb55a40e800dffe29a7769cae1dddf07c18cef93b"
+    },
+    "assets/icons/wearables/legacy_priority_wearables_148_157_icons.png": {
+      "sha256": "0caf83ffc3e3470a84192f4766ecf7f34b07c0eb8861eac7ccfdbadfd1505e74",
+      "qa_path": "assets/qa/legacy_priority_wearables_148_157_manifest.json",
+      "qa_sha256": "06dfd32179539e14c54caf53a9e527361d4ac75c59548cf929f763e4f6c5534e",
+      "dimensions": [
+        1024,
+        256
+      ],
+      "layout_path": "assets/icons/wearables/legacy_priority_wearables_148_157_icons.json",
+      "layout_sha256": "42e6e0459f41a1a0c12e791275a30548de41cc9fbc1a120c7692d4d213e0c0a7"
+    }
+  },
+  "cells": [
+    {
+      "asset_id": "HUT-000018",
+      "resource_id": "civilian_stock_stone_wash_basin",
+      "authored_asset_name": "Stone wash basin",
+      "source_png": "assets/runtime/map_icons/Household_Exterior_Hygiene_001_map.png",
+      "source_rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "695db991092dcdfbed4904cb9420de98bc8dee4cc4e8e94a7757e318bbb222f4",
+      "target_rect": [
+        0,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "HUT-000019",
+      "resource_id": "civilian_stock_wooden_wash_tub",
+      "authored_asset_name": "Wooden wash tub",
+      "source_png": "assets/runtime/map_icons/Household_Exterior_Hygiene_001_map.png",
+      "source_rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "4881b9e9edee5ecfef081f07e59bb6fecc883879e446332e6592293542edba92",
+      "target_rect": [
+        128,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "HUT-000029",
+      "resource_id": "civilian_stock_laundry_washboard",
+      "authored_asset_name": "Laundry washboard",
+      "source_png": "assets/runtime/map_icons/Household_Exterior_Hygiene_001_map.png",
+      "source_rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "12bea78e38778c3ff4f733294486abbc0c53bf85441e2e8a1ed424e0d1bf211e",
+      "target_rect": [
+        256,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "HUT-000037",
+      "resource_id": "civilian_stock_clay_water_jar",
+      "authored_asset_name": "Clay water jar",
+      "source_png": "assets/runtime/map_icons/Household_Water_Utility_002_map.png",
+      "source_rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "1fcea9a3bcfabaacb936d3e0215589d5220b0f5463132cc6f040054e8987ec9c",
+      "target_rect": [
+        384,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000005",
+      "resource_id": "civilian_stock_wooden_clogs",
+      "authored_asset_name": "Wooden clogs",
+      "source_png": "assets/icons/wearables/priority_footwear_001_010_icons.png",
+      "source_rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "77f6115985d93e1d936edc18ba4b692dd3a47af24ed013d0c680f4f8d9cf6f13",
+      "target_rect": [
+        512,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000046",
+      "resource_id": "civilian_stock_canvas_utility_belt",
+      "authored_asset_name": "Canvas utility belt",
+      "source_png": "assets/icons/wearables/priority_apparel_041_050_icons.png",
+      "source_rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "ebf6bf020201479ea16ddef268aa3c61a610cf80a1f82ab984589c697e38142d",
+      "target_rect": [
+        640,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000069",
+      "resource_id": "civilian_stock_backpack_and_shoulder_straps",
+      "authored_asset_name": "Backpack and shoulder straps",
+      "source_png": "assets/icons/wearables/priority_apparel_061_070_icons.png",
+      "source_rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "e9983ef0a2252837364b3b4e62360df989c0eb54013821254e58c2cb17aa6ed4",
+      "target_rect": [
+        768,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000072",
+      "resource_id": "civilian_stock_rawhide_strip_bundle",
+      "authored_asset_name": "Rawhide strip bundle",
+      "source_png": "assets/icons/wearables/priority_components_071_080_icons.png",
+      "source_rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "e12970ddd06f08ba77066bfc95361745b33d62cc1b3ebbefd702b2da2c03b602",
+      "target_rect": [
+        896,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000080",
+      "resource_id": "civilian_stock_wooden_sole_blank",
+      "authored_asset_name": "Wooden sole blank",
+      "source_png": "assets/icons/wearables/priority_components_071_080_icons.png",
+      "source_rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "ff6b25b5c92a447dfd610b9bbc9385278e0d7a9bfb4dabe0fb5e30bdca560220",
+      "target_rect": [
+        0,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000112",
+      "resource_id": "civilian_stock_bark_fiber_cord_belt",
+      "authored_asset_name": "Bark fiber cord belt",
+      "source_png": "assets/icons/wearables/legacy_priority_wearables_108_117_icons.png",
+      "source_rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "0e60e6e5353b0dadc5b710cfa4c5e29eef367f0d0dc60f47b6ff34f5eb061dff",
+      "target_rect": [
+        128,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000156",
+      "resource_id": "civilian_stock_embroidery_frame",
+      "authored_asset_name": "Embroidery frame",
+      "source_png": "assets/icons/wearables/legacy_priority_wearables_148_157_icons.png",
+      "source_rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "31704ad6d4e1baa0007aa35d44ca9bfa85620d1aa3f946e11b3a08804e268f45",
+      "target_rect": [
+        256,
+        128,
+        128,
+        128
+      ]
+    }
+  ]
+}

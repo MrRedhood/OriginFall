@@ -15,7 +15,7 @@ func run()->void:
 	var visuals:=Visuals.new()
 	var food:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(FOOD));var ordinary:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(ORDINARY))
 	check(food.visuals.size()==32 and ordinary.visuals.size()==12 and food.unpictured==["rice_flour"],"Exact pictured cohorts, no rice flour fabrication")
-	check(visuals.index.packs.size()==28,"One compact derivative added, existing packs untouched")
+	check(visuals.index.packs.size()==29,"One compact derivative added, existing packs untouched")
 	var cells:Dictionary={}
 	for spec in [food,ordinary]:
 		for rid in spec.visuals:

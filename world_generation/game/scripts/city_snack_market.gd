@@ -216,7 +216,7 @@ func restore(raw:Variant,completed_day:int,survival,production_data:Dictionary)-
 		var normalized:Dictionary={};var count:=0
 		for resource in req:
 			var recognized:=false
-			for id in Shops.IDS:
+			for id in Shops.IDS+Shops.MEAL_IDS:
 				if Shops.price(id,resource)>0:recognized=true;break
 			if not recognized or not _whole(req[resource],1,MAX_DAILY):return false
 			count+=int(req[resource]);normalized[resource]=int(req[resource])

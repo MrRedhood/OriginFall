@@ -53,10 +53,10 @@
    "name": "Stone wash basin",
    "category": "Household infrastructure exterior",
    "description": "Single low carved stone washing bowl on pedestal, no water-safety claim.",
-   "use": "Individual washing-bowl fixture reference.",
-   "find": "Household courtyard or communal washing area. Intended placement or inventory context, not a confirmed available facility. Planning progression: Bathing and personal hygiene; early / craft-based.",
-   "acquire": "Requires separately supported placement or acquisition, actual inventory and an authorized service interaction where applicable. The visual alone does not grant consumable stock or an operational service.",
-   "status": "Verified exterior household service art. Clean, used, damaged and maintenance meshes are visual alternatives, not evidence of sanitation, water/heat/power, health, safety, measured contents or functional state transitions.",
+   "use": "Exact owned Stone wash basin civilian household or textile inventory object. No operating sanitation, hygiene, water storage, equipment installation, fitting, carrying capacity, protection or tool effect is implemented by possession.",
+   "find": "Produce at a completed compatible Stonecutting Workshop (BLD-000195) in Classical or later permitted era. No automatically spawned or equipped stock.",
+   "acquire": "Use the exact Prepare Stone wash basin game recipe (prepare_civilian_stock_stone_wash_basin) with finite owned materials, required knowledge, actual operating workshop and elapsed worker labor. Completed production credits separate inventory; amounts are abstract whole-object game units.",
+   "status": "Verified original visual, exact distinct canonical inventory stock and validated producer recipe. Live site, ownership and prerequisites still apply.",
    "source": "docs/assets/household_status.md",
    "appearance_role": "hygiene",
    "design_source": "docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz",
@@ -71,16 +71,27 @@
     "R1",
     "R2"
    ],
-   "source_progression": "Bathing and personal hygiene; early / craft-based"
+   "source_progression": "Bathing and personal hygiene; early / craft-based",
+   "recipe_scope": "ordinary_household_and_textile_inventory_only",
+   "recipe_link_status": "Exact named stock output; no generic appearance alias or shared ownership.",
+   "resource_id": "civilian_stock_stone_wash_basin",
+   "stock_source_reference_id": "civilian_stock_stone_wash_basin",
+   "staged_recipe_links": [
+    "prepare_civilian_stock_stone_wash_basin"
+   ],
+   "recipe_core_ingredients": [
+    "limestone",
+    "cobble"
+   ]
   },
   "HUT-000019": {
    "name": "Wooden wash tub",
    "category": "Household infrastructure exterior",
    "description": "Wide shallow staved wooden tub, rounded metal/rope exterior hoops.",
-   "use": "Portable household washing-tub appearance.",
-   "find": "Household courtyard or laundry-service queue. Intended placement or inventory context, not a confirmed available facility. Planning progression: Bathing and personal hygiene; early / craft-based.",
-   "acquire": "Requires separately supported placement or acquisition, actual inventory and an authorized service interaction where applicable. The visual alone does not grant consumable stock or an operational service.",
-   "status": "Verified exterior household service art. Clean, used, damaged and maintenance meshes are visual alternatives, not evidence of sanitation, water/heat/power, health, safety, measured contents or functional state transitions.",
+   "use": "Exact owned Wooden wash tub civilian household or textile inventory object. No operating sanitation, hygiene, water storage, equipment installation, fitting, carrying capacity, protection or tool effect is implemented by possession.",
+   "find": "Produce at a completed compatible Timber Frame Construction Workshop (BLD-000158) in Industrial or later permitted era. No automatically spawned or equipped stock.",
+   "acquire": "Use the exact Prepare Wooden wash tub game recipe (prepare_civilian_stock_wooden_wash_tub) with finite owned materials, required knowledge, actual operating workshop and elapsed worker labor. Completed production credits separate inventory; amounts are abstract whole-object game units.",
+   "status": "Verified original visual, exact distinct canonical inventory stock and validated producer recipe. Live site, ownership and prerequisites still apply.",
    "source": "docs/assets/household_status.md",
    "appearance_role": "hygiene",
    "design_source": "docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz",
@@ -95,7 +106,18 @@
     "R1",
     "R2"
    ],
-   "source_progression": "Bathing and personal hygiene; early / craft-based"
+   "source_progression": "Bathing and personal hygiene; early / craft-based",
+   "recipe_scope": "ordinary_household_and_textile_inventory_only",
+   "recipe_link_status": "Exact named stock output; no generic appearance alias or shared ownership.",
+   "resource_id": "civilian_stock_wooden_wash_tub",
+   "stock_source_reference_id": "civilian_stock_wooden_wash_tub",
+   "staged_recipe_links": [
+    "prepare_civilian_stock_wooden_wash_tub"
+   ],
+   "recipe_core_ingredients": [
+    "oak_plank",
+    "rawhide_cord"
+   ]
   },
   "HUT-000020": {
    "name": "Communal bathing pool",
@@ -173,10 +195,10 @@
    "name": "Laundry washboard",
    "category": "Household infrastructure exterior",
    "description": "Portable ribbed inclined washboard with timber surround and grip.",
-   "use": "Manual laundry-tool stock reference.",
-   "find": "Household or communal laundry-service area. Intended placement or inventory context, not a confirmed available facility. Planning progression: Bathing and personal hygiene; historically variable; research-gated.",
-   "acquire": "Requires separately supported placement or acquisition, actual inventory and an authorized service interaction where applicable. The visual alone does not grant consumable stock or an operational service.",
-   "status": "Verified exterior household service art. Clean, used, damaged and maintenance meshes are visual alternatives, not evidence of sanitation, water/heat/power, health, safety, measured contents or functional state transitions.",
+   "use": "Exact owned Laundry washboard civilian household or textile inventory object. No operating sanitation, hygiene, water storage, equipment installation, fitting, carrying capacity, protection or tool effect is implemented by possession.",
+   "find": "Produce at a completed compatible Timber Frame Construction Workshop (BLD-000158) in Industrial or later permitted era. No automatically spawned or equipped stock.",
+   "acquire": "Use the exact Prepare Laundry washboard game recipe (prepare_civilian_stock_laundry_washboard) with finite owned materials, required knowledge, actual operating workshop and elapsed worker labor. Completed production credits separate inventory; amounts are abstract whole-object game units.",
+   "status": "Verified original visual, exact distinct canonical inventory stock and validated producer recipe. Live site, ownership and prerequisites still apply.",
    "source": "docs/assets/household_status.md",
    "appearance_role": "laundry",
    "design_source": "docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz",
@@ -191,7 +213,18 @@
     "R1",
     "R2"
    ],
-   "source_progression": "Bathing and personal hygiene; historically variable; research-gated"
+   "source_progression": "Bathing and personal hygiene; historically variable; research-gated",
+   "recipe_scope": "ordinary_household_and_textile_inventory_only",
+   "recipe_link_status": "Exact named stock output; no generic appearance alias or shared ownership.",
+   "resource_id": "civilian_stock_laundry_washboard",
+   "stock_source_reference_id": "civilian_stock_laundry_washboard",
+   "staged_recipe_links": [
+    "prepare_civilian_stock_laundry_washboard"
+   ],
+   "recipe_core_ingredients": [
+    "oak_plank",
+    "oak_branch"
+   ]
   },
   "HUT-000030": {
    "name": "Manual clothes wringer",
@@ -245,10 +278,10 @@
    "name": "Clay water jar",
    "category": "Household infrastructure exterior",
    "description": "Tall shouldered narrow-neck terracotta water vessel with opposing loop handles.",
-   "use": "Portable clay water-vessel appearance; no water contents assigned.",
-   "find": "Household storage or outdoor service area. Intended placement or inventory context, not a confirmed available facility. Planning progression: Kitchen and water fixtures; early / craft-based.",
-   "acquire": "Requires separately supported placement or acquisition, actual inventory and an authorized service interaction where applicable. The visual alone does not grant consumable stock or an operational service.",
-   "status": "Verified exterior household service art. Clean, used, damaged and maintenance meshes are visual alternatives, not evidence of sanitation, water/heat/power, health, safety, measured contents or functional state transitions.",
+   "use": "Exact owned Clay water jar civilian household or textile inventory object. No operating sanitation, hygiene, water storage, equipment installation, fitting, carrying capacity, protection or tool effect is implemented by possession.",
+   "find": "Produce at a completed compatible Village Pottery Kiln (BLD-000040) in Neolithic or later permitted era. No automatically spawned or equipped stock.",
+   "acquire": "Use the exact Prepare Clay water jar game recipe (prepare_civilian_stock_clay_water_jar) with finite owned materials, required knowledge, actual operating workshop and elapsed worker labor. Completed production credits separate inventory; amounts are abstract whole-object game units.",
+   "status": "Verified original visual, exact distinct canonical inventory stock and validated producer recipe. Live site, ownership and prerequisites still apply.",
    "source": "docs/assets/household_status.md",
    "appearance_role": "water",
    "design_source": "docs/infrastructure/households/originfall_household_utilities_sanitation_master_plan_001_HUT_000001_000142.md.gz",
@@ -263,7 +296,18 @@
     "R1",
     "R2"
    ],
-   "source_progression": "Kitchen and water fixtures; early / craft-based"
+   "source_progression": "Kitchen and water fixtures; early / craft-based",
+   "recipe_scope": "ordinary_household_and_textile_inventory_only",
+   "recipe_link_status": "Exact named stock output; no generic appearance alias or shared ownership.",
+   "resource_id": "civilian_stock_clay_water_jar",
+   "stock_source_reference_id": "civilian_stock_clay_water_jar",
+   "staged_recipe_links": [
+    "prepare_civilian_stock_clay_water_jar"
+   ],
+   "recipe_core_ingredients": [
+    "alluvial_clay",
+    "dry_firewood"
+   ]
   },
   "HUT-000039": {
    "name": "Household rain barrel",

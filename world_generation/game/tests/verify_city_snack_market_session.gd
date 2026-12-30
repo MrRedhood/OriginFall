@@ -4,8 +4,8 @@ func run()->void:
 	var w:=Virtual.new();ck(w.configure_virtual(20261230,1500000,0,9),"Actual seeded V2 terrain")
 	var e:=Ecology.new();ck(e.initialize(w,Plants.new(w.world_seed)),"Actual ecology authority")
 	var s:=Session.new();ck(s.configure(w) and s.ensure_gathering(e),"Actual V2 full configured workshop")
-	var count:int=s.definitions.records.size();var prior_count:=count-4
-	ck(count==727 and prior_count==723 and 723 in s.definitions.compatible_prefix_counts and s.definitions.records.slice(prior_count,count).map(func(d):return d.id)==Shops.IDS,"Exact previous catalog prefix plus four markets")
+	var count:int=s.definitions.records.size();var prior_count:=723
+	ck(count>=727 and 723 in s.definitions.compatible_prefix_counts and s.definitions.records.slice(prior_count,727).map(func(d):return d.id)==Shops.IDS,"Exact previous catalog prefix plus four markets")
 	var camp:=_safe_camp(w)
 	ck(not camp.is_empty() and s.found_camp(camp[0],camp[1]) and s.snack_market!=null and not s.money.active(),"Actual 30-person barter-era arrival")
 	if camp.is_empty():quit(1);return

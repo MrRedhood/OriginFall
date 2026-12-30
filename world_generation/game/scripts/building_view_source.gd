@@ -17,6 +17,7 @@ const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
+const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
@@ -72,6 +73,7 @@ func visual_catalog()->Dictionary:
 		if HaulCatalog.has(str(d.id)):entry["procedural_haul_endpoint"]=true
 		if RecipeVariants.has(str(d.id)):entry["procedural_recipe_variant"]=true
 		if RawWaterCatalog.has(str(d.id)):entry["procedural_raw_water_tank"]=true
+		if MasonryCatalog.has(str(d.id)):entry["procedural_masonry_workshop"]=true
 		if SnackCatalog.has(str(d.id)):entry["procedural_snack_market"]=true
 		if SurfaceCatalog.has(str(d.id)):entry["procedural_surface_worksite"]=true
 		if PracticalSchool.has(str(d.id)):entry["procedural_practical_school"]=true

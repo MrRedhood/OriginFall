@@ -32,6 +32,7 @@ const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const LooseGeometry=preload("res://game/scripts/loose_sources.gd")
 const MaterialPlans=preload("res://game/scripts/construction_material_plans.gd")
+const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
 const VisualVariants=preload("res://game/scripts/v1_variant_catalog.gd")
 # Cartesian sphere buckets: maximum site half-diagonal 1415m + canopy 128m
 # < 4096m cell, so a 27-cell query is conservative across poles/date line.
@@ -262,6 +263,8 @@ func _valid_def(r:Dictionary,production)->bool:
 		if r!=HaulCatalog.definition(id):return false
 	elif RecipeVariants.has(id):
 		if r!=RecipeVariants.definition(id):return false
+	elif MasonryCatalog.has(id):
+		if r!=MasonryCatalog.definition(id):return false
 	elif RawWaterCatalog.has(id):
 		if r!=RawWaterCatalog.definition(id):return false
 	elif SnackCatalog.has(id):
@@ -274,7 +277,7 @@ func _valid_def(r:Dictionary,production)->bool:
 		if r!=HygieneCatalog.definition(id):return false
 	elif Lights.has(id):
 		if r!=Lights.definition(id):return false
-	elif bool(r.get("procedural_snack_market",false)) or bool(r.get("procedural_surface_worksite",false)) or bool(r.get("procedural_practical_school",false)) or bool(r.get("procedural_hygiene_care",false)) or bool(r.get("procedural_outdoor_light",false)) or bool(r.get("procedural_raw_water_tank",false)) or bool(r.get("procedural_recipe_variant",false)) or bool(r.get("procedural_haul_endpoint",false)) or bool(r.get("procedural_special_storage",false)) or bool(r.get("procedural_civic_variant",false)) or bool(r.get("procedural_housing",false)) or bool(r.get("procedural_industry",false)) or bool(r.get("procedural_storage",false)) or bool(r.get("procedural_training",false)) or bool(r.get("procedural_safety",false)) or bool(r.get("procedural_plot",false)) or bool(r.get("procedural_path",false)) or not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
+	elif bool(r.get("procedural_masonry_workshop",false)) or bool(r.get("procedural_snack_market",false)) or bool(r.get("procedural_surface_worksite",false)) or bool(r.get("procedural_practical_school",false)) or bool(r.get("procedural_hygiene_care",false)) or bool(r.get("procedural_outdoor_light",false)) or bool(r.get("procedural_raw_water_tank",false)) or bool(r.get("procedural_recipe_variant",false)) or bool(r.get("procedural_haul_endpoint",false)) or bool(r.get("procedural_special_storage",false)) or bool(r.get("procedural_civic_variant",false)) or bool(r.get("procedural_housing",false)) or bool(r.get("procedural_industry",false)) or bool(r.get("procedural_storage",false)) or bool(r.get("procedural_training",false)) or bool(r.get("procedural_safety",false)) or bool(r.get("procedural_plot",false)) or bool(r.get("procedural_path",false)) or not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
 	if not r.get("mesh_roles",null) is Dictionary:return false
 	var operation_blockers = r.get("operation_blockers",[])
 	if not operation_blockers is Array or operation_blockers.size()>16:return false
@@ -520,6 +523,8 @@ func _assess_excluding(definition_id:String,lat:float,lon:float,day:int,techs:Ar
 	if material_plan!=MaterialPlans.STANDARD:
 		selected_plan=construction_material_plan(definition_id,material_plan)
 		if selected_plan.is_empty():return _result(false,"invalid_material_plan",{"result":"prohibited","blockers":["unapproved material plan for this blueprint"]})
+		var plan_tech:String=str(selected_plan.get("required_tech",""))
+		if not plan_tech.is_empty() and plan_tech not in techs:return _result(false,"material_plan_research_required",{"result":"prohibited","blockers":["Research Adobe material preparation before selecting prepared brick walls"]})
 		first_materials=selected_plan.stages[0].materials
 	var effects:=construction_upgrade_effects(techs)
 	first_materials=Upgrades.materials(first_materials,int(effects.material_pct))
@@ -1151,8 +1156,10 @@ func snapshot()->Dictionary:
 	for r in _records.values():
 		if r.has("material_plan"):
 			result["schema_version"]=MATERIAL_PLAN_SAVE_SCHEMA
+			if MaterialPlans.is_adobe(str(r.material_plan)):
+				result["material_plan_policy"]=MaterialPlans.ADOBE_POLICY
+				break
 			result["material_plan_policy"]=MaterialPlans.POLICY
-			break
 	for r in _records.values():
 		if r.has("tiles"):
 			result["schema_version"]=TILE_SAVE_SCHEMA;result["tile_policy"]=Tiles.POLICY;break
@@ -1239,6 +1246,9 @@ func _valid_record(r:Dictionary,day:int,serial:int)->bool:
 	if ERA_ORDER.find(str(r.construction_era))<ERA_ORDER.find(str(d.era)):return false
 	for t in d.techs:
 		if t not in r.accepted_techs:return false
+	if r.has("material_plan"):
+		var required:=MaterialPlans.required_tech(_defs[r.definition_id],str(r.material_plan))
+		if not required.is_empty() and required not in r.accepted_techs:return false
 	var i:=int(r.stage_index)
 	if i<0 or i>d.stages.size() or int(r.stage_labor)<0:return false
 	var destroyed:=r.has("demolition")
@@ -1306,7 +1316,7 @@ func restore(data:Dictionary)->bool:
 	var has_tiles:=int(data.schema_version)==TILE_SAVE_SCHEMA or (has_upgrades and data.has("tile_policy"))
 	if has_tiles!=(data.get("tile_policy")==Tiles.POLICY) or (not has_tiles and data.has("tile_policy")):return false
 	var has_plans:=int(data.schema_version)==MATERIAL_PLAN_SAVE_SCHEMA or ((has_tiles or has_upgrades) and data.has("material_plan_policy"))
-	if has_plans and data.get("material_plan_policy")!=MaterialPlans.POLICY:return false
+	if has_plans and data.get("material_plan_policy") not in [MaterialPlans.POLICY,MaterialPlans.ADOBE_POLICY]:return false
 	if not has_plans and data.has("material_plan_policy"):return false
 	var incoming_fingerprint:=str(data.get("catalog_fingerprint",""))
 	var predecessor_ids:Dictionary={}
@@ -1320,13 +1330,16 @@ func restore(data:Dictionary)->bool:
 	if int(data.recipe_serial)<0 or int(data.day)<0 or int(data.serial)<0 or int(data.serial)>MAX_INSTANCES or int(data.crew_capacity)<0 or int(data.crew_capacity)>(MAX_CREW if camp_center.is_empty() else MAX_CITY_WORKFORCE if tile_placement_enabled() else MAX_WORKFORCE):return false
 	if not data.get("buildings",null) is Array or data.buildings.size()!=int(data.serial) or not data.get("pending",null) is Dictionary:return false
 	var records:Dictionary={}
-	var day:=int(data.day);var used_crew:=0;var seen_plans:=false;var seen_tiles:=false;var seen_upgrades:=false
+	var day:=int(data.day);var used_crew:=0;var seen_plans:=false;var seen_adobe:=false;var seen_tiles:=false;var seen_upgrades:=false
 	for r in data.buildings:
 		if not r is Dictionary or not _valid_record(r,day,int(data.serial)) or records.has(r.id):return false
 		if not predecessor_ids.is_empty() and not predecessor_ids.has(r.definition_id):return false
 		if r.has("material_plan"):
 			if not has_plans:return false
 			seen_plans=true
+			if MaterialPlans.is_adobe(str(r.material_plan)):
+				seen_adobe=true
+				if not predecessor_ids.is_empty() and (not predecessor_ids.has(MasonryCatalog.PREP) or not predecessor_ids.has(MasonryCatalog.ADOBE)):return false
 		var orientation:Variant=r.get("orientation_deg",0)
 		if Footpath.is_route(str(r.definition_id)) and int(data.schema_version)<SAVE_SCHEMA:return false
 		if not valid_orientation(orientation) or (int(data.schema_version)>=SAVE_SCHEMA and not r.has("orientation_deg")) or (int(data.schema_version)<SAVE_SCHEMA and int(orientation)!=0):return false
@@ -1355,7 +1368,7 @@ func restore(data:Dictionary)->bool:
 		for event in copy.repair_log:event.serial=int(event.serial);event.day=int(event.day)
 		records[r.id]=copy
 		if r.status in ["planned","building","repairing"]:used_crew+=int(r.crew)
-	if has_plans!=seen_plans or has_tiles!=seen_tiles or has_upgrades!=seen_upgrades:return false
+	if has_plans!=seen_plans or has_tiles!=seen_tiles or has_upgrades!=seen_upgrades or seen_adobe!=(data.get("material_plan_policy")==MaterialPlans.ADOBE_POLICY):return false
 	var demolition_ids:Dictionary={}
 	var external:Dictionary={}
 	if _stock.has_method("snapshot"):

@@ -36,8 +36,8 @@ def main():
     cultivated.add(re.search(r'^const ASSET:="(PLT-\d+)"', cultivation, re.M)[1])
     farm_by_asset = {asset: stock for stock, asset in field_assets.items()}
     orchard_text = (root / "game/scripts/city_orchards.gd").read_text()
-    orchard_by_asset = {asset: stock for asset, stock in re.findall(r'^\s*"(PLT-\d+)":\["([^"]+)"', orchard_text, re.M)}
-    assert len(orchard_by_asset) == 9
+    orchard_by_asset = {asset: stock for asset, stock in re.findall(r'^\s*"((?:PLT|CRP)-\d+)":\["([^"]+)"', orchard_text, re.M)}
+    assert len(orchard_by_asset) == 18
     # Read direct physical source evidence from the existing loose-source
     # owner, not a name match to rocks or deposit meshes.
     surface_stock = {"river_pebble", "river_gravel", "river_sand", "alluvial_clay",

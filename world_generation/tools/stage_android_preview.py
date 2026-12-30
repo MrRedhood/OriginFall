@@ -14,7 +14,7 @@ import re
 import shutil
 import struct
 import subprocess
-from v1_stage_contract import (CORE_PATH, VARIANTS_PATH, CARDS_PATH, CITIZENS_PATH, GEOMETRY_PLAN_PATH, OVERLAY_PATHS, FAUNA4_PATH, FAUNA5_PATH,
+from v1_stage_contract import (CORE_PATH, VARIANTS_PATH, CARDS_PATH, CITIZENS_PATH, GEOMETRY_PLAN_PATH, OVERLAY_PATHS, FAUNA4_PATH, FAUNA5_PATH, FAUNA6_PATH,
                                approved_card_pages, approved_legacy_additions, selected_assets, geometry_evidence_paths)
 
 MAX_SOURCE_BYTES = 360 * 1024**2  # bounded raw staged GLBs, not measured runtime RAM
@@ -31,7 +31,7 @@ DATA_ROOT_FILES = {
 GAME_DATA_FILES = {
     "animal_animation_bindings.json", "animal_lifecycle_profiles.json", "animal_motion_library.json", "animal_close_bindings.json",
     "animal_species.json", "juvenile_growth_scales.json", "juvenile_model_bindings.json",
-    "juvenile_motion_library.json", "asset_connections.json", "city_housing_expansion.json", "city_specialized_storage.json", "city_material_stockpiles.json", "city_surface_worksites.json", "city_recipe_variants.json", "city_outdoor_lighting.json", "building_definitions.json", "building_asset_manifest.json", "campus_visual_manifest.json", "early_workplaces.json", "river_workplace.json",
+    "juvenile_motion_library.json", "asset_connections.json", "city_housing_expansion.json", "city_specialized_storage.json", "city_material_stockpiles.json", "city_surface_worksites.json", "city_masonry_workshops.json", "city_recipe_variants.json", "city_outdoor_lighting.json", "building_definitions.json", "building_asset_manifest.json", "campus_visual_manifest.json", "early_workplaces.json", "river_workplace.json",
 }
 SOURCE_EXT = {".gd", ".gdshader", ".tscn", ".tres"}
 NATURAL_ROOTS = {"flora", "resources", "terrain", "crops"}
@@ -248,7 +248,7 @@ def prepare_exterior_import(dst):
 def source_paths(project, content_tier="legacy"):
     paths = [Path("project.godot"), Path("export_presets.cfg")]
     # V1 card atlases are individually hash-verified and capped to 1024.
-    for rel in (CORE_PATH,VARIANTS_PATH,CARDS_PATH,CITIZENS_PATH,FAUNA4_PATH,FAUNA5_PATH,*OVERLAY_PATHS):
+    for rel in (CORE_PATH,VARIANTS_PATH,CARDS_PATH,CITIZENS_PATH,FAUNA4_PATH,FAUNA5_PATH,FAUNA6_PATH,*OVERLAY_PATHS):
         if (project/rel).is_file():paths.append(rel)
     paths.extend(approved_card_pages(project))
     if content_tier == "v1" and (not (project/CORE_PATH).is_file() or not (project/CARDS_PATH).is_file()):

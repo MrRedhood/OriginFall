@@ -22,10 +22,14 @@ const ORCHARD_REVISION:=13
 const ORCHARD_POLICY:="virtual_perennial_orchard_propagule_empty_extension_v1"
 const ORCHARD_CHANCE:=.085
 const ORCHARD_STOCK:=["peach_pit","plum_pit","apricot_pit","cherry_pit","orange_seed","lemon_seed","lime_seed","pomegranate_seed","mango_seed"]
-const ALL_STOCK:=ORIGINAL_STOCK+EXTENDED_STOCK+VEGETABLE_STOCK+FIELD12_STOCK+ORCHARD_STOCK
+const ORCHARD14_REVISION:=14
+const ORCHARD14_POLICY:="virtual_perennial_commodity_orchard_empty_extension_v1"
+const ORCHARD14_CHANCE:=.085
+const ORCHARD14_STOCK:=["apple_seed","pear_seed","olive_cutting","avocado_seed","pistachio_seed","almond_seed","oil_palm_seed","cacao_seed","coffee_seed"]
+const ALL_STOCK:=ORIGINAL_STOCK+EXTENDED_STOCK+VEGETABLE_STOCK+FIELD12_STOCK+ORCHARD_STOCK+ORCHARD14_STOCK
 
 static func stock_for_revision(revision:int)->Array:
-	return ALL_STOCK if revision>=ORCHARD_REVISION else ORIGINAL_STOCK+EXTENDED_STOCK+VEGETABLE_STOCK+FIELD12_STOCK if revision>=FIELD12_REVISION else ORIGINAL_STOCK+EXTENDED_STOCK+VEGETABLE_STOCK if revision>=VEGETABLE_REVISION else ORIGINAL_STOCK+EXTENDED_STOCK
+	return ALL_STOCK if revision>=ORCHARD14_REVISION else ORIGINAL_STOCK+EXTENDED_STOCK+VEGETABLE_STOCK+FIELD12_STOCK+ORCHARD_STOCK if revision>=ORCHARD_REVISION else ORIGINAL_STOCK+EXTENDED_STOCK+VEGETABLE_STOCK+FIELD12_STOCK if revision>=FIELD12_REVISION else ORIGINAL_STOCK+EXTENDED_STOCK+VEGETABLE_STOCK if revision>=VEGETABLE_REVISION else ORIGINAL_STOCK+EXTENDED_STOCK
 
 
 static func enabled(world)->bool:
@@ -155,6 +159,27 @@ static func _orchard_options(base:Dictionary)->Array[String]:
 	return out
 
 
+const ORCHARD14_RULES=[
+	[[2,4],5.0,30.0,.28,["apple_seed","pear_seed"]],
+	[[2,4,5],8.0,34.0,.24,["olive_cutting","almond_seed"]],
+	[[4,5],10.0,36.0,.22,["pistachio_seed"]],
+	[[1,2,5,11,14],16.0,35.0,.34,["avocado_seed"]],
+	[[1,2,11,14],15.0,30.0,.36,["coffee_seed"]],
+	[[1,11,14],19.0,36.0,.40,["oil_palm_seed","cacao_seed"]]
+]
+static func orchard14_contract()->Dictionary:
+	return {"revision":ORCHARD14_REVISION,"policy":ORCHARD14_POLICY,"chance":ORCHARD14_CHANCE,"cell_m":CELL_M,"capacity":[1,4],"rules":ORCHARD14_RULES}
+static func _orchard14_options(base:Dictionary)->Array[String]:
+	if base.get("water","none")!="none" or int(base.get("ocean",0))>0:return []
+	var biome:=int(base.get("biome",-1));var temperature:=float(base.get("temp",-100));var wet:=float(base.get("moisture",0))
+	if not is_finite(temperature) or not is_finite(wet):return []
+	var out:Array[String]=[]
+	for rule in ORCHARD14_RULES:
+		if biome in rule[0] and temperature>=rule[1] and temperature<=rule[2] and wet>=rule[3]:
+			for id in rule[4]:
+				if id not in out:out.append(id)
+	return out
+
 static func definition(world,id:String)->Dictionary:
 	if not enabled(world) or id.length()>96:return {}
 	var parts:=id.split(":")
@@ -185,7 +210,12 @@ static func definition(world,id:String)->Dictionary:
 	if world.has_method("flora_revision") and int(world.flora_revision())>=ORCHARD_REVISION:
 		orchard_sig=(ORCHARD_POLICY+":"+id).sha256_text()
 		orchard_hit=float(orchard_sig.substr(0,8).hex_to_int())/4294967296.0<ORCHARD_CHANCE
-	if not old_hit and not extra_hit and not vegetable_hit and not field12_hit and not orchard_hit:return {}
+	var orchard14_sig:=""
+	var orchard14_hit:=false
+	if world.has_method("flora_revision") and int(world.flora_revision())>=ORCHARD14_REVISION:
+		orchard14_sig=(ORCHARD14_POLICY+":"+id).sha256_text()
+		orchard14_hit=float(orchard14_sig.substr(0,8).hex_to_int())/4294967296.0<ORCHARD14_CHANCE
+	if not old_hit and not extra_hit and not vegetable_hit and not field12_hit and not orchard_hit and not orchard14_hit:return {}
 	var pt:Array=world.from_global_meters(minf((float(x)+0.5)*CELL_M,side-0.5),minf((float(z)+0.5)*CELL_M,side-0.5))
 	if pt.size()!=2:return {}
 	var base:Dictionary=world.sample_base(float(pt[0]),float(pt[1]),180)
@@ -204,6 +234,9 @@ static func definition(world,id:String)->Dictionary:
 	if options.is_empty() and orchard_hit:
 		options=_orchard_options(base)
 		signature=orchard_sig;policy=ORCHARD_POLICY
+	if options.is_empty() and orchard14_hit:
+		options=_orchard14_options(base)
+		signature=orchard14_sig;policy=ORCHARD14_POLICY
 	if options.is_empty():return {}
 	var ix:=clampi(floori(float(signature.substr(8,8).hex_to_int())/4294967296.0*options.size()),0,options.size()-1)
 	var capacity:=1+clampi(floori(float(signature.substr(16,8).hex_to_int())/4294967296.0*4.0),0,3)

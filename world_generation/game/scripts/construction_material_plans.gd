@@ -4,6 +4,8 @@ extends RefCounted
 ## All quantities are abstract game stock. Existing art and labor unchanged.
 const STANDARD="standard"
 const POLICY="early_cobble_anchors_v1"
+const Adobe=preload("res://game/scripts/city_adobe_material_plans.gd")
+const ADOBE_POLICY=Adobe.POLICY
 const PLANS={
 	"BLD-000001":{
 		"id":"cobble_lean_to_weights","name":"Lean-to weights • cobble",
@@ -64,17 +66,22 @@ static func _matches_materials(actual:Variant,expected:Dictionary)->bool:
 
 static func choice_for(definition:Dictionary)->Dictionary:
 	var plan:Dictionary=PLANS.get(definition.get("id",""),{})
-	if plan.is_empty() or definition.get("era")!=plan.era or definition.get("role")!=plan.role or not definition.get("stages") is Array or definition.stages.is_empty():return {}
+	if plan.is_empty():return Adobe.choice_for(definition)
+	if definition.get("era")!=plan.era or definition.get("role")!=plan.role or not definition.get("stages") is Array or definition.stages.is_empty():return {}
 	var stage:Variant=definition.stages[0]
 	if not stage is Dictionary or stage.get("name")!=plan.stage_name or stage.get("labor_hours")!=plan.labor_hours or not _matches_materials(stage.get("materials"),plan.original):return {}
 	return plan
 
+static func is_adobe(plan_id:String)->bool:return Adobe.is_plan(plan_id)
+static func required_tech(definition:Dictionary,plan_id:String)->String:return str(choice_for(definition).get("required_tech","")) if Adobe.is_plan(plan_id) else ""
 static func valid(definition:Dictionary,plan_id:String)->bool:
 	return not definition.is_empty() and (plan_id==STANDARD or (not plan_id.is_empty() and choice_for(definition).get("id","")==plan_id))
 
 static func requirements(definition:Dictionary,plan_id:String,index:int)->Dictionary:
 	if not valid(definition,plan_id) or index<0 or index>=definition.stages.size():return {}
-	if index==0 and plan_id!=STANDARD:return choice_for(definition).chosen
+	if plan_id!=STANDARD:
+		var choice:=choice_for(definition)
+		if index==int(choice.get("stage_index",0)):return choice.chosen
 	return definition.stages[index].materials
 
 static func details(definition:Dictionary,plan_id:String)->Dictionary:
@@ -85,7 +92,9 @@ static func details(definition:Dictionary,plan_id:String)->Dictionary:
 		stage["materials"]=requirements(definition,plan_id,i).duplicate(true)
 		stages.append(stage)
 	var plan:Dictionary=choice_for(definition) if plan_id!=STANDARD else {}
-	return {"id":plan_id,"name":str(plan.get("name","Original materials")),"detail":str(plan.get("detail","Use the original authored material requirements.")),"stages":stages}
+	var detail:={"id":plan_id,"name":str(plan.get("name","Original materials")),"detail":str(plan.get("detail","Use the original authored material requirements.")),"stages":stages}
+	if plan.has("required_tech"):detail["required_tech"]=plan.required_tech
+	return detail
 
 static func options(definition:Dictionary)->Array[Dictionary]:
 	if definition.is_empty():return []

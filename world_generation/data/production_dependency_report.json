@@ -1,6 +1,6 @@
 {
-  "recipe_count": 787,
-  "unique_products": 559,
+  "recipe_count": 800,
+  "unique_products": 572,
   "required_external_stock_ids": [
     "adzuki_bean_pod",
     "aetherstone",
@@ -522,5 +522,5 @@
     }
   ],
   "cycles": [],
-  "uncovered_resource_count": 1973
+  "uncovered_resource_count": 1987
 }

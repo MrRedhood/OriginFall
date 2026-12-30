@@ -100,10 +100,55 @@ static func revision5_pack()->Dictionary:
 	if pack.get("ids")!=expected:return {}
 	return pack
 
+const REV6_PACK_PATH:="res://game/data/v6_fauna_packs.json"
+const REV6_LARGE_SOURCE:="assets/runtime/fauna/Wildlife_Aquatic_037_001.glb"
+const REV6_SMALL_SOURCE:="assets/runtime/fauna/Wildlife_Aquatic_003.glb"
+const REV6_PACKS:={
+	REV6_LARGE_SOURCE:["animal_assets/Wildlife_Aquatic_037_001.glb","8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24",2126664],
+	REV6_SMALL_SOURCE:["animal_assets/Wildlife_Aquatic_003.glb","b139e45ed9a0be826dc0d7b4c6328cc4398e4d94656fa0a0472ea6368b9f5b2d",913836]
+}
+const REV6_MODELS:={
+	"FAU-000081":[REV6_LARGE_SOURCE,"marine",456,148],
+	"FAU-000082":[REV6_LARGE_SOURCE,"marine",456,149],
+	"FAU-000083":[REV6_LARGE_SOURCE,"marine",456,148],
+	"FAU-000084":[REV6_LARGE_SOURCE,"marine",456,148],
+	"FAU-000085":[REV6_LARGE_SOURCE,"marine",456,148],
+	"FAU-000086":[REV6_LARGE_SOURCE,"marine",456,148],
+	"FAU-000088":[REV6_LARGE_SOURCE,"marine",456,148],
+	"FAU-000089":[REV6_LARGE_SOURCE,"marine",456,148],
+	"FAU-000090":[REV6_LARGE_SOURCE,"marine",456,148],
+	"FAU-000091":[REV6_LARGE_SOURCE,"marine",456,148],
+	"FAU-000109":[REV6_SMALL_SOURCE,"marine",456,148],
+	"FAU-000111":[REV6_SMALL_SOURCE,"marine",456,148],
+	"FAU-000124":[REV6_SMALL_SOURCE,"marine",456,148],
+	"FAU-000125":[REV6_SMALL_SOURCE,"amphibious",456,148]
+}
+
+static func _revision6_packs()->Dictionary:
+	var file:=FileAccess.open(REV6_PACK_PATH,FileAccess.READ)
+	if file==null or file.get_length()<=0 or file.get_length()>16384:return {}
+	var raw:Variant=JSON.parse_string(file.get_as_text());file.close()
+	if not raw is Dictionary or raw.get("schema")!=1 or raw.get("kind")!="v6_fauna_packs" or raw.get("roster_revision")!=6 or not raw.get("packs") is Array or raw.packs.size()!=REV6_PACKS.size():return {}
+	var checked:Dictionary={}
+	for pack in raw.packs:
+		if not pack is Dictionary:return {}
+		var source:String=str(pack.get("repository_path",""))
+		if not REV6_PACKS.has(source) or checked.has(source):return {}
+		var spec:Array=REV6_PACKS[source]
+		if pack.get("target")!=spec[0] or pack.get("runtime_path")!="res://"+str(spec[0]) or pack.get("kind")!="animal" or pack.get("sha256")!=spec[1] or not _count(pack.get("bytes"),int(spec[2])):return {}
+		var expected:Array=[]
+		for id in REV6_MODELS:
+			if REV6_MODELS[id][0]==source:expected.append(id)
+		expected.sort()
+		if pack.get("ids")!=expected:return {}
+		checked[source]=pack
+	return checked
+
 static func shared_revision(id:String)->int:
-	return 5 if REV5_MODELS.has(id) else (4 if REV4_MODELS.has(id) else (3 if REV3_MODELS.has(id) else (2 if REV2_MODELS.has(id) else 0)))
+	return 6 if REV6_MODELS.has(id) else (5 if REV5_MODELS.has(id) else (4 if REV4_MODELS.has(id) else (3 if REV3_MODELS.has(id) else (2 if REV2_MODELS.has(id) else 0))))
 
 static func shared_spec(id:String)->Array:
+	if REV6_MODELS.has(id):return REV6_MODELS[id].duplicate()
 	if REV5_MODELS.has(id):return REV5_MODELS[id].duplicate()
 	if REV4_MODELS.has(id):return REV4_MODELS[id].duplicate()
 	if REV3_MODELS.has(id):return REV3_MODELS[id].duplicate()
@@ -141,7 +186,9 @@ static func revision_for_saved_digest(saved_digest:Variant)->int:
 	s.append_array(REV4_MODELS.keys());m.append_array(REV4_MODELS.keys())
 	if saved_digest==_digest(s,m,4):return 4
 	s.append_array(REV5_MODELS.keys());m.append_array(REV5_MODELS.keys())
-	return 5 if saved_digest==_digest(s,m,5) else -1
+	if saved_digest==_digest(s,m,5):return 5
+	s.append_array(REV6_MODELS.keys());m.append_array(REV6_MODELS.keys())
+	return 6 if saved_digest==_digest(s,m,6) else -1
 
 
 static func applies(world) -> bool:
@@ -168,7 +215,7 @@ static func read_fauna(profiles: Dictionary, juvenile_bindings: Dictionary, life
 		return _failed("Invalid canonical fauna bindings")
 	var base:=configure_fauna(raw,profiles,juvenile_bindings,lifecycle_data,bindings.animals)
 	if not base.ok or revision==0:return base
-	if revision not in [1,2,3,4,5]:return _failed("Unknown fauna roster revision")
+	if revision not in [1,2,3,4,5,6]:return _failed("Unknown fauna roster revision")
 	# Explicit extension must refer to same authoritative species, exact existing
 	# animated pack and one-model lifecycle closure (no separately staged calf).
 	var p:Dictionary=profiles.get(EXTENSION_ID,{})
@@ -192,10 +239,15 @@ static func read_fauna(profiles: Dictionary, juvenile_bindings: Dictionary, life
 			if extra_pack.is_empty():return _failed("Invalid revision-4 compact staged pack")
 			extensions.merge(REV4_MODELS)
 		var original_pack:Dictionary={}
-		if revision==5:
+		if revision>=5:
 			original_pack=revision5_pack()
 			if original_pack.is_empty():return _failed("Invalid revision-5 compact original pack")
 			extensions.merge(REV5_MODELS)
+		var revision6_packs:Dictionary={}
+		if revision==6:
+			revision6_packs=_revision6_packs()
+			if revision6_packs.is_empty():return _failed("Invalid revision-6 aquatic pack descriptors")
+			extensions.merge(REV6_MODELS)
 		for id in extensions:
 			var spec:Array=extensions[id]
 			p=profiles.get(id,{})
@@ -210,6 +262,7 @@ static func read_fauna(profiles: Dictionary, juvenile_bindings: Dictionary, life
 				if pack.get("repository_path")==spec[0] and pack.get("kind")=="animal" and pack.get("ids",[]).has("FAU-000092" if spec[0]==EXTENSION_SOURCE else "FAU-000061"):shared_pack=true;break
 			if shared_revision(id)==4:shared_pack=not extra_pack.is_empty() and extra_pack.ids.has(id)
 			if shared_revision(id)==5:shared_pack=not original_pack.is_empty() and original_pack.ids.has(id)
+			if shared_revision(id)==6:shared_pack=revision6_packs.has(spec[0]) and revision6_packs[spec[0]].ids.has(id)
 			if not shared_pack or base.allowed_models.has(id):return _failed("Invalid shared expansion pack/model: "+id)
 			base.spawn_ids[id]=true;base.allowed_models[id]=true;base.species[p.species_key]=true
 	base.digest=_digest(base.spawn_ids.keys(),base.allowed_models.keys(),revision)

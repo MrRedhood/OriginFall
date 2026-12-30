@@ -9,7 +9,7 @@ mkdir -p "$project/"{game/tests,game/data,game/resource_icons,tools,ration} "$te
 cp -a "$baseline/world_generation/game/scripts" "$project/game/"
 cp -a "$baseline/world_generation/game/ui" "$project/game/"
 cp -a "$baseline/world_generation/game/data/asset_profiles" "$project/game/data/"
-cp "$baseline/world_generation/game/data/"{resource_icon_bindings,asset_connections,city_recipe_variants,city_housing_expansion,city_specialized_storage,city_material_stockpiles,city_surface_worksites,city_outdoor_lighting,building_definitions}.json "$project/game/data/"
+cp "$baseline/world_generation/game/data/"{resource_icon_bindings,asset_connections,city_recipe_variants,city_housing_expansion,city_specialized_storage,city_material_stockpiles,city_surface_worksites,city_masonry_workshops,city_outdoor_lighting,building_definitions}.json "$project/game/data/"
 cp -a "$baseline/world_generation/data" "$project/"
 cp "$baseline"/world_generation/*.gd "$project/"
 cp "$baseline/world_generation/tools/build_asset_profile_search.py" "$project/tools/"

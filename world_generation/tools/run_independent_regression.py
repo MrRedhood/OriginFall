@@ -19,6 +19,14 @@ from pathlib import Path
 # through the global bounded multiplier. Tests retain their own inner deadlines.
 CORE = {
     'game/tests/verify_virtual_region_scale.gd': ('VIRTUAL_REGION_SCALE_QA ', 180),
+    'game/tests/verify_city_adobe_construction.gd': ('CITY_ADOBE_CONSTRUCTION_QA ', 360),
+    'game/tests/verify_city_adobe_material_catalog.gd': ('CITY_ADOBE_MATERIAL_CATALOG_QA ', 360),
+    'game/tests/verify_city_household_orchard_catalog.gd': ('CITY_HOUSEHOLD_ORCHARD_CATALOG_QA ', 360),
+    'game/tests/verify_city_household_stock_visual_links.gd': ('CITY_HOUSEHOLD_STOCK_VISUAL_LINKS_QA ', 360),
+    'game/tests/verify_city_prepared_meals.gd': ('CITY_PREPARED_MEALS_QA ', 360),
+    'game/tests/verify_city_prepared_meal_session.gd': ('CITY_PREPARED_MEAL_SESSION_QA ', 360),
+    'game/tests/verify_perennial_orchards_rev14.gd': ('ORCHARD14_QA ', 360),
+    'game/tests/verify_v2_fauna_revision6.gd': ('V2_FAUNA_REVISION6_QA ', 360),
     'game/tests/verify_city_snack_market_session.gd': ('CITY_SNACK_MARKET_SESSION_QA ', 360),
     'game/tests/verify_city_snack_market.gd': ('CITY_SNACK_MARKET_QA ', 360),
     'game/tests/verify_city_surface_worksites.gd': ('CITY_SURFACE_WORKSITE_QA ', 360),

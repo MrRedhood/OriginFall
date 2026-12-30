@@ -6,6 +6,7 @@ const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
+const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
 const Camp=preload("res://game/scripts/settler_camp.gd")
 const STARTER_SCHOOL:="BLD-000031" # historical communal hearth, open-air learning circle
 # Each level earns on one shared clock regardless of duplicate buildings.
@@ -177,6 +178,9 @@ func bind(owner,catalog,base:Array)->void:
 	for d in owner.definitions():
 		var rank:=maxi(0,ages.find(Camp.required(d,ages,true)))
 		var gate:String=SPECIAL.get(d.id,"")
+		if MasonryCatalog.has(str(d.id)):
+			gate="family_1_industry" if str(d.id) in ["BLD-000251","BLD-000271"] else str(gates.get(MasonryCatalog.station(str(d.id)),"family_1_industry"))
+			_node(gate,"Neolithic Industry",ages.find("Neolithic"),5)
 		if SnackCatalog.has(str(d.id)):
 			gate=SnackCatalog.gate(str(d.id))
 			_node(gate,str(ages[rank])+" Food",rank,3+rank*2)

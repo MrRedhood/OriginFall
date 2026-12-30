@@ -164,6 +164,7 @@ func _select_crop(index:int)->void:
 	plant_button.text="Plant owned %s here • %d available"%[str(crop.get("input_name",crop.name)).to_lower(),int(crop.available)]
 	if crop.get("orchard",false):
 		overview.text="%s: plant one owned exact %s after basic agriculture research. %d suitable juvenile days, then %d suitable fruit days before a finite %d-unit seasonal harvest. Tree remains living and can fruit in a later year; no automatic seeds."%[crop.name,crop.input_name,crop.growth,crop.fruit_required,crop.yield]
+		if crop.get("commodity",false) or crop.get("ingredient_only",false):overview.text+="\nRaw processing/ingredient stock only; no automatic ready meal."
 		if not crop.get("research_allowed",false):overview.text+="\nRequires purchased basic agriculture research."
 	elif crop.get("processed_seed",false):
 		overview.text="%s: consumes one owned exact %s, recovered through the verified Forest Fruit and Nut Gathering Hut seed-only recipe. %d suitable in-game days and a finite %d-unit first raw stock harvest within %d days of maturity. No instant growth, separate seed grant, food safety claim or Neolithic unlock."%[crop.name,crop.input_name,crop.growth,crop.yield,crop.window]

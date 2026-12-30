@@ -15,7 +15,7 @@ func run()->void:
 	var dish:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(DISH_SPEC))
 	var clothing:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(APPAREL_SPEC))
 	check(dish.visuals.size()==29 and clothing.visuals.size()==30,"Exact two reviewed 29/30 cohorts")
-	check(visuals.index.packs.size()==28,"Two additional derivative atlases under unchanged 32-pack budget")
+	check(visuals.index.packs.size()==29,"Two additional derivative atlases under unchanged 32-pack budget")
 	var regions:Dictionary={}
 	for spec in [dish,clothing]:
 		for rid in spec.visuals:

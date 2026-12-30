@@ -18,7 +18,7 @@ renderer/rendering_method.mobile="gl_compatibility"
 GODOT
 cp -a "$baseline/world_generation/game/scripts" "$test_root/game/"
 cp -a "$baseline/world_generation/game/data/asset_profiles" "$test_root/game/data/"
-cp "$baseline/world_generation/game/data/"{resource_icon_bindings,city_recipe_variants,city_housing_expansion,city_specialized_storage,city_material_stockpiles,city_surface_worksites,city_outdoor_lighting,building_definitions}.json "$test_root/game/data/"
+cp "$baseline/world_generation/game/data/"{resource_icon_bindings,city_recipe_variants,city_housing_expansion,city_specialized_storage,city_material_stockpiles,city_surface_worksites,city_masonry_workshops,city_outdoor_lighting,building_definitions}.json "$test_root/game/data/"
 cp -a "$baseline/world_generation/data" "$test_root/"
 cp "$baseline"/world_generation/*.gd "$test_root/"
 cp "$baseline/world_generation/tools/build_asset_profile_search.py" "$test_root/tools/"

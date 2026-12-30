@@ -18,6 +18,7 @@ var _fauna:Dictionary={}
 var _spawn:Dictionary={}
 var _fauna_bound:=false
 var _crop:Dictionary={}
+var _orchard:Dictionary={}
 var _world
 var _owner
 var _ecology
@@ -37,6 +38,7 @@ func bind(owner,catalog,world=null,ecology=null,production=null)->void:
 	var scope_changed:bool=world!=_world or signature!=_world_signature
 	if scope_changed:
 		_counts_cache.clear();_world=world;_world_signature=signature
+		_orchard=Orchards.for_revision(int(world.flora_revision())) if world!=null and world.has_method("flora_revision") else {}
 	if ecology!=_ecology or scope_changed:
 		_counts_cache.clear()
 		_ecology=ecology;_fauna.clear();_spawn.clear();_fauna_bound=false
@@ -62,7 +64,7 @@ func load_index(reference_rows:Array)->bool:
 	var checked:Dictionary={}
 	for entry in reference_rows:
 		var id:String=str(entry[0]);var row:Variant=raw.rows.get(id)
-		if checked.has(id) or not row is Array or row.size()!=3 or not row[0] is Array or row[0].size()>32 or not (row[1] is int or row[1] is float) or float(row[1])!=floorf(float(row[1])) or int(row[1])< -1 or int(row[1])>13 or row[2] not in ["","fauna_spawn","fauna_life","citizen","natural_visual","vehicle_visual"]:return false
+		if checked.has(id) or not row is Array or row.size()!=3 or not row[0] is Array or row[0].size()>32 or not (row[1] is int or row[1] is float) or float(row[1])!=floorf(float(row[1])) or int(row[1])< -1 or int(row[1])>14 or row[2] not in ["","fauna_spawn","fauna_life","citizen","natural_visual","vehicle_visual"]:return false
 		var exact:Array[String]=[]
 		for resource in row[0]:
 			if not resource is String or resource.is_empty() or resource in exact:return false
@@ -88,7 +90,7 @@ func kind(id:String)->String:
 		elif core in ["fauna_spawn","fauna_life"]:return "living"
 		if core=="citizen":return "living"
 		if core=="natural_visual" and int(row[1])>=0 and int(row[1])<=int(_world.flora_revision()):return "living"
-		if Orchards.SPECIES.has(id) and _world.virtual_contract()=="originfall.virtual_square.v2" and int(_world.flora_revision())>=Orchards.REVISION:return "living"
+		if _orchard.has(id) and _world.virtual_contract()=="originfall.virtual_square.v2" and int(_world.flora_revision())>=Orchards.REVISION:return "living"
 		if _crop.has(id) and _world.virtual_contract()=="originfall.virtual_square.v2" and Crops.crop_supported_at_revision(str(_crop[id]),int(_world.flora_revision())):return "living"
 	if not row[0].is_empty():return "stock"
 	return "reference"
@@ -110,8 +112,8 @@ func details(id:String,profile:Dictionary)->Dictionary:
 		"build":
 			reason="Actual %s blueprint in this world; construction requires the shown research, terrain, materials, labor and applicable OriginCoin budget."%str(_buildings[id]).replace("_"," ")
 		"living":
-			if Orchards.SPECIES.has(id):
-				var spec:Array=Orchards.SPECIES[id]
+			if _world!=null and _orchard.has(id):
+				var spec:Array=_orchard[id]
 				reason="Exact perennial orchard asset. Owned propagation stock, basic agriculture, suitable climate and years of growth required; harvest once per eligible year."
 				if str(spec[0]) not in exact:exact.append(str(spec[0]))
 				if str(spec[1]) not in exact:exact.append(str(spec[1]))

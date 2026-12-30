@@ -489,6 +489,54 @@
         "PAN-000059",
         "PAN-000060"
       ]
+    },
+    {
+      "path": "assets/runtime/fauna/Wildlife_Aquatic_037_001.glb",
+      "ids": [
+        "FAU-000081",
+        "FAU-000082",
+        "FAU-000083",
+        "FAU-000084",
+        "FAU-000085",
+        "FAU-000086",
+        "FAU-000088",
+        "FAU-000089",
+        "FAU-000090",
+        "FAU-000091"
+      ],
+      "budget": 150,
+      "sha256": "8cfe0f061002b531e7eb49a31f1a0131cf0f3a404aa019cdd6311a4fff37ea24",
+      "source_bytes": 2126664,
+      "v6_extra_ids": [
+        "FAU-000081",
+        "FAU-000082",
+        "FAU-000083",
+        "FAU-000084",
+        "FAU-000085",
+        "FAU-000086",
+        "FAU-000088",
+        "FAU-000089",
+        "FAU-000090",
+        "FAU-000091"
+      ]
+    },
+    {
+      "path": "assets/runtime/fauna/Wildlife_Aquatic_003.glb",
+      "ids": [
+        "FAU-000109",
+        "FAU-000111",
+        "FAU-000124",
+        "FAU-000125"
+      ],
+      "budget": 150,
+      "sha256": "b139e45ed9a0be826dc0d7b4c6328cc4398e4d94656fa0a0472ea6368b9f5b2d",
+      "source_bytes": 913836,
+      "v6_extra_ids": [
+        "FAU-000109",
+        "FAU-000111",
+        "FAU-000124",
+        "FAU-000125"
+      ]
     }
   ],
   "buildings": [

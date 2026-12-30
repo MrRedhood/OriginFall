@@ -1,0 +1,326 @@
+{
+  "resources": {
+    "civilian_stock_stone_wash_basin": {
+      "id": "civilian_stock_stone_wash_basin",
+      "name": "Stone wash basin",
+      "category": "Construction products",
+      "era": "Classical",
+      "source": "Exact authored civilian inventory model HUT-000018; craft at a compatible built Stonecutting Workshop.",
+      "acquisition": "Complete an exact material craft recipe with owned inputs, required technology, compatible operational workplace and elapsed labor. Game stock represents a whole depicted object or set, not physical mass.",
+      "uses": "Distinct ordinary household or textile inventory stock only. Possession confers no clothing fit, capacity, water handling, hygiene, sanitation, protection, storage, equipment installation or tool-operation effect.",
+      "source_document": "docs/assets/household_status.md"
+    },
+    "civilian_stock_wooden_wash_tub": {
+      "id": "civilian_stock_wooden_wash_tub",
+      "name": "Wooden wash tub",
+      "category": "Construction products",
+      "era": "Industrial",
+      "source": "Exact authored civilian inventory model HUT-000019; craft at a compatible built Timber Frame Construction Workshop.",
+      "acquisition": "Complete an exact material craft recipe with owned inputs, required technology, compatible operational workplace and elapsed labor. Game stock represents a whole depicted object or set, not physical mass.",
+      "uses": "Distinct ordinary household or textile inventory stock only. Possession confers no clothing fit, capacity, water handling, hygiene, sanitation, protection, storage, equipment installation or tool-operation effect.",
+      "source_document": "docs/assets/household_status.md"
+    },
+    "civilian_stock_laundry_washboard": {
+      "id": "civilian_stock_laundry_washboard",
+      "name": "Laundry washboard",
+      "category": "Construction products",
+      "era": "Industrial",
+      "source": "Exact authored civilian inventory model HUT-000029; craft at a compatible built Timber Frame Construction Workshop.",
+      "acquisition": "Complete an exact material craft recipe with owned inputs, required technology, compatible operational workplace and elapsed labor. Game stock represents a whole depicted object or set, not physical mass.",
+      "uses": "Distinct ordinary household or textile inventory stock only. Possession confers no clothing fit, capacity, water handling, hygiene, sanitation, protection, storage, equipment installation or tool-operation effect.",
+      "source_document": "docs/assets/household_status.md"
+    },
+    "civilian_stock_clay_water_jar": {
+      "id": "civilian_stock_clay_water_jar",
+      "name": "Clay water jar",
+      "category": "Construction products",
+      "era": "Neolithic",
+      "source": "Exact authored civilian inventory model HUT-000037; craft at a compatible built Village Pottery Kiln.",
+      "acquisition": "Complete an exact material craft recipe with owned inputs, required technology, compatible operational workplace and elapsed labor. Game stock represents a whole depicted object or set, not physical mass.",
+      "uses": "Distinct ordinary household or textile inventory stock only. Possession confers no clothing fit, capacity, water handling, hygiene, sanitation, protection, storage, equipment installation or tool-operation effect.",
+      "source_document": "docs/assets/household_status.md"
+    },
+    "civilian_stock_wooden_clogs": {
+      "id": "civilian_stock_wooden_clogs",
+      "name": "Wooden clogs",
+      "category": "Textile products",
+      "era": "Industrial",
+      "source": "Exact authored civilian inventory model WEA-000005; craft at a compatible built Timber Frame Construction Workshop.",
+      "acquisition": "Complete an exact material craft recipe with owned inputs, required technology, compatible operational workplace and elapsed labor. Game stock represents a whole depicted object or set, not physical mass.",
+      "uses": "Distinct ordinary household or textile inventory stock only. Possession confers no clothing fit, capacity, water handling, hygiene, sanitation, protection, storage, equipment installation or tool-operation effect.",
+      "source_document": "docs/assets/priority_wearables_status_001.md"
+    },
+    "civilian_stock_canvas_utility_belt": {
+      "id": "civilian_stock_canvas_utility_belt",
+      "name": "Canvas utility belt",
+      "category": "Textile products",
+      "era": "Bronze Age",
+      "source": "Exact authored civilian inventory model WEA-000046; craft at a compatible built Cotton Weaving Hall.",
+      "acquisition": "Complete an exact material craft recipe with owned inputs, required technology, compatible operational workplace and elapsed labor. Game stock represents a whole depicted object or set, not physical mass.",
+      "uses": "Distinct ordinary household or textile inventory stock only. Possession confers no clothing fit, capacity, water handling, hygiene, sanitation, protection, storage, equipment installation or tool-operation effect.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "civilian_stock_backpack_and_shoulder_straps": {
+      "id": "civilian_stock_backpack_and_shoulder_straps",
+      "name": "Backpack and shoulder straps",
+      "category": "Textile products",
+      "era": "Bronze Age",
+      "source": "Exact authored civilian inventory model WEA-000069; craft at a compatible built Cotton Weaving Hall.",
+      "acquisition": "Complete an exact material craft recipe with owned inputs, required technology, compatible operational workplace and elapsed labor. Game stock represents a whole depicted object or set, not physical mass.",
+      "uses": "Distinct ordinary household or textile inventory stock only. Possession confers no clothing fit, capacity, water handling, hygiene, sanitation, protection, storage, equipment installation or tool-operation effect.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "civilian_stock_rawhide_strip_bundle": {
+      "id": "civilian_stock_rawhide_strip_bundle",
+      "name": "Rawhide strip bundle",
+      "category": "Textile products",
+      "era": "Bronze Age",
+      "source": "Exact authored civilian inventory model WEA-000072; craft at a compatible built Leatherworking Workshop.",
+      "acquisition": "Complete an exact material craft recipe with owned inputs, required technology, compatible operational workplace and elapsed labor. Game stock represents a whole depicted object or set, not physical mass.",
+      "uses": "Distinct ordinary household or textile inventory stock only. Possession confers no clothing fit, capacity, water handling, hygiene, sanitation, protection, storage, equipment installation or tool-operation effect.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "civilian_stock_wooden_sole_blank": {
+      "id": "civilian_stock_wooden_sole_blank",
+      "name": "Wooden sole blank",
+      "category": "Textile products",
+      "era": "Industrial",
+      "source": "Exact authored civilian inventory model WEA-000080; craft at a compatible built Timber Frame Construction Workshop.",
+      "acquisition": "Complete an exact material craft recipe with owned inputs, required technology, compatible operational workplace and elapsed labor. Game stock represents a whole depicted object or set, not physical mass.",
+      "uses": "Distinct ordinary household or textile inventory stock only. Possession confers no clothing fit, capacity, water handling, hygiene, sanitation, protection, storage, equipment installation or tool-operation effect.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "civilian_stock_bark_fiber_cord_belt": {
+      "id": "civilian_stock_bark_fiber_cord_belt",
+      "name": "Bark fiber cord belt",
+      "category": "Textile products",
+      "era": "Stone Age",
+      "source": "Exact authored civilian inventory model WEA-000112; craft at a compatible built Basket Weaving Hut.",
+      "acquisition": "Complete an exact material craft recipe with owned inputs, required technology, compatible operational workplace and elapsed labor. Game stock represents a whole depicted object or set, not physical mass.",
+      "uses": "Distinct ordinary household or textile inventory stock only. Possession confers no clothing fit, capacity, water handling, hygiene, sanitation, protection, storage, equipment installation or tool-operation effect.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "civilian_stock_embroidery_frame": {
+      "id": "civilian_stock_embroidery_frame",
+      "name": "Embroidery frame",
+      "category": "Textile products",
+      "era": "Industrial",
+      "source": "Exact authored civilian inventory model WEA-000156; craft at a compatible built Timber Frame Construction Workshop.",
+      "acquisition": "Complete an exact material craft recipe with owned inputs, required technology, compatible operational workplace and elapsed labor. Game stock represents a whole depicted object or set, not physical mass.",
+      "uses": "Distinct ordinary household or textile inventory stock only. Possession confers no clothing fit, capacity, water handling, hygiene, sanitation, protection, storage, equipment installation or tool-operation effect.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    }
+  },
+  "recipes": [
+    {
+      "id": "prepare_civilian_stock_stone_wash_basin",
+      "name": "Prepare Stone wash basin",
+      "inputs": {
+        "limestone": 12,
+        "cobble": 3
+      },
+      "outputs": {
+        "civilian_stock_stone_wash_basin": 1
+      },
+      "loss_units": 14,
+      "era": "Classical",
+      "tech": "stone.cut",
+      "workstation": "BLD-000195",
+      "min_hours": 9,
+      "labor_hours": 8,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_wooden_wash_tub",
+      "name": "Prepare Wooden wash tub",
+      "inputs": {
+        "oak_plank": 8,
+        "rawhide_cord": 3
+      },
+      "outputs": {
+        "civilian_stock_wooden_wash_tub": 1
+      },
+      "loss_units": 10,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 8,
+      "labor_hours": 7,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_laundry_washboard",
+      "name": "Prepare Laundry washboard",
+      "inputs": {
+        "oak_plank": 5,
+        "oak_branch": 2
+      },
+      "outputs": {
+        "civilian_stock_laundry_washboard": 1
+      },
+      "loss_units": 6,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_clay_water_jar",
+      "name": "Prepare Clay water jar",
+      "inputs": {
+        "alluvial_clay": 9,
+        "dry_firewood": 3
+      },
+      "outputs": {
+        "civilian_stock_clay_water_jar": 1
+      },
+      "loss_units": 11,
+      "era": "Neolithic",
+      "tech": "ceramic.basic",
+      "workstation": "BLD-000040",
+      "min_hours": 8,
+      "labor_hours": 7,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_wooden_clogs",
+      "name": "Prepare Wooden clogs",
+      "inputs": {
+        "oak_log": 4
+      },
+      "outputs": {
+        "civilian_stock_wooden_clogs": 1
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 6,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_canvas_utility_belt",
+      "name": "Prepare Canvas utility belt",
+      "inputs": {
+        "apparel_cotton_canvas_roll": 3,
+        "cotton_yarn": 2
+      },
+      "outputs": {
+        "civilian_stock_canvas_utility_belt": 1
+      },
+      "loss_units": 4,
+      "era": "Bronze Age",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_backpack_and_shoulder_straps",
+      "name": "Prepare Backpack and shoulder straps",
+      "inputs": {
+        "apparel_cotton_canvas_roll": 5,
+        "cotton_yarn": 2,
+        "rawhide_cord": 1
+      },
+      "outputs": {
+        "civilian_stock_backpack_and_shoulder_straps": 1
+      },
+      "loss_units": 7,
+      "era": "Bronze Age",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 7,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_rawhide_strip_bundle",
+      "name": "Prepare Rawhide strip bundle",
+      "inputs": {
+        "deer_hide": 5
+      },
+      "outputs": {
+        "civilian_stock_rawhide_strip_bundle": 1
+      },
+      "loss_units": 4,
+      "era": "Bronze Age",
+      "tech": "fiber.leather",
+      "workstation": "BLD-000095",
+      "min_hours": 4,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_wooden_sole_blank",
+      "name": "Prepare Wooden sole blank",
+      "inputs": {
+        "oak_log": 3
+      },
+      "outputs": {
+        "civilian_stock_wooden_sole_blank": 1
+      },
+      "loss_units": 2,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 4,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_bark_fiber_cord_belt",
+      "name": "Prepare Bark fiber cord belt",
+      "inputs": {
+        "willow_bark_strips": 5,
+        "common_reed_fiber": 2
+      },
+      "outputs": {
+        "civilian_stock_bark_fiber_cord_belt": 1
+      },
+      "loss_units": 6,
+      "era": "Stone Age",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 4,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_embroidery_frame",
+      "name": "Prepare Embroidery frame",
+      "inputs": {
+        "oak_branch": 3,
+        "cotton_cloth": 2,
+        "cotton_yarn": 1
+      },
+      "outputs": {
+        "civilian_stock_embroidery_frame": 1
+      },
+      "loss_units": 5,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    }
+  ],
+  "visuals": {
+    "civilian_stock_stone_wash_basin": "HUT-000018",
+    "civilian_stock_wooden_wash_tub": "HUT-000019",
+    "civilian_stock_laundry_washboard": "HUT-000029",
+    "civilian_stock_clay_water_jar": "HUT-000037",
+    "civilian_stock_wooden_clogs": "WEA-000005",
+    "civilian_stock_canvas_utility_belt": "WEA-000046",
+    "civilian_stock_backpack_and_shoulder_straps": "WEA-000069",
+    "civilian_stock_rawhide_strip_bundle": "WEA-000072",
+    "civilian_stock_wooden_sole_blank": "WEA-000080",
+    "civilian_stock_bark_fiber_cord_belt": "WEA-000112",
+    "civilian_stock_embroidery_frame": "WEA-000156"
+  }
+}

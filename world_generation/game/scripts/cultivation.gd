@@ -353,7 +353,7 @@ func plant(lat:float,lon:float,day:int,ecology)->Dictionary:
 	return {"ok":true,"id":id,"reason":"Planted one owned hazelnut","mature_day":day+MATURITY_DAYS}
 
 func plant_crop(asset:String,lat:float,lon:float,day:int,ecology,era:String="",techs:Array=[])->Dictionary:
-	if Orchards.SPECIES.has(asset):
+	if Orchards.is_orchard_asset(asset):
 		if not _boundary(day) or ecology==null or ecology.world!=world:return {"ok":false,"reason":"Wait for actual completed world calendar"}
 		var old_active:=0
 		for row in rows.values():

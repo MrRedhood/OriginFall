@@ -6,7 +6,7 @@ import shutil
 import tempfile
 import unittest
 from v1_stage_contract import (
-    FAUNA4_PATH, FAUNA5_PATH, FAUNA5_IDS, FAUNA5_SOURCE, FAUNA5_BYTES, FAUNA5_SHA256,
+    FAUNA4_PATH, FAUNA5_PATH, FAUNA6_PATH, FAUNA5_IDS, FAUNA5_SOURCE, FAUNA5_BYTES, FAUNA5_SHA256,
     MAX_V1_PACKS, MAX_V1_RAW_BYTES, CORE_PATH, CITIZENS_PATH, OVERLAY_PATHS,
     GEOMETRY_PLAN_PATH, CARDS_PATH, approved_card_pages, selected_assets,
 )
@@ -52,10 +52,11 @@ class OriginalRevision5Stage(unittest.TestCase):
     def test_original_descriptor_tamper_and_missing(self):
         with tempfile.TemporaryDirectory() as tmp:
             project = Path(tmp)
-            for rel in (CORE_PATH, CITIZENS_PATH, *OVERLAY_PATHS, FAUNA4_PATH, FAUNA5_PATH, GEOMETRY_PLAN_PATH):
+            for rel in (CORE_PATH, CITIZENS_PATH, *OVERLAY_PATHS, FAUNA4_PATH, FAUNA5_PATH, FAUNA6_PATH, GEOMETRY_PLAN_PATH):
                 dst = project / rel
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(PROJECT / rel, dst)
+            self.assertFalse(selected_assets(project)[1])
             original = (project / FAUNA5_PATH).read_text()
             for field, val in [
                 ("original_geometry_verified", False),
