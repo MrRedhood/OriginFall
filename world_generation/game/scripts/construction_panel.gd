@@ -10,6 +10,7 @@ const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const MaterialPlans=preload("res://game/scripts/construction_material_plans.gd")
 ## Scene-independent player interface. Reads copied snapshots, sends commands to
 ## injected authority/dispatcher; does not own inventory, clock or simulation.
+const Coin=preload("res://game/scripts/city_citizen_money.gd")
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 var _plot_anchor:Array=[]
 var _plot_geo:Array=[]
@@ -662,7 +663,7 @@ func _review_key(c:Dictionary)->Dictionary:
 	if not (day is int or day is float) or not is_finite(float(day)) or float(int(day))!=float(day) or int(day)<0:return {}
 	if not c.get("era","Stone Age") is String:return {}
 	var techs:Array=technology.duplicate();techs.sort()
-	return {"definition_id":_current_def,"lat":lat,"lon":lon,"day":int(day),"techs":techs,"era":str(c.get("era","Stone Age")),"orientation_deg":_orientation_deg,"material_plan":_current_material_plan,"clock_busy":bool(_authority.pending_work()),"actor_lat":c.get("actor_lat",lat),"actor_lon":c.get("actor_lon",lon),"path_snapped":bool(c.get("path_snapped",false)),"snap_source_id":str(c.get("snap_source_id","")),"plot_width":int(c.get("plot_width",0)),"plot_depth":int(c.get("plot_depth",0))}
+	return {"definition_id":_current_def,"lat":lat,"lon":lon,"day":int(day),"techs":techs,"era":str(c.get("era","Stone Age")),"orientation_deg":_orientation_deg,"material_plan":_current_material_plan,"clock_busy":bool(_authority.pending_work()),"actor_lat":c.get("actor_lat",lat),"actor_lon":c.get("actor_lon",lon),"path_snapped":bool(c.get("path_snapped",false)),"snap_source_id":str(c.get("snap_source_id","")),"plot_width":int(c.get("plot_width",0)),"plot_depth":int(c.get("plot_depth",0)),"origincoin":c.get("origincoin",{}).duplicate(true)}
 
 func _assessment_key(a:Dictionary)->Dictionary:
 	var v:Dictionary=a.get("vegetation",{})
@@ -890,6 +891,14 @@ func _refresh_site_impl()->void:
 		_site_label.text+="\nVegetation clearance: verified clear."
 	_place.text="Plan with caution" if str(a.get("result",""))=="conditional" and bool(a.ok) else "Plan blueprint"
 	_place.disabled=not bool(a.ok) or _authority.pending_work()
+	var coin:Dictionary=ctx.get("origincoin",{})
+	if coin.get("active",false):
+		var price:int=Coin.building_price(d)
+		var balance:int=int(coin.get("public_balance",0))
+		_site_label.text+="\nOriginCoin: %d required · public tax budget %d. Materials and crew still required."%[price,balance]
+		_place.text="Buy blueprint · %d OC"%price
+		_place.disabled=_place.disabled or price<=0 or balance<price
+
 
 func _refresh_cache()->void:
 	if _basket_panel==null:return
@@ -1100,6 +1109,7 @@ func _send(action:Dictionary)->void:
 	if r.has("instance"):_current_instance=str(r.instance.id)
 	if _last_ok and str(action.action)=="place":
 		_forget_review();_last_message="Blueprint planned • %d crew assigned. Manage work in Projects."%int(r.get("instance",{}).get("crew",0))
+		if r.has("origincoin_paid"):_last_message+=" Paid %d OriginCoin."%int(r.origincoin_paid)
 	if r.has("job_id"):_current_job=str(r.job_id)
 	refresh()
 
@@ -1291,6 +1301,12 @@ func _sync_review_card()->void:
 		var resource:Dictionary=_production.resource(str(ids[0]))
 		summary+="\nFirst stage: %s %d missing%s"%[str(resource.get("name",ids[0])),int(shortage[ids[0]])," +%d more"%(ids.size()-1) if ids.size()>1 else ""]
 		compact_summary+="%s %d short%s"%[str(resource.get("name",ids[0])),int(shortage[ids[0]])," +%d more"%(ids.size()-1) if ids.size()>1 else ""]
+	var coin:Dictionary=_review_context.get("origincoin",{})
+	if coin.get("active",false) and not selected.is_empty():
+		var price:int=Coin.building_price(_authority.placement_definition(_current_def,_plot_width if Plots.is_plot(_current_def) else 0,_plot_depth if Plots.is_plot(_current_def) else 0))
+		var balance:int=int(coin.get("public_balance",0))
+		summary+="\nOriginCoin %d / %d available"%[price,balance]
+		compact_summary+="\n%d OC · %d available"%[price,balance]
 	# Command outcomes belong to the existing dispatcher. Preserve explicit
 	# failure/success feedback in this compact copy instead of obscuring it.
 	if not _last_message.is_empty() and not _last_ok:

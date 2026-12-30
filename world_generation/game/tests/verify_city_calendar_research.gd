@@ -88,12 +88,12 @@ func check_fallback_clock()->void:
 	r.advance_day(limit+3,empty,0)
 	check(r.fallback_work==Research.FALLBACK_INTERVAL+100 and r.tier_work.starter==120,"Nonworking school resumes unaided clock; extinct population stops both")
 	var raw:=r.snapshot();var restored:=Research.new()
-	check(restored.restore(JSON.parse_string(JSON.stringify(raw)),limit+3,0,[]) and restored.snapshot()==raw,"Schema 3 retains exact fallback balance and work")
+	check(restored.restore(JSON.parse_string(JSON.stringify(raw)),limit+3,0,[]) and restored.snapshot()==raw,"Schema 4 retains exact fallback balance and work")
 	var corrupt:=raw.duplicate(true);corrupt.fallback_work+=1
 	check(not Research.new().restore(corrupt,limit+3,0,[]),"Fractional fallback work rejected")
 	corrupt=raw.duplicate(true);corrupt.fallback_work=(limit+3)*100
 	check(not Research.new().restore(corrupt,limit+3,0,[]),"Impossible overlapping school and unaided work rejected")
-	var old:=raw.duplicate(true);old.schema=2;old.erase("fallback_work");old.earned=0
+	var old:=raw.duplicate(true);old.schema=2;old.erase("fallback_work");old.erase("historical_purchases");old.earned=0
 	var from_v2:=Research.new()
 	check(from_v2.restore(old,limit+3,0,[]) and from_v2.fallback_work==0 and from_v2.tier_work.starter==120,"Schema 2 preserves tier work without retroactive fallback points")
 
@@ -138,6 +138,42 @@ func check_catalog_capacity()->void:
 	check(page.catalog_valid and page.node_count==20000 and page.branch_count==500 and page.nodes.size()==200 and page.next_offset==-1,"20,000-record / 500-branch synthetic capacity; page hard-capped at 200")
 	check(r.query(EducationFixture.new(),0,5,"Stress",0,3,"","stress123").total==40,"Large catalog branch query counts true matching records")
 
+func check_currency_costs(owner)->void:
+	var r:=Research.new()
+	r.bind(owner,catalog,preload("res://game/scripts/independent_session.gd").TECHS)
+	for node in r.nodes.values():check(node.cost>=1 and node.cost<=5,"Research cost 1–5 · "+node.id)
+	var fixture:Dictionary={"schema":1,"earned":25,"spent":0,"last_day":10,"purchased":{},"legacy":[]}
+	check(r.restore(fixture,10,r.ages.size()-1,r.starter),"Earned points legacy fixture")
+	check(not r.techs().has("research.currency_cloth"),"No initial OriginCoin entitlement")
+	check(not r.buy("currency_digital",r.ages.size()-1,10).ok and r.points()==25,"Digital cannot skip predecessors")
+	check(not r.buy("currency_metal",r.ages.size()-1,10).ok,"Metal cannot skip cloth")
+	check(r.buy("currency_cloth",0,10).ok and r.points()==24 and "research.currency_cloth" in r.techs(),"Cloth available at Stone Age for one point")
+	check(not r.buy("currency_metal",0,10).ok and not r.buy("currency_paper",r.ages.size()-1,10).ok,"Era and prerequisite checked separately")
+	check(r.buy("currency_metal",r.ages.find("Copper Age"),10).ok and r.points()==22,"Metal after cloth for two points")
+	check(r.buy("currency_paper",r.ages.find("Classical"),10).ok and r.points()==19,"Paper after metal for three points")
+	check(r.buy("currency_digital",r.ages.find("Modern"),10).ok and r.points()==14,"Digital after paper for five points")
+	var reloaded:=Research.new();reloaded.bind(owner,catalog,r.starter)
+	check(reloaded.restore(JSON.parse_string(JSON.stringify(r.snapshot())),10,r.ages.size()-1,r.starter) and reloaded.snapshot()==r.snapshot(),"Exact currency ladder persistence")
+	var corrupt:=r.snapshot();corrupt.purchased.erase("currency_cloth");corrupt.spent-=1
+	check(not reloaded.restore(corrupt,10,r.ages.size()-1,r.starter),"Corrupted save cannot skip currency predecessor")
+	var currency:=r.query(owner,r.ages.size()-1,5,"Currency")
+	check(currency.total==4 and currency.nodes[0].cost==1 and currency.nodes[3].prerequisite.contains("Paper"),"Visible four-tier currency chain and prices")
+	var chosen:=""
+	for n in r.nodes.values():
+		if str(n.id).begins_with("family_") and not str(n.prior).is_empty():chosen=n.id;break
+	check(not chosen.is_empty() and not r.buy(chosen,r.ages.size()-1,10).ok,"Later generic domain requires preceding technology")
+	# Existing saves keep actual old charges, including >5 points, and keep
+	# formerly legal later-tier purchases that had no predecessor.
+	var old:Dictionary={"schema":3,"earned":100,"spent":int(r.nodes[chosen].legacy_cost)+27,"last_day":10,"purchased":{"medicine_novice":1,"medicine_intermediate":2,"medicine_advanced":3,chosen:4},"legacy":[],"previous_earned":100,"tier_work":{"starter":0,"elementary":0,"high":0,"university":0},"fallback_work":0}
+	var migrated:=Research.new();migrated.bind(owner,catalog,r.starter)
+	check(migrated.restore(old,10,r.ages.size()-1,r.starter) and migrated.spent==old.spent and migrated.purchased.has(chosen),"Old prices and formerly legal advanced purchase preserved without refund")
+	var view:Dictionary=migrated.query(owner,r.ages.size()-1,5,"Medical",0,20,"Advanced Medicine")
+	check(view.nodes.size()==1 and view.nodes[0].cost<=5 and view.nodes[0].paid_cost==16 and view.nodes[0].legacy_cost_preserved,"Historical price remains visible beside capped current price")
+	var v4:=migrated.snapshot();var again:=Research.new();again.bind(owner,catalog,r.starter)
+	check(again.restore(v4,10,r.ages.size()-1,r.starter) and again.snapshot()==v4,"Migrated historical purchase ledger exact roundtrip")
+	v4.historical_purchases.medicine_advanced=1
+	check(not again.restore(v4,10,r.ages.size()-1,r.starter),"Tampered historical charge rejected")
+
 func run()->void:
 	check_education_clocks()
 	check_fallback_clock()
@@ -174,6 +210,7 @@ func run()->void:
 	var research:=Research.new();research.bind(owner,catalog,preload("res://game/scripts/independent_session.gd").TECHS)
 	check(research.locked_building("BLD-000031").is_empty() and research.locked_building("BLD-910003")=="Novice Medicine" and research.locked_building("BLD-000116")=="Novice Medicine","Starter school free research; shared medicine gate")
 	check_catalog_pages(research,owner)
+	check_currency_costs(owner)
 	var categories:Array=research.view(owner,0,30).categories
 	print("RESEARCH_CATEGORIES ",categories)
 	for category in ["Buildings","Food","Plants","Animals","People","Materials","Tools","Transport","Clothes","Utilities","Landscape"]:
@@ -207,14 +244,14 @@ func run()->void:
 	# the construction fixture by 105 years.
 	var old:Dictionary={"schema":1,"earned":3,"spent":0,"last_day":6,"purchased":{},"legacy":[]}
 	check(research.restore(JSON.parse_string(JSON.stringify(old)),6,0,research.starter) and research.previous_earned==3,"Legacy earned/owned points retained; old daily rate retired")
-	var before:=research.points();var purchase:=research.buy("medicine_novice",0,6)
-	check(purchase.ok and research.points()==before-3,"One real point purchase")
+	var before:=research.points();var cost:int=research.nodes.medicine_novice.cost;var purchase:=research.buy("medicine_novice",0,6)
+	check(purchase.ok and research.points()==before-cost,"One real point purchase")
 	check(research.locked_building("BLD-910003").is_empty() and research.locked_building("BLD-000116").is_empty(),"Both related medicine buildings opened")
 	check(research.techs().has("research.medicine_novice"),"Actual placement permission token")
 	var clinic:Dictionary=owner.assess("BLD-910003",200.0/world.radius,0.0,6,research.techs(),"Stone Age")
 	var herbal:Dictionary=owner.assess("BLD-000116",300.0/world.radius,0.0,6,research.techs(),"Stone Age")
 	check(clinic.ok and herbal.ok,"Both concrete building placement authorities accept purchased novice family")
-	check(not research.buy("medicine_novice",0,6).ok and research.points()==before-3,"No duplicate purchase")
+	check(not research.buy("medicine_novice",0,6).ok and research.points()==before-cost,"No duplicate purchase")
 	check(not research.buy("medicine_advanced",0,6).ok,"Advanced medicine prerequisite and era")
 	var snapshot:=research.snapshot()
 	var restored:=Research.new();restored.bind(owner,catalog,research.starter)

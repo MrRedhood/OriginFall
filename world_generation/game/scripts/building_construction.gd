@@ -1301,12 +1301,16 @@ func restore(data:Dictionary)->bool:
 		if r.status in ["planned","building","repairing"]:used_crew+=int(r.crew)
 	if has_plans!=seen_plans or has_tiles!=seen_tiles or has_upgrades!=seen_upgrades:return false
 	var demolition_ids:Dictionary={}
-	var external:Dictionary=_stock.snapshot().external
+	var external:Dictionary={}
+	if _stock.has_method("snapshot"):
+		var stock_state:Dictionary=_stock.snapshot()
+		external=stock_state.get("external",{})
 	for r in records.values():
 		if r.has("construction_upgrade") and not str(r.construction_upgrade.training_source).is_empty():
 			var source:Dictionary=records.get(r.construction_upgrade.training_source,{})
 			if source.is_empty() or not source.has("training_completed_day") or int(source.training_completed_day)>int(r.created_day) or str(source.definition_id) not in Upgrades.TRAINING_IDS:return false
 		if r.has("demolition"):
+			if not _stock.has_method("snapshot"):return false
 			if bool(data.calendar_enabled) and int(r.demolition.hour)!=int(data.calendar_offset)+int(r.demolition.day)*24:return false
 			for res in r.demolition.resources:
 				var rid:=Upgrades.receipt(str(r.id),str(res))

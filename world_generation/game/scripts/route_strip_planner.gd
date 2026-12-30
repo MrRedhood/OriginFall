@@ -2,6 +2,7 @@ extends RefCounted
 ## Read-only bounded cardinal route quote for the independent manual owner.
 ## Final submission uses ordinary sequential construction commands; nothing here
 ## creates or reserves stock or invents a transport network.
+const Coin=preload("res://game/scripts/city_citizen_money.gd")
 const Routes=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const MAX_PATH_SEGMENTS:=8
 const MAX_ROAD_SEGMENTS:=4
@@ -76,6 +77,11 @@ static func quote(session,request:Dictionary,day:int)->Dictionary:
 			return base
 	var legal:=true
 	if c.instance_count(true)+count>c.MAX_INSTANCES:legal=false;base.reason="Construction record capacity would be exceeded."
+	var money= session.get("money")
+	if money!=null and money.purchase_state().get("active",false):
+		base["origincoin_price"]=Coin.building_price(d)*count
+		base["origincoin_available"]=int(money.purchase_state().get("public_balance",0))
+		if not money.can_purchase(int(base.origincoin_price),day):legal=false;base.reason="Insufficient OriginCoin for the full route plan."
 	var conditional:=false;var pending:=false
 	for i in rows.size():
 		var row:Dictionary=rows[i]
@@ -100,7 +106,7 @@ static func quote(session,request:Dictionary,day:int)->Dictionary:
 	base.ok=legal and not pending
 	if base.ok:
 		base.reason="All exact segments can be planned; materials and work remain required."
-		base["token"]=JSON.stringify({"day":day,"seed":str(w.world_seed),"revision":c.path_layout_revision(),"request":request,"rows":rows,"available":available,"conditional":conditional},"",true,true).sha256_text()
+		base["token"]=JSON.stringify({"day":day,"seed":str(w.world_seed),"revision":c.path_layout_revision(),"request":request,"rows":rows,"available":available,"conditional":conditional,"origincoin_price":base.get("origincoin_price",0),"origincoin_available":base.get("origincoin_available",0)},"",true,true).sha256_text()
 	return base
 
 static func submit(session,raw:Dictionary,day:int)->Dictionary:

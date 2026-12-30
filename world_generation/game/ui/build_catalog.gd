@@ -16,6 +16,7 @@ var progress_key:Array=[]
 var milestone:=""
 var rows:=1
 var tile_height:=112.0
+const Coin=preload("res://game/scripts/city_citizen_money.gd")
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
@@ -258,6 +259,9 @@ func _show_window()->void:
 		tile.picture=_picture(d)
 		tile.caption_size=font_size-2
 		tile.tooltip_text=d.name
+		if progress_key.size()>5 and bool(progress_key[5]) and not d.has("cell"):
+			var pricing:Dictionary=workshop._authority.placement_definition(d.id,Plots.minimum(d.id) if Plots.is_plot(d.id) else 0,Plots.minimum(d.id) if Plots.is_plot(d.id) else 0)
+			tile.tooltip_text+=" · %d OC"%Coin.building_price(pricing)
 		tile.toggle_mode=true
 		tile.add_theme_stylebox_override("normal",_normal)
 		for state in ["pressed","hover","hover_pressed","focus"]:tile.add_theme_stylebox_override(state,_selected)
@@ -314,7 +318,7 @@ func open()->void:
 func _refresh_access(force:bool=false)->void:
 	var c:Dictionary=workshop._ctx()
 	milestone=c.get("milestone","")
-	var key:=[c.get("camp",false),c.get("era","Stone Age"),c.get("techs",[]),c.get("research_gates",{}),c.get("research_enabled",false)]
+	var key:=[c.get("camp",false),c.get("era","Stone Age"),c.get("techs",[]),c.get("research_gates",{}),c.get("research_enabled",false),bool(c.get("origincoin",{}).get("active",false))]
 	if not force and key==progress_key:return
 	progress_key=key.duplicate(true)
 	home.visible=bool(key[0])
@@ -519,6 +523,13 @@ func _describe()->void:
 		hours+=int(stage.labor_hours)
 		for id in stage.materials:total[id]=int(total.get(id,0))+int(stage.materials[id])
 	rows.append("%d crew-hours"%hours)
+	var coin:Dictionary=workshop._ctx().get("origincoin",{})
+	if coin.get("active",false):
+		var pricing:Dictionary=workshop._authority.placement_definition(d.id,Plots.minimum(d.id) if Plots.is_plot(d.id) else 0,Plots.minimum(d.id) if Plots.is_plot(d.id) else 0)
+		var cost:int=Coin.building_price(pricing)
+		rows.append("%d OriginCoin%s · public budget %d"%[cost," minimum plot" if Plots.is_plot(d.id) else "",int(coin.get("public_balance",0))])
+		rows.append("Pay on placement; real materials and labor still required.")
+
 	rows.append("\nMaterials · standard")
 	for id in total:
 		var missing:=maxi(0,int(total[id])-int(workshop._production.available(id)))

@@ -121,6 +121,14 @@ var _research_rows:Array=[]
 var _research_selection:=""
 var _research_message:=""
 var _research_signature:=""
+var _finance_provider:Callable
+var _finance_dispatch:Callable
+var _finance_button:Button
+var _finance_dialog:Control
+var _finance_detail:RichTextLabel
+var _finance_tax:SpinBox
+var _finance_apply:Button
+var _finance_feedback:Label
 var _journal_provider:Callable
 var _journal_dispatch:Callable
 var _journal_style_urgent:=-1
@@ -379,6 +387,8 @@ func _describe_research()->void:
 		if row.id!=_research_selection:continue
 		var lines:PackedStringArray=[str(row.name)+" • "+str(row.era),str(row.get("description",""))]
 		if not str(row.prerequisite).is_empty():lines.append("Requires "+str(row.prerequisite))
+		if row.unlocked:lines.append("Paid %d RP%s"%[int(row.get("paid_cost",row.cost))," (legacy cost retained)" if row.get("legacy_cost_preserved",false) else ""])
+		else:lines.append("Cost: %d RP"%int(row.cost))
 		lines.append("Unlocks "+str(row.buildings.size())+" related buildings and "+str(row.grants.size())+" knowledge prerequisites.")
 		lines.append("Categories: "+", ".join(row.categories))
 		if not row.recipes.is_empty():lines.append(str(row.recipes.size())+" catalog recipes linked to this family.")
@@ -398,6 +408,47 @@ func _describe_research()->void:
 		_research_unlock.text="Researched" if row.unlocked else "Spend %d points"%int(row.cost)
 		return
 	_research_info.text="No research families available";_research_unlock.disabled=true
+
+func configure_city_finance(provider:Callable,dispatch:Callable)->void:
+	_finance_provider=provider;_finance_dispatch=dispatch
+	_finance_button=Button.new();_finance_button.name="OriginCoinFinance";_finance_button.text="OriginCoin";_finance_button.tooltip_text="Public OriginCoin and tax policy"
+	_city_button(_finance_button,null,false);_city_dock_row.add_child(_finance_button);_city_dock_row.move_child(_finance_button,mini(2,_city_dock_row.get_child_count()-1))
+	_finance_button.pressed.connect(_open_finance)
+	var view:=_new_modal("OriginCoin and tax policy","OriginCoinFinanceDialog")
+	_finance_dialog=view.overlay
+	var card:PanelContainer=_modal_cards[_finance_dialog]
+	card.theme=ThemeFactory.create_city();card.add_theme_stylebox_override("panel",ThemeFactory.city_panel(14,12))
+	var column:VBoxContainer=view.column
+	var title:Label=column.get_child(0);title.add_theme_color_override("font_color",CITY_INK)
+	_finance_detail=RichTextLabel.new();_finance_detail.scroll_active=true;_finance_detail.custom_minimum_size=Vector2(220,80);_finance_detail.size_flags_vertical=Control.SIZE_EXPAND_FILL;column.add_child(_finance_detail)
+	var controls:=HBoxContainer.new();column.add_child(controls)
+	var label:=Label.new();label.text="Income tax %";controls.add_child(label)
+	_finance_tax=SpinBox.new();_finance_tax.min_value=0;_finance_tax.max_value=100;_finance_tax.step=1;_finance_tax.custom_minimum_size=Vector2(100,42);controls.add_child(_finance_tax)
+	_finance_apply=Button.new();_finance_apply.text="Apply";_finance_apply.custom_minimum_size=Vector2(74,42);controls.add_child(_finance_apply)
+	_finance_apply.pressed.connect(func():
+		if not _finance_dispatch.is_valid():return
+		var r:Dictionary=_finance_dispatch.call(int(_finance_tax.value))
+		_finance_feedback.text=str(r.get("reason","Tax policy unavailable"));_refresh_finance())
+	_close_control(_finance_dialog,controls)
+	_finance_feedback=Label.new();_finance_feedback.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;column.add_child(_finance_feedback)
+	_finance_button.visible=not _choosing_camp;_queue_layout()
+
+func _open_finance()->void:
+	if not is_instance_valid(_finance_dialog):return
+	var state:Dictionary=_finance_provider.call() if _finance_provider.is_valid() else {}
+	_finance_tax.value=int(state.get("tax_rate",0));_finance_feedback.text=""
+	_popup(_finance_dialog,Vector2(560,330));_refresh_finance()
+
+func _refresh_finance()->void:
+	if not is_instance_valid(_finance_dialog) or not _finance_dialog.visible or not _finance_provider.is_valid():return
+	var state:Dictionary=_finance_provider.call()
+	var active:bool=state.get("active",false)
+	_finance_tax.editable=active and bool(state.get("ready",false));_finance_apply.disabled=not _finance_tax.editable
+	if not active:
+		_finance_detail.text="Resource economy · currency not invented.\nBuildings and survival require actual materials. Research Cloth currency first, then metal coins, paper notes and digital OriginCoin in order."
+		return
+	var today:Dictionary=state.get("last_totals",{})
+	_finance_detail.text="OriginCoin · %s\nPublic construction budget: %d\nWage reserve: %d · Personal wallets: %d\nCurrent tax: %d%% · Lifetime tax collected: %d\nLatest wages: %d · Paid living expenses: %d\nMean wellbeing: %.1f / 100\nHigher taxes lower happiness. Income taxes fund new blueprints; materials and labor are still required."%[str(state.get("stage","")),int(state.get("public_balance",0)),int(state.get("treasury",0)),int(state.get("private_total",0)),int(state.get("tax_rate",0)),int(state.get("tax_collected",0)),int(today.get("wages_paid",0)),int(today.get("living_cost_paid",0)),float(state.get("wellbeing",0.0))]
 
 func configure_city_journal(provider:Callable,dispatch:Callable)->void:
 	_journal_provider=provider;_journal_dispatch=dispatch
@@ -478,6 +529,7 @@ func choosing_camp(active:bool)->void:
 		_stock_row.hide();_city_dock_scroll.visible=not active;_city_stock_scroll.visible=not active
 		if is_instance_valid(_journal_button):_journal_button.visible=not active
 		if is_instance_valid(_research_button):_research_button.visible=not active
+		if is_instance_valid(_finance_button):_finance_button.visible=not active
 	_queue_layout()
 
 func _short_label(caption:String,color:Color,points:int)->Label:
@@ -718,6 +770,10 @@ func _refresh_summary()->void:
 		if bool(actual.get("calendar_catching_up",false)):_city_stats.text+=" • Calendar catching up"
 		_city_stats.tooltip_text=_city_stats.text
 		if is_instance_valid(_research_button):_research_button.text="%d RP"%int(actual.get("research_points",0))
+		if is_instance_valid(_finance_button):
+			var wallet:Dictionary=actual.get("origincoin",{})
+			_finance_button.text="%d OC"%int(wallet.get("public_balance",0)) if wallet.get("active",false) else "Barter"
+			_finance_button.tooltip_text="OriginCoin public construction balance" if wallet.get("active",false) else "Resources only; currency research required"
 	var message:String=str(view.get("message","")) if view is Dictionary else ""
 	if message.is_empty():message=_life.text.get_slice("|",0).strip_edges()
 	_event.text="Advancing to day %s"%str(view.get("calendar_target",current_day)) if pending else message
@@ -745,7 +801,7 @@ func _observation_action(action:String)->void:
 func observe_frame()->void:
 	var ms:=Time.get_ticks_msec()
 	if ms-_last_stock_update>=250:
-		_last_stock_update=ms;_refresh_stocks();_refresh_city_stock_detail();_refresh_summary();_refresh_journal();_refresh_research()
+		_last_stock_update=ms;_refresh_stocks();_refresh_city_stock_detail();_refresh_summary();_refresh_journal();_refresh_research();_refresh_finance()
 	if ms-_last_needs_update>=750:
 		_last_needs_update=ms;_refresh_needs()
 	if not frame_observation.running:return
@@ -802,7 +858,7 @@ func _fit_modal(dialog:Control)->void:
 
 func _popup(dialog:Control,preferred:Vector2)->void:
 	if not is_instance_valid(_root):return
-	for other in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog]:
+	for other in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog,_finance_dialog]:
 		if is_instance_valid(other) and other!=dialog:other.hide()
 	_modal_sizes[dialog]=preferred
 	_root.move_child(dialog,-1);dialog.show();_fit_modal(dialog);_queue_layout()
@@ -812,7 +868,7 @@ func _open_calendar()->void:_popup(_calendar,Vector2(570,maxf(250.0,_touch*3+_fo
 func _open_world()->void:_popup(_world_dialog,Vector2(570,maxf(250.0,_touch*3+_font*3+50)))
 
 func close_details_if_open()->bool:
-	for dialog in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog]:
+	for dialog in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog,_finance_dialog]:
 		if is_instance_valid(dialog) and dialog.visible:dialog.hide();return true
 	return false
 
@@ -895,7 +951,7 @@ func _layout()->void:
 		_layout_city_header(left,right,top,bottom,width,compact)
 		_layout_city_cards(size,safe,left,right,top,bottom,width)
 		_refresh_summary()
-		for modal in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog]:_fit_modal(modal)
+		for modal in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog,_finance_dialog]:_fit_modal(modal)
 		return
 	for control in [_map_button,_status_button,_menu,_advance_button,_world_button]:
 		_caption(control,compact)
@@ -974,7 +1030,7 @@ func _layout()->void:
 	_dock.position=Vector2(left-4,_action_top-4);_dock.size=Vector2(width+8,dock_height+8)
 	_layout_city_cards(size,safe,left,right,top,bottom,width)
 	_refresh_summary()
-	for modal in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog]:_fit_modal(modal)
+	for modal in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog,_finance_dialog]:_fit_modal(modal)
 
 
 func _layout_city_header(left:float,right:float,top:float,bottom:float,width:float,compact:bool)->void:
@@ -1005,7 +1061,7 @@ func _layout_city_header(left:float,right:float,top:float,bottom:float,width:flo
 	_city_dock_scroll.position=Vector2(left,_action_top);_city_dock_scroll.size=Vector2(width,dock_h)
 	for child in _city_dock_row.get_children():
 		if child is Button:
-			child.custom_minimum_size=Vector2(_touch*1.6 if child==_research_button else _touch,_touch)
+			child.custom_minimum_size=Vector2(_touch*1.6 if child in [_research_button,_finance_button] else _touch,_touch)
 			child.add_theme_constant_override("icon_max_width",roundi(_touch*.52))
 	_city_stock_scroll.position=Vector2(left,hud_bottom+6.0)
 	var journal_h:=_touch+3.0 if is_instance_valid(_journal_button) and not _choosing_camp else 0.0

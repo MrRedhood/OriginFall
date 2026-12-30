@@ -15,9 +15,11 @@ func run()->void:
 	var careers:=Careers.new(world,owner)
 	var safety:=Safety.new(world,stock,owner,camp);var education:=Education.new(owner)
 	var money:=Money.new(world,owner)
-	check(money.initialize(registry),"Explicit finite opening grant")
-	check(money.audit().valid and money.treasury==11700 and money.profile("camp-01").balance==10,"12,000 credits total, opening transfer once")
-	check(money.initialize(registry) and money.treasury==11700,"Repeated initialization no mint")
+	check(money.initialize(registry),"Initialize barter mode")
+	check(money.audit().valid and money.treasury==0 and money.profile("camp-01").balance==0 and money.view().accounts==0,"No OriginCoin before research")
+	check(money.initialize(registry) and money.treasury==0,"Repeated initialization cannot mint")
+	check(not money.set_tax_rate(10,0) and not money.sync_currency(["research.currency_metal"],registry,0),"No pre-research tax or skipped phase")
+	check(Money.new(world,owner).restore(JSON.parse_string(JSON.stringify(money.snapshot())),0,registry,careers,safety),"Barter JSON restore")
 	check(money.profile("test-child").balance==0,"Child zero balance")
 	check(not money.advance_day(1,registry,careers,safety).ok,"Cannot pay before actual shifts")
 	var techs:=["stone_tools","wood.basic","masonry","research.safety_watch","research.safety_police"]
@@ -27,6 +29,8 @@ func run()->void:
 		var p:Dictionary=owner.place(id,0,float(70+60*i)/world.radius,0,techs,false,"Classical")
 		check(p.ok,"Actual construction "+id)
 		if p.ok:check(owner.set_crew(p.instance.id,6).ok,"Actual work crew")
+	var tech_currency:Array=[]
+	var purchased:Dictionary={}
 	for d in range(1,241):
 		check(advance(owner,d,128,true),"Actual construction calendar")
 		var patrol:Dictionary=safety.advance_day(d,registry,techs,"Classical",0,careers)
@@ -38,6 +42,53 @@ func run()->void:
 		check(money.advance_day(d,registry,careers,safety).ok,"Money commits actual salaries and living costs")
 		registry.day=d
 		check(money.audit().valid,"Constant finite credit supply")
+		if d==1:
+			check(money.treasury==0 and money.profile("camp-01").total_income==0 and money.profile("camp-01").living_cost_paid==0,"Barter actual worked day pays and charges nothing")
+			tech_currency.append("research.currency_cloth");purchased.currency_cloth=d
+			check(money.sync_currency(tech_currency,registry,d),"Paid cloth research activates OriginCoin")
+			check(money.treasury==11700 and money.profile("camp-01").balance==10 and money.public_balance==0 and money.audit().total==12000,"Finite one-time issuance plus adult personal grant")
+			check(money.sync_currency(tech_currency,registry,d) and money.treasury==11700,"Repeated currency unlock cannot mint")
+		if d==20:
+			check(money.set_tax_rate(25,d),"Income tax policy configured")
+			check(not money.set_tax_rate(-1,d) and not money.set_tax_rate(101,d),"Invalid tax percentages rejected")
+		if d==40:
+			check(money.public_balance>0 and money.audit().tax_collected==money.public_balance,"Actual income taxes fund separate public budget")
+			var price:=Money.building_price(owner.placement_definition("BLD-000031"))
+			check(price==2 and money.can_purchase(price,d),"Real stage labor price")
+			var point:=float(300)/world.radius
+			var plan:Dictionary=owner.place("BLD-000031",0,point,d,techs,false,"Classical")
+			check(plan.ok,"Actual new placement")
+			if plan.ok:
+				var before:int=money.public_balance
+				check(not money.purchase(plan.instance.id,price+1,d),"Reject incorrect fee")
+				check(money.purchase(plan.instance.id,price,d) and money.public_balance==before-price,"Charge exact public fee")
+				check(not money.purchase(plan.instance.id,price,d),"Reject double payment")
+				check(not money.rollback_purchase(plan.instance.id,d),"No refund for living placement")
+			plan=owner.place("BLD-000031",0,float(350)/world.radius,d,techs,false,"Classical")
+			check(plan.ok and money.purchase(plan.instance.id,price,d),"Actual second paid placement")
+			if plan.ok:
+				var before:int=money.public_balance
+				check(owner.cancel(plan.instance.id).ok and money.rollback_purchase(plan.instance.id,d) and money.public_balance==before+price,"Actual canceled placement rollback")
+				check(not money.rollback_purchase(plan.instance.id,d),"Repeated rollback rejected")
+			plan=owner.place("BLD-000031",0,float(400)/world.radius,d,techs,false,"Classical")
+			check(plan.ok and not money.void_failed_purchase(plan.instance.id,d),"Cannot void an active unpaid placement")
+			if plan.ok:
+				var before:int=money.public_balance
+				check(owner.cancel(plan.instance.id).ok and money.void_failed_purchase(plan.instance.id,d) and money.public_balance==before,"Failed payment cancel retains zero-effect receipt")
+		if d in [60,120,180]:
+			var next_id:String={60:"currency_metal",120:"currency_paper",180:"currency_digital"}[d]
+			tech_currency.append("research."+next_id);purchased[next_id]=d
+			var before:=money.audit()
+			check(money.sync_currency(tech_currency,registry,d) and money.audit()==before,"Research upgrades monetary representation without balance change")
+			check(money.validate_currency(tech_currency,purchased),"Phase agrees with paid research")
+		if d==200:check(money.set_tax_rate(100,d),"100 percent tax accepted")
+		if d==201:
+			check(money.view().last_totals.tax_collected==money.view().last_totals.wages_paid and money.audit().valid,"100 percent only actual gross wage, finite public transfer")
+			check(money.set_tax_rate(25,d),"Restore normal tax policy")
+		if d==210:check(money.set_tax_rate(0,d),"Zero tax accepted")
+		if d==211:
+			check(money.view().last_totals.tax_collected==0,"Zero tax produces no public revenue")
+			check(money.set_tax_rate(25,d),"Restore normal tax policy after zero rate")
 		if d==30:
 			var shifts:Dictionary=careers.view().actual_shifts
 			for id in shifts:
@@ -50,13 +101,19 @@ func run()->void:
 			check(not unemployed.is_empty() and money.profile(unemployed).last_income==0 and money.profile(unemployed).balance>=0,"No fabricated wages or negative wallet for unassigned adult")
 	var totals:=money.view()
 	check(totals.misconduct_cases>0 and totals.recovered>0,"Actual nonviolent treasury diversion and restitution")
-	check(totals.treasury+totals.private_total==Money.TOTAL_CREDITS,"Conservation after corruption/recovery")
+	check(totals.treasury+totals.private_total+totals.public_balance==Money.TOTAL_CREDITS,"Conservation after corruption/recovery and taxes")
 	check(money.report_since(0,registry).any(func(e):return str(e.key).begins_with("money-misconduct:")),"Named genuine misconduct journal")
 	check(money.report_since(0,registry).any(func(e):return str(e.key).begins_with("money-recovery:")),"Named genuine recovery journal")
 	var saved:=money.snapshot();var raw:Dictionary=JSON.parse_string(JSON.stringify(saved))
 	var loaded:=Money.new(world,owner)
 	check(loaded.restore(raw,240,registry,careers,safety),"JSON money restored with actual careers")
 	check(JSON.stringify(loaded.snapshot())==JSON.stringify(saved),"Exact money persistence")
+	check(loaded.validate_currency(tech_currency,purchased),"Loaded stage matches paid research")
+	var fake_days:=purchased.duplicate();fake_days.currency_paper=119
+	check(not loaded.validate_currency(tech_currency,fake_days),"Wrong currency research date rejected")
+	var purchase_id:String=raw.currency.purchases.keys()[0]
+	var no_receipt:Dictionary=raw.duplicate(true);no_receipt.currency.purchases.erase(purchase_id)
+	check(not loaded.restore(no_receipt,240,registry,careers,safety),"Missing post-unlock construction receipt rejected")
 	var bad:Dictionary=raw.duplicate(true);bad.treasury+=1
 	check(not loaded.restore(bad,240,registry,careers,safety),"Minted treasury refused")
 	bad=raw.duplicate(true);bad.accounts["camp-01"].balance+=1
@@ -75,8 +132,16 @@ func run()->void:
 	var migrated_registry:=Registry.new();migrated_registry.day=240;migrated_registry.people=registry.people.duplicate(true)
 	migrated_registry.people[0].death_day=100;migrated_registry.people[0].alive=false
 	var migrated:=Money.new(world,owner)
-	check(migrated.restore({},240,migrated_registry,careers,safety),"Progressed pre-money save initializes at current day")
-	check(migrated.profile(str(migrated_registry.people[0].entity_id)).balance==0 and migrated.treasury==11710,"Dead original receives no retroactive endowment")
+	check(migrated.restore({},240,migrated_registry,careers,safety) and migrated.treasury==0,"Progressed pre-money save initializes barter")
+	check(not migrated.validate_currency(tech_currency,purchased),"Missing money state cannot match already purchased currency")
+	var old_accounts:Dictionary={}
+	for person in migrated_registry.people:
+		var grant:=10 if bool(person.get("opening_resident",false)) and bool(person.alive) else 0
+		var a:=money._new_account(grant);a.erase("tax_paid");a.erase("tax_carry");a.erase("last_tax")
+		old_accounts[person.entity_id]=a
+	var legacy:Dictionary={"schema":1,"start_day":240,"last_day":240,"treasury":11710,"accounts":old_accounts,"cases":{},"last_shifts":{},"last_totals":{}}
+	check(migrated.restore(legacy,240,migrated_registry,careers,safety),"Explicit legacy active money snapshot preserves balances")
+	check(migrated.validate_currency([]) and migrated.profile(str(migrated_registry.people[0].entity_id)).balance==0 and migrated.treasury==11710,"Dead original receives no retroactive endowment, grandfathered cloth")
 	check(Money.new(world,owner).restore(migrated.snapshot(),240,migrated_registry,careers,safety),"Migrated deceased opening basis restores exactly")
 	print("CITY_MONEY_FIXTURE ",JSON.stringify(totals))
 	print("CITY_MONEY_QA checks=%d failures=%d"%[tested,failed]);quit(1 if failed else 0)

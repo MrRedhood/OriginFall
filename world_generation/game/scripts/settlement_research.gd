@@ -33,7 +33,8 @@ const BRANCH_PURPOSE:={
 	"safety":"Community protection and crime prevention.",
 	"construction":"Specialized builders and faster construction.",
 	"material":"Material-saving construction methods.",
-	"demolition":"Recovery of materials from completed buildings."
+	"demolition":"Recovery of materials from completed buildings.",
+	"currency":"OriginCoin exchange mediums; settlements use goods and barter before currency."
 }
 const StockGroups=preload("res://game/scripts/settlement_stock_categories.gd")
 const SPECIAL:={"BLD-000864":"construction_organization","BLD-000865":"construction_organization","BLD-000869":"construction_mechanization","BLD-910003":"medicine_novice","BLD-000116":"medicine_novice","BLD-910009":"medicine_intermediate","PBL-000039":"medicine_advanced","PBL-000040":"medicine_advanced","PBL-000045":"education_school","BLD-910001":"education_advanced","BLD-910011":"education_advanced","BLD-910015":"education_university","BLD-000928":"education_university","BLD-000929":"education_university","PBL-000115":"agriculture_basic","PBL-000114":"agriculture_irrigated","PBL-000113":"agriculture_irrigated","PBL-000208":"agriculture_specialized","PBL-000209":"agriculture_specialized","PBL-000119":"agriculture_specialized","BLD-000036":"safety_watch","BLD-920010":"safety_police"}
@@ -44,6 +45,8 @@ var technology_names:Dictionary={}
 var starter:Array=[]
 var ages:Array=[]
 var purchased:Dictionary={}
+# Legacy purchases retain their original prices and predecessor policy.
+var historical_purchases:Dictionary={}
 var legacy:Array=[]
 var earned:=0
 var spent:=0
@@ -74,7 +77,12 @@ func _family(name:String,role:String,tech:String="")->String:
 	return "industry"
 
 func _node(id:String,title:String,rank:int,cost:int,prior:String="")->Dictionary:
-	if not nodes.has(id):nodes[id]={"id":id,"name":title,"rank":rank,"cost":cost,"prior":prior,"grants":[],"buildings":[],"categories":[],"recipes":[],"methods":[]}
+	# Deterministic advancement/rarity pricing. The legacy catalog cost
+	# serves only as migration evidence, never as the new purchase charge.
+	@warning_ignore("integer_division")
+	var new_cost:=clampi(1+rank/2,1,5)
+	if not id.begins_with("family_"):new_cost=clampi(new_cost+(1 if cost>=6 else 0),1,5)
+	if not nodes.has(id):nodes[id]={"id":id,"name":title,"rank":rank,"cost":new_cost,"prior":prior,"legacy_cost":cost,"legacy_prior":prior,"grants":[],"buildings":[],"categories":[],"recipes":[],"methods":[]}
 	return nodes[id]
 func _tag(row:Dictionary,category:String)->void:
 	if not category.is_empty() and category not in row.categories:row.categories.append(category)
@@ -102,6 +110,20 @@ func bind(owner,catalog,base:Array)->void:
 	_node("education_school","Elementary Education",ages.find("Classical"),6).methods=["One point per 30 game years while at least one elementary school is operational; duplicates do not increase output."]
 	_node("education_advanced","High School & Advanced Education",ages.find("Classical"),10,"education_school").methods=["One point per 25 game years while at least one high school or academy is operational; duplicates share a single clock."]
 	_node("education_university","University & Applied Research",ages.find("Industrial"),18,"education_advanced").methods=["One point per 15 game years while at least one university is operational.", "Research institutes accelerate only operational education clocks: strongest institute applies 3%, 10% or 20%; no stacking."]
+	# Currency has one ordered ladder. The authoritative economy keeps a
+	# single OriginCoin ledger, switching representation without creating
+	# money on unlock. Currency is optional; barter remains available.
+	var currencies:Array=[
+		["currency_cloth","OriginCoin · Cloth Currency","Stone Age",1,"","Enable OriginCoin in cloth form. No money existed before this research; currency does not grant free resources."],
+		["currency_metal","OriginCoin · Metal Coins","Copper Age",2,"currency_cloth","Convert the existing OriginCoin currency form to metal coins without changing balances."],
+		["currency_paper","OriginCoin · Paper Notes","Classical",3,"currency_metal","Convert the same OriginCoin balances to paper currency."],
+		["currency_digital","OriginCoin · Digital Currency","Modern",5,"currency_paper","Enable digital OriginCoin after cloth, metal and paper research. Existing balances remain conserved."]
+	]
+	for entry in currencies:
+		var currency:=_node(str(entry[0]),str(entry[1]),ages.find(entry[2]),int(entry[3]),str(entry[4]))
+		currency["cost"]=int(entry[3]);currency["legacy_cost"]=0
+		currency.methods=[entry[5]]
+		_tag(currency,"Currency");_tag(currency,"Economy");_tag(currency,"Goods")
 	if not owner.definition("BLD-000085").is_empty():
 		var method:=_node("animal_processing","Animal Processing Methods",ages.find("Neolithic"),3)
 		method.methods=["Specialist fat, bone and sinew recovery at a Smoke-Curing Hut; owned stone blanks required.","Feather collection after Bronze Age with an operational Felt-Making Workshop and owned stone blank."]
@@ -188,6 +210,15 @@ func bind(owner,catalog,base:Array)->void:
 			if b.id in INSTITUTES:_tag(row,"Education")
 		_tag_asset_domains(row)
 		row.categories.sort()
+	# Each advancing generic technology domain requires its preceding
+	# available tier; explicit special branches use their own predecessors.
+	var preceding:Dictionary={}
+	for rank in ages.size():
+		for id in nodes:
+			if not str(id).begins_with("family_") or int(nodes[id].rank)!=rank:continue
+			var domain:=_branch(str(id))
+			nodes[id].prior=preceding.get(domain,"")
+			preceding[domain]=id
 	_reindex()
 	if owner.has_method("set_research_gates"):owner.set_research_gates(gates)
 
@@ -313,6 +344,9 @@ func query(owner,rank:int,population:int,category:String="All",offset:int=0,limi
 				n["era"]=ages[n.rank];n["unlocked"]=purchased.has(id)
 				n["ready"]=not n.unlocked and rank>=int(n.rank) and points()>=int(n.cost) and (str(n.prior).is_empty() or purchased.has(n.prior))
 				n["prerequisite"]=str(nodes[n.prior].name) if not str(n.prior).is_empty() else ""
+				n["paid_cost"]=int(n.legacy_cost) if historical_purchases.has(id) else (int(n.cost) if n.unlocked else 0)
+				n["legacy_cost_preserved"]=historical_purchases.has(id)
+				n.erase("legacy_cost");n.erase("legacy_prior")
 				rows.append(n)
 			total+=1
 	return {"points":points(),"earned":earned,"spent":spent,"tiers":tier_view(owner,population),"institute_bonus":institute_bonus(owner,population),"categories":categories,"branches":branch_rows.duplicate(true),"nodes":rows,"starter_school":STARTER_SCHOOL,"total":total,"offset":begin,"next_offset":begin+rows.size() if begin+rows.size()<total else -1,"node_count":nodes.size(),"branch_count":branches.size(),"max_nodes":MAX_NODES,"max_branches":MAX_BRANCHES,"catalog_valid":catalog_valid}
@@ -320,7 +354,7 @@ func query(owner,rank:int,population:int,category:String="All",offset:int=0,limi
 func view(owner,rank:int,population:int)->Dictionary:
 	return query(owner,rank,population)
 
-func snapshot()->Dictionary:return {"schema":3,"earned":earned,"spent":spent,"last_day":last_day,"purchased":purchased.duplicate(true),"legacy":legacy.duplicate(),"previous_earned":previous_earned,"tier_work":tier_work.duplicate(true),"fallback_work":fallback_work}
+func snapshot()->Dictionary:return {"schema":4,"earned":earned,"spent":spent,"last_day":last_day,"purchased":purchased.duplicate(true),"legacy":legacy.duplicate(),"previous_earned":previous_earned,"tier_work":tier_work.duplicate(true),"fallback_work":fallback_work,"historical_purchases":historical_purchases.duplicate(true)}
 func _integer(value:Variant,low:int,high:int)->bool:
 	return (value is int or value is float) and is_finite(float(value)) and float(value)==floorf(float(value)) and int(value)>=low and int(value)<=high
 func restore(raw:Variant,day:int,rank:int,old_skills:Array)->bool:
@@ -330,7 +364,7 @@ func restore(raw:Variant,day:int,rank:int,old_skills:Array)->bool:
 		for tech in old_skills:
 			if tech not in starter and tech not in legacy:legacy.append(tech)
 		return true
-	if not raw is Dictionary or not _integer(raw.get("schema"),1,3) or raw.size()!=(6 if raw.schema==1 else (8 if raw.schema==2 else 9)) or not _integer(raw.get("last_day"),day,day) or not _integer(raw.get("earned"),0,day*LEGACY_MAX_DAILY) or not _integer(raw.get("spent"),0,int(raw.earned)) or not raw.get("purchased") is Dictionary or not raw.get("legacy") is Array:return false
+	if not raw is Dictionary or not _integer(raw.get("schema"),1,4) or raw.size()!=(6 if raw.schema==1 else (8 if raw.schema==2 else (9 if raw.schema==3 else 10))) or not _integer(raw.get("last_day"),day,day) or not _integer(raw.get("earned"),0,day*LEGACY_MAX_DAILY) or not _integer(raw.get("spent"),0,int(raw.earned)) or not raw.get("purchased") is Dictionary or not raw.get("legacy") is Array:return false
 	var inherited:int=int(raw.earned)
 	var restored_work:Dictionary={"starter":0,"elementary":0,"high":0,"university":0}
 	var restored_fallback:=0
@@ -343,7 +377,7 @@ func restore(raw:Variant,day:int,rank:int,old_skills:Array)->bool:
 			restored_work[tier]=int(raw.tier_work[tier])
 			@warning_ignore("integer_division")
 			total+=int(restored_work[tier])/(int(TIER_YEARS[tier])*DAYS_PER_YEAR*WORK_PER_DAY)
-		if raw.schema==3:
+		if raw.schema>=3:
 			if not _integer(raw.get("fallback_work"),0,day*WORK_PER_DAY):return false
 			restored_fallback=int(raw.fallback_work)
 			@warning_ignore("integer_division")
@@ -357,17 +391,27 @@ func restore(raw:Variant,day:int,rank:int,old_skills:Array)->bool:
 				if int(restored_work[tier])>available_days*(WORK_PER_DAY+MAX_BONUS):return false
 		if total!=int(raw.earned):return false
 	var sum:=0
+	var restored_historical:Dictionary={}
+	if raw.schema==4:
+		if not raw.get("historical_purchases") is Dictionary:return false
+		for id in raw.historical_purchases:
+			if not raw.purchased.has(id) or not nodes.has(id) or not _integer(raw.historical_purchases[id],int(nodes[id].legacy_cost),int(nodes[id].legacy_cost)) or int(nodes[id].legacy_cost)<=0:return false
+			restored_historical[id]=int(raw.historical_purchases[id])
 	for id in raw.purchased:
 		if not nodes.has(id) or not _integer(raw.purchased[id],0,day) or int(nodes[id].rank)>rank:return false
-		var prior:String=nodes[id].prior
+		if raw.schema<4:
+			if int(nodes[id].legacy_cost)<=0:return false
+			restored_historical[id]=int(nodes[id].legacy_cost)
+		var historical:=restored_historical.has(id)
+		var prior:String=nodes[id].legacy_prior if historical else nodes[id].prior
 		if not prior.is_empty() and (not raw.purchased.has(prior) or int(raw.purchased[prior])>int(raw.purchased[id])):return false
-		sum+=int(nodes[id].cost)
+		sum+=int(nodes[id].legacy_cost) if historical else int(nodes[id].cost)
 	if sum!=int(raw.spent) or raw.legacy.size()>256:return false
 	var restored_legacy:Array=[]
 	for tech in raw.legacy:
 		if not tech is String or tech not in old_skills or tech in starter or tech in restored_legacy:return false
 		restored_legacy.append(tech)
-	legacy=restored_legacy
+	legacy=restored_legacy;historical_purchases=restored_historical
 	earned=int(raw.earned);spent=sum;last_day=day;previous_earned=inherited;tier_work=restored_work;fallback_work=restored_fallback;purchased.clear()
 	for id in raw.purchased:purchased[id]=int(raw.purchased[id])
 	return true

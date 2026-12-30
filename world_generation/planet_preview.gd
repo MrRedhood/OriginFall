@@ -104,7 +104,9 @@ func _virtual_ready()->bool:
 		construction_panel.enable_city_style()
 		city_journal=SettlementJournal.new()
 		hud_layout.configure_city_journal(_city_journal_view,_city_journal_choice)
-		if workshop.research!=null:hud_layout.configure_city_research(_city_research_view,_city_research_buy)
+		if workshop.research!=null:
+			hud_layout.configure_city_research(_city_research_view,_city_research_buy)
+			hud_layout.configure_city_finance(_city_finance_view,_city_tax_rate)
 	new_button.text="New world"
 	virtual_horizon=VirtualHorizon.new();virtual_horizon.name="VirtualHorizon";add_child(virtual_horizon)
 	virtual_horizon.configure(world,render_window_km)
@@ -1349,8 +1351,10 @@ func _visible_region_status()->String:
 		for tier in study.tiers:summary+="\n%s: %d attending, %d graduated"%[str(tier).capitalize(),int(study.tiers[tier].attending),int(study.tiers[tier].graduates)]
 	if workshop!=null and workshop.money!=null:
 		var finances:Dictionary=workshop.money.view()
-		var today:Dictionary=finances.last_totals
-		summary+="\n\nSettlement finances (credits) • day %d\nTreasury: %d · private wallets: %d\nWages paid: %d · living costs paid: %d · unpaid living costs: %d\nPublic money misconduct: %d cases · %d recovered · %d outstanding"%[int(finances.day),int(finances.treasury),int(finances.private_total),int(today.get("wages_paid",0)),int(today.get("living_cost_paid",0)),int(today.get("living_cost_unpaid",0)),int(finances.misconduct_cases),int(finances.recovered),int(finances.outstanding_diverted)]
+		if not finances.get("active",false):summary+="\n\nResource economy · OriginCoin not yet researched."
+		else:
+			var today:Dictionary=finances.get("last_totals",{})
+			summary+="\n\nOriginCoin • %s · day %d\nPublic construction budget: %d · wage reserve: %d · private wallets: %d\nIncome tax: %d%% · collected %d\nWages paid: %d · living costs paid: %d · unpaid costs: %d\nPublic money misconduct: %d cases · %d recovered · %d outstanding"%[str(finances.get("stage","")),int(finances.day),int(finances.public_balance),int(finances.treasury),int(finances.private_total),int(finances.tax_rate),int(finances.tax_collected),int(today.get("wages_paid",0)),int(today.get("living_cost_paid",0)),int(today.get("living_cost_unpaid",0)),int(finances.misconduct_cases),int(finances.recovered),int(finances.outstanding_diverted)]
 	return summary
 
 func _inspect_candidates()->Array:
@@ -1407,9 +1411,9 @@ func inspect_screen(pos:Vector2)->Dictionary:
 			observed["Education completed"]=", ".join(graduations) if not graduations.is_empty() else "None recorded"
 			if int(learning.dropout_day)>0 and int(learning.resume_day)==0:observed["Study status"]="Dropped out"
 			elif learning.next_tier!="complete":observed["Next study stage"]=str(learning.next_tier).capitalize()
-		if workshop!=null and workshop.money!=null:
+		if workshop!=null and workshop.money!=null and workshop.money.purchase_state().get("active",false):
 			var wallet:Dictionary=workshop.money.profile(str(hit.id))
-			observed["Personal credits"]=int(wallet.balance);observed["Wages (last day)"]=int(wallet.last_income);observed["Wages (lifetime)"]=int(wallet.total_income);observed["Living costs (last day)"]=int(wallet.last_living_cost)
+			observed["Personal OriginCoin"]=int(wallet.balance);observed["Wages (last day)"]=int(wallet.last_income);observed["Wages (lifetime)"]=int(wallet.total_income);observed["Living costs (last day)"]=int(wallet.last_living_cost)
 	elif hit.kind=="building" and workshop!=null:
 		var state:Dictionary=workshop.construction.progress(hit.id)
 		observed={"Construction status":state.get("status","unknown"),"Current stage":state.get("stage_name",""),"Labor":"%d / %d"%[int(state.get("labor_done",0)),int(state.get("labor_total",0))],"Condition":"%.1f%%"%float(state.get("condition_percent",0))}
@@ -1745,7 +1749,7 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 	else:result=workshop.command(cmd,_current_game_day())
 	if result.get("ok",false):
 		_virtual_marker_dirty=true
-		if city_journal!=null and str(cmd.get("action","")) in ["place","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest","demolish"]:
+		if city_journal!=null and str(cmd.get("action","")) in ["set_origincoin_tax","place","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest","demolish"]:
 			var action:String=str(cmd.action)
 			var text:String=str(result.get("reason",""))
 			if action=="demolish":
@@ -1755,6 +1759,7 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 				var building:Dictionary=workshop.construction.definition(str(cmd.get("definition_id","")))
 				var name:String=str(building.get("name","Building"))
 				city_journal.track_project(str(result.instance.id),name);text=name+" construction planned."
+				if result.has("origincoin_paid"):text+=" Paid %d OriginCoin from public tax budget."%int(result.origincoin_paid)
 			if text.is_empty():text=action.capitalize().replace("_"," ")+" accepted."
 			city_journal.record(_current_game_day(),text,"result")
 	workshop_dirty=true
@@ -1887,6 +1892,16 @@ func _city_research_buy(id:String)->Dictionary:
 	if result.get("ok",false) and city_journal!=null:city_journal.record(_current_game_day(),str(result.reason)+" • "+str(result.buildings)+" related buildings, "+str(result.get("methods",0))+" methods researched.","result")
 	return result
 
+func _city_finance_view()->Dictionary:
+	if workshop==null or workshop.money==null:return {}
+	var state:Dictionary=workshop.money.view();state["ready"]=_economy_settled() and not workshop.extinct()
+	if workshop.survival!=null:state["wellbeing"]=workshop.survival.mean_wellbeing()
+	return state
+
+func _city_tax_rate(percent:int)->Dictionary:
+	if not _economy_settled():return {"ok":false,"reason":"Wait for completed simulation work"}
+	return _workshop_command({"api":1,"action":"set_origincoin_tax","percent":percent})
+
 func _city_inventory()->Dictionary:
 	if workshop==null or not workshop.ready:return {}
 	return workshop.production.inventory_snapshot()
@@ -1895,7 +1910,7 @@ func _city_status()->Dictionary:
 	var population:int=workshop.living_population() if workshop!=null and workshop.ready else 0
 	# The exact camera surface temperature is already sampled for the HUD.
 	var temperature:Variant=_city_temperature
-	return {"population":population,"temperature":temperature,"research_points":workshop.research.points() if workshop!=null and workshop.research!=null else 0,"calendar_catching_up":living!=null and living.city_calendar_credit>=12.0}
+	return {"population":population,"temperature":temperature,"origincoin":workshop.money.purchase_state() if workshop!=null and workshop.money!=null else {},"research_points":workshop.research.points() if workshop!=null and workshop.research!=null else 0,"calendar_catching_up":living!=null and living.city_calendar_credit>=12.0}
 
 func _open_build_category(group:String)->void:
 	if workshop==null or not workshop.ready:return

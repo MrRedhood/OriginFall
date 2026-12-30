@@ -4,7 +4,12 @@ extends RefCounted
 ## Food/water/materials remain owned by the existing physical stock ledger.
 ## Police misconduct is an actual nonviolent money transfer, not an accusation
 ## of a citizen for an unrelated missing-stock incident.
-const SCHEMA:=1
+const SCHEMA:=2
+const CURRENCY_NAME:="OriginCoin"
+const CURRENCY_TECHS:=["research.currency_cloth","research.currency_metal","research.currency_paper","research.currency_digital"]
+const CURRENCY_STAGES:=["Printed cloth notes","Metal coins","Paper money","Digital OriginCoin"]
+const MAX_PURCHASES:=1024
+const MAX_TAX_RATE:=100
 const TOTAL_CREDITS:=12000
 const OPENING_CREDIT:=10
 const MAX_DAY:=40000000
@@ -18,7 +23,16 @@ var _world
 var _owner
 var start_day:=0
 var last_day:=0
-var treasury:=TOTAL_CREDITS
+var treasury:=0
+var public_balance:=0
+var tax_rate:=0
+var stage_index:=-1
+var unlock_day:=-1
+var _stage_days:Array=[-1,-1,-1,-1]
+var _legacy_currency:=false
+var _activation_serial:=0
+var _fee_start_day:=-1
+var _purchases:Dictionary={}
 var _accounts:Dictionary={}
 var _cases:Dictionary={}
 var _last_shifts:Dictionary={}
@@ -27,6 +41,98 @@ var _integrity_cache:Dictionary={}
 
 func _init(world,construction)->void:_world=world;_owner=construction
 func synchronized(day:int)->bool:return last_day==day
+func active()->bool:return stage_index>=0
+func _currency_stage(techs:Array)->int:
+	var selected:=-1
+	for i in CURRENCY_TECHS.size():
+		if CURRENCY_TECHS[i] in techs:
+			if selected!=i-1:return -2
+			selected=i
+	return selected
+func validate_currency(techs:Array,purchased:Dictionary={})->bool:
+	var selected:=_currency_stage(techs)
+	if selected< -1 or stage_index!=(maxi(0,selected) if _legacy_currency else selected):return false
+	if not purchased.is_empty():
+		for i in range(selected+1):
+			var id:String=CURRENCY_TECHS[i].trim_prefix("research.")
+			if not _whole(purchased.get(id),0,MAX_DAY):return false
+			# The former active ledger already had cloth-like accounting before
+			# the research branch existed. Only this stage is grandfathered.
+			if _legacy_currency and i==0:continue
+			if int(purchased[id])!=int(_stage_days[i]):return false
+	return true
+func _serial(id:String)->int:
+	return id.trim_prefix("BUILD-").to_int() if id.begins_with("BUILD-") and id.trim_prefix("BUILD-").is_valid_int() else -1
+func _max_serial()->int:
+	var n:=0
+	for r in _owner.list_instances(true):n=maxi(n,_serial(str(r.id)))
+	return n
+func sync_currency(techs:Array,survival,day:int)->bool:
+	if survival==null or _owner==null or day!=last_day or not survival.synchronized(day) or day!=_owner.current_day() or _owner.pending_work():return false
+	var selected:=_currency_stage(techs)
+	if selected< -1:return false
+	if _legacy_currency:selected=maxi(0,selected)
+	if selected<stage_index:return false
+	if selected==stage_index:return true
+	if not active():
+		var people:=_people(survival)
+		if people.size()>MAX_PEOPLE:return false
+		treasury=TOTAL_CREDITS;unlock_day=day;_fee_start_day=day;_activation_serial=_max_serial()
+		stage_index=selected
+		if not _initialize_accounts(people):return false
+	else:stage_index=selected
+	for i in range(stage_index+1):
+		if int(_stage_days[i])<0:_stage_days[i]=day
+	return true
+func set_tax_rate(percent:int,day:int)->bool:
+	if not active() or percent<0 or percent>MAX_TAX_RATE or day!=last_day or _owner.current_day()!=day or _owner.pending_work():return false
+	tax_rate=percent;return true
+func tax_wellbeing_delta(day:int)->int:
+	if not active() or day%30!=0:return 0
+	if tax_rate<=10:return 1
+	if tax_rate>75:return -2
+	if tax_rate>50:return -1
+	return 0
+func purchase_state()->Dictionary:
+	return {"currency_name":CURRENCY_NAME,"active":active(),"stage":CURRENCY_STAGES[stage_index] if active() else "Barter","stage_index":stage_index,"public_balance":public_balance,"tax_rate":tax_rate}
+static func building_price(definition:Dictionary)->int:
+	var stages=definition.get("stages",null)
+	if not stages is Array or stages.is_empty():return 0
+	var hours:=0
+	for s in stages:
+		if not s is Dictionary or not s.get("labor_hours") is int and not s.get("labor_hours") is float or not is_finite(float(s.labor_hours)) or float(s.labor_hours)!=floor(float(s.labor_hours)) or float(s.labor_hours)<=0:return 0
+		hours+=mini(12000000,int(s.labor_hours))
+	return clampi(ceili(float(hours)/12.0),1,1000000)
+func can_purchase(amount:int,day:int)->bool:
+	if day!=last_day or day!=_owner.current_day() or _owner.pending_work() or amount<0:return false
+	return amount==0 if not active() else amount>0 and amount<=public_balance and _purchases.size()<MAX_PURCHASES
+func _record_price(row:Dictionary)->int:
+	if row.is_empty():return 0
+	return building_price(_owner.placement_definition(str(row.definition_id),row.get("plot_width",0),row.get("plot_depth",0)))
+func purchase(instance_id:String,amount:int,day:int)->bool:
+	if not can_purchase(amount,day):return false
+	var row:Dictionary=_owner.get_instance(instance_id)
+	if row.is_empty() or int(row.created_day)!=day or row.status=="cancelled":return false
+	if not active():return amount==0
+	if _serial(instance_id)<=_activation_serial or _purchases.has(instance_id) or amount!=_record_price(row):return false
+	public_balance-=amount;treasury+=amount;_purchases[instance_id]={"day":day,"amount":amount,"voided":false}
+	return true
+func void_failed_purchase(instance_id:String,day:int)->bool:
+	# If authoritative placement unexpectedly cannot be charged, its owner
+	# cancels it before any work. Keep a zero-effect receipt for the canceled
+	# record so the post-unlock serial ledger remains fully accountable.
+	if not active() or day!=last_day or day!=_owner.current_day() or _purchases.has(instance_id) or _purchases.size()>=MAX_PURCHASES or _serial(instance_id)<=_activation_serial:return false
+	var row:Dictionary=_owner.get_instance(instance_id)
+	if row.is_empty() or int(row.created_day)!=day or row.status!="cancelled":return false
+	var price:=_record_price(row)
+	if price<=0:return false
+	_purchases[instance_id]={"day":day,"amount":price,"voided":true};return true
+func rollback_purchase(instance_id:String,day:int)->bool:
+	if day!=last_day or day!=_owner.current_day() or not _purchases.has(instance_id):return false
+	var row:Dictionary=_owner.get_instance(instance_id);var receipt:Dictionary=_purchases[instance_id]
+	if int(receipt.day)!=day or bool(receipt.voided) or row.is_empty() or row.status!="cancelled" or treasury<int(receipt.amount):return false
+	treasury-=int(receipt.amount);public_balance+=int(receipt.amount);receipt.voided=true
+	return true
 func _whole(v,lo:int,hi:int)->bool:return (v is int or v is float) and is_finite(float(v)) and float(v)==floor(float(v)) and float(v)>=lo and float(v)<=hi
 func _roll(id:String,day:int,label:String)->int:return ("%s:money:%s:%d:%s"%[str(_world.world_seed),id,day,label]).sha256_text().left(8).hex_to_int()%1000
 func low_integrity(id:String)->bool:
@@ -45,21 +151,22 @@ func _adult_at(p:Dictionary,day:int)->bool:return _alive_at(p,day) and day-int(p
 func _new_account(opening:int)->Dictionary:
 	var paid:Dictionary={};var due:Dictionary={}
 	for role in PAY:paid[role]=0;due[role]=0
-	return {"opening":opening,"balance":opening,"paid":paid,"due":due,"cost_paid":0,"cost_unpaid":0,"diverted":0,"recovered":0,"last_paid":0,"last_cost":0,"last_due":0}
+	return {"opening":opening,"balance":opening,"paid":paid,"due":due,"cost_paid":0,"cost_unpaid":0,"diverted":0,"recovered":0,"last_paid":0,"last_cost":0,"last_due":0,"tax_paid":0,"tax_carry":0,"last_tax":0}
 func _actual_shifts(careers)->Dictionary:
 	return careers.view().get("actual_shifts",{}) if careers!=null else {}
-func initialize(survival)->bool:return _initialize_accounts(_people(survival))
-func _opening(p:Dictionary,basis_day:int=-1)->int:
-	var day:=start_day if basis_day<0 else basis_day
-	return OPENING_CREDIT if bool(p.get("opening_resident",false)) and day-int(p.birth_day)>=ADULT_DAYS and (int(p.death_day)<0 or int(p.death_day)>day) else 0
+func initialize(survival)->bool:return _initialize_accounts(_people(survival)) if active() else survival!=null
+func _opening(p:Dictionary,basis_day:int=-1,legacy:bool=false)->int:
+	var day:=unlock_day if basis_day<0 else basis_day
+	var eligible:=bool(p.get("opening_resident",false)) if legacy else int(p.joined_day)<=day
+	return OPENING_CREDIT if eligible and day-int(p.birth_day)>=ADULT_DAYS and (int(p.death_day)<0 or int(p.death_day)>day) else 0
 func _initialize_accounts(people:Dictionary)->bool:
 	if people.size()>MAX_PEOPLE:return false
 	var ids:=people.keys();ids.sort()
 	for id in ids:
 		if _accounts.has(id):continue
-		# Only original residents are entitled to the once-only opening grant.
+		# Adults alive at the monetary unlock receive the once-only opening grant.
 		# Every later birth is an actual zero-balance account.
-		var opening:=_opening(people[id])
+		var opening:=_opening(people[id],unlock_day,_legacy_currency)
 		if opening>treasury:return false
 		treasury-=opening;_accounts[id]=_new_account(opening)
 	return true
@@ -68,30 +175,37 @@ func _case_text(c:Dictionary,people:Dictionary,recovery:bool)->Dictionary:
 	var day:int=int(c.recovered_day) if recovery else int(c.day)
 	var officer:String=str(c.recovery_officer) if recovery else str(c.officer)
 	var text:=""
-	if recovery:text="%s recovered %d public credits diverted by Officer %s."%[people[officer].display_name,c.recovered,people[c.officer].display_name]
-	else:text="Officer %s diverted %d public credits from the communal treasury."%[people[officer].display_name,c.amount]
+	if recovery:text="%s recovered %d OriginCoin diverted by Officer %s."%[people[officer].display_name,c.recovered,people[c.officer].display_name]
+	else:text="Officer %s diverted %d OriginCoin from the communal treasury."%[people[officer].display_name,c.amount]
 	return {"key":("money-recovery:" if recovery else "money-misconduct:")+str(c.day),"day":day,"kind":"event","entity_id":officer,"text":text}
 
 func advance_day(day:int,survival,careers,_safety=null)->Dictionary:
 	if day==last_day:return {"ok":true,"day":day,"events":[]}
 	if day!=last_day+1 or day>MAX_DAY or survival==null or careers==null or not careers.synchronized(day) or not (survival.synchronized(day-1) or survival.synchronized(day)) or _owner==null or _owner.current_day()!=day or _owner.pending_work():return {"ok":false,"reason":"Money requires completed actual career and citizen boundary."}
+	if not active() or day<=unlock_day:
+		last_day=day;return {"ok":true,"day":day,"events":[]}
 	var people:=_people(survival)
 	var shifts:=_actual_shifts(careers)
 	if people.size()>MAX_PEOPLE:return {"ok":false,"reason":"Money account cap exceeded."}
 	for id in shifts:
 		if not people.has(id) or not _adult_at(people[id],day) or not PAY.has(shifts[id].role):return {"ok":false,"reason":"Invalid salaried shift"}
 	if not _initialize_accounts(people):return {"ok":false,"reason":"Opening endowment unavailable."}
-	var total_paid:=0;var total_due:=0;var total_cost:=0;var total_unpaid:=0
+	var total_paid:=0;var total_due:=0;var total_cost:=0;var total_unpaid:=0;var total_tax:=0
 	var ids:=people.keys();ids.sort()
 	for id in ids:
 		var a:Dictionary=_accounts[id]
-		a.last_paid=0;a.last_cost=0;a.last_due=0
+		a.last_paid=0;a.last_cost=0;a.last_due=0;a.last_tax=0
 		if not _alive_at(people[id],day):continue
 		if shifts.has(id):
 			var role:String=shifts[id].role
 			var due:int=PAY[role]
 			var paid:=mini(due,treasury)
 			treasury-=paid;a.balance+=paid;a.paid[role]+=paid;a.due[role]+=due;a.last_paid=paid;a.last_due=due
+			# Exact integer income tax with fractional carry per citizen. Tax is
+			# owed only on wages actually paid, never on nonexistent income.
+			var assessed:=paid*tax_rate+int(a.tax_carry)
+			var tax:=mini(paid,floori(float(assessed)/100.0))
+			a.tax_carry=assessed-tax*100;a.balance-=tax;a.tax_paid+=tax;a.last_tax=tax;public_balance+=tax;total_tax+=tax
 			total_paid+=paid;total_due+=due
 	# Charge only what a citizen can actually pay. Any unpaid living cost is
 	# a statistical shortfall, not a mint, negative wallet or food transaction.
@@ -130,26 +244,32 @@ func advance_day(day:int,survival,careers,_safety=null)->Dictionary:
 			var c:Dictionary={"day":day,"officer":id,"amount":amount,"recovered":0,"recovered_day":-1,"recovery_officer":""}
 			_cases[str(day)]=c;events.append(_case_text(c,people,false));break
 	_last_shifts=shifts.duplicate(true);last_day=day
-	_last_totals={"wages_paid":total_paid,"wages_due":total_due,"living_cost_paid":total_cost,"living_cost_unpaid":total_unpaid}
+	_last_totals={"wages_paid":total_paid,"wages_due":total_due,"living_cost_paid":total_cost,"living_cost_unpaid":total_unpaid,"tax_collected":total_tax}
 	return {"ok":true,"day":day,"events":events}
 
 func profile(id:String)->Dictionary:
 	var a:Dictionary=_accounts.get(id,_new_account(0))
 	var income:=0;var due:=0
 	for role in PAY:income+=int(a.paid[role]);due+=int(a.due[role])
-	return {"entity_id":id,"balance":a.balance,"total_income":income,"total_unpaid_wages":due-income,"last_income":a.last_paid,"last_income_due":a.last_due,"last_living_cost":a.last_cost,"living_cost_paid":a.cost_paid,"living_cost_unpaid":a.cost_unpaid,"salary_rates":PAY.duplicate(),"diverted":a.diverted,"recovered":a.recovered,"current_daily_salary":int(PAY.get(_last_shifts.get(id,{}).get("role",""),0))}
+	return {"entity_id":id,"balance":a.balance,"total_income":income,"total_unpaid_wages":due-income,"last_income":a.last_paid,"last_income_due":a.last_due,"last_living_cost":a.last_cost,"living_cost_paid":a.cost_paid,"living_cost_unpaid":a.cost_unpaid,"salary_rates":PAY.duplicate(),"diverted":a.diverted,"recovered":a.recovered,"current_daily_salary":int(PAY.get(_last_shifts.get(id,{}).get("role",""),0)),"currency_name":CURRENCY_NAME,"active":active(),"tax_paid":a.tax_paid,"last_tax":a.last_tax,"last_net_income":int(a.last_paid)-int(a.last_tax)}
 
 func audit()->Dictionary:
 	var private_total:=0;var valid:=treasury>=0
 	for a in _accounts.values():
 		var paid:=0
 		for role in PAY:paid+=int(a.paid[role])
-		if int(a.balance)<0 or int(a.balance)!=int(a.opening)+paid-int(a.cost_paid)+int(a.diverted)-int(a.recovered):valid=false
+		if int(a.balance)<0 or int(a.balance)!=int(a.opening)+paid-int(a.cost_paid)+int(a.diverted)-int(a.recovered)-int(a.tax_paid):valid=false
 		private_total+=int(a.balance)
-	return {"valid":valid and treasury+private_total==TOTAL_CREDITS,"treasury":treasury,"private_total":private_total,"total":treasury+private_total,"initial_total":TOTAL_CREDITS}
+	var tax:=0
+	for a in _accounts.values():tax+=int(a.tax_paid)
+	var spending:=0
+	for r in _purchases.values():
+		if not bool(r.voided):spending+=int(r.amount)
+	var expected:=TOTAL_CREDITS if active() else 0
+	return {"valid":valid and public_balance>=0 and tax-spending==public_balance and treasury+private_total+public_balance==expected,"treasury":treasury,"private_total":private_total,"public_balance":public_balance,"total":treasury+private_total+public_balance,"initial_total":expected,"tax_collected":tax,"purchase_spent":spending}
 
 func view()->Dictionary:
-	var r:=audit();r["day"]=last_day;r["accounts"]=_accounts.size();r["salary_rates"]=PAY.duplicate();r["adult_living_cost"]=ADULT_COST;r["child_living_cost"]=CHILD_COST;r["last_totals"]=_last_totals.duplicate()
+	var r:=audit();r.merge(purchase_state(),true);r["purchases"]=_purchases.size();r["day"]=last_day;r["accounts"]=_accounts.size();r["salary_rates"]=PAY.duplicate();r["adult_living_cost"]=ADULT_COST;r["child_living_cost"]=CHILD_COST;r["last_totals"]=_last_totals.duplicate()
 	var outstanding:=0;var recovered:=0
 	for c in _cases.values():outstanding+=int(c.amount)-int(c.recovered);recovered+=int(c.recovered)
 	r["misconduct_cases"]=_cases.size();r["outstanding_diverted"]=outstanding;r["recovered"]=recovered
@@ -164,33 +284,64 @@ func report_since(day:int,survival=null)->Array:
 	events.sort_custom(func(a,b):return int(a.day)<int(b.day) if int(a.day)!=int(b.day) else str(a.key)<str(b.key))
 	return events
 
-func snapshot()->Dictionary:return {"schema":SCHEMA,"start_day":start_day,"last_day":last_day,"treasury":treasury,"accounts":_accounts.duplicate(true),"cases":_cases.duplicate(true),"last_shifts":_last_shifts.duplicate(true),"last_totals":_last_totals.duplicate(true)}
+func snapshot()->Dictionary:return {"schema":SCHEMA,"start_day":start_day,"last_day":last_day,"treasury":treasury,"accounts":_accounts.duplicate(true),"cases":_cases.duplicate(true),"last_shifts":_last_shifts.duplicate(true),"last_totals":_last_totals.duplicate(true),"currency":{"stage":stage_index,"unlock_day":unlock_day,"stage_days":_stage_days.duplicate(),"legacy":_legacy_currency,"activation_serial":_activation_serial,"fee_start_day":_fee_start_day,"public_balance":public_balance,"tax_rate":tax_rate,"purchases":_purchases.duplicate(true)}}
 func _worked(careers,id:String,role:String,day:int)->bool:
 	var work:Dictionary=careers.profile(id).get("work_history",{}).get(role,{})
 	return not work.is_empty() and int(work.first)<=day and int(work.last)>=day and int(work.days)>0
 
 func restore(raw,completed_day:int,survival,careers,safety=null)->bool:
 	if raw==null or raw=={}:
-		# Legacy save: money begins at this completed day; no retroactive wages.
-		start_day=completed_day;last_day=completed_day;treasury=TOTAL_CREDITS;_accounts={};_cases={};_last_shifts={};_last_totals={}
-		return _initialize_accounts(_people(survival))
-	if not raw is Dictionary or raw.size()!=8 or raw.get("schema")!=SCHEMA or not _whole(raw.get("start_day"),0,completed_day) or not _whole(raw.get("last_day"),int(raw.start_day),completed_day) or not _whole(raw.get("treasury"),0,TOTAL_CREDITS):return false
-	var first:=int(raw.start_day);var final_day:=int(raw.last_day)
+		# Pre-money save starts in barter, not an unsolicited endowment.
+		start_day=completed_day;last_day=completed_day;treasury=0;_accounts={};_cases={};_last_shifts={};_last_totals={}
+		stage_index=-1;unlock_day=-1;_stage_days=[-1,-1,-1,-1];_legacy_currency=false;_activation_serial=0;_fee_start_day=-1;public_balance=0;tax_rate=0;_purchases={}
+		return true
+	if raw is Dictionary and raw.get("schema")==1:
+		# Preserve balances from the formerly active finite-credit system.
+		if raw.size()!=8 or not raw.get("accounts") is Dictionary or not raw.get("last_totals") is Dictionary or not _whole(raw.get("start_day"),0,completed_day):return false
+		raw=raw.duplicate(true);raw.schema=SCHEMA
+		for a in raw.accounts.values():
+			if not a is Dictionary or a.size()!=11:return false
+			a.tax_paid=0;a.tax_carry=0;a.last_tax=0
+		if not raw.last_totals.is_empty():raw.last_totals.tax_collected=0
+		raw.currency={"stage":0,"unlock_day":int(raw.start_day),"stage_days":[int(raw.start_day),-1,-1,-1],"legacy":true,"activation_serial":_max_serial(),"fee_start_day":completed_day,"public_balance":0,"tax_rate":0,"purchases":{}}
+	if not raw is Dictionary or raw.size()!=9 or raw.get("schema")!=SCHEMA or not _whole(raw.get("start_day"),0,completed_day) or not _whole(raw.get("last_day"),int(raw.start_day),completed_day) or not _whole(raw.get("treasury"),0,TOTAL_CREDITS):return false
+	var start:=int(raw.start_day);var final_day:=int(raw.last_day)
+	if not raw.get("accounts") is Dictionary or raw.accounts.size()>MAX_PEOPLE or not raw.get("cases") is Dictionary or raw.cases.size()>MAX_CASES or not raw.get("last_shifts") is Dictionary or not raw.get("last_totals") is Dictionary:return false
+	if not raw.get("currency") is Dictionary:return false
+	var cur:Dictionary=raw.currency
+	if cur.size()!=9 or not _whole(cur.get("stage"),-1,3) or not cur.get("stage_days") is Array or cur.stage_days.size()!=4 or not cur.get("legacy") is bool or not _whole(cur.get("activation_serial"),0,MAX_PURCHASES) or not _whole(cur.get("public_balance"),0,TOTAL_CREDITS) or not _whole(cur.get("tax_rate"),0,MAX_TAX_RATE) or not cur.get("purchases") is Dictionary or cur.purchases.size()>MAX_PURCHASES:return false
+	var stage:=int(cur.stage)
+	if stage<0:
+		for d in cur.stage_days:
+			if not _whole(d,-1,-1):return false
+		if raw.treasury!=0 or cur.get("unlock_day")!=-1 or cur.get("fee_start_day")!=-1 or cur.legacy or cur.public_balance!=0 or cur.tax_rate!=0 or cur.activation_serial!=0 or not cur.purchases.is_empty() or not raw.accounts.is_empty() or not raw.cases.is_empty() or not raw.last_shifts.is_empty() or not raw.last_totals.is_empty() or final_day<completed_day-1:return false
+		return restore({},final_day,survival,careers,safety) and _restore_barter_start(start)
+	if not _whole(cur.get("unlock_day"),start,final_day) or not _whole(cur.get("fee_start_day"),int(cur.unlock_day),final_day):return false
+	var first:=int(cur.unlock_day)
+	if not bool(cur.legacy) and int(cur.fee_start_day)!=first:return false
+	var days:Array=[]
+	var previous:=first
+	for i in 4:
+		if not _whole(cur.stage_days[i],-1,final_day):return false
+		var d:=int(cur.stage_days[i])
+		if (i<=stage and (d<previous or (i==0 and d!=first))) or (i>stage and d!=-1):return false
+		days.append(d)
+		if i<=stage:previous=d
 	if final_day<completed_day-1 or not raw.get("accounts") is Dictionary or raw.accounts.size()>MAX_PEOPLE or not raw.get("cases") is Dictionary or raw.cases.size()>MAX_CASES or not raw.get("last_shifts") is Dictionary or not raw.get("last_totals") is Dictionary:return false
 	var people:=_people(survival)
-	var pool:=int(raw.treasury)
+	var pool:=int(raw.treasury)+int(cur.public_balance)
 	var normalized:Dictionary={}
-	var paid_total:=0;var due_total:=0;var cost_total:=0;var daily_cost_due:=0
+	var paid_total:=0;var due_total:=0;var cost_total:=0;var daily_cost_due:=0;var tax_total:=0;var daily_tax:=0
 	for id in raw.accounts:
 		var a=raw.accounts[id]
-		if not people.has(id) or not a is Dictionary or a.size()!=11 or not a.get("paid") is Dictionary or not a.get("due") is Dictionary or a.paid.size()!=PAY.size() or a.due.size()!=PAY.size():return false
-		var expected:=_opening(people[id],first)
+		if not people.has(id) or not a is Dictionary or a.size()!=14 or not a.get("paid") is Dictionary or not a.get("due") is Dictionary or a.paid.size()!=PAY.size() or a.due.size()!=PAY.size():return false
+		var expected:=_opening(people[id],first,bool(cur.legacy))
 		if a.get("opening")!=expected or not _whole(a.get("balance"),0,TOTAL_CREDITS):return false
-		for field in ["cost_paid","cost_unpaid","diverted","recovered","last_paid","last_cost","last_due"]:
+		for field in ["cost_paid","cost_unpaid","diverted","recovered","last_paid","last_cost","last_due","tax_paid","tax_carry","last_tax"]:
 			if not _whole(a.get(field),0,MAX_DAY*6):return false
 		var copy:Dictionary=a.duplicate(true)
-		for field in ["opening","balance","cost_paid","cost_unpaid","diverted","recovered","last_paid","last_cost","last_due"]:copy[field]=int(copy[field])
-		if copy.last_paid>copy.last_due or copy.last_due>6 or copy.last_cost>ADULT_COST or copy.recovered>copy.diverted:return false
+		for field in ["opening","balance","cost_paid","cost_unpaid","diverted","recovered","last_paid","last_cost","last_due","tax_paid","tax_carry","last_tax"]:copy[field]=int(copy[field])
+		if copy.last_paid>copy.last_due or copy.last_due>6 or copy.last_cost>ADULT_COST or copy.recovered>copy.diverted or copy.last_tax>copy.last_paid or copy.tax_carry>99:return false
 		var earned:=0
 		for role in PAY:
 			var hist:Dictionary=careers.profile(id).get("work_history",{}).get(role,{}) if careers!=null else {}
@@ -198,15 +349,18 @@ func restore(raw,completed_day:int,survival,careers,safety=null)->bool:
 			if not _whole(a.due.get(role),0,upper) or int(a.due[role])%int(PAY[role])!=0 or not _whole(a.paid.get(role),0,int(a.due[role])):return false
 			if not hist.is_empty() and int(hist.first)>first and int(hist.last)<=final_day and int(a.due[role])!=upper:return false
 			copy.due[role]=int(a.due[role]);copy.paid[role]=int(a.paid[role]);earned+=copy.paid[role]
-		if copy.balance!=expected+earned-copy.cost_paid+copy.diverted-copy.recovered:return false
+		if copy.balance!=expected+earned-copy.cost_paid+copy.diverted-copy.recovered-copy.tax_paid or copy.tax_paid>earned:return false
 		var paid_start:=maxi(maxi(first+1,int(people[id].joined_day)+1),int(people[id].birth_day)+ADULT_DAYS)
 		var paid_end:=mini(final_day,int(people[id].death_day) if int(people[id].death_day)>=0 else final_day)
 		var eligible_days:=maxi(0,paid_end-paid_start+1)
 		if copy.cost_paid+copy.cost_unpaid!=eligible_days*ADULT_COST:return false
 		pool+=copy.balance;paid_total+=copy.last_paid;due_total+=copy.last_due;cost_total+=copy.last_cost
-		normalized[id]=copy
+		normalized[id]=copy;tax_total+=copy.tax_paid;daily_tax+=copy.last_tax
 		if _adult_at(people[id],final_day):daily_cost_due+=ADULT_COST
 	if pool!=TOTAL_CREDITS:return false
+	for id in people:
+		if int(people[id].joined_day)<final_day and not normalized.has(id):return false
+		if _opening(people[id],first,bool(cur.legacy))>0 and not normalized.has(id):return false
 	if final_day>first:
 		for id in people:
 			if int(people[id].joined_day)<final_day and not normalized.has(id):return false
@@ -231,8 +385,29 @@ func restore(raw,completed_day:int,survival,careers,safety=null)->bool:
 	for id in normalized:
 		if int(normalized[id].diverted)!=int(diverted.get(id,0)) or int(normalized[id].recovered)!=int(recovered.get(id,0)):return false
 	if final_day>first:
-		if raw.last_totals.size()!=4 or raw.last_totals.get("wages_paid")!=paid_total or raw.last_totals.get("wages_due")!=due_total or raw.last_totals.get("living_cost_paid")!=cost_total or raw.last_totals.get("living_cost_unpaid")!=daily_cost_due-cost_total:return false
+		if raw.last_totals.size()!=5 or raw.last_totals.get("wages_paid")!=paid_total or raw.last_totals.get("wages_due")!=due_total or raw.last_totals.get("living_cost_paid")!=cost_total or raw.last_totals.get("living_cost_unpaid")!=daily_cost_due-cost_total or raw.last_totals.get("tax_collected")!=daily_tax:return false
 	elif not raw.last_totals.is_empty() or not raw.last_shifts.is_empty() or not raw.cases.is_empty():return false
-	start_day=first;last_day=final_day;treasury=int(raw.treasury);_accounts=normalized;_cases=cases;_last_shifts=raw.last_shifts.duplicate(true);_last_totals={}
+	var purchase_rows:Dictionary={};var spent:=0
+	var cutoff:=int(cur.activation_serial);var fee_day:=int(cur.fee_start_day)
+	var buildings:Dictionary={}
+	for b in _owner.list_instances(true):
+		var id:String=str(b.id);var n:=_serial(id)
+		if n<=0:return false
+		buildings[id]=b
+		if n<=cutoff and int(b.created_day)>fee_day:return false
+		if n>cutoff and (int(b.created_day)<fee_day or not cur.purchases.has(id)):return false
+	if cutoff>_max_serial():return false
+	for id in cur.purchases:
+		var r=cur.purchases[id]
+		if not buildings.has(id) or _serial(id)<=cutoff or not r is Dictionary or r.size()!=3 or not _whole(r.get("day"),fee_day,final_day) or int(r.day)!=int(buildings[id].created_day) or not _whole(r.get("amount"),1,1000000) or int(r.amount)!=_record_price(buildings[id]) or not r.get("voided") is bool:return false
+		if r.voided and buildings[id].status!="cancelled":return false
+		if not r.voided:spent+=int(r.amount)
+		purchase_rows[id]={"day":int(r.day),"amount":int(r.amount),"voided":bool(r.voided)}
+	if tax_total-spent!=int(cur.public_balance):return false
+	start_day=start;last_day=final_day;treasury=int(raw.treasury);_accounts=normalized;_cases=cases;_last_shifts=raw.last_shifts.duplicate(true);_last_totals={}
 	for key in raw.last_totals:_last_totals[key]=int(raw.last_totals[key])
+	stage_index=stage;unlock_day=first;_stage_days=days;_legacy_currency=bool(cur.legacy);_activation_serial=cutoff;_fee_start_day=fee_day;public_balance=int(cur.public_balance);tax_rate=int(cur.tax_rate);_purchases=purchase_rows
 	return true
+
+func _restore_barter_start(day:int)->bool:
+	start_day=day;return true

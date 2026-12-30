@@ -298,7 +298,7 @@ func context(lat:float,lon:float)->Dictionary:
 		for id in research.gates:
 			var lock:String=research.locked_building(id)
 			if not lock.is_empty():gates[id]=lock
-	return {"research_enabled":research!=null,"research_gates":gates,"camp":camp!=null,"milestone":camp.milestone(Construction.ERA_ORDER) if camp!=null else "","lat":lat,"lon":lon,"day":construction.current_day() if ready else 0,"techs":current_techs().duplicate(),"era":current_era(),"quota_enabled":ready and district==null and quotas!=null,"quota_rules":quotas.configuration() if ready and district==null and quotas!=null else {},"quota_boundary":synchronized(construction.current_day()) if ready else false}
+	return {"origincoin":money.purchase_state() if money!=null else {},"research_enabled":research!=null,"research_gates":gates,"camp":camp!=null,"milestone":camp.milestone(Construction.ERA_ORDER) if camp!=null else "","lat":lat,"lon":lon,"day":construction.current_day() if ready else 0,"techs":current_techs().duplicate(),"era":current_era(),"quota_enabled":ready and district==null and quotas!=null,"quota_rules":quotas.configuration() if ready and district==null and quotas!=null else {},"quota_boundary":synchronized(construction.current_day()) if ready else false}
 
 func _base_synchronized(day:int)->bool:
 	return ready and construction.current_day()==day and not construction.pending_work() and not production.is_tick_pending() and (loose==null or (loose.clock==day and not loose.pending)) and water_service!=null and water_service.clock==day and not water_service.pending and (cultivation==null or cultivation.synchronized(day)) and (farms==null or farms.synchronized(day))
@@ -338,7 +338,8 @@ func _research_day(day:int)->void:
 		var finances:Dictionary=money.advance_day(day,survival,careers,safety)
 		if not finances.ok:last_error=str(finances.reason);return
 	if survival!=null and not survival.synchronized(day):
-		var ration:Dictionary=survival.advance_day(day)
+		var tax:int=int(money.purchase_state().get("tax_rate",0)) if money!=null and money.purchase_state().get("active",false) else 0
+		var ration:Dictionary=survival.advance_day(day,tax)
 		if not ration.ok:last_error=str(ration.reason);return
 	if survival!=null and construction.crew_capacity()!=survival.workforce_capacity():
 		if not construction.reconcile_city_workforce(survival.workforce_capacity()):last_error="Unable to reconcile surviving workforce";return
@@ -485,8 +486,14 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 	if raw.get("action")=="research_unlock":
 		if research==null or camp==null or not raw.get("research_id") is String:return {"ok":false,"reason":"Research unavailable"}
 		var result:Dictionary=research.buy(raw.research_id,camp.rank,expected_day)
-		if result.ok:_refresh_age()
+		if result.ok:
+			_refresh_age()
+			if money!=null and not money.sync_currency(current_techs(),survival,expected_day):
+				return {"ok":false,"reason":"Currency synchronization failed; save validation required."}
 		return result
+	if raw.get("action")=="set_origincoin_tax":
+		if money==null or not _whole(raw.get("percent"),0,100) or not money.set_tax_rate(int(raw.percent),expected_day):return {"ok":false,"reason":"Research currency first and select a valid 0–100% rate."}
+		return {"ok":true,"reason":"OriginCoin tax rate set to %d%%, effective next game day."%int(raw.percent)}
 	if research!=null and raw.get("action") in ["place","redevelop_housing_appearance"]:
 		var definition_id:String=str(raw.get("definition_id",raw.get("target_definition_id","")))
 		var lock:String=research.locked_building(definition_id)
@@ -495,6 +502,7 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 		if _site_read_guard.is_valid() and not bool(_site_read_guard.call()):return {"ok":false,"reason":"Wait for the authoritative world boundary"}
 		return RouteStrip.submit(self,raw,expected_day)
 	var cmd:=raw.duplicate(true)
+	var purchase_price:=0
 	if cmd.get("action") in ["quota_set","quota_pause","quota_resume","quota_stop"]:
 		if quotas==null or district!=null:return {"ok":false,"reason":"Repeat rules are available only in the independent manual workshop"}
 		return quotas.command(cmd,expected_day)
@@ -522,7 +530,22 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 		if cultivation!=null and not def.is_empty() and typeof(lat) in [TYPE_INT,TYPE_FLOAT] and typeof(lon) in [TYPE_INT,TYPE_FLOAT]:
 			var occupied:String=cultivation.obstruction(float(lat),float(lon),construction._radius(def),expected_day)
 			if not occupied.is_empty():return {"ok":false,"reason":"Active cultivation plot "+occupied+" overlaps this construction"}
-	return construction.execute_command(cmd)
+		if money!=null and money.purchase_state().get("active",false):
+			if def.is_empty():return {"ok":false,"reason":"Invalid building blueprint."}
+			purchase_price=CityMoney.building_price(def)
+			if purchase_price<=0 or not money.can_purchase(purchase_price,expected_day):return {"ok":false,"reason":"Insufficient OriginCoin in public construction budget. Required %d."%purchase_price}
+	var result:Dictionary=construction.execute_command(cmd)
+	if purchase_price>0 and result.get("ok",false):
+		var id:String=str(result.get("instance",{}).get("id",""))
+		# No asynchronous/yielding call between the balance preflight and placement.
+		# A failed money commit cancels the newly created untouched plan; no materials were reserved.
+		if id.is_empty() or not money.purchase(id,purchase_price,expected_day):
+			if not id.is_empty():
+				var cancelled:Dictionary=construction.cancel(id)
+				if cancelled.ok:money.void_failed_purchase(id,expected_day)
+			return {"ok":false,"reason":"OriginCoin purchase rejected; plan cancelled without material consumption."}
+		result["origincoin_paid"]=purchase_price
+	return result
 
 func snapshot(ecology)->Dictionary:
 	if not ensure_gathering(ecology):return {}
@@ -1069,6 +1092,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 					var gate:String=next_construction.research_family(str(record.definition_id))
 					if gate.is_empty() or not next_research.purchased.has(gate) or int(next_research.purchased[gate])>int(record.created_day) or "research."+gate not in record.accepted_techs:return {}
 	elif data.has("research"):return {}
+	if next_money!=null and next_research!=null and not next_money.validate_currency(next_research.techs(),next_research.purchased):return {}
 	if next_safety!=null and next_research!=null:
 		var safety_save:Dictionary=next_safety.snapshot()
 		var staff_checks:Array=[]

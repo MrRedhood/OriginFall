@@ -71,6 +71,7 @@ func _resident_row(id:String)->Dictionary:
 	var st:Dictionary=states[id]
 	var age_day:=int(st.death_day) if int(st.death_day)>=0 else last_day
 	var row:Dictionary=families.projection(id,age_day)
+	row["wellbeing"]=int(st.wellbeing)
 	row["alive"]=int(st.death_day)<0;row["death_day"]=int(st.death_day);row["cause"]=str(st.cause);row["profession"]=str(st.profession)
 	return row
 func all_residents()->Array[Dictionary]:
@@ -87,6 +88,14 @@ func workforce_residents()->Array[Dictionary]:
 	for id in _stable_ids():
 		if int(states[id].death_day)<0 and not bool(states[id].withholding) and families.adult(id,last_day):out.append(_resident_row(id))
 	return out
+func mean_wellbeing()->float:
+	var count:=0
+	var total:=0
+	for st in states.values():
+		if int(st.death_day)<0:
+			count+=1;total+=int(st.wellbeing)
+	return float(total)/float(count) if count>0 else 0.0
+
 func birth_count()->int:return families.born_count()
 func births_this_month(day:int=-1)->int:return families.birth_count_for_month(last_day if day<0 else day)
 func monthly_birth_counts()->Dictionary:return families.monthly_birth_counts()
@@ -169,7 +178,18 @@ func report_since(day:int)->Array:
 	result.sort_custom(func(a,b):return int(a.day)<int(b.day) if int(a.day)!=int(b.day) else str(a.key)<str(b.key))
 	return result
 
-func advance_day(day:int)->Dictionary:
+# An active tax rate affects adult subjective confidence, not physical
+# ration availability. A gradual ceiling prevents indefinite daily drain
+# from taxation alone; deprivation still lowers wellbeing independently.
+# The caller supplies zero when the monetary system is not yet researched.
+static func _daily_wellbeing(previous:int,distress:int,tax_percent:int)->int:
+	if distress>0:return clampi(previous-distress,0,100)
+	var target:=100-ceili(float(tax_percent)*0.7)
+	if previous>target:return maxi(target,previous-2)
+	return mini(target,previous+2)
+
+func advance_day(day:int,tax_percent:int=0)->Dictionary:
+	if tax_percent<0 or tax_percent>100:return {"ok":false,"reason":"Tax percentage outside 0..100."}
 	if day==last_day:return {"ok":true,"day":day,"living":living_count(),"workforce":workforce_capacity(),"food":0,"water":0,"deaths":[],"births":[],"events":[]}
 	if day!=last_day+1 or day>MAX_DAY or _camp==null or _camp.point.size()!=2 or _construction.current_day()!=day or _stock.clock!=day*24 or _stock.is_tick_pending():
 		return {"ok":false,"reason":"Survival waits for the completed stock and construction boundary."}
@@ -229,7 +249,7 @@ func advance_day(day:int)->Dictionary:
 		st.cold=mini(100,int(st.cold)+_severity(cold_limit-temp)) if temp<cold_limit else maxi(0,int(st.cold)-2)
 		st.heat=mini(100,int(st.heat)+_severity(temp-heat_limit)) if temp>heat_limit else maxi(0,int(st.heat)-2)
 		var distress:=int(not fed)*3+int(not hydrated)*5+int(temp<cold_limit or temp>heat_limit)*4
-		st.wellbeing=clampi(int(st.wellbeing)+(2 if distress==0 else -distress),0,100)
+		st.wellbeing=_daily_wellbeing(int(st.wellbeing),distress,tax_percent if adult else 0)
 		# Actual unmet necessities, not a presumed mental diagnosis, drive
 		# temporary voluntary withdrawal of work. No violent behavior.
 		var prior:bool=st.withholding

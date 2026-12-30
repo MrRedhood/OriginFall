@@ -121,6 +121,16 @@ func run()->void:
 	check(scene.workshop.research.locked_building("BLD-910003")=="Novice Medicine" and scene.workshop.research.locked_building("BLD-000116")=="Novice Medicine","One medicine family gates both starter clinic and herbal workplace")
 	check(not scene._city_research_buy("medicine_novice").ok,"No research purchase without earned points")
 	check(scene.hud_layout._research_button!=null,"Central technology menu button")
+	check(not scene._city_research_buy("currency_cloth").ok and not scene._city_tax_rate(10).ok,"Currency and tax are unavailable until first earned research point")
+	hud._finance_button.pressed.emit()
+	check(hud._finance_dialog.visible and hud._finance_apply.disabled and hud._finance_detail.text.contains("currency not invented"),"OriginCoin finance panel correctly locked in barter era")
+	root.size=Vector2i(640,320)
+	for frame in 8:await process_frame
+	check(Rect2(Vector2.ZERO,scene.ui_root.size).grow(2).encloses(hud._modal_cards[hud._finance_dialog].get_global_rect()),"Finance panel fits compact landscape")
+	hud.close_details_if_open()
+	root.size=Vector2i(960,600)
+	for frame in 8:await process_frame
+
 	check(scene.city_journal!=null and scene.city_journal.entries.size()>0,"Dated lower-left settlement event journal")
 	hud._journal_button.pressed.emit()
 	check(hud._journal_dialog.visible and hud._journal_detail.text.contains("Year 1") and hud._journal_detail.text.contains("30 residents"),"Actual event journal modal renders dated settlement arrival")
@@ -187,6 +197,11 @@ func run()->void:
 		check(scene.living.game_speed==float(i),"Actual time rate %dx"%i)
 	hud._toggle_pause();check(scene.living.game_speed==0.0,"HUD pause controls simulation")
 	hud._toggle_pause();check(scene.living.game_speed==5.0,"HUD resume restores selected speed")
+	# Geometry, menu browsing and touch checks below await different numbers of
+	# real frames with/without authored assets. Pause now so the survival/
+	# school oracle begins at a deterministic calendar boundary, not 5×.
+	hud._toggle_pause();scene.living.city_calendar_credit=0.0
+	check(scene.living.game_speed==0.0,"Pause calendar during asynchronous visual checks")
 	var homes:Button=hud._city_categories[0]
 	for frame in 5:await process_frame
 	var home_point:=preload("res://game/scripts/physical_screen_geometry.gd").point(homes,homes.size*.5)
@@ -342,8 +357,8 @@ func run()->void:
 	check(scene._visible_region_status().contains("Public safety") and scene.workshop.safety.view().risk_permille<350,"World status displays staffing and actual theft deterrence")
 	check(scene.workshop.careers.synchronized(scene._current_game_day()) and scene.workshop.careers.view().current_counts.guard==scene.workshop.safety.view().guard_count,"Career owner reflects actual staffed guard shifts")
 	var finance:Dictionary=scene.workshop.money.view()
-	check(finance.valid and finance.total==12000 and finance.accounts==30 and finance.last_totals.wages_paid==3*scene.workshop.safety.view().guard_count,"Real guard shifts earn salary from conserved finite treasury")
-	check(scene._visible_region_status().contains("Settlement finances"),"World status displays actual money ledger")
+	check(finance.valid and not finance.active and finance.total==0 and finance.accounts==0 and finance.tax_collected==0,"Real starting guard shifts use resource economy before money research")
+	check(scene._visible_region_status().contains("OriginCoin not yet researched"),"World status displays actual barter economy")
 	var research_view:Dictionary=scene.workshop.research_view()
 	print("ORIGINFALL_V2_RESEARCH families=",research_view.node_count," branches=",research_view.branch_count," gated_buildings=",scene.workshop.research.gates.size())
 	check(research_view.catalog_valid and research_view.node_count>0 and research_view.max_nodes==20000 and research_view.max_branches==500,"Live research catalog and bounded expansion capacity")
@@ -361,6 +376,23 @@ func run()->void:
 		var malformed:Dictionary=saved.data.duplicate(true)
 		malformed.view.virtual_position.region_id=C.REGION_COUNT*C.REGION_COUNT-1
 		check(scene.workshop.load_snapshot(malformed).is_empty(),"tampered tuple rejected before applying save")
+		# Separate scratch authority from the real checksummed game. Grant one
+		# earned RP only in this test harness to exercise the purchase entrypoint
+		# without simulating 250 years; never touch the saved playable city.
+		var trial=Workshop.new()
+		check(trial.configure(scene.world) and not trial.load_snapshot(saved.data).is_empty(),"Independent currency trial restored from actual city save")
+		if trial.camp!=null:
+			trial.research.earned=1
+			var trial_day:int=trial.construction.current_day()
+			var unlocked:Dictionary=trial.command({"api":1,"action":"research_unlock","research_id":"currency_cloth"},trial_day)
+			check(unlocked.ok and trial.research.points()==0 and trial.money.view().active and trial.money.view().total==12000 and trial.money.view().public_balance==0,"Real session research command spends point and activates conserved cloth OriginCoin, no free public cash")
+			check(not trial.command({"api":1,"action":"research_unlock","research_id":"currency_digital"},trial_day).ok,"Cannot skip ordered currency technologies")
+			check(trial.command({"api":1,"action":"set_origincoin_tax","percent":20},trial_day).ok and trial.money.view().tax_rate==20,"Real session tax command sets next-day percentage")
+			var building_count:int=trial.construction.instance_count(true)
+			var unpaid:Dictionary=trial.command({"api":1,"action":"place","definition_id":"BLD-000031","lat":chosen[0],"lon":chosen[1]},trial_day)
+			check(not unpaid.ok and str(unpaid.reason).contains("OriginCoin") and trial.construction.instance_count(true)==building_count,"OriginCoin purchase preflight rejects unfunded blueprint before placement")
+		trial.close_site_clearance()
+
 	if saved.code!="payload":
 		controller.queue_free();await process_frame;quit(1);return
 	controller._return_to_menu()
@@ -458,7 +490,7 @@ func run()->void:
 				check(await wait_for(func():return reopened.workshop_save=="",30000),"Extinct world saved")
 				var final_save:=Workshop._read_verified_payload(path)
 				var final_restored:Dictionary=reopened.workshop._restore_validated(final_save.data) if final_save.code=="payload" else {}
-				check(not final_restored.is_empty() and final_restored.survival.living_count()==0 and final_restored.construction.crew_capacity()==0 and final_restored.safety.last_day==reopened._current_game_day() and final_restored.money.view().valid and final_restored.money.view().accounts==30,"Death, safety and money state remain exact through actual checksummed save restoration")
+				check(not final_restored.is_empty() and final_restored.survival.living_count()==0 and final_restored.construction.crew_capacity()==0 and final_restored.safety.last_day==reopened._current_game_day() and final_restored.money.view().valid and final_restored.money.view().accounts==0 and final_restored.money.view().total==0,"Death, safety and money state remain exact through actual checksummed save restoration")
 
 	if ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1":
 		# A checksummed legacy metadata fixture must be protected, not
