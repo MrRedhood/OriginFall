@@ -1,0 +1,24 @@
+{
+  "id": "LGT-000007",
+  "tier": "MASTER",
+  "state": "lit",
+  "triangles": 3796,
+  "source_sha256": "18648f911c1e99426d1a4b9224b1f9111d58dc6b11d77bca02a3216f34b2e70b",
+  "texture_cap": 1024,
+  "exterior_only": true,
+  "body_bounds_m": [
+    [
+      -0.162500918,
+      -0.158,
+      0
+    ],
+    [
+      0.162500918,
+      0.158,
+      0.42397642
+    ]
+  ],
+  "dynamic_light_nodes": 0,
+  "emissive_surface_only": true,
+  "parts": 6
+}
