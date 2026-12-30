@@ -77,3 +77,7 @@ Added distinct grant and recipe counts plus building-to-family ownership verific
 ## 2026-12-30 • Combined regression dispatch
 
 [Run 60](https://github.com/MrRedhood/OriginFall/actions/runs/52703203748) scheduled for both original suites at 8240da4e with all code changes included. Check both jobs before merge. No release or physical device validation.
+
+## 2026-12-30 • All construction plans
+
+Added All plans to the research-enabled build browser with available cards first and locked requirements searchable. No era or material bypass. Added coverage and clinic checks to verify_virtual_game_entry.gd. Only construction definitions have placement rules. Validation pending.
