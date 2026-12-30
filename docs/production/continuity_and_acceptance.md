@@ -93,3 +93,7 @@ Cultivation now offers Search wilderness for animals alongside seeds. The planet
 ## 2026-12-30 • Pasture requirement correction
 
 Owner clarified that only citizens may capture and bring animals home. Scouting now returns tracks and existing wild sightings only. Building operation requires a live animal delivered to its home pen. A complete but empty pasture stays inactive. Supersedes earlier direct discovery behavior.
+
+## 2026-12-30 • Citizen pasture expeditions
+
+Selected-cell search now requires a completed pen. A free named adult searches the chosen wilderness cell, captures a suitable animal on a later shift and escorts it back on a third shift. Live count stays zero until delivery. Trip stored with the session. One active expedition, sampled 1.5 km dry route and 14-day interruption timeout. No automatic search or direct player capture. Validation pending.
