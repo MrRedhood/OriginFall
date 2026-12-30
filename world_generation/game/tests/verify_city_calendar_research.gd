@@ -117,6 +117,7 @@ func check_catalog_pages(research,owner)->void:
 		check(page.nodes.size()<=7 and page.total==view.total,"Bounded stable research page")
 		for row in page.nodes:
 			check(not found.has(row.id) and not row.description.is_empty() and research.branches.has(row.branch_id),"Research row unique, explained and indexed by real branch")
+			check(row.ready==(not row.unlocked and row.requirements_left.is_empty()),"Readiness agrees with displayed blockers")
 			found[row.id]=true
 		offset=page.next_offset
 	check(found.size()==view.total,"Pagination covers each actual node exactly once")
