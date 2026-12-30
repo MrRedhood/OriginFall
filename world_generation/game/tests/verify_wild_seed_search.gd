@@ -51,7 +51,12 @@ func run()->void:
 			if not candidate.is_empty():
 				stray_types[candidate.model]=true
 				ck(candidate==e.animal_discovery_site(pt[0],pt[1]) and e.profiles[candidate.model].management=="managed","Repeatable managed animal matching the habitat")
-				if stray_site.is_empty() and Sites.accessible(w,candidate.lat,candidate.lon,0):stray_site=candidate
+				if stray_site.is_empty() and e.profiles[candidate.model].species_key in ["goat","sheep","horse","cattle","mule","donkey","pig","emu"] and Sites.accessible(w,candidate.lat,candidate.lon,0):
+					var home:Array=w.geodesic(candidate.lat,candidate.lon,48,0)
+					var route_ok:=true
+					for attempt in range(1,5):
+						if not s._escort_route({"lat":home[0],"lon":home[1]},candidate,attempt):route_ok=false
+					if route_ok:stray_site=candidate
 			var row:=Sites.definition(w,id)
 			var replay_id:=Sites.cell_id(w2,pt[0],pt[1])
 			ck(id==replay_id and row==Sites.definition(w2,replay_id),"Identical seed/cell outcome")
@@ -132,13 +137,34 @@ func run()->void:
 		var before:int=ui_life.entities.size()
 		var stock_before:Dictionary=ui_session.production.inventory_snapshot()
 		panel.animal_search_button.pressed.emit()
-		ck(calls.back()=={"api":1,"action":"search_wild_animals"} and ui_life.entities.size()==before+1 and ui_life.managed_receipts.has(stray_site.receipt),"Animal search creates one actual managed actor")
-		panel.animal_search_button.pressed.emit()
-		ck(ui_life.entities.size()==before+1 and ui_session.production.inventory_snapshot()==stock_before,"No duplicate animal or stock change")
-		var replay:=Ecology.new()
-		ck(replay.initialize(w,Plants.new(w.world_seed),null,false) and replay.restore(ui_life.snapshot()),"Animal discovery restores")
-		var repeated:=replay.search_wilderness_animals(stray_site.lat,stray_site.lon,0,ui_session.construction)
-		ck(repeated.get("animal_id","").is_empty() and replay.managed_receipts.has(stray_site.receipt) and replay.entities.size()==before+1,"Saved discovery cannot respawn")
+		ck(calls.back()=={"api":1,"action":"search_wild_animals"} and ui_session.pasture_trip.is_empty() and ui_life.entities.size()==before,"No direct capture without pasture")
+		# Inject only a completed pen into the construction fixture. The terrain,
+		# stock, resident, admission, search and building operation checks are real.
+		var yard:Array=w.geodesic(stray_site.lat,stray_site.lon,48,0)
+		var pen:Dictionary={"id":"test_pen","definition_id":"PBL-000104","status":"complete","condition":1000,"plot_width":10,"plot_depth":10,"lat":yard[0],"lon":yard[1]}
+		ui_session.construction._records[pen.id]=pen
+		ck(not ui_session.construction.is_operational(pen.id),"Empty completed pasture is inactive")
+		var queued:Dictionary=ui_session.search_wild_animals(stray_site.lat,stray_site.lon,0)
+		ck(queued.ok and ui_life.entities.size()==before,"Selected wilderness cell queues a search only")
+		var citizen:String=ui_session.survival.workforce_residents()[0].entity_id
+		ui_session._pasture_shift(1,[],[])
+		ck(ui_session.pasture_trip.get("phase",-1)==0,"No search without free citizen")
+		ui_session._pasture_shift(1,[citizen],[])
+		ck(ui_session.pasture_trip.get("phase",-1)==1 and not ui_session.construction.is_operational(pen.id),"Search finds tracks only")
+		ui_session._pasture_shift(2,[citizen],[])
+		ck(ui_session.pasture_trip.get("phase",-1)==2 and not ui_session.construction.is_operational(pen.id) and ui_life.entities.size()==before,"Capture does not stock the pasture before return")
+		var saved_trip:Dictionary=ui_session.pasture_trip.duplicate(true)
+		pen.condition=0
+		ui_session._pasture_shift(3,[citizen],[])
+		ck(ui_life.entities.size()==before and not ui_life.managed_receipts.has(stray_site.receipt),"Interrupted return leaves the pasture empty")
+		pen.condition=1000
+		ui_session.pasture_trip=saved_trip
+		ui_session._pasture_shift(3,[citizen],[])
+		ck(ui_session.construction.is_operational(pen.id) and ui_life.entities.size()==before+1 and ui_life.managed_receipts.has(stray_site.receipt),"Only completed citizen escort activates pasture")
+		ck(ui_session.production.inventory_snapshot()==stock_before,"No inventory minted")
+		var restored_life:=Ecology.new()
+		ck(restored_life.initialize(w,Plants.new(w.world_seed),null,false) and restored_life.restore(ui_life.snapshot()) and restored_life.pasture_count(pen)==1,"Delivered animal and home survive reload")
+		ui_session.construction._records.erase(pen.id)
 		panel.queue_free()
 	var legacy:=World.new()
 	ck(legacy.configure_virtual(w.world_seed,Coordinates.LEGACY_SIDE_M) and Sites.cell_id(legacy,0,0).is_empty() and Sites.definition(legacy,id).is_empty(),"V1 map behavior unchanged")
