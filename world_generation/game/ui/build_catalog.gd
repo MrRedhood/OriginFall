@@ -66,6 +66,7 @@ var hero:TextureRect
 var preview:Button
 var side:VBoxContainer
 var title:Label
+var all_plans:Button
 var tabs:Array[Button]=[]
 var nav:Array[Button]=[]
 var entries:Array=[]
@@ -156,6 +157,11 @@ func configure(parent:Control,owner:Control)->void:
 	var col:=VBoxContainer.new();frame.add_child(col)
 	var bar:=HBoxContainer.new();col.add_child(bar)
 	title=Label.new();title.text="Construction";title.add_theme_color_override("font_color",Art.INK);bar.add_child(title)
+	all_plans=_button(bar,"All plans",func():
+		if _valid_owner():_refresh_access(true))
+	all_plans.toggle_mode=true
+	all_plans.tooltip_text="Include locked plans after available buildings"
+	all_plans.hide()
 	search=LineEdit.new();search.placeholder_text="Find a building";search.clear_button_enabled=true
 	search.size_flags_horizontal=SIZE_EXPAND_FILL;bar.add_child(search)
 	search.text_changed.connect(func(_s):_populate())
@@ -219,7 +225,7 @@ func _layout()->void:
 	touch=clampf(48.0/scale,48,92);font_size=clampi(roundi(14/scale),16,26)
 	var bounds:=Vector2(minf(1240,avail.x),minf(800,avail.y))
 	frame.position=Vector2(edge.x,edge.y)+(avail-bounds)*.5;frame.size=bounds
-	title.visible=bounds.x>800;title.add_theme_font_size_override("font_size",font_size+5)
+	title.visible=bounds.x>800 and not all_plans.visible;title.add_theme_font_size_override("font_size",font_size+5)
 	for b in nav:
 		b.custom_minimum_size=Vector2(touch,touch);b.add_theme_font_size_override("font_size",font_size)
 		b.add_theme_constant_override("icon_max_width",roundi(touch*.54))
@@ -337,6 +343,9 @@ func _refresh_access(force:bool=false)->void:
 	if not force and key==progress_key:return
 	progress_key=key.duplicate(true)
 	home.visible=bool(key[0])
+	all_plans.visible=bool(key[4])
+	if all_plans.visible:title.hide()
+	var include_locked:=all_plans.visible and all_plans.button_pressed
 	locked.clear();requirements.clear()
 	var ready:Array=[]
 	var future:Array=[]
@@ -357,12 +366,13 @@ func _refresh_access(force:bool=false)->void:
 		for tech in d.techs:
 			if tech not in key[2]:reasons.append(tech)
 		d["survey_only"]=not reasons.is_empty() and Art.SURVEY_MESH.has(d.id)
-		if d.survey_only:surveys.append(d)
+		if d.survey_only and not include_locked:surveys.append(d)
 		elif reasons.is_empty():ready.append(d)
 		else:
+			d["survey_only"]=false
 			locked[d.id]=", ".join(reasons)
 			future.append(d)
-	entries=ready if bool(key[4]) else ready+future+surveys
+	entries=ready if bool(key[4]) and not include_locked else ready+future+surveys
 	_populate()
 
 func _valid_owner()->bool:
@@ -455,6 +465,7 @@ func _populate()->void:
 		if group!="All" and group!=kind:continue
 		var words:="%s %s %s %s %s %s"%[d.name,requirements.get(d.id,d.era),d.id,kind,d.get("v1_biome",""),d.get("v1_archetype","")]
 		if d.id=="BLD-910003":words+=" clinic health"
+		if locked.has(d.id):words+=" "+str(locked[d.id])
 		if not query.is_empty() and not words.to_lower().contains(query):continue
 		if d.id==selection.get("id",""):chosen=matches.size()
 		matches.append(d)
@@ -501,7 +512,7 @@ func _select(index:int)->void:
 		info.text="\n".join(details)
 		return
 	preview.text="Survey range" if selection.survey_only else "Preview site"
-	preview.disabled=locked.has(selection.id) and (progress_key[0] or _v1_mode)
+	preview.disabled=locked.has(selection.id) and (progress_key[0] or _v1_mode or all_plans.button_pressed)
 	if preview.disabled:
 		preview.text="Locked";workshop.site_preview_changed.emit({})
 	info.scroll_to_line(0);_describe()
