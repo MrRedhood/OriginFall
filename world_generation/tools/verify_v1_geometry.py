@@ -53,6 +53,8 @@ def main():
     source_checks=0
     lod_stats=[]
     shared_extension_geometry={}
+    revision2_geometry={}
+    revision2_expected={"FAU-000058","FAU-000059","FAU-000060","FAU-000066","FAU-000067","FAU-000096","FAU-000104","FAU-000114"}
     buildings=[]
     source_bytes=0
     final_bytes=0
@@ -73,7 +75,12 @@ def main():
             rel=safe_rel(path,("assets","runtime"))
             source=source_file(root,rel)
             require(digest(source)==row["sha256"],f"Canonical LOD input changed {rel}")
-            require(set(row["ids"])==set(core[path]["ids"]),f"LOD roster ID mismatch {rel}")
+            extras=set(row.get("v2_extra_ids",[]))
+            require(not extras & set(core[path]["ids"]) and extras<=revision2_expected and set(row["ids"])==set(core[path]["ids"])|extras,f"LOD roster ID mismatch {rel}")
+            require(not extras or path in ("assets/runtime/fauna/Wildlife_Aquatic_002.glb","assets/runtime/fauna/Wildlife_Avian_001.glb"),f"Unexpected extension pack {rel}")
+            if extras:
+                declared={x["id"] for x in packs[path]["models"] if x.get("roster_revision")==2}
+                require(declared==extras,f"Revision-2 derivative role mismatch {rel}")
             original=GLB(source)
             derivative=packs.get(path)
             dst=geo/derivative["derivative_path"] if derivative else source
@@ -107,6 +114,11 @@ def main():
                 require(clips==[a.get("name","") for a in final.doc.get("animations",[])],f"Original clips removed/renamed {model_id}")
                 source_checks+=1
                 specs.append({"id":model_id,"node":model_id+"_R2","triangles":quality["triangles"],"budget":row["budget"],"skin":skin,"clips":clips})
+                if model_id in extras:
+                    require(model_id not in revision2_geometry and not skin and quality["triangles"]==148,f"Unexpected revision-2 role {model_id}")
+                    r1=final.quality(final.mesh_node_id(model_id+"_R1"))
+                    require(0<r1["triangles"]<=500 and r1["degenerate"]==r1["bad_skin_vertices"]==r1["bad_uv_accessors"]==0,f"Invalid revision-2 mid geometry {model_id}")
+                    revision2_geometry[model_id]={"R1":r1,"R2":quality}
                 lod_stats.append({"id":model_id,"source_R2":original.triangles(original.mesh_node_id(model_id+"_R2")) if original.mesh_node_id(model_id+"_R2") is not None else None,"final_R2":quality["triangles"],"skinned":skin})
             if path=="assets/runtime/fauna/Wildlife_Aquatic_002.glb":
                 # The V2 additional model remains an untouched node in this
@@ -125,6 +137,7 @@ def main():
             shutil.copyfile(dst,target)
             staged[path]=dst
             case["packs"].append({"path":"res://assets/"+rel.name,"models":specs})
+        require(set(revision2_geometry)==revision2_expected,"Incomplete revision-2 geometry coverage")
         for row in plan["buildings"]:
             path=row["repository_path"]
             rel=safe_rel(path,("assets","runtime","buildings"))
@@ -216,7 +229,7 @@ def main():
         log=run_godot(args.godot,legacy_project,env,"res://verify_legacy_fauna_lod_compatibility.gd")
         legacy_result=next((line for line in log.splitlines() if line.startswith("LEGACY_FAUNA_LOD_COMPAT_QA ")),None)
         require(legacy_result and "failures=0" in legacy_result,"Missing legacy fauna compatibility verification")
-        report={"schema":1,"baseline":plan["baseline"],"physical_device_verified":False,"environment":"Godot actual host headless importer and local presenter, not Android GPU/FPS","source_checks":source_checks,"derived_packs":derivative_count,"derived_bytes":derivative_bytes,"selected_source_bytes":source_bytes,"selected_final_bytes":final_bytes,"lod_models":lod_stats,"building_models":buildings,"godot_import":import_report,"presenter":presenter_result,"fauna_batches":batch_result,"fauna_lod_policy":policy_result,"shared_fauna_extension":extension_result,"shared_fauna_geometry":shared_extension_geometry,"legacy_fauna":legacy_result}
+        report={"schema":1,"baseline":plan["baseline"],"physical_device_verified":False,"environment":"Godot actual host headless importer and local presenter, not Android GPU/FPS","source_checks":source_checks,"derived_packs":derivative_count,"derived_bytes":derivative_bytes,"selected_source_bytes":source_bytes,"selected_final_bytes":final_bytes,"lod_models":lod_stats,"building_models":buildings,"godot_import":import_report,"presenter":presenter_result,"fauna_batches":batch_result,"fauna_lod_policy":policy_result,"shared_fauna_extension":extension_result,"shared_fauna_geometry":shared_extension_geometry,"revision2_fauna_geometry":revision2_geometry,"legacy_fauna":legacy_result}
         if args.report:
             args.report.parent.mkdir(parents=True,exist_ok=True);args.report.write_text(json.dumps(report,indent=2)+"\n")
         print(f"V1_GEOMETRY_VERIFIED source_checks={source_checks} lod_models={len(lod_stats)} buildings={len(buildings)} godot_checks={import_report['checks']} sampled_vertices={import_report['sampled_vertices']} failures=0")

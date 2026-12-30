@@ -20,6 +20,7 @@ const Survival=preload("res://game/scripts/city_citizen_survival.gd")
 const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
 const ExtraHousing=preload("res://game/scripts/city_housing_expansion.gd")
 const CivicVariants=preload("res://game/scripts/city_civic_variant_catalog.gd")
+const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
@@ -151,7 +152,7 @@ func configure(w,catalog_override=null)->bool:
 	# The V1 planar session opts into append-only exact housing variants.
 	if w.has_method("virtual_contract") and w.virtual_contract() in ["originfall.virtual_square.v1","originfall.virtual_square.v2"]:
 		definitions=preload("res://game/scripts/v1_variant_catalog.gd").expand(definitions)
-	if Tiles.enabled(w):definitions=CivicVariants.expand(ExtraHousing.expand(Industry.expand(StorageBuildings.expand(TrainingBuildings.expand(SafetyBuildings.expand(Plots.expand(definitions)))))))
+	if Tiles.enabled(w):definitions=SpecialStorage.expand(CivicVariants.expand(ExtraHousing.expand(Industry.expand(StorageBuildings.expand(TrainingBuildings.expand(SafetyBuildings.expand(Plots.expand(definitions))))))))
 	production=Production.new(catalog)
 	construction=Construction.new()
 	ready=construction.configure(world,production,definitions,0,2)
@@ -306,7 +307,7 @@ func context(lat:float,lon:float)->Dictionary:
 		for id in research.gates:
 			var lock:String=research.locked_building(id)
 			if not lock.is_empty():gates[id]=lock
-	return {"origincoin":money.purchase_state() if money!=null else {},"research_enabled":research!=null,"research_gates":gates,"camp":camp!=null,"milestone":camp.milestone(Construction.ERA_ORDER) if camp!=null else "","lat":lat,"lon":lon,"day":construction.current_day() if ready else 0,"techs":current_techs().duplicate(),"era":current_era(),"quota_enabled":ready and district==null and quotas!=null,"quota_rules":quotas.configuration() if ready and district==null and quotas!=null else {},"quota_boundary":synchronized(construction.current_day()) if ready else false}
+	return {"flora_revision":world.flora_revision() if world!=null and world.has_method("flora_revision") else 0,"city_v2":Tiles.enabled(world),"origincoin":money.purchase_state() if money!=null else {},"research_enabled":research!=null,"research_gates":gates,"camp":camp!=null,"milestone":camp.milestone(Construction.ERA_ORDER) if camp!=null else "","lat":lat,"lon":lon,"day":construction.current_day() if ready else 0,"techs":current_techs().duplicate(),"era":current_era(),"quota_enabled":ready and district==null and quotas!=null,"quota_rules":quotas.configuration() if ready and district==null and quotas!=null else {},"quota_boundary":synchronized(construction.current_day()) if ready else false}
 
 func _base_synchronized(day:int)->bool:
 	return ready and construction.current_day()==day and not construction.pending_work() and not production.is_tick_pending() and (loose==null or (loose.clock==day and not loose.pending)) and water_service!=null and water_service.clock==day and not water_service.pending and (cultivation==null or cultivation.synchronized(day)) and (farms==null or farms.synchronized(day))
@@ -1129,7 +1130,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 						if not str(tech).begins_with("research."):continue
 						var family:String=str(tech).trim_prefix("research.")
 						if not next_research.purchased.has(family) or int(next_research.purchased[family])>int(record.demolition.day):return {}
-				if Plots.is_farm(str(record.definition_id)) or SafetyBuildings.has(str(record.definition_id)) or TrainingBuildings.has(str(record.definition_id)) or StorageBuildings.has(str(record.definition_id)) or ((Industry.has(str(record.definition_id)) or ExtraHousing.has(str(record.definition_id)) or CivicVariants.has(str(record.definition_id))) and not next_construction.research_family(str(record.definition_id)).is_empty()):
+				if Plots.is_farm(str(record.definition_id)) or SafetyBuildings.has(str(record.definition_id)) or TrainingBuildings.has(str(record.definition_id)) or StorageBuildings.has(str(record.definition_id)) or ((Industry.has(str(record.definition_id)) or ExtraHousing.has(str(record.definition_id)) or CivicVariants.has(str(record.definition_id)) or SpecialStorage.has(str(record.definition_id))) and not next_construction.research_family(str(record.definition_id)).is_empty()):
 					var gate:String=next_construction.research_family(str(record.definition_id))
 					if gate.is_empty() or not next_research.purchased.has(gate) or int(next_research.purchased[gate])>int(record.created_day) or "research."+gate not in record.accepted_techs:return {}
 	elif data.has("research"):return {}

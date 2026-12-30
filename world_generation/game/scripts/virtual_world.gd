@@ -20,7 +20,7 @@ func virtual_contract() -> String:
 	return Coordinates.contract_for(side_length_m)
 
 func configure_virtual(seed: int, side_m: int = Coordinates.SIDE_M, fauna_revision:int=0) -> bool:
-	if not Coordinates.supported_side(side_m) or fauna_revision not in [0,1] or (side_m==Coordinates.LEGACY_SIDE_M and fauna_revision!=0):return false
+	if not Coordinates.supported_side(side_m) or fauna_revision not in [0,1,2] or (side_m==Coordinates.LEGACY_SIDE_M and fauna_revision!=0):return false
 	fauna_roster_revision=fauna_revision
 	side_length_m=side_m
 	world_seed = seed

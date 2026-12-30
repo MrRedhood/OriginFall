@@ -72,6 +72,9 @@ func run()->void:
 	check(Visuals.from_owner(farms,grain).phase=="sowing" and Visuals.from_owner(farms,oil).asset=="CRP-000180","Actual ordered crop states expose exact sowing visuals")
 	var start:=day
 	var peer
+	var presenter:=PresenterScript.new();root.add_child(presenter)
+	check(presenter.bind(w,owner),"Actual building presenter bound")
+	var field_geo:Array=w.from_global_meters(750100,751000)
 	while day<start+300:
 		day+=1
 		if not _day(owner,farms,day,1):check(false,"Budgeted daily work");quit(1);return
@@ -80,6 +83,15 @@ func run()->void:
 			check(peer.restore(farms.snapshot(),day,p.snapshot()) and peer.snapshot()==farms.snapshot(),"Progressed new crop state exact reload")
 			farms=peer
 			check(Visuals.valid_state(Visuals.from_owner(farms,grain)) and Visuals.from_owner(farms,grain).phase=="growing","Restored real growing cycle drives valid render stage")
+			presenter.bind_farms(farms)
+			var before:Dictionary=farms.snapshot()
+			var rendered:Dictionary=presenter.refresh(field_geo[0],field_geo[1],420.0)
+			var node:MeshInstance3D=presenter._visible_nodes.get(grain)
+			check(rendered.ok and node!=null and node.mesh.get_surface_count()==2,"Real rendered field has authoritative crop overlay")
+			if node!=null:
+				var mesh:Mesh=node.mesh
+				presenter.refresh(field_geo[0],field_geo[1],420.0)
+				check(presenter._visible_nodes[grain].mesh==mesh and farms.snapshot()==before,"Unchanged render reuses bounded geometry without mutating farm")
 		for field in [grain,oil]:
 			var cycle:Dictionary=farms.rows.get(farms.active.get(field,""),{})
 			if not cycle.is_empty() and int(cycle.mature_day)>=0 and int(cycle.harvest_order_day)<0 and Calendar.season_slot(day) in Farm.CROPS[cycle.crop].harvest:
@@ -87,6 +99,9 @@ func run()->void:
 		if farms.active.is_empty():break
 	check(farms.active.is_empty() and p.available("spelt_wheat_grain")==12 and p.available("sesame_seed")==18,"Exact finite new harvest after growth/crew days")
 	check(Visuals.from_owner(farms,grain).is_empty() and Visuals.from_owner(farms,oil).is_empty(),"Actual completed harvest clears crop overlays")
+	presenter.refresh(field_geo[0],field_geo[1],420.0)
+	check(presenter._visible_nodes.has(grain) and presenter._visible_nodes[grain].mesh.get_surface_count()==1,"Actual presenter drops harvested crop surface")
+	presenter.queue_free();await process_frame
 	check(p.audit().valid and farms.expected_external_ids().size()==2 and farms.expected_reservation_ids().size()==2,"Conserved stock receipts, no duplicate credit")
 	peer=Farm.new(w,p,owner)
 	check(peer.restore(farms.snapshot(),day,p.snapshot()) and peer.snapshot()==farms.snapshot(),"Completed expanded crop roundtrip")

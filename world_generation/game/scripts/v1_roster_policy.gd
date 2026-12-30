@@ -14,12 +14,24 @@ const EXTENSION_ID:="FAU-000116"
 const EXTENSION_SOURCE:="assets/runtime/fauna/Wildlife_Aquatic_002.glb"
 const EXTENSION_R1_TRIANGLES:=340
 const EXTENSION_R2_TRIANGLES:=120
+const REV2_AVIAN_SOURCE:="assets/runtime/fauna/Wildlife_Avian_001.glb"
+const REV2_MODELS:={
+	"FAU-000058":[REV2_AVIAN_SOURCE,"flyer",456],
+	"FAU-000059":[REV2_AVIAN_SOURCE,"flyer",456],
+	"FAU-000060":[REV2_AVIAN_SOURCE,"flyer",454],
+	"FAU-000066":[REV2_AVIAN_SOURCE,"flyer",456],
+	"FAU-000067":[REV2_AVIAN_SOURCE,"amphibious",454],
+	"FAU-000096":[EXTENSION_SOURCE,"freshwater",456],
+	"FAU-000104":[EXTENSION_SOURCE,"marine",456],
+	"FAU-000114":[EXTENSION_SOURCE,"marine",456]
+}
+const REV2_R2_TRIANGLES:=148
 
 static func _digest(spawns:Array,models:Array,revision:int=0)->String:
 	var s:=spawns.duplicate();var m:=models.duplicate()
 	s.sort();m.sort()
 	if revision==0:return JSON.stringify([CONTRACT,"fauna-v1",s,m]).sha256_text()
-	return JSON.stringify(["originfall.virtual_square.v2","fauna-v2-rev1",s,m]).sha256_text()
+	return JSON.stringify(["originfall.virtual_square.v2","fauna-v2-rev"+str(revision),s,m]).sha256_text()
 
 # Only verified save payloads should be passed here. Unknown/absent digest is
 # rejected by startup rather than silently treating an unfamiliar cohort as V1.
@@ -36,7 +48,9 @@ static func revision_for_saved_digest(saved_digest:Variant)->int:
 		if row.get("state")=="active":s.append(row.id)
 	if saved_digest==_digest(s,m):return 0
 	s.append(EXTENSION_ID);m.append(EXTENSION_ID)
-	return 1 if saved_digest==_digest(s,m,1) else -1
+	if saved_digest==_digest(s,m,1):return 1
+	s.append_array(REV2_MODELS.keys());m.append_array(REV2_MODELS.keys())
+	return 2 if saved_digest==_digest(s,m,2) else -1
 
 
 static func applies(world) -> bool:
@@ -63,7 +77,7 @@ static func read_fauna(profiles: Dictionary, juvenile_bindings: Dictionary, life
 		return _failed("Invalid canonical fauna bindings")
 	var base:=configure_fauna(raw,profiles,juvenile_bindings,lifecycle_data,bindings.animals)
 	if not base.ok or revision==0:return base
-	if revision!=1:return _failed("Unknown fauna roster revision")
+	if revision not in [1,2]:return _failed("Unknown fauna roster revision")
 	# Explicit extension must refer to same authoritative species, exact existing
 	# animated pack and one-model lifecycle closure (no separately staged calf).
 	var p:Dictionary=profiles.get(EXTENSION_ID,{})
@@ -78,6 +92,21 @@ static func read_fauna(profiles: Dictionary, juvenile_bindings: Dictionary, life
 		if pack.get("repository_path")==EXTENSION_SOURCE and pack.get("kind")=="animal" and pack.get("ids",[]).has("FAU-000092"):shared_pack=true;break
 	if not shared_pack:return _failed("Additional aquatic pack not already staged")
 	base.spawn_ids[EXTENSION_ID]=true;base.allowed_models[EXTENSION_ID]=true;base.species[p.species_key]=true
+	if revision==2:
+		for id in REV2_MODELS:
+			var spec:Array=REV2_MODELS[id]
+			p=profiles.get(id,{})
+			b=bindings.animals.get(id,{})
+			traits=lifecycle_data.profiles.get(str(p.get("species_key","")),{})
+			if p.is_empty() or p.get("fictional",true) or p.get("management")!="wild" or p.get("domain")!=spec[1] or b.get("species_id")!=id or b.get("repository_path")!=spec[0] or b.get("mesh")!=id+"_R0" or not b.get("lods",[]).has(id+"_R2"):return _failed("Invalid revision-2 model: "+id)
+			if traits.get("adult_models",[]).size()!=1 or traits.adult_models[0].get("id")!=id or not traits.get("juvenile_models",[]).is_empty():return _failed("Incomplete revision-2 lifecycle closure: "+id)
+			for entry in juvenile_bindings.values():
+				if entry.get("adult_species_id")==id:return _failed("Unexpected revision-2 juvenile dependency: "+id)
+			shared_pack=false
+			for pack in raw.packs:
+				if pack.get("repository_path")==spec[0] and pack.get("kind")=="animal" and pack.get("ids",[]).has("FAU-000092" if spec[0]==EXTENSION_SOURCE else "FAU-000061"):shared_pack=true;break
+			if not shared_pack or base.allowed_models.has(id):return _failed("Invalid revision-2 shared pack/model: "+id)
+			base.spawn_ids[id]=true;base.allowed_models[id]=true;base.species[p.species_key]=true
 	base.digest=_digest(base.spawn_ids.keys(),base.allowed_models.keys(),revision)
 	return base
 

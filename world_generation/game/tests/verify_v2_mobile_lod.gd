@@ -59,6 +59,7 @@ func _run()->void:
 	var overlays:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/v1_geometry_overlay.json"))
 	for pack in overlays.packs:
 		for row in pack.models:
+			if int(row.get("roster_revision",0))!=0:continue # extension has its own mandatory render suite
 			var id:=str(row.get("id",""))
 			if not (id.begins_with("FAU-") or id.begins_with("PAN-") or id.begins_with("JUV-")):continue
 			animal_count+=1

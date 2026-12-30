@@ -4,6 +4,7 @@ extends RefCounted
 ## owned units, never grants a new external receipt. Each deposit is a lot.
 const TYPE_ID:="BLD-000021"
 const CivicVariants=preload("res://game/scripts/city_civic_variant_catalog.gd")
+const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
 const PREFIX:="cache:"
 const CAPACITY:=25
 const REACH_M:=160.0
@@ -19,10 +20,10 @@ const STORAGE_WAREHOUSE_CATEGORIES:=["Stone and earth","River & floodplain","Soi
 const DRY_CARGO_KEYS:=["dry_firewood","peat_block","dried_dung_fuel","lignite","bituminous_coal","anthracite","oil_shale","coconut_husk","coconut_coir","bamboo_culm","rattan_cane","cork_bark","common_reed","papyrus_stalk","bulrush_stem","sedge_fiber","willow_withy"]
 const DRY_GRAIN_KEYS:=["amaranth_grain_seed","buckwheat_seed","quinoa_seed","wild_rice_aquatic_grain"]
 const DRY_FOOD_KEYS:=["dried_fish","smoked_meat","dried_fruit","wheat_flour","barley_flour","milk_powder","refined_sugar","corn_starch","pasta","roasted_coffee","camp_dried_wild_forage"]
-static func supports(definition_id:String)->bool:return TYPE_CAPACITY.has(definition_id) or CivicVariants.is_storage(definition_id)
-static func capacity_for(definition_id:String)->int:return int(TYPE_CAPACITY.get(definition_id,0)) if TYPE_CAPACITY.has(definition_id) else CivicVariants.storage_capacity(definition_id)
-static func lot_limit_for(definition_id:String)->int:return int(TYPE_LOT.get(definition_id,0)) if TYPE_LOT.has(definition_id) else CivicVariants.storage_lot(definition_id)
-static func label_for(definition_id:String)->String:return str(TYPE_LABEL.get(definition_id,"")) if TYPE_LABEL.has(definition_id) else CivicVariants.storage_label(definition_id)
+static func supports(definition_id:String)->bool:return TYPE_CAPACITY.has(definition_id) or CivicVariants.is_storage(definition_id) or SpecialStorage.has(definition_id)
+static func capacity_for(definition_id:String)->int:return int(TYPE_CAPACITY.get(definition_id,0)) if TYPE_CAPACITY.has(definition_id) else SpecialStorage.capacity(definition_id) if SpecialStorage.has(definition_id) else CivicVariants.storage_capacity(definition_id)
+static func lot_limit_for(definition_id:String)->int:return int(TYPE_LOT.get(definition_id,0)) if TYPE_LOT.has(definition_id) else SpecialStorage.lot_limit(definition_id) if SpecialStorage.has(definition_id) else CivicVariants.storage_lot(definition_id)
+static func label_for(definition_id:String)->String:return str(TYPE_LABEL.get(definition_id,"")) if TYPE_LABEL.has(definition_id) else SpecialStorage.storage_label(definition_id) if SpecialStorage.has(definition_id) else CivicVariants.storage_label(definition_id)
 static func _grain(resource:Dictionary,id:String)->bool:
 	return resource.get("category") in ["Grains and crops","Legumes","Nuts and seeds"] or id in DRY_GRAIN_KEYS or (resource.get("category")=="Crop-specific resources" and (id.ends_with("_grain") or id.ends_with("_flour") or id.ends_with("_bran") or id.ends_with("_seed")))
 const EXPLICIT_COMPACT=["oak_branch","willow_branch","willow_twig","river_pebble","common_reed_fiber","common_reed_culm","oak_leaf","flint","river_flint_nodule","dry_firewood","camp_dried_wild_forage","reed_cordage"]
@@ -34,6 +35,7 @@ func _whole(v:Variant,minimum:int,maximum:int)->bool:
 func _eligible(stock,id:String,definition_id:String=TYPE_ID)->bool:
 	var resource:Dictionary=stock.resource(id)
 	if resource.is_empty() or not supports(definition_id):return false
+	if SpecialStorage.has(definition_id):return SpecialStorage.storage_allows(definition_id,id)
 	if CivicVariants.is_storage(definition_id):
 		if CivicVariants.tier(definition_id)=="dry-food":return _grain(resource,id) or id in DRY_FOOD_KEYS
 		return CivicVariants.storage_allows(definition_id,id)

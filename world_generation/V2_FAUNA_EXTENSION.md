@@ -10,13 +10,13 @@ seeded terrain fails habitat checks. The original archive is preserved.
 
 ## Save and startup contract
 
-* `configure_virtual(seed,side_m,fauna_revision=0)`: revision 1 is supported
+* `configure_virtual(seed,side_m,fauna_revision=0)`: revisions 1 and 2 are supported
   only for the 1,500,000 m V2 world. Revision 0 is the unchanged default
-  for direct compatibility/test callers. The game starts new V2 worlds with
-  revision 1.
+  for direct compatibility/test callers. The initial extension started new V2 worlds with
+  revision 1; revision 2 supersedes this for new games (see below).
 * The existing ecology snapshot field `v1_fauna_roster_sha256` selects the
   exact policy before ecology initialization; `revision_for_saved_digest`
-  returns 0, 1, or -1 (unknown). The original revision-0 digest and historical
+  returns 0, 1, 2, or -1 (unknown). The original revision-0 digest and historical
   population are not rewritten.
 * Loading the wrong revision is rejected before mutating ecological state.
   There is no automatic upgrade of existing saved worlds.
@@ -74,3 +74,68 @@ Actual Godot 4.8 host checks in this change:
 
 The above are host tests, not physical Android measurements. The strict mobile
 LOD and active cache/entity limits remain in force.
+
+## Revision 2: additional compact shared-pack wildlife
+
+A subsequent V2 roster revision preserves both older digest values verbatim:
+`2f1798ab823922759049cf3d5959177ed8f3e3290a937b88bf66d61fa3d1941a`
+(revision 0) and
+`6e2c634f37045fbca6cfd4cf0143932852a042df6cfc35856637d49ea461b046`
+(revision 1). Revision 2 uses
+`7ec2028a00884187e50150c8a8b660debdee514f5f391550cfb4bef75febd602`.
+Fresh V2 games select revision 2; saved worlds select their exact persisted
+policy before ecology initialization, with no hidden upgrade. Revision 2
+admits 29 selection IDs and 43 total lifecycle model IDs (33 primary + 10
+dedicated juvenile). The other 123 primary and 22 juvenile IDs remain outside
+the admitted mobile roster.
+
+Eight existing models were optimized with the existing Blender 4.3.2 pipeline:
+
+| ID | Existing model | R1 | R2 | Habitat sites / actual normal spawned |
+|---|---|---:|---:|---:|
+| FAU-000058 | Eagle | 456 | 148 | 241 / 2 |
+| FAU-000059 | Falcon | 456 | 148 | 241 / 1 |
+| FAU-000060 | Owl | 454 | 148 | 209 / 2 |
+| FAU-000066 | Woodpecker | 456 | 148 | 209 / 7 |
+| FAU-000067 | Swan | 454 | 148 | 76 / 4 |
+| FAU-000096 | Catfish | 456 | 148 | 69 / 2 |
+| FAU-000104 | Octopus | 456 | 148 | 67 / 5 |
+| FAU-000114 | Shrimp | 456 | 148 | 60 / 15 |
+
+All eight keep existing species identity, habitat, diet and lifecycle authority.
+No extra juvenile dependency, new texture or pack is introduced. All compact
+roles are static R1/R2 MultiMesh presentations (the original R1 lacks skin;
+the V2 tier never loads the R0 rig for these models). All original animal
+animation and source assets are preserved. All eight R2 roles have zero
+degenerate, invalid skin or bad UV records. Actual decoded vertex attributes
+and indices are unchanged for all 15 pre-existing R0/R1/R2 roles of the five
+earlier shared-pack species. Existing pack and mesh cache limits remain
+unchanged (68 cached model roles, bounded visible population).
+
+Geometry pack bytes (same two canonical packs and existing four atlas maps):
+6,148,244 → 6,217,784 (+69,540 bytes). Actual derivative SHA-256 values:
+
+* Aquatic: `b627e1da847e36bde5af47d86d3790720d0c2d9cf65acf96c248e45da694079c`.
+* Avian: `9925f02f63b07207a02fbcf86d986d6188a713765861051941afcfc83f2fd8e0`.
+
+Both packs have two 1024×1024 atlas images. The standard texture derivative
+converts only the demonstrated opaque avian albedo PNG to JPEG (avian pack
+2,668,112 bytes after conversion); preserves the normal map and aquatic
+alpha-containing shared atlas (3,477,512 bytes). No texture exceeds the
+existing 1024 atlas cap. Existing Android ETC2/mipmap staging policy remains
+in force. This is a verified host payload, not a physical-device memory test.
+
+Actual Godot 4.8 checks:
+
+* `verify_v2_fauna_revision2.gd`: 711/711 (old exact digests, actual seeded
+  habitats/normal spawn, all eight actual cohort round trips, atomic old/new
+  cross-revision rejection).
+* `verify_v2_shared_fauna_render.gd`: 118/118 on both actual final texture
+  derivatives, R1/R2/R1 transition checks for all nine extension IDs.
+* Revision-1 render regression: 416/416; revision-0 virtual fauna: 344/344.
+* Expanded scratch geometry proof included all thirteen shared-pack variants
+  (131/131 real imported render checks), and the current verifier checks
+  every new model alongside original base roles.
+
+The earlier revision-1 audit counts above are historical revision-specific
+measurements, not claimed current totals.

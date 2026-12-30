@@ -165,7 +165,7 @@ jobs:
           # Tests copied AFTER import and excluded from every Android APK.
           # Only V1-specific suites execute here. The old full-gallery and
           # spherical/native fixture suites belong in separate legacy jobs.
-          cp world_generation/game/tests/{verify_asset_connections,verify_city_housing_expansion,verify_city_nonbuilding_assets,verify_expanded_crop_assets,verify_crop_visuals,verify_v2_fauna_extension,verify_living_catalog_identity,verify_city_civic_variants,verify_construction,verify_city_calendar_research,verify_construction_tiles,verify_city_crop_farms,verify_wild_seed_search,verify_citizen_hunting,verify_city_citizen_survival,verify_city_public_safety,verify_construction_upgrades,verify_city_citizen_families,verify_city_citizen_education,verify_city_citizen_careers,verify_city_citizen_money,verify_city_tax_wellbeing,verify_city_civic_services,verify_city_storage,verify_city_named_work,verify_city_industry_catalog,verify_staffed_water_service,verify_city_water_careers,verify_virtual_game_entry,verify_virtual_world,verify_complete_asset_guide,verify_v2_mobile_lod,verify_virtual_region_state,verify_virtual_multimesh_buckets,verify_virtual_structure_markers,verify_v1_roster_policy,verify_v1_virtual_fauna,verify_v1_build_catalog,verify_housing_redevelopment,verify_colony_catalog,verify_building_static_batch,verify_async_world_menu}.gd "$stage/game/tests/"
+          cp world_generation/game/tests/{verify_city_specialized_storage,verify_v2_fauna_revision2,verify_volcanic_margin_stock,verify_city_resource_supply_coverage,verify_asset_connections,verify_city_housing_expansion,verify_city_nonbuilding_assets,verify_expanded_crop_assets,verify_crop_visuals,verify_v2_fauna_extension,verify_living_catalog_identity,verify_city_civic_variants,verify_construction,verify_city_calendar_research,verify_construction_tiles,verify_city_crop_farms,verify_wild_seed_search,verify_citizen_hunting,verify_city_citizen_survival,verify_city_public_safety,verify_construction_upgrades,verify_city_citizen_families,verify_city_citizen_education,verify_city_citizen_careers,verify_city_citizen_money,verify_city_tax_wellbeing,verify_city_civic_services,verify_city_storage,verify_city_named_work,verify_city_industry_catalog,verify_staffed_water_service,verify_city_water_careers,verify_virtual_game_entry,verify_virtual_world,verify_complete_asset_guide,verify_v2_mobile_lod,verify_virtual_region_state,verify_virtual_multimesh_buckets,verify_virtual_structure_markers,verify_v1_roster_policy,verify_v1_virtual_fauna,verify_v1_build_catalog,verify_housing_redevelopment,verify_colony_catalog,verify_building_static_batch,verify_async_world_menu}.gd "$stage/game/tests/"
           cp world_generation/character_qa/verify_citizen_v1_lod.gd "$stage/tests/"
           cp world_generation/tests/verify_preview_map_probe_host.gd "$stage/tests/"
           cp world_generation/tools/{verify_v1_fauna_roles,verify_v1_fauna_batches,verify_v1_fauna_lod_policy,verify_v1_living_fauna_lods}.gd "$stage/tests/"
@@ -201,6 +201,10 @@ jobs:
             "game/tests/verify_city_named_work.gd:CITY_NAMED_WORK_QA"
             "game/tests/verify_city_industry_catalog.gd:CITY_INDUSTRY_QA"
             "game/tests/verify_asset_connections.gd:ASSET_CONNECTIONS_QA"
+            "game/tests/verify_v2_fauna_revision2.gd:V2_FAUNA_REVISION2_QA"
+            "game/tests/verify_city_specialized_storage.gd:CITY_SPECIAL_STORAGE_QA"
+            "game/tests/verify_volcanic_margin_stock.gd:VOLCANIC_MARGIN_QA"
+            "game/tests/verify_city_resource_supply_coverage.gd:CITY_RESOURCE_SUPPLY_QA"
             "game/tests/verify_city_housing_expansion.gd:CITY_HOUSING_QA"
             "game/tests/verify_city_nonbuilding_assets.gd:CITY_NONBUILDING_ASSET_QA"
             "game/tests/verify_expanded_crop_assets.gd:EXPANDED_CROP_ASSET_QA"

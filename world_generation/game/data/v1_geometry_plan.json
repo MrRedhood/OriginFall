@@ -241,20 +241,40 @@
       "ids": [
         "FAU-000092",
         "FAU-000093",
-        "FAU-000095"
+        "FAU-000095",
+        "FAU-000096",
+        "FAU-000104",
+        "FAU-000114"
       ],
       "budget": 150,
       "sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed",
-      "source_bytes": 3442356
+      "source_bytes": 3442356,
+      "v2_extra_ids": [
+        "FAU-000096",
+        "FAU-000104",
+        "FAU-000114"
+      ]
     },
     {
       "path": "assets/runtime/fauna/Wildlife_Avian_001.glb",
       "ids": [
-        "FAU-000061"
+        "FAU-000058",
+        "FAU-000059",
+        "FAU-000060",
+        "FAU-000061",
+        "FAU-000066",
+        "FAU-000067"
       ],
       "budget": 150,
       "sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
-      "source_bytes": 2678820
+      "source_bytes": 2678820,
+      "v2_extra_ids": [
+        "FAU-000058",
+        "FAU-000059",
+        "FAU-000060",
+        "FAU-000066",
+        "FAU-000067"
+      ]
     },
     {
       "path": "assets/runtime/fauna/juveniles/Brown_Bear_juvenile.glb",

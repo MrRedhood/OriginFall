@@ -17,6 +17,7 @@ func _run()->void:
 	var n:=0
 	for pack in doc.packs:
 		for row in pack.models:
+			if int(row.get("roster_revision",0))!=0:continue # extension has its own mandatory render suite
 			var id:=str(row.get("id",""))
 			if not (id.begins_with("FAU-") or id.begins_with("PAN-") or id.begins_with("JUV-")):continue
 			n+=1

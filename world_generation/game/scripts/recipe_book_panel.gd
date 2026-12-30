@@ -2,6 +2,7 @@ class_name OriginFallRecipeBookPanel
 extends PanelContainer
 const DependencyPanel=preload("res://game/scripts/recipe_dependency_panel.gd")
 const Workflow=preload("res://game/scripts/recipe_workflow.gd")
+const SupplyCoverage=preload("res://game/scripts/city_resource_supply_coverage.gd")
 const RecipeReferenceStatus=preload("res://game/scripts/recipe_reference_status.gd")
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 ## Browsable reference for the entire independent catalog including locked
@@ -22,6 +23,7 @@ var prev:Button
 var next:Button
 var _all_resources:Array[Dictionary]=[]
 var _workflow=Workflow.new()
+var _supply
 var _production
 var _context:Callable
 var _wildlife_rows:Callable
@@ -101,6 +103,7 @@ func bind(data)->void:
 	# The guide is optional. Do not eagerly traverse all 2,368 resource
 	# records and 461 recipe definitions on every world-launch request.
 	catalog=data
+	_supply=SupplyCoverage.new(data)
 	if is_instance_valid(dependency):dependency.model.bind(catalog,asset_catalog,visuals);_leave_dependency(false)
 	_workflow.bind(data);_all_resources.clear();_all_assets.clear();_filtered.clear()
 	_resource_rows_loaded=false;_recipe_rows_loaded=false;_asset_rows_loaded=false;_asset_group=""
@@ -205,12 +208,18 @@ func _ready()->void:
 	_asset_resource_picker=OptionButton.new();_asset_resource_picker.name="AssetStockLinks";_asset_resource_picker.fit_to_longest_item=false;_asset_resource_picker.clip_text=true;_asset_resource_picker.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_asset_link_row.add_child(_asset_resource_picker)
 	_asset_resource_button=Button.new();_asset_resource_button.name="AssetOpenStock";_asset_resource_button.text="Open stock";_asset_resource_button.custom_minimum_size.y=44;_asset_link_row.add_child(_asset_resource_button)
 	_asset_resource_button.pressed.connect(func():
-		if _asset_resource_picker.selected>=0:open_resource_reference(str(_asset_resource_picker.get_selected_metadata())))
+		if _asset_resource_picker.selected<0:return
+		var link:Variant=_asset_resource_picker.get_selected_metadata()
+		if link is Dictionary:_open_dependency_reference(str(link.kind),str(link.id))
+		else:open_resource_reference(str(link)))
 	_asset_link_row.hide()
 	var actions:=HBoxContainer.new();col.add_child(actions)
 	gather_choices=OptionButton.new();gather_choices.fit_to_longest_item=false;gather_choices.clip_text=true;gather_choices.size_flags_horizontal=Control.SIZE_EXPAND_FILL;actions.add_child(gather_choices)
 	gather_button=Button.new();gather_button.text="Find nearby";gather_button.custom_minimum_size=Vector2(0,44);actions.add_child(gather_button);gather_button.pressed.connect(func():
-		if gather_choices.selected>=0:gathering_requested.emit(str(gather_choices.get_selected_metadata())))
+		if gather_choices.selected<0:return
+		var id:=str(gather_choices.get_selected_metadata())
+		if mode.selected==0 and not _resource_supply(id).get("can_search_nearby",false):return
+		gathering_requested.emit(id))
 	var stations:=HBoxContainer.new();col.add_child(stations)
 	station_choices=OptionButton.new();station_choices.fit_to_longest_item=false;station_choices.clip_text=true;station_choices.size_flags_horizontal=Control.SIZE_EXPAND_FILL;stations.add_child(station_choices)
 	station_button=Button.new();station_button.text="Open workplace";station_button.custom_minimum_size=Vector2(0,44);stations.add_child(station_button);station_button.pressed.connect(func():
@@ -359,6 +368,7 @@ func _selected(i:int)->void:
 		detail.text=ProfilePanel.profile_text(profile)
 		var connection:Dictionary=profile.get("gameplay_connection",{})
 		_asset_build_button.visible=connection.get("kind","")=="build"
+		_asset_resource_button.text="Open stock"
 		_asset_resource_picker.clear()
 		for resource in connection.get("resource_ids",[]):
 			if catalog!=null and catalog.has_resource(resource):
@@ -373,21 +383,56 @@ func _selected(i:int)->void:
 		detail.text=_recipe_details(recipe)+"\n\n"+_live_recipe(recipe)
 		for resource in recipe.get("outputs",{}):_icon_resources.append(str(resource))
 	else:
-		var r:Dictionary=catalog.resource(selected_id)
 		_icon_resources.append(selected_id)
-		_add_gather_choice(selected_id)
-		var lines:Array[String]=[str(r.get("name",selected_id)),"Era: "+str(r.get("era","")),"Category: "+str(r.get("category","")),"Source: "+str(r.get("source","")),"Acquisition: "+str(r.get("acquisition","")),"Uses: "+str(r.get("uses",""))]
-		var used_in:Array[String]=[]
-		for use_recipe in catalog.recipes_using(selected_id):used_in.append(str(use_recipe.name))
-		if not used_in.is_empty():lines.append("Used in: "+", ".join(used_in.slice(0,40)))
-		var recipes:Array=catalog.recipes_for_output(selected_id)
-		if recipes.is_empty():lines.append("No validated manufacturing recipe yet; find a supported source or production route.")
-		else:
-			lines.append("%d validated producer recipes. Open Chain > Recipes to compare exact routes, ingredients and workplace gates."%recipes.size())
-			for recipe in recipes.slice(0,6):lines.append(str(recipe.name)+" • "+str(recipe.era))
-		detail.text="\n\n".join(lines)
+		detail.text=_resource_details(selected_id)
+
 	_refresh_selected_icon()
 	detail.scroll_to_line(0)
+
+func _resource_supply(id:String)->Dictionary:
+	if _supply==null:return {}
+	var context:Dictionary=_context.call() if _context.is_valid() else {}
+	return _supply.describe(id,construction_catalog,_production,context)
+
+func _resource_link(kind:String,id:String,title:String,seen:Dictionary)->void:
+	var key:=kind+":"+id
+	if id.is_empty() or seen.has(key):return
+	if kind=="asset":
+		if asset_catalog==null:return
+		var profile:Dictionary=asset_catalog.definition(id)
+		if profile.is_empty():return
+		title=title.get_slice(":",0)+": "+str(profile.get("name",id))
+	seen[key]=true
+	_asset_resource_picker.add_item(title)
+	_asset_resource_picker.set_item_metadata(_asset_resource_picker.item_count-1,{"kind":kind,"id":id})
+
+func _resource_details(id:String)->String:
+	var r:Dictionary=catalog.resource(id)
+	if r.is_empty():return "Unknown resource"
+	var supply:=_resource_supply(id)
+	_clear_actions()
+	if bool(supply.get("can_search_nearby",false)):_add_gather_choice(id)
+	var lines:Array[String]=[str(r.get("name",id)),"Era: "+str(r.get("era","")),"Category: "+str(r.get("category","")),"Source: "+str(r.get("source",""))+" (catalog reference)","Acquisition: "+str(r.get("acquisition",""))+" (catalog reference)","Uses: "+str(r.get("uses",""))]
+	var used_in:Array[String]=[]
+	for use_recipe in catalog.recipes_using(id):used_in.append(str(use_recipe.name))
+	if not used_in.is_empty():lines.append("Used in: "+", ".join(used_in.slice(0,40)))
+	# Real source and producer links use the existing compact guide action row,
+	# avoiding a second toolbar and extra height on small landscape displays.
+	_asset_resource_picker.clear()
+	_asset_build_button.hide();_asset_resource_button.text="Open route"
+	var seen:Dictionary={}
+	for route in supply.get("routes",[]):
+		if route.has("asset_id"):_resource_link("asset",str(route.asset_id),"Source: "+str(route.asset_id),seen)
+		if route.has("building_id"):_resource_link("asset",str(route.building_id),"Facility: "+str(route.building_id),seen)
+	for producer in supply.get("producers",[]).slice(0,12):
+		_resource_link("recipe",str(producer.id),("Producer: " if producer.connected else "Recipe reference: ")+str(producer.name),seen)
+	if _asset_resource_picker.item_count>0:_asset_resource_picker.select(0)
+	_asset_resource_picker.visible=_asset_resource_picker.item_count>0;_asset_resource_button.visible=_asset_resource_picker.visible
+	_asset_link_row.visible=_asset_resource_picker.visible
+	lines.append("Actual game source and availability")
+	for line in supply.get("lines",[]):lines.append(str(line))
+	return "\n\n".join(lines)
+
 
 func find_reference(query:String,recipe_mode:bool=false)->int:
 	if not ready_ui:return 0
@@ -445,8 +490,15 @@ func bind_workshop(authority,production,context:Callable)->void:
 func refresh_live_readiness()->void:
 	if is_instance_valid(dependency) and dependency.visible:
 		dependency.refresh_live();return
-	if ready_ui and visible and mode.selected==1 and not selected_id.is_empty():
-		detail.text=_recipe_details(catalog.recipe(selected_id))+"\n\n"+_live_recipe(catalog.recipe(selected_id))
+	if ready_ui and visible and not selected_id.is_empty():
+		if mode.selected==1:detail.text=_recipe_details(catalog.recipe(selected_id))+"\n\n"+_live_recipe(catalog.recipe(selected_id))
+		elif mode.selected==0:
+			var scroll:float=detail.get_v_scroll_bar().value
+			var link:Variant=_asset_resource_picker.get_selected_metadata() if _asset_resource_picker.selected>=0 else null
+			detail.text=_resource_details(selected_id)
+			for i in _asset_resource_picker.item_count:
+				if _asset_resource_picker.get_item_metadata(i)==link:_asset_resource_picker.select(i);break
+			detail.get_v_scroll_bar().value=scroll
 
 func _clear_actions()->void:
 	if gather_choices==null:return
@@ -468,7 +520,12 @@ func _live_recipe(recipe:Dictionary)->String:
 	for id in live.stock:
 		var stock:Dictionary=live.stock[id]
 		lines.append("• %s: %d / %d available"%[catalog.resource_name(id),stock.available,stock.required])
-		if live.shortages.has(id):_add_gather_choice(id)
+		if live.shortages.has(id):
+			# Preserve the existing read-only recipe→Nearby shortcut even for
+			# an empty search; make the absence of a direct source explicit.
+			_add_gather_choice(id)
+			var supply:=_resource_supply(id)
+			if not supply.get("nearby_discovery",false):lines.append("  No direct Nearby source for this exact stock; open its resource guide for actual routes.")
 	for reason in live.reasons:lines.append("• "+str(reason))
 	for workplace in live.instances:
 		station_choices.add_item(str(workplace.name)+" • "+str(workplace.id))

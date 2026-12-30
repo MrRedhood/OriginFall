@@ -18,6 +18,7 @@ const SphereWorld=preload("res://planet_world.gd")
 const BasketStorage=preload("res://game/scripts/local_basket_storage.gd")
 const ExtraHousing=preload("res://game/scripts/city_housing_expansion.gd")
 const CivicVariants=preload("res://game/scripts/city_civic_variant_catalog.gd")
+const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
@@ -247,7 +248,9 @@ func _valid_def(r:Dictionary,production)->bool:
 		if r!=ExtraHousing.definition(id):return false
 	elif CivicVariants.has(id):
 		if r!=CivicVariants.definition(id):return false
-	elif bool(r.get("procedural_civic_variant",false)) or bool(r.get("procedural_housing",false)) or bool(r.get("procedural_industry",false)) or bool(r.get("procedural_storage",false)) or bool(r.get("procedural_training",false)) or bool(r.get("procedural_safety",false)) or bool(r.get("procedural_plot",false)) or bool(r.get("procedural_path",false)) or not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
+	elif SpecialStorage.has(id):
+		if r!=SpecialStorage.definition(id):return false
+	elif bool(r.get("procedural_special_storage",false)) or bool(r.get("procedural_civic_variant",false)) or bool(r.get("procedural_housing",false)) or bool(r.get("procedural_industry",false)) or bool(r.get("procedural_storage",false)) or bool(r.get("procedural_training",false)) or bool(r.get("procedural_safety",false)) or bool(r.get("procedural_plot",false)) or bool(r.get("procedural_path",false)) or not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
 	if not r.get("mesh_roles",null) is Dictionary:return false
 	var operation_blockers = r.get("operation_blockers",[])
 	if not operation_blockers is Array or operation_blockers.size()>16:return false

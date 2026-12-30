@@ -135,6 +135,10 @@ func _load_v1_far_bindings() -> bool:
                 _last_error="Invalid V1 animal geometry role: "+model_id
                 _v1_far_bindings.clear()
                 return false
+            if row.get("roster_revision",0)==2 and (not V1Roster.REV2_MODELS.has(model_id) or pack.get("repository_path")!=V1Roster.REV2_MODELS[model_id][0] or int(count)!=V1Roster.REV2_R2_TRIANGLES):
+                _last_error="Invalid revision-2 geometry role: "+model_id
+                _v1_far_bindings.clear()
+                return false
             _v1_far_bindings[model_id]={"node":row.node,"triangles":int(count)}
             if not entry.lods.has(row.node):entry.lods.append(row.node)
     # The extra V2 cohort shares an already staged pack. The existing R2
@@ -144,6 +148,11 @@ func _load_v1_far_bindings() -> bool:
     var extra:Dictionary=_bindings.get(V1Roster.EXTENSION_ID,{})
     if extra.get("repository_path")==V1Roster.EXTENSION_SOURCE and extra.get("lods",[]).has(V1Roster.EXTENSION_ID+"_R2"):
         _v1_far_bindings[V1Roster.EXTENSION_ID]={"node":V1Roster.EXTENSION_ID+"_R2","triangles":V1Roster.EXTENSION_R2_TRIANGLES}
+    for id in V1Roster.REV2_MODELS:
+        if not _v1_far_bindings.has(id):
+            _last_error="Missing revision-2 static geometry: "+id
+            _v1_far_bindings.clear()
+            return false
     # Derivative roles are an explicit per-model allowlist, not an invitation
     # to render an archived model or to change ecological ownership.
     if _v1_far_bindings.is_empty():
@@ -434,8 +443,9 @@ func _instantiate(entry: Dictionary, near: bool, close:bool=false, supplied:Pack
             _last_error="V1 R2 geometry budget mismatch: "+mesh_name
             model.free()
             return {}
-    if _v1_content and not near and far_tier=="R1" and str(entry.species_id)==V1Roster.EXTENSION_ID:
-        if _actual_triangles(mesh.mesh)!=V1Roster.EXTENSION_R1_TRIANGLES:
+    if _v1_content and not near and far_tier=="R1" and (str(entry.species_id)==V1Roster.EXTENSION_ID or V1Roster.REV2_MODELS.has(str(entry.species_id))):
+        var expected:int=V1Roster.EXTENSION_R1_TRIANGLES if str(entry.species_id)==V1Roster.EXTENSION_ID else int(V1Roster.REV2_MODELS[str(entry.species_id)][2])
+        if _actual_triangles(mesh.mesh)!=expected:
             _last_error="Additional aquatic R1 geometry budget mismatch: "+mesh_name
             model.free()
             return {}

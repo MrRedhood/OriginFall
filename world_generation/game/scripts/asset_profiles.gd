@@ -7,6 +7,7 @@ const Civic=preload("res://game/scripts/civic_catalog.gd")
 const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
 const ExtraHousing=preload("res://game/scripts/city_housing_expansion.gd")
 const CivicVariants=preload("res://game/scripts/city_civic_variant_catalog.gd")
+const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
@@ -87,6 +88,7 @@ func definition(asset_id:String)->Dictionary:
 	if Industry.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==Industry.definition(asset_id):return Industry.profile(asset_id)
 	if ExtraHousing.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==ExtraHousing.definition(asset_id):return ExtraHousing.profile(asset_id)
 	if CivicVariants.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==CivicVariants.definition(asset_id):return CivicVariants.profile(asset_id)
+	if SpecialStorage.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==SpecialStorage.definition(asset_id):return SpecialStorage.profile(asset_id)
 	# Gameplay-only definition, not a primary art entry or search-index count.
 	if asset_id==Footpath.ID:
 		return Footpath.profile() if is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==Footpath.definition() else {}

@@ -38,7 +38,7 @@ def main():
     # Read direct physical source evidence from the existing loose-source
     # owner, not a name match to rocks or deposit meshes.
     surface_stock = {"river_pebble", "river_gravel", "river_sand", "alluvial_clay",
-                     "basalt", "limestone", "cobble", "andesite", "pumice",
+                     "basalt", "limestone", "cobble", "andesite", "pumice", "obsidian",
                      "rhyolite", "scoria", "tuff", "river_freshwater",
                      "lake_freshwater", "oak_branch", "oak_leaf", "willow_branch",
                      "willow_twig", "common_reed_fiber", "common_reed_culm",

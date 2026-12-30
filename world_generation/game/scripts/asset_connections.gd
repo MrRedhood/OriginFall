@@ -21,15 +21,21 @@ var _owner
 var _ecology
 var _production
 var _catalog
+var _counts_cache:Dictionary={}
+var _world_signature:Array=[]
 
 func bind(owner,catalog,world=null,ecology=null,production=null)->void:
 	_catalog=catalog;_production=production
 	if owner!=_owner:
+		_counts_cache.clear()
 		_owner=owner;_buildings.clear()
 		if owner!=null and owner.has_method("definitions"):
 			for row in owner.definitions():_buildings[str(row.id)]=str(row.role)
-	if world!=_world:_world=world
+	var signature:Array=[world.virtual_contract(),world.flora_revision()] if world!=null and world.has_method("virtual_contract") and world.has_method("flora_revision") else []
+	if world!=_world or signature!=_world_signature:
+		_counts_cache.clear();_world=world;_world_signature=signature
 	if ecology!=_ecology:
+		_counts_cache.clear()
 		_ecology=ecology;_fauna.clear();_spawn.clear();_fauna_bound=false
 		if ecology!=null and ecology.has_method("v1_fauna_policy"):
 			var policy:Dictionary=ecology.v1_fauna_policy()
@@ -62,6 +68,7 @@ func load_index(reference_rows:Array)->bool:
 			exact.append(resource)
 		checked[id]=[exact,int(row[1]),str(row[2])]
 	_rows=checked
+	_counts_cache.clear()
 	return true
 
 func _virtual()->bool:
@@ -83,9 +90,11 @@ func kind(id:String)->String:
 	return "reference"
 
 func counts()->Dictionary:
+	if not _counts_cache.is_empty():return _counts_cache.duplicate()
 	var out:Dictionary={"build":0,"living":0,"stock":0,"reference":0}
 	for id in _rows:out[kind(str(id))]+=1
-	return out
+	_counts_cache=out
+	return out.duplicate()
 
 func details(id:String,profile:Dictionary)->Dictionary:
 	var status:=kind(id)

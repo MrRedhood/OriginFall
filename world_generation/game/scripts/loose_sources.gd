@@ -5,6 +5,7 @@ extends RefCounted
 const SCHEMA:=4
 const WILD_SEED_SCHEMA:=5
 const WildSeedSites=preload("res://game/scripts/wild_seed_sites.gd")
+const VolcanicMargin=preload("res://game/scripts/volcanic_margin_stock.gd")
 const BAMBOO_SCHEMA:=3
 const REED_POOL_SCHEMA:=2
 const LEGACY_SCHEMA:=1
@@ -37,6 +38,7 @@ func _init(source_ecology,stock_backend)->void:
 		if not production.catalog.has_resource(id):return
 	for id in CALDERA_CHOICES:
 		if not production.catalog.has_resource(id):return
+	if not production.catalog.has_resource(VolcanicMargin.RESOURCE):return
 	clock=int(ecology.tick)/int(ecology.DAY_TICKS);valid=true
 
 func _whole(x:Variant,lo:int,hi:int)->bool:
@@ -99,7 +101,11 @@ static func geographic_source(world,row:int,col:int)->Dictionary:
 			kind="surface_geology"
 		elif shape==19:resource="limestone"
 		elif shape in [3,9,12,20,27]:resource="cobble"
-	if resource.is_empty():return {}
+	if resource.is_empty():
+		# Explicitly additive to the original source identity resolver. No
+		# original occupied source is rerolled; accepted historical sites and
+		# receipts remain exact. Negative queries were never persisted.
+		return VolcanicMargin.candidate(world,row,col,lat,lon,s)
 	var capacity:=20+floori(n*17) if kind=="water" else 10+floori(n*13)
 	var source_id:="SITE:%s:%s:%s:%s"%[world.world_seed,row,col,resource]
 	var evidence:="Actual freshwater sampled point" if kind=="water" else "Actual eligible terrestrial landform; finite loose surface material only"
@@ -248,6 +254,8 @@ func quote(id:String,lat:float,lon:float,era:String,permitted:bool=false)->Dicti
 		if id!=wild_seed_search_id(lat,lon):return {"ready":false,"reason":"Search for seeds in your current wilderness cell"}
 		if _wild_seed_occupation_guard.is_valid() and (not str(_wild_seed_occupation_guard.call(lat,lon,0.0)).is_empty() or not str(_wild_seed_occupation_guard.call(float(d.lat),float(d.lon),0.0)).is_empty()):return {"ready":false,"reason":"This search cell is occupied by construction"}
 		if not WildSeedSites.accessible(world,lat,lon,clock) or not WildSeedSites.accessible(world,float(d.lat),float(d.lon),clock):return {"ready":false,"reason":"Wilderness seed search requires dry accessible ground without deep snow or storm"}
+	if d.resource_id==VolcanicMargin.RESOURCE and d.evidence.contains(VolcanicMargin.POLICY) and _wild_seed_occupation_guard.is_valid() and not str(_wild_seed_occupation_guard.call(float(d.lat),float(d.lon),0.0)).is_empty():
+		return {"ready":false,"reason":"Volcanic surface fragment is covered by construction"}
 	if not sites.has(pool_id) and not _new_allowed(d):return {"ready":false,"reason":"No mature named tree for initial detached litter"}
 	var dist:float=world.distance_m(lat,lon,float(d.lat),float(d.lon))
 	if not is_finite(dist) or dist>REACH_M:return {"ready":false,"reason":"Loose material outside gathering reach"}

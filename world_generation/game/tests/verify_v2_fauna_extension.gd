@@ -13,7 +13,7 @@ func _initialize()->void:call_deferred("_run")
 func _run()->void:
 	var old:=World.new();var expanded:=World.new();var refused:=World.new()
 	ck(old.configure_virtual(42981) and expanded.configure_virtual(42981,1500000,1),"explicit independent V2 revision")
-	ck(not refused.configure_virtual(42981,1000000,1) and not refused.configure_virtual(42981,1500000,2),"unsupported revisions rejected")
+	ck(not refused.configure_virtual(42981,1000000,1) and not refused.configure_virtual(42981,1500000,3),"unsupported revisions rejected")
 	var before:=Ecology.new();var after:=Ecology.new()
 	ck(before.initialize(old) and after.initialize(expanded),"authoritative ecology catalog configures both revisions")
 	var p0:=before.v1_fauna_policy();var p1:=after.v1_fauna_policy()

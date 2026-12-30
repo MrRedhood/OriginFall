@@ -2071,8 +2071,8 @@
       "repository_path": "assets/runtime/fauna/Wildlife_Aquatic_002.glb",
       "derivative_path": "assets/runtime/v1/fauna/Wildlife_Aquatic_002.glb",
       "source_sha256": "08016d76ed3a029962271828d32bbb2cfc8b6ba34c446111f4180074ab6e09ed",
-      "derivative_sha256": "68b537ac1db3054fe5f0f9e31d2fa4704be78edc8f6262f59aeac93d62c9f6b9",
-      "bytes": 3459048,
+      "derivative_sha256": "b627e1da847e36bde5af47d86d3790720d0c2d9cf65acf96c248e45da694079c",
+      "bytes": 3477512,
       "source_bytes": 3442356,
       "models": [
         {
@@ -2092,6 +2092,27 @@
           "node": "FAU-000095_R2",
           "triangles": 148,
           "budget": 150
+        },
+        {
+          "id": "FAU-000096",
+          "node": "FAU-000096_R2",
+          "triangles": 148,
+          "budget": 150,
+          "roster_revision": 2
+        },
+        {
+          "id": "FAU-000104",
+          "node": "FAU-000104_R2",
+          "triangles": 148,
+          "budget": 150,
+          "roster_revision": 2
+        },
+        {
+          "id": "FAU-000114",
+          "node": "FAU-000114_R2",
+          "triangles": 148,
+          "budget": 150,
+          "roster_revision": 2
         }
       ]
     },
@@ -2099,15 +2120,50 @@
       "repository_path": "assets/runtime/fauna/Wildlife_Avian_001.glb",
       "derivative_path": "assets/runtime/v1/fauna/Wildlife_Avian_001.glb",
       "source_sha256": "4195704e56d33e3791b7f6c698a9878fe271e035d21b3f12bb791c5dd4c23083",
-      "derivative_sha256": "6a16d35fbd5a4e4d3784663b8b557d464927e6e5f45a714f0495c55b6b59d90b",
-      "bytes": 2689196,
+      "derivative_sha256": "9925f02f63b07207a02fbcf86d986d6188a713765861051941afcfc83f2fd8e0",
+      "bytes": 2740272,
       "source_bytes": 2678820,
       "models": [
+        {
+          "id": "FAU-000058",
+          "node": "FAU-000058_R2",
+          "triangles": 148,
+          "budget": 150,
+          "roster_revision": 2
+        },
+        {
+          "id": "FAU-000059",
+          "node": "FAU-000059_R2",
+          "triangles": 148,
+          "budget": 150,
+          "roster_revision": 2
+        },
+        {
+          "id": "FAU-000060",
+          "node": "FAU-000060_R2",
+          "triangles": 148,
+          "budget": 150,
+          "roster_revision": 2
+        },
         {
           "id": "FAU-000061",
           "node": "FAU-000061_R2",
           "triangles": 148,
           "budget": 150
+        },
+        {
+          "id": "FAU-000066",
+          "node": "FAU-000066_R2",
+          "triangles": 148,
+          "budget": 150,
+          "roster_revision": 2
+        },
+        {
+          "id": "FAU-000067",
+          "node": "FAU-000067_R2",
+          "triangles": 148,
+          "budget": 150,
+          "roster_revision": 2
         }
       ]
     },

@@ -1,0 +1,135 @@
+extends RefCounted
+## Read-only route coverage for the independent city stock ledger. Distinguish
+## a real source mechanism from a reachable source, an owned resource, or a
+## currently permitted production job. This module never discovers, credits,
+## reserves, grows, spawns, or transports anything.
+const Binding=preload("res://game/scripts/gather_binding_catalog.gd")
+const Loose=preload("res://game/scripts/loose_sources.gd")
+const Volcanic=preload("res://game/scripts/volcanic_margin_stock.gd")
+const Wildlife=preload("res://game/scripts/animal_ecology.gd")
+const Shed=preload("res://game/scripts/wildlife_shed_stock.gd")
+const Hunt=preload("res://game/scripts/citizen_hunting.gd")
+const Seeds=preload("res://game/scripts/wild_seed_sites.gd")
+const Farms=preload("res://game/scripts/city_crop_farms.gd")
+const Culture=preload("res://game/scripts/cultivation.gd")
+const Water=preload("res://game/scripts/local_water_service.gd")
+const Camp=preload("res://game/scripts/settler_camp.gd")
+const Nonbuilding=preload("res://game/scripts/city_nonbuilding_assets.gd")
+const SURFACE_IDS:=["river_freshwater","lake_freshwater","river_pebble","river_gravel","river_sand","alluvial_clay","basalt","limestone","cobble"]
+const LITTER_ASSETS:=["PLT-000026","PLT-000055","PLT-000171","PLT-000163"]
+const MAX_PRODUCERS:=2000
+var _catalog
+var _source_index:Dictionary={}
+var _cache_key:=""
+var _binding_valid:=false
+
+func _init(catalog)->void:
+	_catalog=catalog
+
+func _route(id:String,kind:String,text:String,asset:String="",extra:Dictionary={})->void:
+	if _catalog==null or not _catalog.valid or not _catalog.has_resource(id):return
+	if not _source_index.has(id):_source_index[id]=[]
+	var route:Dictionary={"kind":kind,"detail":text}
+	if not asset.is_empty():route["asset_id"]=asset
+	route.merge(extra)
+	if route not in _source_index[id]:_source_index[id].append(route)
+
+## Rebuild the compact route index only when the actual generation revision
+## or independent city mode changes. No runtime profile/model/texture load.
+func _build(revision:int,city_v2:bool)->void:
+	var key:="%d:%d"%[revision,int(city_v2)]
+	if key==_cache_key:return
+	_cache_key=key;_source_index.clear()
+	var data:Dictionary=Binding.for_revision(revision)
+	_binding_valid=not data.is_empty()
+	for id in SURFACE_IDS:
+		var text:="Nearby: eligible shallow freshwater sample. Finite accessible source; reach, current conditions and existing stock rules apply." if id in ["river_freshwater","lake_freshwater"] else "Nearby: qualifying seeded geological surface cell. Only finite loose stock; not an underground deposit."
+		_route(id,"nearby",text)
+	for id in Loose.CALDERA_CHOICES:
+		_route(id,"nearby","Nearby: qualifying volcanic caldera surface, finite non-regenerating loose material; per-site daily collection capped.")
+	for asset in LITTER_ASSETS:
+		for id in Loose.plant_resource_ids(asset):
+			_route(id,"nearby","Nearby: finite litter, fibre or mature cutting from the actual named plant. Reach and maturity conditions apply.",asset)
+	for asset in data.get("profiles",{}):
+		for lane in data.profiles[asset].lanes:
+			var id:String=data.profiles[asset].lanes[lane]
+			_route(id,"plant","Inspect a living %s and collect its exact %s stock. Only actual mature, reachable, accessible recorded plant stock can be collected; season and knowledge may restrict collection."%[asset,lane],asset,{"lane":lane})
+	_route(Shed.RESOURCE,"nearby","Nearby: naturally shed finite bird feather; eligible wildlife and reach required." + (" Also requires researched specialist animal processing, an operational textile workshop and an owned tool blank in this city." if city_v2 else ""))
+	for asset in Wildlife.CARCASS_RESOURCES:
+		_route(str(Wildlife.CARCASS_RESOURCES[asset]),"carcass","Select an eligible nearby deceased adult; finite carcass transfer only, never a live animal or catalog model.",asset)
+	for id in Camp.SUPPLIES:
+		_route(id,"opening_stock","One-time camp opening stock. Not a renewable source or a repeated receipt.")
+	_route(Water.RESOURCE,"water_service","Build and maintain the verified rainwater collection basin; rainfall creates finite local catchment stock and an authorized collection transfers it to the communal ledger.","",{"building_id":Water.BASIN_TYPE})
+	_route(Culture.RESOURCE,"cultivation","Cultivate an owned raw nut at a valid marked site and complete its first-growth/harvest cycle; one finite harvest.",Culture.ASSET)
+	var cultures:Array=[]
+	if revision>=1:cultures.append(Culture.BERRY_CROPS)
+	if revision>=8:
+		cultures.append(Culture.SEED_CROPS)
+		if not _catalog.recipe("forage_hut_sort_elderberry_seed").is_empty():cultures.append(Culture.PROCESSED_SEED_CROPS)
+	for collection in cultures:
+		for asset in collection:
+			var crop:Dictionary=collection[asset]
+			_route(str(crop.resource),"cultivation","Cultivate exact owned seed or fruit input, wait for suitable growth conditions and make a legitimate finite first harvest.",asset,{"input_id":str(crop.get("input",crop.resource))})
+	if city_v2:
+		_route(Volcanic.RESOURCE,"nearby","Nearby: V2 finite dry volcanic-margin fragments, when an otherwise-empty loose-source cell passes seeded local terrain checks. Not a quarry, ore reserve or guaranteed spawn.",Volcanic.ASSET)
+		for id in Seeds.ALL_STOCK:
+			_route(id,"wild_seed","Wilderness seed search on the actual current eligible cell. Seeded random outcome may yield nothing or another crop; no targeted or guaranteed reward.")
+		for seed in Farms.CROPS:
+			var crop:Dictionary=Farms.CROPS[seed]
+			var out:=str(crop.get("output",seed))
+			_route(out,"farm","Operate a suitable %s crop field, sow owned %s, meet crop season/growth conditions and allocate actual harvest labor."%[crop.kind,seed],str(Farms.CROP_ASSETS.get(seed,"")),{"input_id":seed,"field_kind":crop.kind})
+		for asset in Hunt.BASIC:
+			for id in Hunt.BASIC[asset]:
+				_route(id,"hunting","Actual citizen hunting expeditions may acquire finite products from eligible wild adult deer/rabbits; nearby animals, free willing workers and hunting knowledge are required.",asset)
+		for asset in Hunt.SPECIAL:
+			for id in Hunt.SPECIAL[asset]:
+				_route(id,"hunting","Specialist hunted-animal processing requires research, an operational compatible workshop and owned tool material; finite carcass product only.",asset)
+
+func source_routes(id:String,revision:int=Binding.LATEST_REVISION,city_v2:bool=true)->Array:
+	_build(revision,city_v2)
+	return _source_index.get(id,[]).duplicate(true)
+
+func describe(id:String,construction=null,production=null,context:Dictionary={})->Dictionary:
+	if _catalog==null or not _catalog.valid or not _catalog.has_resource(id):return {}
+	var revision:=int(context.get("flora_revision",Binding.LATEST_REVISION))
+	var city_v2:=bool(context.get("city_v2",context.get("research_enabled",true)))
+	var routes:=source_routes(id,revision,city_v2)
+	var available_known:bool=production!=null and production.catalog.valid and production.catalog.digest==_catalog.digest and not production.is_tick_pending()
+	var units:int=production.available(id) if available_known else 0
+	var nearby:=false
+	var repeated_route:=false
+	var opening:=false
+	for row in routes:
+		if str(row.kind)=="nearby":nearby=true
+		if str(row.kind)=="opening_stock":opening=true
+		else:repeated_route=true
+	var producers:Array=[]
+	var connected:=0
+	for q in _catalog.recipes_for_output(id):
+		if producers.size()>=MAX_PRODUCERS:break
+		var current:=Nonbuilding._site_support(q,construction)
+		if current:connected+=1
+		producers.append({"id":str(q.id),"name":str(q.name),"workstation":str(q.workstation),"era":str(q.era),"technology":str(q.tech),"connected":current})
+	var status:="reference_only"
+	if available_known and units>0:status="available"
+	elif repeated_route or connected>0:status="conditional_route"
+	elif opening:status="opening_supply_only"
+	elif not producers.is_empty():status="recipe_reference_only"
+	var lines:Array[String]=[]
+	if available_known:lines.append("Available owned stock: %d game units (reserved excluded)."%units)
+	else:lines.append("Live independent stock unavailable; reference only.")
+	if not _binding_valid:lines.append("Plant source bindings unavailable for this generation revision.")
+	if routes.is_empty():lines.append("No verified direct source mechanism in this mode. Catalog geography or design notes do not establish a collectible source.")
+	for route in routes:lines.append(str(route.detail))
+	if connected>0:lines.append("%d catalog producer recipes have compatible construction definitions. Research, materials, labor, site and operating limits still apply."%connected)
+	elif not producers.is_empty():lines.append("Catalog producer recipes exist, but an executable construction route is not verified in this context.")
+	else:lines.append("No validated manufacturing producer in the catalog; use an actual natural/farm source when supported.")
+	if status=="reference_only":lines.append("No implemented acquisition route verified for this exact resource.")
+	var meta:Dictionary=_catalog.resource(id)
+	var can_search:bool=nearby and available_known and bool(context.get("camp",true))
+	if can_search and context.has("era") and not _catalog.era_allows(str(context.era),str(meta.era)):
+		can_search=false;lines.append("Nearby collection is locked until the required resource era is reached.")
+	if can_search and id==Shed.RESOURCE and city_v2:
+		can_search=construction!=null and Hunt.feather_ready(construction,production,context.get("techs",[]),str(context.get("era","Stone Age")))
+		if not can_search:lines.append("Nearby feather collection is locked until specialist processing, operational workshop and owned tools are available.")
+	return {"resource_id":id,"name":str(meta.name),"available_known":available_known,"available_units":units,"status":status,"nearby_discovery":nearby,"can_search_nearby":can_search,"routes":routes,"producers":producers,"lines":lines}
