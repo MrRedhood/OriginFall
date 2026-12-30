@@ -147,6 +147,7 @@ func run()->void:
 	hud.close_details_if_open()
 	hud._research_button.pressed.emit()
 	check(hud._research_dialog.visible and hud._research_title.text.contains("0 points"),"Central research menu shows actual zero balance")
+	check(hud._research_info.text.contains("Research progress • 0/") and hud._research_info.text.contains("distinct technology grants") and hud._research_info.text.contains("gated buildings") and hud._research_info.text.contains("linked recipes"),"New settlement shows catalog coverage and zero purchased families")
 	check(hud._research_title.text.contains("+0%") and hud._research_info.text.contains("35y"),"Research menu exposes actual tier clocks and institute bonus")
 	var medical:=-1
 	for index in hud._research_filter.item_count:
