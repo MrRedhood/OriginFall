@@ -41,3 +41,7 @@ Branch `fix/live-placement-tile-quote`, commit `03358ee6`. Updated `world_genera
 ## 2026-12-30 • Research catalog totals
 
 `game/scripts/settlement_research.gd` indexes unique grant and recipe IDs on rebuild. Queries expose those totals, building gates and purchased family counts independently of filters. Added actual catalog assertions in `game/tests/verify_city_calendar_research.gd` under `world_generation`. Godot 4.8 isolated two-family test passed shared IDs, paid purchase, one-row pagination, empty search results and index reset. Full city fixture pending.
+
+## 2026-12-30 • Research details panel
+
+`world_generation/game/scripts/world_hud_layout.gd` displays purchased families and catalog coverage in the existing scrollable details, including empty searches. `verify_virtual_game_entry.gd` checks the new settlement panel. Standalone Godot 4.8 formatting and missing-data checks passed. Next run full menu, research, placement and Android touch checks. No new building or technology content claimed.
