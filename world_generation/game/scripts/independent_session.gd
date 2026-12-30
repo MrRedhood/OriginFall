@@ -165,7 +165,7 @@ func configure(w,catalog_override=null)->bool:
 	world=w
 	camp=null
 	research=null
-	pasture_trip={};pasture_notice=""
+	pasture_trip={};pasture_notice="";area_order={};area_report=""
 	farms=null
 	survival=null
 	safety=null
@@ -452,10 +452,12 @@ func _research_day(day:int)->void:
 	if snack_market!=null:
 		for duty in snack_market.staff_assignments(day):occupied.append(str(duty.entity_id))
 		occupied.append_array(snack_market.benefits().keys())
-	if named and not pasture_trip.is_empty() and not careers.synchronized(day):
+	if named and (not pasture_trip.is_empty() or not area_order.is_empty()) and not careers.synchronized(day):
 		var excluded:=occupied.duplicate()
 		excluded.append_array(care_patients)
-		_pasture_shift(day,careers.surface_candidates(day,excluded,survival,education,32),occupied)
+		var searchers:=_idle_searchers(day,excluded)
+		if not pasture_trip.is_empty():_pasture_shift(day,searchers,occupied)
+		else:_area_shift(day,searchers,occupied)
 	if careers!=null and not careers.synchronized(day):
 		var placement:Dictionary=careers.advance_day(day,survival,education,safety,civic,haul,hygiene,surface_worksites,snack_market)
 		if not placement.ok:last_error=str(placement.reason);return
@@ -575,18 +577,103 @@ func command_local_water(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)
 		return {"ok":false,"reason":"Invalid local water command"}
 	return collect_rainwater(raw.instance_id,actor_lat,actor_lon,day,WaterService.MAX_TRANSFER)
 
+const SEARCH_TASKS:=["wood","stone","seeds","crops","herbs","animals"]
+var area_order:Dictionary={}
+var area_report:=""
+
+func _valid_area(order:Variant,day:int)->bool:
+	if not order is Dictionary:return false
+	if order.is_empty():return true
+	if order.size()!=6 or order.get("task") not in SEARCH_TASKS or not Tiles.enabled(world):return false
+	for key in ["x","z","w","h","day"]:
+		var value:Variant=order.get(key)
+		if not (value is int or value is float) or not is_finite(value) or value<0 or value>100000000 or value!=int(value):return false
+	return order.day<=day and order.w>=1 and order.w<=6 and order.h>=1 and order.h<=6 and (order.x+order.w)*32<=world.side_length_m and (order.z+order.h)*32<=world.side_length_m
+
+func queue_area(task:String,lat:float,lon:float,w:int,h:int,day:int)->Dictionary:
+	if not ready or camp==null or gathering==null or not synchronized(day) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for the settlement to finish its day"}
+	if not area_order.is_empty() or not pasture_trip.is_empty():return {"ok":false,"reason":"A search is already underway"}
+	var cell:String=Ecology.AnimalSites.cell_id(world,lat,lon)
+	if cell.is_empty():return {"ok":false,"reason":"Tap wilderness on the map"}
+	var parts:=cell.split(":")
+	var order:={"x":int(parts[2]),"z":int(parts[3]),"w":w,"h":h,"day":day,"task":task}
+	if not _valid_area(order,day):return {"ok":false,"reason":"Choose an area inside the world"}
+	if task=="animals" and not construction.list_instances().any(func(r):return r.definition_id in Plots.LIVESTOCK_IDS and construction.structurally_ready(r.id)):
+		return {"ok":false,"reason":"Finish a compatible pasture first"}
+	area_order=order
+	area_report="";pasture_notice=""
+	return {"ok":true,"reason":"Queued • "+task+" • all idle adults next workday"}
+
+func _idle_searchers(day:int,excluded:Array)->Array:
+	var workers:Array=[]
+	var busy:Dictionary={}
+	for id in excluded:busy[id]=true
+	for r in survival.workforce_residents():
+		var id:String=r.entity_id
+		if busy.has(id) or not str(r.get("profession","")).is_empty() or int(r.joined_day)>=day:continue
+		workers.append(id)
+	workers.sort()
+	return workers
+
+func _area_take(source:String,pt:Array,quantity:int,totals:Dictionary)->void:
+	var q:Dictionary=loose.quote(source,pt[0],pt[1],current_era(),true,true)
+	if not q.get("ready",false):return
+	var n:=int(q.available) if q.kind=="wild_seed" else mini(quantity,int(q.available))
+	var result:Dictionary=loose.gather({"api":1,"action":"gather_loose","request_id":"manual:"+str(loose_serial+1),"source_id":source,"quantity":n},pt[0],pt[1],current_era(),true,true)
+	if result.ok:
+		loose_serial+=1
+		totals[q.resource_id]=int(totals.get(q.resource_id,0))+n
+
+func _area_shift(day:int,workers:Array,occupied:Array)->void:
+	if area_order.is_empty() or day<=int(area_order.day) or workers.is_empty() or not loose._boundary():return
+	var order:=area_order
+	var points:Array=[]
+	for z in int(order.h):
+		for x in int(order.w):
+			var pt:Array=world.from_global_meters((int(order.x)+x)*32+16,(int(order.z)+z)*32+16)
+			if pt.size()==2 and Ecology.AnimalSites.accessible(world,pt[0],pt[1],day) and construction.vegetation_occupation(pt[0],pt[1],2.0).is_empty():points.append(pt)
+	if points.is_empty():
+		area_order={};area_report="No accessible wilderness • choose open dry land";return
+	occupied.append_array(workers)
+	area_order={}
+	var totals:Dictionary={}
+	var task:String=order.task
+	var life=gathering.ecology
+	var limit:=mini(points.size(),workers.size())
+	var searched:=0
+	for i in limit:
+		var pt:Array=points[i]
+		var cell:String=Ecology.AnimalSites.cell_id(world,pt[0],pt[1])
+		var crew:=1+floori(float(workers.size()-1-i)/limit)
+		searched+=1
+		_area_take("wood:"+cell,pt,mini(8,crew*(2 if task=="wood" else 1)),totals)
+		_area_take("stone:"+cell,pt,mini(8,crew*(2 if task=="stone" else 1)),totals)
+		if task=="seeds":_area_take(cell,pt,4,totals)
+		if task in ["herbs","crops"]:_area_take(task+":"+cell,pt,crew,totals)
+		if task=="animals" and pasture_trip.is_empty():
+			var site:Dictionary=life.animal_discovery_site(pt[0],pt[1])
+			if site.is_empty() or life.managed_receipts.has(site.receipt):continue
+			pasture_trip={"lat":pt[0],"lon":pt[1],"day":day-1,"phase":0,"worker":"","pen":""}
+			_pasture_shift(day,[workers[i]],[])
+	var lines:=PackedStringArray()
+	for key in totals:lines.append("%d %s"%[totals[key],catalog.resource_name(key)])
+	area_report="%d citizens • %d cells • %s"%[workers.size(),searched,", ".join(lines)]
+	if task in ["seeds","herbs","crops"] and totals.keys().all(func(k):return k in ["oak_branch","cobble"]):area_report+=" • no "+task+" found"
+	if task=="animals" and pasture_trip.is_empty():area_report+=" • no compatible animal captured"
+
 var pasture_trip:Dictionary={}
 var pasture_notice:=""
 
 func _pasture_report()->String:
-	if pasture_trip.is_empty():return pasture_notice
+	if not area_order.is_empty():return "Waiting for idle citizens • "+str(area_order.task)
+	if pasture_trip.is_empty():return (area_report+" "+pasture_notice).strip_edges()
 	var phase:String=["Waiting for a citizen to search","Tracks found • capture pending","Captured • escorting home"][int(pasture_trip.phase)]
 	return phase+" · "+str(pasture_trip.worker)
 
 func search_wild_animals(actor_lat:float,actor_lon:float,day:int)->Dictionary:
 	if not ready or camp==null or gathering==null or not Tiles.enabled(world) or not synchronized(day) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):
 		return {"ok":false,"reason":"Wait for settled wilderness search"}
-	if not pasture_trip.is_empty():return {"ok":false,"reason":_pasture_report()}
+	if not pasture_trip.is_empty() or not area_order.is_empty():return {"ok":false,"reason":_pasture_report()}
 	if Ecology.AnimalSites.cell_id(world,actor_lat,actor_lon).is_empty() or not Ecology.AnimalSites.accessible(world,actor_lat,actor_lon,day):
 		return {"ok":false,"reason":"Choose dry wilderness in clear weather"}
 	if not construction.vegetation_occupation(actor_lat,actor_lon,2.0).is_empty():return {"ok":false,"reason":"Choose open wilderness away from buildings"}
@@ -598,7 +685,7 @@ func search_wild_animals(actor_lat:float,actor_lon:float,day:int)->Dictionary:
 
 func _pen_fits(r:Dictionary,species:String,life)->bool:
 	if r.is_empty() or not r.definition_id in Plots.LIVESTOCK_IDS or not construction.structurally_ready(r.id):return false
-	var allowed:Dictionary={Plots.PASTURE:["sheep","goat","cattle","horse","donkey","water_buffalo","pig","mule","emu"],Plots.BARN:["cattle","water_buffalo"],"PBL-000093":["turkey"],"PBL-000098":["ostrich"],"PBL-000099":["chicken","duck","muscovy_duck","goose","turkey","quail","guinea_fowl","pigeon","peafowl"],"PBL-000204":["horse","mule","donkey"]}
+	var allowed:Dictionary={Plots.PASTURE:["sheep","goat","cattle","horse","donkey","water_buffalo","pig","mule","emu","dog","cat"],Plots.BARN:["cattle","water_buffalo"],"PBL-000093":["turkey"],"PBL-000098":["ostrich"],"PBL-000099":["chicken","duck","muscovy_duck","goose","turkey","quail","guinea_fowl","pigeon","peafowl"],"PBL-000204":["horse","mule","donkey"]}
 	if species not in allowed[r.definition_id]:return false
 	return life.pasture_count(r)<floori(float(r.plot_width*r.plot_depth)/20.0)
 
@@ -854,6 +941,7 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 func snapshot(ecology)->Dictionary:
 	if not ensure_gathering(ecology):return {}
 	var data:Dictionary={"schema":SCHEMA,"world_seed":str(world.world_seed),"atlas":world.atlas_hash(),"environment":world.environment_hash(),"preview_mode":"independent_manual_workshop","ecology":ecology.snapshot(),"production":production.snapshot(),"construction":construction.snapshot(),"gathering":gathering.snapshot(),"gather_serial":gather_serial,"loose":loose.snapshot(),"loose_serial":loose_serial,"water_service":water_service.snapshot()}
+	if not area_order.is_empty():data["area_order"]=area_order.duplicate(true)
 	if not pasture_trip.is_empty():data["pasture_trip"]=pasture_trip.duplicate(true)
 	if raw_tanks!=null:data["raw_water_tanks"]=raw_tanks.snapshot()
 	if world.flora_revision()!=WorldFlora.FLORA_LEGACY:
@@ -1601,7 +1689,8 @@ func _restore_validated(data:Dictionary)->Dictionary:
 		if not next_district.restore(next_construction,world,data.district,true):return {}
 		if not next_construction.follow_calendar(next_district):return {}
 	if not _valid_pasture_trip(data.get("pasture_trip",{}),next_ecology,next_construction,next_survival):return {}
-	return {"pasture_trip":data.get("pasture_trip",{}).duplicate(true),"camp":next_camp,"research":next_research,"survival":next_survival,"safety":next_safety,"education":next_education,"civic":next_civic,"hygiene":next_hygiene,"surface_worksites":next_surface,"snack_market":next_market,"leisure":next_leisure,"haul":next_haul,"lighting":next_lighting,"careers":next_careers,"money":next_money,"workday":next_workday,"workday_preused":next_preused,"workday_hunt_used":next_hunt_used,"wildlife_observations":observations,"district":next_district,"production":next_stock,"construction":next_construction,"plants":next_plants,"ecology":next_ecology,"gathering":next_gather,"gather_serial":int(serial),"loose":next_loose,"loose_serial":int(lserial),"water_service":next_water,"raw_tanks":next_raw_tanks,"cultivation":next_cultivation,"farms":next_farms,"quotas":next_quota,"view":view.duplicate(true)}
+	if not _valid_area(data.get("area_order",{}),next_construction.current_day()) or (data.has("area_order") and (next_camp==null or data.has("pasture_trip"))):return {}
+	return {"area_order":data.get("area_order",{}).duplicate(true),"pasture_trip":data.get("pasture_trip",{}).duplicate(true),"camp":next_camp,"research":next_research,"survival":next_survival,"safety":next_safety,"education":next_education,"civic":next_civic,"hygiene":next_hygiene,"surface_worksites":next_surface,"snack_market":next_market,"leisure":next_leisure,"haul":next_haul,"lighting":next_lighting,"careers":next_careers,"money":next_money,"workday":next_workday,"workday_preused":next_preused,"workday_hunt_used":next_hunt_used,"wildlife_observations":observations,"district":next_district,"production":next_stock,"construction":next_construction,"plants":next_plants,"ecology":next_ecology,"gathering":next_gather,"gather_serial":int(serial),"loose":next_loose,"loose_serial":int(lserial),"water_service":next_water,"raw_tanks":next_raw_tanks,"cultivation":next_cultivation,"farms":next_farms,"quotas":next_quota,"view":view.duplicate(true)}
 
 func load_snapshot(data:Dictionary)->Dictionary:
 	var validated:=_restore_validated(data)
@@ -1616,6 +1705,7 @@ func _apply_restored(validated:Dictionary,generation:String)->Dictionary:
 	wildlife_observations=validated.wildlife_observations
 	# The candidate owner/calendar pair was already validated and bound during restore.
 	# Do not retroactively invalidate valid historical buildings. Rebind only new placement assessment.
+	area_order=validated.area_order;area_report=""
 	pasture_trip=validated.pasture_trip;pasture_notice=""
 	_bind_site_clearance(validated.ecology)
 	validated["restore_generation"]=generation
