@@ -165,7 +165,7 @@ func configure(w,catalog_override=null)->bool:
 	world=w
 	camp=null
 	research=null
-	pasture_trip={};pasture_notice="";area_order={};area_report=""
+	pasture_trip={};pasture_notice="";area_order={};area_report="";search_walks={}
 	farms=null
 	survival=null
 	safety=null
@@ -578,6 +578,8 @@ func command_local_water(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)
 	return collect_rainwater(raw.instance_id,actor_lat,actor_lon,day,WaterService.MAX_TRANSFER)
 
 const SEARCH_TASKS:=["wood","stone","seeds","crops","herbs","animals"]
+# Transient presentation feed. No stock, worker or save ownership.
+var search_walks:Dictionary={}
 var area_order:Dictionary={}
 var area_report:=""
 
@@ -627,6 +629,10 @@ func _area_shift(day:int,workers:Array,occupied:Array)->void:
 	if points.is_empty():
 		area_order={};area_report="No accessible wilderness • choose open dry land";return
 	occupied.append_array(workers)
+	search_walks={}
+	for index in workers.size():
+		var destination:Array=points[index%points.size()]
+		search_walks[workers[index]]={"point":destination.duplicate(),"day":day,"task":order.task}
 	area_order={}
 	var totals:Dictionary={}
 	var task:String=order.task
@@ -727,7 +733,9 @@ func _pasture_shift(day:int,workers:Array,occupied:Array)->void:
 	if not _pen_fits(pen,species,life) or not _escort_route(pen,site,day):
 		_end_trip("Return interrupted • no animal delivered");return
 	if job.phase==1:
-		job.phase=2;return
+		job.phase=2
+		search_walks={job.worker:{"point":[site.lat,site.lon],"via":[pen.lat,pen.lon],"day":day,"task":"escort"}}
+		return
 	var ids:Array=life.admit_managed(site.receipt,site.model,pen.lat,pen.lon,1,0)
 	if ids.is_empty():_end_trip("Admission failed • no animal delivered");return
 	_end_trip(str(job.worker)+" brought "+species+" to "+Plots.NAMES[pen.definition_id])
@@ -1697,7 +1705,7 @@ func _apply_restored(validated:Dictionary,generation:String)->Dictionary:
 	wildlife_observations=validated.wildlife_observations
 	# The candidate owner/calendar pair was already validated and bound during restore.
 	# Do not retroactively invalidate valid historical buildings. Rebind only new placement assessment.
-	area_order=validated.area_order;area_report=""
+	area_order=validated.area_order;area_report="";search_walks={}
 	pasture_trip=validated.pasture_trip;pasture_notice=""
 	_bind_site_clearance(validated.ecology)
 	validated["restore_generation"]=generation
