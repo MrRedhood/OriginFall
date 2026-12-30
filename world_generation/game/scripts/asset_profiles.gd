@@ -2,8 +2,11 @@ class_name OriginFallAssetProfiles
 extends RefCounted
 ## Read-only visual catalog. A definition ID is not an instance or ownership ID.
 ## Load at most three group_ids; do not eagerly load all art or metadata.
+const Connections=preload("res://game/scripts/asset_connections.gd")
 const Civic=preload("res://game/scripts/civic_catalog.gd")
 const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
+const ExtraHousing=preload("res://game/scripts/city_housing_expansion.gd")
+const CivicVariants=preload("res://game/scripts/city_civic_variant_catalog.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
@@ -20,7 +23,14 @@ var _cache:Dictionary={}
 var _order:Array[String]=[]
 var _index:Dictionary={}
 var production_catalog
-var construction_catalog
+var construction_catalog:
+	set(value):
+		construction_catalog=value
+		_connections.bind(value,production_catalog,_connection_world,_connection_ecology,_connection_production)
+var _connections:=Connections.new()
+var _connection_world
+var _connection_ecology
+var _connection_production
 var _gather_bindings:Dictionary={}
 var _reference_index:Array=[]
 var _reference_index_loaded:=false
@@ -48,6 +58,20 @@ func _group(group_id:String)->Dictionary:
 	_cache[group_id]=doc.records;_order.append(group_id)
 	return doc.records
 
+func bind_gameplay_scope(world,ecology,production)->void:
+	_connection_world=world;_connection_ecology=ecology;_connection_production=production
+	_connections.bind(construction_catalog,production_catalog,world,ecology,production)
+
+func connection_kind(id:String)->String:
+	_connections.bind(construction_catalog,production_catalog,_connection_world,_connection_ecology,_connection_production)
+	if not _connections._loaded:_connections.load_index(reference_rows())
+	return _connections.kind(id)
+
+func connection_counts()->Dictionary:
+	_connections.bind(construction_catalog,production_catalog,_connection_world,_connection_ecology,_connection_production)
+	if not _connections._loaded:_connections.load_index(reference_rows())
+	return _connections.counts()
+
 func counts()->Dictionary:
 	return _index.duplicate(true)
 
@@ -61,6 +85,8 @@ func definition(asset_id:String)->Dictionary:
 	if TrainingBuildings.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==TrainingBuildings.definition(asset_id):return TrainingBuildings.profile(asset_id)
 	if StorageBuildings.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==StorageBuildings.definition(asset_id):return StorageBuildings.profile(asset_id)
 	if Industry.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==Industry.definition(asset_id):return Industry.profile(asset_id)
+	if ExtraHousing.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==ExtraHousing.definition(asset_id):return ExtraHousing.profile(asset_id)
+	if CivicVariants.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==CivicVariants.definition(asset_id):return CivicVariants.profile(asset_id)
 	# Gameplay-only definition, not a primary art entry or search-index count.
 	if asset_id==Footpath.ID:
 		return Footpath.profile() if is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==Footpath.definition() else {}
@@ -125,6 +151,8 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 	p["instance_id"]=instance_id
 	p["contract"]=1
 	p["observed"]=observed.duplicate(true)
+	connection_kind(asset_id)
+	p["gameplay_connection"]=_connections.details(asset_id,p)
 	if Footpath.is_route(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("path_connectivity"):
 		var connection:Dictionary=construction_catalog.path_connectivity(instance_id)
 		if not connection.is_empty():
@@ -159,7 +187,7 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 			recipes.append_array(recipe_lines(id))
 			for q in production_catalog.recipes_using(id):
 				if str(q.name) not in uses:uses.append(str(q.name))
-	if production_catalog!=null and (asset_id in EarlyWorkplaces.IDS or asset_id in ["BLD-000118","BLD-000132",RiverWorkplace.ID]) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and not construction_catalog.definition(asset_id).is_empty():
+	if production_catalog!=null and (Industry.has(asset_id) or asset_id in EarlyWorkplaces.IDS or asset_id in ["BLD-000118","BLD-000132",RiverWorkplace.ID]) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and not construction_catalog.definition(asset_id).is_empty():
 		for q in Industry.recipes(asset_id,production_catalog):
 			var needs:PackedStringArray=[]
 			for input in q.inputs:needs.append(production_catalog.resource_name(input)+" × "+str(int(q.inputs[input])))

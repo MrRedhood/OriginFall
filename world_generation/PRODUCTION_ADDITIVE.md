@@ -71,3 +71,75 @@ Stone Age wood-to-green-firewood routes, 464 current authored recipes
 and preserved 332 outputs. The exact 461 catalog is now an additional
 verified save ancestor alongside 364 and 457; prior historical sections
 describe their original milestones.
+
+## V2 authored industry cohort: 652 recipes / 70 expanded workplaces
+
+This additive development cohort connects 43 more verified original building
+identities to actual production, bringing the specialized industry roster to
+70 (the previous 27 definitions are retained exactly). It adds 130 civilian
+recipes at 33 new exact workstation IDs and links ten additional authored
+variants to compatible existing stations. The complete roster remains limited
+to 204 distinct approved recipe bindings. Source identity and measured R0
+extents are recorded for every structure in
+`game/scripts/city_industry_catalog.gd`; compact strategy exteriors and build
+cards use those extents without loading archived Blender or GLB files.
+
+- Whole owned fruit/pods into finite species-specific seed stock.
+- Fish smoke-drying, already-owned fat rendering, honey/wax stock preparation.
+- Hand/pit saws consume real timber and take bounded labor/time to produce
+  existing plank stock; no power is presumed. Current plank resource era
+  retains the Industrial prerequisite; the old electric sawmill remains
+  separately blocked without matching power infrastructure.
+- Owned civilian ore sorting returns existing named concentrate and residual
+  tailings; it **does not** extract underground material, refine metals,
+  simulate hazardous chemistry, or create new deposits.
+- Wheat, rye, oat, sorghum cleaning, rice/maize processing and cassava
+  fermentation; source-specific bakeries consume finite ingredients and fuel.
+- Actual hide-to-cord, pig/sheep/goat preservation, cotton fiber preparation,
+  passive species-specific fuelwood seasoning, reed/stone grading and 27 named
+  fungi drying routes. Prepared fungi are stock IDs and not automatically
+  safe or edible food.
+
+The catalog preserves all 2,370 original resource IDs and all 522 previous
+recipe entries exactly, including requirements, workstation and timing.
+There are now 652 authored recipes, 426 distinct output IDs, 359 required
+externally sourced input IDs, and zero detected dependency cycles. Previous
+production and construction identities are not rewritten. The exact former
+catalog is `tests/fixtures/production_catalog_522.json`, SHA-256
+`2c1c439d558f8d8ba4aa3d221a9836383c6226af91d9a23fc21fcfb3f91f4df9`.
+New catalog SHA-256
+`a3f9f90143c1cfdc85df75944544968ac25a515cc645f6413a8b573c2c1fe272`.
+The compatibility manifest includes 12 actual pinned ancestors (67,068 bytes,
+SHA-256 `6d1af7976ced30cf9ccafc659915d04f1cb0291fe0d96c4fdf440a1234c047d2`).
+The construction catalog records the exact prior 27-industry prefix so old
+active jobs restore, while a prior recipe digest cannot claim new recipes.
+
+Verification on Godot 4.8 Linux headless:
+- Industry authority: 1,217/1,217 tests, including all 70 valid construction
+  definitions, exact recipe allowlists, named workplace identities, genuine
+  finite wood/food/geology/seed/saw/ore jobs, one-job-per-workplace escrow,
+  previous industry construction + production save migration, unchanged
+  schema-4 research purchase semantics, and deterministic budget partitioning.
+- 652/652 exhaustive recipe fixtures completed with exact owned inputs,
+  outputs and stock conservation; all 11 game eras exercised.
+- Additive historical migration: passed.
+- Pinned compatibility: 36,334/36,334 assertions, including bounded 64-release
+  size fixture. Real compatibility manifest 67,068 bytes.
+- Strategy exteriors: at most 210 measured triangles per new/old industry
+  proxy; no degenerate triangles; grounded meshes and 128px cached local
+  cards. Mesh and picture caches retain at most 48 entries each. Physical
+  Android device frame/memory behavior is not measured by these tests.
+
+Remaining work: the archive is not a claim of operational coverage. Many
+species-specific yarn/cloth shapes have no corresponding canonical stock
+IDs; tool manufacturing lacks corresponding tool inventory items and wear
+semantics; resource extraction needs finite local deposits and worker
+transactions, not recipes that conjure raw stock; refrigeration, powered
+industry, advanced chemistry, sanitation and transport facilities require
+their respective real services. Cold storage and ocean-processing source
+identities cannot simply inherit a manual food-craft method. Off-world and
+sealed-environment roles remain gated. Other unused or purely visual
+building families are not automatically connected merely by category. No new
+primary art, no archived file deletion, no real-world industrial or food
+processing instruction, and no guarantee of complete game economic bootstrap
+are claimed.

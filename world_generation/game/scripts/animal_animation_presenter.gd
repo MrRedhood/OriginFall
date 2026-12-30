@@ -3,6 +3,7 @@ extends Node3D
 ## desired actions; this script never changes population, health or behavior.
 const WaterVisual=preload("res://game/scripts/animal_water_visual.gd")
 const RenderMotion=preload("res://game/scripts/animal_render_motion.gd")
+const V1Roster=preload("res://game/scripts/v1_roster_policy.gd")
 const V1Batch=preload("res://game/scripts/v1_fauna_batch.gd")
 const BINDINGS_PATH = "res://game/data/animal_animation_bindings.json"
 const MOTION_PATH = "res://game/data/animal_motion_library.json"
@@ -136,6 +137,13 @@ func _load_v1_far_bindings() -> bool:
                 return false
             _v1_far_bindings[model_id]={"node":row.node,"triangles":int(count)}
             if not entry.lods.has(row.node):entry.lods.append(row.node)
+    # The extra V2 cohort shares an already staged pack. The existing R2
+    # node was not modified by V1 geometry preparation. Runtime still verifies
+    # the actual imported triangle count before use; legacy cohort authority
+    # never admits this ID on the basis of this visual registration alone.
+    var extra:Dictionary=_bindings.get(V1Roster.EXTENSION_ID,{})
+    if extra.get("repository_path")==V1Roster.EXTENSION_SOURCE and extra.get("lods",[]).has(V1Roster.EXTENSION_ID+"_R2"):
+        _v1_far_bindings[V1Roster.EXTENSION_ID]={"node":V1Roster.EXTENSION_ID+"_R2","triangles":V1Roster.EXTENSION_R2_TRIANGLES}
     # Derivative roles are an explicit per-model allowlist, not an invitation
     # to render an archived model or to change ecological ownership.
     if _v1_far_bindings.is_empty():
@@ -424,6 +432,11 @@ func _instantiate(entry: Dictionary, near: bool, close:bool=false, supplied:Pack
         var actual:=_actual_triangles(mesh.mesh)
         if approved.is_empty() or mesh_name!=str(approved.node) or actual!=int(approved.triangles) or actual>150:
             _last_error="V1 R2 geometry budget mismatch: "+mesh_name
+            model.free()
+            return {}
+    if _v1_content and not near and far_tier=="R1" and str(entry.species_id)==V1Roster.EXTENSION_ID:
+        if _actual_triangles(mesh.mesh)!=V1Roster.EXTENSION_R1_TRIANGLES:
+            _last_error="Additional aquatic R1 geometry budget mismatch: "+mesh_name
             model.free()
             return {}
     if close:

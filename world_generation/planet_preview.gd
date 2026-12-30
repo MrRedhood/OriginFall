@@ -15,6 +15,7 @@ var _graphics_focused:=true
 var requested_start_seed:=0
 var requested_restore:=false
 var requested_virtual:=false
+const FaunaRoster=preload("res://game/scripts/v1_roster_policy.gd")
 const VirtualWorld=preload("res://game/scripts/virtual_world.gd")
 const VirtualCoordinates=preload("res://game/scripts/virtual_world_coordinates.gd")
 const VirtualHorizon=preload("res://game/scripts/virtual_horizon.gd")
@@ -503,6 +504,11 @@ func _ready()->void:
 		if map_open or workshop==null or not workshop.ready:return
 		construction_panel.refresh()
 		if construction_panel.select_building_instance(instance_id) and construction_panel.select_recipe(recipe_id):
+			recipe_book.hide();gather_panel.hide();construction_panel.show())
+	recipe_book.asset_build_requested.connect(func(id):
+		if map_open or workshop==null or not workshop.ready or workshop.construction.definition(id).is_empty():return
+		construction_panel.refresh()
+		if construction_panel.select_building_definition(id):
 			recipe_book.hide();gather_panel.hide();construction_panel.show())
 	var nearby:=Button.new();nearby.text="Gather nearby";nearby.position=Vector2(298,144);nearby.custom_minimum_size=Vector2(137,40);root.add_child(nearby);nearby.pressed.connect(func():pending_discovery=true;living.message="Discovering reachable sources")
 	cultivation_panel=CultivationPanel.new();root.add_child(cultivation_panel);cultivation_panel.bind(_cultivation_view,_workshop_command);cultivation_panel.hide()
@@ -1438,6 +1444,7 @@ func inspect_screen(pos:Vector2)->Dictionary:
 		if living!=null:observed.merge(living.inspect_observed("natural",hit.id),true)
 		if atlas_panel!=null:observed.merge(GeographyObserved.inspect(atlas_panel.catalog,str(hit.id),asset,world.world_seed),true)
 		if str(hit.id).begins_with("DETAIL:"):observed["Availability"]="Decorative terrain; not an authoritative resource stock."
+	if workshop!=null and workshop.ready:profile_catalog.bind_gameplay_scope(world,living.ecology if living!=null else null,workshop.production)
 	return profile_catalog.inspect(asset,hit.id,observed)
 
 func _tap_profile(pos:Vector2)->void:
@@ -1620,7 +1627,9 @@ func _setup_workshop()->void:
 	workshop.set_site_read_guard(func():return living!=null and living.focus_job==null and living.ready_for_life and living.world==world and living._at_boundary() and workshop.synchronized(_current_game_day()))
 	workshop.set_site_async_generation(true)
 	building_presenter.bind(world,workshop.construction)
+	building_presenter.bind_farms(workshop.farms)
 	profile_catalog.construction_catalog=workshop.construction
+	profile_catalog.bind_gameplay_scope(world,living.ecology if living!=null else null,workshop.production)
 	construction_panel.bind(workshop.construction,workshop.production,_workshop_context,_workshop_command)
 	construction_panel.bind_route_planner(_route_strip_quote)
 	if recipe_book!=null:recipe_book.bind_workshop(workshop.construction,workshop.production,_workshop_context)
@@ -1784,6 +1793,7 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 func _open_asset_reference(asset_id:String)->void:
 	if map_open or recipe_book==null or profile_panel==null or not profile_panel.visible:return
 	if str(profile_panel.current.get("asset_id",""))!=asset_id:return
+	if workshop!=null and workshop.ready:profile_catalog.bind_gameplay_scope(world,living.ecology if living!=null else null,workshop.production)
 	if recipe_book.open_asset_reference(asset_id):
 		profile_panel.close_profile();gather_panel.hide();construction_panel.hide()
 
@@ -1978,6 +1988,7 @@ func _open_build_category(group:String)->void:
 			if cultivation_panel!=null:cultivation_panel.hide()
 			if gather_panel!=null:gather_panel.hide()
 			if profile_panel!=null:profile_panel.close_profile()
+			profile_catalog.bind_gameplay_scope(world,living.ecology if living!=null else null,workshop.production)
 			recipe_book.open_asset_browser()
 		return
 	if group not in HUDLayout.BUILD_GROUPS:return
@@ -2173,8 +2184,10 @@ func _process_workshop()->void:
 				if op=="restore" and workshop.save_status.get("previous_available",false):recovery_dialog.popup_centered()
 			elif living.apply_independent_restore(restored):
 				building_presenter.bind(world,workshop.construction)
+				building_presenter.bind_farms(workshop.farms)
 				if virtual_markers!=null:virtual_markers.bind(world,workshop.construction);_virtual_marker_dirty=true
 				profile_catalog.construction_catalog=workshop.construction
+				profile_catalog.bind_gameplay_scope(world,living.ecology,workshop.production)
 				construction_panel.bind(workshop.construction,workshop.production,_workshop_context,_workshop_command)
 				construction_panel.bind_route_planner(_route_strip_quote)
 				recipe_book.bind_workshop(workshop.construction,workshop.production,_workshop_context)
@@ -2268,6 +2281,7 @@ func _start_new()->void:
 func _prepare_initial_world(seed:int,restore:bool=false):
 	var use_virtual:=requested_virtual and not restore
 	var virtual_side:int=VirtualCoordinates.SIDE_M
+	var fauna_revision:=1 if use_virtual else 0
 	if restore:
 		# The checked payload identifies its world contract. A damaged current
 		# generation may use previous metadata as a hint but never auto-loads it.
@@ -2279,11 +2293,14 @@ func _prepare_initial_world(seed:int,restore:bool=false):
 				if saved_atlas==VirtualWorld.atlas_identity(seed,VirtualCoordinates.LEGACY_SIDE_M):
 					use_virtual=true;virtual_side=VirtualCoordinates.LEGACY_SIDE_M
 				else:use_virtual=saved_atlas==VirtualWorld.atlas_identity(seed)
+				if use_virtual:
+					fauna_revision=FaunaRoster.revision_for_saved_digest(saved.data.get("ecology",{}).get("v1_fauna_roster_sha256"))
+					if fauna_revision<0 or (virtual_side==VirtualCoordinates.LEGACY_SIDE_M and fauna_revision!=0):return {"recovery_required":true}
 				break
 	if restore and _v1_package() and not use_virtual:return {"recovery_required":true}
 	if use_virtual:
 		var virtual:=VirtualWorld.new()
-		return _prepared_world_result(virtual) if virtual.configure_virtual(seed,virtual_side) else null
+		return _prepared_world_result(virtual) if virtual.configure_virtual(seed,virtual_side,fauna_revision) else null
 	# Determine exact stored flora revision before materializing *anything*.
 	# Reference always uses its historic packaged geography. A new generated
 	# world opts into the appended supplemental layer; legacy restore stays 0.

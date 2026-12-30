@@ -16,6 +16,8 @@ const CARDINAL_ORIENTATIONS := [0,90,180,270]
 const MAX_INSTANCES := 1024
 const SphereWorld=preload("res://planet_world.gd")
 const BasketStorage=preload("res://game/scripts/local_basket_storage.gd")
+const ExtraHousing=preload("res://game/scripts/city_housing_expansion.gd")
+const CivicVariants=preload("res://game/scripts/city_civic_variant_catalog.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
@@ -100,7 +102,7 @@ var _site_clearance:Callable
 func configure(world, production, catalog:Dictionary, initial_day:int=0, crew_total:int=2)->bool:
 	if world == null or production == null or not world.has_method("assess_site") or not world.has_method("distance_m") or not world.has_method("sample") or not production.has_method("reserve_inputs") or not production.has_method("available") or not production.has_method("reservation") or not production.has_method("consume_reservation") or not production.has_method("release_reservation"):
 		return false
-	if int(catalog.get("schema_version",0)) != SCHEMA or not catalog.get("records",null) is Array or initial_day<0 or initial_day>40000000 or crew_total<0 or crew_total>MAX_CREW: return false
+	if int(catalog.get("schema_version",0)) != SCHEMA or not catalog.get("records",null) is Array or catalog.records.size()>4096 or initial_day<0 or initial_day>40000000 or crew_total<0 or crew_total>MAX_CREW: return false
 	var validated:Dictionary={}
 	for row in catalog.records:
 		if not row is Dictionary or not _valid_def(row,production) or validated.has(row.id):return false
@@ -241,7 +243,11 @@ func _valid_def(r:Dictionary,production)->bool:
 		if r!=StorageBuildings.definition(id):return false
 	elif Industry.has(id):
 		if r!=Industry.definition(id):return false
-	elif bool(r.get("procedural_industry",false)) or bool(r.get("procedural_storage",false)) or bool(r.get("procedural_training",false)) or bool(r.get("procedural_safety",false)) or bool(r.get("procedural_plot",false)) or bool(r.get("procedural_path",false)) or not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
+	elif ExtraHousing.has(id):
+		if r!=ExtraHousing.definition(id):return false
+	elif CivicVariants.has(id):
+		if r!=CivicVariants.definition(id):return false
+	elif bool(r.get("procedural_civic_variant",false)) or bool(r.get("procedural_housing",false)) or bool(r.get("procedural_industry",false)) or bool(r.get("procedural_storage",false)) or bool(r.get("procedural_training",false)) or bool(r.get("procedural_safety",false)) or bool(r.get("procedural_plot",false)) or bool(r.get("procedural_path",false)) or not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
 	if not r.get("mesh_roles",null) is Dictionary:return false
 	var operation_blockers = r.get("operation_blockers",[])
 	if not operation_blockers is Array or operation_blockers.size()>16:return false

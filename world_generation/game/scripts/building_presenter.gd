@@ -8,6 +8,9 @@ const RiverWorkplace=preload("res://game/scripts/river_workplace_catalog.gd")
 const Campus = preload("res://game/scripts/campus_catalog.gd")
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
+const ExtraHousing=preload("res://game/scripts/city_housing_expansion.gd")
+const CropVisuals=preload("res://game/scripts/city_crop_visuals.gd")
+const CivicVariants=preload("res://game/scripts/city_civic_variant_catalog.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
@@ -59,6 +62,9 @@ func bind(world,authority)->bool:
 		_activity_callable=_campus_activity.bind(weakref(source))
 		authority.connect("campus_activity",_activity_callable)
 	return ok
+
+func bind_farms(farms)->void:
+	if _source!=null and _source.has_method("bind_farms"):_source.bind_farms(farms)
 
 func _unbind_campus_activity()->void:
 	if _activity_authority!=null:
@@ -126,7 +132,7 @@ func bind_source(source)->bool:
 				approvals[file][mesh]=true
 	var definitions:Dictionary={}
 	var allowed:Dictionary={}
-	if raw.definitions.is_empty() or raw.definitions.size()>1024:return false
+	if raw.definitions.is_empty() or raw.definitions.size()>4096:return false
 	for d in raw.definitions:
 		if not d is Dictionary or not d.get("id") is String or not d.get("pack_file") is String or not d.get("mesh_roles") is Dictionary or not d.get("state_mesh_proxy") is bool:return false
 		var id:String=d.id
@@ -157,7 +163,15 @@ func bind_source(source)->bool:
 			if d.get("procedural_industry")!=true or d.pack_file!="" or d.state_mesh_proxy!=true or d.mesh_roles!={"complete":"","near":"","far":"","construction":"","damaged":""}:return false
 			definitions[id]={"id":id,"procedural_industry":true,"pack_file":"","mesh_roles":{},"state_mesh_proxy":true}
 			continue
-		if d.get("procedural_path",false) or d.get("procedural_plot",false) or d.get("procedural_safety",false) or d.get("procedural_training",false) or d.get("procedural_storage",false) or d.get("procedural_industry",false):return false
+		if ExtraHousing.has(id):
+			if d.get("procedural_housing")!=true or d.pack_file!="" or d.state_mesh_proxy!=true or d.mesh_roles!={"complete":"","near":"","far":"","construction":"","damaged":""}:return false
+			definitions[id]={"id":id,"procedural_housing":true,"pack_file":"","mesh_roles":{},"state_mesh_proxy":true}
+			continue
+		if CivicVariants.has(id):
+			if d.get("procedural_civic_variant")!=true or d.pack_file!="" or d.state_mesh_proxy!=true or d.mesh_roles!={"complete":"","near":"","far":"","construction":"","damaged":""}:return false
+			definitions[id]={"id":id,"procedural_civic_variant":true,"pack_file":"","mesh_roles":{},"state_mesh_proxy":true}
+			continue
+		if d.get("procedural_civic_variant",false) or d.get("procedural_path",false) or d.get("procedural_plot",false) or d.get("procedural_safety",false) or d.get("procedural_training",false) or d.get("procedural_storage",false) or d.get("procedural_industry",false) or d.get("procedural_housing",false):return false
 		if d.has("archetype_id"):
 			var approved:Dictionary=v1_definitions.get(id,{})
 			if approved.is_empty() or d.archetype_id!=approved.archetype_id or d.pack_file!=approved.pack_file or d.mesh_roles!=approved.mesh_roles or d.state_mesh_proxy!=bool(approved.get("state_mesh_proxy",false)):return false
@@ -217,7 +231,10 @@ func _validated_rows(raw,limit:int,max_distance_m:float)->Dictionary:
 			row["plot_width"]=int(r.plot_width);row["plot_depth"]=int(r.plot_depth)
 			if not Plots.valid_surface(r.get("plot_surface"),row.plot_width,row.plot_depth):return {"ok":false}
 			row["plot_surface"]=r.plot_surface.duplicate(true)
-		elif r.has("plot_width") or r.has("plot_depth") or r.has("plot_surface"):return {"ok":false}
+			if r.has("crop_visual"):
+				if not Plots.is_farm(str(r.definition_id)) or not CropVisuals.valid_state(r.crop_visual):return {"ok":false}
+				row["crop_visual"]=r.crop_visual.duplicate(true)
+		elif r.has("crop_visual") or r.has("plot_width") or r.has("plot_depth") or r.has("plot_surface"):return {"ok":false}
 		if r.has("labor_progress_bp"):
 			var progress:Variant=r.labor_progress_bp
 			if r.status not in ["planned","building"] or not _valid_number(progress) or float(progress)!=floorf(float(progress)) or progress<0 or progress>10000:return {"ok":false}
@@ -474,18 +491,20 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		wanted[key]=true
 		var pos:=Vector3(float(row.position[0]),float(row.position[1]),float(row.position[2]))
 		var yaw:float=-deg_to_rad(float(row.orientation_deg))
-		if SafetyBuildings.has(str(row.definition_id)) or TrainingBuildings.has(str(row.definition_id)) or StorageBuildings.has(str(row.definition_id)) or Industry.has(str(row.definition_id)):
-			var mesh:=SafetyBuildings.mesh(str(row.definition_id)) if SafetyBuildings.has(str(row.definition_id)) else TrainingBuildings.mesh(str(row.definition_id)) if TrainingBuildings.has(str(row.definition_id)) else StorageBuildings.mesh(str(row.definition_id)) if StorageBuildings.has(str(row.definition_id)) else Industry.mesh(str(row.definition_id))
+		if SafetyBuildings.has(str(row.definition_id)) or TrainingBuildings.has(str(row.definition_id)) or StorageBuildings.has(str(row.definition_id)) or Industry.has(str(row.definition_id)) or ExtraHousing.has(str(row.definition_id)) or CivicVariants.has(str(row.definition_id)):
+			var mesh:=SafetyBuildings.mesh(str(row.definition_id)) if SafetyBuildings.has(str(row.definition_id)) else TrainingBuildings.mesh(str(row.definition_id)) if TrainingBuildings.has(str(row.definition_id)) else StorageBuildings.mesh(str(row.definition_id)) if StorageBuildings.has(str(row.definition_id)) else Industry.mesh(str(row.definition_id)) if Industry.has(str(row.definition_id)) else ExtraHousing.mesh(str(row.definition_id)) if ExtraHousing.has(str(row.definition_id)) else CivicVariants.mesh(str(row.definition_id))
 			if mesh==null:unresolved+=1;continue
 			var asset_id:=str(row.definition_id)+"_fixed"
 			if _eligible_for_batch(row,d,state):_store_batch(key,mesh,asset_id,"procedural_fixed",str(d.id),pos,yaw,state)
 			else:_individual(key,mesh,str(d.id),pos,yaw,state,row);_last[key]=asset_id
 			continue
 		if Plots.is_plot(str(row.definition_id)):
-			var signature:=[row.definition_id,row.plot_width,row.plot_depth,row.plot_surface]
+			var signature:=[row.definition_id,row.plot_width,row.plot_depth,row.plot_surface,row.get("crop_visual",{})]
 			var mesh:Mesh=null
 			if _visible_nodes.has(key) and _visible_nodes[key].get_meta("plot_signature",[])==signature:mesh=_visible_nodes[key].mesh
-			else:mesh=Plots.mesh(row.definition_id,row.plot_width,row.plot_depth,row.plot_surface)
+			else:
+				var base:=Plots.mesh(row.definition_id,row.plot_width,row.plot_depth,row.plot_surface)
+				mesh=CropVisuals.decorate(base,row.plot_width,row.plot_depth,row.plot_surface,row.get("crop_visual",{})) if base!=null else null
 			if mesh==null:unresolved+=1;continue
 			_individual(key,mesh,row.definition_id,pos,yaw,state,row)
 			_visible_nodes[key].set_meta("plot_signature",signature);_visible_nodes[key].cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -569,6 +588,8 @@ func preview_mesh(id:String)->Mesh:
 	if TrainingBuildings.has(id):return TrainingBuildings.mesh(id)
 	if StorageBuildings.has(id):return StorageBuildings.mesh(id)
 	if Industry.has(id):return Industry.mesh(id)
+	if ExtraHousing.has(id):return ExtraHousing.mesh(id)
+	if CivicVariants.has(id):return CivicVariants.mesh(id)
 	var d:Dictionary=_visual_defs[id]
 	var pack:String=d.pack_file
 	if not _cache.has(pack):

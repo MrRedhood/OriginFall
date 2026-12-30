@@ -100,6 +100,8 @@ static func v1_index()->Dictionary:
 
 const LivestockPlots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
+const ExtraHousing=preload("res://game/scripts/city_housing_expansion.gd")
+const CivicVariants=preload("res://game/scripts/city_civic_variant_catalog.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
@@ -134,6 +136,8 @@ static func v1_picture(id:String)->Texture2D:
 	if TrainingBuildings.has(id):return icon("Craft")
 	if StorageBuildings.has(id):return storage_picture(id)
 	if Industry.has(id):return Industry.picture(id)
+	if ExtraHousing.has(id):return ExtraHousing.picture(id)
+	if CivicVariants.has(id):return CivicVariants.picture(id)
 	if LivestockPlots.is_plot(id):return plot_picture(id)
 	var doc:=v1_index()
 	if not doc.get("cards",{}).has(id):return null
@@ -151,6 +155,8 @@ static func picture(id:String)->Texture2D:
 	if TrainingBuildings.has(id):return icon("Craft")
 	if StorageBuildings.has(id):return storage_picture(id)
 	if Industry.has(id):return Industry.picture(id)
+	if ExtraHousing.has(id):return ExtraHousing.picture(id)
+	if CivicVariants.has(id):return CivicVariants.picture(id)
 	if LivestockPlots.is_plot(id):return plot_picture(id)
 	if id=="BLD-920001":return icon("Path")
 	if id=="BLD-000038":

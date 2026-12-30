@@ -6,6 +6,7 @@ const Coordinates = preload("res://game/scripts/virtual_world_coordinates.gd")
 const VirtualTerrain = preload("res://game/scripts/virtual_terrain.gd")
 const VirtualEnvironment = preload("res://game/scripts/virtual_world_environment.gd")
 var side_length_m: int = Coordinates.SIDE_M
+var fauna_roster_revision:int=0
 const PROFILE_FOR_BIOME := [32,5,6,7,1,4,8,15,14,12,16,24,26,20,40]
 var terrain := VirtualTerrain.new()
 var origin_chunk := Vector2i.ZERO
@@ -13,11 +14,14 @@ var origin_chunk := Vector2i.ZERO
 static func atlas_identity(seed: int, side_m: int = Coordinates.SIDE_M) -> String:
 	return ("%s:%s" % [Coordinates.contract_for(side_m),str(seed)]).sha256_text()
 
+func fauna_revision()->int:return fauna_roster_revision
+
 func virtual_contract() -> String:
 	return Coordinates.contract_for(side_length_m)
 
-func configure_virtual(seed: int, side_m: int = Coordinates.SIDE_M) -> bool:
-	if not Coordinates.supported_side(side_m):return false
+func configure_virtual(seed: int, side_m: int = Coordinates.SIDE_M, fauna_revision:int=0) -> bool:
+	if not Coordinates.supported_side(side_m) or fauna_revision not in [0,1] or (side_m==Coordinates.LEGACY_SIDE_M and fauna_revision!=0):return false
+	fauna_roster_revision=fauna_revision
 	side_length_m=side_m
 	world_seed = seed
 	reference_mode = false

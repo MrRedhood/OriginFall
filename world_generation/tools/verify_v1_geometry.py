@@ -52,6 +52,7 @@ def main():
     require(expected=={p["repository_path"] for p in manifest["packs"] if p["kind"] in ("animal","vehicle","building")},"V1 geometry plan differs from active roster")
     source_checks=0
     lod_stats=[]
+    shared_extension_geometry={}
     buildings=[]
     source_bytes=0
     final_bytes=0
@@ -107,6 +108,18 @@ def main():
                 source_checks+=1
                 specs.append({"id":model_id,"node":model_id+"_R2","triangles":quality["triangles"],"budget":row["budget"],"skin":skin,"clips":clips})
                 lod_stats.append({"id":model_id,"source_R2":original.triangles(original.mesh_node_id(model_id+"_R2")) if original.mesh_node_id(model_id+"_R2") is not None else None,"final_R2":quality["triangles"],"skinned":skin})
+            if path=="assets/runtime/fauna/Wildlife_Aquatic_002.glb":
+                # The V2 additional model remains an untouched node in this
+                # already selected pack, rather than an extra geometry pack.
+                for tier,triangles in (("R0",1320),("R1",340),("R2",120)):
+                    name="FAU-000116_"+tier
+                    on=original.mesh_node_id(name);fn=final.mesh_node_id(name)
+                    require(on is not None and fn is not None and original.doc["nodes"][on]==final.doc["nodes"][fn],f"Shared V2 model node changed {name}")
+                    quality=final.quality(fn)
+                    require(quality["triangles"]==triangles and quality["degenerate"]==quality["bad_skin_vertices"]==quality["bad_uv_accessors"]==0,f"Invalid shared V2 model geometry {name}")
+                    require(tier=="R0" or final.doc["nodes"][fn].get("skin") is None,f"Shared V2 static tier unexpectedly skinned {name}")
+                    shared_extension_geometry[tier]=quality
+                    source_checks+=3
             target=mesh_project/"assets"/rel.name
             require(not target.exists(),f"Duplicate staged name {rel.name}")
             shutil.copyfile(dst,target)
@@ -164,7 +177,7 @@ def main():
         (presenter_project/"project.godot").write_text('config_version=5\n[application]\nconfig/name="V1 fauna roles"\nconfig/v1_content_tier="v1"\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n')
         data=presenter_project/"game/data";data.mkdir(parents=True)
         scripts=presenter_project/"game/scripts";scripts.mkdir(parents=True)
-        for name in ("animal_animation_presenter.gd","animal_water_visual.gd","animal_render_motion.gd","v1_fauna_batch.gd","v1_fauna_lod_policy.gd"):
+        for name in ("animal_animation_presenter.gd","animal_water_visual.gd","animal_render_motion.gd","v1_fauna_batch.gd","v1_fauna_lod_policy.gd","v1_roster_policy.gd"):
             shutil.copyfile(root/"world_generation/game/scripts"/name,scripts/name)
         for name in ("animal_animation_bindings.json","animal_motion_library.json","juvenile_model_bindings.json","juvenile_motion_library.json","animal_close_bindings.json","v1_geometry_overlay.json"):
             shutil.copyfile(root/"world_generation/game/data"/name,data/name)
@@ -187,6 +200,10 @@ def main():
         log=run_godot(args.godot,presenter_project,env,"res://verify_v1_fauna_lod_policy.gd")
         policy_result=next((line for line in log.splitlines() if line.startswith("V1_FAUNA_LOD_POLICY_QA ")),None)
         require(policy_result and "failures=0" in policy_result,"Missing fauna LOD hysteresis verification")
+        shutil.copyfile(tools/"verify_v2_shared_fauna_render.gd",presenter_project/"verify_v2_shared_fauna_render.gd")
+        log=run_godot(args.godot,presenter_project,env,"res://verify_v2_shared_fauna_render.gd")
+        extension_result=next((line for line in log.splitlines() if line.startswith("V2_SHARED_FAUNA_RENDER_QA ")),None)
+        require(extension_result and "failures=0" in extension_result,"Missing V2 additional shared-pack fauna verification")
         # Legacy compatibility runs with the exact unmodified wolf source
         # and no V1 marker. It must not construct a MultiMesh manager.
         legacy_project=work/"legacy_presenter"
@@ -199,7 +216,7 @@ def main():
         log=run_godot(args.godot,legacy_project,env,"res://verify_legacy_fauna_lod_compatibility.gd")
         legacy_result=next((line for line in log.splitlines() if line.startswith("LEGACY_FAUNA_LOD_COMPAT_QA ")),None)
         require(legacy_result and "failures=0" in legacy_result,"Missing legacy fauna compatibility verification")
-        report={"schema":1,"baseline":plan["baseline"],"physical_device_verified":False,"environment":"Godot actual host headless importer and local presenter, not Android GPU/FPS","source_checks":source_checks,"derived_packs":derivative_count,"derived_bytes":derivative_bytes,"selected_source_bytes":source_bytes,"selected_final_bytes":final_bytes,"lod_models":lod_stats,"building_models":buildings,"godot_import":import_report,"presenter":presenter_result,"fauna_batches":batch_result,"fauna_lod_policy":policy_result,"legacy_fauna":legacy_result}
+        report={"schema":1,"baseline":plan["baseline"],"physical_device_verified":False,"environment":"Godot actual host headless importer and local presenter, not Android GPU/FPS","source_checks":source_checks,"derived_packs":derivative_count,"derived_bytes":derivative_bytes,"selected_source_bytes":source_bytes,"selected_final_bytes":final_bytes,"lod_models":lod_stats,"building_models":buildings,"godot_import":import_report,"presenter":presenter_result,"fauna_batches":batch_result,"fauna_lod_policy":policy_result,"shared_fauna_extension":extension_result,"shared_fauna_geometry":shared_extension_geometry,"legacy_fauna":legacy_result}
         if args.report:
             args.report.parent.mkdir(parents=True,exist_ok=True);args.report.write_text(json.dumps(report,indent=2)+"\n")
         print(f"V1_GEOMETRY_VERIFIED source_checks={source_checks} lod_models={len(lod_stats)} buildings={len(buildings)} godot_checks={import_report['checks']} sampled_vertices={import_report['sampled_vertices']} failures=0")

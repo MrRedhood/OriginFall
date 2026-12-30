@@ -5,8 +5,8 @@ extends RefCounted
 const Camp=preload("res://game/scripts/settler_camp.gd")
 const STARTER_SCHOOL:="BLD-000031" # historical communal hearth, open-air learning circle
 # Each level earns on one shared clock regardless of duplicate buildings.
-const SCHOOL_TIERS:={"BLD-000031":"starter","PBL-000045":"elementary","BLD-910011":"high","BLD-910001":"university","BLD-910015":"university"}
-const INSTITUTES:={"BLD-000928":3,"BLD-910010":10,"BLD-000929":20}
+const SCHOOL_TIERS:={"BLD-000851":"starter","BLD-000852":"starter","BLD-000871":"elementary","BLD-000872":"elementary","BLD-000881":"elementary","BLD-000882":"elementary","PBL-000046":"university","PBL-000047":"university","BLD-000031":"starter","PBL-000045":"elementary","BLD-910011":"high","BLD-910001":"university","BLD-910015":"university"}
+const INSTITUTES:={"BLD-000921":3,"BLD-000922":3,"BLD-000923":3,"BLD-000924":3,"BLD-000925":10,"BLD-000926":10,"BLD-000927":10,"BLD-000928":3,"BLD-910010":10,"BLD-000929":20}
 const MAX_BONUS:=20
 const WORK_PER_DAY:=100
 const TIER_YEARS:={"starter":35,"elementary":30,"high":25,"university":15}
@@ -37,7 +37,11 @@ const BRANCH_PURPOSE:={
 	"currency":"OriginCoin exchange mediums; settlements use goods and barter before currency."
 }
 const StockGroups=preload("res://game/scripts/settlement_stock_categories.gd")
-const SPECIAL:={"BLD-000864":"construction_organization","BLD-000865":"construction_organization","BLD-000869":"construction_mechanization","BLD-910003":"medicine_novice","BLD-000116":"medicine_novice","BLD-910009":"medicine_intermediate","PBL-000039":"medicine_advanced","PBL-000040":"medicine_advanced","PBL-000045":"education_school","BLD-910001":"education_advanced","BLD-910011":"education_advanced","BLD-910015":"education_university","BLD-000928":"education_university","BLD-000929":"education_university","PBL-000115":"agriculture_basic","PBL-000114":"agriculture_irrigated","PBL-000113":"agriculture_irrigated","PBL-000208":"agriculture_specialized","PBL-000209":"agriculture_specialized","PBL-000119":"agriculture_specialized","BLD-000036":"safety_watch","BLD-920010":"safety_police"}
+const SPECIAL:={"BLD-000801":"medicine_novice","BLD-000811":"medicine_novice","BLD-000871":"education_school","BLD-000872":"education_school","BLD-000881":"education_school","BLD-000882":"education_school","PBL-000046":"education_university","PBL-000047":"education_university","BLD-000921":"education_advanced","BLD-000922":"education_advanced","BLD-000923":"education_advanced","BLD-000924":"education_advanced","BLD-000925":"education_university","BLD-000926":"education_university","BLD-000927":"education_university","BLD-000864":"construction_organization","BLD-000865":"construction_organization","BLD-000869":"construction_mechanization","BLD-910003":"medicine_novice","BLD-000116":"medicine_novice","BLD-910009":"medicine_intermediate","PBL-000039":"medicine_advanced","PBL-000040":"medicine_advanced","PBL-000045":"education_school","BLD-910001":"education_advanced","BLD-910011":"education_advanced","BLD-910015":"education_university","BLD-000928":"education_university","BLD-000929":"education_university","PBL-000115":"agriculture_basic","PBL-000114":"agriculture_irrigated","PBL-000113":"agriculture_irrigated","PBL-000208":"agriculture_specialized","PBL-000209":"agriculture_specialized","PBL-000119":"agriculture_specialized","BLD-000036":"safety_watch","BLD-920010":"safety_police"}
+# Bronze Age energy was an independent branch in schema 4. Added
+# Neolithic fuel workshops are optional related techniques, not a retroactive
+# prerequisite which would invalidate already-valid owned research.
+const HISTORIC_GENERIC_PRIORS:={"family_3_energy":""}
 const LEGACY_MAX_DAILY:=24
 var nodes:Dictionary={}
 var gates:Dictionary={}
@@ -220,7 +224,7 @@ func bind(owner,catalog,base:Array)->void:
 		for id in nodes:
 			if not str(id).begins_with("family_") or int(nodes[id].rank)!=rank:continue
 			var domain:=_branch(str(id))
-			nodes[id].prior=preceding.get(domain,"")
+			nodes[id].prior=HISTORIC_GENERIC_PRIORS.get(id,preceding.get(domain,""))
 			preceding[domain]=id
 	_reindex()
 	if owner.has_method("set_research_gates"):owner.set_research_gates(gates)

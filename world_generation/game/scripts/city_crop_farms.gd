@@ -32,8 +32,37 @@ const CROPS={
  "cotton_seed":{"name":"Cotton","output":"cotton_boll","kind":"specialized","days":135,"yield":3,"sow":[0,1],"harvest":[1,2],"min":15.0,"max":35.0,"moisture":.27},
  "flax_seed":{"name":"Flax","output":"flax_stalk","kind":"specialized","days":90,"yield":3,"sow":[0],"harvest":[1,2],"min":7.0,"max":30.0,"moisture":.28},
  "sunflower_seed":{"name":"Sunflower seed","kind":"specialized","days":100,"yield":3,"sow":[0,1],"harvest":[1,2],"min":10.0,"max":33.0,"moisture":.25},
- "mustard_seed":{"name":"Mustard seed","kind":"specialized","days":85,"yield":3,"sow":[0],"harvest":[1,2],"min":6.0,"max":30.0,"moisture":.25}
+ "mustard_seed":{"name":"Mustard seed","kind":"specialized","days":85,"yield":3,"sow":[0],"harvest":[1,2],"min":6.0,"max":30.0,"moisture":.25},
+ "einkorn_wheat":{"name":"Einkorn wheat","kind":"general","days":105,"yield":3,"sow":[0],"harvest":[1,2],"min":5.0,"max":29.0,"moisture":0.22},
+ "emmer_wheat":{"name":"Emmer wheat","kind":"general","days":105,"yield":3,"sow":[0],"harvest":[1,2],"min":6.0,"max":30.0,"moisture":0.22},
+ "durum_wheat":{"name":"Durum wheat","kind":"general","days":110,"yield":3,"sow":[0],"harvest":[1,2],"min":8.0,"max":32.0,"moisture":0.2},
+ "rye":{"name":"Rye","kind":"general","days":100,"yield":3,"sow":[0],"harvest":[1,2],"min":4.0,"max":27.0,"moisture":0.2},
+ "oats":{"name":"Oats","kind":"general","days":95,"yield":3,"sow":[0],"harvest":[1,2],"min":5.0,"max":27.0,"moisture":0.29},
+ "sorghum":{"name":"Sorghum","kind":"general","days":100,"yield":4,"sow":[0,1],"harvest":[1,2],"min":16.0,"max":37.0,"moisture":0.19},
+ "teff":{"name":"Teff","kind":"general","days":85,"yield":3,"sow":[0,1],"harvest":[1,2],"min":13.0,"max":33.0,"moisture":0.22},
+ "amaranth_grain":{"name":"Amaranth grain","kind":"general","days":95,"yield":3,"sow":[0,1],"harvest":[1,2],"min":13.0,"max":35.0,"moisture":0.22},
+ "pea":{"name":"Pea","kind":"general","days":70,"yield":3,"sow":[0],"harvest":[1,2],"min":5.0,"max":27.0,"moisture":0.29},
+ "fava_bean":{"name":"Fava bean","kind":"general","days":90,"yield":3,"sow":[0],"harvest":[1,2],"min":5.0,"max":29.0,"moisture":0.29},
+ "kidney_bean":{"name":"Kidney bean","kind":"general","days":95,"yield":3,"sow":[0,1],"harvest":[1,2],"min":12.0,"max":31.0,"moisture":0.29},
+ "black_bean":{"name":"Black bean","kind":"general","days":90,"yield":3,"sow":[0,1],"harvest":[1,2],"min":12.0,"max":32.0,"moisture":0.28},
+ "mung_bean":{"name":"Mung bean","kind":"general","days":65,"yield":3,"sow":[0,1],"harvest":[1,2],"min":16.0,"max":35.0,"moisture":0.25},
+ "cowpea":{"name":"Cowpea","kind":"general","days":80,"yield":3,"sow":[0,1],"harvest":[1,2],"min":16.0,"max":36.0,"moisture":0.21},
+ "pigeon_pea":{"name":"Pigeon pea","kind":"general","days":150,"yield":3,"sow":[0],"harvest":[1,2],"min":17.0,"max":36.0,"moisture":0.25},
+ "peanut":{"name":"Peanut","kind":"general","days":130,"yield":3,"sow":[0],"harvest":[1,2],"min":16.0,"max":34.0,"moisture":0.24},
+ "spelt_wheat_grain":{"name":"Spelt wheat","kind":"general","days":110,"yield":3,"sow":[0],"harvest":[1,2],"min":5.0,"max":28.0,"moisture":0.25},
+ "pearl_millet_grain":{"name":"Pearl millet","kind":"general","days":80,"yield":3,"sow":[0,1],"harvest":[1,2],"min":16.0,"max":38.0,"moisture":0.18},
+ "finger_millet_grain":{"name":"Finger millet","kind":"general","days":110,"yield":3,"sow":[0,1],"harvest":[1,2],"min":15.0,"max":34.0,"moisture":0.25},
+ "urad_bean_seed":{"name":"Black gram","kind":"general","days":80,"yield":3,"sow":[0,1],"harvest":[1,2],"min":16.0,"max":35.0,"moisture":0.28},
+ "adzuki_bean_seed":{"name":"Adzuki bean","kind":"general","days":100,"yield":3,"sow":[0,1],"harvest":[1,2],"min":12.0,"max":30.0,"moisture":0.3},
+ "rapeseed_seed":{"name":"Rapeseed","kind":"specialized","days":100,"yield":3,"sow":[0],"harvest":[1,2],"min":5.0,"max":27.0,"moisture":0.29},
+ "sesame_seed":{"name":"Sesame","kind":"specialized","days":100,"yield":3,"sow":[0,1],"harvest":[1,2],"min":16.0,"max":36.0,"moisture":0.2},
+ "safflower_seed":{"name":"Safflower","kind":"specialized","days":110,"yield":3,"sow":[0],"harvest":[1,2],"min":9.0,"max":33.0,"moisture":0.19}
 }
+# Exact botanical visual identity. The plot renderer stays one bounded proxy;
+# consumers may use this metadata for crop cards and future compact species
+# presentation without materializing an entity for every tile.
+const CROP_ASSETS={"bread_wheat":"PLT-000070","barley":"PLT-000072","maize":"PLT-000078","millet":"PLT-000076","quinoa_seed":"PLT-000079","buckwheat_seed":"PLT-000080","chickpea_seed":"PLT-000084","lentil_seed":"PLT-000083","soybean_seed":"PLT-000087","rice":"PLT-000075","sugarcane_stalk":"PLT-000135","cotton_seed":"PLT-000139","flax_seed":"PLT-000137","sunflower_seed":"CRP-000178","mustard_seed":"CRP-000184","einkorn_wheat":"PLT-000068","emmer_wheat":"PLT-000069","durum_wheat":"PLT-000071","rye":"PLT-000073","oats":"PLT-000074","sorghum":"PLT-000077","teff":"PLT-000081","amaranth_grain":"PLT-000082","pea":"PLT-000085","fava_bean":"PLT-000086","kidney_bean":"PLT-000088","black_bean":"PLT-000089","mung_bean":"PLT-000090","cowpea":"PLT-000091","pigeon_pea":"PLT-000092","peanut":"PLT-000093","spelt_wheat_grain":"CRP-000149","pearl_millet_grain":"CRP-000150","finger_millet_grain":"CRP-000151","urad_bean_seed":"CRP-000152","adzuki_bean_seed":"CRP-000154","rapeseed_seed":"CRP-000179","sesame_seed":"CRP-000180","safflower_seed":"CRP-000181"}
+const EXTENDED_OILSEEDS:=["rapeseed_seed","sesame_seed","safflower_seed"]
 var world
 var stock
 var owner
@@ -70,7 +99,7 @@ func _field(instance_id:String,require_operational:bool=true)->Dictionary:
 func _supports(f:Dictionary,crop_id:String)->bool:
 	if f.is_empty() or not CROPS.has(crop_id):return false
 	var crop:Dictionary=CROPS[crop_id]
-	return f.kind==crop.kind and (f.allowed.is_empty() or crop_id in f.allowed)
+	return f.kind==crop.kind and (f.allowed.is_empty() or crop_id in f.allowed or (f.definition_id=="PBL-000119" and crop_id in EXTENDED_OILSEEDS))
 func _seed_receipt(id:String)->String:return "farm:%s:%s:seed"%[world.world_seed,id]
 func _harvest_receipt(id:String)->String:return "farm:%s:%s:harvest"%[world.world_seed,id]
 func _cycle_id(n:int)->String:return "FIELD-CYCLE-%05d"%n
@@ -210,7 +239,7 @@ func advance_budget(day:int,budget:int,workers_already_used:int=0,named_capacity
 func _cycle_view(r:Dictionary,day:int)->Dictionary:
 	if r.is_empty():return {}
 	var out:=r.duplicate(true);var crop:Dictionary=CROPS[r.crop]
-	out.name=str(crop.name);out.output=str(crop.get("output",r.crop));out.output_name=stock.catalog.resource_name(out.output);out.harvest_units=int(r.area)*int(crop.yield);out.sow_progress=float(r.sow_work)/float(r.area);out.growth_progress=float(r.growth_days)/float(crop.days);out.harvest_progress=float(r.harvest_work)/float(r.area)
+	out.name=str(crop.name);out.visual_id=str(CROP_ASSETS[r.crop]);out.output=str(crop.get("output",r.crop));out.output_name=stock.catalog.resource_name(out.output);out.harvest_units=int(r.area)*int(crop.yield);out.sow_progress=float(r.sow_work)/float(r.area);out.growth_progress=float(r.growth_days)/float(crop.days);out.harvest_progress=float(r.harvest_work)/float(r.area)
 	out.status="harvested" if int(r.harvest_day)>=0 else "expired" if int(r.expired_day)>=0 else "sowing" if int(r.sown_day)<0 else "growing" if int(r.mature_day)<0 else "harvesting" if int(r.harvest_order_day)>=0 else "ready" if day>=_harvest_window(int(r.mature_day),crop).x else "season_wait"
 	return out
 func view(day:int,techs:Array,era:String)->Dictionary:
@@ -226,7 +255,7 @@ func view(day:int,techs:Array,era:String)->Dictionary:
 		for id in CROPS:
 			if not _supports(f,id):continue
 			var reason:=_sow_reason(f,id,day,techs,era)
-			crops.append({"id":id,"name":CROPS[id].name,"seed_units":int(f.area),"harvest_units":int(f.area)*int(CROPS[id].yield),"output_name":stock.catalog.resource_name(str(CROPS[id].get("output",id))),"sow_ready":reason.is_empty() and _boundary(day),"reason":reason,"sow_seasons":Calendar.names(CROPS[id].sow),"harvest_seasons":Calendar.names(CROPS[id].harvest),"growth_days":CROPS[id].days})
+			crops.append({"id":id,"name":CROPS[id].name,"visual_id":CROP_ASSETS[id],"seed_units":int(f.area),"harvest_units":int(f.area)*int(CROPS[id].yield),"output_name":stock.catalog.resource_name(str(CROPS[id].get("output",id))),"sow_ready":reason.is_empty() and _boundary(day),"reason":reason,"sow_seasons":Calendar.names(CROPS[id].sow),"harvest_seasons":Calendar.names(CROPS[id].harvest),"growth_days":CROPS[id].days})
 		var cycle:Dictionary=rows.get(active.get(f.id,""),{})
 		var reason:=_harvest_reason(cycle,f,day)
 		fields.append({"id":f.id,"name":f.name,"kind":f.kind,"width":f.width,"depth":f.depth,"area":f.area,"operational":f.operational,"cycle":_cycle_view(cycle,day),"last_cycle":_cycle_view(latest.get(f.id,{}),day),"crops":crops,"harvest_ready":reason.is_empty() and _boundary(day),"harvest_reason":reason})

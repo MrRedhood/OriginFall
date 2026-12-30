@@ -42,7 +42,7 @@ func run()->void:
 	var recipes:=recipe_map(body)
 	var snapshots:Array=[]
 	check(current.valid and current.compatibility_errors.is_empty() and raw.sha256_text()==Catalog.COMPAT_SHA256,"Exact pinned current compact history validates")
-	check(m.schema==2 and m.ancestors.size()==11 and raw.to_utf8_buffer().size()<100000,"All eleven exact releases, compact below 100KB")
+	check(m.schema==2 and m.ancestors.size()==12 and raw.to_utf8_buffer().size()<100000,"All twelve exact releases, compact below 100KB")
 	for path in Builder.ANCESTORS:
 		var c=Catalog.new(path)
 		var fixture:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(path))
@@ -56,7 +56,7 @@ func run()->void:
 	var regenerated:=Cohorts.build(snapshots)
 	check(json_text(regenerated)==raw,"Manifest independently rebuilt from all pinned fixtures")
 	var decoded_history:=Cohorts.decode(raw,Catalog.COMPAT_SHA256,body,recipes)
-	check(decoded_history.approved.size()==11 and decoded_history.errors.is_empty(),"Exact eleven explicit accepted ancestors including 519")
+	check(decoded_history.approved.size()==12 and decoded_history.errors.is_empty(),"Exact twelve accepted ancestors including 522")
 	var bad:=m.duplicate(true);bad.ancestors[0].digest="f".repeat(64)
 	var tampered:=Cohorts.decode(json_text(bad),Catalog.COMPAT_SHA256,body,recipes)
 	check(tampered.approved.is_empty() and not tampered.errors.is_empty(),"Tampered saved digest mapping without repinning rejected")
@@ -171,7 +171,7 @@ func run()->void:
 	var size_start:=Time.get_ticks_usec()
 	var synthetic:=snapshots.duplicate()
 	var next:=body.duplicate(false);next.recipes=body.recipes.duplicate(false);next.resources=body.resources.duplicate(false)
-	for revision in range(11,Cohorts.MAX_ANCESTORS):
+	for revision in range(12,Cohorts.MAX_ANCESTORS):
 		next=next.duplicate(false)
 		next.recipes=next.recipes.duplicate(false);next.resources=next.resources.duplicate(false)
 		for n in range(10):
@@ -205,5 +205,5 @@ func run()->void:
 	var scale_raw:=json_text(scale_manifest)
 	var scale_result:=Cohorts.decode(scale_raw,scale_raw.sha256_text(),scale,recipe_map(scale))
 	check(not scale_manifest.is_empty() and scale.resources.size()==11300 and scale_result.approved.size()==1 and scale_result.errors.is_empty() and scale_result.resource_ranks.size()==11300,"Size-only 11,300-resource candidate fits bounded manifest")
-	print("COHORT_QA checks=",checks," failures=",failures," real_ancestors=11 new_bytes=",raw.to_utf8_buffer().size()," synthetic_ancestors=64 synthetic_bytes=",expanded_raw.to_utf8_buffer().size()," large_resource_fixture_bytes=",scale_raw.to_utf8_buffer().size()," synthetic_build_us=",build_us," synthetic_decode_us=",decode_us," total_us=",Time.get_ticks_usec()-start)
+	print("COHORT_QA checks=",checks," failures=",failures," real_ancestors=12 new_bytes=",raw.to_utf8_buffer().size()," synthetic_ancestors=64 synthetic_bytes=",expanded_raw.to_utf8_buffer().size()," large_resource_fixture_bytes=",scale_raw.to_utf8_buffer().size()," synthetic_build_us=",build_us," synthetic_decode_us=",decode_us," total_us=",Time.get_ticks_usec()-start)
 	quit(1 if failures else 0)

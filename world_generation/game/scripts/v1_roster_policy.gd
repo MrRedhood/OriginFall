@@ -8,6 +8,36 @@ const MAX_CATALOG_BYTES := 1024 * 1024
 const MAX_MODELS := 256
 const MAX_MODEL_ID_LENGTH := 24
 const BINDINGS_PATH := "res://game/data/animal_animation_bindings.json"
+# Additional animal uses a node already present in the existing staged aquatic
+# pack. Audited exact R2 120 tris, R1 340 tris (static/unskinned). No new pack.
+const EXTENSION_ID:="FAU-000116"
+const EXTENSION_SOURCE:="assets/runtime/fauna/Wildlife_Aquatic_002.glb"
+const EXTENSION_R1_TRIANGLES:=340
+const EXTENSION_R2_TRIANGLES:=120
+
+static func _digest(spawns:Array,models:Array,revision:int=0)->String:
+	var s:=spawns.duplicate();var m:=models.duplicate()
+	s.sort();m.sort()
+	if revision==0:return JSON.stringify([CONTRACT,"fauna-v1",s,m]).sha256_text()
+	return JSON.stringify(["originfall.virtual_square.v2","fauna-v2-rev1",s,m]).sha256_text()
+
+# Only verified save payloads should be passed here. Unknown/absent digest is
+# rejected by startup rather than silently treating an unfamiliar cohort as V1.
+static func revision_for_saved_digest(saved_digest:Variant)->int:
+	if not saved_digest is String or saved_digest.length()!=64:return -1
+	var file:=FileAccess.open(PATH,FileAccess.READ)
+	if file==null or file.get_length()<=0 or file.get_length()>MAX_CATALOG_BYTES:return -1
+	var raw:Variant=JSON.parse_string(file.get_as_text());file.close()
+	if not raw is Dictionary or not raw.get("animals") is Array:return -1
+	var s:Array=[];var m:Array=[]
+	for row in raw.animals:
+		if not row is Dictionary or not row.get("id") is String:return -1
+		m.append(row.id)
+		if row.get("state")=="active":s.append(row.id)
+	if saved_digest==_digest(s,m):return 0
+	s.append(EXTENSION_ID);m.append(EXTENSION_ID)
+	return 1 if saved_digest==_digest(s,m,1) else -1
+
 
 static func applies(world) -> bool:
 	return world != null and world.has_method("virtual_contract") and world.virtual_contract() in [CONTRACT, "originfall.virtual_square.v2"]
@@ -18,7 +48,7 @@ static func _failed(reason: String) -> Dictionary:
 static func _count(value: Variant, expected: int) -> bool:
 	return (value is int or value is float) and is_finite(float(value)) and float(value)==float(expected)
 
-static func read_fauna(profiles: Dictionary, juvenile_bindings: Dictionary, lifecycle_data: Dictionary) -> Dictionary:
+static func read_fauna(profiles: Dictionary, juvenile_bindings: Dictionary, lifecycle_data: Dictionary, revision:int=0) -> Dictionary:
 	var file := FileAccess.open(PATH, FileAccess.READ)
 	if file == null or file.get_length() <= 0 or file.get_length() > MAX_CATALOG_BYTES:
 		return _failed("V1 core roster missing or too large")
@@ -31,7 +61,25 @@ static func read_fauna(profiles: Dictionary, juvenile_bindings: Dictionary, life
 	bindings_file.close()
 	if not bindings is Dictionary or bindings.get("schema") != 1 or not bindings.get("animals") is Dictionary:
 		return _failed("Invalid canonical fauna bindings")
-	return configure_fauna(raw, profiles, juvenile_bindings, lifecycle_data, bindings.animals)
+	var base:=configure_fauna(raw,profiles,juvenile_bindings,lifecycle_data,bindings.animals)
+	if not base.ok or revision==0:return base
+	if revision!=1:return _failed("Unknown fauna roster revision")
+	# Explicit extension must refer to same authoritative species, exact existing
+	# animated pack and one-model lifecycle closure (no separately staged calf).
+	var p:Dictionary=profiles.get(EXTENSION_ID,{})
+	var b:Dictionary=bindings.animals.get(EXTENSION_ID,{})
+	var traits:Dictionary=lifecycle_data.profiles.get(str(p.get("species_key","")),{})
+	if p.is_empty() or p.get("fictional",true) or p.get("management")!="wild" or p.get("domain")!="marine" or b.get("species_id")!=EXTENSION_ID or b.get("repository_path")!=EXTENSION_SOURCE or b.get("mesh")!=EXTENSION_ID+"_R0" or not b.get("lods",[]).has(EXTENSION_ID+"_R2"):return _failed("Invalid additional aquatic model")
+	if traits.get("adult_models",[]).size()!=1 or traits.adult_models[0].get("id")!=EXTENSION_ID or not traits.get("juvenile_models",[]).is_empty():return _failed("Additional aquatic lifecycle closure incomplete")
+	for entry in juvenile_bindings.values():
+		if entry.get("adult_species_id")==EXTENSION_ID:return _failed("Unexpected additional juvenile dependency")
+	var shared_pack:=false
+	for pack in raw.packs:
+		if pack.get("repository_path")==EXTENSION_SOURCE and pack.get("kind")=="animal" and pack.get("ids",[]).has("FAU-000092"):shared_pack=true;break
+	if not shared_pack:return _failed("Additional aquatic pack not already staged")
+	base.spawn_ids[EXTENSION_ID]=true;base.allowed_models[EXTENSION_ID]=true;base.species[p.species_key]=true
+	base.digest=_digest(base.spawn_ids.keys(),base.allowed_models.keys(),revision)
+	return base
 
 static func configure_fauna(raw: Variant, profiles: Dictionary, juvenile_bindings: Dictionary, lifecycle_data: Dictionary, canonical_bindings: Dictionary) -> Dictionary:
 	if not raw is Dictionary or raw.get("schema") != 1 or raw.get("kind") != "v1_core_manifest" or not raw.get("animals") is Array:
@@ -115,5 +163,5 @@ static func configure_fauna(raw: Variant, profiles: Dictionary, juvenile_binding
 	# Geometry, texture and pack byte optimization does not change the replay
 	# cohort policy. A deliberate roster expansion requires an explicit save
 	# policy migration rather than silently revising previously admitted cohorts.
-	var digest := JSON.stringify([CONTRACT, "fauna-v1", spawn_order, model_order]).sha256_text()
+	var digest := _digest(spawn_order,model_order)
 	return {"ok":true, "digest":digest, "spawn_ids":spawn_ids, "allowed_models":allowed_models, "species":allowed_species}

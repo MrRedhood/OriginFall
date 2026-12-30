@@ -119,6 +119,13 @@ static func profile_text(profile:Dictionary)->String:
 	_line(lines,"How to obtain",profile.get("acquire",""))
 	_line(lines,"Catalog resource era" if profile.has("plant") else "Era / technology",profile.get("era",""))
 	_line(lines,"Availability",profile.get("status",""))
+	var connection:Dictionary=profile.get("gameplay_connection",{})
+	if not connection.is_empty():
+		_line(lines,"Current game connection",str(connection.get("label",""))+" · "+str(connection.get("reason","")))
+		for item in connection.get("owned_stock",[]):
+			_line(lines,"Available physical stock",str(item.name)+" × "+str(int(item.available_units)))
+		if not connection.get("producer_ids",[]).is_empty():_line(lines,"Supported producer recipes",str(connection.producer_ids.size()))
+
 	_line(lines,"Research family",profile.get("research_family",""))
 	_line(lines,"Reference tile footprint",profile.get("reference_tile_footprint",""))
 	if profile.has("lifecycle"):

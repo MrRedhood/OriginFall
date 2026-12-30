@@ -3,6 +3,7 @@ extends RefCounted
 ## No independent stock counters serialized. Receipt release returns exact
 ## owned units, never grants a new external receipt. Each deposit is a lot.
 const TYPE_ID:="BLD-000021"
+const CivicVariants=preload("res://game/scripts/city_civic_variant_catalog.gd")
 const PREFIX:="cache:"
 const CAPACITY:=25
 const REACH_M:=160.0
@@ -18,9 +19,10 @@ const STORAGE_WAREHOUSE_CATEGORIES:=["Stone and earth","River & floodplain","Soi
 const DRY_CARGO_KEYS:=["dry_firewood","peat_block","dried_dung_fuel","lignite","bituminous_coal","anthracite","oil_shale","coconut_husk","coconut_coir","bamboo_culm","rattan_cane","cork_bark","common_reed","papyrus_stalk","bulrush_stem","sedge_fiber","willow_withy"]
 const DRY_GRAIN_KEYS:=["amaranth_grain_seed","buckwheat_seed","quinoa_seed","wild_rice_aquatic_grain"]
 const DRY_FOOD_KEYS:=["dried_fish","smoked_meat","dried_fruit","wheat_flour","barley_flour","milk_powder","refined_sugar","corn_starch","pasta","roasted_coffee","camp_dried_wild_forage"]
-static func supports(definition_id:String)->bool:return TYPE_CAPACITY.has(definition_id)
-static func capacity_for(definition_id:String)->int:return int(TYPE_CAPACITY.get(definition_id,0))
-static func lot_limit_for(definition_id:String)->int:return int(TYPE_LOT.get(definition_id,0))
+static func supports(definition_id:String)->bool:return TYPE_CAPACITY.has(definition_id) or CivicVariants.is_storage(definition_id)
+static func capacity_for(definition_id:String)->int:return int(TYPE_CAPACITY.get(definition_id,0)) if TYPE_CAPACITY.has(definition_id) else CivicVariants.storage_capacity(definition_id)
+static func lot_limit_for(definition_id:String)->int:return int(TYPE_LOT.get(definition_id,0)) if TYPE_LOT.has(definition_id) else CivicVariants.storage_lot(definition_id)
+static func label_for(definition_id:String)->String:return str(TYPE_LABEL.get(definition_id,"")) if TYPE_LABEL.has(definition_id) else CivicVariants.storage_label(definition_id)
 static func _grain(resource:Dictionary,id:String)->bool:
 	return resource.get("category") in ["Grains and crops","Legumes","Nuts and seeds"] or id in DRY_GRAIN_KEYS or (resource.get("category")=="Crop-specific resources" and (id.ends_with("_grain") or id.ends_with("_flour") or id.ends_with("_bran") or id.ends_with("_seed")))
 const EXPLICIT_COMPACT=["oak_branch","willow_branch","willow_twig","river_pebble","common_reed_fiber","common_reed_culm","oak_leaf","flint","river_flint_nodule","dry_firewood","camp_dried_wild_forage","reed_cordage"]
@@ -32,6 +34,9 @@ func _whole(v:Variant,minimum:int,maximum:int)->bool:
 func _eligible(stock,id:String,definition_id:String=TYPE_ID)->bool:
 	var resource:Dictionary=stock.resource(id)
 	if resource.is_empty() or not supports(definition_id):return false
+	if CivicVariants.is_storage(definition_id):
+		if CivicVariants.tier(definition_id)=="dry-food":return _grain(resource,id) or id in DRY_FOOD_KEYS
+		return CivicVariants.storage_allows(definition_id,id)
 	if definition_id==TYPE_ID:return resource.get("era")=="Stone Age" and (resource.get("category")=="Nuts and seeds" or id in EXPLICIT_COMPACT)
 	if definition_id in ["BLD-000024","BLD-000027"]:return _grain(resource,id)
 	if definition_id=="BLD-000023":return _grain(resource,id) or id in DRY_FOOD_KEYS or id in EXPLICIT_COMPACT
@@ -73,7 +78,7 @@ func view(world,stock,record:Dictionary,operational:bool,boundary:bool,lat:float
 			if not _eligible(stock,str(id),definition_id):continue
 			choices.append({"id":id,"name":stock.resource(id).get("name",id),"available":int(owned[id]),"max_units":mini(lot_limit,mini(capacity-used,int(owned[id])))})
 			if choices.size()>=MAX_CHOICES:break
-	return {"kind":"basket_cache" if definition_id==TYPE_ID else "local_storage","storage_name":TYPE_LABEL[definition_id],"definition_id":definition_id,"id":record.id,"used":used,"capacity":capacity,"lot_limit":lot_limit,"distance_m":distance,"ready":reason.is_empty(),"reason":reason,"next_serial":serial+1,"choices":choices,"lots":lots}
+	return {"kind":"basket_cache" if definition_id==TYPE_ID else "local_storage","storage_name":label_for(definition_id),"definition_id":definition_id,"id":record.id,"used":used,"capacity":capacity,"lot_limit":lot_limit,"distance_m":distance,"ready":reason.is_empty(),"reason":reason,"next_serial":serial+1,"choices":choices,"lots":lots}
 func transfer(world,stock,record:Dictionary,operational:bool,boundary:bool,raw:Dictionary,lat:float,lon:float)->Dictionary:
 	var definition_id:=str(record.get("definition_id",""))
 	if not supports(definition_id) or not operational or not boundary or _reach(world,record,lat,lon)>REACH_M:return _fail("Complete, operational local storage and settled calendar required.")

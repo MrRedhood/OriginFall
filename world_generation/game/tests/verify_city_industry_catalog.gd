@@ -15,7 +15,8 @@ func test_workplace(owner,stock,research,id:String,recipe_id:String,unrelated:St
 	var rank:int=owner.ERA_ORDER.find(era)
 	var day:int=owner.current_day()
 	if not gate.is_empty():
-		check(not owner.assess(id,coordinate/f.radius,0,day,research.techs(),era).ok,"Variant needs actual shared family research: "+id)
+		if not research.purchased.has(gate):check(not owner.assess(id,coordinate/f.radius,0,day,research.techs(),era).ok,"Variant needs actual shared family research: "+id)
+		else:check(owner.assess(id,coordinate/f.radius,0,day,research.techs(),era).ok,"Previously bought shared family opens related blueprint: "+id)
 		check(unlock(research,gate,rank,day),"Purchased exact preceding family: "+gate)
 	var techs:Array=research.techs()
 	var recipe:Dictionary=catalog.recipe(recipe_id)
@@ -59,29 +60,71 @@ func test_workplace(owner,stock,research,id:String,recipe_id:String,unrelated:St
 	check(stock.snapshot()==loaded_stock.snapshot(),"Deterministic active-job replay from save")
 	return [inst,started.job_id]
 
+func check_previous_industry(base:Dictionary)->void:
+	var old_defs:=def_data.duplicate(true)
+	old_defs.records.resize(base.records.size()+Industry.ORIGINAL_COUNT)
+	old_defs.compatible_prefix_counts.pop_back()
+	var old_catalog=Catalog.new("res://tests/fixtures/production_catalog_522.json")
+	var old_stock=Production.new(old_catalog);var f:=FixtureWorld.new()
+	var old_owner=Construction.new()
+	check(old_catalog.valid and catalog.accepts_save_digest(old_catalog.digest),"Exact 522 recipe digest admitted by new catalog")
+	check(old_owner.configure(f,old_stock,old_defs,0,2),"Exact earlier industry construction catalog still configures")
+	var old_research:=Research.new();old_research.bind(old_owner,old_catalog,preload("res://game/scripts/independent_session.gd").TECHS)
+	var current_stock=Production.new(catalog);var current_owner=make(f,current_stock)
+	var next_research:=Research.new();next_research.bind(current_owner,catalog,old_research.starter)
+	for id in old_research.nodes:
+		if next_research.nodes.has(id) and next_research.nodes[id].prior!=old_research.nodes[id].prior:print("PRIOR_CHANGED ",id," from ",old_research.nodes[id].prior," to ",next_research.nodes[id].prior)
+		check(next_research.nodes.has(id) and next_research.nodes[id].cost==old_research.nodes[id].cost and next_research.nodes[id].prior==old_research.nodes[id].prior,"Old research price and predecessor semantics unchanged "+id)
+	check(old_research.restore({"schema":1,"earned":240,"spent":0,"last_day":10,"purchased":{},"legacy":[]},10,10,old_research.starter),"Prior research point fixture")
+	var branch:=""
+	for id in old_research.nodes:
+		if str(id).begins_with("family_") and not str(old_research.nodes[id].prior).is_empty():branch=id;break
+	check(not branch.is_empty() and unlock(old_research,branch,10,10),"Previously valid research chain purchased")
+	check(next_research.restore(old_research.snapshot(),10,10,old_research.starter) and next_research.snapshot()==old_research.snapshot(),"Exact existing research schema-4 owned state retained")
+	var def_id:="BLD-000146";var d:=Industry.definition(def_id)
+	add_materials(old_stock,d,"old-industry")
+	var placed:Dictionary=old_owner.place(def_id,10.0/f.radius,0,0,old_research.techs(),false,"Stone Age")
+	check(placed.ok,"Previously supported industrial asset placed against exact old prefix")
+	if not placed.ok:return
+	var inst:String=placed.instance.id
+	check(old_owner.set_crew(inst,2).ok and advance(old_owner,30,32) and old_owner.is_operational(inst),"Old production building completed")
+	check(old_stock.credit_external("oak_branch",10,"old-industry:input"),"Old finite fuel feedstock")
+	var job:Dictionary=old_owner.start_recipe(inst,"split_oak_branch",["wood.basic"],"Stone Age",1)
+	check(job.ok,"Actual old exact recipe has persistent pending job")
+	if not job.ok:return
+	check(current_stock.restore(JSON.parse_string(JSON.stringify(old_stock.snapshot()))) and current_owner.restore(JSON.parse_string(JSON.stringify(old_owner.snapshot()))),"Old construction prefix and old production digest together restore")
+	check(current_owner.get_instance(inst).definition_id==def_id and current_stock.job(job.job_id).station_instance==inst,"Actual building and job identities preserved")
+	check(prod_advance(old_stock,3,1) and prod_advance(current_stock,3,100),"Old pending recipe resumes under new catalog")
+	var a:Dictionary=old_stock.snapshot();var b:Dictionary=current_stock.snapshot();a.erase("catalog_digest");b.erase("catalog_digest")
+	check(a==b and old_stock.audit().valid and current_stock.audit().valid,"Old save continuation identical except promoted recipe digest")
+	# A fabricated historic digest may not contain newly introduced recipe jobs.
+	var new_stock=Production.new(catalog)
+	check(new_stock.credit_external("oak_log",10,"new-fixture:log") and new_stock.start("city_134_manual_oak_log","newjob","BLD-000134",["wood.sawmill"],1,"Industrial","new:station"),"New dedicated manual recipe job fixture")
+	var counterfeit:Dictionary=new_stock.snapshot();counterfeit.catalog_digest=old_catalog.digest
+	check(not Production.new(catalog).restore(counterfeit),"Old 522 digest cannot smuggle new recipe")
 func run()->void:
 	catalog=Catalog.new();check(catalog.valid,"Actual immutable production catalog")
 	var base:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))
 	def_data=Industry.expand(base)
-	check(not def_data.is_empty() and def_data.records.size()==base.records.size()+Industry.IDS.size(),"Append 27 unique authored production buildings")
+	check(not def_data.is_empty() and def_data.records.size()==base.records.size()+Industry.IDS.size() and Industry.IDS.size()==70,"Append 70 unique authored production buildings")
 	if def_data.is_empty():quit(1);return
 	check(def_data.records.slice(0,base.records.size())==base.records,"Every prior definition kept byte-equivalent structurally")
-	check(def_data.compatible_prefix_counts[-1]==base.records.size(),"Exact old construction catalog migration prefix")
+	check(def_data.compatible_prefix_counts[-1]==base.records.size()+27 and def_data.compatible_prefix_counts[-2]==base.records.size(),"Both exact old construction catalog migration prefixes")
 	var unique_recipes:Dictionary={};var max_triangles:=0
 	for id in Industry.IDS:
 		var d:=Industry.definition(id)
 		var old:Dictionary={}
 		for row in base.records:
-			if row.id==Industry.station(id):old=row;break
+			if row.id==Industry.ROWS[id][1]:old=row;break
 		var recipe_ids:=Industry.recipe_ids(id)
 		check(not d.is_empty() and not old.is_empty() and not recipe_ids.is_empty(),"Verified authored ID and true production function "+id)
-		check(d.role=="processing" and d.recipe_station==old.id and d.techs==old.techs and d.get("operation_blockers",[])==old.get("operation_blockers",[]),"Original technology and service restrictions retained "+id)
+		check(d.role=="processing" and d.recipe_station==Industry.station(id) and d.techs==old.techs and d.get("operation_blockers",[])==old.get("operation_blockers",[]),"Original technology and service restrictions retained "+id)
 		check(catalog.era_allows(d.era,old.era),"Variant cannot bypass canonical building era "+id)
 		check(d.site_width_m>=d.width_m and d.site_depth_m>=d.depth_m and d.width_m>0 and d.depth_m>0,"Measured footprint and nonnegative tile dimensions "+id)
 		var list:=Industry.recipes(id,catalog);check(list.size()==recipe_ids.size(),"Exact recipe list contains only allowlisted rows "+id)
 		for recipe_id in recipe_ids:
 			var recipe:Dictionary=catalog.recipe(recipe_id)
-			check(not recipe.is_empty() and recipe.workstation==old.id and Industry.supports_recipe(id,recipe_id),"Actual canonical recipe binding "+recipe_id)
+			check(not recipe.is_empty() and recipe.workstation==Industry.station(id) and Industry.supports_recipe(id,recipe_id),"Actual canonical recipe binding "+recipe_id)
 			unique_recipes[recipe_id]=true
 		check(not Industry.supports_recipe(id,"unknown_recipe"),"Unknown recipe denied "+id)
 		var mesh:=Industry.mesh(id);check(mesh!=null and mesh==Industry.mesh(id),"Cached compact visual mesh "+id)
@@ -96,15 +139,20 @@ func run()->void:
 		var picture:=Industry.picture(id)
 		check(picture!=null and picture.get_width()==128 and picture.get_height()==128 and picture==Industry.picture(id),"Bounded cached build card art "+id)
 		check(not Industry.profile(id).is_empty() and not Industry.profession(id).is_empty(),"Actual profile and assigned workplace profession "+id)
+	check_previous_industry(base)
 	var f:=FixtureWorld.new();var stock=Production.new(catalog);var owner=make(f,stock)
 	var research:=Research.new();research.bind(owner,catalog,preload("res://game/scripts/independent_session.gd").TECHS)
 	check(owner.research_family("BLD-000312")==owner.research_family("BLD-000075") and not owner.research_family("BLD-000312").is_empty(),"Barley mill uses original shared research family")
-	check(research.restore({"schema":1,"earned":60,"spent":0,"last_day":3,"purchased":{},"legacy":[]},3,1,research.starter),"Bounded test fixture earned research points")
+	check(research.restore({"schema":1,"earned":240,"spent":0,"last_day":10,"purchased":{},"legacy":[]},10,10,research.starter),"Bounded test fixture earned research points")
 	# Advance owner and stock to matching day before actual construction.
-	check(advance(owner,3,32),"Fixture day synchronized")
+	check(advance(owner,10,32),"Fixture day synchronized")
 	var wood:=test_workplace(owner,stock,research,"BLD-000146","split_oak_branch","",100.0,"Stone Age")
 	var grain:=test_workplace(owner,stock,research,"BLD-000312","mill_barley","mill_bread_wheat",200.0,"Neolithic")
 	var geology:=test_workplace(owner,stock,research,"BLD-001714","starter_hand_grade_river_gravel","porridge_barley",300.0,"Stone Age")
-	check(not wood.is_empty() and not grain.is_empty() and not geology.is_empty(),"Wood, food, geology routes actually constructed and processed")
+	var seed:=test_workplace(owner,stock,research,"BLD-000042","city_seed_sort_pigeon_pea_pod","mill_barley",400.0,"Neolithic")
+	var saw:=test_workplace(owner,stock,research,"BLD-000134","city_134_manual_oak_log","plank_oak_log",500.0,"Industrial")
+	var ore:=test_workplace(owner,stock,research,"BLD-000191","city_sort_hematite","city_sort_chalcopyrite_invalid",600.0,"Industrial")
+	check(not wood.is_empty() and not grain.is_empty() and not geology.is_empty() and not seed.is_empty() and not saw.is_empty() and not ore.is_empty(),"Wood, food, geology, seed, manual board and mineral routes actually constructed and processed")
+	check(stock.available("oak_plank")>0 and stock.available("hematite_concentrate")>0 and stock.available("hematite_tailings")>0,"Actual new manual and ore recipes produce existing stock IDs")
 	print("CITY_INDUSTRY_QA checks=",tested," failures=",failed," buildings=",Industry.IDS.size()," unique_recipes=",unique_recipes.size()," max_triangles=",max_triangles)
 	quit(1 if failed else 0)

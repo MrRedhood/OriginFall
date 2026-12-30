@@ -14,6 +14,8 @@ const CLINIC:="BLD-910003"
 const HOSPITAL:="PBL-000039"
 const SPECS:={
 	CLINIC:{"name":"Starter Clinic","tier":"clinic","research":"research.medicine_novice","seats":4,"relief":2,"inputs":{"plantain_leaf":1}},
+	"BLD-000801":{"name":"Herbal Care Shelter","tier":"clinic","research":"research.medicine_novice","seats":4,"relief":2,"inputs":{"plantain_leaf":1}},
+	"BLD-000811":{"name":"Herbal Care Clinic","tier":"clinic","research":"research.medicine_novice","seats":4,"relief":2,"inputs":{"plantain_leaf":1}},
 	HOSPITAL:{"name":"General Hospital","tier":"hospital","research":"research.medicine_advanced","seats":6,"relief":3,"inputs":{"plantain_leaf":1,"linen_cloth":1}}
 }
 var _world
@@ -60,7 +62,9 @@ func _record(visits:Array)->Dictionary:
 	return out
 func _requirements(record:Dictionary)->Dictionary:
 	var out:Dictionary={}
-	for id in SPECS:
+	# A day's aggregate is keyed by service tier, not by visual blueprint.
+	# Multiple real clinic variants never multiply a single visit's supply debit.
+	for id in [CLINIC,HOSPITAL]:
 		var spec:Dictionary=SPECS[id]
 		var count:=int(record.get(spec.tier,0))
 		if count<=0:continue

@@ -121,7 +121,8 @@ func initialize(w,plant_engine=null,life_engine=null,synthetic:bool=false)->bool
 	var life_data=JSON.parse_string(life_text)
 	if lifecycle==null or not life_data is Dictionary:return false
 	if V1Roster.applies(world):
-		var policy:=V1Roster.read_fauna(profiles,variant_records,life_data)
+		var revision:int=world.fauna_revision() if world.has_method("fauna_revision") and world.virtual_contract()=="originfall.virtual_square.v2" else 0
+		var policy:=V1Roster.read_fauna(profiles,variant_records,life_data,revision)
 		if not policy.ok:return false
 		v1_roster_digest=policy.digest;_v1_spawn_ids=policy.spawn_ids;_v1_allowed_models=policy.allowed_models
 	return bool(lifecycle.configure(data,life_data,overlay).get("ok",false))

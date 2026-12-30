@@ -23798,7 +23798,40 @@
     "BLD-000662": "Lake Treatment Works",
     "BLD-000121": "Primitive Wood Gathering Camp",
     "BLD-000130": "Forest Fruit and Nut Gathering Hut",
-    "BLD-000162": "River Pebble Collection Station"
+    "BLD-000162": "River Pebble Collection Station",
+    "BLD-000042": "Seed Sorting Hut",
+    "BLD-000063": "Fish Smoking Hut",
+    "BLD-000110": "Fish Smoking House",
+    "BLD-000087": "Fat-Rendering Hut",
+    "BLD-000107": "Honey Extraction Hut",
+    "BLD-000108": "Beeswax Workshop",
+    "BLD-000134": "Hand-Sawing Workshop",
+    "BLD-000135": "Pit-Sawing Station",
+    "BLD-000191": "Ore Sorting Shelter",
+    "BLD-000301": "Wheat Cleaning Mill",
+    "BLD-000303": "Rye Cleaning Mill",
+    "BLD-000304": "Oat Cleaning Mill",
+    "BLD-000308": "Sorghum Cleaning Mill",
+    "BLD-000330": "Cassava Fermentation House",
+    "BLD-000334": "Oat Baking House",
+    "BLD-000335": "Rice Baking House",
+    "BLD-000336": "Maize Baking House",
+    "BLD-000338": "Sorghum Baking House",
+    "BLD-000340": "Cassava Baking House",
+    "BLD-000364": "Pig Preservation House",
+    "BLD-000394": "Pig Byproduct Workshop",
+    "BLD-000399": "Rabbit Byproduct Workshop",
+    "BLD-000400": "Camel Byproduct Workshop",
+    "BLD-000461": "Oak Drying House",
+    "BLD-000462": "Pine Drying House",
+    "BLD-000463": "Birch Drying House",
+    "BLD-000464": "Bamboo Drying House",
+    "BLD-000465": "Cedar Drying House",
+    "BLD-000466": "Teak Drying House",
+    "BLD-000468": "Willow Drying House",
+    "BLD-001711": "Flint Nodules Material Grading Yard",
+    "BLD-001712": "Chert Pebbles Material Grading Yard",
+    "BLD-001786": "Wild Mushrooms Wild Product Drying Hut"
   },
   "workstation_sources": {
     "BLD-000133": "docs/assets/asset_status.md",
@@ -23880,7 +23913,40 @@
     "BLD-000662": "docs/assets/asset_status.md",
     "BLD-000121": "docs/assets/asset_status.md",
     "BLD-000130": "docs/assets/asset_status.md",
-    "BLD-000162": "docs/buildings/originfall_buildings_batch_005.md"
+    "BLD-000162": "docs/buildings/originfall_buildings_batch_005.md",
+    "BLD-000042": "assets/qa/early_agriculture_005_manifest.json",
+    "BLD-000063": "assets/qa/early_fishing_007_manifest.json",
+    "BLD-000110": "assets/qa/dairy_food_011_manifest.json",
+    "BLD-000087": "assets/qa/animal_processing_009_manifest.json",
+    "BLD-000107": "assets/qa/dairy_food_011_manifest.json",
+    "BLD-000108": "assets/qa/dairy_food_011_manifest.json",
+    "BLD-000134": "assets/qa/timber_sawmills_014_manifest.json",
+    "BLD-000135": "assets/qa/timber_sawmills_014_manifest.json",
+    "BLD-000191": "assets/qa/mineral_workshops_020_manifest.json",
+    "BLD-000301": "assets/qa/grain_cleaning_mills_031_manifest.json",
+    "BLD-000303": "assets/qa/grain_cleaning_mills_031_manifest.json",
+    "BLD-000304": "assets/qa/grain_cleaning_mills_031_manifest.json",
+    "BLD-000308": "assets/qa/grain_cleaning_mills_031_manifest.json",
+    "BLD-000330": "assets/qa/fermentation_houses_033_manifest.json",
+    "BLD-000334": "assets/qa/crop_baking_houses_034_manifest.json",
+    "BLD-000335": "assets/qa/crop_baking_houses_034_manifest.json",
+    "BLD-000336": "assets/qa/crop_baking_houses_034_manifest.json",
+    "BLD-000338": "assets/qa/crop_baking_houses_034_manifest.json",
+    "BLD-000340": "assets/qa/crop_baking_houses_034_manifest.json",
+    "BLD-000364": "assets/qa/animal_preservation_houses_037_manifest.json",
+    "BLD-000394": "assets/qa/animal_byproduct_workshops_040_manifest.json",
+    "BLD-000399": "assets/qa/animal_byproduct_workshops_040_manifest.json",
+    "BLD-000400": "assets/qa/animal_byproduct_workshops_040_manifest.json",
+    "BLD-000461": "assets/qa/wood_drying_houses_047_manifest.json",
+    "BLD-000462": "assets/qa/wood_drying_houses_047_manifest.json",
+    "BLD-000463": "assets/qa/wood_drying_houses_047_manifest.json",
+    "BLD-000464": "assets/qa/wood_drying_houses_047_manifest.json",
+    "BLD-000465": "assets/qa/wood_drying_houses_047_manifest.json",
+    "BLD-000466": "assets/qa/wood_drying_houses_047_manifest.json",
+    "BLD-000468": "assets/qa/wood_drying_houses_047_manifest.json",
+    "BLD-001711": "assets/qa/material_grading_yard_172_manifest.json",
+    "BLD-001712": "assets/qa/material_grading_yard_172_manifest.json",
+    "BLD-001786": "assets/qa/wild_product_drying_hut_179_manifest.json"
   },
   "technologies": {
     "wood.basic": "Wood / Basic",
@@ -33051,12 +33117,2277 @@
       "min_hours": 8,
       "labor_hours": 4,
       "max_workers": 1
+    },
+    {
+      "id": "city_seed_sort_elderberry",
+      "name": "Sort Elderberry seed",
+      "inputs": {
+        "elderberry": 10
+      },
+      "outputs": {
+        "elderberry_seed": 3
+      },
+      "loss_units": 7,
+      "era": "Neolithic",
+      "tech": "food.prepare",
+      "workstation": "BLD-000042",
+      "min_hours": 6,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_seed_sort_pigeon_pea_pod",
+      "name": "Sort Pigeon pea seed",
+      "inputs": {
+        "pigeon_pea_pod": 10
+      },
+      "outputs": {
+        "pigeon_pea_seed": 3
+      },
+      "loss_units": 7,
+      "era": "Neolithic",
+      "tech": "food.prepare",
+      "workstation": "BLD-000042",
+      "min_hours": 6,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_seed_sort_adzuki_bean_pod",
+      "name": "Sort Adzuki bean seed",
+      "inputs": {
+        "adzuki_bean_pod": 10
+      },
+      "outputs": {
+        "adzuki_bean_seed": 3
+      },
+      "loss_units": 7,
+      "era": "Neolithic",
+      "tech": "food.prepare",
+      "workstation": "BLD-000042",
+      "min_hours": 6,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_seed_sort_fava_bean_pod",
+      "name": "Sort Fava bean seed",
+      "inputs": {
+        "fava_bean_pod": 10
+      },
+      "outputs": {
+        "fava_bean_seed": 3
+      },
+      "loss_units": 7,
+      "era": "Neolithic",
+      "tech": "food.prepare",
+      "workstation": "BLD-000042",
+      "min_hours": 6,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_seed_sort_cardamom_pod",
+      "name": "Sort Cardamom seed",
+      "inputs": {
+        "cardamom_pod": 10
+      },
+      "outputs": {
+        "cardamom_seed": 3
+      },
+      "loss_units": 7,
+      "era": "Neolithic",
+      "tech": "food.prepare",
+      "workstation": "BLD-000042",
+      "min_hours": 6,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_seed_sort_paprika_pepper_fruit",
+      "name": "Sort Paprika pepper seed",
+      "inputs": {
+        "paprika_pepper_fruit": 10
+      },
+      "outputs": {
+        "paprika_pepper_seed": 3
+      },
+      "loss_units": 7,
+      "era": "Neolithic",
+      "tech": "food.prepare",
+      "workstation": "BLD-000042",
+      "min_hours": 6,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_seed_sort_cayenne_pepper_fruit",
+      "name": "Sort Cayenne pepper seed",
+      "inputs": {
+        "cayenne_pepper_fruit": 10
+      },
+      "outputs": {
+        "cayenne_pepper_seed": 3
+      },
+      "loss_units": 7,
+      "era": "Neolithic",
+      "tech": "food.prepare",
+      "workstation": "BLD-000042",
+      "min_hours": 6,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_seed_sort_vanilla_orchid_pod",
+      "name": "Sort Vanilla orchid seed",
+      "inputs": {
+        "vanilla_orchid_pod": 10
+      },
+      "outputs": {
+        "vanilla_orchid_seed": 3
+      },
+      "loss_units": 7,
+      "era": "Neolithic",
+      "tech": "food.prepare",
+      "workstation": "BLD-000042",
+      "min_hours": 6,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_seed_sort_moringa_pod",
+      "name": "Sort Moringa seed",
+      "inputs": {
+        "moringa_pod": 10
+      },
+      "outputs": {
+        "moringa_seed": 3
+      },
+      "loss_units": 7,
+      "era": "Neolithic",
+      "tech": "food.prepare",
+      "workstation": "BLD-000042",
+      "min_hours": 6,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_63_smoke_common_carp_meat",
+      "name": "Preserve Common carp meat as dried fish",
+      "inputs": {
+        "common_carp_meat": 10,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dried_fish": 6
+      },
+      "loss_units": 6,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000063",
+      "min_hours": 12,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_63_smoke_rainbow_trout_meat",
+      "name": "Preserve Rainbow trout meat as dried fish",
+      "inputs": {
+        "rainbow_trout_meat": 10,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dried_fish": 6
+      },
+      "loss_units": 6,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000063",
+      "min_hours": 12,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_63_smoke_atlantic_cod_meat",
+      "name": "Preserve Atlantic cod meat as dried fish",
+      "inputs": {
+        "atlantic_cod_meat": 10,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dried_fish": 6
+      },
+      "loss_units": 6,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000063",
+      "min_hours": 12,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_63_smoke_atlantic_salmon_meat",
+      "name": "Preserve Atlantic salmon meat as dried fish",
+      "inputs": {
+        "atlantic_salmon_meat": 10,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dried_fish": 6
+      },
+      "loss_units": 6,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000063",
+      "min_hours": 12,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_63_smoke_nile_tilapia_meat",
+      "name": "Preserve Nile tilapia meat as dried fish",
+      "inputs": {
+        "nile_tilapia_meat": 10,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dried_fish": 6
+      },
+      "loss_units": 6,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000063",
+      "min_hours": 12,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_110_smoke_european_perch_meat",
+      "name": "Preserve European perch meat as dried fish",
+      "inputs": {
+        "european_perch_meat": 10,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dried_fish": 6
+      },
+      "loss_units": 6,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000110",
+      "min_hours": 12,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_110_smoke_european_sardine_meat",
+      "name": "Preserve European sardine meat as dried fish",
+      "inputs": {
+        "european_sardine_meat": 10,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dried_fish": 6
+      },
+      "loss_units": 6,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000110",
+      "min_hours": 12,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_110_smoke_european_eel_meat",
+      "name": "Preserve European eel meat as dried fish",
+      "inputs": {
+        "european_eel_meat": 10,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dried_fish": 6
+      },
+      "loss_units": 6,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000110",
+      "min_hours": 12,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_110_smoke_channel_catfish_meat",
+      "name": "Preserve Channel catfish meat as dried fish",
+      "inputs": {
+        "channel_catfish_meat": 10,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dried_fish": 6
+      },
+      "loss_units": 6,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000110",
+      "min_hours": 12,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_110_smoke_silver_carp_meat",
+      "name": "Preserve Silver carp meat as dried fish",
+      "inputs": {
+        "silver_carp_meat": 10,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dried_fish": 6
+      },
+      "loss_units": 6,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000110",
+      "min_hours": 12,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_boar_rendered_stock",
+      "name": "Prepare rendered wild-boar fat stock",
+      "inputs": {
+        "wild_boar_fat": 10,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "wild_boar_rendered_fat": 7
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.prepare",
+      "workstation": "BLD-000087",
+      "min_hours": 8,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_107_sort_western_honey_bee_honey",
+      "name": "Prepare Honey from Western honey bee honey",
+      "inputs": {
+        "western_honey_bee_honey": 10
+      },
+      "outputs": {
+        "honey": 8
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.prepare",
+      "workstation": "BLD-000107",
+      "min_hours": 8,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_107_sort_eastern_honey_bee_honey",
+      "name": "Prepare Honey from Eastern honey bee honey",
+      "inputs": {
+        "eastern_honey_bee_honey": 10
+      },
+      "outputs": {
+        "honey": 8
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.prepare",
+      "workstation": "BLD-000107",
+      "min_hours": 8,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_107_sort_giant_honey_bee_honey",
+      "name": "Prepare Honey from Giant honey bee honey",
+      "inputs": {
+        "giant_honey_bee_honey": 10
+      },
+      "outputs": {
+        "honey": 8
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.prepare",
+      "workstation": "BLD-000107",
+      "min_hours": 8,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_107_sort_stingless_bee_melipona_honey",
+      "name": "Prepare Honey from Stingless bee melipona honey",
+      "inputs": {
+        "stingless_bee_melipona_honey": 10
+      },
+      "outputs": {
+        "honey": 8
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.prepare",
+      "workstation": "BLD-000107",
+      "min_hours": 8,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_108_sort_western_honey_bee_wax",
+      "name": "Prepare Beeswax from Western honey bee wax",
+      "inputs": {
+        "western_honey_bee_wax": 10
+      },
+      "outputs": {
+        "beeswax": 8
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000108",
+      "min_hours": 8,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_108_sort_eastern_honey_bee_wax",
+      "name": "Prepare Beeswax from Eastern honey bee wax",
+      "inputs": {
+        "eastern_honey_bee_wax": 10
+      },
+      "outputs": {
+        "beeswax": 8
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000108",
+      "min_hours": 8,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_108_sort_giant_honey_bee_wax",
+      "name": "Prepare Beeswax from Giant honey bee wax",
+      "inputs": {
+        "giant_honey_bee_wax": 10
+      },
+      "outputs": {
+        "beeswax": 8
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000108",
+      "min_hours": 8,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_134_manual_oak_log",
+      "name": "Manual Oak plank batch from Oak log",
+      "inputs": {
+        "oak_log": 10
+      },
+      "outputs": {
+        "oak_plank": 6
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "wood.sawmill",
+      "workstation": "BLD-000134",
+      "min_hours": 12,
+      "labor_hours": 24,
+      "max_workers": 2
+    },
+    {
+      "id": "city_134_manual_pine_log",
+      "name": "Manual Pine plank batch from Pine log",
+      "inputs": {
+        "pine_log": 10
+      },
+      "outputs": {
+        "pine_plank": 6
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "wood.sawmill",
+      "workstation": "BLD-000134",
+      "min_hours": 12,
+      "labor_hours": 24,
+      "max_workers": 2
+    },
+    {
+      "id": "city_134_manual_english_oak_log",
+      "name": "Manual Oak plank batch from English oak log",
+      "inputs": {
+        "english_oak_log": 10
+      },
+      "outputs": {
+        "oak_plank": 6
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "wood.sawmill",
+      "workstation": "BLD-000134",
+      "min_hours": 12,
+      "labor_hours": 24,
+      "max_workers": 2
+    },
+    {
+      "id": "city_134_manual_scots_pine_log",
+      "name": "Manual Pine plank batch from Scots pine log",
+      "inputs": {
+        "scots_pine_log": 10
+      },
+      "outputs": {
+        "pine_plank": 6
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "wood.sawmill",
+      "workstation": "BLD-000134",
+      "min_hours": 12,
+      "labor_hours": 24,
+      "max_workers": 2
+    },
+    {
+      "id": "city_135_manual_oak_log",
+      "name": "Manual Oak plank batch from Oak log",
+      "inputs": {
+        "oak_log": 10
+      },
+      "outputs": {
+        "oak_plank": 7
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "wood.sawmill",
+      "workstation": "BLD-000135",
+      "min_hours": 16,
+      "labor_hours": 32,
+      "max_workers": 2
+    },
+    {
+      "id": "city_135_manual_pine_log",
+      "name": "Manual Pine plank batch from Pine log",
+      "inputs": {
+        "pine_log": 10
+      },
+      "outputs": {
+        "pine_plank": 7
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "wood.sawmill",
+      "workstation": "BLD-000135",
+      "min_hours": 16,
+      "labor_hours": 32,
+      "max_workers": 2
+    },
+    {
+      "id": "city_135_manual_english_oak_log",
+      "name": "Manual Oak plank batch from English oak log",
+      "inputs": {
+        "english_oak_log": 10
+      },
+      "outputs": {
+        "oak_plank": 7
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "wood.sawmill",
+      "workstation": "BLD-000135",
+      "min_hours": 16,
+      "labor_hours": 32,
+      "max_workers": 2
+    },
+    {
+      "id": "city_135_manual_scots_pine_log",
+      "name": "Manual Pine plank batch from Scots pine log",
+      "inputs": {
+        "scots_pine_log": 10
+      },
+      "outputs": {
+        "pine_plank": 7
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "wood.sawmill",
+      "workstation": "BLD-000135",
+      "min_hours": 16,
+      "labor_hours": 32,
+      "max_workers": 2
+    },
+    {
+      "id": "city_sort_hematite",
+      "name": "Sort owned Hematite ore stock",
+      "inputs": {
+        "hematite_ore": 10
+      },
+      "outputs": {
+        "hematite_concentrate": 6,
+        "hematite_tailings": 3
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000191",
+      "min_hours": 12,
+      "labor_hours": 18,
+      "max_workers": 2
+    },
+    {
+      "id": "city_sort_magnetite",
+      "name": "Sort owned Magnetite ore stock",
+      "inputs": {
+        "magnetite_ore": 10
+      },
+      "outputs": {
+        "magnetite_concentrate": 6,
+        "magnetite_tailings": 3
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000191",
+      "min_hours": 12,
+      "labor_hours": 18,
+      "max_workers": 2
+    },
+    {
+      "id": "city_sort_goethite",
+      "name": "Sort owned Goethite ore stock",
+      "inputs": {
+        "goethite_ore": 10
+      },
+      "outputs": {
+        "goethite_concentrate": 6,
+        "goethite_tailings": 3
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000191",
+      "min_hours": 12,
+      "labor_hours": 18,
+      "max_workers": 2
+    },
+    {
+      "id": "city_sort_siderite",
+      "name": "Sort owned Siderite ore stock",
+      "inputs": {
+        "siderite_ore": 10
+      },
+      "outputs": {
+        "siderite_concentrate": 6,
+        "siderite_tailings": 3
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000191",
+      "min_hours": 12,
+      "labor_hours": 18,
+      "max_workers": 2
+    },
+    {
+      "id": "city_sort_chalcopyrite",
+      "name": "Sort owned Chalcopyrite ore stock",
+      "inputs": {
+        "chalcopyrite_ore": 10
+      },
+      "outputs": {
+        "chalcopyrite_concentrate": 6,
+        "chalcopyrite_tailings": 3
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000191",
+      "min_hours": 12,
+      "labor_hours": 18,
+      "max_workers": 2
+    },
+    {
+      "id": "city_sort_bornite",
+      "name": "Sort owned Bornite ore stock",
+      "inputs": {
+        "bornite_ore": 10
+      },
+      "outputs": {
+        "bornite_concentrate": 6,
+        "bornite_tailings": 3
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000191",
+      "min_hours": 12,
+      "labor_hours": 18,
+      "max_workers": 2
+    },
+    {
+      "id": "city_sort_chalcocite",
+      "name": "Sort owned Chalcocite ore stock",
+      "inputs": {
+        "chalcocite_ore": 10
+      },
+      "outputs": {
+        "chalcocite_concentrate": 6,
+        "chalcocite_tailings": 3
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000191",
+      "min_hours": 12,
+      "labor_hours": 18,
+      "max_workers": 2
+    },
+    {
+      "id": "city_sort_malachite",
+      "name": "Sort owned Malachite ore stock",
+      "inputs": {
+        "malachite_ore": 10
+      },
+      "outputs": {
+        "malachite_concentrate": 6,
+        "malachite_tailings": 3
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000191",
+      "min_hours": 12,
+      "labor_hours": 18,
+      "max_workers": 2
+    },
+    {
+      "id": "city_sort_azurite",
+      "name": "Sort owned Azurite ore stock",
+      "inputs": {
+        "azurite_ore": 10
+      },
+      "outputs": {
+        "azurite_concentrate": 6,
+        "azurite_tailings": 3
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000191",
+      "min_hours": 12,
+      "labor_hours": 18,
+      "max_workers": 2
+    },
+    {
+      "id": "city_sort_cassiterite",
+      "name": "Sort owned Cassiterite ore stock",
+      "inputs": {
+        "cassiterite_ore": 10
+      },
+      "outputs": {
+        "cassiterite_concentrate": 6,
+        "cassiterite_tailings": 3
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000191",
+      "min_hours": 12,
+      "labor_hours": 18,
+      "max_workers": 2
+    },
+    {
+      "id": "city_sort_sphalerite",
+      "name": "Sort owned Sphalerite ore stock",
+      "inputs": {
+        "sphalerite_ore": 10
+      },
+      "outputs": {
+        "sphalerite_concentrate": 6,
+        "sphalerite_tailings": 3
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000191",
+      "min_hours": 12,
+      "labor_hours": 18,
+      "max_workers": 2
+    },
+    {
+      "id": "city_sort_smithsonite",
+      "name": "Sort owned Smithsonite ore stock",
+      "inputs": {
+        "smithsonite_ore": 10
+      },
+      "outputs": {
+        "smithsonite_concentrate": 6,
+        "smithsonite_tailings": 3
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000191",
+      "min_hours": 12,
+      "labor_hours": 18,
+      "max_workers": 2
+    },
+    {
+      "id": "city_sort_gypsum",
+      "name": "Sort owned Gypsum ore stock",
+      "inputs": {
+        "gypsum_ore": 10
+      },
+      "outputs": {
+        "gypsum_concentrate": 6,
+        "gypsum_tailings": 3
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000191",
+      "min_hours": 12,
+      "labor_hours": 18,
+      "max_workers": 2
+    },
+    {
+      "id": "city_sort_kaolinite",
+      "name": "Sort owned Kaolinite ore stock",
+      "inputs": {
+        "kaolinite_ore": 10
+      },
+      "outputs": {
+        "kaolinite_concentrate": 6,
+        "kaolinite_tailings": 3
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000191",
+      "min_hours": 12,
+      "labor_hours": 18,
+      "max_workers": 2
+    },
+    {
+      "id": "city_sort_talc",
+      "name": "Sort owned Talc ore stock",
+      "inputs": {
+        "talc_ore": 10
+      },
+      "outputs": {
+        "talc_concentrate": 6,
+        "talc_tailings": 3
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000191",
+      "min_hours": 12,
+      "labor_hours": 18,
+      "max_workers": 2
+    },
+    {
+      "id": "city_sort_magnesite",
+      "name": "Sort owned Magnesite ore stock",
+      "inputs": {
+        "magnesite_ore": 10
+      },
+      "outputs": {
+        "magnesite_concentrate": 6,
+        "magnesite_tailings": 3
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000191",
+      "min_hours": 12,
+      "labor_hours": 18,
+      "max_workers": 2
+    },
+    {
+      "id": "city_sort_dolomite",
+      "name": "Sort owned Dolomite ore stock",
+      "inputs": {
+        "dolomite_ore": 10
+      },
+      "outputs": {
+        "dolomite_concentrate": 6,
+        "dolomite_tailings": 3
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000191",
+      "min_hours": 12,
+      "labor_hours": 18,
+      "max_workers": 2
+    },
+    {
+      "id": "city_sort_calcite",
+      "name": "Sort owned Calcite ore stock",
+      "inputs": {
+        "calcite_ore": 10
+      },
+      "outputs": {
+        "calcite_concentrate": 6,
+        "calcite_tailings": 3
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000191",
+      "min_hours": 12,
+      "labor_hours": 18,
+      "max_workers": 2
+    },
+    {
+      "id": "city_sort_barite",
+      "name": "Sort owned Barite ore stock",
+      "inputs": {
+        "barite_ore": 10
+      },
+      "outputs": {
+        "barite_concentrate": 6,
+        "barite_tailings": 3
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000191",
+      "min_hours": 12,
+      "labor_hours": 18,
+      "max_workers": 2
+    },
+    {
+      "id": "city_sort_celestine",
+      "name": "Sort owned Celestine ore stock",
+      "inputs": {
+        "celestine_ore": 10
+      },
+      "outputs": {
+        "celestine_concentrate": 6,
+        "celestine_tailings": 3
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000191",
+      "min_hours": 12,
+      "labor_hours": 18,
+      "max_workers": 2
+    },
+    {
+      "id": "city_sort_graphite",
+      "name": "Sort owned Graphite ore stock",
+      "inputs": {
+        "graphite_ore": 10
+      },
+      "outputs": {
+        "graphite_concentrate": 6,
+        "graphite_tailings": 3
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000191",
+      "min_hours": 12,
+      "labor_hours": 18,
+      "max_workers": 2
+    },
+    {
+      "id": "city_clean_einkorn_wheat",
+      "name": "Prepare cleaned Einkorn wheat grain",
+      "inputs": {
+        "einkorn_wheat": 10
+      },
+      "outputs": {
+        "einkorn_wheat_grain": 8,
+        "einkorn_wheat_bran": 1
+      },
+      "loss_units": 1,
+      "era": "Neolithic",
+      "tech": "food.mill",
+      "workstation": "BLD-000301",
+      "min_hours": 4,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_clean_emmer_wheat",
+      "name": "Prepare cleaned Emmer wheat grain",
+      "inputs": {
+        "emmer_wheat": 10
+      },
+      "outputs": {
+        "emmer_wheat_grain": 8,
+        "emmer_wheat_bran": 1
+      },
+      "loss_units": 1,
+      "era": "Neolithic",
+      "tech": "food.mill",
+      "workstation": "BLD-000301",
+      "min_hours": 4,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_clean_durum_wheat",
+      "name": "Prepare cleaned Durum wheat grain",
+      "inputs": {
+        "durum_wheat": 10
+      },
+      "outputs": {
+        "durum_wheat_grain": 8,
+        "durum_wheat_bran": 1
+      },
+      "loss_units": 1,
+      "era": "Neolithic",
+      "tech": "food.mill",
+      "workstation": "BLD-000301",
+      "min_hours": 4,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_clean_bread_wheat",
+      "name": "Prepare cleaned Bread wheat grain",
+      "inputs": {
+        "bread_wheat": 10
+      },
+      "outputs": {
+        "bread_wheat_grain": 8,
+        "bread_wheat_bran": 1
+      },
+      "loss_units": 1,
+      "era": "Neolithic",
+      "tech": "food.mill",
+      "workstation": "BLD-000301",
+      "min_hours": 4,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_clean_rye",
+      "name": "Prepare cleaned Rye grain",
+      "inputs": {
+        "rye": 10
+      },
+      "outputs": {
+        "rye_grain": 8,
+        "rye_bran": 1
+      },
+      "loss_units": 1,
+      "era": "Neolithic",
+      "tech": "food.mill",
+      "workstation": "BLD-000303",
+      "min_hours": 4,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_clean_oats",
+      "name": "Prepare cleaned Oat grain",
+      "inputs": {
+        "oats": 10
+      },
+      "outputs": {
+        "oat_grain": 8,
+        "oat_bran": 1
+      },
+      "loss_units": 1,
+      "era": "Neolithic",
+      "tech": "food.mill",
+      "workstation": "BLD-000304",
+      "min_hours": 4,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_clean_sorghum",
+      "name": "Prepare cleaned Sorghum grain",
+      "inputs": {
+        "sorghum": 10
+      },
+      "outputs": {
+        "sorghum_grain": 8
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.mill",
+      "workstation": "BLD-000308",
+      "min_hours": 4,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_fermented_cassava_stock",
+      "name": "Prepare fermented cassava flour stock",
+      "inputs": {
+        "cassava_root": 10,
+        "spring_water": 2
+      },
+      "outputs": {
+        "fermented_cassava_flour": 6
+      },
+      "loss_units": 6,
+      "era": "Neolithic",
+      "tech": "food.ferment",
+      "workstation": "BLD-000330",
+      "min_hours": 72,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "city_334_bake_oat_groats",
+      "name": "Prepare flatbread from Oat groats",
+      "inputs": {
+        "oat_groats": 8,
+        "spring_water": 3,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "flatbread": 8
+      },
+      "loss_units": 5,
+      "era": "Industrial",
+      "tech": "food.baking",
+      "workstation": "BLD-000334",
+      "min_hours": 5,
+      "labor_hours": 8,
+      "max_workers": 2
+    },
+    {
+      "id": "city_335_bake_wild_rice_flour",
+      "name": "Prepare flatbread from Wild rice flour",
+      "inputs": {
+        "wild_rice_flour": 8,
+        "spring_water": 3,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "flatbread": 8
+      },
+      "loss_units": 5,
+      "era": "Bronze Age",
+      "tech": "food.baking",
+      "workstation": "BLD-000335",
+      "min_hours": 5,
+      "labor_hours": 8,
+      "max_workers": 2
+    },
+    {
+      "id": "city_335_bake_black_rice_flour",
+      "name": "Prepare flatbread from Black rice flour",
+      "inputs": {
+        "black_rice_flour": 8,
+        "spring_water": 3,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "flatbread": 8
+      },
+      "loss_units": 5,
+      "era": "Bronze Age",
+      "tech": "food.baking",
+      "workstation": "BLD-000335",
+      "min_hours": 5,
+      "labor_hours": 8,
+      "max_workers": 2
+    },
+    {
+      "id": "city_335_bake_red_rice_flour",
+      "name": "Prepare flatbread from Red rice flour",
+      "inputs": {
+        "red_rice_flour": 8,
+        "spring_water": 3,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "flatbread": 8
+      },
+      "loss_units": 5,
+      "era": "Bronze Age",
+      "tech": "food.baking",
+      "workstation": "BLD-000335",
+      "min_hours": 5,
+      "labor_hours": 8,
+      "max_workers": 2
+    },
+    {
+      "id": "city_336_bake_maize",
+      "name": "Prepare flatbread from Maize",
+      "inputs": {
+        "maize": 8,
+        "spring_water": 3,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "flatbread": 8
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.baking",
+      "workstation": "BLD-000336",
+      "min_hours": 5,
+      "labor_hours": 8,
+      "max_workers": 2
+    },
+    {
+      "id": "city_338_bake_sorghum_flour",
+      "name": "Prepare flatbread from Sorghum flour",
+      "inputs": {
+        "sorghum_flour": 8,
+        "spring_water": 3,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "flatbread": 8
+      },
+      "loss_units": 5,
+      "era": "Bronze Age",
+      "tech": "food.baking",
+      "workstation": "BLD-000338",
+      "min_hours": 5,
+      "labor_hours": 8,
+      "max_workers": 2
+    },
+    {
+      "id": "city_340_bake_fermented_cassava_flour",
+      "name": "Prepare flatbread from Fermented cassava flour",
+      "inputs": {
+        "fermented_cassava_flour": 8,
+        "spring_water": 3,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "flatbread": 8
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.baking",
+      "workstation": "BLD-000340",
+      "min_hours": 5,
+      "labor_hours": 8,
+      "max_workers": 2
+    },
+    {
+      "id": "city_preserve_domestic_pig_stock",
+      "name": "Prepare smoked pig meat stock",
+      "inputs": {
+        "domestic_pig_meat": 10,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "smoked_meat": 6
+      },
+      "loss_units": 6,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000364",
+      "min_hours": 12,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "city_cord_domestic_pig_hide",
+      "name": "Prepare rawhide cord from Domestic pig hide",
+      "inputs": {
+        "domestic_pig_hide": 10
+      },
+      "outputs": {
+        "rawhide_cord": 6
+      },
+      "loss_units": 4,
+      "era": "Bronze Age",
+      "tech": "fiber.rope",
+      "workstation": "BLD-000394",
+      "min_hours": 8,
+      "labor_hours": 9,
+      "max_workers": 2
+    },
+    {
+      "id": "city_cord_wild_boar_hide",
+      "name": "Prepare rawhide cord from Wild boar hide",
+      "inputs": {
+        "wild_boar_hide": 10
+      },
+      "outputs": {
+        "rawhide_cord": 6
+      },
+      "loss_units": 4,
+      "era": "Bronze Age",
+      "tech": "fiber.rope",
+      "workstation": "BLD-000394",
+      "min_hours": 8,
+      "labor_hours": 9,
+      "max_workers": 2
+    },
+    {
+      "id": "city_cord_domestic_rabbit_hide",
+      "name": "Prepare rawhide cord from Domestic rabbit hide",
+      "inputs": {
+        "domestic_rabbit_hide": 10
+      },
+      "outputs": {
+        "rawhide_cord": 6
+      },
+      "loss_units": 4,
+      "era": "Bronze Age",
+      "tech": "fiber.rope",
+      "workstation": "BLD-000399",
+      "min_hours": 8,
+      "labor_hours": 9,
+      "max_workers": 2
+    },
+    {
+      "id": "city_cord_angora_rabbit_hide",
+      "name": "Prepare rawhide cord from Angora rabbit hide",
+      "inputs": {
+        "angora_rabbit_hide": 10
+      },
+      "outputs": {
+        "rawhide_cord": 6
+      },
+      "loss_units": 4,
+      "era": "Bronze Age",
+      "tech": "fiber.rope",
+      "workstation": "BLD-000399",
+      "min_hours": 8,
+      "labor_hours": 9,
+      "max_workers": 2
+    },
+    {
+      "id": "city_cord_bactrian_camel_hide",
+      "name": "Prepare rawhide cord from Bactrian camel hide",
+      "inputs": {
+        "bactrian_camel_hide": 10
+      },
+      "outputs": {
+        "rawhide_cord": 6
+      },
+      "loss_units": 4,
+      "era": "Bronze Age",
+      "tech": "fiber.rope",
+      "workstation": "BLD-000400",
+      "min_hours": 8,
+      "labor_hours": 9,
+      "max_workers": 2
+    },
+    {
+      "id": "city_cord_dromedary_camel_hide",
+      "name": "Prepare rawhide cord from Dromedary camel hide",
+      "inputs": {
+        "dromedary_camel_hide": 10
+      },
+      "outputs": {
+        "rawhide_cord": 6
+      },
+      "loss_units": 4,
+      "era": "Bronze Age",
+      "tech": "fiber.rope",
+      "workstation": "BLD-000400",
+      "min_hours": 8,
+      "labor_hours": 9,
+      "max_workers": 2
+    },
+    {
+      "id": "city_season_oak_log",
+      "name": "Season Oak log into dry fuelwood",
+      "inputs": {
+        "oak_log": 10
+      },
+      "outputs": {
+        "dry_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "wood.drying",
+      "workstation": "BLD-000461",
+      "min_hours": 72,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "city_season_english_oak_log",
+      "name": "Season English oak log into dry fuelwood",
+      "inputs": {
+        "english_oak_log": 10
+      },
+      "outputs": {
+        "dry_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "wood.drying",
+      "workstation": "BLD-000461",
+      "min_hours": 72,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "city_season_sessile_oak_log",
+      "name": "Season Sessile oak log into dry fuelwood",
+      "inputs": {
+        "sessile_oak_log": 10
+      },
+      "outputs": {
+        "dry_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "wood.drying",
+      "workstation": "BLD-000461",
+      "min_hours": 72,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "city_season_white_oak_log",
+      "name": "Season White oak log into dry fuelwood",
+      "inputs": {
+        "white_oak_log": 10
+      },
+      "outputs": {
+        "dry_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "wood.drying",
+      "workstation": "BLD-000461",
+      "min_hours": 72,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "city_season_northern_red_oak_log",
+      "name": "Season Northern red oak log into dry fuelwood",
+      "inputs": {
+        "northern_red_oak_log": 10
+      },
+      "outputs": {
+        "dry_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "wood.drying",
+      "workstation": "BLD-000461",
+      "min_hours": 72,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "city_season_pine_log",
+      "name": "Season Pine log into dry fuelwood",
+      "inputs": {
+        "pine_log": 10
+      },
+      "outputs": {
+        "dry_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "wood.drying",
+      "workstation": "BLD-000462",
+      "min_hours": 72,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "city_season_scots_pine_log",
+      "name": "Season Scots pine log into dry fuelwood",
+      "inputs": {
+        "scots_pine_log": 10
+      },
+      "outputs": {
+        "dry_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "wood.drying",
+      "workstation": "BLD-000462",
+      "min_hours": 72,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "city_season_eastern_white_pine_log",
+      "name": "Season Eastern white pine log into dry fuelwood",
+      "inputs": {
+        "eastern_white_pine_log": 10
+      },
+      "outputs": {
+        "dry_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "wood.drying",
+      "workstation": "BLD-000462",
+      "min_hours": 72,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "city_season_stone_pine_log",
+      "name": "Season Stone pine log into dry fuelwood",
+      "inputs": {
+        "stone_pine_log": 10
+      },
+      "outputs": {
+        "dry_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "wood.drying",
+      "workstation": "BLD-000462",
+      "min_hours": 72,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "city_season_lodgepole_pine_log",
+      "name": "Season Lodgepole pine log into dry fuelwood",
+      "inputs": {
+        "lodgepole_pine_log": 10
+      },
+      "outputs": {
+        "dry_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "wood.drying",
+      "workstation": "BLD-000462",
+      "min_hours": 72,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "city_season_birch_log",
+      "name": "Season Birch log into dry fuelwood",
+      "inputs": {
+        "birch_log": 10
+      },
+      "outputs": {
+        "dry_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "wood.drying",
+      "workstation": "BLD-000463",
+      "min_hours": 72,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "city_season_silver_birch_log",
+      "name": "Season Silver birch log into dry fuelwood",
+      "inputs": {
+        "silver_birch_log": 10
+      },
+      "outputs": {
+        "dry_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "wood.drying",
+      "workstation": "BLD-000463",
+      "min_hours": 72,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "city_season_paper_birch_log",
+      "name": "Season Paper birch log into dry fuelwood",
+      "inputs": {
+        "paper_birch_log": 10
+      },
+      "outputs": {
+        "dry_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "wood.drying",
+      "workstation": "BLD-000463",
+      "min_hours": 72,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "city_season_bamboo_culm",
+      "name": "Season Bamboo culm into dry fuelwood",
+      "inputs": {
+        "bamboo_culm": 10
+      },
+      "outputs": {
+        "dry_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "wood.drying",
+      "workstation": "BLD-000464",
+      "min_hours": 72,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "city_season_bamboo_moso_culm",
+      "name": "Season Bamboo moso culm into dry fuelwood",
+      "inputs": {
+        "bamboo_moso_culm": 10
+      },
+      "outputs": {
+        "dry_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "wood.drying",
+      "workstation": "BLD-000464",
+      "min_hours": 72,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "city_season_giant_bamboo_culm",
+      "name": "Season Giant bamboo culm into dry fuelwood",
+      "inputs": {
+        "giant_bamboo_culm": 10
+      },
+      "outputs": {
+        "dry_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "wood.drying",
+      "workstation": "BLD-000464",
+      "min_hours": 72,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "city_season_cedar_log",
+      "name": "Season Cedar log into dry fuelwood",
+      "inputs": {
+        "cedar_log": 10
+      },
+      "outputs": {
+        "dry_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "wood.drying",
+      "workstation": "BLD-000465",
+      "min_hours": 72,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "city_season_western_red_cedar_log",
+      "name": "Season Western red cedar log into dry fuelwood",
+      "inputs": {
+        "western_red_cedar_log": 10
+      },
+      "outputs": {
+        "dry_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "wood.drying",
+      "workstation": "BLD-000465",
+      "min_hours": 72,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "city_season_atlas_cedar_log",
+      "name": "Season Atlas cedar log into dry fuelwood",
+      "inputs": {
+        "atlas_cedar_log": 10
+      },
+      "outputs": {
+        "dry_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "wood.drying",
+      "workstation": "BLD-000465",
+      "min_hours": 72,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "city_season_teak_log",
+      "name": "Season Teak log into dry fuelwood",
+      "inputs": {
+        "teak_log": 10
+      },
+      "outputs": {
+        "dry_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "wood.drying",
+      "workstation": "BLD-000466",
+      "min_hours": 72,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "city_season_willow_branch",
+      "name": "Season Willow branch into dry fuelwood",
+      "inputs": {
+        "willow_branch": 10
+      },
+      "outputs": {
+        "dry_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "wood.drying",
+      "workstation": "BLD-000468",
+      "min_hours": 72,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "city_season_white_willow_branch",
+      "name": "Season White willow branch into dry fuelwood",
+      "inputs": {
+        "white_willow_branch": 10
+      },
+      "outputs": {
+        "dry_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "wood.drying",
+      "workstation": "BLD-000468",
+      "min_hours": 72,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "city_season_weeping_willow_branch",
+      "name": "Season Weeping willow branch into dry fuelwood",
+      "inputs": {
+        "weeping_willow_branch": 10
+      },
+      "outputs": {
+        "dry_firewood": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "wood.drying",
+      "workstation": "BLD-000468",
+      "min_hours": 72,
+      "labor_hours": 10,
+      "max_workers": 2
+    },
+    {
+      "id": "city_grade_flint_rough",
+      "name": "Grade owned Flint into rough stock",
+      "inputs": {
+        "flint": 10
+      },
+      "outputs": {
+        "flintstone_rough_block": 8
+      },
+      "loss_units": 2,
+      "era": "Classical",
+      "tech": "stone.cut",
+      "workstation": "BLD-001711",
+      "min_hours": 4,
+      "labor_hours": 7,
+      "max_workers": 2
+    },
+    {
+      "id": "city_grade_chert_rough",
+      "name": "Grade owned Chert into rough stock",
+      "inputs": {
+        "chert": 10
+      },
+      "outputs": {
+        "chert_rough_block": 8
+      },
+      "loss_units": 2,
+      "era": "Classical",
+      "tech": "stone.cut",
+      "workstation": "BLD-001712",
+      "min_hours": 4,
+      "labor_hours": 7,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_shiitake",
+      "name": "Dry owned Shiitake fresh biomass stock",
+      "inputs": {
+        "shiitake_fresh_biomass": 10
+      },
+      "outputs": {
+        "shiitake_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_oyster_mushroom",
+      "name": "Dry owned Oyster mushroom fresh biomass stock",
+      "inputs": {
+        "oyster_mushroom_fresh_biomass": 10
+      },
+      "outputs": {
+        "oyster_mushroom_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_king_oyster_mushroom",
+      "name": "Dry owned King oyster mushroom fresh biomass stock",
+      "inputs": {
+        "king_oyster_mushroom_fresh_biomass": 10
+      },
+      "outputs": {
+        "king_oyster_mushroom_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_enoki",
+      "name": "Dry owned Enoki fresh biomass stock",
+      "inputs": {
+        "enoki_fresh_biomass": 10
+      },
+      "outputs": {
+        "enoki_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_maitake",
+      "name": "Dry owned Maitake fresh biomass stock",
+      "inputs": {
+        "maitake_fresh_biomass": 10
+      },
+      "outputs": {
+        "maitake_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_lion_mane_mushroom",
+      "name": "Dry owned Lion mane mushroom fresh biomass stock",
+      "inputs": {
+        "lion_mane_mushroom_fresh_biomass": 10
+      },
+      "outputs": {
+        "lion_mane_mushroom_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_reishi",
+      "name": "Dry owned Reishi fresh biomass stock",
+      "inputs": {
+        "reishi_fresh_biomass": 10
+      },
+      "outputs": {
+        "reishi_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_turkey_tail",
+      "name": "Dry owned Turkey tail fresh biomass stock",
+      "inputs": {
+        "turkey_tail_fresh_biomass": 10
+      },
+      "outputs": {
+        "turkey_tail_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_chaga",
+      "name": "Dry owned Chaga fresh biomass stock",
+      "inputs": {
+        "chaga_fresh_biomass": 10
+      },
+      "outputs": {
+        "chaga_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_porcini",
+      "name": "Dry owned Porcini fresh biomass stock",
+      "inputs": {
+        "porcini_fresh_biomass": 10
+      },
+      "outputs": {
+        "porcini_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_chanterelle",
+      "name": "Dry owned Chanterelle fresh biomass stock",
+      "inputs": {
+        "chanterelle_fresh_biomass": 10
+      },
+      "outputs": {
+        "chanterelle_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_black_trumpet",
+      "name": "Dry owned Black trumpet fresh biomass stock",
+      "inputs": {
+        "black_trumpet_fresh_biomass": 10
+      },
+      "outputs": {
+        "black_trumpet_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_morel",
+      "name": "Dry owned Morel fresh biomass stock",
+      "inputs": {
+        "morel_fresh_biomass": 10
+      },
+      "outputs": {
+        "morel_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_black_truffle",
+      "name": "Dry owned Black truffle fresh biomass stock",
+      "inputs": {
+        "black_truffle_fresh_biomass": 10
+      },
+      "outputs": {
+        "black_truffle_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_white_truffle",
+      "name": "Dry owned White truffle fresh biomass stock",
+      "inputs": {
+        "white_truffle_fresh_biomass": 10
+      },
+      "outputs": {
+        "white_truffle_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_matsutake",
+      "name": "Dry owned Matsutake fresh biomass stock",
+      "inputs": {
+        "matsutake_fresh_biomass": 10
+      },
+      "outputs": {
+        "matsutake_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_wood_ear",
+      "name": "Dry owned Wood ear fresh biomass stock",
+      "inputs": {
+        "wood_ear_fresh_biomass": 10
+      },
+      "outputs": {
+        "wood_ear_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_blewit",
+      "name": "Dry owned Blewit fresh biomass stock",
+      "inputs": {
+        "blewit_fresh_biomass": 10
+      },
+      "outputs": {
+        "blewit_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_saffron_milk_cap",
+      "name": "Dry owned Saffron milk cap fresh biomass stock",
+      "inputs": {
+        "saffron_milk_cap_fresh_biomass": 10
+      },
+      "outputs": {
+        "saffron_milk_cap_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_hedgehog_mushroom",
+      "name": "Dry owned Hedgehog mushroom fresh biomass stock",
+      "inputs": {
+        "hedgehog_mushroom_fresh_biomass": 10
+      },
+      "outputs": {
+        "hedgehog_mushroom_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_chicken_of_the_woods",
+      "name": "Dry owned Chicken of the woods fresh biomass stock",
+      "inputs": {
+        "chicken_of_the_woods_fresh_biomass": 10
+      },
+      "outputs": {
+        "chicken_of_the_woods_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_cauliflower_mushroom",
+      "name": "Dry owned Cauliflower mushroom fresh biomass stock",
+      "inputs": {
+        "cauliflower_mushroom_fresh_biomass": 10
+      },
+      "outputs": {
+        "cauliflower_mushroom_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_shaggy_mane",
+      "name": "Dry owned Shaggy mane fresh biomass stock",
+      "inputs": {
+        "shaggy_mane_fresh_biomass": 10
+      },
+      "outputs": {
+        "shaggy_mane_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_paddy_straw_mushroom",
+      "name": "Dry owned Paddy straw mushroom fresh biomass stock",
+      "inputs": {
+        "paddy_straw_mushroom_fresh_biomass": 10
+      },
+      "outputs": {
+        "paddy_straw_mushroom_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_nameko",
+      "name": "Dry owned Nameko fresh biomass stock",
+      "inputs": {
+        "nameko_fresh_biomass": 10
+      },
+      "outputs": {
+        "nameko_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_pioppino",
+      "name": "Dry owned Pioppino fresh biomass stock",
+      "inputs": {
+        "pioppino_fresh_biomass": 10
+      },
+      "outputs": {
+        "pioppino_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "city_dry_stock_tremella",
+      "name": "Dry owned Tremella fresh biomass stock",
+      "inputs": {
+        "tremella_fresh_biomass": 10
+      },
+      "outputs": {
+        "tremella_dried_biomass": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-001786",
+      "min_hours": 24,
+      "labor_hours": 5,
+      "max_workers": 2
     }
   ],
   "dependency_report": {
-    "recipe_count": 522,
-    "unique_products": 343,
+    "recipe_count": 652,
+    "unique_products": 426,
     "required_external_stock_ids": [
+      "adzuki_bean_pod",
       "aetherstone",
       "african_mahogany_log",
       "agave_azul_bagasse",
@@ -33064,6 +35395,7 @@
       "aluminum_ingot",
       "amaranth_grain_seed",
       "andesite",
+      "angora_rabbit_hide",
       "anise_seed",
       "anorthosite_rough_block",
       "apple_tree_apple",
@@ -33074,10 +35406,15 @@
       "aspergillus_oryzae_spore_culture",
       "atlantic_cod_meat",
       "atlantic_salmon_meat",
+      "atlas_cedar_log",
       "atlas_moth_cocoon",
       "azolla_fern_biomass",
+      "azurite_ore",
+      "bactrian_camel_hide",
       "ball_clay",
       "bamboo_culm",
+      "bamboo_moso_culm",
+      "barite_ore",
       "barley",
       "basil_leaf",
       "basmati_rice_grain",
@@ -33089,32 +35426,45 @@
       "black_pepper_peppercorn",
       "black_rice_grain",
       "black_tiger_shrimp_meat",
+      "black_truffle_fresh_biomass",
+      "black_trumpet_fresh_biomass",
       "black_walnut_log",
       "blackberry",
       "bladderwrack_frond",
+      "blewit_fresh_biomass",
       "blueberry",
       "boar_hide",
       "boar_meat",
+      "bornite_ore",
       "brazil_nut",
       "bread_wheat",
-      "bread_wheat_grain",
       "breadfruit_tree_log",
       "breccia_rough_block",
       "buckwheat_seed",
       "cabbage",
       "cacao_bean",
+      "calcite_ore",
       "caraway_seed",
+      "cardamom_pod",
       "carrot",
       "cassava_root",
+      "cassiterite_ore",
       "cattle_hide",
       "cattle_manure",
+      "cauliflower_mushroom_fresh_biomass",
       "cayenne_pepper_fruit",
       "cedar_log",
+      "celestine_ore",
+      "chaga_fresh_biomass",
+      "chalcocite_ore",
+      "chalcopyrite_ore",
       "chamomile_flower",
+      "channel_catfish_meat",
       "chanterelle_fresh_biomass",
       "chert",
       "chestnut_log",
       "chicken_meat",
+      "chicken_of_the_woods_fresh_biomass",
       "chickpea_seed",
       "chlorella_biomass",
       "cloudberry",
@@ -33138,27 +35488,35 @@
       "deer_hide",
       "deer_meat",
       "diorite",
+      "dolomite_ore",
       "dolomite_rock",
+      "domestic_pig_hide",
+      "domestic_pig_meat",
+      "domestic_rabbit_hide",
       "domestic_silkworm_cocoon",
+      "dromedary_camel_hide",
       "duckweed_lemna_biomass",
       "dulse_frond",
       "durum_wheat",
-      "durum_wheat_grain",
+      "eastern_honey_bee_honey",
+      "eastern_honey_bee_wax",
       "eastern_white_pine_log",
       "echomoss",
       "einkorn_wheat",
-      "einkorn_wheat_grain",
       "elderberry",
       "elm_log",
       "emmer_wheat",
-      "emmer_wheat_grain",
       "emperor_gum_moth_cocoon",
       "english_oak_log",
+      "enoki_fresh_biomass",
       "eri_silkworm_cocoon",
       "eucheuma_thallus",
       "european_ash_log",
       "european_beech_log",
-      "fava_bean_seed",
+      "european_eel_meat",
+      "european_perch_meat",
+      "european_sardine_meat",
+      "fava_bean_pod",
       "fenugreek_seed",
       "finger_millet_grain",
       "fir_log",
@@ -33171,6 +35529,9 @@
       "galangal_rhizome",
       "garlic",
       "gelidium_thallus",
+      "giant_bamboo_culm",
+      "giant_honey_bee_honey",
+      "giant_honey_bee_wax",
       "giant_kelp_frond",
       "ginger_rhizome",
       "gneiss",
@@ -33178,17 +35539,21 @@
       "goat_manure",
       "goat_meat",
       "goat_milk",
+      "goethite_ore",
       "gracilaria_thallus",
       "granodiorite_rough_block",
+      "graphite_ore",
       "greywacke_rough_block",
       "groundnut_seed",
+      "gypsum_ore",
       "halite",
       "hazel_rod",
       "hazelnut",
+      "hedgehog_mushroom_fresh_biomass",
+      "hematite_ore",
       "hemp_stalk",
       "hickory_nut",
       "holy_basil_leaf",
-      "honey",
       "hornfels_rough_block",
       "ignimbrite_rough_block",
       "irish_moss_thallus",
@@ -33196,6 +35561,7 @@
       "jackfruit_tree_log",
       "jasmine_rice_grain",
       "jute_stalk",
+      "kaolinite_ore",
       "kenaf_stalk",
       "kidney_bean",
       "kimberlite_rough_block",
@@ -33210,34 +35576,44 @@
       "lentil_seed",
       "limestone",
       "lingonberry",
+      "lion_mane_mushroom_fresh_biomass",
       "lodgepole_pine_log",
       "lumicrystal",
       "lupin_seed",
       "macadamia_nut",
+      "magnesite_ore",
+      "magnetite_ore",
       "mahogany_log",
+      "maitake_fresh_biomass",
       "maize",
+      "malachite_ore",
       "mango_tree_mango",
       "maple_log",
       "marble",
+      "matsutake_fresh_biomass",
       "migmatite_rough_block",
       "millet",
+      "morel_fresh_biomass",
+      "moringa_pod",
       "mudstone_rough_block",
       "muga_silkworm_cocoon",
       "mulberry",
       "mung_bean_seed",
       "mustard_seed",
       "mutton",
+      "nameko_fresh_biomass",
       "nigella_seed",
       "nile_tilapia_meat",
       "nori_laver_blade",
       "northern_red_oak_log",
       "oak_branch",
       "oak_log",
-      "oat_grain",
       "oats",
       "oolitic_limestone_rough_block",
       "oregano_leaf",
       "oyster_mushroom_fresh_biomass",
+      "paddy_straw_mushroom_fresh_biomass",
+      "paper_birch_log",
       "paprika_pepper_fruit",
       "papyrus_stalk",
       "passion_fruit",
@@ -33249,7 +35625,9 @@
       "peridotite_rough_block",
       "phyllite_rough_block",
       "pig_iron",
+      "pigeon_pea_pod",
       "pine_log",
+      "pioppino_fresh_biomass",
       "polyethylene",
       "poplar_log",
       "porcini_fresh_biomass",
@@ -33267,6 +35645,7 @@
       "red_rice_grain",
       "refined_copper",
       "reindeer_meat",
+      "reishi_fresh_biomass",
       "rhizopus_oligosporus_spore_culture",
       "rhyolite",
       "river_freshwater",
@@ -33276,8 +35655,8 @@
       "rose_hip",
       "rosemary_leaf",
       "rye",
-      "rye_grain",
       "safflower_seed",
+      "saffron_milk_cap_fresh_biomass",
       "sage_leaf",
       "sargassum_frond",
       "schist",
@@ -33289,35 +35668,41 @@
       "serpentinite",
       "sesame_seed",
       "sessile_oak_log",
+      "shaggy_mane_fresh_biomass",
       "sheep_manure",
       "sheep_milk",
       "sheep_wool",
       "sheepskin",
       "shiitake_fresh_biomass",
+      "siderite_ore",
       "silicon_wafer",
       "silkworm_cocoon",
       "siltstone_rough_block",
       "silver_birch_log",
+      "silver_carp_meat",
       "sisal_leaf",
       "slaked_lime",
       "sloe",
+      "smithsonite_ore",
       "soapstone",
       "sodium_carbonate",
       "sorghum",
-      "sorghum_grain",
       "sorghum_stalk",
       "soybean_seed",
       "spearmint_leaf",
       "spelt_wheat_grain",
+      "sphalerite_ore",
       "spirulina_biomass",
       "spring_water",
       "spruce_log",
+      "stingless_bee_melipona_honey",
       "stone_pine_log",
       "sugar_beet_root",
       "sugar_kelp_frond",
       "sugarcane_stalk",
       "sunflower_seed",
       "sweet_potato_tuber",
+      "talc_ore",
       "tamarind_pod",
       "taro_corm",
       "teak_log",
@@ -33326,27 +35711,38 @@
       "tin_ingot",
       "trachyte_rough_block",
       "travertine_rough_block",
+      "tremella_fresh_biomass",
       "tufa_rough_block",
       "tuff",
+      "turkey_tail_fresh_biomass",
       "turmeric_rhizome",
       "turnip",
       "tussar_silkworm_cocoon",
       "urad_bean_seed",
+      "vanilla_orchid_pod",
       "vetiver_root",
       "wakame_blade",
       "walnut",
       "water_chestnut_corm",
       "water_hyacinth_biomass",
+      "weeping_willow_branch",
+      "western_honey_bee_honey",
+      "western_honey_bee_wax",
       "western_red_cedar_log",
       "white_oak_log",
+      "white_truffle_fresh_biomass",
+      "white_willow_branch",
       "whiteleg_shrimp_meat",
       "wild_apple",
       "wild_bird_meat",
+      "wild_boar_fat",
+      "wild_boar_hide",
       "wild_fig",
       "wild_pear",
       "wild_rice_grain",
       "wild_strawberry",
       "willow_branch",
+      "wood_ear_fresh_biomass",
       "yam_tuber",
       "yogurt_culture",
       "zinc_ingot"
@@ -33488,6 +35884,6 @@
       }
     ],
     "cycles": [],
-    "uncovered_resource_count": 2027
+    "uncovered_resource_count": 1944
   }
 }

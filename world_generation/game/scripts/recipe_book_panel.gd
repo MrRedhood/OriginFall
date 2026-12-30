@@ -28,6 +28,14 @@ var _wildlife_rows:Callable
 var era_filter:OptionButton
 var station_filter:OptionButton
 var category_filter:OptionButton
+var connection_filter:OptionButton
+var _connection_row:HBoxContainer
+var _asset_link_row:HBoxContainer
+var _asset_resource_picker:OptionButton
+var _asset_resource_button:Button
+var _asset_build_button:Button
+signal asset_build_requested(asset_id:String)
+
 var _asset_group:=""
 var _asset_group_scroll:ScrollContainer
 var _asset_group_buttons:Array[Button]=[]
@@ -140,7 +148,9 @@ func enable_asset_group_icons()->void:
 
 func open_asset_browser()->void:
 	if not ready_ui:return
-	mode.select(2);search.text="";_ensure_rows(2);_select_asset_group("All");show()
+	mode.select(2);search.text="";_ensure_rows(2)
+	if is_instance_valid(connection_filter):connection_filter.select(0)
+	_select_asset_group("All");show()
 
 func _select_asset_group(group:String)->void:
 	if group not in AssetGroups.GROUPS:return
@@ -170,7 +180,12 @@ func _ready()->void:
 	workflow_row=HBoxContainer.new();col.add_child(workflow_row)
 	era_filter=OptionButton.new();era_filter.fit_to_longest_item=false;era_filter.custom_minimum_size=Vector2(0,40);era_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;era_filter.clip_text=true;workflow_row.add_child(era_filter);era_filter.item_selected.connect(func(_i):_filter())
 	station_filter=OptionButton.new();station_filter.fit_to_longest_item=false;station_filter.custom_minimum_size=Vector2(0,40);station_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;station_filter.clip_text=true;workflow_row.add_child(station_filter);station_filter.item_selected.connect(func(_i):_filter())
-	category_filter=OptionButton.new();category_filter.name="AssetCategory";category_filter.fit_to_longest_item=false;category_filter.clip_text=true;category_filter.custom_minimum_size=Vector2(0,44);col.add_child(category_filter);category_filter.item_selected.connect(func(_i):_asset_group="";_filter());category_filter.hide()
+	_connection_row=HBoxContainer.new();col.add_child(_connection_row)
+	category_filter=OptionButton.new();category_filter.name="AssetCategory";category_filter.fit_to_longest_item=false;category_filter.clip_text=true;category_filter.custom_minimum_size=Vector2(0,44);category_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_connection_row.add_child(category_filter);category_filter.item_selected.connect(func(_i):_asset_group="";_filter())
+	connection_filter=OptionButton.new();connection_filter.name="AssetGameplayFilter";connection_filter.fit_to_longest_item=false;connection_filter.clip_text=true;connection_filter.custom_minimum_size=Vector2(0,44);connection_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_connection_row.add_child(connection_filter)
+	for key in ["","build","living","stock","reference"]:connection_filter.add_item("All connections" if key.is_empty() else preload("res://game/scripts/asset_connections.gd").KINDS[key]);connection_filter.set_item_metadata(connection_filter.item_count-1,key)
+	connection_filter.item_selected.connect(func(_i):_filter())
+	_connection_row.hide()
 	_asset_group_scroll=ScrollContainer.new();_asset_group_scroll.name="AssetGroupIcons";_asset_group_scroll.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;_asset_group_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_AUTO;_asset_group_scroll.custom_minimum_size.y=58;col.add_child(_asset_group_scroll)
 	var groups:=HBoxContainer.new();_asset_group_scroll.add_child(groups)
 	for group in AssetGroups.GROUPS:
@@ -183,6 +198,15 @@ func _ready()->void:
 	next=Button.new();next.text="Next";next.custom_minimum_size=Vector2(74,36);pages.add_child(next);next.pressed.connect(func():_page+=1;_render_page())
 	icon=TextureRect.new();icon.custom_minimum_size=Vector2(82,82);icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;col.add_child(icon);icon.hide()
 	detail=RichTextLabel.new();detail.bbcode_enabled=false;detail.scroll_active=true;detail.custom_minimum_size=Vector2(0,110);detail.size_flags_vertical=Control.SIZE_EXPAND_FILL;col.add_child(detail)
+	_asset_link_row=HBoxContainer.new();col.add_child(_asset_link_row)
+	_asset_build_button=Button.new();_asset_build_button.name="AssetReviewBlueprint";_asset_build_button.text="Review blueprint";_asset_build_button.custom_minimum_size.y=44;_asset_build_button.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_asset_link_row.add_child(_asset_build_button)
+	_asset_build_button.pressed.connect(func():
+		if not selected_id.is_empty():asset_build_requested.emit(selected_id))
+	_asset_resource_picker=OptionButton.new();_asset_resource_picker.name="AssetStockLinks";_asset_resource_picker.fit_to_longest_item=false;_asset_resource_picker.clip_text=true;_asset_resource_picker.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_asset_link_row.add_child(_asset_resource_picker)
+	_asset_resource_button=Button.new();_asset_resource_button.name="AssetOpenStock";_asset_resource_button.text="Open stock";_asset_resource_button.custom_minimum_size.y=44;_asset_link_row.add_child(_asset_resource_button)
+	_asset_resource_button.pressed.connect(func():
+		if _asset_resource_picker.selected>=0:open_resource_reference(str(_asset_resource_picker.get_selected_metadata())))
+	_asset_link_row.hide()
 	var actions:=HBoxContainer.new();col.add_child(actions)
 	gather_choices=OptionButton.new();gather_choices.fit_to_longest_item=false;gather_choices.clip_text=true;gather_choices.size_flags_horizontal=Control.SIZE_EXPAND_FILL;actions.add_child(gather_choices)
 	gather_button=Button.new();gather_button.text="Find nearby";gather_button.custom_minimum_size=Vector2(0,44);actions.add_child(gather_button);gather_button.pressed.connect(func():
@@ -241,6 +265,7 @@ func set_mobile_touch_style(touch:float,font:int)->void:
 	_touch_style=Vector2(touch,font)
 	var controls:Array=[_close_button,dependency_button,mode,search,era_filter,station_filter,category_filter,prev,next,gather_choices,gather_button,station_choices,station_button]
 	controls.append_array(_asset_group_buttons)
+	controls.append_array([connection_filter,_asset_build_button,_asset_resource_picker,_asset_resource_button])
 	_asset_group_scroll.custom_minimum_size.y=touch+14.0
 	for b in controls:
 		b.custom_minimum_size=Vector2(touch,touch);b.add_theme_font_size_override("font_size",font)
@@ -279,7 +304,11 @@ func _filter()->void:
 	var needle:=search.text.left(160).strip_edges().to_lower();_filtered.clear()
 	_ensure_rows(mode.selected);_needs_filter=false
 	workflow_row.visible=mode.selected==1
-	category_filter.visible=mode.selected==2
+	_connection_row.visible=mode.selected==2
+	if mode.selected==2 and asset_catalog!=null and asset_catalog.has_method("connection_counts"):
+		var counts:Dictionary=asset_catalog.connection_counts()
+		for i in range(1,connection_filter.item_count):
+			var key:String=str(connection_filter.get_item_metadata(i));connection_filter.set_item_text(i,preload("res://game/scripts/asset_connections.gd").KINDS[key]+" (%d)"%int(counts.get(key,0)))
 	_asset_group_scroll.visible=mode.selected==2 and _asset_group_icons_enabled
 	for b in _asset_group_buttons:b.set_pressed_no_signal(b.tooltip_text==("All" if _asset_group.is_empty() else _asset_group))
 	if mode.selected==1:
@@ -290,6 +319,7 @@ func _filter()->void:
 	for r in rows:
 		if not category.is_empty() and r.get("category","")!=category:continue
 		if mode.selected==2 and not _asset_group.is_empty() and r.get("group","")!=_asset_group:continue
+		if mode.selected==2 and connection_filter.selected>0 and asset_catalog!=null and asset_catalog.has_method("connection_kind") and asset_catalog.connection_kind(str(r.id))!=str(connection_filter.get_selected_metadata()):continue
 		if needle.is_empty() or r.search.contains(needle):_filtered.append(r)
 	_page=0;_render_page()
 
@@ -327,6 +357,15 @@ func _selected(i:int)->void:
 		var profile:Dictionary=asset_catalog.inspect(selected_id) if asset_catalog!=null else {}
 		if profile.is_empty():detail.text="Asset reference unavailable";return
 		detail.text=ProfilePanel.profile_text(profile)
+		var connection:Dictionary=profile.get("gameplay_connection",{})
+		_asset_build_button.visible=connection.get("kind","")=="build"
+		_asset_resource_picker.clear()
+		for resource in connection.get("resource_ids",[]):
+			if catalog!=null and catalog.has_resource(resource):
+				_asset_resource_picker.add_item(catalog.resource_name(resource));_asset_resource_picker.set_item_metadata(_asset_resource_picker.item_count-1,resource)
+		if _asset_resource_picker.item_count>0:_asset_resource_picker.select(0)
+		_asset_resource_picker.visible=_asset_resource_picker.item_count>0;_asset_resource_button.visible=_asset_resource_picker.visible
+		_asset_link_row.visible=_asset_build_button.visible or _asset_resource_picker.visible
 		_icon_asset_id=selected_id
 		_icon_resources.append(str(profile.get("resource_id","")))
 	elif mode.selected==1:
@@ -376,6 +415,7 @@ func open_asset_reference(id:String)->bool:
 	_leave_dependency(false)
 	mode.select(2);_asset_group="";search.text=id;timer.stop();_ensure_rows(2)
 	if category_filter.item_count>0:category_filter.select(0)
+	if is_instance_valid(connection_filter):connection_filter.select(0)
 	_filter()
 	if not select_reference(id):return false
 	show();return true
@@ -391,6 +431,7 @@ func find_asset_reference(query:String)->int:
 	if not ready_ui:return 0
 	mode.select(2);_asset_group="";search.text=query;_ensure_rows(2)
 	if category_filter.item_count>0:category_filter.select(0)
+	if is_instance_valid(connection_filter):connection_filter.select(0)
 	_filter()
 	return _filtered.size()
 
@@ -411,6 +452,7 @@ func _clear_actions()->void:
 	if gather_choices==null:return
 	gather_choices.clear();gather_button.get_parent().hide()
 	station_choices.clear();station_button.get_parent().hide()
+	if is_instance_valid(_asset_link_row):_asset_link_row.hide()
 
 func _add_gather_choice(id:String)->void:
 	gather_choices.add_item(catalog.resource_name(id))
