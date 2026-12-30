@@ -3,7 +3,7 @@ name: OriginFall coding and mobile UX CI
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, fix/live-placement-tile-quote]
     paths:
       - '.github/workflows/coding-ci.yml'
       - 'world_generation/game/**'
@@ -18,7 +18,7 @@ permissions:
 jobs:
   coding:
     concurrency:
-      group: originfall-coding-fast-main
+      group: originfall-coding-fast-${{ github.ref_name }}
       cancel-in-progress: true
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -94,7 +94,7 @@ jobs:
 
   complete-independent:
     concurrency:
-      group: originfall-coding-full-main
+      group: originfall-coding-full-${{ github.ref_name }}
       cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 85
