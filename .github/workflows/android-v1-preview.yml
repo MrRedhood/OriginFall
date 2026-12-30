@@ -354,7 +354,11 @@ jobs:
           export LIBGL_ALWAYS_SOFTWARE=1
           run_contract tests/verify_v1_fauna_batches.gd V1_FAUNA_BATCH_QA v1-fauna-batches-gles xvfb-run -a "$GODOT_BIN" --audio-driver Dummy
           run_contract game/tests/verify_v1_build_catalog.gd V1_BUILD_CATALOG_QA v1-build-catalog-gles xvfb-run -a "$GODOT_BIN" --audio-driver Dummy
-          run_contract game/tests/verify_city_planning_ui.gd CITY_PLANNING_UI_QA v1-planning-ui-gles xvfb-run -a "$GODOT_BIN" --audio-driver Dummy
+          # The rendered repeat must not load the preceding headless test's save.
+          # Preserve the actual isolated-data guard and all 31 gameplay checks.
+          planning_render=$(mktemp -d "$RUNNER_TEMP/planning-render.XXXXXX")
+          mkdir -p "$planning_render"/{data,cache,config}
+          XDG_DATA_HOME="$planning_render/data" XDG_CACHE_HOME="$planning_render/cache" XDG_CONFIG_HOME="$planning_render/config" run_contract game/tests/verify_city_planning_ui.gd CITY_PLANNING_UI_QA v1-planning-ui-gles xvfb-run -a "$GODOT_BIN" --audio-driver Dummy
           mkdir -p "$RUNNER_TEMP/soak-render-data" "$RUNNER_TEMP/soak-render-cache" "$RUNNER_TEMP/soak-render-config"
           XDG_DATA_HOME="$RUNNER_TEMP/soak-render-data" XDG_CACHE_HOME="$RUNNER_TEMP/soak-render-cache" XDG_CONFIG_HOME="$RUNNER_TEMP/soak-render-config" run_contract tests/verify_virtual_benchmark_soak.gd VIRTUAL_BENCHMARK_SOAK_QA v1-soak-gles xvfb-run -a "$GODOT_BIN" --audio-driver Dummy
           python3 world_generation/tools/test_android_soak_telemetry.py --godot-log "$reports/v1-soak-gles.log" rendered | tee "$reports/v1-soak-gles-wire.log"

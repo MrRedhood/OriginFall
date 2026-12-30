@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "source_commit": "4ed162e9d2c12e569a8c9c0e698a01efa5a66be9",
+  "workflow_run": 52840333478,
+  "artifact_id": 18278991212,
+  "artifact_sha256": "338ccd8d2cfabb2972828589c9bce9b717f9972f14277af1634922989509ffe6",
+  "headless_checks": 31,
+  "headless_failures": 0,
+  "headless_log_sha256": "4566dc2a519da0f38bb3219901e3f27b9ee21dcad29e79f84829116dfe168595",
+  "rendered_log_sha256": "6b94a3155630e4cfe75062769f65ab99558f0c2f9d6cc25341ae8f16e816e612",
+  "rendered_exit_code": 1,
+  "rendered_failure": "FAIL: Test requires isolated data",
+  "root_cause": "Rendered repeat shared user data with preceding headless test using seed 20261227; existing isolation guard aborted before new-world launch.",
+  "correction": "Unique fresh XDG data/cache/config directories only for the rendered planning repeat. No assertions or game logic altered.",
+  "corrected_ci": "pending"
+}
