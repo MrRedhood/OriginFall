@@ -1138,9 +1138,63 @@ func _commit_birth(parent:Dictionary,pr:Dictionary,proposal:Dictionary,day:int)-
 		_add_actor(child);birth_counter+=1;event_counts.births+=int(child.represented_count)
 	return true
 
+# Animal discoveries share the crop search grid, with an independent roll.
+const AnimalSites=preload("res://game/scripts/wild_seed_sites.gd")
+func animal_discovery_site(lat:float,lon:float)->Dictionary:
+	var cell:String=AnimalSites.cell_id(world,lat,lon)
+	if cell.is_empty() or not v1_roster_digest.is_empty():return {}
+	var receipt:="stray:"+cell
+	var roll:=receipt.sha256_text()
+	if roll.substr(0,8).hex_to_int()>=429496730:return {}
+	var parts:=cell.split(":")
+	var edge:float=world.side_length_m-0.5
+	var pt:Array=world.from_global_meters(minf(edge,(int(parts[2])+0.5)*AnimalSites.CELL_M),minf(edge,(int(parts[3])+0.5)*AnimalSites.CELL_M))
+	if pt.size()!=2:return {}
+	var base:Dictionary=world.sample_base(pt[0],pt[1],180)
+	var temp:=float(base.get("temp",-100))
+	var wet:=float(base.get("moisture",0))
+	if base.get("water","")!="none" or int(base.get("ocean",0))>0 or temp< -8 or temp>42 or wet<0.12:return {}
+	# Adult model IDs only. Wetland birds and buffalo need moist sites.
+	var pool:Array=[23,49,51,52]
+	if temp>=0:pool.append_array([1,2,4,5,10,12,24,25,50])
+	if wet>=0.3 and temp>=0:pool.append_array([26,53])
+	if wet>=0.55 and temp>=3:pool.append_array([7,9,13,22])
+	if wet>=0.55 and temp>=15:pool.append(27)
+	if temp>=13:pool.append_array([11,18,19])
+	if temp>=12 and wet<0.5:pool.append_array([20,21])
+	var model:="PAN-%06d"%int(pool[roll.substr(8,8).hex_to_int()%pool.size()])
+	if not profiles.has(model) or profiles[model].management!="managed":return {}
+	return {"receipt":receipt,"model":model,"lat":pt[0],"lon":pt[1]}
+
+func search_wilderness_animals(lat:float,lon:float,day:int,construction)->Dictionary:
+	if AnimalSites.cell_id(world,lat,lon).is_empty() or not AnimalSites.accessible(world,lat,lon,day):
+		return {"ok":false,"reason":"Search dry wilderness in clear weather."}
+	var site:=animal_discovery_site(lat,lon)
+	var seen:=PackedStringArray()
+	var discovered:=""
+	if not site.is_empty() and not managed_receipts.has(site.receipt):
+		if not AnimalSites.accessible(world,site.lat,site.lon,day) or not str(construction.vegetation_occupation(site.lat,site.lon,2.0)).is_empty():
+			return {"ok":false,"reason":"Search open ground away from buildings and deep snow."}
+		var ids:=admit_managed(site.receipt,site.model,site.lat,site.lon,1,0)
+		if ids.is_empty():return {"ok":false,"reason":"Animal capacity reached. Try again later."}
+		discovered=ids[0]
+		seen.append("Found "+str(profiles[site.model].name)+" • now in your care")
+	elif not site.is_empty():seen.append("Animal already discovered here")
+	# Report real live animals from the local spatial index. No wildlife is
+	# regenerated on repeat searches, and wild sightings never grant ownership.
+	var sightings:Array[String]=[]
+	for hit in _nearby({"lat":lat,"lon":lon,"id":""},160.0):
+		var animal:Dictionary=entities[hit.id]
+		if not animal.alive or not str(animal.owner).is_empty():continue
+		sightings.append(hit.id)
+		seen.append("%s • %d m"%[profiles[animal.species_id].name,roundi(hit.distance)])
+		if sightings.size()>=3:break
+	if seen.is_empty():return {"ok":false,"reason":"No tracks nearby. Move to another 32 m search area."}
+	return {"ok":not discovered.is_empty() or not sightings.is_empty(),"reason":"\n".join(seen),"animal_id":discovered,"sightings":sightings}
+
 func admit_managed(receipt:String,model_id:String,lat:float,lon:float,count:int,feed_units:int)->Array[String]:
-	# Explicit validated adapter boundary for future husbandry. No domestic
-	# animal appears in the founder scenario without a stock admission receipt.
+	# Explicit validated adapter boundary for future husbandry. Every domestic
+	# animal requires a unique receipt, including seeded wilderness finds.
 	var result:Array[String]=[]
 	if not _managed_receipt_id(receipt) or managed_receipts.has(receipt) or managed_receipts.size()>=MAX_MANAGED_RECEIPTS or count<1 or count>20 or not _valid_care_integer(feed_units,MAX_MANAGED_VALUE) or not profiles.has(model_id) or not _v1_model_allowed(model_id):return result
 	if not _valid_geo(lat,lon) or managed_counter>MAX_MANAGED_VALUE-count:return result
