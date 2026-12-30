@@ -272,7 +272,7 @@ func discover(lat:float,lon:float,era:String,permitted:bool=false)->Array[Dictio
 					if not d.is_empty():candidates[d.id]=true
 	var ids:=candidates.keys();ids.sort()
 	for id in ids:
-		var q:=quote(id,lat,lon,era,true,crew)
+		var q:=quote(id,lat,lon,era,true)
 		if q.ready:out.append(q)
 	out.sort_custom(func(a,b):return a.distance_m<b.distance_m if a.distance_m!=b.distance_m else a.id<b.id)
 	return out
@@ -339,7 +339,7 @@ func gather(cmd:Dictionary,lat:float,lon:float,era:String,permitted:bool=false,c
 		if prior.source_id!=id or prior.units!=qty:return _fail("Conflicting replay request")
 		var replay:=prior.duplicate(true);replay.ok=true;replay.replayed=true;return replay
 	if receipts.size()>=MAX_RECEIPTS:return _fail("Receipt cap reached")
-	var q:=quote(id,lat,lon,era,true)
+	var q:=quote(id,lat,lon,era,true,crew)
 	if not q.ready:return _fail(q.reason)
 	if qty>q.available:return _fail("Insufficient finite source or destination capacity")
 	if q.kind=="wild_seed" and qty!=q.stock:return _fail("A wilderness seed cache must be collected once as a whole")
