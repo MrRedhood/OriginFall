@@ -376,6 +376,16 @@ func run()->void:
 	check(finance.valid and not finance.active and finance.total==0 and finance.accounts==0 and finance.tax_collected==0,"Real starting guard shifts use resource economy before money research")
 	check(scene._visible_region_status().contains("OriginCoin not yet researched"),"World status displays actual barter economy")
 	var research_view:Dictionary=scene.workshop.research_view()
+	var v2_grants:Dictionary={}
+	var v2_recipes:Dictionary={}
+	var v2_gates:Dictionary={}
+	for family in scene.workshop.research.nodes.values():
+		for grant in family.grants:v2_grants[grant]=true
+		for linked_recipe in family.recipes:v2_recipes[linked_recipe.id]=true
+		for linked_building in family.buildings:v2_gates[linked_building.id]=family.id
+	check(research_view.grant_count==v2_grants.size() and research_view.recipe_count==v2_recipes.size(),"V2 unique grants and recipe links agree with every research family")
+	check(v2_gates==scene.workshop.research.gates and research_view.gated_building_count==v2_gates.size(),"V2 research links agree with construction gate owners")
+	print("ORIGINFALL_V2_LINKS grants=",v2_grants.size()," linked_recipes=",v2_recipes.size()," starter_entries=",scene.workshop.research.starter.size())
 	print("ORIGINFALL_V2_RESEARCH families=",research_view.node_count," branches=",research_view.branch_count," gated_buildings=",scene.workshop.research.gates.size())
 	print("ORIGINFALL_V2_BUILDINGS definitions=",scene.workshop.construction.definitions().size()," added_industry=",Industry.ROWS.size()," warehouse=",Storage.ID)
 	check(scene.workshop.construction.definition(Storage.ID)==Storage.definition(Storage.ID),"Actual city contains original warehouse identity and mechanics")
