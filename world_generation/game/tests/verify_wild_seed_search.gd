@@ -209,6 +209,26 @@ func run()->void:
 		crew_save["view"]=queued_save.view.duplicate(true)
 		ck(ui_session.loose.validate_snapshot(crew_save.loose,crew_save.production,crew_save.ecology),"Crew stock has valid exact receipts")
 		ck(not loaded_order.load_snapshot(JSON.parse_string(JSON.stringify(crew_save,"",true,true))).is_empty(),"Crew stock reload")
+		# Add a synthetic second generation to real family and survival owners
+		# after save QA. No generated residents are written to production saves.
+		var family=ui_session.survival.families
+		var birthday:=18*365+1
+		for n in 100:
+			var new_id:="growth_test_%03d"%n
+			var person:Dictionary=family.people[idle.front()].duplicate(true)
+			person.entity_id=new_id;person.opening_resident=false;person.age_base=0
+			person.birth_day=1;person.age_origin_day=1;person.joined_day=1
+			family.people[new_id]=person
+			ui_session.survival.states[new_id]=ui_session.survival._initial_state()
+		ck(ui_session._idle_searchers(birthday-1,[]).size()==idle.size(),"Children stay out of crews until adulthood")
+		var grown:Array=ui_session._idle_searchers(birthday,[])
+		ck(grown.size()==idle.size()+100 and "growth_test_099" in grown,"All 100 additional adults become eligible on their birthday")
+		ui_session.survival.states["growth_test_000"].profession="Builder"
+		ui_session.survival.states["growth_test_001"].withholding=true
+		ui_session.survival.states["growth_test_002"].death_day=birthday-1
+		var available:Array=ui_session._idle_searchers(birthday,["growth_test_003"])
+		ck(available.size()==grown.size()-4 and "growth_test_099" in available,"Assigned, unavailable, deceased and busy residents stay out")
+		print("GROWN_SEARCH_CREW total=",grown.size()," eligible=",available.size())
 	var legacy:=World.new()
 	ck(legacy.configure_virtual(w.world_seed,Coordinates.LEGACY_SIDE_M) and Sites.cell_id(legacy,0,0).is_empty() and Sites.definition(legacy,id).is_empty(),"V1 map behavior unchanged")
 	print("WILD_SEED_SEARCH_QA checks=",checks," failures=",failures," candidate_cells=2500 suitable=",suitable," discoveries=",hits," resource_types=",stocks.size()," quantity_variants=",quantities.size()," seed_differences=",changes)
