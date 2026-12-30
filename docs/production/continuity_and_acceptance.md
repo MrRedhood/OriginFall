@@ -141,3 +141,7 @@ Use the current survival roster and family age on the shift day, including the e
 ## 2026-12-30 • Search menu availability
 
 Run 67 passed 3,087 wilderness assertions including all 21 species on full packs and both queued and completed stock reloads. One live scene visibility assertion failed during transient view refresh. V2 selection now stays available while the authoritative send guard still checks readiness. Added a 100-resident synthetic growth test.
+
+## 2026-12-30 • Verified growing crews and tap selection
+
+[Run 68](https://github.com/MrRedhood/OriginFall/actions/runs/52711611826) passed 3,090 wilderness checks and 186 virtual game entry checks. Synthetic second generation reached 130 eligible adults. With one each assigned, withheld, deceased and busy, 126 remained eligible. Full-content habitat samples found all 21 domestic species. Tap selection, drag, cancel, queued save, reload, wood and stone receipts verified. Daily simulated shifts, no new walking animation. One active order, one escorted animal at a time. Reduced V1 roster and physical Android performance not validated by this run.
