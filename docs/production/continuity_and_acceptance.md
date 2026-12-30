@@ -113,3 +113,7 @@ Run 63 found nine adult models across seven species. The test pen was initialize
 ## 2026-12-30 • Verified discovery and escort
 
 [Run 64](https://github.com/MrRedhood/OriginFall/actions/runs/52708105021) passed 3,077 checks across 2,500 cells including seed regressions, search without a pen, no available worker, capture, interrupted escort, actual delivery, duplicate rejection and ecology reload. Tests inject a completed 10×10 pasture and pass a real resident ID directly into daily shifts. Full autonomous scheduling, mid-trip save/reload and Android travel visuals remain unverified. [Run 62](https://github.com/MrRedhood/OriginFall/actions/runs/52707036322) separately passed 182 game entry checks. Staged livestock species include sheep, horse, goat, pig, chicken, cattle and duck. Turkey and ostrich require additional roster models.
+
+## 2026-12-30 • Full domestic search pool
+
+Expanded habitat candidates to all 21 domestic species including companion animals. Full packs use the existing managed bindings. Reduced V1 packages remain restricted to their bundled models. Native wilderness roster and digest unchanged. Area selection and crew integration follow.
