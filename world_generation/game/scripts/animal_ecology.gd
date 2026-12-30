@@ -127,10 +127,16 @@ func initialize(w,plant_engine=null,life_engine=null,synthetic:bool=false)->bool
 		v1_roster_digest=policy.digest;_v1_spawn_ids=policy.spawn_ids;_v1_allowed_models=policy.allowed_models
 	return bool(lifecycle.configure(data,life_data,overlay).get("ok",false))
 
+# Additional managed species use the full staged bindings only. Do not add
+# these to the native spawn roster or change old roster digests.
+func _search_model(id:String)->bool:
+	return AnimalSites.enabled(world) and ProjectSettings.get_setting("application/config/v1_content_tier","legacy")!="v1" and profiles.get(id,{}).get("management")=="managed"
+
 func _v1_model_allowed(id:String)->bool:
 	return v1_roster_digest.is_empty() or _v1_allowed_models.has(id)
 
 func _v1_actor_allowed(a:Dictionary)->bool:
+	if str(a.get("owner","")).begins_with("stray:SEED:") and _search_model(str(a.get("species_id",""))) and _search_model(str(a.get("model_id",""))):return true
 	return _v1_model_allowed(str(a.get("species_id",""))) and _v1_model_allowed(str(a.get("model_id","")))
 
 func v1_fauna_policy()->Dictionary:
@@ -1156,14 +1162,14 @@ func animal_discovery_site(lat:float,lon:float)->Dictionary:
 	var wet:=float(base.get("moisture",0))
 	if base.get("water","")!="none" or int(base.get("ocean",0))>0 or temp< -8 or temp>42 or wet<0.12:return {}
 	# Adult model IDs only. Wetland birds and buffalo need moist sites.
-	var pool:Array=[23,51,52]
-	if temp>=0:pool.append_array([1,2,4,5,10,12,24,25])
+	var pool:Array=[23,49,51,52]
+	if temp>=0:pool.append_array([1,2,4,5,10,12,24,25,50])
 	if wet>=0.3 and temp>=0:pool.append_array([26,53])
 	if wet>=0.55 and temp>=3:pool.append_array([7,9,13,22])
 	if wet>=0.55 and temp>=15:pool.append(27)
 	if temp>=13:pool.append_array([11,18,19])
 	if temp>=12 and wet<0.5:pool.append_array([20,21])
-	pool=pool.filter(func(number):return _v1_model_allowed("PAN-%06d"%int(number)))
+	pool=pool.filter(func(number):return _v1_model_allowed("PAN-%06d"%int(number)) or _search_model("PAN-%06d"%int(number)))
 	if pool.is_empty():return {}
 	var model:="PAN-%06d"%int(pool[roll.substr(8,8).hex_to_int()%pool.size()])
 	if not profiles.has(model) or profiles[model].management!="managed":return {}
@@ -1203,7 +1209,7 @@ func admit_managed(receipt:String,model_id:String,lat:float,lon:float,count:int,
 	# Explicit validated adapter boundary for future husbandry. Every domestic
 	# animal requires a unique receipt, including seeded wilderness finds.
 	var result:Array[String]=[]
-	if not _managed_receipt_id(receipt) or managed_receipts.has(receipt) or managed_receipts.size()>=MAX_MANAGED_RECEIPTS or count<1 or count>20 or not _valid_care_integer(feed_units,MAX_MANAGED_VALUE) or not profiles.has(model_id) or not _v1_model_allowed(model_id):return result
+	if not _managed_receipt_id(receipt) or managed_receipts.has(receipt) or managed_receipts.size()>=MAX_MANAGED_RECEIPTS or count<1 or count>20 or not _valid_care_integer(feed_units,MAX_MANAGED_VALUE) or not profiles.has(model_id) or not (_v1_model_allowed(model_id) or (receipt.begins_with("stray:SEED:") and _search_model(model_id))):return result
 	if not _valid_geo(lat,lon) or managed_counter>MAX_MANAGED_VALUE-count:return result
 	var p:Dictionary=profiles[model_id]
 	if p.management!="managed" or entities.size()+count>MAX_ENTITIES:return result
