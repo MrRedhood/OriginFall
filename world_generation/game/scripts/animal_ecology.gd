@@ -1143,7 +1143,7 @@ func _commit_birth(parent:Dictionary,pr:Dictionary,proposal:Dictionary,day:int)-
 const AnimalSites=preload("res://game/scripts/wild_seed_sites.gd")
 func animal_discovery_site(lat:float,lon:float)->Dictionary:
 	var cell:String=AnimalSites.cell_id(world,lat,lon)
-	if cell.is_empty() or not v1_roster_digest.is_empty():return {}
+	if cell.is_empty():return {}
 	var receipt:="stray:"+cell
 	var roll:=receipt.sha256_text()
 	if roll.substr(0,8).hex_to_int()>=429496730:return {}
@@ -1156,13 +1156,15 @@ func animal_discovery_site(lat:float,lon:float)->Dictionary:
 	var wet:=float(base.get("moisture",0))
 	if base.get("water","")!="none" or int(base.get("ocean",0))>0 or temp< -8 or temp>42 or wet<0.12:return {}
 	# Adult model IDs only. Wetland birds and buffalo need moist sites.
-	var pool:Array=[23,49,51,52]
-	if temp>=0:pool.append_array([1,2,4,5,10,12,24,25,50])
+	var pool:Array=[23,51,52]
+	if temp>=0:pool.append_array([1,2,4,5,10,12,24,25])
 	if wet>=0.3 and temp>=0:pool.append_array([26,53])
 	if wet>=0.55 and temp>=3:pool.append_array([7,9,13,22])
 	if wet>=0.55 and temp>=15:pool.append(27)
 	if temp>=13:pool.append_array([11,18,19])
 	if temp>=12 and wet<0.5:pool.append_array([20,21])
+	pool=pool.filter(func(number):return _v1_model_allowed("PAN-%06d"%int(number)))
+	if pool.is_empty():return {}
 	var model:="PAN-%06d"%int(pool[roll.substr(8,8).hex_to_int()%pool.size()])
 	if not profiles.has(model) or profiles[model].management!="managed":return {}
 	return {"receipt":receipt,"model":model,"lat":pt[0],"lon":pt[1]}
