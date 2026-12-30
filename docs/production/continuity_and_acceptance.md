@@ -133,3 +133,7 @@ The V2 Cultivation panel now selects wood, stone, seeds, crops, herbs or domesti
 ## 2026-12-30 • Crew and selection checks
 
 Run 65 confirmed 30 idle adults, 8 branches and 8 cobbles. Corrected the save test to provide the scene-owned camera and regional population. Added coverage for six actions, real terrain tap, preview resize and cancellation. Expanded the distribution test for rare warm habitats.
+
+## 2026-12-30 • Growing search workforce
+
+Use the current survival roster and family age on the shift day, including the exact 18th birthday. Exclude withheld, dead, occupied, assigned and not-yet-joined residents. No opening population or 32-worker cap. Smaller crews cover multiple cells. Extra workers share the same finite sources.
