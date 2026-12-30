@@ -14,6 +14,7 @@ const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const MaterialPlans=preload("res://game/scripts/construction_material_plans.gd")
 ## Scene-independent player interface. Reads copied snapshots, sends commands to
 ## injected authority/dispatcher; does not own inventory, clock or simulation.
+const Bill=preload("res://game/scripts/construction_bill.gd")
 const Coin=preload("res://game/scripts/city_citizen_money.gd")
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 var _plot_anchor:Array=[]
@@ -645,7 +646,15 @@ func update_plot_drag(point:Array)->bool:
 	_plot_geo=[row.lat,row.lon];_plot_width=row.width;_plot_depth=row.depth
 	_orientation_deg=0;_orientation_picker.select(0)
 	_site_label.text="Drag size: %d × %d tiles. Release to assess; no materials spent."%[_plot_width,_plot_depth]
-	_review_card.show_receipt({"name":"Livestock plot","definition_id":_current_def,"status":"Waiting","summary":_site_label.text,"compact_summary":_site_label.text,"full_detail":_site_label.text,"plan":false,"rotate":false,"preview":false}) if _review_mode else null
+	if _review_mode:
+		var ctx:=_ctx()
+		var priced:Dictionary=_authority.placement_definition(_current_def,row.width,row.depth)
+		var upgraded:Dictionary=_authority.upgraded_placement_definition(_current_def,row.width,row.depth,ctx.get("techs",[]))
+		var total:Dictionary={}
+		for stage in upgraded.get("stages",[]):
+			for id in stage.materials:total[id]=int(total.get(id,0))+int(stage.materials[id])
+		var bill:=Bill.lines(total,_production,ctx.get("origincoin",{}),priced)
+		_review_card.show_receipt({"bill":"\n".join(bill),"total_materials":total,"name":priced.get("name","Livestock plot"),"definition_id":_current_def,"status":"Waiting","summary":_site_label.text,"compact_summary":_site_label.text,"full_detail":_site_label.text,"plan":false,"rotate":false,"preview":false})
 	site_preview_changed.emit({"definition_id":_current_def,"lat":row.lat,"lon":row.lon,"width_m":float(row.width),"depth_m":float(row.depth),"orientation_deg":0,"status":"pending","dragging":true,"tile_grid":true,"plot_width":row.width,"plot_depth":row.depth})
 	return true
 func finish_plot_drag(point:Array,cancelled:bool=false)->void:
@@ -1478,7 +1487,12 @@ func _sync_review_card()->void:
 	if not _range_caption.is_empty() and not _preview_cancelled:
 		summary=_range_caption+"\n"+summary
 		compact_summary=_range_caption+"\n"+compact_summary.get_slice("\n",1)
-	_review_card.show_receipt({"name":str(selected.get("name","Choose blueprint")),"status":status,"summary":summary,"compact_summary":compact_summary,"full_detail":_site_label.text,"plan":not _place.disabled and not cautious and not _preview_cancelled,"rotate":not _preview_cancelled and not _current_def.is_empty(),"preview":not _preview_action.disabled,"cancelled":_preview_cancelled,"shortage":shortage.duplicate(),"orientation":_orientation_deg,"definition_id":_current_def,"material_plan":str(a.get("material_plan","standard")),"total_materials":_review_total.duplicate()})
+	var bill:=PackedStringArray()
+	if not _preview_cancelled and not selected.is_empty() and not _review_total.is_empty() and _review_context.get("definition_id")==_current_def:
+		var priced:Dictionary=_authority.placement_definition(_current_def,_plot_width if Plots.is_plot(_current_def) else 0,_plot_depth if Plots.is_plot(_current_def) else 0)
+		bill=Bill.lines(_review_total,_production,coin,priced)
+		bill.append("%d crew-hours · materials consumed by stage"%_review_hours)
+	_review_card.show_receipt({"bill":"\n".join(bill),"name":str(selected.get("name","Choose blueprint")),"status":status,"summary":summary,"compact_summary":compact_summary,"full_detail":_site_label.text,"plan":not _place.disabled and not cautious and not _preview_cancelled,"rotate":not _preview_cancelled and not _current_def.is_empty(),"preview":not _preview_action.disabled,"cancelled":_preview_cancelled,"shortage":shortage.duplicate(),"orientation":_orientation_deg,"definition_id":_current_def,"material_plan":str(a.get("material_plan","standard")),"total_materials":_review_total.duplicate()})
 
 
 func enable_city_style()->void:

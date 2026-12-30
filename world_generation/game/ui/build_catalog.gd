@@ -16,6 +16,7 @@ var progress_key:Array=[]
 var milestone:=""
 var rows:=1
 var tile_height:=112.0
+const Bill=preload("res://game/scripts/construction_bill.gd")
 const Coin=preload("res://game/scripts/city_citizen_money.gd")
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
@@ -31,6 +32,7 @@ const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
+const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
 const PortableCatalog=preload("res://game/scripts/city_portable_shelter_catalog.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
@@ -162,7 +164,7 @@ func configure(parent:Control,owner:Control)->void:
 	all_plans=_button(bar,"All plans",func():
 		if _valid_owner():_refresh_access(true))
 	all_plans.toggle_mode=true
-	all_plans.tooltip_text="Show locked plans. The All category also includes view-only designs."
+	all_plans.tooltip_text="Include locked designs and show their costs and research requirements."
 	all_plans.hide()
 	search=LineEdit.new();search.placeholder_text="Find a building";search.clear_button_enabled=true
 	search.size_flags_horizontal=SIZE_EXPAND_FILL;bar.add_child(search)
@@ -322,7 +324,7 @@ func open()->void:
 		exteriors.clear()
 		var active:Array=[]
 		for d in entries:
-			if Plots.is_plot(str(d.id)) or SafetyBuildings.has(str(d.id)) or TrainingBuildings.has(str(d.id)) or StorageBuildings.has(str(d.id)) or Industry.has(str(d.id)) or ExtraHousing.has(str(d.id)) or CivicVariants.has(str(d.id)) or SpecialStorage.has(str(d.id)) or HaulCatalog.has(str(d.id)) or RecipeVariants.has(str(d.id)) or RawWaterCatalog.has(str(d.id)) or Lights.has(str(d.id)) or HygieneCatalog.has(str(d.id)) or PracticalSchool.has(str(d.id)) or SurfaceCatalog.has(str(d.id)) or SnackCatalog.has(str(d.id)) or MasonryCatalog.has(str(d.id)) or PortableCatalog.has(str(d.id)):active.append(d);continue
+			if Exteriors.has(d.id) or Plots.is_plot(str(d.id)) or SafetyBuildings.has(str(d.id)) or TrainingBuildings.has(str(d.id)) or StorageBuildings.has(str(d.id)) or Industry.has(str(d.id)) or ExtraHousing.has(str(d.id)) or CivicVariants.has(str(d.id)) or SpecialStorage.has(str(d.id)) or HaulCatalog.has(str(d.id)) or RecipeVariants.has(str(d.id)) or RawWaterCatalog.has(str(d.id)) or Lights.has(str(d.id)) or HygieneCatalog.has(str(d.id)) or PracticalSchool.has(str(d.id)) or SurfaceCatalog.has(str(d.id)) or SnackCatalog.has(str(d.id)) or MasonryCatalog.has(str(d.id)) or PortableCatalog.has(str(d.id)):active.append(d);continue
 			if not _v1_rows.has(d.id):continue
 			var row:Dictionary=_v1_rows[d.id]
 			# Manifest metadata augments presentation only. Costs and site
@@ -331,7 +333,7 @@ func open()->void:
 			d["v1_biome"]=row.biome if row.get("biome") is String else "";d["v1_archetype"]=str(row.archetype_id)
 			active.append(d)
 		entries=active
-		if _v1_error.is_empty() and entries.size()-((Plots.IDS.size()+SafetyBuildings.IDS.size()+TrainingBuildings.IDS.size()+1+Industry.ROWS.size()+ExtraHousing.IDS.size()+CivicVariants.IDS.size()+CivicVariants.LEISURE_IDS.size()+CivicVariants.PUBLIC_LEISURE_IDS.size()+SpecialStorage.IDS.size()+HaulCatalog.IDS.size()+RecipeVariants.IDS.size()+RawWaterCatalog.IDS.size()+Lights.IDS.size()+HygieneCatalog.IDS.size()+PracticalSchool.IDS.size()+SpecialStorage.LATE_IDS.size()+SurfaceCatalog.IDS.size()+SnackCatalog.IDS.size()+SnackCatalog.MEAL_IDS.size()+SnackCatalog.SPECIALTY_IDS.size()+MasonryCatalog.IDS.size()+PortableCatalog.IDS.size()) if workshop._authority.has_method("tile_placement_enabled") and workshop._authority.tile_placement_enabled() else 0)!=_v1_rows.size():_v1_error="Some V1 definitions are unavailable in this world"
+		if _v1_error.is_empty() and entries.filter(func(plan):return not plan.has("exterior_style")).size()-((Plots.IDS.size()+SafetyBuildings.IDS.size()+TrainingBuildings.IDS.size()+1+Industry.ROWS.size()+ExtraHousing.IDS.size()+CivicVariants.IDS.size()+CivicVariants.LEISURE_IDS.size()+CivicVariants.PUBLIC_LEISURE_IDS.size()+SpecialStorage.IDS.size()+HaulCatalog.IDS.size()+RecipeVariants.IDS.size()+RawWaterCatalog.IDS.size()+Lights.IDS.size()+HygieneCatalog.IDS.size()+PracticalSchool.IDS.size()+SpecialStorage.LATE_IDS.size()+SurfaceCatalog.IDS.size()+SnackCatalog.IDS.size()+SnackCatalog.MEAL_IDS.size()+SnackCatalog.SPECIALTY_IDS.size()+MasonryCatalog.IDS.size()+PortableCatalog.IDS.size()) if workshop._authority.has_method("tile_placement_enabled") and workshop._authority.tile_placement_enabled() else 0)!=_v1_rows.size():_v1_error="Some V1 definitions are unavailable in this world"
 	else:
 		if workshop._ctx().get("research_enabled",false):exteriors.clear()
 		else:_read_exteriors()
@@ -553,9 +555,7 @@ func _describe()->void:
 	if d.survey_only:
 		rows.append("\nSurvey only · Build in "+d.era)
 		rows.append("Compare nearby homes by straight-line distance. Construction and services are unavailable.")
-		var message:="\n".join(rows)
-		if info.text!=message:info.text=message
-		return
+		rows.append("Future construction costs")
 	if locked.has(d.id):rows.append("Locked · "+locked[d.id])
 	if not milestone.is_empty():rows.append("Next · "+milestone)
 	if d.capacity>0:rows.append("Safety staff capacity  %d"%d.capacity if SafetyBuildings.has(d.id) else ("Planning capacity (minimum plot)  %d"%d.capacity if Plots.is_plot(d.id) else "Capacity  %d"%d.capacity))
@@ -563,9 +563,10 @@ func _describe()->void:
 	if Industry.is_specialized(str(d.id)):
 		rows.append("Occupation: "+Industry.profession(str(d.id)))
 		for recipe in Industry.recipes(str(d.id),workshop._production):rows.append("Produces · "+str(recipe.name))
+	var context:Dictionary=workshop._ctx()
 	var stages:Array=d.stages
 	if workshop._authority.has_method("upgraded_placement_definition") and workshop._authority.tile_placement_enabled():
-		var upgraded:Dictionary=workshop._authority.upgraded_placement_definition(d.id,Plots.minimum(d.id) if Plots.is_plot(d.id) else 0,Plots.minimum(d.id) if Plots.is_plot(d.id) else 0,workshop._ctx().get("techs",[]))
+		var upgraded:Dictionary=workshop._authority.upgraded_placement_definition(d.id,Plots.minimum(d.id) if Plots.is_plot(d.id) else 0,Plots.minimum(d.id) if Plots.is_plot(d.id) else 0,context.get("techs",[]))
 		if not upgraded.is_empty():
 			stages=upgraded.stages
 			var effects:Dictionary=upgraded.get("construction_efficiency",{})
@@ -576,17 +577,13 @@ func _describe()->void:
 		hours+=int(stage.labor_hours)
 		for id in stage.materials:total[id]=int(total.get(id,0))+int(stage.materials[id])
 	rows.append("%d crew-hours"%hours)
-	var coin:Dictionary=workshop._ctx().get("origincoin",{})
-	if coin.get("active",false):
-		var pricing:Dictionary=workshop._authority.placement_definition(d.id,Plots.minimum(d.id) if Plots.is_plot(d.id) else 0,Plots.minimum(d.id) if Plots.is_plot(d.id) else 0)
-		var cost:int=Coin.building_price(pricing)
-		rows.append("%d OriginCoin%s · public budget %d"%[cost," minimum plot" if Plots.is_plot(d.id) else "",int(coin.get("public_balance",0))])
-		rows.append("Pay on placement; real materials and labor still required.")
-
-	rows.append("\nMaterials · standard")
-	for id in total:
-		var missing:=maxi(0,int(total[id])-int(workshop._production.available(id)))
-		rows.append("%s  ×%d%s"%[workshop._production.resource(id).get("name",id),total[id],"  (%d short)"%missing if missing else ""])
+	var size_min:int=Plots.minimum(d.id) if Plots.is_plot(d.id) else 0
+	var price_def:Dictionary=workshop._authority.placement_definition(d.id,size_min,size_min)
+	var bill:=Bill.lines(total,workshop._production,context.get("origincoin",{}),price_def)
+	if size_min>0:bill.insert(0,"%d × %d minimum plot · resize on site"%[size_min,size_min])
+	# Keep costs above long research and service descriptions.
+	for i in bill.size():rows.insert(i+2,bill[i])
+	rows.append("Materials are consumed by stage. Work waits for missing stock.")
 	if not str(d.get("notes","")).is_empty():rows.append("\n"+str(d.notes))
 	var body:="\n".join(rows)
 	if info.text!=body:info.text=body

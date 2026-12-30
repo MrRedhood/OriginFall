@@ -74,6 +74,7 @@ func visual_catalog()->Dictionary:
 		if HaulCatalog.has(str(d.id)):entry["procedural_haul_endpoint"]=true
 		if RecipeVariants.has(str(d.id)):entry["procedural_recipe_variant"]=true
 		if RawWaterCatalog.has(str(d.id)):entry["procedural_raw_water_tank"]=true
+		if d.has("exterior_style"):entry["procedural_exterior"]=true
 		if PortableCatalog.has(str(d.id)):entry["procedural_portable_shelter"]=true
 		if MasonryCatalog.has(str(d.id)):entry["procedural_masonry_workshop"]=true
 		if SnackCatalog.has(str(d.id)):entry["procedural_snack_market"]=true

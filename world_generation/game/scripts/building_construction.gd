@@ -32,6 +32,7 @@ const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const LooseGeometry=preload("res://game/scripts/loose_sources.gd")
 const MaterialPlans=preload("res://game/scripts/construction_material_plans.gd")
+const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
 const PortableCatalog=preload("res://game/scripts/city_portable_shelter_catalog.gd")
 const Portable=preload("res://game/scripts/city_portable_relocation.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
@@ -243,7 +244,7 @@ func _valid_requirements(r,production)->bool:
 
 func _valid_def(r:Dictionary,production)->bool:
 	var id:String=str(r.get("id",""))
-	if (not id.begins_with("BLD-") and not id.begins_with("PBL-") and not Lights.has(id)) or id.length()!=10 or not id.substr(4).is_valid_int() or str(r.get("name","")).is_empty() or str(r.get("era","")) not in ERA_ORDER:return false
+	if (not id.begins_with("BLD-") and not id.begins_with("PBL-") and not Lights.has(id) and not Exteriors.has(id)) or id.length()!=10 or not id.substr(4).is_valid_int() or str(r.get("name","")).is_empty() or str(r.get("era","")) not in ERA_ORDER:return false
 	for k in ["width_m","depth_m","site_width_m","site_depth_m","max_slope_deg"]:
 		if not (r.get(k,null) is int or r.get(k,null) is float) or not is_finite(float(r[k])) or float(r[k])<1 or float(r[k])>2000:return false
 	if float(r.site_width_m)<float(r.width_m) or float(r.site_depth_m)<float(r.depth_m):return false
@@ -264,6 +265,8 @@ func _valid_def(r:Dictionary,production)->bool:
 		if r!=StorageBuildings.definition(id):return false
 	elif Industry.has(id):
 		if r!=Industry.definition(id):return false
+	elif Exteriors.has(id):
+		if not Exteriors.matches(r):return false
 	elif PortableCatalog.has(id):
 		if r!=PortableCatalog.definition(id):return false
 	elif ExtraHousing.has(id):

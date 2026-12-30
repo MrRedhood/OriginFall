@@ -112,6 +112,8 @@ const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
+const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
+const ExteriorArt=preload("res://game/scripts/city_exterior_art.gd")
 const PortableCatalog=preload("res://game/scripts/city_portable_shelter_catalog.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
@@ -153,6 +155,9 @@ static func v1_picture(id:String)->Texture2D:
 	if HaulCatalog.has(id):return HaulCatalog.picture(id)
 	if RecipeVariants.has(id):return RecipeVariants.picture(id)
 	if RawWaterCatalog.has(id):return RawWaterCatalog.picture(id)
+	if Exteriors.has(id):
+		var render:=exterior(Exteriors.cell(id))
+		return render if render!=null else ExteriorArt.icon(id)
 	if PortableCatalog.has(id):return PortableCatalog.picture(id)
 	if MasonryCatalog.has(id):return MasonryCatalog.picture(id)
 	if SnackCatalog.has(id):return SnackCatalog.picture(id)
@@ -183,6 +188,9 @@ static func picture(id:String)->Texture2D:
 	if HaulCatalog.has(id):return HaulCatalog.picture(id)
 	if RecipeVariants.has(id):return RecipeVariants.picture(id)
 	if RawWaterCatalog.has(id):return RawWaterCatalog.picture(id)
+	if Exteriors.has(id):
+		var render:=exterior(Exteriors.cell(id))
+		return render if render!=null else ExteriorArt.icon(id)
 	if PortableCatalog.has(id):return PortableCatalog.picture(id)
 	if MasonryCatalog.has(id):return MasonryCatalog.picture(id)
 	if SnackCatalog.has(id):return SnackCatalog.picture(id)

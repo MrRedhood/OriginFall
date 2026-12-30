@@ -50,12 +50,16 @@ func set_mobile_touch_style(height:float,font:int)->void:
 	_adapt_detail()
 func show_receipt(receipt:Dictionary)->void:
 	if current==receipt and not receipt.is_empty():return
-	if receipt.get("definition_id","")!=current.get("definition_id",""):
+	var changed:bool=receipt.get("definition_id","")!=current.get("definition_id","")
+	if changed:
 		thumb.texture=preload("res://game/ui/colony_art.gd").picture(str(receipt.get("definition_id","")))
 	current=receipt.duplicate(true)
 	cost_label.text=str(receipt.get("summary","Select a building and review the site."))
 	cost_label.tooltip_text=str(receipt.get("full_detail",cost_label.text))
-	full_detail.text=str(receipt.get("full_detail",""))
+	var bill:=str(receipt.get("bill",""))
+	var detail:=(bill+"\n\n" if not bill.is_empty() else "")+str(receipt.get("full_detail",""))
+	if full_detail.text!=detail:full_detail.text=detail
+	if changed:full_detail.scroll_to_line(0)
 	_adapt_detail()
 	rotate_button.disabled=not bool(receipt.get("rotate",false))
 	plan_button.disabled=not bool(receipt.get("plan",false))
@@ -69,10 +73,13 @@ func _adapt_detail()->void:
 	if not is_instance_valid(full_detail):return
 	var wide:=size.y*Geometry.screen_from_local(self).y.length()>=235.0
 	thumb.visible=wide and thumb.texture!=null
-	if full_detail.visible!=wide:
-		full_detail.visible=wide
-		heading.size_flags_vertical=Control.SIZE_FILL if wide else Control.SIZE_EXPAND_FILL
-	var height:=float(_font+6)*(3.0 if wide else 2.0)
+	var show_costs:=wide or not str(current.get("bill","")).is_empty()
+	if full_detail.is_visible()!=show_costs:
+		full_detail.visible=show_costs
+		heading.size_flags_vertical=Control.SIZE_FILL if show_costs else Control.SIZE_EXPAND_FILL
+	var height:=float(_font+6)*(3.0 if wide else (1.0 if show_costs else 2.0))
 	if cost_label.custom_minimum_size.y!=height:cost_label.custom_minimum_size.y=height
 	var caption:=str(current.get("summary" if wide else "compact_summary","Choose a blueprint and review its site."))
+	if show_costs and not wide:
+		caption=str(current.get("status",""))+" · "+caption.get_slice("\n",0)
 	if cost_label.text!=caption:cost_label.text=caption

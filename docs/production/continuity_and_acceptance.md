@@ -171,3 +171,15 @@ Android run 52713768517 staged 166 GLB packs (216,505,532 bytes) and stopped at 
 [Android run 52714649159](https://github.com/MrRedhood/OriginFall/actions/runs/52714649159) passed all five jobs at acc95511. The temporary workflow trigger was restored in 85ac17c1. Export staged 166 packs (216,505,532 GLB bytes). All 21 adult domestic species have near and far rendering coverage.
 
 Four focused suites passed 3,411 checks with zero failures (40 construction, 3,120 wilderness, 15 settler travel/arrival, 236 virtual entry). Emulator smoke tests passed on API 24 and 30 x86_64, API 30 translated ARMv7 and API 35 translated ARM64. These covered game entry, campfire placement, citizens and map input. Travel used a flat Godot fixture. Physical Android travel and frame rate remain unverified.
+
+## 2026-12-30 • V2 exterior construction
+
+Append 1,610 formerly view-only IDs after the 750 specialized plans. All 2,360 appear once in All plans, with existing era and research rules. New costs, dimensions and progression are gameplay estimates by type and age. New Homes support residents. Other additions are buildable exteriors without new service, production, lighting, transport or livestock effects. Keep specialized plans authoritative. Staging now includes 32 existing gallery pages for 1,420 of the additions. The other 190 use isometric part illustrations. New placed models are simplified procedural representations.
+
+## 2026-12-30 • Preview bills
+
+The build browser, locked plans, placement review and live plot drag show quantities across all stages, available stock, shortages and OriginCoin. Barter remains until currency research. Money is debited on successful planning. Materials are reserved and consumed by stage. A paid site waits for unavailable stock. Resizing and material upgrades use authoritative quantities.
+
+## 2026-12-30 • Local construction checks
+
+Godot 4.8 headless against extracted Android runtime resources with edited source scripts passed verify_exterior_costs.gd (5,604 checks, zero failures). Tested 2,360 priced plans, 1,610 new site meshes and fallback pictures, the V1 card filter in V2, locked preview, live 31 × 31 plot bill, insufficient funds, failed overlap, missing materials, exact consumption and construction restore. Currency and vegetation were isolated in the test. Gallery pages absent in the older APK, so this run verified fallback images. Staging Python compiled. Fresh Android export and phone performance unverified.

@@ -1,0 +1,89 @@
+extends SceneTree
+const Session=preload("res://game/scripts/independent_session.gd")
+const Browser=preload("res://game/ui/build_catalog.gd")
+const Desk=preload("res://game/scripts/construction_panel.gd")
+const World=preload("res://game/scripts/virtual_world.gd")
+const Money=preload("res://game/scripts/city_citizen_money.gd")
+const Presenter=preload("res://game/scripts/building_presenter.gd")
+const Art=preload("res://game/ui/colony_art.gd")
+const Plans=preload("res://game/scripts/city_exterior_plans.gd")
+var checks:=0
+var failures:=0
+
+func check(ok:bool,label:String)->void:
+	checks+=1
+	if not ok:
+		failures+=1
+		printerr("FAIL ",label)
+
+func _init()->void:call_deferred("run")
+
+func run()->void:
+	var world=World.new()
+	check(world.configure_virtual(777),"world")
+	var s=Session.new()
+	check(s.configure(world),"V2 session")
+	var owner=s.construction
+	var presenter=Presenter.new()
+	check(presenter.bind(world,owner),"renderer binding")
+	var count:=0
+	for plan in owner.definitions():
+		check(Money.building_price(plan)>0 and plan.stages.any(func(stage):return not stage.materials.is_empty()),plan.id+" real costs")
+		if not Plans.has(plan.id):continue
+		count+=1
+		check(presenter.preview_mesh(plan.id)!=null,plan.id+" site model")
+		check(Art.v1_picture(plan.id)!=null,plan.id+" menu picture")
+	check(count==1610,"converted exterior count")
+	presenter.free()
+	var frame:=Control.new()
+	root.add_child(frame)
+	frame.size=Vector2(800,400)
+	var desk:=Desk.new()
+	frame.add_child(desk)
+	desk.size=frame.size
+	var geo:Array=world.from_global_meters(728000,780000)
+	var context=func():return s.context(geo[0],geo[1])
+	check(desk.bind(owner,s.production,context),"construction panel")
+	var ui:=Browser.new()
+	ui.configure(frame,desk)
+	check(ui.set_v1_mode(true),"Android cards")
+	ui.all_plans.button_pressed=true
+	ui.open()
+	var ids:Array=ui.matches.map(func(row):return row.id)
+	check(ids.size()==2360 and ui._v1_error.is_empty(),"all cards")
+	ui._select(ids.find("BLD-003971"))
+	check(ui.preview.disabled and ui.info.text.contains("Concrete mix ×60"),"locked exterior still shows costs")
+	ui._select(ids.find("LGT-000002"))
+	check(ui.info.text.contains("Cobble ×3") and ui.info.text.contains("3 short"),"missing stock")
+	ui._preview()
+	check(desk._review_card.current.bill.contains("Oak branch ×5"),"site bill")
+	check(desk.select_building_definition("PBL-000104"),"pasture")
+	desk._set_review_mode(true)
+	check(desk.begin_plot_drag(geo),"begin resizing")
+	var target:Array=world.from_global_meters(728030,780030)
+	check(desk.update_plot_drag(target),"resize")
+	var total:Dictionary=desk._review_card.current.total_materials
+	check(total=={"common_reed_fiber":31,"oak_branch":62},"31 × 31 live materials")
+	desk.finish_plot_drag(target)
+	check(total==desk._review_card.current.total_materials,"release retains quote")
+	frame.free()
+	# Isolate the payment and staged construction path from vegetation and wages.
+	s.money=Money.new(world,owner)
+	s.money.stage_index=0
+	s.money.public_balance=0
+	owner.require_site_clearance(func(_a,_b,_c,_d,_e):return {"ok":true,"clear":true})
+	var cmd:={"api":1,"action":"place","definition_id":"LGT-000002","lat":geo[0],"lon":geo[1],"accept_conditional":true}
+	check(not s.command(cmd,0).ok and owner.list_instances().is_empty(),"insufficient money")
+	s.money.public_balance=100
+	var result:Dictionary=s.command(cmd,0)
+	check(result.ok and s.money.public_balance==99,"pay once")
+	check(not s.command(cmd,0).ok and s.money.public_balance==99,"overlap costs nothing")
+	owner.advance_budget(1,100)
+	check(owner.get_instance(result.instance.id).stage_index==0,"cannot build without stock")
+	s.production._add({"cobble":3,"oak_branch":5,"common_reed_fiber":2})
+	owner.advance_budget(5,100)
+	check(owner.get_instance(result.instance.id).status=="complete","built after supply")
+	for id in ["cobble","oak_branch","common_reed_fiber"]:check(s.production.available(id)==0,id+" exact consumption")
+	check(owner.restore(owner.snapshot()),"restore completed project")
+	print("EXTERIOR_COSTS checks=",checks," failures=",failures)
+	quit(1 if failures else 0)

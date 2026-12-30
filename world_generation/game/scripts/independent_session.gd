@@ -39,6 +39,7 @@ const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
+const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
 const PortableCatalog=preload("res://game/scripts/city_portable_shelter_catalog.gd")
 const AdobePlans=preload("res://game/scripts/city_adobe_material_plans.gd")
 const SnackMarket=preload("res://game/scripts/city_snack_market.gd")
@@ -195,6 +196,7 @@ func configure(w,catalog_override=null)->bool:
 	if w.has_method("virtual_contract") and w.virtual_contract() in ["originfall.virtual_square.v1","originfall.virtual_square.v2"]:
 		definitions=preload("res://game/scripts/v1_variant_catalog.gd").expand(definitions)
 	if Tiles.enabled(w):definitions=SnackCatalog.expand_specialty(CivicVariants.expand_public_leisure(PortableCatalog.expand(SnackCatalog.expand_meals(MasonryCatalog.expand(SnackCatalog.expand(SurfaceCatalog.expand(PracticalSchool.expand(SpecialStorage.expand_late(HygieneCatalog.expand(Lights.expand(RawWaterCatalog.expand(RecipeVariants.expand(HaulCatalog.expand(CivicVariants.expand_leisure(SpecialStorage.expand(CivicVariants.expand(ExtraHousing.expand(Industry.expand(StorageBuildings.expand(TrainingBuildings.expand(SafetyBuildings.expand(Plots.expand(definitions)))))))))))))))))))))))
+	if Tiles.enabled(w):definitions=Exteriors.expand(definitions)
 	production=Production.new(catalog)
 	construction=Construction.new()
 	ready=construction.configure(world,production,definitions,0,2)

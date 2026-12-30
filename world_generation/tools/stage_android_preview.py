@@ -274,7 +274,7 @@ def source_paths(project, content_tier="legacy"):
         raise ValueError("V1 export requires checked core roster and build cards")
     if content_tier != "v1" and (project / "game/ui/colony_art.gd").is_file():
         paths.append(Path("game/ui/buildings.webp"))
-    if content_tier != "v1" and (project / "game/data/exterior_previews.json").is_file():
+    if (project / "game/data/exterior_previews.json").is_file():
         paths.append(Path("game/data/exterior_previews.json"))
         pages = [Path(f"game/ui/exteriors_{i:02}.webp") for i in range(32)]
         if sum((project / page).stat().st_size for page in pages) > 6 * 1024**2:
