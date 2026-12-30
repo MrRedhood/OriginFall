@@ -521,7 +521,7 @@ func _ready()->void:
 		if construction_panel.select_building_definition(id):
 			recipe_book.hide();gather_panel.hide();construction_panel.show())
 	var nearby:=Button.new();nearby.text="Gather nearby";nearby.position=Vector2(298,144);nearby.custom_minimum_size=Vector2(137,40);root.add_child(nearby);nearby.pressed.connect(func():pending_discovery=true;living.message="Discovering reachable sources")
-	cultivation_panel=CultivationPanel.new();root.add_child(cultivation_panel);cultivation_panel.bind(_cultivation_view,_workshop_command);cultivation_panel.area_control=_area_control;cultivation_panel.hide()
+	cultivation_panel=CultivationPanel.new();root.add_child(cultivation_panel);cultivation_panel.bind(_cultivation_view,_workshop_command);cultivation_panel.area_control=_area_control if IndependentSession.Tiles.enabled(world) else Callable();cultivation_panel.hide()
 	haul_panel=HaulPanel.new();root.add_child(haul_panel);haul_panel.bind(_haul_view,_haul_quote,_workshop_command);haul_panel.hide()
 	var cultivate:=Button.new();cultivate.text="Cultivate";cultivate.custom_minimum_size=Vector2(115,40);root.add_child(cultivate);cultivate.pressed.connect(_toggle_cultivation)
 	profile_panel=ProfilePanel.new(world_icon_source);root.add_child(profile_panel);profile_panel.reference_requested.connect(_open_asset_reference)
@@ -2191,6 +2191,7 @@ func _toggle_cultivation()->void:
 	if gather_panel!=null:gather_panel.hide()
 	if profile_panel!=null:profile_panel.close_profile()
 	construction_panel.hide()
+	cultivation_panel.area_control=_area_control if IndependentSession.Tiles.enabled(world) else Callable()
 	cultivation_panel.visible=not cultivation_panel.visible
 	if cultivation_panel!=null and cultivation_panel.visible:cultivation_panel.refresh()
 
