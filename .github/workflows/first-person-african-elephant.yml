@@ -1,0 +1,127 @@
+name: OriginFall first-person African elephant
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/first-person-african-elephant.yml'
+      - 'first_person/animals/elephant/authoring/**'
+permissions:
+  contents: read
+concurrency:
+  group: originfall-first-person-african-elephant
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            /first_person/animals/elephant/authoring/**
+            /assets/blender/fauna/African_Elephant_MASTER.blend
+            /assets/blender/fauna/African_Elephant_SKIN_REPAIRED.blend.part*
+          sparse-checkout-cone-mode: false
+      - name: Install exact Blender and Godot
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          if ! curl --fail --location --retry 2 --retry-all-errors --retry-delay 3 --silent --show-error https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o blender.tar.xz; then
+            curl --fail --location --retry 3 --retry-all-errors --retry-delay 5 --silent --show-error 'https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz?download=1' -o blender.tar.xz
+          fi
+          printf '%s  %s\n' 4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6 blender.tar.xz | sha256sum --check
+          tar -xf blender.tar.xz
+          "$RUNNER_TEMP/blender-4.3.2-linux-x64/blender" --version | grep -Fx 'Blender 4.3.2'
+          python="$RUNNER_TEMP/blender-4.3.2-linux-x64/4.3/python/bin/python3.11"
+          "$python" -m ensurepip --upgrade
+          "$python" -m pip install --no-cache-dir Pillow==11.1.0
+          python3 -m venv "$RUNNER_TEMP/facility-venv"
+          "$RUNNER_TEMP/facility-venv/bin/pip" install --no-cache-dir Pillow==11.1.0 numpy==2.2.4
+          curl --fail --location --retry 4 --retry-all-errors --retry-delay 5 --silent --show-error https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o godot.zip
+          printf '%s  %s\n' df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893 godot.zip | sha256sum --check
+          unzip -q godot.zip -d godot
+          test "$("$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" --version)" = '4.8.stable.official.6b1d9928d'
+      - name: Build and independently validate three animated elephant LODs
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -a first_person/animals/elephant/authoring "$RUNNER_TEMP/elephant"
+          export ORIGINAL_SOURCE_DIR="$GITHUB_WORKSPACE/assets/blender/fauna"
+          export BLENDER="$RUNNER_TEMP/blender-4.3.2-linux-x64/blender"
+          export GODOT="$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64"
+          export PATH="$RUNNER_TEMP/facility-venv/bin:$PATH"
+          bash "$RUNNER_TEMP/elephant/build_elephant_batch.sh"
+          cd "$RUNNER_TEMP/elephant"
+          mkdir -p "$RUNNER_TEMP/checked/art" "$RUNNER_TEMP/checked/qa"
+          cp candidates/FAU-000001_FP_MASTER.blend candidates/FAU-000001_FP_R?.glb "$RUNNER_TEMP/checked/art/"
+          cp previews/*.png "$RUNNER_TEMP/checked/art/"
+          cp candidates/*.json "$RUNNER_TEMP/checked/qa/"
+          cp logs/godot.log logs/master_qa.log logs/pose_R?.log "$RUNNER_TEMP/checked/qa/"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/checked/qa/source_commit.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: originfall-first-person-african-elephant
+          path: ${{ runner.temp }}/checked
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: originfall-first-person-african-elephant-logs
+          path: ${{ runner.temp }}/elephant/logs
+  publish-candidates:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            first_person/animals/elephant
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: originfall-first-person-african-elephant
+          path: ${{ runner.temp }}/checked
+      - name: Publish only the checked independent first-person elephant variant
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git diff --exit-code "$GITHUB_SHA" HEAD -- first_person/animals/elephant/authoring assets/blender/fauna/African_Elephant_MASTER.blend assets/blender/fauna/African_Elephant_SKIN_REPAIRED.blend.parts.json assets/blender/fauna/African_Elephant_SKIN_REPAIRED.blend.part01 assets/blender/fauna/African_Elephant_SKIN_REPAIRED.blend.part02
+          export CHECKED="$RUNNER_TEMP/checked"
+          python3 - <<'PY2'
+          import os,pathlib,hashlib,json
+          root=pathlib.Path(os.environ["CHECKED"])
+          a=root/"art";q=root/"qa"
+          assert (q/"source_commit.txt").read_text().strip()==os.environ["GITHUB_SHA"]
+          assert len(list(a.glob("*.blend")))==1 and len(list(a.glob("*.glb")))==3 and len(list(a.glob("*.png")))==4
+          records=json.loads((q/"elephant_binary_qa.json").read_text());assert len(records)==3
+          for rec in records:
+              assert rec["degenerate_triangles"]==0 and rec["anatomical_components"]==22 and rec["joint_count"]==21 and len(rec["poses"])==15
+              assert hashlib.sha256((a/(rec["id"]+".glb")).read_bytes()).hexdigest()==rec["sha256"]
+              pq=json.loads((q/(rec["id"]+"_pose_qa.json")).read_text());assert pq["tested_frames"]==75
+          assert "checks=159 failures=0" in (q/"godot.log").read_text()
+          m=json.loads((q/"elephant_master_qa.json").read_text());assert m["sampled_frames"]==24 and m["source_bone_transforms_equal"] and m["source_action_curves_equal"] and m["source_nla_tracks_equal"] and m["action_curves"]==3150
+          PY2
+          mkdir -p first_person/animals/elephant/candidates/qa
+          cp "$CHECKED/art/"* first_person/animals/elephant/candidates/
+          cp "$CHECKED/qa/"* first_person/animals/elephant/candidates/qa/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add first_person/animals/elephant/candidates
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish verified first-person African elephant candidate with original rig"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            git diff --exit-code "$GITHUB_SHA" HEAD -- first_person/animals/elephant/authoring assets/blender/fauna/African_Elephant_MASTER.blend assets/blender/fauna/African_Elephant_SKIN_REPAIRED.blend.parts.json assets/blender/fauna/African_Elephant_SKIN_REPAIRED.blend.part01 assets/blender/fauna/African_Elephant_SKIN_REPAIRED.blend.part02
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt*4))
+          done
+          exit 1
