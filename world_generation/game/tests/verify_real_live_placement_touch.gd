@@ -85,12 +85,18 @@ func wait_world(menu)->bool:
 		if sc!=null and sc.workshop!=null and sc.workshop.ready and sc.living!=null and sc.living.ready_for_life and sc.living.focus_job==null and sc.workshop.synchronized(sc._current_game_day()) and sc.workshop.site_clearance!=null and sc.worker==null:return true
 		await create_timer(.05).timeout
 	return false
-func wait_quote(sc)->bool:
+func wait_quote(sc,expected_rotation:int=0)->bool:
 	var end:=Time.get_ticks_msec()+20000
 	while Time.get_ticks_msec()<end:
+		# Compute the expected site independently from the camera and the
+		# requested rotation. The actor stays at the unsnapped position.
 		var c:Dictionary=sc._workshop_context()
+		var authority=sc.construction_panel._authority
+		if authority.tile_placement_enabled() and c.has("lat") and c.has("lon"):
+			var tile:Dictionary=authority.snap_tile_site("BLD-000001",c.lat,c.lon,expected_rotation,0,0)
+			if not tile.is_empty():c=tile
 		var q:Dictionary=sc.site_footprint.current
-		if not q.is_empty() and q.lat==c.lat and q.lon==c.lon and sc.site_footprint.marker.visible and sc.site_footprint.orientation_marker.visible:return true
+		if q.get("orientation_deg",-1)==expected_rotation and q.lat==c.lat and q.lon==c.lon and sc.site_footprint.marker.visible and sc.site_footprint.orientation_marker.visible:return true
 		await create_timer(.05).timeout
 	return false
 func run()->void:
@@ -129,14 +135,14 @@ func run()->void:
 	ck(not initial.is_empty() and (moved.lat!=initial.lat or moved.lon!=initial.lon) and not panel._condition.button_pressed,"new exact coordinates and prior caution cleared")
 	ck(JSON.stringify(sc.workshop.production.snapshot()).sha256_text()==before_stock and JSON.stringify(sc.workshop.construction.snapshot()).sha256_text()==before_state,"touch review changes no building or stock owner")
 	panel._orientation_picker.select(1);panel._orientation_picker.item_selected.emit(1)
-	ck(await wait_quote(sc) and sc.site_footprint.current.orientation_deg==90,"rotated actual quote after touch")
+	ck(await wait_quote(sc,90) and sc.site_footprint.current.orientation_deg==90,"rotated actual quote after touch")
 	var arrow:PackedVector3Array=sc.site_footprint.orientation_marker.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
 	ck(arrow.size()==9 and sc.site_footprint.marker.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX].size()==48,"bounded cardinal direction and exact perimeter")
 	# Use the actual scroll container and GUI button event, not a direct action call.
 	ck(await click(panel._preview_action,panel._tab_scroll),"actual visible Cancel preview control receives exactly one GUI press")
 	ck(panel._preview_cancelled and sc.site_footprint.current.is_empty() and not sc.site_footprint.orientation_marker.visible,"real visible cancel button clears both ghost markers")
 	ck(await click(panel._preview_action,panel._tab_scroll),"actual visible Resume preview control receives exactly one GUI press")
-	ck(not panel._preview_cancelled and await wait_quote(sc),"real resume button obtains fresh site quote")
+	ck(not panel._preview_cancelled and await wait_quote(sc,90),"real resume button obtains fresh site quote")
 	ck(JSON.stringify(sc.workshop.production.snapshot()).sha256_text()==before_stock and JSON.stringify(sc.workshop.construction.snapshot()).sha256_text()==before_state,"cancel/resume no stock changes or phantom projects")
 	if slow_fps>=5 and slow_fps<=60:ck(Engine.max_fps==slow_fps,"requested test frame cap remains active throughout actual GUI clicks")
 	panel.hide();ck(not sc.site_footprint.marker.visible and not sc.site_footprint.orientation_marker.visible,"actual panel close clears both render-only meshes")
