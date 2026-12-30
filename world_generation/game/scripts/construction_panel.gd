@@ -2,6 +2,8 @@ class_name OriginFallConstructionPanel
 extends PanelContainer
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 var _city_style:=false
+const Industry=preload("res://game/scripts/city_industry_catalog.gd")
+const LocalStorage=preload("res://game/scripts/local_basket_storage.gd")
 const BasketPanel=preload("res://game/scripts/local_basket_panel.gd")
 const QuotaPanel=preload("res://game/scripts/production_quota_panel.gd")
 const RoutePanel=preload("res://game/scripts/route_strip_panel.gd")
@@ -904,7 +906,7 @@ func _refresh_cache()->void:
 	if _basket_panel==null:return
 	var c:=_ctx()
 	_basket_poll_key=[c.get("lat"),c.get("lon"),c.get("day"),c.get("quota_boundary")]
-	if _current_instance.is_empty() or not _authority.has_method("local_cache_view") or not c.has("lat") or not c.has("lon") or not _authority.has_method("get_instance") or _authority.get_instance(_current_instance).get("definition_id")!="BLD-000021":
+	if _current_instance.is_empty() or not _authority.has_method("local_cache_view") or not c.has("lat") or not c.has("lon") or not _authority.has_method("get_instance") or not LocalStorage.supports(str(_authority.get_instance(_current_instance).get("definition_id",""))):
 		_basket_panel.update_view({});return
 	var view:Dictionary=_authority.local_cache_view(_current_instance,float(c.lat),float(c.lon),int(c.get("day",_authority.current_day())))
 	if not view.is_empty() and not c.get("quota_boundary",true):
@@ -1002,7 +1004,7 @@ func _refresh_recipe_list()->void:
 	_recipes=[]
 	if not _current_instance.is_empty():
 		var b:Dictionary=_authority.get_instance(_current_instance)
-		_recipes=_production.list_recipes("",str(b.definition_id))
+		_recipes=Industry.recipes(str(b.definition_id),_production)
 	var i:=_fill(_recipe_picker,_recipes,_current_recipe,func(r):return str(r.name)+" • "+str(r.era),"No recipes for this building")
 	_current_recipe=str(_recipes[i].id) if i>=0 else ""
 	_refresh_recipe()
@@ -1187,7 +1189,7 @@ func focus_queue_item(kind:String,id:String)->bool:
 	if not _guard_binding():return false
 	if kind in ["project","cache"]:
 		var b:Dictionary=_authority.get_instance(id)
-		if b.is_empty() or b.status=="cancelled" or (kind=="cache" and b.definition_id!="BLD-000021"):return false
+		if b.is_empty() or b.status=="cancelled" or (kind=="cache" and not LocalStorage.supports(str(b.definition_id))):return false
 		refresh()
 		if not select_building_instance(id):return false
 		_switch_tab(1);return true

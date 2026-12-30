@@ -166,11 +166,23 @@ func cancel(job_id:String)->bool:
 	_active.erase(job_id);_station_locks.erase(j.station_instance)
 	return true
 
+# V2 named daily labor authorization. It does not alter the requested
+# worker count or produce any stock; it only limits actual work at each hour.
+var _named_workday:int=-1
+var _named_worker_caps:Dictionary={}
+func set_named_workday(day:int,caps:Dictionary)->bool:
+	if day<0 or day>40000000 or caps.size()>MAX_ACTIVE:return false
+	for id in caps:
+		if not _jobs.has(id) or not _whole(caps[id],0,100):return false
+	_named_workday=day;_named_worker_caps=caps.duplicate()
+	return true
 func _work(id:String,at:int)->void:
 	var j:Dictionary=_jobs[id];var r:=recipe(j.recipe_id)
-	if j.workers>0:
+	var workers:=int(j.workers)
+	if ceili(float(at)/24.0)==_named_workday:workers=mini(workers,int(_named_worker_caps.get(id,0)))
+	if workers>0:
 		j.elapsed_hours=mini(int(r.min_hours),int(j.elapsed_hours)+1)
-		j.labor_done=mini(int(r.labor_hours),int(j.labor_done)+int(j.workers))
+		j.labor_done=mini(int(r.labor_hours),int(j.labor_done)+workers)
 	if int(j.elapsed_hours)<int(r.min_hours) or int(j.labor_done)<int(r.labor_hours):return
 	if not _credit_fits(r.outputs):
 		if j.status!="blocked_output":_economy_revision+=1
@@ -317,6 +329,7 @@ func restore(s:Dictionary)->bool:
 	for id in _jobs:
 		for k in ["workers","elapsed_hours","labor_done","started_at","completed_at"]:_jobs[id][k]=int(_jobs[id][k])
 	_active=active;_station_locks=locks;clock=int(s.clock);_pending=bool(s.pending);_pending_ids.assign(pending_list);_cursor=int(s.cursor)
+	_named_workday=-1;_named_worker_caps={}
 	_economy_revision+=1
 	return true
 

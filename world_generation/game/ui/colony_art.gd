@@ -100,6 +100,8 @@ static func v1_index()->Dictionary:
 
 const LivestockPlots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
+const Industry=preload("res://game/scripts/city_industry_catalog.gd")
+const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
 static var _plot_cards:Dictionary={}
 static func plot_picture(id:String)->Texture2D:
@@ -120,9 +122,18 @@ static func safety_picture(id:String)->Texture2D:
 		var svg:="<svg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'><rect width='128' height='128' rx='12' fill='#ece7d2'/><ellipse cx='64' cy='92' rx='53' ry='15' fill='#a6aa92'/>"+building+"</svg>"
 		if image.load_svg_from_string(svg)==OK:_plot_cards[id]=ImageTexture.create_from_image(image)
 	return _plot_cards.get(id,null)
+static func storage_picture(id:String)->Texture2D:
+	if not StorageBuildings.has(id):return null
+	if not _plot_cards.has(id):
+		var image:=Image.new()
+		var svg:="<svg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'><rect width='128' height='128' rx='12' fill='#ece7d2'/><ellipse cx='64' cy='96' rx='55' ry='14' fill='#a6aa92'/><path d='M13 66L31 38L111 38L115 64L115 99H13Z' fill='#956f48' stroke='#644631' stroke-width='2'/><path d='M8 62L27 32L112 32L121 59Z' fill='#8d4c37'/><path d='M12 99H116V104H12Z' fill='#b9a38a'/><path d='M24 70H43V97H24Z M53 70H72V97H53Z M82 70H101V97H82Z' fill='#644631'/><path d='M22 67H45 M51 67H74 M80 67H103' stroke='#b9a38a' stroke-width='3'/><rect x='15' y='92' width='10' height='10' fill='#b18456'/><rect x='103' y='90' width='12' height='12' fill='#b18456'/></svg>"
+		if image.load_svg_from_string(svg)==OK:_plot_cards[id]=ImageTexture.create_from_image(image)
+	return _plot_cards.get(id,null)
 static func v1_picture(id:String)->Texture2D:
 	if SafetyBuildings.has(id):return safety_picture(id)
 	if TrainingBuildings.has(id):return icon("Craft")
+	if StorageBuildings.has(id):return storage_picture(id)
+	if Industry.has(id):return Industry.picture(id)
 	if LivestockPlots.is_plot(id):return plot_picture(id)
 	var doc:=v1_index()
 	if not doc.get("cards",{}).has(id):return null
@@ -138,6 +149,8 @@ static func v1_picture(id:String)->Texture2D:
 static func picture(id:String)->Texture2D:
 	if SafetyBuildings.has(id):return safety_picture(id)
 	if TrainingBuildings.has(id):return icon("Craft")
+	if StorageBuildings.has(id):return storage_picture(id)
+	if Industry.has(id):return Industry.picture(id)
 	if LivestockPlots.is_plot(id):return plot_picture(id)
 	if id=="BLD-920001":return icon("Path")
 	if id=="BLD-000038":

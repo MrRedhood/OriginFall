@@ -1,0 +1,53 @@
+extends RefCounted
+## Existing verified building identities; the Early Trade Warehouse is already
+## in the active Storage_Preservation_003.glb. Actual lot ownership always
+## belongs to the shared production ledger.
+const Geometry=preload("res://game/scripts/city_safety_buildings.gd")
+static var _warehouse_mesh:ArrayMesh=null
+const ID:="BLD-000030"
+const PACK:="Storage_Preservation_003.glb"
+const IDS:=["BLD-000021","BLD-000023","BLD-000024","BLD-000027",ID]
+
+static func has(id:String)->bool:return id==ID
+
+static func definition(id:String)->Dictionary:
+	if id!=ID:return {}
+	# Nominal authored 15×10; actual R0 extent x±7.5, z[-5.16965,6.525].
+	# Reserve the full centered overhang with 13.1m site depth (14 tiles).
+	return {"id":ID,"name":"Early Trade Warehouse","era":"Classical","role":"storage","capacity":5000,"width_m":15.0,"depth_m":10.0,"site_width_m":15.0,"site_depth_m":13.1,"max_slope_deg":5.0,"site_rule":"drained","wear_per_day":5,"techs":["stone_tools","wood.basic","masonry","fired_ceramics"],"stages":[{"name":"Warehouse footings","labor_hours":160,"materials":{"cut_limestone_block":32,"river_gravel":24}},{"name":"Loading hall and walls","labor_hours":360,"materials":{"fired_brick":100,"oak_log":90,"lime_mortar":28}},{"name":"Roof and cargo racks","labor_hours":240,"materials":{"oak_log":60,"roof_tile":60}}],"maintenance":{"oak_log":8,"roof_tile":4},"workstation_tags":[],"notes":"Reserve owned dry cargo in a local 5,000-unit warehouse; retrieving a lot returns its exact quantity to available stock. No trade income or automatic stock grants.","asset_path":"","pack_file":"","mesh_roles":{},"state_mesh_proxy":true,"procedural_storage":true,"source":"assets/qa/storage_preservation_003_manifest.json"}
+
+static func expand(base:Dictionary)->Dictionary:
+	if not base.get("records") is Array:return {}
+	for row in base.records:
+		if row.get("id")==ID:return base.duplicate(true) if row==definition(ID) else {}
+	var out:=base.duplicate(true)
+	if not out.has("compatible_prefix_counts"):out["compatible_prefix_counts"]=[]
+	out.compatible_prefix_counts.append(out.records.size())
+	out.records.append(definition(ID))
+	return out
+
+static func profile(id:String)->Dictionary:
+	var d:=definition(id)
+	if d.is_empty():return {}
+	return {"name":d.name,"category":"Building exterior","description":"Classical logistics warehouse, capacity 5,000 abstract stock units, 15×10 m nominal, 15×13.1 m reserved overhang.","use":d.notes,"find":"Level drained land; keep the loading-area footprint clear.","acquire":"Complete the appropriate research and construction materials, then deposit and retrieve actual owned cargo.","status":"Original exterior GLB preserved; compact measured-footprint runtime exterior and finite local storage implemented (trade income not implemented).","era":d.era,"source":"assets/qa/storage_preservation_003_manifest.json"}
+
+static func mesh(id:String)->ArrayMesh:
+	if id!=ID:return null
+	if _warehouse_mesh!=null:return _warehouse_mesh
+	var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var darkwood=Color("#644631");var wood=Color("#956f48");var masonry=Color("#b9a38a");var tile=Color("#8d4c37")
+	Geometry._box(st,Vector3(-7.5,0,-5.0),Vector3(7.5,.24,6.5),masonry)
+	Geometry._box(st,Vector3(-7.25,.24,-4.8),Vector3(7.25,3.3,4.05),wood)
+	Geometry._box(st,Vector3(-7.5,3.3,-5.05),Vector3(7.5,3.85,4.35),tile)
+	Geometry._box(st,Vector3(-6.75,3.85,-4.45),Vector3(6.75,4.2,3.75),tile.lightened(.08))
+	# Front loading apron and multiple visible bay doors.
+	for x in [-4.5,0.,4.5]:
+		Geometry._box(st,Vector3(x-1.5,.25,4.05),Vector3(x+1.5,2.9,4.18),darkwood)
+		Geometry._box(st,Vector3(x-.035,.25,4.18),Vector3(x+.035,2.9,4.22),masonry)
+	for x in [-6.7,-2.25,2.25,6.7]:
+		Geometry._box(st,Vector3(x-.17,.25,4.1),Vector3(x+.17,3.45,4.42),darkwood)
+	Geometry._box(st,Vector3(-6.55,.24,5.1),Vector3(-5.2,1.15,6.2),wood)
+	Geometry._box(st,Vector3(5.15,.24,5.1),Vector3(6.55,1.15,6.2),wood)
+	st.generate_normals()
+	var material:=StandardMaterial3D.new();material.vertex_color_use_as_albedo=true;material.roughness=.92
+	st.set_material(material);_warehouse_mesh=st.commit();return _warehouse_mesh

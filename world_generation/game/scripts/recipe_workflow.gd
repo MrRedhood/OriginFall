@@ -61,7 +61,7 @@ func readiness(recipe_id:String,authority,production,context:Dictionary)->Dictio
 	if recipe.tech not in context.get("techs",[]):reasons.append("Knowledge not unlocked: "+str(catalog.technology(recipe.tech).get("name",recipe.tech)))
 	var options:Array[Dictionary]=[]
 	for row in authority.workstations():
-		if row.definition_id!=recipe.workstation:continue
+		if row.definition_id!=recipe.workstation or (row.has("recipe_ids") and recipe_id not in row.recipe_ids):continue
 		var quote:Dictionary=authority.recipe_quote(row.id,recipe_id,context.get("techs",[]),str(context.get("era","")),1)
 		options.append({"id":str(row.id),"name":str(row.name),"ready":bool(quote.ready),"reasons":quote.get("reasons",[]).duplicate()})
 	options.sort_custom(func(a,b):return a.id<b.id)

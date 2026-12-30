@@ -2,6 +2,7 @@ extends RefCounted
 ## A bounded manual-workshop policy, not a second producer or stock owner.
 ## One batch at an actual station per settled day; the existing owner alone
 ## quotes inputs, reserves, works, consumes and commits output.
+const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const Production=preload("res://production_engine.gd")
 const MAX_RULES:=8
 const SCHEMA:=1
@@ -24,7 +25,7 @@ func _valid_rule(r:Variant,station:String)->bool:
 	if not r is Dictionary or r.size()!=7 or not r.get("station") is String or r.station!=station or station.is_empty() or station.length()>160 or not r.get("recipe") is String or r.recipe.length()>160 or not r.get("output") is String or r.output.length()>160 or not r.get("enabled") is bool:return false
 	var b:Dictionary=_construction.get_instance(station)
 	var recipe:Dictionary=_stock.recipe(r.recipe)
-	if b.is_empty() or recipe.is_empty() or b.definition_id!=recipe.workstation or not recipe.outputs.has(r.output) or recipe.tech not in _techs or not _stock.catalog.era_allows(_era,recipe.era):return false
+	if b.is_empty() or recipe.is_empty() or Industry.station(str(b.definition_id))!=recipe.workstation or not Industry.supports_recipe(str(b.definition_id),str(r.recipe)) or not recipe.outputs.has(r.output) or recipe.tech not in _techs or not _stock.catalog.era_allows(_era,recipe.era):return false
 	return _whole(r.get("target"),1,Production.MAX_STOCK) and _whole(r.get("workers"),1,mini(int(recipe.max_workers),_construction.crew_capacity())) and _whole(r.get("created_day"),0,_construction.current_day())
 func _reply(ok:bool,reason:String)->Dictionary:return {"ok":ok,"reason":reason}
 func command(raw:Dictionary,day:int)->Dictionary:

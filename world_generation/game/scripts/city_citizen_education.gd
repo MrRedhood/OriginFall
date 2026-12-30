@@ -91,10 +91,13 @@ func advance_day(day:int,survival,techs:Array,era:String,workers_already_used:in
 		var id:=str(p.entity_id)
 		if people.has(id) and bool(p.alive) and _age_day(p,day)>=18*365 and id not in pool:pool.append(id)
 	pool.sort()
-	pool=pool.slice(mini(reserved,pool.size()))
-	pool=pool.slice(0,mini(pool.size(),maxi(0,int(work.available)-workers_already_used)))
-	# Named earlier shifts are excluded by identity, not an anonymous count.
-	for id in occupied_ids:pool.erase(id)
+	if careers!=null and careers.has_workday(day):
+		for id in occupied_ids:pool.erase(id)
+		pool=pool.slice(mini(workers_already_used,pool.size()))
+	else:
+		pool=pool.slice(mini(reserved,pool.size()))
+		pool=pool.slice(0,mini(pool.size(),maxi(0,int(work.available)-workers_already_used)))
+		for id in occupied_ids:pool.erase(id)
 	var initial_pool:=pool.size()
 	_staff=[];_attendance=[]
 	var events:Array=[]

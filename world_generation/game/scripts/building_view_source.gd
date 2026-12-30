@@ -5,6 +5,8 @@ extends RefCounted
 const API_VERSION:=1
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
+const Industry=preload("res://game/scripts/city_industry_catalog.gd")
+const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const MAX_VISIBLE:=48
@@ -42,6 +44,8 @@ func visual_catalog()->Dictionary:
 		if Plots.is_plot(str(d.id)):entry["procedural_plot"]=true
 		if SafetyBuildings.has(str(d.id)):entry["procedural_safety"]=true
 		if TrainingBuildings.has(str(d.id)):entry["procedural_training"]=true
+		if StorageBuildings.has(str(d.id)):entry["procedural_storage"]=true
+		if Industry.has(str(d.id)):entry["procedural_industry"]=true
 		if d.has("archetype_id"):entry["archetype_id"]=str(d.archetype_id)
 		defs.append(entry)
 	return {"ok":true,"version":API_VERSION,"world_seed":str(world.world_seed),"definitions":defs}

@@ -158,6 +158,9 @@ func bind(owner,catalog,base:Array)->void:
 	for d in owner.definitions():
 		var rank:=maxi(0,ages.find(Camp.required(d,ages,true)))
 		var gate:String=SPECIAL.get(d.id,"")
+		# Same production family grants all its genuinely supported variant
+		# blueprints; each variant still respects its own minimum building era.
+		if bool(d.get("procedural_industry",false)):gate=str(gates.get(d.get("recipe_station",""),gate))
 		if gate.is_empty():
 			var needed:=false
 			for tech in d.techs:

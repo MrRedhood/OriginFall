@@ -2,6 +2,8 @@ extends SceneTree
 const C=preload("res://game/scripts/virtual_world_coordinates.gd")
 const V=preload("res://game/scripts/virtual_world.gd")
 const Menu=preload("res://game/ui/world_menu_controller.tscn")
+const Industry=preload("res://game/scripts/city_industry_catalog.gd")
+const Storage=preload("res://game/scripts/city_storage_catalog.gd")
 const Workshop=preload("res://game/scripts/independent_session.gd")
 const Loose=preload("res://game/scripts/loose_sources.gd")
 const CivilCalendar=preload("res://game/scripts/settlement_calendar.gd")
@@ -127,6 +129,14 @@ func run()->void:
 	root.size=Vector2i(640,320)
 	for frame in 8:await process_frame
 	check(Rect2(Vector2.ZERO,scene.ui_root.size).grow(2).encloses(hud._modal_cards[hud._finance_dialog].get_global_rect()),"Finance panel fits compact landscape")
+	hud._workforce_button.pressed.emit()
+	for frame in 8:await process_frame
+	check(hud._workforce_dialog.visible and not hud._finance_dialog.visible and hud._workforce_summary.text.contains("30 residents"),"Professional roster is a real citizen count and mutually exclusive mobile panel")
+	check(Rect2(Vector2.ZERO,scene.ui_root.size).grow(2).encloses(hud._modal_cards[hud._workforce_dialog].get_global_rect()),"Workforce panel fits compact landscape")
+	hud._workforce_search.text="this nonexistent citizen";hud._workforce_signature="";hud._refresh_workforce()
+	check(hud._workforce_detail.text.contains("No residents matching"),"Profession roster search filters genuine residents")
+	hud._workforce_search.text="";hud._workforce_signature=""
+
 	hud.close_details_if_open()
 	root.size=Vector2i(960,600)
 	for frame in 8:await process_frame
@@ -356,11 +366,21 @@ func run()->void:
 	check(scene.workshop.safety.view().guard_count==2 and scene.workshop.safety.view().police_count==0,"Actual starting day has two guards and no unresearched police")
 	check(scene._visible_region_status().contains("Public safety") and scene.workshop.safety.view().risk_permille<350,"World status displays staffing and actual theft deterrence")
 	check(scene.workshop.careers.synchronized(scene._current_game_day()) and scene.workshop.careers.view().current_counts.guard==scene.workshop.safety.view().guard_count,"Career owner reflects actual staffed guard shifts")
+	var roster:Dictionary=scene._city_workforce_view()
+	check(roster.worked==scene.workshop.careers.view().actual_shifts.size() and roster.population==30 and roster.counts.get("Guard",0)==scene.workshop.safety.view().guard_count,"Workforce roster reconciles actual named jobs and population")
+	check(scene.workshop.civic.view().visits_today==0 and scene._visible_region_status().contains("Supportive care"),"Unbuilt healthcare grants no wellbeing service")
+
 	var finance:Dictionary=scene.workshop.money.view()
 	check(finance.valid and not finance.active and finance.total==0 and finance.accounts==0 and finance.tax_collected==0,"Real starting guard shifts use resource economy before money research")
 	check(scene._visible_region_status().contains("OriginCoin not yet researched"),"World status displays actual barter economy")
 	var research_view:Dictionary=scene.workshop.research_view()
 	print("ORIGINFALL_V2_RESEARCH families=",research_view.node_count," branches=",research_view.branch_count," gated_buildings=",scene.workshop.research.gates.size())
+	print("ORIGINFALL_V2_BUILDINGS definitions=",scene.workshop.construction.definitions().size()," added_industry=",Industry.ROWS.size()," warehouse=",Storage.ID)
+	check(scene.workshop.construction.definition(Storage.ID)==Storage.definition(Storage.ID),"Actual city contains original warehouse identity and mechanics")
+	var aliases_valid:=true
+	for id in Industry.ROWS:
+		if scene.workshop.construction.definition(id)!=Industry.definition(id) or scene.profile_catalog.definition(id).is_empty():aliases_valid=false;break
+	check(aliases_valid,"Every specialized authored identity is playable with a bound world-guide profile")
 	check(research_view.catalog_valid and research_view.node_count>0 and research_view.max_nodes==20000 and research_view.max_branches==500,"Live research catalog and bounded expansion capacity")
 	scene._queue_world_save()
 	var path:="user://originfall_world_%s.json"%SEED
@@ -370,7 +390,7 @@ func run()->void:
 	if saved.code=="payload":
 		var view:Dictionary=saved.data.view
 		check(not C.to_meters(view.virtual_position).is_empty() and str(view.virtual_region_state.seed)==str(SEED),"canonical coordinate and equation checkpoint persisted")
-		check(view.has("city_journal") and view.has("city_calendar_credit") and saved.data.has("research") and saved.data.has("citizen_careers") and saved.data.has("citizen_education") and saved.data.has("citizen_money"),"Journal, accelerated clock credit, research, careers, education and money persisted")
+		check(view.has("city_journal") and view.has("city_calendar_credit") and saved.data.has("research") and saved.data.has("citizen_careers") and saved.data.has("citizen_education") and saved.data.has("citizen_money") and saved.data.has("civic_services"),"Journal, accelerated clock credit, research, careers, education, money and civic services persisted")
 		var bad_research:Dictionary=saved.data.duplicate(true);bad_research.research.spent=999
 		check(scene.workshop.load_snapshot(bad_research).is_empty(),"Invalid research point balance rejected atomically")
 		var malformed:Dictionary=saved.data.duplicate(true)

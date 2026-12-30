@@ -4,7 +4,8 @@ extends RefCounted
 ## Food/water/materials remain owned by the existing physical stock ledger.
 ## Police misconduct is an actual nonviolent money transfer, not an accusation
 ## of a citizen for an unrelated missing-stock incident.
-const SCHEMA:=2
+const SCHEMA:=3
+const PREVIOUS_PAY:={"guard":3,"watch":4,"police":6,"teacher":5}
 const CURRENCY_NAME:="OriginCoin"
 const CURRENCY_TECHS:=["research.currency_cloth","research.currency_metal","research.currency_paper","research.currency_digital"]
 const CURRENCY_STAGES:=["Printed cloth notes","Metal coins","Paper money","Digital OriginCoin"]
@@ -15,7 +16,7 @@ const OPENING_CREDIT:=10
 const MAX_DAY:=40000000
 const MAX_PEOPLE:=4096
 const MAX_CASES:=4096
-const PAY:={"guard":3,"watch":4,"police":6,"teacher":5}
+const PAY:={"guard":3,"watch":4,"police":6,"teacher":5,"builder":4,"farmer":3,"hunter":4,"craftsman":5,"care_worker":5}
 const ADULT_COST:=2
 const CHILD_COST:=0
 const ADULT_DAYS:=18*365
@@ -298,12 +299,21 @@ func restore(raw,completed_day:int,survival,careers,safety=null)->bool:
 	if raw is Dictionary and raw.get("schema")==1:
 		# Preserve balances from the formerly active finite-credit system.
 		if raw.size()!=8 or not raw.get("accounts") is Dictionary or not raw.get("last_totals") is Dictionary or not _whole(raw.get("start_day"),0,completed_day):return false
-		raw=raw.duplicate(true);raw.schema=SCHEMA
+		raw=raw.duplicate(true);raw.schema=2
 		for a in raw.accounts.values():
 			if not a is Dictionary or a.size()!=11:return false
 			a.tax_paid=0;a.tax_carry=0;a.last_tax=0
 		if not raw.last_totals.is_empty():raw.last_totals.tax_collected=0
 		raw.currency={"stage":0,"unlock_day":int(raw.start_day),"stage_days":[int(raw.start_day),-1,-1,-1],"legacy":true,"activation_serial":_max_serial(),"fee_start_day":completed_day,"public_balance":0,"tax_rate":0,"purchases":{}}
+	if raw is Dictionary and raw.get("schema")==2:
+		if raw.size()!=9 or not raw.get("accounts") is Dictionary:return false
+		raw=raw.duplicate(true);raw.schema=SCHEMA
+		for a in raw.accounts.values():
+			if not a is Dictionary or not a.get("paid") is Dictionary or not a.get("due") is Dictionary or a.paid.size()!=PREVIOUS_PAY.size() or a.due.size()!=PREVIOUS_PAY.size():return false
+			for role in PREVIOUS_PAY:
+				if not a.paid.has(role) or not a.due.has(role):return false
+			for role in PAY:
+				if not PREVIOUS_PAY.has(role):a.paid[role]=0;a.due[role]=0
 	if not raw is Dictionary or raw.size()!=9 or raw.get("schema")!=SCHEMA or not _whole(raw.get("start_day"),0,completed_day) or not _whole(raw.get("last_day"),int(raw.start_day),completed_day) or not _whole(raw.get("treasury"),0,TOTAL_CREDITS):return false
 	var start:=int(raw.start_day);var final_day:=int(raw.last_day)
 	if not raw.get("accounts") is Dictionary or raw.accounts.size()>MAX_PEOPLE or not raw.get("cases") is Dictionary or raw.cases.size()>MAX_CASES or not raw.get("last_shifts") is Dictionary or not raw.get("last_totals") is Dictionary:return false

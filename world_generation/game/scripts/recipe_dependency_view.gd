@@ -102,13 +102,21 @@ func _station_rows(known:bool)->Dictionary:
 	# One snapshot for this selected node, never a population-wide query
 	# for every producer route. We keep only bounded quote candidate IDs.
 	for row in authority.workstations():
-		var id:String=row.definition_id
-		var entry:Dictionary=by_id.get(id,{"count":0,"sample":[]})
-		entry.count+=1
-		if entry.sample.size()<QUOTE_LIMIT:
-			entry.sample.append({"id":str(row.id),"name":str(row.name)})
-		by_id[id]=entry
+		var keys:Array=[str(row.definition_id)]
+		if row.has("recipe_ids"):
+			keys=[]
+			for recipe_id in row.recipe_ids:keys.append("recipe:"+str(recipe_id))
+		for id in keys:
+			var entry:Dictionary=by_id.get(id,{"count":0,"sample":[]})
+			entry.count+=1
+			if entry.sample.size()<QUOTE_LIMIT:entry.sample.append({"id":str(row.id),"name":str(row.name)})
+			by_id[id]=entry
 	return by_id
+
+func _stations_for_recipe(recipe:Dictionary,stations:Dictionary)->Dictionary:
+	var base:Dictionary=stations.get(recipe.workstation,{"count":0,"sample":[]})
+	var specialized:Dictionary=stations.get("recipe:"+str(recipe.id),{"count":0,"sample":[]})
+	return {"count":int(base.count)+int(specialized.count),"sample":(base.sample+specialized.sample).slice(0,QUOTE_LIMIT)}
 
 func _construction_gate(id:String,context:Dictionary)->Dictionary:
 	if authority==null:return {}
@@ -142,7 +150,7 @@ func _requirements(recipe:Dictionary,context:Dictionary,known:bool,stations:Dict
 	var station_name:=str(catalog.workstation(recipe.workstation).get("name",recipe.workstation))
 	var station_status:=RecipeStatus.describe(recipe,authority)
 	var construction_gate:=_construction_gate(str(recipe.workstation),context)
-	var station:Dictionary=stations.get(recipe.workstation,{"count":0,"sample":[]})
+	var station:Dictionary=_stations_for_recipe(recipe,stations)
 	if known and station.count==0:
 		notes.append("No completed operational matching workplace")
 		notes.append_array(construction_gate.get("notes",[]))
@@ -157,7 +165,7 @@ func _recipe_node(id:String,context:Dictionary,known:bool,stations:Dictionary)->
 	var result:=_requirements(recipe,context,known,stations)
 	var quotes:Array[Dictionary]=[]
 	if known:
-		var station:Dictionary=stations.get(recipe.workstation,{"count":0,"sample":[]})
+		var station:Dictionary=_stations_for_recipe(recipe,stations)
 		for instance in station.sample:
 			var q:Dictionary=authority.recipe_quote(instance.id,id,context.get("techs",[]),str(context.get("era","")),1)
 			var reasons:Array=q.get("reasons",[]).duplicate()

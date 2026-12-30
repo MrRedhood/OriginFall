@@ -8,6 +8,8 @@ const RiverWorkplace=preload("res://game/scripts/river_workplace_catalog.gd")
 const Campus = preload("res://game/scripts/campus_catalog.gd")
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
+const Industry=preload("res://game/scripts/city_industry_catalog.gd")
+const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
 const Footpath = preload("res://game/scripts/pedestrian_path_catalog.gd")
 const Beacon = preload("res://game/scripts/campus_beacon.gd")
@@ -147,7 +149,15 @@ func bind_source(source)->bool:
 			if d.get("procedural_training")!=true or d.pack_file!="" or d.state_mesh_proxy!=true or d.mesh_roles!={"complete":"","near":"","far":"","construction":"","damaged":""}:return false
 			definitions[id]={"id":id,"procedural_training":true,"pack_file":"","mesh_roles":{},"state_mesh_proxy":true}
 			continue
-		if d.get("procedural_path",false) or d.get("procedural_plot",false) or d.get("procedural_safety",false) or d.get("procedural_training",false):return false
+		if StorageBuildings.has(id):
+			if d.get("procedural_storage")!=true or d.pack_file!="" or d.state_mesh_proxy!=true or d.mesh_roles!={"complete":"","near":"","far":"","construction":"","damaged":""}:return false
+			definitions[id]={"id":id,"procedural_storage":true,"pack_file":"","mesh_roles":{},"state_mesh_proxy":true}
+			continue
+		if Industry.has(id):
+			if d.get("procedural_industry")!=true or d.pack_file!="" or d.state_mesh_proxy!=true or d.mesh_roles!={"complete":"","near":"","far":"","construction":"","damaged":""}:return false
+			definitions[id]={"id":id,"procedural_industry":true,"pack_file":"","mesh_roles":{},"state_mesh_proxy":true}
+			continue
+		if d.get("procedural_path",false) or d.get("procedural_plot",false) or d.get("procedural_safety",false) or d.get("procedural_training",false) or d.get("procedural_storage",false) or d.get("procedural_industry",false):return false
 		if d.has("archetype_id"):
 			var approved:Dictionary=v1_definitions.get(id,{})
 			if approved.is_empty() or d.archetype_id!=approved.archetype_id or d.pack_file!=approved.pack_file or d.mesh_roles!=approved.mesh_roles or d.state_mesh_proxy!=bool(approved.get("state_mesh_proxy",false)):return false
@@ -464,8 +474,8 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		wanted[key]=true
 		var pos:=Vector3(float(row.position[0]),float(row.position[1]),float(row.position[2]))
 		var yaw:float=-deg_to_rad(float(row.orientation_deg))
-		if SafetyBuildings.has(str(row.definition_id)) or TrainingBuildings.has(str(row.definition_id)):
-			var mesh:=SafetyBuildings.mesh(str(row.definition_id)) if SafetyBuildings.has(str(row.definition_id)) else TrainingBuildings.mesh(str(row.definition_id))
+		if SafetyBuildings.has(str(row.definition_id)) or TrainingBuildings.has(str(row.definition_id)) or StorageBuildings.has(str(row.definition_id)) or Industry.has(str(row.definition_id)):
+			var mesh:=SafetyBuildings.mesh(str(row.definition_id)) if SafetyBuildings.has(str(row.definition_id)) else TrainingBuildings.mesh(str(row.definition_id)) if TrainingBuildings.has(str(row.definition_id)) else StorageBuildings.mesh(str(row.definition_id)) if StorageBuildings.has(str(row.definition_id)) else Industry.mesh(str(row.definition_id))
 			if mesh==null:unresolved+=1;continue
 			var asset_id:=str(row.definition_id)+"_fixed"
 			if _eligible_for_batch(row,d,state):_store_batch(key,mesh,asset_id,"procedural_fixed",str(d.id),pos,yaw,state)
@@ -557,6 +567,8 @@ func preview_mesh(id:String)->Mesh:
 	if Plots.is_plot(id):return Plots.mesh(id,Plots.minimum(id),Plots.minimum(id))
 	if SafetyBuildings.has(id):return SafetyBuildings.mesh(id)
 	if TrainingBuildings.has(id):return TrainingBuildings.mesh(id)
+	if StorageBuildings.has(id):return StorageBuildings.mesh(id)
+	if Industry.has(id):return Industry.mesh(id)
 	var d:Dictionary=_visual_defs[id]
 	var pack:String=d.pack_file
 	if not _cache.has(pack):

@@ -4,6 +4,8 @@ extends RefCounted
 ## Load at most three group_ids; do not eagerly load all art or metadata.
 const Civic=preload("res://game/scripts/civic_catalog.gd")
 const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
+const Industry=preload("res://game/scripts/city_industry_catalog.gd")
+const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
 const EarlyWorkplaces=preload("res://game/scripts/early_workplace_catalog.gd")
 const RiverWorkplace=preload("res://game/scripts/river_workplace_catalog.gd")
@@ -57,6 +59,8 @@ func definition(asset_id:String)->Dictionary:
 	if asset_id.length()>40:return {}
 	if SafetyBuildings.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==SafetyBuildings.definition(asset_id):return SafetyBuildings.profile(asset_id)
 	if TrainingBuildings.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==TrainingBuildings.definition(asset_id):return TrainingBuildings.profile(asset_id)
+	if StorageBuildings.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==StorageBuildings.definition(asset_id):return StorageBuildings.profile(asset_id)
+	if Industry.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==Industry.definition(asset_id):return Industry.profile(asset_id)
 	# Gameplay-only definition, not a primary art entry or search-index count.
 	if asset_id==Footpath.ID:
 		return Footpath.profile() if is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==Footpath.definition() else {}
@@ -77,7 +81,7 @@ func definition(asset_id:String)->Dictionary:
 			result["find"]="Choose drained ground with a slope of at most %d°."%civic.max_slope_deg
 			result["acquire"]="Open Build → Services in the %s era. Supply each stage and assign a crew."%civic.era
 			result["status"]="Construction and maintenance available. Range shows nearby homes."
-	if not result.is_empty() and (asset_id in EarlyWorkplaces.IDS or asset_id in ["BLD-000118","BLD-000132",RiverWorkplace.ID]) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition"):
+	if not result.is_empty() and (Industry.has(asset_id) or asset_id in EarlyWorkplaces.IDS or asset_id in ["BLD-000118","BLD-000132",RiverWorkplace.ID]) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition"):
 		var built:Dictionary=construction_catalog.definition(asset_id)
 		if built.get("pack_file")==EarlyWorkplaces.PACK and built.get("site_rule")=="forest_edge":
 			result["use"]="Dedicated manual branch and named timber processing into green firewood, plus willow repair-stock sorting. Raw stock must already be owned." if asset_id=="BLD-000121" else "Dedicated manual packing of owned dried forage and nuts into abstract ration stock, plus a seed-only recovery route from owned elderberry. No automatic gathering, planting or nutrition."
@@ -156,7 +160,7 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 			for q in production_catalog.recipes_using(id):
 				if str(q.name) not in uses:uses.append(str(q.name))
 	if production_catalog!=null and (asset_id in EarlyWorkplaces.IDS or asset_id in ["BLD-000118","BLD-000132",RiverWorkplace.ID]) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and not construction_catalog.definition(asset_id).is_empty():
-		for q in production_catalog.list_recipes("",asset_id):
+		for q in Industry.recipes(asset_id,production_catalog):
 			var needs:PackedStringArray=[]
 			for input in q.inputs:needs.append(production_catalog.resource_name(input)+" × "+str(int(q.inputs[input])))
 			var gives:PackedStringArray=[]

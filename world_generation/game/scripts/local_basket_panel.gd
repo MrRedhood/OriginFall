@@ -2,6 +2,7 @@ extends VBoxContainer
 ## UI-only cache lots. No local stock state or authority.
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 var caption:Label
+var title:Label
 var stock_picker:OptionButton
 var amount:SpinBox
 var deposit:Button
@@ -12,7 +13,7 @@ var _view:Dictionary={}
 func configure(dispatch:Callable)->void:
 	_send=dispatch
 	add_theme_constant_override("separation",5)
-	var title:=Label.new();title.text="Local basket cache";title.add_theme_color_override("font_color",UITheme.INK);add_child(title)
+	title=Label.new();title.text="Local storage";title.add_theme_color_override("font_color",UITheme.INK);add_child(title)
 	caption=Label.new();caption.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;caption.add_theme_color_override("font_color",UITheme.MUTED);add_child(caption)
 	stock_picker=_picker("CacheDepositResource")
 	amount=SpinBox.new();amount.name="CacheDepositAmount";amount.min_value=1;amount.max_value=10;amount.value=5;amount.step=1;amount.prefix="Units ";amount.custom_minimum_size.y=48;add_child(amount)
@@ -49,7 +50,8 @@ func update_view(view:Dictionary)->void:
 	_view=view.duplicate(true)
 	visible=not view.is_empty()
 	if not visible:return
-	caption.text="%d / %d abstract stock units · separate from available stock. Dry compact materials only. Retrieve whole stored lots before crafting or building."%[view.used,view.capacity]
+	title.text=str(view.get("storage_name","Local storage"))
+	caption.text="%d / %d abstract stock units · separate from available stock. Retrieve whole stored lots before crafting or building."%[view.used,view.capacity]
 	if not view.ready:caption.text+="\n"+str(view.reason)
 	_fill(stock_picker,view.choices,func(row):return "%s · %d owned"%[row.name,row.available],"No eligible available stock")
 	_fill(lot_picker,view.lots,func(row):return "%s · %d stored"%[row.name,row.units],"No stored lots")

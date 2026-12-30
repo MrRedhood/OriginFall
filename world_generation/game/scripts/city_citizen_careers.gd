@@ -2,12 +2,15 @@ extends RefCounted
 ## Autonomous career interests and actual worked-role history. Only positions
 ## reported by the authoritative work owners become professions. Aspirations
 ## alone never produce jobs, crime accusations, companies or legal powers.
-const SCHEMA:=1
+const SCHEMA:=2
+const MAX_DAILY_WORKERS:=256
+const FarmRules=preload("res://game/scripts/city_crop_farms.gd")
+const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const MAX_DAY:=40000000
 const MAX_PEOPLE:=4096
 const MAX_EVENTS:=256
-const SUPPORTED:={"guard":"Guard","watch":"Watch guard","police":"Police officer","teacher":"Teacher"}
-const INTERESTS:={"guard":"Guard","watch":"Watch guard","police":"Police officer","teacher":"Teacher","builder":"Builder","farmer":"Farmer","hunter":"Hunter","lawyer":"Lawyer","business_owner":"Business owner","leader":"Community leader","scholar":"Scholar","artisan":"Artisan"}
+const SUPPORTED:={"guard":"Guard","watch":"Watch guard","police":"Police officer","teacher":"Teacher","builder":"Builder","farmer":"Farmer","hunter":"Hunter","craftsman":"Production craftsman","care_worker":"Care worker"}
+const INTERESTS:={"guard":"Guard","watch":"Watch guard","police":"Police officer","teacher":"Teacher","builder":"Builder","farmer":"Farmer","hunter":"Hunter","lawyer":"Lawyer","business_owner":"Business owner","leader":"Community leader","scholar":"Scholar","artisan":"Artisan","craftsman":"Production craftsman","care_worker":"Care worker"}
 var _world
 var _owner
 var last_day:=0
@@ -15,6 +18,8 @@ var start_day:=0
 var _records:Dictionary={}
 var _shifts:Dictionary={}
 var _events:Array=[]
+var _plan:Dictionary={}
+var _last_plan:Dictionary={}
 var _score_cache:Dictionary={} # derived and bounded, never serialized
 
 func _init(world,construction)->void:
@@ -55,11 +60,156 @@ func choose(candidates:Array,role:String,education=null)->String:
 			best=id;score=value
 	return best
 
+## Authorize named work before any construction or production calculation.
+## Daily requested headcounts remain maximums, not orders to named citizens.
+func _take(pool:Array,role:String,count:int)->Array:
+	var result:Array=[]
+	for i in mini(count,pool.size()):
+		var id:=choose(pool,role)
+		if id.is_empty():break
+		pool.erase(id);result.append(id)
+	return result
+
+func _construction_before(r:Dictionary)->Dictionary:
+	return {"status":str(r.status),"stage_index":int(r.stage_index),"stage_labor":int(r.stage_labor),"repair_labor":int(r.repair_labor),"repair_count":r.repair_log.size()}
+func _job_before(j:Dictionary)->Dictionary:
+	return {"labor_done":int(j.labor_done),"elapsed_hours":int(j.elapsed_hours)}
+
+func prepare_workday(day:int,survival,production,farms=null)->bool:
+	if _plan.get("day",-1)==day:return apply_workday(day,production)
+	if day!=last_day+1 or survival==null or production==null or not survival.synchronized(day-1) or _owner.current_day()!=day-1 or _owner.pending_work() or production.is_tick_pending():return false
+	var pool:Array=[]
+	for p in survival.workforce_residents():
+		if _adult_at(p,day):pool.append(str(p.entity_id))
+	pool.sort()
+	if pool.size()>MAX_DAILY_WORKERS:return false
+	var jobs:Dictionary={}
+	var builds:Array=_owner.list_instances();builds.sort_custom(func(a,b):return str(a.id)<str(b.id))
+	for r in builds:
+		if r.status in ["planned","building","repairing"] and int(r.crew)>0:
+			var people:=_take(pool,"builder",int(r.crew))
+			jobs["builder:"+str(r.id)]={"role":"builder","station":str(r.id),"people":people,"before":_construction_before(r)}
+	var ids:Array=production.active_jobs();ids.sort()
+	for id in ids:
+		var j:Dictionary=production.job(id)
+		if int(j.workers)<=0:continue
+		var people:=_take(pool,"craftsman",int(j.workers))
+		jobs["craftsman:"+str(id)]={"role":"craftsman","station":str(id),"people":people,"before":_job_before(j)}
+	var farm_before:Dictionary={}
+	if farms!=null:
+		for id in farms.active.values():
+			var row:Dictionary=farms.rows[id]
+			farm_before[id]={"field":str(row.field),"sow_work":int(row.sow_work),"harvest_work":int(row.harvest_work)}
+	var farm_pool:=_take(pool.duplicate(),"farmer",pool.size()) if farms!=null else []
+	_plan={"day":day,"jobs":jobs,"free":pool,"farm_before":farm_before,"farm_pool":farm_pool,"farm_used":0,"base_done":false,"worked":{},"hunt":[],"hunt_done":false,"hunt_attempt":false,"hunt_before":-1,"hunt_evidence":{}}
+	return apply_workday(day,production)
+
+func apply_workday(day:int,production)->bool:
+	# Legacy partially completed save had no pre-work authorization. It must
+	# finish that one old day using its prior anonymous simulation semantics.
+	if int(_plan.get("day",-1))!=day:return true
+	if production==null:return false
+	var builds:Dictionary={};var jobs:Dictionary={}
+	for row in _plan.jobs.values():
+		if row.role=="builder":builds[row.station]=row.people.size()
+		else:jobs[row.station]=row.people.size()
+	return _owner.set_named_workday(day,builds) and production.set_named_workday(day,jobs)
+
+func has_workday(day:int)->bool:return int(_plan.get("day",-1))==day
+func farm_capacity(day:int)->int:
+	return _plan.farm_pool.size() if int(_plan.get("day",-1))==day else MAX_DAILY_WORKERS
+func _base_work(plan:Dictionary,production,farms)->Dictionary:
+	var worked:Dictionary={}
+	for row in plan.jobs.values():
+		var before:Dictionary=row.before
+		var actual:=false
+		if row.role=="builder":
+			var current:Dictionary=_owner.get_instance(row.station)
+			if current.is_empty():return {"ok":false}
+			if before.status=="repairing":
+				actual=int(current.repair_labor)>int(before.repair_labor) or current.repair_log.size()>int(before.repair_count)
+			else:actual=int(current.stage_index)>int(before.stage_index) or (int(current.stage_index)==int(before.stage_index) and int(current.stage_labor)>int(before.stage_labor))
+		else:
+			if production==null:return {"ok":false}
+			var current:Dictionary=production.job(row.station)
+			if current.is_empty():return {"ok":false}
+			actual=int(current.labor_done)>int(before.labor_done) or int(current.elapsed_hours)>int(before.elapsed_hours)
+		if actual:
+			if row.people.is_empty():return {"ok":false}
+			for id in row.people:worked[id]={"role":row.role,"station":row.station}
+	var farm_used:=0
+	if farms!=null:
+		var keys:Array=plan.farm_before.keys();keys.sort()
+		for key in keys:
+			if not farms.rows.has(key):return {"ok":false}
+			var before:Dictionary=plan.farm_before[key];var current:Dictionary=farms.rows[key]
+			if before.field!=current.field:return {"ok":false}
+			var sow:=int(current.sow_work)-int(before.sow_work);var harvest:=int(current.harvest_work)-int(before.harvest_work)
+			if sow<0 or harvest<0:return {"ok":false}
+			var n:=ceili(float(sow)/FarmRules.SOW_TILES_PER_WORKER)+ceili(float(harvest)/FarmRules.HARVEST_TILES_PER_WORKER)
+			if farm_used+n>plan.farm_pool.size():return {"ok":false}
+			for i in n:
+				var id:String=plan.farm_pool[farm_used+i]
+				worked[id]={"role":"farmer","station":str(before.field)}
+			farm_used+=n
+		if farm_used!=int(farms.crew_spent_today):return {"ok":false}
+	elif not plan.farm_before.is_empty():return {"ok":false}
+	return {"ok":true,"worked":worked,"farm_used":farm_used}
+
+func finish_base_work(day:int,production,farms=null)->bool:
+	if int(_plan.get("day",-1))!=day:return true
+	if bool(_plan.base_done):return true
+	if _owner.current_day()!=day or _owner.pending_work() or production==null or production.is_tick_pending() or (farms!=null and not farms.synchronized(day)):return false
+	var actual:=_base_work(_plan,production,farms)
+	if not actual.ok:return false
+	_plan.worked=actual.worked;_plan.farm_used=actual.farm_used;_plan.base_done=true
+	return true
+
+func authorize_hunt(day:int,hunt_state:Dictionary={})->bool:
+	if int(_plan.get("day",-1))!=day:return true
+	if not bool(_plan.base_done):return false
+	if bool(_plan.hunt_done):return bool(_plan.hunt_attempt)
+	if int(_plan.hunt_before)<0 and not hunt_state.is_empty():
+		if not _whole(hunt_state.get("attempts"),0,MAX_DAY) or not _whole(hunt_state.get("last_day"),0,day-1):return false
+		_plan.hunt_before=int(hunt_state.attempts)
+	if not _plan.hunt.is_empty():return _plan.hunt.size()==2
+	var pool:Array=_plan.free.duplicate()
+	for i in int(_plan.farm_used):pool.erase(_plan.farm_pool[i])
+	_plan.hunt=_take(pool,"hunter",2)
+	return _plan.hunt.size()==2
+
+func record_hunt(day:int,attempted:bool,hunt_state:Dictionary={})->bool:
+	if int(_plan.get("day",-1))!=day:return true
+	if not bool(_plan.base_done):return false
+	if bool(_plan.hunt_done):return bool(_plan.hunt_attempt)==attempted
+	if attempted:
+		if _plan.hunt.size()!=2 or int(_plan.hunt_before)<0 or hunt_state.get("attempts")!=int(_plan.hunt_before)+1 or hunt_state.get("last_day")!=day or not hunt_state.get("records") is Dictionary:return false
+		var prey:="";var claims:Array=[]
+		for id in hunt_state.records:
+			var row:Dictionary=hunt_state.records[id]
+			if int(row.day)!=day:continue
+			if not prey.is_empty() or int(row.crew)!=2:return false
+			prey=str(id);claims=row.claim_ids.duplicate()
+		_plan.hunt_evidence={"attempts":int(hunt_state.attempts),"last_day":day,"prey":prey,"claims":claims}
+	elif int(_plan.hunt_before)>=0 and not hunt_state.is_empty() and int(hunt_state.get("attempts",-1))!=int(_plan.hunt_before):return false
+	_plan.hunt_done=true;_plan.hunt_attempt=attempted
+	if attempted:
+		for id in _plan.hunt:_plan.worked[id]={"role":"hunter","station":"wilderness:%d"%day}
+	return true
+
+func occupied_work_ids(day:int)->Array:
+	var out:Array=[]
+	if int(_plan.get("day",-1))!=day:return out
+	for row in _plan.jobs.values():out.append_array(row.people)
+	for i in int(_plan.farm_used):out.append(_plan.farm_pool[i])
+	if bool(_plan.hunt_attempt):out.append_array(_plan.hunt)
+	out.sort();return out
+
 func synchronized(day:int)->bool:return last_day==day
 func last_profession(id:String)->String:return str(SUPPORTED.get(_records.get(id,{}).get("last_role",""),""))
 
-func _actual_shifts(education,safety)->Dictionary:
-	var out:Dictionary={}
+func _actual_shifts(education,safety,civic=null,named:Dictionary={})->Dictionary:
+	var out:Dictionary=named.duplicate(true)
 	if education!=null:
 		for row in education.teacher_assignments():
 			var id:String=str(row.entity_id)
@@ -70,6 +220,11 @@ func _actual_shifts(education,safety)->Dictionary:
 			var id:String=str(row.entity_id);var role:String=str(row.role)
 			if out.has(id) or role not in ["guard","watch","police"]:return {"ok":false}
 			out[id]={"role":role,"station":str(row.station)}
+	if civic!=null:
+		for row in civic.staff_assignments():
+			var id:String=str(row.entity_id)
+			if out.has(id) or str(row.role)!="care_worker":return {"ok":false}
+			out[id]={"role":"care_worker","station":str(row.station)}
 	return {"ok":true,"shifts":out}
 
 func _people(survival)->Dictionary:
@@ -84,13 +239,17 @@ func _adult_at(p:Dictionary,day:int)->bool:
 func _event(p:Dictionary,id:String,role:String,day:int)->Dictionary:
 	return {"key":"career:%s:%d"%[id,day],"day":day,"kind":"event","entity_id":id,"name":str(p.display_name),"role":role,"text":"%s chose and worked a shift as %s."%[str(p.display_name),SUPPORTED[role]]}
 
-func advance_day(day:int,survival,education,safety)->Dictionary:
+func advance_day(day:int,survival,education,safety,civic=null)->Dictionary:
 	if day==last_day:return {"ok":true,"day":day,"events":[]}
 	if day!=last_day+1 or day>MAX_DAY or survival==null or _owner==null or _owner.current_day()!=day or _owner.pending_work() or not (survival.synchronized(day-1) or survival.synchronized(day)):return {"ok":false,"reason":"Careers require a completed day boundary."}
-	if education!=null and not education.synchronized(day) or safety!=null and not safety.synchronized(day):return {"ok":false,"reason":"Careers wait for actual work-owner shifts."}
+	if education!=null and not education.synchronized(day) or safety!=null and not safety.synchronized(day) or civic!=null and not civic.synchronized(day):return {"ok":false,"reason":"Careers wait for actual work-owner shifts."}
 	var people:=_people(survival)
 	if people.size()>MAX_PEOPLE:return {"ok":false,"reason":"Citizen career limit exceeded."}
-	var actual:=_actual_shifts(education,safety)
+	var named:Dictionary={}
+	if int(_plan.get("day",-1))==day:
+		if not bool(_plan.base_done) or not bool(_plan.hunt_done):return {"ok":false,"reason":"Named workday remains unfinished."}
+		named=_plan.worked
+	var actual:=_actual_shifts(education,safety,civic,named)
 	if not actual.ok:return {"ok":false,"reason":"Overlapping/invalid citizen shifts."}
 	var shifts:Dictionary=actual.shifts
 	var ids:=shifts.keys();ids.sort()
@@ -110,6 +269,7 @@ func advance_day(day:int,survival,education,safety)->Dictionary:
 		var role_record:Dictionary=record.roles.get(shift.role,{"first":day,"last":day,"days":0})
 		role_record.last=day;role_record.days+=1;record.roles[shift.role]=role_record;_records[id]=record
 	_shifts=shifts.duplicate(true);last_day=day
+	_last_plan=_plan.duplicate(true) if int(_plan.get("day",-1))==day else {}
 	return {"ok":true,"day":day,"events":events}
 
 func profile(entity_id:String)->Dictionary:
@@ -120,6 +280,16 @@ func profile(entity_id:String)->Dictionary:
 	var shift:Dictionary=_shifts.get(entity_id,{})
 	return {"entity_id":entity_id,"interests":interests,"preferred":INTERESTS[ranked[0]],"current_role":str(SUPPORTED.get(shift.get("role",""),"")),"last_profession":last_profession(entity_id),"last_work_day":int(record.get("last_day",0)),"work_history":record.get("roles",{}).duplicate(true),"current_station":str(shift.get("station",""))}
 
+func workplace_specialty(entity_id:String,production)->Dictionary:
+	var shift:Dictionary=_shifts.get(entity_id,{})
+	if shift.get("role")!="craftsman" or production==null:return {}
+	var job:Dictionary=production.job(str(shift.station))
+	if job.is_empty():return {}
+	var recipe:Dictionary=production.recipe(str(job.recipe_id))
+	var building:Dictionary=_owner.get_instance(str(job.station_instance))
+	var definition:Dictionary=_owner.definition(str(building.get("definition_id","")))
+	var specialty:=Industry.profession(str(building.get("definition_id",""))) if str(recipe.get("workstation",""))==str(building.get("definition_id","")) else ""
+	return {"job_id":str(job.id),"recipe_id":str(job.recipe_id),"recipe_name":str(recipe.get("name",job.recipe_id)),"station_id":str(job.station_instance),"station_name":str(definition.get("name",job.station_instance)),"specialty_title":specialty}
 func view()->Dictionary:
 	var counts:Dictionary={}
 	for role in SUPPORTED:counts[role]=0
@@ -138,16 +308,22 @@ func report_since(day:int,_survival=null)->Array:
 		if int(event.day)>day:events.append(event.duplicate(true))
 	return events
 
-func snapshot()->Dictionary:return {"schema":SCHEMA,"start_day":start_day,"last_day":last_day,"records":_records.duplicate(true),"shifts":_shifts.duplicate(true),"events":_events.duplicate(true)}
+func snapshot()->Dictionary:return {"schema":SCHEMA,"start_day":start_day,"last_day":last_day,"records":_records.duplicate(true),"shifts":_shifts.duplicate(true),"events":_events.duplicate(true),"plan":_plan.duplicate(true),"last_plan":_last_plan.duplicate(true)}
 
-func restore(raw,completed_day:int,survival,education=null,safety=null)->bool:
+func restore(raw,completed_day:int,survival,education=null,safety=null,civic=null,production=null,farms=null,hunt_state:Dictionary={})->bool:
 	if raw==null or raw=={}:
-		start_day=completed_day;last_day=completed_day;_records={};_shifts={};_events=[];return true
-	if not raw is Dictionary or raw.size()!=6 or raw.get("schema")!=SCHEMA or not _whole(raw.get("start_day"),0,completed_day) or not _whole(raw.get("last_day"),int(raw.start_day),completed_day):return false
+		start_day=completed_day;last_day=completed_day;_records={};_shifts={};_events=[];_plan={};_last_plan={};return true
+	if raw is Dictionary and raw.get("schema")==1 and raw.size()==6:
+		raw=raw.duplicate(true);raw.schema=SCHEMA;raw.plan={};raw.last_plan={}
+	if not raw is Dictionary or raw.size()!=8 or raw.get("schema")!=SCHEMA or not _whole(raw.get("start_day"),0,completed_day) or not _whole(raw.get("last_day"),int(raw.start_day),completed_day):return false
 	var first:=int(raw.start_day);var final_day:=int(raw.last_day)
 	if final_day<completed_day-1 or not raw.get("records") is Dictionary or raw.records.size()>MAX_PEOPLE or not raw.get("shifts") is Dictionary or not raw.get("events") is Array or raw.events.size()>MAX_EVENTS:return false
 	var people:=_people(survival)
 	if people.size()>MAX_PEOPLE:return false
+	if not raw.get("plan") is Dictionary or not raw.get("last_plan") is Dictionary:return false
+	if not _validate_plan(raw.plan,people,final_day,completed_day,production,farms,hunt_state) or not _validate_plan(raw.last_plan,people,final_day,completed_day,production,farms,hunt_state):return false
+	if not raw.plan.is_empty() and int(raw.plan.day)<final_day or not raw.last_plan.is_empty() and int(raw.last_plan.day)!=final_day:return false
+	if not raw.plan.is_empty() and int(raw.plan.day)==final_day and raw.plan!=raw.last_plan:return false
 	var normalized:Dictionary={}
 	for id in raw.records:
 		var r=raw.records[id]
@@ -167,8 +343,8 @@ func restore(raw,completed_day:int,survival,education=null,safety=null)->bool:
 		if not shift is Dictionary or shift.size()!=2 or not shift.get("station") is String or str(shift.station).is_empty() or not normalized.has(id) or normalized[id].last_day!=final_day or normalized[id].last_role!=shift.get("role"):return false
 		shifts[id]=shift.duplicate(true)
 	# On matching completed work-owner days require exact identities and roles.
-	if final_day>first and (education==null or education.synchronized(final_day)) and (safety==null or safety.synchronized(final_day)):
-		var actual:=_actual_shifts(education,safety)
+	if final_day>first and (education==null or education.synchronized(final_day)) and (safety==null or safety.synchronized(final_day)) and (civic==null or civic.synchronized(final_day)):
+		var actual:=_actual_shifts(education,safety,civic,raw.last_plan.get("worked",{}))
 		if not actual.ok or actual.shifts!=shifts:return false
 	var events:Array=[];var prior_day:=first;var prior_id:=""
 	for e in raw.events:
@@ -178,5 +354,76 @@ func restore(raw,completed_day:int,survival,education=null,safety=null)->bool:
 		var expected:=_event(people[e.entity_id],e.entity_id,e.role,d)
 		if e.get("key")!=expected.key or e.get("kind")!=expected.kind or e.get("text")!=expected.text or e.get("name")!=expected.name:return false
 		events.append(expected);prior_day=d;prior_id=e.entity_id
-	start_day=first;last_day=final_day;_records=normalized;_shifts=shifts;_events=events
+	start_day=first;last_day=final_day;_records=normalized;_shifts=shifts;_events=events;_plan=_normalize_plan(raw.plan);_last_plan=_normalize_plan(raw.last_plan)
+	return true
+
+func _normalize_plan(p:Dictionary)->Dictionary:
+	if p.is_empty():return {}
+	var out:=p.duplicate(true)
+	out.day=int(out.day);out.farm_used=int(out.farm_used);out.hunt_before=int(out.hunt_before)
+	if not out.hunt_evidence.is_empty():out.hunt_evidence.attempts=int(out.hunt_evidence.attempts);out.hunt_evidence.last_day=int(out.hunt_evidence.last_day)
+	for row in out.jobs.values():
+		for field in row.before:
+			if field!="status":row.before[field]=int(row.before[field])
+	for row in out.farm_before.values():
+		row.sow_work=int(row.sow_work);row.harvest_work=int(row.harvest_work)
+	return out
+
+func _validate_plan(p:Dictionary,people:Dictionary,final_day:int,completed_day:int,production,farms,hunt_state:Dictionary)->bool:
+	if p.is_empty():return true
+	if p.size()!=13 or not _whole(p.get("day"),maxi(1,final_day),completed_day+1) or not p.get("jobs") is Dictionary or p.jobs.size()>3072 or not p.get("free") is Array or not p.get("farm_before") is Dictionary or p.farm_before.size()>1024 or not p.get("farm_pool") is Array or not _whole(p.get("farm_used"),0,p.farm_pool.size()) or not p.get("base_done") is bool or not p.get("worked") is Dictionary or not p.get("hunt") is Array or p.hunt.size()>2 or not p.get("hunt_done") is bool or not p.get("hunt_attempt") is bool or not _whole(p.get("hunt_before"),-1,MAX_DAY) or not p.get("hunt_evidence") is Dictionary:return false
+	var day:=int(p.day)
+	var allocated:Dictionary={}
+	for key in p.jobs:
+		var r=p.jobs[key]
+		if not r is Dictionary or r.size()!=4 or r.get("role") not in ["builder","craftsman"] or not r.get("station") is String or key!=str(r.role)+":"+str(r.station) or not r.get("people") is Array or r.people.size()>(16 if r.get("role")=="builder" else 100) or not r.get("before") is Dictionary:return false
+		if r.role=="builder":
+			if _owner.get_instance(r.station).is_empty() or r.before.size()!=5 or r.before.get("status") not in ["planned","building","repairing"]:return false
+			for field in ["stage_index","stage_labor","repair_labor","repair_count"]:
+				if not _whole(r.before.get(field),0,MAX_DAY):return false
+		else:
+			if production==null or production.job(r.station).is_empty() or r.before.size()!=2:return false
+			for field in ["labor_done","elapsed_hours"]:
+				if not _whole(r.before.get(field),0,MAX_DAY):return false
+		for id in r.people:
+			if allocated.has(id) or not people.has(id) or not _adult_at(people[id],day) or not willing(id,r.role):return false
+			allocated[id]={"role":r.role,"station":r.station}
+	var free:Dictionary={}
+	for id in p.free:
+		if allocated.has(id) or free.has(id) or not people.has(id) or not _adult_at(people[id],day):return false
+		free[id]=true
+	if allocated.size()+free.size()>MAX_DAILY_WORKERS:return false
+	for key in p.farm_before:
+		var row=p.farm_before[key]
+		if not row is Dictionary or row.size()!=3 or not row.get("field") is String or not _whole(row.get("sow_work"),0,MAX_DAY) or not _whole(row.get("harvest_work"),0,MAX_DAY) or farms==null or not farms.rows.has(key):return false
+	var seen:Dictionary={}
+	for id in p.farm_pool:
+		if not free.has(id) or seen.has(id) or not willing(id,"farmer"):return false
+		seen[id]=true
+	for i in int(p.farm_used):
+		var id:String=p.farm_pool[i]
+		allocated[id]={"role":"farmer","station":str(p.worked.get(id,{}).get("station",""))}
+	var hunt_seen:Dictionary={}
+	for id in p.hunt:
+		if not free.has(id) or allocated.has(id) or hunt_seen.has(id) or not willing(id,"hunter"):return false
+		hunt_seen[id]=true
+		if p.hunt_attempt:allocated[id]={"role":"hunter","station":"wilderness:%d"%day}
+	if p.hunt_attempt:
+		var e:Dictionary=p.hunt_evidence
+		if not p.hunt_done or p.hunt.size()!=2 or p.hunt_before<0 or e.size()!=4 or not _whole(e.get("attempts"),int(p.hunt_before)+1,int(p.hunt_before)+1) or e.get("last_day")!=day or not e.get("prey") is String or not e.get("claims") is Array or hunt_state.is_empty() or int(hunt_state.get("attempts",-1))<int(e.attempts) or int(hunt_state.get("last_day",-1))<day or not hunt_state.get("records") is Dictionary:return false
+		if int(hunt_state.last_day)==day and int(hunt_state.attempts)!=int(e.attempts):return false
+		if not str(e.prey).is_empty():
+			var receipt:Dictionary=hunt_state.records.get(e.prey,{})
+			if int(receipt.get("day",-1))!=day or int(receipt.get("crew",0))!=2 or receipt.get("claim_ids",[])!=e.claims or e.claims.is_empty():return false
+		elif not e.claims.is_empty():return false
+	elif not p.hunt_evidence.is_empty():return false
+	if not p.base_done and (p.farm_used!=0 or not p.worked.is_empty() or p.hunt_done):return false
+	for id in p.worked:
+		if not allocated.has(id) or p.worked[id]!=allocated[id]:return false
+	if p.base_done and day==completed_day and not _owner.pending_work() and production!=null and not production.is_tick_pending() and (farms==null or farms.synchronized(day)):
+		var actual:=_base_work(p,production,farms)
+		if not actual.ok or actual.farm_used!=int(p.farm_used):return false
+		if p.hunt_attempt:
+			for id in p.hunt:actual.worked[id]={"role":"hunter","station":"wilderness:%d"%day}
+		if actual.worked!=p.worked:return false
 	return true

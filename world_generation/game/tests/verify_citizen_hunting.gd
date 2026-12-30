@@ -72,7 +72,9 @@ func check_advanced(w)->void:
 	var research:=Research.new();research.bind(owner,catalog,["stone_tools"])
 	# Test a legitimate already-earned schema-1 balance migrated by the real
 	# research owner, then make the actual purchase at the completed day.
-	var prior:={"schema":1,"earned":3,"spent":0,"last_day":day,"purchased":{},"legacy":[]}
+	var cost:int=int(research.nodes["animal_processing"].cost)
+	check(cost>0,"Actual specialist research price")
+	var prior:={"schema":1,"earned":cost,"spent":0,"last_day":day,"purchased":{},"legacy":[]}
 	check(research.restore(prior,day,1,["stone_tools"]),"Migrate explicit existing research credit fixture")
 	check(research.buy("animal_processing",1,day).ok and Hunt.METHOD in research.techs() and research.points()==0,"Actual specialist method purchase consumes central research points")
 	check(Hunt.advanced_ready(owner,stock,research.techs(),"Neolithic").is_empty(),"Method and completed facility still require an owned tool blank")
@@ -92,6 +94,40 @@ func check_advanced(w)->void:
 	check(not Hunt.cross_owner_tool_receipts(bad).ok,"Missing tool spend rejected on save restore")
 	bad=union.duplicate(true);bad.research.purchased.clear()
 	check(not Hunt.cross_owner_tool_receipts(bad).ok,"Unpurchased method rejected on save restore")
+
+func check_named_hunt(w)->void:
+	var day:=60
+	var e:=Eco.new()
+	check(e.initialize(w,Plants.new(w.world_seed),null,false),"Named hunt uses real ecology")
+	e.tick=day*Eco.DAY_TICKS
+	var selected:=seeded_game(w,e,day,"FAU-000030")
+	check(not selected.is_empty(),"Real eligible seeded game for named hunt")
+	if selected.is_empty():return
+	var camp:=Camp.new();camp.populate(selected.point[0],selected.point[1])
+	var stock=Production.new(catalog)
+	check(advance_stock(stock,day-1),"Named hunt prior stock day")
+	var owner=make(w,stock,day-1,2)
+	owner.assign_camp(camp.point)
+	var registry=preload("res://game/tests/verify_city_citizen_careers.gd").Registry.new()
+	var survival=preload("res://game/scripts/city_citizen_survival.gd").new(w,stock,owner,camp)
+	registry.people=survival.all_residents();registry.day=day-1
+	var Career=preload("res://game/scripts/city_citizen_careers.gd")
+	var career=Career.new(w,owner)
+	check(career.restore({},day-1,registry),"Named hunt career starts prior day")
+	check(career.prepare_workday(day,registry,stock) and advance(owner,day,128,true),"Actual named hunt day calendar")
+	check(career.finish_base_work(day,stock) and career.authorize_hunt(day,e.hunting_state),"Two willing hunters selected before real trip")
+	check(not career.record_hunt(day,true,e.hunting_state),"No invented hunt without actual attempt")
+	var result:Dictionary=e.advance_citizen_hunt(camp,owner,stock,["stone_tools"],"Stone Age",day,0,2)
+	check(result.ok,"Actual procedural hunt performed")
+	check(career.record_hunt(day,true,e.hunting_state) and career.advance_day(day,registry,null,null).ok,"Named actual hunting receipt recorded")
+	registry.day=day
+	check(career.view().current_counts.hunter==2 and stock.audit().valid,"Two actual distinct hunters; physical stock conserved")
+	var saved:Dictionary=career.snapshot()
+	var restored=Career.new(w,owner)
+	check(restored.restore(JSON.parse_string(JSON.stringify(saved)),day,registry,null,null,null,stock,null,e.hunting_state),"Named hunt restored with actual prey claim receipt")
+	var bad:Dictionary=saved.duplicate(true)
+	bad.plan.hunt_evidence.claims=["forged"];bad.last_plan.hunt_evidence.claims=["forged"]
+	check(not restored.restore(bad,day,registry,null,null,null,stock,null,e.hunting_state),"Forged hunt claim rejected")
 
 func run()->void:
 	catalog=Catalog.new()
@@ -150,5 +186,6 @@ func run()->void:
 	check(Hunt.advanced_ready(owner,stock,["stone_tools",Hunt.METHOD],"Neolithic").is_empty(),"Knowledge and blank alone cannot produce fat")
 	check(not Hunt.feather_ready(owner,stock,["stone_tools",Hunt.METHOD],"Bronze Age"),"No specialist feather collection without workshop")
 	check_advanced(w)
+	check_named_hunt(w)
 	print("CITIZEN_HUNTING_QA checks=",tested," failures=",failed)
 	quit(1 if failed else 0)

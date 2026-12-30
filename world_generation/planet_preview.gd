@@ -1,5 +1,6 @@
 extends Node3D
 const UITheme=preload("res://game/ui/workbench_theme.gd")
+const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const GeographyObserved=preload("res://game/scripts/geography_observed.gd")
 signal world_return
 signal world_saved(seed:int,game_day:int)
@@ -107,6 +108,7 @@ func _virtual_ready()->bool:
 		if workshop.research!=null:
 			hud_layout.configure_city_research(_city_research_view,_city_research_buy)
 			hud_layout.configure_city_finance(_city_finance_view,_city_tax_rate)
+			hud_layout.configure_city_workforce(_city_workforce_view)
 	new_button.text="New world"
 	virtual_horizon=VirtualHorizon.new();virtual_horizon.name="VirtualHorizon";add_child(virtual_horizon)
 	virtual_horizon.configure(world,render_window_km)
@@ -1349,6 +1351,9 @@ func _visible_region_status()->String:
 	if workshop!=null and workshop.education!=null:
 		var study:Dictionary=workshop.education.view();summary+="\n\nEducation • last day %d"%int(study.day)
 		for tier in study.tiers:summary+="\n%s: %d attending, %d graduated"%[str(tier).capitalize(),int(study.tiers[tier].attending),int(study.tiers[tier].graduates)]
+	if workshop!=null and workshop.civic!=null:
+		var care:Dictionary=workshop.civic.view()
+		summary+="\n\nSupportive care: %d actual visits · %d staffed workplaces · %d lifetime clinic / %d hospital visits."%[int(care.visits_today),care.staff.size(),int(care.total_clinic_visits),int(care.total_hospital_visits)]
 	if workshop!=null and workshop.money!=null:
 		var finances:Dictionary=workshop.money.view()
 		if not finances.get("active",false):summary+="\n\nResource economy · OriginCoin not yet researched."
@@ -1393,6 +1398,12 @@ func inspect_screen(pos:Vector2)->Dictionary:
 		if workshop!=null and workshop.careers!=null:
 			var career:Dictionary=workshop.careers.profile(str(hit.id))
 			if not str(career.current_role).is_empty():observed["Current duty"]=str(career.current_role)
+			if workshop.careers.has_method("workplace_specialty"):
+				var specialty:Dictionary=workshop.careers.workplace_specialty(str(hit.id),workshop.production)
+				if not specialty.is_empty():
+					observed["Actual workplace"]=str(specialty.station_name);observed["Actual recipe worked"]=str(specialty.recipe_name)
+					var building:Dictionary=workshop.construction.get_instance(str(specialty.station_id))
+					if Industry.has(str(building.get("definition_id",""))):observed["Current duty"]=Industry.profession(str(building.definition_id))
 			if not str(career.last_profession).is_empty():observed["Last recorded profession"]=str(career.last_profession)
 			observed["Career aspiration"]=str(career.preferred)
 		if workshop!=null and workshop.survival!=null:
@@ -1832,6 +1843,8 @@ func _city_journal_tick()->void:
 			for event in workshop.education.report_since(prior_day,workshop.survival):city_journal.record(int(event.day),str(event.text),"event")
 		if workshop.careers!=null:
 			for event in workshop.careers.report_since(prior_day):city_journal.record(int(event.day),str(event.text),"event")
+		if workshop.civic!=null:
+			for event in workshop.civic.report_since(prior_day):city_journal.record(int(event.day),str(event.text),"event")
 		if workshop.money!=null:
 			for event in workshop.money.report_since(prior_day,workshop.survival):city_journal.record(int(event.day),str(event.text),"event")
 		if workshop.gathering!=null:
@@ -1891,6 +1904,38 @@ func _city_research_buy(id:String)->Dictionary:
 	var result:=_workshop_command({"api":1,"action":"research_unlock","research_id":id})
 	if result.get("ok",false) and city_journal!=null:city_journal.record(_current_game_day(),str(result.reason)+" • "+str(result.buildings)+" related buildings, "+str(result.get("methods",0))+" methods researched.","result")
 	return result
+
+func _city_workforce_view()->Dictionary:
+	if workshop==null or workshop.survival==null or workshop.careers==null or not workshop.synchronized(workshop.construction.current_day()):return {}
+	var careers:Dictionary=workshop.careers.view()
+	var actual:Dictionary=careers.get("actual_shifts",{})
+	var roles:Dictionary=careers.get("implemented_roles",{})
+	var counts:Dictionary={}
+	for role in roles.values():counts[str(role)]=0
+	var available:Dictionary={}
+	for person in workshop.survival.workforce_residents():available[str(person.entity_id)]=true
+	var residents:Array=[]
+	var active_money:bool=workshop.money!=null and workshop.money.purchase_state().get("active",false)
+	for person in workshop.survival.living_residents():
+		var id:String=str(person.entity_id);var shift:Dictionary=actual.get(id,{})
+		var child:bool=int(person.age_years)<18
+		var duty:String=str(roles.get(shift.get("role",""),"")) if not shift.is_empty() else ""
+		var status:String=duty if not duty.is_empty() else "Child / student age" if child else "Withholding work" if not available.has(id) else "No recorded shift"
+		var station:=""
+		if not shift.is_empty():
+			var station_id:String=str(shift.get("station",""))
+			if station_id.begins_with("BUILDJOB-"):station_id=str(workshop.production.job(station_id).get("station_instance",""))
+			var built:Dictionary=workshop.construction.get_instance(station_id)
+			if not built.is_empty():
+				station=str(workshop.construction.definition(str(built.definition_id)).get("name",""))
+				if shift.get("role")=="craftsman" and Industry.has(str(built.definition_id)):status=Industry.profession(str(built.definition_id))
+			if workshop.careers.has_method("workplace_specialty"):
+				var specialty:Dictionary=workshop.careers.workplace_specialty(id,workshop.production)
+				if not str(specialty.get("recipe_name","")).is_empty():station+=" · "+str(specialty.recipe_name)
+		var row:Dictionary={"id":id,"name":str(person.display_name),"age":int(person.age_years),"role":status,"station":station,"preference":"" if child else str(workshop.careers.profile(id).get("preferred",""))}
+		if active_money and not child:row["paid"]=int(workshop.money.profile(id).get("last_income",0))
+		residents.append(row);counts[status]=int(counts.get(status,0))+1
+	return {"day":int(careers.get("day",0)),"population":residents.size(),"available":available.size(),"worked":actual.size(),"counts":counts,"residents":residents}
 
 func _city_finance_view()->Dictionary:
 	if workshop==null or workshop.money==null:return {}

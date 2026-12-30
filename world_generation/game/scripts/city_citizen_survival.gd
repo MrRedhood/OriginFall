@@ -188,11 +188,16 @@ static func _daily_wellbeing(previous:int,distress:int,tax_percent:int)->int:
 	if previous>target:return maxi(target,previous-2)
 	return mini(target,previous+2)
 
-func advance_day(day:int,tax_percent:int=0)->Dictionary:
+func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={})->Dictionary:
 	if tax_percent<0 or tax_percent>100:return {"ok":false,"reason":"Tax percentage outside 0..100."}
 	if day==last_day:return {"ok":true,"day":day,"living":living_count(),"workforce":workforce_capacity(),"food":0,"water":0,"deaths":[],"births":[],"events":[]}
 	if day!=last_day+1 or day>MAX_DAY or _camp==null or _camp.point.size()!=2 or _construction.current_day()!=day or _stock.clock!=day*24 or _stock.is_tick_pending():
 		return {"ok":false,"reason":"Survival waits for the completed stock and construction boundary."}
+	# Completed supportive-care service may ease subjective distress. It
+	# cannot replace food, water, shelter, medical biology or prevent death.
+	if civic_benefits.size()>48:return {"ok":false,"reason":"Too many civic-service visits."}
+	for id in civic_benefits:
+		if not id is String or not states.has(id) or int(states[id].death_day)>=0 or not _whole(civic_benefits[id],1,3):return {"ok":false,"reason":"Invalid civic-service visit."}
 	var ids:Array=[]
 	for id in _stable_ids():
 		if int(states[id].death_day)<0:ids.append(id)
@@ -250,6 +255,9 @@ func advance_day(day:int,tax_percent:int=0)->Dictionary:
 		st.heat=mini(100,int(st.heat)+_severity(temp-heat_limit)) if temp>heat_limit else maxi(0,int(st.heat)-2)
 		var distress:=int(not fed)*3+int(not hydrated)*5+int(temp<cold_limit or temp>heat_limit)*4
 		st.wellbeing=_daily_wellbeing(int(st.wellbeing),distress,tax_percent if adult else 0)
+		# A care visit is a small comfort effect, never a cure. Even the
+		# largest visit cannot offset the minimum actual deprivation loss.
+		st.wellbeing=mini(100,int(st.wellbeing)+mini(int(civic_benefits.get(id,0)),2 if distress>0 else 3))
 		# Actual unmet necessities, not a presumed mental diagnosis, drive
 		# temporary voluntary withdrawal of work. No violent behavior.
 		var prior:bool=st.withholding

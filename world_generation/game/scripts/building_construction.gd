@@ -16,6 +16,8 @@ const CARDINAL_ORIENTATIONS := [0,90,180,270]
 const MAX_INSTANCES := 1024
 const SphereWorld=preload("res://planet_world.gd")
 const BasketStorage=preload("res://game/scripts/local_basket_storage.gd")
+const Industry=preload("res://game/scripts/city_industry_catalog.gd")
+const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const LooseGeometry=preload("res://game/scripts/loose_sources.gd")
 const MaterialPlans=preload("res://game/scripts/construction_material_plans.gd")
@@ -115,6 +117,7 @@ func configure(world, production, catalog:Dictionary, initial_day:int=0, crew_to
 	_utility_service=null
 	_daily_workforce=null
 	_district_tick_target=-1
+	_named_workday=-1;_named_crew_caps={}
 	_world=world;_stock=production;_defs=validated;_catalog=catalog.duplicate(true)
 	_build_housing_styles()
 	camp_center=[];_records={};_basket_storage=BasketStorage.new();_occupied_cells.clear();_occupation_rank=0;_serial=0;_recipe_serial=0;_pending={};_day=initial_day;_crew_total=crew_total;_world_seed=int(world.world_seed)
@@ -234,7 +237,11 @@ func _valid_def(r:Dictionary,production)->bool:
 		if r!=SafetyBuildings.definition(id):return false
 	elif id in Upgrades.TRAINING_IDS:
 		if not Training.has(id) or r!=Training.definition(id):return false
-	elif bool(r.get("procedural_training",false)) or bool(r.get("procedural_safety",false)) or bool(r.get("procedural_plot",false)) or bool(r.get("procedural_path",false)) or not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
+	elif StorageBuildings.has(id):
+		if r!=StorageBuildings.definition(id):return false
+	elif Industry.has(id):
+		if r!=Industry.definition(id):return false
+	elif bool(r.get("procedural_industry",false)) or bool(r.get("procedural_storage",false)) or bool(r.get("procedural_training",false)) or bool(r.get("procedural_safety",false)) or bool(r.get("procedural_plot",false)) or bool(r.get("procedural_path",false)) or not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
 	if not r.get("mesh_roles",null) is Dictionary:return false
 	var operation_blockers = r.get("operation_blockers",[])
 	if not operation_blockers is Array or operation_blockers.size()>16:return false
@@ -937,6 +944,17 @@ func request_repair(id:String)->Dictionary:
 	r.repair_serial=int(r.repair_serial)+1;r.repair_active=true;r.repair_labor=0;r.status="repairing";r.crew=mini(1,maxi(0,_crew_total-_sum_crew(id)));r.blocker=""
 	return _result(true,"",{"instance":get_instance(id)})
 
+# A V2 career owner supplies a bounded named authorization for this day.
+# Requested crew values remain player-visible maxima; the transient cap is
+# reconstructed from the persistent career workday on interrupted saves.
+var _named_workday:int=-1
+var _named_crew_caps:Dictionary={}
+func set_named_workday(day:int,caps:Dictionary)->bool:
+	if day<_day or day>_day+1 or caps.size()>MAX_INSTANCES:return false
+	for id in caps:
+		if not _records.has(id) or not _whole(caps[id]) or int(caps[id])<0 or int(caps[id])>MAX_CREW:return false
+	_named_workday=day;_named_crew_caps=caps.duplicate()
+	return true
 func _work_day(r:Dictionary,day:int)->void:
 	if r.status=="cancelled":return
 	if int(r.last_day)>=day:return
@@ -949,8 +967,10 @@ func _work_day(r:Dictionary,day:int)->void:
 		r.condition=maxi(0,current-wear)
 		if int(r.condition)<MIN_OPERATIONAL_CONDITION:r.blocker="condition too poor to operate; repair required"
 		return
-	if int(r.crew)<=0:r.blocker="assign available crew";return
-	var available_work:=int(r.crew)*HOURS_PER_DAY
+	var effective_crew:=int(r.crew)
+	if _named_workday==day:effective_crew=mini(effective_crew,int(_named_crew_caps.get(str(r.id),0)))
+	if effective_crew<=0:r.blocker="assign available willing crew";return
+	var available_work:=effective_crew*HOURS_PER_DAY
 	if r.status=="repairing":
 		var req:Dictionary=d.maintenance
 		var rec:=_repair_receipt(str(r.id),int(r.repair_serial))
@@ -1014,7 +1034,10 @@ func workstations()->Array:
 	for k in _records:
 		var r:Dictionary=_records[k]
 		if is_operational(k) and _record_definition(r).role=="processing":
-			out.append({"id":k,"definition_id":r.definition_id,"name":_record_definition(r).name})
+			var entry:Dictionary={"id":k,"definition_id":Industry.station(str(r.definition_id)),"name":_record_definition(r).name}
+			if Industry.has(str(r.definition_id)):
+				entry["visual_definition_id"]=r.definition_id;entry["recipe_ids"]=Industry.recipe_ids(str(r.definition_id))
+			out.append(entry)
 	return out
 
 ## Geographic planning query only. No service entitlement or resident data.
@@ -1332,7 +1355,7 @@ func restore(data:Dictionary)->bool:
 				var job_n:=str(jid).substr(9)
 				if job_n.length()!=8 or not job_n.is_valid_int() or int(job_n)<1 or int(job_n)>int(data.recipe_serial):return false
 				var inst:=str(job.get("station_instance",""))
-				if not records.has(inst) or str(records[inst].definition_id)!=str(job.get("station_type","")) or records[inst].status not in ["complete","repairing"]:return false
+				if not records.has(inst) or Industry.station(str(records[inst].definition_id))!=str(job.get("station_type","")) or not Industry.supports_recipe(str(records[inst].definition_id),str(job.get("recipe_id",""))) or records[inst].status not in ["complete","repairing"]:return false
 				var blockers:Array=_defs[records[inst].definition_id].get("operation_blockers",[])
 				if not blockers.is_empty():
 					var utility=_water_provider()
@@ -1386,6 +1409,7 @@ func restore(data:Dictionary)->bool:
 	if not basket.restore(_stock,records,day,int(data.calendar_offset)):return false
 	_basket_storage=basket
 	_records=records;_occupied_cells.clear();_occupation_rank=0;_path_layout_revision+=1
+	_named_workday=-1;_named_crew_caps={}
 	for id in _records:_index_occupation(id)
 	_day=day;_serial=int(data.serial);_recipe_serial=int(data.recipe_serial);_calendar_enabled=bool(data.calendar_enabled);_calendar_offset=int(data.calendar_offset);_crew_total=int(data.crew_capacity);_pending=pending.duplicate(true)
 	if not _pending.is_empty():_pending.day=int(_pending.day);_pending.cursor=int(_pending.cursor)
@@ -1437,6 +1461,7 @@ func transfer_local_cache(raw:Dictionary,lat:float,lon:float,day:int)->Dictionar
 func recipe_quote(instance_id:String,recipe_id:String,techs:Array,era:String,workers:int=1)->Dictionary:
 	if not is_operational(instance_id):return {"ready":false,"reasons":["Building must be complete and operational"],"missing":{}}
 	if pending_work():return {"ready":false,"reasons":["Construction clock busy"],"missing":{}}
+	if not Industry.supports_recipe(str(_records[instance_id].definition_id),recipe_id):return {"ready":false,"reasons":["Recipe is not supported by this specialized workplace"],"missing":{}}
 	# Structural condition is not proof that powered/cold/clean process services exist.
 	var operational_blockers:Array=_defs[_records[instance_id].definition_id].get("operation_blockers",[])
 	var service:Dictionary={}
@@ -1447,7 +1472,7 @@ func recipe_quote(instance_id:String,recipe_id:String,techs:Array,era:String,wor
 		if not service.ok:return {"ready":false,"reasons":[str(service.reason)],"missing":{},"water_service":service}
 	if workers<1 or workers+_sum_crew()>_crew_total:return {"ready":false,"reasons":["Insufficient assigned manual workforce"],"missing":{}}
 	if not _stock.has_method("quote"):return {"ready":false,"reasons":["Production engine unavailable"],"missing":{}}
-	var result:Dictionary=_stock.quote(recipe_id,str(_records[instance_id].definition_id),techs,era,workers,instance_id)
+	var result:Dictionary=_stock.quote(recipe_id,Industry.station(str(_records[instance_id].definition_id)),techs,era,workers,instance_id)
 	if not service.is_empty():result["water_service"]=service
 	return result
 
@@ -1459,7 +1484,7 @@ func start_recipe(instance_id:String,recipe_id:String,techs:Array,era:String,wor
 	var has_service:bool=q.has("water_service")
 	var utility=_water_provider()
 	if has_service and (utility==null or not utility.begin_felt(job_id,instance_id)):return _result(false,"local_water_service_unavailable")
-	var accepted:bool=_stock.start(recipe_id,job_id,str(_records[instance_id].definition_id),techs,workers,era,instance_id)
+	var accepted:bool=_stock.start(recipe_id,job_id,Industry.station(str(_records[instance_id].definition_id)),techs,workers,era,instance_id)
 	if has_service:utility.finish_felt(job_id,accepted)
 	if not accepted:return _result(false,str(_stock.last_error))
 	_recipe_serial+=1
@@ -1494,11 +1519,11 @@ func settlement_needs_snapshot(limit:int=NEEDS_LIMIT)->Dictionary:
 		var status:String=r.status
 		if status=="cancelled":continue
 		var d:Dictionary=_record_definition(r)
-		if r.definition_id==BasketStorage.TYPE_ID and status in ["complete","repairing"]:
-			var stored:Dictionary=_basket_storage.summary(r.id)
+		if BasketStorage.supports(str(r.definition_id)) and status in ["complete","repairing"]:
+			var stored:Dictionary=_basket_storage.summary(r.id,str(r.definition_id))
 			cache_count+=1;cache_used+=int(stored.used)
 			if int(stored.used)>0:
-				var full:bool=int(stored.used)==BasketStorage.CAPACITY
+				var full:bool=int(stored.used)==int(stored.capacity)
 				cache_rows+=1
 				if full:cache_full+=1;attention+=1
 				_needs_offer(rows,{"kind":"cache","id":str(r.id),"name":str(d.name),"title":"Cache full" if full else "Stock stored locally","stage":"%d/%d units (not available to craft)"%[stored.used,stored.capacity],"priority":1 if full else 3,"crew":0,"missing":[],"more_missing":0},limit)

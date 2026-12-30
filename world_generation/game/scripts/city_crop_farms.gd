@@ -189,12 +189,14 @@ func _advance_row(r:Dictionary,day:int)->void:
 		var units:=area*int(crop.yield);var receipt:=_harvest_receipt(str(r.id))
 		var output:=str(crop.get("output",r.crop))
 		if stock.can_credit_external(output,units,receipt) and stock.credit_external(output,units,receipt):_finish(r,day,false)
-func advance_budget(day:int,budget:int,workers_already_used:int=0)->Dictionary:
+func advance_budget(day:int,budget:int,workers_already_used:int=0,named_capacity:int=-1)->Dictionary:
 	if not valid or budget<0 or day<0 or day>MAX_DAY or owner.current_day()!=day or owner.pending_work() or stock.is_tick_pending() or stock.clock!=day*24:return {"complete":false,"work":0}
 	if synchronized(day):return {"complete":true,"work":0}
 	if day!=clock+1:return {"complete":false,"work":0}
 	if pending_day==0:
-		pending_day=day;remaining_crew=maxi(0,int(owner.workforce_snapshot().available)-maxi(0,workers_already_used));crew_spent_today=0
+		pending_day=day
+		remaining_crew=mini(named_capacity,int(owner.workforce_snapshot().capacity)) if named_capacity>=0 else maxi(0,int(owner.workforce_snapshot().available)-maxi(0,workers_already_used))
+		crew_spent_today=0
 	elif pending_day!=day:return {"complete":false,"work":0}
 	var ids:=active.values();ids.sort();var work:=0
 	for id in ids:
@@ -295,7 +297,7 @@ func restore(raw:Variant,day:int,production_data:Dictionary)->bool:
 	if not raw is Dictionary or raw.size()!=7 or raw.get("schema")!=SCHEMA or raw.get("policy")!=POLICY or not raw.get("rows") is Dictionary or raw.rows.size()>MAX_HISTORY:return false
 	if not _whole(raw.get("clock"),maxi(0,day-1),day) or not _whole(raw.get("pending_day"),0,day) or not _whole(raw.get("remaining_crew"),0,owner.workforce_snapshot().capacity) or not _whole(raw.get("crew_spent_today"),0,1024):return false
 	var restored_clock:=int(raw.clock);var pending:=int(raw.pending_day);var crew:=int(raw.remaining_crew);var spent:=int(raw.crew_spent_today)
-	if pending!=0 and (pending!=day or pending!=restored_clock+1 or crew+spent>int(owner.workforce_snapshot().available)):return false
+	if pending!=0 and (pending!=day or pending!=restored_clock+1 or crew+spent>int(owner.workforce_snapshot().capacity)):return false
 	if pending==0 and crew!=0:return false
 	if not production_data.get("external") is Dictionary or not production_data.get("reservations") is Dictionary:return false
 	var new_rows:Dictionary={};var new_active:Dictionary={};var finished_by_field:Dictionary={};var seed_ids:Dictionary={};var harvest_ids:Dictionary={}

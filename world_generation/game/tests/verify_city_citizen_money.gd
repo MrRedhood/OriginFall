@@ -108,6 +108,12 @@ func run()->void:
 	var loaded:=Money.new(world,owner)
 	check(loaded.restore(raw,240,registry,careers,safety),"JSON money restored with actual careers")
 	check(JSON.stringify(loaded.snapshot())==JSON.stringify(saved),"Exact money persistence")
+	var schema2:Dictionary=raw.duplicate(true);schema2.schema=2
+	for a in schema2.accounts.values():
+		for role in Money.PAY:
+			if not Money.PREVIOUS_PAY.has(role):a.paid.erase(role);a.due.erase(role)
+	var migrated2:=Money.new(world,owner)
+	check(migrated2.restore(schema2,240,registry,careers,safety) and migrated2.snapshot()==saved,"Exact previous OriginCoin ledger migration with expanded role maps")
 	check(loaded.validate_currency(tech_currency,purchased),"Loaded stage matches paid research")
 	var fake_days:=purchased.duplicate();fake_days.currency_paper=119
 	check(not loaded.validate_currency(tech_currency,fake_days),"Wrong currency research date rejected")
@@ -138,6 +144,8 @@ func run()->void:
 	for person in migrated_registry.people:
 		var grant:=10 if bool(person.get("opening_resident",false)) and bool(person.alive) else 0
 		var a:=money._new_account(grant);a.erase("tax_paid");a.erase("tax_carry");a.erase("last_tax")
+		for role in Money.PAY:
+			if not Money.PREVIOUS_PAY.has(role):a.paid.erase(role);a.due.erase(role)
 		old_accounts[person.entity_id]=a
 	var legacy:Dictionary={"schema":1,"start_day":240,"last_day":240,"treasury":11710,"accounts":old_accounts,"cases":{},"last_shifts":{},"last_totals":{}}
 	check(migrated.restore(legacy,240,migrated_registry,careers,safety),"Explicit legacy active money snapshot preserves balances")

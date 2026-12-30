@@ -52,7 +52,7 @@ func expected_reservation_ids()->Dictionary:
 	for key in _cases:out[_receipt(int(key))]=true
 	return out
 
-func staff_plan(techs:Array,era:String,workforce_residents:Array,workers_already_used:int=0,careers=null)->Array[Dictionary]:
+func staff_plan(techs:Array,era:String,workforce_residents:Array,workers_already_used:int=0,careers=null,occupied_ids:Array=[])->Array[Dictionary]:
 	var out:Array[Dictionary]=[]
 	if _owner==null or _stock==null or workers_already_used<0:return out
 	var roster:Dictionary={}
@@ -76,6 +76,13 @@ func staff_plan(techs:Array,era:String,workforce_residents:Array,workers_already
 			for i in int(spec.seats):seats.append({"role":role,"station":str(b.id)})
 	for i in 2:seats.append({"role":"guard","station":"camp"})
 	var pool:Array=ids.slice(mini(used,ids.size()))
+	if careers!=null and careers.has_workday(_owner.current_day()):
+		pool=ids.duplicate()
+		for id in occupied_ids:pool.erase(id)
+		pool=pool.slice(mini(workers_already_used,pool.size()))
+		count=mini(MAX_STAFF,pool.size())
+	else:
+		for id in occupied_ids:pool.erase(id)
 	for seat in seats:
 		if pool.is_empty() or out.size()>=count:break
 		var id:String=careers.choose(pool,str(seat.role)) if careers!=null else str(pool[0])
@@ -84,7 +91,7 @@ func staff_plan(techs:Array,era:String,workforce_residents:Array,workers_already
 		out.append({"entity_id":id,"name":_people[id],"role":seat.role,"profession":PROFS[seat.role],"station":seat.station})
 	return out
 
-func advance_day(day:int,survival,techs:Array,era:String,workers_already_used:int=0,careers=null)->Dictionary:
+func advance_day(day:int,survival,techs:Array,era:String,workers_already_used:int=0,careers=null,occupied_ids:Array=[])->Dictionary:
 	if day==last_day:return {"ok":true,"day":day,"events":[],"crew_spent_today":0,"staff":_staff.duplicate(true)}
 	if day!=last_day+1 or day>MAX_DAY or _camp==null or _camp.point.size()!=2 or survival==null or _owner.current_day()!=day or _owner.pending_work() or _stock.clock!=day*24 or _stock.is_tick_pending():return {"ok":false,"reason":"Safety waits for the completed stock boundary."}
 	var roster:Array=survival.workforce_residents()
@@ -92,7 +99,7 @@ func advance_day(day:int,survival,techs:Array,era:String,workers_already_used:in
 		var id:=str(person.entity_id);var citizen_name:=str(person.display_name)
 		if id not in _people:_people[id]=citizen_name
 		elif _people[id]!=citizen_name:return {"ok":false,"reason":"Invalid citizen identity"}
-	_staff=staff_plan(techs,era,roster,workers_already_used,careers)
+	_staff=staff_plan(techs,era,roster,workers_already_used,careers,occupied_ids)
 	for p in _staff:_last_duty[p.entity_id]={"day":day,"profession":p.profession,"role":p.role,"station":p.station}
 	var keys:=_cases.keys()
 	keys.sort_custom(func(a,b):return int(a)<int(b))

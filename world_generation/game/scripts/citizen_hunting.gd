@@ -80,7 +80,7 @@ static func _reachable(world,origin:Array,a:Dictionary,day:int)->bool:
 
 static func _result(reason:String)->Dictionary:return {"ok":false,"reason":reason}
 
-static func advance_day(ecology,camp,owner,stock,techs:Array,era:String,day:int,workers_already_used:int=0)->Dictionary:
+static func advance_day(ecology,camp,owner,stock,techs:Array,era:String,day:int,workers_already_used:int=0,named_capacity:int=-1)->Dictionary:
 	if not enabled(ecology.world) or ecology.test_mode or camp==null or owner==null or stock==null:return _result("Hunting unavailable in this scenario")
 	if day<=0 or int(ecology.tick)!=day*DAY_TICKS or int(stock.clock)!=day*24 or int(owner.current_day())!=day or owner.pending_work() or stock.is_tick_pending() or not ecology.pending.is_empty() or ecology.fast_day!=0 or not ecology.plant_weather_ids.is_empty() or (ecology.plants!=null and ecology.plants.pending):return _result("Await completed world day")
 	var state:Dictionary=ecology.hunting_state
@@ -90,7 +90,8 @@ static func advance_day(ecology,camp,owner,stock,techs:Array,era:String,day:int,
 	if day<=int(state.last_day):return _result("Day already assessed")
 	state.last_day=day
 	if day%INTERVAL_DAYS!=0:return _result("Between hunting expeditions")
-	if workers_already_used<0 or camp.residents.size()<CREW or int(owner.workforce_snapshot().available)-workers_already_used<CREW or "stone_tools" not in techs:return _result("No free hunting crew or basic hunting knowledge")
+	var available_workers:=mini(named_capacity,int(owner.workforce_snapshot().capacity)) if named_capacity>=0 else int(owner.workforce_snapshot().available)-workers_already_used
+	if workers_already_used<0 or camp.residents.size()<CREW or available_workers<CREW or "stone_tools" not in techs:return _result("No free willing hunting crew or basic hunting knowledge")
 	if state.records.size()>=MAX_RECORDS:return _result("Hunting history capacity reached")
 	# A finite stock target prevents repeated killing simply because time passes.
 	if int(stock.available("deer_meat"))+int(stock.available("rabbit_meat"))>=30 and int(stock.available("deer_hide"))+int(stock.available("rabbit_pelt"))>=12:return _result("Food and hide targets already met")

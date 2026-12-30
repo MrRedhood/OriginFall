@@ -121,6 +121,15 @@ var _research_rows:Array=[]
 var _research_selection:=""
 var _research_message:=""
 var _research_signature:=""
+var _workforce_provider:Callable
+var _workforce_button:Button
+var _workforce_dialog:Control
+var _workforce_summary:Label
+var _workforce_search:LineEdit
+var _workforce_filter:OptionButton
+var _workforce_detail:RichTextLabel
+var _workforce_role:="All"
+var _workforce_signature:=""
 var _finance_provider:Callable
 var _finance_dispatch:Callable
 var _finance_button:Button
@@ -409,6 +418,67 @@ func _describe_research()->void:
 		return
 	_research_info.text="No research families available";_research_unlock.disabled=true
 
+func configure_city_workforce(provider:Callable)->void:
+	_workforce_provider=provider
+	_workforce_button=Button.new();_workforce_button.name="SettlementWorkforce";_workforce_button.text="Workers";_workforce_button.tooltip_text="Citizen jobs and workforce statistics"
+	_city_button(_workforce_button,null,false);_city_dock_row.add_child(_workforce_button);_city_dock_row.move_child(_workforce_button,mini(3,_city_dock_row.get_child_count()-1))
+	_workforce_button.pressed.connect(_open_workforce)
+	var view:=_new_modal("Citizen professions","SettlementWorkforceDialog")
+	_workforce_dialog=view.overlay
+	var card:PanelContainer=_modal_cards[_workforce_dialog]
+	card.theme=ThemeFactory.create_city();card.add_theme_stylebox_override("panel",ThemeFactory.city_panel(14,12))
+	var column:VBoxContainer=view.column
+	var header:=HBoxContainer.new();column.add_child(header);column.move_child(header,0)
+	var title:Label=column.get_child(1);title.reparent(header,false);title.size_flags_horizontal=Control.SIZE_EXPAND_FILL;title.add_theme_color_override("font_color",CITY_INK)
+	_close_control(_workforce_dialog,header)
+	_workforce_summary=Label.new();_workforce_summary.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;column.add_child(_workforce_summary)
+	var filters:=HBoxContainer.new();column.add_child(filters)
+	_workforce_search=LineEdit.new();_workforce_search.placeholder_text="Citizen name or profession";_workforce_search.max_length=96;_workforce_search.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_workforce_search.custom_minimum_size.y=38;filters.add_child(_workforce_search)
+	_workforce_search.text_changed.connect(func(_value):_workforce_signature="";_refresh_workforce())
+	_workforce_filter=OptionButton.new();_workforce_filter.custom_minimum_size=Vector2(100,38);filters.add_child(_workforce_filter)
+	_workforce_filter.item_selected.connect(func(i):_workforce_role=_workforce_filter.get_item_text(i);_workforce_signature="";_refresh_workforce())
+	_workforce_detail=RichTextLabel.new();_workforce_detail.scroll_active=true;_workforce_detail.custom_minimum_size=Vector2(240,94);_workforce_detail.size_flags_vertical=Control.SIZE_EXPAND_FILL;column.add_child(_workforce_detail)
+	_workforce_button.visible=not _choosing_camp;_queue_layout()
+
+func _open_workforce()->void:
+	if not is_instance_valid(_workforce_dialog):return
+	_popup(_workforce_dialog,Vector2(660,425));_workforce_signature="";_refresh_workforce()
+
+func _refresh_workforce()->void:
+	if not is_instance_valid(_workforce_dialog) or not _workforce_dialog.visible or not _workforce_provider.is_valid():return
+	var state:Dictionary=_workforce_provider.call()
+	if state.is_empty():
+		_workforce_summary.text="Awaiting completed simulation day"
+		_workforce_detail.text="Citizen job data will refresh at the next completed simulation boundary."
+		return
+	var signature:=str(state.hash())+"|"+_workforce_role+"|"+_workforce_search.text
+	if signature==_workforce_signature:return
+	_workforce_signature=signature
+	_workforce_summary.text="Day %d · %d residents · %d available adults · %d recorded shifts"%[int(state.get("day",0)),int(state.get("population",0)),int(state.get("available",0)),int(state.get("worked",0))]
+	var counts:Dictionary=state.get("counts",{})
+	var options:Array=counts.keys();options.sort();options.push_front("All")
+	if _workforce_role not in options:_workforce_role="All"
+	_workforce_filter.clear()
+	for option in options:
+		_workforce_filter.add_item(str(option))
+		if option==_workforce_role:_workforce_filter.select(_workforce_filter.item_count-1)
+	var lines:PackedStringArray=["Actual completed-day jobs only. Unrecorded work is not assumed unemployment; citizens select work voluntarily."]
+	for role in options:
+		if role!="All":lines.append("%s: %d"%[str(role),int(counts[role])])
+	lines.append("")
+	var query:=_workforce_search.text.strip_edges().to_lower()
+	var found:=0
+	for row in state.get("residents",[]):
+		if _workforce_role!="All" and str(row.role)!=_workforce_role:continue
+		if not query.is_empty() and not ("%s %s %s"%[row.name,row.role,row.preference]).to_lower().contains(query):continue
+		var detail:="%s · age %d · %s"%[row.name,int(row.age),row.role]
+		if not str(row.station).is_empty():detail+=" · "+str(row.station)
+		if row.has("paid"):detail+=" · %d OC paid"%int(row.paid)
+		if not str(row.preference).is_empty() and str(row.role)=="No recorded shift":detail+=" · prefers "+str(row.preference)
+		lines.append(detail);found+=1
+	if found==0:lines.append("No residents matching this filter.")
+	_workforce_detail.text="\n".join(lines)
+
 func configure_city_finance(provider:Callable,dispatch:Callable)->void:
 	_finance_provider=provider;_finance_dispatch=dispatch
 	_finance_button=Button.new();_finance_button.name="OriginCoinFinance";_finance_button.text="OriginCoin";_finance_button.tooltip_text="Public OriginCoin and tax policy"
@@ -530,6 +600,7 @@ func choosing_camp(active:bool)->void:
 		if is_instance_valid(_journal_button):_journal_button.visible=not active
 		if is_instance_valid(_research_button):_research_button.visible=not active
 		if is_instance_valid(_finance_button):_finance_button.visible=not active
+		if is_instance_valid(_workforce_button):_workforce_button.visible=not active
 	_queue_layout()
 
 func _short_label(caption:String,color:Color,points:int)->Label:
@@ -801,7 +872,7 @@ func _observation_action(action:String)->void:
 func observe_frame()->void:
 	var ms:=Time.get_ticks_msec()
 	if ms-_last_stock_update>=250:
-		_last_stock_update=ms;_refresh_stocks();_refresh_city_stock_detail();_refresh_summary();_refresh_journal();_refresh_research();_refresh_finance()
+		_last_stock_update=ms;_refresh_stocks();_refresh_city_stock_detail();_refresh_summary();_refresh_journal();_refresh_research();_refresh_finance();_refresh_workforce()
 	if ms-_last_needs_update>=750:
 		_last_needs_update=ms;_refresh_needs()
 	if not frame_observation.running:return
@@ -858,7 +929,7 @@ func _fit_modal(dialog:Control)->void:
 
 func _popup(dialog:Control,preferred:Vector2)->void:
 	if not is_instance_valid(_root):return
-	for other in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog,_finance_dialog]:
+	for other in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog,_finance_dialog,_workforce_dialog]:
 		if is_instance_valid(other) and other!=dialog:other.hide()
 	_modal_sizes[dialog]=preferred
 	_root.move_child(dialog,-1);dialog.show();_fit_modal(dialog);_queue_layout()
@@ -868,7 +939,7 @@ func _open_calendar()->void:_popup(_calendar,Vector2(570,maxf(250.0,_touch*3+_fo
 func _open_world()->void:_popup(_world_dialog,Vector2(570,maxf(250.0,_touch*3+_font*3+50)))
 
 func close_details_if_open()->bool:
-	for dialog in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog,_finance_dialog]:
+	for dialog in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog,_finance_dialog,_workforce_dialog]:
 		if is_instance_valid(dialog) and dialog.visible:dialog.hide();return true
 	return false
 
@@ -951,7 +1022,7 @@ func _layout()->void:
 		_layout_city_header(left,right,top,bottom,width,compact)
 		_layout_city_cards(size,safe,left,right,top,bottom,width)
 		_refresh_summary()
-		for modal in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog,_finance_dialog]:_fit_modal(modal)
+		for modal in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog,_finance_dialog,_workforce_dialog]:_fit_modal(modal)
 		return
 	for control in [_map_button,_status_button,_menu,_advance_button,_world_button]:
 		_caption(control,compact)
@@ -1030,7 +1101,7 @@ func _layout()->void:
 	_dock.position=Vector2(left-4,_action_top-4);_dock.size=Vector2(width+8,dock_height+8)
 	_layout_city_cards(size,safe,left,right,top,bottom,width)
 	_refresh_summary()
-	for modal in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog,_finance_dialog]:_fit_modal(modal)
+	for modal in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog,_finance_dialog,_workforce_dialog]:_fit_modal(modal)
 
 
 func _layout_city_header(left:float,right:float,top:float,bottom:float,width:float,compact:bool)->void:
@@ -1061,7 +1132,7 @@ func _layout_city_header(left:float,right:float,top:float,bottom:float,width:flo
 	_city_dock_scroll.position=Vector2(left,_action_top);_city_dock_scroll.size=Vector2(width,dock_h)
 	for child in _city_dock_row.get_children():
 		if child is Button:
-			child.custom_minimum_size=Vector2(_touch*1.6 if child in [_research_button,_finance_button] else _touch,_touch)
+			child.custom_minimum_size=Vector2(_touch*1.6 if child in [_research_button,_finance_button,_workforce_button] else _touch,_touch)
 			child.add_theme_constant_override("icon_max_width",roundi(_touch*.52))
 	_city_stock_scroll.position=Vector2(left,hud_bottom+6.0)
 	var journal_h:=_touch+3.0 if is_instance_valid(_journal_button) and not _choosing_camp else 0.0

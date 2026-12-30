@@ -679,8 +679,8 @@ func carcass_offer(a:Dictionary)->Dictionary:
 	if tick<int(a.death_tick) or tick-int(a.death_tick)>=CARCASS_WINDOW_TICKS:return {}
 	return {"resource_id":CARCASS_RESOURCES[a.species_id],"available":int(a.carcass_remaining)}
 
-func advance_citizen_hunt(camp,owner,stock,techs:Array,era:String,day:int,workers_already_used:int=0)->Dictionary:
-	return CitizenHunting.advance_day(self,camp,owner,stock,techs,era,day,workers_already_used)
+func advance_citizen_hunt(camp,owner,stock,techs:Array,era:String,day:int,workers_already_used:int=0,named_capacity:int=-1)->Dictionary:
+	return CitizenHunting.advance_day(self,camp,owner,stock,techs,era,day,workers_already_used,named_capacity)
 
 func collect_carcass(id:String,lat:float,lon:float,stock,era:String,permitted:bool=false)->Dictionary:
 	# Source owner commits only after the existing production stock owner
