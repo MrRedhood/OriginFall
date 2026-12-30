@@ -19,8 +19,8 @@ def records():
          "planning_closed":True,"catalog_closed":True,"zoom_before":38.0,**WINDOW},
         {"schema":1,"sequence":2,"state":"following","id":ID,"profile_id":ID,"zoom":12.0,
          "target_error_m":0.0,"camera_offset_error_m":0.0,"camera_alignment":1.0,"paused":True,
-         "button_visible":True,"stop":[315,104],"stop_bounds":[271,80,359,128],
-         "stop_px_height":48,"stop_px_width":88,**WINDOW},
+         "button_visible":True,"resident_label_visible":True,"stop":[315,104],"stop_bounds":[225,80,405,128],
+         "stop_px_height":48,"stop_px_width":180,**WINDOW},
         {"schema":1,"sequence":3,"state":"stopped","id":ID,"follow_id":"","button_hidden":True,
          "profile_visible":True,"profile_close":[608,84],"paused":True,**WINDOW},
         {"schema":1,"sequence":4,"state":"closed","id":ID,"follow_id":"","button_hidden":True,
@@ -59,7 +59,7 @@ class FollowReceipts(unittest.TestCase):
 
     def test_close_camera_and_stop_accessible(self):
         for key,val in (("zoom",13),("zoom",4.9),("target_error_m",.15),("camera_offset_error_m",.11),
-                        ("camera_alignment",.98),("stop_px_height",46),("stop_px_width",46),
+                        ("camera_alignment",.98),("stop_px_height",46),("stop_px_width",159),("resident_label_visible",False),
                         ("stop_bounds",[50,60,90,108]),("stop",[20,20]),("button_visible",False),
                         ("window",[960,600]),("window_origin",[100,0])):
             rows=records();rows[1][key]=val

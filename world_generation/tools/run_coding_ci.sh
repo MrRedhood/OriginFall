@@ -27,6 +27,7 @@ run virtual-sector-batching 90 'VIRTUAL_MULTIMESH_QA' --script res://game/tests/
 run building-static-batch 90 'BUILDING_STATIC_BATCH_QA' --script res://game/tests/verify_building_static_batch.gd
 run compatibility-light-budget 60 'COMPATIBILITY_LIGHT_BUDGET' --script res://game/tests/verify_compatibility_light_budget.gd
 run production-cohorts 300 'COHORT_QA' --script res://tests/verify_compatibility_cohorts.gd
+run exact-construction-recipe-bindings 180 'SUMMARY 600 checks; 0 failures' --script res://game/tests/verify_construction.gd
 run natural-pack-mesh-index 180 'NATURAL_PACK_MESH_INDEX' --script res://tests/verify_natural_pack_mesh_index.gd
 run prepared-world-map 240 'PREPARED_WORLD_MAP' --script res://tests/verify_prepared_world_map.gd
 run chunk-stream-priority 240 'CHUNK_STREAM_PRIORITY' --script res://tests/verify_chunk_stream_priority.gd

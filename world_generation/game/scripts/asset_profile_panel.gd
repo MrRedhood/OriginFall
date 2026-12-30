@@ -82,7 +82,12 @@ func open_profile(profile:Dictionary,actions:Array=[],dispatcher:Callable=Callab
 		button.pressed.connect(func():
 			if not action_pending and not button.disabled and action_dispatch.is_valid():action_dispatch.call(str(action.get("kind",""))))
 
-	title_label.text=str(profile.get("name","Unknown asset"))
+	var observed:Dictionary=profile.get("observed",{})
+	var resident_name:=str(observed.get("Name","")) if not str(observed.get("Resident ID","")).is_empty() else ""
+	# A real selected citizen has a resident identity distinct from the
+	# reusable visual asset. Keep current.name and the guide reference intact.
+	title_label.text=resident_name if not resident_name.is_empty() else str(profile.get("name","Unknown asset"))
+	title_label.tooltip_text=str(profile.get("name","")) if not resident_name.is_empty() else ""
 	_refresh_icon()
 	body.text=profile_text(profile)
 	body.scroll_to_line(0)
@@ -112,6 +117,11 @@ func update_action_observed(values:Dictionary)->void:
 
 static func profile_text(profile:Dictionary)->String:
 	var lines:Array[String]=[]
+	var observed:Dictionary=profile.get("observed",{})
+	var named_resident:=not str(observed.get("Resident ID","")).is_empty() and not str(observed.get("Name","")).is_empty()
+	if named_resident:
+		_line(lines,"Current movement",observed.get("Follow activity",""))
+		_line(lines,"Appearance archetype",profile.get("name",""))
 	_line(lines,"Category",profile.get("category",""))
 	_line(lines,"Description",profile.get("description",""))
 	_line(lines,"Uses",profile.get("use",""))
@@ -153,9 +163,9 @@ static func profile_text(profile:Dictionary)->String:
 			lines.append("%s • %d person-hours\n%s"%[stage.name,int(stage.labor_hours),", ".join(requirements)])
 	elif profile.get("construction_reference_only",false):
 		lines.append("Construction\nReference only: no verified construction plan in the current mode.")
-	var observed:Dictionary=profile.get("observed",{})
 	for key in observed:
 		var caption:=str(key)
+		if named_resident and caption=="Follow activity":continue
 		if caption in ["Wildlife sighting eligible","Observed species key"]:continue # Action metadata, not player-facing biology.
 		if profile.has("plant") and caption in ["Remaining edible units","Remaining wood units","Remaining seed units"]:caption+=" (observed biology, not inventory)"
 		_line(lines,caption,observed[key])

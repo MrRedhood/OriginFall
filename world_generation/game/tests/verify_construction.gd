@@ -78,10 +78,23 @@ func run()->void:
 	if not catalog.valid:quit(1);return
 	var f:=FixtureWorld.new();var p=Production.new(catalog);var c=make(f,p)
 	check(c.definitions().size()==95,"95 civilian building definitions (49 preserved + 46 exact additions)")
-	var matched:=0
+	# The exact prior 842-recipe catalog proves all original workstation
+	# bindings remain unmodified. The only addition is the paid roof-tile
+	# recipe at the already operational village pottery kiln.
+	var previous=Catalog.new("res://tests/fixtures/production_catalog_842.json")
+	check(previous.valid and previous.digest=="a7932d9cd5bb77c3917d7569d28b43bbaecb914e76e4cb09fe4adadf418ed13d","exact immutable prior 842-recipe catalog")
+	var matched:=0;var baseline_matched:=0;var unchanged:=true
+	var added_stations:Array[String]=[]
 	for d in c.definitions():
-		if not p.list_recipes("",d.id).is_empty():matched+=p.list_recipes("",d.id).size()
-	check(matched==690,"exact BLD/PBL workstation recipe bindings for 95 base plans "+str(matched))
+		var old_rows:Array[Dictionary]=previous.list_recipes("",d.id)
+		var new_rows:Array[Dictionary]=p.list_recipes("",d.id)
+		var retained:Array[Dictionary]=[]
+		for row in new_rows:
+			if row.id=="village_kiln_roof_tile":added_stations.append(str(d.id))
+			else:retained.append(row)
+		baseline_matched+=old_rows.size();matched+=new_rows.size()
+		unchanged=unchanged and retained==old_rows
+	check(baseline_matched==690 and matched==691 and unchanged and added_stations==["BLD-000040"],"all 690 exact prior BLD/PBL recipe bindings and only one intended village-kiln addition "+str(matched))
 	check(p.inventory_snapshot().is_empty(),"no starting stock grant")
 	f.submerged=true
 	check(c.assess("BLD-000001",0,0,0).result=="prohibited","water footprint forbidden")

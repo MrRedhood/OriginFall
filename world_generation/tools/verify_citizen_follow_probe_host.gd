@@ -74,7 +74,9 @@ func run()->void:
 	ck(following.id==ready.id and following.profile_id==ready.id and world.followed_citizen_id==ready.id,"Exact identity retained in actual profile and camera")
 	ck(following.zoom<=12.0 and following.zoom>=5.0 and following.zoom<ready.zoom_before and following.target_error_m<=.1 and following.camera_offset_error_m<=.1 and following.camera_alignment>=.999,"Actual close camera and stationary target alignment")
 	var button:Button=world.follow_button
-	ck(button.is_visible_in_tree() and following.stop_px_height>=47 and following.stop_px_width>=47 and Geometry.window_from_local(button).y.length()*button.size.y>=47.5,"Visible Stop follow target is 48 physical pixels")
+	ck(button.is_visible_in_tree() and following.stop_px_height>=47 and following.stop_px_width>=160 and Geometry.window_from_local(button).y.length()*button.size.y>=47.5,"Visible Stop follow is at least 160×48 physical pixels for readable movement text")
+	var actual_sample:Dictionary=world.settler_view.follow_sample(ready.id)
+	ck(following.resident_label_visible and world.profile_panel.title_label.text==str(actual_sample.name) and button.text.contains(str(actual_sample.name)) and world.profile_panel.body.text.contains(str(actual_sample.activity)) and world.profile_panel.current.name!=world.profile_panel.title_label.text,"Actual resident name and movement are shown while canonical visual asset name remains intact")
 	ck(await at(following.stop),"Touch actual visible Stop follow control")
 	ck(await no_error_or_state(probe,"stopped") and world.followed_citizen_id.is_empty() and not world.follow_button.visible,"Actual manual stop clears camera tracking")
 	if failures:quit(1);return

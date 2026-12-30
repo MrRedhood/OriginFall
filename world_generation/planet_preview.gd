@@ -1581,14 +1581,18 @@ func _update_citizen_follow()->void:
 		camera.position=target+Vector3(0,zoom*.8,zoom*.78)
 		camera.look_at(target,Vector3.UP)
 	if is_instance_valid(follow_button):
-		var caption:="Stop follow · "+str(sample.name)+"\n"+str(sample.activity)
+		var activity_label:=str(sample.activity).get_slice(" · ",0)
+		var caption:="Stop follow · "+str(sample.name)+"\n"+activity_label
 		if _follow_caption!=caption:
 			_follow_caption=caption;follow_button.text=caption
-		follow_button.tooltip_text=str(sample.activity)
+		follow_button.tooltip_text="Following "+str(sample.name)+"\n"+str(sample.activity)
 		# Match the HUD's real 48px touch target even with a scaled mobile
 		# canvas. This changes only the visible stop control, not tracking.
 		var physical:=PhysicalGeometry.window_from_local(follow_button)
-		var minimum:=Vector2(maxf(120.0,ceilf(48.0/maxf(.15,physical.x.length()))),maxf(48.0,ceilf(48.0/maxf(.15,physical.y.length()))))
+		# Give the resident name and current movement label readable space,
+		# not merely a legal tap target. Preserve narrow viewport bounds.
+		var label_width_px:=minf(180.0,maxf(48.0,ui_root.size.x*physical.x.length()*.35))
+		var minimum:=Vector2(maxf(120.0,ceilf(label_width_px/maxf(.15,physical.x.length()))),maxf(48.0,ceilf(48.0/maxf(.15,physical.y.length()))))
 		if follow_button.custom_minimum_size!=minimum:follow_button.custom_minimum_size=minimum
 		var wanted:=follow_button.get_combined_minimum_size()
 		follow_button.size=Vector2(maxf(minimum.x,minf(wanted.x,maxf(120.0,ui_root.size.x*.44))),maxf(minimum.y,wanted.y))

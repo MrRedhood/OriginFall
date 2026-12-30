@@ -369,7 +369,7 @@ def follow_markers(lines):
         shared={"schema","sequence","state","id","paused"}
         fields={
             "ready":{"point","resident_count","candidate_count","tested_points","margin_px","settled","planning_closed","catalog_closed","zoom_before","window","window_origin"},
-            "following":{"profile_id","zoom","target_error_m","camera_offset_error_m","camera_alignment","button_visible","stop","stop_bounds","stop_px_height","stop_px_width","window","window_origin"},
+            "following":{"profile_id","zoom","target_error_m","camera_offset_error_m","camera_alignment","button_visible","resident_label_visible","stop","stop_bounds","stop_px_height","stop_px_width","window","window_origin"},
             "stopped":{"follow_id","button_hidden","profile_visible","profile_close","window","window_origin"},
             "closed":{"follow_id","button_hidden","profile_hidden","map_sequence_floor"},
         }
@@ -388,7 +388,7 @@ def follow_markers(lines):
             bounds=row.get("stop_bounds")
             origin=row.get("window_origin")
             window=row.get("window")
-            if (row.get("profile_id")!=row["id"] or row.get("button_visible") is not True
+            if (row.get("profile_id")!=row["id"] or row.get("button_visible") is not True or row.get("resident_label_visible") is not True
                     or row.get("window")!=records[0].get("window") or row.get("window_origin")!=records[0].get("window_origin")
                     or not _follow_num(row.get("zoom"),5,12) or row["zoom"]>=records[0]["zoom_before"]
                     or not _follow_num(row.get("target_error_m"),0,.100001)
@@ -399,7 +399,7 @@ def follow_markers(lines):
                             and origin[1]-2<=bounds[1]<bounds[3]<=origin[1]+window[1]+2)
                     or not (bounds[0]<=row["stop"][0]<=bounds[2] and bounds[1]<=row["stop"][1]<=bounds[3])
                     or type(row.get("stop_px_height")) is not int or row["stop_px_height"]<47
-                    or type(row.get("stop_px_width")) is not int or row["stop_px_width"]<47
+                    or type(row.get("stop_px_width")) is not int or row["stop_px_width"]<(160 if window[0]>=640 else 47)
                     or bounds[2]-bounds[0]<47 or bounds[3]-bounds[1]<47):
                 raise RuntimeError(f"Citizen follow did not track the same resident at close zoom with an accessible stop target: {row}")
         elif state=="stopped":

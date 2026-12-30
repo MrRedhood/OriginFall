@@ -1,0 +1,3009 @@
+{
+  "schema": 1,
+  "source_candidate": "5ce971c7cd508d76beae235f2807528d56ba298d",
+  "corrected_workflow_commit": "616295fb24e3c79ef4227ffb5dc839c62cfff154",
+  "corrected_tree": "7f88f18a2d54275fa8e1f283694a00ebc8f4ece7",
+  "scope": "Supplemental runtime and Android verification; exact full independent gate pending until latter artifact verified. Physical device not tested.",
+  "physical_device_verified": false,
+  "original_v1_failure": {
+    "run": 52852040422,
+    "job": 163611843613,
+    "artifact": 18282897930,
+    "failure": "cp: cannot stat world_generation/tests/fixtures/production_catalog_842.json: No such file or directory",
+    "correction": "V1 sparse checkout includes exact prior immutable catalog blob 041cf385d2486e5d4a34764a371b4d36016c3232, checked before geometry generation; no production or assertion change."
+  },
+  "workflows": {
+    "coding_and_full": 52852040481,
+    "developer_android": 52852040576,
+    "integrated_android": 52852040554,
+    "host_integration": 52852040625,
+    "corrected_v1": 52853044113
+  },
+  "developer_android": {
+    "schema": 1,
+    "source_commit": "5ce971c7cd508d76beae235f2807528d56ba298d",
+    "workflow": 52852040576,
+    "developer_android_follow_runtime_verified": true,
+    "physical_device_verified": false,
+    "runtimes": [
+      {
+        "artifact_id": 18282528159,
+        "artifact_sha256": "1f270b025383e4c5d735a30bd4a1dd56ffeb9a85dca44de955c0a27722df5d37",
+        "api": 24,
+        "abi": "x86_64",
+        "translated": false,
+        "total_pss_kib": 458932,
+        "elapsed_ms": 25270,
+        "startup_p95_ms": 81.0,
+        "apk_sha256": "15a4bd4d352ae44b084483b77ed75f1cac29aed40e2df518da926c871f8d3323",
+        "follow": {
+          "ready": {
+            "candidate_count": 917,
+            "catalog_closed": true,
+            "id": "camp-02",
+            "margin_px": 1,
+            "paused": true,
+            "planning_closed": true,
+            "point": [
+              304,
+              144
+            ],
+            "resident_count": 30,
+            "schema": 1,
+            "sequence": 1,
+            "settled": true,
+            "state": "ready",
+            "tested_points": 2,
+            "window": [
+              640,
+              320
+            ],
+            "window_origin": [
+              0,
+              0
+            ],
+            "zoom_before": 38.0
+          },
+          "following": {
+            "button_visible": true,
+            "camera_alignment": 1.0,
+            "camera_offset_error_m": 0.0,
+            "id": "camp-02",
+            "paused": true,
+            "profile_id": "camp-02",
+            "schema": 1,
+            "sequence": 2,
+            "state": "following",
+            "stop": [
+              320,
+              97
+            ],
+            "stop_bounds": [
+              288,
+              73,
+              352,
+              121
+            ],
+            "stop_px_height": 48,
+            "stop_px_width": 64,
+            "target_error_m": 0.0,
+            "window": [
+              640,
+              320
+            ],
+            "window_origin": [
+              0,
+              0
+            ],
+            "zoom": 12.0
+          },
+          "stopped": {
+            "button_hidden": true,
+            "follow_id": "",
+            "id": "camp-02",
+            "paused": true,
+            "profile_close": [
+              611,
+              91
+            ],
+            "profile_visible": true,
+            "schema": 1,
+            "sequence": 3,
+            "state": "stopped",
+            "window": [
+              640,
+              320
+            ],
+            "window_origin": [
+              0,
+              0
+            ]
+          },
+          "closed": {
+            "button_hidden": true,
+            "follow_id": "",
+            "id": "camp-02",
+            "map_sequence_floor": 7,
+            "paused": true,
+            "profile_hidden": true,
+            "schema": 1,
+            "sequence": 4,
+            "state": "closed"
+          },
+          "scope": "Paused actual resident identity/close camera/visible stop touch; no simulated moving citizen or physical-device claim"
+        },
+        "planning": {
+          "opened": {
+            "bounds": [
+              434,
+              29,
+              637,
+              287
+            ],
+            "catalog_closed": true,
+            "close": [
+              617,
+              57
+            ],
+            "close_px_height": 48,
+            "overlay_tab": [
+              543,
+              107
+            ],
+            "paused": true,
+            "sequence": 5,
+            "settled": true,
+            "state": "opened",
+            "window": [
+              640,
+              320
+            ],
+            "window_origin": [
+              0,
+              0
+            ]
+          },
+          "overlay": {
+            "bounds": [
+              434,
+              29,
+              637,
+              287
+            ],
+            "catalog_closed": true,
+            "close": [
+              617,
+              57
+            ],
+            "close_px_height": 48,
+            "overlay_tab": [
+              543,
+              107
+            ],
+            "paused": true,
+            "refresh": [
+              533,
+              205
+            ],
+            "refresh_px_height": 48,
+            "sequence": 6,
+            "settled": true,
+            "state": "overlay",
+            "window": [
+              640,
+              320
+            ],
+            "window_origin": [
+              0,
+              0
+            ]
+          },
+          "coverage": {
+            "bounds": [
+              434,
+              29,
+              637,
+              287
+            ],
+            "catalog_closed": true,
+            "close": [
+              617,
+              57
+            ],
+            "close_px_height": 48,
+            "mode": "water",
+            "overlay_tab": [
+              543,
+              107
+            ],
+            "paused": true,
+            "refresh": [
+              533,
+              205
+            ],
+            "refresh_px_height": 48,
+            "samples": 181,
+            "sequence": 7,
+            "settled": true,
+            "state": "coverage",
+            "triangles": 324,
+            "window": [
+              640,
+              320
+            ],
+            "window_origin": [
+              0,
+              0
+            ]
+          },
+          "closed": {
+            "button": [
+              335,
+              285
+            ],
+            "catalog_closed": true,
+            "coverage_hidden": true,
+            "pause": [
+              29,
+              27
+            ],
+            "paused": true,
+            "sequence": 8,
+            "settled": true,
+            "state": "closed"
+          }
+        },
+        "screenshot_sha256": "fad89965ffea5a6824aed8602a46c8e5aa872cfb901adb90c150a741d613f219",
+        "measurement_scope": "Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred"
+      },
+      {
+        "artifact_id": 18283152846,
+        "artifact_sha256": "88c4659aefaa6d7b2aa9c7305e611cc5449bed730511a9de96cafb75d9ad73cc",
+        "api": 30,
+        "abi": "x86_64",
+        "translated": false,
+        "total_pss_kib": 597616,
+        "elapsed_ms": 28686,
+        "startup_p95_ms": 60.0,
+        "apk_sha256": "15a4bd4d352ae44b084483b77ed75f1cac29aed40e2df518da926c871f8d3323",
+        "follow": {
+          "ready": {
+            "candidate_count": 917,
+            "catalog_closed": true,
+            "id": "camp-02",
+            "margin_px": 1,
+            "paused": true,
+            "planning_closed": true,
+            "point": [
+              304,
+              144
+            ],
+            "resident_count": 30,
+            "schema": 1,
+            "sequence": 1,
+            "settled": true,
+            "state": "ready",
+            "tested_points": 2,
+            "window": [
+              640,
+              320
+            ],
+            "window_origin": [
+              0,
+              0
+            ],
+            "zoom_before": 38.0
+          },
+          "following": {
+            "button_visible": true,
+            "camera_alignment": 1.0,
+            "camera_offset_error_m": 0.0,
+            "id": "camp-02",
+            "paused": true,
+            "profile_id": "camp-02",
+            "schema": 1,
+            "sequence": 2,
+            "state": "following",
+            "stop": [
+              320,
+              97
+            ],
+            "stop_bounds": [
+              288,
+              73,
+              352,
+              121
+            ],
+            "stop_px_height": 48,
+            "stop_px_width": 64,
+            "target_error_m": 0.0,
+            "window": [
+              640,
+              320
+            ],
+            "window_origin": [
+              0,
+              0
+            ],
+            "zoom": 12.0
+          },
+          "stopped": {
+            "button_hidden": true,
+            "follow_id": "",
+            "id": "camp-02",
+            "paused": true,
+            "profile_close": [
+              611,
+              91
+            ],
+            "profile_visible": true,
+            "schema": 1,
+            "sequence": 3,
+            "state": "stopped",
+            "window": [
+              640,
+              320
+            ],
+            "window_origin": [
+              0,
+              0
+            ]
+          },
+          "closed": {
+            "button_hidden": true,
+            "follow_id": "",
+            "id": "camp-02",
+            "map_sequence_floor": 7,
+            "paused": true,
+            "profile_hidden": true,
+            "schema": 1,
+            "sequence": 4,
+            "state": "closed"
+          },
+          "scope": "Paused actual resident identity/close camera/visible stop touch; no simulated moving citizen or physical-device claim"
+        },
+        "planning": {
+          "opened": {
+            "bounds": [
+              434,
+              29,
+              637,
+              287
+            ],
+            "catalog_closed": true,
+            "close": [
+              617,
+              57
+            ],
+            "close_px_height": 48,
+            "overlay_tab": [
+              543,
+              107
+            ],
+            "paused": true,
+            "sequence": 5,
+            "settled": true,
+            "state": "opened",
+            "window": [
+              640,
+              320
+            ],
+            "window_origin": [
+              0,
+              0
+            ]
+          },
+          "overlay": {
+            "bounds": [
+              434,
+              29,
+              637,
+              287
+            ],
+            "catalog_closed": true,
+            "close": [
+              617,
+              57
+            ],
+            "close_px_height": 48,
+            "overlay_tab": [
+              543,
+              107
+            ],
+            "paused": true,
+            "refresh": [
+              533,
+              205
+            ],
+            "refresh_px_height": 48,
+            "sequence": 6,
+            "settled": true,
+            "state": "overlay",
+            "window": [
+              640,
+              320
+            ],
+            "window_origin": [
+              0,
+              0
+            ]
+          },
+          "coverage": {
+            "bounds": [
+              434,
+              29,
+              637,
+              287
+            ],
+            "catalog_closed": true,
+            "close": [
+              617,
+              57
+            ],
+            "close_px_height": 48,
+            "mode": "water",
+            "overlay_tab": [
+              543,
+              107
+            ],
+            "paused": true,
+            "refresh": [
+              533,
+              205
+            ],
+            "refresh_px_height": 48,
+            "samples": 181,
+            "sequence": 7,
+            "settled": true,
+            "state": "coverage",
+            "triangles": 324,
+            "window": [
+              640,
+              320
+            ],
+            "window_origin": [
+              0,
+              0
+            ]
+          },
+          "closed": {
+            "button": [
+              335,
+              285
+            ],
+            "catalog_closed": true,
+            "coverage_hidden": true,
+            "pause": [
+              29,
+              27
+            ],
+            "paused": true,
+            "sequence": 8,
+            "settled": true,
+            "state": "closed"
+          }
+        },
+        "screenshot_sha256": "3c8a63b5ac195941acb0adf2f31307e03427fcef1ebba6365caa870fd8a31f96",
+        "measurement_scope": "Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred"
+      },
+      {
+        "artifact_id": 18283935737,
+        "artifact_sha256": "62d6d1e49e97d5fc725d09c125333284abfba8e9e39d98cc347dca5ccc9ccd67",
+        "api": 30,
+        "abi": "armeabi-v7a",
+        "translated": true,
+        "total_pss_kib": 669559,
+        "elapsed_ms": 66612,
+        "startup_p95_ms": 89.0,
+        "apk_sha256": "db95ac5b324f27f7267638bd604c67654245781de68b7206ae5f93dc5e8ccaf0",
+        "follow": {
+          "ready": {
+            "candidate_count": 917,
+            "catalog_closed": true,
+            "id": "camp-02",
+            "margin_px": 1,
+            "paused": true,
+            "planning_closed": true,
+            "point": [
+              304,
+              144
+            ],
+            "resident_count": 30,
+            "schema": 1,
+            "sequence": 1,
+            "settled": true,
+            "state": "ready",
+            "tested_points": 2,
+            "window": [
+              640,
+              320
+            ],
+            "window_origin": [
+              0,
+              0
+            ],
+            "zoom_before": 38.0
+          },
+          "following": {
+            "button_visible": true,
+            "camera_alignment": 1.0,
+            "camera_offset_error_m": 0.0,
+            "id": "camp-02",
+            "paused": true,
+            "profile_id": "camp-02",
+            "schema": 1,
+            "sequence": 2,
+            "state": "following",
+            "stop": [
+              320,
+              97
+            ],
+            "stop_bounds": [
+              288,
+              73,
+              352,
+              121
+            ],
+            "stop_px_height": 48,
+            "stop_px_width": 64,
+            "target_error_m": 0.0,
+            "window": [
+              640,
+              320
+            ],
+            "window_origin": [
+              0,
+              0
+            ],
+            "zoom": 12.0
+          },
+          "stopped": {
+            "button_hidden": true,
+            "follow_id": "",
+            "id": "camp-02",
+            "paused": true,
+            "profile_close": [
+              611,
+              91
+            ],
+            "profile_visible": true,
+            "schema": 1,
+            "sequence": 3,
+            "state": "stopped",
+            "window": [
+              640,
+              320
+            ],
+            "window_origin": [
+              0,
+              0
+            ]
+          },
+          "closed": {
+            "button_hidden": true,
+            "follow_id": "",
+            "id": "camp-02",
+            "map_sequence_floor": 7,
+            "paused": true,
+            "profile_hidden": true,
+            "schema": 1,
+            "sequence": 4,
+            "state": "closed"
+          },
+          "scope": "Paused actual resident identity/close camera/visible stop touch; no simulated moving citizen or physical-device claim"
+        },
+        "planning": {
+          "opened": {
+            "bounds": [
+              434,
+              29,
+              637,
+              287
+            ],
+            "catalog_closed": true,
+            "close": [
+              617,
+              57
+            ],
+            "close_px_height": 48,
+            "overlay_tab": [
+              543,
+              107
+            ],
+            "paused": true,
+            "sequence": 5,
+            "settled": true,
+            "state": "opened",
+            "window": [
+              640,
+              320
+            ],
+            "window_origin": [
+              0,
+              0
+            ]
+          },
+          "overlay": {
+            "bounds": [
+              434,
+              29,
+              637,
+              287
+            ],
+            "catalog_closed": true,
+            "close": [
+              617,
+              57
+            ],
+            "close_px_height": 48,
+            "overlay_tab": [
+              543,
+              107
+            ],
+            "paused": true,
+            "refresh": [
+              533,
+              205
+            ],
+            "refresh_px_height": 48,
+            "sequence": 6,
+            "settled": true,
+            "state": "overlay",
+            "window": [
+              640,
+              320
+            ],
+            "window_origin": [
+              0,
+              0
+            ]
+          },
+          "coverage": {
+            "bounds": [
+              434,
+              29,
+              637,
+              287
+            ],
+            "catalog_closed": true,
+            "close": [
+              617,
+              57
+            ],
+            "close_px_height": 48,
+            "mode": "water",
+            "overlay_tab": [
+              543,
+              107
+            ],
+            "paused": true,
+            "refresh": [
+              533,
+              205
+            ],
+            "refresh_px_height": 48,
+            "samples": 181,
+            "sequence": 7,
+            "settled": true,
+            "state": "coverage",
+            "triangles": 324,
+            "window": [
+              640,
+              320
+            ],
+            "window_origin": [
+              0,
+              0
+            ]
+          },
+          "closed": {
+            "button": [
+              335,
+              285
+            ],
+            "catalog_closed": true,
+            "coverage_hidden": true,
+            "pause": [
+              29,
+              27
+            ],
+            "paused": true,
+            "sequence": 8,
+            "settled": true,
+            "state": "closed"
+          }
+        },
+        "screenshot_sha256": "44d27fa8515a487197a024cc1961d343fe4a708c7b27e9e0a9fdf1f66c1d1ce3",
+        "measurement_scope": "Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred"
+      },
+      {
+        "artifact_id": 18283681123,
+        "artifact_sha256": "2148c9001994e9499cfd466ade7e4db3c90e73d91a6783eefcd89aa81e86be8c",
+        "api": 35,
+        "abi": "arm64-v8a",
+        "translated": true,
+        "total_pss_kib": 907796,
+        "elapsed_ms": 41394,
+        "startup_p95_ms": 60.0,
+        "apk_sha256": "bfea3359d2db29bbc9708452c6dbb34a1da595745765f0e2dfd3bbf4ddd5249a",
+        "follow": {
+          "ready": {
+            "candidate_count": 917,
+            "catalog_closed": true,
+            "id": "camp-02",
+            "margin_px": 1,
+            "paused": true,
+            "planning_closed": true,
+            "point": [
+              304,
+              144
+            ],
+            "resident_count": 30,
+            "schema": 1,
+            "sequence": 1,
+            "settled": true,
+            "state": "ready",
+            "tested_points": 2,
+            "window": [
+              640,
+              320
+            ],
+            "window_origin": [
+              0,
+              0
+            ],
+            "zoom_before": 38.0
+          },
+          "following": {
+            "button_visible": true,
+            "camera_alignment": 1.0,
+            "camera_offset_error_m": 0.0,
+            "id": "camp-02",
+            "paused": true,
+            "profile_id": "camp-02",
+            "schema": 1,
+            "sequence": 2,
+            "state": "following",
+            "stop": [
+              320,
+              97
+            ],
+            "stop_bounds": [
+              288,
+              73,
+              352,
+              121
+            ],
+            "stop_px_height": 48,
+            "stop_px_width": 64,
+            "target_error_m": 0.0,
+            "window": [
+              640,
+              320
+            ],
+            "window_origin": [
+              0,
+              0
+            ],
+            "zoom": 12.0
+          },
+          "stopped": {
+            "button_hidden": true,
+            "follow_id": "",
+            "id": "camp-02",
+            "paused": true,
+            "profile_close": [
+              611,
+              91
+            ],
+            "profile_visible": true,
+            "schema": 1,
+            "sequence": 3,
+            "state": "stopped",
+            "window": [
+              640,
+              320
+            ],
+            "window_origin": [
+              0,
+              0
+            ]
+          },
+          "closed": {
+            "button_hidden": true,
+            "follow_id": "",
+            "id": "camp-02",
+            "map_sequence_floor": 7,
+            "paused": true,
+            "profile_hidden": true,
+            "schema": 1,
+            "sequence": 4,
+            "state": "closed"
+          },
+          "scope": "Paused actual resident identity/close camera/visible stop touch; no simulated moving citizen or physical-device claim"
+        },
+        "planning": {
+          "opened": {
+            "bounds": [
+              434,
+              29,
+              637,
+              287
+            ],
+            "catalog_closed": true,
+            "close": [
+              617,
+              57
+            ],
+            "close_px_height": 48,
+            "overlay_tab": [
+              543,
+              107
+            ],
+            "paused": true,
+            "sequence": 5,
+            "settled": true,
+            "state": "opened",
+            "window": [
+              640,
+              320
+            ],
+            "window_origin": [
+              0,
+              0
+            ]
+          },
+          "overlay": {
+            "bounds": [
+              434,
+              29,
+              637,
+              287
+            ],
+            "catalog_closed": true,
+            "close": [
+              617,
+              57
+            ],
+            "close_px_height": 48,
+            "overlay_tab": [
+              543,
+              107
+            ],
+            "paused": true,
+            "refresh": [
+              533,
+              205
+            ],
+            "refresh_px_height": 48,
+            "sequence": 6,
+            "settled": true,
+            "state": "overlay",
+            "window": [
+              640,
+              320
+            ],
+            "window_origin": [
+              0,
+              0
+            ]
+          },
+          "coverage": {
+            "bounds": [
+              434,
+              29,
+              637,
+              287
+            ],
+            "catalog_closed": true,
+            "close": [
+              617,
+              57
+            ],
+            "close_px_height": 48,
+            "mode": "water",
+            "overlay_tab": [
+              543,
+              107
+            ],
+            "paused": true,
+            "refresh": [
+              533,
+              205
+            ],
+            "refresh_px_height": 48,
+            "samples": 181,
+            "sequence": 7,
+            "settled": true,
+            "state": "coverage",
+            "triangles": 324,
+            "window": [
+              640,
+              320
+            ],
+            "window_origin": [
+              0,
+              0
+            ]
+          },
+          "closed": {
+            "button": [
+              335,
+              285
+            ],
+            "catalog_closed": true,
+            "coverage_hidden": true,
+            "pause": [
+              29,
+              27
+            ],
+            "paused": true,
+            "sequence": 8,
+            "settled": true,
+            "state": "closed"
+          }
+        },
+        "screenshot_sha256": "18b5c5bf555be7ae4cc76bd6fc649d842f40942d195c11b0ee83b1dc996ea0e5",
+        "measurement_scope": "Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred"
+      }
+    ]
+  },
+  "v1_build": {
+    "artifact_id": 18283724087,
+    "sha256": "9a62a1ce21d10ea23d038404ed383c7d1c8f19c8c305e8144fd022e6009ddbe6",
+    "geometry_packs": 174,
+    "raw_glb_bytes": 221781168,
+    "verified_source_blobs": 679,
+    "runtime_data_bytes": 15198932,
+    "icon_bytes": 6615006,
+    "etc2_actual_count": 462,
+    "etc2_actual_bytes": 89495472,
+    "log_hashes": {
+      "verify_livestock_economy.log": "14bdc69d40ff4aa2661b5e3e620b589f5409cc45247fb2a0b986bbb6b6e90ba2",
+      "verify_city_density_redevelopment.log": "1551eab980a838e3f938cb065ae139751da1d30883b691cdc69b65c515c71e4d",
+      "verify_limestone_margin_stock.log": "a2969eab3d07b53d746c786bc5f49847831b7c643d1a564e64122277092dd82f",
+      "verify_limestone_downstream.log": "7692b480cee1bd64eb2b13e41739cc49c93dee7e768d52229cf8496cfd454cb6",
+      "verify_village_kiln_roof_tile.log": "4920abd0101a7c11f79d4d9640658349a15ec3836dcf0e5c83c06d534ed7a1a4",
+      "v1-follow-host.log": "e4e6abe5b72f450d34f99d0c86f10260a2224284e6248a34ab1757cb9b33de2d",
+      "v1-follow-host-wire.log": "17f463a75136805f8b3ac4d0b7eec02b31b7d9bf611a379d88b18157a6c93b91",
+      "v1-soak-headless.log": "b59389ba8d3a0b026493e8be9da03e8d5f0470f6adc5615d7d6cc481809c8052",
+      "v1-soak-gles.log": "692ff710f4e3f36a5fbabd1cf2bc648997099eaf3c3dc00d5f57f4dd7616ad59"
+    }
+  },
+  "v1_runtime": [
+    {
+      "artifact_id": 18284256878,
+      "artifact_sha256": "8fcbc9aa38b16fae1e47f49b36951e8758af352c19cb29f8a3db87d4456357a6",
+      "api": 24,
+      "abi": "x86_64",
+      "translated": false,
+      "total_pss_kib": 454891,
+      "elapsed_ms": 27932,
+      "startup_p95_ms": 106.0,
+      "apk_sha256": "c74a0dec56ffbb1a2bd54e4dd1f10c9072d86de0ead832b4aca5b15a723afef9",
+      "follow": {
+        "ready": {
+          "candidate_count": 917,
+          "catalog_closed": true,
+          "id": "camp-01",
+          "margin_px": 1,
+          "paused": true,
+          "planning_closed": true,
+          "point": [
+            340,
+            156
+          ],
+          "resident_count": 30,
+          "schema": 1,
+          "sequence": 1,
+          "settled": true,
+          "state": "ready",
+          "tested_points": 1,
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ],
+          "zoom_before": 38.0
+        },
+        "following": {
+          "button_visible": true,
+          "camera_alignment": 1.0,
+          "camera_offset_error_m": 0.0,
+          "id": "camp-01",
+          "paused": true,
+          "profile_id": "camp-01",
+          "schema": 1,
+          "sequence": 2,
+          "state": "following",
+          "stop": [
+            320,
+            97
+          ],
+          "stop_bounds": [
+            288,
+            73,
+            352,
+            121
+          ],
+          "stop_px_height": 48,
+          "stop_px_width": 64,
+          "target_error_m": 0.0,
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ],
+          "zoom": 12.0
+        },
+        "stopped": {
+          "button_hidden": true,
+          "follow_id": "",
+          "id": "camp-01",
+          "paused": true,
+          "profile_close": [
+            611,
+            91
+          ],
+          "profile_visible": true,
+          "schema": 1,
+          "sequence": 3,
+          "state": "stopped",
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ]
+        },
+        "closed": {
+          "button_hidden": true,
+          "follow_id": "",
+          "id": "camp-01",
+          "map_sequence_floor": 3,
+          "paused": true,
+          "profile_hidden": true,
+          "schema": 1,
+          "sequence": 4,
+          "state": "closed"
+        },
+        "scope": "Paused actual resident identity/close camera/visible stop touch; no simulated moving citizen or physical-device claim"
+      },
+      "planning": {
+        "opened": {
+          "bounds": [
+            434,
+            29,
+            637,
+            287
+          ],
+          "catalog_closed": true,
+          "close": [
+            617,
+            57
+          ],
+          "close_px_height": 48,
+          "overlay_tab": [
+            543,
+            107
+          ],
+          "paused": true,
+          "sequence": 5,
+          "settled": true,
+          "state": "opened",
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ]
+        },
+        "overlay": {
+          "bounds": [
+            434,
+            29,
+            637,
+            287
+          ],
+          "catalog_closed": true,
+          "close": [
+            617,
+            57
+          ],
+          "close_px_height": 48,
+          "overlay_tab": [
+            543,
+            107
+          ],
+          "paused": true,
+          "refresh": [
+            533,
+            205
+          ],
+          "refresh_px_height": 48,
+          "sequence": 6,
+          "settled": true,
+          "state": "overlay",
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ]
+        },
+        "coverage": {
+          "bounds": [
+            434,
+            29,
+            637,
+            287
+          ],
+          "catalog_closed": true,
+          "close": [
+            617,
+            57
+          ],
+          "close_px_height": 48,
+          "mode": "water",
+          "overlay_tab": [
+            543,
+            107
+          ],
+          "paused": true,
+          "refresh": [
+            533,
+            205
+          ],
+          "refresh_px_height": 48,
+          "samples": 181,
+          "sequence": 7,
+          "settled": true,
+          "state": "coverage",
+          "triangles": 324,
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ]
+        },
+        "closed": {
+          "button": [
+            335,
+            285
+          ],
+          "catalog_closed": true,
+          "coverage_hidden": true,
+          "pause": [
+            29,
+            27
+          ],
+          "paused": true,
+          "sequence": 8,
+          "settled": true,
+          "state": "closed"
+        }
+      },
+      "screenshot_sha256": "b577133ea096d218f988a8b8e70a2e3306685651c135a32732ed688e1516fcce",
+      "measurement_scope": "Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred"
+    },
+    {
+      "artifact_id": 18284650933,
+      "artifact_sha256": "6b837806dd9bd0830af5f49a410edbaac02eaf4b2b3614938790061136236c9c",
+      "api": 30,
+      "abi": "x86_64",
+      "translated": false,
+      "total_pss_kib": 593038,
+      "elapsed_ms": 24718,
+      "startup_p95_ms": 48.0,
+      "apk_sha256": "c74a0dec56ffbb1a2bd54e4dd1f10c9072d86de0ead832b4aca5b15a723afef9",
+      "follow": {
+        "ready": {
+          "candidate_count": 917,
+          "catalog_closed": true,
+          "id": "camp-01",
+          "margin_px": 1,
+          "paused": true,
+          "planning_closed": true,
+          "point": [
+            340,
+            156
+          ],
+          "resident_count": 30,
+          "schema": 1,
+          "sequence": 1,
+          "settled": true,
+          "state": "ready",
+          "tested_points": 1,
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ],
+          "zoom_before": 38.0
+        },
+        "following": {
+          "button_visible": true,
+          "camera_alignment": 1.0,
+          "camera_offset_error_m": 0.0,
+          "id": "camp-01",
+          "paused": true,
+          "profile_id": "camp-01",
+          "schema": 1,
+          "sequence": 2,
+          "state": "following",
+          "stop": [
+            320,
+            97
+          ],
+          "stop_bounds": [
+            288,
+            73,
+            352,
+            121
+          ],
+          "stop_px_height": 48,
+          "stop_px_width": 64,
+          "target_error_m": 0.0,
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ],
+          "zoom": 12.0
+        },
+        "stopped": {
+          "button_hidden": true,
+          "follow_id": "",
+          "id": "camp-01",
+          "paused": true,
+          "profile_close": [
+            611,
+            91
+          ],
+          "profile_visible": true,
+          "schema": 1,
+          "sequence": 3,
+          "state": "stopped",
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ]
+        },
+        "closed": {
+          "button_hidden": true,
+          "follow_id": "",
+          "id": "camp-01",
+          "map_sequence_floor": 3,
+          "paused": true,
+          "profile_hidden": true,
+          "schema": 1,
+          "sequence": 4,
+          "state": "closed"
+        },
+        "scope": "Paused actual resident identity/close camera/visible stop touch; no simulated moving citizen or physical-device claim"
+      },
+      "planning": {
+        "opened": {
+          "bounds": [
+            434,
+            29,
+            637,
+            287
+          ],
+          "catalog_closed": true,
+          "close": [
+            617,
+            57
+          ],
+          "close_px_height": 48,
+          "overlay_tab": [
+            543,
+            107
+          ],
+          "paused": true,
+          "sequence": 5,
+          "settled": true,
+          "state": "opened",
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ]
+        },
+        "overlay": {
+          "bounds": [
+            434,
+            29,
+            637,
+            287
+          ],
+          "catalog_closed": true,
+          "close": [
+            617,
+            57
+          ],
+          "close_px_height": 48,
+          "overlay_tab": [
+            543,
+            107
+          ],
+          "paused": true,
+          "refresh": [
+            533,
+            205
+          ],
+          "refresh_px_height": 48,
+          "sequence": 6,
+          "settled": true,
+          "state": "overlay",
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ]
+        },
+        "coverage": {
+          "bounds": [
+            434,
+            29,
+            637,
+            287
+          ],
+          "catalog_closed": true,
+          "close": [
+            617,
+            57
+          ],
+          "close_px_height": 48,
+          "mode": "water",
+          "overlay_tab": [
+            543,
+            107
+          ],
+          "paused": true,
+          "refresh": [
+            533,
+            205
+          ],
+          "refresh_px_height": 48,
+          "samples": 181,
+          "sequence": 7,
+          "settled": true,
+          "state": "coverage",
+          "triangles": 324,
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ]
+        },
+        "closed": {
+          "button": [
+            335,
+            285
+          ],
+          "catalog_closed": true,
+          "coverage_hidden": true,
+          "pause": [
+            29,
+            27
+          ],
+          "paused": true,
+          "sequence": 8,
+          "settled": true,
+          "state": "closed"
+        }
+      },
+      "screenshot_sha256": "1cdfc34239c7874f529001baa14c3543b6b295c0809b3c5a5d8bdd8bf8af9633",
+      "measurement_scope": "Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred"
+    },
+    {
+      "artifact_id": 18284481061,
+      "artifact_sha256": "4c69a002a6b83837c6efe6d3ee4d4d6c57bdefa5021945236fcb9311b1efea3b",
+      "api": 30,
+      "abi": "armeabi-v7a",
+      "translated": true,
+      "total_pss_kib": 664227,
+      "elapsed_ms": 43897,
+      "startup_p95_ms": 64.0,
+      "apk_sha256": "f99338caf47b76f80da4d5f8a4a768f5c6ec43f95fbdf04b7dd1acb332cd4fd5",
+      "follow": {
+        "ready": {
+          "candidate_count": 917,
+          "catalog_closed": true,
+          "id": "camp-01",
+          "margin_px": 1,
+          "paused": true,
+          "planning_closed": true,
+          "point": [
+            340,
+            156
+          ],
+          "resident_count": 30,
+          "schema": 1,
+          "sequence": 1,
+          "settled": true,
+          "state": "ready",
+          "tested_points": 1,
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ],
+          "zoom_before": 38.0
+        },
+        "following": {
+          "button_visible": true,
+          "camera_alignment": 1.0,
+          "camera_offset_error_m": 0.0,
+          "id": "camp-01",
+          "paused": true,
+          "profile_id": "camp-01",
+          "schema": 1,
+          "sequence": 2,
+          "state": "following",
+          "stop": [
+            320,
+            97
+          ],
+          "stop_bounds": [
+            288,
+            73,
+            352,
+            121
+          ],
+          "stop_px_height": 48,
+          "stop_px_width": 64,
+          "target_error_m": 0.0,
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ],
+          "zoom": 12.0
+        },
+        "stopped": {
+          "button_hidden": true,
+          "follow_id": "",
+          "id": "camp-01",
+          "paused": true,
+          "profile_close": [
+            611,
+            91
+          ],
+          "profile_visible": true,
+          "schema": 1,
+          "sequence": 3,
+          "state": "stopped",
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ]
+        },
+        "closed": {
+          "button_hidden": true,
+          "follow_id": "",
+          "id": "camp-01",
+          "map_sequence_floor": 3,
+          "paused": true,
+          "profile_hidden": true,
+          "schema": 1,
+          "sequence": 4,
+          "state": "closed"
+        },
+        "scope": "Paused actual resident identity/close camera/visible stop touch; no simulated moving citizen or physical-device claim"
+      },
+      "planning": {
+        "opened": {
+          "bounds": [
+            434,
+            29,
+            637,
+            287
+          ],
+          "catalog_closed": true,
+          "close": [
+            617,
+            57
+          ],
+          "close_px_height": 48,
+          "overlay_tab": [
+            543,
+            107
+          ],
+          "paused": true,
+          "sequence": 5,
+          "settled": true,
+          "state": "opened",
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ]
+        },
+        "overlay": {
+          "bounds": [
+            434,
+            29,
+            637,
+            287
+          ],
+          "catalog_closed": true,
+          "close": [
+            617,
+            57
+          ],
+          "close_px_height": 48,
+          "overlay_tab": [
+            543,
+            107
+          ],
+          "paused": true,
+          "refresh": [
+            533,
+            205
+          ],
+          "refresh_px_height": 48,
+          "sequence": 6,
+          "settled": true,
+          "state": "overlay",
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ]
+        },
+        "coverage": {
+          "bounds": [
+            434,
+            29,
+            637,
+            287
+          ],
+          "catalog_closed": true,
+          "close": [
+            617,
+            57
+          ],
+          "close_px_height": 48,
+          "mode": "water",
+          "overlay_tab": [
+            543,
+            107
+          ],
+          "paused": true,
+          "refresh": [
+            533,
+            205
+          ],
+          "refresh_px_height": 48,
+          "samples": 181,
+          "sequence": 7,
+          "settled": true,
+          "state": "coverage",
+          "triangles": 324,
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ]
+        },
+        "closed": {
+          "button": [
+            335,
+            285
+          ],
+          "catalog_closed": true,
+          "coverage_hidden": true,
+          "pause": [
+            29,
+            27
+          ],
+          "paused": true,
+          "sequence": 8,
+          "settled": true,
+          "state": "closed"
+        }
+      },
+      "screenshot_sha256": "5d3dd2b50bc66b9b27ee8b7a320ebbab16eccb5a194505d942c6ad4c78b6016d",
+      "measurement_scope": "Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred"
+    },
+    {
+      "artifact_id": 18284722179,
+      "artifact_sha256": "5396b9edefbe3cfd09611d2eb402fb1cd7da8cab2d0588e528383e1a0fc1494f",
+      "api": 35,
+      "abi": "arm64-v8a",
+      "translated": true,
+      "total_pss_kib": 879976,
+      "elapsed_ms": 67597,
+      "startup_p95_ms": 91.0,
+      "apk_sha256": "93a79b3a2607eab809999df5965f3060a14424caaa81544a240a73976c0ae75f",
+      "follow": {
+        "ready": {
+          "candidate_count": 917,
+          "catalog_closed": true,
+          "id": "camp-01",
+          "margin_px": 1,
+          "paused": true,
+          "planning_closed": true,
+          "point": [
+            340,
+            156
+          ],
+          "resident_count": 30,
+          "schema": 1,
+          "sequence": 1,
+          "settled": true,
+          "state": "ready",
+          "tested_points": 1,
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ],
+          "zoom_before": 38.0
+        },
+        "following": {
+          "button_visible": true,
+          "camera_alignment": 1.0,
+          "camera_offset_error_m": 0.0,
+          "id": "camp-01",
+          "paused": true,
+          "profile_id": "camp-01",
+          "schema": 1,
+          "sequence": 2,
+          "state": "following",
+          "stop": [
+            320,
+            97
+          ],
+          "stop_bounds": [
+            288,
+            73,
+            352,
+            121
+          ],
+          "stop_px_height": 48,
+          "stop_px_width": 64,
+          "target_error_m": 0.0,
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ],
+          "zoom": 12.0
+        },
+        "stopped": {
+          "button_hidden": true,
+          "follow_id": "",
+          "id": "camp-01",
+          "paused": true,
+          "profile_close": [
+            611,
+            91
+          ],
+          "profile_visible": true,
+          "schema": 1,
+          "sequence": 3,
+          "state": "stopped",
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ]
+        },
+        "closed": {
+          "button_hidden": true,
+          "follow_id": "",
+          "id": "camp-01",
+          "map_sequence_floor": 3,
+          "paused": true,
+          "profile_hidden": true,
+          "schema": 1,
+          "sequence": 4,
+          "state": "closed"
+        },
+        "scope": "Paused actual resident identity/close camera/visible stop touch; no simulated moving citizen or physical-device claim"
+      },
+      "planning": {
+        "opened": {
+          "bounds": [
+            434,
+            29,
+            637,
+            287
+          ],
+          "catalog_closed": true,
+          "close": [
+            617,
+            57
+          ],
+          "close_px_height": 48,
+          "overlay_tab": [
+            543,
+            107
+          ],
+          "paused": true,
+          "sequence": 6,
+          "settled": true,
+          "state": "opened",
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ]
+        },
+        "overlay": {
+          "bounds": [
+            434,
+            29,
+            637,
+            287
+          ],
+          "catalog_closed": true,
+          "close": [
+            617,
+            57
+          ],
+          "close_px_height": 48,
+          "overlay_tab": [
+            543,
+            107
+          ],
+          "paused": true,
+          "refresh": [
+            533,
+            205
+          ],
+          "refresh_px_height": 48,
+          "sequence": 7,
+          "settled": true,
+          "state": "overlay",
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ]
+        },
+        "coverage": {
+          "bounds": [
+            434,
+            29,
+            637,
+            287
+          ],
+          "catalog_closed": true,
+          "close": [
+            617,
+            57
+          ],
+          "close_px_height": 48,
+          "mode": "water",
+          "overlay_tab": [
+            543,
+            107
+          ],
+          "paused": true,
+          "refresh": [
+            533,
+            205
+          ],
+          "refresh_px_height": 48,
+          "samples": 181,
+          "sequence": 8,
+          "settled": true,
+          "state": "coverage",
+          "triangles": 324,
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ]
+        },
+        "closed": {
+          "button": [
+            335,
+            285
+          ],
+          "catalog_closed": true,
+          "coverage_hidden": true,
+          "pause": [
+            29,
+            27
+          ],
+          "paused": true,
+          "sequence": 9,
+          "settled": true,
+          "state": "closed"
+        }
+      },
+      "screenshot_sha256": "ce44aa14d2d9f7f101fa32b5a135b437cbe2b202f5438aa17e421cb33199a753",
+      "measurement_scope": "Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred"
+    }
+  ],
+  "api24_qa_telemetry": {
+    "qa_runtime": {
+      "schema": 1,
+      "ok": true,
+      "qa_only": true,
+      "physical_device_verified": false,
+      "status": "runtime_verified",
+      "device": {
+        "api": 24,
+        "model": "Android SDK built for x86_64",
+        "hardware": "ranchu",
+        "primary_abi": "x86_64",
+        "apk_abi": "x86_64",
+        "native_bridge": "0",
+        "translated_execution": false,
+        "emulator_detected": true,
+        "execution_kind": "emulator_native",
+        "operator_physical_confirmation": false,
+        "physical_device_verified": false,
+        "device_ram_kib": 3079132
+      },
+      "checks": 72,
+      "samples": 3,
+      "apk_sha256": "6564c620b83153e74fc3dcff0c6e2f385fb44ef2ef86de44e8f9b0abaf5e1c20",
+      "measurement_scope": "Disposable API24 native x86_64 emulator rendering; not physical Android hardware"
+    },
+    "soak": {
+      "schema": 1,
+      "ok": true,
+      "status": "complete",
+      "device": {
+        "api": 24,
+        "model": "Android SDK built for x86_64",
+        "hardware": "ranchu",
+        "primary_abi": "x86_64",
+        "apk_abi": "x86_64",
+        "native_bridge": "0",
+        "translated_execution": false,
+        "emulator_detected": true,
+        "execution_kind": "emulator_native",
+        "operator_physical_confirmation": false,
+        "physical_device_verified": false,
+        "device_ram_kib": 3079132
+      },
+      "package": "com.originfall.telemetryqa",
+      "requested_speeds": [
+        1,
+        8,
+        120
+      ],
+      "requested_seconds": 15,
+      "window_km": 12,
+      "samples": [
+        {
+          "auto_quality": false,
+          "display_backend": "Android",
+          "duration_seconds": 15.061617,
+          "end_day": 1,
+          "fps_cap": 60,
+          "frames": 178,
+          "max_ms": 418.442,
+          "observed_process_hz": 11.8181201925398,
+          "os": "Android",
+          "p50_ms": 79.414,
+          "p95_ms": 107.54,
+          "p99_ms": 134.408,
+          "physical_device_verified": false,
+          "quality": "low",
+          "renderer": "gl_compatibility",
+          "requested_seconds": 15.0,
+          "sample_cap_reached": false,
+          "sample_id": "14679476",
+          "schema": 1,
+          "speed": 1.0,
+          "start_day": 0,
+          "window_km": 12,
+          "counter_samples": 27,
+          "sampled_peaks": {
+            "active_citizens": 30.0,
+            "active_triangles": 229991.0,
+            "allocated_citizen_actors": 30.0,
+            "allocated_citizen_r0": 4.0,
+            "allocated_citizen_triangles": 21399.0,
+            "background_tick_usec": 8.0,
+            "citizen_r0": 4.0,
+            "citizen_r1": 26.0,
+            "citizen_r2": 0.0,
+            "detailed_chunks": 25.0,
+            "draw_calls": 305.0,
+            "engine_static_bytes": 285375187.0,
+            "engine_static_peak_bytes": 285771654.0,
+            "fps": 13.0,
+            "loaded_chunks": 61.0,
+            "reported_vram_bytes": 37909644.0,
+            "submitted_primitives": 33753.0
+          },
+          "device_completion_epoch": 1798670858.985,
+          "android_os": {
+            "estimated_device_start_epoch": 1798670843.923383,
+            "device_completion_epoch": 1798670858.985,
+            "fully_contained_samples": 7,
+            "overlapping_samples": 7,
+            "observed_peak_pss_kib": 418331,
+            "observed_peak_thermal_status": null,
+            "samples": [
+              {
+                "device_epoch_before": 1798670844,
+                "device_epoch_after": 1798670844,
+                "pss_kib": 416368,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798670846,
+                "device_epoch_after": 1798670846,
+                "pss_kib": 416596,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798670848,
+                "device_epoch_after": 1798670848,
+                "pss_kib": 416824,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798670850,
+                "device_epoch_after": 1798670850,
+                "pss_kib": 417048,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798670852,
+                "device_epoch_after": 1798670853,
+                "pss_kib": 417233,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798670855,
+                "device_epoch_after": 1798670855,
+                "pss_kib": 418133,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798670857,
+                "device_epoch_after": 1798670857,
+                "pss_kib": 418331,
+                "thermal": null
+              }
+            ],
+            "scope": "Sampled process PSS and Android thermal-service status, not continuous peaks, CPU/GPU frequency or GPU VRAM. Device wall-clock log completion time bounds the estimate."
+          }
+        },
+        {
+          "auto_quality": false,
+          "display_backend": "Android",
+          "duration_seconds": 15.013203,
+          "end_day": 5,
+          "fps_cap": 60,
+          "frames": 166,
+          "max_ms": 363.337,
+          "observed_process_hz": 11.0569343530491,
+          "os": "Android",
+          "p50_ms": 84.15,
+          "p95_ms": 144.354,
+          "p99_ms": 360.297,
+          "physical_device_verified": false,
+          "quality": "low",
+          "renderer": "gl_compatibility",
+          "requested_seconds": 15.0,
+          "sample_cap_reached": false,
+          "sample_id": "29844457",
+          "schema": 1,
+          "speed": 8.0,
+          "start_day": 1,
+          "window_km": 12,
+          "counter_samples": 26,
+          "sampled_peaks": {
+            "active_citizens": 30.0,
+            "active_triangles": 255385.0,
+            "allocated_citizen_actors": 30.0,
+            "allocated_citizen_r0": 4.0,
+            "allocated_citizen_triangles": 21399.0,
+            "background_tick_usec": 11.0,
+            "citizen_r0": 4.0,
+            "citizen_r1": 26.0,
+            "citizen_r2": 0.0,
+            "detailed_chunks": 25.0,
+            "draw_calls": 326.0,
+            "engine_static_bytes": 285837169.0,
+            "engine_static_peak_bytes": 302297501.0,
+            "fps": 13.0,
+            "loaded_chunks": 61.0,
+            "reported_vram_bytes": 37897970.0,
+            "submitted_primitives": 35043.0
+          },
+          "device_completion_epoch": 1798670874.098,
+          "android_os": {
+            "estimated_device_start_epoch": 1798670859.0847971,
+            "device_completion_epoch": 1798670874.098,
+            "fully_contained_samples": 6,
+            "overlapping_samples": 8,
+            "observed_peak_pss_kib": 418762,
+            "observed_peak_thermal_status": null,
+            "samples": [
+              {
+                "device_epoch_before": 1798670861,
+                "device_epoch_after": 1798670861,
+                "pss_kib": 418593,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798670863,
+                "device_epoch_after": 1798670863,
+                "pss_kib": 418546,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798670865,
+                "device_epoch_after": 1798670865,
+                "pss_kib": 418746,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798670867,
+                "device_epoch_after": 1798670867,
+                "pss_kib": 418710,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798670869,
+                "device_epoch_after": 1798670870,
+                "pss_kib": 418762,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798670872,
+                "device_epoch_after": 1798670872,
+                "pss_kib": 418730,
+                "thermal": null
+              }
+            ],
+            "scope": "Sampled process PSS and Android thermal-service status, not continuous peaks, CPU/GPU frequency or GPU VRAM. Device wall-clock log completion time bounds the estimate."
+          }
+        },
+        {
+          "auto_quality": false,
+          "display_backend": "Android",
+          "duration_seconds": 15.04754,
+          "end_day": 9,
+          "fps_cap": 60,
+          "frames": 172,
+          "max_ms": 320.938,
+          "observed_process_hz": 11.4304397928166,
+          "os": "Android",
+          "p50_ms": 85.551,
+          "p95_ms": 147.411,
+          "p99_ms": 317.779,
+          "physical_device_verified": false,
+          "quality": "low",
+          "renderer": "gl_compatibility",
+          "requested_seconds": 15.0,
+          "sample_cap_reached": false,
+          "sample_id": "44958387",
+          "schema": 1,
+          "speed": 120.0,
+          "start_day": 5,
+          "window_km": 12,
+          "counter_samples": 25,
+          "sampled_peaks": {
+            "active_citizens": 30.0,
+            "active_triangles": 255385.0,
+            "allocated_citizen_actors": 30.0,
+            "allocated_citizen_r0": 4.0,
+            "allocated_citizen_triangles": 21397.0,
+            "background_tick_usec": 11.0,
+            "citizen_r0": 4.0,
+            "citizen_r1": 26.0,
+            "citizen_r2": 0.0,
+            "detailed_chunks": 25.0,
+            "draw_calls": 326.0,
+            "engine_static_bytes": 284957341.0,
+            "engine_static_peak_bytes": 302297501.0,
+            "fps": 13.0,
+            "loaded_chunks": 61.0,
+            "reported_vram_bytes": 37880430.0,
+            "submitted_primitives": 35133.0
+          },
+          "device_completion_epoch": 1798670889.246,
+          "android_os": {
+            "estimated_device_start_epoch": 1798670874.19846,
+            "device_completion_epoch": 1798670889.246,
+            "fully_contained_samples": 6,
+            "overlapping_samples": 8,
+            "observed_peak_pss_kib": 418846,
+            "observed_peak_thermal_status": null,
+            "samples": [
+              {
+                "device_epoch_before": 1798670876,
+                "device_epoch_after": 1798670876,
+                "pss_kib": 418846,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798670878,
+                "device_epoch_after": 1798670878,
+                "pss_kib": 418754,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798670880,
+                "device_epoch_after": 1798670880,
+                "pss_kib": 418774,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798670882,
+                "device_epoch_after": 1798670882,
+                "pss_kib": 418802,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798670885,
+                "device_epoch_after": 1798670885,
+                "pss_kib": 418786,
+                "thermal": null
+              },
+              {
+                "device_epoch_before": 1798670887,
+                "device_epoch_after": 1798670887,
+                "pss_kib": 418778,
+                "thermal": null
+              }
+            ],
+            "scope": "Sampled process PSS and Android thermal-service status, not continuous peaks, CPU/GPU frequency or GPU VRAM. Device wall-clock log completion time bounds the estimate."
+          }
+        }
+      ],
+      "os_polls": [
+        {
+          "device_epoch_before": 1798670829,
+          "device_epoch_after": 1798670829,
+          "pss_kib": 55864,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670831,
+          "device_epoch_after": 1798670831,
+          "pss_kib": 238312,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670833,
+          "device_epoch_after": 1798670833,
+          "pss_kib": 351509,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670835,
+          "device_epoch_after": 1798670835,
+          "pss_kib": 367242,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670837,
+          "device_epoch_after": 1798670837,
+          "pss_kib": 379136,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670840,
+          "device_epoch_after": 1798670840,
+          "pss_kib": 401656,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670842,
+          "device_epoch_after": 1798670842,
+          "pss_kib": 412824,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670844,
+          "device_epoch_after": 1798670844,
+          "pss_kib": 416368,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670846,
+          "device_epoch_after": 1798670846,
+          "pss_kib": 416596,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670848,
+          "device_epoch_after": 1798670848,
+          "pss_kib": 416824,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670850,
+          "device_epoch_after": 1798670850,
+          "pss_kib": 417048,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670852,
+          "device_epoch_after": 1798670853,
+          "pss_kib": 417233,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670855,
+          "device_epoch_after": 1798670855,
+          "pss_kib": 418133,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670857,
+          "device_epoch_after": 1798670857,
+          "pss_kib": 418331,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670859,
+          "device_epoch_after": 1798670859,
+          "pss_kib": 418473,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670861,
+          "device_epoch_after": 1798670861,
+          "pss_kib": 418593,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670863,
+          "device_epoch_after": 1798670863,
+          "pss_kib": 418546,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670865,
+          "device_epoch_after": 1798670865,
+          "pss_kib": 418746,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670867,
+          "device_epoch_after": 1798670867,
+          "pss_kib": 418710,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670869,
+          "device_epoch_after": 1798670870,
+          "pss_kib": 418762,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670872,
+          "device_epoch_after": 1798670872,
+          "pss_kib": 418730,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670874,
+          "device_epoch_after": 1798670874,
+          "pss_kib": 418750,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670876,
+          "device_epoch_after": 1798670876,
+          "pss_kib": 418846,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670878,
+          "device_epoch_after": 1798670878,
+          "pss_kib": 418754,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670880,
+          "device_epoch_after": 1798670880,
+          "pss_kib": 418774,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670882,
+          "device_epoch_after": 1798670882,
+          "pss_kib": 418802,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670885,
+          "device_epoch_after": 1798670885,
+          "pss_kib": 418786,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670887,
+          "device_epoch_after": 1798670887,
+          "pss_kib": 418778,
+          "thermal": null
+        },
+        {
+          "device_epoch_before": 1798670889,
+          "device_epoch_after": 1798670889,
+          "pss_kib": 235570,
+          "thermal": null
+        }
+      ],
+      "physical_device_verified": false,
+      "completed_before_collector": 0
+    }
+  },
+  "extended_host": {
+    "schema": 1,
+    "source_runtime": "supplemental candidate 5ce971c7cd508d76beae235f2807528d56ba298d (corrected V1 workflow-only 616295fb); exact local source overlay on imported baseline V1 packs",
+    "scope": "Actual Linux headless only. No physical Android performance or direct cross-run speedup inference. Extended harness only changed requested duration selection and corresponding QA timeout/assertion; runtime code unchanged.",
+    "pan_sweep": {
+      "checks": 69,
+      "failures": 0,
+      "records": [
+        {
+          "coarse": 16,
+          "detailed": 9,
+          "settled_ms": 785,
+          "static_bytes": 343717506.0,
+          "stop": 0,
+          "window_km": 8
+        },
+        {
+          "coarse": 25,
+          "detailed": 12,
+          "settled_ms": 1127,
+          "static_bytes": 354455413.0,
+          "stop": 1,
+          "window_km": 10
+        },
+        {
+          "coarse": 36,
+          "detailed": 16,
+          "settled_ms": 1626,
+          "static_bytes": 362479646.0,
+          "stop": 2,
+          "window_km": 12
+        },
+        {
+          "coarse": 16,
+          "detailed": 12,
+          "settled_ms": 698,
+          "static_bytes": 361896042.0,
+          "stop": 3,
+          "window_km": 8
+        },
+        {
+          "coarse": 25,
+          "detailed": 25,
+          "settled_ms": 2116,
+          "static_bytes": 375584673.0,
+          "stop": 4,
+          "window_km": 10
+        },
+        {
+          "coarse": 36,
+          "detailed": 25,
+          "settled_ms": 2139,
+          "static_bytes": 398796485.0,
+          "stop": 5,
+          "window_km": 12
+        },
+        {
+          "coarse": 16,
+          "detailed": 25,
+          "settled_ms": 1881,
+          "static_bytes": 384437688.0,
+          "stop": 6,
+          "window_km": 8
+        },
+        {
+          "coarse": 25,
+          "detailed": 25,
+          "settled_ms": 1235,
+          "static_bytes": 382939217.0,
+          "stop": 7,
+          "window_km": 10
+        },
+        {
+          "coarse": 36,
+          "detailed": 25,
+          "settled_ms": 2129,
+          "static_bytes": 385953405.0,
+          "stop": 8,
+          "window_km": 12
+        },
+        {
+          "coarse": 16,
+          "detailed": 25,
+          "settled_ms": 1817,
+          "static_bytes": 368721678.0,
+          "stop": 9,
+          "window_km": 8
+        },
+        {
+          "coarse": 25,
+          "detailed": 25,
+          "settled_ms": 1935,
+          "static_bytes": 393598133.0,
+          "stop": 10,
+          "window_km": 10
+        },
+        {
+          "coarse": 36,
+          "detailed": 25,
+          "settled_ms": 2001,
+          "static_bytes": 383513260.0,
+          "stop": 11,
+          "window_km": 12
+        },
+        {
+          "coarse": 36,
+          "detailed": 25,
+          "settled_ms": 2034,
+          "static_bytes": 385962752.0,
+          "stop": 12,
+          "window_km": 12
+        }
+      ],
+      "log_sha256": "279cc1597a1df2028e16c9191a042ca448b58a66d558515af5910c3109d6f42c",
+      "max_sampled_static_bytes": 398796485.0,
+      "settle_ms_range": [
+        698,
+        2139
+      ]
+    },
+    "extended_soak": {
+      "checks": 72,
+      "failures": 0,
+      "samples": [
+        {
+          "auto_quality": false,
+          "display_backend": "headless",
+          "duration_seconds": 60.011134,
+          "end_day": 9,
+          "fps_cap": 60,
+          "frames": 3014,
+          "max_ms": 1062.283,
+          "observed_process_hz": 50.2240134305744,
+          "os": "Linux",
+          "p50_ms": 16.476,
+          "p95_ms": 35.179,
+          "p99_ms": 79.71,
+          "physical_device_verified": false,
+          "quality": "low",
+          "renderer": "gl_compatibility",
+          "requested_seconds": 60.0,
+          "sample_cap_reached": false,
+          "sample_id": "16163056",
+          "schema": 1,
+          "speed": 1.0,
+          "start_day": 0,
+          "window_km": 12
+        },
+        {
+          "auto_quality": false,
+          "display_backend": "headless",
+          "duration_seconds": 60.020452,
+          "end_day": 88,
+          "fps_cap": 60,
+          "frames": 2982,
+          "max_ms": 354.622,
+          "observed_process_hz": 49.6830646993461,
+          "os": "Linux",
+          "p50_ms": 16.874,
+          "p95_ms": 43.093,
+          "p99_ms": 89.051,
+          "physical_device_verified": false,
+          "quality": "low",
+          "renderer": "gl_compatibility",
+          "requested_seconds": 60.0,
+          "sample_cap_reached": false,
+          "sample_id": "76198684",
+          "schema": 1,
+          "speed": 8.0,
+          "start_day": 9,
+          "window_km": 12
+        },
+        {
+          "auto_quality": false,
+          "display_backend": "headless",
+          "duration_seconds": 180.046325,
+          "end_day": 383,
+          "fps_cap": 60,
+          "frames": 9601,
+          "max_ms": 192.396,
+          "observed_process_hz": 53.3251650651575,
+          "os": "Linux",
+          "p50_ms": 16.493,
+          "p95_ms": 37.959,
+          "p99_ms": 68.472,
+          "physical_device_verified": false,
+          "quality": "low",
+          "renderer": "gl_compatibility",
+          "requested_seconds": 180.0,
+          "sample_cap_reached": false,
+          "sample_id": "136299564",
+          "schema": 1,
+          "speed": 120.0,
+          "start_day": 88,
+          "window_km": 12
+        }
+      ],
+      "metrics": [
+        {
+          "counter_samples": 82,
+          "sample_id": "16163056",
+          "sampled_peaks": {
+            "active_citizens": 30.0,
+            "active_triangles": 255385.0,
+            "allocated_citizen_actors": 30.0,
+            "allocated_citizen_r0": 4.0,
+            "allocated_citizen_triangles": 21399.0,
+            "background_tick_usec": 622.0,
+            "citizen_r0": 4.0,
+            "citizen_r1": 26.0,
+            "citizen_r2": 0.0,
+            "detailed_chunks": 25.0,
+            "draw_calls": null,
+            "engine_static_bytes": 361958959.0,
+            "engine_static_peak_bytes": 378450571.0,
+            "fps": null,
+            "loaded_chunks": 61.0,
+            "reported_vram_bytes": null,
+            "submitted_primitives": null
+          },
+          "schema": 1
+        },
+        {
+          "counter_samples": 88,
+          "sample_id": "76198684",
+          "sampled_peaks": {
+            "active_citizens": 30.0,
+            "active_triangles": 255157.0,
+            "allocated_citizen_actors": 30.0,
+            "allocated_citizen_r0": 4.0,
+            "allocated_citizen_triangles": 21397.0,
+            "background_tick_usec": 1044.0,
+            "citizen_r0": 4.0,
+            "citizen_r1": 26.0,
+            "citizen_r2": 0.0,
+            "detailed_chunks": 25.0,
+            "draw_calls": null,
+            "engine_static_bytes": 361548233.0,
+            "engine_static_peak_bytes": 378450571.0,
+            "fps": null,
+            "loaded_chunks": 61.0,
+            "reported_vram_bytes": null,
+            "submitted_primitives": null
+          },
+          "schema": 1
+        },
+        {
+          "counter_samples": 268,
+          "sample_id": "136299564",
+          "sampled_peaks": {
+            "active_citizens": 31.0,
+            "active_triangles": 255429.0,
+            "allocated_citizen_actors": 31.0,
+            "allocated_citizen_r0": 4.0,
+            "allocated_citizen_triangles": 21897.0,
+            "background_tick_usec": 733.0,
+            "citizen_r0": 4.0,
+            "citizen_r1": 27.0,
+            "citizen_r2": 0.0,
+            "detailed_chunks": 25.0,
+            "draw_calls": null,
+            "engine_static_bytes": 362537010.0,
+            "engine_static_peak_bytes": 378450571.0,
+            "fps": null,
+            "loaded_chunks": 61.0,
+            "reported_vram_bytes": null,
+            "submitted_primitives": null
+          },
+          "schema": 1
+        }
+      ],
+      "log_sha256": "f78cfa07949f45e05e5ac0ac7869b9ad325bf32d5d927f022ed28368684bff13",
+      "pss_samples_elapsed_sec_kib": [
+        [
+          0,
+          4432
+        ],
+        [
+          5,
+          250404
+        ],
+        [
+          10,
+          342468
+        ],
+        [
+          15,
+          483847
+        ],
+        [
+          20,
+          492083
+        ],
+        [
+          25,
+          492131
+        ],
+        [
+          30,
+          492131
+        ],
+        [
+          35,
+          492083
+        ],
+        [
+          40,
+          507851
+        ],
+        [
+          45,
+          507851
+        ],
+        [
+          50,
+          507855
+        ],
+        [
+          55,
+          507855
+        ],
+        [
+          60,
+          507855
+        ],
+        [
+          65,
+          507855
+        ],
+        [
+          70,
+          507903
+        ],
+        [
+          75,
+          507855
+        ],
+        [
+          80,
+          507855
+        ],
+        [
+          85,
+          507855
+        ],
+        [
+          90,
+          507855
+        ],
+        [
+          95,
+          507855
+        ],
+        [
+          100,
+          507903
+        ],
+        [
+          105,
+          507859
+        ],
+        [
+          110,
+          507951
+        ],
+        [
+          115,
+          507859
+        ],
+        [
+          120,
+          507903
+        ],
+        [
+          125,
+          507855
+        ],
+        [
+          131,
+          507855
+        ],
+        [
+          136,
+          507855
+        ],
+        [
+          141,
+          507855
+        ],
+        [
+          146,
+          507855
+        ],
+        [
+          151,
+          507855
+        ],
+        [
+          156,
+          507855
+        ],
+        [
+          161,
+          507903
+        ],
+        [
+          166,
+          507855
+        ],
+        [
+          171,
+          507855
+        ],
+        [
+          176,
+          507855
+        ],
+        [
+          181,
+          507855
+        ],
+        [
+          186,
+          507903
+        ],
+        [
+          191,
+          507855
+        ],
+        [
+          196,
+          507855
+        ],
+        [
+          201,
+          507855
+        ],
+        [
+          206,
+          507955
+        ],
+        [
+          211,
+          507863
+        ],
+        [
+          216,
+          507815
+        ],
+        [
+          221,
+          507815
+        ],
+        [
+          226,
+          507815
+        ],
+        [
+          231,
+          507815
+        ],
+        [
+          236,
+          507815
+        ],
+        [
+          241,
+          507815
+        ],
+        [
+          246,
+          507907
+        ],
+        [
+          251,
+          507815
+        ],
+        [
+          256,
+          507815
+        ],
+        [
+          261,
+          507815
+        ],
+        [
+          266,
+          507863
+        ],
+        [
+          271,
+          507815
+        ],
+        [
+          276,
+          507875
+        ],
+        [
+          281,
+          507815
+        ],
+        [
+          286,
+          507815
+        ],
+        [
+          291,
+          507863
+        ],
+        [
+          296,
+          507863
+        ],
+        [
+          301,
+          507863
+        ],
+        [
+          307,
+          511935
+        ],
+        [
+          312,
+          511935
+        ],
+        [
+          317,
+          511255
+        ]
+      ],
+      "pss_min_max_after_20s": [
+        492083,
+        511935
+      ],
+      "pss_first_last_median_kib": [
+        492131,
+        511255
+      ],
+      "game_days_advanced": 383,
+      "pss_measurement_scope": "sampled Linux process smaps_rollup, not continuous peak or physical Android PSS"
+    }
+  },
+  "strict_original": {
+    "artifact_id": 18283689623,
+    "artifact_sha256": "76a93d9a7b1308a1d1a0474ec817607046fdb27e89d26ffdad3e785a8a2bce9a",
+    "counts": {
+      "fail": 1,
+      "pass": 318
+    },
+    "input_manifest_sha256": "e6c59ee5b7d7d464226d5e9924c0eab2fdc8183a554a635a8abb307bb6186e68",
+    "failed_test": {
+      "command": [
+        "/home/runner/work/_temp/full-godot/Godot_v4.8-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/home/runner/work/_temp/full-reports/project",
+        "--script",
+        "game/tests/verify_construction.gd"
+      ],
+      "completion_marker": "SUMMARY ",
+      "elapsed_seconds": 3.72,
+      "exit_code": 1,
+      "expected_diagnostics_missing": {},
+      "expected_diagnostics_observed": {},
+      "log": "156-verify_construction.log",
+      "log_bytes": 25035,
+      "log_sha256": "e71ef363718f9e227a577b8a0711ffd0fd1bd120814c4aaf88de4ab4a99f5607",
+      "marker_observed": true,
+      "nonzero_failure_counters": [],
+      "script": "game/tests/verify_construction.gd",
+      "status": "fail",
+      "timeout_seconds": 180.0,
+      "unexpected_diagnostics": {
+        "FAIL exact BLD/PBL workstation recipe bindings for 95 base plans 691": 1
+      },
+      "xdg": "156-verify_construction-xdg"
+    },
+    "correction": "Exact historical 842-recipe fixture and all 690 original station bindings remain identical; new paid kiln recipe is the sole intended 691st binding. Stronger oracle verifies exact prior digest, all retained full recipe dictionaries and precisely one BLD-000040 addition.",
+    "local_repro": {
+      "original_exit": 1,
+      "old_log_sha256": "e71ef363718f9e227a577b8a0711ffd0fd1bd120814c4aaf88de4ab4a99f5607",
+      "fixed_repeats": [
+        {
+          "checks": 600,
+          "failures": 0,
+          "exit_code": 0,
+          "log_sha256": "bfc92f7623319f19f414c736a7cbf0acab0a2bbc7e1f77a2da6389b03957820c"
+        },
+        {
+          "checks": 600,
+          "failures": 0,
+          "exit_code": 0,
+          "log_sha256": "bfc92f7623319f19f414c736a7cbf0acab0a2bbc7e1f77a2da6389b03957820c"
+        }
+      ]
+    }
+  },
+  "corrected_final_gate": "pending"
+}

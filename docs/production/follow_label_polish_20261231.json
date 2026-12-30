@@ -1,0 +1,507 @@
+{
+  "schema": 1,
+  "scope": "Readability improvement based on real 640\u00d7320 emulator screenshot of previously verified supplemental source. Actual host tests only, new Android CI pending. No authoritative state change.",
+  "previous_actual_android_stop_bounds_px": [
+    64,
+    48
+  ],
+  "actual_host_polish_result": [
+    {
+      "tier": "legacy",
+      "viewport": [
+        640,
+        320
+      ],
+      "checks": 34,
+      "failures": 0,
+      "log_sha256": "91d3e9bdb6d8e2c2626c9ae8da54fcfc180d20e15c0cd3dd4d142b80ce7e97ec",
+      "receipts": [
+        {
+          "candidate_count": 918,
+          "catalog_closed": false,
+          "id": "camp-02",
+          "margin_px": 1,
+          "paused": true,
+          "planning_closed": true,
+          "point": [
+            304,
+            144
+          ],
+          "resident_count": 30,
+          "schema": 1,
+          "sequence": 1,
+          "settled": true,
+          "state": "ready",
+          "tested_points": 2,
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ],
+          "zoom_before": 38.0
+        },
+        {
+          "button_visible": true,
+          "camera_alignment": 1.0,
+          "camera_offset_error_m": 0.0,
+          "id": "camp-02",
+          "paused": true,
+          "profile_id": "camp-02",
+          "resident_label_visible": true,
+          "schema": 1,
+          "sequence": 2,
+          "state": "following",
+          "stop": [
+            320,
+            97
+          ],
+          "stop_bounds": [
+            230,
+            73,
+            410,
+            121
+          ],
+          "stop_px_height": 48,
+          "stop_px_width": 180,
+          "target_error_m": 0.0,
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ],
+          "zoom": 12.0
+        },
+        {
+          "button_hidden": true,
+          "follow_id": "",
+          "id": "camp-02",
+          "paused": true,
+          "profile_close": [
+            611,
+            91
+          ],
+          "profile_visible": true,
+          "schema": 1,
+          "sequence": 3,
+          "state": "stopped",
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ]
+        },
+        {
+          "button_hidden": true,
+          "follow_id": "",
+          "id": "camp-02",
+          "map_sequence_floor": 3,
+          "paused": true,
+          "profile_hidden": true,
+          "schema": 1,
+          "sequence": 4,
+          "state": "closed"
+        }
+      ]
+    },
+    {
+      "tier": "legacy",
+      "viewport": [
+        960,
+        600
+      ],
+      "checks": 34,
+      "failures": 0,
+      "log_sha256": "2a9ec49dd47296b57c5f15b3eace0c14d496fe176dd4cc8c6b11452c5b20534a",
+      "receipts": [
+        {
+          "candidate_count": 918,
+          "catalog_closed": false,
+          "id": "camp-01",
+          "margin_px": 1,
+          "paused": true,
+          "planning_closed": true,
+          "point": [
+            518,
+            293
+          ],
+          "resident_count": 30,
+          "schema": 1,
+          "sequence": 1,
+          "settled": true,
+          "state": "ready",
+          "tested_points": 1,
+          "window": [
+            960,
+            600
+          ],
+          "window_origin": [
+            0,
+            0
+          ],
+          "zoom_before": 38.0
+        },
+        {
+          "button_visible": true,
+          "camera_alignment": 1.0,
+          "camera_offset_error_m": 0.0,
+          "id": "camp-01",
+          "paused": true,
+          "profile_id": "camp-01",
+          "resident_label_visible": true,
+          "schema": 1,
+          "sequence": 2,
+          "state": "following",
+          "stop": [
+            480,
+            114
+          ],
+          "stop_bounds": [
+            390,
+            86,
+            570,
+            142
+          ],
+          "stop_px_height": 56,
+          "stop_px_width": 180,
+          "target_error_m": 0.0,
+          "window": [
+            960,
+            600
+          ],
+          "window_origin": [
+            0,
+            0
+          ],
+          "zoom": 12.0
+        },
+        {
+          "button_hidden": true,
+          "follow_id": "",
+          "id": "camp-01",
+          "paused": true,
+          "profile_close": [
+            905,
+            120
+          ],
+          "profile_visible": true,
+          "schema": 1,
+          "sequence": 3,
+          "state": "stopped",
+          "window": [
+            960,
+            600
+          ],
+          "window_origin": [
+            0,
+            0
+          ]
+        },
+        {
+          "button_hidden": true,
+          "follow_id": "",
+          "id": "camp-01",
+          "map_sequence_floor": 2,
+          "paused": true,
+          "profile_hidden": true,
+          "schema": 1,
+          "sequence": 4,
+          "state": "closed"
+        }
+      ]
+    },
+    {
+      "tier": "v1",
+      "viewport": [
+        640,
+        320
+      ],
+      "checks": 34,
+      "failures": 0,
+      "log_sha256": "b8124df8eb15b0bff427ebf0a0130cccd329cfec4881ed88c362964073d0758e",
+      "receipts": [
+        {
+          "candidate_count": 918,
+          "catalog_closed": false,
+          "id": "camp-01",
+          "margin_px": 1,
+          "paused": true,
+          "planning_closed": true,
+          "point": [
+            340,
+            156
+          ],
+          "resident_count": 30,
+          "schema": 1,
+          "sequence": 1,
+          "settled": true,
+          "state": "ready",
+          "tested_points": 1,
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ],
+          "zoom_before": 38.0
+        },
+        {
+          "button_visible": true,
+          "camera_alignment": 1.0,
+          "camera_offset_error_m": 0.0,
+          "id": "camp-01",
+          "paused": true,
+          "profile_id": "camp-01",
+          "resident_label_visible": true,
+          "schema": 1,
+          "sequence": 2,
+          "state": "following",
+          "stop": [
+            320,
+            97
+          ],
+          "stop_bounds": [
+            230,
+            73,
+            410,
+            121
+          ],
+          "stop_px_height": 48,
+          "stop_px_width": 180,
+          "target_error_m": 0.0,
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ],
+          "zoom": 12.0
+        },
+        {
+          "button_hidden": true,
+          "follow_id": "",
+          "id": "camp-01",
+          "paused": true,
+          "profile_close": [
+            611,
+            91
+          ],
+          "profile_visible": true,
+          "schema": 1,
+          "sequence": 3,
+          "state": "stopped",
+          "window": [
+            640,
+            320
+          ],
+          "window_origin": [
+            0,
+            0
+          ]
+        },
+        {
+          "button_hidden": true,
+          "follow_id": "",
+          "id": "camp-01",
+          "map_sequence_floor": 3,
+          "paused": true,
+          "profile_hidden": true,
+          "schema": 1,
+          "sequence": 4,
+          "state": "closed"
+        }
+      ]
+    },
+    {
+      "tier": "v1",
+      "viewport": [
+        960,
+        600
+      ],
+      "checks": 34,
+      "failures": 0,
+      "log_sha256": "4b4dcf9b94c94ec7fd86b70456a6222609ab94aa9442cde09823f7f21a5f2909",
+      "receipts": [
+        {
+          "candidate_count": 918,
+          "catalog_closed": false,
+          "id": "camp-01",
+          "margin_px": 1,
+          "paused": true,
+          "planning_closed": true,
+          "point": [
+            518,
+            293
+          ],
+          "resident_count": 30,
+          "schema": 1,
+          "sequence": 1,
+          "settled": true,
+          "state": "ready",
+          "tested_points": 1,
+          "window": [
+            960,
+            600
+          ],
+          "window_origin": [
+            0,
+            0
+          ],
+          "zoom_before": 38.0
+        },
+        {
+          "button_visible": true,
+          "camera_alignment": 1.0,
+          "camera_offset_error_m": 0.0,
+          "id": "camp-01",
+          "paused": true,
+          "profile_id": "camp-01",
+          "resident_label_visible": true,
+          "schema": 1,
+          "sequence": 2,
+          "state": "following",
+          "stop": [
+            480,
+            114
+          ],
+          "stop_bounds": [
+            390,
+            86,
+            570,
+            142
+          ],
+          "stop_px_height": 56,
+          "stop_px_width": 180,
+          "target_error_m": 0.0,
+          "window": [
+            960,
+            600
+          ],
+          "window_origin": [
+            0,
+            0
+          ],
+          "zoom": 12.0
+        },
+        {
+          "button_hidden": true,
+          "follow_id": "",
+          "id": "camp-01",
+          "paused": true,
+          "profile_close": [
+            905,
+            120
+          ],
+          "profile_visible": true,
+          "schema": 1,
+          "sequence": 3,
+          "state": "stopped",
+          "window": [
+            960,
+            600
+          ],
+          "window_origin": [
+            0,
+            0
+          ]
+        },
+        {
+          "button_hidden": true,
+          "follow_id": "",
+          "id": "camp-01",
+          "map_sequence_floor": 3,
+          "paused": true,
+          "profile_hidden": true,
+          "schema": 1,
+          "sequence": 4,
+          "state": "closed"
+        }
+      ]
+    }
+  ],
+  "host_checks": 136,
+  "host_wire_receipts": 16,
+  "additional_regressions": [
+    {
+      "name": "legacy-verify_new_civilian_art_profiles",
+      "log_sha256": "3baf66ccaae4eb4c9462459b910640b9822dfa2140cb781e32f22f47f0a0d671",
+      "final_lines": [
+        "ORIGINFALL_PREVIEW_PROBE_START {\"debug\":true,\"engine\":\"4.8-stable (official)\",\"os\":\"Linux\",\"renderer_requested\":\"gl_compatibility\",\"schema\":1}",
+        "NEW_CIVILIAN_ART_PROFILES checks=190 failures=0 primary=4243.0 variants=32.0 reference_rows=4275"
+      ]
+    },
+    {
+      "name": "legacy-verify_priority_building_asset_profiles",
+      "log_sha256": "7304d2d27af4c76d0519dfb5703ca75445b70b13befcc6647253d1aadb03c6b4",
+      "final_lines": [
+        "ORIGINFALL_PREVIEW_PROBE_START {\"debug\":true,\"engine\":\"4.8-stable (official)\",\"os\":\"Linux\",\"renderer_requested\":\"gl_compatibility\",\"schema\":1}",
+        "PRIORITY_BUILDING_PROFILE_QA profiles=204 recipes=51 scopes={ \"art_only\": 163, \"abstract_station_conditional\": 10, \"field_art_only\": 29, \"construction_only_operation_blocked\": 2 } checks=1580 failures=0"
+      ]
+    },
+    {
+      "name": "legacy-verify_real_camera_gestures",
+      "log_sha256": "deb935efb5ed8789a8c513ffa647e48ef3c8e8b31987369fc24407747bb4d9d7",
+      "final_lines": [
+        "ACTUAL_TOUCH_SELECTION PLANT:20261227:87577994:175155349 position=(456.4275, 513.6756) actual=PLANT:20261227:87577994:175155349 visible=true",
+        "REAL_CAMERA_GESTURES checks=54 failures=0"
+      ]
+    },
+    {
+      "name": "legacy-verify_shared_icon_lifetime",
+      "log_sha256": "90da8e74585dba30dcdf2920e73e882ae904c6824cae4d6efea08f6e57a77ae9",
+      "final_lines": [
+        "SHARED_ICON_NEAR_END before=1084.0 after=1084.0",
+        "SHARED_ICON_LIFETIME checks=44 failures=0 exact_refs=948"
+      ]
+    },
+    {
+      "name": "v1-verify_city_planning_ui",
+      "log_sha256": "4566dc2a519da0f38bb3219901e3f27b9ee21dcad29e79f84829116dfe168595",
+      "final_lines": [
+        "ORIGINFALL_PREVIEW_PROBE_START {\"debug\":true,\"engine\":\"4.8-stable (official)\",\"os\":\"Linux\",\"renderer_requested\":\"gl_compatibility\",\"schema\":1}",
+        "CITY_PLANNING_UI_QA checks=31 failures=0"
+      ]
+    },
+    {
+      "name": "v1-verify_complete_asset_guide",
+      "log_sha256": "5dafb4168b9a7ea51857a56ec08b3aa4e0687c8a32bd13f06ed182284bc5bf88",
+      "final_lines": [
+        "ORIGINFALL_PREVIEW_PROBE_START {\"debug\":true,\"engine\":\"4.8-stable (official)\",\"os\":\"Linux\",\"renderer_requested\":\"gl_compatibility\",\"schema\":1}",
+        "COMPLETE_ASSET_GUIDE_QA checks=13858 failures=0 profiles=4275 citizens=138"
+      ]
+    },
+    {
+      "name": "v1-verify_real_camera_gestures",
+      "log_sha256": "deb935efb5ed8789a8c513ffa647e48ef3c8e8b31987369fc24407747bb4d9d7",
+      "final_lines": [
+        "ACTUAL_TOUCH_SELECTION PLANT:20261227:87577994:175155349 position=(456.4275, 513.6756) actual=PLANT:20261227:87577994:175155349 visible=true",
+        "REAL_CAMERA_GESTURES checks=54 failures=0"
+      ]
+    },
+    {
+      "name": "v1-verify_virtual_game_entry",
+      "log_sha256": "b8339273e8794d5f2aa22edb9e1fa697755e6ec8b63debd462740b6004f4bc9b",
+      "final_lines": [
+        "ORIGINFALL_V2_BUILDINGS definitions=2360 added_industry=70 warehouse=BLD-000030",
+        "VIRTUAL_GAME_ENTRY_QA checks=243 failures=0 retained_detail_nodes=5 metrics={\"active_triangles\":73365,\"auto_quality\":false,\"background_regions\":{\"active_owned_regions\":1,\"addressable_regions\":22500,\"background_tick_usec\":13,\"coarse_regions\":0,\"day\":1,\"pending_day\":0,\"population\":30,\"regions\":1,\"resource_records\":0,\"routes\":0},\"background_tick_usec\":13,\"building_batches\":{\"active_triangles\":0,\"buckets\":0,\"instances\":0,\"surface_submissions\":0,\"updated_buckets\":0},\"calendar_target\":0,\"citizen_lod\":{\"crowd_buckets\":0,\"crowd_instances\":0,\"crowd_meshes\":6,\"crowd_triangles\":0,\"individual_actors\":30,\"individual_allocated_actors\":30,\"individual_allocated_close\":4,\"individual_allocated_triangles\":21397,\"individual_close\":4,\"individual_triangles\":21397,\"v1_enabled\":true},\"coarse_bounds_m\":[744000,744000,756000,756000],\"coarse_evictions\":37,\"coarse_loaded\":36,\"coarse_max_upload_usec\":22023,\"coarse_pending\":0,\"coarse_publications\":73,\"coarse_requested\":36,\"coarse_sector_m\":2000,\"coarse_triangles\":18432,\"detail_max_upload_msec\":30,\"detailed_chunks\":25,\"far_structure_markers\":{\"buckets\":0,\"markers\":0,\"triangles\":0},\"fauna_lod\":{\"active\":12,\"cached_packs\":6,\"close\":0,\"close_pack_cached\":false,\"close_requests\":0,\"close_triangles\":0,\"far\":12,\"near\":0,\"pending_packs\":0,\"static_batch\":{\"batches\":12,\"cached_models\":9,\"instance_capacity\":48,\"instances\":12,\"max_bind_delta\":0.0000596583413425833,\"sector_size_m\":128.0,\"surface_batches\":12,\"triangles\":1934}},\"fps_cap\":60,\"game_day\":1,\"game_speed\":0.0,\"geometry\":{\"complete\":true,\"scope\":\"resident visible mesh geometry; not GPU primitive submissions\",\"triangles\":73365,\"unique_mesh_resources\":134,\"visible_mesh_nodes\":185},\"haul_lod\":{\"buckets\":0,\"cached_models\":0,\"error\":\"\",\"pack_requests\":0,\"pending\":false,\"selected\":0,\"triangles\":0,\"visible\":0},\"loaded_chunks\":61,\"map_open\":false,\"origin_chunk\":[5859,5859],\"origin_shifts\":1,\"quality\":\"balanced\",\"ready\":true,\"region_capacity\":22500,\"regional_environment\":{\"bounds_m\":[750000,750000,760000,760000],\"day\":1,\"dominant_biome\":\"Temperate forest\",\"drought_samples\":0,\"mean_elevation_m\":251.409225565733,\"mean_rain_mm_day\":5.31271664902176,\"mean_temperature_c\":3.45024873694492,\"region_id\":11325,\"region_x\":75,\"region_z\":75,\"sample_count\":5,\"storm_samples\":0,\"water_samples\":1},\"render_window_km\":12,\"v1_citizen_registry_ready\":true,\"world_position\":{\"chunk_x\":5859,\"chunk_z\":5859,\"local_x\":48.0,\"local_z\":48.0,\"region_id\":11325},\"world_seed\":\"-2026122917\",\"world_size_km\":[1500,1500]} citizen_measurements={\"crowd\":{\"crowd_buckets\":6,\"crowd_instances\":30,\"crowd_meshes\":6,\"crowd_triangles\":4200,\"individual_actors\":0,\"individual_allocated_actors\":0,\"individual_allocated_close\":0,\"individual_allocated_triangles\":0,\"individual_close\":0,\"individual_triangles\":0,\"v1_enabled\":true},\"near\":{\"crowd_buckets\":0,\"crowd_instances\":0,\"crowd_meshes\":0,\"crowd_triangles\":0,\"individual_actors\":30,\"individual_allocated_actors\":30,\"individual_allocated_close\":4,\"individual_allocated_triangles\":21397,\"individual_close\":4,\"individual_triangles\":21397,\"v1_enabled\":true}}"
+      ]
+    }
+  ],
+  "parser_unit_tests": 10,
+  "integrated_smoke_unit_tests": 21,
+  "isolated_initial_parse_failure": "GDScript inference for dynamically typed profile required explicit bool; corrected before any candidate publication. No QA assertion weakened.",
+  "patch_sha256": "b1d6dec520737ed0fa9040e0cef2b12837f8ef25b8355d0ec1b61f0cdb6b577a",
+  "new_physical_device_verified": false
+}

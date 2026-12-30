@@ -412,6 +412,7 @@ func _observe_follow(scene:Node,now:int)->void:
 		if not profile.is_visible_in_tree() or str(profile.current.get("instance_id",""))!=id or not button.is_visible_in_tree():return
 		var sample:Dictionary=scene.settler_view.follow_sample(id)
 		if sample.is_empty():return
+		var readable:bool=profile.title_label.text==str(sample.name) and button.text.contains(str(sample.name)) and button.text.contains(str(sample.activity).get_slice(" · ",0))
 		var target:Vector3=scene.target
 		var position:Vector3=sample.position
 		var camera:Camera3D=scene.camera
@@ -422,7 +423,7 @@ func _observe_follow(scene:Node,now:int)->void:
 		if target_error>.1 or offset_error>.1 or alignment<.999:return
 		var receipt:Dictionary={"id":id,"profile_id":str(profile.current.instance_id),"zoom":zoom,
 			"target_error_m":target_error,"camera_offset_error_m":offset_error,"camera_alignment":alignment,
-			"paused":true,"button_visible":true,"stop":_center(button),"stop_bounds":_follow_control_rect(button),
+			"paused":true,"button_visible":true,"resident_label_visible":readable,"stop":_center(button),"stop_bounds":_follow_control_rect(button),
 			"stop_px_height":roundi(button.size.y*ScreenGeometry.window_from_local(button).y.length()),
 			"stop_px_width":roundi(button.size.x*ScreenGeometry.window_from_local(button).x.length())}
 		receipt.merge(geometry)
