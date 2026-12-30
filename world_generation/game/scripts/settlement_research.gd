@@ -392,8 +392,15 @@ func query(owner,rank:int,population:int,category:String="All",offset:int=0,limi
 			if total>=begin and rows.size()<page_limit:
 				var n:Dictionary=nodes[id].duplicate(true)
 				n["era"]=ages[n.rank];n["unlocked"]=purchased.has(id)
-				n["ready"]=not n.unlocked and rank>=int(n.rank) and points()>=int(n.cost) and (str(n.prior).is_empty() or purchased.has(n.prior))
 				n["prerequisite"]=str(nodes[n.prior].name) if not str(n.prior).is_empty() else ""
+				var missing:=PackedStringArray()
+				if not n.unlocked:
+					if rank<int(n.rank):missing.append("Reach "+str(n.era))
+					if not str(n.prior).is_empty() and not purchased.has(n.prior):missing.append("Research "+str(n.prerequisite))
+					var shortfall:=int(n.cost)-points()
+					if shortfall>0:missing.append("Earn %d more RP"%shortfall)
+				n["requirements_left"]=missing
+				n["ready"]=not n.unlocked and missing.is_empty()
 				n["paid_cost"]=int(n.legacy_cost) if historical_purchases.has(id) else (int(n.cost) if n.unlocked else 0)
 				n["legacy_cost_preserved"]=historical_purchases.has(id)
 				n.erase("legacy_cost");n.erase("legacy_prior")
