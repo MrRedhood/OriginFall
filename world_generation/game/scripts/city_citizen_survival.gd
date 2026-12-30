@@ -94,6 +94,20 @@ func living_residents()->Array[Dictionary]:
 	for id in _stable_ids():
 		if int(states[id].death_day)<0:out.append(_resident_row(id))
 	return out
+# Search shifts start before today's survival accounting. Evaluate actual
+# birthdays for this shift, without constructing every resident's family view.
+func idle_search_ids(day:int,excluded:Array)->Array:
+	var busy:Dictionary={}
+	for id in excluded:busy[id]=true
+	var result:Array=[]
+	for id in _stable_ids():
+		if busy.has(id):continue
+		var state:Dictionary=states[id]
+		if int(state.death_day)>=0 or state.withholding or not str(state.profession).is_empty():continue
+		if int(families.people[id].joined_day)>=day or not families.adult(id,day):continue
+		result.append(id)
+	return result
+
 func workforce_residents()->Array[Dictionary]:
 	var out:Array[Dictionary]=[]
 	for id in _stable_ids():
