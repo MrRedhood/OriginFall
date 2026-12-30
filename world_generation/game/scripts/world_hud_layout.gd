@@ -391,7 +391,7 @@ func _refresh_research()->void:
 	var index:=-1
 	for i in _research_rows.size():
 		var row:Dictionary=_research_rows[i]
-		var status:="Researched" if row.unlocked else ("%d points"%int(row.cost))
+		var status:="Researched" if row.unlocked else ("Ready • %d RP"%int(row.cost) if row.ready else "%d RP"%int(row.cost))
 		_research_list.add_item(str(row.name)+" • "+status)
 		if row.id==_research_selection:index=i
 	if index<0 and not _research_rows.is_empty():index=0
@@ -402,7 +402,10 @@ func _describe_research()->void:
 	for row in _research_rows:
 		if row.id!=_research_selection:continue
 		var lines:PackedStringArray=[str(row.name)+" • "+str(row.era),str(row.get("description",""))]
-		if not str(row.prerequisite).is_empty():lines.append("Requires "+str(row.prerequisite))
+		if not row.get("requirements_left",[]).is_empty():
+			lines.append("Still needed • "+", ".join(row.requirements_left))
+		elif row.ready:lines.append("Ready to research")
+		elif not str(row.prerequisite).is_empty():lines.append("Prerequisite • "+str(row.prerequisite))
 		if row.unlocked:lines.append("Paid %d RP%s"%[int(row.get("paid_cost",row.cost))," (legacy cost retained)" if row.get("legacy_cost_preserved",false) else ""])
 		else:lines.append("Cost: %d RP"%int(row.cost))
 		if not _research_summary.is_empty():lines.append(_research_summary)
