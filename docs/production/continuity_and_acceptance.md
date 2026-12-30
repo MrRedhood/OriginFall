@@ -157,3 +157,7 @@ Assigned worker IDs now publish transient cell destinations. SettlerView walks e
 ## 2026-12-30 • Travel regression
 
 Extended verify_settler_pause_arrival.gd with a flat-world presentation fixture for the real movement controller. Checks walk and idle clip changes, pause behavior, the pen waypoint, return and duplicate refresh.
+
+## 2026-12-30 • Focused Godot regression
+
+[Focused run](https://github.com/MrRedhood/OriginFall/actions/runs/52713819065) passed 15 travel/arrival, 3,090 wilderness and 186 virtual entry checks. Travel used a flat fixture with real animation controls. Android export run 52713768517 pending.
