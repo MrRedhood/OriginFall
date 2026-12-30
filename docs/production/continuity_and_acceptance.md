@@ -137,3 +137,7 @@ Run 65 confirmed 30 idle adults, 8 branches and 8 cobbles. Corrected the save te
 ## 2026-12-30 • Growing search workforce
 
 Use the current survival roster and family age on the shift day, including the exact 18th birthday. Exclude withheld, dead, occupied, assigned and not-yet-joined residents. No opening population or 32-worker cap. Smaller crews cover multiple cells. Extra workers share the same finite sources.
+
+## 2026-12-30 • Search menu availability
+
+Run 67 passed 3,087 wilderness assertions including all 21 species on full packs and both queued and completed stock reloads. One live scene visibility assertion failed during transient view refresh. V2 selection now stays available while the authoritative send guard still checks readiness. Added a 100-resident synthetic growth test.
