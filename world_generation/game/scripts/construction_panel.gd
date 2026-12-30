@@ -6,6 +6,7 @@ const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const HaulCatalog=preload("res://game/scripts/city_haul_catalog.gd")
 const LocalStorage=preload("res://game/scripts/local_basket_storage.gd")
 const BasketPanel=preload("res://game/scripts/local_basket_panel.gd")
+const RawWaterPanel=preload("res://game/scripts/city_raw_water_panel.gd")
 const QuotaPanel=preload("res://game/scripts/production_quota_panel.gd")
 const RoutePanel=preload("res://game/scripts/route_strip_panel.gd")
 const PlacementReview=preload("res://game/scripts/placement_review_card.gd")
@@ -142,6 +143,7 @@ var _basket_panel
 var _haul_button:Button
 var _basket_poll_elapsed:=0.0
 var _basket_poll_key:Array=[]
+var _raw_water_panel
 var _water_label:RichTextLabel
 var _collect_water:Button
 var _start:Button
@@ -373,6 +375,7 @@ func _build_ui()->void:
 	_appearance_button=_button(_appearance_box,"Apply housing appearance",_apply_housing_appearance)
 	_water_label=_info(col,52)
 	_collect_water=_button(col,"Collect raw rainwater",_collect_selected_water)
+	_raw_water_panel=RawWaterPanel.new();col.add_child(_raw_water_panel);_raw_water_panel.configure(_send);_raw_water_panel.hide()
 	_water_label.hide();_collect_water.hide();_collect_water.disabled=true
 	_supply_box=VBoxContainer.new();col.add_child(_supply_box);_supply_box.hide()
 	_heading(_supply_box,"Project supplies")
@@ -418,6 +421,7 @@ func set_mobile_touch_style(height:float,font:int)->void:
 			control.custom_minimum_size.y=maxf(height,48.0)
 			control.add_theme_font_size_override("font_size",font)
 	if _basket_panel!=null:_basket_panel.set_mobile_touch_style(height,font)
+	if _raw_water_panel!=null:_raw_water_panel.set_mobile_touch_style(height,font)
 	if _haul_button!=null:_haul_button.custom_minimum_size.y=height;_haul_button.add_theme_font_size_override("font_size",font)
 	if _route_strip_panel!=null:_route_strip_panel.set_mobile_touch_style(height,font)
 
@@ -739,13 +743,15 @@ func _process(delta:float)->void:
 		if _survey_timer>=.18:
 			_survey_timer=0.0;_update_survey()
 		return
-	if is_visible_in_tree() and _active_tab==1 and _binding_current() and _basket_panel.visible:
+	if is_visible_in_tree() and _active_tab==1 and _binding_current() and (_basket_panel.visible or (_raw_water_panel!=null and _raw_water_panel.visible)):
 		_basket_poll_elapsed+=delta
 		if _basket_poll_elapsed>=0.5:
 			_basket_poll_elapsed=0.0
 			var c:=_ctx()
 			var key:Array=[c.get("lat"),c.get("lon"),c.get("day"),c.get("quota_boundary")]
-			if key!=_basket_poll_key:_refresh_cache()
+			if key!=_basket_poll_key:
+				if _raw_water_panel!=null and _raw_water_panel.visible:_refresh_instance()
+				else:_refresh_cache()
 	if _route_strip_panel!=null and _route_strip_panel.active:return
 	if not is_visible_in_tree() or _active_tab!=0 or _preview_cancelled or _current_def.is_empty() or not _ready_ui or not _guard_binding():return
 	_site_poll_elapsed+=delta
@@ -966,6 +972,7 @@ func _refresh_instance()->void:
 	_refresh_housing_appearance()
 	_project_progress.hide()
 	_water_label.hide();_collect_water.hide();_collect_water.disabled=true
+	if _raw_water_panel!=null:_raw_water_panel.hide()
 	if _current_instance.is_empty():
 		_demolish.hide();_demolish_info.hide();_demolition_ticket={}
 		_work_label.text="Place a blueprint to begin.";_set_crew.disabled=true;_cancel.disabled=true;_repair.disabled=true;return
@@ -1005,6 +1012,8 @@ func _refresh_instance()->void:
 				if not utility.ready:_water_label.text+="\n"+str(utility.reason)
 				_collect_water.text="Collect %d raw rainwater units"%int(utility.collect_units) if utility.ready else "Collect raw rainwater"
 				_collect_water.disabled=not bool(utility.ready)
+			elif utility.get("kind")=="raw_water_tank" or utility.get("summary",{}).get("kind")=="raw_water_tank":
+				if _raw_water_panel!=null:_raw_water_panel.update_selection(c,_current_instance,utility);_raw_water_panel.show()
 			elif utility.get("kind")=="felt_station":
 				_water_label.show()
 				_water_label.text="Local raw-water buffer %d / %d • In transit %d\nSpent %d • %d units per accepted felt job"%[utility.remaining,utility.capacity,utility.in_transit,utility.spent,utility.required_per_felt]

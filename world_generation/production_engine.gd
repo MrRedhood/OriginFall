@@ -89,6 +89,19 @@ func credit_external(id:String,quantity:int,receipt_id:String)->bool:
 	_add(req);_external[receipt_id]={"resource":id,"quantity":quantity,"hour":clock}
 	return true
 
+## Atomic raw-water source acquisition into exclusive held ownership. No
+## intermediate available stock exists: either both ledger entries are made
+## together or neither is created. Only the actual water source can call this.
+func credit_external_reserved(id:String,quantity:int,external_id:String,reservation_id:String)->bool:
+	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
+	var source_parts:=external_id.split(":");var hold_parts:=reservation_id.split(":")
+	if id!="rainwater" or source_parts.size()!=5 or hold_parts.size()!=3 or source_parts[0]!="utility" or source_parts[1]!="rain" or source_parts[3]!="manual" or hold_parts[0]!="raw-water-tank" or source_parts[2]!=hold_parts[1] or not source_parts[2].is_valid_int() or not source_parts[4].is_valid_int() or int(source_parts[4])<1 or not hold_parts[2].is_valid_int() or int(hold_parts[2])<1 or not _receipt_available(external_id) or not _receipt_available(reservation_id) or _external.size()+_reservations.size()>MAX_RECEIPTS-2:return _fail("Invalid atomic rainwater ownership receipt")
+	if not catalog.has_resource(id) or quantity<1 or quantity>10:return _fail("Invalid raw-water quantity")
+	_external[external_id]={"resource":id,"quantity":quantity,"hour":clock}
+	_reservations[reservation_id]={"status":"reserved","requirements":{id:quantity},"hour":clock}
+	_economy_revision+=1
+	return true
+
 func reserve_inputs(requirements:Dictionary,receipt_id:String)->bool:
 	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
 	if receipt_id.begins_with("production:"):return _fail("Private production receipt namespace")

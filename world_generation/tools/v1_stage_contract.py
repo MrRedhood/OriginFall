@@ -208,7 +208,7 @@ def selected_assets(project, require_complete_geometry=True):
 
 
 def approved_legacy_additions(project):
-    """Legacy stage includes approved housing variants, not generated V1 geometry."""
+    """Legacy stage includes approved housing and the exact local-haul source pack."""
     if not (project/CORE_PATH).is_file():
         return []
     _,core=read_core(project)
@@ -223,6 +223,13 @@ def approved_legacy_additions(project):
             if not row or row["kind"]!="building" or pack["path"]!="res://"+row["target"] or pack["sha256"]!=row["sha256"] or pack["bytes"]!=row["expected_bytes"]:
                 raise ValueError("V1 variant/core pack mismatch: "+canonical)
             out.append({k:row[k] for k in ("repo_path","target","sha256","expected_bytes")})
+    # The headless V2 local-haul presenter uses just these two exact R1
+    # nodes from this one existing source pack. Legacy staging keeps the
+    # canonical hash, never adds all vehicle packs or generated derivatives.
+    carrier = core.get("assets/runtime/vehicles/Vehicles_HumanPowered_001.glb")
+    if not carrier or carrier["kind"] != "vehicle" or carrier["target"] != "vehicle_assets/Vehicles_HumanPowered_001.glb" or not {"VEH-000002","VEH-000004"} <= set(carrier["ids"]):
+        raise ValueError("Missing verified local carrier source pack")
+    out.append({k:carrier[k] for k in ("repo_path","target","sha256","expected_bytes")})
     return out
 
 

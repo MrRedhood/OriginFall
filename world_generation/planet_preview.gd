@@ -1431,7 +1431,7 @@ func inspect_screen(pos:Vector2)->Dictionary:
 				if not specialty.is_empty():
 					observed["Actual workplace"]=str(specialty.station_name);observed["Actual recipe worked"]=str(specialty.recipe_name)
 					var building:Dictionary=workshop.construction.get_instance(str(specialty.station_id))
-					if Industry.has(str(building.get("definition_id",""))):observed["Current duty"]=Industry.profession(str(building.definition_id))
+					if Industry.is_specialized(str(building.get("definition_id",""))):observed["Current duty"]=Industry.profession(str(building.definition_id))
 			if not str(career.last_profession).is_empty():observed["Last recorded profession"]=str(career.last_profession)
 			observed["Career aspiration"]=str(career.preferred)
 		if workshop!=null and workshop.survival!=null:
@@ -1784,6 +1784,10 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 		if result.ok:
 			living.message=str(result.reason)
 			cultivation_last_refresh=-1000
+	elif str(cmd.get("action","")) in ["raw_tank_transfer","raw_tank_withdraw","raw_tank_cancel"]:
+		var ctx:=_workshop_context()
+		if ctx.is_empty():return {"ok":false,"reason":"Select an actual water facility"}
+		result=workshop.command_raw_water_tank(cmd,float(ctx.lat),float(ctx.lon),_current_game_day())
 	elif str(cmd.get("action","")) in ["haul_assemble","haul_cancel_assembly","haul_request","haul_cancel"]:
 		var ctx:=_workshop_context()
 		if ctx.is_empty():return {"ok":false,"reason":"Select an actual depot location"}
@@ -1800,7 +1804,7 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 	else:result=workshop.command(cmd,_current_game_day())
 	if result.get("ok",false):
 		_virtual_marker_dirty=true
-		if city_journal!=null and str(cmd.get("action","")) in ["set_origincoin_tax","place","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest","demolish","haul_assemble","haul_cancel_assembly","haul_request","haul_cancel"]:
+		if city_journal!=null and str(cmd.get("action","")) in ["set_origincoin_tax","place","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest","demolish","haul_assemble","haul_cancel_assembly","haul_request","haul_cancel","raw_tank_transfer","raw_tank_withdraw","raw_tank_cancel"]:
 			var action:String=str(cmd.action)
 			var text:String=str(result.get("reason",""))
 			if action=="demolish":
@@ -1982,7 +1986,7 @@ func _city_workforce_view()->Dictionary:
 			var built:Dictionary=workshop.construction.get_instance(station_id)
 			if not built.is_empty():
 				station=str(workshop.construction.definition(str(built.definition_id)).get("name",""))
-				if shift.get("role")=="craftsman" and Industry.has(str(built.definition_id)):status=Industry.profession(str(built.definition_id))
+				if shift.get("role")=="craftsman" and Industry.is_specialized(str(built.definition_id)):status=Industry.profession(str(built.definition_id))
 			if workshop.careers.has_method("workplace_specialty"):
 				var specialty:Dictionary=workshop.careers.workplace_specialty(id,workshop.production)
 				if not str(specialty.get("recipe_name","")).is_empty():station+=" · "+str(specialty.recipe_name)
@@ -2343,7 +2347,7 @@ func _start_new()->void:
 func _prepare_initial_world(seed:int,restore:bool=false):
 	var use_virtual:=requested_virtual and not restore
 	var virtual_side:int=VirtualCoordinates.SIDE_M
-	var fauna_revision:=2 if use_virtual else 0
+	var fauna_revision:=3 if use_virtual else 0
 	var flora_version:=World.FLORA_WILD_EXPANSION if use_virtual else World.FLORA_SEED_STOCK
 	if restore:
 		# The checked payload identifies its world contract. A damaged current

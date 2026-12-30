@@ -91,11 +91,13 @@ static var _definitions:Dictionary={}
 static var _meshes:Dictionary={}
 static var _pictures:Dictionary={}
 
+const RecipeVariants=preload("res://game/scripts/city_recipe_variants.gd")
 static func has(id:String)->bool:return ROWS.has(id)
-static func station(id:String)->String:return str(ROWS[id][7] if ROWS[id].size()>7 else ROWS[id][1]) if has(id) else id
-static func recipe_ids(id:String)->Array:return ROWS[id][6].duplicate() if has(id) else []
-static func supports_recipe(id:String,recipe_id:String)->bool:return not has(id) or recipe_id in ROWS[id][6]
-static func profession(id:String)->String:return str(PROFESSION[ROWS[id][5]]) if has(id) else ""
+static func is_specialized(id:String)->bool:return has(id) or RecipeVariants.has(id)
+static func station(id:String)->String:return RecipeVariants.station(id) if RecipeVariants.has(id) else (str(ROWS[id][7] if ROWS[id].size()>7 else ROWS[id][1]) if has(id) else id)
+static func recipe_ids(id:String)->Array:return RecipeVariants.recipe_ids(id) if RecipeVariants.has(id) else (ROWS[id][6].duplicate() if has(id) else [])
+static func supports_recipe(id:String,recipe_id:String)->bool:return RecipeVariants.supports_recipe(id,recipe_id) if RecipeVariants.has(id) else (not has(id) or recipe_id in ROWS[id][6])
+static func profession(id:String)->String:return RecipeVariants.profession(id) if RecipeVariants.has(id) else (str(PROFESSION[ROWS[id][5]]) if has(id) else "")
 static func recipes(id:String,catalog,era:String="")->Array[Dictionary]:
 	var result:Array[Dictionary]=[]
 	for recipe in catalog.list_recipes(era,station(id)):

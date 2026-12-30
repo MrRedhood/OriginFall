@@ -88,7 +88,7 @@ func _run()->void:
 		# did not alter any seed content. Legacy sphere parity remains covered
 		# by verify_prepared_world_map and real recovery UI fixtures.
 		var expected=Virtual.new()
-		var expected_ok:bool=expected.configure_virtual(seed,1500000,2,expected_flora)
+		var expected_ok:bool=expected.configure_virtual(seed,1500000,3,expected_flora)
 		ck(expected_ok and expected.atlas_hash()==atlas_hash and expected.environment_hash()==env_hash,label+" deterministic virtual geography parity")
 		var image_hash:=HashingContext.new()
 		image_hash.start(HashingContext.HASH_SHA256);image_hash.update(expected.environment_map_image().get_data())

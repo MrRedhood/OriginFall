@@ -9,6 +9,8 @@ const ExtraHousing=preload("res://game/scripts/city_housing_expansion.gd")
 const CivicVariants=preload("res://game/scripts/city_civic_variant_catalog.gd")
 const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
 const HaulCatalog=preload("res://game/scripts/city_haul_catalog.gd")
+const RecipeVariants=preload("res://game/scripts/city_recipe_variants.gd")
+const RawWaterCatalog=preload("res://game/scripts/city_raw_water_catalog.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
@@ -91,6 +93,8 @@ func definition(asset_id:String)->Dictionary:
 	if CivicVariants.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==CivicVariants.definition(asset_id):return CivicVariants.profile(asset_id)
 	if SpecialStorage.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==SpecialStorage.definition(asset_id):return SpecialStorage.profile(asset_id)
 	if HaulCatalog.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==HaulCatalog.definition(asset_id):return HaulCatalog.profile(asset_id)
+	if RecipeVariants.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==RecipeVariants.definition(asset_id):return RecipeVariants.profile(asset_id)
+	if RawWaterCatalog.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==RawWaterCatalog.definition(asset_id):return RawWaterCatalog.profile(asset_id)
 	if asset_id in HaulCatalog.VEHICLES and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(HaulCatalog.LOADING)==HaulCatalog.definition(HaulCatalog.LOADING):return HaulCatalog.vehicle_profile(asset_id)
 	# Gameplay-only definition, not a primary art entry or search-index count.
 	if asset_id==Footpath.ID:
@@ -112,7 +116,7 @@ func definition(asset_id:String)->Dictionary:
 			result["find"]="Choose drained ground with a slope of at most %d°."%civic.max_slope_deg
 			result["acquire"]="Open Build → Services in the %s era. Supply each stage and assign a crew."%civic.era
 			result["status"]="Construction and maintenance available. Range shows nearby homes."
-	if not result.is_empty() and (Industry.has(asset_id) or asset_id in EarlyWorkplaces.IDS or asset_id in ["BLD-000118","BLD-000132",RiverWorkplace.ID]) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition"):
+	if not result.is_empty() and (Industry.is_specialized(asset_id) or asset_id in EarlyWorkplaces.IDS or asset_id in ["BLD-000118","BLD-000132",RiverWorkplace.ID]) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition"):
 		var built:Dictionary=construction_catalog.definition(asset_id)
 		if built.get("pack_file")==EarlyWorkplaces.PACK and built.get("site_rule")=="forest_edge":
 			result["use"]="Dedicated manual branch and named timber processing into green firewood, plus willow repair-stock sorting. Raw stock must already be owned." if asset_id=="BLD-000121" else "Dedicated manual packing of owned dried forage and nuts into abstract ration stock, plus a seed-only recovery route from owned elderberry. No automatic gathering, planting or nutrition."
@@ -192,7 +196,7 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 			recipes.append_array(recipe_lines(id))
 			for q in production_catalog.recipes_using(id):
 				if str(q.name) not in uses:uses.append(str(q.name))
-	if production_catalog!=null and (Industry.has(asset_id) or asset_id in EarlyWorkplaces.IDS or asset_id in ["BLD-000118","BLD-000132",RiverWorkplace.ID]) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and not construction_catalog.definition(asset_id).is_empty():
+	if production_catalog!=null and (Industry.is_specialized(asset_id) or asset_id in EarlyWorkplaces.IDS or asset_id in ["BLD-000118","BLD-000132",RiverWorkplace.ID]) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and not construction_catalog.definition(asset_id).is_empty():
 		for q in Industry.recipes(asset_id,production_catalog):
 			var needs:PackedStringArray=[]
 			for input in q.inputs:needs.append(production_catalog.resource_name(input)+" × "+str(int(q.inputs[input])))

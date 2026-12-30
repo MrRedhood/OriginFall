@@ -10,7 +10,7 @@ func ck(ok:bool,reason:String)->void:
 func _initialize()->void:call_deferred("_run")
 func _run()->void:
 	var p:=Presenter.new();root.add_child(p)
-	var ids:Array=[Roster.EXTENSION_ID];ids.append_array(Roster.REV2_MODELS.keys())
+	var ids:Array=[Roster.EXTENSION_ID];ids.append_array(Roster.REV2_MODELS.keys());ids.append_array(Roster.REV3_MODELS.keys())
 	for id in ids:
 		var s:={"id":id,"species_id":id,"visual_detail":"mid","low_poly":true}
 		ck(Policy.static_only(id),"unskinned R1 must remain static "+id)
@@ -19,8 +19,8 @@ func _run()->void:
 			ck(p.show_entity(s,Vector3(2,1,3) if tier=="R1" else Vector3(260,1,3),0.0,"idle"),"actual imported "+id+" "+tier+" "+p.get_last_error())
 			var state:Dictionary=p.get_entity_visual_state(s.id)
 			ck(state.get("mesh_name")==id+"_"+tier and state.get("batched",false),"actual exact compact tier "+id)
-			var expected:int=Roster.EXTENSION_R1_TRIANGLES if id==Roster.EXTENSION_ID else int(Roster.REV2_MODELS[id][2])
-			if tier=="R2":expected=Roster.EXTENSION_R2_TRIANGLES if id==Roster.EXTENSION_ID else Roster.REV2_R2_TRIANGLES
+			var expected:int=Roster.EXTENSION_R1_TRIANGLES if id==Roster.EXTENSION_ID else int(Roster.shared_spec(id)[2])
+			if tier=="R2":expected=Roster.EXTENSION_R2_TRIANGLES if id==Roster.EXTENSION_ID else int(Roster.shared_spec(id)[3])
 			for child in p.get_node("V1StaticFauna").get_children():
 				if child is MultiMeshInstance3D and child.multimesh.visible_instance_count>0:
 					ck(Presenter._actual_triangles(child.multimesh.mesh)==expected,"actual verified imported triangle count "+id)

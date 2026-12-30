@@ -20,6 +20,8 @@ const ExtraHousing=preload("res://game/scripts/city_housing_expansion.gd")
 const CivicVariants=preload("res://game/scripts/city_civic_variant_catalog.gd")
 const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
 const HaulCatalog=preload("res://game/scripts/city_haul_catalog.gd")
+const RecipeVariants=preload("res://game/scripts/city_recipe_variants.gd")
+const RawWaterCatalog=preload("res://game/scripts/city_raw_water_catalog.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
@@ -253,7 +255,11 @@ func _valid_def(r:Dictionary,production)->bool:
 		if r!=SpecialStorage.definition(id):return false
 	elif HaulCatalog.has(id):
 		if r!=HaulCatalog.definition(id):return false
-	elif bool(r.get("procedural_haul_endpoint",false)) or bool(r.get("procedural_special_storage",false)) or bool(r.get("procedural_civic_variant",false)) or bool(r.get("procedural_housing",false)) or bool(r.get("procedural_industry",false)) or bool(r.get("procedural_storage",false)) or bool(r.get("procedural_training",false)) or bool(r.get("procedural_safety",false)) or bool(r.get("procedural_plot",false)) or bool(r.get("procedural_path",false)) or not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
+	elif RecipeVariants.has(id):
+		if r!=RecipeVariants.definition(id):return false
+	elif RawWaterCatalog.has(id):
+		if r!=RawWaterCatalog.definition(id):return false
+	elif bool(r.get("procedural_raw_water_tank",false)) or bool(r.get("procedural_recipe_variant",false)) or bool(r.get("procedural_haul_endpoint",false)) or bool(r.get("procedural_special_storage",false)) or bool(r.get("procedural_civic_variant",false)) or bool(r.get("procedural_housing",false)) or bool(r.get("procedural_industry",false)) or bool(r.get("procedural_storage",false)) or bool(r.get("procedural_training",false)) or bool(r.get("procedural_safety",false)) or bool(r.get("procedural_plot",false)) or bool(r.get("procedural_path",false)) or not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
 	if not r.get("mesh_roles",null) is Dictionary:return false
 	var operation_blockers = r.get("operation_blockers",[])
 	if not operation_blockers is Array or operation_blockers.size()>16:return false
@@ -1047,7 +1053,7 @@ func workstations()->Array:
 		var r:Dictionary=_records[k]
 		if is_operational(k) and _record_definition(r).role=="processing":
 			var entry:Dictionary={"id":k,"definition_id":Industry.station(str(r.definition_id)),"name":_record_definition(r).name}
-			if Industry.has(str(r.definition_id)):
+			if Industry.is_specialized(str(r.definition_id)):
 				entry["visual_definition_id"]=r.definition_id;entry["recipe_ids"]=Industry.recipe_ids(str(r.definition_id))
 			out.append(entry)
 	return out
@@ -1454,7 +1460,14 @@ func _water_provider():
 	# Session owns the utility; the back-reference must not cycle RefCounts.
 	return _utility_service.get_ref() if _utility_service!=null else null
 
+var _raw_tanks_ref:WeakRef
+func set_raw_tanks(provider)->void:
+	_raw_tanks_ref=weakref(provider) if provider!=null else null
+
 func local_water_view(instance_id:String,lat:float,lon:float,day:int)->Dictionary:
+	if _raw_tanks_ref!=null and RawWaterCatalog.has(str(_records.get(instance_id,{}).get("definition_id",""))):
+		var tanks=_raw_tanks_ref.get_ref()
+		if tanks!=null:return tanks.ui_view(instance_id,lat,lon,day) if tanks.has_method("ui_view") else tanks.view(instance_id)
 	var utility=_water_provider()
 	return utility.view(instance_id,lat,lon,day) if utility!=null else {}
 

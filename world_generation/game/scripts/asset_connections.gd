@@ -32,10 +32,11 @@ func bind(owner,catalog,world=null,ecology=null,production=null)->void:
 		_owner=owner;_buildings.clear()
 		if owner!=null and owner.has_method("definitions"):
 			for row in owner.definitions():_buildings[str(row.id)]=str(row.role)
-	var signature:Array=[world.virtual_contract(),world.flora_revision()] if world!=null and world.has_method("virtual_contract") and world.has_method("flora_revision") else []
-	if world!=_world or signature!=_world_signature:
+	var signature:Array=[world.virtual_contract(),world.flora_revision(),world.fauna_revision() if world.has_method("fauna_revision") else -1] if world!=null and world.has_method("virtual_contract") and world.has_method("flora_revision") else []
+	var scope_changed:bool=world!=_world or signature!=_world_signature
+	if scope_changed:
 		_counts_cache.clear();_world=world;_world_signature=signature
-	if ecology!=_ecology:
+	if ecology!=_ecology or scope_changed:
 		_counts_cache.clear()
 		_ecology=ecology;_fauna.clear();_spawn.clear();_fauna_bound=false
 		if ecology!=null and ecology.has_method("v1_fauna_policy"):
@@ -45,8 +46,7 @@ func bind(owner,catalog,world=null,ecology=null,production=null)->void:
 			for id in policy.get("spawn_ids",[]):_spawn[str(id)]=true
 	if _crop.is_empty():
 		for resource in Crops.CROPS:
-			var spec:Dictionary=Crops.CROPS[resource]
-			var id:String=str(spec.get("visual_id",""))
+			var id:String=str(Crops.CROP_ASSETS.get(resource,""))
 			if not id.is_empty():_crop[id]=str(resource)
 
 func load_index(reference_rows:Array)->bool:

@@ -347,7 +347,8 @@ func check_camp_placement()->void:
 		check(strip.scroll_horizontal<2 and menu._active_tiles.has(0),"Reverse touch swipe recycles the first column")
 		var roads=menu.tabs[menu.GROUPS.find("Roads")]
 		await _click_at(Geometry.point(roads,roads.size*.5))
-		check(menu.group=="Roads" and menu.matches.size()==1 and menu.matches[0].id=="BLD-920001" and menu._active_tiles.has(0),"Only unlocked Stone Age pedestrian path is visible")
+		var road_ids:Array=menu.matches.map(func(d):return str(d.id));road_ids.sort()
+		check(menu.group=="Roads" and road_ids==["BLD-000751","BLD-920001"] and menu._active_tiles.has(0),"Only unlocked Stone Age pedestrian path and real loading depot are visible")
 		check(not session.research.locked_building("BLD-000038").is_empty() and menu.locked.has("BLD-000038") and preload("res://game/ui/colony_art.gd").v1_picture("BLD-000038") is AtlasTexture and not scene.site_footprint.marker.visible,"Neolithic road remains researched-locked and authored card is retained off the starter menu")
 		await _click_at(Geometry.point(menu.close_button,menu.close_button.size*.5))
 		check(not menu.visible and menu.grid.get_child_count()==0 and menu.hero.texture==null and not scene.construction_panel.visible,"Close releases images and restores gameplay")

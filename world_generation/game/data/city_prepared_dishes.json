@@ -1,0 +1,900 @@
+{
+  "resources": {
+    "dish_makki_di_roti": {
+      "id": "dish_makki_di_roti",
+      "name": "Makki di roti",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at the compatible baking station. Exact art reference PFD-000014; not an automatically spawned food.",
+      "acquisition": "Complete the verified Makki di roti game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_plain_dosa": {
+      "id": "dish_plain_dosa",
+      "name": "Plain dosa",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at the compatible hearth station. Exact art reference PFD-000027; not an automatically spawned food.",
+      "acquisition": "Complete the verified Plain dosa game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_idli": {
+      "id": "dish_idli",
+      "name": "Idli",
+      "category": "Food products",
+      "era": "Neolithic",
+      "source": "Owned prepared dish stock made at the compatible hearth station. Exact art reference PFD-000030; not an automatically spawned food.",
+      "acquisition": "Complete the verified Idli game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_tamarind_rice": {
+      "id": "dish_tamarind_rice",
+      "name": "Tamarind rice",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at the compatible hearth station. Exact art reference PFD-000039; not an automatically spawned food.",
+      "acquisition": "Complete the verified Tamarind rice game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_coconut_rice": {
+      "id": "dish_coconut_rice",
+      "name": "Coconut rice",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at the compatible hearth station. Exact art reference PFD-000041; not an automatically spawned food.",
+      "acquisition": "Complete the verified Coconut rice game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_upma": {
+      "id": "dish_upma",
+      "name": "Upma",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at the compatible hearth station. Exact art reference PFD-000042; not an automatically spawned food.",
+      "acquisition": "Complete the verified Upma game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_luchi": {
+      "id": "dish_luchi",
+      "name": "Luchi",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at the compatible hearth station. Exact art reference PFD-000051; not an automatically spawned food.",
+      "acquisition": "Complete the verified Luchi game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_ghugni": {
+      "id": "dish_ghugni",
+      "name": "Ghugni",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at the compatible hearth station. Exact art reference PFD-000068; not an automatically spawned food.",
+      "acquisition": "Complete the verified Ghugni game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_pithe": {
+      "id": "dish_pithe",
+      "name": "Pithe",
+      "category": "Food products",
+      "era": "Industrial",
+      "source": "Owned prepared dish stock made at the compatible hearth station. Exact art reference PFD-000072; not an automatically spawned food.",
+      "acquisition": "Complete the verified Pithe game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_radhaballabhi": {
+      "id": "dish_radhaballabhi",
+      "name": "Radhaballabhi",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at the compatible hearth station. Exact art reference PFD-000073; not an automatically spawned food.",
+      "acquisition": "Complete the verified Radhaballabhi game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_dhokla": {
+      "id": "dish_dhokla",
+      "name": "Dhokla",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at the compatible hearth station. Exact art reference PFD-000076; not an automatically spawned food.",
+      "acquisition": "Complete the verified Dhokla game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_fafda": {
+      "id": "dish_fafda",
+      "name": "Fafda",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at the compatible hearth station. Exact art reference PFD-000080; not an automatically spawned food.",
+      "acquisition": "Complete the verified Fafda game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_jalebi": {
+      "id": "dish_jalebi",
+      "name": "Jalebi",
+      "category": "Food products",
+      "era": "Industrial",
+      "source": "Owned prepared dish stock made at the compatible hearth station. Exact art reference PFD-000081; not an automatically spawned food.",
+      "acquisition": "Complete the verified Jalebi game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_puran_poli": {
+      "id": "dish_puran_poli",
+      "name": "Puran poli",
+      "category": "Food products",
+      "era": "Industrial",
+      "source": "Owned prepared dish stock made at the compatible hearth station. Exact art reference PFD-000090; not an automatically spawned food.",
+      "acquisition": "Complete the verified Puran poli game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_thalipeeth": {
+      "id": "dish_thalipeeth",
+      "name": "Thalipeeth",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at the compatible baking station. Exact art reference PFD-000095; not an automatically spawned food.",
+      "acquisition": "Complete the verified Thalipeeth game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_bajra_rotla": {
+      "id": "dish_bajra_rotla",
+      "name": "Bajra rotla",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at the compatible baking station. Exact art reference PFD-000096; not an automatically spawned food.",
+      "acquisition": "Complete the verified Bajra rotla game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_sattu_paratha": {
+      "id": "dish_sattu_paratha",
+      "name": "Sattu paratha",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at the compatible hearth station. Exact art reference PFD-000110; not an automatically spawned food.",
+      "acquisition": "Complete the verified Sattu paratha game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_thekua": {
+      "id": "dish_thekua",
+      "name": "Thekua",
+      "category": "Food products",
+      "era": "Industrial",
+      "source": "Owned prepared dish stock made at the compatible hearth station. Exact art reference PFD-000111; not an automatically spawned food.",
+      "acquisition": "Complete the verified Thekua game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_pitha_assamese": {
+      "id": "dish_pitha_assamese",
+      "name": "Pitha Assamese",
+      "category": "Food products",
+      "era": "Industrial",
+      "source": "Owned prepared dish stock made at the compatible hearth station. Exact art reference PFD-000113; not an automatically spawned food.",
+      "acquisition": "Complete the verified Pitha Assamese game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_sel_roti": {
+      "id": "dish_sel_roti",
+      "name": "Sel roti",
+      "category": "Food products",
+      "era": "Industrial",
+      "source": "Owned prepared dish stock made at the compatible hearth station. Exact art reference PFD-000125; not an automatically spawned food.",
+      "acquisition": "Complete the verified Sel roti game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_baguette": {
+      "id": "dish_baguette",
+      "name": "Baguette",
+      "category": "Food products",
+      "era": "Neolithic",
+      "source": "Owned prepared dish stock made at the compatible baking station. Exact art reference PFD-000151; not an automatically spawned food.",
+      "acquisition": "Complete the verified Baguette game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_nordic_rye_bread": {
+      "id": "dish_nordic_rye_bread",
+      "name": "Nordic rye bread",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at the compatible baking station. Exact art reference PFD-000223; not an automatically spawned food.",
+      "acquisition": "Complete the verified Nordic rye bread game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_cornbread": {
+      "id": "dish_cornbread",
+      "name": "Cornbread",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at the compatible baking station. Exact art reference PFD-000238; not an automatically spawned food.",
+      "acquisition": "Complete the verified Cornbread game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_gorditas": {
+      "id": "dish_gorditas",
+      "name": "Gorditas",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at the compatible hearth station. Exact art reference PFD-000268; not an automatically spawned food.",
+      "acquisition": "Complete the verified Gorditas game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_frijoles_refritos": {
+      "id": "dish_frijoles_refritos",
+      "name": "Frijoles refritos",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at the compatible hearth station. Exact art reference PFD-000273; not an automatically spawned food.",
+      "acquisition": "Complete the verified Frijoles refritos game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_gallo_pinto": {
+      "id": "dish_gallo_pinto",
+      "name": "Gallo pinto",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at the compatible hearth station. Exact art reference PFD-000275; not an automatically spawned food.",
+      "acquisition": "Complete the verified Gallo pinto game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_arepas": {
+      "id": "dish_arepas",
+      "name": "Arepas",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at the compatible hearth station. Exact art reference PFD-000289; not an automatically spawned food.",
+      "acquisition": "Complete the verified Arepas game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_injera": {
+      "id": "dish_injera",
+      "name": "Injera",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at the compatible hearth station. Exact art reference PFD-000295; not an automatically spawned food.",
+      "acquisition": "Complete the verified Injera game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
+      "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    }
+  },
+  "recipes": [
+    {
+      "id": "prepare_dish_makki_di_roti",
+      "name": "Prepare Makki di roti",
+      "inputs": {
+        "maize": 8,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_makki_di_roti": 5
+      },
+      "loss_units": 8,
+      "era": "Bronze Age",
+      "tech": "food.baking",
+      "workstation": "BLD-000078",
+      "min_hours": 4,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_plain_dosa",
+      "name": "Prepare Plain dosa",
+      "inputs": {
+        "rice": 6,
+        "urad_bean_seed": 3,
+        "sesame_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_plain_dosa": 5
+      },
+      "loss_units": 9,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 30,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_idli",
+      "name": "Prepare Idli",
+      "inputs": {
+        "rice": 6,
+        "urad_bean_seed": 3,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_idli": 5
+      },
+      "loss_units": 8,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 30,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_tamarind_rice",
+      "name": "Prepare Tamarind rice",
+      "inputs": {
+        "rice": 6,
+        "tamarind_pod": 2,
+        "peanut": 1,
+        "mustard_seed": 1,
+        "sesame_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_tamarind_rice": 5
+      },
+      "loss_units": 10,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_coconut_rice",
+      "name": "Prepare Coconut rice",
+      "inputs": {
+        "rice": 6,
+        "coconut": 3,
+        "mustard_seed": 1,
+        "sesame_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_coconut_rice": 5
+      },
+      "loss_units": 10,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_upma",
+      "name": "Prepare Upma",
+      "inputs": {
+        "durum_wheat_semolina": 7,
+        "mustard_seed": 1,
+        "peanut": 1,
+        "sesame_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_upma": 5
+      },
+      "loss_units": 9,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_luchi",
+      "name": "Prepare Luchi",
+      "inputs": {
+        "wheat_flour": 8,
+        "sunflower_oil": 2,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_luchi": 5
+      },
+      "loss_units": 9,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_ghugni",
+      "name": "Prepare Ghugni",
+      "inputs": {
+        "pea": 6,
+        "mustard_seed": 1,
+        "sesame_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_ghugni": 5
+      },
+      "loss_units": 7,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_pithe",
+      "name": "Prepare Pithe",
+      "inputs": {
+        "rice": 6,
+        "coconut": 2,
+        "refined_sugar": 2,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_pithe": 5
+      },
+      "loss_units": 9,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_radhaballabhi",
+      "name": "Prepare Radhaballabhi",
+      "inputs": {
+        "wheat_flour": 5,
+        "urad_bean_seed": 3,
+        "sesame_oil": 2,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_radhaballabhi": 5
+      },
+      "loss_units": 9,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_dhokla",
+      "name": "Prepare Dhokla",
+      "inputs": {
+        "chickpea_flour": 7,
+        "mustard_seed": 1,
+        "sesame_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_dhokla": 5
+      },
+      "loss_units": 8,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 26,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_fafda",
+      "name": "Prepare Fafda",
+      "inputs": {
+        "chickpea_flour": 7,
+        "sesame_seed": 1,
+        "sunflower_oil": 2,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_fafda": 5
+      },
+      "loss_units": 9,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_jalebi",
+      "name": "Prepare Jalebi",
+      "inputs": {
+        "wheat_flour": 6,
+        "refined_sugar": 4,
+        "sunflower_oil": 2,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_jalebi": 5
+      },
+      "loss_units": 11,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 24,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_puran_poli",
+      "name": "Prepare Puran poli",
+      "inputs": {
+        "wheat_flour": 5,
+        "chickpea_seed": 3,
+        "refined_sugar": 2,
+        "sesame_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_puran_poli": 5
+      },
+      "loss_units": 10,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_thalipeeth",
+      "name": "Prepare Thalipeeth",
+      "inputs": {
+        "wheat_flour": 3,
+        "barley_flour": 3,
+        "pearl_millet_flour": 3,
+        "sesame_seed": 1,
+        "sesame_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_thalipeeth": 5
+      },
+      "loss_units": 10,
+      "era": "Bronze Age",
+      "tech": "food.baking",
+      "workstation": "BLD-000078",
+      "min_hours": 5,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_bajra_rotla",
+      "name": "Prepare Bajra rotla",
+      "inputs": {
+        "pearl_millet_flour": 8,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_bajra_rotla": 5
+      },
+      "loss_units": 7,
+      "era": "Bronze Age",
+      "tech": "food.baking",
+      "workstation": "BLD-000078",
+      "min_hours": 4,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_sattu_paratha",
+      "name": "Prepare Sattu paratha",
+      "inputs": {
+        "wheat_flour": 5,
+        "chickpea_flour": 3,
+        "sesame_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_sattu_paratha": 5
+      },
+      "loss_units": 8,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_thekua",
+      "name": "Prepare Thekua",
+      "inputs": {
+        "wheat_flour": 6,
+        "refined_sugar": 3,
+        "sesame_oil": 2,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_thekua": 5
+      },
+      "loss_units": 10,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_pitha_assamese",
+      "name": "Prepare Pitha Assamese",
+      "inputs": {
+        "rice": 6,
+        "sesame_seed": 2,
+        "refined_sugar": 2,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_pitha_assamese": 5
+      },
+      "loss_units": 9,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_sel_roti",
+      "name": "Prepare Sel roti",
+      "inputs": {
+        "rice": 7,
+        "refined_sugar": 2,
+        "sunflower_oil": 2,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_sel_roti": 5
+      },
+      "loss_units": 10,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_baguette",
+      "name": "Prepare Baguette",
+      "inputs": {
+        "wheat_flour": 8,
+        "sourdough_starter": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_baguette": 5
+      },
+      "loss_units": 8,
+      "era": "Neolithic",
+      "tech": "food.baking",
+      "workstation": "BLD-000078",
+      "min_hours": 8,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_nordic_rye_bread",
+      "name": "Prepare Nordic rye bread",
+      "inputs": {
+        "rye_flour": 8,
+        "sourdough_starter": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_nordic_rye_bread": 5
+      },
+      "loss_units": 8,
+      "era": "Bronze Age",
+      "tech": "food.baking",
+      "workstation": "BLD-000078",
+      "min_hours": 12,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_cornbread",
+      "name": "Prepare Cornbread",
+      "inputs": {
+        "maize": 7,
+        "wheat_flour": 2,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_cornbread": 5
+      },
+      "loss_units": 9,
+      "era": "Bronze Age",
+      "tech": "food.baking",
+      "workstation": "BLD-000078",
+      "min_hours": 5,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_gorditas",
+      "name": "Prepare Gorditas",
+      "inputs": {
+        "maize": 5,
+        "black_bean": 3,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_gorditas": 5
+      },
+      "loss_units": 8,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_frijoles_refritos",
+      "name": "Prepare Frijoles refritos",
+      "inputs": {
+        "black_bean": 7,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_frijoles_refritos": 5
+      },
+      "loss_units": 7,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_gallo_pinto",
+      "name": "Prepare Gallo pinto",
+      "inputs": {
+        "rice": 4,
+        "black_bean": 4,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_gallo_pinto": 5
+      },
+      "loss_units": 8,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_arepas",
+      "name": "Prepare Arepas",
+      "inputs": {
+        "maize": 8,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_arepas": 5
+      },
+      "loss_units": 8,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_injera",
+      "name": "Prepare Injera",
+      "inputs": {
+        "teff_flour": 8,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_injera": 5
+      },
+      "loss_units": 7,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 60,
+      "labor_hours": 4,
+      "max_workers": 2
+    }
+  ],
+  "visuals": {
+    "dish_makki_di_roti": "PFD-000014",
+    "dish_plain_dosa": "PFD-000027",
+    "dish_idli": "PFD-000030",
+    "dish_tamarind_rice": "PFD-000039",
+    "dish_coconut_rice": "PFD-000041",
+    "dish_upma": "PFD-000042",
+    "dish_luchi": "PFD-000051",
+    "dish_ghugni": "PFD-000068",
+    "dish_pithe": "PFD-000072",
+    "dish_radhaballabhi": "PFD-000073",
+    "dish_dhokla": "PFD-000076",
+    "dish_fafda": "PFD-000080",
+    "dish_jalebi": "PFD-000081",
+    "dish_puran_poli": "PFD-000090",
+    "dish_thalipeeth": "PFD-000095",
+    "dish_bajra_rotla": "PFD-000096",
+    "dish_sattu_paratha": "PFD-000110",
+    "dish_thekua": "PFD-000111",
+    "dish_pitha_assamese": "PFD-000113",
+    "dish_sel_roti": "PFD-000125",
+    "dish_baguette": "PFD-000151",
+    "dish_nordic_rye_bread": "PFD-000223",
+    "dish_cornbread": "PFD-000238",
+    "dish_gorditas": "PFD-000268",
+    "dish_frijoles_refritos": "PFD-000273",
+    "dish_gallo_pinto": "PFD-000275",
+    "dish_arepas": "PFD-000289",
+    "dish_injera": "PFD-000295"
+  }
+}

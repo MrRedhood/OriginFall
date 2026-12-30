@@ -218,22 +218,31 @@ func basin_quote(id:String,lat:float,lon:float,day:int)->Dictionary:
 func collect(id:String,units:int,lat:float,lon:float,day:int,request_serial:int)->Dictionary:
 	return _collect(id,units,lat,lon,day,request_serial,"")
 
-func _collect(id:String,units:int,lat:float,lon:float,day:int,request_serial:int,worker_id:String)->Dictionary:
+# Internal raw-water tank transfer acquisition. Stock and destination escrow
+# are one production-ledger transaction; the ordinary basin history remains
+# the sole source of captured rain.
+func collect_to_reservation(id:String,units:int,lat:float,lon:float,day:int,request_serial:int,reservation_id:String)->Dictionary:
+	if not reservation_id.begins_with("raw-water-tank:"):return _fail("Invalid raw-water tank reservation")
+	return _collect(id,units,lat,lon,day,request_serial,"",reservation_id)
+
+func _collect(id:String,units:int,lat:float,lon:float,day:int,request_serial:int,worker_id:String,held_receipt:String="")->Dictionary:
 	if request_serial<1 or request_serial>MAX_COLLECTIONS:return _fail("Invalid collection serial")
 	var key:="manual:"+str(request_serial)
 	if collections.has(key):
 		var old:Dictionary=collections[key]
-		if old.instance_id!=id or int(old.units)!=units or old.get("worker_id","")!=worker_id:return _fail("Conflicting collection replay")
+		if old.instance_id!=id or int(old.units)!=units or old.get("worker_id","")!=worker_id or old.get("held_receipt","")!=held_receipt:return _fail("Conflicting collection replay")
 		var result:=old.duplicate(true);result.ok=true;result.replayed=true;return result
 	if request_serial!=collection_serial+1 or units<1 or units>MAX_TRANSFER:return _fail("Invalid collection quantity or order")
 	var q:=basin_quote(id,lat,lon,day)
 	if not q.ok or units>int(q.available):return _fail(q.get("reason","Insufficient finite basin stock"))
 	var receipt_id:=_collection_id(request_serial)
-	if not production.can_credit_external(RESOURCE,units,receipt_id) or not production.credit_external(RESOURCE,units,receipt_id):
-		return _fail("Production destination cannot accept collection")
+	if held_receipt.is_empty():
+		if not production.can_credit_external(RESOURCE,units,receipt_id) or not production.credit_external(RESOURCE,units,receipt_id):return _fail("Production destination cannot accept collection")
+	elif not worker_id.is_empty() or not production.credit_external_reserved(RESOURCE,units,receipt_id,held_receipt):return _fail("Atomic collection ownership failed")
 	var b:Dictionary=basins[id];b.remaining-=units;b.collected+=units
 	var row={"request_id":key,"receipt_id":receipt_id,"instance_id":id,"resource_id":RESOURCE,"units":units,"day":day,"production_hour":int(production.clock)}
 	if not worker_id.is_empty():row.worker_id=worker_id
+	if not held_receipt.is_empty():row.held_receipt=held_receipt
 	collections[key]=row;collection_serial=request_serial
 	var result:=row.duplicate(true);result.ok=true;result.replayed=false;return result
 
@@ -489,7 +498,7 @@ func restore(s:Dictionary)->bool:
 		if not r is Dictionary or r.get("instance_id")!=id or facility.is_empty() or not _validate_coords(r,facility):return false
 		if not _whole(r.get("remaining"),0,STATION_CAPACITY) or not _whole(r.get("delivered"),0,MAX_DELIVERIES*MAX_TRANSFER) or not _whole(r.get("spent"),0,MAX_SERVICE_JOBS*FELT_WATER) or int(r.delivered)-int(r.spent)!=int(r.remaining):return false
 	var external:Dictionary=production.snapshot().external
-	var seen:Dictionary={};var previous_day:=-1
+	var seen:Dictionary={};var held_seen:Dictionary={};var previous_day:=-1
 	for n in range(1,int(s.collection_serial)+1):
 		var id:="manual:"+str(n);var r=s.collections[id]
 		if not r is Dictionary or r.get("request_id")!=id or r.get("receipt_id")!=_collection_id(n) or r.get("resource_id")!=RESOURCE or not s.basins.has(r.get("instance_id")) or not _whole(r.get("units"),1,MAX_TRANSFER):return false
@@ -501,6 +510,11 @@ func restore(s:Dictionary)->bool:
 			if staff_seen.has(r.worker_id) or staff_seen.size()>=MAX_STAFFED_WORKERS:return false
 			staff_seen[r.worker_id]=true
 			if int(r.day)==saved_staffed_day:saved_assignments.append({"entity_id":str(r.worker_id),"building_id":str(r.instance_id),"units":int(r.units),"receipt_id":str(r.receipt_id)})
+		if r.has("held_receipt"):
+			if r.has("worker_id") or not r.held_receipt is String or not r.held_receipt.begins_with("raw-water-tank:") or held_seen.has(r.held_receipt):return false
+			var held:Dictionary=production.reservation(r.held_receipt)
+			if held.get("status") not in ["reserved","released"] or held.get("requirements")!={RESOURCE:int(r.units)} or int(held.get("hour",-1))!=int(r.production_hour):return false
+			held_seen[r.held_receipt]=true
 		if not external.has(r.receipt_id):return false
 		var ext:Dictionary=external[r.receipt_id]
 		if ext.resource!=RESOURCE or ext.quantity!=r.units or ext.hour!=r.production_hour:return false

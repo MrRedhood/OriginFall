@@ -10,13 +10,13 @@ seeded terrain fails habitat checks. The original archive is preserved.
 
 ## Save and startup contract
 
-* `configure_virtual(seed,side_m,fauna_revision=0)`: revisions 1 and 2 are supported
+* `configure_virtual(seed,side_m,fauna_revision=0)`: revisions 1, 2 and 3 are supported
   only for the 1,500,000 m V2 world. Revision 0 is the unchanged default
   for direct compatibility/test callers. The initial extension started new V2 worlds with
   revision 1; revision 2 supersedes this for new games (see below).
 * The existing ecology snapshot field `v1_fauna_roster_sha256` selects the
   exact policy before ecology initialization; `revision_for_saved_digest`
-  returns 0, 1, 2, or -1 (unknown). The original revision-0 digest and historical
+  returns 0, 1, 2, 3, or -1 (unknown). The original revision-0 digest and historical
   population are not rewritten.
 * Loading the wrong revision is rejected before mutating ecological state.
   There is no automatic upgrade of existing saved worlds.
@@ -83,7 +83,7 @@ A subsequent V2 roster revision preserves both older digest values verbatim:
 `6e2c634f37045fbca6cfd4cf0143932852a042df6cfc35856637d49ea461b046`
 (revision 1). Revision 2 uses
 `7ec2028a00884187e50150c8a8b660debdee514f5f391550cfb4bef75febd602`.
-Fresh V2 games select revision 2; saved worlds select their exact persisted
+The previous fresh V2 policy selected revision 2; saved worlds select their exact persisted
 policy before ecology initialization, with no hidden upgrade. Revision 2
 admits 29 selection IDs and 43 total lifecycle model IDs (33 primary + 10
 dedicated juvenile). The other 123 primary and 22 juvenile IDs remain outside
@@ -139,3 +139,75 @@ Actual Godot 4.8 checks:
 
 The earlier revision-1 audit counts above are historical revision-specific
 measurements, not claimed current totals.
+
+## Revision 3: complete already-staged avian/aquatic shared packs
+
+The next independent V2 cohort revision admits every remaining approved
+nonfictional species in the same two already-staged animal packs. Exactly
+17 additional existing IDs become eligible when their current authoritative
+habitat rules permit. No new source pack, texture, species biology, or
+simulated inhabitant is fabricated. Revision 3's exact policy SHA-256 is
+`a99529d8b6326c73d5fb0dddc79649a7a06a079080bb55ec93e83088ea818179`.
+All three older digests above remain byte-for-byte the same. Startup chooses
+the saved policy before ecology initialization; fresh V2 games may select
+revision 3. No automatic save upgrade or legacy planet change.
+
+| ID | Existing model | R1 tris | R2 tris | Habitat sites / actual normal spawned |
+|---|---|---:|---:|---:|
+| FAU-000057 | Vulture | 456 | 148 | 1258 / 1 |
+| FAU-000063 | Parrot | 456 | 148 | 174 / 5 |
+| FAU-000064 | Toucan | 455 | 149 | 174 / 2 |
+| FAU-000065 | Hummingbird | 456 | 148 | 174 / 7 |
+| FAU-000070 | Flamingo | 454 | 148 | 243 / 1 |
+| FAU-000071 | Pelican | 454 | 148 | 243 / 1 |
+| FAU-000072 | Seagull | 454 | 148 | 578 / 12 |
+| FAU-000074 | Penguin | 456 | 148 | 23 / 3 |
+| FAU-000098 | Electric eel | 456 | 148 | 220 / 2 |
+| FAU-000099 | Seahorse | 456 | 148 | 128 / 3 |
+| FAU-000100 | Clownfish | 456 | 148 | 128 / 5 |
+| FAU-000105 | Squid | 456 | 148 | 338 / 1 |
+| FAU-000107 | Jellyfish | 456 | 148 | 338 / 5 |
+| FAU-000108 | Sea turtle | 456 | 148 | 128 / 2 |
+| FAU-000112 | Crab | 456 | 148 | 311 / 2 |
+| FAU-000113 | Lobster | 453 | 149 | 311 / 3 |
+| FAU-000123 | Axolotl | 456 | 148 | 220 / 2 |
+
+Original habitat and lifecycle approximations are preserved; these are
+representative game populations, not scientifically validated biology.
+Existing asset/lifecycle profiles are not changed. No added juvenile pack is
+required (one already-existing model per added lifecycle key). All new R2
+roles have zero degenerate triangles, incorrect skin vertices or bad UV
+accessors. Existing R1 meshes are unskinned; the mobile renderer uses static
+R1/R2 batches, not R0 rigs. All 39 decoded previous-role attribute/index data
+were verified unchanged. Cache and visible entity limits remain unchanged.
+
+Blender 4.3.2 derivative geometry packs: 6,217,784 → 6,351,164 bytes (+133,380),
+same two packs and four existing atlas textures. Actual new derivative hashes:
+
+* Aquatic: `8d6df6d0fafb061fe465e681b8b90f5cabac0b16c5c7a0302f2e6eaa20e274cd`.
+* Avian: `2134ae41f9f078a4f3b5761b9a37fde28eb49b89ec603761015e2b86fc25d96b`.
+
+The standard texture pipeline preserves aquatic alpha-containing maps and
+normal maps and converts only the previously proven opaque avian albedo.
+Final staged texture-derivative bytes are 3,532,500 aquatic and 2,746,504
+avian, with the same four 1024×1024 atlas textures. ETC2/mipmap policy is
+unchanged. Incremental geometry bytes after texture staging are also 133,380
+bytes. Physical Android RAM, thermal behavior and FPS are unverified.
+
+* `verify_v2_fauna_revision3.gd` 3,476/3,476: three actual seeded virtual
+  worlds (42981, 20261230, 712553), normal patch activation for all 17 exact
+  added models, actual cohort save/load and old/new atomic rejection.
+* `verify_v2_shared_fauna_render.gd` 339/339 on both actual final
+  texture-derivative packs, all 26 revision 1–3 extension IDs, exact
+  R1/R2/R1 transition counts and bounded static instances.
+* Revision 2: 711/711, revision 1: 411/411 (authority), revision 0: 344/344.
+
+Revision 3: 46 admitted selection IDs, 60 lifecycle model IDs (50 primary +
+10 dedicated juvenile). 106 primary and 22 juvenile visuals remain outside
+the mobile roster; the two shared packs are now completely connected.
+Every one of the 26 human citizen visual archetypes is already in the mobile
+registry (all 6 age stages and both sexes, 12 groups). The remaining 112
+original citizen archetypes are nonhuman species and separate source packs.
+They cannot be falsely substituted as humans; actual approved independent
+species population authority and verified compact derivatives are still
+required.

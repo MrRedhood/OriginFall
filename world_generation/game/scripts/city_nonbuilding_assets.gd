@@ -36,8 +36,8 @@ static func _site_support(recipe:Dictionary,construction)->bool:
 		if status.is_empty() or status.begins_with("Conditional local water service:"):return true
 	# A verified specialized building can only admit an explicitly allowed
 	# canonical recipe. Other models sharing its visual art cannot craft.
-	for asset in Industry.ROWS:
-		if Industry.station(asset)!=station or rid not in Industry.ROWS[asset][6]:continue
+	for asset in Industry.IDS+Industry.RecipeVariants.IDS:
+		if Industry.station(asset)!=station or not Industry.supports_recipe(asset,rid):continue
 		var d:Dictionary=construction.definition(asset)
 		if not d.is_empty() and d.get("recipe_station")==station and rid in d.get("recipe_ids",[]) and d.get("operation_blockers",[]).is_empty():return true
 	return false

@@ -42,7 +42,7 @@ func run()->void:
 	var recipes:=recipe_map(body)
 	var snapshots:Array=[]
 	check(current.valid and current.compatibility_errors.is_empty() and raw.sha256_text()==Catalog.COMPAT_SHA256,"Exact pinned current compact history validates")
-	check(m.schema==2 and m.ancestors.size()==12 and raw.to_utf8_buffer().size()<100000,"All twelve exact releases, compact below 100KB")
+	check(m.schema==2 and m.ancestors.size()==13 and raw.to_utf8_buffer().size()<100000,"All thirteen exact releases, compact below 100KB")
 	for path in Builder.ANCESTORS:
 		var c=Catalog.new(path)
 		var fixture:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(path))
@@ -56,7 +56,7 @@ func run()->void:
 	var regenerated:=Cohorts.build(snapshots)
 	check(json_text(regenerated)==raw,"Manifest independently rebuilt from all pinned fixtures")
 	var decoded_history:=Cohorts.decode(raw,Catalog.COMPAT_SHA256,body,recipes)
-	check(decoded_history.approved.size()==12 and decoded_history.errors.is_empty(),"Exact twelve accepted ancestors including 522")
+	check(decoded_history.approved.size()==13 and decoded_history.errors.is_empty(),"Exact thirteen accepted ancestors including 652")
 	var bad:=m.duplicate(true);bad.ancestors[0].digest="f".repeat(64)
 	var tampered:=Cohorts.decode(json_text(bad),Catalog.COMPAT_SHA256,body,recipes)
 	check(tampered.approved.is_empty() and not tampered.errors.is_empty(),"Tampered saved digest mapping without repinning rejected")
@@ -166,12 +166,12 @@ func run()->void:
 	var counterfeit519:Dictionary=new522.snapshot();counterfeit519.catalog_digest=historic519.digest
 	check(not Production.new(current).restore(counterfeit519),"519 digest cannot conceal new 522 river route and station")
 	check(not current.save_recipe_allowed(historic519.digest,"river_station_grade_pebbles"),"Exact new station recipe never appears in prior 519")
-	# Build future-size cohorts: 53 simulated ordered additive release documents.
+	# Build future-size cohorts: simulated ordered additive release documents.
 	# Structural sharing on this test harness keeps fixture copies shallow.
 	var size_start:=Time.get_ticks_usec()
 	var synthetic:=snapshots.duplicate()
 	var next:=body.duplicate(false);next.recipes=body.recipes.duplicate(false);next.resources=body.resources.duplicate(false)
-	for revision in range(12,Cohorts.MAX_ANCESTORS):
+	for revision in range(snapshots.size(),Cohorts.MAX_ANCESTORS):
 		next=next.duplicate(false)
 		next.recipes=next.recipes.duplicate(false);next.resources=next.resources.duplicate(false)
 		for n in range(10):
@@ -196,7 +196,7 @@ func run()->void:
 	nonadditive=snapshots.slice(0,2);broken=nonadditive[1].duplicate(true);broken.catalog.recipes[0].min_hours+=1;nonadditive[1]=broken
 	check(Cohorts.build(nonadditive).is_empty(),"Generator rejects historical recipe rewrite")
 	# Size-only, one hypothetical 11,300-resource target catalog; not a
-	# production content claim. The current operational catalog stays at 2370.
+	# production content claim. The operational catalog remains separate.
 	var scale:=body.duplicate(false);scale.resources=body.resources.duplicate(false)
 	for n in range(11300-scale.resources.size()):
 		var id:="qa_extra_stock_%05d"%n
@@ -205,5 +205,5 @@ func run()->void:
 	var scale_raw:=json_text(scale_manifest)
 	var scale_result:=Cohorts.decode(scale_raw,scale_raw.sha256_text(),scale,recipe_map(scale))
 	check(not scale_manifest.is_empty() and scale.resources.size()==11300 and scale_result.approved.size()==1 and scale_result.errors.is_empty() and scale_result.resource_ranks.size()==11300,"Size-only 11,300-resource candidate fits bounded manifest")
-	print("COHORT_QA checks=",checks," failures=",failures," real_ancestors=12 new_bytes=",raw.to_utf8_buffer().size()," synthetic_ancestors=64 synthetic_bytes=",expanded_raw.to_utf8_buffer().size()," large_resource_fixture_bytes=",scale_raw.to_utf8_buffer().size()," synthetic_build_us=",build_us," synthetic_decode_us=",decode_us," total_us=",Time.get_ticks_usec()-start)
+	print("COHORT_QA checks=",checks," failures=",failures," real_ancestors=13 new_bytes=",raw.to_utf8_buffer().size()," synthetic_ancestors=64 synthetic_bytes=",expanded_raw.to_utf8_buffer().size()," large_resource_fixture_bytes=",scale_raw.to_utf8_buffer().size()," synthetic_build_us=",build_us," synthetic_decode_us=",decode_us," total_us=",Time.get_ticks_usec()-start)
 	quit(1 if failures else 0)
