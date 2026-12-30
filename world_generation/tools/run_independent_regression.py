@@ -18,6 +18,13 @@ from pathlib import Path
 # All timeouts include any engine/world initialization and are adjustable only
 # through the global bounded multiplier. Tests retain their own inner deadlines.
 CORE = {
+    'game/tests/verify_city_practical_school_session.gd': ('CITY_PRACTICAL_SCHOOL_SESSION_QA ', 360),
+    'game/tests/verify_city_rev11_stock_visual_links.gd': ('CITY_REV11_STOCK_VISUAL_LINKS_QA ', 360),
+    'game/tests/verify_city_practical_schools.gd': ('CITY_PRACTICAL_SCHOOLS_QA ', 360),
+    'game/tests/verify_city_material_stockpiles.gd': ('CITY_MATERIAL_STOCKPILE_QA ', 360),
+    'game/tests/verify_city_stock_extension.gd': ('CITY_STOCK_EXTENSION_QA ', 360),
+    'game/tests/verify_specialty_fields_rev12.gd': ('FIELD12_QA ', 360),
+    'game/tests/verify_v2_fauna_revision4.gd': ('V2_FAUNA_REVISION4_QA ', 360),
     'game/tests/verify_city_vegetable_seed_catalog.gd': ('CITY_VEGETABLE_SEED_CATALOG_QA ', 360),
     'game/tests/verify_vegetable_fields_rev11.gd': ('VEGETABLE_FIELD_QA ', 360),
     'game/tests/verify_city_hygiene_care.gd': ('CITY_HYGIENE_CARE_QA ', 360),

@@ -24116,6 +24116,686 @@
       "acquisition": "Survey and collect a valid reachable finite source, then reserve owned seed stock for the corresponding Neolithic field.",
       "uses": "Propagation of Spinach (spinach) in the appropriate growing season; this seed stock is not a ready food ration or a renewable grant.",
       "source_document": "game/scripts/wild_seed_sites.gd"
+    },
+    "dish_rajma_chawal": {
+      "id": "dish_rajma_chawal",
+      "name": "Rajma chawal",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000002; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Rajma chawal game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_aloo_paratha": {
+      "id": "dish_aloo_paratha",
+      "name": "Aloo paratha",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000009; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Aloo paratha game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_mooli_paratha": {
+      "id": "dish_mooli_paratha",
+      "name": "Mooli paratha",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000011; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Mooli paratha game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_baingan_bharta": {
+      "id": "dish_baingan_bharta",
+      "name": "Baingan bharta",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000023; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Baingan bharta game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_masala_dosa": {
+      "id": "dish_masala_dosa",
+      "name": "Masala dosa",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000026; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Masala dosa game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_sambar": {
+      "id": "dish_sambar",
+      "name": "Sambar",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000032; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Sambar game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_uttapam": {
+      "id": "dish_uttapam",
+      "name": "Uttapam",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000034; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Uttapam game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_bisi_bele_bath": {
+      "id": "dish_bisi_bele_bath",
+      "name": "Bisi bele bath",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000037; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Bisi bele bath game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_lemon_rice": {
+      "id": "dish_lemon_rice",
+      "name": "Lemon rice",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000038; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Lemon rice game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_thoran": {
+      "id": "dish_thoran",
+      "name": "Thoran",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000048; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Thoran game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_kootu": {
+      "id": "dish_kootu",
+      "name": "Kootu",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000049; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Kootu game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_alur_dom": {
+      "id": "dish_alur_dom",
+      "name": "Alur dom",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000052; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Alur dom game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_begun_bhaja": {
+      "id": "dish_begun_bhaja",
+      "name": "Begun bhaja",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000059; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Begun bhaja game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_dalma": {
+      "id": "dish_dalma",
+      "name": "Dalma",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000065; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Dalma game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_santula": {
+      "id": "dish_santula",
+      "name": "Santula",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000067; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Santula game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_dal_dhokli": {
+      "id": "dish_dal_dhokli",
+      "name": "Dal dhokli",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000084; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Dal dhokli game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_sev_tameta": {
+      "id": "dish_sev_tameta",
+      "name": "Sev tameta",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000085; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Sev tameta game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_bharli_vangi": {
+      "id": "dish_bharli_vangi",
+      "name": "Bharli vangi",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000091; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Bharli vangi game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_litti_chokha": {
+      "id": "dish_litti_chokha",
+      "name": "Litti chokha",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built baking station. Exact existing authored art PFD-000109; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Litti chokha game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_aloo_pitika": {
+      "id": "dish_aloo_pitika",
+      "name": "Aloo pitika",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000116; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Aloo pitika game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_northeastern_momos": {
+      "id": "dish_northeastern_momos",
+      "name": "Northeastern momos",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000123; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Northeastern momos game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_bruschetta": {
+      "id": "dish_bruschetta",
+      "name": "Bruschetta",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built baking station. Exact existing authored art PFD-000142; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Bruschetta game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_minestrone": {
+      "id": "dish_minestrone",
+      "name": "Minestrone",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000144; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Minestrone game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_pan_con_tomate": {
+      "id": "dish_pan_con_tomate",
+      "name": "Pan con tomate",
+      "category": "Food products",
+      "era": "Neolithic",
+      "source": "Owned prepared dish stock made at a compatible built baking station. Exact existing authored art PFD-000184; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Pan con tomate game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_caldo_verde": {
+      "id": "dish_caldo_verde",
+      "name": "Caldo verde",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000193; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Caldo verde game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_colcannon": {
+      "id": "dish_colcannon",
+      "name": "Colcannon",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000215; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Colcannon game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_arroz_rojo": {
+      "id": "dish_arroz_rojo",
+      "name": "Arroz rojo",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000272; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Arroz rojo game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_jollof_rice": {
+      "id": "dish_jollof_rice",
+      "name": "Jollof rice",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000291; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Jollof rice game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_shiro_wat": {
+      "id": "dish_shiro_wat",
+      "name": "Shiro wat",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Owned prepared dish stock made at a compatible built hearth station. Exact existing authored art PFD-000297; not automatically spawned food.",
+      "acquisition": "Complete the approved abstract Shiro wat game recipe with owned defining ingredients, workstation, knowledge, labor and elapsed game time. Regional variants and seasonings are abstracted.",
+      "uses": "Prepared settlement food stock. Game quantities do not measure specific culinary servings, nutritional value, clinical benefit or real-world preparation instructions.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "apparel_barefoot_wrap_and_footcloth": {
+      "id": "apparel_barefoot_wrap_and_footcloth",
+      "name": "Barefoot wrap and footcloth",
+      "category": "Textile products",
+      "era": "Bronze Age",
+      "source": "Exact authored WEA-000001 apparel stock crafted at a compatible Leatherworking Workshop; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_001.md"
+    },
+    "apparel_woven_grass_sandals": {
+      "id": "apparel_woven_grass_sandals",
+      "name": "Woven grass sandals",
+      "category": "Textile products",
+      "era": "Stone Age",
+      "source": "Exact authored WEA-000002 apparel stock crafted at a compatible Basket Weaving Hut; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_001.md"
+    },
+    "apparel_bark_sandals": {
+      "id": "apparel_bark_sandals",
+      "name": "Bark sandals",
+      "category": "Textile products",
+      "era": "Stone Age",
+      "source": "Exact authored WEA-000003 apparel stock crafted at a compatible Basket Weaving Hut; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_001.md"
+    },
+    "apparel_infant_soft_booties": {
+      "id": "apparel_infant_soft_booties",
+      "name": "Infant soft booties",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000030 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_002_004.md"
+    },
+    "apparel_cotton_socks": {
+      "id": "apparel_cotton_socks",
+      "name": "Cotton socks",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000041 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "apparel_cotton_tunic": {
+      "id": "apparel_cotton_tunic",
+      "name": "Cotton tunic",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000052 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "apparel_linen_shirt": {
+      "id": "apparel_linen_shirt",
+      "name": "Linen shirt",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000053 apparel stock crafted at a compatible Flax Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "apparel_cotton_saree": {
+      "id": "apparel_cotton_saree",
+      "name": "Cotton saree",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000055 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "apparel_dhoti_garment": {
+      "id": "apparel_dhoti_garment",
+      "name": "Dhoti garment",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000057 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "apparel_salwar_kameez_set": {
+      "id": "apparel_salwar_kameez_set",
+      "name": "Salwar kameez set",
+      "category": "Textile products",
+      "era": "Classical",
+      "source": "Exact authored WEA-000058 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "apparel_headscarf_and_shawl": {
+      "id": "apparel_headscarf_and_shawl",
+      "name": "Headscarf and shawl",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000059 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "apparel_turban_wrap": {
+      "id": "apparel_turban_wrap",
+      "name": "Turban wrap",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000060 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "apparel_cotton_canvas_roll": {
+      "id": "apparel_cotton_canvas_roll",
+      "name": "Cotton canvas roll",
+      "category": "Textile products",
+      "era": "Bronze Age",
+      "source": "Exact authored WEA-000076 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "apparel_shoe_lace_spool": {
+      "id": "apparel_shoe_lace_spool",
+      "name": "Shoe lace spool",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000083 apparel stock crafted at a compatible Flax Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "apparel_sewing_thread_spool": {
+      "id": "apparel_sewing_thread_spool",
+      "name": "Sewing thread spool",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000086 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "apparel_raw_hide_shoulder_wrap": {
+      "id": "apparel_raw_hide_shoulder_wrap",
+      "name": "Raw hide shoulder wrap",
+      "category": "Textile products",
+      "era": "Bronze Age",
+      "source": "Exact authored WEA-000108 apparel stock crafted at a compatible Leatherworking Workshop; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_scraped_fur_winter_cloak": {
+      "id": "apparel_scraped_fur_winter_cloak",
+      "name": "Scraped fur winter cloak",
+      "category": "Textile products",
+      "era": "Bronze Age",
+      "source": "Exact authored WEA-000109 apparel stock crafted at a compatible Leatherworking Workshop; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_hide_waist_covering": {
+      "id": "apparel_hide_waist_covering",
+      "name": "Hide waist covering",
+      "category": "Textile products",
+      "era": "Bronze Age",
+      "source": "Exact authored WEA-000110 apparel stock crafted at a compatible Leatherworking Workshop; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_woven_grass_rain_cape": {
+      "id": "apparel_woven_grass_rain_cape",
+      "name": "Woven grass rain cape",
+      "category": "Textile products",
+      "era": "Stone Age",
+      "source": "Exact authored WEA-000111 apparel stock crafted at a compatible Basket Weaving Hut; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_fur_lined_sleeping_mantle": {
+      "id": "apparel_fur_lined_sleeping_mantle",
+      "name": "Fur-lined sleeping mantle",
+      "category": "Textile products",
+      "era": "Bronze Age",
+      "source": "Exact authored WEA-000116 apparel stock crafted at a compatible Leatherworking Workshop; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_early_woven_loincloth": {
+      "id": "apparel_early_woven_loincloth",
+      "name": "Early woven loincloth",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000118 apparel stock crafted at a compatible Flax Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_wrapped_skirt": {
+      "id": "apparel_wrapped_skirt",
+      "name": "Wrapped skirt",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000124 apparel stock crafted at a compatible Flax Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_cotton_dress": {
+      "id": "apparel_cotton_dress",
+      "name": "Cotton dress",
+      "category": "Textile products",
+      "era": "Classical",
+      "source": "Exact authored WEA-000126 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_work_overalls": {
+      "id": "apparel_work_overalls",
+      "name": "Work overalls",
+      "category": "Textile products",
+      "era": "Industrial",
+      "source": "Exact authored WEA-000128 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_formal_robe": {
+      "id": "apparel_formal_robe",
+      "name": "Formal robe",
+      "category": "Textile products",
+      "era": "Classical",
+      "source": "Exact authored WEA-000129 apparel stock crafted at a compatible Flax Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_tailored_jacket": {
+      "id": "apparel_tailored_jacket",
+      "name": "Tailored jacket",
+      "category": "Textile products",
+      "era": "Industrial",
+      "source": "Exact authored WEA-000130 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_children_s_growth_adjustable_outfit": {
+      "id": "apparel_children_s_growth_adjustable_outfit",
+      "name": "Children’s growth-adjustable outfit",
+      "category": "Textile products",
+      "era": "Classical",
+      "source": "Exact authored WEA-000131 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_maternity_adjustable_garment": {
+      "id": "apparel_maternity_adjustable_garment",
+      "name": "Maternity-adjustable garment",
+      "category": "Textile products",
+      "era": "Classical",
+      "source": "Exact authored WEA-000132 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_breathable_summer_outfit": {
+      "id": "apparel_breathable_summer_outfit",
+      "name": "Breathable summer outfit",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000134 apparel stock crafted at a compatible Flax Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_modern_casual_shirt": {
+      "id": "apparel_modern_casual_shirt",
+      "name": "Modern casual shirt",
+      "category": "Textile products",
+      "era": "Modern",
+      "source": "Exact authored WEA-000136 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "cassava_stem_cutting": {
+      "id": "cassava_stem_cutting",
+      "name": "Cassava stem cutting",
+      "category": "Crop-specific resources",
+      "era": "Neolithic",
+      "source": "Finite habitat-matched wilderness field propagation source in V2 flora revision 12. Crop visual PLT-000096.",
+      "acquisition": "Survey and collect valid reachable finite propagule stock; reserve it for the appropriate Neolithic field.",
+      "uses": "Planting stock only for Cassava root (cassava_root); not edible raw ration stock, not automatically returned at harvest.",
+      "source_document": "game/scripts/wild_seed_sites.gd"
+    },
+    "parsnip_seed": {
+      "id": "parsnip_seed",
+      "name": "Parsnip seed",
+      "category": "Crop-specific resources",
+      "era": "Neolithic",
+      "source": "Finite habitat-matched wilderness field propagation source in V2 flora revision 12. Crop visual PLT-000101.",
+      "acquisition": "Survey and collect valid reachable finite propagule stock; reserve it for the appropriate Neolithic field.",
+      "uses": "Planting stock only for Parsnip (parsnip); not edible raw ration stock, not automatically returned at harvest.",
+      "source_document": "game/scripts/wild_seed_sites.gd"
+    },
+    "leek_seed": {
+      "id": "leek_seed",
+      "name": "Leek seed",
+      "category": "Crop-specific resources",
+      "era": "Neolithic",
+      "source": "Finite habitat-matched wilderness field propagation source in V2 flora revision 12. Crop visual PLT-000105.",
+      "acquisition": "Survey and collect valid reachable finite propagule stock; reserve it for the appropriate Neolithic field.",
+      "uses": "Planting stock only for Leek (leek); not edible raw ration stock, not automatically returned at harvest.",
+      "source_document": "game/scripts/wild_seed_sites.gd"
+    },
+    "kale_seed": {
+      "id": "kale_seed",
+      "name": "Kale seed",
+      "category": "Crop-specific resources",
+      "era": "Neolithic",
+      "source": "Finite habitat-matched wilderness field propagation source in V2 flora revision 12. Crop visual PLT-000107.",
+      "acquisition": "Survey and collect valid reachable finite propagule stock; reserve it for the appropriate Neolithic field.",
+      "uses": "Planting stock only for Kale (kale); not edible raw ration stock, not automatically returned at harvest.",
+      "source_document": "game/scripts/wild_seed_sites.gd"
+    },
+    "squash_seed": {
+      "id": "squash_seed",
+      "name": "Squash seed",
+      "category": "Crop-specific resources",
+      "era": "Neolithic",
+      "source": "Finite habitat-matched wilderness field propagation source in V2 flora revision 12. Crop visual PLT-000111.",
+      "acquisition": "Survey and collect valid reachable finite propagule stock; reserve it for the appropriate Neolithic field.",
+      "uses": "Planting stock only for Squash (squash); not edible raw ration stock, not automatically returned at harvest.",
+      "source_document": "game/scripts/wild_seed_sites.gd"
+    },
+    "okra_seed": {
+      "id": "okra_seed",
+      "name": "Okra seed",
+      "category": "Crop-specific resources",
+      "era": "Neolithic",
+      "source": "Finite habitat-matched wilderness field propagation source in V2 flora revision 12. Crop visual PLT-000114.",
+      "acquisition": "Survey and collect valid reachable finite propagule stock; reserve it for the appropriate Neolithic field.",
+      "uses": "Planting stock only for Okra (okra); not edible raw ration stock, not automatically returned at harvest.",
+      "source_document": "game/scripts/wild_seed_sites.gd"
+    },
+    "sugar_beet_seed": {
+      "id": "sugar_beet_seed",
+      "name": "Sugar beet seed",
+      "category": "Crop-specific resources",
+      "era": "Neolithic",
+      "source": "Finite habitat-matched wilderness field propagation source in V2 flora revision 12. Crop visual PLT-000136.",
+      "acquisition": "Survey and collect valid reachable finite propagule stock; reserve it for the appropriate Neolithic field.",
+      "uses": "Planting stock only for Sugar beet root (sugar_beet_root); not edible raw ration stock, not automatically returned at harvest.",
+      "source_document": "game/scripts/wild_seed_sites.gd"
+    },
+    "pineapple_crown": {
+      "id": "pineapple_crown",
+      "name": "Pineapple crown",
+      "category": "Crop-specific resources",
+      "era": "Neolithic",
+      "source": "Finite habitat-matched wilderness field propagation source in V2 flora revision 12. Crop visual PLT-000131.",
+      "acquisition": "Survey and collect valid reachable finite propagule stock; reserve it for the appropriate Neolithic field.",
+      "uses": "Planting stock only for Pineapple (pineapple); not edible raw ration stock, not automatically returned at harvest.",
+      "source_document": "game/scripts/wild_seed_sites.gd"
+    },
+    "vetiver_slip": {
+      "id": "vetiver_slip",
+      "name": "Vetiver slip",
+      "category": "Crop-specific resources",
+      "era": "Neolithic",
+      "source": "Finite habitat-matched wilderness field propagation source in V2 flora revision 12. Crop visual CRP-000191.",
+      "acquisition": "Survey and collect valid reachable finite propagule stock; reserve it for the appropriate Neolithic field.",
+      "uses": "Planting stock only for Vetiver root (vetiver_root); not edible raw ration stock, not automatically returned at harvest.",
+      "source_document": "game/scripts/wild_seed_sites.gd"
     }
   },
   "workstations": {
@@ -36421,11 +37101,1214 @@
       "min_hours": 4,
       "labor_hours": 5,
       "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_rajma_chawal",
+      "name": "Prepare Rajma chawal",
+      "inputs": {
+        "kidney_bean": 4,
+        "rice": 4,
+        "onion": 2,
+        "tomato": 2,
+        "ginger_rhizome": 1,
+        "garlic": 1,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_rajma_chawal": 5
+      },
+      "loss_units": 14,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 8,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_aloo_paratha",
+      "name": "Prepare Aloo paratha",
+      "inputs": {
+        "wheat_flour": 5,
+        "potato": 4,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_aloo_paratha": 5
+      },
+      "loss_units": 9,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_mooli_paratha",
+      "name": "Prepare Mooli paratha",
+      "inputs": {
+        "wheat_flour": 5,
+        "radish": 4,
+        "mustard_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_mooli_paratha": 5
+      },
+      "loss_units": 9,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_baingan_bharta",
+      "name": "Prepare Baingan bharta",
+      "inputs": {
+        "eggplant": 7,
+        "tomato": 2,
+        "onion": 2,
+        "ginger_rhizome": 1,
+        "mustard_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_baingan_bharta": 5
+      },
+      "loss_units": 12,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_masala_dosa",
+      "name": "Prepare Masala dosa",
+      "inputs": {
+        "rice": 5,
+        "urad_bean_seed": 3,
+        "potato": 3,
+        "onion": 1,
+        "sesame_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_masala_dosa": 5
+      },
+      "loss_units": 12,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 32,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_sambar",
+      "name": "Prepare Sambar",
+      "inputs": {
+        "lentil": 4,
+        "pumpkin": 3,
+        "carrot": 2,
+        "tomato": 2,
+        "tamarind_pod": 1,
+        "mustard_seed": 1,
+        "sesame_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_sambar": 5
+      },
+      "loss_units": 13,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 7,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_uttapam",
+      "name": "Prepare Uttapam",
+      "inputs": {
+        "rice": 5,
+        "urad_bean_seed": 3,
+        "onion": 2,
+        "tomato": 2,
+        "sesame_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_uttapam": 5
+      },
+      "loss_units": 12,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 30,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_bisi_bele_bath",
+      "name": "Prepare Bisi bele bath",
+      "inputs": {
+        "rice": 4,
+        "lentil": 3,
+        "carrot": 2,
+        "pumpkin": 2,
+        "tamarind_pod": 1,
+        "sesame_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_bisi_bele_bath": 5
+      },
+      "loss_units": 12,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 8,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_lemon_rice",
+      "name": "Prepare Lemon rice",
+      "inputs": {
+        "rice": 6,
+        "lemon": 2,
+        "mustard_seed": 1,
+        "peanut": 1,
+        "sesame_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_lemon_rice": 5
+      },
+      "loss_units": 10,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_thoran",
+      "name": "Prepare Thoran",
+      "inputs": {
+        "cabbage": 6,
+        "coconut": 3,
+        "mustard_seed": 1,
+        "sesame_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_thoran": 5
+      },
+      "loss_units": 10,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_kootu",
+      "name": "Prepare Kootu",
+      "inputs": {
+        "pumpkin": 4,
+        "lentil": 4,
+        "coconut": 2,
+        "mustard_seed": 1,
+        "sesame_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_kootu": 5
+      },
+      "loss_units": 11,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_alur_dom",
+      "name": "Prepare Alur dom",
+      "inputs": {
+        "potato": 7,
+        "tomato": 2,
+        "onion": 2,
+        "ginger_rhizome": 1,
+        "mustard_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_alur_dom": 5
+      },
+      "loss_units": 12,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_begun_bhaja",
+      "name": "Prepare Begun bhaja",
+      "inputs": {
+        "eggplant": 8,
+        "mustard_oil": 2,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_begun_bhaja": 5
+      },
+      "loss_units": 9,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_dalma",
+      "name": "Prepare Dalma",
+      "inputs": {
+        "lentil": 5,
+        "pumpkin": 3,
+        "cabbage": 2,
+        "ginger_rhizome": 1,
+        "mustard_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_dalma": 5
+      },
+      "loss_units": 11,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 7,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_santula",
+      "name": "Prepare Santula",
+      "inputs": {
+        "carrot": 3,
+        "pumpkin": 3,
+        "eggplant": 2,
+        "cabbage": 2,
+        "mustard_seed": 1,
+        "mustard_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_santula": 5
+      },
+      "loss_units": 11,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_dal_dhokli",
+      "name": "Prepare Dal dhokli",
+      "inputs": {
+        "wheat_flour": 4,
+        "lentil": 5,
+        "tomato": 2,
+        "sesame_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_dal_dhokli": 5
+      },
+      "loss_units": 11,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 7,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_sev_tameta",
+      "name": "Prepare Sev tameta",
+      "inputs": {
+        "tomato": 7,
+        "chickpea_flour": 4,
+        "onion": 2,
+        "sunflower_oil": 2,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_sev_tameta": 5
+      },
+      "loss_units": 14,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_bharli_vangi",
+      "name": "Prepare Bharli vangi",
+      "inputs": {
+        "eggplant": 6,
+        "peanut": 3,
+        "coconut": 2,
+        "sesame_seed": 1,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_bharli_vangi": 5
+      },
+      "loss_units": 12,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_litti_chokha",
+      "name": "Prepare Litti chokha",
+      "inputs": {
+        "wheat_flour": 5,
+        "chickpea_flour": 3,
+        "eggplant": 3,
+        "potato": 2,
+        "tomato": 2,
+        "mustard_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_litti_chokha": 5
+      },
+      "loss_units": 15,
+      "era": "Bronze Age",
+      "tech": "food.baking",
+      "workstation": "BLD-000078",
+      "min_hours": 7,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_aloo_pitika",
+      "name": "Prepare Aloo pitika",
+      "inputs": {
+        "potato": 8,
+        "onion": 2,
+        "mustard_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_aloo_pitika": 5
+      },
+      "loss_units": 10,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_northeastern_momos",
+      "name": "Prepare Northeastern momos",
+      "inputs": {
+        "wheat_flour": 5,
+        "cabbage": 3,
+        "onion": 2,
+        "carrot": 2,
+        "ginger_rhizome": 1,
+        "sesame_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_northeastern_momos": 5
+      },
+      "loss_units": 13,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_bruschetta",
+      "name": "Prepare Bruschetta",
+      "inputs": {
+        "wheat_flour": 5,
+        "sourdough_starter": 1,
+        "tomato": 4,
+        "garlic": 1,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_bruschetta": 5
+      },
+      "loss_units": 11,
+      "era": "Bronze Age",
+      "tech": "food.baking",
+      "workstation": "BLD-000078",
+      "min_hours": 12,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_minestrone",
+      "name": "Prepare Minestrone",
+      "inputs": {
+        "carrot": 3,
+        "cabbage": 3,
+        "tomato": 3,
+        "kidney_bean": 3,
+        "onion": 1,
+        "garlic": 1,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_minestrone": 5
+      },
+      "loss_units": 14,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 8,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_pan_con_tomate",
+      "name": "Prepare Pan con tomate",
+      "inputs": {
+        "wheat_flour": 6,
+        "sourdough_starter": 1,
+        "tomato": 4,
+        "garlic": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_pan_con_tomate": 5
+      },
+      "loss_units": 11,
+      "era": "Neolithic",
+      "tech": "food.baking",
+      "workstation": "BLD-000078",
+      "min_hours": 12,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_caldo_verde",
+      "name": "Prepare Caldo verde",
+      "inputs": {
+        "potato": 5,
+        "cabbage": 4,
+        "onion": 1,
+        "garlic": 1,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_caldo_verde": 5
+      },
+      "loss_units": 11,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_colcannon",
+      "name": "Prepare Colcannon",
+      "inputs": {
+        "potato": 6,
+        "cabbage": 4,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_colcannon": 5
+      },
+      "loss_units": 10,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_arroz_rojo",
+      "name": "Prepare Arroz rojo",
+      "inputs": {
+        "rice": 6,
+        "tomato": 3,
+        "onion": 2,
+        "garlic": 1,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_arroz_rojo": 5
+      },
+      "loss_units": 12,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_jollof_rice",
+      "name": "Prepare Jollof rice",
+      "inputs": {
+        "rice": 5,
+        "tomato": 4,
+        "onion": 2,
+        "ginger_rhizome": 1,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_jollof_rice": 5
+      },
+      "loss_units": 12,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 7,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_shiro_wat",
+      "name": "Prepare Shiro wat",
+      "inputs": {
+        "chickpea_flour": 6,
+        "onion": 3,
+        "garlic": 1,
+        "ginger_rhizome": 1,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_shiro_wat": 5
+      },
+      "loss_units": 11,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_barefoot_wrap_and_footcloth",
+      "name": "Prepare Barefoot wrap and footcloth",
+      "inputs": {
+        "deer_hide": 2,
+        "linen_cloth": 3,
+        "rawhide_cord": 1
+      },
+      "outputs": {
+        "apparel_barefoot_wrap_and_footcloth": 1
+      },
+      "loss_units": 5,
+      "era": "Bronze Age",
+      "tech": "fiber.leather",
+      "workstation": "BLD-000095",
+      "min_hours": 6,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_woven_grass_sandals",
+      "name": "Prepare Woven grass sandals",
+      "inputs": {
+        "common_reed_fiber": 5,
+        "common_reed_thatch": 2
+      },
+      "outputs": {
+        "apparel_woven_grass_sandals": 1
+      },
+      "loss_units": 6,
+      "era": "Stone Age",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 4,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_bark_sandals",
+      "name": "Prepare Bark sandals",
+      "inputs": {
+        "oak_bark": 4,
+        "common_reed_fiber": 3
+      },
+      "outputs": {
+        "apparel_bark_sandals": 1
+      },
+      "loss_units": 6,
+      "era": "Stone Age",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_infant_soft_booties",
+      "name": "Prepare Infant soft booties",
+      "inputs": {
+        "cotton_cloth": 3,
+        "cotton_yarn": 2
+      },
+      "outputs": {
+        "apparel_infant_soft_booties": 1
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_cotton_socks",
+      "name": "Prepare Cotton socks",
+      "inputs": {
+        "cotton_yarn": 5
+      },
+      "outputs": {
+        "apparel_cotton_socks": 1
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_cotton_tunic",
+      "name": "Prepare Cotton tunic",
+      "inputs": {
+        "cotton_cloth": 6,
+        "cotton_yarn": 2
+      },
+      "outputs": {
+        "apparel_cotton_tunic": 1
+      },
+      "loss_units": 7,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 6,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_linen_shirt",
+      "name": "Prepare Linen shirt",
+      "inputs": {
+        "linen_cloth": 6,
+        "flax_yarn": 2
+      },
+      "outputs": {
+        "apparel_linen_shirt": 1
+      },
+      "loss_units": 7,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000421",
+      "min_hours": 6,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_cotton_saree",
+      "name": "Prepare Cotton saree",
+      "inputs": {
+        "cotton_cloth": 10,
+        "cotton_yarn": 2
+      },
+      "outputs": {
+        "apparel_cotton_saree": 1
+      },
+      "loss_units": 11,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 7,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_dhoti_garment",
+      "name": "Prepare Dhoti garment",
+      "inputs": {
+        "cotton_cloth": 7,
+        "cotton_yarn": 1
+      },
+      "outputs": {
+        "apparel_dhoti_garment": 1
+      },
+      "loss_units": 7,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_salwar_kameez_set",
+      "name": "Prepare Salwar kameez set",
+      "inputs": {
+        "cotton_cloth": 10,
+        "cotton_yarn": 3
+      },
+      "outputs": {
+        "apparel_salwar_kameez_set": 1
+      },
+      "loss_units": 12,
+      "era": "Classical",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 8,
+      "labor_hours": 7,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_headscarf_and_shawl",
+      "name": "Prepare Headscarf and shawl",
+      "inputs": {
+        "cotton_cloth": 7,
+        "cotton_yarn": 2
+      },
+      "outputs": {
+        "apparel_headscarf_and_shawl": 1
+      },
+      "loss_units": 8,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 6,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_turban_wrap",
+      "name": "Prepare Turban wrap",
+      "inputs": {
+        "cotton_cloth": 6,
+        "cotton_yarn": 1
+      },
+      "outputs": {
+        "apparel_turban_wrap": 1
+      },
+      "loss_units": 6,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 4,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_cotton_canvas_roll",
+      "name": "Prepare Cotton canvas roll",
+      "inputs": {
+        "cotton_yarn": 10
+      },
+      "outputs": {
+        "apparel_cotton_canvas_roll": 1
+      },
+      "loss_units": 9,
+      "era": "Bronze Age",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 7,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_shoe_lace_spool",
+      "name": "Prepare Shoe lace spool",
+      "inputs": {
+        "flax_yarn": 5
+      },
+      "outputs": {
+        "apparel_shoe_lace_spool": 1
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000421",
+      "min_hours": 4,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_sewing_thread_spool",
+      "name": "Prepare Sewing thread spool",
+      "inputs": {
+        "cotton_yarn": 5
+      },
+      "outputs": {
+        "apparel_sewing_thread_spool": 1
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 4,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_raw_hide_shoulder_wrap",
+      "name": "Prepare Raw hide shoulder wrap",
+      "inputs": {
+        "deer_hide": 5,
+        "deer_sinew": 1,
+        "rawhide_cord": 1
+      },
+      "outputs": {
+        "apparel_raw_hide_shoulder_wrap": 1
+      },
+      "loss_units": 6,
+      "era": "Bronze Age",
+      "tech": "fiber.leather",
+      "workstation": "BLD-000095",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_scraped_fur_winter_cloak",
+      "name": "Prepare Scraped fur winter cloak",
+      "inputs": {
+        "rabbit_pelt": 5,
+        "deer_hide": 4,
+        "deer_sinew": 2
+      },
+      "outputs": {
+        "apparel_scraped_fur_winter_cloak": 1
+      },
+      "loss_units": 10,
+      "era": "Bronze Age",
+      "tech": "fiber.leather",
+      "workstation": "BLD-000095",
+      "min_hours": 8,
+      "labor_hours": 7,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_hide_waist_covering",
+      "name": "Prepare Hide waist covering",
+      "inputs": {
+        "deer_hide": 4,
+        "rawhide_cord": 2
+      },
+      "outputs": {
+        "apparel_hide_waist_covering": 1
+      },
+      "loss_units": 5,
+      "era": "Bronze Age",
+      "tech": "fiber.leather",
+      "workstation": "BLD-000095",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_woven_grass_rain_cape",
+      "name": "Prepare Woven grass rain cape",
+      "inputs": {
+        "common_reed_thatch": 7,
+        "common_reed_fiber": 4
+      },
+      "outputs": {
+        "apparel_woven_grass_rain_cape": 1
+      },
+      "loss_units": 10,
+      "era": "Stone Age",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 6,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_fur_lined_sleeping_mantle",
+      "name": "Prepare Fur-lined sleeping mantle",
+      "inputs": {
+        "rabbit_pelt": 6,
+        "deer_hide": 4,
+        "deer_sinew": 2
+      },
+      "outputs": {
+        "apparel_fur_lined_sleeping_mantle": 1
+      },
+      "loss_units": 11,
+      "era": "Bronze Age",
+      "tech": "fiber.leather",
+      "workstation": "BLD-000095",
+      "min_hours": 9,
+      "labor_hours": 8,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_early_woven_loincloth",
+      "name": "Prepare Early woven loincloth",
+      "inputs": {
+        "linen_cloth": 4,
+        "flax_yarn": 1
+      },
+      "outputs": {
+        "apparel_early_woven_loincloth": 1
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000421",
+      "min_hours": 4,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_wrapped_skirt",
+      "name": "Prepare Wrapped skirt",
+      "inputs": {
+        "linen_cloth": 7,
+        "flax_yarn": 2
+      },
+      "outputs": {
+        "apparel_wrapped_skirt": 1
+      },
+      "loss_units": 8,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000421",
+      "min_hours": 6,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_cotton_dress",
+      "name": "Prepare Cotton dress",
+      "inputs": {
+        "cotton_cloth": 8,
+        "cotton_yarn": 2
+      },
+      "outputs": {
+        "apparel_cotton_dress": 1
+      },
+      "loss_units": 9,
+      "era": "Classical",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 7,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_work_overalls",
+      "name": "Prepare Work overalls",
+      "inputs": {
+        "cotton_cloth": 10,
+        "cotton_yarn": 3
+      },
+      "outputs": {
+        "apparel_work_overalls": 1
+      },
+      "loss_units": 12,
+      "era": "Industrial",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 8,
+      "labor_hours": 7,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_formal_robe",
+      "name": "Prepare Formal robe",
+      "inputs": {
+        "linen_cloth": 10,
+        "flax_yarn": 3
+      },
+      "outputs": {
+        "apparel_formal_robe": 1
+      },
+      "loss_units": 12,
+      "era": "Classical",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000421",
+      "min_hours": 9,
+      "labor_hours": 8,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_tailored_jacket",
+      "name": "Prepare Tailored jacket",
+      "inputs": {
+        "cotton_cloth": 8,
+        "linen_cloth": 2,
+        "cotton_yarn": 3
+      },
+      "outputs": {
+        "apparel_tailored_jacket": 1
+      },
+      "loss_units": 12,
+      "era": "Industrial",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 10,
+      "labor_hours": 9,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_children_s_growth_adjustable_outfit",
+      "name": "Prepare Children’s growth-adjustable outfit",
+      "inputs": {
+        "cotton_cloth": 6,
+        "cotton_yarn": 2
+      },
+      "outputs": {
+        "apparel_children_s_growth_adjustable_outfit": 1
+      },
+      "loss_units": 7,
+      "era": "Classical",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 7,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_maternity_adjustable_garment",
+      "name": "Prepare Maternity-adjustable garment",
+      "inputs": {
+        "cotton_cloth": 8,
+        "cotton_yarn": 2
+      },
+      "outputs": {
+        "apparel_maternity_adjustable_garment": 1
+      },
+      "loss_units": 9,
+      "era": "Classical",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 7,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_breathable_summer_outfit",
+      "name": "Prepare Breathable summer outfit",
+      "inputs": {
+        "linen_cloth": 6,
+        "flax_yarn": 2
+      },
+      "outputs": {
+        "apparel_breathable_summer_outfit": 1
+      },
+      "loss_units": 7,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000421",
+      "min_hours": 6,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_modern_casual_shirt",
+      "name": "Prepare Modern casual shirt",
+      "inputs": {
+        "cotton_cloth": 6,
+        "cotton_yarn": 2
+      },
+      "outputs": {
+        "apparel_modern_casual_shirt": 1
+      },
+      "loss_units": 7,
+      "era": "Modern",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 6,
+      "labor_hours": 5,
+      "max_workers": 2
     }
   ],
   "dependency_report": {
-    "recipe_count": 683,
-    "unique_products": 455,
+    "recipe_count": 742,
+    "unique_products": 514,
     "required_external_stock_ids": [
       "adzuki_bean_pod",
       "aetherstone",
@@ -36528,6 +38411,7 @@
       "date_palm_date",
       "deer_hide",
       "deer_meat",
+      "deer_sinew",
       "diorite",
       "dolomite_ore",
       "dolomite_rock",
@@ -36543,6 +38427,7 @@
       "eastern_honey_bee_wax",
       "eastern_white_pine_log",
       "echomoss",
+      "eggplant",
       "einkorn_wheat",
       "elderberry",
       "elm_log",
@@ -36612,8 +38497,10 @@
       "larch_log",
       "laterite",
       "lavender_flower",
+      "lemon",
       "lemon_balm_leaf",
       "lemongrass_leaf",
+      "lentil",
       "lentil_seed",
       "limestone",
       "lingonberry",
@@ -36650,6 +38537,7 @@
       "oak_branch",
       "oak_log",
       "oats",
+      "onion",
       "oolitic_limestone_rough_block",
       "oregano_leaf",
       "oyster_mushroom_fresh_biomass",
@@ -36675,12 +38563,15 @@
       "polyethylene",
       "poplar_log",
       "porcini_fresh_biomass",
+      "potato",
       "proso_millet_grain",
       "pumice",
+      "pumpkin",
       "quartzite",
       "quinoa",
       "quinoa_seed",
       "rabbit_meat",
+      "rabbit_pelt",
       "radish",
       "rainbow_trout_meat",
       "ramie_stalk",
@@ -36754,6 +38645,7 @@
       "teff_grain",
       "thyme_leaf",
       "tin_ingot",
+      "tomato",
       "trachyte_rough_block",
       "travertine_rough_block",
       "tremella_fresh_biomass",
@@ -36929,6 +38821,6 @@
       }
     ],
     "cycles": [],
-    "uncovered_resource_count": 1955
+    "uncovered_resource_count": 1964
   }
 }

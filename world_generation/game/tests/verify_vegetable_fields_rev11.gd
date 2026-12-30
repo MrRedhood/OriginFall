@@ -21,7 +21,7 @@ func run()->void:
 	var old:=VWorld.new();var now:=VWorld.new();var replay:=VWorld.new()
 	if not old.configure_virtual(20261230,Coordinates.SIDE_M,0,10) or not now.configure_virtual(20261230,Coordinates.SIDE_M,0,11) or not replay.configure_virtual(20261230,Coordinates.SIDE_M,0,11):
 		check(false,"Explicit old and new actual V2 geographic revisions");quit(1);return
-	check(Farm.VEGETABLE_CROPS.size()==15 and Sites.VEGETABLE_STOCK.size()==15 and Farm.CROPS.size()==54,"Fifteen exact additive edible crops")
+	check(Farm.VEGETABLE_CROPS.size()==15 and Sites.VEGETABLE_STOCK.size()==15 and Farm.CROPS.size()-Farm.FIELD12_CROPS.size()==54,"Fifteen exact additive edible crops")
 	var found:Dictionary={};var prior:Dictionary={};var positives:=0;var added:=0;var misses:=0;var preserved:=true;var correct:=true
 	for z in 110:
 		for x in 110:
@@ -140,5 +140,5 @@ func run()->void:
 	check(ration.ok and ration.food==mini(30,safe_stock) and ration.water==30 and p.audit().valid,"Actual harvested vegetables counted as citizen rations")
 	var receipt:Dictionary=p.reservation("survival:%s:%s"%[w.world_seed,day+1])
 	check(receipt.get("status")=="consumed","Actual life consumption receipt")
-	print("VEGETABLE_FIELD_QA checks=",tested," fail=",failed," total_harvest=",total," day=",day)
+	print("VEGETABLE_FIELD_QA checks=",tested," failures=",failed," total_harvest=",total," day=",day)
 	quit(1 if failed else 0)

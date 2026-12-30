@@ -433,6 +433,48 @@
       "budget": 200,
       "sha256": "dfca82b339616cd3927fbde53b0aed68a826eb78f1ad2e78c0049babadc16e10",
       "source_bytes": 1308020
+    },
+    {
+      "path": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
+      "ids": [
+        "FAU-000037",
+        "FAU-000038",
+        "FAU-000039",
+        "FAU-000041",
+        "FAU-000042",
+        "FAU-000043",
+        "FAU-000044",
+        "FAU-000045",
+        "FAU-000046",
+        "FAU-000047",
+        "FAU-000048",
+        "FAU-000050",
+        "FAU-000052",
+        "FAU-000053",
+        "FAU-000055",
+        "FAU-000056"
+      ],
+      "budget": 150,
+      "sha256": "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5",
+      "source_bytes": 3890764,
+      "v4_extra_ids": [
+        "FAU-000037",
+        "FAU-000038",
+        "FAU-000039",
+        "FAU-000041",
+        "FAU-000042",
+        "FAU-000043",
+        "FAU-000044",
+        "FAU-000045",
+        "FAU-000046",
+        "FAU-000047",
+        "FAU-000048",
+        "FAU-000050",
+        "FAU-000052",
+        "FAU-000053",
+        "FAU-000055",
+        "FAU-000056"
+      ]
     }
   ],
   "buildings": [

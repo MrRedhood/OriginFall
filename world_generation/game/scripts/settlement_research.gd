@@ -3,10 +3,11 @@ extends RefCounted
 ## construction and recipe prerequisites; age, stock, labor and site checks
 ## remain in the workshop. No automatic technology grants from age alone.
 const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
+const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const Camp=preload("res://game/scripts/settler_camp.gd")
 const STARTER_SCHOOL:="BLD-000031" # historical communal hearth, open-air learning circle
 # Each level earns on one shared clock regardless of duplicate buildings.
-const SCHOOL_TIERS:={"BLD-000851":"starter","BLD-000852":"starter","BLD-000871":"elementary","BLD-000872":"elementary","BLD-000881":"elementary","BLD-000882":"elementary","PBL-000046":"university","PBL-000047":"university","BLD-000031":"starter","PBL-000045":"elementary","BLD-910011":"high","BLD-910001":"university","BLD-910015":"university"}
+const SCHOOL_TIERS:={"BLD-000853":"starter","BLD-000854":"starter","BLD-000855":"starter","BLD-000873":"elementary","BLD-000874":"elementary","BLD-000875":"elementary","BLD-000883":"high","BLD-000884":"high","BLD-000885":"high","BLD-000851":"starter","BLD-000852":"starter","BLD-000871":"elementary","BLD-000872":"elementary","BLD-000881":"elementary","BLD-000882":"elementary","PBL-000046":"university","PBL-000047":"university","BLD-000031":"starter","PBL-000045":"elementary","BLD-910011":"high","BLD-910001":"university","BLD-910015":"university"}
 const INSTITUTES:={"BLD-000921":3,"BLD-000922":3,"BLD-000923":3,"BLD-000924":3,"BLD-000925":10,"BLD-000926":10,"BLD-000927":10,"BLD-000928":3,"BLD-910010":10,"BLD-000929":20}
 const MAX_BONUS:=20
 const WORK_PER_DAY:=100
@@ -39,7 +40,7 @@ const BRANCH_PURPOSE:={
 	"lighting":"Fueled outdoor lighting and oil fixtures. Actual owned fuel supports visual night emission."
 }
 const StockGroups=preload("res://game/scripts/settlement_stock_categories.gd")
-const SPECIAL:={"BLD-000801":"medicine_novice","BLD-000811":"medicine_novice","BLD-000871":"education_school","BLD-000872":"education_school","BLD-000881":"education_school","BLD-000882":"education_school","PBL-000046":"education_university","PBL-000047":"education_university","BLD-000921":"education_advanced","BLD-000922":"education_advanced","BLD-000923":"education_advanced","BLD-000924":"education_advanced","BLD-000925":"education_university","BLD-000926":"education_university","BLD-000927":"education_university","BLD-000864":"construction_organization","BLD-000865":"construction_organization","BLD-000869":"construction_mechanization","BLD-910003":"medicine_novice","BLD-000116":"medicine_novice","BLD-910009":"medicine_intermediate","BLD-000841":"medicine_intermediate","BLD-000821":"medicine_intermediate","PBL-000039":"medicine_advanced","PBL-000040":"medicine_advanced","PBL-000045":"education_school","BLD-910001":"education_advanced","BLD-910011":"education_advanced","BLD-910015":"education_university","BLD-000928":"education_university","BLD-000929":"education_university","PBL-000115":"agriculture_basic","PBL-000114":"agriculture_irrigated","PBL-000113":"agriculture_irrigated","PBL-000208":"agriculture_specialized","PBL-000209":"agriculture_specialized","PBL-000119":"agriculture_specialized","BLD-000036":"safety_watch","BLD-920010":"safety_police"}
+const SPECIAL:={"BLD-000873":"education_school","BLD-000874":"education_school","BLD-000875":"education_school","BLD-000883":"education_advanced","BLD-000884":"education_advanced","BLD-000885":"education_advanced","BLD-000801":"medicine_novice","BLD-000811":"medicine_novice","BLD-000871":"education_school","BLD-000872":"education_school","BLD-000881":"education_school","BLD-000882":"education_school","PBL-000046":"education_university","PBL-000047":"education_university","BLD-000921":"education_advanced","BLD-000922":"education_advanced","BLD-000923":"education_advanced","BLD-000924":"education_advanced","BLD-000925":"education_university","BLD-000926":"education_university","BLD-000927":"education_university","BLD-000864":"construction_organization","BLD-000865":"construction_organization","BLD-000869":"construction_mechanization","BLD-910003":"medicine_novice","BLD-000116":"medicine_novice","BLD-910009":"medicine_intermediate","BLD-000841":"medicine_intermediate","BLD-000821":"medicine_intermediate","PBL-000039":"medicine_advanced","PBL-000040":"medicine_advanced","PBL-000045":"education_school","BLD-910001":"education_advanced","BLD-910011":"education_advanced","BLD-910015":"education_university","BLD-000928":"education_university","BLD-000929":"education_university","PBL-000115":"agriculture_basic","PBL-000114":"agriculture_irrigated","PBL-000113":"agriculture_irrigated","PBL-000208":"agriculture_specialized","PBL-000209":"agriculture_specialized","PBL-000119":"agriculture_specialized","BLD-000036":"safety_watch","BLD-920010":"safety_police"}
 # Bronze Age energy was an independent branch in schema 4. Added
 # Neolithic fuel workshops are optional related techniques, not a retroactive
 # prerequisite which would invalidate already-valid owned research.
@@ -256,10 +257,11 @@ func points()->int:return earned-spent
 func locked_building(id:String)->String:
 	var gate:String=gates.get(id,"")
 	return "" if gate.is_empty() or purchased.has(gate) else str(nodes[gate].name)
-func active_tiers(owner,population:int)->Dictionary:
+func active_tiers(owner,population:int,practical_staffed:Array=[])->Dictionary:
 	var active:Dictionary={}
 	if population<=0:return active
 	for record in owner.list_instances():
+		if PracticalSchool.has(str(record.definition_id)) and record.id not in practical_staffed:continue
 		var tier:String=SCHOOL_TIERS.get(record.definition_id,"")
 		if not tier.is_empty() and not active.has(tier) and owner.is_operational(record.id):active[tier]=true
 	return active
@@ -271,9 +273,9 @@ func institute_bonus(owner,population:int)->int:
 			bonus=maxi(bonus,int(INSTITUTES[record.definition_id]))
 			if bonus>=MAX_BONUS:return MAX_BONUS
 	return bonus
-func advance_day(day:int,owner,population:int)->void:
+func advance_day(day:int,owner,population:int,practical_staffed:Array=[])->void:
 	if day!=last_day+1:return
-	var active:=active_tiers(owner,population)
+	var active:=active_tiers(owner,population,practical_staffed)
 	var bonus:=institute_bonus(owner,population)
 	for tier in TIER_YEARS:
 		if not active.has(tier):continue
@@ -288,8 +290,8 @@ func advance_day(day:int,owner,population:int)->void:
 		@warning_ignore("integer_division")
 		earned+=fallback_work/FALLBACK_INTERVAL-before/FALLBACK_INTERVAL
 	last_day=day
-func tier_view(owner,population:int)->Array:
-	var active:=active_tiers(owner,population)
+func tier_view(owner,population:int,practical_staffed:Array=[])->Array:
+	var active:=active_tiers(owner,population,practical_staffed)
 	var rows:Array=[]
 	var speed:=WORK_PER_DAY+institute_bonus(owner,population)
 	for tier in TIER_YEARS:
@@ -347,7 +349,7 @@ func _reindex()->void:
 	catalog_valid=nodes.size()<=MAX_NODES and branches.size()<=MAX_BRANCHES
 	if not catalog_valid:push_error("Research catalog exceeds documented capacity")
 
-func query(owner,rank:int,population:int,category:String="All",offset:int=0,limit:int=MAX_PAGE,search:String="",branch:String="")->Dictionary:
+func query(owner,rank:int,population:int,category:String="All",offset:int=0,limit:int=MAX_PAGE,search:String="",branch:String="",practical_staffed:Array=[])->Dictionary:
 	var rows:Array=[]
 	var categories:Array=category_order.keys();categories.sort();categories.push_front("All")
 	var branch_rows:Array=branches.values();branch_rows.sort_custom(func(a,b):return str(a.id)<str(b.id))
@@ -368,10 +370,10 @@ func query(owner,rank:int,population:int,category:String="All",offset:int=0,limi
 				n.erase("legacy_cost");n.erase("legacy_prior")
 				rows.append(n)
 			total+=1
-	return {"points":points(),"earned":earned,"spent":spent,"tiers":tier_view(owner,population),"institute_bonus":institute_bonus(owner,population),"categories":categories,"branches":branch_rows.duplicate(true),"nodes":rows,"starter_school":STARTER_SCHOOL,"total":total,"offset":begin,"next_offset":begin+rows.size() if begin+rows.size()<total else -1,"node_count":nodes.size(),"branch_count":branches.size(),"max_nodes":MAX_NODES,"max_branches":MAX_BRANCHES,"catalog_valid":catalog_valid}
+	return {"points":points(),"earned":earned,"spent":spent,"tiers":tier_view(owner,population,practical_staffed),"institute_bonus":institute_bonus(owner,population),"categories":categories,"branches":branch_rows.duplicate(true),"nodes":rows,"starter_school":STARTER_SCHOOL,"total":total,"offset":begin,"next_offset":begin+rows.size() if begin+rows.size()<total else -1,"node_count":nodes.size(),"branch_count":branches.size(),"max_nodes":MAX_NODES,"max_branches":MAX_BRANCHES,"catalog_valid":catalog_valid}
 
-func view(owner,rank:int,population:int)->Dictionary:
-	return query(owner,rank,population)
+func view(owner,rank:int,population:int,practical_staffed:Array=[])->Dictionary:
+	return query(owner,rank,population,"All",0,MAX_PAGE,"","",practical_staffed)
 
 func snapshot()->Dictionary:return {"schema":4,"earned":earned,"spent":spent,"last_day":last_day,"purchased":purchased.duplicate(true),"legacy":legacy.duplicate(),"previous_earned":previous_earned,"tier_work":tier_work.duplicate(true),"fallback_work":fallback_work,"historical_purchases":historical_purchases.duplicate(true)}
 func _integer(value:Variant,low:int,high:int)->bool:

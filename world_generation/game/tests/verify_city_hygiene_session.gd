@@ -5,8 +5,8 @@ func run()->void:
 	ck(w.configure_virtual(20261230,1500000,0,9),"Actual seeded V2 world")
 	var e:=Ecology.new();ck(e.initialize(w,Plants.new(w.world_seed)),"Actual seeded ecology")
 	var s:=Session.new();ck(s.configure(w) and s.ensure_gathering(e),"Actual full V2 session catalog")
-	var count:int=s.definitions.records.size();var prior_count:=count-3
-	ck(s.definitions.records.slice(prior_count,count).map(func(d):return d.id)==HygieneCatalog.IDS and prior_count in s.definitions.compatible_prefix_counts,"Exact prior construction fingerprint prefix")
+	var count:int=s.definitions.records.size();var prior_count:=688
+	ck(count>=691 and s.definitions.records.slice(prior_count,prior_count+HygieneCatalog.IDS.size()).map(func(d):return d.id)==HygieneCatalog.IDS and prior_count in s.definitions.compatible_prefix_counts,"Exact prior construction fingerprint prefix")
 	var camp:=_safe_camp(w)
 	ck(not camp.is_empty() and s.found_camp(camp[0],camp[1]) and s.hygiene!=null,"Actual founding camp, no synthetic population or stock")
 	if camp.is_empty():quit(1);return

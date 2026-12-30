@@ -90,6 +90,11 @@ func run()->void:
 		var output:=str(result.get("output",seed))
 		check(not has_kind(model.describe(seed,owner,stock,context),"wild_seed") and has_kind(model.describe(seed,owner,stock,new_context),"wild_seed"),"New vegetable source belongs to rev11 only "+seed)
 		check(model.describe(output,owner,stock,new_context).routes.any(func(r):return r.kind=="farm" and r.get("input_id")==seed),"New exact vegetable field source "+output)
+	var specialty_context={"camp":true,"city_v2":true,"flora_revision":12}
+	for seed in Farms.FIELD12_CROPS:
+		var output:=str(Farms.CROPS[seed].get("output",seed))
+		check(not has_kind(model.describe(seed,owner,stock,new_context),"wild_seed") and has_kind(model.describe(seed,owner,stock,specialty_context),"wild_seed"),"Revision12 exact finite crop propagule "+seed)
+		check(model.describe(output,owner,stock,specialty_context).routes.any(func(r):return r.kind=="farm" and r.get("input_id")==seed),"Exact new specialty field source "+output)
 	for asset in Hunt.BASIC:
 		for id in Hunt.BASIC[asset]:check(has_kind(model.describe(id,owner,stock,context),"hunting"),"Finite hunting product route "+id)
 	for asset in Hunt.SPECIAL:

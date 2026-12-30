@@ -59,6 +59,6 @@ func _initialize()->void:
 			else:
 				assert(p.linked_resources.is_empty() and p.recipes.is_empty());missing+=1
 			tested+=1
-	assert(tested==535 and linked==233 and missing==302 and visual_alias_count==1 and ration_count==1 and seed_stocks==2 and wild_feather_stock==1)
+	assert(tested==535 and linked==262 and missing==273 and visual_alias_count==1 and ration_count==1 and seed_stocks==2 and wild_feather_stock==1)
 	print("FOOD_STOCK_PROFILES_GODOT_PASS ",tested," profiles; ",linked," exact resource-backed; ",missing," explicit no canonical link; ",recipe_checked," exact input/output recipe relations; ",rows.size()," search rows; max three profile shards")
 	quit(0)

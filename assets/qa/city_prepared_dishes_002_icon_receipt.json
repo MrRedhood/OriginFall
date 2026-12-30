@@ -1,0 +1,657 @@
+{
+  "schema": 1,
+  "policy": "exact_authored_city_stock_icon_cells_rev11",
+  "cohort": "PFD",
+  "target": "assets/icons/food/city_prepared_dishes_002.png",
+  "sha256": "14b332f209fb3300806d51c7c7c2f82060385b0b9bec7fdd1c2d829d5b164235",
+  "bytes": 236346,
+  "dimensions": [
+    1024,
+    512
+  ],
+  "sources": {
+    "assets/icons/food/priority_food_001_025.png": {
+      "sha256": "ef55bc1e5504cfb45baef96b5d72d22b181d61a46001028f0b79f5dcb65bd41e",
+      "qa_path": "assets/qa/priority_food_001_025_rows.json",
+      "qa_sha256": "1710468e96098e6246a620bbcccbc5126b17daa143b727836f22504f4ef84a21",
+      "dimensions": [
+        640,
+        640
+      ]
+    },
+    "assets/icons/food/priority_food_026_050.png": {
+      "sha256": "a2b393ce2ab6bd51f3cbeb4160a6ca6c442be8ae7d7fd24e7e264f95e27b3ed7",
+      "qa_path": "assets/qa/priority_food_026_050_rows.json",
+      "qa_sha256": "635eed5e63f46a2f0f3632ae07d51279db24044652a470277ee03ac632e24c1f",
+      "dimensions": [
+        640,
+        640
+      ]
+    },
+    "assets/icons/food/priority_food_051_075.png": {
+      "sha256": "073a81e0bfb9b33c1acbf57f28a3bb506f4e8d47badf3bc478520b446f93cbae",
+      "qa_path": "assets/qa/priority_food_051_075_rows.json",
+      "qa_sha256": "e745456a27cf3b4a1e9329597bca782a34641784d92739663fa3c70611a11cc2",
+      "dimensions": [
+        640,
+        640
+      ]
+    },
+    "assets/icons/food/priority_food_076_100.png": {
+      "sha256": "8e3f45bbc5ed007d46904d824576b33412910669e0c38bc65c11dbcff3ef1ff6",
+      "qa_path": "assets/qa/priority_food_076_100_rows.json",
+      "qa_sha256": "cf1a184ff6a97975e321e3a8d42e0090f6ed7cce41a8769003c5e768b6fb0822",
+      "dimensions": [
+        640,
+        640
+      ]
+    },
+    "assets/icons/food/priority_food_101_125.png": {
+      "sha256": "83073bd3b7afaae1fc891591b901fe5b9593328398f64e508ef1abfaccf89fd5",
+      "qa_path": "assets/qa/priority_food_101_125_rows.json",
+      "qa_sha256": "5645fb26297d15f9690600d0a5481633ed822ff2f8839efffbdc03d83233a942",
+      "dimensions": [
+        640,
+        640
+      ]
+    },
+    "assets/icons/food/priority_food_126_150.png": {
+      "sha256": "a56b0a55b40838175e3f58ccb7483024437847b19dface164d86ac453b747ac9",
+      "qa_path": "assets/qa/priority_food_126_150_rows.json",
+      "qa_sha256": "ed8f25249b8aebcbd0f9a4fc533b9f91ba910acb5a9c07348c5e3ce62d943672",
+      "dimensions": [
+        640,
+        640
+      ]
+    },
+    "assets/icons/food/priority_food_176_200.png": {
+      "sha256": "d30813aec60dd55734532078a7bc0946524a0263d8fae9ceb7897181f2468c73",
+      "qa_path": "assets/qa/priority_food_176_200_rows.json",
+      "qa_sha256": "a68619c854e586d0e7c60c53d39a27f41b99d85a3e93117f17c1f4df8349012d",
+      "dimensions": [
+        640,
+        640
+      ]
+    },
+    "assets/icons/food/priority_food_201_225.png": {
+      "sha256": "e540544b19ee760ca05e9386ad846ea575ba2f4c2e7d101e615a01e2f45ae556",
+      "qa_path": "assets/qa/priority_food_201_225_rows.json",
+      "qa_sha256": "20c840e9f4455054143fe9b2f8adc505f2ff67959bff0d22d36c7912d9c68f2a",
+      "dimensions": [
+        640,
+        640
+      ]
+    },
+    "assets/icons/food/priority_food_251_275.png": {
+      "sha256": "3ddc9b6566753400cced7bdf1850f11a0b7e13d526270de0942c297133e491b9",
+      "qa_path": "assets/qa/priority_food_251_275_rows.json",
+      "qa_sha256": "25136818f0ff3500dca98cfe3c2e6dc9653145a338acef503993114a72625358",
+      "dimensions": [
+        640,
+        640
+      ]
+    },
+    "assets/icons/food/priority_food_276_300.png": {
+      "sha256": "d4be37e30c3532071f8676f1f001ec0df1851f21ee29279f0361ca5bf017a15b",
+      "qa_path": "assets/qa/priority_food_276_300_rows.json",
+      "qa_sha256": "9d151697b067502d14f0cd90ad445bd3265ce37a0ed45330e49e80932bf79c2b",
+      "dimensions": [
+        640,
+        640
+      ]
+    }
+  },
+  "cells": [
+    {
+      "asset_id": "PFD-000002",
+      "resource_id": "dish_rajma_chawal",
+      "name": "Rajma chawal",
+      "source_png": "assets/icons/food/priority_food_001_025.png",
+      "source_rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "c410744b22dd8ae6022e0af5068e4ccd9943e10cf7309f419a729c26d60fdbdf"
+    },
+    {
+      "asset_id": "PFD-000009",
+      "resource_id": "dish_aloo_paratha",
+      "name": "Aloo paratha",
+      "source_png": "assets/icons/food/priority_food_001_025.png",
+      "source_rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "target_rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "258b69547e890a889634c530698f621e443add0645fda13bfc21e7e7ef843b4f"
+    },
+    {
+      "asset_id": "PFD-000011",
+      "resource_id": "dish_mooli_paratha",
+      "name": "Mooli paratha",
+      "source_png": "assets/icons/food/priority_food_001_025.png",
+      "source_rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "target_rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "152d594b828d07fbf300e3dafbbc8dce90c8bb8ddf367a7d72dbdfc7115b77da"
+    },
+    {
+      "asset_id": "PFD-000023",
+      "resource_id": "dish_baingan_bharta",
+      "name": "Baingan bharta",
+      "source_png": "assets/icons/food/priority_food_001_025.png",
+      "source_rect": [
+        256,
+        512,
+        128,
+        128
+      ],
+      "target_rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "3dc5689b50058dd01f7fa1a8b65f79cfe34a8f04a60b624b916eb898b8f72269"
+    },
+    {
+      "asset_id": "PFD-000026",
+      "resource_id": "dish_masala_dosa",
+      "name": "Masala dosa",
+      "source_png": "assets/icons/food/priority_food_026_050.png",
+      "source_rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "6724a01f33439c2bf1a19fd62e1fb78bec9d39d5b54d4414754c9171f2e4e4ce"
+    },
+    {
+      "asset_id": "PFD-000032",
+      "resource_id": "dish_sambar",
+      "name": "Sambar",
+      "source_png": "assets/icons/food/priority_food_026_050.png",
+      "source_rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "target_rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "71c928ac69f53005fa922528293a9b31cfe0cc90e7a5dc7a79ea58226fbded82"
+    },
+    {
+      "asset_id": "PFD-000034",
+      "resource_id": "dish_uttapam",
+      "name": "Uttapam",
+      "source_png": "assets/icons/food/priority_food_026_050.png",
+      "source_rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "target_rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "0d3eb685922ec740a5c49c80ddb8e74729e643defbe079065c94448e3a4f02d4"
+    },
+    {
+      "asset_id": "PFD-000037",
+      "resource_id": "dish_bisi_bele_bath",
+      "name": "Bisi bele bath",
+      "source_png": "assets/icons/food/priority_food_026_050.png",
+      "source_rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "target_rect": [
+        896,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "b208bb2d6769c2fc703b44af4271f068b4be0a5ea8415d314032aba8594962b2"
+    },
+    {
+      "asset_id": "PFD-000038",
+      "resource_id": "dish_lemon_rice",
+      "name": "Lemon rice",
+      "source_png": "assets/icons/food/priority_food_026_050.png",
+      "source_rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "target_rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "f4597d65338560f1854e1a4fafe66986912fa89c1ebecef31fc8607fb1366a1a"
+    },
+    {
+      "asset_id": "PFD-000048",
+      "resource_id": "dish_thoran",
+      "name": "Thoran",
+      "source_png": "assets/icons/food/priority_food_026_050.png",
+      "source_rect": [
+        256,
+        512,
+        128,
+        128
+      ],
+      "target_rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "ec16243b62ad50ff134a27d25ae9fd0eaaf7a00d6804f7444af29a566f35f5b8"
+    },
+    {
+      "asset_id": "PFD-000049",
+      "resource_id": "dish_kootu",
+      "name": "Kootu",
+      "source_png": "assets/icons/food/priority_food_026_050.png",
+      "source_rect": [
+        384,
+        512,
+        128,
+        128
+      ],
+      "target_rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "cf367e9790dfbd4744eabd65c72c25fa395af23f671277e5b25a35e39ea75a99"
+    },
+    {
+      "asset_id": "PFD-000052",
+      "resource_id": "dish_alur_dom",
+      "name": "Alur dom",
+      "source_png": "assets/icons/food/priority_food_051_075.png",
+      "source_rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "e2f8423f7bcb183169217609f99857e7070e16f696e4143369f73eda04fd4baa"
+    },
+    {
+      "asset_id": "PFD-000059",
+      "resource_id": "dish_begun_bhaja",
+      "name": "Begun bhaja",
+      "source_png": "assets/icons/food/priority_food_051_075.png",
+      "source_rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "target_rect": [
+        512,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "92a125f57b23f79e5ce6e5630ac60d7e2cc7badbac25258024f9336265d52024"
+    },
+    {
+      "asset_id": "PFD-000065",
+      "resource_id": "dish_dalma",
+      "name": "Dalma",
+      "source_png": "assets/icons/food/priority_food_051_075.png",
+      "source_rect": [
+        512,
+        256,
+        128,
+        128
+      ],
+      "target_rect": [
+        640,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "fdb0b7c5ce69de6ceef8a9e1a87d9781108e248a30104f51d166ad0588fb0969"
+    },
+    {
+      "asset_id": "PFD-000067",
+      "resource_id": "dish_santula",
+      "name": "Santula",
+      "source_png": "assets/icons/food/priority_food_051_075.png",
+      "source_rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "target_rect": [
+        768,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "49c2febd37390a6cd13c358de486a21998bd2e339cd1cb7f6470210d3e61384b"
+    },
+    {
+      "asset_id": "PFD-000084",
+      "resource_id": "dish_dal_dhokli",
+      "name": "Dal dhokli",
+      "source_png": "assets/icons/food/priority_food_076_100.png",
+      "source_rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "target_rect": [
+        896,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "0fe277c6419e4f0227672eb07db8827852ca5397f9c180355c26e8ea29df6528"
+    },
+    {
+      "asset_id": "PFD-000085",
+      "resource_id": "dish_sev_tameta",
+      "name": "Sev tameta",
+      "source_png": "assets/icons/food/priority_food_076_100.png",
+      "source_rect": [
+        512,
+        128,
+        128,
+        128
+      ],
+      "target_rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "be4b7ea3d6a91f90aaabdad1293e3dcf2e8c61ba5afe4d5b697d05d895212c48"
+    },
+    {
+      "asset_id": "PFD-000091",
+      "resource_id": "dish_bharli_vangi",
+      "name": "Bharli vangi",
+      "source_png": "assets/icons/food/priority_food_076_100.png",
+      "source_rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "target_rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "0d6f303b4b862bfa2e610fc172188c2da81bebb1cdf34f602d68269ead693e1c"
+    },
+    {
+      "asset_id": "PFD-000109",
+      "resource_id": "dish_litti_chokha",
+      "name": "Litti chokha",
+      "source_png": "assets/icons/food/priority_food_101_125.png",
+      "source_rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "target_rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "897bc08979d2d067dd9cc357f5f9bf593417880777eec4f28f96f0c0e437bb35"
+    },
+    {
+      "asset_id": "PFD-000116",
+      "resource_id": "dish_aloo_pitika",
+      "name": "Aloo pitika",
+      "source_png": "assets/icons/food/priority_food_101_125.png",
+      "source_rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "target_rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "eecfd8a2f1154c91d89961a068874ec3b510ae40971e1746875d3048b687e8f2"
+    },
+    {
+      "asset_id": "PFD-000123",
+      "resource_id": "dish_northeastern_momos",
+      "name": "Northeastern momos",
+      "source_png": "assets/icons/food/priority_food_101_125.png",
+      "source_rect": [
+        256,
+        512,
+        128,
+        128
+      ],
+      "target_rect": [
+        512,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "a6d890b640d830bfcbcf671c57c4eced9921dc7d3fd15f6bb72fc60178109cc4"
+    },
+    {
+      "asset_id": "PFD-000142",
+      "resource_id": "dish_bruschetta",
+      "name": "Bruschetta",
+      "source_png": "assets/icons/food/priority_food_126_150.png",
+      "source_rect": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "target_rect": [
+        640,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "ace4f8ad94fe053569b99ec7db7fb3b81e239b6d6ebc2e907a469f71894f9754"
+    },
+    {
+      "asset_id": "PFD-000144",
+      "resource_id": "dish_minestrone",
+      "name": "Minestrone",
+      "source_png": "assets/icons/food/priority_food_126_150.png",
+      "source_rect": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "target_rect": [
+        768,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "47993384c18ee807db5e35fb57c633688a074e5dcb84fba290f5d5746ce5e2f3"
+    },
+    {
+      "asset_id": "PFD-000184",
+      "resource_id": "dish_pan_con_tomate",
+      "name": "Pan con tomate",
+      "source_png": "assets/icons/food/priority_food_176_200.png",
+      "source_rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "target_rect": [
+        896,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "1e64d9caba55b112edb4e9e5903985117142e188fa3e39a94426ba0b1b144094"
+    },
+    {
+      "asset_id": "PFD-000193",
+      "resource_id": "dish_caldo_verde",
+      "name": "Caldo verde",
+      "source_png": "assets/icons/food/priority_food_176_200.png",
+      "source_rect": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "target_rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "d4c1d5d3c48cfca3dfad464e30311c10a9ecb9b9c007b8dbc9f5044f79b82847"
+    },
+    {
+      "asset_id": "PFD-000215",
+      "resource_id": "dish_colcannon",
+      "name": "Colcannon",
+      "source_png": "assets/icons/food/priority_food_201_225.png",
+      "source_rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "target_rect": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "d85e1da00a9b49b146597e76b88f412950f91aac1282ccf7c410667b8c13c9d2"
+    },
+    {
+      "asset_id": "PFD-000272",
+      "resource_id": "dish_arroz_rojo",
+      "name": "Arroz rojo",
+      "source_png": "assets/icons/food/priority_food_251_275.png",
+      "source_rect": [
+        0,
+        512,
+        128,
+        128
+      ],
+      "target_rect": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "fbcdec06070177f368dda02fb02de5941386a6902a0d7844de37ef34bdf167f4"
+    },
+    {
+      "asset_id": "PFD-000291",
+      "resource_id": "dish_jollof_rice",
+      "name": "Jollof rice",
+      "source_png": "assets/icons/food/priority_food_276_300.png",
+      "source_rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "target_rect": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "0175f5fce57c15b166de885a5284c9777af178c0196adf6e3ad66d59a76befc7"
+    },
+    {
+      "asset_id": "PFD-000297",
+      "resource_id": "dish_shiro_wat",
+      "name": "Shiro wat",
+      "source_png": "assets/icons/food/priority_food_276_300.png",
+      "source_rect": [
+        128,
+        512,
+        128,
+        128
+      ],
+      "target_rect": [
+        512,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "f701f275e09b641cb8a312612df5cc31c8d92016c66cbf5a1252cb46c1a1b232"
+    }
+  ]
+}

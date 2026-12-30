@@ -2360,8 +2360,8 @@ func _start_new()->void:
 func _prepare_initial_world(seed:int,restore:bool=false):
 	var use_virtual:=requested_virtual and not restore
 	var virtual_side:int=VirtualCoordinates.SIDE_M
-	var fauna_revision:=3 if use_virtual else 0
-	var flora_version:=World.FLORA_VEGETABLE_SEEDS if use_virtual else World.FLORA_SEED_STOCK
+	var fauna_revision:=4 if use_virtual else 0
+	var flora_version:=World.FLORA_SPECIALTY_FIELDS if use_virtual else World.FLORA_SEED_STOCK
 	if restore:
 		# The checked payload identifies its world contract. A damaged current
 		# generation may use previous metadata as a hint but never auto-loads it.
@@ -2376,7 +2376,7 @@ func _prepare_initial_world(seed:int,restore:bool=false):
 				if use_virtual:
 					fauna_revision=FaunaRoster.revision_for_saved_digest(saved.data.get("ecology",{}).get("v1_fauna_roster_sha256"))
 					flora_version=World.saved_flora_revision(saved.data,seed)
-					if fauna_revision<0 or flora_version not in [World.FLORA_SEED_STOCK,World.FLORA_WILD_EXPANSION,World.FLORA_BOTANICAL_CLIPPING,World.FLORA_VEGETABLE_SEEDS] or (virtual_side==VirtualCoordinates.LEGACY_SIDE_M and (fauna_revision!=0 or flora_version!=World.FLORA_SEED_STOCK)):return {"recovery_required":true}
+					if fauna_revision<0 or flora_version not in [World.FLORA_SEED_STOCK,World.FLORA_WILD_EXPANSION,World.FLORA_BOTANICAL_CLIPPING,World.FLORA_VEGETABLE_SEEDS,World.FLORA_SPECIALTY_FIELDS] or (virtual_side==VirtualCoordinates.LEGACY_SIDE_M and (fauna_revision!=0 or flora_version!=World.FLORA_SEED_STOCK)):return {"recovery_required":true}
 				break
 	if restore and _v1_package() and not use_virtual:return {"recovery_required":true}
 	if use_virtual:

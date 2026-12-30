@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "v4_fauna_pack",
+  "roster_revision": 4,
+  "pack": {
+    "repository_path": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
+    "target": "animal_assets/Wildlife_Terrestrial_037_001.glb",
+    "runtime_path": "res://animal_assets/Wildlife_Terrestrial_037_001.glb",
+    "kind": "animal",
+    "ids": [
+      "FAU-000037",
+      "FAU-000038",
+      "FAU-000039",
+      "FAU-000041",
+      "FAU-000042",
+      "FAU-000043",
+      "FAU-000044",
+      "FAU-000045",
+      "FAU-000046",
+      "FAU-000047",
+      "FAU-000048",
+      "FAU-000050",
+      "FAU-000052",
+      "FAU-000053",
+      "FAU-000055",
+      "FAU-000056"
+    ],
+    "sha256": "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5",
+    "bytes": 3890764
+  }
+}

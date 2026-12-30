@@ -14,10 +14,14 @@ const VEGETABLE_REVISION:=11
 const VEGETABLE_POLICY:="virtual_vegetable_propagule_empty_extension_v1"
 const VEGETABLE_CHANCE:=0.085
 const VEGETABLE_STOCK:=["potato","garlic","ginger_rhizome","carrot_seed","turnip_seed","beetroot_seed","radish_seed","onion_seed","cabbage_seed","lettuce_seed","cucumber_seed","pumpkin_seed","tomato_seed","eggplant_seed","spinach_seed"]
-const ALL_STOCK:=ORIGINAL_STOCK+EXTENDED_STOCK+VEGETABLE_STOCK
+const FIELD12_REVISION:=12
+const FIELD12_POLICY:="virtual_specialty_field_propagule_empty_extension_v1"
+const FIELD12_CHANCE:=.09
+const FIELD12_STOCK:=["sweet_potato_tuber","cassava_stem_cutting","yam_tuber","parsnip_seed","leek_seed","kale_seed","squash_seed","okra_seed","sugar_beet_seed","pineapple_crown","turmeric_rhizome","saffron_crocus_corm","coriander_seed","dill_seed","lupin_seed","vetiver_slip"]
+const ALL_STOCK:=ORIGINAL_STOCK+EXTENDED_STOCK+VEGETABLE_STOCK+FIELD12_STOCK
 
 static func stock_for_revision(revision:int)->Array:
-	return ALL_STOCK if revision>=VEGETABLE_REVISION else ORIGINAL_STOCK+EXTENDED_STOCK
+	return ALL_STOCK if revision>=FIELD12_REVISION else ORIGINAL_STOCK+EXTENDED_STOCK+VEGETABLE_STOCK if revision>=VEGETABLE_REVISION else ORIGINAL_STOCK+EXTENDED_STOCK
 
 
 static func enabled(world)->bool:
@@ -102,6 +106,31 @@ static func _vegetable_options(base:Dictionary)->Array[String]:
 				if id not in options:options.append(id)
 	return options
 
+# Exact separate warm-humid and cool-season propagation envelopes.
+const FIELD12_RULES=[
+	[[2,4],5.0,28.0,.25,["parsnip_seed","leek_seed","kale_seed","sugar_beet_seed","coriander_seed","dill_seed","lupin_seed"]],
+	[[2,4,5],8.0,29.0,.22,["saffron_crocus_corm"]],
+	[[2,4,5],13.0,34.0,.28,["squash_seed"]],
+	[[2,4,5],17.0,34.0,.28,["okra_seed","sweet_potato_tuber"]],
+	[[1,5,11,14],18.0,36.0,.32,["sweet_potato_tuber","cassava_stem_cutting","pineapple_crown","vetiver_slip","okra_seed"]],
+	[[1,11,14],18.0,36.0,.38,["yam_tuber","turmeric_rhizome"]]
+]
+static func field12_contract()->Dictionary:
+	return {"revision":FIELD12_REVISION,"policy":FIELD12_POLICY,"chance":FIELD12_CHANCE,"cell_m":CELL_M,"capacity":[1,4],"rules":FIELD12_RULES}
+
+static func _field12_options(base:Dictionary)->Array[String]:
+	if base.get("water","none")!="none" or int(base.get("ocean",0))>0:return []
+	var biome:=int(base.get("biome",-1))
+	var temp:=float(base.get("temp",-100))
+	var wet:=float(base.get("moisture",0))
+	if not is_finite(temp) or not is_finite(wet):return []
+	var out:Array[String]=[]
+	for rule in FIELD12_RULES:
+		if biome in rule[0] and temp>=rule[1] and temp<=rule[2] and wet>=rule[3]:
+			for id in rule[4]:
+				if id not in out:out.append(id)
+	return out
+
 static func definition(world,id:String)->Dictionary:
 	if not enabled(world) or id.length()>96:return {}
 	var parts:=id.split(":")
@@ -122,7 +151,12 @@ static func definition(world,id:String)->Dictionary:
 	if world.has_method("flora_revision") and int(world.flora_revision())>=VEGETABLE_REVISION:
 		vegetable_sig=(VEGETABLE_POLICY+":"+id).sha256_text()
 		vegetable_hit=float(vegetable_sig.substr(0,8).hex_to_int())/4294967296.0<VEGETABLE_CHANCE
-	if not old_hit and not extra_hit and not vegetable_hit:return {}
+	var field12_sig:=""
+	var field12_hit:=false
+	if world.has_method("flora_revision") and int(world.flora_revision())>=FIELD12_REVISION:
+		field12_sig=(FIELD12_POLICY+":"+id).sha256_text()
+		field12_hit=float(field12_sig.substr(0,8).hex_to_int())/4294967296.0<FIELD12_CHANCE
+	if not old_hit and not extra_hit and not vegetable_hit and not field12_hit:return {}
 	var pt:Array=world.from_global_meters(minf((float(x)+0.5)*CELL_M,side-0.5),minf((float(z)+0.5)*CELL_M,side-0.5))
 	if pt.size()!=2:return {}
 	var base:Dictionary=world.sample_base(float(pt[0]),float(pt[1]),180)
@@ -135,6 +169,9 @@ static func definition(world,id:String)->Dictionary:
 	if options.is_empty() and vegetable_hit:
 		options=_vegetable_options(base)
 		signature=vegetable_sig;policy=VEGETABLE_POLICY
+	if options.is_empty() and field12_hit:
+		options=_field12_options(base)
+		signature=field12_sig;policy=FIELD12_POLICY
 	if options.is_empty():return {}
 	var ix:=clampi(floori(float(signature.substr(8,8).hex_to_int())/4294967296.0*options.size()),0,options.size()-1)
 	var capacity:=1+clampi(floori(float(signature.substr(16,8).hex_to_int())/4294967296.0*4.0),0,3)

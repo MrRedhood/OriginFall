@@ -4,6 +4,7 @@ extends RefCounted
 ## teacher drawn from the uncommitted adult labor pool. Absence pauses study.
 const Research=preload("res://game/scripts/settlement_research.gd")
 const Camp=preload("res://game/scripts/settler_camp.gd")
+const Practical=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SCHEMA:=1
 const MAX_DAY:=40000000
 const MAX_RECORDS:=4096
@@ -126,6 +127,7 @@ func advance_day(day:int,survival,techs:Array,era:String,workers_already_used:in
 	var study_candidates:Dictionary={}
 	for q in queues:
 		for id in q:study_candidates[id]=true
+	var practical_history:Dictionary={}
 	for school in _schools(techs,era):
 		if pool.is_empty():break
 		var tier:=int(school.tier)
@@ -134,8 +136,15 @@ func advance_day(day:int,survival,techs:Array,era:String,workers_already_used:in
 		# Prefer adults not waiting on this school as teachers; no identity
 		# is allowed to occupy more than one teaching/learning labor slot.
 		var teacher:String=""
+		var eligible_teachers:Array=pool
+		if careers!=null and Practical.has(str(school.definition_id)):
+			eligible_teachers=[]
+			for id in pool:
+				if not practical_history.has(id):practical_history[id]=careers.profile(str(id)).get("work_history",{})
+				if Practical.mentor_eligible(str(school.definition_id),practical_history[id],day):eligible_teachers.append(id)
+			if eligible_teachers.is_empty():continue
 		var mentors:Array=[]
-		for id in pool:
+		for id in eligible_teachers:
 			if not study_candidates.has(id):mentors.append(id)
 		if careers!=null:
 			# Prefer an adult who has actually completed the applicable tier;
@@ -146,7 +155,7 @@ func advance_day(day:int,survival,techs:Array,era:String,workers_already_used:in
 				if TIERS[tier] in profile(str(id)).graduated:qualified.append(id)
 			teacher=careers.choose(qualified,"teacher",self)
 			if teacher.is_empty():teacher=careers.choose(mentors,"teacher",self)
-			if teacher.is_empty():teacher=careers.choose(pool,"teacher",self)
+			if teacher.is_empty():teacher=careers.choose(eligible_teachers,"teacher",self)
 			if teacher.is_empty():continue
 		else:
 			teacher=str(mentors[0]) if not mentors.is_empty() else str(pool[0])
@@ -181,6 +190,25 @@ func profile(entity_id:String)->Dictionary:
 		if int(record.graduated[i])>0:graduated.append(TIERS[i])
 		stages.append({"tier":TIERS[i],"label":LABELS[i],"attendance_days":int(record.days[i]),"required_days":_stage_days(i),"began_day":int(record.began[i]),"graduated_day":int(record.graduated[i])})
 	return {"entity_id":entity_id,"next_tier":TIERS[tier] if tier<TIERS.size() else "complete","graduated":graduated,"stages":stages,"last_attended":record.last_attended,"higher_study_willing":_willing(entity_id),"dropout_day":int(record.dropout_day),"resume_day":int(record.resume_day)}
+func validate_practical_mentors(careers)->bool:
+	# This checks the latest actual shift on restore. Grade history remains
+	# general education, not a specialization transcript. Old scenarios
+	# without any career authority intentionally retain ordinary schooling.
+	if careers==null:return true
+	for row in _staff:
+		var def_id:=str(row.definition_id)
+		if not Practical.has(def_id):continue
+		if not Practical.mentor_eligible(def_id,careers.profile(str(row.entity_id)).get("work_history",{}),last_day):return false
+		if _owner.has_method("get_instance"):
+			var building:Dictionary=_owner.get_instance(str(row.school_id));var def:Dictionary=_owner.definition(def_id)
+			if building.is_empty() or def.is_empty() or str(building.definition_id)!=def_id or int(building.created_day)>=last_day or int(building.stage_index)!=def.stages.size():return false
+	return true
+
+func practical_staffed_ids()->Array:
+	var out:Array=[]
+	for row in _staff:
+		if Practical.has(str(row.definition_id)):out.append(str(row.school_id))
+	return out
 func teacher_assignments()->Array:return _staff.duplicate(true)
 func view()->Dictionary:
 	var counts:Dictionary={}

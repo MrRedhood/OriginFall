@@ -19,7 +19,7 @@ func run()->void:
 	var profiles:=Profiles.new(catalog)
 	ck(not profiles._connections._loaded,"Connection index stays lazy until queried")
 	var world:=World.new()
-	ck(world.configure_virtual(20261230,1500000,3,11),"Actual virtual world configured")
+	ck(world.configure_virtual(20261230,1500000,4,12),"Actual virtual world configured")
 	var session:=Session.new()
 	ck(session.configure(world,catalog),"All current gameplay definitions configure")
 	profiles.construction_catalog=session.construction
@@ -52,7 +52,7 @@ func run()->void:
 	ck(profiles.inspect("CIT-SPC-000001-adolescent-female-01").gameplay_connection.kind=="living","Actual admitted citizen appearance")
 	ck(profiles.inspect("FAU-000006").gameplay_connection.kind=="living","Existing selected wildlife model")
 	ck(profiles.inspect("FAU-000001").gameplay_connection.kind=="reference","Unadmitted elephant does not become an entity")
-	for id in Roster.REV2_MODELS.keys()+Roster.REV3_MODELS.keys():
+	for id in Roster.REV2_MODELS.keys()+Roster.REV3_MODELS.keys()+Roster.REV4_MODELS.keys():
 		ck(profiles.inspect(id).gameplay_connection.kind=="living","Actual fresh roster admits "+str(id))
 	ck(profiles.inspect("FAU-000116").gameplay_connection.kind=="living","Revision1 starfish retained")
 	for crop in CropFarm.CROP_ASSETS:

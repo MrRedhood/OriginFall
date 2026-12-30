@@ -8,12 +8,12 @@ const MAX_CLUSTERS:=100
 const STEPS:=10
 # Exact form and germination fields from the existing lifecycle catalog, tested
 # against the source. Height/color below are illustrative game silhouettes.
-const PROFILE_FORM={"PLT-000070":["breadwheat",7],"PLT-000072":["barley",7],"PLT-000078":["maize",7],"PLT-000076":["millet",7],"PLT-000079":["quinoa",7],"PLT-000080":["buckwheat",7],"PLT-000084":["chickpea",7],"PLT-000083":["lentil",7],"PLT-000087":["soy",7],"PLT-000075":["rice",7],"PLT-000135":["sugarcane",10],"PLT-000139":["cotton_white_boll",7],"PLT-000137":["flax_blue_flower",7],"CRP-000178":["sunflower",7],"CRP-000184":["mustard",7],"PLT-000068":["einkorn",7],"PLT-000069":["emmer",7],"PLT-000071":["durum",7],"PLT-000073":["rye",7],"PLT-000074":["oats",7],"PLT-000077":["sorghum",7],"PLT-000081":["teff",7],"PLT-000082":["amaranth",7],"PLT-000085":["pea",7],"PLT-000086":["fava",7],"PLT-000088":["kidney",7],"PLT-000089":["blackbean",7],"PLT-000090":["mung",7],"PLT-000091":["cowpea",7],"PLT-000092":["pigeonpea",7],"PLT-000093":["peanut",7],"CRP-000149":["spelt",7],"CRP-000150":["pearl_millet",7],"CRP-000151":["finger_millet",7],"CRP-000152":["black_gram",7],"CRP-000154":["adzuki",7],"CRP-000179":["rapeseed",7],"CRP-000180":["sesame",7],"CRP-000181":["safflower",7],"PLT-000094":["potato",7],"PLT-000104":["garlic",7],"PLT-000227":["ginger",10],"PLT-000098":["carrot",7],"PLT-000099":["turnip",7],"PLT-000100":["beet",7],"PLT-000102":["radish",7],"PLT-000103":["onion",7],"PLT-000106":["cabbage",7],"PLT-000108":["lettuce",7],"PLT-000109":["cucumber",7],"PLT-000110":["pumpkin",7],"PLT-000112":["tomato",7],"PLT-000113":["eggplant",7],"PLT-000115":["spinach",7]}
-const VEGETABLE_LEAVES:=["potato","garlic","ginger","carrot","turnip","beet","radish","onion","cabbage","lettuce","spinach"]
-const VEGETABLE_FRUITS:=["cucumber","pumpkin","tomato","eggplant"]
-const LEGUMES:=["chickpea","lentil","soy","pea","fava","kidney","blackbean","mung","cowpea","pigeonpea","peanut","black_gram","adzuki"]
-const BLOOM:=["sunflower","mustard","rapeseed","sesame","safflower","flax_blue_flower","cotton_white_boll","buckwheat"]
-const TALL:=["maize","sugarcane","sorghum","pearl_millet"]
+const PROFILE_FORM={"PLT-000070":["breadwheat",7],"PLT-000072":["barley",7],"PLT-000078":["maize",7],"PLT-000076":["millet",7],"PLT-000079":["quinoa",7],"PLT-000080":["buckwheat",7],"PLT-000084":["chickpea",7],"PLT-000083":["lentil",7],"PLT-000087":["soy",7],"PLT-000075":["rice",7],"PLT-000135":["sugarcane",10],"PLT-000139":["cotton_white_boll",7],"PLT-000137":["flax_blue_flower",7],"CRP-000178":["sunflower",7],"CRP-000184":["mustard",7],"PLT-000068":["einkorn",7],"PLT-000069":["emmer",7],"PLT-000071":["durum",7],"PLT-000073":["rye",7],"PLT-000074":["oats",7],"PLT-000077":["sorghum",7],"PLT-000081":["teff",7],"PLT-000082":["amaranth",7],"PLT-000085":["pea",7],"PLT-000086":["fava",7],"PLT-000088":["kidney",7],"PLT-000089":["blackbean",7],"PLT-000090":["mung",7],"PLT-000091":["cowpea",7],"PLT-000092":["pigeonpea",7],"PLT-000093":["peanut",7],"CRP-000149":["spelt",7],"CRP-000150":["pearl_millet",7],"CRP-000151":["finger_millet",7],"CRP-000152":["black_gram",7],"CRP-000154":["adzuki",7],"CRP-000179":["rapeseed",7],"CRP-000180":["sesame",7],"CRP-000181":["safflower",7],"PLT-000094":["potato",7],"PLT-000104":["garlic",7],"PLT-000227":["ginger",10],"PLT-000098":["carrot",7],"PLT-000099":["turnip",7],"PLT-000100":["beet",7],"PLT-000102":["radish",7],"PLT-000103":["onion",7],"PLT-000106":["cabbage",7],"PLT-000108":["lettuce",7],"PLT-000109":["cucumber",7],"PLT-000110":["pumpkin",7],"PLT-000112":["tomato",7],"PLT-000113":["eggplant",7],"PLT-000115":["spinach",7],"PLT-000095":["sweetpotato",7],"PLT-000096":["cassava",10],"PLT-000097":["yam",10],"PLT-000101":["parsnip",7],"PLT-000105":["leek",7],"PLT-000107":["kale",7],"PLT-000111":["squash",7],"PLT-000114":["okra",7],"PLT-000136":["sugar_beet_rosette",10],"PLT-000131":["pineapple",10],"PLT-000228":["turmeric",10],"PLT-000229":["saffron_crocus",10],"PLT-000233":["coriander",10],"PLT-000235":["dill",10],"CRP-000153":["lupin",7],"CRP-000191":["vetiver",10]}
+const VEGETABLE_LEAVES:=["potato","garlic","ginger","carrot","turnip","beet","radish","onion","cabbage","lettuce","spinach","sweetpotato","cassava","yam","parsnip","leek","kale","sugar_beet_rosette","turmeric","pineapple"]
+const VEGETABLE_FRUITS:=["cucumber","pumpkin","tomato","eggplant","squash","okra"]
+const LEGUMES:=["chickpea","lentil","soy","pea","fava","kidney","blackbean","mung","cowpea","pigeonpea","peanut","black_gram","adzuki","lupin"]
+const BLOOM:=["sunflower","mustard","rapeseed","sesame","safflower","flax_blue_flower","cotton_white_boll","buckwheat","saffron_crocus","coriander","dill"]
+const TALL:=["maize","sugarcane","sorghum","pearl_millet","vetiver"]
 
 static func from_owner(farms,field_id:String)->Dictionary:
 	if farms==null or not farms.valid:return {}
@@ -79,12 +79,14 @@ static func _cluster(st:SurfaceTool,p:Vector3,form:String,height:float,width:flo
 		var color:=Color("#6d934b")
 		if ripe and form=="tomato":color=Color("#d45f49")
 		elif ripe and form=="eggplant":color=Color("#68426f")
-		elif ripe and form=="pumpkin":color=Color("#ad753e")
+		elif ripe and form in ["pumpkin","squash"]:color=Color("#ad753e")
+		elif ripe and form=="pineapple":color=Color("#c4a04b")
 		var crown_position:=p+Vector3.UP*height*(.45 if form in VEGETABLE_FRUITS else .7)
 		_diamond(st,crown_position,width*.8,height*.15,color)
 		return
 	var crown:=Color("#d4ac55") if ripe else Color("#8fa74c")
-	if legume:crown=Color("#779d47")
+	if form=="saffron_crocus":crown=Color("#8f76be") if ripe else green
+	elif legume:crown=Color("#779d47")
 	elif form=="cotton_white_boll":crown=Color("#f0e6cf") if ripe else green
 	elif form=="flax_blue_flower":crown=Color("#7e8fcc") if ripe else green
 	elif form in ["sunflower","mustard","rapeseed"]:crown=Color("#e5ba43") if ripe else green

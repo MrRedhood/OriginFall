@@ -1,0 +1,685 @@
+{
+  "schema": 1,
+  "policy": "exact_authored_city_stock_icon_cells_rev11",
+  "cohort": "WEA",
+  "target": "assets/icons/wearables/city_apparel_stock_001.png",
+  "sha256": "6acf46b475e5567e52a2afe5d2f20033575bc1a2b62ee7b51748698a451c5ec8",
+  "bytes": 218193,
+  "dimensions": [
+    1024,
+    512
+  ],
+  "sources": {
+    "assets/icons/wearables/priority_footwear_001_010_icons.png": {
+      "sha256": "451993aa87d65c211014404fcf4b47e84d8f6d6c2a78cc8ac3c135a7f3412cf8",
+      "qa_path": "assets/qa/priority_footwear_001_010_manifest.json",
+      "qa_sha256": "feeb3b8f77b76bbc9f76e22061659e86b5f20315d76108bdf21c80f2c51e858a",
+      "icon_layout_path": "assets/icons/wearables/priority_footwear_001_010_icons.json",
+      "icon_layout_sha256": "9e8fac089aee908caf85501130e9cdaf239192da117eb5b2b085b4c4e491b23a",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    "assets/icons/wearables/priority_footwear_021_030_icons.png": {
+      "sha256": "0aaa6e29240132874798935d50c015f39395529b48c697faba044805f5c0ee23",
+      "qa_path": "assets/qa/priority_footwear_021_030_manifest.json",
+      "qa_sha256": "263bea4cc2d5f94b6c3978d2da7faf0c20ea1b2c960a57764ed9dde9c5391d67",
+      "icon_layout_path": "assets/icons/wearables/priority_footwear_021_030_icons.json",
+      "icon_layout_sha256": "2141722456e2d305a1c9ef564d689c8b03c1956ae8f15f4ddfc483e1a905c5ab",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    "assets/icons/wearables/priority_apparel_041_050_icons.png": {
+      "sha256": "7ce2ccf4729e8294d95f173cd8420fc6c16fe0993b8654d22854d5bb06b83d8b",
+      "qa_path": "assets/qa/priority_apparel_041_050_manifest.json",
+      "qa_sha256": "8c3144639c568397a3cc28a171e42423bba575b85fbcaa144994d33e5c502386",
+      "icon_layout_path": "assets/icons/wearables/priority_apparel_041_050_icons.json",
+      "icon_layout_sha256": "ee8baf08fb310229411d8f180f4a8295a7ea0ad94ec680fc493b88ba80f71602",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    "assets/icons/wearables/priority_apparel_051_060_icons.png": {
+      "sha256": "82aa5f7b2a5c587db109bf5a742d66a360a347ca8e91c60067cdfb84b94b9d05",
+      "qa_path": "assets/qa/priority_apparel_051_060_manifest.json",
+      "qa_sha256": "7abb7431d6b972308f73a0f6d1db029f38a5122b2927be620f1a769607ced110",
+      "icon_layout_path": "assets/icons/wearables/priority_apparel_051_060_icons.json",
+      "icon_layout_sha256": "15e21ad93342c5dd58e3d875765442367041cd72def3e9671085c1b376d8c741",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    "assets/icons/wearables/priority_components_071_080_icons.png": {
+      "sha256": "a2c338a63e5db56ab264a4fba454673403ceb17e237d754af1802a67c9d60bc3",
+      "qa_path": "assets/qa/priority_components_071_080_manifest.json",
+      "qa_sha256": "5278e358bf97b193fcd0f62f441387e22bb06432fc8d57a6e10ed57dcde0ef2e",
+      "icon_layout_path": "assets/icons/wearables/priority_components_071_080_icons.json",
+      "icon_layout_sha256": "dfc189e002a788a701410f4a7244f524fe67bbd7bcfb6934f47f5d0ea390a9a6",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    "assets/icons/wearables/priority_components_081_090_icons.png": {
+      "sha256": "05a28383e30f7d426274c9e625a352d2eb7444edeccf2dd306edfd7db088f808",
+      "qa_path": "assets/qa/priority_components_081_090_manifest.json",
+      "qa_sha256": "9513de7691f15033c321a5eeb1fb4bba120ad475c9a678dad8bd53df70dc0d94",
+      "icon_layout_path": "assets/icons/wearables/priority_components_081_090_icons.json",
+      "icon_layout_sha256": "ff22184993b7575dfec4c3afef6fcf1180e8e06366a3d9548617920487ddaa30",
+      "dimensions": [
+        1024,
+        128
+      ]
+    },
+    "assets/icons/wearables/legacy_priority_wearables_108_117_icons.png": {
+      "sha256": "4c92e84290fa2f019c44791d5ff9c863e72276b62ff3220712220e3735822ca9",
+      "qa_path": "assets/qa/legacy_priority_wearables_108_117_manifest.json",
+      "qa_sha256": "2c4f5ca3310714b4c8f93357b7558c3012d349bf3365ca4922287078f223dc38",
+      "icon_layout_path": "assets/icons/wearables/legacy_priority_wearables_108_117_icons.json",
+      "icon_layout_sha256": "4f867792b8727137e58e242fb55a40e800dffe29a7769cae1dddf07c18cef93b",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    "assets/icons/wearables/legacy_priority_wearables_118_127_icons.png": {
+      "sha256": "daba1cb6da74d07ee79a82632913d69c82f68002d2a71c181871f695a1e99185",
+      "qa_path": "assets/qa/legacy_priority_wearables_118_127_manifest.json",
+      "qa_sha256": "d6872b04a8aefc3dca180fdc9d8fc7cb8a8101cda99257272d88d57fcde6e2c2",
+      "icon_layout_path": "assets/icons/wearables/legacy_priority_wearables_118_127_icons.json",
+      "icon_layout_sha256": "d68631685693eb2fdb1eebdc7a9ef7280f8522d2448c009dd77428502309b2c1",
+      "dimensions": [
+        1024,
+        256
+      ]
+    },
+    "assets/icons/wearables/legacy_priority_wearables_128_137_icons.png": {
+      "sha256": "660af735bd13a0b7c049b77612fa94dfa79dd958dcdef0bc98ddd3ba35ae37e7",
+      "qa_path": "assets/qa/legacy_priority_wearables_128_137_manifest.json",
+      "qa_sha256": "d6a6b11623e00090318547a49b8b102e338f19ffdb2dde1d5fb2b51914e419e3",
+      "icon_layout_path": "assets/icons/wearables/legacy_priority_wearables_128_137_icons.json",
+      "icon_layout_sha256": "f35173082ca25c5bcc39422cd7ccfa76eefae8a95df7a9b96b47a32bfa47791d",
+      "dimensions": [
+        1024,
+        256
+      ]
+    }
+  },
+  "cells": [
+    {
+      "asset_id": "WEA-000001",
+      "resource_id": "apparel_barefoot_wrap_and_footcloth",
+      "name": "Barefoot wrap and footcloth",
+      "source_png": "assets/icons/wearables/priority_footwear_001_010_icons.png",
+      "source_rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "c5a7b34206c2aeebfb01dda7b9bb534f69565936a5ded77c969b59cef8b70891"
+    },
+    {
+      "asset_id": "WEA-000002",
+      "resource_id": "apparel_woven_grass_sandals",
+      "name": "Woven grass sandals",
+      "source_png": "assets/icons/wearables/priority_footwear_001_010_icons.png",
+      "source_rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "b77907261b374b8f7004faecba14e07e9b41d4c7e543db7290a84237f3038ae6"
+    },
+    {
+      "asset_id": "WEA-000003",
+      "resource_id": "apparel_bark_sandals",
+      "name": "Bark sandals",
+      "source_png": "assets/icons/wearables/priority_footwear_001_010_icons.png",
+      "source_rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "af9de99c81bd33dc2790e193aa08db7ef377663a3a8bf8f35a45d8625c119954"
+    },
+    {
+      "asset_id": "WEA-000030",
+      "resource_id": "apparel_infant_soft_booties",
+      "name": "Infant soft booties",
+      "source_png": "assets/icons/wearables/priority_footwear_021_030_icons.png",
+      "source_rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "target_rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "8ae68ce715aa3c81e9cd7e8accf81a37c97313f1202e7f80b4f696759545b0e4"
+    },
+    {
+      "asset_id": "WEA-000041",
+      "resource_id": "apparel_cotton_socks",
+      "name": "Cotton socks",
+      "source_png": "assets/icons/wearables/priority_apparel_041_050_icons.png",
+      "source_rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "861358137aa7e2c697855815a5d24392e5f7388e9efffd9325f295425a798dc6"
+    },
+    {
+      "asset_id": "WEA-000052",
+      "resource_id": "apparel_cotton_tunic",
+      "name": "Cotton tunic",
+      "source_png": "assets/icons/wearables/priority_apparel_051_060_icons.png",
+      "source_rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "8be8dc6c23cd06635a8d3bbf9f38bed9f25f9011e29a361ea56f2dded0b71a0e"
+    },
+    {
+      "asset_id": "WEA-000053",
+      "resource_id": "apparel_linen_shirt",
+      "name": "Linen shirt",
+      "source_png": "assets/icons/wearables/priority_apparel_051_060_icons.png",
+      "source_rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "3dea2c1ceb5fc53177f20bafaad7e1ee6a961f14664d1d96fa7b50b71db44ce4"
+    },
+    {
+      "asset_id": "WEA-000055",
+      "resource_id": "apparel_cotton_saree",
+      "name": "Cotton saree",
+      "source_png": "assets/icons/wearables/priority_apparel_051_060_icons.png",
+      "source_rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        896,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "46eba8fac0f2fefa9f8a2eb33b00701f7412637fa5e3c9cfb6b3bf56275eb2b3"
+    },
+    {
+      "asset_id": "WEA-000057",
+      "resource_id": "apparel_dhoti_garment",
+      "name": "Dhoti garment",
+      "source_png": "assets/icons/wearables/priority_apparel_051_060_icons.png",
+      "source_rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "1a7d707f3b01fc5510617b829ea62341b8175942ce7323f81bbb02e81c8864c4"
+    },
+    {
+      "asset_id": "WEA-000058",
+      "resource_id": "apparel_salwar_kameez_set",
+      "name": "Salwar kameez set",
+      "source_png": "assets/icons/wearables/priority_apparel_051_060_icons.png",
+      "source_rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "79fd9b844826f10348515dff3d23fbbfe99bb40f0090cb887763dfb1caf64865"
+    },
+    {
+      "asset_id": "WEA-000059",
+      "resource_id": "apparel_headscarf_and_shawl",
+      "name": "Headscarf and shawl",
+      "source_png": "assets/icons/wearables/priority_apparel_051_060_icons.png",
+      "source_rect": [
+        896,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "5a685695d1bd89d107e159863494aee7f0b4a53684a89f8138bdc89e53d0c5ba"
+    },
+    {
+      "asset_id": "WEA-000060",
+      "resource_id": "apparel_turban_wrap",
+      "name": "Turban wrap",
+      "source_png": "assets/icons/wearables/priority_apparel_051_060_icons.png",
+      "source_rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "target_rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "ff0ad5113b533d70b9a87aadd0abc489578c9e6df182953b2efe68a4c1837b91"
+    },
+    {
+      "asset_id": "WEA-000076",
+      "resource_id": "apparel_cotton_canvas_roll",
+      "name": "Cotton canvas roll",
+      "source_png": "assets/icons/wearables/priority_components_071_080_icons.png",
+      "source_rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        512,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "a6465a4155fa8163c5d4287538e81cab895080b62a366152b4574f01e7e15ab1"
+    },
+    {
+      "asset_id": "WEA-000083",
+      "resource_id": "apparel_shoe_lace_spool",
+      "name": "Shoe lace spool",
+      "source_png": "assets/icons/wearables/priority_components_081_090_icons.png",
+      "source_rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        640,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "21262f4ca1f781985e8aca2f363026b9dde34fec942d698872dd6f5caae59dd3"
+    },
+    {
+      "asset_id": "WEA-000086",
+      "resource_id": "apparel_sewing_thread_spool",
+      "name": "Sewing thread spool",
+      "source_png": "assets/icons/wearables/priority_components_081_090_icons.png",
+      "source_rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        768,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "f7b5837a00411950bbf7b4b2ca0e5d089c10e1cd413bf9ab414a210c2427383b"
+    },
+    {
+      "asset_id": "WEA-000108",
+      "resource_id": "apparel_raw_hide_shoulder_wrap",
+      "name": "Raw hide shoulder wrap",
+      "source_png": "assets/icons/wearables/legacy_priority_wearables_108_117_icons.png",
+      "source_rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        896,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "b01f0d57fceb22e39d0940c38a78da6f96e9ea7e1664fa80e51c4af167ee4bfb"
+    },
+    {
+      "asset_id": "WEA-000109",
+      "resource_id": "apparel_scraped_fur_winter_cloak",
+      "name": "Scraped fur winter cloak",
+      "source_png": "assets/icons/wearables/legacy_priority_wearables_108_117_icons.png",
+      "source_rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "5164420cab63e9d71514963795229c3476861cd28f864c2f796b5ba37c33bf72"
+    },
+    {
+      "asset_id": "WEA-000110",
+      "resource_id": "apparel_hide_waist_covering",
+      "name": "Hide waist covering",
+      "source_png": "assets/icons/wearables/legacy_priority_wearables_108_117_icons.png",
+      "source_rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "55162c82f2fa3753b9c498343575bfdbb94e4b0b25e13941a8d179a055c2fbf3"
+    },
+    {
+      "asset_id": "WEA-000111",
+      "resource_id": "apparel_woven_grass_rain_cape",
+      "name": "Woven grass rain cape",
+      "source_png": "assets/icons/wearables/legacy_priority_wearables_108_117_icons.png",
+      "source_rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "5512a2a7377bcf34398600947d6072cb6443592807c6404fd69070ecda9abf40"
+    },
+    {
+      "asset_id": "WEA-000116",
+      "resource_id": "apparel_fur_lined_sleeping_mantle",
+      "name": "Fur-lined sleeping mantle",
+      "source_png": "assets/icons/wearables/legacy_priority_wearables_108_117_icons.png",
+      "source_rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "target_rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "4086e8e7ab064496e4b68e863c5263d895278f2d7c0e159808a8a7fb3f4aad40"
+    },
+    {
+      "asset_id": "WEA-000118",
+      "resource_id": "apparel_early_woven_loincloth",
+      "name": "Early woven loincloth",
+      "source_png": "assets/icons/wearables/legacy_priority_wearables_118_127_icons.png",
+      "source_rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        512,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "7e3521241eb42c5c222d169eb8b269c304e05af941544f96f8a53a79e164f75e"
+    },
+    {
+      "asset_id": "WEA-000124",
+      "resource_id": "apparel_wrapped_skirt",
+      "name": "Wrapped skirt",
+      "source_png": "assets/icons/wearables/legacy_priority_wearables_118_127_icons.png",
+      "source_rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        640,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "d12c6297254550c5bd6a2296b78c0c207a3d28e5ccb53b1aae7927f7b361f802"
+    },
+    {
+      "asset_id": "WEA-000126",
+      "resource_id": "apparel_cotton_dress",
+      "name": "Cotton dress",
+      "source_png": "assets/icons/wearables/legacy_priority_wearables_118_127_icons.png",
+      "source_rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "target_rect": [
+        768,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "3fd81d4eaeca3b429aaf85899cc7e3c9a0696766fc67b46223f045adf3fdf320"
+    },
+    {
+      "asset_id": "WEA-000128",
+      "resource_id": "apparel_work_overalls",
+      "name": "Work overalls",
+      "source_png": "assets/icons/wearables/legacy_priority_wearables_128_137_icons.png",
+      "source_rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        896,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "3fc423ba6864d47a0297992a75186e84844add77c25a2bac1c218a96e39ae34a"
+    },
+    {
+      "asset_id": "WEA-000129",
+      "resource_id": "apparel_formal_robe",
+      "name": "Formal robe",
+      "source_png": "assets/icons/wearables/legacy_priority_wearables_128_137_icons.png",
+      "source_rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "407982444a33624c46d4c4b51807d45d00eb20ab38472715d1ba5c45f62d22ee"
+    },
+    {
+      "asset_id": "WEA-000130",
+      "resource_id": "apparel_tailored_jacket",
+      "name": "Tailored jacket",
+      "source_png": "assets/icons/wearables/legacy_priority_wearables_128_137_icons.png",
+      "source_rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "890843c9173c41b31c5aa8e29be01969a72f57908fe4736ec047d2b71366cbc1"
+    },
+    {
+      "asset_id": "WEA-000131",
+      "resource_id": "apparel_children_s_growth_adjustable_outfit",
+      "name": "Children’s growth-adjustable outfit",
+      "source_png": "assets/icons/wearables/legacy_priority_wearables_128_137_icons.png",
+      "source_rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "209368e0d3a0eb31fa1790f9c6e93c2d4e8be9323596a294c5ae14fb05f76472"
+    },
+    {
+      "asset_id": "WEA-000132",
+      "resource_id": "apparel_maternity_adjustable_garment",
+      "name": "Maternity-adjustable garment",
+      "source_png": "assets/icons/wearables/legacy_priority_wearables_128_137_icons.png",
+      "source_rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "b5acf019d3bcc3a7536a095719991e82b690759b8066a23d033381c6e349fb1e"
+    },
+    {
+      "asset_id": "WEA-000134",
+      "resource_id": "apparel_breathable_summer_outfit",
+      "name": "Breathable summer outfit",
+      "source_png": "assets/icons/wearables/legacy_priority_wearables_128_137_icons.png",
+      "source_rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "target_rect": [
+        512,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "9975e33ef1a905e9889553a7ac3c285222e9dc380032f2e35993f4ed6a59c991"
+    },
+    {
+      "asset_id": "WEA-000136",
+      "resource_id": "apparel_modern_casual_shirt",
+      "name": "Modern casual shirt",
+      "source_png": "assets/icons/wearables/legacy_priority_wearables_128_137_icons.png",
+      "source_rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "target_rect": [
+        640,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "e3c176f428c7680cd80a18952093778f8b9c454a8682cc2d27a21cb9bd7944a3"
+    }
+  ]
+}

@@ -92,8 +92,17 @@ def build() -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--historical", action="store_true", help="Verify exact archived 683 fixture; never write it.")
     args = parser.parse_args()
     catalog = build()
+    if args.historical:
+        archived = ROOT / "tests/fixtures/production_catalog_683.json"
+        encoded = json.dumps(catalog, ensure_ascii=False, indent=2) + "\n"
+        assert archived.read_text() == encoded, archived
+        print("Exact 683 vegetable-and-care predecessor reproducible")
+        return
+    if (ROOT / "tests/fixtures/production_catalog_683.json").is_file() and not args.check:
+        raise ValueError("Active catalog has a successor; verify archived 683 with --historical")
     for name, body in [("production_catalog.json", catalog), ("production_dependency_report.json", catalog["dependency_report"])]:
         path = ROOT / "data" / name
         encoded = json.dumps(body, ensure_ascii=False, indent=2) + "\n"

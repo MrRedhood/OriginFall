@@ -1,0 +1,879 @@
+{
+  "resources": {
+    "apparel_barefoot_wrap_and_footcloth": {
+      "id": "apparel_barefoot_wrap_and_footcloth",
+      "name": "Barefoot wrap and footcloth",
+      "category": "Textile products",
+      "era": "Bronze Age",
+      "source": "Exact authored WEA-000001 apparel stock crafted at a compatible Leatherworking Workshop; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_001.md"
+    },
+    "apparel_woven_grass_sandals": {
+      "id": "apparel_woven_grass_sandals",
+      "name": "Woven grass sandals",
+      "category": "Textile products",
+      "era": "Stone Age",
+      "source": "Exact authored WEA-000002 apparel stock crafted at a compatible Basket Weaving Hut; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_001.md"
+    },
+    "apparel_bark_sandals": {
+      "id": "apparel_bark_sandals",
+      "name": "Bark sandals",
+      "category": "Textile products",
+      "era": "Stone Age",
+      "source": "Exact authored WEA-000003 apparel stock crafted at a compatible Basket Weaving Hut; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_001.md"
+    },
+    "apparel_infant_soft_booties": {
+      "id": "apparel_infant_soft_booties",
+      "name": "Infant soft booties",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000030 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_002_004.md"
+    },
+    "apparel_cotton_socks": {
+      "id": "apparel_cotton_socks",
+      "name": "Cotton socks",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000041 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "apparel_cotton_tunic": {
+      "id": "apparel_cotton_tunic",
+      "name": "Cotton tunic",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000052 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "apparel_linen_shirt": {
+      "id": "apparel_linen_shirt",
+      "name": "Linen shirt",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000053 apparel stock crafted at a compatible Flax Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "apparel_cotton_saree": {
+      "id": "apparel_cotton_saree",
+      "name": "Cotton saree",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000055 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "apparel_dhoti_garment": {
+      "id": "apparel_dhoti_garment",
+      "name": "Dhoti garment",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000057 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "apparel_salwar_kameez_set": {
+      "id": "apparel_salwar_kameez_set",
+      "name": "Salwar kameez set",
+      "category": "Textile products",
+      "era": "Classical",
+      "source": "Exact authored WEA-000058 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "apparel_headscarf_and_shawl": {
+      "id": "apparel_headscarf_and_shawl",
+      "name": "Headscarf and shawl",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000059 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "apparel_turban_wrap": {
+      "id": "apparel_turban_wrap",
+      "name": "Turban wrap",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000060 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "apparel_cotton_canvas_roll": {
+      "id": "apparel_cotton_canvas_roll",
+      "name": "Cotton canvas roll",
+      "category": "Textile products",
+      "era": "Bronze Age",
+      "source": "Exact authored WEA-000076 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "apparel_shoe_lace_spool": {
+      "id": "apparel_shoe_lace_spool",
+      "name": "Shoe lace spool",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000083 apparel stock crafted at a compatible Flax Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "apparel_sewing_thread_spool": {
+      "id": "apparel_sewing_thread_spool",
+      "name": "Sewing thread spool",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000086 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/priority_wearables_status_005_009.md"
+    },
+    "apparel_raw_hide_shoulder_wrap": {
+      "id": "apparel_raw_hide_shoulder_wrap",
+      "name": "Raw hide shoulder wrap",
+      "category": "Textile products",
+      "era": "Bronze Age",
+      "source": "Exact authored WEA-000108 apparel stock crafted at a compatible Leatherworking Workshop; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_scraped_fur_winter_cloak": {
+      "id": "apparel_scraped_fur_winter_cloak",
+      "name": "Scraped fur winter cloak",
+      "category": "Textile products",
+      "era": "Bronze Age",
+      "source": "Exact authored WEA-000109 apparel stock crafted at a compatible Leatherworking Workshop; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_hide_waist_covering": {
+      "id": "apparel_hide_waist_covering",
+      "name": "Hide waist covering",
+      "category": "Textile products",
+      "era": "Bronze Age",
+      "source": "Exact authored WEA-000110 apparel stock crafted at a compatible Leatherworking Workshop; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_woven_grass_rain_cape": {
+      "id": "apparel_woven_grass_rain_cape",
+      "name": "Woven grass rain cape",
+      "category": "Textile products",
+      "era": "Stone Age",
+      "source": "Exact authored WEA-000111 apparel stock crafted at a compatible Basket Weaving Hut; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_fur_lined_sleeping_mantle": {
+      "id": "apparel_fur_lined_sleeping_mantle",
+      "name": "Fur-lined sleeping mantle",
+      "category": "Textile products",
+      "era": "Bronze Age",
+      "source": "Exact authored WEA-000116 apparel stock crafted at a compatible Leatherworking Workshop; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_early_woven_loincloth": {
+      "id": "apparel_early_woven_loincloth",
+      "name": "Early woven loincloth",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000118 apparel stock crafted at a compatible Flax Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_wrapped_skirt": {
+      "id": "apparel_wrapped_skirt",
+      "name": "Wrapped skirt",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000124 apparel stock crafted at a compatible Flax Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_cotton_dress": {
+      "id": "apparel_cotton_dress",
+      "name": "Cotton dress",
+      "category": "Textile products",
+      "era": "Classical",
+      "source": "Exact authored WEA-000126 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_work_overalls": {
+      "id": "apparel_work_overalls",
+      "name": "Work overalls",
+      "category": "Textile products",
+      "era": "Industrial",
+      "source": "Exact authored WEA-000128 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_formal_robe": {
+      "id": "apparel_formal_robe",
+      "name": "Formal robe",
+      "category": "Textile products",
+      "era": "Classical",
+      "source": "Exact authored WEA-000129 apparel stock crafted at a compatible Flax Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_tailored_jacket": {
+      "id": "apparel_tailored_jacket",
+      "name": "Tailored jacket",
+      "category": "Textile products",
+      "era": "Industrial",
+      "source": "Exact authored WEA-000130 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_children_s_growth_adjustable_outfit": {
+      "id": "apparel_children_s_growth_adjustable_outfit",
+      "name": "Children’s growth-adjustable outfit",
+      "category": "Textile products",
+      "era": "Classical",
+      "source": "Exact authored WEA-000131 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_maternity_adjustable_garment": {
+      "id": "apparel_maternity_adjustable_garment",
+      "name": "Maternity-adjustable garment",
+      "category": "Textile products",
+      "era": "Classical",
+      "source": "Exact authored WEA-000132 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_breathable_summer_outfit": {
+      "id": "apparel_breathable_summer_outfit",
+      "name": "Breathable summer outfit",
+      "category": "Textile products",
+      "era": "Neolithic",
+      "source": "Exact authored WEA-000134 apparel stock crafted at a compatible Flax Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    },
+    "apparel_modern_casual_shirt": {
+      "id": "apparel_modern_casual_shirt",
+      "name": "Modern casual shirt",
+      "category": "Textile products",
+      "era": "Modern",
+      "source": "Exact authored WEA-000136 apparel stock crafted at a compatible Cotton Weaving Hall; no free garment or equipped entity.",
+      "acquisition": "Complete the exact named inventory recipe with finite owned materials, completed compatible workshop, knowledge and elapsed work. Game stock units are not measured garment dimensions or mass.",
+      "uses": "Distinct apparel inventory stock only. No equipping, clothing fit, carrying capacity, temperature insulation, safety certification, medical, combat or other protective effect is modeled by this item.",
+      "source_document": "docs/assets/legacy_priority_wearables_status.md"
+    }
+  },
+  "recipes": [
+    {
+      "id": "prepare_apparel_barefoot_wrap_and_footcloth",
+      "name": "Prepare Barefoot wrap and footcloth",
+      "inputs": {
+        "deer_hide": 2,
+        "linen_cloth": 3,
+        "rawhide_cord": 1
+      },
+      "outputs": {
+        "apparel_barefoot_wrap_and_footcloth": 1
+      },
+      "loss_units": 5,
+      "era": "Bronze Age",
+      "tech": "fiber.leather",
+      "workstation": "BLD-000095",
+      "min_hours": 6,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_woven_grass_sandals",
+      "name": "Prepare Woven grass sandals",
+      "inputs": {
+        "common_reed_fiber": 5,
+        "common_reed_thatch": 2
+      },
+      "outputs": {
+        "apparel_woven_grass_sandals": 1
+      },
+      "loss_units": 6,
+      "era": "Stone Age",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 4,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_bark_sandals",
+      "name": "Prepare Bark sandals",
+      "inputs": {
+        "oak_bark": 4,
+        "common_reed_fiber": 3
+      },
+      "outputs": {
+        "apparel_bark_sandals": 1
+      },
+      "loss_units": 6,
+      "era": "Stone Age",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_infant_soft_booties",
+      "name": "Prepare Infant soft booties",
+      "inputs": {
+        "cotton_cloth": 3,
+        "cotton_yarn": 2
+      },
+      "outputs": {
+        "apparel_infant_soft_booties": 1
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_cotton_socks",
+      "name": "Prepare Cotton socks",
+      "inputs": {
+        "cotton_yarn": 5
+      },
+      "outputs": {
+        "apparel_cotton_socks": 1
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_cotton_tunic",
+      "name": "Prepare Cotton tunic",
+      "inputs": {
+        "cotton_cloth": 6,
+        "cotton_yarn": 2
+      },
+      "outputs": {
+        "apparel_cotton_tunic": 1
+      },
+      "loss_units": 7,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 6,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_linen_shirt",
+      "name": "Prepare Linen shirt",
+      "inputs": {
+        "linen_cloth": 6,
+        "flax_yarn": 2
+      },
+      "outputs": {
+        "apparel_linen_shirt": 1
+      },
+      "loss_units": 7,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000421",
+      "min_hours": 6,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_cotton_saree",
+      "name": "Prepare Cotton saree",
+      "inputs": {
+        "cotton_cloth": 10,
+        "cotton_yarn": 2
+      },
+      "outputs": {
+        "apparel_cotton_saree": 1
+      },
+      "loss_units": 11,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 7,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_dhoti_garment",
+      "name": "Prepare Dhoti garment",
+      "inputs": {
+        "cotton_cloth": 7,
+        "cotton_yarn": 1
+      },
+      "outputs": {
+        "apparel_dhoti_garment": 1
+      },
+      "loss_units": 7,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_salwar_kameez_set",
+      "name": "Prepare Salwar kameez set",
+      "inputs": {
+        "cotton_cloth": 10,
+        "cotton_yarn": 3
+      },
+      "outputs": {
+        "apparel_salwar_kameez_set": 1
+      },
+      "loss_units": 12,
+      "era": "Classical",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 8,
+      "labor_hours": 7,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_headscarf_and_shawl",
+      "name": "Prepare Headscarf and shawl",
+      "inputs": {
+        "cotton_cloth": 7,
+        "cotton_yarn": 2
+      },
+      "outputs": {
+        "apparel_headscarf_and_shawl": 1
+      },
+      "loss_units": 8,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 6,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_turban_wrap",
+      "name": "Prepare Turban wrap",
+      "inputs": {
+        "cotton_cloth": 6,
+        "cotton_yarn": 1
+      },
+      "outputs": {
+        "apparel_turban_wrap": 1
+      },
+      "loss_units": 6,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 4,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_cotton_canvas_roll",
+      "name": "Prepare Cotton canvas roll",
+      "inputs": {
+        "cotton_yarn": 10
+      },
+      "outputs": {
+        "apparel_cotton_canvas_roll": 1
+      },
+      "loss_units": 9,
+      "era": "Bronze Age",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 7,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_shoe_lace_spool",
+      "name": "Prepare Shoe lace spool",
+      "inputs": {
+        "flax_yarn": 5
+      },
+      "outputs": {
+        "apparel_shoe_lace_spool": 1
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000421",
+      "min_hours": 4,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_sewing_thread_spool",
+      "name": "Prepare Sewing thread spool",
+      "inputs": {
+        "cotton_yarn": 5
+      },
+      "outputs": {
+        "apparel_sewing_thread_spool": 1
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 4,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_raw_hide_shoulder_wrap",
+      "name": "Prepare Raw hide shoulder wrap",
+      "inputs": {
+        "deer_hide": 5,
+        "deer_sinew": 1,
+        "rawhide_cord": 1
+      },
+      "outputs": {
+        "apparel_raw_hide_shoulder_wrap": 1
+      },
+      "loss_units": 6,
+      "era": "Bronze Age",
+      "tech": "fiber.leather",
+      "workstation": "BLD-000095",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_scraped_fur_winter_cloak",
+      "name": "Prepare Scraped fur winter cloak",
+      "inputs": {
+        "rabbit_pelt": 5,
+        "deer_hide": 4,
+        "deer_sinew": 2
+      },
+      "outputs": {
+        "apparel_scraped_fur_winter_cloak": 1
+      },
+      "loss_units": 10,
+      "era": "Bronze Age",
+      "tech": "fiber.leather",
+      "workstation": "BLD-000095",
+      "min_hours": 8,
+      "labor_hours": 7,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_hide_waist_covering",
+      "name": "Prepare Hide waist covering",
+      "inputs": {
+        "deer_hide": 4,
+        "rawhide_cord": 2
+      },
+      "outputs": {
+        "apparel_hide_waist_covering": 1
+      },
+      "loss_units": 5,
+      "era": "Bronze Age",
+      "tech": "fiber.leather",
+      "workstation": "BLD-000095",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_woven_grass_rain_cape",
+      "name": "Prepare Woven grass rain cape",
+      "inputs": {
+        "common_reed_thatch": 7,
+        "common_reed_fiber": 4
+      },
+      "outputs": {
+        "apparel_woven_grass_rain_cape": 1
+      },
+      "loss_units": 10,
+      "era": "Stone Age",
+      "tech": "fiber.prepare",
+      "workstation": "BLD-000118",
+      "min_hours": 6,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_fur_lined_sleeping_mantle",
+      "name": "Prepare Fur-lined sleeping mantle",
+      "inputs": {
+        "rabbit_pelt": 6,
+        "deer_hide": 4,
+        "deer_sinew": 2
+      },
+      "outputs": {
+        "apparel_fur_lined_sleeping_mantle": 1
+      },
+      "loss_units": 11,
+      "era": "Bronze Age",
+      "tech": "fiber.leather",
+      "workstation": "BLD-000095",
+      "min_hours": 9,
+      "labor_hours": 8,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_early_woven_loincloth",
+      "name": "Prepare Early woven loincloth",
+      "inputs": {
+        "linen_cloth": 4,
+        "flax_yarn": 1
+      },
+      "outputs": {
+        "apparel_early_woven_loincloth": 1
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000421",
+      "min_hours": 4,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_wrapped_skirt",
+      "name": "Prepare Wrapped skirt",
+      "inputs": {
+        "linen_cloth": 7,
+        "flax_yarn": 2
+      },
+      "outputs": {
+        "apparel_wrapped_skirt": 1
+      },
+      "loss_units": 8,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000421",
+      "min_hours": 6,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_cotton_dress",
+      "name": "Prepare Cotton dress",
+      "inputs": {
+        "cotton_cloth": 8,
+        "cotton_yarn": 2
+      },
+      "outputs": {
+        "apparel_cotton_dress": 1
+      },
+      "loss_units": 9,
+      "era": "Classical",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 7,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_work_overalls",
+      "name": "Prepare Work overalls",
+      "inputs": {
+        "cotton_cloth": 10,
+        "cotton_yarn": 3
+      },
+      "outputs": {
+        "apparel_work_overalls": 1
+      },
+      "loss_units": 12,
+      "era": "Industrial",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 8,
+      "labor_hours": 7,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_formal_robe",
+      "name": "Prepare Formal robe",
+      "inputs": {
+        "linen_cloth": 10,
+        "flax_yarn": 3
+      },
+      "outputs": {
+        "apparel_formal_robe": 1
+      },
+      "loss_units": 12,
+      "era": "Classical",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000421",
+      "min_hours": 9,
+      "labor_hours": 8,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_tailored_jacket",
+      "name": "Prepare Tailored jacket",
+      "inputs": {
+        "cotton_cloth": 8,
+        "linen_cloth": 2,
+        "cotton_yarn": 3
+      },
+      "outputs": {
+        "apparel_tailored_jacket": 1
+      },
+      "loss_units": 12,
+      "era": "Industrial",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 10,
+      "labor_hours": 9,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_children_s_growth_adjustable_outfit",
+      "name": "Prepare Children’s growth-adjustable outfit",
+      "inputs": {
+        "cotton_cloth": 6,
+        "cotton_yarn": 2
+      },
+      "outputs": {
+        "apparel_children_s_growth_adjustable_outfit": 1
+      },
+      "loss_units": 7,
+      "era": "Classical",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 7,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_maternity_adjustable_garment",
+      "name": "Prepare Maternity-adjustable garment",
+      "inputs": {
+        "cotton_cloth": 8,
+        "cotton_yarn": 2
+      },
+      "outputs": {
+        "apparel_maternity_adjustable_garment": 1
+      },
+      "loss_units": 9,
+      "era": "Classical",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 7,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_breathable_summer_outfit",
+      "name": "Prepare Breathable summer outfit",
+      "inputs": {
+        "linen_cloth": 6,
+        "flax_yarn": 2
+      },
+      "outputs": {
+        "apparel_breathable_summer_outfit": 1
+      },
+      "loss_units": 7,
+      "era": "Neolithic",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000421",
+      "min_hours": 6,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_apparel_modern_casual_shirt",
+      "name": "Prepare Modern casual shirt",
+      "inputs": {
+        "cotton_cloth": 6,
+        "cotton_yarn": 2
+      },
+      "outputs": {
+        "apparel_modern_casual_shirt": 1
+      },
+      "loss_units": 7,
+      "era": "Modern",
+      "tech": "fiber.weave",
+      "workstation": "BLD-000423",
+      "min_hours": 6,
+      "labor_hours": 5,
+      "max_workers": 2
+    }
+  ],
+  "visuals": {
+    "apparel_barefoot_wrap_and_footcloth": "WEA-000001",
+    "apparel_woven_grass_sandals": "WEA-000002",
+    "apparel_bark_sandals": "WEA-000003",
+    "apparel_infant_soft_booties": "WEA-000030",
+    "apparel_cotton_socks": "WEA-000041",
+    "apparel_cotton_tunic": "WEA-000052",
+    "apparel_linen_shirt": "WEA-000053",
+    "apparel_cotton_saree": "WEA-000055",
+    "apparel_dhoti_garment": "WEA-000057",
+    "apparel_salwar_kameez_set": "WEA-000058",
+    "apparel_headscarf_and_shawl": "WEA-000059",
+    "apparel_turban_wrap": "WEA-000060",
+    "apparel_cotton_canvas_roll": "WEA-000076",
+    "apparel_shoe_lace_spool": "WEA-000083",
+    "apparel_sewing_thread_spool": "WEA-000086",
+    "apparel_raw_hide_shoulder_wrap": "WEA-000108",
+    "apparel_scraped_fur_winter_cloak": "WEA-000109",
+    "apparel_hide_waist_covering": "WEA-000110",
+    "apparel_woven_grass_rain_cape": "WEA-000111",
+    "apparel_fur_lined_sleeping_mantle": "WEA-000116",
+    "apparel_early_woven_loincloth": "WEA-000118",
+    "apparel_wrapped_skirt": "WEA-000124",
+    "apparel_cotton_dress": "WEA-000126",
+    "apparel_work_overalls": "WEA-000128",
+    "apparel_formal_robe": "WEA-000129",
+    "apparel_tailored_jacket": "WEA-000130",
+    "apparel_children_s_growth_adjustable_outfit": "WEA-000131",
+    "apparel_maternity_adjustable_garment": "WEA-000132",
+    "apparel_breathable_summer_outfit": "WEA-000134",
+    "apparel_modern_casual_shirt": "WEA-000136"
+  }
+}

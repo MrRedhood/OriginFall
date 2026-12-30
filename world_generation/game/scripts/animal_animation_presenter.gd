@@ -150,7 +150,7 @@ func _load_v1_far_bindings() -> bool:
     var extra:Dictionary=_bindings.get(V1Roster.EXTENSION_ID,{})
     if extra.get("repository_path")==V1Roster.EXTENSION_SOURCE and extra.get("lods",[]).has(V1Roster.EXTENSION_ID+"_R2"):
         _v1_far_bindings[V1Roster.EXTENSION_ID]={"node":V1Roster.EXTENSION_ID+"_R2","triangles":V1Roster.EXTENSION_R2_TRIANGLES}
-    for id in V1Roster.REV2_MODELS.keys()+V1Roster.REV3_MODELS.keys():
+    for id in V1Roster.REV2_MODELS.keys()+V1Roster.REV3_MODELS.keys()+V1Roster.REV4_MODELS.keys():
         if not _v1_far_bindings.has(id):
             _last_error="Missing shared expansion static geometry: "+id
             _v1_far_bindings.clear()

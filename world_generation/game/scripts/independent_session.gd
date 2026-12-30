@@ -35,6 +35,7 @@ const PublicSafety=preload("res://game/scripts/city_public_safety.gd")
 const CityMoney=preload("res://game/scripts/city_citizen_money.gd")
 const Careers=preload("res://game/scripts/city_citizen_careers.gd")
 const Civic=preload("res://game/scripts/city_civic_services.gd")
+const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
 const Hygiene=preload("res://game/scripts/city_hygiene_care.gd")
 const Leisure=preload("res://game/scripts/city_communal_leisure.gd")
@@ -178,7 +179,7 @@ func configure(w,catalog_override=null)->bool:
 	# The V1 planar session opts into append-only exact housing variants.
 	if w.has_method("virtual_contract") and w.virtual_contract() in ["originfall.virtual_square.v1","originfall.virtual_square.v2"]:
 		definitions=preload("res://game/scripts/v1_variant_catalog.gd").expand(definitions)
-	if Tiles.enabled(w):definitions=HygieneCatalog.expand(Lights.expand(RawWaterCatalog.expand(RecipeVariants.expand(HaulCatalog.expand(CivicVariants.expand_leisure(SpecialStorage.expand(CivicVariants.expand(ExtraHousing.expand(Industry.expand(StorageBuildings.expand(TrainingBuildings.expand(SafetyBuildings.expand(Plots.expand(definitions))))))))))))))
+	if Tiles.enabled(w):definitions=PracticalSchool.expand(SpecialStorage.expand_late(HygieneCatalog.expand(Lights.expand(RawWaterCatalog.expand(RecipeVariants.expand(HaulCatalog.expand(CivicVariants.expand_leisure(SpecialStorage.expand(CivicVariants.expand(ExtraHousing.expand(Industry.expand(StorageBuildings.expand(TrainingBuildings.expand(SafetyBuildings.expand(Plots.expand(definitions))))))))))))))))
 	production=Production.new(catalog)
 	construction=Construction.new()
 	ready=construction.configure(world,production,definitions,0,2)
@@ -346,7 +347,7 @@ func synchronized(day:int)->bool:
 	return _base_synchronized(day) and (safety==null or safety.synchronized(day)) and (education==null or education.synchronized(day)) and (civic==null or civic.synchronized(day)) and (hygiene==null or hygiene.synchronized(day)) and (leisure==null or leisure.synchronized(day)) and (haul==null or haul.last_day==day) and (lighting==null or lighting.last_day==day) and (careers==null or careers.synchronized(day)) and (money==null or money.synchronized(day)) and (survival==null or survival.synchronized(day)) and (research==null or camp==null or research.last_day==day) and (quotas==null or quotas.settled(day))
 
 func research_view(category:String="All",offset:int=0,limit:int=80,search:String="",branch:String="")->Dictionary:
-	return research.query(construction,camp.rank,living_population(),category,offset,limit,search,branch) if research!=null and camp!=null and ready else {}
+	return research.query(construction,camp.rank,living_population(),category,offset,limit,search,branch,education.practical_staffed_ids() if education!=null else []) if research!=null and camp!=null and ready else {}
 
 func _already_spent_workers(day:int)->int:
 	if workday!=day:return 0
@@ -435,7 +436,7 @@ func _research_day(day:int)->void:
 	if lighting!=null and lighting.last_day!=day:
 		var result:Dictionary=lighting.advance_day(day)
 		if not result.ok:last_error=str(result.reason);return
-	research.advance_day(day,construction,living_population())
+	research.advance_day(day,construction,living_population(),education.practical_staffed_ids() if education!=null else [])
 
 func quota_view()->Array[Dictionary]:
 	return quotas.view() if quotas!=null and district==null and synchronized(construction.current_day()) else []
@@ -807,7 +808,7 @@ static func _payload_flora_revision(data:Dictionary,seed:int)->int:
 	if data.get("schema")==CULTIVATION_SCHEMA:
 		return flora if data.get("cultivation") is Dictionary and not data.cultivation.is_empty() else -1
 	if data.has("cultivation"):return -1
-	if flora in [WorldFlora.FLORA_SUPPLEMENTAL,WorldFlora.FLORA_WOODLAND,WorldFlora.FLORA_REGIONAL_TREES,WorldFlora.FLORA_WILD_STOCK,WorldFlora.FLORA_FOREST_STOCK,WorldFlora.FLORA_RAW_STOCK,WorldFlora.FLORA_FLOATING_STOCK,WorldFlora.FLORA_SEED_STOCK,WorldFlora.FLORA_WILD_EXPANSION,WorldFlora.FLORA_BOTANICAL_CLIPPING,WorldFlora.FLORA_VEGETABLE_SEEDS]:
+	if flora in [WorldFlora.FLORA_SUPPLEMENTAL,WorldFlora.FLORA_WOODLAND,WorldFlora.FLORA_REGIONAL_TREES,WorldFlora.FLORA_WILD_STOCK,WorldFlora.FLORA_FOREST_STOCK,WorldFlora.FLORA_RAW_STOCK,WorldFlora.FLORA_FLOATING_STOCK,WorldFlora.FLORA_SEED_STOCK,WorldFlora.FLORA_WILD_EXPANSION,WorldFlora.FLORA_BOTANICAL_CLIPPING,WorldFlora.FLORA_VEGETABLE_SEEDS,WorldFlora.FLORA_SPECIALTY_FIELDS]:
 		return flora if data.get("schema")==SUPPLEMENTAL_SCHEMA else -1
 	if flora==WorldFlora.FLORA_LEGACY and (data.get("schema")==LEGACY_SCHEMA or data.get("schema")==SCHEMA):return flora
 	return -1
@@ -1269,6 +1270,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 		next_careers=Careers.new(world,next_construction)
 		if not next_careers.restore(data.get("citizen_careers",{}),next_construction.current_day(),next_survival,next_education,next_safety,next_civic,next_stock,next_farms,next_ecology.hunting_state,next_water,next_haul,next_hygiene):return {}
 	elif data.has("citizen_careers"):return {}
+	if next_education!=null and not next_education.validate_practical_mentors(next_careers):return {}
 	if next_hygiene!=null and next_hygiene.last_day==next_construction.current_day():
 		var service_day:int=next_hygiene.last_day
 		var occupied_services:Array=next_careers.occupied_work_ids(service_day) if next_careers!=null else []
@@ -1329,7 +1331,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 						if not str(tech).begins_with("research."):continue
 						var family:String=str(tech).trim_prefix("research.")
 						if not next_research.purchased.has(family) or int(next_research.purchased[family])>int(record.demolition.day):return {}
-				if Plots.is_farm(str(record.definition_id)) or SafetyBuildings.has(str(record.definition_id)) or TrainingBuildings.has(str(record.definition_id)) or StorageBuildings.has(str(record.definition_id)) or ((Industry.has(str(record.definition_id)) or ExtraHousing.has(str(record.definition_id)) or CivicVariants.has(str(record.definition_id)) or SpecialStorage.has(str(record.definition_id)) or HaulCatalog.has(str(record.definition_id)) or RecipeVariants.has(str(record.definition_id)) or RawWaterCatalog.has(str(record.definition_id)) or Lights.has(str(record.definition_id)) or HygieneCatalog.has(str(record.definition_id))) and not next_construction.research_family(str(record.definition_id)).is_empty()):
+				if Plots.is_farm(str(record.definition_id)) or SafetyBuildings.has(str(record.definition_id)) or TrainingBuildings.has(str(record.definition_id)) or StorageBuildings.has(str(record.definition_id)) or ((Industry.has(str(record.definition_id)) or ExtraHousing.has(str(record.definition_id)) or CivicVariants.has(str(record.definition_id)) or SpecialStorage.has(str(record.definition_id)) or HaulCatalog.has(str(record.definition_id)) or RecipeVariants.has(str(record.definition_id)) or RawWaterCatalog.has(str(record.definition_id)) or Lights.has(str(record.definition_id)) or HygieneCatalog.has(str(record.definition_id)) or PracticalSchool.has(str(record.definition_id))) and not next_construction.research_family(str(record.definition_id)).is_empty()):
 					var gate:String=next_construction.research_family(str(record.definition_id))
 					if gate.is_empty() or not next_research.purchased.has(gate) or int(next_research.purchased[gate])>int(record.created_day) or "research."+gate not in record.accepted_techs:return {}
 	elif data.has("research"):return {}

@@ -33,7 +33,7 @@ func _build_ui()->void:
 	size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	add_theme_constant_override("separation",6)
 	var heading:=_label("Crop farms • fields and harvests");heading.add_theme_font_size_override("font_size",18)
-	_label("Build a researched farm, drag its footprint, then finish construction. Use owned seeds; free citizens work over game days. Crops grow only in suitable seasons and weather.")
+	_label("Build a researched farm, drag its footprint, then finish construction. Use owned seeds or other planting stock; free citizens work over game days. Crops grow only in suitable seasons and weather.")
 	field_choices=_picker();field_choices.item_selected.connect(_select_field)
 	details=_label("")
 	crop_choices=_picker();crop_choices.item_selected.connect(_select_crop)
@@ -89,10 +89,10 @@ func _select_crop(index:int)->void:
 	if index<0 or index>=crops.size():
 		selected_crop="";sow_button.disabled=true;crop_details.text="";return
 	var crop:Dictionary=crops[index];selected_crop=str(crop.id)
-	crop_details.text="%d owned planting units committed • %d suitable growth days\nSow: %s · Harvest: %s\nExpected raw harvest: %d %s"%[int(crop.seed_units),int(crop.growth_days),str(crop.sow_seasons),str(crop.harvest_seasons),int(crop.harvest_units),str(crop.output_name)]
+	crop_details.text="%d owned %s units committed • %d suitable growth days\nSow: %s · Harvest: %s\nExpected raw harvest: %d %s"%[int(crop.seed_units),str(crop.get("input_name","planting stock")),int(crop.growth_days),str(crop.sow_seasons),str(crop.harvest_seasons),int(crop.harvest_units),str(crop.output_name)]
 	var reason:=str(crop.get("reason",""))
 	if not reason.is_empty():crop_details.text+="\n"+reason
-	sow_button.text="Order sowing • %d seeds"%int(crop.seed_units)
+	sow_button.text="Order sowing • %d units"%int(crop.seed_units)
 	sow_button.disabled=not panel_ready or not bool(crop.get("sow_ready",false))
 func _act(cmd:Dictionary)->void:
 	if not panel_ready or not dispatch.is_valid() or selected_field.is_empty():return

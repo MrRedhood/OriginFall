@@ -2549,6 +2549,128 @@
           "budget": 200
         }
       ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb",
+      "derivative_path": "assets/runtime/v1/fauna/Wildlife_Terrestrial_037_001.glb",
+      "source_sha256": "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5",
+      "derivative_sha256": "d545cac89b2fef21a9c1600e01added161246b80f06a5110617405f20f5e19ee",
+      "bytes": 3989748,
+      "source_bytes": 3890764,
+      "models": [
+        {
+          "id": "FAU-000037",
+          "node": "FAU-000037_R2",
+          "triangles": 148,
+          "budget": 150,
+          "roster_revision": 4
+        },
+        {
+          "id": "FAU-000038",
+          "node": "FAU-000038_R2",
+          "triangles": 148,
+          "budget": 150,
+          "roster_revision": 4
+        },
+        {
+          "id": "FAU-000039",
+          "node": "FAU-000039_R2",
+          "triangles": 148,
+          "budget": 150,
+          "roster_revision": 4
+        },
+        {
+          "id": "FAU-000041",
+          "node": "FAU-000041_R2",
+          "triangles": 148,
+          "budget": 150,
+          "roster_revision": 4
+        },
+        {
+          "id": "FAU-000042",
+          "node": "FAU-000042_R2",
+          "triangles": 148,
+          "budget": 150,
+          "roster_revision": 4
+        },
+        {
+          "id": "FAU-000043",
+          "node": "FAU-000043_R2",
+          "triangles": 148,
+          "budget": 150,
+          "roster_revision": 4
+        },
+        {
+          "id": "FAU-000044",
+          "node": "FAU-000044_R2",
+          "triangles": 148,
+          "budget": 150,
+          "roster_revision": 4
+        },
+        {
+          "id": "FAU-000045",
+          "node": "FAU-000045_R2",
+          "triangles": 148,
+          "budget": 150,
+          "roster_revision": 4
+        },
+        {
+          "id": "FAU-000046",
+          "node": "FAU-000046_R2",
+          "triangles": 148,
+          "budget": 150,
+          "roster_revision": 4
+        },
+        {
+          "id": "FAU-000047",
+          "node": "FAU-000047_R2",
+          "triangles": 148,
+          "budget": 150,
+          "roster_revision": 4
+        },
+        {
+          "id": "FAU-000048",
+          "node": "FAU-000048_R2",
+          "triangles": 148,
+          "budget": 150,
+          "roster_revision": 4
+        },
+        {
+          "id": "FAU-000050",
+          "node": "FAU-000050_R2",
+          "triangles": 148,
+          "budget": 150,
+          "roster_revision": 4
+        },
+        {
+          "id": "FAU-000052",
+          "node": "FAU-000052_R2",
+          "triangles": 148,
+          "budget": 150,
+          "roster_revision": 4
+        },
+        {
+          "id": "FAU-000053",
+          "node": "FAU-000053_R2",
+          "triangles": 148,
+          "budget": 150,
+          "roster_revision": 4
+        },
+        {
+          "id": "FAU-000055",
+          "node": "FAU-000055_R2",
+          "triangles": 148,
+          "budget": 150,
+          "roster_revision": 4
+        },
+        {
+          "id": "FAU-000056",
+          "node": "FAU-000056_R2",
+          "triangles": 144,
+          "budget": 150,
+          "roster_revision": 4
+        }
+      ]
     }
   ]
 }

@@ -211,3 +211,68 @@ original citizen archetypes are nonhuman species and separate source packs.
 They cannot be falsely substituted as humans; actual approved independent
 species population authority and verified compact derivatives are still
 required.
+
+## Revision 4: one compact terrestrial shared pack
+
+Revision 4 extends the existing wildlife authority with 16 authored
+nonfictional models in the single existing terrestrial wildlife pack
+`Wildlife_Terrestrial_037_001.glb`. All currently approved individual
+habitat/lifecycle rules remain unchanged. The exact revision-4 digest is
+`dbc26da5a795e3ef46d4559c9770a9ed0029fed5003b1199bc83405478b9a29c`.
+All previous digests stay byte-for-byte unchanged; existing save payloads
+select revisions 0–3 before ecology initializes. Fresh V2 games can select
+revision 4. No conversion or silent new population in an old saved world.
+
+| Existing ID | Model | R1 tris | R2 tris | Habitat sites / actual normal spawned |
+|---|---|---:|---:|---:|
+| FAU-000037 | Komodo dragon | 456 | 148 | 370 / 3 |
+| FAU-000038 | Python | 456 | 148 | 370 / 1 |
+| FAU-000039 | Cobra | 456 | 148 | 370 / 2 |
+| FAU-000041 | Tortoise | 456 | 148 | 618 / 7 |
+| FAU-000042 | Frog | 453 | 148 | 207 / 1 |
+| FAU-000043 | Salamander | 456 | 148 | 207 / 1 |
+| FAU-000044 | Hedgehog | 432 | 148 | 1397 / 2 |
+| FAU-000045 | Porcupine | 436 | 148 | 618 / 6 |
+| FAU-000046 | Mole | 456 | 148 | 1397 / 1 |
+| FAU-000047 | Squirrel | 456 | 148 | 1397 / 2 |
+| FAU-000048 | Rat | 456 | 148 | 1397 / 2 |
+| FAU-000050 | Bat | 456 | 148 | 1397 / 1 |
+| FAU-000052 | Ant | 456 | 148 | 1397 / 3 |
+| FAU-000053 | Termite | 456 | 148 | 236 / 3 |
+| FAU-000055 | Dragonfly | 456 | 148 | 31 / 1 |
+| FAU-000056 | Earthworm | 340 | 144 | 1397 / 1 |
+
+Original canonical GLB: 3,890,764 bytes, SHA-256
+`282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5`.
+The existing Blender 4.3.2 pipeline prepares 15 compact 148-triangle R2
+meshes; the original 144-triangle earthworm R2 already passes. All 16 R2
+meshes have zero degenerate, bad skin and bad UV records. R0 and R1 remain
+original; R1 is unskinned and rendered as static MultiMesh in compact V2.
+Final texture-derivative GLB 3,989,748 bytes, SHA-256
+`d545cac89b2fef21a9c1600e01added161246b80f06a5110617405f20f5e19ee`.
+Both unchanged 1024×1024 PNG atlases (normal and alpha-capable albedo) pass
+the existing atlas-cap policy. No texture is silently replaced. Mobile
+runtime still applies the existing ETC2/mipmap policy.
+
+The separate exact revision-4 descriptor adds only this pack to the V1
+stage; the base manifest, archive inventory and old cohort digests remain
+historical and unchanged. Current V1 selected canonical pack bytes:
+246,879,352 → 250,770,116, 143 →144 packs (existing caps 300 MiB/240 packs).
+The actual staged geometry/texture payload increment is 3,989,748 bytes.
+The legacy/integrated staging already included the exact canonical original
+pack; it remains exactly one source in the 205-pack selection, and the
+existing integrated 421 MiB cap receives zero additional GLB bytes.
+No cache limit or pack preload was increased. Physical Android performance
+has not been measured.
+
+Actual Godot 4.8 verification: **3,510/3,510** across the same three seeded
+virtual worlds, normal patch activation of all 16 exact species, cohort
+snapshot round trips, revision0–4 digest equality and cross-revision
+atomic rejection. The actual final imported-pack renderer verified
+**547/547** R1/R2/R1 checks on all 42 extension identities. The explicit
+stage descriptor tests also prove exact pack eligibility, cap retention,
+legacy source preexistence, and failure for a tampered or missing descriptor.
+
+Revision 4: 62 selection IDs, 76 total lifecycle model IDs (66 original
+primary +10 dedicated juvenile). 90 original primary and 22 dedicated
+juvenile visuals remain outside the mobile roster.

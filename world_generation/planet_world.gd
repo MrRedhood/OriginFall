@@ -28,6 +28,7 @@ const FLORA_SEED_STOCK:=8
 const FLORA_WILD_EXPANSION:=9 # opt-in new virtual V2 worlds only
 const FLORA_BOTANICAL_CLIPPING:=10 # opt-in new V2 worlds only
 const FLORA_VEGETABLE_SEEDS:=11 # new V2 worlds; exact historical geography
+const FLORA_SPECIALTY_FIELDS:=12 # new V2 worlds; additional finite propagules
 const FLORA_CURRENT:=FLORA_SEED_STOCK
 const SUPPLEMENTAL_GEOGRAPHY_SCHEMA:=2
 var _flora_revision:=FLORA_LEGACY
@@ -35,6 +36,8 @@ var _flora_revision:=FLORA_LEGACY
 func flora_revision()->int:return _flora_revision
 
 static func flora_contract(revision:int)->String:
+	if revision==FLORA_SPECIALTY_FIELDS:
+		return JSON.stringify({"revision":12,"parent_contract":flora_contract(11),"seed_cache":preload("res://game/scripts/wild_seed_sites.gd").field12_contract()},"",true,true).sha256_text()
 	if revision==FLORA_VEGETABLE_SEEDS:
 		return JSON.stringify({"revision":11,"parent_contract":HabitatRules.supplemental_contract(10),"seed_cache":preload("res://game/scripts/wild_seed_sites.gd").vegetable_contract()},"",true,true).sha256_text()
 	return HabitatRules.supplemental_contract(revision) if revision in [FLORA_SUPPLEMENTAL,FLORA_WOODLAND,FLORA_REGIONAL_TREES,FLORA_WILD_STOCK,FLORA_FOREST_STOCK,FLORA_RAW_STOCK,FLORA_FLOATING_STOCK,FLORA_SEED_STOCK,FLORA_WILD_EXPANSION,FLORA_BOTANICAL_CLIPPING] else ""
@@ -45,13 +48,13 @@ static func saved_flora_revision(data:Dictionary,seed:int)->int:
 	if not data.has("flora_revision") and not data.has("flora_contract"):return FLORA_LEGACY
 	var value=data.get("flora_revision")
 	if typeof(value)!=TYPE_INT and typeof(value)!=TYPE_FLOAT:return -1
-	if value!=FLORA_SUPPLEMENTAL and value!=FLORA_WOODLAND and value!=FLORA_REGIONAL_TREES and value!=FLORA_WILD_STOCK and value!=FLORA_FOREST_STOCK and value!=FLORA_RAW_STOCK and value!=FLORA_FLOATING_STOCK and value!=FLORA_SEED_STOCK and value!=FLORA_WILD_EXPANSION and value!=FLORA_BOTANICAL_CLIPPING and value!=FLORA_VEGETABLE_SEEDS:return -1
+	if value!=FLORA_SUPPLEMENTAL and value!=FLORA_WOODLAND and value!=FLORA_REGIONAL_TREES and value!=FLORA_WILD_STOCK and value!=FLORA_FOREST_STOCK and value!=FLORA_RAW_STOCK and value!=FLORA_FLOATING_STOCK and value!=FLORA_SEED_STOCK and value!=FLORA_WILD_EXPANSION and value!=FLORA_BOTANICAL_CLIPPING and value!=FLORA_VEGETABLE_SEEDS and value!=FLORA_SPECIALTY_FIELDS:return -1
 	# The archived sphere's special reference seed must remain revision 0.
 	# New virtual worlds have their own exact geography contract, even when
 	# the user chooses the same numerical RNG seed.
 	var virtual_atlas:=("originfall.virtual_square.v1:%s"%str(seed)).sha256_text()
 	var virtual_atlas_v2:=("originfall.virtual_square.v2:%s"%str(seed)).sha256_text()
-	if value in [FLORA_WILD_EXPANSION,FLORA_BOTANICAL_CLIPPING,FLORA_VEGETABLE_SEEDS] and data.get("atlas")!=virtual_atlas_v2:return -1
+	if value in [FLORA_WILD_EXPANSION,FLORA_BOTANICAL_CLIPPING,FLORA_VEGETABLE_SEEDS,FLORA_SPECIALTY_FIELDS] and data.get("atlas")!=virtual_atlas_v2:return -1
 	if (seed==SEED and data.get("atlas") not in [virtual_atlas,virtual_atlas_v2]) or data.get("flora_contract")!=flora_contract(int(value)):return -1
 	return int(value)
 

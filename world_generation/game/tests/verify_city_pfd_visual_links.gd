@@ -14,7 +14,7 @@ func run()->void:
 	var visuals:=Visuals.new()
 	var spec:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(SPEC if FileAccess.file_exists(SPEC) else "res://tests/fixtures/city_prepared_dishes.json"))
 	check(spec.visuals.size()==28,"Exact reviewed dish cohort, no extra art aliases")
-	check(visuals.index.packs.size()==25,"One derivative atlas under icon pack cap")
+	check(visuals.index.packs.size()==27,"Three bounded exact derivative atlases under icon pack cap")
 	var used_rects:Dictionary={}
 	for rid in spec.visuals:
 		var id:String=spec.visuals[rid]
@@ -30,8 +30,8 @@ func run()->void:
 			check(icon.region==artwork.region and not used_rects.has(str(icon.region)) and visuals.resource_visual(rid).pack==DERIVATIVE,"Unique exact same derivative atlas region "+id)
 			used_rects[str(icon.region)]=true
 	check(used_rects.size()==28 and visuals.order.size()<=2,"All 28 cells distinct with bounded existing icon cache")
-	var absent:Dictionary=profiles.inspect("PFD-000002")
-	check(not absent.has("resource_id") and absent.recipes.is_empty() and absent.gameplay_connection.kind=="reference","Unimplemented rajma chawal remains reference without made-up stock")
+	var absent:Dictionary=profiles.inspect("PFD-000001")
+	check(not absent.has("resource_id") and absent.recipes.is_empty() and absent.gameplay_connection.kind=="reference","Unimplemented chole bhature remains reference without made-up stock")
 	var dish:="dish_plain_dosa";var asset:="PFD-000027"
 	var guide:=Guide.new(visuals);guide.asset_catalog=profiles;root.add_child(guide);guide.bind(catalog)
 	guide.bind_workshop(owner,stock,func():return {"camp":true,"day":owner.current_day(),"era":"Bronze Age","techs":["food.hearth"],"city_v2":true,"flora_revision":9})

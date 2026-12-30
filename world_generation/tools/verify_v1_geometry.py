@@ -15,6 +15,7 @@ from pathlib import Path
 from generate_v1_geometry import PLAN, OVERLAY, safe_rel, source_file, verify_result, load_json
 from normalize_v1_building_pivots import INTENTIONAL, model_hash, non_position_hash, center
 from v1_glb_geometry import GLB,digest
+from v1_stage_contract import read_core,FAUNA4_IDS,FAUNA4_SOURCE
 
 
 def require(ok, msg):
@@ -47,15 +48,16 @@ def main():
     require(len(packs)==len(overlay["packs"]),"duplicate overlay source paths")
     derivative_count,derivative_bytes=verify_result(geo,packs)
     manifest=load_json(root/"world_generation/game/data/v1_core_manifest.json")
-    core={p["repository_path"]:p for p in manifest["packs"]}
+    _,core=read_core(root/"world_generation")
     expected=set(p["path"] for p in plan["lods"])|set(p["repository_path"] for p in plan["buildings"])
-    require(expected=={p["repository_path"] for p in manifest["packs"] if p["kind"] in ("animal","vehicle","building")},"V1 geometry plan differs from active roster")
+    require(expected=={path for path,p in core.items() if p["kind"] in ("animal","vehicle","building")},"V1 geometry plan differs from active roster")
     source_checks=0
     lod_stats=[]
     shared_extension_geometry={}
     revision2_geometry={}
     revision2_expected={"FAU-000058","FAU-000059","FAU-000060","FAU-000066","FAU-000067","FAU-000096","FAU-000104","FAU-000114"}
     revision3_geometry={}
+    revision4_geometry={}
     revision3_expected={f"FAU-{n:06d}" for n in (57,63,64,65,70,71,72,74,98,99,100,105,107,108,112,113,123)}
     buildings=[]
     source_bytes=0
@@ -77,13 +79,16 @@ def main():
             rel=safe_rel(path,("assets","runtime"))
             source=source_file(root,rel)
             require(digest(source)==row["sha256"],f"Canonical LOD input changed {rel}")
-            extras2=set(row.get("v2_extra_ids",[]));extras3=set(row.get("v3_extra_ids",[]));extras=extras2|extras3
-            require(not extras & set(core[path]["ids"]) and not extras2 & extras3 and extras2<=revision2_expected and extras3<=revision3_expected and set(row["ids"])==set(core[path]["ids"])|extras,f"LOD roster ID mismatch {rel}")
-            require(not extras or path in ("assets/runtime/fauna/Wildlife_Aquatic_002.glb","assets/runtime/fauna/Wildlife_Avian_001.glb"),f"Unexpected extension pack {rel}")
+            extras2=set(row.get("v2_extra_ids",[]));extras3=set(row.get("v3_extra_ids",[]));extras4=set(row.get("v4_extra_ids",[]));extras=extras2|extras3|extras4
+            base=set(core[path]["ids"]) if core[path].get("roster_revision",0)!=4 else set()
+            require(not extras & base and not extras2 & extras3 and extras2<=revision2_expected and extras3<=revision3_expected and extras4<=FAUNA4_IDS and set(row["ids"])==base|extras,f"LOD roster ID mismatch {rel}")
+            require(not extras4 or path==FAUNA4_SOURCE and extras4==set(core[path]["ids"])==FAUNA4_IDS,f"Revision-4 pack roster mismatch {rel}")
+            require(not extras2|extras3 or path in ("assets/runtime/fauna/Wildlife_Aquatic_002.glb","assets/runtime/fauna/Wildlife_Avian_001.glb"),f"Unexpected extension pack {rel}")
             if extras:
                 declared2={x["id"] for x in packs[path]["models"] if x.get("roster_revision")==2}
                 declared3={x["id"] for x in packs[path]["models"] if x.get("roster_revision")==3}
-                require(declared2==extras2 and declared3==extras3,f"Shared expansion derivative role mismatch {rel}")
+                declared4={x["id"] for x in packs[path]["models"] if x.get("roster_revision")==4}
+                require(declared2==extras2 and declared3==extras3 and declared4==extras4,f"Shared expansion derivative role mismatch {rel}")
             original=GLB(source)
             derivative=packs.get(path)
             dst=geo/derivative["derivative_path"] if derivative else source
@@ -118,8 +123,8 @@ def main():
                 source_checks+=1
                 specs.append({"id":model_id,"node":model_id+"_R2","triangles":quality["triangles"],"budget":row["budget"],"skin":skin,"clips":clips})
                 if model_id in extras:
-                    report=revision2_geometry if model_id in extras2 else revision3_geometry
-                    expected_r2=149 if model_id in ("FAU-000064","FAU-000113") else 148
+                    report=revision2_geometry if model_id in extras2 else (revision3_geometry if model_id in extras3 else revision4_geometry)
+                    expected_r2=144 if model_id=="FAU-000056" else (149 if model_id in ("FAU-000064","FAU-000113") else 148)
                     require(model_id not in report and not skin and quality["triangles"]==expected_r2,f"Unexpected shared expansion role {model_id}")
                     r1=final.quality(final.mesh_node_id(model_id+"_R1"))
                     require(0<r1["triangles"]<=500 and r1["degenerate"]==r1["bad_skin_vertices"]==r1["bad_uv_accessors"]==0,f"Invalid shared expansion mid geometry {model_id}")
@@ -142,7 +147,7 @@ def main():
             shutil.copyfile(dst,target)
             staged[path]=dst
             case["packs"].append({"path":"res://assets/"+rel.name,"models":specs})
-        require(set(revision2_geometry)==revision2_expected and set(revision3_geometry)==revision3_expected,"Incomplete shared expansion geometry coverage")
+        require(set(revision2_geometry)==revision2_expected and set(revision3_geometry)==revision3_expected and set(revision4_geometry)==FAUNA4_IDS,"Incomplete shared expansion geometry coverage")
         for row in plan["buildings"]:
             path=row["repository_path"]
             rel=safe_rel(path,("assets","runtime","buildings"))
@@ -234,7 +239,7 @@ def main():
         log=run_godot(args.godot,legacy_project,env,"res://verify_legacy_fauna_lod_compatibility.gd")
         legacy_result=next((line for line in log.splitlines() if line.startswith("LEGACY_FAUNA_LOD_COMPAT_QA ")),None)
         require(legacy_result and "failures=0" in legacy_result,"Missing legacy fauna compatibility verification")
-        report={"schema":1,"baseline":plan["baseline"],"physical_device_verified":False,"environment":"Godot actual host headless importer and local presenter, not Android GPU/FPS","source_checks":source_checks,"derived_packs":derivative_count,"derived_bytes":derivative_bytes,"selected_source_bytes":source_bytes,"selected_final_bytes":final_bytes,"lod_models":lod_stats,"building_models":buildings,"godot_import":import_report,"presenter":presenter_result,"fauna_batches":batch_result,"fauna_lod_policy":policy_result,"shared_fauna_extension":extension_result,"shared_fauna_geometry":shared_extension_geometry,"revision2_fauna_geometry":revision2_geometry,"revision3_fauna_geometry":revision3_geometry,"legacy_fauna":legacy_result}
+        report={"schema":1,"baseline":plan["baseline"],"physical_device_verified":False,"environment":"Godot actual host headless importer and local presenter, not Android GPU/FPS","source_checks":source_checks,"derived_packs":derivative_count,"derived_bytes":derivative_bytes,"selected_source_bytes":source_bytes,"selected_final_bytes":final_bytes,"lod_models":lod_stats,"building_models":buildings,"godot_import":import_report,"presenter":presenter_result,"fauna_batches":batch_result,"fauna_lod_policy":policy_result,"shared_fauna_extension":extension_result,"shared_fauna_geometry":shared_extension_geometry,"revision2_fauna_geometry":revision2_geometry,"revision3_fauna_geometry":revision3_geometry,"revision4_fauna_geometry":revision4_geometry,"legacy_fauna":legacy_result}
         if args.report:
             args.report.parent.mkdir(parents=True,exist_ok=True);args.report.write_text(json.dumps(report,indent=2)+"\n")
         print(f"V1_GEOMETRY_VERIFIED source_checks={source_checks} lod_models={len(lod_stats)} buildings={len(buildings)} godot_checks={import_report['checks']} sampled_vertices={import_report['sampled_vertices']} failures=0")

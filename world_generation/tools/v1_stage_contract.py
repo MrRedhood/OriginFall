@@ -22,6 +22,11 @@ OVERLAY_PATHS = (
     Path("game/data/v1_geometry_overlay.json"),
     Path("game/data/v1_citizen_geometry_overlay.json"),
 )
+FAUNA4_PATH = Path("game/data/v4_fauna_pack.json")
+FAUNA4_IDS = {f"FAU-{n:06d}" for n in (37,38,39,41,42,43,44,45,46,47,48,50,52,53,55,56)}
+FAUNA4_SOURCE = "assets/runtime/fauna/Wildlife_Terrestrial_037_001.glb"
+FAUNA4_SHA256 = "282b2466534685beab9e98e811166c3c3205a817078bb535f9a434dda36013b5"
+FAUNA4_BYTES = 3890764
 MAX_V1_PACKS = 240
 MAX_V1_RAW_BYTES = 300 * 1024**2
 SHA_RE = re.compile(r"[a-f0-9]{64}")
@@ -86,9 +91,17 @@ def read_core(project):
     doc=read(project/CORE_PATH)
     if doc.get("schema")!=1 or not isinstance(doc.get("packs"),list) or not 0<len(doc["packs"])<=MAX_V1_PACKS:
         raise ValueError("Unsupported V1 core manifest")
+    rows=list(doc["packs"])
+    if (project/FAUNA4_PATH).is_file():
+        ext=read(project/FAUNA4_PATH)
+        pack=ext.get("pack",{})
+        if ext.get("schema")!=1 or ext.get("kind")!="v4_fauna_pack" or ext.get("roster_revision")!=4 or not isinstance(pack,dict) or pack.get("repository_path")!=FAUNA4_SOURCE or pack.get("sha256")!=FAUNA4_SHA256 or pack.get("bytes")!=FAUNA4_BYTES or pack.get("ids")!=sorted(FAUNA4_IDS) or pack.get("kind")!="animal" or pack.get("target")!="animal_assets/Wildlife_Terrestrial_037_001.glb":
+            raise ValueError("Invalid revision-4 fauna pack descriptor")
+        rows.append({**pack,"roster_revision":4})
+    if len(rows)>MAX_V1_PACKS:raise ValueError("V1 pack count exceeds bounded staging budget")
     out={}
     targets=set()
-    for row in doc["packs"]:
+    for row in rows:
         rp=source_path(row["repository_path"])
         tp=target_path(row["target"],rp)
         if row.get("runtime_path")!="res://"+tp.as_posix() or row.get("kind") not in SOURCE_KINDS:
@@ -101,7 +114,7 @@ def read_core(project):
         out[rp.as_posix()]={"repo_path":rp.as_posix(),"target":tp.as_posix(),
                             "sha256":digest(row["sha256"],"core source"),
                             "expected_bytes":count(row["bytes"],"source bytes"),
-                            "kind":row["kind"],"ids":row["ids"]}
+                            "kind":row["kind"],"ids":row["ids"],"roster_revision":row.get("roster_revision",0)}
     if sum(x["expected_bytes"] for x in out.values())>MAX_V1_RAW_BYTES:
         raise ValueError("V1 canonical pack bytes exceed bounded staging budget")
     return doc,out
