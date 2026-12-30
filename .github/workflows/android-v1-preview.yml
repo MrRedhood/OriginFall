@@ -55,6 +55,7 @@ jobs:
             /world_generation/game/tests/
             /world_generation/tests/verify_preview_map_probe_host.gd
             /world_generation/tests/fixtures/confirm_camp.gd
+            /world_generation/tests/fixtures/production_catalog_522.json
             /world_generation/character_qa/verify_citizen_v1_lod.gd
             /world_generation/tools/
             /assets_archive/v1_archive_index.json
