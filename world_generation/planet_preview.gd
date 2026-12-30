@@ -890,7 +890,7 @@ func _process(_delta:float)->void:
 	settler_refresh-=_delta
 	if worker==null and settler_view!=null and workshop!=null and workshop.ready and settler_refresh<=0:
 		settler_refresh=.35
-		settler_view.refresh(world,workshop.camp,workshop.construction,target,zoom,living.game_speed<=0,workshop.living_residents(),workshop.survival.workforce_residents() if workshop.survival!=null else null)
+		settler_view.refresh(world,workshop.camp,workshop.construction,target,zoom,living.game_speed<=0,workshop.living_residents(),workshop.survival.workforce_residents() if workshop.survival!=null else null,workshop.search_walks)
 	_update_vegetation_motion()
 	if worker!=null:
 		if not worker.is_alive():
