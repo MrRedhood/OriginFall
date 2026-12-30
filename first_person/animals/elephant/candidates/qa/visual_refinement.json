@@ -1,0 +1,9 @@
+{
+  "vertices": 113468,
+  "triangles": 226848,
+  "components": 22,
+  "max_displacement_m": 0.038161832839250565,
+  "bones": 21,
+  "actions": 15,
+  "atlas_px": 1024
+}

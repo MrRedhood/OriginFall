@@ -1,0 +1,19 @@
+{
+  "status": "weight transfer draft only; no visual upgrade or tested pose claim",
+  "vertices": 113468,
+  "triangles": 226848,
+  "bones": 21,
+  "actions": 15,
+  "components": 22,
+  "weight_sum_min": 0.9999998807907104,
+  "weight_sum_max": 1.0000001192092896,
+  "max_weight_influences": 4,
+  "nearest_distance_percentiles_m": [
+    1.4901161193847656e-08,
+    0.001258368429262191,
+    0.0039159168489277365,
+    0.004968631663359701,
+    0.0073037541657686245,
+    0.017498381435871124
+  ]
+}
