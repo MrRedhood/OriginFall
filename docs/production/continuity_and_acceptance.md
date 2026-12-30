@@ -49,3 +49,7 @@ Branch `fix/live-placement-tile-quote`, commit `03358ee6`. Updated `world_genera
 ## 2026-12-30 • Branch validation
 
 Started [coding and independent CI run 55](https://github.com/MrRedhood/OriginFall/actions/runs/52701207737) at `ebaf4572`. Branch concurrency separated from main in `.github/workflows/coding-ci.yml`. Restore the original trigger before merging. Results pending.
+
+## 2026-12-30 • Research unlock guidance
+
+`world_generation/game/scripts/settlement_research.gd` and `world_hud_layout.gd` show remaining era, prerequisite and RP shortfall on paged rows. Purchases still use the ledger. Extended calendar and virtual entry tests. Godot 4.8 passed isolated ledger and extracted HUD controls for blocked, ready, purchased and empty results. Production workflow restored in `14004ab5`. Run 55 predates this guidance.
