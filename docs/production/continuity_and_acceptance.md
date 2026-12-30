@@ -105,3 +105,7 @@ All plans now includes view-only building, facility, household, water, lighting 
 ## 2026-12-30 • Model roster and building coverage
 
 Run 62 verified 182/182 entry checks, 2,360 unique cards and 750 build plans. Animal distribution failed because the V2 world also uses the shared V1 roster guard. Replaced the blanket exclusion with per-model admission checks. Only staged species are eligible.
+
+## 2026-12-30 • Staged model distribution
+
+Run 63 found nine adult models across seven species. The test pen was initialized below the construction condition threshold (1,000 versus minimum 3,000). Corrected the fixture to 10,000 and asserted structural readiness separately. Added a duplicate receipt check.
