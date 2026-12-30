@@ -161,3 +161,7 @@ Extended verify_settler_pause_arrival.gd with a flat-world presentation fixture 
 ## 2026-12-30 • Focused Godot regression
 
 [Focused run](https://github.com/MrRedhood/OriginFall/actions/runs/52713819065) passed 15 travel/arrival, 3,090 wilderness and 186 virtual entry checks. Travel used a flat fixture with real animation controls. Android export run 52713768517 pending.
+
+## 2026-12-30 • Android construction gate
+
+Android run 52713768517 staged 166 GLB packs (216,505,532 bytes) and stopped at verify_construction_tiles. Replaced the obsolete empty-barn operation assumption with separate completion and inactivity assertions. Added near/far renderer checks for all 15 supplemental adult packs.
