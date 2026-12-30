@@ -15,6 +15,22 @@ import smoke_android_preview as common
 import smoke_native_generated_android as mapped
 
 class MenuTests(unittest.TestCase):
+    def test_screenshot_retries_empty_capture_without_reusing_frame(self):
+        with tempfile.TemporaryDirectory() as t:
+            path=Path(t)/"capture.png"
+            valid=b"\x89PNG\r\n\x1a\n"+b"\x00\x00\x00\x0dIHDR"+struct.pack(">II",640,320)+b"0"*1100+b"\x00\x00\x00\x00IEND"+b"\xaeB\x60\x82"
+            calls=[]
+            def capture(args,stdout,**kwargs):
+                calls.append(args);stdout.write(b"" if len(calls)==1 else valid)
+                return subprocess.CompletedProcess(args,0)
+            with patch.object(common.subprocess,"run",side_effect=capture),patch.object(common.time,"sleep"):
+                common.screenshot(path)
+            self.assertEqual(len(calls),2)
+            self.assertEqual(path.read_bytes(),valid)
+            with patch.object(common.subprocess,"run",side_effect=lambda args,stdout,**kwargs:subprocess.CompletedProcess(args,1)),patch.object(common.time,"sleep"):
+                with self.assertRaisesRegex(RuntimeError,"attempt 3"):common.screenshot(Path(t)/"bad.png")
+            self.assertFalse((Path(t)/"bad.png").exists())
+
     def test_starter_roads_exact_eligible_ids(self):
         route={"v1":True,"road_art_available":True,"hidden_road":True,"road_research_locked":True,"footpath":True,"cards":2,"matched_ids":["BLD-920001","BLD-000751"],"forbidden_visible":0,"gallery_cards":0}
         self.assertTrue(common.valid_starter_roads(route))

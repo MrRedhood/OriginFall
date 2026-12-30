@@ -165,7 +165,7 @@ func _load_v1_far_bindings() -> bool:
             _v1_far_bindings.clear()
             return false
         _v1_far_bindings[id]={"node":id+"_R2","triangles":int(spec[3])}
-    for id in V1Roster.REV2_MODELS.keys()+V1Roster.REV3_MODELS.keys()+V1Roster.REV4_MODELS.keys()+V1Roster.REV5_MODELS.keys()+V1Roster.REV6_MODELS.keys():
+    for id in V1Roster.REV2_MODELS.keys()+V1Roster.REV3_MODELS.keys()+V1Roster.REV4_MODELS.keys()+V1Roster.REV5_MODELS.keys()+V1Roster.REV6_MODELS.keys()+V1Roster.REV7_MODELS.keys():
         if not _v1_far_bindings.has(id):
             _last_error="Missing shared expansion static geometry: "+id
             _v1_far_bindings.clear()

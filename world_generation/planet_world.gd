@@ -31,6 +31,7 @@ const FLORA_VEGETABLE_SEEDS:=11 # new V2 worlds; exact historical geography
 const FLORA_SPECIALTY_FIELDS:=12 # new V2 worlds; additional finite propagules
 const FLORA_PERENNIAL_ORCHARDS:=13 # new V2 worlds; genuine perennial propagules
 const FLORA_WIDER_ORCHARDS:=14 # new V2 worlds; second perennial cohort
+const FLORA_INDUSTRIAL_FIELDS:=15 # new finite propagules and real field lanes
 const FLORA_CURRENT:=FLORA_SEED_STOCK
 const SUPPLEMENTAL_GEOGRAPHY_SCHEMA:=2
 var _flora_revision:=FLORA_LEGACY
@@ -38,6 +39,8 @@ var _flora_revision:=FLORA_LEGACY
 func flora_revision()->int:return _flora_revision
 
 static func flora_contract(revision:int)->String:
+	if revision==FLORA_INDUSTRIAL_FIELDS:
+		return JSON.stringify({"revision":15,"parent_contract":flora_contract(14),"seed_cache":preload("res://game/scripts/wild_seed_sites.gd").field15_contract()},"",true,true).sha256_text()
 	if revision==FLORA_WIDER_ORCHARDS:
 		var orchard=preload("res://game/scripts/city_orchards.gd")
 		return JSON.stringify({"revision":14,"parent_contract":flora_contract(13),"seed_cache":preload("res://game/scripts/wild_seed_sites.gd").orchard14_contract(),"orchard_policy":orchard.POLICY14,"species":orchard.SPECIES14,"commodity_yields":orchard.COMMODITY14},"",true,true).sha256_text()
@@ -56,13 +59,13 @@ static func saved_flora_revision(data:Dictionary,seed:int)->int:
 	if not data.has("flora_revision") and not data.has("flora_contract"):return FLORA_LEGACY
 	var value=data.get("flora_revision")
 	if typeof(value)!=TYPE_INT and typeof(value)!=TYPE_FLOAT:return -1
-	if value!=FLORA_SUPPLEMENTAL and value!=FLORA_WOODLAND and value!=FLORA_REGIONAL_TREES and value!=FLORA_WILD_STOCK and value!=FLORA_FOREST_STOCK and value!=FLORA_RAW_STOCK and value!=FLORA_FLOATING_STOCK and value!=FLORA_SEED_STOCK and value!=FLORA_WILD_EXPANSION and value!=FLORA_BOTANICAL_CLIPPING and value!=FLORA_VEGETABLE_SEEDS and value!=FLORA_SPECIALTY_FIELDS and value!=FLORA_PERENNIAL_ORCHARDS and value!=FLORA_WIDER_ORCHARDS:return -1
+	if value!=FLORA_SUPPLEMENTAL and value!=FLORA_WOODLAND and value!=FLORA_REGIONAL_TREES and value!=FLORA_WILD_STOCK and value!=FLORA_FOREST_STOCK and value!=FLORA_RAW_STOCK and value!=FLORA_FLOATING_STOCK and value!=FLORA_SEED_STOCK and value!=FLORA_WILD_EXPANSION and value!=FLORA_BOTANICAL_CLIPPING and value!=FLORA_VEGETABLE_SEEDS and value!=FLORA_SPECIALTY_FIELDS and value!=FLORA_PERENNIAL_ORCHARDS and value!=FLORA_WIDER_ORCHARDS and value!=FLORA_INDUSTRIAL_FIELDS:return -1
 	# The archived sphere's special reference seed must remain revision 0.
 	# New virtual worlds have their own exact geography contract, even when
 	# the user chooses the same numerical RNG seed.
 	var virtual_atlas:=("originfall.virtual_square.v1:%s"%str(seed)).sha256_text()
 	var virtual_atlas_v2:=("originfall.virtual_square.v2:%s"%str(seed)).sha256_text()
-	if value in [FLORA_WILD_EXPANSION,FLORA_BOTANICAL_CLIPPING,FLORA_VEGETABLE_SEEDS,FLORA_SPECIALTY_FIELDS,FLORA_PERENNIAL_ORCHARDS,FLORA_WIDER_ORCHARDS] and data.get("atlas")!=virtual_atlas_v2:return -1
+	if value in [FLORA_WILD_EXPANSION,FLORA_BOTANICAL_CLIPPING,FLORA_VEGETABLE_SEEDS,FLORA_SPECIALTY_FIELDS,FLORA_PERENNIAL_ORCHARDS,FLORA_WIDER_ORCHARDS,FLORA_INDUSTRIAL_FIELDS] and data.get("atlas")!=virtual_atlas_v2:return -1
 	if (seed==SEED and data.get("atlas") not in [virtual_atlas,virtual_atlas_v2]) or data.get("flora_contract")!=flora_contract(int(value)):return -1
 	return int(value)
 

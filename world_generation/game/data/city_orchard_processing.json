@@ -1,0 +1,800 @@
+{
+  "resources": {
+    "olive_oil": {
+      "id": "olive_oil",
+      "name": "Olive oil",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Exact owned orchard fruit processed at an operating Hand-Press Oil Workshop.",
+      "acquisition": "Complete the exact reviewed abstract game recipe with finite owned inputs, compatible workplace, required knowledge and elapsed work.",
+      "uses": "Distinct cooking ingredient or material for generic bottled vegetable-oil stock. Not a direct citizen ration. All quantities are abstract game stock, not real-world food safety, nutrition or preparation guidance.",
+      "source_document": "game/data/building_definitions.json"
+    },
+    "palm_oil": {
+      "id": "palm_oil",
+      "name": "Palm oil",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Exact owned orchard fruit processed at an operating Hand-Press Oil Workshop.",
+      "acquisition": "Complete the exact reviewed abstract game recipe with finite owned inputs, compatible workplace, required knowledge and elapsed work.",
+      "uses": "Distinct cooking ingredient or material for generic bottled vegetable-oil stock. Not a direct citizen ration. All quantities are abstract game stock, not real-world food safety, nutrition or preparation guidance.",
+      "source_document": "game/data/building_definitions.json"
+    },
+    "almond_kernel": {
+      "id": "almond_kernel",
+      "name": "Shelled almond kernel",
+      "category": "Food products",
+      "era": "Neolithic",
+      "source": "Exact raw in-shell orchard stock separated at an operating Seed Sorting Hut.",
+      "acquisition": "Complete the exact reviewed abstract game recipe with finite owned inputs, compatible workplace, required knowledge and elapsed work.",
+      "uses": "Shelled game food stock; raw in-shell commodity remains distinct and unavailable as a ready ration. All quantities are abstract game stock, not real-world food safety, nutrition or preparation guidance.",
+      "source_document": "game/data/building_definitions.json"
+    },
+    "pistachio_kernel": {
+      "id": "pistachio_kernel",
+      "name": "Shelled pistachio kernel",
+      "category": "Food products",
+      "era": "Neolithic",
+      "source": "Exact raw in-shell orchard stock separated at an operating Seed Sorting Hut.",
+      "acquisition": "Complete the exact reviewed abstract game recipe with finite owned inputs, compatible workplace, required knowledge and elapsed work.",
+      "uses": "Shelled game food stock; raw in-shell commodity remains distinct and unavailable as a ready ration. All quantities are abstract game stock, not real-world food safety, nutrition or preparation guidance.",
+      "source_document": "game/data/building_definitions.json"
+    },
+    "dish_potato_samosa": {
+      "id": "dish_potato_samosa",
+      "name": "Potato samosa",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Distinct prepared game stock for the exact approved civilian storefront; no separate authored food model claimed.",
+      "acquisition": "Complete the exact reviewed abstract game recipe with finite owned inputs, compatible workplace, required knowledge and elapsed work.",
+      "uses": "Finite ordinary storefront goods; no automatic purchase or service. Prepared game food. All quantities are abstract game stock, not real-world food safety, nutrition or preparation guidance.",
+      "source_document": "game/data/building_definitions.json"
+    },
+    "dish_vegetable_biryani": {
+      "id": "dish_vegetable_biryani",
+      "name": "Vegetable biryani",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Distinct prepared game stock for the exact approved civilian storefront; no separate authored food model claimed.",
+      "acquisition": "Complete the exact reviewed abstract game recipe with finite owned inputs, compatible workplace, required knowledge and elapsed work.",
+      "uses": "Finite ordinary storefront goods; no automatic purchase or service. Prepared game food. All quantities are abstract game stock, not real-world food safety, nutrition or preparation guidance.",
+      "source_document": "game/data/building_definitions.json"
+    },
+    "dish_black_tea": {
+      "id": "dish_black_tea",
+      "name": "Black tea",
+      "category": "Food products",
+      "era": "Neolithic",
+      "source": "Distinct prepared game stock for the exact approved civilian storefront; no separate authored food model claimed.",
+      "acquisition": "Complete the exact reviewed abstract game recipe with finite owned inputs, compatible workplace, required knowledge and elapsed work.",
+      "uses": "Finite ordinary storefront goods; no automatic purchase or service. Prepared beverage, not a direct food or water survival ration. All quantities are abstract game stock, not real-world food safety, nutrition or preparation guidance.",
+      "source_document": "game/data/building_definitions.json"
+    },
+    "dish_focaccia": {
+      "id": "dish_focaccia",
+      "name": "Focaccia",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Exact authored PFD visual PFD-000141; prepared at compatible existing food workplace.",
+      "acquisition": "Complete the exact reviewed abstract game recipe with finite owned inputs, compatible workplace, required knowledge and elapsed work.",
+      "uses": "Ready settlement food stock; defining ingredients present, regional variants and seasonings abstracted. All quantities are abstract game stock, not real-world food safety, nutrition or preparation guidance.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_gazpacho": {
+      "id": "dish_gazpacho",
+      "name": "Gazpacho",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Exact authored PFD visual PFD-000180; prepared at compatible existing food workplace.",
+      "acquisition": "Complete the exact reviewed abstract game recipe with finite owned inputs, compatible workplace, required knowledge and elapsed work.",
+      "uses": "Ready settlement food stock; defining ingredients present, regional variants and seasonings abstracted. All quantities are abstract game stock, not real-world food safety, nutrition or preparation guidance.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_salmorejo": {
+      "id": "dish_salmorejo",
+      "name": "Salmorejo",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Exact authored PFD visual PFD-000181; prepared at compatible existing food workplace.",
+      "acquisition": "Complete the exact reviewed abstract game recipe with finite owned inputs, compatible workplace, required knowledge and elapsed work.",
+      "uses": "Ready settlement food stock; defining ingredients present, regional variants and seasonings abstracted. All quantities are abstract game stock, not real-world food safety, nutrition or preparation guidance.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "dish_american_apple_pie": {
+      "id": "dish_american_apple_pie",
+      "name": "American apple pie",
+      "category": "Food products",
+      "era": "Industrial",
+      "source": "Exact authored PFD visual PFD-000243; prepared at compatible existing food workplace.",
+      "acquisition": "Complete the exact reviewed abstract game recipe with finite owned inputs, compatible workplace, required knowledge and elapsed work.",
+      "uses": "Ready settlement food stock; defining ingredients present, regional variants and seasonings abstracted. All quantities are abstract game stock, not real-world food safety, nutrition or preparation guidance.",
+      "source_document": "assets/authoring/priority_food/food_rows.json"
+    }
+  },
+  "recipes": [
+    {
+      "id": "dry_owned_apple",
+      "name": "Dry owned Apple",
+      "inputs": {
+        "apple": 10
+      },
+      "outputs": {
+        "dried_fruit": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 12,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "dry_owned_pear",
+      "name": "Dry owned Pear",
+      "inputs": {
+        "pear": 10
+      },
+      "outputs": {
+        "dried_fruit": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 12,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "dry_owned_plum",
+      "name": "Dry owned Plum",
+      "inputs": {
+        "plum": 10
+      },
+      "outputs": {
+        "dried_fruit": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 12,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "dry_owned_apricot",
+      "name": "Dry owned Apricot",
+      "inputs": {
+        "apricot": 10
+      },
+      "outputs": {
+        "dried_fruit": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 12,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "dry_owned_peach",
+      "name": "Dry owned Peach",
+      "inputs": {
+        "peach": 10
+      },
+      "outputs": {
+        "dried_fruit": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 12,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "dry_owned_cherry",
+      "name": "Dry owned Cherry",
+      "inputs": {
+        "cherry": 10
+      },
+      "outputs": {
+        "dried_fruit": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 12,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "dry_owned_mango",
+      "name": "Dry owned Mango",
+      "inputs": {
+        "mango": 10
+      },
+      "outputs": {
+        "dried_fruit": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 12,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "dry_owned_pineapple",
+      "name": "Dry owned Pineapple",
+      "inputs": {
+        "pineapple": 10
+      },
+      "outputs": {
+        "dried_fruit": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 12,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "dry_owned_banana",
+      "name": "Dry owned Banana",
+      "inputs": {
+        "banana": 10
+      },
+      "outputs": {
+        "dried_fruit": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 12,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "dry_owned_grape",
+      "name": "Dry owned Grape",
+      "inputs": {
+        "grape": 10
+      },
+      "outputs": {
+        "dried_fruit": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 12,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "dry_owned_date",
+      "name": "Dry owned Date",
+      "inputs": {
+        "date": 10
+      },
+      "outputs": {
+        "dried_fruit": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 12,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "dry_owned_wild_fig",
+      "name": "Dry owned Wild fig",
+      "inputs": {
+        "wild_fig": 10
+      },
+      "outputs": {
+        "dried_fruit": 5
+      },
+      "loss_units": 5,
+      "era": "Neolithic",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 12,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "jam_refined_sugar_apple",
+      "name": "Prepare fruit jam from owned Apple",
+      "inputs": {
+        "apple": 8,
+        "refined_sugar": 4,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "fruit_jam": 10
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "food.preserve",
+      "workstation": "PBL-000020",
+      "min_hours": 8,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "jam_refined_sugar_pear",
+      "name": "Prepare fruit jam from owned Pear",
+      "inputs": {
+        "pear": 8,
+        "refined_sugar": 4,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "fruit_jam": 10
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "food.preserve",
+      "workstation": "PBL-000020",
+      "min_hours": 8,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "jam_refined_sugar_plum",
+      "name": "Prepare fruit jam from owned Plum",
+      "inputs": {
+        "plum": 8,
+        "refined_sugar": 4,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "fruit_jam": 10
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "food.preserve",
+      "workstation": "PBL-000020",
+      "min_hours": 8,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "jam_refined_sugar_apricot",
+      "name": "Prepare fruit jam from owned Apricot",
+      "inputs": {
+        "apricot": 8,
+        "refined_sugar": 4,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "fruit_jam": 10
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "food.preserve",
+      "workstation": "PBL-000020",
+      "min_hours": 8,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "jam_refined_sugar_peach",
+      "name": "Prepare fruit jam from owned Peach",
+      "inputs": {
+        "peach": 8,
+        "refined_sugar": 4,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "fruit_jam": 10
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "food.preserve",
+      "workstation": "PBL-000020",
+      "min_hours": 8,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "jam_refined_sugar_cherry",
+      "name": "Prepare fruit jam from owned Cherry",
+      "inputs": {
+        "cherry": 8,
+        "refined_sugar": 4,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "fruit_jam": 10
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "food.preserve",
+      "workstation": "PBL-000020",
+      "min_hours": 8,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "jam_refined_sugar_mango",
+      "name": "Prepare fruit jam from owned Mango",
+      "inputs": {
+        "mango": 8,
+        "refined_sugar": 4,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "fruit_jam": 10
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "food.preserve",
+      "workstation": "PBL-000020",
+      "min_hours": 8,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "jam_refined_sugar_pineapple",
+      "name": "Prepare fruit jam from owned Pineapple",
+      "inputs": {
+        "pineapple": 8,
+        "refined_sugar": 4,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "fruit_jam": 10
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "food.preserve",
+      "workstation": "PBL-000020",
+      "min_hours": 8,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "open_cacao_pod_stock",
+      "name": "Prepare owned cacao bean and husk stocks",
+      "inputs": {
+        "cacao_pod": 10
+      },
+      "outputs": {
+        "cacao_bean": 6,
+        "cacao_husk": 3
+      },
+      "loss_units": 1,
+      "era": "Neolithic",
+      "tech": "food.prepare",
+      "workstation": "BLD-000077",
+      "min_hours": 4,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "ferment_generic_coffee_cherry",
+      "name": "Prepare fermented coffee beans from owned coffee cherries",
+      "inputs": {
+        "coffee_cherry": 12,
+        "river_freshwater": 2
+      },
+      "outputs": {
+        "fermented_coffee_beans": 8
+      },
+      "loss_units": 6,
+      "era": "Neolithic",
+      "tech": "food.ferment",
+      "workstation": "BLD-000077",
+      "min_hours": 24,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "press_owned_olive",
+      "name": "Prepare Olive oil",
+      "inputs": {
+        "olive": 10
+      },
+      "outputs": {
+        "olive_oil": 3
+      },
+      "loss_units": 7,
+      "era": "Bronze Age",
+      "tech": "food.oil",
+      "workstation": "BLD-000076",
+      "min_hours": 5,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "bottle_olive_oil",
+      "name": "Prepare bottled vegetable oil from Olive oil",
+      "inputs": {
+        "olive_oil": 10
+      },
+      "outputs": {
+        "vegetable_oil": 9
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "food.oil",
+      "workstation": "BLD-000076",
+      "min_hours": 4,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "press_owned_oil_palm_fruit",
+      "name": "Prepare Palm oil",
+      "inputs": {
+        "oil_palm_fruit": 10,
+        "river_freshwater": 2,
+        "dry_firewood": 1
+      },
+      "outputs": {
+        "palm_oil": 3
+      },
+      "loss_units": 10,
+      "era": "Bronze Age",
+      "tech": "food.oil",
+      "workstation": "BLD-000076",
+      "min_hours": 5,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "bottle_palm_oil",
+      "name": "Prepare bottled vegetable oil from Palm oil",
+      "inputs": {
+        "palm_oil": 10
+      },
+      "outputs": {
+        "vegetable_oil": 9
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "food.oil",
+      "workstation": "BLD-000076",
+      "min_hours": 4,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "leavened_bread_river_water",
+      "name": "Prepare leavened bread using owned river freshwater",
+      "inputs": {
+        "wheat_flour": 8,
+        "river_freshwater": 3,
+        "sourdough_starter": 1,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "leavened_bread": 10
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "food.baking",
+      "workstation": "BLD-000078",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "shell_almond_nut",
+      "name": "Prepare Shelled almond kernel",
+      "inputs": {
+        "almond_nut": 10
+      },
+      "outputs": {
+        "almond_kernel": 6
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "food.prepare",
+      "workstation": "BLD-000042",
+      "min_hours": 3,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "shell_pistachio_nut",
+      "name": "Prepare Shelled pistachio kernel",
+      "inputs": {
+        "pistachio_nut": 10
+      },
+      "outputs": {
+        "pistachio_kernel": 6
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "food.prepare",
+      "workstation": "BLD-000042",
+      "min_hours": 3,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_potato_samosa",
+      "name": "Prepare Potato samosa",
+      "inputs": {
+        "wheat_flour": 5,
+        "potato": 4,
+        "onion": 1,
+        "ginger_rhizome": 1,
+        "sunflower_oil": 2,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_potato_samosa": 5
+      },
+      "loss_units": 12,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 6,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_vegetable_biryani",
+      "name": "Prepare Vegetable biryani",
+      "inputs": {
+        "rice": 5,
+        "onion": 2,
+        "carrot": 2,
+        "potato": 2,
+        "ginger_rhizome": 1,
+        "saffron_crocus_stigma": 1,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_vegetable_biryani": 5
+      },
+      "loss_units": 13,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 8,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_black_tea",
+      "name": "Prepare Black tea",
+      "inputs": {
+        "tea_leaf": 2,
+        "river_freshwater": 4,
+        "dry_firewood": 1
+      },
+      "outputs": {
+        "dish_black_tea": 4
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_focaccia",
+      "name": "Prepare Focaccia",
+      "inputs": {
+        "wheat_flour": 7,
+        "sourdough_starter": 1,
+        "olive_oil": 2,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_focaccia": 5
+      },
+      "loss_units": 9,
+      "era": "Bronze Age",
+      "tech": "food.baking",
+      "workstation": "BLD-000078",
+      "min_hours": 12,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_gazpacho",
+      "name": "Prepare Gazpacho",
+      "inputs": {
+        "tomato": 7,
+        "cucumber": 3,
+        "onion": 1,
+        "garlic": 1,
+        "olive_oil": 1,
+        "river_freshwater": 2
+      },
+      "outputs": {
+        "dish_gazpacho": 5
+      },
+      "loss_units": 10,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_salmorejo",
+      "name": "Prepare Salmorejo",
+      "inputs": {
+        "tomato": 7,
+        "leavened_bread": 3,
+        "garlic": 1,
+        "olive_oil": 1
+      },
+      "outputs": {
+        "dish_salmorejo": 5
+      },
+      "loss_units": 7,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_dish_american_apple_pie",
+      "name": "Prepare American apple pie",
+      "inputs": {
+        "apple": 6,
+        "wheat_flour": 4,
+        "refined_sugar": 2,
+        "sunflower_oil": 1,
+        "river_freshwater": 2,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_american_apple_pie": 5
+      },
+      "loss_units": 12,
+      "era": "Industrial",
+      "tech": "food.baking",
+      "workstation": "BLD-000078",
+      "min_hours": 7,
+      "labor_hours": 5,
+      "max_workers": 2
+    }
+  ],
+  "visuals": {
+    "dish_focaccia": "PFD-000141",
+    "dish_gazpacho": "PFD-000180",
+    "dish_salmorejo": "PFD-000181",
+    "dish_american_apple_pie": "PFD-000243"
+  },
+  "edible": [
+    "almond_kernel",
+    "pistachio_kernel",
+    "dish_potato_samosa",
+    "dish_vegetable_biryani",
+    "dish_focaccia",
+    "dish_gazpacho",
+    "dish_salmorejo",
+    "dish_american_apple_pie"
+  ]
+}

@@ -20,25 +20,29 @@ func _initialize()->void:
 				if key=="PFS-000072":
 					assert(p.resource_id=="dried_fruit" and aliases==["camp_dried_wild_forage"] and p.description.contains("visual reuse"))
 					assert(p.linked_resources.size()==2 and p.linked_resources.any(func(line):return str(line).ends_with("(camp_dried_wild_forage)")))
-					for alias in aliases:
-						assert(catalog.has_resource(alias))
-						var recipes:Array=catalog.recipes_for_output(alias)
-						var actual_ids:Array=[]
-						for recipe in recipes:actual_ids.append(recipe.id)
-						actual_ids.sort()
+				elif key=="PFS-000025":
+					assert(p.resource_id=="cocoa_bean" and aliases==["cacao_bean"] and p.linked_resources.size()==2)
+				else:assert(aliases.is_empty())
+				for alias in aliases:
+					assert(catalog.has_resource(alias))
+					var recipes:Array=catalog.recipes_for_output(alias)
+					var actual_ids:Array=[]
+					for recipe in recipes:actual_ids.append(recipe.id)
+					actual_ids.sort()
+					if key=="PFS-000072":
 						var expected_ids=["camp_dry_wild_pear","camp_dry_blackberry","camp_dry_raspberry","camp_dry_wild_strawberry","camp_dry_blueberry","camp_dry_bilberry","camp_dry_lingonberry","camp_dry_cloudberry","camp_dry_mulberry","camp_dry_wild_fig","camp_dry_tamarind_pod","camp_dry_passion_fruit","camp_dry_sloe"]
 						expected_ids.sort()
 						assert(actual_ids==expected_ids)
-						var all_alias_ids:Array=[]
-						for candidate in catalog.list_recipes():
-							if candidate.inputs.has(alias) or candidate.outputs.has(alias):all_alias_ids.append(candidate.id)
-						assert(p.staged_alias_recipe_links.get(alias)==all_alias_ids)
-						for rid in all_alias_ids:
-							var q=catalog.recipe(rid);assert(q.inputs.has(alias) or q.outputs.has(alias));recipe_checked+=1
-						for recipe in recipes:
-							assert(p.recipes.any(func(line):return str(line).contains(recipe.name)))
-						expected_count+=recipes.size();visual_alias_count+=1
-				else:assert(aliases.is_empty())
+					elif key=="PFS-000025":assert(actual_ids==["open_cacao_pod_stock"])
+					var all_alias_ids:Array=[]
+					for candidate in catalog.list_recipes():
+						if candidate.inputs.has(alias) or candidate.outputs.has(alias):all_alias_ids.append(candidate.id)
+					assert(p.staged_alias_recipe_links.get(alias)==all_alias_ids)
+					for rid in all_alias_ids:
+						var q=catalog.recipe(rid);assert(q.inputs.has(alias) or q.outputs.has(alias));recipe_checked+=1
+					for recipe in recipes:
+						assert(p.recipes.any(func(line):return str(line).contains(recipe.name)))
+					expected_count+=recipes.size();visual_alias_count+=1
 				if key=="PFS-000104":
 					assert(p.resource_id=="camp_fruit_nut_ration" and aliases.is_empty() and p.linked_resources.size()==1)
 					assert(expected_count==9 and p.staged_recipe_links==["camp_prepare_dried_fruit_nut_ration","camp_prepare_fresh_fruit_nut_ration","camp_ration_walnut","camp_ration_hickory_nut","camp_ration_pecan","forage_hut_pack_hazelnut","forage_hut_pack_walnut","forage_hut_pack_brazil_nut","forage_hut_pack_macadamia_nut"] and p.find.contains("BLD-000130"))
@@ -56,9 +60,27 @@ func _initialize()->void:
 					assert(p.acquire.contains("naturally shed") and p.use.contains("not an edible") and aliases.is_empty() and p.staged_recipe_links.is_empty() and expected_count==0)
 					wild_feather_stock+=1
 				assert(p.recipes.size()==expected_count)
+			elif key=="PFS-000064":
+				var aliases:Array=p.visual_alias_resources
+				assert(not catalog.has_resource("wheat_bran") and aliases==["bread_wheat_bran","durum_wheat_bran","einkorn_wheat_bran","emmer_wheat_bran","spelt_wheat_bran"] and p.linked_resources.size()==5)
+				var expected_count:=0
+				for alias in aliases:
+					assert(catalog.has_resource(alias))
+					var all_alias_ids:Array=[]
+					for candidate in catalog.list_recipes():
+						if candidate.inputs.has(alias) or candidate.outputs.has(alias):all_alias_ids.append(candidate.id)
+					assert(p.staged_alias_recipe_links.get(alias)==all_alias_ids)
+					for rid in all_alias_ids:
+						var q=catalog.recipe(rid);assert(q.inputs.has(alias) or q.outputs.has(alias));recipe_checked+=1
+					var producers:Array=catalog.recipes_for_output(alias)
+					assert(producers.size()>=1)
+					for recipe in producers:assert(p.recipes.any(func(line):return str(line).contains(recipe.name)))
+					expected_count+=producers.size();visual_alias_count+=1
+				assert(p.recipes.size()==expected_count)
+				linked+=1
 			else:
 				assert(p.linked_resources.is_empty() and p.recipes.is_empty());missing+=1
 			tested+=1
-	assert(tested==535 and linked==295 and missing==240 and visual_alias_count==1 and ration_count==1 and seed_stocks==2 and wild_feather_stock==1)
+	assert(tested==535 and linked==300 and missing==235 and visual_alias_count==7 and ration_count==1 and seed_stocks==2 and wild_feather_stock==1)
 	print("FOOD_STOCK_PROFILES_GODOT_PASS ",tested," profiles; ",linked," exact resource-backed; ",missing," explicit no canonical link; ",recipe_checked," exact input/output recipe relations; ",rows.size()," search rows; max three profile shards")
 	quit(0)

@@ -1,0 +1,2751 @@
+{
+  "schema": 1,
+  "policy": "exact_previous_city_derivative_cells_repacked_no_resampling",
+  "previous_packs": {
+    "city_prepared_dishes_001.png": {
+      "repository_path": "assets/icons/food/city_prepared_dishes_001.png",
+      "sha256": "9ab5c0f92c8be68861f3766c1bb875243c853ddbbf4eed5ace91070196f75153",
+      "bytes": 245424,
+      "receipt_path": "assets/qa/city_prepared_dishes_001_icon_receipt.json",
+      "receipt_sha256": "7a492e74ac56a6949f9019554c58319ff4c5926c6894d00112f81225cda2f52a"
+    },
+    "city_prepared_dishes_002.png": {
+      "repository_path": "assets/icons/food/city_prepared_dishes_002.png",
+      "sha256": "14b332f209fb3300806d51c7c7c2f82060385b0b9bec7fdd1c2d829d5b164235",
+      "bytes": 236346,
+      "receipt_path": "assets/qa/city_prepared_dishes_002_icon_receipt.json",
+      "receipt_sha256": "595358c871aeb3077ed45c9826d64f7201ec1724747af981728879a2610c9291"
+    },
+    "city_apparel_stock_001.png": {
+      "repository_path": "assets/icons/wearables/city_apparel_stock_001.png",
+      "sha256": "6acf46b475e5567e52a2afe5d2f20033575bc1a2b62ee7b51748698a451c5ec8",
+      "bytes": 218193,
+      "receipt_path": "assets/qa/city_apparel_stock_001_icon_receipt.json",
+      "receipt_sha256": "bc6cefbf519780f525deff0fe012f1f2b36a32579dd192f004bd768f70ecbc57"
+    },
+    "city_stock_rev12_001.png": {
+      "repository_path": "assets/icons/food/city_stock_rev12_001.png",
+      "sha256": "bea59ad9f7958e401b77ed099d96edc0f1cf08cca9842295389d10cf08636b58",
+      "bytes": 415936,
+      "receipt_path": "assets/qa/city_stock_rev12_001_icon_receipt.json",
+      "receipt_sha256": "7cf8c260ad69092478e96b9fd456d579277390a1fbf1ba74be64d479e96ecfbc"
+    },
+    "city_household_stock_001.png": {
+      "repository_path": "assets/icons/wearables/city_household_stock_001.png",
+      "sha256": "9dbfe67e82d768fab0cc53c3a4306b834959157063fb899863606d2e56517802",
+      "bytes": 124721,
+      "receipt_path": "assets/qa/city_household_stock_001_icon_receipt.json",
+      "receipt_sha256": "5fc946973cda432e3a019b52e07de9bdf19651746c2788a5a0e96d85ee6c0e1a"
+    }
+  },
+  "target_packs": {
+    "city_stock_compact_001.png": {
+      "repository_path": "assets/icons/stock/city_stock_compact_001.png",
+      "sha256": "e3bc9bfa1ddd6be4c6b3254ac0a0cb179fe1db7ea37e8d913c8dc91acff1da38",
+      "bytes": 621451,
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    "city_stock_compact_002.png": {
+      "repository_path": "assets/icons/stock/city_stock_compact_002.png",
+      "sha256": "3828fd84e454d2f3fcff03fce2d9ac789201f34f562b20fb93ad09cf4644ba72",
+      "bytes": 523102,
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    "city_stock_compact_003.png": {
+      "repository_path": "assets/icons/stock/city_stock_compact_003.png",
+      "sha256": "9c207a427d7a642dc2e167483676688dd223b1640b586415a32714b691c6c8d6",
+      "bytes": 85474,
+      "dimensions": [
+        1024,
+        256
+      ]
+    }
+  },
+  "cells": [
+    {
+      "asset_id": "FOD-000004",
+      "resource_id": "civilian_stock_hot_stone_boiling_basket",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "52dfb0fcb957ce022c071a499c2dff3198d6bb0907511fb287d611425b6809ae",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "FOD-000005",
+      "resource_id": "civilian_stock_clay_cooking_pot",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "e36eaff68c1b614bd9a68cf350b791f6e2b12d5c6c2ee622d489d5f64c7d00b4",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "FOD-000006",
+      "resource_id": "civilian_stock_stone_grinding_slab",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "6929d684d260be3dc070cc494c011a8a2d635db136f78395ed0cf8d7228c6a48",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "FOD-000007",
+      "resource_id": "civilian_stock_hand_quern",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "e747bd6602804d3670707157bb63fb8266c56f2bcfaa3a2c9bfba67a1fae7030",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "FOD-000010",
+      "resource_id": "civilian_stock_fermentation_vessel",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "6198dfbf5d87401d3066f1700b8853083899f9d8041875451e5f08cbd9c90990",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        512,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "FOD-000012",
+      "resource_id": "civilian_stock_clay_griddle",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "68dd19b1b09a22770ea766b6b073029df959381685157749acba178ff559dd53",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        640,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "FOD-000013",
+      "resource_id": "civilian_stock_spit_roasting_frame",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "af7d337ff9e52bbb98910de1930c399c52bc12a23a9aec46409e8e0437a3236d",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        768,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "FOD-000015",
+      "resource_id": "civilian_stock_woven_food_basket",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        896,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "8a41581e3beee7ba2f33514661d355e54c5487e0b57f765f8ec50e45e1ad2d62",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        896,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "FOD-000016",
+      "resource_id": "civilian_stock_mortar_and_pestle",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "f08295085c50d445c277d412735bc7cf0b1373aed1042e92defca5c2a79693fa",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "FOD-000037",
+      "resource_id": "civilian_stock_butchery_block",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "160f68464b529f8c5527e9e8faa4b77f325cfe4285eae4146e2830bba34bd741",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "FOD-000111",
+      "resource_id": "civilian_stock_bread_kneading_table",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "7cd139d2715cc976731694297eb645cd1df1d14e3afb78dbea5db83a6b9f5867",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "HUT-000018",
+      "resource_id": "civilian_stock_stone_wash_basin",
+      "previous_pack": "city_household_stock_001.png",
+      "previous_rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "695db991092dcdfbed4904cb9420de98bc8dee4cc4e8e94a7757e318bbb222f4",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "HUT-000019",
+      "resource_id": "civilian_stock_wooden_wash_tub",
+      "previous_pack": "city_household_stock_001.png",
+      "previous_rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "4881b9e9edee5ecfef081f07e59bb6fecc883879e446332e6592293542edba92",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "HUT-000029",
+      "resource_id": "civilian_stock_laundry_washboard",
+      "previous_pack": "city_household_stock_001.png",
+      "previous_rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "12bea78e38778c3ff4f733294486abbc0c53bf85441e2e8a1ed424e0d1bf211e",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        640,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "HUT-000037",
+      "resource_id": "civilian_stock_clay_water_jar",
+      "previous_pack": "city_household_stock_001.png",
+      "previous_rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "1fcea9a3bcfabaacb936d3e0215589d5220b0f5463132cc6f040054e8987ec9c",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        768,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000002",
+      "resource_id": "dish_rajma_chawal",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "c410744b22dd8ae6022e0af5068e4ccd9943e10cf7309f419a729c26d60fdbdf",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        896,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000009",
+      "resource_id": "dish_aloo_paratha",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "258b69547e890a889634c530698f621e443add0645fda13bfc21e7e7ef843b4f",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000011",
+      "resource_id": "dish_mooli_paratha",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "152d594b828d07fbf300e3dafbbc8dce90c8bb8ddf367a7d72dbdfc7115b77da",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000014",
+      "resource_id": "dish_makki_di_roti",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "85b040f93f1caa9ab3808d36dd975270d52160f15479fc47a9d54f58de4716a9",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000023",
+      "resource_id": "dish_baingan_bharta",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "3dc5689b50058dd01f7fa1a8b65f79cfe34a8f04a60b624b916eb898b8f72269",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000026",
+      "resource_id": "dish_masala_dosa",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "6724a01f33439c2bf1a19fd62e1fb78bec9d39d5b54d4414754c9171f2e4e4ce",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        512,
+        256,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000027",
+      "resource_id": "dish_plain_dosa",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "cb74097dd9fe5924d170833e2c4753e1e99242d1f53bf1ce9cc68e7122111da1",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        640,
+        256,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000030",
+      "resource_id": "dish_idli",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "d2f05ba3b255610ad7840c3190b53c73007d975950e1e00e715f519ea090c001",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        768,
+        256,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000031",
+      "resource_id": "dish_medu_vada",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "7f037f58d6e02eff604332708b387df72d0174ca8b674db8ac4e4d41f11eae7d",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        896,
+        256,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000032",
+      "resource_id": "dish_sambar",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "71c928ac69f53005fa922528293a9b31cfe0cc90e7a5dc7a79ea58226fbded82",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        0,
+        384,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000034",
+      "resource_id": "dish_uttapam",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "0d3eb685922ec740a5c49c80ddb8e74729e643defbe079065c94448e3a4f02d4",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        128,
+        384,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000035",
+      "resource_id": "dish_pongal",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        512,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "a22eb871cbed175a3eb9fe1141d7ba95b9b676ebfbefa52235648a3c0b0366ef",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        256,
+        384,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000036",
+      "resource_id": "dish_ven_pongal",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        640,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "15bfa9c7a1909a324a4e1348ecd64b9168f70fbffd4edd805367d77d1f432f2e",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        384,
+        384,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000037",
+      "resource_id": "dish_bisi_bele_bath",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        896,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "b208bb2d6769c2fc703b44af4271f068b4be0a5ea8415d314032aba8594962b2",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        512,
+        384,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000038",
+      "resource_id": "dish_lemon_rice",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "f4597d65338560f1854e1a4fafe66986912fa89c1ebecef31fc8607fb1366a1a",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        640,
+        384,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000039",
+      "resource_id": "dish_tamarind_rice",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "755bbbd806fb5ae462005c21f5c2e3b8b2f0e36f03aa5c683bfa4b653d578327",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        768,
+        384,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000041",
+      "resource_id": "dish_coconut_rice",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "792fdcf72afe65f07572eb7d90c355bcac5adc6828423ff80d059ccb76b0e407",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        896,
+        384,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000042",
+      "resource_id": "dish_upma",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "67040109dfc394fb361fdb0d85fbe512023f7ebc773c9c9645bdb8982b50b06e",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        0,
+        512,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000043",
+      "resource_id": "dish_puttu",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        768,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "9f7ff467cd85de5addabf76adf319965a4d99ac498c00e5009e117eb9cebea75",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        128,
+        512,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000044",
+      "resource_id": "dish_appam",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        896,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "dd338550b929e18d418013d1b2babc4567b9e5875619f6ed24e156ed39652993",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        256,
+        512,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000045",
+      "resource_id": "dish_idiyappam",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "e8b86cb7b3c29cab7eb2283786aa10ead0e1442822b322cbe0cde3a2fe9991d7",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        384,
+        512,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000048",
+      "resource_id": "dish_thoran",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "ec16243b62ad50ff134a27d25ae9fd0eaaf7a00d6804f7444af29a566f35f5b8",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        512,
+        512,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000049",
+      "resource_id": "dish_kootu",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "cf367e9790dfbd4744eabd65c72c25fa395af23f671277e5b25a35e39ea75a99",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        640,
+        512,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000051",
+      "resource_id": "dish_luchi",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "9694ed70c973a41859fe63ac0e48d4c58788258375c405a3b821ca82a632cb84",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        768,
+        512,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000052",
+      "resource_id": "dish_alur_dom",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "e2f8423f7bcb183169217609f99857e7070e16f696e4143369f73eda04fd4baa",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        896,
+        512,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000059",
+      "resource_id": "dish_begun_bhaja",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        512,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "92a125f57b23f79e5ce6e5630ac60d7e2cc7badbac25258024f9336265d52024",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        0,
+        640,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000060",
+      "resource_id": "dish_panta_bhat",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "8af8d19d326c818a5035b89fd5c2f7bf5857ee6d5bae593d2616b6fd6a5edd5c",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        128,
+        640,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000065",
+      "resource_id": "dish_dalma",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        640,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "fdb0b7c5ce69de6ceef8a9e1a87d9781108e248a30104f51d166ad0588fb0969",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        256,
+        640,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000067",
+      "resource_id": "dish_santula",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        768,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "49c2febd37390a6cd13c358de486a21998bd2e339cd1cb7f6470210d3e61384b",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        384,
+        640,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000068",
+      "resource_id": "dish_ghugni",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "8453db75355db64f5e5ee58acea8c706d229f0949cea68e16ec95d867ee0a88c",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        512,
+        640,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000070",
+      "resource_id": "dish_cholar_dal",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "c04a7c701149e7d96b58525c3d6d66ef1ca890248d738632df76843945377027",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        640,
+        640,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000071",
+      "resource_id": "dish_patishapta",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "2972b272e7ebee123445eb41a435d86b44a1aef78daf67491a974bb4457ad88d",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        768,
+        640,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000072",
+      "resource_id": "dish_pithe",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "685e6c101a9d5bff7343f765632e62f51c431b255e0b84df39811f1c58c27a27",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        896,
+        640,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000073",
+      "resource_id": "dish_radhaballabhi",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "d38dc9c3f476c79d06bdaf6275134c75fb5431aba7566a020c2701490027cda5",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        0,
+        768,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000074",
+      "resource_id": "dish_dhokar_dalna",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        512,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "cf0b6b7c05910491683e6dd034fa792ba557ed10381ccae603e400ad0e754b5e",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        128,
+        768,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000076",
+      "resource_id": "dish_dhokla",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "2c36c23dd2ccd3bf89e05a7bb82f52eabc924852f147f823a99f55aebdff053c",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        256,
+        768,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000079",
+      "resource_id": "dish_undhiyu",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        640,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "05a8f68f580a22d1dcea63daa06a765c67f16f4a3309883c10bccbc78ce07280",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        384,
+        768,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000080",
+      "resource_id": "dish_fafda",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        512,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "b64747443940989b452279bceb00835d52543365fbe2669b30851ce4a6565d8e",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        512,
+        768,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000081",
+      "resource_id": "dish_jalebi",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        640,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "6285acdc15c42d9d62ac5a953574b127aad8b32997a08f6b6ae3c3e21f45f6bf",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        640,
+        768,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000082",
+      "resource_id": "dish_handvo",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        768,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "43b94cb742b40256f58f4c611a65eb61f40d2e78b8ecf05df31b02386ea36865",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        768,
+        768,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000084",
+      "resource_id": "dish_dal_dhokli",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        896,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "0fe277c6419e4f0227672eb07db8827852ca5397f9c180355c26e8ea29df6528",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        896,
+        768,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000085",
+      "resource_id": "dish_sev_tameta",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "be4b7ea3d6a91f90aaabdad1293e3dcf2e8c61ba5afe4d5b697d05d895212c48",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        0,
+        896,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000090",
+      "resource_id": "dish_puran_poli",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        768,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "29c0a162184ec84c6b1f3157fe14455e222c0b868ef390ad6fb4c2f1cc88903b",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        128,
+        896,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000091",
+      "resource_id": "dish_bharli_vangi",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "0d6f303b4b862bfa2e610fc172188c2da81bebb1cdf34f602d68269ead693e1c",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        256,
+        896,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000094",
+      "resource_id": "dish_modak",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        896,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "981004baa963e7218d0e6d92d84b9e0c3edd7a80c54bd1367773c16845151c0b",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        384,
+        896,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000095",
+      "resource_id": "dish_thalipeeth",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "0a67e9ddc0771c8416933525e730bd2a4785bed6844cf019a9d138f4a9c23b37",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        512,
+        896,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000096",
+      "resource_id": "dish_bajra_rotla",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "be1fa99b28993178cacf510eaa50e51aeb9434c25234fc0d601f465b23deb4fd",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        640,
+        896,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000103",
+      "resource_id": "dish_dal_bafla",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "126ae66fe5ea5e4ce0bd7074b54ca1b3a73f7c99233c9be00d8c5b3a2e68a04a",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        768,
+        896,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000104",
+      "resource_id": "dish_bafla",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "992460280923c2981221f60581935f250e99e19a8aa0da5b62fae46442dc7ae3",
+      "pack": "city_stock_compact_001.png",
+      "rect": [
+        896,
+        896,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000106",
+      "resource_id": "dish_indori_sev",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "294ff529d45471579d044df51c53ba1e48ccab606d048df3d092b3da851f8701",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000107",
+      "resource_id": "dish_khopra_patties",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "2dd7b33b3a78d3202ea039e3611642d616b8e1fabcb2ab7151225cac825b394e",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000109",
+      "resource_id": "dish_litti_chokha",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "897bc08979d2d067dd9cc357f5f9bf593417880777eec4f28f96f0c0e437bb35",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000110",
+      "resource_id": "dish_sattu_paratha",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "d5428641413ae866fec30dc0356fc1ffd99a59e86bf6799b376840b513189a09",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000111",
+      "resource_id": "dish_thekua",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "70ad4dede0d494b5c3dc2a9924843a025dfff1d80ec7c657a5990e6777dd3eef",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        512,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000112",
+      "resource_id": "dish_dhuskha",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        512,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "caff6b5c80dedd5b0cf30498b27dd7ef571116297cf78b0c5b079eb53a23ff23",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        640,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000113",
+      "resource_id": "dish_pitha_assamese",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        512,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "cfe725d1ab7194347e428e59ea99f86b7d9388b9d06c244109e25a6293b2f0b6",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        768,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000116",
+      "resource_id": "dish_aloo_pitika",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "eecfd8a2f1154c91d89961a068874ec3b510ae40971e1746875d3048b687e8f2",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        896,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000122",
+      "resource_id": "dish_tungrymbai",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        640,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "4d5c120fe60ca2aa1cbeddc1ebf39936320500a93830c2bc64defa9027b55e90",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000123",
+      "resource_id": "dish_northeastern_momos",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        512,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "a6d890b640d830bfcbcf671c57c4eced9921dc7d3fd15f6bb72fc60178109cc4",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000124",
+      "resource_id": "dish_northeastern_thukpa",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        768,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "5e2d85066c0f91a91d14f8a666a7f85749690ce13af4b37bdbf9e48ac05a6d4a",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000125",
+      "resource_id": "dish_sel_roti",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        640,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "de70abd1fada4c364ddb99452cc77542e1938def2f4c4ac1669924d91f6755ae",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000136",
+      "resource_id": "dish_risotto_alla_milanese",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        896,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "b23cb122208e20e3cd46ebf2a04708b317cd3fcd0b09ec354837018ce7ceef02",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        512,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000138",
+      "resource_id": "dish_gnocchi",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        0,
+        512,
+        128,
+        128
+      ],
+      "rgba_sha256": "65e3efe62e67de6d6b51ed5a23381b7ccb42f8d18d751bbc6f36cd60dcfe7a24",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        640,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000142",
+      "resource_id": "dish_bruschetta",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        640,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "ace4f8ad94fe053569b99ec7db7fb3b81e239b6d6ebc2e907a469f71894f9754",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        768,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000144",
+      "resource_id": "dish_minestrone",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        768,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "47993384c18ee807db5e35fb57c633688a074e5dcb84fba290f5d5746ce5e2f3",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        896,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000151",
+      "resource_id": "dish_baguette",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        768,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "b0c861a4f8f980f1e1551d6a0d6dc1c42ffa109b1caf267d452d4f91220fc66d",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000155",
+      "resource_id": "dish_ratatouille",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        128,
+        512,
+        128,
+        128
+      ],
+      "rgba_sha256": "f833cef5c08f8351032c65893c5ad9e40ac3f44762951eaf2238b917f853b133",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000184",
+      "resource_id": "dish_pan_con_tomate",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        896,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "1e64d9caba55b112edb4e9e5903985117142e188fa3e39a94426ba0b1b144094",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000193",
+      "resource_id": "dish_caldo_verde",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "d4c1d5d3c48cfca3dfad464e30311c10a9ecb9b9c007b8dbc9f5044f79b82847",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000215",
+      "resource_id": "dish_colcannon",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "d85e1da00a9b49b146597e76b88f412950f91aac1282ccf7c410667b8c13c9d2",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        512,
+        256,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000223",
+      "resource_id": "dish_nordic_rye_bread",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "006b7c1212e02a6242815807155377a1f86c54c27338a3cf7c055223accd55e2",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        640,
+        256,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000225",
+      "resource_id": "dish_apple_crumble",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        256,
+        512,
+        128,
+        128
+      ],
+      "rgba_sha256": "6935e8fa671e770642eecc5d428f9dc518b8a31b00fb970dbb75ab1f41b13340",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        768,
+        256,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000238",
+      "resource_id": "dish_cornbread",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "5cb1ed8a9ac32adb53889f93bf2b549bf145536f930f1246361ad3120de4ee8c",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        896,
+        256,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000265",
+      "resource_id": "dish_esquites",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        384,
+        512,
+        128,
+        128
+      ],
+      "rgba_sha256": "f9ba548f0ed75fb33f6524841fa3e6e005e1b456aceb8ac08d12767c57e4e6c2",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        0,
+        384,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000268",
+      "resource_id": "dish_gorditas",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "24bec4dac4d9d0c6afff011a0e37785a940f7791104ebeb93d38857902121d8c",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        128,
+        384,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000272",
+      "resource_id": "dish_arroz_rojo",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "fbcdec06070177f368dda02fb02de5941386a6902a0d7844de37ef34bdf167f4",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        256,
+        384,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000273",
+      "resource_id": "dish_frijoles_refritos",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "e298897dd53bb68ef548dd27e5f375fb54c54e12e6b0388096535534e8094311",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        384,
+        384,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000275",
+      "resource_id": "dish_gallo_pinto",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        512,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "473999fda1134332d8d42dff3c90c1c22feeef2cd4483f9edde1ac83d81d3409",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        512,
+        384,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000289",
+      "resource_id": "dish_arepas",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        640,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "90998bfee1ee2d0a93d42f4688521f8cf0cdcbd26fa0fcb1b8f6f63c1a04d1d0",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        640,
+        384,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000291",
+      "resource_id": "dish_jollof_rice",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "0175f5fce57c15b166de885a5284c9777af178c0196adf6e3ad66d59a76befc7",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        768,
+        384,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000293",
+      "resource_id": "dish_fufu",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        512,
+        512,
+        128,
+        128
+      ],
+      "rgba_sha256": "9f203a2a8a072c0ab3e7cba4b84096972d1f225f4a1a515a696da3ca9120e59d",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        896,
+        384,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000295",
+      "resource_id": "dish_injera",
+      "previous_pack": "city_prepared_dishes_001.png",
+      "previous_rect": [
+        768,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "64700b1136c17b195d14f60030b4903380324036ddf4f4c41ec7ef20c7f8e527",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        0,
+        512,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000297",
+      "resource_id": "dish_shiro_wat",
+      "previous_pack": "city_prepared_dishes_002.png",
+      "previous_rect": [
+        512,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "f701f275e09b641cb8a312612df5cc31c8d92016c66cbf5a1252cb46c1a1b232",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        128,
+        512,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000299",
+      "resource_id": "dish_moroccan_couscous",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        640,
+        512,
+        128,
+        128
+      ],
+      "rgba_sha256": "9efdb4735b5199dc5084e2b5238b88e28ccaa5984acad32b16ace33ce315c981",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        256,
+        512,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFS-000065",
+      "resource_id": "wheat_grain_flakes",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        768,
+        512,
+        128,
+        128
+      ],
+      "rgba_sha256": "674f6b1c20c84d713de01c68c4615de4577ae86a28c7433140c1d7d1440ea373",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        384,
+        512,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFS-000066",
+      "resource_id": "wheat_puffed_grain",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        896,
+        512,
+        128,
+        128
+      ],
+      "rgba_sha256": "f7e451606dce7f4dda00e3653756e6ca6639dbd9a6cac2c16652182448fca7a3",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        512,
+        512,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFS-000067",
+      "resource_id": "wheat_sprouted_grain",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        0,
+        640,
+        128,
+        128
+      ],
+      "rgba_sha256": "afa2c161c27a83a7598513774f8c214cb5e6361d1f1d423f633513a3046e34ed",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        640,
+        512,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFS-000068",
+      "resource_id": "wheat_dry_noodles",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        128,
+        640,
+        128,
+        128
+      ],
+      "rgba_sha256": "7ac5bf22d607b6e73356b82e59918c1ef650a22d674e876cd7f3e28994ea9b2e",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        768,
+        512,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFS-000069",
+      "resource_id": "wheat_fresh_noodles",
+      "previous_pack": "city_stock_rev12_001.png",
+      "previous_rect": [
+        256,
+        640,
+        128,
+        128
+      ],
+      "rgba_sha256": "7102d8079eaf7841f60b1972de1371938360e0e6a98405cda1716e09d3b572c8",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        896,
+        512,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000001",
+      "resource_id": "apparel_barefoot_wrap_and_footcloth",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "c5a7b34206c2aeebfb01dda7b9bb534f69565936a5ded77c969b59cef8b70891",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        0,
+        640,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000002",
+      "resource_id": "apparel_woven_grass_sandals",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "b77907261b374b8f7004faecba14e07e9b41d4c7e543db7290a84237f3038ae6",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        128,
+        640,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000003",
+      "resource_id": "apparel_bark_sandals",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "af9de99c81bd33dc2790e193aa08db7ef377663a3a8bf8f35a45d8625c119954",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        256,
+        640,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000005",
+      "resource_id": "civilian_stock_wooden_clogs",
+      "previous_pack": "city_household_stock_001.png",
+      "previous_rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "77f6115985d93e1d936edc18ba4b692dd3a47af24ed013d0c680f4f8d9cf6f13",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        384,
+        640,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000030",
+      "resource_id": "apparel_infant_soft_booties",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "8ae68ce715aa3c81e9cd7e8accf81a37c97313f1202e7f80b4f696759545b0e4",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        512,
+        640,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000041",
+      "resource_id": "apparel_cotton_socks",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "861358137aa7e2c697855815a5d24392e5f7388e9efffd9325f295425a798dc6",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        640,
+        640,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000046",
+      "resource_id": "civilian_stock_canvas_utility_belt",
+      "previous_pack": "city_household_stock_001.png",
+      "previous_rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "ebf6bf020201479ea16ddef268aa3c61a610cf80a1f82ab984589c697e38142d",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        768,
+        640,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000052",
+      "resource_id": "apparel_cotton_tunic",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "8be8dc6c23cd06635a8d3bbf9f38bed9f25f9011e29a361ea56f2dded0b71a0e",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        896,
+        640,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000053",
+      "resource_id": "apparel_linen_shirt",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "3dea2c1ceb5fc53177f20bafaad7e1ee6a961f14664d1d96fa7b50b71db44ce4",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        0,
+        768,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000055",
+      "resource_id": "apparel_cotton_saree",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        896,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "46eba8fac0f2fefa9f8a2eb33b00701f7412637fa5e3c9cfb6b3bf56275eb2b3",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        128,
+        768,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000057",
+      "resource_id": "apparel_dhoti_garment",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "1a7d707f3b01fc5510617b829ea62341b8175942ce7323f81bbb02e81c8864c4",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        256,
+        768,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000058",
+      "resource_id": "apparel_salwar_kameez_set",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "79fd9b844826f10348515dff3d23fbbfe99bb40f0090cb887763dfb1caf64865",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        384,
+        768,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000059",
+      "resource_id": "apparel_headscarf_and_shawl",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "5a685695d1bd89d107e159863494aee7f0b4a53684a89f8138bdc89e53d0c5ba",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        512,
+        768,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000060",
+      "resource_id": "apparel_turban_wrap",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "ff0ad5113b533d70b9a87aadd0abc489578c9e6df182953b2efe68a4c1837b91",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        640,
+        768,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000069",
+      "resource_id": "civilian_stock_backpack_and_shoulder_straps",
+      "previous_pack": "city_household_stock_001.png",
+      "previous_rect": [
+        768,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "e9983ef0a2252837364b3b4e62360df989c0eb54013821254e58c2cb17aa6ed4",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        768,
+        768,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000072",
+      "resource_id": "civilian_stock_rawhide_strip_bundle",
+      "previous_pack": "city_household_stock_001.png",
+      "previous_rect": [
+        896,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "e12970ddd06f08ba77066bfc95361745b33d62cc1b3ebbefd702b2da2c03b602",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        896,
+        768,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000076",
+      "resource_id": "apparel_cotton_canvas_roll",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        512,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "a6465a4155fa8163c5d4287538e81cab895080b62a366152b4574f01e7e15ab1",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        0,
+        896,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000080",
+      "resource_id": "civilian_stock_wooden_sole_blank",
+      "previous_pack": "city_household_stock_001.png",
+      "previous_rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "ff6b25b5c92a447dfd610b9bbc9385278e0d7a9bfb4dabe0fb5e30bdca560220",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        128,
+        896,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000083",
+      "resource_id": "apparel_shoe_lace_spool",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        640,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "21262f4ca1f781985e8aca2f363026b9dde34fec942d698872dd6f5caae59dd3",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        256,
+        896,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000086",
+      "resource_id": "apparel_sewing_thread_spool",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        768,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "f7b5837a00411950bbf7b4b2ca0e5d089c10e1cd413bf9ab414a210c2427383b",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        384,
+        896,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000108",
+      "resource_id": "apparel_raw_hide_shoulder_wrap",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        896,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "b01f0d57fceb22e39d0940c38a78da6f96e9ea7e1664fa80e51c4af167ee4bfb",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        512,
+        896,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000109",
+      "resource_id": "apparel_scraped_fur_winter_cloak",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "5164420cab63e9d71514963795229c3476861cd28f864c2f796b5ba37c33bf72",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        640,
+        896,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000110",
+      "resource_id": "apparel_hide_waist_covering",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "55162c82f2fa3753b9c498343575bfdbb94e4b0b25e13941a8d179a055c2fbf3",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        768,
+        896,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000111",
+      "resource_id": "apparel_woven_grass_rain_cape",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "5512a2a7377bcf34398600947d6072cb6443592807c6404fd69070ecda9abf40",
+      "pack": "city_stock_compact_002.png",
+      "rect": [
+        896,
+        896,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000112",
+      "resource_id": "civilian_stock_bark_fiber_cord_belt",
+      "previous_pack": "city_household_stock_001.png",
+      "previous_rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "0e60e6e5353b0dadc5b710cfa4c5e29eef367f0d0dc60f47b6ff34f5eb061dff",
+      "pack": "city_stock_compact_003.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000116",
+      "resource_id": "apparel_fur_lined_sleeping_mantle",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "4086e8e7ab064496e4b68e863c5263d895278f2d7c0e159808a8a7fb3f4aad40",
+      "pack": "city_stock_compact_003.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000118",
+      "resource_id": "apparel_early_woven_loincloth",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        512,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "7e3521241eb42c5c222d169eb8b269c304e05af941544f96f8a53a79e164f75e",
+      "pack": "city_stock_compact_003.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000124",
+      "resource_id": "apparel_wrapped_skirt",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        640,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "d12c6297254550c5bd6a2296b78c0c207a3d28e5ccb53b1aae7927f7b361f802",
+      "pack": "city_stock_compact_003.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000126",
+      "resource_id": "apparel_cotton_dress",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        768,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "3fd81d4eaeca3b429aaf85899cc7e3c9a0696766fc67b46223f045adf3fdf320",
+      "pack": "city_stock_compact_003.png",
+      "rect": [
+        512,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000128",
+      "resource_id": "apparel_work_overalls",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        896,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "3fc423ba6864d47a0297992a75186e84844add77c25a2bac1c218a96e39ae34a",
+      "pack": "city_stock_compact_003.png",
+      "rect": [
+        640,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000129",
+      "resource_id": "apparel_formal_robe",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "407982444a33624c46d4c4b51807d45d00eb20ab38472715d1ba5c45f62d22ee",
+      "pack": "city_stock_compact_003.png",
+      "rect": [
+        768,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000130",
+      "resource_id": "apparel_tailored_jacket",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "890843c9173c41b31c5aa8e29be01969a72f57908fe4736ec047d2b71366cbc1",
+      "pack": "city_stock_compact_003.png",
+      "rect": [
+        896,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000131",
+      "resource_id": "apparel_children_s_growth_adjustable_outfit",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "209368e0d3a0eb31fa1790f9c6e93c2d4e8be9323596a294c5ae14fb05f76472",
+      "pack": "city_stock_compact_003.png",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000132",
+      "resource_id": "apparel_maternity_adjustable_garment",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "b5acf019d3bcc3a7536a095719991e82b690759b8066a23d033381c6e349fb1e",
+      "pack": "city_stock_compact_003.png",
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000134",
+      "resource_id": "apparel_breathable_summer_outfit",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        512,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "9975e33ef1a905e9889553a7ac3c285222e9dc380032f2e35993f4ed6a59c991",
+      "pack": "city_stock_compact_003.png",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000136",
+      "resource_id": "apparel_modern_casual_shirt",
+      "previous_pack": "city_apparel_stock_001.png",
+      "previous_rect": [
+        640,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "e3c176f428c7680cd80a18952093778f8b9c454a8682cc2d27a21cb9bd7944a3",
+      "pack": "city_stock_compact_003.png",
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "WEA-000156",
+      "resource_id": "civilian_stock_embroidery_frame",
+      "previous_pack": "city_household_stock_001.png",
+      "previous_rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "31704ad6d4e1baa0007aa35d44ca9bfa85620d1aa3f946e11b3a08804e268f45",
+      "pack": "city_stock_compact_003.png",
+      "rect": [
+        512,
+        128,
+        128,
+        128
+      ]
+    }
+  ]
+}

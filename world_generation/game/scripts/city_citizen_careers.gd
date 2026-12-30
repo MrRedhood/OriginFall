@@ -11,6 +11,7 @@ const MAX_HAUL_WORKERS:=32
 const MAX_WATER_WORKERS:=32
 const MAX_WATER_TRANSFER:=10
 const MAX_DAILY_WORKERS:=256
+const Portable=preload("res://game/scripts/city_portable_relocation.gd")
 const FarmRules=preload("res://game/scripts/city_crop_farms.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const MAX_DAY:=40000000
@@ -81,7 +82,9 @@ func _take(pool:Array,role:String,count:int)->Array:
 	return result
 
 func _construction_before(r:Dictionary)->Dictionary:
-	return {"status":str(r.status),"stage_index":int(r.stage_index),"stage_labor":int(r.stage_labor),"repair_labor":int(r.repair_labor),"repair_count":r.repair_log.size()}
+	var before:={"status":str(r.status),"stage_index":int(r.stage_index),"stage_labor":int(r.stage_labor),"repair_labor":int(r.repair_labor),"repair_count":r.repair_log.size()}
+	if Portable.active(r):before["portable_progress"]=Portable.total_work(r)
+	return before
 func _job_before(j:Dictionary)->Dictionary:
 	return {"labor_done":int(j.labor_done),"elapsed_hours":int(j.elapsed_hours)}
 
@@ -96,7 +99,7 @@ func prepare_workday(day:int,survival,production,farms=null)->bool:
 	var jobs:Dictionary={}
 	var builds:Array=_owner.list_instances();builds.sort_custom(func(a,b):return str(a.id)<str(b.id))
 	for r in builds:
-		if r.status in ["planned","building","repairing"] and int(r.crew)>0:
+		if (r.status in ["planned","building","repairing"] or Portable.active(r)) and int(r.crew)>0:
 			var people:=_take(pool,"builder",int(r.crew))
 			jobs["builder:"+str(r.id)]={"role":"builder","station":str(r.id),"people":people,"before":_construction_before(r)}
 	var ids:Array=production.active_jobs();ids.sort()
@@ -136,7 +139,9 @@ func _base_work(plan:Dictionary,production,farms)->Dictionary:
 		if row.role=="builder":
 			var current:Dictionary=_owner.get_instance(row.station)
 			if current.is_empty():return {"ok":false}
-			if before.status=="repairing":
+			if before.has("portable_progress"):
+				actual=Portable.worked_on(current,int(plan.day)) and Portable.work_before(current,int(plan.day))==int(before.portable_progress)
+			elif before.status=="repairing":
 				actual=int(current.repair_labor)>int(before.repair_labor) or current.repair_log.size()>int(before.repair_count)
 			else:actual=int(current.stage_index)>int(before.stage_index) or (int(current.stage_index)==int(before.stage_index) and int(current.stage_labor)>int(before.stage_labor))
 		else:
@@ -616,7 +621,11 @@ func _validate_plan(p:Dictionary,people:Dictionary,final_day:int,completed_day:i
 		var r=p.jobs[key]
 		if not r is Dictionary or r.size()!=4 or r.get("role") not in ["builder","craftsman"] or not r.get("station") is String or key!=str(r.role)+":"+str(r.station) or not r.get("people") is Array or r.people.size()>(16 if r.get("role")=="builder" else 100) or not r.get("before") is Dictionary:return false
 		if r.role=="builder":
-			if _owner.get_instance(r.station).is_empty() or r.before.size()!=5 or r.before.get("status") not in ["planned","building","repairing"]:return false
+			var current:Dictionary=_owner.get_instance(r.station)
+			if current.is_empty():return false
+			if r.before.has("portable_progress"):
+				if r.before.size()!=6 or r.before.get("status")!="complete" or r.people.size()>1 or not _whole(r.before.portable_progress,0,MAX_DAY) or Portable.work_before(current,day)!=int(r.before.portable_progress) or not current.has("portable_moves"):return false
+			elif r.before.size()!=5 or r.before.get("status") not in ["planned","building","repairing"]:return false
 			for field in ["stage_index","stage_labor","repair_labor","repair_count"]:
 				if not _whole(r.before.get(field),0,MAX_DAY):return false
 		else:

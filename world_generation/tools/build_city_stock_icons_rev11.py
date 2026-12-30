@@ -11,6 +11,7 @@ import hashlib
 import json
 from pathlib import Path
 from PIL import Image
+from city_icon_receipt_binding import verify_active_cell
 from build_pfd_dish_icon_atlas import budget_bytes, MAX_ICON_PACKS
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -106,17 +107,14 @@ def check(caches: dict) -> None:
         atlas,cells,sources=expected(case,caches[kind]);actual=Image.open(REPO/target)
         assert actual.mode=="RGBA" and actual.size==atlas.size and actual.tobytes()==atlas.tobytes()
         assert json.loads((REPO/receipt).read_text())==receipt_for(case,atlas,cells,sources)
-        pack=Path(target).name
-        assert bindings["packs"][pack]=={"repository_path":target,"sha256":sha(REPO/target)}
-        for cell in cells:
-            ref={"pack":pack,"rect":cell["target_rect"]}
-            assert bindings["assets"][cell["asset_id"]]==ref
-            assert bindings["resources"][cell["resource_id"]]==dict(ref,asset_id=cell["asset_id"])
+        for cell in cells:verify_active_cell(REPO,bindings,target,cell)
         print(f"{kind}_REV11_ICON_QA {count} exact cells; {len(sources)} immutable originals; {atlas.width}x{atlas.height}; {(REPO/target).stat().st_size} bytes")
     print(f"CITY_STOCK_REV11_ICON_BUDGET {len(bindings['packs'])} packs; {budget_bytes(bindings)} source bytes")
 
 
 def build(caches: dict) -> None:
+    if (REPO/'assets/qa/city_stock_compact_icon_receipt.json').exists():
+        raise RuntimeError("Archived derivative; use --check for source and active compact mapping verification")
     bindings=json.loads(BINDINGS.read_text())
     prior={group:{k:v for k,v in bindings[group].items()} for group in ["packs","assets","resources"]}
     for case in CASES:

@@ -1,20 +1,20 @@
 extends "res://game/tests/verify_construction.gd"
 const Profiles=preload("res://game/scripts/asset_profiles.gd")
+const Compaction=preload("res://game/tests/city_stock_icon_compaction_fixture.gd")
 const Visuals=preload("res://game/scripts/resource_visuals.gd")
 const Guide=preload("res://game/scripts/recipe_book_panel.gd")
 const ProfilePanel=preload("res://game/scripts/asset_profile_panel.gd")
 const SPEC:="res://game/data/city_prepared_dishes.json"
-const DERIVATIVE:="city_prepared_dishes_001.png"
 
 func run()->void:
 	catalog=Catalog.new();check(catalog.valid,"Exact current production catalog")
 	def_data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))
 	var w:=FixtureWorld.new();var stock:=Production.new(catalog);var owner=make(w,stock,0,8)
 	var profiles:=Profiles.new(catalog);profiles.construction_catalog=owner;profiles.bind_gameplay_scope(w,null,stock)
-	var visuals:=Visuals.new()
+	var visuals:=Visuals.new();var compact:Dictionary=Compaction.references()
 	var spec:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(SPEC if FileAccess.file_exists(SPEC) else "res://tests/fixtures/city_prepared_dishes.json"))
 	check(spec.visuals.size()==28,"Exact reviewed dish cohort, no extra art aliases")
-	check(visuals.index.packs.size()==28,"Four bounded exact derivative atlases under icon pack cap")
+	check(visuals.index.packs.size()==28,"28 active exact icon packs after compaction")
 	var used_rects:Dictionary={}
 	for rid in spec.visuals:
 		var id:String=spec.visuals[rid]
@@ -27,8 +27,8 @@ func run()->void:
 		var artwork:=visuals.asset_icon(id)
 		check(icon is AtlasTexture and artwork is AtlasTexture and icon.get_size()==Vector2(128,128) and artwork.get_size()==Vector2(128,128),"Actual imported original-cell stock and visual icon "+id)
 		if icon is AtlasTexture and artwork is AtlasTexture:
-			check(icon.region==artwork.region and not used_rects.has(str(icon.region)) and visuals.resource_visual(rid).pack==DERIVATIVE,"Unique exact same derivative atlas region "+id)
-			used_rects[str(icon.region)]=true
+			check(icon.region==artwork.region and not used_rects.has(compact[id].pack+str(icon.region)) and visuals.resource_visual(rid).pack==compact[id].pack and icon.region==compact[id].rect,"Unique exact same derivative atlas region "+id)
+			used_rects[compact[id].pack+str(icon.region)]=true
 	check(used_rects.size()==28 and visuals.order.size()<=2,"All 28 cells distinct with bounded existing icon cache")
 	var absent:Dictionary=profiles.inspect("PFD-000001")
 	check(not absent.has("resource_id") and absent.recipes.is_empty() and absent.gameplay_connection.kind=="reference","Unimplemented chole bhature remains reference without made-up stock")

@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse,hashlib,json
 from pathlib import Path
 from PIL import Image
+from city_icon_receipt_binding import verify_active_cell
 from build_pfd_dish_icon_atlas import budget_bytes,MAX_ICON_PACKS
 
 PROJECT=Path(__file__).resolve().parents[1];REPO=PROJECT.parent
@@ -73,14 +74,14 @@ def check(spec,caches):
  atlas,cells,sources=expected(spec,caches)
  actual=Image.open(REPO/TARGET);assert actual.mode=='RGBA' and actual.size==atlas.size and actual.tobytes()==atlas.tobytes()
  assert json.loads((REPO/RECEIPT).read_text())==receipt(atlas,cells,sources)
- b=json.loads(BINDINGS.read_text()); assert b['packs'][TARGET.name]=={'repository_path':str(TARGET),'sha256':sha(REPO/TARGET)}
- for cell in cells:
-  ref={'pack':TARGET.name,'rect':cell['target_rect']}
-  assert b['assets'][cell['asset_id']]==ref and b['resources'][cell['resource_id']]==dict(ref,asset_id=cell['asset_id'])
+ b=json.loads(BINDINGS.read_text())
+ for cell in cells:verify_active_cell(REPO,b,str(TARGET),cell)
  assert len(b['packs'])<=MAX_ICON_PACKS
  print(f'CITY_HOUSEHOLD_STOCK_ICONS_QA {len(cells)} copied exact source cells; {len(sources)} immutable originals; {actual.width}x{actual.height}; {(REPO/TARGET).stat().st_size} bytes; {len(b["packs"])} packs; {budget_bytes(b)} source bytes')
 
 def build(spec,caches):
+ if (REPO/'assets/qa/city_stock_compact_icon_receipt.json').exists():
+  raise RuntimeError("Archived derivative; use --check for source and active compact mapping verification")
  atlas,cells,sources=expected(spec,caches)
  path=REPO/TARGET;path.parent.mkdir(parents=True,exist_ok=True);atlas.save(path,format='PNG',compress_level=9,optimize=False)
  q=REPO/RECEIPT;q.parent.mkdir(parents=True,exist_ok=True);q.write_text(json.dumps(receipt(atlas,cells,sources),ensure_ascii=False,indent=2)+'\n')

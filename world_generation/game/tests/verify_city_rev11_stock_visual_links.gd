@@ -1,5 +1,6 @@
 extends "res://game/tests/verify_construction.gd"
 const Profiles=preload("res://game/scripts/asset_profiles.gd")
+const Compaction=preload("res://game/tests/city_stock_icon_compaction_fixture.gd")
 const Visuals=preload("res://game/scripts/resource_visuals.gd")
 const Guide=preload("res://game/scripts/recipe_book_panel.gd")
 const Supply=preload("res://game/scripts/city_resource_supply_coverage.gd")
@@ -11,17 +12,17 @@ func run()->void:
 	def_data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))
 	var world:=FixtureWorld.new();var stock:=Production.new(catalog);var owner=make(world,stock,0,8)
 	var profiles:=Profiles.new(catalog);profiles.construction_catalog=owner;profiles.bind_gameplay_scope(world,null,stock)
-	var visuals:=Visuals.new()
+	var visuals:=Visuals.new();var compact:Dictionary=Compaction.references()
 	var dish:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(DISH_SPEC))
 	var clothing:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(APPAREL_SPEC))
 	check(dish.visuals.size()==29 and clothing.visuals.size()==30,"Exact two reviewed 29/30 cohorts")
-	check(visuals.index.packs.size()==29,"Two additional derivative atlases under unchanged 32-pack budget")
+	check(visuals.index.packs.size()==28,"28 active exact packs under unchanged 32-pack budget")
 	var regions:Dictionary={}
 	for spec in [dish,clothing]:
 		for rid in spec.visuals:
 			var aid:String=spec.visuals[rid]
 			var category:="Textile products" if aid.begins_with("WEA-") else "Food products"
-			var expected_pack:="city_apparel_stock_001.png" if aid.begins_with("WEA-") else "city_prepared_dishes_002.png"
+			var expected_pack:String=compact[aid].pack
 			var profile:Dictionary=profiles.inspect(aid)
 			check(profile.resource_id==rid and profile.name==catalog.resource_name(rid) and profile.gameplay_connection.kind=="stock","Exact distinct real stock profile "+aid)
 			check(catalog.resource(rid).category==category and profile.get("visual_alias_resources",[]).is_empty(),"No generic or cross-category stock alias "+aid)
@@ -32,7 +33,7 @@ func run()->void:
 			check(item is AtlasTexture and appearance is AtlasTexture and item.get_size()==Vector2(128,128) and appearance.get_size()==Vector2(128,128),"Actual imported 128px authored cell "+aid)
 			if item is AtlasTexture and appearance is AtlasTexture:
 				var key:=expected_pack+str(item.region)
-				check(item.region==appearance.region and not regions.has(key) and visuals.resource_visual(rid).pack==expected_pack,"Unique exact asset and stock atlas region "+aid)
+				check(item.region==appearance.region and not regions.has(key) and visuals.resource_visual(rid).pack==expected_pack and item.region==compact[aid].rect,"Unique exact asset and stock atlas region "+aid)
 				regions[key]=true
 	check(regions.size()==59,"59 unique exact icon regions")
 	check(visuals.resource_icon("dish_plain_dosa")!=null and visuals.order.size()<=2,"First dish atlas still works; existing two-atlas LRU bounded")

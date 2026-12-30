@@ -20,7 +20,7 @@ const MID_EXIT_DISTANCE:=460.0
 const Roster=preload("res://game/scripts/v1_roster_policy.gd")
 const STATIC_R1_ONLY := ["FAU-000061","FAU-000092","FAU-000093","FAU-000095","FAU-000116"]
 static func static_only(model_id:String)->bool:
-	return STATIC_R1_ONLY.has(model_id) or Roster.shared_revision(model_id)>0
+	return STATIC_R1_ONLY.has(model_id) or Roster.shared_revision(model_id) in [2,3,4,5,6]
 
 static func choose(v1:bool,zoom:float,distance:float,previous:String="",compact:bool=false)->String:
 	if not is_finite(distance) or distance<0.0:return "far"

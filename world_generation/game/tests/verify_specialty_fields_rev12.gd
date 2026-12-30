@@ -23,7 +23,7 @@ func run()->void:
 		check(false,"Explicit old and new actual V2 geographic revisions");quit(1);return
 	check(World.flora_contract(11)=="3bb5c36c9146c82114ef5b1c7c528804e5ac9739fa9384cff1873b58b120deeb" and World.flora_contract(12)=="4b188ac513da03e9e10a5968fc761686e8d61cbf8b5eb06cbcc5f3f071adab12","Exact separate revision fingerprint and unchanged prior contract")
 	check(not VWorld.new().configure_virtual(1,Coordinates.LEGACY_SIDE_M,0,12) and not World.new().new_world(1,12),"New field cohort V2 only")
-	check(Farm.FIELD12_CROPS.size()==16 and Sites.FIELD12_STOCK.size()==16 and Farm.CROPS.size()==70,"Sixteen exact additive edible crops")
+	check(Farm.FIELD12_CROPS.size()==16 and Sites.FIELD12_STOCK.size()==16 and Farm.CROPS.size()-Farm.FIELD15_CROPS.size()==70,"Sixteen exact additive edible crops")
 	var found:Dictionary={};var prior:Dictionary={};var positives:=0;var added:=0;var misses:=0;var preserved:=true;var correct:=true
 	for z in 110:
 		for x in 110:

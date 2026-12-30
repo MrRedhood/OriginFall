@@ -26,10 +26,14 @@ const ORCHARD14_REVISION:=14
 const ORCHARD14_POLICY:="virtual_perennial_commodity_orchard_empty_extension_v1"
 const ORCHARD14_CHANCE:=.085
 const ORCHARD14_STOCK:=["apple_seed","pear_seed","olive_cutting","avocado_seed","pistachio_seed","almond_seed","oil_palm_seed","cacao_seed","coffee_seed"]
-const ALL_STOCK:=ORIGINAL_STOCK+EXTENDED_STOCK+VEGETABLE_STOCK+FIELD12_STOCK+ORCHARD_STOCK+ORCHARD14_STOCK
+const FIELD15_REVISION:=15
+const FIELD15_POLICY:="virtual_industrial_botanical_field_empty_extension_v1"
+const FIELD15_CHANCE:=.085
+const FIELD15_STOCK:=["hemp_seed","jute_seed","kenaf_seed","ramie_rhizome","taro_corm","wild_rice_grain","calendula_seed","echinacea_seed","chamomile_seed","basil_seed","oregano_seed"]
+const ALL_STOCK:=ORIGINAL_STOCK+EXTENDED_STOCK+VEGETABLE_STOCK+FIELD12_STOCK+ORCHARD_STOCK+ORCHARD14_STOCK+FIELD15_STOCK
 
 static func stock_for_revision(revision:int)->Array:
-	return ALL_STOCK if revision>=ORCHARD14_REVISION else ORIGINAL_STOCK+EXTENDED_STOCK+VEGETABLE_STOCK+FIELD12_STOCK+ORCHARD_STOCK if revision>=ORCHARD_REVISION else ORIGINAL_STOCK+EXTENDED_STOCK+VEGETABLE_STOCK+FIELD12_STOCK if revision>=FIELD12_REVISION else ORIGINAL_STOCK+EXTENDED_STOCK+VEGETABLE_STOCK if revision>=VEGETABLE_REVISION else ORIGINAL_STOCK+EXTENDED_STOCK
+	return ALL_STOCK if revision>=FIELD15_REVISION else ORIGINAL_STOCK+EXTENDED_STOCK+VEGETABLE_STOCK+FIELD12_STOCK+ORCHARD_STOCK+ORCHARD14_STOCK if revision>=ORCHARD14_REVISION else ORIGINAL_STOCK+EXTENDED_STOCK+VEGETABLE_STOCK+FIELD12_STOCK+ORCHARD_STOCK if revision>=ORCHARD_REVISION else ORIGINAL_STOCK+EXTENDED_STOCK+VEGETABLE_STOCK+FIELD12_STOCK if revision>=FIELD12_REVISION else ORIGINAL_STOCK+EXTENDED_STOCK+VEGETABLE_STOCK if revision>=VEGETABLE_REVISION else ORIGINAL_STOCK+EXTENDED_STOCK
 
 
 static func enabled(world)->bool:
@@ -180,6 +184,27 @@ static func _orchard14_options(base:Dictionary)->Array[String]:
 				if id not in out:out.append(id)
 	return out
 
+const FIELD15_RULES=[
+	[[2,4],7.0,30.0,.27,["hemp_seed","calendula_seed","echinacea_seed","chamomile_seed","oregano_seed"]],
+	[[2,4,5],13.0,34.0,.29,["basil_seed","kenaf_seed"]],
+	[[1,5,11,14],18.0,36.0,.35,["jute_seed","kenaf_seed","ramie_rhizome"]],
+	[[1,11,14],18.0,35.0,.42,["taro_corm"]]
+]
+const WILD_RICE15_RULE:=[[2,4,11,14],12.0,31.0,.40,128.0]
+static func field15_contract()->Dictionary:
+	return {"revision":FIELD15_REVISION,"policy":FIELD15_POLICY,"chance":FIELD15_CHANCE,"cell_m":CELL_M,"capacity":[1,4],"rules":FIELD15_RULES,"wild_rice_dry_bank":WILD_RICE15_RULE}
+static func _field15_options(base:Dictionary)->Array[String]:
+	if base.get("water","none")!="none" or int(base.get("ocean",0))>0:return []
+	var biome:=int(base.get("biome",-1));var temperature:=float(base.get("temp",-100));var wet:=float(base.get("moisture",0))
+	if not is_finite(temperature) or not is_finite(wet):return []
+	var out:Array[String]=[]
+	for rule in FIELD15_RULES:
+		if biome in rule[0] and temperature>=rule[1] and temperature<=rule[2] and wet>=rule[3]:
+			for id in rule[4]:
+				if id not in out:out.append(id)
+	if biome in WILD_RICE15_RULE[0] and temperature>=WILD_RICE15_RULE[1] and temperature<=WILD_RICE15_RULE[2] and wet>=WILD_RICE15_RULE[3] and float(base.get("freshwater_distance_m",INF))<=WILD_RICE15_RULE[4]:out.append("wild_rice_grain")
+	return out
+
 static func definition(world,id:String)->Dictionary:
 	if not enabled(world) or id.length()>96:return {}
 	var parts:=id.split(":")
@@ -215,7 +240,12 @@ static func definition(world,id:String)->Dictionary:
 	if world.has_method("flora_revision") and int(world.flora_revision())>=ORCHARD14_REVISION:
 		orchard14_sig=(ORCHARD14_POLICY+":"+id).sha256_text()
 		orchard14_hit=float(orchard14_sig.substr(0,8).hex_to_int())/4294967296.0<ORCHARD14_CHANCE
-	if not old_hit and not extra_hit and not vegetable_hit and not field12_hit and not orchard_hit and not orchard14_hit:return {}
+	var field15_sig:=""
+	var field15_hit:=false
+	if world.has_method("flora_revision") and int(world.flora_revision())>=FIELD15_REVISION:
+		field15_sig=(FIELD15_POLICY+":"+id).sha256_text()
+		field15_hit=float(field15_sig.substr(0,8).hex_to_int())/4294967296.0<FIELD15_CHANCE
+	if not old_hit and not extra_hit and not vegetable_hit and not field12_hit and not orchard_hit and not orchard14_hit and not field15_hit:return {}
 	var pt:Array=world.from_global_meters(minf((float(x)+0.5)*CELL_M,side-0.5),minf((float(z)+0.5)*CELL_M,side-0.5))
 	if pt.size()!=2:return {}
 	var base:Dictionary=world.sample_base(float(pt[0]),float(pt[1]),180)
@@ -237,6 +267,9 @@ static func definition(world,id:String)->Dictionary:
 	if options.is_empty() and orchard14_hit:
 		options=_orchard14_options(base)
 		signature=orchard14_sig;policy=ORCHARD14_POLICY
+	if options.is_empty() and field15_hit:
+		options=_field15_options(base)
+		signature=field15_sig;policy=FIELD15_POLICY
 	if options.is_empty():return {}
 	var ix:=clampi(floori(float(signature.substr(8,8).hex_to_int())/4294967296.0*options.size()),0,options.size()-1)
 	var capacity:=1+clampi(floori(float(signature.substr(16,8).hex_to_int())/4294967296.0*4.0),0,3)

@@ -537,6 +537,54 @@
         "FAU-000124",
         "FAU-000125"
       ]
+    },
+    {
+      "path": "assets/runtime/fauna/African_Leopard_mobile.glb",
+      "ids": [
+        "FAU-000005"
+      ],
+      "budget": 150,
+      "sha256": "e90441c8fbe68401717de253be17f8ed8748f5683a878652904ff46b39e57a16",
+      "source_bytes": 1862160,
+      "v7_extra_ids": [
+        "FAU-000005"
+      ]
+    },
+    {
+      "path": "assets/runtime/fauna/Baboon_mobile.glb",
+      "ids": [
+        "FAU-000013"
+      ],
+      "budget": 150,
+      "sha256": "29997570a41fc297d2fd9ebf96de6e7afa65447a22af72aa95297d08dc2d0404",
+      "source_bytes": 1748512,
+      "v7_extra_ids": [
+        "FAU-000013"
+      ]
+    },
+    {
+      "path": "assets/runtime/fauna/Chimpanzee_mobile.glb",
+      "ids": [
+        "FAU-000012"
+      ],
+      "budget": 150,
+      "sha256": "730f9db2746065b389a24dd4efcf06fd99647040f7258a566b417642d67f7359",
+      "source_bytes": 1648952,
+      "v7_extra_ids": [
+        "FAU-000012"
+      ]
+    },
+    {
+      "path": "assets/runtime/fauna/Gorilla_mobile.glb",
+      "ids": [
+        "FAU-000011"
+      ],
+      "budget": 150,
+      "sha256": "0972cce94f704845b109d3eecbd0e35be637ded0eacd43d2f1c45dcd594116c8",
+      "source_bytes": 1636572,
+      "v7_extra_ids": [
+        "FAU-000011"
+      ]
     }
   ],
   "buildings": [

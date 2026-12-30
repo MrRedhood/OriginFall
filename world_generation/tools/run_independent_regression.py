@@ -19,6 +19,15 @@ from pathlib import Path
 # through the global bounded multiplier. Tests retain their own inner deadlines.
 CORE = {
     'game/tests/verify_virtual_region_scale.gd': ('VIRTUAL_REGION_SCALE_QA ', 180),
+    'game/tests/verify_city_portable_session.gd': ('CITY_PORTABLE_SESSION_QA ', 360),
+    'game/tests/verify_city_orchard_processing.gd': ('CITY_ORCHARD_PROCESSING_QA ', 360),
+    'game/tests/verify_city_orchard_textile_visual_links.gd': ('CITY_ORCHARD_TEXTILE_VISUAL_LINKS_QA ', 360),
+    'game/tests/verify_city_portable_shelters.gd': ('CITY_PORTABLE_SHELTERS_QA ', 360),
+    'game/tests/verify_industrial_fields_rev15.gd': ('FIELD15_QA ', 360),
+    'game/tests/verify_v2_fauna_revision7.gd': ('V2_FAUNA_REVISION7_QA ', 360),
+    'game/tests/verify_city_public_leisure.gd': ('CITY_PUBLIC_LEISURE_QA ', 360),
+    'game/tests/verify_city_specialty_meals.gd': ('CITY_SPECIALTY_MEALS_QA ', 360),
+    'game/tests/verify_city_specialty_public_session.gd': ('CITY_SPECIALTY_PUBLIC_SESSION_QA ', 360),
     'game/tests/verify_city_adobe_construction.gd': ('CITY_ADOBE_CONSTRUCTION_QA ', 360),
     'game/tests/verify_city_adobe_material_catalog.gd': ('CITY_ADOBE_MATERIAL_CATALOG_QA ', 360),
     'game/tests/verify_city_household_orchard_catalog.gd': ('CITY_HOUSEHOLD_ORCHARD_CATALOG_QA ', 360),
@@ -304,7 +313,7 @@ SCENE = {
 }
 # Never execute helper scripts as suites: these generate fixtures, benchmarks,
 # or QA exports. Their results are not general regression acceptance gates.
-EXCLUDED = {"tests/stub_world.gd", "tests/counting_plant_ecology.gd",
+EXCLUDED = {"game/tests/city_stock_icon_compaction_fixture.gd","tests/stub_world.gd", "tests/counting_plant_ecology.gd",
             "tests/benchmark_planet_atlas.gd", "tests/benchmark_production.gd",
     "tests/measure_flora_lod_regions.gd",
     "tests/benchmark_supplemental_flora.gd",

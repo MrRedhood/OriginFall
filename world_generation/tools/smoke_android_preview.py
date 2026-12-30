@@ -228,9 +228,28 @@ def verify_actual_planet_map(process,out):
 
 def screenshot(path):
     path.parent.mkdir(parents=True,exist_ok=True)
-    with path.open("wb") as out:
-        r=subprocess.run(["adb","exec-out","screencap","-p"],stdout=out,stderr=subprocess.PIPE,check=False,timeout=30)
-    if r.returncode!=0 or path.stat().st_size<1000:raise RuntimeError("Emulator screenshot failed")
+    # Translated guests can briefly reject a screenshot during a UI surface
+    # transition. Retry the actual capture, never invent or reuse a previous
+    # frame, and retain the original hard failure after bounded attempts.
+    temporary=path.with_suffix(".capture.part")
+    errors=[]
+    for attempt in range(3):
+        try:
+            with temporary.open("wb") as out:
+                r=subprocess.run(["adb","exec-out","screencap","-p"],stdout=out,stderr=subprocess.PIPE,check=False,timeout=30)
+            size=temporary.stat().st_size
+            if r.returncode==0 and 1000<=size<=64*1024*1024:
+                with temporary.open("rb") as image:
+                    header=image.read(24);image.seek(-12,2);tail=image.read(12)
+                if header[:8]==b"\x89PNG\r\n\x1a\n" and header[12:16]==b"IHDR" and 0<int.from_bytes(header[16:20],"big")<=4096 and 0<int.from_bytes(header[20:24],"big")<=4096 and tail[4:8]==b"IEND":
+                    temporary.replace(path);return
+            errors.append(f"attempt {attempt+1}: exit={r.returncode}, bytes={size}")
+        except subprocess.TimeoutExpired:
+            errors.append(f"attempt {attempt+1}: timeout")
+        finally:
+            temporary.unlink(missing_ok=True)
+        if attempt<2:time.sleep(1)
+    raise RuntimeError("Emulator screenshot failed: "+"; ".join(errors))
 
 def immersive_education_button(xml):
     """Only a known Android SystemUI fullscreen education prompt; no generic
@@ -480,7 +499,7 @@ def main():
         mem=shell("dumpsys","meminfo",APP,timeout=60)
         (a.output/"meminfo.txt").write_text(mem)
         pss_match=re.search(r"TOTAL PSS:\s*(\d+)",mem) or re.search(r"^\s*TOTAL\s+(\d+)",mem,re.M)
-        context.update({"ok":True,"status":"runtime_verified","pid":int(current_pid),"probe":report,"total_pss_kib":int(pss_match.group(1)) if pss_match else None,"apk_sha256":static["sha256"],"test_path":"actual APK install + launcher + adb touch Play + seed input + Start New + Place campfire + 30 visible settlers + 1000 km square virtual map","measurement_scope":"Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred","visual_world_band":visual})
+        context.update({"ok":True,"status":"runtime_verified","pid":int(current_pid),"probe":report,"total_pss_kib":int(pss_match.group(1)) if pss_match else None,"apk_sha256":static["sha256"],"test_path":"actual APK install + launcher + adb touch Play + seed input + Start New + Place campfire + 30 visible settlers + 1500 km square virtual map","measurement_scope":"Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred","visual_world_band":visual})
         logs=logs_for_pid(current_pid)
         if visual["exact_black_fraction"]>0.20:
             context["startup_verified"]=True

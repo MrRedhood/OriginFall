@@ -12,6 +12,7 @@ import hashlib
 import json
 from pathlib import Path
 from PIL import Image
+from city_icon_receipt_binding import verify_active_cell
 
 PROJECT = Path(__file__).resolve().parents[1]
 REPO = PROJECT.parent
@@ -108,18 +109,17 @@ def check(cache: Path | None) -> None:
         "dimensions": list(actual.size), "sources": sources, "cells": cells
     }
     bindings = json.loads(BINDINGS.read_text())
-    assert bindings["packs"][TARGET.name] == {"repository_path": str(TARGET), "sha256": sha(target)}
     assert len(bindings["packs"]) <= MAX_ICON_PACKS
     total_bytes = budget_bytes(bindings)
     for cell in cells:
-        expected_binding = {"pack": TARGET.name, "rect": cell["target_rect"]}
-        assert bindings["assets"][cell["asset_id"]] == expected_binding
-        assert bindings["resources"][cell["resource_id"]] == dict(expected_binding, asset_id=cell["asset_id"])
+        verify_active_cell(REPO,bindings,str(TARGET),cell)
     print(f"PFD_ICON_ATLAS_QA {len(cells)} exact cells; {len(sources)} preserved originals; "
           f"{actual.width}x{actual.height}; {target.stat().st_size} bytes; {len(bindings['packs'])} icon packs; {total_bytes} source bytes")
 
 
 def build(cache: Path | None) -> None:
+    if (REPO/'assets/qa/city_stock_compact_icon_receipt.json').exists():
+        raise RuntimeError("Archived derivative; use --check for source and active compact mapping verification")
     atlas, cells, sources = expected_cells(cache)
     target = REPO / TARGET
     target.parent.mkdir(parents=True, exist_ok=True)

@@ -6,7 +6,7 @@ import shutil
 import tempfile
 import unittest
 from v1_stage_contract import (
-    FAUNA4_PATH, FAUNA5_PATH, FAUNA6_PATH, FAUNA6_PACKS, FAUNA6_IDS,
+    FAUNA4_PATH, FAUNA5_PATH, FAUNA6_PATH, FAUNA7_PATH, FAUNA6_PACKS, FAUNA6_IDS,
     MAX_V1_PACKS, MAX_V1_RAW_BYTES, CORE_PATH, CITIZENS_PATH, OVERLAY_PATHS,
     GEOMETRY_PLAN_PATH, selected_assets,
 )
@@ -39,7 +39,7 @@ class Revision6Stage(unittest.TestCase):
     def test_fail_closed_wrong_source_ids_size_or_missing(self):
         with tempfile.TemporaryDirectory() as tmp:
             project=Path(tmp)
-            for rel in (CORE_PATH,CITIZENS_PATH,*OVERLAY_PATHS,FAUNA4_PATH,FAUNA5_PATH,FAUNA6_PATH,GEOMETRY_PLAN_PATH):
+            for rel in (CORE_PATH,CITIZENS_PATH,*OVERLAY_PATHS,FAUNA4_PATH,FAUNA5_PATH,FAUNA6_PATH, FAUNA7_PATH,GEOMETRY_PLAN_PATH):
                 dst=project/rel;dst.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copyfile(PROJECT/rel,dst)
             self.assertFalse(selected_assets(project)[1])

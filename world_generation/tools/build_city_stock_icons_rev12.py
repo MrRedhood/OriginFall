@@ -10,6 +10,7 @@ import hashlib
 import json
 from pathlib import Path
 from PIL import Image
+from city_icon_receipt_binding import verify_active_cell
 from build_pfd_dish_icon_atlas import budget_bytes, MAX_ICON_PACKS
 
 PROJECT=Path(__file__).resolve().parents[1]
@@ -108,10 +109,7 @@ def check(caches:dict,food:Path,ordinary:Path)->None:
     assert actual.mode=="RGBA" and actual.size==atlas.size and actual.tobytes()==atlas.tobytes()
     assert json.loads((REPO/RECEIPT).read_text())==receipt(atlas,cells,sources,reused)
     bindings=json.loads(BINDINGS.read_text())
-    assert bindings["packs"][TARGET.name]=={"repository_path":str(TARGET),"sha256":sha(REPO/TARGET)}
-    for cell in cells:
-        expected_row={"pack":TARGET.name,"rect":cell["target_rect"]}
-        assert bindings["assets"][cell["asset_id"]]==expected_row and bindings["resources"][cell["resource_id"]]==dict(expected_row,asset_id=cell["asset_id"])
+    for cell in cells:verify_active_cell(REPO,bindings,str(TARGET),cell)
     for cell in reused:
         pack=cell["existing_pack"];a,r=cell["asset_id"],cell["resource_id"]
         assert bindings["packs"][pack]=={"repository_path":cell["source_png"],"sha256":sources[cell["source_png"]]["sha256"]}
@@ -122,6 +120,8 @@ def check(caches:dict,food:Path,ordinary:Path)->None:
     print(f"CITY_STOCK_REV12_ICONS_QA {len(cells)} exact copied cells + {len(reused)} existing reused; {len(sources)} immutable originals; {actual.width}x{actual.height}; {(REPO/TARGET).stat().st_size} bytes; {len(bindings['packs'])} packs; {budget_bytes(bindings)} source bytes")
 
 def build(caches:dict,food:Path,ordinary:Path)->None:
+    if (REPO/'assets/qa/city_stock_compact_icon_receipt.json').exists():
+        raise RuntimeError("Archived derivative; use --check for source and active compact mapping verification")
     atlas,cells,sources,reused=expected(caches,food,ordinary)
     path=REPO/TARGET;path.parent.mkdir(parents=True,exist_ok=True);atlas.save(path,format="PNG",compress_level=9,optimize=False)
     q=REPO/RECEIPT;q.parent.mkdir(parents=True,exist_ok=True);q.write_text(json.dumps(receipt(atlas,cells,sources,reused),ensure_ascii=False,indent=2)+"\n")

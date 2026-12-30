@@ -45,10 +45,14 @@ const ROWS:={
 	"BLD-007006":["Craft exhibition pavilion","PBL-000045","Classical","leisure","exhibition","family_5_civic",10,0,"exhibition",Vector3(11.900,10.700,3.940),"legacy_exterior_buildings_004",[]],
 	"BLD-007011":["Village open-air theatre","PBL-000045","Classical","leisure","theatre","family_5_civic",12,0,"theatre",Vector3(13.000,12.100,3.700),"legacy_exterior_buildings_004",[]],
 	"BLD-003066":["Public library","PBL-000039","Modern","leisure","library","family_8_civic",12,0,"library",Vector3(18.000,14.000,4.940),"late_era_exterior_buildings_004",[]],
-	"BLD-007026":["Open civic sports arena","PBL-000039","Modern","leisure","sports","family_8_civic",16,0,"sports",Vector3(18.400,14.800,4.660),"legacy_exterior_buildings_004",[]]
+	"BLD-007026":["Open civic sports arena","PBL-000039","Modern","leisure","sports","family_8_civic",16,0,"sports",Vector3(18.400,14.800,4.660),"legacy_exterior_buildings_004",[]],
+	"BLD-007021":["Museum exterior","PBL-000039","Modern","leisure","museum","family_8_civic",12,0,"museum",Vector3(14.800,11.900,6.660),"legacy_exterior_buildings_004",[]],
+	"PBL-000194":["Public assembly plaza","PBL-000045","Classical","leisure","assembly","family_5_civic",12,0,"assembly",Vector3(13.630,11.630,2.067),"priority_civic_utilities_009",[]]
 }
 const IDS:=["BLD-000022","BLD-000079","BLD-000541","BLD-000542","BLD-000543","BLD-000544","BLD-000545","BLD-000546","BLD-000547","BLD-000548","BLD-000549","BLD-000550","BLD-000801","BLD-000811","BLD-000851","BLD-000852","BLD-000871","BLD-000872","BLD-000881","BLD-000882","BLD-000921","BLD-000922","BLD-000923","BLD-000924","BLD-000925","BLD-000926","BLD-000927","PBL-000046","PBL-000047"]
 const LEISURE_IDS:=["PBL-000044","BLD-007006","BLD-007011","BLD-003066","BLD-007026"]
+const PUBLIC_LEISURE_IDS:=["BLD-007021","PBL-000194"]
+const PUBLIC_LEISURE_HASHES:={"BLD-007021":"49bf91224bc48eeb637323ce8094faefa348cea88e7b92a133de91cf8a01a6e5","PBL-000194":"7d489e42f606c27a78d61f5350306dc6e6f73e6ca0503fe21c1a690024d08cf8"}
 static var _base:Dictionary={}
 static var _definitions:Dictionary={}
 static var _meshes:Dictionary={}
@@ -105,6 +109,10 @@ static func definition(id:String)->Dictionary:
 		d.site_rule="drained"
 		d.stages=[{"name":"Drain and mark communal clearing","labor_hours":12,"materials":{"river_pebble":10}},{"name":"Timber posts and roof frame","labor_hours":24,"materials":{"oak_branch":18,"willow_twig":8}},{"name":"Leaf roof and fiber ties","labor_hours":24,"materials":{"oak_leaf":12,"common_reed_fiber":3}}]
 		d.maintenance={"oak_leaf":2,"willow_twig":2}
+	elif id=="PBL-000194":
+		d.site_rule="drained"
+		d.stages=[{"name":"Level and drain courtyard","labor_hours":48,"materials":{"river_pebble":30,"river_gravel":24}},{"name":"Pave public gathering site","labor_hours":72,"materials":{"fired_brick":36,"lime_mortar":12}},{"name":"Set boundary benches and speaker platform","labor_hours":36,"materials":{"oak_plank":18,"cut_limestone_block":12}}]
+		d.maintenance={"fired_brick":3,"oak_plank":2}
 	elif r[1]=="BLD-000116":
 		d.site_rule="drained"
 		d.stages[2].name="Roof and simple furnishings"
@@ -121,11 +129,16 @@ static func definition(id:String)->Dictionary:
 		"school":d.notes="Actual "+tier(id)+" education attendance and graduation with voluntary named teaching staff and local seats. Shares one research clock for the entire tier; no specialized credential, boarding or automatic skill unlock."
 		"leisure":d.notes="Bounded voluntary communal leisure visits at a completed local building. Modest wellbeing relief only; no politics, credentials, research output, or paid attendance. Actual capacity and citizen availability apply."
 		"institute":d.notes="Operational institute gives up to "+str(institute_bonus(id))+"% acceleration of the existing active education research-point clocks. Strongest institute applies once; no field-specific scientific experiment, researcher profession, or independent point grant."
+	if PUBLIC_LEISURE_HASHES.has(id):
+		d["source_mesh_sha256"]=PUBLIC_LEISURE_HASHES[id]
+		if id=="BLD-007021":d.notes+=" Quiet exhibition visit only; no curated collections or historical discoveries."
+		else:d.notes+=" Voluntary public gathering only; no elections, voting, government or laws."
 	_definitions[id]=d
 	return d.duplicate(true)
 
 static func expand(base:Dictionary)->Dictionary:return _expand(base,IDS)
 static func expand_leisure(base:Dictionary)->Dictionary:return _expand(base,LEISURE_IDS)
+static func expand_public_leisure(base:Dictionary)->Dictionary:return _expand(base,PUBLIC_LEISURE_IDS)
 static func _expand(base:Dictionary,ids:Array)->Dictionary:
 	if not base.get("records") is Array or base.records.is_empty():return {}
 	var result:=base.duplicate(true);var present:Dictionary={}
@@ -207,6 +220,12 @@ static func mesh(id:String)->ArrayMesh:
 		for i in (4 if long else 2):
 			var at:=-x*.7+float(i)*x*.34
 			Geometry._box(st,Vector3(at,ground,z*.50),Vector3(at+x*.22,ground+h*.12,z*.83),accent)
+	elif form=="assembly":
+		Geometry._box(st,Vector3(-x*.8,ground,-z*.8),Vector3(x*.8,h*.14,z*.8),wall)
+		Geometry._box(st,Vector3(-x*.40,h*.14,-z*.72),Vector3(x*.40,h*.30,-z*.45),accent)
+		for side in [-.73,.73]:
+			Geometry._box(st,Vector3(x*side-x*.08,h*.14,-z*.60),Vector3(x*side+x*.08,h*.26,z*.58),roof)
+			Geometry._box(st,Vector3(x*side-x*.05,h*.26,-z*.74),Vector3(x*side+x*.05,h,-z*.64),accent)
 	elif form=="meeting":
 		_tower(st,Vector2.ZERO,x*.86,z*.86,ground,h*.52,h,wall,roof)
 	elif form in ["theatre","sports"]:
@@ -253,7 +272,8 @@ static func picture(id:String)->Texture2D:
 	var p:=_palette(id);var a:String=p[0].to_html(false);var b:String=p[1].to_html(false);var c:String=p[2].to_html(false)
 	var form:=str(ROWS[id][8]);var label:=str({"storage":"Storage","clinic":"Care","school":"School","institute":"Research","leisure":"Community"}[kind(id)])
 	var svg:='<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><rect width="128" height="128" rx="12" fill="#ddd8c8"/><path fill="#a5a28d" d="M8 88L66 57L121 87L61 119Z"/>'
-	if form=="pit":svg+='<ellipse cx="64" cy="81" rx="37" ry="18" fill="#'+a+'"/><ellipse cx="64" cy="76" rx="31" ry="15" fill="#'+b+'"/><path stroke="#'+c+'" stroke-width="3" d="M41 73L84 82M44 66L88 75"/>'
+	if form=="assembly":svg+='<path fill="#'+a+'" d="M19 74L64 47L109 74L64 102Z"/><path fill="#'+b+'" d="M25 72L63 52L68 57L31 78ZM64 95L104 74L98 69L59 90Z"/><path fill="#'+c+'" d="M43 56L65 43L83 53L63 66Z"/>'
+	elif form=="pit":svg+='<ellipse cx="64" cy="81" rx="37" ry="18" fill="#'+a+'"/><ellipse cx="64" cy="76" rx="31" ry="15" fill="#'+b+'"/><path stroke="#'+c+'" stroke-width="3" d="M41 73L84 82M44 66L88 75"/>'
 	else:
 		svg+='<path fill="#'+a+'" d="M20 53L62 73L62 101L20 81Z"/><path fill="#'+c+'" d="M62 73L96 52L96 80L62 101Z"/><path fill="#'+b+'" d="M14 53L43 28L68 39L103 50L62 76Z"/><path fill="#394748" d="M72 75L83 69L83 90L72 96Z"/>'
 		if kind(id)=="storage":svg+='<path stroke="#'+b+'" stroke-width="4" d="M21 91L42 101M34 87L55 97"/>'

@@ -44,6 +44,14 @@ FAUNA6_PACKS = {
     ),
 }
 FAUNA6_IDS = set().union(*(spec[2] for spec in FAUNA6_PACKS.values()))
+FAUNA7_PATH = Path("game/data/v7_fauna_packs.json")
+FAUNA7_PACKS = {
+    'assets/runtime/fauna/African_Leopard_mobile.glb': ('e90441c8fbe68401717de253be17f8ed8748f5683a878652904ff46b39e57a16', 1862160, {'FAU-000005'}),
+    'assets/runtime/fauna/Baboon_mobile.glb': ('29997570a41fc297d2fd9ebf96de6e7afa65447a22af72aa95297d08dc2d0404', 1748512, {'FAU-000013'}),
+    'assets/runtime/fauna/Chimpanzee_mobile.glb': ('730f9db2746065b389a24dd4efcf06fd99647040f7258a566b417642d67f7359', 1648952, {'FAU-000012'}),
+    'assets/runtime/fauna/Gorilla_mobile.glb': ('0972cce94f704845b109d3eecbd0e35be637ded0eacd43d2f1c45dcd594116c8', 1636572, {'FAU-000011'}),
+}
+FAUNA7_IDS = set().union(*(spec[2] for spec in FAUNA7_PACKS.values()))
 MAX_V1_PACKS = 240
 MAX_V1_RAW_BYTES = 300 * 1024**2
 SHA_RE = re.compile(r"[a-f0-9]{64}")
@@ -144,6 +152,23 @@ def read_core(project):
         plan=read(project/GEOMETRY_PLAN_PATH)
         if any(row.get("path") in FAUNA6_PACKS for row in plan.get("lods",[])):
             raise ValueError("Missing revision-6 fauna pack descriptors")
+    if (project/FAUNA7_PATH).is_file():
+        ext=read(project/FAUNA7_PATH)
+        packs=ext.get("packs")
+        if ext.get("schema")!=1 or ext.get("kind")!="v7_fauna_packs" or ext.get("roster_revision")!=7 or not isinstance(packs,list) or len(packs)!=len(FAUNA7_PACKS):
+            raise ValueError("Invalid revision-7 fauna pack descriptors")
+        seen=set()
+        for pack in packs:
+            if not isinstance(pack,dict) or pack.get("repository_path") not in FAUNA7_PACKS or pack["repository_path"] in seen:
+                raise ValueError("Invalid revision-7 fauna source")
+            source=pack["repository_path"];sha,size,ids=FAUNA7_PACKS[source]
+            if pack.get("sha256")!=sha or pack.get("bytes")!=size or pack.get("ids")!=sorted(ids) or pack.get("kind")!="animal" or pack.get("target")!="animal_assets/"+Path(source).name:
+                raise ValueError("Revision-7 fauna pack identity mismatch")
+            seen.add(source);rows.append({**pack,"roster_revision":7})
+    elif (project/GEOMETRY_PLAN_PATH).is_file():
+        plan=read(project/GEOMETRY_PLAN_PATH)
+        if any(row.get("path") in FAUNA7_PACKS for row in plan.get("lods",[])):
+            raise ValueError("Missing revision-7 fauna pack descriptors")
     if len(rows)>MAX_V1_PACKS:raise ValueError("V1 pack count exceeds bounded staging budget")
     out={}
     targets=set()

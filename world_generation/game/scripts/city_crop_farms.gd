@@ -87,16 +87,29 @@ const CROPS={
  "coriander_seed":{"name":"Coriander (mature seeds)","kind":"general","days":100,"yield":3,"sow":[0],"harvest":[1,2],"min":7,"max":29,"moisture":0.24},
  "dill_seed":{"name":"Dill (mature seeds)","kind":"general","days":90,"yield":3,"sow":[0],"harvest":[1,2],"min":7,"max":29,"moisture":0.24},
  "lupin_seed":{"name":"Lupin (raw seed stock)","kind":"general","days":115,"yield":3,"sow":[0],"harvest":[1,2],"min":7,"max":28,"moisture":0.22},
- "vetiver_slip":{"name":"Vetiver (rooted slips)","kind":"general","days":300,"yield":3,"sow":[0,1],"harvest":[0,1,2,3],"min":17,"max":36,"moisture":0.32,"output":"vetiver_root","winter_growth":true}
+ "vetiver_slip":{"name":"Vetiver (rooted slips)","kind":"general","days":300,"yield":3,"sow":[0,1],"harvest":[0,1,2,3],"min":17,"max":36,"moisture":0.32,"output":"vetiver_root","winter_growth":true},
+ "hemp_seed":{"name":"Industrial hemp","kind":"general","days":120,"sow":[0,1],"harvest":[1,2],"min":10,"max":32,"moisture":0.28,"yield":3,"output":"hemp_stalk","required_research":"agriculture_specialized"},
+ "jute_seed":{"name":"Jute","kind":"general","days":125,"sow":[0,1],"harvest":[1,2],"min":18,"max":36,"moisture":0.35,"yield":3,"output":"jute_stalk","required_research":"agriculture_specialized"},
+ "kenaf_seed":{"name":"Kenaf","kind":"general","days":120,"sow":[0,1],"harvest":[1,2],"min":16,"max":36,"moisture":0.3,"yield":3,"output":"kenaf_stalk","required_research":"agriculture_specialized"},
+ "ramie_rhizome":{"name":"Ramie (rooted division)","kind":"general","days":120,"sow":[0,1],"harvest":[1,2],"min":14,"max":35,"moisture":0.34,"yield":3,"output":"ramie_stalk","required_research":"agriculture_specialized"},
+ "taro_corm":{"name":"Dryland taro (corm)","kind":"general","days":210,"sow":[0,1],"harvest":[1,2],"min":17,"max":35,"moisture":0.42,"yield":3},
+ "wild_rice_grain":{"name":"Wild rice","kind":"paddy","days":140,"sow":[0,1],"harvest":[1,2],"min":12,"max":30,"moisture":0.45,"yield":4},
+ "calendula_seed":{"name":"Calendula","kind":"general","days":90,"sow":[0,1],"harvest":[1,2],"min":6,"max":29,"moisture":0.27,"yield":3,"output":"calendula_flower"},
+ "echinacea_seed":{"name":"Echinacea","kind":"general","days":240,"sow":[0],"harvest":[1,2],"min":6,"max":30,"moisture":0.29,"yield":2,"output":"echinacea_flower"},
+ "chamomile_seed":{"name":"Chamomile","kind":"general","days":90,"sow":[0,1],"harvest":[1,2],"min":6,"max":30,"moisture":0.25,"yield":3,"output":"chamomile_flower"},
+ "basil_seed":{"name":"Basil","kind":"general","days":75,"sow":[0,1],"harvest":[1,2],"min":12,"max":34,"moisture":0.29,"yield":3,"output":"basil_leaf"},
+ "oregano_seed":{"name":"Oregano","kind":"general","days":110,"sow":[0],"harvest":[1,2],"min":7,"max":31,"moisture":0.23,"yield":3,"output":"oregano_leaf"}
 }
 # Exact botanical visual identity. The plot renderer stays one bounded proxy;
 # consumers may use this metadata for crop cards and future compact species
 # presentation without materializing an entity for every tile.
-const CROP_ASSETS={"bread_wheat":"PLT-000070","barley":"PLT-000072","maize":"PLT-000078","millet":"PLT-000076","quinoa_seed":"PLT-000079","buckwheat_seed":"PLT-000080","chickpea_seed":"PLT-000084","lentil_seed":"PLT-000083","soybean_seed":"PLT-000087","rice":"PLT-000075","sugarcane_stalk":"PLT-000135","cotton_seed":"PLT-000139","flax_seed":"PLT-000137","sunflower_seed":"CRP-000178","mustard_seed":"CRP-000184","einkorn_wheat":"PLT-000068","emmer_wheat":"PLT-000069","durum_wheat":"PLT-000071","rye":"PLT-000073","oats":"PLT-000074","sorghum":"PLT-000077","teff":"PLT-000081","amaranth_grain":"PLT-000082","pea":"PLT-000085","fava_bean":"PLT-000086","kidney_bean":"PLT-000088","black_bean":"PLT-000089","mung_bean":"PLT-000090","cowpea":"PLT-000091","pigeon_pea":"PLT-000092","peanut":"PLT-000093","spelt_wheat_grain":"CRP-000149","pearl_millet_grain":"CRP-000150","finger_millet_grain":"CRP-000151","urad_bean_seed":"CRP-000152","adzuki_bean_seed":"CRP-000154","rapeseed_seed":"CRP-000179","sesame_seed":"CRP-000180","safflower_seed":"CRP-000181","potato":"PLT-000094","garlic":"PLT-000104","ginger_rhizome":"PLT-000227","carrot_seed":"PLT-000098","turnip_seed":"PLT-000099","beetroot_seed":"PLT-000100","radish_seed":"PLT-000102","onion_seed":"PLT-000103","cabbage_seed":"PLT-000106","lettuce_seed":"PLT-000108","cucumber_seed":"PLT-000109","pumpkin_seed":"PLT-000110","tomato_seed":"PLT-000112","eggplant_seed":"PLT-000113","spinach_seed":"PLT-000115","sweet_potato_tuber":"PLT-000095","cassava_stem_cutting":"PLT-000096","yam_tuber":"PLT-000097","parsnip_seed":"PLT-000101","leek_seed":"PLT-000105","kale_seed":"PLT-000107","squash_seed":"PLT-000111","okra_seed":"PLT-000114","sugar_beet_seed":"PLT-000136","pineapple_crown":"PLT-000131","turmeric_rhizome":"PLT-000228","saffron_crocus_corm":"PLT-000229","coriander_seed":"PLT-000233","dill_seed":"PLT-000235","lupin_seed":"CRP-000153","vetiver_slip":"CRP-000191"}
+const CROP_ASSETS={"bread_wheat":"PLT-000070","barley":"PLT-000072","maize":"PLT-000078","millet":"PLT-000076","quinoa_seed":"PLT-000079","buckwheat_seed":"PLT-000080","chickpea_seed":"PLT-000084","lentil_seed":"PLT-000083","soybean_seed":"PLT-000087","rice":"PLT-000075","sugarcane_stalk":"PLT-000135","cotton_seed":"PLT-000139","flax_seed":"PLT-000137","sunflower_seed":"CRP-000178","mustard_seed":"CRP-000184","einkorn_wheat":"PLT-000068","emmer_wheat":"PLT-000069","durum_wheat":"PLT-000071","rye":"PLT-000073","oats":"PLT-000074","sorghum":"PLT-000077","teff":"PLT-000081","amaranth_grain":"PLT-000082","pea":"PLT-000085","fava_bean":"PLT-000086","kidney_bean":"PLT-000088","black_bean":"PLT-000089","mung_bean":"PLT-000090","cowpea":"PLT-000091","pigeon_pea":"PLT-000092","peanut":"PLT-000093","spelt_wheat_grain":"CRP-000149","pearl_millet_grain":"CRP-000150","finger_millet_grain":"CRP-000151","urad_bean_seed":"CRP-000152","adzuki_bean_seed":"CRP-000154","rapeseed_seed":"CRP-000179","sesame_seed":"CRP-000180","safflower_seed":"CRP-000181","potato":"PLT-000094","garlic":"PLT-000104","ginger_rhizome":"PLT-000227","carrot_seed":"PLT-000098","turnip_seed":"PLT-000099","beetroot_seed":"PLT-000100","radish_seed":"PLT-000102","onion_seed":"PLT-000103","cabbage_seed":"PLT-000106","lettuce_seed":"PLT-000108","cucumber_seed":"PLT-000109","pumpkin_seed":"PLT-000110","tomato_seed":"PLT-000112","eggplant_seed":"PLT-000113","spinach_seed":"PLT-000115","sweet_potato_tuber":"PLT-000095","cassava_stem_cutting":"PLT-000096","yam_tuber":"PLT-000097","parsnip_seed":"PLT-000101","leek_seed":"PLT-000105","kale_seed":"PLT-000107","squash_seed":"PLT-000111","okra_seed":"PLT-000114","sugar_beet_seed":"PLT-000136","pineapple_crown":"PLT-000131","turmeric_rhizome":"PLT-000228","saffron_crocus_corm":"PLT-000229","coriander_seed":"PLT-000233","dill_seed":"PLT-000235","lupin_seed":"CRP-000153","vetiver_slip":"CRP-000191","hemp_seed":"PLT-000138","jute_seed":"PLT-000140","kenaf_seed":"PLT-000143","ramie_rhizome":"PLT-000142","taro_corm":"PLT-000262","wild_rice_grain":"PLT-000263","calendula_seed":"PLT-000062","echinacea_seed":"PLT-000064","chamomile_seed":"PLT-000054","basil_seed":"PLT-000230","oregano_seed":"PLT-000232"}
 const VEGETABLE_REVISION:=11
 const VEGETABLE_CROPS:=["potato","garlic","ginger_rhizome","carrot_seed","turnip_seed","beetroot_seed","radish_seed","onion_seed","cabbage_seed","lettuce_seed","cucumber_seed","pumpkin_seed","tomato_seed","eggplant_seed","spinach_seed"]
 const FIELD12_REVISION:=12
 const FIELD12_CROPS:=["sweet_potato_tuber","cassava_stem_cutting","yam_tuber","parsnip_seed","leek_seed","kale_seed","squash_seed","okra_seed","sugar_beet_seed","pineapple_crown","turmeric_rhizome","saffron_crocus_corm","coriander_seed","dill_seed","lupin_seed","vetiver_slip"]
+const FIELD15_REVISION:=15
+const FIELD15_CROPS:=["hemp_seed","jute_seed","kenaf_seed","ramie_rhizome","taro_corm","wild_rice_grain","calendula_seed","echinacea_seed","chamomile_seed","basil_seed","oregano_seed"]
 const EXTENDED_OILSEEDS:=["rapeseed_seed","sesame_seed","safflower_seed"]
 var world
 var stock
@@ -135,11 +148,11 @@ func _field(instance_id:String,require_operational:bool=true)->Dictionary:
 func _world_crop_revision()->int:
 	return int(world.flora_revision()) if world!=null and world.has_method("flora_revision") else 0
 static func crop_supported_at_revision(crop_id:String,revision:int)->bool:
-	return CROPS.has(crop_id) and (crop_id not in VEGETABLE_CROPS or revision>=VEGETABLE_REVISION) and (crop_id not in FIELD12_CROPS or revision>=FIELD12_REVISION)
+	return CROPS.has(crop_id) and (crop_id not in VEGETABLE_CROPS or revision>=VEGETABLE_REVISION) and (crop_id not in FIELD12_CROPS or revision>=FIELD12_REVISION) and (crop_id not in FIELD15_CROPS or revision>=FIELD15_REVISION)
 func _supports(f:Dictionary,crop_id:String)->bool:
 	if f.is_empty() or not crop_supported_at_revision(crop_id,_world_crop_revision()):return false
 	var crop:Dictionary=CROPS[crop_id]
-	return f.kind==crop.kind and (f.allowed.is_empty() or crop_id in f.allowed or (f.definition_id=="PBL-000119" and crop_id in EXTENDED_OILSEEDS))
+	return f.kind==crop.kind and (f.allowed.is_empty() or crop_id in f.allowed or (f.definition_id=="PBL-000119" and crop_id in EXTENDED_OILSEEDS) or (f.definition_id=="PBL-000114" and crop_id=="wild_rice_grain"))
 func _seed_receipt(id:String)->String:return "farm:%s:%s:seed"%[world.world_seed,id]
 func _harvest_receipt(id:String)->String:return "farm:%s:%s:harvest"%[world.world_seed,id]
 func _cycle_id(n:int)->String:return "FIELD-CYCLE-%05d"%n
@@ -192,6 +205,7 @@ func _sow_reason(f:Dictionary,crop_id:String,day:int,techs:Array,era:String)->St
 	if active.has(f.id):return "A crop cycle already occupies this field"
 	if rows.size()>=MAX_HISTORY or active.size()>=MAX_ACTIVE:return "Field crop history or active crop limit reached"
 	var crop:Dictionary=CROPS[crop_id]
+	if crop.get("required_research","")=="agriculture_specialized" and (not stock.catalog.era_allows(era,"Copper Age") or "research.agriculture_specialized" not in techs):return "Requires purchased specialist fibre methods at Copper Age"
 	if Calendar.season_slot(day) not in crop.sow:return "Sow in "+Calendar.names(crop.sow)
 	if not _site_ok(f):return "Requires fertile dry land; rice paddy also needs nearby fresh water"
 	if not _suitable(f,crop,day):return "Current temperature, rain or soil moisture unsuitable for sowing"

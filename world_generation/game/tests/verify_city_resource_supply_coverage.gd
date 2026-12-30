@@ -106,6 +106,11 @@ func run()->void:
 		var tree:Array=Orchards.SPECIES14[asset]
 		check(not has_kind(model.describe(tree[0],owner,stock,orchard_context),"wild_seed") and has_kind(model.describe(tree[0],owner,stock,orchard14_context),"wild_seed"),"Revision14 finite orchard seed "+tree[0])
 		check(model.describe(tree[1],owner,stock,orchard14_context).routes.any(func(r):return r.kind=="cultivation" and r.get("input_id")==tree[0] and r.get("asset_id")==asset),"Exact new perennial product route "+tree[1])
+	var field15_context={"camp":true,"city_v2":true,"flora_revision":15}
+	for seed in Farms.FIELD15_CROPS:
+		var output:=str(Farms.CROPS[seed].get("output",seed))
+		check(not has_kind(model.describe(seed,owner,stock,orchard14_context),"wild_seed") and has_kind(model.describe(seed,owner,stock,field15_context),"wild_seed"),"Revision15 exact finite field propagule "+seed)
+		check(model.describe(output,owner,stock,field15_context).routes.any(func(r):return r.kind=="farm" and r.get("input_id")==seed),"Exact new field material source "+output)
 	for asset in Hunt.BASIC:
 		for id in Hunt.BASIC[asset]:check(has_kind(model.describe(id,owner,stock,context),"hunting"),"Finite hunting product route "+id)
 	for asset in Hunt.SPECIAL:

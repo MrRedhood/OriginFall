@@ -18,6 +18,7 @@ const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
+const PortableCatalog=preload("res://game/scripts/city_portable_shelter_catalog.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
@@ -73,6 +74,7 @@ func visual_catalog()->Dictionary:
 		if HaulCatalog.has(str(d.id)):entry["procedural_haul_endpoint"]=true
 		if RecipeVariants.has(str(d.id)):entry["procedural_recipe_variant"]=true
 		if RawWaterCatalog.has(str(d.id)):entry["procedural_raw_water_tank"]=true
+		if PortableCatalog.has(str(d.id)):entry["procedural_portable_shelter"]=true
 		if MasonryCatalog.has(str(d.id)):entry["procedural_masonry_workshop"]=true
 		if SnackCatalog.has(str(d.id)):entry["procedural_snack_market"]=true
 		if SurfaceCatalog.has(str(d.id)):entry["procedural_surface_worksite"]=true
@@ -144,6 +146,7 @@ func render_snapshot(lat:float,lon:float,max_distance_m:float,limit:int)->Dictio
 	for r in owner.building_view_nearest(lat,lon,max_distance_m,limit):
 		var xy:Array=world.local_xy(float(r.lat),float(r.lon))
 		var row:={"id":str(r.id),"definition_id":str(r.definition_id),"status":str(r.status),"condition":int(r.condition),"orientation_deg":int(r.get("orientation_deg",0)),"distance_m":float(r.distance_m),"position":[float(xy[0]),float(r.height_m)-float(world.anchor_height),float(xy[1])]}
+		if r.has("portable_phase"):row["portable_phase"]=int(r.portable_phase)
 		if Plots.is_plot(str(row.definition_id)):
 			row["plot_width"]=int(r.plot_width);row["plot_depth"]=int(r.plot_depth)
 			var projection:=_surface_for_plot(world,owner,r,work_budget)

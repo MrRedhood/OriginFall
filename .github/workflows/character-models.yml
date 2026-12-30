@@ -154,6 +154,7 @@ jobs:
             /world_generation/game/data/city_material_stockpiles.json
             /world_generation/game/data/city_surface_worksites.json
             /world_generation/game/data/city_masonry_workshops.json
+            /world_generation/game/data/city_portable_shelters.json
             /world_generation/game/data/city_outdoor_lighting.json
             /world_generation/game/data/building_definitions.json
             /docs/assets/citizen_species_006_010/

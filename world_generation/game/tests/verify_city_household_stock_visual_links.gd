@@ -1,19 +1,19 @@
 extends "res://game/tests/verify_construction.gd"
 const Profiles=preload("res://game/scripts/asset_profiles.gd")
+const Compaction=preload("res://game/tests/city_stock_icon_compaction_fixture.gd")
 const Visuals=preload("res://game/scripts/resource_visuals.gd")
 const Guide=preload("res://game/scripts/recipe_book_panel.gd")
 const SPEC="res://game/data/city_household_stock.json"
-const PACK="city_household_stock_001.png"
 
 func run()->void:
 	catalog=Catalog.new();check(catalog.valid,"Actual current production catalog")
 	def_data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))
 	var world:=FixtureWorld.new();var stock:=Production.new(catalog);var owner=make(world,stock,0,8)
 	var profiles:=Profiles.new(catalog);profiles.construction_catalog=owner;profiles.bind_gameplay_scope(world,null,stock)
-	var visuals:=Visuals.new()
+	var visuals:=Visuals.new();var compact:Dictionary=Compaction.references()
 	var spec:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(SPEC))
 	check(spec.visuals.size()==11 and spec.recipes.size()==11,"Exact reviewed stock cohort")
-	check(visuals.index.packs.has(PACK) and visuals.index.packs.size()==29,"Compact exact icon atlas inside pack cap")
+	check(visuals.index.packs.has("city_stock_compact_001.png") and visuals.index.packs.size()==28,"Compact exact icon atlas inside pack cap")
 	var cells:Dictionary={}
 	for rid in spec.visuals:
 		var aid:String=spec.visuals[rid]
@@ -26,8 +26,8 @@ func run()->void:
 		var item:=visuals.resource_icon(rid);var art:=visuals.asset_icon(aid)
 		check(item is AtlasTexture and art is AtlasTexture and item.get_size()==Vector2(128,128),"Actual imported stock and asset icon "+aid)
 		if item is AtlasTexture and art is AtlasTexture:
-			check(item.region==art.region and visuals.resource_visual(rid).pack==PACK and not cells.has(str(item.region)),"Exact unique copied region "+aid)
-			cells[str(item.region)]=true
+			check(item.region==art.region and visuals.resource_visual(rid).pack==compact[aid].pack and item.region==compact[aid].rect and not cells.has(compact[aid].pack+str(item.region)),"Exact unique copied region "+aid)
+			cells[compact[aid].pack+str(item.region)]=true
 	check(cells.size()==11 and visuals.order.size()<=2,"Eleven exact copied cells and bounded icon cache")
 	for ref_id in ["HUT-000108","WEA-000119","WEA-000122","WEA-000158"]:
 		var ref:Dictionary=profiles.inspect(ref_id)

@@ -32,6 +32,8 @@ const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const LooseGeometry=preload("res://game/scripts/loose_sources.gd")
 const MaterialPlans=preload("res://game/scripts/construction_material_plans.gd")
+const PortableCatalog=preload("res://game/scripts/city_portable_shelter_catalog.gd")
+const Portable=preload("res://game/scripts/city_portable_relocation.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
 const VisualVariants=preload("res://game/scripts/v1_variant_catalog.gd")
 # Cartesian sphere buckets: maximum site half-diagonal 1415m + canopy 128m
@@ -66,9 +68,10 @@ func assign_camp(point:Array)->void:
 func resident_sites()->Array:
 	var sites:Array=[]
 	for r in _records.values():
-		if r.status in ["planned","building","repairing"]:
+		if r.status in ["planned","building","repairing"] or Portable.active(r):
 			var radius:=_radius(_record_definition(r))+.85
-			for i in int(r.crew):sites.append({"point":[r.lat,r.lon],"radius":radius})
+			var worker_point:Array=portable_view(str(r.id)).work_point if Portable.active(r) else [r.lat,r.lon]
+			for i in int(r.crew):sites.append({"point":worker_point,"radius":radius})
 	for jid in _stock.active_jobs():
 		var job:Dictionary=_stock.job(jid)
 		var b:Dictionary=_records.get(job.station_instance,{})
@@ -93,6 +96,7 @@ var _housing_styles:Dictionary={} # derived grouped verified archetypes
 var _housing_mechanics:Dictionary={} # derived exact signatures, never persisted
 var _catalog: Dictionary = {}
 var _records: Dictionary = {}
+var _portable_destinations:Dictionary={} # derived bounded occupied destination reservations
 var _basket_storage=BasketStorage.new()
 var _serial := 0
 var _recipe_serial := 0
@@ -121,7 +125,7 @@ func configure(world, production, catalog:Dictionary, initial_day:int=0, crew_to
 	# An append-only catalog may preserve one or more exact earlier prefixes.
 	# Validate monotonically increasing prefix sizes; old exact fingerprints are rederived on restore.
 	var prefixes = catalog.get("compatible_prefix_counts",[])
-	if not prefixes is Array or prefixes.size()>32:return false
+	if not prefixes is Array or prefixes.size()>64:return false
 	var previous:=0
 	for count in prefixes:
 		if not _whole(count) or int(count)<=previous or int(count)>=catalog.records.size():return false
@@ -132,7 +136,7 @@ func configure(world, production, catalog:Dictionary, initial_day:int=0, crew_to
 	_named_workday=-1;_named_crew_caps={}
 	_world=world;_stock=production;_defs=validated;_catalog=catalog.duplicate(true)
 	_build_housing_styles()
-	camp_center=[];_records={};_basket_storage=BasketStorage.new();_occupied_cells.clear();_occupation_rank=0;_serial=0;_recipe_serial=0;_pending={};_day=initial_day;_crew_total=crew_total;_world_seed=int(world.world_seed)
+	camp_center=[];_records={};_portable_destinations={};_basket_storage=BasketStorage.new();_occupied_cells.clear();_occupation_rank=0;_serial=0;_recipe_serial=0;_pending={};_day=initial_day;_crew_total=crew_total;_world_seed=int(world.world_seed)
 	_calendar_enabled=false
 	_site_clearance_required=false
 	_site_clearance=Callable()
@@ -196,6 +200,13 @@ func vegetation_occupation(lat:float,lon:float,radius:float)->String:
 	if not _coord_valid(lat,lon) or not is_finite(radius) or radius<0 or radius>MAX_OCCUPATION_RADIUS_M:return "invalid_vegetation_location"
 	var c:=_occupation_cell(lat,lon)
 	var blocker:=""
+	if Tiles.enabled(_world):
+		var pos:Array=_world.global_meters(lat,lon)
+		for id in _portable_destinations:
+			var tiles:Dictionary=_portable_destinations[id].tiles
+			var dx:=maxf(0.0,maxf(float(tiles.x)-float(pos[0]),float(pos[0])-float(tiles.x+tiles.width)))
+			var dz:=maxf(0.0,maxf(float(tiles.z)-float(pos[1]),float(pos[1])-float(tiles.z+tiles.depth)))
+			if dx*dx+dz*dz<=radius*radius and (blocker.is_empty() or str(id)<blocker):blocker=str(id)
 	for z in range(-1,2):
 		for y in range(-1,2):
 			for x in range(-1,2):
@@ -253,6 +264,8 @@ func _valid_def(r:Dictionary,production)->bool:
 		if r!=StorageBuildings.definition(id):return false
 	elif Industry.has(id):
 		if r!=Industry.definition(id):return false
+	elif PortableCatalog.has(id):
+		if r!=PortableCatalog.definition(id):return false
 	elif ExtraHousing.has(id):
 		if r!=ExtraHousing.definition(id):return false
 	elif CivicVariants.has(id):
@@ -277,7 +290,7 @@ func _valid_def(r:Dictionary,production)->bool:
 		if r!=HygieneCatalog.definition(id):return false
 	elif Lights.has(id):
 		if r!=Lights.definition(id):return false
-	elif bool(r.get("procedural_masonry_workshop",false)) or bool(r.get("procedural_snack_market",false)) or bool(r.get("procedural_surface_worksite",false)) or bool(r.get("procedural_practical_school",false)) or bool(r.get("procedural_hygiene_care",false)) or bool(r.get("procedural_outdoor_light",false)) or bool(r.get("procedural_raw_water_tank",false)) or bool(r.get("procedural_recipe_variant",false)) or bool(r.get("procedural_haul_endpoint",false)) or bool(r.get("procedural_special_storage",false)) or bool(r.get("procedural_civic_variant",false)) or bool(r.get("procedural_housing",false)) or bool(r.get("procedural_industry",false)) or bool(r.get("procedural_storage",false)) or bool(r.get("procedural_training",false)) or bool(r.get("procedural_safety",false)) or bool(r.get("procedural_plot",false)) or bool(r.get("procedural_path",false)) or not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
+	elif bool(r.get("procedural_portable_shelter",false)) or bool(r.get("procedural_masonry_workshop",false)) or bool(r.get("procedural_snack_market",false)) or bool(r.get("procedural_surface_worksite",false)) or bool(r.get("procedural_practical_school",false)) or bool(r.get("procedural_hygiene_care",false)) or bool(r.get("procedural_outdoor_light",false)) or bool(r.get("procedural_raw_water_tank",false)) or bool(r.get("procedural_recipe_variant",false)) or bool(r.get("procedural_haul_endpoint",false)) or bool(r.get("procedural_special_storage",false)) or bool(r.get("procedural_civic_variant",false)) or bool(r.get("procedural_housing",false)) or bool(r.get("procedural_industry",false)) or bool(r.get("procedural_storage",false)) or bool(r.get("procedural_training",false)) or bool(r.get("procedural_safety",false)) or bool(r.get("procedural_plot",false)) or bool(r.get("procedural_path",false)) or not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
 	if not r.get("mesh_roles",null) is Dictionary:return false
 	var operation_blockers = r.get("operation_blockers",[])
 	if not operation_blockers is Array or operation_blockers.size()>16:return false
@@ -590,6 +603,9 @@ func _assess_excluding(definition_id:String,lat:float,lon:float,day:int,techs:Ar
 		if str(a.status)=="cancelled":continue
 		if _sites_overlap(candidate,a):
 			blockers.append("overlaps "+str(a.id));break
+	for k in _portable_destinations:
+		if k!=ignored_instance_id and _sites_overlap(candidate,_portable_destinations[k]):
+			blockers.append("reserved relocation destination "+str(k));break
 	var decision:="prohibited" if not blockers.is_empty() else "conditional" if not cautions.is_empty() else "suitable"
 	var result:Dictionary={"result":decision,"blockers":blockers,"cautions":cautions,"slope_degrees":float(site.get("slope_degrees",0)),"submerged":bool(site.get("submerged",false)),"material_shortage":_missing(first_materials),"height_m":float(sample.get("height",0.0)),"soil":str(site.get("soil","unknown")),"landform":str(site.get("landform","terrain")),"site_rule":d.site_rule,"orientation_deg":int(orientation_deg),"site_width_m":float(dims[0]),"site_depth_m":float(dims[1])}
 	if effects.speed_pct>0 or effects.material_pct>0:
@@ -650,7 +666,7 @@ func _sum_crew(except_id:String="")->int:
 			var job:Dictionary=_stock.job(jid)
 			n+=int(job.get("workers",0))
 	for k in _records:
-		if k!=except_id and _records[k].status in ["planned","building","repairing"]:n+=int(_records[k].crew)
+		if k!=except_id and (_records[k].status in ["planned","building","repairing"] or Portable.active(_records[k])):n+=int(_records[k].crew)
 	return n
 
 func place(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],accept_conditional:bool=false,era:String="Stone Age",orientation_deg:Variant=0,material_plan:String=MaterialPlans.STANDARD,plot_width:Variant=0,plot_depth:Variant=0)->Dictionary:
@@ -673,6 +689,69 @@ func place(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],accep
 	if Plots.is_plot(definition_id):_records[id]["plot_width"]=int(plot_width);_records[id]["plot_depth"]=int(plot_depth)
 	_index_occupation(id)
 	return _result(true,"",{"instance":get_instance(id),"assessment":s})
+
+func portable_view(id:String)->Dictionary:
+	if not _records.has(id) or not PortableCatalog.has(str(_records[id].definition_id)):return {}
+	var r:Dictionary=_records[id]
+	if not Portable.active(r):return {"active":false,"phase":3,"moves":r.get("portable_moves",[]).size()}
+	var m:Dictionary=r.portable_moves.back()
+	var p:=Portable.phase(m,_record_definition(r))
+	var fraction:=0.0 if int(p.phase)==0 else float(p.done)/float(p.required) if int(p.phase)==1 else 1.0
+	var work_point:=[lerpf(float(m.from.lat),float(m.to.lat),fraction),lerpf(float(m.from.lon),float(m.to.lon),fraction)]
+	return {"work_point":work_point,"active":true,"phase":p.phase,"done":p.done,"required":p.required,"origin":m.from.duplicate(true),"target":m.to.duplicate(true),"crew":int(r.crew),"can_cancel":m.work.is_empty(),"distance_m":float(m.distance_mm)/1000.0}
+
+func portable_quote(id:String,lat:float,lon:float,day:int,techs:Array,era:String,orientation:Variant=0)->Dictionary:
+	if pending_work() or day!=_day or not tile_placement_enabled() or not _valid_techs(techs) or era not in ERA_ORDER or not is_operational(id):return _result(false,"portable_requires_operational_tile_shelter")
+	var r:Dictionary=_records[id]
+	if not PortableCatalog.has(str(r.definition_id)) or not r.has("tiles") or r.get("portable_moves",[]).size()>=Portable.MAX_MOVES or _portable_destinations.size()>=Portable.MAX_ACTIVE:return _result(false,"portable_shelter_or_capacity_required")
+	var a:=_assess_excluding(str(r.definition_id),lat,lon,day,techs,era,orientation,MaterialPlans.STANDARD,id)
+	if not a.ok:return a
+	var target:Dictionary=Portable.site({"lat":a.lat,"lon":a.lon,"height_m":a.height_m,"tiles":a.tiles,"orientation_deg":int(orientation),"site_conditional":a.result=="conditional"})
+	var destination:=target.duplicate(true);destination["definition_id"]=r.definition_id
+	if _sites_overlap(r,destination):return _result(false,"relocation_requires_distinct_nonoverlapping_destination")
+	var m:=Portable.create(r,target,day,_world)
+	if m.is_empty():return _result(false,"relocation_requires_reachable_dry_segment_within_96m")
+	return _result(true,"",{"assessment":a,"move":m,"work_requirements":Portable.requirements(_record_definition(r),int(m.distance_mm))})
+
+func request_portable_move(id:String,lat:float,lon:float,day:int,techs:Array,era:String,orientation:Variant=0,accept_conditional:bool=false)->Dictionary:
+	var q:=portable_quote(id,lat,lon,day,techs,era,orientation)
+	if not q.ok:return q
+	if q.assessment.result=="conditional" and not accept_conditional:return _result(false,"conditional_site_requires_confirmation",{"assessment":q.assessment})
+	var r:Dictionary=_records[id]
+	if not r.has("portable_moves"):r["portable_moves"]=[]
+	r.portable_moves.append(q.move)
+	var target:Dictionary=q.move.to.duplicate(true);target["definition_id"]=r.definition_id
+	_portable_destinations[id]=target
+	r.crew=mini(1,maxi(0,_crew_total-_sum_crew(id)));r.blocker="packing requires willing builder"
+	return _result(true,"",{"portable":portable_view(id)})
+
+func cancel_portable_move(id:String)->Dictionary:
+	if pending_work() or not _records.has(id) or not Portable.active(_records[id]):return _result(false,"no_pending_relocation")
+	var r:Dictionary=_records[id]
+	if not r.portable_moves.back().work.is_empty():return _result(false,"packed_relocation_must_resume_to_completion")
+	r.portable_moves.pop_back()
+	if r.portable_moves.is_empty():r.erase("portable_moves")
+	_portable_destinations.erase(id);r.crew=0;r.blocker=""
+	return _result(true)
+
+func _work_portable(r:Dictionary,d:Dictionary,day:int)->void:
+	# Relocation cannot use legacy anonymous work even in a direct fixture.
+	if _named_workday!=day or int(_named_crew_caps.get(str(r.id),0))<1 or int(r.crew)<1:r.blocker="assign willing builder";return
+	var m:Dictionary=r.portable_moves.back()
+	var p:=Portable.phase(m,d)
+	if p.phase==1 and not Portable.dry_route(_world,m.from,m.to,day):r.blocker="local dry route obstructed; waiting";return
+	if p.phase==2:
+		var a:=_assess_excluding(str(r.definition_id),float(m.to.lat),float(m.to.lon),day,r.accepted_techs,str(r.construction_era),int(m.to.orientation_deg),MaterialPlans.STANDARD,str(r.id))
+		if not a.ok or absf(float(a.get("height_m",INF))-float(m.to.height_m))>.05 or (a.result=="conditional" and not bool(m.to.site_conditional)):r.blocker="destination not suitable; waiting";return
+	if not Portable.advance(m,d,day):return
+	# Preserve condition except for normal elapsed wear; never restore to new.
+	r.condition=maxi(0,int(r.condition)-int(d.wear_per_day))
+	r.blocker=""
+	if m.completed_day==day:
+		_unindex_occupation(str(r.id))
+		for k in m.to:r[k]=m.to[k].duplicate(true) if m.to[k] is Dictionary else m.to[k]
+		_portable_destinations.erase(str(r.id))
+		_index_occupation(str(r.id));r.crew=0
 
 func get_instance(id:String)->Dictionary:return _records.get(id,{}).duplicate(true)
 
@@ -707,6 +786,7 @@ func matches_view_production(production)->bool:
 func _building_view_row(r:Dictionary)->Dictionary:
 	var out:={"id":str(r.id),"definition_id":str(r.definition_id),"status":str(r.status),"condition":int(r.condition),"lat":float(r.lat),"lon":float(r.lon),"height_m":float(r.height_m),"orientation_deg":int(r.orientation_deg)}
 	# Road projection caches the immutable surveyed construction-day roadbed.
+	if Portable.active(r):out["portable_phase"]=portable_view(str(r.id)).phase
 	if r.definition_id==Footpath.ROAD_ID:out["created_day"]=int(r.created_day)
 	if Plots.is_plot(str(r.definition_id)):out["plot_width"]=int(r.plot_width);out["plot_depth"]=int(r.plot_depth)
 	return out
@@ -800,7 +880,8 @@ func building_overview_nearest(lat:float,lon:float,max_distance_m:float,limit:in
 func set_crew(id:String,count:int)->Dictionary:
 	if pending_work() or not _records.has(id) or count<0 or count>MAX_CREW:return _result(false,"bad_crew_or_clock_busy")
 	var r:Dictionary=_records[id]
-	if r.status not in ["planned","building","repairing"]:return _result(false,"not_under_work")
+	if r.status not in ["planned","building","repairing"] and not Portable.active(r):return _result(false,"not_under_work")
+	if Portable.active(r) and count>1:return _result(false,"portable_single_builder_maximum")
 	if _sum_crew(id)+count>_crew_total:return _result(false,"crew_capacity")
 	r.crew=count
 	return _result(true)
@@ -876,7 +957,7 @@ func demolition_quote(id:String,techs:Array)->Dictionary:
 	if not _valid_techs(techs) or pending_work() or not _records.has(id) or _stock.is_tick_pending():return _result(false,"clock_busy_or_unknown_building")
 	var r:Dictionary=_records[id]
 	var d:=_record_definition(r)
-	if r.status!="complete" or not _demolition_safe(d):return _result(false,"unsafe_or_unfinished_demolition")
+	if r.status!="complete" or Portable.active(r) or not _demolition_safe(d):return _result(false,"unsafe_or_unfinished_demolition")
 	for jid in _stock.validation_job_ids():
 		if str(_stock.validation_job(str(jid)).get("station_instance",""))==id:return _result(false,"workstation_has_persistent_job_history")
 	for i in d.stages.size():
@@ -938,7 +1019,7 @@ func _same_housing_style_group(from_id:String,to_id:String)->bool:
 func _housing_appearance_eligible(id:String)->bool:
 	if not is_operational(id):return false
 	var r:Dictionary=_records[id]
-	return not r.has("material_plan") and r.receipt.is_empty() and not r.repair_active and _housing_mechanics.has(r.definition_id) and (not _stock.has_method("station_busy") or not _stock.station_busy(id))
+	return not PortableCatalog.has(str(r.definition_id)) and not r.has("material_plan") and r.receipt.is_empty() and not r.repair_active and _housing_mechanics.has(r.definition_id) and (not _stock.has_method("station_busy") or not _stock.station_busy(id))
 
 func housing_appearance_options(id:String)->Array:
 	var rows:Array=[]
@@ -976,7 +1057,7 @@ func redevelop_housing_appearance(id:String,target_definition_id:String,day:int,
 func request_repair(id:String)->Dictionary:
 	if pending_work() or not _records.has(id):return _result(false,"clock_busy_or_unknown_building")
 	var r:Dictionary=_records[id]
-	if r.status!="complete" or int(r.condition)>=MAX_CONDITION:return _result(false,"repair_not_needed_or_unavailable")
+	if r.status!="complete" or Portable.active(r) or int(r.condition)>=MAX_CONDITION:return _result(false,"repair_not_needed_or_unavailable")
 	if _stock.has_method("station_busy") and _stock.station_busy(id):return _result(false,"finish_production_first")
 	if int(r.repair_serial)>=4096:return _result(false,"repair_history_capacity")
 	r.repair_serial=int(r.repair_serial)+1;r.repair_active=true;r.repair_labor=0;r.status="repairing";r.crew=mini(1,maxi(0,_crew_total-_sum_crew(id)));r.blocker=""
@@ -998,6 +1079,8 @@ func _work_day(r:Dictionary,day:int)->void:
 	if int(r.last_day)>=day:return
 	r.last_day=day
 	var d:Dictionary=_record_definition(r)
+	if Portable.active(r):
+		_work_portable(r,d,day);return
 	if r.status=="complete":
 		var current:=int(r.condition)
 		var wear:=int(d.wear_per_day)
@@ -1089,7 +1172,7 @@ func homes_in_radius(lat:float,lon:float,radius:int)->int:
 	return count
 
 func is_operational(id:String)->bool:
-	return _records.has(id) and _records[id].status=="complete" and int(_records[id].condition)>=MIN_OPERATIONAL_CONDITION
+	return _records.has(id) and _records[id].status=="complete" and not Portable.active(_records[id]) and int(_records[id].condition)>=MIN_OPERATIONAL_CONDITION
 
 ## Read-only procurement for all placed sites. A live receipt already covers
 ## its entire stage and is already excluded from production.available().
@@ -1148,6 +1231,8 @@ func progress(id:String)->Dictionary:
 		result["material_plan"]=r.material_plan
 		result["material_plan_name"]=construction_material_plan(str(r.definition_id),str(r.material_plan)).get("name","")
 		if int(r.stage_index)<d.stages.size() and r.status in ["planned","building"]:result["stage_materials"]=_stage_materials(r,d,int(r.stage_index)).duplicate(true)
+	if Portable.active(r):
+		result["portable"]=portable_view(id);result["stage_name"]=["Packing","Travel","Erecting","Finished"][int(result.portable.phase)]
 	if Footpath.is_route(str(r.definition_id)):result["path_connectivity"]=path_connectivity(id)
 	return result
 
@@ -1166,6 +1251,8 @@ func snapshot()->Dictionary:
 	for r in _records.values():
 		if r.has("construction_upgrade") or r.has("demolition") or r.has("training_completed_day"):
 			result["schema_version"]=UPGRADE_SAVE_SCHEMA;result["upgrade_policy"]=Upgrades.POLICY;break
+	for r in _records.values():
+		if r.has("portable_moves"):result["portable_policy"]=Portable.Policy;break
 	return result
 
 func _expected_receipts(records:Dictionary)->Dictionary:
@@ -1283,7 +1370,7 @@ func _valid_record(r:Dictionary,day:int,serial:int)->bool:
 	if r.status!="cancelled" and (int(r.cancelled_stage)!=-1 or not str(r.cancelled_receipt_status).is_empty()):return false
 	if completed:
 		if i!=d.stages.size() or int(r.stage_labor)!=0:return false
-		if r.status=="complete" and (bool(r.repair_active) or int(r.repair_labor)!=0 or int(r.crew)!=0 or not str(r.receipt).is_empty()):return false
+		if r.status=="complete" and (bool(r.repair_active) or int(r.repair_labor)!=0 or (int(r.crew)!=0 and not Portable.active(r)) or not str(r.receipt).is_empty()):return false
 		if r.status=="repairing":
 			if not bool(r.repair_active) or int(r.repair_serial)<1 or int(r.condition)>=MAX_CONDITION or int(r.repair_labor)>maxi(8,int(d.stages[0].labor_hours)/4):return false
 			if not str(r.receipt).is_empty() and str(r.receipt)!=_repair_receipt(str(r.id),int(r.repair_serial)):return false
@@ -1295,7 +1382,7 @@ func _valid_record(r:Dictionary,day:int,serial:int)->bool:
 		var ev=r.repair_log[j]
 		if not ev is Dictionary or not _whole(ev.get("serial",null)) or int(ev.serial)!=j+1 or not _whole(ev.get("day",null)) or int(ev.day)<previous_day or int(ev.day)>int(r.last_day):return false
 		previous_day=int(ev.day)
-	return true
+	return Portable.valid_record(r,_world,d,day)
 
 func _save_seed_matches(value,version:int)->bool:
 	if version>=2:
@@ -1329,7 +1416,7 @@ func restore(data:Dictionary)->bool:
 		if not _whole(data.get(k,null)):return false
 	if int(data.recipe_serial)<0 or int(data.day)<0 or int(data.serial)<0 or int(data.serial)>MAX_INSTANCES or int(data.crew_capacity)<0 or int(data.crew_capacity)>(MAX_CREW if camp_center.is_empty() else MAX_CITY_WORKFORCE if tile_placement_enabled() else MAX_WORKFORCE):return false
 	if not data.get("buildings",null) is Array or data.buildings.size()!=int(data.serial) or not data.get("pending",null) is Dictionary:return false
-	var records:Dictionary={}
+	var records:Dictionary={};var destinations:Dictionary={};var seen_portable:=false
 	var day:=int(data.day);var used_crew:=0;var seen_plans:=false;var seen_adobe:=false;var seen_tiles:=false;var seen_upgrades:=false
 	for r in data.buildings:
 		if not r is Dictionary or not _valid_record(r,day,int(data.serial)) or records.has(r.id):return false
@@ -1366,8 +1453,18 @@ func restore(data:Dictionary)->bool:
 			var center:Array=_world.from_global_meters(float(copy.tiles.x)+float(copy.tiles.width)/2,float(copy.tiles.z)+float(copy.tiles.depth)/2)
 			copy.lat=center[0];copy.lon=center[1]
 		for event in copy.repair_log:event.serial=int(event.serial);event.day=int(event.day)
+		Portable.normalize_record(copy,_world)
 		records[r.id]=copy
-		if r.status in ["planned","building","repairing"]:used_crew+=int(r.crew)
+		if r.has("portable_moves"):
+			seen_portable=true
+			if Portable.active(r):
+				if destinations.size()>=Portable.MAX_ACTIVE:return false
+				var destination:Dictionary=copy.portable_moves.back().to.duplicate(true)
+				destination["definition_id"]=r.definition_id
+				if _sites_overlap(r,destination):return false
+				destinations[r.id]=destination
+		if r.status in ["planned","building","repairing"] or Portable.active(r):used_crew+=int(r.crew)
+	if seen_portable!=(data.get("portable_policy")==Portable.Policy) or (not seen_portable and data.has("portable_policy")):return false
 	if has_plans!=seen_plans or has_tiles!=seen_tiles or has_upgrades!=seen_upgrades or seen_adobe!=(data.get("material_plan_policy")==MaterialPlans.ADOBE_POLICY):return false
 	var demolition_ids:Dictionary={}
 	var external:Dictionary={}
@@ -1444,6 +1541,13 @@ func restore(data:Dictionary)->bool:
 				var b:Dictionary=records[ids[j]]
 				if b.status=="cancelled":continue
 				if _sites_overlap(a,b):return false
+	for id in destinations:
+		var target:Dictionary=destinations[id]
+		for other in records:
+			if other==id or records[other].status=="cancelled":continue
+			if _sites_overlap(target,records[other]):return false
+		for other in destinations:
+			if other!=id and _sites_overlap(target,destinations[other]):return false
 	var expected:=_expected_receipts(records)
 	for receipt in expected:
 		if not _reserved(receipt,expected[receipt].requirements,expected[receipt].status):return false
@@ -1454,7 +1558,7 @@ func restore(data:Dictionary)->bool:
 	var basket=BasketStorage.new()
 	if not basket.restore(_stock,records,day,int(data.calendar_offset)):return false
 	_basket_storage=basket
-	_records=records;_occupied_cells.clear();_occupation_rank=0;_path_layout_revision+=1
+	_records=records;_portable_destinations=destinations;_occupied_cells.clear();_occupation_rank=0;_path_layout_revision+=1
 	_named_workday=-1;_named_crew_caps={}
 	for id in _records:_index_occupation(id)
 	_day=day;_serial=int(data.serial);_recipe_serial=int(data.recipe_serial);_calendar_enabled=bool(data.calendar_enabled);_calendar_offset=int(data.calendar_offset);_crew_total=int(data.crew_capacity);_pending=pending.duplicate(true)
@@ -1673,7 +1777,7 @@ func reconcile_city_workforce(capacity:int)->bool:
 	for id in ids:
 		if excess<=0:break
 		var row:Dictionary=_records[id]
-		if row.status not in ["planned","building","repairing"]:continue
+		if row.status not in ["planned","building","repairing"] and not Portable.active(row):continue
 		var release:=mini(excess,int(row.crew));row.crew-=release;excess-=release
 	if excess>0:
 		var jobs:Array=_stock.active_jobs();jobs.sort();jobs.reverse()

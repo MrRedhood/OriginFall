@@ -1,0 +1,326 @@
+{
+  "schema": 1,
+  "policy": "exact_orchard_textile_and_wheat_bran_visual_alias_cells",
+  "target": "assets/icons/stock/city_orchard_textile_stock_001.png",
+  "sha256": "1efc478a61fa9fadd453f04fe75b8f8f88566f5a151b7c3c23b4271db46aba96",
+  "bytes": 86725,
+  "dimensions": [
+    1024,
+    256
+  ],
+  "sources": {
+    "assets/icons/food/priority_food_126_150.png": {
+      "sha256": "a56b0a55b40838175e3f58ccb7483024437847b19dface164d86ac453b747ac9",
+      "qa_path": "assets/qa/priority_food_126_150_rows.json",
+      "qa_sha256": "ed8f25249b8aebcbd0f9a4fc533b9f91ba910acb5a9c07348c5e3ce62d943672",
+      "dimensions": [
+        640,
+        640
+      ]
+    },
+    "assets/icons/food/priority_food_176_200.png": {
+      "sha256": "d30813aec60dd55734532078a7bc0946524a0263d8fae9ceb7897181f2468c73",
+      "qa_path": "assets/qa/priority_food_176_200_rows.json",
+      "qa_sha256": "a68619c854e586d0e7c60c53d39a27f41b99d85a3e93117f17c1f4df8349012d",
+      "dimensions": [
+        640,
+        640
+      ]
+    },
+    "assets/icons/food/priority_food_226_250.png": {
+      "sha256": "3f8d4e2ba07bea583ef1e61de7a83b28dbce9d39465820043e4ff372453a9cb8",
+      "qa_path": "assets/qa/priority_food_226_250_rows.json",
+      "qa_sha256": "0e5766dca87459bb6f939b4a56eb92c58a4d00c39521de8d38ebf438a89b76dd",
+      "dimensions": [
+        640,
+        640
+      ]
+    },
+    "assets/icons/food/priority_food_stocks_061_080.png": {
+      "sha256": "3c7090559d5086a0a6dbcf58b6c514e3b13363525886d881b1a33824b61cab8d",
+      "qa_path": "assets/qa/priority_food_stocks_061_080_rows.json",
+      "qa_sha256": "b6814e0ef92d8da23daa2b3b51bff038117a5240e99171faf6d0960ea53adea9",
+      "dimensions": [
+        640,
+        512
+      ]
+    },
+    "assets/icons/machinery/priority_machinery_legacy_textile.png": {
+      "sha256": "fa024480456d3edea4f784ed6b0075ed4d2ab7da55a60f4ec02791f1825eef49",
+      "qa_path": "assets/qa/priority_machinery_legacy_textile_manifest.json",
+      "qa_sha256": "c24c4eb4991305dd81e987ac2a228f5676dff4a4ddb4ad2fb373e139a91f5972",
+      "dimensions": [
+        640,
+        512
+      ],
+      "layout_path": "assets/qa/priority_machinery_legacy_textile_icons.json",
+      "layout_sha256": "92273229a8aa61fcb6da9409781d87b258ee7a184db59b0441b68f08d113d2e8"
+    }
+  },
+  "cells": [
+    {
+      "asset_id": "PFD-000141",
+      "resource_ids": [
+        "dish_focaccia"
+      ],
+      "authored_asset_name": "Focaccia",
+      "canonical_source_name": "Focaccia",
+      "source_png": "assets/icons/food/priority_food_126_150.png",
+      "source_rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "57cc7a0bdcba2b263b31f1af2dfef6e57ed82ed24ec2e779121d05955c8a0bb7",
+      "target_rect": [
+        0,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000180",
+      "resource_ids": [
+        "dish_gazpacho"
+      ],
+      "authored_asset_name": "Gazpacho",
+      "canonical_source_name": "Gazpacho",
+      "source_png": "assets/icons/food/priority_food_176_200.png",
+      "source_rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "3a0302ba523debef34d3256a7da44e4c82d56f0314101209177009a06f1d2174",
+      "target_rect": [
+        128,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000181",
+      "resource_ids": [
+        "dish_salmorejo"
+      ],
+      "authored_asset_name": "Salmorejo",
+      "canonical_source_name": "Salmorejo",
+      "source_png": "assets/icons/food/priority_food_176_200.png",
+      "source_rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "822a2accd89aa6bdfdfa6dc056877e55a8bcf58603b0c81a6e3e86d92f844744",
+      "target_rect": [
+        256,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFD-000243",
+      "resource_ids": [
+        "dish_american_apple_pie"
+      ],
+      "authored_asset_name": "American apple pie",
+      "canonical_source_name": "American apple pie",
+      "source_png": "assets/icons/food/priority_food_226_250.png",
+      "source_rect": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "rgba_sha256": "731dd0dac49798c22410654f38aeb2a97eb49527a9d50633d1c5c81ce1380fd7",
+      "target_rect": [
+        384,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PFS-000064",
+      "resource_ids": [
+        "bread_wheat_bran",
+        "durum_wheat_bran",
+        "einkorn_wheat_bran",
+        "emmer_wheat_bran",
+        "spelt_wheat_bran"
+      ],
+      "authored_asset_name": "Wheat bran stock",
+      "canonical_source_name": "Wheat bran",
+      "source_png": "assets/icons/food/priority_food_stocks_061_080.png",
+      "source_rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "07d7ef19c5b5c7aa10f38a3193a457d63958476e04c93e012068b158285254a4",
+      "target_rect": [
+        512,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PMC-000187",
+      "resource_ids": [
+        "civilian_stock_primitive_weaving_frame"
+      ],
+      "authored_asset_name": "Primitive weaving frame",
+      "canonical_source_name": "Primitive weaving frame",
+      "source_png": "assets/icons/machinery/priority_machinery_legacy_textile.png",
+      "source_rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "a57c8666519eb6754df95ba7c65842d4a44aa755c1de8506736f80f5a5b8e3bb",
+      "target_rect": [
+        640,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PMC-000188",
+      "resource_ids": [
+        "civilian_stock_flax_breaking_tool"
+      ],
+      "authored_asset_name": "Flax breaking tool",
+      "canonical_source_name": "Flax breaking tool",
+      "source_png": "assets/icons/machinery/priority_machinery_legacy_textile.png",
+      "source_rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "rgba_sha256": "16526310197f866a17d934e93dcc3c861aba7b426e3258b19e23c090b5b3698a",
+      "target_rect": [
+        768,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PMC-000193",
+      "resource_ids": [
+        "civilian_stock_ground_loom"
+      ],
+      "authored_asset_name": "Ground loom",
+      "canonical_source_name": "Ground loom",
+      "source_png": "assets/icons/machinery/priority_machinery_legacy_textile.png",
+      "source_rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "1c60e0d8c27bf3570ce9d93e93a338a745bb9a1a40fe8b09074c1760a3738b95",
+      "target_rect": [
+        896,
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PMC-000194",
+      "resource_ids": [
+        "civilian_stock_backstrap_loom"
+      ],
+      "authored_asset_name": "Backstrap loom",
+      "canonical_source_name": "Backstrap loom",
+      "source_png": "assets/icons/machinery/priority_machinery_legacy_textile.png",
+      "source_rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "4eedda0c9df826f52b5541a487593cb6dfac9b5906e5d6021e0850384aaa061b",
+      "target_rect": [
+        0,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PMC-000195",
+      "resource_ids": [
+        "civilian_stock_vertical_warp_weighted_loom"
+      ],
+      "authored_asset_name": "Vertical warp-weighted loom",
+      "canonical_source_name": "Vertical warp-weighted loom",
+      "source_png": "assets/icons/machinery/priority_machinery_legacy_textile.png",
+      "source_rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "rgba_sha256": "18178e11f3ae9df62bc42b70e3d2e8a72245f4d1468913f2463947f06095c1be",
+      "target_rect": [
+        128,
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "asset_id": "PMC-000198",
+      "resource_ids": [
+        "civilian_stock_cloth_drying_tenter_frame"
+      ],
+      "authored_asset_name": "Cloth drying tenter frame",
+      "canonical_source_name": "Cloth drying tenter frame",
+      "source_png": "assets/icons/machinery/priority_machinery_legacy_textile.png",
+      "source_rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "rgba_sha256": "c88f54e3d654858cdfcc3e5a3aecb1b50cd1fbd7fe9ac4c662a1ea9c9007d7af",
+      "target_rect": [
+        256,
+        128,
+        128,
+        128
+      ]
+    }
+  ],
+  "reused_cocoa_cell": {
+    "asset_id": "PFS-000025",
+    "resource_ids": [
+      "cocoa_bean",
+      "cacao_bean"
+    ],
+    "pack": "existing_stock_later_food_icons.png",
+    "rect": [
+      384,
+      128,
+      128,
+      128
+    ],
+    "pack_source": {
+      "repository_path": "assets/icons/stock/existing_stock_later_food_icons.png",
+      "sha256": "683725e5c70db696f0bcc10ad5f5ff7b8e5830ad15a27b95a5a51e5180da4c40"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "commit": "b4895174d0504172af015f6c5c690effb49a8af1",
+  "workflow_run": 52693596386,
+  "artifact_id": 18217907599,
+  "scope": "Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred",
+  "api": 24,
+  "device_model": "Android SDK built for x86_64",
+  "abi": "x86_64",
+  "translated_execution": false,
+  "physical_android": false,
+  "actual_pass": true,
+  "apk_sha256": "0477bdf01c7bf0cc320532671800a78ad976e27796684be9bff7ecdec8ea08f2",
+  "total_pss_kib_at_sample": 346813,
+  "camp": {
+    "actors": 30,
+    "branches": 54,
+    "build": true,
+    "build_button": [
+      29,
+      285
+    ],
+    "citizen_lod": {
+      "crowd_buckets": 0,
+      "crowd_instances": 0,
+      "crowd_meshes": 0,
+      "crowd_triangles": 0,
+      "individual_actors": 30,
+      "individual_close": 4,
+      "individual_triangles": 21397,
+      "v1_enabled": true
+    },
+    "fire": true,
+    "firelight": true,
+    "men": 10,
+    "women": 20
+  },
+  "probe": {
+    "actual_menu": true,
+    "animal_entities": 44,
+    "chunks": 25,
+    "content_tier": "v1",
+    "elapsed_ms": 22137,
+    "expected_chunks": 25,
+    "failed_animal_packs": 0,
+    "life_ready": true,
+    "missing_packs": 0,
+    "ok": true,
+    "os": "Android",
+    "pending_animal_packs": 0,
+    "pending_decorations": 0,
+    "pending_pack_requests": 0,
+    "plant_entities": 1151,
+    "rendered_animals": 14,
+    "renderer": "gl_compatibility",
+    "schema": 1,
+    "ui_ready": true,
+    "v1_citizen_registry_ready": true,
+    "virtual_window": {
+      "coarse_bounds_m": [
+        734000,
+        744000,
+        746000,
+        756000
+      ],
+      "coarse_loaded": 36,
+      "coarse_pending": 0,
+      "coarse_requested": 36,
+      "render_window_km": 12,
+      "coarse_evictions": 0,
+      "coarse_max_upload_usec": 91216,
+      "coarse_publications": 36,
+      "coarse_sector_m": 2000,
+      "coarse_triangles": 18432
+    },
+    "workshop_ready": true,
+    "world_contract": "originfall.virtual_square.v2",
+    "world_seed": "20261227",
+    "world_size_km": [
+      1500,
+      1500
+    ],
+    "world_elapsed_ms": 17256,
+    "engine": "4.8-stable (official)",
+    "process_frame_samples": 41,
+    "p95_process_frame_ms": 85.0,
+    "max_decoration_apply_ms": 103,
+    "static_memory_peak_bytes": 227533180,
+    "static_memory_bytes": 209063607,
+    "max_chunk_apply_ms": 117,
+    "settled_ms": 20086
+  }
+}

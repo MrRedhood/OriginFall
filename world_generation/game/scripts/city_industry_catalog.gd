@@ -96,8 +96,13 @@ const Masonry=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
 static func has(id:String)->bool:return ROWS.has(id)
 static func is_specialized(id:String)->bool:return has(id) or RecipeVariants.has(id) or Masonry.has(id)
 static func station(id:String)->String:return Masonry.station(id) if Masonry.has(id) else RecipeVariants.station(id) if RecipeVariants.has(id) else (str(ROWS[id][7] if ROWS[id].size()>7 else ROWS[id][1]) if has(id) else id)
-static func recipe_ids(id:String)->Array:return Masonry.recipe_ids(id) if Masonry.has(id) else RecipeVariants.recipe_ids(id) if RecipeVariants.has(id) else (ROWS[id][6].duplicate() if has(id) else [])
-static func supports_recipe(id:String,recipe_id:String)->bool:return Masonry.supports_recipe(id,recipe_id) if Masonry.has(id) else RecipeVariants.supports_recipe(id,recipe_id) if RecipeVariants.has(id) else (not has(id) or recipe_id in ROWS[id][6])
+static func recipe_ids(id:String)->Array:
+	var ids:Array=Masonry.recipe_ids(id) if Masonry.has(id) else RecipeVariants.recipe_ids(id) if RecipeVariants.has(id) else (ROWS[id][6].duplicate() if has(id) else [])
+	# Additive runtime specialization does not rewrite historical construction
+	# definitions or their persisted catalog fingerprint.
+	if id=="BLD-000042":ids.append_array(["shell_almond_nut","shell_pistachio_nut"])
+	return ids
+static func supports_recipe(id:String,recipe_id:String)->bool:return Masonry.supports_recipe(id,recipe_id) if Masonry.has(id) else RecipeVariants.supports_recipe(id,recipe_id) if RecipeVariants.has(id) else (not has(id) or recipe_id in recipe_ids(id))
 static func profession(id:String)->String:return Masonry.profession(id) if Masonry.has(id) else RecipeVariants.profession(id) if RecipeVariants.has(id) else (str(PROFESSION[ROWS[id][5]]) if has(id) else "")
 static func recipes(id:String,catalog,era:String="")->Array[Dictionary]:
 	var result:Array[Dictionary]=[]

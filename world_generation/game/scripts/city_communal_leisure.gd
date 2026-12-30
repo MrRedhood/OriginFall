@@ -76,7 +76,7 @@ func restore(raw:Variant,completed_day:int,survival)->bool:
 	if raw.get("schema")!=SCHEMA or not _whole(raw.get("last_day"),maxi(0,completed_day-1),completed_day) or not _whole(raw.get("start_day"),0,int(raw.last_day)):return false
 	var day:=int(raw.last_day)
 	if not (survival.synchronized(day) or (day>0 and day==completed_day and survival.synchronized(day-1))):return false
-	if not raw.get("visits") is Array or raw.visits.size()>MAX_VISITS or not raw.get("totals") is Dictionary or raw.totals.size()>5:return false
+	if not raw.get("visits") is Array or raw.visits.size()>MAX_VISITS or not raw.get("totals") is Dictionary or raw.totals.size()>Variants.LEISURE_IDS.size()+Variants.PUBLIC_LEISURE_IDS.size():return false
 	if day==int(raw.start_day) and (not raw.visits.is_empty() or not raw.totals.is_empty()):return false
 	var people:Dictionary={}
 	for p in survival.all_residents():people[str(p.entity_id)]=p

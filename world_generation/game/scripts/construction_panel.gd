@@ -144,6 +144,13 @@ var _haul_button:Button
 var _basket_poll_elapsed:=0.0
 var _basket_poll_key:Array=[]
 var _raw_water_panel
+var _portable_panel:VBoxContainer
+var _portable_label:Label
+var _portable_review:Button
+var _portable_confirm:Button
+var _portable_cancel:Button
+var _portable_quote_key:Array=[]
+var _portable_quote:Dictionary={}
 var _surface_panel:VBoxContainer
 var _surface_label:Label
 var _surface_picker:OptionButton
@@ -387,6 +394,12 @@ func _build_ui()->void:
 	_water_label=_info(col,52)
 	_collect_water=_button(col,"Collect raw rainwater",_collect_selected_water)
 	_raw_water_panel=RawWaterPanel.new();col.add_child(_raw_water_panel);_raw_water_panel.configure(_send);_raw_water_panel.hide()
+	_portable_panel=VBoxContainer.new();col.add_child(_portable_panel);_portable_panel.hide()
+	_portable_label=Label.new();_portable_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_portable_panel.add_child(_portable_label)
+	_portable_review=_button(_portable_panel,"Review relocation to camera target",_review_portable_target)
+	_portable_confirm=_button(_portable_panel,"Confirm timed relocation",_confirm_portable_target)
+	_portable_cancel=_button(_portable_panel,"Cancel before packing",func():
+		if _guard_binding() and not _portable_cancel.disabled:_send({"action":"portable_cancel","instance_id":_current_instance}))
 	_surface_panel=VBoxContainer.new();col.add_child(_surface_panel);_surface_panel.hide()
 	_surface_label=Label.new();_surface_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_surface_panel.add_child(_surface_label)
 	_surface_picker=OptionButton.new();_surface_picker.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_surface_panel.add_child(_surface_picker)
@@ -449,6 +462,8 @@ func set_mobile_touch_style(height:float,font:int)->void:
 			control.add_theme_font_size_override("font_size",font)
 	if _basket_panel!=null:_basket_panel.set_mobile_touch_style(height,font)
 	if _raw_water_panel!=null:_raw_water_panel.set_mobile_touch_style(height,font)
+	if _portable_panel!=null:
+		for control in [_portable_review,_portable_confirm,_portable_cancel]:control.custom_minimum_size.y=height;control.add_theme_font_size_override("font_size",font)
 	if _surface_panel!=null:
 		for control in [_surface_picker,_surface_bind,_surface_clear]:control.custom_minimum_size.y=height;control.add_theme_font_size_override("font_size",font)
 	if _light_toggle!=null:_light_toggle.custom_minimum_size.y=height;_light_toggle.add_theme_font_size_override("font_size",font)
@@ -1003,6 +1018,7 @@ func _refresh_instance()->void:
 	_project_progress.hide()
 	_water_label.hide();_collect_water.hide();_collect_water.disabled=true
 	if _raw_water_panel!=null:_raw_water_panel.hide()
+	if _portable_panel!=null:_portable_panel.hide()
 	if _surface_panel!=null:_surface_panel.hide()
 	if _light_label!=null:_light_label.hide();_light_toggle.hide()
 	if _current_instance.is_empty():
@@ -1010,6 +1026,7 @@ func _refresh_instance()->void:
 		_work_label.text="Place a blueprint to begin.";_set_crew.disabled=true;_cancel.disabled=true;_repair.disabled=true;return
 	var b:Dictionary=_authority.get_instance(_current_instance)
 	var p:Dictionary=_authority.progress(_current_instance)
+	_crew.max_value=_authority.crew_capacity()
 	_crew.value=int(b.crew)
 	_work_label.text="%s • %s\n%s/%s crew-hours • condition %.1f%%\nCrew: %s | Missing: %s"%[str(b.status).capitalize(),p.stage_name,p.labor_done,p.labor_total,p.condition_percent,b.crew,_resources(p.material_shortage)]
 	_work_label.text+="\nOrientation: %d°"%int(b.get("orientation_deg",0))
@@ -1034,6 +1051,9 @@ func _refresh_instance()->void:
 	_set_crew.disabled=b.status not in ["planned","building","repairing"] or _authority.pending_work()
 	_cancel.disabled=b.status not in ["planned","building"] or _authority.pending_work()
 	_repair.disabled=b.status!="complete" or float(b.condition)>=10000 or _authority.pending_work() or (_production.has_method("station_busy") and _production.station_busy(_current_instance))
+	if _portable_panel!=null and _authority.has_method("portable_view"):
+		var portable:Dictionary=_authority.portable_view(_current_instance)
+		if not portable.is_empty():_refresh_portable_panel(portable,b)
 	if _authority.has_method("local_snack_market_view"):
 		var retail_context:=_ctx()
 		var retail:Dictionary=_authority.local_snack_market_view(_current_instance,int(retail_context.get("day",_authority.current_day())))
@@ -1071,6 +1091,53 @@ func _refresh_instance()->void:
 				_water_label.show()
 				_water_label.text="Local raw-water buffer %d / %d • In transit %d\nSpent %d • %d units per accepted felt job"%[utility.remaining,utility.capacity,utility.in_transit,utility.spent,utility.required_per_felt]
 
+
+func _portable_key()->Array:
+	var c:=_ctx()
+	if not c.has("lat") or not c.has("lon") or _authority==null:return []
+	return [_current_instance,float(c.lat),float(c.lon),int(c.get("day",_authority.current_day())),int(_authority.view_binding_revision())]
+
+func _review_portable_target()->void:
+	if not _guard_binding() or _current_instance.is_empty() or not _authority.has_method("portable_quote"):return
+	var c:=_ctx();var key:=_portable_key()
+	if key.is_empty():return
+	var building:Dictionary=_authority.get_instance(_current_instance)
+	_portable_quote=_authority.portable_quote(_current_instance,float(c.lat),float(c.lon),int(c.get("day",_authority.current_day())),c.get("techs",[]),str(c.get("era","Stone Age")),int(building.get("orientation_deg",0)))
+	_portable_quote_key=key
+	_refresh_instance()
+
+func _confirm_portable_target()->void:
+	if not _guard_binding() or _portable_confirm.disabled or _portable_key()!=_portable_quote_key or not _portable_quote.get("ok",false):return
+	var conditional:bool=_portable_quote.get("assessment",{}).get("result","")=="conditional"
+	_portable_quote={};_portable_quote_key=[]
+	_send({"action":"portable_relocate","instance_id":_current_instance,"accept_conditional":conditional})
+
+func _refresh_portable_panel(view:Dictionary,building:Dictionary)->void:
+	_portable_panel.show()
+	var active:bool=bool(view.active)
+	_portable_review.visible=not active;_portable_confirm.visible=not active;_portable_cancel.visible=active
+	if active:
+		_portable_quote={};_portable_quote_key=[]
+		var phases=["Packing","Travel","Erection","Complete"]
+		_portable_label.text="%s • progress %s / %s • %.1f m local move. Shelter capacity is unavailable during relocation. No new materials or inhabitants are created."%[phases[clampi(int(view.phase),0,3)],str(view.done),str(view.required),float(view.distance_m)]
+		_portable_cancel.disabled=not bool(view.can_cancel) or _authority.pending_work()
+		_set_crew.disabled=_authority.pending_work();_crew.max_value=1
+		_repair.disabled=true
+		return
+	_crew.max_value=_authority.crew_capacity()
+	_portable_review.disabled=building.status!="complete" or _authority.pending_work()
+	_portable_confirm.disabled=true
+	_portable_label.text="Move the camera to a nearby safe destination (within 96 m) and review. Packing, travel and erection take actual builder shifts. Once packing begins, pause or resume instead of cancel."
+	if _portable_quote_key==_portable_key() and not _portable_quote.is_empty():
+		if not bool(_portable_quote.get("ok",false)):_portable_label.text+="\nDestination blocked: "+str(_portable_quote.get("reason","Unverified site"))
+		else:
+			var a:Dictionary=_portable_quote.get("assessment",{})
+			var req:Array=_portable_quote.get("work_requirements",[])
+			if req.size()!=3:return
+			_portable_label.text+="\nVerified target: %d packing crew-hours, %.1f m local transport, %d erection crew-hours. Original paid materials and identity remain."%[int(req[0]),float(req[1])/1000.0,int(req[2])]
+			if a.get("result","")=="conditional":_portable_label.text+="\nConditional: "+"; ".join(a.get("cautions",[]));_portable_confirm.text="Accept cautions and relocate"
+			else:_portable_confirm.text="Confirm timed relocation"
+			_portable_confirm.disabled=_authority.pending_work()
 
 func _refresh_surface_panel(view:Dictionary)->void:
 	_surface_panel.show()

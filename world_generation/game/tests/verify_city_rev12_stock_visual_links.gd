@@ -1,10 +1,10 @@
 extends "res://game/tests/verify_construction.gd"
 const Profiles=preload("res://game/scripts/asset_profiles.gd")
+const Compaction=preload("res://game/tests/city_stock_icon_compaction_fixture.gd")
 const Visuals=preload("res://game/scripts/resource_visuals.gd")
 const Guide=preload("res://game/scripts/recipe_book_panel.gd")
 const FOOD="res://game/data/city_food_stock_rev12.json"
 const ORDINARY="res://game/data/city_ordinary_stock.json"
-const DERIVATIVE="city_stock_rev12_001.png"
 const PALLET_PACK="advanced_civilian_stock_034_041_icons.png"
 
 func run()->void:
@@ -12,10 +12,10 @@ func run()->void:
 	def_data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))
 	var world:=FixtureWorld.new();var stock:=Production.new(catalog);var owner=make(world,stock,0,8)
 	var profiles:=Profiles.new(catalog);profiles.construction_catalog=owner;profiles.bind_gameplay_scope(world,null,stock)
-	var visuals:=Visuals.new()
+	var visuals:=Visuals.new();var compact:Dictionary=Compaction.references()
 	var food:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(FOOD));var ordinary:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(ORDINARY))
 	check(food.visuals.size()==32 and ordinary.visuals.size()==12 and food.unpictured==["rice_flour"],"Exact pictured cohorts, no rice flour fabrication")
-	check(visuals.index.packs.size()==29,"One compact derivative added, existing packs untouched")
+	check(visuals.index.packs.size()==28,"28 active packs, exact source compaction")
 	var cells:Dictionary={}
 	for spec in [food,ordinary]:
 		for rid in spec.visuals:
@@ -31,11 +31,11 @@ func run()->void:
 			var item:=visuals.resource_icon(rid);var artwork:=visuals.asset_icon(aid)
 			check(item is AtlasTexture and artwork is AtlasTexture and item.get_size()==Vector2(128,128) and artwork.get_size()==Vector2(128,128),"Actual imported authored stock and visual icon "+aid)
 			if item is AtlasTexture and artwork is AtlasTexture:
-				var expected_pack:=PALLET_PACK if aid=="APE-000034" else DERIVATIVE
-				check(item.region==artwork.region and visuals.resource_visual(rid).pack==expected_pack,"Exact same icon region with correct derivative/reused original "+aid)
+				var expected_pack:String=PALLET_PACK if aid=="APE-000034" else compact[aid].pack
+				check(item.region==artwork.region and visuals.resource_visual(rid).pack==expected_pack and (aid=="APE-000034" or item.region==compact[aid].rect),"Exact same icon region with correct derivative/reused original "+aid)
 				if aid!="APE-000034":
-					check(not cells.has(str(item.region)),"Unique new copied source cell "+aid)
-					cells[str(item.region)]=true
+					check(not cells.has(expected_pack+str(item.region)),"Unique new copied source cell "+aid)
+					cells[expected_pack+str(item.region)]=true
 	check(cells.size()==43 and visuals.order.size()<=2,"43 exact derivative cells, one reused old cell, bounded cache")
 	check(visuals.asset_icon("PFD-000027")!=null and visuals.order.size()<=2,"Previously staged dish atlas preserved")
 	check(visuals.resource_icon("rice_flour")==null,"Ingredient intermediate never falsely pictured as wheat flour")

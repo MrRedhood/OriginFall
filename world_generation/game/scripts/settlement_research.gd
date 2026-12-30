@@ -7,6 +7,7 @@ const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
+const PortableCatalog=preload("res://game/scripts/city_portable_shelter_catalog.gd")
 const Camp=preload("res://game/scripts/settler_camp.gd")
 const STARTER_SCHOOL:="BLD-000031" # historical communal hearth, open-air learning circle
 # Each level earns on one shared clock regardless of duplicate buildings.
@@ -172,12 +173,17 @@ func bind(owner,catalog,base:Array)->void:
 		lighting.methods=["Build actual funded outdoor fire fixtures. Each lit night consumes owned fuel."];_tag(lighting,"Lighting")
 		var oil:=_node("outdoor_oil_lighting","Outdoor Oil Lighting",ages.find("Bronze Age"),5,"outdoor_lighting")
 		oil.methods=["Fund actual oil lanterns with owned sesame oil. No electricity or automatic fuel."];_tag(oil,"Lighting")
+	if not owner.definition("BLD-001341").is_empty():
+		_node("family_1_industry","Neolithic Industry",ages.find("Neolithic"),5)
+		var portable:=_node("portable_shelters","Portable Fabric Shelters",ages.find("Neolithic"),5,"family_1_industry")
+		portable.methods=["Pack, carry and re-erect the same owned shelter through actual named builder shifts."];_tag(portable,"Housing")
 	if not owner.definition("BLD-001703").is_empty():
 		var surface:=_node("surface_collection","Specialized Surface Collection",ages.find("Neolithic"),3)
 		surface.methods=["Work a selected finite local geological source using available willing named collectors. No deep mining."];_tag(surface,"Materials")
 	for d in owner.definitions():
 		var rank:=maxi(0,ages.find(Camp.required(d,ages,true)))
 		var gate:String=SPECIAL.get(d.id,"")
+		if PortableCatalog.has(str(d.id)):gate="portable_shelters"
 		if MasonryCatalog.has(str(d.id)):
 			gate="family_1_industry" if str(d.id) in ["BLD-000251","BLD-000271"] else str(gates.get(MasonryCatalog.station(str(d.id)),"family_1_industry"))
 			_node(gate,"Neolithic Industry",ages.find("Neolithic"),5)

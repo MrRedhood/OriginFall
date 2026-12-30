@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "kind": "v7_fauna_packs",
+  "roster_revision": 7,
+  "packs": [
+    {
+      "repository_path": "assets/runtime/fauna/African_Leopard_mobile.glb",
+      "target": "animal_assets/African_Leopard_mobile.glb",
+      "runtime_path": "res://animal_assets/African_Leopard_mobile.glb",
+      "kind": "animal",
+      "sha256": "e90441c8fbe68401717de253be17f8ed8748f5683a878652904ff46b39e57a16",
+      "bytes": 1862160,
+      "ids": [
+        "FAU-000005"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/Baboon_mobile.glb",
+      "target": "animal_assets/Baboon_mobile.glb",
+      "runtime_path": "res://animal_assets/Baboon_mobile.glb",
+      "kind": "animal",
+      "sha256": "29997570a41fc297d2fd9ebf96de6e7afa65447a22af72aa95297d08dc2d0404",
+      "bytes": 1748512,
+      "ids": [
+        "FAU-000013"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/Chimpanzee_mobile.glb",
+      "target": "animal_assets/Chimpanzee_mobile.glb",
+      "runtime_path": "res://animal_assets/Chimpanzee_mobile.glb",
+      "kind": "animal",
+      "sha256": "730f9db2746065b389a24dd4efcf06fd99647040f7258a566b417642d67f7359",
+      "bytes": 1648952,
+      "ids": [
+        "FAU-000012"
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/Gorilla_mobile.glb",
+      "target": "animal_assets/Gorilla_mobile.glb",
+      "runtime_path": "res://animal_assets/Gorilla_mobile.glb",
+      "kind": "animal",
+      "sha256": "0972cce94f704845b109d3eecbd0e35be637ded0eacd43d2f1c45dcd594116c8",
+      "bytes": 1636572,
+      "ids": [
+        "FAU-000011"
+      ]
+    }
+  ]
+}

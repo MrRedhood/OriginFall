@@ -1793,6 +1793,10 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 		if result.ok:
 			living.message=str(result.reason)
 			cultivation_last_refresh=-1000
+	elif str(cmd.get("action","")) in ["portable_relocate","portable_cancel"]:
+		var ctx:=_workshop_context()
+		if ctx.is_empty():return {"ok":false,"reason":"Select a genuine local target."}
+		result=workshop.command_portable_shelter(cmd,float(ctx.lat),float(ctx.lon),_current_game_day())
 	elif str(cmd.get("action","")) in ["surface_bind","surface_clear"]:
 		var ctx:=_workshop_context()
 		if ctx.is_empty():return {"ok":false,"reason":"Select an actual collection worksite."}
@@ -1821,7 +1825,7 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 	else:result=workshop.command(cmd,_current_game_day())
 	if result.get("ok",false):
 		_virtual_marker_dirty=true
-		if city_journal!=null and str(cmd.get("action","")) in ["set_origincoin_tax","place","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest","demolish","haul_assemble","haul_cancel_assembly","haul_request","haul_cancel","raw_tank_transfer","raw_tank_withdraw","raw_tank_cancel","surface_bind","surface_clear"]:
+		if city_journal!=null and str(cmd.get("action","")) in ["set_origincoin_tax","place","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest","demolish","haul_assemble","haul_cancel_assembly","haul_request","haul_cancel","raw_tank_transfer","raw_tank_withdraw","raw_tank_cancel","surface_bind","surface_clear","portable_relocate","portable_cancel"]:
 			var action:String=str(cmd.action)
 			var text:String=str(result.get("reason",""))
 			if action=="demolish":
@@ -2375,8 +2379,8 @@ func _start_new()->void:
 func _prepare_initial_world(seed:int,restore:bool=false):
 	var use_virtual:=requested_virtual and not restore
 	var virtual_side:int=VirtualCoordinates.SIDE_M
-	var fauna_revision:=6 if use_virtual else 0
-	var flora_version:=World.FLORA_WIDER_ORCHARDS if use_virtual else World.FLORA_SEED_STOCK
+	var fauna_revision:=7 if use_virtual else 0
+	var flora_version:=World.FLORA_INDUSTRIAL_FIELDS if use_virtual else World.FLORA_SEED_STOCK
 	if restore:
 		# The checked payload identifies its world contract. A damaged current
 		# generation may use previous metadata as a hint but never auto-loads it.
@@ -2391,7 +2395,7 @@ func _prepare_initial_world(seed:int,restore:bool=false):
 				if use_virtual:
 					fauna_revision=FaunaRoster.revision_for_saved_digest(saved.data.get("ecology",{}).get("v1_fauna_roster_sha256"))
 					flora_version=World.saved_flora_revision(saved.data,seed)
-					if fauna_revision<0 or flora_version not in [World.FLORA_SEED_STOCK,World.FLORA_WILD_EXPANSION,World.FLORA_BOTANICAL_CLIPPING,World.FLORA_VEGETABLE_SEEDS,World.FLORA_SPECIALTY_FIELDS,World.FLORA_PERENNIAL_ORCHARDS,World.FLORA_WIDER_ORCHARDS] or (virtual_side==VirtualCoordinates.LEGACY_SIDE_M and (fauna_revision!=0 or flora_version!=World.FLORA_SEED_STOCK)):return {"recovery_required":true}
+					if fauna_revision<0 or flora_version not in [World.FLORA_SEED_STOCK,World.FLORA_WILD_EXPANSION,World.FLORA_BOTANICAL_CLIPPING,World.FLORA_VEGETABLE_SEEDS,World.FLORA_SPECIALTY_FIELDS,World.FLORA_PERENNIAL_ORCHARDS,World.FLORA_WIDER_ORCHARDS,World.FLORA_INDUSTRIAL_FIELDS] or (virtual_side==VirtualCoordinates.LEGACY_SIDE_M and (fauna_revision!=0 or flora_version!=World.FLORA_SEED_STOCK)):return {"recovery_required":true}
 				break
 	if restore and _v1_package() and not use_virtual:return {"recovery_required":true}
 	if use_virtual:

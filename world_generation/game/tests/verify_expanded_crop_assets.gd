@@ -24,7 +24,7 @@ func run()->void:
 		bindings[row.id]=row
 	var profiles:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://data/plant_ecology_profiles.json"))
 	var lanes:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://data/gather_bindings.json")).profiles
-	check(Farm.CROPS.size()-Farm.VEGETABLE_CROPS.size()-Farm.FIELD12_CROPS.size()==39 and Farm.CROP_ASSETS.size()==Farm.CROPS.size() and Sites.EXTENDED_STOCK.size()==24,"24 additive legacy crops and 39 prior farm species preserved")
+	check(Farm.CROPS.size()-Farm.VEGETABLE_CROPS.size()-Farm.FIELD12_CROPS.size()-Farm.FIELD15_CROPS.size()==39 and Farm.CROP_ASSETS.size()==Farm.CROPS.size() and Sites.EXTENDED_STOCK.size()==24,"24 additive legacy crops and 39 prior farm species preserved")
 	for id in Farm.CROPS:
 		var asset:String=Farm.CROP_ASSETS[id]
 		check(catalog.has_resource(id) and catalog.has_resource(str(Farm.CROPS[id].get("output",id))) and bindings.has(asset) and profiles.has(asset),"Exact botanical asset profile and stock: "+id)

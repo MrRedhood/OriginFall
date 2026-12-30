@@ -144,10 +144,82 @@ static func _revision6_packs()->Dictionary:
 		checked[source]=pack
 	return checked
 
+const REV7_PACK_PATH:="res://game/data/v7_fauna_packs.json"
+const REV7_PACKS:={
+  "assets/runtime/fauna/African_Leopard_mobile.glb": [
+    "animal_assets/African_Leopard_mobile.glb",
+    "e90441c8fbe68401717de253be17f8ed8748f5683a878652904ff46b39e57a16",
+    1862160
+  ],
+  "assets/runtime/fauna/Baboon_mobile.glb": [
+    "animal_assets/Baboon_mobile.glb",
+    "29997570a41fc297d2fd9ebf96de6e7afa65447a22af72aa95297d08dc2d0404",
+    1748512
+  ],
+  "assets/runtime/fauna/Chimpanzee_mobile.glb": [
+    "animal_assets/Chimpanzee_mobile.glb",
+    "730f9db2746065b389a24dd4efcf06fd99647040f7258a566b417642d67f7359",
+    1648952
+  ],
+  "assets/runtime/fauna/Gorilla_mobile.glb": [
+    "animal_assets/Gorilla_mobile.glb",
+    "0972cce94f704845b109d3eecbd0e35be637ded0eacd43d2f1c45dcd594116c8",
+    1636572
+  ]
+}
+const REV7_MODELS:={
+  "FAU-000005": [
+    "assets/runtime/fauna/African_Leopard_mobile.glb",
+    "land",
+    347,
+    149
+  ],
+  "FAU-000013": [
+    "assets/runtime/fauna/Baboon_mobile.glb",
+    "land",
+    302,
+    148
+  ],
+  "FAU-000012": [
+    "assets/runtime/fauna/Chimpanzee_mobile.glb",
+    "land",
+    313,
+    149
+  ],
+  "FAU-000011": [
+    "assets/runtime/fauna/Gorilla_mobile.glb",
+    "land",
+    305,
+    149
+  ]
+}
+
+static func _revision7_packs()->Dictionary:
+	var file:=FileAccess.open(REV7_PACK_PATH,FileAccess.READ)
+	if file==null or file.get_length()<=0 or file.get_length()>16384:return {}
+	var raw:Variant=JSON.parse_string(file.get_as_text());file.close()
+	if not raw is Dictionary or raw.get("schema")!=1 or raw.get("kind")!="v7_fauna_packs" or raw.get("roster_revision")!=7 or not raw.get("packs") is Array or raw.packs.size()!=REV7_PACKS.size():return {}
+	var checked:Dictionary={}
+	for pack in raw.packs:
+		if not pack is Dictionary:return {}
+		var source:String=str(pack.get("repository_path",""))
+		if not REV7_PACKS.has(source) or checked.has(source):return {}
+		var spec:Array=REV7_PACKS[source]
+		if pack.get("target")!=spec[0] or pack.get("runtime_path")!="res://"+str(spec[0]) or pack.get("kind")!="animal" or pack.get("sha256")!=spec[1] or not _count(pack.get("bytes"),int(spec[2])):return {}
+		var expected:Array=[]
+		for id in REV7_MODELS:
+			if REV7_MODELS[id][0]==source:expected.append(id)
+		expected.sort()
+		if pack.get("ids")!=expected:return {}
+		checked[source]=pack
+	return checked
+
 static func shared_revision(id:String)->int:
+	if REV7_MODELS.has(id):return 7
 	return 6 if REV6_MODELS.has(id) else (5 if REV5_MODELS.has(id) else (4 if REV4_MODELS.has(id) else (3 if REV3_MODELS.has(id) else (2 if REV2_MODELS.has(id) else 0))))
 
 static func shared_spec(id:String)->Array:
+	if REV7_MODELS.has(id):return REV7_MODELS[id].duplicate()
 	if REV6_MODELS.has(id):return REV6_MODELS[id].duplicate()
 	if REV5_MODELS.has(id):return REV5_MODELS[id].duplicate()
 	if REV4_MODELS.has(id):return REV4_MODELS[id].duplicate()
@@ -188,7 +260,9 @@ static func revision_for_saved_digest(saved_digest:Variant)->int:
 	s.append_array(REV5_MODELS.keys());m.append_array(REV5_MODELS.keys())
 	if saved_digest==_digest(s,m,5):return 5
 	s.append_array(REV6_MODELS.keys());m.append_array(REV6_MODELS.keys())
-	return 6 if saved_digest==_digest(s,m,6) else -1
+	if saved_digest==_digest(s,m,6):return 6
+	s.append_array(REV7_MODELS.keys());m.append_array(REV7_MODELS.keys())
+	return 7 if saved_digest==_digest(s,m,7) else -1
 
 
 static func applies(world) -> bool:
@@ -215,7 +289,7 @@ static func read_fauna(profiles: Dictionary, juvenile_bindings: Dictionary, life
 		return _failed("Invalid canonical fauna bindings")
 	var base:=configure_fauna(raw,profiles,juvenile_bindings,lifecycle_data,bindings.animals)
 	if not base.ok or revision==0:return base
-	if revision not in [1,2,3,4,5,6]:return _failed("Unknown fauna roster revision")
+	if revision not in [1,2,3,4,5,6,7]:return _failed("Unknown fauna roster revision")
 	# Explicit extension must refer to same authoritative species, exact existing
 	# animated pack and one-model lifecycle closure (no separately staged calf).
 	var p:Dictionary=profiles.get(EXTENSION_ID,{})
@@ -244,16 +318,21 @@ static func read_fauna(profiles: Dictionary, juvenile_bindings: Dictionary, life
 			if original_pack.is_empty():return _failed("Invalid revision-5 compact original pack")
 			extensions.merge(REV5_MODELS)
 		var revision6_packs:Dictionary={}
-		if revision==6:
+		if revision>=6:
 			revision6_packs=_revision6_packs()
 			if revision6_packs.is_empty():return _failed("Invalid revision-6 aquatic pack descriptors")
 			extensions.merge(REV6_MODELS)
+		var revision7_packs:Dictionary={}
+		if revision==7:
+			revision7_packs=_revision7_packs()
+			if revision7_packs.is_empty():return _failed("Invalid revision-7 rigged wildlife descriptors")
+			extensions.merge(REV7_MODELS)
 		for id in extensions:
 			var spec:Array=extensions[id]
 			p=profiles.get(id,{})
 			b=bindings.animals.get(id,{})
 			traits=lifecycle_data.profiles.get(str(p.get("species_key","")),{})
-			if p.is_empty() or p.get("fictional",true) or p.get("management")!="wild" or p.get("domain")!=spec[1] or b.get("species_id")!=id or b.get("repository_path")!=spec[0] or b.get("mesh")!=id+"_R0" or not b.get("lods",[]).has(id+"_R2"):return _failed("Invalid shared expansion model: "+id)
+			if p.is_empty() or p.get("fictional",true) or p.get("management")!="wild" or p.get("domain")!=spec[1] or b.get("species_id")!=id or b.get("repository_path")!=spec[0] or b.get("mesh")!=id+"_R0" or not b.get("lods",[]).has(id+("_R1" if shared_revision(id)==7 else "_R2")):return _failed("Invalid shared expansion model: "+id)
 			if traits.get("adult_models",[]).size()!=1 or traits.adult_models[0].get("id")!=id or not traits.get("juvenile_models",[]).is_empty():return _failed("Incomplete shared expansion lifecycle closure: "+id)
 			for entry in juvenile_bindings.values():
 				if entry.get("adult_species_id")==id:return _failed("Unexpected shared expansion juvenile dependency: "+id)
@@ -263,6 +342,7 @@ static func read_fauna(profiles: Dictionary, juvenile_bindings: Dictionary, life
 			if shared_revision(id)==4:shared_pack=not extra_pack.is_empty() and extra_pack.ids.has(id)
 			if shared_revision(id)==5:shared_pack=not original_pack.is_empty() and original_pack.ids.has(id)
 			if shared_revision(id)==6:shared_pack=revision6_packs.has(spec[0]) and revision6_packs[spec[0]].ids.has(id)
+			if shared_revision(id)==7:shared_pack=revision7_packs.has(spec[0]) and revision7_packs[spec[0]].ids.has(id)
 			if not shared_pack or base.allowed_models.has(id):return _failed("Invalid shared expansion pack/model: "+id)
 			base.spawn_ids[id]=true;base.allowed_models[id]=true;base.species[p.species_key]=true
 	base.digest=_digest(base.spawn_ids.keys(),base.allowed_models.keys(),revision)

@@ -416,3 +416,52 @@ Revision 6: **78 selection IDs / 92 lifecycle model IDs** (82 primary,
 10 juvenile). Another 74 primary and 22 dedicated juvenile visuals remain
 outside the mobile roster. Original ecological approximations are not
 scientifically validated; physical Android performance remains unverified.
+
+## Revision 7: four genuine skinned terrestrial wildlife models
+
+Only the exact existing archived African leopard (FAU-000005), gorilla
+(FAU-000011), chimpanzee (FAU-000012) and baboon (FAU-000013) are added.
+All four already have ordinary terrain-suitability and lifecycle records;
+no dedicated juvenile dependency exists for these four, so the existing
+age-scaled visual fallback remains authoritative. This is opt-in new-world
+roster revision 7; previous roster digests remain unchanged. New digest:
+`e2e23479ed7424e478c1424bc22510945d5db837efd64de3dcd3a24a1e7d7ff2`.
+
+Blender 4.3.2 generated exact-source R2 derivatives. Existing skinned R1
+meshes retain their original geometry, UVs, bones, weights and clips;
+close-detail city rendering plays the original R1 native animation
+and mid/far roles use the existing verified skin-to-static batching.
+R1/R2 triangles respectively: leopard 347/149, gorilla 305/149,
+chimpanzee 313/149, baboon 302/148. Actual geometry inspection confirmed
+zero degenerate triangles, invalid weights and invalid UV accessors for
+all eight roles; original R0/R1 binary records and animations unchanged.
+
+Source inputs: four packs totaling 6,896,196 B; geometry derivatives
+6,966,796 B; actual standard texture derivatives 4,373,268 B, with
+proven texture caps and opaque-image conversion. Original sources
+are unchanged. Existing core canonical total 263,333,932 B / 151 packs,
+below unchanged 300 MiB/240 pack limits. The 205-pack integrated legacy
+stage already includes these four original models exactly once; no added
+legacy source bytes. Loading remains on demand, with existing limits
+of eight cached packs, two pending loads and 68 cached static roles.
+
+Actual Godot 4.8 verification: `verify_v2_fauna_revision7.gd` **3,502/3,502**
+checks across three seeds; genuine normal spawns 1 leopard, 4 gorillas,
+3 chimpanzees and 3 baboons. Actual one-day survival progress, bounded
+256-unit daily work, save/restore continuation, exact older digests
+and atomic roster mismatch rejects passed.
+`verify_v2_shared_fauna_render.gd` **991/991** checks using the actual
+final texture-derived GLBs, including native walk playback, exact
+R1/R2 skin-baked tier transitions, four simultaneous near rigs, role
+and pack cache bounds, and no ghost actor. Geometry verification
+script and fail-closed stage descriptor checks cover the four exact
+source SHA-256/size/model correspondences.
+
+Revision 7: **82 spawn IDs / 96 model IDs** (86 primary, 10 juvenile).
+Another 70 primary and 22 dedicated juvenile visuals remain outside
+the mobile roster. Seven other real candidates had actual seeded
+habitat witnesses but could not be admitted because their source
+blobs were unavailable in the local checkout and attempted remote
+retrieval failed. All 24 remaining fictional wild species lack a
+matching current V2 generated habitat witness; no invented habitats
+or fictional admission. Physical Android performance is unverified.

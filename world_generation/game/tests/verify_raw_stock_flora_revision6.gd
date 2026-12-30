@@ -29,7 +29,7 @@ func run()->void:
 	ck(FileAccess.get_sha256(BindingCatalog.BASE_PATH)==LEGACY_BINDING_SHA and extended.get("digest")==CURRENT_BINDING_SHA and not legacy_bindings.is_empty(),"Exact immutable legacy bytes and separately versioned digest")
 	for revision in range(6):
 		ck(BindingCatalog.for_revision(revision)==legacy_bindings and legacy_bindings.digest==LEGACY_BINDING_SHA,"Every earlier world retains exact mapping and byte digest")
-	ck(extended.profiles.size()==legacy_bindings.profiles.size()+RAW_RES.size() and BindingCatalog.for_revision(15).is_empty(),"Exact additive mapping size and unknown revision rejected")
+	ck(extended.profiles.size()==legacy_bindings.profiles.size()+RAW_RES.size() and BindingCatalog.for_revision(16).is_empty(),"Exact additive mapping size and unknown revision rejected")
 	for k in legacy_bindings.profiles:ck(extended.profiles.get(k)==legacy_bindings.profiles[k],"Exact predecessor mapping")
 	for k in RAW_RES:
 		ck(not legacy_bindings.profiles.has(k) and extended.profiles.get(k,{}).get("lanes",{})=={"edible":RAW_RES[k][0]},"Exact new raw stock mapping, never invented wood")

@@ -39,6 +39,7 @@ const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
+const PortableCatalog=preload("res://game/scripts/city_portable_shelter_catalog.gd")
 const AdobePlans=preload("res://game/scripts/city_adobe_material_plans.gd")
 const SnackMarket=preload("res://game/scripts/city_snack_market.gd")
 const SurfaceWorksites=preload("res://game/scripts/city_surface_worksites.gd")
@@ -192,7 +193,7 @@ func configure(w,catalog_override=null)->bool:
 	# The V1 planar session opts into append-only exact housing variants.
 	if w.has_method("virtual_contract") and w.virtual_contract() in ["originfall.virtual_square.v1","originfall.virtual_square.v2"]:
 		definitions=preload("res://game/scripts/v1_variant_catalog.gd").expand(definitions)
-	if Tiles.enabled(w):definitions=SnackCatalog.expand_meals(MasonryCatalog.expand(SnackCatalog.expand(SurfaceCatalog.expand(PracticalSchool.expand(SpecialStorage.expand_late(HygieneCatalog.expand(Lights.expand(RawWaterCatalog.expand(RecipeVariants.expand(HaulCatalog.expand(CivicVariants.expand_leisure(SpecialStorage.expand(CivicVariants.expand(ExtraHousing.expand(Industry.expand(StorageBuildings.expand(TrainingBuildings.expand(SafetyBuildings.expand(Plots.expand(definitions))))))))))))))))))))
+	if Tiles.enabled(w):definitions=SnackCatalog.expand_specialty(CivicVariants.expand_public_leisure(PortableCatalog.expand(SnackCatalog.expand_meals(MasonryCatalog.expand(SnackCatalog.expand(SurfaceCatalog.expand(PracticalSchool.expand(SpecialStorage.expand_late(HygieneCatalog.expand(Lights.expand(RawWaterCatalog.expand(RecipeVariants.expand(HaulCatalog.expand(CivicVariants.expand_leisure(SpecialStorage.expand(CivicVariants.expand(ExtraHousing.expand(Industry.expand(StorageBuildings.expand(TrainingBuildings.expand(SafetyBuildings.expand(Plots.expand(definitions)))))))))))))))))))))))
 	production=Production.new(catalog)
 	construction=Construction.new()
 	ready=construction.configure(world,production,definitions,0,2)
@@ -611,6 +612,15 @@ func route_strip_quote(request:Dictionary,day:int)->Dictionary:
 	if (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"pending":true,"reason":"Wait for authoritative living world and workshop boundary","rows":[]}
 	return RouteStrip.quote(self,request,day)
 
+func command_portable_shelter(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)->Dictionary:
+	if raw.get("api")!=1 or not raw.get("instance_id") is String or not synchronized(day) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for completed local day."}
+	var row:Dictionary=construction.get_instance(raw.instance_id)
+	if row.is_empty() or not PortableCatalog.has(str(row.definition_id)):return {"ok":false,"reason":"Select an actual portable home."}
+	if raw.get("action")=="portable_cancel":return construction.cancel_portable_move(raw.instance_id)
+	if raw.get("action")=="portable_relocate" and raw.get("accept_conditional") is bool:
+		return construction.request_portable_move(raw.instance_id,actor_lat,actor_lon,day,current_techs(),current_era(),int(row.get("orientation_deg",0)),raw.accept_conditional)
+	return {"ok":false,"reason":"Invalid portable shelter action."}
+
 func command_surface_worksite(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)->Dictionary:
 	if raw.get("api")!=1 or not raw.get("instance_id") is String or surface_worksites==null or not synchronized(day) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for a completed local game day."}
 	if raw.get("action")=="surface_bind" and raw.get("source_id") is String:return surface_worksites.bind_source(raw.instance_id,raw.source_id,actor_lat,actor_lon,day,current_era())
@@ -856,7 +866,7 @@ static func _payload_flora_revision(data:Dictionary,seed:int)->int:
 	if data.get("schema")==CULTIVATION_SCHEMA:
 		return flora if data.get("cultivation") is Dictionary and not data.cultivation.is_empty() else -1
 	if data.has("cultivation"):return -1
-	if flora in [WorldFlora.FLORA_SUPPLEMENTAL,WorldFlora.FLORA_WOODLAND,WorldFlora.FLORA_REGIONAL_TREES,WorldFlora.FLORA_WILD_STOCK,WorldFlora.FLORA_FOREST_STOCK,WorldFlora.FLORA_RAW_STOCK,WorldFlora.FLORA_FLOATING_STOCK,WorldFlora.FLORA_SEED_STOCK,WorldFlora.FLORA_WILD_EXPANSION,WorldFlora.FLORA_BOTANICAL_CLIPPING,WorldFlora.FLORA_VEGETABLE_SEEDS,WorldFlora.FLORA_SPECIALTY_FIELDS,WorldFlora.FLORA_PERENNIAL_ORCHARDS,WorldFlora.FLORA_WIDER_ORCHARDS]:
+	if flora in [WorldFlora.FLORA_SUPPLEMENTAL,WorldFlora.FLORA_WOODLAND,WorldFlora.FLORA_REGIONAL_TREES,WorldFlora.FLORA_WILD_STOCK,WorldFlora.FLORA_FOREST_STOCK,WorldFlora.FLORA_RAW_STOCK,WorldFlora.FLORA_FLOATING_STOCK,WorldFlora.FLORA_SEED_STOCK,WorldFlora.FLORA_WILD_EXPANSION,WorldFlora.FLORA_BOTANICAL_CLIPPING,WorldFlora.FLORA_VEGETABLE_SEEDS,WorldFlora.FLORA_SPECIALTY_FIELDS,WorldFlora.FLORA_PERENNIAL_ORCHARDS,WorldFlora.FLORA_WIDER_ORCHARDS,WorldFlora.FLORA_INDUSTRIAL_FIELDS]:
 		return flora if data.get("schema")==SUPPLEMENTAL_SCHEMA else -1
 	if flora==WorldFlora.FLORA_LEGACY and (data.get("schema")==LEGACY_SCHEMA or data.get("schema")==SCHEMA):return flora
 	return -1
@@ -1443,7 +1453,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 						if not str(tech).begins_with("research."):continue
 						var family:String=str(tech).trim_prefix("research.")
 						if not next_research.purchased.has(family) or int(next_research.purchased[family])>int(record.demolition.day):return {}
-				if Plots.is_farm(str(record.definition_id)) or SafetyBuildings.has(str(record.definition_id)) or TrainingBuildings.has(str(record.definition_id)) or StorageBuildings.has(str(record.definition_id)) or ((Industry.has(str(record.definition_id)) or ExtraHousing.has(str(record.definition_id)) or CivicVariants.has(str(record.definition_id)) or SpecialStorage.has(str(record.definition_id)) or HaulCatalog.has(str(record.definition_id)) or RecipeVariants.has(str(record.definition_id)) or RawWaterCatalog.has(str(record.definition_id)) or Lights.has(str(record.definition_id)) or HygieneCatalog.has(str(record.definition_id)) or PracticalSchool.has(str(record.definition_id)) or SurfaceCatalog.has(str(record.definition_id)) or SnackCatalog.has(str(record.definition_id)) or MasonryCatalog.has(str(record.definition_id))) and not next_construction.research_family(str(record.definition_id)).is_empty()):
+				if Plots.is_farm(str(record.definition_id)) or SafetyBuildings.has(str(record.definition_id)) or TrainingBuildings.has(str(record.definition_id)) or StorageBuildings.has(str(record.definition_id)) or ((Industry.has(str(record.definition_id)) or ExtraHousing.has(str(record.definition_id)) or CivicVariants.has(str(record.definition_id)) or SpecialStorage.has(str(record.definition_id)) or HaulCatalog.has(str(record.definition_id)) or RecipeVariants.has(str(record.definition_id)) or RawWaterCatalog.has(str(record.definition_id)) or Lights.has(str(record.definition_id)) or HygieneCatalog.has(str(record.definition_id)) or PracticalSchool.has(str(record.definition_id)) or SurfaceCatalog.has(str(record.definition_id)) or SnackCatalog.has(str(record.definition_id)) or MasonryCatalog.has(str(record.definition_id)) or PortableCatalog.has(str(record.definition_id))) and not next_construction.research_family(str(record.definition_id)).is_empty()):
 					var gate:String=next_construction.research_family(str(record.definition_id))
 					if gate.is_empty() or not next_research.purchased.has(gate) or int(next_research.purchased[gate])>int(record.created_day) or "research."+gate not in record.accepted_techs:return {}
 	elif data.has("research"):return {}
@@ -1458,6 +1468,11 @@ func _restore_validated(data:Dictionary)->Dictionary:
 				if not next_research.purchased.has(gate) or int(next_research.purchased[gate])>int(key):return {}
 	if next_hygiene!=null and next_research!=null and not next_hygiene.validate_research(next_research.purchased):return {}
 	if next_market!=null and next_research!=null and not next_market.validate_research(next_research.purchased,next_camp.era if next_camp!=null else ERA):return {}
+	if next_farms!=null:
+		for cycle in next_farms.rows.values():
+			var spec:Dictionary=CropFarms.CROPS.get(str(cycle.get("crop","")),{})
+			var gate:String=str(spec.get("required_research",""))
+			if not gate.is_empty() and (next_research==null or not next_research.purchased.has(gate) or int(next_research.purchased[gate])>int(cycle.ordered_day)):return {}
 	if next_cultivation.orchards!=null and not next_cultivation.orchards.rows.is_empty():
 		if next_research==null or not next_research.purchased.has("agriculture_basic"):return {}
 		for orchard_row in next_cultivation.orchards.rows.values():

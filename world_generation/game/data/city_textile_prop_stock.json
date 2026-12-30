@@ -1,0 +1,193 @@
+{
+  "resources": {
+    "civilian_stock_primitive_weaving_frame": {
+      "id": "civilian_stock_primitive_weaving_frame",
+      "name": "Primitive weaving frame",
+      "category": "Construction products",
+      "era": "Industrial",
+      "source": "Exact authored historic textile equipment exterior PMC-000187; material craft at a compatible built Timber Frame Construction Workshop.",
+      "acquisition": "Complete exact recipe with finite owned inputs, required technology, a compatible operational workshop and actual elapsed labor. Units represent one depicted stock object, not engineering dimensions or actual machinery instructions.",
+      "uses": "Distinct civilian textile equipment inventory stock. Possession does not place or operate equipment, confer productivity, process fibers, unlock technology or create output.",
+      "source_document": "docs/assets/legacy_priority_tools_equipment_status.md"
+    },
+    "civilian_stock_flax_breaking_tool": {
+      "id": "civilian_stock_flax_breaking_tool",
+      "name": "Flax breaking tool",
+      "category": "Construction products",
+      "era": "Industrial",
+      "source": "Exact authored historic textile equipment exterior PMC-000188; material craft at a compatible built Timber Frame Construction Workshop.",
+      "acquisition": "Complete exact recipe with finite owned inputs, required technology, a compatible operational workshop and actual elapsed labor. Units represent one depicted stock object, not engineering dimensions or actual machinery instructions.",
+      "uses": "Distinct civilian textile equipment inventory stock. Possession does not place or operate equipment, confer productivity, process fibers, unlock technology or create output.",
+      "source_document": "docs/assets/legacy_priority_tools_equipment_status.md"
+    },
+    "civilian_stock_ground_loom": {
+      "id": "civilian_stock_ground_loom",
+      "name": "Ground loom",
+      "category": "Construction products",
+      "era": "Industrial",
+      "source": "Exact authored historic textile equipment exterior PMC-000193; material craft at a compatible built Timber Frame Construction Workshop.",
+      "acquisition": "Complete exact recipe with finite owned inputs, required technology, a compatible operational workshop and actual elapsed labor. Units represent one depicted stock object, not engineering dimensions or actual machinery instructions.",
+      "uses": "Distinct civilian textile equipment inventory stock. Possession does not place or operate equipment, confer productivity, process fibers, unlock technology or create output.",
+      "source_document": "docs/assets/legacy_priority_tools_equipment_status.md"
+    },
+    "civilian_stock_backstrap_loom": {
+      "id": "civilian_stock_backstrap_loom",
+      "name": "Backstrap loom",
+      "category": "Construction products",
+      "era": "Industrial",
+      "source": "Exact authored historic textile equipment exterior PMC-000194; material craft at a compatible built Timber Frame Construction Workshop.",
+      "acquisition": "Complete exact recipe with finite owned inputs, required technology, a compatible operational workshop and actual elapsed labor. Units represent one depicted stock object, not engineering dimensions or actual machinery instructions.",
+      "uses": "Distinct civilian textile equipment inventory stock. Possession does not place or operate equipment, confer productivity, process fibers, unlock technology or create output.",
+      "source_document": "docs/assets/legacy_priority_tools_equipment_status.md"
+    },
+    "civilian_stock_vertical_warp_weighted_loom": {
+      "id": "civilian_stock_vertical_warp_weighted_loom",
+      "name": "Vertical warp-weighted loom",
+      "category": "Construction products",
+      "era": "Industrial",
+      "source": "Exact authored historic textile equipment exterior PMC-000195; material craft at a compatible built Timber Frame Construction Workshop.",
+      "acquisition": "Complete exact recipe with finite owned inputs, required technology, a compatible operational workshop and actual elapsed labor. Units represent one depicted stock object, not engineering dimensions or actual machinery instructions.",
+      "uses": "Distinct civilian textile equipment inventory stock. Possession does not place or operate equipment, confer productivity, process fibers, unlock technology or create output.",
+      "source_document": "docs/assets/legacy_priority_tools_equipment_status.md"
+    },
+    "civilian_stock_cloth_drying_tenter_frame": {
+      "id": "civilian_stock_cloth_drying_tenter_frame",
+      "name": "Cloth drying tenter frame",
+      "category": "Construction products",
+      "era": "Industrial",
+      "source": "Exact authored historic textile equipment exterior PMC-000198; material craft at a compatible built Timber Frame Construction Workshop.",
+      "acquisition": "Complete exact recipe with finite owned inputs, required technology, a compatible operational workshop and actual elapsed labor. Units represent one depicted stock object, not engineering dimensions or actual machinery instructions.",
+      "uses": "Distinct civilian textile equipment inventory stock. Possession does not place or operate equipment, confer productivity, process fibers, unlock technology or create output.",
+      "source_document": "docs/assets/legacy_priority_tools_equipment_status.md"
+    }
+  },
+  "recipes": [
+    {
+      "id": "prepare_civilian_stock_primitive_weaving_frame",
+      "name": "Prepare Primitive weaving frame",
+      "inputs": {
+        "oak_plank": 5,
+        "oak_branch": 3,
+        "linen_cloth": 2,
+        "flax_yarn": 1
+      },
+      "outputs": {
+        "civilian_stock_primitive_weaving_frame": 1
+      },
+      "loss_units": 10,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 6,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_flax_breaking_tool",
+      "name": "Prepare Flax breaking tool",
+      "inputs": {
+        "oak_plank": 5,
+        "oak_branch": 2,
+        "flax_fiber": 1
+      },
+      "outputs": {
+        "civilian_stock_flax_breaking_tool": 1
+      },
+      "loss_units": 7,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_ground_loom",
+      "name": "Prepare Ground loom",
+      "inputs": {
+        "oak_plank": 4,
+        "oak_branch": 3,
+        "linen_cloth": 3,
+        "flax_yarn": 2
+      },
+      "outputs": {
+        "civilian_stock_ground_loom": 1
+      },
+      "loss_units": 11,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 6,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_backstrap_loom",
+      "name": "Prepare Backstrap loom",
+      "inputs": {
+        "oak_branch": 3,
+        "linen_cloth": 3,
+        "flax_yarn": 2,
+        "rawhide_cord": 1
+      },
+      "outputs": {
+        "civilian_stock_backstrap_loom": 1
+      },
+      "loss_units": 8,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_vertical_warp_weighted_loom",
+      "name": "Prepare Vertical warp-weighted loom",
+      "inputs": {
+        "oak_plank": 6,
+        "oak_branch": 3,
+        "linen_cloth": 4,
+        "flax_yarn": 2,
+        "river_pebble": 4
+      },
+      "outputs": {
+        "civilian_stock_vertical_warp_weighted_loom": 1
+      },
+      "loss_units": 18,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 8,
+      "labor_hours": 7,
+      "max_workers": 2
+    },
+    {
+      "id": "prepare_civilian_stock_cloth_drying_tenter_frame",
+      "name": "Prepare Cloth drying tenter frame",
+      "inputs": {
+        "oak_plank": 6,
+        "oak_branch": 5,
+        "linen_cloth": 4
+      },
+      "outputs": {
+        "civilian_stock_cloth_drying_tenter_frame": 1
+      },
+      "loss_units": 14,
+      "era": "Industrial",
+      "tech": "wood.beams",
+      "workstation": "BLD-000158",
+      "min_hours": 7,
+      "labor_hours": 6,
+      "max_workers": 2
+    }
+  ],
+  "visuals": {
+    "civilian_stock_primitive_weaving_frame": "PMC-000187",
+    "civilian_stock_flax_breaking_tool": "PMC-000188",
+    "civilian_stock_ground_loom": "PMC-000193",
+    "civilian_stock_backstrap_loom": "PMC-000194",
+    "civilian_stock_vertical_warp_weighted_loom": "PMC-000195",
+    "civilian_stock_cloth_drying_tenter_frame": "PMC-000198"
+  }
+}

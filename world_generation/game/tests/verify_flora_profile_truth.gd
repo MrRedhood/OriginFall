@@ -54,7 +54,7 @@ func run()->void:
 			ck(p.name==raw[aid].name and p.plant_access.generation==generation,"Exact asset and generation classification "+aid)
 			ck(p.plant=={"growth_days":s.growth_ticks,"germination_days":s.germination_days,"lifespan_days":s.lifespan_days,"edible":s.edible_capacity,"wood":s.wood_capacity,"nectar":s.nectar_capacity},"Biological timing/capacity unchanged "+aid)
 			var orchard_crop:bool=Orchards.is_orchard_asset(aid)
-			var field_crop:bool=aid in (Farms.VEGETABLE_CROPS+Farms.FIELD12_CROPS).map(func(seed):return Farms.CROP_ASSETS[seed])
+			var field_crop:bool=aid in (Farms.VEGETABLE_CROPS+Farms.FIELD12_CROPS+Farms.FIELD15_CROPS).map(func(seed):return Farms.CROP_ASSETS[seed])
 			var natural:bool=generation in ["terrestrial_legacy","supplemental_revision_1","supplemental_revision_2","supplemental_revision_3","supplemental_revision_4","supplemental_revision_5","supplemental_revision_6","supplemental_revision_7_aquatic","supplemental_revision_9","supplemental_revision_10"]
 			var current:Array=[];var later:Array=[]
 			if natural:

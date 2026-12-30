@@ -2789,6 +2789,74 @@
           "roster_revision": 6
         }
       ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/African_Leopard_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/African_Leopard_mobile.glb",
+      "source_sha256": "e90441c8fbe68401717de253be17f8ed8748f5683a878652904ff46b39e57a16",
+      "derivative_sha256": "ec298303df7b5356d7a4d025ece3aa977daba1b921a5c8e4f1b91ded321853fc",
+      "bytes": 1879676,
+      "source_bytes": 1862160,
+      "models": [
+        {
+          "id": "FAU-000005",
+          "node": "FAU-000005_R2",
+          "triangles": 149,
+          "budget": 150,
+          "roster_revision": 7
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/Baboon_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/Baboon_mobile.glb",
+      "source_sha256": "29997570a41fc297d2fd9ebf96de6e7afa65447a22af72aa95297d08dc2d0404",
+      "derivative_sha256": "9c631c827e37ae8b14b65e081ecffa13fa08e012cc8821b7538563d6e7071f3b",
+      "bytes": 1767248,
+      "source_bytes": 1748512,
+      "models": [
+        {
+          "id": "FAU-000013",
+          "node": "FAU-000013_R2",
+          "triangles": 148,
+          "budget": 150,
+          "roster_revision": 7
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/Chimpanzee_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/Chimpanzee_mobile.glb",
+      "source_sha256": "730f9db2746065b389a24dd4efcf06fd99647040f7258a566b417642d67f7359",
+      "derivative_sha256": "3ba417aea0490278f70b0a988ada72cb805ac017eb11a7b5730a93c95a5eedeb",
+      "bytes": 1666348,
+      "source_bytes": 1648952,
+      "models": [
+        {
+          "id": "FAU-000012",
+          "node": "FAU-000012_R2",
+          "triangles": 149,
+          "budget": 150,
+          "roster_revision": 7
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/Gorilla_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/Gorilla_mobile.glb",
+      "source_sha256": "0972cce94f704845b109d3eecbd0e35be637ded0eacd43d2f1c45dcd594116c8",
+      "derivative_sha256": "8a6e594e1806833346f87f2ec267056fc3d1a1edac32670deab6e75424328d7f",
+      "bytes": 1653524,
+      "source_bytes": 1636572,
+      "models": [
+        {
+          "id": "FAU-000011",
+          "node": "FAU-000011_R2",
+          "triangles": 149,
+          "budget": 150,
+          "roster_revision": 7
+        }
+      ]
     }
   ]
 }

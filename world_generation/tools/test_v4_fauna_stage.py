@@ -6,7 +6,7 @@ import shutil
 import tempfile
 import unittest
 from v1_stage_contract import (
-    FAUNA4_IDS, FAUNA4_PATH, FAUNA4_SOURCE, FAUNA4_BYTES, FAUNA5_PATH, FAUNA6_PATH, GEOMETRY_PLAN_PATH,
+    FAUNA4_IDS, FAUNA4_PATH, FAUNA4_SOURCE, FAUNA4_BYTES, FAUNA5_PATH, FAUNA6_PATH, FAUNA7_PATH, GEOMETRY_PLAN_PATH,
     MAX_V1_PACKS, MAX_V1_RAW_BYTES, CORE_PATH, CITIZENS_PATH, OVERLAY_PATHS,
     selected_assets,
 )
@@ -38,7 +38,7 @@ class ApprovedRevision4Stage(unittest.TestCase):
     def test_tampered_or_missing_descriptor_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             project = Path(tmp)
-            for rel in (CORE_PATH, CITIZENS_PATH, *OVERLAY_PATHS, FAUNA4_PATH, FAUNA5_PATH, FAUNA6_PATH, GEOMETRY_PLAN_PATH):
+            for rel in (CORE_PATH, CITIZENS_PATH, *OVERLAY_PATHS, FAUNA4_PATH, FAUNA5_PATH, FAUNA6_PATH, FAUNA7_PATH, GEOMETRY_PLAN_PATH):
                 dst = project / rel
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(PROJECT / rel, dst)

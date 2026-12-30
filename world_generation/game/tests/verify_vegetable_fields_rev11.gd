@@ -21,7 +21,7 @@ func run()->void:
 	var old:=VWorld.new();var now:=VWorld.new();var replay:=VWorld.new()
 	if not old.configure_virtual(20261230,Coordinates.SIDE_M,0,10) or not now.configure_virtual(20261230,Coordinates.SIDE_M,0,11) or not replay.configure_virtual(20261230,Coordinates.SIDE_M,0,11):
 		check(false,"Explicit old and new actual V2 geographic revisions");quit(1);return
-	check(Farm.VEGETABLE_CROPS.size()==15 and Sites.VEGETABLE_STOCK.size()==15 and Farm.CROPS.size()-Farm.FIELD12_CROPS.size()==54,"Fifteen exact additive edible crops")
+	check(Farm.VEGETABLE_CROPS.size()==15 and Sites.VEGETABLE_STOCK.size()==15 and Farm.CROPS.size()-Farm.FIELD12_CROPS.size()-Farm.FIELD15_CROPS.size()==54,"Fifteen exact additive edible crops")
 	var found:Dictionary={};var prior:Dictionary={};var positives:=0;var added:=0;var misses:=0;var preserved:=true;var correct:=true
 	for z in 110:
 		for x in 110:

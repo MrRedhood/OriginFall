@@ -101,8 +101,17 @@ def main() -> None:
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--spec",type=Path,default=ROOT/"game/data/city_household_stock.json")
     p.add_argument("--check",action="store_true")
+    p.add_argument("--historical",action="store_true",help="Verify exact archived 800 snapshot without writing it.")
     args=p.parse_args()
     catalog=build(json.loads(args.spec.read_text()))
+    if args.historical:
+        archived=ROOT/"tests/fixtures/production_catalog_800.json"
+        encoded=json.dumps(catalog,ensure_ascii=False,indent=2)+"\n"
+        assert archived.read_text()==encoded,archived
+        print("Exact 800 household-orchard predecessor reproducible")
+        return
+    if (ROOT/"tests/fixtures/production_catalog_800.json").is_file() and not args.check:
+        raise ValueError("Active catalog has a successor; verify archived 800 with --historical")
     for name,body in [("production_catalog.json",catalog),("production_dependency_report.json",catalog["dependency_report"])]:
         path=ROOT/"data"/name
         encoded=json.dumps(body,ensure_ascii=False,indent=2)+"\n"

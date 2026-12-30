@@ -112,6 +112,7 @@ const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
+const PortableCatalog=preload("res://game/scripts/city_portable_shelter_catalog.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
@@ -152,6 +153,7 @@ static func v1_picture(id:String)->Texture2D:
 	if HaulCatalog.has(id):return HaulCatalog.picture(id)
 	if RecipeVariants.has(id):return RecipeVariants.picture(id)
 	if RawWaterCatalog.has(id):return RawWaterCatalog.picture(id)
+	if PortableCatalog.has(id):return PortableCatalog.picture(id)
 	if MasonryCatalog.has(id):return MasonryCatalog.picture(id)
 	if SnackCatalog.has(id):return SnackCatalog.picture(id)
 	if SurfaceCatalog.has(id):return SurfaceCatalog.picture(id)
@@ -181,6 +183,7 @@ static func picture(id:String)->Texture2D:
 	if HaulCatalog.has(id):return HaulCatalog.picture(id)
 	if RecipeVariants.has(id):return RecipeVariants.picture(id)
 	if RawWaterCatalog.has(id):return RawWaterCatalog.picture(id)
+	if PortableCatalog.has(id):return PortableCatalog.picture(id)
 	if MasonryCatalog.has(id):return MasonryCatalog.picture(id)
 	if SnackCatalog.has(id):return SnackCatalog.picture(id)
 	if SurfaceCatalog.has(id):return SurfaceCatalog.picture(id)
@@ -202,6 +205,7 @@ static func picture(id:String)->Texture2D:
 static func category(d:Dictionary)->String:
 	if d.has("gallery_group"):return d.gallery_group
 	if HaulCatalog.has(str(d.id)):return "Roads"
+	if PortableCatalog.has(str(d.id)):return "Homes"
 	if MasonryCatalog.has(str(d.id)):return "Craft"
 	if SnackCatalog.has(str(d.id)):return "Food"
 	if SurfaceCatalog.has(str(d.id)):return "Craft"
