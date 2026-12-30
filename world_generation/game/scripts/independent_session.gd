@@ -605,15 +605,7 @@ func queue_area(task:String,lat:float,lon:float,w:int,h:int,day:int)->Dictionary
 	return {"ok":true,"reason":"Queued • "+task+" • all idle adults next workday"}
 
 func _idle_searchers(day:int,excluded:Array)->Array:
-	var workers:Array=[]
-	var busy:Dictionary={}
-	for id in excluded:busy[id]=true
-	for r in survival.workforce_residents():
-		var id:String=r.entity_id
-		if busy.has(id) or not str(r.get("profession","")).is_empty() or int(r.joined_day)>=day:continue
-		workers.append(id)
-	workers.sort()
-	return workers
+	return survival.idle_search_ids(day,excluded) if survival!=null else []
 
 func _area_take(source:String,pt:Array,quantity:int,totals:Dictionary)->void:
 	var q:Dictionary=loose.quote(source,pt[0],pt[1],current_era(),true,true)
@@ -639,12 +631,12 @@ func _area_shift(day:int,workers:Array,occupied:Array)->void:
 	var totals:Dictionary={}
 	var task:String=order.task
 	var life=gathering.ecology
-	var limit:=mini(points.size(),workers.size())
+	var limit:=points.size()
 	var searched:=0
 	for i in limit:
 		var pt:Array=points[i]
 		var cell:String=Ecology.AnimalSites.cell_id(world,pt[0],pt[1])
-		var crew:=1+floori(float(workers.size()-1-i)/limit)
+		var crew:=maxi(1,1+floori(float(workers.size()-1-i)/limit))
 		searched+=1
 		_area_take("wood:"+cell,pt,mini(8,crew*(2 if task=="wood" else 1)),totals)
 		_area_take("stone:"+cell,pt,mini(8,crew*(2 if task=="stone" else 1)),totals)
@@ -654,7 +646,7 @@ func _area_shift(day:int,workers:Array,occupied:Array)->void:
 			var site:Dictionary=life.animal_discovery_site(pt[0],pt[1])
 			if site.is_empty() or life.managed_receipts.has(site.receipt):continue
 			pasture_trip={"lat":pt[0],"lon":pt[1],"day":day-1,"phase":0,"worker":"","pen":""}
-			_pasture_shift(day,[workers[i]],[])
+			_pasture_shift(day,[workers[i%workers.size()]],[])
 	var lines:=PackedStringArray()
 	for key in totals:lines.append("%d %s"%[totals[key],catalog.resource_name(key)])
 	area_report="%d citizens • %d cells • %s"%[workers.size(),searched,", ".join(lines)]
