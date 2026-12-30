@@ -3,7 +3,7 @@ name: OriginFall coding and mobile UX CI
 on:
   workflow_dispatch:
   push:
-    branches: [main, fix/live-placement-tile-quote]
+    branches: [main]
     paths:
       - '.github/workflows/coding-ci.yml'
       - 'world_generation/game/**'
@@ -17,7 +17,6 @@ permissions:
   contents: read
 jobs:
   coding:
-    if: github.ref_name != 'fix/live-placement-tile-quote'
     concurrency:
       group: originfall-coding-fast-main
       cancel-in-progress: true
@@ -94,7 +93,6 @@ jobs:
           if-no-files-found: error
 
   complete-independent:
-    if: github.ref_name != 'fix/live-placement-tile-quote'
     concurrency:
       group: originfall-coding-full-main
       cancel-in-progress: false
@@ -186,85 +184,3 @@ jobs:
             ${{ runner.temp }}/full-reports/input-files.json
           retention-days: 5
           if-no-files-found: error
-
-  research-review:
-    if: github.ref_name == 'fix/live-placement-tile-quote'
-    concurrency:
-      group: originfall-research-review
-      cancel-in-progress: false
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - name: Read exact independent-world regression sources
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: ${{ github.sha }}
-          fetch-depth: 1
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /world_generation/project.godot
-            /world_generation/export_presets.cfg
-            /world_generation/*.gd
-            /world_generation/*.gdshader
-            /world_generation/*.tscn
-            /world_generation/*.tres
-            /world_generation/data/
-            /world_generation/game/data/
-            /world_generation/game/scripts/
-            /world_generation/game/ui/
-            /world_generation/game/assets/terrain_detail.png
-            /world_generation/game/tests/
-            /world_generation/tests/
-            /world_generation/tools/
-            /assets/qa/active_construction_profiles_001_manifest.json
-            /docs/assets/dedicated_campus_exteriors_manifest.json
-            /docs/assets/dedicated_campus_exteriors_icon_manifest.json
-      - name: Fetch only checked visual references
-        run: |
-          set -euo pipefail
-          git sparse-checkout list > "$RUNNER_TEMP/full-paths"
-          python3 world_generation/tools/stage_android_preview.py --repo-root "$GITHUB_WORKSPACE" --manifest-only >> "$RUNNER_TEMP/full-paths"
-          sort -u "$RUNNER_TEMP/full-paths" -o "$RUNNER_TEMP/full-paths"
-          git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/full-paths"
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-      - name: Install checksum-verified Godot host
-        run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/full-godot"
-          curl --fail --location --retry 3 --silent --show-error https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o "$RUNNER_TEMP/full-godot.zip"
-          printf '%s  %s\n' 'df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893' "$RUNNER_TEMP/full-godot.zip" | sha256sum --check
-          unzip -q "$RUNNER_TEMP/full-godot.zip" -d "$RUNNER_TEMP/full-godot"
-          GODOT="$RUNNER_TEMP/full-godot/Godot_v4.8-stable_linux.x86_64"
-          test "$("$GODOT" --version)" = "4.8.stable.official.6b1d9928d"
-          echo "GODOT_BIN=$GODOT" >> "$GITHUB_ENV"
-      - name: Stage exact independent project and fixed test-only evidence
-        run: |
-          set -euo pipefail
-          input="$RUNNER_TEMP/full-input"
-          project="$input/world_generation"
-          mkdir -p "$input/assets/qa" "$input/docs/assets"
-          python3 world_generation/tools/stage_android_preview.py --repo-root "$GITHUB_WORKSPACE" --source-commit "$GITHUB_SHA" --output "$project"
-          cp -a world_generation/game/tests "$project/game/"
-          cp -a world_generation/tests "$project/"
-          cp world_generation/game/data/city_prepared_dishes.json "$project/tests/fixtures/"
-          cp world_generation/game/data/city_prepared_dishes.json "$project/game/data/"
-          cp world_generation/game/data/{city_prepared_dishes_rev11,city_apparel_stock,city_food_stock_rev12,city_ordinary_stock,city_household_stock,city_orchard_processing,city_textile_prop_stock}.json "$project/game/data/"
-          cp world_generation/game/scripts/test_*.gd "$project/game/scripts/"
-          # These two station-profile suites need authoring evidence excluded
-          # from the production APK. Stage the fixed exact file for QA only.
-          cp world_generation/game/data/station_expansion_report.json "$project/game/data/"
-          cp assets/qa/active_construction_profiles_001_manifest.json "$input/assets/qa/"
-          cp docs/assets/dedicated_campus_exteriors_{manifest,icon_manifest}.json "$input/docs/assets/"
-          echo "FULL_PROJECT=$project" >> "$GITHUB_ENV"
-      - name: Check actual research, game entry and placement
-        run: |
-          set -euo pipefail
-          timeout 600 "$GODOT_BIN" --headless --path "$FULL_PROJECT" --editor --import > "$RUNNER_TEMP/import.log" 2>&1 || { tail -80 "$RUNNER_TEMP/import.log"; exit 1; }
-          if grep -E '^(ERROR|SCRIPT ERROR):' "$RUNNER_TEMP/import.log"; then exit 1; fi
-          for test in late_regional_processing; do
-            export HOME="$RUNNER_TEMP/home-$test"
-            mkdir -p "$HOME"
-            timeout 360 "$GODOT_BIN" --headless --path "$FULL_PROJECT" --script "res://game/tests/verify_$test.gd" 2>&1 | tee "$RUNNER_TEMP/$test.log"
-            if grep -E '^(ERROR|SCRIPT ERROR):' "$RUNNER_TEMP/$test.log"; then exit 1; fi
-          done
