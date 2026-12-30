@@ -31,7 +31,7 @@ func frames(n:int=5)->void:
 func wait_boundary(scene)->bool:
 	var deadline:=Time.get_ticks_msec()+120000
 	while Time.get_ticks_msec()<deadline:
-		if scene.workshop!=null and scene.workshop.ready and scene.living!=null and scene.living.ready_for_life and scene.living.focus_job==null and scene.workshop.synchronized(scene._current_game_day()) and scene.workshop.site_clearance!=null:return true
+		if scene.worker==null and scene.workshop!=null and scene.workshop.ready and scene.living!=null and scene.living.ready_for_life and scene.living.focus_job==null and scene.workshop.synchronized(scene._current_game_day()) and scene.workshop.site_clearance!=null:return true
 		await create_timer(.05).timeout
 	return false
 func click(button:Control)->void:
@@ -131,6 +131,10 @@ func run()->void:
 	for physical in [Vector2i(640,320),Vector2i(960,600),Vector2i(1600,720),Vector2i(2400,1080)]:
 		root.size=physical;await frames()
 		hud._refresh_needs();await frames()
+		var deadline_ui:=Time.get_ticks_msec()+30000
+		while not scene._settlement_needs_view().get("ok",false) and Time.get_ticks_msec()<deadline_ui:
+			await create_timer(.05).timeout
+		hud._refresh_needs();await frames()
 		ck(hud._needs_button.text=="Needs 1","Actual live shortage badge")
 		var btn:Rect2=hud._needs_button.get_global_rect()
 		var physical_scale:=Geometry.screen_from_local(hud._needs_button)
@@ -142,6 +146,7 @@ func run()->void:
 		ck(hud._needs_dialog.visible and hud._needs_panel.rows.size()==1,"Actual physical click opens one genuine queue row "+str(physical))
 		var modal:Control=hud._modal_cards[hud._needs_dialog]
 		ck(Rect2(Vector2.ZERO,scene.ui_root.size).grow(1).encloses(modal.get_global_rect()),"Needs scroll modal bounded "+str(physical))
+		if hud._needs_panel.rows.is_empty():quit(1);return
 		var b:Button=hud._needs_panel.rows[0]
 		var scale:=Geometry.screen_from_local(b)
 		ck(b.size.y*scale.y.length()>=47.5 and b.size.x*scale.x.length()>=47.5,"Queue action has at least 48 physical pixels")

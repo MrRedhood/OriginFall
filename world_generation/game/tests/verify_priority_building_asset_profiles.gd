@@ -71,7 +71,7 @@ func _run()->void:
 			ck(ids==p.profile_station_recipe_ids and d.get("operation_blockers",[])==p.profile_operation_blockers,"No invented recipe associations "+id)
 			recipe_count+=rr.size()
 		panel.close_profile()
-	ck(counts=={"art_only":163,"field_art_only":29,"abstract_station_conditional":10,"construction_only_operation_blocked":2} and recipe_count==43,"Exact checked status and recipe station counts")
+	ck(counts=={"art_only":163,"field_art_only":29,"abstract_station_conditional":10,"construction_only_operation_blocked":2} and recipe_count==51,"Exact checked status and recipe station counts")
 	ck(before==JSON.stringify(prod.snapshot()).sha256_text() and owner.list_instances().is_empty(),"Inspection cannot grant stock or structure ownership")
 	ck(profiles.cache_count()<=3,"Existing bounded cache preserved")
 	print("PRIORITY_BUILDING_PROFILE_QA profiles=",pbl.size()," recipes=",recipe_count," scopes=",counts," checks=",checks," failures=",failures)

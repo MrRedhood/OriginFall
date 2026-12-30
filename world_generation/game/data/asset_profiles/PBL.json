@@ -366,7 +366,15 @@
         "industrial_jam_blackberry",
         "industrial_jam_raspberry",
         "industrial_jam_blueberry",
-        "industrial_jam_wild_strawberry"
+        "industrial_jam_wild_strawberry",
+        "jam_refined_sugar_apple",
+        "jam_refined_sugar_pear",
+        "jam_refined_sugar_plum",
+        "jam_refined_sugar_apricot",
+        "jam_refined_sugar_peach",
+        "jam_refined_sugar_cherry",
+        "jam_refined_sugar_mango",
+        "jam_refined_sugar_pineapple"
       ],
       "profile_operation_blockers": []
     },

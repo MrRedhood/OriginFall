@@ -53,7 +53,7 @@ func run()->void:
 	ck(prior.ok and old.production.available("common_reed_fiber")==0,"Historical real job reserved, nothing free")
 	var old_inventory:=JSON.stringify(old.production.inventory_snapshot(),"",true,true)
 	var name:="user://household512_before.json";ck(old.save(e,name),"Exact 512 historical combined checkpoint")
-	var s=Session.new();ck(s.configure(w),"Current 522 owner")
+	var s=Session.new();ck(s.configure(w),"Current production owner")
 	var resumed:Dictionary=s.restore_file(name)
 	ck(not resumed.is_empty() and s.production.job(prior.job_id).status=="running" and JSON.stringify(s.production.inventory_snapshot(),"",true,true)==old_inventory,"Exact preserved earlier pending owner and resources")
 	if resumed.is_empty():quit(1);return
@@ -101,9 +101,9 @@ func run()->void:
 			if shown.meshes.has(id):break
 		ck(shown.meshes.has(id),"Actual individual built weave/cache exterior rendered")
 		if shown.meshes.has(id):ck(str(shown.meshes[id].mesh).begins_with(str(building.definition_id)+"_"),"Correct exact visual model, not entire pack")
-	for expected in [["BLD-000118",9],["BLD-000121",7],["BLD-000130",5]]:
+	for expected in [["BLD-000118",15],["BLD-000121",7],["BLD-000130",5]]:
 		var prof:Dictionary=p.inspect(expected[0])
-		ck(prof.recipes.size()==expected[1],"Exact actual building profile recipes "+expected[0])
+		ck(prof.recipes.size()==expected[1] and s.catalog.list_recipes("",expected[0]).all(func(r):return prof.recipes.any(func(line):return line.begins_with(r.name+" • "))),"Exact actual building profile recipes "+expected[0])
 	# The non-food seed-only processing route must consume actual fruit,
 	# escrow once, survive save/reload, and may not output extra edible stock.
 	var fruit:int=s.production.available("elderberry")

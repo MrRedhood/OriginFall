@@ -102,6 +102,7 @@ CORE = {
     'game/tests/verify_v2_fauna_revision2.gd': ('V2_FAUNA_REVISION2_QA ', 360),
     'game/tests/verify_v2_fauna_revision3.gd': ('V2_FAUNA_REVISION3_QA ', 360),
     'game/tests/verify_v2_flora_revision9.gd': ('V2_FLORA9_QA ', 360),
+    'game/tests/verify_exterior_costs.gd': ('EXTERIOR_COSTS ', 360),
     'game/tests/verify_v2_mobile_lod.gd': ('V2_MOBILE_LOD_QA ', 360),
     'game/tests/verify_volcanic_margin_stock.gd': ('VOLCANIC_MARGIN_QA ', 360),
     'game/tests/verify_wild_seed_search.gd': ('WILD_SEED_SEARCH_QA ', 360),
@@ -469,6 +470,7 @@ def copy_external_evidence(project: Path, output: Path, selected: list[str]) -> 
 
 def main() -> int:
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mobile-project",type=Path,help="Isolated checked V1 stage for the Android-only LOD regression")
     parser.add_argument("--project",required=True,type=Path,help="already staged Godot project, assets included")
     parser.add_argument("--godot",required=True,type=Path)
     parser.add_argument("--output",required=True,type=Path,help="new directory outside the input project")
@@ -530,6 +532,21 @@ def main() -> int:
             summary["status"]="import_failed"
             write_json(result_path,summary)
             return 1
+        mobile_script="game/tests/verify_v2_mobile_lod.gd"
+        mobile=snapshot
+        if args.mobile_project and mobile_script in selected:
+            mobile=args.mobile_project.resolve()
+            if (mobile/mobile_script).read_bytes()!=(snapshot/mobile_script).read_bytes():
+                raise ValueError("Mobile and full regression sources differ")
+            cmd=[str(godot),"--headless","--path",str(mobile),"--editor","--import"]
+            mobile_log=output/"mobile-import.log"
+            code,timed,elapsed=run_command(cmd,mobile,isolated_env(output/"mobile-import-xdg"),mobile_log,900*args.timeout_factor)
+            summary["mobile_import"]=classify(mobile_log,"<import>","",code,timed)
+            summary["mobile_project_sha256"]=sha256(mobile/"project.godot")
+            if summary["mobile_import"]["status"]!="pass":
+                summary["status"]="import_failed"
+                write_json(result_path,summary)
+                return 1
         for index,script in enumerate(selected,1):
             name=f"{index:02d}-{Path(script).stem}"
             log=output/(name+".log")
@@ -540,9 +557,10 @@ def main() -> int:
                 print(f"{name}: missing",flush=True)
                 continue
             marker,timeout=ALL[script]
-            cmd=[str(godot),"--headless","--path",str(snapshot),"--script",script]
+            stage=mobile if script==mobile_script else snapshot
+            cmd=[str(godot),"--headless","--path",str(stage),"--script",script]
             home=output/(name+"-xdg")
-            code,timed,elapsed=run_command(cmd,snapshot,isolated_env(home),log,timeout*args.timeout_factor)
+            code,timed,elapsed=run_command(cmd,stage,isolated_env(home),log,timeout*args.timeout_factor)
             row=classify(log,script,marker,code,timed)
             row.update({"script":script,"command":cmd,"elapsed_seconds":elapsed,"timeout_seconds":timeout*args.timeout_factor,
                         "log":log.name,"xdg":home.name})

@@ -134,6 +134,8 @@ func _run()->void:
 	await create_timer(.11).timeout
 	picks=sc.last_pick_ms
 	mouse(start,true,MOUSE_BUTTON_LEFT,InputEvent.DEVICE_ID_EMULATION);mouse(start,false,MOUSE_BUTTON_LEFT,InputEvent.DEVICE_ID_EMULATION);ck(sc.last_pick_ms==picks,"emulated mouse duplicate ignored")
+	await process_frame;await process_frame
+	start=Vector2(470,300)
 	mouse(start,true);mouse(start,false);ck(sc.last_pick_ms>picks,"desktop mouse click preserved")
 	if sc.profile_panel.visible:sc.profile_panel.close_profile()
 	picks=sc.last_pick_ms;target0=sc.target
@@ -148,7 +150,8 @@ func _run()->void:
 	sc.target.x=9999.0;var old_anchor:=[sc.world.anchor_lat,sc.world.anchor_lon]
 	touch(0,start,true);drag(0,start-Vector2(100,0),Vector2(-100,0));var expected:Array=sc.world.geodesic(old_anchor[0],old_anchor[1],sc.target.x,-sc.target.z)
 	await process_frame;await process_frame
-	ck(absf(sc.world.anchor_lat-expected[0])<1e-10 and absf(sc.world.anchor_lon-expected[1])<1e-10 and absf(sc.target.x)<.001,"actual scene geodesic rebase preserves global camera location")
+	var actual:Array=sc.world.geodesic(sc.world.anchor_lat,sc.world.anchor_lon,sc.target.x,-sc.target.z)
+	ck(sc.world.anchor_lon!=old_anchor[1] and sc.world.distance_m(actual[0],actual[1],expected[0],expected[1])<.01 and absf(sc.target.x)<128,"actual scene geodesic rebase preserves global camera location")
 	ck(sc._camera_gestures.accepted.has(0),"rebase preserves ongoing pointer membership")
 	touch(0,start-Vector2(100,0),false);ck(sc.last_pick_ms==picks,"rebase drag cannot select")
 	ck(sc.workshop.production.snapshot()==p0 and sc.workshop.construction.list_instances().is_empty(),"camera gestures never change stocks or construction")

@@ -183,3 +183,11 @@ The build browser, locked plans, placement review and live plot drag show quanti
 ## 2026-12-30 • Local construction checks
 
 Godot 4.8 headless against extracted Android runtime resources with edited source scripts passed verify_exterior_costs.gd (5,604 checks, zero failures). Tested 2,360 priced plans, 1,610 new site meshes and fallback pictures, the V1 card filter in V2, locked preview, live 31 × 31 plot bill, insufficient funds, failed overlap, missing materials, exact consumption and construction restore. Currency and vegetation were isolated in the test. Gallery pages absent in the older APK, so this run verified fallback images. Staging Python compiled. Fresh Android export and phone performance unverified.
+
+## 2026-12-30 • Phase 1 regression repair
+
+Run 52703203748 had 279 passes, nine failures and two timeouts. Reproduced the shared household failure and the independent construction mismatch locally. Updated exact production bindings, including eight additional PBL-000020 jam routes. Corrected UI tests for V2 origin rebasing, theme, daily clock and readiness. The recorded Maple location requires the original spherical world. Stage the V1-only LOD case separately and classify the new exterior cost test. Local targeted reruns passed. Both complete CI jobs remain required before Phase 2.
+
+## 2026-12-30 • Build evidence gate
+
+Main 6a4c3cd5 and development fe23f697 matched on all three requested files. Both had a stale asset status headline. The register and checked profile shards agree on 4,243 primaries including 1,957 BLD and 204 PBL, with 32 separate juvenile variants. Validate the register, citations, search index, profile shards, status and the 95 base definition model bindings on CI. Runtime expansions are separate from raw definitions.

@@ -43,6 +43,7 @@ func run()->void:
 	if menu.world==null or not menu.world._frame_observation_snapshot().ready:quit(1);return
 	var scene=menu.world
 	var hud=scene.hud_layout
+	scene.living.game_speed=0.0
 	var stock_hash:String=JSON.stringify(scene.workshop.production.snapshot()).sha256_text()
 	await click(hud._status_button)
 	ck(hud._details.visible and hud._detail_text.text.contains("Frame observation"),"Actual Status dialog offers local benchmark")

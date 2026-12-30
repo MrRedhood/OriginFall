@@ -31,10 +31,14 @@ func _run()->void:
 	await process_frame
 	# Run with fresh isolated XDG user-data. Never delete a player's save.
 	ck(menu.menu.visible and menu.world==null,"actual owner menu")
-	menu.menu.find_child("PlayButton",true,false).pressed.emit()
-	var seed:LineEdit=menu.menu.find_child("WorldSeed",true,false)
-	seed.text="20261227";seed.text_changed.emit(seed.text)
-	menu.menu.find_child("StartNewButton",true,false).pressed.emit()
+	# The recorded Maple ID belongs to the archived spherical world.
+	var reference=menu.world_scene.instantiate()
+	reference.set_requested_world(20261227,false)
+	reference.request_camp_placement()
+	reference.world_return.connect(menu._return_to_menu)
+	menu.menu.hide()
+	menu.world=reference
+	menu.add_child(reference)
 	if not await CampStart.place(self,menu.world,32.0):
 		push_error("Start New must accept the campfire before gameplay");quit(1);return
 	ck(await _wait_world(menu),"real menu launches reference world and bound authority")

@@ -74,16 +74,17 @@ func _run()->void:
 	button_layout(world.ui_root,view)
 	for panel in [world.construction_panel,world.recipe_book,world.gather_panel,world.profile_panel,world.atlas_panel]:
 		var box:StyleBoxFlat=panel.get_theme_stylebox("panel")
-		ck(box.bg_color==UI.WORLD_PANEL and box.border_color==UI.WORLD_BORDER,"central panel palette "+str(panel.name))
+		var city:bool=panel in [world.construction_panel,world.recipe_book,world.profile_panel]
+		ck(box.bg_color==(UI.CITY_PAPER if city else UI.WORLD_PANEL) and box.border_color==(UI.CITY_BORDER if city else UI.WORLD_BORDER),"central panel palette "+str(panel.name))
 		ck(panel.get_theme_font_size("font_size","Button")==16,"world panel typography inherited")
 		panel.show();await process_frame;await process_frame
 		var r:Rect2=panel.get_global_rect()
 		ck(view.encloses(r),"world card within viewport "+str(panel.name)+str(r))
 		panel.hide()
-	ck(world.clock_picker.get_theme_color("font_color","OptionButton")==UI.INK,"actual world dropdown text")
+	ck(world.clock_picker.get_theme_color("font_color","OptionButton")==UI.CITY_INK,"actual world dropdown text")
 	var popup:PopupMenu=world.clock_picker.get_popup()
-	ck(popup.get_theme_color("font_color","PopupMenu")==UI.INK,"actual popup inherited palette")
-	ck(popup.get_theme_stylebox("panel","PopupMenu").bg_color==UI.WORLD_PANEL,"actual popup inherited surface")
+	ck(popup.get_theme_color("font_color","PopupMenu")==UI.CITY_INK,"actual popup inherited palette")
+	ck(popup.get_theme_stylebox("panel","PopupMenu").bg_color==UI.CITY_PAPER,"actual popup inherited surface")
 	world.world_return.emit();await process_frame;await process_frame
 	ck(c.world==null and menu.visible,"real return to theme menu")
 	c.queue_free();await process_frame

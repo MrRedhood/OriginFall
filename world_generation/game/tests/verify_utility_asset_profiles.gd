@@ -37,7 +37,10 @@ func _run()->void:
 			check(row.source_reference_id==id and row.design_source.ends_with(".md.gz") and str(row.design_source_git_blob).length()==40 and str(row.source_status_git_blob).length()==40,"Exact canonical/status evidence "+id)
 			check(row.verified_visual_path.ends_with(".glb") and str(row.verified_visual_git_blob).length()==40 and row.verified_lod_tiers.has("R0"),"Verified historical visual evidence "+id)
 			check(row.acquire.length()>50 and row.status.length()>60 and row.find.length()>70,"Specific context and honest limits "+id)
-			check(not row.has("resource_id") and row.linked_resources.is_empty() and row.recipes.is_empty() and row.used_in.is_empty(),"No new inventory or recipe links "+id)
+			if id in ["HUT-000018","HUT-000019","HUT-000029","HUT-000037"]:
+				var rid:String=row.resource_id
+				check(c.has_resource(rid) and row.linked_resources==[c.resource_name(rid)+" ("+rid+")"] and row.staged_recipe_links==["prepare_"+rid] and c.recipe("prepare_"+rid).outputs.has(rid) and row.recipes==p.recipe_lines(rid) and not row.recipes.is_empty(),"Exact household stock and output "+id)
+			else:check(not row.has("resource_id") and row.linked_resources.is_empty() and row.recipes.is_empty() and row.used_in.is_empty(),"No new inventory or recipe links "+id)
 			check(panel.open_profile(row),"Actual profile panel opens "+id)
 			check(panel.body.text.contains(row.description) and panel.body.text.contains(row.use) and panel.body.text.contains(row.find) and panel.body.text.contains(row.acquire) and panel.body.text.contains(row.status) and panel.body.text.contains(id),"All source-specific panel text "+id)
 			check(p.cache_count()<=3,"Profile cache bounded "+id)

@@ -81,7 +81,7 @@ func run()->void:
 	var matched:=0
 	for d in c.definitions():
 		if not p.list_recipes("",d.id).is_empty():matched+=p.list_recipes("",d.id).size()
-	check(matched==505,"exact BLD/PBL workstation recipe bindings for 522-recipe catalog (raw 95; 13 in append-only workplace extension) "+str(matched))
+	check(matched==690,"exact BLD/PBL workstation recipe bindings for 95 base plans "+str(matched))
 	check(p.inventory_snapshot().is_empty(),"no starting stock grant")
 	f.submerged=true
 	check(c.assess("BLD-000001",0,0,0).result=="prohibited","water footprint forbidden")
