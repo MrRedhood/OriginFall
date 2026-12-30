@@ -1,0 +1,114 @@
+{
+  "candidate": "239d6b602b92c8b9390ce635b7eee9102f6566fa",
+  "scope": "Actual V1 headless, 12 far map locations and return to same camp, 8/10/12 km render window, 5/420/1000 m zoom, paused authoritative state",
+  "checks": 69,
+  "failures": 0,
+  "records": [
+    {
+      "coarse": 16,
+      "detailed": 9,
+      "settled_ms": 385,
+      "static_bytes": 339846151.0,
+      "stop": 0,
+      "window_km": 8
+    },
+    {
+      "coarse": 25,
+      "detailed": 12,
+      "settled_ms": 427,
+      "static_bytes": 350584066.0,
+      "stop": 1,
+      "window_km": 10
+    },
+    {
+      "coarse": 36,
+      "detailed": 16,
+      "settled_ms": 747,
+      "static_bytes": 358608355.0,
+      "stop": 2,
+      "window_km": 12
+    },
+    {
+      "coarse": 16,
+      "detailed": 12,
+      "settled_ms": 420,
+      "static_bytes": 358023975.0,
+      "stop": 3,
+      "window_km": 8
+    },
+    {
+      "coarse": 25,
+      "detailed": 25,
+      "settled_ms": 788,
+      "static_bytes": 371713038.0,
+      "stop": 4,
+      "window_km": 10
+    },
+    {
+      "coarse": 36,
+      "detailed": 25,
+      "settled_ms": 865,
+      "static_bytes": 391981107.0,
+      "stop": 5,
+      "window_km": 12
+    },
+    {
+      "coarse": 16,
+      "detailed": 25,
+      "settled_ms": 711,
+      "static_bytes": 380456857.0,
+      "stop": 6,
+      "window_km": 8
+    },
+    {
+      "coarse": 25,
+      "detailed": 25,
+      "settled_ms": 845,
+      "static_bytes": 378992478.0,
+      "stop": 7,
+      "window_km": 10
+    },
+    {
+      "coarse": 36,
+      "detailed": 25,
+      "settled_ms": 1005,
+      "static_bytes": 381835500.0,
+      "stop": 8,
+      "window_km": 12
+    },
+    {
+      "coarse": 16,
+      "detailed": 25,
+      "settled_ms": 927,
+      "static_bytes": 364687087.0,
+      "stop": 9,
+      "window_km": 8
+    },
+    {
+      "coarse": 25,
+      "detailed": 25,
+      "settled_ms": 1213,
+      "static_bytes": 389526578.0,
+      "stop": 10,
+      "window_km": 10
+    },
+    {
+      "coarse": 36,
+      "detailed": 25,
+      "settled_ms": 1160,
+      "static_bytes": 379428553.0,
+      "stop": 11,
+      "window_km": 12
+    },
+    {
+      "coarse": 36,
+      "detailed": 25,
+      "settled_ms": 1225,
+      "static_bytes": 381949105.0,
+      "stop": 12,
+      "window_km": 12
+    }
+  ],
+  "physical_android_verified": false,
+  "max_static_bytes": 391981107.0
+}

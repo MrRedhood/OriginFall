@@ -144,3 +144,28 @@ parser. The host container used for the baseline could not create an
 X11 UNIX socket; software rendering is verified by that CI lane, not
 invented locally. Actual Android/physical phone testing remains explicitly
 pending until the corresponding real workflow/device run completes.
+## Additional Phase 3 stress evidence
+
+- [Actual pan/zoom](stabilization_phase3_pan_sweep_20261231.json): 69/69,
+  twelve distinct far map locations plus a return to the real camp, no
+  citizen or stock changes while paused, same thirty citizens rehydrated.
+  Reproduce from an isolated, imported V1 stage (never the player's save):
+  copy `world_generation/tools/verify_phase3_pan_sweep.gd` to
+  `$stage/tests/verify_phase3_pan_sweep.gd` and the exact
+  `world_generation/tests/fixtures/confirm_camp.gd` to
+  `$stage/tests/fixtures/confirm_camp.gd`. Run `godot --headless --path "$stage"
+  --script res://tests/verify_phase3_pan_sweep.gd` with fresh
+  XDG_DATA_HOME, XDG_CACHE_HOME and XDG_CONFIG_HOME.
+- [Extended actual headless soak](stabilization_phase3_extended_soak_20261231.json):
+  identical runtime code, three samples of 60, 60 and 180 seconds
+  rather than the CI fixture's default 15 seconds. The test-only harness
+  selected the existing duration control's indices 1, 1 and 2 for 1×,
+  8×, 120×, respectively. Increased the wait deadline to duration + 20
+  seconds and required the full selected duration. All 72 assertions
+  passed. A host parent sampled /proc/<pid>/smaps_rollup every five
+  seconds and recorded child max RSS with getrusage; this is not
+  Android PSS or proof of long-term leak freedom.
+- [Synthetic registered regional scale](stabilization_phase3_regional_scale_20261231.json)
+  is the existing region-ledger test at 100, 1,000 and all 22,500 region
+  cells. It does not instantiate 225,000 individual citizens. Exact
+  finite goods, population and save/restore match across budgets.

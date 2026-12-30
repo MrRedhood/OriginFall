@@ -119,9 +119,23 @@ func run()->void:
 	if OS.get_name()!="Android":get_tree().root.size=Vector2i(960,600)
 	for i in 6:await get_tree().process_frame
 	var headless:bool=DisplayServer.get_name()=="headless"
+	# Opening, resizing and restoring the viewport can cross an async actor
+	# publication, while report() returns the last half-second HUD snapshot.
+	# Frame counts are not a wall-time or visibility fence. Keep the exact
+	# thirty-resident requirement, wait for actual visible tiers and then
+	# explicitly sample the same provider used by the user-facing overlay.
+	var cached:Dictionary=benchmark.report()
+	var before:Dictionary=Overlay.citizen_counts({"citizen_lod":scene.settler_view.v1_metrics()})
+	var visible_ready:bool=await wait_until(func():return Overlay.citizen_counts({"citizen_lod":scene.settler_view.v1_metrics()}).total==30,15000)
+	benchmark._refresh()
 	var initial:Dictionary=benchmark.report()
+	var live:Dictionary=Overlay.citizen_counts({"citizen_lod":scene.settler_view.v1_metrics()})
+	var count_diagnostics:={"cached_count":cached.get("active_citizens"),"visible_before":before,"visible_now":live,
+		"snapshot_count":initial.get("active_citizens"),"snapshot_tiers":[initial.get("citizen_r0"),initial.get("citizen_r1"),initial.get("citizen_r2")],
+		"actor_nodes":scene.settler_view.actors.size(),"arriving":scene.settler_view._arriving.size()}
+	print("VIRTUAL_BENCHMARK_INITIAL_VISIBILITY ",JSON.stringify(count_diagnostics))
 	ck(initial.active_window_km==12 and initial.loaded_chunks>=36 and initial.active_triangles!=null and initial.active_triangles>0,"Real resident geometry and 12km streamed window")
-	ck(initial.active_citizens==30 and initial.citizen_r0+initial.citizen_r1+initial.citizen_r2==30,"Real thirty-resident render count")
+	ck(visible_ready and live.total==30 and initial.active_citizens==30 and initial.citizen_r0==live.R0 and initial.citizen_r1==live.R1 and initial.citizen_r2==live.R2 and initial.citizen_r0+initial.citizen_r1+initial.citizen_r2==30,"Real thirty-resident render count: "+JSON.stringify(count_diagnostics))
 	ck((initial.fps==null and initial.draw_calls==null and initial.reported_vram_bytes==null) if headless else initial.fps!=null and initial.draw_calls!=null,"Honest display/headless metric distinction")
 	# An actual changed game speed interrupts the sample rather than mixing it.
 	benchmark._begin_sample(headless)

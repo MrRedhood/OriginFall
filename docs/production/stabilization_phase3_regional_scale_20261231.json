@@ -1,0 +1,95 @@
+{
+  "candidate": "239d6b602b92c8b9390ce635b7eee9102f6566fa",
+  "scope": "Synthetic registered regional population and finite stock only, no detailed citizen AI, geometry, or actual Android",
+  "checks": 49714,
+  "failures": 0,
+  "scenarios": [
+    {
+      "budget_2048": {
+        "calls": 8,
+        "first_usec": 6806,
+        "max_usec": 6806,
+        "p50_usec": 5477,
+        "p95_usec": 6806,
+        "p99_usec": 6806,
+        "wall_usec": 41142,
+        "work": 14970
+      },
+      "days": 30,
+      "frame_budget_128": {
+        "calls": 117,
+        "first_usec": 402,
+        "max_usec": 2473,
+        "p50_usec": 316,
+        "p95_usec": 508,
+        "p99_usec": 577,
+        "wall_usec": 43034,
+        "work": 14970
+      },
+      "save_bytes": 83198,
+      "scenario_regions": 100,
+      "setup_usec": 3175,
+      "state_hash": "492036caf2b8bb121b84bc49f052e5e44416f66a3a85315291db08deaaab6104",
+      "stock_records": 300,
+      "synthetic_population": 1000
+    },
+    {
+      "budget_2048": {
+        "calls": 61,
+        "first_usec": 7577,
+        "max_usec": 17162,
+        "p50_usec": 8198,
+        "p95_usec": 13471,
+        "p99_usec": 17162,
+        "wall_usec": 542635,
+        "work": 123000
+      },
+      "days": 30,
+      "frame_budget_128": {
+        "calls": 961,
+        "first_usec": 494,
+        "max_usec": 3136,
+        "p50_usec": 468,
+        "p95_usec": 790,
+        "p99_usec": 1765,
+        "wall_usec": 512808,
+        "work": 123000
+      },
+      "save_bytes": 692895,
+      "scenario_regions": 1000,
+      "setup_usec": 20120,
+      "state_hash": "a39d02973af7bf5bd91c837397f94c124c73be6f18720c3859bf4ab772a455e7",
+      "stock_records": 3000,
+      "synthetic_population": 10000
+    },
+    {
+      "budget_2048": {
+        "calls": 45,
+        "first_usec": 7599,
+        "max_usec": 10112,
+        "p50_usec": 6672,
+        "p95_usec": 9226,
+        "p99_usec": 10112,
+        "wall_usec": 306720,
+        "work": 90200
+      },
+      "days": 2,
+      "frame_budget_128": {
+        "calls": 705,
+        "first_usec": 490,
+        "max_usec": 2836,
+        "p50_usec": 395,
+        "p95_usec": 657,
+        "p99_usec": 962,
+        "wall_usec": 309835,
+        "work": 90200
+      },
+      "save_bytes": 6754665,
+      "scenario_regions": 22500,
+      "setup_usec": 534880,
+      "state_hash": "6f925609542b533f02181b4016fc54f383e14ffc2059bdce2c4b9d63c8919a22",
+      "stock_records": 22500,
+      "synthetic_population": 225000
+    }
+  ]
+}

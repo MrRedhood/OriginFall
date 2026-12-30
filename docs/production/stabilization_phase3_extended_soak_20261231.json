@@ -1,0 +1,530 @@
+{
+  "base_candidate": "239d6b602b92c8b9390ce635b7eee9102f6566fa",
+  "scope": "V1 Linux headless, same exact production and telemetry code; test-only fixture duration increased to 60s/60s/180s",
+  "checks": 72,
+  "failures": 0,
+  "physical_android_verified": false,
+  "max_rss_kib": 508780,
+  "samples": [
+    {
+      "auto_quality": false,
+      "display_backend": "headless",
+      "duration_seconds": 60.004547,
+      "end_day": 9,
+      "fps_cap": 60,
+      "frames": 3424,
+      "max_ms": 400.244,
+      "observed_process_hz": 57.06234229216,
+      "os": "Linux",
+      "p50_ms": 16.667,
+      "p95_ms": 22.865,
+      "p99_ms": 34.008,
+      "physical_device_verified": false,
+      "quality": "low",
+      "renderer": "gl_compatibility",
+      "requested_seconds": 60.0,
+      "sample_cap_reached": false,
+      "sample_id": "9353174",
+      "schema": 1,
+      "speed": 1.0,
+      "start_day": 0,
+      "window_km": 12
+    },
+    {
+      "auto_quality": false,
+      "display_backend": "headless",
+      "duration_seconds": 60.008017,
+      "end_day": 91,
+      "fps_cap": 60,
+      "frames": 3576,
+      "max_ms": 212.456,
+      "observed_process_hz": 59.592037510588,
+      "os": "Linux",
+      "p50_ms": 16.729,
+      "p95_ms": 23.683,
+      "p99_ms": 29.524,
+      "physical_device_verified": false,
+      "quality": "low",
+      "renderer": "gl_compatibility",
+      "requested_seconds": 60.0,
+      "sample_cap_reached": false,
+      "sample_id": "69372598",
+      "schema": 1,
+      "speed": 8.0,
+      "start_day": 9,
+      "window_km": 12
+    },
+    {
+      "auto_quality": false,
+      "display_backend": "headless",
+      "duration_seconds": 180.007433,
+      "end_day": 470,
+      "fps_cap": 60,
+      "frames": 10711,
+      "max_ms": 134.932,
+      "observed_process_hz": 59.5030984081641,
+      "os": "Linux",
+      "p50_ms": 16.64,
+      "p95_ms": 25.923,
+      "p99_ms": 34.931,
+      "physical_device_verified": false,
+      "quality": "low",
+      "renderer": "gl_compatibility",
+      "requested_seconds": 180.0,
+      "sample_cap_reached": false,
+      "sample_id": "129437013",
+      "schema": 1,
+      "speed": 120.0,
+      "start_day": 91,
+      "window_km": 12
+    }
+  ],
+  "metrics": [
+    {
+      "counter_samples": 103,
+      "sample_id": "9353174",
+      "sampled_peaks": {
+        "active_citizens": 30.0,
+        "active_triangles": 255385.0,
+        "allocated_citizen_actors": 30.0,
+        "allocated_citizen_r0": 4.0,
+        "allocated_citizen_triangles": 21399.0,
+        "background_tick_usec": 12.0,
+        "citizen_r0": 4.0,
+        "citizen_r1": 26.0,
+        "citizen_r2": 0.0,
+        "detailed_chunks": 25.0,
+        "draw_calls": null,
+        "engine_static_bytes": 358058071.0,
+        "engine_static_peak_bytes": 374548827.0,
+        "fps": null,
+        "loaded_chunks": 61.0,
+        "reported_vram_bytes": null,
+        "submitted_primitives": null
+      },
+      "schema": 1
+    },
+    {
+      "counter_samples": 113,
+      "sample_id": "69372598",
+      "sampled_peaks": {
+        "active_citizens": 30.0,
+        "active_triangles": 255157.0,
+        "allocated_citizen_actors": 30.0,
+        "allocated_citizen_r0": 4.0,
+        "allocated_citizen_triangles": 21397.0,
+        "background_tick_usec": 61.0,
+        "citizen_r0": 4.0,
+        "citizen_r1": 26.0,
+        "citizen_r2": 0.0,
+        "detailed_chunks": 25.0,
+        "draw_calls": null,
+        "engine_static_bytes": 357361819.0,
+        "engine_static_peak_bytes": 374548827.0,
+        "fps": null,
+        "loaded_chunks": 61.0,
+        "reported_vram_bytes": null,
+        "submitted_primitives": null
+      },
+      "schema": 1
+    },
+    {
+      "counter_samples": 329,
+      "sample_id": "129437013",
+      "sampled_peaks": {
+        "active_citizens": 31.0,
+        "active_triangles": 255429.0,
+        "allocated_citizen_actors": 31.0,
+        "allocated_citizen_r0": 4.0,
+        "allocated_citizen_triangles": 21897.0,
+        "background_tick_usec": 193.0,
+        "citizen_r0": 4.0,
+        "citizen_r1": 27.0,
+        "citizen_r2": 0.0,
+        "detailed_chunks": 25.0,
+        "draw_calls": null,
+        "engine_static_bytes": 358593044.0,
+        "engine_static_peak_bytes": 374548827.0,
+        "fps": null,
+        "loaded_chunks": 61.0,
+        "reported_vram_bytes": null,
+        "submitted_primitives": null
+      },
+      "schema": 1
+    }
+  ],
+  "memory_samples": [
+    {
+      "elapsed_s": 0.0,
+      "Rss_KiB": 12,
+      "Pss_KiB": 12,
+      "Private_Dirty_KiB": 12
+    },
+    {
+      "elapsed_s": 5.0,
+      "Rss_KiB": 314788,
+      "Pss_KiB": 313908,
+      "Private_Dirty_KiB": 281740
+    },
+    {
+      "elapsed_s": 10.01,
+      "Rss_KiB": 488560,
+      "Pss_KiB": 487655,
+      "Private_Dirty_KiB": 448044
+    },
+    {
+      "elapsed_s": 15.02,
+      "Rss_KiB": 488460,
+      "Pss_KiB": 487555,
+      "Private_Dirty_KiB": 448020
+    },
+    {
+      "elapsed_s": 20.03,
+      "Rss_KiB": 488460,
+      "Pss_KiB": 487555,
+      "Private_Dirty_KiB": 448020
+    },
+    {
+      "elapsed_s": 25.04,
+      "Rss_KiB": 488460,
+      "Pss_KiB": 487555,
+      "Private_Dirty_KiB": 448020
+    },
+    {
+      "elapsed_s": 30.05,
+      "Rss_KiB": 503952,
+      "Pss_KiB": 503047,
+      "Private_Dirty_KiB": 463504
+    },
+    {
+      "elapsed_s": 35.06,
+      "Rss_KiB": 503952,
+      "Pss_KiB": 503047,
+      "Private_Dirty_KiB": 463504
+    },
+    {
+      "elapsed_s": 40.07,
+      "Rss_KiB": 503956,
+      "Pss_KiB": 503051,
+      "Private_Dirty_KiB": 463504
+    },
+    {
+      "elapsed_s": 45.07,
+      "Rss_KiB": 503956,
+      "Pss_KiB": 503051,
+      "Private_Dirty_KiB": 463504
+    },
+    {
+      "elapsed_s": 50.08,
+      "Rss_KiB": 503956,
+      "Pss_KiB": 503051,
+      "Private_Dirty_KiB": 463504
+    },
+    {
+      "elapsed_s": 55.09,
+      "Rss_KiB": 503956,
+      "Pss_KiB": 503051,
+      "Private_Dirty_KiB": 463504
+    },
+    {
+      "elapsed_s": 60.1,
+      "Rss_KiB": 503956,
+      "Pss_KiB": 503051,
+      "Private_Dirty_KiB": 463504
+    },
+    {
+      "elapsed_s": 65.11,
+      "Rss_KiB": 503956,
+      "Pss_KiB": 503051,
+      "Private_Dirty_KiB": 463504
+    },
+    {
+      "elapsed_s": 70.12,
+      "Rss_KiB": 503956,
+      "Pss_KiB": 503051,
+      "Private_Dirty_KiB": 463504
+    },
+    {
+      "elapsed_s": 75.13,
+      "Rss_KiB": 503956,
+      "Pss_KiB": 503051,
+      "Private_Dirty_KiB": 463504
+    },
+    {
+      "elapsed_s": 80.13,
+      "Rss_KiB": 503956,
+      "Pss_KiB": 503051,
+      "Private_Dirty_KiB": 463504
+    },
+    {
+      "elapsed_s": 85.14,
+      "Rss_KiB": 503956,
+      "Pss_KiB": 503051,
+      "Private_Dirty_KiB": 463504
+    },
+    {
+      "elapsed_s": 90.16,
+      "Rss_KiB": 504060,
+      "Pss_KiB": 503155,
+      "Private_Dirty_KiB": 463528
+    },
+    {
+      "elapsed_s": 95.16,
+      "Rss_KiB": 503956,
+      "Pss_KiB": 503051,
+      "Private_Dirty_KiB": 463504
+    },
+    {
+      "elapsed_s": 100.18,
+      "Rss_KiB": 504008,
+      "Pss_KiB": 503103,
+      "Private_Dirty_KiB": 463504
+    },
+    {
+      "elapsed_s": 105.19,
+      "Rss_KiB": 503960,
+      "Pss_KiB": 503055,
+      "Private_Dirty_KiB": 463504
+    },
+    {
+      "elapsed_s": 110.19,
+      "Rss_KiB": 503960,
+      "Pss_KiB": 503055,
+      "Private_Dirty_KiB": 463504
+    },
+    {
+      "elapsed_s": 115.2,
+      "Rss_KiB": 503960,
+      "Pss_KiB": 503055,
+      "Private_Dirty_KiB": 463504
+    },
+    {
+      "elapsed_s": 120.22,
+      "Rss_KiB": 503960,
+      "Pss_KiB": 503055,
+      "Private_Dirty_KiB": 463504
+    },
+    {
+      "elapsed_s": 125.23,
+      "Rss_KiB": 503960,
+      "Pss_KiB": 503055,
+      "Private_Dirty_KiB": 463504
+    },
+    {
+      "elapsed_s": 130.23,
+      "Rss_KiB": 503960,
+      "Pss_KiB": 503055,
+      "Private_Dirty_KiB": 463504
+    },
+    {
+      "elapsed_s": 135.24,
+      "Rss_KiB": 503960,
+      "Pss_KiB": 503055,
+      "Private_Dirty_KiB": 463504
+    },
+    {
+      "elapsed_s": 140.25,
+      "Rss_KiB": 503960,
+      "Pss_KiB": 503055,
+      "Private_Dirty_KiB": 463504
+    },
+    {
+      "elapsed_s": 145.26,
+      "Rss_KiB": 503260,
+      "Pss_KiB": 502355,
+      "Private_Dirty_KiB": 462804
+    },
+    {
+      "elapsed_s": 150.26,
+      "Rss_KiB": 503308,
+      "Pss_KiB": 502403,
+      "Private_Dirty_KiB": 462804
+    },
+    {
+      "elapsed_s": 155.28,
+      "Rss_KiB": 503260,
+      "Pss_KiB": 502355,
+      "Private_Dirty_KiB": 462804
+    },
+    {
+      "elapsed_s": 160.29,
+      "Rss_KiB": 503260,
+      "Pss_KiB": 502355,
+      "Private_Dirty_KiB": 462804
+    },
+    {
+      "elapsed_s": 165.3,
+      "Rss_KiB": 503360,
+      "Pss_KiB": 502455,
+      "Private_Dirty_KiB": 462828
+    },
+    {
+      "elapsed_s": 170.31,
+      "Rss_KiB": 503260,
+      "Pss_KiB": 502355,
+      "Private_Dirty_KiB": 462804
+    },
+    {
+      "elapsed_s": 175.32,
+      "Rss_KiB": 503260,
+      "Pss_KiB": 502355,
+      "Private_Dirty_KiB": 462804
+    },
+    {
+      "elapsed_s": 180.33,
+      "Rss_KiB": 503260,
+      "Pss_KiB": 502355,
+      "Private_Dirty_KiB": 462804
+    },
+    {
+      "elapsed_s": 185.33,
+      "Rss_KiB": 503260,
+      "Pss_KiB": 502355,
+      "Private_Dirty_KiB": 462804
+    },
+    {
+      "elapsed_s": 190.34,
+      "Rss_KiB": 503260,
+      "Pss_KiB": 502355,
+      "Private_Dirty_KiB": 462804
+    },
+    {
+      "elapsed_s": 195.35,
+      "Rss_KiB": 503260,
+      "Pss_KiB": 502355,
+      "Private_Dirty_KiB": 462804
+    },
+    {
+      "elapsed_s": 200.35,
+      "Rss_KiB": 503360,
+      "Pss_KiB": 502455,
+      "Private_Dirty_KiB": 462828
+    },
+    {
+      "elapsed_s": 205.38,
+      "Rss_KiB": 503304,
+      "Pss_KiB": 502399,
+      "Private_Dirty_KiB": 462800
+    },
+    {
+      "elapsed_s": 210.41,
+      "Rss_KiB": 503256,
+      "Pss_KiB": 502351,
+      "Private_Dirty_KiB": 462800
+    },
+    {
+      "elapsed_s": 215.42,
+      "Rss_KiB": 503256,
+      "Pss_KiB": 502351,
+      "Private_Dirty_KiB": 462800
+    },
+    {
+      "elapsed_s": 220.43,
+      "Rss_KiB": 503256,
+      "Pss_KiB": 502351,
+      "Private_Dirty_KiB": 462800
+    },
+    {
+      "elapsed_s": 225.44,
+      "Rss_KiB": 503256,
+      "Pss_KiB": 502351,
+      "Private_Dirty_KiB": 462800
+    },
+    {
+      "elapsed_s": 230.45,
+      "Rss_KiB": 503304,
+      "Pss_KiB": 502399,
+      "Private_Dirty_KiB": 462800
+    },
+    {
+      "elapsed_s": 235.46,
+      "Rss_KiB": 503256,
+      "Pss_KiB": 502351,
+      "Private_Dirty_KiB": 462800
+    },
+    {
+      "elapsed_s": 240.47,
+      "Rss_KiB": 503304,
+      "Pss_KiB": 502399,
+      "Private_Dirty_KiB": 462800
+    },
+    {
+      "elapsed_s": 245.49,
+      "Rss_KiB": 503304,
+      "Pss_KiB": 502399,
+      "Private_Dirty_KiB": 462800
+    },
+    {
+      "elapsed_s": 250.5,
+      "Rss_KiB": 503256,
+      "Pss_KiB": 502351,
+      "Private_Dirty_KiB": 462800
+    },
+    {
+      "elapsed_s": 255.51,
+      "Rss_KiB": 503256,
+      "Pss_KiB": 502351,
+      "Private_Dirty_KiB": 462800
+    },
+    {
+      "elapsed_s": 260.51,
+      "Rss_KiB": 503256,
+      "Pss_KiB": 502351,
+      "Private_Dirty_KiB": 462800
+    },
+    {
+      "elapsed_s": 265.52,
+      "Rss_KiB": 509144,
+      "Pss_KiB": 508239,
+      "Private_Dirty_KiB": 468576
+    },
+    {
+      "elapsed_s": 270.53,
+      "Rss_KiB": 509040,
+      "Pss_KiB": 508135,
+      "Private_Dirty_KiB": 468552
+    },
+    {
+      "elapsed_s": 275.54,
+      "Rss_KiB": 509040,
+      "Pss_KiB": 508135,
+      "Private_Dirty_KiB": 468552
+    },
+    {
+      "elapsed_s": 280.55,
+      "Rss_KiB": 509088,
+      "Pss_KiB": 508183,
+      "Private_Dirty_KiB": 468552
+    },
+    {
+      "elapsed_s": 285.56,
+      "Rss_KiB": 509040,
+      "Pss_KiB": 508135,
+      "Private_Dirty_KiB": 468552
+    },
+    {
+      "elapsed_s": 290.57,
+      "Rss_KiB": 509088,
+      "Pss_KiB": 508183,
+      "Private_Dirty_KiB": 468552
+    },
+    {
+      "elapsed_s": 295.58,
+      "Rss_KiB": 508428,
+      "Pss_KiB": 507523,
+      "Private_Dirty_KiB": 467940
+    },
+    {
+      "elapsed_s": 300.58,
+      "Rss_KiB": 508428,
+      "Pss_KiB": 507523,
+      "Private_Dirty_KiB": 467940
+    },
+    {
+      "elapsed_s": 305.59,
+      "Rss_KiB": 508428,
+      "Pss_KiB": 507523,
+      "Private_Dirty_KiB": 467940
+    }
+  ]
+}
