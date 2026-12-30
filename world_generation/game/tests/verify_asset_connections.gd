@@ -19,7 +19,7 @@ func run()->void:
 	var profiles:=Profiles.new(catalog)
 	ck(not profiles._connections._loaded,"Connection index stays lazy until queried")
 	var world:=World.new()
-	ck(world.configure_virtual(20261230,1500000,3,10),"Actual virtual world configured")
+	ck(world.configure_virtual(20261230,1500000,3,11),"Actual virtual world configured")
 	var session:=Session.new()
 	ck(session.configure(world,catalog),"All current gameplay definitions configure")
 	profiles.construction_catalog=session.construction

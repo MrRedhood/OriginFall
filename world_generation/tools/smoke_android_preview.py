@@ -167,6 +167,15 @@ def verify_camp_placement(process,out):
     screenshot(out/"camp_arrival.png")
     return result
 
+def valid_starter_roads(roads):
+    ids = roads.get("matched_ids")
+    return (roads.get("v1") is True and roads.get("road_art_available") is True
+            and roads.get("hidden_road") is True and roads.get("road_research_locked") is True
+            and roads.get("footpath") is True and roads.get("cards")==2
+            and isinstance(ids,list) and all(isinstance(i,str) for i in ids)
+            and sorted(ids)==["BLD-000751","BLD-920001"]
+            and roads.get("forbidden_visible")==0 and roads.get("gallery_cards")==0)
+
 def verify_build_catalog(process,out,camp):
     def observe(state):
         return find_marker(process, "ORIGINFALL_CATALOG ", time.monotonic()+35,
@@ -185,9 +194,7 @@ def verify_build_catalog(process,out,camp):
         raise RuntimeError(f"Unbounded catalog after swipe: {moved}")
     tap(moved["roads"])
     roads=observe("Roads")
-    if (roads.get("v1") is not True or roads.get("road_art_available") is not True
-            or roads.get("hidden_road") is not True or roads.get("road_research_locked") is not True or roads.get("footpath") is not True
-            or roads.get("cards")!=1 or roads.get("forbidden_visible")!=0 or roads.get("gallery_cards")!=0):
+    if not valid_starter_roads(roads):
         raise RuntimeError(f"Missing dirt road artwork or category filter: {roads}")
     screenshot(out/"build_roads.png")
     tap(roads["close"])

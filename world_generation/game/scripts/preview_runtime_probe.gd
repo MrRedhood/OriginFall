@@ -181,7 +181,7 @@ func _observe_catalog(scene:Node)->void:
 	var end:=ScreenGeometry.point(strip,strip.size*Vector2(.2,.4))
 	_catalog_state=state
 	print("ORIGINFALL_CATALOG ",JSON.stringify({
-		"state":state,"cards":catalog.matches.size(),"live":catalog.entries.size(),
+		"state":state,"cards":catalog.matches.size(),"matched_ids":catalog.matches.map(func(d):return str(d.id)),"live":catalog.entries.size(),
 		"tiles":catalog.grid.get_child_count(),"road_ready":road_ready,"road_locked":road_locked,
 		"v1":v1,"houses":houses,"gallery_cards":catalog.exteriors.size(),"expected_unlocked":eligible.size(),"expected_houses":expected_homes,"catalog_total":owner.definitions().size(),"forbidden_visible":forbidden_visible,"hidden_road":hidden_road,"footpath":footpath,"road_art_available":art.v1_picture("BLD-000038") is AtlasTexture,"road_research_locked":not scene.workshop.research.locked_building("BLD-000038").is_empty(),
 		"swipe":[roundi(start.x),roundi(start.y),roundi(end.x),roundi(end.y)],

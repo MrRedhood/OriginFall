@@ -5,6 +5,7 @@ extends RefCounted
 ## reserves, grows, spawns, or transports anything.
 const Binding=preload("res://game/scripts/gather_binding_catalog.gd")
 const Loose=preload("res://game/scripts/loose_sources.gd")
+const Botanical=preload("res://game/scripts/botanical_clipping.gd")
 const Volcanic=preload("res://game/scripts/volcanic_margin_stock.gd")
 const Wildlife=preload("res://game/scripts/animal_ecology.gd")
 const Shed=preload("res://game/scripts/wildlife_shed_stock.gd")
@@ -48,8 +49,12 @@ func _build(revision:int,city_v2:bool)->void:
 	for id in Loose.CALDERA_CHOICES:
 		_route(id,"nearby","Nearby: qualifying volcanic caldera surface, finite non-regenerating loose material; per-site daily collection capped.")
 	for asset in LITTER_ASSETS:
-		for id in Loose.plant_resource_ids(asset):
+		for id in Loose.plant_resource_ids(asset,revision):
 			_route(id,"nearby","Nearby: finite litter, fibre or mature cutting from the actual named plant. Reach and maturity conditions apply.",asset)
+	if city_v2 and revision>=Botanical.MIN_REVISION:
+		for asset in Botanical.PRODUCTS:
+			var material:String=Botanical.PRODUCTS[asset][0]
+			_route(material,"plant","Select the actual mature healthy reachable named plant and collect finite aerial clipping stock. Seasonal growth controls recovery; no roots, nectar or food.",asset,{"lane":"loose"})
 	for asset in data.get("profiles",{}):
 		for lane in data.profiles[asset].lanes:
 			var id:String=data.profiles[asset].lanes[lane]
@@ -72,9 +77,10 @@ func _build(revision:int,city_v2:bool)->void:
 			_route(str(crop.resource),"cultivation","Cultivate exact owned seed or fruit input, wait for suitable growth conditions and make a legitimate finite first harvest.",asset,{"input_id":str(crop.get("input",crop.resource))})
 	if city_v2:
 		_route(Volcanic.RESOURCE,"nearby","Nearby: V2 finite dry volcanic-margin fragments, when an otherwise-empty loose-source cell passes seeded local terrain checks. Not a quarry, ore reserve or guaranteed spawn.",Volcanic.ASSET)
-		for id in Seeds.ALL_STOCK:
+		for id in Seeds.stock_for_revision(revision):
 			_route(id,"wild_seed","Wilderness seed search on the actual current eligible cell. Seeded random outcome may yield nothing or another crop; no targeted or guaranteed reward.")
 		for seed in Farms.CROPS:
+			if not Farms.crop_supported_at_revision(seed,revision):continue
 			var crop:Dictionary=Farms.CROPS[seed]
 			var out:=str(crop.get("output",seed))
 			_route(out,"farm","Operate a suitable %s crop field, sow owned %s, meet crop season/growth conditions and allocate actual harvest labor."%[crop.kind,seed],str(Farms.CROP_ASSETS.get(seed,"")),{"input_id":seed,"field_kind":crop.kind})

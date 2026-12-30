@@ -20,7 +20,9 @@ func run()->void:
 	var old=Catalog.new(OLD)
 	var spec:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(SPEC if FileAccess.file_exists(SPEC) else "res://tests/fixtures/city_prepared_dishes.json"))
 	check(catalog.valid and old.valid and catalog.accepts_save_digest(old.digest) and catalog.compatibility_errors.is_empty(),"Exact immutable predecessor accepted")
-	check(catalog.resource_count()==2370+spec.resources.size() and catalog.list_recipes().size()==652+spec.recipes.size()+int(spec.recipes.any(func(r):return r.inputs.has("sourdough_starter")))+int(spec.recipes.any(func(r):return r.inputs.has("teff_flour"))),"Only exact reviewed dishes appended")
+	var dish_release=Catalog.new("res://tests/fixtures/production_catalog_682.json")
+	check(dish_release.valid and dish_release.resource_count()==2370+spec.resources.size() and dish_release.list_recipes().size()==652+spec.recipes.size()+int(spec.recipes.any(func(r):return r.inputs.has("sourdough_starter")))+int(spec.recipes.any(func(r):return r.inputs.has("teff_flour"))),"Archived release has exactly the reviewed dishes")
+	check(catalog.accepts_save_digest(dish_release.digest) and catalog.resource_count()==dish_release.resource_count()+12 and catalog.list_recipes().size()==dish_release.list_recipes().size()+1,"Current catalog preserves exact dish release with next approved additions")
 	for id in old.resource_ids():check(old.resource(id)==catalog.resource(id),"Preserved old resource "+id)
 	for row in old.list_recipes():check(old.recipe(row.id)==catalog.recipe(row.id),"Preserved old recipe "+row.id)
 	# Exact previous-generation work (including 652-only recipe) in mid-hour.

@@ -299,7 +299,7 @@ func _haul_rows(haul,day:int)->Variant:
 func synchronized(day:int)->bool:return last_day==day
 func last_profession(id:String)->String:return str(SUPPORTED.get(_records.get(id,{}).get("last_role",""),""))
 
-func _actual_shifts(education,safety,civic=null,named:Dictionary={},haul=null,day:int=0)->Dictionary:
+func _actual_shifts(education,safety,civic=null,named:Dictionary={},haul=null,day:int=0,hygiene=null)->Dictionary:
 	var out:Dictionary=named.duplicate(true)
 	if education!=null:
 		for row in education.teacher_assignments():
@@ -311,8 +311,9 @@ func _actual_shifts(education,safety,civic=null,named:Dictionary={},haul=null,da
 			var id:String=str(row.entity_id);var role:String=str(row.role)
 			if out.has(id) or role not in ["guard","watch","police"]:return {"ok":false}
 			out[id]={"role":role,"station":str(row.station)}
-	if civic!=null:
-		for row in civic.staff_assignments():
+	for care_owner in [civic,hygiene]:
+		if care_owner==null:continue
+		for row in care_owner.staff_assignments():
 			var id:String=str(row.entity_id)
 			if out.has(id) or str(row.role)!="care_worker":return {"ok":false}
 			out[id]={"role":"care_worker","station":str(row.station)}
@@ -336,8 +337,11 @@ func _adult_at(p:Dictionary,day:int)->bool:
 func _event(p:Dictionary,id:String,role:String,day:int)->Dictionary:
 	return {"key":"career:%s:%d"%[id,day],"day":day,"kind":"event","entity_id":id,"name":str(p.display_name),"role":role,"text":"%s chose and worked a shift as %s."%[str(p.display_name),SUPPORTED[role]]}
 
-func advance_day(day:int,survival,education,safety,civic=null,haul=null)->Dictionary:
+func advance_day(day:int,survival,education,safety,civic=null,haul=null,hygiene=null)->Dictionary:
 	if day==last_day:
+		if hygiene!=null:
+			var actual_replay:=_actual_shifts(education,safety,civic,_last_plan.get("worked",{}),haul,day,hygiene)
+			if not actual_replay.ok or actual_replay.shifts!=_shifts:return {"ok":false,"reason":"Conflicting repeated comfort staff shifts."}
 		if haul!=null:
 			var rows:Variant=_haul_rows(haul,day)
 			if rows==null:return {"ok":false,"reason":"Invalid repeated haul proof."}
@@ -349,14 +353,14 @@ func advance_day(day:int,survival,education,safety,civic=null,haul=null)->Dictio
 			if prior!=replay:return {"ok":false,"reason":"Conflicting repeated haul shift."}
 		return {"ok":true,"day":day,"events":[]}
 	if day!=last_day+1 or day>MAX_DAY or survival==null or _owner==null or _owner.current_day()!=day or _owner.pending_work() or not (survival.synchronized(day-1) or survival.synchronized(day)):return {"ok":false,"reason":"Careers require a completed day boundary."}
-	if education!=null and not education.synchronized(day) or safety!=null and not safety.synchronized(day) or civic!=null and not civic.synchronized(day) or haul!=null and int(haul.last_day)!=day:return {"ok":false,"reason":"Careers wait for actual work-owner shifts."}
+	if education!=null and not education.synchronized(day) or safety!=null and not safety.synchronized(day) or civic!=null and not civic.synchronized(day) or haul!=null and int(haul.last_day)!=day or hygiene!=null and not hygiene.synchronized(day):return {"ok":false,"reason":"Careers wait for actual work-owner shifts."}
 	var people:=_people(survival)
 	if people.size()>MAX_PEOPLE:return {"ok":false,"reason":"Citizen career limit exceeded."}
 	var named:Dictionary={}
 	if int(_plan.get("day",-1))==day:
 		if not bool(_plan.base_done) or not bool(_plan.hunt_done) or not bool(_plan.water_done):return {"ok":false,"reason":"Named workday remains unfinished."}
 		named=_plan.worked
-	var actual:=_actual_shifts(education,safety,civic,named,haul,day)
+	var actual:=_actual_shifts(education,safety,civic,named,haul,day,hygiene)
 	if not actual.ok:return {"ok":false,"reason":"Overlapping/invalid citizen shifts."}
 	var shifts:Dictionary=actual.shifts
 	var ids:=shifts.keys();ids.sort()
@@ -421,8 +425,9 @@ func snapshot()->Dictionary:
 		if r.roles.has("hauler"):schema=HAUL_SCHEMA;break
 	return {"schema":schema,"start_day":start_day,"last_day":last_day,"records":_records.duplicate(true),"shifts":_shifts.duplicate(true),"events":_events.duplicate(true),"plan":_plan.duplicate(true),"last_plan":_last_plan.duplicate(true)}
 
-func restore(raw,completed_day:int,survival,education=null,safety=null,civic=null,production=null,farms=null,hunt_state:Dictionary={},water_service=null,haul=null)->bool:
+func restore(raw,completed_day:int,survival,education=null,safety=null,civic=null,production=null,farms=null,hunt_state:Dictionary={},water_service=null,haul=null,hygiene=null)->bool:
 	if raw==null or raw=={}:
+		if hygiene!=null and not hygiene.expected_reservation_ids().is_empty():return false
 		# Pre-career saves never had a named haul service. Do not silently
 		# erase actual recorded logistics work from a malformed new save.
 		if haul!=null and haul.has_method("lifetime_assignments") and not haul.lifetime_assignments().is_empty():return false
@@ -467,8 +472,8 @@ func restore(raw,completed_day:int,survival,education=null,safety=null,civic=nul
 		if not shift is Dictionary or shift.size()!=2 or not shift.get("station") is String or str(shift.station).is_empty() or not normalized.has(id) or normalized[id].last_day!=final_day or normalized[id].last_role!=shift.get("role"):return false
 		shifts[id]=shift.duplicate(true)
 	# On matching completed work-owner days require exact identities and roles.
-	if final_day>first and (education==null or education.synchronized(final_day)) and (safety==null or safety.synchronized(final_day)) and (civic==null or civic.synchronized(final_day)):
-		var actual:=_actual_shifts(education,safety,civic,raw.last_plan.get("worked",{}),haul,final_day)
+	if final_day>first and (education==null or education.synchronized(final_day)) and (safety==null or safety.synchronized(final_day)) and (civic==null or civic.synchronized(final_day)) and (hygiene==null or hygiene.synchronized(final_day)):
+		var actual:=_actual_shifts(education,safety,civic,raw.last_plan.get("worked",{}),haul,final_day,hygiene)
 		if not actual.ok or actual.shifts!=shifts:return false
 	if not _validate_haul_history(haul,normalized,people,first,final_day,int(raw.schema)):return false
 	var events:Array=[];var prior_day:=first;var prior_id:=""

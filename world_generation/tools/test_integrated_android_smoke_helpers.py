@@ -15,6 +15,12 @@ import smoke_android_preview as common
 import smoke_native_generated_android as mapped
 
 class MenuTests(unittest.TestCase):
+    def test_starter_roads_exact_eligible_ids(self):
+        route={"v1":True,"road_art_available":True,"hidden_road":True,"road_research_locked":True,"footpath":True,"cards":2,"matched_ids":["BLD-920001","BLD-000751"],"forbidden_visible":0,"gallery_cards":0}
+        self.assertTrue(common.valid_starter_roads(route))
+        for bad in ({"cards":1},{"matched_ids":["BLD-920001","BLD-000038"]},{"matched_ids":["BLD-920001","BLD-920001"]},{"matched_ids":None},{"road_research_locked":False},{"forbidden_visible":1}):
+            self.assertFalse(common.valid_starter_roads({**route,**bad}))
+
     def test_wait_for_rotation_before_tapping_play(self):
         portrait={"screen_geometry":{"window_px":[320,640]},"play":[238,70]}
         landscape={"screen_geometry":{"window_px":[640,320]},"play":[477,98]}

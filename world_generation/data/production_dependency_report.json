@@ -1,6 +1,6 @@
 {
-  "recipe_count": 682,
-  "unique_products": 454,
+  "recipe_count": 683,
+  "unique_products": 455,
   "required_external_stock_ids": [
     "adzuki_bean_pod",
     "aetherstone",
@@ -246,6 +246,7 @@
     "pigeon_pea_pod",
     "pine_log",
     "pioppino_fresh_biomass",
+    "plantain_leaf",
     "polyethylene",
     "poplar_log",
     "porcini_fresh_biomass",
@@ -503,5 +504,5 @@
     }
   ],
   "cycles": [],
-  "uncovered_resource_count": 1944
+  "uncovered_resource_count": 1955
 }

@@ -32,7 +32,7 @@ while todo:
   for dependency in re.findall(r'preload\("res://([^"]+)"\)',(world/rel).read_text()):
    assert '..' not in pathlib.Path(dependency).parts
    todo.append(dependency)
-for rel in ['data/gather_bindings.json','game/data/resource_icon_bindings.json','game/assets/terrain_detail.png','character_qa/verify_profession_props.gd']:
+for rel in ['data/gather_bindings.json','game/data/resource_icon_bindings.json','game/data/city_recipe_variants.json','game/data/city_housing_expansion.json','game/data/city_specialized_storage.json','game/data/city_outdoor_lighting.json','game/data/building_definitions.json','game/assets/terrain_detail.png','character_qa/verify_profession_props.gd']:
  copy_rel(rel)
 shutil.copytree(world/'game/data/asset_profiles',dest/'game/data/asset_profiles')
 manifest=root/'docs/assets/profession_equipment_manifest.json';doc=json.loads(manifest.read_text())

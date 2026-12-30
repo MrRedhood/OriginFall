@@ -1380,6 +1380,9 @@ func _visible_region_status()->String:
 	if workshop!=null and workshop.civic!=null:
 		var care:Dictionary=workshop.civic.view()
 		summary+="\n\nSupportive care: %d actual visits · %d staffed workplaces · %d lifetime clinic / %d hospital visits."%[int(care.visits_today),care.staff.size(),int(care.total_clinic_visits),int(care.total_hospital_visits)]
+	if workshop!=null and workshop.hygiene!=null:
+		var comfort:Dictionary=workshop.hygiene.view()
+		summary+="\n\nPublic wash and comfort: %d wash visits · %d herbal supply visits · %d actual staff."%[int(comfort.today.wash),int(comfort.today.herbal),comfort.staff.size()]
 	if workshop!=null and workshop.leisure!=null:
 		var leisure:Dictionary=workshop.leisure.view()
 		summary+="\n\nCommunal wellbeing: %d voluntary visits today · %d venue types used."%[leisure.visits_today.size(),leisure.total_by_venue.size()]
@@ -1901,6 +1904,8 @@ func _city_journal_tick()->void:
 		if workshop.haul!=null:
 			var assignments:Array=workshop.haul.daily_assignments(d)
 			if not assignments.is_empty():city_journal.record(d,"%d named workers completed real carrier assembly or travel work."%assignments.size(),"result")
+		if workshop.hygiene!=null:
+			for event in workshop.hygiene.report_since(prior_day):city_journal.record(int(event.day),str(event.text),"event")
 		if workshop.leisure!=null:
 			for event in workshop.leisure.report_since(prior_day):city_journal.record(int(event.day),str(event.text),"event")
 		if workshop.water_service!=null:
@@ -2356,7 +2361,7 @@ func _prepare_initial_world(seed:int,restore:bool=false):
 	var use_virtual:=requested_virtual and not restore
 	var virtual_side:int=VirtualCoordinates.SIDE_M
 	var fauna_revision:=3 if use_virtual else 0
-	var flora_version:=World.FLORA_BOTANICAL_CLIPPING if use_virtual else World.FLORA_SEED_STOCK
+	var flora_version:=World.FLORA_VEGETABLE_SEEDS if use_virtual else World.FLORA_SEED_STOCK
 	if restore:
 		# The checked payload identifies its world contract. A damaged current
 		# generation may use previous metadata as a hint but never auto-loads it.
@@ -2371,7 +2376,7 @@ func _prepare_initial_world(seed:int,restore:bool=false):
 				if use_virtual:
 					fauna_revision=FaunaRoster.revision_for_saved_digest(saved.data.get("ecology",{}).get("v1_fauna_roster_sha256"))
 					flora_version=World.saved_flora_revision(saved.data,seed)
-					if fauna_revision<0 or flora_version not in [World.FLORA_SEED_STOCK,World.FLORA_WILD_EXPANSION,World.FLORA_BOTANICAL_CLIPPING] or (virtual_side==VirtualCoordinates.LEGACY_SIDE_M and (fauna_revision!=0 or flora_version!=World.FLORA_SEED_STOCK)):return {"recovery_required":true}
+					if fauna_revision<0 or flora_version not in [World.FLORA_SEED_STOCK,World.FLORA_WILD_EXPANSION,World.FLORA_BOTANICAL_CLIPPING,World.FLORA_VEGETABLE_SEEDS] or (virtual_side==VirtualCoordinates.LEGACY_SIDE_M and (fauna_revision!=0 or flora_version!=World.FLORA_SEED_STOCK)):return {"recovery_required":true}
 				break
 	if restore and _v1_package() and not use_virtual:return {"recovery_required":true}
 	if use_virtual:

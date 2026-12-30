@@ -1,6 +1,7 @@
 extends "res://game/tests/verify_construction.gd"
 const Supply=preload("res://game/scripts/city_resource_supply_coverage.gd")
 const Loose=preload("res://game/scripts/loose_sources.gd")
+const Botanical=preload("res://game/scripts/botanical_clipping.gd")
 const Seeds=preload("res://game/scripts/wild_seed_sites.gd")
 const Farms=preload("res://game/scripts/city_crop_farms.gd")
 const Binding=preload("res://game/scripts/gather_binding_catalog.gd")
@@ -70,15 +71,25 @@ func run()->void:
 			valid_lanes=valid_lanes and row.routes.any(func(r):return r.kind=="plant" and r.get("asset_id")==asset and r.get("lane")==lane)
 			plant_count+=1
 	check(valid_lanes and plant_count>50,"All validated natural plant lanes preserved: "+str(plant_count))
-	for id in Seeds.ALL_STOCK:
+	for id in Seeds.stock_for_revision(8):
 		var row:=model.describe(id,owner,stock,context)
 		check(has_kind(row,"wild_seed") and not row.routes.any(func(r):return r.kind=="nearby" and "seed" in r.detail),"Wildcard seed search distinguished from targeted Nearby")
 	check(not has_kind(model.describe("bread_wheat",owner,stock,{"flora_revision":0,"city_v2":false}),"wild_seed"),"No city wildcard seed route in old mode")
 	for seed in Farms.CROPS:
+		if not Farms.crop_supported_at_revision(seed,8):continue
 		var crop:Dictionary=Farms.CROPS[seed]
 		var id:=str(crop.get("output",seed))
 		var row:=model.describe(id,owner,stock,context)
 		check(row.routes.any(func(r):return r.kind=="farm" and r.get("input_id")==seed and r.get("field_kind")==crop.kind),"Actual farm output matches exact seed/field policy "+id)
+	var new_context={"camp":true,"city_v2":true,"flora_revision":11}
+	for asset in Botanical.PRODUCTS:
+		var resource:String=Botanical.PRODUCTS[asset][0]
+		check(not model.describe(resource,owner,stock,context).routes.any(func(r):return r.kind=="plant" and r.get("lane")=="loose") and model.describe(resource,owner,stock,new_context).routes.any(func(r):return r.kind=="plant" and r.get("lane")=="loose" and r.get("asset_id")==asset),"Revision10/11 exact selected clipping route "+resource)
+	for seed in Farms.VEGETABLE_CROPS:
+		var result:Dictionary=Farms.CROPS[seed]
+		var output:=str(result.get("output",seed))
+		check(not has_kind(model.describe(seed,owner,stock,context),"wild_seed") and has_kind(model.describe(seed,owner,stock,new_context),"wild_seed"),"New vegetable source belongs to rev11 only "+seed)
+		check(model.describe(output,owner,stock,new_context).routes.any(func(r):return r.kind=="farm" and r.get("input_id")==seed),"New exact vegetable field source "+output)
 	for asset in Hunt.BASIC:
 		for id in Hunt.BASIC[asset]:check(has_kind(model.describe(id,owner,stock,context),"hunting"),"Finite hunting product route "+id)
 	for asset in Hunt.SPECIAL:

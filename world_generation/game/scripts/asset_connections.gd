@@ -61,7 +61,7 @@ func load_index(reference_rows:Array)->bool:
 	var checked:Dictionary={}
 	for entry in reference_rows:
 		var id:String=str(entry[0]);var row:Variant=raw.rows.get(id)
-		if checked.has(id) or not row is Array or row.size()!=3 or not row[0] is Array or row[0].size()>32 or not (row[1] is int or row[1] is float) or float(row[1])!=floorf(float(row[1])) or int(row[1])< -1 or int(row[1])>10 or row[2] not in ["","fauna_spawn","fauna_life","citizen","natural_visual","vehicle_visual"]:return false
+		if checked.has(id) or not row is Array or row.size()!=3 or not row[0] is Array or row[0].size()>32 or not (row[1] is int or row[1] is float) or float(row[1])!=floorf(float(row[1])) or int(row[1])< -1 or int(row[1])>11 or row[2] not in ["","fauna_spawn","fauna_life","citizen","natural_visual","vehicle_visual"]:return false
 		var exact:Array[String]=[]
 		for resource in row[0]:
 			if not resource is String or resource.is_empty() or resource in exact:return false
@@ -87,7 +87,7 @@ func kind(id:String)->String:
 		elif core in ["fauna_spawn","fauna_life"]:return "living"
 		if core=="citizen":return "living"
 		if core=="natural_visual" and int(row[1])>=0 and int(row[1])<=int(_world.flora_revision()):return "living"
-		if _crop.has(id) and _world.virtual_contract()=="originfall.virtual_square.v2":return "living"
+		if _crop.has(id) and _world.virtual_contract()=="originfall.virtual_square.v2" and Crops.crop_supported_at_revision(str(_crop[id]),int(_world.flora_revision())):return "living"
 	if not row[0].is_empty():return "stock"
 	return "reference"
 

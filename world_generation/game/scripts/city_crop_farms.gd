@@ -56,12 +56,29 @@ const CROPS={
  "adzuki_bean_seed":{"name":"Adzuki bean","kind":"general","days":100,"yield":3,"sow":[0,1],"harvest":[1,2],"min":12.0,"max":30.0,"moisture":0.3},
  "rapeseed_seed":{"name":"Rapeseed","kind":"specialized","days":100,"yield":3,"sow":[0],"harvest":[1,2],"min":5.0,"max":27.0,"moisture":0.29},
  "sesame_seed":{"name":"Sesame","kind":"specialized","days":100,"yield":3,"sow":[0,1],"harvest":[1,2],"min":16.0,"max":36.0,"moisture":0.2},
- "safflower_seed":{"name":"Safflower","kind":"specialized","days":110,"yield":3,"sow":[0],"harvest":[1,2],"min":9.0,"max":33.0,"moisture":0.19}
+ "safflower_seed":{"name":"Safflower","kind":"specialized","days":110,"yield":3,"sow":[0],"harvest":[1,2],"min":9.0,"max":33.0,"moisture":0.19},
+ "potato":{"name":"Potato (seed tuber)","kind":"general","days":110,"sow":[0],"harvest":[1,2],"min":8,"max":27,"moisture":0.29,"yield":4},
+ "garlic":{"name":"Garlic (cloves)","kind":"general","days":180,"sow":[0,2],"harvest":[1,2],"min":5,"max":31,"moisture":0.26,"yield":3},
+ "ginger_rhizome":{"name":"Ginger (rhizome)","kind":"general","days":210,"sow":[0,1],"harvest":[0,1,2],"min":17,"max":35,"moisture":0.38,"yield":3,"winter_growth":true},
+ "carrot_seed":{"name":"Carrot","kind":"general","days":70,"sow":[0,1,2],"harvest":[0,1,2],"min":7,"max":29,"moisture":0.25,"yield":3,"output":"carrot"},
+ "turnip_seed":{"name":"Turnip","kind":"general","days":120,"sow":[0,1],"harvest":[1,2],"min":5,"max":27,"moisture":0.25,"yield":3,"output":"turnip"},
+ "beetroot_seed":{"name":"Beetroot","kind":"general","days":120,"sow":[0,1],"harvest":[1,2],"min":7,"max":30,"moisture":0.25,"yield":3,"output":"beetroot"},
+ "radish_seed":{"name":"Radish","kind":"general","days":45,"sow":[0,1,2],"harvest":[0,1,2],"min":5,"max":28,"moisture":0.25,"yield":3,"output":"radish"},
+ "onion_seed":{"name":"Onion","kind":"general","days":150,"sow":[0],"harvest":[1,2],"min":7,"max":30,"moisture":0.25,"yield":3,"output":"onion"},
+ "cabbage_seed":{"name":"Cabbage","kind":"general","days":85,"sow":[0,1],"harvest":[0,1,2],"min":5,"max":28,"moisture":0.28,"yield":3,"output":"cabbage"},
+ "lettuce_seed":{"name":"Lettuce","kind":"general","days":55,"sow":[0,1,2],"harvest":[0,1,2],"min":4,"max":27,"moisture":0.28,"yield":3,"output":"lettuce"},
+ "cucumber_seed":{"name":"Cucumber","kind":"general","days":65,"sow":[0,1],"harvest":[1,2],"min":14,"max":35,"moisture":0.3,"yield":4,"output":"cucumber"},
+ "pumpkin_seed":{"name":"Pumpkin","kind":"general","days":120,"sow":[0,1],"harvest":[1,2],"min":13,"max":35,"moisture":0.28,"yield":4,"output":"pumpkin"},
+ "tomato_seed":{"name":"Tomato","kind":"general","days":125,"sow":[0,1],"harvest":[1,2],"min":13,"max":34,"moisture":0.28,"yield":4,"output":"tomato"},
+ "eggplant_seed":{"name":"Eggplant","kind":"general","days":140,"sow":[0],"harvest":[1,2],"min":15,"max":35,"moisture":0.3,"yield":3,"output":"eggplant"},
+ "spinach_seed":{"name":"Spinach","kind":"general","days":50,"sow":[0,1,2],"harvest":[0,1,2],"min":4,"max":26,"moisture":0.29,"yield":3,"output":"spinach"}
 }
 # Exact botanical visual identity. The plot renderer stays one bounded proxy;
 # consumers may use this metadata for crop cards and future compact species
 # presentation without materializing an entity for every tile.
-const CROP_ASSETS={"bread_wheat":"PLT-000070","barley":"PLT-000072","maize":"PLT-000078","millet":"PLT-000076","quinoa_seed":"PLT-000079","buckwheat_seed":"PLT-000080","chickpea_seed":"PLT-000084","lentil_seed":"PLT-000083","soybean_seed":"PLT-000087","rice":"PLT-000075","sugarcane_stalk":"PLT-000135","cotton_seed":"PLT-000139","flax_seed":"PLT-000137","sunflower_seed":"CRP-000178","mustard_seed":"CRP-000184","einkorn_wheat":"PLT-000068","emmer_wheat":"PLT-000069","durum_wheat":"PLT-000071","rye":"PLT-000073","oats":"PLT-000074","sorghum":"PLT-000077","teff":"PLT-000081","amaranth_grain":"PLT-000082","pea":"PLT-000085","fava_bean":"PLT-000086","kidney_bean":"PLT-000088","black_bean":"PLT-000089","mung_bean":"PLT-000090","cowpea":"PLT-000091","pigeon_pea":"PLT-000092","peanut":"PLT-000093","spelt_wheat_grain":"CRP-000149","pearl_millet_grain":"CRP-000150","finger_millet_grain":"CRP-000151","urad_bean_seed":"CRP-000152","adzuki_bean_seed":"CRP-000154","rapeseed_seed":"CRP-000179","sesame_seed":"CRP-000180","safflower_seed":"CRP-000181"}
+const CROP_ASSETS={"bread_wheat":"PLT-000070","barley":"PLT-000072","maize":"PLT-000078","millet":"PLT-000076","quinoa_seed":"PLT-000079","buckwheat_seed":"PLT-000080","chickpea_seed":"PLT-000084","lentil_seed":"PLT-000083","soybean_seed":"PLT-000087","rice":"PLT-000075","sugarcane_stalk":"PLT-000135","cotton_seed":"PLT-000139","flax_seed":"PLT-000137","sunflower_seed":"CRP-000178","mustard_seed":"CRP-000184","einkorn_wheat":"PLT-000068","emmer_wheat":"PLT-000069","durum_wheat":"PLT-000071","rye":"PLT-000073","oats":"PLT-000074","sorghum":"PLT-000077","teff":"PLT-000081","amaranth_grain":"PLT-000082","pea":"PLT-000085","fava_bean":"PLT-000086","kidney_bean":"PLT-000088","black_bean":"PLT-000089","mung_bean":"PLT-000090","cowpea":"PLT-000091","pigeon_pea":"PLT-000092","peanut":"PLT-000093","spelt_wheat_grain":"CRP-000149","pearl_millet_grain":"CRP-000150","finger_millet_grain":"CRP-000151","urad_bean_seed":"CRP-000152","adzuki_bean_seed":"CRP-000154","rapeseed_seed":"CRP-000179","sesame_seed":"CRP-000180","safflower_seed":"CRP-000181","potato":"PLT-000094","garlic":"PLT-000104","ginger_rhizome":"PLT-000227","carrot_seed":"PLT-000098","turnip_seed":"PLT-000099","beetroot_seed":"PLT-000100","radish_seed":"PLT-000102","onion_seed":"PLT-000103","cabbage_seed":"PLT-000106","lettuce_seed":"PLT-000108","cucumber_seed":"PLT-000109","pumpkin_seed":"PLT-000110","tomato_seed":"PLT-000112","eggplant_seed":"PLT-000113","spinach_seed":"PLT-000115"}
+const VEGETABLE_REVISION:=11
+const VEGETABLE_CROPS:=["potato","garlic","ginger_rhizome","carrot_seed","turnip_seed","beetroot_seed","radish_seed","onion_seed","cabbage_seed","lettuce_seed","cucumber_seed","pumpkin_seed","tomato_seed","eggplant_seed","spinach_seed"]
 const EXTENDED_OILSEEDS:=["rapeseed_seed","sesame_seed","safflower_seed"]
 var world
 var stock
@@ -81,6 +98,7 @@ func _init(w,p,c)->void:
 	if valid:
 		clock=owner.current_day()
 		for id in CROPS:
+			if not crop_supported_at_revision(id,_world_crop_revision()):continue
 			if not stock.catalog.has_resource(id) or not stock.catalog.has_resource(str(CROPS[id].get("output",id))):valid=false;break
 
 func _whole(v:Variant,lo:int,hi:int)->bool:
@@ -96,8 +114,12 @@ func _field(instance_id:String,require_operational:bool=true)->Dictionary:
 	var t:Dictionary=r.tiles
 	if not _whole(t.get("width"),1,200) or not _whole(t.get("depth"),1,200):return {}
 	return {"id":instance_id,"name":str(def.name),"definition_id":str(r.definition_id),"kind":str(def.farm_kind),"allowed":def.get("farm_crops",[]),"width":int(t.width),"depth":int(t.depth),"area":int(t.width)*int(t.depth),"lat":float(r.lat),"lon":float(r.lon),"created_day":int(r.created_day),"operational":owner.is_operational(instance_id),"techs":def.get("techs",[]),"era":str(def.era)}
+func _world_crop_revision()->int:
+	return int(world.flora_revision()) if world!=null and world.has_method("flora_revision") else 0
+static func crop_supported_at_revision(crop_id:String,revision:int)->bool:
+	return CROPS.has(crop_id) and (crop_id not in VEGETABLE_CROPS or revision>=VEGETABLE_REVISION)
 func _supports(f:Dictionary,crop_id:String)->bool:
-	if f.is_empty() or not CROPS.has(crop_id):return false
+	if f.is_empty() or not crop_supported_at_revision(crop_id,_world_crop_revision()):return false
 	var crop:Dictionary=CROPS[crop_id]
 	return f.kind==crop.kind and (f.allowed.is_empty() or crop_id in f.allowed or (f.definition_id=="PBL-000119" and crop_id in EXTENDED_OILSEEDS))
 func _seed_receipt(id:String)->String:return "farm:%s:%s:seed"%[world.world_seed,id]
@@ -154,7 +176,7 @@ func _sow_reason(f:Dictionary,crop_id:String,day:int,techs:Array,era:String)->St
 	if Calendar.season_slot(day) not in crop.sow:return "Sow in "+Calendar.names(crop.sow)
 	if not _site_ok(f):return "Requires fertile dry land; rice paddy also needs nearby fresh water"
 	if not _suitable(f,crop,day):return "Current temperature, rain or soil moisture unsuitable for sowing"
-	if stock.available(crop_id)<int(f.area):return "Need %d owned %s units (%d available)"%[int(f.area),str(crop.name),stock.available(crop_id)]
+	if stock.available(crop_id)<int(f.area):return "Need %d owned %s units (%d available)"%[int(f.area),stock.catalog.resource_name(crop_id),stock.available(crop_id)]
 	return ""
 func sow(instance_id:String,crop_id:String,day:int,techs:Array,era:String)->Dictionary:
 	if not _boundary(day):return _fail("Wait for a completed field and game day")

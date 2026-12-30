@@ -23996,6 +23996,126 @@
       "acquisition": "Complete the verified Injera game recipe with owned canonical inputs, compatible built workstation, required knowledge, actual labor and elapsed game time.",
       "uses": "Abstract prepared food stock for settlement inventory. Game units do not measure serving mass, calories, medical benefit, preservation safety or real-world preparation instructions.",
       "source_document": "assets/authoring/priority_food/food_rows.json"
+    },
+    "carrot_seed": {
+      "id": "carrot_seed",
+      "name": "Carrot seed",
+      "category": "Crop-specific resources",
+      "era": "Neolithic",
+      "source": "Finite habitat-matched wilderness propagule cache in V2 flora revision 11. Crop visual PLT-000098.",
+      "acquisition": "Survey and collect a valid reachable finite source, then reserve owned seed stock for the corresponding Neolithic field.",
+      "uses": "Propagation of Carrot (carrot) in the appropriate growing season; this seed stock is not a ready food ration or a renewable grant.",
+      "source_document": "game/scripts/wild_seed_sites.gd"
+    },
+    "turnip_seed": {
+      "id": "turnip_seed",
+      "name": "Turnip seed",
+      "category": "Crop-specific resources",
+      "era": "Neolithic",
+      "source": "Finite habitat-matched wilderness propagule cache in V2 flora revision 11. Crop visual PLT-000099.",
+      "acquisition": "Survey and collect a valid reachable finite source, then reserve owned seed stock for the corresponding Neolithic field.",
+      "uses": "Propagation of Turnip (turnip) in the appropriate growing season; this seed stock is not a ready food ration or a renewable grant.",
+      "source_document": "game/scripts/wild_seed_sites.gd"
+    },
+    "beetroot_seed": {
+      "id": "beetroot_seed",
+      "name": "Beetroot seed",
+      "category": "Crop-specific resources",
+      "era": "Neolithic",
+      "source": "Finite habitat-matched wilderness propagule cache in V2 flora revision 11. Crop visual PLT-000100.",
+      "acquisition": "Survey and collect a valid reachable finite source, then reserve owned seed stock for the corresponding Neolithic field.",
+      "uses": "Propagation of Beetroot (beetroot) in the appropriate growing season; this seed stock is not a ready food ration or a renewable grant.",
+      "source_document": "game/scripts/wild_seed_sites.gd"
+    },
+    "radish_seed": {
+      "id": "radish_seed",
+      "name": "Radish seed",
+      "category": "Crop-specific resources",
+      "era": "Neolithic",
+      "source": "Finite habitat-matched wilderness propagule cache in V2 flora revision 11. Crop visual PLT-000102.",
+      "acquisition": "Survey and collect a valid reachable finite source, then reserve owned seed stock for the corresponding Neolithic field.",
+      "uses": "Propagation of Radish (radish) in the appropriate growing season; this seed stock is not a ready food ration or a renewable grant.",
+      "source_document": "game/scripts/wild_seed_sites.gd"
+    },
+    "onion_seed": {
+      "id": "onion_seed",
+      "name": "Onion seed",
+      "category": "Crop-specific resources",
+      "era": "Neolithic",
+      "source": "Finite habitat-matched wilderness propagule cache in V2 flora revision 11. Crop visual PLT-000103.",
+      "acquisition": "Survey and collect a valid reachable finite source, then reserve owned seed stock for the corresponding Neolithic field.",
+      "uses": "Propagation of Onion (onion) in the appropriate growing season; this seed stock is not a ready food ration or a renewable grant.",
+      "source_document": "game/scripts/wild_seed_sites.gd"
+    },
+    "cabbage_seed": {
+      "id": "cabbage_seed",
+      "name": "Cabbage seed",
+      "category": "Crop-specific resources",
+      "era": "Neolithic",
+      "source": "Finite habitat-matched wilderness propagule cache in V2 flora revision 11. Crop visual PLT-000106.",
+      "acquisition": "Survey and collect a valid reachable finite source, then reserve owned seed stock for the corresponding Neolithic field.",
+      "uses": "Propagation of Cabbage (cabbage) in the appropriate growing season; this seed stock is not a ready food ration or a renewable grant.",
+      "source_document": "game/scripts/wild_seed_sites.gd"
+    },
+    "lettuce_seed": {
+      "id": "lettuce_seed",
+      "name": "Lettuce seed",
+      "category": "Crop-specific resources",
+      "era": "Neolithic",
+      "source": "Finite habitat-matched wilderness propagule cache in V2 flora revision 11. Crop visual PLT-000108.",
+      "acquisition": "Survey and collect a valid reachable finite source, then reserve owned seed stock for the corresponding Neolithic field.",
+      "uses": "Propagation of Lettuce (lettuce) in the appropriate growing season; this seed stock is not a ready food ration or a renewable grant.",
+      "source_document": "game/scripts/wild_seed_sites.gd"
+    },
+    "cucumber_seed": {
+      "id": "cucumber_seed",
+      "name": "Cucumber seed",
+      "category": "Crop-specific resources",
+      "era": "Neolithic",
+      "source": "Finite habitat-matched wilderness propagule cache in V2 flora revision 11. Crop visual PLT-000109.",
+      "acquisition": "Survey and collect a valid reachable finite source, then reserve owned seed stock for the corresponding Neolithic field.",
+      "uses": "Propagation of Cucumber (cucumber) in the appropriate growing season; this seed stock is not a ready food ration or a renewable grant.",
+      "source_document": "game/scripts/wild_seed_sites.gd"
+    },
+    "pumpkin_seed": {
+      "id": "pumpkin_seed",
+      "name": "Pumpkin seed",
+      "category": "Crop-specific resources",
+      "era": "Neolithic",
+      "source": "Finite habitat-matched wilderness propagule cache in V2 flora revision 11. Crop visual PLT-000110.",
+      "acquisition": "Survey and collect a valid reachable finite source, then reserve owned seed stock for the corresponding Neolithic field.",
+      "uses": "Propagation of Pumpkin (pumpkin) in the appropriate growing season; this seed stock is not a ready food ration or a renewable grant.",
+      "source_document": "game/scripts/wild_seed_sites.gd"
+    },
+    "tomato_seed": {
+      "id": "tomato_seed",
+      "name": "Tomato seed",
+      "category": "Crop-specific resources",
+      "era": "Neolithic",
+      "source": "Finite habitat-matched wilderness propagule cache in V2 flora revision 11. Crop visual PLT-000112.",
+      "acquisition": "Survey and collect a valid reachable finite source, then reserve owned seed stock for the corresponding Neolithic field.",
+      "uses": "Propagation of Tomato (tomato) in the appropriate growing season; this seed stock is not a ready food ration or a renewable grant.",
+      "source_document": "game/scripts/wild_seed_sites.gd"
+    },
+    "eggplant_seed": {
+      "id": "eggplant_seed",
+      "name": "Eggplant seed",
+      "category": "Crop-specific resources",
+      "era": "Neolithic",
+      "source": "Finite habitat-matched wilderness propagule cache in V2 flora revision 11. Crop visual PLT-000113.",
+      "acquisition": "Survey and collect a valid reachable finite source, then reserve owned seed stock for the corresponding Neolithic field.",
+      "uses": "Propagation of Eggplant (eggplant) in the appropriate growing season; this seed stock is not a ready food ration or a renewable grant.",
+      "source_document": "game/scripts/wild_seed_sites.gd"
+    },
+    "spinach_seed": {
+      "id": "spinach_seed",
+      "name": "Spinach seed",
+      "category": "Crop-specific resources",
+      "era": "Neolithic",
+      "source": "Finite habitat-matched wilderness propagule cache in V2 flora revision 11. Crop visual PLT-000115.",
+      "acquisition": "Survey and collect a valid reachable finite source, then reserve owned seed stock for the corresponding Neolithic field.",
+      "uses": "Propagation of Spinach (spinach) in the appropriate growing season; this seed stock is not a ready food ration or a renewable grant.",
+      "source_document": "game/scripts/wild_seed_sites.gd"
     }
   },
   "workstations": {
@@ -24111,7 +24231,8 @@
     "BLD-000468": "Willow Drying House",
     "BLD-001711": "Flint Nodules Material Grading Yard",
     "BLD-001712": "Chert Pebbles Material Grading Yard",
-    "BLD-001786": "Wild Mushrooms Wild Product Drying Hut"
+    "BLD-001786": "Wild Mushrooms Wild Product Drying Hut",
+    "BLD-000841": "Herbal Care Medical Supply Facility"
   },
   "workstation_sources": {
     "BLD-000133": "docs/assets/asset_status.md",
@@ -24226,7 +24347,8 @@
     "BLD-000468": "assets/qa/wood_drying_houses_047_manifest.json",
     "BLD-001711": "assets/qa/material_grading_yard_172_manifest.json",
     "BLD-001712": "assets/qa/material_grading_yard_172_manifest.json",
-    "BLD-001786": "assets/qa/wild_product_drying_hut_179_manifest.json"
+    "BLD-001786": "assets/qa/wild_product_drying_hut_179_manifest.json",
+    "BLD-000841": "assets/qa/medical_supply_facilities_085_manifest.json"
   },
   "technologies": {
     "wood.basic": "Wood / Basic",
@@ -24264,7 +24386,8 @@
     "food.ferment": "Food / Ferment",
     "masonry.material_supply": "Masonry / Material Supply",
     "material.glass_supply": "Material / Glass Supply",
-    "water.treatment": "Water / Treatment"
+    "water.treatment": "Water / Treatment",
+    "medical.herbal_supply": "Abstract herbal care supply preparation"
   },
   "recipes": [
     {
@@ -36280,11 +36403,29 @@
       "min_hours": 2,
       "labor_hours": 3,
       "max_workers": 2
+    },
+    {
+      "id": "herbal_care_supply_kit",
+      "name": "Prepare abstract herbal care supply kit",
+      "inputs": {
+        "plantain_leaf": 4,
+        "linen_cloth": 2
+      },
+      "outputs": {
+        "herbal_poultice": 4
+      },
+      "loss_units": 2,
+      "era": "Medieval",
+      "tech": "medical.herbal_supply",
+      "workstation": "BLD-000841",
+      "min_hours": 4,
+      "labor_hours": 5,
+      "max_workers": 2
     }
   ],
   "dependency_report": {
-    "recipe_count": 682,
-    "unique_products": 454,
+    "recipe_count": 683,
+    "unique_products": 455,
     "required_external_stock_ids": [
       "adzuki_bean_pod",
       "aetherstone",
@@ -36530,6 +36671,7 @@
       "pigeon_pea_pod",
       "pine_log",
       "pioppino_fresh_biomass",
+      "plantain_leaf",
       "polyethylene",
       "poplar_log",
       "porcini_fresh_biomass",
@@ -36787,6 +36929,6 @@
       }
     ],
     "cycles": [],
-    "uncovered_resource_count": 1944
+    "uncovered_resource_count": 1955
   }
 }

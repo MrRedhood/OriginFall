@@ -10,7 +10,15 @@ const EXPANSION_POLICY:="virtual_wild_crop_seed_patch_empty_extension_v1"
 const EXPANSION_CHANCE:=0.075
 const EXTENDED_STOCK:=["einkorn_wheat","emmer_wheat","durum_wheat","rye","oats","sorghum","teff","amaranth_grain","pea","fava_bean","kidney_bean","black_bean","mung_bean","cowpea","pigeon_pea","peanut","spelt_wheat_grain","pearl_millet_grain","finger_millet_grain","urad_bean_seed","adzuki_bean_seed","rapeseed_seed","sesame_seed","safflower_seed"]
 const ORIGINAL_STOCK:=["bread_wheat","barley","rice","maize","millet","quinoa_seed","buckwheat_seed","chickpea_seed","lentil_seed","soybean_seed","sunflower_seed","flax_seed","cotton_seed","sugarcane_stalk","nettle_seed","plantain_herb_seed","elderberry_seed","mustard_seed"]
-const ALL_STOCK:=ORIGINAL_STOCK+EXTENDED_STOCK
+const VEGETABLE_REVISION:=11
+const VEGETABLE_POLICY:="virtual_vegetable_propagule_empty_extension_v1"
+const VEGETABLE_CHANCE:=0.085
+const VEGETABLE_STOCK:=["potato","garlic","ginger_rhizome","carrot_seed","turnip_seed","beetroot_seed","radish_seed","onion_seed","cabbage_seed","lettuce_seed","cucumber_seed","pumpkin_seed","tomato_seed","eggplant_seed","spinach_seed"]
+const ALL_STOCK:=ORIGINAL_STOCK+EXTENDED_STOCK+VEGETABLE_STOCK
+
+static func stock_for_revision(revision:int)->Array:
+	return ALL_STOCK if revision>=VEGETABLE_REVISION else ORIGINAL_STOCK+EXTENDED_STOCK
+
 
 static func enabled(world)->bool:
 	return world!=null and world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2" and world.has_method("global_meters") and world.has_method("from_global_meters") and world.has_method("sample_base")
@@ -71,6 +79,29 @@ static func _expanded_options(base:Dictionary)->Array[String]:
 		if temp<=30:out.append_array(["kidney_bean","black_bean","adzuki_bean_seed"])
 	return out
 
+# [biomes, min temperature, max temperature, min moisture, propagules].
+const VEGETABLE_RULES=[
+	[[2,4],4.0,28.0,.25,["potato","garlic","carrot_seed","turnip_seed","beetroot_seed","radish_seed","onion_seed","cabbage_seed","lettuce_seed","spinach_seed"]],
+	[[2,4,5],14.0,33.0,.25,["cucumber_seed","pumpkin_seed","tomato_seed","eggplant_seed"]],
+	[[1,11,14],17.0,100.0,.38,["ginger_rhizome","cucumber_seed","pumpkin_seed","tomato_seed","eggplant_seed"]]
+]
+static func vegetable_contract()->Dictionary:
+	return {"revision":VEGETABLE_REVISION,"policy":VEGETABLE_POLICY,"chance":VEGETABLE_CHANCE,"cell_m":CELL_M,"capacity":[1,4],"rules":VEGETABLE_RULES}
+
+static func _vegetable_options(base:Dictionary)->Array[String]:
+	# Finite randomized propagule caches, not fields or food already produced.
+	if base.get("water","none")!="none" or int(base.get("ocean",0))>0:return []
+	var biome:=int(base.get("biome",-1))
+	var temp:=float(base.get("temp",-100))
+	var wet:=float(base.get("moisture",0))
+	if not is_finite(temp) or not is_finite(wet) or wet<.25 or temp<4:return []
+	var options:Array[String]=[]
+	for rule in VEGETABLE_RULES:
+		if biome in rule[0] and temp>=rule[1] and temp<=rule[2] and wet>=rule[3]:
+			for id in rule[4]:
+				if id not in options:options.append(id)
+	return options
+
 static func definition(world,id:String)->Dictionary:
 	if not enabled(world) or id.length()>96:return {}
 	var parts:=id.split(":")
@@ -85,18 +116,26 @@ static func definition(world,id:String)->Dictionary:
 	var signature: String = (POLICY+":"+id).sha256_text()
 	var old_hit:=float(signature.substr(0,8).hex_to_int())/4294967296.0<CHANCE
 	var extra:String=(EXPANSION_POLICY+":"+id).sha256_text()
-	if not old_hit and float(extra.substr(0,8).hex_to_int())/4294967296.0>=EXPANSION_CHANCE:return {}
+	var extra_hit:=float(extra.substr(0,8).hex_to_int())/4294967296.0<EXPANSION_CHANCE
+	var vegetable_sig:=""
+	var vegetable_hit:=false
+	if world.has_method("flora_revision") and int(world.flora_revision())>=VEGETABLE_REVISION:
+		vegetable_sig=(VEGETABLE_POLICY+":"+id).sha256_text()
+		vegetable_hit=float(vegetable_sig.substr(0,8).hex_to_int())/4294967296.0<VEGETABLE_CHANCE
+	if not old_hit and not extra_hit and not vegetable_hit:return {}
 	var pt:Array=world.from_global_meters(minf((float(x)+0.5)*CELL_M,side-0.5),minf((float(z)+0.5)*CELL_M,side-0.5))
 	if pt.size()!=2:return {}
 	var base:Dictionary=world.sample_base(float(pt[0]),float(pt[1]),180)
 	var options:Array[String]=[]
 	if old_hit:options=_stock_options(base)
 	var policy:=POLICY
-	if options.is_empty():
-		if float(extra.substr(0,8).hex_to_int())/4294967296.0>=EXPANSION_CHANCE:return {}
+	if options.is_empty() and extra_hit:
 		options=_expanded_options(base)
-		if options.is_empty():return {}
 		signature=extra;policy=EXPANSION_POLICY
+	if options.is_empty() and vegetable_hit:
+		options=_vegetable_options(base)
+		signature=vegetable_sig;policy=VEGETABLE_POLICY
+	if options.is_empty():return {}
 	var ix:=clampi(floori(float(signature.substr(8,8).hex_to_int())/4294967296.0*options.size()),0,options.size()-1)
 	var capacity:=1+clampi(floori(float(signature.substr(16,8).hex_to_int())/4294967296.0*4.0),0,3)
 	return {"id":id,"kind":"wild_seed","resource_id":options[ix],"lat":float(pt[0]),"lon":float(pt[1]),"capacity":capacity,"interval":0,"rate":0,"plant_id":"","evidence":"Seeded wilderness crop propagule cache; one finite habitat-matched collection ("+policy+")"}
