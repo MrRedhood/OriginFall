@@ -1,0 +1,173 @@
+[
+  {
+    "id": "FAU-000019_FP_R0",
+    "triangles": 20660,
+    "vertices": 14194,
+    "degenerate_triangles": 0,
+    "anatomical_components": 12,
+    "joint_count": 25,
+    "max_weight_sum_error": 1.7881393432617188e-07,
+    "poses": {
+      "death": 3.0,
+      "hurt": 3.0,
+      "rub_ground": 3.0,
+      "listen": 3.0,
+      "startle_charge": 3.0,
+      "rise": 3.0,
+      "rest": 3.0,
+      "dust_scrape": 3.0,
+      "drink": 3.0,
+      "alert": 3.0,
+      "graze_walk": 2.6667,
+      "run": 1.0,
+      "trot": 1.3333,
+      "walk": 2.0,
+      "idle": 3.0
+    },
+    "hide_median_linear_rgb": [
+      0.06317505985498428,
+      0.059113845229148865,
+      0.05378853529691696
+    ],
+    "horn_median_linear_rgb": [
+      0.09177613258361816,
+      0.07671856880187988,
+      0.05975101888179779
+    ],
+    "eye_median_linear_rgb": [
+      0.0047812694683671,
+      0.003825015854090452,
+      0.0028687617741525173
+    ],
+    "bounds": [
+      [
+        -0.61755,
+        0.01292,
+        -1.60245
+      ],
+      [
+        0.61563,
+        2.1705,
+        2.34825
+      ]
+    ],
+    "max_texture_px": 1024,
+    "texture_bytes": 2575405,
+    "bytes": 4181528,
+    "sha256": "79b65fe7723222dbe9337eccb5d7a6515b7f1b40bf6f4ad041e70e077a60e6bc"
+  },
+  {
+    "id": "FAU-000019_FP_R1",
+    "triangles": 6012,
+    "vertices": 4968,
+    "degenerate_triangles": 0,
+    "anatomical_components": 12,
+    "joint_count": 25,
+    "max_weight_sum_error": 1.7881393432617188e-07,
+    "poses": {
+      "death": 3.0,
+      "hurt": 3.0,
+      "rub_ground": 3.0,
+      "listen": 3.0,
+      "startle_charge": 3.0,
+      "rise": 3.0,
+      "rest": 3.0,
+      "dust_scrape": 3.0,
+      "drink": 3.0,
+      "alert": 3.0,
+      "graze_walk": 2.6667,
+      "run": 1.0,
+      "trot": 1.3333,
+      "walk": 2.0,
+      "idle": 3.0
+    },
+    "hide_median_linear_rgb": [
+      0.06297554075717926,
+      0.05889301747083664,
+      0.05355190485715866
+    ],
+    "horn_median_linear_rgb": [
+      0.09029801189899445,
+      0.07514098286628723,
+      0.05803551897406578
+    ],
+    "eye_median_linear_rgb": [
+      0.00478269811719656,
+      0.003826158121228218,
+      0.0028696185909211636
+    ],
+    "bounds": [
+      [
+        -0.61913,
+        0.01207,
+        -1.60543
+      ],
+      [
+        0.6176,
+        2.17007,
+        2.34835
+      ]
+    ],
+    "max_texture_px": 512,
+    "texture_bytes": 606398,
+    "bytes": 1533968,
+    "sha256": "bb6a74dbe32e3e0dc0f006bed5c97d1570e17c0a60e8b9cda164579757e65052"
+  },
+  {
+    "id": "FAU-000019_FP_R2",
+    "triangles": 1224,
+    "vertices": 1475,
+    "degenerate_triangles": 0,
+    "anatomical_components": 12,
+    "joint_count": 25,
+    "max_weight_sum_error": 1.1920928955078125e-07,
+    "poses": {
+      "death": 3.0,
+      "hurt": 3.0,
+      "rub_ground": 3.0,
+      "listen": 3.0,
+      "startle_charge": 3.0,
+      "rise": 3.0,
+      "rest": 3.0,
+      "dust_scrape": 3.0,
+      "drink": 3.0,
+      "alert": 3.0,
+      "graze_walk": 2.6667,
+      "run": 1.0,
+      "trot": 1.3333,
+      "walk": 2.0,
+      "idle": 3.0
+    },
+    "hide_median_linear_rgb": [
+      0.06257572025060654,
+      0.058112453669309616,
+      0.052894022315740585
+    ],
+    "horn_median_linear_rgb": [
+      0.07980263233184814,
+      0.06692168116569519,
+      0.05401793494820595
+    ],
+    "eye_median_linear_rgb": [
+      0.0047753299586474895,
+      0.0038202640134841204,
+      0.002865198068320751
+    ],
+    "bounds": [
+      [
+        -0.6168,
+        0.0132,
+        -1.6007
+      ],
+      [
+        0.61938,
+        2.1707,
+        2.34816
+      ]
+    ],
+    "max_texture_px": 256,
+    "texture_bytes": 139605,
+    "bytes": 813840,
+    "sha256": "4b9b3694892e9d83cc8935679262e7cf737b70cbfda81bd41ce77c65daefc8aa"
+  }
+]
