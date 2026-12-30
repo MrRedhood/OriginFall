@@ -121,3 +121,7 @@ Expanded habitat candidates to all 21 domestic species including companion anima
 ## 2026-12-30 • Area resource sources
 
 Loose stock now owns replenishing branch and cobble sources plus seeded crop and herb sites. Uses the existing stock ledger, limits, ecology clock and receipt validation. One-day common stock regeneration, 30-day crop and herb regeneration. Searchable dry land only.
+
+## 2026-12-30 • Area work orders
+
+One queued rectangle, 1–6 cells per side. Available adults are filtered against real work and service assignments before leisure. One cell per worker, excess workers share. Wood and stone collected on every eligible cell. Other requested resources may miss. Animal finds enter the existing capture and return stages. Area orders persist across saves. Validation pending.
