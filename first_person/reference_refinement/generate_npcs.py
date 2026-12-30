@@ -179,7 +179,21 @@ def style_outfit(body,suit,shoes,rig,ident,p):
   f=TEX/(ident+"_chef_check.jpg");pic.save(f,quality=96);nt=bottom.node_tree;tx=nt.nodes.new("ShaderNodeTexImage");tx.image=bpy.data.images.load(str(f),check_existing=True);nt.links.new(tx.outputs["Color"],nt.nodes.get("Principled BSDF").inputs["Base Color"])
  suit.data.materials.clear();suit.data.materials.append(top);suit.data.materials.append(bottom)
  waist=rig.data.bones["pelvis"].tail_local.z
- for poly in suit.data.polygons:poly.material_index=int(poly.center.z<waist-.015 and abs(poly.center.x)<.31)
+ # Assign materials by actual connected garment components, not a horizontal line
+ # through the jacket. Some casual garments intentionally use one connected mesh.
+ roots=list(range(len(suit.data.vertices)))
+ def find(i):
+  while roots[i]!=i:roots[i]=roots[roots[i]];i=roots[i]
+  return i
+ for e in suit.data.edges:
+  a0,b0=e.vertices;roots[find(a0)]=find(b0)
+ bounds={}
+ for v in suit.data.vertices:
+  k=find(v.index);lo,hi=bounds.get(k,(100.,-100.));bounds[k]=(min(lo,v.co.z),max(hi,v.co.z))
+ for poly in suit.data.polygons:
+  lo,hi=bounds[find(poly.vertices[0])]
+  if len(bounds)>1:poly.material_index=int(hi<waist+.15 and lo<waist-.15)
+  else:poly.material_index=int(poly.center.z<waist-.015 and abs(poly.center.x)<.31)
  if male and p.get("outfit")=="work":uniform_details(rig,suit,ident,p)
  elif male and p.get("role")=="farmer":wrap_lower(rig,suit,ident,p)
  elif not male and style=="cargo":
@@ -297,23 +311,58 @@ def facial_hair(body,rig,p):
  src=Path(bpy.path.abspath(im.filepath));base=Image.open(src).convert("RGB");w,h=base.size
  mask=Image.new("L",(w,h));d=ImageDraw.Draw(mask);uv=body.data.uv_layers.active.data
  head=rig.data.bones["head"];scale=head.length/.15;z=head.head_local.z
- # Anatomical moustache and jaw beard placement, patterned in actual body UV.
+ # Find the actual authored lip anatomy and derive pigment around that landmark.
+ # Continuous barycentric interpolation removes boxy face patches.
+ lips=body.vertex_groups.get("lips");assert lips is not None
+ lip=[v.co.copy() for v in body.data.vertices if any(g.group==lips.index and g.weight>.4 for g in v.groups)]
+ if not lip:return
+ lip_top=max(v.z for v in lip);lip_bottom=min(v.z for v in lip);half=max(abs(v.x) for v in lip)
+ lip_y=min(v.y for v in lip)
  have_beard=i in (1,3,4,7,8,9,10)
- for f in body.data.polygons:
-  c=f.center
-  if c.y>-.072*scale or c.z<z-.035*scale or c.z>z+.065*scale:continue
-  x=abs(c.x)/scale;zz=(c.z-z)/scale
-  mustache=(.006<x<.036 and .008<zz<.027)
-  beard=have_beard and (.013<x<.064 and -.030<zz<.014) or (have_beard and x<.027 and -.030<zz<-.008)
-  if not(mustache or beard):continue
-  pts=[(uv[k].uv.x*(w-1),(1-uv[k].uv.y)*(h-1)) for k in f.loop_indices]
-  d.polygon(pts,fill=180 if mustache else 105)
- mask=mask.filter(ImageFilter.GaussianBlur(1.2));a=np.array(base).astype(np.float32)
- m=np.array(mask).astype(np.float32)/255;rr=np.random.default_rng(p["seed"]);noise=rr.random(m.shape)
- m*=.55+.45*noise
+ def strength(c):
+  x=abs(c.x);zz=c.z
+  front=np.clip((lip_y+.045*scale-c.y)/(.025*scale),0,1)
+  moust=math.exp(-((x-half*.62)/(.011*scale))**2-((zz-lip_top-.007*scale)/(.006*scale))**2)*.54
+  jaw=0
+  if have_beard:
+   jaw=(math.exp(-((x-half*.65)/(.024*scale))**2-((zz-lip_bottom+.027*scale)/(.017*scale))**2)*.43+
+        math.exp(-((x-half*1.43)/(.012*scale))**2-((zz-lip_bottom+.007*scale)/(.025*scale))**2)*.27)
+  return min(.64,moust+jaw)*front
+ values=[strength(v.co) for v in body.data.vertices]
+ image=np.zeros((h,w),dtype=np.float32);body.data.calc_loop_triangles()
+ for tri in body.data.loop_triangles:
+  vals=np.array([values[i] for i in tri.vertices]);
+  if vals.max()<.007:continue
+  pts=np.array([(uv[k].uv.x*(w-1),(1-uv[k].uv.y)*(h-1)) for k in tri.loops])
+  x0=max(0,int(pts[:,0].min()));x1=min(w-1,int(pts[:,0].max())+1);y0=max(0,int(pts[:,1].min()));y1=min(h-1,int(pts[:,1].max())+1)
+  if x1<=x0 or y1<=y0:continue
+  yy,xx=np.mgrid[y0:y1+1,x0:x1+1];a0,b0,c0=pts;den=(b0[1]-c0[1])*(a0[0]-c0[0])+(c0[0]-b0[0])*(a0[1]-c0[1])
+  if abs(den)<1e-6:continue
+  u=((b0[1]-c0[1])*(xx-c0[0])+(c0[0]-b0[0])*(yy-c0[1]))/den;v=((c0[1]-a0[1])*(xx-c0[0])+(a0[0]-c0[0])*(yy-c0[1]))/den;ww=1-u-v
+  keep=(u>=-.01)&(v>=-.01)&(ww>=-.01);blend=np.where(keep,np.clip(u*vals[0]+v*vals[1]+ww*vals[2],0,1),0)
+  image[y0:y1+1,x0:x1+1]=np.maximum(image[y0:y1+1,x0:x1+1],blend)
+ mask=Image.fromarray((image*255).astype(np.uint8),"L").filter(ImageFilter.GaussianBlur(3.5))
+ a=np.array(base).astype(np.float32);m=np.array(mask).astype(np.float32)/255
+ rr=np.random.default_rng(p["seed"]);noise=rr.random(m.shape);m*=.48+.52*noise
  tint=np.array([104,101,97] if p["elder"] else [34,24,19])
  a=a*(1-m[:,:,None])+tint*m[:,:,None]
  f=TEX/(p["id"]+"_beard_skin.jpg");Image.fromarray(np.clip(a,0,255).astype(np.uint8)).save(f,quality=96);set_tex(body,f)
+
+def prescription_glasses(rig,ident):
+ eye=next(o for o in bpy.context.scene.objects if o.name.endswith("_Eyes"))
+ vs=[v.co.copy() for v in eye.data.vertices];front=min(v.y for v in vs)
+ centers=[sum((v for v in vs if v.x*s>0),Vector())/len([v for v in vs if v.x*s>0]) for s in (-1,1)]
+ mat=material(ident+"_prescription_frame",(.018,.012,.009),.3,.3)
+ for c in centers:
+  rx=abs(c.x)*.76;rz=rx*.67;yy=front-.018
+  pts=[]
+  for q in np.linspace(0,2*math.pi,36,endpoint=False):
+   x=math.copysign(abs(math.cos(q))**.7,math.cos(q));z=math.copysign(abs(math.sin(q))**.7,math.sin(q));pts.append((c.x+rx*x,yy+.003*x*x,c.z+rz*z))
+  curve_mesh(ident+"_glasses_rim",pts,.0018,mat,rig,True)
+  side=1 if c.x>0 else -1
+  curve_mesh(ident+"_glasses_temple",[(c.x+side*rx,yy,c.z),(side*.079,yy+.04,c.z+.004),(side*.081,yy+.11,c.z-.006)],.0018,mat,rig)
+ g=abs(centers[0].x)*.24
+ curve_mesh(ident+"_glasses_bridge",[(-g,front-.018,centers[0].z+.003),(0,front-.022,centers[0].z+.006),(g,front-.018,centers[1].z+.003)],.0016,mat,rig)
 
 def npc_accessories(body,rig,ident,p):
  if p["sex"]=="female":
@@ -321,6 +370,7 @@ def npc_accessories(body,rig,ident,p):
   if p["style"]=="headwrap":headgear(rig,ident,"cap",p["color"])
  # Actual distinct age-appropriate skin textures, preserve body source volume.
  facial_hair(body,rig,p)
+ if p.get("role") in ("doctor","teacher") or p["identity"]=="NPC-E08":prescription_glasses(rig,ident)
  mat=body.data.materials[0];bs=mat.node_tree.nodes.get("Principled BSDF")
  bs.inputs["Roughness"].default_value=.49 if p["elder"] else .44
 create("NPC","A")
