@@ -33,3 +33,7 @@ Read full original record, establish canonical mapping and function/era/biome/ge
 ## New planning sources
 
 Preserve exact originals, byte lengths and SHA-256, avoid duplicates, record any quarantined conflicts; use subsystem-specific files not the huge master plan. Add all new file paths and intended later use to root INSTRUCTIONS.md; update relevant canonical registry/overlap/routing index. New IDs must not renumber old ones. Crosswalk shared entities rather than double-counting them. Use separate notes for draft, approved, implemented, verified, blocked. No game code or assets until explicit authorization.
+
+## 2026-12-30 • Live placement regression
+
+Branch `fix/live-placement-tile-quote`, commit `03358ee6`. Updated `world_generation/game/tests/verify_real_live_placement_touch.gd` to derive expected tile coordinates from the camera, wait for the requested rotation and retain both marker assertions. No gameplay change. Source readback passed. Main job 163084157443 failed four waits before this change. Recheck normal and slow frames in Godot 4.8. Branch pushes do not trigger main CI.
