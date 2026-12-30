@@ -239,8 +239,12 @@ func run()->void:
 	browser.all_plans.button_pressed=true
 	browser.all_plans.pressed.emit()
 	browser.open_category("All")
-	var plan_ids:Array=browser.matches.map(func(d):return d.id)
+	var plan_ids:Array=browser.matches.filter(func(d):return not d.has("cell")).map(func(d):return d.id)
 	check(plan_ids.size()==scene.workshop.construction.definitions().size() and scene.workshop.construction.definitions().all(func(d):return d.id in plan_ids),"All plans covers every construction definition")
+	var unique_cards:Dictionary={}
+	for card in browser.matches:unique_cards[card.id]=true
+	check(unique_cards.size()==browser.matches.size() and unique_cards.size()>=2358,"Building and infrastructure references included once")
+	print("ALL_PLANS cards=",unique_cards.size()," construction=",plan_ids.size())
 	var clinic_index:=plan_ids.find("BLD-910003")
 	if clinic_index>=0:browser._select(clinic_index)
 	check(clinic_index>=0 and browser.preview.disabled and browser.info.text.contains("Novice Medicine"),"Locked clinic has a named research requirement and cannot be placed")
