@@ -57,3 +57,7 @@ Started [coding and independent CI run 55](https://github.com/MrRedhood/OriginFa
 ## 2026-12-30 • Full-game research and placement checkpoint
 
 [Run 57](https://github.com/MrRedhood/OriginFall/actions/runs/52701636627) passed after restoring Godot import omitted in focused run 56. Calendar fixture 376/376, full V2 game entry 177/177, live placement touch 16/16. V2 reported 750 construction definitions, 707 gated buildings, 80 research families and 20 branches. The smaller calendar fixture reports 69 families, 15 branches, 103 gates, 520 linked recipes and 36 grants. Keep these scopes separate. Production workflow restored unchanged.
+
+## 2026-12-30 • V2 link audit
+
+Added distinct grant and recipe counts plus building-to-family ownership verification in `world_generation/game/tests/verify_virtual_game_entry.gd`. Reports starter entries separately. Validate via the staged V2 entry test.
