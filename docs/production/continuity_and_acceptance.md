@@ -97,3 +97,7 @@ Owner clarified that only citizens may capture and bring animals home. Scouting 
 ## 2026-12-30 • Citizen pasture expeditions
 
 Selected-cell search now requires a completed pen. A free named adult searches the chosen wilderness cell, captures a suitable animal on a later shift and escorts it back on a third shift. Live count stays zero until delivery. Trip stored with the session. One active expedition, sampled 1.5 km dry route and 14-day interruption timeout. No automatic search or direct player capture. Validation pending.
+
+## 2026-12-30 • Remaining exterior index
+
+All plans now includes view-only building, facility, household, water, lighting and infrastructure profiles after registered plans. Reuses the validated guide index and virtualized card window. No fabricated functions for models lacking construction definitions. Added tests for unique coverage and the citizen expedition sequence.
