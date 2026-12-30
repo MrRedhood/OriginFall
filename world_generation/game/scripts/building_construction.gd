@@ -8,6 +8,7 @@ const MATERIAL_PLAN_SAVE_SCHEMA := 4 # only used if an explicit alternative exis
 const TILE_SAVE_SCHEMA:=5
 const Tiles=preload("res://game/scripts/construction_tiles.gd")
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
+const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
 const CARDINAL_ORIENTATIONS := [0,90,180,270]
 const MAX_INSTANCES := 1024
 const SphereWorld=preload("res://planet_world.gd")
@@ -225,7 +226,9 @@ func _valid_def(r:Dictionary,production)->bool:
 		if r!=Footpath.definition_for(id):return false
 	elif Plots.is_plot(id):
 		if r!=Plots.base_definition(id):return false
-	elif bool(r.get("procedural_plot",false)) or bool(r.get("procedural_path",false)) or not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
+	elif SafetyBuildings.has(id):
+		if r!=SafetyBuildings.definition(id):return false
+	elif bool(r.get("procedural_safety",false)) or bool(r.get("procedural_plot",false)) or bool(r.get("procedural_path",false)) or not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
 	if not r.get("mesh_roles",null) is Dictionary:return false
 	var operation_blockers = r.get("operation_blockers",[])
 	if not operation_blockers is Array or operation_blockers.size()>16:return false

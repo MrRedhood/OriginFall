@@ -99,6 +99,7 @@ static func v1_index()->Dictionary:
 	return _v1_index
 
 const LivestockPlots=preload("res://game/scripts/livestock_plot_catalog.gd")
+const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
 static var _plot_cards:Dictionary={}
 static func plot_picture(id:String)->Texture2D:
 	if not LivestockPlots.is_plot(id):return null
@@ -110,7 +111,16 @@ static func plot_picture(id:String)->Texture2D:
 		var image:=Image.new()
 		if image.load_svg_from_string(svg)==OK:_plot_cards[id]=ImageTexture.create_from_image(image)
 	return _plot_cards.get(id,null)
+static func safety_picture(id:String)->Texture2D:
+	if not SafetyBuildings.has(id):return null
+	if not _plot_cards.has(id):
+		var building:String="<path d='M48 82V40h32v42M43 37h42v7H43zM48 82h32v10H48zM47 12h34v8H47zM50 20v17M78 20v17' fill='#96734b' stroke='#503d2c' stroke-width='3'/>" if id==SafetyBuildings.WATCH else "<path fill='#cec5af' stroke='#61685e' stroke-width='3' d='M15 87V43h98v44z'/><path fill='#365d5c' d='M11 37h106v9H11zM54 58h20v29H54zM28 56h17v16H28zM83 56h17v16H83z'/><path fill='#b8a361' d='M57 46h14v9l-7 5-7-5z'/>"
+		var image:=Image.new()
+		var svg:="<svg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'><rect width='128' height='128' rx='12' fill='#ece7d2'/><ellipse cx='64' cy='92' rx='53' ry='15' fill='#a6aa92'/>"+building+"</svg>"
+		if image.load_svg_from_string(svg)==OK:_plot_cards[id]=ImageTexture.create_from_image(image)
+	return _plot_cards.get(id,null)
 static func v1_picture(id:String)->Texture2D:
+	if SafetyBuildings.has(id):return safety_picture(id)
 	if LivestockPlots.is_plot(id):return plot_picture(id)
 	var doc:=v1_index()
 	if not doc.get("cards",{}).has(id):return null
@@ -124,6 +134,7 @@ static func v1_picture(id:String)->Texture2D:
 	return region
 
 static func picture(id:String)->Texture2D:
+	if SafetyBuildings.has(id):return safety_picture(id)
 	if LivestockPlots.is_plot(id):return plot_picture(id)
 	if id=="BLD-920001":return icon("Path")
 	if id=="BLD-000038":
@@ -146,7 +157,7 @@ static func category(d:Dictionary)->String:
 		"shelter":return "Homes"
 		"storage":return "Stores"
 		"livestock","farm":return "Food"
-		"sanitation","civic":return "Services"
+		"sanitation","civic","safety":return "Services"
 		"water":return "Water"
 		"path","road":return "Roads"
 	for word in ["pasture","farm","orchard","livestock","animal pen","barn","crop","fish","smok","grain","oil","bread","ferment","starch","sugar","spice","jam","pasta","dairy","coffee","cocoa","food","butter","cheese","grinding mill","baking","gathering"]:

@@ -7,6 +7,7 @@ const EarlyWorkplaces=preload("res://game/scripts/early_workplace_catalog.gd")
 const RiverWorkplace=preload("res://game/scripts/river_workplace_catalog.gd")
 const Campus = preload("res://game/scripts/campus_catalog.gd")
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
+const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
 const Footpath = preload("res://game/scripts/pedestrian_path_catalog.gd")
 const Beacon = preload("res://game/scripts/campus_beacon.gd")
 const MAX_VISIBLE:=48
@@ -137,7 +138,11 @@ func bind_source(source)->bool:
 			if d.get("procedural_plot")!=true or d.pack_file!="" or d.state_mesh_proxy!=true or d.mesh_roles!={"complete":"","near":"","far":"","construction":"","damaged":""}:return false
 			definitions[id]={"id":id,"procedural_plot":true,"pack_file":"","mesh_roles":{},"state_mesh_proxy":true}
 			continue
-		if d.get("procedural_path",false) or d.get("procedural_plot",false):return false
+		if SafetyBuildings.has(id):
+			if d.get("procedural_safety")!=true or d.pack_file!="" or d.state_mesh_proxy!=true or d.mesh_roles!={"complete":"","near":"","far":"","construction":"","damaged":""}:return false
+			definitions[id]={"id":id,"procedural_safety":true,"pack_file":"","mesh_roles":{},"state_mesh_proxy":true}
+			continue
+		if d.get("procedural_path",false) or d.get("procedural_plot",false) or d.get("procedural_safety",false):return false
 		if d.has("archetype_id"):
 			var approved:Dictionary=v1_definitions.get(id,{})
 			if approved.is_empty() or d.archetype_id!=approved.archetype_id or d.pack_file!=approved.pack_file or d.mesh_roles!=approved.mesh_roles or d.state_mesh_proxy!=bool(approved.get("state_mesh_proxy",false)):return false
@@ -454,6 +459,13 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		wanted[key]=true
 		var pos:=Vector3(float(row.position[0]),float(row.position[1]),float(row.position[2]))
 		var yaw:float=-deg_to_rad(float(row.orientation_deg))
+		if SafetyBuildings.has(str(row.definition_id)):
+			var mesh:=SafetyBuildings.mesh(str(row.definition_id))
+			if mesh==null:unresolved+=1;continue
+			var asset_id:=str(row.definition_id)+"_safety"
+			if _eligible_for_batch(row,d,state):_store_batch(key,mesh,asset_id,"procedural_safety",str(d.id),pos,yaw,state)
+			else:_individual(key,mesh,str(d.id),pos,yaw,state,row);_last[key]=asset_id
+			continue
 		if Plots.is_plot(str(row.definition_id)):
 			var signature:=[row.definition_id,row.plot_width,row.plot_depth,row.plot_surface]
 			var mesh:Mesh=null
@@ -538,6 +550,7 @@ func inspection_candidates()->Array:
 func preview_mesh(id:String)->Mesh:
 	if not _visual_defs.has(id) or Footpath.is_route(id):return null
 	if Plots.is_plot(id):return Plots.mesh(id,Plots.minimum(id),Plots.minimum(id))
+	if SafetyBuildings.has(id):return SafetyBuildings.mesh(id)
 	var d:Dictionary=_visual_defs[id]
 	var pack:String=d.pack_file
 	if not _cache.has(pack):

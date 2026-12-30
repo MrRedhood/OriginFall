@@ -137,6 +137,7 @@ static func profile_text(profile:Dictionary)->String:
 		_line(lines,"Verified building role",str(plan.get("role","")).replace("_"," "))
 		if not rule.is_empty():_line(lines,"Site requirements","%s • maximum slope %s°"%[rule,str(plan.get("max_slope_deg",0))])
 		if str(plan.get("role",""))=="shelter":_line(lines,"Housing capacity",str(plan.get("capacity",0))+" residents")
+		if str(plan.get("role",""))=="safety":_line(lines,"Safety staffing capacity",str(plan.get("capacity",0))+" staff")
 		if not plan.get("techs",[]).is_empty():_line(lines,"Required knowledge",", ".join(plan.techs))
 		if not plan.get("workstation_tags",[]).is_empty():_line(lines,"Workstation capabilities",", ".join(plan.workstation_tags))
 		for stage in plan.stages:

@@ -13,7 +13,7 @@ const TIER_YEARS:={"starter":35,"elementary":30,"high":25,"university":15}
 const TIER_LABELS:={"starter":"Starter school","elementary":"Elementary school","high":"High school / academy","university":"University"}
 const DAYS_PER_YEAR:=365
 const StockGroups=preload("res://game/scripts/settlement_stock_categories.gd")
-const SPECIAL:={"BLD-910003":"medicine_novice","BLD-000116":"medicine_novice","BLD-910009":"medicine_intermediate","PBL-000039":"medicine_advanced","PBL-000040":"medicine_advanced","PBL-000045":"education_school","BLD-910001":"education_advanced","BLD-910011":"education_advanced","BLD-910015":"education_university","BLD-000928":"education_university","BLD-000929":"education_university","PBL-000115":"agriculture_basic","PBL-000114":"agriculture_irrigated","PBL-000113":"agriculture_irrigated","PBL-000208":"agriculture_specialized","PBL-000209":"agriculture_specialized","PBL-000119":"agriculture_specialized"}
+const SPECIAL:={"BLD-910003":"medicine_novice","BLD-000116":"medicine_novice","BLD-910009":"medicine_intermediate","PBL-000039":"medicine_advanced","PBL-000040":"medicine_advanced","PBL-000045":"education_school","BLD-910001":"education_advanced","BLD-910011":"education_advanced","BLD-910015":"education_university","BLD-000928":"education_university","BLD-000929":"education_university","PBL-000115":"agriculture_basic","PBL-000114":"agriculture_irrigated","PBL-000113":"agriculture_irrigated","PBL-000208":"agriculture_specialized","PBL-000209":"agriculture_specialized","PBL-000119":"agriculture_specialized","BLD-000036":"safety_watch","BLD-920010":"safety_police"}
 const LEGACY_MAX_DAILY:=24
 var nodes:Dictionary={}
 var gates:Dictionary={}
@@ -77,6 +77,11 @@ func bind(owner,catalog,base:Array)->void:
 		var method:=_node("animal_processing","Animal Processing Methods",ages.find("Neolithic"),3)
 		method.methods=["Specialist fat, bone and sinew recovery at a Smoke-Curing Hut; owned stone blanks required.","Feather collection after Bronze Age with an operational Felt-Making Workshop and owned stone blank."]
 		_tag(method,"Animals");_tag(method,"Tools");_tag(method,"Materials");_tag(method,"Clothes")
+	if not owner.definition("BLD-000036").is_empty():
+		var watch:=_node("safety_watch","Community Safety & Watch",ages.find("Neolithic"),3)
+		watch.methods=["Staffed watchtower, organized watch officers and stronger theft prevention."]
+		var police:=_node("safety_police","Police & Public Safety",ages.find("Classical"),5,"safety_watch")
+		police.methods=["Operational police station, police-officer duty, stronger deterrence and stolen stock recovery."]
 	if not owner.definition("PBL-000115").is_empty():
 		_node("agriculture_basic","Field Cultivation Methods",ages.find("Neolithic"),3)
 		_node("agriculture_irrigated","Irrigated Crop Methods",ages.find("Neolithic"),3,"agriculture_basic")
@@ -128,6 +133,7 @@ func bind(owner,catalog,base:Array)->void:
 		var row:Dictionary=nodes[id]
 		if id.begins_with("medicine_"):_tag(row,"Medical")
 		if id.begins_with("education_"):_tag(row,"Education")
+		if id.begins_with("safety_"):_tag(row,"Safety");_tag(row,"People")
 		if id.begins_with("agriculture_"):
 			_tag(row,"Plants");_tag(row,"Food")
 			if id=="agriculture_specialized":_tag(row,"Materials");_tag(row,"Clothes")

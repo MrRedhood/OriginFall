@@ -4,6 +4,7 @@ extends RefCounted
 ## This is a projection, not a second simulation or resource ledger.
 const API_VERSION:=1
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
+const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const MAX_VISIBLE:=48
 const MAX_DISTANCE_M:=2000.0
@@ -38,6 +39,7 @@ func visual_catalog()->Dictionary:
 		var entry:={"id":str(d.id),"pack_file":str(d.pack_file),"mesh_roles":roles,"state_mesh_proxy":bool(d.get("state_mesh_proxy",false))}
 		if Footpath.is_route(str(d.id)):entry["procedural_path"]=true
 		if Plots.is_plot(str(d.id)):entry["procedural_plot"]=true
+		if SafetyBuildings.has(str(d.id)):entry["procedural_safety"]=true
 		if d.has("archetype_id"):entry["archetype_id"]=str(d.archetype_id)
 		defs.append(entry)
 	return {"ok":true,"version":API_VERSION,"world_seed":str(world.world_seed),"definitions":defs}

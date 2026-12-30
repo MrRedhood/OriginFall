@@ -1336,7 +1336,14 @@ func _visible_region_status()->String:
 	var ledger:Dictionary=virtual_regions.region_snapshot(r)
 	var authority:Dictionary=virtual_regions.metrics()
 	var history:="No registered regional population or economic balances." if ledger.is_empty() else "%d registered residents • %d resource balances"%( [int(ledger.get("population",0)),ledger.get("stocks",{}).size()] )
-	return "Region %d of %d • 10 × 10 km\n%s • mean elevation %.0f m • %.1f°C • rainfall %.1f mm/day\nTerrain/climate: five sampled locations, not full survey.\n%s\nRegional equation clock: day %d • %d recorded regions • %d coarse-owned • render window %d km."%[int(address.region_id)+1,int(authority.addressable_regions),regional.dominant_biome,float(regional.mean_elevation_m),float(regional.mean_temperature_c),float(regional.mean_rain_mm_day),history,int(authority.day),int(authority.regions),int(authority.coarse_regions),render_window_km]
+	var summary:="Region %d of %d • 10 × 10 km\n%s • mean elevation %.0f m • %.1f°C • rainfall %.1f mm/day\nTerrain/climate: five sampled locations, not full survey.\n%s\nRegional equation clock: day %d • %d recorded regions • %d coarse-owned • render window %d km."%[int(address.region_id)+1,int(authority.addressable_regions),regional.dominant_biome,float(regional.mean_elevation_m),float(regional.mean_temperature_c),float(regional.mean_rain_mm_day),history,int(authority.day),int(authority.regions),int(authority.coarse_regions),render_window_km]
+	if workshop!=null and workshop.safety!=null:
+		var security:Dictionary=workshop.safety.view()
+		summary+="\n\nPublic safety • last completed day %d\n%d guards · %d watch guards · %d police officers\nTheft risk: %.1f%% per opportunity · %d prevented · %d cases recovered"%[int(security.day),int(security.guard_count),int(security.watch_count),int(security.police_count),float(security.risk_permille)/10,int(security.prevented),int(security.recovered)]
+		var missing:PackedStringArray=[]
+		for id in security.missing_stock:missing.append("%s %d"%[workshop.catalog.resource_name(str(id)),int(security.missing_stock[id])])
+		if not missing.is_empty():summary+="\nMissing stock held in theft escrow: "+", ".join(missing)
+	return summary
 
 func _inspect_candidates()->Array:
 	var candidates:Array=[]
@@ -1371,6 +1378,13 @@ func inspect_screen(pos:Vector2)->Dictionary:
 		if profile_catalog.definition(asset).is_empty():asset=str(hit.get("adult",asset))
 	elif hit.kind=="citizen":
 		observed=hit.get("observed",{}).duplicate(true)
+		if workshop!=null and workshop.safety!=null:
+			var duty:String=workshop.safety.last_profession(str(hit.id))
+			if not duty.is_empty():observed["Last recorded safety duty"]=duty
+		if workshop!=null and workshop.survival!=null:
+			var st:Dictionary=workshop.survival.states.get(str(hit.id),{})
+			if not st.is_empty():
+				observed["Hunger deficit"]=int(st.hunger);observed["Water deficit"]=int(st.thirst);observed["Wellbeing"]=int(st.wellbeing);observed["Work status"]="Withholding labor" if st.withholding else "Available for work"
 	elif hit.kind=="building" and workshop!=null:
 		var state:Dictionary=workshop.construction.progress(hit.id)
 		observed={"Construction status":state.get("status","unknown"),"Current stage":state.get("stage_name",""),"Labor":"%d / %d"%[int(state.get("labor_done",0)),int(state.get("labor_total",0))],"Condition":"%.1f%%"%float(state.get("condition_percent",0))}
@@ -1764,9 +1778,15 @@ func _city_journal_tick()->void:
 		var prior_day:int=city_journal.last_day
 		if workshop.survival!=null:
 			for event in workshop.survival.report_since(prior_day):
-				city_journal.record(int(event.day),str(event.text),"event")
+				var caption:String=str(event.text)
+				if event.has("entity_id") and event.get("profession","")=="" and workshop.safety!=null:
+					var profession:String=workshop.safety.last_profession(str(event.entity_id))
+					if not profession.is_empty():caption="%s (last duty: %s) died: %s."%[event.name,profession,event.cause]
+				city_journal.record(int(event.day),caption,"event")
 			if workshop.extinct():
 				city_journal.record(d,"Settlement ended: no living citizens remain.","event");living.game_speed=0.0
+		if workshop.safety!=null:
+			for event in workshop.safety.report_since(prior_day):city_journal.record(int(event.day),str(event.text),"event")
 		if workshop.gathering!=null:
 			var ecology=workshop.gathering.ecology
 			for hunt in ecology.hunting_state.records.values():
@@ -1952,6 +1972,9 @@ func _process_workshop()->void:
 		workshop_status.text="Manual workshop  •  Day %d  •  %d buildings"%[workshop.construction.current_day(),workshop.construction.instance_count()]
 		if workshop.camp!=null:
 			workshop_status.text="%s  •  %d settlers  •  %d buildings"%[workshop.current_era(),workshop.living_population(),workshop.camp.completed]
+		if workshop.safety!=null:
+			var safety_staff:int=workshop.safety.staff_count()
+			workshop_status.text+="  •  %d last-day safety staff"%safety_staff
 		if auto_graphics.enabled():workshop_status.text+="  •  "+auto_graphics.label()
 	if not pending_gather.is_empty() and living._at_boundary() and workshop.synchronized(d):
 		var request:=pending_gather;pending_gather={}

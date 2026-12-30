@@ -198,6 +198,10 @@ func run()->void:
 	var all_homes:bool=not scene.build_catalog.matches.is_empty()
 	for d in scene.build_catalog.matches:all_homes=all_homes and preload("res://game/ui/colony_art.gd").category(d)=="Homes"
 	check(all_homes,"Only housing blueprints in home category")
+	scene.build_catalog.open_category("Services")
+	var services:Array=scene.build_catalog.matches.map(func(d):return d.id)
+	check("BLD-000036" in services and "BLD-920010" in services,"Watchtower and police station present in Services")
+	check(scene.workshop.research.locked_building("BLD-000036")=="Community Safety & Watch" and scene.workshop.research.locked_building("BLD-920010")=="Police & Public Safety","Safety buildings locked by actual research families")
 	var food_button:Button=hud._city_categories[1]
 	var food_point:=preload("res://game/scripts/physical_screen_geometry.gd").point(food_button,food_button.size*.5)
 	for down in [true,false]:
@@ -334,6 +338,8 @@ func run()->void:
 	var before_stock:Dictionary=scene.workshop.production.inventory_snapshot()
 	var before:Dictionary=scene.snapshot_metrics()
 	check(before.detailed_chunks<=25 and before.coarse_loaded==36 and before.render_window_km==12,"benchmark actual chunk counters")
+	check(scene.workshop.safety.view().guard_count==2 and scene.workshop.safety.view().police_count==0,"Actual starting day has two guards and no unresearched police")
+	check(scene._visible_region_status().contains("Public safety") and scene.workshop.safety.view().risk_permille<350,"World status displays staffing and actual theft deterrence")
 	scene._queue_world_save()
 	var path:="user://originfall_world_%s.json"%SEED
 	check(await wait_for(func():return FileAccess.file_exists(path) and scene.workshop_save=="",60000),"actual atomic game save")
@@ -445,7 +451,7 @@ func run()->void:
 				check(await wait_for(func():return reopened.workshop_save=="",30000),"Extinct world saved")
 				var final_save:=Workshop._read_verified_payload(path)
 				var final_restored:Dictionary=reopened.workshop._restore_validated(final_save.data) if final_save.code=="payload" else {}
-				check(not final_restored.is_empty() and final_restored.survival.living_count()==0 and final_restored.construction.crew_capacity()==0,"Death state remains exact through actual checksummed save restoration")
+				check(not final_restored.is_empty() and final_restored.survival.living_count()==0 and final_restored.construction.crew_capacity()==0 and final_restored.safety.last_day==reopened._current_game_day(),"Death and safety state remain exact through actual checksummed save restoration")
 
 	if ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1":
 		# A checksummed legacy metadata fixture must be protected, not
