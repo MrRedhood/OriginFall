@@ -1,0 +1,1897 @@
+{
+  "parent_visual_id": "BLD-000818",
+  "first_person_variant_id": "BLD-000818_FP_PILOT",
+  "state": "functional art pilot, not game integrated",
+  "existing_nominal_footprint_m": [
+    29.0,
+    24.0
+  ],
+  "entry_m": [
+    -6.65,
+    -2.15,
+    0.115
+  ],
+  "accessible_floors": [
+    0
+  ],
+  "locked_upper_envelopes": [],
+  "rooms": {
+    "MainHall": [
+      -6.65,
+      1.0
+    ],
+    "Waiting": [
+      -8.95,
+      0.5
+    ],
+    "Consultation": [
+      -8.85,
+      5.2
+    ],
+    "Exam": [
+      -4.5,
+      0.7
+    ],
+    "Observation": [
+      -4.5,
+      5.0
+    ],
+    "AnnexEntry": [
+      7.0,
+      -0.7
+    ],
+    "PlayLearning": [
+      7.0,
+      2.7
+    ],
+    "Courtyard": [
+      0.0,
+      -3.6
+    ]
+  },
+  "portals": [
+    {
+      "name": "Pediatric clinic entry0",
+      "position": [
+        -6.65,
+        -1.7,
+        0.08
+      ],
+      "width": 2.0,
+      "height": 2.15
+    },
+    {
+      "name": "Clinical room access0",
+      "position": [
+        -8.0,
+        0.45,
+        0.08
+      ],
+      "width": 1.6,
+      "height": 2.15
+    },
+    {
+      "name": "Clinical room access1",
+      "position": [
+        -8.0,
+        4.875,
+        0.08
+      ],
+      "width": 1.5500000000000007,
+      "height": 2.15
+    },
+    {
+      "name": "Clinical room access0",
+      "position": [
+        -5.3,
+        0.45,
+        0.08
+      ],
+      "width": 1.6,
+      "height": 2.15
+    },
+    {
+      "name": "Clinical room access1",
+      "position": [
+        -5.3,
+        4.875,
+        0.08
+      ],
+      "width": 1.5500000000000007,
+      "height": 2.15
+    },
+    {
+      "name": "Annex open doorway",
+      "position": [
+        6.999999999999999,
+        -1.3732345160204849,
+        0.115
+      ],
+      "width": 1.8,
+      "height": 2.24
+    }
+  ],
+  "collision_aabbs": [
+    {
+      "name": "Pediatric clinic courtyard",
+      "zone": "Ground",
+      "center": [
+        0.0,
+        0.0,
+        0.0275
+      ],
+      "size": [
+        29.0,
+        24.0,
+        0.055
+      ]
+    },
+    {
+      "name": "Main clinical floor",
+      "zone": "Ground",
+      "center": [
+        -6.55,
+        2.775,
+        0.0575
+      ],
+      "size": [
+        11.9,
+        8.95,
+        0.115
+      ]
+    },
+    {
+      "name": "Pediatric clinic front glazing_Solid",
+      "zone": "Exterior",
+      "center": [
+        -12.24,
+        -1.7,
+        1.73
+      ],
+      "size": [
+        0.5199999999999996,
+        0.27,
+        3.3
+      ]
+    },
+    {
+      "name": "Pediatric clinic front glazing_Sill",
+      "zone": "Exterior",
+      "center": [
+        -10.145,
+        -1.7,
+        0.47000000000000003
+      ],
+      "size": [
+        3.67,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Pediatric clinic front glazing_Header",
+      "zone": "Exterior",
+      "center": [
+        -10.145,
+        -1.7,
+        2.91
+      ],
+      "size": [
+        3.67,
+        0.27,
+        0.94
+      ]
+    },
+    {
+      "name": "Pediatric clinic front glazing_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        -8.05,
+        -1.7,
+        1.73
+      ],
+      "size": [
+        0.5200000000000005,
+        0.27,
+        3.3
+      ]
+    },
+    {
+      "name": "Pediatric clinic front glazing_Solid",
+      "zone": "Exterior",
+      "center": [
+        -5.25,
+        -1.7,
+        1.73
+      ],
+      "size": [
+        0.5200000000000005,
+        0.27,
+        3.3
+      ]
+    },
+    {
+      "name": "Pediatric clinic front glazing_Sill",
+      "zone": "Exterior",
+      "center": [
+        -3.0549999999999997,
+        -1.7,
+        0.47000000000000003
+      ],
+      "size": [
+        3.8700000000000006,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Pediatric clinic front glazing_Header",
+      "zone": "Exterior",
+      "center": [
+        -3.0549999999999997,
+        -1.7,
+        2.91
+      ],
+      "size": [
+        3.8700000000000006,
+        0.27,
+        0.94
+      ]
+    },
+    {
+      "name": "Pediatric clinic front glazing_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        -0.8599999999999999,
+        -1.7,
+        1.73
+      ],
+      "size": [
+        0.5199999999999997,
+        0.27,
+        3.3
+      ]
+    },
+    {
+      "name": "Pediatric clinic entry_Wall0",
+      "zone": "Exterior",
+      "center": [
+        -7.720000000000001,
+        -1.7,
+        1.73
+      ],
+      "size": [
+        0.13999999999999968,
+        0.27,
+        3.3
+      ]
+    },
+    {
+      "name": "Pediatric clinic entry_Lintel0",
+      "zone": "Exterior",
+      "center": [
+        -6.65,
+        -1.7,
+        2.8049999999999997
+      ],
+      "size": [
+        2.0,
+        0.27,
+        1.15
+      ]
+    },
+    {
+      "name": "Pediatric clinic entry_WallEnd",
+      "zone": "Exterior",
+      "center": [
+        -5.58,
+        -1.7,
+        1.73
+      ],
+      "size": [
+        0.13999999999999968,
+        0.27,
+        3.3
+      ]
+    },
+    {
+      "name": "Pediatric clinic rear_Solid",
+      "zone": "Exterior",
+      "center": [
+        -12.24,
+        7.25,
+        1.73
+      ],
+      "size": [
+        0.5199999999999996,
+        0.27,
+        3.3
+      ]
+    },
+    {
+      "name": "Pediatric clinic rear_Sill",
+      "zone": "Exterior",
+      "center": [
+        -10.516666666666666,
+        7.25,
+        0.47000000000000003
+      ],
+      "size": [
+        2.9266666666666676,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Pediatric clinic rear_Header",
+      "zone": "Exterior",
+      "center": [
+        -10.516666666666666,
+        7.25,
+        2.91
+      ],
+      "size": [
+        2.9266666666666676,
+        0.27,
+        0.94
+      ]
+    },
+    {
+      "name": "Pediatric clinic rear_Solid",
+      "zone": "Exterior",
+      "center": [
+        -8.533333333333333,
+        7.25,
+        1.73
+      ],
+      "size": [
+        1.0399999999999991,
+        0.27,
+        3.3
+      ]
+    },
+    {
+      "name": "Pediatric clinic rear_Sill",
+      "zone": "Exterior",
+      "center": [
+        -6.55,
+        7.25,
+        0.47000000000000003
+      ],
+      "size": [
+        2.9266666666666676,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Pediatric clinic rear_Header",
+      "zone": "Exterior",
+      "center": [
+        -6.55,
+        7.25,
+        2.91
+      ],
+      "size": [
+        2.9266666666666676,
+        0.27,
+        0.94
+      ]
+    },
+    {
+      "name": "Pediatric clinic rear_Solid",
+      "zone": "Exterior",
+      "center": [
+        -4.566666666666666,
+        7.25,
+        1.73
+      ],
+      "size": [
+        1.0399999999999991,
+        0.27,
+        3.3
+      ]
+    },
+    {
+      "name": "Pediatric clinic rear_Sill",
+      "zone": "Exterior",
+      "center": [
+        -2.583333333333333,
+        7.25,
+        0.47000000000000003
+      ],
+      "size": [
+        2.926666666666667,
+        0.27,
+        0.78
+      ]
+    },
+    {
+      "name": "Pediatric clinic rear_Header",
+      "zone": "Exterior",
+      "center": [
+        -2.583333333333333,
+        7.25,
+        2.91
+      ],
+      "size": [
+        2.926666666666667,
+        0.27,
+        0.94
+      ]
+    },
+    {
+      "name": "Pediatric clinic rear_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        -0.8599999999999999,
+        7.25,
+        1.73
+      ],
+      "size": [
+        0.5199999999999997,
+        0.27,
+        3.3
+      ]
+    },
+    {
+      "name": "Pediatric clinic end_Solid",
+      "zone": "Exterior",
+      "center": [
+        -12.5,
+        -1.44,
+        1.73
+      ],
+      "size": [
+        0.27,
+        0.52,
+        3.3
+      ]
+    },
+    {
+      "name": "Pediatric clinic end_Sill",
+      "zone": "Exterior",
+      "center": [
+        -12.5,
+        0.5374999999999998,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        3.4349999999999996,
+        0.78
+      ]
+    },
+    {
+      "name": "Pediatric clinic end_Header",
+      "zone": "Exterior",
+      "center": [
+        -12.5,
+        0.5374999999999998,
+        2.91
+      ],
+      "size": [
+        0.27,
+        3.4349999999999996,
+        0.94
+      ]
+    },
+    {
+      "name": "Pediatric clinic end_Solid",
+      "zone": "Exterior",
+      "center": [
+        -12.5,
+        2.7749999999999995,
+        1.73
+      ],
+      "size": [
+        0.27,
+        1.04,
+        3.3
+      ]
+    },
+    {
+      "name": "Pediatric clinic end_Sill",
+      "zone": "Exterior",
+      "center": [
+        -12.5,
+        5.012499999999999,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        3.434999999999999,
+        0.78
+      ]
+    },
+    {
+      "name": "Pediatric clinic end_Header",
+      "zone": "Exterior",
+      "center": [
+        -12.5,
+        5.012499999999999,
+        2.91
+      ],
+      "size": [
+        0.27,
+        3.434999999999999,
+        0.94
+      ]
+    },
+    {
+      "name": "Pediatric clinic end_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        -12.5,
+        6.989999999999999,
+        1.73
+      ],
+      "size": [
+        0.27,
+        0.5200000000000014,
+        3.3
+      ]
+    },
+    {
+      "name": "Pediatric clinic end_Solid",
+      "zone": "Exterior",
+      "center": [
+        -0.6,
+        -1.44,
+        1.73
+      ],
+      "size": [
+        0.27,
+        0.52,
+        3.3
+      ]
+    },
+    {
+      "name": "Pediatric clinic end_Sill",
+      "zone": "Exterior",
+      "center": [
+        -0.6,
+        0.5374999999999998,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        3.4349999999999996,
+        0.78
+      ]
+    },
+    {
+      "name": "Pediatric clinic end_Header",
+      "zone": "Exterior",
+      "center": [
+        -0.6,
+        0.5374999999999998,
+        2.91
+      ],
+      "size": [
+        0.27,
+        3.4349999999999996,
+        0.94
+      ]
+    },
+    {
+      "name": "Pediatric clinic end_Solid",
+      "zone": "Exterior",
+      "center": [
+        -0.6,
+        2.7749999999999995,
+        1.73
+      ],
+      "size": [
+        0.27,
+        1.04,
+        3.3
+      ]
+    },
+    {
+      "name": "Pediatric clinic end_Sill",
+      "zone": "Exterior",
+      "center": [
+        -0.6,
+        5.012499999999999,
+        0.47000000000000003
+      ],
+      "size": [
+        0.27,
+        3.434999999999999,
+        0.78
+      ]
+    },
+    {
+      "name": "Pediatric clinic end_Header",
+      "zone": "Exterior",
+      "center": [
+        -0.6,
+        5.012499999999999,
+        2.91
+      ],
+      "size": [
+        0.27,
+        3.434999999999999,
+        0.94
+      ]
+    },
+    {
+      "name": "Pediatric clinic end_SolidEnd",
+      "zone": "Exterior",
+      "center": [
+        -0.6,
+        6.989999999999999,
+        1.73
+      ],
+      "size": [
+        0.27,
+        0.5200000000000014,
+        3.3
+      ]
+    },
+    {
+      "name": "Clinical room access_Wall0",
+      "zone": "Ground",
+      "center": [
+        -8.0,
+        -0.96,
+        1.73
+      ],
+      "size": [
+        0.18,
+        1.2199999999999998,
+        3.3
+      ]
+    },
+    {
+      "name": "Clinical room access_Lintel0",
+      "zone": "Ground",
+      "center": [
+        -8.0,
+        0.45,
+        2.8049999999999997
+      ],
+      "size": [
+        0.18,
+        1.6,
+        1.15
+      ]
+    },
+    {
+      "name": "Clinical room access_Wall1",
+      "zone": "Ground",
+      "center": [
+        -8.0,
+        2.675,
+        1.73
+      ],
+      "size": [
+        0.18,
+        2.8499999999999996,
+        3.3
+      ]
+    },
+    {
+      "name": "Clinical room access_Lintel1",
+      "zone": "Ground",
+      "center": [
+        -8.0,
+        4.875,
+        2.8049999999999997
+      ],
+      "size": [
+        0.18,
+        1.5500000000000007,
+        1.15
+      ]
+    },
+    {
+      "name": "Clinical room access_WallEnd",
+      "zone": "Ground",
+      "center": [
+        -8.0,
+        6.385,
+        1.73
+      ],
+      "size": [
+        0.18,
+        1.4699999999999998,
+        3.3
+      ]
+    },
+    {
+      "name": "Clinical room access_Wall0",
+      "zone": "Ground",
+      "center": [
+        -5.3,
+        -0.96,
+        1.73
+      ],
+      "size": [
+        0.18,
+        1.2199999999999998,
+        3.3
+      ]
+    },
+    {
+      "name": "Clinical room access_Lintel0",
+      "zone": "Ground",
+      "center": [
+        -5.3,
+        0.45,
+        2.8049999999999997
+      ],
+      "size": [
+        0.18,
+        1.6,
+        1.15
+      ]
+    },
+    {
+      "name": "Clinical room access_Wall1",
+      "zone": "Ground",
+      "center": [
+        -5.3,
+        2.675,
+        1.73
+      ],
+      "size": [
+        0.18,
+        2.8499999999999996,
+        3.3
+      ]
+    },
+    {
+      "name": "Clinical room access_Lintel1",
+      "zone": "Ground",
+      "center": [
+        -5.3,
+        4.875,
+        2.8049999999999997
+      ],
+      "size": [
+        0.18,
+        1.5500000000000007,
+        1.15
+      ]
+    },
+    {
+      "name": "Clinical room access_WallEnd",
+      "zone": "Ground",
+      "center": [
+        -5.3,
+        6.385,
+        1.73
+      ],
+      "size": [
+        0.18,
+        1.4699999999999998,
+        3.3
+      ]
+    },
+    {
+      "name": "Clinical room divider",
+      "zone": "Ground",
+      "center": [
+        -10.25,
+        2.45,
+        1.73
+      ],
+      "size": [
+        4.239999999999998,
+        0.18,
+        3.3
+      ]
+    },
+    {
+      "name": "Clinical room divider",
+      "zone": "Ground",
+      "center": [
+        -2.955,
+        2.45,
+        1.73
+      ],
+      "size": [
+        4.449999999999999,
+        0.18,
+        3.3
+      ]
+    },
+    {
+      "name": "Entry support",
+      "zone": "Exterior",
+      "center": [
+        -8.75,
+        -3.77,
+        1.38
+      ],
+      "size": [
+        0.12,
+        0.12,
+        2.76
+      ]
+    },
+    {
+      "name": "Entry support",
+      "zone": "Exterior",
+      "center": [
+        -4.55,
+        -3.77,
+        1.38
+      ],
+      "size": [
+        0.12,
+        0.12,
+        2.76
+      ]
+    },
+    {
+      "name": "Bench seat",
+      "zone": "Waiting",
+      "center": [
+        -10.9,
+        -0.99,
+        0.46
+      ],
+      "size": [
+        2.12,
+        0.46,
+        0.075
+      ]
+    },
+    {
+      "name": "Bench seat",
+      "zone": "Waiting",
+      "center": [
+        -10.9,
+        0.37,
+        0.46
+      ],
+      "size": [
+        2.12,
+        0.46,
+        0.075
+      ]
+    },
+    {
+      "name": "Worktop",
+      "zone": "Waiting",
+      "center": [
+        -10.81,
+        1.62,
+        0.55
+      ],
+      "size": [
+        1.18,
+        0.55,
+        0.09
+      ]
+    },
+    {
+      "name": "Worktop",
+      "zone": "Consultation",
+      "center": [
+        -10.9,
+        5.91,
+        0.82
+      ],
+      "size": [
+        1.72,
+        0.76,
+        0.09
+      ]
+    },
+    {
+      "name": "Desk worktop",
+      "zone": "Consultation",
+      "center": [
+        -11.03,
+        4.0,
+        0.76
+      ],
+      "size": [
+        1.08,
+        0.6,
+        0.065
+      ]
+    },
+    {
+      "name": "Chair seat",
+      "zone": "Consultation",
+      "center": [
+        -11.03,
+        4.58,
+        0.43
+      ],
+      "size": [
+        0.46,
+        0.42,
+        0.066
+      ]
+    },
+    {
+      "name": "Cabinet plinth",
+      "zone": "Consultation",
+      "center": [
+        -12.0,
+        3.35,
+        0.12
+      ],
+      "size": [
+        0.69,
+        0.31,
+        0.12
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "Consultation",
+      "center": [
+        -12.345,
+        3.35,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.31,
+        1.6
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "Consultation",
+      "center": [
+        -11.655,
+        3.35,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.31,
+        1.6
+      ]
+    },
+    {
+      "name": "Cabinet plinth",
+      "zone": "Consultation",
+      "center": [
+        -12.0,
+        6.36,
+        0.12
+      ],
+      "size": [
+        0.69,
+        0.31,
+        0.12
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "Consultation",
+      "center": [
+        -12.345,
+        6.36,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.31,
+        1.6
+      ]
+    },
+    {
+      "name": "Bookcase side",
+      "zone": "Consultation",
+      "center": [
+        -11.655,
+        6.36,
+        0.86
+      ],
+      "size": [
+        0.045,
+        0.31,
+        1.6
+      ]
+    },
+    {
+      "name": "Examination couch frame",
+      "zone": "Exam",
+      "center": [
+        -2.82,
+        -0.28,
+        0.63
+      ],
+      "size": [
+        1.0,
+        1.88,
+        0.13
+      ]
+    },
+    {
+      "name": "Examination couch frame",
+      "zone": "Observation",
+      "center": [
+        -2.82,
+        4.7,
+        0.63
+      ],
+      "size": [
+        1.0,
+        1.88,
+        0.13
+      ]
+    },
+    {
+      "name": "Clinical storage base",
+      "zone": "Exam",
+      "center": [
+        -1.55,
+        1.65,
+        0.46
+      ],
+      "size": [
+        1.36,
+        0.59,
+        0.8
+      ]
+    },
+    {
+      "name": "Clinical storage base",
+      "zone": "Observation",
+      "center": [
+        -1.55,
+        6.35,
+        0.46
+      ],
+      "size": [
+        1.36,
+        0.59,
+        0.8
+      ]
+    },
+    {
+      "name": "Medical drawer cabinet",
+      "zone": "Exam",
+      "center": [
+        -1.48,
+        -0.88,
+        0.47
+      ],
+      "size": [
+        0.85,
+        0.48,
+        0.87
+      ]
+    },
+    {
+      "name": "Medical drawer cabinet",
+      "zone": "Observation",
+      "center": [
+        -1.48,
+        3.28,
+        0.47
+      ],
+      "size": [
+        0.85,
+        0.48,
+        0.87
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        10.567447352906974,
+        4.048001395544825,
+        1.7
+      ],
+      "size": [
+        0.5415743262270248,
+        0.5415743262270248,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        10.25587302667995,
+        4.359575721771849,
+        1.7
+      ],
+      "size": [
+        0.5415743262270248,
+        0.5415743262270248,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        9.944298700452924,
+        4.671150047998874,
+        1.7
+      ],
+      "size": [
+        0.5415743262270248,
+        0.5415743262270248,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        9.6327243742259,
+        4.982724374225899,
+        1.7
+      ],
+      "size": [
+        0.5415743262270248,
+        0.5415743262270248,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        9.321150047998875,
+        5.294298700452924,
+        1.7
+      ],
+      "size": [
+        0.5415743262270248,
+        0.5415743262270248,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        9.00957572177185,
+        5.605873026679949,
+        1.7
+      ],
+      "size": [
+        0.5415743262270248,
+        0.5415743262270248,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        8.698001395544825,
+        5.917447352906974,
+        1.7
+      ],
+      "size": [
+        0.5415743262270248,
+        0.5415743262270248,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        8.321897913512554,
+        6.073234516020486,
+        1.7
+      ],
+      "size": [
+        0.6706326378375178,
+        0.23,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        7.8812652756750365,
+        6.073234516020486,
+        1.7
+      ],
+      "size": [
+        0.6706326378375178,
+        0.23,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        7.440632637837519,
+        6.073234516020486,
+        1.7
+      ],
+      "size": [
+        0.6706326378375178,
+        0.23,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        7.0,
+        6.073234516020486,
+        1.7
+      ],
+      "size": [
+        0.6706326378375178,
+        0.23,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        6.559367362162483,
+        6.073234516020486,
+        1.7
+      ],
+      "size": [
+        0.6706326378375178,
+        0.23,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        6.118734724324964,
+        6.073234516020486,
+        1.7
+      ],
+      "size": [
+        0.6706326378375178,
+        0.23,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        5.678102086487447,
+        6.073234516020486,
+        1.7
+      ],
+      "size": [
+        0.6706326378375178,
+        0.23,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        5.301998604455176,
+        5.917447352906974,
+        1.7
+      ],
+      "size": [
+        0.5415743262270248,
+        0.5415743262270248,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        4.990424278228151,
+        5.605873026679949,
+        1.7
+      ],
+      "size": [
+        0.5415743262270248,
+        0.5415743262270248,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        4.678849952001126,
+        5.2942987004529245,
+        1.7
+      ],
+      "size": [
+        0.5415743262270248,
+        0.5415743262270248,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        4.367275625774101,
+        4.982724374225899,
+        1.7
+      ],
+      "size": [
+        0.5415743262270248,
+        0.5415743262270248,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        4.055701299547076,
+        4.671150047998875,
+        1.7
+      ],
+      "size": [
+        0.5415743262270248,
+        0.5415743262270248,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        3.7441269733200517,
+        4.35957572177185,
+        1.7
+      ],
+      "size": [
+        0.5415743262270248,
+        0.5415743262270248,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        3.432552647093027,
+        4.048001395544825,
+        1.7
+      ],
+      "size": [
+        0.5415743262270248,
+        0.5415743262270248,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        3.2767654839795144,
+        3.6718979135125536,
+        1.7
+      ],
+      "size": [
+        0.23000000000000007,
+        0.6706326378375177,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        3.2767654839795144,
+        3.231265275675036,
+        1.7
+      ],
+      "size": [
+        0.23000000000000007,
+        0.6706326378375177,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        3.2767654839795144,
+        2.7906326378375184,
+        1.7
+      ],
+      "size": [
+        0.23000000000000007,
+        0.6706326378375177,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        3.2767654839795144,
+        2.3500000000000005,
+        1.7
+      ],
+      "size": [
+        0.23000000000000007,
+        0.6706326378375177,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        3.276765483979514,
+        1.9093673621624827,
+        1.7
+      ],
+      "size": [
+        0.23000000000000007,
+        0.6706326378375177,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        3.276765483979514,
+        1.4687347243249653,
+        1.7
+      ],
+      "size": [
+        0.23000000000000007,
+        0.6706326378375177,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        3.276765483979514,
+        1.0281020864874475,
+        1.7
+      ],
+      "size": [
+        0.23000000000000007,
+        0.6706326378375177,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        3.432552647093026,
+        0.6519986044551762,
+        1.7
+      ],
+      "size": [
+        0.5415743262270245,
+        0.5415743262270247,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        3.744126973320051,
+        0.3404242782281515,
+        1.7
+      ],
+      "size": [
+        0.5415743262270245,
+        0.5415743262270247,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        4.055701299547075,
+        0.028849952001126722,
+        1.7
+      ],
+      "size": [
+        0.5415743262270245,
+        0.5415743262270247,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        4.3672756257740994,
+        -0.282724374225898,
+        1.7
+      ],
+      "size": [
+        0.5415743262270245,
+        0.5415743262270247,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        4.678849952001124,
+        -0.5942987004529228,
+        1.7
+      ],
+      "size": [
+        0.5415743262270245,
+        0.5415743262270247,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        4.990424278228149,
+        -0.9058730266799475,
+        1.7
+      ],
+      "size": [
+        0.5415743262270245,
+        0.5415743262270247,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        5.301998604455173,
+        -1.217447352906972,
+        1.7
+      ],
+      "size": [
+        0.5415743262270245,
+        0.5415743262270247,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex entry side wall",
+      "zone": "Exterior",
+      "center": [
+        5.7788928837843425,
+        -1.3732345160204846,
+        1.7
+      ],
+      "size": [
+        0.6422142324313137,
+        0.22,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex entry side wall",
+      "zone": "Exterior",
+      "center": [
+        8.221107116215656,
+        -1.373234516020485,
+        1.7
+      ],
+      "size": [
+        0.6422142324313137,
+        0.22,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        8.698001395544825,
+        -1.217447352906973,
+        1.7
+      ],
+      "size": [
+        0.5415743262270246,
+        0.5415743262270244,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        9.00957572177185,
+        -0.9058730266799484,
+        1.7
+      ],
+      "size": [
+        0.5415743262270246,
+        0.5415743262270244,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        9.321150047998874,
+        -0.5942987004529241,
+        1.7
+      ],
+      "size": [
+        0.5415743262270246,
+        0.5415743262270244,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        9.632724374225898,
+        -0.2827243742258996,
+        1.7
+      ],
+      "size": [
+        0.5415743262270246,
+        0.5415743262270244,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        9.944298700452924,
+        0.028849952001124723,
+        1.7
+      ],
+      "size": [
+        0.5415743262270246,
+        0.5415743262270244,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        10.255873026679948,
+        0.34042427822814925,
+        1.7
+      ],
+      "size": [
+        0.5415743262270246,
+        0.5415743262270244,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        10.567447352906973,
+        0.6519986044551738,
+        1.7
+      ],
+      "size": [
+        0.5415743262270246,
+        0.5415743262270244,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        10.723234516020485,
+        1.0281020864874448,
+        1.7
+      ],
+      "size": [
+        0.23000000000000026,
+        0.6706326378375181,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        10.723234516020485,
+        1.4687347243249629,
+        1.7
+      ],
+      "size": [
+        0.23000000000000026,
+        0.6706326378375181,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        10.723234516020485,
+        1.909367362162481,
+        1.7
+      ],
+      "size": [
+        0.23000000000000026,
+        0.6706326378375181,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        10.723234516020486,
+        2.3499999999999988,
+        1.7
+      ],
+      "size": [
+        0.23000000000000026,
+        0.6706326378375181,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        10.723234516020486,
+        2.790632637837517,
+        1.7
+      ],
+      "size": [
+        0.23000000000000026,
+        0.6706326378375181,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        10.723234516020486,
+        3.2312652756750353,
+        1.7
+      ],
+      "size": [
+        0.23000000000000026,
+        0.6706326378375181,
+        3.2
+      ]
+    },
+    {
+      "name": "Annex wall segment",
+      "zone": "Exterior",
+      "center": [
+        10.723234516020486,
+        3.671897913512553,
+        1.7
+      ],
+      "size": [
+        0.23000000000000026,
+        0.6706326378375181,
+        3.2
+      ]
+    },
+    {
+      "name": "Worktop",
+      "zone": "PlayLearning",
+      "center": [
+        8.7,
+        2.85,
+        0.59
+      ],
+      "size": [
+        1.5,
+        0.72,
+        0.09
+      ]
+    },
+    {
+      "name": "Bench seat",
+      "zone": "PlayLearning",
+      "center": [
+        5.0,
+        4.88,
+        0.46
+      ],
+      "size": [
+        1.54,
+        0.48,
+        0.075
+      ]
+    }
+  ],
+  "ground_grid_reachable": {
+    "MainHall": true,
+    "Waiting": true,
+    "Consultation": true,
+    "Exam": true,
+    "Observation": true,
+    "AnnexEntry": true,
+    "PlayLearning": true,
+    "Courtyard": true
+  },
+  "reachable_grid_cells": 9342,
+  "walkable_bounds_xy": [
+    -14.3,
+    14.3,
+    -11.8,
+    11.8
+  ],
+  "camera_presets": [
+    {
+      "name": "Exterior",
+      "position": [
+        33,
+        -43,
+        27
+      ],
+      "target": [
+        0,
+        0,
+        2.1
+      ]
+    },
+    {
+      "name": "Waiting",
+      "position": [
+        -8.7,
+        -0.2,
+        1.62
+      ],
+      "target": [
+        -11.0,
+        1.0,
+        0.78
+      ]
+    },
+    {
+      "name": "Exam",
+      "position": [
+        -4.2,
+        1.1,
+        1.63
+      ],
+      "target": [
+        -2.72,
+        -0.28,
+        0.84
+      ]
+    },
+    {
+      "name": "Cutaway",
+      "position": [
+        0,
+        0,
+        40
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "cutaway": true
+    }
+  ],
+  "units": "Blender Z-up meters; GLB exported Y-up"
+}

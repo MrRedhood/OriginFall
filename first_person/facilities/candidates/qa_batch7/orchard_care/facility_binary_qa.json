@@ -1,0 +1,49 @@
+[
+  {
+    "id": "BLD-000049_FP_PILOT",
+    "bytes": 4196252,
+    "sha256": "e6b099bf2b9e61843581744f9cc3f8f7819e1874aceca9b03d1e88e749f72bed",
+    "triangles": 15132,
+    "degenerate_triangles": 0,
+    "mesh_batches": 21,
+    "zones": [
+      "Exterior",
+      "Ground",
+      "Packing",
+      "Roof",
+      "Sorting"
+    ],
+    "actual_bounds_y_up_m": {
+      "min": [
+        -2.45,
+        0.0,
+        -1.89
+      ],
+      "max": [
+        2.45,
+        2.1612,
+        1.89
+      ],
+      "width_depth_height": [
+        4.9,
+        3.78,
+        2.1612
+      ]
+    },
+    "original_nominal_width_depth_m": [
+      4.9,
+      3.78
+    ],
+    "textures": 15,
+    "texture_max_px": 512,
+    "embedded_texture_bytes": 3055779,
+    "rooms": 3,
+    "collision_boxes": 10,
+    "accessible_floors": [
+      0
+    ],
+    "licensed_pbr_materials": 5,
+    "actual_normal_mapped_materials": 5,
+    "actual_roughness_mapped_materials": 5
+  }
+]

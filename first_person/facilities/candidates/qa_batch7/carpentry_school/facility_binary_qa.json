@@ -1,0 +1,51 @@
+[
+  {
+    "id": "BLD-000884_FP_PILOT",
+    "bytes": 6563208,
+    "sha256": "1d1d418f1196a8d1ee57cd08ed8b6669a75aca9c7926034cc2243ab65165d357",
+    "triangles": 25970,
+    "degenerate_triangles": 0,
+    "mesh_batches": 33,
+    "zones": [
+      "Classroom",
+      "Exterior",
+      "Ground",
+      "LumberStorage",
+      "OutdoorDemonstration",
+      "Roof",
+      "Workshop"
+    ],
+    "actual_bounds_y_up_m": {
+      "min": [
+        -15.5,
+        0.0,
+        -12.0
+      ],
+      "max": [
+        15.5,
+        5.82,
+        12.0
+      ],
+      "width_depth_height": [
+        31.0,
+        24.0,
+        5.82
+      ]
+    },
+    "original_nominal_width_depth_m": [
+      31.0,
+      24.0
+    ],
+    "textures": 20,
+    "texture_max_px": 512,
+    "embedded_texture_bytes": 4239824,
+    "rooms": 7,
+    "collision_boxes": 126,
+    "accessible_floors": [
+      0
+    ],
+    "licensed_pbr_materials": 7,
+    "actual_normal_mapped_materials": 7,
+    "actual_roughness_mapped_materials": 7
+  }
+]
