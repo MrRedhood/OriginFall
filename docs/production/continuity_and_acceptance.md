@@ -109,3 +109,7 @@ Run 62 verified 182/182 entry checks, 2,360 unique cards and 750 build plans. An
 ## 2026-12-30 • Staged model distribution
 
 Run 63 found nine adult models across seven species. The test pen was initialized below the construction condition threshold (1,000 versus minimum 3,000). Corrected the fixture to 10,000 and asserted structural readiness separately. Added a duplicate receipt check.
+
+## 2026-12-30 • Verified discovery and escort
+
+[Run 64](https://github.com/MrRedhood/OriginFall/actions/runs/52708105021) passed 3,077 checks across 2,500 cells including seed regressions, search without a pen, no available worker, capture, interrupted escort, actual delivery, duplicate rejection and ecology reload. Tests inject a completed 10×10 pasture and pass a real resident ID directly into daily shifts. Full autonomous scheduling, mid-trip save/reload and Android travel visuals remain unverified. [Run 62](https://github.com/MrRedhood/OriginFall/actions/runs/52707036322) separately passed 182 game entry checks. Staged livestock species include sheep, horse, goat, pig, chicken, cattle and duck. Turkey and ostrich require additional roster models.
