@@ -864,7 +864,7 @@ func _process(_delta:float)->void:
 	settler_refresh-=_delta
 	if worker==null and settler_view!=null and workshop!=null and workshop.ready and settler_refresh<=0:
 		settler_refresh=.35
-		settler_view.refresh(world,workshop.camp,workshop.construction,target,zoom,living.game_speed<=0)
+		settler_view.refresh(world,workshop.camp,workshop.construction,target,zoom,living.game_speed<=0,workshop.living_residents(),workshop.survival.workforce_residents() if workshop.survival!=null else null)
 	_update_vegetation_motion()
 	if worker!=null:
 		if not worker.is_alive():
@@ -1660,6 +1660,7 @@ func _workshop_context()->Dictionary:
 
 func _calendar_gate(game_day:int)->bool:
 	if camp_picker!=null:return false
+	if workshop!=null and workshop.extinct() and workshop.synchronized(game_day):return false
 	return workshop==null or not workshop.ready or workshop.synchronized(game_day)
 
 func _current_game_day()->int:
@@ -1668,6 +1669,7 @@ func _current_game_day()->int:
 
 func _workshop_command(cmd:Dictionary)->Dictionary:
 	if camp_picker!=null:return {"ok":false,"reason":"Place the campfire first"}
+	if workshop!=null and workshop.extinct():return {"ok":false,"reason":"Settlement ended: no living citizens remain"}
 	if living==null or living.focus_job!=null or not living.ready_for_life or workshop==null:return {"ok":false,"reason":"World is preparing"}
 	var result:Dictionary={}
 	if str(cmd.get("action",""))=="clear_site_obstruction":
@@ -1680,6 +1682,11 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 		if result.ok:
 			living.accept_gather_visual(result.source_id,result.asset,result.kind)
 			living.message="Cleared actual tree; recovered %d %s units"%[int(result.units),str(result.resource_id)]
+	elif str(cmd.get("action",""))=="search_wild_seeds":
+		var ctx:=_workshop_context()
+		if ctx.is_empty():return {"ok":false,"reason":"Select a real wilderness location"}
+		result=workshop.search_wild_seeds(float(ctx.lat),float(ctx.lon),_current_game_day())
+		if result.get("ok",false):living.message=str(result.get("reason","Seeds found"))
 	elif str(cmd.get("action","")) in ["plant_hazel","harvest_hazel","plant_crop","harvest_plot","irrigate_crop"]:
 		var ctx:=_workshop_context()
 		if not ctx.has("lat") or not ctx.has("lon"):return {"ok":false,"reason":"Select an actual world location"}
@@ -1699,7 +1706,7 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 	else:result=workshop.command(cmd,_current_game_day())
 	if result.get("ok",false):
 		_virtual_marker_dirty=true
-		if city_journal!=null and str(cmd.get("action","")) in ["place","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel"]:
+		if city_journal!=null and str(cmd.get("action","")) in ["place","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest"]:
 			var action:String=str(cmd.action)
 			var text:String=str(result.get("reason",""))
 			if action=="place" and result.get("instance") is Dictionary:
@@ -1754,10 +1761,34 @@ func _city_journal_tick()->void:
 	var d:=_current_game_day()
 	var ms:=Time.get_ticks_msec()
 	if city_journal.last_day!=d:
+		var prior_day:int=city_journal.last_day
+		if workshop.survival!=null:
+			for event in workshop.survival.report_since(prior_day):
+				city_journal.record(int(event.day),str(event.text),"event")
+			if workshop.extinct():
+				city_journal.record(d,"Settlement ended: no living citizens remain.","event");living.game_speed=0.0
+		if workshop.gathering!=null:
+			var ecology=workshop.gathering.ecology
+			for hunt in ecology.hunting_state.records.values():
+				if int(hunt.day)<=prior_day or int(hunt.day)>d:continue
+				var items:PackedStringArray=[]
+				for claim_id in hunt.claim_ids:
+					var claim:Dictionary=ecology.carcass_claims.get(claim_id,{})
+					if not claim.is_empty():items.append("%d %s"%[int(claim.units),workshop.catalog.resource_name(str(claim.resource_id))])
+				if not items.is_empty():city_journal.record(int(hunt.day),"Hunting expedition returned: "+", ".join(items),"result")
+		if workshop.farms!=null:
+			for cycle in workshop.farms.rows.values():
+				var harvested:int=int(cycle.harvest_day)
+				if harvested>prior_day and harvested<=d:
+					var crop:Dictionary=workshop.farms.CROPS[cycle.crop]
+					var units:int=int(cycle.area)*int(crop.yield)
+					city_journal.record(harvested,"Farm harvest completed: %d %s."%[units,workshop.catalog.resource_name(str(crop.get("output",cycle.crop)))],"result")
+				var expired:int=int(cycle.expired_day)
+				if expired>prior_day and expired<=d:city_journal.record(expired,"Field crop expired before harvest: "+str(workshop.farms.CROPS[cycle.crop].name),"event")
 		var point:Array=workshop.camp.point
 		var climate:Dictionary=world.sample(point[0],point[1],180+d).get("climate",{})
 		var hazard:="Storm" if climate.get("storm",false) else "Drought" if climate.get("drought",false) else "Freezing conditions" if climate.get("freeze",false) else ""
-		city_journal.observe_calendar(d,workshop.camp.residents.size(),hazard)
+		city_journal.observe_calendar(d,workshop.living_population(),hazard)
 	elif ms-_journal_poll_ms<500:return
 	_journal_poll_ms=ms
 	city_journal.observe_projects(d,_settlement_needs_view(),workshop.construction)
@@ -1791,7 +1822,7 @@ func _city_research_view()->Dictionary:
 func _city_research_buy(id:String)->Dictionary:
 	if not _economy_settled():return {"ok":false,"reason":"Wait for completed simulation work"}
 	var result:=_workshop_command({"api":1,"action":"research_unlock","research_id":id})
-	if result.get("ok",false) and city_journal!=null:city_journal.record(_current_game_day(),str(result.reason)+" • "+str(result.buildings)+" related buildings researched.","result")
+	if result.get("ok",false) and city_journal!=null:city_journal.record(_current_game_day(),str(result.reason)+" • "+str(result.buildings)+" related buildings, "+str(result.get("methods",0))+" methods researched.","result")
 	return result
 
 func _city_inventory()->Dictionary:
@@ -1799,7 +1830,7 @@ func _city_inventory()->Dictionary:
 	return workshop.production.inventory_snapshot()
 
 func _city_status()->Dictionary:
-	var population:int=workshop.camp.residents.size() if workshop!=null and workshop.ready and workshop.camp!=null else 0
+	var population:int=workshop.living_population() if workshop!=null and workshop.ready else 0
 	# The exact camera surface temperature is already sampled for the HUD.
 	var temperature:Variant=_city_temperature
 	return {"population":population,"temperature":temperature,"research_points":workshop.research.points() if workshop!=null and workshop.research!=null else 0,"calendar_catching_up":living!=null and living.city_calendar_credit>=12.0}
@@ -1878,6 +1909,16 @@ func _queue_world_save()->void:
 		else:living.message="Previous generation loaded; choose a different saved world if current is not replaceable."
 	else:workshop_save="save"
 
+func _sync_city_population()->bool:
+	if virtual_regions==null or workshop==null or workshop.camp==null or workshop.survival==null:return true
+	var d:=_current_game_day()
+	if not workshop.synchronized(d) or virtual_regions.day!=d:return false
+	var point:Array=world.global_meters(workshop.camp.point[0],workshop.camp.point[1])
+	var region=VirtualCoordinates.region(point[0],point[1])
+	var current:Dictionary=virtual_regions.region_snapshot(region)
+	if current.is_empty():return false
+	return int(current.population)==workshop.living_population() or virtual_regions.record_active_mortality(region,workshop.living_population())
+
 func _process_workshop()->void:
 	if workshop==null or not workshop.ready or living==null or living.ecology==null or living.focus_job!=null or living.world!=world:return
 	var d:=_current_game_day()
@@ -1891,6 +1932,7 @@ func _process_workshop()->void:
 		if not result.ok and workshop_status!=null:workshop_status.text="Workshop blocked: "+str(result.get("reason",""))
 	if workshop.construction.current_day()!=old or (not was_boundary and workshop.synchronized(d)):
 		workshop_dirty=true;_virtual_marker_dirty=true
+	_sync_city_population()
 	if _virtual_marker_dirty:_refresh_virtual_markers(true)
 	_refresh_cultivation_local(d)
 	# A panel opened mid-budgeted ecology tick must retry once the live
@@ -1909,7 +1951,7 @@ func _process_workshop()->void:
 	if workshop_status!=null and workshop.last_error.is_empty():
 		workshop_status.text="Manual workshop  •  Day %d  •  %d buildings"%[workshop.construction.current_day(),workshop.construction.instance_count()]
 		if workshop.camp!=null:
-			workshop_status.text="%s  •  %d settlers  •  %d buildings"%[workshop.current_era(),workshop.camp.residents.size(),workshop.camp.completed]
+			workshop_status.text="%s  •  %d settlers  •  %d buildings"%[workshop.current_era(),workshop.living_population(),workshop.camp.completed]
 		if auto_graphics.enabled():workshop_status.text+="  •  "+auto_graphics.label()
 	if not pending_gather.is_empty() and living._at_boundary() and workshop.synchronized(d):
 		var request:=pending_gather;pending_gather={}
@@ -1965,7 +2007,7 @@ func _process_workshop()->void:
 		var path:="user://originfall_world_%s.json"%world.world_seed
 		var op:=workshop_save;workshop_save=""
 		if op in ["save","save_recovered"]:
-			if virtual_regions!=null and virtual_regions.day<d:
+			if virtual_regions!=null and (virtual_regions.day<d or not _sync_city_population()):
 				workshop_save=op;return
 			var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
 			var view:Dictionary={"lat":ll[0],"lon":ll[1],"zoom":zoom}

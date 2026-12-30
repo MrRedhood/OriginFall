@@ -2,6 +2,9 @@ class_name OriginFallCultivationPanel
 extends PanelContainer
 ## Copy-only horticulture UI. The preview dispatcher supplies actual viewpoint
 ## and synchronized calendar; the panel cannot specify seed count or coordinates.
+const FieldPanel=preload("res://game/scripts/city_crop_farm_panel.gd")
+var field_panel
+var _farm_state:Dictionary={}
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 var provider:Callable
 var dispatch:Callable
@@ -14,6 +17,7 @@ var crop_ready:=false
 var details:Label
 var status:Label
 var plant_button:Button
+var seed_search_button:Button
 var harvest_button:Button
 var irrigation_button:Button
 var raw_rainwater:=0
@@ -25,6 +29,7 @@ var boundary_ready:=false
 func bind(view_provider:Callable,command_dispatch:Callable)->void:
 	provider=view_provider;dispatch=command_dispatch
 	if plant_button==null:_build_ui()
+	field_panel.bind(func():return _farm_state,dispatch)
 	refresh()
 
 func _build_ui()->void:
@@ -41,6 +46,9 @@ func _build_ui()->void:
 	heading.add_theme_font_size_override("font_size",18)
 	heading.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(heading)
+	seed_search_button=Button.new();seed_search_button.text="Search wilderness for seeds";seed_search_button.custom_minimum_size.y=44
+	seed_search_button.pressed.connect(func():_act({"api":1,"action":"search_wild_seeds"}));col.add_child(seed_search_button);seed_search_button.hide()
+	field_panel=FieldPanel.new();col.add_child(field_panel)
 	overview=Label.new()
 	overview.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	overview.text="Plant owned whole raw stock as one game propagule at the current camera centre. Actual stock, suitable clear ground and in-game growing time are required. No free seeds. One finite first harvest."
@@ -88,6 +96,9 @@ func refresh()->void:
 	if plant_button==null:return
 	var v:Dictionary=provider.call() if provider.is_valid() else {}
 	boundary_ready=bool(v.get("ready",false))
+	seed_search_button.visible=bool(v.get("seed_search",false));seed_search_button.disabled=not bool(v.get("seed_search_ready",false))
+	_farm_state=v.get("farms",{})
+	if field_panel!=null:field_panel.refresh()
 	raw_rainwater=int(v.get("raw_rainwater",0));irrigation_supported=bool(v.get("irrigation_supported",false))
 	irrigation_button.visible=irrigation_supported
 	irrigation_button.text="Water selected berry • %d raw rainwater owned"%raw_rainwater

@@ -3,6 +3,8 @@ extends RefCounted
 ## Sparse finite accessible surface material, raw freshwater and detached
 ## branch litter. Not ore reserves, whole river volume or actual hydrology.
 const SCHEMA:=4
+const WILD_SEED_SCHEMA:=5
+const WildSeedSites=preload("res://game/scripts/wild_seed_sites.gd")
 const BAMBOO_SCHEMA:=3
 const REED_POOL_SCHEMA:=2
 const LEGACY_SCHEMA:=1
@@ -25,6 +27,7 @@ var clock:int=0
 var pending:bool=false
 var cursor:int=0
 var valid:=false
+var _wild_seed_occupation_guard:Callable
 func _init(source_ecology,stock_backend)->void:
 	ecology=source_ecology;production=stock_backend
 	if ecology==null or production==null:return
@@ -174,7 +177,16 @@ func _branch_definition(plant_id:String,resource:String,locations:Dictionary)->D
 	var capacity:=(5 if leaf else 3 if reed else 4)+posmod((plant_id+pool_resource).hash(),5)
 	return {"id":"LITTER:"+plant_id+":"+resource,"kind":"reed_fiber" if reed else "litter","resource_id":resource,"lat":float(loc.lat),"lon":float(loc.lon),"capacity":capacity,"interval":14 if reed else 7,"rate":1,"plant_id":plant_id,"evidence":("Finite aboveground fiber stock from actual mature common reed" if resource=="common_reed_fiber" else "Alternative canonical aboveground reed material from the same finite mature reed pool") if reed else "Detached leaf or branch-size litter of actual named tree; separate from live trunk"}
 
+func wild_seed_search_id(lat:float,lon:float)->String:
+	return WildSeedSites.cell_id(world,lat,lon)
+
+func set_wild_seed_occupation_guard(guard:Callable=Callable())->void:
+	_wild_seed_occupation_guard=guard
+
 func _definition(id:String,locations:Dictionary)->Dictionary:
+	if id.begins_with("SEED:"):
+		var seed_site:=WildSeedSites.definition(world,id)
+		return seed_site if not seed_site.is_empty() and production.catalog.has_resource(seed_site.resource_id) else {}
 	if id.begins_with("LITTER:"):
 		var separator:=id.rfind(":")
 		if separator<=7:return {}
@@ -228,19 +240,29 @@ func quote(id:String,lat:float,lon:float,era:String,permitted:bool=false)->Dicti
 	if not permitted or not _boundary() or not _pos_ok(lat,lon):return {"ready":false,"reason":"Explicit access and completed ecology day required"}
 	var pool_id:=_pool_id(id)
 	var d:Dictionary=sites[pool_id].definition if id==pool_id and sites.has(pool_id) else _definition(id,ecology.plant_locations)
-	if d.is_empty():return {"ready":false,"reason":"No verified loose source at this identity"}
+	if d.is_empty():
+		return {"ready":false,"reason":"No crop seeds found in this wilderness search cell" if id.begins_with("SEED:") else "No verified loose source at this identity"}
+	if d.kind=="wild_seed":
+		# Explicit search of the caller's current cell, not automatic map
+		# discovery or an arbitrary ID guessed up to gathering range away.
+		if id!=wild_seed_search_id(lat,lon):return {"ready":false,"reason":"Search for seeds in your current wilderness cell"}
+		if _wild_seed_occupation_guard.is_valid() and (not str(_wild_seed_occupation_guard.call(lat,lon,0.0)).is_empty() or not str(_wild_seed_occupation_guard.call(float(d.lat),float(d.lon),0.0)).is_empty()):return {"ready":false,"reason":"This search cell is occupied by construction"}
+		if not WildSeedSites.accessible(world,lat,lon,clock) or not WildSeedSites.accessible(world,float(d.lat),float(d.lon),clock):return {"ready":false,"reason":"Wilderness seed search requires dry accessible ground without deep snow or storm"}
 	if not sites.has(pool_id) and not _new_allowed(d):return {"ready":false,"reason":"No mature named tree for initial detached litter"}
 	var dist:float=world.distance_m(lat,lon,float(d.lat),float(d.lon))
 	if not is_finite(dist) or dist>REACH_M:return {"ready":false,"reason":"Loose material outside gathering reach"}
 	var meta:Dictionary=production.resource(d.resource_id)
-	if not production.catalog.era_allows(era,meta.get("era","")):return {"ready":false,"reason":"Resource era not yet available"}
+	# Raw wild propagules exist in nature independently of technological
+	# knowledge; crop cultivation and processing remain separately gated.
+	if not production.catalog.era_allows(era,era) or (d.kind!="wild_seed" and not production.catalog.era_allows(era,meta.get("era",""))):return {"ready":false,"reason":"Resource era not yet available"}
 	if d.kind in ["reed_fiber","plant_cutting"] and (ecology.plants==null or ecology.plants.view(d.plant_id).get("stage","")!="mature"):return {"ready":false,"reason":"Reed fiber requires mature living plant" if d.kind=="reed_fiber" else "Bamboo culm requires a mature living clump"}
 	var count:int=int(sites[pool_id].remaining) if sites.has(pool_id) else int(d.capacity)
 	# A water site can retain recorded stock during a season but cannot be
 	# accessed when its actual local water disappears or freezes.
 	if d.kind=="water" and not _water_open(d,clock):return {"ready":false,"reason":"Freshwater unavailable at current local conditions"}
 	var room:int=production.MAX_STOCK-production.available(d.resource_id)
-	if count<=0 or room<=0:return {"ready":false,"reason":"Source exhausted or destination full"}
+	if count<=0:return {"ready":false,"reason":"This wilderness seed cache has already been collected" if d.kind=="wild_seed" else "Source exhausted or destination full"}
+	if room<=0 or (d.kind=="wild_seed" and room<count):return {"ready":false,"reason":"Insufficient destination storage" if d.kind=="wild_seed" else "Source exhausted or destination full"}
 	var available:=mini(count,room)
 	if d.kind=="surface_geology":
 		var row:Dictionary=sites.get(pool_id,{})
@@ -270,6 +292,7 @@ func gather(cmd:Dictionary,lat:float,lon:float,era:String,permitted:bool=false)-
 	var q:=quote(id,lat,lon,era,true)
 	if not q.ready:return _fail(q.reason)
 	if qty>q.available:return _fail("Insufficient finite source or destination capacity")
+	if q.kind=="wild_seed" and qty!=q.stock:return _fail("A wilderness seed cache must be collected once as a whole")
 	var receipt_id:=_receipt_id(request_id)
 	if not production.can_credit_external(q.resource_id,qty,receipt_id):return _fail("Duplicate or unavailable destination receipt")
 	var pool_id:String=q.pool_id
@@ -329,7 +352,10 @@ func advance_budget(target_day:int,budget:int)->Dictionary:
 	return {"day":clock,"work":work,"complete":clock==target_day and not pending}
 
 func snapshot()->Dictionary:
-	return {"schema":SCHEMA,"api":API_VERSION,"world_seed":str(world.world_seed) if world!=null else "","clock":clock,"pending":pending,"cursor":cursor,"sites":sites.duplicate(true),"receipts":receipts.duplicate(true)}
+	var version:=SCHEMA
+	for id in sites:
+		if str(id).begins_with("SEED:"):version=WILD_SEED_SCHEMA;break
+	return {"schema":version,"api":API_VERSION,"world_seed":str(world.world_seed) if world!=null else "","clock":clock,"pending":pending,"cursor":cursor,"sites":sites.duplicate(true),"receipts":receipts.duplicate(true)}
 
 ## Upper-bound chronological availability, without pretending to know every
 ## prior weather/plant condition. Earliest possible refill on each scheduled
@@ -357,7 +383,7 @@ func _possible_renewable_history(row:Dictionary,day_consumed:Dictionary)->bool:
 	return int(row.remaining)<=remaining
 
 func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)->bool:
-	if not valid or (s.get("schema")!=SCHEMA and s.get("schema")!=BAMBOO_SCHEMA and s.get("schema")!=REED_POOL_SCHEMA and s.get("schema")!=LEGACY_SCHEMA) or s.get("api")!=API_VERSION or s.get("world_seed")!=str(world.world_seed) or not s.get("sites") is Dictionary or not s.get("receipts") is Dictionary or not stock_save.get("external") is Dictionary or not life_save.get("plant_locations") is Dictionary:return false
+	if not valid or (s.get("schema")!=SCHEMA and s.get("schema")!=BAMBOO_SCHEMA and s.get("schema")!=REED_POOL_SCHEMA and s.get("schema")!=LEGACY_SCHEMA and s.get("schema")!=WILD_SEED_SCHEMA) or s.get("api")!=API_VERSION or s.get("world_seed")!=str(world.world_seed) or not s.get("sites") is Dictionary or not s.get("receipts") is Dictionary or not stock_save.get("external") is Dictionary or not life_save.get("plant_locations") is Dictionary:return false
 	var life_day:int=int(life_save.get("tick",-1))/int(ecology.DAY_TICKS)
 	if not _whole(s.get("clock"),0,life_day) or typeof(s.get("pending"))!=TYPE_BOOL or s.sites.size()>MAX_SITES or s.receipts.size()>MAX_RECEIPTS:return false
 	var renewable:Array[String]=[];var totals:Dictionary={};var seen:Dictionary={};var consumed_by_day:Dictionary={}
@@ -365,8 +391,9 @@ func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)-
 		if not id is String or _pool_id(id)!=id:return false
 		var row=s.sites[id];var expected:=_definition(id,life_save.plant_locations)
 		if not row is Dictionary or expected.is_empty() or not row.get("definition") is Dictionary:return false
-		if expected.kind=="plant_cutting" and s.schema!=BAMBOO_SCHEMA and s.schema!=SCHEMA:return false
-		if expected.kind=="surface_geology" and s.schema!=SCHEMA:return false
+		if expected.kind=="plant_cutting" and int(s.schema) not in [BAMBOO_SCHEMA,SCHEMA,WILD_SEED_SCHEMA]:return false
+		if expected.kind=="surface_geology" and int(s.schema) not in [SCHEMA,WILD_SEED_SCHEMA]:return false
+		if expected.kind=="wild_seed" and s.schema!=WILD_SEED_SCHEMA:return false
 		var defn:Dictionary=row.definition
 		for key in ["id","kind","resource_id","plant_id","evidence"]:
 			if defn.get(key)!=expected[key]:return false
@@ -379,6 +406,7 @@ func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)-
 		if expected.kind=="surface_geology":
 			if not _whole(row.get("daily_taken"),1,CALDERA_DAILY_LIMIT) or int(row.last_day)>int(s.clock):return false
 		elif row.has("daily_taken"):return false
+		if expected.kind=="wild_seed" and (int(row.consumed)!=int(expected.capacity) or int(row.remaining)!=0 or int(row.last_day)!=int(row.registered_day)):return false
 		if expected.interval>0:renewable.append(id)
 		elif row.regenerated!=0:return false
 		if expected.interval>0 and int(row.regenerated)>int(expected.rate)*floori(float(int(row.last_day)-int(row.registered_day))/int(expected.interval)):return false
@@ -386,10 +414,11 @@ func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)-
 		var r=s.receipts[id]
 		if not id is String or not _request_ok(id) or not r is Dictionary or r.get("request_id")!=id or r.get("receipt_id")!=_receipt_id(id) or not r.get("source_id") is String:return false
 		var pool_id:=_pool_id(r.source_id)
-		if not s.sites.has(pool_id) or (s.schema==LEGACY_SCHEMA and (pool_id!=r.source_id or r.has("pool_id"))) or ((s.schema==SCHEMA or s.schema==BAMBOO_SCHEMA or s.schema==REED_POOL_SCHEMA) and r.get("pool_id")!=pool_id):return false
+		if not s.sites.has(pool_id) or (s.schema==LEGACY_SCHEMA and (pool_id!=r.source_id or r.has("pool_id"))) or ((s.schema==SCHEMA or s.schema==BAMBOO_SCHEMA or s.schema==REED_POOL_SCHEMA or s.schema==WILD_SEED_SCHEMA) and r.get("pool_id")!=pool_id):return false
 		var d:Dictionary=s.sites[pool_id].definition
 		var requested:Dictionary=d if r.source_id==pool_id else _definition(r.source_id,life_save.plant_locations)
 		if requested.is_empty() or r.get("resource_id")!=requested.get("resource_id") or not _whole(r.get("units"),1,int(d.capacity)) or not _whole(r.get("day"),int(s.sites[pool_id].registered_day),int(s.clock)) or not _whole(r.get("production_hour"),0,int(stock_save.get("clock",-1))):return false
+		if d.kind=="wild_seed" and (int(r.units)!=int(d.capacity) or int(r.day)!=int(s.sites[pool_id].registered_day) or not WildSeedSites.accessible(world,float(d.lat),float(d.lon),int(r.day))):return false
 		if not stock_save.external.has(r.receipt_id) or seen.has(r.receipt_id):return false
 		var ext:Dictionary=stock_save.external[r.receipt_id]
 		if ext.get("resource")!=r.resource_id or ext.get("quantity")!=r.units or ext.get("hour")!=r.production_hour:return false

@@ -193,7 +193,7 @@ func _validated_rows(raw,limit:int,max_distance_m:float)->Dictionary:
 			row["path_surface"]=r.path_surface.duplicate(true)
 		elif r.has("path_surface"):return {"ok":false}
 		if Plots.is_plot(str(r.definition_id)):
-			if not Plots.valid_size(r.get("plot_width"),r.get("plot_depth")):return {"ok":false}
+			if not Plots.valid_size(r.get("plot_width"),r.get("plot_depth"),str(r.definition_id)):return {"ok":false}
 			row["plot_width"]=int(r.plot_width);row["plot_depth"]=int(r.plot_depth)
 			if not Plots.valid_surface(r.get("plot_surface"),row.plot_width,row.plot_depth):return {"ok":false}
 			row["plot_surface"]=r.plot_surface.duplicate(true)
@@ -537,7 +537,7 @@ func inspection_candidates()->Array:
 ## settlement. No instantiation per camera movement or new placement entity.
 func preview_mesh(id:String)->Mesh:
 	if not _visual_defs.has(id) or Footpath.is_route(id):return null
-	if Plots.is_plot(id):return Plots.mesh(id,10,10)
+	if Plots.is_plot(id):return Plots.mesh(id,Plots.minimum(id),Plots.minimum(id))
 	var d:Dictionary=_visual_defs[id]
 	var pack:String=d.pack_file
 	if not _cache.has(pack):

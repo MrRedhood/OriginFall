@@ -13,7 +13,7 @@ const TIER_YEARS:={"starter":35,"elementary":30,"high":25,"university":15}
 const TIER_LABELS:={"starter":"Starter school","elementary":"Elementary school","high":"High school / academy","university":"University"}
 const DAYS_PER_YEAR:=365
 const StockGroups=preload("res://game/scripts/settlement_stock_categories.gd")
-const SPECIAL:={"BLD-910003":"medicine_novice","BLD-000116":"medicine_novice","BLD-910009":"medicine_intermediate","PBL-000039":"medicine_advanced","PBL-000040":"medicine_advanced","PBL-000045":"education_school","BLD-910001":"education_advanced","BLD-910011":"education_advanced","BLD-910015":"education_university","BLD-000928":"education_university","BLD-000929":"education_university"}
+const SPECIAL:={"BLD-910003":"medicine_novice","BLD-000116":"medicine_novice","BLD-910009":"medicine_intermediate","PBL-000039":"medicine_advanced","PBL-000040":"medicine_advanced","PBL-000045":"education_school","BLD-910001":"education_advanced","BLD-910011":"education_advanced","BLD-910015":"education_university","BLD-000928":"education_university","BLD-000929":"education_university","PBL-000115":"agriculture_basic","PBL-000114":"agriculture_irrigated","PBL-000113":"agriculture_irrigated","PBL-000208":"agriculture_specialized","PBL-000209":"agriculture_specialized","PBL-000119":"agriculture_specialized"}
 const LEGACY_MAX_DAILY:=24
 var nodes:Dictionary={}
 var gates:Dictionary={}
@@ -31,7 +31,7 @@ var tier_work:Dictionary={"starter":0,"elementary":0,"high":0,"university":0}
 func _family(name:String,role:String,tech:String="")->String:
 	var s:=(name+" "+tech).to_lower()
 	if role=="shelter" or s.contains("housing"):return "housing"
-	if role=="livestock":return "food"
+	if role in ["livestock","farm"]:return "food"
 	if role=="water" or s.contains("water"):return "water"
 	if role in ["road","path"] or s.contains("transport") or s.contains("road"):return "transport"
 	if role=="storage" or s.contains("storage"):return "storage"
@@ -45,7 +45,7 @@ func _family(name:String,role:String,tech:String="")->String:
 	return "industry"
 
 func _node(id:String,title:String,rank:int,cost:int,prior:String="")->Dictionary:
-	if not nodes.has(id):nodes[id]={"id":id,"name":title,"rank":rank,"cost":cost,"prior":prior,"grants":[],"buildings":[],"categories":[],"recipes":[]}
+	if not nodes.has(id):nodes[id]={"id":id,"name":title,"rank":rank,"cost":cost,"prior":prior,"grants":[],"buildings":[],"categories":[],"recipes":[],"methods":[]}
 	return nodes[id]
 func _tag(row:Dictionary,category:String)->void:
 	if not category.is_empty() and category not in row.categories:row.categories.append(category)
@@ -73,6 +73,14 @@ func bind(owner,catalog,base:Array)->void:
 	_node("education_school","Elementary Education",ages.find("Classical"),6)
 	_node("education_advanced","High School & Advanced Education",ages.find("Classical"),10,"education_school")
 	_node("education_university","University & Applied Research",ages.find("Industrial"),18,"education_advanced")
+	if not owner.definition("BLD-000085").is_empty():
+		var method:=_node("animal_processing","Animal Processing Methods",ages.find("Neolithic"),3)
+		method.methods=["Specialist fat, bone and sinew recovery at a Smoke-Curing Hut; owned stone blanks required.","Feather collection after Bronze Age with an operational Felt-Making Workshop and owned stone blank."]
+		_tag(method,"Animals");_tag(method,"Tools");_tag(method,"Materials");_tag(method,"Clothes")
+	if not owner.definition("PBL-000115").is_empty():
+		_node("agriculture_basic","Field Cultivation Methods",ages.find("Neolithic"),3)
+		_node("agriculture_irrigated","Irrigated Crop Methods",ages.find("Neolithic"),3,"agriculture_basic")
+		_node("agriculture_specialized","Specialized Fibre & Oilseed Crops",ages.find("Copper Age"),5,"agriculture_basic")
 	for d in owner.definitions():
 		var rank:=maxi(0,ages.find(Camp.required(d,ages,true)))
 		var gate:String=SPECIAL.get(d.id,"")
@@ -120,6 +128,9 @@ func bind(owner,catalog,base:Array)->void:
 		var row:Dictionary=nodes[id]
 		if id.begins_with("medicine_"):_tag(row,"Medical")
 		if id.begins_with("education_"):_tag(row,"Education")
+		if id.begins_with("agriculture_"):
+			_tag(row,"Plants");_tag(row,"Food")
+			if id=="agriculture_specialized":_tag(row,"Materials");_tag(row,"Clothes")
 		for b in row.buildings:
 			if b.id in INSTITUTES:_tag(row,"Education")
 		_tag_asset_domains(row)
@@ -182,7 +193,7 @@ func buy(id:String,rank:int,day:int)->Dictionary:
 	if not str(row.prior).is_empty() and not purchased.has(row.prior):return {"ok":false,"reason":"Requires "+str(nodes[row.prior].name)}
 	if points()<int(row.cost):return {"ok":false,"reason":"Not enough research points"}
 	spent+=int(row.cost);purchased[id]=day
-	return {"ok":true,"reason":str(row.name)+" researched","buildings":row.buildings.size(),"grants":row.grants.size()}
+	return {"ok":true,"reason":str(row.name)+" researched","buildings":row.buildings.size(),"grants":row.grants.size(),"methods":row.methods.size()}
 func view(owner,rank:int,population:int)->Dictionary:
 	var rows:Array=[]
 	for id in nodes:

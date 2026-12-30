@@ -162,7 +162,7 @@ func _draw_preview(world,quote:Dictionary,day:int,points:PackedVector3Array)->vo
 	ghost.material_override.albedo_color=Color(tint,.56)
 	ghost.position=_at(world,quote.lat,quote.lon,Vector2.ZERO,day)-Vector3.UP*.16
 	ghost.rotation.y=-deg_to_rad(float(quote.orientation_deg))
-	if Plots.is_plot(id) and Plots.valid_size(quote.get("plot_width"),quote.get("plot_depth")):
+	if Plots.is_plot(id) and Plots.valid_size(quote.get("plot_width"),quote.get("plot_depth"),id):
 		if not bool(quote.get("dragging",false)):ghost.mesh=Plots.mesh(id,int(quote.plot_width),int(quote.plot_depth));ghost.show()
 	elif Art.SURVEY_MESH.has(id):
 		ghost.mesh=Art.SURVEY_MESH[id];ghost.show()

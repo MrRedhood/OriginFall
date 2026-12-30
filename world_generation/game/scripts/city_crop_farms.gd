@@ -1,0 +1,352 @@
+extends RefCounted
+## Sparse V2 crop fields. The construction owner supplies the surveyed tile
+## rectangle and immutable type. One ledger row per growing cycle, never one
+## entity or resource allocation per tile. All stocks use existing catalog IDs.
+const Calendar=preload("res://game/scripts/settlement_calendar.gd")
+const POLICY:="city_crop_field_work_v1"
+const SCHEMA:=1
+const MAX_HISTORY:=512
+const MAX_ACTIVE:=128
+const MAX_DAY:=40000000
+const MAX_FIELD_WORKERS:=8
+const SOW_TILES_PER_WORKER:=50
+const HARVEST_TILES_PER_WORKER:=100
+const ORDER_DEADLINE:=730
+const GROWTH_DEADLINE:=730
+# Abstract game stock units (not literal seed counts or kg). Grain/seed stock
+# or cane stalk cuttings are propagation inputs and the harvestable raw output.
+# Processing into flour, refined sugar, textiles, etc. remains the workshop's
+# own researched methods and material receipts.
+const CROPS={
+ "bread_wheat":{"name":"Bread wheat","kind":"general","days":105,"yield":3,"sow":[0],"harvest":[1,2],"min":7.0,"max":30.0,"moisture":.24},
+ "barley":{"name":"Barley","kind":"general","days":85,"yield":3,"sow":[0],"harvest":[1,2],"min":5.0,"max":29.0,"moisture":.21},
+ "maize":{"name":"Maize","kind":"general","days":100,"yield":4,"sow":[0,1],"harvest":[1,2],"min":12.0,"max":34.0,"moisture":.27},
+ "millet":{"name":"Millet","kind":"general","days":75,"yield":3,"sow":[0,1],"harvest":[1,2],"min":12.0,"max":35.0,"moisture":.18},
+ "quinoa_seed":{"name":"Quinoa","kind":"general","days":95,"yield":3,"sow":[0,1],"harvest":[1,2],"min":5.0,"max":29.0,"moisture":.20},
+ "buckwheat_seed":{"name":"Buckwheat","kind":"general","days":65,"yield":3,"sow":[0,1],"harvest":[1,2],"min":8.0,"max":30.0,"moisture":.26},
+ "chickpea_seed":{"name":"Chickpea","kind":"general","days":90,"yield":3,"sow":[0],"harvest":[1,2],"min":8.0,"max":32.0,"moisture":.24},
+ "lentil_seed":{"name":"Lentil","kind":"general","days":85,"yield":3,"sow":[0],"harvest":[1,2],"min":6.0,"max":30.0,"moisture":.24},
+ "soybean_seed":{"name":"Soybean","kind":"general","days":105,"yield":3,"sow":[0,1],"harvest":[1,2],"min":13.0,"max":33.0,"moisture":.31},
+ "rice":{"name":"Rice","kind":"paddy","days":100,"yield":4,"sow":[0,1,2],"harvest":[1,2],"min":15.0,"max":36.0,"moisture":.46},
+ "sugarcane_stalk":{"name":"Sugarcane (stalk cuttings)","kind":"specialized","winter_growth":true,"days":270,"yield":4,"sow":[0,1,2],"harvest":[0,1,2],"min":17.0,"max":38.0,"moisture":.38},
+ "cotton_seed":{"name":"Cotton","output":"cotton_boll","kind":"specialized","days":135,"yield":3,"sow":[0,1],"harvest":[1,2],"min":15.0,"max":35.0,"moisture":.27},
+ "flax_seed":{"name":"Flax","output":"flax_stalk","kind":"specialized","days":90,"yield":3,"sow":[0],"harvest":[1,2],"min":7.0,"max":30.0,"moisture":.28},
+ "sunflower_seed":{"name":"Sunflower seed","kind":"specialized","days":100,"yield":3,"sow":[0,1],"harvest":[1,2],"min":10.0,"max":33.0,"moisture":.25},
+ "mustard_seed":{"name":"Mustard seed","kind":"specialized","days":85,"yield":3,"sow":[0],"harvest":[1,2],"min":6.0,"max":30.0,"moisture":.25}
+}
+var world
+var stock
+var owner
+var valid:=false
+var clock:=0
+var pending_day:=0
+var remaining_crew:=0
+var crew_spent_today:=0
+var rows:Dictionary={}
+var active:Dictionary={} # field ID -> cycle, derived from validated rows
+var _base_cache:Dictionary={} # field -> immutable terrain data, derived only
+
+func _init(w,p,c)->void:
+	world=w;stock=p;owner=c
+	valid=world!=null and stock!=null and owner!=null and world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2" and stock.catalog.valid
+	if valid:
+		clock=owner.current_day()
+		for id in CROPS:
+			if not stock.catalog.has_resource(id) or not stock.catalog.has_resource(str(CROPS[id].get("output",id))):valid=false;break
+
+func _whole(v:Variant,lo:int,hi:int)->bool:
+	return typeof(v) in [TYPE_INT,TYPE_FLOAT] and is_finite(float(v)) and floorf(float(v))==float(v) and v>=lo and v<=hi
+func _fail(reason:String)->Dictionary:return {"ok":false,"reason":reason}
+func _field(instance_id:String,require_operational:bool=true)->Dictionary:
+	var r:Dictionary=owner.get_instance(instance_id)
+	if r.is_empty() or r.get("status") == "cancelled":return {}
+	var def:Dictionary=owner.definition(str(r.definition_id))
+	if def.get("role")!="farm" or not def.get("farm_kind","") in ["general","paddy","specialized"]:return {}
+	if require_operational and not owner.is_operational(instance_id):return {}
+	if not r.get("tiles") is Dictionary:return {}
+	var t:Dictionary=r.tiles
+	if not _whole(t.get("width"),1,200) or not _whole(t.get("depth"),1,200):return {}
+	return {"id":instance_id,"name":str(def.name),"definition_id":str(r.definition_id),"kind":str(def.farm_kind),"allowed":def.get("farm_crops",[]),"width":int(t.width),"depth":int(t.depth),"area":int(t.width)*int(t.depth),"lat":float(r.lat),"lon":float(r.lon),"created_day":int(r.created_day),"operational":owner.is_operational(instance_id),"techs":def.get("techs",[]),"era":str(def.era)}
+func _supports(f:Dictionary,crop_id:String)->bool:
+	if f.is_empty() or not CROPS.has(crop_id):return false
+	var crop:Dictionary=CROPS[crop_id]
+	return f.kind==crop.kind and (f.allowed.is_empty() or crop_id in f.allowed)
+func _seed_receipt(id:String)->String:return "farm:%s:%s:seed"%[world.world_seed,id]
+func _harvest_receipt(id:String)->String:return "farm:%s:%s:harvest"%[world.world_seed,id]
+func _cycle_id(n:int)->String:return "FIELD-CYCLE-%05d"%n
+func _done(r:Dictionary)->bool:return int(r.harvest_day)>=0 or int(r.expired_day)>=0
+func synchronized(day:int)->bool:return valid and clock==day and pending_day==0
+func _boundary(day:int)->bool:return valid and synchronized(day) and owner.current_day()==day and not owner.pending_work() and not stock.is_tick_pending() and stock.clock==day*24
+func _terrain(f:Dictionary)->Dictionary:
+	if _base_cache.has(f.id):return _base_cache[f.id]
+	var b:Dictionary=world.sample_base(f.lat,f.lon,0)
+	# Climate only needs immutable baseline temperature/moisture. Preserve
+	# actual terrain water and fresh-water distance for wet-field eligibility.
+	var sample:Dictionary=world.sample(f.lat,f.lon,180)
+	var result:Dictionary={"base":b,"water":str(b.get("water",sample.get("water","outside world"))),"freshwater":float(b.get("freshwater_distance_m",INF)),"fertility":float(sample.get("soil_fertility",0.0))}
+	_base_cache[f.id]=result
+	return result
+func _weather(f:Dictionary,day:int)->Dictionary:
+	var t:=_terrain(f)
+	# The civil calendar deliberately arrives in the modeled summer (+180).
+	return world.environment.climate(world,f.lat,f.lon,day+180,t.base)
+func _site_ok(f:Dictionary)->bool:
+	var t:=_terrain(f)
+	if t.water!="none" or t.fertility<.20:return false
+	return f.kind!="paddy" or t.freshwater<=128.0
+func _suitable(f:Dictionary,crop:Dictionary,day:int)->bool:
+	var ch:=_weather(f,day)
+	var temp:=float(ch.get("temperature_c",-100));var humidity:=float(ch.get("humidity",0))
+	return temp>=float(crop.min) and temp<=float(crop.max) and humidity>=float(crop.moisture) and float(ch.get("daylight_hours",0))>=6 and not ch.get("freeze",true) and not ch.get("storm",true) and not ch.get("drought",true) and (Calendar.season_slot(day)!=3 or bool(crop.get("winter_growth",false)))
+func _harvest_window(mature:int,crop:Dictionary)->Vector2i:
+	# Find first available seasonal harvest day, then the end of that
+	# contiguous seasonal window. A missed season spoils the mature crop.
+	var begin:=mature
+	for i in 365:
+		if Calendar.season_slot(begin) in crop.harvest:break
+		begin+=1
+	var end:=begin
+	for i in 365:
+		if Calendar.season_slot(end) not in crop.harvest:break
+		end+=1
+	return Vector2i(begin,end)
+func _sow_reason(f:Dictionary,crop_id:String,day:int,techs:Array,era:String)->String:
+	if not _supports(f,crop_id):return "This crop requires its corresponding farm type"
+	if not f.operational:return "Finish or repair this farm"
+	if not stock.catalog.era_allows(era,"Neolithic") or not stock.catalog.era_allows(era,f.era):return "Requires Neolithic farming"
+	for tech in f.techs:
+		if tech not in techs:return "Requires researched farm knowledge"
+	if owner.has_method("research_family"):
+		var gate:=str(owner.research_family(str(f.definition_id)))
+		if not gate.is_empty() and "research."+gate not in techs:return "Requires purchased farm research family"
+	if active.has(f.id):return "A crop cycle already occupies this field"
+	if rows.size()>=MAX_HISTORY or active.size()>=MAX_ACTIVE:return "Field crop history or active crop limit reached"
+	var crop:Dictionary=CROPS[crop_id]
+	if Calendar.season_slot(day) not in crop.sow:return "Sow in "+Calendar.names(crop.sow)
+	if not _site_ok(f):return "Requires fertile dry land; rice paddy also needs nearby fresh water"
+	if not _suitable(f,crop,day):return "Current temperature, rain or soil moisture unsuitable for sowing"
+	if stock.available(crop_id)<int(f.area):return "Need %d owned %s units (%d available)"%[int(f.area),str(crop.name),stock.available(crop_id)]
+	return ""
+func sow(instance_id:String,crop_id:String,day:int,techs:Array,era:String)->Dictionary:
+	if not _boundary(day):return _fail("Wait for a completed field and game day")
+	var f:=_field(instance_id,false)
+	var error:=_sow_reason(f,crop_id,day,techs,era)
+	if not error.is_empty():return _fail(error)
+	var id:=_cycle_id(rows.size()+1);var debit:=_seed_receipt(id);var req:Dictionary={crop_id:int(f.area)}
+	if not stock.reserve_inputs(req,debit):return _fail(stock.last_error)
+	if not stock.consume_reservation(debit):
+		stock.release_reservation(debit);return _fail("Seed input debit refused")
+	rows[id]={"id":id,"field":instance_id,"crop":crop_id,"area":int(f.area),"ordered_day":day,"checked_day":day,"sow_work":0,"sown_day":-1,"growth_days":0,"mature_day":-1,"harvest_order_day":-1,"harvest_work":0,"harvest_day":-1,"expired_day":-1}
+	active[instance_id]=id
+	return {"ok":true,"reason":"Sowing ordered; owned seeds committed. Free workers will plant the field over game days.","id":id,"field":instance_id,"seed_units":int(f.area)}
+func _harvest_reason(r:Dictionary,f:Dictionary,day:int)->String:
+	if r.is_empty() or f.is_empty():return "Select a growing field"
+	if not f.operational:return "Repair this farm before harvesting"
+	if _done(r):return "Crop cycle finished"
+	if int(r.harvest_order_day)>=0:return "Harvest already ordered"
+	if int(r.mature_day)<0:return "Crop not yet mature"
+	var window:=_harvest_window(int(r.mature_day),CROPS[r.crop])
+	if day<window.x or day>=window.y:return "Harvest in "+Calendar.names(CROPS[r.crop].harvest)
+	return ""
+func harvest(instance_id:String,day:int)->Dictionary:
+	if not _boundary(day):return _fail("Wait for completed field and calendar work")
+	var r:Dictionary=rows.get(active.get(instance_id,""),{})
+	var error:=_harvest_reason(r,_field(instance_id,false),day)
+	if not error.is_empty():return _fail(error)
+	r.harvest_order_day=day
+	return {"ok":true,"reason":"Harvest ordered; raw stock is credited only when the assigned daily work completes.","id":str(r.id),"field":instance_id}
+func _progress_work(remaining:int,rate:int)->int:
+	var workers:=mini(remaining_crew,mini(MAX_FIELD_WORKERS,ceili(float(remaining)/rate)))
+	remaining_crew-=workers;crew_spent_today+=workers
+	return mini(remaining,workers*rate)
+func _finish(r:Dictionary,day:int,expired:bool)->void:
+	if expired:r.expired_day=day
+	else:r.harvest_day=day
+	active.erase(r.field)
+func _advance_row(r:Dictionary,day:int)->void:
+	var f:=_field(str(r.field),false)
+	if f.is_empty():_finish(r,day,true);return
+	var crop:Dictionary=CROPS[r.crop];var area:=int(r.area)
+	if int(r.sown_day)<0:
+		if day>int(r.ordered_day)+ORDER_DEADLINE:_finish(r,day,true);return
+		if f.operational and Calendar.season_slot(day) in crop.sow and _suitable(f,crop,day):
+			r.sow_work=int(r.sow_work)+_progress_work(area-int(r.sow_work),SOW_TILES_PER_WORKER)
+			if int(r.sow_work)==area:r.sown_day=day
+		return
+	if int(r.mature_day)<0:
+		if day>int(r.sown_day)+GROWTH_DEADLINE:_finish(r,day,true);return
+		if _suitable(f,crop,day):
+			r.growth_days=int(r.growth_days)+1
+			if int(r.growth_days)==int(crop.days):r.mature_day=day
+		return
+	var window:=_harvest_window(int(r.mature_day),crop)
+	if day>=window.y:_finish(r,day,true);return
+	if day<window.x or int(r.harvest_order_day)<0 or not f.operational:return
+	# Storms interrupt harvest; ready crops may wait in their finite window.
+	if _weather(f,day).get("storm",true):return
+	if int(r.harvest_work)<area:r.harvest_work=int(r.harvest_work)+_progress_work(area-int(r.harvest_work),HARVEST_TILES_PER_WORKER)
+	if int(r.harvest_work)==area:
+		var units:=area*int(crop.yield);var receipt:=_harvest_receipt(str(r.id))
+		var output:=str(crop.get("output",r.crop))
+		if stock.can_credit_external(output,units,receipt) and stock.credit_external(output,units,receipt):_finish(r,day,false)
+func advance_budget(day:int,budget:int,workers_already_used:int=0)->Dictionary:
+	if not valid or budget<0 or day<0 or day>MAX_DAY or owner.current_day()!=day or owner.pending_work() or stock.is_tick_pending() or stock.clock!=day*24:return {"complete":false,"work":0}
+	if synchronized(day):return {"complete":true,"work":0}
+	if day!=clock+1:return {"complete":false,"work":0}
+	if pending_day==0:
+		pending_day=day;remaining_crew=maxi(0,int(owner.workforce_snapshot().available)-maxi(0,workers_already_used));crew_spent_today=0
+	elif pending_day!=day:return {"complete":false,"work":0}
+	var ids:=active.values();ids.sort();var work:=0
+	for id in ids:
+		var r:Dictionary=rows[id]
+		if int(r.checked_day)==day:continue
+		if work>=budget:return {"complete":false,"work":work}
+		if int(r.checked_day)!=day-1:return {"complete":false,"work":work}
+		_advance_row(r,day);r.checked_day=day;work+=1
+	clock=day;pending_day=0;remaining_crew=0
+	return {"complete":true,"work":work}
+func _cycle_view(r:Dictionary,day:int)->Dictionary:
+	if r.is_empty():return {}
+	var out:=r.duplicate(true);var crop:Dictionary=CROPS[r.crop]
+	out.name=str(crop.name);out.output=str(crop.get("output",r.crop));out.output_name=stock.catalog.resource_name(out.output);out.harvest_units=int(r.area)*int(crop.yield);out.sow_progress=float(r.sow_work)/float(r.area);out.growth_progress=float(r.growth_days)/float(crop.days);out.harvest_progress=float(r.harvest_work)/float(r.area)
+	out.status="harvested" if int(r.harvest_day)>=0 else "expired" if int(r.expired_day)>=0 else "sowing" if int(r.sown_day)<0 else "growing" if int(r.mature_day)<0 else "harvesting" if int(r.harvest_order_day)>=0 else "ready" if day>=_harvest_window(int(r.mature_day),crop).x else "season_wait"
+	return out
+func view(day:int,techs:Array,era:String)->Dictionary:
+	var fields:Array=[]
+	if not valid:return {"ok":false,"day":day,"fields":fields}
+	var latest:Dictionary={}
+	for row in rows.values():
+		if _done(row):latest[row.field]=row
+	for instance in owner.list_instances():
+		var f:=_field(str(instance.id),false)
+		if f.is_empty():continue
+		var crops:Array=[]
+		for id in CROPS:
+			if not _supports(f,id):continue
+			var reason:=_sow_reason(f,id,day,techs,era)
+			crops.append({"id":id,"name":CROPS[id].name,"seed_units":int(f.area),"harvest_units":int(f.area)*int(CROPS[id].yield),"output_name":stock.catalog.resource_name(str(CROPS[id].get("output",id))),"sow_ready":reason.is_empty() and _boundary(day),"reason":reason,"sow_seasons":Calendar.names(CROPS[id].sow),"harvest_seasons":Calendar.names(CROPS[id].harvest),"growth_days":CROPS[id].days})
+		var cycle:Dictionary=rows.get(active.get(f.id,""),{})
+		var reason:=_harvest_reason(cycle,f,day)
+		fields.append({"id":f.id,"name":f.name,"kind":f.kind,"width":f.width,"depth":f.depth,"area":f.area,"operational":f.operational,"cycle":_cycle_view(cycle,day),"last_cycle":_cycle_view(latest.get(f.id,{}),day),"crops":crops,"harvest_ready":reason.is_empty() and _boundary(day),"harvest_reason":reason})
+	return {"ok":true,"day":day,"fields":fields}
+func expected_external_ids()->Array:
+	var ids:Array=[]
+	for r in rows.values():
+		if int(r.harvest_day)>=0:ids.append(_harvest_receipt(r.id))
+	return ids
+func expected_reservation_ids()->Array:
+	var ids:Array=[]
+	for r in rows.values():ids.append(_seed_receipt(r.id))
+	return ids
+func snapshot()->Dictionary:
+	return {"schema":SCHEMA,"policy":POLICY,"clock":clock,"pending_day":pending_day,"remaining_crew":remaining_crew,"crew_spent_today":crew_spent_today,"rows":rows.duplicate(true)}
+
+func _sow_history_ok(r:Dictionary,f:Dictionary,crop:Dictionary)->bool:
+	var start:=int(r.ordered_day);var sown:=int(r.sown_day);var checked:=int(r.checked_day)
+	if Calendar.season_slot(start) not in crop.sow or not _site_ok(f) or not _suitable(f,crop,start):return false
+	var stop:=sown if sown>=0 else mini(checked,start+ORDER_DEADLINE)
+	if stop>start+ORDER_DEADLINE:return false
+	var eligible:=0
+	for d in range(start+1,stop+1):
+		if Calendar.season_slot(d) in crop.sow and _suitable(f,crop,d):eligible+=1
+	if int(r.sow_work)>eligible*MAX_FIELD_WORKERS*SOW_TILES_PER_WORKER:return false
+	if sown>=0:
+		if int(r.sow_work)!=int(r.area) or not Calendar.season_slot(sown) in crop.sow or not _suitable(f,crop,sown):return false
+	elif int(r.sow_work)>=int(r.area):return false
+	return true
+func _growth_history_ok(r:Dictionary,f:Dictionary,crop:Dictionary)->bool:
+	var sown:=int(r.sown_day);var mature:=int(r.mature_day)
+	if sown<0:return int(r.growth_days)==0 and mature==-1 and int(r.harvest_order_day)==-1 and int(r.harvest_work)==0 and int(r.harvest_day)==-1
+	var stop:=mature if mature>=0 else mini(int(r.checked_day),sown+GROWTH_DEADLINE)
+	if stop>sown+GROWTH_DEADLINE:return false
+	var count:=0;var computed_mature:=-1
+	for d in range(sown+1,stop+1):
+		if _suitable(f,crop,d):count+=1
+		if count==int(crop.days):computed_mature=d;break
+	return count==int(r.growth_days) and mature==computed_mature
+func _harvest_history_ok(r:Dictionary,f:Dictionary,crop:Dictionary)->bool:
+	var order:=int(r.harvest_order_day);var harvested:=int(r.harvest_day);var mature:=int(r.mature_day)
+	if order<0:return int(r.harvest_work)==0 and harvested==-1
+	if mature<0:return false
+	var window:=_harvest_window(mature,crop)
+	if order<window.x or order>=window.y:return false
+	if harvested>=0 and (harvested<=order or harvested>=window.y or int(r.harvest_work)!=int(r.area) or _weather(f,harvested).get("storm",true)):return false
+	var last:=harvested if harvested>=0 else mini(int(r.checked_day),window.y-1)
+	var eligible:=0
+	for d in range(order+1,last+1):
+		if not _weather(f,d).get("storm",true):eligible+=1
+	return int(r.harvest_work)<=eligible*MAX_FIELD_WORKERS*HARVEST_TILES_PER_WORKER
+func _expiry_ok(r:Dictionary,crop:Dictionary)->bool:
+	var deadline:=int(r.ordered_day)+ORDER_DEADLINE+1
+	if int(r.sown_day)>=0:deadline=int(r.sown_day)+GROWTH_DEADLINE+1
+	if int(r.mature_day)>=0:deadline=_harvest_window(int(r.mature_day),crop).y
+	if int(r.harvest_day)>=0:return int(r.expired_day)==-1 and int(r.checked_day)==int(r.harvest_day)
+	if int(r.expired_day)>=0:return int(r.expired_day)==deadline and int(r.checked_day)==deadline
+	return int(r.checked_day)<deadline
+func restore(raw:Variant,day:int,production_data:Dictionary)->bool:
+	if not valid or not _whole(day,0,MAX_DAY):return false
+	if raw is Dictionary and raw.is_empty():
+		# Older city saves: no historical crop rows; reject unowned farm
+		# receipts rather than ignoring them after a save loses its farm state.
+		for kind in ["external","reservations"]:
+			for key in production_data.get(kind,{}):
+				if str(key).begins_with("farm:"):return false
+		clock=day;pending_day=0;remaining_crew=0;crew_spent_today=0;rows.clear();active.clear();_base_cache.clear();return true
+	if not raw is Dictionary or raw.size()!=7 or raw.get("schema")!=SCHEMA or raw.get("policy")!=POLICY or not raw.get("rows") is Dictionary or raw.rows.size()>MAX_HISTORY:return false
+	if not _whole(raw.get("clock"),maxi(0,day-1),day) or not _whole(raw.get("pending_day"),0,day) or not _whole(raw.get("remaining_crew"),0,owner.workforce_snapshot().capacity) or not _whole(raw.get("crew_spent_today"),0,30):return false
+	var restored_clock:=int(raw.clock);var pending:=int(raw.pending_day);var crew:=int(raw.remaining_crew);var spent:=int(raw.crew_spent_today)
+	if pending!=0 and (pending!=day or pending!=restored_clock+1 or crew+spent>int(owner.workforce_snapshot().available)):return false
+	if pending==0 and crew!=0:return false
+	if not production_data.get("external") is Dictionary or not production_data.get("reservations") is Dictionary:return false
+	var new_rows:Dictionary={};var new_active:Dictionary={};var finished_by_field:Dictionary={};var seed_ids:Dictionary={};var harvest_ids:Dictionary={}
+	var previous_order:=-1
+	var check_limit:=pending if pending!=0 else restored_clock
+	var raw_rows:Dictionary=raw.rows
+	for n in range(1,raw_rows.size()+1):
+		var id:=_cycle_id(n);var v:Variant=raw_rows.get(id)
+		if not v is Dictionary or v.size()!=14 or v.get("id")!=id or not v.get("field") is String or not v.get("crop") is String:return false
+		var f:=_field(v.field,false)
+		if not _supports(f,v.crop):return false
+		var crop:Dictionary=CROPS[v.crop]
+		if not _whole(v.get("area"),int(f.area),int(f.area)) or not _whole(v.get("ordered_day"),maxi(int(f.created_day),previous_order),restored_clock):return false
+		var order:=int(v.ordered_day);previous_order=order
+		if new_active.has(v.field) or int(finished_by_field.get(v.field,-1))>order:return false
+		if not _whole(v.get("checked_day"),order,check_limit) or not _whole(v.get("sow_work"),0,int(f.area)) or not _whole(v.get("growth_days"),0,int(crop.days)) or not _whole(v.get("harvest_work"),0,int(f.area)):return false
+		var checked:=int(v.checked_day)
+		for k in ["sown_day","mature_day","harvest_order_day","harvest_day","expired_day"]:
+			if not _whole(v.get(k),-1,checked) or (int(v[k])>=0 and int(v[k])<order):return false
+		if int(v.sown_day)>=0 and int(v.sown_day)<=order:return false
+		if int(v.mature_day)>=0 and (int(v.sown_day)<0 or int(v.mature_day)<=int(v.sown_day)):return false
+		if int(v.harvest_order_day)>=0 and (int(v.mature_day)<0 or int(v.harvest_order_day)<int(v.mature_day) or int(v.harvest_order_day)>restored_clock):return false
+		if int(v.harvest_day)>=0 and int(v.harvest_order_day)<0:return false
+		if not _sow_history_ok(v,f,crop) or not _growth_history_ok(v,f,crop) or not _harvest_history_ok(v,f,crop) or not _expiry_ok(v,crop):return false
+		var seed_id:=_seed_receipt(id);var debit:Dictionary=production_data.reservations.get(seed_id,{})
+		if debit.get("status")!="consumed" or int(debit.get("hour",-1))!=order*24 or not debit.get("requirements") is Dictionary or debit.requirements.size()!=1 or int(debit.requirements.get(v.crop,0))!=int(f.area):return false
+		seed_ids[seed_id]=true
+		if int(v.harvest_day)>=0:
+			var receipt:=_harvest_receipt(id);var credit:Dictionary=production_data.external.get(receipt,{})
+			if credit.get("resource")!=str(crop.get("output",v.crop)) or int(credit.get("quantity",0))!=int(f.area)*int(crop.yield) or int(credit.get("hour",-1))!=int(v.harvest_day)*24:return false
+			harvest_ids[receipt]=true
+		if _done(v):finished_by_field[v.field]=checked
+		else:
+			if checked<restored_clock:return false
+			new_active[v.field]=id
+		var row:Dictionary=v.duplicate(true)
+		for key in ["area","ordered_day","checked_day","sow_work","sown_day","growth_days","mature_day","harvest_order_day","harvest_work","harvest_day","expired_day"]:row[key]=int(row[key])
+		new_rows[id]=row
+	if new_active.size()>MAX_ACTIVE:return false
+	# During bounded daily work, processed cycle IDs must form a prefix of
+	# the day's active cycles. Rows that just ended still count in that prefix.
+	if pending!=0:
+		var unprocessed:=false
+		for r in new_rows.values():
+			if _done(r) and int(r.checked_day)<pending:continue
+			if int(r.checked_day)<pending:unprocessed=true
+			elif unprocessed:return false
+		if not unprocessed:return false
+	for key in production_data.external:
+		if str(key).begins_with("farm:") and not harvest_ids.has(key):return false
+	for key in production_data.reservations:
+		if str(key).begins_with("farm:") and not seed_ids.has(key):return false
+	rows=new_rows;active=new_active;clock=restored_clock;pending_day=pending;remaining_crew=crew;crew_spent_today=spent
+	return true

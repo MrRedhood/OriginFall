@@ -206,7 +206,7 @@ func run()->void:
 		await process_frame
 	check(scene.build_catalog.group=="Food" and not scene.build_catalog.matches.is_empty(),"Food icon opens actual food/pasture buildings")
 	var plot_ids:Array=scene.build_catalog.matches.map(func(d):return d.id)
-	check(preload("res://game/scripts/livestock_plot_catalog.gd").IDS.all(func(id):return id in plot_ids),"All six pasture/paddock/barn types are real selectable catalog blueprints")
+	check(preload("res://game/scripts/livestock_plot_catalog.gd").IDS.all(func(id):return id in plot_ids),"All twelve farm/pasture/paddock/barn types are actual selectable blueprints")
 	check(preload("res://game/ui/colony_art.gd").picture("PBL-000104")!=null and preload("res://game/ui/colony_art.gd").picture("PBL-000201")!=null,"Distinct procedural livestock cards")
 	var panel=scene.construction_panel
 	check(panel.select_building_definition("PBL-000104"),"Actual construction panel selects pasture")
@@ -426,9 +426,27 @@ func run()->void:
 			var second:=Workshop._read_verified_payload(path)
 			check(second.code=="payload" and JSON.parse_string(JSON.stringify(school_cost))==second.data.research,"Exact partial education progress and point ledger saved")
 			if second.code!="payload" or JSON.parse_string(JSON.stringify(school_cost))!=second.data.research:printerr("Research save status: ",reopened.workshop.save_status," expected: ",school_cost," saved: ",second.get("data",{}).get("research",{}))
-			var loaded:Dictionary=reopened.workshop.load_snapshot(second.data)
-			check(not loaded.is_empty() and JSON.stringify(reopened.workshop.research.snapshot())==JSON.stringify(school_cost),"Research ownership and point ledger round-trip")
-			if loaded.is_empty() or JSON.stringify(reopened.workshop.research.snapshot())!=JSON.stringify(school_cost):printerr("Research restore: ",loaded.is_empty()," expected: ",school_cost," actual: ",reopened.workshop.research.snapshot())
+			var loaded:Dictionary=reopened.workshop._restore_validated(second.data)
+			check(not loaded.is_empty() and JSON.stringify(loaded.research.snapshot())==JSON.stringify(school_cost),"Research ownership and point ledger round-trip")
+			if loaded.is_empty() or JSON.stringify(loaded.research.snapshot())!=JSON.stringify(school_cost):printerr("Research restore: ",loaded.is_empty()," expected: ",school_cost)
+			# Actual unsupplied settlement reaches mortality and HUD/journal/region
+			# must reconcile without stale 30-person render/worker counters.
+			reopened.living.request_days(14)
+			check(await wait_for(func():return reopened.workshop.extinct() and reopened._economy_settled(),90000),"Real unsupplied settlement reaches zero living citizens")
+			if reopened.workshop.extinct():
+				check(await wait_for(func():return reopened.virtual_regions.day==reopened._current_game_day() and reopened._sync_city_population(),30000),"Region mortality reconciled")
+				reopened._journal_poll_ms=-1000;reopened._city_journal_tick()
+				var actual_deaths:Array=reopened.workshop.survival.report_since(-1).filter(func(event):return event.has("cause"))
+				check(actual_deaths.size()==30 and actual_deaths.all(func(event):return not str(event.name).is_empty() and not str(event.cause).is_empty()),"All actual citizen deaths have names and causes")
+				check(reopened.workshop.construction.workforce_snapshot().capacity==0 and reopened.workshop.living_population()==0,"No living workforce or HUD population after extinction")
+				check(reopened.virtual_regions.region_snapshot(region).population==0 and reopened.city_journal.entries.any(func(e):return str(e.text).contains("died:")),"Regional count and dated death journal reflect actual deaths")
+				check(not reopened._calendar_gate(reopened._current_game_day()),"Extinction is terminal for new simulation days")
+				reopened._queue_world_save()
+				check(await wait_for(func():return reopened.workshop_save=="",30000),"Extinct world saved")
+				var final_save:=Workshop._read_verified_payload(path)
+				var final_restored:Dictionary=reopened.workshop._restore_validated(final_save.data) if final_save.code=="payload" else {}
+				check(not final_restored.is_empty() and final_restored.survival.living_count()==0 and final_restored.construction.crew_capacity()==0,"Death state remains exact through actual checksummed save restoration")
+
 	if ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1":
 		# A checksummed legacy metadata fixture must be protected, not
 		# interpreted as the new virtual world or overwritten.

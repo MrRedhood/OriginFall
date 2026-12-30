@@ -47,7 +47,7 @@ var _tab_buttons:Array[Button]=[]
 var _tab_pages:Array[VBoxContainer]=[]
 var _active_tab:=0
 var _tab_scroll:ScrollContainer
-const ROLE_NAMES:={"":"All roles","shelter":"Shelter","storage":"Storage","processing":"Workshops","water":"Water","sanitation":"Sanitation","civic":"Civic","path":"Paths","road":"Roads","livestock":"Pastures & barns"}
+const ROLE_NAMES:={"":"All roles","shelter":"Shelter","storage":"Storage","processing":"Workshops","water":"Water","sanitation":"Sanitation","civic":"Civic","path":"Paths","road":"Roads","livestock":"Pastures & barns","farm":"Crop farms"}
 var _instances:Array=[]
 var _jobs:Array=[]
 var _recipes:Array=[]
@@ -312,7 +312,7 @@ func _build_ui()->void:
 	_button(orientation_row,"Rotate",func():
 		var next:=(_orientation_picker.selected+1)%4
 		_orientation_picker.select(next);_select_orientation(next))
-	_plot_reset=_button(col,"Reset livestock plot to 10 × 10",func():_reset_plot();_forget_review();_refresh_site());_plot_reset.hide()
+	_plot_reset=_button(col,"Reset field to minimum size",func():_reset_plot();_forget_review();_refresh_site());_plot_reset.hide()
 	_path_snap=CheckBox.new();_path_snap.text="Snap to nearby path edge";_path_snap.custom_minimum_size.y=42;_path_snap.button_pressed=true;_path_snap.hide();col.add_child(_path_snap)
 	_path_snap.toggled.connect(func(_enabled):_forget_review();_refresh_site())
 	_route_strip_panel=RoutePanel.new();col.add_child(_route_strip_panel)
@@ -556,7 +556,7 @@ func _open_stock_reference()->void:
 ## shown to the player. Cache diagnostics are deliberately excluded; the owner
 ## still repeats authoritative validation for every command.
 func _reset_plot()->void:
-	_plot_anchor=[];_plot_geo=[];_plot_width=10;_plot_depth=10;_plot_dragging=false
+	_plot_anchor=[];_plot_geo=[];_plot_width=Plots.minimum(_current_def);_plot_depth=Plots.minimum(_current_def);_plot_dragging=false
 func plot_drag_enabled()->bool:
 	return _binding_current() and is_visible_in_tree() and _active_tab==0 and not _preview_cancelled and survey.is_empty() and Plots.is_plot(_current_def) and _authority.tile_placement_enabled()
 func begin_plot_drag(point:Array)->bool:
@@ -566,7 +566,7 @@ func begin_plot_drag(point:Array)->bool:
 	return update_plot_drag(point)
 func update_plot_drag(point:Array)->bool:
 	if not _plot_dragging or not plot_drag_enabled():return false
-	var row:Dictionary=_authority.tile_drag(_plot_anchor,point)
+	var row:Dictionary=_authority.tile_drag(_plot_anchor,point,_current_def)
 	if row.is_empty():
 		_plot_geo=[];site_preview_changed.emit({});return false
 	_plot_geo=[row.lat,row.lon];_plot_width=row.width;_plot_depth=row.depth
@@ -836,7 +836,7 @@ func _refresh_site_impl()->void:
 	_site_label.text="%s • %s° slope (limit %s°) • %s\nSoil: %s • %s × %s m • %d°\nDay %d • %.7f° lat / %.7f° lon\nTotal work: %s crew-hours\nMaterials (needed / available now): %s\nFirst stage missing: %s"%[verdict,"%.1f"%float(a.get("slope_degrees",0)),str(d.max_slope_deg),a.get("landform",""),a.get("soil","unknown"),a.get("site_width_m",d.site_width_m),a.get("site_depth_m",d.site_depth_m),_orientation_deg,key.day,rad_to_deg(key.lat),rad_to_deg(key.lon),hours,_resources(total,true),_resources(a.get("material_shortage",{}))]
 	if a.has("tiles"):
 		_site_label.text+="\nFootprint: %d × %d tiles (1 tile = 1 m)."%[int(a.tiles.width),int(a.tiles.depth)]
-	if Plots.is_plot(_current_def):_site_label.text+="\nHold and drag terrain to size this enclosure (10–200 per side). Capacity estimate: %d."%int(d.capacity)
+	if Plots.is_plot(_current_def):_site_label.text+="\nHold and drag terrain (%d–200 tiles per side). Size capacity: %d."%[Plots.minimum(_current_def),int(d.capacity)]
 	if not _range_caption.is_empty():_site_label.text+="\n"+_range_caption+" within straight-line range. Does not guarantee service."
 	if _material_rows.size()>1:
 		var chosen_name:String=str(plan.get("name","Original materials"))
@@ -1046,7 +1046,7 @@ func _select_orientation(i:int)->void:
 	_preview_cancelled=false;_forget_review();_refresh_site()
 
 func _select_def(i:int)->void:
-	if i>=0 and i<_defs.size():_reset_plot();_current_def=str(_defs[i].id);_preview_cancelled=false;_forget_review();_refresh_material_choices();_refresh_site()
+	if i>=0 and i<_defs.size():_current_def=str(_defs[i].id);_reset_plot();_preview_cancelled=false;_forget_review();_refresh_material_choices();_refresh_site()
 func _select_instance(i:int)->void:
 	if i>=0 and i<_instances.size():_current_instance=str(_instances[i].id);_current_recipe="";_refresh_instance();_refresh_recipe_list()
 func _select_recipe(i:int)->void:

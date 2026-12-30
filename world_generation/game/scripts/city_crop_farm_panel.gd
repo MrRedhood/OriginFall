@@ -1,0 +1,103 @@
+extends VBoxContainer
+## Embedded, scroll-parent-friendly field controls. The sole command payload
+## is an existing field identity and crop ID; no caller-supplied seed amount,
+## dimensions, weather, labor or day. Actual authority rechecks every option.
+var provider:Callable
+var dispatch:Callable
+var field_choices:OptionButton
+var crop_choices:OptionButton
+var details:Label
+var crop_details:Label
+var result_label:Label
+var sow_button:Button
+var harvest_button:Button
+var fields:Array=[]
+var crops:Array=[]
+var selected_field:=""
+var selected_crop:=""
+var panel_ready:=false
+
+func bind(view_provider:Callable,command_dispatch:Callable)->void:
+	provider=view_provider;dispatch=command_dispatch
+	if field_choices==null:_build_ui()
+	refresh()
+
+func _label(text_value:String)->Label:
+	var label:=Label.new();label.text=text_value;label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	label.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	add_child(label);return label
+func _picker()->OptionButton:
+	var picker:=OptionButton.new();picker.custom_minimum_size.y=44;picker.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	picker.fit_to_longest_item=false;add_child(picker);return picker
+func _build_ui()->void:
+	size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	add_theme_constant_override("separation",6)
+	var heading:=_label("Crop farms • fields and harvests");heading.add_theme_font_size_override("font_size",18)
+	_label("Build a researched farm, drag its footprint, then finish construction. Use owned seeds; free citizens work over game days. Crops grow only in suitable seasons and weather.")
+	field_choices=_picker();field_choices.item_selected.connect(_select_field)
+	details=_label("")
+	crop_choices=_picker();crop_choices.item_selected.connect(_select_crop)
+	crop_details=_label("")
+	sow_button=Button.new();sow_button.custom_minimum_size.y=44;sow_button.text="Order sowing";sow_button.pressed.connect(func():_act({"api":1,"action":"farm_sow","instance_id":selected_field,"crop_id":selected_crop}));add_child(sow_button)
+	harvest_button=Button.new();harvest_button.custom_minimum_size.y=44;harvest_button.text="Order harvest";harvest_button.pressed.connect(func():_act({"api":1,"action":"farm_harvest","instance_id":selected_field}));add_child(harvest_button)
+	result_label=_label("")
+func refresh()->void:
+	if field_choices==null:return
+	var state:Dictionary=provider.call() if provider.is_valid() else {}
+	panel_ready=bool(state.get("ok",false));visible=panel_ready
+	fields=state.get("fields",[]);field_choices.clear()
+	if fields.is_empty():
+		field_choices.add_item("No crop farms yet");field_choices.disabled=true;_select_field(-1);return
+	field_choices.disabled=false
+	var index:=0
+	for i in fields.size():
+		var row:Dictionary=fields[i]
+		field_choices.add_item("%s • %d×%d • %s"%[str(row.name),int(row.width),int(row.depth),str(row.id)])
+		if row.id==selected_field:index=i
+	field_choices.select(index);_select_field(index)
+func _select_field(index:int)->void:
+	crop_choices.clear();crops=[]
+	if index<0 or index>=fields.size():
+		selected_field="";details.text="No field selected. Open Build → Food and choose a general, paddy or specialist farm.";crop_choices.add_item("No available crop");crop_choices.disabled=true;_select_crop(-1);harvest_button.disabled=true;return
+	var field:Dictionary=fields[index];selected_field=str(field.id)
+	var cycle:Dictionary=field.get("cycle",{})
+	details.text="%s • %d × %d tiles (%d m²) • %s"%[str(field.name),int(field.width),int(field.depth),int(field.area),"Operational" if field.operational else "Construction or repair needed"]
+	if not cycle.is_empty():
+		details.text+="\n%s · %s"%[str(cycle.name),str(cycle.status).replace("_"," ").capitalize()]
+		details.text+="\nSowing %d%% · growth %d%% · harvest %d%%"%[floori(100.0*float(cycle.sow_progress)),floori(100.0*float(cycle.growth_progress)),floori(100.0*float(cycle.harvest_progress))]
+		if int(cycle.get("sown_day",-1))>=0:details.text+="\nSown on game day %d"%int(cycle.sown_day)
+		if int(cycle.get("mature_day",-1))>=0:details.text+=" · mature day %d"%int(cycle.mature_day)
+		if cycle.get("status")=="harvesting":details.text+="\nHarvest work reserved for this field. Stock arrives only after completion."
+	else:
+		var last:Dictionary=field.get("last_cycle",{})
+		if not last.is_empty():
+			details.text+="\nPrevious %s: %s"%[str(last.name),str(last.status).capitalize()]
+			if last.status=="harvested":details.text+=" • %d %s credited on day %d"%[int(last.harvest_units),str(last.output_name),int(last.harvest_day)]
+		else:details.text+="\nNo crop cycle."
+	harvest_button.disabled=not panel_ready or not bool(field.get("harvest_ready",false));harvest_button.tooltip_text=str(field.get("harvest_reason",""))
+	if harvest_button.disabled and not cycle.is_empty() and not str(field.get("harvest_reason","")).is_empty():details.text+="\nHarvest: "+str(field.harvest_reason)
+	crops=field.get("crops",[])
+	if crops.is_empty():crop_choices.add_item("No supported crop");crop_choices.disabled=true;_select_crop(-1);return
+	crop_choices.disabled=false
+	var selection:=0
+	for i in crops.size():
+		var crop:Dictionary=crops[i]
+		crop_choices.add_item(str(crop.name))
+		if crop.id==selected_crop:selection=i
+	crop_choices.select(selection);_select_crop(selection)
+func _select_crop(index:int)->void:
+	if index<0 or index>=crops.size():
+		selected_crop="";sow_button.disabled=true;crop_details.text="";return
+	var crop:Dictionary=crops[index];selected_crop=str(crop.id)
+	crop_details.text="%d owned planting units committed • %d suitable growth days\nSow: %s · Harvest: %s\nExpected raw harvest: %d %s"%[int(crop.seed_units),int(crop.growth_days),str(crop.sow_seasons),str(crop.harvest_seasons),int(crop.harvest_units),str(crop.output_name)]
+	var reason:=str(crop.get("reason",""))
+	if not reason.is_empty():crop_details.text+="\n"+reason
+	sow_button.text="Order sowing • %d seeds"%int(crop.seed_units)
+	sow_button.disabled=not panel_ready or not bool(crop.get("sow_ready",false))
+func _act(cmd:Dictionary)->void:
+	if not panel_ready or not dispatch.is_valid() or selected_field.is_empty():return
+	if cmd.action=="farm_sow" and (sow_button.disabled or selected_crop.is_empty()):return
+	if cmd.action=="farm_harvest" and harvest_button.disabled:return
+	var result:Variant=dispatch.call(cmd)
+	result_label.text=str(result.get("reason","Field action returned no result")) if result is Dictionary else "Field action unavailable"
+	refresh()

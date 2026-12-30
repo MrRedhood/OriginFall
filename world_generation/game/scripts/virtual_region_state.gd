@@ -178,6 +178,15 @@ func apply_active_delta(region: Vector2i, resource: String, gather: int, consume
 	stock.consumed += consume
 	return true
 
+## Project only actual mortality from the active authoritative camp.
+## There are no regional births, spontaneous inhabitants, or duplicate counts.
+func record_active_mortality(region:Vector2i,living:int)->bool:
+	var key:=region_key(region,region_count)
+	if _pending_day!=0 or not _regions.has(key) or _regions[key].owner!="active" or living<0 or living>int(_regions[key].population):return false
+	_population-=int(_regions[key].population)-living
+	_regions[key].population=living
+	return true
+
 func region_snapshot(region: Vector2i) -> Dictionary:
 	var key := region_key(region,region_count)
 	if _pending_day != 0 or not _regions.has(key):

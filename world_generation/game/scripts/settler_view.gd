@@ -20,6 +20,8 @@ var flames:Node3D
 var firelight:OmniLight3D
 var _phase:=0.0
 var _camp_id:=0
+var _living_ids:Array=[]
+var _working_ids:Array=[]
 var _targets:Array=[]
 var _recipes:Array=[]
 var _queue:Array[int]=[]
@@ -394,7 +396,7 @@ func reset()->void:
 	_anchor.clear()
 	_failed.clear()
 	_last_sites=[]
-	_camp_id=0
+	_camp_id=0;_living_ids=[];_working_ids=[]
 	_v1_people.clear();_v1_seed="";_v1_tiers.clear();_v1_crowd.clear()
 	_v1_clear_buckets()
 	if _v1_far_label!=null:_v1_far_label.hide()
@@ -412,38 +414,43 @@ func _ground(w,point:Array)->Vector3:
 	var xy:Array=w.local_xy(point[0],point[1])
 	return Vector3(xy[0],float(w.sample(point[0],point[1],0).height)-w.anchor_height,xy[1])
 
-func _locate(w,camp,sites:Array)->void:
+func _locate(w,camp,sites:Array,people:Array,working_ids:Array)->void:
 	_anchor=[w.anchor_lat,w.anchor_lon,w.anchor_height]
 	_last_sites=sites
 	fire.position=_ground(w,camp.point)
 	_targets.clear()
-	for i in camp.residents.size():
-		var busy:bool=i<sites.size()
-		var home:Array=sites[i].point if busy else camp.point
+	var work_cursor:=0
+	for i in people.size():
+		var busy:bool=people[i].entity_id in working_ids and work_cursor<sites.size()
+		var home:Array=sites[work_cursor].point if busy else camp.point
 		var angle:=float(i)*2.39996323
-		var distance:float=sites[i].radius if busy else 2.6+.16*i
+		var distance:float=sites[work_cursor].radius if busy else 2.6+.16*i
+		if busy:work_cursor+=1
 		var point:Array=w.geodesic(home[0],home[1],cos(angle)*distance,sin(angle)*distance)
 		if w.sample(point[0],point[1],0).water!="none":point=camp.point
 		_targets.append({"pos":_ground(w,point),"angle":angle-PI*.5})
 
-func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool)->void:
+func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:Variant=null,working_override:Variant=null)->void:
 	if camp==null:
 		if _camp_id!=0:reset()
 		return
-	if _camp_id!=camp.get_instance_id():
-		reset()
+	var people:Array=camp.residents if living_override==null else living_override
+	var ids:Array=people.map(func(p):return p.entity_id)
+	var working_ids:Array=ids if working_override==null else working_override.map(func(p):return p.entity_id)
+	if _camp_id!=camp.get_instance_id() or ids!=_living_ids:
+		reset();_living_ids=ids.duplicate()
 		if not resolver.valid:
 			if not (resolver.load_v1_catalog() if _v1_enabled else resolver.load_catalog()):return
 		_camp_id=camp.get_instance_id()
 		if fire==null:_make_fire()
 		if _v1_enabled:
-			_v1_people=camp.residents.duplicate(true);_v1_seed=str(w.world_seed)
-		for person in camp.residents:
+			_v1_people=people.duplicate(true);_v1_seed=str(w.world_seed)
+		for person in people:
 			_recipes.append(resolver.resolve(person,str(w.world_seed),"R1"))
 	var sites:Array=owner.resident_sites()
-	if _anchor!=[w.anchor_lat,w.anchor_lon,w.anchor_height] or sites!=_last_sites:
-		_end_arrival()
-		_locate(w,camp,sites)
+	if _anchor!=[w.anchor_lat,w.anchor_lon,w.anchor_height] or sites!=_last_sites or working_ids!=_working_ids:
+		_end_arrival();_working_ids=working_ids.duplicate()
+		_locate(w,camp,sites,people,working_ids)
 	_paused=paused
 	fire.visible=fire.position.distance_to(focus)<LIMIT_M*2
 	firelight.visible=zoom<90 and fire.position.distance_squared_to(focus)<90.0*90.0

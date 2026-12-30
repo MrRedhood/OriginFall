@@ -349,6 +349,7 @@ func _describe_research()->void:
 		lines.append("Unlocks "+str(row.buildings.size())+" related buildings and "+str(row.grants.size())+" knowledge prerequisites.")
 		lines.append("Categories: "+", ".join(row.categories))
 		if not row.recipes.is_empty():lines.append(str(row.recipes.size())+" catalog recipes linked to this family.")
+		for method in row.get("methods",[]):lines.append("Method: "+str(method))
 		for building in row.buildings:lines.append("• "+str(building.name)+" ("+str(building.era)+")")
 		if not row.grants.is_empty():lines.append("Knowledge: "+", ".join(row.grants))
 		lines.append("\nEducation clocks • one point pool; duplicate schools do not stack. Strongest institute: +3%, +10% or +20%.\n"+_research_progress)

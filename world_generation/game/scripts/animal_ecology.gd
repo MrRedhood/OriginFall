@@ -29,6 +29,8 @@ const CARCASS_REACH_M:=160.0
 const CARCASS_MAX_TRANSFER:=10
 const CARCASS_MAX_RECEIPTS:=50000
 var carcass_claims:Dictionary={}
+const CitizenHunting=preload("res://game/scripts/citizen_hunting.gd")
+var hunting_state:Dictionary=CitizenHunting.empty_state()
 var world
 var plants # OriginFallPlantEcology: optional during isolated animal tests
 var lifecycle # OriginFallAnimalLifecycle module; configured before execution
@@ -88,6 +90,7 @@ func _empty_care_totals()->Dictionary:
 
 
 func initialize(w,plant_engine=null,life_engine=null,synthetic:bool=false)->bool:
+	hunting_state=CitizenHunting.empty_state()
 	v1_roster_digest="";_v1_spawn_ids={};_v1_allowed_models={}
 	world=w;plants=plant_engine;lifecycle=life_engine if life_engine!=null else LifecycleModule.new();test_mode=synthetic
 	var data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/animal_species.json"))
@@ -675,6 +678,9 @@ func carcass_offer(a:Dictionary)->Dictionary:
 	if test_mode or a.is_empty() or not (str(a.id).begins_with("W:") or str(a.id).begins_with("B:")) or a.alive or int(a.carcass_remaining)<=0 or not a.has("death_tick") or not CARCASS_RESOURCES.has(a.species_id) or a.owner!="" or a.life_stage=="juvenile":return {}
 	if tick<int(a.death_tick) or tick-int(a.death_tick)>=CARCASS_WINDOW_TICKS:return {}
 	return {"resource_id":CARCASS_RESOURCES[a.species_id],"available":int(a.carcass_remaining)}
+
+func advance_citizen_hunt(camp,owner,stock,techs:Array,era:String,day:int,workers_already_used:int=0)->Dictionary:
+	return CitizenHunting.advance_day(self,camp,owner,stock,techs,era,day,workers_already_used)
 
 func collect_carcass(id:String,lat:float,lon:float,stock,era:String,permitted:bool=false)->Dictionary:
 	# Source owner commits only after the existing production stock owner
@@ -1318,6 +1324,7 @@ func snapshot(include_precision:bool=true)->Dictionary:
 	if not sheds.is_empty():result["shed_feathers"]=sheds
 	if not hand_feed_receipts.is_empty():result["hand_feed_schema"]=1;result["hand_feed_receipts"]=hand_feed_receipts.duplicate(true)
 	if not carcass_claims.is_empty():result["carcass_claim_version"]=1;result["carcass_claims"]=carcass_claims.duplicate(true)
+	if int(hunting_state.last_day)>0:result["citizen_hunting"]=hunting_state.duplicate(true)
 	return result
 
 func _canonical(value):
@@ -1520,12 +1527,15 @@ func _validate_care(data:Dictionary,cold,archived_care:Dictionary,max_day:int)->
 func _validate_claims(data:Dictionary,archived:Dictionary,max_tick:int)->bool:
 	var raw=data.get("carcass_claims",{})
 	if not raw is Dictionary or raw.size()>CARCASS_MAX_RECEIPTS:return false
+	if data.has("citizen_hunting") and not data.citizen_hunting is Dictionary:return false
 	if raw.is_empty() and data.has("carcass_claim_version"):return false
 	if not raw.is_empty() and data.get("carcass_claim_version")!=1:return false
 	# Validate actor variant types before any receipt accesses or arithmetic.
 	for table in [data.entities,archived]:
 		for a in table.values():
 			if not _claim_provenance_valid(a,max_tick):return false
+	if not CitizenHunting.validate_history(data.get("citizen_hunting",null),data,archived,world):return false
+	var hunt_records:Dictionary=data.get("citizen_hunting",{}).get("records",{})
 	var totals:Dictionary={};var ends:Dictionary={};var last_tick:=-1
 	for n in range(1,raw.size()+1):
 		var receipt:="carcass:%s:%d"%[world.world_seed,n]
@@ -1533,7 +1543,7 @@ func _validate_claims(data:Dictionary,archived:Dictionary,max_tick:int)->bool:
 		if not r is Dictionary or r.size()!=8 or r.get("receipt_id")!=receipt or not r.get("source_id") is String:return false
 		var id:String=r.source_id
 		var a:Dictionary=data.entities.get(id,archived.get(id,{}))
-		if a.is_empty() or not a.has("death_tick") or not a.has("carcass_player_units") or r.get("resource_id")!=CARCASS_RESOURCES.get(a.species_id):return false
+		if a.is_empty() or not a.has("death_tick") or not a.has("carcass_player_units") or (r.get("resource_id")!=CARCASS_RESOURCES.get(a.species_id) and not CitizenHunting.extra_claim_allowed(a,r,hunt_records)):return false
 		for field in ["remaining_before","remaining_after"]:
 			if not _valid_care_integer(r.get(field),int(a.carcass_created)):return false
 		if not _valid_care_integer(r.get("units"),CARCASS_MAX_TRANSFER) or int(r.units)<1 or int(r.remaining_before)-int(r.remaining_after)!=int(r.units):return false
@@ -1618,6 +1628,9 @@ func restore(data:Dictionary)->bool:
 	archive=next_archive
 	shed_stock=next_shed
 	carcass_claims=data.get("carcass_claims",{}).duplicate(true)
+	hunting_state=data.get("citizen_hunting",CitizenHunting.empty_state()).duplicate(true)
+	for field in ["version","last_day","attempts"]:hunting_state[field]=int(hunting_state[field])
+	for row in hunting_state.records.values():row.day=int(row.day);row.crew=int(row.crew)
 	hand_feed_receipts=data.get("hand_feed_receipts",{}).duplicate(true);hand_feed_active.clear()
 	for id in hand_feed_receipts:
 		var r:Dictionary=hand_feed_receipts[id]

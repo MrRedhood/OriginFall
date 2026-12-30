@@ -1,0 +1,126 @@
+extends SceneTree
+const World=preload("res://game/scripts/virtual_world.gd")
+const Session=preload("res://game/scripts/independent_session.gd")
+const Plants=preload("res://plant_ecology.gd")
+const Ecology=preload("res://game/scripts/animal_ecology.gd")
+const Sites=preload("res://game/scripts/wild_seed_sites.gd")
+const Loose=preload("res://game/scripts/loose_sources.gd")
+const Coordinates=preload("res://game/scripts/virtual_world_coordinates.gd")
+const Regions=preload("res://game/scripts/virtual_region_state.gd")
+const CultivationPanel=preload("res://game/scripts/cultivation_panel.gd")
+const Camp=preload("res://game/scripts/settler_camp.gd")
+var checks:=0
+var failures:=0
+func ck(ok:bool,label:String)->bool:
+	checks+=1
+	if not ok:
+		failures+=1
+		printerr("FAIL: "+label)
+	return ok
+func _initialize()->void:call_deferred("run")
+
+func command(id:String,source:String,quantity:int)->Dictionary:
+	return {"api":1,"action":"gather_loose","request_id":id,"source_id":source,"quantity":quantity}
+
+func run()->void:
+	var w:=World.new()
+	var w2:=World.new()
+	var different:=World.new()
+	if not ck(w.configure_virtual(20261230) and w2.configure_virtual(20261230) and different.configure_virtual(20261231),"Real V2 seed terrain and replay worlds"):quit(1);return
+	var s:=Session.new()
+	var e:=Ecology.new()
+	if not ck(s.configure(w) and e.initialize(w,Plants.new(w.world_seed),null,false) and s.ensure_gathering(e) and s.synchronized(0),"Real independent workshop, ecology and stock boundary"):quit(1);return
+	var found:Dictionary={}
+	var camp_point:Array=[]
+	var miss:Array=[]
+	var hits:=0
+	var suitable:=0
+	var changes:=0
+	var quantities:Dictionary={}
+	var stocks:Dictionary={}
+	# A bounded deterministic distribution audit across 2,500 cells. No
+	# search or source registration changes stock until actual collection.
+	for z in range(50):
+		for x in range(50):
+			var pt:Array=w.from_global_meters(15016.0+x*29984+32*(z%7),15016.0+z*29984+32*(x%5))
+			var id:=Sites.cell_id(w,pt[0],pt[1])
+			if id.is_empty():continue
+			var row:=Sites.definition(w,id)
+			var replay_id:=Sites.cell_id(w2,pt[0],pt[1])
+			ck(id==replay_id and row==Sites.definition(w2,replay_id),"Identical seed/cell outcome")
+			var other_id:=Sites.cell_id(different,pt[0],pt[1])
+			var other:=Sites.definition(different,other_id)
+			if row.get("resource_id","")!=other.get("resource_id","") or row.get("capacity",0)!=other.get("capacity",0):changes+=1
+			var base:=w.sample_base(pt[0],pt[1])
+			if not Sites._stock_options(base).is_empty():suitable+=1
+			if row.is_empty():
+				if miss.is_empty() and base.water=="none" and Sites.accessible(w,pt[0],pt[1],0):miss=pt
+				continue
+			hits+=1;quantities[row.capacity]=true;stocks[row.resource_id]=true
+			if camp_point.is_empty() and Camp.site(w,row.lat,row.lon).is_empty():camp_point=[row.lat,row.lon]
+			ck(row.capacity>=1 and row.capacity<=4 and row.interval==0 and row.rate==0 and s.catalog.has_resource(row.resource_id),"Finite exact catalog crop propagule")
+			if found.is_empty() and Sites.accessible(w,row.lat,row.lon,0) and s.catalog.resource(row.resource_id).era=="Neolithic":found=row
+	ck(changes>100 and suitable>200 and hits>20 and hits<suitable and quantities.size()==4 and stocks.size()>=12,"Procedural misses, independent species/quantity variation, seeded repeatability")
+	ck(s.production.inventory_snapshot().is_empty() and s.loose.sites.is_empty(),"Distribution inspection does not grant resources")
+	ck(not miss.is_empty() and not found.is_empty(),"Actual eligible, accessible deterministic miss and Neolithic crop seed cache")
+	if miss.is_empty() or found.is_empty():quit(1);return
+	var id:String=found.id
+	var lat:float=found.lat
+	var lon:float=found.lon
+	var m:String=s.loose.wild_seed_search_id(miss[0],miss[1])
+	ck(m!=id and not s.gather_loose(m,miss[0],miss[1],0).ok and not s.gather_loose(m,miss[0],miss[1],0).ok and s.production.inventory_snapshot().is_empty() and s.loose_serial==0,"Repeated empty cell search never rerolls or credits")
+	ck(not s.loose.quote(id,lat,lon,"Stone Age",false).ready and not s.loose.quote(id,lat,lon,"invalid",true).ready,"Access and valid-era gates")
+	ck(not s.loose.quote(id,miss[0],miss[1],"Stone Age",true).ready,"Foreign cell cannot be collected remotely")
+	var point:Array=w.from_global_meters(-1,50)
+	ck(Sites.cell_id(w,point[0],point[1]).is_empty() and Sites.definition(w,"SEED:"+str(w.world_seed)+":-1:0").is_empty(),"Boundary IDs rejected")
+	ck(Sites.definition(w,id+":fake").is_empty() and Sites.definition(w,id.replace(str(w.world_seed),"99")).is_empty(),"Forged seed identity rejected")
+	s.loose.set_wild_seed_occupation_guard(func(_a:float,_b:float,_r:float)->String:return "test-occupied")
+	ck(not s.loose.quote(id,lat,lon,"Stone Age",true).ready,"Occupied construction ground blocks wilderness search")
+	s.loose.set_wild_seed_occupation_guard()
+	ck(s.loose.wild_seed_search_id(lat,lon)==id and s.loose.quote(id,lat,lon,"Stone Age",true).ready,"Unprocessed seed can be discovered before agriculture research")
+	ck(not s.loose.gather(command("oversize",id,int(found.capacity)+1),lat,lon,"Stone Age",true).ok and s.loose.sites.is_empty(),"Oversized stock fails without mutation")
+	if int(found.capacity)>1:ck(not s.loose.gather(command("partial",id,1),lat,lon,"Stone Age",true).ok and s.loose.sites.is_empty(),"Partial search cache transfer rejected")
+	var credit:=s.gather_loose(id,lat,lon,0)
+	if not ck(credit.ok and credit.units==found.capacity and s.production.available(found.resource_id)==found.capacity and s.loose_serial==1,"Actual session credits exactly one finite search cache"):quit(1);return
+	ck(s.loose.sites[id].remaining==0 and not s.gather_loose(id,lat,lon,0).ok,"Site depleted and cannot be consumed twice")
+	var replay:Dictionary=s.loose.gather(command("manual:1",id,int(found.capacity)),lat,lon,"Stone Age",true)
+	ck(replay.ok and replay.replayed and s.production.available(found.resource_id)==found.capacity,"Accepted receipt replay idempotent")
+	ck(s.production.audit().valid,"Production stock conserved")
+	var saved:=s.snapshot(e)
+	var regions:=Regions.new();regions.configure(w.world_seed)
+	var pt:Array=w.global_meters(lat,lon)
+	saved["view"]={"lat":lat,"lon":lon,"zoom":100.0,"render_window_km":12,"virtual_position":Coordinates.from_meters(pt[0],pt[1],w.side_length_m),"virtual_region_state":regions.snapshot()}
+	ck(saved.loose.schema==Loose.WILD_SEED_SCHEMA,"New component schema only after actual discovery")
+	ck(s.loose.validate_snapshot(saved.loose,saved.production,saved.ecology),"Pure combined owner validation")
+	var forged:=saved.duplicate(true);forged.loose.schema=Loose.SCHEMA
+	ck(s.load_snapshot(forged).is_empty(),"Cannot smuggle seed cache into historical loose schema")
+	forged=saved.duplicate(true);forged.loose.sites[id].remaining=1
+	ck(s.load_snapshot(forged).is_empty(),"Forged cache refill rejected")
+	forged=saved.duplicate(true);forged.loose.sites[id].definition.resource_id="stone"
+	ck(s.load_snapshot(forged).is_empty(),"Forged crop resource rejected")
+	var canonical:Dictionary=JSON.parse_string(JSON.stringify(saved,"",true,true))
+	var result:=s.load_snapshot(canonical)
+	if not ck(not result.is_empty(),"Full independent session/stock/ecology reload after seed search"):quit(1);return
+	e=result.ecology
+	ck(s.production.available(found.resource_id)==found.capacity and s.loose.sites[id].remaining==0 and s.loose_serial==1 and s.production.audit().valid,"Exact finite receipt and stock retained")
+	ck(not s.gather_loose(id,lat,lon,0).ok and not s.gather_loose(m,miss[0],miss[1],0).ok,"Reload cannot reroll successful or failed cells")
+	# Actual player-facing search button and command use a real founded
+	# independent city. The view/provider supplies all location and day inputs.
+	var ui_session:=Session.new()
+	var ui_life:=Ecology.new()
+	if ck(not camp_point.is_empty() and ui_session.configure(w) and ui_life.initialize(w,Plants.new(w.world_seed),null,false) and ui_session.ensure_gathering(ui_life) and ui_session.found_camp(camp_point[0],camp_point[1]),"Real camp setup for player-facing seed UI"):
+		var panel:=CultivationPanel.new();root.add_child(panel)
+		var calls:Array=[]
+		panel.bind(func()->Dictionary:return ui_session.cultivation_view(lat,lon,0),func(cmd:Dictionary)->Dictionary:
+			calls.append(cmd.duplicate(true))
+			return ui_session.search_wild_seeds(lat,lon,0))
+		ck(panel.seed_search_button.visible and not panel.seed_search_button.disabled,"Seed action visible and enabled in settled V2 cultivation panel")
+		panel.seed_search_button.pressed.emit()
+		ck(calls.size()==1 and calls[0]=={"api":1,"action":"search_wild_seeds"} and ui_session.production.available(found.resource_id)==found.capacity and panel.status.text.contains("Discovered"),"Button issues only seed search, actual session resolves cell and returns finite stock")
+		panel.seed_search_button.pressed.emit()
+		ck(calls.size()==2 and ui_session.production.available(found.resource_id)==found.capacity and panel.status.text.contains("already been collected"),"Player sees exhaustion result instead of duplicate grants")
+		panel.queue_free()
+	var legacy:=World.new()
+	ck(legacy.configure_virtual(w.world_seed,Coordinates.LEGACY_SIDE_M) and Sites.cell_id(legacy,0,0).is_empty() and Sites.definition(legacy,id).is_empty(),"V1 map behavior unchanged")
+	print("WILD_SEED_SEARCH_QA checks=",checks," failures=",failures," candidate_cells=2500 suitable=",suitable," discoveries=",hits," resource_types=",stocks.size()," quantity_variants=",quantities.size()," seed_differences=",changes)
+	quit(1 if failures else 0)

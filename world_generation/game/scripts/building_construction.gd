@@ -224,7 +224,7 @@ func _valid_def(r:Dictionary,production)->bool:
 		# Only exact allowlisted terrain-following routes can omit a runtime GLB.
 		if r!=Footpath.definition_for(id):return false
 	elif Plots.is_plot(id):
-		if r!=Plots.definition(id):return false
+		if r!=Plots.base_definition(id):return false
 	elif bool(r.get("procedural_plot",false)) or bool(r.get("procedural_path",false)) or not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
 	if not r.get("mesh_roles",null) is Dictionary:return false
 	var operation_blockers = r.get("operation_blockers",[])
@@ -252,7 +252,7 @@ func tile_footprint(id:String,orientation:int=0)->Vector2i:
 func placement_definition(id:String,w:Variant=0,d:Variant=0)->Dictionary:
 	if not _defs.has(id):return {}
 	if Plots.is_plot(id):
-		if not tile_placement_enabled() or not Plots.valid_size(w,d):return {}
+		if not tile_placement_enabled() or not Plots.valid_size(w,d,id):return {}
 		return Plots.definition(id,int(w),int(d))
 	if w!=0 or d!=0:return {}
 	return _defs[id].duplicate(true)
@@ -270,7 +270,7 @@ func snap_tile_site(id:String,lat:float,lon:float,orientation:int,w:Variant=0,d:
 	var def:=placement_definition(id,w,d)
 	if not tile_placement_enabled() or def.is_empty():return {}
 	return Tiles.snap(_world,lat,lon,Tiles.dimensions(def,orientation))
-func tile_drag(a:Array,b:Array)->Dictionary:return Tiles.drag(_world,a,b)
+func tile_drag(a:Array,b:Array,id:String="")->Dictionary:return Tiles.drag(_world,a,b,Plots.minimum(id))
 func current_day()->int:return _day
 func crew_capacity()->int:return _crew_total
 func pending_work()->bool:
@@ -437,7 +437,7 @@ func _assess_excluding(definition_id:String,lat:float,lon:float,day:int,techs:Ar
 	if not _defs.has(definition_id) or _world==null or not _coord_valid(lat,lon) or day<0 or day>SAFE_NUMBER:
 		return _result(false,"invalid_definition_or_location",{"result":"prohibited","blockers":["invalid_definition_or_location"]})
 	var d:Dictionary=placement_definition(definition_id,plot_width,plot_depth)
-	if d.is_empty():return _result(false,"invalid_plot_dimensions",{"result":"prohibited","blockers":["Livestock plots require integer sides from 10 to 200 tiles"]})
+	if d.is_empty():return _result(false,"invalid_plot_dimensions",{"result":"prohibited","blockers":["Fields require sides from %d to 200 integer tiles"%Plots.minimum(definition_id)]})
 	var tile:Dictionary={}
 	if Tiles.enabled(_world) and (ignored_instance_id.is_empty() or _records.get(ignored_instance_id,{}).has("tiles")):
 		var snapped:=Tiles.snap(_world,lat,lon,Tiles.dimensions(d,int(orientation_deg)))
@@ -1019,7 +1019,7 @@ func _valid_record(r:Dictionary,day:int,serial:int)->bool:
 	var n:=int(str(r.id).substr(6))
 	if n<1 or n>serial or str(r.id)!="BUILD-%08d"%n or not _defs.has(r.definition_id):return false
 	if Plots.is_plot(str(r.definition_id)):
-		if not r.has("tiles") or not Plots.valid_size(r.get("plot_width"),r.get("plot_depth")) or r.has("material_plan"):return false
+		if not r.has("tiles") or not Plots.valid_size(r.get("plot_width"),r.get("plot_depth"),str(r.definition_id)) or r.has("material_plan"):return false
 	elif r.has("plot_width") or r.has("plot_depth"):return false
 	if r.has("tiles"):
 		if not Tiles.enabled(_world) or not Tiles.valid_rectangle(r.tiles) or not valid_orientation(r.get("orientation_deg",0)):return false
@@ -1386,6 +1386,30 @@ func settlement_needs_snapshot(limit:int=NEEDS_LIMIT)->Dictionary:
 	# not counted as active construction projects.
 	return {"ok":true,"day":_day,"projects":projects,"production":production,"repair_needs":repair_needs,
 		"attention":attention,"matches":projects+production+repair_needs+cache_rows,"cache_count":cache_count,"cache_used":cache_used,"cache_full":cache_full,"rows":rows}
+
+## Only the V2 resident survival owner changes community staffing capacity.
+## Preserve projects and material reservations while releasing surplus
+## assigned labor, newest projects/jobs first, at a completed day boundary.
+func reconcile_city_workforce(capacity:int)->bool:
+	if not tile_placement_enabled() or camp_center.is_empty() or pending_work() or capacity<0 or capacity>MAX_WORKFORCE:return false
+	var excess:=maxi(0,_sum_crew()-capacity)
+	var ids:Array=_records.keys();ids.sort();ids.reverse()
+	for id in ids:
+		if excess<=0:break
+		var row:Dictionary=_records[id]
+		if row.status not in ["planned","building","repairing"]:continue
+		var release:=mini(excess,int(row.crew));row.crew-=release;excess-=release
+	if excess>0:
+		var jobs:Array=_stock.active_jobs();jobs.sort();jobs.reverse()
+		for id in jobs:
+			if excess<=0:break
+			var job:Dictionary=_stock.job(id)
+			var workers:=int(job.get("workers",0));var remove:=mini(excess,workers)
+			if remove>0 and not _stock.set_workers(id,workers-remove):return false
+			excess-=remove
+	if excess>0:return false
+	_crew_total=capacity
+	return true
 
 func workforce_snapshot()->Dictionary:
 	var used:=_sum_crew()

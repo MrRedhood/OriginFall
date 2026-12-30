@@ -193,9 +193,9 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 		var req:Dictionary=p.construction_requirements
 		req["tile_footprint"]="%d × %d tiles"%[ceili(float(req.site_width_m)),ceili(float(req.site_depth_m))]
 		if preload("res://game/scripts/livestock_plot_catalog.gd").is_plot(asset_id):
-			req["tile_footprint"]="10 × 10 to 200 × 200 tiles; drag to size"
+			req["tile_footprint"]="%d × %d to 200 × 200 tiles; drag to size"%[preload("res://game/scripts/livestock_plot_catalog.gd").minimum(asset_id),preload("res://game/scripts/livestock_plot_catalog.gd").minimum(asset_id)]
 			p["status"]="Buildable variable enclosure: actual site, stock, crew and research rules apply."
-			p["use"]="Sized livestock infrastructure. Geometric capacity only; animal assignment and production are not implemented by this blueprint."
+			p["use"]="Crop field: owned seeds, seasonal conditions and citizen work required." if preload("res://game/scripts/livestock_plot_catalog.gd").is_farm(asset_id) else "Sized livestock infrastructure. Geometric capacity only; animal assignment and production are not implemented by this blueprint."
 			p["acquire"]="Build → Food. Hold and drag terrain, review site, confirm construction."
 	# Archive designs with documented dimensions get a reference footprint;
 	# no new gameplay authorization or guessed dimensions.

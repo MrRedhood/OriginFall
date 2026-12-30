@@ -482,7 +482,7 @@ func _describe()->void:
 	var d:=selection
 	var rows:=PackedStringArray([d.name,"%s · %s"%[Art.category(d),requirements.get(d.id,d.era)],"%s × %s m"%[d.site_width_m,d.site_depth_m]])
 	if workshop._authority.has_method("tile_placement_enabled") and workshop._authority.tile_placement_enabled():
-		rows.append("10–200 tiles per side · drag to size" if Plots.is_plot(d.id) else "%d × %d tiles"%[ceili(d.site_width_m),ceili(d.site_depth_m)])
+		rows.append(("%d–200 tiles per side · drag to size"%Plots.minimum(d.id)) if Plots.is_plot(d.id) else "%d × %d tiles"%[ceili(d.site_width_m),ceili(d.site_depth_m)])
 	if _v1_mode:
 		if not _v1_error.is_empty():rows.append(_v1_error)
 		if not str(d.get("v1_biome","")).is_empty():rows.append("Exterior style · "+str(d.v1_biome))

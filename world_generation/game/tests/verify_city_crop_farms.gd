@@ -1,0 +1,122 @@
+extends "res://game/tests/verify_construction.gd"
+const Farm=preload("res://game/scripts/city_crop_farms.gd")
+const Plot=preload("res://game/scripts/livestock_plot_catalog.gd")
+const Calendar=preload("res://game/scripts/settlement_calendar.gd")
+const FarmPanel=preload("res://game/scripts/city_crop_farm_panel.gd")
+class Climate extends RefCounted:
+	func climate(_w,_lat,_lon,day,_base)->Dictionary:
+		return {"temperature_c":23.0,"humidity":.56,"daylight_hours":12.0,"freeze":false,"storm":day%31==0,"drought":false}
+class FieldWorld extends FixtureWorld:
+	var side_length_m:=1500000
+	var environment:=Climate.new()
+	func virtual_contract()->String:return "originfall.virtual_square.v2"
+	func global_meters(lat:float,lon:float)->Array:return [lon*radius+750000,750000-lat*radius]
+	func from_global_meters(x:float,z:float)->Array:return [(750000-z)/radius,(x-750000)/radius]
+	func geodesic(lat:float,lon:float,east:float,north:float)->Array:return [lat+north/radius,lon+east/radius]
+	func sample_base(_lat:float,_lon:float,_day:int)->Dictionary:return {"height":10.0,"water":"none","freshwater_distance_m":80.0,"temp":23.0,"moisture":.56}
+	func sample(_lat:float,_lon:float,_day:int)->Dictionary:return {"height":10.0,"water":"none","freshwater_distance_m":80.0,"soil_moisture":.56,"soil_fertility":.64,"biome":4,"climate":{}}
+func _field(w,p,c,type:String,x:float,wid:int,depth:int,day:int)->String:
+	add_materials(p,Plot.definition(type,wid,depth),type+str(x))
+	var pos:Array=w.from_global_meters(x,751000)
+	var r:Dictionary=c.place(type,pos[0],pos[1],day,["wood.basic"],false,"Neolithic",0,"standard",wid,depth)
+	check(r.ok,"Actual farm plot placed "+type)
+	return str(r.get("instance",{}).get("id",""))
+func _day(owner,farms,target:int,budget:int)->bool:
+	if not advance(owner,target,1000,true):return false
+	for i in 256:
+		if farms.advance_budget(target,budget).complete:return true
+	return false
+func run()->void:
+	catalog=Catalog.new()
+	check(catalog.valid,"Real production catalog")
+	def_data=Plot.expand(JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json")))
+	var w:=FieldWorld.new();var p=Production.new(catalog)
+	var arrival:=240
+	check(prod_advance(p,arrival*24,10000),"Actual workshop clock initialized in spring")
+	var owner=make(w,p,arrival,2)
+	var general:=_field(w,p,owner,"PBL-000115",750100,20,20,arrival)
+	var tiny:=_field(w,p,owner,"PBL-000115",750200,1,1,arrival)
+	var paddy:=_field(w,p,owner,"PBL-000114",750300,3,7,arrival)
+	var cane:=_field(w,p,owner,"PBL-000113",750400,2,4,arrival)
+	if [general,tiny,paddy,cane].has(""):quit(1);return
+	for id in [general,tiny,paddy,cane]:owner.set_crew(id,0)
+	var day:=arrival
+	for id in [general,tiny,paddy,cane]:
+		check(owner.set_crew(id,2).ok,"Actual construction labor assigned")
+		day+=10;check(advance(owner,day,1000,true) and owner.is_operational(id),"Real field construction is complete")
+	var farms:=Farm.new(w,p,owner)
+	check(farms.valid and farms.synchronized(day),"Field owner bound to actual V2 construction and catalog")
+	check(not farms.sow(general,"bread_wheat",day,["wood.basic"],"Neolithic").ok,"No seed stock, no planting")
+	var panel:=FarmPanel.new();root.add_child(panel)
+	panel.bind(func():return farms.view(day,["wood.basic"],"Neolithic"),func(cmd):return farms.sow(cmd.instance_id,cmd.crop_id,day,["wood.basic"],"Neolithic") if cmd.action=="farm_sow" else farms.harvest(cmd.instance_id,day))
+	for i in panel.fields.size():
+		if panel.fields[i].id==general:panel.field_choices.select(i);panel.field_choices.item_selected.emit(i);break
+	check(panel.selected_field==general and panel.sow_button.disabled and panel.harvest_button.disabled,"Actual embedded controls expose real field and refuse unowned seeds")
+	check(p.credit_external("bread_wheat",402,"fixture:farm:wheat") and p.credit_external("rice",21,"fixture:farm:rice") and p.credit_external("sugarcane_stalk",8,"fixture:farm:cane"),"Finite owned planting stock")
+	check(not farms.sow(general,"rice",day,["wood.basic"],"Neolithic").ok,"Dryland field refuses rice paddy crop")
+	check(not farms.sow(paddy,"bread_wheat",day,["wood.basic"],"Neolithic").ok,"Paddy rejects dryland wheat")
+	check(not farms.sow(cane,"flax_seed",day,["wood.basic"],"Neolithic").ok,"Specialized sugarcane field refuses unrelated crop")
+	check(not farms.sow(general,"bread_wheat",day,[],"Neolithic").ok,"Requires build method knowledge")
+	check(not farms.sow(general,"bread_wheat",day,["wood.basic"],"Stone Age").ok,"Requires Neolithic farm era")
+	owner.set_research_gates({"PBL-000115":"agriculture_basic"})
+	check(not farms.sow(general,"bread_wheat",day,["wood.basic"],"Neolithic").ok,"Owned field still requires paid farm research token")
+	owner.set_research_gates({})
+	panel.refresh()
+	for i in panel.crops.size():
+		if panel.crops[i].id=="bread_wheat":panel.crop_choices.select(i);panel.crop_choices.item_selected.emit(i);break
+	check(not panel.sow_button.disabled,"Real crop quote enables valid sow button")
+	panel.sow_button.pressed.emit()
+	check(farms.active.has(general) and panel.sow_button.disabled and panel.details.text.contains("Sowing"),"Actual crop UI signal dispatches authoritative sow order and refreshes progress")
+	check(p.available("bread_wheat")==2,"Exactly one seed unit consumed per tile")
+	check(farms.sow(tiny,"bread_wheat",day,["wood.basic"],"Neolithic").ok and p.available("bread_wheat")==1,"1×1 plot consumes exactly one seed")
+	check(farms.sow(paddy,"rice",day,["wood.basic"],"Neolithic").ok,"Actual rice paddy seed receipt")
+	check(farms.sow(cane,"sugarcane_stalk",day,["wood.basic"],"Neolithic").ok,"Actual sugarcane stalk cutting debit")
+	check(not farms.sow(general,"bread_wheat",day,["wood.basic"],"Neolithic").ok,"Duplicate active sow rejected")
+	check(not farms.harvest(general,day).ok,"Immature crop cannot be harvested")
+	var first:=day+1
+	check(advance(owner,first,1000,true),"Shared production and construction day advances")
+	var partial:Dictionary=farms.advance_budget(first,1)
+	check(not partial.complete and partial.work==1 and farms.pending_day==first and farms.remaining_crew==0,"Bounded first field consumes exactly two available workers, no double allocation")
+	var snap:Dictionary=farms.snapshot()
+	var restored=Farm.new(w,p,owner)
+	check(restored.restore(snap,first,p.snapshot()),"Mid-day farm cursor and crew allocation restore")
+	farms=restored
+	check(farms.advance_budget(first,128).complete,"Remaining fields safely settle after restore")
+	check(farms.rows[farms.active[general]].sow_work==100 and farms.rows[farms.active[tiny]].sow_work==0,"400m² requires real bounded labor over multiple days; no double crew spend")
+	day=first
+	var limit:=day+365
+	while day<limit:
+		day+=1
+		if not _day(owner,farms,day,1):check(false,"Daily bounded crop advancement");quit(1);return
+		var r:Dictionary=farms.rows[farms.active.get(general,farms._cycle_id(1))]
+		if int(r.mature_day)>=0 and Calendar.season_slot(day) in Farm.CROPS.bread_wheat.harvest:
+			panel.bind(func():return farms.view(day,["wood.basic"],"Neolithic"),func(cmd):return farms.sow(cmd.instance_id,cmd.crop_id,day,["wood.basic"],"Neolithic") if cmd.action=="farm_sow" else farms.harvest(cmd.instance_id,day))
+			check(not panel.harvest_button.disabled,"Completed seasonal crop enables actual harvest control")
+			panel.harvest_button.pressed.emit()
+			check(int(farms.rows[farms.active[general]].harvest_order_day)==day and panel.harvest_button.disabled,"Actual harvest UI signal orders work and disables repeat");break
+	check(p.available("bread_wheat")==1,"No crop outputs before any completed harvest labor")
+	check(int(farms.rows[farms._cycle_id(1)].harvest_order_day)>=0,"Harvest order existed")
+	var before_harvest:=day
+	while day<before_harvest+20 and int(farms.rows[farms._cycle_id(1)].harvest_day)<0:
+		day+=1
+		if not _day(owner,farms,day,1):check(false,"Harvest day advances");quit(1);return
+	var row:Dictionary=farms.rows[farms._cycle_id(1)]
+	check(int(row.harvest_day)>before_harvest and p.available("bread_wheat")==1201,"Finite 1200 wheat units credited once only after labor")
+	check(not farms.harvest(general,day).ok,"Duplicate completed harvest rejected")
+	var expected_ids:=farms.expected_external_ids()
+	check(expected_ids.size()==1 and farms.expected_reservation_ids().size()==4,"One reconciled harvest and four real seed debits")
+	var saved:=farms.snapshot();var saved_stock:Dictionary=p.snapshot();var again:=Farm.new(w,p,owner)
+	check(again.restore(JSON.parse_string(JSON.stringify(saved)),day,saved_stock),"Round-trip validates crop history and exact ownership receipts")
+	check(JSON.stringify(again.snapshot())==JSON.stringify(saved),"Round-trip state exact")
+	var bad:Dictionary=saved.duplicate(true);bad.rows[farms._cycle_id(1)].area+=1
+	check(not again.restore(bad,day,saved_stock),"Tampered rectangle/quantities rejected")
+	bad=saved.duplicate(true);bad.rows[farms._cycle_id(1)].growth_days-=1
+	check(not again.restore(bad,day,saved_stock),"Tampered deterministic suitable-day progress rejected")
+	var missing:Dictionary=saved_stock.duplicate(true);missing.external.erase(expected_ids[0])
+	check(not again.restore(saved,day,missing),"Missing harvest receipt rejected")
+	check(not again.restore({},day,saved_stock),"Lost farm snapshot with outstanding farm receipts rejected")
+	check(p.audit().valid,"Actual stock conservation audit")
+	check(catalog.has_resource(Farm.CROPS.cotton_seed.output) and catalog.has_resource(Farm.CROPS.flax_seed.output),"Actual cotton boll and flax stalk harvest feed existing production routes")
+	panel.queue_free()
+	print("CITY_CROP_FARM_QA checks=",tested," failures=",failed)
+	quit(1 if failed else 0)
