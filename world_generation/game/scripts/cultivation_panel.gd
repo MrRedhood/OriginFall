@@ -20,6 +20,40 @@ var plant_button:Button
 var seed_search_button:Button
 var animal_search_button:Button
 var pasture_report:Label
+var area_box:VBoxContainer
+var area_task:OptionButton
+var area_pick:Button
+var area_send:Button
+var area_size:Label
+var area_control:Callable
+const AREA_ACTIONS:=["wood","stone","seeds","crops","herbs","animals"]
+
+func area_selection(width:int,height:int)->void:
+	area_send.disabled=width<=0 or height<=0
+	area_size.text="Tap terrain or drag across it to size the search." if area_send.disabled else "%d × %d m • %d search cells"%[width*32,height*32,width*height]
+
+func _area_controls(col:Control)->void:
+	area_box=VBoxContainer.new();col.add_child(area_box);area_box.hide()
+	area_task=OptionButton.new();area_task.custom_minimum_size.y=44
+	for title in ["Collect wood","Collect stones","Search for seeds","Search for crops","Gather herbs","Search for domestic animals"]:area_task.add_item(title)
+	area_box.add_child(area_task)
+	area_size=Label.new();area_size.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;area_box.add_child(area_size)
+	area_pick=Button.new();area_pick.toggle_mode=true;area_pick.text="Select search area";area_pick.custom_minimum_size.y=44;area_box.add_child(area_pick)
+	area_pick.toggled.connect(func(enabled):
+		area_selection(0,0)
+		if area_control.is_valid():area_control.call("choose" if enabled else "cancel",""))
+	area_send=Button.new();area_send.text="Send all idle citizens";area_send.custom_minimum_size.y=44;area_box.add_child(area_send)
+	area_send.pressed.connect(func():
+		if not area_control.is_valid():return
+		var result:Dictionary=area_control.call("send",AREA_ACTIONS[area_task.selected])
+		area_size.text=result.reason
+		if result.ok:
+			area_pick.set_pressed_no_signal(false);area_send.disabled=true
+		refresh())
+	area_selection(0,0)
+	visibility_changed.connect(func():
+		if not visible and area_pick.button_pressed:area_pick.button_pressed=false)
+
 var harvest_button:Button
 var irrigation_button:Button
 var raw_rainwater:=0
@@ -48,6 +82,7 @@ func _build_ui()->void:
 	heading.add_theme_font_size_override("font_size",18)
 	heading.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(heading)
+	_area_controls(col)
 	seed_search_button=Button.new();seed_search_button.text="Search wilderness for seeds";seed_search_button.custom_minimum_size.y=44
 	seed_search_button.pressed.connect(func():_act({"api":1,"action":"search_wild_seeds"}));col.add_child(seed_search_button);seed_search_button.hide()
 	animal_search_button=Button.new();animal_search_button.text="Search wilderness for animals";animal_search_button.custom_minimum_size.y=44
@@ -101,10 +136,11 @@ func refresh()->void:
 	if plant_button==null:return
 	var v:Dictionary=provider.call() if provider.is_valid() else {}
 	boundary_ready=bool(v.get("ready",false))
-	seed_search_button.visible=bool(v.get("seed_search",false));seed_search_button.disabled=not bool(v.get("seed_search_ready",false))
-	pasture_report.visible=seed_search_button.visible
+	area_box.visible=area_control.is_valid() and bool(v.get("seed_search",false))
+	seed_search_button.visible=not area_box.visible and bool(v.get("seed_search",false));seed_search_button.disabled=not bool(v.get("seed_search_ready",false))
+	pasture_report.visible=seed_search_button.visible or area_box.visible
 	pasture_report.text=str(v.get("pasture_report",""))
-	if pasture_report.text.is_empty():pasture_report.text="Citizens search here, capture and escort animals to a compatible pasture within 1.5 km. Empty pens stay inactive."
+	if pasture_report.text.is_empty():pasture_report.text="Idle adults collect wood and stones. Other finds vary. Animals need a compatible pen within 1.5 km."
 	animal_search_button.visible=seed_search_button.visible;animal_search_button.disabled=seed_search_button.disabled
 	_farm_state=v.get("farms",{})
 	if field_panel!=null:field_panel.refresh()
