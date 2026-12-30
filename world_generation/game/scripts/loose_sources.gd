@@ -196,7 +196,35 @@ func wild_seed_search_id(lat:float,lon:float)->String:
 func set_wild_seed_occupation_guard(guard:Callable=Callable())->void:
 	_wild_seed_occupation_guard=guard
 
+# One renewable supply per eligible search cell. Different tasks never create
+# extra copies of the same source. Regeneration runs on the ecology clock.
+func _area_source(id:String)->Dictionary:
+	if not WildSeedSites.enabled(world) or id.length()>96:return {}
+	var parts:=id.split(":")
+	if parts.size()!=5 or parts[1]!="SEED" or parts[2]!=str(world.world_seed) or not parts[3].is_valid_int() or not parts[4].is_valid_int():return {}
+	var task:=parts[0]
+	if task not in ["wood","stone","herbs","crops"]:return {}
+	var x:=int(parts[3]);var z:=int(parts[4])
+	var edge:=float(world.side_length_m)-0.5
+	if x<0 or z<0 or x*32>edge or z*32>edge:return {}
+	var pt:Array=world.from_global_meters(minf(x*32+16,edge),minf(z*32+16,edge))
+	if pt.size()!=2 or id!=task+":"+WildSeedSites.cell_id(world,pt[0],pt[1]):return {}
+	var base:Dictionary=world.sample_base(pt[0],pt[1],180)
+	if base.get("water","")!="none":return {}
+	var resource:="oak_branch" if task=="wood" else "cobble"
+	var interval:=1
+	var cap:=8
+	if task in ["herbs","crops"]:
+		var roll:=id.sha256_text()
+		if roll.substr(0,8).hex_to_int()%100>=22 or float(base.temp)<2 or float(base.moisture)<0.2:return {}
+		var options:Array=["peppermint_leaf","sage_leaf"] if task=="herbs" else ["carrot","potato","turnip","barley"]
+		resource=options[roll.substr(8,8).hex_to_int()%options.size()]
+		interval=30;cap=2
+	if not production.catalog.has_resource(resource):return {}
+	return {"id":id,"kind":"area_forage","resource_id":resource,"lat":pt[0],"lon":pt[1],"capacity":cap,"rate":cap,"interval":interval,"plant_id":"","evidence":"Wilderness crew search"}
+
 func _definition(id:String,locations:Dictionary)->Dictionary:
+	if id.contains(":SEED:"):return _area_source(id)
 	if id.begins_with("SEED:"):
 		var seed_site:=WildSeedSites.definition(world,id)
 		return seed_site if not seed_site.is_empty() and production.catalog.has_resource(seed_site.resource_id) else {}
@@ -244,17 +272,19 @@ func discover(lat:float,lon:float,era:String,permitted:bool=false)->Array[Dictio
 					if not d.is_empty():candidates[d.id]=true
 	var ids:=candidates.keys();ids.sort()
 	for id in ids:
-		var q:=quote(id,lat,lon,era,true)
+		var q:=quote(id,lat,lon,era,true,crew)
 		if q.ready:out.append(q)
 	out.sort_custom(func(a,b):return a.distance_m<b.distance_m if a.distance_m!=b.distance_m else a.id<b.id)
 	return out
 
-func quote(id:String,lat:float,lon:float,era:String,permitted:bool=false)->Dictionary:
+func quote(id:String,lat:float,lon:float,era:String,permitted:bool=false,crew:bool=false)->Dictionary:
 	if not permitted or not _boundary() or not _pos_ok(lat,lon):return {"ready":false,"reason":"Explicit access and completed ecology day required"}
 	var pool_id:=_pool_id(id)
 	var d:Dictionary=sites[pool_id].definition if id==pool_id and sites.has(pool_id) else _definition(id,ecology.plant_locations)
 	if d.is_empty():
 		return {"ready":false,"reason":"No crop seeds found in this wilderness search cell" if id.begins_with("SEED:") else "No verified loose source at this identity"}
+	if d.kind=="area_forage":
+		if not crew or not WildSeedSites.accessible(world,d.lat,d.lon,clock) or (_wild_seed_occupation_guard.is_valid() and not str(_wild_seed_occupation_guard.call(d.lat,d.lon,0.0)).is_empty()):return {"ready":false,"reason":"Requires a crew on open ground"}
 	if d.kind=="wild_seed":
 		# Explicit search of the caller's current cell, not automatic map
 		# discovery or an arbitrary ID guessed up to gathering range away.
@@ -269,7 +299,7 @@ func quote(id:String,lat:float,lon:float,era:String,permitted:bool=false)->Dicti
 	var meta:Dictionary=production.resource(d.resource_id)
 	# Raw wild propagules exist in nature independently of technological
 	# knowledge; crop cultivation and processing remain separately gated.
-	if not production.catalog.era_allows(era,era) or (d.kind!="wild_seed" and not production.catalog.era_allows(era,meta.get("era",""))):return {"ready":false,"reason":"Resource era not yet available"}
+	if not production.catalog.era_allows(era,era) or (d.kind not in ["wild_seed","area_forage"] and not production.catalog.era_allows(era,meta.get("era",""))):return {"ready":false,"reason":"Resource era not yet available"}
 	if Botanical.is_clipping(d):
 		if ecology.plants==null or not Botanical.healthy(ecology.plants.view(d.plant_id)):return {"ready":false,"reason":"Raw clipping requires actual healthy mature active-growth plant"}
 		if _wild_seed_occupation_guard.is_valid() and not str(_wild_seed_occupation_guard.call(float(d.lat),float(d.lon),0.0)).is_empty():return {"ready":false,"reason":"Raw clipping source is covered by construction"}
@@ -300,7 +330,7 @@ func _water_open(d:Dictionary,day:int)->bool:
 func _receipt_id(id:String)->String:return "loose:"+str(world.world_seed)+":"+id
 func _fail(reason:String)->Dictionary:return {"ok":false,"error":reason,"units":0}
 
-func gather(cmd:Dictionary,lat:float,lon:float,era:String,permitted:bool=false)->Dictionary:
+func gather(cmd:Dictionary,lat:float,lon:float,era:String,permitted:bool=false,crew:bool=false)->Dictionary:
 	if not permitted:return _fail("Gathering access required")
 	if cmd.get("api")!=API_VERSION or cmd.get("action")!="gather_loose" or not cmd.get("request_id") is String or not _request_ok(cmd.request_id) or not cmd.get("source_id") is String or not _whole(cmd.get("quantity"),1,1000000):return _fail("Invalid loose-gather command")
 	var request_id:String=cmd.request_id;var id:String=cmd.source_id;var qty:=int(cmd.quantity)
@@ -351,7 +381,7 @@ func _step(id:String,day:int)->void:
 		if plant.is_empty() or plant.stage!="mature":return
 		if Botanical.is_clipping(d) and not Botanical.healthy(plant):return
 		if d.kind=="plant_cutting" and (int(plant.get("stress",1))!=0 or not bool(plant.get("habitat",{}).get("growth_active",false))):return
-	else:return
+	elif d.kind!="area_forage":return
 	var amount:=mini(int(d.rate),int(d.capacity)-int(row.remaining))
 	row.remaining=int(row.remaining)+amount;row.regenerated=int(row.regenerated)+amount
 
