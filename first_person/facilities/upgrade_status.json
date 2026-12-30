@@ -850,6 +850,51 @@
       "evidence": "first_person/animals/rhino/candidates/qa/rhino_binary_qa.json",
       "published_commit": "59505b00cfc796b9b6286481bdc188d31f1a9572",
       "ci_run": 52650474620
+    },
+    "LGT-000007": {
+      "priority": 99,
+      "status": "candidate_verified_published",
+      "variant": "LGT-000007_FP_LIGHT_MASTER/R0/R1/R2 lit/off",
+      "scope": "Original primitive lighting close-detail; paired lit/off geometry; decorative emission only",
+      "evidence": "first_person/props/primitive_lighting/candidates/qa/lighting_binary_qa.json",
+      "published_commit": "9d7944fb8c15667c79205d88ba4e0c81323009cb",
+      "ci_run": 52652100687
+    },
+    "LGT-000008": {
+      "priority": 100,
+      "status": "candidate_verified_published",
+      "variant": "LGT-000008_FP_LIGHT_MASTER/R0/R1/R2 lit/off",
+      "scope": "Original primitive lighting close-detail; paired lit/off geometry; decorative emission only",
+      "evidence": "first_person/props/primitive_lighting/candidates/qa/lighting_binary_qa.json",
+      "published_commit": "9d7944fb8c15667c79205d88ba4e0c81323009cb",
+      "ci_run": 52652100687
+    },
+    "LGT-000009": {
+      "priority": 101,
+      "status": "candidate_verified_published",
+      "variant": "LGT-000009_FP_LIGHT_MASTER/R0/R1/R2 lit/off",
+      "scope": "Original primitive lighting close-detail; paired lit/off geometry; decorative emission only",
+      "evidence": "first_person/props/primitive_lighting/candidates/qa/lighting_binary_qa.json",
+      "published_commit": "9d7944fb8c15667c79205d88ba4e0c81323009cb",
+      "ci_run": 52652100687
+    },
+    "LGT-000013": {
+      "priority": 102,
+      "status": "candidate_verified_published",
+      "variant": "LGT-000013_FP_LIGHT_MASTER/R0/R1/R2 lit/off",
+      "scope": "Original primitive lighting close-detail; paired lit/off geometry; decorative emission only",
+      "evidence": "first_person/props/primitive_lighting/candidates/qa/lighting_binary_qa.json",
+      "published_commit": "9d7944fb8c15667c79205d88ba4e0c81323009cb",
+      "ci_run": 52652100687
+    },
+    "LGT-000014": {
+      "priority": 103,
+      "status": "candidate_verified_published",
+      "variant": "LGT-000014_FP_LIGHT_MASTER/R0/R1/R2 lit/off",
+      "scope": "Original primitive lighting close-detail; paired lit/off geometry; decorative emission only",
+      "evidence": "first_person/props/primitive_lighting/candidates/qa/lighting_binary_qa.json",
+      "published_commit": "9d7944fb8c15667c79205d88ba4e0c81323009cb",
+      "ci_run": 52652100687
     }
   }
 }
