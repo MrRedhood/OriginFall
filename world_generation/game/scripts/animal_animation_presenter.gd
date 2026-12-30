@@ -676,6 +676,11 @@ func show_entity(snapshot: Dictionary, local_position: Vector3, bearing: float, 
     var want_near:bool=detail!="far" and (not _v1_content or detail not in ["mid","normal"])
     if low_poly and species in ["FAU-000061","FAU-000092","FAU-000093","FAU-000095"]:want_near=false
     var far_tier:String="R2" if _v1_content and detail=="far" else "R1"
+    # Search-only packs have an animated R1 but no approved core R2.
+    # Keep them in the existing bounded static batch at distance.
+    if _v1_content and species.begins_with("PAN-") and not _v1_far_bindings.has(species):
+        far_tier="R1"
+        low_poly=true
     if _entities.has(id):
         var previous: Dictionary = _entities[id]
         var previous_near = bool(previous["near"])
