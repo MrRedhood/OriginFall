@@ -133,6 +133,12 @@ func run()->void:
 			var entry:Dictionary=e.profiles[model]
 			if model.begins_with("PAN-") and entry.management=="managed" and entry.model_stage!="juvenile":unique_species[entry.species_key]=true
 		if ProjectSettings.get_setting("application/config/v1_content_tier","legacy")!="v1":
+			for trial in range(24000):
+				if wild_options.size()==unique_species.size():break
+				var probe:Array=w.from_global_meters(16+32*((trial*3739)%46870),16+32*((trial*2903)%46871))
+				var animal:=e.animal_discovery_site(probe[0],probe[1])
+				if not animal.is_empty():wild_options[e.profiles[animal.model].species_key]=true
+			print("DOMESTIC_COVERAGE ",wild_options.keys()," missing=",unique_species.keys().filter(func(key):return key not in wild_options))
 			ck(unique_species.keys().all(func(key):return key in wild_options),"All adult domestic species represented in the full search grid")
 		ck(stray_types.size()>2 and not stray_site.is_empty(),"Seeded geography offers varied domestic species")
 		if stray_site.is_empty():quit(1);return
