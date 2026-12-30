@@ -9,6 +9,7 @@ class Ground extends RefCounted:
 	func geodesic(lat:float,lon:float,east:float,north:float)->Array:return [lat+north/892062058.076,lon+east/892062058.076]
 	func sample(_lat:float,_lon:float,_day:int)->Dictionary:return {"height":0.0,"water":"none"}
 	func local_xy(lat:float,lon:float)->Array:return [lon*892062058.076,-lat*892062058.076]
+	func local_sample(_x:float,_z:float,_day:int)->Dictionary:return {"height":0.0,"water":"none"}
 class Owner extends RefCounted:
 	func resident_sites()->Array:return []
 var checks:=0
@@ -53,6 +54,24 @@ func _run()->void:
 	view.refresh(w,camp,owner,Vector3.ZERO,38.0,false)
 	ck(player.speed_scale==1.0 and view._arriving.is_empty() and view._entering.is_empty(),"ordinary unpause restores animation, not introduction")
 	ck(camp.snapshot()==before,"render-only pause preserves exact camp population records")
+	var start:=actor.position
+	var order:Dictionary={camp.residents[0].entity_id:{"day":1,"point":w.geodesic(0,0,12,0),"via":w.geodesic(0,0,12,10)}}
+	view._motion[0]={"walk":"walk","idle":"idle"}
+	view.sync_search_walks(w,camp.residents,order)
+	view._advance_search_walks(.2)
+	ck(actor.position.distance_to(start)>.2 and player.current_animation=="walk","Real search actor starts walking")
+	var held:=actor.position
+	view.refresh(w,camp,owner,Vector3.ZERO,38.0,true,null,null,order)
+	view._advance_search_walks(.25)
+	ck(actor.position==held and player.speed_scale==0,"Pause holds current search position")
+	view.refresh(w,camp,owner,Vector3.ZERO,38.0,false,null,null,order)
+	var reached_pen:=false
+	for step in 500:
+		view._advance_search_walks(.1)
+		if actor.position.distance_to(Vector3(12,0,-10))<.5:reached_pen=true
+	ck(reached_pen and actor.position==start and player.current_animation=="idle","Escort visits pen then returns to original position")
+	view.sync_search_walks(w,camp.residents,order)
+	ck(view._travel.is_empty() and camp.snapshot()==before,"Repeated refresh never replays the shift or mutates citizens")
 	var newcomer:=Camp.new();newcomer.populate(0,0)
 	view.begin_arrival(w,newcomer,owner,Vector3.ZERO,38.0)
 	ck(view._arrival_started_camp_id==newcomer.get_instance_id() and view._entering.size()==30,"only true new camp receives another introduction")
