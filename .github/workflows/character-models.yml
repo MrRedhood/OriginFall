@@ -12,6 +12,8 @@ on:
       - 'assets/runtime/food_stocks/Camp_Fruit_Nut_Ration.glb'
       - 'assets/authoring/food_stocks/*camp_ration*'
       - 'docs/assets/camp_fruit_nut_ration_*'
+      - 'world_generation/tools/optimize_preview_texture_imports.py'
+      - 'world_generation/tools/run_camp_ration_qa.sh'
       - 'assets/authoring/fauna/close_coat/**'
       - 'assets/authoring/fauna/livestock_close_coat/**'
       - 'docs/assets/livestock_close_*'

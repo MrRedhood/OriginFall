@@ -54,6 +54,11 @@ func _test()->void:
 	var rows:Array=c.building_view_rows()
 	expect(key_set(rows[0])==["condition","definition_id","height_m","id","lat","lon","orientation_deg","status"],"owner projection excludes receipt/history/materials")
 	rows[0].condition=-999;rows[0].id="forged"
+	var compact:Array=c.building_visual_definitions()
+	var choices:Array=c.building_choice_rows()
+	expect(compact.size()==95 and not compact[0].has("stages") and choices==[{"id":id,"definition_id":"BLD-000001","name":c.definition("BLD-000001").name}],"actual compact immutable geometry and selector rows")
+	compact[0].mesh_roles.near="forged";choices[0].name="forged"
+	expect(c.definition("BLD-000001").mesh_roles.near!="forged" and c.building_choice_rows()[0].name!="forged","compact metadata mutation never escapes into authority")
 	cat.definitions[0].mesh_roles.near="forged";snap.rows[0].position[0]=99999
 	expect(c.snapshot()==before and p.snapshot()==before_stock,"external projection mutations cannot affect owners")
 	expect(s.render_snapshot(lat,lon,420,48).rows[0].id==id and is_zero_approx(s.render_snapshot(lat,lon,420,48).rows[0].position[0]),"fresh isolated projection")

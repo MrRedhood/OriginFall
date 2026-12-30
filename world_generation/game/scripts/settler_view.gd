@@ -58,8 +58,9 @@ func enable_v1()->bool:
 	return true
 
 func v1_metrics()->Dictionary:
-	var budget:Dictionary=presenter.active_budget()
-	return {"v1_enabled":_v1_enabled,"individual_actors":actors.size(),"individual_close":budget.close,"individual_triangles":budget.triangles,"crowd_instances":_v1_crowd_count,"crowd_triangles":_v1_crowd_triangles,"crowd_buckets":_v1_buckets.size(),"crowd_meshes":_v1_meshes.size()}
+	var budget:Dictionary=presenter.active_budget(true)
+	var allocated:Dictionary=presenter.active_budget()
+	return {"v1_enabled":_v1_enabled,"individual_actors":budget.actors,"individual_close":budget.close,"individual_triangles":budget.triangles,"individual_allocated_actors":allocated.actors,"individual_allocated_close":allocated.close,"individual_allocated_triangles":allocated.triangles,"crowd_instances":_v1_crowd_count,"crowd_triangles":_v1_crowd_triangles,"crowd_buckets":_v1_buckets.size(),"crowd_meshes":_v1_meshes.size()}
 
 ## Inspect only currently rendered individuals or actual visible crowd
 ## instances. This is presentation metadata; no new resident or action.
@@ -76,10 +77,15 @@ func inspection_candidates()->Array:
 		var bucket:MultiMeshInstance3D=_v1_buckets[key]
 		if not is_instance_valid(bucket) or not bucket.is_visible_in_tree() or bucket.multimesh==null:continue
 		var indices:Array=bucket.get_meta("resident_indices",[])
-		for i in mini(indices.size(),bucket.multimesh.instance_count):
+		# Exact CPU-side transforms already published to this bucket. Avoid
+		# a renderer read-back and never inspect unused capacity slots.
+		var transforms:Array=_v1_bucket_signatures.get(key,[])
+		var visible:int=bucket.multimesh.visible_instance_count
+		if visible<0:visible=bucket.multimesh.instance_count
+		for i in mini(visible,mini(indices.size(),transforms.size())):
 			var recipe:Dictionary=_v1_crowd.get(indices[i],{})
 			if recipe.is_empty():continue
-			result.append(_inspection_row(recipe,bucket.multimesh.mesh.get_aabb(),bucket.global_transform*bucket.multimesh.get_instance_transform(i)))
+			result.append(_inspection_row(recipe,bucket.multimesh.mesh.get_aabb(),bucket.global_transform*transforms[i]))
 	return result
 
 ## Bounded read-only lookup for a camera following an existing resident ID.
@@ -212,8 +218,18 @@ func _v1_sync_crowd()->void:
 		else:
 			node=MultiMeshInstance3D.new();node.name="CitizenCrowdBucket";node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(node);_v1_buckets[key]=node
-		var mm:=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.mesh=mesh
-		mm.instance_count=transforms.size()
+		# Keep the existing GPU transform buffer for changing crowd positions.
+		# A power-of-two capacity with shrink hysteresis admits no more than
+		# four slots per current visible instance (64 citizens globally).
+		var mm:MultiMesh=node.multimesh
+		var needed:=transforms.size()
+		if mm==null or mm.mesh!=mesh or mm.instance_count<needed or mm.instance_count>=needed*4:
+			var capacity:=1
+			while capacity<needed:capacity*=2
+			mm=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.mesh=mesh
+			mm.instance_count=capacity
+			node.multimesh=mm
+		mm.visible_instance_count=needed
 		var bounds:=AABB()
 		for i in transforms.size():
 			var xform:Transform3D=transforms[i]
@@ -221,7 +237,6 @@ func _v1_sync_crowd()->void:
 			var aabb:=xform*mesh.get_aabb()
 			bounds=aabb if i==0 else bounds.merge(aabb)
 		mm.custom_aabb=bounds.grow(.1)
-		node.multimesh=mm
 		node.set_meta("resident_indices",indices)
 		_v1_bucket_signatures[key]=transforms
 		node.show()
@@ -567,22 +582,27 @@ func _locate(w,camp,sites:Array,people:Array,working_ids:Array)->void:
 		if w.sample(point[0],point[1],0).water!="none":point=camp.point
 		_targets.append({"pos":_ground(w,point),"angle":angle-PI*.5})
 
-func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:Variant=null,working_override:Variant=null,search_orders:Dictionary={})->void:
+func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:Variant=null,working_override:Variant=null,search_orders:Dictionary={},render_roster:Dictionary={})->void:
 	if camp==null:
 		if _camp_id!=0:reset()
 		return
 	var all_people:Array=camp.residents if living_override==null else living_override
-	var people:Array=all_people
-	if all_people.size()>V1_INSTANCE_CAP:
+	var people:Array=all_people if render_roster.is_empty() else render_roster.people
+	if render_roster.is_empty() and all_people.size()>V1_INSTANCE_CAP:
 		var adults:Array=[];var minors:Array=[]
 		for person in all_people:
 			if str(person.visual_stage) in ["adult","elder"]:adults.append(person)
 			else:minors.append(person)
 		var minors_count:=mini(16,minors.size())
 		people=adults.slice(0,V1_INSTANCE_CAP-minors_count)+minors.slice(0,mini(minors.size(),V1_INSTANCE_CAP-mini(adults.size(),V1_INSTANCE_CAP-minors_count)))
-	var unrendered:=all_people.size()-people.size()
+	var unrendered:=all_people.size()-people.size() if render_roster.is_empty() else int(render_roster.living_count)-people.size()
 	var ids:Array=people.map(func(p):return str(p.entity_id)+":"+str(p.visual_stage)+":"+str(p.sex))
-	var working_ids:Array=people.map(func(p):return p.entity_id) if working_override==null else working_override.map(func(p):return p.entity_id)
+	var working_ids:Array
+	if not render_roster.is_empty():working_ids=render_roster.working_ids
+	else:
+		var admitted:Dictionary={}
+		for person in people:admitted[person.entity_id]=true
+		working_ids=people.map(func(p):return p.entity_id) if working_override==null else working_override.filter(func(p):return admitted.has(p.entity_id)).map(func(p):return p.entity_id)
 	if _camp_id!=camp.get_instance_id() or ids!=_living_ids:
 		reset();_living_ids=ids.duplicate()
 		if not resolver.valid:
@@ -594,7 +614,9 @@ func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:V
 		for person in people:
 			_recipes.append(resolver.resolve(person,str(w.world_seed),"R1"))
 	_unrendered_residents=unrendered
-	var sites:Array=owner.resident_sites()
+	# Only rendered workers can receive a visual target. Construction and
+	# production still use the complete authoritative workforce.
+	var sites:Array=owner.resident_sites(working_ids.size()) if not render_roster.is_empty() else owner.resident_sites()
 	if _anchor!=[w.anchor_lat,w.anchor_lon,w.anchor_height] or sites!=_last_sites or working_ids!=_working_ids:
 		_clear_search_walks()
 		_end_arrival();_working_ids=working_ids.duplicate()

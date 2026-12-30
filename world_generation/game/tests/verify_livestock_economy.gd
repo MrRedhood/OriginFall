@@ -155,6 +155,9 @@ func _ledger_limit_fixtures(w,base:Dictionary,day:int)->void:
 	check(filled==needed,"Real production receipt capacity filled by isolated fixture")
 	var before_pens:Dictionary=life.husbandry.pens.duplicate(true)
 	var before_inventory:Dictionary=stock.inventory_snapshot()
+	check(not stock.credit_external("oak_branch",1,"fixture:over-receipt-cap") and stock.last_error.contains("receipt limit"),"Global external credit reports receipt exhaustion, not duplicate ID")
+	check(stock.available("oak_branch")>0 and not stock.reserve_inputs({"oak_branch":1},"fixture:over-reservation-cap") and stock.last_error.contains("receipt limit"),"Stocked reservation reports receipt exhaustion, not missing stock")
+	check(stock.inventory_snapshot()==before_inventory,"Both explicit receipt cap refusals preserve stock")
 	var before_history:int=life.husbandry.history.size()
 	var before_day:int=life.husbandry.last_day
 	check(not life.husbandry.prepare(day,life,owner,stock,KEEPERS,"Neolithic") and life.husbandry.last_error.contains("receipt limit"),"Production receipt limit refuses the entire livestock day explicitly")

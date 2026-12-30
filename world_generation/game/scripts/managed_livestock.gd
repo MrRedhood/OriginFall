@@ -221,6 +221,17 @@ func _migrate_old_captures(life,owner)->void:
 		if assign(possible[0],a.species_key,receipt,herd.size()):
 			for actor in herd:add_actor(actor)
 
+func reconcile_legacy_boundary(day:int,life,owner,stock)->void:
+	# A pre-husbandry save can have real delivered animals without a stable
+	# pen assignment. Reconcile against the exact existing receipt and home
+	# geometry on a completed save boundary; begin accounting from that day,
+	# neither provisioning retroactive rations nor minting historical goods.
+	# Interrupted calendars retain the legacy actors unchanged until prepare.
+	if not pens.is_empty() or not history.is_empty() or day<0 or day>MAX_DAY:return
+	if owner.current_day()!=day or owner.pending_work() or stock.clock!=day*24 or stock.is_tick_pending() or int(life.tick)!=day*life.DAY_TICKS or life.fast_day!=0 or not life.pending.is_empty():return
+	_migrate_old_captures(life,owner)
+	if not pens.is_empty():last_day=day
+
 func _pause_day(reason:String,day:int,stock)->bool:
 	last_error=reason;_blocked_day=day;_blocked_revision=stock.economy_revision();_blocked_history=history.size()
 	return false

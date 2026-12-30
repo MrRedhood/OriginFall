@@ -50,6 +50,11 @@ var _lru:Array[String]=[]
 var _visible_nodes:Dictionary={}
 var _batched:Dictionary={}
 var _batcher:Node3D
+var _batch_dirty:=true
+var _batch_guard_signature:Array=[]
+var _batch_sync_skipped:=false
+var _batch_submissions:=0
+var _batch_skips:=0
 var batch_static:=true
 var _last:Dictionary={}
 var _last_state:Dictionary={}
@@ -321,6 +326,7 @@ func clear_view()->void:
 	for n in _visible_nodes.values():
 		if is_instance_valid(n):n.queue_free()
 	_visible_nodes.clear();_batched.clear()
+	_batch_dirty=true;_batch_guard_signature=[];_batch_sync_skipped=false
 	if is_instance_valid(_batcher):_batcher.clear_view()
 	_last.clear();_last_state.clear();_status_badges.clear();_cache.clear();_lru.clear();_load_queue.clear();_failed.clear()
 
@@ -502,48 +508,80 @@ func _drop_individual(key:String)->void:
 	if _status_badges.has(key):_status_badges.erase(key)
 
 func _store_batch(key:String,mesh:Mesh,asset_id:String,pack:String,definition_id:String,pos:Vector3,yaw:float,state:String)->void:
+	var old:Dictionary=_batched.get(key,{})
+	# Compare exact resource identity and value transforms; a camera
+	# rebase, LOD/material change or replacement mesh always dirties it.
+	if not old.is_empty() and not _visible_nodes.has(key) and old.mesh==mesh and old.pack==pack and old.asset_id==asset_id and old.definition_id==definition_id and old.pos==pos and old.yaw==yaw and _last_state.get(key)==state:return
 	_drop_individual(key)
 	_batched[key]={"mesh":mesh,"pack":pack,"asset_id":asset_id,"definition_id":definition_id,"pos":pos,"yaw":yaw}
 	_last[key]=asset_id;_last_state[key]=state
+	_batch_dirty=true
 
 func _individual(key:String,mesh:Mesh,definition_id:String,pos:Vector3,yaw:float,state:String,row:Dictionary)->void:
-	_batched.erase(key)
+	if _batched.erase(key):_batch_dirty=true
 	var instance:MeshInstance3D
-	if _visible_nodes.has(key):instance=_visible_nodes[key]
+	var created:=not _visible_nodes.has(key)
+	if not created:instance=_visible_nodes[key]
 	else:
 		instance=MeshInstance3D.new();instance.name=key;add_child(instance);_visible_nodes[key]=instance
-	instance.mesh=mesh
+	var mesh_changed:=instance.mesh!=mesh
+	if mesh_changed:instance.mesh=mesh
 	if Campus.is_campus(definition_id):
 		var beacon=instance.get_node_or_null("CampusBeacon")
 		if beacon==null:
 			beacon=Beacon.new();beacon.name="CampusBeacon";instance.add_child(beacon);beacon.build(definition_id,[])
-		beacon.position.y=mesh.get_aabb().end.y
-		beacon.visible=row.status=="complete" and row.condition>=3000
-	instance.position=pos;instance.rotation.y=yaw
-	_apply_state(instance,state);_last_state[key]=state
+		var beacon_height:=mesh.get_aabb().end.y
+		if beacon.position.y!=beacon_height:beacon.position.y=beacon_height
+		var active:bool=row.status=="complete" and row.condition>=3000
+		if beacon.visible!=active:beacon.visible=active
+	if instance.position!=pos:instance.position=pos
+	# Engine Euler normalization can make equivalent cardinal angles
+	# differ numerically. Updating in that case is safe and preserves
+	# exact legacy provider behavior even when an ID changes render role.
+	if created or instance.rotation.y!=yaw:instance.rotation.y=yaw
+	if created or mesh_changed or _last_state.get(key)!=state:_apply_state(instance,state)
+	_last_state[key]=state
 
 func _sync_batches()->void:
+	_batch_sync_skipped=false
 	if _batched.is_empty():
-		if is_instance_valid(_batcher):_batcher.clear_view()
+		if is_instance_valid(_batcher) and (_batch_dirty or int(_batcher.metrics().instances)>0):_batcher.clear_view()
+		_batch_dirty=false;_batch_guard_signature=[]
 		return
 	if not is_instance_valid(_batcher):
 		_batcher=BucketRenderer.new();_batcher.name="StaticBuildingSectors";add_child(_batcher)
+		_batch_dirty=true
+	var guard:Array=[_batcher.instance_limit,_batcher.group_limit,_batcher.triangle_limit]
+	# The bucket renderer already avoids unchanged GPU uploads. Avoid
+	# rebuilding its per-refresh input rows/group maps/sorted transforms
+	# entirely when the exact bounded set and current guards are unchanged.
+	if not _batch_dirty and _batch_guard_signature==guard and int(_batcher.metrics().instances)==_batched.size():
+		_batch_sync_skipped=true;_batch_skips+=1;return
 	var rows:Array=[]
 	for key in _batched:
 		var r:Dictionary=_batched[key]
 		rows.append({"id":key,"pack":r.pack,"mesh_node":r.asset_id,"mesh":r.mesh,"transform":Transform3D(Basis(Vector3.UP,r.yaw),r.pos)})
-	if _batcher.set_instances(rows):return
+	_batch_submissions+=1
+	if _batcher.set_instances(rows):
+		_batch_dirty=false;_batch_guard_signature=guard;return
 	# A guard never makes an existing building disappear. Restore the small
 	# individually-rendered legacy view, and release any rejected GPU groups.
 	_batcher.clear_view()
 	for key in _batched.keys():
 		var r:Dictionary=_batched[key]
 		_individual(key,r.mesh,r.definition_id,r.pos,r.yaw,"authored",{"status":"complete","condition":10000})
+	_batch_dirty=false;_batch_guard_signature=[]
 
 func batch_metrics()->Dictionary:
 	if not is_instance_valid(_batcher):
 		return {"instances":0,"buckets":0,"active_triangles":0,"surface_submissions":0,"updated_buckets":0}
-	return _batcher.metrics()
+	var metrics:Dictionary=_batcher.metrics()
+	if _batch_sync_skipped:metrics["updated_buckets"]=0
+	return metrics
+
+## Actual presentation work counters (diagnostic only, not a save field).
+func batch_refresh_diagnostics()->Dictionary:
+	return {"submissions":_batch_submissions,"unchanged_skips":_batch_skips}
 
 func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 	if _source==null or not is_finite(lat) or not is_finite(lon) or absf(lat)>PI/2 or absf(lon)>PI or not is_finite(max_distance_m):return {"ok":false}
@@ -622,7 +660,7 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 	for key in _visible_nodes.keys():
 		if not wanted.has(key):_drop_individual(key);_last.erase(key);_last_state.erase(key)
 	for key in _batched.keys():
-		if not wanted.has(key):_batched.erase(key);_last.erase(key);_last_state.erase(key)
+		if not wanted.has(key):_batched.erase(key);_last.erase(key);_last_state.erase(key);_batch_dirty=true
 	_sync_batches()
 	_update_status_badges(result.rows)
 	return {"ok":true,"visible":_visible_nodes.size()+_batched.size(),"unresolved":unresolved,"cached_packs":_cache.size(),"pending_packs":_pending_count(),"failed_packs":_failed.duplicate(true),"batched":_batched.size(),"batches":batch_metrics().buckets}

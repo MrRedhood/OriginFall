@@ -150,6 +150,15 @@ var _journal_choices:Array[Button]=[]
 var _city_category_handler:Callable
 var _city_status_provider:Callable
 var _city_inventory_provider:Callable
+# A projection cache, never authoritative. The owner-instance/revision
+# key invalidates both stock totals and the opened category on mutation,
+# save restoration or owner replacement. Legacy fixtures without a key
+# retain the original live polling behavior.
+var _city_inventory_revision_provider:Callable
+var _city_inventory_key:=""
+var _city_inventory_cache:Dictionary={}
+var _city_stock_totals:Dictionary={}
+var _city_stock_detail_key:Array=[]
 var _stock_groups:=StockGroups.new()
 var _stock_group_buttons:Dictionary={}
 var _stock_dialog:Control
@@ -233,9 +242,12 @@ var _choosing_camp:=false
 
 ## Original settlement-management layout inspired by the user's reference.
 ## Only the current V2 city world opts in; legacy scenarios retain their UI.
-func enable_city_layout(category_handler:Callable,status_provider:Callable,inventory_provider:Callable,catalog)->void:
+func enable_city_layout(category_handler:Callable,status_provider:Callable,inventory_provider:Callable,catalog,inventory_revision_provider:Callable=Callable())->void:
 	if _city_mode:return
 	_city_mode=true;_city_category_handler=category_handler;_city_status_provider=status_provider;_city_inventory_provider=inventory_provider
+	_city_inventory_revision_provider=inventory_revision_provider
+	_city_inventory_key="";_city_inventory_cache.clear();_city_stock_totals.clear();_city_stock_detail_key.clear()
+
 	_stock_groups.bind(catalog)
 	_speed_values=CITY_SPEEDS.duplicate()
 	_speed_picker.clear()
@@ -789,16 +801,29 @@ func _city_inventory()->Dictionary:
 
 func _refresh_city_stock_detail()->void:
 	if not _city_mode or not is_instance_valid(_stock_dialog) or not _stock_groups.valid:return
-	var inventory:=_city_inventory()
-	var totals:=_stock_groups.totals(inventory)
-	for group in _stock_group_buttons:
-		var button:Button=_stock_group_buttons[group]
-		var caption:="%s\n%d"%[group,int(totals[group])]
-		if button.text!=caption:button.text=caption
-		button.tooltip_text="%s: %d available abstract stock units. Open inventory."%[group,int(totals[group])]
+	# Cache only when the owner supplies an authoritative revision token.
+	# An empty/missing token always polls, never reuses potentially stale stock.
+	var revision:Variant=_city_inventory_revision_provider.call() if _city_inventory_revision_provider.is_valid() else null
+	var cacheable:bool=revision is String and not revision.is_empty()
+	var changed:bool=not cacheable or revision!=_city_inventory_key
+	if changed:
+		_city_inventory_key=str(revision) if cacheable else ""
+		_city_inventory_cache=_city_inventory()
+		_city_stock_totals=_stock_groups.totals(_city_inventory_cache)
+		_city_stock_detail_key.clear()
+		for group in _stock_group_buttons:
+			var button:Button=_stock_group_buttons[group]
+			var amount:=int(_city_stock_totals.get(group,0))
+			var caption:="%s\n%d"%[group,amount]
+			if button.text!=caption:button.text=caption
+			var tip:="%s: %d available abstract stock units. Open inventory."%[group,amount]
+			if button.tooltip_text!=tip:button.tooltip_text=tip
 	if not _stock_dialog.visible:return
-	var rows:=_stock_groups.rows(_open_stock_group,inventory,_stock_empty.button_pressed)
-	var lines:PackedStringArray=["%d available abstract stock units • %d resource types displayed"%[int(totals.get(_open_stock_group,0)),rows.size()],"Stocks are separate resources, not interchangeable."]
+	var detail_key:Array=[_city_inventory_key,_open_stock_group,_stock_empty.button_pressed]
+	if cacheable and detail_key==_city_stock_detail_key:return
+	_city_stock_detail_key=detail_key if cacheable else []
+	var rows:=_stock_groups.rows(_open_stock_group,_city_inventory_cache,_stock_empty.button_pressed)
+	var lines:PackedStringArray=["%d available abstract stock units • %d resource types displayed"%[int(_city_stock_totals.get(_open_stock_group,0)),rows.size()],"Stocks are separate resources, not interchangeable."]
 	for row in rows:lines.append("%s  •  %d"%[row.name,int(row.available)])
 	if rows.is_empty():lines.append("No available stock in this category.")
 	var output:="\n".join(lines)

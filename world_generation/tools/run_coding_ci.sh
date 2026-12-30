@@ -68,5 +68,6 @@ run lazy-guide 300 'LAZY_GUIDE' --script res://game/tests/verify_lazy_world_guid
 run independent-session 300 'INDEPENDENT QA' --script res://game/tests/verify_independent_session.gd
 run chronology 240 'DISTRICT_CALENDAR_FIX' --script res://game/tests/verify_originai_calendar_chronology.gd
 run save-recovery 300 'SAVE_RECOVERY_QA' --script res://game/tests/verify_save_recovery.gd
+run city-legacy-migrations 360 'CITY_LEGACY_MIGRATION_QA' --script res://game/tests/verify_city_legacy_migrations.gd
 run long-calendar 600 '"simulated_days":365' --script res://game/tests/verify_long_calendar.gd
 echo ORIGINFALL_CODING_CI_PASS

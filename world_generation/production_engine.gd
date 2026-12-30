@@ -48,8 +48,14 @@ func _normalized(req:Dictionary)->Dictionary:
 	var out:Dictionary={}
 	for id in req:out[id]=int(req[id])
 	return out
+func _receipt_identity_available(id:String)->bool:
+	return _id_ok(id) and not _external.has(id) and not _reservations.has(id)
+
+func _receipt_capacity_available(required:int=1)->bool:
+	return _external.size()+_reservations.size()<=MAX_RECEIPTS-required
+
 func _receipt_available(id:String)->bool:
-	return _id_ok(id) and not _external.has(id) and not _reservations.has(id) and _external.size()+_reservations.size()<MAX_RECEIPTS
+	return _receipt_identity_available(id) and _receipt_capacity_available()
 
 func resource(id:String)->Dictionary:return catalog.resource(id)
 func recipe(id:String)->Dictionary:return catalog.recipe(id)
@@ -82,7 +88,8 @@ func credit_external(id:String,quantity:int,receipt_id:String)->bool:
 	# Internal trust boundary: caller already owned/debited finite upstream stock.
 	# UI never invents receipt IDs to acquire materials.
 	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
-	if receipt_id.begins_with("production:") or not _receipt_available(receipt_id):return _fail("Duplicate or invalid external receipt")
+	if receipt_id.begins_with("production:") or not _receipt_identity_available(receipt_id):return _fail("Duplicate or invalid external receipt")
+	if not _receipt_capacity_available():return _fail("Production receipt limit reached; existing stock history must be preserved")
 	if not catalog.has_resource(id) or quantity<=0 or quantity>MAX_STOCK:return _fail("Unknown resource or invalid stock units")
 	var req:Dictionary={};req[id]=quantity
 	if not _credit_fits(req):return _fail("Stock capacity exceeded")
@@ -95,7 +102,8 @@ func credit_external(id:String,quantity:int,receipt_id:String)->bool:
 func credit_external_reserved(id:String,quantity:int,external_id:String,reservation_id:String)->bool:
 	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
 	var source_parts:=external_id.split(":");var hold_parts:=reservation_id.split(":")
-	if id!="rainwater" or source_parts.size()!=5 or hold_parts.size()!=3 or source_parts[0]!="utility" or source_parts[1]!="rain" or source_parts[3]!="manual" or hold_parts[0]!="raw-water-tank" or source_parts[2]!=hold_parts[1] or not source_parts[2].is_valid_int() or not source_parts[4].is_valid_int() or int(source_parts[4])<1 or not hold_parts[2].is_valid_int() or int(hold_parts[2])<1 or not _receipt_available(external_id) or not _receipt_available(reservation_id) or _external.size()+_reservations.size()>MAX_RECEIPTS-2:return _fail("Invalid atomic rainwater ownership receipt")
+	if id!="rainwater" or source_parts.size()!=5 or hold_parts.size()!=3 or source_parts[0]!="utility" or source_parts[1]!="rain" or source_parts[3]!="manual" or hold_parts[0]!="raw-water-tank" or source_parts[2]!=hold_parts[1] or not source_parts[2].is_valid_int() or not source_parts[4].is_valid_int() or int(source_parts[4])<1 or not hold_parts[2].is_valid_int() or int(hold_parts[2])<1 or not _receipt_identity_available(external_id) or not _receipt_identity_available(reservation_id):return _fail("Invalid atomic rainwater ownership receipt")
+	if not _receipt_capacity_available(2):return _fail("Production receipt limit reached; atomic rainwater acquisition requires two available receipts")
 	if not catalog.has_resource(id) or quantity<1 or quantity>10:return _fail("Invalid raw-water quantity")
 	_external[external_id]={"resource":id,"quantity":quantity,"hour":clock}
 	_reservations[reservation_id]={"status":"reserved","requirements":{id:quantity},"hour":clock}
@@ -146,7 +154,8 @@ func reserve_inputs(requirements:Dictionary,receipt_id:String)->bool:
 	return _reserve(requirements,receipt_id)
 
 func _reserve(requirements:Dictionary,receipt_id:String)->bool:
-	if not _receipt_available(receipt_id):return _fail("Duplicate or invalid stock receipt")
+	if not _receipt_identity_available(receipt_id):return _fail("Duplicate or invalid stock receipt")
+	if not _receipt_capacity_available():return _fail("Production receipt limit reached; existing stock history must be preserved")
 	if not _valid_units(requirements):return _fail("Invalid stock requirements")
 	for id in requirements:
 		if available(id)<int(requirements[id]):return _fail("Insufficient "+id)

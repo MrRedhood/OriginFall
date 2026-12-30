@@ -1,0 +1,103 @@
+{
+  "baseline_commit": "5cf90050e52ab44e26d73dfa2b6a60f0eb43076d",
+  "runtime": "Godot 4.8.stable.official.6b1d9928d",
+  "host": "Linux x86_64, AMD EPYC 9V74 80-Core Processor (shared runner; not dedicated)",
+  "stage": "legacy V2 imported stage, headless dummy renderer",
+  "benchmark_runs": [
+    {
+      "baseline_json_bytes": 197629,
+      "baseline_temporary_static_bytes": 899316,
+      "baseline_usec": 849420,
+      "candidate_json_bytes": 8088,
+      "candidate_temporary_static_bytes": 50844,
+      "candidate_usec": 100964,
+      "lifetime": 1024,
+      "living": 256,
+      "relationships": 100,
+      "rounds": 100,
+      "scope": "host real projection, not sustained Android FPS",
+      "view_sha256": "4825bf73e518a1c1cd18be9419598d5fef5b867ae6286ce541ed0c525348964f"
+    },
+    {
+      "baseline_json_bytes": 197629,
+      "baseline_temporary_static_bytes": 899316,
+      "baseline_usec": 982768,
+      "candidate_json_bytes": 8088,
+      "candidate_temporary_static_bytes": 50844,
+      "candidate_usec": 106285,
+      "lifetime": 1024,
+      "living": 256,
+      "relationships": 100,
+      "rounds": 100,
+      "scope": "host real projection, not sustained Android FPS",
+      "view_sha256": "4825bf73e518a1c1cd18be9419598d5fef5b867ae6286ce541ed0c525348964f"
+    },
+    {
+      "baseline_json_bytes": 197629,
+      "baseline_temporary_static_bytes": 899316,
+      "baseline_usec": 890199,
+      "candidate_json_bytes": 8088,
+      "candidate_temporary_static_bytes": 50844,
+      "candidate_usec": 104446,
+      "lifetime": 1024,
+      "living": 256,
+      "relationships": 100,
+      "rounds": 100,
+      "scope": "host real projection, not sustained Android FPS",
+      "view_sha256": "4825bf73e518a1c1cd18be9419598d5fef5b867ae6286ce541ed0c525348964f"
+    }
+  ],
+  "median": {
+    "baseline_usec": 890199,
+    "candidate_usec": 104446,
+    "baseline_temporary_static_bytes": 899316,
+    "candidate_temporary_static_bytes": 50844,
+    "baseline_json_bytes": 197629,
+    "candidate_json_bytes": 8088,
+    "projection_time_reduction_pct": 88.27,
+    "retained_temporary_static_reduction_pct": 94.35
+  },
+  "qa_checks": {
+    "verify_citizen_render_projection": 34,
+    "verify_city_citizen_survival": 206,
+    "verify_settler_pause_arrival": 15,
+    "verify_real_camera_gestures": 54,
+    "verify_virtual_game_entry": 188
+  },
+  "qa_total_checks": 497,
+  "qa_failures": 0,
+  "limitations": [
+    "Synthetic fixture, not a sustained 256-citizen playable city benchmark",
+    "Baseline measures real old full population projection and selection algorithm; excludes actual GPU draw time",
+    "Static allocation delta is retained temporary Godot memory for projection; not session total, RSS, PSS, VRAM or physical Android memory",
+    "GPU transform read-back additionally asserted when run on non-headless renderer; headless checks CPU-published transforms",
+    "Actual V1 pack import/real GPU and physical Android performance require separate checks"
+  ],
+  "followup_verification": {
+    "focused_checks": 37,
+    "focused_failures": 0,
+    "new_checks": 3,
+    "legacy_conservative_active_budget_checks": 21,
+    "legacy_conservative_active_budget_failures": 0,
+    "v1_import_checks": 180837,
+    "v1_import_failures": 0,
+    "imported_tiers": 78,
+    "motion_clips": 96,
+    "sampled_skin_vertices": 127327,
+    "near_individual_count": 30,
+    "near_r0_count": 4,
+    "near_triangles": 21399,
+    "crowd_visible_count": 30,
+    "crowd_triangles": 4200,
+    "crowd_buckets": 18,
+    "allocated_retiring_fixture": {
+      "visible_actors": 4,
+      "visible_close": 4,
+      "visible_triangles": 8400,
+      "allocated_actors": 5,
+      "allocated_close": 5,
+      "allocated_triangles": 10500,
+      "allocated_after_deferred_free": 4
+    }
+  }
+}

@@ -184,14 +184,19 @@ func _select_render_meshes(actor:Node3D,lod:Dictionary)->bool:
 		for child in n.get_children():stack.append(child)
 	return matches==1
 
-func active_budget()->Dictionary:
+# Allocation accounting is deliberately conservative for instantiation. A
+# hidden queued actor remains allocated until its WeakRef expires. Only the
+# presentation metrics ask for visible accounting; no cap is relaxed.
+func active_budget(visible_only:bool=false)->Dictionary:
 	var count:=0
 	var close_count:=0
 	var triangles:=0
 	for id in _active.keys():
 		var row:Dictionary=_active[id]
-		if row.ref.get_ref()==null:
+		var actor:Node3D=row.ref.get_ref()
+		if actor==null:
 			_active.erase(id);continue
+		if visible_only and (actor.is_queued_for_deletion() or not actor.is_visible_in_tree()):continue
 		count+=1
 		if row.tier=="R0":close_count+=1
 		triangles+=int(row.triangles)

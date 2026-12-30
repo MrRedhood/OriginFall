@@ -57,7 +57,7 @@ func visual_catalog()->Dictionary:
 	var owner=_owner_ref.get_ref() if _owner_ref!=null else null
 	if not _binding_matches(world,owner):return {"ok":false}
 	var defs:Array=[]
-	for d in owner.definitions():
+	for d in (owner.building_visual_definitions() if owner.has_method("building_visual_definitions") else owner.definitions()):
 		var roles:Dictionary={}
 		for k in ["complete","near","far","construction","damaged"]:
 			roles[k]=str(d.mesh_roles.get(k,""))

@@ -49,8 +49,25 @@ func _run() -> void:
 			individual += 1
 	ck(individual==0, "no individual complete-building mesh nodes")
 	var measured: Dictionary = p.batch_metrics()
+	var work_before:=p.batch_refresh_diagnostics()
 	p.refresh(0.0,0.0)
+	var work_after:=p.batch_refresh_diagnostics()
 	ck(p.batch_metrics().updated_buckets==0, "unchanged completed view no uploads")
+	ck(work_after.submissions==work_before.submissions and work_after.unchanged_skips==work_before.unchanged_skips+1,"unchanged exact set bypasses bucket grouping entirely")
+	# No stale fast path under a changed GPU guard.
+	p._batcher.instance_limit=47
+	var guarded:Dictionary=p.refresh(0.0,0.0)
+	ck(guarded.ok and guarded.visible==48 and guarded.batched==0 and p.batch_metrics().instances==0,"changed guard falls back to exact individual geometry")
+	ck(p.view_snapshot().meshes==first.meshes and p.inspection_candidates()==picks,"guard fallback does not lose a building or inspection identity")
+	p._batcher.instance_limit=4096
+	await wait_for(p,48)
+	ck(p.batch_metrics().instances==48,"restored guard re-enables batching")
+	rows[1].position[0]+=128.0
+	p.refresh(0.0,0.0)
+	ck(p.batch_metrics().updated_buckets>0 and p.inspection_candidates()[1].transform.origin.x==132.0,"a real transform/sector change invalidates the skip")
+	rows[1].position[0]-=128.0
+	p.refresh(0.0,0.0)
+	ck(p.view_snapshot().meshes==first.meshes and p.inspection_candidates()==picks,"exact projection restored after movement")
 	p.batch_static=false
 	await wait_for(p,48)
 	ck(p.view_snapshot().meshes==first.meshes and p.batch_metrics().instances==0, "legacy individual exact view comparison")

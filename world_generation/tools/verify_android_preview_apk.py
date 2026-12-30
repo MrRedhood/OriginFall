@@ -54,7 +54,7 @@ def main():
         need(any(n.endswith("/libgodot_android.so") for n in native),"Missing real Godot native library")
         # Private content only: no authoring, QA tests, code tools, Blender assets, HQ duplicates.
         lower=[n.lower() for n in names if n.startswith("assets/")]
-        bad_assets=[n for n in lower if any(segment in n.split("/") for segment in ["blender","verification","tests","tools","qa","authoring","assets_archive"]) or n.endswith((".blend",".blend1",".py",".md",".log")) or re.search(r"\.part[^/]*$|_contact\.(?:jpg|png|webp)$|(?:^|[/_-])master(?:$|[/_.-])",n)]
+        bad_assets=[n for n in lower if any(segment in n.split("/") for segment in ["blender","verification","tests","tools","qa","qa_soak","authoring","assets_archive"]) or n.endswith((".blend",".blend1",".py",".md",".log")) or re.search(r"\.part[^/]*$|_contact\.(?:jpg|png|webp)$|(?:^|[/_-])master(?:$|[/_.-])",n)]
         need(not bad_assets,"Authoring/QA source in APK: "+str(bad_assets[:5]))
         raw_data=[]
         for row in manifest["runtime_sources"]:

@@ -8,6 +8,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import re
 import struct
@@ -26,6 +27,26 @@ def config_set(text,key,value):
     if not re.search(pattern,text,re.M):
         raise ValueError(f"Importer field not found: {key}")
     return re.sub(pattern,key+"="+str(value),text,flags=re.M)
+
+def write_import_options(sidecar, text):
+    """Force a distinct filesystem-second for Godot's import scan.
+
+    Godot 4.8 can skip a changed .import file written within its previous
+    integer-second timestamp. Same-source reimport is required for actual
+    ETC2 remaps, even when the source image bytes have not changed. Advance
+    only the generated stage sidecar timestamp (not source, icon or GLB).
+    Verification after the engine import still checks the real remap/file.
+    """
+    before=sidecar.stat()
+    sidecar.write_text(text,encoding="utf-8")
+    after=sidecar.stat()
+    old_second=before.st_mtime_ns//1_000_000_000
+    if after.st_mtime_ns//1_000_000_000<=old_second:
+        # Two seconds also accommodates filesystems with coarse timestamp
+        # granularity. No sleep per texture or deletion of source files.
+        os.utime(sidecar,ns=(after.st_atime_ns,(old_second+2)*1_000_000_000))
+    if sidecar.stat().st_mtime_ns//1_000_000_000<=old_second:
+        raise RuntimeError(f"Could not invalidate Godot texture importer timestamp: {sidecar}")
 
 def image_dimensions(path):
     if path.stat().st_size > MAX_IMAGE_BYTES:
@@ -171,7 +192,7 @@ def main():
             if preserve_alpha:
                 t=config_set(t,"mipmaps/preserve_alpha_test_coverage","true")
                 t=config_set(t,"mipmaps/alpha_test_threshold",alpha_threshold)
-            sidecar.write_text(t,encoding="utf-8")
+            write_import_options(sidecar,t)
             actual_file_bytes=None;remap=None
         rows.append({"pack":pack,"image":str(image.relative_to(root)),"width":w,"height":h,"source_sha256":sha_file(image),"embedded_source_count":len(embedded),"has_alpha":alpha,"dimension_cap":cap,"above_class_cap":max(w,h)>cap,"alpha_test_mipmap_coverage":preserve_alpha,"alpha_test_threshold":alpha_threshold,"estimated_rgba8_with_mips":raw_rgba8,"etc2_upper_bound_blocks_with_mips":estimated_block_bytes,"actual_etc2_ctex_bytes":actual_file_bytes,"archive_required_path":remap})
     if not rows:raise RuntimeError("No extracted GLB textures were found; run actual Godot import first")

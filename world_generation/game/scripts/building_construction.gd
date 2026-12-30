@@ -44,6 +44,11 @@ const MAX_OCCUPATION_RADIUS_M := 128.0
 const MAX_VIEW_RADIUS_M:=2000.0
 const MAX_VIEW_ROWS:=48
 var _occupied_cells:Dictionary={}
+# Derived single camera-center query cache: at most 48 ID/distance pairs.
+# No authoritative row data; invalidated whenever occupation membership or
+# a site's coordinates change, including place/cancel/relocate/restore.
+var _nearest_key:Array=[]
+var _nearest_candidates:Array=[]
 var _occupation_rank:=0
 var _path_layout_revision:=0 # derived read-only snap-cache invalidation; never persisted
 const MAX_CREW := 16 # per project
@@ -66,19 +71,28 @@ func assign_camp(point:Array)->void:
 	camp_center=point.duplicate()
 	_crew_total=MAX_WORKFORCE
 
-func resident_sites()->Array:
+## Optional cap is presentation only. The default remains the exact
+## historical full list; positive limits return its deterministic prefix.
+## No assignment or workforce ledger is modified by a render caller.
+func resident_sites(limit:int=-1)->Array:
 	var sites:Array=[]
+	if limit==0:return sites
 	for r in _records.values():
+		if int(r.crew)<=0:continue
 		if r.status in ["planned","building","repairing"] or Portable.active(r):
-			var radius:=_radius(_record_definition(r))+.85
+			var radius:=_record_radius(r)+.85
 			var worker_point:Array=portable_view(str(r.id)).work_point if Portable.active(r) else [r.lat,r.lon]
-			for i in int(r.crew):sites.append({"point":worker_point,"radius":radius})
+			for i in int(r.crew):
+				sites.append({"point":worker_point,"radius":radius})
+				if limit>=0 and sites.size()>=limit:return sites
 	for jid in _stock.active_jobs():
 		var job:Dictionary=_stock.job(jid)
 		var b:Dictionary=_records.get(job.station_instance,{})
 		if not b.is_empty() and is_operational(b.id):
-			var radius:=_radius(_record_definition(b))+.85
-			for i in int(job.workers):sites.append({"point":[b.lat,b.lon],"radius":radius})
+			var radius:=_record_radius(b)+.85
+			for i in int(job.workers):
+				sites.append({"point":[b.lat,b.lon],"radius":radius})
+				if limit>=0 and sites.size()>=limit:return sites
 	return sites
 
 const HOURS_PER_DAY := 8
@@ -137,7 +151,7 @@ func configure(world, production, catalog:Dictionary, initial_day:int=0, crew_to
 	_named_workday=-1;_named_crew_caps={}
 	_world=world;_stock=production;_defs=validated;_catalog=catalog.duplicate(true)
 	_build_housing_styles()
-	camp_center=[];_records={};_portable_destinations={};_basket_storage=BasketStorage.new();_occupied_cells.clear();_occupation_rank=0;_serial=0;_recipe_serial=0;_pending={};_day=initial_day;_crew_total=crew_total;_world_seed=int(world.world_seed)
+	camp_center=[];_records={};_portable_destinations={};_basket_storage=BasketStorage.new();_occupied_cells.clear();_clear_nearest_cache();_occupation_rank=0;_serial=0;_recipe_serial=0;_pending={};_day=initial_day;_crew_total=crew_total;_world_seed=int(world.world_seed)
 	_calendar_enabled=false
 	_site_clearance_required=false
 	_site_clearance=Callable()
@@ -153,7 +167,11 @@ func _occupation_cell(lat:float,lon:float)->Vector3i:
 	var r:=892062058.0763855/OCCUPATION_CELL_M
 	return Vector3i(floori(r*cos(lat)*cos(lon)),floori(r*sin(lat)),floori(r*cos(lat)*sin(lon)))
 
+func _clear_nearest_cache()->void:
+	_nearest_key=[];_nearest_candidates=[]
+
 func _index_occupation(id:String)->void:
+	_clear_nearest_cache()
 	var row:Dictionary=_records[id]
 	if row.status=="cancelled":return
 	var key:=_occupation_cell(row.lat,row.lon)
@@ -163,6 +181,7 @@ func _index_occupation(id:String)->void:
 	if Footpath.is_route(str(row.definition_id)):_path_layout_revision+=1
 
 func _unindex_occupation(id:String)->void:
+	_clear_nearest_cache()
 	var row:Dictionary=_records[id]
 	var key:=_occupation_cell(row.lat,row.lon)
 	if not _occupied_cells.has(key):return
@@ -310,6 +329,21 @@ func definitions()->Array:
 	for k in _defs:out.append(_defs[k].duplicate(true))
 	return out
 
+## View-only geometry identity projection. Copy only the immutable scalar
+## fields and mesh-role strings consumed by the versioned view protocol.
+## The existing full definition API remains unchanged for construction/UI.
+func building_visual_definitions()->Array:
+	var out:Array=[]
+	for id in _defs:
+		var d:Dictionary=_defs[id]
+		var roles:Dictionary={}
+		for role in ["complete","near","far","construction","damaged"]:roles[role]=str(d.mesh_roles.get(role,""))
+		var row:Dictionary={"id":str(d.id),"pack_file":str(d.pack_file),"mesh_roles":roles,"state_mesh_proxy":bool(d.get("state_mesh_proxy",false))}
+		if d.has("exterior_style"):row["exterior_style"]=str(d.exterior_style)
+		if d.has("archetype_id"):row["archetype_id"]=str(d.archetype_id)
+		out.append(row)
+	return out
+
 func definition(id:String)->Dictionary:
 	return _defs.get(id,{}).duplicate(true)
 
@@ -351,6 +385,15 @@ func _result(ok:bool, reason:String="", extra:Dictionary={})->Dictionary:
 
 func _coord_valid(lat:float,lon:float)->bool:return is_finite(lat) and is_finite(lon) and absf(lat)<=PI/2 and lon>=-PI and lon<=PI
 func _radius(d:Dictionary)->float:return sqrt(float(d.site_width_m)*float(d.site_width_m)+float(d.site_depth_m)*float(d.site_depth_m))/2.0
+func _record_radius(r:Dictionary)->float:
+	if r.has("tiles"):
+		# Cardinal orientation swaps dimensions, not the half-diagonal.
+		var w:=float(r.tiles.width);var d:=float(r.tiles.depth)
+		return sqrt(w*w+d*d)/2.0
+	if Plots.is_plot(str(r.definition_id)):
+		var w:=float(r.get("plot_width",10));var d:=float(r.get("plot_depth",10))
+		return sqrt(w*w+d*d)/2.0
+	return _radius(_defs[r.definition_id])
 
 func valid_orientation(value:Variant)->bool:
 	return _whole(value) and int(value) in CARDINAL_ORIENTATIONS
@@ -381,7 +424,7 @@ func _sites_overlap(a:Dictionary,b:Dictionary)->bool:
 	if a.has("tiles") and b.has("tiles"):return Tiles.overlaps(a.tiles,b.tiles)
 	var ap:bool=Footpath.is_route(str(a.definition_id));var bp:bool=Footpath.is_route(str(b.definition_id))
 	if not ap and not bp:
-		return float(_world.distance_m(float(a.lat),float(a.lon),float(b.lat),float(b.lon)))<_radius(_record_definition(a))+_radius(_record_definition(b))+1.0
+		return float(_world.distance_m(float(a.lat),float(a.lon),float(b.lat),float(b.lon)))<_record_radius(a)+_record_radius(b)+1.0
 	if ap and bp:
 		var offset:=_site_offset(float(a.lat),float(a.lon),float(b.lat),float(b.lon)).abs()
 		var boundary:=_path_half(int(a.orientation_deg),str(a.definition_id))+_path_half(int(b.orientation_deg),str(b.definition_id))
@@ -393,7 +436,7 @@ func _sites_overlap(a:Dictionary,b:Dictionary)->bool:
 	var offset:=_site_offset(float(path.lat),float(path.lon),float(building.lat),float(building.lon)).abs()
 	var half:=_path_half(int(path.orientation_deg),str(path.definition_id))
 	var dx:=maxf(0.0,offset.x-half.x);var dz:=maxf(0.0,offset.y-half.y)
-	var radius:=_radius(_record_definition(building))+1.0
+	var radius:=_record_radius(building)+1.0
 	return dx*dx+dz*dz<radius*radius
 
 func _paths_touch(a:Dictionary,b:Dictionary)->bool:
@@ -767,6 +810,16 @@ func instance_count(include_cancelled:bool=false)->int:
 		if _records[id].status!="cancelled":count+=1
 	return count
 
+## Compact insertion-order UI selector. Full construction records remain
+## available on explicit selection; do not copy material history or per-site
+## definition bills merely to populate labels on every workshop refresh.
+func building_choice_rows()->Array:
+	var out:Array=[]
+	for r in _records.values():
+		if r.status=="cancelled":continue
+		out.append({"id":str(r.id),"definition_id":str(r.definition_id),"name":str(_defs[r.definition_id].name)})
+	return out
+
 func list_instances(include_cancelled:bool=false)->Array:
 	var out:Array=[]
 	for k in _records:
@@ -811,8 +864,7 @@ func _view_nearer(a:Array,b:Array)->bool:
 ## Thus 27 neighboring buckets conservatively cover date line, pole, and
 ## ordinary queries. The original exact distance and ID order still decide.
 ## No new index, no owner mutation, no full record projection before limiting.
-func building_view_nearest(lat:float,lon:float,max_distance_m:float,limit:int,definition_ids:Array=[])->Array:
-	if _world==null or not _coord_valid(lat,lon) or not is_finite(max_distance_m) or max_distance_m<1 or max_distance_m>MAX_VIEW_RADIUS_M or limit<=0 or limit>MAX_VIEW_ROWS or definition_ids.size()>32:return []
+func _local_center_buckets(lat:float,lon:float)->Array:
 	var buckets:Array=[]
 	if _world is SphereWorld:
 		var at:=_occupation_cell(lat,lon)
@@ -822,23 +874,39 @@ func building_view_nearest(lat:float,lon:float,max_distance_m:float,limit:int,de
 					var key:=at+Vector3i(x,y,z)
 					if _occupied_cells.has(key):buckets.append(_occupied_cells[key])
 	else:
-		# Preserve exact legacy behavior for non-spherical fixtures/providers.
+		# Preserve exact legacy behavior for non-metric fixtures/providers.
 		buckets.append(_records)
-	# Keep at most the requested nearest IDs, even if a dense local bucket
-	# contains many buildings. Only the selected scalar rows are copied.
+	return buckets
+
+func building_view_nearest(lat:float,lon:float,max_distance_m:float,limit:int,definition_ids:Array=[])->Array:
+	if _world==null or not _coord_valid(lat,lon) or not is_finite(max_distance_m) or max_distance_m<1 or max_distance_m>MAX_VIEW_RADIUS_M or limit<=0 or limit>MAX_VIEW_ROWS or definition_ids.size()>32:return []
+	# Known metric owner, exact same center/radius/cap, no role filter.
+	# The IDs/distances depend only on occupied centers, not construction
+	# status/condition/crew. Project fresh scalar rows on every call; a
+	# stationary camera never gets stale progress or appearance state.
+	var reusable:bool=_world is SphereWorld and definition_ids.is_empty()
+	var query_key:Array=[lat,lon,max_distance_m,limit] if reusable else []
 	var nearest:Array=[]
-	for bucket in buckets:
-		for id in bucket:
-			var row:Dictionary=_records[id]
-			if row.status=="cancelled" or (not definition_ids.is_empty() and row.definition_id not in definition_ids):continue
-			var dist:=float(_world.distance_m(lat,lon,float(row.lat),float(row.lon)))
-			if not is_finite(dist) or dist>max_distance_m:continue
-			if nearest.size()==limit:
-				var last:Array=nearest.back()
-				if dist>float(last[0]) or (dist==float(last[0]) and str(id)>=str(last[1])):continue
-			var candidate:Array=[dist,str(id)]
-			nearest.insert(nearest.bsearch_custom(candidate,_view_nearer),candidate)
-			if nearest.size()>limit:nearest.pop_back()
+	if reusable and _nearest_key==query_key:
+		nearest=_nearest_candidates
+	else:
+		var buckets:=_local_center_buckets(lat,lon)
+		# Keep at most the requested nearest IDs, even if a dense bucket
+		# contains many buildings. Only selected scalar rows are copied.
+		for bucket in buckets:
+			for id in bucket:
+				var row:Dictionary=_records[id]
+				if row.status=="cancelled" or (not definition_ids.is_empty() and row.definition_id not in definition_ids):continue
+				var dist:=float(_world.distance_m(lat,lon,float(row.lat),float(row.lon)))
+				if not is_finite(dist) or dist>max_distance_m:continue
+				if nearest.size()==limit:
+					var last:Array=nearest.back()
+					if dist>float(last[0]) or (dist==float(last[0]) and str(id)>=str(last[1])):continue
+				var candidate:Array=[dist,str(id)]
+				nearest.insert(nearest.bsearch_custom(candidate,_view_nearer),candidate)
+				if nearest.size()>limit:nearest.pop_back()
+		if reusable:
+			_nearest_key=query_key;_nearest_candidates=nearest
 	var out:Array=[]
 	for candidate in nearest:
 		var result:=_building_view_row(_records[candidate[1]])
@@ -1081,20 +1149,21 @@ func _work_day(r:Dictionary,day:int)->void:
 	if r.status=="cancelled":return
 	if int(r.last_day)>=day:return
 	r.last_day=day
-	var d:Dictionary=_record_definition(r)
-	if Portable.active(r):
-		_work_portable(r,d,day);return
-	if r.status=="complete":
+	var portable:=Portable.active(r)
+	if r.status=="complete" and not portable:
 		var current:=int(r.condition)
-		var wear:=int(d.wear_per_day)
+		var wear:=int(_record_definition(r).wear_per_day) if Plots.is_plot(str(r.definition_id)) else int(_defs[r.definition_id].wear_per_day)
 		if bool(r.site_conditional):wear+=maxi(1,wear/2)
 		r.condition=maxi(0,current-wear)
 		if int(r.condition)<MIN_OPERATIONAL_CONDITION:r.blocker="condition too poor to operate; repair required"
 		return
+	if portable:
+		_work_portable(r,_record_definition(r),day);return
 	var effective_crew:=int(r.crew)
 	if _named_workday==day:effective_crew=mini(effective_crew,int(_named_crew_caps.get(str(r.id),0)))
 	if effective_crew<=0:r.blocker="assign available willing crew";return
 	var available_work:=effective_crew*HOURS_PER_DAY
+	var d:Dictionary=_record_definition(r)
 	if r.status=="repairing":
 		var req:Dictionary=d.maintenance
 		var rec:=_repair_receipt(str(r.id),int(r.repair_serial))
@@ -1157,21 +1226,40 @@ func workstations()->Array:
 	var out:Array=[]
 	for k in _records:
 		var r:Dictionary=_records[k]
-		if is_operational(k) and _record_definition(r).role=="processing":
-			var entry:Dictionary={"id":k,"definition_id":Industry.station(str(r.definition_id)),"name":_record_definition(r).name}
-			if Industry.is_specialized(str(r.definition_id)):
-				entry["visual_definition_id"]=r.definition_id;entry["recipe_ids"]=Industry.recipe_ids(str(r.definition_id))
-			out.append(entry)
+		var d:Dictionary=_defs[r.definition_id]
+		# Role/name never depend on a rotated footprint or material plan.
+		if d.role!="processing" or not is_operational(k):continue
+		var entry:Dictionary={"id":k,"definition_id":Industry.station(str(r.definition_id)),"name":d.name}
+		if Industry.is_specialized(str(r.definition_id)):
+			entry["visual_definition_id"]=r.definition_id;entry["recipe_ids"]=Industry.recipe_ids(str(r.definition_id))
+		out.append(entry)
 	return out
 
 ## Geographic planning query only. No service entitlement or resident data.
 func homes_in_radius(lat:float,lon:float,radius:int)->int:
 	if _world==null or not _coord_valid(lat,lon) or radius<=0 or radius>2000:return 0
 	var count:=0
-	for id in _records:
-		var row:Dictionary=_records[id]
-		if not is_operational(id) or _record_definition(row).role!="shelter":continue
-		if _world.distance_m(lat,lon,row.lat,row.lon)<=radius:count+=1
+	for bucket in _local_center_buckets(lat,lon):
+		for id in bucket:
+			var row:Dictionary=_records[id]
+			if _defs[row.definition_id].role!="shelter" or not is_operational(id):continue
+			if _world.distance_m(lat,lon,row.lat,row.lon)<=radius:count+=1
+	return count
+
+## Scalar shelter capacity for the independent citizen owner. Use exactly
+## the same center-distance/operational eligibility as its prior full
+## snapshot scan, stopping at the caller's existing population cap.
+func housing_capacity_in_radius(lat:float,lon:float,radius:float,limit:int)->int:
+	if _world==null or not _coord_valid(lat,lon) or not is_finite(radius) or radius<=0 or radius>MAX_VIEW_RADIUS_M or limit<=0:return 0
+	var count:=0
+	for bucket in _local_center_buckets(lat,lon):
+		for id in bucket:
+			var row:Dictionary=_records[id]
+			var d:Dictionary=_defs[row.definition_id]
+			if d.role!="shelter" or int(d.capacity)<=0 or not is_operational(id):continue
+			if _world.distance_m(lat,lon,row.lat,row.lon)>radius:continue
+			count+=int(d.capacity)
+			if count>=limit:return limit
 	return count
 
 var livestock_count:Callable
@@ -1572,7 +1660,7 @@ func restore(data:Dictionary)->bool:
 	var basket=BasketStorage.new()
 	if not basket.restore(_stock,records,day,int(data.calendar_offset)):return false
 	_basket_storage=basket
-	_records=records;_portable_destinations=destinations;_occupied_cells.clear();_occupation_rank=0;_path_layout_revision+=1
+	_records=records;_portable_destinations=destinations;_occupied_cells.clear();_clear_nearest_cache();_occupation_rank=0;_path_layout_revision+=1
 	_named_workday=-1;_named_crew_caps={}
 	for id in _records:_index_occupation(id)
 	_day=day;_serial=int(data.serial);_recipe_serial=int(data.recipe_serial);_calendar_enabled=bool(data.calendar_enabled);_calendar_offset=int(data.calendar_offset);_crew_total=int(data.crew_capacity);_pending=pending.duplicate(true)

@@ -1,0 +1,527 @@
+{
+  "baseline_revision": "5cf90050e52ab44e26d73dfa2b6a60f0eb43076d",
+  "candidate_label": "phase3-building-optimization",
+  "host": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cores": 9,
+    "machine": "x86_64",
+    "system": "Linux"
+  },
+  "median": {
+    "baseline": {
+      "host_peak_rss_kib": 376824,
+      "host_wall_sec": 17.051144301000022,
+      "metrics": {
+        "housing_and_worksite": {
+          "calls": 120,
+          "p50_us": 48967,
+          "p95_us": 56462,
+          "p99_us": 90863,
+          "total_us": 5949064
+        },
+        "local_view_projection": {
+          "calls": 120,
+          "p50_us": 2055,
+          "p95_us": 2907,
+          "p99_us": 3295,
+          "total_us": 247783
+        },
+        "unchanged_batch_sync": {
+          "calls": 120,
+          "p50_us": 455,
+          "p95_us": 502,
+          "p99_us": 561,
+          "total_us": 55854
+        },
+        "unchanged_building_refresh": {
+          "calls": 120,
+          "p50_us": 5109,
+          "p95_us": 7059,
+          "p99_us": 14228,
+          "total_us": 610301
+        },
+        "visual_catalog_projection": {
+          "calls": 12,
+          "p50_us": 82588,
+          "p95_us": 109817,
+          "p99_us": 109817,
+          "total_us": 1027795
+        },
+        "workshop_refresh": {
+          "calls": 12,
+          "p50_us": 92576,
+          "p95_us": 201932,
+          "p99_us": 201932,
+          "total_us": 1242801
+        }
+      },
+      "static_memory_after_bytes": 247660623,
+      "static_memory_before_bytes": 247644439,
+      "static_memory_peak_bytes": 266799423
+    },
+    "candidate": {
+      "host_peak_rss_kib": 357932,
+      "host_wall_sec": 10.995194524999988,
+      "metrics": {
+        "housing_and_worksite": {
+          "calls": 120,
+          "p50_us": 5087,
+          "p95_us": 6587,
+          "p99_us": 7034,
+          "total_us": 602825
+        },
+        "local_view_projection": {
+          "calls": 120,
+          "p50_us": 383,
+          "p95_us": 497,
+          "p99_us": 604,
+          "total_us": 45595
+        },
+        "unchanged_batch_sync": {
+          "calls": 120,
+          "p50_us": 1,
+          "p95_us": 2,
+          "p99_us": 3,
+          "total_us": 140
+        },
+        "unchanged_building_refresh": {
+          "calls": 120,
+          "p50_us": 1755,
+          "p95_us": 1983,
+          "p99_us": 2840,
+          "total_us": 208569
+        },
+        "visual_catalog_projection": {
+          "calls": 12,
+          "p50_us": 68579,
+          "p95_us": 85747,
+          "p99_us": 85747,
+          "total_us": 810985
+        },
+        "workshop_refresh": {
+          "calls": 12,
+          "p50_us": 26015,
+          "p95_us": 31428,
+          "p99_us": 31428,
+          "total_us": 323837
+        }
+      },
+      "static_memory_after_bytes": 245163500,
+      "static_memory_before_bytes": 245152308,
+      "static_memory_peak_bytes": 258175306
+    }
+  },
+  "median_total_time_reduction_pct": {
+    "housing_and_worksite": 89.8668933465836,
+    "local_view_projection": 81.59881832086947,
+    "unchanged_batch_sync": 99.74934651054535,
+    "unchanged_building_refresh": 65.82522394687211,
+    "visual_catalog_projection": 21.094673548713505,
+    "workshop_refresh": 73.94297236645288
+  },
+  "runs_per_variant": 3,
+  "samples": {
+    "baseline": [
+      {
+        "batched": 48,
+        "benchmark_script_sha256": "abdc38e0cf21c3fa7bd9f66d4ad9307a6c35e59191cca6bb3167c553d5be0f1d",
+        "buckets": 4,
+        "buildings": 1024,
+        "checks": 89,
+        "citizens": 256,
+        "completed": 960,
+        "engine": "4.8-stable (official)",
+        "host_peak_rss_kib": 376824,
+        "host_wall_sec": 15.86390092900001,
+        "metrics": {
+          "housing_and_worksite": {
+            "calls": 120,
+            "p50_us": 39294,
+            "p95_us": 52760,
+            "p99_us": 55175,
+            "total_us": 4858957
+          },
+          "local_view_projection": {
+            "calls": 120,
+            "p50_us": 2055,
+            "p95_us": 3193,
+            "p99_us": 4417,
+            "total_us": 235531
+          },
+          "unchanged_batch_sync": {
+            "calls": 120,
+            "p50_us": 326,
+            "p95_us": 1615,
+            "p99_us": 3798,
+            "total_us": 65539
+          },
+          "unchanged_building_refresh": {
+            "calls": 120,
+            "p50_us": 3116,
+            "p95_us": 7059,
+            "p99_us": 16837,
+            "total_us": 501332
+          },
+          "visual_catalog_projection": {
+            "calls": 12,
+            "p50_us": 83191,
+            "p95_us": 105037,
+            "p99_us": 105037,
+            "total_us": 1027795
+          },
+          "workshop_refresh": {
+            "calls": 12,
+            "p50_us": 101744,
+            "p95_us": 108840,
+            "p99_us": 108840,
+            "total_us": 1224831
+          }
+        },
+        "optimized": false,
+        "os": "Linux",
+        "schema": 1,
+        "state_hash": "bf4f54cc1c9ba4c878d1e58bf640382b731355d77d70d15ad448bb32a0b2997a",
+        "static_memory_after_bytes": 247627855,
+        "static_memory_before_bytes": 247611671,
+        "static_memory_peak_bytes": 266766655,
+        "view_hash": "c282b45b90297dc1eb41bf00b67f0f01a32c4a1c137c65946e049e7880062d57"
+      },
+      {
+        "batched": 48,
+        "benchmark_script_sha256": "abdc38e0cf21c3fa7bd9f66d4ad9307a6c35e59191cca6bb3167c553d5be0f1d",
+        "buckets": 4,
+        "buildings": 1024,
+        "checks": 89,
+        "citizens": 256,
+        "completed": 960,
+        "engine": "4.8-stable (official)",
+        "host_peak_rss_kib": 376184,
+        "host_wall_sec": 17.149766968999984,
+        "metrics": {
+          "housing_and_worksite": {
+            "calls": 120,
+            "p50_us": 48967,
+            "p95_us": 56462,
+            "p99_us": 159500,
+            "total_us": 5949064
+          },
+          "local_view_projection": {
+            "calls": 120,
+            "p50_us": 2138,
+            "p95_us": 2907,
+            "p99_us": 3244,
+            "total_us": 275860
+          },
+          "unchanged_batch_sync": {
+            "calls": 120,
+            "p50_us": 455,
+            "p95_us": 502,
+            "p99_us": 561,
+            "total_us": 54973
+          },
+          "unchanged_building_refresh": {
+            "calls": 120,
+            "p50_us": 5109,
+            "p95_us": 8309,
+            "p99_us": 14228,
+            "total_us": 665666
+          },
+          "visual_catalog_projection": {
+            "calls": 12,
+            "p50_us": 81769,
+            "p95_us": 109817,
+            "p99_us": 109817,
+            "total_us": 989179
+          },
+          "workshop_refresh": {
+            "calls": 12,
+            "p50_us": 91383,
+            "p95_us": 243103,
+            "p99_us": 243103,
+            "total_us": 1255952
+          }
+        },
+        "optimized": false,
+        "os": "Linux",
+        "schema": 1,
+        "state_hash": "bf4f54cc1c9ba4c878d1e58bf640382b731355d77d70d15ad448bb32a0b2997a",
+        "static_memory_after_bytes": 247660623,
+        "static_memory_before_bytes": 247644439,
+        "static_memory_peak_bytes": 266799423,
+        "view_hash": "c282b45b90297dc1eb41bf00b67f0f01a32c4a1c137c65946e049e7880062d57"
+      },
+      {
+        "batched": 48,
+        "benchmark_script_sha256": "abdc38e0cf21c3fa7bd9f66d4ad9307a6c35e59191cca6bb3167c553d5be0f1d",
+        "buckets": 4,
+        "buildings": 1024,
+        "checks": 89,
+        "citizens": 256,
+        "completed": 960,
+        "engine": "4.8-stable (official)",
+        "host_peak_rss_kib": 376980,
+        "host_wall_sec": 17.051144301000022,
+        "metrics": {
+          "housing_and_worksite": {
+            "calls": 120,
+            "p50_us": 49311,
+            "p95_us": 58099,
+            "p99_us": 90863,
+            "total_us": 6117060
+          },
+          "local_view_projection": {
+            "calls": 120,
+            "p50_us": 1976,
+            "p95_us": 2447,
+            "p99_us": 3295,
+            "total_us": 247783
+          },
+          "unchanged_batch_sync": {
+            "calls": 120,
+            "p50_us": 461,
+            "p95_us": 501,
+            "p99_us": 512,
+            "total_us": 55854
+          },
+          "unchanged_building_refresh": {
+            "calls": 120,
+            "p50_us": 5129,
+            "p95_us": 5954,
+            "p99_us": 6144,
+            "total_us": 610301
+          },
+          "visual_catalog_projection": {
+            "calls": 12,
+            "p50_us": 82588,
+            "p95_us": 174634,
+            "p99_us": 174634,
+            "total_us": 1095374
+          },
+          "workshop_refresh": {
+            "calls": 12,
+            "p50_us": 92576,
+            "p95_us": 201932,
+            "p99_us": 201932,
+            "total_us": 1242801
+          }
+        },
+        "optimized": false,
+        "os": "Linux",
+        "schema": 1,
+        "state_hash": "bf4f54cc1c9ba4c878d1e58bf640382b731355d77d70d15ad448bb32a0b2997a",
+        "static_memory_after_bytes": 247660623,
+        "static_memory_before_bytes": 247644439,
+        "static_memory_peak_bytes": 266799423,
+        "view_hash": "c282b45b90297dc1eb41bf00b67f0f01a32c4a1c137c65946e049e7880062d57"
+      }
+    ],
+    "candidate": [
+      {
+        "batch_work": {
+          "submissions": 1,
+          "unchanged_skips": 240
+        },
+        "batched": 48,
+        "benchmark_script_sha256": "abdc38e0cf21c3fa7bd9f66d4ad9307a6c35e59191cca6bb3167c553d5be0f1d",
+        "buckets": 4,
+        "buildings": 1024,
+        "checks": 111,
+        "citizens": 256,
+        "completed": 960,
+        "engine": "4.8-stable (official)",
+        "host_peak_rss_kib": 357932,
+        "host_wall_sec": 10.997044799000037,
+        "metrics": {
+          "housing_and_worksite": {
+            "calls": 120,
+            "p50_us": 5263,
+            "p95_us": 7091,
+            "p99_us": 8237,
+            "total_us": 646255
+          },
+          "local_view_projection": {
+            "calls": 120,
+            "p50_us": 388,
+            "p95_us": 437,
+            "p99_us": 486,
+            "total_us": 47202
+          },
+          "unchanged_batch_sync": {
+            "calls": 120,
+            "p50_us": 1,
+            "p95_us": 1,
+            "p99_us": 1,
+            "total_us": 117
+          },
+          "unchanged_building_refresh": {
+            "calls": 120,
+            "p50_us": 1755,
+            "p95_us": 1913,
+            "p99_us": 1996,
+            "total_us": 208569
+          },
+          "visual_catalog_projection": {
+            "calls": 12,
+            "p50_us": 68579,
+            "p95_us": 85747,
+            "p99_us": 85747,
+            "total_us": 810985
+          },
+          "workshop_refresh": {
+            "calls": 12,
+            "p50_us": 26853,
+            "p95_us": 31428,
+            "p99_us": 31428,
+            "total_us": 323837
+          }
+        },
+        "optimized": true,
+        "os": "Linux",
+        "schema": 1,
+        "state_hash": "bf4f54cc1c9ba4c878d1e58bf640382b731355d77d70d15ad448bb32a0b2997a",
+        "static_memory_after_bytes": 245163500,
+        "static_memory_before_bytes": 245152308,
+        "static_memory_peak_bytes": 258175306,
+        "view_hash": "c282b45b90297dc1eb41bf00b67f0f01a32c4a1c137c65946e049e7880062d57"
+      },
+      {
+        "batch_work": {
+          "submissions": 1,
+          "unchanged_skips": 240
+        },
+        "batched": 48,
+        "benchmark_script_sha256": "abdc38e0cf21c3fa7bd9f66d4ad9307a6c35e59191cca6bb3167c553d5be0f1d",
+        "buckets": 4,
+        "buildings": 1024,
+        "checks": 111,
+        "citizens": 256,
+        "completed": 960,
+        "engine": "4.8-stable (official)",
+        "host_peak_rss_kib": 357824,
+        "host_wall_sec": 10.83106244399994,
+        "metrics": {
+          "housing_and_worksite": {
+            "calls": 120,
+            "p50_us": 5024,
+            "p95_us": 6587,
+            "p99_us": 7034,
+            "total_us": 602825
+          },
+          "local_view_projection": {
+            "calls": 120,
+            "p50_us": 383,
+            "p95_us": 532,
+            "p99_us": 604,
+            "total_us": 45595
+          },
+          "unchanged_batch_sync": {
+            "calls": 120,
+            "p50_us": 1,
+            "p95_us": 2,
+            "p99_us": 3,
+            "total_us": 140
+          },
+          "unchanged_building_refresh": {
+            "calls": 120,
+            "p50_us": 1470,
+            "p95_us": 1983,
+            "p99_us": 2840,
+            "total_us": 185061
+          },
+          "visual_catalog_projection": {
+            "calls": 12,
+            "p50_us": 63162,
+            "p95_us": 78350,
+            "p99_us": 78350,
+            "total_us": 734166
+          },
+          "workshop_refresh": {
+            "calls": 12,
+            "p50_us": 24728,
+            "p95_us": 30508,
+            "p99_us": 30508,
+            "total_us": 302358
+          }
+        },
+        "optimized": true,
+        "os": "Linux",
+        "schema": 1,
+        "state_hash": "bf4f54cc1c9ba4c878d1e58bf640382b731355d77d70d15ad448bb32a0b2997a",
+        "static_memory_after_bytes": 245163500,
+        "static_memory_before_bytes": 245152308,
+        "static_memory_peak_bytes": 258175306,
+        "view_hash": "c282b45b90297dc1eb41bf00b67f0f01a32c4a1c137c65946e049e7880062d57"
+      },
+      {
+        "batch_work": {
+          "submissions": 1,
+          "unchanged_skips": 240
+        },
+        "batched": 48,
+        "benchmark_script_sha256": "abdc38e0cf21c3fa7bd9f66d4ad9307a6c35e59191cca6bb3167c553d5be0f1d",
+        "buckets": 4,
+        "buildings": 1024,
+        "checks": 111,
+        "citizens": 256,
+        "completed": 960,
+        "engine": "4.8-stable (official)",
+        "host_peak_rss_kib": 358096,
+        "host_wall_sec": 10.995194524999988,
+        "metrics": {
+          "housing_and_worksite": {
+            "calls": 120,
+            "p50_us": 5087,
+            "p95_us": 6228,
+            "p99_us": 6877,
+            "total_us": 593272
+          },
+          "local_view_projection": {
+            "calls": 120,
+            "p50_us": 303,
+            "p95_us": 497,
+            "p99_us": 650,
+            "total_us": 39643
+          },
+          "unchanged_batch_sync": {
+            "calls": 120,
+            "p50_us": 1,
+            "p95_us": 2,
+            "p99_us": 4,
+            "total_us": 200
+          },
+          "unchanged_building_refresh": {
+            "calls": 120,
+            "p50_us": 2090,
+            "p95_us": 2493,
+            "p99_us": 3321,
+            "total_us": 251705
+          },
+          "visual_catalog_projection": {
+            "calls": 12,
+            "p50_us": 69206,
+            "p95_us": 121372,
+            "p99_us": 121372,
+            "total_us": 850944
+          },
+          "workshop_refresh": {
+            "calls": 12,
+            "p50_us": 26015,
+            "p95_us": 58886,
+            "p99_us": 58886,
+            "total_us": 346858
+          }
+        },
+        "optimized": true,
+        "os": "Linux",
+        "schema": 1,
+        "state_hash": "bf4f54cc1c9ba4c878d1e58bf640382b731355d77d70d15ad448bb32a0b2997a",
+        "static_memory_after_bytes": 245163500,
+        "static_memory_before_bytes": 245152308,
+        "static_memory_peak_bytes": 258175306,
+        "view_hash": "c282b45b90297dc1eb41bf00b67f0f01a32c4a1c137c65946e049e7880062d57"
+      }
+    ]
+  },
+  "schema": 1,
+  "scope": "Godot headless Linux host; synthetic suitable-terrain 256 citizens, real construction/stock 1024 buildings, 48 authored batched; not Android FPS"
+}

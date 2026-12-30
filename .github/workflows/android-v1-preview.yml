@@ -127,6 +127,8 @@ jobs:
       - name: Reproduce every approved V1 geometry derivative
         run: |
           set -euo pipefail
+          "$V1_PYTHON" world_generation/tools/test_android_soak_telemetry.py 2>&1 | tee "$RUNNER_TEMP/v1-reports/soak-collector-unit.log"
+          "$V1_PYTHON" world_generation/tools/test_android_soak_stage.py 2>&1 | tee "$RUNNER_TEMP/v1-reports/soak-stage-unit.log"
           "$V1_PYTHON" world_generation/tools/test_android_catalog_receipts.py 2>&1 | tee "$RUNNER_TEMP/v1-reports/catalog-receipt-unit.log"
           "$V1_PYTHON" world_generation/tools/test_v1_texture_pipeline.py 2>&1 | tee "$RUNNER_TEMP/v1-reports/texture-pipeline-unit.log"
           "$V1_PYTHON" world_generation/tools/compact_city_stock_icons.py --check 2>&1 | tee "$RUNNER_TEMP/v1-reports/compacted-icon-pixels.log"
@@ -197,6 +199,7 @@ jobs:
           cp world_generation/game/tests/{verify_city_portable_session,verify_city_orchard_processing,verify_city_orchard_textile_visual_links,verify_city_portable_shelters,verify_industrial_fields_rev15,verify_v2_fauna_revision7,verify_city_public_leisure,verify_city_specialty_meals,verify_city_specialty_public_session,verify_city_adobe_construction,verify_city_adobe_material_catalog,verify_city_household_orchard_catalog,verify_city_household_stock_visual_links,verify_city_prepared_meals,verify_city_prepared_meal_session,verify_perennial_orchards_rev14,verify_v2_fauna_revision6,verify_city_snack_market_session,verify_virtual_region_scale,verify_city_snack_market,verify_city_surface_worksites,verify_city_surface_worksites_session,verify_city_rev12_stock_visual_links,verify_city_food_ordinary_stock,verify_perennial_orchards_rev13,verify_v2_fauna_revision5,verify_city_practical_school_session,verify_city_rev11_stock_visual_links,verify_city_practical_schools,verify_city_material_stockpiles,verify_city_stock_extension,verify_specialty_fields_rev12,verify_v2_fauna_revision4,verify_city_vegetable_seed_catalog,verify_vegetable_fields_rev11,verify_city_hygiene_care,verify_city_hygiene_session,verify_city_pfd_visual_links,verify_city_outdoor_lighting,verify_city_outdoor_lighting_session,verify_v2_flora_revision10,verify_city_prepared_dishes,verify_v2_fauna_revision3,verify_city_recipe_variants,verify_city_raw_water_tanks,verify_city_raw_water_session,verify_settler_pause_arrival,verify_flora_profile_truth,verify_v2_flora_revision9,verify_city_communal_leisure,verify_city_communal_leisure_session,verify_city_local_haul,verify_city_haul_panel,verify_city_haul_presenter,verify_city_haul_careers,verify_stone_age_bootstrap,verify_city_specialized_storage,verify_v2_fauna_revision2,verify_volcanic_margin_stock,verify_city_resource_supply_coverage,verify_asset_connections,verify_city_housing_expansion,verify_city_nonbuilding_assets,verify_expanded_crop_assets,verify_crop_visuals,verify_v2_fauna_extension,verify_living_catalog_identity,verify_city_civic_variants,verify_construction,verify_city_calendar_research,verify_construction_tiles,verify_city_crop_farms,verify_wild_seed_search,verify_citizen_hunting,verify_city_citizen_survival,verify_city_public_safety,verify_construction_upgrades,verify_city_citizen_families,verify_city_citizen_education,verify_city_citizen_careers,verify_city_citizen_money,verify_city_tax_wellbeing,verify_city_civic_services,verify_city_storage,verify_city_named_work,verify_city_industry_catalog,verify_staffed_water_service,verify_city_water_careers,verify_virtual_game_entry,verify_virtual_world,verify_complete_asset_guide,verify_v2_mobile_lod,verify_virtual_region_state,verify_virtual_multimesh_buckets,verify_virtual_structure_markers,verify_v1_roster_policy,verify_v1_virtual_fauna,verify_v1_build_catalog,verify_housing_redevelopment,verify_colony_catalog,verify_building_static_batch,verify_async_world_menu}.gd "$stage/game/tests/"
           cp world_generation/character_qa/verify_citizen_v1_lod.gd "$stage/tests/"
           cp world_generation/tests/verify_preview_map_probe_host.gd "$stage/tests/"
+          cp world_generation/tools/{verify_virtual_benchmark_soak,virtual_benchmark_soak_harness}.gd "$stage/tests/"
           cp world_generation/tools/{verify_v1_fauna_roles,verify_v1_fauna_batches,verify_v1_fauna_lod_policy,verify_v1_living_fauna_lods}.gd "$stage/tests/"
           run_contract() {
             local rel=$1 marker=$2 label=$3
@@ -321,6 +324,9 @@ jobs:
             rel="${spec%%:*}"; marker="${spec#*:}"; label="$(basename "$rel" .gd)"
             run_contract "$rel" "$marker" "$label" "$GODOT_BIN" --headless
           done
+          mkdir -p "$RUNNER_TEMP/soak-headless-data" "$RUNNER_TEMP/soak-headless-cache" "$RUNNER_TEMP/soak-headless-config"
+          XDG_DATA_HOME="$RUNNER_TEMP/soak-headless-data" XDG_CACHE_HOME="$RUNNER_TEMP/soak-headless-cache" XDG_CONFIG_HOME="$RUNNER_TEMP/soak-headless-config" run_contract tests/verify_virtual_benchmark_soak.gd VIRTUAL_BENCHMARK_SOAK_QA v1-soak-headless "$GODOT_BIN" --headless
+          python3 world_generation/tools/test_android_soak_telemetry.py --godot-log "$reports/v1-soak-headless.log" headless | tee "$reports/v1-soak-headless-wire.log"
           python3 world_generation/tools/test_android_catalog_receipts.py --godot-log "$reports/verify_preview_map_probe_host.log" | tee "$reports/catalog-wire.log"
           python3 world_generation/tools/run_preview_measured.py --log "$reports/v1-async-menu.log" --report "$reports/v1-async-menu-metrics.json" --timeout 900 -- "$GODOT_BIN" --headless --path "$stage" --script res://game/tests/verify_async_world_menu.gd
           grep -E '^ASYNC_WORLD_MENU .*failed=0( |$)' "$reports/v1-async-menu.log"
@@ -331,6 +337,9 @@ jobs:
           export LIBGL_ALWAYS_SOFTWARE=1
           run_contract tests/verify_v1_fauna_batches.gd V1_FAUNA_BATCH_QA v1-fauna-batches-gles xvfb-run -a "$GODOT_BIN" --audio-driver Dummy
           run_contract game/tests/verify_v1_build_catalog.gd V1_BUILD_CATALOG_QA v1-build-catalog-gles xvfb-run -a "$GODOT_BIN" --audio-driver Dummy
+          mkdir -p "$RUNNER_TEMP/soak-render-data" "$RUNNER_TEMP/soak-render-cache" "$RUNNER_TEMP/soak-render-config"
+          XDG_DATA_HOME="$RUNNER_TEMP/soak-render-data" XDG_CACHE_HOME="$RUNNER_TEMP/soak-render-cache" XDG_CONFIG_HOME="$RUNNER_TEMP/soak-render-config" run_contract tests/verify_virtual_benchmark_soak.gd VIRTUAL_BENCHMARK_SOAK_QA v1-soak-gles xvfb-run -a "$GODOT_BIN" --audio-driver Dummy
+          python3 world_generation/tools/test_android_soak_telemetry.py --godot-log "$reports/v1-soak-gles.log" rendered | tee "$reports/v1-soak-gles-wire.log"
 
       - name: Export and statically inspect all V1 single-ABI Android APKs
         run: |
@@ -352,6 +361,29 @@ jobs:
           for abi in arm64-v8a armeabi-v7a x86_64; do
             sha256sum "OriginFall-v1-$abi.apk" > "SHA256SUMS-$abi.txt"
           done
+
+      - name: Build separate test-only Android telemetry QA APK (native x86_64)
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/v1-toolchain/env.sh"
+          mkdir -p "$RUNNER_TEMP/v1-soak-apks"
+          python3 world_generation/tools/prepare_android_soak_stage.py prepare --source "$RUNNER_TEMP/v1-export" --output "$RUNNER_TEMP/v1-soak-export" --repo "$GITHUB_WORKSPACE"
+          python3 world_generation/tools/run_preview_measured.py --log "$RUNNER_TEMP/v1-reports/qa-soak-import.log" --report "$RUNNER_TEMP/v1-reports/qa-soak-import-metrics.json" --timeout 900 -- "$GODOT_BIN" --headless --path "$RUNNER_TEMP/v1-soak-export" --editor --import
+          if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$RUNNER_TEMP/v1-reports/qa-soak-import.log"; then exit 1; fi
+          qa="$RUNNER_TEMP/v1-soak-apks/OriginFall-telemetry-QA-x86_64.apk"
+          python3 world_generation/tools/run_preview_measured.py --log "$RUNNER_TEMP/v1-reports/qa-soak-export.log" --report "$RUNNER_TEMP/v1-reports/qa-soak-export-metrics.json" --timeout 900 -- "$GODOT_BIN" --headless --path "$RUNNER_TEMP/v1-soak-export" --export-debug "OriginFall Telemetry QA x86_64" "$qa"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$RUNNER_TEMP/v1-reports/qa-soak-export.log"; then exit 1; fi
+          python3 world_generation/tools/prepare_android_soak_stage.py verify --apk "$qa" --normal-apk "$RUNNER_TEMP/v1-apks/OriginFall-v1-x86_64.apk" --sdk "$ANDROID_SDK_ROOT" --stage-manifest "$RUNNER_TEMP/v1-export.manifest.json" --textures "$RUNNER_TEMP/v1-reports/textures.json" --report "$RUNNER_TEMP/v1-soak-apks/qa-static.json" | tee "$RUNNER_TEMP/v1-reports/qa-soak-static.log"
+          (cd "$RUNNER_TEMP/v1-soak-apks" && sha256sum OriginFall-telemetry-QA-x86_64.apk > SHA256SUMS.txt)
+
+      - name: Upload disposable QA-only APK (not a player/release build)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: originfall-v1-telemetry-qa-only-x86_64
+          path: ${{ runner.temp }}/v1-soak-apks/
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
 
       - name: Upload exact V1 verification reports
         if: always()
@@ -429,11 +461,19 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /world_generation/tools/smoke_android_preview.py
+            /world_generation/tools/android_soak_telemetry.py
+            /world_generation/tools/run_android_soak_ci.py
       - name: Download exact V1 single-ABI artifact
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: originfall-v1-core-apk-${{ matrix.abi }}
           path: ${{ runner.temp }}/v1-apks
+      - name: Download separate QA-only Android telemetry fixture
+        if: matrix.api == 24 && matrix.abi == 'x86_64'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: originfall-v1-telemetry-qa-only-x86_64
+          path: ${{ runner.temp }}/v1-soak-apks
       - name: Verify exact APK bytes and prepare hosted emulator
         env:
           V1_ABI: ${{ matrix.abi }}
@@ -468,6 +508,7 @@ jobs:
           disable-animations: true
           script: |
             python3 world_generation/tools/smoke_android_preview.py --apk "$RUNNER_TEMP/v1-apks/OriginFall-v1-$V1_ABI.apk" --static-report "$RUNNER_TEMP/v1-apks/$V1_ABI-static.json" --expected-api "$V1_API" --output "$RUNNER_TEMP/v1-runtime-reports"
+            if [ "$V1_API" = 24 ] && [ "$V1_ABI" = x86_64 ]; then (cd "$RUNNER_TEMP/v1-soak-apks" && sha256sum --check SHA256SUMS.txt) && python3 world_generation/tools/run_android_soak_ci.py --apk "$RUNNER_TEMP/v1-soak-apks/OriginFall-telemetry-QA-x86_64.apk" --static-report "$RUNNER_TEMP/v1-soak-apks/qa-static.json" --output "$RUNNER_TEMP/v1-runtime-reports/telemetry-soak"; fi
       - name: Upload actual V1 emulator evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

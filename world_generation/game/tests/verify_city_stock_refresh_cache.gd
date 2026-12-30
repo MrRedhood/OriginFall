@@ -1,0 +1,82 @@
+extends SceneTree
+const Production=preload("res://production_engine.gd")
+const ITERATIONS:=400
+var checks:=0
+var failures:=0
+
+func ck(ok:bool,description:String)->void:
+	checks+=1
+	if not ok:failures+=1;push_error(description)
+
+func _initialize()->void:call_deferred("run")
+
+func run()->void:
+	root.size=Vector2i(960,600)
+	var scene=load("res://planet_preview.tscn").instantiate()
+	scene.set_requested_world(20261227,false)
+	scene.set_virtual_world_requested()
+	root.add_child(scene)
+	var deadline:=Time.get_ticks_msec()+90000
+	while Time.get_ticks_msec()<deadline and (scene.workshop==null or not scene.workshop.ready or scene.living==null or not scene.living.ready_for_life or scene.virtual_regions==null):
+		await create_timer(.05).timeout
+	ck(scene.workshop!=null and scene.workshop.ready and scene.hud_layout._city_mode,"actual virtual city stock rail ready")
+	if failures:scene.queue_free();await process_frame;quit(1);return
+	scene.living.game_speed=0.0
+	var hud=scene.hud_layout
+	var stock=scene.workshop.production
+	var ids:Array=stock.catalog.resource_ids()
+	# Synthetic large-inventory benchmark; no changes to actual player saves.
+	var count:=0
+	for id in ids:
+		if stock.credit_external(str(id),1+count%5,"qa:stockcache:"+str(count)):count+=1
+	ck(count==ids.size() and count>=2500,"actual production owner populated with every catalog resource")
+	var owner:Dictionary={"stock":stock,"calls":0,"use_key":true}
+	hud._city_inventory_provider=func()->Dictionary:
+		owner.calls+=1
+		return owner.stock.inventory_snapshot()
+	var revision:=func()->String:
+		if not owner.use_key:return ""
+		return str(owner.stock.get_instance_id())+":"+str(owner.stock.economy_revision())
+	# The no-revision case reproduces the pre-cache refresh behavior.
+	hud._city_inventory_revision_provider=Callable()
+	hud._refresh_city_stock_detail()
+	var before_totals:Dictionary=hud._city_stock_totals.duplicate()
+	var before_text:Dictionary={}
+	for key in hud._stock_group_buttons:before_text[key]=hud._stock_group_buttons[key].text
+	owner.calls=0
+	var old_start:=Time.get_ticks_usec()
+	for i in ITERATIONS:hud._refresh_city_stock_detail()
+	var old_us:=Time.get_ticks_usec()-old_start
+	var old_calls:int=owner.calls
+	hud._city_inventory_revision_provider=revision
+	hud._city_inventory_key=""
+	owner.calls=0
+	var new_start:=Time.get_ticks_usec()
+	for i in ITERATIONS:hud._refresh_city_stock_detail()
+	var new_us:=Time.get_ticks_usec()-new_start
+	var new_calls:int=owner.calls
+	ck(old_calls==ITERATIONS and new_calls==1,"unchanged owner revision projects once instead of every HUD poll")
+	ck(before_totals==hud._city_stock_totals,"cached and uncached exact category totals agree")
+	for key in before_text:ck(before_text[key]==hud._stock_group_buttons[key].text,"exact category caption preserved "+key)
+	hud._open_stock_inventory("Timber")
+	var open_text:String=hud._stock_detail.text
+	ck(open_text.contains("Oak log") or open_text.to_lower().contains("oak log"),"real stock detail remains readable")
+	hud._stock_empty.set_pressed_no_signal(true)
+	hud._refresh_city_stock_detail()
+	ck(owner.calls==new_calls,"category/filter changes reuse current inventory projection")
+	ck(stock.credit_external("oak_log",7,"qa:stockcache:changed"),"owned stock revision changes on real credit")
+	hud._refresh_city_stock_detail()
+	ck(owner.calls==new_calls+1 and hud._city_inventory_cache.get("oak_log")==stock.available("oak_log"),"stock change invalidates exact snapshot")
+	ck(hud._city_stock_totals==hud._stock_groups.totals(stock.inventory_snapshot()),"post-change category totals match authority")
+	var replacement=Production.new(stock.catalog)
+	ck(replacement.credit_external("oak_log",2,"qa:stockcache:replacement"),"second real stock owner populated")
+	owner.stock=replacement;hud._refresh_city_stock_detail()
+	ck(owner.calls==new_calls+2 and hud._city_inventory_cache.get("oak_log")==2,"owner identity invalidates old world inventory")
+	ck(hud._stock_detail.text.to_lower().contains("oak log") and hud._stock_detail.text.contains(" •  2"),"open detail updates after owner replacement")
+	owner.use_key=false
+	var calls:int=owner.calls
+	hud._refresh_city_stock_detail();hud._refresh_city_stock_detail()
+	ck(owner.calls==calls+2,"empty revision never serves stale cached inventory")
+	print("CITY_STOCK_REFRESH_CACHE_QA checks=",checks," failures=",failures," resources=",ids.size()," iterations=",ITERATIONS," uncached_usec=",old_us," cached_usec=",new_us," uncached_snapshots=",old_calls," cached_snapshots=",new_calls," static_memory_bytes=",OS.get_static_memory_usage())
+	scene.queue_free();await process_frame
+	quit(1 if failures else 0)

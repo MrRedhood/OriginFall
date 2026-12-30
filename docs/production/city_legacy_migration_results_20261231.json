@@ -1,0 +1,251 @@
+{
+  "baseline_commit": "5cf90050e52ab44e26d73dfa2b6a60f0eb43076d",
+  "candidate": "Phase 3 local patch; CI verification pending at evidence capture",
+  "fixture_generation": {
+    "extra_visual_site_clearance_disabled_for_source_only_fixture": true,
+    "positive_fixture_schema_or_checksum_manipulation": false,
+    "pre_research_repeat_sha256_equal": true,
+    "qa_fixture_authority_separate": true,
+    "seeded_real_terrain": true,
+    "source": "exact commits listed per fixture; original save writer"
+  },
+  "global_receipt_ceiling_benchmark": {
+    "append_ms": 1170,
+    "audit_ms": 128,
+    "audit_valid": true,
+    "cap_external_refused": true,
+    "cap_reservation_refused": true,
+    "duplicate_error_preserved": true,
+    "engine": "4.8-stable (official)",
+    "engine_static_bytes_after_restore": 457586097,
+    "live_ledger_static_bytes_delta": 105760740,
+    "mutation_free": true,
+    "one_slot_atomic_water_refused": true,
+    "os": "Linux",
+    "pairs": 50000,
+    "parse_ms": 389,
+    "process": {
+      "elapsed_ms": 6202,
+      "exit": 0,
+      "peak_rss_kib": 600168
+    },
+    "production_snapshot_bytes": 8278032,
+    "records": 100000,
+    "remaining_units": 1,
+    "restore_and_audit_ms": 1226,
+    "restore_valid": true,
+    "scope": "isolated development stock/consumption receipts; not physical Android or city workload",
+    "serialize_ms": 1352,
+    "state_sha256": "5ba78e2c0062ba54657bb78d459411695cf4d13804197ca66a104d9ef389cef9"
+  },
+  "host": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "engine": "Godot 4.8.stable.official.6b1d9928d",
+    "hardware_scope": "host debug; not physical Android",
+    "os": "Linux x86_64"
+  },
+  "known_blocker": {
+    "compaction_implemented": false,
+    "global_receipt_cap": 100000,
+    "illustrative_one_credit_one_consumption_horizon_years": 136.986301369863,
+    "illustrative_six_pens_actual_sample_receipt_horizon_years": 18.336147422625277,
+    "illustrative_six_pens_history_horizon_years": 22.831050228310502,
+    "livestock_history_cap": 50000,
+    "production_job_cap": 50000,
+    "reason": "Every persisted receipt is a source/owner consistency proof and idempotency guard. Safe compaction needs versioned checkpoint balances, replay-resistant retired IDs, and validated cross-owner historical summaries; deleting existing receipts is unsafe. Physical Android memory unverified.",
+    "research_year_days": 365
+  },
+  "migration_suite": {
+    "checks": 1833,
+    "deterministic_work_budgets": [
+      1,
+      128
+    ],
+    "failures": 0,
+    "fixtures": [
+      {
+        "authority": "player",
+        "bytes": 9242,
+        "combined_schema": 5,
+        "construction_schema": 3,
+        "file": "world_generation/tests/fixtures/city_legacy/pre_research.json",
+        "fixture": "pre_research",
+        "migration_replay": {
+          "day": 6,
+          "elapsed_ms": 12837,
+          "receipts": 11,
+          "save_sha256": "105ed37ca5c2d656c45a890ab68f9caf97018306af25bebaaf825857e131acf6",
+          "state_sha256": "91c40be7f731e5c9b736c7643814af973a8948ec2f4eacb99da76cbf585b1149"
+        },
+        "money_schema": null,
+        "original_external_receipts": 7,
+        "original_reservations": 3,
+        "original_writer": "Session.save",
+        "research_schema": null,
+        "saved_day": 5,
+        "scenario": "Neolithic, day 5, one complete shelter; automatic historical era skill set",
+        "sha256": "fe95861856ba21e55770f824bd6ea7aa5c6bc09267d8fc6f48a37ca2054be27d",
+        "source_commit": "43b41b32d8a65694f63d26023732cc386cb57b90",
+        "world_seed": "-2026122917"
+      },
+      {
+        "authority": "player",
+        "bytes": 13779,
+        "combined_schema": 5,
+        "construction_schema": 3,
+        "file": "world_generation/tests/fixtures/city_legacy/schema1_research.json",
+        "fixture": "schema1_research",
+        "migration_replay": {
+          "day": 21,
+          "elapsed_ms": 10974,
+          "receipts": 20,
+          "save_sha256": "c31a7ba17d6f3e9a2d05cd20b44da6142f2531ace024f407147a8591b23bf125",
+          "state_sha256": "f311caf6e0c64e97302153645f65c713477bef0e8a9239407326c4de3e4cdbd7"
+        },
+        "money_schema": null,
+        "original_external_receipts": 8,
+        "original_reservations": 11,
+        "original_writer": "Session.save",
+        "research_schema": 1,
+        "saved_day": 20,
+        "scenario": "Copper Age, day 20, three shelters plus operational communal hearth school, 19 earned / 3 spent research, novice medicine, 10 finite alluvial clay",
+        "sha256": "921b00f4338b6e38147895f99c1a90554ded8ec935d8287a6314c1a36342b12a",
+        "source_commit": "6f367a826031db9c4af0982b1e0ac65e672bd605",
+        "world_seed": "-2026122917"
+      },
+      {
+        "authority": "player",
+        "bytes": 35691,
+        "combined_schema": 5,
+        "construction_schema": 5,
+        "file": "world_generation/tests/fixtures/city_legacy/legacy_money.json",
+        "fixture": "legacy_money",
+        "migration_replay": {
+          "day": 6,
+          "elapsed_ms": 12186,
+          "receipts": 13,
+          "save_sha256": "f8a458490bea91c02380ab480d15e8db884e9a118636c58d0fced93e6b9f9986",
+          "state_sha256": "eb07355f7de88f061810390430716b5b5d42dc04ef4b3bf2495a698383740d6c"
+        },
+        "money_schema": 1,
+        "original_external_receipts": 7,
+        "original_reservations": 6,
+        "original_writer": "Session.save",
+        "research_schema": 3,
+        "saved_day": 5,
+        "scenario": "Neolithic, day 5, original automatic finite-money schema 1 with 30 actual wallets",
+        "sha256": "2de87f656786715b650e89110ca45f3d80ff14cab764d2bbe284a14efb052f3e",
+        "source_commit": "4f69a377cc94ca974ee157762e3c3e2630b5f83c",
+        "world_seed": "-2026122917"
+      },
+      {
+        "authority": "player",
+        "bytes": 31289,
+        "combined_schema": 5,
+        "construction_schema": 5,
+        "file": "world_generation/tests/fixtures/city_legacy/pre_livestock.json",
+        "fixture": "pre_livestock",
+        "migration_replay": {
+          "day": 6,
+          "elapsed_ms": 10776,
+          "receipts": 13,
+          "save_sha256": "f7e4174d1b86ffba881dbadfaaa504940ef24e051252576d67e7f8cfde1ed6b0",
+          "state_sha256": "371332a15381e1b0342221d1ce479a3e4e3f09455b427b33bb58931ccd3fe69e"
+        },
+        "money_schema": 4,
+        "original_external_receipts": 7,
+        "original_reservations": 6,
+        "original_writer": "Session.save",
+        "research_schema": 4,
+        "saved_day": 5,
+        "scenario": "Neolithic, day 5, expanded catalog + barter-era current money schema, no managed livestock component",
+        "sha256": "44d24e5357ca39d764d642c3ddbee2c289de6948746abc1178a7a196b498c91b",
+        "source_commit": "fdfe0c787ba11ee308ce8ae4fc262ff9536d3c87",
+        "world_seed": "-2026122917"
+      },
+      {
+        "authority": "player",
+        "bytes": 54364,
+        "combined_schema": 5,
+        "construction_schema": 5,
+        "file": "world_generation/tests/fixtures/city_legacy/currency_catalog.json",
+        "fixture": "currency_catalog",
+        "migration_replay": {
+          "day": 24,
+          "elapsed_ms": 10406,
+          "receipts": 26,
+          "save_sha256": "97a0eb105d84da5d651529fea9d5ff238ca4ba4ab7ad14e1a9f4bcda2abfff1c",
+          "state_sha256": "c23065e0a92c5a6231af0a00f69adc593e8133b50a5dd667e0960d5efcefab5d"
+        },
+        "money_schema": 4,
+        "original_external_receipts": 9,
+        "original_reservations": 17,
+        "original_writer": "Session.save",
+        "research_schema": 4,
+        "saved_day": 23,
+        "scenario": "Bronze Age, day 23, authentic older schema1 school save resumed using exact fdfe writer; approved cloth then metal OriginCoin research, 25% tax, 16 public coins, fifth previously buildable Branch fire torch retained",
+        "sha256": "3180b8c82d338d4c4a97b8da1d4782edbe96a6056513549009a45b7776a84ed6",
+        "source_commit": "fdfe0c787ba11ee308ce8ae4fc262ff9536d3c87",
+        "world_seed": "-2026122917"
+      },
+      {
+        "authority": "explicit_development_fixture",
+        "bytes": 6866,
+        "combined_schema": 5,
+        "construction_schema": 5,
+        "file": "world_generation/tests/fixtures/city_legacy/legacy_livestock.json",
+        "fixture": "legacy_livestock",
+        "migration_replay": {
+          "day": 31,
+          "history": 1,
+          "identity": "M:20261230:1",
+          "pen": "BUILD-00000001",
+          "receipt": "stray:SEED:20261230:38862:45602",
+          "save_sha256": "cf874d71986c881dbba4714b4df14460619566b0181988332c88377e95efb082",
+          "state_sha256": "57d30bf1eb0a4c4fe201ff24aeade833011551a283fdc765fd7f64e56195a083"
+        },
+        "money_schema": null,
+        "original_external_receipts": 4,
+        "original_reservations": 2,
+        "original_writer": "Session.save",
+        "research_schema": null,
+        "saved_day": 30,
+        "scenario": "Day 30, genuine completed 10x10 Poultry Coop Pasture PBL-000099, seeded captured PAN-000002, finite explicitly labeled construction/feed/water supplies; normal player session rejects fixture grants",
+        "sha256": "b93d72993754457edde7f3aaea3c271b016f05d660418a9a9ef4356cafbfa5b8",
+        "source_commit": "fdfe0c787ba11ee308ce8ae4fc262ff9536d3c87",
+        "world_seed": "20261230"
+      }
+    ],
+    "recovery": "current restore refuses bad checksum, explicit previous restore; re-save quarantines exact corrupt bytes and retains previous"
+  },
+  "regression_results": {
+    "livestock": {
+      "births": 12,
+      "checks": 182,
+      "days": 600,
+      "ecology_hash": "d0097fb74e08c9d4650a53d3b973accac7cdbf86766eeb6935aaa4b5a5a52020",
+      "failures": 0,
+      "pens": 6,
+      "receipts": 8965
+    },
+    "production": {
+      "canonical_resources": 2581,
+      "dependency_cycles": 0,
+      "exhaustive_recipes": 842,
+      "exit": 0
+    },
+    "raw_water_tanks": {
+      "checks": 146,
+      "failures": 0
+    },
+    "research": {
+      "checks": 376,
+      "failures": 0
+    },
+    "save_recovery": {
+      "checks": 55,
+      "failures": 0
+    }
+  },
+  "schema": 1
+}

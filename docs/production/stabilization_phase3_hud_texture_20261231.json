@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "base_commit": "5cf90050e52ab44e26d73dfa2b6a60f0eb43076d",
+  "hud_stock_refresh": {
+    "scope": "Godot4.8 Linux headless, actual virtual city and production owner, synthetic every-catalog-resource inventory. Same candidate code, revision provider disabled vs enabled; synchronous polls, not measured frame time or physical device RAM.",
+    "resources": 2581,
+    "iterations_per_run": 400,
+    "runs": [
+      {
+        "status": "pass",
+        "exit_code": 0,
+        "completion_marker": "CITY_STOCK_REFRESH_CACHE_QA ",
+        "marker_observed": true,
+        "unexpected_diagnostics": {},
+        "expected_diagnostics_observed": {},
+        "expected_diagnostics_missing": {},
+        "nonzero_failure_counters": [],
+        "log_bytes": 404,
+        "log_sha256": "65c744a14377908a8f0555ad5a2fdcd8615eb4a22ebe4b593eb34077996ca20f",
+        "script": "game/tests/verify_city_stock_refresh_cache.gd",
+        "elapsed_seconds": 8.522,
+        "result": "CITY_STOCK_REFRESH_CACHE_QA checks=25 failures=0 resources=2581 iterations=400 uncached_usec=1434300 cached_usec=3734 uncached_snapshots=400 cached_snapshots=1 static_memory_bytes=329571527"
+      },
+      {
+        "status": "pass",
+        "exit_code": 0,
+        "completion_marker": "CITY_STOCK_REFRESH_CACHE_QA ",
+        "marker_observed": true,
+        "unexpected_diagnostics": {},
+        "expected_diagnostics_observed": {},
+        "expected_diagnostics_missing": {},
+        "nonzero_failure_counters": [],
+        "log_bytes": 404,
+        "log_sha256": "d6386724deb314001b56a22096bb2e94e577c196b44db3b9503e288da5de6fe8",
+        "script": "game/tests/verify_city_stock_refresh_cache.gd",
+        "elapsed_seconds": 8.45,
+        "result": "CITY_STOCK_REFRESH_CACHE_QA checks=25 failures=0 resources=2581 iterations=400 uncached_usec=1166571 cached_usec=3164 uncached_snapshots=400 cached_snapshots=1 static_memory_bytes=285798822"
+      },
+      {
+        "status": "pass",
+        "exit_code": 0,
+        "completion_marker": "CITY_STOCK_REFRESH_CACHE_QA ",
+        "marker_observed": true,
+        "unexpected_diagnostics": {},
+        "expected_diagnostics_observed": {},
+        "expected_diagnostics_missing": {},
+        "nonzero_failure_counters": [],
+        "log_bytes": 403,
+        "log_sha256": "d7ae4511b585b22110a9b93e5942f69908ececaf231abf64f37d38b42df58543",
+        "script": "game/tests/verify_city_stock_refresh_cache.gd",
+        "elapsed_seconds": 7.754,
+        "result": "CITY_STOCK_REFRESH_CACHE_QA checks=25 failures=0 resources=2581 iterations=400 uncached_usec=996751 cached_usec=2263 uncached_snapshots=400 cached_snapshots=1 static_memory_bytes=332508783"
+      }
+    ],
+    "median_uncached_usec": 1166571,
+    "median_cached_usec": 3164,
+    "relative_reduction_percent": 99.72877775977629,
+    "snapshots_before": 400,
+    "snapshots_after": 1,
+    "other_regressions": [
+      {
+        "status": "pass",
+        "exit_code": 0,
+        "completion_marker": "VIRTUAL_GAME_ENTRY_QA",
+        "marker_observed": true,
+        "unexpected_diagnostics": {},
+        "expected_diagnostics_observed": {},
+        "expected_diagnostics_missing": {},
+        "nonzero_failure_counters": [],
+        "log_bytes": 2528,
+        "log_sha256": "611ea6797516235a0f61aab0ab9aa145db5c72c67cd30bcdc6ce28a5705eac71",
+        "script": "game/tests/verify_virtual_game_entry.gd",
+        "elapsed_seconds": 36.731,
+        "result": "VIRTUAL_GAME_ENTRY_QA checks=188 failures=0 retained_detail_nodes=5 metrics={\"active_triangles\":66810,\"background_regions\":{\"active_owned_regions\":1,\"addressable_regions\":22500,\"background_tick_usec\":11,\"coarse_regions\":0,\"day\":1,\"pending_day\":0,\"population\":30,\"regions\":1,\"resource_records\":0,\"routes\":0},\"background_tick_usec\":11,\"building_batches\":{\"active_triangles\":0,\"buckets\":0,\"instances\":0,\"surface_submissions\":0,\"updated_buckets\":0},\"citizen_lod\":{\"crowd_buckets\":0,\"crowd_instances\":0,\"crowd_meshes\":0,\"crowd_triangles\":0,\"individual_actors\":30,\"individual_close\":0,\"individual_triangles\":15000,\"v1_enabled\":false},\"coarse_bounds_m\":[744000,744000,756000,756000],\"coarse_evictions\":37,\"coarse_loaded\":36,\"coarse_max_upload_usec\":2465,\"coarse_pending\":0,\"coarse_publications\":73,\"coarse_requested\":36,\"coarse_sector_m\":2000,\"coarse_triangles\":18432,\"detail_max_upload_msec\":19,\"detailed_chunks\":25,\"far_structure_markers\":{\"buckets\":0,\"markers\":0,\"triangles\":0},\"fauna_lod\":{\"active\":12,\"cached_packs\":6,\"close\":0,\"close_pack_cached\":false,\"close_requests\":0,\"close_triangles\":0,\"far\":11,\"near\":1,\"pending_packs\":0},\"geometry\":{\"complete\":true,\"scope\":\"resident visible mesh geometry; not GPU primitive submissions\",\"triangles\":66810,\"unique_mesh_resources\":127,\"visible_mesh_nodes\":173},\"haul_lod\":{\"buckets\":0,\"cached_models\":0,\"error\":\"\",\"pack_requests\":0,\"pending\":false,\"selected\":0,\"triangles\":0,\"visible\":0},\"loaded_chunks\":61,\"origin_chunk\":[5859,5859],\"origin_shifts\":1,\"region_capacity\":22500,\"regional_environment\":{\"bounds_m\":[750000,750000,760000,760000],\"day\":1,\"dominant_biome\":\"Temperate forest\",\"drought_samples\":0,\"mean_elevation_m\":251.409225565733,\"mean_rain_mm_day\":5.31271664902176,\"mean_temperature_c\":3.45024873694492,\"region_id\":11325,\"region_x\":75,\"region_z\":75,\"sample_count\":5,\"storm_samples\":0,\"water_samples\":1},\"render_window_km\":12,\"v1_citizen_registry_ready\":false,\"world_position\":{\"chunk_x\":5859,\"chunk_z\":5859,\"local_x\":48.0,\"local_z\":48.0,\"region_id\":11325},\"world_size_km\":[1500,1500]} citizen_measurements={}"
+      },
+      {
+        "status": "pass",
+        "exit_code": 0,
+        "completion_marker": "WORLD HUD LAYOUT ",
+        "marker_observed": true,
+        "unexpected_diagnostics": {},
+        "expected_diagnostics_observed": {},
+        "expected_diagnostics_missing": {},
+        "nonzero_failure_counters": [],
+        "log_bytes": 1122,
+        "log_sha256": "0d5610636c426a1f781d57c389fa7aedb8743ba43d0d79efd78a92fab78d6115",
+        "script": "tests/verify_world_hud_layout.gd",
+        "elapsed_seconds": 22.348,
+        "result": "WORLD HUD LAYOUT checks=751 failures=0 sizes=[{\"clock\":[503.0,546.0,188.0,48.0],\"construction\":[560.0,128.0,390.0,410.0],\"hud_bottom\":120.0,\"size\":[960,600]},{\"clock\":[755.714294433594,666.0,210.428588867188,48.0],\"construction\":[880.0,128.0,390.0,530.0],\"hud_bottom\":120.0,\"size\":[1280,720]},{\"clock\":[411.571441650391,446.0,165.142852783203,48.0],\"construction\":[400.0,128.0,390.0,310.0],\"hud_bottom\":120.0,\"size\":[800,500]},{\"clock\":[423.0,372.0,168.0,48.0],\"construction\":[320.0,128.0,390.0,236.0],\"hud_bottom\":120.0,\"size\":[720,480]}]"
+      },
+      {
+        "status": "pass",
+        "exit_code": 0,
+        "completion_marker": "ECONOMY_OVERVIEW checks=112 failures=0",
+        "marker_observed": true,
+        "unexpected_diagnostics": {},
+        "expected_diagnostics_observed": {},
+        "expected_diagnostics_missing": {},
+        "nonzero_failure_counters": [],
+        "log_bytes": 399,
+        "log_sha256": "6f36e7fcee9eda63f918ad375c9e373f49213c46bc460a859f9c4319d5893c36",
+        "script": "tests/verify_economy_overview.gd",
+        "elapsed_seconds": 25.199,
+        "result": "ECONOMY_OVERVIEW checks=112 failures=0"
+      },
+      {
+        "status": "pass",
+        "exit_code": 0,
+        "completion_marker": "REAL_CAMERA_GESTURES ",
+        "marker_observed": true,
+        "unexpected_diagnostics": {},
+        "expected_diagnostics_observed": {},
+        "expected_diagnostics_missing": {},
+        "nonzero_failure_counters": [],
+        "log_bytes": 397,
+        "log_sha256": "b057298bf83e8ca4e16784fb1912c068d020dcd1bc86c1f0bc405d95fbc80224",
+        "script": "game/tests/verify_real_camera_gestures.gd",
+        "elapsed_seconds": 11.315,
+        "result": "REAL_CAMERA_GESTURES checks=54 failures=0"
+      }
+    ]
+  },
+  "texture_reimport": {
+    "previous_same_source_ci_failure": {
+      "run_id": 52815770447,
+      "job_id": 163488672015,
+      "artifact_id": 18268245933,
+      "reason": "Actual ETC2 remap missing for camp ration roughness sidecar; second Godot scan omitted it."
+    },
+    "actual_reproduction": {
+      "same_mtime_verify_exit": 1,
+      "failure_log_sha256": "84bed9855dcbdbeba7289fe168652693d816e7536a91a37842ab046326789b6e"
+    },
+    "actual_repair": {
+      "phase": "verified_actual_etc2_files",
+      "textures": 3,
+      "actual_etc2_ctex_bytes": 524484,
+      "verified_manifest_sha256": "95583a50164e7c6e2e12660b2aed4517f4c30720573a46b3ae896a40e9d5e155"
+    },
+    "unit_tests_passed": 8,
+    "full_actual_ration_repeats": [
+      {
+        "run": 1,
+        "checks": 63,
+        "log_sha256": "1425140977759f658de7a371a64fe6eb5dad62fc39a0a6e185c8a666c8eb4e60",
+        "actual_etc2_ctex_bytes": 524484,
+        "result": "pass"
+      },
+      {
+        "run": 2,
+        "checks": 63,
+        "log_sha256": "1425140977759f658de7a371a64fe6eb5dad62fc39a0a6e185c8a666c8eb4e60",
+        "actual_etc2_ctex_bytes": 524484,
+        "result": "pass"
+      },
+      {
+        "run": 3,
+        "checks": 63,
+        "log_sha256": "1425140977759f658de7a371a64fe6eb5dad62fc39a0a6e185c8a666c8eb4e60",
+        "actual_etc2_ctex_bytes": 524484,
+        "result": "pass"
+      }
+    ],
+    "same_source_failed_job_rerun": {
+      "run_id": 52815770447,
+      "job_id": 163494039425,
+      "result": "success",
+      "scope": "Same pre-fix commit; confirms intermittent behavior, not proof of deterministic fix."
+    }
+  }
+}

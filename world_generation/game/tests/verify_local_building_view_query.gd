@@ -162,6 +162,38 @@ func run()->void:
 		dense_new_us+=Time.get_ticks_usec()-t;dense_new_calls+=w.distance_calls
 		ck(a==b and b.rows.size()==48,"fully local 1024 exact top-48 parity "+str(i))
 	ck(dense_old_calls==dense_new_calls,"dense local case honestly evaluates all visible candidates")
+	# Stationary camera reuse is only ID/distance selection. A later
+	# complete-day work change must project fresh actual status, and a
+	# separate cancellation must invalidate membership.
+	var accepted_record_count:=c.instance_count()
+	var stationary:=source.render_snapshot(dense_lat,dense_lon,2000,48)
+	w.distance_calls=0
+	var repeated:=source.render_snapshot(dense_lat,dense_lon,2000,48)
+	ck(repeated==stationary and w.distance_calls==repeated.rows.size(),"identical camera center reuses bounded nearest IDs")
+	var selected_id:String=stationary.rows[0].id
+	ck(c.set_crew(selected_id,0).ok,"real worker reassignment does not alter occupied center")
+	w.distance_calls=0
+	var unchanged:=source.render_snapshot(dense_lat,dense_lon,2000,48)
+	ck(unchanged==stationary and w.distance_calls==unchanged.rows.size(),"nonspatial work change keeps exact nearest selection")
+	ck(c.cancel(selected_id).ok,"cancel actual local selected project")
+	w.distance_calls=0
+	var membership:=source.render_snapshot(dense_lat,dense_lon,2000,48)
+	ck(not membership.rows.any(func(r):return r.id==selected_id) and w.distance_calls>membership.rows.size() and membership==prior(w,c,dense_lat,dense_lon,2000,48),"actual cancellation invalidates nearest membership")
+	# Fresh projection after work is not a cached row, even with the same
+	# camera. Use the independent dense owner so prior save parity is intact.
+	var dense_point:Array=w.geodesic(.91,-2.3,0.0,0.0)
+	w.set_anchor(dense_point[0],dense_point[1])
+	var active_before:=dense_source.render_snapshot(dense_point[0],dense_point[1],420,48)
+	var active_id:String=active_before.rows[0].id
+	for resource in defs.records[0].stages[0].materials:
+		ck(dense_p.credit_external(resource,int(defs.records[0].stages[0].materials[resource]),"fixture:stationary-progress:"+str(resource)),"finite actual material")
+	# Clear the initial planned crew, then target the selected local ID.
+	for r in dense_c.list_instances():
+		if int(r.crew)>0:ck(dense_c.set_crew(r.id,0).ok,"release initial fixture crew")
+	ck(dense_c.set_crew(active_id,1).ok and dense_c.advance_budget(1,2048).ok,"actual work stage advances")
+	w.distance_calls=0
+	var active_after:=dense_source.render_snapshot(dense_point[0],dense_point[1],420,48)
+	ck(active_after.rows[0].id==active_id and active_after.rows[0].labor_progress_bp>active_before.rows[0].labor_progress_bp and w.distance_calls==active_after.rows.size(),"cached nearest IDs never cache stale building progress")
 	print("DENSE_LOCAL_BUILDING_QUERY records=",dense_c.instance_count()," queries=12 old_calls=",dense_old_calls," indexed_calls=",dense_new_calls," old_usec=",dense_old_us," indexed_usec=",dense_new_us)
-	print("LOCAL_BUILDING_VIEW_QUERY checks=",checks," failures=",failures," accepted_records=",c.instance_count()," old_calls=",old_calls," indexed_calls=",new_calls," old_usec=",old_us," indexed_usec=",new_us," dense_cap=48")
+	print("LOCAL_BUILDING_VIEW_QUERY checks=",checks," failures=",failures," accepted_records=",accepted_record_count," remaining_after_cancel=",c.instance_count()," old_calls=",old_calls," indexed_calls=",new_calls," old_usec=",old_us," indexed_usec=",new_us," dense_cap=48")
 	quit(1 if failures else 0)

@@ -94,6 +94,36 @@ func living_residents()->Array[Dictionary]:
 	for id in _stable_ids():
 		if int(states[id].death_day)<0:out.append(_resident_row(id))
 	return out
+# Presentation-only projection: preserve the old sorted adult/minor
+# selection exactly, without relationship scans or full family copies.
+# Scan lifetime identities but retain at most MAX_LIVING living keys, and
+# materialize only the bounded set needed by the renderer. No cached
+# authority: a same-day death, labor refusal or loaded registry is visible
+# immediately. Returned rows contain only immutable identity/appearance.
+func render_roster(limit:int=64,minor_reserve:int=16)->Dictionary:
+	var cap:=clampi(limit,1,64)
+	var living:Array=[]
+	for id in states:
+		if int(states[id].death_day)<0:living.append(id)
+	living.sort()
+	var selected:Array=living
+	if living.size()>cap:
+		var adults:Array=[];var minors:Array=[]
+		for id in living:
+			if families.adult(id,last_day):
+				if adults.size()<cap:adults.append(id)
+			elif minors.size()<cap:minors.append(id)
+		var reserved:=mini(clampi(minor_reserve,0,cap),minors.size())
+		var adult_count:=mini(adults.size(),cap-reserved)
+		selected=adults.slice(0,adult_count)+minors.slice(0,mini(minors.size(),cap-adult_count))
+	var people:Array[Dictionary]=[]
+	var workers:Array[String]=[]
+	for id in selected:
+		var p:Dictionary=families.people[id]
+		people.append({"entity_id":id,"species_id":p.species_id,"sex":p.sex,"visual_stage":families._stage(families.age_days(id,last_day)),"display_name":p.display_name})
+		if not bool(states[id].withholding) and families.adult(id,last_day):workers.append(id)
+	return {"people":people,"working_ids":workers,"living_count":living.size()}
+
 # Search shifts start before today's survival accounting. Evaluate actual
 # birthdays for this shift, without constructing every resident's family view.
 func idle_search_ids(day:int,excluded:Array)->Array:
@@ -160,6 +190,8 @@ func _allocate(ids:Array,food_ids:Array[String],field:String,day:int)->Dictionar
 
 func _housing_capacity()->int:
 	if _construction==null or _camp==null or _camp.point.size()!=2:return 0
+	if _construction.has_method("housing_capacity_in_radius"):
+		return _construction.housing_capacity_in_radius(float(_camp.point[0]),float(_camp.point[1]),CAMP_RADIUS_M,Families.MAX_LIVING)
 	var count:=0
 	for row in _construction.list_instances():
 		var id:String=str(row.get("id",""))

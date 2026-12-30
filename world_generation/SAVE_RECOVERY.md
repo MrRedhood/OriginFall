@@ -106,3 +106,79 @@ current and previous initial file hashes repeated exactly on the final run:
 and `4ad5afcbc6fd5485dff3a7e538c39a3112b1a124f940cea336aab97e675227ca`.
 The prior natural gathering regression also passed, actual wild apple5 and oak
 timber240, wheat seed fixture, finite transfer/rollback/replay and source gates.
+
+## City V2 legacy cohort verification (2026-12-31)
+
+The original 1,500 km V2 build predates school research and the seasonal HUD.
+A missing research owner is accepted only for the original, explicitly
+identified *construction and production* cohort and before the newer
+survival/money/HUD fields existed. The construction catalog predecessor IDs
+are independently recomputed from the exact unchanged prefix. Recipe grants
+must be permitted by the production catalog's pinned additive compatibility
+manifest. This avoids accidentally granting recently added masonry, outdoor
+lighting and surface-collection technology when an early Neolithic save is
+read using today's larger catalog. It does not revoke genuinely obtained
+legacy skills or historical paid purchases.
+
+Pre-survival and pre-money saves start those new owners on the saved day:
+there are no invented historical deaths/rations, money endowments, or
+retroactive research points. Originally active finite-credit accounts keep
+their existing balances when migrated to the legacy cloth currency form.
+Money states already using currency research keep their stage, research
+prerequisites, collected tax and public/private balances. Existing buildings
+that are now reference-only are preserved, including exact historical
+geometry, paid materials and completion; they are not newly advertised as
+operational functions. Untiled older footprints are not silently snapped.
+The original IEEE-754 actor precision sidecar remains authoritative.
+
+Pre-husbandry captures are reconciled at a verified completed owner/stock/
+ecology calendar boundary using only the original seeded acquisition receipt,
+matching species and a unique compatible existing enclosure at the exact
+delivery-home coordinate. The old entity is not recreated or moved. New
+accounting begins at that saved day with no retrospective rations or output.
+If the enclosure match is ambiguous, impossible, over-capacity or incompatible,
+the old actor is preserved unassigned; no guessed pen allocation is made.
+Interrupted calendar states wait for the normal next settled-day reconciliation.
+Newly charged husbandry history cannot simply be erased from a current save.
+
+Six authentic original-writer fixture envelopes are in
+`tests/fixtures/city_legacy/`; no positive test rewrites an old fixture's
+schema, catalog digest or checksum. Their commits and SHA-256 values are
+recorded in `docs/production/city_legacy_migration_results_20261231.json`.
+The reproducible historical writer scripts are included beside them. They
+use genuine terrain geometry, finite source-owned inventory, construction
+stages, research/school earning, and actual original `Session.save()`.
+For historic generation in a source-only checkout the **extra visual foliage
+clearance gate** was disabled explicitly; terrain/footprint/collision and
+stock validators continued to run. The managed-capture fixture uses
+separately labeled finite QA supplies and an explicitly privileged development
+session, never accepted as a normal player save. It uses the actual seeded
+wilderness admission and enclosure geometry, not a manufactured test animal.
+The other five city fixtures use ordinary sessions with actual camp and
+source receipts, no development grants.
+
+Reproduce the current regression from the staged project root:
+
+```sh
+godot --headless --path . --script game/tests/verify_city_legacy_migrations.gd
+```
+
+The suite is now an explicit independent and coding CI gate. It checks original
+fixture hashes, progression and resource conservation, historical school-paid
+research and money, journal/calendar state, deterministic 1 vs 128 work-budget
+continuation, current writer/save-resume, rejection of damaged chronology
+and missing research authority, exact previous-generation preservation, and
+explicit corrupted-generation quarantine/recovery. It also tests an original
+pre-husbandry captured animal against the current complete authority and verifies
+its original exact encoded floating-point coordinates/bearing, upkeep and
+receipt replay. The evidence is a local Linux Godot 4.8 debug run, not a
+physical Android test or a guarantee of arbitrary unknown-schema migration.
+
+Final focused local gate: **1,833 checks, 0 failures** across all six historical
+writer fixtures; all five ordinary city states replay exactly with current
+writer hashes recorded in the machine evidence. The older original
+pre-research file was regenerated twice with identical SHA-256. Existing
+research 376/376, prior save recovery 55/55, livestock 182/182 (including
+the global cap and 600-day conservation run), raw-water 146/146, and all
+842 exhaustive production recipe fixtures passed. These are local results
+on the proposed Phase 3 patch; GitHub Actions is the separate final gate.

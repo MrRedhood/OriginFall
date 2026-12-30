@@ -101,7 +101,7 @@ func _virtual_ready()->bool:
 	hud_layout._map_button.text="World map"
 	hud_layout._queue_layout()
 	if world.virtual_contract()==VirtualCoordinates.CONTRACT:
-		hud_layout.enable_city_layout(_open_build_category,_city_status,_city_inventory,workshop.catalog)
+		hud_layout.enable_city_layout(_open_build_category,_city_status,_city_inventory,workshop.catalog,_city_inventory_revision)
 		if _choose_camp and workshop.camp==null:_starting_speed=1.0
 		recipe_book.enable_asset_group_icons()
 		profile_panel.enable_city_style()
@@ -118,7 +118,7 @@ func _virtual_ready()->bool:
 	virtual_regions=VirtualRegionState.new();virtual_regions.configure(world.world_seed,int(world.side_length_m)/VirtualCoordinates.REGION_M)
 	virtual_markers=VirtualMarkers.new();virtual_markers.name="VirtualStructureMarkers";add_child(virtual_markers)
 	virtual_markers.bind(world,workshop.construction)
-	virtual_benchmark=VirtualBenchmark.new();virtual_benchmark.bind(snapshot_metrics,set_render_window_km);add_child(virtual_benchmark)
+	virtual_benchmark=VirtualBenchmark.new();virtual_benchmark.bind(snapshot_metrics,set_render_window_km,_benchmark_context);add_child(virtual_benchmark)
 	_refresh_virtual_benchmark_visibility()
 	# Existing independent construction/stock owner stays authoritative.
 	return true
@@ -142,9 +142,21 @@ func _refresh_virtual_benchmark_visibility()->void:
 		if not want:virtual_benchmark.set_open(false)
 		virtual_benchmark.visible=want
 
+## Cheap observation context: checked every sampled process frame so speed,
+## graphics profile or render-window changes cannot silently mix workloads.
+func _benchmark_context()->Dictionary:
+	if not _is_virtual_world():return {}
+	var details_pending:=terrain_detail_pending.size()+(1 if chunk_worker!=null and job_detail_only else 0)
+	var ready:bool=camp_picker==null and not map_open and worker==null and details_pending==0 and living!=null and living.ready_for_life and living.focus_job==null and workshop!=null and workshop.ready and not chunks.is_empty()
+	return {"ready":ready,"world_seed":str(world.world_seed),"game_speed":living.game_speed if living!=null else 0.0,
+		"game_day":_current_game_day(),"calendar_target":living.calendar_target if living!=null else 0,
+		"quality":str(graphics_preferences.profile),"fps_cap":int(graphics_preferences.fps_cap),
+		"auto_quality":auto_graphics.enabled(),"render_window_km":render_window_km,"map_open":map_open}
+
 func snapshot_metrics()->Dictionary:
 	if not _is_virtual_world() or virtual_horizon==null:return {}
 	var report:Dictionary=virtual_horizon.metrics()
+	report.merge(_benchmark_context())
 	report["loaded_chunks"]=chunks.size()+int(report.coarse_loaded)
 	report["detailed_chunks"]=chunks.size()
 	report["detail_max_upload_msec"]=max_chunk_apply_ms
@@ -903,7 +915,10 @@ func _process(_delta:float)->void:
 	settler_refresh-=_delta
 	if worker==null and settler_view!=null and workshop!=null and workshop.ready and settler_refresh<=0:
 		settler_refresh=.35
-		settler_view.refresh(world,workshop.camp,workshop.construction,target,zoom,living.game_speed<=0,workshop.living_residents(),workshop.survival.workforce_residents() if workshop.survival!=null else null,workshop.search_walks)
+		# The survival owner supplies a render-only projection capped at the
+		# display budget; gameplay still uses its full authoritative roster.
+		var roster:Dictionary=workshop.survival.render_roster(SettlerView.V1_INSTANCE_CAP) if workshop.survival!=null else {}
+		settler_view.refresh(world,workshop.camp,workshop.construction,target,zoom,living.game_speed<=0,null,null,workshop.search_walks,roster)
 	_update_citizen_follow()
 	_update_vegetation_motion()
 	if worker!=null:
@@ -2154,6 +2169,12 @@ func _city_finance_view()->Dictionary:
 func _city_tax_rate(percent:int)->Dictionary:
 	if not _economy_settled():return {"ok":false,"reason":"Wait for completed simulation work"}
 	return _workshop_command({"api":1,"action":"set_origincoin_tax","percent":percent})
+
+# The stock owner increments its economy revision on actual inventory
+# changes and restoration. Include identity to invalidate across owners.
+func _city_inventory_revision()->String:
+	if workshop==null or not workshop.ready or workshop.production==null:return ""
+	return str(workshop.production.get_instance_id())+":"+str(workshop.production.economy_revision())
 
 func _city_inventory()->Dictionary:
 	if workshop==null or not workshop.ready:return {}

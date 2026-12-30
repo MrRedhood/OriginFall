@@ -168,7 +168,9 @@ func _verify_settlers()->void:
 	var actual:=0
 	for child in view.get_children():
 		if child is MultiMeshInstance3D:
-			actual+=child.multimesh.instance_count
+			var visible_count:int=child.multimesh.visible_instance_count
+			actual+=visible_count
+			ck(visible_count>0 and child.multimesh.instance_count>=visible_count and child.multimesh.instance_count<visible_count*4,"Actual crowd buffer capacity bounded by visible occupancy")
 			ck(child.multimesh.custom_aabb.has_volume(),"Actual static sector culling AABB")
 			var mesh:=child.multimesh.mesh as ArrayMesh
 			for j in mesh.get_surface_count():

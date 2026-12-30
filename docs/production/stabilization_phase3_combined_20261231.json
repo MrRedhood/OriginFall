@@ -1,0 +1,286 @@
+{
+  "legacy": [
+    {
+      "file": "game/tests/verify_frame_observation.gd",
+      "passed": true,
+      "explicit_checks": 17,
+      "marker": "FRAME_OBSERVATION checks=17 failures=0 display=headless intervals=902 elapsed=15.015871"
+    },
+    {
+      "file": "game/tests/verify_livestock_economy.gd",
+      "passed": true,
+      "explicit_checks": 182,
+      "marker": "LIVESTOCK_ECONOMY_QA checks=182 failures=0 days=600 pens=6 initial_animals=15 births=12 milk=197 eggs=505 wool=14 receipts=8965 forage_grown=6812 grazed=6812 milk_day=354 runtime_ms=14869 ecology_hash=d0097fb74e08c9d4650a53d3b973accac7cdbf8"
+    },
+    {
+      "file": "game/tests/verify_city_legacy_migrations.gd",
+      "passed": true,
+      "explicit_checks": 1833,
+      "marker": "CITY_LEGACY_MIGRATION_QA checks=1833 failures=0"
+    },
+    {
+      "file": "game/tests/verify_city_calendar_research.gd",
+      "passed": true,
+      "explicit_checks": 376,
+      "marker": "CITY_CALENDAR_RESEARCH_QA checks=376 failures=0 families=69 gated_buildings=103 points=2"
+    },
+    {
+      "file": "game/tests/verify_save_recovery.gd",
+      "passed": true,
+      "explicit_checks": 55,
+      "marker": "SAVE_RECOVERY_QA tested=55 errors=0 actual_tree=PLANT:20261227:50718072:40507732 actual_units=240 loose=10 first_sha=38295ba9dc66b023192b22084edc15d4292543faaf376f6932bae35dba13a31e second_sha=962be17c920635456d6a56c457a289f3c7bf8a6bee6f090"
+    },
+    {
+      "file": "game/tests/verify_city_stock_refresh_cache.gd",
+      "passed": true,
+      "explicit_checks": 25,
+      "marker": "CITY_STOCK_REFRESH_CACHE_QA checks=25 failures=0 resources=2581 iterations=400 uncached_usec=1364693 cached_usec=14863 uncached_snapshots=400 cached_snapshots=1 static_memory_bytes=330295985"
+    },
+    {
+      "file": "game/tests/verify_city_fast_calendar_budget.gd",
+      "passed": true,
+      "explicit_checks": 8,
+      "marker": "CITY_FAST_CALENDAR_BUDGET_QA checks=8 failures=0"
+    },
+    {
+      "file": "game/tests/verify_citizen_render_projection.gd",
+      "passed": true,
+      "explicit_checks": 37,
+      "marker": "CITIZEN_RENDER_PROJECTION_QA checks=37 failures=0"
+    },
+    {
+      "file": "game/tests/verify_real_camera_gestures.gd",
+      "passed": true,
+      "explicit_checks": 54,
+      "marker": "REAL_CAMERA_GESTURES checks=54 failures=0"
+    },
+    {
+      "file": "game/tests/benchmark_city_building_perf.gd",
+      "passed": true,
+      "explicit_checks": 111,
+      "marker": "CITY_BUILDING_PERFORMANCE_QA checks=111 failures=0 report={\"batch_work\":{\"submissions\":1,\"unchanged_skips\":240},\"batched\":48,\"benchmark_script_sha256\":\"abdc38e0cf21c3fa7bd9f66d4ad9307a6c35e59191cca6bb3167c553d5be0f1d\",\"buckets\":4,\"buildings"
+    },
+    {
+      "file": "tests/verify_world_hud_layout.gd",
+      "passed": true,
+      "explicit_checks": 751,
+      "marker": "WORLD HUD LAYOUT checks=751 failures=0 sizes=[{\"clock\":[503.0,546.0,188.0,48.0],\"construction\":[560.0,128.0,390.0,410.0],\"hud_bottom\":120.0,\"size\":[960,600]},{\"clock\":[755.714294433594,666.0,210.428588867188,48.0],\"construction\":[880.0,128."
+    },
+    {
+      "file": "game/tests/verify_city_playability.gd",
+      "passed": true,
+      "explicit_checks": 13577,
+      "marker": "CITY_PLAYABILITY_QA checks=13577 failures=0 counts={\"buildings\":{\"playable\":815,\"reference_only\":1545},\"recipes\":{\"playable\":742,\"reference_only\":100},\"research\":{\"playable\":87,\"reference_only\":6},\"resources\":{\"playable\":847,\"reference_only"
+    },
+    {
+      "file": "tests/verify_production.gd",
+      "passed": true,
+      "explicit_checks": null,
+      "marker": "PRODUCTION_QA: 2581 canonical resources; 842 recipes, 591.0 products, 0 dependency cycles; era/tech/station, finite stock, external receipts, construction escrow, bounded labor, pause/cancel, blocked capacity, deterministic partial save and"
+    },
+    {
+      "file": "game/tests/verify_virtual_game_entry.gd",
+      "passed": true,
+      "explicit_checks": 188,
+      "marker": "VIRTUAL_GAME_ENTRY_QA checks=188 failures=0 retained_detail_nodes=5 metrics={\"active_triangles\":66530,\"auto_quality\":false,\"background_regions\":{\"active_owned_regions\":1,\"addressable_regions\":22500,\"background_tick_usec\":11,\"coarse_regions\""
+    }
+  ],
+  "mobile": [
+    {
+      "file": "game/tests/verify_virtual_game_entry.gd",
+      "passed": true,
+      "explicit_checks": 243,
+      "marker": "VIRTUAL_GAME_ENTRY_QA checks=243 failures=0 retained_detail_nodes=5 metrics={\"active_triangles\":71259,\"auto_quality\":false,\"background_regions\":{\"active_owned_regions\":1,\"addressable_regions\":22500,\"background_tick_usec\":10,\"coarse_regions\""
+    },
+    {
+      "file": "game/tests/verify_v2_mobile_lod.gd",
+      "passed": true,
+      "explicit_checks": 1840,
+      "marker": "V2_MOBILE_LOD_QA checks=1840 failures=0 flora_models=313 compatible_R2=100 flora_before=59977 flora_after=51424 fauna_models=34 animated_R1=30 static_R1=4 fauna_before=61919 fauna_after=13118"
+    },
+    {
+      "file": "game/tests/verify_wild_seed_search.gd",
+      "passed": true,
+      "explicit_checks": 3170,
+      "marker": "WILD_SEED_SEARCH_QA checks=3170 failures=0 candidate_cells=2500 suitable=1299 discoveries=346 resource_types=40 quantity_variants=4 seed_differences=599"
+    },
+    {
+      "file": "game/tests/verify_v1_build_catalog.gd",
+      "passed": true,
+      "explicit_checks": 852,
+      "marker": "V1_BUILD_CATALOG_QA checks=852 failures=0"
+    },
+    {
+      "file": "game/tests/verify_colony_catalog.gd",
+      "passed": true,
+      "explicit_checks": 415,
+      "marker": "COLONY_BUILD_QA checks=415 failures=0"
+    },
+    {
+      "file": "game/tests/verify_city_playability.gd",
+      "passed": true,
+      "explicit_checks": 13577,
+      "marker": "CITY_PLAYABILITY_QA checks=13577 failures=0 counts={\"buildings\":{\"playable\":815,\"reference_only\":1545},\"recipes\":{\"playable\":742,\"reference_only\":100},\"research\":{\"playable\":87,\"reference_only\":6},\"resources\":{\"playable\":847,\"reference_only"
+    }
+  ],
+  "soak": {
+    "scope": "actual V1 staged Linux headless, 30 citizens, eight real shelter construction plans, finite labeled test stock, headless renderer counters intentionally unavailable",
+    "checks": 72,
+    "failures": 0,
+    "samples": [
+      {
+        "sample": {
+          "auto_quality": false,
+          "display_backend": "headless",
+          "duration_seconds": 15.009771,
+          "end_day": 2,
+          "fps_cap": 60,
+          "frames": 863,
+          "max_ms": 348.101,
+          "observed_process_hz": 57.4958805167647,
+          "os": "Linux",
+          "p50_ms": 16.618,
+          "p95_ms": 22.171,
+          "p99_ms": 30.743,
+          "physical_device_verified": false,
+          "quality": "low",
+          "renderer": "gl_compatibility",
+          "requested_seconds": 15.0,
+          "sample_cap_reached": false,
+          "sample_id": "9184139",
+          "schema": 1,
+          "speed": 1.0,
+          "start_day": 0,
+          "window_km": 12
+        },
+        "measured": {
+          "counter_samples": 26,
+          "sample_id": "9184139",
+          "sampled_peaks": {
+            "active_citizens": 30.0,
+            "active_triangles": 251843.0,
+            "allocated_citizen_actors": 30.0,
+            "allocated_citizen_r0": 4.0,
+            "allocated_citizen_triangles": 21399.0,
+            "background_tick_usec": 13.0,
+            "citizen_r0": 4.0,
+            "citizen_r1": 26.0,
+            "citizen_r2": 0.0,
+            "detailed_chunks": 25.0,
+            "draw_calls": null,
+            "engine_static_bytes": 357970637.0,
+            "engine_static_peak_bytes": 359862162.0,
+            "fps": null,
+            "loaded_chunks": 61.0,
+            "reported_vram_bytes": null,
+            "submitted_primitives": null
+          },
+          "schema": 1
+        }
+      },
+      {
+        "sample": {
+          "auto_quality": false,
+          "display_backend": "headless",
+          "duration_seconds": 15.016032,
+          "end_day": 21,
+          "fps_cap": 60,
+          "frames": 765,
+          "max_ms": 283.27,
+          "observed_process_hz": 50.9455493968047,
+          "os": "Linux",
+          "p50_ms": 16.719,
+          "p95_ms": 24.103,
+          "p99_ms": 224.987,
+          "physical_device_verified": false,
+          "quality": "low",
+          "renderer": "gl_compatibility",
+          "requested_seconds": 15.0,
+          "sample_cap_reached": false,
+          "sample_id": "24231677",
+          "schema": 1,
+          "speed": 8.0,
+          "start_day": 2,
+          "window_km": 12
+        },
+        "measured": {
+          "counter_samples": 25,
+          "sample_id": "24231677",
+          "sampled_peaks": {
+            "active_citizens": 30.0,
+            "active_triangles": 255385.0,
+            "allocated_citizen_actors": 31.0,
+            "allocated_citizen_r0": 5.0,
+            "allocated_citizen_triangles": 23496.0,
+            "background_tick_usec": 128.0,
+            "citizen_r0": 4.0,
+            "citizen_r1": 26.0,
+            "citizen_r2": 0.0,
+            "detailed_chunks": 25.0,
+            "draw_calls": null,
+            "engine_static_bytes": 358056829.0,
+            "engine_static_peak_bytes": 374645025.0,
+            "fps": null,
+            "loaded_chunks": 61.0,
+            "reported_vram_bytes": null,
+            "submitted_primitives": null
+          },
+          "schema": 1
+        }
+      },
+      {
+        "sample": {
+          "auto_quality": false,
+          "display_backend": "headless",
+          "duration_seconds": 15.012945,
+          "end_day": 56,
+          "fps_cap": 60,
+          "frames": 888,
+          "max_ms": 125.888,
+          "observed_process_hz": 59.1489544523077,
+          "os": "Linux",
+          "p50_ms": 16.656,
+          "p95_ms": 25.051,
+          "p99_ms": 30.684,
+          "physical_device_verified": false,
+          "quality": "low",
+          "renderer": "gl_compatibility",
+          "requested_seconds": 15.0,
+          "sample_cap_reached": false,
+          "sample_id": "39285349",
+          "schema": 1,
+          "speed": 120.0,
+          "start_day": 21,
+          "window_km": 12
+        },
+        "measured": {
+          "counter_samples": 28,
+          "sample_id": "39285349",
+          "sampled_peaks": {
+            "active_citizens": 30.0,
+            "active_triangles": 254929.0,
+            "allocated_citizen_actors": 30.0,
+            "allocated_citizen_r0": 4.0,
+            "allocated_citizen_triangles": 21397.0,
+            "background_tick_usec": 151.0,
+            "citizen_r0": 4.0,
+            "citizen_r1": 26.0,
+            "citizen_r2": 0.0,
+            "detailed_chunks": 25.0,
+            "draw_calls": null,
+            "engine_static_bytes": 357382439.0,
+            "engine_static_peak_bytes": 374645025.0,
+            "fps": null,
+            "loaded_chunks": 61.0,
+            "reported_vram_bytes": null,
+            "submitted_primitives": null
+          },
+          "schema": 1
+        }
+      }
+    ]
+  },
+  "physical_android_verified": false,
+  "baseline": "5cf90050e52ab44e26d73dfa2b6a60f0eb43076d",
+  "ci_required_independent_suites": 298
+}

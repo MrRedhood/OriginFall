@@ -340,6 +340,20 @@ func _present(delta:float)->void:
 		if not desired.has(id):presenter.remove_entity(id);displays.erase(id);display_tracks.erase(id);_visual_receipts.erase(id)
 	placed_animals=displays.size()
 
+# Automatic fast-forward is presentation-frame budgeted. Additional
+# deterministic ecology work slices never cross the requested day or bypass
+# the connected workshop gate. Slow frames retain the original single slice.
+const CITY_FAST_SLICE_WORK:=48
+const CITY_FAST_WORK_USEC:=2500
+func _advance_automatic_city_day(target_day:int,delta:float)->void:
+	var slices:=1
+	if game_speed>=8.0 and delta<=.025:
+		slices=4 if game_speed>=30.0 else 2
+	var start:=Time.get_ticks_usec()
+	for i in slices:
+		var step:Dictionary=ecology.advance_days(target_day,CITY_FAST_SLICE_WORK)
+		if int(step.get("remaining",0))<=0 or Time.get_ticks_usec()-start>=CITY_FAST_WORK_USEC:break
+
 func _process(delta:float)->void:
 	visual_seconds+=delta
 	var city_clock:bool=world!=null and world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2"
@@ -379,10 +393,10 @@ func _process(delta:float)->void:
 		if not ecology.pending.is_empty():
 			ecology.advance_to(ecology.tick+1,24)
 		elif ecology.fast_day>0:
-			ecology.advance_days(completed_day+1,48)
+			_advance_automatic_city_day(completed_day+1,delta)
 		elif game_speed>0.0 and city_calendar_credit+0.000001>=SettlementCalendar.day_seconds(completed_day):
 			city_calendar_credit=maxf(0.0,city_calendar_credit-SettlementCalendar.day_seconds(completed_day))
-			ecology.advance_days(completed_day+1,48)
+			_advance_automatic_city_day(completed_day+1,delta)
 	else:
 		time_debt+=delta*game_speed
 		var due:=floori(time_debt/Ecology.TICK_SECONDS)

@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "source_commit": "5cf90050e52ab44e26d73dfa2b6a60f0eb43076d",
+  "phase2_gate": "passed",
+  "scope": "Verified candidate on existing stabilization branch then main fast-forward; emulator startup performance not physical device FPS.",
+  "workflows": [
+    {
+      "name": "coding and complete independent",
+      "run_id": 52808091615,
+      "result": "success"
+    },
+    {
+      "name": "V1 Android core export and runtime",
+      "run_id": 52808091698,
+      "result": "success"
+    },
+    {
+      "name": "Android developer preview and runtime",
+      "run_id": 52808091697,
+      "result": "success"
+    },
+    {
+      "name": "integrated Android",
+      "run_id": 52808091733,
+      "result": "success"
+    },
+    {
+      "name": "host integration",
+      "run_id": 52808091628,
+      "result": "success"
+    },
+    {
+      "name": "character models and animation",
+      "run_id": 52808091714,
+      "result": "success"
+    }
+  ],
+  "independent": {
+    "artifact": {
+      "id": 18266783241,
+      "sha256": "6d47bb9515cce5e391c129abdc156cc357e834de98e18227ab92902927c44297"
+    },
+    "suites": 293,
+    "counts": {
+      "pass": 293
+    },
+    "unclassified_scripts": [],
+    "missing_scripts": [],
+    "selected_evidence": [
+      {
+        "script": "game/tests/verify_city_playability.gd",
+        "status": "pass",
+        "elapsed_seconds": 3.724,
+        "log_sha256": "96f6060439b24a29057b9f090fa5868aa9d326c2bac148fc19fde3473af752aa",
+        "result": "CITY_PLAYABILITY_QA checks=13577 failures=0 counts={\"buildings\":{\"playable\":815,\"reference_only\":1545},\"recipes\":{\"playable\":742,\"reference_only\":100},\"research\":{\"playable\":87,\"reference_only\":6},\"resources\":{\"playable\":847,\"reference_only\":1734},\"technology_tokens\":{\"playable\":27,\"reference_only\":11}} source_chain=610 manifest_sha256=8fe8b1cd5c1200c29bc22ffb887b7e7f5740ef772da1a3f5e29dd6d49d5932f1"
+      },
+      {
+        "script": "game/tests/verify_complete_asset_guide.gd",
+        "status": "pass",
+        "elapsed_seconds": 11.245,
+        "log_sha256": "5dafb4168b9a7ea51857a56ec08b3aa4e0687c8a32bd13f06ed182284bc5bf88",
+        "result": "COMPLETE_ASSET_GUIDE_QA checks=13858 failures=0 profiles=4275 citizens=138"
+      },
+      {
+        "script": "game/tests/verify_v2_mobile_lod.gd",
+        "status": "pass",
+        "elapsed_seconds": 2.119,
+        "log_sha256": "568052e9fd7ccc58990e656d42119ebeca4357798771bea45aa0384f5caa7c7c",
+        "result": "V2_MOBILE_LOD_QA checks=1840 failures=0 flora_models=313 compatible_R2=100 flora_before=59977 flora_after=51424 fauna_models=34 animated_R1=30 static_R1=4 fauna_before=61919 fauna_after=13118"
+      },
+      {
+        "script": "game/tests/verify_livestock_economy.gd",
+        "status": "pass",
+        "elapsed_seconds": 14.603,
+        "log_sha256": "75888f2fb599e96e1b19f149efb1f537dab6dc45beb58fc0b19c87e73ce56a74",
+        "result": "LIVESTOCK_ECONOMY_QA checks=179 failures=0 days=600 pens=6 initial_animals=15 births=12 milk=197 eggs=505 wool=14 receipts=8965 forage_grown=6812 grazed=6812 milk_day=354 runtime_ms=11768 ecology_hash=d0097fb74e08c9d4650a53d3b973accac7cdbf86766eeb6935aaa4b5a5a52020"
+      },
+      {
+        "script": "game/tests/verify_real_camera_gestures.gd",
+        "status": "pass",
+        "elapsed_seconds": 8.938,
+        "log_sha256": "deb935efb5ed8789a8c513ffa647e48ef3c8e8b31987369fc24407747bb4d9d7",
+        "result": "REAL_CAMERA_GESTURES checks=54 failures=0"
+      }
+    ]
+  },
+  "v1_build": {
+    "artifact": {
+      "id": 18265234107,
+      "sha256": "89ab30d64ad1f34a50979c9c97964784dffcdcd6a72ac623a7c7d2b2e283faa2"
+    },
+    "asset_packs": 174,
+    "raw_glb_bytes": 221781168,
+    "verified_git_blobs": 669,
+    "runtime_data_bytes": 15196053,
+    "texture_count": 462,
+    "texture_caps_exceeded": 0,
+    "raw_rgba8_equivalent_with_mips": 645775968,
+    "actual_etc2_ctex_bytes": 89495472,
+    "arm64_debug_apk_bytes": 201854890,
+    "arm64_debug_apk_sha256": "4e1615d25479dc28620ee6308f1a1afb48f1f53670c762670e51af9d7e518695"
+  },
+  "v1_runtime": [
+    {
+      "artifact": {
+        "id": 18265399446,
+        "sha256": "4c0fd471c7b8da6cfbb39a0d15ba838ad07ee3a94e37430ac69afb26fade9a90"
+      },
+      "api": 24,
+      "abi": "x86_64",
+      "translated": false,
+      "physical_android": false,
+      "elapsed_ms": 27639,
+      "pss_kib": 446723,
+      "startup_p95_process_frame_ms": 105.0,
+      "static_memory_peak_bytes": 273755155,
+      "world_size_km": [
+        1500,
+        1500
+      ],
+      "render_window_km": 12,
+      "loaded_detailed_chunks": 25,
+      "loaded_coarse_sectors": 36,
+      "apk_sha256": "6904c263f79103b2b03283fc9b97cc64887afb8c572e47de428e30d1d61bd9a7",
+      "scope": "Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred"
+    },
+    {
+      "artifact": {
+        "id": 18265596738,
+        "sha256": "6a9598088f676dccc3664b3d1f25957971e1c392254d7425550a6790c27ad25a"
+      },
+      "api": 30,
+      "abi": "x86_64",
+      "translated": false,
+      "physical_android": false,
+      "elapsed_ms": 19777,
+      "pss_kib": 580489,
+      "startup_p95_process_frame_ms": 57.0,
+      "static_memory_peak_bytes": 274760138,
+      "world_size_km": [
+        1500,
+        1500
+      ],
+      "render_window_km": 12,
+      "loaded_detailed_chunks": 25,
+      "loaded_coarse_sectors": 36,
+      "apk_sha256": "6904c263f79103b2b03283fc9b97cc64887afb8c572e47de428e30d1d61bd9a7",
+      "scope": "Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred"
+    },
+    {
+      "artifact": {
+        "id": 18266606014,
+        "sha256": "14d046f2a3eda5afe272a4e394fe53dacab57a839c7f8d0bedd444c9b30d0006"
+      },
+      "api": 30,
+      "abi": "armeabi-v7a",
+      "translated": true,
+      "physical_android": false,
+      "elapsed_ms": 51402,
+      "pss_kib": 653568,
+      "startup_p95_process_frame_ms": 74.0,
+      "static_memory_peak_bytes": 214418191,
+      "world_size_km": [
+        1500,
+        1500
+      ],
+      "render_window_km": 12,
+      "loaded_detailed_chunks": 25,
+      "loaded_coarse_sectors": 36,
+      "apk_sha256": "68e81fecd6c6fa09d2689b77ff74ff5b31ee3a880e9a8e3333ae8b0fecd7c4fa",
+      "scope": "Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred"
+    },
+    {
+      "artifact": {
+        "id": 18264794323,
+        "sha256": "9211b32c466248c3f62ea6187a76896d5a5f289ce0a22b98b2cdbd0bfafbbbfd"
+      },
+      "api": 35,
+      "abi": "arm64-v8a",
+      "translated": true,
+      "physical_android": false,
+      "elapsed_ms": 46362,
+      "pss_kib": 816135,
+      "startup_p95_process_frame_ms": 62.0,
+      "static_memory_peak_bytes": 270254909,
+      "world_size_km": [
+        1500,
+        1500
+      ],
+      "render_window_km": 12,
+      "loaded_detailed_chunks": 25,
+      "loaded_coarse_sectors": 36,
+      "apk_sha256": "4e1615d25479dc28620ee6308f1a1afb48f1f53670c762670e51af9d7e518695",
+      "scope": "Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred"
+    }
+  ],
+  "android_runtime_matrix_counts": {
+    "v1_passed": 4,
+    "developer_passed": 4,
+    "integrated_passed": 3
+  },
+  "physical_device_status": "not tested"
+}

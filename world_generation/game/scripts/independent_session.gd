@@ -1361,6 +1361,25 @@ func _cross_owner_valid(data:Dictionary,water:Dictionary,cultivated,farmed=null,
 		if not str(id).begins_with("build:") and not str(id).begins_with("production:BUILDJOB-") and not str(id).begins_with("cultivate:") and not str(id).begins_with("cache:"):return false
 	return true
 
+# Only the original V2 release predates the research/HUD authority.
+# Reconstruct its automatically granted era skills from the two validated
+# historical catalogs, never from technologies introduced by later releases.
+const PRE_RESEARCH_BUILDINGS:="67c36189aed304cc4155aa75d3d7bbacdaf91562642f647503ddc3cfa764a823"
+const PRE_RESEARCH_PRODUCTION:="2c1c439d558f8d8ba4aa3d221a9836383c6226af91d9a23fc21fcfb3f91f4df9"
+func _pre_research_skills(data:Dictionary,owner,settlement)->Array:
+	if data.has("research") or data.has("citizen_survival") or data.has("citizen_money") or data.get("view",{}).has("city_journal") or data.get("view",{}).has("city_calendar_credit"):return []
+	if data.construction.get("catalog_fingerprint")!=PRE_RESEARCH_BUILDINGS or data.production.get("catalog_digest")!=PRE_RESEARCH_PRODUCTION:return []
+	var historic:Dictionary=owner._predecessor_definition_ids(PRE_RESEARCH_BUILDINGS)
+	if historic.is_empty() or not catalog.accepts_save_digest(PRE_RESEARCH_PRODUCTION):return []
+	var skills:Array=TECHS.duplicate()
+	for definition in owner.definitions():
+		if not historic.has(definition.id) or owner.ERA_ORDER.find(Camp.required(definition,owner.ERA_ORDER))>settlement.rank:continue
+		for technology in definition.techs:
+			if technology not in skills:skills.append(technology)
+	for recipe in catalog.list_recipes(settlement.era):
+		if catalog.save_recipe_allowed(PRE_RESEARCH_PRODUCTION,recipe.id) and recipe.tech not in skills:skills.append(recipe.tech)
+	return skills
+
 func _restore_validated(data:Dictionary)->Dictionary:
 	# Validate all components in fresh owners before changing any live state.
 	if not ready or _payload_flora_revision(data,int(world.world_seed))!=world.flora_revision() or data.get("atlas")!=world.atlas_hash() or data.get("environment")!=world.environment_hash():return {}
@@ -1636,6 +1655,10 @@ func _restore_validated(data:Dictionary)->Dictionary:
 		next_money=CityMoney.new(world,next_construction)
 		if not next_money.restore(data.get("citizen_money",{}),next_construction.current_day(),next_survival,next_careers,next_safety,next_market):return {}
 	elif data.has("citizen_money"):return {}
+	# Restore only proved old delivery identities on a settled calendar.
+	# The new owner starts here with no historical feed or product receipts.
+	if not data.ecology.has("managed_livestock"):
+		next_ecology.husbandry.reconcile_legacy_boundary(next_construction.current_day(),next_ecology,next_construction,next_stock)
 	if not next_ecology.husbandry.validate_owners(next_construction,next_ecology,data.production,next_construction.current_day(),next_survival):return {}
 	if not _cross_owner_valid(data,next_water.snapshot(),next_cultivation,next_farms,next_survival,next_safety,next_construction.expected_demolition_external_ids(),next_civic,next_haul,next_raw_tanks,next_lighting,next_hygiene,next_market,next_ecology.husbandry):return {}
 	if Tiles.enabled(world) and next_camp!=null and not data.ecology.has("citizen_hunting"):
@@ -1644,7 +1667,13 @@ func _restore_validated(data:Dictionary)->Dictionary:
 	var next_research=null
 	if world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2" and not _development_fixture:
 		next_research=Research.new();next_research.bind(next_construction,catalog,TECHS)
-		if next_camp!=null and not next_research.restore(data.get("research"),next_construction.current_day(),next_camp.rank,next_camp.skills):return {}
+		if next_camp!=null:
+			var historical_skills:Array=next_camp.skills
+			if not data.has("research"):
+				historical_skills=_pre_research_skills(data,next_construction,next_camp)
+				if historical_skills.is_empty():return {}
+			elif data.research==null:return {}
+			if not next_research.restore(data.get("research"),next_construction.current_day(),next_camp.rank,historical_skills):return {}
 		if next_camp==null and data.has("research"):return {}
 		if next_camp!=null:
 			for record in next_construction.list_instances(true):

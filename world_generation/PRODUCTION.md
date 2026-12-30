@@ -35,3 +35,50 @@ Actual Godot 4.8 headless QA:
 The expanded catalog includes all 11 canonical eras, including Iron-era civilian finishing from already-supplied pig iron, Medieval decorative pigment/aromatic stock and modern civilian prototype component inventory batches. These are game abstractions with no smelting conditions, chemical processing, medicinal instructions or electronic design. 38 alternate industrial recipes use exact checked priority stations for sugar, spices, jam, pasta, dairy, coffee, chocolate, packaging, steel and civilian board assembly. Their product IDs are not duplicated, and construction must authorize an actual completed matching station. The exact catalog digest changes when adding definitions; old catalogs require explicit migration rather than silent loading under changed recipe rules.
 
 The local core is connected to the actual independent preview; see INDEPENDENT_GAMEPLAY.md, NATURAL_GATHERING.md, LOOSE_SOURCES.md and CONSTRUCTION.md for UI, finite natural receipts, staged exteriors and the synchronized game-day/save contract. No native OriginAI integration.
+
+### Verified global receipt ceiling and long-era blocker (2026-12-31)
+
+The existing 100,000 global receipt cap covers external receipts and both
+held/consumed/released reservations. The 50,000 job cap and 50,000 managed
+livestock daily pen-history cap are separate. A host-only deterministic
+benchmark used 50,000 actual acquisition / consumed-reservation pairs,
+conserving one remaining stock unit. At the cap, both a new otherwise-valid
+credit and a new otherwise-stocked reservation were refused without mutating
+stock; audit and restore still passed. A two-receipt atomic rainwater
+acquisition also refused with one receipt slot remaining. Both single-receipt
+credit/reservation and two-receipt raw-water paths now give explicit receipt
+limit messages, while ordinary duplicate IDs retain their distinct errors.
+Reproduction:
+
+```sh
+godot --headless --path . --script tools/benchmark_city_receipts.gd
+```
+
+On the Linux Godot 4.8 debug host: 100,000 receipt rows; 8,278,032-byte production
+snapshot; 105,760,740-byte increase in engine static memory for the live
+ledger; append 1,170 ms, audit 128 ms, serialize 1,352 ms, parse 389 ms,
+restore+audit 1,226 ms; process peak RSS 600,168 KiB. These are isolated
+stock-owner measurements, not whole-settlement or physical-device performance.
+The exact machine result is recorded alongside migration evidence.
+
+The cap remains a material **long-era simulation blocker**:
+- An illustrative single acquisition and one consumption reservation per game
+  day already consumes 100,000 receipts in 50,000 days, about 137 years using
+  the established 365-day research year, before other construction/work.
+- Six continually accounting pens exhaust their 50,000 daily pen-history
+  rows after about 8,333 days (~22.8 game years). The existing six-pen 600-day
+  regression observed 8,965 actual receipts; maintaining that example's
+  receipt rate would hit 100,000 in ~6,693 days (~18.3 years). This is a
+  rate extrapolation, not a tested 18-year inhabited city or guaranteed
+  minimum/maximum horizon.
+- The 250-year no-school research fallback therefore cannot be certified on
+  arbitrary active, productive cities yet. Raising a cap alone would grow
+  memory and save size; dropping receipts would invalidate historical
+  ownership and idempotency.
+
+No destructive compaction was added. A safely versioned replacement needs
+authoritative checkpoint balances, durable stable receipt/job identity
+tombstones or equivalent replay protection, auditable source/owner histories
+for construction, utilities, citizens, ecology, farms and husbandry, and a
+tested migration plus corruption/resume/conservation proof. Until then retain
+the exact bounded record caps and explicit transaction refusal.

@@ -47,7 +47,9 @@ var _dispatch:Callable
 var _ready_ui:=false
 var _defs:Array=[]
 var _all_defs:Array=[]
+var _definitions_scope:=-1
 var _playability_cache:Dictionary={}
+var _playable_count:=0
 var _building_search:LineEdit
 var _role_picker:OptionButton
 var _results_label:Label
@@ -194,7 +196,8 @@ func bind(authority,production,context_provider:Callable,command_dispatch:Callab
 		if _route_strip_panel!=null:_route_strip_panel.clear(false)
 		_material_definition="";_current_material_plan=MaterialPlans.STANDARD
 		_supply_id=""
-		_playability_cache.clear()
+		_playability_cache.clear();_playable_count=0
+		_all_defs=[];_definitions_scope=-1
 	_authority=authority;_production=production;_context=context_provider;_production_view=production_view
 	_binding_revision=next_revision
 	_dispatch=command_dispatch if command_dispatch.is_valid() else Callable(authority,"execute_command")
@@ -224,7 +227,7 @@ func _reject_binding()->bool:
 	if is_instance_valid(_supply_box):
 		_supply_box.hide();_supply_picker.clear();_supply_detail.text="";_supply_summary.text="";_supply_guide.disabled=true
 	_authority=null;_production=null;_production_view=null;_context=Callable();_dispatch=Callable();_binding_revision=-1
-	_defs=[];_all_defs=[];_playability_cache.clear();_instances=[];_recipes=[];_jobs=[];_stock_rows=[];_clearance_rows=[]
+	_defs=[];_all_defs=[];_definitions_scope=-1;_playability_cache.clear();_playable_count=0;_instances=[];_recipes=[];_jobs=[];_stock_rows=[];_clearance_rows=[]
 	_current_def="";_current_instance="";_current_recipe="";_current_job="";_material_definition="";_current_material_plan=MaterialPlans.STANDARD;_material_rows=[];_selected_stock_id="";_selected_clearance="";_site_boundary_wait=false
 	_forget_review();_preview_cancelled=false
 	if _route_strip_panel!=null:_route_strip_panel.clear(false);_route_strip_panel.hide()
@@ -511,13 +514,20 @@ func _resources(req:Dictionary,include_available:bool=false)->String:
 func refresh()->void:
 	if not _ready_ui or not _guard_binding():return
 	var current:=_ctx()
-	_all_defs=_authority.definitions()
-	if current.get("camp",false):
-		for def in _all_defs:
-			def.era=preload("res://game/scripts/settler_camp.gd").required(def,_authority.ERA_ORDER)
+	var scope:=int(bool(current.get("camp",false)))
+	# The verified local owner's catalog is immutable for its binding epoch.
+	# Keep one private copy, rebuilt on binding/camp transition. External
+	# duck-typed owners retain their historical fresh-snapshot behavior.
+	var local_catalog:bool=_binding_revision>=0 and _authority.has_method("matches_view_production")
+	if _definitions_scope!=scope or not local_catalog:
+		if not local_catalog:_playability_cache.clear();_playable_count=0
+		_all_defs=_authority.definitions();_definitions_scope=scope
+		if scope==1:
+			for def in _all_defs:
+				def.era=preload("res://game/scripts/settler_camp.gd").required(def,_authority.ERA_ORDER)
 	_refresh_definitions(false)
-	_instances=_authority.list_instances()
-	var ii:=_fill(_instance_picker,_instances,_current_instance,func(b):return str(b.id)+" • "+str(_authority.definition(str(b.definition_id)).name),"No placed buildings")
+	_instances=_authority.building_choice_rows() if _authority.has_method("building_choice_rows") else _authority.list_instances()
+	var ii:=_fill(_instance_picker,_instances,_current_instance,func(b):return str(b.id)+" • "+str(b.name if b.has("name") else _authority.definition(str(b.definition_id)).name),"No placed buildings")
 	_current_instance=str(_instances[ii].id) if ii>=0 else ""
 	_refresh_site()
 	_refresh_instance()
@@ -536,7 +546,9 @@ func refresh()->void:
 # every search keystroke would add unnecessary allocations on Android.
 func _plan_evidence(d:Dictionary)->Dictionary:
 	var id:=str(d.id)
-	if not _playability_cache.has(id):_playability_cache[id]=Playability.building(d,_production.catalog,_authority)
+	if not _playability_cache.has(id):
+		_playability_cache[id]=Playability.building(d,_production.catalog,_authority)
+		if _playability_cache[id].status==Playability.PLAYABLE:_playable_count+=1
 	return _playability_cache[id]
 
 func _refresh_definitions(changed:bool)->void:
@@ -558,8 +570,7 @@ func _refresh_definitions(changed:bool)->void:
 		if (role.is_empty() or str(d.get("role",""))==role) and (query.is_empty() or keywords.contains(query)):_defs.append(d)
 	_results_label.text="%d of %d blueprints"%[_defs.size(),_all_defs.size()]
 	if bool(access.get("research_enabled",false)):
-		var playable:int=_playability_cache.values().filter(func(e):return e.status==Playability.PLAYABLE).size()
-		_results_label.text="%d of %d playable plans"%[_defs.size(),playable]
+		_results_label.text="%d of %d playable plans"%[_defs.size(),_playable_count]
 	var old:=_current_def
 	var di:=_fill(_def_picker,_defs,_current_def,func(d):return str(d.name)+" • "+str(d.era),"No matching blueprints")
 	_current_def=str(_defs[di].id) if di>=0 else ""

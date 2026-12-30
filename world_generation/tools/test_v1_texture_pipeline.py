@@ -5,6 +5,8 @@ import copy
 import hashlib
 import io
 import json
+import os
+import time
 from pathlib import Path
 import struct
 import tempfile
@@ -15,7 +17,7 @@ from audit_runtime_glb_textures import (AuditError, inspect_glb, reconstruct_spl
                                         image_info, read_glb)
 from prepare_v1_glb_textures import transform_file,sha256
 from prepare_v1_icon_atlases import repack_oversize
-from optimize_preview_texture_imports import entries
+from optimize_preview_texture_imports import entries,write_import_options
 from v1_stage_contract import selected_assets,source_path
 from stage_android_preview import source_paths
 
@@ -67,6 +69,18 @@ class TexturePipelineTests(unittest.TestCase):
 
     def tearDown(self):
         self.tmp.cleanup()
+
+    def test_import_options_invalidate_same_second_timestamp(self):
+        sidecar=self.root/"texture.png.import"
+        sidecar.write_text("compress/mode=0\n")
+        # Simulate the previous integer-second cached import even if the
+        # following write completes immediately (or wall clock is behind).
+        past_write=int(time.time())+60
+        os.utime(sidecar,ns=(past_write*1_000_000_000,past_write*1_000_000_000))
+        write_import_options(sidecar,"compress/mode=2\n")
+        self.assertEqual(sidecar.read_text(),"compress/mode=2\n")
+        self.assertGreater(sidecar.stat().st_mtime_ns//1_000_000_000,past_write)
+
 
     def test_embedded_roles_caps_and_derivative_geometry(self):
         raw=glb([png("RGB",(512,512),(1,2,3)),png("RGBA",(512,512),(10,20,30,128)),
