@@ -46,6 +46,8 @@ var search:LineEdit
 var grid:Control
 var matches:Array=[]
 var exteriors:Array=[]
+var _unplanned:Array=[]
+var _unplanned_owner:=0
 var exterior_profiles
 var stride:Vector2
 var columns:=0
@@ -160,7 +162,7 @@ func configure(parent:Control,owner:Control)->void:
 	all_plans=_button(bar,"All plans",func():
 		if _valid_owner():_refresh_access(true))
 	all_plans.toggle_mode=true
-	all_plans.tooltip_text="Include locked plans after available buildings"
+	all_plans.tooltip_text="Show locked plans. The All category also includes view-only designs."
 	all_plans.hide()
 	search=LineEdit.new();search.placeholder_text="Find a building";search.clear_button_enabled=true
 	search.size_flags_horizontal=SIZE_EXPAND_FILL;bar.add_child(search)
@@ -294,6 +296,7 @@ func _show_window()->void:
 		_active_tiles[i]=tile
 
 func _picture(d:Dictionary)->Texture2D:
+	if d.get("reference_card",false):return Art.icon("All")
 	var picture:=Art.v1_picture(d.id) if _v1_mode else (Art.exterior(d.cell) if d.has("cell") else Art.picture(d.id))
 	return picture if picture!=null else Art.icon(Art.category(d))
 
@@ -453,6 +456,17 @@ func open_category(key:String)->void:
 func _filter(key:String)->void:
 	group=key;_populate()
 
+func _load_remaining_exteriors()->void:
+	if exterior_profiles==null or _unplanned_owner==owner_id:return
+	_unplanned.clear()
+	var existing:Dictionary={}
+	for plan in _catalog_entries:existing[plan.id]=true
+	for row in exterior_profiles.reference_rows():
+		var id:String=row[0]
+		if existing.has(id) or id.get_slice("-",0) not in ["BLD","PBL","INF","LGT","WTR","HUT"]:continue
+		_unplanned.append({"id":id,"name":row[1],"gallery_group":row[2],"era":row[3],"cell":-1,"reference_card":true,"keywords":(" ".join(row)).to_lower()})
+	_unplanned_owner=owner_id
+
 func _populate()->void:
 	_clear_tiles()
 	matches.clear()
@@ -469,6 +483,12 @@ func _populate()->void:
 		if not query.is_empty() and not words.to_lower().contains(query):continue
 		if d.id==selection.get("id",""):chosen=matches.size()
 		matches.append(d)
+	if all_plans.visible and all_plans.button_pressed and group=="All":
+		_load_remaining_exteriors()
+		for record in _unplanned:
+			if not query.is_empty() and not record.keywords.contains(query):continue
+			if record.id==selection.get("id",""):chosen=matches.size()
+			matches.append(record)
 	for d in exteriors:
 		if _v1_mode:break
 		if group!="All" and group!=d.gallery_group:continue
@@ -508,7 +528,7 @@ func _select(index:int)->void:
 		if exterior_profiles!=null:
 			var profile:Dictionary=exterior_profiles.definition(selection.id)
 			if not profile.get("description","").is_empty():details.append(profile.description)
-		details.append("Exterior preview. No construction plan available.")
+		details.append("Design reference. No construction plan available." if selection.get("reference_card",false) else "Exterior preview. No construction plan available.")
 		info.text="\n".join(details)
 		return
 	preview.text="Survey range" if selection.survey_only else "Preview site"
