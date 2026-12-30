@@ -1,0 +1,16 @@
+{
+  "id": "HUT-000101",
+  "tier": "R0",
+  "triangles": 2276,
+  "dimensions_blender_m": [
+    0.6754671,
+    0.649175,
+    0.8842369
+  ],
+  "source_sha256": "d51c26bc0eccce3e11b77b00e0f9011dcf83eeb9be1cb2ec2fe2ab7a0e133912",
+  "texture_cap": 512,
+  "exterior_only": true,
+  "parts": 1,
+  "physical_basket_count": 0,
+  "bytes": 1362252
+}

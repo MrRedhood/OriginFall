@@ -1,0 +1,15 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+BLD-000021 R0 triangles=20236 mesh_groups=1
+BLD-000021 R1 triangles=8448 mesh_groups=1
+BLD-000021 R2 triangles=2432 mesh_groups=1
+BLD-000118 R0 triangles=13332 mesh_groups=1
+BLD-000118 R1 triangles=4356 mesh_groups=1
+BLD-000118 R2 triangles=1320 mesh_groups=1
+HUT-000101 R0 triangles=2276 mesh_groups=1
+HUT-000101 R1 triangles=1268 mesh_groups=1
+HUT-000101 R2 triangles=652 mesh_groups=1
+VEH-000004 R0 triangles=4692 mesh_groups=1
+VEH-000004 R1 triangles=1788 mesh_groups=1
+VEH-000004 R2 triangles=284 mesh_groups=1
+STORAGE_GODOT_QA 273 checks failures=0

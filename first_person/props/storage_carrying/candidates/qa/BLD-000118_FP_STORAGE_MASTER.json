@@ -1,0 +1,15 @@
+{
+  "id": "BLD-000118",
+  "tier": "MASTER",
+  "triangles": 53000,
+  "dimensions_blender_m": [
+    4.4788084,
+    4.4793711,
+    3.2045081
+  ],
+  "source_sha256": "4f1be59c7a60430538f187d9f30b29f613ef0c2b5e505808633dea6d4b0c502f",
+  "texture_cap": 1024,
+  "exterior_only": true,
+  "parts": 713,
+  "physical_basket_count": 4
+}
