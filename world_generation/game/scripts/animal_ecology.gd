@@ -646,6 +646,7 @@ func _move(a:Dictionary,pr:Dictionary,bearing:float,fast:bool,action:String,max_
 		var p:Array=world.geodesic(a.lat,a.lon,dist*sin(b),dist*cos(b))
 		var mid:Array=world.geodesic(a.lat,a.lon,dist*.5*sin(b),dist*.5*cos(b))
 		if not _domain_ok(pr,world.sample(p[0],p[1],180+tick/DAY_TICKS)) or not _domain_ok(pr,world.sample(mid[0],mid[1],180+tick/DAY_TICKS)):continue
+		if str(a.owner).begins_with("stray:SEED:") and world.distance_m(a.home_lat,a.home_lon,p[0],p[1])>4.0:continue
 		var next:=_tile_key(p[0],p[1])
 		if next!=a.tile:
 			# Moving across an unmaterialized boundary reveals that patch's
@@ -1175,11 +1176,8 @@ func search_wilderness_animals(lat:float,lon:float,day:int,construction)->Dictio
 	if not site.is_empty() and not managed_receipts.has(site.receipt):
 		if not AnimalSites.accessible(world,site.lat,site.lon,day) or not str(construction.vegetation_occupation(site.lat,site.lon,2.0)).is_empty():
 			return {"ok":false,"reason":"Search open ground away from buildings and deep snow."}
-		var ids:=admit_managed(site.receipt,site.model,site.lat,site.lon,1,0)
-		if ids.is_empty():return {"ok":false,"reason":"Animal capacity reached. Try again later."}
-		discovered=ids[0]
-		seen.append("Found "+str(profiles[site.model].name)+" • now in your care")
-	elif not site.is_empty():seen.append("Animal already discovered here")
+		seen.append("Tracks • "+str(profiles[site.model].name)+" · citizens must capture and escort this animal")
+	elif not site.is_empty():seen.append("This animal was already collected")
 	# Report real live animals from the local spatial index. No wildlife is
 	# regenerated on repeat searches, and wild sightings never grant ownership.
 	var sightings:Array[String]=[]
@@ -1190,7 +1188,14 @@ func search_wilderness_animals(lat:float,lon:float,day:int,construction)->Dictio
 		seen.append("%s • %d m"%[profiles[animal.species_id].name,roundi(hit.distance)])
 		if sightings.size()>=3:break
 	if seen.is_empty():return {"ok":false,"reason":"No tracks nearby. Move to another 32 m search area."}
-	return {"ok":not discovered.is_empty() or not sightings.is_empty(),"reason":"\n".join(seen),"animal_id":discovered,"sightings":sightings}
+	return {"ok":not seen.is_empty(),"reason":"\n".join(seen),"animal_id":discovered,"sightings":sightings}
+
+func pasture_count(record:Dictionary)->int:
+	var total:=0
+	for hit in _nearby({"id":"","lat":record.lat,"lon":record.lon},5.0):
+		var actor:Dictionary=entities[hit.id]
+		if actor.alive and str(actor.owner).begins_with("stray:SEED:") and world.distance_m(record.lat,record.lon,actor.home_lat,actor.home_lon)<0.05:total+=1
+	return total
 
 func admit_managed(receipt:String,model_id:String,lat:float,lon:float,count:int,feed_units:int)->Array[String]:
 	# Explicit validated adapter boundary for future husbandry. Every domestic
