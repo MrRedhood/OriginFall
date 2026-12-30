@@ -1171,7 +1171,15 @@ func homes_in_radius(lat:float,lon:float,radius:int)->int:
 		if _world.distance_m(lat,lon,row.lat,row.lon)<=radius:count+=1
 	return count
 
+var livestock_count:Callable
 func is_operational(id:String)->bool:
+	if not structurally_ready(id):return false
+	var record:Dictionary=_records[id]
+	if record.definition_id in Plots.LIVESTOCK_IDS:
+		return livestock_count.is_valid() and int(livestock_count.call(record))>0
+	return true
+
+func structurally_ready(id:String)->bool:
 	return _records.has(id) and _records[id].status=="complete" and not Portable.active(_records[id]) and int(_records[id].condition)>=MIN_OPERATIONAL_CONDITION
 
 ## Read-only procurement for all placed sites. A live receipt already covers
