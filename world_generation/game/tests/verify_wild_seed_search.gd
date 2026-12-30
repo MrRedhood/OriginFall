@@ -32,6 +32,8 @@ func run()->void:
 	if not ck(s.configure(w) and e.initialize(w,Plants.new(w.world_seed),null,false) and s.ensure_gathering(e) and s.synchronized(0),"Real independent workshop, ecology and stock boundary"):quit(1);return
 	var found:Dictionary={}
 	var camp_point:Array=[]
+	var stray_site:Dictionary={}
+	var stray_types:Dictionary={}
 	var miss:Array=[]
 	var hits:=0
 	var suitable:=0
@@ -45,6 +47,11 @@ func run()->void:
 			var pt:Array=w.from_global_meters(15016.0+x*29984+32*(z%7),15016.0+z*29984+32*(x%5))
 			var id:=Sites.cell_id(w,pt[0],pt[1])
 			if id.is_empty():continue
+			var candidate:=e.animal_discovery_site(pt[0],pt[1])
+			if not candidate.is_empty():
+				stray_types[candidate.model]=true
+				ck(candidate==e.animal_discovery_site(pt[0],pt[1]) and e.profiles[candidate.model].management=="managed","Repeatable managed animal matching the habitat")
+				if stray_site.is_empty() and Sites.accessible(w,candidate.lat,candidate.lon,0):stray_site=candidate
 			var row:=Sites.definition(w,id)
 			var replay_id:=Sites.cell_id(w2,pt[0],pt[1])
 			ck(id==replay_id and row==Sites.definition(w2,replay_id),"Identical seed/cell outcome")
@@ -109,16 +116,29 @@ func run()->void:
 	var ui_session:=Session.new()
 	var ui_life:=Ecology.new()
 	if ck(not camp_point.is_empty() and ui_session.configure(w) and ui_life.initialize(w,Plants.new(w.world_seed),null,false) and ui_session.ensure_gathering(ui_life) and ui_session.found_camp(camp_point[0],camp_point[1]),"Real camp setup for player-facing seed UI"):
+		ck(stray_types.size()>2 and not stray_site.is_empty(),"Seeded geography offers varied domestic species")
+		if stray_site.is_empty():quit(1);return
 		var panel:=CultivationPanel.new();root.add_child(panel)
 		var calls:Array=[]
 		panel.bind(func()->Dictionary:return ui_session.cultivation_view(lat,lon,0),func(cmd:Dictionary)->Dictionary:
 			calls.append(cmd.duplicate(true))
+			if cmd.action=="search_wild_animals":return ui_session.search_wild_animals(stray_site.lat,stray_site.lon,0)
 			return ui_session.search_wild_seeds(lat,lon,0))
 		ck(panel.seed_search_button.visible and not panel.seed_search_button.disabled,"Seed action visible and enabled in settled V2 cultivation panel")
 		panel.seed_search_button.pressed.emit()
 		ck(calls.size()==1 and calls[0]=={"api":1,"action":"search_wild_seeds"} and ui_session.production.available(found.resource_id)==found.capacity and panel.status.text.contains("Discovered"),"Button issues only seed search, actual session resolves cell and returns finite stock")
 		panel.seed_search_button.pressed.emit()
 		ck(calls.size()==2 and ui_session.production.available(found.resource_id)==found.capacity and panel.status.text.contains("already been collected"),"Player sees exhaustion result instead of duplicate grants")
+		var before:int=ui_life.entities.size()
+		var stock_before:Dictionary=ui_session.production.inventory_snapshot()
+		panel.animal_search_button.pressed.emit()
+		ck(calls.back()=={"api":1,"action":"search_wild_animals"} and ui_life.entities.size()==before+1 and ui_life.managed_receipts.has(stray_site.receipt),"Animal search creates one actual managed actor")
+		panel.animal_search_button.pressed.emit()
+		ck(ui_life.entities.size()==before+1 and ui_session.production.inventory_snapshot()==stock_before,"No duplicate animal or stock change")
+		var replay:=Ecology.new()
+		ck(replay.initialize(w,Plants.new(w.world_seed),null,false) and replay.restore(ui_life.snapshot()),"Animal discovery restores")
+		var repeated:=replay.search_wilderness_animals(stray_site.lat,stray_site.lon,0,ui_session.construction)
+		ck(repeated.get("animal_id","").is_empty() and replay.managed_receipts.has(stray_site.receipt) and replay.entities.size()==before+1,"Saved discovery cannot respawn")
 		panel.queue_free()
 	var legacy:=World.new()
 	ck(legacy.configure_virtual(w.world_seed,Coordinates.LEGACY_SIDE_M) and Sites.cell_id(legacy,0,0).is_empty() and Sites.definition(legacy,id).is_empty(),"V1 map behavior unchanged")
