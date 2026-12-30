@@ -1,8 +1,0 @@
-20:16:27 | INFO: Data are loaded, start creating Blender stuff
-20:16:27 | INFO: Blender create Mesh node dog ribcage narrow tuck and loins.001
-20:16:27 | INFO: Blender create Mesh node Short coat micro-strands
-20:16:27 | INFO: glTF import finished in 0.14s
-DOG_POSE_QA PAN-000049_FP_R0 75 frames 21466 edges 2.6666298839653644 max ratio 9.317059536010435e-05 fraction >2
-Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
-
-Blender quit

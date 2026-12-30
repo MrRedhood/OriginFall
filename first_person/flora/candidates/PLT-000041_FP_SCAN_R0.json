@@ -1,9 +1,0 @@
-{
-  "id": "PLT-000041_FP_SCAN",
-  "tier": "R0",
-  "triangles": 8640,
-  "cap": 9000,
-  "texture_cap": 1024,
-  "source_triangles": 23542,
-  "bytes": 2266848
-}

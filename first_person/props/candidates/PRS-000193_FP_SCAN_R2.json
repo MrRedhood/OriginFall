@@ -1,9 +1,0 @@
-{
-  "id": "PRS-000193_FP_SCAN",
-  "tier": "R2",
-  "triangles": 384,
-  "cap": 400,
-  "texture_cap": 256,
-  "source_triangles": 844,
-  "bytes": 70408
-}

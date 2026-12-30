@@ -1,6 +1,0 @@
-{
- "LGT-000028":{"source":"wooden_lantern_01","name":"Covered candle lantern","policy":"Portably handled four-pane lantern candidate with existing canonical lighting ID; static exterior and candle finish, no new light gameplay.","caps":[12000,3000,600]},
- "LGT-000047":{"source":"industrial_wall_lamp","name":"Factory exterior bulkhead lamp","policy":"Weathered industrial caged light with glass and bolts; scenic fixture, no change to power/light logic.","caps":[12000,3000,600]},
- "LGT-000097":{"source":"small_plastic_torch","name":"Handheld electric flashlight","policy":"Long molded plastic handheld lamp with lens; grounded asset preview, no battery or lighting logic changed.","caps":[8500,2200,450]},
- "FOD-000015":{"source":"wicker_basket_01","name":"Woven food basket","policy":"Canonical food preparation catalog ID currently lacks a resolved repository mesh; create a matched open woven basket candidate without inventing a new ID or inventory quantity.","caps":[16000,4000,850]}
-}

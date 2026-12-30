@@ -1,5 +1,0 @@
-[
- {"id":"BLD-000049","pack":"assets/runtime/buildings/Early_Agriculture_005.glb","sha256":"cd232909d0d79d395981b3ce05589ca8bad7519e7082b91ad052bd13492a1a9d","source_triangles":336,"width_depth_height_m":[4.9,3.78,2.178973],"shape":"Four-post open timber orchard lean-to, pale sloping roof boards and rear reed screen; original rendered source inspected."},
- {"id":"BLD-000818","pack":"assets/runtime/buildings/Treatment_Clinics_082.glb","sha256":"d0f5a7b0fc08ea5c5dba436b7e887e66d98b7b364be5857592f4955805ce450e","source_triangles":594,"width_depth_height_m":[29,24,5.768500],"shape":"Rectangular tiled pediatrics clinic with front canopy and separate octagonal tiled annex, forecourt."},
- {"id":"BLD-000884","pack":"assets/runtime/buildings/Technical_Schools_089.glb","sha256":"a4d4574abd5967e31f0393b2a5379a9603cf6e16c6cf5c5b3f27026aa6d746d1","source_triangles":1668,"width_depth_height_m":[31,24,5.84],"shape":"Long timber carpentry training workshop, raised roof clerestory, front verandah and adjacent masonry classroom annex."}
-]

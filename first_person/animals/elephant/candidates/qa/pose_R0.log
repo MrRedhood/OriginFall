@@ -1,7 +1,0 @@
-00:25:40 | INFO: Data are loaded, start creating Blender stuff
-00:25:40 | INFO: Blender create Mesh node FAU-000001_FP_MASTER_skin
-00:25:40 | INFO: glTF import finished in 0.11s
-ELEPHANT_POSE_QA FAU-000001_FP_R0 75 frames 38032 edges 2.2141103715283683 max ratio 7.888094236432477e-05 fraction >2
-Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
-
-Blender quit

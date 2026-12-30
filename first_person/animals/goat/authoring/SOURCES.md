@@ -1,4 +1,0 @@
-# PAN-000052 domestic goat close-view candidate
-
-Source is the exact existing OriginFall DomesticGoat_RIGGED.blend.parts.json, reconstructed 15,157,881 bytes from five parts; source SHA-256 26d790b1fc0e8bd7d805c1854f1ff94f0298e09d923f6cfd4484c225de812ecb. Original 25-bone rig and all 15 action clips retained. Original city-builder/HQ meshes stay untouched.
-Caprine-specific subtle shoulder, face, torso and tendon contour changes; preserve original horn/hoof geometry with rigid horn weight correction, continuous small ear-field and source-derived colour regions. 24,000 master fibres, including targeted beard/tail hair; runtime R0 retains only 500 bounded beard/tail strands, R1 100, R2 none. Exact local animation, skin and PBR checks; off-ground climbing/hop intervals may preserve source height without falsely enforcing a standing floor. Realistic-style refinement remains a candidate, not verified photoreal or physical Android.

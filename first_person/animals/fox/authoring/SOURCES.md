@@ -1,3 +1,0 @@
-# Red fox FAU-000007 — first-person candidate
-
-Original and previously repaired skin-field master: OriginFall's own Red_Fox_RIGGED and Red_Fox_SKIN_REPAIRED split sources. Both are reconstructed and SHA-256 checked; no original runtime/source asset is changed. Original 23-bone rig and 15 authored actions remain. Revised folded ear shells, cheek/muzzle transition, sparse weighted coat detail, single vertex-color palette and fine surface normals. Independent first-person candidates; not plugged into gameplay. This is realistic-style improvement rather than photorealistic scan quality. Physical Android validation remains outstanding.

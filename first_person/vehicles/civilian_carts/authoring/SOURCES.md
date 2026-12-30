@@ -1,7 +1,0 @@
-# First-person civilian cart visual candidates
-
-Two existing canonical visual IDs: VEH-000006 Cargo handcart, VEH-000020 Ox cart. Exact current original packs are retained untouched:
-- assets/runtime/vehicles/Vehicles_HumanPowered_001.glb, SHA-256 28e5f1ccd03ca04fa2a89cadfd15563653539c194a7ae479695ddc09f14f725a.
-- assets/runtime/vehicles/Vehicles_Cycles_AnimalDrawn_002.glb, SHA-256 9e3a4729ab7e7553146dac6f44aa451f0f776bdf2aff46c104cca5e92a6a2454.
-
-Original R0 dimensions measured using actual transformed positions: handcart L×H×W 1.80909628×0.98999998×1.29439998 m, ox cart 2.60950005×1.31000006×1.51999998 m. Actual source renders reviewed: light timber bodies, gray iron wheel tires, handcart twin shafts and ox cart central drawbar/cross yoke. No third-party textures or models used. Original handmade geometry, deterministic procedural PBR wood grain and iron maps, distinct fasteners/boards/frames/wheels. Masters editable Blender, runtime R0/R1/R2 separately constructed; 512/256/128px maps; actual wheel pivots retained in independent mesh groups for later animation (no fabricated animation or game binding). Actual binary intersections test the usable cargo floor, and Godot checks that local wheel rotation preserves axle position and body transform. Static visual candidates only: no city-builder asset, gameplay, collision, animation or Android export replacement. Physical Android performance unverified.

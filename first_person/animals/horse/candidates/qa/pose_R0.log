@@ -1,8 +1,0 @@
-19:39:39 | INFO: Data are loaded, start creating Blender stuff
-19:39:39 | INFO: Blender create Mesh node deep barrel horse body.001
-19:39:39 | INFO: Blender create Mesh node Short coat micro-strands
-19:39:39 | INFO: glTF import finished in 0.16s
-HORSE_POSE_QA PAN-000023_FP_R0 75 frames 32477 edges 3.069374807462983 max ratio 0.0011392677895125782 fraction >2
-Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
-
-Blender quit

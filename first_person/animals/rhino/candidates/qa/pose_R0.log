@@ -1,7 +1,0 @@
-00:59:29 | INFO: Data are loaded, start creating Blender stuff
-00:59:29 | INFO: Blender create Mesh node FAU-000019_FP_MASTER_mesh
-00:59:29 | INFO: glTF import finished in 0.13s
-RHINO_POSE_QA FAU-000019_FP_R0 75 frames 33503 edges 1.8721986860432394 max ratio 0.0 fraction >2
-Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
-
-Blender quit
