@@ -69,3 +69,7 @@ Added distinct grant and recipe counts plus building-to-family ownership verific
 ## 2026-12-30 • Regional stock guide assertions
 
 `verify_late_regional_processing.gd` previously required exactly one recipe per stock. Verified PFS.json has two fig routes, four tamarind routes and one each for passion fruit and Brazil nuts. Assert exact sorted IDs and retain the nonempty usage check. No stock or recipe edits. Focused regression pending.
+
+## 2026-12-30 • Regional guide verification
+
+[Run 59](https://github.com/MrRedhood/OriginFall/actions/runs/52702771979) passed all 175 checks, including seven regional processing operations through day 29 and exact downstream links. The original CI workflow is restored. Next run both complete suites against this revision before release. Earlier run 55 is historical and excludes the updated stock assertions.
