@@ -121,6 +121,7 @@ func run()->void:
 	var ui_session:=Session.new()
 	var ui_life:=Ecology.new()
 	if ck(not camp_point.is_empty() and ui_session.configure(w) and ui_life.initialize(w,Plants.new(w.world_seed),null,false) and ui_session.ensure_gathering(ui_life) and ui_session.found_camp(camp_point[0],camp_point[1]),"Real camp setup for player-facing seed UI"):
+		print("PASTURE_SITE_MODELS ",stray_types.keys())
 		ck(stray_types.size()>2 and not stray_site.is_empty(),"Seeded geography offers varied domestic species")
 		if stray_site.is_empty():quit(1);return
 		var panel:=CultivationPanel.new();root.add_child(panel)
