@@ -53,7 +53,8 @@ func run()->void:
 	for record in owner.list_instances():
 		if record.id!=id:owner.set_crew(record.id,0)
 	check(owner.set_crew(id,2).ok,"Actual construction crew")
-	check(advance(owner,60,256) and owner.is_operational(id),"Real scaled construction completes")
+	check(advance(owner,60,256) and owner.structurally_ready(id),"Real scaled construction completes")
+	check(not owner.is_operational(id),"Empty completed barn needs a delivered animal")
 	check(p.reservation("build:"+id+":stage:1").requirements==def.stages[1].materials,"Actual scaled materials consumed exactly once")
 	var saved:Dictionary=JSON.parse_string(JSON.stringify(owner.snapshot()));var stock:Dictionary=JSON.parse_string(JSON.stringify(p.snapshot()))
 	var p2=Production.new(catalog);check(p2.restore(stock),"Stock ownership restore")
