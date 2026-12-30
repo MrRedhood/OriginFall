@@ -1,0 +1,407 @@
+[
+  {
+    "id": "HUT-000037",
+    "tier": "R0",
+    "triangles": 3860,
+    "degenerate_triangles": 0,
+    "bytes": 705480,
+    "sha256": "eb4a28da1e8a83741311eee28bf9b4a4892bf1043a7a6116e5e993a611fe2125",
+    "dimensions_m": [
+      0.5623897314071655,
+      0.784000039100647,
+      0.5397608876228333
+    ],
+    "bounds_min": [
+      -0.28119486570358276,
+      0.0,
+      -0.2698804438114166
+    ],
+    "bounds_max": [
+      0.28119486570358276,
+      0.784000039100647,
+      0.2698804438114166
+    ],
+    "max_texture_px": 512,
+    "normal_materials": 1,
+    "rough_materials": 1,
+    "exterior_only": true,
+    "actual_geometry_rays": {
+      "actual_inner_bottom_m": [
+        0.02509603276848793,
+        0.02509603276848793
+      ],
+      "actual_neck_rim_m": [
+        0.784000039100647,
+        0.7830799606653369
+      ]
+    }
+  },
+  {
+    "id": "HUT-000037",
+    "tier": "R1",
+    "triangles": 1836,
+    "degenerate_triangles": 0,
+    "bytes": 241376,
+    "sha256": "3080c85582e7aac632cb397b71af5f30565833df49447e567d6321bed4e50591",
+    "dimensions_m": [
+      0.5623897314071655,
+      0.784000039100647,
+      0.5397608876228333
+    ],
+    "bounds_min": [
+      -0.28119486570358276,
+      0.0,
+      -0.2698804438114166
+    ],
+    "bounds_max": [
+      0.28119486570358276,
+      0.784000039100647,
+      0.2698804438114166
+    ],
+    "max_texture_px": 256,
+    "normal_materials": 1,
+    "rough_materials": 1,
+    "exterior_only": true,
+    "actual_geometry_rays": {
+      "actual_inner_bottom_m": [
+        0.02509603276848793,
+        0.02509603276848793
+      ],
+      "actual_neck_rim_m": [
+        0.784000039100647,
+        0.7809239381897457
+      ]
+    }
+  },
+  {
+    "id": "HUT-000037",
+    "tier": "R2",
+    "triangles": 512,
+    "degenerate_triangles": 0,
+    "bytes": 70616,
+    "sha256": "628577a067c50caa5be99908f4236bf7e46c644bb5c9b4f3c04c6e57229516d6",
+    "dimensions_m": [
+      0.5623897314071655,
+      0.784000039100647,
+      0.5397608876228333
+    ],
+    "bounds_min": [
+      -0.28119486570358276,
+      0.0,
+      -0.2698804438114166
+    ],
+    "bounds_max": [
+      0.28119486570358276,
+      0.784000039100647,
+      0.2698804438114166
+    ],
+    "max_texture_px": 128,
+    "normal_materials": 1,
+    "rough_materials": 1,
+    "exterior_only": true,
+    "actual_geometry_rays": {
+      "actual_inner_bottom_m": [
+        0.040205128490924835,
+        0.040205128490924835
+      ],
+      "actual_neck_rim_m": [
+        0.7602822799509639,
+        0.7598019352056362
+      ]
+    }
+  },
+  {
+    "id": "HUT-000055",
+    "tier": "R0",
+    "triangles": 2880,
+    "degenerate_triangles": 0,
+    "bytes": 1312412,
+    "sha256": "cdf53c296ac5e7f456d22528a5a3ddddb5aa6b84dcbf9c7fd14f0a7a34a1ce9c",
+    "dimensions_m": [
+      0.49225297570228577,
+      0.5312145352363586,
+      0.409013032913208
+    ],
+    "bounds_min": [
+      -0.24612648785114288,
+      0.0,
+      -0.204506516456604
+    ],
+    "bounds_max": [
+      0.24612648785114288,
+      0.5312145352363586,
+      0.204506516456604
+    ],
+    "max_texture_px": 512,
+    "normal_materials": 2,
+    "rough_materials": 2,
+    "exterior_only": true,
+    "actual_geometry_rays": {
+      "closed_lid_center_m": 0.5252545519040154
+    }
+  },
+  {
+    "id": "HUT-000055",
+    "tier": "R1",
+    "triangles": 1416,
+    "degenerate_triangles": 0,
+    "bytes": 401764,
+    "sha256": "c5929e1712be9c5bdcc119c563ff114269d869e5eb243b581595c6c94f57d20c",
+    "dimensions_m": [
+      0.49225297570228577,
+      0.5312145352363586,
+      0.409013032913208
+    ],
+    "bounds_min": [
+      -0.24612648785114288,
+      0.0,
+      -0.204506516456604
+    ],
+    "bounds_max": [
+      0.24612648785114288,
+      0.5312145352363586,
+      0.204506516456604
+    ],
+    "max_texture_px": 256,
+    "normal_materials": 2,
+    "rough_materials": 2,
+    "exterior_only": true,
+    "actual_geometry_rays": {
+      "closed_lid_center_m": 0.5254851892497173
+    }
+  },
+  {
+    "id": "HUT-000055",
+    "tier": "R2",
+    "triangles": 770,
+    "degenerate_triangles": 0,
+    "bytes": 126348,
+    "sha256": "8babbf7dc085308cab3e8264ea7515743d0944d83ee84717248fc14fccef1afb",
+    "dimensions_m": [
+      0.49225297570228577,
+      0.5312145352363586,
+      0.4090130031108856
+    ],
+    "bounds_min": [
+      -0.24612648785114288,
+      0.0,
+      -0.2045065015554428
+    ],
+    "bounds_max": [
+      0.24612648785114288,
+      0.5312145352363586,
+      0.2045065015554428
+    ],
+    "max_texture_px": 128,
+    "normal_materials": 2,
+    "rough_materials": 2,
+    "exterior_only": true,
+    "actual_geometry_rays": {
+      "closed_lid_center_m": 0.5177377747515094
+    }
+  },
+  {
+    "id": "HUT-000058",
+    "tier": "R0",
+    "triangles": 3124,
+    "degenerate_triangles": 0,
+    "bytes": 1498288,
+    "sha256": "05eb8f5f3b41f6853ab2848d080a0052189b01590f61f92e7806db17e9e45425",
+    "dimensions_m": [
+      1.1491199731826782,
+      1.1832499504089355,
+      0.8733266592025757
+    ],
+    "bounds_min": [
+      -0.5745599865913391,
+      0.0,
+      -0.43666332960128784
+    ],
+    "bounds_max": [
+      0.5745599865913391,
+      1.1832499504089355,
+      0.43666332960128784
+    ],
+    "max_texture_px": 512,
+    "normal_materials": 2,
+    "rough_materials": 2,
+    "exterior_only": true,
+    "actual_geometry_rays": {
+      "closed_tank_cover_m": [
+        1.1832499504089355,
+        1.1832499504089355,
+        1.1832499504089355
+      ]
+    }
+  },
+  {
+    "id": "HUT-000058",
+    "tier": "R1",
+    "triangles": 1196,
+    "degenerate_triangles": 0,
+    "bytes": 445836,
+    "sha256": "cd282643d83a55d5c7cf2e568647eaef0bb9a7833af3ee8810a62964ace7bb39",
+    "dimensions_m": [
+      1.1491199731826782,
+      1.1832499504089355,
+      0.8733266592025757
+    ],
+    "bounds_min": [
+      -0.5745599865913391,
+      0.0,
+      -0.43666332960128784
+    ],
+    "bounds_max": [
+      0.5745599865913391,
+      1.1832499504089355,
+      0.43666332960128784
+    ],
+    "max_texture_px": 256,
+    "normal_materials": 2,
+    "rough_materials": 2,
+    "exterior_only": true,
+    "actual_geometry_rays": {
+      "closed_tank_cover_m": [
+        1.1832499504089355,
+        1.1832499504089355,
+        1.1832499504089355
+      ]
+    }
+  },
+  {
+    "id": "HUT-000058",
+    "tier": "R2",
+    "triangles": 424,
+    "degenerate_triangles": 0,
+    "bytes": 126532,
+    "sha256": "2be13fc62f425cbad1bbfb56b147a816a00062fc55de61d3b23ed3279c2ad7b5",
+    "dimensions_m": [
+      1.1491199731826782,
+      1.1832499504089355,
+      0.8733266592025757
+    ],
+    "bounds_min": [
+      -0.5745599865913391,
+      0.0,
+      -0.43666332960128784
+    ],
+    "bounds_max": [
+      0.5745599865913391,
+      1.1832499504089355,
+      0.43666332960128784
+    ],
+    "max_texture_px": 128,
+    "normal_materials": 2,
+    "rough_materials": 2,
+    "exterior_only": true,
+    "actual_geometry_rays": {
+      "closed_tank_cover_m": [
+        1.1832499504089355,
+        1.1832499504089355,
+        1.1832499504089355
+      ]
+    }
+  },
+  {
+    "id": "HUT-000060",
+    "tier": "R0",
+    "triangles": 2644,
+    "degenerate_triangles": 0,
+    "bytes": 1882476,
+    "sha256": "ee1705dfeb5fd078d398f911e41c8ef800aca64676028db76d17aa298a960dfb",
+    "dimensions_m": [
+      0.45097097381949425,
+      0.9071971774101257,
+      0.25999999046325684
+    ],
+    "bounds_min": [
+      -0.22548548504710197,
+      0.0,
+      -0.12999999523162842
+    ],
+    "bounds_max": [
+      0.22548548877239227,
+      0.9071971774101257,
+      0.12999999523162842
+    ],
+    "max_texture_px": 512,
+    "normal_materials": 3,
+    "rough_materials": 3,
+    "exterior_only": true,
+    "actual_geometry_rays": {
+      "separate_pump_handle_pivot_y_up": [
+        -0.023688282817602158,
+        0.8132967352867126,
+        0.0
+      ]
+    }
+  },
+  {
+    "id": "HUT-000060",
+    "tier": "R1",
+    "triangles": 1292,
+    "degenerate_triangles": 0,
+    "bytes": 599680,
+    "sha256": "28ea5a6cf132aa85624b7341fb6744556ea0d923dbf7c23f7bfd70961d59e314",
+    "dimensions_m": [
+      0.45097097381949425,
+      0.9071971774101257,
+      0.25999999046325684
+    ],
+    "bounds_min": [
+      -0.22548548504710197,
+      0.0,
+      -0.12999999523162842
+    ],
+    "bounds_max": [
+      0.22548548877239227,
+      0.9071971774101257,
+      0.12999999523162842
+    ],
+    "max_texture_px": 256,
+    "normal_materials": 3,
+    "rough_materials": 3,
+    "exterior_only": true,
+    "actual_geometry_rays": {
+      "separate_pump_handle_pivot_y_up": [
+        -0.023688282817602158,
+        0.8132967352867126,
+        0.0
+      ]
+    }
+  },
+  {
+    "id": "HUT-000060",
+    "tier": "R2",
+    "triangles": 618,
+    "degenerate_triangles": 0,
+    "bytes": 183372,
+    "sha256": "5446e8630046ab8a31ea67b8dcac5f9faa3f7e8866dab486f56b40f51eabb706",
+    "dimensions_m": [
+      0.45097097381949425,
+      0.9071971774101257,
+      0.25999999046325684
+    ],
+    "bounds_min": [
+      -0.22548548504710197,
+      0.0,
+      -0.12999999523162842
+    ],
+    "bounds_max": [
+      0.22548548877239227,
+      0.9071971774101257,
+      0.12999999523162842
+    ],
+    "max_texture_px": 128,
+    "normal_materials": 3,
+    "rough_materials": 3,
+    "exterior_only": true,
+    "actual_geometry_rays": {
+      "separate_pump_handle_pivot_y_up": [
+        -0.023688282817602158,
+        0.8132967352867126,
+        0.0
+      ]
+    }
+  }
+]

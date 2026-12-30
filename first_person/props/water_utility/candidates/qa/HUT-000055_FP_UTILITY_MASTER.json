@@ -1,0 +1,15 @@
+{
+  "id": "HUT-000055",
+  "tier": "MASTER",
+  "triangles": 6144,
+  "dimensions_blender_m": [
+    0.4922529757,
+    0.4090130329,
+    0.5312145352
+  ],
+  "source_sha256": "317f1eba8ad53402321139b27ce2061ba44391601550e3ce437cf09991efed61",
+  "texture_cap": 1024,
+  "exterior_only": true,
+  "parts": 7,
+  "handle_pivot_m": null
+}

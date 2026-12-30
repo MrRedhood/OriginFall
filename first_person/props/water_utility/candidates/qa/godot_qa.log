@@ -1,0 +1,15 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+HUT-000037 R0 triangles=3860 mesh_groups=1
+HUT-000037 R1 triangles=1836 mesh_groups=1
+HUT-000037 R2 triangles=512 mesh_groups=1
+HUT-000055 R0 triangles=2880 mesh_groups=1
+HUT-000055 R1 triangles=1416 mesh_groups=1
+HUT-000055 R2 triangles=770 mesh_groups=1
+HUT-000058 R0 triangles=3124 mesh_groups=1
+HUT-000058 R1 triangles=1196 mesh_groups=1
+HUT-000058 R2 triangles=424 mesh_groups=1
+HUT-000060 R0 triangles=2644 mesh_groups=2
+HUT-000060 R1 triangles=1292 mesh_groups=2
+HUT-000060 R2 triangles=618 mesh_groups=2
+UTILITY_GODOT_QA 222 checks failures=0
