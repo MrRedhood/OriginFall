@@ -103,6 +103,7 @@ var _research_button:Button
 var _research_dialog:Control
 var _research_title:Label
 var _research_progress:=""
+var _research_summary:=""
 var _research_filter:OptionButton
 var _research_category:="All"
 var _research_branch:=""
@@ -350,12 +351,18 @@ func _open_research()->void:
 	if not is_instance_valid(_research_dialog):return
 	_popup(_research_dialog,Vector2(650,490));_research_signature="";_refresh_research()
 
+func _catalog_summary(state:Dictionary)->String:
+	if not state.has("grant_count"):return ""
+	return "Research progress • %d/%d families completed\nFull catalog • %d distinct technology grants, %d gated buildings, %d linked recipes"%[
+		int(state.purchased_count),int(state.node_count),int(state.grant_count),int(state.gated_building_count),int(state.recipe_count)]
+
 func _refresh_research()->void:
 	if not is_instance_valid(_research_dialog) or not _research_dialog.visible or not _research_provider.is_valid():return
 	var state:Dictionary=_research_provider.call(_research_category,_research_offset,RESEARCH_PAGE_SIZE,_research_search.text,_research_branch)
 	var signature:=JSON.stringify(state)
 	if signature==_research_signature:return
 	_research_signature=signature
+	_research_summary=_catalog_summary(state)
 	_research_title.text="Research • %d points • +%d%% speed"%[int(state.get("points",0)),int(state.get("institute_bonus",0))]
 	var progress:PackedStringArray=[]
 	for tier in state.get("tiers",[]):
@@ -398,6 +405,7 @@ func _describe_research()->void:
 		if not str(row.prerequisite).is_empty():lines.append("Requires "+str(row.prerequisite))
 		if row.unlocked:lines.append("Paid %d RP%s"%[int(row.get("paid_cost",row.cost))," (legacy cost retained)" if row.get("legacy_cost_preserved",false) else ""])
 		else:lines.append("Cost: %d RP"%int(row.cost))
+		if not _research_summary.is_empty():lines.append(_research_summary)
 		lines.append("Unlocks "+str(row.buildings.size())+" related buildings and "+str(row.grants.size())+" knowledge prerequisites.")
 		lines.append("Categories: "+", ".join(row.categories))
 		if not row.recipes.is_empty():lines.append(str(row.recipes.size())+" catalog recipes linked to this family.")
@@ -416,7 +424,7 @@ func _describe_research()->void:
 		_research_unlock.disabled=not bool(row.ready)
 		_research_unlock.text="Researched" if row.unlocked else "Spend %d points"%int(row.cost)
 		return
-	_research_info.text="No research families available";_research_unlock.disabled=true
+	_research_info.text="No research families available\n"+_research_summary;_research_unlock.disabled=true
 
 func configure_city_workforce(provider:Callable)->void:
 	_workforce_provider=provider
