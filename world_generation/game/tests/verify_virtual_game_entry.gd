@@ -170,7 +170,7 @@ func run()->void:
 		if hud._research_rows[i].id=="medicine_novice":novice_index=i;break
 	if novice_index>=0:
 		hud._research_list.select(novice_index);hud._research_list.item_selected.emit(novice_index)
-	check(novice_index>=0 and hud._research_info.text.contains("Starter Clinic") and hud._research_unlock.disabled,"Novice Medicine group displays related buildings and refuses unavailable points")
+	check(novice_index>=0 and hud._research_info.text.contains("Earn 1 more RP") and hud._research_info.text.contains("Starter Clinic") and hud._research_unlock.disabled,"Novice Medicine group displays related buildings and refuses unavailable points")
 	hud.close_details_if_open()
 	var stock_before_season:Dictionary=scene.workshop.production.inventory_snapshot()
 	var blocked:Dictionary=scene.workshop.command_cultivation(scene.living.ecology,{"api":1,"action":"plant_hazel"},chosen[0],chosen[1],scene._current_game_day())
