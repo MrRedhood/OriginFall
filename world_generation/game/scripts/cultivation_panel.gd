@@ -136,7 +136,7 @@ func refresh()->void:
 	if plant_button==null:return
 	var v:Dictionary=provider.call() if provider.is_valid() else {}
 	boundary_ready=bool(v.get("ready",false))
-	area_box.visible=area_control.is_valid() and bool(v.get("seed_search",false))
+	area_box.visible=area_control.is_valid()
 	seed_search_button.visible=not area_box.visible and bool(v.get("seed_search",false));seed_search_button.disabled=not bool(v.get("seed_search_ready",false))
 	pasture_report.visible=seed_search_button.visible or area_box.visible
 	pasture_report.text=str(v.get("pasture_report",""))
