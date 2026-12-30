@@ -49,9 +49,21 @@ for prefix,center in [('front',-.94),('hind',1.04)]:
 # Soft distance-weighted neck chain, external horn/muzzle stay head-bound.
 neck=smooth(-y,.75,1.45)*np.maximum(smooth(z,.78,1.22),smooth(-y,1.13,1.46))
 a*=1-neck[:,None];a+=neck[:,None]*chain_weights(['neckA','neckB','neckC','head'],P)
-for side,sign in [('L',1),('R',-1)]:
- ear=smooth(sign*x,.15,.27)*smooth(z,1.43,1.70)*np.exp(-((y+1.41)/.20)**2)
- a*=1-ear[:,None];a[:,column('ear'+side)]+=ear
+# Source original facial weights already attach horn and muzzle rigidly
+# to head, and ear bases to head/ear bones. Keep these proven anatomical
+# relationships but remove any distant leg influence leaking into neck.
+# Smooth the source head weights on actual connected skin before blending.
+head_bones=['chest','neckA','neckB','neckC','head','earL','earR']
+A=np.zeros_like(W)
+for name in head_bones:A[:,column(name)]=W[:,column(name)]
+tot=A.sum(1,keepdims=True);A=np.where(tot>1e-8,A/np.maximum(tot,1e-8),a)
+ea,eb=E.T;degree=np.maximum(np.bincount(ea,minlength=N)+np.bincount(eb,minlength=N),1)
+for i in range(12):
+ avg=np.empty_like(A)
+ for j in range(G):avg[:,j]=(np.bincount(ea,weights=A[eb,j],minlength=N)+np.bincount(eb,weights=A[ea,j],minlength=N))/degree
+ A=.58*A+.42*avg
+blend=smooth(-y,.85,1.43)*np.maximum(smooth(z,.83,1.20),smooth(-y,1.12,1.45))
+a=a*(1-blend[:,None])+A*blend[:,None]
 tail=smooth(y,1.33,1.53)*(1-smooth(np.abs(x),.075,.22))*(1-smooth(z,1.11,1.40))
 a*=1-tail[:,None];a+=tail[:,None]*chain_weights(['tailA','tailB','tailC'],P)
 W[:]=a
