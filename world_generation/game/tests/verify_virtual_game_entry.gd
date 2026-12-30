@@ -107,6 +107,21 @@ func run()->void:
 	scene.hud_layout._open_details()
 	check(scene.hud_layout._detail_text.text.contains("of 22500") and scene.hud_layout._detail_text.text.contains("30 registered residents") and scene.hud_layout._detail_text.text.contains("render window 12 km"),"Live region status with actual camp count and equation clock")
 	scene.hud_layout.close_details_if_open()
+	scene._toggle_cultivation()
+	await process_frame
+	var area_ui=scene.cultivation_panel
+	check(area_ui.area_box.visible and area_ui.area_task.item_count==6 and not area_ui.seed_search_button.visible,"Six citizen orders replace direct seed and animal shortcuts")
+	area_ui.area_pick.button_pressed=true
+	var area_center:Vector2=scene.camera.get_viewport().get_visible_rect().size*0.5
+	var area_press:=InputEventScreenTouch.new();area_press.position=area_center;area_press.index=0;area_press.pressed=true
+	check(scene._area_input(area_press) and scene._area_rect.size==Vector2i.ONE and not area_ui.area_send.disabled,"Terrain tap selects a single search cell")
+	var area_drag:=InputEventScreenDrag.new();area_drag.index=0;area_drag.position=area_center+Vector2(140,40)
+	scene._area_input(area_drag)
+	var area_release:=InputEventScreenTouch.new();area_release.position=area_drag.position;area_release.index=0;area_release.pressed=false
+	check(scene._area_input(area_release) and scene._area_rect.has_area() and scene._area_rect.get_area()<=36 and scene.site_footprint.marker.visible,"Drag draws a bounded terrain preview")
+	area_ui.area_pick.button_pressed=false
+	check(not scene._area_rect.has_area() and not scene.site_footprint.marker.visible and scene.workshop.area_order.is_empty(),"Cancel is read-only")
+	scene._toggle_cultivation()
 	var hud=scene.hud_layout
 	var month_elapsed:=0.0
 	var month_count:=0
