@@ -26,16 +26,35 @@ func wait_world(menu)->bool:
 		if sc!=null and sc.living!=null and sc.living.ready_for_life and sc.workshop.ready and sc.living.focus_job==null:return true
 		await create_timer(.05).timeout
 	return false
+func _hover_world(pos:Vector2)->bool:
+	# Real viewport dispatch is the source of truth for UI hit ownership.
+	# The journal/dock can cover coordinates that still have a valid 3D ray.
+	var e:=InputEventMouseMotion.new();e.position=pos;e.global_position=pos;e.device=0
+	Input.parse_input_event(e)
+	return root.gui_get_hovered_control()==null
+
 func _real_visible_hit(sc)->Dictionary:
+	# Let the first tap's debounce expire *before* acquiring a live target.
+	# Never choose a moving animal/citizen or a 3D ray hidden by HUD controls.
+	await create_timer(.11).timeout
 	var deadline:=Time.get_ticks_msec()+25000
 	while Time.get_ticks_msec()<deadline:
 		for c in sc._inspect_candidates():
+			if c.kind!="natural":continue
 			var center:Vector3=c.transform*c.bounds.get_center()
 			if sc.camera.is_position_behind(center):continue
 			var screen:Vector2=sc.camera.unproject_position(center)
 			if screen.x<180 or screen.x>750 or screen.y<230 or screen.y>550:continue
+			if not _hover_world(screen):continue
 			var profile:Dictionary=sc.inspect_screen(screen)
-			if not profile.is_empty() and not str(profile.get("instance_id","")).is_empty():return {"pos":screen,"id":profile.instance_id}
+			if profile.is_empty() or str(profile.get("instance_id",""))!=str(c.id):continue
+			# Confirm the same stable object and unobstructed GUI hit after a
+			# frame boundary; dispatch its real touch without another delay.
+			await process_frame
+			if not _hover_world(screen):continue
+			var repeated:Dictionary=sc.inspect_screen(screen)
+			if str(repeated.get("instance_id",""))==str(profile.instance_id):
+				return {"pos":screen,"id":profile.instance_id}
 		await create_timer(.1).timeout
 	return {}
 func _run()->void:
@@ -58,7 +77,11 @@ func _run()->void:
 		await process_frame
 	ck(sc.zoom>=250,"Player can zoom out from camp to landscape scale")
 	ck(root.size==Vector2i(960,600) and Input.emulate_mouse_from_touch,"960x600 headless window with real GUI mouse emulation enabled")
-	var start:=Vector2(300,470);var target0:Vector3=sc.target
+	# A real finance button has a 3D ray behind it but must not be
+	# considered an unobstructed world pick.
+	var finance:Button=sc.hud_layout._finance_button
+	ck(is_instance_valid(finance) and finance.is_visible_in_tree() and not _hover_world(finance.get_global_rect().get_center()),"HUD-covered ray rejected before selection")
+	var start:=Vector2(300,350);var target0:Vector3=sc.target
 	var picks:int=sc.last_pick_ms
 	var p0:Dictionary=sc.workshop.production.snapshot()
 	# A real fresh touch accepted via viewport event dispatch, not direct method call.
@@ -69,10 +92,9 @@ func _run()->void:
 	var visible:=await _real_visible_hit(sc)
 	ck(not visible.is_empty(),"actual imported world mesh can be picked")
 	if not visible.is_empty():
-		await create_timer(.11).timeout
 		touch(0,visible.pos,true);touch(0,visible.pos,false)
 		ck(sc.profile_panel.visible and sc.selected_natural_id==visible.id,"single finger opens actual selected asset profile")
-		print("ACTUAL_TOUCH_SELECTION ",visible.id)
+		print("ACTUAL_TOUCH_SELECTION ",visible.id," position=",visible.pos," actual=",sc.selected_natural_id," visible=",sc.profile_panel.visible)
 		if sc.profile_panel.visible:sc.profile_panel.close_profile()
 	picks=sc.last_pick_ms;target0=sc.target
 	# One finger drag: sub-slop has no movement, then pan and return to start must never tap.

@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "scope": "Godot 4.8 Linux host, exact legacy staging; not Android physical runtime",
+  "baseline_commit": "c02cc6ff237f83fdd7138152b5ba9f34c513b17d",
+  "failing_ci_run": 52786661437,
+  "stage": {
+    "packs": 205,
+    "raw_glb_bytes": 373370576,
+    "verified_git_blobs": 616
+  },
+  "old_fixture": {
+    "log_sha256": "820a30ea1d52ac26a81d14662381445d5fe6c3dd85185a6d21e6f9059fb1e872",
+    "marker": "REAL_CAMERA_GESTURES checks=39 failures=12",
+    "target": "ACTUAL_TOUCH_SELECTION W:20261227:2736811:5473604:1 position=(181.7434, 547.9722) actual= visible=false journal_open=false",
+    "observed_gui_owner": "OriginCoinFinance",
+    "archived_target_id": "W:20261227:2736811:5473604:1",
+    "projected_position": [
+      181.7434,
+      547.9722
+    ]
+  },
+  "final_fixture_source_sha256": "59a5d40cc670fbe9004a95859c717197f094610934a2ef21a28b594804182793",
+  "final_repeats": [
+    {
+      "host_max_fps": 20,
+      "log_sha256": "10f2a8f17535054ce15f5cd76a6d76973fb9dda82e9d10ffc686fb3ce50c36d1",
+      "marker": "REAL_CAMERA_GESTURES checks=40 failures=0",
+      "target": "ACTUAL_TOUCH_SELECTION PLANT:20261227:87577994:175155349 position=(456.4275, 513.6756) actual=PLANT:20261227:87577994:175155349 visible=true"
+    },
+    {
+      "host_max_fps": 20,
+      "log_sha256": "10f2a8f17535054ce15f5cd76a6d76973fb9dda82e9d10ffc686fb3ce50c36d1",
+      "marker": "REAL_CAMERA_GESTURES checks=40 failures=0",
+      "target": "ACTUAL_TOUCH_SELECTION PLANT:20261227:87577994:175155349 position=(456.4275, 513.6756) actual=PLANT:20261227:87577994:175155349 visible=true"
+    },
+    {
+      "host_max_fps": 20,
+      "log_sha256": "10f2a8f17535054ce15f5cd76a6d76973fb9dda82e9d10ffc686fb3ce50c36d1",
+      "marker": "REAL_CAMERA_GESTURES checks=40 failures=0",
+      "target": "ACTUAL_TOUCH_SELECTION PLANT:20261227:87577994:175155349 position=(456.4275, 513.6756) actual=PLANT:20261227:87577994:175155349 visible=true"
+    },
+    {
+      "host_max_fps": 60,
+      "log_sha256": "10f2a8f17535054ce15f5cd76a6d76973fb9dda82e9d10ffc686fb3ce50c36d1",
+      "marker": "REAL_CAMERA_GESTURES checks=40 failures=0",
+      "target": "ACTUAL_TOUCH_SELECTION PLANT:20261227:87577994:175155349 position=(456.4275, 513.6756) actual=PLANT:20261227:87577994:175155349 visible=true"
+    },
+    {
+      "host_max_fps": 60,
+      "log_sha256": "10f2a8f17535054ce15f5cd76a6d76973fb9dda82e9d10ffc686fb3ce50c36d1",
+      "marker": "REAL_CAMERA_GESTURES checks=40 failures=0",
+      "target": "ACTUAL_TOUCH_SELECTION PLANT:20261227:87577994:175155349 position=(456.4275, 513.6756) actual=PLANT:20261227:87577994:175155349 visible=true"
+    },
+    {
+      "host_max_fps": 60,
+      "log_sha256": "10f2a8f17535054ce15f5cd76a6d76973fb9dda82e9d10ffc686fb3ce50c36d1",
+      "marker": "REAL_CAMERA_GESTURES checks=40 failures=0",
+      "target": "ACTUAL_TOUCH_SELECTION PLANT:20261227:87577994:175155349 position=(456.4275, 513.6756) actual=PLANT:20261227:87577994:175155349 visible=true"
+    }
+  ],
+  "exact_entry_point": {
+    "strict_classifier": "pass",
+    "log_sha256": "10f2a8f17535054ce15f5cd76a6d76973fb9dda82e9d10ffc686fb3ce50c36d1",
+    "marker": "REAL_CAMERA_GESTURES checks=40 failures=0",
+    "target": "ACTUAL_TOUCH_SELECTION PLANT:20261227:87577994:175155349 position=(456.4275, 513.6756) actual=PLANT:20261227:87577994:175155349 visible=true"
+  },
+  "final_checks_total": 280
+}
