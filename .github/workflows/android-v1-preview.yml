@@ -63,6 +63,7 @@ jobs:
             /world_generation/tests/fixtures/production_catalog_787.json
             /world_generation/tests/fixtures/production_catalog_789.json
             /world_generation/tests/fixtures/production_catalog_800.json
+            /world_generation/tests/fixtures/production_catalog_842.json
             /world_generation/character_qa/verify_citizen_v1_lod.gd
             /world_generation/tools/
             /assets_archive/v1_archive_index.json
@@ -90,6 +91,8 @@ jobs:
           sort -u "$RUNNER_TEMP/v1-source-paths" -o "$RUNNER_TEMP/v1-source-paths"
           git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/v1-source-paths"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          # Exact prior production catalog is QA-only; verify before geometry work.
+          test "$(git hash-object world_generation/tests/fixtures/production_catalog_842.json)" = 041cf385d2486e5d4a34764a371b4d36016c3232
           python3 world_generation/tools/build_citizen_profiles.py --check
           python3 world_generation/tools/build_asset_profile_search.py --check
           python3 world_generation/tools/validate_asset_profiles.py .
