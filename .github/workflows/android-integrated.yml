@@ -89,6 +89,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/integrated-reports" "$RUNNER_TEMP/integrated-apks"
           python3 world_generation/tools/test_integrated_android_apk_verifier.py
           python3 world_generation/tools/test_integrated_android_smoke_helpers.py
+          python3 world_generation/tools/test_integrated_stage_budget.py
           python3 world_generation/tools/stage_integrated_android.py --repo-root "$GITHUB_WORKSPACE" --source-commit "$GITHUB_SHA" --output "$RUNNER_TEMP/integrated-export"
           cp "$RUNNER_TEMP/integrated-export.manifest.json" "$RUNNER_TEMP/integrated-reports/stage-manifest.json"
       - name: Install pinned Rust targets, Android API24 NDK and exact Godot export SDK

@@ -36,6 +36,32 @@ def merge_citizen_packs(project, manifest, citizen, blobs):
     manifest['raw_glb_bytes'] += sum(row['actual_bytes'] for row in additions)
     manifest['verified_git_blob_count'] += len({row['repo_path'] for row in additions})
 
+def omit_optional_close_packs(project, manifest):
+    # Integrated/native developer builds are already near their bounded
+    # raw-art ceiling. Do not raise that ceiling for one real carrier pack.
+    # Two optional inspection-only HQ wildlife packs (not active V2
+    # selection IDs) are excluded from this isolated export only. Their
+    # normal mobile models, source files and legacy inspection stage are
+    # untouched; the renderer already falls back when HQ is absent.
+    omit = {"animal_assets/close/African_Elephant_close.glb", "animal_assets/close/Bengal_Tiger_close.glb"}
+    omitted = []
+    kept = []
+    for row in manifest["asset_packs"]:
+        if row["target"] not in omit:
+            kept.append(row)
+            continue
+        target = project / row["target"]
+        if target.stat().st_size != row["actual_bytes"] or sha256(target) != row["actual_sha256"]:
+            raise ValueError("Optional integrated inspection pack changed after staging")
+        target.unlink()  # only this verified copy in the isolated export
+        omitted.append({"target": row["target"], "source": row["repo_path"], "bytes": row["actual_bytes"], "sha256": row["actual_sha256"]})
+    if {row["target"] for row in omitted} != omit:
+        raise ValueError("Unexpected integrated optional-inspection roster")
+    manifest["asset_packs"] = kept
+    manifest["raw_glb_bytes"] -= sum(row["bytes"] for row in omitted)
+    manifest["verified_git_blob_count"] -= len({row["source"] for row in omitted})
+    manifest["optional_inspection_packs_omitted"] = omitted
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--repo-root',type=Path,required=True)
@@ -59,14 +85,14 @@ def main():
     if registry not in {r['path'] for r in manifest['runtime_sources']}:
         raise ValueError('Citizen registry is absent from checked export data')
     merge_citizen_packs(project,manifest,citizen,blobs)
+    omit_optional_close_packs(project,manifest)
     # Legacy/integrated developer recovery only: seven approved original
-    # housing variant packs add 14,959,796 raw bytes. Current exact full
-    # legacy+native stage is 440,781,788 B, narrowly above the old 420 MiB
-    # cap (440,401,920 B); retain all existing assets with a bounded
-    # 421 MiB ceiling. The separate V1 Android core cap/derivative path
+    # housing variant packs add 14,959,796 raw bytes. Retain the bounded 421 MiB ceiling;
+    # archive sources are never deleted and the legacy-only inspection
+    # export can still stage the original high-detail assets. The separate V1 Android core cap/derivative path
     # is unchanged and substantially smaller.
     if manifest['raw_glb_bytes']>421*1024**2 or len(manifest['asset_packs'])>380:
-        raise ValueError('Combined integrated visual stage exceeds bounded export budget')
+        raise ValueError(f'Combined integrated visual stage exceeds bounded export budget: {manifest["raw_glb_bytes"]} bytes, {len(manifest["asset_packs"])} packs')
     manifest['citizen_packs']=citizen['packs']
     manifest['citizen_bytes']=citizen['bytes']
     probe='game/scripts/integrated_native_probe.gd'

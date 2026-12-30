@@ -2,6 +2,7 @@ extends RefCounted
 ## One research ledger, one payment per technology family. Grants actual
 ## construction and recipe prerequisites; age, stock, labor and site checks
 ## remain in the workshop. No automatic technology grants from age alone.
+const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const Camp=preload("res://game/scripts/settler_camp.gd")
 const STARTER_SCHOOL:="BLD-000031" # historical communal hearth, open-air learning circle
 # Each level earns on one shared clock regardless of duplicate buildings.
@@ -34,7 +35,8 @@ const BRANCH_PURPOSE:={
 	"construction":"Specialized builders and faster construction.",
 	"material":"Material-saving construction methods.",
 	"demolition":"Recovery of materials from completed buildings.",
-	"currency":"OriginCoin exchange mediums; settlements use goods and barter before currency."
+	"currency":"OriginCoin exchange mediums; settlements use goods and barter before currency.",
+	"lighting":"Fueled outdoor lighting and oil fixtures. Actual owned fuel supports visual night emission."
 }
 const StockGroups=preload("res://game/scripts/settlement_stock_categories.gd")
 const SPECIAL:={"BLD-000801":"medicine_novice","BLD-000811":"medicine_novice","BLD-000871":"education_school","BLD-000872":"education_school","BLD-000881":"education_school","BLD-000882":"education_school","PBL-000046":"education_university","PBL-000047":"education_university","BLD-000921":"education_advanced","BLD-000922":"education_advanced","BLD-000923":"education_advanced","BLD-000924":"education_advanced","BLD-000925":"education_university","BLD-000926":"education_university","BLD-000927":"education_university","BLD-000864":"construction_organization","BLD-000865":"construction_organization","BLD-000869":"construction_mechanization","BLD-910003":"medicine_novice","BLD-000116":"medicine_novice","BLD-910009":"medicine_intermediate","PBL-000039":"medicine_advanced","PBL-000040":"medicine_advanced","PBL-000045":"education_school","BLD-910001":"education_advanced","BLD-910011":"education_advanced","BLD-910015":"education_university","BLD-000928":"education_university","BLD-000929":"education_university","PBL-000115":"agriculture_basic","PBL-000114":"agriculture_irrigated","PBL-000113":"agriculture_irrigated","PBL-000208":"agriculture_specialized","PBL-000209":"agriculture_specialized","PBL-000119":"agriculture_specialized","BLD-000036":"safety_watch","BLD-920010":"safety_police"}
@@ -160,9 +162,17 @@ func bind(owner,catalog,base:Array)->void:
 		method.methods=[level[4]]
 		_tag(method,"Buildings");_tag(method,"Materials");_tag(method,"Industry");_tag(method,"Tools")
 		if id.begins_with("construction_"):_tag(method,"People")
+	if not owner.definition("LGT-000006").is_empty():
+		var lighting:=_node("outdoor_lighting","Outdoor Fire Lighting",ages.find("Neolithic"),3)
+		lighting.methods=["Build actual funded outdoor fire fixtures. Each lit night consumes owned fuel."];_tag(lighting,"Lighting")
+		var oil:=_node("outdoor_oil_lighting","Outdoor Oil Lighting",ages.find("Bronze Age"),5,"outdoor_lighting")
+		oil.methods=["Fund actual oil lanterns with owned sesame oil. No electricity or automatic fuel."];_tag(oil,"Lighting")
 	for d in owner.definitions():
 		var rank:=maxi(0,ages.find(Camp.required(d,ages,true)))
 		var gate:String=SPECIAL.get(d.id,"")
+		if Lights.has(str(d.id)):
+			if "research.outdoor_oil_lighting" in d.techs:gate="outdoor_oil_lighting"
+			elif "research.outdoor_lighting" in d.techs:gate="outdoor_lighting"
 		# Same production family grants all its genuinely supported variant
 		# blueprints; each variant still respects its own minimum building era.
 		if bool(d.get("procedural_industry",false)) or bool(d.get("procedural_recipe_variant",false)):gate=str(gates.get(d.get("recipe_station",""),gate))
@@ -300,6 +310,7 @@ func buy(id:String,rank:int,day:int)->Dictionary:
 	return {"ok":true,"reason":str(row.name)+" researched","buildings":row.buildings.size(),"grants":row.grants.size(),"methods":row.methods.size()}
 func _branch(id:String)->String:
 	if id.begins_with("family_"):return id.get_slice("_",2)
+	if id.begins_with("outdoor_"):return "lighting"
 	return id.get_slice("_",0)
 
 func _reindex()->void:

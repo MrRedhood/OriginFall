@@ -252,6 +252,9 @@ static func expansion_winter_min(number:int)->float:
 	return INF
 
 func expansion_flora_eligible(sample:Dictionary,latitude:float)->Array[int]:
+	return _v2_flora_eligible(sample,latitude,EXPANSION_RULES_REV9)
+
+func _v2_flora_eligible(sample:Dictionary,latitude:float,rules:Array)->Array[int]:
 	var allowed:Array[int]=[]
 	if sample.get("water")!="none" or bool(sample.get("fictional_terrain",true)) or sample.get("salinity")!="none":return allowed
 	var ch=sample.get("climate")
@@ -266,7 +269,7 @@ func expansion_flora_eligible(sample:Dictionary,latitude:float)->Array[int]:
 	var t:=float(ch.annual_temperature_c);var wet:=float(sample.moisture);var h:=float(sample.height);var fertility:=float(sample.soil_fertility)
 	var winter:=t-(5.0+15.0*(1.0-z/(2.0*V2_HALF_M)))-3.0
 	if wet<0 or wet>1 or h<0 or fertility<0 or fertility>1:return allowed
-	for r in EXPANSION_RULES_REV9:
+	for r in rules:
 		if int(sample.get("landform_id",-1)) not in r[1] or int(sample.get("biome",-1)) not in r[2] or str(sample.get("soil_type","")) not in r[3]:continue
 		if t<r[4] or t>r[5] or wet<r[6] or wet>r[7] or h>r[8] or winter<r[9] or fertility<r[10]:continue
 		if float(r[11])>0.0:
@@ -277,6 +280,38 @@ func expansion_flora_eligible(sample:Dictionary,latitude:float)->Array[int]:
 			if not is_finite(coast_distance) or coast_distance<0.0 or coast_distance>float(r[12]):continue
 		allowed.append(int(r[0]))
 	return allowed
+
+## V2 revision10: sparse raw aerial clipping species, separate from
+## edible biomass and wood. Same conservative V2 habitat rule schema as
+## revision9; documented authored species only, no invented organs/food.
+const BOTANICAL_RULES_REV10=[
+	[53,[1,6,23],[2,4],["loam","forest loam","alluvial loam"],3.0,27.0,.24,.80,2000.0,-25.0,.24,0.0,0.0], # Yarrow
+	[56,[6,23],[2,4,11],["forest loam","alluvial loam"],5.0,27.0,.40,.88,1600.0,-16.0,.30,0.0,0.0], # Peppermint
+	[57,[1,4,6],[2,4,5],["loam","seasonal loam","forest loam"],10.0,29.0,.22,.63,1600.0,-9.0,.24,0.0,0.0], # Sage
+	[58,[1,4,6],[2,4,5],["loam","seasonal loam","forest loam"],8.0,28.0,.20,.61,1800.0,-12.0,.23,0.0,0.0], # Thyme
+	[59,[1,4,6],[2,4,5],["loam","seasonal loam","forest loam"],12.0,28.0,.20,.61,1400.0,-8.0,.24,0.0,0.0], # Lavender
+	[60,[1,4,6],[2,4,5],["loam","seasonal loam","forest loam"],14.0,32.0,.20,.60,1200.0,-5.0,.24,0.0,0.0], # Rosemary
+	[67,[1,6,23],[2,4],["loam","forest loam","alluvial loam"],3.0,26.0,.25,.80,2000.0,-22.0,.24,0.0,0.0], # Mugwort
+	[168,[5],[1],["humid weathered soil"],21.0,36.0,.58,.94,1100.0,3.0,.38,0.0,0.0], # Rattan
+	[173,[23],[1,5,11],["alluvial loam"],18.0,36.0,.44,.94,900.0,1.0,.32,32.0,0.0], # Papyrus dry bank
+	[174,[23],[2,3,4,11],["alluvial loam"],3.0,27.0,.44,.94,1700.0,-20.0,.30,40.0,0.0] # Bulrush dry bank
+]
+const BOTANICAL_DENSITY:=.09
+const BOTANICAL_DENSITY_SALT:=447
+const BOTANICAL_PICK_SALT:=448
+const BotanicalClipping=preload("res://game/scripts/botanical_clipping.gd")
+static func botanical_number(number:int)->bool:
+	for row in BOTANICAL_RULES_REV10:
+		if int(row[0])==number:return true
+	return false
+
+static func botanical_winter_min(number:int)->float:
+	for row in BOTANICAL_RULES_REV10:
+		if int(row[0])==number:return float(row[9])
+	return INF
+
+func botanical_flora_eligible(sample:Dictionary,latitude:float)->Array[int]:
+	return _v2_flora_eligible(sample,latitude,BOTANICAL_RULES_REV10)
 
 const GatherBindingContract=preload("res://game/scripts/gather_binding_catalog.gd")
 
@@ -414,6 +449,8 @@ static func seed_stock_season_eligible(number:int,sample:Dictionary)->bool:
 	return false
 
 static func supplemental_contract(revision:int=1)->String:
+	if revision==10:
+		return JSON.stringify({"revision":10,"algorithm":"v2_revision9_empty_16m_grid_v1","parent_contract":supplemental_contract(9),"added_rules":BOTANICAL_RULES_REV10,"density":BOTANICAL_DENSITY,"density_salt":BOTANICAL_DENSITY_SALT,"pick_salt":BOTANICAL_PICK_SALT,"winter_policy":"v2_exact_annual_amplitude_and_weather_envelope_v1","admission":"legacy_then_all_prior_then_botanical","clipping_policy":BotanicalClipping.POLICY,"clipping_products":BotanicalClipping.PRODUCTS,"clipping_schema":6},"",true,true).sha256_text()
 	if revision==9:
 		return JSON.stringify({"revision":9,"algorithm":"v2_revision8_empty_16m_grid_v1","parent_contract":supplemental_contract(8),"added_rules":EXPANSION_RULES_REV9,"density":EXPANSION_DENSITY,"density_salt":EXPANSION_DENSITY_SALT,"pick_salt":EXPANSION_PICK_SALT,"winter_policy":"v2_exact_annual_amplitude_and_weather_envelope_v1","admission":"legacy_then_all_prior_then_expansion","gather_rev8_digest":GatherBindingContract.REV8_BINDING_DIGEST,"gather_rev9_sha256":GatherBindingContract.REV9_SHA256},"",true,true).sha256_text()
 	if revision==8:
@@ -437,6 +474,10 @@ static func supplemental_contract(revision:int=1)->String:
 	return JSON.stringify({"revision":1,"algorithm":"legacy_empty_16m_grid_v1","rules":SUPPLEMENTAL_FLORA_RULES,"density":SUPPLEMENTAL_DENSITY,"density_salt":SUPPLEMENTAL_DENSITY_SALT,"pick_salt":SUPPLEMENTAL_PICK_SALT},"",true,true).sha256_text()
 
 func supplemental_flora_eligible(sample:Dictionary,latitude:float,revision:int=1)->Array[int]:
+	if revision==10:
+		var prior:=supplemental_flora_eligible(sample,latitude,9)
+		prior.append_array(botanical_flora_eligible(sample,latitude))
+		return prior
 	if revision==9:
 		var prior:=supplemental_flora_eligible(sample,latitude,8)
 		prior.append_array(expansion_flora_eligible(sample,latitude))

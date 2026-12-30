@@ -210,8 +210,17 @@ jobs:
             # V1 derivatives are reproducibly generated; no second committed
             # copy of the original GLB library is required.
             archive="$RUNNER_TEMP/blender-4.3.2-linux-x64.tar.xz"
-            curl --fail --location --retry 3 --silent --show-error https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o "$archive"
-            printf '%s  %s\n' '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6' "$archive" | sha256sum --check
+            digest='4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6'
+            success=0
+            for base in https://download.blender.org https://mirror.blender.org https://mirror.clarkson.edu/blender; do
+              rm -f "$archive"
+              if curl --fail --location --retry 2 --connect-timeout 15 --max-time 300 --silent --show-error "$base/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz" -o "$archive" &&
+                 printf '%s  %s\n' "$digest" "$archive" | sha256sum --check --status; then
+                success=1; break
+              fi
+            done
+            test "$success" -eq 1
+            printf '%s  %s\n' "$digest" "$archive" | sha256sum --check
             tar -xf "$archive" -C "$RUNNER_TEMP"
             blender="$RUNNER_TEMP/blender-4.3.2-linux-x64/blender"
             "$blender" --version | grep -Fx 'Blender 4.3.2'

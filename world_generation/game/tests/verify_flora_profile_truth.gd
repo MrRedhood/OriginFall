@@ -24,7 +24,7 @@ func run()->void:
 	ck(not gathered.is_empty(),"Exact current additive gather binding catalog")
 	if gathered.is_empty():quit(1);return
 	var gather:Dictionary=gathered.profiles
-	var legacy:Dictionary={};var supplemental:Dictionary={};var woodland:Dictionary={};var regional:Dictionary={};var wild:Dictionary={};var forest:Dictionary={};var raw_stock:Dictionary={};var aquatic:Dictionary={};var expansion:Dictionary={};var pool:Dictionary={}
+	var legacy:Dictionary={};var supplemental:Dictionary={};var woodland:Dictionary={};var regional:Dictionary={};var wild:Dictionary={};var forest:Dictionary={};var raw_stock:Dictionary={};var aquatic:Dictionary={};var expansion:Dictionary={};var botanical:Dictionary={};var pool:Dictionary={}
 	for row in env:
 		for n in row.flora:pool[int(n)]=true
 	for rule in Habitat.FLORA_RULES:
@@ -38,6 +38,7 @@ func run()->void:
 	for rule in Habitat.RAW_STOCK_RULES_REV6:raw_stock[int(rule[0])]=true
 	for rule in Habitat.FLOATING_STOCK_RULES_REV7:aquatic[int(rule[0])]=true
 	for rule in Habitat.EXPANSION_RULES_REV9:expansion[int(rule[0])]=true
+	for rule in Habitat.BOTANICAL_RULES_REV10:botanical[int(rule[0])]=true
 	var totals:Dictionary={};var accessible_plants:=0;var active_actions:=0;var locked_actions:=0
 	for group in ["PLT","CRP"]:
 		var raw:Dictionary=j("res://game/data/asset_profiles/"+group+".json").records
@@ -46,10 +47,11 @@ func run()->void:
 			var generation:="crop_catalog" if group=="CRP" else ("supplemental_revision_1" if supplemental.has(n) else ("supplemental_revision_2" if woodland.has(n) else ("supplemental_revision_3" if regional.has(n) else ("supplemental_revision_4" if wild.has(n) else ("supplemental_revision_5" if forest.has(n) else ("supplemental_revision_6" if raw_stock.has(n) else ("terrestrial_legacy" if legacy.has(n) else ("marine_candidate_only" if n in [256,288] else "catalog_only"))))))))
 			if group=="PLT" and aquatic.has(n):generation="supplemental_revision_7_aquatic"
 			if group=="PLT" and expansion.has(n):generation="supplemental_revision_9"
+			if group=="PLT" and botanical.has(n):generation="supplemental_revision_10"
 			totals[generation]=int(totals.get(generation,0))+1
 			ck(p.name==raw[aid].name and p.plant_access.generation==generation,"Exact asset and generation classification "+aid)
 			ck(p.plant=={"growth_days":s.growth_ticks,"germination_days":s.germination_days,"lifespan_days":s.lifespan_days,"edible":s.edible_capacity,"wood":s.wood_capacity,"nectar":s.nectar_capacity},"Biological timing/capacity unchanged "+aid)
-			var natural:bool=generation in ["terrestrial_legacy","supplemental_revision_1","supplemental_revision_2","supplemental_revision_3","supplemental_revision_4","supplemental_revision_5","supplemental_revision_6","supplemental_revision_7_aquatic","supplemental_revision_9"]
+			var natural:bool=generation in ["terrestrial_legacy","supplemental_revision_1","supplemental_revision_2","supplemental_revision_3","supplemental_revision_4","supplemental_revision_5","supplemental_revision_6","supplemental_revision_7_aquatic","supplemental_revision_9","supplemental_revision_10"]
 			var current:Array=[];var later:Array=[]
 			if natural:
 				for lane in gather.get(aid,{}).get("lanes",{}):
@@ -75,6 +77,7 @@ func run()->void:
 			if generation=="supplemental_revision_4":ck(p.find.contains("revision 4") and p.find.contains("Published revisions 0, 1, 2 and 3 and reference worlds"),"Exact conditional rev4 onward "+aid)
 			if generation=="supplemental_revision_5":ck(p.find.contains("revision 5") and p.find.contains("Published revisions 0, 1, 2, 3 and 4 and reference worlds"),"Exact conditional rev5 onward "+aid)
 			if generation=="supplemental_revision_6":ck(p.find.contains("revision 6") and p.find.contains("Published revisions 0, 1, 2, 3, 4 and 5") and p.acquire.contains("raw game stock") and p.use.contains("No real-world consumption"),"Raw stock rev6 only, no ingestion claim "+aid)
+			if generation=="supplemental_revision_10":ck(p.find.contains("revision 10 only") and p.find.contains("revisions 0–9") and p.acquire.contains("raw game material") and p.acquire.contains("No root harvesting"),"Exact nonfood V2 revision10 restriction "+aid)
 			if generation=="supplemental_revision_9":ck(p.find.contains("revision 9 only") and p.find.contains("revisions 0–8") and p.acquire.contains("finite raw game stock") and p.use.contains("No real-world"),"Exact V2 revision 9 restriction "+aid)
 			if generation=="supplemental_revision_7_aquatic":ck(p.find.contains("Revision 7") and p.acquire.contains("dry bank within 4 m") and p.use.contains("no real-world consumption"),"Exact shallow raw collection "+aid)
 			if not later.is_empty():ck(p.acquire.contains("locked in current workshop"),"Later-era action explicit "+aid)
@@ -85,8 +88,8 @@ func run()->void:
 			var live_text:=ProfilePanel.profile_text(live)
 			ck(live.observed==observed and live_text.contains("Remaining edible units (observed biology, not inventory)\n3") and profiles.inspect(aid).observed.is_empty(),"Observed scalar provenance preserved, not static capacity substituted "+aid)
 			ck(profiles.cache_count()<=3,"Bounded three-shard lazy profile cache "+aid)
-	ck(totals=={"terrestrial_legacy":50,"supplemental_revision_1":8,"marine_candidate_only":2,"supplemental_revision_2":4,"supplemental_revision_3":3,"supplemental_revision_4":10,"supplemental_revision_5":7,"supplemental_revision_6":8,"supplemental_revision_7_aquatic":2,"catalog_only":167,"crop_catalog":22,"supplemental_revision_9":10},"All exact 271 PLT +22 CRP coverage")
-	ck(accessible_plants==69 and active_actions==80 and locked_actions==2,"Actual mapped action counts")
+	ck(totals=={"terrestrial_legacy":50,"supplemental_revision_1":8,"marine_candidate_only":2,"supplemental_revision_2":4,"supplemental_revision_3":3,"supplemental_revision_4":10,"supplemental_revision_5":7,"supplemental_revision_6":8,"supplemental_revision_7_aquatic":2,"catalog_only":157,"crop_catalog":22,"supplemental_revision_9":10,"supplemental_revision_10":10},"All exact 271 PLT +22 CRP coverage")
+	ck(accessible_plants==79 and active_actions==90 and locked_actions==2,"Actual mapped action counts")
 	var oak:Dictionary=profiles.inspect("PLT-000026")
 	ck(oak.acquire.contains("Fell for Oak log") and not oak.acquire.contains("Collect Acorn"),"Acorn-named oak art does not promise unmapped acorn stock")
 	ck(profiles.inspect("PLT-000163").acquire.contains("60 in-game days") and profiles.inspect("PLT-000163").acquire.contains("healthy growth at the scheduled check") and profiles.inspect("PLT-000171").acquire.contains("share one finite"),"Finite bamboo and reed owner specifics retained")

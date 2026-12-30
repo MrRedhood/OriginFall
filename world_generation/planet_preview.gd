@@ -718,6 +718,7 @@ func _place_camp()->void:
 	hud_layout._refresh_stocks()
 	workshop_dirty=true
 	settler_refresh=0
+	building_presenter.bind_lighting(workshop.lighting)
 	settler_view.begin_arrival(world,workshop.camp,workshop.construction,target,zoom)
 
 func _toggle_map()->void:
@@ -852,6 +853,7 @@ func _update_solar()->void:
 	# this one bounded sample for camera HUD; no separate weather query/scan.
 	var sampled:Dictionary=world.sample(ll[0],ll[1],180+tick/Solar.DAY_TICKS)
 	var sky:=Solar.state(ll[0],ll[1],tick,sampled.get("climate",{}))
+	if building_presenter!=null and building_presenter.set_lighting_night(float(sky.altitude_degrees)<0.0):workshop_dirty=true
 	day=int(sky.day)
 	var light_position:Vector3=sky.direction*1000.0
 	var axis:=Vector3.FORWARD if absf(sky.direction.y)>.99 else Vector3.UP
@@ -1650,6 +1652,7 @@ func _setup_workshop()->void:
 	workshop.set_site_async_generation(true)
 	building_presenter.bind(world,workshop.construction)
 	building_presenter.bind_farms(workshop.farms)
+	building_presenter.bind_lighting(workshop.lighting)
 	profile_catalog.construction_catalog=workshop.construction
 	profile_catalog.bind_gameplay_scope(world,living.ecology if living!=null else null,workshop.production)
 	construction_panel.bind(workshop.construction,workshop.production,_workshop_context,_workshop_command)
@@ -1784,6 +1787,10 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 		if result.ok:
 			living.message=str(result.reason)
 			cultivation_last_refresh=-1000
+	elif str(cmd.get("action",""))=="set_outdoor_light":
+		var ctx:=_workshop_context()
+		if ctx.is_empty():return {"ok":false,"reason":"Select an actual lamp."}
+		result=workshop.command_outdoor_light(cmd,float(ctx.lat),float(ctx.lon),_current_game_day())
 	elif str(cmd.get("action","")) in ["raw_tank_transfer","raw_tank_withdraw","raw_tank_cancel"]:
 		var ctx:=_workshop_context()
 		if ctx.is_empty():return {"ok":false,"reason":"Select an actual water facility"}
@@ -2251,6 +2258,7 @@ func _process_workshop()->void:
 			elif living.apply_independent_restore(restored):
 				building_presenter.bind(world,workshop.construction)
 				building_presenter.bind_farms(workshop.farms)
+				building_presenter.bind_lighting(workshop.lighting)
 				if virtual_markers!=null:virtual_markers.bind(world,workshop.construction);_virtual_marker_dirty=true
 				profile_catalog.construction_catalog=workshop.construction
 				profile_catalog.bind_gameplay_scope(world,living.ecology,workshop.production)
@@ -2348,7 +2356,7 @@ func _prepare_initial_world(seed:int,restore:bool=false):
 	var use_virtual:=requested_virtual and not restore
 	var virtual_side:int=VirtualCoordinates.SIDE_M
 	var fauna_revision:=3 if use_virtual else 0
-	var flora_version:=World.FLORA_WILD_EXPANSION if use_virtual else World.FLORA_SEED_STOCK
+	var flora_version:=World.FLORA_BOTANICAL_CLIPPING if use_virtual else World.FLORA_SEED_STOCK
 	if restore:
 		# The checked payload identifies its world contract. A damaged current
 		# generation may use previous metadata as a hint but never auto-loads it.
@@ -2363,7 +2371,7 @@ func _prepare_initial_world(seed:int,restore:bool=false):
 				if use_virtual:
 					fauna_revision=FaunaRoster.revision_for_saved_digest(saved.data.get("ecology",{}).get("v1_fauna_roster_sha256"))
 					flora_version=World.saved_flora_revision(saved.data,seed)
-					if fauna_revision<0 or flora_version not in [World.FLORA_SEED_STOCK,World.FLORA_WILD_EXPANSION] or (virtual_side==VirtualCoordinates.LEGACY_SIDE_M and (fauna_revision!=0 or flora_version!=World.FLORA_SEED_STOCK)):return {"recovery_required":true}
+					if fauna_revision<0 or flora_version not in [World.FLORA_SEED_STOCK,World.FLORA_WILD_EXPANSION,World.FLORA_BOTANICAL_CLIPPING] or (virtual_side==VirtualCoordinates.LEGACY_SIDE_M and (fauna_revision!=0 or flora_version!=World.FLORA_SEED_STOCK)):return {"recovery_required":true}
 				break
 	if restore and _v1_package() and not use_virtual:return {"recovery_required":true}
 	if use_virtual:

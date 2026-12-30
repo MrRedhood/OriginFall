@@ -446,8 +446,8 @@ func _patch_plant_candidates(t:Vector2i,k:String)->Array:
 	# supplemental plants, even when the bounded patch is already full.
 	candidates.sort_custom(func(a,b):
 		var added_a:bool=bool(a.get("supplemental",false));var added_b:bool=bool(b.get("supplemental",false))
-		var rank_a:=7 if a.get("supplemental_revision",0)==WorldFlora.FLORA_WILD_EXPANSION else 6 if a.get("supplemental_revision",0)==WorldFlora.FLORA_FLOATING_STOCK else 5 if a.get("supplemental_revision",0)==WorldFlora.FLORA_RAW_STOCK else 4 if a.get("supplemental_revision",0)==WorldFlora.FLORA_FOREST_STOCK else 3 if a.get("supplemental_revision",0)==WorldFlora.FLORA_WILD_STOCK else 2 if a.get("supplemental_revision",0)==WorldFlora.FLORA_REGIONAL_TREES else 1 if added_a else 0
-		var rank_b:=7 if b.get("supplemental_revision",0)==WorldFlora.FLORA_WILD_EXPANSION else 6 if b.get("supplemental_revision",0)==WorldFlora.FLORA_FLOATING_STOCK else 5 if b.get("supplemental_revision",0)==WorldFlora.FLORA_RAW_STOCK else 4 if b.get("supplemental_revision",0)==WorldFlora.FLORA_FOREST_STOCK else 3 if b.get("supplemental_revision",0)==WorldFlora.FLORA_WILD_STOCK else 2 if b.get("supplemental_revision",0)==WorldFlora.FLORA_REGIONAL_TREES else 1 if added_b else 0
+		var rank_a:=8 if a.get("supplemental_revision",0)==WorldFlora.FLORA_BOTANICAL_CLIPPING else 7 if a.get("supplemental_revision",0)==WorldFlora.FLORA_WILD_EXPANSION else 6 if a.get("supplemental_revision",0)==WorldFlora.FLORA_FLOATING_STOCK else 5 if a.get("supplemental_revision",0)==WorldFlora.FLORA_RAW_STOCK else 4 if a.get("supplemental_revision",0)==WorldFlora.FLORA_FOREST_STOCK else 3 if a.get("supplemental_revision",0)==WorldFlora.FLORA_WILD_STOCK else 2 if a.get("supplemental_revision",0)==WorldFlora.FLORA_REGIONAL_TREES else 1 if added_a else 0
+		var rank_b:=8 if b.get("supplemental_revision",0)==WorldFlora.FLORA_BOTANICAL_CLIPPING else 7 if b.get("supplemental_revision",0)==WorldFlora.FLORA_WILD_EXPANSION else 6 if b.get("supplemental_revision",0)==WorldFlora.FLORA_FLOATING_STOCK else 5 if b.get("supplemental_revision",0)==WorldFlora.FLORA_RAW_STOCK else 4 if b.get("supplemental_revision",0)==WorldFlora.FLORA_FOREST_STOCK else 3 if b.get("supplemental_revision",0)==WorldFlora.FLORA_WILD_STOCK else 2 if b.get("supplemental_revision",0)==WorldFlora.FLORA_REGIONAL_TREES else 1 if added_b else 0
 		return rank_a<rank_b if rank_a!=rank_b else str(a.id)<str(b.id))
 	return candidates
 
@@ -471,7 +471,8 @@ func plant_habitat_for_weather(asset:String,sample:Dictionary)->Dictionary:
 	var light:float=float(climate.get("daylight_hours",12.0))
 	var forest_revision:bool=world.has_method("flora_revision") and world.flora_revision()>=WorldFlora.FLORA_FOREST_STOCK
 	var expansion:bool=asset.begins_with("PLT-") and world.has_method("flora_revision") and world.flora_revision()>=WorldFlora.FLORA_WILD_EXPANSION and WorldFlora.HabitatRules.expansion_number(int(asset.substr(4)))
-	var tropical:bool=(expansion and asset in ["PLT-000023","PLT-000170","PLT-000202"]) or form in TROPICAL_FORMS or (forest_revision and asset in ["PLT-000016","PLT-000019","PLT-000024"])
+	var botanical:bool=asset.begins_with("PLT-") and world.has_method("flora_revision") and world.flora_revision()>=WorldFlora.FLORA_BOTANICAL_CLIPPING and WorldFlora.HabitatRules.botanical_number(int(asset.substr(4)))
+	var tropical:bool=(botanical and asset in ["PLT-000168","PLT-000173"]) or (expansion and asset in ["PLT-000023","PLT-000170","PLT-000202"]) or form in TROPICAL_FORMS or (forest_revision and asset in ["PLT-000016","PLT-000019","PLT-000024"])
 	var warm_annual:bool=p.annual and form in WARM_ANNUAL_FORMS
 	var wild_revision:bool=world.has_method("flora_revision") and world.flora_revision()>=WorldFlora.FLORA_WILD_STOCK
 	var raw_revision:bool=world.has_method("flora_revision") and world.flora_revision()>=WorldFlora.FLORA_RAW_STOCK
@@ -485,6 +486,7 @@ func plant_habitat_for_weather(asset:String,sample:Dictionary)->Dictionary:
 	elif p.annual:minimum=4.0
 	if cold_berry:minimum=5.0 if asset in ["PLT-000006","PLT-000007","PLT-000009"] else 4.0 if asset=="PLT-000012" else 2.0
 	if cold_leaf:minimum=4.0
+	if botanical and asset in ["PLT-000057","PLT-000058","PLT-000059","PLT-000060"]:minimum=7.0
 	if expansion and asset=="PLT-000050":minimum=10.0
 	if expansion and asset in ["PLT-000048","PLT-000051"]:minimum=5.0
 	if floating:minimum=6.0 if asset=="PLT-000185" else 12.0
@@ -493,7 +495,7 @@ func plant_habitat_for_weather(asset:String,sample:Dictionary)->Dictionary:
 	# Temperate deciduous wood remains dormant during its actual local
 	# winter, including a brief warm spell. Evergreens use climate threshold.
 	if p.wood_capacity>0 and not tropical and form not in EVERGREEN_FORMS and not (expansion and asset=="PLT-000166") and season==3:active=false
-	if (cold_berry or cold_leaf or (expansion and asset in ["PLT-000048","PLT-000050","PLT-000051"])) and season==3:active=false
+	if (cold_berry or cold_leaf or (botanical and not tropical) or (expansion and asset in ["PLT-000048","PLT-000050","PLT-000051"])) and season==3:active=false
 	var cold_tolerant_dormant:=false
 	if not p.annual and not tropical and not active and asset.begins_with("PLT-"):
 		var plant_number:=int(asset.substr(4))
@@ -515,6 +517,7 @@ func plant_habitat_for_weather(asset:String,sample:Dictionary)->Dictionary:
 			var winter_min:float=WorldFlora.HabitatRules.raw_stock_winter_min(plant_number)
 			if winter_min<=0.0 and temp<minimum and temp>=winter_min-3.0:cold_tolerant_dormant=true
 	if expansion and not active and not tropical and temp>=WorldFlora.HabitatRules.expansion_winter_min(int(asset.substr(4))):cold_tolerant_dormant=true
+	if botanical and not active and not tropical and temp>=WorldFlora.HabitatRules.botanical_winter_min(int(asset.substr(4))):cold_tolerant_dormant=true
 	if floating and asset=="PLT-000185" and not active and temp>=-8.0:cold_tolerant_dormant=true
 	var viable:=true
 	if floating and asset=="PLT-000186" and temp<=0.0:viable=false

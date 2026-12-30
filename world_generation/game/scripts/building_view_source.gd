@@ -12,6 +12,7 @@ const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
 const HaulCatalog=preload("res://game/scripts/city_haul_catalog.gd")
 const RecipeVariants=preload("res://game/scripts/city_recipe_variants.gd")
 const RawWaterCatalog=preload("res://game/scripts/city_raw_water_catalog.gd")
+const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
@@ -21,6 +22,7 @@ const MAX_DISTANCE_M:=2000.0
 var _world_ref:WeakRef
 var _owner_ref:WeakRef
 var _farms_ref:WeakRef
+var _lighting_ref:WeakRef
 var _owner_revision:=-1
 const PATH_SURFACE_CACHE_LIMIT:=64
 const ROAD_SAMPLES_PER_REFRESH:=51 # independent from rendered road count
@@ -28,12 +30,15 @@ var _path_surface_cache:Dictionary={}
 var _path_surface_lru:Array[String]=[]
 
 func configure(world,authority)->bool:
-	_world_ref=null;_owner_ref=null;_farms_ref=null;_owner_revision=-1;_path_surface_cache.clear();_path_surface_lru.clear()
+	_world_ref=null;_owner_ref=null;_farms_ref=null;_lighting_ref=null;_owner_revision=-1;_path_surface_cache.clear();_path_surface_lru.clear()
 	if world==null or authority==null or not world is RefCounted or not authority is RefCounted:return false
 	if not world.has_method("local_xy") or not world.has_method("distance_m") or not authority.has_method("building_view_nearest") or not authority.has_method("definitions") or not authority.has_method("matches_view_world") or not authority.has_method("view_binding_revision"):return false
 	if not authority.matches_view_world(world):return false
 	_world_ref=weakref(world);_owner_ref=weakref(authority);_owner_revision=int(authority.view_binding_revision())
 	return true
+
+func bind_lighting(lighting)->void:
+	_lighting_ref=weakref(lighting) if lighting is RefCounted else null
 
 func bind_farms(farms)->void:
 	_farms_ref=weakref(farms) if farms is RefCounted else null
@@ -63,6 +68,7 @@ func visual_catalog()->Dictionary:
 		if HaulCatalog.has(str(d.id)):entry["procedural_haul_endpoint"]=true
 		if RecipeVariants.has(str(d.id)):entry["procedural_recipe_variant"]=true
 		if RawWaterCatalog.has(str(d.id)):entry["procedural_raw_water_tank"]=true
+		if Lights.has(str(d.id)):entry["procedural_outdoor_light"]=true
 		if d.has("archetype_id"):entry["archetype_id"]=str(d.archetype_id)
 		defs.append(entry)
 	return {"ok":true,"version":API_VERSION,"world_seed":str(world.world_seed),"definitions":defs}
@@ -137,6 +143,9 @@ func render_snapshot(lat:float,lon:float,max_distance_m:float,limit:int)->Dictio
 			if Plots.is_farm(str(row.definition_id)) and row.status in ["complete","repairing"] and _farms_ref!=null:
 				var crop:=CropVisuals.from_owner(_farms_ref.get_ref(),row.id)
 				if not crop.is_empty():row["crop_visual"]=crop
+		if Lights.has(str(row.definition_id)) and _lighting_ref!=null:
+			var lighting=_lighting_ref.get_ref()
+			if lighting!=null:row["lamp_funded"]=bool(lighting.state(row.id).get("lit",false))
 		if Footpath.is_route(str(row.definition_id)):
 			var projection:=_surface_for_path(world,owner,r,work_budget)
 			if not projection.ok:return {"ok":false,"reason":"path_surface_unavailable"}

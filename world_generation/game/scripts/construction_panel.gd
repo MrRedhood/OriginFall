@@ -52,7 +52,7 @@ var _tab_buttons:Array[Button]=[]
 var _tab_pages:Array[VBoxContainer]=[]
 var _active_tab:=0
 var _tab_scroll:ScrollContainer
-const ROLE_NAMES:={"":"All roles","shelter":"Shelter","storage":"Storage","processing":"Workshops","water":"Water","sanitation":"Sanitation","civic":"Civic","path":"Paths","road":"Roads","livestock":"Pastures & barns","farm":"Crop farms","safety":"Public safety"}
+const ROLE_NAMES:={"":"All roles","shelter":"Shelter","storage":"Storage","processing":"Workshops","water":"Water","sanitation":"Sanitation","civic":"Civic","path":"Paths","road":"Roads","livestock":"Pastures & barns","farm":"Crop farms","safety":"Public safety","lighting":"Outdoor lighting"}
 var _instances:Array=[]
 var _jobs:Array=[]
 var _recipes:Array=[]
@@ -144,6 +144,9 @@ var _haul_button:Button
 var _basket_poll_elapsed:=0.0
 var _basket_poll_key:Array=[]
 var _raw_water_panel
+var _light_label:Label
+var _light_toggle:Button
+var _light_enabled:=true
 var _water_label:RichTextLabel
 var _collect_water:Button
 var _start:Button
@@ -376,6 +379,10 @@ func _build_ui()->void:
 	_water_label=_info(col,52)
 	_collect_water=_button(col,"Collect raw rainwater",_collect_selected_water)
 	_raw_water_panel=RawWaterPanel.new();col.add_child(_raw_water_panel);_raw_water_panel.configure(_send);_raw_water_panel.hide()
+	_light_label=Label.new();_light_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;col.add_child(_light_label);_light_label.hide()
+	_light_toggle=_button(col,"Toggle outdoor light",func():
+		if _guard_binding() and not _light_toggle.disabled:_send({"action":"set_outdoor_light","instance_id":_current_instance,"enabled":not _light_enabled}))
+	_light_toggle.hide()
 	_water_label.hide();_collect_water.hide();_collect_water.disabled=true
 	_supply_box=VBoxContainer.new();col.add_child(_supply_box);_supply_box.hide()
 	_heading(_supply_box,"Project supplies")
@@ -422,6 +429,7 @@ func set_mobile_touch_style(height:float,font:int)->void:
 			control.add_theme_font_size_override("font_size",font)
 	if _basket_panel!=null:_basket_panel.set_mobile_touch_style(height,font)
 	if _raw_water_panel!=null:_raw_water_panel.set_mobile_touch_style(height,font)
+	if _light_toggle!=null:_light_toggle.custom_minimum_size.y=height;_light_toggle.add_theme_font_size_override("font_size",font)
 	if _haul_button!=null:_haul_button.custom_minimum_size.y=height;_haul_button.add_theme_font_size_override("font_size",font)
 	if _route_strip_panel!=null:_route_strip_panel.set_mobile_touch_style(height,font)
 
@@ -973,6 +981,7 @@ func _refresh_instance()->void:
 	_project_progress.hide()
 	_water_label.hide();_collect_water.hide();_collect_water.disabled=true
 	if _raw_water_panel!=null:_raw_water_panel.hide()
+	if _light_label!=null:_light_label.hide();_light_toggle.hide()
 	if _current_instance.is_empty():
 		_demolish.hide();_demolish_info.hide();_demolition_ticket={}
 		_work_label.text="Place a blueprint to begin.";_set_crew.disabled=true;_cancel.disabled=true;_repair.disabled=true;return
@@ -1002,6 +1011,13 @@ func _refresh_instance()->void:
 	_set_crew.disabled=b.status not in ["planned","building","repairing"] or _authority.pending_work()
 	_cancel.disabled=b.status not in ["planned","building"] or _authority.pending_work()
 	_repair.disabled=b.status!="complete" or float(b.condition)>=10000 or _authority.pending_work() or (_production.has_method("station_busy") and _production.station_busy(_current_instance))
+	if _authority.has_method("local_light_view"):
+		var c:=_ctx()
+		if c.has("lat") and c.has("lon"):
+			var lamp:Dictionary=_authority.local_light_view(_current_instance,float(c.lat),float(c.lon),int(c.get("day",_authority.current_day())))
+			if not lamp.is_empty():
+				_light_enabled=bool(lamp.enabled);_light_label.text="Night lighting · "+("Enabled" if lamp.enabled else "Disabled")+" · "+("Fuel paid" if lamp.funded else "Not funded today")+"\nOne owned "+str(lamp.fuel).replace("_"," ")+" per funded night."
+				_light_label.show();_light_toggle.text="Disable lamp" if _light_enabled else "Enable lamp";_light_toggle.disabled=not bool(lamp.ready);_light_toggle.show()
 	if _authority.has_method("local_water_view"):
 		var c:=_ctx()
 		if c.has("lat") and c.has("lon"):

@@ -73,6 +73,7 @@ jobs:
           cp "$project.manifest.json" "$RUNNER_TEMP/coding-reports/stage-manifest.json"
           cp -a world_generation/game/tests "$project/game/"
           cp -a world_generation/tests "$project/"
+          cp world_generation/game/data/city_prepared_dishes.json "$project/tests/fixtures/"
           echo "CODING_PROJECT=$project" >> "$GITHUB_ENV"
       - name: Actual coding, UX and independent game regression
         shell: bash
@@ -148,6 +149,7 @@ jobs:
           python3 world_generation/tools/stage_android_preview.py --repo-root "$GITHUB_WORKSPACE" --source-commit "$GITHUB_SHA" --output "$project"
           cp -a world_generation/game/tests "$project/game/"
           cp -a world_generation/tests "$project/"
+          cp world_generation/game/data/city_prepared_dishes.json "$project/tests/fixtures/"
           cp world_generation/game/scripts/test_*.gd "$project/game/scripts/"
           # These two station-profile suites need authoring evidence excluded
           # from the production APK. Stage the fixed exact file for QA only.

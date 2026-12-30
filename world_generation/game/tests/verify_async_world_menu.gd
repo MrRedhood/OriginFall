@@ -75,7 +75,7 @@ func _run()->void:
 		var w=menu.world
 		ck(w.world is Virtual and not w.world.reference_mode and w.world.atlas_hash()==Virtual.atlas_identity(seed),label+" exact new virtual geography, including same numeric reference seed")
 		ck(w.virtual_horizon.requested.size()==36 and w.virtual_horizon.render_window_km==12 and w.virtual_horizon.resident.size()==36,label+" actual 12km coarse window plus 25 detail chunks")
-		var expected_flora:int=World.FLORA_WILD_EXPANSION
+		var expected_flora:int=World.FLORA_BOTANICAL_CLIPPING
 		ck(w.world.flora_revision()==expected_flora,label+" actual new-world selected explicit flora revision before life")
 		ck(w.world.world_seed==seed and w.living.ecology.world==w.world,label+" selected world and ecology own same actual seed")
 		ck(w.workshop.production.inventory_snapshot().is_empty(),label+" no free reference or fixture stock")

@@ -15,6 +15,7 @@ const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
 const HaulCatalog=preload("res://game/scripts/city_haul_catalog.gd")
 const RecipeVariants=preload("res://game/scripts/city_recipe_variants.gd")
 const RawWaterCatalog=preload("res://game/scripts/city_raw_water_catalog.gd")
+const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
@@ -66,6 +67,13 @@ func bind(world,authority)->bool:
 		_activity_callable=_campus_activity.bind(weakref(source))
 		authority.connect("campus_activity",_activity_callable)
 	return ok
+
+var _lighting_night:=false
+func set_lighting_night(night:bool)->bool:
+	if night==_lighting_night:return false
+	_lighting_night=night;return true
+func bind_lighting(lighting)->void:
+	if _source!=null and _source.has_method("bind_lighting"):_source.bind_lighting(lighting)
 
 func bind_farms(farms)->void:
 	if _source!=null and _source.has_method("bind_farms"):_source.bind_farms(farms)
@@ -140,7 +148,7 @@ func bind_source(source)->bool:
 	for d in raw.definitions:
 		if not d is Dictionary or not d.get("id") is String or not d.get("pack_file") is String or not d.get("mesh_roles") is Dictionary or not d.get("state_mesh_proxy") is bool:return false
 		var id:String=d.id
-		if (not id.begins_with("BLD-") and not id.begins_with("PBL-")) or id.length()!=10 or not id.substr(4).is_valid_int() or definitions.has(id):return false
+		if (not id.begins_with("BLD-") and not id.begins_with("PBL-") and not Lights.has(id)) or id.length()!=10 or not id.substr(4).is_valid_int() or definitions.has(id):return false
 		if Footpath.is_route(id):
 			# The one approved gameplay-only terrain surface has no authored pack,
 			# and admits only the explicit read-only path-surface protocol.
@@ -188,7 +196,11 @@ func bind_source(source)->bool:
 			if d.get(flag)!=true or d.pack_file!="" or d.state_mesh_proxy!=true or d.mesh_roles!={"complete":"","near":"","far":"","construction":"","damaged":""}:return false
 			definitions[id]={"id":id,flag:true,"pack_file":"","mesh_roles":{},"state_mesh_proxy":true}
 			continue
-		if d.get("procedural_recipe_variant",false) or d.get("procedural_raw_water_tank",false) or d.get("procedural_haul_endpoint",false) or d.get("procedural_special_storage",false) or d.get("procedural_civic_variant",false) or d.get("procedural_path",false) or d.get("procedural_plot",false) or d.get("procedural_safety",false) or d.get("procedural_training",false) or d.get("procedural_storage",false) or d.get("procedural_industry",false) or d.get("procedural_housing",false):return false
+		if Lights.has(id):
+			if d.get("procedural_outdoor_light")!=true or d.pack_file!="" or d.state_mesh_proxy!=true or d.mesh_roles!={"complete":"","near":"","far":"","construction":"","damaged":""}:return false
+			definitions[id]={"id":id,"procedural_outdoor_light":true,"pack_file":"","mesh_roles":{},"state_mesh_proxy":true}
+			continue
+		if d.get("procedural_outdoor_light",false) or d.get("procedural_recipe_variant",false) or d.get("procedural_raw_water_tank",false) or d.get("procedural_haul_endpoint",false) or d.get("procedural_special_storage",false) or d.get("procedural_civic_variant",false) or d.get("procedural_path",false) or d.get("procedural_plot",false) or d.get("procedural_safety",false) or d.get("procedural_training",false) or d.get("procedural_storage",false) or d.get("procedural_industry",false) or d.get("procedural_housing",false):return false
 		if d.has("archetype_id"):
 			var approved:Dictionary=v1_definitions.get(id,{})
 			if approved.is_empty() or d.archetype_id!=approved.archetype_id or d.pack_file!=approved.pack_file or d.mesh_roles!=approved.mesh_roles or d.state_mesh_proxy!=bool(approved.get("state_mesh_proxy",false)):return false
@@ -252,6 +264,9 @@ func _validated_rows(raw,limit:int,max_distance_m:float)->Dictionary:
 				if not Plots.is_farm(str(r.definition_id)) or not CropVisuals.valid_state(r.crop_visual):return {"ok":false}
 				row["crop_visual"]=r.crop_visual.duplicate(true)
 		elif r.has("crop_visual") or r.has("plot_width") or r.has("plot_depth") or r.has("plot_surface"):return {"ok":false}
+		if r.has("lamp_funded"):
+			if not Lights.has(str(r.definition_id)) or not r.lamp_funded is bool:return {"ok":false}
+			row["lamp_funded"]=r.lamp_funded
 		if r.has("labor_progress_bp"):
 			var progress:Variant=r.labor_progress_bp
 			if r.status not in ["planned","building"] or not _valid_number(progress) or float(progress)!=floorf(float(progress)) or progress<0 or progress>10000:return {"ok":false}
@@ -508,6 +523,15 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		wanted[key]=true
 		var pos:=Vector3(float(row.position[0]),float(row.position[1]),float(row.position[2]))
 		var yaw:float=-deg_to_rad(float(row.orientation_deg))
+		if Lights.has(str(row.definition_id)):
+			var lit:bool=_lighting_night and bool(row.get("lamp_funded",false)) and row.status=="complete"
+			var near:bool=float(row.distance_m)<near_distance_m
+			var mesh:=Lights.mesh(str(row.definition_id),lit,near)
+			if mesh==null:unresolved+=1;continue
+			var asset_id:=str(row.definition_id)+("_lit" if lit else "_off")+("_near" if near else "_far")
+			if _eligible_for_batch(row,d,state):_store_batch(key,mesh,asset_id,"procedural_outdoor_light",str(d.id),pos,yaw,state)
+			else:_individual(key,mesh,str(d.id),pos,yaw,state,row);_last[key]=asset_id
+			continue
 		if SafetyBuildings.has(str(row.definition_id)) or TrainingBuildings.has(str(row.definition_id)) or StorageBuildings.has(str(row.definition_id)) or Industry.has(str(row.definition_id)) or ExtraHousing.has(str(row.definition_id)) or CivicVariants.has(str(row.definition_id)) or SpecialStorage.has(str(row.definition_id)) or HaulCatalog.has(str(row.definition_id)) or RecipeVariants.has(str(row.definition_id)) or RawWaterCatalog.has(str(row.definition_id)):
 			var mesh:=SafetyBuildings.mesh(str(row.definition_id)) if SafetyBuildings.has(str(row.definition_id)) else TrainingBuildings.mesh(str(row.definition_id)) if TrainingBuildings.has(str(row.definition_id)) else StorageBuildings.mesh(str(row.definition_id)) if StorageBuildings.has(str(row.definition_id)) else Industry.mesh(str(row.definition_id)) if Industry.has(str(row.definition_id)) else ExtraHousing.mesh(str(row.definition_id)) if ExtraHousing.has(str(row.definition_id)) else CivicVariants.mesh(str(row.definition_id)) if CivicVariants.has(str(row.definition_id)) else SpecialStorage.mesh(str(row.definition_id)) if SpecialStorage.has(str(row.definition_id)) else HaulCatalog.mesh(str(row.definition_id)) if HaulCatalog.has(str(row.definition_id)) else RecipeVariants.mesh(str(row.definition_id)) if RecipeVariants.has(str(row.definition_id)) else RawWaterCatalog.mesh(str(row.definition_id))
 			if mesh==null:unresolved+=1;continue
@@ -611,6 +635,7 @@ func preview_mesh(id:String)->Mesh:
 	if HaulCatalog.has(id):return HaulCatalog.mesh(id)
 	if RecipeVariants.has(id):return RecipeVariants.mesh(id)
 	if RawWaterCatalog.has(id):return RawWaterCatalog.mesh(id)
+	if Lights.has(id):return Lights.mesh(id,false,true)
 	var d:Dictionary=_visual_defs[id]
 	var pack:String=d.pack_file
 	if not _cache.has(pack):

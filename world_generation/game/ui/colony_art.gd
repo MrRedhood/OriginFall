@@ -106,6 +106,7 @@ const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
 const HaulCatalog=preload("res://game/scripts/city_haul_catalog.gd")
 const RecipeVariants=preload("res://game/scripts/city_recipe_variants.gd")
 const RawWaterCatalog=preload("res://game/scripts/city_raw_water_catalog.gd")
+const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
@@ -146,6 +147,7 @@ static func v1_picture(id:String)->Texture2D:
 	if HaulCatalog.has(id):return HaulCatalog.picture(id)
 	if RecipeVariants.has(id):return RecipeVariants.picture(id)
 	if RawWaterCatalog.has(id):return RawWaterCatalog.picture(id)
+	if Lights.has(id):return Lights.picture(id)
 	if LivestockPlots.is_plot(id):return plot_picture(id)
 	var doc:=v1_index()
 	if not doc.get("cards",{}).has(id):return null
@@ -169,6 +171,7 @@ static func picture(id:String)->Texture2D:
 	if HaulCatalog.has(id):return HaulCatalog.picture(id)
 	if RecipeVariants.has(id):return RecipeVariants.picture(id)
 	if RawWaterCatalog.has(id):return RawWaterCatalog.picture(id)
+	if Lights.has(id):return Lights.picture(id)
 	if LivestockPlots.is_plot(id):return plot_picture(id)
 	if id=="BLD-920001":return icon("Path")
 	if id=="BLD-000038":
@@ -184,6 +187,7 @@ static func picture(id:String)->Texture2D:
 static func category(d:Dictionary)->String:
 	if d.has("gallery_group"):return d.gallery_group
 	if HaulCatalog.has(str(d.id)):return "Roads"
+	if Lights.has(str(d.id)):return "Services"
 	if CivicVariants.has(str(d.id)) and CivicVariants.kind(str(d.id)) in ["school","institute"]:return "Research"
 	if d.id=="BLD-910003":return "Services"
 	if d.id=="BLD-000031" and str(d.name).begins_with("Starter School"):return "Research"

@@ -16,7 +16,7 @@ const SCHEMA:=1
 const REV8_BINDING_DIGEST:="de4a70c9699149fd8fab6e76aa5b12e7980c8c676359f897afe5299d55603a34"
 const REV9_PATH:="res://data/gather_bindings_rev9.json"
 const REV9_SHA256:="ccb15b93b2d7f3cf3f99315b241255bad9bc7e8d4f902b90b7a3d3ca2a38c178"
-const LATEST_REVISION:=9
+const LATEST_REVISION:=10 # revision10 adds a separate clipped-material owner, not gather lanes
 
 static func for_revision(revision:int)->Dictionary:
 	if revision<0 or revision>LATEST_REVISION:return {}

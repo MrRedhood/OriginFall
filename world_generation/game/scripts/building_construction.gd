@@ -22,6 +22,7 @@ const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
 const HaulCatalog=preload("res://game/scripts/city_haul_catalog.gd")
 const RecipeVariants=preload("res://game/scripts/city_recipe_variants.gd")
 const RawWaterCatalog=preload("res://game/scripts/city_raw_water_catalog.gd")
+const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
@@ -226,7 +227,7 @@ func _valid_requirements(r,production)->bool:
 
 func _valid_def(r:Dictionary,production)->bool:
 	var id:String=str(r.get("id",""))
-	if (not id.begins_with("BLD-") and not id.begins_with("PBL-")) or id.length()!=10 or not id.substr(4).is_valid_int() or str(r.get("name","")).is_empty() or str(r.get("era","")) not in ERA_ORDER:return false
+	if (not id.begins_with("BLD-") and not id.begins_with("PBL-") and not Lights.has(id)) or id.length()!=10 or not id.substr(4).is_valid_int() or str(r.get("name","")).is_empty() or str(r.get("era","")) not in ERA_ORDER:return false
 	for k in ["width_m","depth_m","site_width_m","site_depth_m","max_slope_deg"]:
 		if not (r.get(k,null) is int or r.get(k,null) is float) or not is_finite(float(r[k])) or float(r[k])<1 or float(r[k])>2000:return false
 	if float(r.site_width_m)<float(r.width_m) or float(r.site_depth_m)<float(r.depth_m):return false
@@ -259,7 +260,9 @@ func _valid_def(r:Dictionary,production)->bool:
 		if r!=RecipeVariants.definition(id):return false
 	elif RawWaterCatalog.has(id):
 		if r!=RawWaterCatalog.definition(id):return false
-	elif bool(r.get("procedural_raw_water_tank",false)) or bool(r.get("procedural_recipe_variant",false)) or bool(r.get("procedural_haul_endpoint",false)) or bool(r.get("procedural_special_storage",false)) or bool(r.get("procedural_civic_variant",false)) or bool(r.get("procedural_housing",false)) or bool(r.get("procedural_industry",false)) or bool(r.get("procedural_storage",false)) or bool(r.get("procedural_training",false)) or bool(r.get("procedural_safety",false)) or bool(r.get("procedural_plot",false)) or bool(r.get("procedural_path",false)) or not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
+	elif Lights.has(id):
+		if r!=Lights.definition(id):return false
+	elif bool(r.get("procedural_outdoor_light",false)) or bool(r.get("procedural_raw_water_tank",false)) or bool(r.get("procedural_recipe_variant",false)) or bool(r.get("procedural_haul_endpoint",false)) or bool(r.get("procedural_special_storage",false)) or bool(r.get("procedural_civic_variant",false)) or bool(r.get("procedural_housing",false)) or bool(r.get("procedural_industry",false)) or bool(r.get("procedural_storage",false)) or bool(r.get("procedural_training",false)) or bool(r.get("procedural_safety",false)) or bool(r.get("procedural_plot",false)) or bool(r.get("procedural_path",false)) or not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
 	if not r.get("mesh_roles",null) is Dictionary:return false
 	var operation_blockers = r.get("operation_blockers",[])
 	if not operation_blockers is Array or operation_blockers.size()>16:return false
@@ -1459,6 +1462,19 @@ func set_utility_service(provider)->void:
 func _water_provider():
 	# Session owns the utility; the back-reference must not cycle RefCounts.
 	return _utility_service.get_ref() if _utility_service!=null else null
+
+var _outdoor_lighting_ref:WeakRef
+func set_outdoor_lighting(provider)->void:
+	_outdoor_lighting_ref=weakref(provider) if provider!=null else null
+func local_light_view(instance_id:String,lat:float,lon:float,day:int)->Dictionary:
+	if _outdoor_lighting_ref==null:return {}
+	var service=_outdoor_lighting_ref.get_ref()
+	var row:Dictionary=_records.get(instance_id,{})
+	if service==null or row.is_empty() or not Lights.has(str(row.definition_id)):return {}
+	var data:Dictionary=service.state(instance_id)
+	if data.is_empty():return {}
+	data["ready"]=_cache_boundary(day) and service.last_day==day and _coord_valid(lat,lon) and _world.distance_m(lat,lon,row.lat,row.lon)<=160.0
+	return data
 
 var _raw_tanks_ref:WeakRef
 func set_raw_tanks(provider)->void:
