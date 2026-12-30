@@ -129,6 +129,17 @@ func run()->void:
 		print("PASTURE_SITE_MODELS ",stray_types.keys()," species=",wild_options.size()," sources=",source_counts)
 		for kind in source_counts:ck(source_counts[kind]>0 and source_counts[kind]<suitable,"Randomized hits and misses for "+kind)
 		var unique_species:Dictionary={}
+		if ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1":
+			var presenter=preload("res://game/scripts/animal_animation_presenter.gd").new()
+			root.add_child(presenter)
+			presenter.async_pack_loading=false
+			for number in [4,5,9,10,11,12,18,19,20,21,22,24,25,27,50]:
+				var extra:="PAN-%06d"%int(number)
+				for detail in ["near","far"]:
+					var shot:={"id":"search_"+extra,"species_id":extra,"low_poly":true,"visual_detail":detail,"life_stage":"adult"}
+					ck(presenter.show_entity(shot,Vector3.ZERO,0.0,"walk"),"Reduced domestic "+extra+" "+detail+" "+presenter.get_last_error())
+					presenter.remove_entity(shot.id)
+			presenter.free()
 		for model in e.profiles:
 			var entry:Dictionary=e.profiles[model]
 			if model.begins_with("PAN-") and entry.management=="managed" and entry.model_stage!="juvenile":unique_species[entry.species_key]=true
