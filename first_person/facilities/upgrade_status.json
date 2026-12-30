@@ -841,6 +841,15 @@
       "evidence": "first_person/props/storage_carrying/candidates/qa/storage_binary_qa.json",
       "published_commit": "15042234da4d59e0747d601e529384a3b29fb8d0",
       "ci_run": 52648049788
+    },
+    "FAU-000019": {
+      "priority": 98,
+      "status": "candidate_verified_published",
+      "variant": "FAU-000019_FP_MASTER/R0/R1/R2",
+      "scope": "Original 12-part white rhino, corrected continuous skin and anatomical horn/ear weights, muted natural gray hide, glossy source eyes and 15 exact repaired clips",
+      "evidence": "first_person/animals/rhino/candidates/qa/rhino_binary_qa.json",
+      "published_commit": "59505b00cfc796b9b6286481bdc188d31f1a9572",
+      "ci_run": 52650474620
     }
   }
 }
