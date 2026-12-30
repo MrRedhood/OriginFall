@@ -1,0 +1,874 @@
+[
+  {
+    "identity": "NPC-F01",
+    "id": "OFST-NPC-F01-A",
+    "sex": "female",
+    "age": 30,
+    "design": "emerald_wrap_dress",
+    "style": "wrap",
+    "color": [
+      15,
+      75,
+      48
+    ],
+    "hair": "long01",
+    "elder": false,
+    "seed": 101
+  },
+  {
+    "identity": "NPC-F02",
+    "id": "OFST-NPC-F02-A",
+    "sex": "female",
+    "age": 25,
+    "design": "ivory_blouse_denim",
+    "style": "casual",
+    "color": [
+      232,
+      218,
+      190
+    ],
+    "hair": "ponytail01",
+    "elder": false,
+    "seed": 102
+  },
+  {
+    "identity": "NPC-F03",
+    "id": "OFST-NPC-F03-A",
+    "sex": "female",
+    "age": 44,
+    "design": "red_gold_sari",
+    "style": "sari",
+    "color": [
+      126,
+      18,
+      30
+    ],
+    "hair": "long01",
+    "elder": false,
+    "seed": 103
+  },
+  {
+    "identity": "NPC-F04",
+    "id": "OFST-NPC-F04-A",
+    "sex": "female",
+    "age": 31,
+    "design": "navy_business_suit",
+    "style": "business",
+    "color": [
+      20,
+      33,
+      61
+    ],
+    "hair": "ponytail01",
+    "elder": false,
+    "seed": 104
+  },
+  {
+    "identity": "NPC-F05",
+    "id": "OFST-NPC-F05-A",
+    "sex": "female",
+    "age": 24,
+    "design": "yellow_floral_sundress",
+    "style": "floral",
+    "color": [
+      227,
+      163,
+      32
+    ],
+    "hair": "long01",
+    "elder": false,
+    "seed": 105
+  },
+  {
+    "identity": "NPC-F06",
+    "id": "OFST-NPC-F06-A",
+    "sex": "female",
+    "age": 48,
+    "design": "plum_salwar_kameez",
+    "style": "salwar",
+    "color": [
+      87,
+      35,
+      69
+    ],
+    "hair": "ponytail01",
+    "elder": false,
+    "seed": 106
+  },
+  {
+    "identity": "NPC-F07",
+    "id": "OFST-NPC-F07-A",
+    "sex": "female",
+    "age": 26,
+    "design": "black_ruched_dress",
+    "style": "wrap",
+    "color": [
+      20,
+      18,
+      22
+    ],
+    "hair": "long01",
+    "elder": false,
+    "seed": 107
+  },
+  {
+    "identity": "NPC-F08",
+    "id": "OFST-NPC-F08-A",
+    "sex": "female",
+    "age": 27,
+    "design": "rust_jumpsuit",
+    "style": "jumpsuit",
+    "color": [
+      157,
+      72,
+      45
+    ],
+    "hair": "ponytail01",
+    "elder": false,
+    "seed": 108
+  },
+  {
+    "identity": "NPC-F09",
+    "id": "OFST-NPC-F09-A",
+    "sex": "female",
+    "age": 42,
+    "design": "teal_gold_sari",
+    "style": "sari",
+    "color": [
+      15,
+      82,
+      92
+    ],
+    "hair": "long01",
+    "elder": false,
+    "seed": 109
+  },
+  {
+    "identity": "NPC-F10",
+    "id": "OFST-NPC-F10-A",
+    "sex": "female",
+    "age": 25,
+    "design": "white_tee_olive_cargo",
+    "style": "cargo",
+    "color": [
+      230,
+      226,
+      214
+    ],
+    "hair": "ponytail01",
+    "elder": false,
+    "seed": 110
+  },
+  {
+    "identity": "NPC-F11",
+    "id": "OFST-NPC-F11-A",
+    "sex": "female",
+    "age": 23,
+    "design": "blue_gold_lehenga",
+    "style": "lehenga",
+    "color": [
+      28,
+      48,
+      109
+    ],
+    "hair": "long01",
+    "elder": false,
+    "seed": 111
+  },
+  {
+    "identity": "NPC-F12",
+    "id": "OFST-NPC-F12-A",
+    "sex": "female",
+    "age": 34,
+    "design": "coral_tiered_dress",
+    "style": "tiered",
+    "color": [
+      198,
+      89,
+      72
+    ],
+    "hair": "long01",
+    "elder": false,
+    "seed": 112
+  },
+  {
+    "identity": "NPC-F13",
+    "id": "OFST-NPC-F13-A",
+    "sex": "female",
+    "age": 32,
+    "design": "brown_jacket_dark_denim",
+    "style": "jacket",
+    "color": [
+      103,
+      61,
+      39
+    ],
+    "hair": "long01",
+    "elder": false,
+    "seed": 113
+  },
+  {
+    "identity": "NPC-F14",
+    "id": "OFST-NPC-F14-A",
+    "sex": "female",
+    "age": 28,
+    "design": "lavender_anarkali",
+    "style": "anarkali",
+    "color": [
+      147,
+      110,
+      167
+    ],
+    "hair": "braid01",
+    "elder": false,
+    "seed": 114
+  },
+  {
+    "identity": "NPC-F15",
+    "id": "OFST-NPC-F15-A",
+    "sex": "female",
+    "age": 40,
+    "design": "burgundy_evening_gown",
+    "style": "gown",
+    "color": [
+      101,
+      12,
+      39
+    ],
+    "hair": "long01",
+    "elder": false,
+    "seed": 115
+  },
+  {
+    "identity": "NPC-F16",
+    "id": "OFST-NPC-F16-A",
+    "sex": "female",
+    "age": 26,
+    "design": "denim_shirt_dress",
+    "style": "shirt_dress",
+    "color": [
+      45,
+      77,
+      111
+    ],
+    "hair": "ponytail01",
+    "elder": false,
+    "seed": 116
+  },
+  {
+    "identity": "NPC-F17",
+    "id": "OFST-NPC-F17-A",
+    "sex": "female",
+    "age": 49,
+    "design": "mustard_gold_sari",
+    "style": "sari",
+    "color": [
+      194,
+      130,
+      21
+    ],
+    "hair": "ponytail01",
+    "elder": false,
+    "seed": 117
+  },
+  {
+    "identity": "NPC-F18",
+    "id": "OFST-NPC-F18-A",
+    "sex": "female",
+    "age": 30,
+    "design": "sage_blouse_cream_pleats",
+    "style": "pleated",
+    "color": [
+      215,
+      197,
+      166
+    ],
+    "hair": "long01",
+    "elder": false,
+    "seed": 118
+  },
+  {
+    "identity": "NPC-F19",
+    "id": "OFST-NPC-F19-A",
+    "sex": "female",
+    "age": 35,
+    "design": "red_business_suit",
+    "style": "business",
+    "color": [
+      154,
+      24,
+      37
+    ],
+    "hair": "ponytail01",
+    "elder": false,
+    "seed": 119
+  },
+  {
+    "identity": "NPC-F20",
+    "id": "OFST-NPC-F20-A",
+    "sex": "female",
+    "age": 37,
+    "design": "midnight_beaded_evening_gown",
+    "style": "gown",
+    "color": [
+      23,
+      31,
+      77
+    ],
+    "hair": "long01",
+    "elder": false,
+    "seed": 120
+  },
+  {
+    "identity": "NPC-E01",
+    "id": "OFST-NPC-E01-A",
+    "sex": "female",
+    "age": 64,
+    "design": "navy_belted_wrap",
+    "style": "wrap",
+    "color": [
+      22,
+      40,
+      98
+    ],
+    "hair": "bob02",
+    "elder": true,
+    "seed": 301
+  },
+  {
+    "identity": "NPC-E02",
+    "id": "OFST-NPC-E02-A",
+    "sex": "female",
+    "age": 68,
+    "design": "wine_one_shoulder_gown",
+    "style": "gown",
+    "color": [
+      116,
+      17,
+      39
+    ],
+    "hair": "short03",
+    "elder": true,
+    "seed": 302
+  },
+  {
+    "identity": "NPC-E03",
+    "id": "OFST-NPC-E03-A",
+    "sex": "female",
+    "age": 61,
+    "design": "emerald_wrap",
+    "style": "wrap",
+    "color": [
+      14,
+      76,
+      48
+    ],
+    "hair": "ponytail01",
+    "elder": true,
+    "seed": 303
+  },
+  {
+    "identity": "NPC-E04",
+    "id": "OFST-NPC-E04-A",
+    "sex": "female",
+    "age": 66,
+    "design": "champagne_satin_jumpsuit",
+    "style": "jumpsuit",
+    "color": [
+      204,
+      177,
+      137
+    ],
+    "hair": "short03",
+    "elder": true,
+    "seed": 304
+  },
+  {
+    "identity": "NPC-E05",
+    "id": "OFST-NPC-E05-A",
+    "sex": "female",
+    "age": 70,
+    "design": "plum_velvet_dress",
+    "style": "wrap",
+    "color": [
+      75,
+      16,
+      53
+    ],
+    "hair": "bob02",
+    "elder": true,
+    "seed": 305
+  },
+  {
+    "identity": "NPC-E06",
+    "id": "OFST-NPC-E06-A",
+    "sex": "female",
+    "age": 62,
+    "design": "black_formal_jumpsuit",
+    "style": "jumpsuit",
+    "color": [
+      24,
+      23,
+      24
+    ],
+    "hair": "short02",
+    "elder": true,
+    "seed": 306
+  },
+  {
+    "identity": "NPC-E07",
+    "id": "OFST-NPC-E07-A",
+    "sex": "female",
+    "age": 69,
+    "design": "red_draped_headwrap_gown",
+    "style": "headwrap",
+    "color": [
+      127,
+      23,
+      38
+    ],
+    "hair": "short04",
+    "elder": true,
+    "seed": 307
+  },
+  {
+    "identity": "NPC-E08",
+    "id": "OFST-NPC-E08-A",
+    "sex": "female",
+    "age": 72,
+    "design": "blue_chiffon_dress",
+    "style": "tiered",
+    "color": [
+      23,
+      49,
+      103
+    ],
+    "hair": "bob01",
+    "elder": true,
+    "seed": 308
+  },
+  {
+    "identity": "NPC-E09",
+    "id": "OFST-NPC-E09-A",
+    "sex": "female",
+    "age": 63,
+    "design": "emerald_maxi_braid",
+    "style": "gown",
+    "color": [
+      12,
+      83,
+      53
+    ],
+    "hair": "braid01",
+    "elder": true,
+    "seed": 309
+  },
+  {
+    "identity": "NPC-E10",
+    "id": "OFST-NPC-E10-A",
+    "sex": "female",
+    "age": 67,
+    "design": "teal_brooch_wrap",
+    "style": "wrap",
+    "color": [
+      17,
+      87,
+      96
+    ],
+    "hair": "bob02",
+    "elder": true,
+    "seed": 310
+  },
+  {
+    "identity": "NPC-E11",
+    "id": "OFST-NPC-E11-A",
+    "sex": "female",
+    "age": 74,
+    "design": "purple_belted_jumpsuit",
+    "style": "jumpsuit",
+    "color": [
+      89,
+      39,
+      111
+    ],
+    "hair": "ponytail01",
+    "elder": true,
+    "seed": 311
+  },
+  {
+    "identity": "NPC-E12",
+    "id": "OFST-NPC-E12-A",
+    "sex": "female",
+    "age": 71,
+    "design": "black_formal_gown",
+    "style": "gown",
+    "color": [
+      19,
+      18,
+      20
+    ],
+    "hair": "long01",
+    "elder": true,
+    "seed": 312
+  },
+  {
+    "identity": "NPC-M01",
+    "id": "OFST-NPC-M01-CASUAL",
+    "sex": "male",
+    "age": 29,
+    "design": "doctor_casual",
+    "style": "male_casualsuit06",
+    "color": [
+      96,
+      143,
+      177
+    ],
+    "role": "doctor",
+    "outfit": "casual",
+    "elder": false,
+    "seed": 501,
+    "hair": "short02"
+  },
+  {
+    "identity": "NPC-M01",
+    "id": "OFST-NPC-M01-WORK",
+    "sex": "male",
+    "age": 29,
+    "design": "doctor_work",
+    "style": "male_elegantsuit01",
+    "color": [
+      232,
+      233,
+      229
+    ],
+    "role": "doctor",
+    "outfit": "work",
+    "elder": false,
+    "seed": 501,
+    "hair": "short02"
+  },
+  {
+    "identity": "NPC-M02",
+    "id": "OFST-NPC-M02-CASUAL",
+    "sex": "male",
+    "age": 46,
+    "design": "chef_casual",
+    "style": "male_casualsuit04",
+    "color": [
+      103,
+      36,
+      45
+    ],
+    "role": "chef",
+    "outfit": "casual",
+    "elder": false,
+    "seed": 502,
+    "hair": "short04"
+  },
+  {
+    "identity": "NPC-M02",
+    "id": "OFST-NPC-M02-WORK",
+    "sex": "male",
+    "age": 46,
+    "design": "chef_work",
+    "style": "male_casualsuit01",
+    "color": [
+      232,
+      229,
+      220
+    ],
+    "role": "chef",
+    "outfit": "work",
+    "elder": false,
+    "seed": 502,
+    "hair": "short04"
+  },
+  {
+    "identity": "NPC-M03",
+    "id": "OFST-NPC-M03-CASUAL",
+    "sex": "male",
+    "age": 38,
+    "design": "firefighter_casual",
+    "style": "male_casualsuit06",
+    "color": [
+      28,
+      29,
+      31
+    ],
+    "role": "firefighter",
+    "outfit": "casual",
+    "elder": false,
+    "seed": 503,
+    "hair": "short01"
+  },
+  {
+    "identity": "NPC-M03",
+    "id": "OFST-NPC-M03-WORK",
+    "sex": "male",
+    "age": 38,
+    "design": "firefighter_work",
+    "style": "male_worksuit01",
+    "color": [
+      133,
+      97,
+      54
+    ],
+    "role": "firefighter",
+    "outfit": "work",
+    "elder": false,
+    "seed": 503,
+    "hair": "short01"
+  },
+  {
+    "identity": "NPC-M04",
+    "id": "OFST-NPC-M04-CASUAL",
+    "sex": "male",
+    "age": 62,
+    "design": "teacher_casual",
+    "style": "male_casualsuit01",
+    "color": [
+      213,
+      194,
+      148
+    ],
+    "role": "teacher",
+    "outfit": "casual",
+    "elder": true,
+    "seed": 504,
+    "hair": "short03"
+  },
+  {
+    "identity": "NPC-M04",
+    "id": "OFST-NPC-M04-WORK",
+    "sex": "male",
+    "age": 62,
+    "design": "teacher_work",
+    "style": "male_elegantsuit01",
+    "color": [
+      83,
+      68,
+      56
+    ],
+    "role": "teacher",
+    "outfit": "work",
+    "elder": true,
+    "seed": 504,
+    "hair": "short03"
+  },
+  {
+    "identity": "NPC-M05",
+    "id": "OFST-NPC-M05-CASUAL",
+    "sex": "male",
+    "age": 48,
+    "design": "farmer_casual",
+    "style": "male_casualsuit06",
+    "color": [
+      206,
+      205,
+      189
+    ],
+    "role": "farmer",
+    "outfit": "casual",
+    "elder": false,
+    "seed": 505,
+    "hair": "short02"
+  },
+  {
+    "identity": "NPC-M05",
+    "id": "OFST-NPC-M05-WORK",
+    "sex": "male",
+    "age": 48,
+    "design": "farmer_work",
+    "style": "male_casualsuit01",
+    "color": [
+      182,
+      163,
+      127
+    ],
+    "role": "farmer",
+    "outfit": "work",
+    "elder": false,
+    "seed": 505,
+    "hair": "short02"
+  },
+  {
+    "identity": "NPC-M06",
+    "id": "OFST-NPC-M06-CASUAL",
+    "sex": "male",
+    "age": 27,
+    "design": "pilot_casual",
+    "style": "male_casualsuit06",
+    "color": [
+      27,
+      28,
+      29
+    ],
+    "role": "pilot",
+    "outfit": "casual",
+    "elder": false,
+    "seed": 506,
+    "hair": "short01"
+  },
+  {
+    "identity": "NPC-M06",
+    "id": "OFST-NPC-M06-WORK",
+    "sex": "male",
+    "age": 27,
+    "design": "pilot_work",
+    "style": "male_elegantsuit01",
+    "color": [
+      229,
+      230,
+      227
+    ],
+    "role": "pilot",
+    "outfit": "work",
+    "elder": false,
+    "seed": 506,
+    "hair": "short01"
+  },
+  {
+    "identity": "NPC-M07",
+    "id": "OFST-NPC-M07-CASUAL",
+    "sex": "male",
+    "age": 34,
+    "design": "mechanic_casual",
+    "style": "male_casualsuit04",
+    "color": [
+      151,
+      134,
+      100
+    ],
+    "role": "mechanic",
+    "outfit": "casual",
+    "elder": false,
+    "seed": 507,
+    "hair": "short03"
+  },
+  {
+    "identity": "NPC-M07",
+    "id": "OFST-NPC-M07-WORK",
+    "sex": "male",
+    "age": 34,
+    "design": "mechanic_work",
+    "style": "male_worksuit01",
+    "color": [
+      30,
+      59,
+      92
+    ],
+    "role": "mechanic",
+    "outfit": "work",
+    "elder": false,
+    "seed": 507,
+    "hair": "short03"
+  },
+  {
+    "identity": "NPC-M08",
+    "id": "OFST-NPC-M08-CASUAL",
+    "sex": "male",
+    "age": 39,
+    "design": "police_officer_casual",
+    "style": "male_casualsuit06",
+    "color": [
+      78,
+      83,
+      47
+    ],
+    "role": "police_officer",
+    "outfit": "casual",
+    "elder": false,
+    "seed": 508,
+    "hair": "short04"
+  },
+  {
+    "identity": "NPC-M08",
+    "id": "OFST-NPC-M08-WORK",
+    "sex": "male",
+    "age": 39,
+    "design": "police_officer_work",
+    "style": "male_elegantsuit01",
+    "color": [
+      162,
+      132,
+      87
+    ],
+    "role": "police_officer",
+    "outfit": "work",
+    "elder": false,
+    "seed": 508,
+    "hair": "short04"
+  },
+  {
+    "identity": "NPC-M09",
+    "id": "OFST-NPC-M09-CASUAL",
+    "sex": "male",
+    "age": 42,
+    "design": "construction_engineer_casual",
+    "style": "male_casualsuit01",
+    "color": [
+      68,
+      83,
+      100
+    ],
+    "role": "construction_engineer",
+    "outfit": "casual",
+    "elder": false,
+    "seed": 509,
+    "hair": "short02"
+  },
+  {
+    "identity": "NPC-M09",
+    "id": "OFST-NPC-M09-WORK",
+    "sex": "male",
+    "age": 42,
+    "design": "construction_engineer_work",
+    "style": "male_worksuit01",
+    "color": [
+      45,
+      66,
+      91
+    ],
+    "role": "construction_engineer",
+    "outfit": "work",
+    "elder": false,
+    "seed": 509,
+    "hair": "short02"
+  },
+  {
+    "identity": "NPC-M10",
+    "id": "OFST-NPC-M10-CASUAL",
+    "sex": "male",
+    "age": 55,
+    "design": "lawyer_casual",
+    "style": "male_casualsuit01",
+    "color": [
+      109,
+      33,
+      48
+    ],
+    "role": "lawyer",
+    "outfit": "casual",
+    "elder": false,
+    "seed": 510,
+    "hair": "short03"
+  },
+  {
+    "identity": "NPC-M10",
+    "id": "OFST-NPC-M10-WORK",
+    "sex": "male",
+    "age": 55,
+    "design": "lawyer_work",
+    "style": "male_elegantsuit01",
+    "color": [
+      21,
+      21,
+      24
+    ],
+    "role": "lawyer",
+    "outfit": "work",
+    "elder": false,
+    "seed": 510,
+    "hair": "short03"
+  }
+]
