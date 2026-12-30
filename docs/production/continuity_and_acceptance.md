@@ -89,3 +89,7 @@ Animal ecology uses the crop grid with a separate deterministic 10% candidate ro
 ## 2026-12-30 • Animal search control
 
 Cultivation now offers Search wilderness for animals alongside seeds. The planet preview resolves position and day, rejects extra fields and reports sightings. No automatic pasture transfer.
+
+## 2026-12-30 • Pasture requirement correction
+
+Owner clarified that only citizens may capture and bring animals home. Scouting now returns tracks and existing wild sightings only. Building operation requires a live animal delivered to its home pen. A complete but empty pasture stays inactive. Supersedes earlier direct discovery behavior.
