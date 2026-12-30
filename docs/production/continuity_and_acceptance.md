@@ -125,3 +125,7 @@ Loose stock now owns replenishing branch and cobble sources plus seeded crop and
 ## 2026-12-30 • Area work orders
 
 One queued rectangle, 1–6 cells per side. Available adults are filtered against real work and service assignments before leisure. One cell per worker, excess workers share. Wood and stone collected on every eligible cell. Other requested resources may miss. Animal finds enter the existing capture and return stages. Area orders persist across saves. Validation pending.
+
+## 2026-12-30 • Touch search selection
+
+The V2 Cultivation panel now selects wood, stone, seeds, crops, herbs or domestic animals. Tap or drag terrain for a 32–192 m rectangle, preview the footprint and confirm. Legacy direct buttons hidden in this world UI. Test coverage pending.
