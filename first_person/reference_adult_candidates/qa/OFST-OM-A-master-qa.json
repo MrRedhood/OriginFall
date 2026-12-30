@@ -1,0 +1,233 @@
+{
+  "id": "OFST-OM-A",
+  "bones": 53,
+  "same_original_rest_bones": true,
+  "same_original_body_action_curves_within_1e5": true,
+  "max_bone_matrix_delta": 0.0,
+  "max_bone_length_delta": 0.0,
+  "max_motion_curve_delta": 0,
+  "motion_samples": [
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "max_edge_stretch": 1.5143901295639666,
+      "edges_over_2x": 0,
+      "edges_checked": 54934,
+      "worst_object": "OFST-OM-A_Wardrobe",
+      "edges_above_1mm": 53547,
+      "above_1mm_edges_over_2x": 0,
+      "above_1mm_max_stretch": 1.5143901295639666
+    },
+    {
+      "clip": "Idle",
+      "frame": 19,
+      "max_edge_stretch": 1.5143941082264836,
+      "edges_over_2x": 0,
+      "edges_checked": 54934,
+      "worst_object": "OFST-OM-A_Wardrobe",
+      "edges_above_1mm": 53547,
+      "above_1mm_edges_over_2x": 0,
+      "above_1mm_max_stretch": 1.5143941082264836
+    },
+    {
+      "clip": "Idle",
+      "frame": 37,
+      "max_edge_stretch": 1.5143901295639666,
+      "edges_over_2x": 0,
+      "edges_checked": 54934,
+      "worst_object": "OFST-OM-A_Wardrobe",
+      "edges_above_1mm": 53547,
+      "above_1mm_edges_over_2x": 0,
+      "above_1mm_max_stretch": 1.5143901295639666
+    },
+    {
+      "clip": "Idle",
+      "frame": 55,
+      "max_edge_stretch": 1.5143967245854935,
+      "edges_over_2x": 0,
+      "edges_checked": 54934,
+      "worst_object": "OFST-OM-A_Wardrobe",
+      "edges_above_1mm": 53547,
+      "above_1mm_edges_over_2x": 0,
+      "above_1mm_max_stretch": 1.5143967245854935
+    },
+    {
+      "clip": "Idle",
+      "frame": 73,
+      "max_edge_stretch": 1.5143901295639666,
+      "edges_over_2x": 0,
+      "edges_checked": 54934,
+      "worst_object": "OFST-OM-A_Wardrobe",
+      "edges_above_1mm": 53547,
+      "above_1mm_edges_over_2x": 0,
+      "above_1mm_max_stretch": 1.5143901295639666
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "max_edge_stretch": 1.5143901295639666,
+      "edges_over_2x": 0,
+      "edges_checked": 54934,
+      "worst_object": "OFST-OM-A_Wardrobe",
+      "edges_above_1mm": 53547,
+      "above_1mm_edges_over_2x": 0,
+      "above_1mm_max_stretch": 1.5143901295639666
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "max_edge_stretch": 2.3375403035571867,
+      "edges_over_2x": 16,
+      "edges_checked": 54934,
+      "worst_object": "OFST-OM-A_Wardrobe",
+      "edges_above_1mm": 53547,
+      "above_1mm_edges_over_2x": 16,
+      "above_1mm_max_stretch": 2.3375403035571867
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "max_edge_stretch": 1.5143901295639666,
+      "edges_over_2x": 0,
+      "edges_checked": 54934,
+      "worst_object": "OFST-OM-A_Wardrobe",
+      "edges_above_1mm": 53547,
+      "above_1mm_edges_over_2x": 0,
+      "above_1mm_max_stretch": 1.5143901295639666
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "max_edge_stretch": 2.443125523492636,
+      "edges_over_2x": 10,
+      "edges_checked": 54934,
+      "worst_object": "OFST-OM-A_Wardrobe",
+      "edges_above_1mm": 53547,
+      "above_1mm_edges_over_2x": 10,
+      "above_1mm_max_stretch": 2.443125523492636
+    },
+    {
+      "clip": "Walk",
+      "frame": 33,
+      "max_edge_stretch": 1.5143901295639666,
+      "edges_over_2x": 0,
+      "edges_checked": 54934,
+      "worst_object": "OFST-OM-A_Wardrobe",
+      "edges_above_1mm": 53547,
+      "above_1mm_edges_over_2x": 0,
+      "above_1mm_max_stretch": 1.5143901295639666
+    },
+    {
+      "clip": "Run",
+      "frame": 1,
+      "max_edge_stretch": 1.5143901295639666,
+      "edges_over_2x": 0,
+      "edges_checked": 54934,
+      "worst_object": "OFST-OM-A_Wardrobe",
+      "edges_above_1mm": 53547,
+      "above_1mm_edges_over_2x": 0,
+      "above_1mm_max_stretch": 1.5143901295639666
+    },
+    {
+      "clip": "Run",
+      "frame": 7,
+      "max_edge_stretch": 3.0612465528123733,
+      "edges_over_2x": 46,
+      "edges_checked": 54934,
+      "worst_object": "OFST-OM-A_Wardrobe",
+      "edges_above_1mm": 53547,
+      "above_1mm_edges_over_2x": 46,
+      "above_1mm_max_stretch": 3.0612465528123733
+    },
+    {
+      "clip": "Run",
+      "frame": 13,
+      "max_edge_stretch": 1.5143901295639666,
+      "edges_over_2x": 0,
+      "edges_checked": 54934,
+      "worst_object": "OFST-OM-A_Wardrobe",
+      "edges_above_1mm": 53547,
+      "above_1mm_edges_over_2x": 0,
+      "above_1mm_max_stretch": 1.5143901295639666
+    },
+    {
+      "clip": "Run",
+      "frame": 19,
+      "max_edge_stretch": 3.254649671393189,
+      "edges_over_2x": 52,
+      "edges_checked": 54934,
+      "worst_object": "OFST-OM-A_Wardrobe",
+      "edges_above_1mm": 53547,
+      "above_1mm_edges_over_2x": 52,
+      "above_1mm_max_stretch": 3.254649671393189
+    },
+    {
+      "clip": "Run",
+      "frame": 25,
+      "max_edge_stretch": 1.5143901295639666,
+      "edges_over_2x": 0,
+      "edges_checked": 54934,
+      "worst_object": "OFST-OM-A_Wardrobe",
+      "edges_above_1mm": 53547,
+      "above_1mm_edges_over_2x": 0,
+      "above_1mm_max_stretch": 1.5143901295639666
+    },
+    {
+      "clip": "Wave",
+      "frame": 1,
+      "max_edge_stretch": 2.0808648828635454,
+      "edges_over_2x": 1,
+      "edges_checked": 54934,
+      "worst_object": "OFST-OM-A_Wardrobe",
+      "edges_above_1mm": 53547,
+      "above_1mm_edges_over_2x": 1,
+      "above_1mm_max_stretch": 2.0808648828635454
+    },
+    {
+      "clip": "Wave",
+      "frame": 16,
+      "max_edge_stretch": 2.0808648828635454,
+      "edges_over_2x": 1,
+      "edges_checked": 54934,
+      "worst_object": "OFST-OM-A_Wardrobe",
+      "edges_above_1mm": 53547,
+      "above_1mm_edges_over_2x": 1,
+      "above_1mm_max_stretch": 2.0808648828635454
+    },
+    {
+      "clip": "Wave",
+      "frame": 31,
+      "max_edge_stretch": 2.0808648828635454,
+      "edges_over_2x": 1,
+      "edges_checked": 54934,
+      "worst_object": "OFST-OM-A_Wardrobe",
+      "edges_above_1mm": 53547,
+      "above_1mm_edges_over_2x": 1,
+      "above_1mm_max_stretch": 2.0808648828635454
+    },
+    {
+      "clip": "Wave",
+      "frame": 46,
+      "max_edge_stretch": 2.0808648828635454,
+      "edges_over_2x": 1,
+      "edges_checked": 54934,
+      "worst_object": "OFST-OM-A_Wardrobe",
+      "edges_above_1mm": 53547,
+      "above_1mm_edges_over_2x": 1,
+      "above_1mm_max_stretch": 2.0808648828635454
+    },
+    {
+      "clip": "Wave",
+      "frame": 61,
+      "max_edge_stretch": 2.0808648828635454,
+      "edges_over_2x": 1,
+      "edges_checked": 54934,
+      "worst_object": "OFST-OM-A_Wardrobe",
+      "edges_above_1mm": 53547,
+      "above_1mm_edges_over_2x": 1,
+      "above_1mm_max_stretch": 2.0808648828635454
+    }
+  ],
+  "max_sampled_edge_stretch": 3.254649671393189,
+  "mesh_objects": 18
+}

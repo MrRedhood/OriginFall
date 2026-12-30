@@ -1,0 +1,12 @@
+{
+  "id": "OFST-F24-A",
+  "tier": "R2",
+  "triangles": 4268,
+  "triangle_cap": 4500,
+  "source_triangles": 44220,
+  "unweighted_fixed": 0,
+  "invalid_normalization": 0,
+  "near_zero_area_triangles_source": 0,
+  "size_bytes": 1336344,
+  "texture_limit": 512
+}
