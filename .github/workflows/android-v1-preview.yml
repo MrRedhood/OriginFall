@@ -3,7 +3,7 @@ name: OriginFall Android V1 core export
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, fix/live-placement-tile-quote]
     paths:
       - '.github/workflows/android-v1-preview.yml'
       - 'world_generation/game/**'
@@ -24,12 +24,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: originfall-v1-android-main
+  group: originfall-v1-android-${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref_name == 'main' || github.ref_name == 'fix/live-placement-tile-quote'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -397,7 +397,7 @@ jobs:
           if-no-files-found: error
 
   runtime:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref_name == 'main' || github.ref_name == 'fix/live-placement-tile-quote'
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 60
