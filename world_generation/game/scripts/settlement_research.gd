@@ -335,7 +335,11 @@ func _branch(id:String)->String:
 	if id.begins_with("outdoor_"):return "lighting"
 	return id.get_slice("_",0)
 
+var _grant_count:=0
+var _recipe_count:=0
 func _reindex()->void:
+	var grant_ids:Dictionary={}
+	var recipe_ids:Dictionary={}
 	branches.clear();node_order.clear();category_order.clear();search_index.clear()
 	# Build once rather than sorting and deep-copying the full catalog on
 	# every HUD refresh. Stable rank/name/id ordering supports pagination.
@@ -356,16 +360,21 @@ func _reindex()->void:
 		row["description"]=purpose+" Research this family once to unlock its listed buildings, recipes and methods; era, resources and labor may still be required."
 		row["unlock_technologies"]=[]
 		for grant in row.grants:
+			grant_ids[grant]=true
 			row.unlock_technologies.append({"id":grant,"name":technology_names.get(grant,grant)})
 		for category in row.categories:
 			if not category_order.has(category):category_order[category]=[]
 			category_order[category].append(id)
 		var words:PackedStringArray=[row.name,row.description,str(id),str(ages[row.rank])," ".join(row.categories)]
 		for b in row.buildings:words.append(str(b.name)+" "+str(b.id))
-		for r in row.recipes:words.append(str(r.name)+" "+str(r.id))
+		for r in row.recipes:
+			recipe_ids[r.id]=true
+			words.append(str(r.name)+" "+str(r.id))
 		for method in row.methods:words.append(str(method))
 		for technology in row.unlock_technologies:words.append(str(technology.name)+" "+str(technology.id))
 		search_index[id]=" ".join(words).to_lower()
+	_grant_count=grant_ids.size()
+	_recipe_count=recipe_ids.size()
 	catalog_valid=nodes.size()<=MAX_NODES and branches.size()<=MAX_BRANCHES
 	if not catalog_valid:push_error("Research catalog exceeds documented capacity")
 
@@ -390,7 +399,7 @@ func query(owner,rank:int,population:int,category:String="All",offset:int=0,limi
 				n.erase("legacy_cost");n.erase("legacy_prior")
 				rows.append(n)
 			total+=1
-	return {"points":points(),"earned":earned,"spent":spent,"tiers":tier_view(owner,population,practical_staffed),"institute_bonus":institute_bonus(owner,population),"categories":categories,"branches":branch_rows.duplicate(true),"nodes":rows,"starter_school":STARTER_SCHOOL,"total":total,"offset":begin,"next_offset":begin+rows.size() if begin+rows.size()<total else -1,"node_count":nodes.size(),"branch_count":branches.size(),"max_nodes":MAX_NODES,"max_branches":MAX_BRANCHES,"catalog_valid":catalog_valid}
+	return {"points":points(),"earned":earned,"spent":spent,"tiers":tier_view(owner,population,practical_staffed),"institute_bonus":institute_bonus(owner,population),"categories":categories,"branches":branch_rows.duplicate(true),"nodes":rows,"starter_school":STARTER_SCHOOL,"total":total,"offset":begin,"next_offset":begin+rows.size() if begin+rows.size()<total else -1,"purchased_count":purchased.size(),"grant_count":_grant_count,"recipe_count":_recipe_count,"gated_building_count":gates.size(),"node_count":nodes.size(),"branch_count":branches.size(),"max_nodes":MAX_NODES,"max_branches":MAX_BRANCHES,"catalog_valid":catalog_valid}
 
 func view(owner,rank:int,population:int,practical_staffed:Array=[])->Dictionary:
 	return query(owner,rank,population,"All",0,MAX_PAGE,"","",practical_staffed)
