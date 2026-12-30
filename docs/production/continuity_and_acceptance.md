@@ -81,3 +81,7 @@ Added distinct grant and recipe counts plus building-to-family ownership verific
 ## 2026-12-30 • All construction plans
 
 Added All plans to the research-enabled build browser with available cards first and locked requirements searchable. No era or material bypass. Added coverage and clinic checks to verify_virtual_game_entry.gd. Only construction definitions have placement rules. Validation pending.
+
+## 2026-12-30 • Seeded animal discoveries
+
+Animal ecology uses the crop grid with a separate deterministic 10% candidate roll, climate filtering, one adult per qualifying site and an existing managed admission receipt with zero supplied feed. Reports up to three live unowned animals within 160 m. No species, stock or coordinates supplied by the player. Session guard mirrors seed search. Validation pending.
