@@ -153,3 +153,7 @@ The V1 staging script adds only missing managed adult models from the checked an
 ## 2026-12-30 • Search travel presentation
 
 Assigned worker IDs now publish transient cell destinations. SettlerView walks existing models toward the cell, pauses, returns home or visits the assigned pen. Uses terrain samples with an eight-sample frame budget, existing 64-slot LOD cap and pause controls. Presentation grants no resources. Tests pending.
+
+## 2026-12-30 • Travel regression
+
+Extended verify_settler_pause_arrival.gd with a flat-world presentation fixture for the real movement controller. Checks walk and idle clip changes, pause behavior, the pen waypoint, return and duplicate refresh.
