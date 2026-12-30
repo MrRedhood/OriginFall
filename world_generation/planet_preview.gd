@@ -521,7 +521,7 @@ func _ready()->void:
 		if construction_panel.select_building_definition(id):
 			recipe_book.hide();gather_panel.hide();construction_panel.show())
 	var nearby:=Button.new();nearby.text="Gather nearby";nearby.position=Vector2(298,144);nearby.custom_minimum_size=Vector2(137,40);root.add_child(nearby);nearby.pressed.connect(func():pending_discovery=true;living.message="Discovering reachable sources")
-	cultivation_panel=CultivationPanel.new();root.add_child(cultivation_panel);cultivation_panel.bind(_cultivation_view,_workshop_command);cultivation_panel.hide()
+	cultivation_panel=CultivationPanel.new();root.add_child(cultivation_panel);cultivation_panel.bind(_cultivation_view,_workshop_command);cultivation_panel.area_control=_area_control;cultivation_panel.hide()
 	haul_panel=HaulPanel.new();root.add_child(haul_panel);haul_panel.bind(_haul_view,_haul_quote,_workshop_command);haul_panel.hide()
 	var cultivate:=Button.new();cultivate.text="Cultivate";cultivate.custom_minimum_size=Vector2(115,40);root.add_child(cultivate);cultivate.pressed.connect(_toggle_cultivation)
 	profile_panel=ProfilePanel.new(world_icon_source);root.add_child(profile_panel);profile_panel.reference_requested.connect(_open_asset_reference)
@@ -1490,6 +1490,7 @@ func _input(e:InputEvent)->void:
 	# Raw observation does not consume GUI events. It sees releases and extra
 	# fingers even when a Control consumes the dispatched event.
 	_camera_gestures.observe(e)
+	if _area_pointer!=-2 and _area_input(e):get_viewport().set_input_as_handled();return
 	if _plot_pointer!=-2:
 		# Once an unobstructed terrain press captures the resize gesture, the
 		# same pointer stays captured even when crossing a HUD control.
@@ -1518,6 +1519,54 @@ func _terrain_pointer_geo(point:Vector2)->Array:
 		height=float(world.local_sample(hit.x,hit.z,day).height)-world.anchor_height
 		if absf(height-hit.y)<.5:return world.geodesic(world.anchor_lat,world.anchor_lon,hit.x,-hit.z)
 	return []
+var _area_pointer:=-2
+var _area_origin:=Vector2i(-1,-1)
+var _area_rect:=Rect2i()
+
+func _area_control(action:String,task:String)->Dictionary:
+	if action=="send":
+		if not _area_rect.has_area() or not cultivation_panel.visible or living==null or living.focus_job!=null or not living.ready_for_life or worker!=null:return {"ok":false,"reason":"Select settled terrain first"}
+		var pt:Array=world.from_global_meters(_area_rect.position.x*32+16,_area_rect.position.y*32+16)
+		if pt.size()!=2:return {"ok":false,"reason":"Outside the map"}
+		var result:Dictionary=workshop.queue_area(task,pt[0],pt[1],_area_rect.size.x,_area_rect.size.y,_current_game_day())
+		if not result.ok:return result
+	_area_pointer=-2;_area_rect=Rect2i()
+	_camera_gestures.reset()
+	if site_footprint!=null:site_footprint.clear()
+	return {"ok":true,"reason":"Order queued for idle citizens" if action=="send" else ""}
+
+func _area_input(e:InputEvent)->bool:
+	if e.device==InputEvent.DEVICE_ID_EMULATION or not is_instance_valid(cultivation_panel) or not cultivation_panel.visible or not cultivation_panel.area_pick.button_pressed:return false
+	var finger:=-2;var point:=Vector2.ZERO;var start:=false;var finish:=false
+	if e is InputEventScreenTouch:
+		finger=e.index;point=e.position;start=e.pressed;finish=not e.pressed
+		if e.canceled:_area_control("cancel","");cultivation_panel.area_selection(0,0);return true
+	elif e is InputEventScreenDrag:finger=e.index;point=e.position
+	elif e is InputEventMouseButton and e.button_index==MOUSE_BUTTON_LEFT:
+		finger=-1;point=e.position;start=e.pressed;finish=not e.pressed
+	elif e is InputEventMouseMotion and _area_pointer==-1:finger=-1;point=e.position
+	else:return false
+	if start and _area_pointer==-2:
+		_flush_camera_input();_area_pointer=finger;_camera_gestures.reset()
+	elif finger!=_area_pointer:return true
+	if finish:_area_pointer=-2
+	var geo:=_terrain_pointer_geo(point)
+	if geo.is_empty() or not world.valid_location(geo[0],geo[1]):
+		_area_control("cancel","");cultivation_panel.area_selection(0,0);return true
+	var meters:Array=world.global_meters(geo[0],geo[1])
+	var cell:=Vector2i(floori(meters[0]/32.0),floori(meters[1]/32.0))
+	if start:_area_origin=cell
+	var delta_cell:=(cell-_area_origin).clampi(-5,5)
+	var first:=_area_origin+delta_cell.mini(0)
+	var span:=delta_cell.abs()+Vector2i.ONE
+	_area_rect=Rect2i(first,span)
+	var centre:Array=world.from_global_meters(first.x*32+span.x*16,first.y*32+span.y*16)
+	if centre.size()!=2:_area_control("cancel","");cultivation_panel.area_selection(0,0);return true
+	cultivation_panel.area_selection(span.x,span.y)
+	site_footprint.show_quote(world,{"lat":centre[0],"lon":centre[1],"width_m":float(span.x*32),"depth_m":float(span.y*32),"orientation_deg":0,"status":"pending"},day)
+	site_footprint.orientation_marker.hide()
+	return true
+
 func _plot_input(e:InputEvent)->bool:
 	if e.device==InputEvent.DEVICE_ID_EMULATION or not is_instance_valid(construction_panel):return false
 	if not construction_panel.plot_drag_enabled():
@@ -1552,7 +1601,7 @@ func _plot_input(e:InputEvent)->bool:
 func _unhandled_input(e:InputEvent)->void:
 	# UI owns input first; pending generation and open atlas own no 3D gestures.
 	if map_open or worker!=null or camera==null or world.atlas.is_empty():return
-	if _plot_input(e):get_viewport().set_input_as_handled();return
+	if _area_input(e) or _plot_input(e):get_viewport().set_input_as_handled();return
 	var gesture:Dictionary=_camera_gestures.accept(e)
 	if gesture.is_empty():return
 	get_viewport().set_input_as_handled()
