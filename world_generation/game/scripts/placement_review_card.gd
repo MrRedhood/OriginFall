@@ -77,7 +77,8 @@ func _adapt_detail()->void:
 	if full_detail.is_visible()!=show_costs:
 		full_detail.visible=show_costs
 		heading.size_flags_vertical=Control.SIZE_FILL if show_costs else Control.SIZE_EXPAND_FILL
-	var height:=float(_font+6)*(3.0 if wide else (1.0 if show_costs else 2.0))
+	var line_height:=maxf(float(_font+6),float(cost_label.get_line_height()+2))
+	var height:=line_height*(3.0 if wide else (1.0 if show_costs else 2.0))
 	if cost_label.custom_minimum_size.y!=height:cost_label.custom_minimum_size.y=height
 	var caption:=str(current.get("summary" if wide else "compact_summary","Choose a blueprint and review its site."))
 	if show_costs and not wide:

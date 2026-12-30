@@ -6,7 +6,8 @@ func run()->void:
 	var e:=Ecology.new();ck(e.initialize(w,Plants.new(w.world_seed)),"Actual ecology authority")
 	var s:=Session.new();ck(s.configure(w) and s.ensure_gathering(e),"Actual V2 full configured workshop")
 	var count:int=s.definitions.records.size();var prior_count:=745
-	ck(count==750 and 735 in s.definitions.compatible_prefix_counts and 745 in s.definitions.compatible_prefix_counts and 747 in s.definitions.compatible_prefix_counts and s.definitions.records.slice(745,747).map(func(d):return d.id)==Public.PUBLIC_LEISURE_IDS and s.definitions.records.slice(747,750).map(func(d):return d.id)==Shops.SPECIALTY_IDS,"Exact previous catalog prefix plus two public venues and three specialty storefronts")
+	var extensions:Array=s.definitions.records.slice(750)
+	ck(count==2360 and extensions.size()==1610 and extensions.all(func(row):return row.has("exterior_style")) and 750 in s.definitions.compatible_prefix_counts and 735 in s.definitions.compatible_prefix_counts and 745 in s.definitions.compatible_prefix_counts and 747 in s.definitions.compatible_prefix_counts and s.definitions.records.slice(745,747).map(func(d):return d.id)==Public.PUBLIC_LEISURE_IDS and s.definitions.records.slice(747,750).map(func(d):return d.id)==Shops.SPECIALTY_IDS,"Exact previous catalog prefix plus two public venues, three specialty storefronts and appended exterior plans")
 	var camp:=_safe_camp(w)
 	ck(not camp.is_empty() and s.found_camp(camp[0],camp[1]) and s.snack_market!=null and not s.money.active(),"Actual 30-person barter-era arrival")
 	if camp.is_empty():quit(1);return

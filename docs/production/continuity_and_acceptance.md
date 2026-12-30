@@ -195,3 +195,7 @@ Main 6a4c3cd5 and development fe23f697 matched on all three requested files. Bot
 ## 2026-12-30 • Phase 1 mobile staging repair
 
 Run 52768927857 verified BUILD_EVIDENCE primary=4243 juvenile=32 base_plans=95 git_tree=True. Independent staging looked for an uncommitted African_Leopard_mobile.glb. Match Android's pinned Blender generation and checked geometry-root staging. Isolate branch concurrency so the branch cannot cancel a main run.
+
+## 2026-12-30 • Phase 1 compact placement and prefix regression
+
+Run 52769220058 passed coding and 289/291 strict cases. All 11 previously failing or timed-out scripts passed. The compact 640 × 320 review fitted a 32-unit glyph line into a 30-unit label. Size it from measured font height. Check full scrollable costs, status, orientation and assessment on both displays. Verify 750 remains an exact catalog prefix with 1,610 appended exterior plans. Local results COMPACT_SITE_REVIEW checks=64 failures=0 and CITY_SPECIALTY_PUBLIC_SESSION_QA checks=12 failures=0 predecessor=745 active=2360. Rerun both jobs before Phase 2.
