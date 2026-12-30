@@ -4,6 +4,7 @@ extends RefCounted
 ## Load at most three group_ids; do not eagerly load all art or metadata.
 const Civic=preload("res://game/scripts/civic_catalog.gd")
 const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
+const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
 const EarlyWorkplaces=preload("res://game/scripts/early_workplace_catalog.gd")
 const RiverWorkplace=preload("res://game/scripts/river_workplace_catalog.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
@@ -55,6 +56,7 @@ func definition(asset_id:String)->Dictionary:
 	# Namespace is validated against the immutable manifest, so no arbitrary file path.
 	if asset_id.length()>40:return {}
 	if SafetyBuildings.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==SafetyBuildings.definition(asset_id):return SafetyBuildings.profile(asset_id)
+	if TrainingBuildings.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==TrainingBuildings.definition(asset_id):return TrainingBuildings.profile(asset_id)
 	# Gameplay-only definition, not a primary art entry or search-index count.
 	if asset_id==Footpath.ID:
 		return Footpath.profile() if is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==Footpath.definition() else {}

@@ -58,8 +58,14 @@ func update(owner,catalog,starter:Array)->void:
 	if _checked_day==day:return
 	_checked_day=day
 	completed=owner.finished_structures()
+	# Demolished paid buildings count only toward historical development
+	# milestones, not current shelter, service capacity or current stock.
+	var historical:=completed
+	if owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():
+		for record in owner.list_instances(true):
+			if record.has("demolition"):historical+=1
 	var next:=0
-	while next+1<TARGETS.size() and day>=DAYS[next+1] and completed>=TARGETS[next+1]:next+=1
+	while next+1<TARGETS.size() and day>=DAYS[next+1] and historical>=TARGETS[next+1]:next+=1
 	if rank==next and not skills.is_empty():return
 	rank=next;era=owner.ERA_ORDER[rank];skills=starter.duplicate()
 	for d in owner.definitions():

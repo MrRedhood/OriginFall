@@ -180,6 +180,15 @@ func apply_active_delta(region: Vector2i, resource: String, gather: int, consume
 
 ## Project only actual mortality from the active authoritative camp.
 ## There are no regional births, spontaneous inhabitants, or duplicate counts.
+func reconcile_active_citizens(region:Vector2i,opening:int,births:int,deaths:int)->bool:
+	var key:=region_key(region,region_count)
+	if _pending_day!=0 or not _regions.has(key) or _regions[key].owner!="active" or opening<0 or births<0 or deaths<0 or deaths>opening+births:return false
+	var living:int=opening+births-deaths
+	if living>MAX_STOCK:return false
+	_population+=living-int(_regions[key].population)
+	_regions[key].population=living
+	return true
+
 func record_active_mortality(region:Vector2i,living:int)->bool:
 	var key:=region_key(region,region_count)
 	if _pending_day!=0 or not _regions.has(key) or _regions[key].owner!="active" or living<0 or living>int(_regions[key].population):return false

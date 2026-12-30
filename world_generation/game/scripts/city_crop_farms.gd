@@ -293,7 +293,7 @@ func restore(raw:Variant,day:int,production_data:Dictionary)->bool:
 				if str(key).begins_with("farm:"):return false
 		clock=day;pending_day=0;remaining_crew=0;crew_spent_today=0;rows.clear();active.clear();_base_cache.clear();return true
 	if not raw is Dictionary or raw.size()!=7 or raw.get("schema")!=SCHEMA or raw.get("policy")!=POLICY or not raw.get("rows") is Dictionary or raw.rows.size()>MAX_HISTORY:return false
-	if not _whole(raw.get("clock"),maxi(0,day-1),day) or not _whole(raw.get("pending_day"),0,day) or not _whole(raw.get("remaining_crew"),0,owner.workforce_snapshot().capacity) or not _whole(raw.get("crew_spent_today"),0,30):return false
+	if not _whole(raw.get("clock"),maxi(0,day-1),day) or not _whole(raw.get("pending_day"),0,day) or not _whole(raw.get("remaining_crew"),0,owner.workforce_snapshot().capacity) or not _whole(raw.get("crew_spent_today"),0,1024):return false
 	var restored_clock:=int(raw.clock);var pending:=int(raw.pending_day);var crew:=int(raw.remaining_crew);var spent:=int(raw.crew_spent_today)
 	if pending!=0 and (pending!=day or pending!=restored_clock+1 or crew+spent>int(owner.workforce_snapshot().available)):return false
 	if pending==0 and crew!=0:return false

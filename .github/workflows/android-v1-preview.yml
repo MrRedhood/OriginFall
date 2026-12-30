@@ -154,7 +154,7 @@ jobs:
           # Tests copied AFTER import and excluded from every Android APK.
           # Only V1-specific suites execute here. The old full-gallery and
           # spherical/native fixture suites belong in separate legacy jobs.
-          cp world_generation/game/tests/{verify_construction,verify_city_calendar_research,verify_construction_tiles,verify_city_crop_farms,verify_wild_seed_search,verify_citizen_hunting,verify_city_citizen_survival,verify_city_public_safety,verify_virtual_game_entry,verify_virtual_world,verify_complete_asset_guide,verify_v2_mobile_lod,verify_virtual_region_state,verify_virtual_multimesh_buckets,verify_virtual_structure_markers,verify_v1_roster_policy,verify_v1_virtual_fauna,verify_v1_build_catalog,verify_housing_redevelopment,verify_colony_catalog,verify_building_static_batch,verify_async_world_menu}.gd "$stage/game/tests/"
+          cp world_generation/game/tests/{verify_construction,verify_city_calendar_research,verify_construction_tiles,verify_city_crop_farms,verify_wild_seed_search,verify_citizen_hunting,verify_city_citizen_survival,verify_city_public_safety,verify_construction_upgrades,verify_city_citizen_families,verify_city_citizen_education,verify_city_citizen_careers,verify_virtual_game_entry,verify_virtual_world,verify_complete_asset_guide,verify_v2_mobile_lod,verify_virtual_region_state,verify_virtual_multimesh_buckets,verify_virtual_structure_markers,verify_v1_roster_policy,verify_v1_virtual_fauna,verify_v1_build_catalog,verify_housing_redevelopment,verify_colony_catalog,verify_building_static_batch,verify_async_world_menu}.gd "$stage/game/tests/"
           cp world_generation/character_qa/verify_citizen_v1_lod.gd "$stage/tests/"
           cp world_generation/tests/verify_preview_map_probe_host.gd "$stage/tests/"
           cp world_generation/tools/{verify_v1_fauna_roles,verify_v1_fauna_batches,verify_v1_fauna_lod_policy,verify_v1_living_fauna_lods}.gd "$stage/tests/"
@@ -179,6 +179,10 @@ jobs:
             "game/tests/verify_citizen_hunting.gd:CITIZEN_HUNTING_QA"
             "game/tests/verify_city_citizen_survival.gd:CITY_CITIZEN_SURVIVAL_QA"
             "game/tests/verify_city_public_safety.gd:CITY_PUBLIC_SAFETY_QA"
+            "game/tests/verify_construction_upgrades.gd:CONSTRUCTION_UPGRADES_QA"
+            "game/tests/verify_city_citizen_families.gd:CITY_CITIZEN_FAMILIES_QA"
+            "game/tests/verify_city_citizen_education.gd:CITY_CITIZEN_EDUCATION_QA"
+            "game/tests/verify_city_citizen_careers.gd:CITY_CAREERS_QA"
             "game/tests/verify_v2_mobile_lod.gd:V2_MOBILE_LOD_QA"
             "game/tests/verify_virtual_region_state.gd:VIRTUAL_REGION_STATE_QA"
             "game/tests/verify_virtual_multimesh_buckets.gd:VIRTUAL_MULTIMESH_QA"

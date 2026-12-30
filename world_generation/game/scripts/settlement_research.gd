@@ -12,8 +12,31 @@ const WORK_PER_DAY:=100
 const TIER_YEARS:={"starter":35,"elementary":30,"high":25,"university":15}
 const TIER_LABELS:={"starter":"Starter school","elementary":"Elementary school","high":"High school / academy","university":"University"}
 const DAYS_PER_YEAR:=365
+const FALLBACK_YEARS:=250
+const FALLBACK_INTERVAL:=FALLBACK_YEARS*DAYS_PER_YEAR*WORK_PER_DAY
+const MAX_NODES:=20000
+const MAX_BRANCHES:=500
+const MAX_PAGE:=200
+const BRANCH_PURPOSE:={
+	"housing":"Housing, shelter and settlement capacity.",
+	"food":"Food production, preservation and agricultural processing.",
+	"water":"Water supply, treatment and management.",
+	"transport":"Movement, roads, paths and transport infrastructure.",
+	"storage":"Material storage and distribution.",
+	"medicine":"Care, recovery and public health.",
+	"energy":"Fuel, heating and energy infrastructure.",
+	"civic":"Community services and institutions.",
+	"industry":"Craft, processing and manufacturing methods.",
+	"education":"Education institutions and research productivity.",
+	"agriculture":"Field, irrigation and specialized crop methods.",
+	"animal":"Animal-resource processing and recovery.",
+	"safety":"Community protection and crime prevention.",
+	"construction":"Specialized builders and faster construction.",
+	"material":"Material-saving construction methods.",
+	"demolition":"Recovery of materials from completed buildings."
+}
 const StockGroups=preload("res://game/scripts/settlement_stock_categories.gd")
-const SPECIAL:={"BLD-910003":"medicine_novice","BLD-000116":"medicine_novice","BLD-910009":"medicine_intermediate","PBL-000039":"medicine_advanced","PBL-000040":"medicine_advanced","PBL-000045":"education_school","BLD-910001":"education_advanced","BLD-910011":"education_advanced","BLD-910015":"education_university","BLD-000928":"education_university","BLD-000929":"education_university","PBL-000115":"agriculture_basic","PBL-000114":"agriculture_irrigated","PBL-000113":"agriculture_irrigated","PBL-000208":"agriculture_specialized","PBL-000209":"agriculture_specialized","PBL-000119":"agriculture_specialized","BLD-000036":"safety_watch","BLD-920010":"safety_police"}
+const SPECIAL:={"BLD-000864":"construction_organization","BLD-000865":"construction_organization","BLD-000869":"construction_mechanization","BLD-910003":"medicine_novice","BLD-000116":"medicine_novice","BLD-910009":"medicine_intermediate","PBL-000039":"medicine_advanced","PBL-000040":"medicine_advanced","PBL-000045":"education_school","BLD-910001":"education_advanced","BLD-910011":"education_advanced","BLD-910015":"education_university","BLD-000928":"education_university","BLD-000929":"education_university","PBL-000115":"agriculture_basic","PBL-000114":"agriculture_irrigated","PBL-000113":"agriculture_irrigated","PBL-000208":"agriculture_specialized","PBL-000209":"agriculture_specialized","PBL-000119":"agriculture_specialized","BLD-000036":"safety_watch","BLD-920010":"safety_police"}
 const LEGACY_MAX_DAILY:=24
 var nodes:Dictionary={}
 var gates:Dictionary={}
@@ -26,6 +49,12 @@ var earned:=0
 var spent:=0
 var last_day:=0
 var previous_earned:=0
+var fallback_work:=0
+var branches:Dictionary={}
+var node_order:Array=[]
+var category_order:Dictionary={}
+var search_index:Dictionary={}
+var catalog_valid:=true
 var tier_work:Dictionary={"starter":0,"elementary":0,"high":0,"university":0}
 
 func _family(name:String,role:String,tech:String="")->String:
@@ -70,9 +99,9 @@ func bind(owner,catalog,base:Array)->void:
 	_node("medicine_novice","Novice Medicine",0,3)
 	_node("medicine_intermediate","Intermediate Medicine",ages.find("Medieval"),8,"medicine_novice")
 	_node("medicine_advanced","Advanced Medicine",ages.find("Industrial"),16,"medicine_intermediate")
-	_node("education_school","Elementary Education",ages.find("Classical"),6)
-	_node("education_advanced","High School & Advanced Education",ages.find("Classical"),10,"education_school")
-	_node("education_university","University & Applied Research",ages.find("Industrial"),18,"education_advanced")
+	_node("education_school","Elementary Education",ages.find("Classical"),6).methods=["One point per 30 game years while at least one elementary school is operational; duplicates do not increase output."]
+	_node("education_advanced","High School & Advanced Education",ages.find("Classical"),10,"education_school").methods=["One point per 25 game years while at least one high school or academy is operational; duplicates share a single clock."]
+	_node("education_university","University & Applied Research",ages.find("Industrial"),18,"education_advanced").methods=["One point per 15 game years while at least one university is operational.", "Research institutes accelerate only operational education clocks: strongest institute applies 3%, 10% or 20%; no stacking."]
 	if not owner.definition("BLD-000085").is_empty():
 		var method:=_node("animal_processing","Animal Processing Methods",ages.find("Neolithic"),3)
 		method.methods=["Specialist fat, bone and sinew recovery at a Smoke-Curing Hut; owned stone blanks required.","Feather collection after Bronze Age with an operational Felt-Making Workshop and owned stone blank."]
@@ -86,6 +115,24 @@ func bind(owner,catalog,base:Array)->void:
 		_node("agriculture_basic","Field Cultivation Methods",ages.find("Neolithic"),3)
 		_node("agriculture_irrigated","Irrigated Crop Methods",ages.find("Neolithic"),3,"agriculture_basic")
 		_node("agriculture_specialized","Specialized Fibre & Oilseed Crops",ages.find("Copper Age"),5,"agriculture_basic")
+	# Mechanical effects are executed by the construction authority; these
+	# entries unlock real methods, not additional copies of the same assets.
+	var construction_levels:Dictionary={
+		"construction_organization":[ "Organized Construction", "Neolithic", 3, "", "Unlock construction apprenticeship buildings and specialist builder profession; an operational training workplace enables up to 5% faster construction."],
+		"construction_methods":[ "Advanced Construction Methods", "Classical", 6, "construction_organization", "Up to 10% faster construction; specialist builder bonus requires operational training; total capped at 20%."],
+		"construction_mechanization":[ "Construction Mechanization", "Industrial", 12, "construction_methods", "Up to 20% faster construction and engineering apprenticeship; total speed bonus capped at 20%."],
+		"material_efficiency":[ "Material Efficiency", "Copper Age", 4, "", "Reduce construction material requirements by up to 5%."],
+		"material_efficiency_advanced":[ "Advanced Material Efficiency", "Industrial", 10, "material_efficiency", "Reduce construction material requirements by up to 10%."],
+		"demolition_salvage":[ "Demolition Salvage", "Neolithic", 3, "", "Recover 20% of a completed building's consumed construction materials."],
+		"demolition_recovery":[ "Organized Demolition Recovery", "Classical", 6, "demolition_salvage", "Recover 35% of a completed building's consumed construction materials."],
+		"demolition_recycling":[ "Demolition Recycling", "Industrial", 12, "demolition_recovery", "Recover up to 50% of a completed building's consumed construction materials."]
+	}
+	for id in construction_levels:
+		var level:Array=construction_levels[id]
+		var method:=_node(id,level[0],ages.find(level[1]),level[2],level[3])
+		method.methods=[level[4]]
+		_tag(method,"Buildings");_tag(method,"Materials");_tag(method,"Industry");_tag(method,"Tools")
+		if id.begins_with("construction_"):_tag(method,"People")
 	for d in owner.definitions():
 		var rank:=maxi(0,ages.find(Camp.required(d,ages,true)))
 		var gate:String=SPECIAL.get(d.id,"")
@@ -141,16 +188,20 @@ func bind(owner,catalog,base:Array)->void:
 			if b.id in INSTITUTES:_tag(row,"Education")
 		_tag_asset_domains(row)
 		row.categories.sort()
+	_reindex()
 	if owner.has_method("set_research_gates"):owner.set_research_gates(gates)
 
 func techs()->Array:
 	var result:=starter.duplicate()
+	var seen:Dictionary={}
+	for tech in starter:seen[tech]=true
 	for tech in legacy:
-		if tech not in result:result.append(tech)
+		if not seen.has(tech):result.append(tech);seen[tech]=true
 	for id in purchased:
-		result.append("research."+str(id))
+		var token:="research."+str(id)
+		if not seen.has(token):result.append(token);seen[token]=true
 		for tech in nodes[id].grants:
-			if tech not in result:result.append(tech)
+			if not seen.has(tech):result.append(tech);seen[tech]=true
 	return result
 func points()->int:return earned-spent
 func locked_building(id:String)->String:
@@ -182,6 +233,11 @@ func advance_day(day:int,owner,population:int)->void:
 		tier_work[tier]+=WORK_PER_DAY+bonus
 		@warning_ignore("integer_division")
 		earned+=int(tier_work[tier])/interval-before/interval
+	if active.is_empty() and population>0:
+		var before:int=fallback_work
+		fallback_work+=WORK_PER_DAY
+		@warning_ignore("integer_division")
+		earned+=fallback_work/FALLBACK_INTERVAL-before/FALLBACK_INTERVAL
 	last_day=day
 func tier_view(owner,population:int)->Array:
 	var active:=active_tiers(owner,population)
@@ -191,8 +247,11 @@ func tier_view(owner,population:int)->Array:
 		var interval:int=TIER_YEARS[tier]*DAYS_PER_YEAR*WORK_PER_DAY
 		var progress:int=int(tier_work[tier])%interval
 		rows.append({"id":tier,"name":TIER_LABELS[tier],"years":TIER_YEARS[tier],"active":active.has(tier),"progress_days":float(progress)/WORK_PER_DAY,"remaining_days":ceili(float(interval-progress)/speed)})
+	var fallback_progress:int=fallback_work%FALLBACK_INTERVAL
+	rows.append({"id":"fallback","name":"Unaided discovery","years":FALLBACK_YEARS,"active":population>0 and active.is_empty(),"progress_days":float(fallback_progress)/WORK_PER_DAY,"remaining_days":ceili(float(FALLBACK_INTERVAL-fallback_progress)/WORK_PER_DAY)})
 	return rows
 func buy(id:String,rank:int,day:int)->Dictionary:
+	if not catalog_valid:return {"ok":false,"reason":"Research catalog is invalid"}
 	if not nodes.has(id) or purchased.has(id):return {"ok":false,"reason":"Unknown or already researched family"}
 	var row:Dictionary=nodes[id]
 	if day!=last_day or rank<int(row.rank):return {"ok":false,"reason":"Requires "+str(ages[row.rank])+" and a completed day"}
@@ -200,22 +259,68 @@ func buy(id:String,rank:int,day:int)->Dictionary:
 	if points()<int(row.cost):return {"ok":false,"reason":"Not enough research points"}
 	spent+=int(row.cost);purchased[id]=day
 	return {"ok":true,"reason":str(row.name)+" researched","buildings":row.buildings.size(),"grants":row.grants.size(),"methods":row.methods.size()}
-func view(owner,rank:int,population:int)->Dictionary:
-	var rows:Array=[]
-	for id in nodes:
-		var n:Dictionary=nodes[id].duplicate(true)
-		n["era"]=ages[n.rank];n["unlocked"]=purchased.has(id)
-		n["ready"]=not n.unlocked and rank>=int(n.rank) and points()>=int(n.cost) and (str(n.prior).is_empty() or purchased.has(n.prior))
-		n["prerequisite"]=str(nodes[n.prior].name) if not str(n.prior).is_empty() else ""
-		rows.append(n)
-	rows.sort_custom(func(a,b):return int(a.rank)<int(b.rank) if a.rank!=b.rank else str(a.name)<str(b.name))
-	var categories:Array=["All"]
-	for row in rows:
+func _branch(id:String)->String:
+	if id.begins_with("family_"):return id.get_slice("_",2)
+	return id.get_slice("_",0)
+
+func _reindex()->void:
+	branches.clear();node_order.clear();category_order.clear();search_index.clear()
+	# Build once rather than sorting and deep-copying the full catalog on
+	# every HUD refresh. Stable rank/name/id ordering supports pagination.
+	node_order=nodes.keys()
+	node_order.sort_custom(func(a,b):
+		var na:Dictionary=nodes[a];var nb:Dictionary=nodes[b]
+		if na.rank!=nb.rank:return int(na.rank)<int(nb.rank)
+		if na.name!=nb.name:return str(na.name)<str(nb.name)
+		return str(a)<str(b))
+	for id in node_order:
+		var row:Dictionary=nodes[id]
+		var branch:=_branch(str(id))
+		var purpose:String=BRANCH_PURPOSE.get(branch,"Settlement development and production methods.")
+		if not branches.has(branch):
+			branches[branch]={"id":branch,"name":branch.capitalize(),"purpose":purpose,"count":0}
+		branches[branch].count+=1
+		row["branch_id"]=branch
+		row["description"]=purpose+" Research this family once to unlock its listed buildings, recipes and methods; era, resources and labor may still be required."
+		row["unlock_technologies"]=[]
+		for grant in row.grants:
+			row.unlock_technologies.append({"id":grant,"name":technology_names.get(grant,grant)})
 		for category in row.categories:
-			if category not in categories:categories.append(category)
-	categories.erase("All");categories.sort();categories.push_front("All")
-	return {"points":points(),"earned":earned,"spent":spent,"tiers":tier_view(owner,population),"institute_bonus":institute_bonus(owner,population),"categories":categories,"nodes":rows,"starter_school":STARTER_SCHOOL}
-func snapshot()->Dictionary:return {"schema":2,"earned":earned,"spent":spent,"last_day":last_day,"purchased":purchased.duplicate(true),"legacy":legacy.duplicate(),"previous_earned":previous_earned,"tier_work":tier_work.duplicate(true)}
+			if not category_order.has(category):category_order[category]=[]
+			category_order[category].append(id)
+		var words:PackedStringArray=[row.name,row.description,str(id),str(ages[row.rank])," ".join(row.categories)]
+		for b in row.buildings:words.append(str(b.name)+" "+str(b.id))
+		for r in row.recipes:words.append(str(r.name)+" "+str(r.id))
+		for method in row.methods:words.append(str(method))
+		for technology in row.unlock_technologies:words.append(str(technology.name)+" "+str(technology.id))
+		search_index[id]=" ".join(words).to_lower()
+	catalog_valid=nodes.size()<=MAX_NODES and branches.size()<=MAX_BRANCHES
+	if not catalog_valid:push_error("Research catalog exceeds documented capacity")
+
+func query(owner,rank:int,population:int,category:String="All",offset:int=0,limit:int=MAX_PAGE,search:String="",branch:String="")->Dictionary:
+	var rows:Array=[]
+	var categories:Array=category_order.keys();categories.sort();categories.push_front("All")
+	var branch_rows:Array=branches.values();branch_rows.sort_custom(func(a,b):return str(a.id)<str(b.id))
+	var needle:=search.to_lower().strip_edges().left(128)
+	var source:Array=node_order if category=="All" else category_order.get(category,[])
+	var begin:=maxi(0,offset);var page_limit:=clampi(limit,1,MAX_PAGE);var total:=0
+	if catalog_valid:
+		for id in source:
+			if not branch.is_empty() and nodes[id].branch_id!=branch:continue
+			if not needle.is_empty() and not str(search_index[id]).contains(needle):continue
+			if total>=begin and rows.size()<page_limit:
+				var n:Dictionary=nodes[id].duplicate(true)
+				n["era"]=ages[n.rank];n["unlocked"]=purchased.has(id)
+				n["ready"]=not n.unlocked and rank>=int(n.rank) and points()>=int(n.cost) and (str(n.prior).is_empty() or purchased.has(n.prior))
+				n["prerequisite"]=str(nodes[n.prior].name) if not str(n.prior).is_empty() else ""
+				rows.append(n)
+			total+=1
+	return {"points":points(),"earned":earned,"spent":spent,"tiers":tier_view(owner,population),"institute_bonus":institute_bonus(owner,population),"categories":categories,"branches":branch_rows.duplicate(true),"nodes":rows,"starter_school":STARTER_SCHOOL,"total":total,"offset":begin,"next_offset":begin+rows.size() if begin+rows.size()<total else -1,"node_count":nodes.size(),"branch_count":branches.size(),"max_nodes":MAX_NODES,"max_branches":MAX_BRANCHES,"catalog_valid":catalog_valid}
+
+func view(owner,rank:int,population:int)->Dictionary:
+	return query(owner,rank,population)
+
+func snapshot()->Dictionary:return {"schema":3,"earned":earned,"spent":spent,"last_day":last_day,"purchased":purchased.duplicate(true),"legacy":legacy.duplicate(),"previous_earned":previous_earned,"tier_work":tier_work.duplicate(true),"fallback_work":fallback_work}
 func _integer(value:Variant,low:int,high:int)->bool:
 	return (value is int or value is float) and is_finite(float(value)) and float(value)==floorf(float(value)) and int(value)>=low and int(value)<=high
 func restore(raw:Variant,day:int,rank:int,old_skills:Array)->bool:
@@ -225,10 +330,11 @@ func restore(raw:Variant,day:int,rank:int,old_skills:Array)->bool:
 		for tech in old_skills:
 			if tech not in starter and tech not in legacy:legacy.append(tech)
 		return true
-	if not raw is Dictionary or not _integer(raw.get("schema"),1,2) or raw.size()!=(6 if raw.schema==1 else 8) or not _integer(raw.get("last_day"),day,day) or not _integer(raw.get("earned"),0,day*LEGACY_MAX_DAILY) or not _integer(raw.get("spent"),0,int(raw.earned)) or not raw.get("purchased") is Dictionary or not raw.get("legacy") is Array:return false
+	if not raw is Dictionary or not _integer(raw.get("schema"),1,3) or raw.size()!=(6 if raw.schema==1 else (8 if raw.schema==2 else 9)) or not _integer(raw.get("last_day"),day,day) or not _integer(raw.get("earned"),0,day*LEGACY_MAX_DAILY) or not _integer(raw.get("spent"),0,int(raw.earned)) or not raw.get("purchased") is Dictionary or not raw.get("legacy") is Array:return false
 	var inherited:int=int(raw.earned)
 	var restored_work:Dictionary={"starter":0,"elementary":0,"high":0,"university":0}
-	if raw.schema==2:
+	var restored_fallback:=0
+	if raw.schema>=2:
 		if not _integer(raw.get("previous_earned"),0,int(raw.earned)) or not raw.get("tier_work") is Dictionary or raw.tier_work.size()!=TIER_YEARS.size():return false
 		inherited=int(raw.previous_earned)
 		var total:int=inherited
@@ -237,6 +343,18 @@ func restore(raw:Variant,day:int,rank:int,old_skills:Array)->bool:
 			restored_work[tier]=int(raw.tier_work[tier])
 			@warning_ignore("integer_division")
 			total+=int(restored_work[tier])/(int(TIER_YEARS[tier])*DAYS_PER_YEAR*WORK_PER_DAY)
+		if raw.schema==3:
+			if not _integer(raw.get("fallback_work"),0,day*WORK_PER_DAY):return false
+			restored_fallback=int(raw.fallback_work)
+			@warning_ignore("integer_division")
+			total+=restored_fallback/FALLBACK_INTERVAL
+			# Fallback never runs on a day any tier advances. Each school
+			# clock earns at most 120 work/day on the remaining days.
+			@warning_ignore("integer_division")
+			var available_days:=day-restored_fallback/WORK_PER_DAY
+			if restored_fallback%WORK_PER_DAY!=0:return false
+			for tier in TIER_YEARS:
+				if int(restored_work[tier])>available_days*(WORK_PER_DAY+MAX_BONUS):return false
 		if total!=int(raw.earned):return false
 	var sum:=0
 	for id in raw.purchased:
@@ -245,9 +363,11 @@ func restore(raw:Variant,day:int,rank:int,old_skills:Array)->bool:
 		if not prior.is_empty() and (not raw.purchased.has(prior) or int(raw.purchased[prior])>int(raw.purchased[id])):return false
 		sum+=int(nodes[id].cost)
 	if sum!=int(raw.spent) or raw.legacy.size()>256:return false
+	var restored_legacy:Array=[]
 	for tech in raw.legacy:
-		if not tech is String or tech not in old_skills or tech in starter or tech in legacy:return false
-		legacy.append(tech)
-	earned=int(raw.earned);spent=sum;last_day=day;previous_earned=inherited;tier_work=restored_work;purchased.clear()
+		if not tech is String or tech not in old_skills or tech in starter or tech in restored_legacy:return false
+		restored_legacy.append(tech)
+	legacy=restored_legacy
+	earned=int(raw.earned);spent=sum;last_day=day;previous_earned=inherited;tier_work=restored_work;fallback_work=restored_fallback;purchased.clear()
 	for id in raw.purchased:purchased[id]=int(raw.purchased[id])
 	return true

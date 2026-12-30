@@ -123,6 +123,9 @@ signal site_preview_changed(quote:Dictionary)
 var _set_crew:Button
 var _cancel:Button
 var _repair:Button
+var _demolish:Button
+var _demolition_ticket:Dictionary={}
+var _demolish_info:Label
 var _appearance_box:VBoxContainer
 var _appearance_picker:OptionButton
 var _appearance_preview:TextureRect
@@ -141,6 +144,7 @@ var _cancel_recipe:Button
 var _last_message:=""
 var _last_ok:=true
 var _current_def:=""
+var _explicit_preview_id:=""
 var _current_instance:=""
 var _current_recipe:=""
 var _current_job:=""
@@ -157,7 +161,7 @@ func bind(authority,production,context_provider:Callable,command_dispatch:Callab
 	var next_revision:=int(authority.view_binding_revision()) if authority.has_method("view_binding_revision") else -1
 	if authority!=_authority or production!=_production or next_revision!=_binding_revision or context_provider!=_context:
 		_stop_survey()
-		_reset_plot();_forget_review();_preview_cancelled=false;_snap_cache_key=[];_snap_cache={}
+		_reset_plot();_forget_review();_preview_cancelled=false;_explicit_preview_id="";_snap_cache_key=[];_snap_cache={}
 		if _route_strip_panel!=null:_route_strip_panel.clear(false)
 		_material_definition="";_current_material_plan=MaterialPlans.STANDARD
 		_supply_id=""
@@ -349,6 +353,8 @@ func _build_ui()->void:
 	var actions:=HBoxContainer.new();col.add_child(actions)
 	_cancel=_button(actions,"Cancel project",_cancel_selected)
 	_repair=_button(actions,"Repair",_repair_selected)
+	_demolish=_button(col,"Review demolition",_review_demolition);_demolish.hide()
+	_demolish_info=Label.new();_demolish_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;col.add_child(_demolish_info);_demolish_info.hide()
 	_appearance_box=VBoxContainer.new();col.add_child(_appearance_box);_appearance_box.hide()
 	_heading(_appearance_box,"Housing appearance")
 	_appearance_picker=_option(_appearance_box,_choose_housing_appearance)
@@ -466,8 +472,16 @@ func _refresh_definitions(changed:bool)->void:
 	if not _guard_binding():return
 	var query:=_building_search.text.strip_edges().to_lower()
 	var role:=str(_role_picker.get_selected_metadata())
+	var access:=_ctx()
 	_defs=[]
 	for d in _all_defs:
+		if bool(access.get("research_enabled",false)) and str(d.id)!=_explicit_preview_id:
+			var age:String=preload("res://game/scripts/settler_camp.gd").required(d,_authority.ERA_ORDER,true)
+			if _authority.ERA_ORDER.find(str(access.get("era","Stone Age")))<_authority.ERA_ORDER.find(age) or access.get("research_gates",{}).has(d.id):continue
+			var entitled:=true
+			for tech in d.techs:
+				if tech not in access.get("techs",[]):entitled=false;break
+			if not entitled:continue
 		var keywords:=(str(d.name)+" "+str(d.era)+" "+str(d.id)).to_lower()
 		if (role.is_empty() or str(d.get("role",""))==role) and (query.is_empty() or keywords.contains(query)):_defs.append(d)
 	_results_label.text="%d of %d blueprints"%[_defs.size(),_all_defs.size()]
@@ -656,7 +670,7 @@ func _assessment_key(a:Dictionary)->Dictionary:
 	for row in v.get("obstructions",[]):
 		if row is Dictionary:
 			sources.append({"id":str(row.get("id","")),"can_attempt":bool(row.get("can_attempt_fell",false)),"reason":str(row.get("reason",""))})
-	return {"ok":bool(a.get("ok",false)),"reason":str(a.get("reason","")),"result":str(a.get("result","")),"blockers":a.get("blockers",[]).duplicate(),"cautions":a.get("cautions",[]).duplicate(),"slope":a.get("slope_degrees"),"height":a.get("height_m"),"soil":a.get("soil"),"landform":a.get("landform"),"submerged":a.get("submerged"),"width":a.get("site_width_m"),"depth":a.get("site_depth_m"),"shortage":a.get("material_shortage",{}).duplicate(),"material_plan":str(a.get("material_plan",MaterialPlans.STANDARD)),"stage_materials":a.get("stage_materials",{}).duplicate(),"vegetation_status":str(v.get("status","")),"vegetation_reason":str(v.get("reason","")),"vegetation_count":int(v.get("obstruction_count",0)),"sources":sources,"crew_available":int(_authority.workforce_snapshot().available),"path_adjacency":a.get("path_adjacency",[]).duplicate(),"path_maintained_adjacency":a.get("path_maintained_adjacency",[]).duplicate()}
+	return {"ok":bool(a.get("ok",false)),"reason":str(a.get("reason","")),"result":str(a.get("result","")),"blockers":a.get("blockers",[]).duplicate(),"cautions":a.get("cautions",[]).duplicate(),"slope":a.get("slope_degrees"),"height":a.get("height_m"),"soil":a.get("soil"),"landform":a.get("landform"),"submerged":a.get("submerged"),"width":a.get("site_width_m"),"depth":a.get("site_depth_m"),"shortage":a.get("material_shortage",{}).duplicate(),"material_plan":str(a.get("material_plan",MaterialPlans.STANDARD)),"stage_materials":a.get("stage_materials",{}).duplicate(),"construction_efficiency":a.get("construction_efficiency",{}).duplicate(),"vegetation_status":str(v.get("status","")),"vegetation_reason":str(v.get("reason","")),"vegetation_count":int(v.get("obstruction_count",0)),"sources":sources,"crew_available":int(_authority.workforce_snapshot().available),"path_adjacency":a.get("path_adjacency",[]).duplicate(),"path_maintained_adjacency":a.get("path_maintained_adjacency",[]).duplicate()}
 
 func _forget_review()->void:
 	_review_context={};_review_assessment={};_review_materials={};_selected_clearance="";_site_poll_elapsed=0.0
@@ -799,6 +813,10 @@ func _refresh_site_impl()->void:
 		if plan.is_empty():
 			_forget_review();_site_label.text="Selected material plan is unavailable. Choose another explicit design.";_place.disabled=true;_condition.disabled=true;site_preview_changed.emit({});return
 		stages=plan.stages
+	var upgrades:Dictionary={}
+	if _authority.has_method("upgraded_placement_definition") and _authority.has_method("tile_placement_enabled") and _authority.tile_placement_enabled():
+		var upgraded:Dictionary=_authority.upgraded_placement_definition(_current_def,_plot_width if Plots.is_plot(_current_def) else 0,_plot_depth if Plots.is_plot(_current_def) else 0,ctx.get("techs",[]),_current_material_plan)
+		if not upgraded.is_empty():stages=upgraded.stages;upgrades=upgraded.get("construction_efficiency",{})
 	var total:Dictionary={};var hours:=0
 	for st in stages:
 		hours+=int(st.labor_hours)
@@ -834,6 +852,8 @@ func _refresh_site_impl()->void:
 	for b in a.get("cautions",[]):cautions.append(str(b))
 	var verdict:="Waiting for world assessment" if visual_status=="pending" else result.capitalize()
 	_site_label.text="%s • %s° slope (limit %s°) • %s\nSoil: %s • %s × %s m • %d°\nDay %d • %.7f° lat / %.7f° lon\nTotal work: %s crew-hours\nMaterials (needed / available now): %s\nFirst stage missing: %s"%[verdict,"%.1f"%float(a.get("slope_degrees",0)),str(d.max_slope_deg),a.get("landform",""),a.get("soil","unknown"),a.get("site_width_m",d.site_width_m),a.get("site_depth_m",d.site_depth_m),_orientation_deg,key.day,rad_to_deg(key.lat),rad_to_deg(key.lon),hours,_resources(total,true),_resources(a.get("material_shortage",{}))]
+	if not upgrades.is_empty() and (int(upgrades.get("speed_pct",0))>0 or int(upgrades.get("material_pct",0))>0):
+		_site_label.text+="\nResearch: +%d%% build speed, %d%% material saving (actual per-material quantities rounded up)."%[int(upgrades.speed_pct),int(upgrades.material_pct)]
 	if a.has("tiles"):
 		_site_label.text+="\nFootprint: %d × %d tiles (1 tile = 1 m)."%[int(a.tiles.width),int(a.tiles.depth)]
 	if Plots.is_plot(_current_def):_site_label.text+="\nHold and drag terrain (%d–200 tiles per side). Size capacity: %d."%[Plots.minimum(_current_def),int(d.capacity)]
@@ -925,12 +945,17 @@ func _refresh_instance()->void:
 	_project_progress.hide()
 	_water_label.hide();_collect_water.hide();_collect_water.disabled=true
 	if _current_instance.is_empty():
+		_demolish.hide();_demolish_info.hide();_demolition_ticket={}
 		_work_label.text="Place a blueprint to begin.";_set_crew.disabled=true;_cancel.disabled=true;_repair.disabled=true;return
 	var b:Dictionary=_authority.get_instance(_current_instance)
 	var p:Dictionary=_authority.progress(_current_instance)
 	_crew.value=int(b.crew)
 	_work_label.text="%s • %s\n%s/%s crew-hours • condition %.1f%%\nCrew: %s | Missing: %s"%[str(b.status).capitalize(),p.stage_name,p.labor_done,p.labor_total,p.condition_percent,b.crew,_resources(p.material_shortage)]
 	_work_label.text+="\nOrientation: %d°"%int(b.get("orientation_deg",0))
+	if p.has("construction_upgrade"):
+		var upgrade:Dictionary=p.construction_upgrade
+		_work_label.text+="\nPlacement upgrades: +%d%% construction speed · %d%% material saving"%[int(upgrade.get("speed_pct",0)),int(upgrade.get("material_pct",0))]
+	_refresh_demolition(b)
 	if p.has("material_plan"):
 		_work_label.text+="\nMaterial plan: "+str(p.material_plan_name)+" (fixed)"
 		if p.has("stage_materials"):_work_label.text+="\nCurrent stage: "+_resources(p.stage_materials)
@@ -1046,9 +1071,9 @@ func _select_orientation(i:int)->void:
 	_preview_cancelled=false;_forget_review();_refresh_site()
 
 func _select_def(i:int)->void:
-	if i>=0 and i<_defs.size():_current_def=str(_defs[i].id);_reset_plot();_preview_cancelled=false;_forget_review();_refresh_material_choices();_refresh_site()
+	if i>=0 and i<_defs.size():_current_def=str(_defs[i].id);_explicit_preview_id="" if _explicit_preview_id!=_current_def else _explicit_preview_id;_reset_plot();_preview_cancelled=false;_forget_review();_refresh_material_choices();_refresh_site()
 func _select_instance(i:int)->void:
-	if i>=0 and i<_instances.size():_current_instance=str(_instances[i].id);_current_recipe="";_refresh_instance();_refresh_recipe_list()
+	if i>=0 and i<_instances.size():_demolition_ticket={};_current_instance=str(_instances[i].id);_current_recipe="";_refresh_instance();_refresh_recipe_list()
 func _select_recipe(i:int)->void:
 	if i>=0 and i<_recipes.size():_current_recipe=str(_recipes[i].id);_refresh_recipe()
 func _select_job(i:int)->void:
@@ -1069,6 +1094,7 @@ func _send(action:Dictionary)->void:
 		var assessment:Dictionary=r.get("assessment",{})
 		var reasons:Array=assessment.get("blockers",[])+assessment.get("cautions",[])
 		_last_message="Appearance unchanged. "+("; ".join(reasons) if not reasons.is_empty() else str(r.get("reason","Current conditions are not eligible.")).replace("_"," ").capitalize())
+	if _last_ok and str(action.action)=="demolish":_last_message="Building removed. Recovered: "+_resources(r.get("demolition",{}).get("resources",{}))
 	if _last_ok and str(action.action)=="collect_rainwater":_last_message="Collected %d raw rainwater units (not potable)."%int(r.get("units",0))
 	if _last_ok and str(action.action)=="clear_site_obstruction":_last_message="Cleared exact tree source; recovered "+str(int(r.get("units",0)))+" mapped stock units."
 	if r.has("instance"):_current_instance=str(r.instance.id)
@@ -1092,6 +1118,26 @@ func _place_selected()->void:
 func _apply_crew()->void:_send({"action":"set_crew","instance_id":_current_instance,"workers":int(_crew.value)})
 func _cancel_selected()->void:_send({"action":"cancel","instance_id":_current_instance})
 func _repair_selected()->void:_send({"action":"repair","instance_id":_current_instance})
+func _refresh_demolition(b:Dictionary)->void:
+	if not _authority.has_method("demolition_quote") or not _authority.has_method("tile_placement_enabled") or not _authority.tile_placement_enabled() or b.get("status")!="complete":
+		_demolish.hide();_demolish_info.hide();_demolition_ticket={};return
+	_demolish.show()
+	var c:=_ctx()
+	var quote:Dictionary=_authority.demolition_quote(_current_instance,c.get("techs",[]))
+	_demolish.disabled=not quote.ok or not bool(c.get("quota_boundary",true))
+	var ticket:={"id":_current_instance,"day":int(c.get("day",0)),"quote":quote}
+	if _demolition_ticket!=ticket:_demolition_ticket={}
+	_demolish.text="Confirm demolition" if not _demolition_ticket.is_empty() else "Review demolition"
+	_demolish_info.visible=not _demolition_ticket.is_empty() or not quote.ok
+	_demolish_info.text=("Permanent removal. Recover %d%% of ACTUAL original paid material (rounded down): %s. Press Confirm to remove."%[int(quote.get("refund_pct",0)),_resources(quote.get("resources",{}))]) if quote.ok else "Demolition unavailable: "+str(quote.get("reason","")).replace("_"," ")
+func _review_demolition()->void:
+	if not _guard_binding() or _current_instance.is_empty() or _demolish.disabled:return
+	var ctx:=_ctx()
+	var quote:Dictionary=_authority.demolition_quote(_current_instance,ctx.get("techs",[]))
+	if not quote.ok:_demolition_ticket={};refresh();return
+	var ticket:={"id":_current_instance,"day":int(ctx.get("day",0)),"quote":quote}
+	if _demolition_ticket!=ticket:_demolition_ticket=ticket;_refresh_demolition(_authority.get_instance(_current_instance));return
+	_demolition_ticket={};_send({"action":"demolish","instance_id":_current_instance,"techs":ctx.get("techs",[])})
 func _collect_selected_water()->void:
 	if _collect_water.disabled or _current_instance.is_empty():return
 	_send({"action":"collect_rainwater","instance_id":_current_instance})
@@ -1103,6 +1149,7 @@ func _cancel_job()->void:_send({"action":"cancel_recipe","job_id":_current_job})
 func select_building_definition(id:String)->bool:
 	if not _guard_binding():return false
 	if is_instance_valid(catalog):catalog.hide()
+	_explicit_preview_id=id # explicit World Guide/site review, never unlocked by this
 	# Programmatic selection by stable ID must not be hidden by a player's
 	# previously active filter (e.g. a link from the world guide).
 	_building_search.text=""

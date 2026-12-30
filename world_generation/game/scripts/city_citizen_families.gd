@@ -1,0 +1,320 @@
+extends RefCounted
+## Abstract, deterministic family lifecycle for the independent V2 camp.
+## No player-set consent, no predetermined pairs, no minor parenting.
+## Registry remains sparse and preserves every born ID and parentage.
+const Calendar=preload("res://game/scripts/settlement_calendar.gd")
+const SCHEMA:=1
+const MAX_LIVING:=256
+const MAX_LIFETIME:=4096
+const MAX_DAY:=40000000
+const GESTATION_DAYS:=274
+const ADULT_DAYS:=18*365
+const FEMALE_MAX_DAYS:=45*365
+const MALE_MAX_DAYS:=55*365
+const DESIRED_FOOD_DAYS:=14
+const MIN_BOND_MONTHS:=3
+const MIN_MARRIAGE_MONTHS:=6
+const MAX_MATCH_CANDIDATES:=8
+const MALE_NAMES:=["Aarav","Vihaan","Aditya","Ishaan","Reyansh","Atharv","Dhruv","Arjun","Shaurya","Ayaan","Ritvik","Naveen","Pranav","Madhav","Abhay","Darpan","Samar","Tarun","Aman","Manav","Raghav","Varun","Harsh","Aniket","Veeraj","Ayush","Laksh","Rudra","Sahil","Krish","Mihir","Nirav"]
+const FEMALE_NAMES:=["Aarohi","Anika","Avni","Kiara","Iraja","Samaira","Ishani","Myra","Aditi","Anvi","Prisha","Riya","Naina","Roshni","Vidya","Pari","Sia","Navya","Vani","Ritika","Saanvi","Tanvi","Aanya","Manya","Hridya","Leena","Kaira","Anaya","Lavanya","Ishita"," Kavya","Mira"]
+var _seed:String
+var _camp
+var people:Dictionary={}
+var _names:Dictionary={}
+var pairs:Dictionary={} # female ID -> mutual adult association record
+var gestations:Dictionary={} # mother ID -> father, conception and due day
+var serial:=0
+var initialized_day:=0
+
+func _init(seed:int,camp,basis_day:int=0)->void:
+	_seed=str(seed);_camp=camp;initialized_day=basis_day
+	if camp==null:return
+	for resident in camp.residents:
+		var id:=str(resident.entity_id)
+		var age:=(20+_roll([id,"initial_age"],21))*365+_roll([id,"initial_day"],365)
+		people[id]={"entity_id":id,"species_id":resident.species_id,"sex":resident.sex,"display_name":resident.display_name,"opening_resident":true,"joined_day":0,"birth_day":basis_day-age,"age_origin_day":basis_day,"age_base":age,"lifespan_days":_lifespan(id),"mother_id":"","father_id":"","conception_day":-1}
+		_names[str(resident.display_name)]=true
+
+func _roll(parts:Array,modulus:int)->int:
+	var args:Array=[_seed,"city-families-v1"];args.append_array(parts)
+	return JSON.stringify(args).sha256_text().substr(0,7).hex_to_int()%modulus
+func _lifespan(id:String)->int:return 65*365+_roll([id,"lifespan"],21*365)
+func _birth_id(n:int)->String:return "born-%06d"%n
+func age_days(id:String,day:int)->int:
+	var p:Dictionary=people.get(id,{})
+	return -1 if p.is_empty() else int(p.age_base)+maxi(0,day-int(p.age_origin_day))
+func adult(id:String,day:int)->bool:return age_days(id,day)>=ADULT_DAYS
+func born_count()->int:return serial
+func birth_count_for_month(day:int)->int:
+	var key:=month_key(day);return int(monthly_birth_counts().get(key,0))
+static func month_key(day:int)->String:
+	var d:=Calendar.date(day);return "%d-%02d"%[int(d.year),int(d.month)+1]
+func monthly_birth_counts()->Dictionary:
+	var out:Dictionary={}
+	for p in people.values():
+		if not p.opening_resident:
+			var key:=month_key(int(p.birth_day));out[key]=int(out.get(key,0))+1
+	return out
+func _stage(age:int)->String:
+	if age<2*365:return "infant"
+	if age<6*365:return "young-child"
+	if age<12*365:return "child"
+	if age<ADULT_DAYS:return "adolescent"
+	if age<60*365:return "adult"
+	return "elder"
+func projection(id:String,day:int)->Dictionary:
+	if not people.has(id):return {}
+	var p:Dictionary=people[id]
+	var age:=age_days(id,day)
+	var relation:=relationship(id)
+	return {"entity_id":id,"species_id":p.species_id,"sex":p.sex,"visual_stage":_stage(age),"display_name":p.display_name,"birth_day":int(p.birth_day),"joined_day":int(p.joined_day),"opening_resident":bool(p.opening_resident),"age_days":age,"age_years":floori(float(age)/365.0),"mother_id":p.mother_id,"father_id":p.father_id,"relationship_status":relation.status,"partner_id":relation.partner_id,"married_day":relation.married_day}
+func relationship(id:String)->Dictionary:
+	if pairs.has(id):
+		var p:Dictionary=pairs[id]
+		return {"status":p.status,"partner_id":p.father_id,"married_day":int(p.married_day)}
+	for mother in pairs:
+		var p:Dictionary=pairs[mother]
+		if p.father_id==id:return {"status":p.status,"partner_id":mother,"married_day":int(p.married_day)}
+	return {"status":"single","partner_id":"","married_day":-1}
+
+func _alive(states:Dictionary,id:String)->bool:return states.has(id) and int(states[id].death_day)<0
+func _normal_health(states:Dictionary,id:String)->bool:
+	if not _alive(states,id):return false
+	var st:Dictionary=states[id]
+	return int(st.hunger)<=1 and int(st.thirst)==0 and int(st.cold)<=2 and int(st.heat)<=2 and int(st.wellbeing)>=65 and not bool(st.withholding)
+func _eligible_relationship(id:String,states:Dictionary,day:int)->bool:
+	return people.has(id) and adult(id,day) and _normal_health(states,id)
+func _eligible(id:String,states:Dictionary,day:int)->bool:
+	if not people.has(id) or not _normal_health(states,id):return false
+	var age:=age_days(id,day)
+	return age>=ADULT_DAYS and age<=(FEMALE_MAX_DAYS if people[id].sex=="female" else MALE_MAX_DAYS)
+
+func _ancestors(id:String)->Dictionary:
+	# Bound kin exclusion to a person's known ancestors up to four
+	# generations. Absent founder genealogy is not fabricated.
+	var found:Dictionary={id:true};var frontier:Array=[id]
+	for depth in 4:
+		var next:Array=[]
+		for p in frontier:
+			if not people.has(p):continue
+			for parent in [people[p].mother_id,people[p].father_id]:
+				if str(parent).is_empty() or found.has(parent):continue
+				found[parent]=true;next.append(parent)
+		frontier=next
+		if frontier.is_empty():break
+	return found
+func _close_kin(a:String,b:String)->bool:
+	var first:=_ancestors(a)
+	for key in _ancestors(b):
+		if first.has(key):return true
+	return false
+
+func _relationship_willing(id:String,month:String)->bool:
+	var preference:=45+_roll([id,"social_interest"],36)
+	return _roll([id,month,"relationship_choice"],100)<preference
+func wants_marriage(id:String,day:int)->bool:
+	if not adult(id,day):return false
+	var preference:=35+_roll([id,"marriage_interest"],46)
+	return _roll([id,month_key(day),"marriage_choice"],100)<preference
+func _ends_relationship(id:String,month:String)->bool:
+	# Either adult can independently decline continuation; even a married
+	# pair is not an irrevocable link. No coerced relationship or parenthood.
+	return _roll([id,month,"relationship_end"],100)<2+_roll([id,"independence"],4)
+func _mutual_compatibility(mother:String,father:String)->bool:
+	# Two independently scored preferences, not a universal match.
+	return _roll([mother,father,"affinity"],100)>=30 and _roll([father,mother,"affinity"],100)>=30
+func _parented_count(id:String,before_day:int)->int:
+	var count:=0
+	for person in people.values():
+		if not person.opening_resident and int(person.birth_day)<=before_day and (person.mother_id==id or person.father_id==id):count+=1
+	return count
+func wants_child(id:String,day:int)->bool:
+	# The choice is evaluated independently for each adult. Pregnancy is not
+	# a player command. A stable inclination, prior children and a changing
+	# monthly choice all participate in voluntary family decisions.
+	var n:=_parented_count(id,day)
+	var desired:=2+_roll([id,"family_size"],3)
+	var willingness:=maxi(0,40+_roll([id,"parenthood_interest"],46)-n*12)
+	return n<desired and _roll([id,month_key(day),"parenthood_choice"],100)<willingness
+
+func _write_birth(mother:String,pregnancy:Dictionary,day:int)->Dictionary:
+	serial+=1
+	var id:=_birth_id(serial);var sex:="female" if _roll([id,"sex"],2)==0 else "male"
+	var pool:=FEMALE_NAMES if sex=="female" else MALE_NAMES
+	var name:String=str(pool[_roll([id,"name"],pool.size())]).strip_edges()
+	if _names.has(name):name+=" "+str(serial)
+	var p:Dictionary={"entity_id":id,"species_id":"SPC-000001","sex":sex,"display_name":name,"opening_resident":false,"joined_day":day,"birth_day":day,"age_origin_day":day,"age_base":0,"lifespan_days":_lifespan(id),"mother_id":mother,"father_id":str(pregnancy.father_id),"conception_day":int(pregnancy.conception_day)}
+	people[id]=p;_names[name]=true
+	return p.duplicate(true)
+
+func birth_report(id:String)->Dictionary:
+	var p:Dictionary=people.get(id,{})
+	if p.is_empty() or p.opening_resident:return {}
+	return {"key":"birth:"+id,"day":int(p.birth_day),"kind":"event","entity_id":id,"name":p.display_name,"mother_id":p.mother_id,"father_id":p.father_id,"text":"%s was born to %s and %s."%[p.display_name,people[p.mother_id].display_name,people[p.father_id].display_name]}
+
+func advance_day(day:int,states:Dictionary,stock_food:int,stock_water:int,housing_capacity:int)->Array[Dictionary]:
+	var births:Array[Dictionary]=[]
+	var living:=0
+	for id in states:
+		if _alive(states,id):living+=1
+	# Finish any due pregnancies after today's actual survival outcome.
+	# Parent death or prolonged critical maternal distress ends the pending
+	# event without fabricating a newborn, otherwise the newborn arrives.
+	var mothers:=gestations.keys();mothers.sort()
+	for id in mothers:
+		var current:Dictionary=gestations[id]
+		if not _alive(states,id):
+			gestations.erase(id);continue
+		var stress:Dictionary=states[id]
+		if int(stress.thirst)>=5 or int(stress.hunger)>=15 or int(stress.cold)>=12 or int(stress.heat)>=12:
+			gestations.erase(id);continue
+		if day<int(current.due_day):continue
+		gestations.erase(id)
+		if living>=MAX_LIVING or people.size()>=MAX_LIFETIME:continue
+		births.append(_write_birth(id,current,day));living+=1
+	# New compatibility evaluations happen at actual civil month arrivals,
+	# not every frame or across every person pair.
+	for mother in pairs.keys():
+		if not _alive(states,mother) or not _alive(states,str(pairs[mother].father_id)):pairs.erase(mother)
+	if day<=initialized_day or day>MAX_DAY-GESTATION_DAYS or month_key(day)==month_key(day-1):return births
+	var month:=month_key(day)
+	var partnered:Dictionary={}
+	var declined:Dictionary={}
+	var mother_keys:=pairs.keys();mother_keys.sort()
+	for mother in mother_keys:
+		var pair:Dictionary=pairs[mother];var father:String=str(pair.father_id)
+		if _ends_relationship(mother,month) or _ends_relationship(father,month):
+			declined[mother]=true;declined[father]=true;pairs.erase(mother);continue
+		if not _alive(states,mother) or not _alive(states,father):
+			pairs.erase(mother);continue
+		var contact:=_normal_health(states,mother) and _normal_health(states,father) and _relationship_willing(mother,month) and _relationship_willing(father,month)
+		if contact:
+			pair.bond_months=mini(120,int(pair.bond_months)+1);pair.last_contact_day=day;pair.inactive_months=0
+			if pair.status=="dating" and int(pair.bond_months)>=MIN_MARRIAGE_MONTHS and wants_marriage(mother,day) and wants_marriage(father,day):
+				pair.status="married";pair.married_day=day
+		else:
+			pair.inactive_months=int(pair.inactive_months)+1
+		if int(pair.inactive_months)>=6:
+			declined[mother]=true;declined[father]=true;pairs.erase(mother);continue
+		partnered[mother]=true;partnered[father]=true
+	var available_males:Array[String]=[]
+	var available_females:Array[String]=[]
+	var ids:=states.keys();ids.sort()
+	for id in ids:
+		if partnered.has(id) or declined.has(id) or gestations.has(id) or not _eligible_relationship(id,states,day) or not _relationship_willing(id,month):continue
+		if people[id].sex=="male":available_males.append(id)
+		else:available_females.append(id)
+	for mother in available_females:
+		if available_males.is_empty():break
+		var start:=_roll([mother,month,"encounter"],available_males.size())
+		for n in mini(available_males.size(),MAX_MATCH_CANDIDATES):
+			var index:=posmod(start+n,available_males.size());var father:=available_males[index]
+			if _close_kin(mother,father) or not _mutual_compatibility(mother,father):continue
+			# Mutual choice and co-resident encounter. No instant conception.
+			pairs[mother]={"father_id":father,"formed_day":day,"bond_months":1,"last_contact_day":day,"inactive_months":0,"status":"dating","married_day":-1}
+			available_males.remove_at(index);break
+	# The expected unborn population reserves future capacity in this bounded
+	# world. Food/water reserves and actual shelter capacity govern each new
+	# voluntary pregnancy independently; no resource credit or forced pairing.
+	var conception_keys:=pairs.keys();conception_keys.sort()
+	for mother in conception_keys:
+		var pair:Dictionary=pairs[mother];var father:String=str(pair.father_id)
+		if gestations.has(mother) or int(pair.bond_months)<MIN_BOND_MONTHS or int(pair.last_contact_day)!=day:continue
+		if not _eligible(mother,states,day) or not _eligible(father,states,day) or not wants_child(mother,day) or not wants_child(father,day):continue
+		if _close_kin(mother,father):continue
+		# Minimum recovery time between births for both parents.
+		var recent:=false
+		for p in people.values():
+			if not p.opening_resident and (p.mother_id==mother or p.father_id==father) and day-int(p.birth_day)<365:
+				recent=true;break
+		if recent:continue
+		var anticipated:=living+gestations.size()+1
+		if anticipated>MAX_LIVING or people.size()+gestations.size()>=MAX_LIFETIME or housing_capacity<anticipated or stock_food<anticipated*DESIRED_FOOD_DAYS or stock_water<anticipated*DESIRED_FOOD_DAYS:continue
+		gestations[mother]={"father_id":father,"conception_day":day,"due_day":day+GESTATION_DAYS,"mother_willing":true,"father_willing":true}
+	return births
+
+func snapshot()->Dictionary:
+	return {"schema":SCHEMA,"initialized_day":initialized_day,"serial":serial,"people":people.duplicate(true),"pairs":pairs.duplicate(true),"gestations":gestations.duplicate(true)}
+
+static func _whole(v:Variant,low:int,high:int)->bool:
+	return (v is int or v is float) and is_finite(float(v)) and float(v)==floorf(float(v)) and int(v)>=low and int(v)<=high
+func _live_at(states:Dictionary,id:String,day:int)->bool:
+	if not states.has(id) or not states[id] is Dictionary or not _whole(states[id].get("death_day"),-1,40000000):return false
+	var died:=int(states[id].death_day)
+	return died<0 or died>day
+
+func restore(raw:Variant,day:int,states:Dictionary)->bool:
+	if not raw is Dictionary or raw.size()!=6 or raw.get("schema")!=SCHEMA or not _whole(raw.get("initialized_day"),0,day) or not _whole(raw.get("serial"),0,MAX_LIFETIME-_camp.residents.size()):return false
+	if not raw.get("people") is Dictionary or not raw.get("pairs") is Dictionary or not raw.get("gestations") is Dictionary:return false
+	if raw.people.size()!=_camp.residents.size()+int(raw.serial) or raw.people.size()!=states.size() or raw.pairs.size()>MAX_LIVING/2 or raw.gestations.size()>MAX_LIVING/2:return false
+	# Reproduce every founder's intact identity and deterministic initialized
+	# age. New names/sexes/lifespans/identifiers are reproduced in birth order.
+	var initial=get_script().new(int(_seed),_camp,int(raw.initialized_day))
+	var restored:Dictionary=initial.people.duplicate(true)
+	var names:Dictionary=initial._names.duplicate()
+	for id in restored:
+		var input:Variant=raw.people.get(id)
+		if not input is Dictionary or input.size()!=restored[id].size() or not states.has(id):return false
+		for key in restored[id]:
+			if key in ["joined_day","birth_day","age_origin_day","age_base","lifespan_days","conception_day"]:
+				if not _whole(input.get(key),int(restored[id][key]),int(restored[id][key])):return false
+			elif input.get(key)!=restored[id][key]:return false
+	var previous_day:=int(raw.initialized_day)
+	for n in range(1,int(raw.serial)+1):
+		var id:=_birth_id(n);var p:Variant=raw.people.get(id)
+		if not p is Dictionary or p.size()!=13 or p.get("entity_id")!=id or p.get("species_id")!="SPC-000001" or p.get("opening_resident")!=false or not states.has(id):return false
+		if not _whole(p.get("birth_day"),previous_day,day) or int(p.birth_day)<=int(raw.initialized_day) or p.get("joined_day")!=p.birth_day or p.get("age_origin_day")!=p.birth_day or p.get("age_base")!=0:return false
+		var conception:int=int(p.get("conception_day",-1))
+		if not _whole(p.get("conception_day"),int(raw.initialized_day)+1,day-GESTATION_DAYS) or int(p.birth_day)!=conception+GESTATION_DAYS:return false
+		var mother:String=str(p.get("mother_id",""));var father:String=str(p.get("father_id",""))
+		if not restored.has(mother) or not restored.has(father) or restored[mother].sex!="female" or restored[father].sex!="male":return false
+		if not _live_at(states,mother,int(p.birth_day)) or not _live_at(states,father,conception):return false
+		var ma:int=int(restored[mother].age_base)+maxi(0,conception-int(restored[mother].age_origin_day))
+		var fa:int=int(restored[father].age_base)+maxi(0,conception-int(restored[father].age_origin_day))
+		if ma<ADULT_DAYS or ma>FEMALE_MAX_DAYS or fa<ADULT_DAYS or fa>MALE_MAX_DAYS:return false
+		# Validate known genealogy against the same bounded close-kin rule.
+		initial.people=restored
+		if initial._close_kin(mother,father) or not initial.wants_child(mother,conception) or not initial.wants_child(father,conception):return false
+		var sex:="female" if _roll([id,"sex"],2)==0 else "male"
+		var pool:=FEMALE_NAMES if sex=="female" else MALE_NAMES
+		var name:String=str(pool[_roll([id,"name"],pool.size())]).strip_edges()
+		if names.has(name):name+=" "+str(n)
+		if p.sex!=sex or p.display_name!=name or p.lifespan_days!=_lifespan(id):return false
+		var copy:Dictionary=p.duplicate(true)
+		for field in ["joined_day","birth_day","age_origin_day","age_base","lifespan_days","conception_day"]:copy[field]=int(copy[field])
+		restored[id]=copy;names[name]=true;previous_day=int(p.birth_day)
+	initial.people=restored
+	var living:=0
+	for id in restored:
+		if _live_at(states,id,day):living+=1
+		elif not states[id] is Dictionary or not _whole(states[id].get("death_day"),int(restored[id].joined_day),day):return false
+	if living>MAX_LIVING or living+raw.gestations.size()>MAX_LIVING or restored.size()+raw.gestations.size()>MAX_LIFETIME:return false
+	var restored_pairs:Dictionary={};var father_ids:Dictionary={}
+	for mother in raw.pairs:
+		var p:Variant=raw.pairs[mother]
+		if not p is Dictionary or p.size()!=7 or not restored.has(mother) or restored[mother].sex!="female" or not _live_at(states,mother,day) or not p.get("father_id") is String:return false
+		var father:String=p.father_id
+		if not restored.has(father) or restored[father].sex!="male" or not _live_at(states,father,day) or father_ids.has(father) or initial._close_kin(mother,father) or not initial._mutual_compatibility(mother,father):return false
+		if not _whole(p.get("formed_day"),int(raw.initialized_day)+1,day) or not _whole(p.get("last_contact_day"),int(p.formed_day),day) or not _whole(p.get("bond_months"),1,120) or not _whole(p.get("inactive_months"),0,5):return false
+		if not initial.adult(mother,int(p.formed_day)) or not initial.adult(father,int(p.formed_day)):return false
+		if p.get("status") not in ["dating","married"] or not _whole(p.get("married_day"),-1,day):return false
+		if p.status=="dating":
+			if int(p.married_day)!=-1:return false
+		else:
+			var married:=int(p.married_day)
+			if married<int(p.formed_day)+140 or married>int(p.last_contact_day) or int(p.bond_months)<MIN_MARRIAGE_MONTHS or month_key(married)==month_key(married-1) or not initial.wants_marriage(mother,married) or not initial.wants_marriage(father,married):return false
+		var copy:Dictionary=p.duplicate(true)
+		for field in ["formed_day","last_contact_day","bond_months","inactive_months","married_day"]:copy[field]=int(copy[field])
+		restored_pairs[mother]=copy;father_ids[father]=true
+	var restored_gestations:Dictionary={}
+	for mother in raw.gestations:
+		var g:Variant=raw.gestations[mother]
+		if not g is Dictionary or g.size()!=5 or not restored.has(mother) or restored[mother].sex!="female" or not _live_at(states,mother,day) or not g.get("father_id") is String or g.get("mother_willing")!=true or g.get("father_willing")!=true:return false
+		if not _whole(g.get("conception_day"),int(raw.initialized_day)+1,day) or not _whole(g.get("due_day"),day+1,40000000) or int(g.due_day)!=int(g.conception_day)+GESTATION_DAYS:return false
+		var father:String=g.father_id;var conception:=int(g.conception_day)
+		if not restored.has(father) or restored[father].sex!="male" or not _live_at(states,father,conception):return false
+		if not initial.adult(mother,conception) or not initial.adult(father,conception) or initial.age_days(mother,conception)>FEMALE_MAX_DAYS or initial.age_days(father,conception)>MALE_MAX_DAYS or initial._close_kin(mother,father) or not initial.wants_child(mother,conception) or not initial.wants_child(father,conception):return false
+		var copy:Dictionary=g.duplicate(true);copy.conception_day=conception;copy.due_day=int(g.due_day)
+		restored_gestations[mother]=copy
+	people=restored;_names=names;serial=int(raw.serial);initialized_day=int(raw.initialized_day);pairs=restored_pairs;gestations=restored_gestations
+	return true

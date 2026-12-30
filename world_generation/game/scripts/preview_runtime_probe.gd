@@ -165,13 +165,25 @@ func _observe_catalog(scene:Node)->void:
 	var houses:=0
 	for row in catalog.entries:
 		if row.role=="shelter":houses+=1
+	var owner=scene.workshop.construction
+	var eligible:Array=[];var expected_homes:=0
+	for definition in owner.definitions():
+		if not scene.workshop.research.locked_building(str(definition.id)).is_empty():continue
+		var age:String=preload("res://game/scripts/settler_camp.gd").required(definition,owner.ERA_ORDER,true)
+		if owner.ERA_ORDER.find(scene.workshop.current_era())<owner.ERA_ORDER.find(age):continue
+		if not definition.techs.all(func(tech):return tech in scene.workshop.current_techs()):continue
+		eligible.append(definition.id)
+		if definition.role=="shelter":expected_homes+=1
+	var forbidden_visible:int=catalog.entries.filter(func(d):return d.id not in eligible).size()
+	var hidden_road:bool=catalog.entries.all(func(d):return d.id!="BLD-000038")
+	var footpath:bool=catalog.entries.any(func(d):return d.id=="BLD-920001")
 	var start:=ScreenGeometry.point(strip,strip.size*Vector2(.83,.4))
 	var end:=ScreenGeometry.point(strip,strip.size*Vector2(.2,.4))
 	_catalog_state=state
 	print("ORIGINFALL_CATALOG ",JSON.stringify({
 		"state":state,"cards":catalog.matches.size(),"live":catalog.entries.size(),
 		"tiles":catalog.grid.get_child_count(),"road_ready":road_ready,"road_locked":road_locked,
-		"v1":v1,"houses":houses,"gallery_cards":catalog.exteriors.size(),
+		"v1":v1,"houses":houses,"gallery_cards":catalog.exteriors.size(),"expected_unlocked":eligible.size(),"expected_houses":expected_homes,"catalog_total":owner.definitions().size(),"forbidden_visible":forbidden_visible,"hidden_road":hidden_road,"footpath":footpath,"road_art_available":art.v1_picture("BLD-000038") is AtlasTexture,"road_research_locked":not scene.workshop.research.locked_building("BLD-000038").is_empty(),
 		"swipe":[roundi(start.x),roundi(start.y),roundi(end.x),roundi(end.y)],
 		"roads":_center(catalog.tabs[catalog.GROUPS.find("Roads")]),"close":_center(catalog.close_button)}))
 

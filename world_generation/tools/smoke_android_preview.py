@@ -173,18 +173,21 @@ def verify_build_catalog(process,out,camp):
                            lambda event: event.get("state")==state)
     tap(camp["build_button"])
     opened=observe("All")
-    if (opened.get("v1") is not True or opened.get("cards")!=153 or opened.get("live")!=153
-            or opened.get("houses")!=50 or opened.get("gallery_cards")!=0 or not 0<opened["tiles"]<48):
+    if (opened.get("v1") is not True or opened.get("cards")!=opened.get("expected_unlocked") or opened.get("live")!=opened.get("expected_unlocked")
+            or opened.get("houses")!=opened.get("expected_houses") or opened.get("gallery_cards")!=0
+            or opened.get("forbidden_visible")!=0 or not 0<opened.get("live",0)<opened.get("catalog_total",0)
+            or opened.get("catalog_total",0)<153 or not 0<opened["tiles"]<48):
         raise RuntimeError(f"Invalid or unbounded catalog: {opened}")
     screenshot(out/"build_catalog.png")
     shell("input","swipe",*opened["swipe"],550)
     moved=observe("scrolled")
-    if moved.get("v1") is not True or moved.get("cards")!=153 or moved.get("live")!=153 or not 0<moved["tiles"]<48:
+    if moved.get("v1") is not True or moved.get("cards")!=moved.get("expected_unlocked") or moved.get("live")!=moved.get("expected_unlocked") or moved.get("forbidden_visible")!=0 or not 0<moved["tiles"]<48:
         raise RuntimeError(f"Unbounded catalog after swipe: {moved}")
     tap(moved["roads"])
     roads=observe("Roads")
-    if (roads.get("v1") is not True or roads.get("road_ready") is not True
-            or roads.get("road_locked") is not True or roads.get("cards")!=2 or roads.get("gallery_cards")!=0):
+    if (roads.get("v1") is not True or roads.get("road_art_available") is not True
+            or roads.get("hidden_road") is not True or roads.get("road_research_locked") is not True or roads.get("footpath") is not True
+            or roads.get("cards")!=1 or roads.get("forbidden_visible")!=0 or roads.get("gallery_cards")!=0):
         raise RuntimeError(f"Missing dirt road artwork or category filter: {roads}")
     screenshot(out/"build_roads.png")
     tap(roads["close"])

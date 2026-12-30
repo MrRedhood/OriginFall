@@ -1,0 +1,282 @@
+extends RefCounted
+## Individual education is separate from the settlement's research-point clock.
+## A day of attendance requires one genuine operating campus, a seat and a
+## teacher drawn from the uncommitted adult labor pool. Absence pauses study.
+const Research=preload("res://game/scripts/settlement_research.gd")
+const Camp=preload("res://game/scripts/settler_camp.gd")
+const SCHEMA:=1
+const MAX_DAY:=40000000
+const MAX_RECORDS:=4096
+const TIERS:=["starter","elementary","high","university"]
+const YEARS:=[2,4,6,4]
+const AGES:=[6,8,12,18]
+const LABELS:=["Starter school","Elementary school","High school","University"]
+const TEACHER_SEATS:=[8,12,12,8]
+const MAX_STUDY_AGE_DAYS:=31*365 # Age 30 inclusive.
+const DROPOUT_PAUSE:=365
+const RESUME_PAUSE:=365
+var _owner
+var last_day:=0
+var start_day:=0
+var _records:Dictionary={}
+var _attendance:Array=[]
+var _staff:Array=[]
+
+func _init(construction)->void:
+	_owner=construction
+
+func synchronized(day:int)->bool:return last_day==day
+func _whole(v,lo:int,hi:int)->bool:
+	return (v is int or v is float) and is_finite(float(v)) and float(v)==floor(float(v)) and float(v)>=lo and float(v)<=hi
+func _stage_days(tier:int)->int:return YEARS[tier]*365
+func _new_record()->Dictionary:
+	return {"days":[0,0,0,0],"began":[0,0,0,0],"graduated":[0,0,0,0],"last_attended":0,"dropout_day":0,"resume_day":0}
+func _tier(record:Dictionary)->int:
+	for i in TIERS.size():
+		if int(record.graduated[i])==0:return i
+	return TIERS.size()
+func _age_day(p:Dictionary,day:int)->int:return day-int(p.birth_day)
+func _willing(id:String)->bool:
+	# Stable preference per identity, not a player-imposed assignment.
+	return ("higher-study:"+id).sha256_text().left(8).hex_to_int()%100<75
+func _drops_out(id:String)->bool:
+	return ("dropout:"+id).sha256_text().left(8).hex_to_int()%100<25
+func _returns(id:String)->bool:
+	return ("resume-study:"+id).sha256_text().left(8).hex_to_int()%100<60
+func _break_event(id:String,name:String,day:int,returned:bool)->Dictionary:
+	return {"key":"education:%s:%s"%[id,"resume" if returned else "dropout"],"day":day,"kind":"event","entity_id":id,"name":name,"text":"%s %s."%[name,"chose to return to study" if returned else "chose to leave school after a prolonged interruption"]}
+func _eligible(p:Dictionary,record:Dictionary,tier:int,day:int)->bool:
+	if not bool(p.alive) or int(p.joined_day)>=day or _tier(record)!=tier:return false
+	var age:=_age_day(p,day)
+	if age<AGES[tier]*365 or age>=MAX_STUDY_AGE_DAYS:return false
+	if int(record.dropout_day)>0 and int(record.resume_day)==0:return false
+	if tier==0 and age>=18*365 and int(record.days[0])==0:return false
+	if tier==3 and not _willing(str(p.entity_id)):return false
+	return true
+func _schools(techs:Array,era:String)->Array:
+	var out:Array=[]
+	for b in _owner.list_instances():
+		var def_id:=str(b.definition_id)
+		if not Research.SCHOOL_TIERS.has(def_id) or not _owner.is_operational(str(b.id)):continue
+		var d:Dictionary=_owner.definition(def_id)
+		if d.is_empty():continue
+		var rank:int=_owner.ERA_ORDER.find(era)
+		var required:int=_owner.ERA_ORDER.find(Camp.required(d,_owner.ERA_ORDER,true))
+		if required<0 or rank<required:continue
+		var gate:String=_owner.research_family(def_id)
+		if not gate.is_empty() and "research."+gate not in techs:continue
+		var tier:int=TIERS.find(Research.SCHOOL_TIERS[def_id])
+		# The open-air starter hearth does not declare classrooms; its explicit
+		# teaching circle holds eight. Other zero-capacity definitions cannot teach.
+		var capacity:=int(d.get("capacity",0))
+		if tier==0 and capacity==0:capacity=8
+		capacity=mini(capacity,TEACHER_SEATS[tier])
+		if capacity<=0:continue
+		out.append({"tier":tier,"school_id":str(b.id),"definition_id":def_id,"seats":capacity})
+	out.sort_custom(func(a,b):return int(a.tier)<int(b.tier) or (a.tier==b.tier and str(a.school_id)<str(b.school_id)))
+	return out
+func _graduation(id:String,name:String,tier:int,day:int)->Dictionary:
+	return {"key":"education:%s:%s"%[id,TIERS[tier]],"day":day,"kind":"event","entity_id":id,"name":name,"tier":TIERS[tier],"text":"%s completed %s."%[name,LABELS[tier]]}
+
+func advance_day(day:int,survival,techs:Array,era:String,workers_already_used:int=0,careers=null,occupied_ids:Array=[])->Dictionary:
+	if day==last_day:return {"ok":true,"day":day,"crew_spent_today":0,"events":[]}
+	if day!=last_day+1 or day>MAX_DAY or workers_already_used<0 or survival==null or _owner==null or _owner.current_day()!=day or _owner.pending_work() or not survival.synchronized(day-1):return {"ok":false,"reason":"Education requires the next completed construction day and previous completed citizen registry."}
+	var people:Dictionary={}
+	for p in survival.all_residents():people[str(p.entity_id)]=p
+	if people.size()>MAX_RECORDS:return {"ok":false,"reason":"Education citizen limit exceeded."}
+	var work:Dictionary=_owner.workforce_snapshot()
+	var reserved:=int(work.used)+workers_already_used
+	var pool:Array=[]
+	for p in survival.workforce_residents():
+		var id:=str(p.entity_id)
+		if people.has(id) and bool(p.alive) and _age_day(p,day)>=18*365 and id not in pool:pool.append(id)
+	pool.sort()
+	pool=pool.slice(mini(reserved,pool.size()))
+	pool=pool.slice(0,mini(pool.size(),maxi(0,int(work.available)-workers_already_used)))
+	# Named earlier shifts are excluded by identity, not an anonymous count.
+	for id in occupied_ids:pool.erase(id)
+	var initial_pool:=pool.size()
+	_staff=[];_attendance=[]
+	var events:Array=[]
+	var attended:Dictionary={}
+	var queues:Array=[[],[],[],[]]
+	var ids:=people.keys();ids.sort()
+	for id in ids:
+		var row:Dictionary=people[id]
+		var rec:Dictionary=_records.get(id,_new_record())
+		var tier:=_tier(rec)
+		if _records.has(id) and tier<TIERS.size() and bool(row.alive) and _age_day(row,day)<MAX_STUDY_AGE_DAYS:
+			if int(rec.dropout_day)==0 and _drops_out(id) and day-int(rec.last_attended)>=DROPOUT_PAUSE and _age_day(row,day)>=AGES[tier]*365:
+				rec.dropout_day=day
+				events.append(_break_event(id,str(row.display_name),day,false))
+			elif int(rec.dropout_day)>0 and int(rec.resume_day)==0 and _returns(id) and day-int(rec.dropout_day)>=RESUME_PAUSE:
+				rec.resume_day=day
+				events.append(_break_event(id,str(row.display_name),day,true))
+		if tier<TIERS.size() and _eligible(row,rec,tier,day):queues[tier].append(id)
+	for tier in TIERS.size():
+		# Continuing students first, then oldest eligible pupils, stable ID tie-break.
+		queues[tier].sort_custom(func(a,b):
+			var ad:int=int(_records.get(a,_new_record()).days[tier]);var bd:int=int(_records.get(b,_new_record()).days[tier])
+			if ad!=bd:return ad>bd
+			if people[a].birth_day!=people[b].birth_day:return int(people[a].birth_day)<int(people[b].birth_day)
+			return str(a)<str(b))
+	var study_candidates:Dictionary={}
+	for q in queues:
+		for id in q:study_candidates[id]=true
+	for school in _schools(techs,era):
+		if pool.is_empty():break
+		var tier:=int(school.tier)
+		var candidates:Array=queues[tier]
+		var learners:Array=[]
+		# Prefer adults not waiting on this school as teachers; no identity
+		# is allowed to occupy more than one teaching/learning labor slot.
+		var teacher:String=""
+		var mentors:Array=[]
+		for id in pool:
+			if not study_candidates.has(id):mentors.append(id)
+		if careers!=null:
+			# Prefer an adult who has actually completed the applicable tier;
+			# initial settlements may still use practical mentors until graduated
+			# teachers exist, rather than creating a bootstrapping deadlock.
+			var qualified:Array=[]
+			for id in mentors:
+				if TIERS[tier] in profile(str(id)).graduated:qualified.append(id)
+			teacher=careers.choose(qualified,"teacher",self)
+			if teacher.is_empty():teacher=careers.choose(mentors,"teacher",self)
+			if teacher.is_empty():teacher=careers.choose(pool,"teacher",self)
+			if teacher.is_empty():continue
+		else:
+			teacher=str(mentors[0]) if not mentors.is_empty() else str(pool[0])
+		for id in candidates:
+			if id==teacher or attended.has(id):continue
+			var adult:=_age_day(people[id],day)>=18*365
+			if adult and id not in pool:continue
+			learners.append(id)
+			if learners.size()>=int(school.seats):break
+		if learners.is_empty():continue
+		pool.erase(teacher);_staff.append({"entity_id":teacher,"school_id":school.school_id,"definition_id":school.definition_id,"tier":TIERS[tier]})
+		for id in learners:
+			if id in pool:pool.erase(id)
+			attended[id]=true
+			var rec:Dictionary=_records.get(id,_new_record())
+			if int(rec.began[tier])==0:rec.began[tier]=day
+			rec.days[tier]+=1;rec.last_attended=day
+			if int(rec.days[tier])==_stage_days(tier):
+				rec.graduated[tier]=day
+				events.append(_graduation(id,str(people[id].display_name),tier,day))
+			_records[id]=rec
+			_attendance.append({"entity_id":id,"school_id":school.school_id,"definition_id":school.definition_id,"tier":TIERS[tier]})
+	last_day=day
+	return {"ok":true,"day":day,"crew_spent_today":initial_pool-pool.size(),"events":events}
+
+func profile(entity_id:String)->Dictionary:
+	var record:Dictionary=_records.get(entity_id,_new_record())
+	var tier:=_tier(record)
+	var graduated:Array=[]
+	var stages:Array=[]
+	for i in TIERS.size():
+		if int(record.graduated[i])>0:graduated.append(TIERS[i])
+		stages.append({"tier":TIERS[i],"label":LABELS[i],"attendance_days":int(record.days[i]),"required_days":_stage_days(i),"began_day":int(record.began[i]),"graduated_day":int(record.graduated[i])})
+	return {"entity_id":entity_id,"next_tier":TIERS[tier] if tier<TIERS.size() else "complete","graduated":graduated,"stages":stages,"last_attended":record.last_attended,"higher_study_willing":_willing(entity_id),"dropout_day":int(record.dropout_day),"resume_day":int(record.resume_day)}
+func teacher_assignments()->Array:return _staff.duplicate(true)
+func view()->Dictionary:
+	var counts:Dictionary={}
+	for tier in TIERS:counts[tier]={"attending":0,"graduates":0}
+	for a in _attendance:counts[a.tier].attending+=1
+	for r in _records.values():
+		for i in TIERS.size():
+			if int(r.graduated[i])>0:counts[TIERS[i]].graduates+=1
+	return {"day":last_day,"tiers":counts,"teachers":_staff.duplicate(true),"attendance":_attendance.duplicate(true)}
+func report_since(day:int,survival=null)->Array:
+	var names:Dictionary={}
+	if survival!=null:
+		for p in survival.all_residents():names[str(p.entity_id)]=str(p.display_name)
+	var out:Array=[]
+	for id in _records:
+		var rec:Dictionary=_records[id]
+		if int(rec.dropout_day)>day and int(rec.dropout_day)>0:out.append(_break_event(id,str(names.get(id,id)),int(rec.dropout_day),false))
+		if int(rec.resume_day)>day and int(rec.resume_day)>0:out.append(_break_event(id,str(names.get(id,id)),int(rec.resume_day),true))
+		for tier in TIERS.size():
+			var d:=int(_records[id].graduated[tier])
+			if d>day and d>0:out.append(_graduation(id,str(names.get(id,id)),tier,d))
+	out.sort_custom(func(a,b):return int(a.day)<int(b.day) or (a.day==b.day and str(a.key)<str(b.key)))
+	return out
+func snapshot()->Dictionary:
+	return {"schema":SCHEMA,"last_day":last_day,"start_day":start_day,"records":_records.duplicate(true),"staff":_staff.duplicate(true),"attendance":_attendance.duplicate(true)}
+
+func restore(raw:Variant,completed_day:int,survival)->bool:
+	if not raw is Dictionary or raw.get("schema")!=SCHEMA or not _whole(raw.get("last_day"),completed_day,completed_day) or not _whole(raw.get("start_day"),0,completed_day) or survival==null or not survival.synchronized(completed_day):return false
+	if not raw.get("records") is Dictionary or raw.records.size()>MAX_RECORDS or not raw.get("staff") is Array or not raw.get("attendance") is Array or raw.staff.size()>MAX_RECORDS or raw.attendance.size()>MAX_RECORDS:return false
+	var people:Dictionary={}
+	for p in survival.all_residents():people[str(p.entity_id)]=p
+	var records:Dictionary={}
+	for id in raw.records:
+		if not id is String or not people.has(id):return false
+		var r:Variant=raw.records[id]
+		if not r is Dictionary:return false
+		for key in ["days","began","graduated"]:
+			if not r.get(key) is Array or r[key].size()!=TIERS.size():return false
+		var p:Dictionary=people[id]
+		var end:=completed_day if bool(p.alive) else int(p.death_day)
+		if not _whole(r.get("last_attended"),int(raw.start_day)+1,end):return false
+		var prev:=int(raw.start_day)
+		var last_attended:=int(r.last_attended)
+		var latest:=0
+		var copy:=_new_record()
+		if not _whole(r.get("dropout_day"),0,end) or not _whole(r.get("resume_day"),0,end):return false
+		var dropout:=int(r.dropout_day);var resume:=int(r.resume_day)
+		if dropout>0 and (not _drops_out(id) or dropout<=int(raw.start_day) or _age_day(p,dropout)>=MAX_STUDY_AGE_DAYS):return false
+		if resume>0 and (dropout==0 or not _returns(id) or resume-dropout<RESUME_PAUSE or _age_day(p,resume)>=MAX_STUDY_AGE_DAYS):return false
+		if dropout>0 and resume==0 and last_attended>=dropout:return false
+		copy.dropout_day=dropout;copy.resume_day=resume
+		for tier in TIERS.size():
+			var n:Variant=r.days[tier];var b:Variant=r.began[tier];var g:Variant=r.graduated[tier]
+			if not _whole(n,0,_stage_days(tier)) or not _whole(b,0,last_attended) or not _whole(g,0,last_attended):return false
+			if int(n)==0:
+				if int(b)!=0 or int(g)!=0:return false
+				continue
+			if tier>0 and int(r.graduated[tier-1])==0:return false
+			if int(b)<=prev or int(b)<=int(p.joined_day) or _age_day(p,int(b))<AGES[tier]*365 or _age_day(p,int(b))>=MAX_STUDY_AGE_DAYS or (tier==0 and _age_day(p,int(b))>=18*365) or (tier==3 and not _willing(id)):return false
+			if (int(n)==_stage_days(tier))!=(int(g)>0):return false
+			if int(g)>0 and int(g)-int(b)+1<int(n):return false
+			if last_attended-int(b)+1<int(n):return false
+			prev=int(g)
+			latest=tier+1
+			copy.days[tier]=int(n);copy.began[tier]=int(b);copy.graduated[tier]=int(g)
+		if latest==0 or (int(copy.graduated[latest-1])>0 and last_attended!=int(copy.graduated[latest-1])):return false
+		if _age_day(p,last_attended)>=MAX_STUDY_AGE_DAYS:return false
+		copy.last_attended=last_attended
+		records[id]=copy
+	var schools:Dictionary={}
+	var users:Dictionary={}
+	var learner_users:Dictionary={}
+	var clean_staff:Array=[]
+	var clean_attendance:Array=[]
+	for row in raw.staff:
+		if not row is Dictionary or not row.get("entity_id") is String or not people.has(row.entity_id) or users.has(row.entity_id) or _age_day(people[row.entity_id],completed_day)<18*365 or not row.get("school_id") is String or row.school_id.is_empty() or schools.has(row.school_id) or not Research.SCHOOL_TIERS.has(row.get("definition_id","")) or row.get("tier")!=Research.SCHOOL_TIERS[row.definition_id]:return false
+		var t:int=TIERS.find(row.tier)
+		var teacher:Dictionary=people[row.entity_id]
+		if int(teacher.joined_day)>=completed_day or (not bool(teacher.alive) and int(teacher.death_day)<completed_day):return false
+		var d:Dictionary=_owner.definition(str(row.definition_id))
+		if d.is_empty():return false
+		var cap:=int(d.get("capacity",0))
+		if t==0 and cap==0:cap=8
+		if cap<=0:return false
+		schools[row.school_id]={"tier":row.tier,"definition_id":row.definition_id,"count":0,"max":mini(TEACHER_SEATS[t],cap)}
+		users[row.entity_id]=true;clean_staff.append(row.duplicate(true))
+	for row in raw.attendance:
+		if not row is Dictionary or not row.get("entity_id") is String or not records.has(row.entity_id) or users.has(row.entity_id) or not schools.has(row.get("school_id","")):return false
+		var school:Dictionary=schools[row.school_id]
+		if row.get("tier")!=school.tier or row.get("definition_id")!=school.definition_id:return false
+		var rec:Dictionary=records[row.entity_id]
+		var t:int=TIERS.find(row.tier)
+		if int(rec.last_attended)!=completed_day or int(rec.days[t])==0 or (int(rec.graduated[t])>0 and int(rec.graduated[t])!=completed_day):return false
+		school.count+=1
+		if int(school.count)>int(school.max):return false
+		users[row.entity_id]=true;learner_users[row.entity_id]=true;clean_attendance.append(row.duplicate(true))
+	for school in schools.values():
+		if int(school.count)<=0:return false
+	for id in records:
+		if int(records[id].last_attended)==completed_day and not learner_users.has(id):return false
+	_records=records;_staff=clean_staff;_attendance=clean_attendance;last_day=completed_day;start_day=int(raw.start_day)
+	return true

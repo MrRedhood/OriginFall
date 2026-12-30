@@ -3,7 +3,8 @@ extends RefCounted
 ## Food/water are drawn only from the same finite production ledger as crafting.
 ## Day-level abstract exposure, wellbeing, and nonviolent work refusal.
 ## Not a clinical model, not a crime simulator, and never a second stock ledger.
-const SCHEMA:=1
+const SCHEMA:=2
+const Families=preload("res://game/scripts/city_citizen_families.gd")
 const MAX_EVENTS:=96
 const MAX_DAY:=40000000
 const WATER_IDS:=[ "potable_water","spring_water","well_water","river_freshwater","stream_freshwater","lake_freshwater","rainwater","desalinated_water" ]
@@ -11,7 +12,7 @@ const FOOD_FIRST:=[ "camp_fruit_nut_ration","camp_dried_wild_forage","flatbread"
 const EDIBLE_NUTS:=[ "hazelnut","chestnut","walnut","pine_nut","hickory_nut","pecan","coconut","brazil_nut","macadamia_nut" ]
 const PREPARED_FOOD:=[ "flatbread","leavened_bread","dried_fish","smoked_meat","cheese","yogurt","dried_fruit","fruit_jam","pickled_vegetables","grain_porridge","canned_beans","canned_fish" ]
 const RAW_MEALS:=[ "deer_meat","rabbit_meat","boar_meat","bison_meat","reindeer_meat","wild_bird_meat","wild_bird_egg","cow_milk","beef","sheep_milk","mutton","goat_milk","goat_meat","chicken_meat","chicken_egg" ]
-const CAUSES:=[ "starvation","dehydration","cold exposure","heat exposure" ]
+const CAUSES:=[ "starvation","dehydration","cold exposure","heat exposure","old age" ]
 const CAMP_RADIUS_M:=2000.0
 var _world
 var _stock
@@ -21,6 +22,7 @@ var last_day:=0
 var start_day:=0
 var states:Dictionary={}
 var _people:Dictionary={}
+var families
 var _food_ids:Array[String]=[]
 var _water_ids:Array[String]=[]
 var _events:Array=[]
@@ -32,11 +34,9 @@ var last_summary:Dictionary={}
 
 func _init(world,production,construction,camp)->void:
 	_world=world;_stock=production;_construction=construction;_camp=camp
-	if camp!=null:
-		for resident in camp.residents:
-			var id:=str(resident.entity_id)
-			_people[id]=resident.duplicate(true)
-			states[id]={"hunger":0,"thirst":0,"cold":0,"heat":0,"wellbeing":75,"withholding":false,"sheltered":false,"death_day":-1,"cause":"","profession":""}
+	families=Families.new(int(world.world_seed) if world!=null else 0,camp)
+	_people=families.people
+	for id in _people:states[id]=_initial_state()
 	if production!=null and production.catalog!=null and production.catalog.valid:
 		for id in WATER_IDS:
 			if production.catalog.has_resource(id):_water_ids.append(id)
@@ -50,6 +50,9 @@ func _init(world,production,construction,camp)->void:
 			if str(meta.get("category",""))=="Wild fruits" and id not in ["elderberry","sloe","hawthorn_berry","rose_hip","tamarind_pod"] or id in EDIBLE_NUTS or id in PREPARED_FOOD or id in RAW_MEALS:
 				_food_ids.append(id)
 
+static func _initial_state()->Dictionary:
+	return {"hunger":0,"thirst":0,"cold":0,"heat":0,"wellbeing":75,"withholding":false,"sheltered":false,"death_day":-1,"cause":"","profession":""}
+
 func _stable_ids()->Array:
 	var ids:=states.keys();ids.sort();return ids
 
@@ -61,19 +64,39 @@ func living_count()->int:
 	return n
 func workforce_capacity()->int:
 	var n:=0
-	for st in states.values():
-		if int(st.death_day)<0 and not bool(st.withholding):n+=1
+	for id in states:
+		if int(states[id].death_day)<0 and not bool(states[id].withholding) and families.adult(id,last_day):n+=1
 	return n
+func _resident_row(id:String)->Dictionary:
+	var st:Dictionary=states[id]
+	var age_day:=int(st.death_day) if int(st.death_day)>=0 else last_day
+	var row:Dictionary=families.projection(id,age_day)
+	row["alive"]=int(st.death_day)<0;row["death_day"]=int(st.death_day);row["cause"]=str(st.cause);row["profession"]=str(st.profession)
+	return row
+func all_residents()->Array[Dictionary]:
+	var out:Array[Dictionary]=[]
+	for id in _stable_ids():out.append(_resident_row(id))
+	return out
 func living_residents()->Array[Dictionary]:
 	var out:Array[Dictionary]=[]
 	for id in _stable_ids():
-		if int(states[id].death_day)<0:out.append(_people[id].duplicate(true))
+		if int(states[id].death_day)<0:out.append(_resident_row(id))
 	return out
 func workforce_residents()->Array[Dictionary]:
 	var out:Array[Dictionary]=[]
 	for id in _stable_ids():
-		if int(states[id].death_day)<0 and not bool(states[id].withholding):out.append(_people[id].duplicate(true))
+		if int(states[id].death_day)<0 and not bool(states[id].withholding) and families.adult(id,last_day):out.append(_resident_row(id))
 	return out
+func birth_count()->int:return families.born_count()
+func births_this_month(day:int=-1)->int:return families.birth_count_for_month(last_day if day<0 else day)
+func monthly_birth_counts()->Dictionary:return families.monthly_birth_counts()
+func monthly_death_counts()->Dictionary:
+	var out:Dictionary={}
+	for st in states.values():
+		if int(st.death_day)<0:continue
+		var key:=Families.month_key(int(st.death_day));out[key]=int(out.get(key,0))+1
+	return out
+func pregnancy_count()->int:return families.gestations.size()
 func expected_reservation_ids()->Dictionary:return _ration_ids.duplicate()
 func _receipt(day:int)->String:return "survival:%s:%d"%[str(_world.world_seed),day]
 
@@ -101,7 +124,7 @@ func _allocate(ids:Array,food_ids:Array[String],field:String,day:int)->Dictionar
 	for i in fed:people[ordered[i]]=true
 	return {"requirements":requirements,"people":people,"count":fed}
 
-func _shelter_capacity()->int:
+func _housing_capacity()->int:
 	if _construction==null or _camp==null or _camp.point.size()!=2:return 0
 	var count:=0
 	for row in _construction.list_instances():
@@ -111,7 +134,8 @@ func _shelter_capacity()->int:
 		if d.get("role")!="shelter" or int(d.get("capacity",0))<=0:continue
 		if _world.distance_m(_camp.point[0],_camp.point[1],float(row.lat),float(row.lon))>CAMP_RADIUS_M:continue
 		count+=int(d.capacity)
-	return mini(count,living_count())
+	return mini(count,Families.MAX_LIVING)
+func _shelter_capacity()->int:return mini(_housing_capacity(),living_count())
 
 func _sheltered(ids:Array,day:int,temp:float)->Dictionary:
 	var people:Dictionary={}
@@ -140,19 +164,21 @@ func report_since(day:int)->Array:
 		if int(event.day)>day:result.append(event.duplicate(true))
 	for id in _stable_ids():
 		if int(states[id].death_day)>day and int(states[id].death_day)>=0:result.append(_death_row(id))
+		var p:Dictionary=_people[id]
+		if not p.opening_resident and int(p.birth_day)>day:result.append(families.birth_report(id))
 	result.sort_custom(func(a,b):return int(a.day)<int(b.day) if int(a.day)!=int(b.day) else str(a.key)<str(b.key))
 	return result
 
 func advance_day(day:int)->Dictionary:
-	if day==last_day:return {"ok":true,"day":day,"living":living_count(),"workforce":workforce_capacity(),"food":0,"water":0,"deaths":[],"events":[]}
+	if day==last_day:return {"ok":true,"day":day,"living":living_count(),"workforce":workforce_capacity(),"food":0,"water":0,"deaths":[],"births":[],"events":[]}
 	if day!=last_day+1 or day>MAX_DAY or _camp==null or _camp.point.size()!=2 or _construction.current_day()!=day or _stock.clock!=day*24 or _stock.is_tick_pending():
 		return {"ok":false,"reason":"Survival waits for the completed stock and construction boundary."}
 	var ids:Array=[]
 	for id in _stable_ids():
 		if int(states[id].death_day)<0:ids.append(id)
 	if ids.is_empty():
-		last_day=day;last_summary={"day":day,"living":0,"workforce":0,"food":0,"water":0,"food_missing":0,"water_missing":0,"sheltered":0}
-		return {"ok":true,"day":day,"living":0,"workforce":0,"food":0,"water":0,"deaths":[],"events":[]}
+		last_day=day;last_summary={"day":day,"living":0,"workforce":0,"food":0,"water":0,"food_missing":0,"water_missing":0,"sheltered":0,"births":0}
+		return {"ok":true,"day":day,"living":0,"workforce":0,"food":0,"water":0,"deaths":[],"births":[],"events":[]}
 	# V2 civil calendar begins in July; geography/weather use the same
 	# +180-day seasonal origin as ecology, farm fields and the HUD.
 	var sample:Dictionary=_world.sample(float(_camp.point[0]),float(_camp.point[1]),180+day)
@@ -193,10 +219,11 @@ func advance_day(day:int)->Dictionary:
 	for id in ids:
 		var st:Dictionary=states[id]
 		var person_index:=str(id).get_slice("-",1).to_int()
+		var adult:bool=families.adult(id,day)
 		var fed:bool=food.people.has(id);var hydrated:bool=water.people.has(id);var inside:bool=sheltered.has(id)
 		st.sheltered=inside
-		var cold_limit:= -8.0 if inside else 2.0
-		var heat_limit:= 38.0 if inside else 32.0
+		var cold_limit:= (-8.0 if adult else -5.0) if inside else (2.0 if adult else 5.0)
+		var heat_limit:= (38.0 if adult else 36.0) if inside else (32.0 if adult else 30.0)
 		st.hunger=maxi(0,int(st.hunger)-2) if fed else mini(100,int(st.hunger)+1)
 		st.thirst=maxi(0,int(st.thirst)-2) if hydrated else mini(100,int(st.thirst)+ (2 if temp>heat_limit+8 else 1))
 		st.cold=mini(100,int(st.cold)+_severity(cold_limit-temp)) if temp<cold_limit else maxi(0,int(st.cold)-2)
@@ -206,14 +233,11 @@ func advance_day(day:int)->Dictionary:
 		# Actual unmet necessities, not a presumed mental diagnosis, drive
 		# temporary voluntary withdrawal of work. No violent behavior.
 		var prior:bool=st.withholding
-		if prior:
+		if not adult:st.withholding=false
+		elif prior:
 			st.withholding=not (int(st.hunger)<=2 and int(st.thirst)<=1 and int(st.cold)<=3 and int(st.heat)<=3)
 		else:st.withholding=(int(st.hunger)>=7+person_index%3 or int(st.thirst)>=4+person_index%3 or int(st.cold)>=8+person_index%3 or int(st.heat)>=8+person_index%3) and int(st.wellbeing)<=32+person_index%9
-		var cause:=""
-		if int(st.thirst)>=7+person_index%3:cause="dehydration"
-		elif int(st.cold)>=14+person_index%5:cause="cold exposure"
-		elif int(st.heat)>=14+person_index%5:cause="heat exposure"
-		elif int(st.hunger)>=22+person_index%7:cause="starvation"
+		var cause:=_cause(id,st,day,families)
 		if not cause.is_empty():
 			st.death_day=day;st.cause=cause;st.withholding=false;st.sheltered=false
 			st.profession=str(_people[id].get("profession","")).left(80)
@@ -230,12 +254,31 @@ func advance_day(day:int)->Dictionary:
 			events.append(_append_event(day,"survival:"+str(field)+"_danger:"+str(day),labels[field]))
 	if not starts.is_empty():events.append(_append_event(day,"protest:start:"+str(day),"%d resident%s stopped work in protest over unmet basic needs: %s."%[starts.size(),"" if starts.size()==1 else "s",", ".join(starts)]))
 	if not ends.is_empty():events.append(_append_event(day,"protest:end:"+str(day),"%d resident%s returned to work after their basic needs improved: %s."%[ends.size(),"" if ends.size()==1 else "s",", ".join(ends)]))
+	var food_stock:=0;var water_stock:=0
+	for resource in _food_ids:food_stock+=_stock.available(resource)
+	for resource in _water_ids:water_stock+=_stock.available(resource)
+	var newborns:Array[Dictionary]=families.advance_day(day,states,food_stock,water_stock,_housing_capacity())
+	_people=families.people
+	var birth_reports:Array=[]
+	for born in newborns:
+		states[born.entity_id]=_initial_state()
+		birth_reports.append(families.birth_report(born.entity_id))
 	last_day=day
-	last_summary={"day":day,"living":living_count(),"workforce":workforce_capacity(),"food":int(food.count),"water":int(water.count),"food_missing":ids.size()-int(food.count),"water_missing":ids.size()-int(water.count),"sheltered":sheltered.size()}
-	return {"ok":true,"day":day,"living":living_count(),"workforce":workforce_capacity(),"food":food.count,"water":water.count,"deaths":deaths,"events":events}
+	last_summary={"day":day,"living":living_count(),"workforce":workforce_capacity(),"food":int(food.count),"water":int(water.count),"food_missing":ids.size()-int(food.count),"water_missing":ids.size()-int(water.count),"sheltered":sheltered.size(),"births":birth_reports.size()}
+	return {"ok":true,"day":day,"living":living_count(),"workforce":workforce_capacity(),"food":food.count,"water":water.count,"deaths":deaths,"births":birth_reports,"events":events}
+
+static func _cause(id:String,st:Dictionary,day:int,life)->String:
+	var index:=str(id).get_slice("-",1).to_int()
+	var adult:bool=life.adult(id,day)
+	if int(st.thirst)>=(7 if adult else 4)+index%3:return "dehydration"
+	if int(st.cold)>=(14 if adult else 10)+index%5:return "cold exposure"
+	if int(st.heat)>=(14 if adult else 10)+index%5:return "heat exposure"
+	if int(st.hunger)>=(22 if adult else 12)+index%7:return "starvation"
+	if life.age_days(id,day)>=int(life.people[id].lifespan_days):return "old age"
+	return ""
 
 func snapshot()->Dictionary:
-	return {"schema":SCHEMA,"start_day":start_day,"last_day":last_day,"states":states.duplicate(true),"events":_events.duplicate(true),"ration_days":ration_days,"total_food":total_food,"total_water":total_water,"summary":last_summary.duplicate(true)}
+	return {"schema":SCHEMA,"families":families.snapshot(),"start_day":start_day,"last_day":last_day,"states":states.duplicate(true),"events":_events.duplicate(true),"ration_days":ration_days,"total_food":total_food,"total_water":total_water,"summary":last_summary.duplicate(true)}
 
 static func _whole(value:Variant,minimum:int,maximum:int)->bool:
 	return (value is int or value is float) and is_finite(float(value)) and float(value)==floorf(float(value)) and int(value)>=minimum and int(value)<=maximum
@@ -248,30 +291,36 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 	var candidate:=snapshot()
 	if raw==null or raw is Dictionary and raw.is_empty():
 		candidate.start_day=completed_day;candidate.last_day=completed_day
+		candidate.families=Families.new(int(_world.world_seed),_camp,completed_day).snapshot()
 	elif raw is Dictionary:
 		candidate=raw
 	else:return false
-	if candidate.size()!=9 or candidate.get("schema")!=SCHEMA or not _whole(candidate.get("last_day"),maxi(0,completed_day-1),completed_day) or not _whole(candidate.get("start_day"),0,int(candidate.last_day)):return false
+	var legacy:bool=candidate.get("schema")==1
+	if candidate.size()!=(9 if legacy else 10) or not _whole(candidate.get("schema"),1,SCHEMA) or not _whole(candidate.get("last_day"),maxi(0,completed_day-1),completed_day) or not _whole(candidate.get("start_day"),0,int(candidate.last_day)):return false
 	var first:=int(candidate.start_day);var day:=int(candidate.last_day)
-	if not _whole(candidate.get("ration_days"),0,day-first) or not _whole(candidate.get("total_food"),0,(day-first)*_people.size()) or not _whole(candidate.get("total_water"),0,(day-first)*_people.size()):return false
-	if not candidate.get("states") is Dictionary or candidate.states.size()!=_people.size() or not candidate.get("events") is Array or candidate.events.size()>MAX_EVENTS or not candidate.get("summary") is Dictionary:return false
+	if not _whole(candidate.get("ration_days"),0,day-first) or not _whole(candidate.get("total_food"),0,(day-first)*Families.MAX_LIVING) or not _whole(candidate.get("total_water"),0,(day-first)*Families.MAX_LIVING):return false
+	if not candidate.get("states") is Dictionary or not candidate.get("events") is Array or candidate.events.size()>MAX_EVENTS or not candidate.get("summary") is Dictionary:return false
+	var next_families=Families.new(int(_world.world_seed),_camp,day if legacy else 0)
+	if legacy:
+		if candidate.states.size()!=_camp.residents.size():return false
+	elif not next_families.restore(candidate.get("families"),day,candidate.states):return false
+	if candidate.states.size()!=next_families.people.size():return false
 	var restored:Dictionary={}
-	for id in _stable_ids():
+	var ids:Array=next_families.people.keys();ids.sort()
+	for id in ids:
 		var st:Variant=candidate.states.get(id)
 		if not st is Dictionary or st.size()!=10:return false
 		for field in ["hunger","thirst","cold","heat","wellbeing"]:
 			if not _whole(st.get(field),0,100):return false
 		if not st.get("withholding") is bool or not st.get("sheltered") is bool or not _whole(st.get("death_day"),-1,day) or not st.get("cause") is String or not st.get("profession") is String:return false
 		var dead:=int(st.death_day)>=0
-		var index:=str(id).get_slice("-",1).to_int()
-		var expected_cause:=""
-		if int(st.thirst)>=7+index%3:expected_cause="dehydration"
-		elif int(st.cold)>=14+index%5:expected_cause="cold exposure"
-		elif int(st.heat)>=14+index%5:expected_cause="heat exposure"
-		elif int(st.hunger)>=22+index%7:expected_cause="starvation"
+		var person:Dictionary=next_families.people[id]
+		var historical_day:=int(st.death_day) if dead else day
+		var expected_cause:=_cause(id,st,historical_day,next_families)
+		if not dead and st.withholding and not next_families.adult(id,day):return false
 		if dead:
-			if int(st.death_day)<=first or st.cause not in CAUSES or st.withholding or st.sheltered:return false
-			if st.profession!=str(_people[id].get("profession","")).left(80):return false
+			if int(st.death_day)<=first or int(st.death_day)<int(person.joined_day) or st.cause not in CAUSES or st.withholding or st.sheltered:return false
+			if st.profession!=str(person.get("profession","")).left(80):return false
 			if st.cause!=expected_cause:return false
 		elif not st.cause.is_empty() or not st.profession.is_empty() or not expected_cause.is_empty():return false
 		var copy:Dictionary=st.duplicate(true)
@@ -288,16 +337,35 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 	var summary:Dictionary=candidate.summary.duplicate(true)
 	if summary.is_empty() and day>first:return false
 	if not summary.is_empty():
-		if summary.size()!=8 or not _whole(summary.get("day"),day,day):return false
-		var before:=0;var alive:=0;var workforce:=0
-		for st in restored.values():
-			if int(st.death_day)<0 or int(st.death_day)>=day:before+=1
-			if int(st.death_day)<0:alive+=1;workforce+=int(not st.withholding)
-		for field in ["living","workforce","food","water","food_missing","water_missing","sheltered"]:
+		if legacy:summary["births"]=0
+		if summary.size()!=9 or not _whole(summary.get("day"),day,day):return false
+		var before:=0;var alive:=0;var workforce:=0;var born_today:=0
+		for id in restored:
+			var st:Dictionary=restored[id];var person:Dictionary=next_families.people[id]
+			if int(person.joined_day)<day and (int(st.death_day)<0 or int(st.death_day)>=day):before+=1
+			if not person.opening_resident and int(person.birth_day)==day:born_today+=1
+			if int(st.death_day)<0:alive+=1;workforce+=int(not st.withholding and next_families.adult(id,day))
+		for field in ["food","water","food_missing","water_missing","sheltered"]:
 			if not _whole(summary.get(field),0,before):return false
 			summary[field]=int(summary[field])
-		if summary.living!=alive or summary.workforce!=workforce or summary.food+summary.food_missing!=before or summary.water+summary.water_missing!=before:return false
+		for field in ["living","workforce","births"]:
+			if not _whole(summary.get(field),0,Families.MAX_LIVING):return false
+			summary[field]=int(summary[field])
+		if summary.living!=alive or summary.workforce!=workforce or summary.births!=born_today or summary.food+summary.food_missing!=before or summary.water+summary.water_missing!=before:return false
 		summary.day=day
+	# Build a sparse population timeline once. Each receipt's historical
+	# population lookup is logarithmic, not a full lifetime registry scan.
+	var changes:Dictionary={}
+	for person_id in restored:
+		var joined:int=int(next_families.people[person_id].joined_day)+1
+		changes[joined]=int(changes.get(joined,0))+1
+		var died:int=int(restored[person_id].death_day)
+		if died>=0:changes[died+1]=int(changes.get(died+1,0))-1
+	var change_days:Array=changes.keys();change_days.sort()
+	var population_totals:Array[int]=[];var population_at:=0
+	for change_day in change_days:
+		population_at+=int(changes[change_day])
+		population_totals.append(population_at)
 	var receipt_ids:Dictionary={};var counted_food:=0;var counted_water:=0
 	var prefix:="survival:%s:"%str(_world.world_seed)
 	for id in production_data.reservations:
@@ -312,16 +380,16 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 		var ration_food:=0;var ration_water:=0
 		for resource in receipt.requirements:
 			var amount:Variant=receipt.requirements[resource]
-			if not _whole(amount,1,_people.size()):return false
+			if not _whole(amount,1,Families.MAX_LIVING):return false
 			if resource in _food_ids:ration_food+=int(amount)
 			elif resource in _water_ids:ration_water+=int(amount)
 			else:return false
-		var alive_before:=0
-		for st in restored.values():
-			if int(st.death_day)<0 or int(st.death_day)>=ration_day:alive_before+=1
+		var change_index:int=change_days.bsearch(ration_day,false)-1
+		var alive_before:int=population_totals[change_index] if change_index>=0 else 0
 		if ration_food>alive_before or ration_water>alive_before:return false
 		counted_food+=ration_food;counted_water+=ration_water;receipt_ids[id]=true
 	if receipt_ids.size()!=int(candidate.ration_days) or counted_food!=int(candidate.total_food) or counted_water!=int(candidate.total_water):return false
+	families=next_families;_people=families.people
 	states=restored;_events=restored_events;_ration_ids=receipt_ids
 	start_day=first;last_day=day;ration_days=receipt_ids.size();total_food=counted_food;total_water=counted_water;last_summary=summary
 	return true

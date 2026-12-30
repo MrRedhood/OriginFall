@@ -330,7 +330,13 @@ func check_camp_placement()->void:
 		await frames()
 		await _click_at(Geometry.point(scene.workshop_button,scene.workshop_button.size*.5))
 		var menu=scene.build_catalog
-		check(menu.visible and menu.matches.size()==153 and menu._v1_mode and menu.exteriors.is_empty(),"Open 153-card active V1 catalog at 640 × 320")
+		var unlocked:Array=[]
+		for definition in session.construction.definitions():
+			if not session.research.locked_building(str(definition.id)).is_empty():continue
+			var age:String=preload("res://game/scripts/settler_camp.gd").required(definition,session.construction.ERA_ORDER,true)
+			if session.construction.ERA_ORDER.find(session.current_era())<session.construction.ERA_ORDER.find(age):continue
+			if definition.techs.all(func(tech):return tech in session.current_techs()):unlocked.append(definition.id)
+		check(menu.visible and menu.matches.size()==unlocked.size() and menu.matches.all(func(d):return d.id in unlocked) and unlocked.size()<session.construction.definitions().size() and menu._v1_mode and menu.exteriors.is_empty(),"V2 starter menu shows exactly the currently unlocked compact blueprints at 640 × 320")
 		var first_id:String=menu.selection.id
 		var strip:ScrollContainer=menu.scroll
 		var start:=Geometry.point(strip,strip.size*Vector2(.83,.4))
@@ -341,12 +347,8 @@ func check_camp_placement()->void:
 		check(strip.scroll_horizontal<2 and menu._active_tiles.has(0),"Reverse touch swipe recycles the first column")
 		var roads=menu.tabs[menu.GROUPS.find("Roads")]
 		await _click_at(Geometry.point(roads,roads.size*.5))
-		check(menu.group=="Roads" and menu.matches.size()==2 and menu._active_tiles.has(1),"Physical Roads category tap shows only the two real blueprints")
-		if menu._active_tiles.has(1):
-			var tile=menu._active_tiles[1]
-			var at:=Geometry.point(tile,tile.size*.5)
-			await _touch_strip(at,at)
-			check(menu.selection.id=="BLD-000038" and menu.preview.disabled and menu.hero.texture is AtlasTexture and not scene.site_footprint.marker.visible,"Locked Neolithic road reference card cannot retain a stale plan")
+		check(menu.group=="Roads" and menu.matches.size()==1 and menu.matches[0].id=="BLD-920001" and menu._active_tiles.has(0),"Only unlocked Stone Age pedestrian path is visible")
+		check(not session.research.locked_building("BLD-000038").is_empty() and menu.locked.has("BLD-000038") and preload("res://game/ui/colony_art.gd").v1_picture("BLD-000038") is AtlasTexture and not scene.site_footprint.marker.visible,"Neolithic road remains researched-locked and authored card is retained off the starter menu")
 		await _click_at(Geometry.point(menu.close_button,menu.close_button.size*.5))
 		check(not menu.visible and menu.grid.get_child_count()==0 and menu.hero.texture==null and not scene.construction_panel.visible,"Close releases images and restores gameplay")
 	controller.queue_free()

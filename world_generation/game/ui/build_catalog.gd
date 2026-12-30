@@ -18,6 +18,7 @@ var rows:=1
 var tile_height:=112.0
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
+const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
 const GROUPS=["All","Homes","Food","Stores","Craft","Water","Services","Roads","Research"]
 signal preview_requested(id:String)
 signal camp_requested
@@ -52,6 +53,7 @@ var title:Label
 var tabs:Array[Button]=[]
 var nav:Array[Button]=[]
 var entries:Array=[]
+var _catalog_entries:Array=[]
 var selection:Dictionary={}
 var group:="All"
 var touch:=48.0
@@ -278,7 +280,7 @@ func _read_exteriors()->void:
 	var checked:Array=[]
 	for i in range(1,records.size()):
 		var r:Variant=records[i]
-		if r is Array and r.size()==4 and (Plots.is_plot(str(r[0])) or SafetyBuildings.has(str(r[0]))) and workshop._authority.tile_placement_enabled():continue
+		if r is Array and r.size()==4 and (Plots.is_plot(str(r[0])) or SafetyBuildings.has(str(r[0])) or TrainingBuildings.has(str(r[0]))) and workshop._authority.tile_placement_enabled():continue
 		if not r is Array or r.size()!=4 or not r[0] is String or not r[1] is String or not r[2] is String or not r[3] is String:return
 		checked.append({"id":r[0],"name":r[1],"gallery_group":r[2],"era":r[3],"cell":i,
 			"keywords":("%s %s %s %s"%r).to_lower()})
@@ -292,7 +294,7 @@ func open()->void:
 		exteriors.clear()
 		var active:Array=[]
 		for d in entries:
-			if Plots.is_plot(str(d.id)) or SafetyBuildings.has(str(d.id)):active.append(d);continue
+			if Plots.is_plot(str(d.id)) or SafetyBuildings.has(str(d.id)) or TrainingBuildings.has(str(d.id)):active.append(d);continue
 			if not _v1_rows.has(d.id):continue
 			var row:Dictionary=_v1_rows[d.id]
 			# Manifest metadata augments presentation only. Costs and site
@@ -301,8 +303,11 @@ func open()->void:
 			d["v1_biome"]=row.biome if row.get("biome") is String else "";d["v1_archetype"]=str(row.archetype_id)
 			active.append(d)
 		entries=active
-		if _v1_error.is_empty() and entries.size()-((Plots.IDS.size()+SafetyBuildings.IDS.size()) if workshop._authority.has_method("tile_placement_enabled") and workshop._authority.tile_placement_enabled() else 0)!=_v1_rows.size():_v1_error="Some V1 definitions are unavailable in this world"
-	else:_read_exteriors()
+		if _v1_error.is_empty() and entries.size()-((Plots.IDS.size()+SafetyBuildings.IDS.size()+TrainingBuildings.IDS.size()) if workshop._authority.has_method("tile_placement_enabled") and workshop._authority.tile_placement_enabled() else 0)!=_v1_rows.size():_v1_error="Some V1 definitions are unavailable in this world"
+	else:
+		if workshop._ctx().get("research_enabled",false):exteriors.clear()
+		else:_read_exteriors()
+	_catalog_entries=entries.duplicate(true)
 	search.release_focus()
 	show();move_to_front();_layout();_refresh_access(true)
 
@@ -317,7 +322,8 @@ func _refresh_access(force:bool=false)->void:
 	var ready:Array=[]
 	var future:Array=[]
 	var surveys:Array=[]
-	for d in entries:
+	for original in _catalog_entries:
+		var d:Dictionary=original.duplicate(true)
 		var age:String=Camp.required(d,Construction.ERA_ORDER,bool(key[4])) if key[0] else d.era
 		requirements[d.id]=age
 		var reasons:=PackedStringArray()
@@ -337,7 +343,7 @@ func _refresh_access(force:bool=false)->void:
 		else:
 			locked[d.id]=", ".join(reasons)
 			future.append(d)
-	entries=ready+future+surveys
+	entries=ready if bool(key[4]) else ready+future+surveys
 	_populate()
 
 func _valid_owner()->bool:
@@ -446,7 +452,7 @@ func _populate()->void:
 		_reveal.call_deferred(chosen,selection.id)
 	else:
 		workshop.site_preview_changed.emit({})
-		selection={};hero.texture=null;preview.disabled=true;preview.text="Preview site";info.text=_v1_error if _v1_mode and not _v1_error.is_empty() else "No buildings found. Try another category or search."
+		selection={};hero.texture=null;preview.disabled=true;preview.text="Preview site";info.text=_v1_error if _v1_mode and not _v1_error.is_empty() else "No unlocked buildings in this category yet. Use Research to unlock more." if progress_key.size()>4 and bool(progress_key[4]) else "No buildings found. Try another category or search."
 
 func _reveal(index:int,id:String)->void:
 	if not visible or selection.get("id","")!=id:return
@@ -500,9 +506,16 @@ func _describe()->void:
 	if not milestone.is_empty():rows.append("Next · "+milestone)
 	if d.capacity>0:rows.append("Safety staff capacity  %d"%d.capacity if SafetyBuildings.has(d.id) else ("Planning capacity (minimum plot)  %d"%d.capacity if Plots.is_plot(d.id) else "Capacity  %d"%d.capacity))
 	if not d.techs.is_empty():rows.append("Requires  "+", ".join(d.techs))
+	var stages:Array=d.stages
+	if workshop._authority.has_method("upgraded_placement_definition") and workshop._authority.tile_placement_enabled():
+		var upgraded:Dictionary=workshop._authority.upgraded_placement_definition(d.id,Plots.minimum(d.id) if Plots.is_plot(d.id) else 0,Plots.minimum(d.id) if Plots.is_plot(d.id) else 0,workshop._ctx().get("techs",[]))
+		if not upgraded.is_empty():
+			stages=upgraded.stages
+			var effects:Dictionary=upgraded.get("construction_efficiency",{})
+			if int(effects.get("speed_pct",0))>0 or int(effects.get("material_pct",0))>0:rows.append("Research upgrades: +%d%% speed · %d%% material saving"%[int(effects.speed_pct),int(effects.material_pct)])
 	var total:Dictionary={}
 	var hours:=0
-	for stage in d.stages:
+	for stage in stages:
 		hours+=int(stage.labor_hours)
 		for id in stage.materials:total[id]=int(total.get(id,0))+int(stage.materials[id])
 	rows.append("%d crew-hours"%hours)

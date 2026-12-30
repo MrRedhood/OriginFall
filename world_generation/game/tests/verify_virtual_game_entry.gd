@@ -200,7 +200,7 @@ func run()->void:
 	check(all_homes,"Only housing blueprints in home category")
 	scene.build_catalog.open_category("Services")
 	var services:Array=scene.build_catalog.matches.map(func(d):return d.id)
-	check("BLD-000036" in services and "BLD-920010" in services,"Watchtower and police station present in Services")
+	check("BLD-000036" not in services and "BLD-920010" not in services,"Locked watchtower and police station hidden from starter Services menu")
 	check(scene.workshop.research.locked_building("BLD-000036")=="Community Safety & Watch" and scene.workshop.research.locked_building("BLD-920010")=="Police & Public Safety","Safety buildings locked by actual research families")
 	var food_button:Button=hud._city_categories[1]
 	var food_point:=preload("res://game/scripts/physical_screen_geometry.gd").point(food_button,food_button.size*.5)
@@ -210,10 +210,10 @@ func run()->void:
 		await process_frame
 	check(scene.build_catalog.group=="Food" and not scene.build_catalog.matches.is_empty(),"Food icon opens actual food/pasture buildings")
 	var plot_ids:Array=scene.build_catalog.matches.map(func(d):return d.id)
-	check(preload("res://game/scripts/livestock_plot_catalog.gd").IDS.all(func(id):return id in plot_ids),"All twelve farm/pasture/paddock/barn types are actual selectable blueprints")
+	check(preload("res://game/scripts/livestock_plot_catalog.gd").IDS.all(func(id):return id not in plot_ids and not scene.workshop.construction.definition(id).is_empty()),"All twelve farm/pasture/paddock/barn types exist but locked blueprints stay hidden")
 	check(preload("res://game/ui/colony_art.gd").picture("PBL-000104")!=null and preload("res://game/ui/colony_art.gd").picture("PBL-000201")!=null,"Distinct procedural livestock cards")
 	var panel=scene.construction_panel
-	check(panel.select_building_definition("PBL-000104"),"Actual construction panel selects pasture")
+	check(panel.select_building_definition("PBL-000104"),"Explicit guide preview of locked pasture; placement remains blocked")
 	panel.show();panel._set_review_mode(true)
 	for frame in 8:await process_frame
 	var old_records:int=scene.workshop.construction.instance_count(true)
@@ -340,6 +340,10 @@ func run()->void:
 	check(before.detailed_chunks<=25 and before.coarse_loaded==36 and before.render_window_km==12,"benchmark actual chunk counters")
 	check(scene.workshop.safety.view().guard_count==2 and scene.workshop.safety.view().police_count==0,"Actual starting day has two guards and no unresearched police")
 	check(scene._visible_region_status().contains("Public safety") and scene.workshop.safety.view().risk_permille<350,"World status displays staffing and actual theft deterrence")
+	check(scene.workshop.careers.synchronized(scene._current_game_day()) and scene.workshop.careers.view().current_counts.guard==scene.workshop.safety.view().guard_count,"Career owner reflects actual staffed guard shifts")
+	var research_view:Dictionary=scene.workshop.research_view()
+	print("ORIGINFALL_V2_RESEARCH families=",research_view.node_count," branches=",research_view.branch_count," gated_buildings=",scene.workshop.research.gates.size())
+	check(research_view.catalog_valid and research_view.node_count>0 and research_view.max_nodes==20000 and research_view.max_branches==500,"Live research catalog and bounded expansion capacity")
 	scene._queue_world_save()
 	var path:="user://originfall_world_%s.json"%SEED
 	check(await wait_for(func():return FileAccess.file_exists(path) and scene.workshop_save=="",60000),"actual atomic game save")
@@ -348,7 +352,7 @@ func run()->void:
 	if saved.code=="payload":
 		var view:Dictionary=saved.data.view
 		check(not C.to_meters(view.virtual_position).is_empty() and str(view.virtual_region_state.seed)==str(SEED),"canonical coordinate and equation checkpoint persisted")
-		check(view.has("city_journal") and view.has("city_calendar_credit") and saved.data.has("research"),"Journal, accelerated clock credit and research persisted")
+		check(view.has("city_journal") and view.has("city_calendar_credit") and saved.data.has("research") and saved.data.has("citizen_careers") and saved.data.has("citizen_education"),"Journal, accelerated clock credit, research, careers and education persisted")
 		var bad_research:Dictionary=saved.data.duplicate(true);bad_research.research.spent=999
 		check(scene.workshop.load_snapshot(bad_research).is_empty(),"Invalid research point balance rejected atomically")
 		var malformed:Dictionary=saved.data.duplicate(true)

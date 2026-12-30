@@ -105,6 +105,15 @@ var _research_title:Label
 var _research_progress:=""
 var _research_filter:OptionButton
 var _research_category:="All"
+var _research_branch:=""
+var _research_branch_filter:OptionButton
+var _research_search:LineEdit
+var _research_prev:Button
+var _research_next:Button
+var _research_page:Label
+var _research_offset:=0
+var _research_next_offset:=-1
+const RESEARCH_PAGE_SIZE:=80
 var _research_list:ItemList
 var _research_info:RichTextLabel
 var _research_unlock:Button
@@ -289,9 +298,23 @@ func configure_city_research(provider:Callable,dispatch:Callable)->void:
 	card.theme=ThemeFactory.create_city();card.add_theme_stylebox_override("panel",ThemeFactory.city_panel(14,12))
 	var column:VBoxContainer=view.column
 	_research_title=column.get_child(0);_research_title.add_theme_color_override("font_color",CITY_INK)
-	_research_filter=OptionButton.new();_research_filter.custom_minimum_size.y=40;column.add_child(_research_filter)
+	var filters:=HBoxContainer.new();column.add_child(filters)
+	_research_filter=OptionButton.new();_research_filter.custom_minimum_size.y=36;_research_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;filters.add_child(_research_filter)
 	_research_filter.item_selected.connect(func(i):
-		_research_category=_research_filter.get_item_text(i);_research_signature="";_refresh_research())
+		_research_category=_research_filter.get_item_text(i);_research_offset=0;_research_signature="";_refresh_research())
+	_research_branch_filter=OptionButton.new();_research_branch_filter.custom_minimum_size.y=36;_research_branch_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;filters.add_child(_research_branch_filter)
+	_research_branch_filter.item_selected.connect(func(i):
+		_research_branch=str(_research_branch_filter.get_item_metadata(i));_research_offset=0;_research_signature="";_refresh_research())
+	var search_row:=HBoxContainer.new();column.add_child(search_row)
+	_research_search=LineEdit.new();_research_search.placeholder_text="Find technology or building";_research_search.max_length=128;_research_search.custom_minimum_size=Vector2(100,34);_research_search.size_flags_horizontal=Control.SIZE_EXPAND_FILL;search_row.add_child(_research_search)
+	_research_search.text_changed.connect(func(_value):_research_offset=0;_research_signature="")
+	_research_search.text_submitted.connect(func(_value):_research_offset=0;_research_signature="";_refresh_research())
+	_research_prev=Button.new();_research_prev.text="‹";_research_prev.custom_minimum_size=Vector2(36,34);search_row.add_child(_research_prev)
+	_research_prev.pressed.connect(func():_research_offset=maxi(0,_research_offset-RESEARCH_PAGE_SIZE);_research_signature="";_refresh_research())
+	_research_page=Label.new();_research_page.text="0/0";search_row.add_child(_research_page)
+	_research_next=Button.new();_research_next.text="›";_research_next.custom_minimum_size=Vector2(36,34);search_row.add_child(_research_next)
+	_research_next.pressed.connect(func():
+		if _research_next_offset>=0:_research_offset=_research_next_offset;_research_signature="";_refresh_research())
 	var body:=HBoxContainer.new();body.size_flags_vertical=Control.SIZE_EXPAND_FILL;column.add_child(body)
 	_research_list=ItemList.new();_research_list.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_research_list.custom_minimum_size=Vector2(200,90);body.add_child(_research_list)
 	_research_list.item_selected.connect(func(i):
@@ -312,7 +335,7 @@ func _open_research()->void:
 
 func _refresh_research()->void:
 	if not is_instance_valid(_research_dialog) or not _research_dialog.visible or not _research_provider.is_valid():return
-	var state:Dictionary=_research_provider.call()
+	var state:Dictionary=_research_provider.call(_research_category,_research_offset,RESEARCH_PAGE_SIZE,_research_search.text,_research_branch)
 	var signature:=JSON.stringify(state)
 	if signature==_research_signature:return
 	_research_signature=signature
@@ -327,9 +350,19 @@ func _refresh_research()->void:
 	for category in categories:
 		_research_filter.add_item(str(category))
 		if category==_research_category:_research_filter.select(_research_filter.item_count-1)
-	_research_rows=[]
-	for row in state.get("nodes",[]):
-		if _research_category=="All" or _research_category in row.categories:_research_rows.append(row)
+	_research_branch_filter.clear();_research_branch_filter.add_item("All branches");_research_branch_filter.set_item_metadata(0,"")
+	var branch_found:bool=_research_branch.is_empty()
+	for branch in state.get("branches",[]):
+		_research_branch_filter.add_item(str(branch.name)+" ("+str(branch.count)+")")
+		var index:=_research_branch_filter.item_count-1
+		_research_branch_filter.set_item_metadata(index,str(branch.id))
+		if str(branch.id)==_research_branch:_research_branch_filter.select(index);branch_found=true
+	if not branch_found:_research_branch="";_research_branch_filter.select(0)
+	_research_rows=state.get("nodes",[])
+	_research_next_offset=int(state.get("next_offset",-1));var total:=int(state.get("total",0))
+	_research_page.text="%d–%d/%d"%[mini(_research_offset+1,total),mini(_research_offset+_research_rows.size(),total),total]
+	_research_prev.disabled=_research_offset==0;_research_next.disabled=_research_next_offset<0
+	_research_filter.tooltip_text="%d active research families · %d purpose branches"%[int(state.get("node_count",0)),int(state.get("branch_count",0))]
 	_research_list.clear()
 	var index:=-1
 	for i in _research_rows.size():
@@ -344,14 +377,20 @@ func _refresh_research()->void:
 func _describe_research()->void:
 	for row in _research_rows:
 		if row.id!=_research_selection:continue
-		var lines:PackedStringArray=[str(row.name)+" • "+str(row.era)]
+		var lines:PackedStringArray=[str(row.name)+" • "+str(row.era),str(row.get("description",""))]
 		if not str(row.prerequisite).is_empty():lines.append("Requires "+str(row.prerequisite))
 		lines.append("Unlocks "+str(row.buildings.size())+" related buildings and "+str(row.grants.size())+" knowledge prerequisites.")
 		lines.append("Categories: "+", ".join(row.categories))
 		if not row.recipes.is_empty():lines.append(str(row.recipes.size())+" catalog recipes linked to this family.")
 		for method in row.get("methods",[]):lines.append("Method: "+str(method))
 		for building in row.buildings:lines.append("• "+str(building.name)+" ("+str(building.era)+")")
-		if not row.grants.is_empty():lines.append("Knowledge: "+", ".join(row.grants))
+		if not row.get("unlock_technologies",[]).is_empty():
+			lines.append("Knowledge:")
+			for technology in row.unlock_technologies:lines.append("• "+str(technology.name))
+		elif not row.grants.is_empty():lines.append("Knowledge: "+", ".join(row.grants))
+		if not row.recipes.is_empty():
+			lines.append("Related recipes:")
+			for recipe in row.recipes:lines.append("• "+str(recipe.name))
 		lines.append("\nEducation clocks • one point pool; duplicate schools do not stack. Strongest institute: +3%, +10% or +20%.\n"+_research_progress)
 		if not _research_message.is_empty():lines.append(_research_message)
 		_research_info.text="\n".join(lines)

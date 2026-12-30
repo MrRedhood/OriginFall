@@ -100,6 +100,7 @@ static func v1_index()->Dictionary:
 
 const LivestockPlots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
+const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
 static var _plot_cards:Dictionary={}
 static func plot_picture(id:String)->Texture2D:
 	if not LivestockPlots.is_plot(id):return null
@@ -121,6 +122,7 @@ static func safety_picture(id:String)->Texture2D:
 	return _plot_cards.get(id,null)
 static func v1_picture(id:String)->Texture2D:
 	if SafetyBuildings.has(id):return safety_picture(id)
+	if TrainingBuildings.has(id):return icon("Craft")
 	if LivestockPlots.is_plot(id):return plot_picture(id)
 	var doc:=v1_index()
 	if not doc.get("cards",{}).has(id):return null
@@ -135,6 +137,7 @@ static func v1_picture(id:String)->Texture2D:
 
 static func picture(id:String)->Texture2D:
 	if SafetyBuildings.has(id):return safety_picture(id)
+	if TrainingBuildings.has(id):return icon("Craft")
 	if LivestockPlots.is_plot(id):return plot_picture(id)
 	if id=="BLD-920001":return icon("Path")
 	if id=="BLD-000038":
@@ -158,6 +161,7 @@ static func category(d:Dictionary)->String:
 		"storage":return "Stores"
 		"livestock","farm":return "Food"
 		"sanitation","civic","safety":return "Services"
+		"training":return "Research"
 		"water":return "Water"
 		"path","road":return "Roads"
 	for word in ["pasture","farm","orchard","livestock","animal pen","barn","crop","fish","smok","grain","oil","bread","ferment","starch","sugar","spice","jam","pasta","dairy","coffee","cocoa","food","butter","cheese","grinding mill","baking","gathering"]:

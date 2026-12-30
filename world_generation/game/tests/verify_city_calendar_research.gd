@@ -68,8 +68,80 @@ func check_education_clocks()->void:
 	var invalid:=resumed.snapshot();invalid.tier_work.starter+=35*365*100
 	check(not Research.new().restore(invalid,threshold+2,0,[]),"Invalid research work rejected")
 
+func check_fallback_clock()->void:
+	var empty:=EducationFixture.new()
+	var r:=Research.new()
+	var limit:=Research.FALLBACK_YEARS*365
+	# A research institute alone must not accelerate unaided discovery.
+	empty.add("BLD-000929")
+	for day in range(1,limit):r.advance_day(day,empty,5)
+	check(r.points()==0 and r.fallback_work==(limit-1)*100,"No premature unaided discovery at 249 years + 364 days")
+	r.advance_day(limit,empty,5)
+	check(r.points()==1 and r.fallback_work==Research.FALLBACK_INTERVAL,"Exact first point after 250 uneducated game years")
+	r.advance_day(limit,empty,5)
+	check(r.points()==1 and r.fallback_work==Research.FALLBACK_INTERVAL,"Duplicate day cannot yield fallback credit")
+	empty.add("BLD-000031")
+	r.advance_day(limit+1,empty,5)
+	check(r.fallback_work==Research.FALLBACK_INTERVAL and r.tier_work.starter==120,"Operational school pauses unaided clock, uses own boosted clock")
+	empty.records[1].working=false
+	r.advance_day(limit+2,empty,5)
+	r.advance_day(limit+3,empty,0)
+	check(r.fallback_work==Research.FALLBACK_INTERVAL+100 and r.tier_work.starter==120,"Nonworking school resumes unaided clock; extinct population stops both")
+	var raw:=r.snapshot();var restored:=Research.new()
+	check(restored.restore(JSON.parse_string(JSON.stringify(raw)),limit+3,0,[]) and restored.snapshot()==raw,"Schema 3 retains exact fallback balance and work")
+	var corrupt:=raw.duplicate(true);corrupt.fallback_work+=1
+	check(not Research.new().restore(corrupt,limit+3,0,[]),"Fractional fallback work rejected")
+	corrupt=raw.duplicate(true);corrupt.fallback_work=(limit+3)*100
+	check(not Research.new().restore(corrupt,limit+3,0,[]),"Impossible overlapping school and unaided work rejected")
+	var old:=raw.duplicate(true);old.schema=2;old.erase("fallback_work");old.earned=0
+	var from_v2:=Research.new()
+	check(from_v2.restore(old,limit+3,0,[]) and from_v2.fallback_work==0 and from_v2.tier_work.starter==120,"Schema 2 preserves tier work without retroactive fallback points")
+
+func check_catalog_pages(research,owner)->void:
+	var view:Dictionary=research.view(owner,0,5)
+	var recipe_ids:Dictionary={};var grant_ids:Dictionary={}
+	for row in research.nodes.values():
+		for recipe in row.recipes:recipe_ids[recipe.id]=true
+		for grant in row.grants:grant_ids[grant]=true
+	print("REAL_RESEARCH_CATALOG families=",view.node_count," branches=",view.branch_count," gated_buildings=",research.gates.size()," recipes=",recipe_ids.size()," grants=",grant_ids.size())
+	check(view.max_nodes==20000 and view.max_branches==500 and view.catalog_valid,"Documented catalog bounds")
+	check(view.total==research.nodes.size() and view.branch_count==view.branches.size() and view.branch_count>5,"Actual family and purpose branch catalog")
+	var found:Dictionary={}
+	var offset:=0
+	while offset>=0:
+		var page:Dictionary=research.query(owner,0,5,"All",offset,7)
+		check(page.nodes.size()<=7 and page.total==view.total,"Bounded stable research page")
+		for row in page.nodes:
+			check(not found.has(row.id) and not row.description.is_empty() and research.branches.has(row.branch_id),"Research row unique, explained and indexed by real branch")
+			found[row.id]=true
+		offset=page.next_offset
+	check(found.size()==view.total,"Pagination covers each actual node exactly once")
+	var medicine:Dictionary=research.query(owner,0,5,"Medical",0,1,"BLD-910003")
+	check(medicine.total==1 and medicine.nodes[0].id=="medicine_novice","Category + actual unlock search")
+	var builds:Dictionary=research.query(owner,0,5,"All",0,200,"","construction")
+	check(builds.total==3 and builds.nodes.size()==3,"Three construction method tiers grouped by purpose")
+	for row in builds.nodes:check(not row.methods.is_empty(),"Mechanical effect has visible method description")
+	check(research.query(owner,0,5,"NoSuchCategory").total==0,"Unknown category cannot expose unrelated entries")
+	check(research.query(owner,0,5,"All",99999,1000000).nodes.is_empty(),"Out-of-range page safe")
+
+func check_catalog_capacity()->void:
+	var r:=Research.new()
+	r.ages=["Stone Age"]
+	# Synthetic records test the capacity contract only; they are not
+	# persisted, granted or included in the production gameplay catalog.
+	for i in Research.MAX_NODES:
+		var id:="stress%03d_%05d"%[i%Research.MAX_BRANCHES,i]
+		var row:Dictionary=r._node(id,id,0,1)
+		r._tag(row,"Stress")
+	r._reindex()
+	var page:Dictionary=r.query(EducationFixture.new(),0,5,"Stress",19800,10000)
+	check(page.catalog_valid and page.node_count==20000 and page.branch_count==500 and page.nodes.size()==200 and page.next_offset==-1,"20,000-record / 500-branch synthetic capacity; page hard-capped at 200")
+	check(r.query(EducationFixture.new(),0,5,"Stress",0,3,"","stress123").total==40,"Large catalog branch query counts true matching records")
+
 func run()->void:
 	check_education_clocks()
+	check_fallback_clock()
+	check_catalog_capacity()
 	var month:=0.0;var count:=0
 	for d in 365:
 		month+=Calendar.day_seconds(d)
@@ -101,6 +173,7 @@ func run()->void:
 	owner.assign_camp([0.0,0.0])
 	var research:=Research.new();research.bind(owner,catalog,preload("res://game/scripts/independent_session.gd").TECHS)
 	check(research.locked_building("BLD-000031").is_empty() and research.locked_building("BLD-910003")=="Novice Medicine" and research.locked_building("BLD-000116")=="Novice Medicine","Starter school free research; shared medicine gate")
+	check_catalog_pages(research,owner)
 	var categories:Array=research.view(owner,0,30).categories
 	print("RESEARCH_CATEGORIES ",categories)
 	for category in ["Buildings","Food","Plants","Animals","People","Materials","Tools","Transport","Clothes","Utilities","Landscape"]:

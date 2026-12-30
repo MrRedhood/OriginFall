@@ -21,6 +21,7 @@ var firelight:OmniLight3D
 var _phase:=0.0
 var _camp_id:=0
 var _living_ids:Array=[]
+var _unrendered_residents:=0
 var _working_ids:Array=[]
 var _targets:Array=[]
 var _recipes:Array=[]
@@ -261,7 +262,7 @@ func _v1_refresh(focus:Vector3,zoom:float,paused:bool)->void:
 		elif not _failed.has(i):_queue.append(i)
 		else:far_count+=1
 	_v1_sync_crowd()
-	_v1_marker(far_count+maxi(0,_targets.size()-V1_INSTANCE_CAP),zoom,focus)
+	_v1_marker(far_count+_unrendered_residents+maxi(0,_targets.size()-V1_INSTANCE_CAP),zoom,focus)
 
 func _piece(parent:Node3D,mesh:Mesh,at:Vector3,scale_by:Vector3,angle:float)->void:
 	var part:=MeshInstance3D.new()
@@ -434,9 +435,18 @@ func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:V
 	if camp==null:
 		if _camp_id!=0:reset()
 		return
-	var people:Array=camp.residents if living_override==null else living_override
-	var ids:Array=people.map(func(p):return p.entity_id)
-	var working_ids:Array=ids if working_override==null else working_override.map(func(p):return p.entity_id)
+	var all_people:Array=camp.residents if living_override==null else living_override
+	var people:Array=all_people
+	if all_people.size()>V1_INSTANCE_CAP:
+		var adults:Array=[];var minors:Array=[]
+		for person in all_people:
+			if str(person.visual_stage) in ["adult","elder"]:adults.append(person)
+			else:minors.append(person)
+		var minors_count:=mini(16,minors.size())
+		people=adults.slice(0,V1_INSTANCE_CAP-minors_count)+minors.slice(0,mini(minors.size(),V1_INSTANCE_CAP-mini(adults.size(),V1_INSTANCE_CAP-minors_count)))
+	var unrendered:=all_people.size()-people.size()
+	var ids:Array=people.map(func(p):return str(p.entity_id)+":"+str(p.visual_stage)+":"+str(p.sex))
+	var working_ids:Array=people.map(func(p):return p.entity_id) if working_override==null else working_override.map(func(p):return p.entity_id)
 	if _camp_id!=camp.get_instance_id() or ids!=_living_ids:
 		reset();_living_ids=ids.duplicate()
 		if not resolver.valid:
@@ -447,6 +457,7 @@ func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:V
 			_v1_people=people.duplicate(true);_v1_seed=str(w.world_seed)
 		for person in people:
 			_recipes.append(resolver.resolve(person,str(w.world_seed),"R1"))
+	_unrendered_residents=unrendered
 	var sites:Array=owner.resident_sites()
 	if _anchor!=[w.anchor_lat,w.anchor_lon,w.anchor_height] or sites!=_last_sites or working_ids!=_working_ids:
 		_end_arrival();_working_ids=working_ids.duplicate()

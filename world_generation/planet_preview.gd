@@ -17,6 +17,7 @@ var requested_virtual:=false
 const VirtualWorld=preload("res://game/scripts/virtual_world.gd")
 const VirtualCoordinates=preload("res://game/scripts/virtual_world_coordinates.gd")
 const VirtualHorizon=preload("res://game/scripts/virtual_horizon.gd")
+const CivilCalendar=preload("res://game/scripts/settlement_calendar.gd")
 const SettlementJournal=preload("res://game/scripts/settlement_event_journal.gd")
 var city_journal
 var _journal_poll_ms:=-1000
@@ -1343,6 +1344,9 @@ func _visible_region_status()->String:
 		var missing:PackedStringArray=[]
 		for id in security.missing_stock:missing.append("%s %d"%[workshop.catalog.resource_name(str(id)),int(security.missing_stock[id])])
 		if not missing.is_empty():summary+="\nMissing stock held in theft escrow: "+", ".join(missing)
+	if workshop!=null and workshop.education!=null:
+		var study:Dictionary=workshop.education.view();summary+="\n\nEducation • last day %d"%int(study.day)
+		for tier in study.tiers:summary+="\n%s: %d attending, %d graduated"%[str(tier).capitalize(),int(study.tiers[tier].attending),int(study.tiers[tier].graduates)]
 	return summary
 
 func _inspect_candidates()->Array:
@@ -1378,13 +1382,27 @@ func inspect_screen(pos:Vector2)->Dictionary:
 		if profile_catalog.definition(asset).is_empty():asset=str(hit.get("adult",asset))
 	elif hit.kind=="citizen":
 		observed=hit.get("observed",{}).duplicate(true)
-		if workshop!=null and workshop.safety!=null:
-			var duty:String=workshop.safety.last_profession(str(hit.id))
-			if not duty.is_empty():observed["Last recorded safety duty"]=duty
+		if workshop!=null and workshop.careers!=null:
+			var career:Dictionary=workshop.careers.profile(str(hit.id))
+			if not str(career.current_role).is_empty():observed["Current duty"]=str(career.current_role)
+			if not str(career.last_profession).is_empty():observed["Last recorded profession"]=str(career.last_profession)
+			observed["Career aspiration"]=str(career.preferred)
 		if workshop!=null and workshop.survival!=null:
 			var st:Dictionary=workshop.survival.states.get(str(hit.id),{})
 			if not st.is_empty():
 				observed["Hunger deficit"]=int(st.hunger);observed["Water deficit"]=int(st.thirst);observed["Wellbeing"]=int(st.wellbeing);observed["Work status"]="Withholding labor" if st.withholding else "Available for work"
+				for resident in workshop.survival.all_residents():
+					if str(resident.entity_id)!=str(hit.id):continue
+					observed["Age (game years)"]=int(resident.age_years)
+					observed["Relationship"]=str(resident.get("relationship_status","single")).capitalize() if int(resident.age_years)>=18 else "Not applicable"
+					if int(resident.age_years)<18:observed["Work status"]="Child; not in workforce"
+					break
+		if workshop!=null and workshop.education!=null:
+			var learning:Dictionary=workshop.education.profile(str(hit.id))
+			var graduations:Array=learning.graduated
+			observed["Education completed"]=", ".join(graduations) if not graduations.is_empty() else "None recorded"
+			if int(learning.dropout_day)>0 and int(learning.resume_day)==0:observed["Study status"]="Dropped out"
+			elif learning.next_tier!="complete":observed["Next study stage"]=str(learning.next_tier).capitalize()
 	elif hit.kind=="building" and workshop!=null:
 		var state:Dictionary=workshop.construction.progress(hit.id)
 		observed={"Construction status":state.get("status","unknown"),"Current stage":state.get("stage_name",""),"Labor":"%d / %d"%[int(state.get("labor_done",0)),int(state.get("labor_total",0))],"Condition":"%.1f%%"%float(state.get("condition_percent",0))}
@@ -1720,9 +1738,12 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 	else:result=workshop.command(cmd,_current_game_day())
 	if result.get("ok",false):
 		_virtual_marker_dirty=true
-		if city_journal!=null and str(cmd.get("action","")) in ["place","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest"]:
+		if city_journal!=null and str(cmd.get("action","")) in ["place","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest","demolish"]:
 			var action:String=str(cmd.action)
 			var text:String=str(result.get("reason",""))
+			if action=="demolish":
+				var event:Dictionary=result.get("demolition",{})
+				text="Building removed; recovered "+str(event.get("refund_pct",0))+"% of eligible paid materials (rounded down)."
 			if action=="place" and result.get("instance") is Dictionary:
 				var building:Dictionary=workshop.construction.definition(str(cmd.get("definition_id","")))
 				var name:String=str(building.get("name","Building"))
@@ -1779,14 +1800,26 @@ func _city_journal_tick()->void:
 		if workshop.survival!=null:
 			for event in workshop.survival.report_since(prior_day):
 				var caption:String=str(event.text)
-				if event.has("entity_id") and event.get("profession","")=="" and workshop.safety!=null:
-					var profession:String=workshop.safety.last_profession(str(event.entity_id))
+				if event.has("entity_id") and event.has("cause") and event.get("profession","")=="" and workshop.safety!=null:
+					var profession:String=workshop.careers.last_profession(str(event.entity_id)) if workshop.careers!=null else workshop.safety.last_profession(str(event.entity_id))
 					if not profession.is_empty():caption="%s (last duty: %s) died: %s."%[event.name,profession,event.cause]
 				city_journal.record(int(event.day),caption,"event")
+			if workshop.survival.has_method("monthly_birth_counts") and prior_day>=0:
+				var birth_counts:Dictionary=workshop.survival.monthly_birth_counts()
+				var death_counts:Dictionary=workshop.survival.monthly_death_counts()
+				for completed_day in range(prior_day+1,d+1):
+					var previous:=CivilCalendar.date(completed_day-1);var arrived:=CivilCalendar.date(completed_day)
+					if arrived.month!=previous.month:
+						var key:="%d-%02d"%[int(previous.year),int(previous.month)+1]
+						city_journal.record(completed_day,"%s, Year %d population report: %d children born, %d citizens died."%[previous.name,previous.year,int(birth_counts.get(key,0)),int(death_counts.get(key,0))],"calendar")
 			if workshop.extinct():
 				city_journal.record(d,"Settlement ended: no living citizens remain.","event");living.game_speed=0.0
 		if workshop.safety!=null:
 			for event in workshop.safety.report_since(prior_day):city_journal.record(int(event.day),str(event.text),"event")
+		if workshop.education!=null:
+			for event in workshop.education.report_since(prior_day,workshop.survival):city_journal.record(int(event.day),str(event.text),"event")
+		if workshop.careers!=null:
+			for event in workshop.careers.report_since(prior_day):city_journal.record(int(event.day),str(event.text),"event")
 		if workshop.gathering!=null:
 			var ecology=workshop.gathering.ecology
 			for hunt in ecology.hunting_state.records.values():
@@ -1832,9 +1865,9 @@ func _city_journal_choice(choice:String)->void:
 	var result:=_workshop_command({"api":1,"action":"set_crew","instance_id":id,"workers":1 if choice=="one" else 2})
 	city_journal.resolve(d,choice,result)
 
-func _city_research_view()->Dictionary:
+func _city_research_view(category:String="All",offset:int=0,limit:int=80,search:String="",branch:String="")->Dictionary:
 	if workshop==null or not workshop.ready:return {}
-	var state:Dictionary=workshop.research_view()
+	var state:Dictionary=workshop.research_view(category,offset,limit,search,branch)
 	if not _economy_settled():
 		for row in state.get("nodes",[]):row.ready=false
 	return state
@@ -1937,7 +1970,14 @@ func _sync_city_population()->bool:
 	var region=VirtualCoordinates.region(point[0],point[1])
 	var current:Dictionary=virtual_regions.region_snapshot(region)
 	if current.is_empty():return false
-	return int(current.population)==workshop.living_population() or virtual_regions.record_active_mortality(region,workshop.living_population())
+	if int(current.population)==workshop.living_population():return true
+	if workshop.survival.has_method("monthly_birth_counts") and workshop.survival.has_method("monthly_death_counts"):
+		var births:=0;var deaths:=0
+		for count in workshop.survival.monthly_birth_counts().values():births+=int(count)
+		for count in workshop.survival.monthly_death_counts().values():deaths+=int(count)
+		if workshop.camp.residents.size()+births-deaths!=workshop.living_population():return false
+		return virtual_regions.reconcile_active_citizens(region,workshop.camp.residents.size(),births,deaths)
+	return virtual_regions.record_active_mortality(region,workshop.living_population())
 
 func _process_workshop()->void:
 	if workshop==null or not workshop.ready or living==null or living.ecology==null or living.focus_job!=null or living.world!=world:return

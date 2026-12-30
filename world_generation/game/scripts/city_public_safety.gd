@@ -44,6 +44,7 @@ func _recovery(staff:Array)->int:
 	for row in staff:n+=int({"guard":70,"watch":150,"police":210}.get(row.role,0))
 	return mini(850,n)
 func staff_count()->int:return _staff.size()
+func staff_assignments()->Array:return _staff.duplicate(true)
 func last_profession(entity_id:String)->String:return str(_last_duty.get(entity_id,{}).get("profession",""))
 func expected_external_ids()->Array:return []
 func expected_reservation_ids()->Dictionary:
@@ -51,7 +52,7 @@ func expected_reservation_ids()->Dictionary:
 	for key in _cases:out[_receipt(int(key))]=true
 	return out
 
-func staff_plan(techs:Array,era:String,workforce_residents:Array,workers_already_used:int=0)->Array[Dictionary]:
+func staff_plan(techs:Array,era:String,workforce_residents:Array,workers_already_used:int=0,careers=null)->Array[Dictionary]:
 	var out:Array[Dictionary]=[]
 	if _owner==null or _stock==null or workers_already_used<0:return out
 	var roster:Dictionary={}
@@ -74,17 +75,24 @@ func staff_plan(techs:Array,era:String,workforce_residents:Array,workers_already
 			if d.get("safety_role")!=role or int(d.get("safety_staff",0))!=int(spec.seats):continue
 			for i in int(spec.seats):seats.append({"role":role,"station":str(b.id)})
 	for i in 2:seats.append({"role":"guard","station":"camp"})
-	for i in mini(count,seats.size()):
-		var seat:Dictionary=seats[i]
-		var id:String=ids[used+i]
+	var pool:Array=ids.slice(mini(used,ids.size()))
+	for seat in seats:
+		if pool.is_empty() or out.size()>=count:break
+		var id:String=careers.choose(pool,str(seat.role)) if careers!=null else str(pool[0])
+		if id.is_empty():continue
+		pool.erase(id)
 		out.append({"entity_id":id,"name":_people[id],"role":seat.role,"profession":PROFS[seat.role],"station":seat.station})
 	return out
 
-func advance_day(day:int,survival,techs:Array,era:String,workers_already_used:int=0)->Dictionary:
+func advance_day(day:int,survival,techs:Array,era:String,workers_already_used:int=0,careers=null)->Dictionary:
 	if day==last_day:return {"ok":true,"day":day,"events":[],"crew_spent_today":0,"staff":_staff.duplicate(true)}
 	if day!=last_day+1 or day>MAX_DAY or _camp==null or _camp.point.size()!=2 or survival==null or _owner.current_day()!=day or _owner.pending_work() or _stock.clock!=day*24 or _stock.is_tick_pending():return {"ok":false,"reason":"Safety waits for the completed stock boundary."}
 	var roster:Array=survival.workforce_residents()
-	_staff=staff_plan(techs,era,roster,workers_already_used)
+	for person in roster:
+		var id:=str(person.entity_id);var citizen_name:=str(person.display_name)
+		if id not in _people:_people[id]=citizen_name
+		elif _people[id]!=citizen_name:return {"ok":false,"reason":"Invalid citizen identity"}
+	_staff=staff_plan(techs,era,roster,workers_already_used,careers)
 	for p in _staff:_last_duty[p.entity_id]={"day":day,"profession":p.profession,"role":p.role,"station":p.station}
 	var keys:=_cases.keys()
 	keys.sort_custom(func(a,b):return int(a)<int(b))
@@ -153,6 +161,11 @@ func _valid_staff(rows,day:int,survival,known_instances:Variant=null)->bool:
 	return true
 
 func restore(raw,completed_day:int,stock_data:Dictionary,survival=null)->bool:
+	if survival!=null and survival.has_method("all_residents"):
+		for person in survival.all_residents():
+			var id:=str(person.entity_id);var citizen_name:=str(person.display_name)
+			if id not in _people:_people[id]=citizen_name
+			elif _people[id]!=citizen_name:return false
 	var receipts=stock_data.get("reservations",{})
 	if not receipts is Dictionary or not stock_data.get("external",{}) is Dictionary:return false
 	for id in stock_data.get("external",{}):
