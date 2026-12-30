@@ -103,6 +103,10 @@ func check_catalog_pages(research,owner)->void:
 	for row in research.nodes.values():
 		for recipe in row.recipes:recipe_ids[recipe.id]=true
 		for grant in row.grants:grant_ids[grant]=true
+	var filtered:Dictionary=research.query(owner,0,5,"All",0,1,"no_such_family_qa")
+	for summary in [view,filtered]:
+		check(summary.grant_count==grant_ids.size() and summary.recipe_count==recipe_ids.size(),"Distinct catalog totals survive search and pagination")
+		check(summary.gated_building_count==research.gates.size() and summary.purchased_count==research.purchased.size(),"Building gates and research progress use the ledger")
 	print("REAL_RESEARCH_CATALOG families=",view.node_count," branches=",view.branch_count," gated_buildings=",research.gates.size()," recipes=",recipe_ids.size()," grants=",grant_ids.size())
 	check(view.max_nodes==20000 and view.max_branches==500 and view.catalog_valid,"Documented catalog bounds")
 	check(view.total==research.nodes.size() and view.branch_count==view.branches.size() and view.branch_count>5,"Actual family and purpose branch catalog")
