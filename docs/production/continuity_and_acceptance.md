@@ -73,3 +73,7 @@ Added distinct grant and recipe counts plus building-to-family ownership verific
 ## 2026-12-30 • Regional guide verification
 
 [Run 59](https://github.com/MrRedhood/OriginFall/actions/runs/52702771979) passed all 175 checks, including seven regional processing operations through day 29 and exact downstream links. The original CI workflow is restored. Next run both complete suites against this revision before release. Earlier run 55 is historical and excludes the updated stock assertions.
+
+## 2026-12-30 • Combined regression dispatch
+
+[Run 60](https://github.com/MrRedhood/OriginFall/actions/runs/52703203748) scheduled for both original suites at 8240da4e with all code changes included. Check both jobs before merge. No release or physical device validation.
