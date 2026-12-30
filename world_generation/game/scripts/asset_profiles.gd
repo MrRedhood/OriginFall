@@ -179,6 +179,11 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 				hours+=int(stage.get("labor_hours",0))
 				stages.append({"name":stage.get("name",""),"materials":materials,"labor_hours":int(stage.get("labor_hours",0))})
 			p["construction_requirements"]={"materials":totals,"stages":stages,"labor_hours":hours,"width_m":built.get("width_m",0),"depth_m":built.get("depth_m",0),"era":built.get("era",""),"techs":built.get("techs",[]),"role":built.get("role",""),"capacity":built.get("capacity",0),"workstation_tags":built.get("workstation_tags",[]),"site_rule":built.get("site_rule",""),"max_slope_deg":built.get("max_slope_deg",0)}
+	if is_instance_valid(construction_catalog) and construction_catalog.has_method("research_active") and construction_catalog.research_active() and p.has("construction_requirements"):
+		var family:String=construction_catalog.research_family(asset_id)
+		if not family.is_empty():p["research_family"]=family.replace("_"," ").capitalize()
+		if asset_id=="BLD-000031":p["use"]=str(p.get("use",""))+" Also serves as the open-air Starter School: operational education earns research points each completed game day."
+		if asset_id=="BLD-910003":p["use"]=str(p.get("use",""))+" The Novice Medicine family unlocks this starter clinic; actual construction is still required."
 	if asset_id.begins_with("BLD-") and not p.has("construction_requirements"):
 		p["construction_reference_only"]=true
 	return p

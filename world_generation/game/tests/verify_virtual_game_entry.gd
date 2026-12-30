@@ -3,6 +3,8 @@ const C=preload("res://game/scripts/virtual_world_coordinates.gd")
 const V=preload("res://game/scripts/virtual_world.gd")
 const Menu=preload("res://game/ui/world_menu_controller.tscn")
 const Workshop=preload("res://game/scripts/independent_session.gd")
+const Loose=preload("res://game/scripts/loose_sources.gd")
+const CivilCalendar=preload("res://game/scripts/settlement_calendar.gd")
 const SEED: int = -2026122917
 var checks:=0
 var failures:=0
@@ -17,6 +19,23 @@ func wait_for(condition:Callable,timeout_msec:int=30000)->bool:
 	while not condition.call() and Time.get_ticks_msec()<until:
 		await create_timer(.025).timeout
 	return condition.call()
+
+func find_clay(world)->Dictionary:
+	# Use real seeded river-bank grid definitions; no artificial stock receipt.
+	for z in [300000.0,500000.0,750000.0,1000000.0,1200000.0]:
+		for channel in 5:
+			var phase:float=world.terrain.phase
+			var center:float=(channel+0.5)*float(world.side_length_m)/5.0
+			var bank:=center+sin(z*0.000047+phase+channel)*14500.0+sin(z*0.00011+phase*0.7+channel*2.0)*2500.0
+			var width:=30.0+22.0*(0.5+0.5*sin(z*0.000032+channel+phase))
+			for sign in [-1.0,1.0]:
+				var geo:Array=world.from_global_meters(bank+sign*(width+20.0),z)
+				var ij:=Loose.source_indices(world,geo[0],geo[1])
+				for dz in range(-2,3):
+					for dx in range(-2,3):
+						var source:=Loose.geographic_source(world,ij[0]+dz,ij[1]+dx)
+						if source.get("resource_id")=="alluvial_clay":return source
+	return {}
 
 func _initialize()->void:
 	call_deferred("run")
@@ -87,6 +106,37 @@ func run()->void:
 	check(scene.hud_layout._detail_text.text.contains("of 22500") and scene.hud_layout._detail_text.text.contains("30 registered residents") and scene.hud_layout._detail_text.text.contains("render window 12 km"),"Live region status with actual camp count and equation clock")
 	scene.hud_layout.close_details_if_open()
 	var hud=scene.hud_layout
+	var month_elapsed:=0.0
+	var month_count:=0
+	for d in 365:
+		month_elapsed+=CivilCalendar.day_seconds(d)
+		if CivilCalendar.date(d+1).month!=CivilCalendar.date(d).month:
+			check(absf(month_elapsed-180.0)<0.0001,"Exact 3-minute month at 1x")
+			month_elapsed=0.0;month_count+=1
+	check(month_count==12 and CivilCalendar.date(365).year==2,"Twelve actual months per game year")
+	for d in [0,50,120,210,330]:
+		var sample:Dictionary=scene.world.sample(chosen[0],chosen[1],180+d)
+		check(CivilCalendar.season_slot(d)==int(sample.climate.season_slot),"Calendar season matches actual regional climate")
+	check(scene.workshop.research!=null and scene.workshop.research.points()==0 and scene.workshop.research.locked_building("BLD-000031").is_empty(),"Starter school needs no research points, actual construction still applies")
+	check(scene.workshop.research.locked_building("BLD-910003")=="Novice Medicine" and scene.workshop.research.locked_building("BLD-000116")=="Novice Medicine","One medicine family gates both starter clinic and herbal workplace")
+	check(not scene._city_research_buy("medicine_novice").ok,"No research purchase without earned points")
+	check(scene.hud_layout._research_button!=null,"Central technology menu button")
+	check(scene.city_journal!=null and scene.city_journal.entries.size()>0,"Dated lower-left settlement event journal")
+	hud._journal_button.pressed.emit()
+	check(hud._journal_dialog.visible and hud._journal_detail.text.contains("Year 1") and hud._journal_detail.text.contains("30 residents"),"Actual event journal modal renders dated settlement arrival")
+	hud.close_details_if_open()
+	hud._research_button.pressed.emit()
+	check(hud._research_dialog.visible and hud._research_title.text.contains("0 points"),"Central research menu shows actual zero balance")
+	var novice_index:=-1
+	for i in hud._research_rows.size():
+		if hud._research_rows[i].id=="medicine_novice":novice_index=i;break
+	if novice_index>=0:
+		hud._research_list.select(novice_index);hud._research_list.item_selected.emit(novice_index)
+	check(novice_index>=0 and hud._research_info.text.contains("Starter Clinic") and hud._research_unlock.disabled,"Novice Medicine group displays related buildings and refuses unavailable points")
+	hud.close_details_if_open()
+	var stock_before_season:Dictionary=scene.workshop.production.inventory_snapshot()
+	var blocked:Dictionary=scene.workshop.command_cultivation(scene.living.ecology,{"api":1,"action":"plant_hazel"},chosen[0],chosen[1],scene._current_game_day())
+	check(not blocked.ok and blocked.reason.contains("season") and scene.workshop.production.inventory_snapshot()==stock_before_season,"Out-of-season planting refuses before seed debit")
 	check(scene.living.game_speed==1.0,"New V2 game starts at real 1× speed")
 	check(hud._city_mode and hud._city_categories.size()==9,"V2 reference-style city HUD with eight construction groups and asset guide")
 	hud._refresh_summary()
@@ -254,6 +304,9 @@ func run()->void:
 	if saved.code=="payload":
 		var view:Dictionary=saved.data.view
 		check(not C.to_meters(view.virtual_position).is_empty() and str(view.virtual_region_state.seed)==str(SEED),"canonical coordinate and equation checkpoint persisted")
+		check(view.has("city_journal") and view.has("city_calendar_credit") and saved.data.has("research"),"Journal, accelerated clock credit and research persisted")
+		var bad_research:Dictionary=saved.data.duplicate(true);bad_research.research.spent=999
+		check(scene.workshop.load_snapshot(bad_research).is_empty(),"Invalid research point balance rejected atomically")
 		var malformed:Dictionary=saved.data.duplicate(true)
 		malformed.view.virtual_position.region_id=C.REGION_COUNT*C.REGION_COUNT-1
 		check(scene.workshop.load_snapshot(malformed).is_empty(),"tampered tuple rejected before applying save")
@@ -274,6 +327,70 @@ func run()->void:
 		check(reopened.virtual_regions.region_snapshot(region).get("population",-1)==30,"restored regional roster")
 		check(reopened.render_window_km==12,"restored render setting")
 		check(reopened.atlas_panel.catalog.is_bound()==false,"restore still avoids retired sphere atlas")
+		check(reopened.city_journal.entries.size()>0 and reopened.workshop.research.points()==0,"Journal and research restored with the same city")
+		check(await wait_for(func():return reopened._economy_settled(),30000),"Research test requires a completed world boundary")
+		var prior_day:int=reopened._current_game_day()
+		reopened.living.city_calendar_credit=0.0
+		reopened.living.game_speed=1.0
+		reopened.living._process(CivilCalendar.day_seconds(prior_day)+0.001)
+		reopened.living.game_speed=0.0
+		check(await wait_for(func():return reopened._current_game_day()==prior_day+1 and reopened._economy_settled(),30000),"Actual paid 1× city day runs all bounded day work")
+		var date_day:int=reopened._current_game_day()
+		reopened.living.city_calendar_credit=0.0
+		reopened.living.game_speed=5.0
+		reopened.living._process(CivilCalendar.day_seconds(date_day)/5.0+0.001)
+		reopened.living.game_speed=0.0
+		check(await wait_for(func():return reopened._current_game_day()==date_day+1 and reopened._economy_settled(),30000),"Actual 5× rate purchases same one simulated day in one fifth real delta")
+		var paused_day:int=reopened._current_game_day()
+		reopened.living._process(180.0)
+		check(reopened._current_game_day()==paused_day,"Paused automatic city clock acquires no time")
+		var clay:=find_clay(reopened.world)
+		check(not clay.is_empty(),"Real seeded riverbank clay source")
+		if not clay.is_empty():
+			reopened._jump(clay.lat,clay.lon)
+			check(await wait_for(func():return reopened._economy_settled(),30000),"Local riverbank collection boundary")
+			var gathered:Dictionary=reopened.workshop.gather_loose(clay.id,clay.lat,clay.lon,reopened._current_game_day())
+			check(gathered.get("ok",false) and reopened.workshop.production.available("alluvial_clay")>=3,"Actual finite clay collection for starter school")
+			reopened._jump(restored_point[0],restored_point[1])
+			check(await wait_for(func():return reopened._economy_settled(),30000),"Return to actual settlement with owned materials")
+		var built:Dictionary={}
+		for radius in [12.0,18.0,26.0,40.0,60.0]:
+			for i in range(16):
+				var p:Array=reopened.world.geodesic(restored_point[0],restored_point[1],radius*cos(i*TAU/16.0),radius*sin(i*TAU/16.0))
+				built=reopened._workshop_command({"api":1,"action":"place","definition_id":"BLD-000031","lat":p[0],"lon":p[1],"orientation_deg":0,"accept_conditional":true})
+				if built.get("ok",false):break
+				if str(built.get("vegetation",{}).get("reason","")).contains("Preparing"):
+					await wait_for(func():return reopened.workshop.site_clearance._worker==null,5000)
+					built=reopened._workshop_command({"api":1,"action":"place","definition_id":"BLD-000031","lat":p[0],"lon":p[1],"orientation_deg":0,"accept_conditional":true})
+					if built.get("ok",false):break
+			if built.get("ok",false):break
+		check(built.get("ok",false),"Starter school is a real legal construction order: "+str(built.get("reason",""))+" "+str(built.get("vegetation",{}).get("reason","")))
+		if built.get("ok",false):
+			var id:String=str(built.instance.id)
+			check(reopened._workshop_command({"api":1,"action":"set_crew","instance_id":id,"workers":0}).ok,"Real school left awaiting crew")
+			reopened._journal_poll_ms=-1000;reopened._city_journal_tick()
+			check(reopened.city_journal.pending.get("id","")==id,"Actual awaiting-crew maroon event")
+			reopened._city_journal_choice("two")
+			check(reopened.workshop.construction.get_instance(id).crew==2 and reopened.city_journal.pending.is_empty(),"Player decision assigns real two-person crew")
+			var target_day:int=reopened._current_game_day()+6
+			reopened.living.request_days(6)
+			check(await wait_for(func():return reopened._current_game_day()>=target_day and reopened._economy_settled(),90000),"Six real calendar days processed with school construction and research")
+			check(reopened.workshop.construction.is_operational(id) and reopened.workshop.research.points()>=3,"Only completed operational starter school earns research points")
+			var rp:int=reopened.workshop.research.points()
+			var result:Dictionary=reopened._city_research_buy("medicine_novice")
+			check(result.ok and reopened.workshop.research.points()==rp-3,"Actual paid family research transaction")
+			check(reopened.workshop.research.locked_building("BLD-910003").is_empty() and reopened.workshop.research.locked_building("BLD-000116").is_empty(),"One Novice Medicine purchase unlocks both related building gates")
+			check(not reopened._city_research_buy("medicine_novice").ok and reopened.workshop.research.points()==rp-3,"Duplicate research purchase cannot spend twice")
+			check(not reopened._city_research_buy("medicine_advanced").ok,"Advanced Medicine remains gated by prerequisites and era")
+			var school_cost:Dictionary=reopened.workshop.research.snapshot()
+			reopened._queue_world_save()
+			check(await wait_for(func():return reopened.workshop_save=="" and reopened.virtual_regions.day==reopened._current_game_day(),60000),"Save paid research state")
+			var second:=Workshop._read_verified_payload(path)
+			check(second.code=="payload" and JSON.parse_string(JSON.stringify(school_cost))==second.data.research,"Exact purchased family and point ledger saved")
+			if second.code!="payload" or JSON.parse_string(JSON.stringify(school_cost))!=second.data.research:printerr("Research save status: ",reopened.workshop.save_status," expected: ",school_cost," saved: ",second.get("data",{}).get("research",{}))
+			var loaded:Dictionary=reopened.workshop.load_snapshot(second.data)
+			check(not loaded.is_empty() and JSON.stringify(reopened.workshop.research.snapshot())==JSON.stringify(school_cost),"Research ownership and point ledger round-trip")
+			if loaded.is_empty() or JSON.stringify(reopened.workshop.research.snapshot())!=JSON.stringify(school_cost):printerr("Research restore: ",loaded.is_empty()," expected: ",school_cost," actual: ",reopened.workshop.research.snapshot())
 	if ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1":
 		# A checksummed legacy metadata fixture must be protected, not
 		# interpreted as the new virtual world or overwritten.

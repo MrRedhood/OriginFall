@@ -305,7 +305,7 @@ func open()->void:
 func _refresh_access(force:bool=false)->void:
 	var c:Dictionary=workshop._ctx()
 	milestone=c.get("milestone","")
-	var key:=[c.get("camp",false),c.get("era","Stone Age"),c.get("techs",[])]
+	var key:=[c.get("camp",false),c.get("era","Stone Age"),c.get("techs",[]),c.get("research_gates",{}),c.get("research_enabled",false)]
 	if not force and key==progress_key:return
 	progress_key=key.duplicate(true)
 	home.visible=bool(key[0])
@@ -314,9 +314,14 @@ func _refresh_access(force:bool=false)->void:
 	var future:Array=[]
 	var surveys:Array=[]
 	for d in entries:
-		var age:String=Camp.required(d,Construction.ERA_ORDER) if key[0] else d.era
+		var age:String=Camp.required(d,Construction.ERA_ORDER,bool(key[4])) if key[0] else d.era
 		requirements[d.id]=age
 		var reasons:=PackedStringArray()
+		if bool(key[4]):
+			if d.id=="BLD-000031":d.name="Starter School · Communal Hearth"
+			elif d.id=="BLD-910003":d.name="Starter Clinic · Restoration Infirmary"
+			var gate:String=str(key[3].get(d.id,""))
+			if not gate.is_empty():reasons.append("Research "+gate)
 		if Construction.ERA_ORDER.find(key[1])<Construction.ERA_ORDER.find(age):reasons.append(age)
 		for tech in d.techs:
 			if tech not in key[2]:reasons.append(tech)

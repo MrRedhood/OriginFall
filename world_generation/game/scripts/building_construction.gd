@@ -25,6 +25,11 @@ var _path_layout_revision:=0 # derived read-only snap-cache invalidation; never 
 const MAX_CREW := 16 # per project
 const MAX_WORKFORCE := 30
 var camp_center:Array=[]
+var _research_gates:Dictionary={}
+func set_research_gates(gates:Dictionary)->void:
+	_research_gates=gates.duplicate(true)
+func research_family(id:String)->String:return str(_research_gates.get(id,""))
+func research_active()->bool:return not _research_gates.is_empty()
 
 func finished_structures()->int:
 	var count:=0
@@ -414,11 +419,12 @@ func _assess_excluding(definition_id:String,lat:float,lon:float,day:int,techs:Ar
 	if not is_finite(float(site.get("slope_degrees",INF))) or float(site.get("slope_degrees",INF))<0 or float(site.get("slope_degrees",INF))>float(d.max_slope_deg):blockers.append("slope exceeds "+str(d.max_slope_deg)+" degrees")
 	var needed:String=d.era
 	if not camp_center.is_empty():
-		needed=preload("res://game/scripts/settler_camp.gd").required(d,ERA_ORDER)
+		needed=preload("res://game/scripts/settler_camp.gd").required(d,ERA_ORDER,_world.has_method("virtual_contract") and _world.virtual_contract()=="originfall.virtual_square.v2")
 		if _world.distance_m(lat,lon,camp_center[0],camp_center[1])<radius+1.5:blockers.append("Keep the campfire clear")
 	if ERA_ORDER.find(era)<ERA_ORDER.find(needed):blockers.append("requires "+needed)
 	for t in d.techs:
 		if t not in techs:blockers.append("requires technology "+str(t))
+	if _research_gates.has(definition_id) and "research."+str(_research_gates[definition_id]) not in techs:blockers.append("requires research "+str(_research_gates[definition_id]).replace("_"," ").capitalize())
 	var moisture:=float(site.get("max_moisture",sample.get("soil_moisture",sample.get("moisture",0.5))))
 	var climate=sample.get("climate",{})
 	if str(site.get("result","prohibited"))=="prohibited":blockers.append("terrain prohibits construction")

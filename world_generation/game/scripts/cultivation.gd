@@ -4,6 +4,8 @@ extends RefCounted
 ## a marked site; after the documented species juvenile period a finite first
 ## harvest can be recovered. No automatic inventory credit or on-view growth.
 ## No OriginAI, labor/farm economy, crop-era unlock, or repeat orchard yields.
+const Calendar=preload("res://game/scripts/settlement_calendar.gd")
+const CITY_SEASON_POLICY:="city_crop_seasons_v1"
 const SCHEMA:=1
 const MULTI_SCHEMA:=2
 const IRRIGATION_SCHEMA:=3
@@ -106,18 +108,40 @@ func _exact_seed_crop(asset:String)->bool:return SEED_CROPS.has(asset) or PROCES
 func _row_input(row:Dictionary)->String:return str(_crop(row).get("input",_row_resource(row)))
 func _row_resource(row:Dictionary)->String:return str(_crop(row).get("resource",RESOURCE))
 func _row_yield(row:Dictionary)->int:return int(_crop(row).get("yield",YIELD_UNITS))
+func _city_seasons()->bool:
+	return world!=null and world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2"
+
+func _seasonal(row:Dictionary)->bool:return row.get("seasonal_policy","")==CITY_SEASON_POLICY
+func _row_asset(row:Dictionary)->String:return str(row.get("asset",ASSET))
+func _mature_day(row:Dictionary)->int:
+	return int(row.planted_day)+MATURITY_DAYS if _crop(row).is_empty() else int(row.mature_day)
+func _window_start(row:Dictionary)->int:
+	var mature:=_mature_day(row)
+	if mature<0:return -1
+	return Calendar.first_harvest_day(_row_asset(row),mature) if _seasonal(row) else mature
+func _window_end(row:Dictionary)->int:
+	var start:=_window_start(row)
+	if start<0:return -1
+	return start+int(_crop(row).get("window",HARVEST_WINDOW_DAYS))
+func _valid_season_row(row:Dictionary)->bool:
+	if not row.has("seasonal_policy"):return true # exact existing save history
+	if not _city_seasons() or not _seasonal(row):return false
+	if not Calendar.sow_allowed(_row_asset(row),int(row.planted_day)):return false
+	var harvested:=int(row.harvest_day)
+	return harvested<0 or Calendar.harvest_allowed(_row_asset(row),harvested)
 func _state(row:Dictionary,day:int)->String:
 	if int(row.harvest_day)>=0:return "harvested"
 	var crop:=_crop(row)
-	if not crop.is_empty():
-		if int(row.mature_day)>=0:return "expired" if day>=int(row.mature_day)+int(crop.window) else "ready"
+	var mature:=_mature_day(row)
+	if not crop.is_empty() and mature<0:
 		return "expired" if int(row.checked_day)>=int(row.planted_day)+int(crop.deadline) else "growing"
-	var mature_day:=int(row.planted_day)+MATURITY_DAYS
-	if day<mature_day:return "growing"
-	if day>=mature_day+HARVEST_WINDOW_DAYS:return "expired"
+	if day<mature:return "growing"
+	var start:=_window_start(row)
+	if day>=_window_end(row):return "expired"
+	if _seasonal(row) and (day<start or not Calendar.harvest_allowed(_row_asset(row),day)):return "season_wait"
 	return "ready"
 
-func _active(row:Dictionary,day:int)->bool:return _state(row,day) in ["growing","ready"]
+func _active(row:Dictionary,day:int)->bool:return _state(row,day) in ["growing","ready","season_wait"]
 
 func synchronized(day:int)->bool:
 	for row in rows.values():
@@ -282,8 +306,9 @@ func _natural_obstruction(lat:float,lon:float,_ecology=null)->bool:
 func plant(lat:float,lon:float,day:int,ecology)->Dictionary:
 	if not _boundary(day):return {"ok":false,"reason":"Wait for the authoritative game calendar"}
 	if ecology==null or ecology.world!=world:return {"ok":false,"reason":"No authoritative living world"}
+	if _city_seasons() and not Calendar.sow_allowed(ASSET,day):return {"ok":false,"reason":"Hazel sowing season: "+Calendar.names(Calendar.SOW[ASSET])}
 	if stock.available(RESOURCE)<1:return {"ok":false,"reason":"Gather a real raw hazelnut before planting"}
-	if day>MAX_GAME_DAY-MATURITY_DAYS-HARVEST_WINDOW_DAYS:return {"ok":false,"reason":"Not enough supported calendar remains"}
+	if day>MAX_GAME_DAY-MATURITY_DAYS-HARVEST_WINDOW_DAYS-(365 if _city_seasons() else 0):return {"ok":false,"reason":"Not enough supported calendar remains"}
 	if rows.size()>=MAX_RECORDS:return {"ok":false,"reason":"Cultivation history limit reached"}
 	var active:=0
 	for row in rows.values():
@@ -303,15 +328,17 @@ func plant(lat:float,lon:float,day:int,ecology)->Dictionary:
 		stock.release_reservation(reservation)
 		return {"ok":false,"reason":"Seed consumption refused"}
 	rows[id]={"id":id,"lat":lat,"lon":lon,"planted_day":day,"harvest_day":-1}
+	if _city_seasons():rows[id]["seasonal_policy"]=CITY_SEASON_POLICY
 	return {"ok":true,"id":id,"reason":"Planted one owned hazelnut","mature_day":day+MATURITY_DAYS}
 
 func plant_crop(asset:String,lat:float,lon:float,day:int,ecology)->Dictionary:
 	if not _boundary(day) or not synchronized(day):return {"ok":false,"reason":"Wait for the authoritative game calendar"}
 	if ecology==null or ecology.world!=world:return {"ok":false,"reason":"No authoritative living world"}
 	if not _available_crop(asset):return {"ok":false,"reason":"No authorized Stone Age seed-bearing crop route (Neolithic seeds remain locked)"}
+	if _city_seasons() and not Calendar.sow_allowed(asset,day):return {"ok":false,"reason":"Planting season: "+Calendar.names(Calendar.SOW.get(asset,[]))}
 	var crop:=_crop({"asset":asset});var resource:=_row_input({"asset":asset})
 	if stock.available(resource)<1:return {"ok":false,"reason":"Gather one owned exact "+str(crop.input_name)+" before planting" if _exact_seed_crop(asset) else "Gather an owned whole raw "+str(crop.name)+" before planting"}
-	if day>MAX_GAME_DAY-int(crop.deadline)-int(crop.window) or rows.size()>=MAX_RECORDS:return {"ok":false,"reason":"Cultivation history or supported calendar limit reached"}
+	if day>MAX_GAME_DAY-int(crop.deadline)-int(crop.window)-(365 if _city_seasons() else 0) or rows.size()>=MAX_RECORDS:return {"ok":false,"reason":"Cultivation history or supported calendar limit reached"}
 	var active:=0
 	for row in rows.values():
 		if _active(row,day):active+=1
@@ -324,6 +351,7 @@ func plant_crop(asset:String,lat:float,lon:float,day:int,ecology)->Dictionary:
 	if not stock.consume_reservation(reservation):
 		stock.release_reservation(reservation);return {"ok":false,"reason":"Propagule consumption refused"}
 	rows[id]={"id":id,"lat":lat,"lon":lon,"planted_day":day,"harvest_day":-1,"asset":asset,"growth_days":0,"checked_day":day,"mature_day":-1}
+	if _city_seasons():rows[id]["seasonal_policy"]=CITY_SEASON_POLICY
 	weather_bases[id]=_weather_base(lat,lon)
 	return {"ok":true,"id":id,"reason":"Planted one owned exact "+str(crop.input_name) if _exact_seed_crop(asset) else "Planted one owned raw "+str(crop.name)+" game propagule","suitable_days_required":int(crop.growth)}
 
@@ -332,6 +360,7 @@ func harvest(id:String,actor_lat:float,actor_lon:float,day:int)->Dictionary:
 	if not _coords(actor_lat,actor_lon) or not rows.has(id):return {"ok":false,"reason":"Unknown plot or invalid viewpoint"}
 	var row:Dictionary=rows[id]
 	if world.distance_m(actor_lat,actor_lon,float(row.lat),float(row.lon))>REACH_M:return {"ok":false,"reason":"Plot is outside local reach"}
+	if _state(row,day)=="season_wait":return {"ok":false,"reason":"Mature crop is waiting for "+Calendar.names(Calendar.HARVEST.get(_row_asset(row),[]))+" harvest season"}
 	if _state(row,day)!="ready":return {"ok":false,"reason":"Plot not ready, already collected, or harvest window expired"}
 	var receipt:=_harvest_receipt(id)
 	var resource:=_row_resource(row);var units:=_row_yield(row)
@@ -349,9 +378,9 @@ func view(actor_lat:float,actor_lon:float,day:int)->Dictionary:
 			var state:=_state(row,day)
 			var crop:=_crop(row)
 			if crop.is_empty():
-				all.append({"id":row.id,"state":state,"distance_m":dist,"lat":row.lat,"lon":row.lon,"planted_day":row.planted_day,"mature_day":int(row.planted_day)+MATURITY_DAYS,"days_remaining":maxi(0,int(row.planted_day)+MATURITY_DAYS-day),"window_end":int(row.planted_day)+MATURITY_DAYS+HARVEST_WINDOW_DAYS})
+				all.append({"id":row.id,"state":state,"distance_m":dist,"lat":row.lat,"lon":row.lon,"planted_day":row.planted_day,"mature_day":int(row.planted_day)+MATURITY_DAYS,"days_remaining":maxi(0,int(row.planted_day)+MATURITY_DAYS-day),"window_end":_window_end(row),"harvest_start":_window_start(row),"harvest_season":Calendar.names(Calendar.HARVEST.get(_row_asset(row),[])) if _seasonal(row) else ""})
 			else:
-				all.append({"id":row.id,"state":state,"distance_m":dist,"lat":row.lat,"lon":row.lon,"planted_day":row.planted_day,"mature_day":row.mature_day,"days_remaining":maxi(0,int(crop.growth)-int(row.growth_days)),"window_end":int(row.mature_day)+int(crop.window) if int(row.mature_day)>=0 else -1,"asset":row.asset,"name":crop.name,"growth_days":row.growth_days,"required_days":crop.growth,"germination_days":crop.germ,"deadline_day":int(row.planted_day)+int(crop.deadline),"watered_tomorrow":irrigation_receipts.has(_water_key(row.id,day+1)),"hand_irrigation_eligible":BERRY_CROPS.has(row.asset)})
+				all.append({"id":row.id,"state":state,"distance_m":dist,"lat":row.lat,"lon":row.lon,"planted_day":row.planted_day,"mature_day":row.mature_day,"days_remaining":maxi(0,int(crop.growth)-int(row.growth_days)),"window_end":_window_end(row),"harvest_start":_window_start(row),"harvest_season":Calendar.names(Calendar.HARVEST.get(_row_asset(row),[])) if _seasonal(row) else "","asset":row.asset,"name":crop.name,"growth_days":row.growth_days,"required_days":crop.growth,"germination_days":crop.germ,"deadline_day":int(row.planted_day)+int(crop.deadline),"watered_tomorrow":irrigation_receipts.has(_water_key(row.id,day+1)),"hand_irrigation_eligible":BERRY_CROPS.has(row.asset)})
 	var crop_options:Array=[{"asset":ASSET,"resource":RESOURCE,"name":"Hazelnut","available":stock.available(RESOURCE) if valid else 0,"growth":MATURITY_DAYS,"yield":YIELD_UNITS,"suitable_days":false}]
 	if berry_valid:
 		for asset in BERRY_CROPS:
@@ -364,6 +393,11 @@ func view(actor_lat:float,actor_lon:float,day:int)->Dictionary:
 		for asset in PROCESSED_SEED_CROPS:
 			var crop:Dictionary=PROCESSED_SEED_CROPS[asset]
 			crop_options.append({"asset":asset,"resource":crop.input,"name":crop.name,"available":stock.available(crop.input),"growth":crop.growth,"yield":crop.yield,"suitable_days":true,"deadline":crop.deadline,"window":crop.window,"seed_stock":true,"processed_seed":true,"input_name":crop.input_name,"output":crop.resource})
+	if _city_seasons():
+		for crop in crop_options:
+			crop["season_allowed"]=Calendar.sow_allowed(crop.asset,day)
+			crop["sow_season"]=Calendar.names(Calendar.SOW.get(crop.asset,[]))
+			crop["harvest_season"]=Calendar.names(Calendar.HARVEST.get(crop.asset,[]))
 	return {"crops":crop_options,"raw_rainwater":stock.available(RAINWATER) if _water_supported() else 0,"irrigation_supported":_water_supported(),"available":stock.available(RESOURCE) if valid else 0,"ready":_boundary(day),"plots":all,"history_count":rows.size(),"max_history":MAX_RECORDS,"maturity_days":MATURITY_DAYS,"yield_units":YIELD_UNITS,"flora_revision":world.flora_revision() if valid and world.has_method("flora_revision") else -1}
 
 func snapshot()->Dictionary:
@@ -385,19 +419,19 @@ func snapshot()->Dictionary:
 func _occupation_end(row:Dictionary)->int:
 	if int(row.harvest_day)>=0:return int(row.harvest_day)
 	var crop:=_crop(row)
-	if crop.is_empty():return int(row.planted_day)+MATURITY_DAYS+HARVEST_WINDOW_DAYS
-	if int(row.mature_day)>=0:return int(row.mature_day)+int(crop.window)
+	if crop.is_empty():return _window_end(row)
+	if int(row.mature_day)>=0:return _window_end(row)
 	return int(row.planted_day)+int(crop.deadline)
 
 func _valid_berry_history(row:Dictionary,day:int,service_day:int,waters:Dictionary={})->bool:
 	var crop:=_crop(row);var planted:=int(row.planted_day)
-	if crop.is_empty() or not _available_crop(row.get("asset","")) or row.size()!=9:return false
-	if planted>MAX_GAME_DAY-int(crop.deadline)-int(crop.window):return false
+	if crop.is_empty() or not _available_crop(row.get("asset","")) or row.size()!=(10 if row.has("seasonal_policy") else 9) or not _valid_season_row(row):return false
+	if planted>MAX_GAME_DAY-int(crop.deadline)-int(crop.window)-(365 if _seasonal(row) else 0):return false
 	if not _whole(row.get("growth_days"),0,int(crop.growth)) or not _whole(row.get("checked_day"),planted,mini(service_day,planted+int(crop.deadline))) or not _whole(row.get("mature_day"),-1,int(row.checked_day)):return false
 	var checked:=int(row.checked_day);var mature:=int(row.mature_day)
 	if mature>=0 and (mature!=checked or int(row.growth_days)!=int(crop.growth)):return false
 	if mature<0 and (int(row.growth_days)>=int(crop.growth) or (checked<planted+int(crop.deadline) and checked<service_day-1)):return false
-	if int(row.harvest_day)>=0 and (int(row.harvest_day)>service_day or mature<0 or int(row.harvest_day)<mature or int(row.harvest_day)>=mature+int(crop.window)):return false
+	if int(row.harvest_day)>=0 and (int(row.harvest_day)>service_day or mature<0 or int(row.harvest_day)<_window_start(row) or int(row.harvest_day)>=_window_end(row)):return false
 	if not _crop_site(row.asset,float(row.lat),float(row.lon),planted).is_empty():return false
 	# Exact deterministic weather replay is bounded by this crop's maximum
 	# permitted attempt span. Never trust a serialized suitable-day counter.
@@ -471,8 +505,8 @@ func restore(raw:Dictionary,day:int,production_data:Dictionary,service_day:int=-
 				if _exact_seed_crop(row.asset):seen_seed=true
 				if PROCESSED_SEED_CROPS.has(row.asset):seen_processed=true
 			else:
-				if row.size()!=5 or planted>MAX_GAME_DAY-MATURITY_DAYS-HARVEST_WINDOW_DAYS or not _physical_site(lat,lon,planted).is_empty():return false
-				if harvest_date>=0 and (harvest_date<planted+MATURITY_DAYS or harvest_date>=planted+MATURITY_DAYS+HARVEST_WINDOW_DAYS):return false
+				if row.size()!=(6 if row.has("seasonal_policy") else 5) or not _valid_season_row(row) or planted>MAX_GAME_DAY-MATURITY_DAYS-HARVEST_WINDOW_DAYS-(365 if _seasonal(row) else 0) or not _physical_site(lat,lon,planted).is_empty():return false
+				if harvest_date>=0 and (harvest_date<_window_start(row) or harvest_date>=_window_end(row)):return false
 			if _natural_obstruction(lat,lon):return false
 			var debit:Dictionary=stock.reservation(_seed_receipt(id))
 			if debit.get("status")!="consumed" or debit.get("requirements")!={_row_input(row):1} or debit.get("hour")!=planted*24:return false
@@ -489,6 +523,7 @@ func restore(raw:Dictionary,day:int,production_data:Dictionary,service_day:int=-
 			var copy:Dictionary={"id":id,"lat":lat,"lon":lon,"planted_day":planted,"harvest_day":harvest_date}
 			if not crop.is_empty():
 				copy.merge({"asset":row.asset,"growth_days":int(row.growth_days),"checked_day":int(row.checked_day),"mature_day":int(row.mature_day)})
+			if _seasonal(row):copy["seasonal_policy"]=CITY_SEASON_POLICY
 			if _active(copy,day) and not construction.vegetation_occupation(lat,lon,RADIUS_M).is_empty():return false
 			records[id]=copy;last_day=planted
 		if multi!=seen_berry or seeded!=seen_seed or processed!=seen_processed:return false

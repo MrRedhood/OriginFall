@@ -125,6 +125,7 @@ static func picture(id:String)->Texture2D:
 static func category(d:Dictionary)->String:
 	if d.has("gallery_group"):return d.gallery_group
 	if d.id=="BLD-910003":return "Services"
+	if d.id=="BLD-000031" and str(d.name).begins_with("Starter School"):return "Research"
 	if d.id in ["BLD-000661","BLD-000662"]:return "Water"
 	if d.id.begins_with("BLD-910") or d.id in ["BLD-000928","BLD-000929"]:return "Research"
 	match d.role:

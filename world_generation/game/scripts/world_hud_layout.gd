@@ -7,6 +7,8 @@ const EconomyPanel=preload("res://game/scripts/economy_overview_panel.gd")
 const NeedsPanel=preload("res://game/scripts/world_needs_panel.gd")
 const FrameObservation=preload("res://game/scripts/frame_observation.gd")
 const Art=preload("res://game/ui/colony_art.gd")
+const SettlementCalendar=preload("res://game/scripts/settlement_calendar.gd")
+const MAROON:=Color("#762c3d")
 const StockGroups=preload("res://game/scripts/settlement_stock_categories.gd")
 const CITY_SPEEDS:=[0.0,1.0,2.0,3.0,4.0,5.0,8.0,30.0,120.0]
 const BUILD_GROUPS:=["Homes","Food","Stores","Craft","Water","Services","Roads","Research"]
@@ -95,6 +97,26 @@ var _city_dock_row:HBoxContainer
 var _city_stock_scroll:ScrollContainer
 var _city_categories:Array[Button]=[]
 var _city_stats:Label
+var _research_provider:Callable
+var _research_dispatch:Callable
+var _research_button:Button
+var _research_dialog:Control
+var _research_title:Label
+var _research_list:ItemList
+var _research_info:RichTextLabel
+var _research_unlock:Button
+var _research_rows:Array=[]
+var _research_selection:=""
+var _research_message:=""
+var _research_signature:=""
+var _journal_provider:Callable
+var _journal_dispatch:Callable
+var _journal_style_urgent:=-1
+var _journal_button:Button
+var _journal_dialog:Control
+var _journal_detail:RichTextLabel
+var _journal_options:HBoxContainer
+var _journal_choices:Array[Button]=[]
 var _city_category_handler:Callable
 var _city_status_provider:Callable
 var _city_inventory_provider:Callable
@@ -252,6 +274,131 @@ func enable_city_layout(category_handler:Callable,status_provider:Callable,inven
 	_close_control(_stock_dialog,stock_column)
 	_last_style_key=Vector3.ZERO;choosing_camp(_choosing_camp);_refresh_summary()
 
+func configure_city_research(provider:Callable,dispatch:Callable)->void:
+	_research_provider=provider;_research_dispatch=dispatch
+	_research_button=Button.new();_research_button.name="SettlementResearch";_research_button.tooltip_text="Technology families and research points"
+	_city_button(_research_button,Art.icon("Research"),false);_research_button.text="0 RP"
+	_city_dock_row.add_child(_research_button);_city_dock_row.move_child(_research_button,mini(1,_city_dock_row.get_child_count()-1))
+	_research_button.pressed.connect(_open_research)
+	var view:=_new_modal("Technology research","SettlementResearchDialog")
+	_research_dialog=view.overlay
+	var card:PanelContainer=_modal_cards[_research_dialog]
+	card.theme=ThemeFactory.create_city();card.add_theme_stylebox_override("panel",ThemeFactory.city_panel(14,12))
+	var column:VBoxContainer=view.column
+	_research_title=column.get_child(0);_research_title.add_theme_color_override("font_color",CITY_INK)
+	var note:=Label.new();note.text="Build the open-air Starter School (Communal Hearth) to earn points. Operational schools and research facilities earn points each completed day. One purchase unlocks its related family; age, stock and labor still apply.";note.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;column.add_child(note)
+	_research_list=ItemList.new();_research_list.size_flags_vertical=Control.SIZE_EXPAND_FILL;_research_list.custom_minimum_size=Vector2(250,90);column.add_child(_research_list)
+	_research_list.item_selected.connect(func(i):
+		if i>=0 and i<_research_rows.size():_research_selection=_research_rows[i].id;_describe_research())
+	_research_info=RichTextLabel.new();_research_info.scroll_active=true;_research_info.custom_minimum_size.y=100;_research_info.size_flags_vertical=Control.SIZE_EXPAND_FILL;column.add_child(_research_info)
+	var buttons:=HBoxContainer.new();column.add_child(buttons)
+	_research_unlock=Button.new();_research_unlock.text="Spend points";_research_unlock.custom_minimum_size.y=48;_research_unlock.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_research_unlock.pressed.connect(func():
+		if _research_selection.is_empty() or not _research_dispatch.is_valid():return
+		var result:Dictionary=_research_dispatch.call(_research_selection)
+		_research_message=str(result.get("reason","Research unavailable"));_research_signature="";_refresh_research())
+	buttons.add_child(_research_unlock);_close_control(_research_dialog,buttons)
+	_research_button.visible=not _choosing_camp;_queue_layout()
+
+func _open_research()->void:
+	if not is_instance_valid(_research_dialog):return
+	_popup(_research_dialog,Vector2(650,490));_research_signature="";_refresh_research()
+
+func _refresh_research()->void:
+	if not is_instance_valid(_research_dialog) or not _research_dialog.visible or not _research_provider.is_valid():return
+	var state:Dictionary=_research_provider.call()
+	var signature:=JSON.stringify(state)
+	if signature==_research_signature:return
+	_research_signature=signature
+	_research_title.text="Research • %d points • +%d/day"%[int(state.get("points",0)),int(state.get("rate",0))]
+	_research_rows=state.get("nodes",[])
+	_research_list.clear()
+	var index:=-1
+	for i in _research_rows.size():
+		var row:Dictionary=_research_rows[i]
+		var status:="Researched" if row.unlocked else ("%d points"%int(row.cost))
+		_research_list.add_item(str(row.name)+" • "+status)
+		if row.id==_research_selection:index=i
+	if index<0 and not _research_rows.is_empty():index=0
+	if index>=0:_research_list.select(index);_research_selection=_research_rows[index].id
+	_describe_research()
+
+func _describe_research()->void:
+	for row in _research_rows:
+		if row.id!=_research_selection:continue
+		var lines:PackedStringArray=[str(row.name)+" • "+str(row.era)]
+		if not str(row.prerequisite).is_empty():lines.append("Requires "+str(row.prerequisite))
+		lines.append("Unlocks "+str(row.buildings.size())+" related building definitions and "+str(row.grants.size())+" knowledge prerequisites.")
+		for building in row.buildings:lines.append("• "+str(building.name)+" ("+str(building.era)+")")
+		if not row.grants.is_empty():lines.append("Knowledge: "+", ".join(row.grants))
+		if not _research_message.is_empty():lines.append(_research_message)
+		_research_info.text="\n".join(lines)
+		_research_unlock.disabled=not bool(row.ready)
+		_research_unlock.text="Researched" if row.unlocked else "Spend %d points"%int(row.cost)
+		return
+	_research_info.text="No research families available";_research_unlock.disabled=true
+
+func configure_city_journal(provider:Callable,dispatch:Callable)->void:
+	_journal_provider=provider;_journal_dispatch=dispatch
+	_journal_button=Button.new();_journal_button.name="SettlementEventJournal";_journal_button.clip_text=true;_journal_button.alignment=HORIZONTAL_ALIGNMENT_LEFT
+	_city_button(_journal_button,null,false);_root.add_child(_journal_button)
+	_journal_button.pressed.connect(_open_journal)
+	var view:=_new_modal("Settlement events and decisions","SettlementJournalDialog")
+	_journal_dialog=view.overlay
+	var card:PanelContainer=_modal_cards[_journal_dialog]
+	card.theme=ThemeFactory.create_city();card.add_theme_stylebox_override("panel",ThemeFactory.city_panel(14,12))
+	var column:VBoxContainer=view.column
+	var title:Label=column.get_child(0);title.add_theme_color_override("font_color",CITY_INK)
+	_journal_detail=RichTextLabel.new();_journal_detail.scroll_active=true;_journal_detail.size_flags_vertical=Control.SIZE_EXPAND_FILL;_journal_detail.custom_minimum_size=Vector2(260,100);column.add_child(_journal_detail)
+	_journal_options=HBoxContainer.new();column.add_child(_journal_options)
+	for row in [["one","Assign 1"],["two","Assign 2"],["defer","Postpone"]]:
+		var button:=Button.new();button.text=row[1];button.size_flags_horizontal=Control.SIZE_EXPAND_FILL;button.custom_minimum_size.y=48
+		button.pressed.connect(_choose_journal.bind(row[0]));_journal_options.add_child(button);_journal_choices.append(button)
+	_close_control(_journal_dialog,column)
+	_journal_button.visible=not _choosing_camp
+	_refresh_journal();_queue_layout()
+
+func _open_journal()->void:
+	if not is_instance_valid(_journal_dialog):return
+	_popup(_journal_dialog,Vector2(650,450));_refresh_journal()
+
+func _choose_journal(choice:String)->void:
+	if _journal_dispatch.is_valid():_journal_dispatch.call(choice)
+	_refresh_journal()
+
+func _refresh_journal()->void:
+	if not is_instance_valid(_journal_button) or not _journal_provider.is_valid():return
+	var state:Dictionary=_journal_provider.call()
+	var pending:Dictionary=state.get("pending",{})
+	var rows:Array=state.get("entries",[])
+	var today:Dictionary=SettlementCalendar.date(int(state.get("day",0)))
+	var prefix:="%s %d · Year %d"%[today.name,today.day,today.year]
+	var text:String=prefix+" • Events"
+	if not pending.is_empty():text=prefix+" • Decision: "+str(pending.name)
+	elif not rows.is_empty():text=prefix+" • "+str(rows.back().text)
+	_journal_button.text=text;_journal_button.tooltip_text=text
+	var urgent:=not pending.is_empty()
+	if _journal_style_urgent!=int(urgent):
+		_journal_style_urgent=int(urgent)
+		for style in ["normal","hover","pressed","focus","hover_pressed"]:
+			_journal_button.add_theme_stylebox_override(style,ThemeFactory.box(MAROON if urgent else CITY_PAPER,CITY_LINE,8,8,4))
+		for style in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_hover_pressed_color"]:
+			_journal_button.add_theme_color_override(style,Color.WHITE if urgent else CITY_INK)
+	if not _journal_dialog.visible:return
+	_journal_options.visible=urgent
+	var available:int=int(state.get("available_workers",0))
+	_journal_choices[0].disabled=available<1 or not bool(state.get("ready",false))
+	_journal_choices[1].disabled=available<2 or not bool(state.get("ready",false))
+	_journal_choices[2].disabled=not bool(state.get("ready",false))
+	var lines:PackedStringArray=[]
+	if urgent:lines.append("DECISION: "+str(pending.name)+" needs workers. Available: "+str(available)+". Assigning crew schedules real work; resources and labor time are still required.")
+	for i in range(rows.size()-1,-1,-1):
+		var row:Dictionary=rows[i]
+		var stamp:=SettlementCalendar.date(int(row.day))
+		lines.append("%s %d, Year %d  •  %s"%[stamp.name,stamp.day,stamp.year,row.text])
+	var output:="\n\n".join(lines)
+	if _journal_detail.text!=output:_journal_detail.text=output
+
 func _city_button(button:Button,texture:Texture2D,icon_only:bool=true)->void:
 	if texture!=null:button.icon=texture
 	button.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER if icon_only else HORIZONTAL_ALIGNMENT_LEFT
@@ -268,6 +415,8 @@ func choosing_camp(active:bool)->void:
 		if is_instance_valid(control):control.visible=not active
 	if _city_mode:
 		_stock_row.hide();_city_dock_scroll.visible=not active;_city_stock_scroll.visible=not active
+		if is_instance_valid(_journal_button):_journal_button.visible=not active
+		if is_instance_valid(_research_button):_research_button.visible=not active
 	_queue_layout()
 
 func _short_label(caption:String,color:Color,points:int)->Label:
@@ -503,8 +652,11 @@ func _refresh_summary()->void:
 	_context.tooltip_text=headline
 	if _city_mode and is_instance_valid(_city_stats):
 		var actual:Dictionary=_city_status_provider.call() if _city_status_provider.is_valid() else {}
-		_city_stats.text="Population %s   •   %s°C   •   Year %d · Day %d"%[str(actual.get("population","—")),str(actual.get("temperature","—")),1+current_day/365,current_day%365+1]
+		var date:=SettlementCalendar.date(current_day)
+		_city_stats.text="Population %s  •  %s°C  •  %s %d, Year %d  •  %s"%[str(actual.get("population","—")),str(actual.get("temperature","—")),date.name,date.day,date.year,date.season]
+		if bool(actual.get("calendar_catching_up",false)):_city_stats.text+=" • Calendar catching up"
 		_city_stats.tooltip_text=_city_stats.text
+		if is_instance_valid(_research_button):_research_button.text="%d RP"%int(actual.get("research_points",0))
 	var message:String=str(view.get("message","")) if view is Dictionary else ""
 	if message.is_empty():message=_life.text.get_slice("|",0).strip_edges()
 	_event.text="Advancing to day %s"%str(view.get("calendar_target",current_day)) if pending else message
@@ -532,7 +684,7 @@ func _observation_action(action:String)->void:
 func observe_frame()->void:
 	var ms:=Time.get_ticks_msec()
 	if ms-_last_stock_update>=250:
-		_last_stock_update=ms;_refresh_stocks();_refresh_city_stock_detail();_refresh_summary()
+		_last_stock_update=ms;_refresh_stocks();_refresh_city_stock_detail();_refresh_summary();_refresh_journal();_refresh_research()
 	if ms-_last_needs_update>=750:
 		_last_needs_update=ms;_refresh_needs()
 	if not frame_observation.running:return
@@ -589,7 +741,7 @@ func _fit_modal(dialog:Control)->void:
 
 func _popup(dialog:Control,preferred:Vector2)->void:
 	if not is_instance_valid(_root):return
-	for other in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog]:
+	for other in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog]:
 		if is_instance_valid(other) and other!=dialog:other.hide()
 	_modal_sizes[dialog]=preferred
 	_root.move_child(dialog,-1);dialog.show();_fit_modal(dialog);_queue_layout()
@@ -599,7 +751,7 @@ func _open_calendar()->void:_popup(_calendar,Vector2(570,maxf(250.0,_touch*3+_fo
 func _open_world()->void:_popup(_world_dialog,Vector2(570,maxf(250.0,_touch*3+_font*3+50)))
 
 func close_details_if_open()->bool:
-	for dialog in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog]:
+	for dialog in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog]:
 		if is_instance_valid(dialog) and dialog.visible:dialog.hide();return true
 	return false
 
@@ -623,7 +775,7 @@ func _physical_style()->void:
 	if _last_style_key.is_equal_approx(style_key):return
 	_last_style_key=style_key
 	var all:Array=[_map_button,_status_button,_menu,_advance_button,_world_button,_speed_picker,_pause_button,_needs_button,_economy_button]
-	all.append_array(_city_categories);all.append_array(_stock_group_buttons.values());all.append_array(_actions);all.append_array(_calendar_buttons);all.append_array(_world_buttons);all.append_array(_dialog_close_buttons)
+	all.append_array(_city_categories);all.append_array(_journal_choices);all.append_array(_stock_group_buttons.values());all.append_array(_actions);all.append_array(_calendar_buttons);all.append_array(_world_buttons);all.append_array(_dialog_close_buttons)
 	for control in all:
 		if not is_instance_valid(control):continue
 		control.custom_minimum_size=Vector2(_touch,_touch)
@@ -682,7 +834,7 @@ func _layout()->void:
 		_layout_city_header(left,right,top,bottom,width,compact)
 		_layout_city_cards(size,safe,left,right,top,bottom,width)
 		_refresh_summary()
-		for modal in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog]:_fit_modal(modal)
+		for modal in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog]:_fit_modal(modal)
 		return
 	for control in [_map_button,_status_button,_menu,_advance_button,_world_button]:
 		_caption(control,compact)
@@ -761,7 +913,7 @@ func _layout()->void:
 	_dock.position=Vector2(left-4,_action_top-4);_dock.size=Vector2(width+8,dock_height+8)
 	_layout_city_cards(size,safe,left,right,top,bottom,width)
 	_refresh_summary()
-	for modal in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog]:_fit_modal(modal)
+	for modal in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog]:_fit_modal(modal)
 
 
 func _layout_city_header(left:float,right:float,top:float,bottom:float,width:float,compact:bool)->void:
@@ -792,10 +944,15 @@ func _layout_city_header(left:float,right:float,top:float,bottom:float,width:flo
 	_city_dock_scroll.position=Vector2(left,_action_top);_city_dock_scroll.size=Vector2(width,dock_h)
 	for child in _city_dock_row.get_children():
 		if child is Button:
-			child.custom_minimum_size=Vector2(_touch,_touch)
+			child.custom_minimum_size=Vector2(_touch*1.6 if child==_research_button else _touch,_touch)
 			child.add_theme_constant_override("icon_max_width",roundi(_touch*.52))
 	_city_stock_scroll.position=Vector2(left,hud_bottom+6.0)
-	_city_stock_scroll.size=Vector2(clampf(width*.15,112.0,160.0),maxf(1.0,_action_top-hud_bottom-12.0))
+	var journal_h:=_touch+3.0 if is_instance_valid(_journal_button) and not _choosing_camp else 0.0
+	_city_stock_scroll.size=Vector2(clampf(width*.15,112.0,160.0),maxf(1.0,_action_top-hud_bottom-12.0-journal_h))
+	if is_instance_valid(_journal_button):
+		_journal_button.position=Vector2(left,_action_top-journal_h-4.0)
+		_journal_button.size=Vector2(clampf(width*.38,220.0,420.0),maxf(_touch,journal_h))
+		_journal_button.add_theme_font_size_override("font_size",_small_font)
 	for button in _stock_group_buttons.values():
 		button.add_theme_font_size_override("font_size",_small_font);button.custom_minimum_size=Vector2(0,_touch)
 	for label in _stock_names.values():label.add_theme_font_size_override("font_size",maxi(12,_small_font-2))

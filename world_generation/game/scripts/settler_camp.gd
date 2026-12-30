@@ -15,7 +15,8 @@ var skills:Array=[]
 var era:="Stone Age"
 var _checked_day:=-1
 
-static func required(d:Dictionary,ages:Array)->String:
+static func required(d:Dictionary,ages:Array,city_research:bool=false)->String:
+	if city_research and str(d.id)=="BLD-910003":return "Stone Age"
 	if str(d.id).begins_with("BLD-910"):
 		var index:=str(d.id).right(3).to_int()-1
 		if index>=0 and index<CAMPUS_MIN.size() and ages.find(d.era)<ages.find(CAMPUS_MIN[index]):return CAMPUS_MIN[index]

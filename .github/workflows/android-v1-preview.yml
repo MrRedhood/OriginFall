@@ -154,7 +154,7 @@ jobs:
           # Tests copied AFTER import and excluded from every Android APK.
           # Only V1-specific suites execute here. The old full-gallery and
           # spherical/native fixture suites belong in separate legacy jobs.
-          cp world_generation/game/tests/{verify_construction,verify_virtual_game_entry,verify_virtual_world,verify_complete_asset_guide,verify_v2_mobile_lod,verify_virtual_region_state,verify_virtual_multimesh_buckets,verify_virtual_structure_markers,verify_v1_roster_policy,verify_v1_virtual_fauna,verify_v1_build_catalog,verify_housing_redevelopment,verify_colony_catalog,verify_building_static_batch,verify_async_world_menu}.gd "$stage/game/tests/"
+          cp world_generation/game/tests/{verify_construction,verify_city_calendar_research,verify_virtual_game_entry,verify_virtual_world,verify_complete_asset_guide,verify_v2_mobile_lod,verify_virtual_region_state,verify_virtual_multimesh_buckets,verify_virtual_structure_markers,verify_v1_roster_policy,verify_v1_virtual_fauna,verify_v1_build_catalog,verify_housing_redevelopment,verify_colony_catalog,verify_building_static_batch,verify_async_world_menu}.gd "$stage/game/tests/"
           cp world_generation/character_qa/verify_citizen_v1_lod.gd "$stage/tests/"
           cp world_generation/tests/verify_preview_map_probe_host.gd "$stage/tests/"
           cp world_generation/tools/{verify_v1_fauna_roles,verify_v1_fauna_batches,verify_v1_fauna_lod_policy,verify_v1_living_fauna_lods}.gd "$stage/tests/"
@@ -172,6 +172,7 @@ jobs:
           specs=(
             "game/tests/verify_virtual_world.gd:VIRTUAL_WORLD_QA"
             "game/tests/verify_complete_asset_guide.gd:COMPLETE_ASSET_GUIDE_QA"
+            "game/tests/verify_city_calendar_research.gd:CITY_CALENDAR_RESEARCH_QA"
             "game/tests/verify_v2_mobile_lod.gd:V2_MOBILE_LOD_QA"
             "game/tests/verify_virtual_region_state.gd:VIRTUAL_REGION_STATE_QA"
             "game/tests/verify_virtual_multimesh_buckets.gd:VIRTUAL_MULTIMESH_QA"
@@ -201,8 +202,8 @@ jobs:
           # and touch-layout drawing, not just headless logical bookkeeping.
           if ! command -v xvfb-run >/dev/null; then sudo apt-get update && sudo apt-get install -y xvfb; fi
           export LIBGL_ALWAYS_SOFTWARE=1
-          run_contract tests/verify_v1_fauna_batches.gd V1_FAUNA_BATCH_QA v1-fauna-batches-gles xvfb-run -a "$GODOT_BIN"
-          run_contract game/tests/verify_v1_build_catalog.gd V1_BUILD_CATALOG_QA v1-build-catalog-gles xvfb-run -a "$GODOT_BIN"
+          run_contract tests/verify_v1_fauna_batches.gd V1_FAUNA_BATCH_QA v1-fauna-batches-gles xvfb-run -a "$GODOT_BIN" --audio-driver Dummy
+          run_contract game/tests/verify_v1_build_catalog.gd V1_BUILD_CATALOG_QA v1-build-catalog-gles xvfb-run -a "$GODOT_BIN" --audio-driver Dummy
 
       - name: Export and statically inspect all V1 single-ABI Android APKs
         run: |

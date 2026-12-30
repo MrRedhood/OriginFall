@@ -119,6 +119,7 @@ static func profile_text(profile:Dictionary)->String:
 	_line(lines,"How to obtain",profile.get("acquire",""))
 	_line(lines,"Catalog resource era" if profile.has("plant") else "Era / technology",profile.get("era",""))
 	_line(lines,"Availability",profile.get("status",""))
+	_line(lines,"Research family",profile.get("research_family",""))
 	if profile.has("lifecycle"):
 		var l:Dictionary=profile.lifecycle
 		lines.append("Life cycle (game days)\nMaturity: %d • lifespan: %d • development: %d\n%s | %s"%[int(l.maturity_days),int(l.lifespan_days),int(l.development_days),l.diet,l.timing_status.replace("_"," ")])

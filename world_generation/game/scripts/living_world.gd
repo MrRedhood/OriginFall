@@ -22,6 +22,8 @@ var focus_lat:=0.0
 var focus_lon:=0.0
 var focus_key:=""
 var tick_target:=0
+const SettlementCalendar=preload("res://game/scripts/settlement_calendar.gd")
+var city_calendar_credit:=0.0
 var time_debt:=0.0
 var game_speed:=8.0
 var visual_seconds:=0.0
@@ -97,7 +99,7 @@ func _reset(w)->bool:
 	if not _view_source.configure(world,ecology,plants):
 		message="Life view catalog failed";return false
 	presenter.clear_entities();presenter.set_detail_limit(mini(presenter.max_near,6) if world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2" else presenter.max_near);actor_snapshots.clear();_clear_display_tracks();visual_stages.clear();visual_scales.clear();watched_by_chunk.clear();watched_candidates.clear();fall_ids.clear()
-	ready_for_life=false;tick_target=0;calendar_target=0;time_debt=0;last_published=-1;focus_key="";message="Materializing seeded wildlife and vegetation"
+	ready_for_life=false;tick_target=0;calendar_target=0;time_debt=0;city_calendar_credit=0.0;last_published=-1;focus_key="";message="Materializing seeded wildlife and vegetation"
 	return true
 
 func _at_boundary()->bool:
@@ -340,6 +342,9 @@ func _present(delta:float)->void:
 
 func _process(delta:float)->void:
 	visual_seconds+=delta
+	var city_clock:bool=world!=null and world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2"
+	if city_clock and ecology!=null and ready_for_life and game_speed>0.0 and calendar_target<=int(ecology.tick)/Ecology.DAY_TICKS:
+		city_calendar_credit=minf(SettlementCalendar.CREDIT_LIMIT,city_calendar_credit+maxf(0.0,delta)*game_speed)
 	for id in fall_ids.keys():
 		var v:Dictionary=journal.visual(id,fall_ids[id],visual_seconds)
 		if v.state=="felled":
@@ -366,7 +371,18 @@ func _process(delta:float)->void:
 		else:
 			ecology.advance_days(mini(calendar_target,int(ecology.tick)/Ecology.DAY_TICKS+1),48)
 		if ecology.tick/Ecology.DAY_TICKS>=calendar_target:
-			tick_target=ecology.tick;time_debt=0;calendar_target=0;message="Calendar advance completed";calendar_completed=true
+			tick_target=ecology.tick;time_debt=0;city_calendar_credit=0.0;calendar_target=0;message="Calendar advance completed";calendar_completed=true
+	elif city_clock:
+		var completed_day:int=int(ecology.tick)/Ecology.DAY_TICKS
+		# Each paid day uses the existing bounded coarse-day simulation.
+		# Never jump the calendar or skip construction/crop/stock reconciliation.
+		if not ecology.pending.is_empty():
+			ecology.advance_to(ecology.tick+1,24)
+		elif ecology.fast_day>0:
+			ecology.advance_days(completed_day+1,48)
+		elif game_speed>0.0 and city_calendar_credit+0.000001>=SettlementCalendar.day_seconds(completed_day):
+			city_calendar_credit=maxf(0.0,city_calendar_credit-SettlementCalendar.day_seconds(completed_day))
+			ecology.advance_days(completed_day+1,48)
 	else:
 		time_debt+=delta*game_speed
 		var due:=floori(time_debt/Ecology.TICK_SECONDS)
@@ -392,7 +408,7 @@ func apply_independent_restore(restored:Dictionary)->bool:
 	journal=PlantVisual.new(world.world_seed);fall_ids.clear()
 	presenter.clear_entities();actor_snapshots.clear();_clear_display_tracks()
 	visual_stages.clear();visual_scales.clear()
-	tick_target=ecology.tick;time_debt=0;calendar_target=0;pending_cut=false;pending_save="none"
+	tick_target=ecology.tick;time_debt=0;city_calendar_credit=0.0;calendar_target=0;pending_cut=false;pending_save="none"
 	message="World restored";_publish()
 	var ids:Array=[]
 	for group in watched_by_chunk.values():ids.append_array(group.keys())

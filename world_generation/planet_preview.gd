@@ -17,6 +17,9 @@ var requested_virtual:=false
 const VirtualWorld=preload("res://game/scripts/virtual_world.gd")
 const VirtualCoordinates=preload("res://game/scripts/virtual_world_coordinates.gd")
 const VirtualHorizon=preload("res://game/scripts/virtual_horizon.gd")
+const SettlementJournal=preload("res://game/scripts/settlement_event_journal.gd")
+var city_journal
+var _journal_poll_ms:=-1000
 const VirtualRegionState=preload("res://game/scripts/virtual_region_state.gd")
 const VirtualBenchmark=preload("res://game/scripts/virtual_benchmark_overlay.gd")
 const VirtualMarkers=preload("res://game/scripts/virtual_structure_markers.gd")
@@ -98,6 +101,9 @@ func _virtual_ready()->bool:
 		recipe_book.enable_asset_group_icons()
 		profile_panel.enable_city_style()
 		construction_panel.enable_city_style()
+		city_journal=SettlementJournal.new()
+		hud_layout.configure_city_journal(_city_journal_view,_city_journal_choice)
+		if workshop.research!=null:hud_layout.configure_city_research(_city_research_view,_city_research_buy)
 	new_button.text="New world"
 	virtual_horizon=VirtualHorizon.new();virtual_horizon.name="VirtualHorizon";add_child(virtual_horizon)
 	virtual_horizon.configure(world,render_window_km)
@@ -119,7 +125,7 @@ func _refresh_virtual_benchmark_visibility()->void:
 		for panel in [profile_panel,construction_panel,build_catalog,recipe_book,gather_panel,cultivation_panel,leave_dialog,recovery_dialog,repair_dialog]:
 			if is_instance_valid(panel) and panel.visible:want=false;break
 	if want and hud_layout!=null:
-		for dialog in [hud_layout._details,hud_layout._calendar,hud_layout._world_dialog,hud_layout._needs_dialog,hud_layout._economy_dialog,hud_layout._stock_dialog]:
+		for dialog in [hud_layout._details,hud_layout._calendar,hud_layout._world_dialog,hud_layout._needs_dialog,hud_layout._economy_dialog,hud_layout._stock_dialog,hud_layout._journal_dialog,hud_layout._research_dialog]:
 			if is_instance_valid(dialog) and dialog.visible:want=false;break
 	if virtual_benchmark.visible==want:return
 	if virtual_benchmark.has_method("set_interaction_enabled"):
@@ -684,6 +690,7 @@ func _place_camp()->void:
 	_camera_input_dirty=true
 	living.game_speed=_starting_speed
 	living.message="30 settlers arrived at the campfire"
+	if city_journal!=null:city_journal.observe_calendar(0,workshop.camp.residents.size(),"")
 	hud_layout.choosing_camp(false)
 	hud_layout._refresh_stocks()
 	workshop_dirty=true
@@ -850,6 +857,7 @@ func _process(_delta:float)->void:
 	if living!=null and life_label!=null:life_label.text=living.status_text()
 	if camp_picker!=null:_preview_camp()
 	else:_process_workshop()
+	_city_journal_tick()
 	if virtual_regions!=null and virtual_regions.day<_current_game_day():
 		virtual_regions.advance_budgeted(_current_game_day(),128)
 	settler_refresh-=_delta
@@ -1629,7 +1637,17 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 		result=workshop.command_local_water(cmd,float(ctx.lat),float(ctx.lon),_current_game_day())
 		if result.ok:living.message="Collected %d raw rainwater units (not potable)"%int(result.units)
 	else:result=workshop.command(cmd,_current_game_day())
-	if result.get("ok",false):_virtual_marker_dirty=true
+	if result.get("ok",false):
+		_virtual_marker_dirty=true
+		if city_journal!=null and str(cmd.get("action","")) in ["place","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel"]:
+			var action:String=str(cmd.action)
+			var text:String=str(result.get("reason",""))
+			if action=="place" and result.get("instance") is Dictionary:
+				var building:Dictionary=workshop.construction.definition(str(cmd.get("definition_id","")))
+				var name:String=str(building.get("name","Building"))
+				city_journal.track_project(str(result.instance.id),name);text=name+" construction planned."
+			if text.is_empty():text=action.capitalize().replace("_"," ")+" accepted."
+			city_journal.record(_current_game_day(),text,"result")
 	workshop_dirty=true
 	return result
 
@@ -1671,6 +1689,51 @@ func _show_site_quote(quote:Dictionary)->void:
 		site_footprint.show_strip(world,quote.strip,day)
 	else:site_footprint.show_quote(world,quote,day)
 
+func _city_journal_tick()->void:
+	if city_journal==null or workshop==null or not workshop.ready or workshop.camp==null or not _economy_settled():return
+	var d:=_current_game_day()
+	var ms:=Time.get_ticks_msec()
+	if city_journal.last_day!=d:
+		var point:Array=workshop.camp.point
+		var climate:Dictionary=world.sample(point[0],point[1],180+d).get("climate",{})
+		var hazard:="Storm" if climate.get("storm",false) else "Drought" if climate.get("drought",false) else "Freezing conditions" if climate.get("freeze",false) else ""
+		city_journal.observe_calendar(d,workshop.camp.residents.size(),hazard)
+	elif ms-_journal_poll_ms<500:return
+	_journal_poll_ms=ms
+	city_journal.observe_projects(d,_settlement_needs_view(),workshop.construction)
+
+func _city_journal_view()->Dictionary:
+	if city_journal==null:return {}
+	var ready:=_economy_settled()
+	var available:int=int(workshop.construction.workforce_snapshot().available) if ready else 0
+	return {"day":_current_game_day(),"entries":city_journal.entries,"pending":city_journal.pending,"available_workers":available,"ready":ready}
+
+func _city_journal_choice(choice:String)->void:
+	if city_journal==null or city_journal.pending.is_empty() or choice not in ["one","two","defer"] or not _economy_settled():return
+	var d:=_current_game_day()
+	var id:String=str(city_journal.pending.id)
+	if choice=="defer":
+		city_journal.resolve(d,choice,{});return
+	var current:Dictionary=workshop.construction.get_instance(id)
+	var progress:Dictionary=workshop.construction.progress(id)
+	if current.is_empty() or current.get("status") not in ["planned","building","repairing"] or int(current.get("crew",0))!=0 or not progress.get("material_shortage",{}).is_empty():
+		city_journal.record(d,"Crew request no longer valid; no assignment was made.","result");city_journal.pending={};return
+	var result:=_workshop_command({"api":1,"action":"set_crew","instance_id":id,"workers":1 if choice=="one" else 2})
+	city_journal.resolve(d,choice,result)
+
+func _city_research_view()->Dictionary:
+	if workshop==null or not workshop.ready:return {}
+	var state:Dictionary=workshop.research_view()
+	if not _economy_settled():
+		for row in state.get("nodes",[]):row.ready=false
+	return state
+
+func _city_research_buy(id:String)->Dictionary:
+	if not _economy_settled():return {"ok":false,"reason":"Wait for completed simulation work"}
+	var result:=_workshop_command({"api":1,"action":"research_unlock","research_id":id})
+	if result.get("ok",false) and city_journal!=null:city_journal.record(_current_game_day(),str(result.reason)+" • "+str(result.buildings)+" related buildings researched.","result")
+	return result
+
 func _city_inventory()->Dictionary:
 	if workshop==null or not workshop.ready:return {}
 	return workshop.production.inventory_snapshot()
@@ -1679,7 +1742,7 @@ func _city_status()->Dictionary:
 	var population:int=workshop.camp.residents.size() if workshop!=null and workshop.ready and workshop.camp!=null else 0
 	# The exact camera surface temperature is already sampled for the HUD.
 	var temperature:Variant=_city_temperature
-	return {"population":population,"temperature":temperature}
+	return {"population":population,"temperature":temperature,"research_points":workshop.research.points() if workshop!=null and workshop.research!=null else 0,"calendar_catching_up":living!=null and living.city_calendar_credit>=12.0}
 
 func _open_build_category(group:String)->void:
 	if workshop==null or not workshop.ready:return
@@ -1851,6 +1914,9 @@ func _process_workshop()->void:
 				view["virtual_position"]=VirtualCoordinates.from_meters(global_point[0],global_point[1],world.side_length_m)
 				view["virtual_region_state"]=virtual_regions.snapshot()
 				view["render_window_km"]=render_window_km
+				if city_journal!=null:
+					view["city_journal"]=city_journal.snapshot()
+					view["city_calendar_credit"]=living.city_calendar_credit
 			var saved:bool=workshop.save(living.ecology,path,view) if op=="save" else workshop.save_recovered(living.ecology,path,view)
 			living.message=str(workshop.save_status.get("message","World saved" if saved else "World save failed"))
 			if saved:world_saved.emit(world.world_seed,d)
@@ -1875,6 +1941,10 @@ func _process_workshop()->void:
 						if not virtual_regions.restore(view.virtual_region_state):
 							push_error("Validated virtual region checkpoint unexpectedly rejected")
 						set_render_window_km(int(view.render_window_km))
+						if city_journal!=null:
+							city_journal=SettlementJournal.new()
+							if view.has("city_journal"):city_journal.restore(view.city_journal,_current_game_day())
+							living.city_calendar_credit=float(view.get("city_calendar_credit",0.0))
 					zoom=minf(float(view.zoom),_maximum_zoom());_jump(float(view.lat),float(view.lon))
 				living.message="World restored" if restored.get("restore_generation")=="current" else "Previous generation restored; damaged current remains preserved."
 

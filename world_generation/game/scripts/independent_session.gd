@@ -29,11 +29,13 @@ const MAX_GAME_DAY:=40000000
 const ERA:="Stone Age"
 ## Preview-only basic handcraft knowledge; not a canonical research/founder rule.
 const TECHS=["stone_tools","wood.basic","wood.drying","stone.cut","stone.aggregate","fiber.prepare","fiber.rope","food.hearth"]
+const Research=preload("res://game/scripts/settlement_research.gd")
+var research
 const Camp=preload("res://game/scripts/settler_camp.gd")
 var camp:Camp
 
 func current_era()->String:return camp.era if camp!=null else ERA
-func current_techs()->Array:return camp.skills if camp!=null else TECHS
+func current_techs()->Array:return research.techs() if research!=null else (camp.skills if camp!=null else TECHS)
 
 func found_camp(lat:float,lon:float)->bool:
 	if not ready or camp!=null or district!=null or not synchronized(0) or construction.instance_count()!=0 or production.clock!=0:return false
@@ -51,7 +53,7 @@ func found_camp(lat:float,lon:float)->bool:
 func _refresh_age()->void:
 	if camp==null:return
 	camp.update(construction,catalog,TECHS)
-	quotas._techs=camp.skills;quotas._era=camp.era
+	quotas._techs=current_techs();quotas._era=camp.era
 
 var catalog
 var production
@@ -90,6 +92,7 @@ func _init(development_fixture:bool=false)->void:
 func configure(w,catalog_override=null)->bool:
 	world=w
 	camp=null
+	research=null
 	wildlife_observations=WildlifeObservations.new()
 	district=null
 	_clear_recovery();_verified_path="";_verified_token="";_verified_identity=""
@@ -115,6 +118,8 @@ func configure(w,catalog_override=null)->bool:
 		if ready:construction.set_utility_service(water_service)
 		cultivation=Cultivation.new(world,production,construction,water_service)
 		quotas=Quota.new(construction,production,TECHS,ERA)
+		if w.has_method("virtual_contract") and w.virtual_contract()=="originfall.virtual_square.v2" and not _development_fixture:
+			research=Research.new();research.bind(construction,catalog,TECHS)
 	return ready
 
 ## Explicit opening population and separate reserves, no fabricated settlers.
@@ -244,13 +249,24 @@ func gather_loose(source_id:String,actor_lat:float,actor_lon:float,day:int)->Dic
 	return result
 
 func context(lat:float,lon:float)->Dictionary:
-	return {"camp":camp!=null,"milestone":camp.milestone(Construction.ERA_ORDER) if camp!=null else "","lat":lat,"lon":lon,"day":construction.current_day() if ready else 0,"techs":current_techs().duplicate(),"era":current_era(),"quota_enabled":ready and district==null and quotas!=null,"quota_rules":quotas.configuration() if ready and district==null and quotas!=null else {},"quota_boundary":synchronized(construction.current_day()) if ready else false}
+	var gates:Dictionary={}
+	if research!=null:
+		for id in research.gates:
+			var lock:String=research.locked_building(id)
+			if not lock.is_empty():gates[id]=lock
+	return {"research_enabled":research!=null,"research_gates":gates,"camp":camp!=null,"milestone":camp.milestone(Construction.ERA_ORDER) if camp!=null else "","lat":lat,"lon":lon,"day":construction.current_day() if ready else 0,"techs":current_techs().duplicate(),"era":current_era(),"quota_enabled":ready and district==null and quotas!=null,"quota_rules":quotas.configuration() if ready and district==null and quotas!=null else {},"quota_boundary":synchronized(construction.current_day()) if ready else false}
 
 func _base_synchronized(day:int)->bool:
 	return ready and construction.current_day()==day and not construction.pending_work() and not production.is_tick_pending() and (loose==null or (loose.clock==day and not loose.pending)) and water_service!=null and water_service.clock==day and not water_service.pending and (cultivation==null or cultivation.synchronized(day))
 
 func synchronized(day:int)->bool:
-	return _base_synchronized(day) and (quotas==null or quotas.settled(day))
+	return _base_synchronized(day) and (research==null or camp==null or research.last_day==day) and (quotas==null or quotas.settled(day))
+
+func research_view()->Dictionary:
+	return research.view(construction,camp.rank,camp.residents.size()) if research!=null and camp!=null and ready else {}
+
+func _research_day(day:int)->void:
+	if research!=null and camp!=null and _base_synchronized(day):research.advance_day(day,construction,camp.residents.size())
 
 func quota_view()->Array[Dictionary]:
 	return quotas.view() if quotas!=null and district==null and synchronized(construction.current_day()) else []
@@ -260,6 +276,8 @@ func advance(day:int,budget:int=48)->Dictionary:
 	if day<construction.current_day():return {"ok":false,"reason":"Invalid calendar target"}
 	if synchronized(day):return {"ok":true,"day":day,"pending":false}
 	var current:int=construction.current_day()
+	_research_day(current)
+	if synchronized(day):return {"ok":true,"day":day,"pending":false}
 	# Finish an interrupted repeat pass before the next production day; it
 	# consumes the same caller-owned budget and cannot re-run earlier rows.
 	if _base_synchronized(current) and quotas!=null and not quotas.settled(current):
@@ -291,6 +309,7 @@ func advance(day:int,budget:int=48)->Dictionary:
 		var q:Dictionary=cultivation.advance_budget(step_day,budget-used)
 		used+=int(q.work);r["work"]=used
 		if not q.complete:r["pending"]=true;return r
+	_research_day(step_day)
 	if _base_synchronized(step_day) and quotas!=null and not quotas.settled(step_day) and budget-used>0:
 		var daily:Dictionary=quotas.advance(step_day,budget-used)
 		if not daily.ok:return daily
@@ -354,6 +373,15 @@ func command_local_cache(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)
 func command(raw:Dictionary,expected_day:int)->Dictionary:
 	if not synchronized(expected_day):return {"ok":false,"reason":"Wait for the game calendar to settle"}
 	if raw.get("api")!=1:return {"ok":false,"reason":"Unsupported command version"}
+	if raw.get("action")=="research_unlock":
+		if research==null or camp==null or not raw.get("research_id") is String:return {"ok":false,"reason":"Research unavailable"}
+		var result:Dictionary=research.buy(raw.research_id,camp.rank,expected_day)
+		if result.ok:_refresh_age()
+		return result
+	if research!=null and raw.get("action") in ["place","redevelop_housing_appearance"]:
+		var definition_id:String=str(raw.get("definition_id",raw.get("target_definition_id","")))
+		var lock:String=research.locked_building(definition_id)
+		if not lock.is_empty():return {"ok":false,"reason":"Research required: "+lock}
 	if raw.get("action")=="plan_route_strip":
 		if _site_read_guard.is_valid() and not bool(_site_read_guard.call()):return {"ok":false,"reason":"Wait for the authoritative world boundary"}
 		return RouteStrip.submit(self,raw,expected_day)
@@ -393,7 +421,9 @@ func snapshot(ecology)->Dictionary:
 		data["schema"]=QUOTA_SCHEMA;data["quotas"]=quotas.snapshot()
 	var observations:Dictionary=wildlife_observations.snapshot()
 	if not observations.is_empty():data["wildlife_observations"]=observations
-	if camp!=null:data["camp"]=camp.snapshot()
+	if camp!=null:
+		data["camp"]=camp.snapshot()
+		if research!=null:data["research"]=research.snapshot()
 	if district!=null:
 		data["district"]=district.checkpoint()
 		if data.district.is_empty():return {}
@@ -770,6 +800,13 @@ func _restore_validated(data:Dictionary)->Dictionary:
 			if not virtual_ledger.restore(view.virtual_region_state) or virtual_ledger.seed!=world.world_seed or virtual_ledger.region_count!=int(world.side_length_m)/coords.REGION_M:return {}
 			if not data.get("ecology") is Dictionary or not _whole(data.ecology.get("tick"),0,MAX_GAME_DAY*Ecology.DAY_TICKS):return {}
 			if virtual_ledger.day!=int(data.ecology.tick)/Ecology.DAY_TICKS:return {}
+			if view.has("city_journal") or view.has("city_calendar_credit"):
+				if world.virtual_contract()!=coords.CONTRACT:return {}
+				var journal=preload("res://game/scripts/settlement_event_journal.gd")
+				var calendar=preload("res://game/scripts/settlement_calendar.gd")
+				var credit:Variant=view.get("city_calendar_credit")
+				if not (credit is int or credit is float) or not is_finite(float(credit)) or float(credit)<0.0 or float(credit)>calendar.CREDIT_LIMIT:return {}
+				if not journal.valid_snapshot(view.get("city_journal"),virtual_ledger.day):return {}
 		elif float(view.zoom)>600:return {}
 	if not _ecology_shape_ok(data.ecology):return {}
 	var next_stock=Production.new(catalog)
@@ -800,7 +837,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 		for record in next_construction.list_instances(true):
 			var def:Dictionary=next_construction.definition(record.definition_id)
 			var age:=Construction.ERA_ORDER.find(record.construction_era)
-			if age>next_camp.rank or age<Construction.ERA_ORDER.find(Camp.required(def,Construction.ERA_ORDER)) or record.created_day<Camp.DAYS[age]:return {}
+			if age>next_camp.rank or age<Construction.ERA_ORDER.find(Camp.required(def,Construction.ERA_ORDER,world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2")) or record.created_day<Camp.DAYS[age]:return {}
 			if world.distance_m(record.lat,record.lon,next_camp.point[0],next_camp.point[1])<next_construction._radius(def)+1.5:return {}
 	else:
 		for record in next_construction.list_instances(true):
@@ -828,7 +865,14 @@ func _restore_validated(data:Dictionary)->Dictionary:
 	var next_cultivation=Cultivation.new(world,next_stock,next_construction,next_water)
 	if not next_cultivation.restore(data.get("cultivation",{}),int(next_construction.current_day()),data.production,int(next_water.clock)):return {}
 	if not _cross_owner_valid(data,next_water.snapshot(),next_cultivation):return {}
-	var next_quota=Quota.new(next_construction,next_stock,next_camp.skills if next_camp!=null else TECHS,next_camp.era if next_camp!=null else ERA)
+	var next_research=null
+	if world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2" and not _development_fixture:
+		next_research=Research.new();next_research.bind(next_construction,catalog,TECHS)
+		if next_camp!=null and not next_research.restore(data.get("research"),next_construction.current_day(),next_camp.rank,next_camp.skills):return {}
+		if next_camp==null and data.has("research"):return {}
+	elif data.has("research"):return {}
+	var next_techs:Array=next_research.techs() if next_research!=null else (next_camp.skills if next_camp!=null else TECHS)
+	var next_quota=Quota.new(next_construction,next_stock,next_techs,next_camp.era if next_camp!=null else ERA)
 	var base_settled:bool=not next_construction.pending_work() and not next_stock.is_tick_pending() and next_loose.clock==next_construction.current_day() and not next_loose.pending and next_water.clock==next_construction.current_day() and not next_water.pending and next_cultivation.synchronized(next_construction.current_day())
 	if not next_quota.restore(data.get("quotas",{}),base_settled):return {}
 	var observations=WildlifeObservations.new()
@@ -840,7 +884,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 		next_district=preload("res://game/scripts/originai_workforce.gd").new()
 		if not next_district.restore(next_construction,world,data.district,true):return {}
 		if not next_construction.follow_calendar(next_district):return {}
-	return {"camp":next_camp,"wildlife_observations":observations,"district":next_district,"production":next_stock,"construction":next_construction,"plants":next_plants,"ecology":next_ecology,"gathering":next_gather,"gather_serial":int(serial),"loose":next_loose,"loose_serial":int(lserial),"water_service":next_water,"cultivation":next_cultivation,"quotas":next_quota,"view":view.duplicate(true)}
+	return {"camp":next_camp,"research":next_research,"wildlife_observations":observations,"district":next_district,"production":next_stock,"construction":next_construction,"plants":next_plants,"ecology":next_ecology,"gathering":next_gather,"gather_serial":int(serial),"loose":next_loose,"loose_serial":int(lserial),"water_service":next_water,"cultivation":next_cultivation,"quotas":next_quota,"view":view.duplicate(true)}
 
 func load_snapshot(data:Dictionary)->Dictionary:
 	var validated:=_restore_validated(data)
@@ -851,7 +895,7 @@ func load_snapshot(data:Dictionary)->Dictionary:
 func _apply_restored(validated:Dictionary,generation:String)->Dictionary:
 	production=validated.production;construction=validated.construction;gathering=validated.gathering;gather_serial=validated.gather_serial;loose=validated.loose;loose_serial=validated.loose_serial;water_service=validated.water_service;cultivation=validated.cultivation;quotas=validated.quotas
 	district=validated.get("district")
-	camp=validated.get("camp")
+	camp=validated.get("camp");research=validated.get("research")
 	wildlife_observations=validated.wildlife_observations
 	# The candidate owner/calendar pair was already validated and bound during restore.
 	# Do not retroactively invalidate valid historical buildings. Rebind only new placement assessment.

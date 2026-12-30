@@ -137,13 +137,14 @@ func _select(index:int)->void:
 			if row.get("watered_tomorrow",false):details.text+="\nAlready watered for tomorrow only."
 			elif irrigation_supported and row.get("hand_irrigation_eligible",false):details.text+="\nOwned basin rainwater may help tomorrow only if moisture is limiting and weather otherwise suitable."
 	else:details.text="Planted day %d • First crop day %d\nLast harvest day %d\n%s"%[row.planted_day,row.mature_day,int(row.window_end)-1,"%d days remaining"%int(row.days_remaining) if row.state=="growing" else str(row.state).capitalize()]
+	if not str(row.get("harvest_season","")).is_empty():details.text+="\nHarvest season: "+str(row.harvest_season)+" • opens day "+str(row.get("harvest_start",-1)) if int(row.get("harvest_start",-1))>=0 else "\nHarvest season: "+str(row.harvest_season)
 	harvest_button.disabled=not boundary_ready or row.state!="ready"
 	irrigation_button.disabled=not boundary_ready or not irrigation_supported or raw_rainwater<1 or not row.get("hand_irrigation_eligible",false) or row.state!="growing" or bool(row.get("watered_tomorrow",false))
 
 func _select_crop(index:int)->void:
 	if index<0 or index>=crop_options.size():plant_button.disabled=true;return
 	var crop:Dictionary=crop_options[index];selected_asset=crop.asset
-	plant_button.disabled=not crop_ready or int(crop.available)<1
+	plant_button.disabled=not crop_ready or int(crop.available)<1 or not bool(crop.get("season_allowed",true))
 	plant_button.text="Plant owned %s here • %d available"%[str(crop.get("input_name",crop.name)).to_lower(),int(crop.available)]
 	if crop.get("processed_seed",false):
 		overview.text="%s: consumes one owned exact %s, recovered through the verified Forest Fruit and Nut Gathering Hut seed-only recipe. %d suitable in-game days and a finite %d-unit first raw stock harvest within %d days of maturity. No instant growth, separate seed grant, food safety claim or Neolithic unlock."%[crop.name,crop.input_name,crop.growth,crop.yield,crop.window]
@@ -152,6 +153,9 @@ func _select_crop(index:int)->void:
 	elif crop.suitable_days:
 		overview.text="%s: consumes one owned whole raw fruit as an abstract game propagule. %d suitable in-game days, pausing for winter or poor natural moisture; one finite %d-unit first harvest within %d days of maturity. No separate seed grant or Neolithic farm unlock."%[crop.name,crop.growth,crop.yield,crop.window]
 	else:overview.text="Gather an actual raw hazelnut from wild hazel; plant on suitable clear woodland ground. Original orchard trial: first crop in 730 in-game days, 18 stock units, collect within 365 days. One harvest only."
+
+	if crop.has("sow_season"):
+		overview.text+="\nPlant: "+str(crop.sow_season)+" • Harvest: "+str(crop.harvest_season)+("\nSuitable calendar season (site/weather still apply)." if crop.season_allowed else "\nOut of planting season.")
 
 func _act(command:Dictionary)->void:
 	var result:Dictionary=dispatch.call(command) if dispatch.is_valid() else {"ok":false,"reason":"No current world"}
