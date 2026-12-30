@@ -3,7 +3,7 @@ name: OriginFall Android V1 core export
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, fix/live-placement-tile-quote]
     paths:
       - '.github/workflows/android-v1-preview.yml'
       - 'world_generation/game/**'
@@ -24,12 +24,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: originfall-v1-android-main
+  group: originfall-v1-android-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/fix/live-placement-tile-quote'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -127,6 +127,7 @@ jobs:
       - name: Reproduce every approved V1 geometry derivative
         run: |
           set -euo pipefail
+          "$V1_PYTHON" world_generation/tools/test_android_catalog_receipts.py 2>&1 | tee "$RUNNER_TEMP/v1-reports/catalog-receipt-unit.log"
           "$V1_PYTHON" world_generation/tools/test_v1_texture_pipeline.py 2>&1 | tee "$RUNNER_TEMP/v1-reports/texture-pipeline-unit.log"
           "$V1_PYTHON" world_generation/tools/compact_city_stock_icons.py --check 2>&1 | tee "$RUNNER_TEMP/v1-reports/compacted-icon-pixels.log"
           "$V1_PYTHON" world_generation/tools/test_v7_fauna_stage.py 2>&1 | tee "$RUNNER_TEMP/v1-reports/fauna7-stage-unit.log"
@@ -320,6 +321,7 @@ jobs:
             rel="${spec%%:*}"; marker="${spec#*:}"; label="$(basename "$rel" .gd)"
             run_contract "$rel" "$marker" "$label" "$GODOT_BIN" --headless
           done
+          python3 world_generation/tools/test_android_catalog_receipts.py --godot-log "$reports/verify_preview_map_probe_host.log" | tee "$reports/catalog-wire.log"
           python3 world_generation/tools/run_preview_measured.py --log "$reports/v1-async-menu.log" --report "$reports/v1-async-menu-metrics.json" --timeout 900 -- "$GODOT_BIN" --headless --path "$stage" --script res://game/tests/verify_async_world_menu.gd
           grep -E '^ASYNC_WORLD_MENU .*failed=0( |$)' "$reports/v1-async-menu.log"
           if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$reports/v1-async-menu.log"; then exit 1; fi
@@ -397,7 +399,7 @@ jobs:
           if-no-files-found: error
 
   runtime:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/fix/live-placement-tile-quote'
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 60

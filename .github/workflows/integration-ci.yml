@@ -3,7 +3,7 @@ name: OriginFall integration CI
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, fix/live-placement-tile-quote]
     paths:
       - '.github/workflows/integration-ci.yml'
       - 'world_generation/**/*.gd'
@@ -15,7 +15,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: originfall-integration-main
+  group: originfall-integration-${{ github.ref }}
   cancel-in-progress: true
 
 env:

@@ -254,7 +254,7 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 		if preload("res://game/scripts/livestock_plot_catalog.gd").is_plot(asset_id):
 			req["tile_footprint"]="%d × %d to 200 × 200 tiles; drag to size"%[preload("res://game/scripts/livestock_plot_catalog.gd").minimum(asset_id),preload("res://game/scripts/livestock_plot_catalog.gd").minimum(asset_id)]
 			p["status"]="Buildable variable enclosure: actual site, stock, crew and research rules apply."
-			p["use"]="Crop field: owned seeds, seasonal conditions and citizen work required." if preload("res://game/scripts/livestock_plot_catalog.gd").is_farm(asset_id) else "Sized livestock infrastructure. Geometric capacity only; animal assignment and production are not implemented by this blueprint."
+			p["use"]="Crop field: owned seeds, seasonal conditions and citizen work required." if preload("res://game/scripts/livestock_plot_catalog.gd").is_farm(asset_id) else "Managed livestock enclosure. Completed plots accept captured compatible animals up to the tile-area capacity. Finite grazing, owned feed/water and idle citizen keepers support breeding, welfare and species-specific goods; empty pens have no output."
 			p["acquire"]="Build → Food. Hold and drag terrain, review site, confirm construction."
 	# Archive designs with documented dimensions get a reference footprint;
 	# no new gameplay authorization or guessed dimensions.
@@ -263,6 +263,11 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 		if regex.compile("(?i)footprint\\s+([0-9]+(?:\\.[0-9]+)?)\\s*[×x]\\s*([0-9]+(?:\\.[0-9]+)?)\\s*m")==OK:
 			var match_size:=regex.search(str(p.get("description","")))
 			if match_size!=null:p["reference_tile_footprint"]="%d × %d tiles (design reference only)"%[ceili(match_size.get_string(1).to_float()),ceili(match_size.get_string(2).to_float())]
+	if p.gameplay_connection.get("kind")=="reference" and p.has("construction_requirements"):
+		p["construction_reference_only"]=true
+		p["status"]="Reference only. Historical dimensions and cost estimate; no operational build action."
+		p["use"]=str(p.gameplay_connection.reason)+" Design intent (not operational): "+str(p.get("use",""))
+		p["acquire"]="Browse as a design reference; not available for new construction in this city menu."
 	if asset_id.begins_with("BLD-") and not p.has("construction_requirements"):
 		p["construction_reference_only"]=true
 	return p

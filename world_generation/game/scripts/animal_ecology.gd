@@ -52,6 +52,8 @@ var active:Dictionary={}
 var occupants:Dictionary={}
 var managed_receipts:Dictionary={}
 var managed_feed:Dictionary={}
+const Husbandry=preload("res://game/scripts/managed_livestock.gd")
+var husbandry=Husbandry.new()
 var tick:=0
 var cursor:=0
 var pending:Array=[]
@@ -91,6 +93,7 @@ func _empty_care_totals()->Dictionary:
 
 func initialize(w,plant_engine=null,life_engine=null,synthetic:bool=false)->bool:
 	hunting_state=CitizenHunting.empty_state()
+	husbandry=Husbandry.new()
 	v1_roster_digest="";_v1_spawn_ids={};_v1_allowed_models={}
 	world=w;plants=plant_engine;lifecycle=life_engine if life_engine!=null else LifecycleModule.new();test_mode=synthetic
 	var data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/animal_species.json"))
@@ -135,8 +138,21 @@ func _search_model(id:String)->bool:
 func _v1_model_allowed(id:String)->bool:
 	return v1_roster_digest.is_empty() or _v1_allowed_models.has(id)
 
+# All validated managed juvenile dependencies are staged alongside their
+# search-only adults. Never extend native spawns/roster digests.
+func _search_lifecycle_model(id:String)->bool:
+	if _search_model(id):return true
+	if id.begins_with("JUV-PAN-"):
+		# Checked dedicated variants are in the juvenile overlay/lifecycle
+		# registry, not the base taxon map or native spawn roster.
+		var adult:=id.trim_prefix("JUV-")
+		return _search_model(adult) and juvenile_assets.get(adult,{}).get("id")==id
+	return AnimalSites.enabled(world) and id.begins_with("PAN-") and profiles.has(id) and profiles[id].get("management")=="managed" and profiles[id].get("model_stage")=="juvenile"
+
 func _v1_actor_allowed(a:Dictionary)->bool:
-	if str(a.get("owner","")).begins_with("stray:SEED:") and _search_model(str(a.get("species_id",""))) and _search_model(str(a.get("model_id",""))):return true
+	var visual:=str(a.get("model_id",""))
+	var taxon:=visual.trim_prefix("JUV-")
+	if str(a.get("owner","")).begins_with("stray:SEED:") and _search_model(str(a.get("species_id",""))) and _search_lifecycle_model(visual) and profiles[a.species_id].species_key==profiles.get(taxon,{}).get("species_key",""):return true
 	return _v1_model_allowed(str(a.get("species_id",""))) and _v1_model_allowed(str(a.get("model_id","")))
 
 func v1_fauna_policy()->Dictionary:
@@ -580,11 +596,13 @@ func _new_actor(id:String,pr:Dictionary,lat:float,lon:float,owner:String,rng:Ran
 
 func _add_actor(a:Dictionary)->void:
 	entities[a.id]=a
+	husbandry.add_actor(a)
 	if not occupants.has(a.tile):occupants[a.tile]={}
 	occupants[a.tile][a.id]=true
 
 func _reindex()->void:
 	occupants.clear()
+	husbandry.reindex(entities)
 	for id in entities:
 		var a:Dictionary=entities[id]
 		if not occupants.has(a.tile):occupants[a.tile]={}
@@ -652,7 +670,8 @@ func _move(a:Dictionary,pr:Dictionary,bearing:float,fast:bool,action:String,max_
 		var p:Array=world.geodesic(a.lat,a.lon,dist*sin(b),dist*cos(b))
 		var mid:Array=world.geodesic(a.lat,a.lon,dist*.5*sin(b),dist*.5*cos(b))
 		if not _domain_ok(pr,world.sample(p[0],p[1],180+tick/DAY_TICKS)) or not _domain_ok(pr,world.sample(mid[0],mid[1],180+tick/DAY_TICKS)):continue
-		if str(a.owner).begins_with("stray:SEED:") and world.distance_m(a.home_lat,a.home_lon,p[0],p[1])>4.0:continue
+		if not husbandry.contains_destination(a,p[0],p[1],world):continue
+		if str(a.owner).begins_with("stray:SEED:") and husbandry.pen_for(a.owner).is_empty() and world.distance_m(a.home_lat,a.home_lon,p[0],p[1])>4.0:continue
 		var next:=_tile_key(p[0],p[1])
 		if next!=a.tile:
 			# Moving across an unmaterialized boundary reveals that patch's
@@ -680,6 +699,7 @@ func _prey_ok(p:Dictionary,q:Dictionary,a:Dictionary,b:Dictionary)->bool:
 func _kill(a:Dictionary,reason:String)->void:
 	if not a.alive:return
 	a.alive=false;a.health=0;a.action="dead";a.goal_id=""
+	husbandry.remove_actor(a)
 	_resolve_hand_feed(a.id,"lost",_feed_time())
 	a.carcass_created=_carcass_capacity(a)
 	a.carcass_remaining=a.carcass_created;a.carcass_consumed=0;a.death_reason=reason
@@ -874,6 +894,10 @@ func _carcass_access(a:Dictionary,pr:Dictionary,b:Dictionary,q:Dictionary)->bool
 
 func _feed(a:Dictionary,pr:Dictionary,near:Array)->bool:
 	if _consume_hand_feed(a):return true
+	if not husbandry.pen_for(a.owner).is_empty():
+		if husbandry.consume_food(a,fast_day if fast_day>0 else tick/DAY_TICKS+1):
+			event_counts.feeding+=1;return true
+		return false
 	if a.owner!="" and managed_feed.get(a.owner,0)>0:
 		# Existing managed receipt owns one finite ration at the actor's
 		# persisted home anchor, not a carried/teleporting food supply.
@@ -923,6 +947,10 @@ func _feed(a:Dictionary,pr:Dictionary,near:Array)->bool:
 	return false
 
 func _drink(a:Dictionary,pr:Dictionary,s:Dictionary)->bool:
+	if not husbandry.pen_for(a.owner).is_empty():
+		if husbandry.consume_water(a,fast_day if fast_day>0 else tick/DAY_TICKS+1):
+			event_counts.drinking+=1;return true
+		return false
 	if pr.domain in ["marine","freshwater"]:
 		a.thirst=maxi(0,a.thirst-30);return false
 	if s.water in ["river","freshwater lake","oasis pool"] or s.get("freshwater_distance_m",INF)<5:
@@ -1081,6 +1109,7 @@ func _life_input(actor:Dictionary)->Dictionary:
 	x.available_food=float(1000-actor.hunger)/10.0
 	x.available_water=float(1000-actor.thirst)/10.0
 	x.cell_key=actor.tile
+	husbandry.life_input(actor,x)
 	return x
 
 func _apply_life(a:Dictionary,out:Dictionary)->void:
@@ -1091,10 +1120,11 @@ func _lifecycle_update(a:Dictionary,pr:Dictionary,day:int)->void:
 	var previous_day:int=int(a.get("lifecycle",{}).get("last_updated_day",day))
 	var actor:=_life_input(a)
 	var partner:Dictionary={}
-	for row in _nearby(a,60):
-		var other:Dictionary=_life_input(entities[row.id])
-		if lifecycle.eligible_pair(actor,other,pr,day):
-			partner=other;break
+	if husbandry.free_birth_slots(a)>0:
+		for row in _nearby(a,60):
+			var other:Dictionary=_life_input(entities[row.id])
+			if lifecycle.eligible_pair(actor,other,pr,day):
+				partner=other;break
 	var result:Dictionary=lifecycle.daily_update(actor,pr,day,partner)
 	if not result.get("ok",false):return
 	_apply_life(a,result.actor)
@@ -1109,7 +1139,17 @@ func _commit_birth(parent:Dictionary,pr:Dictionary,proposal:Dictionary,day:int)-
 	if not parent.alive:return false
 	var event_id:String=proposal.get("event_id","")
 	var children:Array=proposal.get("offspring",[])
-	if event_id.is_empty() or birth_events.has(event_id) or children.is_empty() or children.size()>6 or entities.size()+children.size()>MAX_ENTITIES:return false
+	if event_id.is_empty() or birth_events.has(event_id) or children.is_empty() or children.size()>6:return false
+	var assigned:=not husbandry.pen_for(parent.owner).is_empty()
+	if assigned:
+		# Use the original real admission receipt and finite geometric slots.
+		# A capacity-limited clutch/litter may admit only its supported prefix.
+		var limit:=mini(husbandry.free_birth_slots(parent),MAX_ENTITIES-entities.size())
+		if limit<=0:
+			var refused:Dictionary=lifecycle.acknowledge_birth(parent,event_id,0,day)
+			_apply_life(parent,refused);return false
+		children=children.slice(0,mini(limit,children.size()))
+	elif entities.size()+children.size()>MAX_ENTITIES:return false
 	var food:=ceili(float(proposal.get("birth_food_cost",0))*10)
 	var water:=ceili(float(proposal.get("birth_water_cost",0))*10)
 	if parent.hunger+food>1000 or parent.thirst+water>1000:return false
@@ -1117,7 +1157,9 @@ func _commit_birth(parent:Dictionary,pr:Dictionary,proposal:Dictionary,day:int)-
 	for i in range(children.size()):
 		var spec:Dictionary=children[i]
 		var canonical:String=spec.get("species_id",pr.id)
-		if not profiles.has(canonical) or profiles[canonical].species_key!=parent.species_key or not _v1_model_allowed(canonical) or not _v1_model_allowed(str(spec.get("model_id",""))):return false
+		var model:=str(spec.get("model_id",""))
+		if not profiles.has(canonical) or profiles[canonical].species_key!=parent.species_key:return false
+		if not (_v1_model_allowed(canonical) and _v1_model_allowed(model)) and not (assigned and _search_model(canonical) and _search_lifecycle_model(model)):return false
 		var id:="B:%s:%s:%d"%[world.world_seed,event_id,i]
 		if owns_entity(id):return false
 		var rng:=RandomNumberGenerator.new();rng.seed=_hash(id)
@@ -1175,6 +1217,18 @@ func animal_discovery_site(lat:float,lon:float)->Dictionary:
 	if not profiles.has(model) or profiles[model].management!="managed":return {}
 	return {"receipt":receipt,"model":model,"lat":pt[0],"lon":pt[1]}
 
+func discovery_for_receipt(receipt:String)->Dictionary:
+	if not AnimalSites.enabled(world):return {}
+	var parts:=receipt.split(":")
+	if parts.size()!=5 or parts[0]!="stray" or parts[1]!="SEED" or parts[2]!=str(world.world_seed) or not parts[3].is_valid_int() or not parts[4].is_valid_int():return {}
+	var x:=int(parts[3]);var z:=int(parts[4])
+	var edge:float=world.side_length_m-.5
+	if x<0 or z<0 or x*AnimalSites.CELL_M>=world.side_length_m or z*AnimalSites.CELL_M>=world.side_length_m:return {}
+	var point:Array=world.from_global_meters(minf(edge,(x+.5)*AnimalSites.CELL_M),minf(edge,(z+.5)*AnimalSites.CELL_M))
+	if point.size()!=2:return {}
+	var site:=animal_discovery_site(point[0],point[1])
+	return site if site.get("receipt") == receipt else {}
+
 func search_wilderness_animals(lat:float,lon:float,day:int,construction)->Dictionary:
 	if AnimalSites.cell_id(world,lat,lon).is_empty() or not AnimalSites.accessible(world,lat,lon,day):
 		return {"ok":false,"reason":"Search dry wilderness in clear weather."}
@@ -1199,13 +1253,15 @@ func search_wilderness_animals(lat:float,lon:float,day:int,construction)->Dictio
 	return {"ok":not seen.is_empty(),"reason":"\n".join(seen),"animal_id":discovered,"sightings":sightings}
 
 func pasture_count(record:Dictionary)->int:
-	var total:=0
+	var total:=husbandry.count(str(record.get("id","")))
 	for hit in _nearby({"id":"","lat":record.lat,"lon":record.lon},5.0):
 		var actor:Dictionary=entities[hit.id]
-		if actor.alive and str(actor.owner).begins_with("stray:SEED:") and world.distance_m(record.lat,record.lon,actor.home_lat,actor.home_lon)<0.05:total+=1
+		if actor.alive and str(actor.owner).begins_with("stray:SEED:") and husbandry.pen_for(actor.owner).is_empty() and world.distance_m(record.lat,record.lon,actor.home_lat,actor.home_lon)<0.05:total+=1
 	return total
 
-func admit_managed(receipt:String,model_id:String,lat:float,lon:float,count:int,feed_units:int)->Array[String]:
+func pasture_view(record:Dictionary)->Dictionary:return husbandry.view(record,self)
+
+func admit_managed(receipt:String,model_id:String,lat:float,lon:float,count:int,feed_units:int,pen:Dictionary={})->Array[String]:
 	# Explicit validated adapter boundary for future husbandry. Every domestic
 	# animal requires a unique receipt, including seeded wilderness finds.
 	var result:Array[String]=[]
@@ -1213,9 +1269,18 @@ func admit_managed(receipt:String,model_id:String,lat:float,lon:float,count:int,
 	if not _valid_geo(lat,lon) or managed_counter>MAX_MANAGED_VALUE-count:return result
 	var p:Dictionary=profiles[model_id]
 	if p.management!="managed" or entities.size()+count>MAX_ENTITIES:return result
+	if not pen.is_empty():
+		var source:=discovery_for_receipt(receipt)
+		if source.get("model")!=model_id or count!=1 or feed_units!=0 or world.distance_m(lat,lon,pen.get("lat",INF),pen.get("lon",INF))>.05 or not husbandry.can_assign(pen,p.species_key,receipt,count):return result
 	if not _domain_ok(p,world.sample(lat,lon,180),true) or not _ensure_patch(tile(lat,lon),false):return result
 	for i in range(count):
 		if owns_entity("M:%s:%d"%[world.world_seed,managed_counter+i+1]) or owns_entity("T:%s:%d"%[world.world_seed,managed_counter+i+1]):return result
+	if not pen.is_empty():
+		if not husbandry.assign(pen,p.species_key,receipt,count):return result
+		# Delivery occurs during the current completed-day transaction. If
+		# a save interrupts that first shift before provisioning, the prior
+		# livestock boundary still agrees with the research/workshop clock.
+		if husbandry.last_day<0:husbandry.last_day=maxi(-1,tick/DAY_TICKS-1)
 	managed_receipts[receipt]=true;managed_feed[receipt]=feed_units
 	for i in range(count):
 		managed_counter+=1
@@ -1400,6 +1465,8 @@ func snapshot(include_precision:bool=true)->Dictionary:
 	if not hand_feed_receipts.is_empty():result["hand_feed_schema"]=1;result["hand_feed_receipts"]=hand_feed_receipts.duplicate(true)
 	if not carcass_claims.is_empty():result["carcass_claim_version"]=1;result["carcass_claims"]=carcass_claims.duplicate(true)
 	if int(hunting_state.last_day)>0:result["citizen_hunting"]=hunting_state.duplicate(true)
+	var managed_state:Dictionary=husbandry.snapshot()
+	if not managed_state.is_empty():result["managed_livestock"]=managed_state
 	return result
 
 func _canonical(value):
@@ -1699,7 +1766,19 @@ func restore(data:Dictionary)->bool:
 	var exact_entities:Dictionary=data.entities.duplicate(true)
 	var exact_fraction:Variant=_decode_precision(data,exact_entities)
 	if exact_fraction==null:return false
+	var next_husbandry=Husbandry.new()
+	if not next_husbandry.restore(data.get("managed_livestock",{}),data.managed_receipts,exact_entities,next_archive,int(data.tick)/DAY_TICKS):return false
+	var species_by_receipt:Dictionary={}
+	for receipt in next_husbandry.assignments:
+		var source:=discovery_for_receipt(receipt)
+		var pen_id:String=next_husbandry.assignments[receipt]
+		var pen:Dictionary=next_husbandry.pens[pen_id]
+		if source.is_empty() or not Husbandry.Plots.supports_species(pen.definition_id,profiles[source.model].species_key):return false
+		species_by_receipt[receipt]=profiles[source.model].species_key
+	for actor in exact_entities.values():
+		if species_by_receipt.has(actor.owner) and actor.species_key!=species_by_receipt[actor.owner]:return false
 	if plants!=null and not plants.restore(data.get("plants",{})):return false
+	husbandry=next_husbandry
 	archive=next_archive
 	shed_stock=next_shed
 	carcass_claims=data.get("carcass_claims",{}).duplicate(true)
@@ -1741,6 +1820,7 @@ func fell_tree(id:String)->int:
 	return units
 
 func _move_daily(a:Dictionary,pr:Dictionary,lat:float,lon:float)->bool:
+	if not husbandry.contains_destination(a,lat,lon,world):return false
 	# Coarse elapsed-day travel is bounded by actual distance and domain.
 	# This is not a render teleport or a detailed 4-second movement action.
 	var distance:float=world.distance_m(a.lat,a.lon,lat,lon)
@@ -1766,6 +1846,20 @@ func _daily_actor(a:Dictionary)->void:
 	if pr.domain not in ["marine","freshwater"]:a.thirst=mini(1000,int(a.thirst)+roundi(rates.y*fast_fraction))
 	else:a.thirst=0
 	a.action="idle";a.goal_id="";a.last_action_tick=tick
+	if not husbandry.pen_for(a.owner).is_empty():
+		# Managed pens have one finite day ration/forage ledger. No silent
+		# unbounded wild forage or drinking excursion outside the fence.
+		if world.distance_m(a.lat,a.lon,a.home_lat,a.home_lon)>4.0:_move_daily(a,pr,a.home_lat,a.home_lon)
+		if a.hunger>=220:_consume_hand_feed(a)
+		if husbandry.consume_food(a,fast_day):event_counts.feeding+=1
+		if husbandry.consume_water(a,fast_day):event_counts.drinking+=1
+		a.fatigue=maxi(0,int(a.fatigue)-450)
+		if a.hunger>=1000 or a.thirst>=1000:a.health=maxi(0,int(a.health)-100)
+		else:a.health=mini(1000,int(a.health)+8)
+		if a.health<=0:_kill(a,"daily deprivation");return
+		_lifecycle_update(a,pr,fast_day)
+		if a.alive and a.action=="idle":a.action="rest"
+		return
 	var cared:=_try_nurse(a,pr,fast_day,fast_day*4+3,true)
 	var nursed:bool=cared and a.action=="nurse"
 	# An elapsed day permits at most eight local feeding opportunities, using

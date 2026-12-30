@@ -386,12 +386,12 @@ func _refresh_research()->void:
 	_research_next_offset=int(state.get("next_offset",-1));var total:=int(state.get("total",0))
 	_research_page.text="%d–%d/%d"%[mini(_research_offset+1,total),mini(_research_offset+_research_rows.size(),total),total]
 	_research_prev.disabled=_research_offset==0;_research_next.disabled=_research_next_offset<0
-	_research_filter.tooltip_text="%d active research families · %d purpose branches"%[int(state.get("node_count",0)),int(state.get("branch_count",0))]
+	_research_filter.tooltip_text="%d catalog research families · %d purpose branches"%[int(state.get("node_count",0)),int(state.get("branch_count",0))]
 	_research_list.clear()
 	var index:=-1
 	for i in _research_rows.size():
 		var row:Dictionary=_research_rows[i]
-		var status:="Researched" if row.unlocked else ("Ready • %d RP"%int(row.cost) if row.ready else "%d RP"%int(row.cost))
+		var status:="Researched" if row.unlocked else ("Reference only" if row.get("playability")=="reference_only" else ("Ready • %d RP"%int(row.cost) if row.ready else "%d RP"%int(row.cost)))
 		_research_list.add_item(str(row.name)+" • "+status)
 		if row.id==_research_selection:index=i
 	if index<0 and not _research_rows.is_empty():index=0
@@ -409,23 +409,26 @@ func _describe_research()->void:
 		if row.unlocked:lines.append("Paid %d RP%s"%[int(row.get("paid_cost",row.cost))," (legacy cost retained)" if row.get("legacy_cost_preserved",false) else ""])
 		else:lines.append("Cost: %d RP"%int(row.cost))
 		if not _research_summary.is_empty():lines.append(_research_summary)
-		lines.append("Unlocks "+str(row.buildings.size())+" related buildings and "+str(row.grants.size())+" knowledge prerequisites.")
+		lines.append("Unlocks "+str(row.get("playable_building_count",row.buildings.size()))+" operational building plans and "+str(row.grants.size())+" knowledge prerequisites.")
+		if row.has("playability_reason"):lines.append(str(row.playability_reason))
+		var references:int=row.buildings.size()-int(row.get("playable_building_count",row.buildings.size()))
+		if references>0:lines.append("%d additional designs are references only; researching does not make them operational."%references)
 		lines.append("Categories: "+", ".join(row.categories))
-		if not row.recipes.is_empty():lines.append(str(row.recipes.size())+" catalog recipes linked to this family.")
+		if not row.recipes.is_empty():lines.append(str(row.get("playable_recipe_count",row.recipes.size()))+" executable recipe bindings, "+str(row.recipes.size())+" catalog references.")
 		for method in row.get("methods",[]):lines.append("Method: "+str(method))
-		for building in row.buildings:lines.append("• "+str(building.name)+" ("+str(building.era)+")")
+		for building in row.buildings:lines.append("• "+str(building.name)+" ("+str(building.era)+")"+(" · Reference only" if building.get("playability")=="reference_only" else ""))
 		if not row.get("unlock_technologies",[]).is_empty():
 			lines.append("Knowledge:")
 			for technology in row.unlock_technologies:lines.append("• "+str(technology.name))
 		elif not row.grants.is_empty():lines.append("Knowledge: "+", ".join(row.grants))
 		if not row.recipes.is_empty():
 			lines.append("Related recipes:")
-			for recipe in row.recipes:lines.append("• "+str(recipe.name))
+			for recipe in row.recipes:lines.append("• "+str(recipe.name)+(" · Reference only" if recipe.get("playability")=="reference_only" else ""))
 		lines.append("\nEducation clocks • one point pool; duplicate schools do not stack. Strongest institute: +3%, +10% or +20%.\n"+_research_progress)
 		if not _research_message.is_empty():lines.append(_research_message)
 		_research_info.text="\n".join(lines)
 		_research_unlock.disabled=not bool(row.ready)
-		_research_unlock.text="Researched" if row.unlocked else "Spend %d points"%int(row.cost)
+		_research_unlock.text="Researched" if row.unlocked else ("Reference only" if row.get("playability")=="reference_only" else "Spend %d points"%int(row.cost))
 		return
 	_research_info.text="No research families available\n"+_research_summary;_research_unlock.disabled=true
 

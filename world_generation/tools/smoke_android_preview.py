@@ -70,11 +70,93 @@ def markers(lines, marker):
         except json.JSONDecodeError as exc: raise RuntimeError(f"Incomplete {marker} log JSON: {line[-220:]}") from exc
     return found
 
+CATALOG_MARKER = "ORIGINFALL_CATALOG "
+CATALOG_IDS_MARKER = "ORIGINFALL_CATALOG_IDS "
+CATALOG_ERROR_MARKER = "ORIGINFALL_CATALOG_ERROR "
+CATALOG_IDS_PER_PART = 32
+CATALOG_MAX_IDS = 100000
+CATALOG_LOG_MAX_BYTES = 950
+
+def catalog_markers(lines):
+    """Reassemble exact ordered catalog IDs only after their final summary.
+
+    A malformed/truncated JSON record, missing/duplicate/foreign part or
+    content-digest mismatch remains a hard smoke failure. An in-flight part
+    with no summary yet is not a completed observation.
+    """
+    pending = {}
+    completed = set()
+    results = []
+    last_sequence = 0
+    def checked_object(pairs):
+        result = {}
+        for key,value in pairs:
+            if key in result:
+                raise RuntimeError("Duplicate catalog JSON field")
+            result[key] = value
+        return result
+    for line in lines.splitlines():
+        if CATALOG_ERROR_MARKER in line:
+            raise RuntimeError("Game rejected a catalog receipt")
+        marker = CATALOG_IDS_MARKER if CATALOG_IDS_MARKER in line else CATALOG_MARKER if CATALOG_MARKER in line else None
+        if marker is None:
+            continue
+        payload = line.split(marker,1)[1].strip()
+        if len((marker+payload).encode("utf-8")) > CATALOG_LOG_MAX_BYTES:
+            raise RuntimeError("Overlong catalog receipt")
+        try:
+            data = json.loads(payload,object_pairs_hook=checked_object)
+        except json.JSONDecodeError as exc:
+            raise RuntimeError("Incomplete catalog receipt log JSON") from exc
+        if (not isinstance(data,dict) or type(data.get("schema")) is not int or data["schema"] != 1
+                or type(data.get("sequence")) is not int or data["sequence"] <= 0):
+            raise RuntimeError("Invalid catalog receipt schema or sequence")
+        sequence = data["sequence"]
+        if sequence in completed or sequence <= last_sequence:
+            raise RuntimeError("Repeated or reordered catalog receipt sequence")
+        if marker == CATALOG_IDS_MARKER:
+            index,parts,ids = data.get("index"),data.get("parts"),data.get("ids")
+            if (set(data) != {"schema","sequence","index","parts","ids"}
+                    or type(index) is not int or type(parts) is not int
+                    or not 0 <= index < parts <= (CATALOG_MAX_IDS+CATALOG_IDS_PER_PART-1)//CATALOG_IDS_PER_PART
+                    or not isinstance(ids,list) or not 0 < len(ids) <= CATALOG_IDS_PER_PART
+                    or any(not isinstance(i,str) or not i for i in ids)):
+                raise RuntimeError("Invalid catalog ID part")
+            if index < parts-1 and len(ids) != CATALOG_IDS_PER_PART:
+                raise RuntimeError("Short non-final catalog ID part")
+            received = pending.setdefault(sequence,{})
+            if index in received or (received and any(p["parts"] != parts for p in received.values())):
+                raise RuntimeError("Duplicate or conflicting catalog ID parts")
+            received[index] = data
+            continue
+        count,parts = data.get("ids_count"),data.get("ids_parts")
+        if (type(count) is not int or not 0 <= count <= CATALOG_MAX_IDS
+                or type(parts) is not int or parts != (count+CATALOG_IDS_PER_PART-1)//CATALOG_IDS_PER_PART
+                or not isinstance(data.get("state"),str) or "matched_ids" in data
+                or (data["state"]=="closed" and (count!=0 or "cards" in data))
+                or (data["state"]!="closed" and (type(data.get("cards")) is not int or data["cards"]!=count))
+                or not re.fullmatch(r"[a-f0-9]{64}",str(data.get("ids_sha256","")))):
+            raise RuntimeError("Invalid catalog summary")
+        received = pending.pop(sequence,{})
+        if pending:
+            raise RuntimeError("Foreign catalog receipt parts before summary")
+        if set(received) != set(range(parts)) or any(p["parts"]!=parts for p in received.values()):
+            raise RuntimeError("Incomplete or foreign catalog ID parts")
+        ids = [id for i in range(parts) for id in received[i]["ids"]]
+        signature = hashlib.sha256(json.dumps(ids,separators=(",",":"),ensure_ascii=False).encode("utf-8")).hexdigest()
+        if len(ids)!=count or len(set(ids))!=count or signature!=data["ids_sha256"]:
+            raise RuntimeError("Catalog ID count, uniqueness or digest mismatch")
+        completed.add(sequence)
+        last_sequence = sequence
+        results.append({**data,"matched_ids":ids})
+    return results
+
 def find_marker(pid_value,marker,deadline,condition=lambda data:True):
     while time.monotonic()<deadline:
         if pid()!=pid_value:raise RuntimeError(f"Preview PID {pid_value} died or changed while waiting for {marker}")
         text=logs_for_pid(pid_value)
-        for x in reversed(markers(text,marker)):
+        observations = catalog_markers(text) if marker == CATALOG_MARKER else markers(text,marker)
+        for x in reversed(observations):
             if condition(x):return x
         if re.search(r"(SCRIPT ERROR:|FATAL EXCEPTION|Fatal signal|ORIGINFALL_PREVIEW_PROBE_RESULT .*\"ok\":false)",text):
             raise RuntimeError(f"Preview runtime error before {marker}: {text[-2500:]}")
@@ -178,7 +260,7 @@ def valid_starter_roads(roads):
 
 def verify_build_catalog(process,out,camp):
     def observe(state):
-        return find_marker(process, "ORIGINFALL_CATALOG ", time.monotonic()+35,
+        return find_marker(process, CATALOG_MARKER, time.monotonic()+35,
                            lambda event: event.get("state")==state)
     tap(camp["build_button"])
     opened=observe("All")

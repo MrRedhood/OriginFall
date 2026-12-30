@@ -4,6 +4,7 @@ extends RefCounted
 ## immutable rectangle; no 40,000 generated definitions or per-tile Nodes.
 const PASTURE:="PBL-000104"
 const BARN:="PBL-000201"
+const OPERATIONAL_MIN_CONDITION:=3000
 const LIVESTOCK_IDS:=[PASTURE,BARN,"PBL-000093","PBL-000098","PBL-000099","PBL-000204"]
 const FARM_IDS:=["PBL-000115","PBL-000114","PBL-000113","PBL-000208","PBL-000209","PBL-000119"]
 const IDS:=LIVESTOCK_IDS+FARM_IDS
@@ -11,6 +12,8 @@ const FARM_KINDS:={"PBL-000115":"general","PBL-000114":"paddy","PBL-000113":"spe
 const FARM_CROPS:={"PBL-000114":["rice"],"PBL-000113":["sugarcane_stalk"],"PBL-000208":["cotton_seed"],"PBL-000209":["flax_seed"],"PBL-000119":["sunflower_seed","mustard_seed"]}
 const FARM_NAMES:={"PBL-000115":"General Crop Farm","PBL-000114":"Rice Paddy Farm","PBL-000113":"Sugarcane Farm","PBL-000208":"Cotton Farm","PBL-000209":"Flax Farm","PBL-000119":"Oilseed Farm"}
 const NAMES:={PASTURE:"Rotational Grazing Pasture",BARN:"Cattle Barn & Feed Yard","PBL-000093":"Turkey Nesting Paddock","PBL-000098":"Ostrich Paddock & Shade","PBL-000099":"Poultry Coop Pasture","PBL-000204":"Draft-Animal Care Barn"}
+const ALLOWED_SPECIES={PASTURE:["sheep","goat","cattle","horse","donkey","water_buffalo","pig","mule","emu","dog","cat"],BARN:["cattle","water_buffalo"],"PBL-000093":["turkey"],"PBL-000098":["ostrich"],"PBL-000099":["chicken","duck","muscovy_duck","goose","turkey","quail","guinea_fowl","pigeon","peafowl"],"PBL-000204":["horse","mule","donkey"]}
+static func supports_species(id:String,species:String)->bool:return species in ALLOWED_SPECIES.get(id,[])
 static func has_shelter(id:String)->bool:return id in [BARN,"PBL-000098","PBL-000099","PBL-000204"]
 static func is_plot(id:String)->bool:return id in IDS
 static func is_farm(id:String)->bool:return id in FARM_IDS

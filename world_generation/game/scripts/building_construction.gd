@@ -83,7 +83,7 @@ func resident_sites()->Array:
 
 const HOURS_PER_DAY := 8
 const MAX_ADVANCE_DAYS := 3660
-const MIN_OPERATIONAL_CONDITION := 3000
+const MIN_OPERATIONAL_CONDITION := Plots.OPERATIONAL_MIN_CONDITION
 const MAX_CONDITION := 10000
 const SAFE_NUMBER := 1000000000
 const ERA_ORDER := ["Stone Age","Neolithic","Copper Age","Bronze Age","Iron Age","Classical","Medieval","Industrial","Modern","Space Age","Far Future"]
@@ -1175,6 +1175,7 @@ func homes_in_radius(lat:float,lon:float,radius:int)->int:
 	return count
 
 var livestock_count:Callable
+var livestock_status:Callable
 func is_operational(id:String)->bool:
 	if not structurally_ready(id):return false
 	var record:Dictionary=_records[id]
@@ -1244,6 +1245,8 @@ func progress(id:String)->Dictionary:
 		if int(r.stage_index)<d.stages.size() and r.status in ["planned","building"]:result["stage_materials"]=_stage_materials(r,d,int(r.stage_index)).duplicate(true)
 	if Portable.active(r):
 		result["portable"]=portable_view(id);result["stage_name"]=["Packing","Travel","Erecting","Finished"][int(result.portable.phase)]
+	if r.definition_id in Plots.LIVESTOCK_IDS and livestock_status.is_valid():
+		result["livestock"]=livestock_status.call(r)
 	if Footpath.is_route(str(r.definition_id)):result["path_connectivity"]=path_connectivity(id)
 	return result
 

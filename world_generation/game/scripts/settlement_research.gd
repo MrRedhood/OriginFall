@@ -2,6 +2,7 @@ extends RefCounted
 ## One research ledger, one payment per technology family. Grants actual
 ## construction and recipe prerequisites; age, stock, labor and site checks
 ## remain in the workshop. No automatic technology grants from age alone.
+const Playability=preload("res://game/scripts/city_playability.gd")
 const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
@@ -11,8 +12,8 @@ const PortableCatalog=preload("res://game/scripts/city_portable_shelter_catalog.
 const Camp=preload("res://game/scripts/settler_camp.gd")
 const STARTER_SCHOOL:="BLD-000031" # historical communal hearth, open-air learning circle
 # Each level earns on one shared clock regardless of duplicate buildings.
-const SCHOOL_TIERS:={"BLD-000853":"starter","BLD-000854":"starter","BLD-000855":"starter","BLD-000873":"elementary","BLD-000874":"elementary","BLD-000875":"elementary","BLD-000883":"high","BLD-000884":"high","BLD-000885":"high","BLD-000851":"starter","BLD-000852":"starter","BLD-000871":"elementary","BLD-000872":"elementary","BLD-000881":"elementary","BLD-000882":"elementary","PBL-000046":"university","PBL-000047":"university","BLD-000031":"starter","PBL-000045":"elementary","BLD-910011":"high","BLD-910001":"university","BLD-910015":"university"}
-const INSTITUTES:={"BLD-000921":3,"BLD-000922":3,"BLD-000923":3,"BLD-000924":3,"BLD-000925":10,"BLD-000926":10,"BLD-000927":10,"BLD-000928":3,"BLD-910010":10,"BLD-000929":20}
+const SCHOOL_TIERS=Playability.SCHOOL_TIERS
+const INSTITUTES=Playability.INSTITUTES
 const MAX_BONUS:=20
 const WORK_PER_DAY:=100
 const TIER_YEARS:={"starter":35,"elementary":30,"high":25,"university":15}
@@ -259,6 +260,19 @@ func bind(owner,catalog,base:Array)->void:
 			nodes[id].prior=HISTORIC_GENERIC_PRIORS.get(id,preceding.get(domain,""))
 			preceding[domain]=id
 	_reindex()
+	var building_status:Dictionary={}
+	var supported_recipes:Dictionary={}
+	var required_techs:Dictionary={}
+	for d in owner.definitions():
+		var evidence:=Playability.building(d,catalog,owner)
+		building_status[d.id]=evidence
+		if evidence.status!=Playability.PLAYABLE:continue
+		for tech in d.techs:required_techs[tech]=true
+		for recipe in evidence.recipe_ids:supported_recipes[recipe]=true
+	for id in supported_recipes:
+		var q:Dictionary=catalog.recipe(id)
+		if not q.is_empty():required_techs[q.tech]=true
+	Playability.classify_research(nodes,building_status,supported_recipes,required_techs)
 	if owner.has_method("set_research_gates"):owner.set_research_gates(gates)
 
 func techs()->Array:
@@ -325,11 +339,12 @@ func buy(id:String,rank:int,day:int)->Dictionary:
 	if not catalog_valid:return {"ok":false,"reason":"Research catalog is invalid"}
 	if not nodes.has(id) or purchased.has(id):return {"ok":false,"reason":"Unknown or already researched family"}
 	var row:Dictionary=nodes[id]
+	if row.get("playability")==Playability.REFERENCE:return {"ok":false,"reason":"Reference-only research; no implemented operational unlock"}
 	if day!=last_day or rank<int(row.rank):return {"ok":false,"reason":"Requires "+str(ages[row.rank])+" and a completed day"}
 	if not str(row.prior).is_empty() and not purchased.has(row.prior):return {"ok":false,"reason":"Requires "+str(nodes[row.prior].name)}
 	if points()<int(row.cost):return {"ok":false,"reason":"Not enough research points"}
 	spent+=int(row.cost);purchased[id]=day
-	return {"ok":true,"reason":str(row.name)+" researched","buildings":row.buildings.size(),"grants":row.grants.size(),"methods":row.methods.size()}
+	return {"ok":true,"reason":str(row.name)+" researched","buildings":int(row.get("playable_building_count",row.buildings.size())),"reference_buildings":row.buildings.size()-int(row.get("playable_building_count",row.buildings.size())),"grants":row.grants.size(),"methods":row.methods.size()}
 func _branch(id:String)->String:
 	if id.begins_with("family_"):return id.get_slice("_",2)
 	if id.begins_with("outdoor_"):return "lighting"
@@ -357,7 +372,7 @@ func _reindex()->void:
 			branches[branch]={"id":branch,"name":branch.capitalize(),"purpose":purpose,"count":0}
 		branches[branch].count+=1
 		row["branch_id"]=branch
-		row["description"]=purpose+" Research this family once to unlock its listed buildings, recipes and methods; era, resources and labor may still be required."
+		row["description"]=purpose+" Research this family once to unlock supported buildings, recipes and methods; reference designs remain non-operational. Era, resources and labor may still be required."
 		row["unlock_technologies"]=[]
 		for grant in row.grants:
 			grant_ids[grant]=true
@@ -395,6 +410,7 @@ func query(owner,rank:int,population:int,category:String="All",offset:int=0,limi
 				n["prerequisite"]=str(nodes[n.prior].name) if not str(n.prior).is_empty() else ""
 				var missing:=PackedStringArray()
 				if not n.unlocked:
+					if n.get("playability")==Playability.REFERENCE:missing.append("Reference only — no implemented operational unlock")
 					if rank<int(n.rank):missing.append("Reach "+str(n.era))
 					if not str(n.prior).is_empty() and not purchased.has(n.prior):missing.append("Research "+str(n.prerequisite))
 					var shortfall:=int(n.cost)-points()

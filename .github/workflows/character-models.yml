@@ -3,7 +3,7 @@ name: OriginFall character models and animation validation
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, fix/live-placement-tile-quote]
     paths:
       - '.github/workflows/character-models.yml'
       - 'assets/runtime/citizens/**'
@@ -35,6 +35,9 @@ on:
       - 'docs/assets/citizen_*'
       - 'world_generation/game/data/citizen_visual_registry.json'
       - 'world_generation/game/data/citizen_visual_registry_v1.json'
+      - 'world_generation/game/data/v1_core_manifest.json'
+      - 'world_generation/tools/audit_citizen_lod_coverage.py'
+      - 'world_generation/tools/v1_glb_geometry.py'
       - 'world_generation/game/data/v1_citizen_geometry_overlay.json'
       - 'world_generation/game/scripts/citizen_*'
       - 'world_generation/game/scripts/settler_view.gd'
@@ -54,7 +57,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: originfall-singular-character-models
+  group: originfall-singular-character-models-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -71,6 +74,9 @@ jobs:
           sparse-checkout: |
             /world_generation/game/data/citizen_visual_registry.json
             /world_generation/game/data/citizen_visual_registry_v1.json
+            /world_generation/game/data/v1_core_manifest.json
+            /world_generation/tools/audit_citizen_lod_coverage.py
+            /world_generation/tools/v1_glb_geometry.py
             /world_generation/game/data/v1_citizen_geometry_overlay.json
             /docs/assets/citizen_v1_lod_report.json
             /assets/authoring/citizens/v1_lowpoly/
@@ -244,6 +250,8 @@ jobs:
           fi
           python3 assets/authoring/citizens/v1_lowpoly/verify.py --repo-root "$GITHUB_WORKSPACE" --geometry-root "$geometry" --check-expected --out "$RUNNER_TEMP/model-reports/v1-citizen-binary.json" | tee "$RUNNER_TEMP/model-reports/v1-citizen-binary.log"
           grep -E 'V1_CITIZEN_BINARY_QA tiers=78 failures=0' "$RUNNER_TEMP/model-reports/v1-citizen-binary.log"
+          python3 world_generation/tools/audit_citizen_lod_coverage.py --repo-root "$GITHUB_WORKSPACE" --geometry-root "$geometry" --source-commit "$GITHUB_SHA" --report "$RUNNER_TEMP/model-reports/v1-citizen-coverage.json" | tee "$RUNNER_TEMP/model-reports/v1-citizen-coverage.log"
+          grep -Fx 'CITIZEN_LOD_COVERAGE source=138 v1=26 non_v1=112' "$RUNNER_TEMP/model-reports/v1-citizen-coverage.log"
           project="$RUNNER_TEMP/v1-character-validation"
           mkdir -p "$project/game/scripts" "$project/game/data" "$project/character_qa"
           cp world_generation/game/scripts/{citizen_appearance_resolver,citizen_visual_presenter,citizen_render_budget,settler_view}.gd "$project/game/scripts/"

@@ -82,6 +82,25 @@ func inspection_candidates()->Array:
 			result.append(_inspection_row(recipe,bucket.multimesh.mesh.get_aabb(),bucket.global_transform*bucket.multimesh.get_instance_transform(i)))
 	return result
 
+## Bounded read-only lookup for a camera following an existing resident ID.
+## Retiring an R0/R1 actor or switching to a crowd bucket must not change identity.
+func follow_sample(entity_id:String)->Dictionary:
+	if entity_id.is_empty():return {}
+	for i in mini(_recipes.size(),_targets.size()):
+		var recipe:Dictionary=_recipes[i]
+		if str(recipe.get("entity_id",""))!=entity_id:continue
+		var pos:Vector3=_targets[i].pos
+		if actors.has(i) and is_instance_valid(actors[i]) and not actors[i].is_queued_for_deletion():pos=actors[i].position
+		var activity:="At settlement · no active search route"
+		if _arriving.has(i):activity="Arriving at settlement"
+		elif _travel.has(i):
+			var route:Dictionary=_travel[i]
+			if int(route.leg)>=route.stops.size()-1:activity="Returning from wilderness search"
+			elif float(route.wait)>0:activity="At search stop"
+			else:activity="Travelling on wilderness search"
+		return {"position":pos,"name":str(recipe.get("display_name",entity_id)),"activity":activity}
+	return {}
+
 func _inspection_row(recipe:Dictionary,bounds:AABB,transform:Transform3D)->Dictionary:
 	var observed:Dictionary={"Resident ID":str(recipe.entity_id),"Life stage":str(recipe.visual_stage),"Sex":str(recipe.sex),"Render tier":str(recipe.tier),"Presentation":"Physical appearance of an existing resident; visual activity is not an autonomous task report."}
 	if not str(recipe.display_name).is_empty():observed["Name"]=str(recipe.display_name)

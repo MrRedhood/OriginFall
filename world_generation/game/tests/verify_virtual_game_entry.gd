@@ -255,7 +255,11 @@ func run()->void:
 	browser.all_plans.pressed.emit()
 	browser.open_category("All")
 	var plan_ids:Array=browser.matches.filter(func(d):return not d.has("cell")).map(func(d):return d.id)
-	check(plan_ids.size()==scene.workshop.construction.definitions().size() and scene.workshop.construction.definitions().all(func(d):return d.id in plan_ids),"All plans covers every construction definition")
+	check(plan_ids.size()==scene.workshop.construction.definitions().size() and scene.workshop.construction.definitions().all(func(d):return d.id in plan_ids),"All plans retains every historical definition")
+	var reference_index:int=plan_ids.find("BLD-003971")
+	check(reference_index>=0 and browser.matches[reference_index].get("playability")=="reference_only","Exterior-only plan is labeled reference")
+	if reference_index>=0:browser._select(reference_index)
+	check(browser.preview.disabled and browser.preview.text=="View only","Exterior reference cannot enter build review")
 	var unique_cards:Dictionary={}
 	for card in browser.matches:unique_cards[card.id]=true
 	check(unique_cards.size()==browser.matches.size() and unique_cards.size()>=2358,"Building and infrastructure references included once")
@@ -333,6 +337,12 @@ func run()->void:
 				scene._tap_profile(point)
 				break
 		check(not selected_citizen.is_empty() and scene.profile_panel.visible and scene.profile_panel.current.instance_id==selected_citizen.get("instance_id"),"Actual world tap opens specific resident profile")
+		check(scene.followed_citizen_id==str(selected_citizen.get("instance_id","")) and scene.zoom<=12.0 and scene.follow_button.visible,"Actual V1 citizen tap follows the same stable identity at close zoom")
+		var tracking:Dictionary=scene.settler_view.follow_sample(scene.followed_citizen_id)
+		check(not tracking.is_empty() and scene.target.distance_to(tracking.position)<.05,"V1 camera targets the selected actual renderer position")
+		scene._stop_citizen_follow()
+		check(not scene.follow_button.visible,"V1 follow can be released cleanly")
+
 		if scene.profile_panel.visible:scene.profile_panel.close_profile()
 		check(scene.recipe_book.find_asset_reference("")==4275,"Guide contains every appearance")
 		var category:OptionButton=scene.recipe_book.category_filter
@@ -359,6 +369,12 @@ func run()->void:
 		for hit in crowd_picks:crowd_ids[hit.id]=true
 		check(crowd_picks.size()==30 and crowd_ids==unique,"Crowd retains exact original 30 selectable identities")
 		check(crowd.crowd_triangles<=30*150 and crowd.crowd_buckets>0 and scene.workshop.camp.residents.size()==30,"crowd remains non-authoritative and within R2 budget")
+		if not crowd_picks.is_empty():
+			var crowd_id:String=crowd_picks[0].id
+			check(scene._start_citizen_follow(crowd_id) and scene.followed_citizen_id==crowd_id,"Visible R2 resident can be followed without inventing a new identity")
+			check(await wait_for(func():return not scene.settler_view.follow_sample(crowd_id).is_empty() and scene.settler_view.actors.size()==30,30000),"Following R2 resident rehydrates actual close models within budget")
+			scene._stop_citizen_follow()
+
 		scene.zoom=800.0;scene._camera_input_dirty=true;scene._flush_camera_input()
 		check(await wait_for(func():return scene.settler_view.actors.is_empty() and scene.settler_view.v1_metrics().crowd_instances==0,30000),"far zoom retires individual/crowd models")
 		check(scene.settler_view.inspection_candidates().is_empty(),"No phantom citizen picks when only population marker rendered")

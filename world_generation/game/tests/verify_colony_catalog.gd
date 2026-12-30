@@ -39,30 +39,28 @@ func run()->void:
 	await frames()
 	var unique:Dictionary={}
 	for item in view.matches:unique[item.id]=Art.category(item)
-	var full_gallery:bool=ProjectSettings.get_setting("application/config/v1_content_tier","legacy")!="v1"
-	check(Art.legacy_gallery_available()==full_gallery,"Exact selected content tier includes or omits legacy art")
-	var expected_cards:=2162 if full_gallery else 118
-	check(view.matches.size()==expected_cards and unique.size()==expected_cards and view.exteriors.size()==(2044 if full_gallery else 0),"Legacy owner exposes exact tier-appropriate art catalog")
-	if full_gallery:
-		check(view.matches[117].id==view.entries[117].id and view.matches[118].has("cell"),"All live blueprints precede gallery-only art")
-		for page in Art.SHEET_COUNT:
-			var image:=Art.exterior(page*64) as AtlasTexture
-			check(image!=null and image.atlas.get_size()==Vector2(1024,1024),"Exterior page "+str(page))
-	else:
-		check(not ResourceLoader.exists(Art.SHEET_PATH,"Texture2D") and not FileAccess.file_exists(Art.INDEX),"Compact stage has no cold legacy art")
+	# Both staged content tiers now explicitly admit the bounded legacy
+	# thumbnail atlas for V2 construction-card fallback. The legacy-owner
+	# fixture can inspect its reference gallery; the actual V2 starter menu
+	# remains compact and gallery-free (tested separately below).
+	check(Art.legacy_gallery_available() and Art.SHEET_COUNT==32,"Exact 32-page staged atlas and index admitted for previews")
+	var expected_cards:=2162
+	check(view.matches.size()==expected_cards and unique.size()==expected_cards and view.exteriors.size()==2044,"Legacy owner exposes exact reference gallery and blueprints")
+	check(view.matches[117].id==view.entries[117].id and view.matches[118].has("cell"),"All live blueprints precede gallery-only art")
+	for page in Art.SHEET_COUNT:
+		var image:=Art.exterior(page*64) as AtlasTexture
+		check(image!=null and image.atlas.get_size()==Vector2(1024,1024),"Exterior page "+str(page))
+	if ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1":
 		for d in view.entries:check(Art.v1_picture(d.id)!=null,"Legacy gameplay card retained "+d.id)
 	view.scroll.scroll_horizontal=int(view.scroll.get_h_scroll_bar().max_value)
 	await frames()
 	check(view._active_tiles.has(expected_cards-1) and view.grid.get_child_count()<48 and not view._active_tiles.has(0),"Swipe window reaches last card with bounded controls")
-	if full_gallery and view._active_tiles.has(expected_cards-1):
+	if view._active_tiles.has(expected_cards-1):
 		view._active_tiles[expected_cards-1].pressed.emit()
 		check(view.selection.id==view.matches.back().id and view.preview.disabled,"Final gallery card cannot plan a site")
 	view.search.text="BLD-000006";view._populate()
 	await frames()
-	if full_gallery:
-		check(view.matches.size()==1 and view.selection.name=="Pit House" and view.preview.text=="View only" and view.hero.texture is AtlasTexture,"Find and inspect original Pit House exterior")
-	else:
-		check(view.matches.is_empty() and view.preview.disabled,"Archived Pit House absent in compact stage")
+	check(view.matches.size()==1 and view.selection.name=="Pit House" and view.preview.text=="View only" and view.hero.texture is AtlasTexture,"Find and inspect original Pit House exterior")
 	view._preview()
 	check(view.visible and s.construction.snapshot()==before and not footprint.marker.visible,"Gallery selection never issues a construction command")
 	view.search.clear();view._populate()
@@ -80,7 +78,7 @@ func run()->void:
 		for item in view.matches:reached[item.id]=tab.tooltip_text
 	check(reached==unique,"Every card can be reached via its category")
 	var category_examples:=[["BLD-000001","Homes"],["BLD-000021","Stores"],["BLD-000132","Craft"],["BLD-910003","Services"],["BLD-910001","Research"],["BLD-000661","Water"],["BLD-000038","Roads"]]
-	if full_gallery:category_examples.append_array([["BLD-000136","Craft"],["BLD-000079","Stores"],["BLD-005891","Food"],["PBL-000106","Services"],["PBL-000187","Homes"],["PBL-000054","Research"]])
+	category_examples.append_array([["BLD-000136","Craft"],["BLD-000079","Stores"],["BLD-005891","Food"],["PBL-000106","Services"],["PBL-000187","Homes"],["PBL-000054","Research"]])
 	for pair in category_examples:
 		check(reached.get(pair[0])==pair[1],"Category by function "+pair[0]+" in "+pair[1])
 	view._filter("All");view.search.text="hospital";view._populate()
@@ -332,11 +330,12 @@ func check_camp_placement()->void:
 		var menu=scene.build_catalog
 		var unlocked:Array=[]
 		for definition in session.construction.definitions():
+			if preload("res://game/scripts/city_playability.gd").building(definition,session.catalog,session.construction).status!="playable":continue
 			if not session.research.locked_building(str(definition.id)).is_empty():continue
 			var age:String=preload("res://game/scripts/settler_camp.gd").required(definition,session.construction.ERA_ORDER,true)
 			if session.construction.ERA_ORDER.find(session.current_era())<session.construction.ERA_ORDER.find(age):continue
 			if definition.techs.all(func(tech):return tech in session.current_techs()):unlocked.append(definition.id)
-		check(menu.visible and menu.matches.size()==unlocked.size() and menu.matches.all(func(d):return d.id in unlocked) and unlocked.size()<session.construction.definitions().size() and menu._v1_mode and menu.exteriors.is_empty(),"V2 starter menu shows exactly the currently unlocked compact blueprints at 640 × 320")
+		check(menu.visible and menu.matches.size()==unlocked.size() and menu.matches.all(func(d):return d.id in unlocked) and unlocked.size()<session.construction.definitions().size() and menu._v1_mode and menu.exteriors.is_empty(),"V2 starter menu shows exactly the currently unlocked playable compact blueprints at 640 × 320")
 		var first_id:String=menu.selection.id
 		var strip:ScrollContainer=menu.scroll
 		var start:=Geometry.point(strip,strip.size*Vector2(.83,.4))

@@ -678,7 +678,7 @@ func show_entity(snapshot: Dictionary, local_position: Vector3, bearing: float, 
     var far_tier:String="R2" if _v1_content and detail=="far" else "R1"
     # Search-only packs have an animated R1 but no approved core R2.
     # Keep them in the existing bounded static batch at distance.
-    if _v1_content and species.begins_with("PAN-") and not _v1_far_bindings.has(species):
+    if _v1_content and (species.begins_with("PAN-") or species.begins_with("JUV-PAN-")) and not _v1_far_bindings.has(species):
         far_tier="R1"
         low_poly=true
     if _entities.has(id):

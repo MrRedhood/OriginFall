@@ -1,0 +1,939 @@
+{
+  "budget_ranges": {
+    "R0": [
+      1500,
+      2200
+    ],
+    "R1": [
+      400,
+      600
+    ],
+    "R2": [
+      120,
+      250
+    ]
+  },
+  "definitions": {
+    "legacy": "All original registered GLBs (availability in legacy/integrated staging, not a claim all loaded in RAM)",
+    "non_v1": "Original registered archetypes not admitted to the optimized V1 roster; not optimized merely because archived from V1",
+    "v1": "Current approved V1 roster; measured from regenerated derivative GLBs"
+  },
+  "original_triangle_counts": {
+    "CIT-SPC-000001-adolescent-female-01": {
+      "R0": 8434,
+      "R1": 500
+    },
+    "CIT-SPC-000001-adolescent-female-02": {
+      "R0": 8434,
+      "R1": 500
+    },
+    "CIT-SPC-000001-adolescent-male-01": {
+      "R0": 8518,
+      "R1": 500
+    },
+    "CIT-SPC-000001-adolescent-male-02": {
+      "R0": 8294,
+      "R1": 500
+    },
+    "CIT-SPC-000001-adult-female-01": {
+      "R0": 8712,
+      "R1": 500
+    },
+    "CIT-SPC-000001-adult-female-02": {
+      "R0": 8412,
+      "R1": 500
+    },
+    "CIT-SPC-000001-adult-female-03": {
+      "R0": 8604,
+      "R1": 500
+    },
+    "CIT-SPC-000001-adult-female-04": {
+      "R0": 8444,
+      "R1": 500
+    },
+    "CIT-SPC-000001-adult-male-01": {
+      "R0": 8552,
+      "R1": 500
+    },
+    "CIT-SPC-000001-adult-male-02": {
+      "R0": 8974,
+      "R1": 500
+    },
+    "CIT-SPC-000001-child-female-01": {
+      "R0": 8838,
+      "R1": 500
+    },
+    "CIT-SPC-000001-child-female-02": {
+      "R0": 8294,
+      "R1": 500
+    },
+    "CIT-SPC-000001-child-male-01": {
+      "R0": 8518,
+      "R1": 500
+    },
+    "CIT-SPC-000001-child-male-02": {
+      "R0": 8434,
+      "R1": 500
+    },
+    "CIT-SPC-000001-elder-female-01": {
+      "R0": 9084,
+      "R1": 500
+    },
+    "CIT-SPC-000001-elder-female-02": {
+      "R0": 8838,
+      "R1": 500
+    },
+    "CIT-SPC-000001-elder-male-01": {
+      "R0": 8870,
+      "R1": 500
+    },
+    "CIT-SPC-000001-elder-male-02": {
+      "R0": 8594,
+      "R1": 500
+    },
+    "CIT-SPC-000001-infant-female-01": {
+      "R0": 4262,
+      "R1": 476
+    },
+    "CIT-SPC-000001-infant-female-02": {
+      "R0": 4262,
+      "R1": 476
+    },
+    "CIT-SPC-000001-infant-male-01": {
+      "R0": 4262,
+      "R1": 476
+    },
+    "CIT-SPC-000001-infant-male-02": {
+      "R0": 4262,
+      "R1": 476
+    },
+    "CIT-SPC-000001-young-child-female-01": {
+      "R0": 8434,
+      "R1": 500
+    },
+    "CIT-SPC-000001-young-child-female-02": {
+      "R0": 8838,
+      "R1": 500
+    },
+    "CIT-SPC-000001-young-child-male-01": {
+      "R0": 8294,
+      "R1": 500
+    },
+    "CIT-SPC-000001-young-child-male-02": {
+      "R0": 8518,
+      "R1": 500
+    },
+    "CIT-SPC-000002-adult-female-01": {
+      "R0": 8434,
+      "R1": 500
+    },
+    "CIT-SPC-000002-adult-female-02": {
+      "R0": 8434,
+      "R1": 500
+    },
+    "CIT-SPC-000002-adult-male-01": {
+      "R0": 8838,
+      "R1": 500
+    },
+    "CIT-SPC-000002-adult-male-02": {
+      "R0": 8294,
+      "R1": 500
+    },
+    "CIT-SPC-000002-child-female-01": {
+      "R0": 8434,
+      "R1": 500
+    },
+    "CIT-SPC-000002-child-female-02": {
+      "R0": 8434,
+      "R1": 500
+    },
+    "CIT-SPC-000002-child-male-01": {
+      "R0": 8838,
+      "R1": 500
+    },
+    "CIT-SPC-000002-child-male-02": {
+      "R0": 8294,
+      "R1": 500
+    },
+    "CIT-SPC-000003-adult-female-01": {
+      "R0": 8294,
+      "R1": 500
+    },
+    "CIT-SPC-000003-adult-female-02": {
+      "R0": 8518,
+      "R1": 500
+    },
+    "CIT-SPC-000003-adult-male-01": {
+      "R0": 8434,
+      "R1": 500
+    },
+    "CIT-SPC-000003-adult-male-02": {
+      "R0": 8434,
+      "R1": 500
+    },
+    "CIT-SPC-000003-child-female-01": {
+      "R0": 8294,
+      "R1": 500
+    },
+    "CIT-SPC-000003-child-female-02": {
+      "R0": 8518,
+      "R1": 500
+    },
+    "CIT-SPC-000003-child-male-01": {
+      "R0": 8434,
+      "R1": 500
+    },
+    "CIT-SPC-000003-child-male-02": {
+      "R0": 8434,
+      "R1": 500
+    },
+    "CIT-SPC-000004-adult-female-01": {
+      "R0": 8434,
+      "R1": 500
+    },
+    "CIT-SPC-000004-adult-female-02": {
+      "R0": 8838,
+      "R1": 500
+    },
+    "CIT-SPC-000004-adult-male-01": {
+      "R0": 8294,
+      "R1": 500
+    },
+    "CIT-SPC-000004-adult-male-02": {
+      "R0": 8518,
+      "R1": 500
+    },
+    "CIT-SPC-000004-child-female-01": {
+      "R0": 8434,
+      "R1": 500
+    },
+    "CIT-SPC-000004-child-female-02": {
+      "R0": 8838,
+      "R1": 500
+    },
+    "CIT-SPC-000004-child-male-01": {
+      "R0": 8294,
+      "R1": 500
+    },
+    "CIT-SPC-000004-child-male-02": {
+      "R0": 8518,
+      "R1": 500
+    },
+    "CIT-SPC-000005-adult-female-01": {
+      "R0": 8518,
+      "R1": 500
+    },
+    "CIT-SPC-000005-adult-female-02": {
+      "R0": 8434,
+      "R1": 500
+    },
+    "CIT-SPC-000005-adult-male-01": {
+      "R0": 8434,
+      "R1": 500
+    },
+    "CIT-SPC-000005-adult-male-02": {
+      "R0": 8838,
+      "R1": 500
+    },
+    "CIT-SPC-000005-child-female-01": {
+      "R0": 8518,
+      "R1": 500
+    },
+    "CIT-SPC-000005-child-female-02": {
+      "R0": 8434,
+      "R1": 500
+    },
+    "CIT-SPC-000005-child-male-01": {
+      "R0": 8434,
+      "R1": 500
+    },
+    "CIT-SPC-000005-child-male-02": {
+      "R0": 8838,
+      "R1": 500
+    },
+    "CIT-SPC-000006-adult-female-01": {
+      "R0": 9010,
+      "R1": 719
+    },
+    "CIT-SPC-000006-adult-female-02": {
+      "R0": 8966,
+      "R1": 719
+    },
+    "CIT-SPC-000006-adult-male-01": {
+      "R0": 8786,
+      "R1": 722
+    },
+    "CIT-SPC-000006-adult-male-02": {
+      "R0": 8814,
+      "R1": 721
+    },
+    "CIT-SPC-000006-child-female-01": {
+      "R0": 9010,
+      "R1": 719
+    },
+    "CIT-SPC-000006-child-female-02": {
+      "R0": 8966,
+      "R1": 721
+    },
+    "CIT-SPC-000006-child-male-01": {
+      "R0": 8786,
+      "R1": 721
+    },
+    "CIT-SPC-000006-child-male-02": {
+      "R0": 8814,
+      "R1": 721
+    },
+    "CIT-SPC-000007-adult-female-01": {
+      "R0": 9158,
+      "R1": 721
+    },
+    "CIT-SPC-000007-adult-female-02": {
+      "R0": 9114,
+      "R1": 721
+    },
+    "CIT-SPC-000007-adult-male-01": {
+      "R0": 8934,
+      "R1": 730
+    },
+    "CIT-SPC-000007-adult-male-02": {
+      "R0": 8962,
+      "R1": 730
+    },
+    "CIT-SPC-000007-child-female-01": {
+      "R0": 9158,
+      "R1": 725
+    },
+    "CIT-SPC-000007-child-female-02": {
+      "R0": 9114,
+      "R1": 722
+    },
+    "CIT-SPC-000007-child-male-01": {
+      "R0": 8934,
+      "R1": 725
+    },
+    "CIT-SPC-000007-child-male-02": {
+      "R0": 8962,
+      "R1": 721
+    },
+    "CIT-SPC-000008-adult-female-01": {
+      "R0": 8148,
+      "R1": 721
+    },
+    "CIT-SPC-000008-adult-female-02": {
+      "R0": 8176,
+      "R1": 719
+    },
+    "CIT-SPC-000008-adult-male-01": {
+      "R0": 8148,
+      "R1": 730
+    },
+    "CIT-SPC-000008-adult-male-02": {
+      "R0": 8176,
+      "R1": 726
+    },
+    "CIT-SPC-000008-child-female-01": {
+      "R0": 8148,
+      "R1": 730
+    },
+    "CIT-SPC-000008-child-female-02": {
+      "R0": 8176,
+      "R1": 724
+    },
+    "CIT-SPC-000008-child-male-01": {
+      "R0": 8148,
+      "R1": 731
+    },
+    "CIT-SPC-000008-child-male-02": {
+      "R0": 8176,
+      "R1": 722
+    },
+    "CIT-SPC-000009-adult-female-01": {
+      "R0": 7880,
+      "R1": 714
+    },
+    "CIT-SPC-000009-adult-female-02": {
+      "R0": 7908,
+      "R1": 713
+    },
+    "CIT-SPC-000009-adult-male-01": {
+      "R0": 7880,
+      "R1": 721
+    },
+    "CIT-SPC-000009-adult-male-02": {
+      "R0": 7908,
+      "R1": 722
+    },
+    "CIT-SPC-000009-child-female-01": {
+      "R0": 7880,
+      "R1": 722
+    },
+    "CIT-SPC-000009-child-female-02": {
+      "R0": 7908,
+      "R1": 715
+    },
+    "CIT-SPC-000009-child-male-01": {
+      "R0": 7880,
+      "R1": 721
+    },
+    "CIT-SPC-000009-child-male-02": {
+      "R0": 7908,
+      "R1": 713
+    },
+    "CIT-SPC-000010-adult-female-01": {
+      "R0": 9010,
+      "R1": 720
+    },
+    "CIT-SPC-000010-adult-female-02": {
+      "R0": 8966,
+      "R1": 720
+    },
+    "CIT-SPC-000010-adult-male-01": {
+      "R0": 8786,
+      "R1": 722
+    },
+    "CIT-SPC-000010-adult-male-02": {
+      "R0": 8814,
+      "R1": 722
+    },
+    "CIT-SPC-000010-child-female-01": {
+      "R0": 9010,
+      "R1": 720
+    },
+    "CIT-SPC-000010-child-female-02": {
+      "R0": 8966,
+      "R1": 721
+    },
+    "CIT-SPC-000010-child-male-01": {
+      "R0": 8786,
+      "R1": 722
+    },
+    "CIT-SPC-000010-child-male-02": {
+      "R0": 8814,
+      "R1": 723
+    },
+    "CIT-SPC-000011-adult-female-01": {
+      "R0": 7570,
+      "R1": 574
+    },
+    "CIT-SPC-000011-adult-female-02": {
+      "R0": 7570,
+      "R1": 573
+    },
+    "CIT-SPC-000011-adult-male-01": {
+      "R0": 7570,
+      "R1": 574
+    },
+    "CIT-SPC-000011-adult-male-02": {
+      "R0": 7570,
+      "R1": 574
+    },
+    "CIT-SPC-000011-child-female-01": {
+      "R0": 7570,
+      "R1": 573
+    },
+    "CIT-SPC-000011-child-female-02": {
+      "R0": 7570,
+      "R1": 575
+    },
+    "CIT-SPC-000011-child-male-01": {
+      "R0": 7570,
+      "R1": 574
+    },
+    "CIT-SPC-000011-child-male-02": {
+      "R0": 7570,
+      "R1": 574
+    },
+    "CIT-SPC-000012-adult-female-01": {
+      "R0": 8624,
+      "R1": 661
+    },
+    "CIT-SPC-000012-adult-female-02": {
+      "R0": 8624,
+      "R1": 661
+    },
+    "CIT-SPC-000012-adult-male-01": {
+      "R0": 8624,
+      "R1": 663
+    },
+    "CIT-SPC-000012-adult-male-02": {
+      "R0": 8624,
+      "R1": 663
+    },
+    "CIT-SPC-000012-child-female-01": {
+      "R0": 8624,
+      "R1": 662
+    },
+    "CIT-SPC-000012-child-female-02": {
+      "R0": 8624,
+      "R1": 664
+    },
+    "CIT-SPC-000012-child-male-01": {
+      "R0": 8624,
+      "R1": 662
+    },
+    "CIT-SPC-000012-child-male-02": {
+      "R0": 8624,
+      "R1": 672
+    },
+    "CIT-SPC-000013-adult-female-01": {
+      "R0": 7330,
+      "R1": 577
+    },
+    "CIT-SPC-000013-adult-female-02": {
+      "R0": 7330,
+      "R1": 577
+    },
+    "CIT-SPC-000013-adult-male-01": {
+      "R0": 7330,
+      "R1": 575
+    },
+    "CIT-SPC-000013-adult-male-02": {
+      "R0": 7330,
+      "R1": 577
+    },
+    "CIT-SPC-000013-child-female-01": {
+      "R0": 7330,
+      "R1": 574
+    },
+    "CIT-SPC-000013-child-female-02": {
+      "R0": 7330,
+      "R1": 575
+    },
+    "CIT-SPC-000013-child-male-01": {
+      "R0": 7330,
+      "R1": 575
+    },
+    "CIT-SPC-000013-child-male-02": {
+      "R0": 7330,
+      "R1": 574
+    },
+    "CIT-SPC-000014-adult-female-01": {
+      "R0": 8590,
+      "R1": 697
+    },
+    "CIT-SPC-000014-adult-female-02": {
+      "R0": 8590,
+      "R1": 698
+    },
+    "CIT-SPC-000014-adult-male-01": {
+      "R0": 8590,
+      "R1": 697
+    },
+    "CIT-SPC-000014-adult-male-02": {
+      "R0": 8590,
+      "R1": 698
+    },
+    "CIT-SPC-000014-child-female-01": {
+      "R0": 8590,
+      "R1": 695
+    },
+    "CIT-SPC-000014-child-female-02": {
+      "R0": 8590,
+      "R1": 697
+    },
+    "CIT-SPC-000014-child-male-01": {
+      "R0": 8590,
+      "R1": 695
+    },
+    "CIT-SPC-000014-child-male-02": {
+      "R0": 8590,
+      "R1": 697
+    },
+    "CIT-SPC-000015-adult-female-01": {
+      "R0": 7796,
+      "R1": 576
+    },
+    "CIT-SPC-000015-adult-female-02": {
+      "R0": 7796,
+      "R1": 574
+    },
+    "CIT-SPC-000015-adult-male-01": {
+      "R0": 7796,
+      "R1": 574
+    },
+    "CIT-SPC-000015-adult-male-02": {
+      "R0": 7796,
+      "R1": 573
+    },
+    "CIT-SPC-000015-child-female-01": {
+      "R0": 7796,
+      "R1": 574
+    },
+    "CIT-SPC-000015-child-female-02": {
+      "R0": 7796,
+      "R1": 574
+    },
+    "CIT-SPC-000015-child-male-01": {
+      "R0": 7796,
+      "R1": 575
+    },
+    "CIT-SPC-000015-child-male-02": {
+      "R0": 7796,
+      "R1": 575
+    }
+  },
+  "schema": 1,
+  "source": {
+    "archetypes": 138,
+    "container_bytes": 73903048,
+    "tiers": {
+      "R0": {
+        "above_target": 138,
+        "below_target": 0,
+        "degenerate_triangles": 0,
+        "invalid_skin_vertices": 0,
+        "invalid_uv_accessors": 0,
+        "max": 9158,
+        "mean": 8263.217391304348,
+        "min": 4262,
+        "missing": 0,
+        "missing_uv_primitives": 0,
+        "present": 138,
+        "total": 1140324,
+        "unskinned_archetypes": 0
+      },
+      "R1": {
+        "above_target": 56,
+        "below_target": 0,
+        "degenerate_triangles": 0,
+        "invalid_skin_vertices": 0,
+        "invalid_uv_accessors": 0,
+        "max": 731,
+        "mean": 597.4492753623189,
+        "min": 476,
+        "missing": 0,
+        "missing_uv_primitives": 0,
+        "present": 138,
+        "total": 82448,
+        "unskinned_archetypes": 40
+      },
+      "R2": {
+        "above_target": 0,
+        "below_target": 0,
+        "degenerate_triangles": 0,
+        "invalid_skin_vertices": 0,
+        "invalid_uv_accessors": 0,
+        "max": null,
+        "mean": null,
+        "min": null,
+        "missing": 138,
+        "missing_uv_primitives": 0,
+        "present": 0,
+        "total": 0,
+        "unskinned_archetypes": 0
+      }
+    },
+    "unique_packs": 73
+  },
+  "source_commit": "fdfe0c787ba11ee308ce8ae4fc262ff9536d3c87",
+  "source_non_v1": {
+    "archetypes": 112,
+    "tiers": {
+      "R0": {
+        "above_target": 112,
+        "below_target": 0,
+        "degenerate_triangles": 0,
+        "invalid_skin_vertices": 0,
+        "invalid_uv_accessors": 0,
+        "max": 9158,
+        "mean": 8342.357142857143,
+        "min": 7330,
+        "missing": 0,
+        "missing_uv_primitives": 0,
+        "present": 112,
+        "total": 934344,
+        "unskinned_archetypes": 0
+      },
+      "R1": {
+        "above_target": 56,
+        "below_target": 0,
+        "degenerate_triangles": 0,
+        "invalid_skin_vertices": 0,
+        "invalid_uv_accessors": 0,
+        "max": 731,
+        "mean": 620.9285714285714,
+        "min": 500,
+        "missing": 0,
+        "missing_uv_primitives": 0,
+        "present": 112,
+        "total": 69544,
+        "unskinned_archetypes": 40
+      },
+      "R2": {
+        "above_target": 0,
+        "below_target": 0,
+        "degenerate_triangles": 0,
+        "invalid_skin_vertices": 0,
+        "invalid_uv_accessors": 0,
+        "max": null,
+        "mean": null,
+        "min": null,
+        "missing": 112,
+        "missing_uv_primitives": 0,
+        "present": 0,
+        "total": 0,
+        "unskinned_archetypes": 0
+      }
+    }
+  },
+  "source_v1_predecessors": {
+    "archetypes": 26,
+    "tiers": {
+      "R0": {
+        "above_target": 26,
+        "below_target": 0,
+        "degenerate_triangles": 0,
+        "invalid_skin_vertices": 0,
+        "invalid_uv_accessors": 0,
+        "max": 9084,
+        "mean": 7922.307692307692,
+        "min": 4262,
+        "missing": 0,
+        "missing_uv_primitives": 0,
+        "present": 26,
+        "total": 205980,
+        "unskinned_archetypes": 0
+      },
+      "R1": {
+        "above_target": 0,
+        "below_target": 0,
+        "degenerate_triangles": 0,
+        "invalid_skin_vertices": 0,
+        "invalid_uv_accessors": 0,
+        "max": 500,
+        "mean": 496.3076923076923,
+        "min": 476,
+        "missing": 0,
+        "missing_uv_primitives": 0,
+        "present": 26,
+        "total": 12904,
+        "unskinned_archetypes": 0
+      },
+      "R2": {
+        "above_target": 0,
+        "below_target": 0,
+        "degenerate_triangles": 0,
+        "invalid_skin_vertices": 0,
+        "invalid_uv_accessors": 0,
+        "max": null,
+        "mean": null,
+        "min": null,
+        "missing": 26,
+        "missing_uv_primitives": 0,
+        "present": 0,
+        "total": 0,
+        "unskinned_archetypes": 0
+      }
+    }
+  },
+  "v1": {
+    "archetypes": 26,
+    "container_bytes": 9727384,
+    "tiers": {
+      "R0": {
+        "above_target": 0,
+        "below_target": 0,
+        "degenerate_triangles": 0,
+        "invalid_skin_vertices": 0,
+        "invalid_uv_accessors": 0,
+        "max": 2100,
+        "mean": 2099.576923076923,
+        "min": 2099,
+        "missing": 0,
+        "missing_uv_primitives": 0,
+        "present": 26,
+        "total": 54589,
+        "unskinned_archetypes": 0
+      },
+      "R1": {
+        "above_target": 0,
+        "below_target": 0,
+        "degenerate_triangles": 0,
+        "invalid_skin_vertices": 0,
+        "invalid_uv_accessors": 0,
+        "max": 500,
+        "mean": 496.3076923076923,
+        "min": 476,
+        "missing": 0,
+        "missing_uv_primitives": 0,
+        "present": 26,
+        "total": 12904,
+        "unskinned_archetypes": 0
+      },
+      "R2": {
+        "above_target": 0,
+        "below_target": 0,
+        "degenerate_triangles": 0,
+        "invalid_skin_vertices": 0,
+        "invalid_uv_accessors": 0,
+        "max": 140,
+        "mean": 139.92307692307693,
+        "min": 139,
+        "missing": 0,
+        "missing_uv_primitives": 0,
+        "present": 26,
+        "total": 3638,
+        "unskinned_archetypes": 0
+      }
+    },
+    "unique_packs": 26
+  },
+  "v1_result": "pass",
+  "v1_triangle_counts": {
+    "CIT-SPC-000001-adolescent-female-01": {
+      "R0": 2100,
+      "R1": 500,
+      "R2": 140
+    },
+    "CIT-SPC-000001-adolescent-female-02": {
+      "R0": 2100,
+      "R1": 500,
+      "R2": 140
+    },
+    "CIT-SPC-000001-adolescent-male-01": {
+      "R0": 2099,
+      "R1": 500,
+      "R2": 140
+    },
+    "CIT-SPC-000001-adolescent-male-02": {
+      "R0": 2100,
+      "R1": 500,
+      "R2": 140
+    },
+    "CIT-SPC-000001-adult-female-01": {
+      "R0": 2100,
+      "R1": 500,
+      "R2": 140
+    },
+    "CIT-SPC-000001-adult-female-02": {
+      "R0": 2100,
+      "R1": 500,
+      "R2": 140
+    },
+    "CIT-SPC-000001-adult-female-03": {
+      "R0": 2099,
+      "R1": 500,
+      "R2": 140
+    },
+    "CIT-SPC-000001-adult-female-04": {
+      "R0": 2099,
+      "R1": 500,
+      "R2": 140
+    },
+    "CIT-SPC-000001-adult-male-01": {
+      "R0": 2099,
+      "R1": 500,
+      "R2": 140
+    },
+    "CIT-SPC-000001-adult-male-02": {
+      "R0": 2100,
+      "R1": 500,
+      "R2": 140
+    },
+    "CIT-SPC-000001-child-female-01": {
+      "R0": 2100,
+      "R1": 500,
+      "R2": 140
+    },
+    "CIT-SPC-000001-child-female-02": {
+      "R0": 2099,
+      "R1": 500,
+      "R2": 140
+    },
+    "CIT-SPC-000001-child-male-01": {
+      "R0": 2100,
+      "R1": 500,
+      "R2": 140
+    },
+    "CIT-SPC-000001-child-male-02": {
+      "R0": 2100,
+      "R1": 500,
+      "R2": 140
+    },
+    "CIT-SPC-000001-elder-female-01": {
+      "R0": 2100,
+      "R1": 500,
+      "R2": 140
+    },
+    "CIT-SPC-000001-elder-female-02": {
+      "R0": 2099,
+      "R1": 500,
+      "R2": 140
+    },
+    "CIT-SPC-000001-elder-male-01": {
+      "R0": 2100,
+      "R1": 500,
+      "R2": 140
+    },
+    "CIT-SPC-000001-elder-male-02": {
+      "R0": 2100,
+      "R1": 500,
+      "R2": 140
+    },
+    "CIT-SPC-000001-infant-female-01": {
+      "R0": 2099,
+      "R1": 476,
+      "R2": 139
+    },
+    "CIT-SPC-000001-infant-female-02": {
+      "R0": 2099,
+      "R1": 476,
+      "R2": 139
+    },
+    "CIT-SPC-000001-infant-male-01": {
+      "R0": 2099,
+      "R1": 476,
+      "R2": 140
+    },
+    "CIT-SPC-000001-infant-male-02": {
+      "R0": 2100,
+      "R1": 476,
+      "R2": 140
+    },
+    "CIT-SPC-000001-young-child-female-01": {
+      "R0": 2099,
+      "R1": 500,
+      "R2": 140
+    },
+    "CIT-SPC-000001-young-child-female-02": {
+      "R0": 2099,
+      "R1": 500,
+      "R2": 140
+    },
+    "CIT-SPC-000001-young-child-male-01": {
+      "R0": 2100,
+      "R1": 500,
+      "R2": 140
+    },
+    "CIT-SPC-000001-young-child-male-02": {
+      "R0": 2100,
+      "R1": 500,
+      "R2": 140
+    }
+  },
+  "verified_host": {
+    "authored_motion_clips_sampled": 96,
+    "binary_derivatives_hash_exact": 26,
+    "binary_tiers": 78,
+    "blender": "4.3.2",
+    "cpu_skin_vertex_samples": 127327,
+    "godot": "4.8.stable.official.6b1d9928d",
+    "mid_fixture": {
+      "R2": 30,
+      "cached_meshes": 6,
+      "mesh_sector_buckets": 18,
+      "residents": 30,
+      "visible_triangles": 4200
+    },
+    "near_fixture": {
+      "R0": 4,
+      "R1": 26,
+      "residents": 30,
+      "visible_triangles": 21399
+    },
+    "physical_android_verified": false,
+    "runtime_assertions": 180819,
+    "runtime_failures": 0,
+    "runtime_imported_tiers": 78
+  }
+}

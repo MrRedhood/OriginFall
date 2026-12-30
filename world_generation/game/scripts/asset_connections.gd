@@ -2,6 +2,7 @@ extends RefCounted
 ## Complete identity crosswalk; presentation only. The actual construction,
 ## production, ecosystem and citizen owners retain all mutation authority.
 ## No guide entry grants an asset, stock, a spawn, or an unlock.
+const Playability=preload("res://game/scripts/city_playability.gd")
 const PATH:="res://game/data/asset_connections.json"
 const MAX_BYTES:=512000
 const MAX_IDS:=20000
@@ -14,6 +15,7 @@ var _rows:Dictionary={}
 var _loaded:=false
 var _expected:=0
 var _buildings:Dictionary={}
+var _reference_buildings:Dictionary={}
 var _fauna:Dictionary={}
 var _spawn:Dictionary={}
 var _fauna_bound:=false
@@ -31,9 +33,12 @@ func bind(owner,catalog,world=null,ecology=null,production=null)->void:
 	_catalog=catalog;_production=production
 	if owner!=_owner:
 		_counts_cache.clear()
-		_owner=owner;_buildings.clear()
+		_owner=owner;_buildings.clear();_reference_buildings.clear()
 		if owner!=null and owner.has_method("definitions"):
-			for row in owner.definitions():_buildings[str(row.id)]=str(row.role)
+			for row in owner.definitions():
+				var evidence:=Playability.building(row,catalog,owner)
+				if owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled() and evidence.status==Playability.REFERENCE:_reference_buildings[str(row.id)]=evidence.reason
+				else:_buildings[str(row.id)]=str(row.role)
 	var signature:Array=[world.virtual_contract(),world.flora_revision(),world.fauna_revision() if world.has_method("fauna_revision") else -1] if world!=null and world.has_method("virtual_contract") and world.has_method("flora_revision") else []
 	var scope_changed:bool=world!=_world or signature!=_world_signature
 	if scope_changed:
@@ -80,6 +85,7 @@ func _virtual()->bool:
 
 func kind(id:String)->String:
 	if _buildings.has(id):return "build"
+	if _reference_buildings.has(id):return "reference"
 	if id in HaulCatalog.VEHICLES and _buildings.has(HaulCatalog.LOADING) and _virtual():return "transport"
 	var row:Array=_rows.get(id,[])
 	if row.is_empty():return "reference"
@@ -137,13 +143,14 @@ func details(id:String,profile:Dictionary)->Dictionary:
 			reason="Exact canonical inventory identity. Use actual stock or recipe navigation; source availability, prerequisites and ownership still apply."
 		_:
 			reason="Registered visual and profile, but no verified current-world placement, entity or stock authority for this exact ID."
-			if row[2]=="vehicle_visual":reason="Verified mobile transport art, but no authoritative vehicle travel or cargo mechanism for this ID."
+			if _reference_buildings.has(id):reason=str(_reference_buildings[id])
+			elif row[2]=="vehicle_visual":reason="Verified mobile transport art, but no authoritative vehicle travel or cargo mechanism for this ID."
 			elif id.begins_with("CIT-"):reason="Registered citizen appearance outside the currently admitted mobile citizen roster. No citizen or species is created."
 			elif id.begins_with("FAU-") or id.begins_with("PAN-") or id.begins_with("JUV-"):reason="Registered animal/lifecycle reference outside the active current-world mobile fauna roster."
 	if Nonbuilding.handles(id) and not profile.is_empty() and _catalog!=null and _catalog.valid:
 		var links:Dictionary=Nonbuilding.coverage(id,profile,_catalog,_owner)
 		if not links.is_empty():
-			if status=="stock" or status=="reference":reason=str(links.reason) if not (status=="reference" and row[2]=="vehicle_visual") else reason
+			if status=="stock" or (status=="reference" and not _reference_buildings.has(id)):reason=str(links.reason) if not (status=="reference" and row[2]=="vehicle_visual") else reason
 			detail["producer_ids"]=links.get("supported_recipe_ids",[])
 			detail["consumer_ids"]=links.get("supported_consumer_ids",[])
 			detail["owned_stock"]=Nonbuilding.owned_rows(id,profile,_catalog,_production)

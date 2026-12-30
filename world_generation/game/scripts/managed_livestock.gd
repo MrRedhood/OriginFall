@@ -1,0 +1,483 @@
+extends RefCounted
+## Single owner: managed animals remain in AnimalEcology. The acquisition
+## receipt remains unique for life; the separate pen association only locates
+## it within a constructed enclosure and lets different receipts share a herd.
+## One bounded daily ration, finite managed forage and real production receipts.
+const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
+const SCHEMA:=1
+const MAX_PENS:=4096
+const MAX_HISTORY:=50000
+const MAX_KEEPERS:=32
+const ANIMALS_PER_KEEPER:=20
+const MAX_DAY:=40000000
+const WATER_IDS:=["river_freshwater","lake_freshwater","stream_freshwater","rainwater","spring_water","well_water","potable_water","desalinated_water"]
+const PLANT_FEED:=["duckweed_biomass","azolla_fern_feed_meal","barley","oats","maize","bread_wheat","millet","carrot"]
+const MEAT_FEED:=["rabbit_meat","deer_meat","chicken_meat","duck_meat","catfish","freshwater_salmon"]
+const EGGS:={"chicken":"chicken_egg","duck":"duck_egg","turkey":"domestic_turkey_eggs","goose":"domestic_goose_eggs","quail":"domestic_quail_eggs","guinea_fowl":"guinea_fowl_eggs","pigeon":"domestic_pigeon_eggs","muscovy_duck":"muscovy_duck_eggs","ostrich":"ostrich_egg","emu":"emu_egg"}
+const MILK:={"cattle":"cow_milk","sheep":"sheep_milk","goat":"goat_milk","water_buffalo":"water_buffalo_milk","donkey":"domestic_donkey_milk"}
+const MANURE:={"cattle":"cattle_manure","sheep":"sheep_manure","goat":"goat_manure","water_buffalo":"water_buffalo_manure","pig":"domestic_pig_manure","horse":"horse_manure","donkey":"donkey_manure","chicken":"domestic_chicken_manure","duck":"domestic_duck_manure","turkey":"domestic_turkey_manure","goose":"domestic_goose_manure","quail":"domestic_quail_manure","pigeon":"domestic_pigeon_manure","muscovy_duck":"muscovy_duck_manure","guinea_fowl":"guinea_fowl_manure","ostrich":"domestic_ostrich_manure","emu":"domestic_emu_manure"}
+var pens:Dictionary={}
+var assignments:Dictionary={}
+var history:Dictionary={}
+# Derived bounded index. Never serialized; never a second population ledger.
+var members:Dictionary={}
+var last_day:=-1
+var last_error:=""
+var _blocked_day:=-1
+var _blocked_revision:=-1
+var _blocked_history:=-1
+
+static func output_resources()->Array[String]:
+	var out:Array[String]=["sheep_wool"]
+	for table in [EGGS,MILK,MANURE]:
+		for id in table.values():
+			if not out.has(id):out.append(id)
+	out.sort();return out
+
+static func _species_outputs(species:String)->Array[String]:
+	var out:Array[String]=[]
+	for table in [EGGS,MILK,MANURE]:
+		if table.has(species):out.append(str(table[species]))
+	if species=="sheep":out.append("sheep_wool")
+	return out
+
+static func _plot_outputs(definition_id:String)->Array[String]:
+	var out:Array[String]=[]
+	for species in Plots.ALLOWED_SPECIES.get(definition_id,[]):
+		for resource in _species_outputs(species):
+			if resource not in out:out.append(resource)
+	return out
+
+static func _whole(value:Variant,low:int,high:int)->bool:
+	return (value is int or value is float) and is_finite(float(value)) and floorf(float(value))==float(value) and value>=low and value<=high
+
+static func _key(pen:String,day:int)->String:return "%s:%d"%[pen,day]
+static func _supply(key:String)->String:return "livestock:"+key+":supply"
+static func _output(key:String,resource:String)->String:return "livestock:"+key+":output:"+resource
+static func _capacity(p:Dictionary)->int:return int(p.w)*int(p.d)/20
+static func _forage_capacity(p:Dictionary)->int:return int(p.w)*int(p.d)/2
+
+static func _valid_record(record:Dictionary)->bool:
+	return record.get("id") is String and not str(record.id).is_empty() and str(record.id).length()<=90 and ":" not in str(record.id) and record.get("definition_id") in Plots.LIVESTOCK_IDS and Plots.valid_size(record.get("plot_width"),record.get("plot_depth"),record.definition_id)
+
+func pen_for(receipt:String)->String:return str(assignments.get(receipt,""))
+func count(pen:String)->int:return members.get(pen,{}).size()
+func capacity(pen:String)->int:return _capacity(pens[pen]) if pens.has(pen) else 0
+
+func can_assign(record:Dictionary,species:String,receipt:String,quantity:int=1)->bool:
+	if not _valid_record(record) or record.get("status")!="complete" or not _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000) or history.size()>=MAX_HISTORY or receipt.is_empty() or assignments.has(receipt) or quantity<1 or not Plots.supports_species(record.definition_id,species):return false
+	var id:String=record.id
+	if pens.has(id):
+		var p:Dictionary=pens[id]
+		if p.definition_id!=record.definition_id or int(p.w)!=int(record.plot_width) or int(p.d)!=int(record.plot_depth):return false
+	elif pens.size()>=MAX_PENS:return false
+	return count(id)+quantity<=int(record.plot_width)*int(record.plot_depth)/20
+
+func assign(record:Dictionary,species:String,receipt:String,quantity:int=1)->bool:
+	if not can_assign(record,species,receipt,quantity):return false
+	var id:String=record.id
+	if not pens.has(id):
+		pens[id]={"definition_id":record.definition_id,"w":int(record.plot_width),"d":int(record.plot_depth),"forage":0,"rations":{},"keepers":[],"ready":true,"outputs":{}}
+	assignments[receipt]=id
+	return true
+
+func add_actor(a:Dictionary)->void:
+	var pen:=pen_for(str(a.get("owner","")))
+	if pen.is_empty() or not bool(a.get("alive",false)):return
+	if not members.has(pen):members[pen]={}
+	members[pen][str(a.id)]=true
+
+func remove_actor(a:Dictionary)->void:
+	var pen:=pen_for(str(a.get("owner","")))
+	if members.has(pen):members[pen].erase(str(a.id))
+
+func reindex(actors:Dictionary)->void:
+	members.clear()
+	for a in actors.values():add_actor(a)
+
+func contains_destination(a:Dictionary,lat:float,lon:float,world)->bool:
+	var pen:=pen_for(str(a.owner))
+	if pen.is_empty():return true
+	var p:Dictionary=pens[pen]
+	# Inscribed circle is a conservative orientation-independent boundary.
+	# A legacy animal outside the enclosure may travel back, never farther out.
+	var radius:=float(mini(int(p.w),int(p.d)))*.5-.5
+	var distance:float=world.distance_m(a.home_lat,a.home_lon,lat,lon)
+	var current:float=world.distance_m(a.home_lat,a.home_lon,a.lat,a.lon)
+	return distance<=radius or (current>radius and distance<current)
+
+func life_input(a:Dictionary,result:Dictionary)->void:
+	var pen:=pen_for(str(a.owner))
+	if pen.is_empty():return
+	# Scratch pairing identity only. The ecology's original owner receipt is
+	# never replaced by the pen; offspring inherit the parent's actual receipt.
+	result.owner="pasture:"+pen;result.herd_id=result.owner;result.cell_key=result.owner
+	result.breeding_allowed=bool(pens[pen].ready)
+
+func free_birth_slots(a:Dictionary)->int:
+	var pen:=pen_for(str(a.owner))
+	if pen.is_empty():return 6
+	if not bool(pens[pen].ready):return 0
+	return maxi(0,capacity(pen)-count(pen))
+
+func _food_need(a:Dictionary,profile:Dictionary)->int:
+	var mass:float=profile.mass
+	var base:=1 if mass<5 else 2 if mass<30 else 4 if mass<150 else 8
+	# Juvenile upkeep is deliberately game-scale, not a nutritional dose.
+	return maxi(1,ceili(float(base)*.6)) if a.life_stage=="juvenile" else base
+
+func _water_need(a:Dictionary,profile:Dictionary)->int:
+	var mass:float=profile.mass
+	var base:=1 if mass<10 else 2 if mass<100 else 4
+	return maxi(1,ceili(float(base)*.6)) if a.life_stage=="juvenile" else base
+
+func _consume(a:Dictionary,day:int,field:String)->bool:
+	var pen:=pen_for(str(a.owner))
+	if pen.is_empty() or day!=last_day+1:return false
+	var p:Dictionary=pens[pen]
+	var r:Dictionary=p.rations.get(a.id,{})
+	if r.is_empty():return false
+	var need_key:=field+"_need";var left_key:=field+"_left"
+	var stat:="hunger" if field=="food" else "thirst"
+	var left:=int(r[left_key]);var need:=int(r[need_key])
+	if left<=0 or need<=0 or int(a[stat])<=0:return false
+	var relief:=1000.0/float(need)
+	var take:=mini(left,maxi(1,ceili(float(a[stat])/relief)))
+	r[left_key]=left-take
+	a[stat]=maxi(0,int(a[stat])-roundi(relief*take));a.action="eat" if field=="food" else "drink"
+	return true
+
+func consume_food(a:Dictionary,day:int)->bool:return _consume(a,day,"food")
+func consume_water(a:Dictionary,day:int)->bool:return _consume(a,day,"water")
+
+func _eligible_resource(stock,id:String,era:String)->bool:
+	var r:Dictionary=stock.catalog.resource(id)
+	return not r.is_empty() and stock.catalog.era_allows(era,str(r.era))
+
+func _allocate(stock,resources:Array,amount:int,inputs:Dictionary,earlier:Dictionary,era:String)->int:
+	var total:=0
+	for id in resources:
+		if total>=amount:break
+		if not _eligible_resource(stock,id,era):continue
+		var take:=clampi(int(stock.available(id))-int(inputs.get(id,0))-int(earlier.get(id,0)),0,amount-total)
+		if take>0:inputs[id]=int(inputs.get(id,0))+take;total+=take
+	return total
+
+func _lactating(a:Dictionary,life,day:int)->bool:
+	var state:Dictionary=a.lifecycle
+	var event:=str(state.get("last_ack_event_id",""))
+	if event.is_empty() or int(state.get("last_ack_count",0))<1 or not life.birth_events.has(event):return false
+	var child:Dictionary=life.entity_record("B:%s:%s:0"%[life.world.world_seed,event])
+	if child.is_empty() or child.mother_id!=a.id:return false
+	var elapsed:=day-int(child.birth_day)
+	return elapsed>=1 and elapsed<=180
+
+func _goods(a:Dictionary,life,day:int)->Array[String]:
+	var out:Array[String]=[]
+	if a.life_stage!="adult" or a.health<700 or a.hunger>350 or a.thirst>350:return out
+	var species:String=a.species_key
+	if MANURE.has(species):out.append(MANURE[species])
+	if species=="sheep" and int(a.age_days)%90==0:out.append("sheep_wool")
+	if a.sex!="female":return out
+	# Incubating/breeding eggs belong to the lifecycle proposal, not food.
+	if EGGS.has(species) and a.lifecycle.gestation.is_empty() and a.lifecycle.pending_birth.is_empty() and int(a.age_days)%2==0:out.append(EGGS[species])
+	if MILK.has(species) and _lactating(a,life,day):out.append(MILK[species])
+	return out
+
+func _growth(p:Dictionary,record:Dictionary,life,day:int)->int:
+	# This is managed grass inside the enclosed footprint, not a duplicate
+	# of the native plant-source inventory. No general forage stock minted.
+	var limit:=_forage_capacity(p)
+	if limit<=int(p.forage):return 0
+	var s:Dictionary=life.world.sample(record.lat,record.lon,180+day)
+	var climate:Dictionary=s.get("climate",{})
+	var moisture:=clampf(float(s.get("soil_moisture",s.get("moisture",0.0))),0.0,1.0)
+	var fertility:=clampf(float(s.get("soil_fertility",0.0)),0.0,1.0)
+	var temp:=float(s.get("temp",climate.get("temperature_c",0.0)))
+	if s.get("water","none")!="none" or bool(climate.get("freeze",false)) or bool(climate.get("drought",false)) or temp<4.0 or moisture<.2 or fertility<.2:return 0
+	return mini(limit-int(p.forage),floori(float(int(p.w)*int(p.d))*.2*moisture*fertility))
+
+func _migrate_old_captures(life,owner)->void:
+	# Existing saves have unique acquisition receipts and the actual delivery
+	# home, but no stable pen ID. Reconcile only an unambiguous matching pen.
+	# Never relocate, create animals or guess an assignment.
+	var old:Array=[]
+	for a in life.entities.values():
+		if a.alive and str(a.owner).begins_with("stray:SEED:") and not assignments.has(a.owner):old.append(a)
+	if old.is_empty():return
+	old.sort_custom(func(a,b):return str(a.id)<str(b.id))
+	var plots:Array=owner.list_instances(true).filter(func(r):return r.definition_id in Plots.LIVESTOCK_IDS)
+	var by_receipt:Dictionary={}
+	for a in old:
+		if not by_receipt.has(a.owner):by_receipt[a.owner]=[]
+		by_receipt[a.owner].append(a)
+	for receipt in by_receipt:
+		var herd:Array=by_receipt[receipt]
+		var a:Dictionary=herd[0]
+		var source:Dictionary=life.discovery_for_receipt(receipt)
+		if source.is_empty() or life.profiles[source.model].species_key!=a.species_key:continue
+		var possible:Array=plots.filter(func(r):return owner.structurally_ready(r.id) and Plots.supports_species(r.definition_id,a.species_key) and life.world.distance_m(r.lat,r.lon,a.home_lat,a.home_lon)<.05)
+		if possible.size()!=1:continue
+		if assign(possible[0],a.species_key,receipt,herd.size()):
+			for actor in herd:add_actor(actor)
+
+func _pause_day(reason:String,day:int,stock)->bool:
+	last_error=reason;_blocked_day=day;_blocked_revision=stock.economy_revision();_blocked_history=history.size()
+	return false
+
+func prepare(day:int,life,owner,stock,workers:Array,era:String)->bool:
+	# Day D closes after the human ration/other work; supply covers D+1.
+	# Empty enclosures acquire nothing and no worker is double-assigned.
+	# Prepare bounded proposals first, then one actual stock transaction.
+	# Technical ledger limits stop the calendar, never starve the herd.
+	# Repeated render-frame attempts at the same technical cap must be
+	# cheap; retry only if an authoritative ledger changed.
+	if day==_blocked_day and stock.economy_revision()==_blocked_revision and history.size()==_blocked_history and not last_error.is_empty():return false
+	last_error=""
+	if pens.is_empty() and not life.managed_receipts.keys().any(func(id):return str(id).begins_with("stray:SEED:")):return true
+	if day<0 or day>MAX_DAY or int(life.tick)/life.DAY_TICKS!=day or stock.clock!=day*24 or stock.is_tick_pending() or owner.current_day()!=day:
+		last_error="Wait for the authoritative livestock calendar boundary";return false
+	_migrate_old_captures(life,owner)
+	if pens.is_empty():return true
+	if day==last_day:return true
+	if last_day>=0 and day!=last_day+1:
+		last_error="Missing livestock day; cannot skip upkeep or replay products";return false
+	var available_workers:Array=[]
+	for id in workers:
+		if id is String and not id.is_empty() and id not in available_workers and available_workers.size()<MAX_KEEPERS:available_workers.append(id)
+	available_workers.sort()
+	var index:=0
+	var keys:Array=pens.keys();keys.sort()
+	var new_rows:Dictionary={}
+	var new_pens:Dictionary={}
+	var supply_receipts:Dictionary={}
+	var product_receipts:Dictionary={}
+	var allocated:Dictionary={}
+	var proposed_outputs:Dictionary={}
+	# Deterministic rotation prevents a permanently last pen when labor is scarce.
+	var offset:=day%keys.size()
+	for i in keys.size():
+		var id:String=keys[(i+offset)%keys.size()]
+		var p:Dictionary=pens[id].duplicate(true)
+		var record:Dictionary=owner.get_instance(id)
+		var ids:Array=members.get(id,{}).keys();ids.sort()
+		var previous:Dictionary=p.rations
+		p.rations={};p.keepers=[];p.outputs={}
+		p.ready=not record.is_empty() and owner.structurally_ready(id)
+		new_pens[id]=p
+		if not p.ready or ids.is_empty():continue
+		if history.size()+new_rows.size()>=MAX_HISTORY:
+			return _pause_day("Livestock history limit reached; day paused before new rations or receipts. Receipt compaction is required.",day,stock)
+		var key:=_key(id,day)
+		if history.has(key):
+			last_error="Duplicate livestock day receipt; day not committed";return false
+		var keeper_count:=mini(ceili(float(ids.size())/ANIMALS_PER_KEEPER),available_workers.size()-index)
+		p.keepers=available_workers.slice(index,index+keeper_count)
+		index+=keeper_count
+		var served:=mini(ids.size(),keeper_count*ANIMALS_PER_KEEPER)
+		var forage_before:=int(p.forage)
+		var grown:=_growth(p,record,life,day)
+		p.forage=forage_before+grown
+		var inputs:Dictionary={};var outputs:Dictionary={}
+		var candidate_outputs:Dictionary={}
+		for j in ids.size():
+			var a:Dictionary=life.entities[ids[j]]
+			var profile:Dictionary=life.profiles[a.species_id]
+			var food_need:=_food_need(a,profile);var water_need:=_water_need(a,profile)
+			var grazed:=0
+			if profile.diet=="grazer":grazed=mini(food_need,int(p.forage))
+			elif profile.diet=="omnivore":grazed=mini(ceili(float(food_need)*.5),int(p.forage))
+			p.forage-=grazed
+			var food:=grazed;var water:=0
+			if j<served:
+				var feed_ids:Array=MEAT_FEED if profile.diet in ["predator","scavenger"] else PLANT_FEED
+				food+=_allocate(stock,feed_ids,food_need-food,inputs,allocated,era)
+				water=_allocate(stock,WATER_IDS,water_need,inputs,allocated,era)
+				var last:Dictionary=previous.get(a.id,{})
+				if not last.is_empty() and int(last.food_assigned)==int(last.food_need) and int(last.water_assigned)==int(last.water_need):
+					for resource in _goods(a,life,day):
+						if _eligible_resource(stock,resource,era):candidate_outputs[resource]=int(candidate_outputs.get(resource,0))+1
+			p.rations[a.id]={"food_need":food_need,"water_need":water_need,"food_assigned":food,"water_assigned":water,"food_left":food,"water_left":water,"grazed":grazed}
+		if not inputs.is_empty():
+			supply_receipts[_supply(key)]=inputs
+			for resource in inputs:allocated[resource]=int(allocated.get(resource,0))+int(inputs[resource])
+		var resources:Array=candidate_outputs.keys();resources.sort()
+		for resource in resources:
+			var units:=int(candidate_outputs[resource])
+			# A full physical stockpile blocks collection; receipt capacity
+			# exhaustion instead pauses the whole day, checked atomically.
+			if int(stock.available(resource))+int(proposed_outputs.get(resource,0))+units>stock.MAX_STOCK:continue
+			proposed_outputs[resource]=int(proposed_outputs.get(resource,0))+units
+			outputs[resource]=units
+			product_receipts[_output(key,resource)]={"resource":resource,"quantity":units}
+		p.outputs=outputs.duplicate()
+		var used:=forage_before+grown-int(p.forage)
+		new_rows[key]={"pen":id,"day":day,"inputs":inputs,"outputs":outputs,"forage_before":forage_before,"forage_growth":grown,"forage_used":used}
+	if not stock.commit_livestock_day(supply_receipts,product_receipts):
+		return _pause_day(str(stock.last_error)+"; livestock day paused before new rations.",day,stock)
+	# All actual paid stock and products committed together. No failure or
+	# callbacks after the authoritative inventory transaction.
+	pens=new_pens
+	history.merge(new_rows)
+	last_day=day
+	return true
+
+func view(record:Dictionary,life)->Dictionary:
+	if not _valid_record(record):return {}
+	var id:String=record.id
+	var p:Dictionary=pens.get(id,{})
+	var species:Dictionary={}
+	for animal in members.get(id,{}):
+		var a:Dictionary=life.entities.get(animal,{})
+		if not a.is_empty():species[a.species_key]=int(species.get(a.species_key,0))+1
+	var food:=0;var water:=0;var food_need:=0;var water_need:=0
+	for r in p.get("rations",{}).values():
+		food+=int(r.food_assigned);water+=int(r.water_assigned);food_need+=int(r.food_need);water_need+=int(r.water_need)
+	return {"animals":count(id),"capacity":int(record.plot_width)*int(record.plot_depth)/20,"species":species,"forage":int(p.get("forage",0)),"forage_capacity":int(record.plot_width)*int(record.plot_depth)/2,"food":food,"food_need":food_need,"water":water,"water_need":water_need,"keepers":p.get("keepers",[]).size(),"outputs":p.get("outputs",{}).duplicate(),"day":last_day,"history_limit":history.size()>=MAX_HISTORY,"blocked":last_error}
+
+func snapshot()->Dictionary:
+	if pens.is_empty():return {}
+	return {"schema":SCHEMA,"day":last_day,"pens":pens.duplicate(true),"assignments":assignments.duplicate(true),"history":history.duplicate(true)}
+
+static func _units(value:Variant,allowed:Array,limit:int)->bool:
+	if not value is Dictionary or value.size()>allowed.size():return false
+	for id in value:
+		if id not in allowed or not _whole(value[id],1,limit):return false
+	return true
+
+static func _int_units(raw:Dictionary)->Dictionary:
+	var out:Dictionary={}
+	for id in raw:out[id]=int(raw[id])
+	return out
+
+func restore(raw:Variant,receipts:Dictionary,actors:Dictionary,cold,day:int)->bool:
+	if not raw is Dictionary:return false
+	if raw.is_empty():return true
+	if raw.size()!=5 or raw.get("schema")!=SCHEMA or not _whole(raw.get("day"),-1,day) or not raw.get("pens") is Dictionary or raw.pens.is_empty() or raw.pens.size()>MAX_PENS or not raw.get("assignments") is Dictionary or raw.assignments.is_empty() or raw.assignments.size()>receipts.size() or not raw.get("history") is Dictionary or raw.history.size()>MAX_HISTORY:return false
+	var pen_index:Dictionary={}
+	var seen_keepers:Dictionary={}
+	for id in raw.pens:
+		var p:Variant=raw.pens[id]
+		if not id is String or id.is_empty() or id.length()>90 or ":" in id or not p is Dictionary or p.size()!=8 or p.get("definition_id") not in Plots.LIVESTOCK_IDS or not Plots.valid_size(p.get("w"),p.get("d"),p.definition_id) or not _whole(p.get("forage"),0,_forage_capacity(p)) or not p.get("ready") is bool or not p.get("keepers") is Array or p.keepers.size()>MAX_KEEPERS or not p.get("rations") is Dictionary or p.rations.size()>_capacity(p) or not _units(p.get("outputs"),_plot_outputs(p.definition_id),_capacity(p)):return false
+		pen_index[id]=0
+		var seen:Dictionary={}
+		for keeper in p.keepers:
+			if not keeper is String or keeper.is_empty() or seen.has(keeper) or seen_keepers.has(keeper):return false
+			seen[keeper]=true;seen_keepers[keeper]=true
+		for animal in p.rations:
+			var r:Variant=p.rations[animal]
+			var a:Dictionary=actors.get(animal,{})
+			if a.is_empty() and cold!=null:a=cold.unpack_actor(animal)
+			if a.is_empty() or raw.assignments.get(a.owner,"")!=id or not r is Dictionary or r.size()!=7 or not _whole(r.get("food_need"),1,8) or not _whole(r.get("water_need"),1,4) or not _whole(r.get("food_assigned"),0,int(r.food_need)) or not _whole(r.get("water_assigned"),0,int(r.water_need)) or not _whole(r.get("food_left"),0,int(r.food_assigned)) or not _whole(r.get("water_left"),0,int(r.water_assigned)) or not _whole(r.get("grazed"),0,int(r.food_assigned)):return false
+	for receipt in raw.assignments:
+		if not receipt is String or not receipt.begins_with("stray:SEED:") or not receipts.has(receipt) or not raw.pens.has(raw.assignments[receipt]):return false
+		pen_index[raw.assignments[receipt]]+=1
+	for id in pen_index:
+		if int(pen_index[id])<1:return false
+	var living_by_pen:Dictionary={}
+	for a in actors.values():
+		var id:String=str(raw.assignments.get(a.owner,""))
+		if id.is_empty():continue
+		if not Plots.supports_species(raw.pens[id].definition_id,str(a.species_key)):return false
+		if a.alive:living_by_pen[id]=int(living_by_pen.get(id,0))+1
+	for id in living_by_pen:
+		if int(living_by_pen[id])>_capacity(raw.pens[id]):return false
+	var verified_rows:Dictionary={}
+	for key in raw.history:
+		var r:Variant=raw.history[key]
+		if not key is String or not r is Dictionary or r.size()!=7 or not r.get("pen") is String or not raw.pens.has(r.pen) or not _whole(r.get("day"),0,int(raw.day)) or key!=_key(r.pen,int(r.day)):return false
+		var p:Dictionary=raw.pens[r.pen];var cap:=_forage_capacity(p)
+		if not _units(r.get("inputs"),PLANT_FEED+MEAT_FEED+WATER_IDS,12*_capacity(p)) or not _units(r.get("outputs"),_plot_outputs(p.definition_id),_capacity(p)) or not _whole(r.get("forage_before"),0,cap) or not _whole(r.get("forage_growth"),0,cap-int(r.forage_before)) or not _whole(r.get("forage_used"),0,int(r.forage_before)+int(r.forage_growth)):return false
+		if not verified_rows.has(r.pen):verified_rows[r.pen]=[]
+		verified_rows[r.pen].append(r)
+	for id in raw.pens:
+		var current:=0
+		var rows:Array=verified_rows.get(id,[])
+		rows.sort_custom(func(a,b):return int(a.day)<int(b.day))
+		for r in rows:
+			if int(r.forage_before)!=current:return false
+			current+=int(r.forage_growth)-int(r.forage_used)
+		if int(raw.pens[id].forage)!=current:return false
+		var p:Dictionary=raw.pens[id]
+		var latest:Dictionary=raw.history.get(_key(id,int(raw.day)),{})
+		if latest.is_empty():
+			if not p.rations.is_empty() or not p.outputs.is_empty():return false
+		else:
+			if p.outputs!=latest.outputs:return false
+			var used:=0;var feed:=0;var water:=0
+			for r in p.rations.values():used+=int(r.grazed);feed+=int(r.food_assigned)-int(r.grazed);water+=int(r.water_assigned)
+			var bought_feed:=0;var bought_water:=0
+			for resource in latest.inputs:
+				if resource in WATER_IDS:bought_water+=int(latest.inputs[resource])
+				else:bought_feed+=int(latest.inputs[resource])
+			if used!=int(latest.forage_used) or feed!=bought_feed or water!=bought_water:return false
+	pens=raw.pens.duplicate(true);assignments=raw.assignments.duplicate(true);history=raw.history.duplicate(true);last_day=int(raw.day)
+	# JSON represents numbers as floats. Restore exact integral ledger
+	# values, never retain a second numeric representation of stock.
+	for p in pens.values():
+		for field in ["w","d","forage"]:p[field]=int(p[field])
+		p.outputs=_int_units(p.outputs)
+		for id in p.rations:p.rations[id]=_int_units(p.rations[id])
+	for row in history.values():
+		for field in ["day","forage_before","forage_growth","forage_used"]:row[field]=int(row[field])
+		row.inputs=_int_units(row.inputs);row.outputs=_int_units(row.outputs)
+	reindex(actors);return true
+
+func validate_owners(owner,life,stock:Dictionary,day:int,people=null)->bool:
+	# Cross-owner save proof: assignment points to exact existing geometry,
+	# each real stock debit/credit is accounted for by a matching dated record.
+	if pens.is_empty():return true
+	if last_day>day or (last_day>=0 and day-last_day>1):return false
+	var records:Dictionary={}
+	var species_outputs:Dictionary={}
+	var citizen_ids:Dictionary={}
+	if people!=null:
+		# Include dead/former workers; a saved prior day's shift need not
+		# match today's availability, only a genuine lifetime identity.
+		for citizen in people.all_residents():citizen_ids[str(citizen.entity_id)]=true
+	for receipt in assignments:
+		var source:Dictionary=life.discovery_for_receipt(receipt)
+		if source.is_empty():return false
+		var pen:String=assignments[receipt]
+		if not species_outputs.has(pen):species_outputs[pen]={}
+		for resource in _species_outputs(life.profiles[source.model].species_key):species_outputs[pen][resource]=true
+	for id in pens:
+		var p:Dictionary=pens[id]
+		var record:Dictionary=owner.get_instance(id)
+		if not _valid_record(record) or record.definition_id!=p.definition_id or int(record.plot_width)!=int(p.w) or int(record.plot_depth)!=int(p.d):return false
+		records[id]=record
+		if people!=null:
+			for keeper in p.keepers:
+				if not citizen_ids.has(keeper):return false
+		for actor in members.get(id,{}):
+			var a:Dictionary=life.entities[actor]
+			if life.world.distance_m(record.lat,record.lon,a.home_lat,a.home_lon)>.05:return false
+	for key in history:
+		var row:Dictionary=history[key]
+		var p:Dictionary=pens[row.pen]
+		var witness:Dictionary={"w":p.w,"d":p.d,"forage":row.forage_before}
+		if int(row.forage_growth)!=_growth(witness,records[row.pen],life,int(row.day)):return false
+		var input_total:=0;var output_total:=0
+		for n in row.inputs.values():input_total+=int(n)
+		for n in row.outputs.values():output_total+=int(n)
+		if input_total>_capacity(p)*12 or output_total>_capacity(p)*3:return false
+		if not row.inputs.is_empty():
+			var s:Dictionary=stock.reservations.get(_supply(key),{})
+			if not s.get("requirements") is Dictionary or _int_units(s.requirements)!=row.inputs or s.get("status")!="consumed" or int(s.get("hour",-1))!=int(row.day)*24:return false
+		for resource in row.outputs:
+			if not species_outputs.get(row.pen,{}).has(resource):return false
+			var e:Dictionary=stock.external.get(_output(key,resource),{})
+			if e.get("resource")!=resource or int(e.get("quantity",-1))!=int(row.outputs[resource]) or int(e.get("hour",-1))!=int(row.day)*24:return false
+	return true
+
+func external_ids()->Array[String]:
+	var out:Array[String]=[]
+	for key in history:
+		for resource in history[key].outputs:out.append(_output(key,resource))
+	return out
+
+func supply_ids()->Array[String]:
+	var out:Array[String]=[]
+	for key in history:
+		if not history[key].inputs.is_empty():out.append(_supply(key))
+	return out

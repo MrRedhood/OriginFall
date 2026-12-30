@@ -3,6 +3,8 @@ extends RefCounted
 ## a real source mechanism from a reachable source, an owned resource, or a
 ## currently permitted production job. This module never discovers, credits,
 ## reserves, grows, spawns, or transports anything.
+const Managed=preload("res://game/scripts/managed_livestock.gd")
+const Playability=preload("res://game/scripts/city_playability.gd")
 const Binding=preload("res://game/scripts/gather_binding_catalog.gd")
 const Loose=preload("res://game/scripts/loose_sources.gd")
 const Botanical=preload("res://game/scripts/botanical_clipping.gd")
@@ -96,6 +98,14 @@ func _build(revision:int,city_v2:bool)->void:
 		for asset in Hunt.SPECIAL:
 			for id in Hunt.SPECIAL[asset]:
 				_route(id,"hunting","Specialist hunted-animal processing requires research, an operational compatible workshop and owned tool material; finite carcass product only.",asset)
+		for id in Managed.output_resources():
+			var route:=Playability.livestock_product_route(id)
+			if route.species.is_empty() or route.plots.is_empty():continue
+			var detail:="Managed livestock: compatible completed pen and genuine captured herd (%s); actual healthy adult, keeper shift and full finite feed/water ration required. Output credited once at the day boundary; no stock grant from artwork."%", ".join(route.species).replace("_"," ")
+			if id in Managed.MILK.values():detail+=" Milk requires an actual birth in the previous 180 game days."
+			elif id in Managed.EGGS.values():detail+=" Eggs are collected from non-incubating adult females on alternate days."
+			elif id=="sheep_wool":detail+=" Adult wool collection occurs on the 90-day age cycle."
+			_route(id,"livestock",detail,"",{"species_keys":route.species,"building_ids":route.plots})
 
 func source_routes(id:String,revision:int=Binding.LATEST_REVISION,city_v2:bool=true)->Array:
 	_build(revision,city_v2)
@@ -122,6 +132,7 @@ func describe(id:String,construction=null,production=null,context:Dictionary={})
 		var current:=Nonbuilding._site_support(q,construction)
 		if current:connected+=1
 		producers.append({"id":str(q.id),"name":str(q.name),"workstation":str(q.workstation),"era":str(q.era),"technology":str(q.tech),"connected":current})
+	var playability:="playable" if not routes.is_empty() or connected>0 else "reference_only"
 	var status:="reference_only"
 	if available_known and units>0:status="available"
 	elif repeated_route or connected>0:status="conditional_route"
@@ -136,7 +147,10 @@ func describe(id:String,construction=null,production=null,context:Dictionary={})
 	if connected>0:lines.append("%d catalog producer recipes have compatible construction definitions. Research, materials, labor, site and operating limits still apply."%connected)
 	elif not producers.is_empty():lines.append("Catalog producer recipes exist, but an executable construction route is not verified in this context.")
 	else:lines.append("No validated manufacturing producer in the catalog; use an actual natural/farm source when supported.")
-	if status=="reference_only":lines.append("No implemented acquisition route verified for this exact resource.")
+	if playability=="reference_only":
+		lines.append("Reference only: no implemented acquisition route verified for this exact resource. Existing owned stock, if any, remains valid.")
+	else:
+		lines.append("Playable acquisition route; availability, inputs, research and current site conditions are still conditional.")
 	var meta:Dictionary=_catalog.resource(id)
 	var can_search:bool=nearby and available_known and bool(context.get("camp",true))
 	if can_search and context.has("era") and not _catalog.era_allows(str(context.era),str(meta.era)):
@@ -144,4 +158,4 @@ func describe(id:String,construction=null,production=null,context:Dictionary={})
 	if can_search and id==Shed.RESOURCE and city_v2:
 		can_search=construction!=null and Hunt.feather_ready(construction,production,context.get("techs",[]),str(context.get("era","Stone Age")))
 		if not can_search:lines.append("Nearby feather collection is locked until specialist processing, operational workshop and owned tools are available.")
-	return {"resource_id":id,"name":str(meta.name),"available_known":available_known,"available_units":units,"status":status,"nearby_discovery":nearby,"can_search_nearby":can_search,"routes":routes,"producers":producers,"lines":lines}
+	return {"resource_id":id,"name":str(meta.name),"available_known":available_known,"available_units":units,"status":status,"playability":playability,"nearby_discovery":nearby,"can_search_nearby":can_search,"routes":routes,"producers":producers,"lines":lines}

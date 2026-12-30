@@ -1,5 +1,6 @@
 extends ColorRect
 ## Browse only. The existing workshop owns each quote, review and command.
+const Playability=preload("res://game/scripts/city_playability.gd")
 const Art=preload("res://game/ui/colony_art.gd")
 const Palette=preload("res://game/ui/workbench_theme.gd")
 const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
@@ -95,7 +96,7 @@ class Tile extends Button:
 		var factor:=minf((size.x-12)/picture.get_width(),h/picture.get_height())
 		var extent:=picture.get_size()*factor
 		draw_texture_rect(picture,Rect2(Vector2((size.x-extent.x)*.5,4+(h-extent.y)*.5),extent),false)
-		if data.has("cell"):
+		if data.has("cell") or data.get("playability")==Playability.REFERENCE:
 			draw_rect(Rect2(3,3,75,22),Color("#42535d"))
 			draw_string(font,Vector2(5,19),"View only",HORIZONTAL_ALIGNMENT_CENTER,71,13,Color.WHITE)
 		elif data.get("survey_only",false):
@@ -164,7 +165,7 @@ func configure(parent:Control,owner:Control)->void:
 	all_plans=_button(bar,"All plans",func():
 		if _valid_owner():_refresh_access(true))
 	all_plans.toggle_mode=true
-	all_plans.tooltip_text="Include locked designs and show their costs and research requirements."
+	all_plans.tooltip_text="Include locked plans and reference-only designs; reference cards cannot place buildings."
 	all_plans.hide()
 	search=LineEdit.new();search.placeholder_text="Find a building";search.clear_button_enabled=true
 	search.size_flags_horizontal=SIZE_EXPAND_FILL;bar.add_child(search)
@@ -284,7 +285,8 @@ func _show_window()->void:
 		tile.picture=_picture(d)
 		tile.caption_size=font_size-2
 		tile.tooltip_text=d.name
-		if progress_key.size()>5 and bool(progress_key[5]) and not d.has("cell"):
+		if d.get("playability")==Playability.REFERENCE:tile.tooltip_text+=" · Reference only"
+		if progress_key.size()>5 and bool(progress_key[5]) and not d.has("cell") and d.get("playability")!=Playability.REFERENCE:
 			var pricing:Dictionary=workshop._authority.placement_definition(d.id,Plots.minimum(d.id) if Plots.is_plot(d.id) else 0,Plots.minimum(d.id) if Plots.is_plot(d.id) else 0)
 			tile.tooltip_text+=" · %d OC"%Coin.building_price(pricing)
 		tile.toggle_mode=true
@@ -337,6 +339,14 @@ func open()->void:
 	else:
 		if workshop._ctx().get("research_enabled",false):exteriors.clear()
 		else:_read_exteriors()
+	# Preserve legacy preview galleries; V2 presents only proven operational
+	# plans by default. The All plans button includes explicitly marked
+	# reference designs without authorizing construction.
+	if bool(workshop._ctx().get("research_enabled",false)):
+		for d in entries:
+			var evidence:Dictionary=workshop._plan_evidence(d)
+			d["playability"]=evidence.status
+			d["playability_reason"]=evidence.reason
 	_catalog_entries=entries.duplicate(true)
 	search.release_focus()
 	show();move_to_front();_layout();_refresh_access(true)
@@ -355,6 +365,7 @@ func _refresh_access(force:bool=false)->void:
 	var ready:Array=[]
 	var future:Array=[]
 	var surveys:Array=[]
+	var references:Array=[]
 	for original in _catalog_entries:
 		var d:Dictionary=original.duplicate(true)
 		var age:String=Camp.required(d,Construction.ERA_ORDER,bool(key[4])) if key[0] else d.era
@@ -370,6 +381,10 @@ func _refresh_access(force:bool=false)->void:
 		if Construction.ERA_ORDER.find(key[1])<Construction.ERA_ORDER.find(age):reasons.append(age)
 		for tech in d.techs:
 			if tech not in key[2]:reasons.append(tech)
+		if d.get("playability")==Playability.REFERENCE:
+			d["survey_only"]=false
+			references.append(d)
+			continue
 		d["survey_only"]=not reasons.is_empty() and Art.SURVEY_MESH.has(d.id)
 		if d.survey_only and not include_locked:surveys.append(d)
 		elif reasons.is_empty():ready.append(d)
@@ -377,7 +392,7 @@ func _refresh_access(force:bool=false)->void:
 			d["survey_only"]=false
 			locked[d.id]=", ".join(reasons)
 			future.append(d)
-	entries=ready if bool(key[4]) and not include_locked else ready+future+surveys
+	entries=ready if bool(key[4]) and not include_locked else ready+future+surveys+references
 	_populate()
 
 func _valid_owner()->bool:
@@ -534,15 +549,18 @@ func _select(index:int)->void:
 		info.text="\n".join(details)
 		return
 	preview.text="Survey range" if selection.survey_only else "Preview site"
-	preview.disabled=locked.has(selection.id) and (progress_key[0] or _v1_mode or all_plans.button_pressed)
+	preview.disabled=selection.get("playability")==Playability.REFERENCE or (locked.has(selection.id) and (progress_key[0] or _v1_mode or all_plans.button_pressed))
 	if preview.disabled:
-		preview.text="Locked";workshop.site_preview_changed.emit({})
+		preview.text="View only" if selection.get("playability")==Playability.REFERENCE else "Locked";workshop.site_preview_changed.emit({})
 	info.scroll_to_line(0);_describe()
 
 func _describe()->void:
 	if selection.is_empty() or selection.has("cell") or not _valid_owner():return
 	var d:=selection
 	var rows:=PackedStringArray([d.name,"%s · %s"%[Art.category(d),requirements.get(d.id,d.era)],"%s × %s m"%[d.site_width_m,d.site_depth_m]])
+	if d.has("playability"):
+		if d.playability==Playability.REFERENCE:rows[1]="Reference only · "+rows[1]
+		rows.append(("Reference only · " if d.playability==Playability.REFERENCE else "Playable · ")+str(d.playability_reason))
 	if workshop._authority.has_method("tile_placement_enabled") and workshop._authority.tile_placement_enabled():
 		rows.append(("%d–200 tiles per side · drag to size"%Plots.minimum(d.id)) if Plots.is_plot(d.id) else "%d × %d tiles"%[ceili(d.site_width_m),ceili(d.site_depth_m)])
 	if _v1_mode:
@@ -584,7 +602,10 @@ func _describe()->void:
 	# Keep costs above long research and service descriptions.
 	for i in bill.size():rows.insert(i+2,bill[i])
 	rows.append("Materials are consumed by stage. Work waits for missing stock.")
-	if not str(d.get("notes","")).is_empty():rows.append("\n"+str(d.notes))
+	# Preserve the historical catalog fingerprint while displaying the
+	# actual live livestock mechanic, not its former planning-only note.
+	if str(d.get("role",""))=="livestock":rows.append("\nCompleted enclosure: compatible captured animals, finite feed/water and grazing; idle keeper shifts collect species-specific goods. Empty pens remain inactive.")
+	elif not str(d.get("notes","")).is_empty():rows.append("\n"+str(d.notes))
 	var body:="\n".join(rows)
 	if info.text!=body:info.text=body
 

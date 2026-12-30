@@ -1,5 +1,6 @@
 class_name OriginFallConstructionPanel
 extends PanelContainer
+const Playability=preload("res://game/scripts/city_playability.gd")
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 var _city_style:=false
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
@@ -46,6 +47,7 @@ var _dispatch:Callable
 var _ready_ui:=false
 var _defs:Array=[]
 var _all_defs:Array=[]
+var _playability_cache:Dictionary={}
 var _building_search:LineEdit
 var _role_picker:OptionButton
 var _results_label:Label
@@ -192,6 +194,7 @@ func bind(authority,production,context_provider:Callable,command_dispatch:Callab
 		if _route_strip_panel!=null:_route_strip_panel.clear(false)
 		_material_definition="";_current_material_plan=MaterialPlans.STANDARD
 		_supply_id=""
+		_playability_cache.clear()
 	_authority=authority;_production=production;_context=context_provider;_production_view=production_view
 	_binding_revision=next_revision
 	_dispatch=command_dispatch if command_dispatch.is_valid() else Callable(authority,"execute_command")
@@ -221,7 +224,7 @@ func _reject_binding()->bool:
 	if is_instance_valid(_supply_box):
 		_supply_box.hide();_supply_picker.clear();_supply_detail.text="";_supply_summary.text="";_supply_guide.disabled=true
 	_authority=null;_production=null;_production_view=null;_context=Callable();_dispatch=Callable();_binding_revision=-1
-	_defs=[];_all_defs=[];_instances=[];_recipes=[];_jobs=[];_stock_rows=[];_clearance_rows=[]
+	_defs=[];_all_defs=[];_playability_cache.clear();_instances=[];_recipes=[];_jobs=[];_stock_rows=[];_clearance_rows=[]
 	_current_def="";_current_instance="";_current_recipe="";_current_job="";_material_definition="";_current_material_plan=MaterialPlans.STANDARD;_material_rows=[];_selected_stock_id="";_selected_clearance="";_site_boundary_wait=false
 	_forget_review();_preview_cancelled=false
 	if _route_strip_panel!=null:_route_strip_panel.clear(false);_route_strip_panel.hide()
@@ -528,6 +531,14 @@ func refresh()->void:
 	_place.disabled=_place.disabled or _current_def.is_empty() or _authority.pending_work() or not current.has("lat") or not current.has("lon")
 	_sync_review_card()
 
+# The construction catalog cannot change within a bound owner revision.
+# Cache presentation-only evidence; rebuilding it on every HUD refresh or
+# every search keystroke would add unnecessary allocations on Android.
+func _plan_evidence(d:Dictionary)->Dictionary:
+	var id:=str(d.id)
+	if not _playability_cache.has(id):_playability_cache[id]=Playability.building(d,_production.catalog,_authority)
+	return _playability_cache[id]
+
 func _refresh_definitions(changed:bool)->void:
 	if not _guard_binding():return
 	var query:=_building_search.text.strip_edges().to_lower()
@@ -535,6 +546,7 @@ func _refresh_definitions(changed:bool)->void:
 	var access:=_ctx()
 	_defs=[]
 	for d in _all_defs:
+		if bool(access.get("research_enabled",false)) and _plan_evidence(d).status==Playability.REFERENCE:continue
 		if bool(access.get("research_enabled",false)) and str(d.id)!=_explicit_preview_id:
 			var age:String=preload("res://game/scripts/settler_camp.gd").required(d,_authority.ERA_ORDER,true)
 			if _authority.ERA_ORDER.find(str(access.get("era","Stone Age")))<_authority.ERA_ORDER.find(age) or access.get("research_gates",{}).has(d.id):continue
@@ -545,6 +557,9 @@ func _refresh_definitions(changed:bool)->void:
 		var keywords:=(str(d.name)+" "+str(d.era)+" "+str(d.id)).to_lower()
 		if (role.is_empty() or str(d.get("role",""))==role) and (query.is_empty() or keywords.contains(query)):_defs.append(d)
 	_results_label.text="%d of %d blueprints"%[_defs.size(),_all_defs.size()]
+	if bool(access.get("research_enabled",false)):
+		var playable:int=_playability_cache.values().filter(func(e):return e.status==Playability.PLAYABLE).size()
+		_results_label.text="%d of %d playable plans"%[_defs.size(),playable]
 	var old:=_current_def
 	var di:=_fill(_def_picker,_defs,_current_def,func(d):return str(d.name)+" • "+str(d.era),"No matching blueprints")
 	_current_def=str(_defs[di].id) if di>=0 else ""
@@ -1052,6 +1067,12 @@ func _refresh_instance()->void:
 		if str(b.status) in ["planned","building"]:
 			_work_label.text+="\nRemaining construction: %d crew-hours"%maxi(0,int(p.labor_total)-int(p.labor_done))
 			if int(b.crew)==0:_work_label.text+=" • assign crew to progress."
+	if p.has("livestock") and not p.livestock.is_empty():
+		var pen:Dictionary=p.livestock
+		_work_label.text+="\nLivestock: %d / %d • keepers %d\nFinite grass: %d / %d • food %d/%d • water %d/%d"%[pen.animals,pen.capacity,pen.keepers,pen.forage,pen.forage_capacity,pen.food,pen.food_need,pen.water,pen.water_need]
+		if pen.animals==0:_work_label.text+="\nEmpty pen. Search the wilderness for compatible animals."
+		else:_work_label.text+="\nAnimals: "+_resources(pen.species)+"\nLast collected goods: "+_resources(pen.outputs)
+		if not str(pen.get("blocked","")).is_empty():_work_label.text+="\n"+str(pen.blocked)
 	if p.has("path_connectivity"):
 		var connection:Dictionary=p.path_connectivity
 		if not connection.is_empty():

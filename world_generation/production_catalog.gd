@@ -113,6 +113,10 @@ func era_allows(actual:String,required:String)->bool:
 func workstation(id:String)->Dictionary:
 	if valid and _data.workstations.has(id):return {"id":id,"name":_data.workstations[id],"source_document":_data.get("workstation_sources",{}).get(id,"docs/assets/asset_status.md")}
 	return {}
+func technology_ids()->Array[String]:
+	var ids:Array[String]=[]
+	if valid:ids.assign(_data.technologies.keys());ids.sort()
+	return ids
 func technology(id:String)->Dictionary:
 	if valid and _data.technologies.has(id):return {"id":id,"name":_data.technologies[id]}
 	return {}

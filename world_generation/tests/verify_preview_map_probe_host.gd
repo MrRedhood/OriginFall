@@ -60,6 +60,23 @@ func run()->void:
 	ck(detail is Dictionary and p.STARTUP_DIAGNOSTICS.all(func(k):return detail.has(k)) and detail.virtual_window_diagnostics.coarse_triangles==18432,"all prior observational metrics separately preserved")
 	print("PREVIEW_STARTUP_LOG_BYTES primary=",primary_line.to_utf8_buffer().size()," diagnostics=",diagnostic_line.to_utf8_buffer().size())
 	var w:Node=controller.world
+	# Exercise the real producer with every actual catalog identity. It
+	# must preserve all IDs in ordered, UTF8-bounded transport records.
+	var ids:Array=w.workshop.construction.definitions().map(func(d):return str(d.id))
+	var receipt:Array[String]=p.catalog_receipt_lines({"state":"All","cards":ids.size()},ids,1)
+	var restored:Array=[]
+	ck(ids.size()>=153 and receipt.size()==ceili(float(ids.size())/p.CATALOG_IDS_PER_PART)+1,"Catalog receipt includes every actual plan")
+	for i in maxi(0,receipt.size()-1):
+		var part=JSON.parse_string(receipt[i].trim_prefix(p.CATALOG_IDS_MARKER))
+		ck(receipt[i].begins_with(p.CATALOG_IDS_MARKER) and receipt[i].to_utf8_buffer().size()<=p.STARTUP_LOG_MAX_BYTES and part is Dictionary and part.sequence==1 and part.index==i,"Complete bounded ordered catalog ID part")
+		if part is Dictionary and part.get("ids") is Array:restored.append_array(part.ids)
+	if not receipt.is_empty():
+		var last=JSON.parse_string(receipt.back().trim_prefix(p.CATALOG_MARKER))
+		ck(receipt.back().begins_with(p.CATALOG_MARKER) and receipt.back().to_utf8_buffer().size()<=p.STARTUP_LOG_MAX_BYTES and last is Dictionary and last.ids_count==ids.size() and last.ids_sha256==JSON.stringify(ids).sha256_text() and restored==ids,"Complete digest-verified catalog summary and exact ID reconstruction")
+	ck(p.catalog_receipt_lines({"state":"All","cards":ids.size()+1},ids,2).is_empty() and p.catalog_receipt_lines({"state":"All","cards":2},["same","same"],3).is_empty(),"Invalid catalog count and duplicate ID rejected before publication")
+	# Feed the exact producer's wire bytes to the Python consumer in CI.
+	for line in receipt:print(line)
+	print("PREVIEW_CATALOG_LOG_BYTES parts=",receipt.size()," ids=",ids.size())
 	var map=w.map
 	var globe:=w.find_child("WorldHUDMap",true,false) as Button
 	var origin:Vector2i=w.world.origin_chunk

@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "base_commit": "fdfe0c787ba11ee308ce8ae4fc262ff9536d3c87",
+  "scope": "Godot 4.8 Linux headless actual imported 205-pack legacy stage; exact test paths and isolated per-execution user directories. Host FPS caps are not Android measurements.",
+  "source_sha256": {
+    "world_generation/planet_preview.gd": "d01bf0427b7fb58af3d31c8a39dfa2630baaba9d6c6b83380d879ca521a96731",
+    "world_generation/game/scripts/settler_view.gd": "8328a85c7cf77e61888985777bf24cfeb4af3f55d1bb4141b54a241004d240a8",
+    "world_generation/game/scripts/independent_session.gd": "e3e3ccba7890038204bf1876e8bbd5a52a26101b4b79b80ddb4f8a2f46568167",
+    "world_generation/game/tests/verify_real_camera_gestures.gd": "0a4405eb6a38d1ecc32737133e05a46ab8f00a1ab793007eeb989be347f2ff16",
+    "world_generation/game/tests/verify_virtual_game_entry.gd": "7bbdea8be562173f4fc3ad147ad496889da3a6b699b94cc597bbab30f0119db3"
+  },
+  "checks_per_run": 54,
+  "total_assertions": 324,
+  "runs": [
+    {
+      "status": "pass",
+      "exit_code": 0,
+      "completion_marker": "REAL_CAMERA_GESTURES ",
+      "marker_observed": true,
+      "unexpected_diagnostics": {},
+      "expected_diagnostics_observed": {},
+      "expected_diagnostics_missing": {},
+      "nonzero_failure_counters": [],
+      "log_bytes": 397,
+      "log_sha256": "deb935efb5ed8789a8c513ffa647e48ef3c8e8b31987369fc24407747bb4d9d7",
+      "cap": 20,
+      "elapsed_seconds": 10.587,
+      "marker": [
+        "REAL_CAMERA_GESTURES checks=54 failures=0"
+      ]
+    },
+    {
+      "status": "pass",
+      "exit_code": 0,
+      "completion_marker": "REAL_CAMERA_GESTURES ",
+      "marker_observed": true,
+      "unexpected_diagnostics": {},
+      "expected_diagnostics_observed": {},
+      "expected_diagnostics_missing": {},
+      "nonzero_failure_counters": [],
+      "log_bytes": 397,
+      "log_sha256": "b057298bf83e8ca4e16784fb1912c068d020dcd1bc86c1f0bc405d95fbc80224",
+      "cap": 60,
+      "elapsed_seconds": 9.459,
+      "marker": [
+        "REAL_CAMERA_GESTURES checks=54 failures=0"
+      ]
+    },
+    {
+      "status": "pass",
+      "exit_code": 0,
+      "completion_marker": "REAL_CAMERA_GESTURES ",
+      "marker_observed": true,
+      "unexpected_diagnostics": {},
+      "expected_diagnostics_observed": {},
+      "expected_diagnostics_missing": {},
+      "nonzero_failure_counters": [],
+      "log_bytes": 397,
+      "log_sha256": "b057298bf83e8ca4e16784fb1912c068d020dcd1bc86c1f0bc405d95fbc80224",
+      "cap": 20,
+      "elapsed_seconds": 9.058,
+      "marker": [
+        "REAL_CAMERA_GESTURES checks=54 failures=0"
+      ]
+    },
+    {
+      "status": "pass",
+      "exit_code": 0,
+      "completion_marker": "REAL_CAMERA_GESTURES ",
+      "marker_observed": true,
+      "unexpected_diagnostics": {},
+      "expected_diagnostics_observed": {},
+      "expected_diagnostics_missing": {},
+      "nonzero_failure_counters": [],
+      "log_bytes": 397,
+      "log_sha256": "deb935efb5ed8789a8c513ffa647e48ef3c8e8b31987369fc24407747bb4d9d7",
+      "cap": 60,
+      "elapsed_seconds": 10.122,
+      "marker": [
+        "REAL_CAMERA_GESTURES checks=54 failures=0"
+      ]
+    },
+    {
+      "status": "pass",
+      "exit_code": 0,
+      "completion_marker": "REAL_CAMERA_GESTURES ",
+      "marker_observed": true,
+      "unexpected_diagnostics": {},
+      "expected_diagnostics_observed": {},
+      "expected_diagnostics_missing": {},
+      "nonzero_failure_counters": [],
+      "log_bytes": 397,
+      "log_sha256": "b057298bf83e8ca4e16784fb1912c068d020dcd1bc86c1f0bc405d95fbc80224",
+      "cap": 20,
+      "elapsed_seconds": 9.92,
+      "marker": [
+        "REAL_CAMERA_GESTURES checks=54 failures=0"
+      ]
+    },
+    {
+      "status": "pass",
+      "exit_code": 0,
+      "completion_marker": "REAL_CAMERA_GESTURES ",
+      "marker_observed": true,
+      "unexpected_diagnostics": {},
+      "expected_diagnostics_observed": {},
+      "expected_diagnostics_missing": {},
+      "nonzero_failure_counters": [],
+      "log_bytes": 397,
+      "log_sha256": "b057298bf83e8ca4e16784fb1912c068d020dcd1bc86c1f0bc405d95fbc80224",
+      "cap": 60,
+      "elapsed_seconds": 9.66,
+      "marker": [
+        "REAL_CAMERA_GESTURES checks=54 failures=0"
+      ]
+    }
+  ],
+  "virtual_v1_follow_test": {
+    "checks": 243,
+    "failures": 0,
+    "stage": "Actual admitted V1 geometry and content (166 original-stage packs), Godot 4.8 headless; combined camera and catalog candidates before livestock merge.",
+    "log_sha256": "203f5f76eb6192828ce8ca62a311b5318f3fabd3def1dd7293070792f7cf3121",
+    "marker": "VIRTUAL_GAME_ENTRY_QA checks=243 failures=0 retained_detail_nodes=5 metrics={\"active_triangles\":71259,\"background_regions\":{\"active_owned_regions\":1,\"addressable_regions\":22500,\"background_tick_usec\":11,\"coarse_regions\":0,\"day\":1,\"pending_day\":0,\"population\":30,\"regions\":1,\"resource_records\":0,\"routes\":0},\"background_tick_usec\":11,\"building_batches\":{\"active_triangles\":0,\"buckets\":0,\"instances\":0,\"surface_submissions\":0,\"updated_buckets\":0},\"citizen_lod\":{\"crowd_buckets\":0,\"crowd_instances\":0,\"crowd_meshes\":6,\"crowd_triangles\":0,\"individual_actors\":30,\"individual_close\":4,\"individual_triangles\":21397,\"v1_enabled\":true},\"coarse_bounds_m\":[744000,744000,756000,756000],\"coarse_evictions\":37,\"coarse_loaded\":36,\"coarse_max_upload_usec\":255,\"coarse_pending\":0,\"coarse_publications\":73,\"coarse_requested\":36,\"coarse_sector_m\":2000,\"coarse_triangles\":18432,\"detail_max_upload_msec\":5,\"detailed_chunks\":25,\"far_structure_markers\":{\"buckets\":0,\"markers\":0,\"triangles\":0},\"fauna_lod\":{\"active\":12,\"cached_packs\":6,\"close\":0,\"close_pack_cached\":false,\"close_requests\":0,\"close_triangles\":0,\"far\":12,\"near\":0,\"pending_packs\":0,\"static_batch\":{\"batches\":12,\"cached_models\":9,\"instance_capacity\":48,\"instances\":12,\"max_bind_delta\":0.0000596583413425833,\"sector_size_m\":128.0,\"surface_batches\":12,\"triangles\":1934}},\"geometry\":{\"complete\":true,\"scope\":\"resident visible mesh geometry; not GPU primitive submissions\",\"triangles\":71259,\"unique_mesh_resources\":131,\"visible_mesh_nodes\":177},\"haul_lod\":{\"buckets\":0,\"cached_models\":0,\"error\":\"\",\"pack_requests\":0,\"pending\":false,\"selected\":0,\"triangles\":0,\"visible\":0},\"loaded_chunks\":61,\"origin_chunk\":[5859,5859],\"origin_shifts\":1,\"region_capacity\":22500,\"regional_environment\":{\"bounds_m\":[750000,750000,760000,760000],\"day\":1,\"dominant_biome\":\"Temperate forest\",\"drought_samples\":0,\"mean_elevation_m\":251.409225565733,\"mean_rain_mm_day\":5.31271664902176,\"mean_temperature_c\":3.45024873694492,\"region_id\":11325,\"region_x\":75,\"region_z\":75,\"sample_count\":5,\"storm_samples\":0,\"water_samples\":1},\"render_window_km\":12,\"v1_citizen_registry_ready\":true,\"world_position\":{\"chunk_x\":5859,\"chunk_z\":5859,\"local_x\":48.0,\"local_z\":48.0,\"region_id\":11325},\"world_size_km\":[1500,1500]} citizen_measurements={\"crowd\":{\"crowd_buckets\":6,\"crowd_instances\":30,\"crowd_meshes\":6,\"crowd_triangles\":4200,\"individual_actors\":0,\"individual_close\":0,\"individual_triangles\":0,\"v1_enabled\":true},\"near\":{\"crowd_buckets\":0,\"crowd_instances\":0,\"crowd_meshes\":0,\"crowd_triangles\":0,\"individual_actors\":30,\"individual_close\":4,\"individual_triangles\":21397,\"v1_enabled\":true}}"
+  }
+}

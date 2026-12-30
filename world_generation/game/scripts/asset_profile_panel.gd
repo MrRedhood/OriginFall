@@ -138,10 +138,10 @@ static func profile_text(profile:Dictionary)->String:
 		var plan:Dictionary=profile.construction_requirements
 		var materials:PackedStringArray=[]
 		for name in plan.materials:materials.append("%s × %d"%[name,int(plan.materials[name])])
-		lines.append("Construction requirements (game units)\n%s\n%d person-hours • %s × %s m\n%s"%[", ".join(materials),int(plan.labor_hours),str(plan.width_m),str(plan.depth_m),str(plan.era)])
+		lines.append(("%s (game units)\n%s\n%d person-hours • %s × %s m\n%s")%["Construction requirements (reference estimate — no placement)" if profile.get("construction_reference_only",false) else "Construction requirements",", ".join(materials),int(plan.labor_hours),str(plan.width_m),str(plan.depth_m),str(plan.era)])
 		_line(lines,"Tile footprint",plan.get("tile_footprint",""))
 		var rule:String=str(plan.get("site_rule","")).replace("_"," ")
-		_line(lines,"Verified building role",str(plan.get("role","")).replace("_"," "))
+		_line(lines,"Catalog design role" if profile.get("construction_reference_only",false) else "Verified building role",str(plan.get("role","")).replace("_"," "))
 		if not rule.is_empty():_line(lines,"Site requirements","%s • maximum slope %s°"%[rule,str(plan.get("max_slope_deg",0))])
 		if str(plan.get("role",""))=="shelter":_line(lines,"Housing capacity",str(plan.get("capacity",0))+" residents")
 		if str(plan.get("role",""))=="safety":_line(lines,"Safety staffing capacity",str(plan.get("capacity",0))+" staff")

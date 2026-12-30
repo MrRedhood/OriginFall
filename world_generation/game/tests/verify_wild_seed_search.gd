@@ -139,6 +139,27 @@ func run()->void:
 					var shot:={"id":"search_"+extra,"species_id":extra,"low_poly":true,"visual_detail":detail,"life_stage":"adult"}
 					ck(presenter.show_entity(shot,Vector3.ZERO,0.0,"walk"),"Reduced domestic "+extra+" "+detail+" "+presenter.get_last_error())
 					presenter.remove_entity(shot.id)
+			# Existing dedicated juvenile assets of search-only managed species
+			# must remain renderable in the compact mobile stage after birth.
+			var juvenile_models:Dictionary={}
+			var profile_ids:Array=e.profiles.keys();profile_ids.sort()
+			for baby in profile_ids:
+				var pr:Dictionary=e.profiles[baby]
+				if pr.management!="managed" or pr.model_stage!="juvenile":continue
+				for candidate in profile_ids:
+					if candidate.begins_with("PAN-") and e.profiles[candidate].species_key==pr.species_key and str(e.profiles[candidate].model_stage).begins_with("adult"):
+						juvenile_models[baby]=candidate;break
+			for adult in e.juvenile_assets:
+				if adult.begins_with("PAN-") and e.profiles[adult].management=="managed":juvenile_models[e.juvenile_assets[adult].id]=adult
+			var babies:Array=juvenile_models.keys();babies.sort()
+			for baby in babies:
+				var adult:String=juvenile_models[baby]
+				ck(e._search_lifecycle_model(baby),"Actual checked managed juvenile model · "+baby)
+				for detail in ["near","far"]:
+					var juvenile:={"id":"search_juvenile_"+baby,"species_id":baby,"taxon_model_id":adult,"low_poly":true,"visual_detail":detail,"life_stage":"juvenile","juvenile_visual_available":true,"juvenile_render_mode":"verified_juvenile"}
+					ck(presenter.show_entity(juvenile,Vector3.ZERO,0.0,"walk"),"Reduced managed juvenile "+baby+" "+detail+" "+presenter.get_last_error())
+					presenter.remove_entity(juvenile.id)
+			ck(babies.size()==16,"All sixteen existing managed juvenile dependencies staged")
 			presenter.free()
 		for model in e.profiles:
 			var entry:Dictionary=e.profiles[model]
@@ -165,6 +186,7 @@ func run()->void:
 		panel.seed_search_button.pressed.emit()
 		ck(calls.size()==2 and ui_session.production.available(found.resource_id)==found.capacity and panel.status.text.contains("already been collected"),"Player sees exhaustion result instead of duplicate grants")
 		var before:int=ui_life.entities.size()
+		var before_pen_fixture:Dictionary=ui_life.snapshot()
 		var stock_before:Dictionary=ui_session.production.inventory_snapshot()
 		panel.animal_search_button.pressed.emit()
 		ck(calls.back()=={"api":1,"action":"search_wild_animals"} and ui_session.pasture_trip.is_empty() and ui_life.entities.size()==before,"No direct capture without pasture")
@@ -198,6 +220,10 @@ func run()->void:
 		ck(ui_life.entities.size()==before+1,"Already escorted site cannot deliver twice")
 		var restored_life:=Ecology.new()
 		ck(restored_life.initialize(w,Plants.new(w.world_seed),null,false) and restored_life.restore(ui_life.snapshot()) and restored_life.pasture_count(pen)==1,"Delivered animal and home survive reload")
+		# This hand-authored construction row is an isolated escort fixture,
+		# not a valid full construction save. Restore both owners before
+		# testing a separate queued-area full save.
+		ck(ui_life.restore(before_pen_fixture),"Remove the temporary escort fixture without orphaning its managed animals")
 		ui_session.construction._records.erase(pen.id)
 		panel.queue_free()
 		var idle:Array=ui_session._idle_searchers(1,[])

@@ -102,6 +102,44 @@ func credit_external_reserved(id:String,quantity:int,external_id:String,reservat
 	_economy_revision+=1
 	return true
 
+## Internal livestock day transaction. The ecology owns already-planned
+## pen forage/rations and biological products; the shared production owner
+## validates every exact stock receipt and the aggregate before mutating any.
+## Never exposed through UI commands or used for arbitrary resource grants.
+func _livestock_receipt_valid(receipt:Variant,suffix:String)->bool:
+	if not receipt is String or clock%24!=0:return false
+	var parts:=str(receipt).split(":")
+	return parts.size()>=4 and parts[0]=="livestock" and not parts[1].is_empty() and parts[2]==str(clock/24) and str(receipt)=="livestock:"+parts[1]+":"+parts[2]+suffix
+
+func commit_livestock_day(supplies:Dictionary,products:Dictionary)->bool:
+	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
+	if supplies.is_empty() and products.is_empty():return true
+	if _external.size()+_reservations.size()+supplies.size()+products.size()>MAX_RECEIPTS:return _fail("Production receipt limit reached; livestock day not committed")
+	var debits:Dictionary={};var credits:Dictionary={}
+	for receipt in supplies:
+		if not _livestock_receipt_valid(receipt,":supply") or not _receipt_available(receipt) or products.has(receipt) or not _valid_units(supplies[receipt]):return _fail("Invalid or duplicate livestock supply receipt")
+		for id in supplies[receipt]:
+			var n:=int(supplies[receipt][id])
+			if int(debits.get(id,0))>MAX_STOCK-n:return _fail("Livestock debit overflow")
+			debits[id]=int(debits.get(id,0))+n
+	for receipt in products:
+		var row:Variant=products[receipt]
+		if not row is Dictionary or row.size()!=2 or not row.get("resource") is String or not catalog.has_resource(row.resource) or not _whole(row.get("quantity"),1,MAX_STOCK):return _fail("Invalid livestock product")
+		if not _livestock_receipt_valid(receipt,":output:"+str(row.resource)) or not _receipt_available(receipt):return _fail("Invalid or duplicate livestock output receipt")
+		var n:=int(row.quantity)
+		if int(credits.get(row.resource,0))>MAX_STOCK-n:return _fail("Livestock credit overflow")
+		credits[row.resource]=int(credits.get(row.resource,0))+n
+	for id in debits:
+		if available(id)<int(debits[id]):return _fail("Insufficient owned livestock supply "+id)
+	for id in credits:
+		if available(id)-int(debits.get(id,0))>MAX_STOCK-int(credits[id]):return _fail("Livestock product stock capacity exceeded")
+	# No callbacks or worker interleaving below; all checks preceded mutation.
+	if not debits.is_empty():_subtract(debits)
+	if not credits.is_empty():_add(credits)
+	for receipt in supplies:_reservations[receipt]={"status":"consumed","requirements":_normalized(supplies[receipt]),"hour":clock}
+	for receipt in products:_external[receipt]={"resource":str(products[receipt].resource),"quantity":int(products[receipt].quantity),"hour":clock}
+	return true
+
 func reserve_inputs(requirements:Dictionary,receipt_id:String)->bool:
 	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
 	if receipt_id.begins_with("production:"):return _fail("Private production receipt namespace")

@@ -373,6 +373,13 @@ var _camera_gestures=CameraGestures.new()
 var _plot_pointer:=-2 # -2 none, -1 physical mouse, otherwise touch index
 var _camera_input_dirty:=false
 var last_pick_ms:=-1000
+const MIN_CITY_ZOOM:=5.0
+const FOLLOW_START_ZOOM:=12.0
+var followed_citizen_id:=""
+var follow_button:Button
+var _follow_stream_target:=Vector3(INF,INF,INF)
+var _follow_caption:=""
+
 
 var living
 var motion=Motion.new()
@@ -526,6 +533,10 @@ func _ready()->void:
 	var cultivate:=Button.new();cultivate.text="Cultivate";cultivate.custom_minimum_size=Vector2(115,40);root.add_child(cultivate);cultivate.pressed.connect(_toggle_cultivation)
 	profile_panel=ProfilePanel.new(world_icon_source);root.add_child(profile_panel);profile_panel.reference_requested.connect(_open_asset_reference)
 	profile_panel.visibility_changed.connect(_update_close_wildlife_inspection)
+	follow_button=Button.new();follow_button.name="StopCitizenFollow"
+	follow_button.custom_minimum_size=Vector2(120,44);follow_button.text="Stop follow";follow_button.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	follow_button.pressed.connect(_stop_citizen_follow);root.add_child(follow_button);follow_button.hide()
+
 	var vb=JSON.parse_string(FileAccess.get_file_as_string("res://data/vegetation_motion_bindings.json"))
 	if vb is Dictionary:vegetation_bindings=vb
 	label=Label.new();label.position=Vector2(18,12);label.add_theme_font_size_override("font_size",18);label.add_theme_color_override("font_color",Color.WHITE);label.add_theme_color_override("font_outline_color",UITheme.OUTLINE);label.add_theme_constant_override("outline_size",6);root.add_child(label)
@@ -722,6 +733,7 @@ func _place_camp()->void:
 	settler_view.begin_arrival(world,workshop.camp,workshop.construction,target,zoom)
 
 func _toggle_map()->void:
+	_stop_citizen_follow()
 	if haul_panel!=null:haul_panel.hide()
 	_camera_gestures.reset()
 	if map_open:
@@ -751,6 +763,7 @@ func _season()->void:
 	if living!=null:living.request_days(91)
 
 func _jump(lat:float,lon:float,keep_gesture:bool=false)->void:
+	_stop_citizen_follow()
 	if haul_panel!=null:haul_panel.hide()
 	if site_footprint!=null:site_footprint.clear()
 	_camp_preview_key.clear()
@@ -891,6 +904,7 @@ func _process(_delta:float)->void:
 	if worker==null and settler_view!=null and workshop!=null and workshop.ready and settler_refresh<=0:
 		settler_refresh=.35
 		settler_view.refresh(world,workshop.camp,workshop.construction,target,zoom,living.game_speed<=0,workshop.living_residents(),workshop.survival.workforce_residents() if workshop.survival!=null else null,workshop.search_walks)
+	_update_citizen_follow()
 	_update_vegetation_motion()
 	if worker!=null:
 		if not worker.is_alive():
@@ -1485,6 +1499,55 @@ func _tap_profile(pos:Vector2)->void:
 		selected_natural_id=str(selected.get("instance_id",""))
 		profile_panel.open_profile(selected,_gather_actions(selected),_queue_selected_gather)
 		_update_close_wildlife_inspection()
+		var resident_id:=str(selected.get("observed",{}).get("Resident ID",""))
+		if not resident_id.is_empty():_start_citizen_follow(resident_id)
+		else:_stop_citizen_follow()
+
+func _start_citizen_follow(entity_id:String)->bool:
+	if settler_view==null or worker!=null or map_open:return false
+	var sample:Dictionary=settler_view.follow_sample(entity_id)
+	if sample.is_empty():return false
+	followed_citizen_id=entity_id
+	_follow_stream_target=Vector3(INF,INF,INF)
+	zoom=minf(zoom,FOLLOW_START_ZOOM)
+	settler_refresh=0.0
+	_update_citizen_follow()
+	return true
+
+func _stop_citizen_follow()->void:
+	followed_citizen_id=""
+	_follow_stream_target=Vector3(INF,INF,INF)
+	_follow_caption=""
+	if is_instance_valid(follow_button):follow_button.hide()
+
+func _update_citizen_follow()->void:
+	if followed_citizen_id.is_empty():return
+	if worker!=null or map_open or settler_view==null or (is_instance_valid(construction_panel) and construction_panel.visible):
+		_stop_citizen_follow();return
+	var sample:Dictionary=settler_view.follow_sample(followed_citizen_id)
+	if sample.is_empty():_stop_citizen_follow();return
+	var next:Vector3=sample.position
+	if not next.is_finite():_stop_citizen_follow();return
+	# Camera-only per-frame interpolation; expensive terrain, ecology focus
+	# and chunk scheduling are updated only after meaningful movement.
+	target=next
+	if not _follow_stream_target.is_finite() or target.distance_to(_follow_stream_target)>=4.0 or (_is_virtual_world() and (absf(target.x)>512.0 or absf(target.z)>512.0)):
+		_camera_input_dirty=true;_flush_camera_input();_follow_stream_target=target
+	else:
+		camera.position=target+Vector3(0,zoom*.8,zoom*.78)
+		camera.look_at(target,Vector3.UP)
+	if is_instance_valid(follow_button):
+		var caption:="Stop follow · "+str(sample.name)+"\n"+str(sample.activity)
+		if _follow_caption!=caption:
+			_follow_caption=caption;follow_button.text=caption
+		follow_button.tooltip_text=str(sample.activity)
+		var wanted:=follow_button.get_combined_minimum_size()
+		follow_button.size=Vector2(minf(wanted.x,maxf(120.0,ui_root.size.x*.44)),maxf(44.0,wanted.y))
+		follow_button.position=Vector2((ui_root.size.x-follow_button.size.x)*.5,(hud_layout.hud_bottom if hud_layout!=null else 90.0)+8.0)
+		follow_button.show()
+	if profile_panel!=null and profile_panel.visible and str(profile_panel.current.get("instance_id",""))==followed_citizen_id:
+		if str(profile_panel.current.get("observed",{}).get("Follow activity",""))!=str(sample.activity):
+			profile_panel.update_action_observed({"Follow activity":sample.activity})
 
 func _input(e:InputEvent)->void:
 	# Raw observation does not consume GUI events. It sees releases and extra
@@ -1632,7 +1695,8 @@ func _unhandled_input(e:InputEvent)->void:
 	# Guard against malformed giant input packets, not ordinary screen movement.
 	pan=Vector2(clampf(pan.x,-4096,4096),clampf(pan.y,-4096,4096))
 	var old_zoom:=zoom
-	zoom=clampf(zoom*factor,35,_maximum_zoom())
+	if pan!=Vector2.ZERO:_stop_citizen_follow()
+	zoom=clampf(zoom*factor,MIN_CITY_ZOOM,_maximum_zoom())
 	target+=Vector3(-pan.x,0,-pan.y)*((old_zoom+zoom)*.5/550.0)
 	if pan!=Vector2.ZERO or old_zoom!=zoom:_camera_input_dirty=true
 
@@ -1697,6 +1761,7 @@ func _rebase_virtual(x:float,z:float)->void:
 	_sync_virtual_window()
 
 func _setup_workshop()->void:
+	_stop_citizen_follow()
 	if workshop!=null and workshop.has_method("close_site_clearance"):workshop.close_site_clearance()
 	if settler_view!=null:settler_view.reset()
 	if haul_presenter!=null:haul_presenter.clear()
@@ -2101,6 +2166,7 @@ func _city_status()->Dictionary:
 	return {"population":population,"temperature":temperature,"origincoin":workshop.money.purchase_state() if workshop!=null and workshop.money!=null else {},"research_points":workshop.research.points() if workshop!=null and workshop.research!=null else 0,"calendar_catching_up":living!=null and living.city_calendar_credit>=12.0}
 
 func _open_build_category(group:String)->void:
+	_stop_citizen_follow()
 	if workshop==null or not workshop.ready:return
 	if group=="Assets":
 		if recipe_book.visible:recipe_book.hide()
@@ -2118,6 +2184,7 @@ func _open_build_category(group:String)->void:
 	if build_catalog.visible:build_catalog.open_category(group)
 
 func _toggle_workshop()->void:
+	_stop_citizen_follow()
 	if haul_panel!=null:haul_panel.hide()
 	if workshop==null or not workshop.ready:return
 	if cultivation_panel!=null:cultivation_panel.hide()
@@ -2185,6 +2252,7 @@ func _cultivation_view()->Dictionary:
 	return workshop.cultivation_view(float(ctx.lat),float(ctx.lon),_current_game_day())
 
 func _toggle_cultivation()->void:
+	_stop_citizen_follow()
 	if haul_panel!=null:haul_panel.hide()
 	if cultivation_panel==null or workshop==null or not workshop.ready or map_open:return
 	if recipe_book!=null:recipe_book.hide()

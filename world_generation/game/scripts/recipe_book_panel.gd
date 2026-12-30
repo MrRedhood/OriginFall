@@ -428,11 +428,13 @@ func _resource_details(id:String)->String:
 	for route in supply.get("routes",[]):
 		if route.has("asset_id"):_resource_link("asset",str(route.asset_id),"Source: "+str(route.asset_id),seen)
 		if route.has("building_id"):_resource_link("asset",str(route.building_id),"Facility: "+str(route.building_id),seen)
+		for building_id in route.get("building_ids",[]):_resource_link("asset",str(building_id),"Facility: "+str(building_id),seen)
 	for producer in supply.get("producers",[]).slice(0,12):
 		_resource_link("recipe",str(producer.id),("Producer: " if producer.connected else "Recipe reference: ")+str(producer.name),seen)
 	if _asset_resource_picker.item_count>0:_asset_resource_picker.select(0)
 	_asset_resource_picker.visible=_asset_resource_picker.item_count>0;_asset_resource_button.visible=_asset_resource_picker.visible
 	_asset_link_row.visible=_asset_resource_picker.visible
+	lines.append("Gameplay: "+("Playable route (conditional)" if supply.get("playability")=="playable" else "Reference only"))
 	lines.append("Actual game source and availability")
 	for line in supply.get("lines",[]):lines.append(str(line))
 	return "\n\n".join(lines)

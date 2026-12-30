@@ -49,3 +49,23 @@ The derivative builder preserves original path structure under $GEOMETRY/assets/
 - [Independent binary validation](citizen_v1_lod_validation.json).
 - [Runtime assertions](../../world_generation/verification/v1/citizen_import_qa.log).
 - [Official rebuild log](../../world_generation/verification/v1/citizen_official_rebuild.log).
+
+## Phase 2 acceptance re-audit (2026-12-30)
+
+Rebuilt here from exact source revision `fdfe0c787ba11ee308ce8ae4fc262ff9536d3c87`: official Blender 4.3.2 regenerated all 26 derivative containers byte-for-byte, strict binary verification checked all 78 tiers, and Godot 4.8 Compatibility headless reran **180,819 assertions, zero failures**, 96 authored motion clips and 127,327 actual CPU skin vertex samples.
+
+The coverage audit inspected the actual counted GLB primitives, not just the triangle numbers in both registries. It hashes every distinct original and derivative container and checks node identity, index counts, triangle area, skin weights and UV data. For the currently approved **26 V1 human archetypes**, all 78 tiers fall inside the user's Phase 2 ranges, R0 1500–2200, R1 400–600, R2 120–250. The previously stricter production R2 maximum of 150 is unchanged.
+
+| Actual GLB scope | R0 min / max / mean | R1 min / max / mean | R2 min / max / mean |
+|---|---:|---:|---:|
+| 138 original archetypes (73 packs; 73,903,048 B) | 4262 / 9158 / 8263.22 | 476 / 731 / 597.45 | not present |
+| 112 non-V1 originals | 7330 / 9158 / 8342.36 | 500 / 731 / 620.93 | not present |
+| 26 checked V1 derivatives (26 packs; 9,727,384 B) | 2099 / 2100 / 2099.58 | 476 / 500 / 496.31 | 139 / 140 / 139.92 |
+
+All 138 original R0 entries exceed the Phase 2 maximum; 56 original R1 entries exceed 600 and none of the original 138 have R2. The 112 non-V1 originals remain absent from the approved V1 city-renderer roster, but are retained for legacy/integrated use; the integrated Android staging script still includes the full original registry. Its existence does **not** certify those 112 as optimized or guarantee their Android residency. All checked V1 primitive quality counts (degenerate triangles, invalid weights, invalid/missing UVs) were zero. The original legacy audit also found zero invalid primitive data; 40 intentionally static legacy R1 archetypes have no skeleton. No originals were deleted or replaced.
+
+Rerun after the generation step above, with source packs present:
+
+    python world_generation/tools/audit_citizen_lod_coverage.py --repo-root "$REPO" --geometry-root "$GEOMETRY" --source-commit "$(git -C "$REPO" rev-parse HEAD)" --report citizen-lod-coverage.json
+
+The audit fails for V1 missing tiers, out-of-range geometry, bad skin/UV/triangle data, registry drift or missing/hash-mismatched source packs. Legacy outliers are surfaced separately, not masked. The compact [Phase 2 metrics report](citizen_lod_phase2_20261230.json) preserves every verified citizen triangle count and the host QA metrics. The focused character-model workflow now uploads the full generated report. Physical Android PSS, GPU memory, FPS and thermal behavior remain unverified.

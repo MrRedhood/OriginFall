@@ -31,12 +31,13 @@ static func _site_support(recipe:Dictionary,construction)->bool:
 	var rid:=str(recipe.get("id",""))
 	var station:=str(recipe.get("workstation",""))
 	if station.is_empty() or rid.is_empty():return false
-	if not construction.definition(station).is_empty():
+	var exact:Dictionary=construction.definition(station)
+	if not exact.is_empty() and exact.get("role")!="exterior" and Industry.supports_recipe(station,rid):
 		var status:=Reference.describe(recipe,construction)
 		if status.is_empty() or status.begins_with("Conditional local water service:"):return true
 	# A verified specialized building can only admit an explicitly allowed
 	# canonical recipe. Other models sharing its visual art cannot craft.
-	for asset in Industry.IDS+Industry.RecipeVariants.IDS:
+	for asset in Industry.IDS+Industry.RecipeVariants.IDS+Industry.Masonry.IDS:
 		if Industry.station(asset)!=station or not Industry.supports_recipe(asset,rid):continue
 		var d:Dictionary=construction.definition(asset)
 		if not d.is_empty() and d.get("recipe_station")==station and rid in d.get("recipe_ids",[]) and d.get("operation_blockers",[]).is_empty():return true

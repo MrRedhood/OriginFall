@@ -15,7 +15,7 @@ const RAW_ORCHARD14:=["apple","pear","avocado"]
 const RAW_ORCHARD13:=["peach","plum","apricot","cherry","orange","pomegranate","mango"]
 const RAW_FIELD12:=["kale","pineapple"]
 const RAW_VEGETABLES:=["carrot","turnip","beetroot","radish","cabbage","lettuce","cucumber","tomato","spinach"]
-const RAW_MEALS:=[ "deer_meat","rabbit_meat","boar_meat","bison_meat","reindeer_meat","wild_bird_meat","wild_bird_egg","cow_milk","beef","sheep_milk","mutton","goat_milk","goat_meat","chicken_meat","chicken_egg" ]
+const RAW_MEALS:=[ "deer_meat","rabbit_meat","boar_meat","bison_meat","reindeer_meat","wild_bird_meat","wild_bird_egg","cow_milk","beef","sheep_milk","mutton","goat_milk","goat_meat","chicken_meat","chicken_egg","duck_egg","domestic_turkey_eggs","domestic_goose_eggs","domestic_quail_eggs","guinea_fowl_eggs","domestic_pigeon_eggs","muscovy_duck_eggs","ostrich_egg","emu_egg","water_buffalo_milk","domestic_donkey_milk" ]
 const CAUSES:=[ "starvation","dehydration","cold exposure","heat exposure","old age" ]
 const CAMP_RADIUS_M:=2000.0
 var _world

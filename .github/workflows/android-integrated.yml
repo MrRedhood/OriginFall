@@ -3,7 +3,7 @@ name: OriginFall integrated Android
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, fix/live-placement-tile-quote]
     paths:
       - '.github/workflows/android-integrated.yml'
       - 'world_generation/**/*.gd'
@@ -19,7 +19,7 @@ permissions:
 # Finish actual device verification of the current exact APK before a newer
 # candidate consumes the single integrated-build lane.
 concurrency:
-  group: originfall-integrated-android-main
+  group: originfall-integrated-android-${{ github.ref }}
   cancel-in-progress: false
 
 env:

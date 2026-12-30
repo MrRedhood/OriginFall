@@ -93,11 +93,17 @@ def manifest_assets(project, content_tier="legacy"):
     if content_tier == "v1":
         selected, missing = selected_assets(project)
         if missing:raise ValueError("V1 geometry is incomplete")
-        # Search-only adult models use their animated mobile R1. These packs
-        # never enter the native spawn roster or replace a core derivative.
+        # Search-only adults and their already authored biological juvenile
+        # dependencies use the checked animated mobile R1. They never enter
+        # the native spawn roster or replace a core derivative.
         bindings = read_json(project / "game/data/animal_animation_bindings.json")["animals"]
         domestic = {row["id"] for row in read_json(project / "game/data/animal_species.json")["records"]
-                    if row["management"] == "managed" and row["model_stage"].startswith("adult")}
+                    if row["management"] == "managed" and row["id"].startswith("PAN-")}
+        variants = read_json(project / "game/data/juvenile_model_bindings.json")["variants"]
+        for model, row in variants.items():
+            if row["adult_species_id"] in domestic:
+                bindings[model] = row
+                domestic.add(model)
         targets = {item["target"] for item in selected}
         for model in sorted(domestic):
             row = bindings[model]

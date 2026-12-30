@@ -34,7 +34,12 @@ func run()->void:
 		var hours:=0
 		for stage in d.stages:hours+=int(stage.labor_hours)
 		check(int(p.construction_requirements.labor_hours)==hours and p.construction_requirements.stages.size()==d.stages.size(),"Exact labor "+d.id)
-		check(ProfilePanel.profile_text(p).contains("Construction requirements"),"Actual profile text "+d.id)
+		var text:=ProfilePanel.profile_text(p)
+		check(text.contains("Construction requirements"),"Actual profile text "+d.id)
+		if p.gameplay_connection.kind=="reference":
+			check(p.get("construction_reference_only",false) and text.contains("reference estimate — no placement"),"Reference construction estimate is explicitly non-operational "+d.id)
+		else:
+			check(not p.get("construction_reference_only",false) and not text.contains("reference estimate — no placement"),"Actual operational plan retains construction requirements "+d.id)
 	var p:=profiles.inspect("BLD-001301")
 	check(p.has("construction_requirements") and ProfilePanel.profile_text(p).contains("person-hours"),"Real housing variant")
 	check(profiles.inspect("CIT-SPC-000001-adolescent-female-01").recipes.is_empty(),"No fictional citizen recipe")

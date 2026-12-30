@@ -1,0 +1,102 @@
+{
+  "actual_midday_save_reload": true,
+  "base_commit": "fdfe0c787ba11ee308ce8ae4fc262ff9536d3c87",
+  "ci": "Not yet run for this patch; root integration required",
+  "compact_v1": {
+    "added_existing_juvenile_packs": 8,
+    "added_raw_glb_bytes": 7588692,
+    "extra_raw_juvenile_r1_triangles_range": [
+      296,
+      490
+    ],
+    "failures": 0,
+    "managed_juvenile_models": 16,
+    "observed_near_far_checks": 32,
+    "physical_android_unverified": true,
+    "selected_packs": 174,
+    "wild_seed_search_checks": 3170
+  },
+  "date": "2026-12-30",
+  "deterministic_budget_pair": [
+    64,
+    7
+  ],
+  "full_session_save_reload": true,
+  "livestock_history_limit": 50000,
+  "livestock_qa": {
+    "births": 12,
+    "checks": 179,
+    "days": 600,
+    "ecology_hash": "d0097fb74e08c9d4650a53d3b973accac7cdbf86766eeb6935aaa4b5a5a52020",
+    "eggs": 505,
+    "failures": 0,
+    "forage_grown": 6812,
+    "grazed": 6812,
+    "initial_animals": 15,
+    "milk": 197,
+    "milk_day": 354,
+    "pens": 6,
+    "receipts": 8965,
+    "runtime_ms": 16497,
+    "wool": 14
+  },
+  "other_local_regressions": [
+    {
+      "checks": 206,
+      "failures": 0,
+      "test": "verify_city_citizen_survival"
+    },
+    {
+      "checks": 1530,
+      "failures": 0,
+      "test": "verify_city_citizen_money"
+    },
+    {
+      "checks": 87,
+      "failures": 0,
+      "test": "verify_city_named_work"
+    },
+    {
+      "checks": 145,
+      "failures": 0,
+      "test": "verify_managed_duck_care"
+    },
+    {
+      "checks": 11,
+      "failures": 0,
+      "test": "verify_managed_duck_care_expiry"
+    },
+    {
+      "checks": 32,
+      "failures": 0,
+      "test": "verify_independent_session"
+    },
+    {
+      "checks": 55,
+      "failures": 0,
+      "test": "verify_save_recovery"
+    },
+    {
+      "checks": 3091,
+      "failures": 0,
+      "test": "verify_wild_seed_search"
+    },
+    {
+      "checks": 105,
+      "failures": 0,
+      "test": "verify_juvenile_care"
+    },
+    {
+      "checks": 63,
+      "failures": 0,
+      "test": "verify_city_crop_farms"
+    },
+    {
+      "checks": 40,
+      "failures": 0,
+      "test": "verify_construction_tiles"
+    }
+  ],
+  "production_receipt_cap": 100000,
+  "scope": "host Godot 4.8 independent V2 fixture and compact V1 import, not physical Android"
+}

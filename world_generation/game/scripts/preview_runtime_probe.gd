@@ -8,6 +8,10 @@ const MAX_REPORT_SAMPLES:=256
 # Godot's Android print transport can truncate around 1024 bytes before
 # logcat's own (larger) record limit. Keep complete JSON messages below it.
 const STARTUP_LOG_MAX_BYTES:=950
+const CATALOG_MARKER:="ORIGINFALL_CATALOG "
+const CATALOG_IDS_MARKER:="ORIGINFALL_CATALOG_IDS "
+const CATALOG_IDS_PER_PART:=32
+const CATALOG_MAX_IDS:=100000
 const STARTUP_MARKER:="ORIGINFALL_PREVIEW_PROBE_RESULT "
 const DIAGNOSTIC_MARKER:="ORIGINFALL_PREVIEW_PROBE_DIAGNOSTICS "
 const STARTUP_DIAGNOSTICS:=["world_elapsed_ms","settled_ms","max_chunk_apply_ms","max_decoration_apply_ms","process_frame_samples","p95_process_frame_ms","static_memory_bytes","static_memory_peak_bytes","engine"]
@@ -41,6 +45,7 @@ var _camp_reported:=false
 var _catalog_state:=""
 var _pending_catalog:=""
 var _catalog_frame:=0
+var _catalog_sequence:=0
 var _camp_button:Array=[]
 
 func _ready()->void:
@@ -135,13 +140,47 @@ func _observe_camp(scene:Node)->void:
 		report["citizen_lod"]=view.v1_metrics()
 	print("ORIGINFALL_CAMP_SETTLED ",JSON.stringify(report))
 
+# The catalog grew past Android's ~1024-byte per-print transport. Send
+# the full ordered ID set in bounded parts and the summary as a final
+# commit marker. A receiver must not accept a partially published receipt.
+func catalog_receipt_lines(report:Dictionary,ids:Array,sequence:int)->Array[String]:
+	var lines:Array[String]=[]
+	if sequence<=0 or ids.size()>CATALOG_MAX_IDS:return lines
+	if report.get("state","")=="closed":
+		if not ids.is_empty() or report.has("cards"):return lines
+	elif report.get("cards",-1)!=ids.size():return lines
+	for key in ["schema","sequence","ids_count","ids_parts","ids_sha256","matched_ids"]:
+		if report.has(key):return lines
+	var unique:Dictionary={}
+	for id in ids:
+		if not id is String or id.is_empty() or unique.has(id):return []
+		unique[id]=true
+	var parts:=ceili(float(ids.size())/CATALOG_IDS_PER_PART)
+	for i in parts:
+		lines.append(CATALOG_IDS_MARKER+JSON.stringify({"schema":1,"sequence":sequence,"index":i,"parts":parts,"ids":ids.slice(i*CATALOG_IDS_PER_PART,(i+1)*CATALOG_IDS_PER_PART)}))
+	var payload:Dictionary=report.duplicate()
+	payload.merge({"schema":1,"sequence":sequence,"ids_count":ids.size(),"ids_parts":parts,"ids_sha256":JSON.stringify(ids).sha256_text()})
+	lines.append(CATALOG_MARKER+JSON.stringify(payload))
+	for line in lines:
+		if line.to_utf8_buffer().size()>STARTUP_LOG_MAX_BYTES:return []
+	return lines
+
+func _emit_catalog_receipt(report:Dictionary,ids:Array)->void:
+	_catalog_sequence+=1
+	var lines:=catalog_receipt_lines(report,ids,_catalog_sequence)
+	if lines.is_empty():
+		push_error("Invalid bounded catalog receipt")
+		print("ORIGINFALL_CATALOG_ERROR ",JSON.stringify({"sequence":_catalog_sequence}))
+		return
+	for line in lines:print(line)
+
 func _observe_catalog(scene:Node)->void:
 	if not _camp_reported:return
 	var catalog=scene.build_catalog
 	if not catalog.is_visible_in_tree():
 		if not _catalog_state.is_empty() and _catalog_state!="closed":
 			_catalog_state="closed"
-			print("ORIGINFALL_CATALOG ",JSON.stringify({"state":"closed"}))
+			_emit_catalog_receipt({"state":"closed"},[])
 		return
 	var strip:ScrollContainer=catalog.scroll
 	if strip.size.x<100 or catalog.close_button.size.x<10 or catalog.grid.get_child_count()==0:return
@@ -168,6 +207,7 @@ func _observe_catalog(scene:Node)->void:
 	var owner=scene.workshop.construction
 	var eligible:Array=[];var expected_homes:=0
 	for definition in owner.definitions():
+		if preload("res://game/scripts/city_playability.gd").building(definition,scene.workshop.catalog,owner).status!="playable":continue
 		if not scene.workshop.research.locked_building(str(definition.id)).is_empty():continue
 		var age:String=preload("res://game/scripts/settler_camp.gd").required(definition,owner.ERA_ORDER,true)
 		if owner.ERA_ORDER.find(scene.workshop.current_era())<owner.ERA_ORDER.find(age):continue
@@ -180,12 +220,12 @@ func _observe_catalog(scene:Node)->void:
 	var start:=ScreenGeometry.point(strip,strip.size*Vector2(.83,.4))
 	var end:=ScreenGeometry.point(strip,strip.size*Vector2(.2,.4))
 	_catalog_state=state
-	print("ORIGINFALL_CATALOG ",JSON.stringify({
-		"state":state,"cards":catalog.matches.size(),"matched_ids":catalog.matches.map(func(d):return str(d.id)),"live":catalog.entries.size(),
+	_emit_catalog_receipt({
+		"state":state,"cards":catalog.matches.size(),"live":catalog.entries.size(),
 		"tiles":catalog.grid.get_child_count(),"road_ready":road_ready,"road_locked":road_locked,
 		"v1":v1,"houses":houses,"gallery_cards":catalog.exteriors.size(),"expected_unlocked":eligible.size(),"expected_houses":expected_homes,"catalog_total":owner.definitions().size(),"forbidden_visible":forbidden_visible,"hidden_road":hidden_road,"footpath":footpath,"road_art_available":art.v1_picture("BLD-000038") is AtlasTexture,"road_research_locked":not scene.workshop.research.locked_building("BLD-000038").is_empty(),
 		"swipe":[roundi(start.x),roundi(start.y),roundi(end.x),roundi(end.y)],
-		"roads":_center(catalog.tabs[catalog.GROUPS.find("Roads")]),"close":_center(catalog.close_button)}))
+		"roads":_center(catalog.tabs[catalog.GROUPS.find("Roads")]),"close":_center(catalog.close_button)},catalog.matches.map(func(d):return str(d.id)))
 
 func _observe_map()->void:
 	if not _map_probe_enabled or _map_probe_done:return
