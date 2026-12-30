@@ -769,6 +769,15 @@
       "evidence": "docs/first_person/verification/PRIMITIVE_SHELTERS_QA_20261230.json",
       "published_commit": "84fb8c0521caa04693abb8429350e9ef9cc5fd33",
       "ci_run": 52639272325
+    },
+    "FAU-000001": {
+      "priority": 90,
+      "status": "candidate_verified_published",
+      "variant": "FAU-000001_FP_MASTER/R0/R1/R2",
+      "scope": "Original 22-part African elephant anatomy, refined natural hide, ear membranes and eyes; all 21 original bones and 15 animations preserved",
+      "evidence": "first_person/animals/elephant/candidates/qa/elephant_binary_qa.json",
+      "published_commit": "f6a5a2115a11cebd8e90fa8a7c20d87d9cbd4390",
+      "ci_run": 52645492058
     }
   }
 }
