@@ -99,9 +99,33 @@ func run()->void:
 	var external:Dictionary=s.production.snapshot().external
 	for id in external:ck(str(id).begins_with("gather:") or str(id).begins_with("loose:"),"Every external raw receipt derives from real geography")
 	var p=Profiles.new(s.catalog);p.construction_catalog=s.construction
-	for aid in ["PFS-000006","PFS-000008","PFS-000013","PFS-000035"]:
+	# Some regional ingredients now support additional orchard or meal recipes.
+	# Verify each exact route without assuming every raw stock is single-use.
+	var expected_routes:Dictionary={
+		"PFS-000006": [
+			"camp_dry_wild_fig",
+			"dry_owned_wild_fig"
+		],
+		"PFS-000008": [
+			"camp_dry_tamarind_pod",
+			"prepare_dish_tamarind_rice",
+			"prepare_dish_sambar",
+			"prepare_dish_bisi_bele_bath"
+		],
+		"PFS-000013": [
+			"camp_dry_passion_fruit"
+		],
+		"PFS-000035": [
+			"forage_hut_pack_brazil_nut"
+		]
+	}
+	for aid in expected_routes:
 		var profile:Dictionary=p.inspect(aid)
-		ck(profile.staged_recipe_links.size()==1 and profile.used_in.size()>0,"Actual raw stock tap guides downstream recipe "+aid)
+		var actual_routes:Array=Array(profile.staged_recipe_links).duplicate()
+		var wanted_routes:Array=expected_routes[aid].duplicate()
+		actual_routes.sort()
+		wanted_routes.sort()
+		ck(actual_routes==wanted_routes and profile.used_in.size()>0,"Actual raw stock tap guides downstream recipe "+aid)
 	ck(p.inspect("PFS-000104").recipes.size()==9 and p.inspect("PFS-000072").staged_alias_recipe_links["camp_dried_wild_forage"].size()==21,"Exact ration and forage alias profile relationship sets")
 	var peer=Session.new();ck(peer.configure(w) and not peer.load_snapshot(JSON.parse_string(JSON.stringify(s.snapshot(e),"",true,true))).is_empty() and peer.production.snapshot()==s.production.snapshot(),"Exact final new world stock and job save")
 	print("LATE_REGIONAL_PROCESSING_QA checks=",checks," failures=",failures," day=",s.construction.current_day()," new_resources_processed=",acquired," stock=",s.production.inventory_snapshot()," exact_external_receipts=",external.size())
