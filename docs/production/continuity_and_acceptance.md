@@ -117,3 +117,7 @@ Run 63 found nine adult models across seven species. The test pen was initialize
 ## 2026-12-30 • Full domestic search pool
 
 Expanded habitat candidates to all 21 domestic species including companion animals. Full packs use the existing managed bindings. Reduced V1 packages remain restricted to their bundled models. Native wilderness roster and digest unchanged. Area selection and crew integration follow.
+
+## 2026-12-30 • Area resource sources
+
+Loose stock now owns replenishing branch and cobble sources plus seeded crop and herb sites. Uses the existing stock ledger, limits, ecology clock and receipt validation. One-day common stock regeneration, 30-day crop and herb regeneration. Searchable dry land only.
