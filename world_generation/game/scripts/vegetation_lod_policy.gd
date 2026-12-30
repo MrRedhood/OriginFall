@@ -18,9 +18,13 @@ func _init()->void:
 				low_far.clear();high_near.clear();return
 			pair[1][id]=true
 
-static func ring_tier(profile:String,cell:Vector2i,focus:Vector2i)->String:
+static func ring_tier(profile:String,cell:Vector2i,focus:Vector2i,compact:bool=false)->String:
 	var d:=cell-focus
 	var ring:=maxi(absi(d.x),absi(d.y))
+	if compact:
+		# V2 city-builder: never promote trees to R0. Prefer verified geometric
+		# R2 across the whole Performance ring and all noncentral normal rings.
+		return "R2" if profile=="low" or ring>=1 else "R1"
 	if profile=="low" and ring>=2:return "R2"
 	if profile=="high" and ring==0:return "R0"
 	return "R1"
@@ -33,6 +37,6 @@ func allowed(id:String,tier:String)->bool:
 func has_variants(id:String)->bool:
 	return low_far.has(id) or high_near.has(id)
 
-func select(id:String,profile:String,cell:Vector2i,focus:Vector2i,mature:bool)->String:
-	var tier:=ring_tier(profile,cell,focus)
+func select(id:String,profile:String,cell:Vector2i,focus:Vector2i,mature:bool,compact:bool=false)->String:
+	var tier:=ring_tier(profile,cell,focus,compact)
 	return tier if mature and allowed(id,tier) else "R1"

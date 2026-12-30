@@ -101,7 +101,7 @@ func configure(w,catalog_override=null)->bool:
 	definitions=preload("res://game/scripts/river_workplace_catalog.gd").expand(definitions)
 	definitions=preload("res://game/scripts/civic_catalog.gd").expand(definitions)
 	# The V1 planar session opts into append-only exact housing variants.
-	if w.has_method("virtual_contract") and w.virtual_contract()=="originfall.virtual_square.v1":
+	if w.has_method("virtual_contract") and w.virtual_contract() in ["originfall.virtual_square.v1","originfall.virtual_square.v2"]:
 		definitions=preload("res://game/scripts/v1_variant_catalog.gd").expand(definitions)
 	production=Production.new(catalog)
 	construction=Construction.new()
@@ -758,16 +758,16 @@ func _restore_validated(data:Dictionary)->Dictionary:
 		if absf(float(view.lat))>PI/2 or absf(float(view.lon))>PI or float(view.zoom)<35:return {}
 		if world.has_method("virtual_contract"):
 			var coords=preload("res://game/scripts/virtual_world_coordinates.gd")
-			if not world.valid_location(view.lat,view.lon) or float(view.zoom)>8000.0:return {}
+			if not world.valid_location(view.lat,view.lon) or float(view.zoom)>(8000.0 if world.side_length_m==coords.LEGACY_SIDE_M else 6000.0):return {}
 			if not view.get("virtual_position") is Dictionary or not view.get("virtual_region_state") is Dictionary:return {}
-			var meters:Array=coords.to_meters(view.virtual_position)
+			var meters:Array=coords.to_meters(view.virtual_position,world.side_length_m)
 			if meters.size()!=2:return {}
 			var actual:Array=world.global_meters(view.lat,view.lon)
 			if absf(meters[0]-actual[0])>.001 or absf(meters[1]-actual[1])>.001:return {}
 			var window:Variant=view.get("render_window_km")
-			if not _whole(window,8,16) or int(window)%2!=0 or float(view.zoom)>int(window)*500.0:return {}
+			if not _whole(window,8,16 if world.side_length_m==coords.LEGACY_SIDE_M else 12) or int(window)%2!=0 or float(view.zoom)>int(window)*500.0:return {}
 			virtual_ledger=preload("res://game/scripts/virtual_region_state.gd").new()
-			if not virtual_ledger.restore(view.virtual_region_state) or virtual_ledger.seed!=world.world_seed:return {}
+			if not virtual_ledger.restore(view.virtual_region_state) or virtual_ledger.seed!=world.world_seed or virtual_ledger.region_count!=int(world.side_length_m)/coords.REGION_M:return {}
 			if not data.get("ecology") is Dictionary or not _whole(data.ecology.get("tick"),0,MAX_GAME_DAY*Ecology.DAY_TICKS):return {}
 			if virtual_ledger.day!=int(data.ecology.tick)/Ecology.DAY_TICKS:return {}
 		elif float(view.zoom)>600:return {}

@@ -58,13 +58,13 @@ func _run() -> void:
 	var marker := Markers.new()
 	root.add_child(marker)
 	ck(marker.bind(world,construction),"marker binds authoritative virtual mode")
-	for window in [8,12,16]:
+	for window in [8,12,40]:
 		ck(marker.refresh(origin[0],origin[1],window,1000,true),"refresh actual virtual marker window")
 		var count := 0
 		for row in expected:
 			var p: Array=world.local_xy(row.lat,row.lon)
 			var center: Array=world.local_xy(origin[0],origin[1])
-			if world.distance_m(origin[0],origin[1],row.lat,row.lon)>420.0 and absf(p[0]-center[0])<=window*500 and absf(p[1]-center[1])<=window*500:count+=1
+			if world.distance_m(origin[0],origin[1],row.lat,row.lon)>420.0 and absf(p[0]-center[0])<=mini(window,12)*500 and absf(p[1]-center[1])<=mini(window,12)*500:count+=1
 		ck(marker.metrics().markers==count and marker.metrics().triangles==count*2,"exact clipped marker count "+str(window))
 	var aligned: Array=[at[0]-2000.0,at[1]-4000.0,at[0]+10000.0,at[1]+8000.0]
 	ck(marker.refresh(origin[0],origin[1],12,1000,true,aligned),"aligned actual 12km bounds")

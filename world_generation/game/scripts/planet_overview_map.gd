@@ -6,6 +6,7 @@ signal browser_visibility_requested(visible:bool)
 signal close_requested
 const VirtualCoordinates=preload("res://game/scripts/virtual_world_coordinates.gd")
 var is_virtual_world:=false
+var virtual_side_m:int=VirtualCoordinates.SIDE_M
 const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
 const MIN_ZOOM:=1.0
 const MAX_ZOOM:=8.0
@@ -75,8 +76,9 @@ func _button(caption:String,tip:String,action:Callable)->Button:
 
 # Layout takes only the available left-side / expanded whole-map rectangle,
 # never pushes or overlaps the world toolbar or named feature drawer.
-func set_virtual_world(enabled:bool)->void:
+func set_virtual_world(enabled:bool,side_m:int=VirtualCoordinates.SIDE_M)->void:
 	is_virtual_world=enabled
+	virtual_side_m=side_m
 	if _shader!=null:_shader.set_shader_parameter("wrap_x",not enabled)
 	if is_instance_valid(expand_button):
 		expand_button.tooltip_text="Expand virtual world overview" if enabled else "Expand map or return to named features"
@@ -112,8 +114,8 @@ func layout_overview(area:Rect2,touch:float,font:int)->void:
 
 func set_world_view(latitude:float,longitude:float)->void:
 	if is_virtual_world:
-		var xy:=VirtualCoordinates.from_geo(latitude,longitude)
-		camera_uv=Vector2(xy[0]/VirtualCoordinates.SIDE_M,xy[1]/VirtualCoordinates.SIDE_M)
+		var xy:=VirtualCoordinates.from_geo(latitude,longitude,virtual_side_m)
+		camera_uv=Vector2(xy[0]/virtual_side_m,xy[1]/virtual_side_m)
 	else:camera_uv=uv_for(latitude,longitude)
 	center_uv=Vector2(.5,.5);overview_zoom=1.0;expanded=false
 	_restore_hidden_world()
@@ -224,8 +226,8 @@ func _emit_point(local:Vector2)->void:
 	var uv:=atlas_uv(local)
 	var geo:Array[float]
 	if is_virtual_world:
-		var xy:=VirtualCoordinates.bound_meters(uv.x*VirtualCoordinates.SIDE_M,uv.y*VirtualCoordinates.SIDE_M)
-		geo=VirtualCoordinates.to_geo(xy[0],xy[1])
+		var xy:=VirtualCoordinates.bound_meters(uv.x*virtual_side_m,uv.y*virtual_side_m,virtual_side_m)
+		geo=VirtualCoordinates.to_geo(xy[0],xy[1],virtual_side_m)
 	else:geo=point_for(uv)
 	accepted_points+=1
 	point_requested.emit(geo[0],geo[1])

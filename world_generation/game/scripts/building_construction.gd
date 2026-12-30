@@ -697,7 +697,7 @@ func cancel(id:String)->Dictionary:
 ## work-and-salvage ledger and are deliberately not represented by this action.
 func _build_housing_styles()->void:
 	_housing_styles.clear();_housing_mechanics.clear()
-	if _world==null or not _world.has_method("virtual_contract") or _world.virtual_contract()!="originfall.virtual_square.v1":return
+	if _world==null or not _world.has_method("virtual_contract") or _world.virtual_contract() not in ["originfall.virtual_square.v1","originfall.virtual_square.v2"]:return
 	for d in _defs.values():
 		if d.role!="shelter":continue
 		var key:String=str(d.get("archetype_id",d.id))

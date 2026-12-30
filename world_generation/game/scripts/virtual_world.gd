@@ -5,46 +5,48 @@ extends "res://planet_world.gd"
 const Coordinates = preload("res://game/scripts/virtual_world_coordinates.gd")
 const VirtualTerrain = preload("res://game/scripts/virtual_terrain.gd")
 const VirtualEnvironment = preload("res://game/scripts/virtual_world_environment.gd")
-const SIDELENGTH_M: int = Coordinates.SIDE_M
+var side_length_m: int = Coordinates.SIDE_M
 const PROFILE_FOR_BIOME := [32,5,6,7,1,4,8,15,14,12,16,24,26,20,40]
 var terrain := VirtualTerrain.new()
 var origin_chunk := Vector2i.ZERO
 
-static func atlas_identity(seed: int) -> String:
-	return ("%s:%s" % [Coordinates.CONTRACT,str(seed)]).sha256_text()
+static func atlas_identity(seed: int, side_m: int = Coordinates.SIDE_M) -> String:
+	return ("%s:%s" % [Coordinates.contract_for(side_m),str(seed)]).sha256_text()
 
 func virtual_contract() -> String:
-	return Coordinates.CONTRACT
+	return Coordinates.contract_for(side_length_m)
 
-func configure_virtual(seed: int) -> bool:
+func configure_virtual(seed: int, side_m: int = Coordinates.SIDE_M) -> bool:
+	if not Coordinates.supported_side(side_m):return false
+	side_length_m=side_m
 	world_seed = seed
 	reference_mode = false
 	_flora_revision = FLORA_CURRENT
-	atlas = ("%s:%s" % [Coordinates.CONTRACT,str(seed)]).to_utf8_buffer()
+	atlas = ("%s:%s" % [virtual_contract(),str(seed)]).to_utf8_buffer()
 	features.seasons.assign(["Spring","Summer","Autumn","Winter","Wet season","Dry season"])
 	features.oceans.assign([{"id":1,"name":"Coastal water"}])
 	environment = VirtualEnvironment.new()
 	if not environment.configure_virtual(seed):return false
-	terrain.configure(seed)
+	terrain.configure(seed,side_length_m)
 	set_anchor(0.0,0.0)
 	return true
 
 func from_global_meters(x: float, z: float) -> Array[float]:
-	return Coordinates.to_geo(x,z)
+	return Coordinates.to_geo(x,z,side_length_m)
 
 func global_meters(lat: float, lon: float) -> Array[float]:
-	return Coordinates.from_geo(lat,lon)
+	return Coordinates.from_geo(lat,lon,side_length_m)
 
 func valid_location(lat: float, lon: float) -> bool:
-	var point := Coordinates.from_geo(lat,lon)
-	return Coordinates.inside(point[0],point[1])
+	var point := Coordinates.from_geo(lat,lon,side_length_m)
+	return Coordinates.inside(point[0],point[1],side_length_m)
 
 func cell(lat: float, lon: float) -> Vector2i:
-	var point := Coordinates.from_geo(lat,lon)
-	return Vector2i(clampi(floori(point[0]/SIDELENGTH_M*WIDTH),0,WIDTH-1),clampi(floori((SIDELENGTH_M-point[1])/SIDELENGTH_M*HEIGHT),0,HEIGHT-1))
+	var point := Coordinates.from_geo(lat,lon,side_length_m)
+	return Vector2i(clampi(floori(point[0]/side_length_m*WIDTH),0,WIDTH-1),clampi(floori((side_length_m-point[1])/side_length_m*HEIGHT),0,HEIGHT-1))
 
 func center(c: Vector2i) -> Array[float]:
-	return Coordinates.to_geo((c.x+.5)*SIDELENGTH_M/WIDTH,SIDELENGTH_M-(c.y+.5)*SIDELENGTH_M/HEIGHT)
+	return Coordinates.to_geo((c.x+.5)*side_length_m/WIDTH,side_length_m-(c.y+.5)*side_length_m/HEIGHT,side_length_m)
 
 func field(c: Vector2i) -> Dictionary:
 	var point := center(c)
@@ -60,15 +62,15 @@ func local_xy(lat:float,lon:float)->Array[float]:
 	return [(lon-anchor_lon)*Coordinates.COMPAT_RADIUS,(anchor_lat-lat)*Coordinates.COMPAT_RADIUS]
 
 func set_anchor(lat:float,lon:float)->void:
-	var point:=Coordinates.from_geo(lat,lon)
-	origin_chunk=Coordinates.anchor_chunk(point[0],point[1])
-	var origin:=Coordinates.to_geo(origin_chunk.x*CHUNK_M,origin_chunk.y*CHUNK_M)
+	var point:=Coordinates.from_geo(lat,lon,side_length_m)
+	origin_chunk=Coordinates.anchor_chunk(point[0],point[1],side_length_m)
+	var origin:=Coordinates.to_geo(origin_chunk.x*CHUNK_M,origin_chunk.y*CHUNK_M,side_length_m)
 	anchor_lat=origin[0];anchor_lon=origin[1]
 	# A constant vertical datum avoids rebase-induced elevation changes.
 	anchor_height=0.0
 
 func noise_at(lat:float,lon:float,scale_m:float,salt:int)->float:
-	var p:=Coordinates.from_geo(lat,lon)
+	var p:=Coordinates.from_geo(lat,lon,side_length_m)
 	var x:float=p[0]/scale_m
 	var z:float=p[1]/scale_m
 	var i:=floori(x)
@@ -80,12 +82,12 @@ func noise_at(lat:float,lon:float,scale_m:float,salt:int)->float:
 	return lerpf(lerpf(lattice(i,j,0,salt),lattice(i+1,j,0,salt),fx),lerpf(lattice(i,j+1,0,salt),lattice(i+1,j+1,0,salt),fx),fz)
 
 func sample_base(lat:float,lon:float,_day:int=0)->Dictionary:
-	var point:=Coordinates.from_geo(lat,lon)
+	var point:=Coordinates.from_geo(lat,lon,side_length_m)
 	return terrain.sample(point[0],point[1])
 
 func sample(lat:float,lon:float,day:int=0)->Dictionary:
 	var base:=sample_base(lat,lon,day)
-	var point:=Coordinates.from_geo(lat,lon)
+	var point:=Coordinates.from_geo(lat,lon,side_length_m)
 	var profile_id:int=PROFILE_FOR_BIOME[int(base.biome)]
 	if base.water=="river":profile_id=21
 	if base.water == "none" and float(base.freshwater_distance_m)<100.0:profile_id=23
@@ -100,7 +102,7 @@ func sample(lat:float,lon:float,day:int=0)->Dictionary:
 	var salinity: String = "marine" if water=="ocean" else "fresh" if water in ["river","freshwater lake"] else "none"
 	var color:Color=Color(profile.color)
 	color=color.lerp(Color("#e5edf0"),clampf(float(ch.snow_cover_m)/2.0,0.0,.8)) if water=="none" else Color("#427f9b")
-	var vegetation_pool:Array=profile.flora if Coordinates.inside(point[0],point[1]) else []
+	var vegetation_pool:Array=profile.flora if Coordinates.inside(point[0],point[1],side_length_m) else []
 	base.merge({"landmass_id":0 if base.ocean>0 else 1,"water_feature":water,"water_depth_m":maxf(0.0,float(base.water_height)-float(base.height)) if water!="none" else 0.0,"temp":ch.temperature_c,"season":ch.season,"climate":ch,"province_id":profile_id,"landform_id":profile_id,"landform":profile.name,"fictional_terrain":profile.fictional,"surface_color":color,"soil_type":profile.soil,"soil_fertility":soil,"soil_moisture":ch.humidity,"salinity":salinity,"travel_cost":maxf(2.2,float(profile.travel_cost)) if water!="none" else float(profile.travel_cost),"hazards":hazards,"vegetation_pool":vegetation_pool},true)
 	return base
 
@@ -109,17 +111,17 @@ func render_snapshot():
 	# terrain preparation receives its own anchor object.
 	var copy=load("res://game/scripts/virtual_world.gd").new()
 	copy.world_seed=world_seed;copy.reference_mode=false;copy._flora_revision=_flora_revision
-	copy.atlas=atlas;copy.terrain=terrain;copy.features=features;copy.environment=environment
+	copy.side_length_m=side_length_m;copy.atlas=atlas;copy.terrain=terrain;copy.features=features;copy.environment=environment
 	copy.origin_chunk=origin_chunk;copy.anchor_lat=anchor_lat;copy.anchor_lon=anchor_lon;copy.anchor_height=0.0
 	return copy
 
 func atlas_hash()->String:
-	return atlas_identity(world_seed)
+	return atlas_identity(world_seed,side_length_m)
 
 func environment_hash()->String:
 	var ctx:=HashingContext.new()
 	ctx.start(HashingContext.HASH_SHA256)
-	ctx.update(("%s:%s:terrain1" % [Coordinates.CONTRACT,str(world_seed)]).to_utf8_buffer())
+	ctx.update(("%s:%s:%s" % [virtual_contract(),str(world_seed),"terrain1" if side_length_m==Coordinates.LEGACY_SIDE_M else "terrain2"]).to_utf8_buffer())
 	ctx.update(environment.profile_source_bytes)
 	return ctx.finish().hex_encode()
 
@@ -140,9 +142,9 @@ func floating_shore_witness(lat:float,lon:float,source:Dictionary)->Array:
 
 func natural_instances(chunk:Vector2i,day:int=0,only_floating:bool=false)->Array[Dictionary]:
 	var absolute:=origin_chunk+chunk
-	if absolute.x<0 or absolute.y<0 or absolute.x*CHUNK_M>=SIDELENGTH_M or absolute.y*CHUNK_M>=SIDELENGTH_M:return []
-	var width:=mini(CHUNK_M,SIDELENGTH_M-absolute.x*CHUNK_M)
-	var depth:=mini(CHUNK_M,SIDELENGTH_M-absolute.y*CHUNK_M)
+	if absolute.x<0 or absolute.y<0 or absolute.x*CHUNK_M>=side_length_m or absolute.y*CHUNK_M>=side_length_m:return []
+	var width:=mini(CHUNK_M,side_length_m-absolute.x*CHUNK_M)
+	var depth:=mini(CHUNK_M,side_length_m-absolute.y*CHUNK_M)
 	var rows:Array[Dictionary]=super.natural_instances(chunk,day,only_floating)
 	if width==CHUNK_M and depth==CHUNK_M:return rows
 	var result:Array[Dictionary]=[]
@@ -151,12 +153,12 @@ func natural_instances(chunk:Vector2i,day:int=0,only_floating:bool=false)->Array
 	return result
 
 func prepare_chunk_data(c:Vector2i,day:int=0,include_water:bool=true,include_natural:bool=true)->Dictionary:
-	# The 1,000,000m side is intentionally not rounded to 128m. The final
-	# positive row/column are 64m wide, physically clipped without degenerate
+	# The side is not rounded to 128m. The final positive row/column
+	# are 96m in v2 (64m in v1), clipped without degenerate
 	# triangles or making the valid final metres inaccessible.
 	var absolute:=origin_chunk+c
-	var width:=mini(CHUNK_M,SIDELENGTH_M-absolute.x*CHUNK_M)
-	var depth:=mini(CHUNK_M,SIDELENGTH_M-absolute.y*CHUNK_M)
+	var width:=mini(CHUNK_M,side_length_m-absolute.x*CHUNK_M)
+	var depth:=mini(CHUNK_M,side_length_m-absolute.y*CHUNK_M)
 	var data:Dictionary=super.prepare_chunk_data(c,day,include_water,include_natural)
 	if width==CHUNK_M and depth==CHUNK_M:return data
 	if absolute.x<0 or absolute.y<0 or width<=0 or depth<=0:return {}
@@ -191,6 +193,44 @@ func prepare_chunk_data(c:Vector2i,day:int=0,include_water:bool=true,include_nat
 	data["partial_edge"]=true;data["edge_cols"]=cols;data["edge_rows"]=rows
 	return data
 
+## Stateless regional geography/weather equation query. Unvisited regions
+## require no terrain meshes, actors, or persisted records. These five
+## deterministic samples summarize terrain/climate, NOT invented stock or
+## population. Existing authoritative economic region stock stays separate.
+func region_summary(region_id:int,day:int)->Dictionary:
+	var count:int=side_length_m/Coordinates.REGION_M
+	if region_id<0 or region_id>=count*count or day<0:return {}
+	var rx:int=region_id%count
+	var rz:int=region_id/count
+	var bounds:Array=[rx*Coordinates.REGION_M,rz*Coordinates.REGION_M,(rx+1)*Coordinates.REGION_M,(rz+1)*Coordinates.REGION_M]
+	var biome_counts:Dictionary={}
+	var wet_count:=0
+	var mean_temperature:=0.0
+	var mean_rain:=0.0
+	var mean_height:=0.0
+	var storms:=0
+	var droughts:=0
+	for uv in [Vector2(.5,.5),Vector2(.2,.2),Vector2(.8,.2),Vector2(.2,.8),Vector2(.8,.8)]:
+		var x:float=bounds[0]+uv.x*Coordinates.REGION_M
+		var z:float=bounds[1]+uv.y*Coordinates.REGION_M
+		var geo:=from_global_meters(x,z)
+		var row:=sample(geo[0],geo[1],day)
+		var key:int=int(row.biome)
+		biome_counts[key]=int(biome_counts.get(key,0))+1
+		wet_count+=1 if row.water!="none" else 0
+		mean_temperature+=float(row.climate.temperature_c)
+		mean_rain+=float(row.climate.precipitation_mm_day)
+		mean_height+=float(row.height)
+		storms+=1 if row.climate.storm else 0
+		droughts+=1 if row.climate.drought else 0
+	var dominant:=0
+	var best:=0
+	var keys:=biome_counts.keys();keys.sort()
+	for k in keys:
+		if int(biome_counts[k])>best:
+			dominant=int(k);best=int(biome_counts[k])
+	return {"region_id":region_id,"region_x":rx,"region_z":rz,"bounds_m":bounds,"day":day,"sample_count":5,"dominant_biome":BIOMES[dominant],"water_samples":wet_count,"mean_temperature_c":mean_temperature/5.0,"mean_rain_mm_day":mean_rain/5.0,"mean_elevation_m":mean_height/5.0,"storm_samples":storms,"drought_samples":droughts}
+
 func map_image()->Image:
 	return environment_map_image()
 
@@ -201,7 +241,7 @@ func environment_map_image()->Image:
 	pixels.resize(SIZE*SIZE*3)
 	for z in range(SIZE):
 		for x in range(SIZE):
-			var row:Dictionary=terrain.sample((x+.5)*SIDELENGTH_M/SIZE,(z+.5)*SIDELENGTH_M/SIZE)
+			var row:Dictionary=terrain.sample((x+.5)*side_length_m/SIZE,(z+.5)*side_length_m/SIZE)
 			var color:Color=Color(environment.profiles[PROFILE_FOR_BIOME[int(row.biome)]].color)
 			if row.water!="none":color=Color("#427f9b")
 			var i:=(z*SIZE+x)*3

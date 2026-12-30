@@ -197,7 +197,7 @@ func _observe_map()->void:
 	var is_virtual:bool=world!=null and world.has_method("virtual_contract")
 	if is_virtual:
 		data["world_contract"]=world.virtual_contract()
-		data["world_size_km"]=[1000,1000]
+		data["world_size_km"]=[int(world.side_length_m)/1000,int(world.side_length_m)/1000]
 		var horizon:Dictionary=scene.virtual_horizon.metrics()
 		data["render_window_km"]=horizon.render_window_km
 		data["coarse_loaded"]=horizon.coarse_loaded
@@ -268,6 +268,7 @@ func _process(_delta:float)->void:
 	var workshop_ready:=false
 	var ui_ready:=false
 	var virtual_contract:=""
+	var virtual_size_km:int=0
 	var virtual_window:Dictionary={}
 	var virtual_art_ready:=false
 	if scene!=null:
@@ -295,13 +296,14 @@ func _process(_delta:float)->void:
 		ui_ready=_p(scene,"camera")!=null and _p(scene,"profile_panel")!=null and _p(scene,"construction_panel")!=null and _p(scene,"recipe_book")!=null
 		if geography!=null and geography.has_method("virtual_contract"):
 			virtual_contract=geography.virtual_contract()
+			virtual_size_km=int(geography.side_length_m)/1000
 			var horizon=_p(scene,"virtual_horizon")
 			if horizon!=null:virtual_window=horizon.metrics()
 			virtual_art_ready=bool(_p(scene,"_virtual_citizen_art_ready",false))
 	var scene_ready=scene!=null and needed_count>0 and chunk_count==needed_count and missing_count==0 and decoration_count==0 and pending_count==0 and animal_pending_count==0 and animal_failed_count==0 and life_ready and actor_count>0 and plant_count>0 and rendered>0 and workshop_ready and ui_ready
 	if not virtual_contract.is_empty():
 		var side:int=int(virtual_window.get("render_window_km",0))/2
-		scene_ready=scene_ready and side>=4 and side<=8 and virtual_window.get("coarse_requested",-1)==side*side and virtual_window.get("coarse_loaded",-1)==side*side and virtual_window.get("coarse_pending",-1)==0
+		scene_ready=scene_ready and side>=4 and side<=6 and virtual_window.get("coarse_requested",-1)==side*side and virtual_window.get("coarse_loaded",-1)==side*side and virtual_window.get("coarse_pending",-1)==0
 		if ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1":scene_ready=scene_ready and virtual_art_ready
 	if scene_ready:
 		if _ready_at<0:_ready_at=now;_last_frame=now
@@ -318,7 +320,7 @@ func _process(_delta:float)->void:
 	var p95:=float(sorted[clampi(ceili(sorted.size()*0.95)-1,0,sorted.size()-1)]) if not sorted.is_empty() else -1.0
 	var report={"schema":1,"ok":ok,"elapsed_ms":now-_started,"world_elapsed_ms":now-_world_started,"world_seed":_world_seed_text,"actual_menu":_has_menu,"settled_ms":_ready_at-_started if _ready_at>=0 else -1,"chunks":chunk_count,"expected_chunks":needed_count,"animal_entities":actor_count,"plant_entities":plant_count,"rendered_animals":rendered,"life_ready":life_ready,"workshop_ready":workshop_ready,"ui_ready":ui_ready,"missing_packs":missing_count,"pending_pack_requests":pending_count,"pending_animal_packs":animal_pending_count,"failed_animal_packs":animal_failed_count,"pending_decorations":decoration_count,"max_chunk_apply_ms":chunk_apply_max_ms,"max_decoration_apply_ms":decoration_apply_max_ms,"process_frame_samples":sorted.size(),"p95_process_frame_ms":p95,"static_memory_bytes":OS.get_static_memory_usage(),"static_memory_peak_bytes":OS.get_static_memory_peak_usage(),"renderer":RenderingServer.get_current_rendering_method(),"engine":str(Engine.get_version_info().get("string","")),"os":OS.get_name()}
 	if not virtual_contract.is_empty():
-		report["world_contract"]=virtual_contract;report["world_size_km"]=[1000,1000]
+		report["world_contract"]=virtual_contract;report["world_size_km"]=[virtual_size_km,virtual_size_km]
 		report["virtual_window"]=virtual_window;report["v1_citizen_registry_ready"]=virtual_art_ready
 		report["content_tier"]=ProjectSettings.get_setting("application/config/v1_content_tier","legacy")
 	var published_ok:=_publish_startup_report(report)

@@ -45,7 +45,8 @@ static func saved_flora_revision(data:Dictionary,seed:int)->int:
 	# New virtual worlds have their own exact geography contract, even when
 	# the user chooses the same numerical RNG seed.
 	var virtual_atlas:=("originfall.virtual_square.v1:%s"%str(seed)).sha256_text()
-	if (seed==SEED and data.get("atlas")!=virtual_atlas) or data.get("flora_contract")!=flora_contract(int(value)):return -1
+	var virtual_atlas_v2:=("originfall.virtual_square.v2:%s"%str(seed)).sha256_text()
+	if (seed==SEED and data.get("atlas") not in [virtual_atlas,virtual_atlas_v2]) or data.get("flora_contract")!=flora_contract(int(value)):return -1
 	return int(value)
 
 var generator_revision:=1

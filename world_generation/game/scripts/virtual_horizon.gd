@@ -4,12 +4,12 @@ extends Node3D
 ## land at lower geometry density with no individual entity generation.
 const Coordinates=preload("res://game/scripts/virtual_world_coordinates.gd")
 const SECTOR_M:=2000
-const SECTORS_PER_SIDE:=500
+var sectors_per_side:int=Coordinates.SIDE_M/SECTOR_M
 const GRID:=16
 const TRIANGLES_PER_SECTOR:=GRID*GRID*2
-const MAX_SECTORS:=64
+const MAX_SECTORS:=36
 const DEFAULT_WINDOW_KM:=12
-const MAX_WINDOW_KM:=16
+const MAX_WINDOW_KM:=12
 const MIN_WINDOW_KM:=8
 var render_window_km:int=DEFAULT_WINDOW_KM
 var resident:Dictionary={}
@@ -39,6 +39,7 @@ func _ready()->void:
 
 func configure(w,window_km:int=DEFAULT_WINDOW_KM)->void:
 	world=w
+	sectors_per_side=int(world.side_length_m)/SECTOR_M
 	# Exact 2 km multiples, never round above the hard ceiling.
 	render_window_km=clampi(window_km,MIN_WINDOW_KM,MAX_WINDOW_KM)
 	render_window_km-=render_window_km%2
@@ -68,11 +69,11 @@ func update_window(x:float,z:float,new_origin:Vector2i)->void:
 		for coord in resident:
 			_position(resident[coord],coord)
 		_mask_signature.clear()
-	var sector:=Vector2i(clampi(floori(x/SECTOR_M),0,SECTORS_PER_SIDE-1),clampi(floori(z/SECTOR_M),0,SECTORS_PER_SIDE-1))
+	var sector:=Vector2i(clampi(floori(x/SECTOR_M),0,sectors_per_side-1),clampi(floori(z/SECTOR_M),0,sectors_per_side-1))
 	if sector==center_sector:return
 	center_sector=sector
 	var side:int=render_window_km*1000/SECTOR_M
-	sector_start=Vector2i(clampi(sector.x-side/2,0,SECTORS_PER_SIDE-side),clampi(sector.y-side/2,0,SECTORS_PER_SIDE-side))
+	sector_start=Vector2i(clampi(sector.x-side/2,0,sectors_per_side-side),clampi(sector.y-side/2,0,sectors_per_side-side))
 	sector_end=sector_start+Vector2i(side-1,side-1)
 	requested.clear()
 	for j in range(sector_start.y,sector_end.y+1):

@@ -1,5 +1,6 @@
 extends SceneTree
 const World=preload("res://game/scripts/virtual_world.gd")
+const Policy=preload("res://game/scripts/v1_fauna_lod_policy.gd")
 const Living=preload("res://game/scripts/living_world.gd")
 var checks:=0
 var failures:=0
@@ -44,13 +45,14 @@ func _run()->void:
 	ck(found,"actual authority snapshot contains selected actor")
 	if not found:quit(1);return
 	var canonical_hash:String=living.ecology.state_hash()
-	for stage in [[35.0,"R0"],[260.0,"R1"],[900.0,"R2"],[35.0,"R0"]]:
+	var static_only:bool=Policy.static_only(str(entity.species_id))
+	for stage in [[35.0,"R1",static_only],[180.0,"R1",true],[900.0,"R2",true],[35.0,"R1",static_only]]:
 		living.set_virtual_view_zoom(float(stage[0]))
 		for i in 30:living._present(0.0)
 		var state:Dictionary=living.presenter.get_entity_visual_state(selected)
 		ck(not state.is_empty(),"actual presenter role "+str(stage[1]))
 		ck(str(state.get("mesh_name","")).ends_with("_"+str(stage[1])),"camera chooses "+str(stage[1])+": "+str(state))
-		ck(bool(state.get("batched",false))==(stage[1]!="R0"),"camera static/near branch "+str(stage[1]))
+		ck(bool(state.get("batched",false))==bool(stage[2]),"camera static/near branch "+str(stage[1]))
 		ck(living.ecology.state_hash()==canonical_hash,"render-only zoom leaves ecology state hash unchanged")
 		var token:int=living.presenter.normal_visual_token(selected)
 		var before:int=living.visual_reuses

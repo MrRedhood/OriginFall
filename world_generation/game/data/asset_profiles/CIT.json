@@ -1,0 +1,2489 @@
+{
+  "schema": 1,
+  "records": {
+    "CIT-SPC-000001-adolescent-female-01": {
+      "name": "Human · adolescent female · 01",
+      "description": "Authored adolescent female Human appearance, visual variant 1. Model height 1.53 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "adolescent",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.53,
+        "rig_family": "hominin_biped_early_life_v1"
+      }
+    },
+    "CIT-SPC-000001-adolescent-female-02": {
+      "name": "Human · adolescent female · 02",
+      "description": "Authored adolescent female Human appearance, visual variant 2. Model height 1.44 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "adolescent",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.44,
+        "rig_family": "hominin_biped_early_life_v1"
+      }
+    },
+    "CIT-SPC-000001-adolescent-male-01": {
+      "name": "Human · adolescent male · 01",
+      "description": "Authored adolescent male Human appearance, visual variant 1. Model height 1.49 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "adolescent",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.49,
+        "rig_family": "hominin_biped_early_life_v1"
+      }
+    },
+    "CIT-SPC-000001-adolescent-male-02": {
+      "name": "Human · adolescent male · 02",
+      "description": "Authored adolescent male Human appearance, visual variant 2. Model height 1.58 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "adolescent",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.58,
+        "rig_family": "hominin_biped_early_life_v1"
+      }
+    },
+    "CIT-SPC-000001-adult-female-01": {
+      "name": "Human · adult female · 01",
+      "description": "Authored adult female Human appearance, visual variant 1. Model height 1.6028 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.6028,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000001-adult-female-02": {
+      "name": "Human · adult female · 02",
+      "description": "Authored adult female Human appearance, visual variant 2. Model height 1.7155 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.7155,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000001-adult-female-03": {
+      "name": "Human · adult female · 03",
+      "description": "Authored adult female Human appearance, visual variant 3. Model height 1.626 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 3,
+        "height_m": 1.626,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000001-adult-female-04": {
+      "name": "Human · adult female · 04",
+      "description": "Authored adult female Human appearance, visual variant 4. Model height 1.7387 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 4,
+        "height_m": 1.7387,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000001-adult-male-01": {
+      "name": "Human · adult male · 01",
+      "description": "Authored adult male Human appearance, visual variant 1. Model height 1.685 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.685,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000001-adult-male-02": {
+      "name": "Human · adult male · 02",
+      "description": "Authored adult male Human appearance, visual variant 2. Model height 1.8035 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.8035,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000001-child-female-01": {
+      "name": "Human · child female · 01",
+      "description": "Authored child female Human appearance, visual variant 1. Model height 1.0659 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "child",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.0659,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000001-child-female-02": {
+      "name": "Human · child female · 02",
+      "description": "Authored child female Human appearance, visual variant 2. Model height 1.0979 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "child",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.0979,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000001-child-male-01": {
+      "name": "Human · child male · 01",
+      "description": "Authored child male Human appearance, visual variant 1. Model height 1.1205 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "child",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.1205,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000001-child-male-02": {
+      "name": "Human · child male · 02",
+      "description": "Authored child male Human appearance, visual variant 2. Model height 1.1542 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "child",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.1542,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000001-elder-female-01": {
+      "name": "Human · elder female · 01",
+      "description": "Authored elder female Human appearance, visual variant 1. Model height 1.5531 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "elder",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.5531,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000001-elder-female-02": {
+      "name": "Human · elder female · 02",
+      "description": "Authored elder female Human appearance, visual variant 2. Model height 1.6383 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "elder",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.6383,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000001-elder-male-01": {
+      "name": "Human · elder male · 01",
+      "description": "Authored elder male Human appearance, visual variant 1. Model height 1.6328 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "elder",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.6328,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000001-elder-male-02": {
+      "name": "Human · elder male · 02",
+      "description": "Authored elder male Human appearance, visual variant 2. Model height 1.7223 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "elder",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.7223,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000001-infant-female-01": {
+      "name": "Human · infant female · 01",
+      "description": "Authored infant female Human appearance, visual variant 1. Model height 0.6 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "infant",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 0.6,
+        "rig_family": "human_infant_rest_v1"
+      }
+    },
+    "CIT-SPC-000001-infant-female-02": {
+      "name": "Human · infant female · 02",
+      "description": "Authored infant female Human appearance, visual variant 2. Model height 0.56 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "infant",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 0.56,
+        "rig_family": "human_infant_rest_v1"
+      }
+    },
+    "CIT-SPC-000001-infant-male-01": {
+      "name": "Human · infant male · 01",
+      "description": "Authored infant male Human appearance, visual variant 1. Model height 0.58 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "infant",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 0.58,
+        "rig_family": "human_infant_rest_v1"
+      }
+    },
+    "CIT-SPC-000001-infant-male-02": {
+      "name": "Human · infant male · 02",
+      "description": "Authored infant male Human appearance, visual variant 2. Model height 0.63 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "infant",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 0.63,
+        "rig_family": "human_infant_rest_v1"
+      }
+    },
+    "CIT-SPC-000001-young-child-female-01": {
+      "name": "Human · young-child female · 01",
+      "description": "Authored young-child female Human appearance, visual variant 1. Model height 0.95 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "young-child",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 0.95,
+        "rig_family": "hominin_biped_early_life_v1"
+      }
+    },
+    "CIT-SPC-000001-young-child-female-02": {
+      "name": "Human · young-child female · 02",
+      "description": "Authored young-child female Human appearance, visual variant 2. Model height 0.89 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "young-child",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 0.89,
+        "rig_family": "hominin_biped_early_life_v1"
+      }
+    },
+    "CIT-SPC-000001-young-child-male-01": {
+      "name": "Human · young-child male · 01",
+      "description": "Authored young-child male Human appearance, visual variant 1. Model height 0.91 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "young-child",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 0.91,
+        "rig_family": "hominin_biped_early_life_v1"
+      }
+    },
+    "CIT-SPC-000001-young-child-male-02": {
+      "name": "Human · young-child male · 02",
+      "description": "Authored young-child male Human appearance, visual variant 2. Model height 0.97 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Used by the independent settlement and citizen renderer for matching active population records.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Compact roster appearance; not a population grant.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000001",
+        "stage": "young-child",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 0.97,
+        "rig_family": "hominin_biped_early_life_v1"
+      }
+    },
+    "CIT-SPC-000002-adult-female-01": {
+      "name": "Neanderthal-inspired lineage · adult female · 01",
+      "description": "Authored adult female Neanderthal-inspired lineage appearance, visual variant 1. Model height 1.5462 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000002",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.5462,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000002-adult-female-02": {
+      "name": "Neanderthal-inspired lineage · adult female · 02",
+      "description": "Authored adult female Neanderthal-inspired lineage appearance, visual variant 2. Model height 1.655 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000002",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.655,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000002-adult-male-01": {
+      "name": "Neanderthal-inspired lineage · adult male · 01",
+      "description": "Authored adult male Neanderthal-inspired lineage appearance, visual variant 1. Model height 1.6255 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000002",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.6255,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000002-adult-male-02": {
+      "name": "Neanderthal-inspired lineage · adult male · 02",
+      "description": "Authored adult male Neanderthal-inspired lineage appearance, visual variant 2. Model height 1.7398 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000002",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.7398,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000002-child-female-01": {
+      "name": "Neanderthal-inspired lineage · child female · 01",
+      "description": "Authored child female Neanderthal-inspired lineage appearance, visual variant 1. Model height 1.0282 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000002",
+        "stage": "child",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.0282,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000002-child-female-02": {
+      "name": "Neanderthal-inspired lineage · child female · 02",
+      "description": "Authored child female Neanderthal-inspired lineage appearance, visual variant 2. Model height 1.0592 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000002",
+        "stage": "child",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.0592,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000002-child-male-01": {
+      "name": "Neanderthal-inspired lineage · child male · 01",
+      "description": "Authored child male Neanderthal-inspired lineage appearance, visual variant 1. Model height 1.081 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000002",
+        "stage": "child",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.081,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000002-child-male-02": {
+      "name": "Neanderthal-inspired lineage · child male · 02",
+      "description": "Authored child male Neanderthal-inspired lineage appearance, visual variant 2. Model height 1.1135 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000002",
+        "stage": "child",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.1135,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000003-adult-female-01": {
+      "name": "Denisovan-inspired lineage · adult female · 01",
+      "description": "Authored adult female Denisovan-inspired lineage appearance, visual variant 1. Model height 1.6217 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000003",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.6217,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000003-adult-female-02": {
+      "name": "Denisovan-inspired lineage · adult female · 02",
+      "description": "Authored adult female Denisovan-inspired lineage appearance, visual variant 2. Model height 1.7357 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000003",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.7357,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000003-adult-male-01": {
+      "name": "Denisovan-inspired lineage · adult male · 01",
+      "description": "Authored adult male Denisovan-inspired lineage appearance, visual variant 1. Model height 1.7048 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000003",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.7048,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000003-adult-male-02": {
+      "name": "Denisovan-inspired lineage · adult male · 02",
+      "description": "Authored adult male Denisovan-inspired lineage appearance, visual variant 2. Model height 1.8247 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000003",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.8247,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000003-child-female-01": {
+      "name": "Denisovan-inspired lineage · child female · 01",
+      "description": "Authored child female Denisovan-inspired lineage appearance, visual variant 1. Model height 1.0784 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000003",
+        "stage": "child",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.0784,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000003-child-female-02": {
+      "name": "Denisovan-inspired lineage · child female · 02",
+      "description": "Authored child female Denisovan-inspired lineage appearance, visual variant 2. Model height 1.1108 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000003",
+        "stage": "child",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.1108,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000003-child-male-01": {
+      "name": "Denisovan-inspired lineage · child male · 01",
+      "description": "Authored child male Denisovan-inspired lineage appearance, visual variant 1. Model height 1.1337 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000003",
+        "stage": "child",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.1337,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000003-child-male-02": {
+      "name": "Denisovan-inspired lineage · child male · 02",
+      "description": "Authored child male Denisovan-inspired lineage appearance, visual variant 2. Model height 1.1678 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000003",
+        "stage": "child",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.1678,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000004-adult-female-01": {
+      "name": "Homo erectus-inspired lineage · adult female · 01",
+      "description": "Authored adult female Homo erectus-inspired lineage appearance, visual variant 1. Model height 1.5934 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000004",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.5934,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000004-adult-female-02": {
+      "name": "Homo erectus-inspired lineage · adult female · 02",
+      "description": "Authored adult female Homo erectus-inspired lineage appearance, visual variant 2. Model height 1.7054 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000004",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.7054,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000004-adult-male-01": {
+      "name": "Homo erectus-inspired lineage · adult male · 01",
+      "description": "Authored adult male Homo erectus-inspired lineage appearance, visual variant 1. Model height 1.6751 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000004",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.6751,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000004-adult-male-02": {
+      "name": "Homo erectus-inspired lineage · adult male · 02",
+      "description": "Authored adult male Homo erectus-inspired lineage appearance, visual variant 2. Model height 1.7929 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000004",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.7929,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000004-child-female-01": {
+      "name": "Homo erectus-inspired lineage · child female · 01",
+      "description": "Authored child female Homo erectus-inspired lineage appearance, visual variant 1. Model height 1.0596 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000004",
+        "stage": "child",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.0596,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000004-child-female-02": {
+      "name": "Homo erectus-inspired lineage · child female · 02",
+      "description": "Authored child female Homo erectus-inspired lineage appearance, visual variant 2. Model height 1.0915 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000004",
+        "stage": "child",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.0915,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000004-child-male-01": {
+      "name": "Homo erectus-inspired lineage · child male · 01",
+      "description": "Authored child male Homo erectus-inspired lineage appearance, visual variant 1. Model height 1.1139 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000004",
+        "stage": "child",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.1139,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000004-child-male-02": {
+      "name": "Homo erectus-inspired lineage · child male · 02",
+      "description": "Authored child male Homo erectus-inspired lineage appearance, visual variant 2. Model height 1.1474 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000004",
+        "stage": "child",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.1474,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000005-adult-female-01": {
+      "name": "Homo floresiensis-inspired lineage · adult female · 01",
+      "description": "Authored adult female Homo floresiensis-inspired lineage appearance, visual variant 1. Model height 1.0183 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000005",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.0183,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000005-adult-female-02": {
+      "name": "Homo floresiensis-inspired lineage · adult female · 02",
+      "description": "Authored adult female Homo floresiensis-inspired lineage appearance, visual variant 2. Model height 1.0899 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000005",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.0899,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000005-adult-male-01": {
+      "name": "Homo floresiensis-inspired lineage · adult male · 01",
+      "description": "Authored adult male Homo floresiensis-inspired lineage appearance, visual variant 1. Model height 1.0705 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000005",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.0705,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000005-adult-male-02": {
+      "name": "Homo floresiensis-inspired lineage · adult male · 02",
+      "description": "Authored adult male Homo floresiensis-inspired lineage appearance, visual variant 2. Model height 1.1457 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000005",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.1457,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000005-child-female-01": {
+      "name": "Homo floresiensis-inspired lineage · child female · 01",
+      "description": "Authored child female Homo floresiensis-inspired lineage appearance, visual variant 1. Model height 0.6771 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000005",
+        "stage": "child",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 0.6771,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000005-child-female-02": {
+      "name": "Homo floresiensis-inspired lineage · child female · 02",
+      "description": "Authored child female Homo floresiensis-inspired lineage appearance, visual variant 2. Model height 0.6975 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000005",
+        "stage": "child",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 0.6975,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000005-child-male-01": {
+      "name": "Homo floresiensis-inspired lineage · child male · 01",
+      "description": "Authored child male Homo floresiensis-inspired lineage appearance, visual variant 1. Model height 0.7119 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000005",
+        "stage": "child",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 0.7119,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000005-child-male-02": {
+      "name": "Homo floresiensis-inspired lineage · child male · 02",
+      "description": "Authored child male Homo floresiensis-inspired lineage appearance, visual variant 2. Model height 0.7333 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000005",
+        "stage": "child",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 0.7333,
+        "rig_family": "hominin_biped_v1"
+      }
+    },
+    "CIT-SPC-000006-adult-female-01": {
+      "name": "Sylvan · adult female · 01",
+      "description": "Authored adult female Sylvan appearance, visual variant 1. Model height 1.6855 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000006",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.6855,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000006-adult-female-02": {
+      "name": "Sylvan · adult female · 02",
+      "description": "Authored adult female Sylvan appearance, visual variant 2. Model height 1.7491 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000006",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.7491,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000006-adult-male-01": {
+      "name": "Sylvan · adult male · 01",
+      "description": "Authored adult male Sylvan appearance, visual variant 1. Model height 1.8291 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000006",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.8291,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000006-adult-male-02": {
+      "name": "Sylvan · adult male · 02",
+      "description": "Authored adult male Sylvan appearance, visual variant 2. Model height 1.898 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000006",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.898,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000006-child-female-01": {
+      "name": "Sylvan · child female · 01",
+      "description": "Authored child female Sylvan appearance, visual variant 1. Model height 1.0615 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000006",
+        "stage": "child",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.0615,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000006-child-female-02": {
+      "name": "Sylvan · child female · 02",
+      "description": "Authored child female Sylvan appearance, visual variant 2. Model height 1.1797 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000006",
+        "stage": "child",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.1797,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000006-child-male-01": {
+      "name": "Sylvan · child male · 01",
+      "description": "Authored child male Sylvan appearance, visual variant 1. Model height 1.0878 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000006",
+        "stage": "child",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.0878,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000006-child-male-02": {
+      "name": "Sylvan · child male · 02",
+      "description": "Authored child male Sylvan appearance, visual variant 2. Model height 1.2069 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000006",
+        "stage": "child",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.2069,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000007-adult-female-01": {
+      "name": "Stonekin · adult female · 01",
+      "description": "Authored adult female Stonekin appearance, visual variant 1. Model height 1.4109 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000007",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.4109,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000007-adult-female-02": {
+      "name": "Stonekin · adult female · 02",
+      "description": "Authored adult female Stonekin appearance, visual variant 2. Model height 1.4641 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000007",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.4641,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000007-adult-male-01": {
+      "name": "Stonekin · adult male · 01",
+      "description": "Authored adult male Stonekin appearance, visual variant 1. Model height 1.5311 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000007",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.5311,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000007-adult-male-02": {
+      "name": "Stonekin · adult male · 02",
+      "description": "Authored adult male Stonekin appearance, visual variant 2. Model height 1.5888 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000007",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.5888,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000007-child-female-01": {
+      "name": "Stonekin · child female · 01",
+      "description": "Authored child female Stonekin appearance, visual variant 1. Model height 0.8885 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000007",
+        "stage": "child",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 0.8885,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000007-child-female-02": {
+      "name": "Stonekin · child female · 02",
+      "description": "Authored child female Stonekin appearance, visual variant 2. Model height 0.9875 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000007",
+        "stage": "child",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 0.9875,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000007-child-male-01": {
+      "name": "Stonekin · child male · 01",
+      "description": "Authored child male Stonekin appearance, visual variant 1. Model height 0.9105 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000007",
+        "stage": "child",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 0.9105,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000007-child-male-02": {
+      "name": "Stonekin · child male · 02",
+      "description": "Authored child male Stonekin appearance, visual variant 2. Model height 1.0103 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000007",
+        "stage": "child",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.0103,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000008-adult-female-01": {
+      "name": "Marshborn · adult female · 01",
+      "description": "Authored adult female Marshborn appearance, visual variant 1. Model height 1.5785 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000008",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.5785,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000008-adult-female-02": {
+      "name": "Marshborn · adult female · 02",
+      "description": "Authored adult female Marshborn appearance, visual variant 2. Model height 1.638 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000008",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.638,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000008-adult-male-01": {
+      "name": "Marshborn · adult male · 01",
+      "description": "Authored adult male Marshborn appearance, visual variant 1. Model height 1.7129 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000008",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.7129,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000008-adult-male-02": {
+      "name": "Marshborn · adult male · 02",
+      "description": "Authored adult male Marshborn appearance, visual variant 2. Model height 1.7774 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000008",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.7774,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000008-child-female-01": {
+      "name": "Marshborn · child female · 01",
+      "description": "Authored child female Marshborn appearance, visual variant 1. Model height 0.9933 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000008",
+        "stage": "child",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 0.9933,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000008-child-female-02": {
+      "name": "Marshborn · child female · 02",
+      "description": "Authored child female Marshborn appearance, visual variant 2. Model height 1.1039 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000008",
+        "stage": "child",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.1039,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000008-child-male-01": {
+      "name": "Marshborn · child male · 01",
+      "description": "Authored child male Marshborn appearance, visual variant 1. Model height 1.0179 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000008",
+        "stage": "child",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.0179,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000008-child-male-02": {
+      "name": "Marshborn · child male · 02",
+      "description": "Authored child male Marshborn appearance, visual variant 2. Model height 1.1294 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000008",
+        "stage": "child",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.1294,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000009-adult-female-01": {
+      "name": "Tidefolk · adult female · 01",
+      "description": "Authored adult female Tidefolk appearance, visual variant 1. Model height 1.6352 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000009",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.6352,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000009-adult-female-02": {
+      "name": "Tidefolk · adult female · 02",
+      "description": "Authored adult female Tidefolk appearance, visual variant 2. Model height 1.6968 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000009",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.6968,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000009-adult-male-01": {
+      "name": "Tidefolk · adult male · 01",
+      "description": "Authored adult male Tidefolk appearance, visual variant 1. Model height 1.7744 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000009",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.7744,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000009-adult-male-02": {
+      "name": "Tidefolk · adult male · 02",
+      "description": "Authored adult male Tidefolk appearance, visual variant 2. Model height 1.8413 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000009",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.8413,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000009-child-female-01": {
+      "name": "Tidefolk · child female · 01",
+      "description": "Authored child female Tidefolk appearance, visual variant 1. Model height 1.029 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000009",
+        "stage": "child",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.029,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000009-child-female-02": {
+      "name": "Tidefolk · child female · 02",
+      "description": "Authored child female Tidefolk appearance, visual variant 2. Model height 1.1435 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000009",
+        "stage": "child",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.1435,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000009-child-male-01": {
+      "name": "Tidefolk · child male · 01",
+      "description": "Authored child male Tidefolk appearance, visual variant 1. Model height 1.0545 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000009",
+        "stage": "child",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.0545,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000009-child-male-02": {
+      "name": "Tidefolk · child male · 02",
+      "description": "Authored child male Tidefolk appearance, visual variant 2. Model height 1.17 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000009",
+        "stage": "child",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.17,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000010-adult-female-01": {
+      "name": "Dunewalkers · adult female · 01",
+      "description": "Authored adult female Dunewalkers appearance, visual variant 1. Model height 1.8086 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000010",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.8086,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000010-adult-female-02": {
+      "name": "Dunewalkers · adult female · 02",
+      "description": "Authored adult female Dunewalkers appearance, visual variant 2. Model height 1.8768 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000010",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.8768,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000010-adult-male-01": {
+      "name": "Dunewalkers · adult male · 01",
+      "description": "Authored adult male Dunewalkers appearance, visual variant 1. Model height 1.9626 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000010",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.9626,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000010-adult-male-02": {
+      "name": "Dunewalkers · adult male · 02",
+      "description": "Authored adult male Dunewalkers appearance, visual variant 2. Model height 2.0366 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000010",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 2.0366,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000010-child-female-01": {
+      "name": "Dunewalkers · child female · 01",
+      "description": "Authored child female Dunewalkers appearance, visual variant 1. Model height 1.139 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000010",
+        "stage": "child",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.139,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000010-child-female-02": {
+      "name": "Dunewalkers · child female · 02",
+      "description": "Authored child female Dunewalkers appearance, visual variant 2. Model height 1.2658 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000010",
+        "stage": "child",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.2658,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000010-child-male-01": {
+      "name": "Dunewalkers · child male · 01",
+      "description": "Authored child male Dunewalkers appearance, visual variant 1. Model height 1.1672 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000010",
+        "stage": "child",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.1672,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000010-child-male-02": {
+      "name": "Dunewalkers · child male · 02",
+      "description": "Authored child male Dunewalkers appearance, visual variant 2. Model height 1.2951 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000010",
+        "stage": "child",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.2951,
+        "rig_family": "fictional_006_010_v1"
+      }
+    },
+    "CIT-SPC-000011-adult-female-01": {
+      "name": "Frostbound · adult female · 01",
+      "description": "Authored adult female Frostbound appearance, visual variant 1. Model height 1.79 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000011",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.79,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000011-adult-female-02": {
+      "name": "Frostbound · adult female · 02",
+      "description": "Authored adult female Frostbound appearance, visual variant 2. Model height 1.881 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000011",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.881,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000011-adult-male-01": {
+      "name": "Frostbound · adult male · 01",
+      "description": "Authored adult male Frostbound appearance, visual variant 1. Model height 1.855 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000011",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.855,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000011-adult-male-02": {
+      "name": "Frostbound · adult male · 02",
+      "description": "Authored adult male Frostbound appearance, visual variant 2. Model height 1.949 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000011",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.949,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000011-child-female-01": {
+      "name": "Frostbound · child female · 01",
+      "description": "Authored child female Frostbound appearance, visual variant 1. Model height 1.152 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000011",
+        "stage": "child",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.152,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000011-child-female-02": {
+      "name": "Frostbound · child female · 02",
+      "description": "Authored child female Frostbound appearance, visual variant 2. Model height 1.211 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000011",
+        "stage": "child",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.211,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000011-child-male-01": {
+      "name": "Frostbound · child male · 01",
+      "description": "Authored child male Frostbound appearance, visual variant 1. Model height 1.211 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000011",
+        "stage": "child",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.211,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000011-child-male-02": {
+      "name": "Frostbound · child male · 02",
+      "description": "Authored child male Frostbound appearance, visual variant 2. Model height 1.273 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000011",
+        "stage": "child",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.273,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000012-adult-female-01": {
+      "name": "Aerie · adult female · 01",
+      "description": "Authored adult female Aerie appearance, visual variant 1. Model height 1.746 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000012",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.746,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000012-adult-female-02": {
+      "name": "Aerie · adult female · 02",
+      "description": "Authored adult female Aerie appearance, visual variant 2. Model height 1.835 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000012",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.835,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000012-adult-male-01": {
+      "name": "Aerie · adult male · 01",
+      "description": "Authored adult male Aerie appearance, visual variant 1. Model height 1.809 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000012",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.809,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000012-adult-male-02": {
+      "name": "Aerie · adult male · 02",
+      "description": "Authored adult male Aerie appearance, visual variant 2. Model height 1.901 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000012",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.901,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000012-child-female-01": {
+      "name": "Aerie · child female · 01",
+      "description": "Authored child female Aerie appearance, visual variant 1. Model height 1.102 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000012",
+        "stage": "child",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.102,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000012-child-female-02": {
+      "name": "Aerie · child female · 02",
+      "description": "Authored child female Aerie appearance, visual variant 2. Model height 1.158 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000012",
+        "stage": "child",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.158,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000012-child-male-01": {
+      "name": "Aerie · child male · 01",
+      "description": "Authored child male Aerie appearance, visual variant 1. Model height 1.159 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000012",
+        "stage": "child",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.159,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000012-child-male-02": {
+      "name": "Aerie · child male · 02",
+      "description": "Authored child male Aerie appearance, visual variant 2. Model height 1.218 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000012",
+        "stage": "child",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.218,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000013-adult-female-01": {
+      "name": "Noctari · adult female · 01",
+      "description": "Authored adult female Noctari appearance, visual variant 1. Model height 1.624 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000013",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.624,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000013-adult-female-02": {
+      "name": "Noctari · adult female · 02",
+      "description": "Authored adult female Noctari appearance, visual variant 2. Model height 1.707 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000013",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.707,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000013-adult-male-01": {
+      "name": "Noctari · adult male · 01",
+      "description": "Authored adult male Noctari appearance, visual variant 1. Model height 1.683 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000013",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.683,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000013-adult-male-02": {
+      "name": "Noctari · adult male · 02",
+      "description": "Authored adult male Noctari appearance, visual variant 2. Model height 1.769 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000013",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.769,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000013-child-female-01": {
+      "name": "Noctari · child female · 01",
+      "description": "Authored child female Noctari appearance, visual variant 1. Model height 1.045 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000013",
+        "stage": "child",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.045,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000013-child-female-02": {
+      "name": "Noctari · child female · 02",
+      "description": "Authored child female Noctari appearance, visual variant 2. Model height 1.099 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000013",
+        "stage": "child",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.099,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000013-child-male-01": {
+      "name": "Noctari · child male · 01",
+      "description": "Authored child male Noctari appearance, visual variant 1. Model height 1.099 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000013",
+        "stage": "child",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.099,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000013-child-male-02": {
+      "name": "Noctari · child male · 02",
+      "description": "Authored child male Noctari appearance, visual variant 2. Model height 1.155 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000013",
+        "stage": "child",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.155,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000014-adult-female-01": {
+      "name": "Verdant Mycari · adult female · 01",
+      "description": "Authored adult female Verdant Mycari appearance, visual variant 1. Model height 1.681 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000014",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.681,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000014-adult-female-02": {
+      "name": "Verdant Mycari · adult female · 02",
+      "description": "Authored adult female Verdant Mycari appearance, visual variant 2. Model height 1.767 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000014",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.767,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000014-adult-male-01": {
+      "name": "Verdant Mycari · adult male · 01",
+      "description": "Authored adult male Verdant Mycari appearance, visual variant 1. Model height 1.742 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000014",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.742,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000014-adult-male-02": {
+      "name": "Verdant Mycari · adult male · 02",
+      "description": "Authored adult male Verdant Mycari appearance, visual variant 2. Model height 1.831 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000014",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.831,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000014-child-female-01": {
+      "name": "Verdant Mycari · child female · 01",
+      "description": "Authored child female Verdant Mycari appearance, visual variant 1. Model height 1.081 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000014",
+        "stage": "child",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.081,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000014-child-female-02": {
+      "name": "Verdant Mycari · child female · 02",
+      "description": "Authored child female Verdant Mycari appearance, visual variant 2. Model height 1.136 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000014",
+        "stage": "child",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.136,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000014-child-male-01": {
+      "name": "Verdant Mycari · child male · 01",
+      "description": "Authored child male Verdant Mycari appearance, visual variant 1. Model height 1.137 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000014",
+        "stage": "child",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.137,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000014-child-male-02": {
+      "name": "Verdant Mycari · child male · 02",
+      "description": "Authored child male Verdant Mycari appearance, visual variant 2. Model height 1.194 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000014",
+        "stage": "child",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.194,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000015-adult-female-01": {
+      "name": "Astral Nomads · adult female · 01",
+      "description": "Authored adult female Astral Nomads appearance, visual variant 1. Model height 1.757 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000015",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.757,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000015-adult-female-02": {
+      "name": "Astral Nomads · adult female · 02",
+      "description": "Authored adult female Astral Nomads appearance, visual variant 2. Model height 1.846 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000015",
+        "stage": "adult",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.846,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000015-adult-male-01": {
+      "name": "Astral Nomads · adult male · 01",
+      "description": "Authored adult male Astral Nomads appearance, visual variant 1. Model height 1.821 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000015",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.821,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000015-adult-male-02": {
+      "name": "Astral Nomads · adult male · 02",
+      "description": "Authored adult male Astral Nomads appearance, visual variant 2. Model height 1.913 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000015",
+        "stage": "adult",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.913,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000015-child-female-01": {
+      "name": "Astral Nomads · child female · 01",
+      "description": "Authored child female Astral Nomads appearance, visual variant 1. Model height 1.131 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000015",
+        "stage": "child",
+        "sex": "female",
+        "variant": 1,
+        "height_m": 1.131,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000015-child-female-02": {
+      "name": "Astral Nomads · child female · 02",
+      "description": "Authored child female Astral Nomads appearance, visual variant 2. Model height 1.188 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000015",
+        "stage": "child",
+        "sex": "female",
+        "variant": 2,
+        "height_m": 1.188,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000015-child-male-01": {
+      "name": "Astral Nomads · child male · 01",
+      "description": "Authored child male Astral Nomads appearance, visual variant 1. Model height 1.189 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000015",
+        "stage": "child",
+        "sex": "male",
+        "variant": 1,
+        "height_m": 1.189,
+        "rig_family": "fictional_011_015_v1"
+      }
+    },
+    "CIT-SPC-000015-child-male-02": {
+      "name": "Astral Nomads · child male · 02",
+      "description": "Authored child male Astral Nomads appearance, visual variant 2. Model height 1.249 m; appearance is not an individual identity or biological specification.",
+      "category": "Citizens and species",
+      "use": "Represents a citizen with matching species, life stage and appearance. Actual needs, skills, occupations and tasks come from the simulation, not this visual model.",
+      "find": "Preserved in the archived visual library; not part of the compact Android V1 roster.",
+      "acquire": "Not a crafted item. A citizen must exist in the authoritative population through a valid arrival or lifecycle event; this appearance never creates a citizen.",
+      "status": "Archived appearance; no active spawn or playable species entitlement implied.",
+      "source": "world_generation/game/data/citizen_visual_registry.json",
+      "citizen_visual": {
+        "species_id": "SPC-000015",
+        "stage": "child",
+        "sex": "male",
+        "variant": 2,
+        "height_m": 1.249,
+        "rig_family": "fictional_011_015_v1"
+      }
+    }
+  }
+}

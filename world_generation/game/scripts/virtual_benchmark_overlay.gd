@@ -51,7 +51,7 @@ func _ready() -> void:
 	if _set_window.is_valid():
 		_window_choice = OptionButton.new()
 		_window_choice.custom_minimum_size = Vector2(126, 48)
-		for size in [8, 12, 16]:
+		for size in [8, 12]:
 			_window_choice.add_item("%d km window" % size, size)
 		_window_choice.item_selected.connect(_change_window)
 		rows.add_child(_window_choice)

@@ -27,5 +27,8 @@ func _initialize()->void:
 	ck(Policy.choose(true,35.0,-1.0)=="far","invalid distance")
 	ck(Policy.choose(true,NAN,5.0)=="far","invalid NaN zoom")
 	ck(Policy.choose(true,35.0,NAN)=="far","invalid NaN distance")
+	ck(Policy.choose(true,35.0,20.0,"",true)=="near","V2 animated low detail close")
+	ck(Policy.choose(true,260.0,20.0,"",true)=="far","V2 backs out to far earlier")
+	ck(Policy.choose(true,100.0,220.0,"",true)=="far","V2 distant animal uses R2")
 	print("V1_FAUNA_LOD_POLICY_QA checks=%d failures=%d"%[checks,failures])
 	quit(1 if failures else 0)

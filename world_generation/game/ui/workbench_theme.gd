@@ -1,20 +1,20 @@
 extends RefCounted
-## Presentation-only palette and per-surface density. No simulation dependencies.
-const INK := Color("#e9f0ec")
-const MUTED := Color("#9bada7")
-const TEAL := Color("#79c7ad")
-const BG := Color("#101c1e")
-const PANEL := Color("#1b2c2e")
-const BORDER := Color("#35504d")
-const WORLD_PANEL := Color("#172b2e")
-const WORLD_BORDER := Color("#82b5a1")
-const SUCCESS := Color("#e6f4e2")
+## Original warm charcoal, timber and parchment city-builder palette. Presentation-only. No simulation dependencies.
+const INK := Color("#f1e9d7")
+const MUTED := Color("#bcb19c")
+const TEAL := Color("#d5bd83")
+const BG := Color("#252720")
+const PANEL := Color("#37362c")
+const BORDER := Color("#685b45")
+const WORLD_PANEL := Color("#302e25")
+const WORLD_BORDER := Color("#b7a17c")
+const SUCCESS := Color("#daf0cf")
 const WARNING := Color("#ffd6a6")
-const OUTLINE := Color("#17282b")
-const ACCENT := Color("#a4d8c9")
-const DISABLED_INK := Color("#82918b")
-const HOVER := Color("#29403e")
-const PRESSED := Color("#36544e")
+const OUTLINE := Color("#29271f")
+const ACCENT := Color("#ecd6a5")
+const DISABLED_INK := Color("#a19685")
+const HOVER := Color("#4c4436")
+const PRESSED := Color("#67553d")
 
 static func box(color:Color, border:Color, radius:int, horizontal:float, vertical:float)->StyleBoxFlat:
 	var b:=StyleBoxFlat.new()
@@ -47,7 +47,7 @@ static func create(menu:bool,menu_scale:float=1.0)->Theme:
 		t.set_stylebox("hover",kind,button_box(HOVER,TEAL,menu))
 		t.set_stylebox("pressed",kind,button_box(PRESSED,TEAL,menu))
 		t.set_stylebox("hover_pressed",kind,button_box(PRESSED,TEAL,menu))
-		t.set_stylebox("disabled",kind,button_box(Color("#192426"),Color("#243534"),menu))
+		t.set_stylebox("disabled",kind,button_box(Color("#302e28"),Color("#4b4439"),menu))
 		var focus:=button_box(Color.TRANSPARENT,TEAL,menu)
 		focus.set_border_width_all(2 if not menu else 3)
 		t.set_stylebox("focus",kind,focus)
@@ -76,6 +76,6 @@ static func create(menu:bool,menu_scale:float=1.0)->Theme:
 	return t
 
 static func apply_primary(button:Button)->void:
-	button.add_theme_stylebox_override("normal",button_box(Color("#2d594d"),Color("#75bca5"),true))
-	button.add_theme_stylebox_override("hover",button_box(Color("#3a6b5d"),TEAL,true))
-	button.add_theme_stylebox_override("pressed",button_box(Color("#25483d"),TEAL,true))
+	button.add_theme_stylebox_override("normal",button_box(Color("#4c5940"),Color("#c7b889"),true))
+	button.add_theme_stylebox_override("hover",button_box(Color("#61734c"),TEAL,true))
+	button.add_theme_stylebox_override("pressed",button_box(Color("#3b4a32"),TEAL,true))

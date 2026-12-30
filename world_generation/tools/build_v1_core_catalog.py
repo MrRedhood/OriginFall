@@ -364,6 +364,7 @@ def build_archive(root,profiles,visual,active,core):
         runtime=next(p for p in doc["sha256"] if p.endswith(".glb") and "/runtime/" in p and "_Motion_" not in p)
         for r in doc["records"]:known_vehicles[r["id"]]=(runtime,{k:r["id"]+"_"+k for k in ("R0","R1","R2") if k in r["nodes"]})
     for id,p in sorted(profiles.items()):
+        if id.startswith("CIT-"):continue # Citizen source geometry has a dedicated registry.
         v=visual.get(id,{})
         state=active.get(id,"archived")
         note="Core selection or direct runtime support." if state!="archived" else "No approved V1 gameplay binding; recover original art/catalog when required."
@@ -394,7 +395,7 @@ def build_archive(root,profiles,visual,active,core):
             entry["repository_path"]=p["verified_visual_path"]
         entries.append(entry)
     for r in all_citizens:
-        require(r["id"] not in profile_ids,"duplicate citizen/profile primary")
+        require(r["id"] in profile_ids and profiles[r["id"]].get("citizen_visual",{}).get("species_id")==r["species_id"],"citizen appearance/profile mismatch")
         entries.append({"id":r["id"],"kind":"primary","name":r["id"],"category":"citizen","status":active.get(r["id"],"archived"),"profile":DATA+"/citizen_visual_registry.json","repository_path":r["lods"]["R0"]["repo_path"],"lod_nodes":{k:v.get("visible_mesh",v["node"]) for k,v in r["lods"].items()},"reason":"Human V1 core" if r["id"] in active else "Other species retained as expansion content"})
     primary_count=sum(e["kind"]=="primary" for e in entries)
     require(len({e["id"] for e in entries})==len(entries),"duplicate archive ID")

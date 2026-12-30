@@ -96,7 +96,7 @@ func _reset(w)->bool:
 		message="Life catalog failed";return false
 	if not _view_source.configure(world,ecology,plants):
 		message="Life view catalog failed";return false
-	presenter.clear_entities();actor_snapshots.clear();_clear_display_tracks();visual_stages.clear();visual_scales.clear();watched_by_chunk.clear();watched_candidates.clear();fall_ids.clear()
+	presenter.clear_entities();presenter.set_detail_limit(6 if world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2" else 12);actor_snapshots.clear();_clear_display_tracks();visual_stages.clear();visual_scales.clear();watched_by_chunk.clear();watched_candidates.clear();fall_ids.clear()
 	ready_for_life=false;tick_target=0;calendar_target=0;time_debt=0;last_published=-1;focus_key="";message="Materializing seeded wildlife and vegetation"
 	return true
 
@@ -288,6 +288,7 @@ func _present(delta:float)->void:
 	var focus_xy:Array=world.local_xy(focus_lat,focus_lon)
 	var visual_center:=Vector2(float(focus_xy[0]),float(focus_xy[1]))
 	var v1_lod:bool=V1Roster.applies(world) and ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1"
+	var compact_lod:bool=v1_lod and world.virtual_contract()=="originfall.virtual_square.v2"
 	for actor in actor_snapshots:
 		desired[actor.id]=true
 		var next:Vector3=actor.render_position
@@ -309,7 +310,8 @@ func _present(delta:float)->void:
 		var previous:Variant=_visual_receipts.get(actor.id)
 		var prior_detail:String=str(previous.get("detail","")) if previous is Dictionary else ""
 		var distance:=Vector2(drawn.x,drawn.z).distance_to(visual_center)
-		var detail:String=V1FaunaLOD.choose(v1_lod,_virtual_view_zoom,distance,prior_detail)
+		var detail:String=V1FaunaLOD.choose(v1_lod,_virtual_view_zoom,distance,prior_detail,compact_lod)
+		if compact_lod and detail=="near" and V1FaunaLOD.static_only(str(actor.species_id)):detail="mid"
 		var want_near:bool=detail=="near"
 		# AnimationPlayer continues to advance its own authored clip. Skip
 		# only repeated identical transform/resolution writes, not the render
@@ -320,6 +322,7 @@ func _present(delta:float)->void:
 			continue
 		var snap:Dictionary=actor.duplicate()
 		snap.visual_detail=detail
+		snap.low_poly=compact_lod
 		snap.visual_paused=visual_paused
 		snap.visual_in_motion=in_motion
 		visual_applications+=1

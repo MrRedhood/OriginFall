@@ -4,7 +4,7 @@ const Overlay := preload("res://game/scripts/virtual_benchmark_overlay.gd")
 var checks := 0
 var failures := 0
 const A := Vector2i(0, 0)
-const B := Vector2i(99, 99)
+const B := Vector2i(149, 149)
 const C := Vector2i(50, 50)
 func ck(ok: bool, label: String) -> void:
 	checks += 1
@@ -37,8 +37,15 @@ func _run() -> void:
 	empty.configure(-9223372036854775807)
 	ck(empty.advance_to(365), "empty world advance")
 	ck(empty.metrics().population == 0 and empty.snapshot().regions.is_empty(), "empty regions stay empty")
-	ck(not empty.register_region(Vector2i(100, 0)), "upper edge rejected")
+	ck(not empty.register_region(Vector2i(150, 0)), "upper edge rejected")
 	ck(not empty.register_region(Vector2i(-1, 0)), "negative coordinate rejected")
+	ck(empty.metrics().addressable_regions==22500 and empty.snapshot().regions.size()==0, "all 22,500 regions addressable without allocation")
+	var legacy := Ledger.new()
+	legacy.configure(42,100)
+	ck(legacy.register_region(Vector2i(99,99),3) and not legacy.register_region(Vector2i(100,0)), "legacy region domain remains separate")
+	var old_save:Dictionary=legacy.snapshot()
+	var old_restored:=Ledger.new()
+	ck(old_save.schema==1 and not old_save.has("region_count") and old_restored.restore(old_save) and old_restored.region_count==100 and old_restored.snapshot()==old_save, "legacy ledger exact restore")
 	var l := setup()
 	ck(total(l) == 531, "finite initial total")
 	ck(not l.register_region(A, 999), "duplicate region no phantom population")
@@ -96,7 +103,7 @@ func _run() -> void:
 	bad.regions["0:0"].stocks.oak_log.available = -1
 	ck(not cloned.restore(bad) and cloned.snapshot() == prior, "corrupt stock rejected atomically")
 	bad = prior.duplicate(true)
-	bad.routes.route_01.dst = "100:100"
+	bad.routes.route_01.dst = "150:150"
 	ck(not cloned.restore(bad) and cloned.snapshot() == prior, "invalid route rejected atomically")
 	bad = prior.duplicate(true)
 	bad.regions["0:0"].last_sim_day = 359

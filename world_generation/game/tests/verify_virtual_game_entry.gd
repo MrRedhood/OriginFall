@@ -41,7 +41,7 @@ func run()->void:
 	check(scene.world.atlas.size()<128 and not scene.atlas_panel.catalog.is_bound(),"legacy atlas not prepared")
 	var map_button:Button=scene.hud_layout._map_button
 	check(map_button.get_meta("world_action","")=="World map" and map_button.get_meta("full_caption","")=="World map" and map_button.get_meta("short_caption","")=="Map" and map_button.tooltip_text=="World map" and map_button.text in ["World map","Map"],"exact responsive mobile map label and action")
-	check(scene.render_window_km==12 and scene.virtual_horizon.requested.size()==36,"default hard bounded render window")
+	check(scene.render_window_km==12 and scene.virtual_horizon.requested.size()==36 and scene.world.side_length_m==1500000,"default hard bounded 12km render window in 1500km map")
 	check(scene.camp_picker!=null and scene.workshop.camp==null,"real camp placement flow, not a disconnected map demo")
 	if scene.virtual_benchmark!=null and scene.virtual_benchmark.has_method("set_interaction_enabled"):
 		check(not scene.virtual_benchmark.visible,"benchmark cannot intercept unconfirmed camp placement")
@@ -111,14 +111,14 @@ func run()->void:
 		check(not scene.virtual_benchmark.visible,"benchmark cannot intercept expanded map controls")
 	scene._toggle_map()
 	check(not root.disable_3d and not scene.map_open,"3D resumes without replacing world")
-	var far:=C.to_geo(999900.0,999900.0)
+	var far:=C.to_geo(1499900.0,1499900.0)
 	scene._jump(far[0],far[1])
 	scene.set_render_window_km(16)
 	await process_frame
 	await process_frame
-	check(scene.virtual_horizon.requested.size()==64,"runtime hard maximum 16km")
+	check(scene.virtual_horizon.requested.size()==36,"runtime hard maximum 12km")
 	var bounds:Array=scene.virtual_horizon.metrics().coarse_bounds_m
-	check(bounds[2]==C.SIDE_M and bounds[3]==C.SIDE_M and bounds[2]-bounds[0]==16000.0,"far boundary exactly physical world edge")
+	check(bounds[2]==C.SIDE_M and bounds[3]==C.SIDE_M and bounds[2]-bounds[0]==12000.0,"far boundary exactly physical world edge")
 	check(scene.workshop.camp.residents.size()==30 and scene.workshop.production.available("oak_branch")==54,"camera jump cannot grant or delete citizens or stock")
 	scene._jump(chosen[0],chosen[1])
 	scene.set_render_window_km(12)

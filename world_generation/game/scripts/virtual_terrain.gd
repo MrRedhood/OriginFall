@@ -4,6 +4,7 @@ extends RefCounted
 ## overview share exactly the same height/water function.
 const C = preload("res://game/scripts/virtual_world_coordinates.gd")
 var seed: int
+var side_length_m: int = C.SIDE_M
 var continental := FastNoiseLite.new()
 var relief := FastNoiseLite.new()
 var hills := FastNoiseLite.new()
@@ -14,7 +15,8 @@ var phase: float
 var lake_centers: Array = []
 var lake_index: Dictionary = {}
 
-func configure(world_seed: int) -> void:
+func configure(world_seed: int, side_m: int = C.SIDE_M) -> void:
+	side_length_m=side_m
 	seed = world_seed
 	phase = float(posmod(seed, 1000003)) * TAU / 1000003.0
 	_configure(continental, 180000.0, 17, 2)
@@ -27,9 +29,9 @@ func configure(world_seed: int) -> void:
 	rng.seed = seed ^ 197331
 	lake_centers.clear()
 	lake_index.clear()
-	for i in range(36):
-		var center_x := rng.randf_range(25000, C.SIDE_M - 25000)
-		var center_z := rng.randf_range(25000, C.SIDE_M - 25000)
+	for i in range(36 if side_length_m==C.LEGACY_SIDE_M else 81):
+		var center_x := rng.randf_range(25000, side_length_m - 25000)
+		var center_z := rng.randf_range(25000, side_length_m - 25000)
 		var rx := rng.randf_range(1100.0, 7800.0)
 		var rz := rng.randf_range(700.0, 5600.0)
 		var surface := maxf(12.0, _continental_height(center_x, center_z) - 25.0)
@@ -55,14 +57,14 @@ func _configure(noise: FastNoiseLite, wavelength: float, salt: int, octaves: int
 	noise.fractal_gain = 0.48
 
 func _continental_height(x: float, z: float) -> float:
-	var edge := minf(minf(x, C.SIDE_M - x), minf(z, C.SIDE_M - z))
+	var edge := minf(minf(x, side_length_m - x), minf(z, side_length_m - z))
 	var interior := smoothstep(0.0, 125000.0, edge)
 	return -180.0 + interior * 480.0 + continental.get_noise_2d(x, z) * 580.0 + relief.get_noise_2d(x, z) * 250.0
 
 func sample(x: float, z: float) -> Dictionary:
 	# The exact outer edge is a valid geometric boundary vertex. It cannot be
 	# selected as an authoritative position (Coordinates.inside is half-open).
-	var in_area := is_finite(x) and is_finite(z) and x >= 0.0 and z >= 0.0 and x <= C.SIDE_M and z <= C.SIDE_M
+	var in_area := is_finite(x) and is_finite(z) and x >= 0.0 and z >= 0.0 and x <= side_length_m and z <= side_length_m
 	if not in_area:
 		return {"height": -30.0, "water": "outside world", "water_height": 0.0, "ocean": 0, "biome": 0, "temp": 0.0, "moisture": 0.0, "freshwater_distance_m": INF, "lake_distance_m": INF, "coast_distance_m": INF, "flags": 0, "forest_id": 0}
 	var h := _continental_height(x, z)
@@ -71,7 +73,7 @@ func sample(x: float, z: float) -> Dictionary:
 	# Preserve navigable valley floor, irregular mountains and small ground relief.
 	var high := maxf(0.0, relief.get_noise_2d(x, z) + 0.20)
 	h += high * high * 2300.0 + terrain_noise * (24.0 + high * 140.0) + fine * 3.0
-	var temp := clampf(29.0 - 36.0 * (1.0 - z / C.SIDE_M) + climate_noise.get_noise_2d(x, z) * 14.0 - maxf(h,0.0) * 0.004, -24.0, 40.0)
+	var temp := clampf(29.0 - 36.0 * (1.0 - z / side_length_m) + climate_noise.get_noise_2d(x, z) * 14.0 - maxf(h,0.0) * 0.004, -24.0, 40.0)
 	var wet := clampf(0.48 + moisture.get_noise_2d(x, z) * 0.68, 0.04, 0.96)
 	var water := "none"
 	var surface := 0.0
@@ -80,13 +82,15 @@ func sample(x: float, z: float) -> Dictionary:
 	var coast_distance := INF
 	# Three continuous large drainage channels, with deterministic meanders.
 	# Local rivers are gameplay-scaled, not copies of legacy planet counts.
-	for i in range(3):
-		var bank := 170000.0 + 330000.0 * i + sin(z * 0.000047 + phase + i) * 14500.0 + sin(z * 0.00011 + phase * 0.7 + i * 2.0) * 2500.0
+	var channels:=3 if side_length_m==C.LEGACY_SIDE_M else 5
+	for i in range(channels):
+		var channel_center := 170000.0 + 330000.0 * i if side_length_m==C.LEGACY_SIDE_M else (i+0.5)*float(side_length_m)/channels
+		var bank := channel_center + sin(z * 0.000047 + phase + i) * 14500.0 + sin(z * 0.00011 + phase * 0.7 + i * 2.0) * 2500.0
 		var width := 30.0 + 22.0 * (0.5 + 0.5 * sin(z * 0.000032 + i + phase))
 		var d := absf(x - bank)
 		river_distance = minf(river_distance, maxf(0.0, d - width))
 		if d < 1600.0:
-			var river_surface := 3.0 + 210.0 * (1.0 - z / C.SIDE_M)
+			var river_surface := 3.0 + 210.0 * (1.0 - z / side_length_m)
 			var bed := river_surface + maxf(0.0, d - width) * 0.018 - maxf(0.0, 1.0 - d / width) * 7.0 - (0.75 if d <= width else 0.0)
 			h = lerpf(bed, h, smoothstep(width, 1600.0, d))
 			wet = maxf(wet, 0.63 * (1.0 - smoothstep(width, 1600.0, d)))
@@ -117,6 +121,7 @@ func sample(x: float, z: float) -> Dictionary:
 	var b := 4
 	if ocean != 0: b = 0
 	elif water == "freshwater lake": b = 14
+	elif side_length_m != C.LEGACY_SIDE_M and high > .19 and wet < .48 and h > 250.0 and relief.get_noise_2d(x+24900.0,z-41500.0) > .13: b = 10
 	elif h > 2200.0: b = 8 if temp < 1.0 else 9
 	elif h > 1200.0: b = 9
 	elif water == "river" or minf(river_distance,lake_distance) < 170.0: b = 11

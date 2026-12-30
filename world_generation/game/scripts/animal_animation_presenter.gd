@@ -382,8 +382,14 @@ func _batch_state(entry:Dictionary,mesh_name:String,far_tier:String,key:String,r
         wrapper=Node3D.new();wrapper.name="AnimalEntity";add_child(wrapper)
     return {"bind_bounds":record.bounds,"wrapper":wrapper,"model":null,"mesh":null,"mesh_name":mesh_name,"mesh_bounds":record.mesh_bounds,"mesh_local_transform":record.local_transform,"skeleton":null,"native":null,"overlay":null,"near":false,"far_tier":far_tier,"batched":true,"batch_key":key,"close":false,"close_triangles":0,"species_id":entry["species_id"],"requested":"","resolved":"","clip":"","source":"","animation":null,"action_sequence":null}
 
-func _instantiate(entry: Dictionary, near: bool, close:bool=false, supplied:PackedScene=null, far_tier:String="R1") -> Dictionary:
+func _instantiate(entry: Dictionary, near: bool, close:bool=false, supplied:PackedScene=null, far_tier:String="R1", low_poly:bool=false) -> Dictionary:
     var mesh_name:String=String(entry["mesh"])
+    if near and low_poly and _v1_content and not close:
+        var light_name:=mesh_name.trim_suffix("_R0")+"_R1"
+        if not entry["lods"].has(light_name):
+            _last_error="V2 animated R1 role is missing: "+light_name
+            return {}
+        mesh_name=light_name
     if not near:
         var far_list:Array=entry["lods"]
         var desired:String=mesh_name.trim_suffix("_R0")+"_R1"
@@ -432,6 +438,10 @@ func _instantiate(entry: Dictionary, near: bool, close:bool=false, supplied:Pack
     var native: AnimationPlayer = null
     var overlay: AnimationPlayer = null
     if near:
+        if low_poly and _v1_content and (_actual_triangles(mesh.mesh)>500 or mesh_name.ends_with("_R0")):
+            _last_error="Animated city fauna exceeds 500 triangle R1 budget: "+mesh_name
+            model.free()
+            return {}
         if skeleton == null:
             _last_error = "Animal mesh has no runtime skeleton: " + mesh_name
             model.free()
@@ -480,7 +490,7 @@ func _instantiate(entry: Dictionary, near: bool, close:bool=false, supplied:Pack
             return _batch_state(entry,mesh_name,far_tier,batch_key,baked,wrapper)
     if near:
         _near_count += 1
-    return {"bind_bounds":local_bounds,"wrapper":wrapper,"model":model,"mesh":mesh,"mesh_name":mesh_name,"batched":false,"skeleton":skeleton,"native":native,"overlay":overlay,"near":near,"far_tier":far_tier,"close":close,"close_triangles":triangles,"species_id":entry["species_id"],"requested":"","resolved":"","clip":"","source":"","animation":null,"action_sequence":null}
+    return {"bind_bounds":local_bounds,"wrapper":wrapper,"model":model,"mesh":mesh,"mesh_name":mesh_name,"batched":false,"skeleton":skeleton,"native":native,"overlay":overlay,"near":near,"far_tier":far_tier,"low_poly":low_poly,"close":close,"close_triangles":triangles,"species_id":entry["species_id"],"requested":"","resolved":"","clip":"","source":"","animation":null,"action_sequence":null}
 
 func _play(state: Dictionary, requested: String, entry: Dictionary, action_sequence: Variant = null) -> bool:
     if not ACTIONS.has(requested) and not AGE_ACTIONS.has(requested):
@@ -622,19 +632,21 @@ func show_entity(snapshot: Dictionary, local_position: Vector3, bearing: float, 
         var requested_scale = float(snapshot.get("visual_scale",default_scale))
         visual_scale = clampf(requested_scale,0.25,0.95) if is_finite(requested_scale) else default_scale
     var detail:=String(snapshot.get("visual_detail","near"))
+    var low_poly:bool=_v1_content and bool(snapshot.get("low_poly",false))
     var want_near:bool=detail!="far" and (not _v1_content or detail not in ["mid","normal"])
+    if low_poly and species in ["FAU-000061","FAU-000092","FAU-000093","FAU-000095"]:want_near=false
     var far_tier:String="R2" if _v1_content and detail=="far" else "R1"
     if _entities.has(id):
         var previous: Dictionary = _entities[id]
         var previous_near = bool(previous["near"])
         var near = want_near and (_near_count < max_near or (previous_near and _near_count <= max_near))
-        if previous["species_id"] != species or previous_near != near or (not near and previous.get("far_tier","R1")!=far_tier):
+        if previous["species_id"] != species or previous_near != near or (near and bool(previous.get("low_poly",false))!=low_poly) or (not near and previous.get("far_tier","R1")!=far_tier):
             remove_entity(id)
     if not _entities.has(id):
         if _entities.size() >= max_entities:
             _last_error = "Animal visual entity budget reached"
             return false
-        var state = _instantiate(entry, want_near and _near_count < max_near,false,null,far_tier)
+        var state = _instantiate(entry, want_near and _near_count < max_near,false,null,far_tier,low_poly)
         if state.is_empty():
             return false
         _entities[id] = state
@@ -662,7 +674,7 @@ func show_entity(snapshot: Dictionary, local_position: Vector3, bearing: float, 
                     _close_failed[str(binding.path)]=true;_close_pack=null
         else:
             _close_pack=null;_close_path=""
-            replacement=_instantiate(entry,bool(state.near))
+            replacement=_instantiate(entry,bool(state.near),false,null,"R1",low_poly)
             # If ordinary pack is not available yet, never retain HQ after
             # selection, quality, distance or life-stage invalidation.
             if replacement.is_empty():
@@ -743,6 +755,8 @@ func get_entity_visual_state(id: Variant) -> Dictionary:
     if _v1_content:
         result["batched"]=bool(state.get("batched",false))
         result["far_tier"]=str(state.get("far_tier","R1"))
+        result["low_poly"]=bool(state.get("low_poly",false))
+        if is_instance_valid(state.get("mesh")):result["mesh_triangles"]=_actual_triangles(state.mesh.mesh)
     return result
 
 func get_visual_counts() -> Dictionary:

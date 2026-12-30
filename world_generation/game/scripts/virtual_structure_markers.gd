@@ -3,7 +3,7 @@ extends Node3D
 ## No new structures, no fake physics, stock, traffic, or per-agent simulation.
 const Buckets := preload("res://game/scripts/virtual_multimesh_buckets.gd")
 const MAX_MARKERS := 256
-const MAX_WINDOW_KM := 16
+const MAX_WINDOW_KM := 12
 const DETAIL_DISTANCE := 420.0
 var _world: WeakRef
 var _owner: WeakRef
@@ -63,7 +63,7 @@ func refresh(target_lat: float, target_lon: float, window_km: int, zoom_m: float
 		if bounds_m.size()!=4:
 			clear_view();return false
 		for value in bounds_m:
-			if not (value is int or value is float) or not is_finite(float(value)) or float(value)<0.0 or float(value)>1000000.0:
+			if not (value is int or value is float) or not is_finite(float(value)) or float(value)<0.0 or float(value)>float(world.side_length_m):
 				clear_view();return false
 		if float(bounds_m[2])-float(bounds_m[0])>half*2.0+0.001 or float(bounds_m[3])-float(bounds_m[1])>half*2.0+0.001 or float(bounds_m[2])<=float(bounds_m[0]) or float(bounds_m[3])<=float(bounds_m[1]):
 			clear_view();return false

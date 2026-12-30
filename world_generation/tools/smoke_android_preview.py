@@ -98,7 +98,7 @@ def tap(pos):
         raise RuntimeError("Invalid screen-coordinate probe")
     shell("input","tap",pos[0],pos[1])
 
-VIRTUAL_CONTRACT = "originfall.virtual_square.v1"
+VIRTUAL_CONTRACT = "originfall.virtual_square.v2"
 
 STARTUP_LOG_MAX_BYTES = 950
 STARTUP_MARKER = "ORIGINFALL_PREVIEW_PROBE_RESULT "
@@ -128,9 +128,9 @@ def reconstruct_startup_report(primary, diagnostic):
 
 def valid_virtual_window(state):
     bounds=state.get("coarse_bounds_m")
-    return (state.get("world_contract")==VIRTUAL_CONTRACT and state.get("world_size_km")==[1000,1000]
+    return (state.get("world_contract")==VIRTUAL_CONTRACT and state.get("world_size_km")==[1500,1500]
             and state.get("render_window_km")==12 and state.get("coarse_loaded")==36 and state.get("coarse_requested")==36
-            and isinstance(bounds,list) and len(bounds)==4 and all(type(v) in (int,float) and 0<=v<=1000000 for v in bounds)
+            and isinstance(bounds,list) and len(bounds)==4 and all(type(v) in (int,float) and 0<=v<=1500000 for v in bounds)
             and bounds[2]-bounds[0]==12000 and bounds[3]-bounds[1]==12000
             and all(v%2000==0 for v in bounds))
 
@@ -456,7 +456,7 @@ def main():
         if report.get("ok") is not True or report.get("actual_menu") is not True or report.get("world_seed")!="20261227" or report.get("os")!="Android" or report.get("renderer")!="gl_compatibility":
             raise RuntimeError(f"Unexpected Android preview probe result: {report}")
         window=report.get("virtual_window",{})
-        if report.get("world_contract")!=VIRTUAL_CONTRACT or report.get("world_size_km")!=[1000,1000] or not valid_virtual_window({"world_contract":report.get("world_contract"),"world_size_km":report.get("world_size_km"),**window}) or window.get("coarse_pending")!=0:
+        if report.get("world_contract")!=VIRTUAL_CONTRACT or report.get("world_size_km")!=[1500,1500] or not valid_virtual_window({"world_contract":report.get("world_contract"),"world_size_km":report.get("world_size_km"),**window}) or window.get("coarse_pending")!=0:
             raise RuntimeError(f"New Game did not enter the exact finite 12km virtual window: {report}")
         if report.get("content_tier")=="v1" and report.get("v1_citizen_registry_ready") is not True:
             raise RuntimeError("V1 optimized citizen registry unavailable")

@@ -10,7 +10,7 @@ const MAX_MODEL_ID_LENGTH := 24
 const BINDINGS_PATH := "res://game/data/animal_animation_bindings.json"
 
 static func applies(world) -> bool:
-	return world != null and world.has_method("virtual_contract") and world.virtual_contract() == CONTRACT
+	return world != null and world.has_method("virtual_contract") and world.virtual_contract() in [CONTRACT, "originfall.virtual_square.v2"]
 
 static func _failed(reason: String) -> Dictionary:
 	return {"ok":false, "reason":reason}

@@ -70,6 +70,9 @@ jobs:
           sort -u "$RUNNER_TEMP/v1-source-paths" -o "$RUNNER_TEMP/v1-source-paths"
           git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/v1-source-paths"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 world_generation/tools/build_citizen_profiles.py --check
+          python3 world_generation/tools/build_asset_profile_search.py --check
+          python3 world_generation/tools/validate_asset_profiles.py .
 
       - name: Configure Java 17
         uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00
@@ -149,7 +152,7 @@ jobs:
           # Tests copied AFTER import and excluded from every Android APK.
           # Only V1-specific suites execute here. The old full-gallery and
           # spherical/native fixture suites belong in separate legacy jobs.
-          cp world_generation/game/tests/{verify_construction,verify_virtual_game_entry,verify_virtual_world,verify_virtual_region_state,verify_virtual_multimesh_buckets,verify_virtual_structure_markers,verify_v1_roster_policy,verify_v1_virtual_fauna,verify_v1_build_catalog,verify_housing_redevelopment,verify_colony_catalog,verify_building_static_batch,verify_async_world_menu}.gd "$stage/game/tests/"
+          cp world_generation/game/tests/{verify_construction,verify_virtual_game_entry,verify_virtual_world,verify_complete_asset_guide,verify_v2_mobile_lod,verify_virtual_region_state,verify_virtual_multimesh_buckets,verify_virtual_structure_markers,verify_v1_roster_policy,verify_v1_virtual_fauna,verify_v1_build_catalog,verify_housing_redevelopment,verify_colony_catalog,verify_building_static_batch,verify_async_world_menu}.gd "$stage/game/tests/"
           cp world_generation/character_qa/verify_citizen_v1_lod.gd "$stage/tests/"
           cp world_generation/tests/verify_preview_map_probe_host.gd "$stage/tests/"
           cp world_generation/tools/{verify_v1_fauna_roles,verify_v1_fauna_batches,verify_v1_fauna_lod_policy,verify_v1_living_fauna_lods}.gd "$stage/tests/"
@@ -166,6 +169,8 @@ jobs:
           }
           specs=(
             "game/tests/verify_virtual_world.gd:VIRTUAL_WORLD_QA"
+            "game/tests/verify_complete_asset_guide.gd:COMPLETE_ASSET_GUIDE_QA"
+            "game/tests/verify_v2_mobile_lod.gd:V2_MOBILE_LOD_QA"
             "game/tests/verify_virtual_region_state.gd:VIRTUAL_REGION_STATE_QA"
             "game/tests/verify_virtual_multimesh_buckets.gd:VIRTUAL_MULTIMESH_QA"
             "game/tests/verify_virtual_structure_markers.gd:VIRTUAL_STRUCTURE_MARKERS_QA"

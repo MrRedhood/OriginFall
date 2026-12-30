@@ -161,6 +161,26 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 	p["recipes"]=recipes
 	p["used_in"]=uses.slice(0,30)
 	p["linked_resources"]=linked
+	# Construction details come only from the actual bound owner, never the
+	# appearance catalog. Archive art cannot acquire fabricated mechanics.
+	if is_instance_valid(construction_catalog) and construction_catalog.has_method("definition"):
+		var built:Dictionary=construction_catalog.definition(asset_id)
+		if not built.is_empty():
+			var stages:Array=[]
+			var totals:Dictionary={}
+			var hours:=0
+			for stage in built.get("stages",[]):
+				var materials:Dictionary={}
+				for id in stage.get("materials",{}):
+					var label:String=production_catalog.resource_name(id) if production_catalog!=null else str(id)
+					var quantity:=int(stage.materials[id])
+					materials[label]=quantity
+					totals[label]=int(totals.get(label,0))+quantity
+				hours+=int(stage.get("labor_hours",0))
+				stages.append({"name":stage.get("name",""),"materials":materials,"labor_hours":int(stage.get("labor_hours",0))})
+			p["construction_requirements"]={"materials":totals,"stages":stages,"labor_hours":hours,"width_m":built.get("width_m",0),"depth_m":built.get("depth_m",0),"era":built.get("era",""),"techs":built.get("techs",[])}
+	if asset_id.begins_with("BLD-") and not p.has("construction_requirements"):
+		p["construction_reference_only"]=true
 	return p
 
 func reference_rows()->Array:

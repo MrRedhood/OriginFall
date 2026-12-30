@@ -118,6 +118,17 @@ static func profile_text(profile:Dictionary)->String:
 	if profile.has("plant"):
 		var p:Dictionary=profile.plant
 		lines.append("Growth (game days)\nGermination: %d • maturity: %d • lifespan: %d\nBiological capacity (not player inventory): edible %d, wood %d, nectar %d (game units)"%[int(p.germination_days),int(p.growth_days),int(p.lifespan_days),int(p.edible),int(p.wood),int(p.nectar)])
+	if profile.has("construction_requirements"):
+		var plan:Dictionary=profile.construction_requirements
+		var materials:PackedStringArray=[]
+		for name in plan.materials:materials.append("%s × %d"%[name,int(plan.materials[name])])
+		lines.append("Construction requirements (game units)\n%s\n%d person-hours • %s × %s m\n%s"%[", ".join(materials),int(plan.labor_hours),str(plan.width_m),str(plan.depth_m),str(plan.era)])
+		for stage in plan.stages:
+			var requirements:PackedStringArray=[]
+			for name in stage.materials:requirements.append("%s × %d"%[name,int(stage.materials[name])])
+			lines.append("%s • %d person-hours\n%s"%[stage.name,int(stage.labor_hours),", ".join(requirements)])
+	elif profile.get("construction_reference_only",false):
+		lines.append("Construction\nReference only: no verified construction plan in the current mode.")
 	var observed:Dictionary=profile.get("observed",{})
 	for key in observed:
 		var caption:=str(key)
