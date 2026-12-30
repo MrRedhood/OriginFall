@@ -1312,6 +1312,7 @@ func _inspect_candidates()->Array:
 				var item:Dictionary=items[i]
 				candidates.append({"id":item.id,"asset":item.asset,"kind":"natural","bounds":mm.mesh.get_aabb(),"transform":xf})
 	if living!=null and living.presenter!=null:candidates.append_array(living.presenter.inspection_candidates())
+	if settler_view!=null:candidates.append_array(settler_view.inspection_candidates())
 	candidates.append_array(construction_inspection_candidates())
 	return candidates
 
@@ -1327,6 +1328,8 @@ func inspect_screen(pos:Vector2)->Dictionary:
 			if workshop!=null and observed.get("Wildlife sighting eligible",false):
 				observed.merge(workshop.wildlife_observations.profile_details(living.ecology,str(observed.get("Observed species key",""))),true)
 		if profile_catalog.definition(asset).is_empty():asset=str(hit.get("adult",asset))
+	elif hit.kind=="citizen":
+		observed=hit.get("observed",{}).duplicate(true)
 	elif hit.kind=="building" and workshop!=null:
 		var state:Dictionary=workshop.construction.progress(hit.id)
 		observed={"Construction status":state.get("status","unknown"),"Current stage":state.get("stage_name",""),"Labor":"%d / %d"%[int(state.get("labor_done",0)),int(state.get("labor_total",0))],"Condition":"%.1f%%"%float(state.get("condition_percent",0))}

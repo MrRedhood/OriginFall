@@ -88,14 +88,48 @@ func run()->void:
 		check(await wait_for(func():return scene.settler_view.actors.size()==30 and scene.settler_view._arriving.is_empty(),60000),"30 individually rendered V1 citizens arrived")
 		var near:Dictionary=scene.settler_view.v1_metrics()
 		citizen_measurements["near"]=near
+		var picks:Array=scene.settler_view.inspection_candidates()
+		check(picks.size()==30,"Actual visible citizen meshes are selectable")
+		var unique:Dictionary={}
+		for hit in picks:
+			unique[hit.id]=true
+			var profile:Dictionary=scene.profile_catalog.inspect(hit.asset,hit.id,hit.observed)
+			check(profile.has("citizen_visual") and profile.instance_id==hit.id and profile.observed["Resident ID"]==hit.id,"Real resident appearance profile")
+		check(unique.size()==30,"No duplicate citizen pick IDs")
+		var selected_citizen:Dictionary={}
+		for hit in picks:
+			var center:Vector3=hit.transform*hit.bounds.get_center()
+			if scene.camera.is_position_behind(center):continue
+			var point:Vector2=scene.camera.unproject_position(center)
+			if not root.get_visible_rect().has_point(point):continue
+			var selected:Dictionary=scene.inspect_screen(point)
+			if selected.has("citizen_visual"):
+				selected_citizen=selected
+				scene._tap_profile(point)
+				break
+		check(not selected_citizen.is_empty() and scene.profile_panel.visible and scene.profile_panel.current.instance_id==selected_citizen.get("instance_id"),"Actual world tap opens specific resident profile")
+		if scene.profile_panel.visible:scene.profile_panel.close_profile()
+		check(scene.recipe_book.find_asset_reference("")==4275,"Guide contains every appearance")
+		var category:OptionButton=scene.recipe_book.category_filter
+		for i in category.item_count:
+			if category.get_item_metadata(i)=="Citizens and species":
+				category.select(i);scene.recipe_book._filter();break
+		check(scene.recipe_book._filtered.size()==138,"Guide citizen category: all 138")
+		check(scene.recipe_book.open_asset_reference(picks[0].asset),"Exact resident appearance guide reference")
+		scene.recipe_book.hide()
 		check(near.v1_enabled and near.individual_actors==30 and near.individual_close<=4 and near.individual_triangles<=4*2200+26*650,"actual close/normal citizen triangle budget")
 		scene.zoom=420.0;scene._camera_input_dirty=true;scene._flush_camera_input()
 		check(await wait_for(func():return scene.settler_view.v1_metrics().crowd_instances==30 and scene.settler_view.actors.is_empty(),30000),"actual zoom-out swaps residents to crowd MultiMesh")
 		var crowd:Dictionary=scene.settler_view.v1_metrics()
 		citizen_measurements["crowd"]=crowd
+		var crowd_picks:Array=scene.settler_view.inspection_candidates()
+		var crowd_ids:Dictionary={}
+		for hit in crowd_picks:crowd_ids[hit.id]=true
+		check(crowd_picks.size()==30 and crowd_ids==unique,"Crowd retains exact original 30 selectable identities")
 		check(crowd.crowd_triangles<=30*150 and crowd.crowd_buckets>0 and scene.workshop.camp.residents.size()==30,"crowd remains non-authoritative and within R2 budget")
 		scene.zoom=800.0;scene._camera_input_dirty=true;scene._flush_camera_input()
 		check(await wait_for(func():return scene.settler_view.actors.is_empty() and scene.settler_view.v1_metrics().crowd_instances==0,30000),"far zoom retires individual/crowd models")
+		check(scene.settler_view.inspection_candidates().is_empty(),"No phantom citizen picks when only population marker rendered")
 		check(is_instance_valid(scene.settler_view._v1_far_label) and scene.settler_view._v1_far_label.visible and scene.settler_view._v1_far_label.text=="30 residents","far overview marker is actual population")
 		scene.zoom=38.0;scene._camera_input_dirty=true;scene._flush_camera_input()
 		check(await wait_for(func():return scene.settler_view.actors.size()==30 and scene.settler_view.v1_metrics().crowd_instances==0,30000),"R0/R1 rehydration after zoom back")

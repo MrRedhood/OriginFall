@@ -57,6 +57,32 @@ func v1_metrics()->Dictionary:
 	var budget:Dictionary=presenter.active_budget()
 	return {"v1_enabled":_v1_enabled,"individual_actors":actors.size(),"individual_close":budget.close,"individual_triangles":budget.triangles,"crowd_instances":_v1_crowd_count,"crowd_triangles":_v1_crowd_triangles,"crowd_buckets":_v1_buckets.size(),"crowd_meshes":_v1_meshes.size()}
 
+## Inspect only currently rendered individuals or actual visible crowd
+## instances. This is presentation metadata; no new resident or action.
+func inspection_candidates()->Array:
+	var result:Array=[]
+	for index in actors:
+		var actor:Node3D=actors[index]
+		if not is_instance_valid(actor) or not actor.is_visible_in_tree() or actor.is_queued_for_deletion() or index>=_recipes.size():continue
+		var recipe:Dictionary=_recipes[index]
+		var mesh:=actor.find_child(str(recipe.lod.visible_mesh),true,false) as MeshInstance3D
+		if mesh==null or mesh.mesh==null or not mesh.is_visible_in_tree():continue
+		result.append(_inspection_row(recipe,mesh.mesh.get_aabb(),mesh.global_transform))
+	for key in _v1_buckets:
+		var bucket:MultiMeshInstance3D=_v1_buckets[key]
+		if not is_instance_valid(bucket) or not bucket.is_visible_in_tree() or bucket.multimesh==null:continue
+		var indices:Array=bucket.get_meta("resident_indices",[])
+		for i in mini(indices.size(),bucket.multimesh.instance_count):
+			var recipe:Dictionary=_v1_crowd.get(indices[i],{})
+			if recipe.is_empty():continue
+			result.append(_inspection_row(recipe,bucket.multimesh.mesh.get_aabb(),bucket.global_transform*bucket.multimesh.get_instance_transform(i)))
+	return result
+
+func _inspection_row(recipe:Dictionary,bounds:AABB,transform:Transform3D)->Dictionary:
+	var observed:Dictionary={"Resident ID":str(recipe.entity_id),"Life stage":str(recipe.visual_stage),"Sex":str(recipe.sex),"Render tier":str(recipe.tier),"Presentation":"Physical appearance of an existing resident; visual activity is not an autonomous task report."}
+	if not str(recipe.display_name).is_empty():observed["Name"]=str(recipe.display_name)
+	return {"id":str(recipe.entity_id),"asset":str(recipe.asset_id),"kind":"citizen","bounds":bounds,"transform":transform,"observed":observed}
+
 func _v1_mesh_key(recipe:Dictionary)->String:
 	return str(recipe.lod.path)+"|"+str(recipe.lod.visible_mesh)
 
@@ -154,7 +180,10 @@ func _v1_sync_crowd()->void:
 		var transforms:Array=[]
 		for row in group.rows:transforms.append(row.transform)
 		_v1_crowd_count+=transforms.size();_v1_crowd_triangles+=transforms.size()*int(data.triangles)
-		if _v1_bucket_signatures.get(key,[])==transforms and _v1_buckets.has(key):continue
+		var indices:Array=group.rows.map(func(row):return row.index)
+		if _v1_bucket_signatures.get(key,[])==transforms and _v1_buckets.has(key):
+			_v1_buckets[key].set_meta("resident_indices",indices)
+			continue
 		var node:MultiMeshInstance3D
 		if _v1_buckets.has(key):node=_v1_buckets[key]
 		else:
@@ -170,6 +199,7 @@ func _v1_sync_crowd()->void:
 			bounds=aabb if i==0 else bounds.merge(aabb)
 		mm.custom_aabb=bounds.grow(.1)
 		node.multimesh=mm
+		node.set_meta("resident_indices",indices)
 		_v1_bucket_signatures[key]=transforms
 		node.show()
 

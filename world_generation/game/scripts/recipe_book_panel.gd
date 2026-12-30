@@ -25,6 +25,7 @@ var _context:Callable
 var _wildlife_rows:Callable
 var era_filter:OptionButton
 var station_filter:OptionButton
+var category_filter:OptionButton
 var workflow_row:HBoxContainer
 var gather_choices:OptionButton
 var gather_button:Button
@@ -108,8 +109,14 @@ func _ensure_rows(selected_mode:int)->void:
 		for station in _workflow.stations():station_filter.add_item(station.name);station_filter.set_item_metadata(station_filter.item_count-1,station.id)
 	elif selected_mode==2 and not _asset_rows_loaded and asset_catalog!=null:
 		_asset_rows_loaded=true
+		var categories:Dictionary={}
 		for row in asset_catalog.reference_rows():
-			_all_assets.append({"id":row[0],"name":row[1],"search":("%s %s %s %s"%[row[0],row[1],row[2],row[3]]).to_lower()})
+			categories[row[2]]=true
+			_all_assets.append({"id":row[0],"name":row[1],"category":row[2],"search":("%s %s %s %s"%[row[0],row[1],row[2],row[3]]).to_lower()})
+		category_filter.clear();category_filter.add_item("All asset categories");category_filter.set_item_metadata(0,"")
+		var names:Array=categories.keys();names.sort()
+		for category in names:
+			category_filter.add_item(category);category_filter.set_item_metadata(category_filter.item_count-1,category)
 
 func bind_wildlife_observations(provider:Callable)->void:
 	_wildlife_rows=provider
@@ -138,6 +145,7 @@ func _ready()->void:
 	workflow_row=HBoxContainer.new();col.add_child(workflow_row)
 	era_filter=OptionButton.new();era_filter.fit_to_longest_item=false;era_filter.custom_minimum_size=Vector2(0,40);era_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;era_filter.clip_text=true;workflow_row.add_child(era_filter);era_filter.item_selected.connect(func(_i):_filter())
 	station_filter=OptionButton.new();station_filter.fit_to_longest_item=false;station_filter.custom_minimum_size=Vector2(0,40);station_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;station_filter.clip_text=true;workflow_row.add_child(station_filter);station_filter.item_selected.connect(func(_i):_filter())
+	category_filter=OptionButton.new();category_filter.name="AssetCategory";category_filter.fit_to_longest_item=false;category_filter.clip_text=true;category_filter.custom_minimum_size=Vector2(0,44);col.add_child(category_filter);category_filter.item_selected.connect(func(_i):_filter());category_filter.hide()
 	list=ItemList.new();list.custom_minimum_size=Vector2(0,120);list.size_flags_vertical=Control.SIZE_EXPAND_FILL;list.item_selected.connect(_selected);col.add_child(list)
 	var pages:=HBoxContainer.new();col.add_child(pages)
 	prev=Button.new();prev.text="Previous";prev.custom_minimum_size=Vector2(74,36);pages.add_child(prev);prev.pressed.connect(func():_page=maxi(0,_page-1);_render_page())
@@ -201,10 +209,10 @@ func wants_fullscreen_guide(available_physical_height:float)->bool:
 func set_mobile_touch_style(touch:float,font:int)->void:
 	if not ready_ui or _touch_style==Vector2(touch,font):return
 	_touch_style=Vector2(touch,font)
-	var controls:Array=[_close_button,dependency_button,mode,search,era_filter,station_filter,prev,next,gather_choices,gather_button,station_choices,station_button]
+	var controls:Array=[_close_button,dependency_button,mode,search,era_filter,station_filter,category_filter,prev,next,gather_choices,gather_button,station_choices,station_button]
 	for b in controls:
 		b.custom_minimum_size=Vector2(touch,touch);b.add_theme_font_size_override("font_size",font)
-	for picker in [mode,era_filter,station_filter,gather_choices,station_choices]:
+	for picker in [mode,era_filter,station_filter,category_filter,gather_choices,station_choices]:
 		picker.fit_to_longest_item=false;picker.clip_text=true
 		picker.get_popup().add_theme_font_size_override("font_size",font)
 		picker.get_popup().add_theme_constant_override("v_separation",maxi(8,ceili(touch-picker.get_theme_font("font").get_height(font))))
@@ -239,11 +247,14 @@ func _filter()->void:
 	var needle:=search.text.left(160).strip_edges().to_lower();_filtered.clear()
 	_ensure_rows(mode.selected);_needs_filter=false
 	workflow_row.visible=mode.selected==1
+	category_filter.visible=mode.selected==2
 	if mode.selected==1:
 		_filtered=_workflow.search(needle,str(era_filter.get_selected_metadata()) if era_filter.selected>=0 else "",str(station_filter.get_selected_metadata()) if station_filter.selected>=0 else "")
 		_page=0;_render_page();return
 	var rows:Array[Dictionary]=_wildlife_rows.call() if mode.selected==3 and _wildlife_rows.is_valid() else (_all_assets if mode.selected==2 else _all_resources)
+	var category:String=str(category_filter.get_selected_metadata()) if mode.selected==2 and category_filter.selected>=0 else ""
 	for r in rows:
+		if not category.is_empty() and r.get("category","")!=category:continue
 		if needle.is_empty() or r.search.contains(needle):_filtered.append(r)
 	_page=0;_render_page()
 
@@ -328,7 +339,9 @@ func open_asset_reference(id:String)->bool:
 	# Resolve the canonical definition before changing the existing view.
 	if asset_catalog.definition(id).is_empty():return false
 	_leave_dependency(false)
-	mode.select(2);search.text=id;timer.stop();_filter()
+	mode.select(2);search.text=id;timer.stop();_ensure_rows(2)
+	if category_filter.item_count>0:category_filter.select(0)
+	_filter()
 	if not select_reference(id):return false
 	show();return true
 
@@ -341,7 +354,9 @@ func open_resource_reference(id:String)->bool:
 
 func find_asset_reference(query:String)->int:
 	if not ready_ui:return 0
-	mode.select(2);search.text=query;_filter()
+	mode.select(2);search.text=query;_ensure_rows(2)
+	if category_filter.item_count>0:category_filter.select(0)
+	_filter()
 	return _filtered.size()
 
 
