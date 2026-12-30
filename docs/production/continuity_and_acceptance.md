@@ -149,3 +149,7 @@ Run 67 passed 3,087 wilderness assertions including all 21 species on full packs
 ## 2026-12-30 • Android domestic coverage
 
 The V1 staging script adds only missing managed adult models from the checked animation registry. The renderer uses R1 for these search-only packs, including static distance batches. No native roster expansion. Measured the extra canonical R1 models at 296–490 triangles each. Both tiers now require all 21 species in the wilderness check. Export validation pending.
+
+## 2026-12-30 • Search travel presentation
+
+Assigned worker IDs now publish transient cell destinations. SettlerView walks existing models toward the cell, pauses, returns home or visits the assigned pen. Uses terrain samples with an eight-sample frame budget, existing 64-slot LOD cap and pause controls. Presentation grants no resources. Tests pending.
