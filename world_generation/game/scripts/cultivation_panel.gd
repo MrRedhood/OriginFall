@@ -19,6 +19,7 @@ var status:Label
 var plant_button:Button
 var seed_search_button:Button
 var animal_search_button:Button
+var pasture_report:Label
 var harvest_button:Button
 var irrigation_button:Button
 var raw_rainwater:=0
@@ -51,6 +52,7 @@ func _build_ui()->void:
 	seed_search_button.pressed.connect(func():_act({"api":1,"action":"search_wild_seeds"}));col.add_child(seed_search_button);seed_search_button.hide()
 	animal_search_button=Button.new();animal_search_button.text="Search wilderness for animals";animal_search_button.custom_minimum_size.y=44
 	animal_search_button.pressed.connect(func():_act({"api":1,"action":"search_wild_animals"}));col.add_child(animal_search_button);animal_search_button.hide()
+	pasture_report=Label.new();pasture_report.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;col.add_child(pasture_report)
 	field_panel=FieldPanel.new();col.add_child(field_panel)
 	overview=Label.new()
 	overview.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
@@ -100,6 +102,9 @@ func refresh()->void:
 	var v:Dictionary=provider.call() if provider.is_valid() else {}
 	boundary_ready=bool(v.get("ready",false))
 	seed_search_button.visible=bool(v.get("seed_search",false));seed_search_button.disabled=not bool(v.get("seed_search_ready",false))
+	pasture_report.visible=seed_search_button.visible
+	pasture_report.text=str(v.get("pasture_report",""))
+	if pasture_report.text.is_empty():pasture_report.text="Citizens search here, capture and escort animals to a compatible pasture within 1.5 km. Empty pens stay inactive."
 	animal_search_button.visible=seed_search_button.visible;animal_search_button.disabled=seed_search_button.disabled
 	_farm_state=v.get("farms",{})
 	if field_panel!=null:field_panel.refresh()
