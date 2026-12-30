@@ -6,6 +6,8 @@ const RecipeReferenceStatus=preload("res://game/scripts/recipe_reference_status.
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 ## Browsable reference for the entire independent catalog including locked
 ## content. Read-only; never grants tech, stock, station or production rights.
+const AssetGroups=preload("res://game/scripts/settlement_asset_categories.gd")
+const AssetArt=preload("res://game/ui/colony_art.gd")
 const PAGE_SIZE:=50
 var catalog
 var construction_catalog
@@ -26,6 +28,10 @@ var _wildlife_rows:Callable
 var era_filter:OptionButton
 var station_filter:OptionButton
 var category_filter:OptionButton
+var _asset_group:=""
+var _asset_group_scroll:ScrollContainer
+var _asset_group_buttons:Array[Button]=[]
+var _asset_group_icons_enabled:=false
 var workflow_row:HBoxContainer
 var gather_choices:OptionButton
 var gather_button:Button
@@ -89,7 +95,7 @@ func bind(data)->void:
 	catalog=data
 	if is_instance_valid(dependency):dependency.model.bind(catalog,asset_catalog,visuals);_leave_dependency(false)
 	_workflow.bind(data);_all_resources.clear();_all_assets.clear();_filtered.clear()
-	_resource_rows_loaded=false;_recipe_rows_loaded=false;_asset_rows_loaded=false
+	_resource_rows_loaded=false;_recipe_rows_loaded=false;_asset_rows_loaded=false;_asset_group=""
 	_needs_filter=true;selected_id="";_reset_icon_selection()
 	if timer!=null:timer.stop()
 	if ready_ui and visible:_filter()
@@ -112,7 +118,7 @@ func _ensure_rows(selected_mode:int)->void:
 		var categories:Dictionary={}
 		for row in asset_catalog.reference_rows():
 			categories[row[2]]=true
-			_all_assets.append({"id":row[0],"name":row[1],"category":row[2],"search":("%s %s %s %s"%[row[0],row[1],row[2],row[3]]).to_lower()})
+			_all_assets.append({"id":row[0],"name":row[1],"category":row[2],"group":AssetGroups.group(row[2]),"search":("%s %s %s %s"%[row[0],row[1],row[2],row[3]]).to_lower()})
 		category_filter.clear();category_filter.add_item("All asset categories");category_filter.set_item_metadata(0,"")
 		var names:Array=categories.keys();names.sort()
 		for category in names:
@@ -122,6 +128,25 @@ func bind_wildlife_observations(provider:Callable)->void:
 	_wildlife_rows=provider
 	if ready_ui and mode.item_count==3 and provider.is_valid():mode.add_item("Observed wildlife")
 	if ready_ui and mode.selected==3:_filter()
+
+func enable_asset_group_icons()->void:
+	_asset_group_icons_enabled=true
+	theme=UITheme.create_city()
+	add_theme_stylebox_override("panel",UITheme.city_panel())
+	# Existing nested dependency cards contain dark local fills; keep their
+	# established contrasting theme rather than recoloring text blindly.
+	if is_instance_valid(dependency):dependency.theme=UITheme.create(false)
+	if ready_ui:_filter()
+
+func open_asset_browser()->void:
+	if not ready_ui:return
+	mode.select(2);search.text="";_ensure_rows(2);_select_asset_group("All");show()
+
+func _select_asset_group(group:String)->void:
+	if group not in AssetGroups.GROUPS:return
+	_asset_group="" if group=="All" else group
+	if category_filter.item_count>0:category_filter.select(0)
+	_filter()
 
 func open_guide()->void:
 	if _needs_filter or (ready_ui and mode.selected==3):_filter()
@@ -145,7 +170,12 @@ func _ready()->void:
 	workflow_row=HBoxContainer.new();col.add_child(workflow_row)
 	era_filter=OptionButton.new();era_filter.fit_to_longest_item=false;era_filter.custom_minimum_size=Vector2(0,40);era_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;era_filter.clip_text=true;workflow_row.add_child(era_filter);era_filter.item_selected.connect(func(_i):_filter())
 	station_filter=OptionButton.new();station_filter.fit_to_longest_item=false;station_filter.custom_minimum_size=Vector2(0,40);station_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;station_filter.clip_text=true;workflow_row.add_child(station_filter);station_filter.item_selected.connect(func(_i):_filter())
-	category_filter=OptionButton.new();category_filter.name="AssetCategory";category_filter.fit_to_longest_item=false;category_filter.clip_text=true;category_filter.custom_minimum_size=Vector2(0,44);col.add_child(category_filter);category_filter.item_selected.connect(func(_i):_filter());category_filter.hide()
+	category_filter=OptionButton.new();category_filter.name="AssetCategory";category_filter.fit_to_longest_item=false;category_filter.clip_text=true;category_filter.custom_minimum_size=Vector2(0,44);col.add_child(category_filter);category_filter.item_selected.connect(func(_i):_asset_group="";_filter());category_filter.hide()
+	_asset_group_scroll=ScrollContainer.new();_asset_group_scroll.name="AssetGroupIcons";_asset_group_scroll.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;_asset_group_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_AUTO;_asset_group_scroll.custom_minimum_size.y=58;col.add_child(_asset_group_scroll)
+	var groups:=HBoxContainer.new();_asset_group_scroll.add_child(groups)
+	for group in AssetGroups.GROUPS:
+		var button:=Button.new();button.icon=AssetArt.icon(group);button.tooltip_text=group;button.text=group;button.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER;button.custom_minimum_size=Vector2(72,44);button.toggle_mode=true;button.pressed.connect(_select_asset_group.bind(group));groups.add_child(button);_asset_group_buttons.append(button)
+	_asset_group_scroll.hide()
 	list=ItemList.new();list.custom_minimum_size=Vector2(0,120);list.size_flags_vertical=Control.SIZE_EXPAND_FILL;list.item_selected.connect(_selected);col.add_child(list)
 	var pages:=HBoxContainer.new();col.add_child(pages)
 	prev=Button.new();prev.text="Previous";prev.custom_minimum_size=Vector2(74,36);pages.add_child(prev);prev.pressed.connect(func():_page=maxi(0,_page-1);_render_page())
@@ -210,6 +240,8 @@ func set_mobile_touch_style(touch:float,font:int)->void:
 	if not ready_ui or _touch_style==Vector2(touch,font):return
 	_touch_style=Vector2(touch,font)
 	var controls:Array=[_close_button,dependency_button,mode,search,era_filter,station_filter,category_filter,prev,next,gather_choices,gather_button,station_choices,station_button]
+	controls.append_array(_asset_group_buttons)
+	_asset_group_scroll.custom_minimum_size.y=touch+14.0
 	for b in controls:
 		b.custom_minimum_size=Vector2(touch,touch);b.add_theme_font_size_override("font_size",font)
 	for picker in [mode,era_filter,station_filter,category_filter,gather_choices,station_choices]:
@@ -248,6 +280,8 @@ func _filter()->void:
 	_ensure_rows(mode.selected);_needs_filter=false
 	workflow_row.visible=mode.selected==1
 	category_filter.visible=mode.selected==2
+	_asset_group_scroll.visible=mode.selected==2 and _asset_group_icons_enabled
+	for b in _asset_group_buttons:b.set_pressed_no_signal(b.tooltip_text==("All" if _asset_group.is_empty() else _asset_group))
 	if mode.selected==1:
 		_filtered=_workflow.search(needle,str(era_filter.get_selected_metadata()) if era_filter.selected>=0 else "",str(station_filter.get_selected_metadata()) if station_filter.selected>=0 else "")
 		_page=0;_render_page();return
@@ -255,6 +289,7 @@ func _filter()->void:
 	var category:String=str(category_filter.get_selected_metadata()) if mode.selected==2 and category_filter.selected>=0 else ""
 	for r in rows:
 		if not category.is_empty() and r.get("category","")!=category:continue
+		if mode.selected==2 and not _asset_group.is_empty() and r.get("group","")!=_asset_group:continue
 		if needle.is_empty() or r.search.contains(needle):_filtered.append(r)
 	_page=0;_render_page()
 
@@ -339,7 +374,7 @@ func open_asset_reference(id:String)->bool:
 	# Resolve the canonical definition before changing the existing view.
 	if asset_catalog.definition(id).is_empty():return false
 	_leave_dependency(false)
-	mode.select(2);search.text=id;timer.stop();_ensure_rows(2)
+	mode.select(2);_asset_group="";search.text=id;timer.stop();_ensure_rows(2)
 	if category_filter.item_count>0:category_filter.select(0)
 	_filter()
 	if not select_reference(id):return false
@@ -354,7 +389,7 @@ func open_resource_reference(id:String)->bool:
 
 func find_asset_reference(query:String)->int:
 	if not ready_ui:return 0
-	mode.select(2);search.text=query;_ensure_rows(2)
+	mode.select(2);_asset_group="";search.text=query;_ensure_rows(2)
 	if category_filter.item_count>0:category_filter.select(0)
 	_filter()
 	return _filtered.size()

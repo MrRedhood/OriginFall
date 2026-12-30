@@ -86,6 +86,79 @@ func run()->void:
 	scene.hud_layout._open_details()
 	check(scene.hud_layout._detail_text.text.contains("of 22500") and scene.hud_layout._detail_text.text.contains("30 registered residents") and scene.hud_layout._detail_text.text.contains("render window 12 km"),"Live region status with actual camp count and equation clock")
 	scene.hud_layout.close_details_if_open()
+	var hud=scene.hud_layout
+	check(scene.living.game_speed==1.0,"New V2 game starts at real 1× speed")
+	check(hud._city_mode and hud._city_categories.size()==9,"V2 reference-style city HUD with eight construction groups and asset guide")
+	hud._refresh_summary()
+	check(hud._city_stats.text.contains("Population 30") and hud._city_stats.text.contains("°C"),"Actual population and camera temperature on HUD")
+	check(hud._stock_groups.valid and hud._stock_groups.by_id.size()==scene.workshop.catalog.resource_count() and hud._stock_group_buttons.size()==12,"Every real stock resource maps to one of 12 rail categories")
+	var inventory:Dictionary=scene.workshop.production.inventory_snapshot()
+	hud._refresh_city_stock_detail()
+	var sum:=0
+	for group in hud._stock_groups.totals(inventory):sum+=int(hud._stock_groups.totals(inventory)[group])
+	var exact:=0
+	for id in inventory:exact+=int(inventory[id])
+	check(sum==exact,"Category counters reconcile exactly to available stock ledger")
+	var timber:Button=hud._stock_group_buttons["Timber"]
+	for frame in 5:await process_frame
+	var stock_point:=preload("res://game/scripts/physical_screen_geometry.gd").point(timber,timber.size*.5)
+	for down in [true,false]:
+		var event:=InputEventMouseButton.new();event.position=stock_point;event.global_position=stock_point;event.button_index=MOUSE_BUTTON_LEFT;event.pressed=down
+		root.push_input(event,false)
+		await process_frame
+	check(timber.text.contains(str(hud._stock_groups.totals(inventory)["Timber"])),"Rail displays exact timber category total")
+	check(hud._stock_dialog.visible and hud._stock_detail.text.contains("Oak branch") and hud._stock_detail.text.contains("54"),"Stock icon opens actual timber inventory and exact stock")
+	var owned_rows:Array=hud._stock_groups.rows("Timber",inventory,false)
+	check(not owned_rows.is_empty() and owned_rows.all(func(row):return int(inventory.get(row.id,0))==row.available),"Category drill-down has exact current quantities")
+	hud._stock_empty.button_pressed=true
+	check(hud._stock_detail.text.contains("Maple log"),"Full category includes currently empty catalog resources")
+	hud.close_details_if_open()
+	check(not hud._stock_dialog.visible and scene.workshop.production.inventory_snapshot()==inventory,"Stock inspection and close never mutate inventory")
+	check(scene.clock_picker.item_count==9 and scene.clock_picker.get_item_metadata(5)==5.0,"Ordered pause, 1–5×, advanced speeds")
+	for i in range(1,6):
+		scene.clock_picker.select(i);scene.clock_picker.item_selected.emit(i)
+		check(scene.living.game_speed==float(i),"Actual time rate %dx"%i)
+	hud._toggle_pause();check(scene.living.game_speed==0.0,"HUD pause controls simulation")
+	hud._toggle_pause();check(scene.living.game_speed==5.0,"HUD resume restores selected speed")
+	var homes:Button=hud._city_categories[0]
+	for frame in 5:await process_frame
+	var home_point:=preload("res://game/scripts/physical_screen_geometry.gd").point(homes,homes.size*.5)
+	for down in [true,false]:
+		var event:=InputEventMouseButton.new();event.position=home_point;event.global_position=home_point;event.button_index=MOUSE_BUTTON_LEFT;event.pressed=down
+		root.push_input(event,false)
+		await process_frame
+	check(scene.build_catalog.visible and scene.build_catalog.group=="Homes","Home icon opens actual filtered build catalog")
+	var all_homes:bool=not scene.build_catalog.matches.is_empty()
+	for d in scene.build_catalog.matches:all_homes=all_homes and preload("res://game/ui/colony_art.gd").category(d)=="Homes"
+	check(all_homes,"Only housing blueprints in home category")
+	var food_button:Button=hud._city_categories[1]
+	var food_point:=preload("res://game/scripts/physical_screen_geometry.gd").point(food_button,food_button.size*.5)
+	for down in [true,false]:
+		var event:=InputEventMouseButton.new();event.position=food_point;event.global_position=food_point;event.button_index=MOUSE_BUTTON_LEFT;event.pressed=down
+		root.push_input(event,false)
+		await process_frame
+	check(scene.build_catalog.group=="Food" and not scene.build_catalog.matches.is_empty(),"Food icon opens actual food/pasture buildings")
+	hud._city_categories[-1].pressed.emit()
+	check(scene.recipe_book.visible and scene.recipe_book._filtered.size()==4275,"Asset icon opens all exact registered assets")
+	var assigned:=0
+	var group_ids:Dictionary={}
+	for group in preload("res://game/scripts/settlement_asset_categories.gd").GROUPS:
+		if group=="All":continue
+		scene.recipe_book._select_asset_group(group)
+		for asset in scene.recipe_book._filtered:
+			assigned+=1;group_ids[asset.id]=true
+		check(not scene.recipe_book._filtered.is_empty(),"Asset group "+group+" has actual records")
+	check(assigned==4275 and group_ids.size()==4275,"Every asset is assigned once to an icon category")
+	scene.recipe_book.hide()
+	for screen_size in [Vector2i(640,320),Vector2i(960,600),Vector2i(1600,720)]:
+		root.size=screen_size
+		for frame in 8:await process_frame
+		var safe_rect:=Rect2(Vector2.ZERO,scene.ui_root.size).grow(2)
+		check(safe_rect.encloses(hud._city_dock_scroll.get_global_rect()) and safe_rect.encloses(hud._city_stock_scroll.get_global_rect()) and safe_rect.encloses(hud._city_stats.get_global_rect()),"Reference-style HUD safe bounds "+str(screen_size))
+		check(hud._city_stock_scroll.position.x<hud._city_stats.position.x+1 and hud._city_stock_scroll.position.y>=hud.hud_bottom,"Stocks stay on left below header")
+		check(hud._city_dock_scroll.position.y>=hud._city_stock_scroll.position.y+hud._city_stock_scroll.size.y,"Icon dock separate from stock list")
+	root.size=Vector2i(960,600)
+	for frame in 8:await process_frame
 	if ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1":
 		check(scene._virtual_citizen_art_ready,"V1 actual stage provides every approved citizen derivative")
 		check(await wait_for(func():return scene.settler_view.actors.size()==30 and scene.settler_view._arriving.is_empty(),60000),"30 individually rendered V1 citizens arrived")

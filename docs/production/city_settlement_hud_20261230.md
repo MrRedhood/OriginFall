@@ -1,0 +1,17 @@
+# OriginFall city-builder reference HUD
+
+Aman supplied two settlement-management screenshots as visual guidance. The current **V2 independent world** uses a new original cream/sea-glass interface: a top clock, current population and camera temperature, a scrollable left stock rail, a scrollable bottom category icon bar, and pale guide/placement/inspection cards. The existing simulation and legacy/native modes are preserved.
+
+- Time starts at 1× for new V2 settlements. The live clock supports Paused, 1×, 2×, 3×, 4×, 5×, 8×, 30× and 120×; pause resumes the last actual selected rate. No simulation shortcut or altered game calendar.
+- Building icons open existing verified build groups: Homes, Food (including supported agricultural/pasture-name entries), Stores, Craft, Water, Services, Roads, Research. Unavailable and locked blueprints retain the previous authoritative approval rules. The category dock scrolls rather than shrinking touch targets.
+- The Assets icon opens the reference guide. All 4,275 registered visual entries have exactly one of 11 broader icon categories (Buildings, Plants, Animals, People, Food, Materials, Tools, Transport, Clothes, Utilities, Landscape); precise source categories/search remain available. Reference assets do not grant construction or production.
+- The stock rail groups all 2,370 resource definitions into 12 icon categories (Food, Water, Timber, Stone, Plants, Animals, Aquatic, Minerals, Goods, Energy, Medical, Advanced). The rail totals available abstract stock units only. Tapping a category exposes exact resource names and quantities from the existing authoritative production inventory; an optional toggle includes unowned/zero catalog resources. No ownership, balance or availability is fabricated, and the grouping never makes different resources interchangeable.
+- Population count is from the actual settlement roster; temperature is the already-sampled camera surface. Builds, recipes, inventory, map and ecology keep their existing owners.
+
+## Local evidence
+
+Godot 4.8 headless on the source developer/recovery fixture: **82/82 end-to-end checks passed** including actual menu start and camp, physical mouse-event path for Home and Food category buttons, actual stock category tap, 1×–5× and pause/resume, full stock ledger conservation, 4,275 asset category coverage, and safe HUD layout at 640×320, 960×600 and 1600×720. This local source stage did not contain the full compact runtime citizen/fauna GLBs; the same expanded test runs against actual V1 GLB staging in Android V1 CI. No claim of physical Android FPS or screenshots.
+
+## Previous CI recovery
+
+The previous commit `965bb52` passed its actual staged guide (4,877 checks), mobile LOD (1,840), V1 game entry (89), map probe (20) and 180,819 citizen import checks, but three workflow jobs failed later. The V1 async menu test's report showed its real camp fixture was omitted from checkout/staging; the fixture is now included. Integrated Android's map oracle was successful but its workflow expected the obsolete literal 16-check marker; the rule now checks the actual success marker with zero failures and still rejects actual errors. Auto-graphics startup used a hardcoded 6 animal rigs even in the 4-rig Performance tier; reset and adaptive transitions now retain the lower budget, with a V2 hard ceiling of 6, and the regression asserts the exact combined policy. Final CI results are pending.

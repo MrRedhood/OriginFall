@@ -24,7 +24,17 @@ const ICONS={
 	"Research":"M1 8L12 2l11 6v2H1z M4 11h3v7H4z M10 11h4v7h-4z M17 11h3v7h-3z M2 19h20v3H2z",
 	"Gather":"M2 10h20l-3 11H5z M4 9l5-7h2L7 9z M17 9l-4-7h2l5 7z M8 13v5h2v-5z M14 13v5h2v-5z",
 	"Guide":"M2 4Q8 3 11 6v15Q8 18 2 19z M22 4Q16 3 13 6v15Q16 18 22 19z",
-	"Path":"M2 20l4-7 6 3-4 6z M9 12l3-6 6 2-3 6z M15 5l2-4 5 1-2 5z"
+	"Path":"M2 20l4-7 6 3-4 6z M9 12l3-6 6 2-3 6z M15 5l2-4 5 1-2 5z",
+	"Buildings":"M2 10l10-8 10 8v12H2z M6 12v7h4v-7z M14 12v7h4v-7z",
+	"Plants":"M12 1l9 10h-5l6 8h-8v4h-4v-4H2l6-8H3z",
+	"Animals":"M2 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0 M8 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0 M15 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0 M15 13a4 4 0 1 0 8 0 4 4 0 1 0-8 0 M4 21q1-8 8-8t8 8q-2 4-8 1-6 3-8-1z",
+	"People":"M9 2a4 4 0 1 0 8 0 4 4 0 1 0-8 0 M8 9h9l4 10H3z M7 20h4v3H7z M14 20h4v3h-4z",
+	"Materials":"M2 7l10-6 10 6-10 6z M2 9l9 5v9l-9-6z M22 9l-9 5v9l9-6z",
+	"Tools":"M2 20l10-10-2-4 4-4 4 4-4 4 3 3L7 23z M17 3l4 4-2 2-4-4z",
+	"Transport":"M2 6h14v10H2z M16 9h4l3 4v3h-7z M4 18a3 3 0 1 0 6 0 3 3 0 1 0-6 0 M16 18a3 3 0 1 0 6 0 3 3 0 1 0-6 0",
+	"Clothes":"M2 7l6-5q4 5 8 0l6 5-4 6-3-2v12H9V11l-3 2z",
+	"Utilities":"M13 1L4 14h7l-1 9 10-14h-7z",
+	"Landscape":"M1 22L8 7l5 9 4-7 6 13z M15 3a3 3 0 1 0 6 0 3 3 0 1 0-6 0"
 }
 static var _icons:Dictionary={}
 static func icon(key:String,color:Color=INK)->Texture2D:
@@ -123,6 +133,6 @@ static func category(d:Dictionary)->String:
 		"sanitation","civic":return "Services"
 		"water":return "Water"
 		"path","road":return "Roads"
-	for word in ["fish","smok","grain","oil","bread","ferment","starch","sugar","spice","jam","pasta","dairy","coffee","cocoa","food","butter","cheese","grinding mill","baking","gathering"]:
+	for word in ["pasture","farm","orchard","livestock","animal pen","barn","crop","fish","smok","grain","oil","bread","ferment","starch","sugar","spice","jam","pasta","dairy","coffee","cocoa","food","butter","cheese","grinding mill","baking","gathering"]:
 		if d.name.to_lower().contains(word):return "Food"
 	return "Craft"

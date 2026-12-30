@@ -20,7 +20,8 @@ func verify_independent(scene:Node,profile:String)->void:
 	var expected:Dictionary=Profiles.describe(profile)
 	ck(scene.graphics_preferences.profile==profile and scene.graphics_requested.profile=="high","independent actual tier and retained selected ceiling "+profile)
 	ck(is_equal_approx(root.scaling_3d_scale,expected.scale) and is_equal_approx(scene.camera.far,expected.camera_far),"actual independent viewport/camera "+profile)
-	ck(scene.living.presenter.max_near==expected.animal_near,"actual animal detail cap "+profile)
+	var cap:int=mini(int(expected.animal_near),6) if scene._is_virtual_world() and scene.world.virtual_contract()=="originfall.virtual_square.v2" else int(expected.animal_near)
+	ck(scene.living.presenter.max_near==cap,"actual animal detail cap "+profile)
 	ck(scene._flora_lod_profile==profile,"actual flora LOD routing "+profile)
 func cover_ready(scene:Node)->Dictionary:
 	var result:Dictionary=scene.decorative_cover.view_snapshot()

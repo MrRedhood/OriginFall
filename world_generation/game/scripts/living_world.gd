@@ -96,7 +96,7 @@ func _reset(w)->bool:
 		message="Life catalog failed";return false
 	if not _view_source.configure(world,ecology,plants):
 		message="Life view catalog failed";return false
-	presenter.clear_entities();presenter.set_detail_limit(6 if world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2" else 12);actor_snapshots.clear();_clear_display_tracks();visual_stages.clear();visual_scales.clear();watched_by_chunk.clear();watched_candidates.clear();fall_ids.clear()
+	presenter.clear_entities();presenter.set_detail_limit(mini(presenter.max_near,6) if world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2" else presenter.max_near);actor_snapshots.clear();_clear_display_tracks();visual_stages.clear();visual_scales.clear();watched_by_chunk.clear();watched_candidates.clear();fall_ids.clear()
 	ready_for_life=false;tick_target=0;calendar_target=0;time_debt=0;last_published=-1;focus_key="";message="Materializing seeded wildlife and vegetation"
 	return true
 

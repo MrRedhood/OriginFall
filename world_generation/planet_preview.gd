@@ -92,6 +92,12 @@ func _virtual_ready()->bool:
 	hud_layout._decorate(hud_layout._map_button,"World map","Map","map","WorldHUDMap")
 	hud_layout._map_button.text="World map"
 	hud_layout._queue_layout()
+	if world.virtual_contract()==VirtualCoordinates.CONTRACT:
+		hud_layout.enable_city_layout(_open_build_category,_city_status,_city_inventory,workshop.catalog)
+		if _choose_camp and workshop.camp==null:_starting_speed=1.0
+		recipe_book.enable_asset_group_icons()
+		profile_panel.enable_city_style()
+		construction_panel.enable_city_style()
 	new_button.text="New world"
 	virtual_horizon=VirtualHorizon.new();virtual_horizon.name="VirtualHorizon";add_child(virtual_horizon)
 	virtual_horizon.configure(world,render_window_km)
@@ -113,7 +119,7 @@ func _refresh_virtual_benchmark_visibility()->void:
 		for panel in [profile_panel,construction_panel,build_catalog,recipe_book,gather_panel,cultivation_panel,leave_dialog,recovery_dialog,repair_dialog]:
 			if is_instance_valid(panel) and panel.visible:want=false;break
 	if want and hud_layout!=null:
-		for dialog in [hud_layout._details,hud_layout._calendar,hud_layout._world_dialog,hud_layout._needs_dialog,hud_layout._economy_dialog]:
+		for dialog in [hud_layout._details,hud_layout._calendar,hud_layout._world_dialog,hud_layout._needs_dialog,hud_layout._economy_dialog,hud_layout._stock_dialog]:
 			if is_instance_valid(dialog) and dialog.visible:want=false;break
 	if virtual_benchmark.visible==want:return
 	if virtual_benchmark.has_method("set_interaction_enabled"):
@@ -234,7 +240,10 @@ func _apply_auto_visual_profile()->void:
 	# Only the existing visual quality path; the selected ceiling stays in
 	# graphics_requested and device settings, never overwritten by observation.
 	graphics_preferences=auto_graphics.effective_preferences()
-	if is_inside_tree() and camera!=null and living!=null:Graphics.apply_preferences(graphics_preferences,get_viewport(),camera,living.presenter)
+	if is_inside_tree() and camera!=null and living!=null:
+		Graphics.apply_preferences(graphics_preferences,get_viewport(),camera,living.presenter)
+		if _is_virtual_world() and world.virtual_contract()==VirtualCoordinates.CONTRACT:
+			living.presenter.set_detail_limit(mini(living.presenter.max_near,6))
 	_refresh_water_materials()
 	if sky_environment!=null:world_effects.reset(sky_environment,animated_water_material);last_solar_tick=-1
 	TerrainPresentation.apply_quality(material,graphics_preferences.profile)
@@ -514,9 +523,13 @@ func _ready()->void:
 			if worker==null:world_return.emit())
 	var clock_bar:=HBoxContainer.new();clock_bar.position=Vector2(18,548);clock_bar.add_theme_constant_override("separation",8);root.add_child(clock_bar)
 	clock_picker=OptionButton.new();clock_picker.custom_minimum_size=Vector2(128,42)
-	for speed in ["Paused","1×","8×","30×","120×"]:clock_picker.add_item(speed)
+	for i in HUDLayout.SPEEDS.size():
+		var speed:float=HUDLayout.SPEEDS[i]
+		clock_picker.add_item("Paused" if speed==0.0 else "%d×"%int(speed));clock_picker.set_item_metadata(i,speed)
 	clock_picker.select(2);clock_bar.add_child(clock_picker)
-	clock_picker.item_selected.connect(func(i):living.game_speed=[0.0,1.0,8.0,30.0,120.0][i])
+	clock_picker.item_selected.connect(func(i):
+		var speed:Variant=clock_picker.get_item_metadata(i)
+		if (speed is int or speed is float) and speed in HUDLayout.CITY_SPEEDS:living.game_speed=float(speed))
 	local_clock_label=Label.new();local_clock_label.add_theme_color_override("font_outline_color",UITheme.OUTLINE);local_clock_label.add_theme_constant_override("outline_size",5);clock_bar.add_child(local_clock_label)
 	map=OverviewMap.new();map.position=Vector2(12,145);map.size=Vector2(490,245);map.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;map.stretch_mode=TextureRect.STRETCH_SCALE;map.visible=false;root.add_child(map);map.configure_toolbar(root)
 	map.point_requested.connect(func(lat:float,lon:float):_atlas_locate("map",lat,lon,world.world_seed))
@@ -751,6 +764,7 @@ func _update_surface_phase(lat:float,lon:float)->void:
 		animated_water_material.set_shader_parameter("origin_wave_a",0.0)
 		animated_water_material.set_shader_parameter("origin_wave_b",0.0)
 
+var _city_temperature:String="—"
 func _update_camera(sampled_surface:Dictionary={})->void:
 	if _is_virtual_world() and living!=null and living.has_method("set_virtual_view_zoom"):living.set_virtual_view_zoom(zoom)
 	if _is_virtual_world():
@@ -759,6 +773,7 @@ func _update_camera(sampled_surface:Dictionary={})->void:
 	camera.position=target+Vector3(0,zoom*0.8,zoom*0.78)
 	camera.look_at(target,Vector3.UP)
 	var f:=world.local_sample(target.x,target.z,day) if sampled_surface.is_empty() else sampled_surface
+	_city_temperature="%.1f"%float(f.temp)
 	var title:String=World.BIOMES[f.biome]
 	if f.ocean>0:title=world.features.oceans[f.ocean-1].name
 	elif f.forest_id>0:title=world.features.forests[f.forest_id-1].name+" • "+title
@@ -1655,6 +1670,32 @@ func _show_site_quote(quote:Dictionary)->void:
 	if quote.has("strip"):
 		site_footprint.show_strip(world,quote.strip,day)
 	else:site_footprint.show_quote(world,quote,day)
+
+func _city_inventory()->Dictionary:
+	if workshop==null or not workshop.ready:return {}
+	return workshop.production.inventory_snapshot()
+
+func _city_status()->Dictionary:
+	var population:int=workshop.camp.residents.size() if workshop!=null and workshop.ready and workshop.camp!=null else 0
+	# The exact camera surface temperature is already sampled for the HUD.
+	var temperature:Variant=_city_temperature
+	return {"population":population,"temperature":temperature}
+
+func _open_build_category(group:String)->void:
+	if workshop==null or not workshop.ready:return
+	if group=="Assets":
+		if recipe_book.visible:recipe_book.hide()
+		else:
+			if construction_panel.visible:construction_panel.hide()
+			if cultivation_panel!=null:cultivation_panel.hide()
+			if gather_panel!=null:gather_panel.hide()
+			if profile_panel!=null:profile_panel.close_profile()
+			recipe_book.open_asset_browser()
+		return
+	if group not in HUDLayout.BUILD_GROUPS:return
+	if not construction_panel.visible:_toggle_workshop()
+	elif not build_catalog.visible:build_catalog.open()
+	if build_catalog.visible:build_catalog.open_category(group)
 
 func _toggle_workshop()->void:
 	if workshop==null or not workshop.ready:return

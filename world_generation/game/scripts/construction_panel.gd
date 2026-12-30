@@ -1,6 +1,7 @@
 class_name OriginFallConstructionPanel
 extends PanelContainer
 const UITheme=preload("res://game/ui/workbench_theme.gd")
+var _city_style:=false
 const BasketPanel=preload("res://game/scripts/local_basket_panel.gd")
 const QuotaPanel=preload("res://game/scripts/production_quota_panel.gd")
 const RoutePanel=preload("res://game/scripts/route_strip_panel.gd")
@@ -201,7 +202,7 @@ func _reject_binding()->bool:
 	_clear_housing_appearance()
 	if _quota_panel!=null:_quota_panel.hide()
 	if _basket_panel!=null:_basket_panel.update_view({})
-	_message.text=_last_message;_message.add_theme_color_override("font_color",UITheme.WARNING)
+	_message.text=_last_message;_message.add_theme_color_override("font_color",(UITheme.CITY_WARN if _city_style else UITheme.WARNING))
 	site_preview_changed.emit({})
 	return false
 
@@ -295,7 +296,7 @@ func _build_ui()->void:
 	_material_row=HBoxContainer.new();col.add_child(_material_row)
 	var material_label:=Label.new();material_label.text="Materials";_material_row.add_child(material_label)
 	_material_picker=_option(_material_row,_select_material_plan);_material_row.hide()
-	var tip:=Label.new();tip.text="Move the map under the camera. The live footprint and arrow show the assessed site and cardinal orientation. Green = suitable; amber = caution; red = blocked; gray = waiting.";tip.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;tip.add_theme_color_override("font_color",UITheme.MUTED);col.add_child(tip)
+	var tip:=Label.new();tip.name="ConstructionSiteHint";tip.text="Move the map under the camera. The live footprint and arrow show the assessed site and cardinal orientation. Green = suitable; amber = caution; red = blocked; gray = waiting.";tip.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;tip.add_theme_color_override("font_color",UITheme.MUTED);col.add_child(tip)
 	var orientation_row:=HBoxContainer.new();col.add_child(orientation_row)
 	var orientation_label:=Label.new();orientation_label.text="Orientation";orientation_row.add_child(orientation_label)
 	_orientation_picker=_option(orientation_row,_select_orientation)
@@ -449,7 +450,7 @@ func refresh()->void:
 	_refresh_stock()
 	var workforce:Dictionary=_authority.workforce_snapshot()
 	_message.text="Day %s • Crew %s/%s\n%s"%[_authority.current_day(),workforce.used,workforce.capacity,_last_message]
-	_message.add_theme_color_override("font_color",UITheme.SUCCESS if _last_ok else UITheme.WARNING)
+	_message.add_theme_color_override("font_color",(UITheme.CITY_GOOD if _last_ok else UITheme.CITY_WARN) if _city_style else (UITheme.SUCCESS if _last_ok else UITheme.WARNING))
 	_place.disabled=_place.disabled or _current_def.is_empty() or _authority.pending_work() or not current.has("lat") or not current.has("lon")
 	_sync_review_card()
 
@@ -1158,7 +1159,7 @@ func _sync_review_card()->void:
 	elif not a.is_empty() and not bool(_review_context.get("clock_busy",false)) and a.get("reason")!="site_clearance_unavailable":
 		status={"suitable":"Suitable","conditional":"Caution","prohibited":"Blocked"}.get(str(a.get("result","")),"Waiting")
 	_review_title.text=status
-	_review_title.add_theme_color_override("font_color",UITheme.TEAL if status=="Suitable" else UITheme.WARNING if status in ["Caution","Blocked"] else UITheme.INK)
+	_review_title.add_theme_color_override("font_color",(UITheme.CITY_GOOD if status=="Suitable" else UITheme.CITY_WARN if status in ["Caution","Blocked"] else UITheme.CITY_INK) if _city_style else (UITheme.TEAL if status=="Suitable" else UITheme.WARNING if status in ["Caution","Blocked"] else UITheme.INK))
 	var summary:=str(selected.get("name","Choose blueprint"))+"\n%d° · %d material types · %d crew-hours"%[_orientation_deg,_review_total.size(),_review_hours]
 	if not _review_plan_name.is_empty():summary=_review_plan_name+" · "+summary
 	var shortage:Dictionary=a.get("shortage",{})
@@ -1195,3 +1196,13 @@ func _sync_review_card()->void:
 		summary=_range_caption+"\n"+summary
 		compact_summary=_range_caption+"\n"+compact_summary.get_slice("\n",1)
 	_review_card.show_receipt({"name":str(selected.get("name","Choose blueprint")),"status":status,"summary":summary,"compact_summary":compact_summary,"full_detail":_site_label.text,"plan":not _place.disabled and not cautious and not _preview_cancelled,"rotate":not _preview_cancelled and not _current_def.is_empty(),"preview":not _preview_action.disabled,"cancelled":_preview_cancelled,"shortage":shortage.duplicate(),"orientation":_orientation_deg,"definition_id":_current_def,"material_plan":str(a.get("material_plan","standard")),"total_materials":_review_total.duplicate()})
+
+
+func enable_city_style()->void:
+	_city_style=true;theme=UITheme.create_city()
+	add_theme_stylebox_override("panel",UITheme.city_panel())
+	_results_label.add_theme_color_override("font_color",UITheme.CITY_MUTED)
+	var hint:=find_child("ConstructionSiteHint",true,false) as Label
+	if hint!=null:hint.add_theme_color_override("font_color",UITheme.CITY_MUTED)
+	for style in ["normal","hover","pressed"]:
+		_place.add_theme_stylebox_override(style,UITheme.box(Color("#c5ddce"),UITheme.CITY_BORDER,9,10,5))

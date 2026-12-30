@@ -184,6 +184,8 @@ func configure(parent:Control,owner:Control)->void:
 func _has_point(at:Vector2)->bool:
 	if is_instance_valid(build_toggle) and build_toggle.is_visible_in_tree():
 		if build_toggle.get_global_rect().has_point(get_global_transform()*at):return false
+		var dock:Node=build_toggle.get_parent().get_parent()
+		if dock is ScrollContainer and dock.name=="SettlementCategoryDock" and dock.get_global_rect().has_point(get_global_transform()*at):return false
 	return Rect2(Vector2.ZERO,size).has_point(at)
 
 func _layout()->void:
@@ -397,6 +399,10 @@ func _process(_delta:float)->void:
 		last_poll=Time.get_ticks_msec()
 		_refresh_access()
 		_describe()
+
+func open_category(key:String)->void:
+	if key not in GROUPS:return
+	search.text="";_filter(key)
 
 func _filter(key:String)->void:
 	group=key;_populate()

@@ -79,3 +79,41 @@ static func apply_primary(button:Button)->void:
 	button.add_theme_stylebox_override("normal",button_box(Color("#4c5940"),Color("#c7b889"),true))
 	button.add_theme_stylebox_override("hover",button_box(Color("#61734c"),TEAL,true))
 	button.add_theme_stylebox_override("pressed",button_box(Color("#3b4a32"),TEAL,true))
+
+# Current city-builder style: original cream/sea-glass panels with a
+# dark readable ink. Separate from historical native and recovery themes.
+const CITY_INK:=Color("#254647")
+const CITY_MUTED:=Color("#52665c")
+const CITY_PAPER:=Color("#f2f1df")
+const CITY_BORDER:=Color("#94b4a7")
+const CITY_GOOD:=Color("#2e6845")
+const CITY_WARN:=Color("#884318")
+static func city_panel(horizontal:float=12,vertical:float=10)->StyleBoxFlat:
+	return box(CITY_PAPER,CITY_BORDER,11,horizontal,vertical)
+
+static func create_city()->Theme:
+	var t:=create(false)
+	for kind in ["Label","Button","OptionButton","CheckButton","CheckBox","LineEdit","ItemList","PopupMenu"]:
+		for key in ["font_color","font_hover_color","font_pressed_color","font_hover_pressed_color","font_focus_color","font_selected_color"]:
+			t.set_color(key,kind,CITY_INK)
+		t.set_color("font_disabled_color",kind,CITY_MUTED)
+	t.set_color("default_color","RichTextLabel",CITY_INK)
+	t.set_color("font_selected_color","RichTextLabel",CITY_INK)
+	t.set_color("selection_color","RichTextLabel",Color("#c5ddce"))
+	t.set_color("font_placeholder_color","LineEdit",CITY_MUTED)
+	t.set_color("font_uneditable_color","LineEdit",CITY_MUTED)
+	t.set_color("selection_color","LineEdit",Color("#c5ddce"))
+	t.set_color("caret_color","LineEdit",CITY_INK)
+	for kind in ["Button","OptionButton","CheckButton","CheckBox"]:
+		t.set_stylebox("normal",kind,box(Color("#e0eddf"),CITY_BORDER,8,7,5))
+		t.set_stylebox("disabled",kind,box(Color("#e1e2d3"),CITY_BORDER,8,7,5))
+		for key in ["hover","pressed","hover_pressed","focus"]:
+			t.set_stylebox(key,kind,box(Color("#c5ddce"),CITY_BORDER,8,7,5))
+	for key in ["normal","focus","read_only"]:
+		t.set_stylebox(key,"LineEdit",box(Color("#faf8ec"),CITY_BORDER,8,7,5))
+	t.set_stylebox("panel","PanelContainer",city_panel())
+	t.set_stylebox("panel","PopupMenu",city_panel(6,6))
+	t.set_stylebox("hover","PopupMenu",box(Color("#c5ddce"),CITY_BORDER,6,5,4))
+	t.set_stylebox("panel","ItemList",box(Color("#faf8ec"),CITY_BORDER,8,6,5))
+	for key in ["selected","selected_focus"]:t.set_stylebox(key,"ItemList",box(Color("#c5ddce"),CITY_BORDER,5,4,3))
+	return t

@@ -6,6 +6,13 @@ const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
 const EconomyPanel=preload("res://game/scripts/economy_overview_panel.gd")
 const NeedsPanel=preload("res://game/scripts/world_needs_panel.gd")
 const FrameObservation=preload("res://game/scripts/frame_observation.gd")
+const Art=preload("res://game/ui/colony_art.gd")
+const StockGroups=preload("res://game/scripts/settlement_stock_categories.gd")
+const CITY_SPEEDS:=[0.0,1.0,2.0,3.0,4.0,5.0,8.0,30.0,120.0]
+const BUILD_GROUPS:=["Homes","Food","Stores","Craft","Water","Services","Roads","Research"]
+const CITY_INK:=Color("#254647")
+const CITY_PAPER:=Color("#f2f1df")
+const CITY_LINE:=Color("#94b4a7")
 const GOLD:=Color("#e7c989")
 const MARGIN:=10.0
 const GAP:=6.0
@@ -81,7 +88,24 @@ var _stock_provider:Callable
 var _time_provider:Callable
 var _stock_cells:Dictionary={}
 var _stock_names:Dictionary={}
-var _stock_row:HBoxContainer
+var _stock_row:BoxContainer
+var _city_mode:=false
+var _city_dock_scroll:ScrollContainer
+var _city_dock_row:HBoxContainer
+var _city_stock_scroll:ScrollContainer
+var _city_categories:Array[Button]=[]
+var _city_stats:Label
+var _city_category_handler:Callable
+var _city_status_provider:Callable
+var _city_inventory_provider:Callable
+var _stock_groups:=StockGroups.new()
+var _stock_group_buttons:Dictionary={}
+var _stock_dialog:Control
+var _stock_detail:RichTextLabel
+var _stock_title:Label
+var _stock_empty:CheckButton
+var _open_stock_group:=""
+var _speed_values:Array=SPEEDS.duplicate()
 var _last_stock_update:=-1000
 var _icons:Dictionary={}
 var _last_style_key:Vector3=Vector3.ZERO
@@ -155,10 +179,95 @@ func configure(root:Control,headline:Label,life:Label,work:Label,commands:Array,
 # Leave the atlas and menu available while the opening camp is unconfirmed.
 var _choosing_camp:=false
 
+## Original settlement-management layout inspired by the user's reference.
+## Only the current V2 city world opts in; legacy scenarios retain their UI.
+func enable_city_layout(category_handler:Callable,status_provider:Callable,inventory_provider:Callable,catalog)->void:
+	if _city_mode:return
+	_city_mode=true;_city_category_handler=category_handler;_city_status_provider=status_provider;_city_inventory_provider=inventory_provider
+	_stock_groups.bind(catalog)
+	_speed_values=CITY_SPEEDS.duplicate()
+	_speed_picker.clear()
+	for rate in _speed_values:
+		_speed_picker.add_item("Paused" if rate==0.0 else "%d×"%int(rate))
+		_speed_picker.set_item_metadata(_speed_picker.item_count-1,rate)
+	_resume_speed_index=1
+	_city_stats=_short_label("Preparing settlement",CITY_INK,16)
+	_city_stats.name="SettlementPopulationWeather"
+	_city_stats.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	for label in [_brand,_compact_clock,_context,_event]:
+		label.add_theme_color_override("font_color",CITY_INK)
+	for panel in [_header,_dock]:
+		var surface:=ThemeFactory.box(Color("#f2f1dfe8"),CITY_LINE,12,0,0)
+		surface.shadow_size=3;surface.shadow_color=Color("#20372a66")
+		panel.add_theme_stylebox_override("panel",surface)
+	_city_dock_scroll=ScrollContainer.new();_city_dock_scroll.name="SettlementCategoryDock"
+	_city_dock_scroll.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	_city_dock_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_AUTO
+	_city_dock_scroll.scroll_deadzone=10
+	_root.add_child(_city_dock_scroll)
+	_city_dock_row=HBoxContainer.new();_city_dock_row.add_theme_constant_override("separation",GAP);_city_dock_scroll.add_child(_city_dock_row)
+	var build:Button=_actions[0]
+	build.reparent(_city_dock_row,false);_city_button(build,Art.icon("All"))
+	for group in BUILD_GROUPS+["Assets"]:
+		var button:=Button.new();button.name="BuildCategory"+group;button.tooltip_text="World asset guide" if group=="Assets" else "Build: "+group
+		button.set_meta("build_category",group)
+		button.pressed.connect(func():
+			if _city_category_handler.is_valid():_city_category_handler.call(group))
+		_city_dock_row.add_child(button);_city_button(button,Art.icon("Guide" if group=="Assets" else group));_city_categories.append(button)
+	for control in _actions:
+		if control==build or control==_clock:continue
+		control.reparent(_city_dock_row,false)
+		if control is Button:_city_button(control,control.icon)
+	for button in [_map_button,_status_button,_needs_button,_menu,_pause_button]:
+		if is_instance_valid(button):_city_button(button,_icon("play") if button==_pause_button else button.icon)
+	_city_button(_speed_picker,null,false)
+	_speed_picker.theme=ThemeFactory.create_city()
+	var status_card:PanelContainer=_modal_cards[_details]
+	status_card.theme=ThemeFactory.create_city();status_card.add_theme_stylebox_override("panel",ThemeFactory.city_panel(14,12))
+	var status_title:Label=status_card.get_child(0).get_child(0)
+	status_title.add_theme_color_override("font_color",CITY_INK)
+	# Legacy individual counters remain read-only for the status report.
+	# The city rail shows whole catalog families backed by actual stock.
+	_stock_row.hide()
+	_city_stock_scroll=ScrollContainer.new();_city_stock_scroll.name="SettlementStockRail"
+	_city_stock_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	_city_stock_scroll.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_AUTO
+	_root.add_child(_city_stock_scroll)
+	var vertical:=VBoxContainer.new();vertical.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	vertical.add_theme_constant_override("separation",3);_city_stock_scroll.add_child(vertical)
+	for group in StockGroups.GROUPS:
+		var button:=Button.new();button.name="StockCategory"+group;button.tooltip_text=group+" inventory"
+		button.set_meta("stock_group",group);button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		_city_button(button,Art.icon(StockGroups.ICONS[group]),false);button.clip_text=true
+		button.alignment=HORIZONTAL_ALIGNMENT_LEFT;button.text=group+"\n0"
+		button.pressed.connect(_open_stock_inventory.bind(group));vertical.add_child(button);_stock_group_buttons[group]=button
+	var stock_view:=_new_modal("Category inventory","SettlementCategoryInventory")
+	_stock_dialog=stock_view.overlay
+	var stock_column:VBoxContainer=stock_view.column
+	var stock_card:PanelContainer=_modal_cards[_stock_dialog]
+	stock_card.theme=ThemeFactory.create_city();stock_card.add_theme_stylebox_override("panel",ThemeFactory.city_panel(14,12))
+	_stock_title=stock_column.get_child(0);_stock_title.add_theme_color_override("font_color",CITY_INK)
+	_stock_empty=CheckButton.new();_stock_empty.text="Include empty catalog resources";_stock_empty.custom_minimum_size.y=48;_stock_empty.toggled.connect(func(_on):_refresh_city_stock_detail());stock_column.add_child(_stock_empty)
+	_stock_detail=RichTextLabel.new();_stock_detail.scroll_active=true;_stock_detail.size_flags_vertical=Control.SIZE_EXPAND_FILL;_stock_detail.custom_minimum_size=Vector2(270,120);stock_column.add_child(_stock_detail)
+	_close_control(_stock_dialog,stock_column)
+	_last_style_key=Vector3.ZERO;choosing_camp(_choosing_camp);_refresh_summary()
+
+func _city_button(button:Button,texture:Texture2D,icon_only:bool=true)->void:
+	if texture!=null:button.icon=texture
+	button.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER if icon_only else HORIZONTAL_ALIGNMENT_LEFT
+	for state in ["normal","hover","pressed","hover_pressed","focus"]:
+		var color:=CITY_PAPER if state=="normal" else Color("#cce1cf")
+		button.add_theme_stylebox_override(state,ThemeFactory.box(color,CITY_LINE,24 if icon_only else 9,5,3))
+	for state in ["font_color","font_hover_color","font_pressed_color","font_hover_pressed_color","font_focus_color","icon_normal_color","icon_hover_color","icon_pressed_color","icon_focus_color"]:
+		button.add_theme_color_override(state,CITY_INK)
+	if icon_only:button.text=""
+
 func choosing_camp(active:bool)->void:
 	_choosing_camp=active
 	for control in _actions+[_dock,_stock_row,_status_button,_needs_button]:
 		if is_instance_valid(control):control.visible=not active
+	if _city_mode:
+		_stock_row.hide();_city_dock_scroll.visible=not active;_city_stock_scroll.visible=not active
 	_queue_layout()
 
 func _short_label(caption:String,color:Color,points:int)->Label:
@@ -327,12 +436,38 @@ func _refresh_stocks()->void:
 		if _stock_cells[id].text!=value:_stock_cells[id].text=value
 		_stock_cells[id].tooltip_text=STOCK_KEYS[id]+": "+value+" available game units"+(" (not potable)" if id=="rainwater" else "")
 
+func _city_inventory()->Dictionary:
+	var actual:Variant=_city_inventory_provider.call() if _city_inventory_provider.is_valid() else {}
+	return actual if actual is Dictionary else {}
+
+func _refresh_city_stock_detail()->void:
+	if not _city_mode or not is_instance_valid(_stock_dialog) or not _stock_groups.valid:return
+	var inventory:=_city_inventory()
+	var totals:=_stock_groups.totals(inventory)
+	for group in _stock_group_buttons:
+		var button:Button=_stock_group_buttons[group]
+		var caption:="%s\n%d"%[group,int(totals[group])]
+		if button.text!=caption:button.text=caption
+		button.tooltip_text="%s: %d available abstract stock units. Open inventory."%[group,int(totals[group])]
+	if not _stock_dialog.visible:return
+	var rows:=_stock_groups.rows(_open_stock_group,inventory,_stock_empty.button_pressed)
+	var lines:PackedStringArray=["%d available abstract stock units • %d resource types displayed"%[int(totals.get(_open_stock_group,0)),rows.size()],"Stocks are separate resources, not interchangeable."]
+	for row in rows:lines.append("%s  •  %d"%[row.name,int(row.available)])
+	if rows.is_empty():lines.append("No available stock in this category.")
+	var output:="\n".join(lines)
+	if _stock_detail.text!=output:_stock_detail.text=output
+
+func _open_stock_inventory(group:String)->void:
+	if not _stock_groups.valid or group not in StockGroups.GROUPS:return
+	_open_stock_group=group;_stock_title.text=group+" inventory";_stock_empty.set_pressed_no_signal(false)
+	_popup(_stock_dialog,Vector2(610,430));_refresh_city_stock_detail()
+
 func _toggle_pause()->void:
 	if not is_instance_valid(_speed_picker):return
 	_refresh_summary()
 	var current:int=_speed_picker.selected
 	if current>0:_resume_speed_index=current
-	var next:=clampi(_resume_speed_index,1,SPEEDS.size()-1) if current==0 else 0
+	var next:=clampi(_resume_speed_index,1,_speed_values.size()-1) if current==0 else 0
 	_speed_picker.select(next)
 	# The pre-existing scene listener owns the real clock command.
 	_speed_picker.item_selected.emit(next)
@@ -346,7 +481,7 @@ func _refresh_summary()->void:
 	var current_day:int=int(view.get("day",0)) if view is Dictionary else 0
 	var speed:float=float(view.get("speed",8.0)) if view is Dictionary else 8.0
 	if is_instance_valid(_speed_picker):
-		var chosen:int=SPEEDS.find(speed)
+		var chosen:int=_speed_values.find(speed)
 		if chosen>=0 and _speed_picker.selected!=chosen:_speed_picker.select(chosen) # no command signal
 		if chosen>0:_resume_speed_index=chosen
 	if is_instance_valid(_pause_button):
@@ -366,6 +501,10 @@ func _refresh_summary()->void:
 	var compact:=context if pieces.size()<3 else pieces[1].strip_edges()+"  ·  "+pieces[2].strip_edges()
 	_context.text=compact
 	_context.tooltip_text=headline
+	if _city_mode and is_instance_valid(_city_stats):
+		var actual:Dictionary=_city_status_provider.call() if _city_status_provider.is_valid() else {}
+		_city_stats.text="Population %s   •   %s°C   •   Year %d · Day %d"%[str(actual.get("population","—")),str(actual.get("temperature","—")),1+current_day/365,current_day%365+1]
+		_city_stats.tooltip_text=_city_stats.text
 	var message:String=str(view.get("message","")) if view is Dictionary else ""
 	if message.is_empty():message=_life.text.get_slice("|",0).strip_edges()
 	_event.text="Advancing to day %s"%str(view.get("calendar_target",current_day)) if pending else message
@@ -393,7 +532,7 @@ func _observation_action(action:String)->void:
 func observe_frame()->void:
 	var ms:=Time.get_ticks_msec()
 	if ms-_last_stock_update>=250:
-		_last_stock_update=ms;_refresh_stocks();_refresh_summary()
+		_last_stock_update=ms;_refresh_stocks();_refresh_city_stock_detail();_refresh_summary()
 	if ms-_last_needs_update>=750:
 		_last_needs_update=ms;_refresh_needs()
 	if not frame_observation.running:return
@@ -450,7 +589,7 @@ func _fit_modal(dialog:Control)->void:
 
 func _popup(dialog:Control,preferred:Vector2)->void:
 	if not is_instance_valid(_root):return
-	for other in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog]:
+	for other in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog]:
 		if is_instance_valid(other) and other!=dialog:other.hide()
 	_modal_sizes[dialog]=preferred
 	_root.move_child(dialog,-1);dialog.show();_fit_modal(dialog);_queue_layout()
@@ -460,7 +599,7 @@ func _open_calendar()->void:_popup(_calendar,Vector2(570,maxf(250.0,_touch*3+_fo
 func _open_world()->void:_popup(_world_dialog,Vector2(570,maxf(250.0,_touch*3+_font*3+50)))
 
 func close_details_if_open()->bool:
-	for dialog in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog]:
+	for dialog in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog]:
 		if is_instance_valid(dialog) and dialog.visible:dialog.hide();return true
 	return false
 
@@ -484,7 +623,7 @@ func _physical_style()->void:
 	if _last_style_key.is_equal_approx(style_key):return
 	_last_style_key=style_key
 	var all:Array=[_map_button,_status_button,_menu,_advance_button,_world_button,_speed_picker,_pause_button,_needs_button,_economy_button]
-	all.append_array(_actions);all.append_array(_calendar_buttons);all.append_array(_world_buttons);all.append_array(_dialog_close_buttons)
+	all.append_array(_city_categories);all.append_array(_stock_group_buttons.values());all.append_array(_actions);all.append_array(_calendar_buttons);all.append_array(_world_buttons);all.append_array(_dialog_close_buttons)
 	for control in all:
 		if not is_instance_valid(control):continue
 		control.custom_minimum_size=Vector2(_touch,_touch)
@@ -539,6 +678,12 @@ func _layout()->void:
 	var left:=safe.x;var right:=size.x-safe.z;var width:=maxf(1.0,right-left)
 	var top:=safe.y;var bottom:=size.y-safe.w
 	var compact:=width<960 or width*Geometry.screen_from_local(_root).x.length()<900
+	if _city_mode:
+		_layout_city_header(left,right,top,bottom,width,compact)
+		_layout_city_cards(size,safe,left,right,top,bottom,width)
+		_refresh_summary()
+		for modal in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog]:_fit_modal(modal)
+		return
 	for control in [_map_button,_status_button,_menu,_advance_button,_world_button]:
 		_caption(control,compact)
 	for control in _actions:
@@ -614,6 +759,49 @@ func _layout()->void:
 			control.position=Vector2(x,y);control.size=Vector2(w,_touch);x+=w+GAP
 		y+=_touch+GAP
 	_dock.position=Vector2(left-4,_action_top-4);_dock.size=Vector2(width+8,dock_height+8)
+	_layout_city_cards(size,safe,left,right,top,bottom,width)
+	_refresh_summary()
+	for modal in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog]:_fit_modal(modal)
+
+
+func _layout_city_header(left:float,right:float,top:float,bottom:float,width:float,compact:bool)->void:
+	# Top-left clock/pause; compact informational center; top-right management.
+	var h:=_touch
+	var cursor:=right
+	for button in [_menu,_status_button,_needs_button,_map_button]:
+		if not is_instance_valid(button) or not button.visible:continue
+		button.text="Map" if button==_map_button else ""
+		var w:=maxf(_touch,button.get_combined_minimum_size().x)
+		cursor-=w;button.position=Vector2(cursor,top);button.size=Vector2(w,h);cursor-=GAP
+	var clock_w:=minf(maxf(_touch*2.3,150.0),maxf(_touch*2.0,cursor-left-140.0))
+	_clock.position=Vector2(left,top);_clock.size=Vector2(clock_w,h)
+	_speed_picker.fit_to_longest_item=false
+	_speed_picker.custom_minimum_size.x=_touch
+	_pause_button.custom_minimum_size.x=_touch
+	_brand.visible=false;_context.visible=false
+	_compact_clock.visible=false
+	var stat_y:=top+h+2.0
+	_fit_label(_city_stats,left,stat_y,width,maxf(22.0,_city_stats.get_combined_minimum_size().y))
+	_city_stats.add_theme_font_size_override("font_size",_small_font)
+	_event.visible=false
+	hud_bottom=stat_y+_city_stats.size.y
+	_header.position=Vector2(left-3,top-3);_header.size=Vector2(width+6,hud_bottom-top+6)
+	var dock_h:=_touch+14.0
+	_action_top=bottom-dock_h if not _choosing_camp else bottom
+	_dock.position=Vector2(left-3,_action_top-3);_dock.size=Vector2(width+6,dock_h+6)
+	_city_dock_scroll.position=Vector2(left,_action_top);_city_dock_scroll.size=Vector2(width,dock_h)
+	for child in _city_dock_row.get_children():
+		if child is Button:
+			child.custom_minimum_size=Vector2(_touch,_touch)
+			child.add_theme_constant_override("icon_max_width",roundi(_touch*.52))
+	_city_stock_scroll.position=Vector2(left,hud_bottom+6.0)
+	_city_stock_scroll.size=Vector2(clampf(width*.15,112.0,160.0),maxf(1.0,_action_top-hud_bottom-12.0))
+	for button in _stock_group_buttons.values():
+		button.add_theme_font_size_override("font_size",_small_font);button.custom_minimum_size=Vector2(0,_touch)
+	for label in _stock_names.values():label.add_theme_font_size_override("font_size",maxi(12,_small_font-2))
+	for value in _stock_cells.values():value.add_theme_font_size_override("font_size",_font)
+
+func _layout_city_cards(size:Vector2,safe:Vector4,left:float,right:float,top:float,bottom:float,width:float)->void:
 	var leftmost:=right
 	for card in _cards:
 		if not is_instance_valid(card):continue
@@ -638,7 +826,8 @@ func _layout()->void:
 		card.offset_top=card_top;card.offset_bottom=card_bottom-size.y
 		if card.visible:leftmost=minf(leftmost,right-card_width)
 	if _map.has_method("layout_overview"):
-		var available:=Rect2(Vector2(left,hud_bottom+8.0),Vector2(maxf(1.0,leftmost-left-GAP),maxf(1.0,_action_top-hud_bottom-16.0)))
+		var map_left:=left+_city_stock_scroll.size.x+GAP if _city_mode and not _choosing_camp else left
+		var available:=Rect2(Vector2(map_left,hud_bottom+8.0),Vector2(maxf(1.0,leftmost-map_left-GAP),maxf(1.0,_action_top-hud_bottom-16.0)))
 		if _map.expanded:available=Rect2(Vector2(left,top),Vector2(width,maxf(1.0,bottom-top)))
 		_map.layout_overview(available,_touch,_font)
 	else:
@@ -646,5 +835,3 @@ func _layout()->void:
 		var map_height:=minf(map_width*.5,maxf(1.0,_action_top-hud_bottom-14.0))
 		map_width=minf(map_width,map_height*2.0)
 		_map.position=Vector2(left,hud_bottom+8.0);_map.size=Vector2(map_width,map_height)
-	_refresh_summary()
-	for modal in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog]:_fit_modal(modal)

@@ -13,6 +13,7 @@ var action_dispatch:Callable
 var action_feedback:Label
 var action_pending:=false
 var profile_revision:=0
+var _city_style:=false
 const ResourceVisuals=preload("res://game/scripts/resource_visuals.gd")
 var visuals
 var icon:TextureRect
@@ -57,6 +58,12 @@ func _ready()->void:
 	visibility_changed.connect(_icon_visibility_changed)
 	hide()
 
+func enable_city_style()->void:
+	_city_style=true;theme=UITheme.create_city()
+	add_theme_stylebox_override("panel",UITheme.city_panel(14,12))
+	body.add_theme_color_override("default_color",UITheme.CITY_INK)
+	title_label.add_theme_color_override("font_color",UITheme.CITY_INK)
+
 func close_profile()->void:
 	current={};action_dispatch=Callable();profile_revision+=1;set_action_status("");_release_icon();hide()
 
@@ -88,7 +95,7 @@ func set_action_status(message:String,pending:bool=false,successful:bool=false)-
 	if action_feedback!=null:
 		action_feedback.text=message
 		action_feedback.visible=not message.is_empty()
-		action_feedback.add_theme_color_override("font_color",UITheme.MUTED if pending else (UITheme.SUCCESS if successful else UITheme.WARNING))
+		action_feedback.add_theme_color_override("font_color",(UITheme.CITY_MUTED if pending else (UITheme.CITY_GOOD if successful else UITheme.CITY_WARN)) if _city_style else (UITheme.MUTED if pending else (UITheme.SUCCESS if successful else UITheme.WARNING)))
 	if action_bar!=null:
 		for child in action_bar.get_children():
 			if child is Button:child.disabled=pending
