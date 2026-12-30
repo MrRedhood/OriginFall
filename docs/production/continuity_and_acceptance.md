@@ -65,3 +65,7 @@ Added distinct grant and recipe counts plus building-to-family ownership verific
 ## 2026-12-30 • Verified full V2 coverage
 
 [Run 58](https://github.com/MrRedhood/OriginFall/actions/runs/52702162247) passed 179/179. Full V2 has 39 unique family grants, 8 starter entries and 520 distinct linked recipes. Building gate ownership matched. Standard and slow live touch both passed 16/16 in run 55. That run subsequently failed downstream stock hints for PFS-000006 and PFS-000008.
+
+## 2026-12-30 • Regional stock guide assertions
+
+`verify_late_regional_processing.gd` previously required exactly one recipe per stock. Verified PFS.json has two fig routes, four tamarind routes and one each for passion fruit and Brazil nuts. Assert exact sorted IDs and retain the nonempty usage check. No stock or recipe edits. Focused regression pending.
