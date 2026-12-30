@@ -1,0 +1,348 @@
+extends PanelContainer
+## Touch-only presentation of existing local haul authorities. Provider and
+## quote callbacks never mutate the world. The command dispatcher is the
+## sole write path and supplies trusted actor/time/context itself.
+signal closed
+const ThemeUI=preload("res://game/ui/workbench_theme.gd")
+const Assets=preload("res://game/scripts/city_haul_catalog.gd")
+const MAX_ENDPOINTS:=64
+const MAX_CARRIERS:=64
+const MAX_LOTS:=128
+const MAX_JOBS:=56 # 24 active plus 32 recent
+const REACH_M:=160.0
+var provider:Callable
+var quote_provider:Callable
+var dispatch:Callable
+var panel_ready:=false
+var depot_picker:OptionButton
+var type_picker:OptionButton
+var carrier_picker:OptionButton
+var lot_picker:OptionButton
+var destination_picker:OptionButton
+var job_picker:OptionButton
+var assemble_button:Button
+var cancel_assembly_button:Button
+var request_button:Button
+var cancel_job_button:Button
+var close_button:Button
+var refresh_button:Button
+var assembly_details:Label
+var carrier_details:Label
+var route_details:Label
+var job_details:Label
+var status_label:Label
+var result_label:Label
+var progress:ProgressBar
+var _content:VBoxContainer
+var _scroll:ScrollContainer
+var _labels:Array[Label]=[]
+var _state:Dictionary={}
+var _haul:Dictionary={}
+var _endpoints:Dictionary={}
+var _carriers:Dictionary={}
+var _jobs:Dictionary={}
+var _assembly_quote:Dictionary={}
+var _request_quote:Dictionary={}
+var _source:=""
+var _selected_lots:Dictionary={}
+var _busy:=false
+var _built:=false
+
+func _ready()->void:
+	_build()
+
+func bind(view_provider:Callable,quotes:Callable,command_dispatch:Callable)->void:
+	provider=view_provider;quote_provider=quotes;dispatch=command_dispatch
+	_build();refresh(true)
+
+func open_panel()->void:
+	_build();refresh(true);show()
+
+func _label(text_value:String,heading:bool=false)->Label:
+	var label:=Label.new();label.text=text_value;label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	label.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	if heading:label.add_theme_font_size_override("font_size",18)
+	_content.add_child(label);_labels.append(label);return label
+
+func _picker(node_name:String,caption:String)->OptionButton:
+	_label(caption)
+	var p:=OptionButton.new();p.name=node_name;p.clip_text=true;p.fit_to_longest_item=false
+	p.custom_minimum_size.y=48;p.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_content.add_child(p);return p
+
+func _button(node_name:String,caption:String,callback:Callable)->Button:
+	var b:=Button.new();b.name=node_name;b.text=caption;b.clip_text=true;b.custom_minimum_size.y=48
+	b.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_content.add_child(b);b.pressed.connect(callback);return b
+
+func _build()->void:
+	if _built:return
+	_built=true
+	theme=ThemeUI.create_city();add_theme_stylebox_override("panel",ThemeUI.city_panel())
+	var column:=VBoxContainer.new();column.add_theme_constant_override("separation",8);add_child(column)
+	var header:=HBoxContainer.new();column.add_child(header)
+	var heading:=Label.new();heading.text="Local cargo • carriers";heading.size_flags_horizontal=Control.SIZE_EXPAND_FILL;heading.add_theme_font_size_override("font_size",18);header.add_child(heading)
+	refresh_button=Button.new();refresh_button.name="HaulRefresh";refresh_button.text="Refresh";refresh_button.custom_minimum_size=Vector2(72,48);header.add_child(refresh_button);refresh_button.pressed.connect(func():refresh(true))
+	close_button=Button.new();close_button.name="HaulClose";close_button.text="Close";close_button.custom_minimum_size=Vector2(64,48);header.add_child(close_button)
+	close_button.pressed.connect(func():hide();closed.emit())
+	result_label=Label.new();result_label.name="HaulResult";result_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	result_label.size_flags_horizontal=Control.SIZE_EXPAND_FILL;column.add_child(result_label);_labels.append(result_label);result_label.hide()
+	_scroll=ScrollContainer.new();_scroll.name="HaulScroll";_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL;_scroll.size_flags_horizontal=Control.SIZE_EXPAND_FILL;column.add_child(_scroll)
+	_content=VBoxContainer.new();_content.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_content.add_theme_constant_override("separation",7);_scroll.add_child(_content)
+	status_label=_label("Select a completed loading depot to assemble paid carriers. Move nearby to send or recall cargo.")
+	_label("1. Assemble a carrier",true)
+	depot_picker=_picker("HaulAssemblyDepot","Loading depot")
+	type_picker=_picker("HaulCarrierType","Carrier type")
+	for type in Assets.VEHICLES:
+		var spec:=Assets.vehicle(type);type_picker.add_item(str(spec.name));type_picker.set_item_metadata(type_picker.item_count-1,type)
+	type_picker.select(0)
+	assembly_details=_label("")
+	assemble_button=_button("HaulAssemble","Reserve materials & assemble",_assemble)
+	_label("2. Owned carriers",true)
+	carrier_picker=_picker("HaulOwnedCarrier","Carrier")
+	carrier_details=_label("")
+	cancel_assembly_button=_button("HaulCancelAssembly","Cancel unfinished assembly",_cancel_assembly)
+	_label("3. Send an owned cargo lot",true)
+	lot_picker=_picker("HaulSourceLot","Source lot · whole reserved material")
+	destination_picker=_picker("HaulDestination","Receiving depot")
+	route_details=_label("")
+	request_button=_button("HaulRequest","Reserve & request haul",_request)
+	_label("4. Cargo progress",true)
+	job_picker=_picker("HaulJobs","Active and recent jobs")
+	job_details=_label("")
+	progress=ProgressBar.new();progress.name="HaulProgress";progress.custom_minimum_size.y=24;progress.min_value=0;progress.max_value=100;progress.show_percentage=false;_content.add_child(progress)
+	cancel_job_button=_button("HaulCancelJob","Cancel or return cargo",_cancel_job)
+	depot_picker.item_selected.connect(func(_i):_review_assembly())
+	type_picker.item_selected.connect(func(_i):_review_assembly())
+	carrier_picker.item_selected.connect(func(_i):_review_carrier())
+	lot_picker.item_selected.connect(func(_i):_review_request())
+	destination_picker.item_selected.connect(func(_i):_review_request())
+	job_picker.item_selected.connect(func(_i):_review_job())
+	assemble_button.disabled=true;request_button.disabled=true;cancel_assembly_button.disabled=true;cancel_job_button.disabled=true
+
+func set_mobile_touch_style(height:float,font:int)->void:
+	_build()
+	for button in [depot_picker,type_picker,carrier_picker,lot_picker,destination_picker,job_picker,assemble_button,cancel_assembly_button,request_button,cancel_job_button,close_button,refresh_button]:
+		button.custom_minimum_size.y=maxf(48.0,height);button.add_theme_font_size_override("font_size",font)
+		if button is OptionButton:
+			button.get_popup().add_theme_font_size_override("font_size",font)
+			button.get_popup().add_theme_constant_override("v_separation",maxi(8,ceili(height-button.get_theme_font("font").get_height(font))))
+	for label in _labels:label.add_theme_font_size_override("font_size",font)
+
+func _id(picker:OptionButton)->String:
+	if picker==null or picker.selected<0:return ""
+	return str(picker.get_selected_metadata())
+
+func _fill(picker:OptionButton,rows:Array,empty:String)->void:
+	var old:=_id(picker)
+	picker.clear()
+	var selected:=0
+	for row in rows:
+		picker.add_item(str(row.label));picker.set_item_metadata(picker.item_count-1,str(row.id))
+		if row.id==old:selected=picker.item_count-1
+	if rows.is_empty():
+		picker.add_item(empty);picker.set_item_metadata(0,"");picker.disabled=true
+	else:picker.disabled=false
+	picker.select(selected)
+
+func _indexed(rows:Variant,limit:int)->Dictionary:
+	var out:Dictionary={}
+	if not rows is Array:return out
+	for row in rows:
+		if out.size()>=limit:break
+		if not row is Dictionary or not row.get("id") is String or row.id.is_empty() or out.has(row.id):continue
+		out[row.id]=row
+	return out
+
+func _endpoint_name(id:String)->String:
+	if id.is_empty():return "Unknown endpoint"
+	var r:Dictionary=_endpoints.get(id,{})
+	return "%s · %s"%[str(r.get("storage_name",r.get("name","Depot"))),id] if not r.is_empty() else id
+
+func _vehicle_name(row:Dictionary)->String:
+	return str(Assets.vehicle(str(row.get("type",""))).get("name",row.get("type","Unknown carrier")))
+
+func _resource_name(id:String)->String:
+	var map:Variant=_state.get("resource_names",{})
+	if map is Dictionary and map.has(id):return str(map[id])
+	return id.replace("_"," ").capitalize()
+
+func _status_text(value:String)->String:
+	return value.replace("_"," ").capitalize()
+
+func _endpoint_near(id:String)->bool:
+	var row:Dictionary=_endpoints.get(id,{})
+	return not row.is_empty() and float(row.get("distance_m",INF))<=REACH_M
+
+func refresh(force:bool=false)->void:
+	_build()
+	var raw:Variant=provider.call() if provider.is_valid() else {}
+	var next:Dictionary=raw if raw is Dictionary else {}
+	if not force and next==_state:return
+	_state=next.duplicate(true)
+	_haul=_state.get("haul",_state)
+	panel_ready=bool(_state.get("ok",not _state.is_empty())) and bool(_haul.get("ready",false))
+	_endpoints=_indexed(_state.get("endpoints",[]),MAX_ENDPOINTS)
+	_carriers=_indexed(_haul.get("vehicles",[]),MAX_CARRIERS)
+	_jobs=_indexed(_haul.get("jobs",[]),MAX_JOBS)
+	var day:=int(_haul.get("day",0))
+	status_label.text="Day %d · %d active cargo jobs. Whole owned lots only; no free materials or instant delivery."%[day,int(_haul.get("active_jobs",0))]
+	if not panel_ready:status_label.text+="\n"+str(_state.get("reason","Wait for a completed logistics calendar and valid V2 settlement."))
+	var endpoints:Array=[];var depots:=_endpoints.keys();depots.sort()
+	for id in depots:
+		var row:Dictionary=_endpoints[id]
+		if Assets.can_assemble(str(row.get("definition_id",""))):endpoints.append({"id":id,"label":_endpoint_name(id)})
+	_fill(depot_picker,endpoints,"No loading depot")
+	var owned:Array=[];var keys:=_carriers.keys();keys.sort()
+	for id in keys:
+		var row:Dictionary=_carriers[id]
+		if row.get("status")=="cancelled":continue
+		owned.append({"id":id,"label":"%s · %s · %s"%[_vehicle_name(row),id,_status_text(str(row.get("status","")))]})
+	_fill(carrier_picker,owned,"No owned carrier")
+	var recent:Array=[]
+	# Preserve authority's active-first + newest history ordering.
+	for row in _jobs.values():recent.append({"id":row.id,"label":"%s · %s · %d units"%[row.id,_status_text(str(row.get("status",""))),int(row.get("units",0))]})
+	_fill(job_picker,recent,"No cargo job")
+	_review_assembly();_review_carrier();_review_job()
+
+func _read_quote(command:Dictionary)->Dictionary:
+	if not panel_ready or _busy:return {"ok":false,"reason":"Wait for completed logistics calendar."}
+	if not quote_provider.is_valid():return {"ok":false,"reason":"No trusted logistics quote provider."}
+	var result:Variant=quote_provider.call(command.duplicate(true))
+	return result if result is Dictionary else {"ok":false,"reason":"Logistics quote unavailable."}
+
+func _assembly_command()->Dictionary:
+	return {"action":"haul_assemble_quote","depot":_id(depot_picker),"type":_id(type_picker)}
+
+func _review_assembly()->void:
+	var spec:=Assets.vehicle(_id(type_picker))
+	_assembly_quote={}
+	assemble_button.disabled=true
+	if spec.is_empty():
+		assembly_details.text="Choose a supported carrier.";return
+	var lines:Array[String]=["%s · %s · %d cargo units · %d workers per travel shift"%[spec.name,spec.era,spec.load,spec.crew],"%d actual assembly shifts · up to %d m per completed travel shift."%[spec.assembly_days,spec.travel_m],"Required owned materials:"]
+	var materials:Array=spec.materials.keys();materials.sort()
+	for id in materials:lines.append("%s × %d"%[_resource_name(id),int(spec.materials[id])])
+	if _id(depot_picker).is_empty():
+		lines.append("Build and complete a Footpath Loading Depot first.")
+	else:
+		_assembly_quote=_read_quote(_assembly_command())
+		if bool(_assembly_quote.get("ok",false)):
+			lines.append("Ready to reserve the displayed materials; assembly requires actual later worker shifts.")
+			assemble_button.disabled=not dispatch.is_valid() or int(_assembly_quote.get("next_serial",0))<=0
+		else:lines.append(str(_assembly_quote.get("reason","Assembly unavailable.")))
+	assembly_details.text="\n".join(lines)
+
+func _review_carrier()->void:
+	var carrier:Dictionary=_carriers.get(_id(carrier_picker),{})
+	_source=""
+	cancel_assembly_button.disabled=true
+	var lot_rows:Array=[];var destinations:Array=[]
+	_selected_lots={}
+	if carrier.is_empty():carrier_details.text="No owned carrier. Assemble a paid carrier at a completed loading depot."
+	else:
+		var spec:=Assets.vehicle(str(carrier.get("type","")))
+		var state:=str(carrier.get("status",""))
+		carrier_details.text="%s · %s\nLocation: %s"%[_vehicle_name(carrier),_status_text(state),_endpoint_name(str(carrier.get("location","")))]
+		if state=="assembling":
+			carrier_details.text+="\nAssembly %d / %d completed shifts. Materials remain reserved until assembly or cancellation."%[int(carrier.get("assembly_steps",0)),int(spec.get("assembly_days",0))]
+			cancel_assembly_button.disabled=not panel_ready or not dispatch.is_valid() or not _endpoint_near(str(carrier.get("depot","")))
+		elif state=="ready":
+			if not str(carrier.get("active_job","")).is_empty():carrier_details.text+="\nBusy with "+str(carrier.active_job)
+			else:
+				_source=str(carrier.get("location",""))
+				carrier_details.text+="\nIdle · whole-load capacity %d units."%int(spec.get("load",0))
+				var source:Dictionary=_endpoints.get(_source,{})
+				for lot in source.get("lots",[]):
+					if _selected_lots.size()>=MAX_LOTS:break
+					if not lot is Dictionary or not lot.get("id") is String or lot.id.is_empty() or bool(lot.get("haul_locked",false)) or int(lot.get("units",0))<=0 or int(lot.units)>int(spec.get("load",0)):continue
+					_selected_lots[lot.id]=lot
+					lot_rows.append({"id":lot.id,"label":"%s · %d stored units"%[str(lot.get("name",_resource_name(str(lot.resource)))),int(lot.units)]})
+				var endpoint_ids:=_endpoints.keys();endpoint_ids.sort()
+				for id in endpoint_ids:
+					var r:Dictionary=_endpoints[id]
+					if id==_source or not Assets.has(str(r.get("definition_id",""))):continue
+					var free:=maxi(0,int(r.get("capacity",0))-int(r.get("used",0))-int(r.get("incoming",0)))
+					destinations.append({"id":id,"label":"%s · %d free units"%[_endpoint_name(id),free]})
+	cancel_assembly_button.visible=not carrier.is_empty() and carrier.get("status")=="assembling"
+	_fill(lot_picker,lot_rows,"No unreserved compatible whole lot")
+	_fill(destination_picker,destinations,"No other cargo endpoint")
+	_review_request()
+
+func _haul_command()->Dictionary:
+	return {"action":"haul_request_quote","source":_source,"destination":_id(destination_picker),"lot_id":_id(lot_picker),"vehicle_id":_id(carrier_picker)}
+
+func _review_request()->void:
+	_request_quote={};request_button.disabled=true
+	if _source.is_empty():
+		route_details.text="Choose an idle assembled carrier at an actual storage endpoint.";return
+	if not _endpoint_near(_source):
+		route_details.text="Move within 160 m of the carrier's actual location: %s."%_endpoint_name(_source);return
+	var lot:Dictionary=_selected_lots.get(_id(lot_picker),{})
+	if lot.is_empty():
+		route_details.text="Store an owned whole cargo lot at %s. Locked lots or loads above carrier capacity cannot be sent."%_endpoint_name(_source);return
+	if _id(destination_picker).is_empty():
+		route_details.text="Choose another completed receiving depot within a passable local route.";return
+	_request_quote=_read_quote(_haul_command())
+	var text_value:="%d %s · source %s\nLot: %s\nDestination: %s"%[int(lot.units),str(lot.get("name",_resource_name(str(lot.resource)))),_endpoint_name(_source),str(lot.id),_endpoint_name(_id(destination_picker))]
+	if bool(_request_quote.get("ok",false)):
+		text_value+="\n%d m · %d named workers per shift · at least %d completed travel shifts. Source lot and receiving capacity are reserved; no stock arrives until actual delivery."%[int(_request_quote.get("distance_m",0)),int(_request_quote.get("workers",0)),int(_request_quote.get("required_shifts",0))]
+		request_button.disabled=not dispatch.is_valid() or int(_request_quote.get("next_serial",0))<=0
+	else:text_value+="\n"+str(_request_quote.get("reason","Route unavailable."))
+	route_details.text=text_value
+
+func _review_job()->void:
+	var job:Dictionary=_jobs.get(_id(job_picker),{})
+	cancel_job_button.disabled=true
+	if job.is_empty():
+		job_details.text="No cargo job. Calendar progress and delivery receipts appear here.";progress.value=0;return
+	var state:=str(job.get("status",""))
+	var travel:=maxi(1,int(job.get("distance_m",1)))
+	var moved:=clampi(int(job.get("progress_m",0)),0,travel)
+	progress.value=100.0*float(moved)/float(travel)
+	job_details.text="%s · %s\n%s × %d · carrier %s\nFrom %s\nTo %s\n%d / %d m from source · %d outbound shifts · %d return shifts"%[str(job.id),_status_text(state),_resource_name(str(job.get("resource",""))),int(job.get("units",0)),str(job.get("vehicle_id","")),_endpoint_name(str(job.get("source",""))),_endpoint_name(str(job.get("destination",""))),moved,travel,int(job.get("outbound_steps",0)),int(job.get("return_steps",0))]
+	match state:
+		"queued":job_details.text+="\nCargo still reserved at source; cancellation unlocks it."
+		"outbound":job_details.text+="\nCargo currently in transit. Cancellation requests a real return journey."
+		"returning":job_details.text+="\nReturning cargo toward the original source; await a completed return."
+		"delivered":job_details.text+="\nDelivery completed on day %d. Existing owned lot arrived at destination."%int(job.get("resolved_day",-1))
+		"cancelled":job_details.text+="\nCancelled on day %d. Owned cargo remained at or returned to source."%int(job.get("resolved_day",-1))
+	cancel_job_button.disabled=not panel_ready or not dispatch.is_valid() or state not in ["queued","outbound"] or not _endpoint_near(str(job.get("source","")))
+	cancel_job_button.text="Request return journey" if state=="outbound" else "Cancel queued cargo"
+
+func _feedback(text_value:String,ok:bool=false)->void:
+	result_label.text=text_value;result_label.visible=not text_value.is_empty();result_label.add_theme_color_override("font_color",ThemeUI.CITY_GOOD if ok else ThemeUI.CITY_WARN)
+
+func _submit(command:Dictionary)->void:
+	if not panel_ready or _busy or not dispatch.is_valid():return
+	_busy=true
+	var result:Variant=dispatch.call(command.duplicate(true))
+	_busy=false
+	if result is Dictionary:
+		var accepted:=bool(result.get("ok",false))
+		var message:=str(result.get("reason","Request accepted by the owner; wait for elapsed work and actual stock changes." if accepted else "Request declined by the owner."))
+		_feedback(message,accepted)
+	else:_feedback("No command result; refresh and inspect the actual owner state.")
+	refresh(true)
+
+func _assemble()->void:
+	if assemble_button.disabled:return
+	var command:=_assembly_command();var fresh:=_read_quote(command)
+	if fresh!=_assembly_quote or not bool(fresh.get("ok",false)):
+		_review_assembly();_feedback("Assembly conditions changed. Review the new quote before confirming again.");return
+	_submit({"api":1,"action":"haul_assemble","depot":command.depot,"type":command.type,"serial":int(fresh.next_serial)})
+
+func _request()->void:
+	if request_button.disabled:return
+	var command:=_haul_command();var fresh:=_read_quote(command)
+	if fresh!=_request_quote or not bool(fresh.get("ok",false)):
+		_review_request();_feedback("Cargo conditions changed. Review the new quote before confirming again.");return
+	_submit({"api":1,"action":"haul_request","source":command.source,"destination":command.destination,"lot_id":command.lot_id,"vehicle_id":command.vehicle_id,"serial":int(fresh.next_serial)})
+
+func _cancel_assembly()->void:
+	if cancel_assembly_button.disabled:return
+	_submit({"api":1,"action":"haul_cancel_assembly","vehicle_id":_id(carrier_picker)})
+
+func _cancel_job()->void:
+	if cancel_job_button.disabled:return
+	_submit({"api":1,"action":"haul_cancel","job_id":_id(job_picker)})

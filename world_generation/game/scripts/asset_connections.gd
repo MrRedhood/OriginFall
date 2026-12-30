@@ -6,8 +6,9 @@ const PATH:="res://game/data/asset_connections.json"
 const MAX_BYTES:=512000
 const MAX_IDS:=20000
 const Nonbuilding=preload("res://game/scripts/city_nonbuilding_assets.gd")
+const HaulCatalog=preload("res://game/scripts/city_haul_catalog.gd")
 const Crops=preload("res://game/scripts/city_crop_farms.gd")
-const KINDS:={"build":"Build blueprint","living":"Living / cultivation","stock":"Inventory-linked","reference":"Reference only"}
+const KINDS:={"build":"Build blueprint","living":"Living / cultivation","stock":"Inventory-linked","reference":"Reference only","transport":"Working carriers"}
 var _rows:Dictionary={}
 var _loaded:=false
 var _expected:=0
@@ -60,7 +61,7 @@ func load_index(reference_rows:Array)->bool:
 	var checked:Dictionary={}
 	for entry in reference_rows:
 		var id:String=str(entry[0]);var row:Variant=raw.rows.get(id)
-		if checked.has(id) or not row is Array or row.size()!=3 or not row[0] is Array or row[0].size()>32 or not (row[1] is int or row[1] is float) or float(row[1])!=floorf(float(row[1])) or int(row[1])< -1 or int(row[1])>8 or row[2] not in ["","fauna_spawn","fauna_life","citizen","natural_visual","vehicle_visual"]:return false
+		if checked.has(id) or not row is Array or row.size()!=3 or not row[0] is Array or row[0].size()>32 or not (row[1] is int or row[1] is float) or float(row[1])!=floorf(float(row[1])) or int(row[1])< -1 or int(row[1])>9 or row[2] not in ["","fauna_spawn","fauna_life","citizen","natural_visual","vehicle_visual"]:return false
 		var exact:Array[String]=[]
 		for resource in row[0]:
 			if not resource is String or resource.is_empty() or resource in exact:return false
@@ -76,6 +77,7 @@ func _virtual()->bool:
 
 func kind(id:String)->String:
 	if _buildings.has(id):return "build"
+	if id in HaulCatalog.VEHICLES and _buildings.has(HaulCatalog.LOADING) and _virtual():return "transport"
 	var row:Array=_rows.get(id,[])
 	if row.is_empty():return "reference"
 	var core:String=row[2]
@@ -91,7 +93,7 @@ func kind(id:String)->String:
 
 func counts()->Dictionary:
 	if not _counts_cache.is_empty():return _counts_cache.duplicate()
-	var out:Dictionary={"build":0,"living":0,"stock":0,"reference":0}
+	var out:Dictionary={"build":0,"living":0,"stock":0,"reference":0,"transport":0}
 	for id in _rows:out[kind(str(id))]+=1
 	_counts_cache=out
 	return out.duplicate()
@@ -119,6 +121,8 @@ func details(id:String,profile:Dictionary)->Dictionary:
 				reason="Mobile citizen appearance eligible for an actual matching species, sex and age. This is not a citizen identity or spawn command."
 			else:
 				reason="Eligible procedural plant representation for the current flora revision; actual habitat, climate and finite growth determine presence and harvest."
+		"transport":
+			reason="Actual paid and staffed local cargo carrier. Assemble at an operating loading depot; transport reserves an owned lot, takes travel work, and never grants stock."
 		"stock":
 			reason="Exact canonical inventory identity. Use actual stock or recipe navigation; source availability, prerequisites and ownership still apply."
 		_:

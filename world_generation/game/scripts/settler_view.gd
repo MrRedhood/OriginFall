@@ -33,6 +33,7 @@ var _paused:=false
 var _arriving:Dictionary={}
 var _entering:Dictionary={}
 var _arrival_world
+var _arrival_started_camp_id:=0
 var _arrival_point:Array=[]
 var _v1_enabled:=false
 var _v1_people:Array=[]
@@ -335,13 +336,18 @@ func preview_fire(at:Vector3,valid:bool,zoom:float)->void:
 # An opening walk is presentation only. Never replay it after loading a
 # checkpoint, returning from far zoom, or switching to a different anchor.
 func begin_arrival(w,camp,owner,focus:Vector3,zoom:float)->void:
+	if camp==null or camp.get_instance_id()==_arrival_started_camp_id:return
 	refresh(w,camp,owner,focus,zoom,false)
+	# Exactly once for a real camp object. Resetting render actors because
+	# ages, deaths, zoom or origin changed cannot replay the introduction.
+	if _camp_id!=camp.get_instance_id():return
+	_arrival_started_camp_id=_camp_id
 	_arrival_world=w
 	_arrival_point=camp.point
 	for i in _queue:_entering[i]=true
 
 func _start_walk(index:int,actor:Node3D,clips:Dictionary)->void:
-	if not _entering.erase(index) or not clips.has("walk"):return
+	if not _entering.erase(index) or _paused or not clips.has("walk"):return
 	# Build one short approach per spawned actor, inside the surveyed area.
 	# Skip the walk if either sample crosses the shoreline or a steep ledge.
 	var angle:=float(index)*2.39996323
@@ -374,7 +380,17 @@ func _advance_walks(delta:float)->void:
 
 func _end_arrival()->void:
 	for index in _arriving:
-		actors[index].get_node("CitizenMotion").play(_arriving[index].idle)
+		var actor:Node3D=actors.get(index)
+		if not is_instance_valid(actor):continue
+		# The approach walk is only presentation; settle the actual committed
+		# target, not a frozen halfway transform, when this introduction ends.
+		if index>=0 and index<_targets.size():
+			actor.position=_targets[index].pos
+			actor.rotation.y=_targets[index].angle
+		var player:AnimationPlayer=actor.get_node_or_null("CitizenMotion")
+		if player!=null:
+			player.play(str(_arriving[index].idle))
+			player.speed_scale=0.0 if _paused else 1.0
 	_arriving.clear()
 	_entering.clear()
 	_arrival_world=null
@@ -463,6 +479,10 @@ func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:V
 		_end_arrival();_working_ids=working_ids.duplicate()
 		_locate(w,camp,sites,people,working_ids)
 	_paused=paused
+	# Explicit pause freezes ordinary animations, but an unfinished cosmetic
+	# introduction has no simulation time/stock authority and must not
+	# leave the settled population visually stuck outside its actual camp.
+	if _paused and (not _arriving.is_empty() or not _entering.is_empty()):_end_arrival()
 	fire.visible=fire.position.distance_to(focus)<LIMIT_M*2
 	firelight.visible=zoom<90 and fire.position.distance_squared_to(focus)<90.0*90.0
 	_queue.clear()

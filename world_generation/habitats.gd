@@ -218,6 +218,66 @@ const RAW_STOCK_RULES_REV6=[
 const RAW_STOCK_DENSITY:=.08
 const RAW_STOCK_DENSITY_SALT:=441
 const RAW_STOCK_PICK_SALT:=442
+## V2-only revision 9 fills formerly empty dry terrestrial cells. Exact
+## archived authored species and existing lifecycle profiles; these are
+## conservative game habitat envelopes, not taxonomical measurements.
+## [id, provinces, biomes, soil, temp min/max, moisture min/max, altitude
+## max, winter minimum, fertility min, freshwater distance max, coast
+## distance max]. Zero distance bound means no special proximity gate.
+const EXPANSION_RULES_REV9=[
+	[23,[4,5,23],[1,5],["seasonal loam","humid weathered soil","alluvial loam"],19.0,35.0,.37,.88,1400.0,2.0,.30,0.0,0.0], # Guava
+	[48,[23],[2,4,11],["alluvial loam"],5.0,24.0,.46,.94,1700.0,-12.0,.30,12.0,0.0], # Watercress on dry wet bank
+	[50,[1,4,6,23],[2,4,5],["loam","seasonal loam","forest loam","alluvial loam"],10.0,34.0,.24,.72,1600.0,-8.0,.24,0.0,0.0], # Purslane
+	[51,[1,6,23],[2,4],["loam","forest loam","alluvial loam"],5.0,27.0,.28,.81,2000.0,-20.0,.24,0.0,0.0], # Lambsquarters
+	[166,[4,6],[2,5],["seasonal loam","forest loam"],12.0,25.0,.23,.64,950.0,-8.0,.26,0.0,0.0], # Cork oak
+	[170,[4,5],[1,5],["seasonal loam","humid weathered soil"],18.0,34.0,.24,.70,1200.0,0.0,.28,0.0,0.0], # Sandalwood
+	[194,[6,7],[2,3],["forest loam","acidic forest soil"],8.0,22.0,.55,.90,1000.0,-12.0,.35,0.0,20000.0], # Coastal redwood, not beach
+	[197,[23],[2,3,4,11],["alluvial loam"],0.0,25.0,.42,.88,1700.0,-32.0,.30,96.0,0.0], # Wetland alder
+	[198,[6,7],[2,3],["forest loam","acidic forest soil"],-4.0,21.0,.35,.83,2100.0,-40.0,.25,0.0,0.0], # Aspen
+	[202,[4,5],[1,5],["seasonal loam","humid weathered soil"],19.0,36.0,.20,.64,1200.0,2.0,.24,0.0,0.0] # Neem, dry tropical tree
+]
+const EXPANSION_DENSITY:=.09
+const EXPANSION_DENSITY_SALT:=445
+const EXPANSION_PICK_SALT:=446
+const V2_COMPAT_RADIUS:=892062058.0763855
+const V2_HALF_M:=750000.0
+static func expansion_number(number:int)->bool:
+	for row in EXPANSION_RULES_REV9:
+		if int(row[0])==number:return true
+	return false
+
+static func expansion_winter_min(number:int)->float:
+	for row in EXPANSION_RULES_REV9:
+		if int(row[0])==number:return float(row[9])
+	return INF
+
+func expansion_flora_eligible(sample:Dictionary,latitude:float)->Array[int]:
+	var allowed:Array[int]=[]
+	if sample.get("water")!="none" or bool(sample.get("fictional_terrain",true)) or sample.get("salinity")!="none":return allowed
+	var ch=sample.get("climate")
+	if not ch is Dictionary:return allowed
+	for v in [ch.get("annual_temperature_c"),sample.get("moisture"),sample.get("height"),sample.get("soil_fertility")]:
+		if not (v is int or v is float) or not is_finite(float(v)):return allowed
+	# Exact V2 climate envelope: compatibility latitude is local metres,
+	# not a real spherical latitude. Annual minimum includes actual seasonal
+	# amplitude and the existing maximum ±3C weather perturbation.
+	var z:=V2_HALF_M-latitude*V2_COMPAT_RADIUS
+	if not is_finite(z) or z<0.0 or z>=2.0*V2_HALF_M:return allowed
+	var t:=float(ch.annual_temperature_c);var wet:=float(sample.moisture);var h:=float(sample.height);var fertility:=float(sample.soil_fertility)
+	var winter:=t-(5.0+15.0*(1.0-z/(2.0*V2_HALF_M)))-3.0
+	if wet<0 or wet>1 or h<0 or fertility<0 or fertility>1:return allowed
+	for r in EXPANSION_RULES_REV9:
+		if int(sample.get("landform_id",-1)) not in r[1] or int(sample.get("biome",-1)) not in r[2] or str(sample.get("soil_type","")) not in r[3]:continue
+		if t<r[4] or t>r[5] or wet<r[6] or wet>r[7] or h>r[8] or winter<r[9] or fertility<r[10]:continue
+		if float(r[11])>0.0:
+			var water_distance:=float(sample.get("freshwater_distance_m",INF))
+			if not is_finite(water_distance) or water_distance<0.0 or water_distance>float(r[11]):continue
+		if float(r[12])>0.0:
+			var coast_distance:=float(sample.get("coast_distance_m",INF))
+			if not is_finite(coast_distance) or coast_distance<0.0 or coast_distance>float(r[12]):continue
+		allowed.append(int(r[0]))
+	return allowed
+
 const GatherBindingContract=preload("res://game/scripts/gather_binding_catalog.gd")
 
 ## Revision 7: only original floating freshwater mats. Existing opaque
@@ -354,6 +414,8 @@ static func seed_stock_season_eligible(number:int,sample:Dictionary)->bool:
 	return false
 
 static func supplemental_contract(revision:int=1)->String:
+	if revision==9:
+		return JSON.stringify({"revision":9,"algorithm":"v2_revision8_empty_16m_grid_v1","parent_contract":supplemental_contract(8),"added_rules":EXPANSION_RULES_REV9,"density":EXPANSION_DENSITY,"density_salt":EXPANSION_DENSITY_SALT,"pick_salt":EXPANSION_PICK_SALT,"winter_policy":"v2_exact_annual_amplitude_and_weather_envelope_v1","admission":"legacy_then_all_prior_then_expansion","gather_rev8_digest":GatherBindingContract.REV8_BINDING_DIGEST,"gather_rev9_sha256":GatherBindingContract.REV9_SHA256},"",true,true).sha256_text()
 	if revision==8:
 		return JSON.stringify({"revision":8,"algorithm":"revision7_identical_geography_additive_seed_lanes_v1","parent_contract":supplemental_contract(7),"seed_rules":SEED_STOCK_RULES_REV8,"allowed_seasons":SEED_STOCK_SEASONS,"min_daylight":SEED_STOCK_MIN_DAYLIGHT,"stock_policy":"existing_finite_mature_seed_bank_separate_leaf_organs_v1","gather_rev7_digest":GatherBindingContract.REV7_BINDING_DIGEST,"gather_rev8_sha256":GatherBindingContract.REV8_SHA256},"",true,true).sha256_text()
 
@@ -375,6 +437,10 @@ static func supplemental_contract(revision:int=1)->String:
 	return JSON.stringify({"revision":1,"algorithm":"legacy_empty_16m_grid_v1","rules":SUPPLEMENTAL_FLORA_RULES,"density":SUPPLEMENTAL_DENSITY,"density_salt":SUPPLEMENTAL_DENSITY_SALT,"pick_salt":SUPPLEMENTAL_PICK_SALT},"",true,true).sha256_text()
 
 func supplemental_flora_eligible(sample:Dictionary,latitude:float,revision:int=1)->Array[int]:
+	if revision==9:
+		var prior:=supplemental_flora_eligible(sample,latitude,8)
+		prior.append_array(expansion_flora_eligible(sample,latitude))
+		return prior
 	if revision==8:return supplemental_flora_eligible(sample,latitude,7)
 	if revision==7:
 		var prior:=supplemental_flora_eligible(sample,latitude,6)

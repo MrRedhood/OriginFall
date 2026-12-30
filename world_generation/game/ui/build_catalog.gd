@@ -22,6 +22,7 @@ const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
 const ExtraHousing=preload("res://game/scripts/city_housing_expansion.gd")
 const CivicVariants=preload("res://game/scripts/city_civic_variant_catalog.gd")
 const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
+const HaulCatalog=preload("res://game/scripts/city_haul_catalog.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
@@ -289,7 +290,7 @@ func _read_exteriors()->void:
 	var checked:Array=[]
 	for i in range(1,records.size()):
 		var r:Variant=records[i]
-		if r is Array and r.size()==4 and (Plots.is_plot(str(r[0])) or SafetyBuildings.has(str(r[0])) or TrainingBuildings.has(str(r[0])) or StorageBuildings.has(str(r[0])) or Industry.has(str(r[0])) or ExtraHousing.has(str(r[0])) or CivicVariants.has(str(r[0])) or SpecialStorage.has(str(r[0]))) and workshop._authority.tile_placement_enabled():continue
+		if r is Array and r.size()==4 and (Plots.is_plot(str(r[0])) or SafetyBuildings.has(str(r[0])) or TrainingBuildings.has(str(r[0])) or StorageBuildings.has(str(r[0])) or Industry.has(str(r[0])) or ExtraHousing.has(str(r[0])) or CivicVariants.has(str(r[0])) or SpecialStorage.has(str(r[0])) or HaulCatalog.has(str(r[0]))) and workshop._authority.tile_placement_enabled():continue
 		if not r is Array or r.size()!=4 or not r[0] is String or not r[1] is String or not r[2] is String or not r[3] is String:return
 		checked.append({"id":r[0],"name":r[1],"gallery_group":r[2],"era":r[3],"cell":i,
 			"keywords":("%s %s %s %s"%r).to_lower()})
@@ -303,7 +304,7 @@ func open()->void:
 		exteriors.clear()
 		var active:Array=[]
 		for d in entries:
-			if Plots.is_plot(str(d.id)) or SafetyBuildings.has(str(d.id)) or TrainingBuildings.has(str(d.id)) or StorageBuildings.has(str(d.id)) or Industry.has(str(d.id)) or ExtraHousing.has(str(d.id)) or CivicVariants.has(str(d.id)) or SpecialStorage.has(str(d.id)):active.append(d);continue
+			if Plots.is_plot(str(d.id)) or SafetyBuildings.has(str(d.id)) or TrainingBuildings.has(str(d.id)) or StorageBuildings.has(str(d.id)) or Industry.has(str(d.id)) or ExtraHousing.has(str(d.id)) or CivicVariants.has(str(d.id)) or SpecialStorage.has(str(d.id)) or HaulCatalog.has(str(d.id)):active.append(d);continue
 			if not _v1_rows.has(d.id):continue
 			var row:Dictionary=_v1_rows[d.id]
 			# Manifest metadata augments presentation only. Costs and site
@@ -312,7 +313,7 @@ func open()->void:
 			d["v1_biome"]=row.biome if row.get("biome") is String else "";d["v1_archetype"]=str(row.archetype_id)
 			active.append(d)
 		entries=active
-		if _v1_error.is_empty() and entries.size()-((Plots.IDS.size()+SafetyBuildings.IDS.size()+TrainingBuildings.IDS.size()+1+Industry.ROWS.size()+ExtraHousing.IDS.size()+CivicVariants.IDS.size()+SpecialStorage.IDS.size()) if workshop._authority.has_method("tile_placement_enabled") and workshop._authority.tile_placement_enabled() else 0)!=_v1_rows.size():_v1_error="Some V1 definitions are unavailable in this world"
+		if _v1_error.is_empty() and entries.size()-((Plots.IDS.size()+SafetyBuildings.IDS.size()+TrainingBuildings.IDS.size()+1+Industry.ROWS.size()+ExtraHousing.IDS.size()+CivicVariants.IDS.size()+CivicVariants.LEISURE_IDS.size()+SpecialStorage.IDS.size()+HaulCatalog.IDS.size()) if workshop._authority.has_method("tile_placement_enabled") and workshop._authority.tile_placement_enabled() else 0)!=_v1_rows.size():_v1_error="Some V1 definitions are unavailable in this world"
 	else:
 		if workshop._ctx().get("research_enabled",false):exteriors.clear()
 		else:_read_exteriors()

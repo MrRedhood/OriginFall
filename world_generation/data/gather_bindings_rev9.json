@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "minimum_flora_revision": 9,
+  "parent_binding_digest": "de4a70c9699149fd8fab6e76aa5b12e7980c8c676359f897afe5299d55603a34",
+  "profiles": {
+    "PLT-000051": {
+      "name": "Lambsquarters",
+      "lanes": {
+        "edible": "lambsquarters"
+      },
+      "evidence": {
+        "edible": "Exact prior resource ID and finite established mature leaf biomass"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000166": {
+      "name": "Cork oak",
+      "lanes": {
+        "edible": "cork_oak_acorn"
+      },
+      "evidence": {
+        "edible": "Existing exact species-specific raw acorn resource; mature fruit/seed-bearing biomass only, not cork stripping or prepared food"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000197": {
+      "name": "Alder",
+      "lanes": {
+        "wood": "alder_log"
+      },
+      "evidence": {
+        "wood": "Exact species-specific existing timber resource and mature wood profile"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000198": {
+      "name": "Aspen",
+      "lanes": {
+        "wood": "aspen_log"
+      },
+      "evidence": {
+        "wood": "Exact species-specific existing timber resource and mature wood profile"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    },
+    "PLT-000202": {
+      "name": "Neem",
+      "lanes": {
+        "wood": "neem_tree_log"
+      },
+      "evidence": {
+        "wood": "Exact species-specific existing timber resource and mature wood profile"
+      },
+      "source_document": "docs/ecology/botany/originfall_plants_trees_crops_ecology_master_catalog_001_PLT_000001_000293.md.gz"
+    }
+  }
+}

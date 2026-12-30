@@ -75,6 +75,7 @@ func _family(name:String,role:String,tech:String="")->String:
 		if s.contains(word):return "food"
 	for word in ["medicine","medical","herbal","health","clinic","hospital","pharma"]: 
 		if s.contains(word):return "medicine"
+	if role=="civic" and s.contains("theatre"):return "civic"
 	for word in ["electric","energy","power","fuel","heat"]:
 		if s.contains(word):return "energy"
 	if role=="civic" or s.contains("school") or s.contains("research") or s.contains("science"):return "civic"

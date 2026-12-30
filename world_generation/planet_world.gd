@@ -25,6 +25,7 @@ const FLORA_FOREST_STOCK:=5
 const FLORA_RAW_STOCK:=6
 const FLORA_FLOATING_STOCK:=7
 const FLORA_SEED_STOCK:=8
+const FLORA_WILD_EXPANSION:=9 # opt-in new virtual V2 worlds only
 const FLORA_CURRENT:=FLORA_SEED_STOCK
 const SUPPLEMENTAL_GEOGRAPHY_SCHEMA:=2
 var _flora_revision:=FLORA_LEGACY
@@ -32,7 +33,7 @@ var _flora_revision:=FLORA_LEGACY
 func flora_revision()->int:return _flora_revision
 
 static func flora_contract(revision:int)->String:
-	return HabitatRules.supplemental_contract(revision) if revision in [FLORA_SUPPLEMENTAL,FLORA_WOODLAND,FLORA_REGIONAL_TREES,FLORA_WILD_STOCK,FLORA_FOREST_STOCK,FLORA_RAW_STOCK,FLORA_FLOATING_STOCK,FLORA_SEED_STOCK] else ""
+	return HabitatRules.supplemental_contract(revision) if revision in [FLORA_SUPPLEMENTAL,FLORA_WOODLAND,FLORA_REGIONAL_TREES,FLORA_WILD_STOCK,FLORA_FOREST_STOCK,FLORA_RAW_STOCK,FLORA_FLOATING_STOCK,FLORA_SEED_STOCK,FLORA_WILD_EXPANSION] else ""
 
 ## Missing metadata denotes the historical revision 0. New revision metadata
 ## must be exact; unknown versions/contracts are never silently accepted.
@@ -40,12 +41,13 @@ static func saved_flora_revision(data:Dictionary,seed:int)->int:
 	if not data.has("flora_revision") and not data.has("flora_contract"):return FLORA_LEGACY
 	var value=data.get("flora_revision")
 	if typeof(value)!=TYPE_INT and typeof(value)!=TYPE_FLOAT:return -1
-	if value!=FLORA_SUPPLEMENTAL and value!=FLORA_WOODLAND and value!=FLORA_REGIONAL_TREES and value!=FLORA_WILD_STOCK and value!=FLORA_FOREST_STOCK and value!=FLORA_RAW_STOCK and value!=FLORA_FLOATING_STOCK and value!=FLORA_SEED_STOCK:return -1
+	if value!=FLORA_SUPPLEMENTAL and value!=FLORA_WOODLAND and value!=FLORA_REGIONAL_TREES and value!=FLORA_WILD_STOCK and value!=FLORA_FOREST_STOCK and value!=FLORA_RAW_STOCK and value!=FLORA_FLOATING_STOCK and value!=FLORA_SEED_STOCK and value!=FLORA_WILD_EXPANSION:return -1
 	# The archived sphere's special reference seed must remain revision 0.
 	# New virtual worlds have their own exact geography contract, even when
 	# the user chooses the same numerical RNG seed.
 	var virtual_atlas:=("originfall.virtual_square.v1:%s"%str(seed)).sha256_text()
 	var virtual_atlas_v2:=("originfall.virtual_square.v2:%s"%str(seed)).sha256_text()
+	if value==FLORA_WILD_EXPANSION and data.get("atlas")!=virtual_atlas_v2:return -1
 	if (seed==SEED and data.get("atlas") not in [virtual_atlas,virtual_atlas_v2]) or data.get("flora_contract")!=flora_contract(int(value)):return -1
 	return int(value)
 
@@ -403,11 +405,17 @@ func natural_plant_number(row:int,col:int,f:Dictionary,lat:float)->int:
 			var pick:=mini(forest.size()-1,int(plant_noise(row,col,0,HabitatRules.FOREST_STOCK_PICK_SALT)*forest.size()))
 			return -forest[pick]
 	# Rev6 never replaces any earlier actual source identity.
-	if _flora_revision<FLORA_RAW_STOCK or plant_noise(row,col,0,HabitatRules.RAW_STOCK_DENSITY_SALT)>HabitatRules.RAW_STOCK_DENSITY:return 0
-	var raw:Array[int]=habitat.raw_stock_flora_eligible(f,lat)
-	if raw.is_empty():return 0
-	var pick:=mini(raw.size()-1,int(plant_noise(row,col,0,HabitatRules.RAW_STOCK_PICK_SALT)*raw.size()))
-	return -raw[pick]
+	if _flora_revision>=FLORA_RAW_STOCK and plant_noise(row,col,0,HabitatRules.RAW_STOCK_DENSITY_SALT)<=HabitatRules.RAW_STOCK_DENSITY:
+		var raw:Array[int]=habitat.raw_stock_flora_eligible(f,lat)
+		if not raw.is_empty():
+			var pick:=mini(raw.size()-1,int(plant_noise(row,col,0,HabitatRules.RAW_STOCK_PICK_SALT)*raw.size()))
+			return -raw[pick]
+	if _flora_revision>=FLORA_WILD_EXPANSION and plant_noise(row,col,0,HabitatRules.EXPANSION_DENSITY_SALT)<=HabitatRules.EXPANSION_DENSITY:
+		var extra:Array[int]=habitat.expansion_flora_eligible(f,lat)
+		if not extra.is_empty():
+			var pick:=mini(extra.size()-1,int(plant_noise(row,col,0,HabitatRules.EXPANSION_PICK_SALT)*extra.size()))
+			return -extra[pick]
+	return 0
 
 func natural_instances(chunk:Vector2i,day:int=0,only_floating:bool=false)->Array[Dictionary]:
 	# Globally stable 16m latitude-row grid, longitude spacing adjusted by
@@ -447,6 +455,7 @@ func natural_instances(chunk:Vector2i,day:int=0,only_floating:bool=false)->Array
 				if _flora_revision>=FLORA_WILD_STOCK and HabitatRules.wild_stock_number(absi(choice)):plant["supplemental_revision"]=FLORA_WILD_STOCK
 				if _flora_revision>=FLORA_FOREST_STOCK and HabitatRules.forest_stock_number(absi(choice)):plant["supplemental_revision"]=FLORA_FOREST_STOCK
 				if _flora_revision>=FLORA_RAW_STOCK and HabitatRules.raw_stock_number(absi(choice)):plant["supplemental_revision"]=FLORA_RAW_STOCK
+				if _flora_revision>=FLORA_WILD_EXPANSION and HabitatRules.expansion_number(absi(choice)):plant["supplemental_revision"]=FLORA_WILD_EXPANSION
 				if _flora_revision>=FLORA_FLOATING_STOCK and HabitatRules.floating_stock_number(absi(choice)):
 					plant["supplemental_revision"]=FLORA_FLOATING_STOCK
 					plant["floating_stock"]=true

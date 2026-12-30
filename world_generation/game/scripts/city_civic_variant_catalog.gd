@@ -40,9 +40,15 @@ const ROWS:={
 	"BLD-000926":["Mechanics Applied Research Laboratory","PBL-000039","Industrial","institute","intermediate","education_university",0,0,"lab_mechanics",Vector3(30.000,24.000,5.080),"applied_research_laboratories_093",[]],
 	"BLD-000927":["Chemistry Applied Research Laboratory","PBL-000039","Industrial","institute","intermediate","education_university",0,0,"lab_chemistry",Vector3(31.000,24.000,5.705),"applied_research_laboratories_093",[]],
 	"PBL-000046":["Technical College Campus","PBL-000039","Industrial","school","university","education_university",8,0,"college_technical",Vector3(18.300,14.300,8.120),"priority_civic_003",[]],
-	"PBL-000047":["University Research Campus","PBL-000039","Industrial","school","university","education_university",8,0,"college_research",Vector3(20.300,16.300,7.647),"priority_civic_003",[]]
+	"PBL-000047":["University Research Campus","PBL-000039","Industrial","school","university","education_university",8,0,"college_research",Vector3(20.300,16.300,7.647),"priority_civic_003",[]],
+	"PBL-000044":["Council gathering shelter","BLD-000116","Stone Age","leisure","meeting","",6,0,"meeting",Vector3(8.300,8.300,3.692),"priority_civic_003",[]],
+	"BLD-007006":["Craft exhibition pavilion","PBL-000045","Classical","leisure","exhibition","family_5_civic",10,0,"exhibition",Vector3(11.900,10.700,3.940),"legacy_exterior_buildings_004",[]],
+	"BLD-007011":["Village open-air theatre","PBL-000045","Classical","leisure","theatre","family_5_civic",12,0,"theatre",Vector3(13.000,12.100,3.700),"legacy_exterior_buildings_004",[]],
+	"BLD-003066":["Public library","PBL-000039","Modern","leisure","library","family_8_civic",12,0,"library",Vector3(18.000,14.000,4.940),"late_era_exterior_buildings_004",[]],
+	"BLD-007026":["Open civic sports arena","PBL-000039","Modern","leisure","sports","family_8_civic",16,0,"sports",Vector3(18.400,14.800,4.660),"legacy_exterior_buildings_004",[]]
 }
 const IDS:=["BLD-000022","BLD-000079","BLD-000541","BLD-000542","BLD-000543","BLD-000544","BLD-000545","BLD-000546","BLD-000547","BLD-000548","BLD-000549","BLD-000550","BLD-000801","BLD-000811","BLD-000851","BLD-000852","BLD-000871","BLD-000872","BLD-000881","BLD-000882","BLD-000921","BLD-000922","BLD-000923","BLD-000924","BLD-000925","BLD-000926","BLD-000927","PBL-000046","PBL-000047"]
+const LEISURE_IDS:=["PBL-000044","BLD-007006","BLD-007011","BLD-003066","BLD-007026"]
 static var _base:Dictionary={}
 static var _definitions:Dictionary={}
 static var _meshes:Dictionary={}
@@ -54,6 +60,8 @@ static func tier(id:String)->String:return str(ROWS[id][4]) if has(id) else ""
 static func gate(id:String)->String:return str(ROWS[id][5]) if has(id) else ""
 static func school_tier(id:String)->String:return tier(id) if kind(id)=="school" else ""
 static func institute_bonus(id:String)->int:return (3 if tier(id)=="basic" else 10) if kind(id)=="institute" else 0
+static func is_leisure(id:String)->bool:return kind(id)=="leisure"
+static func leisure_relief(id:String)->int:return (1 if tier(id)=="meeting" else 2) if is_leisure(id) else 0
 static func is_clinic(id:String)->bool:return kind(id)=="clinic"
 static func is_storage(id:String)->bool:return kind(id)=="storage"
 static func storage_capacity(id:String)->int:return int(ROWS[id][6]) if is_storage(id) else 0
@@ -93,10 +101,14 @@ static func definition(id:String)->Dictionary:
 		d.techs=["stone_tools"]
 		d.stages=[{"name":"Pit base and sealed clay lining","labor_hours":36,"materials":{"alluvial_clay":12,"river_gravel":8}},{"name":"Dry cover and supports","labor_hours":24,"materials":{"oak_branch":6,"willow_twig":4}}]
 		d.maintenance={"alluvial_clay":2,"oak_branch":2}
+	elif id=="PBL-000044":
+		d.site_rule="drained"
+		d.stages=[{"name":"Drain and mark communal clearing","labor_hours":12,"materials":{"river_pebble":10}},{"name":"Timber posts and roof frame","labor_hours":24,"materials":{"oak_branch":18,"willow_twig":8}},{"name":"Leaf roof and fiber ties","labor_hours":24,"materials":{"oak_leaf":12,"common_reed_fiber":3}}]
+		d.maintenance={"oak_leaf":2,"willow_twig":2}
 	elif r[1]=="BLD-000116":
 		d.site_rule="drained"
 		d.stages[2].name="Roof and simple furnishings"
-	elif kind(id)=="school" or kind(id)=="institute":
+	elif kind(id) in ["school","institute","leisure"]:
 		for i in d.stages.size():
 			d.stages[i].name=["Foundation and drainage","Building envelope","Roof and learning furnishings"][mini(i,2)]
 	d["procedural_civic_variant"]=true
@@ -107,17 +119,20 @@ static func definition(id:String)->Dictionary:
 		"storage":d.notes="Finite local storage of owned "+("dry edible grain and food" if tier(id)=="dry-food" else "the specified crop stock")+". Deposits reserve exact shared inventory; retrieval releases the same receipt. No spoilage, refrigeration, automatic transport or resource grant."
 		"clinic":d.notes="Up to four supportive wellbeing visits per willing named staff shift, consuming one owned plantain leaf per visit. No disease diagnosis, clinical treatment, birth service or mortality change."
 		"school":d.notes="Actual "+tier(id)+" education attendance and graduation with voluntary named teaching staff and local seats. Shares one research clock for the entire tier; no specialized credential, boarding or automatic skill unlock."
+		"leisure":d.notes="Bounded voluntary communal leisure visits at a completed local building. Modest wellbeing relief only; no politics, credentials, research output, or paid attendance. Actual capacity and citizen availability apply."
 		"institute":d.notes="Operational institute gives up to "+str(institute_bonus(id))+"% acceleration of the existing active education research-point clocks. Strongest institute applies once; no field-specific scientific experiment, researcher profession, or independent point grant."
 	_definitions[id]=d
 	return d.duplicate(true)
 
-static func expand(base:Dictionary)->Dictionary:
+static func expand(base:Dictionary)->Dictionary:return _expand(base,IDS)
+static func expand_leisure(base:Dictionary)->Dictionary:return _expand(base,LEISURE_IDS)
+static func _expand(base:Dictionary,ids:Array)->Dictionary:
 	if not base.get("records") is Array or base.records.is_empty():return {}
 	var result:=base.duplicate(true);var present:Dictionary={}
 	for row in result.records:present[str(row.id)]=true
 	var prefixes:Array=result.get("compatible_prefix_counts",[])
 	prefixes.append(result.records.size());result.compatible_prefix_counts=prefixes
-	for id in IDS:
+	for id in ids:
 		if present.has(id):return {}
 		var d:=definition(id)
 		if d.is_empty():return {}
@@ -127,8 +142,9 @@ static func expand(base:Dictionary)->Dictionary:
 static func profile(id:String)->Dictionary:
 	var d:=definition(id)
 	if d.is_empty():return {}
-	var r:Array=ROWS[id];var category:=str({"storage":"Stores","school":"Education","clinic":"Medical","institute":"Research"}[kind(id)])
+	var r:Array=ROWS[id];var category:=str({"storage":"Stores","school":"Education","clinic":"Medical","institute":"Research","leisure":"Services"}[kind(id)])
 	var usage:String=d.notes
+	if is_leisure(id):usage+=" Up to %d visits per day; relief %d."%[d.capacity,leisure_relief(id)]
 	if is_storage(id):usage+=" Capacity %d units; up to %d units per lot."%[storage_capacity(id),storage_lot(id)]
 	if tier(id)=="specific" and is_storage(id):usage+=" Accepted stock: "+", ".join(storage_resources(id))+"."
 	return {"name":d.name,"category":category,"description":"%s · %.3f × %.3f m measured original R0 footprint."%[d.name,d.width_m,d.depth_m],"use":usage,"find":"Use a verified suitable "+str(d.site_rule)+" site with the full exterior footprint available.","acquire":"Meet the building era and research requirements, reserve real construction materials and use willing workers. "+("No separate technology-point unlock." if gate(id).is_empty() else "Research gate: "+gate(id)+".") ,"status":"Implemented existing bounded service with compact strategy exterior; original authored GLB/Blender art remains archived and is not loaded.","era":d.era,"source":d.source}
@@ -137,6 +153,7 @@ static func _palette(id:String)->Array:
 	match kind(id):
 		"clinic":return [Color("#d6cbb5"),Color("#506e61"),Color("#a6a380")]
 		"school":return [Color("#b69f81"),Color("#705743"),Color("#c5a46b")]
+		"leisure":return [Color("#bcb09b"),Color("#66795f"),Color("#b69b60")]
 		"institute":return [Color("#b2bab8"),Color("#455d68"),Color("#829b9c")]
 		_:return [Color("#a89069"),Color("#745e45"),Color("#c5aa76")]
 
@@ -190,6 +207,14 @@ static func mesh(id:String)->ArrayMesh:
 		for i in (4 if long else 2):
 			var at:=-x*.7+float(i)*x*.34
 			Geometry._box(st,Vector3(at,ground,z*.50),Vector3(at+x*.22,ground+h*.12,z*.83),accent)
+	elif form=="meeting":
+		_tower(st,Vector2.ZERO,x*.86,z*.86,ground,h*.52,h,wall,roof)
+	elif form in ["theatre","sports"]:
+		for i in 4:
+			var a:=-z*.8+i*z*.25
+			Geometry._box(st,Vector3(-x*.85,ground,a),Vector3(x*.85,ground+h*.11*(4-i),a+z*.2),wall)
+		Geometry._box(st,Vector3(-x*.8,ground,z*.45),Vector3(x*.8,h*.2,z*.94),accent)
+		_roof(st,Vector2(0,z*.72),x*.82,z*.21,h*.65,h,roof)
 	elif form.begins_with("teaching") or form=="herbal_shelter":
 		# Open roof supported by visible posts with an adjacent small closed hut.
 		for xx in [-.78,.05]:
@@ -226,7 +251,7 @@ static func picture(id:String)->Texture2D:
 	if not has(id):return null
 	if _pictures.has(id):return _pictures[id]
 	var p:=_palette(id);var a:String=p[0].to_html(false);var b:String=p[1].to_html(false);var c:String=p[2].to_html(false)
-	var form:=str(ROWS[id][8]);var label:=str({"storage":"Storage","clinic":"Care","school":"School","institute":"Research"}[kind(id)])
+	var form:=str(ROWS[id][8]);var label:=str({"storage":"Storage","clinic":"Care","school":"School","institute":"Research","leisure":"Community"}[kind(id)])
 	var svg:='<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><rect width="128" height="128" rx="12" fill="#ddd8c8"/><path fill="#a5a28d" d="M8 88L66 57L121 87L61 119Z"/>'
 	if form=="pit":svg+='<ellipse cx="64" cy="81" rx="37" ry="18" fill="#'+a+'"/><ellipse cx="64" cy="76" rx="31" ry="15" fill="#'+b+'"/><path stroke="#'+c+'" stroke-width="3" d="M41 73L84 82M44 66L88 75"/>'
 	else:

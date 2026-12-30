@@ -121,6 +121,23 @@ func _release(receipt_id:String)->bool:
 	if not _credit_fits(req):return _fail("No room to release stock; reservation retained")
 	_add(req);_reservations[receipt_id].status="released";return true
 
+## Internal local logistics transaction. Preserve immutable typed receipt
+## history and available inventory; atomically change reserved ownership.
+## No public command invokes this, and production/building/cultivation
+## namespaces cannot be involved.
+func relocate_local_cargo(source_receipt:String,destination_receipt:String)->bool:
+	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
+	var source_cache:=source_receipt.begins_with("cache:")
+	var dest_cache:=destination_receipt.begins_with("cache:")
+	if not ((source_cache and destination_receipt.begins_with("haul:cargo:")) or (source_receipt.begins_with("haul:cargo:") and dest_cache)):return _fail("Invalid local cargo transfer namespace")
+	if not _receipt_available(destination_receipt) or not _reservations.has(source_receipt) or _reservations[source_receipt].status!="reserved":return _fail("Invalid, unavailable or duplicate cargo receipt")
+	var req:Dictionary=_reservations[source_receipt].requirements
+	if not _valid_units(req) or req.size()!=1:return _fail("Cargo must be an exact single-resource owned lot")
+	_reservations[source_receipt].status="released"
+	_reservations[destination_receipt]={"status":"reserved","requirements":req.duplicate(true),"hour":clock}
+	_economy_revision+=1
+	return true
+
 func quote(recipe_id:String,workstation:String,techs:Array,era:String,workers:int=1,station_instance:String="")->Dictionary:
 	var r:=recipe(recipe_id);var reasons:Array[String]=[];var missing:Dictionary={}
 	if r.is_empty():return {"ready":false,"reasons":["Unknown recipe"],"missing":{}}

@@ -19,13 +19,13 @@ func fauna_revision()->int:return fauna_roster_revision
 func virtual_contract() -> String:
 	return Coordinates.contract_for(side_length_m)
 
-func configure_virtual(seed: int, side_m: int = Coordinates.SIDE_M, fauna_revision:int=0) -> bool:
-	if not Coordinates.supported_side(side_m) or fauna_revision not in [0,1,2] or (side_m==Coordinates.LEGACY_SIDE_M and fauna_revision!=0):return false
+func configure_virtual(seed: int, side_m: int = Coordinates.SIDE_M, fauna_revision:int=0,flora_version:int=FLORA_SEED_STOCK) -> bool:
+	if not Coordinates.supported_side(side_m) or fauna_revision not in [0,1,2] or flora_version not in [FLORA_SEED_STOCK,FLORA_WILD_EXPANSION] or (side_m==Coordinates.LEGACY_SIDE_M and (fauna_revision!=0 or flora_version!=FLORA_SEED_STOCK)):return false
 	fauna_roster_revision=fauna_revision
 	side_length_m=side_m
 	world_seed = seed
 	reference_mode = false
-	_flora_revision = FLORA_CURRENT
+	_flora_revision = flora_version
 	atlas = ("%s:%s" % [virtual_contract(),str(seed)]).to_utf8_buffer()
 	features.seasons.assign(["Spring","Summer","Autumn","Winter","Wet season","Dry season"])
 	features.oceans.assign([{"id":1,"name":"Coastal water"}])

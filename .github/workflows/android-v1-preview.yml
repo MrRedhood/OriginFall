@@ -166,7 +166,7 @@ jobs:
           # Tests copied AFTER import and excluded from every Android APK.
           # Only V1-specific suites execute here. The old full-gallery and
           # spherical/native fixture suites belong in separate legacy jobs.
-          cp world_generation/game/tests/{verify_city_specialized_storage,verify_v2_fauna_revision2,verify_volcanic_margin_stock,verify_city_resource_supply_coverage,verify_asset_connections,verify_city_housing_expansion,verify_city_nonbuilding_assets,verify_expanded_crop_assets,verify_crop_visuals,verify_v2_fauna_extension,verify_living_catalog_identity,verify_city_civic_variants,verify_construction,verify_city_calendar_research,verify_construction_tiles,verify_city_crop_farms,verify_wild_seed_search,verify_citizen_hunting,verify_city_citizen_survival,verify_city_public_safety,verify_construction_upgrades,verify_city_citizen_families,verify_city_citizen_education,verify_city_citizen_careers,verify_city_citizen_money,verify_city_tax_wellbeing,verify_city_civic_services,verify_city_storage,verify_city_named_work,verify_city_industry_catalog,verify_staffed_water_service,verify_city_water_careers,verify_virtual_game_entry,verify_virtual_world,verify_complete_asset_guide,verify_v2_mobile_lod,verify_virtual_region_state,verify_virtual_multimesh_buckets,verify_virtual_structure_markers,verify_v1_roster_policy,verify_v1_virtual_fauna,verify_v1_build_catalog,verify_housing_redevelopment,verify_colony_catalog,verify_building_static_batch,verify_async_world_menu}.gd "$stage/game/tests/"
+          cp world_generation/game/tests/{verify_settler_pause_arrival,verify_flora_profile_truth,verify_v2_flora_revision9,verify_city_communal_leisure,verify_city_communal_leisure_session,verify_city_local_haul,verify_city_haul_panel,verify_city_haul_presenter,verify_city_haul_careers,verify_stone_age_bootstrap,verify_city_specialized_storage,verify_v2_fauna_revision2,verify_volcanic_margin_stock,verify_city_resource_supply_coverage,verify_asset_connections,verify_city_housing_expansion,verify_city_nonbuilding_assets,verify_expanded_crop_assets,verify_crop_visuals,verify_v2_fauna_extension,verify_living_catalog_identity,verify_city_civic_variants,verify_construction,verify_city_calendar_research,verify_construction_tiles,verify_city_crop_farms,verify_wild_seed_search,verify_citizen_hunting,verify_city_citizen_survival,verify_city_public_safety,verify_construction_upgrades,verify_city_citizen_families,verify_city_citizen_education,verify_city_citizen_careers,verify_city_citizen_money,verify_city_tax_wellbeing,verify_city_civic_services,verify_city_storage,verify_city_named_work,verify_city_industry_catalog,verify_staffed_water_service,verify_city_water_careers,verify_virtual_game_entry,verify_virtual_world,verify_complete_asset_guide,verify_v2_mobile_lod,verify_virtual_region_state,verify_virtual_multimesh_buckets,verify_virtual_structure_markers,verify_v1_roster_policy,verify_v1_virtual_fauna,verify_v1_build_catalog,verify_housing_redevelopment,verify_colony_catalog,verify_building_static_batch,verify_async_world_menu}.gd "$stage/game/tests/"
           cp world_generation/character_qa/verify_citizen_v1_lod.gd "$stage/tests/"
           cp world_generation/tests/verify_preview_map_probe_host.gd "$stage/tests/"
           cp world_generation/tools/{verify_v1_fauna_roles,verify_v1_fauna_batches,verify_v1_fauna_lod_policy,verify_v1_living_fauna_lods}.gd "$stage/tests/"
@@ -177,6 +177,7 @@ jobs:
             # This host oracle intentionally requires the export-only probe
             # flag. Do not bypass its startup assertion or simulate markers.
             if [[ "$rel" == "tests/verify_preview_map_probe_host.gd" ]]; then user_args=(-- --preview-map-probe); fi
+            if [[ "$rel" == "game/tests/verify_city_haul_presenter.gd" ]]; then user_args=(-- --render); fi
             python3 world_generation/tools/run_preview_measured.py --log "$reports/$label.log" --report "$reports/$label-metrics.json" --timeout 360 -- "$@" --path "$stage" --script "res://$rel" "${user_args[@]}"
             grep -E "^$marker .*failures=0( |$)" "$reports/$label.log"
             if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$reports/$label.log"; then exit 1; fi
@@ -204,6 +205,15 @@ jobs:
             "game/tests/verify_asset_connections.gd:ASSET_CONNECTIONS_QA"
             "game/tests/verify_v2_fauna_revision2.gd:V2_FAUNA_REVISION2_QA"
             "game/tests/verify_city_specialized_storage.gd:CITY_SPECIAL_STORAGE_QA"
+            "game/tests/verify_v2_flora_revision9.gd:V2_FLORA9_QA"
+            "game/tests/verify_settler_pause_arrival.gd:SETTLER_PAUSE_ARRIVAL_QA"
+            "game/tests/verify_flora_profile_truth.gd:FLORA_PROFILE_TRUTH"
+            "game/tests/verify_city_communal_leisure.gd:CITY_LEISURE_QA"
+            "game/tests/verify_city_communal_leisure_session.gd:CITY_LEISURE_SESSION_QA"
+            "game/tests/verify_city_local_haul.gd:CITY_LOCAL_HAUL_QA"
+            "game/tests/verify_city_haul_panel.gd:CITY_HAUL_PANEL_QA"
+            "game/tests/verify_city_haul_presenter.gd:CITY_HAUL_PRESENTER_QA"
+            "game/tests/verify_city_haul_careers.gd:CITY_HAUL_CAREERS_QA"
             "game/tests/verify_volcanic_margin_stock.gd:VOLCANIC_MARGIN_QA"
             "game/tests/verify_city_resource_supply_coverage.gd:CITY_RESOURCE_SUPPLY_QA"
             "game/tests/verify_city_housing_expansion.gd:CITY_HOUSING_QA"

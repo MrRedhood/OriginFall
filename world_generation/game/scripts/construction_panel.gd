@@ -3,6 +3,7 @@ extends PanelContainer
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 var _city_style:=false
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
+const HaulCatalog=preload("res://game/scripts/city_haul_catalog.gd")
 const LocalStorage=preload("res://game/scripts/local_basket_storage.gd")
 const BasketPanel=preload("res://game/scripts/local_basket_panel.gd")
 const QuotaPanel=preload("res://game/scripts/production_quota_panel.gd")
@@ -88,6 +89,7 @@ var _supply_rows:Array=[]
 var _supply_id:=""
 signal supply_reference_requested(resource_id:String)
 signal stock_reference_requested(resource_id:String)
+signal haul_requested(instance_id:String)
 var _job_detail:RichTextLabel
 var _message:Label
 var _condition:CheckBox
@@ -137,6 +139,7 @@ var _appearance_rows:Array=[]
 var _appearance_selected:=""
 var _appearance_preview_id:=""
 var _basket_panel
+var _haul_button:Button
 var _basket_poll_elapsed:=0.0
 var _basket_poll_key:Array=[]
 var _water_label:RichTextLabel
@@ -348,6 +351,9 @@ func _build_ui()->void:
 	_instance_picker=_option(col,_select_instance)
 	_work_label=_info(col,70)
 	_basket_panel=BasketPanel.new();col.add_child(_basket_panel);_basket_panel.configure(_send)
+	_haul_button=_button(col,"Open local logistics",func():
+		if _guard_binding() and not _current_instance.is_empty() and HaulCatalog.has(str(_authority.get_instance(_current_instance).get("definition_id",""))):haul_requested.emit(_current_instance))
+	_haul_button.hide()
 	_project_progress=ProgressBar.new();_project_progress.min_value=0;_project_progress.max_value=100;_project_progress.show_percentage=true;_project_progress.custom_minimum_size.y=18;col.add_child(_project_progress);_project_progress.hide()
 	var workers_row:=HBoxContainer.new();col.add_child(workers_row)
 	var wl:=Label.new();wl.text="Work crew";workers_row.add_child(wl)
@@ -412,6 +418,7 @@ func set_mobile_touch_style(height:float,font:int)->void:
 			control.custom_minimum_size.y=maxf(height,48.0)
 			control.add_theme_font_size_override("font_size",font)
 	if _basket_panel!=null:_basket_panel.set_mobile_touch_style(height,font)
+	if _haul_button!=null:_haul_button.custom_minimum_size.y=height;_haul_button.add_theme_font_size_override("font_size",font)
 	if _route_strip_panel!=null:_route_strip_panel.set_mobile_touch_style(height,font)
 
 func bind_route_planner(provider:Callable)->void:
@@ -904,6 +911,7 @@ func _refresh_site_impl()->void:
 
 func _refresh_cache()->void:
 	if _basket_panel==null:return
+	if _haul_button!=null:_haul_button.hide()
 	var c:=_ctx()
 	_basket_poll_key=[c.get("lat"),c.get("lon"),c.get("day"),c.get("quota_boundary")]
 	if _current_instance.is_empty() or not _authority.has_method("local_cache_view") or not c.has("lat") or not c.has("lon") or not _authority.has_method("get_instance") or not LocalStorage.supports(str(_authority.get_instance(_current_instance).get("definition_id",""))):
@@ -912,6 +920,9 @@ func _refresh_cache()->void:
 	if not view.is_empty() and not c.get("quota_boundary",true):
 		view["ready"]=false;view["reason"]="Wait for the current workshop day to finish."
 	_basket_panel.update_view(view)
+	if _haul_button!=null:
+		_haul_button.visible=HaulCatalog.has(str(view.get("definition_id","")))
+		_haul_button.disabled=not bool(view.get("ready",false))
 
 func _clear_housing_appearance()->void:
 	_appearance_rows=[];_appearance_selected="";_appearance_preview_id=""

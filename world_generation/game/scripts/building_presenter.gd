@@ -12,6 +12,7 @@ const ExtraHousing=preload("res://game/scripts/city_housing_expansion.gd")
 const CropVisuals=preload("res://game/scripts/city_crop_visuals.gd")
 const CivicVariants=preload("res://game/scripts/city_civic_variant_catalog.gd")
 const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
+const HaulCatalog=preload("res://game/scripts/city_haul_catalog.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
@@ -176,7 +177,11 @@ func bind_source(source)->bool:
 			if d.get("procedural_special_storage")!=true or d.pack_file!="" or d.state_mesh_proxy!=true or d.mesh_roles!={"complete":"","near":"","far":"","construction":"","damaged":""}:return false
 			definitions[id]={"id":id,"procedural_special_storage":true,"pack_file":"","mesh_roles":{},"state_mesh_proxy":true}
 			continue
-		if d.get("procedural_special_storage",false) or d.get("procedural_civic_variant",false) or d.get("procedural_path",false) or d.get("procedural_plot",false) or d.get("procedural_safety",false) or d.get("procedural_training",false) or d.get("procedural_storage",false) or d.get("procedural_industry",false) or d.get("procedural_housing",false):return false
+		if HaulCatalog.has(id):
+			if d.get("procedural_haul_endpoint")!=true or d.pack_file!="" or d.state_mesh_proxy!=true or d.mesh_roles!={"complete":"","near":"","far":"","construction":"","damaged":""}:return false
+			definitions[id]={"id":id,"procedural_haul_endpoint":true,"pack_file":"","mesh_roles":{},"state_mesh_proxy":true}
+			continue
+		if d.get("procedural_haul_endpoint",false) or d.get("procedural_special_storage",false) or d.get("procedural_civic_variant",false) or d.get("procedural_path",false) or d.get("procedural_plot",false) or d.get("procedural_safety",false) or d.get("procedural_training",false) or d.get("procedural_storage",false) or d.get("procedural_industry",false) or d.get("procedural_housing",false):return false
 		if d.has("archetype_id"):
 			var approved:Dictionary=v1_definitions.get(id,{})
 			if approved.is_empty() or d.archetype_id!=approved.archetype_id or d.pack_file!=approved.pack_file or d.mesh_roles!=approved.mesh_roles or d.state_mesh_proxy!=bool(approved.get("state_mesh_proxy",false)):return false
@@ -496,8 +501,8 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		wanted[key]=true
 		var pos:=Vector3(float(row.position[0]),float(row.position[1]),float(row.position[2]))
 		var yaw:float=-deg_to_rad(float(row.orientation_deg))
-		if SafetyBuildings.has(str(row.definition_id)) or TrainingBuildings.has(str(row.definition_id)) or StorageBuildings.has(str(row.definition_id)) or Industry.has(str(row.definition_id)) or ExtraHousing.has(str(row.definition_id)) or CivicVariants.has(str(row.definition_id)) or SpecialStorage.has(str(row.definition_id)):
-			var mesh:=SafetyBuildings.mesh(str(row.definition_id)) if SafetyBuildings.has(str(row.definition_id)) else TrainingBuildings.mesh(str(row.definition_id)) if TrainingBuildings.has(str(row.definition_id)) else StorageBuildings.mesh(str(row.definition_id)) if StorageBuildings.has(str(row.definition_id)) else Industry.mesh(str(row.definition_id)) if Industry.has(str(row.definition_id)) else ExtraHousing.mesh(str(row.definition_id)) if ExtraHousing.has(str(row.definition_id)) else CivicVariants.mesh(str(row.definition_id)) if CivicVariants.has(str(row.definition_id)) else SpecialStorage.mesh(str(row.definition_id))
+		if SafetyBuildings.has(str(row.definition_id)) or TrainingBuildings.has(str(row.definition_id)) or StorageBuildings.has(str(row.definition_id)) or Industry.has(str(row.definition_id)) or ExtraHousing.has(str(row.definition_id)) or CivicVariants.has(str(row.definition_id)) or SpecialStorage.has(str(row.definition_id)) or HaulCatalog.has(str(row.definition_id)):
+			var mesh:=SafetyBuildings.mesh(str(row.definition_id)) if SafetyBuildings.has(str(row.definition_id)) else TrainingBuildings.mesh(str(row.definition_id)) if TrainingBuildings.has(str(row.definition_id)) else StorageBuildings.mesh(str(row.definition_id)) if StorageBuildings.has(str(row.definition_id)) else Industry.mesh(str(row.definition_id)) if Industry.has(str(row.definition_id)) else ExtraHousing.mesh(str(row.definition_id)) if ExtraHousing.has(str(row.definition_id)) else CivicVariants.mesh(str(row.definition_id)) if CivicVariants.has(str(row.definition_id)) else SpecialStorage.mesh(str(row.definition_id)) if SpecialStorage.has(str(row.definition_id)) else HaulCatalog.mesh(str(row.definition_id))
 			if mesh==null:unresolved+=1;continue
 			var asset_id:=str(row.definition_id)+"_fixed"
 			if _eligible_for_batch(row,d,state):_store_batch(key,mesh,asset_id,"procedural_fixed",str(d.id),pos,yaw,state)
@@ -596,6 +601,7 @@ func preview_mesh(id:String)->Mesh:
 	if ExtraHousing.has(id):return ExtraHousing.mesh(id)
 	if CivicVariants.has(id):return CivicVariants.mesh(id)
 	if SpecialStorage.has(id):return SpecialStorage.mesh(id)
+	if HaulCatalog.has(id):return HaulCatalog.mesh(id)
 	var d:Dictionary=_visual_defs[id]
 	var pack:String=d.pack_file
 	if not _cache.has(pack):

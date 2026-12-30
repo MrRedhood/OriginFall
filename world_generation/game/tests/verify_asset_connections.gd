@@ -18,7 +18,7 @@ func run()->void:
 	var profiles:=Profiles.new(catalog)
 	ck(not profiles._connections._loaded,"Connection index stays lazy until queried")
 	var world:=World.new()
-	ck(world.configure_virtual(20261230,1500000,2),"Actual virtual world configured")
+	ck(world.configure_virtual(20261230,1500000,2,9),"Actual virtual world configured")
 	var session:=Session.new()
 	ck(session.configure(world,catalog),"All current gameplay definitions configure")
 	profiles.construction_catalog=session.construction
@@ -36,7 +36,7 @@ func run()->void:
 	var seen:Dictionary={}
 	for row in refs:
 		var id:String=row[0];var kind:=profiles.connection_kind(id)
-		ck(not seen.has(id) and kind in ["build","living","stock","reference"],"Unique valid connection "+id)
+		ck(not seen.has(id) and kind in ["build","living","stock","reference","transport"],"Unique valid connection "+id)
 		seen[id]=true
 		if kind=="build":ck(not session.construction.definition(id).is_empty(),"Build connection owns real definition "+id)
 	ck(profiles.cache_count()<=3,"Coverage scan does not load all rich profiles")
@@ -70,6 +70,11 @@ func run()->void:
 	ck(guide.open_asset_reference("EST-000003") and guide._asset_resource_button.visible and not guide._asset_build_button.visible,"Exact stock link navigates to resource without granting ownership")
 	guide._asset_resource_button.pressed.emit()
 	ck(guide.mode.selected==0 and guide.selected_id=="dry_firewood","Actual linked inventory resource navigation")
+	ck(guide.open_asset_reference("VEH-000002") and guide._asset_build_button.visible and guide._asset_build_button.text=="Open logistics","Real carrier guide links to logistics")
+	var carriers:Array=[]
+	guide.asset_transport_requested.connect(func(id):carriers.append(id))
+	guide._asset_build_button.pressed.emit()
+	ck(carriers==["VEH-000002"] and session.haul==null,"Review does not assemble or spawn a carrier before founding")
 	ck(profiles.cache_count()<=3,"Bounded detailed profile loading through UI")
 	print("ASSET_CONNECTIONS_QA checks=%d failures=%d counts=%s"%[checks,failures,JSON.stringify(counts)])
 	guide.queue_free();await process_frame;quit(1 if failures else 0)

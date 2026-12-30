@@ -13,7 +13,10 @@ const REV7_BINDING_DIGEST:="84bbdbb732b83e4c0406e4c3948a10e8060cbedfb1efeb8ab2c3
 const REV8_PATH:="res://data/gather_bindings_rev8.json"
 const REV8_SHA256:="dcd2a1b3ed52dd77a0dc34b06a82f469185eac75a433c2f7e7dae2bfadf6a772"
 const SCHEMA:=1
-const LATEST_REVISION:=8
+const REV8_BINDING_DIGEST:="de4a70c9699149fd8fab6e76aa5b12e7980c8c676359f897afe5299d55603a34"
+const REV9_PATH:="res://data/gather_bindings_rev9.json"
+const REV9_SHA256:="ccb15b93b2d7f3cf3f99315b241255bad9bc7e8d4f902b90b7a3d3ca2a38c178"
+const LATEST_REVISION:=9
 
 static func for_revision(revision:int)->Dictionary:
 	if revision<0 or revision>LATEST_REVISION:return {}
@@ -54,4 +57,16 @@ static func for_revision(revision:int)->Dictionary:
 		var prior:Dictionary=profiles[asset].duplicate(true)
 		prior.lanes["seed"]=addition.lanes.seed;prior.evidence["seed"]=addition.evidence.seed
 		profiles[asset]=prior
-	return {"profiles":profiles,"digest":(rev7_digest+":"+REV8_SHA256).sha256_text()}
+	var rev8_digest:=(rev7_digest+":"+REV8_SHA256).sha256_text()
+	if revision==8:return {"profiles":profiles,"digest":rev8_digest}
+	if rev8_digest!=REV8_BINDING_DIGEST or FileAccess.get_sha256(REV9_PATH)!=REV9_SHA256:return {}
+	var expansion=JSON.parse_string(FileAccess.get_file_as_string(REV9_PATH))
+	if not expansion is Dictionary or expansion.get("schema")!=SCHEMA or expansion.get("minimum_flora_revision")!=9 or expansion.get("parent_binding_digest")!=rev8_digest or not expansion.get("profiles") is Dictionary or expansion.profiles.is_empty():return {}
+	for asset in expansion.profiles:
+		if not asset is String or profiles.has(asset):return {}
+		var row=expansion.profiles[asset]
+		if not row is Dictionary or not row.get("lanes") is Dictionary or row.lanes.size()!=1 or not row.get("evidence") is Dictionary:return {}
+		var lane:String=str(row.lanes.keys()[0])
+		if lane not in ["edible","wood"] or not row.lanes.get(lane) is String or not row.evidence.get(lane) is String:return {}
+		profiles[asset]=row
+	return {"profiles":profiles,"digest":(rev8_digest+":"+REV9_SHA256).sha256_text()}

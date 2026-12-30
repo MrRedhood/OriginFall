@@ -5,6 +5,7 @@ extends RefCounted
 const TYPE_ID:="BLD-000021"
 const CivicVariants=preload("res://game/scripts/city_civic_variant_catalog.gd")
 const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
+const HaulAssets=preload("res://game/scripts/city_haul_catalog.gd")
 const PREFIX:="cache:"
 const CAPACITY:=25
 const REACH_M:=160.0
@@ -20,15 +21,18 @@ const STORAGE_WAREHOUSE_CATEGORIES:=["Stone and earth","River & floodplain","Soi
 const DRY_CARGO_KEYS:=["dry_firewood","peat_block","dried_dung_fuel","lignite","bituminous_coal","anthracite","oil_shale","coconut_husk","coconut_coir","bamboo_culm","rattan_cane","cork_bark","common_reed","papyrus_stalk","bulrush_stem","sedge_fiber","willow_withy"]
 const DRY_GRAIN_KEYS:=["amaranth_grain_seed","buckwheat_seed","quinoa_seed","wild_rice_aquatic_grain"]
 const DRY_FOOD_KEYS:=["dried_fish","smoked_meat","dried_fruit","wheat_flour","barley_flour","milk_powder","refined_sugar","corn_starch","pasta","roasted_coffee","camp_dried_wild_forage"]
-static func supports(definition_id:String)->bool:return TYPE_CAPACITY.has(definition_id) or CivicVariants.is_storage(definition_id) or SpecialStorage.has(definition_id)
-static func capacity_for(definition_id:String)->int:return int(TYPE_CAPACITY.get(definition_id,0)) if TYPE_CAPACITY.has(definition_id) else SpecialStorage.capacity(definition_id) if SpecialStorage.has(definition_id) else CivicVariants.storage_capacity(definition_id)
-static func lot_limit_for(definition_id:String)->int:return int(TYPE_LOT.get(definition_id,0)) if TYPE_LOT.has(definition_id) else SpecialStorage.lot_limit(definition_id) if SpecialStorage.has(definition_id) else CivicVariants.storage_lot(definition_id)
-static func label_for(definition_id:String)->String:return str(TYPE_LABEL.get(definition_id,"")) if TYPE_LABEL.has(definition_id) else SpecialStorage.storage_label(definition_id) if SpecialStorage.has(definition_id) else CivicVariants.storage_label(definition_id)
+static func supports(definition_id:String)->bool:return TYPE_CAPACITY.has(definition_id) or CivicVariants.is_storage(definition_id) or SpecialStorage.has(definition_id) or HaulAssets.has(definition_id)
+static func capacity_for(definition_id:String)->int:return int(TYPE_CAPACITY.get(definition_id,0)) if TYPE_CAPACITY.has(definition_id) else SpecialStorage.capacity(definition_id) if SpecialStorage.has(definition_id) else HaulAssets.capacity(definition_id) if HaulAssets.has(definition_id) else CivicVariants.storage_capacity(definition_id)
+static func lot_limit_for(definition_id:String)->int:return int(TYPE_LOT.get(definition_id,0)) if TYPE_LOT.has(definition_id) else SpecialStorage.lot_limit(definition_id) if SpecialStorage.has(definition_id) else HaulAssets.lot_limit(definition_id) if HaulAssets.has(definition_id) else CivicVariants.storage_lot(definition_id)
+static func label_for(definition_id:String)->String:return str(TYPE_LABEL.get(definition_id,"")) if TYPE_LABEL.has(definition_id) else SpecialStorage.storage_label(definition_id) if SpecialStorage.has(definition_id) else str(HaulAssets.definition(definition_id).name) if HaulAssets.has(definition_id) else CivicVariants.storage_label(definition_id)
 static func _grain(resource:Dictionary,id:String)->bool:
 	return resource.get("category") in ["Grains and crops","Legumes","Nuts and seeds"] or id in DRY_GRAIN_KEYS or (resource.get("category")=="Crop-specific resources" and (id.ends_with("_grain") or id.ends_with("_flour") or id.ends_with("_bran") or id.ends_with("_seed")))
 const EXPLICIT_COMPACT=["oak_branch","willow_branch","willow_twig","river_pebble","common_reed_fiber","common_reed_culm","oak_leaf","flint","river_flint_nodule","dry_firewood","camp_dried_wild_forage","reed_cordage"]
 var serial:=0
 var active:Dictionary={}
+# Derived from the haul authority. Never serialized separately from jobs.
+var _haul_locks:Dictionary={} # cache lot -> queued job token
+var _haul_incoming:Dictionary={} # storage instance -> job token: units
 func _fail(reason:String)->Dictionary:return {"ok":false,"reason":reason}
 func _whole(v:Variant,minimum:int,maximum:int)->bool:
 	return typeof(v) in [TYPE_INT,TYPE_FLOAT] and is_finite(float(v)) and floorf(float(v))==float(v) and v>=minimum and v<=maximum
@@ -50,7 +54,7 @@ func _units(rows:Dictionary)->int:
 	return total
 func summary(id:String,definition_id:String=TYPE_ID)->Dictionary:
 	var rows:Dictionary=active.get(id,{})
-	return {"used":_units(rows),"capacity":capacity_for(definition_id),"lots":rows.size()}
+	return {"used":_units(rows),"capacity":capacity_for(definition_id),"lots":rows.size(),"incoming":_incoming_units(id)}
 func _reach(world,record:Dictionary,lat:float,lon:float)->float:
 	if not is_finite(lat) or not is_finite(lon) or absf(lat)>PI/2 or absf(lon)>PI:return INF
 	return float(world.distance_m(lat,lon,float(record.lat),float(record.lon)))
@@ -68,19 +72,20 @@ func view(world,stock,record:Dictionary,operational:bool,boundary:bool,lat:float
 	var ids:=rows.keys();ids.sort()
 	for id in ids:
 		var lot:Dictionary=rows[id]
-		lots.append({"id":id,"resource":lot.resource,"units":lot.units,"name":stock.resource(lot.resource).get("name",lot.resource),"can_retrieve":reason.is_empty() and stock.available(lot.resource)<=stock.MAX_STOCK-int(lot.units)})
+		lots.append({"id":id,"resource":lot.resource,"units":lot.units,"name":stock.resource(lot.resource).get("name",lot.resource),"haul_locked":_haul_locks.has(id),"can_retrieve":not _haul_locks.has(id) and reason.is_empty() and stock.available(lot.resource)<=stock.MAX_STOCK-int(lot.units)})
 	var choices:Array[Dictionary]=[]
 	var capacity:=capacity_for(definition_id)
 	var lot_limit:=lot_limit_for(definition_id)
-	if reason.is_empty() and used<capacity and serial<MAX_SERIAL and rows.size()<MAX_ACTIVE_LOTS_PER_SITE:
+	var incoming:=_incoming_units(str(record.id))
+	if reason.is_empty() and used+incoming<capacity and serial+_haul_tokens()<MAX_SERIAL and rows.size()+_incoming_count(str(record.id))<MAX_ACTIVE_LOTS_PER_SITE:
 		# Bounded current compact resource types; no historical receipt scan.
 		var owned:Dictionary=stock.inventory_snapshot()
 		var keys:=owned.keys();keys.sort()
 		for id in keys:
 			if not _eligible(stock,str(id),definition_id):continue
-			choices.append({"id":id,"name":stock.resource(id).get("name",id),"available":int(owned[id]),"max_units":mini(lot_limit,mini(capacity-used,int(owned[id])))})
+			choices.append({"id":id,"name":stock.resource(id).get("name",id),"available":int(owned[id]),"max_units":mini(lot_limit,mini(capacity-used-incoming,int(owned[id])))})
 			if choices.size()>=MAX_CHOICES:break
-	return {"kind":"basket_cache" if definition_id==TYPE_ID else "local_storage","storage_name":label_for(definition_id),"definition_id":definition_id,"id":record.id,"used":used,"capacity":capacity,"lot_limit":lot_limit,"distance_m":distance,"ready":reason.is_empty(),"reason":reason,"next_serial":serial+1,"choices":choices,"lots":lots}
+	return {"kind":"basket_cache" if definition_id==TYPE_ID else "local_storage","storage_name":label_for(definition_id),"definition_id":definition_id,"id":record.id,"used":used,"incoming":incoming,"capacity":capacity,"lot_limit":lot_limit,"distance_m":distance,"ready":reason.is_empty(),"reason":reason,"next_serial":serial+1,"choices":choices,"lots":lots}
 func transfer(world,stock,record:Dictionary,operational:bool,boundary:bool,raw:Dictionary,lat:float,lon:float)->Dictionary:
 	var definition_id:=str(record.get("definition_id",""))
 	if not supports(definition_id) or not operational or not boundary or _reach(world,record,lat,lon)>REACH_M:return _fail("Complete, operational local storage and settled calendar required.")
@@ -89,8 +94,8 @@ func transfer(world,stock,record:Dictionary,operational:bool,boundary:bool,raw:D
 	if raw.get("action")=="cache_deposit":
 		if not raw.get("resource_id") is String or not _eligible(stock,raw.resource_id,definition_id) or not _whole(raw.get("units"),1,lot_limit_for(definition_id)) or not _whole(raw.get("serial"),1,MAX_SERIAL) or int(raw.serial)!=serial+1:return _fail("Invalid, stale or unsupported deposit; refresh the cache.")
 		var units:=int(raw.units)
-		if used_free(rows,definition_id)<units:return _fail("Storage capacity exceeded.")
-		if rows.size()>=MAX_ACTIVE_LOTS_PER_SITE:return _fail("Storage lot limit reached; retrieve or consolidate a lot.")
+		if used_free(rows,definition_id)-_incoming_units(id)<units or serial+_haul_tokens()>=MAX_SERIAL:return _fail("Storage capacity or reserved cargo slot exceeded.")
+		if rows.size()+_incoming_count(id)>=MAX_ACTIVE_LOTS_PER_SITE:return _fail("Storage lot limit reached; retrieve or consolidate a lot.")
 		var key:=_key(id,serial+1)
 		var req:Dictionary={raw.resource_id:units}
 		if not stock.reserve_inputs(req,key):return _fail(stock.last_error)
@@ -99,7 +104,7 @@ func transfer(world,stock,record:Dictionary,operational:bool,boundary:bool,raw:D
 		active[id]=rows;serial+=1
 		return {"ok":true,"reason":"Stored %d units locally."%units,"units":units,"receipt":key}
 	if raw.get("action")=="cache_retrieve":
-		if not raw.get("lot_id") is String or not rows.has(raw.lot_id):return _fail("Storage lot is absent or already retrieved.")
+		if not raw.get("lot_id") is String or not rows.has(raw.lot_id) or _haul_locks.has(raw.lot_id):return _fail("Storage lot is absent, already retrieved or locked for hauling.")
 		var lot:Dictionary=rows[raw.lot_id]
 		# Release exact original lot. No partial transfer, no second receipt.
 		if not stock.release_reservation(raw.lot_id):return _fail(stock.last_error)
@@ -143,3 +148,93 @@ func restore(stock,records:Dictionary,day:int,offset:int)->bool:
 		previous=int(sequence[n])
 	active=candidate;serial=sequence.size()
 	return true
+
+# Exact internal cargo hooks; the calling trusted haul service validates
+# geographic reach, real endpoints, vehicle state, actual named work and day.
+func _incoming_units(site:String)->int:
+	var units:=0
+	for value in _haul_incoming.get(site,{}).values():units+=int(value)
+	return units
+func _incoming_count(site:String)->int:return _haul_incoming.get(site,{}).size()
+func _haul_tokens()->int:
+	var tokens:Dictionary={}
+	for claims in _haul_incoming.values():
+		for token in claims:tokens[token]=true
+	return tokens.size()
+func _claim(site:String,token:String,units:int)->void:
+	var claims:Dictionary=_haul_incoming.get(site,{})
+	claims[token]=units;_haul_incoming[site]=claims
+func _release_claim(site:String,token:String)->void:
+	if not _haul_incoming.has(site):return
+	_haul_incoming[site].erase(token)
+	if _haul_incoming[site].is_empty():_haul_incoming.erase(site)
+func _claimed(site:String,token:String,units:int)->bool:
+	return int(_haul_incoming.get(site,{}).get(token,-1))==units
+
+func haul_lot(site:String,lot_id:String)->Dictionary:
+	if _haul_locks.has(lot_id):return {}
+	return active.get(site,{}).get(lot_id,{}).duplicate(true)
+
+func haul_destination_available(stock,site:String,definition_id:String,resource:String,units:int)->bool:
+	var rows:Dictionary=active.get(site,{})
+	return HaulAssets.has(definition_id) and units>0 and units<=lot_limit_for(definition_id) and _eligible(stock,resource,definition_id) and serial+_haul_tokens()<MAX_SERIAL and _units(rows)+_incoming_units(site)+units<=capacity_for(definition_id) and rows.size()+_incoming_count(site)<MAX_ACTIVE_LOTS_PER_SITE
+
+func prepare_haul(stock,source:String,lot_id:String,destination:String,destination_type:String,token:String)->bool:
+	if source==destination:return false
+	var lot:=haul_lot(source,lot_id)
+	if lot.is_empty() or not haul_destination_available(stock,destination,destination_type,str(lot.resource),int(lot.units)):return false
+	# Source reservation is retained while queued; a player cannot retrieve it.
+	_haul_locks[lot_id]=token;_claim(destination,token,int(lot.units));return true
+
+func cancel_queued_haul(lot_id:String,destination:String,token:String)->bool:
+	if _haul_locks.get(lot_id)!=token or not _haul_incoming.get(destination,{}).has(token):return false
+	_haul_locks.erase(lot_id);_release_claim(destination,token);return true
+
+func dispatch_haul(stock,source:String,source_type:String,lot_id:String,token:String,receipt:String)->bool:
+	var rows:Dictionary=active.get(source,{})
+	if not HaulAssets.has(source_type) or not rows.has(lot_id) or _haul_locks.get(lot_id)!=token:return false
+	var lot:Dictionary=rows[lot_id];var units:int=int(lot.units)
+	# Replace the original source occupancy with an equal return reservation.
+	# This synchronous atomic ledger operation leaves available stock unchanged.
+	if not stock.relocate_local_cargo(lot_id,receipt):return false
+	rows.erase(lot_id);_haul_locks.erase(lot_id)
+	if rows.is_empty():active.erase(source)
+	else:active[source]=rows
+	_claim(source,token,units)
+	return true
+
+func finish_haul(stock,receipt:String,endpoint:String,endpoint_type:String,token:String,resource:String,units:int,source:String,destination:String)->String:
+	if not _claimed(source,token,units) or not _claimed(destination,token,units) or endpoint not in [source,destination] or not HaulAssets.has(endpoint_type) or not _eligible(stock,resource,endpoint_type) or serial>=MAX_SERIAL:return ""
+	var requirements:Dictionary={resource:units}
+	var old:Dictionary=stock.reservation(receipt)
+	if old.get("status")!="reserved" or old.get("requirements")!=requirements:return ""
+	var rows:Dictionary=active.get(endpoint,{})
+	if _units(rows)+_incoming_units(endpoint)>capacity_for(endpoint_type) or rows.size()+_incoming_count(endpoint)>MAX_ACTIVE_LOTS_PER_SITE:return ""
+	var key:=_key(endpoint,serial+1)
+	if not stock.relocate_local_cargo(receipt,key):return ""
+	rows[key]={"resource":resource,"units":units};active[endpoint]=rows;serial+=1
+	_release_claim(source,token);_release_claim(destination,token)
+	return key
+
+func restore_haul_claims(stock,claims:Array)->bool:
+	# Validate all expected locks and incoming capacities against ledger-derived
+	# active lots before publishing the derived state.
+	var locks:Dictionary={};var incoming:Dictionary={};var types:Dictionary={};var tokens:Dictionary={}
+	for row in claims:
+		if not row is Dictionary or tokens.has(row.get("token")) or not HaulAssets.has(str(row.get("source_type",""))) or not HaulAssets.has(str(row.get("destination_type",""))) or row.source==row.destination or not row.get("dispatched") is bool or not _whole(row.get("units"),1,24):return false
+		var token:String=row.token;var units:int=int(row.units);tokens[token]=true
+		if not _eligible(stock,str(row.resource),str(row.source_type)) or not _eligible(stock,str(row.resource),str(row.destination_type)):return false
+		if not row.dispatched:
+			var lot:Dictionary=active.get(row.source,{}).get(row.lot,{})
+			if locks.has(row.lot) or lot.get("resource")!=row.resource or int(lot.get("units",-1))!=units:return false
+			locks[row.lot]=token
+		else:
+			if active.get(row.source,{}).has(row.lot):return false
+			var source_claims:Dictionary=incoming.get(row.source,{});source_claims[token]=units;incoming[row.source]=source_claims;types[row.source]=row.source_type
+		var destination_claims:Dictionary=incoming.get(row.destination,{});destination_claims[token]=units;incoming[row.destination]=destination_claims;types[row.destination]=row.destination_type
+	if serial+tokens.size()>MAX_SERIAL:return false
+	for site in incoming:
+		var rows:Dictionary=active.get(site,{});var used:=_units(rows)
+		for amount in incoming[site].values():used+=int(amount)
+		if used>capacity_for(str(types[site])) or rows.size()+incoming[site].size()>MAX_ACTIVE_LOTS_PER_SITE:return false
+	_haul_locks=locks;_haul_incoming=incoming;return true

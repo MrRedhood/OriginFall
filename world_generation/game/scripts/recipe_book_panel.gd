@@ -37,6 +37,7 @@ var _asset_resource_picker:OptionButton
 var _asset_resource_button:Button
 var _asset_build_button:Button
 signal asset_build_requested(asset_id:String)
+signal asset_transport_requested(asset_id:String)
 
 var _asset_group:=""
 var _asset_group_scroll:ScrollContainer
@@ -186,7 +187,7 @@ func _ready()->void:
 	_connection_row=HBoxContainer.new();col.add_child(_connection_row)
 	category_filter=OptionButton.new();category_filter.name="AssetCategory";category_filter.fit_to_longest_item=false;category_filter.clip_text=true;category_filter.custom_minimum_size=Vector2(0,44);category_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_connection_row.add_child(category_filter);category_filter.item_selected.connect(func(_i):_asset_group="";_filter())
 	connection_filter=OptionButton.new();connection_filter.name="AssetGameplayFilter";connection_filter.fit_to_longest_item=false;connection_filter.clip_text=true;connection_filter.custom_minimum_size=Vector2(0,44);connection_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_connection_row.add_child(connection_filter)
-	for key in ["","build","living","stock","reference"]:connection_filter.add_item("All connections" if key.is_empty() else preload("res://game/scripts/asset_connections.gd").KINDS[key]);connection_filter.set_item_metadata(connection_filter.item_count-1,key)
+	for key in ["","build","living","stock","reference","transport"]:connection_filter.add_item("All connections" if key.is_empty() else preload("res://game/scripts/asset_connections.gd").KINDS[key]);connection_filter.set_item_metadata(connection_filter.item_count-1,key)
 	connection_filter.item_selected.connect(func(_i):_filter())
 	_connection_row.hide()
 	_asset_group_scroll=ScrollContainer.new();_asset_group_scroll.name="AssetGroupIcons";_asset_group_scroll.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;_asset_group_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_AUTO;_asset_group_scroll.custom_minimum_size.y=58;col.add_child(_asset_group_scroll)
@@ -204,7 +205,9 @@ func _ready()->void:
 	_asset_link_row=HBoxContainer.new();col.add_child(_asset_link_row)
 	_asset_build_button=Button.new();_asset_build_button.name="AssetReviewBlueprint";_asset_build_button.text="Review blueprint";_asset_build_button.custom_minimum_size.y=44;_asset_build_button.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_asset_link_row.add_child(_asset_build_button)
 	_asset_build_button.pressed.connect(func():
-		if not selected_id.is_empty():asset_build_requested.emit(selected_id))
+		if not selected_id.is_empty():
+			if asset_catalog!=null and asset_catalog.connection_kind(selected_id)=="transport":asset_transport_requested.emit(selected_id)
+			else:asset_build_requested.emit(selected_id))
 	_asset_resource_picker=OptionButton.new();_asset_resource_picker.name="AssetStockLinks";_asset_resource_picker.fit_to_longest_item=false;_asset_resource_picker.clip_text=true;_asset_resource_picker.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_asset_link_row.add_child(_asset_resource_picker)
 	_asset_resource_button=Button.new();_asset_resource_button.name="AssetOpenStock";_asset_resource_button.text="Open stock";_asset_resource_button.custom_minimum_size.y=44;_asset_link_row.add_child(_asset_resource_button)
 	_asset_resource_button.pressed.connect(func():
@@ -367,7 +370,8 @@ func _selected(i:int)->void:
 		if profile.is_empty():detail.text="Asset reference unavailable";return
 		detail.text=ProfilePanel.profile_text(profile)
 		var connection:Dictionary=profile.get("gameplay_connection",{})
-		_asset_build_button.visible=connection.get("kind","")=="build"
+		_asset_build_button.visible=connection.get("kind","") in ["build","transport"]
+		_asset_build_button.text="Open logistics" if connection.get("kind","")=="transport" else "Review blueprint"
 		_asset_resource_button.text="Open stock"
 		_asset_resource_picker.clear()
 		for resource in connection.get("resource_ids",[]):

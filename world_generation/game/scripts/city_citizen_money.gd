@@ -5,6 +5,8 @@ extends RefCounted
 ## Police misconduct is an actual nonviolent money transfer, not an accusation
 ## of a citizen for an unrelated missing-stock incident.
 const SCHEMA:=4
+const HAUL_SCHEMA:=5
+const V4_PAY:={"guard":3,"watch":4,"police":6,"teacher":5,"builder":4,"farmer":3,"hunter":4,"craftsman":5,"care_worker":5,"water_collector":3}
 const V3_PAY:={"guard":3,"watch":4,"police":6,"teacher":5,"builder":4,"farmer":3,"hunter":4,"craftsman":5,"care_worker":5}
 const PREVIOUS_PAY:={"guard":3,"watch":4,"police":6,"teacher":5}
 const CURRENCY_NAME:="OriginCoin"
@@ -17,7 +19,7 @@ const OPENING_CREDIT:=10
 const MAX_DAY:=40000000
 const MAX_PEOPLE:=4096
 const MAX_CASES:=4096
-const PAY:={"guard":3,"watch":4,"police":6,"teacher":5,"builder":4,"farmer":3,"hunter":4,"craftsman":5,"care_worker":5,"water_collector":3}
+const PAY:={"guard":3,"watch":4,"police":6,"teacher":5,"builder":4,"farmer":3,"hunter":4,"craftsman":5,"care_worker":5,"water_collector":3,"hauler":3}
 const ADULT_COST:=2
 const CHILD_COST:=0
 const ADULT_DAYS:=18*365
@@ -286,7 +288,14 @@ func report_since(day:int,survival=null)->Array:
 	events.sort_custom(func(a,b):return int(a.day)<int(b.day) if int(a.day)!=int(b.day) else str(a.key)<str(b.key))
 	return events
 
-func snapshot()->Dictionary:return {"schema":SCHEMA,"start_day":start_day,"last_day":last_day,"treasury":treasury,"accounts":_accounts.duplicate(true),"cases":_cases.duplicate(true),"last_shifts":_last_shifts.duplicate(true),"last_totals":_last_totals.duplicate(true),"currency":{"stage":stage_index,"unlock_day":unlock_day,"stage_days":_stage_days.duplicate(),"legacy":_legacy_currency,"activation_serial":_activation_serial,"fee_start_day":_fee_start_day,"public_balance":public_balance,"tax_rate":tax_rate,"purchases":_purchases.duplicate(true)}}
+func snapshot()->Dictionary:
+	var schema:=SCHEMA
+	var accounts:=_accounts.duplicate(true)
+	for a in accounts.values():
+		if int(a.due.get("hauler",0))>0 or int(a.paid.get("hauler",0))>0:schema=HAUL_SCHEMA;break
+	if schema==SCHEMA:
+		for a in accounts.values():a.due.erase("hauler");a.paid.erase("hauler")
+	return {"schema":schema,"start_day":start_day,"last_day":last_day,"treasury":treasury,"accounts":accounts,"cases":_cases.duplicate(true),"last_shifts":_last_shifts.duplicate(true),"last_totals":_last_totals.duplicate(true),"currency":{"stage":stage_index,"unlock_day":unlock_day,"stage_days":_stage_days.duplicate(),"legacy":_legacy_currency,"activation_serial":_activation_serial,"fee_start_day":_fee_start_day,"public_balance":public_balance,"tax_rate":tax_rate,"purchases":_purchases.duplicate(true)}}
 func _worked(careers,id:String,role:String,day:int)->bool:
 	var work:Dictionary=careers.profile(id).get("work_history",{}).get(role,{})
 	return not work.is_empty() and int(work.first)<=day and int(work.last)>=day and int(work.days)>0
@@ -323,7 +332,15 @@ func restore(raw,completed_day:int,survival,careers,safety=null)->bool:
 			for role in V3_PAY:
 				if not a.paid.has(role) or not a.due.has(role):return false
 			a.paid.water_collector=0;a.due.water_collector=0
-	if not raw is Dictionary or raw.size()!=9 or raw.get("schema")!=SCHEMA or not _whole(raw.get("start_day"),0,completed_day) or not _whole(raw.get("last_day"),int(raw.start_day),completed_day) or not _whole(raw.get("treasury"),0,TOTAL_CREDITS):return false
+	if raw is Dictionary and raw.get("schema")==SCHEMA:
+		if raw.size()!=9 or not raw.get("accounts") is Dictionary:return false
+		raw=raw.duplicate(true);raw.schema=HAUL_SCHEMA
+		for a in raw.accounts.values():
+			if not a is Dictionary or not a.get("paid") is Dictionary or not a.get("due") is Dictionary or a.paid.size()!=V4_PAY.size() or a.due.size()!=V4_PAY.size():return false
+			for role in V4_PAY:
+				if not a.paid.has(role) or not a.due.has(role):return false
+			a.paid.hauler=0;a.due.hauler=0
+	if not raw is Dictionary or raw.size()!=9 or raw.get("schema")!=HAUL_SCHEMA or not _whole(raw.get("start_day"),0,completed_day) or not _whole(raw.get("last_day"),int(raw.start_day),completed_day) or not _whole(raw.get("treasury"),0,TOTAL_CREDITS):return false
 	var start:=int(raw.start_day);var final_day:=int(raw.last_day)
 	if not raw.get("accounts") is Dictionary or raw.accounts.size()>MAX_PEOPLE or not raw.get("cases") is Dictionary or raw.cases.size()>MAX_CASES or not raw.get("last_shifts") is Dictionary or not raw.get("last_totals") is Dictionary:return false
 	if not raw.get("currency") is Dictionary:return false

@@ -19,6 +19,7 @@ const BasketStorage=preload("res://game/scripts/local_basket_storage.gd")
 const ExtraHousing=preload("res://game/scripts/city_housing_expansion.gd")
 const CivicVariants=preload("res://game/scripts/city_civic_variant_catalog.gd")
 const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
+const HaulCatalog=preload("res://game/scripts/city_haul_catalog.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
@@ -250,7 +251,9 @@ func _valid_def(r:Dictionary,production)->bool:
 		if r!=CivicVariants.definition(id):return false
 	elif SpecialStorage.has(id):
 		if r!=SpecialStorage.definition(id):return false
-	elif bool(r.get("procedural_special_storage",false)) or bool(r.get("procedural_civic_variant",false)) or bool(r.get("procedural_housing",false)) or bool(r.get("procedural_industry",false)) or bool(r.get("procedural_storage",false)) or bool(r.get("procedural_training",false)) or bool(r.get("procedural_safety",false)) or bool(r.get("procedural_plot",false)) or bool(r.get("procedural_path",false)) or not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
+	elif HaulCatalog.has(id):
+		if r!=HaulCatalog.definition(id):return false
+	elif bool(r.get("procedural_haul_endpoint",false)) or bool(r.get("procedural_special_storage",false)) or bool(r.get("procedural_civic_variant",false)) or bool(r.get("procedural_housing",false)) or bool(r.get("procedural_industry",false)) or bool(r.get("procedural_storage",false)) or bool(r.get("procedural_training",false)) or bool(r.get("procedural_safety",false)) or bool(r.get("procedural_plot",false)) or bool(r.get("procedural_path",false)) or not str(r.get("pack_file","")).ends_with(".glb") or str(r.pack_file).get_file()!=str(r.pack_file) or str(r.get("asset_path","")) not in ["assets/runtime/buildings/"+str(r.pack_file),"assets/runtime/buildings/priority/"+str(r.pack_file)]:return false
 	if not r.get("mesh_roles",null) is Dictionary:return false
 	var operation_blockers = r.get("operation_blockers",[])
 	if not operation_blockers is Array or operation_blockers.size()>16:return false
@@ -699,8 +702,8 @@ func _view_nearer(a:Array,b:Array)->bool:
 ## Thus 27 neighboring buckets conservatively cover date line, pole, and
 ## ordinary queries. The original exact distance and ID order still decide.
 ## No new index, no owner mutation, no full record projection before limiting.
-func building_view_nearest(lat:float,lon:float,max_distance_m:float,limit:int)->Array:
-	if _world==null or not _coord_valid(lat,lon) or not is_finite(max_distance_m) or max_distance_m<1 or max_distance_m>MAX_VIEW_RADIUS_M or limit<=0 or limit>MAX_VIEW_ROWS:return []
+func building_view_nearest(lat:float,lon:float,max_distance_m:float,limit:int,definition_ids:Array=[])->Array:
+	if _world==null or not _coord_valid(lat,lon) or not is_finite(max_distance_m) or max_distance_m<1 or max_distance_m>MAX_VIEW_RADIUS_M or limit<=0 or limit>MAX_VIEW_ROWS or definition_ids.size()>32:return []
 	var buckets:Array=[]
 	if _world is SphereWorld:
 		var at:=_occupation_cell(lat,lon)
@@ -718,7 +721,7 @@ func building_view_nearest(lat:float,lon:float,max_distance_m:float,limit:int)->
 	for bucket in buckets:
 		for id in bucket:
 			var row:Dictionary=_records[id]
-			if row.status=="cancelled":continue
+			if row.status=="cancelled" or (not definition_ids.is_empty() and row.definition_id not in definition_ids):continue
 			var dist:=float(_world.distance_m(lat,lon,float(row.lat),float(row.lon)))
 			if not is_finite(dist) or dist>max_distance_m:continue
 			if nearest.size()==limit:

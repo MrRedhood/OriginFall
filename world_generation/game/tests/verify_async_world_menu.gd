@@ -75,7 +75,7 @@ func _run()->void:
 		var w=menu.world
 		ck(w.world is Virtual and not w.world.reference_mode and w.world.atlas_hash()==Virtual.atlas_identity(seed),label+" exact new virtual geography, including same numeric reference seed")
 		ck(w.virtual_horizon.requested.size()==36 and w.virtual_horizon.render_window_km==12 and w.virtual_horizon.resident.size()==36,label+" actual 12km coarse window plus 25 detail chunks")
-		var expected_flora:int=World.FLORA_CURRENT
+		var expected_flora:int=World.FLORA_WILD_EXPANSION
 		ck(w.world.flora_revision()==expected_flora,label+" actual new-world selected explicit flora revision before life")
 		ck(w.world.world_seed==seed and w.living.ecology.world==w.world,label+" selected world and ecology own same actual seed")
 		ck(w.workshop.production.inventory_snapshot().is_empty(),label+" no free reference or fixture stock")
@@ -88,7 +88,7 @@ func _run()->void:
 		# did not alter any seed content. Legacy sphere parity remains covered
 		# by verify_prepared_world_map and real recovery UI fixtures.
 		var expected=Virtual.new()
-		var expected_ok:bool=expected.configure_virtual(seed)
+		var expected_ok:bool=expected.configure_virtual(seed,1500000,2,expected_flora)
 		ck(expected_ok and expected.atlas_hash()==atlas_hash and expected.environment_hash()==env_hash,label+" deterministic virtual geography parity")
 		var image_hash:=HashingContext.new()
 		image_hash.start(HashingContext.HASH_SHA256);image_hash.update(expected.environment_map_image().get_data())

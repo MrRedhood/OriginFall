@@ -1,6 +1,8 @@
 extends Node3D
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
+const HaulPanel=preload("res://game/scripts/city_haul_panel.gd")
+const HaulPresenter=preload("res://game/scripts/city_haul_presenter.gd")
 const GeographyObserved=preload("res://game/scripts/geography_observed.gd")
 signal world_return
 signal world_saved(seed:int,game_day:int)
@@ -128,7 +130,7 @@ func _refresh_virtual_benchmark_visibility()->void:
 	# previews, card menus, map gestures, or real modal actions.
 	var want:=camp_picker==null and not map_open
 	if want:
-		for panel in [profile_panel,construction_panel,build_catalog,recipe_book,gather_panel,cultivation_panel,leave_dialog,recovery_dialog,repair_dialog]:
+		for panel in [profile_panel,construction_panel,build_catalog,recipe_book,gather_panel,cultivation_panel,haul_panel,leave_dialog,recovery_dialog,repair_dialog]:
 			if is_instance_valid(panel) and panel.visible:want=false;break
 	if want and hud_layout!=null:
 		for dialog in [hud_layout._details,hud_layout._calendar,hud_layout._world_dialog,hud_layout._needs_dialog,hud_layout._economy_dialog,hud_layout._stock_dialog,hud_layout._journal_dialog,hud_layout._research_dialog]:
@@ -157,6 +159,7 @@ func snapshot_metrics()->Dictionary:
 		report["fauna_lod"]=living.presenter.get_visual_counts()
 	if building_presenter!=null and building_presenter.has_method("batch_metrics"):
 		report["building_batches"]=building_presenter.batch_metrics()
+	if haul_presenter!=null:report["haul_lod"]=haul_presenter.metrics()
 	var geometry:=_virtual_geometry_metrics()
 	report["active_triangles"]=geometry.triangles if geometry.complete else null
 	report["geometry"]=geometry
@@ -306,6 +309,10 @@ const IndependentSession=preload("res://game/scripts/independent_session.gd")
 const ConstructionPanel=preload("res://game/scripts/construction_panel.gd")
 const CultivationPanel=preload("res://game/scripts/cultivation_panel.gd")
 var cultivation_panel
+var haul_panel
+var haul_presenter
+var haul_last_refresh:=-1000
+var haul_last_anchor:Array=[]
 const CultivationProjection=preload("res://game/scripts/cultivation_projection.gd")
 var cultivation_projection
 var cultivation_last_refresh:=-1000
@@ -452,6 +459,7 @@ func _ready()->void:
 	Graphics.apply_preferences(graphics_preferences,get_viewport(),camera,living.presenter)
 	profile_catalog=Profiles.new(ProductionCatalog.new())
 	building_presenter=BuildingPresenter.new();add_child(building_presenter)
+	haul_presenter=HaulPresenter.new();add_child(haul_presenter)
 	settler_view=SettlerView.new();add_child(settler_view)
 	cultivation_projection=CultivationProjection.new();add_child(cultivation_projection)
 	construction_panel=ConstructionPanel.new();root.add_child(construction_panel)
@@ -473,6 +481,7 @@ func _ready()->void:
 		_camera_input_dirty=true)
 	construction_panel.site_preview_changed.connect(_show_site_quote)
 	construction_panel.stock_reference_requested.connect(_open_stock_reference)
+	construction_panel.haul_requested.connect(func(_id):_open_haul_panel())
 	construction_panel.supply_reference_requested.connect(_open_supply_reference)
 	construction_panel.visibility_changed.connect(func():
 		if not construction_panel.visible:site_footprint.clear())
@@ -505,6 +514,7 @@ func _ready()->void:
 		construction_panel.refresh()
 		if construction_panel.select_building_instance(instance_id) and construction_panel.select_recipe(recipe_id):
 			recipe_book.hide();gather_panel.hide();construction_panel.show())
+	recipe_book.asset_transport_requested.connect(func(_id):_open_haul_panel())
 	recipe_book.asset_build_requested.connect(func(id):
 		if map_open or workshop==null or not workshop.ready or workshop.construction.definition(id).is_empty():return
 		construction_panel.refresh()
@@ -512,6 +522,7 @@ func _ready()->void:
 			recipe_book.hide();gather_panel.hide();construction_panel.show())
 	var nearby:=Button.new();nearby.text="Gather nearby";nearby.position=Vector2(298,144);nearby.custom_minimum_size=Vector2(137,40);root.add_child(nearby);nearby.pressed.connect(func():pending_discovery=true;living.message="Discovering reachable sources")
 	cultivation_panel=CultivationPanel.new();root.add_child(cultivation_panel);cultivation_panel.bind(_cultivation_view,_workshop_command);cultivation_panel.hide()
+	haul_panel=HaulPanel.new();root.add_child(haul_panel);haul_panel.bind(_haul_view,_haul_quote,_workshop_command);haul_panel.hide()
 	var cultivate:=Button.new();cultivate.text="Cultivate";cultivate.custom_minimum_size=Vector2(115,40);root.add_child(cultivate);cultivate.pressed.connect(_toggle_cultivation)
 	profile_panel=ProfilePanel.new(world_icon_source);root.add_child(profile_panel);profile_panel.reference_requested.connect(_open_asset_reference)
 	profile_panel.visibility_changed.connect(_update_close_wildlife_inspection)
@@ -572,7 +583,7 @@ func _ready()->void:
 		if workshop==null or not workshop.ready:return values
 		for id in HUDLayout.STOCK_KEYS:values[id]=workshop.production.available(id)
 		return values)
-	for card in [[construction_panel,390.0],[recipe_book,430.0],[gather_panel,420.0],[profile_panel,365.0],[atlas_panel,444.0],[cultivation_panel,400.0]]:hud_layout.register_card(card[0],card[1])
+	for card in [[construction_panel,390.0],[recipe_book,430.0],[gather_panel,420.0],[profile_panel,365.0],[atlas_panel,444.0],[cultivation_panel,400.0],[haul_panel,430.0]]:hud_layout.register_card(card[0],card[1])
 	var data=JSON.parse_string(FileAccess.get_file_as_string("res://data/natural_asset_bindings.json"))
 	for row in data:binds[row.id]=row.path.get_file()
 	binds["PRS-000117"]="Gravemica_Cave_Exterior.glb"
@@ -710,6 +721,7 @@ func _place_camp()->void:
 	settler_view.begin_arrival(world,workshop.camp,workshop.construction,target,zoom)
 
 func _toggle_map()->void:
+	if haul_panel!=null:haul_panel.hide()
 	_camera_gestures.reset()
 	if map_open:
 		map_open=false;map.visible=false;map.reset_browser()
@@ -738,6 +750,7 @@ func _season()->void:
 	if living!=null:living.request_days(91)
 
 func _jump(lat:float,lon:float,keep_gesture:bool=false)->void:
+	if haul_panel!=null:haul_panel.hide()
 	if site_footprint!=null:site_footprint.clear()
 	_camp_preview_key.clear()
 	if cultivation_panel!=null:cultivation_panel.hide()
@@ -1365,6 +1378,9 @@ func _visible_region_status()->String:
 	if workshop!=null and workshop.civic!=null:
 		var care:Dictionary=workshop.civic.view()
 		summary+="\n\nSupportive care: %d actual visits · %d staffed workplaces · %d lifetime clinic / %d hospital visits."%[int(care.visits_today),care.staff.size(),int(care.total_clinic_visits),int(care.total_hospital_visits)]
+	if workshop!=null and workshop.leisure!=null:
+		var leisure:Dictionary=workshop.leisure.view()
+		summary+="\n\nCommunal wellbeing: %d voluntary visits today · %d venue types used."%[leisure.visits_today.size(),leisure.total_by_venue.size()]
 	if workshop!=null and workshop.money!=null:
 		var finances:Dictionary=workshop.money.view()
 		if not finances.get("active",false):summary+="\n\nResource economy · OriginCoin not yet researched."
@@ -1390,6 +1406,7 @@ func _inspect_candidates()->Array:
 	if living!=null and living.presenter!=null:candidates.append_array(living.presenter.inspection_candidates())
 	if settler_view!=null:candidates.append_array(settler_view.inspection_candidates())
 	candidates.append_array(construction_inspection_candidates())
+	if haul_presenter!=null:candidates.append_array(haul_presenter.inspection_candidates())
 	return candidates
 
 func inspect_screen(pos:Vector2)->Dictionary:
@@ -1439,6 +1456,8 @@ func inspect_screen(pos:Vector2)->Dictionary:
 	elif hit.kind=="building" and workshop!=null:
 		var state:Dictionary=workshop.construction.progress(hit.id)
 		observed={"Construction status":state.get("status","unknown"),"Current stage":state.get("stage_name",""),"Labor":"%d / %d"%[int(state.get("labor_done",0)),int(state.get("labor_total",0))],"Condition":"%.1f%%"%float(state.get("condition_percent",0))}
+	elif hit.kind=="carrier":
+		observed=hit.get("observed",{}).duplicate(true)
 	elif hit.kind=="natural":
 		observed["World object"]="Observed exterior at current location"
 		if living!=null:observed.merge(living.inspect_observed("natural",hit.id),true)
@@ -1454,6 +1473,7 @@ func _tap_profile(pos:Vector2)->void:
 	if not selected.is_empty():
 		construction_panel.hide();recipe_book.hide();gather_panel.hide()
 		if cultivation_panel!=null:cultivation_panel.hide()
+		if haul_panel!=null:haul_panel.hide()
 		selected_natural_id=str(selected.get("instance_id",""))
 		profile_panel.open_profile(selected,_gather_actions(selected),_queue_selected_gather)
 		_update_close_wildlife_inspection()
@@ -1622,6 +1642,8 @@ func _rebase_virtual(x:float,z:float)->void:
 func _setup_workshop()->void:
 	if workshop!=null and workshop.has_method("close_site_clearance"):workshop.close_site_clearance()
 	if settler_view!=null:settler_view.reset()
+	if haul_presenter!=null:haul_presenter.clear()
+	if haul_panel!=null:haul_panel.hide()
 	workshop=IndependentSession.new(_development_fixture_mode)
 	if not workshop.configure(world,profile_catalog.production_catalog):return
 	workshop.set_site_read_guard(func():return living!=null and living.focus_job==null and living.ready_for_life and living.world==world and living._at_boundary() and workshop.synchronized(_current_game_day()))
@@ -1762,6 +1784,10 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 		if result.ok:
 			living.message=str(result.reason)
 			cultivation_last_refresh=-1000
+	elif str(cmd.get("action","")) in ["haul_assemble","haul_cancel_assembly","haul_request","haul_cancel"]:
+		var ctx:=_workshop_context()
+		if ctx.is_empty():return {"ok":false,"reason":"Select an actual depot location"}
+		result=workshop.command_haul(cmd,float(ctx.lat),float(ctx.lon),_current_game_day())
 	elif str(cmd.get("action","")) in ["cache_deposit","cache_retrieve"]:
 		var ctx:=_workshop_context()
 		if not ctx.has("lat") or not ctx.has("lon"):return {"ok":false,"reason":"Select an actual world location"}
@@ -1774,7 +1800,7 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 	else:result=workshop.command(cmd,_current_game_day())
 	if result.get("ok",false):
 		_virtual_marker_dirty=true
-		if city_journal!=null and str(cmd.get("action","")) in ["set_origincoin_tax","place","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest","demolish"]:
+		if city_journal!=null and str(cmd.get("action","")) in ["set_origincoin_tax","place","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest","demolish","haul_assemble","haul_cancel_assembly","haul_request","haul_cancel"]:
 			var action:String=str(cmd.action)
 			var text:String=str(result.get("reason",""))
 			if action=="demolish":
@@ -1812,6 +1838,7 @@ func _wildlife_reference_rows()->Array[Dictionary]:
 	return workshop.wildlife_observations.list_reference(living.ecology)
 
 func _toggle_recipe_book()->void:
+	if haul_panel!=null:haul_panel.hide()
 	if recipe_book==null:return
 	if cultivation_panel!=null:cultivation_panel.hide()
 	if gather_panel!=null:gather_panel.hide()
@@ -1860,6 +1887,11 @@ func _city_journal_tick()->void:
 			for event in workshop.careers.report_since(prior_day):city_journal.record(int(event.day),str(event.text),"event")
 		if workshop.civic!=null:
 			for event in workshop.civic.report_since(prior_day):city_journal.record(int(event.day),str(event.text),"event")
+		if workshop.haul!=null:
+			var assignments:Array=workshop.haul.daily_assignments(d)
+			if not assignments.is_empty():city_journal.record(d,"%d named workers completed real carrier assembly or travel work."%assignments.size(),"result")
+		if workshop.leisure!=null:
+			for event in workshop.leisure.report_since(prior_day):city_journal.record(int(event.day),str(event.text),"event")
 		if workshop.water_service!=null:
 			var collectors:Array=workshop.water_service.staffed_assignments(d)
 			if not collectors.is_empty():
@@ -1997,6 +2029,7 @@ func _open_build_category(group:String)->void:
 	if build_catalog.visible:build_catalog.open_category(group)
 
 func _toggle_workshop()->void:
+	if haul_panel!=null:haul_panel.hide()
 	if workshop==null or not workshop.ready:return
 	if cultivation_panel!=null:cultivation_panel.hide()
 	if recipe_book!=null:recipe_book.hide()
@@ -2029,6 +2062,33 @@ func _refresh_cultivation_local(day_now:int)->void:
 	cultivation_projection.refresh(world,data.get("plots",[]),day_now,_cultivation_species_mesh)
 	if cultivation_panel!=null and cultivation_panel.visible:cultivation_panel.refresh()
 
+func _haul_view()->Dictionary:
+	if workshop==null or not workshop.ready or living==null or living.focus_job!=null:return {"ok":false,"reason":"City is preparing."}
+	var ctx:=_workshop_context()
+	if ctx.is_empty():return {"ok":false,"reason":"Select a depot location."}
+	return workshop.haul_view(float(ctx.lat),float(ctx.lon),_current_game_day())
+
+func _haul_quote(raw:Dictionary)->Dictionary:
+	var ctx:=_workshop_context()
+	if ctx.is_empty() or map_open:return {"ok":false,"reason":"Select a depot location."}
+	return workshop.haul_quote(raw,float(ctx.lat),float(ctx.lon),_current_game_day())
+
+func _open_haul_panel()->void:
+	if haul_panel==null or workshop==null or workshop.haul==null or map_open or camp_picker!=null:return
+	if is_instance_valid(build_catalog) and build_catalog.visible:build_catalog._dismiss()
+	construction_panel.hide();recipe_book.hide();gather_panel.hide();cultivation_panel.hide();profile_panel.close_profile()
+	haul_panel.open_panel()
+
+func _refresh_local_haul(day:int)->void:
+	if haul_presenter==null or workshop==null or not workshop.ready:return
+	var now:=Time.get_ticks_msec()
+	var anchor:Array=[world.anchor_lat,world.anchor_lon,world.anchor_height]
+	if now-haul_last_refresh<250 and anchor==haul_last_anchor:return
+	haul_last_refresh=now;haul_last_anchor=anchor
+	var ctx:=_workshop_context()
+	if ctx.has("lat") and ctx.has("lon"):haul_presenter.refresh(world,workshop.haul,float(ctx.lat),float(ctx.lon))
+	if haul_panel!=null and haul_panel.visible:haul_panel.refresh()
+
 func _cultivation_view()->Dictionary:
 	if workshop==null or not workshop.ready or living==null or living.focus_job!=null:return {}
 	var ctx:=_workshop_context()
@@ -2036,6 +2096,7 @@ func _cultivation_view()->Dictionary:
 	return workshop.cultivation_view(float(ctx.lat),float(ctx.lon),_current_game_day())
 
 func _toggle_cultivation()->void:
+	if haul_panel!=null:haul_panel.hide()
 	if cultivation_panel==null or workshop==null or not workshop.ready or map_open:return
 	if recipe_book!=null:recipe_book.hide()
 	if gather_panel!=null:gather_panel.hide()
@@ -2087,6 +2148,7 @@ func _process_workshop()->void:
 	_sync_city_population()
 	if _virtual_marker_dirty:_refresh_virtual_markers(true)
 	_refresh_cultivation_local(d)
+	_refresh_local_haul(d)
 	# A panel opened mid-budgeted ecology tick must retry once the live
 	# authority settles, even if the camera and calendar day did not change.
 	if not workshop_dirty and not workshop_view_wait and construction_panel.waiting_for_site_boundary() and living._at_boundary() and workshop.synchronized(d):construction_panel.refresh_pending_site()
@@ -2282,6 +2344,7 @@ func _prepare_initial_world(seed:int,restore:bool=false):
 	var use_virtual:=requested_virtual and not restore
 	var virtual_side:int=VirtualCoordinates.SIDE_M
 	var fauna_revision:=2 if use_virtual else 0
+	var flora_version:=World.FLORA_WILD_EXPANSION if use_virtual else World.FLORA_SEED_STOCK
 	if restore:
 		# The checked payload identifies its world contract. A damaged current
 		# generation may use previous metadata as a hint but never auto-loads it.
@@ -2295,12 +2358,13 @@ func _prepare_initial_world(seed:int,restore:bool=false):
 				else:use_virtual=saved_atlas==VirtualWorld.atlas_identity(seed)
 				if use_virtual:
 					fauna_revision=FaunaRoster.revision_for_saved_digest(saved.data.get("ecology",{}).get("v1_fauna_roster_sha256"))
-					if fauna_revision<0 or (virtual_side==VirtualCoordinates.LEGACY_SIDE_M and fauna_revision!=0):return {"recovery_required":true}
+					flora_version=World.saved_flora_revision(saved.data,seed)
+					if fauna_revision<0 or flora_version not in [World.FLORA_SEED_STOCK,World.FLORA_WILD_EXPANSION] or (virtual_side==VirtualCoordinates.LEGACY_SIDE_M and (fauna_revision!=0 or flora_version!=World.FLORA_SEED_STOCK)):return {"recovery_required":true}
 				break
 	if restore and _v1_package() and not use_virtual:return {"recovery_required":true}
 	if use_virtual:
 		var virtual:=VirtualWorld.new()
-		return _prepared_world_result(virtual) if virtual.configure_virtual(seed,virtual_side,fauna_revision) else null
+		return _prepared_world_result(virtual) if virtual.configure_virtual(seed,virtual_side,fauna_revision,flora_version) else null
 	# Determine exact stored flora revision before materializing *anything*.
 	# Reference always uses its historic packaged geography. A new generated
 	# world opts into the appended supplemental layer; legacy restore stays 0.
@@ -2361,4 +2425,5 @@ func _notification(what:int)->void:
 			if not recipe_book.handle_back():recipe_book.hide()
 		elif gather_panel!=null and gather_panel.visible:gather_panel.hide()
 		elif cultivation_panel!=null and cultivation_panel.visible:cultivation_panel.hide()
+		elif haul_panel!=null and haul_panel.visible:haul_panel.hide()
 		elif is_instance_valid(leave_dialog) and worker==null:leave_dialog.popup_centered()

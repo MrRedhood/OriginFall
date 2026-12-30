@@ -9,6 +9,7 @@ const ExtraHousing=preload("res://game/scripts/city_housing_expansion.gd")
 const CropVisuals=preload("res://game/scripts/city_crop_visuals.gd")
 const CivicVariants=preload("res://game/scripts/city_civic_variant_catalog.gd")
 const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
+const HaulCatalog=preload("res://game/scripts/city_haul_catalog.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
@@ -57,6 +58,7 @@ func visual_catalog()->Dictionary:
 		if ExtraHousing.has(str(d.id)):entry["procedural_housing"]=true
 		if CivicVariants.has(str(d.id)):entry["procedural_civic_variant"]=true
 		if SpecialStorage.has(str(d.id)):entry["procedural_special_storage"]=true
+		if HaulCatalog.has(str(d.id)):entry["procedural_haul_endpoint"]=true
 		if d.has("archetype_id"):entry["archetype_id"]=str(d.archetype_id)
 		defs.append(entry)
 	return {"ok":true,"version":API_VERSION,"world_seed":str(world.world_seed),"definitions":defs}
