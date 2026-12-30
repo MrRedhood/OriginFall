@@ -396,7 +396,106 @@ func _end_arrival()->void:
 	_arrival_world=null
 	_arrival_point=[]
 
+# A shift owns its outcome. These paths only move the existing resident
+# models. Terrain sampling is bounded even when every display slot is busy.
+var _travel:Dictionary={}
+var _motion:Dictionary={}
+var _seen_shift:Dictionary={}
+var _travel_world
+var _sample_cursor:=0
+const SEARCH_SAMPLES_PER_FRAME:=8
+
+func _travel_clip(i:int,moving:bool)->void:
+	if not actors.has(i) or not _motion.has(i):return
+	var player:AnimationPlayer=actors[i].get_node_or_null("CitizenMotion")
+	if player==null:return
+	var clips:Dictionary=_motion[i]
+	var key:="walk" if moving else "idle"
+	var clip:=str(clips.get(key,clips.get("idle_rest_breathing","")))
+	if not clip.is_empty() and player.current_animation!=clip:player.play(clip,.16)
+	player.speed_scale=0.0 if _paused else 1.0
+
+func _clear_search_walks()->void:
+	for i in _travel:
+		if i<_targets.size():_targets[i]=_travel[i].home
+		_travel_clip(i,false)
+	_travel.clear()
+	_travel_world=null
+
+func sync_search_walks(w,people:Array,orders:Dictionary)->void:
+	if orders.is_empty():return
+	_travel_world=w
+	for i in mini(people.size(),_targets.size()):
+		var id:String=people[i].entity_id
+		if not orders.has(id):continue
+		var row:Dictionary=orders[id]
+		if int(_seen_shift.get(id,-1))>=int(row.day):continue
+		_seen_shift[id]=row.day
+		_entering.erase(i);_arriving.erase(i)
+		var home:Dictionary=_travel[i].home if _travel.has(i) else _targets[i].duplicate()
+		var point:Array=row.point
+		var angle:=i*2.39996323
+		var offset:=1.2+0.65*sqrt(float(i))
+		var dest:Array=w.geodesic(point[0],point[1],cos(angle)*offset,sin(angle)*offset)
+		var stops:Array[Vector3]=[]
+		for geo in [dest,row.get("via",[])]:
+			if geo.is_empty():continue
+			var xy:Array=w.local_xy(geo[0],geo[1])
+			stops.append(Vector3(xy[0],0,xy[1]))
+		stops.append(home.pos)
+		_travel[i]={"home":home,"stops":stops,"leg":0,"wait":float(i%8)*.09,"moving":false,"next":_targets[i].pos}
+
+func _advance_search_walks(delta:float)->void:
+	if _paused or _travel.is_empty() or _travel_world==null:return
+	var keys:=_travel.keys()
+	var budget:=SEARCH_SAMPLES_PER_FRAME
+	for k in keys.size():
+		var i:int=keys[(k+_sample_cursor)%keys.size()]
+		var route:Dictionary=_travel[i]
+		if route.wait>0:
+			route.wait-=delta
+			_travel_clip(i,false)
+			continue
+		var t:Dictionary=_targets[i]
+		var pos:Vector3=t.pos
+		if pos.distance_to(route.next)<.01:
+			var goal:Vector3=route.stops[route.leg]
+			var direction:=Vector3(goal.x-pos.x,0,goal.z-pos.z)
+			if direction.length()<.05:
+				route.leg+=1
+				route.wait=1.3
+				route.moving=false
+				_travel_clip(i,false)
+				if route.leg>=route.stops.size():
+					_targets[i]=route.home
+					_travel.erase(i)
+					if actors.has(i):
+						actors[i].position=route.home.pos
+						actors[i].rotation.y=route.home.angle
+				continue
+			if budget<=0:continue
+			budget-=1
+			var step:=direction.limit_length(2.0)
+			var dest:=pos+step
+			var surface:Dictionary=_travel_world.local_sample(dest.x,dest.z,0)
+			dest.y=float(surface.height)-_travel_world.anchor_height
+			if surface.water!="none" or absf(dest.y-pos.y)>maxf(.45,step.length()*.55):
+				# Never draw an animal handler walking across open water.
+				route.leg=route.stops.size()-1
+				if goal.is_equal_approx(route.home.pos):
+					_targets[i]=route.home;_travel.erase(i);_travel_clip(i,false)
+				continue
+			route.next=dest
+			route.moving=true
+			t.angle=atan2(step.x,step.z)
+		t.pos=pos.move_toward(route.next,delta*1.45)
+		if actors.has(i):
+			actors[i].position=t.pos;actors[i].rotation.y=t.angle
+			_travel_clip(i,true)
+	_sample_cursor=(_sample_cursor+SEARCH_SAMPLES_PER_FRAME)%keys.size()
+
 func _retire(index:int)->void:
+	_motion.erase(index)
 	_arriving.erase(index)
 	var actor:Node3D=actors[index]
 	Presenter.retire_overrides(actor)
@@ -405,6 +504,8 @@ func _retire(index:int)->void:
 	actors.erase(index)
 
 func reset()->void:
+	_clear_search_walks()
+	_seen_shift.clear()
 	_end_arrival()
 	for index in actors.keys():_retire(index)
 	_queue.clear()
@@ -447,7 +548,7 @@ func _locate(w,camp,sites:Array,people:Array,working_ids:Array)->void:
 		if w.sample(point[0],point[1],0).water!="none":point=camp.point
 		_targets.append({"pos":_ground(w,point),"angle":angle-PI*.5})
 
-func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:Variant=null,working_override:Variant=null)->void:
+func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:Variant=null,working_override:Variant=null,search_orders:Dictionary={})->void:
 	if camp==null:
 		if _camp_id!=0:reset()
 		return
@@ -476,9 +577,11 @@ func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:V
 	_unrendered_residents=unrendered
 	var sites:Array=owner.resident_sites()
 	if _anchor!=[w.anchor_lat,w.anchor_lon,w.anchor_height] or sites!=_last_sites or working_ids!=_working_ids:
+		_clear_search_walks()
 		_end_arrival();_working_ids=working_ids.duplicate()
 		_locate(w,camp,sites,people,working_ids)
 	_paused=paused
+	sync_search_walks(w,people,search_orders)
 	# Explicit pause freezes ordinary animations, but an unfinished cosmetic
 	# introduction has no simulation time/stock authority and must not
 	# leave the settled population visually stuck outside its actual camp.
@@ -503,6 +606,7 @@ func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:V
 
 func _process(delta:float)->void:
 	_advance_walks(delta)
+	_advance_search_walks(delta)
 	var state:=presenter.poll()
 	if not state.ok and not _queue.is_empty():
 		for i in _queue:
@@ -532,6 +636,7 @@ func _process(delta:float)->void:
 		return
 	var actor:Node3D=result.actor
 	actors[index]=actor
+	_motion[index]=result.animation_map
 	add_child(actor)
 	actor.position=_targets[index].pos
 	actor.rotation.y=_targets[index].angle
