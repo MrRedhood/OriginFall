@@ -127,10 +127,10 @@ func initialize(w,plant_engine=null,life_engine=null,synthetic:bool=false)->bool
 		v1_roster_digest=policy.digest;_v1_spawn_ids=policy.spawn_ids;_v1_allowed_models=policy.allowed_models
 	return bool(lifecycle.configure(data,life_data,overlay).get("ok",false))
 
-# Additional managed species use the full staged bindings only. Do not add
+# Search-only managed adults have their own staged bindings. Do not add
 # these to the native spawn roster or change old roster digests.
 func _search_model(id:String)->bool:
-	return AnimalSites.enabled(world) and ProjectSettings.get_setting("application/config/v1_content_tier","legacy")!="v1" and profiles.get(id,{}).get("management")=="managed"
+	return AnimalSites.enabled(world) and id.begins_with("PAN-") and profiles.get(id,{}).get("management")=="managed" and str(profiles[id].model_stage).begins_with("adult")
 
 func _v1_model_allowed(id:String)->bool:
 	return v1_roster_digest.is_empty() or _v1_allowed_models.has(id)
