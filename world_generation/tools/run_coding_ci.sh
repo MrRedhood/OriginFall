@@ -73,7 +73,12 @@ run city-crisis-session 240 'CITY_CRISIS_SESSION_QA' --script res://game/tests/v
 run city-crisis-newborn 240 'CITY_CRISIS_NEWBORN_QA' --script res://game/tests/verify_crisis_newborn_exposure.gd
 run city-area-queue 240 'CITY_AREA_QUEUE_QA' --script res://game/tests/verify_city_area_queue.gd
 run city-wheat-residue-session 360 'CITY_WHEAT_RESIDUE_SESSION_QA' --script res://game/tests/verify_city_wheat_residue_session.gd
+run limestone-margin 360 'LIMESTONE_MARGIN_QA' --script res://game/tests/verify_limestone_margin_stock.gd
+run limestone-downstream 360 'LIMESTONE_DOWNSTREAM_QA' --script res://game/tests/verify_limestone_downstream.gd
+run paid-roof-tile 360 'VILLAGE_KILN_ROOF_QA' --script res://game/tests/verify_village_kiln_roof_tile.gd
+run livestock-economy 360 'LIVESTOCK_ECONOMY_QA' --script res://game/tests/verify_livestock_economy.gd
 run city-blueprint-session 240 'CITY_BLUEPRINT_SESSION_QA' --script res://game/tests/verify_city_blueprint_session.gd
+run city-density-redevelopment 360 'CITY_DENSITY_REDEVELOPMENT_QA' --script res://game/tests/verify_city_density_redevelopment.gd
 run city-tax-decision 360 'CITY_TAX_DECISION_QA' --script res://game/tests/verify_city_tax_decision.gd
 run city-planning-ui 360 'CITY_PLANNING_UI_QA' --script res://game/tests/verify_city_planning_ui.gd
 run optional-profile-default 120 'OPTIONAL_CONTENT_PROFILE_QA' --script res://game/tests/verify_optional_content_profiles.gd

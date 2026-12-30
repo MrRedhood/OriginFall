@@ -98,6 +98,29 @@ func credit_external(id:String,quantity:int,receipt_id:String)->bool:
 	_add(req);_external[receipt_id]={"resource":id,"quantity":quantity,"hour":clock}
 	return true
 
+## Same-site redevelopment has one ordinary demolition receipt per refunded
+## resource. Preflight the aggregate stock and all prospective build-stage
+## receipts before payment; an internal batch cannot partially credit salvage.
+func can_redevelopment_salvage(old_id:String,refund:Dictionary,new_id:String,stages:int)->bool:
+	if not catalog.valid or _pending or stages<1 or stages>64 or not _valid_units(refund,true):return false
+	for id in [old_id,new_id]:
+		var serial:=str(id).trim_prefix("BUILD-")
+		if not str(id).begins_with("BUILD-") or serial.length()!=8 or not serial.is_valid_int() or int(serial)<1 or str(id)!="BUILD-%08d"%int(serial):return false
+	if old_id==new_id or not _receipt_capacity_available(refund.size()+stages) or not _credit_fits(refund):return false
+	for res in refund:
+		if not _receipt_identity_available("demolition:"+old_id+":"+str(res)):return false
+	for i in stages:
+		if not _receipt_identity_available("build:"+new_id+":stage:"+str(i)):return false
+	return true
+
+func commit_redevelopment_salvage(old_id:String,refund:Dictionary,new_id:String,stages:int)->bool:
+	if not can_redevelopment_salvage(old_id,refund,new_id,stages):return _fail("Redevelopment salvage or future construction receipt capacity unavailable")
+	if not refund.is_empty():
+		_add(refund)
+		var ids:Array=refund.keys();ids.sort()
+		for res in ids:_external["demolition:"+old_id+":"+str(res)]={"resource":str(res),"quantity":int(refund[res]),"hour":clock}
+	return true
+
 ## A newly completed bread-wheat field may supply grain and its actual
 ## aboveground straw at the same day boundary. The farm owner computes the
 ## weather-adjusted yield and owns all progression. No intermediary partial

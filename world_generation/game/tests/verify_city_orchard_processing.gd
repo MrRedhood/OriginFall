@@ -46,10 +46,11 @@ func perform(stock,id:String,serial:int,at:int,owner)->int:
 
 func run()->void:
 	def_data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))
-	catalog=Catalog.new();var prior=Catalog.new(LEGACY)
+	catalog=Catalog.new();var prior=Catalog.new(LEGACY);var archived=Catalog.new("res://tests/fixtures/production_catalog_842.json")
 	var food:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(FOOD));var props:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(PROPS))
 	check(catalog.valid and prior.valid and catalog.accepts_save_digest(prior.digest),"Exact previous 800 catalog accepted")
-	check(prior.resource_count()==2559 and prior.list_recipes().size()==800 and food.recipes.size()==36 and props.recipes.size()==6 and food.resources.size()==11 and props.resources.size()==6 and catalog.resource_count()==2581 and catalog.list_recipes().size()==842,"Exactly approved orchard processing, shop, textile and field stock additions")
+	check(prior.resource_count()==2559 and prior.list_recipes().size()==800 and food.recipes.size()==36 and props.recipes.size()==6 and food.resources.size()==11 and props.resources.size()==6 and archived.valid and archived.resource_count()==2581 and archived.list_recipes().size()==842 and catalog.accepts_save_digest(archived.digest),"Exactly approved orchard processing, shop, textile and field stock additions in pinned 842 release")
+	check(catalog.resource_count()==archived.resource_count() and catalog.list_recipes().size()==archived.list_recipes().size()+1 and not catalog.recipe("village_kiln_roof_tile").is_empty(),"Additive current alternate kiln recipe, no new orchard or other stock identities")
 	for id in prior.resource_ids():check(catalog.resource(id)==prior.resource(id),"Exact prior resource "+id)
 	for row in prior.list_recipes():check(catalog.recipe(row.id)==row,"Exact prior recipe "+row.id)
 	var w:=VWorld.new();var session:=Session.new()

@@ -98,8 +98,17 @@ def main() -> None:
     p.add_argument("--food",type=Path,default=ROOT/"game/data/city_orchard_processing.json")
     p.add_argument("--props",type=Path,default=ROOT/"game/data/city_textile_prop_stock.json")
     p.add_argument("--check",action="store_true")
+    p.add_argument("--historical",action="store_true",help="Reproduce archived exact 842-recipe predecessor without modifying active catalog.")
     args=p.parse_args()
     catalog=build(json.loads(args.food.read_text()),json.loads(args.props.read_text()))
+    archived=ROOT/"tests/fixtures/production_catalog_842.json"
+    if args.historical or (args.check and archived.is_file()):
+        encoded=json.dumps(catalog,ensure_ascii=False,indent=2)+"\n"
+        assert archived.read_text()==encoded,"Exact archived 842 recipe predecessor mismatch"
+        print("Exact 842 orchard processing predecessor reproduced")
+        return
+    if archived.is_file():
+        raise ValueError("Active catalog has a successor; use --historical to reproduce 842 without overwriting it")
     for name,body in [("production_catalog.json",catalog),("production_dependency_report.json",catalog["dependency_report"])]:
         path=ROOT/"data"/name;encoded=json.dumps(body,ensure_ascii=False,indent=2)+"\n"
         if args.check:assert path.read_text()==encoded,name

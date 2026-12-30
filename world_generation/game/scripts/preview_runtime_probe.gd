@@ -1,5 +1,6 @@
 extends Node
 const ScreenGeometry=preload("res://game/scripts/physical_screen_geometry.gd")
+const FollowPick=preload("res://game/scripts/asset_pick.gd")
 ## Observational developer-preview startup probe. No state/stock/time changes.
 ## Included only in isolated developer APK stage. Runs once, then yields no work.
 ## Linux verification may opt in to --preview-probe-exit; normal app remains open.
@@ -8,6 +9,10 @@ const MAX_REPORT_SAMPLES:=256
 # Godot's Android print transport can truncate around 1024 bytes before
 # logcat's own (larger) record limit. Keep complete JSON messages below it.
 const STARTUP_LOG_MAX_BYTES:=950
+const FOLLOW_MARKER:="ORIGINFALL_FOLLOW_STATE "
+const MAX_FOLLOW_UI_NODES:=1024
+const MAX_FOLLOW_WORLD_CANDIDATES:=12000
+const MAX_FOLLOW_TRIES:=3
 const CATALOG_MARKER:="ORIGINFALL_CATALOG "
 const CATALOG_IDS_MARKER:="ORIGINFALL_CATALOG_IDS "
 const CATALOG_IDS_PER_PART:=32
@@ -50,12 +55,20 @@ var _pending_catalog:=""
 var _catalog_frame:=0
 var _catalog_sequence:=0
 var _camp_button:Array=[]
+var _follow_probe_enabled:=false
+var _follow_state:=""
+var _follow_sequence:=0
+var _follow_expected:=""
+var _follow_last:Dictionary={}
+var _follow_last_try:=-1000
+var _follow_tries:=0
 
 func _ready()->void:
 	_started=Time.get_ticks_msec()
 	if OS.get_name()=="Android":RenderingServer.frame_post_draw.connect(func():_render_frames+=1)
 	_exit_after="--preview-probe-exit" in OS.get_cmdline_user_args()
-	_map_probe_enabled=OS.get_name()=="Android" or "--preview-map-probe" in OS.get_cmdline_user_args()
+	_follow_probe_enabled=OS.get_name()=="Android" or "--preview-follow-probe" in OS.get_cmdline_user_args()
+	_map_probe_enabled=_follow_probe_enabled or "--preview-map-probe" in OS.get_cmdline_user_args()
 	print("ORIGINFALL_PREVIEW_PROBE_START ",JSON.stringify({"schema":1,"renderer_requested":"gl_compatibility","os":OS.get_name(),"debug":OS.is_debug_build(),"engine":str(Engine.get_version_info().get("string",""))}))
 
 func _safe_count(value)->int:
@@ -280,6 +293,158 @@ func _observe_planning(scene:Node)->void:
 	_planning_sig=sig;_planning_sequence+=1;state["sequence"]=_planning_sequence
 	print("ORIGINFALL_PLANNING_STATE ",JSON.stringify(state))
 
+# A one-shot read-only world pick: the same visible mesh bounds/ray test as
+# the player's world inspection. Never dispatch input, inspect profiles,
+# change the camera, or invoke a world/session command from the probe.
+func _follow_blockers(root:Control)->Dictionary:
+	var stack:Array[Node]=[root]
+	var rects:Array[Rect2]=[]
+	var visited:=0
+	while not stack.is_empty():
+		var node:Node=stack.pop_back()
+		visited+=1
+		if visited>MAX_FOLLOW_UI_NODES:return {"ok":false,"rects":[]}
+		if node is CanvasItem and not node.is_visible_in_tree():continue
+		if node is Control and node.mouse_filter!=Control.MOUSE_FILTER_IGNORE and node.size.x>0 and node.size.y>0:
+			var trans:Transform2D=node.get_global_transform_with_canvas()
+			var rect:=Rect2(trans*Vector2.ZERO,Vector2.ZERO)
+			for corner in [Vector2(node.size.x,0),Vector2(0,node.size.y),node.size]:rect=rect.expand(trans*corner)
+			rects.append(rect)
+		for child in node.get_children():stack.append(child)
+	return {"ok":true,"rects":rects}
+
+func _follow_window(scene:Node)->Dictionary:
+	var window:Window=scene.camera.get_window()
+	return {"window":[window.size.x,window.size.y],"window_origin":[window.position.x,window.position.y] if OS.get_name()=="Android" else [0,0]}
+
+func _find_follow_point(scene:Node)->Dictionary:
+	var camera:Camera3D=scene.camera
+	var viewport:Viewport=camera.get_viewport()
+	var transform:Transform2D=viewport.get_final_transform()
+	if absf(transform.determinant())<.000001:return {"reason":"invalid_viewport_transform"}
+	var inv:=transform.affine_inverse()
+	var visible:=viewport.get_visible_rect()
+	var geometry:=_follow_window(scene)
+	var origin:=Vector2(geometry.window_origin[0],geometry.window_origin[1])
+	var window_rect:=Rect2(origin,Vector2(geometry.window[0],geometry.window[1]))
+	var blockers:=_follow_blockers(scene.ui_root)
+	if not blockers.ok:return {"reason":"ui_blocker_budget"}
+	var picks:Array=scene.settler_view.inspection_candidates()
+	if picks.size()!=30:return {"reason":"citizen_meshes_not_ready","resident_count":picks.size()}
+	var full:Array=scene._inspect_candidates()
+	if full.is_empty() or full.size()>MAX_FOLLOW_WORLD_CANDIDATES:return {"reason":"world_candidate_budget","candidate_count":full.size()}
+	# Stable iteration; no random or guessed screen coordinates.
+	picks.sort_custom(func(a,b):return str(a.id)<str(b.id))
+	var tested:=0
+	for hit in picks:
+		if hit.get("kind")!="citizen":continue
+		var center:Vector3=hit.transform*hit.bounds.get_center()
+		if not center.is_finite() or camera.is_position_behind(center):continue
+		var projected:=camera.unproject_position(center)
+		if not projected.is_finite():continue
+		var pixel:Vector2=(transform*projected+origin).round()
+		if not window_rect.grow(-2).has_point(pixel):continue
+		var points:Array[Vector2]=[]
+		var safe:=true
+		# A one-physical-pixel margin ensures rounded coordinates remain a
+		# real unobstructed citizen hit despite integer adb touch coordinates.
+		for offset in [Vector2.ZERO,Vector2.LEFT,Vector2.RIGHT,Vector2.UP,Vector2.DOWN]:
+			var logical:Vector2=inv*(pixel+offset-origin)
+			if not visible.has_point(logical) or blockers.rects.any(func(r):return r.has_point(logical)):
+				safe=false;break
+			points.append(logical)
+		if not safe:continue
+		tested+=1
+		for point in points:
+			var actual:Dictionary=FollowPick.nearest(camera.project_ray_origin(point),camera.project_ray_normal(point),full)
+			if actual.get("kind")!="citizen" or str(actual.get("id",""))!=str(hit.id):
+				safe=false;break
+		if safe:
+			return {"id":str(hit.id),"point":[roundi(pixel.x),roundi(pixel.y)],"resident_count":picks.size(),
+				"candidate_count":full.size(),"tested_points":tested,"margin_px":1}
+	return {"reason":"no_unobstructed_rendered_citizen","resident_count":picks.size(),"candidate_count":full.size(),"tested_points":tested}
+
+func _follow_control_rect(control:Control)->Array[int]:
+	var first:=ScreenGeometry.point(control,Vector2.ZERO)
+	var last:=ScreenGeometry.point(control,control.size)
+	return [roundi(first.x),roundi(first.y),roundi(last.x),roundi(last.y)]
+
+func _emit_follow(state:String,data:Dictionary)->void:
+	_follow_sequence+=1
+	data["schema"]=1;data["sequence"]=_follow_sequence;data["state"]=state
+	var line:=FOLLOW_MARKER+JSON.stringify(data)
+	if line.to_utf8_buffer().size()>STARTUP_LOG_MAX_BYTES:
+		data={"schema":1,"sequence":_follow_sequence,"state":"error","reason":"receipt_budget"}
+		line=FOLLOW_MARKER+JSON.stringify(data)
+	_follow_last=data.duplicate(true)
+	_follow_state=str(data.state)
+	print(line)
+
+func _observe_follow(scene:Node,now:int)->void:
+	if not _follow_probe_enabled or _follow_state in ["closed","error"]:return
+	if not _camp_reported or not _planning_seen_open or scene.map_open or scene.planning_panel.visible or scene.build_catalog.visible:return
+	if scene.living==null or scene.living.game_speed!=0.0 or not scene._economy_settled():return
+	# Do not burden ordinary play: this developer probe only observes the
+	# explicit fixed-seed smoke scenario after the real planning close.
+	if str(scene.world.world_seed)!="20261227":return
+	var profile=scene.profile_panel
+	var button:Button=scene.follow_button
+	var id:String=scene.followed_citizen_id
+	if not is_instance_valid(profile) or not is_instance_valid(button):return
+	var geometry:=_follow_window(scene)
+	if _follow_state.is_empty():
+		if not id.is_empty() or profile.is_visible_in_tree() or scene.zoom<=12.0:return
+		if now-_follow_last_try<500:return
+		_follow_last_try=now;_follow_tries+=1
+		var candidate:=_find_follow_point(scene)
+		if candidate.has("reason"):
+			if _follow_tries>=MAX_FOLLOW_TRIES:_emit_follow("error",candidate)
+			return
+		_follow_expected=str(candidate.id)
+		candidate.merge(geometry);candidate.merge({"paused":true,"settled":true,"planning_closed":true,
+			"catalog_closed":_catalog_state=="closed","zoom_before":scene.zoom})
+		_emit_follow("ready",candidate)
+		return
+	if _follow_state=="ready":
+		if id.is_empty():return
+		if id!=_follow_expected:
+			_emit_follow("error",{"reason":"unexpected_citizen","expected_id":_follow_expected,"actual_id":id});return
+		if not profile.is_visible_in_tree() or str(profile.current.get("instance_id",""))!=id or not button.is_visible_in_tree():return
+		var sample:Dictionary=scene.settler_view.follow_sample(id)
+		if sample.is_empty():return
+		var target:Vector3=scene.target
+		var position:Vector3=sample.position
+		var camera:Camera3D=scene.camera
+		var zoom:float=scene.zoom
+		var target_error:=target.distance_to(position)
+		var offset_error:=camera.position.distance_to(target+Vector3(0,zoom*.8,zoom*.78))
+		var alignment:=(-camera.transform.basis.z.normalized()).dot((target-camera.position).normalized())
+		if target_error>.1 or offset_error>.1 or alignment<.999:return
+		var receipt:Dictionary={"id":id,"profile_id":str(profile.current.instance_id),"zoom":zoom,
+			"target_error_m":target_error,"camera_offset_error_m":offset_error,"camera_alignment":alignment,
+			"paused":true,"button_visible":true,"stop":_center(button),"stop_bounds":_follow_control_rect(button),
+			"stop_px_height":roundi(button.size.y*ScreenGeometry.window_from_local(button).y.length()),
+			"stop_px_width":roundi(button.size.x*ScreenGeometry.window_from_local(button).x.length())}
+		receipt.merge(geometry)
+		_emit_follow("following",receipt)
+		return
+	if _follow_state=="following":
+		if not id.is_empty() or button.is_visible_in_tree():return
+		if not profile.is_visible_in_tree() or str(profile.current.get("instance_id",""))!=_follow_expected:return
+		var close:Button=profile.close_button
+		if not is_instance_valid(close) or not close.is_visible_in_tree():return
+		var receipt:Dictionary={"id":_follow_expected,"follow_id":id,"button_hidden":true,"profile_visible":true,
+			"profile_close":_center(close),"paused":true}
+		receipt.merge(geometry)
+		_emit_follow("stopped",receipt)
+		return
+	if _follow_state=="stopped" and id.is_empty() and not button.is_visible_in_tree() and not profile.is_visible_in_tree():
+		# A real follow can recenter the streamed horizon. The next map
+		# smoke must wait for a fresh settled view, never reuse its earlier
+		# valid receipt. Reset only the observer's deduplication signature.
+		_emit_follow("closed",{"id":_follow_expected,"follow_id":id,"button_hidden":true,"profile_hidden":true,"paused":true,"map_sequence_floor":_map_sequence})
+		_map_last_sig=""
+
 func _observe_map()->void:
 	if not _map_probe_enabled or _map_probe_done:return
 	var now:=Time.get_ticks_msec()
@@ -298,6 +463,7 @@ func _observe_map()->void:
 		_observe_camp(scene)
 		_observe_catalog(scene)
 		_observe_planning(scene)
+		_observe_follow(scene,now)
 	var world=_p(scene,"world")
 	var data:Dictionary={"seed":str(_p(world,"world_seed","")),"map_visible":visible_map,"expanded":bool(map.expanded),"hidden_3d":map.get_viewport().disable_3d,"zoom":map.overview_zoom,"center":[map.center_uv.x,map.center_uv.y],"camera":[map.camera_uv.x,map.camera_uv.y],"accepted_points":map.accepted_points,"texture":[int(map.texture.get_width()),int(map.texture.get_height())],"chunks":_safe_count(_p(scene,"chunks",{})),"buttons":{}}
 	var is_virtual:bool=world!=null and world.has_method("virtual_contract")
@@ -419,7 +585,7 @@ func _process(_delta:float)->void:
 	# Collect an actual steady startup window; not physical-phone FPS or game benchmark.
 	if not timeout and (_ready_at<0 or now-_ready_at<2000 or _frame_ms.size()<16):return
 	_reported=true
-	_map_deadline=now+180000
+	_map_deadline=now+(210000 if _follow_probe_enabled else 180000)
 	if not _map_probe_enabled or _exit_after:set_process(false)
 	var ok=scene_ready and _ready_at>=0 and _frame_ms.size()>=16
 	var sorted:=_frame_ms.duplicate();sorted.sort()

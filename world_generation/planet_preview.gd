@@ -1,5 +1,6 @@
 extends Node3D
 const UITheme=preload("res://game/ui/workbench_theme.gd")
+const PhysicalGeometry=preload("res://game/scripts/physical_screen_geometry.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const HaulPanel=preload("res://game/scripts/city_haul_panel.gd")
 const BlueprintPanel=preload("res://game/scripts/city_blueprint_panel.gd")
@@ -565,7 +566,7 @@ func _ready()->void:
 	profile_panel=ProfilePanel.new(world_icon_source);root.add_child(profile_panel);profile_panel.reference_requested.connect(_open_asset_reference)
 	profile_panel.visibility_changed.connect(_update_close_wildlife_inspection)
 	follow_button=Button.new();follow_button.name="StopCitizenFollow"
-	follow_button.custom_minimum_size=Vector2(120,44);follow_button.text="Stop follow";follow_button.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	follow_button.custom_minimum_size=Vector2(120,48);follow_button.text="Stop follow";follow_button.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 	follow_button.pressed.connect(_stop_citizen_follow);root.add_child(follow_button);follow_button.hide()
 
 	var vb=JSON.parse_string(FileAccess.get_file_as_string("res://data/vegetation_motion_bindings.json"))
@@ -1584,8 +1585,13 @@ func _update_citizen_follow()->void:
 		if _follow_caption!=caption:
 			_follow_caption=caption;follow_button.text=caption
 		follow_button.tooltip_text=str(sample.activity)
+		# Match the HUD's real 48px touch target even with a scaled mobile
+		# canvas. This changes only the visible stop control, not tracking.
+		var physical:=PhysicalGeometry.window_from_local(follow_button)
+		var minimum:=Vector2(maxf(120.0,ceilf(48.0/maxf(.15,physical.x.length()))),maxf(48.0,ceilf(48.0/maxf(.15,physical.y.length()))))
+		if follow_button.custom_minimum_size!=minimum:follow_button.custom_minimum_size=minimum
 		var wanted:=follow_button.get_combined_minimum_size()
-		follow_button.size=Vector2(minf(wanted.x,maxf(120.0,ui_root.size.x*.44)),maxf(44.0,wanted.y))
+		follow_button.size=Vector2(maxf(minimum.x,minf(wanted.x,maxf(120.0,ui_root.size.x*.44))),maxf(minimum.y,wanted.y))
 		follow_button.position=Vector2((ui_root.size.x-follow_button.size.x)*.5,(hud_layout.hud_bottom if hud_layout!=null else 90.0)+8.0)
 		follow_button.show()
 	if profile_panel!=null and profile_panel.visible and str(profile_panel.current.get("instance_id",""))==followed_citizen_id:
@@ -1829,6 +1835,7 @@ func _setup_workshop()->void:
 	profile_catalog.bind_gameplay_scope(world,living.ecology if living!=null else null,workshop.production)
 	construction_panel.bind(workshop.construction,workshop.production,_workshop_context,_workshop_command)
 	construction_panel.bind_route_planner(_route_strip_quote)
+	construction_panel.bind_density_redevelopment(_density_redevelopment_quote)
 	if recipe_book!=null:recipe_book.bind_workshop(workshop.construction,workshop.production,_workshop_context)
 	workshop_dirty=true;workshop_last_day=-1;workshop_save="";pending_gather={};selected_natural_id="";pending_discovery=false;pending_loose=""
 
@@ -1918,6 +1925,10 @@ func _route_strip_quote(request:Dictionary)->Dictionary:
 	if workshop==null or not workshop.ready or living==null or worker!=null or map_open:return {"ok":false,"pending":true,"reason":"Wait for the local world and workshop boundary","rows":[]}
 	return workshop.route_strip_quote(request,_current_game_day())
 
+func _density_redevelopment_quote(id:String)->Dictionary:
+	if workshop==null or not workshop.ready or living==null or worker!=null or map_open:return {"ok":false,"reason":"Wait for the local world boundary."}
+	return workshop.density_redevelopment_quote(id,_current_game_day())
+
 func _workshop_context()->Dictionary:
 	if workshop==null or not workshop.ready:return {}
 	var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
@@ -2005,12 +2016,16 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 			city_journal.record(_current_game_day(),str(result.get("reason","District plans accepted.")),"result")
 	if result.get("ok",false):
 		_virtual_marker_dirty=true
-		if city_journal!=null and not (_journal_tax_choice_active and str(cmd.get("action",""))=="set_origincoin_tax") and str(cmd.get("action","")) in ["set_origincoin_tax","place","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest","demolish","haul_assemble","haul_cancel_assembly","haul_request","haul_cancel","raw_tank_transfer","raw_tank_withdraw","raw_tank_cancel","surface_bind","surface_clear","portable_relocate","portable_cancel"]:
+		if city_journal!=null and not (_journal_tax_choice_active and str(cmd.get("action",""))=="set_origincoin_tax") and str(cmd.get("action","")) in ["set_origincoin_tax","place","redevelop_housing_density","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest","demolish","haul_assemble","haul_cancel_assembly","haul_request","haul_cancel","raw_tank_transfer","raw_tank_withdraw","raw_tank_cancel","surface_bind","surface_clear","portable_relocate","portable_cancel"]:
 			var action:String=str(cmd.action)
 			var text:String=str(result.get("reason",""))
 			if action=="demolish":
 				var event:Dictionary=result.get("demolition",{})
 				text="Building removed; recovered "+str(event.get("refund_pct",0))+"% of eligible paid materials (rounded down)."
+			if action=="redevelop_housing_density" and result.get("instance") is Dictionary:
+				var building:Dictionary=workshop.construction.definition(str(result.instance.definition_id))
+				city_journal.track_project(str(result.instance.id),str(building.name))
+				text="Redeveloped old shelter site; %s planned (new beds only on completion). Recovered %d%% of paid materials; paid %d OriginCoin."%[str(building.name),int(result.demolition.refund_pct),int(result.origincoin_paid)]
 			if action=="place" and result.get("instance") is Dictionary:
 				var building:Dictionary=workshop.construction.definition(str(cmd.get("definition_id","")))
 				var name:String=str(building.get("name","Building"))
@@ -2574,6 +2589,7 @@ func _process_workshop()->void:
 				profile_catalog.bind_gameplay_scope(world,living.ecology,workshop.production)
 				construction_panel.bind(workshop.construction,workshop.production,_workshop_context,_workshop_command)
 				construction_panel.bind_route_planner(_route_strip_quote)
+				construction_panel.bind_density_redevelopment(_density_redevelopment_quote)
 				recipe_book.bind_workshop(workshop.construction,workshop.production,_workshop_context)
 				workshop_dirty=true
 				var view:Dictionary=restored.get("view",{})

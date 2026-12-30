@@ -22,7 +22,7 @@ def main():
                 audit.append([ident,"existing","Existing exact production station unchanged."]);continue
             if serial not in ROWS:
                 if serial==261:reason="Adobe is unfired; authentic curing belongs at the brickworks, not a kiln."
-                elif serial in (267,287,297):reason="No current V2 limestone source or complete lime supply chain; cannot claim operational lime works."
+                elif serial in (267,287,297):reason="Finite V2 limestone fragments exist, but quicklime/slaked-lime production and the complete lime supply chain remain unsupported; cannot claim operational lime works."
                 elif serial in (281,291):reason="No distinct adobe tile or masonry component consumer; brick stock is consumed directly by actual construction."
                 elif serial in (253,254,255,256,263,264,265,266,273,274,275,276,283,284,285,286,293,294,295,296):reason="No exact ceramic material grade/product and verified consumer; cannot substitute generic fired brick."
                 else:reason="No exact distinct existing process and stock consumer for authored specialization."

@@ -6,6 +6,7 @@ real buttons via adb, using screen centers observed from the developer preview p
 """
 import argparse
 import json
+import math
 import hashlib
 from pathlib import Path
 import re
@@ -155,7 +156,7 @@ def find_marker(pid_value,marker,deadline,condition=lambda data:True):
     while time.monotonic()<deadline:
         if pid()!=pid_value:raise RuntimeError(f"Preview PID {pid_value} died or changed while waiting for {marker}")
         text=logs_for_pid(pid_value)
-        observations = catalog_markers(text) if marker == CATALOG_MARKER else markers(text,marker)
+        observations = catalog_markers(text) if marker == CATALOG_MARKER else follow_markers(text) if marker == FOLLOW_MARKER else markers(text,marker)
         for x in reversed(observations):
             if condition(x):return x
         if re.search(r"(SCRIPT ERROR:|FATAL EXCEPTION|Fatal signal|ORIGINFALL_PREVIEW_PROBE_RESULT .*\"ok\":false)",text):
@@ -314,12 +315,130 @@ def verify_city_planning(process,out):
     if closed.get("coverage_hidden") is not True:raise RuntimeError("Closing planning left the world overlay active")
     return {"opened":opened,"overlay":overlay,"coverage":coverage,"closed":closed}
 
-def verify_actual_planet_map(process,out):
+FOLLOW_MARKER = "ORIGINFALL_FOLLOW_STATE "
+FOLLOW_LOG_MAX_BYTES = 950
+FOLLOW_STATES = ("ready", "following", "stopped", "closed")
+
+def _follow_num(value, low, high):
+    return type(value) in (int, float) and low <= value <= high and math.isfinite(value)
+
+def _follow_int_vector(value, count):
+    return isinstance(value,list) and len(value)==count and all(type(v) is int for v in value)
+
+def _follow_world_point(data, key):
+    point=data.get(key)
+    window=data.get("window")
+    origin=data.get("window_origin")
+    return (_follow_int_vector(point,2) and _follow_int_vector(window,2) and _follow_int_vector(origin,2)
+            and 0<window[1]<window[0]<=16000 and all(0<=v<=16000 for v in origin)
+            and all(origin[i]<=point[i]<origin[i]+window[i] and 0<=point[i]<=10000 for i in range(2)))
+
+def _follow_id(value):
+    return type(value) is str and re.fullmatch(r"[A-Za-z0-9_-]{1,80}",value) is not None
+
+def follow_markers(lines):
+    """Strict exact-PID receipt protocol; no missing, stale or forged state."""
+    records=[]
+    def unique_object(pairs):
+        out={}
+        for key,value in pairs:
+            if key in out:raise RuntimeError("Duplicate citizen-follow JSON field")
+            out[key]=value
+        return out
+    def no_constant(value):
+        raise RuntimeError("Nonfinite citizen-follow JSON constant")
+    for line in lines.splitlines():
+        if FOLLOW_MARKER not in line:continue
+        raw=line.split(FOLLOW_MARKER,1)[1].strip()
+        if len((FOLLOW_MARKER+raw).encode("utf-8"))>FOLLOW_LOG_MAX_BYTES:
+            raise RuntimeError("Overlong citizen-follow receipt")
+        try:
+            row=json.loads(raw,object_pairs_hook=unique_object,parse_constant=no_constant)
+        except ValueError as exc:
+            raise RuntimeError("Incomplete citizen-follow receipt") from exc
+        if (type(row) is not dict or type(row.get("schema")) is not int or row["schema"]!=1
+                or type(row.get("sequence")) is not int or row["sequence"]!=len(records)+1):
+            raise RuntimeError("Missing, duplicate or out-of-order citizen-follow receipt")
+        if row.get("state")=="error":
+            raise RuntimeError(f"Citizen-follow world pick failed: {row}")
+        if len(records)>=len(FOLLOW_STATES) or row.get("state")!=FOLLOW_STATES[len(records)]:
+            raise RuntimeError("Unexpected citizen-follow state")
+        if not _follow_id(row.get("id")) or (records and row["id"]!=records[0]["id"]) or row.get("paused") is not True:
+            raise RuntimeError("Citizen-follow identity or paused scope mismatch")
+        state=row["state"]
+        shared={"schema","sequence","state","id","paused"}
+        fields={
+            "ready":{"point","resident_count","candidate_count","tested_points","margin_px","settled","planning_closed","catalog_closed","zoom_before","window","window_origin"},
+            "following":{"profile_id","zoom","target_error_m","camera_offset_error_m","camera_alignment","button_visible","stop","stop_bounds","stop_px_height","stop_px_width","window","window_origin"},
+            "stopped":{"follow_id","button_hidden","profile_visible","profile_close","window","window_origin"},
+            "closed":{"follow_id","button_hidden","profile_hidden","map_sequence_floor"},
+        }
+        if set(row)!=shared|fields[state]:
+            raise RuntimeError("Unexpected citizen-follow receipt fields")
+        if state=="ready":
+            if (row.get("settled") is not True or row.get("planning_closed") is not True
+                    or type(row.get("catalog_closed")) is not bool or type(row.get("resident_count")) is not int
+                    or row["resident_count"]!=30 or type(row.get("candidate_count")) is not int
+                    or not 30<=row["candidate_count"]<=12000 or type(row.get("tested_points")) is not int
+                    or not 1<=row["tested_points"]<=30 or type(row.get("margin_px")) is not int
+                    or row["margin_px"]!=1 or not _follow_num(row.get("zoom_before"),12.000001,6000)
+                    or not _follow_world_point(row,"point")):
+                raise RuntimeError(f"Invalid actual visible world-pick receipt: {row}")
+        elif state=="following":
+            bounds=row.get("stop_bounds")
+            origin=row.get("window_origin")
+            window=row.get("window")
+            if (row.get("profile_id")!=row["id"] or row.get("button_visible") is not True
+                    or row.get("window")!=records[0].get("window") or row.get("window_origin")!=records[0].get("window_origin")
+                    or not _follow_num(row.get("zoom"),5,12) or row["zoom"]>=records[0]["zoom_before"]
+                    or not _follow_num(row.get("target_error_m"),0,.100001)
+                    or not _follow_num(row.get("camera_offset_error_m"),0,.100001)
+                    or not _follow_num(row.get("camera_alignment"),.999,1.00001)
+                    or not _follow_int_vector(bounds,4) or not _follow_world_point(row,"stop")
+                    or not (origin[0]-2<=bounds[0]<bounds[2]<=origin[0]+window[0]+2
+                            and origin[1]-2<=bounds[1]<bounds[3]<=origin[1]+window[1]+2)
+                    or not (bounds[0]<=row["stop"][0]<=bounds[2] and bounds[1]<=row["stop"][1]<=bounds[3])
+                    or type(row.get("stop_px_height")) is not int or row["stop_px_height"]<47
+                    or type(row.get("stop_px_width")) is not int or row["stop_px_width"]<47
+                    or bounds[2]-bounds[0]<47 or bounds[3]-bounds[1]<47):
+                raise RuntimeError(f"Citizen follow did not track the same resident at close zoom with an accessible stop target: {row}")
+        elif state=="stopped":
+            if (row.get("follow_id")!="" or row.get("button_hidden") is not True
+                    or row.get("window")!=records[0].get("window") or row.get("window_origin")!=records[0].get("window_origin")
+                    or row.get("profile_visible") is not True or not _follow_world_point(row,"profile_close")):
+                raise RuntimeError(f"Actual stop did not release citizen follow: {row}")
+        elif (row.get("follow_id")!="" or row.get("button_hidden") is not True or row.get("profile_hidden") is not True
+                or type(row.get("map_sequence_floor")) is not int or row["map_sequence_floor"]<1):
+            raise RuntimeError(f"Citizen profile or follow remained active after close: {row}")
+        records.append(row)
+    return records
+
+def verify_citizen_follow(process,out):
+    # Planning already paused the actual city and closed the overlay. Tap
+    # the world pixel from exact rendered mesh/ray evidence, never a hidden
+    # QA control or a direct call to the selection/follow method.
+    def observe(state,seq=0):
+        return find_marker(process,FOLLOW_MARKER,time.monotonic()+20,
+            lambda row:row.get("state")==state and row.get("sequence",0)>seq)
+    ready=observe("ready")
+    if ready.get("catalog_closed") is not True:
+        raise RuntimeError("Citizen-follow proof requires the actual preceding Android catalog-close receipt")
+    tap(ready["point"])
+    following=observe("following",ready["sequence"])
+    screenshot(out/"citizen_follow_close.png")
+    tap(following["stop"])
+    stopped=observe("stopped",following["sequence"])
+    tap(stopped["profile_close"])
+    closed=observe("closed",stopped["sequence"])
+    return {"ready":ready,"following":following,"stopped":stopped,"closed":closed,
+            "scope":"Paused actual resident identity/close camera/visible stop touch; no simulated moving citizen or physical-device claim"}
+
+def verify_actual_planet_map(process,out,min_sequence=0):
     # The active entry point now creates the finite square world. Keep the
     # legacy helper predicate for archived-mode fixtures, but do not accept
     # an old sphere in this actual new-game Android smoke.
     marker="ORIGINFALL_MAP_STATE "
-    initial=find_marker(process,marker,time.monotonic()+45,lambda r:valid_map_state(r,False,False) and valid_virtual_window(r) and "World map" in r.get("buttons",{}))
+    initial=find_marker(process,marker,time.monotonic()+45,lambda r:valid_map_state(r,False,False,min_sequence) and valid_virtual_window(r) and "World map" in r.get("buttons",{}))
     tap(initial["buttons"]["World map"])
     expanded=find_marker(process,marker,time.monotonic()+25,lambda r:valid_map_state(r,True,True,initial["sequence"]) and valid_virtual_window(r) and "+" in r.get("buttons",{}))
     def same_position(a,b):
@@ -609,11 +728,12 @@ def main():
         context["camp"]=verify_camp_placement(current_pid,a.output)
         context["catalog"]=verify_build_catalog(current_pid,a.output,context["camp"])
         context["planning"]=verify_city_planning(current_pid,a.output)
-        context["virtual_map"]=verify_actual_planet_map(current_pid,a.output)
+        context["citizen_follow"]=verify_citizen_follow(current_pid,a.output)
+        context["virtual_map"]=verify_actual_planet_map(current_pid,a.output,context["citizen_follow"]["closed"]["map_sequence_floor"])
         mem=shell("dumpsys","meminfo",APP,timeout=60)
         (a.output/"meminfo.txt").write_text(mem)
         pss_match=re.search(r"TOTAL PSS:\s*(\d+)",mem) or re.search(r"^\s*TOTAL\s+(\d+)",mem,re.M)
-        context.update({"ok":True,"status":"runtime_verified","pid":int(current_pid),"probe":report,"total_pss_kib":int(pss_match.group(1)) if pss_match else None,"apk_sha256":static["sha256"],"test_path":"actual APK install + launcher + adb touch Play + seed input + Start New + Place campfire + 30 visible settlers + district planning and water coverage touch + 1500 km square virtual map","measurement_scope":"Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred","visual_world_band":visual})
+        context.update({"ok":True,"status":"runtime_verified","pid":int(current_pid),"probe":report,"total_pss_kib":int(pss_match.group(1)) if pss_match else None,"apk_sha256":static["sha256"],"test_path":"actual APK install + launcher + adb touch Play + seed input + Start New + Place campfire + 30 visible settlers + district planning and water coverage touch + actual citizen tap/follow/stop + 1500 km square virtual map","measurement_scope":"Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred","visual_world_band":visual})
         logs=logs_for_pid(current_pid)
         if visual["exact_black_fraction"]>0.20:
             context["startup_verified"]=True

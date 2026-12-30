@@ -56,7 +56,9 @@ func run()->void:
 		source.water=water
 		var d:=Loose.geographic_source(source,ix[0],ix[1])
 		if not d.is_empty() and d.resource_id not in expected:expected.append(d.resource_id)
-	check(expected.size()==Supply.SURFACE_IDS.size()+Loose.CALDERA_CHOICES.size(),"All actual geographic source branches covered by fixture")
+	var legacy_expected:Array=Supply.SURFACE_IDS+["limestone"]+Loose.CALDERA_CHOICES
+	check(expected.size()==legacy_expected.size() and legacy_expected.all(func(id):return id in expected),"All actual legacy geographic source branches covered by fixture")
+	check(str(model.source_routes("limestone",8,false)[0].detail).contains("legacy karst") and model.source_routes("limestone",8,false,false).is_empty() and str(model.source_routes("limestone",8,true)[0].detail).contains("V2 finite"),"V2 finite margin and spherical karst provenance separated; old planar V1 has no limestone source")
 	for id in expected:
 		var row:=model.describe(id,owner,stock,context)
 		check(row.nearby_discovery and row.can_search_nearby and row.available_units==0,"Real geographical source route, no stock grant "+id)

@@ -947,6 +947,31 @@ func blueprint_quote(request:Variant,day:int)->Dictionary:
 	if _site_read_guard.is_valid() and not bool(_site_read_guard.call()):return {"ok":false,"pending":true,"reason":"Wait for authoritative living world and workshop boundary","rows":[]}
 	return Blueprint.quote(self,request,day)
 
+## A local city owner must prove every live concern before a replacement
+## can be reviewed, then re-evaluate it again on confirmation. The UI token
+## contains the exact quote (including relevant stock, price, day and ID).
+func density_redevelopment_quote(id:String,day:int)->Dictionary:
+	if not synchronized(day) or extinct() or camp==null or survival==null or research==null or money==null or not money.active() or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for the completed independent city day and research OriginCoin first."}
+	var lock:String=research.locked_building(Construction.DENSITY_TARGET)
+	if not lock.is_empty():return {"ok":false,"reason":"Research required: "+lock}
+	var q:Dictionary=construction.density_redevelopment_quote(id,day,current_techs(),current_era(),living_population())
+	if not q.ok:return q
+	var row:Dictionary=q.candidate
+	var definition:Dictionary=construction.placement_definition(Construction.DENSITY_TARGET)
+	if cultivation!=null and not cultivation.obstruction(float(row.lat),float(row.lon),construction._radius(definition),day).is_empty():return {"ok":false,"reason":"Active cultivation overlaps the replacement footprint."}
+	var price:=CityMoney.building_price(definition)
+	if price<=0 or not money.can_purchase_prospective(row,price,day):return {"ok":false,"reason":"Insufficient OriginCoin or purchase history capacity. Required: %d."%price}
+	q["origincoin_price"]=price;q["origincoin_available"]=money.purchase_state().public_balance
+	q["token"]=JSON.stringify(q,"",true,true).sha256_text()
+	return q
+
+func _confirm_density_redevelopment(raw:Dictionary,day:int)->Dictionary:
+	if raw.size()!=4 or not raw.get("instance_id") is String or not raw.get("token") is String or str(raw.token).length()!=64:return {"ok":false,"reason":"Review the exact replacement first."}
+	var q:=density_redevelopment_quote(raw.instance_id,day)
+	if not q.ok:return q
+	if raw.token!=q.token:return {"ok":false,"reason":"Replacement quote changed. Review again; original home preserved."}
+	return construction._commit_density_redevelopment(q,money,int(q.origincoin_price),current_techs())
+
 func route_strip_quote(request:Dictionary,day:int)->Dictionary:
 	if (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"pending":true,"reason":"Wait for authoritative living world and workshop boundary","rows":[]}
 	return RouteStrip.quote(self,request,day)
@@ -1046,6 +1071,8 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 		var definition_id:String=str(raw.get("definition_id",raw.get("target_definition_id","")))
 		var lock:String=research.locked_building(definition_id)
 		if not lock.is_empty():return {"ok":false,"reason":"Research required: "+lock}
+	if raw.get("action")=="redevelop_housing_density":
+		return _confirm_density_redevelopment(raw,expected_day)
 	if raw.get("action")=="paste_blueprint":
 		if _site_read_guard.is_valid() and not bool(_site_read_guard.call()):return {"ok":false,"reason":"Wait for the authoritative world boundary"}
 		return Blueprint.submit(self,raw,expected_day)
@@ -1411,6 +1438,15 @@ func _ecology_shape_ok(e:Dictionary)->bool:
 		if e.managed_receipts[key]!=true or not e.managed_feed.has(key):return false
 	return true
 
+# Array owners have already validated their own receipt histories. Build one
+# transient membership set for the final orphan scan; never cache or serialize
+# it, alter the ledgers, or replace the distinct external credit checks.
+static func _reservation_owner_index(groups:Array)->Dictionary:
+	var owned:Dictionary={}
+	for ids in groups:
+		for id in ids:owned[id]=true
+	return owned
+
 func _cross_owner_valid(data:Dictionary,water:Dictionary,cultivated,farmed=null,survived=null,secured=null,demolition_ids:Array=[],care=null,hauling=null,tanks=null,lights=null,comfort=null,market=null,husbandry=null)->bool:
 	var s:Dictionary=data.production;var c:Dictionary=data.construction;var e:Dictionary=data.ecology;var l:Dictionary=data.loose
 	var day:int=int(e.tick)/Ecology.DAY_TICKS
@@ -1507,8 +1543,9 @@ func _cross_owner_valid(data:Dictionary,water:Dictionary,cultivated,farmed=null,
 		var reservation:Dictionary=s.reservations.get(id,{})
 		var req:Dictionary=reservation.get("requirements",{})
 		if reservation.get("status")!="consumed" or int(reservation.get("hour",-1))!=int(r.production_hour) or req.size()!=1 or int(req.get(Ecology.HAND_FEED_RESOURCE,0))!=1:return false
+	var array_owned:=_reservation_owner_index([farm_reservations,haul_reservations,tank_reservations,lamp_reservations,livestock_supplies])
 	for id in s.reservations:
-		if feeds.has(id) or hunting_audit.receipts.has(id) or id in farm_reservations or survival_reservations.has(id) or safety_reservations.has(id) or civic_reservations.has(id) or id in haul_reservations or id in tank_reservations or id in lamp_reservations or id in livestock_supplies:continue
+		if feeds.has(id) or hunting_audit.receipts.has(id) or survival_reservations.has(id) or safety_reservations.has(id) or civic_reservations.has(id) or array_owned.has(id):continue
 		if not str(id).begins_with("build:") and not str(id).begins_with("production:BUILDJOB-") and not str(id).begins_with("cultivate:") and not str(id).begins_with("cache:"):return false
 	return true
 

@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "source_commit": "83fc6af9a2d58ee3b1bb34cb4dd1e4ebd767bd1c",
+  "scope": "Godot 4.8 headless Linux, imported legacy runtime; declared flat fixture with finite material and accelerated RP supplies, actual named work and paid tax-funded construction",
+  "physical_android_verified": false,
+  "ordinary_full_session_save_with_fixture_materials_verified": false,
+  "source_definition": "BLD-000952",
+  "target_definition": "BLD-000015",
+  "orientation_degrees": 90,
+  "canonical_width_tiles": 12,
+  "canonical_depth_tiles": 10,
+  "beds_before": 36,
+  "beds_during": 32,
+  "beds_after": 40,
+  "population_before_after": 30,
+  "source_completion_day": 37,
+  "target_completion_day": 53,
+  "currency_fee_origincoin": 109,
+  "refund_pct": 20,
+  "actual_refund": {
+    "alluvial_clay": 26,
+    "common_reed_thatch": 9,
+    "oak_log": 11,
+    "river_gravel": 5,
+    "river_sand": 7
+  },
+  "state_sha256": "baf1fe2e2ff517ce59485bee2ab998ead1c5eda97ce8b78630105903089bd7d2",
+  "owner_json_restore": {
+    "after_plan": true,
+    "after_completion": true,
+    "tampered_demolition_rejected": true,
+    "tampered_purchase_rejected": true,
+    "full_construction_snapshot_exact": true,
+    "full_production_snapshot_exact": true,
+    "full_money_snapshot_exact": true
+  },
+  "receipt_stress": {
+    "actual_validated_external_rows": 99997,
+    "aggregate_cap_rejected_atomically": true
+  },
+  "suite": {
+    "name": "verify_city_density_redevelopment",
+    "checks": 101,
+    "failures": 0,
+    "log_sha256": "9c761f0473d74f7510d8dc2ce25c6ef1a3415b216a3a5c32bf4eb1ebaf7532b7"
+  },
+  "patch_sha256": "dfa7c95cfb68c0aae563f3a06d93fc909792cbdad7849d0d1cb5599cb92f227d",
+  "regression_suites": [
+    {
+      "suite": "verify_construction_upgrades",
+      "checks": 52,
+      "failures": 0,
+      "log_sha256": "5983b7e58d4a7b4c11a183f30b7a849e67604849b113ba15077a37e4c1b1e2a5"
+    },
+    {
+      "suite": "verify_housing_redevelopment",
+      "checks": 56,
+      "failures": 0,
+      "log_sha256": "bf7675fad53c1badad8f321230ccab266a9bc62f2596642854d7422f9e2929ae"
+    },
+    {
+      "suite": "verify_city_citizen_money",
+      "checks": 1530,
+      "failures": 0,
+      "log_sha256": "32a57e9f653d546572bbf129242469b627bf5209c6ab2ce01b077229473f61f5"
+    },
+    {
+      "suite": "verify_city_density_redevelopment",
+      "checks": 101,
+      "failures": 0,
+      "log_sha256": "9c761f0473d74f7510d8dc2ce25c6ef1a3415b216a3a5c32bf4eb1ebaf7532b7"
+    },
+    {
+      "suite": "verify_construction_tiles",
+      "checks": 40,
+      "failures": 0,
+      "log_sha256": "21542c80404f75798d4187ba6ae8878603ea63fed917a93710e6eb1d03183e76"
+    },
+    {
+      "suite": "verify_city_blueprint_planning",
+      "checks": 280,
+      "failures": 0,
+      "log_sha256": "394288a1acc24831bfe1083dbf5e8ae41f88c25f307889e3a99f46fa51d9e1b3"
+    },
+    {
+      "suite": "verify_compact_site_review",
+      "checks": 64,
+      "failures": 0,
+      "log_sha256": "7b62b89e1a9346241ea35bd66d0e9fd78016593acd17e4d1813ffea18ad86477"
+    },
+    {
+      "suite": "verify_exterior_costs",
+      "checks": 5607,
+      "failures": 0,
+      "log_sha256": "7da5a39bfdd8b88c505f5b0a73bb277e7759e1e0d90edf5a8e224664b6df9747"
+    },
+    {
+      "suite": "verify_city_planning_ui",
+      "checks": 31,
+      "failures": 0,
+      "log_sha256": "4566dc2a519da0f38bb3219901e3f27b9ee21dcad29e79f84829116dfe168595"
+    },
+    {
+      "suite": "verify_city_tax_decision",
+      "checks": 33,
+      "failures": 0,
+      "log_sha256": "df4c18efbc57c57dd442415c18df23ed634c6a763fc04215580b29bd62b65c6f"
+    },
+    {
+      "suite": "verify_city_legacy_migrations",
+      "checks": 1833,
+      "failures": 0,
+      "log_sha256": "e62a13e7b1b19117fe1b5cb45548c8107424d8fd9971dc8ff4ec09516deaa622"
+    }
+  ],
+  "exact_save_test_patch_sha256": "f84e4afde54a6c2b7cab73481e97240c9a9c9c93f049434061218cb16f810171",
+  "regression_suite_count": 11,
+  "regression_assertion_count": 9627,
+  "ordinary_authentic_legacy_migrations": {
+    "fixture_count": 6,
+    "checks": 1833,
+    "initial_parallel_wrapper_timed_out_after_success_marker": true,
+    "isolated_rerun_exit_code": 0
+  }
+}

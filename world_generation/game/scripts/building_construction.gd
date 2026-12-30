@@ -13,6 +13,8 @@ const Tiles=preload("res://game/scripts/construction_tiles.gd")
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
 const CARDINAL_ORIENTATIONS := [0,90,180,270]
+const DENSITY_SOURCE:="BLD-000952" # authored 4-bed 12x10 shelter
+const DENSITY_TARGET:="BLD-000015" # authored 8-bed 12x10 house
 const MAX_INSTANCES := 1024
 const SphereWorld=preload("res://planet_world.gd")
 const BasketStorage=preload("res://game/scripts/local_basket_storage.gd")
@@ -725,17 +727,21 @@ func place(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],accep
 	if s.result=="conditional" and not accept_conditional:return _result(false,"conditional_site_requires_confirmation",{"assessment":s})
 	_serial+=1
 	var id:="BUILD-%08d"%_serial
-	if s.has("tiles"):lat=s.lat;lon=s.lon
-	_records[id]={"id":id,"definition_id":definition_id,"lat":lat,"lon":lon,"height_m":s.height_m,"created_day":_day,"last_day":_day,"status":"planned","stage_index":0,"stage_labor":0,"crew":mini(1,maxi(0,_crew_total-_sum_crew())),"condition":MAX_CONDITION,"repair_serial":0,"repair_active":false,"repair_labor":0,"repair_log":[],"receipt":"","blocker":"","cancelled_stage":-1,"cancelled_receipt_status":"","site_conditional":s.result=="conditional","orientation_deg":int(orientation_deg),"accepted_techs":techs.duplicate(),"construction_era":era}
-	if s.has("construction_efficiency"):
-		var effects:Dictionary=s.construction_efficiency
-		_records[id]["construction_upgrade"]={"speed_pct":effects.speed_pct,"material_pct":effects.material_pct,"training_source":effects.training_source}
-		_records[id]["labor_remainder"]=0
-	if material_plan!=MaterialPlans.STANDARD:_records[id]["material_plan"]=material_plan
-	if s.has("tiles"):_records[id]["tiles"]=s.tiles.duplicate(true)
-	if Plots.is_plot(definition_id):_records[id]["plot_width"]=int(plot_width);_records[id]["plot_depth"]=int(plot_depth)
+	_records[id]=_planned_record(id,definition_id,lat,lon,day,techs,era,orientation_deg,material_plan,plot_width,plot_depth,s)
 	_index_occupation(id)
 	return _result(true,"",{"instance":get_instance(id),"assessment":s})
+
+func _planned_record(id:String,definition_id:String,lat:float,lon:float,day:int,techs:Array,era:String,orientation_deg:Variant,material_plan:String,plot_width:Variant,plot_depth:Variant,s:Dictionary)->Dictionary:
+	if s.has("tiles"):lat=s.lat;lon=s.lon
+	var row:Dictionary={"id":id,"definition_id":definition_id,"lat":lat,"lon":lon,"height_m":s.height_m,"created_day":day,"last_day":day,"status":"planned","stage_index":0,"stage_labor":0,"crew":mini(1,maxi(0,_crew_total-_sum_crew())),"condition":MAX_CONDITION,"repair_serial":0,"repair_active":false,"repair_labor":0,"repair_log":[],"receipt":"","blocker":"","cancelled_stage":-1,"cancelled_receipt_status":"","site_conditional":s.result=="conditional","orientation_deg":int(orientation_deg),"accepted_techs":techs.duplicate(),"construction_era":era}
+	if s.has("construction_efficiency"):
+		var effects:Dictionary=s.construction_efficiency
+		row["construction_upgrade"]={"speed_pct":effects.speed_pct,"material_pct":effects.material_pct,"training_source":effects.training_source}
+		row["labor_remainder"]=0
+	if material_plan!=MaterialPlans.STANDARD:row["material_plan"]=material_plan
+	if s.has("tiles"):row["tiles"]=s.tiles.duplicate(true)
+	if Plots.is_plot(definition_id):row["plot_width"]=int(plot_width);row["plot_depth"]=int(plot_depth)
+	return row
 
 func portable_view(id:String)->Dictionary:
 	if not _records.has(id) or not PortableCatalog.has(str(_records[id].definition_id)):return {}
@@ -1102,6 +1108,69 @@ func demolish(id:String,techs:Array)->Dictionary:
 	r.status="cancelled";r.blocker="demolished"
 	return _result(true,"",{"demolition":r.demolition.duplicate(true)})
 
+## Deliberately narrow paid density redevelopment. A static fully repaired
+## 4-bed desert shelter can be replaced only by an unlocked, ordinary
+## 8-bed mudbrick house in that identical 12x10 reserved tile footprint.
+## Not a same-ID morph: old paid stages remain in demolition history and
+## the new ID starts at zero progress after an explicit two-step review.
+func density_redevelopment_quote(id:String,day:int,techs:Array,era:String,living:int)->Dictionary:
+	if day!=_day or pending_work() or _stock.is_tick_pending() or not tile_placement_enabled() or camp_center.size()!=2 or living<1:return _result(false,"Wait for the completed independent city day and a living settlement.")
+	if not _valid_techs(techs) or era not in ERA_ORDER or _records.size()>=MAX_INSTANCES:return _result(false,"Building history capacity or invalid technology.")
+	var old:Dictionary=_records.get(id,{})
+	if old.get("definition_id")!=DENSITY_SOURCE or not _defs.has(DENSITY_TARGET):return _result(false,"Select the exact supported Desert Household Shelter.")
+	if not is_operational(id) or int(old.condition)!=MAX_CONDITION or not old.has("tiles") or old.has("material_plan") or old.has("portable_moves") or PortableCatalog.has(DENSITY_SOURCE) or PortableCatalog.has(DENSITY_TARGET):return _result(false,"The original shelter must be completed, fully repaired, static and standard-plan.")
+	var source:Dictionary=_record_definition(old);var target:Dictionary=placement_definition(DENSITY_TARGET)
+	if source.role!="shelter" or target.get("role")!="shelter" or int(source.capacity)!=4 or int(target.get("capacity",0))!=8 or not _demolition_safe(source) or not _demolition_safe(target):return _result(false,"Unsupported source or target housing mechanics.")
+	if _world.distance_m(float(old.lat),float(old.lon),camp_center[0],camp_center[1])>2000.0:return _result(false,"Redevelopment is limited to homes within the settlement housing radius.")
+	# Exact same aggregate housing definition as survival; only this existing
+	# home is excluded. No invented individual tenancy or instant new beds.
+	var spare:=housing_capacity_in_radius(camp_center[0],camp_center[1],2000.0,living,id)
+	if spare<living:return _result(false,"Other operational homes provide %d of %d required beds. Build spare housing before demolition."%[spare,living])
+	var site:=_assess_excluding(DENSITY_TARGET,float(old.lat),float(old.lon),day,techs,era,int(old.orientation_deg),MaterialPlans.STANDARD,id)
+	if not site.ok or site.result!="suitable":return _result(false,"The exact replacement site must currently be suitable and vegetation-clear.",{"assessment":site})
+	if site.get("tiles",{})!=old.tiles or absf(float(site.height_m)-float(old.height_m))>.05 or _world.distance_m(float(site.lat),float(site.lon),float(old.lat),float(old.lon))>.00001:return _result(false,"Replacement must keep the exact original foundation and tiles.")
+	var demolition:=demolition_quote(id,techs)
+	if not demolition.ok:return demolition
+	var new_id:="BUILD-%08d"%(_serial+1)
+	var candidate:=_planned_record(new_id,DENSITY_TARGET,float(old.lat),float(old.lon),day,techs,era,int(old.orientation_deg),MaterialPlans.STANDARD,0,0,site)
+	if _records.has(new_id) or not _valid_record(candidate,day,_serial+1):return _result(false,"Replacement record would be invalid.")
+	if not _stock.can_redevelopment_salvage(id,demolition.resources,new_id,target.stages.size()):return _result(false,"Salvage stock or receipt capacity would be exceeded.")
+	var total:Dictionary={};var available:Dictionary={};var missing:Dictionary={};var hours:=0
+	for i in target.stages.size():
+		hours+=int(target.stages[i].labor_hours)
+		var materials:=_stage_materials(candidate,target,i)
+		for res in materials:total[res]=int(total.get(res,0))+int(materials[res])
+	for res in total:
+		available[res]=_stock.available(res)+int(demolition.resources.get(res,0))
+		if int(available[res])<int(total[res]):missing[res]=int(total[res])-int(available[res])
+	if not missing.is_empty():return _result(false,"Full construction bill must be available after salvage.",{"materials":total,"available_after_salvage":available,"missing":missing})
+	return _result(true,"",{"day":day,"source":old.duplicate(true),"candidate":candidate,"target_stages":target.stages.size(),"demolition_quote":demolition,"materials":total,"available_after_salvage":available,"hours":hours,"living":living,"other_operational_beds":spare,"target_capacity":8,"source_capacity":4,"receipt_capacity":_stock.receipt_capacity_remaining()})
+
+## Internal session-only synchronous commit of a freshly validated quote.
+## The candidate is not indexed/published before its ordinary payment.
+## All subsequent salvage mutations are a preflighted atomic stock batch.
+func _commit_density_redevelopment(q:Dictionary,money,price:int,techs:Array)->Dictionary:
+	var old:Dictionary=q.source;var candidate:Dictionary=q.candidate
+	var old_id:=str(old.id);var new_id:=str(candidate.id);var demolition:Dictionary=q.demolition_quote
+	if _records.get(old_id,{})!=old or _records.has(new_id) or new_id!="BUILD-%08d"%(_serial+1) or not money.can_purchase_prospective(candidate,price,_day) or not _stock.can_redevelopment_salvage(old_id,demolition.resources,new_id,int(q.target_stages)):return _result(false,"Reviewed replacement changed; no construction or payment was made.")
+	_records[new_id]=candidate
+	if not money.purchase(new_id,price,_day):
+		_records.erase(new_id)
+		return _result(false,"OriginCoin purchase rejected; original home preserved.")
+	if not _stock.commit_redevelopment_salvage(old_id,demolition.resources,new_id,int(q.target_stages)):
+		# Unexpected invariant failure before demolition: retain only a valid
+		# ordinary cancelled plan and voided fee receipt, never destroy the home.
+		candidate.status="cancelled";candidate.crew=0;candidate.cancelled_stage=0;candidate.blocker="replacement cancelled before demolition"
+		_serial+=1
+		if not money.rollback_purchase(new_id,_day):push_error("Prevalidated redevelopment purchase rollback failed")
+		return _result(false,"Redevelopment salvage failed; original home preserved and new plan cancelled.")
+	# From here there are no fallible checks or interleaved owner callbacks.
+	_records[old_id]["demolition"]={"day":_day,"hour":demolition.hour,"refund_pct":demolition.refund_pct,"resources":demolition.resources.duplicate(true),"techs":techs.duplicate()}
+	_unindex_occupation(old_id)
+	_records[old_id].status="cancelled";_records[old_id].blocker="demolished"
+	_serial+=1;_index_occupation(new_id)
+	return _result(true,"Old home removed with paid-material salvage; new 8-bed home planned, not yet habitable.",{"instance":get_instance(new_id),"previous_instance_id":old_id,"demolition":_records[old_id].demolition.duplicate(true),"origincoin_paid":price})
+
 func expected_demolition_external_ids()->Array:
 	var ids:Array=[]
 	for r in _records.values():
@@ -1296,11 +1365,12 @@ func homes_in_radius(lat:float,lon:float,radius:int)->int:
 ## Scalar shelter capacity for the independent citizen owner. Use exactly
 ## the same center-distance/operational eligibility as its prior full
 ## snapshot scan, stopping at the caller's existing population cap.
-func housing_capacity_in_radius(lat:float,lon:float,radius:float,limit:int)->int:
+func housing_capacity_in_radius(lat:float,lon:float,radius:float,limit:int,except_id:String="")->int:
 	if _world==null or not _coord_valid(lat,lon) or not is_finite(radius) or radius<=0 or radius>MAX_VIEW_RADIUS_M or limit<=0:return 0
 	var count:=0
 	for bucket in _local_center_buckets(lat,lon):
 		for id in bucket:
+			if id==except_id:continue
 			var row:Dictionary=_records[id]
 			var d:Dictionary=_defs[row.definition_id]
 			if d.role!="shelter" or int(d.capacity)<=0 or not is_operational(id):continue

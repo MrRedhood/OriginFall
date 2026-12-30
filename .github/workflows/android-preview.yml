@@ -19,6 +19,7 @@ on:
       - 'world_generation/tools/verify_android_preview_apk.py'
       - 'world_generation/tools/smoke_android_preview.py'
       - 'world_generation/tools/test_android_catalog_receipts.py'
+      - 'world_generation/tools/test_android_follow_receipts.py'
       - 'world_generation/tools/run_android_runtime_matrix.sh'
       - 'world_generation/game/scripts/preview_runtime_probe.gd'
 
@@ -65,6 +66,7 @@ jobs:
             /world_generation/tools/verify_android_preview_apk.py
             /world_generation/tools/smoke_android_preview.py
             /world_generation/tools/test_android_catalog_receipts.py
+            /world_generation/tools/test_android_follow_receipts.py
             /world_generation/tools/run_android_runtime_matrix.sh
       - name: Expand sparse checkout to exact referenced runtime GLBs
         shell: bash
@@ -76,8 +78,11 @@ jobs:
           python3 world_generation/tools/stage_android_preview.py --repo-root "$GITHUB_WORKSPACE" --manifest-only >> "$RUNNER_TEMP/preview-sparse-patterns"
           git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/preview-sparse-patterns"
           git rev-parse HEAD
-      - name: Validate complete bounded Android catalog receipts
-        run: python3 world_generation/tools/test_android_catalog_receipts.py
+      - name: Validate complete bounded Android catalog and citizen-follow receipts
+        run: |
+          set -euo pipefail
+          python3 world_generation/tools/test_android_catalog_receipts.py
+          python3 world_generation/tools/test_android_follow_receipts.py
       - name: Configure OpenJDK 17
         uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
         with:

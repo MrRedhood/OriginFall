@@ -86,6 +86,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 world_generation/tools/test_integrated_android_smoke_helpers.py 2>&1 | tee "$RUNNER_TEMP/coding-reports/android-smoke-helper-tests.log"
+          python3 world_generation/tools/test_android_follow_receipts.py 2>&1 | tee "$RUNNER_TEMP/coding-reports/android-follow-receipts.log"
           python3 world_generation/tools/test_optional_content_packs.py 2>&1 | tee "$RUNNER_TEMP/coding-reports/optional-content-pack-tests.log"
           bash world_generation/tools/run_coding_ci.sh "$GODOT_BIN" "$CODING_PROJECT" "$RUNNER_TEMP/coding-reports"
           python3 world_generation/tools/verify_optional_content_stage.py --repo-root "$GITHUB_WORKSPACE" --base-stage "$CODING_PROJECT" --workdir "$RUNNER_TEMP/optional-content-qa" --godot "$GODOT_BIN" | tee "$RUNNER_TEMP/coding-reports/optional-content-stage.log"

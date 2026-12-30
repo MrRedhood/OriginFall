@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "source_baseline": "83fc6af9a2d58ee3b1bb34cb4dd1e4ebd767bd1c",
+  "scope": "actual headless Godot mouse-input world pick and same-ID stationary camera follow/stop, not physical Android proof",
+  "patch_sha256": "2f9eb65042f10f4df37f2368f18a04a6604f6e207b95abae1f6508d44d38c2ca",
+  "v1_stage_source_label": "6a04664fbedb51238a4acf83138202eb5974bcd5",
+  "v1_asset_packs": 174,
+  "v1_raw_glb_bytes": 221781168,
+  "verified_v1_git_blobs": 678,
+  "host_follow_suites": [
+    {
+      "tier": "legacy",
+      "viewport": [
+        640,
+        320
+      ],
+      "checks": 33,
+      "failures": 0,
+      "resident_id": "camp-02",
+      "actual_world_point": [
+        304,
+        144
+      ],
+      "full_pick_candidates": 918,
+      "tested_points": 2,
+      "margin_px": 1,
+      "zoom_before": 38.0,
+      "zoom_after": 12.0,
+      "target_error_m": 0.0,
+      "camera_offset_error_m": 0.0,
+      "camera_alignment": 1.0,
+      "stop_px": [
+        64,
+        48
+      ],
+      "manual_stop_confirmed": true,
+      "profile_closed": true,
+      "map_sequence_floor": 4,
+      "max_wire_record_bytes": 354,
+      "log_sha256": "7cb5a0ee52f5da36e8f8ad1bceba16ed16a9d802e563fe3374317ce184c5c62a"
+    },
+    {
+      "tier": "legacy",
+      "viewport": [
+        960,
+        600
+      ],
+      "checks": 33,
+      "failures": 0,
+      "resident_id": "camp-01",
+      "actual_world_point": [
+        518,
+        293
+      ],
+      "full_pick_candidates": 918,
+      "tested_points": 1,
+      "margin_px": 1,
+      "zoom_before": 38.0,
+      "zoom_after": 12.0,
+      "target_error_m": 0.0,
+      "camera_offset_error_m": 0.0,
+      "camera_alignment": 1.0,
+      "stop_px": [
+        120,
+        56
+      ],
+      "manual_stop_confirmed": true,
+      "profile_closed": true,
+      "map_sequence_floor": 2,
+      "max_wire_record_bytes": 356,
+      "log_sha256": "1d70ff77854d7b1666406aeb51d1a151095f333dae30be69891fcb9c3071806b"
+    },
+    {
+      "tier": "v1",
+      "viewport": [
+        640,
+        320
+      ],
+      "checks": 33,
+      "failures": 0,
+      "resident_id": "camp-01",
+      "actual_world_point": [
+        340,
+        156
+      ],
+      "full_pick_candidates": 918,
+      "tested_points": 1,
+      "margin_px": 1,
+      "zoom_before": 38.0,
+      "zoom_after": 12.0,
+      "target_error_m": 0.0,
+      "camera_offset_error_m": 0.0,
+      "camera_alignment": 1.0,
+      "stop_px": [
+        64,
+        48
+      ],
+      "manual_stop_confirmed": true,
+      "profile_closed": true,
+      "map_sequence_floor": 2,
+      "max_wire_record_bytes": 354,
+      "log_sha256": "ed02c4b7c08fc9d254a8c85500ebd41c19f01be92273925939a7c2f7ab0e2931"
+    },
+    {
+      "tier": "v1",
+      "viewport": [
+        960,
+        600
+      ],
+      "checks": 33,
+      "failures": 0,
+      "resident_id": "camp-01",
+      "actual_world_point": [
+        518,
+        293
+      ],
+      "full_pick_candidates": 918,
+      "tested_points": 1,
+      "margin_px": 1,
+      "zoom_before": 38.0,
+      "zoom_after": 12.0,
+      "target_error_m": 0.0,
+      "camera_offset_error_m": 0.0,
+      "camera_alignment": 1.0,
+      "stop_px": [
+        120,
+        56
+      ],
+      "manual_stop_confirmed": true,
+      "profile_closed": true,
+      "map_sequence_floor": 2,
+      "max_wire_record_bytes": 356,
+      "log_sha256": "49d0d4e0d60280f80f8985ad7ab8a18dd86c571ac59496028d41f18f6ab41fa6"
+    }
+  ],
+  "host_follow_checks": 132,
+  "host_wire_records": 16,
+  "moving_worker_camera_checks": 54,
+  "v1_entry_checks": 243,
+  "total_host_assertions": 429,
+  "python_unit_checks": {
+    "new_follow": 10,
+    "catalog": 7,
+    "integrated_smoke_helpers": 21
+  },
+  "physical_device_verified": false,
+  "actual_android_candidate_ci_verified": false,
+  "new_authority": false
+}

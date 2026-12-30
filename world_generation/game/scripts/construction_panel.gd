@@ -137,6 +137,11 @@ var _repair:Button
 var _demolish:Button
 var _demolition_ticket:Dictionary={}
 var _demolish_info:Label
+var _density_quote_provider:Callable
+var _density_ticket:Dictionary={}
+var _density_box:VBoxContainer
+var _density_review:Button
+var _density_info:Label
 var _appearance_box:VBoxContainer
 var _appearance_picker:OptionButton
 var _appearance_preview:TextureRect
@@ -196,6 +201,7 @@ func bind(authority,production,context_provider:Callable,command_dispatch:Callab
 		if _route_strip_panel!=null:_route_strip_panel.clear(false)
 		_material_definition="";_current_material_plan=MaterialPlans.STANDARD
 		_supply_id=""
+		_density_quote_provider=Callable();_clear_density_review()
 		_playability_cache.clear();_playable_count=0
 		_all_defs=[];_definitions_scope=-1
 	_authority=authority;_production=production;_context=context_provider;_production_view=production_view
@@ -244,6 +250,7 @@ func _reject_binding()->bool:
 	for control in [_clearance_picker,_clearance_detail,_clearance_button,_water_label,_collect_water,_project_progress,_path_snap]:control.hide()
 	for label in [_site_label,_work_label,_recipe_label,_job_detail,_stock_label]:label.text="Workshop unavailable"
 	_clear_housing_appearance()
+	_clear_density_review()
 	if _quota_panel!=null:_quota_panel.hide()
 	if _basket_panel!=null:_basket_panel.update_view({})
 	_message.text=_last_message;_message.add_theme_color_override("font_color",(UITheme.CITY_WARN if _city_style else UITheme.WARNING))
@@ -280,8 +287,10 @@ func _switch_tab(index:int)->void:
 		_tab_pages[i].visible=i==index
 		_tab_buttons[i].set_pressed_no_signal(i==index)
 	_tab_scroll.scroll_vertical=0
-	if index!=1:_clear_housing_appearance()
-	elif _binding_current():_refresh_housing_appearance()
+	if index!=1:_clear_housing_appearance();_clear_density_review()
+	elif _binding_current():
+		_refresh_housing_appearance()
+		_refresh_density_review(_authority.get_instance(_current_instance))
 	if index==0 and _binding_current():
 		_refresh_site()
 	else:site_preview_changed.emit({})
@@ -391,6 +400,10 @@ func _build_ui()->void:
 	_repair=_button(actions,"Repair",_repair_selected)
 	_demolish=_button(col,"Review demolition",_review_demolition);_demolish.hide()
 	_demolish_info=Label.new();_demolish_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;col.add_child(_demolish_info);_demolish_info.hide()
+	_density_box=VBoxContainer.new();col.add_child(_density_box);_density_box.hide()
+	_heading(_density_box,"Housing density")
+	_density_review=_button(_density_box,"Review 4 → 8 beds",_review_density_redevelopment);_density_review.custom_minimum_size.y=48
+	_density_info=Label.new();_density_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_density_info.text="Pause once the old home is fully repaired. It is removed only after an exact paid review. New beds become available only after construction.";_density_box.add_child(_density_info)
 	_appearance_box=VBoxContainer.new();col.add_child(_appearance_box);_appearance_box.hide()
 	_heading(_appearance_box,"Housing appearance")
 	_appearance_picker=_option(_appearance_box,_choose_housing_appearance)
@@ -467,6 +480,9 @@ func set_mobile_touch_style(height:float,font:int)->void:
 		for control in [_appearance_picker,_appearance_button]:
 			control.custom_minimum_size.y=maxf(height,48.0)
 			control.add_theme_font_size_override("font_size",font)
+	if is_instance_valid(_density_review):
+		_density_review.custom_minimum_size.y=maxf(height,48.0)
+		_density_review.add_theme_font_size_override("font_size",font)
 	if _basket_panel!=null:_basket_panel.set_mobile_touch_style(height,font)
 	if _raw_water_panel!=null:_raw_water_panel.set_mobile_touch_style(height,font)
 	if _portable_panel!=null:
@@ -476,6 +492,10 @@ func set_mobile_touch_style(height:float,font:int)->void:
 	if _light_toggle!=null:_light_toggle.custom_minimum_size.y=height;_light_toggle.add_theme_font_size_override("font_size",font)
 	if _haul_button!=null:_haul_button.custom_minimum_size.y=height;_haul_button.add_theme_font_size_override("font_size",font)
 	if _route_strip_panel!=null:_route_strip_panel.set_mobile_touch_style(height,font)
+
+func bind_density_redevelopment(provider:Callable)->void:
+	_density_quote_provider=provider;_clear_density_review()
+	if _binding_current() and not _current_instance.is_empty():_refresh_density_review(_authority.get_instance(_current_instance))
 
 func bind_route_planner(provider:Callable)->void:
 	_route_quote_provider=provider
@@ -776,13 +796,16 @@ func _preview_visibility_changed()->void:
 	_forget_review()
 	if not is_visible_in_tree():
 		_clear_housing_appearance()
+		_clear_density_review()
 		_set_review_mode(false)
 		if _route_strip_panel!=null:_route_strip_panel.clear(false);_route_strip_panel.hide()
 		_site_boundary_wait=false;_place.disabled=true;_clearance_button.disabled=true;site_preview_changed.emit({})
 	else:
 		_preview_cancelled=false
 		if _active_tab==0 and _binding_current():_refresh_site()
-		elif _active_tab==1 and _binding_current():_refresh_housing_appearance()
+		elif _active_tab==1 and _binding_current():
+			_refresh_housing_appearance()
+			_refresh_density_review(_authority.get_instance(_current_instance))
 
 func _toggle_site_preview()->void:
 	if not _guard_binding():return
@@ -1046,6 +1069,43 @@ func _apply_housing_appearance()->void:
 	var c:=_ctx()
 	_send({"action":"redevelop_housing_appearance","instance_id":_current_instance,"target_definition_id":_appearance_selected,"day":int(c.get("day",_authority.current_day())),"techs":c.get("techs",[]),"era":str(c.get("era","Stone Age"))})
 
+func _clear_density_review()->void:
+	_density_ticket={}
+	if is_instance_valid(_density_box):
+		_density_box.hide();_density_review.text="Review 4 → 8 beds"
+		_density_info.text="Pause once the old home is fully repaired. It is removed only after an exact paid review. New beds become available only after construction."
+
+func _refresh_density_review(b:Dictionary)->void:
+	if not is_instance_valid(_density_box):return
+	if not _density_quote_provider.is_valid() or _active_tab!=1 or not is_visible_in_tree() or b.get("definition_id")!="BLD-000952" or b.get("status")!="complete":
+		_clear_density_review();return
+	_density_box.show()
+	var c:=_ctx()
+	_density_review.disabled=_authority.pending_work() or not bool(c.get("quota_boundary",true))
+	if not _density_ticket.is_empty() and (str(_density_ticket.source.id)!=_current_instance or int(_density_ticket.day)!=int(c.get("day",-1))):
+		_density_ticket={}
+		_density_review.text="Review 4 → 8 beds"
+		_density_info.text="The city day or selected home changed. Review again before confirming."
+
+func _review_density_redevelopment()->void:
+	if not _guard_binding() or _active_tab!=1 or not is_visible_in_tree() or _density_review.disabled or not _density_quote_provider.is_valid():return
+	if _density_ticket.is_empty():
+		var q:Dictionary=_density_quote_provider.call(_current_instance)
+		if not q.get("ok",false):
+			_density_info.text="Cannot redevelop: "+str(q.get("reason","Review unavailable")).replace("_"," ")
+			if q.has("missing"):_density_info.text+="
+Missing: "+_resources(q.missing)
+			return
+		_density_ticket=q
+		_density_review.text="Confirm replacement"
+		_density_info.text="Permanent removal of the old 4-bed shelter. At least %d other operational beds for %d residents. Recover %d%% of actual original paid materials (rounded down): %s. New 8-bed house: %s materials, %d crew-hours, %d OriginCoin (public balance %d). No new beds until completed. Full materials currently available after salvage; not reserved until ordinary stages."%[int(q.other_operational_beds),int(q.living),int(q.demolition_quote.refund_pct),_resources(q.demolition_quote.resources),_resources(q.materials),int(q.hours),int(q.origincoin_price),int(q.origincoin_available)]
+		return
+	var token:=str(_density_ticket.token);_density_ticket={}
+	_density_review.text="Review 4 → 8 beds"
+	_density_info.text="The review has been submitted. No new beds until ordinary construction finishes."
+	_send({"action":"redevelop_housing_density","instance_id":_current_instance,"token":token})
+	if not _last_ok and _density_box.visible:_density_info.text="Replacement not accepted. Review again. "+_last_message
+
 func _refresh_instance()->void:
 	if not _guard_binding():return
 	_refresh_cache()
@@ -1057,6 +1117,7 @@ func _refresh_instance()->void:
 	if _surface_panel!=null:_surface_panel.hide()
 	if _light_label!=null:_light_label.hide();_light_toggle.hide()
 	if _current_instance.is_empty():
+		_clear_density_review()
 		_demolish.hide();_demolish_info.hide();_demolition_ticket={}
 		_work_label.text="Place a blueprint to begin.";_set_crew.disabled=true;_cancel.disabled=true;_repair.disabled=true;return
 	var b:Dictionary=_authority.get_instance(_current_instance)
@@ -1069,6 +1130,7 @@ func _refresh_instance()->void:
 		var upgrade:Dictionary=p.construction_upgrade
 		_work_label.text+="\nPlacement upgrades: +%d%% construction speed · %d%% material saving"%[int(upgrade.get("speed_pct",0)),int(upgrade.get("material_pct",0))]
 	_refresh_demolition(b)
+	_refresh_density_review(b)
 	if p.has("material_plan"):
 		_work_label.text+="\nMaterial plan: "+str(p.material_plan_name)+" (fixed)"
 		if p.has("stage_materials"):_work_label.text+="\nCurrent stage: "+_resources(p.stage_materials)
@@ -1286,7 +1348,7 @@ func _select_orientation(i:int)->void:
 func _select_def(i:int)->void:
 	if i>=0 and i<_defs.size():_current_def=str(_defs[i].id);_explicit_preview_id="" if _explicit_preview_id!=_current_def else _explicit_preview_id;_reset_plot();_preview_cancelled=false;_forget_review();_refresh_material_choices();_refresh_site()
 func _select_instance(i:int)->void:
-	if i>=0 and i<_instances.size():_demolition_ticket={};_current_instance=str(_instances[i].id);_current_recipe="";_refresh_instance();_refresh_recipe_list()
+	if i>=0 and i<_instances.size():_demolition_ticket={};_clear_density_review();_current_instance=str(_instances[i].id);_current_recipe="";_refresh_instance();_refresh_recipe_list()
 func _select_recipe(i:int)->void:
 	if i>=0 and i<_recipes.size():_current_recipe=str(_recipes[i].id);_refresh_recipe()
 func _select_job(i:int)->void:
@@ -1307,6 +1369,7 @@ func _send(action:Dictionary)->void:
 		var assessment:Dictionary=r.get("assessment",{})
 		var reasons:Array=assessment.get("blockers",[])+assessment.get("cautions",[])
 		_last_message="Appearance unchanged. "+("; ".join(reasons) if not reasons.is_empty() else str(r.get("reason","Current conditions are not eligible.")).replace("_"," ").capitalize())
+	if _last_ok and str(action.action)=="redevelop_housing_density":_last_message=str(r.get("reason","Replacement planned."))+" Paid %d OriginCoin."%int(r.get("origincoin_paid",0))
 	if _last_ok and str(action.action)=="demolish":_last_message="Building removed. Recovered: "+_resources(r.get("demolition",{}).get("resources",{}))
 	if _last_ok and str(action.action)=="collect_rainwater":_last_message="Collected %d raw rainwater units (not potable)."%int(r.get("units",0))
 	if _last_ok and str(action.action)=="clear_site_obstruction":_last_message="Cleared exact tree source; recovered "+str(int(r.get("units",0)))+" mapped stock units."

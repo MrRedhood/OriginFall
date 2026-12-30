@@ -140,6 +140,12 @@ func charge_freight_fee(job_id:String,amount:int,day:int)->bool:
 func _record_price(row:Dictionary)->int:
 	if row.is_empty():return 0
 	return building_price(_owner.placement_definition(str(row.definition_id),row.get("plot_width",0),row.get("plot_depth",0)))
+## Read-only preflight against an ordinary unpublished planned construction.
+## Actual purchase still uses the ordinary validated record and fee path.
+func can_purchase_prospective(row:Dictionary,amount:int,day:int)->bool:
+	var id:=str(row.get("id",""))
+	return active() and can_purchase(amount,day) and _serial(id)>_activation_serial and id=="BUILD-%08d"%_serial(id) and not _purchases.has(id) and _owner.get_instance(id).is_empty() and row.get("status")=="planned" and int(row.get("created_day",-1))==day and amount==_record_price(row)
+
 func purchase(instance_id:String,amount:int,day:int)->bool:
 	if not can_purchase(amount,day):return false
 	var row:Dictionary=_owner.get_instance(instance_id)

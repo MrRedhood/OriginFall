@@ -41271,10 +41271,28 @@
       "min_hours": 7,
       "labor_hours": 6,
       "max_workers": 2
+    },
+    {
+      "id": "village_kiln_roof_tile",
+      "name": "Fire roof tiles at village pottery kiln",
+      "inputs": {
+        "alluvial_clay": 10,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "roof_tile": 8
+      },
+      "loss_units": 4,
+      "era": "Neolithic",
+      "tech": "ceramic.basic",
+      "workstation": "BLD-000040",
+      "min_hours": 12,
+      "labor_hours": 5,
+      "max_workers": 2
     }
   ],
   "dependency_report": {
-    "recipe_count": 842,
+    "recipe_count": 843,
     "unique_products": 591,
     "required_external_stock_ids": [
       "adzuki_bean_pod",

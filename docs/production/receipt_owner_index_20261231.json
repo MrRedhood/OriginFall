@@ -1,0 +1,296 @@
+{
+  "schema": 1,
+  "baseline_commit": "83fc6af9a2d58ee3b1bb34cb4dd1e4ebd767bd1c",
+  "scope": "lossless ephemeral owner-reservation membership index; Linux host development verification only; no Android FPS or extended horizon inferred",
+  "modified_source": {
+    "path": "world_generation/game/scripts/independent_session.gd",
+    "baseline_sha256": "afa1280e1f3f89685d676fc496a0074690ebb4e56cf42c7852dd4086f48dbd5a",
+    "modified_sha256": "27a2d9ffaf40e1fb789eefd794ea167d373ffdb1df55f457f63a9bd9fd19c66f"
+  },
+  "modified_test": {
+    "path": "world_generation/game/tests/verify_livestock_economy.gd",
+    "baseline_sha256": "6fda06de63b880897bbeb4dbbad6d1f60497b11a97fe63b614a0562314743a4c",
+    "modified_sha256": "6fc1d4db77f86f806150584f4c5b10cdd91777b843f086fd976aa340f57b6dbf"
+  },
+  "source_and_test_patch_sha256": "20f12ea92491515757d1c8fc06edd2d71a870cf39913da2cde855479c100fe89",
+  "invariants": {
+    "save_schema_unchanged": true,
+    "global_production_receipt_cap": 100000,
+    "livestock_history_cap": 50000,
+    "owner_receipts_preserved": true,
+    "external_credit_duplicate_rejection_preserved": true,
+    "balanced_unowned_reservation_rejected": true,
+    "failed_restore_does_not_mutate_live_stock": true,
+    "reservation_prefix_and_status_rules_unchanged": true
+  },
+  "membership_microbenchmark": {
+    "array_owner_ids": 3606,
+    "days": 600,
+    "index_static_bytes_delta_max": 304724,
+    "indexed_median_usec": 8134.0,
+    "indexed_usec": [
+      8247,
+      8021,
+      10140,
+      9301,
+      4669,
+      2741
+    ],
+    "legacy_median_usec": 153650.0,
+    "legacy_usec": [
+      216710,
+      200805,
+      220778,
+      93138,
+      106495,
+      82427
+    ],
+    "non_array_owner_reservations": 10,
+    "owner_ids_sha256": "89291566312388f0bfbb79f19a4bb902a14cda024f0d558fb979eaba4a69a3d8",
+    "pens": 6,
+    "reservation_snapshot_sha256": "0bbbe5c302397a075f4e12ce6f58c087913aabe9df7214ae131693c20e589b8c",
+    "reservations": 3616,
+    "same_hits": true,
+    "scope": "six real pens, actual validated owner membership scan only; includes index construction; host Godot not full-save time or Android FPS",
+    "derived": {
+      "median_reduction_percent": 94.70615034168564,
+      "median_speedup": 18.889845094664373
+    },
+    "log_sha256": "1b609dd94cb573db990d992b4226773e0547f5c654ce27f94507f00adf9996c5"
+  },
+  "complete_session_benchmark": {
+    "baseline_cross_median_usec": 264298.5,
+    "baseline_cross_usec": [
+      229360,
+      299237,
+      439291,
+      98332,
+      309718,
+      114629
+    ],
+    "baseline_restore_median_usec": 2382869.0,
+    "baseline_restore_usec": [
+      2450588,
+      4829080,
+      3842915,
+      1912874,
+      2315150,
+      1699006
+    ],
+    "births": 8,
+    "captures": 15,
+    "checks": 34,
+    "day": 702,
+    "elapsed_days": 600,
+    "external": 5286,
+    "failures": 0,
+    "indexed_cross_median_usec": 45170.5,
+    "indexed_cross_usec": [
+      137838,
+      73890,
+      53466,
+      36875,
+      30061,
+      36735
+    ],
+    "indexed_restore_median_usec": 2140856.5,
+    "indexed_restore_usec": [
+      2626258,
+      3360141,
+      2319460,
+      1314301,
+      1962253,
+      1787051
+    ],
+    "livestock_output_ids": 5272,
+    "livestock_supply_ids": 3606,
+    "new_verified_save_usec": 4019225,
+    "normalized_state_sha256": "17b3a0a4b3dfa431311d29eea1ecd8353ce72c48079e72a3c9b2f946dcc772bb",
+    "pens": 6,
+    "same_state": true,
+    "save_bytes": 1985117,
+    "save_file_sha256": "35f894a761bd3cc687024be36ab4658845513f6024910794158d3ec74621da35",
+    "scope": "full actual dev fixture with six pens, finite QA stock and keeper IDs (no settled human population); same saved state old/new actual cross and full restore, not Android/35-year simulation",
+    "simulation_usec": 5940397,
+    "source_day": 102,
+    "stock_reservations": 3616,
+    "process_report": {
+      "schema": 1,
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "<isolated imported project>",
+        "--script",
+        "res://game/tests/benchmark_complete_owner_index.gd"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 64.52565868500005,
+      "cpu_user_seconds": 61.196128,
+      "cpu_system_seconds": 2.752784,
+      "peak_child_rss_kib": 834728,
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "machine": "x86_64",
+      "cpu_count": 9,
+      "measurement_scope": "Linux wait4 exact child process (including its reaped descendants); headless measurements are NOT a physical phone FPS result"
+    },
+    "derived_cross_owner": {
+      "median_reduction_percent": 82.90928628047453,
+      "median_speedup": 5.851130715843305
+    },
+    "derived_full_restore": {
+      "median_reduction_percent": 10.156349341906752,
+      "median_speedup": 1.1130447089751228
+    },
+    "log_sha256": "57e90efd897818d168284a31cf8aee53883329aa7d703d9643ea6fade751ce30",
+    "process_report_sha256": "b6dfdf6800afdf9a2789bbb4f99d6895cace68ed2d8218c8b245aa6a23203c64",
+    "local_only_benchmark_script_sha256": "86983363f3fe6772b245eb34135e13ac6275d39ab16d216734c4e4c96036af30",
+    "local_only_baseline_script_sha256": "6da4a37f3ab4f5aa8b8396cd85f20197cad7dbacb0924c30dd9369ae7fc946a8",
+    "authenticated_payload_sha256": "09e06b1d08e87494bc3bd3c2c7eb67c3c9314b78ada8863c0cf6968ed7e27e8a"
+  },
+  "complete_benchmark_setup_correction": {
+    "initial_exit_code": 1,
+    "reason": "Development-only fixture called virtual region advance_to(target=702) beyond the actual 366-day max per call. Regional state remained day0; actual save guard rejected mismatched ecology and view region day at _restore_validated line1570. No application change was made. Corrected fixture advances actual region owner in bounded 366-day calls and verifies each result.",
+    "failed_log_sha256": "a2a20f0850a55a18b53eabc201fe1fb2ac2b0330367065da13ca6163b018dcac",
+    "diagnostic_log_sha256": "33dbea0434c1293ba8bc2bf4f0585fc4f397f7c627d1a3d44094c4c6e5e0e42d"
+  },
+  "regressions": [
+    {
+      "name": "verify_livestock_economy",
+      "exit_code": 0,
+      "checks": 195,
+      "failures": 0,
+      "unexpected_script_or_error_diagnostics": 0,
+      "marker": "LIVESTOCK_ECONOMY_QA checks=195 failures=0 days=600 pens=6 initial_animals=15 births=12 milk=197 eggs=505 wool=14 receipts=8965 forage_grown=6812 grazed=6812 milk_day=354 runtime_ms=24895 ecology_hash=d0097fb74e08c9d4650a53d3b973accac7cdbf86766eeb6935aaa4b5a5a52020",
+      "log_sha256": "1b609dd94cb573db990d992b4226773e0547f5c654ce27f94507f00adf9996c5"
+    },
+    {
+      "name": "verify_city_blueprint_session",
+      "exit_code": 0,
+      "checks": 21,
+      "failures": 0,
+      "unexpected_script_or_error_diagnostics": 0,
+      "marker": "CITY_BLUEPRINT_SESSION_QA checks=21 failures=0 plans=4 saved_hash=10d26aee6947c97e6533a30eca2d0f3e5b25945b471e1e195ce978e0c2a9b913 replay_hash=85b2751399c4ec305f6b4a07370cb9f08ddaf988f4fcbf431833c8ed61e26093",
+      "log_sha256": "cff8368a315c859253c6ec6594dd5982891d499f1c84f030da273ed9ac40a2f2"
+    },
+    {
+      "name": "verify_city_crop_farms",
+      "exit_code": 0,
+      "checks": 64,
+      "failures": 0,
+      "unexpected_script_or_error_diagnostics": 0,
+      "marker": "CITY_CROP_FARM_QA checks=64 failures=0",
+      "log_sha256": "f6a3c960db5398b81941197b3b12a614ad0d4054f28cd9819f84f3afc1b4ad2a"
+    },
+    {
+      "name": "verify_city_hygiene_session",
+      "exit_code": 0,
+      "checks": 11,
+      "failures": 0,
+      "unexpected_script_or_error_diagnostics": 0,
+      "marker": "CITY_HYGIENE_SESSION_QA checks=11 failures=0 predecessor=688 active=2360",
+      "log_sha256": "07a3e6c82019e406f7f03a8d0f2c33ea69586b3888c0c652947c16b0859fede3"
+    },
+    {
+      "name": "verify_city_legacy_migrations",
+      "exit_code": 0,
+      "checks": 1833,
+      "failures": 0,
+      "unexpected_script_or_error_diagnostics": 0,
+      "marker": "CITY_LEGACY_MIGRATION_QA checks=1833 failures=0",
+      "log_sha256": "4a776346ed621bb5d42c8c3715b1592baa219a3d36c2d5a6025f8c69b2d957f9"
+    },
+    {
+      "name": "verify_city_local_haul",
+      "exit_code": 0,
+      "checks": 149,
+      "failures": 0,
+      "unexpected_script_or_error_diagnostics": 0,
+      "marker": "CITY_LOCAL_HAUL_QA checks=149 failures=0 endpoints=2 carriers=2 jobs=4 completed_vehicles=2",
+      "log_sha256": "a9719f682a45f7907b1e5f9f9ac6107a8d10ba8bd9f742876f9842d414112fa4"
+    },
+    {
+      "name": "verify_city_orchard_processing",
+      "exit_code": 0,
+      "checks": 3993,
+      "failures": 0,
+      "unexpected_script_or_error_diagnostics": 0,
+      "marker": "CITY_ORCHARD_PROCESSING_QA checks=3993 failures=0 prior_routes=557 new_recipes=42 ready_food_units=42 prop_units=6",
+      "log_sha256": "f33ed06beacf29d9b87db385b3d2e4defbe960b1b5b0bbb343d36547c37e0b33"
+    },
+    {
+      "name": "verify_city_outdoor_lighting",
+      "exit_code": 0,
+      "checks": 8932,
+      "failures": 0,
+      "unexpected_script_or_error_diagnostics": 0,
+      "marker": "CITY_OUTDOOR_LIGHT_QA checks=8932 failures=0 fixtures=7 receipts=8 max_triangles=640",
+      "log_sha256": "3b9ab91ae8884ed6d328e1e6542be3c30171f94dfa902a0eeb70c7f5a25574e2"
+    },
+    {
+      "name": "verify_city_raw_water_session",
+      "exit_code": 0,
+      "checks": 12,
+      "failures": 0,
+      "unexpected_script_or_error_diagnostics": 0,
+      "marker": "CITY_RAW_WATER_SESSION_QA checks=12 failures=0 predecessor=677 active=2360",
+      "log_sha256": "90dab7cad6f80983df5dcb9375ca683559a1f4ae9df609d1713039a3404c8326"
+    },
+    {
+      "name": "verify_city_raw_water_tanks",
+      "exit_code": 0,
+      "checks": 146,
+      "failures": 0,
+      "unexpected_script_or_error_diagnostics": 0,
+      "marker": "CITY_RAW_WATER_TANKS_QA checks=146 failures=0 transfers=10",
+      "log_sha256": "a85c30af0ebac0b21d4dbe154ab6c307549d64bd6070df03ec02f8e90b09e6b4"
+    },
+    {
+      "name": "verify_city_regional_chronology",
+      "exit_code": 0,
+      "checks": 32,
+      "failures": 0,
+      "unexpected_script_or_error_diagnostics": 0,
+      "marker": "CITY_REGIONAL_CHRONOLOGY_QA checks=32 failures=0",
+      "log_sha256": "e86c36008fc92484a53b6e16e07c0852fe247aa6fb7c4309008cbb2e8162d4f2"
+    },
+    {
+      "name": "verify_city_regional_session",
+      "exit_code": 0,
+      "checks": 26,
+      "failures": 0,
+      "unexpected_script_or_error_diagnostics": 0,
+      "marker": "CITY_REGIONAL_SESSION_QA checks=26 failures=0",
+      "log_sha256": "756b594d0e38f8b4a10dca75ceb1be433a5c800a04572bbe6009535c1928b17d"
+    },
+    {
+      "name": "verify_city_wheat_residue_session",
+      "exit_code": 0,
+      "checks": 25,
+      "failures": 0,
+      "unexpected_script_or_error_diagnostics": 0,
+      "marker": "CITY_WHEAT_RESIDUE_SESSION_QA checks=25 failures=0 actual_harvest_day=347 wheat=27 straw=9 damage_bp=0 checkpoint_sha256=a268d39fc296f5ba0f0e45f9d1b26264b5d9871217e07adab9eeb939849108ca",
+      "log_sha256": "01d4e6a43f01b1f93d04abbe929a72aeb664e2323a04726c19bf58c50ad3a3e6"
+    },
+    {
+      "name": "verify_save_recovery",
+      "exit_code": 0,
+      "checks": 55,
+      "failures": 0,
+      "unexpected_script_or_error_diagnostics": 0,
+      "marker": "SAVE_RECOVERY_QA tested=55 errors=0 actual_tree=PLANT:20261227:50718072:40507732 actual_units=240 loose=10 first_sha=38295ba9dc66b023192b22084edc15d4292543faaf376f6932bae35dba13a31e second_sha=962be17c920635456d6a56c457a289f3c7bf8a6bee6f090a1a262a9ff937e5b3",
+      "log_sha256": "d93d335925b8b39c0d0a648b4dbd53a025a7fe11325fcac8624e40c47523027f"
+    }
+  ],
+  "regression_suites_passed": 14,
+  "regression_assertions_passed": 15494,
+  "complete_benchmark_assertions_passed": 34,
+  "not_claimed": [
+    "physical Android or ARM FPS/RAM behavior",
+    "removal or higher capacity of production/owner history limits",
+    "35-year progression guarantee",
+    "full-playability of reference-only buildings",
+    "complete independent/Android CI on this patch before parent integration"
+  ]
+}

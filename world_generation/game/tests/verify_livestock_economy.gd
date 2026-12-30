@@ -52,6 +52,42 @@ func _place_plot(w,p,c,id:String,index:int)->Dictionary:
 	check(false,"No valid real seeded building placement · "+id)
 	return {}
 
+# Measure just the changed membership phase on real six-plot reservations,
+# after the full husbandry owner validation has passed. Includes index
+# construction; no timing assertion or physical-device inference.
+func _benchmark_owner_index(stock,owner_receipts:Array)->void:
+	var ledger:Dictionary=stock.reservations_snapshot()
+	var groups:Array=[[],[],[],[],owner_receipts]
+	var keys:Array=ledger.keys()
+	var before_hash:=JSON.stringify(ledger,"",true,true).sha256_text()
+	var before_owner_hash:=JSON.stringify(owner_receipts).sha256_text()
+	var legacy_times:Array[int]=[];var indexed_times:Array[int]=[]
+	var legacy_hits:Array=[];var indexed_hits:Array=[]
+	var index_bytes:=0
+	# Alternate order to reduce systematic warm-cache bias.
+	for sample in range(6):
+		for method in ([0,1] if sample%2==0 else [1,0]):
+			var started:=Time.get_ticks_usec()
+			var hits:Array=[]
+			if method==0:
+				for id in keys:
+					if id in groups[0] or id in groups[1] or id in groups[2] or id in groups[3] or id in groups[4]:hits.append(id)
+				legacy_times.append(Time.get_ticks_usec()-started)
+				legacy_hits=hits
+			else:
+				var memory_before:=OS.get_static_memory_usage()
+				var index:=Session._reservation_owner_index(groups)
+				index_bytes=maxi(index_bytes,OS.get_static_memory_usage()-memory_before)
+				for id in keys:
+					if index.has(id):hits.append(id)
+				indexed_times.append(Time.get_ticks_usec()-started)
+				indexed_hits=hits
+		check(legacy_hits==indexed_hits and indexed_hits.size()==owner_receipts.size(),"Exact real owner membership agrees in paired scan "+str(sample))
+	check(JSON.stringify(stock.reservations_snapshot(),"",true,true).sha256_text()==before_hash and JSON.stringify(owner_receipts).sha256_text()==before_owner_hash and stock.audit().valid,"Owner index is transient, leaves validated ledger and receipt sequence unchanged")
+	var sorted_old:=legacy_times.duplicate();sorted_old.sort()
+	var sorted_new:=indexed_times.duplicate();sorted_new.sort()
+	print("RECEIPT_OWNER_INDEX_BENCHMARK ",JSON.stringify({"scope":"six real pens, actual validated owner membership scan only; includes index construction; host Godot not full-save time or Android FPS","pens":6,"days":600,"reservations":keys.size(),"array_owner_ids":owner_receipts.size(),"non_array_owner_reservations":keys.size()-indexed_hits.size(),"same_hits":legacy_hits==indexed_hits,"legacy_usec":legacy_times,"indexed_usec":indexed_times,"legacy_median_usec":(sorted_old[2]+sorted_old[3])/2.0,"indexed_median_usec":(sorted_new[2]+sorted_new[3])/2.0,"index_static_bytes_delta_max":index_bytes,"reservation_snapshot_sha256":before_hash,"owner_ids_sha256":before_owner_hash}))
+
 func _full_save_fixture(w,position:Dictionary,source:Dictionary)->void:
 	# Explicit development fixture only; no human grants, no false
 	# player-era entitlement. This exercises the complete combined save
@@ -108,7 +144,22 @@ func _full_save_fixture(w,position:Dictionary,source:Dictionary)->void:
 	if not restored.is_empty():
 		check(restored.ecology.husbandry.snapshot()==e.husbandry.snapshot() and replacement.production.snapshot()==p.snapshot(),"Full save retains exact managed ledger and production receipts")
 		check(replacement.construction.is_operational(b.id),"Restored completed pen remains operational")
+	# Test the actual final cross-owner orphan scan and independent external
+	# collision guard on the real full-session fixture. The development
+	# supply credit is legitimate only in this fixture; no new owner is made.
+	var supplied_id:String=e.husbandry.external_ids()[0]
+	check(session._cross_owner_valid(saved,session.water_service.snapshot(),session.cultivation,session.farms,null,null,owner.expected_demolition_external_ids(),null,null,session.raw_tanks,null,null,null,e.husbandry),"Final combined cross-owner scan accepts actual complete owner ledger")
+	check(not session._cross_owner_valid(saved,session.water_service.snapshot(),session.cultivation,session.farms,null,null,[supplied_id],null,null,session.raw_tanks,null,null,null,e.husbandry),"Duplicate external ID across demolition and real livestock owner remains rejected")
+	var orphan_stock=Production.new(catalog)
+	check(orphan_stock.restore(_json(saved.production)),"Restore actual stock for balanced orphan tamper")
+	var orphan_id:="fixture:orphan-reservation"
+	check(orphan_stock.reserve_inputs({"barley":1},orphan_id) and orphan_stock.consume_reservation(orphan_id) and orphan_stock.audit().valid,"Orphan tamper is balanced, valid production stock with no corresponding owner")
 	var poisoned:Dictionary=_json(saved)
+	poisoned.production=orphan_stock.snapshot()
+	check(not session._cross_owner_valid(poisoned,session.water_service.snapshot(),session.cultivation,session.farms,null,null,owner.expected_demolition_external_ids(),null,null,session.raw_tanks,null,null,null,e.husbandry),"Final indexed reconciliation rejects unowned balanced reservation")
+	var live_before:Dictionary=replacement.production.snapshot()
+	check(replacement.load_snapshot(poisoned).is_empty() and replacement.production.snapshot()==live_before,"Full restore rejects orphan without mutating currently loaded stock")
+	poisoned=_json(saved)
 	poisoned.ecology.erase("managed_livestock")
 	check(replacement.load_snapshot(poisoned).is_empty(),"Complete session rejects disappeared livestock owner while receipt ledger remains")
 	poisoned=_json(saved)
@@ -311,6 +362,7 @@ func run()->void:
 	var missing_stock:Dictionary=p.snapshot()
 	var receipts:Array=e.husbandry.supply_ids()
 	check(not receipts.is_empty(),"Supply audit exposes actual consumed receipts")
+	_benchmark_owner_index(p,receipts)
 	missing_stock.reservations.erase(receipts[0])
 	check(not e.husbandry.validate_owners(c,e,missing_stock,c.current_day()),"Missing husbandry supply reservation rejects owner reconciliation")
 	missing_stock=p.snapshot()

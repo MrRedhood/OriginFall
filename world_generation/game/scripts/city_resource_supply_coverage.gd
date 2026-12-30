@@ -10,6 +10,7 @@ const Loose=preload("res://game/scripts/loose_sources.gd")
 const Botanical=preload("res://game/scripts/botanical_clipping.gd")
 const Volcanic=preload("res://game/scripts/volcanic_margin_stock.gd")
 const Granite=preload("res://game/scripts/granite_margin_stock.gd")
+const Limestone=preload("res://game/scripts/limestone_margin_stock.gd")
 const Wildlife=preload("res://game/scripts/animal_ecology.gd")
 const Shed=preload("res://game/scripts/wildlife_shed_stock.gd")
 const Hunt=preload("res://game/scripts/citizen_hunting.gd")
@@ -20,7 +21,7 @@ const Culture=preload("res://game/scripts/cultivation.gd")
 const Water=preload("res://game/scripts/local_water_service.gd")
 const Camp=preload("res://game/scripts/settler_camp.gd")
 const Nonbuilding=preload("res://game/scripts/city_nonbuilding_assets.gd")
-const SURFACE_IDS:=["river_freshwater","lake_freshwater","river_pebble","river_gravel","river_sand","alluvial_clay","basalt","limestone","cobble"]
+const SURFACE_IDS:=["river_freshwater","lake_freshwater","river_pebble","river_gravel","river_sand","alluvial_clay","basalt","cobble"]
 const LITTER_ASSETS:=["PLT-000026","PLT-000055","PLT-000171","PLT-000163"]
 const MAX_PRODUCERS:=2000
 var _catalog
@@ -41,8 +42,8 @@ func _route(id:String,kind:String,text:String,asset:String="",extra:Dictionary={
 
 ## Rebuild the compact route index only when the actual generation revision
 ## or independent city mode changes. No runtime profile/model/texture load.
-func _build(revision:int,city_v2:bool)->void:
-	var key:="%d:%d"%[revision,int(city_v2)]
+func _build(revision:int,city_v2:bool,legacy_sphere:bool)->void:
+	var key:="%d:%d:%d"%[revision,int(city_v2),int(legacy_sphere)]
 	if key==_cache_key:return
 	_cache_key=key;_source_index.clear()
 	var data:Dictionary=Binding.for_revision(revision)
@@ -50,6 +51,8 @@ func _build(revision:int,city_v2:bool)->void:
 	for id in SURFACE_IDS:
 		var text:="Nearby: eligible shallow freshwater sample. Finite accessible source; reach, current conditions and existing stock rules apply." if id in ["river_freshwater","lake_freshwater"] else "Nearby: qualifying seeded geological surface cell. Only finite loose stock; not an underground deposit."
 		_route(id,"nearby",text)
+	if not city_v2 and legacy_sphere:
+		_route(Limestone.RESOURCE,"nearby","Nearby: qualifying legacy karst landform; finite loose limestone, not an underground deposit.")
 	for id in Loose.CALDERA_CHOICES:
 		_route(id,"nearby","Nearby: qualifying volcanic caldera surface, finite non-regenerating loose material; per-site daily collection capped.")
 	for asset in LITTER_ASSETS:
@@ -87,6 +90,7 @@ func _build(revision:int,city_v2:bool)->void:
 	if city_v2:
 		_route(Volcanic.RESOURCE,"nearby","Nearby: V2 finite dry volcanic-margin fragments, when an otherwise-empty loose-source cell passes seeded local terrain checks. Not a quarry, ore reserve or guaranteed spawn.",Volcanic.ASSET)
 		_route(Granite.RESOURCE,"nearby","Nearby: V2 finite procedurally placed granite fragments in eligible otherwise-empty dry foothill cells adjoining actual alpine terrain. Collection requires safe local access, remains capped at three units per site per day, and never implies a mapped deposit, quarry or guaranteed spawn.",Granite.ASSET)
+		_route(Limestone.RESOURCE,"nearby","Nearby: seeded V2 finite loose limestone fragments at otherwise-empty dry sedimentary freshwater margins. Requires accessible dry ground; maximum three units per site per day, no regeneration, mapped deposit or quarry.")
 		for id in Seeds.stock_for_revision(revision):
 			_route(id,"wild_seed","Wilderness seed search on the actual current eligible cell. Seeded random outcome may yield nothing or another crop; no targeted or guaranteed reward.")
 		for seed in Farms.CROPS:
@@ -110,15 +114,20 @@ func _build(revision:int,city_v2:bool)->void:
 			elif id=="sheep_wool":detail+=" Adult wool collection occurs on the 90-day age cycle."
 			_route(id,"livestock",detail,"",{"species_keys":route.species,"building_ids":route.plots})
 
-func source_routes(id:String,revision:int=Binding.LATEST_REVISION,city_v2:bool=true)->Array:
-	_build(revision,city_v2)
+func source_routes(id:String,revision:int=Binding.LATEST_REVISION,city_v2:bool=true,legacy_sphere:bool=true)->Array:
+	_build(revision,city_v2,legacy_sphere)
 	return _source_index.get(id,[]).duplicate(true)
 
 func describe(id:String,construction=null,production=null,context:Dictionary={})->Dictionary:
 	if _catalog==null or not _catalog.valid or not _catalog.has_resource(id):return {}
 	var revision:=int(context.get("flora_revision",Binding.LATEST_REVISION))
 	var city_v2:=bool(context.get("city_v2",context.get("research_enabled",true)))
-	var routes:=source_routes(id,revision,city_v2)
+	var legacy_sphere:=true
+	# Older planar V1 has neither legacy spherical karst nor the new
+	# V2 source policy. The actual construction world distinguishes it.
+	if not city_v2 and construction!=null and construction.get("_world")!=null:
+		legacy_sphere=not construction.get("_world").has_method("virtual_contract")
+	var routes:=source_routes(id,revision,city_v2,legacy_sphere)
 	var available_known:bool=production!=null and production.catalog.valid and production.catalog.digest==_catalog.digest and not production.is_tick_pending()
 	var units:int=production.available(id) if available_known else 0
 	var nearby:=false
