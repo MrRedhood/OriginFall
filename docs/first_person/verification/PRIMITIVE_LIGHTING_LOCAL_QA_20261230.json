@@ -1,0 +1,1353 @@
+{
+  "status": "local_verified_pending_independent_CI",
+  "godot_checks": 612,
+  "records": [
+    {
+      "id": "LGT-000007",
+      "tier": "R0",
+      "state": "lit",
+      "triangles": 1932,
+      "degenerate_triangles": 0,
+      "bytes": 1747972,
+      "sha256": "12e2bcf25c7c0647100ac7ef3cfe0034a7b90f354a7cd62396bbd56f4ebfc04f",
+      "body_geometry_hash": "2c6762947a54c66edb603e0d6576313f4a9c105388d2741ca9003f91b9f678d4",
+      "body_bounds": [
+        [
+          -0.16250091791152954,
+          0.0,
+          -0.15800000727176666
+        ],
+        [
+          0.16250090301036835,
+          0.42397642135620117,
+          0.15800000727176666
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.16250091791152954,
+          0.0,
+          -0.15800000727176666
+        ],
+        [
+          0.16250090301036835,
+          0.42397642135620117,
+          0.15800000727176666
+        ]
+      ],
+      "max_texture_px": 512,
+      "embedded_texture_bytes": 1686713,
+      "normal_materials": 3,
+      "rough_materials": 3,
+      "emissive_surface_triangles": 24,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "closed_lid_center_m": 0.3170832117437306,
+        "decorative_recess_panel_groups": 6
+      }
+    },
+    {
+      "id": "LGT-000007",
+      "tier": "R0",
+      "state": "off",
+      "triangles": 1932,
+      "degenerate_triangles": 0,
+      "bytes": 1747748,
+      "sha256": "44ef5def90c20a6c27ad55b5d23131d65bce7b48cc4cfe6776377fe6b1fd6d80",
+      "body_geometry_hash": "2c6762947a54c66edb603e0d6576313f4a9c105388d2741ca9003f91b9f678d4",
+      "body_bounds": [
+        [
+          -0.16250091791152954,
+          0.0,
+          -0.15800000727176666
+        ],
+        [
+          0.16250090301036835,
+          0.42397642135620117,
+          0.15800000727176666
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.16250091791152954,
+          0.0,
+          -0.15800000727176666
+        ],
+        [
+          0.16250090301036835,
+          0.42397642135620117,
+          0.15800000727176666
+        ]
+      ],
+      "max_texture_px": 512,
+      "embedded_texture_bytes": 1686713,
+      "normal_materials": 3,
+      "rough_materials": 3,
+      "emissive_surface_triangles": 0,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "closed_lid_center_m": 0.3170832117437306
+      }
+    },
+    {
+      "id": "LGT-000007",
+      "tier": "R1",
+      "state": "lit",
+      "triangles": 1168,
+      "degenerate_triangles": 0,
+      "bytes": 607144,
+      "sha256": "dda9ff66c7a4d4e94b2132fb4afea207716da40d7ab5290b2af0cbd0c985f3b9",
+      "body_geometry_hash": "abec000bb209de48ecd378c77536843e2f47afc549a4f8d9f7687bfd2971233b",
+      "body_bounds": [
+        [
+          -0.16250091791152954,
+          0.0,
+          -0.15800000727176666
+        ],
+        [
+          0.16250091791152954,
+          0.42397642135620117,
+          0.15800000727176666
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.16250091791152954,
+          0.0,
+          -0.15800000727176666
+        ],
+        [
+          0.16250091791152954,
+          0.42397642135620117,
+          0.15800000727176666
+        ]
+      ],
+      "max_texture_px": 256,
+      "embedded_texture_bytes": 565843,
+      "normal_materials": 3,
+      "rough_materials": 3,
+      "emissive_surface_triangles": 24,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "closed_lid_center_m": 0.316860890487932,
+        "decorative_recess_panel_groups": 6
+      }
+    },
+    {
+      "id": "LGT-000007",
+      "tier": "R1",
+      "state": "off",
+      "triangles": 1168,
+      "degenerate_triangles": 0,
+      "bytes": 606920,
+      "sha256": "f5f30cd86a8aa0ae38c50bfe7fb2cd5a12678f2f5527e81276c013bc098b7bf6",
+      "body_geometry_hash": "abec000bb209de48ecd378c77536843e2f47afc549a4f8d9f7687bfd2971233b",
+      "body_bounds": [
+        [
+          -0.16250091791152954,
+          0.0,
+          -0.15800000727176666
+        ],
+        [
+          0.16250091791152954,
+          0.42397642135620117,
+          0.15800000727176666
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.16250091791152954,
+          0.0,
+          -0.15800000727176666
+        ],
+        [
+          0.16250091791152954,
+          0.42397642135620117,
+          0.15800000727176666
+        ]
+      ],
+      "max_texture_px": 256,
+      "embedded_texture_bytes": 565843,
+      "normal_materials": 3,
+      "rough_materials": 3,
+      "emissive_surface_triangles": 0,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "closed_lid_center_m": 0.316860890487932
+      }
+    },
+    {
+      "id": "LGT-000007",
+      "tier": "R2",
+      "state": "lit",
+      "triangles": 554,
+      "degenerate_triangles": 0,
+      "bytes": 191496,
+      "sha256": "9df98c0201a497e88053d10400f1528e60247766769eb6aa5b6d5af4e9f6495d",
+      "body_geometry_hash": "40028e69a1e53754192247115ebe70d2e0e2e27da5b7f842d8280f00fa10ae26",
+      "body_bounds": [
+        [
+          -0.16250091791152954,
+          0.0,
+          -0.15800000727176666
+        ],
+        [
+          0.16250091791152954,
+          0.42397642135620117,
+          0.15800000727176666
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.16250091791152954,
+          0.0,
+          -0.15800000727176666
+        ],
+        [
+          0.16250091791152954,
+          0.42397642135620117,
+          0.15800000727176666
+        ]
+      ],
+      "max_texture_px": 128,
+      "embedded_texture_bytes": 166688,
+      "normal_materials": 3,
+      "rough_materials": 3,
+      "emissive_surface_triangles": 16,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "closed_lid_center_m": 0.31624040591560004,
+        "decorative_recess_panel_groups": 6
+      }
+    },
+    {
+      "id": "LGT-000007",
+      "tier": "R2",
+      "state": "off",
+      "triangles": 554,
+      "degenerate_triangles": 0,
+      "bytes": 191272,
+      "sha256": "2c6d60829cfd85da9a848a98eb60dafa925ee89e5d9cda1f551ddff22d600b43",
+      "body_geometry_hash": "40028e69a1e53754192247115ebe70d2e0e2e27da5b7f842d8280f00fa10ae26",
+      "body_bounds": [
+        [
+          -0.16250091791152954,
+          0.0,
+          -0.15800000727176666
+        ],
+        [
+          0.16250091791152954,
+          0.42397642135620117,
+          0.15800000727176666
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.16250091791152954,
+          0.0,
+          -0.15800000727176666
+        ],
+        [
+          0.16250091791152954,
+          0.42397642135620117,
+          0.15800000727176666
+        ]
+      ],
+      "max_texture_px": 128,
+      "embedded_texture_bytes": 166688,
+      "normal_materials": 3,
+      "rough_materials": 3,
+      "emissive_surface_triangles": 0,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "closed_lid_center_m": 0.31624040591560004
+      }
+    },
+    {
+      "id": "LGT-000008",
+      "tier": "R0",
+      "state": "lit",
+      "triangles": 1884,
+      "degenerate_triangles": 0,
+      "bytes": 1142504,
+      "sha256": "061e906db337a5a6d00479eb4ea538f6702706fa2e90329318ff5d313731e1b8",
+      "body_geometry_hash": "39cc4d60e7466a46574d05f7a2113224f69e9cc2dac87b4a27ff5bbb9628a820",
+      "body_bounds": [
+        [
+          -0.1120000034570694,
+          0.0,
+          -0.08959999680519104
+        ],
+        [
+          0.1120000034570694,
+          0.07879038155078888,
+          0.08959999680519104
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.1120000034570694,
+          0.0,
+          -0.08959999680519104
+        ],
+        [
+          0.1120000034570694,
+          0.15299999713897705,
+          0.08959999680519104
+        ]
+      ],
+      "max_texture_px": 512,
+      "embedded_texture_bytes": 1090867,
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "emissive_surface_triangles": 516,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "cavity_height_m": 0.015939268142550058,
+        "rim_height_m": 0.048831274369324
+      }
+    },
+    {
+      "id": "LGT-000008",
+      "tier": "R0",
+      "state": "off",
+      "triangles": 1368,
+      "degenerate_triangles": 0,
+      "bytes": 1121108,
+      "sha256": "c9e0387151f8944c7dc1318aab2a12fde93d884c65b7a2d6c36bb392de2d8d19",
+      "body_geometry_hash": "39cc4d60e7466a46574d05f7a2113224f69e9cc2dac87b4a27ff5bbb9628a820",
+      "body_bounds": [
+        [
+          -0.1120000034570694,
+          0.0,
+          -0.08959999680519104
+        ],
+        [
+          0.1120000034570694,
+          0.07879038155078888,
+          0.08959999680519104
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.1120000034570694,
+          0.0,
+          -0.08959999680519104
+        ],
+        [
+          0.1120000034570694,
+          0.07879038155078888,
+          0.08959999680519104
+        ]
+      ],
+      "max_texture_px": 512,
+      "embedded_texture_bytes": 1082859,
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "emissive_surface_triangles": 0,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "cavity_height_m": 0.015939268142550058,
+        "rim_height_m": 0.048831274369324
+      }
+    },
+    {
+      "id": "LGT-000008",
+      "tier": "R1",
+      "state": "lit",
+      "triangles": 876,
+      "degenerate_triangles": 0,
+      "bytes": 417748,
+      "sha256": "340e3762b89e67036de48966d97b350eee27718e690f962a275f55e919a30862",
+      "body_geometry_hash": "97e3397d962004c58caff29bf551dd7d83d8d9b75d9c1c28319ddee13c9f63b5",
+      "body_bounds": [
+        [
+          -0.1120000034570694,
+          0.0,
+          -0.08959999680519104
+        ],
+        [
+          0.1120000034570694,
+          0.07879038155078888,
+          0.08959999680519104
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.1120000034570694,
+          0.0,
+          -0.08959999680519104
+        ],
+        [
+          0.1120000034570694,
+          0.15299999713897705,
+          0.08959999680519104
+        ]
+      ],
+      "max_texture_px": 256,
+      "embedded_texture_bytes": 390381,
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "emissive_surface_triangles": 188,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "cavity_height_m": 0.01589595412520499,
+        "rim_height_m": 0.04888182576038571
+      }
+    },
+    {
+      "id": "LGT-000008",
+      "tier": "R1",
+      "state": "off",
+      "triangles": 688,
+      "degenerate_triangles": 0,
+      "bytes": 410372,
+      "sha256": "1b70f3fc932b23ab3cd87a75fbae699ad45907de5eb133f17b1fbdfceb6bd342",
+      "body_geometry_hash": "97e3397d962004c58caff29bf551dd7d83d8d9b75d9c1c28319ddee13c9f63b5",
+      "body_bounds": [
+        [
+          -0.1120000034570694,
+          0.0,
+          -0.08959999680519104
+        ],
+        [
+          0.1120000034570694,
+          0.07879038155078888,
+          0.08959999680519104
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.1120000034570694,
+          0.0,
+          -0.08959999680519104
+        ],
+        [
+          0.1120000034570694,
+          0.07879038155078888,
+          0.08959999680519104
+        ]
+      ],
+      "max_texture_px": 256,
+      "embedded_texture_bytes": 389010,
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "emissive_surface_triangles": 0,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "cavity_height_m": 0.01589595412520499,
+        "rim_height_m": 0.04888182576038571
+      }
+    },
+    {
+      "id": "LGT-000008",
+      "tier": "R2",
+      "state": "lit",
+      "triangles": 256,
+      "degenerate_triangles": 0,
+      "bytes": 127576,
+      "sha256": "f332c2da7027ef109ef4646bc380f30209b09a4824661f75661f8b5ec9c7049b",
+      "body_geometry_hash": "ac81d6a959a98ff6615c3e1ed65a53f1e2320858b6bdcc29361fc681cb182e2c",
+      "body_bounds": [
+        [
+          -0.1120000034570694,
+          0.0,
+          -0.08959998935461044
+        ],
+        [
+          0.1120000034570694,
+          0.07879038155078888,
+          0.08959999680519104
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.1120000034570694,
+          0.0,
+          -0.08959998935461044
+        ],
+        [
+          0.1120000034570694,
+          0.15299999713897705,
+          0.08959999680519104
+        ]
+      ],
+      "max_texture_px": 128,
+      "embedded_texture_bytes": 115085,
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "emissive_surface_triangles": 76,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "cavity_height_m": 0.014540043196825114,
+        "rim_height_m": 0.044194468705784445
+      }
+    },
+    {
+      "id": "LGT-000008",
+      "tier": "R2",
+      "state": "off",
+      "triangles": 180,
+      "degenerate_triangles": 0,
+      "bytes": 123056,
+      "sha256": "cc815ed3943fc1868e1f10f6fc93e43f41dd44afb084ba566d711c8e8c6ceb05",
+      "body_geometry_hash": "ac81d6a959a98ff6615c3e1ed65a53f1e2320858b6bdcc29361fc681cb182e2c",
+      "body_bounds": [
+        [
+          -0.1120000034570694,
+          0.0,
+          -0.08959998935461044
+        ],
+        [
+          0.1120000034570694,
+          0.07879038155078888,
+          0.08959999680519104
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.1120000034570694,
+          0.0,
+          -0.08959998935461044
+        ],
+        [
+          0.1120000034570694,
+          0.07879038155078888,
+          0.08959999680519104
+        ]
+      ],
+      "max_texture_px": 128,
+      "embedded_texture_bytes": 114008,
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "emissive_surface_triangles": 0,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "cavity_height_m": 0.014540043196825114,
+        "rim_height_m": 0.044194468705784445
+      }
+    },
+    {
+      "id": "LGT-000009",
+      "tier": "R0",
+      "state": "lit",
+      "triangles": 4128,
+      "degenerate_triangles": 0,
+      "bytes": 1092776,
+      "sha256": "c361b7d68b9db94ec5751eba56a79962872e040b1cdf0475ee7f71c905530d80",
+      "body_geometry_hash": "3417d6b7ef44414a447295e402b1e965d624104079adef1a0d98b9186b8d480d",
+      "body_bounds": [
+        [
+          -0.10555382817983627,
+          0.0,
+          -0.08587998896837234
+        ],
+        [
+          0.10555382817983627,
+          0.05656133592128754,
+          0.0737079530954361
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.10555382817983627,
+          0.0,
+          -0.08587998896837234
+        ],
+        [
+          0.10555382817983627,
+          0.12244000285863876,
+          0.0737079530954361
+        ]
+      ],
+      "max_texture_px": 512,
+      "embedded_texture_bytes": 961687,
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "emissive_surface_triangles": 516,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "cavity_height_m": 0.008116412347605866,
+        "rim_height_m": 0.040848069392038555
+      }
+    },
+    {
+      "id": "LGT-000009",
+      "tier": "R0",
+      "state": "off",
+      "triangles": 3612,
+      "degenerate_triangles": 0,
+      "bytes": 1071380,
+      "sha256": "99e51d9729ab0f988b9f281cbc845204831f84810077850984f5582dee999f87",
+      "body_geometry_hash": "3417d6b7ef44414a447295e402b1e965d624104079adef1a0d98b9186b8d480d",
+      "body_bounds": [
+        [
+          -0.10555382817983627,
+          0.0,
+          -0.08587998896837234
+        ],
+        [
+          0.10555382817983627,
+          0.05656133592128754,
+          0.0737079530954361
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.10555382817983627,
+          0.0,
+          -0.08587998896837234
+        ],
+        [
+          0.10555382817983627,
+          0.05656133592128754,
+          0.0737079530954361
+        ]
+      ],
+      "max_texture_px": 512,
+      "embedded_texture_bytes": 953679,
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "emissive_surface_triangles": 0,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "cavity_height_m": 0.008116412347605866,
+        "rim_height_m": 0.040848069392038555
+      }
+    },
+    {
+      "id": "LGT-000009",
+      "tier": "R1",
+      "state": "lit",
+      "triangles": 1360,
+      "degenerate_triangles": 0,
+      "bytes": 395796,
+      "sha256": "3197ce5247e6178e78e42a391ccd436c48c05c99e50c4537f3e07a897a0aea54",
+      "body_geometry_hash": "01e5c40fb5a9fb952ef98225e53633a160ce46e5665272ad6656951387b76ef6",
+      "body_bounds": [
+        [
+          -0.10555382817983627,
+          0.0,
+          -0.08587998896837234
+        ],
+        [
+          0.10555382817983627,
+          0.05656133592128754,
+          0.0737079530954361
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.10555382817983627,
+          0.0,
+          -0.08587998896837234
+        ],
+        [
+          0.10555382817983627,
+          0.12244000285863876,
+          0.0737079530954361
+        ]
+      ],
+      "max_texture_px": 256,
+      "embedded_texture_bytes": 347895,
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "emissive_surface_triangles": 188,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "cavity_height_m": 0.008032003355496602,
+        "rim_height_m": 0.0413614042687785
+      }
+    },
+    {
+      "id": "LGT-000009",
+      "tier": "R1",
+      "state": "off",
+      "triangles": 1172,
+      "degenerate_triangles": 0,
+      "bytes": 388420,
+      "sha256": "e35c0c4e387e8b8322af30048d8ad2128835ae8c2a7df6067de486dff9b49881",
+      "body_geometry_hash": "01e5c40fb5a9fb952ef98225e53633a160ce46e5665272ad6656951387b76ef6",
+      "body_bounds": [
+        [
+          -0.10555382817983627,
+          0.0,
+          -0.08587998896837234
+        ],
+        [
+          0.10555382817983627,
+          0.05656133592128754,
+          0.0737079530954361
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.10555382817983627,
+          0.0,
+          -0.08587998896837234
+        ],
+        [
+          0.10555382817983627,
+          0.05656133592128754,
+          0.0737079530954361
+        ]
+      ],
+      "max_texture_px": 256,
+      "embedded_texture_bytes": 346524,
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "emissive_surface_triangles": 0,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "cavity_height_m": 0.008032003355496602,
+        "rim_height_m": 0.0413614042687785
+      }
+    },
+    {
+      "id": "LGT-000009",
+      "tier": "R2",
+      "state": "lit",
+      "triangles": 412,
+      "degenerate_triangles": 0,
+      "bytes": 119688,
+      "sha256": "10711658051d21cef6fff3b8047b74bcf45f5d4a5cfceb8ca2e1f2da91e64fd4",
+      "body_geometry_hash": "fc17f155e940882e67b9c1bfe6e048ea066cc12e8fc52d28fda75aa693bb241c",
+      "body_bounds": [
+        [
+          -0.10555382817983627,
+          0.0,
+          -0.08587999641895294
+        ],
+        [
+          0.10555382817983627,
+          0.056561339646577835,
+          0.0737079530954361
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.10555382817983627,
+          0.0,
+          -0.08587999641895294
+        ],
+        [
+          0.10555382817983627,
+          0.12244000285863876,
+          0.0737079530954361
+        ]
+      ],
+      "max_texture_px": 128,
+      "embedded_texture_bytes": 100857,
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "emissive_surface_triangles": 76,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "cavity_height_m": 0.008456116938123781,
+        "rim_height_m": 0.03980097647933819
+      }
+    },
+    {
+      "id": "LGT-000009",
+      "tier": "R2",
+      "state": "off",
+      "triangles": 336,
+      "degenerate_triangles": 0,
+      "bytes": 115168,
+      "sha256": "02b3551f04c8558f70f7b8e3c6217d5a7df9a55d1a293c5e95fc29d884a86e84",
+      "body_geometry_hash": "fc17f155e940882e67b9c1bfe6e048ea066cc12e8fc52d28fda75aa693bb241c",
+      "body_bounds": [
+        [
+          -0.10555382817983627,
+          0.0,
+          -0.08587999641895294
+        ],
+        [
+          0.10555382817983627,
+          0.056561339646577835,
+          0.0737079530954361
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.10555382817983627,
+          0.0,
+          -0.08587999641895294
+        ],
+        [
+          0.10555382817983627,
+          0.056561339646577835,
+          0.0737079530954361
+        ]
+      ],
+      "max_texture_px": 128,
+      "embedded_texture_bytes": 99780,
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "emissive_surface_triangles": 0,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "cavity_height_m": 0.008456116938123781,
+        "rim_height_m": 0.03980097647933819
+      }
+    },
+    {
+      "id": "LGT-000013",
+      "tier": "R0",
+      "state": "lit",
+      "triangles": 2078,
+      "degenerate_triangles": 0,
+      "bytes": 1265388,
+      "sha256": "9ce79db1b11eeaf9ad69ad8c5bd779d1082885b07a3fb2ce6ff96719f810ab6c",
+      "body_geometry_hash": "4a99bf5d28eb098c232c639235c918e5e7c826a23e99e753dc535841887c1af8",
+      "body_bounds": [
+        [
+          -0.08500000089406967,
+          0.0,
+          -0.08500000089406967
+        ],
+        [
+          0.13638165593147278,
+          0.0759928971529007,
+          0.08500000089406967
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.08500000089406967,
+          0.0,
+          -0.08500000089406967
+        ],
+        [
+          0.14918772876262665,
+          0.1378173530101776,
+          0.08500000089406967
+        ]
+      ],
+      "max_texture_px": 512,
+      "embedded_texture_bytes": 1208438,
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "emissive_surface_triangles": 516,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "cavity_height_m": 0.01665700173784485,
+        "rim_height_m": 0.05315333662048628
+      }
+    },
+    {
+      "id": "LGT-000013",
+      "tier": "R0",
+      "state": "off",
+      "triangles": 1562,
+      "degenerate_triangles": 0,
+      "bytes": 1243992,
+      "sha256": "716899e650544a03933cd87a7724c38d14d1aaaf9ee28d1fd8215344e220f371",
+      "body_geometry_hash": "4a99bf5d28eb098c232c639235c918e5e7c826a23e99e753dc535841887c1af8",
+      "body_bounds": [
+        [
+          -0.08500000089406967,
+          0.0,
+          -0.08500000089406967
+        ],
+        [
+          0.13638165593147278,
+          0.0759928971529007,
+          0.08500000089406967
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.08500000089406967,
+          0.0,
+          -0.08500000089406967
+        ],
+        [
+          0.13638165593147278,
+          0.0759928971529007,
+          0.08500000089406967
+        ]
+      ],
+      "max_texture_px": 512,
+      "embedded_texture_bytes": 1200430,
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "emissive_surface_triangles": 0,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "cavity_height_m": 0.01665700173784485,
+        "rim_height_m": 0.05315333662048628
+      }
+    },
+    {
+      "id": "LGT-000013",
+      "tier": "R1",
+      "state": "lit",
+      "triangles": 1004,
+      "degenerate_triangles": 0,
+      "bytes": 439232,
+      "sha256": "865d129ff7ff4c88477fa475366de92dec66ef3ad77686a63b8ec06e643f2b34",
+      "body_geometry_hash": "356870883228c7725d86fe2845a586b48a41bf48af89e26ff4f731c37b3a285a",
+      "body_bounds": [
+        [
+          -0.08500000089406967,
+          0.0,
+          -0.08500000089406967
+        ],
+        [
+          0.13638167083263397,
+          0.0759928971529007,
+          0.08500000089406967
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.08500000089406967,
+          0.0,
+          -0.08500000089406967
+        ],
+        [
+          0.14918772876262665,
+          0.1378173530101776,
+          0.08500000089406967
+        ]
+      ],
+      "max_texture_px": 256,
+      "embedded_texture_bytes": 408104,
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "emissive_surface_triangles": 188,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "cavity_height_m": 0.016633797257985732,
+        "rim_height_m": 0.05331409936508088
+      }
+    },
+    {
+      "id": "LGT-000013",
+      "tier": "R1",
+      "state": "off",
+      "triangles": 816,
+      "degenerate_triangles": 0,
+      "bytes": 431856,
+      "sha256": "af2202b0296b68874cdb8a70b743421f3bbbeb493fa3fdcec8267acbd2df5547",
+      "body_geometry_hash": "356870883228c7725d86fe2845a586b48a41bf48af89e26ff4f731c37b3a285a",
+      "body_bounds": [
+        [
+          -0.08500000089406967,
+          0.0,
+          -0.08500000089406967
+        ],
+        [
+          0.13638167083263397,
+          0.0759928971529007,
+          0.08500000089406967
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.08500000089406967,
+          0.0,
+          -0.08500000089406967
+        ],
+        [
+          0.13638167083263397,
+          0.0759928971529007,
+          0.08500000089406967
+        ]
+      ],
+      "max_texture_px": 256,
+      "embedded_texture_bytes": 406733,
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "emissive_surface_triangles": 0,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "cavity_height_m": 0.016633797257985732,
+        "rim_height_m": 0.05331409936508088
+      }
+    },
+    {
+      "id": "LGT-000013",
+      "tier": "R2",
+      "state": "lit",
+      "triangles": 308,
+      "degenerate_triangles": 0,
+      "bytes": 130152,
+      "sha256": "291ac16013a1366eb4f2df0b1cf0f898a6dcd9bfcfe4d8645a33e5f88bef73f1",
+      "body_geometry_hash": "e3bc244f2a38f33ff1741aaf8c37f8a8904bc861115ffce3a3aadfb15fe50fb8",
+      "body_bounds": [
+        [
+          -0.08500000089406967,
+          0.0,
+          -0.08500000834465027
+        ],
+        [
+          0.13638164103031158,
+          0.0759928971529007,
+          0.08500000089406967
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.08500000089406967,
+          0.0,
+          -0.08500000834465027
+        ],
+        [
+          0.14918772876262665,
+          0.1378173530101776,
+          0.08500000089406967
+        ]
+      ],
+      "max_texture_px": 128,
+      "embedded_texture_bytes": 115900,
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "emissive_surface_triangles": 76,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "cavity_height_m": 0.017726461054323767,
+        "rim_height_m": 0.049697269726322046
+      }
+    },
+    {
+      "id": "LGT-000013",
+      "tier": "R2",
+      "state": "off",
+      "triangles": 232,
+      "degenerate_triangles": 0,
+      "bytes": 125636,
+      "sha256": "a59c0ce8055930646bfac331553865f7ec827431a370d3abd915dd57b33680c5",
+      "body_geometry_hash": "e3bc244f2a38f33ff1741aaf8c37f8a8904bc861115ffce3a3aadfb15fe50fb8",
+      "body_bounds": [
+        [
+          -0.08500000089406967,
+          0.0,
+          -0.08500000834465027
+        ],
+        [
+          0.13638164103031158,
+          0.0759928971529007,
+          0.08500000089406967
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.08500000089406967,
+          0.0,
+          -0.08500000834465027
+        ],
+        [
+          0.13638164103031158,
+          0.0759928971529007,
+          0.08500000089406967
+        ]
+      ],
+      "max_texture_px": 128,
+      "embedded_texture_bytes": 114823,
+      "normal_materials": 2,
+      "rough_materials": 2,
+      "emissive_surface_triangles": 0,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "cavity_height_m": 0.017726461054323767,
+        "rim_height_m": 0.049697269726322046
+      }
+    },
+    {
+      "id": "LGT-000014",
+      "tier": "R0",
+      "state": "lit",
+      "triangles": 2474,
+      "degenerate_triangles": 0,
+      "bytes": 1935388,
+      "sha256": "aa255cf38cc668d01ed758b8ba998c16b9648fc79a71e861c203bb3c3a607ae3",
+      "body_geometry_hash": "44bda6833b1dd6a5b6c9dc9b242cd41855733991820da5f189d73ecbd0b1b85c",
+      "body_bounds": [
+        [
+          -0.1355687975883484,
+          0.0,
+          -0.05822000280022621
+        ],
+        [
+          0.1488575041294098,
+          0.1521870195865631,
+          0.05821999907493591
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.1355687975883484,
+          0.0,
+          -0.05822000280022621
+        ],
+        [
+          0.16983118653297424,
+          0.1616053730249405,
+          0.05821999907493591
+        ]
+      ],
+      "max_texture_px": 512,
+      "embedded_texture_bytes": 1866789,
+      "normal_materials": 3,
+      "rough_materials": 3,
+      "emissive_surface_triangles": 516,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "cavity_height_m": 0.016608036886526425,
+        "rim_height_m": 0.05344564186471806
+      }
+    },
+    {
+      "id": "LGT-000014",
+      "tier": "R0",
+      "state": "off",
+      "triangles": 1958,
+      "degenerate_triangles": 0,
+      "bytes": 1913992,
+      "sha256": "986dee5569d49ffea5df4d5fd83a8bcea75603c0e37882f0f1937393c0df3479",
+      "body_geometry_hash": "44bda6833b1dd6a5b6c9dc9b242cd41855733991820da5f189d73ecbd0b1b85c",
+      "body_bounds": [
+        [
+          -0.1355687975883484,
+          0.0,
+          -0.05822000280022621
+        ],
+        [
+          0.1488575041294098,
+          0.1521870195865631,
+          0.05821999907493591
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.1355687975883484,
+          0.0,
+          -0.05822000280022621
+        ],
+        [
+          0.1488575041294098,
+          0.1521870195865631,
+          0.05821999907493591
+        ]
+      ],
+      "max_texture_px": 512,
+      "embedded_texture_bytes": 1858781,
+      "normal_materials": 3,
+      "rough_materials": 3,
+      "emissive_surface_triangles": 0,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "cavity_height_m": 0.016608036886526425,
+        "rim_height_m": 0.05344564186471806
+      }
+    },
+    {
+      "id": "LGT-000014",
+      "tier": "R1",
+      "state": "lit",
+      "triangles": 1192,
+      "degenerate_triangles": 0,
+      "bytes": 632444,
+      "sha256": "c3a1608c3b144c00555a0d0152beba792c760f423c2e1793e13681da0e1fc459",
+      "body_geometry_hash": "15a8f48118ae6e80057fa6018a7eba8a2766e8c3c03ef1ca80439fff2f8c3d78",
+      "body_bounds": [
+        [
+          -0.1355687975883484,
+          0.0,
+          -0.05822000280022621
+        ],
+        [
+          0.1488575041294098,
+          0.1521870195865631,
+          0.05821999907493591
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.1355687975883484,
+          0.0,
+          -0.05822000280022621
+        ],
+        [
+          0.16983118653297424,
+          0.1616053730249405,
+          0.05821999907493591
+        ]
+      ],
+      "max_texture_px": 256,
+      "embedded_texture_bytes": 594676,
+      "normal_materials": 3,
+      "rough_materials": 3,
+      "emissive_surface_triangles": 188,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "cavity_height_m": 0.016681946807872373,
+        "rim_height_m": 0.054072263955334016
+      }
+    },
+    {
+      "id": "LGT-000014",
+      "tier": "R1",
+      "state": "off",
+      "triangles": 1004,
+      "degenerate_triangles": 0,
+      "bytes": 625068,
+      "sha256": "df91cc7a82993ad8d473e00bc0e0e50a216f97bc49d0974fbdbe4149335d2925",
+      "body_geometry_hash": "15a8f48118ae6e80057fa6018a7eba8a2766e8c3c03ef1ca80439fff2f8c3d78",
+      "body_bounds": [
+        [
+          -0.1355687975883484,
+          0.0,
+          -0.05822000280022621
+        ],
+        [
+          0.1488575041294098,
+          0.1521870195865631,
+          0.05821999907493591
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.1355687975883484,
+          0.0,
+          -0.05822000280022621
+        ],
+        [
+          0.1488575041294098,
+          0.1521870195865631,
+          0.05821999907493591
+        ]
+      ],
+      "max_texture_px": 256,
+      "embedded_texture_bytes": 593305,
+      "normal_materials": 3,
+      "rough_materials": 3,
+      "emissive_surface_triangles": 0,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "cavity_height_m": 0.016681946807872373,
+        "rim_height_m": 0.054072263955334016
+      }
+    },
+    {
+      "id": "LGT-000014",
+      "tier": "R2",
+      "state": "lit",
+      "triangles": 404,
+      "degenerate_triangles": 0,
+      "bytes": 186592,
+      "sha256": "a7f31e0ab834c70fadbcc6eb6a10089d0e29db49c0afcdf0e5a0003dfe7ca82e",
+      "body_geometry_hash": "ab2f363af0e9c798facc72fd9890030d9692976a187a931b2eb5400e77f62780",
+      "body_bounds": [
+        [
+          -0.1355687975883484,
+          0.0,
+          -0.05822000280022621
+        ],
+        [
+          0.14885751903057098,
+          0.1521870195865631,
+          0.05821999907493591
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.1355687975883484,
+          0.0,
+          -0.05822000280022621
+        ],
+        [
+          0.16983118653297424,
+          0.1616053730249405,
+          0.05821999907493591
+        ]
+      ],
+      "max_texture_px": 128,
+      "embedded_texture_bytes": 167941,
+      "normal_materials": 3,
+      "rough_materials": 3,
+      "emissive_surface_triangles": 76,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "cavity_height_m": 0.017852039700427064,
+        "rim_height_m": 0.0502027504475134
+      }
+    },
+    {
+      "id": "LGT-000014",
+      "tier": "R2",
+      "state": "off",
+      "triangles": 328,
+      "degenerate_triangles": 0,
+      "bytes": 182076,
+      "sha256": "967472d660c454435a206e7892ddbaf7857bff3e2a63f861ab14ff546f7f623e",
+      "body_geometry_hash": "ab2f363af0e9c798facc72fd9890030d9692976a187a931b2eb5400e77f62780",
+      "body_bounds": [
+        [
+          -0.1355687975883484,
+          0.0,
+          -0.05822000280022621
+        ],
+        [
+          0.14885751903057098,
+          0.1521870195865631,
+          0.05821999907493591
+        ]
+      ],
+      "lit_bounds": [
+        [
+          -0.1355687975883484,
+          0.0,
+          -0.05822000280022621
+        ],
+        [
+          0.14885751903057098,
+          0.1521870195865631,
+          0.05821999907493591
+        ]
+      ],
+      "max_texture_px": 128,
+      "embedded_texture_bytes": 166864,
+      "normal_materials": 3,
+      "rough_materials": 3,
+      "emissive_surface_triangles": 0,
+      "dynamic_light_nodes": 0,
+      "exterior_only": true,
+      "actual_geometry_rays": {
+        "cavity_height_m": 0.017852039700427064,
+        "rim_height_m": 0.0502027504475134
+      }
+    }
+  ]
+}
