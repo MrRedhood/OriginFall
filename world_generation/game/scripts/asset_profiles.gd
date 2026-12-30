@@ -182,7 +182,12 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 	if is_instance_valid(construction_catalog) and construction_catalog.has_method("research_active") and construction_catalog.research_active() and p.has("construction_requirements"):
 		var family:String=construction_catalog.research_family(asset_id)
 		if not family.is_empty():p["research_family"]=family.replace("_"," ").capitalize()
-		if asset_id=="BLD-000031":p["use"]=str(p.get("use",""))+" Also serves as the open-air Starter School: operational education earns research points each completed game day."
+		var tier:String=preload("res://game/scripts/settlement_research.gd").SCHOOL_TIERS.get(asset_id,"")
+		if not tier.is_empty():
+			var education=preload("res://game/scripts/settlement_research.gd")
+			p["use"]=str(p.get("use",""))+" Education tier: "+str(education.TIER_LABELS[tier])+". One shared point per "+str(education.TIER_YEARS[tier])+" operational game years, regardless of copies."
+		var boost:int=preload("res://game/scripts/settlement_research.gd").INSTITUTES.get(asset_id,0)
+		if boost>0:p["use"]=str(p.get("use",""))+" Operational institute: +"+str(boost)+"% education research speed. Only strongest institute counts; does not earn points itself."
 		if asset_id=="BLD-910003":p["use"]=str(p.get("use",""))+" The Novice Medicine family unlocks this starter clinic; actual construction is still required."
 	if asset_id.begins_with("BLD-") and not p.has("construction_requirements"):
 		p["construction_reference_only"]=true

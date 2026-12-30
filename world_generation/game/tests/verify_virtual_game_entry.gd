@@ -127,6 +127,23 @@ func run()->void:
 	hud.close_details_if_open()
 	hud._research_button.pressed.emit()
 	check(hud._research_dialog.visible and hud._research_title.text.contains("0 points"),"Central research menu shows actual zero balance")
+	check(hud._research_title.text.contains("+0%") and hud._research_info.text.contains("35y"),"Research menu exposes actual tier clocks and institute bonus")
+	var medical:=-1
+	for index in hud._research_filter.item_count:
+		if hud._research_filter.get_item_text(index)=="Medical":medical=index
+	check(medical>=0,"Medical category is selectable")
+	if medical>=0:
+		hud._research_filter.select(medical);hud._research_filter.item_selected.emit(medical)
+		check(hud._research_rows.size()>0 and hud._research_rows.all(func(row):return "Medical" in row.categories),"Category selection filters actual technologies")
+		hud._research_filter.select(0);hud._research_filter.item_selected.emit(0)
+	root.size=Vector2i(640,320)
+	for frame in 8:await process_frame
+	var research_card:Control=hud._modal_cards[hud._research_dialog]
+	var safe_research_rect:=Rect2(Vector2.ZERO,scene.ui_root.size).grow(2)
+	check(safe_research_rect.encloses(research_card.get_global_rect()),"Research panel fits compact landscape screen: "+str(research_card.get_global_rect())+" in "+str(safe_research_rect))
+	root.size=Vector2i(960,600)
+	for frame in 8:await process_frame
+
 	var novice_index:=-1
 	for i in hud._research_rows.size():
 		if hud._research_rows[i].id=="medicine_novice":novice_index=i;break
@@ -375,18 +392,18 @@ func run()->void:
 			var target_day:int=reopened._current_game_day()+6
 			reopened.living.request_days(6)
 			check(await wait_for(func():return reopened._current_game_day()>=target_day and reopened._economy_settled(),90000),"Six real calendar days processed with school construction and research")
-			check(reopened.workshop.construction.is_operational(id) and reopened.workshop.research.points()>=3,"Only completed operational starter school earns research points")
+			check(reopened.workshop.construction.is_operational(id) and reopened.workshop.research.points()==0 and int(reopened.workshop.research.tier_work.starter)>0,"Only completed operational starter school advances the 35-year clock")
 			var rp:int=reopened.workshop.research.points()
 			var result:Dictionary=reopened._city_research_buy("medicine_novice")
-			check(result.ok and reopened.workshop.research.points()==rp-3,"Actual paid family research transaction")
-			check(reopened.workshop.research.locked_building("BLD-910003").is_empty() and reopened.workshop.research.locked_building("BLD-000116").is_empty(),"One Novice Medicine purchase unlocks both related building gates")
-			check(not reopened._city_research_buy("medicine_novice").ok and reopened.workshop.research.points()==rp-3,"Duplicate research purchase cannot spend twice")
+			check(not result.ok and reopened.workshop.research.points()==rp,"Research costs cannot be paid before earning points")
+			check(reopened.workshop.research.locked_building("BLD-910003")=="Novice Medicine" and reopened.workshop.research.locked_building("BLD-000116")=="Novice Medicine","Unpaid family keeps both related building gates locked")
+			check(not reopened._city_research_buy("medicine_novice").ok and reopened.workshop.research.points()==rp,"Repeated refused research cannot change balance")
 			check(not reopened._city_research_buy("medicine_advanced").ok,"Advanced Medicine remains gated by prerequisites and era")
 			var school_cost:Dictionary=reopened.workshop.research.snapshot()
 			reopened._queue_world_save()
-			check(await wait_for(func():return reopened.workshop_save=="" and reopened.virtual_regions.day==reopened._current_game_day(),60000),"Save paid research state")
+			check(await wait_for(func():return reopened.workshop_save=="" and reopened.virtual_regions.day==reopened._current_game_day(),60000),"Save partial education progress")
 			var second:=Workshop._read_verified_payload(path)
-			check(second.code=="payload" and JSON.parse_string(JSON.stringify(school_cost))==second.data.research,"Exact purchased family and point ledger saved")
+			check(second.code=="payload" and JSON.parse_string(JSON.stringify(school_cost))==second.data.research,"Exact partial education progress and point ledger saved")
 			if second.code!="payload" or JSON.parse_string(JSON.stringify(school_cost))!=second.data.research:printerr("Research save status: ",reopened.workshop.save_status," expected: ",school_cost," saved: ",second.get("data",{}).get("research",{}))
 			var loaded:Dictionary=reopened.workshop.load_snapshot(second.data)
 			check(not loaded.is_empty() and JSON.stringify(reopened.workshop.research.snapshot())==JSON.stringify(school_cost),"Research ownership and point ledger round-trip")

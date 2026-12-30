@@ -6,7 +6,70 @@ const Cultivation=preload("res://game/scripts/cultivation.gd")
 class VirtualFixture extends FixtureWorld:
 	func virtual_contract()->String:return "originfall.virtual_square.v2"
 
+class EducationFixture:
+	var records:Array=[]
+	func add(definition_id:String,operational:bool=true)->void:
+		records.append({"id":str(records.size()),"definition_id":definition_id,"working":operational})
+	func list_instances()->Array:return records
+	func is_operational(id:String)->bool:return records[int(id)].working
+
+func check_education_clocks()->void:
+	var schools:=EducationFixture.new()
+	for tier in ["BLD-000031","BLD-000031","PBL-000045","BLD-910011","BLD-910015","BLD-910001"]:schools.add(tier)
+	var r:=Research.new()
+	# Exactly one independent clock per education tier, not per building.
+	var expected:=0
+	for day in range(1,35*365+1):
+		r.advance_day(day,schools,30)
+		var points:=0
+		for years in Research.TIER_YEARS.values():
+			@warning_ignore("integer_division")
+			points+=day/(int(years)*365)
+		if points!=expected or day==35*365:
+			check(r.points()==points,"Exact tier threshold on day "+str(day))
+			expected=points
+	check(r.points()==5,"At 35 years: two university points and one per other tier")
+	var labs:=EducationFixture.new()
+	for i in 10:labs.add("BLD-000928",i<7)
+	check(r.institute_bonus(labs,30)==3 and r.active_tiers(labs,30).is_empty(),"Duplicate basic institutes give only 3%, never earn points")
+	labs.add("BLD-910010")
+	check(r.institute_bonus(labs,30)==10,"Intermediate institute provides 10% instead of stacking")
+	labs.add("BLD-000929");labs.add("BLD-000929")
+	check(r.institute_bonus(labs,30)==20,"Advanced institute provides 20%; duplicates and lower tiers do not stack")
+	var only_labs:=Research.new();only_labs.advance_day(1,labs,30)
+	check(only_labs.earned==0 and only_labs.tier_work.starter==0,"Institute-only settlement advances no school clock")
+	var one:=EducationFixture.new();one.add("BLD-000031");one.add("BLD-000928")
+	var accelerated:=Research.new()
+	check(accelerated.institute_bonus(one,30)==3,"One working institute adds exactly 3%")
+	var threshold:=ceili(float(35*365*100)/103)
+	for day in range(1,threshold):
+		accelerated.advance_day(day,one,30)
+	check(accelerated.points()==0,"No early accelerated point")
+	accelerated.advance_day(threshold,one,30)
+	check(accelerated.points()==1,"First accelerated point at exact integer work threshold")
+	var advanced:=EducationFixture.new();advanced.add("BLD-910015");advanced.add("BLD-000929")
+	var fast:=Research.new()
+	var fast_threshold:=ceili(float(15*365*100)/120)
+	for day in range(1,fast_threshold):fast.advance_day(day,advanced,30)
+	check(fast.points()==0,"Advanced boost cannot award early")
+	fast.advance_day(fast_threshold,advanced,30)
+	check(fast.points()==1 and fast.tier_work.university==fast_threshold*120,"Advanced university earns exactly one point at 20% faster rate")
+	advanced.records[1].working=false
+	fast.advance_day(fast_threshold+1,advanced,30)
+	check(fast.tier_work.university==fast_threshold*120+100,"Broken advanced institute removes boost without losing progress")
+	var snapshot:=accelerated.snapshot()
+	var resumed:=Research.new()
+	check(resumed.restore(JSON.parse_string(JSON.stringify(snapshot)),threshold,0,[]) and resumed.snapshot()==snapshot,"Partial bonus work and completed points survive restore")
+	one.records[0].working=false
+	resumed.advance_day(threshold+1,one,30)
+	check(resumed.tier_work==accelerated.tier_work,"Broken school pauses clock even with institute")
+	resumed.advance_day(threshold+2,one,0)
+	check(resumed.tier_work==accelerated.tier_work,"No residents means no education progress")
+	var invalid:=resumed.snapshot();invalid.tier_work.starter+=35*365*100
+	check(not Research.new().restore(invalid,threshold+2,0,[]),"Invalid research work rejected")
+
 func run()->void:
+	check_education_clocks()
 	var month:=0.0;var count:=0
 	for d in 365:
 		month+=Calendar.day_seconds(d)
@@ -28,6 +91,9 @@ func run()->void:
 	catalog=Catalog.new();check(catalog.valid,"Actual production catalog")
 	def_data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))
 	def_data=preload("res://game/scripts/campus_catalog.gd").expand(def_data)
+	var routes=preload("res://game/scripts/pedestrian_path_catalog.gd")
+	def_data=preload("res://game/scripts/early_workplace_catalog.gd").expand(routes.expand_road(routes.expand(def_data)))
+	def_data=preload("res://game/scripts/river_workplace_catalog.gd").expand(def_data)
 	def_data=preload("res://game/scripts/civic_catalog.gd").expand(def_data)
 	var world:=VirtualFixture.new()
 	var stock=Production.new(catalog)
@@ -35,6 +101,10 @@ func run()->void:
 	owner.assign_camp([0.0,0.0])
 	var research:=Research.new();research.bind(owner,catalog,preload("res://game/scripts/independent_session.gd").TECHS)
 	check(research.locked_building("BLD-000031").is_empty() and research.locked_building("BLD-910003")=="Novice Medicine" and research.locked_building("BLD-000116")=="Novice Medicine","Starter school free research; shared medicine gate")
+	var categories:Array=research.view(owner,0,30).categories
+	print("RESEARCH_CATEGORIES ",categories)
+	for category in ["Buildings","Food","Plants","Animals","People","Materials","Tools","Transport","Clothes","Utilities","Landscape"]:
+		check(category in categories,"Research category filter "+category)
 	check(not research.buy("medicine_novice",0,0).ok and research.points()==0,"No free technology points")
 	var locked:Dictionary=owner.assess("BLD-910003",200.0/world.radius,0.0,0,research.techs(),"Stone Age")
 	check(not locked.ok and "research" in " ".join(locked.get("blockers",[])).to_lower(),"Actual clinic placement authority rejects unresearched medicine")
@@ -57,8 +127,13 @@ func run()->void:
 		journal.observe_projects(day,owner.settlement_needs_snapshot(),owner)
 		var earned:=research.earned;research.advance_day(day,owner,30)
 		check(research.earned==earned,"Daily points never double-credit")
-	check(owner.is_operational(id) and research.points()>=3,"Operational school earns points on real elapsed days")
+	check(owner.is_operational(id) and research.points()==0 and int(research.tier_work.starter)>0,"Operational school accumulates work but no point before 35 years")
 	check(journal.entries.any(func(e):return str(e.text).contains("completed.")),"Project result recorded")
+	# Real schema-1 migration preserves already-owned points from the old
+	# daily-rate build; validate purchase/placement without fast-forwarding
+	# the construction fixture by 105 years.
+	var old:Dictionary={"schema":1,"earned":3,"spent":0,"last_day":6,"purchased":{},"legacy":[]}
+	check(research.restore(JSON.parse_string(JSON.stringify(old)),6,0,research.starter) and research.previous_earned==3,"Legacy earned/owned points retained; old daily rate retired")
 	var before:=research.points();var purchase:=research.buy("medicine_novice",0,6)
 	check(purchase.ok and research.points()==before-3,"One real point purchase")
 	check(research.locked_building("BLD-910003").is_empty() and research.locked_building("BLD-000116").is_empty(),"Both related medicine buildings opened")
@@ -70,7 +145,7 @@ func run()->void:
 	check(not research.buy("medicine_advanced",0,6).ok,"Advanced medicine prerequisite and era")
 	var snapshot:=research.snapshot()
 	var restored:=Research.new();restored.bind(owner,catalog,research.starter)
-	check(restored.restore(snapshot,6,0,research.starter) and restored.snapshot()==snapshot,"Research ledger exact restore")
+	check(restored.restore(JSON.parse_string(JSON.stringify(snapshot)),6,0,research.starter) and restored.snapshot()==snapshot,"Research ledger exact restore")
 	var bad:=snapshot.duplicate(true);bad.spent=999
 	check(not restored.restore(bad,6,0,research.starter),"Corrupt research balance refused")
 	var history:=journal.snapshot();var new_journal:=Journal.new()

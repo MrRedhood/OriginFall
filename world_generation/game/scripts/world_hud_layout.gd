@@ -102,6 +102,9 @@ var _research_dispatch:Callable
 var _research_button:Button
 var _research_dialog:Control
 var _research_title:Label
+var _research_progress:=""
+var _research_filter:OptionButton
+var _research_category:="All"
 var _research_list:ItemList
 var _research_info:RichTextLabel
 var _research_unlock:Button
@@ -286,11 +289,14 @@ func configure_city_research(provider:Callable,dispatch:Callable)->void:
 	card.theme=ThemeFactory.create_city();card.add_theme_stylebox_override("panel",ThemeFactory.city_panel(14,12))
 	var column:VBoxContainer=view.column
 	_research_title=column.get_child(0);_research_title.add_theme_color_override("font_color",CITY_INK)
-	var note:=Label.new();note.text="Build the open-air Starter School (Communal Hearth) to earn points. Operational schools and research facilities earn points each completed day. One purchase unlocks its related family; age, stock and labor still apply.";note.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;column.add_child(note)
-	_research_list=ItemList.new();_research_list.size_flags_vertical=Control.SIZE_EXPAND_FILL;_research_list.custom_minimum_size=Vector2(250,90);column.add_child(_research_list)
+	_research_filter=OptionButton.new();_research_filter.custom_minimum_size.y=40;column.add_child(_research_filter)
+	_research_filter.item_selected.connect(func(i):
+		_research_category=_research_filter.get_item_text(i);_research_signature="";_refresh_research())
+	var body:=HBoxContainer.new();body.size_flags_vertical=Control.SIZE_EXPAND_FILL;column.add_child(body)
+	_research_list=ItemList.new();_research_list.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_research_list.custom_minimum_size=Vector2(200,90);body.add_child(_research_list)
 	_research_list.item_selected.connect(func(i):
 		if i>=0 and i<_research_rows.size():_research_selection=_research_rows[i].id;_describe_research())
-	_research_info=RichTextLabel.new();_research_info.scroll_active=true;_research_info.custom_minimum_size.y=100;_research_info.size_flags_vertical=Control.SIZE_EXPAND_FILL;column.add_child(_research_info)
+	_research_info=RichTextLabel.new();_research_info.scroll_active=true;_research_info.custom_minimum_size=Vector2(190,90);_research_info.size_flags_horizontal=Control.SIZE_EXPAND_FILL;body.add_child(_research_info)
 	var buttons:=HBoxContainer.new();column.add_child(buttons)
 	_research_unlock=Button.new();_research_unlock.text="Spend points";_research_unlock.custom_minimum_size.y=48;_research_unlock.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	_research_unlock.pressed.connect(func():
@@ -310,8 +316,20 @@ func _refresh_research()->void:
 	var signature:=JSON.stringify(state)
 	if signature==_research_signature:return
 	_research_signature=signature
-	_research_title.text="Research • %d points • +%d/day"%[int(state.get("points",0)),int(state.get("rate",0))]
-	_research_rows=state.get("nodes",[])
+	_research_title.text="Research • %d points • +%d%% speed"%[int(state.get("points",0)),int(state.get("institute_bonus",0))]
+	var progress:PackedStringArray=[]
+	for tier in state.get("tiers",[]):
+		progress.append("%s · %dy • %d days left%s"%[str(tier.name),int(tier.years),int(tier.remaining_days),"" if tier.active else " (paused)"])
+	_research_progress="\n".join(progress)
+	var categories:Array=state.get("categories",["All"])
+	if _research_category not in categories:_research_category="All"
+	_research_filter.clear()
+	for category in categories:
+		_research_filter.add_item(str(category))
+		if category==_research_category:_research_filter.select(_research_filter.item_count-1)
+	_research_rows=[]
+	for row in state.get("nodes",[]):
+		if _research_category=="All" or _research_category in row.categories:_research_rows.append(row)
 	_research_list.clear()
 	var index:=-1
 	for i in _research_rows.size():
@@ -328,9 +346,12 @@ func _describe_research()->void:
 		if row.id!=_research_selection:continue
 		var lines:PackedStringArray=[str(row.name)+" • "+str(row.era)]
 		if not str(row.prerequisite).is_empty():lines.append("Requires "+str(row.prerequisite))
-		lines.append("Unlocks "+str(row.buildings.size())+" related building definitions and "+str(row.grants.size())+" knowledge prerequisites.")
+		lines.append("Unlocks "+str(row.buildings.size())+" related buildings and "+str(row.grants.size())+" knowledge prerequisites.")
+		lines.append("Categories: "+", ".join(row.categories))
+		if not row.recipes.is_empty():lines.append(str(row.recipes.size())+" catalog recipes linked to this family.")
 		for building in row.buildings:lines.append("• "+str(building.name)+" ("+str(building.era)+")")
 		if not row.grants.is_empty():lines.append("Knowledge: "+", ".join(row.grants))
+		lines.append("\nEducation clocks • one point pool; duplicate schools do not stack. Strongest institute: +3%, +10% or +20%.\n"+_research_progress)
 		if not _research_message.is_empty():lines.append(_research_message)
 		_research_info.text="\n".join(lines)
 		_research_unlock.disabled=not bool(row.ready)

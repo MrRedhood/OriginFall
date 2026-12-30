@@ -320,6 +320,8 @@ func _refresh_access(force:bool=false)->void:
 		if bool(key[4]):
 			if d.id=="BLD-000031":d.name="Starter School · Communal Hearth"
 			elif d.id=="BLD-910003":d.name="Starter Clinic · Restoration Infirmary"
+			elif d.id=="PBL-000045":d.name="Elementary School · Schoolhouse"
+			elif d.id=="BLD-910011":d.name="High School · Academy"
 			var gate:String=str(key[3].get(d.id,""))
 			if not gate.is_empty():reasons.append("Research "+gate)
 		if Construction.ERA_ORDER.find(key[1])<Construction.ERA_ORDER.find(age):reasons.append(age)
