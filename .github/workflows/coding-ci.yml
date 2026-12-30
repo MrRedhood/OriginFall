@@ -20,7 +20,7 @@ permissions:
 jobs:
   coding:
     concurrency:
-      group: originfall-coding-fast-main
+      group: originfall-coding-fast-${{ github.ref }}
       cancel-in-progress: true
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -98,7 +98,7 @@ jobs:
 
   complete-independent:
     concurrency:
-      group: originfall-coding-full-main
+      group: originfall-coding-full-${{ github.ref }}
       cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 85
@@ -127,6 +127,9 @@ jobs:
             /world_generation/game/tests/
             /world_generation/tests/
             /world_generation/tools/
+            /assets/authoring/citizens/v1_lowpoly/
+            /assets_archive/v1_archive_index.json
+            /docs/assets/citizen_v1_lod_report.json
             /assets/qa/active_construction_profiles_001_manifest.json
             /docs/assets/dedicated_campus_exteriors_manifest.json
             /docs/assets/dedicated_campus_exteriors_icon_manifest.json
@@ -137,7 +140,7 @@ jobs:
           set -euo pipefail
           git sparse-checkout list > "$RUNNER_TEMP/full-paths"
           python3 world_generation/tools/stage_android_preview.py --repo-root "$GITHUB_WORKSPACE" --manifest-only >> "$RUNNER_TEMP/full-paths"
-          python3 world_generation/tools/stage_android_preview.py --repo-root "$GITHUB_WORKSPACE" --content-tier v1 --manifest-only >> "$RUNNER_TEMP/full-paths"
+          python3 world_generation/tools/stage_android_preview.py --repo-root "$GITHUB_WORKSPACE" --content-tier v1 --geometry-root "$RUNNER_TEMP/v1-geometry" --manifest-only >> "$RUNNER_TEMP/full-paths"
           sort -u "$RUNNER_TEMP/full-paths" -o "$RUNNER_TEMP/full-paths"
           git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/full-paths"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
@@ -170,7 +173,28 @@ jobs:
           cp assets/qa/active_construction_profiles_001_manifest.json "$input/assets/qa/"
           cp docs/assets/dedicated_campus_exteriors_{manifest,icon_manifest}.json "$input/docs/assets/"
           mobile="$RUNNER_TEMP/mobile-stage"
-          python3 world_generation/tools/stage_android_preview.py --repo-root "$GITHUB_WORKSPACE" --content-tier v1 --source-commit "$GITHUB_SHA" --output "$mobile"
+          mkdir -p "$RUNNER_TEMP/v1-blender"
+          python3 -m venv "$RUNNER_TEMP/v1-python"
+          py="$RUNNER_TEMP/v1-python/bin/python"
+          "$py" -m pip install --disable-pip-version-check 'Pillow==13.0.0'
+          archive="$RUNNER_TEMP/v1-blender.tar.xz"
+          digest='4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6'
+          success=0
+          for base in https://download.blender.org https://mirror.blender.org https://mirror.clarkson.edu/blender; do
+            if curl --fail --location --retry 2 --connect-timeout 15 --max-time 300 --silent --show-error "$base/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz" -o "$archive" &&
+               printf '%s  %s\n' "$digest" "$archive" | sha256sum --check; then
+              success=1
+              break
+            fi
+          done
+          test "$success" = 1
+          tar -xJf "$RUNNER_TEMP/v1-blender.tar.xz" --strip-components=1 -C "$RUNNER_TEMP/v1-blender"
+          test "$("$RUNNER_TEMP/v1-blender/blender" --version | head -n1)" = 'Blender 4.3.2'
+          geom="$RUNNER_TEMP/v1-geometry"
+          blender="$RUNNER_TEMP/v1-blender/blender"
+          "$py" world_generation/tools/generate_v1_geometry.py --repo-root "$GITHUB_WORKSPACE" --output "$geom" --blender "$blender"
+          "$blender" -b -t 1 --python-exit-code 1 --python assets/authoring/citizens/v1_lowpoly/build.py -- --repo-root "$GITHUB_WORKSPACE" --output "$geom" --check-expected
+          "$py" world_generation/tools/stage_android_preview.py --repo-root "$GITHUB_WORKSPACE" --content-tier v1 --geometry-root "$geom" --source-commit "$GITHUB_SHA" --output "$mobile"
           mkdir -p "$mobile/game/tests"
           cp world_generation/game/tests/verify_v2_mobile_lod.gd "$mobile/game/tests/"
           echo "FULL_PROJECT=$project" >> "$GITHUB_ENV"

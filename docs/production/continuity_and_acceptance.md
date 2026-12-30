@@ -191,3 +191,7 @@ Run 52703203748 had 279 passes, nine failures and two timeouts. Reproduced the s
 ## 2026-12-30 • Build evidence gate
 
 Main 6a4c3cd5 and development fe23f697 matched on all three requested files. Both had a stale asset status headline. The register and checked profile shards agree on 4,243 primaries including 1,957 BLD and 204 PBL, with 32 separate juvenile variants. Validate the register, citations, search index, profile shards, status and the 95 base definition model bindings on CI. Runtime expansions are separate from raw definitions.
+
+## 2026-12-30 • Phase 1 mobile staging repair
+
+Run 52768927857 verified BUILD_EVIDENCE primary=4243 juvenile=32 base_plans=95 git_tree=True. Independent staging looked for an uncommitted African_Leopard_mobile.glb. Match Android's pinned Blender generation and checked geometry-root staging. Isolate branch concurrency so the branch cannot cancel a main run.
