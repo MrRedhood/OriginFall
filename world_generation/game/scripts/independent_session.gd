@@ -569,6 +569,11 @@ func command_local_water(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)
 		return {"ok":false,"reason":"Invalid local water command"}
 	return collect_rainwater(raw.instance_id,actor_lat,actor_lon,day,WaterService.MAX_TRANSFER)
 
+func search_wild_animals(actor_lat:float,actor_lon:float,day:int)->Dictionary:
+	if not ready or camp==null or gathering==null or not Tiles.enabled(world) or not synchronized(day) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):
+		return {"ok":false,"reason":"Wait for settled wilderness search"}
+	return gathering.ecology.search_wilderness_animals(actor_lat,actor_lon,day,construction)
+
 func search_wild_seeds(actor_lat:float,actor_lon:float,day:int)->Dictionary:
 	if not ready or camp==null or loose==null or not Tiles.enabled(world) or not synchronized(day) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for settled wilderness search"}
 	var id:String=loose.wild_seed_search_id(actor_lat,actor_lon)
