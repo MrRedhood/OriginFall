@@ -44,6 +44,8 @@ helper=helper.replace('(0.12 if identity=="F24" else .075)','skirt_width(PROFILE
 helper=helper.replace('pleat=(.023*t**1.2)','pleat=(.028*t**1.2 if PROFILE["style"] in ("pleated","tiered","lehenga","anarkali") else .018*t**1.2)')
 helper=helper.replace('math.sin(9*q+1.8*t)','math.sin((18 if PROFILE["style"]=="pleated" else 9)*q+1.8*t)')
 helper=helper.replace('drape=(.018*math.sin(3*q-5*t)+.008*math.sin(7*q+4*t))*t if identity=="F28" else .009*t*math.sin(5*q)','drape=(.024*math.sin(3*q-5*t)+.013*math.sin(7*q+4*t))*t if PROFILE["style"] in ("wrap","gown","sari") else .007*t*math.sin(5*q)')
+helper=helper.replace('  for i in range(N):\n   q=2*math.pi*i/N\n   pleat=', '  if PROFILE["style"]=="tiered":\n   frill=0.022*sum(math.exp(-((t-u)/.036)**2) for u in (.33,.66));a+=frill;b+=frill*.72\n  if PROFILE["style"]=="gown":\n   taper=1-.14*math.exp(-((t-.64)/.22)**2);a*=taper;b*=taper\n  for i in range(N):\n   q=2*math.pi*i/N\n   pleat=')
+
 helper=helper.replace('u*4,vi//N/(rows-1)*3','u*4,vi//N/(rows-1)')
 exec(compile(helper,str(HERE/"refine_adults.py"),"exec"),globals())
 
@@ -70,16 +72,19 @@ def npc_hair_texture(src,out,p):
  elif p["seed"]%4==0:a[:,:,:3]=np.stack((g*.76,g*.53,g*.39),axis=-1)
  else:a[:,:,:3]=np.stack((g*.49,g*.44,g*.39),axis=-1)
  Image.fromarray(np.clip(a,0,255).astype(np.uint8),"RGBA").save(out);return out
-DRESSES={"wrap","sari","floral","lehenga","tiered","anarkali","gown","shirt_dress","pleated","headwrap","salwar"}
+DRESSES={"wrap","sari","floral","lehenga","tiered","anarkali","gown","shirt_dress","pleated","headwrap"}
 def outfit_source(p):
  if p["sex"]=="male":return p["style"]
  if p["style"] in DRESSES:return "female_casualsuit01"
  if p["style"]=="business":return "male_elegantsuit01"
+ if p["design"]=="ivory_blouse_denim":return "male_casualsuit01"
  if p["style"]=="jacket":return "male_casualsuit05"
  if p["style"]=="jumpsuit":return "male_worksuit01"
  return "female_casualsuit01"
 def profile_hem(p,r,knee):
  foot=r.data.bones["foot_l"].head_local.z
+ if p["design"] in ("emerald_wrap_dress","emerald_maxi_braid"):return foot+.08
+ if p["design"]=="black_ruched_dress":return knee+.045
  return foot+.035 if p["style"] in ("gown","sari","anarkali","lehenga","headwrap") else knee-.115 if p["style"] in ("tiered","floral","pleated") else knee-.045 if p["style"] in ("wrap","shirt_dress") else knee-.09
 def skirt_width(p):
  return {"wrap":.040,"gown":.10,"sari":.025,"lehenga":.29,"anarkali":.20,"tiered":.19,"floral":.16,"pleated":.17,"shirt_dress":.075,"headwrap":.09,"salwar":.05}.get(p["style"],.1)
@@ -139,7 +144,16 @@ def box(name,loc,scale,mat,rig,bone):
  return o
 
 def recolored_fabric(mat,source,ident,part,rgb,profile):
- img=Image.open(source).convert("RGB");a=np.asarray(img).astype(np.float32)
+ img=Image.open(source).convert("RGB");a=np.array(img).astype(np.float32)
+ # Remove the source tool-brand decoration from the exact UV region before recoloring.
+ # Sample neighboring fabric in the same island; retain seams and wrinkles.
+ h,w=a.shape[:2];yy,xx=np.indices((h,w))
+ if "female_casualsuit01" in source.name:
+  mask=np.clip((.094*w-np.hypot(xx-.792*w,yy-.233*h))/(.017*w),0,1)
+  sample=np.roll(a,int(.49*w),axis=1);a=a*(1-mask[:,:,None])+sample*mask[:,:,None]
+ elif "male_casualsuit04" in source.name or "male_casualsuit02" in source.name:
+  mask=np.clip((.075*w-np.hypot(xx-.556*w,yy-.168*h))/(.014*w),0,1)
+  sample=np.roll(a,int(-.12*h),axis=0);a=a*(1-mask[:,:,None])+sample*mask[:,:,None]
  lum=a@np.array([.299,.587,.114]);anchor=max(24,float(np.percentile(lum,65)))
  sh=np.clip((lum+16)/(anchor+16),.36,1.36)
  out=np.clip(np.array(rgb,dtype=float)[None,None,:]*sh[:,:,None],0,255)
@@ -158,7 +172,14 @@ def style_outfit(body,suit,shoes,rig,ident,p):
  original_mat=suit.data.materials[0];original_tex=next((n.image for n in original_mat.node_tree.nodes if n.type=="TEX_IMAGE" and n.name=="DiffuseTexture"),None);source=Path(bpy.path.abspath(original_tex.filepath)) if original_tex else None
  if not male and style in DRESSES:
   dress(body,suit,shoes,rig,ident,"F24" if p["seed"]%2 else "F28")
+  if p["design"]=="sage_blouse_cream_pleats":
+   sage=cloth(ident+"_sage_blouse",linear_color([107,132,104]),False);suit.data.materials.clear();suit.data.materials.append(sage)
+  if style in ("wrap","gown") and p["seed"]%2==0:
+   z,rx,cy,ry=waist_info(rig,suit)
+   brooch=material(ident+"_brooch",(.55,.32,.075),.29,.75)
+   box(ident+"_waist_brooch",(rx*.5,-ry+cy-.013,z-.012),(.038,.009,.035),brooch,rig,"pelvis")
   if style in ("sari","lehenga","anarkali","salwar","headwrap"):drape_panel(rig,suit,ident,p)
+  if style=="wrap":wrap_bodice(rig,suit,ident,p)
   return
  # Fitted licensed source clothing; material split gives genuine separate shirt/trouser appearance.
  top=cloth(ident+"_top",col,style=="jumpsuit");bottom=cloth(ident+"_bottom",linear_color([46,55,65] if p["sex"]=="male" else [42,60,83]),False)
@@ -196,15 +217,44 @@ def style_outfit(body,suit,shoes,rig,ident,p):
   else:poly.material_index=int(poly.center.z<waist-.015 and abs(poly.center.x)<.31)
  if male and p.get("outfit")=="work":uniform_details(rig,suit,ident,p)
  elif male and p.get("role")=="farmer":wrap_lower(rig,suit,ident,p)
+ elif male and p.get("role") in ("teacher","lawyer") and p.get("outfit")=="casual":tunic_extension(rig,suit,ident,p)
+ elif not male and style=="salwar":
+  tunic_extension(rig,suit,ident,p)
+  drape_panel(rig,suit,ident,p)
  elif not male and style=="cargo":
   for s in (-1,1):box(ident+"_cargo_pocket",(s*.13,-.06,waist-.24),(.085,.022,.11),bottom,rig,"thigh_l" if s>0 else "thigh_r")
+
+def wrap_bodice(rig,suit,ident,p):
+ from mathutils.bvhtree import BVHTree
+ from mathutils.kdtree import KDTree
+ z,rx,cy,ry=waist_info(rig,suit);sh=rig.data.bones["upperarm_l"].head_local
+ co=[v.co.copy() for v in suit.data.vertices];tree=BVHTree.FromPolygons(co,[tuple(f.vertices) for f in suit.data.polygons]);kd=KDTree(len(co))
+ for i,v in enumerate(co):kd.insert(v,i)
+ kd.balance();m=cloth(ident+"_wrap_cross_fold",tuple(x*.80 for x in linear_color(p["color"])),True)
+ V=[];F=[];W=[];N=24;U=12
+ for t in range(N):
+  q=t/(N-1);zz=sh.z-.035+(z+.014-sh.z+.035)*q;cx=sh.x*.68*(1-q)-rx*.6*q
+  for j in range(U):
+   u=j/(U-1)-.5;xx=cx+u*.09*(1-.4*q);hit,*_=tree.ray_cast(Vector((xx,-1,zz+u*.03)),Vector((0,1,0)),2)
+   yy=hit.y-.006-.004*math.sin(j/(U-1)*math.pi*3) if hit else cy-ry-.008
+   V.append((xx,yy,zz+u*.03));_,vi,_=kd.find(Vector(V[-1]));row=[(suit.vertex_groups[g.group].name,g.weight) for g in suit.data.vertices[vi].groups if suit.vertex_groups[g.group].name in rig.data.bones];total=sum(w for _,w in row);W.append([(n,w/total) for n,w in row] if total else [("spine_03",1)])
+ for t in range(N-1):
+  for j in range(U-1):
+   i=t*U+j;F.append((i,i+1,i+1+U,i+U))
+ o=rig_mesh(ident+"_WrapFold",V,F,m,rig,lambda c:[("spine_03",1)])
+ for g in list(o.vertex_groups):o.vertex_groups.remove(g)
+ gs={}
+ for i,row in enumerate(W):
+  for n,w in row:
+   if n not in gs:gs[n]=o.vertex_groups.new(name=n)
+   gs[n].add([i],w,"REPLACE")
 
 def drape_panel(rig,suit,ident,p):
  z,rx,cy,ry=waist_info(rig,suit);shoulder=rig.data.bones["upperarm_l"].head_local
  mat=cloth(ident+"_drape",linear_color(p["color"]),True);textile(mat,p,ident)
  from mathutils.bvhtree import BVHTree
  from mathutils.kdtree import KDTree
- garments=[suit]+[o for o in bpy.context.scene.objects if o.name==ident+"_DrapedSkirt"]
+ garments=[suit]+[o for o in bpy.context.scene.objects if o.name in (ident+"_DrapedSkirt",ident+"_KneeLengthTunic")]
  surf=[]
  for ob in garments:
   pts=[v.co.copy() for v in ob.data.vertices];faces=[tuple(f.vertices) for f in ob.data.polygons]
@@ -252,16 +302,38 @@ def headgear(rig,ident,kind,color):
  mat=material(ident+"_headgear",linear_color(color),.45)
  if kind=="chef":
   levels=[(top-.045,0,cy,rx,ry),(top-.016,0,cy,rx,ry),(top+.046,0,cy,rx*1.10,ry*1.10),(top+.075,0,cy,rx*.95,ry*.95),(top+.085,0,cy,.004,.004)]
+ elif kind=="turban":
+  levels=[(top-.07,0,cy,rx*.97,ry*.98),(top-.04,0,cy,rx*1.08,ry*1.08),(top-.010,0,cy,rx*1.10,ry*1.09),(top+.02,0,cy,rx*.85,ry*.87),(top+.045,0,cy,.003,.003)]
  elif kind in ("helmet","hardhat"):
   levels=[(top-.055,0,cy,rx*1.14,ry*1.25),(top-.035,0,cy,rx*1.20,ry*1.28),(top-.016,0,cy,rx*.98,ry),(top+.043,0,cy,rx*.68,ry*.70),(top+.058,0,cy,.003,.003)]
  else:
   levels=[(top-.052,0,cy,rx,ry),(top-.024,0,cy,rx*1.05,ry*1.08),(top+.003,0,cy,rx*.95,ry*.96),(top+.012,0,cy,.002,.002)]
  ring_panel(ident+"_"+kind,rig,mat,levels,lambda co:[("head",1)],48)
+ if kind=="turban":
+  for j in range(4):
+   pts=[(rx*(.99+.02*j)*math.cos(q),cy+ry*(1+.02*j)*math.sin(q),top-.064+.018*j+.01*math.cos(q)) for q in np.linspace(0,2*math.pi,72,endpoint=False)]
+   curve_mesh(ident+"_turban_fold",pts,.003,mat,rig,True)
  if kind=="cap":box(ident+"_visor",(0,cy-ry*.83,top-.048),(rx*1.65,ry*.75,.012),material(ident+"_visor_dark",(.013,.012,.011),.27),rig,"head")
 def wrap_lower(rig,suit,ident,p):
  z,rx,cy,ry=waist_info(rig,suit);calf=rig.data.bones["calf_l"].head_local.z
  mat=cloth(ident+"_traditional_wrap",linear_color([51,77,109] if p.get("outfit")=="casual" else [231,222,190]),False)
  ring_panel(ident+"_traditional_wrap",rig,mat,[(z,0,cy,rx+.02,ry+.02),(z-.1,0,cy,rx*1.23,ry*1.12),(calf-.18,0,cy,rx*1.34,ry*1.22)],lambda c:[("pelvis",.5),("thigh_l",.25),("thigh_r",.25)])
+def tunic_extension(rig,suit,ident,p):
+ z,rx,cy,ry=waist_info(rig,suit);knee=rig.data.bones["calf_l"].head_local.z
+ m=cloth(ident+"_tailored_tunic",linear_color(p["color"]),False)
+ # Distinct knee-length fitted kurta/kameez exterior and real side openings.
+ V=[];F=[];N=72;K=18
+ for j in range(K):
+  t=j/(K-1);zz=z-.012+(knee+.035-z+.012)*t
+  for i in range(N):
+   q=2*math.pi*i/N;V.append(((rx+.012+.045*t)*math.cos(q),cy+(ry+.015+.032*t)*math.sin(q),zz+.004*math.sin(8*q)*t))
+ for j in range(K-1):
+  for i in range(N):
+   q=2*math.pi*(i+.5)/N
+   if j>K//2 and (abs(math.sin(q))<.19):continue
+   k=j*N+i;k2=j*N+(i+1)%N;F.append((k,k2,k2+N,k+N))
+ rig_mesh(ident+"_KneeLengthTunic",V,F,m,rig,lambda c:[("pelvis",.65),("thigh_l",.175),("thigh_r",.175)])
+
 def uniform_details(rig,suit,ident,p):
  role=p["role"];z,rx,cy,ry=waist_info(rig,suit);ch=rig.data.bones["spine_03"].head_local.z;should=rig.data.bones["upperarm_l"].head_local
  yellow=material(ident+"_high_visibility",(.54,.68,.025),.52)
@@ -288,7 +360,13 @@ def uniform_details(rig,suit,ident,p):
  elif role in ("firefighter","construction_engineer"):
   headgear(rig,ident,"helmet" if role=="firefighter" else "hardhat",[234,193,33])
   for zz in [z-.07,ch-.02]:
-   ring_panel(ident+"_reflective_band",rig,yellow,[(zz,0,cy,rx+.018,ry+.024),(zz+.025,0,cy,rx+.018,ry+.024)],lambda c:[("pelvis",1)] if zz<z else lambda c:[("spine_03",1)],48)
+   ring_panel(ident+"_reflective_band",rig,yellow,[(zz,0,cy,rx+.018,ry+.024),(zz+.025,0,cy,rx+.018,ry+.024)],(lambda c:[("pelvis",1)]) if zz<z else (lambda c:[("spine_03",1)]),48)
+  if role=="firefighter":
+   for suf in ("l","r"):
+    knee=rig.data.bones["calf_"+suf].head_local;ankle=rig.data.bones["foot_"+suf].head_local
+    zz=ankle.z+(knee.z-ankle.z)*.28;cx=ankle.x+(knee.x-ankle.x)*.28;cy1=ankle.y+(knee.y-ankle.y)*.28
+    ring_panel(ident+"_reflective_calf_"+suf,rig,yellow,[(zz,cx,cy1,.066,.071),(zz+.028,cx,cy1,.068,.072)],lambda c,suf=suf:[("calf_"+suf,1)],36)
+    box(ident+"_protective_knee_"+suf,(knee.x,knee.y-.079,knee.z),(.09,.025,.105),black,rig,"calf_"+suf)
   if role=="construction_engineer":
    for s in (-1,1):box(ident+"_vest_strap",(s*.07,-ry-.036,(should.z+ch)/2),(.047,.012,should.z-ch+.10),yellow,rig,"spine_03")
  elif role in ("pilot","police_officer"):
@@ -297,7 +375,7 @@ def uniform_details(rig,suit,ident,p):
   box(ident+"_badge",(.074,-ry-.028,ch+.043),(.026,.007,.023),gold,rig,"spine_03")
  elif role=="mechanic":
   for s in (-1,1):box(ident+"_coverall_pocket",(s*.075,-ry-.026,ch-.05),(.067,.014,.055),black,rig,"spine_03")
- elif role=="farmer":wrap_lower(rig,suit,ident,p);headgear(rig,ident,"cap",[209,201,180])
+ elif role=="farmer":wrap_lower(rig,suit,ident,p);headgear(rig,ident,"turban",[209,201,180])
  elif role=="lawyer":
   ring_panel(ident+"_robe",rig,black,[(z+.06,0,cy,rx+.018,ry+.018),(z-.25,0,cy,rx*1.30,ry*1.3),(rig.data.bones["calf_l"].head_local.z-.12,0,cy,rx*1.40,ry*1.35)],lambda c:[("pelvis",.7),("thigh_l",.15),("thigh_r",.15)],front_open=True)
   for s in (-1,1):box(ident+"_legal_neck_band",(s*.019,-ry-.024,should.z-.04),(.026,.005,.095),white,rig,"spine_03")
@@ -364,11 +442,20 @@ def prescription_glasses(rig,ident):
  g=abs(centers[0].x)*.24
  curve_mesh(ident+"_glasses_bridge",[(-g,front-.018,centers[0].z+.003),(0,front-.022,centers[0].z+.006),(g,front-.018,centers[1].z+.003)],.0016,mat,rig)
 
+def nuanced_complexion(body,p):
+ mat=body.data.materials[0];nt=mat.node_tree;im=next(n.image for n in nt.nodes if n.type=="TEX_IMAGE" and n.name=="DiffuseTexture")
+ source=Path(bpy.path.abspath(im.filepath));base=Image.open(source).convert("RGB");a=np.array(base).astype(np.float32)/255
+ mix=random.Random(p["seed"]+117);gamma=mix.uniform(1.04,1.37) if p["seed"]%3 else mix.uniform(.99,1.12)
+ a=np.clip(a**gamma*np.array([1.015,.98,.945]),0,1)
+ gray=a@np.array([.299,.587,.114]);a=np.clip(gray[:,:,None]+1.10*(a-gray[:,:,None]),0,1)
+ f=TEX/(p["id"]+"_complexion.jpg");Image.fromarray((a*255).astype(np.uint8)).save(f,quality=97);set_tex(body,f)
+
 def npc_accessories(body,rig,ident,p):
  if p["sex"]=="female":
   earrings(rig,ident,"F28" if p["seed"]%2 else "F24")
-  if p["style"]=="headwrap":headgear(rig,ident,"cap",p["color"])
+  if p["style"]=="headwrap":headgear(rig,ident,"turban",p["color"])
  # Actual distinct age-appropriate skin textures, preserve body source volume.
+ nuanced_complexion(body,p)
  facial_hair(body,rig,p)
  if p.get("role") in ("doctor","teacher") or p["identity"]=="NPC-E08":prescription_glasses(rig,ident)
  mat=body.data.materials[0];bs=mat.node_tree.nodes.get("Principled BSDF")

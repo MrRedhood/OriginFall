@@ -15,7 +15,7 @@ for id in "${ids[@]}"; do
  "$blender" -b -t 4 --factory-startup --python-exit-code 1 --python "$here/generate_npcs.py" -- "$id" > "npc_logs/generate_$id.log" 2>&1 || { tail -60 "npc_logs/generate_$id.log"; exit 1; }
  grep '^GENERATED' "npc_logs/generate_$id.log"
  "$blender" -b "npc_characters/$id.blend" -t 4 --python-exit-code 1 --python animate_story_faces.py > "npc_logs/face_$id.log" 2>&1 || { tail -60 "npc_logs/face_$id.log"; exit 1; }
- "$blender" -b "npc_characters/$id.blend" -t 4 --python-exit-code 1 --python "$here/smooth_cloth_weights.py" > "npc_logs/smooth_$id.log" 2>&1 || { tail -60 "npc_logs/smooth_$id.log"; exit 1; }
+ "$blender" -b "npc_characters/$id.blend" -t 4 --python-exit-code 1 --python "$here/smooth_npc_weights.py" > "npc_logs/smooth_$id.log" 2>&1 || { tail -60 "npc_logs/smooth_$id.log"; exit 1; }
  for tier in R0 R1 R2; do
   "$blender" -b "npc_characters/$id.blend" -t 4 --python-exit-code 1 --python "$here/export_npc.py" -- "$tier" > "npc_logs/export_${id}_$tier.log" 2>&1 || { tail -60 "npc_logs/export_${id}_$tier.log"; exit 1; }
   grep '^EXPORTED' "npc_logs/export_${id}_$tier.log"
