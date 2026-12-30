@@ -34,6 +34,8 @@ func run()->void:
 	var camp_point:Array=[]
 	var stray_site:Dictionary={}
 	var stray_types:Dictionary={}
+	var wild_options:Dictionary={}
+	var source_counts:Dictionary={"herbs":0,"crops":0}
 	var miss:Array=[]
 	var hits:=0
 	var suitable:=0
@@ -47,9 +49,12 @@ func run()->void:
 			var pt:Array=w.from_global_meters(15016.0+x*29984+32*(z%7),15016.0+z*29984+32*(x%5))
 			var id:=Sites.cell_id(w,pt[0],pt[1])
 			if id.is_empty():continue
+			for kind in source_counts:
+				if not s.loose._area_source(kind+":"+id).is_empty():source_counts[kind]+=1
 			var candidate:=e.animal_discovery_site(pt[0],pt[1])
 			if not candidate.is_empty():
 				stray_types[candidate.model]=true
+				wild_options[e.profiles[candidate.model].species_key]=true
 				ck(candidate==e.animal_discovery_site(pt[0],pt[1]) and e.profiles[candidate.model].management=="managed","Repeatable managed animal matching the habitat")
 				if stray_site.is_empty() and e.profiles[candidate.model].species_key in ["goat","sheep","horse","cattle","mule","donkey","pig","emu"] and Sites.accessible(w,candidate.lat,candidate.lon,0):
 					var home:Array=w.geodesic(candidate.lat,candidate.lon,48,0)
@@ -121,7 +126,14 @@ func run()->void:
 	var ui_session:=Session.new()
 	var ui_life:=Ecology.new()
 	if ck(not camp_point.is_empty() and ui_session.configure(w) and ui_life.initialize(w,Plants.new(w.world_seed),null,false) and ui_session.ensure_gathering(ui_life) and ui_session.found_camp(camp_point[0],camp_point[1]),"Real camp setup for player-facing seed UI"):
-		print("PASTURE_SITE_MODELS ",stray_types.keys())
+		print("PASTURE_SITE_MODELS ",stray_types.keys()," species=",wild_options.size()," sources=",source_counts)
+		for kind in source_counts:ck(source_counts[kind]>0 and source_counts[kind]<suitable,"Randomized hits and misses for "+kind)
+		var unique_species:Dictionary={}
+		for model in e.profiles:
+			var entry:Dictionary=e.profiles[model]
+			if model.begins_with("PAN-") and entry.management=="managed" and entry.model_stage!="juvenile":unique_species[entry.species_key]=true
+		if ProjectSettings.get_setting("application/config/v1_content_tier","legacy")!="v1":
+			ck(unique_species.keys().all(func(key):return key in wild_options),"All adult domestic species represented in the full search grid")
 		ck(stray_types.size()>2 and not stray_site.is_empty(),"Seeded geography offers varied domestic species")
 		if stray_site.is_empty():quit(1);return
 		var panel:=CultivationPanel.new();root.add_child(panel)
@@ -171,6 +183,20 @@ func run()->void:
 		ck(restored_life.initialize(w,Plants.new(w.world_seed),null,false) and restored_life.restore(ui_life.snapshot()) and restored_life.pasture_count(pen)==1,"Delivered animal and home survive reload")
 		ui_session.construction._records.erase(pen.id)
 		panel.queue_free()
+		var idle:Array=ui_session._idle_searchers(1,[])
+		ck(idle.size()>1 and ui_session._idle_searchers(1,[idle[0]]).size()==idle.size()-1,"Idle search excludes a busy citizen")
+		ck(not ui_session.queue_area("wood",lat,lon,7,1,0).ok and ui_session.queue_area("wood",lat,lon,1,1,0).ok,"Area bounds and valid order")
+		var loaded_order:=Session.new()
+		ck(loaded_order.configure(w) and not loaded_order.load_snapshot(JSON.parse_string(JSON.stringify(ui_session.snapshot(ui_life),"",true,true))).is_empty() and loaded_order.area_order.task=="wood","Queued area work survives save")
+		var used:Array=[]
+		var prior_wood:int=ui_session.production.available("oak_branch")
+		var prior_stone:int=ui_session.production.available("cobble")
+		ui_session._area_shift(1,idle,used)
+		print("AREA_CREW ",ui_session.area_report)
+		ck(used==idle and ui_session.production.available("oak_branch")>prior_wood and ui_session.production.available("cobble")>prior_stone,"Every idle citizen joins and common supplies are guaranteed")
+		var crew_save:Dictionary=ui_session.snapshot(ui_life)
+		ck(ui_session.loose.validate_snapshot(crew_save.loose,crew_save.production,crew_save.ecology),"Crew stock has valid exact receipts")
+		ck(not loaded_order.load_snapshot(JSON.parse_string(JSON.stringify(crew_save,"",true,true))).is_empty(),"Crew stock reload")
 	var legacy:=World.new()
 	ck(legacy.configure_virtual(w.world_seed,Coordinates.LEGACY_SIDE_M) and Sites.cell_id(legacy,0,0).is_empty() and Sites.definition(legacy,id).is_empty(),"V1 map behavior unchanged")
 	print("WILD_SEED_SEARCH_QA checks=",checks," failures=",failures," candidate_cells=2500 suitable=",suitable," discoveries=",hits," resource_types=",stocks.size()," quantity_variants=",quantities.size()," seed_differences=",changes)
