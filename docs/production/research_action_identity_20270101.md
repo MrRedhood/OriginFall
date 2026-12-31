@@ -35,3 +35,5 @@ Root diagnostic log SHA-256:
 - 776a8c7c45e9c29e71823216fe0893b6c0b0a8a8b5ef84da68c91a84c9e6cef3  v1/verify_city_calendar_research.log
 - 7411878f743a599259a27b9a7ed5c28ddb03b0a915d80a6ab130a4b96341105f  v1/verify_research_action_identity.log
 - d19caa84bd94ff317fd5022f3d7237747d38a7ee41f0e7671b2481d85c844340  v1/verify_research_clock_ui.log
+
+Fully imported developer virtual-world entry regression also passed **258/258**, including actual market/camp, research filter and locked-card deep-link, saved state, citizen/map UI, 2,373 plans, 93 families and full 1,500km map with 12km active coarse window. Log SHA-256 `a6974180f7fe53c4ac9eb5993cf7fb1ee798ece73660ca204039970c5627fd3b`, zero error diagnostics. Earlier attempted virtual-scene execution in a deliberately minimal test stage lacked imported PNG/SVG scene resources; the correct full stage run supersedes that invalid attempt.
