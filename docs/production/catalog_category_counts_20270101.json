@@ -1,0 +1,208 @@
+{
+  "legacy": {
+    "categories": {
+      "Craft": {
+        "playable": 112,
+        "reference_only": 474
+      },
+      "Food": {
+        "playable": 73,
+        "reference_only": 340
+      },
+      "Homes": {
+        "playable": 520,
+        "reference_only": 0
+      },
+      "Research": {
+        "playable": 44,
+        "reference_only": 120
+      },
+      "Roads": {
+        "playable": 4,
+        "reference_only": 107
+      },
+      "Services": {
+        "playable": 39,
+        "reference_only": 300
+      },
+      "Stores": {
+        "playable": 68,
+        "reference_only": 65
+      },
+      "Water": {
+        "playable": 9,
+        "reference_only": 98
+      }
+    },
+    "counts": {
+      "playable": 869,
+      "reference_only": 1504
+    },
+    "roles": {
+      "civic": {
+        "playable": 57,
+        "reference_only": 10
+      },
+      "exterior": {
+        "playable": 35,
+        "reference_only": 1472
+      },
+      "farm": {
+        "playable": 6,
+        "reference_only": 0
+      },
+      "lighting": {
+        "playable": 7,
+        "reference_only": 0
+      },
+      "livestock": {
+        "playable": 6,
+        "reference_only": 0
+      },
+      "path": {
+        "playable": 1,
+        "reference_only": 0
+      },
+      "processing": {
+        "playable": 155,
+        "reference_only": 22
+      },
+      "road": {
+        "playable": 1,
+        "reference_only": 0
+      },
+      "safety": {
+        "playable": 2,
+        "reference_only": 0
+      },
+      "sanitation": {
+        "playable": 1,
+        "reference_only": 0
+      },
+      "shelter": {
+        "playable": 519,
+        "reference_only": 0
+      },
+      "storage": {
+        "playable": 63,
+        "reference_only": 0
+      },
+      "surface_collection": {
+        "playable": 7,
+        "reference_only": 0
+      },
+      "training": {
+        "playable": 3,
+        "reference_only": 0
+      },
+      "water": {
+        "playable": 6,
+        "reference_only": 0
+      }
+    }
+  },
+  "scope": "Actual owner definitions + build-menu Art.category, read only; developer project stage exercised both content policy settings.",
+  "source_runtime": "f33aa543c66c4735530d3faf43d6d76d3430aae8",
+  "v1": {
+    "categories": {
+      "Craft": {
+        "playable": 109,
+        "reference_only": 474
+      },
+      "Food": {
+        "playable": 73,
+        "reference_only": 340
+      },
+      "Homes": {
+        "playable": 520,
+        "reference_only": 0
+      },
+      "Research": {
+        "playable": 44,
+        "reference_only": 120
+      },
+      "Roads": {
+        "playable": 4,
+        "reference_only": 107
+      },
+      "Services": {
+        "playable": 38,
+        "reference_only": 300
+      },
+      "Stores": {
+        "playable": 66,
+        "reference_only": 65
+      },
+      "Water": {
+        "playable": 7,
+        "reference_only": 99
+      }
+    },
+    "counts": {
+      "playable": 861,
+      "reference_only": 1505
+    },
+    "roles": {
+      "civic": {
+        "playable": 56,
+        "reference_only": 10
+      },
+      "exterior": {
+        "playable": 34,
+        "reference_only": 1473
+      },
+      "farm": {
+        "playable": 6,
+        "reference_only": 0
+      },
+      "lighting": {
+        "playable": 7,
+        "reference_only": 0
+      },
+      "livestock": {
+        "playable": 6,
+        "reference_only": 0
+      },
+      "path": {
+        "playable": 1,
+        "reference_only": 0
+      },
+      "processing": {
+        "playable": 152,
+        "reference_only": 22
+      },
+      "road": {
+        "playable": 1,
+        "reference_only": 0
+      },
+      "safety": {
+        "playable": 2,
+        "reference_only": 0
+      },
+      "sanitation": {
+        "playable": 1,
+        "reference_only": 0
+      },
+      "shelter": {
+        "playable": 519,
+        "reference_only": 0
+      },
+      "storage": {
+        "playable": 61,
+        "reference_only": 0
+      },
+      "surface_collection": {
+        "playable": 7,
+        "reference_only": 0
+      },
+      "training": {
+        "playable": 3,
+        "reference_only": 0
+      },
+      "water": {
+        "playable": 5,
+        "reference_only": 0
+      }
+    }
+  }
+}
