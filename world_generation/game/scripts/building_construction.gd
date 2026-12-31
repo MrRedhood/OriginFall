@@ -42,6 +42,7 @@ const Census=preload("res://game/scripts/city_census_office.gd")
 const Grain=preload("res://game/scripts/city_grain_elevator.gd")
 const Segmented=preload("res://game/scripts/city_segmented_raw_tank.gd")
 const Glass=preload("res://game/scripts/city_glass_workshop.gd")
+const WoodTool=preload("res://game/scripts/city_wood_tool_workshop.gd")
 const Reserve=preload("res://game/scripts/city_manual_reserve_depot.gd")
 const SeedBank=preload("res://game/scripts/city_seed_bank.gd")
 const V1PaidAliases=preload("res://game/scripts/city_v1_paid_alias_catalog.gd")
@@ -333,6 +334,8 @@ func _valid_def(r:Dictionary,production)->bool:
 		if not Grain.matches(r):return false
 	elif Glass.has(id):
 		if not Glass.matches(r):return false
+	elif WoodTool.has(id):
+		if not WoodTool.matches(r):return false
 	elif Segmented.has(id):
 		if not Segmented.matches(r):return false
 	elif Reserve.has(id):
@@ -2478,6 +2481,10 @@ func restore(data:Dictionary)->bool:
 					if not tile_placement_enabled() or not Glass.matches(_defs[Glass.ID]) or not Glass.accepts(_stock.catalog.recipe(str(job.get("recipe_id","")))):return false
 					var final_stage:Dictionary=_stock.reservation(_stage_receipt(inst,Glass.definition(Glass.ID).stages.size()-1))
 					if final_stage.get("status")!="consumed" or int(final_stage.get("hour",-1))<0 or int(job.get("started_at",-1))<int(final_stage.hour):return false
+				if WoodTool.has(str(records[inst].definition_id)):
+					if not tile_placement_enabled() or not WoodTool.matches(_defs[WoodTool.ID]) or not WoodTool.accepts(_stock.catalog.recipe(str(job.get("recipe_id","")))):return false
+					var final_stage:Dictionary=_stock.reservation(_stage_receipt(inst,WoodTool.definition(WoodTool.ID).stages.size()-1))
+					if final_stage.get("status")!="consumed" or int(final_stage.get("hour",-1))<0 or int(job.get("started_at",-1))<int(final_stage.hour):return false
 				if records[inst].definition_id==Winnowing.ID:
 					if not tile_placement_enabled() or not Winnowing.matches(_defs[Winnowing.ID]) or not Winnowing.accepts_recipe(_stock.catalog.recipe(str(job.get("recipe_id","")))):return false
 				var blockers:Array=_defs[records[inst].definition_id].get("operation_blockers",[])
@@ -2727,6 +2734,9 @@ func recipe_quote(instance_id:String,recipe_id:String,techs:Array,era:String,wor
 	if Glass.has(str(_records[instance_id].definition_id)):
 		if not tile_placement_enabled() or not Glass.matches(_defs[Glass.ID]) or not Glass.accepts(_stock.catalog.recipe(recipe_id)) or "research."+Glass.GATE not in techs:
 			return {"ready":false,"reasons":["Requires the exact paid Industrial glass workshop, canonical pane recipe and Industrial Industry research."],"missing":{}}
+	if WoodTool.has(str(_records[instance_id].definition_id)):
+		if not tile_placement_enabled() or not WoodTool.matches(_defs[WoodTool.ID]) or not WoodTool.accepts(_stock.catalog.recipe(recipe_id)) or "research."+WoodTool.GATE not in techs:
+			return {"ready":false,"reasons":["Requires the exact paid Industrial wooden tool workshop, canonical flax-tool recipe and Industrial Industry research."],"missing":{}}
 	if _records[instance_id].definition_id==Winnowing.ID:
 		if not tile_placement_enabled() or not Winnowing.matches(_defs[Winnowing.ID]) or not Winnowing.accepts_recipe(_stock.catalog.recipe(recipe_id)) or "research."+Winnowing.GATE not in techs:
 			return {"ready":false,"reasons":["Winnowing requires its exact paid yard, manual wheat recipe and original Neolithic research entitlement"],"missing":{}}

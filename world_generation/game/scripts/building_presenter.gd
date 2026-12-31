@@ -24,6 +24,7 @@ const Census=preload("res://game/scripts/city_census_office.gd")
 const Grain=preload("res://game/scripts/city_grain_elevator.gd")
 const Segmented=preload("res://game/scripts/city_segmented_raw_tank.gd")
 const Glass=preload("res://game/scripts/city_glass_workshop.gd")
+const WoodTool=preload("res://game/scripts/city_wood_tool_workshop.gd")
 const Reserve=preload("res://game/scripts/city_manual_reserve_depot.gd")
 const SeedBank=preload("res://game/scripts/city_seed_bank.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
@@ -203,6 +204,17 @@ func bind_source(source)->bool:
 				if allowed[Glass.PACK].has(mesh_id) or approvals[Glass.PACK].has(mesh_id):return false
 				allowed[Glass.PACK][mesh_id]=true
 			definitions[id]={"id":id,"pack_file":Glass.PACK,"mesh_roles":Glass.ROLES.duplicate(true),"state_mesh_proxy":true,"authored_glass_workshop":true}
+			continue
+		if WoodTool.has(id):
+			if not WoodTool.enabled() or d.get("authored_wood_tool_workshop")!=true or d.pack_file!=WoodTool.PACK or d.mesh_roles!=WoodTool.ROLES or not d.state_mesh_proxy:return false
+			var proof:Dictionary=approval_records.get(WoodTool.PACK,{})
+			if proof.get("sha256")!=WoodTool.PACK_SHA256 or int(proof.get("bytes",0))!=WoodTool.PACK_BYTES:return false
+			if not allowed.has(WoodTool.PACK):allowed[WoodTool.PACK]={}
+			for role in WoodTool.TRIANGLES:
+				var mesh_id:=WoodTool.VISUAL+"_"+str(role)
+				if allowed[WoodTool.PACK].has(mesh_id) or approvals[WoodTool.PACK].has(mesh_id):return false
+				allowed[WoodTool.PACK][mesh_id]=true
+			definitions[id]={"id":id,"pack_file":WoodTool.PACK,"mesh_roles":WoodTool.ROLES.duplicate(true),"state_mesh_proxy":true,"authored_wood_tool_workshop":true}
 			continue
 		if SeedBank.has(id):
 			if not SeedBank.enabled() or d.get("authored_seed_bank")!=true or d.pack_file!=SeedBank.PACK or d.mesh_roles!=SeedBank.ROLES or not d.state_mesh_proxy:return false
@@ -721,6 +733,7 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		wanted[key]=true
 		var pos:=Vector3(float(row.position[0]),float(row.position[1]),float(row.position[2]))
 		if Grain.has(str(d.id)):pos.y-=Grain.SOURCE_MIN_Y
+		if WoodTool.has(str(d.id)):pos.y-=WoodTool.SOURCE_MIN_Y
 		if Segmented.has(str(d.id)):pos.y-=Segmented.SOURCE_MIN_Y
 		var yaw:float=-deg_to_rad(float(row.orientation_deg))
 		if Lights.has(str(row.definition_id)):
@@ -765,7 +778,7 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		if prior_mesh!=null and str(_last.get(key,""))==asset_id:
 			mesh=prior_mesh
 		elif _cache.has(pack):
-			_touch(pack);mesh=_cache[pack].get((MetalWorks.visual_id(str(d.id)) if MetalWorks.has(str(d.id)) else Census.VISUAL if Census.has(str(d.id)) else Grain.VISUAL if Grain.has(str(d.id)) else Glass.VISUAL if Glass.has(str(d.id)) else Reserve.VISUAL if Reserve.has(str(d.id)) else SeedBank.VISUAL if SeedBank.has(str(d.id)) else Segmented.VISUAL if Segmented.has(str(d.id)) else StarterMarket.VISUAL if StarterMarket.has(str(d.id)) else Campus.visual_id(d.id))+"_"+_role(row,d,row.distance_m),null)
+			_touch(pack);mesh=_cache[pack].get((MetalWorks.visual_id(str(d.id)) if MetalWorks.has(str(d.id)) else Census.VISUAL if Census.has(str(d.id)) else Grain.VISUAL if Grain.has(str(d.id)) else WoodTool.VISUAL if WoodTool.has(str(d.id)) else Glass.VISUAL if Glass.has(str(d.id)) else Reserve.VISUAL if Reserve.has(str(d.id)) else SeedBank.VISUAL if SeedBank.has(str(d.id)) else Segmented.VISUAL if Segmented.has(str(d.id)) else StarterMarket.VISUAL if StarterMarket.has(str(d.id)) else Campus.visual_id(d.id))+"_"+_role(row,d,row.distance_m),null)
 		else:_queue(pack)
 		if mesh==null:
 			unresolved+=1
@@ -848,4 +861,4 @@ func preview_mesh(id:String)->Mesh:
 	if not _cache.has(pack):
 		_queue(pack)
 		return null
-	return _cache[pack].get((MetalWorks.visual_id(id) if MetalWorks.has(id) else Census.VISUAL if Census.has(id) else Grain.VISUAL if Grain.has(id) else Glass.VISUAL if Glass.has(id) else Reserve.VISUAL if Reserve.has(id) else SeedBank.VISUAL if SeedBank.has(id) else Segmented.VISUAL if Segmented.has(id) else StarterMarket.VISUAL if StarterMarket.has(id) else Campus.visual_id(id))+"_"+str(d.mesh_roles.near))
+	return _cache[pack].get((MetalWorks.visual_id(id) if MetalWorks.has(id) else Census.VISUAL if Census.has(id) else Grain.VISUAL if Grain.has(id) else WoodTool.VISUAL if WoodTool.has(id) else Glass.VISUAL if Glass.has(id) else Reserve.VISUAL if Reserve.has(id) else SeedBank.VISUAL if SeedBank.has(id) else Segmented.VISUAL if Segmented.has(id) else StarterMarket.VISUAL if StarterMarket.has(id) else Campus.visual_id(id))+"_"+str(d.mesh_roles.near))

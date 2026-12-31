@@ -20,6 +20,7 @@ const Storage=preload("res://game/scripts/city_storage_catalog.gd")
 const Grain=preload("res://game/scripts/city_grain_elevator.gd")
 const Segmented=preload("res://game/scripts/city_segmented_raw_tank.gd")
 const Glass=preload("res://game/scripts/city_glass_workshop.gd")
+const WoodTool=preload("res://game/scripts/city_wood_tool_workshop.gd")
 const Reserve=preload("res://game/scripts/city_manual_reserve_depot.gd")
 const SeedBank=preload("res://game/scripts/city_seed_bank.gd")
 const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
@@ -59,6 +60,7 @@ static func executable_recipes(d:Dictionary,catalog,owner)->Array[String]:
 	if d.get("role")=="exterior" and not (owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled() and Winnowing.matches(d)):return out
 	var id:=str(d.get("id",""))
 	if Glass.has(id) and (not Glass.matches(d) or owner==null or not owner.has_method("tile_placement_enabled") or not owner.tile_placement_enabled()):return out
+	if WoodTool.has(id) and (not WoodTool.matches(d) or owner==null or not owner.has_method("tile_placement_enabled") or not owner.tile_placement_enabled()):return out
 	var blockers:Array=d.get("operation_blockers",[])
 	for recipe in Industry.recipes(id,catalog):
 		if blockers.is_empty() or Power.accepts(d,recipe,owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled()) or PaidKiln.accepts(d,recipe,owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled()) or (id==Water.FELT_TYPE and str(recipe.id)==Water.FELT_RECIPE and blockers==[Water.FELT_BLOCKER] and owner!=null and owner.has_method("local_water_view")):

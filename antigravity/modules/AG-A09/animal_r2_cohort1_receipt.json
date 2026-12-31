@@ -1,0 +1,1604 @@
+{
+  "blender_version": "4.3.2",
+  "blocked": {},
+  "future_only": true,
+  "live_promotions": 0,
+  "manifest_sha256": "f689698f6005cd1c9043dae91166fbcd234c7baf70d57b1884a6584efa2a11d5",
+  "overlay_sha256": "a8de81bab797c0472727955b627a3df3b4abc4218eb79d1bb9447d4a287a8ddd",
+  "packs": [
+    {
+      "bone_count": 21,
+      "future_bytes": 1811480,
+      "future_sha256": "4902e36887198c5edbbdb963dfbf9aef55b47b293f05fd3a143b0dee16fe9690",
+      "id": "FAU-000001",
+      "model": {
+        "bone_count": 21,
+        "center_delta_m": [
+          0.12337011098861694,
+          0.003176468424499035,
+          0.017949581146240234
+        ],
+        "extent_ratios": [
+          0.9362582166046753,
+          0.9825350871000931,
+          0.9944698223311242
+        ],
+        "ground_contact_drift_m": 0.03412536345422268,
+        "id": "FAU-000001",
+        "native_clips": [
+          "idle",
+          "walk",
+          "fast_walk",
+          "feed",
+          "drink",
+          "alert",
+          "flee",
+          "threat",
+          "defensive_swing",
+          "hurt",
+          "standing_rest",
+          "social_touch",
+          "courtship",
+          "calf_guard",
+          "death"
+        ],
+        "r0_triangles": 1388,
+        "r1_bounds_m": [
+          [
+            -1.9339268207550049,
+            -0.006247999146580696,
+            -2.4847629070281982
+          ],
+          [
+            1.937006950378418,
+            3.537874460220337,
+            4.006739616394043
+          ]
+        ],
+        "r1_triangles": 398,
+        "r2_bounds_m": [
+          [
+            -1.687186598777771,
+            0.027877364307641983,
+            -2.4488637447357178
+          ],
+          [
+            1.937006950378418,
+            3.5101020336151123,
+            4.006739616394043
+          ]
+        ],
+        "r2_quality": {
+          "bad_skin_vertices": 0,
+          "bad_uv_accessors": 0,
+          "degenerate": 0,
+          "triangles": 149,
+          "vertices": 236
+        },
+        "r2_triangles": 149,
+        "runtime_promoted": false,
+        "skin_index": 0,
+        "source_material_and_channel_signature": [
+          [
+            1,
+            [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0",
+              "WEIGHTS_0"
+            ]
+          ]
+        ]
+      },
+      "name": "Adult male African elephant",
+      "native_clips": [
+        "idle",
+        "walk",
+        "fast_walk",
+        "feed",
+        "drink",
+        "alert",
+        "flee",
+        "threat",
+        "defensive_swing",
+        "hurt",
+        "standing_rest",
+        "social_touch",
+        "courtship",
+        "calf_guard",
+        "death"
+      ],
+      "output_filename": "African_Elephant_mobile.glb",
+      "prefix_proof": {
+        "logical_binary_prefix_bytes": 1581248,
+        "only_added_sibling_links": 1,
+        "original_accessors": 964,
+        "original_buffer_views": 968,
+        "original_clips": 15,
+        "original_joints": 21,
+        "original_meshes": 2,
+        "original_nodes": 24
+      },
+      "r0_triangles": 1388,
+      "r1_triangles": 398,
+      "source_bytes": 1796172,
+      "source_git_blob": "090bbd323008f792259f7cc257c9899a667badd1",
+      "source_path": "assets/runtime/fauna/African_Elephant_mobile.glb",
+      "source_sha256": "09f1994b50ad963f9b9f3229738f14406a245875accb5180131682f35abee692",
+      "target": "FAU-000001_R2"
+    },
+    {
+      "bone_count": 21,
+      "future_bytes": 1719280,
+      "future_sha256": "c3e41481cc2e45bba0b89ecdd65d7239530d4a6ce3e34159a95b5acc1df338ad",
+      "id": "FAU-000002",
+      "model": {
+        "bone_count": 21,
+        "center_delta_m": [
+          -0.044319987297058105,
+          0.001731586642563343,
+          0.10129600763320923
+        ],
+        "extent_ratios": [
+          0.9696819638207608,
+          0.9988901016139794,
+          0.9614079040783523
+        ],
+        "ground_contact_drift_m": 0.003463173285126686,
+        "id": "FAU-000002",
+        "native_clips": [
+          "idle",
+          "walk",
+          "fast_walk",
+          "feed",
+          "drink",
+          "alert",
+          "flee",
+          "threat",
+          "defensive_swing",
+          "hurt",
+          "standing_rest",
+          "social_touch",
+          "courtship",
+          "calf_guard",
+          "death"
+        ],
+        "r0_triangles": 1400,
+        "r1_bounds_m": [
+          [
+            -1.0570203065872192,
+            0.005295848473906517,
+            -2.161743640899658
+          ],
+          [
+            1.0590187311172485,
+            3.1255574226379395,
+            3.087829113006592
+          ]
+        ],
+        "r1_triangles": 402,
+        "r2_bounds_m": [
+          [
+            -1.069263219833374,
+            0.008759021759033203,
+            -1.9591516256332397
+          ],
+          [
+            0.9826216697692871,
+            3.1255574226379395,
+            3.087829113006592
+          ]
+        ],
+        "r2_quality": {
+          "bad_skin_vertices": 0,
+          "bad_uv_accessors": 0,
+          "degenerate": 0,
+          "triangles": 148,
+          "vertices": 228
+        },
+        "r2_triangles": 148,
+        "runtime_promoted": false,
+        "skin_index": 0,
+        "source_material_and_channel_signature": [
+          [
+            1,
+            [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0",
+              "WEIGHTS_0"
+            ]
+          ]
+        ]
+      },
+      "name": "Adult male Asian elephant",
+      "native_clips": [
+        "idle",
+        "walk",
+        "fast_walk",
+        "feed",
+        "drink",
+        "alert",
+        "flee",
+        "threat",
+        "defensive_swing",
+        "hurt",
+        "standing_rest",
+        "social_touch",
+        "courtship",
+        "calf_guard",
+        "death"
+      ],
+      "output_filename": "Asian_Elephant_mobile.glb",
+      "prefix_proof": {
+        "logical_binary_prefix_bytes": 1489656,
+        "only_added_sibling_links": 1,
+        "original_accessors": 964,
+        "original_buffer_views": 968,
+        "original_clips": 15,
+        "original_joints": 21,
+        "original_meshes": 2,
+        "original_nodes": 24
+      },
+      "r0_triangles": 1400,
+      "r1_triangles": 402,
+      "source_bytes": 1704428,
+      "source_git_blob": "5c37dcc3fcb01934bf08836e1e5c13e67eedd12c",
+      "source_path": "assets/runtime/fauna/Asian_Elephant_mobile.glb",
+      "source_sha256": "640c26973c5fae94493a934af86a6c5903b298da9388eb684ad1a65076c7ba77",
+      "target": "FAU-000002_R2"
+    },
+    {
+      "bone_count": 23,
+      "future_bytes": 1972128,
+      "future_sha256": "ebb8929bee8097501a6206d3677965508cfc4d513917c8c1d95867240264c2bd",
+      "id": "FAU-000003",
+      "model": {
+        "bone_count": 23,
+        "center_delta_m": [
+          -0.005445823073387146,
+          0.009654951514676213,
+          0.0
+        ],
+        "extent_ratios": [
+          0.9285964250510035,
+          0.982117275462355,
+          1.0
+        ],
+        "ground_contact_drift_m": 0.021468783263117075,
+        "id": "FAU-000003",
+        "native_clips": [
+          "idle",
+          "walk",
+          "trot",
+          "run",
+          "stalk",
+          "alert",
+          "drink",
+          "groom",
+          "rest",
+          "rise",
+          "social_rub",
+          "roar_pose",
+          "pounce",
+          "hurt",
+          "death"
+        ],
+        "r0_triangles": 1205,
+        "r1_bounds_m": [
+          [
+            -0.3777828812599182,
+            -0.01603122428059578,
+            -1.9900026321411133
+          ],
+          [
+            0.3722343146800995,
+            1.305225133895874,
+            1.425394892692566
+          ]
+        ],
+        "r1_triangles": 411,
+        "r2_bounds_m": [
+          [
+            -0.35645174980163574,
+            0.0054375589825212955,
+            -1.9900026321411133
+          ],
+          [
+            0.3400115370750427,
+            1.3030662536621094,
+            1.425394892692566
+          ]
+        ],
+        "r2_quality": {
+          "bad_skin_vertices": 0,
+          "bad_uv_accessors": 0,
+          "degenerate": 0,
+          "triangles": 149,
+          "vertices": 291
+        },
+        "r2_triangles": 149,
+        "runtime_promoted": false,
+        "skin_index": 0,
+        "source_material_and_channel_signature": [
+          [
+            1,
+            [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0",
+              "WEIGHTS_0"
+            ]
+          ]
+        ]
+      },
+      "name": "Adult male African lion",
+      "native_clips": [
+        "idle",
+        "walk",
+        "trot",
+        "run",
+        "stalk",
+        "alert",
+        "drink",
+        "groom",
+        "rest",
+        "rise",
+        "social_rub",
+        "roar_pose",
+        "pounce",
+        "hurt",
+        "death"
+      ],
+      "output_filename": "African_Lion_mobile.glb",
+      "prefix_proof": {
+        "logical_binary_prefix_bytes": 1716604,
+        "only_added_sibling_links": 1,
+        "original_accessors": 1058,
+        "original_buffer_views": 1062,
+        "original_clips": 15,
+        "original_joints": 23,
+        "original_meshes": 2,
+        "original_nodes": 26
+      },
+      "r0_triangles": 1205,
+      "r1_triangles": 411,
+      "source_bytes": 1953724,
+      "source_git_blob": "b435c364052e9df230ff1e47416ff47c16e5b565",
+      "source_path": "assets/runtime/fauna/African_Lion_mobile.glb",
+      "source_sha256": "f3fe4d968960da4b262168c52d68e22d740cc3c2a6c0ead164a1c8cc6c6a6c37",
+      "target": "FAU-000003_R2"
+    },
+    {
+      "bone_count": 23,
+      "future_bytes": 1954476,
+      "future_sha256": "f79b6a8db22042609a081fec613b64ed8923b62eb8ad06be9534569b9526be5d",
+      "id": "FAU-000004",
+      "model": {
+        "bone_count": 23,
+        "center_delta_m": [
+          0.013761371374130249,
+          0.015157023910433054,
+          0.19495391845703125
+        ],
+        "extent_ratios": [
+          0.9603156768885927,
+          0.9776358152468543,
+          0.8880773571700392
+        ],
+        "ground_contact_drift_m": 0.030314047820866108,
+        "id": "FAU-000004",
+        "native_clips": [
+          "idle",
+          "walk",
+          "trot",
+          "run",
+          "stalk",
+          "alert",
+          "drink",
+          "groom",
+          "rest",
+          "rise",
+          "social_rub",
+          "roar_pose",
+          "pounce",
+          "hurt",
+          "death"
+        ],
+        "r0_triangles": 1191,
+        "r1_bounds_m": [
+          [
+            -0.3668215572834015,
+            -0.018396658822894096,
+            -2.058331251144409
+          ],
+          [
+            0.37269267439842224,
+            1.3370763063430786,
+            1.425394892692566
+          ]
+        ],
+        "r1_triangles": 353,
+        "r2_bounds_m": [
+          [
+            -0.3383866250514984,
+            0.011917388997972012,
+            -1.6684234142303467
+          ],
+          [
+            0.37178048491477966,
+            1.3370763063430786,
+            1.425394892692566
+          ]
+        ],
+        "r2_quality": {
+          "bad_skin_vertices": 0,
+          "bad_uv_accessors": 0,
+          "degenerate": 0,
+          "triangles": 149,
+          "vertices": 268
+        },
+        "r2_triangles": 149,
+        "runtime_promoted": false,
+        "skin_index": 0,
+        "source_material_and_channel_signature": [
+          [
+            1,
+            [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0",
+              "WEIGHTS_0"
+            ]
+          ]
+        ]
+      },
+      "name": "Adult Bengal tiger",
+      "native_clips": [
+        "idle",
+        "walk",
+        "trot",
+        "run",
+        "stalk",
+        "alert",
+        "drink",
+        "groom",
+        "rest",
+        "rise",
+        "social_rub",
+        "roar_pose",
+        "pounce",
+        "hurt",
+        "death"
+      ],
+      "output_filename": "Bengal_Tiger_mobile.glb",
+      "prefix_proof": {
+        "logical_binary_prefix_bytes": 1700292,
+        "only_added_sibling_links": 1,
+        "original_accessors": 1058,
+        "original_buffer_views": 1062,
+        "original_clips": 15,
+        "original_joints": 23,
+        "original_meshes": 2,
+        "original_nodes": 26
+      },
+      "r0_triangles": 1191,
+      "r1_triangles": 353,
+      "source_bytes": 1937360,
+      "source_git_blob": "3911dd846c7a2fda32879833cd08102e55b302f7",
+      "source_path": "assets/runtime/fauna/Bengal_Tiger_mobile.glb",
+      "source_sha256": "b08b14daf914c90b3ca203c70757e12c179aad67d486615e5476cd79f88a118d",
+      "target": "FAU-000004_R2"
+    },
+    {
+      "bone_count": 23,
+      "future_bytes": 1710772,
+      "future_sha256": "56b9358f62894764edc6222b9237923e4426a5ebc689f474934ba9bc3e8abcac",
+      "id": "FAU-000009",
+      "model": {
+        "bone_count": 23,
+        "center_delta_m": [
+          -0.001265496015548706,
+          0.021783902775496244,
+          0.007873356342315674
+        ],
+        "extent_ratios": [
+          0.9756785569907971,
+          0.971052758697468,
+          0.9821332841066508
+        ],
+        "ground_contact_drift_m": 0.04356780555099249,
+        "id": "FAU-000009",
+        "native_clips": [
+          "idle",
+          "walk",
+          "trot",
+          "run",
+          "sniff_walk",
+          "alert",
+          "drink",
+          "groom",
+          "rest",
+          "rise",
+          "swim",
+          "listen",
+          "stretch",
+          "hurt",
+          "death"
+        ],
+        "r0_triangles": 1124,
+        "r1_bounds_m": [
+          [
+            -0.4424753785133362,
+            -0.05852338299155235,
+            -1.210456371307373
+          ],
+          [
+            0.4482229948043823,
+            1.4465528726577759,
+            1.9531737565994263
+          ]
+        ],
+        "r1_triangles": 292,
+        "r2_bounds_m": [
+          [
+            -0.4329093396663666,
+            -0.014955577440559864,
+            -1.174321174621582
+          ],
+          [
+            0.4361259639263153,
+            1.4465528726577759,
+            1.9327852725982666
+          ]
+        ],
+        "r2_quality": {
+          "bad_skin_vertices": 0,
+          "bad_uv_accessors": 0,
+          "degenerate": 0,
+          "triangles": 148,
+          "vertices": 238
+        },
+        "r2_triangles": 148,
+        "runtime_promoted": false,
+        "skin_index": 0,
+        "source_material_and_channel_signature": [
+          [
+            1,
+            [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0",
+              "WEIGHTS_0"
+            ]
+          ]
+        ]
+      },
+      "name": "Adult Polar bear",
+      "native_clips": [
+        "idle",
+        "walk",
+        "trot",
+        "run",
+        "sniff_walk",
+        "alert",
+        "drink",
+        "groom",
+        "rest",
+        "rise",
+        "swim",
+        "listen",
+        "stretch",
+        "hurt",
+        "death"
+      ],
+      "output_filename": "Polar_Bear_mobile.glb",
+      "prefix_proof": {
+        "logical_binary_prefix_bytes": 1458744,
+        "only_added_sibling_links": 1,
+        "original_accessors": 1058,
+        "original_buffer_views": 1062,
+        "original_clips": 15,
+        "original_joints": 23,
+        "original_meshes": 2,
+        "original_nodes": 26
+      },
+      "r0_triangles": 1124,
+      "r1_triangles": 292,
+      "source_bytes": 1695344,
+      "source_git_blob": "b19a045abf60ee35b1cb7a11286d50437b6e6489",
+      "source_path": "assets/runtime/fauna/Polar_Bear_mobile.glb",
+      "source_sha256": "566c25020dcda9b44d468e1d1ec7b5144062b6dffc45c1c3e9e8d10286e509f7",
+      "target": "FAU-000009_R2"
+    },
+    {
+      "bone_count": 23,
+      "future_bytes": 1763956,
+      "future_sha256": "a7f23d61011834a35bdd50f51e5240e8a0ce46becec997e0a37b6535b024b814",
+      "id": "FAU-000010",
+      "model": {
+        "bone_count": 23,
+        "center_delta_m": [
+          0.012818917632102966,
+          0.0061389245092868805,
+          0.005446255207061768
+        ],
+        "extent_ratios": [
+          0.9699087766123597,
+          0.9955366092203495,
+          0.9625864666966051
+        ],
+        "ground_contact_drift_m": 0.008828885853290558,
+        "id": "FAU-000010",
+        "native_clips": [
+          "idle",
+          "walk",
+          "trot",
+          "run",
+          "sniff_walk",
+          "alert",
+          "drink",
+          "groom",
+          "rest",
+          "rise",
+          "bamboo_feed",
+          "listen",
+          "stretch",
+          "hurt",
+          "death"
+        ],
+        "r0_triangles": 1322,
+        "r1_bounds_m": [
+          [
+            -0.42993271350860596,
+            -0.08795308321714401,
+            -0.8256321549415588
+          ],
+          [
+            0.42207103967666626,
+            1.1173912286758423,
+            0.9967148900032043
+          ]
+        ],
+        "r1_triangles": 358,
+        "r2_bounds_m": [
+          [
+            -0.4042948782444,
+            -0.07912419736385345,
+            -0.7860956788063049
+          ],
+          [
+            0.42207103967666626,
+            1.1208401918411255,
+            0.968070924282074
+          ]
+        ],
+        "r2_quality": {
+          "bad_skin_vertices": 0,
+          "bad_uv_accessors": 0,
+          "degenerate": 0,
+          "triangles": 148,
+          "vertices": 267
+        },
+        "r2_triangles": 148,
+        "runtime_promoted": false,
+        "skin_index": 0,
+        "source_material_and_channel_signature": [
+          [
+            1,
+            [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0",
+              "WEIGHTS_0"
+            ]
+          ]
+        ]
+      },
+      "name": "Adult Giant panda",
+      "native_clips": [
+        "idle",
+        "walk",
+        "trot",
+        "run",
+        "sniff_walk",
+        "alert",
+        "drink",
+        "groom",
+        "rest",
+        "rise",
+        "bamboo_feed",
+        "listen",
+        "stretch",
+        "hurt",
+        "death"
+      ],
+      "output_filename": "Giant_Panda_mobile.glb",
+      "prefix_proof": {
+        "logical_binary_prefix_bytes": 1510348,
+        "only_added_sibling_links": 1,
+        "original_accessors": 1058,
+        "original_buffer_views": 1062,
+        "original_clips": 15,
+        "original_joints": 23,
+        "original_meshes": 2,
+        "original_nodes": 26
+      },
+      "r0_triangles": 1322,
+      "r1_triangles": 358,
+      "source_bytes": 1746908,
+      "source_git_blob": "777cc7137f19e91a6757f59fb2c49f993f3a1b2b",
+      "source_path": "assets/runtime/fauna/Giant_Panda_mobile.glb",
+      "source_sha256": "d67361529296c704e426e5c81b19422698e55bac38cf1b6d4e57b59de17328b5",
+      "target": "FAU-000010_R2"
+    },
+    {
+      "bone_count": 26,
+      "future_bytes": 1777384,
+      "future_sha256": "35c2fbf7d7bbcf966b92f86c779b792119fc9761befa32f0bebedf1722c4831d",
+      "id": "FAU-000014",
+      "model": {
+        "bone_count": 26,
+        "center_delta_m": [
+          -0.003971278667449951,
+          0.008526961784809828,
+          0.0
+        ],
+        "extent_ratios": [
+          1.0076224154638007,
+          0.9966558168090016,
+          1.0
+        ],
+        "ground_contact_drift_m": 0.017053923569619656,
+        "id": "FAU-000014",
+        "native_clips": [
+          "idle",
+          "walk",
+          "fast_walk",
+          "run",
+          "sniff_walk",
+          "alert",
+          "drink",
+          "groom",
+          "rest",
+          "rise",
+          "browse_high",
+          "listen",
+          "stretch",
+          "hurt",
+          "death"
+        ],
+        "r0_triangles": 1178,
+        "r1_bounds_m": [
+          [
+            -0.5084014534950256,
+            0.005978326313197613,
+            -1.461483120918274
+          ],
+          [
+            0.5335986018180847,
+            5.105556488037109,
+            1.653464436531067
+          ]
+        ],
+        "r1_triangles": 280,
+        "r2_bounds_m": [
+          [
+            -0.5163440108299255,
+            0.02303224988281727,
+            -1.461483120918274
+          ],
+          [
+            0.5335986018180847,
+            5.105556488037109,
+            1.653464436531067
+          ]
+        ],
+        "r2_quality": {
+          "bad_skin_vertices": 0,
+          "bad_uv_accessors": 0,
+          "degenerate": 0,
+          "triangles": 149,
+          "vertices": 287
+        },
+        "r2_triangles": 149,
+        "runtime_promoted": false,
+        "skin_index": 0,
+        "source_material_and_channel_signature": [
+          [
+            1,
+            [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0",
+              "WEIGHTS_0"
+            ]
+          ]
+        ]
+      },
+      "name": "Adult giraffe",
+      "native_clips": [
+        "idle",
+        "walk",
+        "fast_walk",
+        "run",
+        "sniff_walk",
+        "alert",
+        "drink",
+        "groom",
+        "rest",
+        "rise",
+        "browse_high",
+        "listen",
+        "stretch",
+        "hurt",
+        "death"
+      ],
+      "output_filename": "Giraffe_mobile.glb",
+      "prefix_proof": {
+        "logical_binary_prefix_bytes": 1492388,
+        "only_added_sibling_links": 1,
+        "original_accessors": 1193,
+        "original_buffer_views": 1197,
+        "original_clips": 15,
+        "original_joints": 26,
+        "original_meshes": 2,
+        "original_nodes": 29
+      },
+      "r0_triangles": 1178,
+      "r1_triangles": 280,
+      "source_bytes": 1759208,
+      "source_git_blob": "47d0ff779e31aca7eeba7ab50a0a519153ca18a0",
+      "source_path": "assets/runtime/fauna/Giraffe_mobile.glb",
+      "source_sha256": "fa64e0413aadd14403c41c6e0e8e47553ec28aa742af0f76d9d33ad2dff8b482",
+      "target": "FAU-000014_R2"
+    },
+    {
+      "bone_count": 25,
+      "future_bytes": 1805996,
+      "future_sha256": "08d35b47ba70055e2792a213038a6462eb0e889cf2bf298c9116803ed156da0d",
+      "id": "FAU-000015",
+      "model": {
+        "bone_count": 25,
+        "center_delta_m": [
+          0.0047393739223480225,
+          0.010313412174582481,
+          0.025004446506500244
+        ],
+        "extent_ratios": [
+          0.9389128224710401,
+          0.991057251879917,
+          0.9708294638715966
+        ],
+        "ground_contact_drift_m": 0.020626824349164963,
+        "id": "FAU-000015",
+        "native_clips": [
+          "idle",
+          "walk",
+          "trot",
+          "run",
+          "graze_walk",
+          "alert",
+          "drink",
+          "groom",
+          "rest",
+          "rise",
+          "kick_defense",
+          "listen",
+          "stretch",
+          "hurt",
+          "death"
+        ],
+        "r0_triangles": 1404,
+        "r1_bounds_m": [
+          [
+            -0.4195493757724762,
+            0.019241467118263245,
+            -1.2040294408798218
+          ],
+          [
+            0.4158616364002228,
+            2.3257834911346436,
+            1.6414484977722168
+          ]
+        ],
+        "r1_triangles": 414,
+        "r2_bounds_m": [
+          [
+            -0.3892935514450073,
+            0.03986829146742821,
+            -1.1375229358673096
+          ],
+          [
+            0.39508455991744995,
+            2.3257834911346436,
+            1.624950885772705
+          ]
+        ],
+        "r2_quality": {
+          "bad_skin_vertices": 0,
+          "bad_uv_accessors": 0,
+          "degenerate": 0,
+          "triangles": 148,
+          "vertices": 296
+        },
+        "r2_triangles": 148,
+        "runtime_promoted": false,
+        "skin_index": 0,
+        "source_material_and_channel_signature": [
+          [
+            1,
+            [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0",
+              "WEIGHTS_0"
+            ]
+          ]
+        ]
+      },
+      "name": "Adult zebra",
+      "native_clips": [
+        "idle",
+        "walk",
+        "trot",
+        "run",
+        "graze_walk",
+        "alert",
+        "drink",
+        "groom",
+        "rest",
+        "rise",
+        "kick_defense",
+        "listen",
+        "stretch",
+        "hurt",
+        "death"
+      ],
+      "output_filename": "Zebra_mobile.glb",
+      "prefix_proof": {
+        "logical_binary_prefix_bytes": 1530388,
+        "only_added_sibling_links": 1,
+        "original_accessors": 1148,
+        "original_buffer_views": 1152,
+        "original_clips": 15,
+        "original_joints": 25,
+        "original_meshes": 2,
+        "original_nodes": 28
+      },
+      "r0_triangles": 1404,
+      "r1_triangles": 414,
+      "source_bytes": 1787324,
+      "source_git_blob": "c19a1c5f7721b68a976aa0adff058475d10c4158",
+      "source_path": "assets/runtime/fauna/Zebra_mobile.glb",
+      "source_sha256": "3f7eede9386d6c2e219b38235e93b6ae84b90a12b56d89e2d26596fed8e61bde",
+      "target": "FAU-000015_R2"
+    },
+    {
+      "bone_count": 25,
+      "future_bytes": 1791280,
+      "future_sha256": "7a5f95e2733bb2cfb4112d00ccec2dae6ba4baede04ba53fae3d196b392eed8d",
+      "id": "FAU-000016",
+      "model": {
+        "bone_count": 25,
+        "center_delta_m": [
+          0.009252414107322693,
+          0.01799882110208273,
+          0.10078233480453491
+        ],
+        "extent_ratios": [
+          0.835982861005098,
+          0.9817919937129753,
+          0.9290201571655687
+        ],
+        "ground_contact_drift_m": 0.03453458659350872,
+        "id": "FAU-000016",
+        "native_clips": [
+          "idle",
+          "walk",
+          "trot",
+          "run",
+          "graze_walk",
+          "alert",
+          "drink",
+          "groom",
+          "rest",
+          "rise",
+          "herd_scan",
+          "listen",
+          "stretch",
+          "hurt",
+          "death"
+        ],
+        "r0_triangles": 1399,
+        "r1_bounds_m": [
+          [
+            -0.5857828259468079,
+            0.014132099226117134,
+            -1.1906598806381226
+          ],
+          [
+            0.6019145846366882,
+            1.830450177192688,
+            1.6558502912521362
+          ]
+        ],
+        "r1_triangles": 395,
+        "r2_bounds_m": [
+          [
+            -0.47912904620170593,
+            0.048666685819625854,
+            -0.9888551235198975
+          ],
+          [
+            0.5137656331062317,
+            1.8319132328033447,
+            1.655610203742981
+          ]
+        ],
+        "r2_quality": {
+          "bad_skin_vertices": 0,
+          "bad_uv_accessors": 0,
+          "degenerate": 0,
+          "triangles": 148,
+          "vertices": 328
+        },
+        "r2_triangles": 148,
+        "runtime_promoted": false,
+        "skin_index": 0,
+        "source_material_and_channel_signature": [
+          [
+            1,
+            [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0",
+              "WEIGHTS_0"
+            ]
+          ]
+        ]
+      },
+      "name": "Adult Wildebeest",
+      "native_clips": [
+        "idle",
+        "walk",
+        "trot",
+        "run",
+        "graze_walk",
+        "alert",
+        "drink",
+        "groom",
+        "rest",
+        "rise",
+        "herd_scan",
+        "listen",
+        "stretch",
+        "hurt",
+        "death"
+      ],
+      "output_filename": "Wildebeest_mobile.glb",
+      "prefix_proof": {
+        "logical_binary_prefix_bytes": 1514116,
+        "only_added_sibling_links": 1,
+        "original_accessors": 1148,
+        "original_buffer_views": 1152,
+        "original_clips": 15,
+        "original_joints": 25,
+        "original_meshes": 2,
+        "original_nodes": 28
+      },
+      "r0_triangles": 1399,
+      "r1_triangles": 395,
+      "source_bytes": 1770816,
+      "source_git_blob": "206a72fd34db5d782dc9f38f8a1532f50db3a201",
+      "source_path": "assets/runtime/fauna/Wildebeest_mobile.glb",
+      "source_sha256": "c73b5c4f2268239c5d1be09c5b787fcc4cd5ace15461684583abf65b621c61fe",
+      "target": "FAU-000016_R2"
+    },
+    {
+      "bone_count": 25,
+      "future_bytes": 1718684,
+      "future_sha256": "e1cb701a881ce05d61463c80a632ef3919307baa36b29922866a6b23c0bd3152",
+      "id": "FAU-000017",
+      "model": {
+        "bone_count": 25,
+        "center_delta_m": [
+          0.006410151720046997,
+          0.013827354996465147,
+          -0.016334891319274902
+        ],
+        "extent_ratios": [
+          0.8734120255114205,
+          0.9766703633031263,
+          0.9433315357145811
+        ],
+        "ground_contact_drift_m": 0.03598517435602844,
+        "id": "FAU-000017",
+        "native_clips": [
+          "idle",
+          "walk",
+          "trot",
+          "run",
+          "graze_walk",
+          "alert",
+          "drink",
+          "wade",
+          "rest",
+          "rise",
+          "defense_display",
+          "listen",
+          "stretch",
+          "hurt",
+          "death"
+        ],
+        "r0_triangles": 1296,
+        "r1_bounds_m": [
+          [
+            -0.8230944275856018,
+            0.0017238568980246782,
+            -1.3952174186706543
+          ],
+          [
+            0.8221825361251831,
+            1.9012664556503296,
+            1.8486968278884888
+          ]
+        ],
+        "r1_triangles": 292,
+        "r2_bounds_m": [
+          [
+            -0.7125481367111206,
+            0.037709031254053116,
+            -1.3196384906768799
+          ],
+          [
+            0.7244565486907959,
+            1.8929359912872314,
+            1.7404481172561646
+          ]
+        ],
+        "r2_quality": {
+          "bad_skin_vertices": 0,
+          "bad_uv_accessors": 0,
+          "degenerate": 0,
+          "triangles": 148,
+          "vertices": 231
+        },
+        "r2_triangles": 148,
+        "runtime_promoted": false,
+        "skin_index": 0,
+        "source_material_and_channel_signature": [
+          [
+            1,
+            [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0",
+              "WEIGHTS_0"
+            ]
+          ]
+        ]
+      },
+      "name": "Adult Cape buffalo",
+      "native_clips": [
+        "idle",
+        "walk",
+        "trot",
+        "run",
+        "graze_walk",
+        "alert",
+        "drink",
+        "wade",
+        "rest",
+        "rise",
+        "defense_display",
+        "listen",
+        "stretch",
+        "hurt",
+        "death"
+      ],
+      "output_filename": "CapeBuffalo_mobile.glb",
+      "prefix_proof": {
+        "logical_binary_prefix_bytes": 1446604,
+        "only_added_sibling_links": 1,
+        "original_accessors": 1148,
+        "original_buffer_views": 1152,
+        "original_clips": 15,
+        "original_joints": 25,
+        "original_meshes": 2,
+        "original_nodes": 28
+      },
+      "r0_triangles": 1296,
+      "r1_triangles": 292,
+      "source_bytes": 1703648,
+      "source_git_blob": "85f876706bb230e5df2286bf2963d1c9470eae2f",
+      "source_path": "assets/runtime/fauna/CapeBuffalo_mobile.glb",
+      "source_sha256": "57307170ffe035eb1febb6541c76c5efeb56476e60c0627b4b2c44d44813ee22",
+      "target": "FAU-000017_R2"
+    },
+    {
+      "bone_count": 25,
+      "future_bytes": 1724256,
+      "future_sha256": "edb9e1a21959b29d4f4c669dccc0dabe45eaacb5cc62e7a1538ea1e0081ef0b1",
+      "id": "PAN-000024",
+      "model": {
+        "bone_count": 25,
+        "center_delta_m": [
+          0.008172497153282166,
+          -0.038893431425094604,
+          0.024755090475082397
+        ],
+        "extent_ratios": [
+          1.0508399443975434,
+          0.9505605085589518,
+          0.9764278195675634
+        ],
+        "ground_contact_drift_m": 0.007544815540313721,
+        "id": "PAN-000024",
+        "native_clips": [
+          "idle",
+          "walk",
+          "trot",
+          "run",
+          "graze_walk",
+          "alert",
+          "drink",
+          "groom",
+          "rest",
+          "rise",
+          "kick_defense",
+          "listen",
+          "stretch",
+          "hurt",
+          "death"
+        ],
+        "r0_triangles": 1418,
+        "r1_bounds_m": [
+          [
+            -0.3166799247264862,
+            0.014238683506846428,
+            -0.8909817934036255
+          ],
+          [
+            0.30836936831474304,
+            1.8928278684616089,
+            1.2093831300735474
+          ]
+        ],
+        "r1_triangles": 418,
+        "r2_bounds_m": [
+          [
+            -0.32439616322517395,
+            0.02178349904716015,
+            -0.8414716124534607
+          ],
+          [
+            0.3324306011199951,
+            1.807496190071106,
+            1.2093831300735474
+          ]
+        ],
+        "r2_quality": {
+          "bad_skin_vertices": 0,
+          "bad_uv_accessors": 0,
+          "degenerate": 0,
+          "triangles": 148,
+          "vertices": 303
+        },
+        "r2_triangles": 148,
+        "runtime_promoted": false,
+        "skin_index": 0,
+        "source_material_and_channel_signature": [
+          [
+            1,
+            [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0",
+              "WEIGHTS_0"
+            ]
+          ]
+        ]
+      },
+      "name": "Domestic donkey \u2014 rigged adult",
+      "native_clips": [
+        "idle",
+        "walk",
+        "trot",
+        "run",
+        "graze_walk",
+        "alert",
+        "drink",
+        "groom",
+        "rest",
+        "rise",
+        "kick_defense",
+        "listen",
+        "stretch",
+        "hurt",
+        "death"
+      ],
+      "output_filename": "Donkey_Refined_mobile.glb",
+      "prefix_proof": {
+        "logical_binary_prefix_bytes": 1448060,
+        "only_added_sibling_links": 1,
+        "original_accessors": 1148,
+        "original_buffer_views": 1152,
+        "original_clips": 15,
+        "original_joints": 25,
+        "original_meshes": 2,
+        "original_nodes": 28
+      },
+      "r0_triangles": 1418,
+      "r1_triangles": 418,
+      "source_bytes": 1705168,
+      "source_git_blob": "571fbdd043c850e40290e8b5d99a0c0b1b3668e5",
+      "source_path": "assets/runtime/fauna/Donkey_Refined_mobile.glb",
+      "source_sha256": "3b17d876c3d8bde291d91eef0657128fa03fc0f59f7d7dcfeb2f8ed0e850ff7c",
+      "target": "PAN-000024_R2"
+    },
+    {
+      "bone_count": 25,
+      "future_bytes": 1682928,
+      "future_sha256": "72f69477acfd180ce06a356283f7c5ead740570619a332b5c236af69b0bb83bc",
+      "id": "PAN-000025",
+      "model": {
+        "bone_count": 25,
+        "center_delta_m": [
+          0.0048896074295043945,
+          0.004188091494143009,
+          0.00839698314666748
+        ],
+        "extent_ratios": [
+          0.9559367003996831,
+          0.9962789233574839,
+          0.99242985221648
+        ],
+        "ground_contact_drift_m": 0.008376182988286018,
+        "id": "PAN-000025",
+        "native_clips": [
+          "idle",
+          "walk",
+          "trot",
+          "run",
+          "graze_walk",
+          "alert",
+          "drink",
+          "groom",
+          "rest",
+          "rise",
+          "kick_defense",
+          "listen",
+          "stretch",
+          "hurt",
+          "death"
+        ],
+        "r0_triangles": 1426,
+        "r1_bounds_m": [
+          [
+            -0.39948418736457825,
+            0.017702152952551842,
+            -1.0835638046264648
+          ],
+          [
+            0.3869216740131378,
+            2.2687127590179443,
+            1.4936686754226685
+          ]
+        ],
+        "r1_triangles": 420,
+        "r2_bounds_m": [
+          [
+            -0.3772687613964081,
+            0.02607833594083786,
+            -1.0654118061065674
+          ],
+          [
+            0.37448546290397644,
+            2.2687127590179443,
+            1.492310643196106
+          ]
+        ],
+        "r2_quality": {
+          "bad_skin_vertices": 0,
+          "bad_uv_accessors": 0,
+          "degenerate": 0,
+          "triangles": 149,
+          "vertices": 297
+        },
+        "r2_triangles": 149,
+        "runtime_promoted": false,
+        "skin_index": 0,
+        "source_material_and_channel_signature": [
+          [
+            1,
+            [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0",
+              "WEIGHTS_0"
+            ]
+          ]
+        ]
+      },
+      "name": "Mule \u2014 rigged adult hybrid",
+      "native_clips": [
+        "idle",
+        "walk",
+        "trot",
+        "run",
+        "graze_walk",
+        "alert",
+        "drink",
+        "groom",
+        "rest",
+        "rise",
+        "kick_defense",
+        "listen",
+        "stretch",
+        "hurt",
+        "death"
+      ],
+      "output_filename": "Mule_Refined_mobile.glb",
+      "prefix_proof": {
+        "logical_binary_prefix_bytes": 1407008,
+        "only_added_sibling_links": 1,
+        "original_accessors": 1148,
+        "original_buffer_views": 1152,
+        "original_clips": 15,
+        "original_joints": 25,
+        "original_meshes": 2,
+        "original_nodes": 28
+      },
+      "r0_triangles": 1426,
+      "r1_triangles": 420,
+      "source_bytes": 1664168,
+      "source_git_blob": "3e7ff2ec890a4ec57598119ef02a6827b98c60ca",
+      "source_path": "assets/runtime/fauna/Mule_Refined_mobile.glb",
+      "source_sha256": "fa9406ad62ce9514fbb825bc99a123c57a14f0414a83aa249c572760ccdbc4c1",
+      "target": "PAN-000025_R2"
+    },
+    {
+      "bone_count": 23,
+      "future_bytes": 1647668,
+      "future_sha256": "ed0f78416ab8f3bd61df7cc2dea7af517c33afa7b4898eb1e80c8cd8ba15b463",
+      "id": "PAN-000050",
+      "model": {
+        "bone_count": 23,
+        "center_delta_m": [
+          -0.0008966289460659027,
+          0.0018935351690743119,
+          0.06952610611915588
+        ],
+        "extent_ratios": [
+          0.9911599551296663,
+          0.9901275783201428,
+          0.8549397852266482
+        ],
+        "ground_contact_drift_m": 0.0037870703381486237,
+        "id": "PAN-000050",
+        "native_clips": [
+          "idle",
+          "walk",
+          "trot",
+          "run",
+          "stalk",
+          "alert",
+          "drink",
+          "groom",
+          "rest",
+          "rise",
+          "social_rub",
+          "vocal_pose",
+          "pounce",
+          "hurt",
+          "death"
+        ],
+        "r0_triangles": 1159,
+        "r1_bounds_m": [
+          [
+            -0.10359997302293777,
+            -0.0002079010591842234,
+            -0.5903152823448181
+          ],
+          [
+            0.09925622493028641,
+            0.3833930492401123,
+            0.3682674169540405
+          ]
+        ],
+        "r1_triangles": 327,
+        "r2_bounds_m": [
+          [
+            -0.10359997302293777,
+            0.0035791692789644003,
+            -0.45126307010650635
+          ],
+          [
+            0.0974629670381546,
+            0.3833930492401123,
+            0.3682674169540405
+          ]
+        ],
+        "r2_quality": {
+          "bad_skin_vertices": 0,
+          "bad_uv_accessors": 0,
+          "degenerate": 0,
+          "triangles": 149,
+          "vertices": 252
+        },
+        "r2_triangles": 149,
+        "runtime_promoted": false,
+        "skin_index": 0,
+        "source_material_and_channel_signature": [
+          [
+            1,
+            [
+              "JOINTS_0",
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0",
+              "WEIGHTS_0"
+            ]
+          ]
+        ]
+      },
+      "name": "Domestic cat primary animal model",
+      "native_clips": [
+        "idle",
+        "walk",
+        "trot",
+        "run",
+        "stalk",
+        "alert",
+        "drink",
+        "groom",
+        "rest",
+        "rise",
+        "social_rub",
+        "vocal_pose",
+        "pounce",
+        "hurt",
+        "death"
+      ],
+      "output_filename": "DomesticCat_Refined_mobile.glb",
+      "prefix_proof": {
+        "logical_binary_prefix_bytes": 1393944,
+        "only_added_sibling_links": 1,
+        "original_accessors": 1058,
+        "original_buffer_views": 1062,
+        "original_clips": 15,
+        "original_joints": 23,
+        "original_meshes": 2,
+        "original_nodes": 26
+      },
+      "r0_triangles": 1159,
+      "r1_triangles": 327,
+      "source_bytes": 1631420,
+      "source_git_blob": "b6e4f5ccac20bd5357d907274474d2ff3114bda8",
+      "source_path": "assets/runtime/fauna/DomesticCat_Refined_mobile.glb",
+      "source_sha256": "13b6906813032f7588304df398b4df0541b9427dbce2a304fcfdc6dd30d4ceab",
+      "target": "PAN-000050_R2"
+    }
+  ],
+  "plan_sha256": "e8088c8183b2ebe8d3ca9be260fb7253b81f0abda52bb55924be924281a32e80",
+  "r1_triangles": 4760,
+  "r2_triangles": 1930,
+  "reconciliation_sha256": "ac21ef7c5132036ade2a392a62822a22fb8754fc573265dfcd9faca4898a48fa",
+  "schema": 1,
+  "task_id": "AG-ANIMAL-R2-COHORT1-VERIFIED",
+  "triangle_cap": 150,
+  "verified_count": 13
+}

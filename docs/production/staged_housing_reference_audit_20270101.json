@@ -1,0 +1,1041 @@
+{
+  "base": "fce2687 exact pending tree 43f6797ed",
+  "blocked_housing_remaining": [
+    {
+      "blocker": "River trading facility requires real trading/logistics service; not reduced to housing alone.",
+      "id": "BLD-001441",
+      "name": "Braided River River Trading House",
+      "pack": null
+    },
+    {
+      "blocker": "River trading facility requires real trading/logistics service; not reduced to housing alone.",
+      "id": "BLD-001442",
+      "name": "Meandering River River Trading House",
+      "pack": null
+    },
+    {
+      "blocker": "River trading facility requires real trading/logistics service; not reduced to housing alone.",
+      "id": "BLD-001443",
+      "name": "Tropical Delta River Trading House",
+      "pack": null
+    },
+    {
+      "blocker": "River trading facility requires real trading/logistics service; not reduced to housing alone.",
+      "id": "BLD-001444",
+      "name": "Temperate Delta River Trading House",
+      "pack": null
+    },
+    {
+      "blocker": "River trading facility requires real trading/logistics service; not reduced to housing alone.",
+      "id": "BLD-001445",
+      "name": "Seasonal Floodplain River Trading House",
+      "pack": null
+    },
+    {
+      "blocker": "River trading facility requires real trading/logistics service; not reduced to housing alone.",
+      "id": "BLD-001446",
+      "name": "High Sediment River River Trading House",
+      "pack": null
+    },
+    {
+      "blocker": "River trading facility requires real trading/logistics service; not reduced to housing alone.",
+      "id": "BLD-001447",
+      "name": "Cold River River Trading House",
+      "pack": null
+    },
+    {
+      "blocker": "River trading facility requires real trading/logistics service; not reduced to housing alone.",
+      "id": "BLD-001448",
+      "name": "Reed-Fringed Bank River Trading House",
+      "pack": null
+    },
+    {
+      "blocker": "River trading facility requires real trading/logistics service; not reduced to housing alone.",
+      "id": "BLD-001449",
+      "name": "Urban Canal River Trading House",
+      "pack": null
+    },
+    {
+      "blocker": "River trading facility requires real trading/logistics service; not reduced to housing alone.",
+      "id": "BLD-001450",
+      "name": "Mountain River River Trading House",
+      "pack": null
+    },
+    {
+      "blocker": "Earthquake-resistance and disaster-shelter semantics are not modelled.",
+      "id": "PBL-000160",
+      "name": "Earthquake-resistant emergency shelter exterior",
+      "pack": "Priority_Resilience_008.glb"
+    },
+    {
+      "blocker": "Disaster-resistant microgrid and electricity service authority not modelled.",
+      "id": "PBL-000169",
+      "name": "Advanced disaster-resistant microgrid shelter",
+      "pack": "Priority_Resilience_008.glb"
+    }
+  ],
+  "counts": {
+    "gallery_home_ids": 504,
+    "gallery_home_refs": 0,
+    "historic_blocked_housing_now_playable": 106,
+    "historic_blocked_housing_now_refs": 12,
+    "original_card_reference_ids": 311,
+    "original_identities": 598,
+    "reference_only_identities": 362,
+    "staged_pack_count": 49
+  },
+  "disposition": "No exact existing staged reference-only residential candidate. No runtime admission or asset modification.",
+  "files": {
+    "game/data/asset_profiles/search_index.json": "48701a7fbfc7578cf3b19068267cf338e9e21cfe5a0d5276f9589c8db58bb5f2",
+    "game/data/city_housing_expansion.json": "2999c5d327a029fbb0b6ce864fec232a0ffad9a6e1fc8be1452868370e10a0eb",
+    "game/data/exterior_previews.json": "c9f2f47332fd4fc3f2ef3bcce8e6c2db50a165bc48e2c553d5ffe81960e1f113",
+    "tests/fixtures/city_playability_manifest.json": "cee198b13039c65670dbf8101a4520a387fb3c3a198235298bf23c186ef01bc5"
+  },
+  "other_names": {
+    "BLD-910013": "Source profile explicitly dedicated magical workplace, not household housing. No reinterpretation."
+  },
+  "packs": [
+    {
+      "bytes": 1913544,
+      "file": "Timber_Longhouses_128.glb",
+      "ids": [
+        "BLD-001271",
+        "BLD-001272",
+        "BLD-001273",
+        "BLD-001274",
+        "BLD-001275",
+        "BLD-001276",
+        "BLD-001277",
+        "BLD-001278",
+        "BLD-001279",
+        "BLD-001280"
+      ],
+      "sha256": "87a29ad49bcdde76921f69031057cc7eae064a8821ce114747105f93eb488a3f"
+    },
+    {
+      "bytes": 1256544,
+      "file": "Priority_Retail_004.glb",
+      "ids": [
+        "PBL-000063",
+        "PBL-000064",
+        "PBL-000065",
+        "PBL-000066",
+        "PBL-000067",
+        "PBL-000068",
+        "PBL-000069",
+        "PBL-000070",
+        "PBL-000071",
+        "PBL-000072",
+        "PBL-000073",
+        "PBL-000074",
+        "PBL-000075",
+        "PBL-000076",
+        "PBL-000077",
+        "PBL-000078",
+        "PBL-000079",
+        "PBL-000080",
+        "PBL-000081",
+        "PBL-000082",
+        "PBL-000083",
+        "PBL-000084",
+        "PBL-000085",
+        "PBL-000086",
+        "PBL-000087",
+        "PBL-000088",
+        "PBL-000089",
+        "PBL-000090",
+        "PBL-000091"
+      ],
+      "sha256": "066e5f4bb0cb07fe929199a9de5a983a2f2a2664aac38babc66a8807bde996ca"
+    },
+    {
+      "bytes": 3063360,
+      "file": "Crop_Food_Packaging_Works_035.glb",
+      "ids": [
+        "BLD-000341",
+        "BLD-000342",
+        "BLD-000343",
+        "BLD-000344",
+        "BLD-000345",
+        "BLD-000346",
+        "BLD-000347",
+        "BLD-000348",
+        "BLD-000349",
+        "BLD-000350"
+      ],
+      "sha256": "1aee814c29589f8b371a10410ec392d3323858abfe302942538f26b385f42afa"
+    },
+    {
+      "bytes": 1457080,
+      "file": "Priority_Industrial_002.glb",
+      "ids": [
+        "PBL-000013",
+        "PBL-000014",
+        "PBL-000015",
+        "PBL-000016",
+        "PBL-000017",
+        "PBL-000018",
+        "PBL-000019",
+        "PBL-000020",
+        "PBL-000021",
+        "PBL-000022",
+        "PBL-000023",
+        "PBL-000024",
+        "PBL-000025",
+        "PBL-000026",
+        "PBL-000027",
+        "PBL-000028",
+        "PBL-000029",
+        "PBL-000030",
+        "PBL-000031",
+        "PBL-000032",
+        "PBL-000033",
+        "PBL-000034",
+        "PBL-000035",
+        "PBL-000036",
+        "PBL-000037",
+        "PBL-000038"
+      ],
+      "sha256": "73f8f59cd71ecf363b27fc88a1f6cb44f427d92e7e8b7010ae1c9ca45803725e"
+    },
+    {
+      "bytes": 2212828,
+      "file": "Masonry_Works_030.glb",
+      "ids": [
+        "BLD-000291",
+        "BLD-000292",
+        "BLD-000293",
+        "BLD-000294",
+        "BLD-000295",
+        "BLD-000296",
+        "BLD-000297",
+        "BLD-000298",
+        "BLD-000299",
+        "BLD-000300"
+      ],
+      "sha256": "1bcddf320caeb2fbdf190fbdeae703077b965fed47e022e5b6619eeb0c666ee8"
+    },
+    {
+      "bytes": 2326532,
+      "file": "Plant_Processing_012.glb",
+      "ids": [
+        "BLD-000111",
+        "BLD-000112",
+        "BLD-000113",
+        "BLD-000114",
+        "BLD-000115",
+        "BLD-000116",
+        "BLD-000117",
+        "BLD-000118",
+        "BLD-000119",
+        "BLD-000120"
+      ],
+      "sha256": "4f1be59c7a60430538f187d9f30b29f613ef0c2b5e505808633dea6d4b0c502f"
+    },
+    {
+      "bytes": 6074376,
+      "file": "Dedicated_Campuses_001.glb",
+      "ids": [
+        "BLD-910001",
+        "BLD-910002",
+        "BLD-910003",
+        "BLD-910004",
+        "BLD-910005",
+        "BLD-910006",
+        "BLD-910007",
+        "BLD-910008",
+        "BLD-910009",
+        "BLD-910010",
+        "BLD-910011",
+        "BLD-910012",
+        "BLD-910013",
+        "BLD-910014",
+        "BLD-910015"
+      ],
+      "sha256": "7a6ae8ca0430bbe5981a216a024cd720048f47974223a1a6b6e4334d9ed57c68"
+    },
+    {
+      "bytes": 2472760,
+      "file": "Primitive_Shelters_001.glb",
+      "ids": [
+        "BLD-000001",
+        "BLD-000002",
+        "BLD-000003",
+        "BLD-000004",
+        "BLD-000005",
+        "BLD-000006",
+        "BLD-000007",
+        "BLD-000008",
+        "BLD-000009",
+        "BLD-000010"
+      ],
+      "sha256": "fb4d252bd4e45f12e68b86065e824f7ec87154176506f0d31a301c5b5e6e79a4"
+    },
+    {
+      "bytes": 2231756,
+      "file": "Forest_Edge_Lodges_130.glb",
+      "ids": [
+        "BLD-001291",
+        "BLD-001292",
+        "BLD-001293",
+        "BLD-001294",
+        "BLD-001295",
+        "BLD-001296",
+        "BLD-001297",
+        "BLD-001298",
+        "BLD-001299",
+        "BLD-001300"
+      ],
+      "sha256": "e9bf39586e61e1f0a5ecfd4b94ae1f1b7335411921d38989ff9661eb2fb155c6"
+    },
+    {
+      "bytes": 2405580,
+      "file": "Crop_Baking_Houses_034.glb",
+      "ids": [
+        "BLD-000331",
+        "BLD-000332",
+        "BLD-000333",
+        "BLD-000334",
+        "BLD-000335",
+        "BLD-000336",
+        "BLD-000337",
+        "BLD-000338",
+        "BLD-000339",
+        "BLD-000340"
+      ],
+      "sha256": "2878225f9177e9c456666d2c2f657d2bb3ba9df54d449a2f64f5980a59b44a38"
+    },
+    {
+      "bytes": 2784272,
+      "file": "Aquatic_Catch_Processing_Houses_064.glb",
+      "ids": [
+        "BLD-000631",
+        "BLD-000632",
+        "BLD-000633",
+        "BLD-000634",
+        "BLD-000635",
+        "BLD-000636",
+        "BLD-000637",
+        "BLD-000638",
+        "BLD-000639",
+        "BLD-000640"
+      ],
+      "sha256": "2c45380562b34ebc764ff53b520160a01503245275183b213a995651e201c754"
+    },
+    {
+      "bytes": 1412944,
+      "file": "Priority_Utilities_007.glb",
+      "ids": [
+        "PBL-000134",
+        "PBL-000135",
+        "PBL-000136",
+        "PBL-000137",
+        "PBL-000138",
+        "PBL-000139",
+        "PBL-000140",
+        "PBL-000141",
+        "PBL-000142",
+        "PBL-000143",
+        "PBL-000144",
+        "PBL-000145",
+        "PBL-000146",
+        "PBL-000147",
+        "PBL-000148",
+        "PBL-000151",
+        "PBL-000152",
+        "PBL-000153",
+        "PBL-000154",
+        "PBL-000155",
+        "PBL-000156",
+        "PBL-000157",
+        "PBL-000158"
+      ],
+      "sha256": "afb9a4784e578a579aa3bf17c64298307fd7923fb8d4a72daf1395808b0ce60b"
+    },
+    {
+      "bytes": 473808,
+      "file": "Priority_Resilience_008.glb",
+      "ids": [
+        "PBL-000159",
+        "PBL-000160",
+        "PBL-000161",
+        "PBL-000162",
+        "PBL-000163",
+        "PBL-000164",
+        "PBL-000168",
+        "PBL-000169",
+        "PBL-000170",
+        "PBL-000171",
+        "PBL-000172",
+        "PBL-000173",
+        "PBL-000174"
+      ],
+      "sha256": "c3ee9e6fdc0e413c0364a3ad2864d8703d0e11890abaf0e931e6dcc9f97a74ad"
+    },
+    {
+      "bytes": 2279832,
+      "file": "Forging_Workshops_024.glb",
+      "ids": [
+        "BLD-000231",
+        "BLD-000232",
+        "BLD-000233",
+        "BLD-000234",
+        "BLD-000235",
+        "BLD-000236",
+        "BLD-000237",
+        "BLD-000238",
+        "BLD-000239",
+        "BLD-000240"
+      ],
+      "sha256": "8b4aa7e47d442ff3dfe42b4efc025e4f5dd7aae81fe849bdd5c4d4580a702e74"
+    },
+    {
+      "bytes": 1895492,
+      "file": "Kiln_Complexes_027.glb",
+      "ids": [
+        "BLD-000261",
+        "BLD-000262",
+        "BLD-000263",
+        "BLD-000264",
+        "BLD-000265",
+        "BLD-000266",
+        "BLD-000267",
+        "BLD-000268",
+        "BLD-000269",
+        "BLD-000270"
+      ],
+      "sha256": "1ff94b19ead9279b49efcf0d8ff6ca0e8ace79aeb428b2b3a1a8b953fe2f4237"
+    },
+    {
+      "bytes": 896728,
+      "file": "Water_Sources_Storage_001.glb",
+      "ids": [
+        "WTR-000006",
+        "WTR-000007",
+        "WTR-000008",
+        "WTR-000010",
+        "WTR-000012",
+        "WTR-000013",
+        "WTR-000023",
+        "WTR-000024",
+        "WTR-000025",
+        "WTR-000027"
+      ],
+      "sha256": "bea3134c9f4c4a7d22dd2535d58e884fc5e44cee206520818e22a8f67ab95d08"
+    },
+    {
+      "bytes": 2263932,
+      "file": "Hide_Textiles_010.glb",
+      "ids": [
+        "BLD-000091",
+        "BLD-000092",
+        "BLD-000093",
+        "BLD-000094",
+        "BLD-000095",
+        "BLD-000096",
+        "BLD-000097",
+        "BLD-000098",
+        "BLD-000099",
+        "BLD-000100"
+      ],
+      "sha256": "caee1c512e5c964751f7ff1b9bb8d2a4941b55bad6d32278d29bf8efa50bbdbd"
+    },
+    {
+      "bytes": 1996880,
+      "file": "Early_Water_008.glb",
+      "ids": [
+        "BLD-000071",
+        "BLD-000072",
+        "BLD-000073",
+        "BLD-000074",
+        "BLD-000075",
+        "BLD-000076",
+        "BLD-000077",
+        "BLD-000078",
+        "BLD-000079",
+        "BLD-000080"
+      ],
+      "sha256": "cca494b5935c5bed79c774902ab99400d3685132deaa50cbf8d55abbfc60260c"
+    },
+    {
+      "bytes": 3013676,
+      "file": "Woodcraft_Manufacturing_016.glb",
+      "ids": [
+        "BLD-000151",
+        "BLD-000152",
+        "BLD-000153",
+        "BLD-000154",
+        "BLD-000155",
+        "BLD-000156",
+        "BLD-000157",
+        "BLD-000158",
+        "BLD-000159",
+        "BLD-000160"
+      ],
+      "sha256": "47fd9e77c0d530cb98f472bf6f3d696a3b93772b3fe44cc00e933603a79f6b8d"
+    },
+    {
+      "bytes": 2485864,
+      "file": "Water_Treatment_Works_067.glb",
+      "ids": [
+        "BLD-000661",
+        "BLD-000662",
+        "BLD-000663",
+        "BLD-000664",
+        "BLD-000665",
+        "BLD-000666",
+        "BLD-000667",
+        "BLD-000668",
+        "BLD-000669",
+        "BLD-000670"
+      ],
+      "sha256": "f3323d62518d192fbe753c4724aaae9841867ff55b36dae5576cc661ac8255a9"
+    },
+    {
+      "bytes": 2685148,
+      "file": "Weaving_Halls_043.glb",
+      "ids": [
+        "BLD-000421",
+        "BLD-000422",
+        "BLD-000423",
+        "BLD-000424",
+        "BLD-000425",
+        "BLD-000426",
+        "BLD-000427",
+        "BLD-000428",
+        "BLD-000429",
+        "BLD-000430"
+      ],
+      "sha256": "a586d966d5663d335cabcf0e269faf9cf6d30b247d701314773d74e746ddb37d"
+    },
+    {
+      "bytes": 2218692,
+      "file": "Metal_Finishing_025.glb",
+      "ids": [
+        "BLD-000241",
+        "BLD-000242",
+        "BLD-000243",
+        "BLD-000244",
+        "BLD-000245",
+        "BLD-000246",
+        "BLD-000247",
+        "BLD-000248",
+        "BLD-000249",
+        "BLD-000250"
+      ],
+      "sha256": "f360898aa7123dfc78b269de6917c72766f8fa61b8e6f1ff27c1dbcd72a1e388"
+    },
+    {
+      "bytes": 2512256,
+      "file": "Crop_Grinding_Mills_032.glb",
+      "ids": [
+        "BLD-000311",
+        "BLD-000312",
+        "BLD-000313",
+        "BLD-000314",
+        "BLD-000315",
+        "BLD-000316",
+        "BLD-000317",
+        "BLD-000318",
+        "BLD-000319",
+        "BLD-000320"
+      ],
+      "sha256": "5835ec1f3dbd561679ba657e9f5e7fff7f74e8eb2fe956cd19d2a14ef4b3061e"
+    },
+    {
+      "bytes": 2230112,
+      "file": "Applied_Research_Laboratories_093.glb",
+      "ids": [
+        "BLD-000921",
+        "BLD-000922",
+        "BLD-000923",
+        "BLD-000924",
+        "BLD-000925",
+        "BLD-000926",
+        "BLD-000927",
+        "BLD-000928",
+        "BLD-000929",
+        "BLD-000930"
+      ],
+      "sha256": "998c63cfa19d29e15a2c5dc87c8e2fc365ee9e540066867681fea895f2e83bc8"
+    },
+    {
+      "bytes": 2829248,
+      "file": "Dairy_Food_011.glb",
+      "ids": [
+        "BLD-000101",
+        "BLD-000102",
+        "BLD-000103",
+        "BLD-000104",
+        "BLD-000105",
+        "BLD-000106",
+        "BLD-000107",
+        "BLD-000108",
+        "BLD-000109",
+        "BLD-000110"
+      ],
+      "sha256": "a30e85482cc38e0e338cb548a7dde9530ee0e536161a1d08f194f62ac0f81079"
+    },
+    {
+      "bytes": 2217340,
+      "file": "Steppe_Longhouses_153.glb",
+      "ids": [
+        "BLD-001521",
+        "BLD-001522",
+        "BLD-001523",
+        "BLD-001524",
+        "BLD-001525",
+        "BLD-001526",
+        "BLD-001527",
+        "BLD-001528",
+        "BLD-001529",
+        "BLD-001530"
+      ],
+      "sha256": "859008b41b94e66a6bfc1714f5acb9131a706a4e8480ce9dcd238823c138c5a6"
+    },
+    {
+      "bytes": 2420508,
+      "file": "Settlement_Infrastructure_004.glb",
+      "ids": [
+        "BLD-000031",
+        "BLD-000032",
+        "BLD-000033",
+        "BLD-000034",
+        "BLD-000035",
+        "BLD-000036",
+        "BLD-000037",
+        "BLD-000038",
+        "BLD-000039",
+        "BLD-000040"
+      ],
+      "sha256": "7fa9bd44aa3bee10baa9ad347f345653e6effdde5141b527abca29573c888333"
+    },
+    {
+      "bytes": 1810088,
+      "file": "Legacy_Exterior_Buildings_003.glb",
+      "ids": [
+        "BLD-006451",
+        "BLD-006471",
+        "BLD-006476",
+        "BLD-006496",
+        "BLD-006501",
+        "BLD-006506",
+        "BLD-006511",
+        "BLD-006516",
+        "BLD-006586",
+        "BLD-006591",
+        "BLD-006831",
+        "BLD-006851",
+        "BLD-006861",
+        "BLD-006871",
+        "BLD-006901",
+        "BLD-006921",
+        "BLD-006931",
+        "BLD-006941",
+        "BLD-006966",
+        "BLD-006971"
+      ],
+      "sha256": "8548c8ccbb7539518b4ba718df6a1646f0f03188e2b4208d7be62d3874db9cdd"
+    },
+    {
+      "bytes": 2507296,
+      "file": "Casting_Foundries_023.glb",
+      "ids": [
+        "BLD-000221",
+        "BLD-000222",
+        "BLD-000223",
+        "BLD-000224",
+        "BLD-000225",
+        "BLD-000226",
+        "BLD-000227",
+        "BLD-000228",
+        "BLD-000229",
+        "BLD-000230"
+      ],
+      "sha256": "10b1bf9fd4cb5655fb7fa8e3ff73a18af5065ad1130191ca4deccaff9804f027"
+    },
+    {
+      "bytes": 2875508,
+      "file": "Mineral_Workshops_020.glb",
+      "ids": [
+        "BLD-000191",
+        "BLD-000192",
+        "BLD-000193",
+        "BLD-000194",
+        "BLD-000195",
+        "BLD-000196",
+        "BLD-000197",
+        "BLD-000198",
+        "BLD-000199",
+        "BLD-000200"
+      ],
+      "sha256": "e764f80a1b2601c514e40ba9f4ba5c95c981e3db8f0c78595d1008ad56a6aff6"
+    },
+    {
+      "bytes": 2365876,
+      "file": "Fuel_Biomass_015.glb",
+      "ids": [
+        "BLD-000141",
+        "BLD-000142",
+        "BLD-000143",
+        "BLD-000144",
+        "BLD-000145",
+        "BLD-000146",
+        "BLD-000147",
+        "BLD-000148",
+        "BLD-000149",
+        "BLD-000150"
+      ],
+      "sha256": "c44f37cdbe1bb7897bc888938de99313500bade75d6c62affe4c59d079bc9bfb"
+    },
+    {
+      "bytes": 2223700,
+      "file": "Adobe_Courtyard_Homes_131.glb",
+      "ids": [
+        "BLD-001301",
+        "BLD-001302",
+        "BLD-001303",
+        "BLD-001304",
+        "BLD-001305",
+        "BLD-001306",
+        "BLD-001307",
+        "BLD-001308",
+        "BLD-001309",
+        "BLD-001310"
+      ],
+      "sha256": "e9fdb1916bb1a561dd4959cd95a493ec2957f367d0a81122f89244fca01568ca"
+    },
+    {
+      "bytes": 2158172,
+      "file": "Geological_Gathering_017.glb",
+      "ids": [
+        "BLD-000161",
+        "BLD-000162",
+        "BLD-000163",
+        "BLD-000164",
+        "BLD-000165",
+        "BLD-000166",
+        "BLD-000167",
+        "BLD-000168",
+        "BLD-000169",
+        "BLD-000170"
+      ],
+      "sha256": "8d8f9e74e37b0932f59ebbcb4231236060f9bbaabae19411abba358c28966163"
+    },
+    {
+      "bytes": 1545720,
+      "file": "Priority_Civic_Utilities_009.glb",
+      "ids": [
+        "PBL-000175",
+        "PBL-000176",
+        "PBL-000177",
+        "PBL-000178",
+        "PBL-000179",
+        "PBL-000180",
+        "PBL-000181",
+        "PBL-000182",
+        "PBL-000183",
+        "PBL-000184",
+        "PBL-000185",
+        "PBL-000186",
+        "PBL-000187",
+        "PBL-000188",
+        "PBL-000189",
+        "PBL-000190",
+        "PBL-000191",
+        "PBL-000192",
+        "PBL-000194",
+        "PBL-000195",
+        "PBL-000197",
+        "PBL-000198",
+        "PBL-000200",
+        "PBL-000201",
+        "PBL-000202",
+        "PBL-000203",
+        "PBL-000204"
+      ],
+      "sha256": "79d8a670f79e5ec20030ba20a2965ed49b89f53c8a5f5bfdbae0db2fed033327"
+    },
+    {
+      "bytes": 2292816,
+      "file": "Oasis_Family_Houses_132.glb",
+      "ids": [
+        "BLD-001311",
+        "BLD-001312",
+        "BLD-001313",
+        "BLD-001314",
+        "BLD-001315",
+        "BLD-001316",
+        "BLD-001317",
+        "BLD-001318",
+        "BLD-001319",
+        "BLD-001320"
+      ],
+      "sha256": "15cd459d7635f06df62e02618690c417ad0d105c15caad0005380486259de0e4"
+    },
+    {
+      "bytes": 2879828,
+      "file": "Timber_Sawmills_014.glb",
+      "ids": [
+        "BLD-000131",
+        "BLD-000132",
+        "BLD-000133",
+        "BLD-000134",
+        "BLD-000135",
+        "BLD-000136",
+        "BLD-000137",
+        "BLD-000138",
+        "BLD-000139",
+        "BLD-000140"
+      ],
+      "sha256": "fec7e910fd8b2678d79a4c6a00611c5b6584e80557274e8756d2e36fc588c814"
+    },
+    {
+      "bytes": 2237560,
+      "file": "Earth_Block_Cottages_152.glb",
+      "ids": [
+        "BLD-001511",
+        "BLD-001512",
+        "BLD-001513",
+        "BLD-001514",
+        "BLD-001515",
+        "BLD-001516",
+        "BLD-001517",
+        "BLD-001518",
+        "BLD-001519",
+        "BLD-001520"
+      ],
+      "sha256": "8d9e744edf3074e029b32a4a0b8994e6d107577c96b9ab638b189f7bb9259b29"
+    },
+    {
+      "bytes": 1843080,
+      "file": "Alpine_Stone_Cottages_136.glb",
+      "ids": [
+        "BLD-001351",
+        "BLD-001352",
+        "BLD-001353",
+        "BLD-001354",
+        "BLD-001355",
+        "BLD-001356",
+        "BLD-001357",
+        "BLD-001358",
+        "BLD-001359",
+        "BLD-001360"
+      ],
+      "sha256": "75982ce526690f64daeebd92b25c305138e1af1a1a1fd091f81734f052a9467d"
+    },
+    {
+      "bytes": 2644384,
+      "file": "Fiber_Preparation_Houses_041.glb",
+      "ids": [
+        "BLD-000401",
+        "BLD-000402",
+        "BLD-000403",
+        "BLD-000404",
+        "BLD-000405",
+        "BLD-000406",
+        "BLD-000407",
+        "BLD-000408",
+        "BLD-000409",
+        "BLD-000410"
+      ],
+      "sha256": "eacc390898693d92db606178a76f14b5367acf4c7ecca0bd91c5ddee3c529d0a"
+    },
+    {
+      "bytes": 2283808,
+      "file": "Tile_Workshops_029.glb",
+      "ids": [
+        "BLD-000281",
+        "BLD-000282",
+        "BLD-000283",
+        "BLD-000284",
+        "BLD-000285",
+        "BLD-000286",
+        "BLD-000287",
+        "BLD-000288",
+        "BLD-000289",
+        "BLD-000290"
+      ],
+      "sha256": "254e1b5502de428e35c4a6d11ec68fbe86337d64a021c737921afbf77beed702"
+    },
+    {
+      "bytes": 2350912,
+      "file": "Forest_Gathering_013.glb",
+      "ids": [
+        "BLD-000121",
+        "BLD-000122",
+        "BLD-000123",
+        "BLD-000124",
+        "BLD-000125",
+        "BLD-000126",
+        "BLD-000127",
+        "BLD-000128",
+        "BLD-000129",
+        "BLD-000130"
+      ],
+      "sha256": "56b2f410394f79eeb1b815dfdbfeac31aa2cac7a062098d92d718a8850c95129"
+    },
+    {
+      "bytes": 2951612,
+      "file": "Early_Housing_002.glb",
+      "ids": [
+        "BLD-000011",
+        "BLD-000012",
+        "BLD-000013",
+        "BLD-000014",
+        "BLD-000015",
+        "BLD-000016",
+        "BLD-000017",
+        "BLD-000018",
+        "BLD-000019",
+        "BLD-000020"
+      ],
+      "sha256": "1d30f2ebef89159b6aa7cbb6e77378becc75bc30a0cab8b1bc2804414c4bf343"
+    },
+    {
+      "bytes": 1667264,
+      "file": "Priority_Husbandry_005.glb",
+      "ids": [
+        "PBL-000092",
+        "PBL-000093",
+        "PBL-000094",
+        "PBL-000095",
+        "PBL-000096",
+        "PBL-000097",
+        "PBL-000098",
+        "PBL-000099",
+        "PBL-000100",
+        "PBL-000101",
+        "PBL-000102",
+        "PBL-000103",
+        "PBL-000104",
+        "PBL-000105",
+        "PBL-000106",
+        "PBL-000107",
+        "PBL-000108",
+        "PBL-000109",
+        "PBL-000110",
+        "PBL-000111",
+        "PBL-000112"
+      ],
+      "sha256": "01e0fe08c1899e5c4a85e346846761d8fbf48aae4fcbdcd597a7c76c23c262ee"
+    },
+    {
+      "bytes": 2428728,
+      "file": "Animal_Processing_009.glb",
+      "ids": [
+        "BLD-000081",
+        "BLD-000082",
+        "BLD-000083",
+        "BLD-000084",
+        "BLD-000085",
+        "BLD-000086",
+        "BLD-000087",
+        "BLD-000088",
+        "BLD-000089",
+        "BLD-000090"
+      ],
+      "sha256": "894e82090ae4591fbd17df055f99ab6264e839f03494d65086620a5ff8ccd2a0"
+    },
+    {
+      "bytes": 2338020,
+      "file": "Early_Fishing_007.glb",
+      "ids": [
+        "BLD-000061",
+        "BLD-000062",
+        "BLD-000063",
+        "BLD-000064",
+        "BLD-000065",
+        "BLD-000066",
+        "BLD-000067",
+        "BLD-000068",
+        "BLD-000069",
+        "BLD-000070"
+      ],
+      "sha256": "eba83cb8df5d87e5d7f050c79ab827b48e62800fc2c2c014557aedbb8f4be617"
+    },
+    {
+      "bytes": 2542232,
+      "file": "Storage_Preservation_003.glb",
+      "ids": [
+        "BLD-000021",
+        "BLD-000022",
+        "BLD-000023",
+        "BLD-000024",
+        "BLD-000025",
+        "BLD-000026",
+        "BLD-000027",
+        "BLD-000028",
+        "BLD-000029",
+        "BLD-000030"
+      ],
+      "sha256": "2e264251f50d8e6e9ad527f33ab255c5aa5cdb465161e1a56a1ecd50e8d97f97"
+    },
+    {
+      "bytes": 1690368,
+      "file": "Priority_Civic_003.glb",
+      "ids": [
+        "PBL-000039",
+        "PBL-000040",
+        "PBL-000041",
+        "PBL-000042",
+        "PBL-000043",
+        "PBL-000044",
+        "PBL-000045",
+        "PBL-000046",
+        "PBL-000047",
+        "PBL-000048",
+        "PBL-000049",
+        "PBL-000050",
+        "PBL-000051",
+        "PBL-000052",
+        "PBL-000053",
+        "PBL-000054",
+        "PBL-000055",
+        "PBL-000056",
+        "PBL-000057",
+        "PBL-000058",
+        "PBL-000059",
+        "PBL-000060",
+        "PBL-000061",
+        "PBL-000062"
+      ],
+      "sha256": "ecaf00c7929c5decb6a8bd7525b619bdb8d44a3be0a38d3ae53f33239a2e323b"
+    },
+    {
+      "bytes": 849732,
+      "file": "Infrastructure_Civilian_Logistics_004.glb",
+      "ids": [
+        "INF-000063",
+        "INF-000076",
+        "INF-000077",
+        "INF-000079",
+        "INF-000082",
+        "INF-000089",
+        "INF-000094",
+        "INF-000097",
+        "INF-000104",
+        "INF-000109"
+      ],
+      "sha256": "8974ff4553845ebedcebf97fed9affaef6c2d8f2927a619f9ba235c048b486e2"
+    },
+    {
+      "bytes": 2767216,
+      "file": "Spinning_Workshops_042.glb",
+      "ids": [
+        "BLD-000411",
+        "BLD-000412",
+        "BLD-000413",
+        "BLD-000414",
+        "BLD-000415",
+        "BLD-000416",
+        "BLD-000417",
+        "BLD-000418",
+        "BLD-000419",
+        "BLD-000420"
+      ],
+      "sha256": "e1ba787b13a6e89df69d34bde423030e99bf5b1d494ff89746aad6d5bd9cee78"
+    }
+  ],
+  "schema": 1
+}

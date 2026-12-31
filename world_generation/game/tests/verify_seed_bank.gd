@@ -28,7 +28,7 @@ func run()->void:
 	var previous:Dictionary=session.definitions.duplicate(true)
 	previous.records.resize(2369);previous.compatible_prefix_counts=previous.compatible_prefix_counts.filter(func(n):return int(n)<2369)
 	var prior:=JSON.stringify(previous).sha256_text()
-	check(session.definitions.records.size()==2370 and session.definitions.records[2369].id==SeedBank.ID and session.construction._predecessor_definition_ids(prior).size()==2369,"Append-only previous exact catalog prefix")
+	check(session.definitions.records.size()==2370+int(preload("res://game/scripts/city_wood_tool_workshop.gd").enabled()) and session.definitions.records[2369].id==SeedBank.ID and session.construction._predecessor_definition_ids(prior).size()==2369,"Append-only previous exact catalog prefix")
 	print("SEED_BANK_PRIOR ",prior)
 	var model_path:="res://game/building_assets/"+SeedBank.PACK
 	check(FileAccess.get_sha256(model_path)==SeedBank.PACK_SHA256 and FileAccess.get_file_as_bytes(model_path).size()==SeedBank.PACK_BYTES,"Exact original source bytes")

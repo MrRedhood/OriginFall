@@ -117,6 +117,7 @@ const Census=preload("res://game/scripts/city_census_office.gd")
 const Grain=preload("res://game/scripts/city_grain_elevator.gd")
 const Segmented=preload("res://game/scripts/city_segmented_raw_tank.gd")
 const Glass=preload("res://game/scripts/city_glass_workshop.gd")
+const WoodTool=preload("res://game/scripts/city_wood_tool_workshop.gd")
 const Reserve=preload("res://game/scripts/city_manual_reserve_depot.gd")
 const SeedBank=preload("res://game/scripts/city_seed_bank.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
@@ -201,6 +202,7 @@ static func developer_authored_picture(id:String)->Texture2D:
 
 static func v1_picture(id:String)->Texture2D:
 	if Glass.has(id):return exterior(Exteriors.cell(Glass.VISUAL)) if Glass.enabled() else null
+	if WoodTool.has(id):return exterior(Exteriors.cell(WoodTool.VISUAL)) if WoodTool.enabled() else null
 	if SeedBank.has(id):return exterior(Exteriors.cell(SeedBank.VISUAL)) if SeedBank.enabled() else null
 	var exact:=developer_authored_picture(id)
 	if exact!=null:return exact
@@ -247,6 +249,7 @@ static func v1_picture(id:String)->Texture2D:
 
 static func picture(id:String)->Texture2D:
 	if Glass.has(id):return exterior(Exteriors.cell(Glass.VISUAL)) if Glass.enabled() else null
+	if WoodTool.has(id):return exterior(Exteriors.cell(WoodTool.VISUAL)) if WoodTool.enabled() else null
 	if SeedBank.has(id):return exterior(Exteriors.cell(SeedBank.VISUAL)) if SeedBank.enabled() else null
 	var exact:=developer_authored_picture(id)
 	if exact!=null:return exact
