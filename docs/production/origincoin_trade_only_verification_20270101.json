@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "source_commit": "7a2c7a5a258a2507154abab0a3e19045dc2f9e64",
+  "original_receipt_sha256": "bc25ef20748fe322600c884a48f63911ced5dff2858102ee44b4cf1e2fbfff1e",
+  "scope": "Independent current OriginCoin trade-only policies; no new runtime edits. General broad historical migration separately tracked.",
+  "results": [
+    {
+      "script": "game/tests/verify_city_tax_decision.gd",
+      "status": "pass",
+      "exit_code": 0,
+      "checks": 61,
+      "source_sha256": "617966f07bd9077c9039d66bb8133bfcdee772253fe3ecf5c930253618f9effd",
+      "log_sha256": "c23e2b2b786a375811eb405a48faaa1b752d1713e555d10fc38446664a4576c9",
+      "elapsed_seconds": 52.148
+    },
+    {
+      "script": "game/tests/verify_city_citizen_money.gd",
+      "status": "pass",
+      "exit_code": 0,
+      "checks": 1537,
+      "source_sha256": "4b9a5fab26e0a1eddd2bc79276661c4c4a9c726b2f1c884f938dbfe9bc1d8e26",
+      "log_sha256": "0c10a892734739eff7eb3b780d898246905e23915e45248c3805afb1d6507738",
+      "elapsed_seconds": 9.205
+    },
+    {
+      "script": "game/tests/verify_player_material_trade.gd",
+      "status": "pass",
+      "exit_code": 0,
+      "checks": 489,
+      "source_sha256": "d6b2b62f6c765b66837ad92c861647f0912c323a67b5670617b2d9f5e9eff6f8",
+      "log_sha256": "317899ecd81d0a3de3cbab0fcd0b58d94fc0b690bc32d9d61038b0be25f005f1",
+      "elapsed_seconds": 32.529
+    },
+    {
+      "script": "game/tests/verify_warehouse_material_trade.gd",
+      "status": "pass",
+      "exit_code": 0,
+      "checks": 120,
+      "source_sha256": "2c7086b41053555cee85da4c7f4d97f5da5a3be9260939aeb55cce08d7a20df6",
+      "log_sha256": "3bed4c431e12ef3c56e8c4361f34ad9d1f62bc4c028f2fff9bb4b6e623360cf6",
+      "elapsed_seconds": 37.853
+    },
+    {
+      "script": "game/tests/verify_caravan_terminal_trade.gd",
+      "status": "pass",
+      "exit_code": 0,
+      "checks": 52,
+      "source_sha256": "91edfaa00d2cc0fcafac266f7ce920eb2bd0cbacc92db2e4f2b4b01513a56932",
+      "log_sha256": "637da97173649a7e2d60d987924c410aefff5242d067ebb7545e0c9f52a44b45",
+      "elapsed_seconds": 18.285
+    },
+    {
+      "script": "game/tests/verify_expanded_merchant_goods.gd",
+      "status": "pass",
+      "exit_code": 0,
+      "checks": 211,
+      "source_sha256": "461b4a0a82e87f784135d69a18390817583e4818082a478528037bf8740c2929",
+      "log_sha256": "d988550904cc21c88dc5df72f3b29fcdc13d51b7b9c90f82af843616596e6fac",
+      "elapsed_seconds": 52.232
+    },
+    {
+      "script": "game/tests/verify_city_market_currency_session.gd",
+      "status": "pass",
+      "exit_code": 0,
+      "checks": 48,
+      "source_sha256": "797a6d39045230472a571feb6b26a67ca5c8e3dbdeefba153ff5f7c68d692120",
+      "log_sha256": "0a6c918b714359df8ed0d0ae42f820766da4c6943e7c426a3f781c18f59c785f",
+      "elapsed_seconds": 24.566
+    },
+    {
+      "script": "game/tests/verify_city_tax_wellbeing.gd",
+      "status": "pass",
+      "exit_code": 0,
+      "checks": 174,
+      "source_sha256": "b174eca929abd3304d2b6327579c71376a63d22fd0b180824fd4aa33a99e74fd",
+      "log_sha256": "dc030c868df5deff746cde05d839d0c8161568890e24d7b098024dd466e59a29",
+      "elapsed_seconds": 4.743
+    },
+    {
+      "script": "game/tests/verify_city_trade_only_money_migrations.gd",
+      "status": "pass",
+      "exit_code": 0,
+      "checks": 206,
+      "source_sha256": "1aca53be1992884146c4bd4d38bd4fa695da3e4911755225060411d2bae9e0eb",
+      "log_sha256": "1f47854bfd7cd12764b44f24642b0f8211921d86bbd9d1ec7449465c4eb7ea37",
+      "elapsed_seconds": 29.942
+    },
+    {
+      "script": "game/tests/verify_city_density_redevelopment.gd",
+      "status": "pass",
+      "exit_code": 0,
+      "checks": 696,
+      "source_sha256": "5ec07dd1f051a14db6e9bd834e4c68cea0086de0a56bbeeec01f426083e8bc59",
+      "log_sha256": "27eb5ce17d2b7719e7a34e2b9987dd591f93181a5ad51227b808dc178165dff8",
+      "elapsed_seconds": 36.236
+    }
+  ]
+}
