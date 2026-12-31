@@ -5,7 +5,7 @@ Starting revision `e671994`. The table identifies code inspected or located unde
 | Area | Existing implementation or test evidence | Open work |
 |---|---|---|
 | 1. Setup and terrain | Independent world and regional routes | Difficulty presets, per-tile bonuses and terrain edits |
-| 2. Residents | Survival, thermal service, families and education | Equipment wear and immigration |
+| 2. Residents | Survival, thermal service, families, immigration and education | Equipment wear and interim housing |
 | 3. Labor | Careers, staffing reports and field crew limits | Nearest eligible replacement on death |
 | 4. Wellbeing | Civic services, public safety, family stress | Governance and responses to serious crime |
 | 5. Health | Hygiene, illness, sanitation and absence | Distinct illness rules and occupation risks |
@@ -68,6 +68,14 @@ The population panel counts elders currently assigned to courtyard homes, includ
 
 Starting on simulation day 90, a new group of eight adults requests settlement every 365 days. The decision stays open for 30 days including the opening day. The journal directs players to Workers → Staffing. The panel displays the deadline, bed demand and current ration stocks. Declining closes the current wave. Ignoring it until expiry has no population effect.
 
-Welcome checks current shelter capacity, household placement, expected children, lifetime and living population limits, and 14 daily food and water rations per person after admission. This reserve is a threshold, so accepting spends no stock. Recheck the reserve after subsequent trades. New residents join the household register immediately and start consuming rations and taking shifts the following day. No separate fuel threshold, dock requirement or immigration building applies.
+Welcome checks current shelter capacity, household placement, expected children, lifetime and living population limits, and 14 daily food and water rations per person after admission. This reserve is a threshold, so accepting spends no stock. Recheck the reserve after subsequent trades. New residents join the household register immediately and start consuming rations and taking shifts the following day. The settlement can receive travelers without a dock or a dedicated immigration building.
 
 Family schema 3 stores the accepted days and latest refused wave. The loader reconstructs individual names, ages, sexes and lifespans from the world seed and wave. Earlier family saves remain readable. Region totals include arrivals separately from births. The population test covers a live 30-to-38 transition, a reserved-water shortage, expiry, decline, daily consumption and save replay. The mobile panel test uses a controlled offer to exercise both touch choices.
+
+### Cold-weather admission
+
+The staffing panel estimates fuel for the next 14 days using the camp’s daily temperatures. Days below 18°C count as heating days. If the forecast reaches 0°C or colder, welcoming a group requires hearth coverage for occupied beds and reserved births, plus enough available dry firewood. A shortage during a milder forecast produces an advisory. Declining remains available.
+
+The planner uses the same resident IDs and household rules as admission. It allocates each operational communal hearth to nearby homes in settlement order, up to 15 people within 12 m. Nearby homes share the same service capacity. Each used hearth costs one unit per heating day. Opening or accepting an offer spends no fuel. The daily simulation still charges actual service based on local temperatures, clothing and citizen locations. The estimate assumes people stay home and existing hearths remain operational. It does not guarantee protection from extreme cold.
+
+The winter regression uses nine paid roundhouses and three hearths. After all three hearths open, a forecast of 14 cold days requires 42 units. Reserving one unit elsewhere blocks admission. Releasing it permits the group to enter, and the first daily receipt uses three units.

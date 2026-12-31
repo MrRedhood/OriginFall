@@ -4,8 +4,9 @@ const Families=preload("res://game/scripts/city_citizen_families.gd")
 const Camp=preload("res://game/scripts/settler_camp.gd")
 
 class Ground extends FixtureWorld:
+	var temperatures:Dictionary={}
 	func sample(_lat:float,_lon:float,_day:int)->Dictionary:
-		return {"height":10.0,"water":"none","soil_moisture":0.4,"biome":4,"temp":20.0,"climate":{"temperature_c":20.0}}
+		return {"height":10.0,"water":"none","soil_moisture":0.4,"biome":4,"temp":temperatures.get(_day,20.0),"climate":{"temperature_c":temperatures.get(_day,20.0)}}
 	func geodesic(lat:float,lon:float,east:float,north:float)->Array:return [lat+north/radius,lon+east/radius]
 
 func fixture(support:bool)->Dictionary:

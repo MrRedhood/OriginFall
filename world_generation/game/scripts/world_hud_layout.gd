@@ -701,6 +701,10 @@ func _refresh_staffing_report(state:Dictionary)->void:
 	if offer.get("open",false):
 		lines.append("ARRIVALS · %d adults waiting through day %d"%[offer.size,offer.deadline])
 		lines.append("Beds %d/%d · 14-day reserves · food %d/%d · water %d/%d"%[offer.beds,offer.need,offer.food,offer.required,offer.water,offer.required])
+		var heat:Dictionary=offer.get("heating",{})
+		if heat.has("low"):
+			lines.append("Camp low %.1f°C · %d heating days · %d hearths · dry firewood %d/%d"%[heat.low,heat.days,heat.hearths,heat.available,heat.required])
+			if not heat.warning.is_empty() and heat.reason.is_empty():lines.append("Advisory · "+heat.warning)
 		lines.append("Ready to welcome. Work and meals begin tomorrow." if offer.reason.is_empty() else offer.reason)
 	elif not offer.is_empty():
 		lines.append("Immigration · %d welcomed · next offer day %d%s"%[offer.total,offer.next," · declined this wave" if offer.declined else ""])

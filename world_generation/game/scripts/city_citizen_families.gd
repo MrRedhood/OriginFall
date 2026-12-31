@@ -27,8 +27,11 @@ static func wave_start(day:int)->int:
 	if day<FIRST_OFFER:return -1
 	return day-(day-FIRST_OFFER)%365
 
+static func traveller_id(day:int,index:int)->String:
+	return "arrival-%d-%d"%[wave_start(day),index]
+
 func _traveller(day:int,index:int)->Dictionary:
-	var id:="arrival-%d-%d"%[wave_start(day),index]
+	var id:=traveller_id(day,index)
 	var sex:="female" if _roll([id,"sex"],2)==0 else "male"
 	var pool:=FEMALE_NAMES if sex=="female" else MALE_NAMES
 	var name:=str(pool[_roll([id,"name"],pool.size())]).strip_edges()+" · %d/%d"%[wave_start(day),index+1]

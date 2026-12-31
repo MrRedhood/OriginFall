@@ -7,6 +7,7 @@ const IDS:=["BLD-000031","BLD-000037"]
 const HEAT_ID:="BLD-000031"
 const SHADE_ID:="BLD-000037"
 const FUEL:="dry_firewood"
+const HEATING_THRESHOLD_C:=18.0
 const MAX_DAILY_HEARTHS:=16
 const MAX_FUEL_HISTORY:=100000
 const MAX_PEOPLE:=256
@@ -77,7 +78,45 @@ func _temp10(lat:float,lon:float,day:int)->Variant:
 	if not (temp is int or temp is float) or not is_finite(float(temp)) or absf(float(temp))>250.0:return null
 	return roundi(float(temp)*10.0)
 
-func _feels(v:float)->String:return "cold" if v<18.0 else ("hot" if v>27.0 else "comfortable")
+# Camp weather is a planning estimate. Actual shifts, clothing and location
+# samples still determine the daily debit. Never issue gear or reserve fuel here.
+func home_heating_outlook(day:int,days:int,homes:Array,sites:Dictionary)->Dictionary:
+	var low:=INF
+	var heat_days:=0
+	for offset in range(1,days+1):
+		var reading:Variant=_temp10(_camp.point[0],_camp.point[1],day+offset)
+		if reading==null:return {"reason":"Heating forecast unavailable"}
+		var temp:=float(reading)/10.0
+		low=minf(low,temp)
+		if temp<HEATING_THRESHOLD_C:heat_days+=1
+	var used:Dictionary={}
+	var missing:=0
+	var rule:=spec(HEAT_ID)
+	if heat_days>0:
+		for home in homes:
+			var room:Dictionary=sites[home.id]
+			var demand:int=room.people.size()+room.expected
+			if demand==0:continue
+			var lat:=roundi(float(home.lat)*COORD_SCALE)/COORD_SCALE
+			var lon:=roundi(float(home.lon)*COORD_SCALE)/COORD_SCALE
+			for row in _construction.building_view_nearest(lat,lon,rule.radius_m,MAX_NEAR,IDS):
+				if row.definition_id!=HEAT_ID or not _construction.is_operational(row.id):continue
+				if not used.has(row.id) and used.size()>=MAX_DAILY_HEARTHS:continue
+				var occupied:=int(used.get(row.id,0))
+				var served:=mini(demand,int(rule.capacity)-occupied)
+				used[row.id]=occupied+served
+				demand-=served
+				if demand==0:break
+			missing+=demand
+	var required:=heat_days*used.size()*int(rule.units)
+	var available:int=_stock.available(FUEL)
+	var warning:=""
+	if missing>0:warning="%d beds need hearth coverage within %d m"%[missing,int(rule.radius_m)]
+	elif required>MAX_FUEL_HISTORY-_fuel_count:warning="Hearth service record limit reached"
+	elif required>available:warning="Need %d more dry firewood"%(required-available)
+	return {"low":low,"days":heat_days,"hearths":used.size(),"uncovered":missing,"required":required,"available":available,"warning":warning,"reason":warning if low<=0.0 else ""}
+
+func _feels(v:float)->String:return "cold" if v<HEATING_THRESHOLD_C else ("hot" if v>27.0 else "comfortable")
 
 # Read only. All fuel is included in the single atomic daily survival stock
 # receipt with food/water. No fuel debited and no service minted on error.
@@ -98,11 +137,11 @@ func prepare(day:int,positions:Dictionary,ids:Array,techs:Array,adults:Dictionar
 		var perceived:float=clothing.perceived(ambient,garment)
 		var effective:=perceived;var chosen:=""
 		var kind:=str(p.kind)
-		if kind!="transit" and (perceived<18.0 or perceived>27.0):
+		if kind!="transit" and (perceived<HEATING_THRESHOLD_C or perceived>27.0):
 			if not candidates.has(key):candidates[key]=_construction.building_view_nearest(lat,lon,12.0,MAX_NEAR,IDS)
 			for candidate in candidates[key]:
 				var s:=spec(str(candidate.definition_id));var sid:=str(candidate.id)
-				if s.is_empty() or (s.mode=="heat")!=(perceived<18.0) or float(candidate.distance_m)>float(s.radius_m) or int(used.get(sid,0))>=int(s.capacity) or not _construction.is_operational(sid) or not _researched(str(candidate.definition_id),techs):continue
+				if s.is_empty() or (s.mode=="heat")!=(perceived<HEATING_THRESHOLD_C) or float(candidate.distance_m)>float(s.radius_m) or int(used.get(sid,0))>=int(s.capacity) or not _construction.is_operational(sid) or not _researched(str(candidate.definition_id),techs):continue
 				if s.mode=="heat" and sid not in paid:
 					if paid.size()>=max_fuel:continue
 					paid.append(sid)
@@ -196,7 +235,7 @@ func restore(raw:Variant,survival_day:int,first:int,people:Dictionary,states:Dic
 			var building:Dictionary=_construction.get_instance(r.service_id);var s:=spec(str(building.definition_id))
 			if _world.distance_m(float(building.lat),float(building.lon),lat,lon)>float(s.radius_m)+.001:return false
 			if s.mode=="heat":
-				if expected>=18.0 or r.service_id not in history.get(str(day),[]):return false
+				if expected>=HEATING_THRESHOLD_C or r.service_id not in history.get(str(day),[]):return false
 				expected=minf(22.0,expected+float(s.delta_c))
 			else:
 				if expected<=27.0:return false

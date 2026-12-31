@@ -76,7 +76,18 @@ func run()->void:
 			return {"ok":true}
 		hud._refresh_workforce();await frames()
 		check(hud._arrival_buttons[0].visible and hud._arrival_buttons[0].disabled and hud._workforce_detail.text.contains("Short by 532 water"),"Offer shows shortage on mobile")
-		state.immigration.water=600;state.immigration.reason=""
+		state.immigration.water=600
+		state.immigration.heating={"low":-3.0,"days":14,"hearths":3,"uncovered":0,"required":42,"available":41,"warning":"Need 1 more dry firewood","reason":"Need 1 more dry firewood"}
+		state.immigration.reason=state.immigration.heating.reason
+		hud._refresh_workforce();await frames()
+		check(hud._arrival_buttons[0].disabled and not hud._arrival_buttons[1].disabled and hud._workforce_detail.text.contains("dry firewood 41/42"),"Cold offer shows missing fuel and permits decline")
+		state.immigration.heating.low=5.0
+		state.immigration.heating.reason=""
+		state.immigration.reason=""
+		hud._refresh_workforce();await frames()
+		check(not hud._arrival_buttons[0].disabled and hud._workforce_detail.text.contains("Advisory · Need 1 more dry firewood"),"Mild weather leaves the fuel choice to the player")
+		state.immigration.heating.available=42
+		state.immigration.heating.warning=""
 		hud._refresh_workforce();await frames()
 		await click_physical(hud._arrival_buttons[0])
 		await click_physical(hud._arrival_buttons[1])

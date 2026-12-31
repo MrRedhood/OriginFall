@@ -1,6 +1,53 @@
 extends "res://game/tests/verify_city_citizen_families.gd"
 const Civil=preload("res://game/scripts/settlement_calendar.gd")
 
+func check_winter_admission()->void:
+	var t:=fixture(false)
+	var s:Survival=t.survival
+	var d:Dictionary=t.owner.definition("BLD-000031")
+	var hearths:Array=[]
+	for i in 3:
+		var hut:Dictionary=t.owner.definition("BLD-000005")
+		for offset in [Vector2(-10,0),Vector2(10,0),Vector2(0,10)]:
+			add_materials(t.stock,hut,"roundhouse"+str(i)+str(int(offset.x)+10))
+			var pos:Array=t.world.geodesic(0,0,80.0+50.0*i+offset.x,offset.y)
+			var placed:Dictionary=t.owner.place(hut.id,pos[0],pos[1],0,hut.techs,false,hut.era)
+			check(placed.ok and t.owner.set_crew(placed.instance.id,2).ok,"Build roundhouse within hearth radius")
+			if not placed.ok:return
+		add_materials(t.stock,d,"warmth"+str(i))
+		var point:Array=t.world.geodesic(0,0,80.0+50.0*i,0.0)
+		var site:Dictionary=t.owner.place(d.id,point[0],point[1],0,d.techs,false,d.era)
+		check(site.ok,"Place hearth between roundhouses "+str(i)+" "+str(site.get("reason","")))
+		if not site.ok:return
+		hearths.append(site.instance.id)
+		if i<2:check(t.owner.set_crew(site.instance.id,2).ok,"Authorize first two hearths")
+		else:check(t.owner.set_crew(site.instance.id,0).ok,"Keep third hearth unfinished")
+	for day in range(1,91):
+		if not step(t,day).get("ok",false):return
+	t.world.temperatures[180+104]=10.0
+	var mild:=s.immigration_offer(90)
+	check(mild.reason.is_empty() and mild.heating.days==1 and mild.heating.uncovered>=8 and not mild.heating.warning.is_empty(),"A cool last forecast day warns without vetoing")
+	t.world.temperatures[180+104]=0.0
+	check(not s.decide_immigration(90,90,true).ok and s.immigration_offer(90).reason.contains("coverage"),"Freezing weather requires coverage for incoming residents")
+	check(t.owner.set_crew(hearths[2],2).ok,"Authorize last hearth")
+	var day:=90
+	while day<116 and not t.owner.is_operational(hearths[2]):
+		day+=1
+		if not step(t,day).get("ok",false):return
+	check(t.owner.is_operational(hearths[2]),"All three actual hearths completed before offer expiry")
+	t.world.temperatures.clear()
+	for offset in range(1,15):t.world.temperatures[180+day+offset]=-3.0
+	var cold:=s.immigration_offer(day)
+	check(cold.heating.required==42 and cold.heating.hearths==3 and cold.heating.uncovered==0 and cold.reason.contains("firewood"),"Fourteen cold days need exactly 42 dry firewood for three occupied hearths")
+	check(t.stock.credit_external("dry_firewood",42,"test:winter_reserve"),"Provide finite heating reserve")
+	var stock:Dictionary=t.stock.snapshot()
+	var before:=s.snapshot()
+	check(s.immigration_offer(day).reason.is_empty() and s.snapshot()==before and t.stock.snapshot()==stock,"Preview never consumes fuel or changes registrations")
+	check(t.stock.reserve_inputs({"dry_firewood":1},"test:hold_fuel") and not s.decide_immigration(day,90,true).ok and s.snapshot()==before,"Committed stock cannot authorize admission")
+	check(t.stock.release_reservation("test:hold_fuel") and s.decide_immigration(day,90,true).ok and t.stock.available("dry_firewood")==42,"Exact available reserve admits group without advance debit")
+	check(advance(t.owner,day+1,512,true) and s.advance_day(day+1,0,{},[],[],{"techs":[],"shifts":{},"visits":[],"travellers":[]}).ok,"Settle first real winter day")
+	check(s.thermal.fuel_on_day(day+1)==3 and t.stock.available("dry_firewood")==39 and t.stock.audit().valid,"Only daily receipts spend actual firewood")
+
 func check_immigration()->void:
 	var bare:=fixture(false)
 	for day in range(1,121):
@@ -42,6 +89,7 @@ func check_immigration()->void:
 func run()->void:
 	def_data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"));catalog=Catalog.new()
 	check(catalog.valid,"Actual stock catalog")
+	check_winter_admission()
 	check_immigration()
 	var a:=fixture(true)
 	var initial:Dictionary=a.survival.population_planning_report(0)

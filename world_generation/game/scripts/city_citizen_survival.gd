@@ -110,8 +110,20 @@ func immigration_offer(day:int)->Dictionary:
 	elif beds<need:reason="Need %d more usable beds"%(need-beds)
 	elif stock.food<required or stock.water<required:reason="Short by %d food and %d water"%[maxi(0,required-stock.food),maxi(0,required-stock.water)]
 	else:
-		var plan:=_current_households()
-		if plan.split>0 or plan.reserved<expected:reason="Make room for existing families first"
+		# The eight new adults are boarders with no household ties. Project
+		# their actual IDs without registering anyone until the player accepts.
+		var ids:Array=[]
+		for id in states:
+			if int(states[id].death_day)<0:ids.append(id)
+		for i in count:ids.append(Families.traveller_id(day,i))
+		var homes:=_homes()
+		var plan:Dictionary=families.household_plan(day,ids,homes)
+		if plan.assigned.size()!=ids.size() or plan.split>0 or plan.reserved<expected:
+			reason="Make room for existing families first"
+		else:
+			var outlook:Dictionary=thermal.home_heating_outlook(day,Families.DESIRED_FOOD_DAYS,homes,plan.sites)
+			result["heating"]=outlook
+			reason=outlook.reason
 	result.merge({"open":true,"size":count,"deadline":wave+Families.WINDOW-1,"beds":beds,"need":need,"food":stock.food,"water":stock.water,"required":required,"reason":reason},true)
 	return result
 
