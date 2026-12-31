@@ -406,6 +406,34 @@ func context(lat:float,lon:float)->Dictionary:
 			if not lock.is_empty():gates[id]=lock
 	return {"flora_revision":world.flora_revision() if world!=null and world.has_method("flora_revision") else 0,"city_v2":Tiles.enabled(world),"origincoin":money.purchase_state() if money!=null else {},"research_enabled":research!=null,"research_gates":gates,"camp":camp!=null,"milestone":camp.milestone(Construction.ERA_ORDER) if camp!=null else "","lat":lat,"lon":lon,"day":construction.current_day() if ready else 0,"techs":current_techs().duplicate(),"era":current_era(),"quota_enabled":ready and district==null and quotas!=null,"quota_rules":quotas.configuration() if ready and district==null and quotas!=null else {},"raw_tank_boundary":synchronized(construction.current_day()) if ready else false,"quota_boundary":synchronized(construction.current_day()) if ready else false}
 
+# Selected Projects pane asks for a bounded read-only list, not a new
+# workforce authority. Preference candidates must be eligible for next
+# day's idle shift; actual assignment still depends on that day's jobs.
+func livestock_keeper_options(pen:String)->Dictionary:
+	if survival==null or gathering==null or gathering.ecology==null:return {}
+	var h=gathering.ecology.husbandry
+	if not h.pens.has(pen):return {}
+	var preferred:String=h.preferred_keeper(pen)
+	var options:Array=[{"id":"","name":"Automatic"}]
+	var day:int=construction.current_day()+1
+	var other_preferences:Dictionary={}
+	for id in h.pens:
+		if id!=pen and not h.preferred_keeper(id).is_empty():other_preferences[h.preferred_keeper(id)]=true
+	for id in _idle_searchers(day,[]).slice(0,h.MAX_KEEPERS):
+		if other_preferences.has(id):continue
+		var person:Dictionary=survival.resident_profile(id)
+		if not person.is_empty():options.append({"id":id,"name":str(person.display_name)})
+	var preferred_name:=""
+	if not preferred.is_empty():
+		var person:Dictionary=survival.resident_profile(preferred)
+		preferred_name=str(person.get("display_name",preferred))
+		if not options.any(func(row):return row.id==preferred):options.append({"id":preferred,"name":preferred_name+" (unavailable)"})
+	var actual:Array=[]
+	for id in h.pens[pen].keepers:
+		var person:Dictionary=survival.resident_profile(id)
+		actual.append(str(person.get("display_name",id)))
+	return {"options":options,"preferred":preferred,"preferred_name":preferred_name,"actual":actual}
+
 func _base_synchronized(day:int)->bool:
 	return ready and construction.current_day()==day and not construction.pending_work() and not production.is_tick_pending() and (loose==null or (loose.clock==day and not loose.pending)) and water_service!=null and water_service.clock==day and not water_service.pending and (raw_tanks==null or raw_tanks.synchronized(day)) and (cultivation==null or cultivation.synchronized(day)) and (farms==null or farms.synchronized(day))
 
@@ -415,8 +443,8 @@ func _livestock_synchronized(day:int)->bool:
 func synchronized(day:int)->bool:
 	return _base_synchronized(day) and _livestock_synchronized(day) and (safety==null or safety.synchronized(day)) and (education==null or education.synchronized(day)) and (civic==null or civic.synchronized(day)) and (hygiene==null or hygiene.synchronized(day)) and (surface_worksites==null or surface_worksites.synchronized(day)) and (snack_market==null or snack_market.synchronized(day)) and (leisure==null or leisure.synchronized(day)) and (haul==null or haul.last_day==day) and (lighting==null or lighting.last_day==day) and (careers==null or careers.synchronized(day)) and (money==null or money.synchronized(day)) and (survival==null or survival.synchronized(day)) and (research==null or camp==null or research.last_day==day) and (quotas==null or quotas.settled(day))
 
-func research_view(category:String="All",offset:int=0,limit:int=80,search:String="",branch:String="")->Dictionary:
-	return research.query(construction,camp.rank,living_population(),category,offset,limit,search,branch,education.practical_staffed_ids() if education!=null else []) if research!=null and camp!=null and ready else {}
+func research_view(category:String="All",offset:int=0,limit:int=80,search:String="",branch:String="",status_filter:String="all")->Dictionary:
+	return research.query(construction,camp.rank,living_population(),category,offset,limit,search,branch,education.practical_staffed_ids() if education!=null else [],status_filter) if research!=null and camp!=null and ready else {}
 
 func _already_spent_workers(day:int)->int:
 	if workday!=day:return 0
@@ -1092,7 +1120,7 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 	if not synchronized(expected_day):return {"ok":false,"reason":"Wait for the game calendar to settle"}
 	if extinct():return {"ok":false,"reason":"Settlement ended: no living citizens remain"}
 	if raw.get("api")!=1:return {"ok":false,"reason":"Unsupported command version"}
-	if raw.get("action") in ["set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage","set_livestock_protect_staples"]:
+	if raw.get("action") in ["set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage","set_livestock_protect_staples","set_livestock_preferred_keeper"]:
 		if not Tiles.enabled(world) or raw.size()!=4 or not raw.get("instance_id") is String or gathering==null or gathering.ecology==null:
 			return {"ok":false,"reason":"Select an established managed pen"}
 		if _site_read_guard.is_valid() and not bool(_site_read_guard.call()):return {"ok":false,"reason":"Wait for the authoritative world boundary"}
@@ -1101,6 +1129,15 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 			return {"ok":false,"reason":"Wait for the completed livestock day"}
 		var id:String=raw.instance_id
 		var record:Dictionary=construction.get_instance(id)
+		if raw.action=="set_livestock_preferred_keeper":
+			var keeper:Variant=raw.get("keeper_id")
+			if survival==null or not keeper is String or not construction.structurally_ready(id):
+				return {"ok":false,"reason":"Select a real completed managed pen and eligible citizen"}
+			if not keeper.is_empty() and keeper not in _idle_searchers(expected_day+1,[]).slice(0,life.husbandry.MAX_KEEPERS):
+				return {"ok":false,"reason":"This citizen is not currently eligible for a future idle keeper shift"}
+			if not life.husbandry.set_preferred_keeper(record,keeper):
+				return {"ok":false,"reason":"Keeper already preferred elsewhere or invalid pen"}
+			return {"ok":true,"reason":"Preferred keeper updated for future available shifts; other jobs and refusal remain respected.","keeper_id":keeper}
 		if raw.action=="set_livestock_protect_staples":
 			if not construction.structurally_ready(id) or not life.husbandry.set_protect_staples(record,raw.get("enabled")):
 				return {"ok":false,"reason":"Select a completed managed pen and a valid staple-protection preference"}
@@ -1142,6 +1179,9 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 	if raw.get("action")=="set_origincoin_tax":
 		if money==null or not _whole(raw.get("percent"),0,100) or not money.set_tax_rate(int(raw.percent),expected_day):return {"ok":false,"reason":"Research currency first and select a valid 0–100% rate."}
 		return {"ok":true,"reason":"OriginCoin tax rate set to %d%%, effective next game day."%int(raw.percent)}
+	if raw.get("action")=="set_retail_ration_reserve":
+		if snack_market==null or not snack_market.set_ration_reserve(raw.get("days"),expected_day,money):return {"ok":false,"reason":"Research currency and choose 1–30 game days."}
+		return {"ok":true,"reason":"Retail food reserve: %d game days."%int(raw.days)}
 	if research!=null and raw.get("action") in ["place","redevelop_housing_appearance"]:
 		var definition_id:String=str(raw.get("definition_id",raw.get("target_definition_id","")))
 		var lock:String=research.locked_building(definition_id)
@@ -2029,7 +2069,13 @@ func _restore_validated(data:Dictionary)->Dictionary:
 	if next_market!=null and next_market.synchronized(area_day):area_busy.append_array(next_market.benefits().keys())
 	if next_leisure!=null and next_leisure.synchronized(area_day):area_busy.append_array(next_leisure.benefits().keys())
 	if next_ecology.husbandry.last_day==area_day:
-		for pen in next_ecology.husbandry.pens.values():area_busy.append_array(pen.keepers)
+		for pen in next_ecology.husbandry.pens.values():
+			# Existing schema-1 saves retain prior compatibility. New
+			# preference-bearing pens must not claim an occupied resident.
+			if pen.has("preferred_keeper"):
+				for keeper in pen.keepers:
+					if keeper in area_busy:return {}
+			area_busy.append_array(pen.keepers)
 	if not _valid_area_shift(data.get("area_shift",{}),area_day,next_survival,int(lserial),data.loose.receipts,area_busy):return {}
 	var area_shift:Dictionary=data.get("area_shift",{}).duplicate(true)
 	if not area_shift.is_empty():

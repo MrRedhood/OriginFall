@@ -274,7 +274,7 @@ func validate_snapshot(data:Dictionary,stock_save:Dictionary,life_save:Dictionar
 	return total_wood<=int(life_save.get("wood_harvested",-1))
 
 func restore(data:Dictionary)->bool:
-	if not validate_snapshot(data,production.snapshot(),ecology.snapshot()):return false
+	if not validate_snapshot(data,production.validation_external_snapshot("gather:"),ecology.source_validation_snapshot(true)):return false
 	var next:Dictionary=data.receipts.duplicate(true)
 	for id in next:
 		for key in ["generation","units","ecology_tick","production_hour"]:next[id][key]=int(next[id][key])

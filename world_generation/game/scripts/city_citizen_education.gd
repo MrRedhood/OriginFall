@@ -218,6 +218,30 @@ func view()->Dictionary:
 		for i in TIERS.size():
 			if int(r.graduated[i])>0:counts[TIERS[i]].graduates+=1
 	return {"day":last_day,"tiers":counts,"teachers":_staff.duplicate(true),"attendance":_attendance.duplicate(true)}
+# Read-only next-day eligibility and today's actual school/attendance
+# evidence. No new educational assignments or second progress ledger.
+func staffing_candidate_tier(entity_id:String,birth_day:int,joined_day:int,day:int)->int:
+	if day!=last_day+1 or day>MAX_DAY:return -1
+	var record:Dictionary=_records.get(entity_id,_new_record())
+	var tier:=_tier(record)
+	return tier if tier<TIERS.size() and _eligible({"entity_id":entity_id,"alive":true,"birth_day":birth_day,"joined_day":joined_day},record,tier,day) else -1
+
+func staffing_capacity(day:int,techs:Array,era:String)->Dictionary:
+	if day!=last_day or _owner.current_day()!=day or _owner.pending_work():return {}
+	var tiers:Dictionary={}
+	for i in TIERS.size():tiers[TIERS[i]]={"label":LABELS[i],"campuses":0,"seats":0,"staffed":0,"attending":0,"graduates":0,"eligible_next_day":0}
+	# Identical research, era, condition and effective class-size rules as
+	# actual teacher scheduling; do not count planned/locked campuses.
+	for school in _schools(techs,era):
+		var tier:String=TIERS[int(school.tier)]
+		tiers[tier].campuses+=1;tiers[tier].seats+=int(school.seats)
+	for row in _staff:tiers[row.tier].staffed+=1
+	for row in _attendance:tiers[row.tier].attending+=1
+	for record in _records.values():
+		for i in TIERS.size():
+			if int(record.graduated[i])>0:tiers[TIERS[i]].graduates+=1
+	return {"day":day,"eligible_day":day+1,"tiers":tiers}
+
 func report_since(day:int,survival=null)->Array:
 	var names:Dictionary={}
 	if survival!=null:

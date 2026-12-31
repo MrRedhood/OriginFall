@@ -83,12 +83,16 @@ var font_size:=16
 var last_poll:=0
 var owner_revision:=-1
 var owner_id:=0
+var _stock_badge_key:Array=[] # only visible tile readiness; no full-catalog stock scan
 
 class Tile extends Button:
 	var picture:Texture2D
 	var data:Dictionary
 	var caption_size:=14
 	var restricted:=false
+	var stock_badge:=""
+	var stock_tip:=""
+	var base_tip:=""
 	func _draw()->void:
 		var font:=get_theme_font("font")
 		var line:=font.get_height(caption_size)
@@ -105,6 +109,13 @@ class Tile extends Button:
 		elif restricted:
 			draw_rect(Rect2(3,3,65,22),Color("#563f37"))
 			draw_string(font,Vector2(5,19),"Locked",HORIZONTAL_ALIGNMENT_CENTER,60,13,Color.WHITE)
+		elif not stock_badge.is_empty():
+			var badge_font:=clampi(caption_size,13,18)
+			var badge_w:=minf(size.x-6,font.get_string_size(stock_badge,HORIZONTAL_ALIGNMENT_LEFT,-1,badge_font).x+12)
+			var badge_h:=font.get_height(badge_font)+6
+			var positive:=stock_badge in ["All stock","Stage 1 OK"]
+			draw_rect(Rect2(3,3,badge_w,badge_h),Color("#245c50") if positive else Color("#80542b"))
+			draw_string(font,Vector2(5,6+font.get_ascent(badge_font)),stock_badge,HORIZONTAL_ALIGNMENT_CENTER,badge_w-4,badge_font,Color.WHITE)
 		var tint:=Color("#f4c477") if button_pressed else Color("#cce2d1")
 		draw_rect(Rect2(2,h+6,size.x-4,size.y-h-8),tint)
 		var caption:=str(data.name).trim_suffix(" exterior")
@@ -263,6 +274,7 @@ func _clear_tiles()->void:
 		tile.queue_free()
 	_active_tiles.clear()
 	_range=Vector2i(-1,-1)
+	_stock_badge_key.clear()
 
 func _show_window()->void:
 	if not visible or matches.is_empty() or stride.x<=0 or not is_instance_valid(scroll):return
@@ -270,6 +282,7 @@ func _show_window()->void:
 	var last:=mini(matches.size(),(ceili((scroll.scroll_horizontal+scroll.size.x)/stride.x)+1)*rows)
 	if _range==Vector2i(first,last):return
 	_range=Vector2i(first,last)
+	var context:Dictionary=workshop._ctx()
 	for index in _active_tiles.keys():
 		if index>=first and index<last:continue
 		var old:Tile=_active_tiles[index]
@@ -289,6 +302,8 @@ func _show_window()->void:
 		if progress_key.size()>5 and bool(progress_key[5]) and not d.has("cell") and d.get("playability")!=Playability.REFERENCE:
 			var pricing:Dictionary=workshop._authority.placement_definition(d.id,Plots.minimum(d.id) if Plots.is_plot(d.id) else 0,Plots.minimum(d.id) if Plots.is_plot(d.id) else 0)
 			tile.tooltip_text+=" · %d OC"%Coin.building_price(pricing)
+		tile.base_tip=tile.tooltip_text
+		_update_tile_stock(tile,context)
 		tile.toggle_mode=true
 		tile.add_theme_stylebox_override("normal",_normal)
 		for state in ["pressed","hover","hover_pressed","focus"]:tile.add_theme_stylebox_override(state,_selected)
@@ -298,6 +313,50 @@ func _show_window()->void:
 		tile.set_pressed_no_signal(selection.get("id","")==d.id)
 		tile.pressed.connect(_select.bind(i))
 		_active_tiles[i]=tile
+
+## Minimum-footprint, standard-material budget preview only. It never
+## claims site validity, workforce availability, or permission to place.
+func _stock_status(d:Dictionary,context:Dictionary)->Dictionary:
+	if not bool(context.get("camp",false)) or d.has("cell") or d.get("playability")==Playability.REFERENCE or d.get("survey_only",false) or locked.has(d.id):return {}
+	if context.has("quota_boundary") and not bool(context.quota_boundary):return {}
+	var minimum:int=Plots.minimum(d.id) if Plots.is_plot(d.id) else 0
+	var definition:Dictionary=workshop._authority.placement_definition(d.id,minimum,minimum)
+	if definition.is_empty():return {}
+	var plan:Dictionary=definition
+	if workshop._authority.tile_placement_enabled():
+		plan=workshop._authority.upgraded_placement_definition(d.id,minimum,minimum,context.get("techs",[]))
+	if plan.is_empty() or plan.stages.is_empty():return {}
+	var total:Dictionary={}
+	for stage in plan.stages:
+		for id in stage.materials:total[id]=int(total.get(id,0))+int(stage.materials[id])
+	var first:Dictionary=plan.stages[0].materials
+	var first_ok:=true
+	for id in first:
+		if int(workshop._production.available(id))<int(first[id]):first_ok=false;break
+	var full_ok:=true
+	for id in total:
+		if int(workshop._production.available(id))<int(total[id]):full_ok=false;break
+	var coin:Dictionary=context.get("origincoin",{})
+	var coin_ok:=not bool(coin.get("active",false)) or int(coin.get("public_balance",-1))>=Coin.building_price(definition)
+	var badge:="All stock" if full_ok and coin_ok else "Stage 1 OK" if first_ok and coin_ok else "Need both" if not first_ok and not coin_ok else "Need stock" if not first_ok else "Need coin"
+	var reason:="Standard materials for "+("minimum plot" if minimum>0 else "this footprint")+": "+("all stages held in available stock" if full_ok else "first stage held in available stock" if first_ok else "first-stage materials missing")+". "+("Current public funds cover price. " if coin_ok and coin.get("active",false) else "Public OriginCoin short. " if not coin_ok else "")+"Stock check only; site and labor still need review."
+	return {"badge":badge,"reason":reason}
+
+func _update_tile_stock(tile:Tile,context:Dictionary)->void:
+	var status:=_stock_status(tile.data,context)
+	var badge:String=str(status.get("badge",""))
+	var tip:String=str(status.get("reason",""))
+	if badge==tile.stock_badge and tip==tile.stock_tip:return
+	tile.stock_badge=badge;tile.stock_tip=tip
+	tile.tooltip_text=tile.base_tip+("\n"+tip if not tip.is_empty() else "")
+	tile.queue_redraw()
+
+func _refresh_visible_stock(context:Dictionary)->void:
+	var coin:Dictionary=context.get("origincoin",{})
+	var key:Array=[workshop._production.economy_revision(),bool(context.get("camp",false)),context.get("techs",[]),bool(context.get("quota_boundary",true)),bool(coin.get("active",false)),int(coin.get("public_balance",0))]
+	if key==_stock_badge_key:return
+	_stock_badge_key=key.duplicate(true)
+	for tile in _active_tiles.values():_update_tile_stock(tile,context)
 
 func _picture(d:Dictionary)->Texture2D:
 	if d.get("reference_card",false):return Art.icon("All")
@@ -355,7 +414,9 @@ func _refresh_access(force:bool=false)->void:
 	var c:Dictionary=workshop._ctx()
 	milestone=c.get("milestone","")
 	var key:=[c.get("camp",false),c.get("era","Stone Age"),c.get("techs",[]),c.get("research_gates",{}),c.get("research_enabled",false),bool(c.get("origincoin",{}).get("active",false))]
-	if not force and key==progress_key:return
+	if not force and key==progress_key:
+		_refresh_visible_stock(c)
+		return
 	progress_key=key.duplicate(true)
 	home.visible=bool(key[0])
 	all_plans.visible=bool(key[4])

@@ -164,6 +164,20 @@ func workforce_residents()->Array[Dictionary]:
 	for id in _stable_ids():
 		if int(states[id].death_day)<0 and not bool(states[id].withholding) and families.adult(id,last_day):out.append(_resident_row(id))
 	return out
+# Compact aggregate reader: no family relationship projections, complete
+# roster copies or mutable owner records cross this boundary. All counts
+# are order-independent; no stable-ID sort of lifetime residents is needed.
+func visit_staffing_residents(visitor:Callable)->bool:
+	if not visitor.is_valid() or families==null:return false
+	for id in states:
+		var state:Dictionary=states[id]
+		if int(state.death_day)>=0:continue
+		var person:Dictionary=families.people.get(id,{})
+		if person.is_empty():return false
+		var adult:bool=families.adult(str(id),last_day)
+		visitor.call(str(id),int(person.birth_day),int(person.joined_day),adult,adult and not bool(state.withholding))
+	return true
+
 # Only actual living identities contribute; minors can be ill but never
 # participate in a strike or count against an adult labor authorization.
 func crisis_view()->Dictionary:

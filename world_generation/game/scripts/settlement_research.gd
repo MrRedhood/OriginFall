@@ -393,17 +393,30 @@ func _reindex()->void:
 	catalog_valid=nodes.size()<=MAX_NODES and branches.size()<=MAX_BRANCHES
 	if not catalog_valid:push_error("Research catalog exceeds documented capacity")
 
-func query(owner,rank:int,population:int,category:String="All",offset:int=0,limit:int=MAX_PAGE,search:String="",branch:String="",practical_staffed:Array=[])->Dictionary:
+## Classify using the same actual conditions as the purchase command; do not
+## copy large node descriptions until the status/branch/search page matches.
+func _research_status(id:String,row:Dictionary,rank:int,balance:int)->String:
+	if purchased.has(id):return "researched"
+	if row.get("playability")==Playability.REFERENCE:return "reference"
+	if rank<int(row.rank) or (not str(row.prior).is_empty() and not purchased.has(row.prior)) or balance<int(row.cost):return "locked"
+	return "ready"
+
+func query(owner,rank:int,population:int,category:String="All",offset:int=0,limit:int=MAX_PAGE,search:String="",branch:String="",practical_staffed:Array=[],status_filter:String="all")->Dictionary:
 	var rows:Array=[]
 	var categories:Array=category_order.keys();categories.sort();categories.push_front("All")
 	var branch_rows:Array=branches.values();branch_rows.sort_custom(func(a,b):return str(a.id)<str(b.id))
 	var needle:=search.to_lower().strip_edges().left(128)
 	var source:Array=node_order if category=="All" else category_order.get(category,[])
 	var begin:=maxi(0,offset);var page_limit:=clampi(limit,1,MAX_PAGE);var total:=0
+	var status_counts:Dictionary={"all":0,"ready":0,"locked":0,"researched":0,"reference":0}
+	var balance:=points()
 	if catalog_valid:
 		for id in source:
 			if not branch.is_empty() and nodes[id].branch_id!=branch:continue
 			if not needle.is_empty() and not str(search_index[id]).contains(needle):continue
+			var status:=_research_status(str(id),nodes[id],rank,balance)
+			status_counts.all+=1;status_counts[status]+=1
+			if status_filter!="all" and status!=status_filter:continue
 			if total>=begin and rows.size()<page_limit:
 				var n:Dictionary=nodes[id].duplicate(true)
 				n["era"]=ages[n.rank];n["unlocked"]=purchased.has(id)
@@ -417,12 +430,13 @@ func query(owner,rank:int,population:int,category:String="All",offset:int=0,limi
 					if shortfall>0:missing.append("Earn %d more RP"%shortfall)
 				n["requirements_left"]=missing
 				n["ready"]=not n.unlocked and missing.is_empty()
+				n["status"]=status
 				n["paid_cost"]=int(n.legacy_cost) if historical_purchases.has(id) else (int(n.cost) if n.unlocked else 0)
 				n["legacy_cost_preserved"]=historical_purchases.has(id)
 				n.erase("legacy_cost");n.erase("legacy_prior")
 				rows.append(n)
 			total+=1
-	return {"points":points(),"earned":earned,"spent":spent,"tiers":tier_view(owner,population,practical_staffed),"institute_bonus":institute_bonus(owner,population),"categories":categories,"branches":branch_rows.duplicate(true),"nodes":rows,"starter_school":STARTER_SCHOOL,"total":total,"offset":begin,"next_offset":begin+rows.size() if begin+rows.size()<total else -1,"purchased_count":purchased.size(),"grant_count":_grant_count,"recipe_count":_recipe_count,"gated_building_count":gates.size(),"node_count":nodes.size(),"branch_count":branches.size(),"max_nodes":MAX_NODES,"max_branches":MAX_BRANCHES,"catalog_valid":catalog_valid}
+	return {"points":points(),"earned":earned,"spent":spent,"tiers":tier_view(owner,population,practical_staffed),"institute_bonus":institute_bonus(owner,population),"categories":categories,"branches":branch_rows.duplicate(true),"nodes":rows,"starter_school":STARTER_SCHOOL,"total":total,"offset":begin,"next_offset":begin+rows.size() if begin+rows.size()<total else -1,"purchased_count":purchased.size(),"grant_count":_grant_count,"recipe_count":_recipe_count,"gated_building_count":gates.size(),"node_count":nodes.size(),"branch_count":branches.size(),"max_nodes":MAX_NODES,"max_branches":MAX_BRANCHES,"catalog_valid":catalog_valid,"status_counts":status_counts,"status_filter":status_filter}
 
 func view(owner,rank:int,population:int,practical_staffed:Array=[])->Dictionary:
 	return query(owner,rank,population,"All",0,MAX_PAGE,"","",practical_staffed)

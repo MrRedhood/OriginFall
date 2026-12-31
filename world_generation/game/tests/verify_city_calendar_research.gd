@@ -121,6 +121,20 @@ func check_catalog_pages(research,owner)->void:
 			found[row.id]=true
 		offset=page.next_offset
 	check(found.size()==view.total,"Pagination covers each actual node exactly once")
+	var expected:Dictionary={"ready":[],"locked":[],"researched":[],"reference":[]}
+	for row in view.nodes:
+		var state:="researched" if row.unlocked else "reference" if row.get("playability")=="reference_only" else "ready" if row.ready else "locked"
+		expected[state].append(row.id)
+		check(row.status==state,"Exact status classification agrees with real prerequisites")
+	var before:Dictionary=research.snapshot()
+	var status_total:=0
+	for status in expected:
+		var page:Dictionary=research.query(owner,0,5,"All",0,200,"","",[],status)
+		check(page.total==expected[status].size() and page.nodes.map(func(n):return n.id)==expected[status],"Filter before pagination: "+status)
+		check(page.status_counts==view.status_counts and int(page.status_counts[status])==page.total,"Counts independent of selected status")
+		status_total+=page.total
+	check(status_total==view.total and research.snapshot()==before,"Status filters cover all nodes, no research mutation")
+	check(research.query(owner,0,5,"All",0,10,"","",[],"invalid").total==0,"Unknown status cannot expose other families")
 	var medicine:Dictionary=research.query(owner,0,5,"Medical",0,1,"BLD-910003")
 	check(medicine.total==1 and medicine.nodes[0].id=="medicine_novice","Category + actual unlock search")
 	var builds:Dictionary=research.query(owner,0,5,"All",0,200,"","construction")
@@ -142,6 +156,7 @@ func check_catalog_capacity()->void:
 	var page:Dictionary=r.query(EducationFixture.new(),0,5,"Stress",19800,10000)
 	check(page.catalog_valid and page.node_count==20000 and page.branch_count==500 and page.nodes.size()==200 and page.next_offset==-1,"20,000-record / 500-branch synthetic capacity; page hard-capped at 200")
 	check(r.query(EducationFixture.new(),0,5,"Stress",0,3,"","stress123").total==40,"Large catalog branch query counts true matching records")
+	check(r.query(EducationFixture.new(),0,5,"Stress",0,3,"","",[],"ready").total==0 and r.query(EducationFixture.new(),0,5,"Stress",0,3,"","",[],"locked").total==20000,"Large catalog status filtering before copying page")
 
 func check_currency_costs(owner)->void:
 	var r:=Research.new()
@@ -150,6 +165,8 @@ func check_currency_costs(owner)->void:
 	var fixture:Dictionary={"schema":1,"earned":25,"spent":0,"last_day":10,"purchased":{},"legacy":[]}
 	check(r.restore(fixture,10,r.ages.size()-1,r.starter),"Earned points legacy fixture")
 	check(not r.techs().has("research.currency_cloth"),"No initial OriginCoin entitlement")
+	var ready_currency:Dictionary=r.query(owner,0,5,"Currency",0,20,"","",[],"ready")
+	check(ready_currency.total==1 and ready_currency.nodes[0].id=="currency_cloth" and ready_currency.status_counts.locked==3,"Only affordable prerequisite-free current era currency is ready")
 	check(not r.buy("currency_digital",r.ages.size()-1,10).ok and r.points()==25,"Digital cannot skip predecessors")
 	check(not r.buy("currency_metal",r.ages.size()-1,10).ok,"Metal cannot skip cloth")
 	check(r.buy("currency_cloth",0,10).ok and r.points()==24 and "research.currency_cloth" in r.techs(),"Cloth available at Stone Age for one point")
@@ -163,6 +180,7 @@ func check_currency_costs(owner)->void:
 	check(not reloaded.restore(corrupt,10,r.ages.size()-1,r.starter),"Corrupted save cannot skip currency predecessor")
 	var currency:=r.query(owner,r.ages.size()-1,5,"Currency")
 	check(currency.total==4 and currency.nodes[0].cost==1 and currency.nodes[3].prerequisite.contains("Paper"),"Visible four-tier currency chain and prices")
+	check(r.query(owner,r.ages.size()-1,5,"Currency",0,2,"","",[],"researched").total==4 and r.query(owner,r.ages.size()-1,5,"Currency",0,20,"","",[],"ready").total==0,"Actual paid research filters and bounded page")
 	var chosen:=""
 	for n in r.nodes.values():
 		if str(n.id).begins_with("family_") and not str(n.prior).is_empty():chosen=n.id;break

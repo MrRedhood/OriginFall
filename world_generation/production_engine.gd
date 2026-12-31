@@ -554,6 +554,15 @@ func validation_job_ids_matching(prefix:String,station_type:String,recipe_id:Str
 		if id.begins_with(prefix) and row.station_type==station_type and row.recipe_id==recipe_id:ids.append(id)
 	return ids
 
+# Detached evidence for existing pure save validators. The validator
+# still receives every matching ID (including foreign-seed orphans) and
+# exact row values; unrelated owner records are deliberately not copied.
+func validation_external_snapshot(prefix:String)->Dictionary:
+	var rows:Dictionary={}
+	for id:String in _external:
+		if id.begins_with(prefix):rows[id]=_external[id].duplicate(true)
+	return {"clock":clock,"external":rows}
+
 func validation_external_ids_matching(prefix:String)->Array[String]:
 	var ids:Array[String]=[]
 	for id:String in _external:
@@ -572,6 +581,12 @@ func validation_job(id:String)->Dictionary:
 
 func validation_reservation_ids()->Array:
 	return _reservations.keys()
+
+func validation_reservation_ids_matching(prefix:String)->Array[String]:
+	var ids:Array[String]=[]
+	for id:String in _reservations:
+		if id.begins_with(prefix):ids.append(id)
+	return ids
 
 func jobs_snapshot()->Dictionary:return _jobs.duplicate(true)
 

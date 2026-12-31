@@ -76,7 +76,7 @@ func run()->void:
 	ck(normal.research.buy(gate,1,0).ok and normal.research.points()==0 and "ceramic.basic" in normal.current_techs() and normal.research.locked_building("BLD-000040").is_empty(),"Actual family purchase spends one point and grants kiln/recipe knowledge")
 	var supply:=Supply.new(current)
 	var report:=supply.describe("roof_tile",normal.construction,null,{"city_v2":true})
-	ck(report.producers.any(func(q):return q.id==R and q.connected) and report.producers.any(func(q):return q.id=="roof_tile" and not q.connected),"Guide distinguishes village kiln valid route from blocked old tile workshop")
+	ck(report.producers.any(func(q):return q.id==R and q.connected) and report.producers.any(func(q):return q.id=="roof_tile" and q.connected),"Guide exposes both exact paid tile routes in V2 only")
 	normal.close_site_clearance();normal=null
 	# Controlled finite, visibly marked QA build/recipe materials. No
 	# production grant of roof tile; real construction stages and stock owner.

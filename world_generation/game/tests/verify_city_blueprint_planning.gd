@@ -6,6 +6,7 @@ const Stock=preload("res://production_engine.gd")
 const Blueprint=preload("res://game/scripts/city_blueprint_planner.gd")
 const PlanningPanel=preload("res://game/scripts/city_blueprint_panel.gd")
 const Coin=preload("res://game/scripts/city_citizen_money.gd")
+const Routes=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 class FlatWorld extends World:
 	var conditional:=false
@@ -103,6 +104,84 @@ func _hygiene_coverage_test()->void:
 	check(data.ok and data.sites.size()==1 and data.sites[0].evidence>0 and data.sites[0].staff_today>0 and data.cells.any(func(cell):return cell.grade==3),"Green hygiene cell only after actual named staffed wash visits")
 	check(data.ok and int(data.summary.visits_today)==s.hygiene.view().visits.size() and int(data.summary.supplies_used_today.get("rainwater",0))==int(s.hygiene.view().today.wash)*2 and s.production.audit().valid,"Comfort evidence matches finite authoritative wash consumption exactly")
 	print("PLANNING_HYGIENE_EVIDENCE day=",day," summary=",data.get("summary",{}))
+
+func _route_coverage_test()->void:
+	# Flat declared Neolithic entitlement fixture; actual route construction,
+	# named work, finite explicit stock and calendar are ordinary session owners.
+	var w:=FlatWorld.new();check(w.configure_virtual(20261231),"Route overlay flat V2 world")
+	var s:=PlotSession.new();check(s.configure(w),"Route overlay actual session")
+	if not s.ready:return
+	s.construction.require_site_clearance(_clear)
+	var center:Array=w.from_global_meters(750120,750120)
+	var home:Array=w.from_global_meters(750000,750000)
+	check(s.found_camp(home[0],home[1]),"Actual 30-person route overlay settlement")
+	if s.camp==null:return
+	s.research.earned=30
+	var gate:String=s.research.gates.get(Routes.ROAD_ID,"")
+	if not gate.is_empty():check(_fixture_buy(s.research,gate,1),"Ordered actual Neolithic road research entitlement")
+	var source_specs:Array=[[Routes.ROAD_ID,750080.5,750120],[Routes.ID,750081,750174],[Routes.ID,750160,750136],[Routes.ID,750160,750144]]
+	var ids:Array=[];var supply:Dictionary={"hazelnut":1200,"rainwater":1200}
+	for spec in source_specs:
+		var plan:=place(s,spec[0],spec[1],spec[2])
+		check(plan.ok,"Actual route plan "+str(spec)+": "+str(plan.get("reason","")))
+		if not plan.ok:return
+		var id:String=str(plan.instance.id)
+		ids.append(id)
+		if ids.size()==4:continue # keep one real unbuilt adjacent plan
+		check(s.command({"api":1,"action":"set_crew","instance_id":id,"workers":8},0).ok,"Assign real willing route work")
+		var d:Dictionary=s.construction.placement_definition(spec[0])
+		for stage in d.stages:
+			for res in stage.materials:supply[res]=int(supply.get(res,0))+int(stage.materials[res])
+	for res in supply:check(s.production.credit_external(res,int(supply[res]),"fixture:route-overlay:"+str(res)),"Finite explicit route fixture stock")
+	var before:=_state(s)
+	var planned:Dictionary=s.planning_coverage(center,"routes",0)
+	check(planned.ok and planned.sites.size()==4 and planned.summary.incomplete_or_unusable==4 and planned.summary.maintained_connected==0 and planned.summary.maintained_isolated==0,"Unfinished route plans never claim connectivity")
+	# The 100m road crosses three actual 40m cells, not just its center.
+	check(planned.cells[3*9+3].grade==1 and planned.cells[4*9+3].grade==1 and planned.cells[5*9+3].grade==1,"100m reserved route explicitly crosses all three cells")
+	check(_state(s)==before,"Initial route report read-only")
+	var day:=0
+	while day<15 and (not s.construction.is_operational(ids[0]) or not s.construction.is_operational(ids[1]) or not s.construction.is_operational(ids[2])):
+		day+=1;check(_advance(s,day),"Actual route calendar work")
+	check(s.construction.is_operational(ids[0]) and s.construction.is_operational(ids[1]) and s.construction.is_operational(ids[2]) and not s.construction.is_operational(ids[3]),"Three genuinely built routes, one unbuilt planned gap")
+	before=_state(s)
+	var built:Dictionary=s.planning_coverage(center,"routes",day)
+	check(built.ok and built.summary.maintained_connected==2 and built.summary.maintained_isolated==1 and built.summary.incomplete_or_unusable==1,"Actual maintained edge connectivity versus isolated/unbuilt routes")
+	check(built.cells[3*9+3].grade==3 and built.cells[4*9+3].grade==3 and built.cells[5*9+3].grade==3,"All three cells show true completed continuous route")
+	check(built.cells[4*9+5].grade==2 and built.cells[5*9+5].grade==1,"Isolated completed segment and adjacent unfinished gap distinguished")
+	check(built.cells[0].grade==0 and built.cells[0].sites==0,"Uncovered land never falsely marked")
+	for row in built.sites:
+		var actual:Dictionary=s.construction.path_connectivity(row.id)
+		check(row.maintained_neighbors==actual.maintained_neighbors.size() and row.tiles==s.construction.get_instance(row.id).tiles,"Reported geometry and local adjacency match actual owner")
+	# A connected neighbor just outside the 400m display radius still
+	# contributes to the actual topology instead of becoming falsely isolated.
+	var boundary_point:Array=w.from_global_meters(750080.5,749730)
+	var boundary:Dictionary=s.planning_coverage(boundary_point,"routes",day)
+	check(boundary.ok and boundary.sites.size()==1 and boundary.sites[0].id==ids[0] and boundary.sites[0].maintained_neighbors==1 and boundary.summary.maintained_connected==1,"Maintained neighbor outside bounded display radius remains authoritative")
+	check(s.construction.planning_route_adjacency(center[0],center[1],[ids[0],ids[0]]).is_empty(),"Malformed duplicate local query rejected")
+	check(_state(s)==before and s.production.audit().valid,"Completed-route report does not mutate paid stages or inventory")
+	var canceled:Dictionary=s.command({"api":1,"action":"cancel","instance_id":ids[3]},day)
+	check(canceled.ok,"Cancel actual unbuilt route through ordinary owner")
+	var final_report:Dictionary=s.planning_coverage(center,"routes",day)
+	check(final_report.ok and final_report.sites.size()==3 and final_report.summary.incomplete_or_unusable==0 and final_report.cells[5*9+5].grade==0,"Cancelled route disappears from geometry and summary")
+	print("CITY_ROUTE_COVERAGE_EVIDENCE day=",day," summary=",JSON.stringify(final_report.summary)," state=",_state(s))
+	# Real repair interrupts operational link rather than pretending access.
+	if int(s.construction.get_instance(ids[1]).condition)==Owner.MAX_CONDITION:
+		day+=1;check(_advance(s,day),"Allow ordinary route wear before repair")
+	check(s.command({"api":1,"action":"repair","instance_id":ids[1]},day).ok,"Ordinary worn connected path enters repair")
+	var repair_report:Dictionary=s.planning_coverage(center,"routes",day)
+	check(repair_report.ok and repair_report.summary.maintained_connected==0 and repair_report.summary.maintained_isolated==2 and repair_report.summary.incomplete_or_unusable==1,"Repair breaks maintained connection without deleting paid segment")
+	check(repair_report.cells[4*9+3].grade==2 and repair_report.cells[5*9+3].grade==1,"Most urgent red repairing segment wins shared cell; adjacent route is isolated")
+	# Dense ordinary plans exercise actual 128-row display cap and bounded
+	# local adjacency without constructing or traversing a global graph.
+	for i in range(130):
+		check(place(s,Routes.ID,750600+(i%10)*4,750600+floori(float(i)/10)*10).ok,"Real bounded dense route plan")
+	var dense_center:Array=w.from_global_meters(750620,750660)
+	before=_state(s);var timings:Array[int]=[];var dense:Dictionary={}
+	for i in 5:
+		var start:=Time.get_ticks_usec();dense=s.planning_coverage(dense_center,"routes",day);timings.append(Time.get_ticks_usec()-start)
+		check(dense.ok and dense.truncated and dense.site_count==130 and dense.sites.size()==128 and dense.cells.size()==81 and dense.summary.incomplete_or_unusable==128,"Dense current route inspection explicitly bounded to nearest 128")
+	check(_state(s)==before,"Repeated dense network inspection read-only")
+	timings.sort();print("CITY_ROUTE_COVERAGE_BOUNDED_HOST routes=130 displayed=128 cells=81 samples=5 median_us=",timings[2]," max_us=",timings.back())
 
 func _positive_coverage_tests()->void:
 	var w:=FlatWorld.new();check(w.configure_virtual(20261231),"Service evidence fixture world")
@@ -281,7 +360,7 @@ func run()->void:
 	check(JSON.stringify(restored.snapshot(),"",true,true)==JSON.stringify(s.construction.snapshot(),"",true,true),"All pasted tile IDs and receipts round-trip identically")
 	# Four overlay layers from the same owner; no staff/stock may be invented.
 	before=_state(s)
-	for mode in ["water","hygiene","services","bottlenecks"]:
+	for mode in ["water","hygiene","services","bottlenecks","routes"]:
 		var data:Dictionary=s.planning_coverage(w.from_global_meters(750120,750120),mode,0)
 		check(data.ok and data.cells.size()==81 and data.grid_size==9 and data.cell_m==40,"Bounded on-demand planning grid: "+mode)
 		if not data.ok:continue
@@ -313,6 +392,7 @@ func run()->void:
 	panel.queue_free();await process_frame
 	_paid_and_plot_tests()
 	_positive_coverage_tests()
+	_route_coverage_test()
 	_hygiene_coverage_test()
 	_bounded_capacity_test()
 	print("CITY_BLUEPRINT_PLANNING_QA checks=%d failures=%d plans=%d state_hash=%s"%[checks,failures,s.construction.instance_count(),_state(s)])

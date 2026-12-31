@@ -29,6 +29,7 @@ const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
+const PaidKiln=preload("res://game/scripts/city_paid_kiln.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
@@ -573,6 +574,12 @@ func assess(definition_id:String,lat:float,lon:float,day:int,techs:Array=[],era:
 
 # Public placement never accepts an exclusion. Only the in-place appearance
 # transaction can bypass collision with its *own* identical reserved plot.
+## Presentation-only metrics copied from the same authoritative site survey.
+## Null means unavailable; never publish INF/NaN or imply a measured zero.
+func _survey_number(value:Variant,minimum:float=-INF,maximum:float=INF)->Variant:
+	if not (value is int or value is float) or not is_finite(float(value)) or float(value)<minimum or float(value)>maximum:return null
+	return float(value)
+
 func _assess_excluding(definition_id:String,lat:float,lon:float,day:int,techs:Array,era:String,orientation_deg:Variant,material_plan:String,ignored_instance_id:String,plot_width:Variant=0,plot_depth:Variant=0)->Dictionary:
 	if not valid_orientation(orientation_deg):return _result(false,"invalid_orientation",{"result":"prohibited","blockers":["invalid_orientation"]})
 	if not _defs.has(definition_id) or _world==null or not _coord_valid(lat,lon) or day<0 or day>SAFE_NUMBER:
@@ -663,6 +670,10 @@ func _assess_excluding(definition_id:String,lat:float,lon:float,day:int,techs:Ar
 			blockers.append("reserved relocation destination "+str(k));break
 	var decision:="prohibited" if not blockers.is_empty() else "conditional" if not cautions.is_empty() else "suitable"
 	var result:Dictionary={"result":decision,"blockers":blockers,"cautions":cautions,"slope_degrees":float(site.get("slope_degrees",0)),"submerged":bool(site.get("submerged",false)),"material_shortage":_missing(first_materials),"height_m":float(sample.get("height",0.0)),"soil":str(site.get("soil","unknown")),"landform":str(site.get("landform","terrain")),"site_rule":d.site_rule,"orientation_deg":int(orientation_deg),"site_width_m":float(dims[0]),"site_depth_m":float(dims[1])}
+	# The existing placement verdict remains authoritative. These are exact
+	# survey inputs, not a new placement heuristic or a promise of water supply.
+	var surveyed_moisture:Variant=site.get("max_moisture",sample.get("soil_moisture",sample.get("moisture")))
+	result["site_survey"]={"width_m":float(dims[0]),"depth_m":float(dims[1]),"area_m2":float(dims[0])*float(dims[1]),"tile_count":int(tile.width)*int(tile.depth) if not tile.is_empty() else null,"slope_deg":_survey_number(site.get("slope_degrees"),0.0,90.0),"slope_limit_deg":float(d.max_slope_deg),"elevation_m":_survey_number(sample.get("height")),"freshwater_distance_m":_survey_number(site.get("water_distance_m"),0.0),"ground_moisture_index":_survey_number(surveyed_moisture,0.0,1.0),"surface_water_crossing":site.get("submerged") if site.get("submerged") is bool else null,"site_rule":str(d.site_rule)}
 	if effects.speed_pct>0 or effects.material_pct>0:
 		result["construction_efficiency"]=effects
 		result["stage_materials"]=first_materials.duplicate(true)
@@ -854,6 +865,35 @@ func planning_sites(lat:float,lon:float,radius:float,ids:Array,unfinished:bool=f
 		var r:Dictionary=_records[pair[1]]
 		rows.append({"id":str(r.id),"definition_id":str(r.definition_id),"name":str(_defs[r.definition_id].name),"lat":float(r.lat),"lon":float(r.lon),"status":str(r.status),"crew":int(r.crew),"operational":is_operational(r.id)})
 	return {"rows":rows,"truncated":count>128,"total":count}
+
+## On-demand exact maintained adjacency for the local route planning layer.
+## A single local broad phase covers 400m selected centers plus the longest
+## possible touching pair (100m total half-length); no component traversal.
+func planning_route_adjacency(lat:float,lon:float,ids:Array)->Dictionary:
+	if not tile_placement_enabled() or not _coord_valid(lat,lon) or ids.size()>128:return {}
+	var selected:Dictionary={}
+	for id in ids:
+		if not id is String or selected.has(id) or not _records.has(id):return {}
+		var row:Dictionary=_records[id]
+		if not Footpath.is_route(str(row.definition_id)) or row.status=="cancelled" or not Tiles.valid_rectangle(row.get("tiles",{})) or _world.distance_m(lat,lon,row.lat,row.lon)>400.0:return {}
+		selected[id]=0
+	var maintained:Array=[]
+	for bucket in _local_center_buckets(lat,lon):
+		for id in bucket:
+			var row:Dictionary=_records[id]
+			if not Footpath.is_route(str(row.definition_id)) or not is_operational(str(id)) or _world.distance_m(lat,lon,row.lat,row.lon)>520.0:continue
+			if not Tiles.valid_rectangle(row.get("tiles",{})):return {}
+			maintained.append(row)
+	for id in selected:
+		var row:Dictionary=_records[id];var a:Dictionary=row.tiles
+		for other in maintained:
+			if str(other.id)==id:continue
+			var b:Dictionary=other.tiles
+			# Integer-metre footprints cannot touch across a positive gap <=20cm.
+			# Cheap inclusive AABB rejection leaves exact owner geometry as witness.
+			if a.x+a.width<b.x or b.x+b.width<a.x or a.z+a.depth<b.z or b.z+b.depth<a.z:continue
+			if _paths_touch(row,other):selected[id]=int(selected[id])+1
+	return selected
 
 ## Explicit clipboard capture (not a periodic render query). Only compact,
 ## current tile geometry is returned; records with partial footprint or
@@ -1781,7 +1821,9 @@ func restore(data:Dictionary)->bool:
 	var demolition_ids:Dictionary={}
 	var external:Dictionary={}
 	if _stock.has_method("snapshot"):
-		var stock_state:Dictionary=_stock.snapshot()
+		# All demolition credits remain visible to the orphan check, without
+		# marshalling unrelated lifetime receipts, jobs and reservations.
+		var stock_state:Dictionary=_stock.validation_external_snapshot("demolition:") if _stock.has_method("validation_external_snapshot") else _stock.snapshot()
 		external=stock_state.get("external",{})
 	for r in records.values():
 		if r.has("construction_upgrade") and not str(r.construction_upgrade.training_source).is_empty():
@@ -1812,7 +1854,7 @@ func restore(data:Dictionary)->bool:
 				var inst:=str(job.get("station_instance",""))
 				if not records.has(inst) or Industry.station(str(records[inst].definition_id))!=str(job.get("station_type","")) or not Industry.supports_recipe(str(records[inst].definition_id),str(job.get("recipe_id",""))) or records[inst].status not in ["complete","repairing"]:return false
 				var blockers:Array=_defs[records[inst].definition_id].get("operation_blockers",[])
-				if not blockers.is_empty():
+				if not blockers.is_empty() and not PaidKiln.accepts(_defs[records[inst].definition_id],_stock.catalog.recipe(str(job.get("recipe_id",""))),tile_placement_enabled()):
 					var utility=_water_provider()
 					if utility==null or records[inst].definition_id!="BLD-000100" or blockers!=["Process water and cloth washing are not yet simulated"] or not utility.can_restore_felt(job):return false
 			if str(job.get("status","")) in ["running","blocked_output"]:used_crew+=int(job.get("workers",0))
@@ -1864,7 +1906,7 @@ func restore(data:Dictionary)->bool:
 	for receipt in expected:
 		if not _reserved(receipt,expected[receipt].requirements,expected[receipt].status):return false
 	if _stock.has_method("reservations_snapshot"):
-		var all_receipt_ids:Array=_stock.validation_reservation_ids() if _stock.has_method("validation_reservation_ids") else _stock.reservations_snapshot().keys()
+		var all_receipt_ids:Array=_stock.validation_reservation_ids_matching("build:") if _stock.has_method("validation_reservation_ids_matching") else (_stock.validation_reservation_ids() if _stock.has_method("validation_reservation_ids") else _stock.reservations_snapshot().keys())
 		for receipt in all_receipt_ids:
 			if str(receipt).begins_with("build:") and not expected.has(receipt):return false
 	var restored_priorities:Dictionary={}
@@ -1990,7 +2032,7 @@ func recipe_quote(instance_id:String,recipe_id:String,techs:Array,era:String,wor
 	# Structural condition is not proof that powered/cold/clean process services exist.
 	var operational_blockers:Array=_defs[_records[instance_id].definition_id].get("operation_blockers",[])
 	var service:Dictionary={}
-	if not operational_blockers.is_empty():
+	if not operational_blockers.is_empty() and not PaidKiln.accepts(_defs[_records[instance_id].definition_id],_stock.catalog.recipe(recipe_id),tile_placement_enabled()):
 		var utility=_water_provider()
 		if utility==null or not utility.exact_felt_type(instance_id,recipe_id,operational_blockers):return {"ready":false,"reasons":operational_blockers.duplicate(),"missing":{}}
 		service=utility.quote_felt(instance_id)

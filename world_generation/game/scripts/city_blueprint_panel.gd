@@ -69,7 +69,7 @@ func _build()->void:
 	var overlay_scroll:=ScrollContainer.new();overlay_scroll.name="Local overlays";overlay_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;tabs.add_child(overlay_scroll)
 	var overlay:=VBoxContainer.new();overlay.size_flags_horizontal=Control.SIZE_EXPAND_FILL;overlay_scroll.add_child(overlay)
 	_overlay_mode=OptionButton.new();_overlay_mode.name="PlanningLayer";_overlay_mode.custom_minimum_size.y=48
-	for label in ["Raw-water proximity","Hygiene / comfort","Service sites","Construction bottlenecks"]:_overlay_mode.add_item(label)
+	for label in ["Raw-water proximity","Hygiene / comfort","Service sites","Construction bottlenecks","Road & path network"]:_overlay_mode.add_item(label)
 	_overlay_mode.item_selected.connect(func(_i):_refresh_overlay());overlay.add_child(_overlay_mode)
 	_overlay_refresh=_button(overlay,"Inspect current camera area","PlanningOverlayRefresh",_refresh_overlay)
 	var grid_wrap:=CenterContainer.new();overlay.add_child(grid_wrap)
@@ -198,12 +198,15 @@ func _refresh_overlay()->void:
 	for i in _overlay_cells.size():
 		var cell:Dictionary=data.cells[i];_overlay_cells[i].color=Color("#292f36") if cell.outside else palette[clampi(int(cell.grade),0,3)]
 	var legend:="Gray: none · red: not operational · amber: no daily evidence · green: stock/staff/visits" if mode!="bottlenecks" else "Gray: none · green: active · amber: crew/repair delay · red: missing material"
+	if mode=="routes":legend="Gray: no route · red: unusable or unfinished · amber: isolated · green: connected"
 	var lines:Array[String]=["Day %d · 9 × 9 cells, 40m each · %d nearby sites"%[day,int(data.site_count)],"Center cell = camera. "+legend,str(data.scope),str(data.reason)]
 	for key in data.summary:
 		if data.summary[key] is Array:
 			for row in data.summary[key]:lines.append("%s: missing %d now, %d total"%[row.id,row.missing_now,row.missing_total])
 		else:lines.append("%s: %s"%[str(key).replace("_"," "),str(data.summary[key])])
-	for row in data.sites.slice(0,12):lines.append("%s • %s%s"%[row.name,row.status," · "+str(row.blocker) if not str(row.get("blocker","")).is_empty() else ""])
+	for row in data.sites.slice(0,12):
+		var detail:=" · %d maintained adjacent"%int(row.maintained_neighbors) if mode=="routes" else " · "+str(row.blocker) if not str(row.get("blocker","")).is_empty() else ""
+		lines.append("%s • %s%s"%[row.name,row.status,detail])
 	_overlay_summary.text="\n".join(lines)
 	coverage_changed.emit(data.duplicate(true))
 func _process(delta:float)->void:

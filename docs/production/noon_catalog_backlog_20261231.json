@@ -1,20 +1,20 @@
 {
   "counts": {
     "buildings": {
-      "playable": 817,
-      "reference_only": 1543
+      "playable": 819,
+      "reference_only": 1541
     },
     "recipes": {
-      "playable": 748,
-      "reference_only": 100
+      "playable": 751,
+      "reference_only": 97
     },
     "research": {
       "playable": 87,
       "reference_only": 6
     },
     "resources": {
-      "playable": 854,
-      "reference_only": 1727
+      "playable": 857,
+      "reference_only": 1724
     },
     "technology_tokens": {
       "playable": 29,
@@ -22,7 +22,7 @@
     }
   },
   "gap_plans": 51,
-  "manifest_sha256": "efa5104951dc41e0931c5b75f0c253e618c2c6605206b2ed6dd7b8e3a5adc596",
+  "manifest_sha256": "a49f4d4dba3df6ab520279f9d84ea7df9c94795e055626dd583b1535988151a9",
   "missing_material_counts": {
     "aluminum_ingot": 2,
     "cast_bronze": 3,
@@ -35,7 +35,7 @@
   "previous_gap_plans": 93,
   "schema": 1,
   "scope": "Exact current V2 compiler, conditional playable effects are not full input attainability. Does not include physical Android measurements.",
-  "source_chain_witness_count": 617,
+  "source_chain_witness_count": 620,
   "unwitnessed_playable_plans": {
     "BLD-000114": [
       "wrought_iron"

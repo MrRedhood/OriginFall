@@ -108,6 +108,10 @@ var _research_filter:OptionButton
 var _research_category:="All"
 var _research_branch:=""
 var _research_branch_filter:OptionButton
+var _research_status_filter:OptionButton
+var _research_status:="all"
+var _research_calendar_busy:=false
+const RESEARCH_STATUS_LABELS:={"all":"All status","ready":"Ready","locked":"Locked","researched":"Done","reference":"Reference"}
 var _research_search:LineEdit
 var _research_prev:Button
 var _research_next:Button
@@ -123,6 +127,9 @@ var _research_selection:=""
 var _research_message:=""
 var _research_signature:=""
 var _workforce_provider:Callable
+var _staffing_provider:Callable
+var _workforce_report_button:Button
+var _workforce_report_mode:=false
 var _workforce_button:Button
 var _planning_button:Button
 var _workforce_dialog:Control
@@ -134,11 +141,14 @@ var _workforce_role:="All"
 var _workforce_signature:=""
 var _finance_provider:Callable
 var _finance_dispatch:Callable
+var _finance_reserve_dispatch:Callable
 var _finance_button:Button
 var _finance_dialog:Control
 var _finance_detail:RichTextLabel
 var _finance_tax:SpinBox
 var _finance_apply:Button
+var _finance_reserve_days:SpinBox
+var _finance_reserve_apply:Button
 var _finance_feedback:Label
 var _journal_provider:Callable
 var _journal_dispatch:Callable
@@ -338,6 +348,9 @@ func configure_city_research(provider:Callable,dispatch:Callable)->void:
 	_research_branch_filter=OptionButton.new();_research_branch_filter.fit_to_longest_item=false;_research_branch_filter.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;_research_branch_filter.custom_minimum_size.y=36;_research_branch_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;filters.add_child(_research_branch_filter)
 	_research_branch_filter.item_selected.connect(func(i):
 		_research_branch=str(_research_branch_filter.get_item_metadata(i));_research_offset=0;_research_signature="";_refresh_research())
+	_research_status_filter=OptionButton.new();_research_status_filter.fit_to_longest_item=false;_research_status_filter.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;_research_status_filter.custom_minimum_size.y=36;_research_status_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;filters.add_child(_research_status_filter)
+	_research_status_filter.item_selected.connect(func(i):
+		_research_status=str(_research_status_filter.get_item_metadata(i));_research_offset=0;_research_signature="";_refresh_research())
 	var search_row:=HBoxContainer.new();column.add_child(search_row)
 	_research_search=LineEdit.new();_research_search.placeholder_text="Find technology or building";_research_search.max_length=128;_research_search.custom_minimum_size=Vector2(100,34);_research_search.size_flags_horizontal=Control.SIZE_EXPAND_FILL;search_row.add_child(_research_search)
 	_research_search.text_changed.connect(func(_value):_research_offset=0;_research_signature="")
@@ -373,7 +386,13 @@ func _catalog_summary(state:Dictionary)->String:
 
 func _refresh_research()->void:
 	if not is_instance_valid(_research_dialog) or not _research_dialog.visible or not _research_provider.is_valid():return
-	var state:Dictionary=_research_provider.call(_research_category,_research_offset,RESEARCH_PAGE_SIZE,_research_search.text,_research_branch)
+	var state:Dictionary=_research_provider.call(_research_category,_research_offset,RESEARCH_PAGE_SIZE,_research_search.text,_research_branch,_research_status)
+	# A researched row can leave the Ready page immediately. Return to the
+	# last actual page instead of showing a stale empty page after purchase.
+	var available_total:=int(state.get("total",0))
+	if _research_offset>0 and _research_offset>=available_total:
+		_research_offset=maxi(0,floori(float(available_total-1)/float(RESEARCH_PAGE_SIZE))*RESEARCH_PAGE_SIZE)
+		state=_research_provider.call(_research_category,_research_offset,RESEARCH_PAGE_SIZE,_research_search.text,_research_branch,_research_status)
 	var signature:=JSON.stringify(state)
 	if signature==_research_signature:return
 	_research_signature=signature
@@ -397,6 +416,15 @@ func _refresh_research()->void:
 		_research_branch_filter.set_item_metadata(index,str(branch.id))
 		if str(branch.id)==_research_branch:_research_branch_filter.select(index);branch_found=true
 	if not branch_found:_research_branch="";_research_branch_filter.select(0)
+	_research_calendar_busy=bool(state.get("calendar_busy",false))
+	var counts:Dictionary=state.get("status_counts",{})
+	_research_status_filter.clear()
+	for id in RESEARCH_STATUS_LABELS:
+		_research_status_filter.add_item(str(RESEARCH_STATUS_LABELS[id])+" ("+str(counts.get(id,0))+")")
+		var option:=_research_status_filter.item_count-1
+		_research_status_filter.set_item_metadata(option,id)
+		if id==_research_status:_research_status_filter.select(option)
+	_research_status_filter.tooltip_text="Filter the actual catalog by current points, prerequisites and era"
 	_research_rows=state.get("nodes",[])
 	_research_next_offset=int(state.get("next_offset",-1));var total:=int(state.get("total",0))
 	_research_page.text="%d–%d/%d"%[mini(_research_offset+1,total),mini(_research_offset+_research_rows.size(),total),total]
@@ -411,6 +439,7 @@ func _refresh_research()->void:
 		if row.id==_research_selection:index=i
 	if index<0 and not _research_rows.is_empty():index=0
 	if index>=0:_research_list.select(index);_research_selection=_research_rows[index].id
+	else:_research_selection=""
 	_describe_research()
 
 func _describe_research()->void:
@@ -420,6 +449,7 @@ func _describe_research()->void:
 		if not row.get("requirements_left",[]).is_empty():
 			lines.append("Still needed • "+", ".join(row.requirements_left))
 		elif row.ready:lines.append("Ready to research")
+		elif row.get("status")=="ready" and _research_calendar_busy:lines.append("Eligible • wait for completed simulation work")
 		elif not str(row.prerequisite).is_empty():lines.append("Prerequisite • "+str(row.prerequisite))
 		if row.unlocked:lines.append("Paid %d RP%s"%[int(row.get("paid_cost",row.cost))," (legacy cost retained)" if row.get("legacy_cost_preserved",false) else ""])
 		else:lines.append("Cost: %d RP"%int(row.cost))
@@ -445,10 +475,10 @@ func _describe_research()->void:
 		_research_unlock.disabled=not bool(row.ready)
 		_research_unlock.text="Researched" if row.unlocked else ("Reference only" if row.get("playability")=="reference_only" else "Spend %d points"%int(row.cost))
 		return
-	_research_info.text="No research families available\n"+_research_summary;_research_unlock.disabled=true
+	_research_info.text="No research families match this filter\n"+_research_summary;_research_unlock.disabled=true
 
-func configure_city_workforce(provider:Callable)->void:
-	_workforce_provider=provider
+func configure_city_workforce(provider:Callable,staffing_provider:Callable=Callable())->void:
+	_workforce_provider=provider;_staffing_provider=staffing_provider
 	_workforce_button=Button.new();_workforce_button.name="SettlementWorkforce";_workforce_button.text="Workers";_workforce_button.tooltip_text="Citizen jobs and workforce statistics"
 	_city_button(_workforce_button,Art.icon("People"),false);_city_dock_row.add_child(_workforce_button);_city_dock_row.move_child(_workforce_button,mini(3,_city_dock_row.get_child_count()-1))
 	_workforce_button.pressed.connect(_open_workforce)
@@ -462,6 +492,9 @@ func configure_city_workforce(provider:Callable)->void:
 	_close_control(_workforce_dialog,header)
 	_workforce_summary=Label.new();_workforce_summary.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;column.add_child(_workforce_summary)
 	var filters:=HBoxContainer.new();column.add_child(filters)
+	_workforce_report_button=Button.new();_workforce_report_button.name="WorkforceReport";_workforce_report_button.text="Staffing";_workforce_report_button.tooltip_text="View actual work requests and school capacity"
+	_workforce_report_button.custom_minimum_size=Vector2(_touch,_touch);_workforce_report_button.add_theme_font_size_override("font_size",_font);filters.add_child(_workforce_report_button)
+	_workforce_report_button.visible=_staffing_provider.is_valid();_workforce_report_button.pressed.connect(_toggle_staffing_report)
 	_workforce_search=LineEdit.new();_workforce_search.placeholder_text="Citizen name or profession";_workforce_search.max_length=96;_workforce_search.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_workforce_search.custom_minimum_size.y=38;filters.add_child(_workforce_search)
 	_workforce_search.text_changed.connect(func(_value):_workforce_signature="";_refresh_workforce())
 	_workforce_filter=OptionButton.new();_workforce_filter.custom_minimum_size=Vector2(100,38);filters.add_child(_workforce_filter)
@@ -473,20 +506,34 @@ func _open_workforce()->void:
 	if not is_instance_valid(_workforce_dialog):return
 	_popup(_workforce_dialog,Vector2(660,425));_workforce_signature="";_refresh_workforce()
 
+func _toggle_staffing_report()->void:
+	if not _staffing_provider.is_valid():return
+	_workforce_report_mode=not _workforce_report_mode
+	_workforce_report_button.text="Residents" if _workforce_report_mode else "Staffing"
+	_workforce_search.visible=not _workforce_report_mode
+	_workforce_filter.visible=not _workforce_report_mode
+	_workforce_signature="";_refresh_workforce();_queue_layout()
+
 func _refresh_workforce()->void:
 	if not is_instance_valid(_workforce_dialog) or not _workforce_dialog.visible or not _workforce_provider.is_valid():return
-	var state:Dictionary=_workforce_provider.call()
+	# The aggregate report is separately requested only when visible; do
+	# not materialize the resident/profile roster to display these totals.
+	var state:Dictionary=_staffing_provider.call() if _workforce_report_mode and _staffing_provider.is_valid() else _workforce_provider.call()
 	if state.is_empty():
+		_workforce_signature=""
 		_workforce_summary.text="Awaiting completed simulation day"
 		_workforce_detail.text="Citizen job data will refresh at the next completed simulation boundary."
 		return
-	var signature:=str(state.hash())+"|"+_workforce_role+"|"+_workforce_search.text
+	var signature:=str(state.hash())+"|"+str(_workforce_report_mode)+"|"+_workforce_role+"|"+_workforce_search.text
 	if signature==_workforce_signature:return
 	_workforce_signature=signature
 	_workforce_summary.text="Day %d · %d residents · %d available adults · %d recorded shifts"%[int(state.get("day",0)),int(state.get("population",0)),int(state.get("available",0)),int(state.get("worked",0))]
 	var crisis:Dictionary=state.get("crisis",{})
 	if int(crisis.get("ill",0))>0 or int(crisis.get("tax_strikers",0))>0:
 		_workforce_summary.text+=" · %d ill · %d tax strikes"%[int(crisis.get("ill",0)),int(crisis.get("tax_strikers",0))]
+	if _workforce_report_mode:
+		_refresh_staffing_report(state)
+		return
 	var counts:Dictionary=state.get("counts",{})
 	var options:Array=counts.keys();options.sort();options.push_front("All")
 	if _workforce_role not in options:_workforce_role="All"
@@ -513,8 +560,36 @@ func _refresh_workforce()->void:
 	if found==0:lines.append("No residents matching this filter.")
 	_workforce_detail.text="\n".join(lines)
 
-func configure_city_finance(provider:Callable,dispatch:Callable)->void:
-	_finance_provider=provider;_finance_dispatch=dispatch
+func _refresh_staffing_report(state:Dictionary)->void:
+	var lines:PackedStringArray=[
+		"CURRENT WORK REQUESTS",
+		"%d adults available · %d requested positions · %d unallocated request capacity"%[int(state.available),int(state.requested),int(state.unallocated_requests)],
+		"Willing adults may qualify for several professions; pools overlap. Recorded shifts are from the completed day, not a promise of future availability.",""]
+	var roles:Dictionary=state.get("roles",{})
+	for id in ["builder","craftsman"]:
+		var row:Dictionary=roles.get(id,{})
+		if row.is_empty():continue
+		lines.append("%s: %d requested · %d willing · %d recorded"%[str(row.label),int(row.requested),int(row.willing),int(row.recorded)])
+		if int(row.minimum_shortfall)>0:lines.append("  At least %d requested positions lack a willing adult."%int(row.minimum_shortfall))
+	lines.append("");lines.append("OTHER VOLUNTARY PROFESSIONS · willing / recorded")
+	for role in roles:
+		if role in ["builder","craftsman"]:continue
+		var row:Dictionary=roles[role]
+		lines.append("%s: %d / %d"%[str(row.label),int(row.willing),int(row.recorded)])
+	var schools:Dictionary=state.get("schools",{})
+	lines.append("");lines.append("EDUCATION · next eligible day %d"%int(schools.get("eligible_day",0)))
+	lines.append("Current researched operational capacity, before staffing. Attending and teachers are actual completed-day receipts. Adult students and specialist mentors still need available labor.")
+	for tier in ["starter","elementary","high","university"]:
+		var row:Dictionary=schools.get("tiers",{}).get(tier,{})
+		if row.is_empty():continue
+		lines.append("%s: %d campuses · %d seats · %d eligible learners"%[str(row.label),int(row.campuses),int(row.seats),int(row.eligible_next_day)])
+		lines.append("  %d teaching shifts · %d attended · %d lifetime graduates"%[int(row.staffed),int(row.attending),int(row.graduates)])
+		if int(row.minimum_seat_shortfall)>0:lines.append("  At least %d more seats to seat every eligible learner."%int(row.minimum_seat_shortfall))
+		elif int(row.eligible_next_day)>0 and int(row.staffed)==0:lines.append("  No teaching shift recorded last day.")
+	_workforce_detail.text="\n".join(lines)
+
+func configure_city_finance(provider:Callable,dispatch:Callable,reserve_dispatch:Callable=Callable())->void:
+	_finance_provider=provider;_finance_dispatch=dispatch;_finance_reserve_dispatch=reserve_dispatch
 	_finance_button=Button.new();_finance_button.name="OriginCoinFinance";_finance_button.text="OriginCoin";_finance_button.tooltip_text="Public OriginCoin and tax policy"
 	_city_button(_finance_button,Art.icon("Finance"),false);_city_dock_row.add_child(_finance_button);_city_dock_row.move_child(_finance_button,mini(2,_city_dock_row.get_child_count()-1))
 	_finance_button.pressed.connect(_open_finance)
@@ -534,6 +609,15 @@ func configure_city_finance(provider:Callable,dispatch:Callable)->void:
 		var r:Dictionary=_finance_dispatch.call(int(_finance_tax.value))
 		_finance_feedback.text=str(r.get("reason","Tax policy unavailable"));_refresh_finance())
 	_close_control(_finance_dialog,controls)
+	if reserve_dispatch.is_valid():
+		var reserve_row:=HBoxContainer.new();column.add_child(reserve_row)
+		var reserve_label:=Label.new();reserve_label.text="Retail reserve days";reserve_row.add_child(reserve_label)
+		_finance_reserve_days=SpinBox.new();_finance_reserve_days.name="FinanceRetailReserveDays";_finance_reserve_days.min_value=1;_finance_reserve_days.max_value=30;_finance_reserve_days.step=1;_finance_reserve_days.value=1;_finance_reserve_days.custom_minimum_size=Vector2(100,48);reserve_row.add_child(_finance_reserve_days)
+		_finance_reserve_apply=Button.new();_finance_reserve_apply.name="FinanceRetailReserveApply";_finance_reserve_apply.text="Apply reserve";_finance_reserve_apply.custom_minimum_size=Vector2(96,48);reserve_row.add_child(_finance_reserve_apply)
+		_finance_reserve_apply.pressed.connect(func():
+			if not _finance_reserve_dispatch.is_valid() or _finance_reserve_apply.disabled:return
+			var r:Dictionary=_finance_reserve_dispatch.call(int(_finance_reserve_days.value))
+			_finance_feedback.text=str(r.get("reason","Retail policy unavailable"));_refresh_finance())
 	_finance_feedback=Label.new();_finance_feedback.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;column.add_child(_finance_feedback)
 	_finance_button.visible=not _choosing_camp;_queue_layout()
 
@@ -541,6 +625,7 @@ func _open_finance()->void:
 	if not is_instance_valid(_finance_dialog):return
 	var state:Dictionary=_finance_provider.call() if _finance_provider.is_valid() else {}
 	_finance_tax.value=int(state.get("tax_rate",0));_finance_feedback.text=""
+	if is_instance_valid(_finance_reserve_days):_finance_reserve_days.value=int(state.get("retail_reserve",{}).get("days",1))
 	_popup(_finance_dialog,Vector2(560,330));_refresh_finance()
 
 func _refresh_finance()->void:
@@ -548,12 +633,18 @@ func _refresh_finance()->void:
 	var state:Dictionary=_finance_provider.call()
 	var active:bool=state.get("active",false)
 	_finance_tax.editable=active and bool(state.get("ready",false));_finance_apply.disabled=not _finance_tax.editable
+	var retail:Dictionary=state.get("retail_reserve",{})
+	if is_instance_valid(_finance_reserve_days):
+		_finance_reserve_days.editable=active and bool(state.get("ready",false)) and not retail.is_empty()
+		_finance_reserve_apply.disabled=not _finance_reserve_days.editable
 	if not active:
 		_finance_detail.text="Resource economy · currency not invented.\nBuildings and survival require actual materials. Research Cloth currency first, then metal coins, paper notes and digital OriginCoin in order."
 		return
 	var today:Dictionary=state.get("last_totals",{})
 	_finance_detail.text="OriginCoin · %s\nPublic construction budget: %d\nWage reserve: %d · Personal wallets: %d\nCurrent tax: %d%% · Lifetime tax collected: %d\nLatest wages: %d · Paid living expenses: %d\nMean wellbeing: %.1f / 100\nHigher taxes lower happiness. Income taxes fund new blueprints and regional freight; materials and labor are still required."%[str(state.get("stage","")),int(state.get("public_balance",0)),int(state.get("treasury",0)),int(state.get("private_total",0)),int(state.get("tax_rate",0)),int(state.get("tax_collected",0)),int(today.get("wages_paid",0)),int(today.get("living_cost_paid",0)),float(state.get("wellbeing",0.0))]
 	if int(state.get("freight_spent",0))>0:_finance_detail.text+="\nLifetime regional freight charges: %d OriginCoin (public to communal treasury)."%int(state.freight_spent)
+	if not retail.is_empty():
+		_finance_detail.text+="\nOptional retail protects %d game days of food (%d ration units); %d available, %d surplus. Only optional retail waits; survival rations can still be used."%[int(retail.days),int(retail.target),int(retail.available),int(retail.surplus)]
 
 # Optional city planning controls use the existing scrollable dock and
 # physical touch budget. Only the actual planning owner binds this action.
@@ -1002,6 +1093,9 @@ func _fit_modal(dialog:Control)->void:
 	var preferred:Vector2=_modal_sizes.get(dialog,Vector2(570,310))
 	var safe:=Geometry.safe_edges(_root,Vector4(12,8,12,8))
 	var available:=Vector2(_root.size.x-safe.x-safe.z,_root.size.y-safe.y-safe.w)
+	if dialog==_finance_dialog and is_instance_valid(_finance_reserve_days):
+		_finance_reserve_days.custom_minimum_size.y=_touch
+		_finance_reserve_apply.custom_minimum_size.y=_touch
 	if dialog==_research_dialog:
 		# Small phones need room for accessible filter rows, result list,
 		# unlock and close. Prefer a compact drawer on normal wide screens.
@@ -1057,6 +1151,9 @@ func _physical_style()->void:
 	var style_key:=Vector3(_touch,_font,_small_font)
 	if _last_style_key.is_equal_approx(style_key):return
 	_last_style_key=style_key
+	if is_instance_valid(_workforce_report_button):
+		_workforce_report_button.custom_minimum_size=Vector2(_touch,_touch)
+		_workforce_report_button.add_theme_font_size_override("font_size",_font)
 	var all:Array=[_map_button,_status_button,_menu,_advance_button,_world_button,_speed_picker,_pause_button,_needs_button,_economy_button]
 	all.append_array(_city_categories);all.append_array(_journal_choices);all.append_array(_journal_alert_buttons.values());all.append_array(_stock_group_buttons.values());all.append_array(_actions);all.append_array(_calendar_buttons);all.append_array(_world_buttons);all.append_array(_dialog_close_buttons)
 	for control in all:
@@ -1066,10 +1163,10 @@ func _physical_style()->void:
 			control.add_theme_font_size_override("font_size",_font)
 			if control is Button:control.add_theme_constant_override("icon_max_width",clampi(roundi(18.0/scale),18,30))
 	if is_instance_valid(_research_list):
-		for control in [_research_filter,_research_branch_filter,_research_search,_research_prev,_research_next,_research_unlock]:
+		for control in [_research_filter,_research_branch_filter,_research_status_filter,_research_search,_research_prev,_research_next,_research_unlock]:
 			control.custom_minimum_size=Vector2(maxf(100.0 if control==_research_search else 0.0,_touch),_touch)
 			control.add_theme_font_size_override("font_size",_font)
-		for filter in [_research_filter,_research_branch_filter]:
+		for filter in [_research_filter,_research_branch_filter,_research_status_filter]:
 			filter.get_popup().add_theme_font_size_override("font_size",_font)
 			filter.get_popup().add_theme_constant_override("v_separation",maxi(8,roundi(_touch-float(_font)*1.3)))
 		_research_list.add_theme_font_size_override("font_size",_font)

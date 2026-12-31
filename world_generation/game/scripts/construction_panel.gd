@@ -173,6 +173,13 @@ var _livestock_triage:Button
 var _livestock_triage_enabled:=false
 var _livestock_staples:Button
 var _livestock_staples_enabled:=false
+var _livestock_keeper_box:VBoxContainer
+var _livestock_keeper_picker:OptionButton
+var _livestock_keeper_apply:Button
+var _livestock_keeper_provider:Callable
+var _livestock_keeper_rows:Array=[]
+var _livestock_keeper_pen:=""
+var _livestock_keeper_current:=""
 var _basket_poll_elapsed:=0.0
 var _basket_poll_key:Array=[]
 var _raw_water_panel
@@ -227,8 +234,8 @@ func bind(authority,production,context_provider:Callable,command_dispatch:Callab
 		if _route_strip_panel!=null:_route_strip_panel.clear(false)
 		_material_definition="";_current_material_plan=MaterialPlans.STANDARD
 		_supply_id=""
-		_density_quote_provider=Callable();_clear_density_review()
-		_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1
+		_density_quote_provider=Callable();_clear_density_review();_livestock_keeper_provider=Callable()
+		_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1;_livestock_keeper_pen="";_livestock_keeper_current=""
 		_playability_cache.clear();_playable_count=0
 		_all_defs=[];_definitions_scope=-1
 	_authority=authority;_production=production;_context=context_provider;_production_view=production_view
@@ -259,7 +266,7 @@ func _reject_binding()->bool:
 	_supply_id="";_supply_rows=[]
 	if is_instance_valid(_supply_box):
 		_supply_box.hide();_supply_picker.clear();_supply_detail.text="";_supply_summary.text="";_supply_guide.disabled=true
-	_authority=null;_production=null;_production_view=null;_context=Callable();_dispatch=Callable();_binding_revision=-1
+	_authority=null;_production=null;_production_view=null;_context=Callable();_dispatch=Callable();_binding_revision=-1;_livestock_keeper_provider=Callable()
 	_defs=[];_all_defs=[];_definitions_scope=-1;_playability_cache.clear();_playable_count=0;_instances=[];_recipes=[];_jobs=[];_stock_rows=[];_clearance_rows=[]
 	_current_def="";_current_instance="";_current_recipe="";_current_job="";_material_definition="";_current_material_plan=MaterialPlans.STANDARD;_material_rows=[];_selected_stock_id="";_selected_clearance="";_site_boundary_wait=false
 	_forget_review();_preview_cancelled=false
@@ -285,7 +292,7 @@ func _reject_binding()->bool:
 	if _quota_panel!=null:_quota_panel.hide()
 	if _basket_panel!=null:_basket_panel.update_view({})
 	if _livestock_breeding_box!=null:_livestock_breeding_box.hide()
-	_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1
+	_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1;_livestock_keeper_pen="";_livestock_keeper_current=""
 	_message.text=_last_message;_message.add_theme_color_override("font_color",(UITheme.CITY_WARN if _city_style else UITheme.WARNING))
 	site_preview_changed.emit({})
 	return false
@@ -447,6 +454,16 @@ func _build_ui()->void:
 		if not _guard_binding() or _livestock_staples.disabled or _livestock_draft_instance!=_current_instance:return
 		_send({"action":"set_livestock_protect_staples","instance_id":_current_instance,"enabled":not _livestock_staples_enabled}))
 	_livestock_staples.name="LivestockProtectStaples";_livestock_staples.custom_minimum_size.y=48
+	_livestock_keeper_box=VBoxContainer.new();_livestock_breeding_box.add_child(_livestock_keeper_box);_livestock_keeper_box.hide()
+	_heading(_livestock_keeper_box,"Preferred keeper")
+	var keeper_help:=Label.new();keeper_help.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;keeper_help.text="Request a named willing idle adult for this pen. Their other jobs, availability and refusal come first. If unavailable, automatic staffing resumes. A willing preferred keeper is reserved for their pen before filling other pens.";_livestock_keeper_box.add_child(keeper_help)
+	_livestock_keeper_picker=OptionButton.new();_livestock_keeper_picker.name="LivestockKeeperPicker";_livestock_keeper_picker.custom_minimum_size.y=48;_livestock_keeper_box.add_child(_livestock_keeper_picker)
+	_livestock_keeper_apply=_button(_livestock_keeper_box,"Apply keeper preference",func():
+		if not _guard_binding() or _livestock_keeper_apply.disabled or _livestock_keeper_pen!=_current_instance:return
+		var chosen:int=_livestock_keeper_picker.selected
+		if chosen<0 or chosen>=_livestock_keeper_rows.size():return
+		_send({"action":"set_livestock_preferred_keeper","instance_id":_current_instance,"keeper_id":str(_livestock_keeper_rows[chosen].id)}))
+	_livestock_keeper_apply.name="LivestockKeeperApply";_livestock_keeper_apply.custom_minimum_size.y=48
 	_basket_panel=BasketPanel.new();col.add_child(_basket_panel);_basket_panel.configure(_send)
 	_haul_button=_button(col,"Open local logistics",func():
 		if _guard_binding() and not _current_instance.is_empty() and HaulCatalog.has(str(_authority.get_instance(_current_instance).get("definition_id",""))):haul_requested.emit(_current_instance))
@@ -572,7 +589,7 @@ func set_mobile_touch_style(height:float,font:int)->void:
 		_livestock_apply.custom_minimum_size.y=maxf(height,48.0)
 		_livestock_apply.add_theme_font_size_override("font_size",font)
 	if _livestock_priority!=null:
-		for control in [_livestock_priority,_livestock_apply_priority,_livestock_triage,_livestock_staples]:
+		for control in [_livestock_priority,_livestock_apply_priority,_livestock_triage,_livestock_staples,_livestock_keeper_picker,_livestock_keeper_apply]:
 			control.custom_minimum_size.y=maxf(height,48.0)
 			control.add_theme_font_size_override("font_size",font)
 	if _basket_panel!=null:_basket_panel.set_mobile_touch_style(height,font)
@@ -588,6 +605,10 @@ func set_mobile_touch_style(height:float,font:int)->void:
 func bind_density_redevelopment(provider:Callable)->void:
 	_density_quote_provider=provider;_clear_density_review()
 	if _binding_current() and not _current_instance.is_empty():_refresh_density_review(_authority.get_instance(_current_instance))
+
+func bind_livestock_keeper_options(provider:Callable)->void:
+	_livestock_keeper_provider=provider;_livestock_keeper_pen="";_livestock_keeper_current=""
+	if _binding_current() and not _current_instance.is_empty():_refresh_instance()
 
 func bind_route_planner(provider:Callable)->void:
 	_route_quote_provider=provider
@@ -876,7 +897,7 @@ func _assessment_key(a:Dictionary)->Dictionary:
 	for row in v.get("obstructions",[]):
 		if row is Dictionary:
 			sources.append({"id":str(row.get("id","")),"can_attempt":bool(row.get("can_attempt_fell",false)),"reason":str(row.get("reason",""))})
-	return {"ok":bool(a.get("ok",false)),"reason":str(a.get("reason","")),"result":str(a.get("result","")),"blockers":a.get("blockers",[]).duplicate(),"cautions":a.get("cautions",[]).duplicate(),"slope":a.get("slope_degrees"),"height":a.get("height_m"),"soil":a.get("soil"),"landform":a.get("landform"),"submerged":a.get("submerged"),"width":a.get("site_width_m"),"depth":a.get("site_depth_m"),"shortage":a.get("material_shortage",{}).duplicate(),"material_plan":str(a.get("material_plan",MaterialPlans.STANDARD)),"stage_materials":a.get("stage_materials",{}).duplicate(),"construction_efficiency":a.get("construction_efficiency",{}).duplicate(),"vegetation_status":str(v.get("status","")),"vegetation_reason":str(v.get("reason","")),"vegetation_count":int(v.get("obstruction_count",0)),"sources":sources,"crew_available":int(_authority.workforce_snapshot().available),"path_adjacency":a.get("path_adjacency",[]).duplicate(),"path_maintained_adjacency":a.get("path_maintained_adjacency",[]).duplicate()}
+	return {"ok":bool(a.get("ok",false)),"reason":str(a.get("reason","")),"result":str(a.get("result","")),"blockers":a.get("blockers",[]).duplicate(),"cautions":a.get("cautions",[]).duplicate(),"slope":a.get("slope_degrees"),"height":a.get("height_m"),"soil":a.get("soil"),"landform":a.get("landform"),"submerged":a.get("submerged"),"site_survey":a.get("site_survey",{}).duplicate(true),"width":a.get("site_width_m"),"depth":a.get("site_depth_m"),"shortage":a.get("material_shortage",{}).duplicate(),"material_plan":str(a.get("material_plan",MaterialPlans.STANDARD)),"stage_materials":a.get("stage_materials",{}).duplicate(),"construction_efficiency":a.get("construction_efficiency",{}).duplicate(),"vegetation_status":str(v.get("status","")),"vegetation_reason":str(v.get("reason","")),"vegetation_count":int(v.get("obstruction_count",0)),"sources":sources,"crew_available":int(_authority.workforce_snapshot().available),"path_adjacency":a.get("path_adjacency",[]).duplicate(),"path_maintained_adjacency":a.get("path_maintained_adjacency",[]).duplicate()}
 
 func _forget_review()->void:
 	_review_context={};_review_assessment={};_review_materials={};_selected_clearance="";_site_poll_elapsed=0.0
@@ -1051,7 +1072,7 @@ func _refresh_site_impl()->void:
 	if _active_tab!=0 or not visual_status in ["suitable","conditional","prohibited","pending"] or not a.has("site_width_m") or not a.has("site_depth_m"):
 		site_preview_changed.emit({})
 	else:
-		site_preview_changed.emit({"definition_id":_current_def,"lat":float(ctx.lat),"lon":float(ctx.lon),"width_m":float(a.site_width_m),"depth_m":float(a.site_depth_m),"orientation_deg":_orientation_deg,"status":visual_status,"tile_grid":a.has("tiles"),"plot_width":int(ctx.get("plot_width",0)),"plot_depth":int(ctx.get("plot_depth",0))})
+		site_preview_changed.emit({"definition_id":_current_def,"lat":float(a.get("lat",ctx.lat)),"lon":float(a.get("lon",ctx.lon)),"width_m":float(a.site_width_m),"depth_m":float(a.site_depth_m),"orientation_deg":_orientation_deg,"status":visual_status,"tile_grid":a.has("tiles"),"plot_width":int(ctx.get("plot_width",0)),"plot_depth":int(ctx.get("plot_depth",0))})
 	_range_caption=""
 	var radius:=int(Art.RANGES.get(_current_def,0))
 	if radius>0 and _authority.has_method("homes_in_radius"):
@@ -1062,7 +1083,10 @@ func _refresh_site_impl()->void:
 	var cautions:PackedStringArray=[]
 	for b in a.get("cautions",[]):cautions.append(str(b))
 	var verdict:="Waiting for world assessment" if visual_status=="pending" else result.capitalize()
-	_site_label.text="%s • %s° slope (limit %s°) • %s\nSoil: %s • %s × %s m • %d°\nDay %d • %.7f° lat / %.7f° lon\nTotal work: %s crew-hours\nMaterials (needed / available now): %s\nFirst stage missing: %s"%[verdict,"%.1f"%float(a.get("slope_degrees",0)),str(d.max_slope_deg),a.get("landform",""),a.get("soil","unknown"),a.get("site_width_m",d.site_width_m),a.get("site_depth_m",d.site_depth_m),_orientation_deg,key.day,rad_to_deg(key.lat),rad_to_deg(key.lon),hours,_resources(total,true),_resources(a.get("material_shortage",{}))]
+	_site_label.text="%s • %s\nSoil: %s • %d° facing\nDay %d • %.7f° lat / %.7f° lon"%[verdict,a.get("landform",""),a.get("soil","unknown"),_orientation_deg,key.day,rad_to_deg(key.lat),rad_to_deg(key.lon)]
+	var survey_details:String=PlacementReview.survey_detail(a.get("site_survey",{}))
+	if not survey_details.is_empty():_site_label.text+="\n"+survey_details
+	_site_label.text+="\nTotal work: %s crew-hours\nMaterials (needed / available now): %s\nFirst stage missing: %s"%[hours,_resources(total,true),_resources(a.get("material_shortage",{}))]
 	if not upgrades.is_empty() and (int(upgrades.get("speed_pct",0))>0 or int(upgrades.get("material_pct",0))>0):
 		_site_label.text+="\nResearch: +%d%% build speed, %d%% material saving (actual per-material quantities rounded up)."%[int(upgrades.speed_pct),int(upgrades.material_pct)]
 	if a.has("tiles"):
@@ -1198,6 +1222,29 @@ Missing: "+_resources(q.missing)
 	_send({"action":"redevelop_housing_density","instance_id":_current_instance,"token":token})
 	if not _last_ok and _density_box.visible:_density_info.text="Replacement not accepted. Review again. "+_last_message
 
+func _refresh_livestock_keeper()->void:
+	_livestock_keeper_box.hide()
+	if not _livestock_keeper_provider.is_valid():return
+	var data:Variant=_livestock_keeper_provider.call(_current_instance)
+	if not data is Dictionary or data.is_empty():return
+	var rows:Array=data.options
+	var current:=str(data.preferred)
+	var selected:=current
+	if _livestock_keeper_pen==_current_instance and _livestock_keeper_current==current and _livestock_keeper_picker.selected>=0 and _livestock_keeper_picker.selected<_livestock_keeper_rows.size():
+		selected=str(_livestock_keeper_rows[_livestock_keeper_picker.selected].id)
+	if _livestock_keeper_pen!=_current_instance or _livestock_keeper_current!=current or rows!=_livestock_keeper_rows:
+		_livestock_keeper_picker.clear();_livestock_keeper_rows=rows
+		var index:=0
+		for i in rows.size():
+			_livestock_keeper_picker.add_item(str(rows[i].name))
+			if str(rows[i].id)==selected:index=i
+		_livestock_keeper_picker.select(index)
+		_livestock_keeper_pen=_current_instance;_livestock_keeper_current=current
+	_livestock_keeper_box.show()
+	_livestock_keeper_picker.disabled=_livestock_apply.disabled
+	_livestock_keeper_apply.disabled=_livestock_apply.disabled
+	_work_label.text+="\nPreferred keeper: "+(str(data.preferred_name) if not current.is_empty() else "Automatic")+"\nLast actual workers: "+(", ".join(data.actual) if not data.actual.is_empty() else "None")
+
 func _refresh_instance()->void:
 	if not _guard_binding():return
 	_project_priority_ticket=_refresh_work_priority_button(_project_priority_button,_current_instance)
@@ -1212,7 +1259,7 @@ func _refresh_instance()->void:
 	if _light_label!=null:_light_label.hide();_light_toggle.hide()
 	if _livestock_breeding_box!=null:_livestock_breeding_box.hide()
 	if _current_instance.is_empty():
-		_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1
+		_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1;_livestock_keeper_pen="";_livestock_keeper_current=""
 		_clear_density_review()
 		_demolish.hide();_demolish_info.hide();_demolition_ticket={}
 		_work_label.text="Place a blueprint to begin.";_set_crew.disabled=true;_cancel.disabled=true;_repair.disabled=true;return
@@ -1270,9 +1317,10 @@ func _refresh_instance()->void:
 			_livestock_staples.text="Allow staple feed" if _livestock_staples_enabled else "Protect staple crops"
 			_livestock_staples.disabled=_livestock_apply.disabled
 			_work_label.text+="\nStaple protection: "+("enabled" if _livestock_staples_enabled else "disabled")+"\nLast paid supplies: "+_resources(pen.get("last_supply",{}))
-		else:_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1
+			_refresh_livestock_keeper()
+		else:_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1;_livestock_keeper_pen="";_livestock_keeper_current=""
 		if not str(pen.get("blocked","")).is_empty():_work_label.text+="\n"+str(pen.blocked)
-	else:_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1
+	else:_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1;_livestock_keeper_pen="";_livestock_keeper_current=""
 	if p.has("path_connectivity"):
 		var connection:Dictionary=p.path_connectivity
 		if not connection.is_empty():
@@ -1522,7 +1570,7 @@ func _send(action:Dictionary)->void:
 	if not r is Dictionary:_last_ok=false;_last_message="Command returned no result";refresh();return
 	_last_ok=bool(r.get("ok",false))
 	_last_message="Accepted" if _last_ok else str(r.get("reason",r.get("error","Command rejected")))
-	if _last_ok and str(action.action) in ["set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage","set_livestock_protect_staples"]:_last_message=str(r.get("reason","Livestock policy updated."))
+	if _last_ok and str(action.action) in ["set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage","set_livestock_protect_staples","set_livestock_preferred_keeper"]:_last_message=str(r.get("reason","Livestock policy updated."))
 	if _last_ok and str(action.action) in ["set_recipe_workers","transfer_project_worker","set_work_priority"]:_last_message=str(r.get("reason","Requested crew updated."))
 	if _last_ok and str(action.action) in ["cache_deposit","cache_retrieve"]:_last_message=str(r.get("reason","Storage transfer accepted."))
 	if str(action.action)=="plan_route_strip":_last_message=str(r.get("reason","Route placement rejected"))
@@ -1727,7 +1775,10 @@ func _sync_review_card()->void:
 		status={"suitable":"Suitable","conditional":"Caution","prohibited":"Blocked"}.get(str(a.get("result","")),"Waiting")
 	_review_title.text=status
 	_review_title.add_theme_color_override("font_color",(UITheme.CITY_GOOD if status=="Suitable" else UITheme.CITY_WARN if status in ["Caution","Blocked"] else UITheme.CITY_INK) if _city_style else (UITheme.TEAL if status=="Suitable" else UITheme.WARNING if status in ["Caution","Blocked"] else UITheme.INK))
-	var summary:=str(selected.get("name","Choose blueprint"))+"\n%d° · %d material types · %d crew-hours"%[_orientation_deg,_review_total.size(),_review_hours]
+	var site_brief:String=PlacementReview.survey_brief(a.get("site_survey",{})) if status in ["Suitable","Caution","Blocked"] else ""
+	var issues:Array=a.get("blockers",[]) if status=="Blocked" else a.get("cautions",[]) if status=="Caution" else []
+	var site_issue:String=str(issues[0]) if not issues.is_empty() else ""
+	var summary:=str(selected.get("name","Choose blueprint"))+"\n"+(site_brief+"\n" if not site_brief.is_empty() else "")+"%d° · %d material types · %d crew-hours"%[_orientation_deg,_review_total.size(),_review_hours]
 	if not _review_plan_name.is_empty():summary=_review_plan_name+" · "+summary
 	var shortage:Dictionary=a.get("shortage",{})
 	var cautious:=status=="Caution" and not _condition.button_pressed
@@ -1779,7 +1830,7 @@ func _sync_review_card()->void:
 		var priced:Dictionary=_authority.placement_definition(_current_def,_plot_width if Plots.is_plot(_current_def) else 0,_plot_depth if Plots.is_plot(_current_def) else 0)
 		bill=Bill.lines(_review_total,_production,coin,priced)
 		bill.append("%d crew-hours · materials consumed by stage"%_review_hours)
-	_review_card.show_receipt({"bill":"\n".join(bill),"name":str(selected.get("name","Choose blueprint")),"status":status,"summary":summary,"compact_summary":compact_summary,"full_detail":_site_label.text,"plan":not _place.disabled and not cautious and not _preview_cancelled,"rotate":not _preview_cancelled and not _current_def.is_empty(),"preview":not _preview_action.disabled,"cancelled":_preview_cancelled,"shortage":shortage.duplicate(),"orientation":_orientation_deg,"definition_id":_current_def,"material_plan":str(a.get("material_plan","standard")),"total_materials":_review_total.duplicate()})
+	_review_card.show_receipt({"survey_brief":site_brief,"survey_compact":PlacementReview.survey_compact(a.get("site_survey",{})) if not site_brief.is_empty() else "","survey_issue":site_issue,"survey_water_note":PlacementReview.survey_water_note(a.get("site_survey",{})) if not site_brief.is_empty() else "","bill":"\n".join(bill),"name":str(selected.get("name","Choose blueprint")),"status":status,"summary":summary,"compact_summary":compact_summary,"full_detail":_site_label.text,"plan":not _place.disabled and not cautious and not _preview_cancelled,"rotate":not _preview_cancelled and not _current_def.is_empty(),"preview":not _preview_action.disabled,"cancelled":_preview_cancelled,"shortage":shortage.duplicate(),"orientation":_orientation_deg,"definition_id":_current_def,"material_plan":str(a.get("material_plan","standard")),"total_materials":_review_total.duplicate()})
 
 
 func enable_city_style()->void:

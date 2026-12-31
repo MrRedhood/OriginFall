@@ -106,6 +106,8 @@ func run()->void:
 	ck(not scene.planning_coverage_mesh.show_coverage(scene.world,bad_overlay,scene.day) and not scene.planning_coverage_mesh.visible,"Oversized world overlay rejected without geometry")
 	panel._overlay_refresh.pressed.emit()
 	ck(scene.planning_coverage_mesh.visible,"Refresh restores only valid actual coverage")
+	panel._overlay_mode.select(4);panel._overlay_mode.item_selected.emit(4)
+	ck(panel._overlay_summary.text.contains("isolated") and scene.planning_coverage_mesh.visible and scene.planning_coverage_mesh.current_mode=="routes" and scene.planning_coverage_mesh.triangles==324 and scene.planning_coverage_mesh.samples==181,"Real route layer rendered with existing bounded terrain mesh and honest legend")
 	panel.close_panel()
 	ck(not panel.visible and not scene.planning_coverage_mesh.visible and scene.site_footprint.current.is_empty(),"Close clears footprint and coverage and restores world")
 	ck(w.production.audit().valid and w.living_population()==30,"Population and production conserved")

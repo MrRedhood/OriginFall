@@ -1,0 +1,69 @@
+extends "res://game/tests/verify_virtual_game_entry.gd"
+const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
+const STAFFING_SEED: int = -2026123107
+
+func frames(count:int=8)->void:
+	for i in count:await process_frame
+
+func click_physical(control:Control)->void:
+	var point:=Geometry.point(control,control.size*.5)
+	check(Rect2(Vector2.ZERO,Vector2(root.size)).has_point(point),"Real control touch point inside physical screen")
+	for down in [true,false]:
+		var event:=InputEventMouseButton.new();event.button_index=MOUSE_BUTTON_LEFT;event.pressed=down;event.position=point;event.global_position=point
+		root.push_input(event,false);await process_frame
+	await frames()
+
+func run()->void:
+	Input.use_accumulated_input=false
+	root.content_scale_mode=Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	root.content_scale_aspect=Window.CONTENT_SCALE_ASPECT_EXPAND
+	root.content_scale_factor=.75
+	root.size=Vector2i(960,600)
+	var controller:=Menu.instantiate();root.add_child(controller)
+	await process_frame
+	controller.menu.show_play();controller.menu.seed_editor.text=str(STAFFING_SEED)
+	if controller.storage.save_exists(STAFFING_SEED):printerr("Existing QA seed, refusing overwrite");quit(1);return
+	controller.menu._start_new()
+	var scene=controller.world
+	if scene==null:quit(1);return
+	var ready:=await wait_for(func():return scene.workshop!=null and scene.workshop.ready and scene.camp_picker!=null and not scene.camp_picker.confirm.disabled and scene.living.focus_job==null and scene.living.requested.is_empty(),90000)
+	check(ready,"Actual menu-launched seeded independent world and valid camp site")
+	if not ready:controller.queue_free();await process_frame;quit(1);return
+	scene._place_camp();await frames()
+	check(scene.camp_picker==null and scene.workshop.camp!=null and scene.workshop.synchronized(0),"Real starting settlement at completed day")
+	if scene.workshop.camp==null:quit(1);return
+	scene.living.game_speed=0
+	var expected:Dictionary=scene._city_staffing_view()
+	check(not expected.is_empty() and expected.population==30 and expected.available==30 and expected.requested==0,"Actual starter city has authoritative 30 adults and no job requests")
+	check(expected.schools.tiers.starter.seats==0 and expected.schools.tiers.starter.campuses==0,"Unbuilt starter school contributes no classroom capacity")
+	var hud=scene.hud_layout
+	var roster_provider:Callable=hud._workforce_provider
+	var roster_calls={"count":0,"while_report":0}
+	hud._workforce_provider=func():
+		roster_calls.count+=1
+		if hud._workforce_report_mode:roster_calls.while_report+=1
+		return roster_provider.call()
+	for screen in [Vector2i(640,320),Vector2i(1600,720)]:
+		root.size=screen;await frames(15)
+		hud._city_dock_scroll.ensure_control_visible(hud._workforce_button)
+		await frames()
+		await click_physical(hud._workforce_button)
+		check(hud._workforce_dialog.visible and not hud._workforce_report_mode and hud._workforce_summary.text.contains("30 residents"),"Real Residents view opens at "+str(screen))
+		check(hud._workforce_search.visible and hud._workforce_filter.visible,"Existing resident search and profession filters remain accessible")
+		var button:Button=hud._workforce_report_button
+		var transform:=Geometry.window_from_local(button)
+		check(button.visible and button.size.y*transform.y.length()>=47.5 and button.size.x*transform.x.length()>=47.5,"Staffing tab physical 48px target at 0.75 UI "+str(screen))
+		var before:=int(roster_calls.count)
+		await click_physical(button)
+		check(hud._workforce_report_mode and button.text=="Residents" and not hud._workforce_search.visible and not hud._workforce_filter.visible,"Real touch switches to aggregate Staffing & schools")
+		check(Rect2(Vector2.ZERO,scene.ui_root.size).grow(2).encloses(hud._modal_cards[hud._workforce_dialog].get_global_rect()),"Aggregate report modal stays inside compact landscape "+str(screen))
+		check(hud._workforce_detail.scroll_active and hud._workforce_detail.text.contains("CURRENT WORK REQUESTS") and hud._workforce_detail.text.contains("EDUCATION"),"One scrollable report displays actual workforce and schools")
+		check(hud._workforce_detail.text.contains("Builder: 0 requested") and hud._workforce_detail.text.contains("Starter school: 0 campuses · 0 seats · 0 eligible learners"),"Displayed exact report values reflect actual empty starter construction/school")
+		for i in 3:hud._refresh_workforce()
+		check(int(roster_calls.while_report)==0,"Aggregate tab never calls full resident roster provider while it is active")
+		await click_physical(button)
+		check(not hud._workforce_report_mode and hud._workforce_search.visible and hud._workforce_detail.text.contains("Actual completed-day jobs only") and int(roster_calls.count)>before,"Real return restores existing searchable Resident view")
+		hud.close_details_if_open();await frames()
+	check(scene._city_staffing_view()==expected,"Toggling and layout do not alter actual work or education state")
+	controller.queue_free();await process_frame
+	print("CITY_STAFFING_PANEL_QA checks=%d failures=%d"%[checks,failures]);quit(1 if failures else 0)

@@ -6,6 +6,7 @@ const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const Production=preload("res://production_engine.gd")
 const MAX_RULES:=24
 const SCHEMA:=1
+const RESERVE_SCHEMA:=2
 const MAX_DAY:=40000000
 var rows:Dictionary={}
 var clock:=0
@@ -22,10 +23,13 @@ func _whole(v:Variant,min_value:int,max_value:int)->bool:
 	return typeof(v) in [TYPE_INT,TYPE_FLOAT] and is_finite(float(v)) and float(v)==floorf(float(v)) and v>=min_value and v<=max_value
 func settled(day:int)->bool:return rows.is_empty() or (clock==day and cursor==0)
 func _valid_rule(r:Variant,station:String)->bool:
-	if not r is Dictionary or r.size()!=7 or not r.get("station") is String or r.station!=station or station.is_empty() or station.length()>160 or not r.get("recipe") is String or r.recipe.length()>160 or not r.get("output") is String or r.output.length()>160 or not r.get("enabled") is bool:return false
+	if not r is Dictionary or r.size() not in [7,9] or not r.get("station") is String or r.station!=station or station.is_empty() or station.length()>160 or not r.get("recipe") is String or r.recipe.length()>160 or not r.get("output") is String or r.output.length()>160 or not r.get("enabled") is bool:return false
 	var b:Dictionary=_construction.get_instance(station)
 	var recipe:Dictionary=_stock.recipe(r.recipe)
 	if b.is_empty() or recipe.is_empty() or Industry.station(str(b.definition_id))!=recipe.workstation or not Industry.supports_recipe(str(b.definition_id),str(r.recipe)) or not recipe.outputs.has(r.output) or recipe.tech not in _techs or not _stock.catalog.era_allows(_era,recipe.era):return false
+	if r.size()==9:
+		if not r.get("retain_input") is String or not recipe.inputs.has(r.retain_input) or not _whole(r.get("retain_units"),1,Production.MAX_STOCK):return false
+	elif r.has("retain_input") or r.has("retain_units"):return false
 	return _whole(r.get("target"),1,Production.MAX_STOCK) and _whole(r.get("workers"),1,mini(int(recipe.max_workers),_construction.crew_capacity())) and _whole(r.get("created_day"),0,_construction.current_day())
 func _reply(ok:bool,reason:String)->Dictionary:return {"ok":ok,"reason":reason}
 func command(raw:Dictionary,day:int)->Dictionary:
@@ -34,7 +38,9 @@ func command(raw:Dictionary,day:int)->Dictionary:
 	match raw.get("action"):
 		"quota_set":
 			var r:Dictionary={"station":station,"recipe":raw.get("recipe"),"output":raw.get("output"),"target":raw.get("target"),"workers":raw.get("workers"),"enabled":true,"created_day":day}
-			if not _valid_rule(r,station) or not _construction.is_operational(station):return _reply(false,"Select a completed matching station, supported recipe, valid crew and target stock")
+			if raw.has("retain_input") or raw.has("retain_units"):
+				r["retain_input"]=raw.get("retain_input");r["retain_units"]=raw.get("retain_units")
+			if not _valid_rule(r,station) or not _construction.is_operational(station):return _reply(false,"Select a completed matching station, supported recipe, valid crew, target and actual recipe-input reserve")
 			if rows.has(station) and (rows[station].recipe!=r.recipe or rows[station].output!=r.output):return _reply(false,"Stop the existing repeat rule before changing its recipe or output")
 			if not rows.has(station) and rows.size()>=MAX_RULES:return _reply(false,"Repeat rule limit reached")
 			# Stations making the same stock cooperate on one settlement target.
@@ -45,6 +51,7 @@ func command(raw:Dictionary,day:int)->Dictionary:
 				if id!=station and rows[id].output==r.output and not existing and int(rows[id].target)!=int(r.target):
 					return _reply(false,"Match the existing shared stock target of %d units"%int(rows[id].target))
 			r.target=int(r.target);r.workers=int(r.workers)
+			if r.has("retain_units"):r.retain_units=int(r.retain_units)
 			if existing:r.created_day=rows[station].created_day
 			for id in rows:
 				if rows[id].output==r.output:rows[id].target=r.target
@@ -73,11 +80,20 @@ func _status(r:Dictionary)->Dictionary:
 	var owned:int=_stock.available(r.output)
 	var incoming:=_projection(r.output)
 	var result:Dictionary={"station":r.station,"recipe":r.recipe,"output":r.output,"name":str(recipe.get("name",r.recipe)),"resource":str(_stock.resource(r.output).get("name",r.output)),"target":r.target,"owned":owned,"incoming":incoming,"enabled":r.enabled,"workers":r.workers,"ready":false,"reason":""}
+	if r.has("retain_input"):
+		var resource:String=r.retain_input
+		var input_owned:int=_stock.available(resource)
+		result["retain_input"]=resource
+		result["retain_units"]=int(r.retain_units)
+		result["input_available"]=input_owned
+		result["input_after_batch"]=input_owned-int(recipe.inputs[resource])
 	if not r.enabled:result.reason="Paused; existing jobs may finish"
 	elif owned>=r.target:result.reason="Target reached"
 	elif owned+incoming>=r.target:result.reason="Awaiting existing production; not owned yet"
 	elif not _construction.is_operational(r.station):result.reason="Station unavailable or needs repair"
 	elif not _stock.has_new_job_capacity():result.reason="Production job or receipt limit reached"
+	elif r.has("retain_input") and int(result.input_after_batch)<int(r.retain_units):
+		result.reason="Input reserve: keep %d %s; %d available, %d requested per batch"%[int(r.retain_units),str(_stock.resource(r.retain_input).get("name",r.retain_input)),int(result.input_available),int(recipe.inputs[r.retain_input])]
 	else:
 		for id in recipe.outputs:
 			if _stock.available(id)>Production.MAX_STOCK-int(recipe.outputs[id]):
@@ -114,25 +130,29 @@ func advance(day:int,budget:int)->Dictionary:
 	return {"ok":true,"complete":clock==day,"work":work}
 func snapshot()->Dictionary:
 	if rows.is_empty():return {}
-	return {"schema":SCHEMA,"clock":clock,"cursor":cursor,"rows":rows.duplicate(true)}
+	var guarded:bool=rows.values().any(func(row):return row.has("retain_input"))
+	return {"schema":RESERVE_SCHEMA if guarded else SCHEMA,"clock":clock,"cursor":cursor,"rows":rows.duplicate(true)}
 func restore(data:Variant,base_settled:bool)->bool:
 	if not data is Dictionary:return false
 	if data.is_empty():return true
-	if data.size()!=4 or data.get("schema")!=SCHEMA or not data.get("rows") is Dictionary or data.rows.is_empty() or data.rows.size()>MAX_RULES:return false
+	if data.size()!=4 or not _whole(data.get("schema"),SCHEMA,RESERVE_SCHEMA) or not data.get("rows") is Dictionary or data.rows.is_empty() or data.rows.size()>MAX_RULES:return false
 	var day:int=_construction.current_day()
 	if not _whole(data.get("clock"),maxi(0,day-1),day) or not _whole(data.get("cursor"),0,data.rows.size()-1):return false
 	if int(data.clock)==day and int(data.cursor)!=0:return false
 	if int(data.cursor)>0 and (not base_settled or int(data.clock)!=day-1):return false
-	var outputs:Dictionary={}
+	var outputs:Dictionary={};var guarded:=false
 	for station in data.rows:
 		if not station is String:return false
 		var r:Variant=data.rows[station]
 		if not _valid_rule(r,station) or r.created_day>data.clock:return false
 		if outputs.has(r.output) and int(outputs[r.output])!=int(r.target):return false
 		outputs[r.output]=int(r.target)
+		if r.has("retain_input"):guarded=true
+	if guarded!=(data.schema==RESERVE_SCHEMA):return false
 	# Configurations represent no committed stock, and are admitted only
 	# after all live ledger/structure records have validated independently.
 	rows=data.rows.duplicate(true);clock=int(data.clock);cursor=int(data.cursor)
 	for station in rows:
 		for key in ["target","workers","created_day"]:rows[station][key]=int(rows[station][key])
+		if rows[station].has("retain_units"):rows[station].retain_units=int(rows[station].retain_units)
 	return true

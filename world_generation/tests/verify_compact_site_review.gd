@@ -1,4 +1,5 @@
 extends SceneTree
+const SiteReview=preload("res://game/scripts/placement_review_card.gd")
 const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
 const Water=preload("res://game/scripts/local_water_service.gd")
 var checks:=0
@@ -77,8 +78,10 @@ func run()->void:
 		ck(card.current.status in ["Suitable","Caution"] and not card.current.shortage.is_empty(),"Actual assessable site with exact missing stock, no grant")
 		ck(card.current.total_materials==panel._review_total and (card.current.status!="Suitable" or card.current.summary.contains("Alluvial clay")),"Exact blueprint total and shortage display")
 		var bill:String=card.current.get("bill","")
-		ck(card.full_detail.visible and card.full_detail.scroll_active and card.full_detail.size.y>0 and bill.contains("Alluvial clay ×8") and card.full_detail.text==bill+"\n\n"+panel._site_label.text,"Exact bill and complete scrollable assessment at "+str(dimensions))
-		ck(card.cost_label.text==(card.current.summary if dimensions.x>=1600 else card.current.status+" · "+card.current.compact_summary.get_slice("\n",0)),"Responsive status heading "+str(dimensions))
+		ck(card.full_detail.visible and card.full_detail.scroll_active and card.full_detail.size.y>0 and bill.contains("Alluvial clay ×8") and card.full_detail.text.ends_with(bill+"\n\n"+panel._site_label.text) and card.full_detail.text.begins_with(str(card.current.name)+" · "+str(card.current.status)) and card.full_detail.text.contains(str(card.current.survey_water_note)) and str(card.current.survey_water_note)==SiteReview.survey_water_note(panel._review_assessment.site_survey),"Exact bill and complete scrollable assessment at "+str(dimensions))
+		var heading_font:Font=card.cost_label.get_theme_font("font")
+		var heading_width:float=heading_font.get_string_size(card.cost_label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,card.cost_label.get_theme_font_size("font_size")).x
+		ck(card.cost_label.text==(card.current.summary if dimensions.x>=1600 else card.current.survey_compact) and str(card.current.survey_brief)==SiteReview.survey_brief(panel._review_assessment.site_survey) and str(card.current.survey_brief).contains("slope") and (dimensions.x>=1600 or (str(card.current.survey_compact)==SiteReview.survey_compact(panel._review_assessment.site_survey) and heading_width<=card.cost_label.size.x+0.5)),"Responsive exact survey heading fits without clipping "+str(dimensions))
 		print("COMPACT_LAYOUT ",dimensions," card=",box(panel)," review=",box(panel._review_toggle)," close=",box(panel._review_close)," rotate=",box(card.rotate_button)," plan=",box(card.plan_button)," cancel=",box(card.cancel_button)," receipt=",card.current)
 		ck(touch_target(panel._review_toggle) and touch_target(panel._review_close) and touch_target(card.rotate_button) and touch_target(card.plan_button) and touch_target(card.cancel_button),"All compact controls >=44 physical pixels and on-screen "+str(dimensions))
 		ck(not box(panel).intersects(box(scene.hud_layout._dock)) and not box(panel).intersects(box(scene.hud_layout._stock_row)),"Map overlay does not obscure live dock or stock counters")

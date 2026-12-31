@@ -5,6 +5,7 @@ const Plants=preload("res://plant_ecology.gd")
 const Catalog=preload("res://production_catalog.gd")
 const Stock=preload("res://production_engine.gd")
 const Loose=preload("res://game/scripts/loose_sources.gd")
+const Gather=preload("res://game/scripts/natural_gathering.gd")
 var failures:=0
 func ck(v:bool,msg:String)->void:
 	if not v:failures+=1;push_error(msg)
@@ -20,6 +21,74 @@ func advance_loose(e:RefCounted,day:int,budget:int)->void:
 	while not e.advance_budget(day,budget).complete:
 		guard+=1
 		if guard>1000:ck(false,"loose day did not finish");return
+# Isolated synthetic late-settlement history, but real accepted stock,
+# timber/litter/water transactions and actual ecology snapshots. Never
+# modify the normal source lifecycle fixture or bypass receipt admission.
+func _source_restore_benchmark(w,e,stock,loose,oak)->void:
+	var plants=Plants.new(w.world_seed)
+	var life=Ecology.new()
+	ck(life.initialize(w,plants,null,true) and life.restore(e.snapshot()),"Benchmark actual plant owner copy")
+	var ledger=Stock.new(stock.catalog)
+	ck(ledger.restore(stock.snapshot()),"Benchmark actual loose stock owner copy")
+	var loose_save:Dictionary=loose.snapshot()
+	var gathered=Gather.new(life,ledger)
+	var quote:Dictionary=gathered.quote(oak.id,"wood",oak.lat,oak.lon,"Stone Age",true)
+	ck(quote.ready,"Benchmark real mature oak timber")
+	var wood:Dictionary=gathered.gather({"api":1,"action":"gather_plant","request_id":"bench:timber","source_id":oak.id,"kind":"wood","quantity":quote.available},oak.lat,oak.lon,"Stone Age",true)
+	ck(wood.ok,"Benchmark paid actual tree receipt")
+	if not wood.ok:return
+	var gather_save:Dictionary=gathered.snapshot()
+	# All unrelated actors use the engine's explicit synthetic test API.
+	var spawned:=0
+	for i in 768:
+		if life.create_test_actor("FAU-000015",oak.lat,oak.lon,"female" if i%2==0 else "male").is_empty():break
+		spawned+=1
+	ck(spawned==768,"Actual 768 synthetic actor records admitted")
+	ck(ledger.credit_external("oak_log",100,"fixture:source-ledger-logs"),"Finite fixture log stock")
+	var jobs:=0;var reservations:=0
+	for i in 10000:
+		var id:="BUILDJOB-bench:%05d"%i
+		if not ledger.start("split_oak_log",id,"BLD-000133",["wood.basic"],1,"Stone Age","fixture:source-station") or not ledger.cancel(id):break
+		jobs+=1
+	for i in 20000:
+		var id:="fixture:source-reservation:%05d"%i
+		if not ledger.reserve_inputs({"oak_log":1},id) or not ledger.release_reservation(id):break
+		reservations+=1
+	var credit_count:int=ledger.receipt_capacity_remaining()-10000
+	var credits:=0
+	for i in credit_count:
+		if not ledger.credit_external("oak_branch",1,"fixture:source-credit:%05d"%i):break
+		credits+=1
+	ck(jobs==10000 and reservations==20000 and credits==credit_count and ledger.receipt_capacity_remaining()==10000 and ledger.audit().valid,"90k actual mixed stock receipts and 10k jobs conserve stock")
+	var expected_life_hash:String=life.state_hash()
+	var expected_counts:Dictionary=ledger.ledger_capacity_counts()
+	var gather_us:Array[int]=[];var loose_us:Array[int]=[]
+	var initial_static:=OS.get_static_memory_usage()
+	for round in 5:
+		for kind in ([0,1] if round%2==0 else [1,0]):
+			var start:=Time.get_ticks_usec()
+			if kind==0:
+				var gp=Gather.new(life,ledger)
+				var ok:bool=gp.restore(gather_save)
+				gather_us.append(Time.get_ticks_usec()-start)
+				ck(ok and gp.snapshot()==gather_save,"Exact real tree receipt restore")
+			else:
+				var lp=Loose.new(life,ledger)
+				var ok:bool=lp.restore(loose_save)
+				loose_us.append(Time.get_ticks_usec()-start)
+				ck(ok and lp.snapshot()==loose_save,"Exact actual water/stone/litter receipt restore")
+	gather_us.sort();loose_us.sort()
+	print("SOURCE_LEDGER_RESTORE_BENCHMARK receipts=",expected_counts.receipts," jobs=",expected_counts.jobs," actors=",spawned," gather_receipts=",gather_save.receipts.size()," loose_receipts=",loose_save.receipts.size()," gather_median_us=",gather_us[2]," loose_median_us=",loose_us[2]," static_before_bytes=",initial_static," global_static_peak_bytes=",OS.get_static_memory_peak_usage()," owner_sha256=",JSON.stringify([gather_save,loose_save],"",true,true).sha256_text())
+	ck(life.state_hash()==expected_life_hash and ledger.ledger_capacity_counts()==expected_counts and ledger.audit().valid,"Repeated restores do not mutate ecology or stock")
+	var gp=Gather.new(life,ledger);var lp=Loose.new(life,ledger)
+	ck(gp.restore(gather_save) and lp.restore(loose_save),"Both actual projected owners ready")
+	var bad:Dictionary=gather_save.duplicate(true);bad.receipts["bench:timber"].units+=1
+	ck(not gp.restore(bad) and gp.snapshot()==gather_save,"Wrong actual timber receipt rejected atomically")
+	ck(ledger.credit_external("oak_log",1,"gather:other-seed:orphan"),"Explicit external orphan fixture")
+	ck(not gp.restore(gather_save) and gp.snapshot()==gather_save and lp.restore(loose_save),"Foreign gather namespace orphan rejected, unrelated loose owner unaffected")
+	ck(ledger.credit_external("oak_leaf",1,"loose:other-seed:orphan"),"Explicit loose orphan fixture")
+	ck(not lp.restore(loose_save) and lp.snapshot()==loose_save,"Foreign loose namespace orphan rejected atomically")
+
 func run()->void:
 	var w=World.new();print("LOOSE_QA atlas starting")
 	if not w.load_atlas():quit(1);return
@@ -86,6 +155,7 @@ func run()->void:
 		ck(again.ok and again.replayed and stock.available(d.resource_id)==int(d.capacity),"Idempotent replay "+d.resource_id)
 		ck(not loose.quote(d.id,d.lat,d.lon,"Stone Age",true).ready,"Depleted site does not refill "+d.resource_id)
 	ck(stock.audit().valid,"Conserved initial stock")
+	_source_restore_benchmark(w,e,stock,loose,oak)
 	advance_life(e,1)
 	var mid=loose.advance_budget(1,1)
 	ck(not mid.complete and loose.pending,"Bounded partial local source day")

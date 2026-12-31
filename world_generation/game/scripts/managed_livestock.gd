@@ -133,6 +133,27 @@ func set_protect_staples(record:Dictionary,value:Variant)->bool:
 	else:p.erase("protect_staples")
 	return true
 
+# A preference does not create a profession or override the actual
+# eligible/idle workforce passed by the settlement owner.
+func preferred_keeper(pen:String)->String:
+	return str(pens[pen].get("preferred_keeper","")) if pens.has(pen) else ""
+
+func keeper_requested_elsewhere(pen:String,worker:String)->bool:
+	if worker.is_empty():return false
+	for id in pens:
+		if id!=pen and preferred_keeper(id)==worker:return true
+	return false
+
+func set_preferred_keeper(record:Dictionary,value:Variant)->bool:
+	if not _valid_record(record) or record.get("status")!="complete" or not _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000) or not value is String or value.length()>120:return false
+	var pen:String=record.id
+	if not pens.has(pen):return false
+	var p:Dictionary=pens[pen]
+	if p.definition_id!=record.definition_id or int(p.w)!=int(record.plot_width) or int(p.d)!=int(record.plot_depth) or keeper_requested_elsewhere(pen,value):return false
+	if value.is_empty():p.erase("preferred_keeper")
+	else:p.preferred_keeper=value
+	return true
+
 func can_assign(record:Dictionary,species:String,receipt:String,quantity:int=1)->bool:
 	if not _valid_record(record) or record.get("status")!="complete" or not _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000) or history.size()>=MAX_HISTORY or receipt.is_empty() or assignments.has(receipt) or quantity<1 or not Plots.supports_species(record.definition_id,species):return false
 	var id:String=record.id
@@ -329,8 +350,16 @@ func prepare(day:int,life,owner,stock,workers:Array,era:String)->bool:
 	for id in workers:
 		if id is String and not id.is_empty() and id not in available_workers and available_workers.size()<MAX_KEEPERS:available_workers.append(id)
 	available_workers.sort()
-	var index:=0
 	var keys:Array=pens.keys();keys.sort()
+	# Reserve preferred eligible IDs only for ready, populated pens. The
+	# incoming bounded workforce has already excluded other daily shifts,
+	# refused labor, deceased and underage citizens. Other pens must not
+	# consume a reserved keeper; an unavailable preference falls back.
+	var reserved:Dictionary={}
+	for pen in keys:
+		var worker:=preferred_keeper(pen)
+		if not worker.is_empty() and worker in available_workers and count(pen)>0 and owner.structurally_ready(pen):
+			reserved[worker]=pen
 	var new_rows:Dictionary={}
 	var new_pens:Dictionary={}
 	var supply_receipts:Dictionary={}
@@ -364,10 +393,19 @@ func prepare(day:int,life,owner,stock,workers:Array,era:String)->bool:
 		var key:=_key(id,day)
 		if history.has(key):
 			last_error="Duplicate livestock day receipt; day not committed";return false
-		var keeper_count:=mini(ceili(float(ids.size())/ANIMALS_PER_KEEPER),available_workers.size()-index)
-		p.keepers=available_workers.slice(index,index+keeper_count)
-		index+=keeper_count
-		var served:=mini(ids.size(),keeper_count*ANIMALS_PER_KEEPER)
+		var keeper_count:=ceili(float(ids.size())/ANIMALS_PER_KEEPER)
+		var preferred:=preferred_keeper(id)
+		if reserved.get(preferred,"")==id:
+			p.keepers.append(preferred)
+			available_workers.erase(preferred)
+			reserved.erase(preferred)
+		# Remaining generic keepers preserve the original stable worker
+		# order and are not reassigned if promised to another ready pen.
+		for worker in available_workers.duplicate():
+			if p.keepers.size()>=keeper_count:break
+			if reserved.has(worker):continue
+			p.keepers.append(worker);available_workers.erase(worker)
+		var served:=mini(ids.size(),p.keepers.size()*ANIMALS_PER_KEEPER)
 		var forage_before:=int(p.forage)
 		var grown:=_growth(p,record,life,day)
 		p.forage=forage_before+grown
@@ -439,7 +477,7 @@ func view(record:Dictionary,life)->Dictionary:
 	var physical_capacity:=int(record.plot_width)*int(record.plot_depth)/20
 	var initialized:=pens.has(id)
 	var target:=breeding_target(id) if initialized else physical_capacity
-	return {"animals":count(id),"capacity":physical_capacity,"species":species,"forage":int(p.get("forage",0)),"forage_capacity":int(record.plot_width)*int(record.plot_depth)/2,"food":food,"food_need":food_need,"water":water,"water_need":water_need,"food_left":food_left,"water_left":water_left,"keepers":p.get("keepers",[]).size(),"outputs":p.get("outputs",{}).duplicate(),"day":last_day,"history_limit":history.size()>=MAX_HISTORY,"blocked":last_error,"adults":adults,"juveniles":juveniles,"pregnancies":pregnancies,"hungry":hungry,"thirsty":thirsty,"weak":weak,"breeding_target":target,"breeding_target_reached":count(id)>=target,"supply_priority":supply_priority(id),"welfare_triage":welfare_triage(id),"protect_staples":protect_staples(id),"last_supply":history.get(_key(id,last_day),{}).get("inputs",{}).duplicate(),"policy_editable":initialized and record.get("status")=="complete" and _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000)}
+	return {"animals":count(id),"capacity":physical_capacity,"species":species,"forage":int(p.get("forage",0)),"forage_capacity":int(record.plot_width)*int(record.plot_depth)/2,"food":food,"food_need":food_need,"water":water,"water_need":water_need,"food_left":food_left,"water_left":water_left,"keepers":p.get("keepers",[]).size(),"outputs":p.get("outputs",{}).duplicate(),"day":last_day,"history_limit":history.size()>=MAX_HISTORY,"blocked":last_error,"adults":adults,"juveniles":juveniles,"pregnancies":pregnancies,"hungry":hungry,"thirsty":thirsty,"weak":weak,"breeding_target":target,"breeding_target_reached":count(id)>=target,"supply_priority":supply_priority(id),"welfare_triage":welfare_triage(id),"protect_staples":protect_staples(id),"preferred_keeper":preferred_keeper(id),"keeper_ids":p.get("keepers",[]).duplicate(),"last_supply":history.get(_key(id,last_day),{}).get("inputs",{}).duplicate(),"policy_editable":initialized and record.get("status")=="complete" and _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000)}
 
 func snapshot()->Dictionary:
 	if pens.is_empty():return {}
@@ -462,14 +500,18 @@ func restore(raw:Variant,receipts:Dictionary,actors:Dictionary,cold,day:int)->bo
 	if raw.size()!=5 or raw.get("schema")!=SCHEMA or not _whole(raw.get("day"),-1,day) or not raw.get("pens") is Dictionary or raw.pens.is_empty() or raw.pens.size()>MAX_PENS or not raw.get("assignments") is Dictionary or raw.assignments.is_empty() or raw.assignments.size()>receipts.size() or not raw.get("history") is Dictionary or raw.history.size()>MAX_HISTORY:return false
 	var pen_index:Dictionary={}
 	var seen_keepers:Dictionary={}
+	var seen_preferences:Dictionary={}
 	for id in raw.pens:
 		var p:Variant=raw.pens[id]
-		if not id is String or id.is_empty() or id.length()>90 or ":" in id or not p is Dictionary or p.size()!=8+int(p.has("breed_target"))+int(p.has("supply_priority"))+int(p.has("welfare_triage"))+int(p.has("protect_staples")) or p.get("definition_id") not in Plots.LIVESTOCK_IDS or not Plots.valid_size(p.get("w"),p.get("d"),p.definition_id) or not _whole(p.get("forage"),0,_forage_capacity(p)) or not p.get("ready") is bool or not p.get("keepers") is Array or p.keepers.size()>MAX_KEEPERS or not p.get("rations") is Dictionary or p.rations.size()>_capacity(p) or not _units(p.get("outputs"),_plot_outputs(p.definition_id),_capacity(p)):return false
+		if not id is String or id.is_empty() or id.length()>90 or ":" in id or not p is Dictionary or p.size()!=8+int(p.has("breed_target"))+int(p.has("supply_priority"))+int(p.has("welfare_triage"))+int(p.has("protect_staples"))+int(p.has("preferred_keeper")) or p.get("definition_id") not in Plots.LIVESTOCK_IDS or not Plots.valid_size(p.get("w"),p.get("d"),p.definition_id) or not _whole(p.get("forage"),0,_forage_capacity(p)) or not p.get("ready") is bool or not p.get("keepers") is Array or p.keepers.size()>MAX_KEEPERS or not p.get("rations") is Dictionary or p.rations.size()>_capacity(p) or not _units(p.get("outputs"),_plot_outputs(p.definition_id),_capacity(p)):return false
 		# Explicit default is noncanonical; absent means the exact old default.
 		if p.has("breed_target") and not _whole(p.breed_target,0,_capacity(p)-1):return false
 		if p.has("supply_priority") and (not _whole(p.supply_priority,0,2) or int(p.supply_priority)==1):return false
 		if p.has("welfare_triage") and (not p.welfare_triage is bool or not p.welfare_triage):return false
 		if p.has("protect_staples") and (not p.protect_staples is bool or not p.protect_staples):return false
+		if p.has("preferred_keeper"):
+			if not p.preferred_keeper is String or p.preferred_keeper.is_empty() or p.preferred_keeper.length()>120 or seen_preferences.has(p.preferred_keeper):return false
+			seen_preferences[p.preferred_keeper]=true
 		pen_index[id]=0
 		var seen:Dictionary={}
 		for keeper in p.keepers:
@@ -547,7 +589,7 @@ func validate_owners(owner,life,stock:Dictionary,day:int,people=null)->bool:
 	if people!=null:
 		# Include dead/former workers; a saved prior day's shift need not
 		# match today's availability, only a genuine lifetime identity.
-		for citizen in people.all_residents():citizen_ids[str(citizen.entity_id)]=true
+		for citizen in people.all_residents():citizen_ids[str(citizen.entity_id)]=citizen
 	for receipt in assignments:
 		var source:Dictionary=life.discovery_for_receipt(receipt)
 		if source.is_empty():return false
@@ -559,6 +601,10 @@ func validate_owners(owner,life,stock:Dictionary,day:int,people=null)->bool:
 		var record:Dictionary=owner.get_instance(id)
 		if not _valid_record(record) or record.definition_id!=p.definition_id or int(record.plot_width)!=int(p.w) or int(record.plot_depth)!=int(p.d):return false
 		records[id]=record
+		if p.has("preferred_keeper"):
+			if people==null or not citizen_ids.has(p.preferred_keeper):return false
+			var citizen:Dictionary=citizen_ids[p.preferred_keeper]
+			if int(citizen.get("age_days",-1))+(1 if bool(citizen.get("alive",false)) else 0)<18*365:return false
 		if people!=null:
 			for keeper in p.keepers:
 				if not citizen_ids.has(keeper):return false

@@ -14,6 +14,38 @@ var current:Dictionary={}
 var _touch:=54.0
 var _font:=16
 var _style_applied:=false
+# All numeric values originate with the construction authority. Keep
+# unknowns visible and human readable instead of manufacturing a zero.
+static func _number(value:Variant)->bool:
+	return (value is int or value is float) and is_finite(float(value))
+static func _distance(value:Variant)->String:
+	if not _number(value) or float(value)<0.0:return "unknown"
+	return "%.1f km"%(float(value)/1000.0) if float(value)>=1000.0 else "%.1f m"%float(value)
+static func survey_brief(survey:Dictionary)->String:
+	if survey.is_empty() or not _number(survey.get("width_m")) or not _number(survey.get("depth_m")):return ""
+	var dimensions:="%d×%d tiles"%[int(survey.width_m),int(survey.depth_m)] if _number(survey.get("tile_count")) else "%.1f×%.1f m"%[float(survey.width_m),float(survey.depth_m)]
+	var slope:="%.1f°"%float(survey.slope_deg) if _number(survey.get("slope_deg")) else "?°"
+	var limit:="%.1f°"%float(survey.slope_limit_deg) if _number(survey.get("slope_limit_deg")) else "?°"
+	return dimensions+" · "+slope+"/"+limit+" slope"
+static func survey_compact(survey:Dictionary)->String:
+	if survey_brief(survey).is_empty():return ""
+	var width:=str(snappedf(float(survey.width_m),0.1));var depth:=str(snappedf(float(survey.depth_m),0.1))
+	var slope:=str(snappedf(float(survey.slope_deg),0.1)) if _number(survey.get("slope_deg")) else "?"
+	var limit:=str(snappedf(float(survey.slope_limit_deg),0.1)) if _number(survey.get("slope_limit_deg")) else "?"
+	return width+"×"+depth+("t" if _number(survey.get("tile_count")) else "m")+" · "+slope+"/"+limit+"°"
+static func survey_water_note(survey:Dictionary)->String:
+	if survey.is_empty():return ""
+	return "Freshwater estimate: "+_distance(survey.get("freshwater_distance_m"))+" (site center)"
+static func survey_detail(survey:Dictionary)->String:
+	if survey.is_empty():return ""
+	var area:="%.1f m²"%float(survey.area_m2) if _number(survey.get("area_m2")) else "unknown"
+	var moisture:="%.0f%%"% (float(survey.ground_moisture_index)*100.0) if _number(survey.get("ground_moisture_index")) else "unknown"
+	var elevation:="%.1f m"%float(survey.elevation_m) if _number(survey.get("elevation_m")) else "unknown"
+	var crossing:="unknown"
+	if survey.get("surface_water_crossing") is bool:crossing="footprint crosses water" if survey.surface_water_crossing else "no surveyed surface-water crossing"
+	var rules:={"drained":"drained ground","dry":"dry ground","reed_edge":"reed habitat proximity; distant sites may need caution","wetland_edge":"wetland or freshwater margin","freshwater_margin":"freshwater margin (distance check)","forest_edge":"woodland margin","river_pebble_margin":"finite reachable river-pebble margin"}
+	return "Site survey: %s (measured/limit) · %s\nElevation: %s · Ground moisture index: %s\nFreshwater estimate: %s (site center; not access or potable supply)\nSurface water: %s\nSite rule: %s"%[survey_brief(survey),area,elevation,moisture,_distance(survey.get("freshwater_distance_m")),crossing,str(rules.get(str(survey.get("site_rule","")),"unknown"))]
+
 func configure(rotate:Callable,place:Callable,cancel:Callable)->void:
 	add_theme_constant_override("separation",5)
 	size_flags_vertical=Control.SIZE_EXPAND_FILL
@@ -57,7 +89,15 @@ func show_receipt(receipt:Dictionary)->void:
 	cost_label.text=str(receipt.get("summary","Select a building and review the site."))
 	cost_label.tooltip_text=str(receipt.get("full_detail",cost_label.text))
 	var bill:=str(receipt.get("bill",""))
-	var detail:=(bill+"\n\n" if not bill.is_empty() else "")+str(receipt.get("full_detail",""))
+	var overview:=""
+	if not str(receipt.get("survey_brief","")).is_empty():
+		overview=str(receipt.get("name",""))+" · "+str(receipt.get("status",""))
+		var issue:String=str(receipt.get("survey_issue",""))
+		if not issue.is_empty():overview+="\n"+issue
+		var water_note:String=str(receipt.get("survey_water_note",""))
+		if not water_note.is_empty():overview+="\n"+water_note
+		overview+="\n\n"
+	var detail:=overview+(bill+"\n\n" if not bill.is_empty() else "")+str(receipt.get("full_detail",""))
 	if full_detail.text!=detail:full_detail.text=detail
 	if changed:full_detail.scroll_to_line(0)
 	_adapt_detail()
@@ -73,7 +113,7 @@ func _adapt_detail()->void:
 	if not is_instance_valid(full_detail):return
 	var wide:=size.y*Geometry.screen_from_local(self).y.length()>=235.0
 	thumb.visible=wide and thumb.texture!=null
-	var show_costs:=wide or not str(current.get("bill","")).is_empty()
+	var show_costs:=wide or not str(current.get("bill","")).is_empty() or not str(current.get("survey_brief","")).is_empty()
 	if full_detail.is_visible()!=show_costs:
 		full_detail.visible=show_costs
 		heading.size_flags_vertical=Control.SIZE_FILL if show_costs else Control.SIZE_EXPAND_FILL
@@ -82,5 +122,6 @@ func _adapt_detail()->void:
 	if cost_label.custom_minimum_size.y!=height:cost_label.custom_minimum_size.y=height
 	var caption:=str(current.get("summary" if wide else "compact_summary","Choose a blueprint and review its site."))
 	if show_costs and not wide:
-		caption=str(current.get("status",""))+" · "+caption.get_slice("\n",0)
+		var survey_caption:String=str(current.get("survey_compact",""))
+		caption=survey_caption if not survey_caption.is_empty() else str(current.get("status",""))+" · "+caption.get_slice("\n",0)
 	if cost_label.text!=caption:cost_label.text=caption

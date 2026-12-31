@@ -445,10 +445,15 @@ func workplace_specialty(entity_id:String,production)->Dictionary:
 	var definition:Dictionary=_owner.definition(str(building.get("definition_id","")))
 	var specialty:=Industry.profession(str(building.get("definition_id",""))) if str(recipe.get("workstation",""))==str(building.get("definition_id","")) else ""
 	return {"job_id":str(job.id),"recipe_id":str(job.recipe_id),"recipe_name":str(recipe.get("name",job.recipe_id)),"station_id":str(job.station_instance),"station_name":str(definition.get("name",job.station_instance)),"specialty_title":specialty}
-func view()->Dictionary:
+# Aggregate read path used by the staffing view; no named shift map copy.
+func current_role_counts()->Dictionary:
 	var counts:Dictionary={}
 	for role in SUPPORTED:counts[role]=0
 	for s in _shifts.values():counts[s.role]+=1
+	return counts
+
+func view()->Dictionary:
+	var counts:=current_role_counts()
 	return {"day":last_day,"current_counts":counts,"actual_shifts":_shifts.duplicate(true),"worked_citizens":_records.size(),"implemented_roles":SUPPORTED.duplicate(),"unimplemented_aspirations":interests_without_jobs()}
 
 func interests_without_jobs()->Array:

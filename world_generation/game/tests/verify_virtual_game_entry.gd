@@ -164,6 +164,12 @@ func run()->void:
 	check(hud._research_dialog.visible and hud._research_title.text.contains("0 points"),"Central research menu shows actual zero balance")
 	check(hud._research_info.text.contains("Research progress • 0/") and hud._research_info.text.contains("distinct technology grants") and hud._research_info.text.contains("gated buildings") and hud._research_info.text.contains("linked recipes"),"New settlement shows catalog coverage and zero purchased families")
 	check(hud._research_title.text.contains("+0%") and hud._research_info.text.contains("35y"),"Research menu exposes actual tier clocks and institute bonus")
+	check(hud._research_status_filter.item_count==5 and hud._research_status_filter.get_item_metadata(1)=="ready","Research has actual ready/locked/done/reference status filters")
+	hud._research_status_filter.select(1);hud._research_status_filter.item_selected.emit(1)
+	check(hud._research_rows.is_empty() and hud._research_unlock.disabled and hud._research_info.text.contains("No research families match"),"Zero earned points correctly show no eligible paid research")
+	hud._research_status_filter.select(4);hud._research_status_filter.item_selected.emit(4)
+	check(hud._research_rows.size()>0 and hud._research_rows.all(func(row):return row.get("playability")=="reference_only"),"References isolated without granting research")
+	hud._research_status_filter.select(0);hud._research_status_filter.item_selected.emit(0)
 	var medical:=-1
 	for index in hud._research_filter.item_count:
 		if hud._research_filter.get_item_text(index)=="Medical":medical=index
@@ -177,6 +183,9 @@ func run()->void:
 	var research_card:Control=hud._modal_cards[hud._research_dialog]
 	var safe_research_rect:=Rect2(Vector2.ZERO,scene.ui_root.size).grow(2)
 	check(safe_research_rect.encloses(research_card.get_global_rect()),"Research panel fits compact landscape screen: "+str(research_card.get_global_rect())+" in "+str(safe_research_rect))
+	var status_rect:Rect2=hud._research_status_filter.get_global_rect()
+	var status_scale:Vector2=preload("res://game/scripts/physical_screen_geometry.gd").screen_from_local(hud._research_status_filter).get_scale()
+	check(safe_research_rect.encloses(status_rect) and hud._research_status_filter.size.y*absf(status_scale.y)>=47.5,"New research status filter retains real 48px touch height in compact panel")
 	root.size=Vector2i(960,600)
 	for frame in 8:await process_frame
 
@@ -510,11 +519,11 @@ func run()->void:
 		check(not clay.is_empty(),"Real seeded riverbank clay source")
 		if not clay.is_empty():
 			reopened._jump(clay.lat,clay.lon)
-			check(await wait_for(func():return reopened._economy_settled(),30000),"Local riverbank collection boundary")
+			check(await wait_for(func():return reopened._economy_settled() and reopened.living.focus_job==null and reopened.living.ready_for_life,30000),"Local riverbank collection boundary")
 			var gathered:Dictionary=reopened.workshop.gather_loose(clay.id,clay.lat,clay.lon,reopened._current_game_day())
 			check(gathered.get("ok",false) and reopened.workshop.production.available("alluvial_clay")>=3,"Actual finite clay collection for starter school")
 			reopened._jump(restored_point[0],restored_point[1])
-			check(await wait_for(func():return reopened._economy_settled(),30000),"Return to actual settlement with owned materials")
+			check(await wait_for(func():return reopened._economy_settled() and reopened.living.focus_job==null and reopened.living.ready_for_life,30000),"Return to actual settlement with owned materials")
 		var built:Dictionary={}
 		for radius in [12.0,18.0,26.0,40.0,60.0]:
 			for i in range(16):

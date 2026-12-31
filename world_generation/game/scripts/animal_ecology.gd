@@ -1451,6 +1451,17 @@ func _decode_precision(data:Dictionary,records:Dictionary)->Variant:
 		if not _apply_actor_precision(records[id],"",bits,used) or used.size()!=bits.size():return null
 	return exact_fraction
 
+# Existing pure source-owner validators need only plant anchors and the
+# clock; living gathering additionally checks plant state and harvested wood.
+# Never marshal animal actors, archives or precision bits for those calls.
+func source_validation_snapshot(include_plants:bool)->Dictionary:
+	var evidence:Dictionary={"tick":tick,"plant_locations":plant_locations.duplicate(true)}
+	if include_plants:
+		evidence["test_mode"]=test_mode
+		evidence["wood_harvested"]=wood_harvested
+		evidence["plants"]=plants.snapshot() if plants!=null else {}
+	return evidence
+
 func snapshot(include_precision:bool=true)->Dictionary:
 	var result={"version":SCHEMA,"timing_version":2,"lifecycle_profile_sha256":profile_digest,"fast_day":fast_day,"fast_order":fast_order.duplicate(),"fast_cursor":fast_cursor,"fast_fraction":fast_fraction,"seed":str(world.world_seed),"atlas":world.atlas_hash(),"environment":world.environment_hash(),"tick":tick,"cursor":cursor,"pending":pending.duplicate(),"entities":entities.duplicate(true),"patches":patches.duplicate(true),"active":active.duplicate(true),"plant_locations":plant_locations.duplicate(true),"managed_receipts":managed_receipts.duplicate(true),"managed_feed":managed_feed.duplicate(true),"managed_counter":managed_counter,"birth_counter":birth_counter,"events":event_counts.duplicate(true),"test_mode":test_mode,"capacity_rejections":capacity_rejections,"birth_events":birth_events.duplicate(true),"wood_harvested":wood_harvested,"plant_weather_day":plant_weather_day,"plant_weather_cursor":plant_weather_cursor,"plant_weather_ids":plant_weather_ids.duplicate(),"plants":plants.snapshot() if plants!=null else {}}
 	if not v1_roster_digest.is_empty():result["v1_fauna_roster_sha256"]=v1_roster_digest

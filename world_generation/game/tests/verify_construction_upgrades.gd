@@ -24,6 +24,62 @@ func advance(c,target:int,budget:int)->void:
 		if not step.ok:check(false,"advance valid");return
 		if not step.pending:return
 	check(false,"bounded advance completes")
+# Isolated actual construction/salvage and job ledger. Other records are
+# synthetic fixture acquisitions but admitted only through real stock APIs.
+func _large_restore_benchmark(world,catalog,defs,stock,owner)->void:
+	var ledger=Production.new(catalog)
+	check(ledger.restore(stock.snapshot()),"Benchmark copies actual paid demolition stock")
+	var c=Construction.new()
+	check(c.configure(world,ledger,defs,0,3) and c.restore(owner.snapshot()),"Benchmark copies actual completed demolition history")
+	var definition:Dictionary=c.definition("BLD-000133")
+	for stage in definition.stages:
+		for res in stage.materials:
+			check(ledger.credit_external(res,int(stage.materials[res]),"fixture:big-workyard:"+str(res)+":"+str(checks)),"Paid finite workyard construction material")
+	var plan:Dictionary=c.place("BLD-000133",0,100.0/world.radius,c.current_day(),["stone_tools","wood.basic"],true,"Stone Age")
+	check(plan.ok,"Actual benchmark workyard planned")
+	if not plan.ok:return
+	advance(c,c.current_day()+20,1000)
+	check(c.is_operational(plan.instance.id),"Actual benchmark workyard completed")
+	if not c.is_operational(plan.instance.id):return
+	check(ledger.credit_external("oak_log",100,"fixture:big-workyard:logs"),"Finite explicit workshop logs")
+	var jobs:=0
+	for i in 10000:
+		var result:Dictionary=c.start_recipe(plan.instance.id,"split_oak_log",["wood.basic"],"Stone Age",1)
+		if not result.ok or not c.cancel_recipe(result.job_id).ok:break
+		jobs+=1
+	check(jobs==10000,"All 10k genuine construction-owned jobs admitted and cancelled")
+	var reservations:=0
+	for i in 20000:
+		var receipt:="fixture:construction-release:%05d"%i
+		if not ledger.reserve_inputs({"oak_log":1},receipt) or not ledger.release_reservation(receipt):break
+		reservations+=1
+	var credits:=0
+	var required:int=ledger.receipt_capacity_remaining()-10000
+	for i in required:
+		if not ledger.credit_external("oak_branch",1,"fixture:construction-credit:%05d"%i):break
+		credits+=1
+	check(reservations==20000 and credits==required and ledger.receipt_capacity_remaining()==10000 and ledger.audit().valid,"90k typed receipts, real job history and exact stock conservation")
+	var state:Dictionary=c.snapshot()
+	var counts:Dictionary=ledger.ledger_capacity_counts()
+	var times:Array[int]=[]
+	var initial_static:=OS.get_static_memory_usage()
+	var peer=Construction.new()
+	for i in 7:
+		peer=Construction.new()
+		check(peer.configure(world,ledger,defs,0,3),"Independent benchmark construction validator")
+		var started:=Time.get_ticks_usec()
+		var ok:bool=peer.restore(state)
+		times.append(Time.get_ticks_usec()-started)
+		check(ok and peer.snapshot()==state,"Exact construction, job and demolition state restored")
+	times.sort()
+	print("CONSTRUCTION_LEDGER_RESTORE_BENCHMARK receipts=",counts.receipts," jobs=",counts.jobs," demolition_receipts=",c.expected_demolition_external_ids().size()," restore_7_usec=",times," median_us=",times[3]," static_before_bytes=",initial_static," global_static_peak_bytes=",OS.get_static_memory_peak_usage()," owner_sha256=",JSON.stringify(state,"",true,true).sha256_text())
+	check(ledger.ledger_capacity_counts()==counts and ledger.audit().valid,"Repeated full construction restores preserve stock")
+	var bad:Dictionary=state.duplicate(true)
+	bad.buildings[0].demolition.resources.clear()
+	check(not peer.restore(bad) and peer.snapshot()==state,"Missing exact demolition refund rejected atomically")
+	check(ledger.credit_external("oak_log",1,"demolition:BUILD-99999999:oak_log"),"Explicit orphan refund fixture")
+	check(not peer.restore(state) and peer.snapshot()==state,"Unowned refund rejected atomically")
+
 func _initialize()->void:call_deferred("run")
 func run()->void:
 	var defs:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))
@@ -76,6 +132,7 @@ func run()->void:
 	check(re.restore(JSON.parse_string(JSON.stringify(stock.snapshot()))),"demolition stock restore")
 	var c3=Construction.new();check(c3.configure(world,re,defs,0,3),"demolition reconfigure")
 	check(c3.restore(JSON.parse_string(JSON.stringify(c.snapshot()))),"demolition state restore")
+	_large_restore_benchmark(world,catalog,defs,stock,c)
 	var bad:Dictionary=c.snapshot()
 	bad.buildings[0].demolition.resources.clear()
 	check(not c3.restore(bad),"tampered refund rejected")

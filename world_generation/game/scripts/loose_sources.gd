@@ -10,6 +10,8 @@ const WildSeedSites=preload("res://game/scripts/wild_seed_sites.gd")
 const VolcanicMargin=preload("res://game/scripts/volcanic_margin_stock.gd")
 const GraniteMargin=preload("res://game/scripts/granite_margin_stock.gd")
 const LimestoneMargin=preload("res://game/scripts/limestone_margin_stock.gd")
+const BallClayMargin=preload("res://game/scripts/ball_clay_margin_stock.gd")
+const FireclayMargin=preload("res://game/scripts/fireclay_margin_stock.gd")
 const PumiceMargin=preload("res://game/scripts/pumice_margin_stock.gd")
 const BAMBOO_SCHEMA:=3
 const REED_POOL_SCHEMA:=2
@@ -87,6 +89,22 @@ static func source_near_river(world,lat:float,lon:float)->bool:
 		if s.water=="river" and s.get("salinity","")=="fresh":return true
 	return false
 
+# Witness the original seeded bank material classification without
+# recursively resolving newly introduced margin resources.
+static func has_nearby_original_clay(world,lat:float,lon:float)->bool:
+	for direction in 8:
+		var angle:=TAU*float(direction)/8.0
+		for reach in [32.0,64.0,96.0]:
+			var p:Array=world.geodesic(lat,lon,reach*cos(angle),reach*sin(angle))
+			if not world.valid_location(p[0],p[1]):continue
+			var ix:=source_indices(world,p[0],p[1])
+			if float(world.lattice(ix[0],ix[1],0,681))<.75:continue
+			var center:=source_point(world,ix[0],ix[1])
+			if center.is_empty() or float(world.distance_m(lat,lon,center[0],center[1]))>96.0:continue
+			var s:Dictionary=world.sample(center[0],center[1],180)
+			if s.water=="none" and int(s.get("ocean",0))==0 and int(s.get("landform_id",0)) in [21,22,23,39] and float(s.get("freshwater_distance_m",INF))<=48.0 and source_near_river(world,center[0],center[1]):return true
+	return false
+
 static func geographic_source(world,row:int,col:int)->Dictionary:
 	var pt:=source_point(world,row,col)
 	if pt.is_empty():return {}
@@ -120,7 +138,11 @@ static func geographic_source(world,row:int,col:int)->Dictionary:
 		if not granite.is_empty():return granite
 		var limestone:=LimestoneMargin.candidate(world,row,col,lat,lon,s)
 		if not limestone.is_empty():return limestone
-		return PumiceMargin.candidate(world,row,col,lat,lon,s)
+		var pumice:=PumiceMargin.candidate(world,row,col,lat,lon,s)
+		if not pumice.is_empty():return pumice
+		var fireclay:=FireclayMargin.candidate(world,row,col,lat,lon,s,has_nearby_original_clay)
+		if not fireclay.is_empty():return fireclay
+		return BallClayMargin.candidate(world,row,col,lat,lon,s,has_nearby_original_clay)
 	var capacity:=20+floori(n*17) if kind=="water" else 10+floori(n*13)
 	var source_id:="SITE:%s:%s:%s:%s"%[world.world_seed,row,col,resource]
 	var evidence:="Actual freshwater sampled point" if kind=="water" else "Actual eligible terrestrial landform; finite loose surface material only"
@@ -312,6 +334,12 @@ func quote(id:String,lat:float,lon:float,era:String,permitted:bool=false,crew:bo
 	if d.resource_id==PumiceMargin.RESOURCE and d.evidence.contains(PumiceMargin.POLICY):
 		if _wild_seed_occupation_guard.is_valid() and not str(_wild_seed_occupation_guard.call(float(d.lat),float(d.lon),0.0)).is_empty():return {"ready":false,"reason":"Pumice surface fragment is covered by construction"}
 		if not WildSeedSites.accessible(world,lat,lon,clock) or not WildSeedSites.accessible(world,float(d.lat),float(d.lon),clock):return {"ready":false,"reason":"Pumice fragments require accessible dry ground without deep snow or storm"}
+	if d.resource_id==FireclayMargin.RESOURCE and d.evidence.contains(FireclayMargin.POLICY):
+		if _wild_seed_occupation_guard.is_valid() and not str(_wild_seed_occupation_guard.call(float(d.lat),float(d.lon),0.0)).is_empty():return {"ready":false,"reason":"Fireclay surface fragment is covered by construction"}
+		if not WildSeedSites.accessible(world,lat,lon,clock) or not WildSeedSites.accessible(world,float(d.lat),float(d.lon),clock):return {"ready":false,"reason":"Fireclay fragments require accessible dry ground without deep snow or storm"}
+	if d.resource_id==BallClayMargin.RESOURCE and d.evidence.contains(BallClayMargin.POLICY):
+		if _wild_seed_occupation_guard.is_valid() and not str(_wild_seed_occupation_guard.call(float(d.lat),float(d.lon),0.0)).is_empty():return {"ready":false,"reason":"Ball clay surface fragment is covered by construction"}
+		if not WildSeedSites.accessible(world,lat,lon,clock) or not WildSeedSites.accessible(world,float(d.lat),float(d.lon),clock):return {"ready":false,"reason":"Ball clay fragments require accessible dry ground without deep snow or storm"}
 	if not sites.has(pool_id) and not _new_allowed(d):return {"ready":false,"reason":"No mature named tree for initial detached litter"}
 	var dist:float=world.distance_m(lat,lon,float(d.lat),float(d.lon))
 	if not is_finite(dist) or dist>REACH_M:return {"ready":false,"reason":"Loose material outside gathering reach"}
@@ -497,6 +525,8 @@ func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)-
 		if d.resource_id==GraniteMargin.RESOURCE and d.evidence.contains(GraniteMargin.POLICY) and not WildSeedSites.accessible(world,float(d.lat),float(d.lon),int(r.day)):return false
 		if d.resource_id==LimestoneMargin.RESOURCE and d.evidence.contains(LimestoneMargin.POLICY) and not WildSeedSites.accessible(world,float(d.lat),float(d.lon),int(r.day)):return false
 		if d.resource_id==PumiceMargin.RESOURCE and d.evidence.contains(PumiceMargin.POLICY) and not WildSeedSites.accessible(world,float(d.lat),float(d.lon),int(r.day)):return false
+		if d.resource_id==FireclayMargin.RESOURCE and d.evidence.contains(FireclayMargin.POLICY) and not WildSeedSites.accessible(world,float(d.lat),float(d.lon),int(r.day)):return false
+		if d.resource_id==BallClayMargin.RESOURCE and d.evidence.contains(BallClayMargin.POLICY) and not WildSeedSites.accessible(world,float(d.lat),float(d.lon),int(r.day)):return false
 		if not stock_save.external.has(r.receipt_id) or seen.has(r.receipt_id):return false
 		var ext:Dictionary=stock_save.external[r.receipt_id]
 		if ext.get("resource")!=r.resource_id or ext.get("quantity")!=r.units or ext.get("hour")!=r.production_hour:return false
@@ -531,7 +561,7 @@ func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)-
 	return true
 
 func restore(s:Dictionary)->bool:
-	if not validate_snapshot(s,production.snapshot(),ecology.snapshot()):return false
+	if not validate_snapshot(s,production.validation_external_snapshot("loose:"),ecology.source_validation_snapshot(false)):return false
 	sites=s.sites.duplicate(true);receipts=s.receipts.duplicate(true);renewable_ids.clear()
 	for id in sites:
 		sites[id].definition=_definition(id,ecology.plant_locations)

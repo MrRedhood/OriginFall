@@ -17,13 +17,15 @@ class FixtureWorld:
 	var radius:=892062058.076
 	var storm:=true
 	var slope:=2.0
+	var water_distance:=100.0
+	var moisture:=0.4
 	var submerged:=false
 	var assessments:=0
 	func assess_site(_lat:float,_lon:float,_width:float,_day:int)->Dictionary:
 		assessments+=1
-		return {"result":"prohibited" if submerged else "conditional" if storm else "suitable","slope_degrees":slope,"submerged":submerged,"soil":"loam","water_distance_m":100.0,"landform":"plain","hazards":["seasonal wind"] if storm else []}
+		return {"result":"prohibited" if submerged else "conditional" if storm else "suitable","slope_degrees":slope,"submerged":submerged,"soil":"loam","water_distance_m":water_distance,"landform":"plain","hazards":["seasonal wind"] if storm else []}
 	func sample(_lat:float,_lon:float,_day:int)->Dictionary:
-		return {"height":12.0,"water_height":12.0,"water":"river" if submerged else "none","soil_moisture":0.4,"biome":4,"climate":{}}
+		return {"height":12.0,"water_height":12.0,"water":"river" if submerged else "none","soil_moisture":moisture,"biome":4,"climate":{}}
 	func distance_m(a:float,b:float,c:float,d:float)->float:return sqrt(pow(a-c,2)+pow(b-d,2))*radius
 	func local_xy(a:float,b:float)->Array:return [(b-anchor_lon)*radius,-(a-anchor_lat)*radius]
 	func geodesic(a:float,b:float,x:float,z:float)->Array:return [a+z/radius,b+x/radius]
@@ -77,6 +79,13 @@ func run()->void:
 	var before:Dictionary=owner.snapshot();var before_stock:Dictionary=stock.snapshot()
 	ck(quote.status=="conditional" and panel._site_label.text.contains("seasonal wind") and panel._site_label.text.contains("Total work"),"authoritative caution and real work/material label")
 	ck(panel._site_label.text.contains("Planning does not reserve materials") and panel._site_label.text.contains("Initial crew: 1") and panel._site_label.text.contains("First-stage work waits"),"shortage is scheduling feedback, not false site prohibition")
+	var surveyed:Dictionary=panel._review_assessment.site_survey
+	ck(surveyed.slope_deg==2.0 and surveyed.slope_limit_deg==12.0 and is_equal_approx(float(surveyed.area_m2),6.82) and surveyed.tile_count==null and surveyed.freshwater_distance_m==100.0 and surveyed.ground_moisture_index==0.4 and surveyed.elevation_m==12.0 and surveyed.surface_water_crossing==false,"Exact actual legacy site footprint/slope/freshwater/moisture/elevation survey")
+	ck(panel._site_label.text.contains("Freshwater estimate: 100.0 m") and panel._site_label.text.contains("Ground moisture index: 40%") and panel._site_label.text.contains("Site rule: drained ground") and panel._site_label.text.contains("not access or potable supply"),"Honest readable survey detail")
+	panel._set_review_mode(true);panel.refresh();await process_frame
+	var receipt:Dictionary=panel._review_card.current
+	ck(str(receipt.survey_brief).contains("3.1×2.2 m") and str(receipt.survey_brief).contains("2.0°/12.0°") and str(receipt.survey_water_note).contains("100.0 m") and str(receipt.survey_issue).contains("seasonal wind") and panel._review_card.full_detail.text.contains("OriginCoin"),"Compact live survey retains actual caution and price/material bill")
+	panel._set_review_mode(false);panel.refresh()
 	ck(outline.marker.visible and outline.orientation_marker.visible and outline.marker.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX].size()==48 and outline.orientation_marker.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX].size()==9,"real bounded footprint and directional marker")
 	_place_button()
 	ck(calls.is_empty() and _same_state(before,before_stock) and panel.shown_state().message.contains("cautions"),"conditional without acknowledgment sends no command")
@@ -86,6 +95,13 @@ func run()->void:
 	var initial:=world.assessments
 	await create_timer(.43).timeout
 	ck(world.assessments==initial,"stationary unchanged context does not repeated-assess")
+	world.water_distance=125.0
+	_place_button()
+	ck(calls.is_empty() and _same_state(before,before_stock) and not panel._condition.button_pressed and panel._site_label.text.contains("Freshwater estimate: 125.0 m"),"Changed displayed survey refuses stale acknowledged placement before dispatch")
+	world.water_distance=INF;world.slope=INF;panel.refresh()
+	ck(panel._review_assessment.site_survey.freshwater_distance_m==null and panel._review_assessment.site_survey.slope_deg==null and panel._site_label.text.contains("Freshwater estimate: unknown") and panel._site_label.text.contains("?°/12.0°") and quote.status=="prohibited","Unavailable distance and slope never presented as measured zero or safe terrain")
+	ck(not str(JSON.stringify(panel._review_assessment.site_survey)).contains("inf"),"Survey excludes non-finite values from receipt")
+	world.water_distance=100.0;world.slope=2.0;panel.refresh();panel._condition.button_pressed=true
 	# Simulate touch camera movement immediately before pressing, faster than the UI poll.
 	_move(60)
 	_place_button()

@@ -5,6 +5,7 @@ extends RefCounted
 ## implemented effects; never alter persisted construction definitions.
 const PLAYABLE:="playable"
 const REFERENCE:="reference_only"
+const PaidKiln=preload("res://game/scripts/city_paid_kiln.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const Civic=preload("res://game/scripts/city_civic_variant_catalog.gd")
 const Care=preload("res://game/scripts/city_civic_services.gd")
@@ -44,7 +45,7 @@ static func executable_recipes(d:Dictionary,catalog,owner)->Array[String]:
 	var id:=str(d.get("id",""))
 	var blockers:Array=d.get("operation_blockers",[])
 	for recipe in Industry.recipes(id,catalog):
-		if blockers.is_empty() or (id==Water.FELT_TYPE and str(recipe.id)==Water.FELT_RECIPE and blockers==[Water.FELT_BLOCKER] and owner!=null and owner.has_method("local_water_view")):
+		if blockers.is_empty() or PaidKiln.accepts(d,recipe,owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled()) or (id==Water.FELT_TYPE and str(recipe.id)==Water.FELT_RECIPE and blockers==[Water.FELT_BLOCKER] and owner!=null and owner.has_method("local_water_view")):
 			out.append(str(recipe.id))
 	return out
 

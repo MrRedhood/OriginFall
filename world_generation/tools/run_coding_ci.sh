@@ -52,6 +52,7 @@ run cross-owner-view 240 'CROSS_OWNER_VIEW_BINDING' --script res://game/tests/ve
 run camp-food 600 'CAMP_FOOD_QA' --script res://game/tests/verify_camp_food_routes.gd
 run regional-recipe 600 'REGIONAL_RECIPE_QA' --script res://game/tests/verify_regional_recipe_routes.gd
 run production-quota 600 'PRODUCTION_QUOTA_QA' --script res://game/tests/verify_production_quota.gd
+run production-quota-reserve 600 'PRODUCTION_QUOTA_RESERVE_QA' --script res://game/tests/verify_production_quota_reserve.gd
 run early-workplaces 900 'EARLY_WORKPLACES_QA' --script res://game/tests/verify_early_workplaces.gd
 run late-regional-processing 900 'LATE_REGIONAL_PROCESSING_QA' --script res://game/tests/verify_late_regional_processing.gd
 run household-processing 900 'HOUSEHOLD_PROCESSING_QA' --script res://game/tests/verify_household_processing.gd
@@ -77,6 +78,7 @@ run city-wheat-residue-session 360 'CITY_WHEAT_RESIDUE_SESSION_QA' --script res:
 run limestone-margin 360 'LIMESTONE_MARGIN_QA' --script res://game/tests/verify_limestone_margin_stock.gd
 run limestone-downstream 360 'LIMESTONE_DOWNSTREAM_QA' --script res://game/tests/verify_limestone_downstream.gd
 run paid-roof-tile 360 'VILLAGE_KILN_ROOF_QA' --script res://game/tests/verify_village_kiln_roof_tile.gd
+run paid-kiln-sites 360 'PAID_KILN_SITES_QA' --script res://game/tests/verify_paid_kiln_sites.gd
 run exact-orchard-compatibility 360 'CITY_ORCHARD_PROCESSING_QA' --script res://game/tests/verify_city_orchard_processing.gd
 run paid-lime-chain 360 'LIME_CHAIN_QA' --script res://game/tests/verify_lime_material_chain.gd
 run paid-pozzolanic-concrete 360 'POZZOLANIC_CONCRETE_QA' --script res://game/tests/verify_pozzolanic_concrete.gd
@@ -84,6 +86,10 @@ run finite-limestone-worksite 360 'CITY_LIMESTONE_WORKSITE_QA' --script res://ga
 run recipe-crew-allocation 180 'RECIPE_CREW_ALLOCATION_QA' --script res://game/tests/verify_recipe_crew_allocation.gd
 run project-crew-transfer 180 'PROJECT_CREW_TRANSFER_QA' --script res://game/tests/verify_project_crew_transfer.gd
 run named-work-priority 180 'NAMED_WORK_PRIORITY_QA' --script res://game/tests/verify_named_work_priority.gd
+run retail-ration-reserve 360 'CITY_RETAIL_RATION_RESERVE_QA' --script res://game/tests/verify_city_retail_ration_reserve.gd
+run retail-ration-session 360 'CITY_RETAIL_RATION_SESSION_QA' --script res://game/tests/verify_city_retail_ration_session.gd
+run staffing-report 180 'CITY_STAFFING_REPORT_QA' --script res://game/tests/verify_city_staffing_report.gd
+run staffing-panel 240 'CITY_STAFFING_PANEL_QA' --script res://game/tests/verify_city_staffing_panel.gd
 run alchemical-supportive-care 360 'ALCHEMICAL_SUPPORTIVE_QA' --script res://game/tests/verify_alchemical_supportive_care.gd
 run local-replenishment 360 'CITY_HAUL_REPLENISH_QA' --script res://game/tests/verify_city_haul_replenishment.gd
 run local-replenishment-session 360 'CITY_LOCAL_REPLENISH_SESSION_QA' --script res://game/tests/verify_city_haul_replenishment_session.gd

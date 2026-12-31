@@ -3,6 +3,8 @@ extends VBoxContainer
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 var output:OptionButton
 var target:SpinBox
+var retain_input:OptionButton
+var retain_units:SpinBox
 var set_button:Button
 var pause_button:Button
 var stop_button:Button
@@ -22,6 +24,9 @@ func configure(submit:Callable)->void:
 	caption=Label.new();caption.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;caption.add_theme_color_override("font_color",UITheme.MUTED);add_child(caption)
 	output=OptionButton.new();output.name="QuotaOutput";output.custom_minimum_size.y=42;output.size_flags_horizontal=Control.SIZE_EXPAND_FILL;add_child(output);output.item_selected.connect(_select_output)
 	target=SpinBox.new();target.name="QuotaTarget";target.min_value=1;target.max_value=1000000000;target.step=1;target.value=10;target.custom_minimum_size.y=42;target.size_flags_horizontal=Control.SIZE_EXPAND_FILL;target.prefix="Target ";add_child(target)
+	retain_input=OptionButton.new();retain_input.name="QuotaReserveInput";retain_input.custom_minimum_size.y=48;retain_input.size_flags_horizontal=Control.SIZE_EXPAND_FILL;retain_input.clip_text=true;retain_input.fit_to_longest_item=false;add_child(retain_input)
+	retain_units=SpinBox.new();retain_units.name="QuotaReserveUnits";retain_units.min_value=1;retain_units.max_value=1000000000;retain_units.step=1;retain_units.value=1;retain_units.custom_minimum_size.y=48;retain_units.size_flags_horizontal=Control.SIZE_EXPAND_FILL;retain_units.prefix="Keep ";add_child(retain_units)
+	retain_input.item_selected.connect(func(_i):retain_units.editable=not retain_input.disabled and not str(retain_input.get_selected_metadata()).is_empty())
 	set_button=_button("Save repeat target","QuotaSet",_save_rule)
 	pause_button=_button("Pause new batches","QuotaPause",_pause)
 	stop_button=_button("Stop repeat; keep current job","QuotaStop",_stop)
@@ -46,6 +51,13 @@ func update_selection(context:Dictionary,station:String,recipe:Dictionary,stock,
 		for id in choice:
 			output.add_item(str(stock.resource(id).get("name",id)));output.set_item_metadata(output.item_count-1,id)
 			if _rule.get("output")==id:output.select(output.item_count-1)
+		retain_input.clear();retain_input.add_item("No input reserve");retain_input.set_item_metadata(0,"");retain_input.select(0)
+		var inputs:Array=recipe.get("inputs",{}).keys();inputs.sort()
+		for id in inputs:
+			retain_input.add_item("Keep "+str(stock.resource(id).get("name",id)))
+			retain_input.set_item_metadata(retain_input.item_count-1,id)
+			if _rule.get("retain_input")==id:retain_input.select(retain_input.item_count-1)
+		retain_units.value=int(_rule.get("retain_units",1))
 		if not _rule.is_empty():target.value=int(_rule.target)
 		else:_select_output(output.selected)
 	var boundary:bool=context.get("quota_boundary",false)
@@ -54,14 +66,19 @@ func update_selection(context:Dictionary,station:String,recipe:Dictionary,stock,
 	set_button.disabled=not boundary or not same or not permitted or choice.is_empty()
 	output.disabled=not boundary or not same or not _rule.is_empty()
 	target.editable=boundary and same
+	retain_input.disabled=not boundary or not same or not permitted
+	retain_units.editable=not retain_input.disabled and not str(retain_input.get_selected_metadata()).is_empty()
 	pause_button.disabled=not boundary or _rule.is_empty()
 	stop_button.disabled=not boundary or _rule.is_empty()
 	pause_button.text="Resume new batches" if not _rule.is_empty() and not _rule.enabled else "Pause new batches"
-	var text:="One normal batch per available station each game day. Multiple stations producing the same stock share one settlement target. Uses owned inputs and the selected manual crew; no automatic grants."
+	var text:="One normal batch per available station each game day. Multiple stations producing the same stock share one settlement target. Uses owned inputs and selected crew. Optional input reserve applies to this station only."
 	if not _rule.is_empty():
 		var current:int=stock.available(_rule.output)
 		var resource:=str(stock.resource(_rule.output).get("name",_rule.output))
 		text="Shared target: %s %d/%d owned • this station %s.\nEditing the target updates every station making this stock. Pause/stop affects this station only; cancel the actual job separately."%[resource,current,int(_rule.target),"enabled" if _rule.enabled else "paused"]
+		if _rule.has("retain_input"):
+			var input_name:=str(stock.resource(_rule.retain_input).get("name",_rule.retain_input))
+			text+="\nKeep %d %s available (now %d) before starting another batch."%[int(_rule.retain_units),input_name,int(stock.available(_rule.retain_input))]
 		if not same:text+="\nSelect the rule's recipe or stop it before changing."
 	caption.text=text
 func _select_output(index:int)->void:
@@ -69,7 +86,12 @@ func _select_output(index:int)->void:
 	var id:=str(output.get_item_metadata(index))
 	target.value=int(_shared.get(id,10))
 func _save_rule()->void:
-	if not set_button.disabled and output.selected>=0 and _send.is_valid():_send.call({"action":"quota_set","station":_station,"recipe":_recipe,"output":str(output.get_selected_metadata()),"target":int(target.value),"workers":_workers})
+	if set_button.disabled or output.selected<0 or not _send.is_valid():return
+	var command:Dictionary={"action":"quota_set","station":_station,"recipe":_recipe,"output":str(output.get_selected_metadata()),"target":int(target.value),"workers":_workers}
+	var input:=str(retain_input.get_selected_metadata())
+	if not input.is_empty():
+		command["retain_input"]=input;command["retain_units"]=int(retain_units.value)
+	_send.call(command)
 func _pause()->void:
 	if not pause_button.disabled and _send.is_valid():_send.call({"action":"quota_pause" if _rule.enabled else "quota_resume","station":_station})
 func _stop()->void:

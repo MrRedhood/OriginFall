@@ -2,6 +2,7 @@ extends Node3D
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 const PhysicalGeometry=preload("res://game/scripts/physical_screen_geometry.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
+const StaffingReport=preload("res://game/scripts/city_staffing_report.gd")
 const HaulPanel=preload("res://game/scripts/city_haul_panel.gd")
 const BlueprintPanel=preload("res://game/scripts/city_blueprint_panel.gd")
 const PlanningCoverageMesh=preload("res://game/scripts/city_planning_coverage_mesh.gd")
@@ -116,8 +117,8 @@ func _virtual_ready()->bool:
 		hud_layout.configure_city_journal(_city_journal_view,_city_journal_choice)
 		if workshop.research!=null:
 			hud_layout.configure_city_research(_city_research_view,_city_research_buy)
-			hud_layout.configure_city_finance(_city_finance_view,_city_tax_rate)
-			hud_layout.configure_city_workforce(_city_workforce_view)
+			hud_layout.configure_city_finance(_city_finance_view,_city_tax_rate,_city_retail_reserve)
+			hud_layout.configure_city_workforce(_city_workforce_view,_city_staffing_view)
 			if not is_instance_valid(planning_panel):
 				planning_coverage_mesh=PlanningCoverageMesh.new();add_child(planning_coverage_mesh)
 				planning_panel=BlueprintPanel.new()
@@ -1843,6 +1844,7 @@ func _setup_workshop()->void:
 	construction_panel.bind(workshop.construction,workshop.production,_workshop_context,_workshop_command)
 	construction_panel.bind_route_planner(_route_strip_quote)
 	construction_panel.bind_density_redevelopment(_density_redevelopment_quote)
+	construction_panel.bind_livestock_keeper_options(workshop.livestock_keeper_options)
 	if recipe_book!=null:recipe_book.bind_workshop(workshop.construction,workshop.production,_workshop_context)
 	workshop_dirty=true;workshop_last_day=-1;workshop_save="";pending_gather={};selected_natural_id="";pending_discovery=false;pending_loose=""
 
@@ -2023,7 +2025,7 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 			city_journal.record(_current_game_day(),str(result.get("reason","District plans accepted.")),"result")
 	if result.get("ok",false):
 		_virtual_marker_dirty=true
-		if city_journal!=null and not (_journal_tax_choice_active and str(cmd.get("action",""))=="set_origincoin_tax") and str(cmd.get("action","")) in ["set_origincoin_tax","place","redevelop_housing_density","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest","farm_auto_harvest","demolish","haul_assemble","haul_cancel_assembly","haul_request","haul_cancel","raw_tank_transfer","raw_tank_withdraw","raw_tank_cancel","surface_bind","surface_clear","portable_relocate","portable_cancel","set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage","set_livestock_protect_staples"]:
+		if city_journal!=null and not (_journal_tax_choice_active and str(cmd.get("action",""))=="set_origincoin_tax") and str(cmd.get("action","")) in ["set_origincoin_tax","place","redevelop_housing_density","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest","farm_auto_harvest","demolish","haul_assemble","haul_cancel_assembly","haul_request","haul_cancel","raw_tank_transfer","raw_tank_withdraw","raw_tank_cancel","surface_bind","surface_clear","portable_relocate","portable_cancel","set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage","set_livestock_protect_staples","set_livestock_preferred_keeper"]:
 			var action:String=str(cmd.action)
 			var text:String=str(result.get("reason",""))
 			if action=="demolish":
@@ -2239,10 +2241,11 @@ func _city_journal_choice(choice:String)->void:
 	var result:=_workshop_command({"api":1,"action":"set_crew","instance_id":id,"workers":1 if choice=="one" else 2})
 	city_journal.resolve(d,choice,result)
 
-func _city_research_view(category:String="All",offset:int=0,limit:int=80,search:String="",branch:String="")->Dictionary:
+func _city_research_view(category:String="All",offset:int=0,limit:int=80,search:String="",branch:String="",status_filter:String="all")->Dictionary:
 	if workshop==null or not workshop.ready:return {}
-	var state:Dictionary=workshop.research_view(category,offset,limit,search,branch)
+	var state:Dictionary=workshop.research_view(category,offset,limit,search,branch,status_filter)
 	if not _economy_settled():
+		state["calendar_busy"]=true
 		for row in state.get("nodes",[]):row.ready=false
 	return state
 
@@ -2287,15 +2290,27 @@ func _city_workforce_view()->Dictionary:
 		residents.append(row);counts[status]=int(counts.get(status,0))+1
 	return {"day":int(careers.get("day",0)),"population":residents.size(),"available":available.size(),"worked":actual.size(),"counts":counts,"residents":residents,"crisis":workshop.survival.crisis_view()}
 
+func _city_staffing_view()->Dictionary:
+	if workshop==null or workshop.survival==null or workshop.careers==null or workshop.education==null:return {}
+	var day:int=workshop.construction.current_day()
+	if not workshop.synchronized(day):return {}
+	return StaffingReport.build(day,workshop.construction,workshop.production,workshop.survival,workshop.careers,workshop.education,workshop.current_techs(),workshop.current_era())
+
 func _city_finance_view()->Dictionary:
 	if workshop==null or workshop.money==null:return {}
 	var state:Dictionary=workshop.money.view();state["ready"]=_economy_settled() and not workshop.extinct()
-	if workshop.survival!=null:state["wellbeing"]=workshop.survival.mean_wellbeing()
+	if workshop.survival!=null:
+		state["wellbeing"]=workshop.survival.mean_wellbeing()
+		if workshop.snack_market!=null:state["retail_reserve"]=workshop.snack_market.reserve_view(workshop.survival)
 	return state
 
 func _city_tax_rate(percent:int)->Dictionary:
 	if not _economy_settled():return {"ok":false,"reason":"Wait for completed simulation work"}
 	return _workshop_command({"api":1,"action":"set_origincoin_tax","percent":percent})
+
+func _city_retail_reserve(days:int)->Dictionary:
+	if not _economy_settled():return {"ok":false,"reason":"Wait for completed simulation work"}
+	return _workshop_command({"api":1,"action":"set_retail_ration_reserve","days":days})
 
 # The stock owner increments its economy revision on actual inventory
 # changes and restoration. Include identity to invalidate across owners.
@@ -2614,6 +2629,7 @@ func _process_workshop()->void:
 				construction_panel.bind(workshop.construction,workshop.production,_workshop_context,_workshop_command)
 				construction_panel.bind_route_planner(_route_strip_quote)
 				construction_panel.bind_density_redevelopment(_density_redevelopment_quote)
+				construction_panel.bind_livestock_keeper_options(workshop.livestock_keeper_options)
 				recipe_book.bind_workshop(workshop.construction,workshop.production,_workshop_context)
 				workshop_dirty=true
 				var view:Dictionary=restored.get("view",{})

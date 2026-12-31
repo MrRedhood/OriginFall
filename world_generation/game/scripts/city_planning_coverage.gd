@@ -2,6 +2,7 @@ extends RefCounted
 ## Explicit 9×9 local planning grid, generated on demand from implemented
 ## owner evidence. No new infrastructure network, population projection or
 ## promise of district-wide treatment is inferred from a colored cell.
+const Routes=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const Tiles=preload("res://game/scripts/construction_tiles.gd")
 const Water=preload("res://game/scripts/local_water_service.gd")
 const Tank=preload("res://game/scripts/city_raw_water_catalog.gd")
@@ -14,7 +15,7 @@ const GRID:=9
 const CELL_M:=40.0
 const SITE_REACH_M:=160.0
 const LOCAL_PROJECT_M:=32.0
-const MODES:=["water","hygiene","services","bottlenecks"]
+const MODES:=["water","hygiene","services","bottlenecks","routes"]
 static func _staff(rows:Array,key:String="station")->Dictionary:
 	var out:Dictionary={}
 	for r in rows:
@@ -28,12 +29,18 @@ static func _site_ids(mode:String)->Array:
 		"water":return [Water.BASIN_TYPE]+Tank.IDS
 		"hygiene":return [Hygiene.BATH,Hygiene.CENTER]
 		"services":return Civic.SPECS.keys()+Safety.IDS+Play.SCHOOL_TIERS.keys()
+		"routes":return [Routes.ID,Routes.ROAD_ID]
 	return []
 static func _fail(msg:String)->Dictionary:return {"ok":false,"reason":msg,"cells":[]}
 static func _severity(site:Dictionary,mode:String)->int:
-	if mode=="bottlenecks":return int(site.get("severity",0))
+	if mode in ["bottlenecks","routes"]:return int(site.get("severity",0))
 	if not site.operational:return 1
 	return 3 if int(site.get("evidence",0))>0 else 2
+## Exact positive-area intersection of the 1m reserved route footprint and
+## the displayed 40m cell. A long road is never reduced to its center point.
+static func _route_in_cell(tiles:Dictionary,x:float,z:float)->bool:
+	return float(tiles.x)<x+CELL_M*.5 and float(tiles.x+tiles.width)>x-CELL_M*.5 and float(tiles.z)<z+CELL_M*.5 and float(tiles.z+tiles.depth)>z-CELL_M*.5
+
 static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 	if session==null or not session.ready or not session.synchronized(day) or not Tiles.enabled(session.world) or mode not in MODES:return _fail("Select a planning layer at the completed city calendar boundary.")
 	if not point is Array or point.size()!=2 or not (point[0] is int or point[0] is float) or not (point[1] is int or point[1] is float) or not is_finite(float(point[0])) or not is_finite(float(point[1])) or absf(float(point[0]))>PI/2 or absf(float(point[1]))>PI:return _fail("Invalid map center.")
@@ -42,6 +49,7 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 	if p.size()!=2 or not is_finite(p[0]) or not is_finite(p[1]) or not w.valid_location(point[0],point[1]):return _fail("Map center outside the world.")
 	var selected:Dictionary=c.planning_sites(float(point[0]),float(point[1]),400.0,_site_ids(mode),mode=="bottlenecks")
 	var sites:Array=selected.rows;var staff:Dictionary={};var visits:Dictionary={};var summary:Dictionary={};var scope:=""
+	var route_adjacency:Dictionary={}
 	match mode:
 		"water":
 			var total:=0
@@ -64,6 +72,11 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 		"bottlenecks":
 			var supply:Dictionary=c.project_supply_report();summary={"projects":supply.projects,"stock_shortages":supply.rows.slice(0,12),"total_shortage_ids":supply.rows.size()}
 			scope="Current local construction shortages and crew/repair delays (32m around a project), with communal aggregate missing material summary. Not a transport traffic model."
+		"routes":
+			route_adjacency=c.planning_route_adjacency(float(point[0]),float(point[1]),sites.map(func(row):return str(row.id)))
+			if route_adjacency.size()!=sites.size():return _fail("Current route geometry unavailable.")
+			summary={"displayed_segments":sites.size(),"incomplete_or_unusable":0,"maintained_isolated":0,"maintained_connected":0}
+			scope="Actual reserved road and path tiles. A maintained segment is connected when an edge touches another maintained segment. Cells show the most urgent route status. No guarantee of access, walking routes, freight, speed or traffic."
 	for site in sites:
 		site["evidence"]=0
 		match mode:
@@ -77,6 +90,13 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 			"bottlenecks":
 				var progress:Dictionary=c.progress(site.id);var short:Dictionary=progress.get("material_shortage",{})
 				site["shortage"]=short;site["blocker"]=str(progress.get("blocker",""));site["severity"]=3 if not short.is_empty() else 2 if site.crew<=0 or site.status=="repairing" or not str(site.blocker).is_empty() else 1
+			"routes":
+				var record:Dictionary=c.get_instance(str(site.id));var footprint:Dictionary=record.get("tiles",{})
+				if not Tiles.valid_rectangle(footprint) or not route_adjacency.has(str(site.id)):return _fail("Current route geometry unavailable.")
+				site["tiles"]=footprint;site["maintained_neighbors"]=int(route_adjacency[str(site.id)])
+				site["severity"]=1 if not bool(site.operational) else 3 if int(site.maintained_neighbors)>0 else 2
+				var status_key:String=["","incomplete_or_unusable","maintained_isolated","maintained_connected"][int(site.severity)]
+				summary[status_key]=int(summary[status_key])+1
 	var cells:Array=[];var step:=LOCAL_PROJECT_M if mode=="bottlenecks" else SITE_REACH_M
 	for iz in range(GRID):
 		for ix in range(GRID):
@@ -84,9 +104,15 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 			var x:=float(p[0])+(ix-4)*CELL_M;var z:=float(p[1])+(iz-4)*CELL_M
 			if x<0 or z<0 or x>=w.side_length_m or z>=w.side_length_m:
 				cells.append({"column":ix,"row":iz,"outside":true,"grade":0,"sites":0});continue
-			var geo:Array=w.from_global_meters(x,z);var grade:=0;var nearby:=0
+			var geo:Array=[] if mode=="routes" else w.from_global_meters(x,z);var grade:=0;var nearby:=0
 			for site in sites:
-				if w.distance_m(geo[0],geo[1],site.lat,site.lon)>step:continue
-				nearby+=1;grade=maxi(grade,_severity(site,mode))
+				if mode=="routes":
+					if not _route_in_cell(site.tiles,x,z):continue
+					var severity:=_severity(site,mode)
+					grade=severity if nearby==0 else mini(grade,severity)
+				else:
+					if w.distance_m(geo[0],geo[1],site.lat,site.lon)>step:continue
+					grade=maxi(grade,_severity(site,mode))
+				nearby+=1
 			cells.append({"column":ix,"row":iz,"x_m":x,"z_m":z,"outside":false,"grade":grade,"sites":nearby})
 	return {"ok":true,"mode":mode,"day":day,"grid_size":GRID,"cell_m":CELL_M,"cells":cells,"sites":sites,"site_count":int(selected.total),"truncated":bool(selected.truncated),"summary":summary,"scope":scope,"reason":"Nearest 128 sites shown; dense-area cells may omit sites." if selected.truncated else "Current completed-day planning evidence."}

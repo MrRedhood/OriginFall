@@ -118,7 +118,9 @@ func restore(stock,records:Dictionary,day:int,offset:int)->bool:
 	# Restore only from validated production receipts. Reject orphan, malformed,
 	# consumed, duplicate serial, unknown type, impossible time and overfull lots.
 	var candidate:Dictionary={};var sequence:Dictionary={}
-	var ids:Array=stock.validation_reservation_ids() if stock.has_method("validation_reservation_ids") else []
+	# The cache validator still examines every own receipt, but no longer
+	# allocates a key array spanning unrelated citizen/production journals.
+	var ids:Array=stock.validation_reservation_ids_matching(PREFIX) if stock.has_method("validation_reservation_ids_matching") else (stock.validation_reservation_ids() if stock.has_method("validation_reservation_ids") else [])
 	for key in ids:
 		if not str(key).begins_with(PREFIX):continue
 		var parts:=str(key).split(":")

@@ -71,6 +71,9 @@ func run()->void:
 	check(total=={"common_reed_fiber":31,"oak_branch":62},"31 × 31 live materials")
 	desk.finish_plot_drag(target)
 	check(total==desk._review_card.current.total_materials,"release retains quote")
+	var surveyed:Dictionary=desk._review_assessment.site_survey
+	check(int(surveyed.tile_count)==961 and surveyed.area_m2==961.0 and surveyed.width_m==31.0 and surveyed.depth_m==31.0,"Exact 31 × 31 snapped tile area in released site survey")
+	check(str(desk._review_card.current.survey_brief).contains("31×31 tiles") and str(desk._review_card.current.survey_water_note).contains("Freshwater estimate"),"Compact live resized pasture survey and original exact bill")
 	frame.free()
 	# Isolate the payment and staged construction path from vegetation and wages.
 	s.money=Money.new(world,owner)

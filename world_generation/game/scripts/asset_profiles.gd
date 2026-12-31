@@ -24,6 +24,7 @@ const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
 const EarlyWorkplaces=preload("res://game/scripts/early_workplace_catalog.gd")
 const RiverWorkplace=preload("res://game/scripts/river_workplace_catalog.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
+const PaidKiln=preload("res://game/scripts/city_paid_kiln.gd")
 const RecipeReferenceStatus=preload("res://game/scripts/recipe_reference_status.gd")
 const BASE = "res://game/data/asset_profiles/"
 const CACHE_LIMIT := 3
@@ -122,6 +123,15 @@ func definition(asset_id:String)->Dictionary:
 		group_id+="_"+str(int(number)/int(_index.get("shard_size",128)))
 	var row:Dictionary=_group(group_id).get(asset_id,{})
 	var result:=row.duplicate(true)
+	if not result.is_empty() and PaidKiln.SPECS.has(asset_id) and is_instance_valid(construction_catalog) and production_catalog!=null:
+		var kiln:Dictionary=construction_catalog.definition(asset_id)
+		var recipe_id:String=PaidKiln.SPECS[asset_id][0]
+		if PaidKiln.accepts(kiln,production_catalog.recipe(recipe_id),construction_catalog.tile_placement_enabled()):
+			result["profile_construction_scope"]="staged_construction"
+			result["use"]="Manual "+("ceramic pipe and fired brick (exact ball clay)" if asset_id=="BLD-000262" else recipe_id.replace("_"," "))+" production only. Exact finite owned clay and fuel, workers, time and loss are accounted for by the game ledger. General heat/process services and other recipes remain blocked."
+			result["find"]="Complete this original kiln on verified dry terrain, after its actual Neolithic construction and research prerequisites."
+			result["acquire"]="Fund the original stages, including finite fireclay, and maintain the building. Supply the exact owned recipe inputs before dispatching a worker."
+			result["status"]="Actual paid manual kiln recipe; original exterior and saved construction definition retained."
 	if not result.is_empty() and asset_id=="BLD-910009" and is_instance_valid(construction_catalog):
 		var dispensary:Dictionary=construction_catalog.definition(asset_id)
 		if dispensary.get("role")=="civic" and int(dispensary.get("capacity",0))==8:

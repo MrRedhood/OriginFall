@@ -5,6 +5,8 @@ extends RefCounted
 ## inferred from an asset. Only actual paid, stocked sales support merchant work.
 const Shops=preload("res://game/scripts/city_snack_market_catalog.gd")
 const SCHEMA:=1
+const RESERVE_SCHEMA:=2
+const MAX_RESERVE_DAYS:=30
 const MAX_DAY:=40000000
 const MAX_SALES:=16384
 const MAX_DAILY:=32
@@ -22,6 +24,7 @@ var start_day:=0
 var _history:Dictionary={}
 var _aborted:Dictionary={}
 var _sale_count:=0
+var _ration_reserve_days:=1
 
 func _init(world,production,construction,camp)->void:
 	_world=world;_stock=production;_owner=construction;_camp=camp
@@ -104,10 +107,23 @@ func report_since(day:int)->Array:
 	var total:=0
 	for r in rows:total+=int(r.price)
 	return [{"key":"market-retail:%d"%last_day,"day":last_day,"kind":"event","text":"%d optional prepared-food purchases, %d OriginCoin returned to communal treasury."%[rows.size(),total]}]
+## An opt-in policy, not new inventory. Existing ration allocation can
+## still spend these units; only optional commercial meals are restricted.
+func reserve_view(survival)->Dictionary:
+	var people:int=int(survival.living_count()) if survival!=null else 0
+	var food:int=int(survival.ration_food_available()) if survival!=null else 0
+	var target:int=people*_ration_reserve_days
+	return {"days":_ration_reserve_days,"target":target,"available":food,"surplus":maxi(0,food-target)}
+
+func set_ration_reserve(days:Variant,day:int,money)->bool:
+	if not _whole(days,1,MAX_RESERVE_DAYS) or last_day!=day or _owner.current_day()!=day or _owner.pending_work() or _stock.clock!=day*24 or _stock.is_tick_pending() or money==null or not money.active() or money.last_day!=day:return false
+	_ration_reserve_days=int(days)
+	return true
+
 func view()->Dictionary:
 	var rows:=sales_on_day(last_day);var total:=0
 	for r in rows:total+=int(r.price)
-	return {"day":last_day,"sales":rows,"staff":staff_assignments(),"total_sales":_sale_count,"coin_today":total,"stock_used_today":_requirements(rows),"scope":"Optional communal ready-food retail; protected essential rations and living costs, real existing wallets only."}
+	return {"day":last_day,"sales":rows,"staff":staff_assignments(),"total_sales":_sale_count,"coin_today":total,"stock_used_today":_requirements(rows),"ration_reserve_days":_ration_reserve_days,"scope":"Optional communal ready-food retail; protected essential rations and living costs, real existing wallets only."}
 
 func advance_day(day:int,survival,techs:Array,era:String,occupied_ids:Array=[],care_patients:Array=[],careers=null,money=null)->Dictionary:
 	if day==last_day:return {"ok":true,"day":day,"events":[]}
@@ -115,7 +131,7 @@ func advance_day(day:int,survival,techs:Array,era:String,occupied_ids:Array=[],c
 	if money==null or not money.active() or day%SHOP_INTERVAL!=0 or careers==null or _sale_count>=MAX_SALES or _aborted.size()>=MAX_ABORTED:
 		last_day=day;return {"ok":true,"day":day,"events":[]}
 	if money.last_day!=day-1 or not survival.has_method("ration_food_available"):return {"ok":false,"reason":"Retail awaits actual pre-payroll wallet and ration-stock owner."}
-	var food_surplus:=maxi(0,int(survival.ration_food_available())-int(survival.living_count()))
+	var food_surplus:int=int(reserve_view(survival).surplus)
 	var limit:=mini(MAX_DAILY,mini(MAX_VISITS_REMAINING(care_patients),mini(MAX_SALES-_sale_count,food_surplus)))
 	if limit<=0:last_day=day;return {"ok":true,"day":day,"events":[]}
 	var people:Dictionary={};var buyer_pool:Array=[];var balances:Dictionary={}
@@ -171,15 +187,24 @@ func advance_day(day:int,survival,techs:Array,era:String,occupied_ids:Array=[],c
 	return {"ok":true,"day":day,"events":report_since(day-1)}
 
 static func MAX_VISITS_REMAINING(care_patients:Array)->int:return maxi(0,48-care_patients.size())
-func snapshot()->Dictionary:return {"schema":SCHEMA,"last_day":last_day,"start_day":start_day,"history":_history.duplicate(true),"aborted":_aborted.duplicate(true)}
+func snapshot()->Dictionary:
+	var result:Dictionary={"schema":SCHEMA,"last_day":last_day,"start_day":start_day,"history":_history.duplicate(true),"aborted":_aborted.duplicate(true)}
+	if _ration_reserve_days>1:
+		result["schema"]=RESERVE_SCHEMA;result["ration_reserve_days"]=_ration_reserve_days
+	return result
 
 func restore(raw:Variant,completed_day:int,survival,production_data:Dictionary)->bool:
 	if survival==null or not production_data.get("reservations") is Dictionary:return false
 	if raw==null or (raw is Dictionary and raw.is_empty()):
 		for id in production_data.reservations:
 			if str(id).begins_with("market-retail:"):return false
-		last_day=survival.last_day;start_day=last_day;_history={};_aborted={};_sale_count=0;return last_day>=maxi(0,completed_day-1) and last_day<=completed_day
-	if not raw is Dictionary or raw.get("schema")!=SCHEMA or not _whole(raw.get("last_day"),maxi(0,completed_day-1),completed_day) or not _whole(raw.get("start_day"),0,int(raw.last_day)):return false
+		last_day=survival.last_day;start_day=last_day;_history={};_aborted={};_sale_count=0;_ration_reserve_days=1;return last_day>=maxi(0,completed_day-1) and last_day<=completed_day
+	if not raw is Dictionary or not _whole(raw.get("schema"),SCHEMA,RESERVE_SCHEMA) or not _whole(raw.get("last_day"),maxi(0,completed_day-1),completed_day) or not _whole(raw.get("start_day"),0,int(raw.last_day)):return false
+	var reserve_days:=1
+	if int(raw.schema)==RESERVE_SCHEMA:
+		if raw.size()!=6 or not _whole(raw.get("ration_reserve_days"),2,MAX_RESERVE_DAYS):return false
+		reserve_days=int(raw.ration_reserve_days)
+	elif raw.has("ration_reserve_days"):return false
 	var today:=int(raw.last_day)
 	if not (survival.synchronized(today) or (today>0 and today==completed_day and survival.synchronized(today-1))):return false
 	if not raw.get("history") is Dictionary or raw.history.size()>MAX_SALES or not raw.get("aborted") is Dictionary or raw.aborted.size()>MAX_ABORTED:return false
@@ -226,9 +251,10 @@ func restore(raw:Variant,completed_day:int,survival,production_data:Dictionary)-
 		expected[receipt]=true;aborted[key]=normalized
 	for id in production_data.reservations:
 		if str(id).begins_with("market-retail:") and not expected.has(id):return false
-	last_day=today;start_day=int(raw.start_day);_history=history;_aborted=aborted;_sale_count=sales_count;return true
+	last_day=today;start_day=int(raw.start_day);_history=history;_aborted=aborted;_sale_count=sales_count;_ration_reserve_days=reserve_days;return true
 
 func validate_research(purchased:Dictionary,current_era:String="")->bool:
+	if _ration_reserve_days>1 and (not purchased.has("currency_cloth") or not _whole(purchased.currency_cloth,0,last_day)):return false
 	for key in _history:
 		var day:=int(key)
 		for sale in _history[key]:

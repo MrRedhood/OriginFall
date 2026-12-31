@@ -24,7 +24,7 @@ func _boundary(state:Dictionary,target:int,budget:int,workers:Array=KEEPERS)->bo
 	if not advance(owner,target,budget,true):return false
 	return life.husbandry.prepare(target,life,owner,stock,workers,"Neolithic")
 
-func _copy_state(w,base:Dictionary)->Dictionary:
+func _copy_state(w,base:Dictionary,people=null)->Dictionary:
 	var p=Production.new(catalog)
 	var ps:Dictionary=_json(base.stock.snapshot())
 	check(p.restore(ps),"Production stock and receipts restore")
@@ -34,7 +34,7 @@ func _copy_state(w,base:Dictionary)->Dictionary:
 	check(e.initialize(w,Plants.new(w.world_seed),null,false) and e.restore(_json(base.life.snapshot())),"Animal registry, pen and pending ration restore")
 	c.livestock_count=Callable(e,"pasture_count")
 	c.livestock_status=Callable(e,"pasture_view")
-	check(e.husbandry.validate_owners(c,e,ps,c.current_day()),"Restored pen, anchor, stock credits and consumption agree")
+	check(e.husbandry.validate_owners(c,e,ps,c.current_day(),people),"Restored pen, anchor, stock credits and consumption agree")
 	return {"stock":p,"owner":c,"life":e}
 
 func _place_plot(w,p,c,id:String,index:int)->Dictionary:
@@ -428,6 +428,209 @@ func _staples_fixture(w,base:Dictionary,day:int)->void:
 	if not witness.is_empty():
 		print("LIVESTOCK_STAPLE_PROTECTION_EVIDENCE ",JSON.stringify({"day":day,"pens":protected.life.husbandry.pens.size(),"barley_before":before_barley,"normal_barley":normal.stock.available("barley"),"protected_barley":protected.stock.available("barley"),"normal_paid":normal_paid,"protected_paid":protected_paid,"dedicated_fodder_units":1,"actor":witness,"normal_hunger":normal.life.entities[witness].hunger,"protected_hunger":protected.life.entities[witness].hunger,"state_sha256":protected.life.state_hash()}))
 
+func _keeper_fixture(w,base:Dictionary,day:int)->void:
+	# Separate named-settlement owner is a real normal camp. Reuse the six
+	# actual construction/capture populations only as explicit test context.
+	var session:=Session.new()
+	check(session.configure(w),"Named keeper fixture ordinary settlement setup")
+	var point:Array=[]
+	for z in [50000,150000,250000,350000,450000]:
+		for x in [50000,150000,250000,350000,450000]:
+			var p:Array=w.from_global_meters(x,z)
+			if Session.Camp.site(w,p[0],p[1]).is_empty():point=p;break
+		if not point.is_empty():break
+	check(not point.is_empty() and session.found_camp(point[0],point[1]),"Found actual 30 citizens for keeper eligibility")
+	if point.is_empty() or session.survival==null:return
+	var people=session.survival
+	var workers:Array=people.idle_search_ids(day,[])
+	check(workers.size()>=3,"Actual adult ready/willing keeper identities")
+	if workers.size()<3:return
+	var preferred:String=workers.back();var generic:String=workers.front()
+	var branch:=_copy_state(w,base)
+	var h=branch.life.husbandry
+	var ids:Array=h.pens.keys();ids.sort()
+	var first:String=ids[day%ids.size()];var chosen:String=ids[(day+1)%ids.size()]
+	var target:Dictionary=branch.owner.get_instance(chosen)
+	check(h.set_preferred_keeper(target,preferred),"Assign actual eligible named keeper preference to completed pen")
+	check(not h.set_preferred_keeper(branch.owner.get_instance(first),preferred),"Reject preferred citizen duplication across two actual pens")
+	check(_boundary(branch,day,128,[generic,preferred]),"Actual named keeper shift and finite rations")
+	check(h.pens[chosen].keepers==[preferred] and h.pens[first].keepers==[generic],"Named keeper reserved for chosen pen; generic worker follows original ordering")
+	check(h.validate_owners(branch.owner,branch.life,branch.stock.snapshot(),day,people),"Preferred and active workers cross-check genuine resident identity and adulthood")
+	var replay:=_copy_state(w,branch,people)
+	check(replay.life.husbandry.snapshot()==h.snapshot(),"Actual named keeper and daily supplies survive JSON")
+	var invalid:Dictionary=branch.life.snapshot();invalid.managed_livestock.pens[first].preferred_keeper=preferred
+	var life_invalid:=Life.new();life_invalid.initialize(w,Plants.new(w.world_seed),null,false)
+	check(not life_invalid.restore(_json(invalid)),"Save rejects same preferred keeper for multiple pens")
+	invalid=branch.life.snapshot();invalid.managed_livestock.pens[chosen].preferred_keeper="forged-keeper"
+	check(life_invalid.restore(_json(invalid)) and not life_invalid.husbandry.validate_owners(branch.owner,life_invalid,branch.stock.snapshot(),day,people),"Component cannot validate forged identity against real resident owner")
+	# Test refusal/death as explicit controlled state in actual survival
+	# owner; the scheduler receives the same genuine idle-worker filter.
+	people.states[preferred].withholding=true
+	var after_refusal:Array=people.idle_search_ids(day+1,[])
+	check(preferred not in after_refusal,"Actual citizen refusing work is excluded before livestock scheduler")
+	check(h.set_supply_priority(target,2),"Preferred plot receives first remaining generic chance")
+	check(_boundary(branch,day+1,128,[generic] if generic in after_refusal else []),"Refused preference falls back without forced labor")
+	check(preferred not in h.pens[chosen].keepers and h.pens[chosen].keepers==[generic],"Fallback actual eligible worker, never refusing keeper")
+	people.states[preferred].withholding=false;people.states[preferred].death_day=day+1
+	var after_death:Array=people.idle_search_ids(day+2,[])
+	check(preferred not in after_death,"Deceased identity excluded by actual resident owner")
+	check(_boundary(branch,day+2,128,[generic] if generic in after_death else []),"Death preference falls back without resurrecting a worker")
+	check(h.pens[chosen].keepers==[generic] and h.preferred_keeper(chosen)==preferred and h.validate_owners(branch.owner,branch.life,branch.stock.snapshot(),day+2,people),"Deceased former adult preference retained as history; no assigned shift")
+	check(h.set_preferred_keeper(target,"") and not h.pens[chosen].has("preferred_keeper"),"Clear preference canonically without rewriting history")
+	session.close_site_clearance()
+
+func _keeper_full_session()->void:
+	# Authentic ordinary historical save already reached Copper Age with
+	# earned research and living citizens. No synthetic material grant.
+	var source:="res://tests/fixtures/city_legacy/schema1_research.json"
+	var read:=Session._read_verified_payload(source)
+	check(read.code=="payload","Actual historical normal-settlement checksum")
+	if read.code!="payload":return
+	var data:Dictionary=read.data;var seed:=int(str(data.world_seed))
+	var roster=preload("res://game/scripts/v1_roster_policy.gd")
+	var world_script=preload("res://planet_world.gd")
+	var w:=Virtual.new()
+	var fauna:int=roster.revision_for_saved_digest(data.ecology.get("v1_fauna_roster_sha256"))
+	var flora:int=world_script.saved_flora_revision(data,seed)
+	check(w.configure_virtual(seed,Coordinates.SIDE_M,fauna,flora),"Exact historical ordinary world")
+	var s:=Session.new();check(s.configure(w),"Ordinary keeper integration session")
+	var loaded:Dictionary=s.restore_file(source)
+	check(not loaded.is_empty() and s.survival!=null,"Actual normal historical session restores full resident authority")
+	if loaded.is_empty():return
+	var life=loaded.ecology
+	s.set_site_async_generation(false)
+	var day:int=s.construction.current_day()
+	var gate:String=s.research.gates.get(Plot.PASTURE,"")
+	if not gate.is_empty() and not s.research.purchased.has(gate):
+		var researched:Dictionary=s.command({"api":1,"action":"research_unlock","research_id":gate},day)
+		check(researched.ok,"Actual previously earned points unlock pasture family "+str(researched))
+		if not researched.ok:return
+	# Gather real reed fiber from existing resource route. Bounded QA scan
+	# over river neighbourhoods, not a player grant or simulated material.
+	var phase:=float(posmod(seed,1000003))*TAU/1000003.0
+	var view=w.render_snapshot();var seen:Dictionary={}
+	for z in range(800000,1400000,5000):
+		if s.production.available("common_reed_fiber")>=10:break
+		for i in range(5):
+			if s.production.available("common_reed_fiber")>=10:break
+			var bank:float=(i+.5)*float(w.side_length_m)/5+sin(z*.000047+phase+i)*14500.0+sin(z*.00011+phase*.7+i*2.0)*2500.0
+			var dry:Array=w.from_global_meters(bank+100,z)
+			view.set_anchor(dry[0],dry[1])
+			for x in range(-1,2):
+				for zz in range(-1,2):
+					for item in view.natural_instances(Vector2i(x,zz),180+day):
+						if item.asset!="PLT-000171" or seen.has(item.id):continue
+						seen[item.id]=true
+						var r:Dictionary=s.gather_selected_loose(life,item,"common_reed_fiber",item.lat,item.lon)
+						if r.ok and s.production.available("common_reed_fiber")>=10:break
+	check(s.production.available("common_reed_fiber")>=10,"Actual gathered finite reed for normal pen")
+	if s.production.available("common_reed_fiber")<10:return
+	var site:Array=[]
+	for radius in [25,40,55,70,85,100,150]:
+		for i in 16:
+			var a:=i*TAU/16.0
+			var p:Array=w.geodesic(s.camp.point[0],s.camp.point[1],radius*cos(a),radius*sin(a))
+			if s.construction.assess(Plot.PASTURE,p[0],p[1],day,s.current_techs(),s.current_era(),0,"standard",10,10).ok:site=p;break
+		if not site.is_empty():break
+	check(not site.is_empty(),"Actual valid owned pasture site in ordinary world")
+	if site.is_empty():return
+	var placement:Dictionary=s.command({"api":1,"action":"place","definition_id":Plot.PASTURE,"lat":site[0],"lon":site[1],"plot_width":10,"plot_depth":10,"accept_conditional":true},day)
+	check(placement.ok,"Actual normal pasture placement command "+str(placement.get("reason","")))
+	if not placement.ok:return
+	var pen:String=placement.instance.id
+	check(s.command({"api":1,"action":"set_crew","instance_id":pen,"workers":12},day).ok,"Request actual named builders")
+	for attempt in range(4):
+		day+=1
+		while int(life.tick)/Life.DAY_TICKS<day:life.advance_days(day,128)
+		for n in range(300):
+			if s.synchronized(day):break
+			var result:Dictionary=s.advance(day,128)
+			if not result.ok:check(false,"Real normal pasture construction calendar "+str(result));return
+		if s.construction.structurally_ready(pen):break
+	check(s.synchronized(day) and s.construction.structurally_ready(pen),"Actual paid construction with named residents and calendar")
+	if not s.construction.structurally_ready(pen):return
+	var record:Dictionary=s.construction.get_instance(pen)
+	var discovered:Dictionary={}
+	for n in range(24000):
+		var p:Array=w.from_global_meters(16+32*((n*3739)%46870),16+32*((n*2903)%46871))
+		var found:Dictionary=life.animal_discovery_site(p[0],p[1])
+		if not found.is_empty() and Plot.supports_species(Plot.PASTURE,life.profiles[found.model].species_key):discovered=found;break
+	check(not discovered.is_empty(),"Real seeded eligible capture source")
+	if discovered.is_empty():return
+	# Explicit test adapter admission from exact seeded source to the real
+	# completed pen (the existing escort test separately covers delivery).
+	check(life.admit_managed(discovered.receipt,discovered.model,record.lat,record.lon,1,0,record).size()==1,"Real seeded managed identity admitted to normal construction owner")
+	check(life.husbandry.prepare(day,life,s.construction,s.production,[],s.current_era()),"First calendar boundary without allocating any claimed worker")
+	check(s.synchronized(day),"Normal session authoritative command boundary")
+	var options:Dictionary=s.livestock_keeper_options(pen)
+	check(options.get("options",[]).size()>=3 and options.options.size()<=34,"Bounded actual eligible named keeper options")
+	if options.get("options",[]).size()<3:return
+	var chosen:String=options.options.back().id
+	var request:={"api":1,"action":"set_livestock_preferred_keeper","instance_id":pen,"keeper_id":chosen}
+	var hash_before:String=life.state_hash();var stock_before:Dictionary=s.production.snapshot()
+	for invalid in [42,null,"not-a-citizen"]:
+		var bad:=request.duplicate(true);bad.keeper_id=invalid
+		check(not s.command(bad,day).ok,"Reject invalid keeper command "+str(invalid))
+	check(not s.command(request,day+1).ok and life.state_hash()==hash_before,"Reject future-day keeper command without state change")
+	# Actual Projects mobile touch and authority; no direct signal dispatch.
+	root.size=Vector2i(640,320)
+	var panel=PanelScript.new();root.add_child(panel);panel.position=Vector2(20,20);panel.size=Vector2(600,750)
+	check(panel.bind(s.construction,s.production,func():return s.context(record.lat,record.lon),func(cmd):return s.command(cmd,day)) and panel.select_building_instance(pen),"Bind actual normal keeper Projects UI")
+	panel.bind_livestock_keeper_options(s.livestock_keeper_options)
+	panel._switch_tab(1);panel.set_mobile_touch_style(120,32)
+	for n in range(5):await process_frame
+	check(panel._livestock_keeper_box.is_visible_in_tree() and panel._livestock_keeper_rows.size()==options.options.size(),"Actual bounded named options shown")
+	panel._livestock_keeper_picker.select(options.options.size()-1);panel.refresh()
+	check(panel._livestock_keeper_rows[panel._livestock_keeper_picker.selected].id==chosen,"Live refresh retains unapplied named preference")
+	panel._tab_scroll.ensure_control_visible(panel._livestock_keeper_apply)
+	for n in range(8):await process_frame
+	var button:=panel._livestock_keeper_apply as Button
+	var px:=Geometry.point(button,button.size*.5)
+	check(button.size.y*Geometry.window_from_local(button).y.length()>=47.5 and Rect2(Vector2.ZERO,Vector2(root.size)).has_point(px),"Named keeper applies via physical mobile touch target")
+	for pressed in [true,false]:
+		var event:=InputEventMouseButton.new();event.position=px;event.global_position=px;event.button_index=MOUSE_BUTTON_LEFT;event.pressed=pressed;root.push_input(event,false)
+	for n in range(4):await process_frame
+	check(panel.shown_state().ok and life.husbandry.preferred_keeper(pen)==chosen and panel._work_label.text.contains(str(options.options.back().name)),"Actual player preference command and named display")
+	check(s.production.snapshot()==stock_before,"Preferred worker policy does not spend or reserve supplies prematurely")
+	panel.queue_free();await process_frame
+	var save:Dictionary=s.snapshot(life)
+	var xy:Array=w.global_meters(s.camp.point[0],s.camp.point[1]);var ledger=Regions.new();ledger.configure(w.world_seed)
+	var region:=Coordinates.region(xy[0],xy[1]);ledger.register_region(region,s.survival.living_count());ledger.claim_active(region);ledger.advance_to(day)
+	save.view={"lat":s.camp.point[0],"lon":s.camp.point[1],"zoom":100.0,"render_window_km":12,"virtual_position":Coordinates.from_meters(xy[0],xy[1],w.side_length_m),"virtual_region_state":ledger.snapshot()}
+	var replacement:=Session.new();check(replacement.configure(w),"Ordinary combined replacement session")
+	var restored:Dictionary=replacement.load_snapshot(_json(save))
+	check(not restored.is_empty() and restored.ecology.husbandry.preferred_keeper(pen)==chosen,"Full ordinary save validates exact real preferred citizen")
+	if restored.is_empty():return
+	var bad:Dictionary=_json(save);bad.ecology.managed_livestock.pens[pen].preferred_keeper="forged"
+	check(replacement.load_snapshot(bad).is_empty(),"Full normal validator rejects forged preferred identity")
+	var next:=day+1
+	while int(restored.ecology.tick)/Life.DAY_TICKS<next:restored.ecology.advance_days(next,128)
+	for n in range(300):
+		if replacement.synchronized(next):break
+		var result:Dictionary=replacement.advance(next,128)
+		if not result.ok:check(false,"Actual normal named keeper day "+str(result));return
+	var actual:Array=restored.ecology.husbandry.pens[pen].keepers
+	check(replacement.synchronized(next) and chosen in actual and replacement.production.audit().valid,"Actual ordinary scheduler assigns named willing preference with finite stock")
+	check(chosen not in replacement.careers.occupied_work_ids(next) and not replacement.careers.view().actual_shifts.has(chosen),"Named keeper was not simultaneously assigned an existing profession work shift")
+	var next_save:Dictionary=replacement.snapshot(restored.ecology)
+	ledger.advance_to(next);ledger.record_active_mortality(region,replacement.survival.living_count())
+	next_save.view=save.view.duplicate(true);next_save.view.virtual_region_state=ledger.snapshot()
+	var next_hash:String=restored.ecology.state_hash()
+	var next_loaded:Dictionary=replacement.load_snapshot(_json(next_save))
+	check(not next_loaded.is_empty() and next_loaded.ecology.husbandry.pens[pen].keepers==actual and next_loaded.ecology.state_hash()==next_hash,"Completed real named shift and policy also restore exactly through combined owner validation")
+	if next_loaded.is_empty():return
+	var replay:Dictionary=replacement.load_snapshot(_json(save))
+	check(not replay.is_empty(),"Restore pre-assignment checkpoint for independent work-budget replay")
+	if replay.is_empty():return
+	while int(replay.ecology.tick)/Life.DAY_TICKS<next:replay.ecology.advance_days(next,1)
+	for n in range(3000):
+		if replacement.synchronized(next):break
+		var result:Dictionary=replacement.advance(next,1)
+		if not result.ok:check(false,"Actual one-unit keeper replay "+str(result));return
+	check(replacement.synchronized(next) and replay.ecology.state_hash()==next_hash and _json(replacement.production.snapshot())==_json(next_save.production),"Real ordinary named shift, supplies and ecology replay identically at one-unit budget")
+	print("LIVESTOCK_KEEPER_SESSION_EVIDENCE ",JSON.stringify({"day":next,"pen":pen,"preferred":chosen,"actual":actual,"population":replacement.survival.living_count(),"stock_valid":replacement.production.audit().valid,"state_sha256":next_hash}))
+	s.close_site_clearance();replacement.close_site_clearance()
+
 func _ledger_limit_fixtures(w,base:Dictionary,day:int)->void:
 	var blocked:=_copy_state(w,base)
 	var life=blocked.life;var stock=blocked.stock;var owner=blocked.owner
@@ -581,6 +784,7 @@ func run()->void:
 	_priority_fixture(w,base,arrival+1)
 	_triage_fixture(w,base,arrival+1)
 	_staples_fixture(w,base,arrival+1)
+	_keeper_fixture(w,base,arrival+1)
 	var peer:=_copy_state(w,base)
 	var policy_branch:=_copy_state(w,base)
 	var poultry_pen:String=plots["PBL-000099"]
@@ -670,5 +874,6 @@ func run()->void:
 	check(deprived.stock.available("chicken_egg")==goods_before,"No worker does not fabricate collected goods")
 	check(int(deprived.life.event_counts.deaths)>prior_deaths,"Deprived animals suffer existing mortality rather than immortal herd stock")
 	_ledger_limit_fixtures(w,base,arrival+601)
+	await _keeper_full_session()
 	print("LIVESTOCK_ECONOMY_QA checks=",tested," failures=",failed," days=600 pens=",plots.size()," initial_animals=",discovered.size()," births=",births," milk=",p.available("cow_milk")," eggs=",p.available("chicken_egg")," wool=",p.available("sheep_wool")," receipts=",receipts.size()+produced.size()," forage_grown=",regenerated," grazed=",grazed," milk_day=",first_milk_day," runtime_ms=",(Time.get_ticks_usec()-start_time)/1000," ecology_hash=",e.state_hash())
 	quit(1 if failed else 0)
