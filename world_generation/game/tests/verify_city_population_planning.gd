@@ -1,6 +1,61 @@
 extends "res://game/tests/verify_city_citizen_families.gd"
 const Civil=preload("res://game/scripts/settlement_calendar.gd")
 
+func check_interim()->void:
+	var f:=Families.new(45,null)
+	f.people={"a":{"opening_resident":true},"b":{"opening_resident":true}}
+	f.pairs={"a":{"father_id":"b"}}
+	var tents:=[{"id":"portable","capacity":4,"interim":true}]
+	var proposed:=f.household_plan(1,["a","b"],tents,"a")
+	check(proposed.reserved==0 and proposed.split==1,"Interim beds cannot authorize a new pregnancy")
+	f.gestations={"a":{"father_id":"b"}}
+	var displaced:=f.household_plan(1,["a","b"],tents)
+	check(displaced.reserved==1 and displaced.together==1,"Already expecting family keeps an interim birth bed")
+	f.settle_homes(displaced)
+	var moved:=f.household_plan(2,["a","b"],tents+[{"id":"house","capacity":3}])
+	check(moved.sites.house.people==["a","b"] and moved.sites.house.expected==1 and moved.sites.portable.remaining==4,"Family and birth reservation move together")
+	f.people.c={"opening_resident":true}
+	f.people.d={"opening_resident":true}
+	f.pairs.c={"father_id":"d"}
+	f.gestations={"c":{"father_id":"d"}}
+	var crowded:=f.household_plan(2,["a","b","c","d"],tents+[{"id":"house","capacity":3}],"a")
+	check(crowded.split==1 and crowded.sites.house.people==["c","d"],"New proposal cannot displace an expecting family into interim beds")
+	var original:=def_data
+	def_data=preload("res://game/scripts/city_portable_shelter_catalog.gd").expand(original)
+	var t:=fixture(false)
+	def_data=original
+	var s:Survival=t.survival
+	var houses:=["BLD-001346","BLD-001348","BLD-000014","BLD-000014","BLD-000014"]
+	for i in houses.size():
+		var d:Dictionary=t.owner.definition(houses[i])
+		add_materials(t.stock,d,"reception"+str(i),4)
+		var point:Array=t.world.geodesic(0,0,60.0+50.0*i,0.0)
+		var site:Dictionary=t.owner.place(d.id,point[0],point[1],t.owner.current_day(),d.techs,false,d.era)
+		check(site.ok,"Place actual housing "+houses[i]+" "+str(site.get("reason","")))
+		if not site.ok:return
+		check(t.owner.set_crew(site.instance.id,6).ok,"Authorize housing crew")
+		if i!=3:continue
+		for day in range(1,91):
+			if not step(t,day).get("ok",false):return
+		var offer:=s.immigration_offer(90)
+		check(offer.get("interim")==8 and offer.reason.is_empty(),"All arrivals use interim beds before expansion")
+		if not offer.reason.is_empty():return
+		check(s.decide_immigration(90,90,true).ok,"Admit group into actual portable shelters")
+		var summary:Dictionary=s.population_planning_report(90).households
+		check(summary.permanent_slots==6 and summary.slots>summary.permanent_slots,"Permanent family spaces exclude interim beds")
+		check(summary.interim_beds==16 and summary.interim>=8 and summary.registered==38,"Interim count reflects both paid portable buildings")
+		for index in 8:
+			check(s.home_report(Families.traveller_id(90,index),90).get("interim",false),"Arrival assigned an interim address")
+		var copy:=Survival.new(t.world,t.stock,t.owner,t.camp)
+		check(copy.restore(s.snapshot(),90,t.stock.snapshot()) and copy.population_planning_report(90).households==summary,"Interim addresses restore without a second registry")
+		check(s.population_planning_report(90).households==summary,"Repeated inspection leaves registrations intact")
+	for day in range(91,151):
+		if not step(t,day).get("ok",false):return
+	var after:Dictionary=s.population_planning_report(150).households
+	check(after.interim==0 and after.interim_reserved==0 and after.registered==38,"New longhouse releases all interim beds")
+	var restored:=Survival.new(t.world,t.stock,t.owner,t.camp)
+	check(restored.restore(s.snapshot(),150,t.stock.snapshot()) and restored.families.residences==s.families.residences and t.stock.audit().valid,"Permanent addresses survive reload with conserved inventory")
+
 func check_winter_admission()->void:
 	var t:=fixture(false)
 	var s:Survival=t.survival
@@ -89,6 +144,7 @@ func check_immigration()->void:
 func run()->void:
 	def_data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"));catalog=Catalog.new()
 	check(catalog.valid,"Actual stock catalog")
+	check_interim()
 	check_winter_admission()
 	check_immigration()
 	var a:=fixture(true)

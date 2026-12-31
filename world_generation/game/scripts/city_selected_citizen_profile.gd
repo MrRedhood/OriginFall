@@ -50,6 +50,7 @@ static func profile_text(result:Dictionary)->String:
 	var lines:PackedStringArray=["Evidence: completed game day %d"%day,"Work status: "+str(result.availability)]
 	var home:Dictionary=result.get("home",{})
 	if home.get("assigned",false):
+		if home.get("interim",false):lines.append("Interim shelter · moves when permanent space opens")
 		if home.get("courtyard",false):lines.append("Courtyard house · elder volunteers welcome")
 		lines.append("%s %s · %d residents · %d beds · %d reserved for births"%["Home" if home.get("settled",false) else "Planned home",home.site,home.residents,home.capacity,home.reserved])
 		if home.has("distance_m"):lines.append("Home to recorded workplace · %d m in a straight line"%home.distance_m)

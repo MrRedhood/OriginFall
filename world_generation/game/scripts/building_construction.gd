@@ -1739,6 +1739,7 @@ func housing_locations_in_radius(lat:float,lon:float,radius:float,limit:int,whol
 		out.append({"id":str(row.id),"lat":float(row.lat),"lon":float(row.lon),"capacity":capacity})
 		if whole_homes:
 			if row.definition_id=="BLD-000015":out.back()["courtyard"]=true
+			if row.definition_id in PortableCatalog.IDS:out.back()["interim"]=true
 			continue
 		remaining-=capacity
 		if remaining<=0:break

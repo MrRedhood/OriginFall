@@ -5,7 +5,7 @@ Starting revision `e671994`. The table identifies code inspected or located unde
 | Area | Existing implementation or test evidence | Open work |
 |---|---|---|
 | 1. Setup and terrain | Independent world and regional routes | Difficulty presets, per-tile bonuses and terrain edits |
-| 2. Residents | Survival, thermal service, families, immigration and education | Equipment wear and interim housing |
+| 2. Residents | Survival, thermal service, families, immigration and education | Equipment wear and dedicated reception facilities |
 | 3. Labor | Careers, staffing reports and field crew limits | Nearest eligible replacement on death |
 | 4. Wellbeing | Civic services, public safety, family stress | Governance and responses to serious crime |
 | 5. Health | Hygiene, illness, sanitation and absence | Distinct illness rules and occupation risks |
@@ -15,7 +15,7 @@ Starting revision `e671994`. The table identifies code inspected or located unde
 | 9. Wild resources | Natural gathering and resource bindings | Fishing overlap, pollination and forest competition |
 | 10. Extraction | Surface worksites and raw water tanks | Exhaustion and mine upgrades |
 | 11. Processing | Production catalog, kiln and metal stock | Audit all recipe inputs through final consumers |
-| 12. Homes | Housing expansion and population capacity | Separate household slots and voluntary elder moves |
+| 12. Homes | Household registration, elder moves and interim housing | Dedicated nursing services and home inventories |
 | 13. Logistics | Specialized storage, local haul and starter market | Weight limits and producer backpressure across routes |
 | 14. Travel | Connected pedestrian route preview and construction | Bridge approaches, tunnels and cemetery capacity |
 | 15. Trade | Regional routes and finite material trade | Partner reputation and shipping schedules |
@@ -79,3 +79,11 @@ The staffing panel estimates fuel for the next 14 days using the camp’s daily 
 The planner uses the same resident IDs and household rules as admission. It allocates each operational communal hearth to nearby homes in settlement order, up to 15 people within 12 m. Nearby homes share the same service capacity. Each used hearth costs one unit per heating day. Opening or accepting an offer spends no fuel. The daily simulation still charges actual service based on local temperatures, clothing and citizen locations. The estimate assumes people stay home and existing hearths remain operational. It does not guarantee protection from extreme cold.
 
 The winter regression uses nine paid roundhouses and three hearths. After all three hearths open, a forecast of 14 cold days requires 42 units. Reserving one unit elsewhere blocks admission. Releasing it permits the group to enter, and the first daily receipt uses three units.
+
+### Interim housing
+
+All ten Neolithic portable residences (BLD-001341 through BLD-001350) serve as interim housing while erected, operational and in range. Each retains its original capacity of three to eight people, materials, research and relocation rules. Packing and moving a shelter removes it from the available pool. Ordinary fixed homes, including the early hide tent, keep their existing roles.
+
+The planner first fits existing dependent households. It prefers a permanent room that can take everyone, including expected children. Existing families may use temporary rooms when displaced. A proposed pregnancy requires a permanent room and cannot take priority over existing dependent groups. Remaining residents keep permanent addresses where possible. Registered boarders have first claim on permanent vacancies before newcomers. The planner then fills temporary beds. Day-end registration and the normal save format persist each change.
+
+Workers → Staffing distinguishes the number of arriving adults who would need interim shelter from occupied and reserved interim beds. The map and citizen profile identify temporary addresses. The population regression builds two longhouses and two portable residences, welcomes eight adults, restores that state and then adds a third longhouse. All 38 residents have permanent addresses after the expansion and reload.

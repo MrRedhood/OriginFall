@@ -284,12 +284,23 @@ func household_plan(day:int,ids:Array,homes:Array,extra_mother:String="",retain:
 		requests.append({"guardian":guardian,"members":members,"expected":expected,"size":members.size()+expected})
 	requests.sort_custom(func(a,b):return a.size>b.size if a.size!=b.size else a.guardian<b.guardian)
 	var sites:Dictionary={}
+	var permanent:Array=[]
+	var interim:Array=[]
 	var total_slots:=0
 	for home in homes:
 		var beds:=int(home.capacity)
 		var slots:=maxi(1,floori(beds/4.0)) if beds>=2 else 0
+		if home.get("interim",false):interim.append(home)
+		else:permanent.append(home)
 		total_slots+=slots
-		sites[home.id]={"courtyard":home.get("courtyard",false),"slots":slots,"used":0,"remaining":beds,"expected":0,"people":[]}
+		sites[home.id]={"interim":home.get("interim",false),"courtyard":home.get("courtyard",false),"slots":slots,"used":0,"remaining":beds,"expected":0,"people":[]}
+	# A proposed birth cannot take the last permanent room ahead of an
+	# existing dependent household and push that family into a tent.
+	if not interim.is_empty() and not extra_mother.is_empty():
+		for index in requests.size():
+			if requests[index].guardian==extra_mother:
+				requests.append(requests.pop_at(index))
+				break
 	var assigned:Dictionary={}
 	var together:=0
 	var reserved:=0
@@ -305,7 +316,11 @@ func household_plan(day:int,ids:Array,homes:Array,extra_mother:String="",retain:
 		for home in homes:
 			var site:Dictionary=sites[home.id]
 			if site.used>=site.slots or site.remaining<group.size:continue
+			# Existing dependents can share interim shelter. A proposed
+			# pregnancy must have a permanent place for the whole family.
+			if site.interim and group.guardian==extra_mother:continue
 			var returning:=int(support.get(home.id,0))
+			if not site.interim:returning+=MAX_LIVING+1
 			if returning>most or (returning==most and site.remaining<sites[best.id].remaining):
 				best=home
 				most=returning
@@ -323,34 +338,47 @@ func household_plan(day:int,ids:Array,homes:Array,extra_mother:String="",retain:
 	# housing. Fill free beds first, then lend any reserved beds temporarily.
 	var ordered:=ids.duplicate()
 	ordered.sort()
-	# Claim existing beds before filling vacancies, so unrelated newcomers
-	# and newly constructed homes cannot displace a returning resident.
-	if retain and not residences.is_empty():
-		var by_id:Dictionary={}
-		for home in homes:by_id[home.id]=home
+	# Keep established residents ahead of new arrivals when a bed opens.
+	# Within each type of housing, retain existing addresses before filling
+	# vacancies. Never borrow a reserved bed while a regular bed is free.
+	if not interim.is_empty() and not residences.is_empty():
+		var returning:Array=[]
+		var new_ids:Array=[]
 		for id in ordered:
-			if assigned.has(id) or not residences.has(id):continue
-			var previous:String=residences[id]
-			if not sites.has(previous) or sites[previous].remaining<=0:continue
-			sites[previous].remaining-=1
-			sites[previous].people.append(id)
-			assigned[id]=by_id[previous]
-	for emergency in [false,true]:
+			if residences.has(id):returning.append(id)
+			else:new_ids.append(id)
+		ordered=returning+new_ids
+	for tier in [permanent,interim]:
+		if tier.is_empty():continue
+		if retain and not residences.is_empty():
+			var by_id:Dictionary={}
+			for home in tier:by_id[home.id]=home
+			for id in ordered:
+				if assigned.has(id) or not residences.has(id):continue
+				var previous:String=residences[id]
+				if not by_id.has(previous) or sites[previous].remaining<=0:continue
+				sites[previous].remaining-=1
+				sites[previous].people.append(id)
+				assigned[id]=by_id[previous]
 		var cursor:=0
 		for id in ordered:
 			if assigned.has(id):continue
-			while cursor<homes.size():
-				var room:Dictionary=sites[homes[cursor].id]
-				if room.remaining>0 or (emergency and room.expected>0):break
-				cursor+=1
+			while cursor<tier.size() and sites[tier[cursor].id].remaining==0:cursor+=1
+			if cursor==tier.size():break
+			var home:Dictionary=tier[cursor]
+			sites[home.id].remaining-=1
+			sites[home.id].people.append(id)
+			assigned[id]=home
+	if assigned.size()<ordered.size() and reserved>0:
+		var cursor:=0
+		for id in ordered:
+			if assigned.has(id):continue
+			while cursor<homes.size() and sites[homes[cursor].id].expected==0:cursor+=1
 			if cursor==homes.size():break
 			var home:Dictionary=homes[cursor]
-			var site:Dictionary=sites[home.id]
-			if site.remaining>0:site.remaining-=1
-			else:
-				site.expected-=1
-				reserved-=1
-			site.people.append(id)
+			sites[home.id].expected-=1
+			reserved-=1
+			sites[home.id].people.append(id)
 			assigned[id]=home
 	# Moving a family is preferable to splitting one solely for continuity.
 	if retain and together<requests.size() and not residences.is_empty():

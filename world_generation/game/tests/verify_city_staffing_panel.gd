@@ -76,6 +76,13 @@ func run()->void:
 			return {"ok":true}
 		hud._refresh_workforce();await frames()
 		check(hud._arrival_buttons[0].visible and hud._arrival_buttons[0].disabled and hud._workforce_detail.text.contains("Short by 532 water"),"Offer shows shortage on mobile")
+		state.immigration.interim=5
+		var rooms:Dictionary=state.demographics.households
+		rooms.interim=3
+		rooms.interim_beds=8
+		rooms.interim_reserved=0
+		hud._refresh_workforce();await frames()
+		check(hud._workforce_detail.text.contains("5 of 8 arrivals would use interim shelter") and hud._workforce_detail.text.contains("Interim beds · 3 occupied") and hud._workforce_detail.text.contains("Permanent family spaces"),"Distinguish current interim residents from projected arrivals")
 		state.immigration.water=600
 		state.immigration.heating={"low":-3.0,"days":14,"hearths":3,"uncovered":0,"required":42,"available":41,"warning":"Need 1 more dry firewood","reason":"Need 1 more dry firewood"}
 		state.immigration.reason=state.immigration.heating.reason

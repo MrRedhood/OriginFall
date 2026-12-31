@@ -701,6 +701,7 @@ func _refresh_staffing_report(state:Dictionary)->void:
 	if offer.get("open",false):
 		lines.append("ARRIVALS · %d adults waiting through day %d"%[offer.size,offer.deadline])
 		lines.append("Beds %d/%d · 14-day reserves · food %d/%d · water %d/%d"%[offer.beds,offer.need,offer.food,offer.required,offer.water,offer.required])
+		if offer.get("interim",0)>0:lines.append("%d of %d arrivals would use interim shelter"%[offer.interim,offer.size])
 		var heat:Dictionary=offer.get("heating",{})
 		if heat.has("low"):
 			lines.append("Camp low %.1f°C · %d heating days · %d hearths · dry firewood %d/%d"%[heat.low,heat.days,heat.hearths,heat.available,heat.required])
@@ -722,6 +723,10 @@ func _refresh_staffing_report(state:Dictionary)->void:
 		lines.append("%s, Year %d: %d births · %d deaths"%[str(month.name),int(month.year),int(month.births),int(month.deaths)])
 		if demographics.has("households"):
 			var rooms:Dictionary=demographics.households
+			if rooms.get("interim_beds",0)>0:
+				lines.append("Interim beds · %d occupied · %d reserved · %d total"%[rooms.interim,rooms.interim_reserved,rooms.interim_beds])
+				lines.append("Permanent family spaces · %d of %d used"%[rooms.permanent_used,rooms.permanent_slots])
+				lines.append("Residents move out of temporary shelters as permanent space opens. New pregnancies need a permanent home.")
 			if demographics.ages.elder>0:lines.append("Courtyard homes · %d of %d elders · spare beds welcome volunteers"%[int(rooms.get("courtyard_elders",0)),demographics.ages.elder])
 			lines.append("Registered residents · %d of %d · home assignments update at day end"%[int(rooms.get("registered",0)),int(demographics.population)])
 			lines.append("Family spaces · %d of %d used · %d of %d expected children have a bed reserved"%[rooms.together,rooms.slots,rooms.reserved,rooms.expected])
