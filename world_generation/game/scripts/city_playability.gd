@@ -8,6 +8,8 @@ const REFERENCE:="reference_only"
 const PaidKiln=preload("res://game/scripts/city_paid_kiln.gd")
 const MaterialTrade=preload("res://game/scripts/city_player_material_trade.gd")
 const NoticeBoard=preload("res://game/scripts/city_public_notice_board.gd")
+const Sewer=preload("res://game/scripts/city_sewer_network.gd")
+const Shell=preload("res://game/scripts/city_exterior_plans.gd")
 const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const Civic=preload("res://game/scripts/city_civic_variant_catalog.gd")
@@ -113,6 +115,7 @@ static func building(d:Dictionary,catalog,owner=null)->Dictionary:
 			if not products.is_empty():effects.append("conditional_livestock_products")
 		if id=="BLD-000085":effects.append("specialist_carcass_processing")
 		if id=="BLD-000100":effects.append("specialist_feather_collection")
+	if id in [Sewer.LIFT,Sewer.YARD] and Shell.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("paid_wastewater_route")
 	if MaterialTrade.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("finite_player_material_trade")
 	if NoticeBoard.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("civic_information")
 	if Storage.aux_matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():

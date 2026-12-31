@@ -72,7 +72,7 @@ func run()->void:
 			s.construction=c;s.production=p
 			var old:Dictionary=p.snapshot()
 			var readiness:=Network.planning_view(s,point,day)
-			check(readiness.route.ok and readiness.route.pipe_units==q.pipe_units and readiness.pipe_stock==0 and readiness.scope.contains("prototype"),"Planning view reports actual nearby endpoints, route and free canonical stock without claiming a playable service")
+			check(readiness.route.ok and readiness.route.pipe_units==q.pipe_units and readiness.pipe_stock==0 and readiness.scope.contains("route survey") and readiness.available_stock_credit==0,"Planning view reports actual nearby endpoints, route and free canonical stock without claiming a playable service")
 			check(p.snapshot()==old and net.snapshot().is_empty(),"Repeated route planning creates no owner, receipt or stock mutation")
 			var far:Array=w.geodesic(point[0],point[1],1000,0)
 			check(not Network._leg(w,point,far,day).ok,"Overlong actual world route is bounded")
@@ -100,6 +100,37 @@ func run()->void:
 	check(flooded.captured==0 and flooded.uncaptured==16 and flooded.closing==[16,24,8],"Full buffers reject inflow instead of deleting or inventing mass")
 	var blocked:=Network._step([8,4,2],16,false)
 	check(blocked.closing==[8,4,2] and blocked.outflow==0 and blocked.uncaptured==16,"Unavailable route freezes owned buffers and rejects fresh inflow")
-	print("CITY_SEWER_NETWORK_EVIDENCE ",JSON.stringify({"actual_day":day,"captured":produced,"outflow":outflow,"buffers":net.buffers,"pipe_units":net.route.get("pipe_units"),"stock_valid":p.audit().valid,"gameplay_status":"standalone constructed-owner prototype; reference-only endpoints"}))
+	var duplicate:=net.snapshot()
+	check(not net.restore(raw) and net.snapshot()==duplicate,"Restore cannot overwrite an existing paid owner")
+	var visits:Array=h._visits.duplicate(true)
+	for v in visits:
+		if v.definition_id==Facilities.BATH:
+			h._visits.append(v.duplicate(true))
+			check(net._wash_inflow(day,ids[0])==-1,"Duplicate named wash rejected even with a valid daily receipt")
+			h._visits=visits
+			break
+	check(not net.advance_day(day).ok and net.snapshot()==duplicate,"Cannot replay the same wash day")
+	check(net.close_intake(day).ok and not net.close_intake(day).ok,"One irreversible intake closure")
+	var draining:=Network.new(w,c,p,h)
+	check(draining.restore(JSON.parse_string(JSON.stringify(net.snapshot()))),"Pending drain survives JSON")
+	var drained:=0
+	for i in 12:
+		if draining.retired():break
+		day+=1
+		check(advance(c,day,512,true) and h.advance_day(day,citizens,TECHS,"Industrial").ok,"Drain uses real calendar")
+		var flow:Dictionary=draining.advance_day(day)
+		check(flow.ok and flow.record.inflow==0,"No new intake after disconnect")
+		drained+=int(flow.record.outflow)
+		check(citizens.advance_day(day,0,h.benefits(),h.washed_ids()).ok,"Survival continues while draining")
+	check(draining.retired() and drained==produced-outflow and p.audit().valid,"Entire retained mass drained with conserved inventory")
+	check(not draining.advance_day(day).ok and not draining.install(ids[0],ids[1],ids[2],day).ok,"Retired route cannot consume twice")
+	var archive:=draining.snapshot()
+	check(Network.new(w,c,p,h).restore(archive),"Retired paid route remains auditable")
+	archive.drain_day=0
+	check(not Network.new(w,c,p,h).restore(archive),"Impossible closure rejected")
+	check(not Network.new(w,c,p,h).restore(raw),"Stale active route rejected")
+	print("ASTRA_DRAIN remaining=",draining.buffers," drained=",drained," day=",day)
+	day=net.last_day
+	print("CITY_SEWER_NETWORK_EVIDENCE ",JSON.stringify({"actual_day":day,"captured":produced,"outflow":outflow,"buffers":net.buffers,"pipe_units":net.route.get("pipe_units"),"stock_valid":p.audit().valid,"gameplay_status":"controlled construction and paid route fixture"}))
 	print("CITY_SEWER_NETWORK_QA checks=",tested," failures=",failed)
 	quit(1 if failed else 0)

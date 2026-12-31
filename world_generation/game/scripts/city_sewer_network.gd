@@ -23,6 +23,7 @@ var hygiene
 var route:Dictionary={}
 var history:Array=[]
 var last_day:=-1
+var drain_day:=-1
 var buffers:=[0,0,0]
 
 func _init(w,c,p,h)->void:
@@ -70,16 +71,16 @@ static func planning_view(session,point:Array,day:int)->Dictionary:
 			if c.structurally_ready(str(row.id)):selected=str(row.id);break
 		ids.append(selected);nearest[type]={"nearby":rows.size(),"completed":not selected.is_empty(),"instance_id":selected}
 	var q:=quote(session.world,c,ids[0],ids[1],ids[2],day) if ids.all(func(id):return not id.is_empty()) else {"ok":false,"reason":"Completed local service endpoints not all present"}
-	return {"scope":"Wastewater network readiness (prototype; not an operational player service)","nearby":nearest,"route":q,"pipe_stock":session.production.available(PIPE) if session.production!=null else 0,"lift_capacity":LIFT_CAP,"yard_capacity":YARD_CAP,"finished_capacity":FINISHED_CAP,"daily_transfer":TRANSFER,"daily_treatment":TREAT,"daily_outflow":OUTFLOW,"available_stock_credit":0}
+	return {"scope":"Wastewater route survey","nearby":nearest,"route":q,"pipe_stock":session.production.available(PIPE) if session.production!=null else 0,"lift_capacity":LIFT_CAP,"yard_capacity":YARD_CAP,"finished_capacity":FINISHED_CAP,"daily_transfer":TRANSFER,"daily_treatment":TREAT,"daily_outflow":OUTFLOW,"available_stock_credit":0}
 
 func _boundary(day:int)->bool:
 	return owner!=null and stock!=null and owner.current_day()==day and not owner.pending_work() and stock.clock==day*24 and not stock.is_tick_pending()
 func _receipt(q:Dictionary)->String:return "sewer-pipe:%s:%s:%s:%s"%[str(world.world_seed),q.source,q.lift,q.yard]
 
-# Prototype owner only; not currently dispatched by the ordinary session.
+# One paid route per settlement, retained for audit after retirement.
 # Explicit material consumption: no fictitious pipe purchase or charge.
 func install(source:String,lift:String,yard:String,day:int)->Dictionary:
-	if not route.is_empty() or not _boundary(day):return {"ok":false,"reason":"One installed route per prototype owner, at a settled day"}
+	if not route.is_empty() or not _boundary(day):return {"ok":false,"reason":"One lifetime route per settlement, at a settled day"}
 	var q:=quote(world,owner,source,lift,yard,day)
 	if not q.ok:return q
 	var receipt:=_receipt(q);var req:Dictionary={PIPE:int(q.pipe_units)}
@@ -87,6 +88,7 @@ func install(source:String,lift:String,yard:String,day:int)->Dictionary:
 	if not stock.consume_reservation(receipt):stock.release_reservation(receipt);return {"ok":false,"reason":"Pipe reservation could not settle"}
 	route={"source":source,"lift":lift,"yard":yard,"pipe_units":int(q.pipe_units),"installed_day":day}
 	last_day=day
+	if hygiene!=null:hygiene.witness_washes(true)
 	return {"ok":true,"receipt":receipt,"pipe_units":route.pipe_units}
 
 # Actual named bathhouse completed visits are the only inflow. Latrine and
@@ -101,6 +103,7 @@ func _wash_inflow(day:int,source:String)->int:
 		seen[v.entity_id]=true;total+=1
 		if v.station==source:count+=1
 	if total!=wash:return -1
+	if wash>0 and int(today.get("wash_sites",{}).get(source,0))!=count:return -1
 	if wash==0:return 0
 	var receipt:Dictionary=stock.reservation(hygiene._receipt(day,today))
 	if receipt.get("status")!="consumed" or int(receipt.get("hour",-1))!=day*24 or receipt.get("requirements",{})!=view.supplies_used_today or int(view.supplies_used_today.get("rainwater",0))<wash*2:return -1
@@ -116,17 +119,43 @@ static func _step(opening:Array,inflow:int,ready:bool)->Dictionary:
 	var out:=mini(OUTFLOW,finished) if ready else 0
 	return {"opening":opening.duplicate(),"inflow":inflow,"captured":captured,"uncaptured":inflow-captured,"transfer":transfer,"treated":treated,"outflow":out,"closing":[lift-transfer,raw-treated,finished-out],"ready":ready}
 
+func eligible(research,day:int)->bool:
+	if research==null or not owner.research_active():return false
+	for id in TYPES:
+		var family:String=owner.research_family(id)
+		if family.is_empty() or not research.purchased.has(family) or int(research.purchased[family])>day:return false
+		for tech in owner.definition(id).techs:
+			if tech not in research.techs():return false
+	return true
+
+func retired()->bool:
+	return drain_day>=0 and buffers==[0,0,0]
+
+func exhausted()->bool:
+	return history.size()>=MAX_DAYS
+
+func settled(day:int)->bool:
+	return route.is_empty() or retired() or exhausted() or last_day==day
+
+func close_intake(day:int)->Dictionary:
+	if route.is_empty() or drain_day>=0 or not _boundary(day) or last_day!=day:
+		return {"ok":false,"reason":"Select an active settled route."}
+	drain_day=day
+	if hygiene!=null:hygiene.witness_washes(false)
+	return {"ok":true,"reason":"Intake closed. Remaining wastewater must drain before demolition. No pipe refund."}
+
 func advance_day(day:int)->Dictionary:
-	if route.is_empty() or not _boundary(day) or day!=last_day+1 or history.size()>=MAX_DAYS:return {"ok":false,"reason":"No installed route, unsettled/skipped day or history capacity"}
-	var inflow:=_wash_inflow(day,route.source)
+	if retired() or route.is_empty() or not _boundary(day) or day!=last_day+1 or history.size()>=MAX_DAYS:return {"ok":false,"reason":"No installed route, unsettled/skipped day or history capacity"}
+	var inflow:=0 if drain_day>=0 else _wash_inflow(day,route.source)
 	if inflow<0:return {"ok":false,"reason":"No matching settled hygiene receipt"}
 	var ready:=bool(quote(world,owner,route.source,route.lift,route.yard,day).ok)
 	var row:=_step(buffers,inflow,ready);row.day=day
 	history.append(row);buffers=row.closing.duplicate();last_day=day
+	if exhausted() and hygiene!=null:hygiene.witness_washes(false)
 	return {"ok":true,"day":day,"record":row.duplicate(true)}
 
 func view()->Dictionary:
-	return {"installed":not route.is_empty(),"day":last_day,"route":route.duplicate(true),"buffers":{"lift":buffers[0],"yard":buffers[1],"finished":buffers[2]},"capacities":{"lift":LIFT_CAP,"yard":YARD_CAP,"finished":FINISHED_CAP},"last":history.back().duplicate(true) if not history.is_empty() else {},"remaining_history_days":MAX_DAYS-history.size(),"scope":"Standalone in-game treatment-accounting prototype; no potable water, sludge stock, or environmental certification"}
+	return {"installed":not route.is_empty(),"day":last_day,"route":route.duplicate(true),"buffers":{"lift":buffers[0],"yard":buffers[1],"finished":buffers[2]},"capacities":{"lift":LIFT_CAP,"yard":YARD_CAP,"finished":FINISHED_CAP},"last":history.back().duplicate(true) if not history.is_empty() else {},"remaining_history_days":MAX_DAYS-history.size(),"scope":"Treatment accounting; no potable water, sludge stock, or environmental certification"}
 
 static func _exact_array(raw:Variant,expected:Array)->bool:
 	if not raw is Array or raw.size()!=expected.size():return false
@@ -146,25 +175,33 @@ static func _exact_row(raw:Dictionary,expected:Dictionary)->bool:
 	return true
 
 func snapshot()->Dictionary:
-	return {} if route.is_empty() else {"schema":SCHEMA,"route":route.duplicate(true),"history":history.duplicate(true),"day":last_day,"buffers":buffers.duplicate()}
+	return {} if route.is_empty() else {"schema":SCHEMA,"drain_day":drain_day,"route":route.duplicate(true),"history":history.duplicate(true),"day":last_day,"buffers":buffers.duplicate()}
 
 func restore(raw:Variant)->bool:
-	if not raw is Dictionary:return false
-	if raw.is_empty():return route.is_empty()
-	if raw.size()!=5 or raw.get("schema")!=SCHEMA or not raw.get("route") is Dictionary or not raw.get("history") is Array or raw.history.size()>MAX_DAYS or not raw.get("buffers") is Array:return false
+	if not route.is_empty() or not raw is Dictionary:return false
+	if raw.is_empty():return true
+	if raw.size()!=6 or raw.get("schema")!=SCHEMA or not raw.get("route") is Dictionary or not raw.get("history") is Array or raw.history.size()>MAX_DAYS or not raw.get("buffers") is Array:return false
 	var r:Dictionary=raw.route
 	if r.size()!=5 or not _whole(r.get("installed_day"),0,owner.current_day()) or not _whole(r.get("pipe_units"),2,128) or not _whole(raw.get("day"),int(r.installed_day),owner.current_day()) or raw.history.size()!=int(raw.day)-int(r.installed_day):return false
+	if not _whole(raw.get("drain_day"),-1,int(raw.day)):return false
+	var cutoff:=int(raw.drain_day)
+	if cutoff!=-1 and cutoff<int(r.installed_day):return false
 	var ids:Array=[r.get("source"),r.get("lift"),r.get("yard")];var records:Array=[]
 	for i in 3:
 		if not ids[i] is String:return false
 		var b:Dictionary=owner.get_instance(ids[i])
-		if b.is_empty() or b.get("definition_id")!=TYPES[i]:return false
+		if b.is_empty() or b.get("definition_id")!=TYPES[i] or int(b.created_day)>int(r.installed_day):return false
+		var def:Dictionary=owner.definition(TYPES[i]);var completion:Dictionary=stock.reservation("build:"+ids[i]+":stage:"+str(def.stages.size()-1))
+		if completion.get("status")!="consumed" or int(completion.get("hour",MAX_DAYS*24))>int(r.installed_day)*24:return false
+		if b.status not in ["complete","repairing"] and not (cutoff>=0 and b.has("demolition") and _exact_array(raw.buffers,[0,0,0])):return false
 		records.append(b)
 	var expected_pipes:=0
 	for i in 2:
 		var a:Array=_point(records[i]);var z:Array=_point(records[i+1]);var meters:float=world.distance_m(a[0],a[1],z[0],z[1])
 		if not is_finite(meters) or meters<1.0 or meters>LEG_M:return false
-		expected_pipes+=ceili(meters/4.0)
+		var leg:=_leg(world,a,z,int(r.installed_day))
+		if not leg.ok:return false
+		expected_pipes+=int(leg.pipe_units)
 	if int(r.pipe_units)!=expected_pipes:return false
 	var receipt:Dictionary=stock.reservation(_receipt(r))
 	if receipt.get("status")!="consumed" or int(receipt.get("hour",-1))!=int(r.installed_day)*24 or receipt.get("requirements",{})!={PIPE:int(r.pipe_units)}:return false
@@ -172,18 +209,25 @@ func restore(raw:Variant)->bool:
 	for row in raw.history:
 		day+=1
 		if not row is Dictionary or not _whole(row.get("day"),day,day) or not row.get("ready") is bool or not _whole(row.get("inflow"),0,64) or int(row.inflow)%2!=0:return false
-		# Historical hygiene owns aggregate per-day wash counts, not per-site
-		# visit IDs. Validate aggregate funded upper bound; latest runtime
-		# collection above checks the exact selected source's named visits.
+		## For new live connected days, exact site counts are bound into the
+		# paid hygiene receipt ID. Prior unconnected saves have no site rows.
 		var h:Dictionary=hygiene._history.get(str(day),{}) if hygiene!=null else {}
-		if int(row.inflow)>int(h.get("wash",0))*2:return false
+		if (cutoff<0 or day<=cutoff) and (int(h.get("wash",0))>0 and not h.has("wash_sites") or int(row.inflow)!=int(h.get("wash_sites",{}).get(ids[0],0))*2):return false
 		if int(row.inflow)>0:
 			var paid:Dictionary=stock.reservation(hygiene._receipt(day,h))
 			if paid.get("status")!="consumed" or int(paid.get("hour",-1))!=day*24 or paid.get("requirements",{})!=hygiene._requirements(h) or int(paid.get("requirements",{}).get("rainwater",0))<int(row.inflow):return false
-		if hygiene!=null and hygiene.synchronized(day) and _wash_inflow(day,ids[0])!=int(row.inflow):return false
+		if cutoff>=0 and day>cutoff:
+			if int(row.inflow)!=0 or current==[0,0,0]:return false
+		elif hygiene!=null and hygiene.synchronized(day) and _wash_inflow(day,ids[0])!=int(row.inflow):return false
 		var expected:=_step(current,int(row.inflow),row.ready);expected.day=day
 		if not _exact_row(row,expected):return false
 		validated.append(expected);current=expected.closing
 	if not _exact_array(raw.buffers,current):return false
+	if validated.size()<MAX_DAYS and not (cutoff>=0 and current==[0,0,0]):
+		# Construction can settle one day before the hygiene owner during a save.
+		if hygiene==null or not hygiene.synchronized(day) or day<owner.current_day()-1:return false
+	drain_day=cutoff
 	route={"source":ids[0],"lift":ids[1],"yard":ids[2],"pipe_units":int(r.pipe_units),"installed_day":int(r.installed_day)}
-	history=validated;buffers=current;last_day=int(raw.day);return true
+	history=validated;buffers=current;last_day=int(raw.day)
+	if hygiene!=null:hygiene.witness_washes(drain_day<0 and not exhausted())
+	return true

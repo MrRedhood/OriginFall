@@ -17,7 +17,7 @@ static func caption(report:Dictionary)->String:
 	var lines:Array[String]=["Utility network survey · Day %d"%int(report.day),"ELECTRICITY · capacity planning only"]
 	var power:=Grid.caption(grid)
 	lines.append(power if not power.is_empty() else "No supported grid information at this location.")
-	lines.append("WASTEWATER · readiness/prototype only")
+	lines.append("WASTEWATER · route availability")
 	if sewer.is_empty():
 		lines.append("No supported local route information.")
 	else:
@@ -27,8 +27,8 @@ static func caption(report:Dictionary)->String:
 			var row:Dictionary=sewer.nearby.get(kind,{})
 			lines.append("%s: %s (%d nearby)"%[names[kind],"completed" if row.get("completed",false) else "no completed endpoint",int(row.get("nearby",0))])
 		var route:Dictionary=sewer.get("route",{})
-		lines.append("Route: "+str(route.get("reason","Potential bounded route; not installed")))
+		lines.append("Route: "+str(route.get("reason","Local route within reach")))
 		lines.append("Actual available ceramic pipes: %d"%int(sewer.get("pipe_stock",0)))
-		lines.append("Prototype limits: lift %d, raw %d, treated %d; transfer %d, treatment %d, outflow %d game units/day."%[sewer.lift_capacity,sewer.yard_capacity,sewer.finished_capacity,sewer.daily_transfer,sewer.daily_treatment,sewer.daily_outflow])
+		lines.append("Network limits: lift %d, raw %d, treated %d; transfer %d, treatment %d, outflow %d game units/day."%[sewer.lift_capacity,sewer.yard_capacity,sewer.finished_capacity,sewer.daily_transfer,sewer.daily_treatment,sewer.daily_outflow])
 	lines.append("No delivered electricity, wastewater treatment, stock credit or service bonus is guaranteed by this inspection.")
 	return "\n".join(lines)

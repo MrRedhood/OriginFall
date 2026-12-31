@@ -1,4 +1,5 @@
 extends "res://game/tests/verify_construction.gd"
+const Dispatch=preload("res://game/scripts/city_transformer_dispatch.gd")
 const Grid=preload("res://game/scripts/city_renewable_grid.gd")
 const Session=preload("res://game/scripts/independent_session.gd")
 const Virtual=preload("res://game/scripts/virtual_world.gd")
@@ -63,6 +64,19 @@ func run()->void:
 	var far_row:Dictionary=full.nodes.filter(func(n):return n.id==far)[0]
 	check(relay_row.allocation==16 and far_row.allocation==0 and far_row.demand==5,"Isolated real load remains completely unserved")
 	check(full==Grid.read(w,owner,relay,day,techs) and stock.snapshot()==inventory and owner.snapshot()==before,"Repeat survey has no stock, receipt or construction mutation")
+	var dispatch:=Dispatch.new(w,owner,relay,day)
+	check(dispatch.settle(day,techs,[saw_a,saw_a]).is_empty() and dispatch.settle(day,techs,["unknown"]).is_empty(),"No double or unknown load")
+	var clear_run:=dispatch.settle(day,techs,[far,saw_b,saw_a])
+	check(clear_run.consumed==8 and clear_run.closing==4 and clear_run.deliveries[far]==0 and clear_run.deliveries[saw_b]==0,"Paid transformer, sorted full-duty load, no distant service, reserve charged")
+	check(dispatch.settle(day,techs,[lab]).is_empty() and dispatch.settle(day+2,techs,[]).is_empty(),"One daily dispatch, no skipped day")
+	var replay:=Dispatch.new(w,owner,relay,day)
+	var actual:Dictionary=JSON.parse_string(JSON.stringify(clear_run))
+	actual.closing+=1
+	check(not replay.replay(actual,day,techs,[far,saw_b,saw_a]) and replay.snapshot().is_empty(),"Forged reserve rejected atomically")
+	check(replay.replay(JSON.parse_string(JSON.stringify(clear_run)),day,techs,[saw_a,saw_b,far]) and replay.snapshot()==dispatch.snapshot(),"Exact authoritative replay independent of request order")
+	var unlicensed:=Dispatch.new(w,owner,relay,day)
+	check(unlicensed.settle(day,[],[saw_a]).consumed==0,"Research required for power")
+	print("ASTRA_FEEDER ",JSON.stringify(clear_run))
 	var empty_tech:=Grid.read(w,owner,relay,day,[])
 	check(empty_tech.ok and empty_tech.generation_potential==0 and empty_tech.requested==0 and empty_tech.allocated==0,"Missing real research gate cannot allocate capacity")
 	check(Grid.read(w,owner,relay,day+1,techs).is_empty(),"Incomplete future day cannot be surveyed")
@@ -75,11 +89,21 @@ func run()->void:
 	restored.set_research_gates(gates)
 	check(restored.restore(JSON.parse_string(JSON.stringify(before))) and full==Grid.read(w,restored,relay,day,techs),"Derived network reproduces after exact construction save round-trip")
 	check(owner.request_repair(relay).ok,"Actual worn transformer enters repair")
+	var offline:=Dispatch.new(w,owner,relay,day)
+	check(offline.settle(day,techs,[saw_a]).consumed==0,"Under-repair transformer cannot deliver")
 	var broken:=Grid.read(w,owner,gen_a,day,techs)
 	check(broken.ok and broken.generation_potential==24 and broken.allocated==0 and broken.shortfall==26,"Actual unavailable relay disconnects all loads; generation never teleports")
 	for later in range(day+1,day+20):
 		if not advance(owner,later,128,true):quit(1);return
-		if owner.is_operational(relay):break
+		w.storm=true
+		var outage:=dispatch.settle(later,techs,[lab])
+		check(not outage.is_empty() and outage.opening+outage.generation==outage.closing+outage.consumed+outage.feeder_loss+outage.wire_loss+outage.curtailed,"Storm reserve and loss conservation")
+		if owner.is_operational(relay):
+			check(outage.consumed==5 and outage.closing==0,"Repaired relay supplies lab from storm output and retained charge")
+			print("ASTRA_RESTORED ",JSON.stringify(outage))
+			break
+		check(outage.consumed==0 and outage.closing==4,"Outage isolates battery")
+	w.storm=false
 	var repaired:=Grid.read(w,owner,relay,owner.current_day(),techs)
 	check(repaired.ok and repaired.allocated==16 and owner.is_operational(relay),"Actual paid maintenance restores network readiness")
 	check(stock.audit().valid and Grid.caption(full).contains("capacity planning"),"Finite stock audit and truthful selected-building label")

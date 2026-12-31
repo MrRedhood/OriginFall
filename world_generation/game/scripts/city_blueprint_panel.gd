@@ -36,6 +36,8 @@ var _accept:CheckBox
 var _overlay_mode:OptionButton
 var _overlay_grid:GridContainer
 var _overlay_summary:Label
+var _sewer_action:Button
+var _sewer_order:Dictionary={}
 var _utility_button:Button
 var _utility_summary:Label
 var _utility_day:=-1
@@ -106,7 +108,9 @@ func _build()->void:
 	_condition_open=_button(overlay,"Open site / repair review","ConditionOpen",_open_condition_site);_condition_open.hide()
 	_condition_picker.item_selected.connect(func(i):_condition_open.disabled=i<0 or i>=_condition_ids.size())
 	_utility_button=_button(overlay,"Inspect utility network readiness","UtilitySurvey",_inspect_utilities)
-	_utility_summary=_label(overlay,"Utilities are planning/readiness only; select to inspect.")
+	_utility_summary=_label(overlay,"Inspect local utilities.")
+	_sewer_action=_button(overlay,"Review wastewater","SewerAction",_apply_sewer)
+	_sewer_action.hide()
 	_overlay_summary=_label(overlay,"Select a layer and inspect the current camera area.")
 	var zone_scroll:=ScrollContainer.new();zone_scroll.name="Zones";zone_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;tabs.add_child(zone_scroll);_zone_tab=zone_scroll
 	var zone_box:=VBoxContainer.new();zone_box.size_flags_horizontal=Control.SIZE_EXPAND_FILL;zone_scroll.add_child(zone_box)
@@ -167,7 +171,7 @@ func _apply_layout()->void:
 		var actual_scale:=Geometry.window_from_local(canvas).y.length()
 		if is_finite(actual_scale) and actual_scale>=.25:scale=actual_scale
 	var touch:=maxf(48.0,ceilf(48.0/scale))
-	for control in [_copy_first,_copy_second,_rotate,_review,_confirm,_accept,_overlay_refresh,_overlay_mode,_condition_picker,_condition_open,_utility_button,find_child("PlanningClose",true,false),find_child("PlanningClear",true,false)]:
+	for control in [_copy_first,_copy_second,_rotate,_review,_confirm,_accept,_overlay_refresh,_overlay_mode,_condition_picker,_condition_open,_utility_button,_sewer_action,find_child("PlanningClose",true,false),find_child("PlanningClear",true,false)]:
 		if is_instance_valid(control):control.custom_minimum_size.y=touch
 	for control in _zone_controls:
 		if is_instance_valid(control):control.custom_minimum_size.y=touch
@@ -193,7 +197,9 @@ func _clear_condition_picker()->void:
 	if is_instance_valid(_condition_open):_condition_open.disabled=true;_condition_open.hide()
 func _clear_overlay_cells(message:String)->void:
 	_utility_day=-1
-	if is_instance_valid(_utility_summary):_utility_summary.text="Utilities are planning/readiness only; select to inspect."
+	_sewer_order.clear()
+	if is_instance_valid(_sewer_action):_sewer_action.hide()
+	if is_instance_valid(_utility_summary):_utility_summary.text="Inspect local utilities."
 	_dated_inspected_day=-1;_clear_condition_picker()
 	if is_instance_valid(_overlay_summary):_overlay_summary.text=message
 	for cell in _overlay_cells:cell.color=Color("#52605d")
@@ -269,6 +275,32 @@ func _inspect_utilities()->void:
 	var report:=Utilities.read(_bound_session,_point(),day)
 	_utility_summary.text=Utilities.caption(report)
 	_utility_day=day
+	_sewer_action.hide()
+	_sewer_order.clear()
+	if not report.ok or _bound_session.sewer==null:return
+	var net=_bound_session.sewer
+	if not net.route.is_empty():
+		var state:String="Retired" if net.retired() else ("Draining" if net.drain_day>=0 else "Connected")
+		_utility_summary.text+="\n%s · Lift %d · Raw %d · Treated %d · Last outflow %d"%[state,net.buffers[0],net.buffers[1],net.buffers[2],net.view().last.get("outflow",0)]
+		if net.exhausted():
+			_utility_summary.text+="\nHistory full. Network paused with buffers retained."
+			return
+		if net.drain_day>=0:return
+		_sewer_order={"api":1,"action":"disconnect_sewer"}
+		_sewer_action.text="Retire permanently · drain first"
+	else:
+		var q:Dictionary=report.sewer.get("route",{})
+		if not q.get("ok",false) or not net.eligible(_bound_session.research,day):return
+		_utility_summary.text+="\nOne lifetime route · %s → %s → %s"%[q.source,q.lift,q.yard]
+		_sewer_order={"api":1,"action":"install_sewer","source":q.source,"lift":q.lift,"yard":q.yard}
+		_sewer_action.text="Install · spend %d pipes"%q.pipe_units
+	_sewer_action.show()
+
+func _apply_sewer()->void:
+	if not _sync_owner() or _sewer_order.is_empty() or _utility_day!=_bound_session.construction.current_day():return
+	var result:Dictionary=_dispatch.call(_sewer_order.duplicate(),_utility_day) if _dispatch.is_valid() else _bound_session.command(_sewer_order.duplicate(),_utility_day)
+	_inspect_utilities()
+	if not result.ok:_utility_summary.text+="\n"+str(result.reason)
 
 func _refresh_overlay()->void:
 	if not _sync_owner():return
@@ -421,7 +453,7 @@ func _zone_erase()->void:
 func _process(delta:float)->void:
 	if not visible or not _built:return
 	if _utility_day>=0 and _bound_session!=null and int(_bound_session.construction.current_day())!=_utility_day:
-		_utility_day=-1;_utility_summary.text="Calendar changed. Inspect utility readiness again."
+		_sewer_action.hide();_sewer_order.clear();_utility_day=-1;_utility_summary.text="Calendar changed. Inspect utility readiness again."
 	# The first TabContainer minimum-size pass may grow the window before
 	# its scroll children settle. Restore the safe viewport dimensions.
 	if _layout_size!=Vector2.ZERO and (size.x>_layout_size.x+.5 or size.y>_layout_size.y+.5):_apply_layout()

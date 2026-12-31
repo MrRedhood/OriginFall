@@ -2472,7 +2472,7 @@ func _open_planned_maintenance_site(id:String)->void:
 func _planning_dispatch(raw:Dictionary,requested_day:int)->Dictionary:
 	if requested_day!=_current_game_day() or not _economy_settled() or map_open or camp_picker!=null:
 		return {"ok":false,"reason":"Calendar or site preparation changed. Review the district again."}
-	if raw.get("action")!="paste_blueprint":return {"ok":false,"reason":"Invalid planning action."}
+	if raw.get("action") not in ["paste_blueprint","install_sewer","disconnect_sewer"]:return {"ok":false,"reason":"Invalid planning action."}
 	return _workshop_command(raw)
 
 func _show_blueprint_quote(quote:Dictionary)->void:

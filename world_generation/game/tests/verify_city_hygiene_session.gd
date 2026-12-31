@@ -27,6 +27,15 @@ func run()->void:
 	e=migrated.ecology;day_to(e,s,1)
 	ck(s.synchronized(1) and s.hygiene.synchronized(1) and s.hygiene.benefits().is_empty(),"Actual no-service day fully synchronized")
 	var current:=_checkpoint(w,s,e)
+	ck(s.sewer!=null and s.sewer.snapshot().is_empty() and not current.has("wastewater"),"Legacy settlement gets inert owner without new ledger entries")
+	for kind in s.sewer.TYPES:
+		var family:String=s.construction.research_family(kind)
+		print("AS_U03_GATE ",kind," ",family," ",s.construction.definition(kind).techs)
+		ck(not family.is_empty(),"Actual endpoint research family")
+	var bad:=current.duplicate(true)
+	bad.wastewater={"schema":1,"history":[]}
+	ck(s.load_snapshot(bad).is_empty() and _checkpoint(w,s,e)==current,"Malformed utility fails before mutation")
+	ck(not s.command({"api":1,"action":"install_sewer","source":"x","lift":"y","yard":"z"},1).ok and not s.command({"api":1,"action":"disconnect_sewer"},1).ok and _checkpoint(w,s,e)==current,"No premature installation or free pipe refund")
 	var restored:Dictionary=s.load_snapshot(JSON.parse_string(JSON.stringify(current,"",true,true)))
 	ck(not restored.is_empty() and s.hygiene.snapshot()==current.hygiene_care and s.production.audit().valid,"Actual combined current full save exact restore")
 	if restored.is_empty():quit(1);return
