@@ -45,6 +45,7 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /.github/workflows/android-v1-preview.yml
             /world_generation/project.godot
             /world_generation/export_presets.cfg
             /world_generation/*.gd
