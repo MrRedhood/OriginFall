@@ -45,20 +45,28 @@ def omit_optional_close_packs(project, manifest):
     # untouched; the renderer already falls back when HQ is absent.
     omit = {"animal_assets/close/African_Elephant_close.glb", "animal_assets/close/Bengal_Tiger_close.glb",
             "animal_assets/close/Rabbit_close.glb", "animal_assets/close/WildBoar_close.glb",
-            "animal_assets/close/Horse_close.glb"}
+            "animal_assets/close/Horse_close.glb", "animal_assets/close/Deer_close.glb"}
     omitted = []
     kept = []
+    targets = []
+    # Verify the full exact roster and every bounded isolated export copy
+    # BEFORE unlinking any one of them: a late bad hash/missing file may not
+    # partially trim the stage or obscure the original integrity failure.
+    all_targets = [row["target"] for row in manifest["asset_packs"]]
+    if len(set(all_targets)) != len(all_targets) or not omit.issubset(all_targets):
+        raise ValueError("Unexpected integrated optional-inspection roster")
+    root = project.resolve()
     for row in manifest["asset_packs"]:
         if row["target"] not in omit:
             kept.append(row)
             continue
         target = project / row["target"]
-        if target.stat().st_size != row["actual_bytes"] or sha256(target) != row["actual_sha256"]:
+        if target.is_symlink() or not target.is_file() or not target.resolve().is_relative_to(root) or target.stat().st_size != row["actual_bytes"] or sha256(target) != row["actual_sha256"]:
             raise ValueError("Optional integrated inspection pack changed after staging")
-        target.unlink()  # only this verified copy in the isolated export
+        targets.append(target)
         omitted.append({"target": row["target"], "source": row["repo_path"], "bytes": row["actual_bytes"], "sha256": row["actual_sha256"]})
-    if {row["target"] for row in omitted} != omit:
-        raise ValueError("Unexpected integrated optional-inspection roster")
+    for target in targets:
+        target.unlink()  # only these preverified isolated export copies
     manifest["asset_packs"] = kept
     manifest["raw_glb_bytes"] -= sum(row["bytes"] for row in omitted)
     manifest["verified_git_blob_count"] -= len({row["source"] for row in omitted})
