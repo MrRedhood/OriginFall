@@ -10,10 +10,10 @@ func ck(ok:bool,label:String)->void:
 func _initialize()->void:call_deferred("run")
 func touch(index:int,pos:Vector2,down:bool)->void:
 	var e:=InputEventScreenTouch.new();e.index=index;e.position=pos;e.pressed=down;e.device=0
-	Input.parse_input_event(e)
+	Input.parse_input_event(e.xformed_by(root.get_final_transform()))
 func drag(index:int,pos:Vector2,relative:Vector2)->void:
 	var e:=InputEventScreenDrag.new();e.index=index;e.position=pos;e.relative=relative;e.device=0
-	Input.parse_input_event(e)
+	Input.parse_input_event(e.xformed_by(root.get_final_transform()))
 func _inside_scroll(control:Button,scroll:ScrollContainer)->bool:
 	if not control.is_visible_in_tree() or control.disabled or not scroll.is_visible_in_tree():return false
 	var button_rect:=control.get_global_rect()
@@ -26,7 +26,7 @@ func _inside_scroll(control:Button,scroll:ScrollContainer)->bool:
 
 func _move_cursor(pos:Vector2)->void:
 	var motion:=InputEventMouseMotion.new();motion.position=pos;motion.global_position=pos
-	Input.parse_input_event(motion)
+	Input.parse_input_event(motion.xformed_by(root.get_final_transform()))
 
 func click(control:Button,scroll:ScrollContainer)->bool:
 	# Real scroll layout, including RichTextLabel fit_content and clearance
@@ -66,9 +66,9 @@ func click(control:Button,scroll:ScrollContainer)->bool:
 		control.pressed.connect(observed)
 		var pos:=rect.get_center()
 		var a:=InputEventMouseButton.new();a.position=pos;a.global_position=pos;a.pressed=true;a.button_index=MOUSE_BUTTON_LEFT
-		Input.parse_input_event(a)
+		Input.parse_input_event(a.xformed_by(root.get_final_transform()))
 		var b:=InputEventMouseButton.new();b.position=pos;b.global_position=pos;b.pressed=false;b.button_index=MOUSE_BUTTON_LEFT
-		Input.parse_input_event(b)
+		Input.parse_input_event(b.xformed_by(root.get_final_transform()))
 		await process_frame
 		control.pressed.disconnect(observed)
 		if presses[0]!=1:

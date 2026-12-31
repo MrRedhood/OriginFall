@@ -42,6 +42,7 @@ func write_small(path:String,content:String)->void:
 func run()->void:
 	Input.use_accumulated_input=false
 	root.content_scale_mode=Window.CONTENT_SCALE_MODE_DISABLED
+	root.content_scale_factor=1.0 # Explicit pixel-identical fixture, independent of default UI density.
 	var base:="user://premium_menu_"+str(Time.get_ticks_usec())
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(base))
 	var store:=Storage.new(base)

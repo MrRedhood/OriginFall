@@ -227,7 +227,7 @@ func _layout()->void:
 		var room:=build_toggle.get_global_rect().position.y-edge.y-6
 		if room>=290:avail.y=minf(avail.y,room)
 	var scale:=maxf(.4,Geometry.screen_from_local(self).y.length())
-	touch=clampf(48.0/scale,48,92);font_size=clampi(roundi(14/scale),16,26)
+	touch=clampf(48.0/scale,48,128);font_size=clampi(roundi(14/scale),16,35)
 	var bounds:=Vector2(minf(1240,avail.x),minf(800,avail.y))
 	frame.position=Vector2(edge.x,edge.y)+(avail-bounds)*.5;frame.size=bounds
 	title.visible=bounds.x>800 and not all_plans.visible;title.add_theme_font_size_override("font_size",font_size+5)

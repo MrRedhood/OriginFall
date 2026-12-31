@@ -44,6 +44,7 @@ func wait_until(condition:Callable,ms:int=15000)->bool:
 func run()->void:
 	Input.use_accumulated_input=false
 	root.content_scale_mode=Window.CONTENT_SCALE_MODE_DISABLED
+	root.content_scale_factor=1.0 # Explicit pixel-identical fixture, independent of default UI density.
 	root.size=Vector2i(960,600)
 	await frames()
 	var scene=load("res://planet_preview.tscn").instantiate()
@@ -168,6 +169,7 @@ func run()->void:
 	# not merely logical coordinate geometry. No direct pressed emissions.
 	root.content_scale_size=Vector2i(960,600)
 	root.content_scale_mode=Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	root.content_scale_factor=float(ProjectSettings.get_setting("display/window/stretch/scale"))
 	root.content_scale_aspect=Window.CONTENT_SCALE_ASPECT_EXPAND
 	for screen in [Vector2i(640,320),Vector2i(1600,720)]:
 		root.size=screen;await frames(10)

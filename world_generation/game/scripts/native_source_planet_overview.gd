@@ -107,8 +107,8 @@ func _safe_layout()->void:
 	var safe:=Geometry.safe_edges(self,Vector4(8,8,8,8))
 	_panel.offset_left=safe.x;_panel.offset_top=safe.y;_panel.offset_right=-safe.z;_panel.offset_bottom=-safe.w
 	var scale:=maxf(.15,Geometry.screen_from_local(self).y.length())
-	_touch=clampf(48.0/scale,48.0,120.0)
-	_font=clampi(roundi(16.0/scale),16,30)
+	_touch=clampf(48.0/scale,48.0,160.0)
+	_font=clampi(roundi(16.0/scale),16,40)
 	for c in [view_toggle,compact_here,close_button,previous,next,search,category]:
 		c.custom_minimum_size.y=_touch
 		c.add_theme_font_size_override("font_size",_font)

@@ -19,6 +19,7 @@ func click(button:Control)->void:
 func run()->void:
 	Input.use_accumulated_input=false
 	root.content_scale_mode=Window.CONTENT_SCALE_MODE_DISABLED
+	root.content_scale_factor=1.0 # Explicit pixel-identical fixture, independent of default UI density.
 	root.size=Vector2i(960,600)
 	var scene=load("res://planet_preview.tscn").instantiate()
 	scene.set_requested_world(0,false)

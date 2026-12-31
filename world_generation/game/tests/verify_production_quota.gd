@@ -59,6 +59,7 @@ func run()->void:
 	# Actual Craft scroll contents must fit horizontal mobile panel bounds;
 	# vertical scrolling remains enabled for genuine touch targets.
 	root.content_scale_mode=Window.CONTENT_SCALE_MODE_DISABLED
+	root.content_scale_factor=1.0 # Explicit pixel-identical fixture, independent of default UI density.
 	for viewport in [Vector2i(720,480),Vector2i(960,600),Vector2i(1600,720),Vector2i(2400,1080)]:
 		root.size=viewport;panel.size=Vector2(mini(viewport.x-24,360),viewport.y-24)
 		panel._switch_tab(2);await process_frame;await process_frame

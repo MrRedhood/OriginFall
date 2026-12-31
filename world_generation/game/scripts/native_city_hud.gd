@@ -119,11 +119,12 @@ func register_touch(control:Control)->void:
 	_queue_layout()
 
 func _touch_height()->float:
-	if OS.get_name()!="Android":return TOUCH
-	var dpi:=float(DisplayServer.screen_get_dpi())
-	var scale:=Geometry.screen_from_local(self).y.length()
-	if dpi>=100 and dpi<=1000 and scale>0.01:return clampf(48.0*dpi/160.0/scale,TOUCH,96.0)
-	return TOUCH
+	var scale:=maxf(.15,Geometry.screen_from_local(self).y.length())
+	var physical_touch:=48.0
+	if OS.get_name()=="Android":
+		var dpi:=float(DisplayServer.screen_get_dpi())
+		if dpi>=100 and dpi<=1000:physical_touch=clampf(48.0*dpi/160.0,48.0,76.0)
+	return clampf(physical_touch/scale,TOUCH,128.0)
 
 func _queue_layout()->void:
 	if _queued:return

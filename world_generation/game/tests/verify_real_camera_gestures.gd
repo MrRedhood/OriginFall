@@ -9,16 +9,16 @@ func ck(ok:bool,label:String)->void:
 func _initialize()->void:call_deferred("_run")
 func touch(index:int,position:Vector2,pressed:bool,cancelled:bool=false)->void:
 	var e:=InputEventScreenTouch.new();e.index=index;e.position=position;e.pressed=pressed;e.canceled=cancelled;e.device=0
-	Input.parse_input_event(e)
+	Input.parse_input_event(e.xformed_by(root.get_final_transform()))
 func drag(index:int,position:Vector2,relative:Vector2)->void:
 	var e:=InputEventScreenDrag.new();e.index=index;e.position=position;e.relative=relative;e.device=0
-	Input.parse_input_event(e)
+	Input.parse_input_event(e.xformed_by(root.get_final_transform()))
 func mouse(position:Vector2,pressed:bool,button:int=MOUSE_BUTTON_LEFT,device:int=0)->void:
 	var e:=InputEventMouseButton.new();e.position=position;e.global_position=position;e.pressed=pressed;e.button_index=button;e.device=device
-	Input.parse_input_event(e)
+	Input.parse_input_event(e.xformed_by(root.get_final_transform()))
 func motion(position:Vector2,relative:Vector2)->void:
 	var e:=InputEventMouseMotion.new();e.position=position;e.global_position=position;e.relative=relative;e.button_mask=MOUSE_BUTTON_MASK_LEFT;e.device=0
-	Input.parse_input_event(e)
+	Input.parse_input_event(e.xformed_by(root.get_final_transform()))
 func wait_world(menu)->bool:
 	var end:=Time.get_ticks_msec()+150000
 	while Time.get_ticks_msec()<end:
@@ -30,7 +30,7 @@ func _hover_world(pos:Vector2)->bool:
 	# Real viewport dispatch is the source of truth for UI hit ownership.
 	# The journal/dock can cover coordinates that still have a valid 3D ray.
 	var e:=InputEventMouseMotion.new();e.position=pos;e.global_position=pos;e.device=0
-	Input.parse_input_event(e)
+	Input.parse_input_event(e.xformed_by(root.get_final_transform()))
 	return root.gui_get_hovered_control()==null
 
 func _real_visible_hit(sc)->Dictionary:
@@ -44,7 +44,7 @@ func _real_visible_hit(sc)->Dictionary:
 			var center:Vector3=c.transform*c.bounds.get_center()
 			if sc.camera.is_position_behind(center):continue
 			var screen:Vector2=sc.camera.unproject_position(center)
-			if screen.x<180 or screen.x>750 or screen.y<230 or screen.y>550:continue
+			if not root.get_visible_rect().grow(-12.0).has_point(screen):continue
 			if not _hover_world(screen):continue
 			var profile:Dictionary=sc.inspect_screen(screen)
 			if profile.is_empty() or str(profile.get("instance_id",""))!=str(c.id):continue
@@ -66,7 +66,7 @@ func _real_visible_citizen(sc)->Dictionary:
 			var center:Vector3=c.transform*c.bounds.get_center()
 			if sc.camera.is_position_behind(center):continue
 			var screen:Vector2=sc.camera.unproject_position(center)
-			if screen.x<200 or screen.x>750 or screen.y<200 or screen.y>490:continue
+			if not root.get_visible_rect().grow(-12.0).has_point(screen):continue
 			if not _hover_world(screen):continue
 			var profile:Dictionary=sc.inspect_screen(screen)
 			if str(profile.get("instance_id",""))==str(c.id):return {"pos":screen,"id":c.id}
@@ -237,7 +237,7 @@ func _run()->void:
 	var three_target:Vector3=sc.target;var three_zoom:float=sc.zoom
 	touch(0,left,true);touch(1,right,true);touch(2,start,true)
 	drag(0,left+Vector2(50,0),Vector2(50,0));ck(sc.target==three_target and sc.zoom==three_zoom,"three world fingers do not create unstable pinch")
-	var raw_mag:=InputEventMagnifyGesture.new();raw_mag.factor=2.0;raw_mag.position=start;raw_mag.device=0;Input.parse_input_event(raw_mag);ck(sc.zoom==three_zoom,"native magnify cannot double-apply raw touch gesture")
+	var raw_mag:=InputEventMagnifyGesture.new();raw_mag.factor=2.0;raw_mag.position=start;raw_mag.device=0;Input.parse_input_event(raw_mag.xformed_by(root.get_final_transform()));ck(sc.zoom==three_zoom,"native magnify cannot double-apply raw touch gesture")
 	touch(2,start,false);touch(1,right,false);touch(0,left+Vector2(50,0),false);ck(sc.last_pick_ms==picks,"three-finger sequence never selects")
 	# Desktop events continue to work; emulated touch mouse cannot generate second pick.
 	await create_timer(.11).timeout
@@ -250,7 +250,7 @@ func _run()->void:
 	picks=sc.last_pick_ms;target0=sc.target
 	mouse(start,true);motion(start+Vector2(50,20),Vector2(50,20));mouse(start+Vector2(50,20),false);ck(sc.target.distance_to(target0)>5 and sc.last_pick_ms==picks,"desktop drag pans without selection")
 	zoom0=sc.zoom;mouse(start,true,MOUSE_BUTTON_WHEEL_UP);ck(sc.zoom<zoom0,"desktop scroll wheel zoom preserved")
-	var z:float=sc.zoom;var mag:=InputEventMagnifyGesture.new();mag.position=start;mag.factor=.5;mag.device=0;Input.parse_input_event(mag);ck(sc.zoom>z,"native magnify without raw contacts works")
+	var z:float=sc.zoom;var mag:=InputEventMagnifyGesture.new();mag.position=start;mag.factor=.5;mag.device=0;Input.parse_input_event(mag.xformed_by(root.get_final_transform()));ck(sc.zoom>z,"native magnify without raw contacts works")
 	await process_frame;await process_frame
 	# External focus-loss notification resets an in-progress gesture.
 	touch(0,start,true);sc.notification(NOTIFICATION_APPLICATION_FOCUS_OUT);touch(0,start,false);await process_frame

@@ -31,6 +31,7 @@ func run()->void:
 			var play:Button=menu.find_child("PlayButton",true,false)
 			var point:=Geometry.point(play,play.size*.5)
 			ck(Rect2(Vector2.ZERO,Vector2(dimensions)).has_point(point),"physical center inside "+str(dimensions))
+			ck(play.size.y*Geometry.window_from_local(play).y.length()>=43.8,"Play keeps 44px physical target "+str(dimensions))
 			await click(play)
 			ck(menu.page==menu.Page.PLAY,"actual physical Play hit "+str(dimensions)+" "+str(aspect))
 			if menu.page!=menu.Page.PLAY:menu.show_play();await frames()

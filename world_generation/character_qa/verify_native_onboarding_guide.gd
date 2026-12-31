@@ -33,6 +33,7 @@ func choose_member(scene:Node)->String:
 func run()->void:
 	Input.use_accumulated_input=false
 	root.content_scale_mode=Window.CONTENT_SCALE_MODE_DISABLED
+	root.content_scale_factor=1.0 # Explicit pixel-identical fixture, independent of default UI density.
 	var scene:Node=load("res://native_canonical_preview.tscn").instantiate();root.add_child(scene);await frames()
 	var guide:Control=scene.onboarding_guide
 	ck(not guide.is_open() and guide.open_button.visible,"compact guide starts collapsed")

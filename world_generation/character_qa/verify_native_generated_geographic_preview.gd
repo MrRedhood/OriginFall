@@ -124,6 +124,7 @@ func run()->void:
 	var controller:=Menu.instantiate();root.add_child(controller);await process_frame
 	# Native option uses the same scrollable touch targets at different landscape sizes.
 	root.content_scale_mode=Window.CONTENT_SCALE_MODE_DISABLED
+	root.content_scale_factor=1.0 # Explicit pixel-identical fixture, independent of default UI density.
 	for size_value in [Vector2i(720,480),Vector2i(960,600),Vector2i(1600,720),Vector2i(2400,1080)]:
 		root.size=size_value;controller.menu.show_play();await process_frame;await process_frame
 		var menu_b:Button=controller.menu.find_child("SeededNativeSettlementButton",true,false)

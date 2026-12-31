@@ -55,11 +55,11 @@ func _layout()->void:
 	var safe:=Geometry.safe_edges(root,Vector4(10,8,10,10))
 	var scale:=maxf(.4,Geometry.screen_from_local(root).y.length())
 	var width:=minf(880,root.size.x-safe.x-safe.z)
-	var font:=clampi(roundi(14/scale),15,24)
+	var font:=clampi(roundi(14/scale),15,32)
 	heading.add_theme_font_size_override("font_size",font+2)
 	hint.add_theme_font_size_override("font_size",font)
 	for button in [confirm,reset_site]:
-		button.custom_minimum_size.y=clampf(48/scale,48,96)
+		button.custom_minimum_size.y=clampf(48/scale,48,128)
 		button.add_theme_font_size_override("font_size",font)
 	reset_site.text="Reset" if width<font*42 else "Reset site"
 	size=Vector2(width,get_combined_minimum_size().y)

@@ -338,8 +338,11 @@ func check_camp_placement()->void:
 		check(menu.visible and menu.matches.size()==unlocked.size() and menu.matches.all(func(d):return d.id in unlocked) and unlocked.size()<session.construction.definitions().size() and menu._v1_mode and menu.exteriors.is_empty(),"V2 starter menu shows exactly the currently unlocked playable compact blueprints at 640 × 320")
 		var first_id:String=menu.selection.id
 		var strip:ScrollContainer=menu.scroll
-		var start:=Geometry.point(strip,strip.size*Vector2(.83,.4))
-		var finish:=Geometry.point(strip,strip.size*Vector2(.2,.4))
+		# Cross multiple columns in the compact canvas (its readable cards
+		# can have wider logical strides). The same real swipe must still
+		# recycle the first card and must never select a blueprint.
+		var start:=Geometry.point(strip,strip.size*Vector2(.92,.4))
+		var finish:=Geometry.point(strip,strip.size*Vector2(.08,.4))
 		await _touch_strip(start,finish)
 		check(strip.scroll_horizontal>300 and menu.selection.id==first_id and not menu._active_tiles.has(0),"Touch swipe across buttons scrolls without selecting")
 		await _touch_strip(finish,start)

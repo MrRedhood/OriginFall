@@ -1029,9 +1029,10 @@ func _physical_style()->void:
 	if OS.get_name()=="Android":
 		var dpi:=float(DisplayServer.screen_get_dpi())
 		if dpi>=100 and dpi<=1000:physical_touch=clampf(48.0*dpi/160.0,48.0,76.0)
-	_touch=clampf(physical_touch/scale,TOUCH_HEIGHT,96.0)
-	_font=clampi(roundi(13.0/scale),16,25)
-	_small_font=clampi(roundi(11.0/scale),14,22)
+	# Keep the previous physical tap floor after the 25% canvas shrink.
+	_touch=clampf(physical_touch/scale,TOUCH_HEIGHT,128.0)
+	_font=clampi(roundi(13.0/scale),16,34)
+	_small_font=clampi(roundi(11.0/scale),14,30)
 	var style_key:=Vector3(_touch,_font,_small_font)
 	if _last_style_key.is_equal_approx(style_key):return
 	_last_style_key=style_key

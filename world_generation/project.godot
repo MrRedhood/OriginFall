@@ -12,6 +12,8 @@ window/size/viewport_width=960
 window/size/viewport_height=600
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+; Compact Android city-builder interface: 75% of previous canvas scale.
+window/stretch/scale=0.75
 [rendering]
 textures/vram_compression/import_etc2_astc=true
 renderer/rendering_method="gl_compatibility"

@@ -28,6 +28,7 @@ func run()->void:
 	scene._refresh_complete();ck(scene.select_site("1") and scene.select_citizen("4"),"Real native camp and selected adult")
 	desk.refresh(true)
 	root.content_scale_mode=Window.CONTENT_SCALE_MODE_DISABLED
+	root.content_scale_factor=1.0 # Explicit pixel-identical fixture, independent of default UI density.
 	for screen in [Vector2i(720,480),Vector2i(960,600),Vector2i(1600,720),Vector2i(2400,1080)]:
 		root.size=screen
 		for i in 4:await process_frame

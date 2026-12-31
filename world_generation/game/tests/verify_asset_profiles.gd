@@ -62,8 +62,8 @@ func _run()->void:
 		if not picked.is_empty():found=picked;screen=projected;break
 	check(not found.is_empty(),"Actual scene projection selects real asset")
 	if not found.is_empty():
-		var e:=InputEventMouseButton.new();e.position=screen;e.global_position=screen;e.device=0;e.button_index=MOUSE_BUTTON_LEFT;e.pressed=true;Input.parse_input_event(e)
-		e=InputEventMouseButton.new();e.position=screen;e.global_position=screen;e.device=0;e.button_index=MOUSE_BUTTON_LEFT;e.pressed=false;Input.parse_input_event(e)
+		var e:=InputEventMouseButton.new();e.position=screen;e.global_position=screen;e.device=0;e.button_index=MOUSE_BUTTON_LEFT;e.pressed=true;Input.parse_input_event(e.xformed_by(root.get_final_transform()))
+		e=InputEventMouseButton.new();e.position=screen;e.global_position=screen;e.device=0;e.button_index=MOUSE_BUTTON_LEFT;e.pressed=false;Input.parse_input_event(e.xformed_by(root.get_final_transform()))
 		check(scene.profile_panel.visible and scene.profile_panel.current.asset_id==found.asset_id,"Actual click opens same profile")
 		check(scene.profile_panel.body.text.contains("Where to find") and scene.profile_panel.body.text.contains("How to obtain"),"Profile content shown")
 		print("PROFILE_UI ",found.asset_id," ",found.name," visible_candidates=",candidates.size())

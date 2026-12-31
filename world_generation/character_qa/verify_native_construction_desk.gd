@@ -16,13 +16,13 @@ func press_card(scene:Node,card:Button,kind:int)->void:
 	var rect:=card.get_global_rect()
 	ck(rect.size.y>=48 and scene.management_panel.scroll.get_global_rect().grow(1).encloses(rect),"Touch-sized card in visible scroll area")
 	var pos:=rect.get_center()
-	var e:=InputEventScreenTouch.new();e.index=0;e.position=pos;e.pressed=true;Input.parse_input_event(e)
+	var e:=InputEventScreenTouch.new();e.index=0;e.position=pos;e.pressed=true;Input.parse_input_event(e.xformed_by(root.get_final_transform()))
 	ck(not scene._gestures.accepted.has(0),"Construction card touch not camera pan")
-	e=InputEventScreenTouch.new();e.index=0;e.position=pos;e.pressed=false;Input.parse_input_event(e)
+	e=InputEventScreenTouch.new();e.index=0;e.position=pos;e.pressed=false;Input.parse_input_event(e.xformed_by(root.get_final_transform()))
 	for i in 4:await process_frame
 	if scene.native_construction_desk.selected_kind!=kind:
-		var m:=InputEventMouseButton.new();m.position=pos;m.global_position=pos;m.button_index=MOUSE_BUTTON_LEFT;m.pressed=true;Input.parse_input_event(m)
-		m=InputEventMouseButton.new();m.position=pos;m.global_position=pos;m.button_index=MOUSE_BUTTON_LEFT;m.pressed=false;Input.parse_input_event(m)
+		var m:=InputEventMouseButton.new();m.position=pos;m.global_position=pos;m.button_index=MOUSE_BUTTON_LEFT;m.pressed=true;Input.parse_input_event(m.xformed_by(root.get_final_transform()))
+		m=InputEventMouseButton.new();m.position=pos;m.global_position=pos;m.button_index=MOUSE_BUTTON_LEFT;m.pressed=false;Input.parse_input_event(m.xformed_by(root.get_final_transform()))
 		for i in 4:await process_frame
 	ck(scene.native_construction_desk.selected_kind==kind,"Actual card selection through touch or emulated click")
 func models(scene)->Array:

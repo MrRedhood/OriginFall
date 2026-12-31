@@ -85,6 +85,7 @@ func run()->void:
 	ck(native.session.refresh_state().hash==hash_before and native.session.last_state.day==0 and native._camera_focus==camera_before,"native authoritative state, day and camera cell unchanged")
 	ck(native._time_caption.text.contains("Auto: Performance"),"native actual runtime auto label")
 	root.content_scale_mode=Window.CONTENT_SCALE_MODE_DISABLED
+	root.content_scale_factor=1.0 # Explicit pixel-identical fixture, independent of default UI density.
 	root.size=Vector2i(720,480);await frames()
 	var drawer:Control=native.management_panel
 	ck(Rect2(Vector2.ZERO,Vector2(root.size)).grow(1).encloses(drawer.panel.get_global_rect()) and not drawer.panel.get_global_rect().intersects(drawer._top_bar.get_global_rect()),"runtime auto status retains smallest landscape drawer layout")

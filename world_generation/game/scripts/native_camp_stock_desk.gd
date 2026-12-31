@@ -93,7 +93,7 @@ func _layout()->void:
 	if OS.get_name()=="Android":
 		var dpi:=float(DisplayServer.screen_get_dpi())
 		if dpi>=100 and dpi<=1000:touch_px=clampf(48.0*dpi/160.0,48.0,76.0)
-	_touch=clampf(touch_px/scale,48.0,96.0);_font=clampi(roundi(13.0/scale),16,25)
+	_touch=clampf(touch_px/scale,48.0,128.0);_font=clampi(roundi(13.0/scale),16,34)
 	if is_instance_valid(_launcher):
 		_launcher.custom_minimum_size.y=_touch;_launcher.add_theme_font_size_override("font_size",_font)
 	if card==null:return

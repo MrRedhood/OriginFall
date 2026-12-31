@@ -127,7 +127,7 @@ func _touch_height()->float:
 			# Approximate Android 48dp from display density and physical canvas
 			# scale. The conservative logical floor still applies if unavailable.
 			required=maxf(required,48.0*dpi/160.0/canvas_scale)
-	return clampf(required,BASE_TOUCH,100.0)
+	return clampf(required,BASE_TOUCH,134.0)
 
 func _clear_container(container:Container)->void:
 	for child in container.get_children():
