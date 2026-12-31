@@ -6,6 +6,13 @@ on:
     branches: [main, fix/live-placement-tile-quote]
     paths:
       - '.github/workflows/android-preview.yml'
+      # Gameplay owner, catalog and UI changes also need real developer APK smoke.
+      # Keep tests/docs-only pushes outside this expensive lane.
+      - 'world_generation/project.godot'
+      - 'world_generation/game/scripts/**.gd'
+      - 'world_generation/game/data/**.json'
+      - 'world_generation/game/ui/**.gd'
+      - 'world_generation/game/ui/**.webp'
       - 'world_generation/export_presets.cfg'
       - 'world_generation/tools/stage_android_preview.py'
       - 'world_generation/tools/early_workplace_manifest.py'
