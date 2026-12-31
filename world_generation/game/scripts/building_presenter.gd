@@ -25,6 +25,7 @@ const Grain=preload("res://game/scripts/city_grain_elevator.gd")
 const Segmented=preload("res://game/scripts/city_segmented_raw_tank.gd")
 const Glass=preload("res://game/scripts/city_glass_workshop.gd")
 const Reserve=preload("res://game/scripts/city_manual_reserve_depot.gd")
+const SeedBank=preload("res://game/scripts/city_seed_bank.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
@@ -202,6 +203,17 @@ func bind_source(source)->bool:
 				if allowed[Glass.PACK].has(mesh_id) or approvals[Glass.PACK].has(mesh_id):return false
 				allowed[Glass.PACK][mesh_id]=true
 			definitions[id]={"id":id,"pack_file":Glass.PACK,"mesh_roles":Glass.ROLES.duplicate(true),"state_mesh_proxy":true,"authored_glass_workshop":true}
+			continue
+		if SeedBank.has(id):
+			if not SeedBank.enabled() or d.get("authored_seed_bank")!=true or d.pack_file!=SeedBank.PACK or d.mesh_roles!=SeedBank.ROLES or not d.state_mesh_proxy:return false
+			var proof:Dictionary=approval_records.get(SeedBank.PACK,{})
+			if proof.get("sha256")!=SeedBank.PACK_SHA256 or int(proof.get("bytes",0))!=SeedBank.PACK_BYTES:return false
+			if not allowed.has(SeedBank.PACK):allowed[SeedBank.PACK]={}
+			for role in SeedBank.TRIANGLES:
+				var mesh_id:=SeedBank.VISUAL+"_"+str(role)
+				if allowed[SeedBank.PACK].has(mesh_id) or approvals[SeedBank.PACK].has(mesh_id):return false
+				allowed[SeedBank.PACK][mesh_id]=true
+			definitions[id]={"id":id,"pack_file":SeedBank.PACK,"mesh_roles":SeedBank.ROLES.duplicate(true),"state_mesh_proxy":true,"authored_seed_bank":true}
 			continue
 		if Reserve.has(id):
 			if not Reserve.enabled() or d.get("authored_manual_reserve")!=true or d.pack_file!=Reserve.PACK or d.mesh_roles!=Reserve.ROLES or not d.state_mesh_proxy or approvals.has(Reserve.PACK):return false
@@ -753,7 +765,7 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		if prior_mesh!=null and str(_last.get(key,""))==asset_id:
 			mesh=prior_mesh
 		elif _cache.has(pack):
-			_touch(pack);mesh=_cache[pack].get((MetalWorks.visual_id(str(d.id)) if MetalWorks.has(str(d.id)) else Census.VISUAL if Census.has(str(d.id)) else Grain.VISUAL if Grain.has(str(d.id)) else Glass.VISUAL if Glass.has(str(d.id)) else Reserve.VISUAL if Reserve.has(str(d.id)) else Segmented.VISUAL if Segmented.has(str(d.id)) else StarterMarket.VISUAL if StarterMarket.has(str(d.id)) else Campus.visual_id(d.id))+"_"+_role(row,d,row.distance_m),null)
+			_touch(pack);mesh=_cache[pack].get((MetalWorks.visual_id(str(d.id)) if MetalWorks.has(str(d.id)) else Census.VISUAL if Census.has(str(d.id)) else Grain.VISUAL if Grain.has(str(d.id)) else Glass.VISUAL if Glass.has(str(d.id)) else Reserve.VISUAL if Reserve.has(str(d.id)) else SeedBank.VISUAL if SeedBank.has(str(d.id)) else Segmented.VISUAL if Segmented.has(str(d.id)) else StarterMarket.VISUAL if StarterMarket.has(str(d.id)) else Campus.visual_id(d.id))+"_"+_role(row,d,row.distance_m),null)
 		else:_queue(pack)
 		if mesh==null:
 			unresolved+=1
@@ -836,4 +848,4 @@ func preview_mesh(id:String)->Mesh:
 	if not _cache.has(pack):
 		_queue(pack)
 		return null
-	return _cache[pack].get((MetalWorks.visual_id(id) if MetalWorks.has(id) else Census.VISUAL if Census.has(id) else Grain.VISUAL if Grain.has(id) else Glass.VISUAL if Glass.has(id) else Reserve.VISUAL if Reserve.has(id) else Segmented.VISUAL if Segmented.has(id) else StarterMarket.VISUAL if StarterMarket.has(id) else Campus.visual_id(id))+"_"+str(d.mesh_roles.near))
+	return _cache[pack].get((MetalWorks.visual_id(id) if MetalWorks.has(id) else Census.VISUAL if Census.has(id) else Grain.VISUAL if Grain.has(id) else Glass.VISUAL if Glass.has(id) else Reserve.VISUAL if Reserve.has(id) else SeedBank.VISUAL if SeedBank.has(id) else Segmented.VISUAL if Segmented.has(id) else StarterMarket.VISUAL if StarterMarket.has(id) else Campus.visual_id(id))+"_"+str(d.mesh_roles.near))

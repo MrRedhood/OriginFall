@@ -22,6 +22,7 @@ const Grain=preload("res://game/scripts/city_grain_elevator.gd")
 const Segmented=preload("res://game/scripts/city_segmented_raw_tank.gd")
 const Glass=preload("res://game/scripts/city_glass_workshop.gd")
 const Reserve=preload("res://game/scripts/city_manual_reserve_depot.gd")
+const SeedBank=preload("res://game/scripts/city_seed_bank.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
@@ -89,6 +90,9 @@ func visual_catalog()->Dictionary:
 		if Reserve.has(str(d.id)):
 			if not Reserve.matches(owner.definition(str(d.id))):return {"ok":false}
 			entry["pack_file"]=Reserve.PACK;entry["mesh_roles"]=Reserve.ROLES.duplicate(true);entry["authored_manual_reserve"]=true
+		if SeedBank.has(str(d.id)):
+			if not SeedBank.matches(owner.definition(str(d.id))):return {"ok":false}
+			entry["pack_file"]=SeedBank.PACK;entry["mesh_roles"]=SeedBank.ROLES.duplicate(true);entry["authored_seed_bank"]=true
 		if StarterMarket.has(str(d.id)):
 			entry["pack_file"]=StarterMarket.PACK;entry["mesh_roles"]=StarterMarket.ROLES.duplicate(true);entry["authored_starter_market"]=true
 		if Footpath.is_route(str(d.id)):entry["procedural_path"]=true

@@ -100,6 +100,7 @@ func run()->void:
 				if equal_import(find_mesh(approved.meshes,id+"_R2"),find_mesh(future.meshes,id+"_R2"),id+"_R2 approved"):checked_approved_roles+=1
 			check_far(find_mesh(future.meshes,id+"_R2"),find_mesh(future.meshes,id+"_R1"),spec)
 		source.instance.free();approved.instance.free();future.instance.free()
-	check(checked_original_roles==150 and checked_approved_roles==4 and checked_r2_roles==30,"Exact imported cohort coverage")
-	print("AG_A09_COHORT2_GODOT_IMPORT checks=",checks," failures=",failures," unchanged_original_roles=",checked_original_roles," reused_approved_roles=",checked_approved_roles," r2_roles=",checked_r2_roles)
+	var cohort:=3 if receipt.get("task_id")=="AG-A09-COHORT3-VERIFIED" else 2
+	check(receipt.get("task_id") in ["AG-A09-COHORT2-VERIFIED","AG-A09-COHORT3-VERIFIED"] and checked_original_roles==150 and checked_approved_roles==(4 if cohort==2 else 5) and checked_r2_roles==30,"Exact imported cohort coverage")
+	print("AG_A09_COHORT",cohort,"_GODOT_IMPORT checks=",checks," failures=",failures," unchanged_original_roles=",checked_original_roles," reused_approved_roles=",checked_approved_roles," r2_roles=",checked_r2_roles)
 	quit(0 if failures==0 else 1)

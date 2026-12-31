@@ -13,6 +13,7 @@ const Source=preload("res://game/scripts/building_view_source.gd")
 const Training=preload("res://game/scripts/city_training_buildings.gd")
 const Grain=preload("res://game/scripts/city_grain_elevator.gd")
 const Reserve=preload("res://game/scripts/city_manual_reserve_depot.gd")
+const SeedBank=preload("res://game/scripts/city_seed_bank.gd")
 const Glass=preload("res://game/scripts/city_glass_workshop.gd")
 const Segmented=preload("res://game/scripts/city_segmented_raw_tank.gd")
 const RawWater=preload("res://game/scripts/city_raw_water_catalog.gd")
@@ -21,7 +22,7 @@ func _initialize()->void:call_deferred("run")
 func check(ok:bool,txt:String)->void:
 	if not ok:fails+=1;printerr("FAIL "+txt)
 func _source(id:String)->String:
-	return Census.VISUAL if Census.has(id) else Grain.VISUAL if Grain.has(id) else Reserve.VISUAL if Reserve.has(id) else Glass.VISUAL if Glass.has(id) else Segmented.VISUAL if Segmented.has(id) else Market.VISUAL if Market.has(id) else Metals.visual_id(id) if Metals.has(id) else id
+	return Census.VISUAL if Census.has(id) else Grain.VISUAL if Grain.has(id) else Reserve.VISUAL if Reserve.has(id) else SeedBank.VISUAL if SeedBank.has(id) else Glass.VISUAL if Glass.has(id) else Segmented.VISUAL if Segmented.has(id) else Market.VISUAL if Market.has(id) else Metals.visual_id(id) if Metals.has(id) else id
 func describe(pic:Texture2D,d:Dictionary,gallery:Dictionary,v1:Dictionary)->Dictionary:
 	var id:String=_source(d.id)
 	if pic==null:

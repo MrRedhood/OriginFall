@@ -43,6 +43,7 @@ const Grain=preload("res://game/scripts/city_grain_elevator.gd")
 const Segmented=preload("res://game/scripts/city_segmented_raw_tank.gd")
 const Glass=preload("res://game/scripts/city_glass_workshop.gd")
 const Reserve=preload("res://game/scripts/city_manual_reserve_depot.gd")
+const SeedBank=preload("res://game/scripts/city_seed_bank.gd")
 const V1PaidAliases=preload("res://game/scripts/city_v1_paid_alias_catalog.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
@@ -336,6 +337,8 @@ func _valid_def(r:Dictionary,production)->bool:
 		if not Segmented.matches(r):return false
 	elif Reserve.has(id):
 		if not Reserve.matches(r):return false
+	elif SeedBank.has(id):
+		if not SeedBank.matches(r):return false
 	elif StarterMarket.has(id):
 		if r!=StarterMarket.definition(id):return false
 	elif StorageBuildings.has(id):

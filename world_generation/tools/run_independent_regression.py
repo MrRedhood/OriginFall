@@ -203,6 +203,8 @@ CORE = {
     'game/tests/verify_segmented_raw_water_receiver.gd': ('SEGMENTED_RAW_RECEIVER_QA ', 300),
     'game/tests/verify_segmented_raw_receiver_session.gd': ('SEGMENTED_RAW_RECEIVER_SESSION_QA ', 400),
     'game/tests/verify_grain_elevator.gd': ('GRAIN_ELEVATOR_QA ', 300),
+    'game/tests/verify_seed_bank.gd': ('SEED_BANK_QA ', 300),
+    'game/tests/verify_seed_bank_session.gd': ('SEED_BANK_SESSION_QA ', 400),
     'game/tests/verify_grain_elevator_session.gd': ('GRAIN_ELEVATOR_SESSION_QA ', 400),
     'game/tests/verify_timber_raw_water_tank.gd': ('TIMBER_RAW_TANK_QA ', 360),
     'game/tests/verify_civic_information_offices.gd': ('CIVIC_INFORMATION_OFFICES_QA ', 360),
