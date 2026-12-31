@@ -7,12 +7,14 @@ var _scroll:ScrollContainer
 var _list:VBoxContainer
 var _view:Dictionary={}
 var _navigate:Callable
+var _clothing_dispatch:Callable
+var clothing_button:Button
 var _touch:=48.0
 var _font:=16
 var rows:Array[Button]=[]
 var _labels:Array[Label]=[]
-func configure(navigate:Callable)->void:
-	_navigate=navigate
+func configure(navigate:Callable,clothing_dispatch:Callable=Callable())->void:
+	_navigate=navigate;_clothing_dispatch=clothing_dispatch
 	add_theme_constant_override("separation",8)
 	size_flags_vertical=Control.SIZE_EXPAND_FILL
 	_summary=Label.new();_summary.name="WorldNeedsSummary";_summary.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_summary.add_theme_color_override("font_color",UITheme.MUTED);add_child(_summary)
@@ -25,11 +27,11 @@ func set_touch_style(touch:float,font:int)->void:
 	_summary.add_theme_font_size_override("font_size",font)
 	for label in _labels:label.add_theme_font_size_override("font_size",font)
 	for b in rows:
-		b.custom_minimum_size.y=_touch
+		b.custom_minimum_size.y=maxf(48.0,_touch) if b==clothing_button else _touch
 		b.add_theme_font_size_override("font_size",font)
 func _clear_rows()->void:
 	for child in _list.get_children():_list.remove_child(child);child.queue_free()
-	rows.clear();_labels.clear()
+	rows.clear();_labels.clear();clothing_button=null
 func _small_label(text_value:String,color:Color)->Label:
 	var label:=Label.new();label.text=text_value;label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;label.add_theme_color_override("font_color",color);label.add_theme_font_size_override("font_size",_font);_labels.append(label);return label
 func update_view(view:Dictionary)->void:
@@ -40,6 +42,16 @@ func update_view(view:Dictionary)->void:
 		return
 	_summary.text="Day %d  •  %d requiring attention\nProjects %d · Craft %d · Repairs %d"%[view.day,view.attention,view.projects,view.production,view.repair_needs]
 	if int(view.get("cache_count",0))>0:_summary.text+="\nLocal caches %d · %d stored · %d full"%[view.cache_count,view.cache_used,view.cache_full]
+	var clothing:Dictionary=view.get("thermal_clothing",{})
+	if not clothing.is_empty():
+		var card:=PanelContainer.new();card.add_theme_stylebox_override("panel",UITheme.box(Color("#203736"),Color("#41645b"),8,8,6));_list.add_child(card)
+		var col:=VBoxContainer.new();card.add_child(col)
+		col.add_child(_small_label("Adult thermal clothing",UITheme.INK))
+		col.add_child(_small_label("Winter cloaks: %d/%d adults with one · %d stock\nSummer outfits: %d/%d adults with one · %d stock"%[int(clothing.winter_owned),int(clothing.adults),int(clothing.winter_stock),int(clothing.summer_owned),int(clothing.adults),int(clothing.summer_stock)],UITheme.MUTED))
+		col.add_child(_small_label("Optional issue from exact crafted stock on a later cold/hot day. Existing garments remain with their recipients for their service interval. No child fitting or free stock.",UITheme.MUTED))
+		clothing_button=Button.new();clothing_button.name="WorldThermalClothingDistribution";clothing_button.text="Pause new clothing issues" if clothing.enabled else "Enable adult clothing distribution";clothing_button.disabled=not _clothing_dispatch.is_valid();clothing_button.custom_minimum_size.y=maxf(48.0,_touch);clothing_button.add_theme_font_size_override("font_size",_font);col.add_child(clothing_button);rows.append(clothing_button)
+		clothing_button.pressed.connect(_set_clothing.bind(not bool(clothing.enabled)))
+		if clothing.get("history_full",false):col.add_child(_small_label("Clothing history limit reached; no new issue until supported capacity expansion.",UITheme.WARNING))
 	var quotas:Array=view.get("quotas",[])
 	if not quotas.is_empty():
 		_summary.text+="
@@ -71,6 +83,12 @@ Repeat stock targets %d"%quotas.size()
 			col.add_child(shortage)
 		var detail:=Button.new();detail.name="WorldNeeds_"+str(row.id);detail.text="Project details" if row.kind=="project" else ("Open cache" if row.kind=="cache" else "Craft details");detail.custom_minimum_size.y=_touch;detail.add_theme_font_size_override("font_size",_font);col.add_child(detail);rows.append(detail)
 		detail.pressed.connect(_open.bind(str(view.owner_key),str(row.kind),str(row.id)))
+func _set_clothing(enabled:bool)->void:
+	if not _clothing_dispatch.is_valid():return
+	var result:Variant=_clothing_dispatch.call(enabled)
+	if result is Dictionary:_summary.text=str(result.get("reason","Clothing policy updated."))
+	if result is Dictionary and result.get("ok",false) and clothing_button!=null:clothing_button.disabled=true
+
 func _open(owner_key:String,kind:String,id:String)->void:
 	if not _navigate.is_valid() or not _navigate.call(owner_key,kind,id):
 		_summary.text="Selection changed. Wait for the refreshed workshop and try again."

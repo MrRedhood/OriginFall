@@ -626,7 +626,7 @@ func _ready()->void:
 		return {"speed":living.game_speed,"day":completed_day,"message":living.message,"calendar_target":living.calendar_target,"calendar_pending":living.calendar_target>completed_day})
 	hud_layout.configure_observation(_frame_observation_snapshot)
 	hud_layout.configure_region_status(_visible_region_status)
-	hud_layout.configure_needs(_settlement_needs_view,_open_needs_target)
+	hud_layout.configure_needs(_settlement_needs_view,_open_needs_target,_city_clothing_distribution)
 	hud_layout.configure_economy(_economy_view,_open_economy_target)
 	hud_layout.configure_stocks(func():
 		var values:Dictionary={}
@@ -1873,6 +1873,7 @@ func _settlement_needs_view()->Dictionary:
 	if key!=_needs_cache_key:
 		_needs_cache=owner.settlement_needs_snapshot()
 		_needs_cache["quotas"]=workshop.quota_view()
+		if workshop.survival!=null:_needs_cache["thermal_clothing"]=workshop.survival.thermal_clothing_view()
 		_needs_cache["owner_key"]=owner_key;_needs_cache_key=key
 	return _needs_cache
 
@@ -2338,6 +2339,12 @@ func _city_finance_view()->Dictionary:
 func _city_tax_rate(percent:int)->Dictionary:
 	if not _economy_settled():return {"ok":false,"reason":"Wait for completed simulation work"}
 	return _workshop_command({"api":1,"action":"set_origincoin_tax","percent":percent})
+
+func _city_clothing_distribution(enabled:bool)->Dictionary:
+	if not _economy_settled():return {"ok":false,"reason":"Wait for completed simulation work"}
+	var result:Dictionary=_workshop_command({"api":1,"action":"set_thermal_clothing_distribution","enabled":enabled})
+	if result.get("ok",false):_needs_cache_key=[]
+	return result
 
 func _city_retail_reserve(days:int)->Dictionary:
 	if not _economy_settled():return {"ok":false,"reason":"Wait for completed simulation work"}

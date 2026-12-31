@@ -1,6 +1,6 @@
 {
-  "recipe_count": 848,
-  "unique_products": 593,
+  "recipe_count": 850,
+  "unique_products": 594,
   "required_external_stock_ids": [
     "adzuki_bean_pod",
     "aetherstone",
@@ -298,6 +298,7 @@
     "rhizopus_oligosporus_spore_culture",
     "rhyolite",
     "river_freshwater",
+    "river_magnetite_sand",
     "river_pebble",
     "river_sand",
     "robusta_coffee_bean",

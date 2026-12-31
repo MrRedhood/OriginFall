@@ -32,6 +32,7 @@ const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
+const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
@@ -387,7 +388,7 @@ func open()->void:
 		exteriors.clear()
 		var active:Array=[]
 		for d in entries:
-			if StarterMarket.has(str(d.id)) or Exteriors.has(d.id) or Plots.is_plot(str(d.id)) or SafetyBuildings.has(str(d.id)) or TrainingBuildings.has(str(d.id)) or StorageBuildings.has(str(d.id)) or Industry.has(str(d.id)) or ExtraHousing.has(str(d.id)) or CivicVariants.has(str(d.id)) or SpecialStorage.has(str(d.id)) or HaulCatalog.has(str(d.id)) or RecipeVariants.has(str(d.id)) or RawWaterCatalog.has(str(d.id)) or Lights.has(str(d.id)) or HygieneCatalog.has(str(d.id)) or PracticalSchool.has(str(d.id)) or SurfaceCatalog.has(str(d.id)) or SnackCatalog.has(str(d.id)) or MasonryCatalog.has(str(d.id)) or PortableCatalog.has(str(d.id)):active.append(d);continue
+			if MetalWorks.has(str(d.id)) or StarterMarket.has(str(d.id)) or Exteriors.has(d.id) or Plots.is_plot(str(d.id)) or SafetyBuildings.has(str(d.id)) or TrainingBuildings.has(str(d.id)) or StorageBuildings.has(str(d.id)) or Industry.has(str(d.id)) or ExtraHousing.has(str(d.id)) or CivicVariants.has(str(d.id)) or SpecialStorage.has(str(d.id)) or HaulCatalog.has(str(d.id)) or RecipeVariants.has(str(d.id)) or RawWaterCatalog.has(str(d.id)) or Lights.has(str(d.id)) or HygieneCatalog.has(str(d.id)) or PracticalSchool.has(str(d.id)) or SurfaceCatalog.has(str(d.id)) or SnackCatalog.has(str(d.id)) or MasonryCatalog.has(str(d.id)) or PortableCatalog.has(str(d.id)):active.append(d);continue
 			if not _v1_rows.has(d.id):continue
 			var row:Dictionary=_v1_rows[d.id]
 			# Manifest metadata augments presentation only. Costs and site
@@ -396,7 +397,7 @@ func open()->void:
 			d["v1_biome"]=row.biome if row.get("biome") is String else "";d["v1_archetype"]=str(row.archetype_id)
 			active.append(d)
 		entries=active
-		if _v1_error.is_empty() and entries.filter(func(plan):return not plan.has("exterior_style")).size()-((Plots.IDS.size()+SafetyBuildings.IDS.size()+TrainingBuildings.IDS.size()+1+Industry.ROWS.size()+ExtraHousing.IDS.size()+CivicVariants.IDS.size()+CivicVariants.LEISURE_IDS.size()+CivicVariants.PUBLIC_LEISURE_IDS.size()+SpecialStorage.IDS.size()+HaulCatalog.IDS.size()+RecipeVariants.IDS.size()+RawWaterCatalog.IDS.size()+Lights.IDS.size()+HygieneCatalog.IDS.size()+PracticalSchool.IDS.size()+SpecialStorage.LATE_IDS.size()+SurfaceCatalog.IDS.size()+SnackCatalog.IDS.size()+SnackCatalog.MEAL_IDS.size()+SnackCatalog.SPECIALTY_IDS.size()+MasonryCatalog.IDS.size()+PortableCatalog.IDS.size()+1) if workshop._authority.has_method("tile_placement_enabled") and workshop._authority.tile_placement_enabled() else 0)!=_v1_rows.size():_v1_error="Some V1 definitions are unavailable in this world"
+		if _v1_error.is_empty() and entries.filter(func(plan):return not plan.has("exterior_style")).size()-((Plots.IDS.size()+SafetyBuildings.IDS.size()+TrainingBuildings.IDS.size()+1+Industry.ROWS.size()+ExtraHousing.IDS.size()+CivicVariants.IDS.size()+CivicVariants.LEISURE_IDS.size()+CivicVariants.PUBLIC_LEISURE_IDS.size()+SpecialStorage.IDS.size()+HaulCatalog.IDS.size()+RecipeVariants.IDS.size()+RawWaterCatalog.IDS.size()+Lights.IDS.size()+HygieneCatalog.IDS.size()+PracticalSchool.IDS.size()+SpecialStorage.LATE_IDS.size()+SurfaceCatalog.IDS.size()+SnackCatalog.IDS.size()+SnackCatalog.MEAL_IDS.size()+SnackCatalog.SPECIALTY_IDS.size()+MasonryCatalog.IDS.size()+PortableCatalog.IDS.size()+MetalWorks.IDS.size()+1) if workshop._authority.has_method("tile_placement_enabled") and workshop._authority.tile_placement_enabled() else 0)!=_v1_rows.size():_v1_error="Some V1 definitions are unavailable in this world"
 	else:
 		if workshop._ctx().get("research_enabled",false):exteriors.clear()
 		else:_read_exteriors()
@@ -559,6 +560,7 @@ func _populate()->void:
 		if group!="All" and group!=kind:continue
 		var words:="%s %s %s %s %s %s"%[d.name,requirements.get(d.id,d.era),d.id,kind,d.get("v1_biome",""),d.get("v1_archetype","")]
 		if d.id=="BLD-910003":words+=" clinic health"
+		words+=" "+StorageBuildings.search_aliases(str(d.id))
 		if locked.has(d.id):words+=" "+str(locked[d.id])
 		if not query.is_empty() and not words.to_lower().contains(query):continue
 		if d.id==selection.get("id",""):chosen=matches.size()
@@ -644,6 +646,7 @@ func _describe()->void:
 		rows.append("Future construction costs")
 	if locked.has(d.id):rows.append("Locked · "+locked[d.id])
 	if not milestone.is_empty():rows.append("Next · "+milestone)
+	if d.id==Plots.STORAGE_YARD:rows.append("Early open stockpile; later enclosed warehouse requires its own research.")
 	if d.id==StorageBuildings.CELLAR and StorageBuildings.cellar_matches(workshop._authority.definition(d.id)):rows.append("Root storage capacity · %d units (%d per lot)"%[StorageBuildings.CELLAR_CAPACITY,StorageBuildings.CELLAR_LOT])
 	if d.capacity>0:rows.append("Safety staff capacity  %d"%d.capacity if SafetyBuildings.has(d.id) else ("Planning capacity (minimum plot)  %d"%d.capacity if Plots.is_plot(d.id) else "Capacity  %d"%d.capacity))
 	if not d.techs.is_empty():rows.append("Requires  "+", ".join(d.techs))

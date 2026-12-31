@@ -48,6 +48,13 @@ def main():
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
     catalog = build()
+    archive = ROOT / "tests/fixtures/production_catalog_848.json"
+    if archive.is_file():
+        expected = (json.dumps(catalog, ensure_ascii=False, indent=2) + "\n").encode()
+        if archive.read_bytes() != expected:
+            raise ValueError("Wrong archived exact 848 catalog")
+        print("Exact 848 pozzolanic predecessor reproduced; active successor untouched")
+        return
     for path, value in ((ROOT / "data/production_catalog.json", catalog),
                         (ROOT / "data/production_dependency_report.json", catalog["dependency_report"])):
         data = (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()

@@ -45,7 +45,7 @@ func collect_sources(w,s)->bool:
 					elif id=="ball_clay":
 						ball_samples+=1
 						if first_ball.is_empty() and Seeds.accessible(w,source.lat,source.lon,0):first_ball=source
-					else:old[k]=source
+					elif id!="river_magnetite_sand":old[k]=source
 					if not TARGETS.has(id) or int(totals.get(id,0))>=int(TARGETS[id]) or not Seeds.accessible(w,source.lat,source.lon,0):continue
 					var r:Dictionary=s.gather_loose(source.id,source.lat,source.lon,0)
 					if r.ok:
@@ -153,12 +153,17 @@ func build_paid(w,s,id:String,camp:Array,day:int)->Dictionary:
 	if not crew.ok:print("CREW ERROR ",id,crew);return {}
 	return r.instance
 
+func heating_spent(s,first:int,last:int)->int:
+	var units:=0
+	for d in range(first+1,last+1):units+=s.survival.thermal.fuel_on_day(d)
+	return units
+
 func run()->void:
 	var w:=W.new();var e:=E.new();var s:=Session.new()
 	if not ck(w.configure_virtual(20261230,1500000,0,9) and e.initialize(w,Plants.new(w.world_seed),null,false) and s.configure(w) and s.ensure_gathering(e),"Actual normal V2 owner"):quit(1);return
 	s.set_site_async_generation(false)
 	var catalog_sha:String=s.catalog.digest;var fingerprint:String=s.construction.catalog_fingerprint()
-	ck(fingerprint=="70df2c9d518092d6fd03c3b17bc29145c6dcd058b32b388d69482edc1d6af54b" and s.catalog.list_recipes().size()==848,"No changed historical building definitions or recipes")
+	ck((fingerprint=="70df2c9d518092d6fd03c3b17bc29145c6dcd058b32b388d69482edc1d6af54b" or s.construction._predecessor_definition_ids("70df2c9d518092d6fd03c3b17bc29145c6dcd058b32b388d69482edc1d6af54b").has(COMPLEX)) and s.catalog.list_recipes().size()==850,"No changed historical building definitions or recipes")
 	for id in [COMPLEX,TILE]:
 		var d:Dictionary=s.construction.definition(id);var p:=Playability.building(d,s.catalog,s.construction);var recipe_id:String=Paid.SPECS[id][0]
 		var expected:Array=[recipe_id] if id==TILE else ["brick_from_ball_clay","ceramic_pipe"]
@@ -244,18 +249,20 @@ func run()->void:
 		day+=1
 		if not ck(day_to(e,s,day) and s.production.job(job.job_id).status=="completed","Actual named labor and elapsed splitting"):quit(1);return
 	ck(s.production.available("green_firewood")==16,"Two actual paid green-fuel batches")
+	var dry_start:=day
 	var dry:Dictionary=s.command({"api":1,"action":"start_recipe","instance_id":starter.id,"recipe_id":"dry_firewood_hearth_small","workers":1},day)
 	if not ck(dry.ok,"Actual paid communal hearth drying job"):quit(1);return
 	for i in range(day+1,day+6):
 		day=i
 		if not ck(day_to(e,s,day),"Actual fuel drying day"):quit(1);return
 		if s.production.job(dry.job_id).status=="completed":break
-	if not ck(s.production.available("dry_firewood")==5,"Five actual produced fuel units; no external fuel credit"):quit(1);return
+	var available_fuel:=5-heating_spent(s,dry_start,day)
+	if not ck(s.production.job(dry.job_id).status=="completed" and s.production.available("dry_firewood")==available_fuel and available_fuel>=4,"Five actual produced fuel units less exact separate thermal receipt; no external fuel credit"):quit(1);return
 	ck(s.production.snapshot().external.values().all(func(row):return row.resource not in ["green_firewood","dry_firewood"]),"No synthetic fuel receipt")
 	var clay:int=s.production.available("alluvial_clay")
 	var pipe:Dictionary=s.command({"api":1,"action":"start_recipe","instance_id":complex.id,"recipe_id":"ceramic_pipe","workers":1},day)
 	var roof:Dictionary=s.command({"api":1,"action":"start_recipe","instance_id":tile.id,"recipe_id":"roof_tile","workers":1},day)
-	if not ck(pipe.ok and roof.ok and s.production.available("alluvial_clay")==clay-20 and s.production.available("dry_firewood")==1 and s.production.available("ceramic_pipe")==0 and s.production.available("roof_tile")==0,"Both actual approved manual jobs reserve finite inputs before output"):quit(1);return
+	if not ck(pipe.ok and roof.ok and s.production.available("alluvial_clay")==clay-20 and s.production.available("dry_firewood")==available_fuel-4 and s.production.available("ceramic_pipe")==0 and s.production.available("roof_tile")==0,"Both actual approved manual jobs reserve finite inputs before output"):quit(1);return
 	var pending:=checkpoint(w,s,e,camp);var again:=s.load_snapshot(pending)
 	if not ck(not again.is_empty() and checkpoint(w,s,again.ecology,camp)==pending,"Old definitions + actual new pending jobs restore exact"):quit(1);return
 	e=again.ecology
@@ -276,16 +283,18 @@ func run()->void:
 	if not ck(more_split.ok,"Actual remaining opening wood to green fuel"):quit(1);return
 	day+=1
 	if not ck(day_to(e,s,day) and s.production.job(more_split.job_id).status=="completed","Actual elapsed third chopping batch"):quit(1);return
+	var before_dry_fuel:int=s.production.available("dry_firewood");var more_dry_start:=day
 	var more_dry:Dictionary=s.command({"api":1,"action":"start_recipe","instance_id":starter.id,"recipe_id":"dry_firewood_hearth_small","workers":1},day)
 	if not ck(more_dry.ok,"Actual paid second drying batch"):quit(1);return
 	for i in range(day+1,day+6):
 		day=i
 		if not ck(day_to(e,s,day),"Actual elapsed drying"):quit(1);return
 		if s.production.job(more_dry.job_id).status=="completed":break
-	if not ck(s.production.available("dry_firewood")==6,"Actual available new fuel; no free recipe service"):quit(1);return
+	var next_fuel:=before_dry_fuel+5-heating_spent(s,more_dry_start,day)
+	if not ck(s.production.job(more_dry.job_id).status=="completed" and s.production.available("dry_firewood")==next_fuel and next_fuel>=2,"Actual available new fuel less exact heating; no free recipe service"):quit(1);return
 	var before_ball:int=s.production.available("ball_clay");var before_alluvial:int=s.production.available("alluvial_clay");var before_bricks:int=s.production.available("fired_brick")
 	var brick:Dictionary=s.command({"api":1,"action":"start_recipe","instance_id":complex.id,"recipe_id":"brick_from_ball_clay","workers":1},day)
-	if not ck(brick.ok and s.production.available("ball_clay")==before_ball-10 and s.production.available("dry_firewood")==4 and s.production.available("alluvial_clay")==before_alluvial and s.production.available("fired_brick")==before_bricks,"Exact paid ball-clay inputs, no alluvial substitution or early output"):quit(1);return
+	if not ck(brick.ok and s.production.available("ball_clay")==before_ball-10 and s.production.available("dry_firewood")==next_fuel-2 and s.production.available("alluvial_clay")==before_alluvial and s.production.available("fired_brick")==before_bricks,"Exact paid ball-clay inputs, no alluvial substitution or early output"):quit(1);return
 	var ball_pending:=checkpoint(w,s,e,camp);var ball_load:=s.load_snapshot(ball_pending)
 	if not ck(not ball_load.is_empty() and checkpoint(w,s,ball_load.ecology,camp)==ball_pending,"Actual pending ball-clay job and finite source receipt restore exactly"):quit(1);return
 	e=ball_load.ecology

@@ -98,7 +98,7 @@ func run()->void:
 	if not ck(w.configure_virtual(20261230,1500000,0,9) and e.initialize(w,Plants.new(w.world_seed),null,false) and s.configure(w) and s.ensure_gathering(e),"Actual normal seeded V2 authority"):quit(1);return
 	s.set_site_async_generation(false)
 	var d:Dictionary=s.construction.definition(Yard.ID);var fingerprint:String=s.construction.catalog_fingerprint();var catalog_digest:String=s.catalog.digest
-	ck(Yard.matches(d) and d.role=="exterior" and d.site_width_m==13 and d.site_depth_m==11 and s.definitions.records.size()==2362 and 2360 in s.definitions.compatible_prefix_counts and s.research.gates[Yard.ID]==Yard.GATE,"Exact original historical paid definition, stable reservation, unchanged research")
+	ck(Yard.matches(d) and d.role=="exterior" and d.site_width_m==13 and d.site_depth_m==11 and s.definitions.records.size()==2364 and 2362 in s.definitions.compatible_prefix_counts and 2360 in s.definitions.compatible_prefix_counts and s.research.gates[Yard.ID]==Yard.GATE,"Exact original historical paid definition, stable reservation, unchanged research")
 	if emit<0:
 		var effect:=Playability.building(d,s.catalog,s.construction)
 		var sorted:Array=effect.recipe_ids.duplicate();sorted.sort()
@@ -140,7 +140,7 @@ func run()->void:
 	ck(raw.sha256_text()=="5bbae84abeffb056480de9faad91a84caa81130c6b390687f62bab9a0cc3f31a","Pinned actual prior reference yard fixture")
 	var prior:Dictionary=JSON.parse_string(raw)
 	var loaded:=s.load_snapshot(prior)
-	var migrated_prior:=prior.duplicate(true);migrated_prior.construction.catalog_fingerprint=s.construction.catalog_fingerprint()
+	var migrated_prior:=prior.duplicate(true);migrated_prior.construction.catalog_fingerprint=s.construction.catalog_fingerprint();migrated_prior.production.catalog_digest=s.catalog.digest
 	if not ck(not loaded.is_empty() and checkpoint(w,s,loaded.ecology,camp)==migrated_prior and s.production.snapshot().jobs.is_empty(),"Prior paid reference structure exact migration, no invented job or stock"):quit(1);return
 	e=loaded.ecology;day=int(prior.construction.day)
 	var did_render:bool=await verify_real_appearance(w,s,inst)

@@ -441,6 +441,22 @@ func _people(survival)->Dictionary:
 		for p in survival.all_residents():out[str(p.entity_id)]=p
 	return out
 
+# Ordinary daily work already supplies exact independently authorized
+# shifts. Resolve only those identities; restore still validates all
+# historical career records against the complete lifetime registry.
+func _daily_people(survival,ids:Array)->Dictionary:
+	var out:Dictionary={}
+	if survival.has_method("career_identity") and survival.has_method("lifetime_resident_count"):
+		if int(survival.lifetime_resident_count())>MAX_PEOPLE:return {"ok":false,"people":{}}
+		for id in ids:
+			var row:Dictionary=survival.career_identity(str(id))
+			if not row.is_empty():out[str(id)]=row
+	else:
+		# Retain compatibility with existing explicit fixture/adapter owners.
+		out=_people(survival)
+		if out.size()>MAX_PEOPLE:return {"ok":false,"people":{}}
+	return {"ok":true,"people":out}
+
 func _adult_at(p:Dictionary,day:int)->bool:
 	return int(p.joined_day)<day and day-int(p.birth_day)>=18*365 and (int(p.death_day)<0 or int(p.death_day)>=day)
 
@@ -464,8 +480,6 @@ func advance_day(day:int,survival,education,safety,civic=null,haul=null,hygiene=
 		return {"ok":true,"day":day,"events":[]}
 	if day!=last_day+1 or day>MAX_DAY or survival==null or _owner==null or _owner.current_day()!=day or _owner.pending_work() or not (survival.synchronized(day-1) or survival.synchronized(day)):return {"ok":false,"reason":"Careers require a completed day boundary."}
 	if education!=null and not education.synchronized(day) or safety!=null and not safety.synchronized(day) or civic!=null and not civic.synchronized(day) or haul!=null and int(haul.last_day)!=day or hygiene!=null and not hygiene.synchronized(day) or surface!=null and not surface.synchronized(day) or market!=null and not market.synchronized(day):return {"ok":false,"reason":"Careers wait for actual work-owner shifts."}
-	var people:=_people(survival)
-	if people.size()>MAX_PEOPLE:return {"ok":false,"reason":"Citizen career limit exceeded."}
 	var named:Dictionary={}
 	if int(_plan.get("day",-1))==day:
 		if not bool(_plan.base_done) or not bool(_plan.hunt_done) or not bool(_plan.water_done):return {"ok":false,"reason":"Named workday remains unfinished."}
@@ -474,6 +488,9 @@ func advance_day(day:int,survival,education,safety,civic=null,haul=null,hygiene=
 	if not actual.ok:return {"ok":false,"reason":"Overlapping/invalid citizen shifts."}
 	var shifts:Dictionary=actual.shifts
 	var ids:=shifts.keys();ids.sort()
+	var evidence:=_daily_people(survival,ids)
+	if not evidence.ok:return {"ok":false,"reason":"Citizen career limit exceeded."}
+	var people:Dictionary=evidence.people
 	for id in ids:
 		var shift:Dictionary=shifts[id]
 		if not people.has(id) or not _adult_at(people[id],day) or not willing(id,shift.role,education) or (shift.role in ["hauler","surface_collector","merchant"] and id in occupied_work_ids(day)):return {"ok":false,"reason":"Invalid or unwilling actual career placement "+id}

@@ -23,6 +23,21 @@ const CELLAR_PACK_SHA256:="2e264251f50d8e6e9ad527f33ab255c5aa5cdb465161e1a56a1ec
 static func cellar_matches(d:Dictionary)->bool:
 	return d.get("id")==CELLAR and d.get("role")=="exterior" and d.get("era")=="Neolithic" and d.get("exterior_style")=="hall" and float(d.get("site_width_m",0))==10.0 and float(d.get("site_depth_m",0))==8.0 and Exteriors.matches(d)
 static func cellar_allows(resource_id:String)->bool:return resource_id in CELLAR_RESOURCES
+## UI search aliases only. Actual availability and research are still
+## determined by the existing construction and research owners.
+const STORAGE_SEARCH_ALIASES:={
+		"BLD-930001":"stockpile open storage yard dry storage starter warehouse alternative",
+		"BLD-930002":"starter marketplace barter distribution communal market provisions",
+		"BLD-000021":"storage basket cache starter stock",
+		"BLD-000022":"underground storage pit dry goods",
+		"BLD-000023":"enclosed jar storehouse storage",
+		"BLD-000024":"grain storage granary storehouse",
+		CELLAR:"root cellar vegetable storage tuber storage",
+		"BLD-000027":"communal grain storage granary",
+		ID:"enclosed warehouse dry storage depot logistics"
+}
+static func search_aliases(id:String)->String:return STORAGE_SEARCH_ALIASES.get(id,"")
+
 
 static func has(id:String)->bool:return id==ID
 

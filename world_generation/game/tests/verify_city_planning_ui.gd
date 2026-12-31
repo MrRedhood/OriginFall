@@ -44,15 +44,28 @@ func run()->void:
 	var placed:Dictionary={}
 	var placement_reasons:Dictionary={}
 	var camp:Array=w.camp.point
+	# Site vegetation generation is asynchronous in actual gameplay. Wait
+	# for the same authoritative assessed point, not 192 instant commands
+	# which abandon each pending query before the worker can finish it.
+	var placement_deadline:=Time.get_ticks_msec()+60000
 	for radius in [8.0,12.0,16.0,22.0,28.0,34.0,42.0,48.0]:
 		for i in 24:
+			if Time.get_ticks_msec()>=placement_deadline:break
 			var angle:=float(i)*TAU/24.0
 			var point:Array=scene.world.geodesic(camp[0],camp[1],cos(angle)*radius,sin(angle)*radius)
-			var result:Dictionary=scene._workshop_command({"api":1,"action":"place","definition_id":"BLD-000003","lat":point[0],"lon":point[1],"orientation_deg":0,"accept_conditional":true})
-			if result.get("ok",false):placed=result.instance;break
+			var assessed:Array=[{}]
+			await wait_until(func():
+				if not scene._economy_settled():return false
+				assessed[0]=w.construction.assess("BLD-000003",float(point[0]),float(point[1]),day,w.current_techs(),w.current_era())
+				return assessed[0].get("reason")!="site_clearance_unavailable"
+			,mini(4000,maxi(0,placement_deadline-Time.get_ticks_msec())))
+			var result:Dictionary=assessed[0]
+			if result.get("ok",false):
+				result=scene._workshop_command({"api":1,"action":"place","definition_id":"BLD-000003","lat":point[0],"lon":point[1],"orientation_deg":0,"accept_conditional":true})
+				if result.get("ok",false):placed=result.instance;break
 			var reason:String=str(result.get("reason","unknown"))
 			placement_reasons[reason]=int(placement_reasons.get(reason,0))+1
-		if not placed.is_empty():break
+		if not placed.is_empty() or Time.get_ticks_msec()>=placement_deadline:break
 	ck(not placed.is_empty() and placed.has("tiles"),"Actual paid-requirements shelter plan for source")
 	if placed.is_empty():printerr("PLANNING_SOURCE_REJECTIONS ",JSON.stringify(placement_reasons));controller.queue_free();await process_frame;quit(1);return
 	var bounds:Dictionary=placed.tiles
@@ -125,11 +138,13 @@ func run()->void:
 	panel._point_provider=func():return [INF,0.0]
 	panel._overlay_cells[40].color=Color("#5da88c")
 	panel._overlay_refresh.pressed.emit()
-	ck(not scene.planning_coverage_mesh.visible and panel._overlay_cells.all(func(cell):return cell.color==Color("#52605d")) and panel._thermal_inspected_day==-1,"Rejected thermal inspection clears old colors and mesh, not just its label")
+	ck(not scene.planning_coverage_mesh.visible and panel._overlay_cells.all(func(cell):return cell.color==Color("#52605d")) and panel._dated_inspected_day==-1,"Rejected thermal inspection clears old colors and mesh, not just its label")
 	panel._point_provider=saved_point_provider;panel._overlay_refresh.pressed.emit()
-	panel._thermal_inspected_day+=1;panel._process(0.0)
+	panel._dated_inspected_day+=1;panel._process(0.0)
 	ck(not scene.planning_coverage_mesh.visible and panel._overlay_summary.text.contains("Calendar changed") and panel._overlay_cells.all(func(cell):return cell.color==Color("#52605d")),"Stale dated thermal snapshot clears both displays until fresh inspection")
 	panel._overlay_refresh.pressed.emit()
+	panel._overlay_mode.select(8);panel._overlay_mode.item_selected.emit(8)
+	ck(scene.planning_coverage_mesh.visible and scene.planning_coverage_mesh.current_mode=="housing" and scene.planning_coverage_mesh.triangles==324 and scene.planning_coverage_mesh.samples==181 and panel._overlay_summary.text.contains("current bed shortage") and panel._overlay_summary.text.contains("not a permanent household assignment") and panel._overlay_mode.custom_minimum_size.y*Geometry.window_from_local(panel._overlay_mode).y.length()>=47.5,"Actual compact housing layer uses real live shelter capacity, honest observations, bounded mesh and 48px selector")
 	panel.close_panel()
 	ck(not panel.visible and not scene.planning_coverage_mesh.visible and scene.site_footprint.current.is_empty() and panel._overlay_cells.all(func(cell):return cell.color==Color("#52605d")),"Close clears footprint, 2D coverage and mesh and restores world")
 	scene._toggle_workshop();var desk=scene.construction_panel

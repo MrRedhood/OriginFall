@@ -40,6 +40,7 @@ const Careers=preload("res://game/scripts/city_citizen_careers.gd")
 const Civic=preload("res://game/scripts/city_civic_services.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
+const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
@@ -127,6 +128,7 @@ func ledger_capacity_report()->Dictionary:
 	if starter_distribution!=null:owners["starter_market_history"]=_ledger_headroom(starter_distribution._history.size(),StarterDistribution.MAX_HISTORY)
 	if survival!=null:
 		owners["thermal_fuel_history"]=_ledger_headroom(survival.thermal._fuel_count,survival.thermal.MAX_FUEL_HISTORY)
+		owners["thermal_clothing_history"]=_ledger_headroom(survival.thermal.clothing.history.size(),survival.thermal.clothing.MAX_HISTORY)
 		# Count reserved gestational identity slots too; no roster projection.
 		var families=survival.families
 		owners["lifetime_citizen_slots"]=_ledger_headroom(families.people.size()+families.gestations.size(),families.MAX_LIFETIME)
@@ -253,6 +255,7 @@ func configure(w,catalog_override=null)->bool:
 	if Tiles.enabled(w):definitions=Exteriors.expand(definitions)
 	if Tiles.enabled(w):definitions=Plots.expand_storage_yard(definitions)
 	if Tiles.enabled(w):definitions=StarterMarket.expand(definitions)
+	if Tiles.enabled(w):definitions=MetalWorks.expand(definitions)
 	production=Production.new(catalog)
 	construction=Construction.new()
 	ready=construction.configure(world,production,definitions,0,2)
@@ -461,7 +464,11 @@ func synchronized(day:int)->bool:
 	return _base_synchronized(day) and _livestock_synchronized(day) and (safety==null or safety.synchronized(day)) and (education==null or education.synchronized(day)) and (civic==null or civic.synchronized(day)) and (hygiene==null or hygiene.synchronized(day)) and (surface_worksites==null or surface_worksites.synchronized(day)) and (snack_market==null or snack_market.synchronized(day)) and (starter_distribution==null or starter_distribution.synchronized(day)) and (leisure==null or leisure.synchronized(day)) and (haul==null or haul.last_day==day) and (lighting==null or lighting.last_day==day) and (careers==null or careers.synchronized(day)) and (money==null or money.synchronized(day)) and (survival==null or survival.synchronized(day)) and (research==null or camp==null or research.last_day==day) and (quotas==null or quotas.settled(day))
 
 func research_view(category:String="All",offset:int=0,limit:int=80,search:String="",branch:String="",status_filter:String="all")->Dictionary:
-	return research.query(construction,camp.rank,living_population(),category,offset,limit,search,branch,education.practical_staffed_ids() if education!=null else [],status_filter) if research!=null and camp!=null and ready else {}
+	if research==null or camp==null or not ready or production==null:return {}
+	var out:Dictionary=research.query(construction,camp.rank,living_population(),category,offset,limit,search,branch,education.practical_staffed_ids() if education!=null else [],status_filter)
+	var counts:Dictionary=production.ledger_capacity_counts()
+	out["horizon"]=Research.horizon_summary(out.get("tiers",[]),research.last_day,maxi(0,Production.MAX_RECEIPTS-int(counts.receipts)))
+	return out
 
 func _already_spent_workers(day:int)->int:
 	if workday!=day:return 0
@@ -1396,6 +1403,9 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 	if raw.get("action")=="set_origincoin_tax":
 		if money==null or not _whole(raw.get("percent"),0,100) or not money.set_tax_rate(int(raw.percent),expected_day):return {"ok":false,"reason":"Research currency first and select a valid 0–100% rate."}
 		return {"ok":true,"reason":"OriginCoin tax rate set to %d%%, effective next game day."%int(raw.percent)}
+	if raw.get("action")=="set_thermal_clothing_distribution":
+		if raw.size()!=3 or not raw.get("enabled") is bool or survival==null or not Tiles.enabled(world) or not survival.set_thermal_clothing_distribution(raw.enabled,expected_day):return {"ok":false,"reason":"Choose a valid thermal clothing distribution policy at the completed city day."}
+		return {"ok":true,"reason":"Thermal apparel distribution "+("enabled" if raw.enabled else "paused")+". Existing issued adult garments remain owned; future issues require exact available crafted stock."}
 	if raw.get("action")=="set_retail_ration_reserve":
 		if snack_market==null or not snack_market.set_ration_reserve(raw.get("days"),expected_day,money):return {"ok":false,"reason":"Research currency and choose 1–30 game days."}
 		return {"ok":true,"reason":"Retail food reserve: %d game days."%int(raw.days)}

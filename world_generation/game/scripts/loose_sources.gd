@@ -12,6 +12,7 @@ const GraniteMargin=preload("res://game/scripts/granite_margin_stock.gd")
 const LimestoneMargin=preload("res://game/scripts/limestone_margin_stock.gd")
 const BallClayMargin=preload("res://game/scripts/ball_clay_margin_stock.gd")
 const FireclayMargin=preload("res://game/scripts/fireclay_margin_stock.gd")
+const MagnetiteMargin=preload("res://game/scripts/river_magnetite_margin_stock.gd")
 const PumiceMargin=preload("res://game/scripts/pumice_margin_stock.gd")
 const BAMBOO_SCHEMA:=3
 const REED_POOL_SCHEMA:=2
@@ -105,6 +106,23 @@ static func has_nearby_original_clay(world,lat:float,lon:float)->bool:
 			if s.water=="none" and int(s.get("ocean",0))==0 and int(s.get("landform_id",0)) in [21,22,23,39] and float(s.get("freshwater_distance_m",INF))<=48.0 and source_near_river(world,center[0],center[1]):return true
 	return false
 
+# Exact original river-sand classification, not a recursive call to
+# additive geology. Witnesses the same historical seeded source identity.
+static func has_nearby_original_sand(world,lat:float,lon:float)->bool:
+	for direction in 8:
+		var angle:=TAU*float(direction)/8.0
+		for reach in [32.0,64.0,96.0]:
+			var p:Array=world.geodesic(lat,lon,reach*cos(angle),reach*sin(angle))
+			if not world.valid_location(p[0],p[1]):continue
+			var ix:=source_indices(world,p[0],p[1])
+			var n:float=world.lattice(ix[0],ix[1],0,681)
+			if n<.5 or n>=.75:continue
+			var center:=source_point(world,ix[0],ix[1])
+			if center.is_empty() or world.distance_m(lat,lon,center[0],center[1])>96.0:continue
+			var s:Dictionary=world.sample(center[0],center[1],180)
+			if s.water=="none" and int(s.get("ocean",0))==0 and int(s.get("landform_id",0)) in [21,22,23,39] and float(s.get("freshwater_distance_m",INF))<=48.0 and source_near_river(world,center[0],center[1]):return true
+	return false
+
 static func geographic_source(world,row:int,col:int)->Dictionary:
 	var pt:=source_point(world,row,col)
 	if pt.is_empty():return {}
@@ -142,7 +160,9 @@ static func geographic_source(world,row:int,col:int)->Dictionary:
 		if not pumice.is_empty():return pumice
 		var fireclay:=FireclayMargin.candidate(world,row,col,lat,lon,s,has_nearby_original_clay)
 		if not fireclay.is_empty():return fireclay
-		return BallClayMargin.candidate(world,row,col,lat,lon,s,has_nearby_original_clay)
+		var ball_clay:=BallClayMargin.candidate(world,row,col,lat,lon,s,has_nearby_original_clay)
+		if not ball_clay.is_empty():return ball_clay
+		return MagnetiteMargin.candidate(world,row,col,lat,lon,s,has_nearby_original_sand,source_near_river)
 	var capacity:=20+floori(n*17) if kind=="water" else 10+floori(n*13)
 	var source_id:="SITE:%s:%s:%s:%s"%[world.world_seed,row,col,resource]
 	var evidence:="Actual freshwater sampled point" if kind=="water" else "Actual eligible terrestrial landform; finite loose surface material only"

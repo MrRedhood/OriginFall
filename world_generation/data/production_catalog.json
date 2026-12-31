@@ -25826,6 +25826,16 @@
       "acquisition": "Collect finite reachable verified game propagules and reserve owned stock for plant establishment.",
       "uses": "Planting input only for Oregano leaf; no direct food ration, medical or recreational effect, or automatic seed return.",
       "source_document": "game/scripts/wild_seed_sites.gd"
+    },
+    "charcoal": {
+      "id": "charcoal",
+      "name": "Charcoal",
+      "category": "Fuel",
+      "era": "Neolithic",
+      "source": "Canonical Primitive Charcoal Pit (BLD-000141), paid commissioned gameplay plan BLD-930003",
+      "acquisition": "Complete the exact abstract staffed charcoal stock recipe using owned dry firewood",
+      "uses": "Bounded abstract iron-bloomery fuel; no electric energy, actual process or environmental safety claim",
+      "source_document": "docs/buildings/originfall_buildings_batch_004.md"
     }
   },
   "workstations": {
@@ -25944,7 +25954,9 @@
     "BLD-001786": "Wild Mushrooms Wild Product Drying Hut",
     "BLD-000841": "Herbal Care Medical Supply Facility",
     "BLD-000251": "Adobe Clay Preparation Yard",
-    "BLD-000271": "Adobe Brickworks"
+    "BLD-000271": "Adobe Brickworks",
+    "BLD-930003": "Primitive Charcoal Pit",
+    "BLD-930004": "Iron Bloomery and Charcoal Yard"
   },
   "workstation_sources": {
     "BLD-000133": "docs/assets/asset_status.md",
@@ -26062,7 +26074,9 @@
     "BLD-001786": "assets/qa/wild_product_drying_hut_179_manifest.json",
     "BLD-000841": "assets/qa/medical_supply_facilities_085_manifest.json",
     "BLD-000251": "assets/qa/clay_preparation_026_manifest.json",
-    "BLD-000271": "assets/qa/masonry_brickworks_028_manifest.json"
+    "BLD-000271": "assets/qa/masonry_brickworks_028_manifest.json",
+    "BLD-930003": "docs/buildings/originfall_buildings_batch_004.md",
+    "BLD-930004": "docs/assets/priority_commercial_status_009_010.md"
   },
   "technologies": {
     "wood.basic": "Wood / Basic",
@@ -26102,7 +26116,9 @@
     "material.glass_supply": "Material / Glass Supply",
     "water.treatment": "Water / Treatment",
     "medical.herbal_supply": "Abstract herbal care supply preparation",
-    "masonry.adobe": "Adobe material preparation and non-fired curing"
+    "masonry.adobe": "Adobe material preparation and non-fired curing",
+    "fuel.charcoal": "Fuel / Charcoal stock preparation",
+    "metal.bloomery": "Metal / Abstract bloomery stock working"
   },
   "recipes": [
     {
@@ -41383,11 +41399,46 @@
       "min_hours": 6,
       "labor_hours": 8,
       "max_workers": 2
+    },
+    {
+      "id": "primitive_pit_charcoal_stock",
+      "name": "Prepare charcoal stock at primitive pit",
+      "inputs": {
+        "dry_firewood": 10
+      },
+      "outputs": {
+        "charcoal": 4
+      },
+      "loss_units": 6,
+      "era": "Neolithic",
+      "tech": "fuel.charcoal",
+      "workstation": "BLD-930003",
+      "min_hours": 12,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "bloomery_wrought_iron_stock",
+      "name": "Prepare workable iron stock at bloomery",
+      "inputs": {
+        "river_magnetite_sand": 10,
+        "charcoal": 4
+      },
+      "outputs": {
+        "wrought_iron": 4
+      },
+      "loss_units": 10,
+      "era": "Iron Age",
+      "tech": "metal.bloomery",
+      "workstation": "BLD-930004",
+      "min_hours": 20,
+      "labor_hours": 12,
+      "max_workers": 2
     }
   ],
   "dependency_report": {
-    "recipe_count": 848,
-    "unique_products": 593,
+    "recipe_count": 850,
+    "unique_products": 594,
     "required_external_stock_ids": [
       "adzuki_bean_pod",
       "aetherstone",
@@ -41685,6 +41736,7 @@
       "rhizopus_oligosporus_spore_culture",
       "rhyolite",
       "river_freshwater",
+      "river_magnetite_sand",
       "river_pebble",
       "river_sand",
       "robusta_coffee_bean",

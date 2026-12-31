@@ -61,7 +61,7 @@ func run()->void:
 	if not require(world.configure_virtual(20261230,1500000,0,9) and e.initialize(world,Plants.new(world.world_seed),null,false) and s.configure(world) and s.ensure_gathering(e),"Actual normal V2 geography, production and gathering"):quit(1);return
 	s.set_site_async_generation(false)
 	var d:Dictionary=s.construction.definition(DISP)
-	check(d.capacity==8 and d.role=="civic" and Campus.visual_pack(DISP,d.pack_file)==Campus.VISUAL_PACK and Campus.visual_id(DISP)==DISP and s.construction.catalog_fingerprint()=="70df2c9d518092d6fd03c3b17bc29145c6dcd058b32b388d69482edc1d6af54b","Exact unchanged dedicated original blueprint, visual and construction fingerprint")
+	check(d.capacity==8 and d.role=="civic" and Campus.visual_pack(DISP,d.pack_file)==Campus.VISUAL_PACK and Campus.visual_id(DISP)==DISP and (s.construction.catalog_fingerprint()=="70df2c9d518092d6fd03c3b17bc29145c6dcd058b32b388d69482edc1d6af54b" or s.construction._predecessor_definition_ids("70df2c9d518092d6fd03c3b17bc29145c6dcd058b32b388d69482edc1d6af54b").has(DISP)),"Exact unchanged dedicated original blueprint, visual and construction fingerprint")
 	check(s.research.gates[DISP]=="medicine_intermediate" and "research.medicine_intermediate"==Civic.SPECS[DISP].research and Camp.required(d,s.construction.ERA_ORDER,true)=="Medieval","Existing exact authored research and Medieval era gate")
 	check(Playability.building(d,s.catalog,s.construction).effects==["supportive_care"],"Only limited actual supportive-care capability")
 	var profiles:=Profiles.new(s.catalog);profiles.construction_catalog=s.construction

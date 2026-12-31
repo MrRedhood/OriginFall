@@ -3,6 +3,9 @@ const Calendar=preload("res://game/scripts/settlement_calendar.gd")
 const Research=preload("res://game/scripts/settlement_research.gd")
 const Journal=preload("res://game/scripts/settlement_event_journal.gd")
 const Cultivation=preload("res://game/scripts/cultivation.gd")
+const HUDLayout=preload("res://game/scripts/world_hud_layout.gd")
+const Virtual=preload("res://game/scripts/virtual_world.gd")
+const Session=preload("res://game/scripts/independent_session.gd")
 class VirtualFixture extends FixtureWorld:
 	func virtual_contract()->String:return "originfall.virtual_square.v2"
 
@@ -200,6 +203,7 @@ func check_currency_costs(owner)->void:
 func run()->void:
 	check_education_clocks()
 	check_fallback_clock()
+	check_horizon_report()
 	check_catalog_capacity()
 	var month:=0.0;var count:=0
 	for d in 365:
@@ -287,3 +291,51 @@ func run()->void:
 	check(new_journal.entries.any(func(e):return e.kind=="calendar") and new_journal.entries.any(func(e):return e.kind=="season"),"Month/season arrivals in history")
 	print("CITY_CALENDAR_RESEARCH_QA checks=",tested," failures=",failed," families=",research.nodes.size()," gated_buildings=",research.gates.size()," points=",research.points())
 	quit(1 if failed else 0)
+
+func check_horizon_report()->void:
+	var empty:=EducationFixture.new();var r:=Research.new()
+	var start:=r.snapshot()
+	var fallback:=Research.horizon_summary(r.tier_view(empty,30),0,99993)
+	check(fallback.active and fallback.tier_names==["Unaided discovery"] and fallback.remaining_days==250*365,"Exact next active unaided point at approved 250-year interval")
+	check(is_equal_approx(float(fallback.real_seconds_1x),150.0*3600.0) and fallback.other_receipts_if_daily_survival==8743,"Exact civil-month nominal time and conditional receipt-only remainder")
+	var schools:=EducationFixture.new();schools.add("BLD-000031")
+	var starter:=Research.horizon_summary(r.tier_view(schools,30),0,12000)
+	check(starter.remaining_days==35*365 and is_equal_approx(float(starter.real_seconds_1x),21.0*3600.0) and starter.other_receipts_if_daily_survival==-775,"Starter clock and conditional shortfall use actual 35-year threshold")
+	check(r.snapshot()==start,"Research horizon is read-only")
+	var line:String=HUDLayout._research_horizon_text(starter)
+	check(line.contains("21h") and line.contains("775 short") and line.contains("if one survival receipt/day") and line.contains("device speed may be slower") and line.contains("not a forecast"),"Player text distinguishes conditional nominal clock and actual receipt shortfall")
+	line=HUDLayout._research_horizon_text(fallback)
+	check(line.contains("150h") and line.contains("8743 slots") and line.contains("Other owner limits"),"Player report states upper-bound remaining work rather than promising 250 years")
+	var absent:=Research.horizon_summary(r.tier_view(empty,0),0,99993)
+	check(not absent.active and not absent.has("remaining_days") and HUDLayout._research_horizon_text(absent).contains("No active point clock"),"Extinct/no-clock state makes no time promise")
+	r.advance_day(1,empty,30)
+	var progressed:=Research.horizon_summary(r.tier_view(empty,30),1,99992)
+	check(progressed.remaining_days==250*365-1 and is_equal_approx(float(progressed.real_seconds_1x),150.0*3600.0-180.0/31.0),"Actual fractional civil-month clock after one July day")
+	var one_day:=Research.horizon_summary([{"active":true,"name":"test","remaining_days":1}],30,0)
+	check(is_equal_approx(float(one_day.real_seconds_1x),180.0/31.0) and one_day.other_receipts_if_daily_survival==-1,"Exact final July day at boundary and zero remaining receipts")
+	var distinct:=Research.horizon_summary([{"active":true,"name":"First","remaining_days":3},{"active":false,"name":"Paused","remaining_days":1},{"active":true,"name":"Second","remaining_days":3}],31,8)
+	check(distinct.tier_names==["First","Second"] and distinct.remaining_days==3 and distinct.other_receipts_if_daily_survival==5,"Concurrent active tie and faster paused tier correctly distinguished")
+	schools.add("BLD-000929")
+	var accelerated:=Research.horizon_summary(r.tier_view(schools,30),r.last_day,100000)
+	check(accelerated.remaining_days==ceili(float(35*365*100)/120),"Actual strongest active 20% institute affects displayed school horizon exactly")
+	# Actual seeded V2 workshop report, not a caller-supplied receipt number.
+	var w:=Virtual.new();check(w.configure_virtual(20261230,1500000,0,9),"Real seeded world for research horizon")
+	var session:=Session.new();check(session.configure(w),"Actual research and production owners")
+	var pt:Array=w.from_global_meters(800000,50000)
+	check(session.found_camp(pt[0],pt[1]),"Actual thirty founding citizens and base stock")
+	var view:Dictionary=session.research_view("All",0,1)
+	var receipt_slots:int=Production.MAX_RECEIPTS-int(session.production.ledger_capacity_counts().receipts)
+	check(view.horizon.receipt_remaining==receipt_slots and view.horizon.remaining_days==250*365 and view.horizon.as_of_day==session.research.last_day,"Query reports actual owner counters, not catalog/page estimate")
+	var saved:Dictionary=session.research.snapshot()
+	check(session.production.credit_external("oak_branch",1,"fixture:research-horizon-receipt"),"One legitimate finite fixture receipt")
+	var second:Dictionary=session.research_view("All",0,1,"no_such_family")
+	check(second.horizon.receipt_remaining==receipt_slots-1 and second.horizon.remaining_days==view.horizon.remaining_days and session.research.snapshot()==saved,"Actual receipt count follows authority despite empty filter; no clock or balance mutation")
+	# Exercise the actual description pane's no-match branch: hiding all
+	# catalog results must not hide the independent research-point clock.
+	var hud:=HUDLayout.new()
+	hud._research_info=RichTextLabel.new();hud._research_unlock=Button.new()
+	hud._research_progress=HUDLayout._research_horizon_text(second.horizon)
+	hud._research_rows=[];hud._research_selection=""
+	hud._describe_research()
+	check(hud._research_info.text.contains("No research families") and hud._research_info.text.contains("Next earned point") and hud._research_info.text.contains(str(receipt_slots-1)) and hud._research_unlock.disabled,"Actual empty-filter description still exposes research horizon without fake unlock")
+	hud._research_info.free();hud._research_unlock.free()

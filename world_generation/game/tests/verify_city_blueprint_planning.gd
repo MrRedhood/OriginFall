@@ -9,6 +9,7 @@ const Coin=preload("res://game/scripts/city_citizen_money.gd")
 const Routes=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const Thermal=preload("res://game/scripts/city_thermal_service.gd")
+const Classifier=preload("res://game/scripts/city_playability.gd")
 class FlatWorld extends World:
 	var conditional:=false
 	var flooded:=false
@@ -85,6 +86,9 @@ func _bounded_capacity_test()->void:
 		var start:=Time.get_ticks_usec();view=s.planning_coverage(location,"bottlenecks",0);timings.append(Time.get_ticks_usec()-start)
 		check(view.ok and view.truncated and view.sites.size()==128 and view.site_count==130 and view.cells.size()==81,"Dense 130-site local query explicitly truncates at 128")
 	check(_state(s)==before,"Dense planning evidence never mutates state")
+	var housing_dense:Dictionary=s.construction.planning_sites(location[0],location[1],400.0,[],false,"shelter")
+	check(housing_dense.total==130 and housing_dense.rows.size()==128 and housing_dense.truncated and housing_dense.rows.all(func(row):return row.definition_id=="BLD-000001"),"Bounded local housing-role inspection uses actual records, no global housing ID list")
+	check(s.construction.planning_sites(location[0],location[1],400.0,["BLD-000001"],false,"shelter").rows.is_empty() and s.construction.planning_sites(location[0],location[1],400.0,[],false,"unsupported").rows.is_empty(),"Ambiguous or unsupported housing-role selector rejected")
 	samples.sort();timings.sort();print("PLANNING_BOUNDED_HOST quote_us_p50=",samples[2]," quote_us_max=",samples[4]," overlay_us_p50=",timings[2]," overlay_us_max=",timings[4]," samples=5 plans=24 local_sites=130")
 
 func _hygiene_coverage_test()->void:
@@ -509,6 +513,7 @@ func run()->void:
 	_positive_coverage_tests()
 	_thermal_coverage_test()
 	_shade_coverage_test()
+	_housing_inspection_test()
 	_route_coverage_test()
 	_frontage_coverage_test()
 	_frontage_dense_test()
@@ -752,3 +757,83 @@ func _shade_coverage_test()->void:
 	check(active.sites[0].thermal==s.survival.thermal.coverage_site(id,day) and s.production.available(Thermal.FUEL)==0 and s.production.audit().valid,"Actual cooling projection uses existing owner; no invented electricity or funding")
 	check(s.planning_coverage(point,"heat",day).sites.is_empty(),"Shade sites never advertise heating")
 	print("CITY_SHADE_OVERLAY_EVIDENCE day=",day," radius_m=",active.sites[0].thermal.radius_m," visitors=",visitors.size())
+
+
+func _housing_inspection_test()->void:
+	var w:=FlatWorld.new();check(w.configure_virtual(20261231),"Controlled V2 housing inspection fixture")
+	var s:=Session.new();check(s.configure(w),"Actual housing and survival owners")
+	if not s.ready:return
+	# All 50 existing authored V1 cards must be real finite shelter plans
+	# and all others are counted by actual owner role, not their names.
+	var v1:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/v1_core_manifest.json"))
+	var cards:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/v1_build_card_index.json"))
+	var seen:Dictionary={};var era_counts:Dictionary={}
+	check(v1.housing_cards.size()==50,"Exact 50 authored V1 housing cards")
+	for id in v1.housing_cards:
+		var d:Dictionary=s.construction.definition(str(id))
+		check(not seen.has(id) and d.get("role")=="shelter" and int(d.get("capacity",0))>0 and Classifier.building(d,s.catalog,s.construction).status=="playable" and cards.cards.get(id,{}).get("kind")=="authored_render","Unique actual authored playable V1 housing card "+str(id))
+		seen[id]=true
+		if not d.is_empty():era_counts[str(d.era)]=int(era_counts.get(str(d.era),0))+1
+	var house_defs:Array=s.construction.definitions().filter(func(d):return d.role=="shelter")
+	check(house_defs.size()>=50 and house_defs.all(func(d):return Classifier.building(d,s.catalog,s.construction).status=="playable" and int(d.capacity)>0),"All actual current shelter owner definitions are playable finite capacity homes")
+	print("CITY_HOUSING_CATALOG_EVIDENCE authored_cards=",seen.size()," era_mix=",era_counts," actual_shelter_definitions=",house_defs.size())
+	s.construction.require_site_clearance(_clear)
+	var camp:Array=w.from_global_meters(750000,750000)
+	check(s.found_camp(camp[0],camp[1]),"Actual thirty-person housing inspection camp")
+	if s.camp==null:return
+	var specs:=[["BLD-000003",750040,750040],["BLD-000002",750120,750040],["BLD-000001",752200,750040],["BLD-000031",750080,750080]]
+	var ids:Array=[];var bill:Dictionary={"hazelnut":1600,"rainwater":1600}
+	for i in specs.size():
+		var spec:Array=specs[i];var planned:Dictionary=place(s,str(spec[0]),float(spec[1]),float(spec[2]))
+		check(planned.ok,"Actual ordinary housing/control site planned "+str(spec))
+		if not planned.ok:printerr(planned);return
+		ids.append(str(planned.instance.id))
+		if i==1 or i==3:
+			check(s.command({"api":1,"action":"set_crew","instance_id":planned.instance.id,"workers":0},0).ok,"Actual deliberately untouched plan")
+			continue
+		check(s.command({"api":1,"action":"set_crew","instance_id":planned.instance.id,"workers":4},0).ok,"Actual requested workers for paid local/distant shelters")
+		var definition:Dictionary=s.construction.definition(str(spec[0]))
+		for stage in definition.stages:
+			for res in stage.materials:bill[res]=int(bill.get(res,0))+int(stage.materials[res])
+	for res in bill:check(s.production.credit_external(res,int(bill[res]),"fixture:housing-inspection:"+str(res)),"Exact finite shelter materials and rations")
+	var home_record:Dictionary=s.construction.get_instance(ids[0])
+	var point:Array=[home_record.lat,home_record.lon]
+	var pending:Dictionary=s.planning_coverage(point,"housing",0)
+	check(pending.ok and pending.cell_m==40.0 and pending.sites.size()==2 and pending.cells[40].grade==1 and pending.summary.counted_shelter_beds==0 and pending.summary.current_bed_shortage==30 and pending.summary.daily_location_observations==0,"Actual local planned houses red and no invented occupants or beds")
+	if not pending.ok:printerr(pending);return
+	check(pending.sites.all(func(row):return row.definition_id!="BLD-000031" and int(row.housing.observed)==0),"Nonhousing hearth never painted; no day-zero observation")
+	var day:=0
+	while day<20 and not (s.construction.is_operational(ids[0]) and s.construction.is_operational(ids[2])):
+		day+=1;check(_advance(s,day),"Actual named paid housing calendar")
+	check(s.construction.is_operational(ids[0]) and s.construction.is_operational(ids[2]) and not s.construction.is_operational(ids[1]),"Two actually paid shelters, one unfinished")
+	if not s.construction.is_operational(ids[0]) or not s.construction.is_operational(ids[2]):return
+	day+=1;check(_advance(s,day),"Completed day housing observations after construction")
+	var before:=JSON.stringify([s.construction.snapshot(),s.production.snapshot(),s.survival.snapshot()],"",true,true).sha256_text()
+	var data:Dictionary=s.planning_coverage(point,"housing",day)
+	check(data.ok and data.sites.size()==2 and data.cells[40].grade==3 and data.summary.counted_shelter_beds==4 and data.summary.current_bed_shortage==26 and data.summary.daily_sheltered==4,"Actual eligible four-bed shelter and current city deficit")
+	if not data.ok:return
+	var local:Array=data.sites.filter(func(row):return row.id==ids[0])
+	if local.size()!=1:check(false,"Exact local house row");return
+	var home:Dictionary=local[0].housing
+	check(home.eligible and home.operational and home.capacity==4 and home.tiles==home_record.tiles and home.condition==s.construction.get_instance(ids[0]).condition,"Exact actual owner capacity, condition and occupied tile envelope")
+	var expected_names:Array=[];var feels:Dictionary={"cold":0,"comfortable":0,"hot":0}
+	for id in s.survival.states:
+		if int(s.survival.states[id].death_day)>=0:continue
+		var observation:Dictionary=s.survival.thermal_status(str(id))
+		if int(observation.get("day",-1))==day and observation.get("location_kind")=="shelter" and observation.get("location_id")==ids[0]:
+			expected_names.append(str(s.survival.resident_profile(str(id)).display_name))
+			feels[str(observation.feels)]=int(feels[str(observation.feels)])+1
+	expected_names.sort()
+	check(not expected_names.is_empty() and home.observed==expected_names.size() and home.observed_names==expected_names and home.cold==feels.cold and home.comfortable==feels.comfortable and home.hot==feels.hot,"At-home names and comfort exactly match latest actual living thermal observations, not fabricated occupants")
+	var remote:Dictionary=s.construction.get_instance(ids[2]);var far:Array=[remote.lat,remote.lon]
+	var distant:Dictionary=s.planning_coverage(far,"housing",day)
+	check(distant.ok and distant.sites.size()==1 and distant.cells[40].grade==2 and distant.sites[0].housing.operational and not distant.sites[0].housing.eligible and distant.sites[0].housing.observed==0 and distant.summary.counted_shelter_beds==4,"Paid distant two-bed home is amber outside actual camp radius and adds no city beds")
+	check(s.survival.housing_inspection(day,[ids[3]]).is_empty() and s.survival.housing_inspection(day,[ids[0],ids[0]]).is_empty() and not s.planning_coverage(point,"housing",day-1).ok,"Nonhousing, duplicate and stale owner queries rejected")
+	for i in 5:check(s.planning_coverage(point,"housing",day)==data,"Deterministic repeated actual housing inspection")
+	check(JSON.stringify([s.construction.snapshot(),s.production.snapshot(),s.survival.snapshot()],"",true,true).sha256_text()==before,"Housing inspector does not allocate inhabitants, change stock or persist extra state")
+	var repair:Dictionary=s.command({"api":1,"action":"repair","instance_id":ids[0]},day)
+	check(repair.ok,"Ordinary explicit paid home repair request")
+	var suspended:Dictionary=s.planning_coverage(point,"housing",day)
+	check(suspended.ok and suspended.cells[40].grade==1 and suspended.summary.counted_shelter_beds==0 and suspended.summary.current_bed_shortage==30 and suspended.summary.daily_sheltered==4,"Repair immediately closes currently counted beds without erasing the earlier daily observation")
+	check(s.production.audit().valid,"Housing inspection and actual repair conserve production")
+	print("CITY_HOUSING_INSPECTION_EVIDENCE day=",day," counted_beds=",data.summary.counted_shelter_beds," shortage=",data.summary.current_bed_shortage," at_home=",home.observed," observed_names=",home.observed_names," repaired_beds=",suspended.summary.counted_shelter_beds," state=",before)

@@ -6,10 +6,12 @@ const Playability=preload("res://game/scripts/city_playability.gd")
 const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
+const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
 const PortableCatalog=preload("res://game/scripts/city_portable_shelter_catalog.gd")
 const Camp=preload("res://game/scripts/settler_camp.gd")
+const Calendar=preload("res://game/scripts/settlement_calendar.gd")
 const STARTER_SCHOOL:="BLD-000031" # historical communal hearth, open-air learning circle
 # Each level earns on one shared clock regardless of duplicate buildings.
 const SCHOOL_TIERS=Playability.SCHOOL_TIERS
@@ -184,6 +186,9 @@ func bind(owner,catalog,base:Array)->void:
 	for d in owner.definitions():
 		var rank:=maxi(0,ages.find(Camp.required(d,ages,true)))
 		var gate:String=SPECIAL.get(d.id,"")
+		if d.id==MetalWorks.PIT:
+			gate="family_1_energy"
+			_node(gate,"Neolithic Fuel",ages.find("Neolithic"),5)
 		if PortableCatalog.has(str(d.id)):gate="portable_shelters"
 		if MasonryCatalog.has(str(d.id)):
 			gate="family_1_industry" if str(d.id) in ["BLD-000251","BLD-000271"] else str(gates.get(MasonryCatalog.station(str(d.id)),"family_1_industry"))
@@ -335,6 +340,29 @@ func tier_view(owner,population:int,practical_staffed:Array=[])->Array:
 	var fallback_progress:int=fallback_work%FALLBACK_INTERVAL
 	rows.append({"id":"fallback","name":"Unaided discovery","years":FALLBACK_YEARS,"active":population>0 and active.is_empty(),"progress_days":float(fallback_progress)/WORK_PER_DAY,"remaining_days":ceili(float(FALLBACK_INTERVAL-fallback_progress)/WORK_PER_DAY)})
 	return rows
+# Presentation arithmetic only. The real 180-second civil month calendar
+# has variable day lengths; avoid counting days in a large forecast loop.
+static func _clock_position_1x(day:int)->float:
+	var date:=Calendar.date(day)
+	var ordinal:=(int(date.year)-1)*12+int(date.month)
+	return float(ordinal)*Calendar.MONTH_SECONDS+float(int(date.day)-1)*Calendar.MONTH_SECONDS/float(date.month_days)
+
+# Report the next earned point if the current active clocks remain
+# unchanged. One daily survival receipt is a conditional lower-bound
+# workload, not a predicted rate: other transactions/owner caps may stop
+# progress sooner. No simulation state, ledger or research balance changes.
+static func horizon_summary(tiers:Array,day:int,receipt_remaining:int)->Dictionary:
+	var best:=-1;var names:Array[String]=[]
+	for tier in tiers:
+		if not bool(tier.get("active",false)):continue
+		var remaining:=int(tier.get("remaining_days",0))
+		if remaining<=0:continue
+		if best<0 or remaining<best:best=remaining;names.clear();names.append(str(tier.name))
+		elif remaining==best:names.append(str(tier.name))
+	var slots:=maxi(0,receipt_remaining)
+	if best<0:return {"active":false,"as_of_day":day,"receipt_remaining":slots}
+	return {"active":true,"as_of_day":day,"tier_names":names,"remaining_days":best,"real_seconds_1x":maxf(0.0,_clock_position_1x(day+best)-_clock_position_1x(day)),"receipt_remaining":slots,"other_receipts_if_daily_survival":slots-best}
+
 func buy(id:String,rank:int,day:int)->Dictionary:
 	if not catalog_valid:return {"ok":false,"reason":"Research catalog is invalid"}
 	if not nodes.has(id) or purchased.has(id):return {"ok":false,"reason":"Unknown or already researched family"}

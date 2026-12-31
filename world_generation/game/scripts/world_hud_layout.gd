@@ -480,6 +480,22 @@ func _catalog_summary(state:Dictionary)->String:
 	return "Research progress • %d/%d families completed\nFull catalog • %d distinct technology grants, %d gated buildings, %d linked recipes"%[
 		int(state.purchased_count),int(state.node_count),int(state.grant_count),int(state.gated_building_count),int(state.recipe_count)]
 
+static func _research_horizon_text(horizon:Dictionary)->String:
+	if horizon.is_empty():return ""
+	var slots:=int(horizon.get("receipt_remaining",0))
+	if not bool(horizon.get("active",false)):return "No active point clock. Production receipts remaining: %d."%slots
+	var minutes:=ceili(float(horizon.get("real_seconds_1x",0))/60.0)
+	var hours:=floori(float(minutes)/60.0)
+	var names:Array=horizon.get("tier_names",[])
+	var name:String=str(names[0]) if not names.is_empty() else "Education"
+	if names.size()>1:name+=" and "+str(names.size()-1)+" tied clock(s)"
+	var first:="Next earned point: %s, %d days. Nominal 1× time ~%dh %02dm if active clocks stay unchanged and uninterrupted; device speed may be slower."%[name,int(horizon.remaining_days),hours,minutes%60]
+	var spare:=int(horizon.get("other_receipts_if_daily_survival",0))
+	var second:="Production receipt slots remaining: %d."%slots
+	if spare<0:second+=" At least %d short if one survival receipt/day continues."%absi(spare)
+	else:second+=" If one survival receipt/day continues, at most %d slots remain for other work."%spare
+	return first+"\n"+second+" Other owner limits may bind sooner; not a forecast."
+
 func _refresh_research()->void:
 	if not is_instance_valid(_research_dialog) or not _research_dialog.visible or not _research_provider.is_valid():return
 	var state:Dictionary=_research_provider.call(_research_category,_research_offset,RESEARCH_PAGE_SIZE,_research_search.text,_research_branch,_research_status)
@@ -497,6 +513,8 @@ func _refresh_research()->void:
 	var progress:PackedStringArray=[]
 	for tier in state.get("tiers",[]):
 		progress.append("%s · %dy • %d days left%s"%[str(tier.name),int(tier.years),int(tier.remaining_days),"" if tier.active else " (paused)"])
+	var horizon_text:=_research_horizon_text(state.get("horizon",{}))
+	if not horizon_text.is_empty():progress.append(horizon_text)
 	_research_progress="\n".join(progress)
 	var categories:Array=state.get("categories",["All"])
 	if _research_category not in categories:_research_category="All"
@@ -571,7 +589,7 @@ func _describe_research()->void:
 		_research_unlock.disabled=not bool(row.ready)
 		_research_unlock.text="Researched" if row.unlocked else ("Reference only" if row.get("playability")=="reference_only" else "Spend %d points"%int(row.cost))
 		return
-	_research_info.text="No research families match this filter\n"+_research_summary;_research_unlock.disabled=true
+	_research_info.text="No research families match this filter\n"+_research_summary+"\nEducation clocks:\n"+_research_progress;_research_unlock.disabled=true
 
 func configure_city_workforce(provider:Callable,staffing_provider:Callable=Callable())->void:
 	_workforce_provider=provider;_staffing_provider=staffing_provider
@@ -1036,13 +1054,13 @@ func _make_actions_dialog(caption:String,description:String,buttons:Array[Button
 	_close_control(dialog,box)
 	return dialog
 
-func configure_needs(provider:Callable,navigate:Callable)->void:
+func configure_needs(provider:Callable,navigate:Callable,clothing_dispatch:Callable=Callable())->void:
 	_needs_provider=provider;_needs_navigation=navigate
 	_needs_button=_new_button("Needs","Needs","needs","WorldHUDNeeds",_open_needs)
 	var view:=_new_modal("Settlement needs","WorldHUDNeedsDialog")
 	_needs_dialog=view.overlay
 	_needs_panel=NeedsPanel.new();view.column.add_child(_needs_panel)
-	_needs_panel.configure(_navigate_needs)
+	_needs_panel.configure(_navigate_needs,clothing_dispatch)
 	_needs_actions=HBoxContainer.new();_needs_actions.add_theme_constant_override("separation",6);view.column.add_child(_needs_actions)
 	_close_control(_needs_dialog,_needs_actions)
 	_refresh_needs();_last_style_key=Vector3.ZERO;_queue_layout()

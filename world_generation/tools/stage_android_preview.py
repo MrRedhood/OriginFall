@@ -36,6 +36,12 @@ STARTER_MARKET_PACK = {
     "sha256": "066e5f4bb0cb07fe929199a9de5a983a2f2a2664aac38babc66a8807bde996ca",
     "expected_bytes": 1256544,
 }
+COMMISSIONED_METAL_PACKS = [
+    {"repo_path": "assets/runtime/buildings/Fuel_Biomass_015.glb", "target": "game/building_assets/Fuel_Biomass_015.glb",
+     "sha256": "c44f37cdbe1bb7897bc888938de99313500bade75d6c62affe4c59d079bc9bfb", "expected_bytes": 2365876},
+    {"repo_path": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb", "target": "game/building_assets/Priority_Civic_Utilities_009.glb",
+     "sha256": "79d8a670f79e5ec20030ba20a2965ed49b89f53c8a5f5bfdbae0db2fed033327", "expected_bytes": 1545720},
+]
 MAX_TERRAIN_DETAIL_BYTES = 192 * 1024
 TERRAIN_DETAIL_PATH = Path("game/assets/terrain_detail.png")
 DATA_ROOT_FILES = {
@@ -138,6 +144,11 @@ def manifest_assets(project, content_tier="legacy"):
         if STARTER_MARKET_PACK["target"] in targets:
             raise ValueError("Unexpected duplicate original starter market visual pack")
         selected.append(STARTER_MARKET_PACK.copy())
+        targets.add(STARTER_MARKET_PACK["target"])
+        for pack in COMMISSIONED_METAL_PACKS:
+            if pack["target"] not in targets:
+                selected.append(pack.copy())
+                targets.add(pack["target"])
         return selected
 
     assets = {}
@@ -237,6 +248,8 @@ def manifest_assets(project, content_tier="legacy"):
         WINNOWING_YARD_PACK["sha256"], WINNOWING_YARD_PACK["expected_bytes"])
     add(STARTER_MARKET_PACK["repo_path"], STARTER_MARKET_PACK["target"],
         STARTER_MARKET_PACK["sha256"], STARTER_MARKET_PACK["expected_bytes"])
+    for pack in COMMISSIONED_METAL_PACKS:
+        add(pack["repo_path"], pack["target"], pack["sha256"], pack["expected_bytes"])
     # Independent worlds use just the six adult human R1 rigs. The
     # integrated stage can reuse the identical hash-checked files.
     registry = read_json(project / "game/data/citizen_visual_registry.json")

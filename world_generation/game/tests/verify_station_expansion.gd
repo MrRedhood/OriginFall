@@ -66,7 +66,7 @@ func run()->void:
 	catalog=Catalog.new();world=FixtureWorld.new()
 	check(catalog.valid,"valid production catalog")
 	check(prior.records.size()==49 and defs.records.slice(0,49)==prior.records,"49 predecessor rows unchanged exactly")
-	check(defs.records.size()==95 and report.recipe_station_coverage==505 and report.total_recipes==522 and catalog.list_recipes().size()==848 and report.actual_station_types==73 and report.early_workplace_extension_count==2 and report.early_workplace_recipe_coverage==12 and report.river_workplace_recipe_coverage==1 and report.river_workplace_extension_count==1 and report.runtime_station_coverage==518,"46 terrestrial additions and 505/522 raw station recipes plus 12 forest and 1 river extension recipes")
+	check(defs.records.size()==95 and report.recipe_station_coverage==505 and report.total_recipes==522 and catalog.list_recipes().size()==850 and report.actual_station_types==73 and report.early_workplace_extension_count==2 and report.early_workplace_recipe_coverage==12 and report.river_workplace_recipe_coverage==1 and report.river_workplace_extension_count==1 and report.runtime_station_coverage==518,"46 terrestrial additions and 505/522 raw station recipes plus 12 forest and 1 river extension recipes")
 	var prod=Production.new(catalog);var c=new_construction(prod,defs)
 	var unique:Dictionary={}
 	for d in defs.records:

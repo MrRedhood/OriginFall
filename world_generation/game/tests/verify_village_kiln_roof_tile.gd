@@ -58,7 +58,7 @@ func place_paid(w,s,id:String,camp:Array,day:int)->Dictionary:
 	return place.instance
 func run()->void:
 	var current=Catalog.new();var old=Catalog.new("res://tests/fixtures/production_catalog_842.json")
-	if not ck(current.valid and old.valid and old.digest==OLD_SHA and old.list_recipes().size()==842 and current.list_recipes().size()==848 and current.accepts_save_digest(old.digest) and current.compatibility_errors.is_empty(),"Pinned exact predecessor and new additive catalog"):quit(1);return
+	if not ck(current.valid and old.valid and old.digest==OLD_SHA and old.list_recipes().size()==842 and current.list_recipes().size()==850 and current.accepts_save_digest(old.digest) and current.compatibility_errors.is_empty(),"Pinned exact predecessor and new additive catalog"):quit(1);return
 	var recipe:Dictionary=current.recipe(R);var original:Dictionary=old.recipe("roof_tile");var brick:Dictionary=old.recipe("brick_from_clay")
 	ck(current.recipe("roof_tile")==original and current.recipe("brick_from_clay")==brick and old.recipe(R).is_empty() and not current.save_recipe_allowed(old.digest,R),"Historical recipes unchanged; new ID unavailable in historical save")
 	var match_fields:=["inputs","outputs","loss_units","era","tech","min_hours","labor_hours","max_workers"]

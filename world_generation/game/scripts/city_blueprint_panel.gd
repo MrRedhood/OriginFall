@@ -35,7 +35,7 @@ var _overlay_grid:GridContainer
 var _overlay_summary:Label
 var _overlay_cells:Array=[]
 var _overlay_refresh:Button
-var _thermal_inspected_day:=-1
+var _dated_inspected_day:=-1
 
 func configure(session_provider:Callable,point_provider:Callable,dispatch:Callable=Callable())->void:
 	_session_provider=session_provider;_point_provider=point_provider;_dispatch=dispatch
@@ -70,7 +70,7 @@ func _build()->void:
 	var overlay_scroll:=ScrollContainer.new();overlay_scroll.name="Local overlays";overlay_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;tabs.add_child(overlay_scroll)
 	var overlay:=VBoxContainer.new();overlay.size_flags_horizontal=Control.SIZE_EXPAND_FILL;overlay_scroll.add_child(overlay)
 	_overlay_mode=OptionButton.new();_overlay_mode.name="PlanningLayer";_overlay_mode.custom_minimum_size.y=48
-	for label in ["Raw-water proximity","Hygiene / comfort","Service sites","Construction bottlenecks","Road & path network","Roadside frontage","Heating range","Cooling / shade range"]:_overlay_mode.add_item(label)
+	for label in ["Raw-water proximity","Hygiene / comfort","Service sites","Construction bottlenecks","Road & path network","Roadside frontage","Heating range","Cooling / shade range","Housing & shelter"]:_overlay_mode.add_item(label)
 	_overlay_mode.item_selected.connect(func(_i):_refresh_overlay());overlay.add_child(_overlay_mode)
 	_overlay_refresh=_button(overlay,"Inspect current camera area","PlanningOverlayRefresh",_refresh_overlay)
 	var grid_wrap:=CenterContainer.new();overlay.add_child(grid_wrap)
@@ -134,7 +134,7 @@ func _forget_quote()->void:
 	if is_instance_valid(_accept):_accept.set_pressed_no_signal(false)
 	quote_changed.emit({})
 func _clear_overlay_cells(message:String)->void:
-	_thermal_inspected_day=-1
+	_dated_inspected_day=-1
 	if is_instance_valid(_overlay_summary):_overlay_summary.text=message
 	for cell in _overlay_cells:cell.color=Color("#52605d")
 func _reset()->void:
@@ -195,7 +195,7 @@ func _refresh_overlay()->void:
 	if not _sync_owner():return
 	if not _request.is_empty():_forget_quote();_update_buttons()
 	var mode:String=Coverage.MODES[_overlay_mode.selected];var point:=_point();var day:int=_bound_session.construction.current_day()
-	_thermal_inspected_day=-1
+	_dated_inspected_day=-1
 	var data:Dictionary=_bound_session.planning_coverage(point,mode,day)
 	if not data.ok:_clear_overlay_cells(str(data.reason));coverage_changed.emit({});return
 	var palette:=[Color("#53605d"),Color("#b87765"),Color("#d1ad68"),Color("#5da88c")]
@@ -206,6 +206,7 @@ func _refresh_overlay()->void:
 	if mode=="routes":legend="Gray: no route · red: unusable or unfinished · amber: isolated · green: connected"
 	if mode=="frontage":legend="Gray: no maintained site · red: no maintained route nearby · amber: nearby route · green: shared edge"
 	if mode in ["heat","cool"]:legend="Gray: no eligible radius · red: planned/blocked · amber: no active service · green: active today (limited capacity)"
+	if mode=="housing":legend="Gray: no tile shelter · red: unavailable · amber: outside settlement · green: eligible beds"
 	var lines:Array[String]=["Day %d · 9 × 9 cells, %dm each · %d nearby sites"%[day,int(data.cell_m),int(data.site_count)],"Center cell = camera. "+legend,str(data.scope),str(data.reason)]
 	for key in data.summary:
 		if data.summary[key] is Array:
@@ -220,9 +221,17 @@ func _refresh_overlay()->void:
 			detail=" · %sm radius · %s°C relief · max %d people · %s"%[str(v.radius_m),str(absf(float(v.delta_c))),int(v.capacity),"%d served today"%int(v.get("served",0)) if v.active else "inactive today" if int(row.severity)==2 else "planned/blocked"]
 			if not str(v.get("resource","")).is_empty():detail+=" · %d %s paid today"%[int(v.units),str(v.resource).replace("_"," ")] if v.funded else " · no current fuel receipt"
 			else:detail+=" · passive (no fuel)"
+		if mode=="housing":
+			var h:Dictionary=row.housing
+			detail=" · %d nominal beds · %s · %.1fm from camp · %s"%[int(h.capacity),"%.1f%% condition"%(float(h.condition)/100.0) if row.status in ["complete","repairing"] else "construction pending",float(h.distance_m),"eligible" if h.eligible else "outside radius" if h.operational else "unavailable"]
+			if int(data.summary.daily_location_observations)==0:detail+=" · no daily observations yet"
+			else:
+				detail+=" · %d observed at home (%d cold, %d comfortable, %d hot)"%[int(h.observed),int(h.cold),int(h.comfortable),int(h.hot)]
+				if not h.observed_names.is_empty():detail+=" · "+", ".join(h.observed_names)+(" +%d more"%(int(h.observed)-h.observed_names.size()) if int(h.observed)>h.observed_names.size() else "")
+				if int(h.prior_location_observations)>0:detail+=" · %d earlier observations at previous site"%int(h.prior_location_observations)
 		lines.append("%s • %s%s"%[row.name,row.status,detail])
 	_overlay_summary.text="\n".join(lines)
-	if mode in ["heat","cool"]:_thermal_inspected_day=day
+	if mode in ["heat","cool","housing"]:_dated_inspected_day=day
 	coverage_changed.emit(data.duplicate(true))
 func _process(delta:float)->void:
 	if not visible or not _built:return
@@ -230,8 +239,8 @@ func _process(delta:float)->void:
 	# its scroll children settle. Restore the safe viewport dimensions.
 	if _layout_size!=Vector2.ZERO and (size.x>_layout_size.x+.5 or size.y>_layout_size.y+.5):_apply_layout()
 	if not _sync_owner():return
-	if _thermal_inspected_day>=0 and int(_bound_session.construction.current_day())!=_thermal_inspected_day:
-		_clear_overlay_cells("Calendar changed. Inspect thermal range again.");coverage_changed.emit({})
+	if _dated_inspected_day>=0 and int(_bound_session.construction.current_day())!=_dated_inspected_day:
+		_clear_overlay_cells("Calendar changed. Inspect the current area again.");coverage_changed.emit({})
 	if _request.is_empty():return
 	if int(_bound_session.construction.current_day())!=_quoted_day:
 		_forget_quote();_status.text="Calendar changed. Review destination again.";_update_buttons();return

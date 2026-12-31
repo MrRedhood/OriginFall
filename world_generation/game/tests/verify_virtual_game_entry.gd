@@ -353,7 +353,8 @@ func run()->void:
 		for frame in 8:await process_frame
 		var thermal_roster:Dictionary=scene.workshop.survival.render_roster()
 		var thermal_state_hash:=JSON.stringify(scene.workshop.survival.snapshot()).sha256_text()
-		for person in thermal_roster.people:person.thermal_feels="comfortable"
+		for person in thermal_roster.people:
+			person.thermal_feels="comfortable";person.need_alert=""
 		var thermal_indices:Array=[]
 		for index in scene.settler_view.actors:
 			if index<thermal_roster.people.size() and scene.settler_view.actors[index].position.distance_to(scene.target)<=scene.settler_view.THERMAL_MARKER_DISTANCE:thermal_indices.append(index)
@@ -368,6 +369,19 @@ func run()->void:
 		for person in thermal_roster.people:person.thermal_feels="comfortable"
 		scene.settler_view._sync_thermal_indicators(thermal_roster.people,scene.target,scene.zoom)
 		check(scene.settler_view.thermal_indicator_count()==0 and JSON.stringify(scene.workshop.survival.snapshot()).sha256_text()==thermal_state_hash,"Clearing actual V1 presentation indicators is read-only")
+		# Detached render-only priority fixture. Real threshold and recovery
+		# behavior is exercised in the survival owner regression.
+		if thermal_indices.size()==2:
+			thermal_roster.people[thermal_indices[0]].thermal_feels="hot"
+			thermal_roster.people[thermal_indices[0]].need_alert="thirst"
+			thermal_roster.people[thermal_indices[1]].need_alert="illness"
+			scene.settler_view._sync_thermal_indicators(thermal_roster.people,scene.target,38.0)
+			labels=scene.settler_view._thermal_markers.values()
+			check(labels.size()==2 and labels.any(func(marker):return marker.text=="THIRST") and labels.any(func(marker):return marker.text=="SICK") and not labels.any(func(marker):return marker.text=="HOT"),"Actual imported actor markers prioritize acute needs over temperature")
+			for person in thermal_roster.people:
+				person.thermal_feels="comfortable";person.need_alert=""
+			scene.settler_view._sync_thermal_indicators(thermal_roster.people,scene.target,38.0)
+			check(scene.settler_view.thermal_indicator_count()==0 and JSON.stringify(scene.workshop.survival.snapshot()).sha256_text()==thermal_state_hash,"Actual acute marker removal never mutates survival owner")
 		root.size=Vector2i(960,600)
 		for frame in 8:await process_frame
 		var selected_citizen:Dictionary={}

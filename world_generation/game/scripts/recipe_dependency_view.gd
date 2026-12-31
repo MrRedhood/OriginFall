@@ -1,6 +1,7 @@
 extends RefCounted
 ## Exact, read-only dependency projection of the existing recipe, profile
 ## and workshop owners. One selected node, not a recursive production plan.
+const ThermalClothing=preload("res://game/scripts/city_thermal_clothing.gd")
 const NaturalGathering=preload("res://game/scripts/natural_gathering.gd")
 const LooseSource=preload("res://game/scripts/loose_sources.gd")
 const AnimalEcology=preload("res://game/scripts/animal_ecology.gd")
@@ -199,8 +200,9 @@ func _resource_node(id:String,page:int,context:Dictionary,known:bool,stations:Di
 		producers.append({"id":str(r.id),"name":str(r.name),"era":str(r.era),"units":int(r.outputs[id]),
 			"station":str(r.workstation),"station_name":requirements.station_name,"station_count":requirements.station_count,
 			"notes":requirements.notes,"station_status":requirements.station_status})
+	var thermal_use:=ThermalClothing.use_text(id,authority)
 	return {"kind":"resource","id":id,"name":str(meta.name),"era":str(meta.get("era","")),"category":str(meta.get("category","")),
-		"source":str(meta.get("source","")),"acquisition":str(meta.get("acquisition","")),"uses":str(meta.get("uses","")),
+		"source":str(meta.get("source","")),"acquisition":str(meta.get("acquisition","")),"uses":thermal_use if not thermal_use.is_empty() else str(meta.get("uses","")),
 		"available":int(production.available(id)) if known else -1,"source_era_allowed":_era_allowed(str(meta.get("era","")),context),
 		"era_known":not context.is_empty(),"sources":_source_links(id),"producers":producers,"total":recipes.size(),"page":page,"pages":pages}
 

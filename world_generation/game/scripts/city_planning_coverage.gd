@@ -17,7 +17,7 @@ const CELL_M:=40.0
 const THERMAL_CELL_M:=8.0
 const SITE_REACH_M:=160.0
 const LOCAL_PROJECT_M:=32.0
-const MODES:=["water","hygiene","services","bottlenecks","routes","frontage","heat","cool"]
+const MODES:=["water","hygiene","services","bottlenecks","routes","frontage","heat","cool","housing"]
 static func cell_size(mode:String)->float:return THERMAL_CELL_M if mode in ["heat","cool"] else CELL_M
 static func _staff(rows:Array,key:String="station")->Dictionary:
 	var out:Dictionary={}
@@ -37,7 +37,7 @@ static func _site_ids(mode:String)->Array:
 	return []
 static func _fail(msg:String)->Dictionary:return {"ok":false,"reason":msg,"cells":[]}
 static func _severity(site:Dictionary,mode:String)->int:
-	if mode in ["bottlenecks","routes","frontage","heat","cool"]:return int(site.get("severity",0))
+	if mode in ["bottlenecks","routes","frontage","heat","cool","housing"]:return int(site.get("severity",0))
 	if not site.operational:return 1
 	return 3 if int(site.get("evidence",0))>0 else 2
 ## Exact positive-area intersection of a reserved tile footprint and the
@@ -64,10 +64,10 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 		for id in _site_ids(mode):reach=maxf(reach,float(Thermal.spec(id).get("radius_m",0)))
 		query_radius=ceilf(extent+reach+1.0)
 		if not is_finite(query_radius) or query_radius>600.0:return _fail("Thermal service exceeds the bounded local inspection range.")
-	var selected:Dictionary=c.planning_frontage(float(point[0]),float(point[1])) if mode=="frontage" else c.planning_sites(float(point[0]),float(point[1]),query_radius,_site_ids(mode),mode=="bottlenecks")
+	var selected:Dictionary=c.planning_frontage(float(point[0]),float(point[1])) if mode=="frontage" else c.planning_sites(float(point[0]),float(point[1]),query_radius,_site_ids(mode),mode=="bottlenecks","shelter" if mode=="housing" else "")
 	if mode=="frontage" and not selected.get("ok",false):return _fail("Current local frontage unavailable.")
 	var sites:Array=selected.rows;var staff:Dictionary={};var visits:Dictionary={};var summary:Dictionary={};var scope:=""
-	var route_adjacency:Dictionary={}
+	var route_adjacency:Dictionary={};var housing:Dictionary={}
 	match mode:
 		"water":
 			var total:=0
@@ -101,6 +101,12 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 		"heat","cool":
 			summary={"displayed_sites":sites.size(),"planned_or_blocked":0,"inactive_today":0,"active_today":0}
 			scope=("Heating" if mode=="heat" else "Cooling / shade")+" service eligibility at the 8m cell centers (not the entire colored cell). Green: owner reports active service today; amber: built but inactive today; red: planned, unavailable or research blocked. Actual relief depends on eligible location, weather, capacity and operating requirements. No guarantee of indoor climate, electricity or service to every citizen. Inspect again after site or day changes."
+		"housing":
+			if session.survival==null:return _fail("Housing inspection requires a living settlement owner.")
+			housing=session.survival.housing_inspection(day,sites.map(func(row):return str(row.id)))
+			if housing.is_empty():return _fail("Current housing owner evidence unavailable.")
+			summary=housing.summary.duplicate();summary["displayed_shelters"]=sites.size();summary["displayed_nominal_beds"]=0;summary["displayed_eligible_nominal_beds"]=0;summary["legacy_sites_not_painted"]=0
+			scope="Actual reserved shelter tiles. Green: operational and eligible for the settlement shelter pool within %dm; amber: operational but outside that radius; red: planned, repairing or otherwise unavailable. Capacity is not a permanent household assignment. Daily at-home observations are actual living citizens' recorded locations, excluding work or visits; absent observation does not mean a vacant home. Settlement bed count is capped by the living population limit; local nominal beds may exceed it."%int(summary.shelter_radius_m)
 	for site in sites:
 		site["evidence"]=0
 		match mode:
@@ -136,6 +142,14 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 				site["severity"]=1 if not bool(thermal.get("operational",false)) or not bool(thermal.get("researched",false)) else 3 if bool(thermal.get("active",false)) else 2
 				var status_key:String=["","planned_or_blocked","inactive_today","active_today"][int(site.severity)]
 				summary[status_key]=int(summary[status_key])+1
+			"housing":
+				var evidence:Dictionary=housing.sites.get(str(site.id),{})
+				if evidence.is_empty():return _fail("Current shelter site unavailable.")
+				site["housing"]=evidence;site["tiles"]=evidence.tiles
+				site["severity"]=1 if not evidence.operational else 3 if evidence.eligible else 2
+				summary["displayed_nominal_beds"]=int(summary.displayed_nominal_beds)+int(evidence.capacity)
+				if evidence.eligible:summary["displayed_eligible_nominal_beds"]=int(summary.displayed_eligible_nominal_beds)+int(evidence.capacity)
+				if not Tiles.valid_rectangle(site.tiles):summary["legacy_sites_not_painted"]=int(summary.legacy_sites_not_painted)+1
 	var cells:Array=[];var step:=LOCAL_PROJECT_M if mode=="bottlenecks" else SITE_REACH_M
 	for iz in range(GRID):
 		for ix in range(GRID):
@@ -143,9 +157,10 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 			var x:=float(p[0])+(ix-4)*cell_m;var z:=float(p[1])+(iz-4)*cell_m
 			if x<0 or z<0 or x>=w.side_length_m or z>=w.side_length_m:
 				cells.append({"column":ix,"row":iz,"outside":true,"grade":0,"sites":0});continue
-			var geo:Array=[] if mode in ["routes","frontage"] else w.from_global_meters(x,z);var grade:=0;var nearby:=0
+			var geo:Array=[] if mode in ["routes","frontage","housing"] else w.from_global_meters(x,z);var grade:=0;var nearby:=0
 			for site in sites:
-				if mode in ["routes","frontage"]:
+				if mode in ["routes","frontage","housing"]:
+					if mode=="housing" and not Tiles.valid_rectangle(site.tiles):continue
 					if not _tiles_in_cell(site.tiles,x,z):continue
 					var severity:=_severity(site,mode)
 					grade=severity if nearby==0 else mini(grade,severity)

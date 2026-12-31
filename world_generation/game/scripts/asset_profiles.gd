@@ -2,6 +2,7 @@ class_name OriginFallAssetProfiles
 extends RefCounted
 ## Read-only visual catalog. A definition ID is not an instance or ownership ID.
 ## Load at most three group_ids; do not eagerly load all art or metadata.
+const ThermalClothing=preload("res://game/scripts/city_thermal_clothing.gd")
 const Connections=preload("res://game/scripts/asset_connections.gd")
 const Civic=preload("res://game/scripts/civic_catalog.gd")
 const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
@@ -15,6 +16,7 @@ const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
+const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
@@ -96,6 +98,7 @@ func cache_count()->int:
 func definition(asset_id:String)->Dictionary:
 	# Namespace is validated against the immutable manifest, so no arbitrary file path.
 	if asset_id.length()>40:return {}
+	if MetalWorks.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==MetalWorks.definition(asset_id):return MetalWorks.profile(asset_id)
 	if StarterMarket.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==StarterMarket.definition(asset_id):return StarterMarket.profile(asset_id)
 	if SafetyBuildings.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==SafetyBuildings.definition(asset_id):return SafetyBuildings.profile(asset_id)
 	if TrainingBuildings.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==TrainingBuildings.definition(asset_id):return TrainingBuildings.profile(asset_id)
@@ -203,6 +206,10 @@ func definition(asset_id:String)->Dictionary:
 		elif asset_id=="BLD-000132" and built.get("pack_file")=="Timber_Sawmills_014.glb" and built.get("site_rule")=="drained":
 			result["use"]="Actual manual drying of already-owned green firewood in ordinary or smaller batches. Requires completed shelter, finite stock and elapsed work."
 			result["status"]="Verified exterior and actual manual workplace binding; no automatic timber output."
+	if not result.is_empty() and ThermalClothing.ASSETS.has(asset_id) and production_catalog!=null and production_catalog.has_resource(ThermalClothing.ASSETS[asset_id]) and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled():
+		var garment:String=ThermalClothing.ASSETS[asset_id]
+		result["use"]=ThermalClothing.use_text(garment,construction_catalog)
+		result["status"]="Actual finite adult garment ownership and daily thermal protection in V2; exterior wearable visual reference, not a rigged wearable model."
 	return result
 
 func recipe_lines(resource_id:String)->Array[String]:

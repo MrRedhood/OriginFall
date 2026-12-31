@@ -1,48 +1,41 @@
 {
   "counts": {
     "buildings": {
-      "playable": 824,
+      "playable": 826,
       "reference_only": 1538
     },
     "recipes": {
-      "playable": 751,
+      "playable": 753,
       "reference_only": 97
     },
     "research": {
-      "playable": 87,
+      "playable": 90,
       "reference_only": 6
     },
     "resources": {
-      "playable": 857,
-      "reference_only": 1724
+      "playable": 860,
+      "reference_only": 1722
     },
     "technology_tokens": {
-      "playable": 29,
+      "playable": 31,
       "reference_only": 9
     }
   },
-  "gap_plans": 51,
-  "manifest_sha256": "f161f56b1e00176d3a230e2efd64ffad8cdcb1cd38ccc477b48a9e11d773f2dd",
+  "gap_plans": 47,
+  "manifest_sha256": "e871857deb1a4c95ffa50b90e1107ea8320d0ef2e36b848e55b5b872599a2237",
   "missing_material_counts": {
     "aluminum_ingot": 2,
     "cast_bronze": 3,
     "glass_pane": 38,
     "steel_rebar": 6,
-    "structural_steel_beam": 32,
-    "wrought_iron": 4
+    "structural_steel_beam": 32
   },
-  "missing_material_pairs": 85,
+  "missing_material_pairs": 81,
   "previous_gap_plans": 93,
   "schema": 1,
   "scope": "Exact current V2 compiler, conditional playable effects are not full input attainability. Does not include physical Android measurements.",
-  "source_chain_witness_count": 620,
+  "source_chain_witness_count": 623,
   "unwitnessed_playable_plans": {
-    "BLD-000114": [
-      "wrought_iron"
-    ],
-    "BLD-000158": [
-      "wrought_iron"
-    ],
     "BLD-000191": [
       "steel_rebar",
       "structural_steel_beam"
@@ -50,9 +43,6 @@
     "BLD-000197": [
       "steel_rebar",
       "structural_steel_beam"
-    ],
-    "BLD-000403": [
-      "wrought_iron"
     ],
     "BLD-000869": [
       "glass_pane"
@@ -168,9 +158,6 @@
     ],
     "LGT-000022": [
       "cast_bronze"
-    ],
-    "LGT-000035": [
-      "wrought_iron"
     ],
     "PBL-000005": [
       "glass_pane"

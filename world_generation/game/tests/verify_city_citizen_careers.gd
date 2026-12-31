@@ -13,6 +13,19 @@ const FlatWorld=preload("res://game/tests/verify_city_blueprint_planning.gd").Fl
 class TimedCareers extends Careers:
 	var take_us:Dictionary={}
 	var prepare_us:Array[int]=[]
+	var identity_us:Array[int]=[]
+	var identity_rows:Array[int]=[]
+	var legacy_projection:=false
+	func _daily_people(survival,ids:Array)->Dictionary:
+		var started:=Time.get_ticks_usec()
+		var result:Dictionary
+		if legacy_projection:
+			var people:=_people(survival)
+			result={"ok":people.size()<=MAX_PEOPLE,"people":people}
+		else:result=super._daily_people(survival,ids)
+		identity_us.append(Time.get_ticks_usec()-started)
+		identity_rows.append(result.people.size())
+		return result
 	func _init(w,owner)->void:super(w,owner)
 	func _take(pool:Array,role:String,count:int)->Array:
 		var started:=Time.get_ticks_usec()
@@ -47,7 +60,7 @@ func _flat_clear(_a:float,_b:float,_c:float,_d:float,_day:int)->Dictionary:
 # Explicit synthetic enlarged camp only; ordinary 30-person fixture remains
 # the actual canonical start. All advancement, construction, supply receipts,
 # daily volunteering, careers and survival still run the real session owners.
-func _daily_session(population:int,sites:int)->Dictionary:
+func _daily_session(population:int,sites:int,legacy_projection:bool=false)->Dictionary:
 	var w:=FlatWorld.new()
 	check(w.configure_virtual(20261231),"Actual virtual coordinates")
 	var s:=Session.new()
@@ -63,6 +76,7 @@ func _daily_session(population:int,sites:int)->Dictionary:
 		s.money=Session.CityMoney.new(w,s.construction)
 		check(s.money.initialize(s.survival),"Synthetic larger camp genuine money authority")
 	s.careers=TimedCareers.new(w,s.construction)
+	s.careers.legacy_projection=legacy_projection
 	check(s.living_population()==population and s.construction.reconcile_city_workforce(population),"Exact existing bounded population/workforce")
 	var life=Ecology.new()
 	check(life.initialize(w,Plants.new(w.world_seed),null,false) and s.ensure_gathering(life),"Actual ecology and source owners")
@@ -85,8 +99,8 @@ func _daily_session(population:int,sites:int)->Dictionary:
 	if created!=sites:return {}
 	return {"session":s,"life":life,"timed":s.careers}
 
-func _daily_workload(population:int,sites:int,budget:int)->Dictionary:
-	var fixture:=_daily_session(population,sites)
+func _daily_workload(population:int,sites:int,budget:int,legacy_projection:bool=false)->Dictionary:
+	var fixture:=_daily_session(population,sites,legacy_projection)
 	if fixture.is_empty():return {}
 	var s=fixture.session;var life=fixture.life
 	var times:Array[int]=[]
@@ -107,11 +121,20 @@ func _daily_workload(population:int,sites:int,budget:int)->Dictionary:
 		check(actual.size()<=population and s.production.audit().valid and s.living_population()==population,"Day named ownership and finite ration/material stock conserved")
 	var timed=fixture.timed
 	var prep:Array=timed.prepare_us.duplicate();prep.sort();times.sort()
+	var identity:Array=timed.identity_us.duplicate();identity.sort()
+	var projection_rows:=0
+	for n in timed.identity_rows:projection_rows+=int(n)
 	var data:Dictionary=s.snapshot(life)
-	var result:Dictionary={"population":population,"sites":sites,"days":8,"budget":budget,"named_shifts":named_shifts,"farmer_offers":farmer_offers,"completed":s.construction.finished_structures(),"elapsed_median_us":times[4],"prepare_median_us":prep[4],"take_us":timed.take_us.duplicate(),"owner_sha256":JSON.stringify(data,"",true,true).sha256_text()}
+	var result:Dictionary={"population":population,"sites":sites,"days":8,"budget":budget,"named_shifts":named_shifts,"farmer_offers":farmer_offers,"completed":s.construction.finished_structures(),"elapsed_median_us":times[4],"prepare_median_us":prep[4],"daily_identity_median_us":identity[4],"daily_identity_rows":projection_rows,"legacy_identity_projection":legacy_projection,"take_us":timed.take_us.duplicate(),"owner_sha256":JSON.stringify(data,"",true,true).sha256_text()}
 	# Actual post-day continuity records are used; reference repeated choose
 	# exactly as the previous batch implementation, including ties/refusals.
 	var pool:Array=[]
+	# New compact evidence is exact and independent of mutable UI graph rows.
+	for id in s.survival.states:
+		var full:Dictionary=s.survival.resident_profile(id)
+		var evidence:Dictionary=s.survival.career_identity(id)
+		check(evidence=={"birth_day":full.birth_day,"joined_day":full.joined_day,"death_day":full.death_day,"display_name":full.display_name},"Exact historical identity fields only")
+	check(s.survival.career_identity("missing-citizen").is_empty(),"Unknown exact identity fails closed")
 	for p in s.survival.workforce_residents():pool.append(str(p.entity_id))
 	pool.sort();pool.reverse()
 	for role in ["farmer","builder","craftsman","water_collector"]:
@@ -150,9 +173,10 @@ func _daily_workload(population:int,sites:int,budget:int)->Dictionary:
 
 func _daily_workforce_benchmark()->void:
 	for scale in [[30,8],[256,64]]:
-		var a:=_daily_workload(scale[0],scale[1],256)
+		var a:=_daily_workload(scale[0],scale[1],256,true)
 		var b:=_daily_workload(scale[0],scale[1],7)
-		check(not a.is_empty() and not b.is_empty() and a.owner_sha256==b.owner_sha256 and a.named_shifts==b.named_shifts and a.farmer_offers==b.farmer_offers,"Actual completed daily state matches work budgets 256 and 7")
+		check(not a.is_empty() and not b.is_empty() and a.owner_sha256==b.owner_sha256 and a.named_shifts==b.named_shifts and a.farmer_offers==b.farmer_offers,"Actual completed daily state matches old full roster/new exact shift projection and work budgets 256 and 7")
+		check(int(b.daily_identity_rows)==int(b.named_shifts) and int(a.daily_identity_rows)==8*int(scale[0]),"Actual career evidence resolves only assigned identities, old path projects every lifetime resident")
 		print("DAILY_WORKFORCE_BENCHMARK ",JSON.stringify([a,b],"",true,true))
 
 func run()->void:

@@ -590,15 +590,20 @@ func _sync_thermal_indicators(people:Array,focus:Vector3,zoom:float)->void:
 			if index>=people.size() or index>=_recipes.size():continue
 			var row:Dictionary=people[index]
 			var feels:=str(row.get("thermal_feels","comfortable"))
-			if feels not in ["cold","hot","mixed"]:continue
+			# A citizen receives one actionable status, not stacked labels.
+			# The authority selects urgent needs using the journal thresholds.
+			var need:=str(row.get("need_alert",""))
+			var priority:int={"thirst":3,"hunger":2,"illness":1}.get(need,0)
+			var status:=need if priority>0 else feels
+			if priority==0 and feels not in ["cold","hot","mixed"]:continue
 			var actor:Node3D=actors[index]
 			if not is_instance_valid(actor) or actor.is_queued_for_deletion() or not actor.is_visible_in_tree():continue
 			var tier:=str(_recipes[index].get("tier",""))
 			if tier not in ["R0","R1"]:continue
 			var dist:=actor.position.distance_squared_to(focus)
 			if dist>THERMAL_MARKER_DISTANCE*THERMAL_MARKER_DISTANCE:continue
-			selected.append({"index":index,"distance":dist,"feels":feels,"id":str(row.entity_id)})
-	selected.sort_custom(func(a,b):return a.distance<b.distance if a.distance!=b.distance else a.id<b.id)
+			selected.append({"index":index,"distance":dist,"status":status,"priority":priority,"id":str(row.entity_id)})
+	selected.sort_custom(func(a,b):return a.priority>b.priority if a.priority!=b.priority else a.distance<b.distance if a.distance!=b.distance else a.id<b.id)
 	selected=selected.slice(0,THERMAL_MARKER_LIMIT)
 	var desired:Dictionary={}
 	for row in selected:desired[row.index]=row
@@ -621,8 +626,8 @@ func _sync_thermal_indicators(people:Array,focus:Vector3,zoom:float)->void:
 			label.position=Vector3(bounds.get_center().x,maxf(.2,bounds.end.y)+.35,bounds.get_center().z)
 			label.set_meta("resident_id",row.id)
 			_thermal_markers[index]=label
-		var text:String={"cold":"COLD","hot":"HOT","mixed":"HOT+COLD"}[row.feels]
-		var tint:Color={"cold":Color("#bdeaff"),"hot":Color("#ffca7a"),"mixed":Color("#f3daff")}[row.feels]
+		var text:String={"cold":"COLD","hot":"HOT","mixed":"HOT+COLD","thirst":"THIRST","hunger":"HUNGRY","illness":"SICK"}[row.status]
+		var tint:Color={"cold":Color("#bdeaff"),"hot":Color("#ffca7a"),"mixed":Color("#f3daff"),"thirst":Color("#75dcff"),"hunger":Color("#ffdf8a"),"illness":Color("#e9b8da")}[row.status]
 		if label.text!=text:label.text=text
 		if label.modulate!=tint:label.modulate=tint
 		label.show()

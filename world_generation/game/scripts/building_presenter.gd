@@ -19,6 +19,7 @@ const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
+const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
@@ -164,6 +165,14 @@ func bind_source(source)->bool:
 		if not d is Dictionary or not d.get("id") is String or not d.get("pack_file") is String or not d.get("mesh_roles") is Dictionary or not d.get("state_mesh_proxy") is bool:return false
 		var id:String=d.id
 		if (not id.begins_with("BLD-") and not id.begins_with("PBL-") and not Lights.has(id) and not Exteriors.has(id)) or id.length()!=10 or not id.substr(4).is_valid_int() or definitions.has(id):return false
+		if MetalWorks.has(id):
+			var pack:=MetalWorks.pack(id)
+			var approved:=MetalWorks.definition(id)
+			if d.get("authored_metal_stock")!=true or d.pack_file!=pack or d.mesh_roles!=MetalWorks.roles(id) or d.state_mesh_proxy!=bool(approved.state_mesh_proxy) or allowed.has(pack) or approvals.has(pack):return false
+			allowed[pack]={}
+			for role in MetalWorks.geometry(id):allowed[pack][MetalWorks.visual_id(id)+"_"+role]=true
+			definitions[id]={"id":id,"pack_file":pack,"mesh_roles":MetalWorks.roles(id),"state_mesh_proxy":approved.state_mesh_proxy,"authored_metal_stock":true}
+			continue
 		if StarterMarket.has(id):
 			if d.get("authored_starter_market")!=true or d.pack_file!=StarterMarket.PACK or d.mesh_roles!=StarterMarket.ROLES or not d.state_mesh_proxy or allowed.has(StarterMarket.PACK) or approvals.has(StarterMarket.PACK):return false
 			allowed[StarterMarket.PACK]={}
@@ -671,7 +680,7 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		if prior_mesh!=null and str(_last.get(key,""))==asset_id:
 			mesh=prior_mesh
 		elif _cache.has(pack):
-			_touch(pack);mesh=_cache[pack].get((StarterMarket.VISUAL if StarterMarket.has(str(d.id)) else Campus.visual_id(d.id))+"_"+_role(row,d,row.distance_m),null)
+			_touch(pack);mesh=_cache[pack].get((MetalWorks.visual_id(str(d.id)) if MetalWorks.has(str(d.id)) else StarterMarket.VISUAL if StarterMarket.has(str(d.id)) else Campus.visual_id(d.id))+"_"+_role(row,d,row.distance_m),null)
 		else:_queue(pack)
 		if mesh==null:
 			unresolved+=1
@@ -754,4 +763,4 @@ func preview_mesh(id:String)->Mesh:
 	if not _cache.has(pack):
 		_queue(pack)
 		return null
-	return _cache[pack].get((StarterMarket.VISUAL if StarterMarket.has(id) else Campus.visual_id(id))+"_"+str(d.mesh_roles.near))
+	return _cache[pack].get((MetalWorks.visual_id(id) if MetalWorks.has(id) else StarterMarket.VISUAL if StarterMarket.has(id) else Campus.visual_id(id))+"_"+str(d.mesh_roles.near))

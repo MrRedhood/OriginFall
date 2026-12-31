@@ -1,6 +1,7 @@
 extends RefCounted
 ## Bounded daily location-based thermal refuge. Canonical paid hearth and
 ## roofed meeting shelter only. No electrical or district-energy authority.
+const Clothing=preload("res://game/scripts/city_thermal_clothing.gd")
 const Portable=preload("res://game/scripts/city_portable_shelter_catalog.gd")
 const IDS:=["BLD-000031","BLD-000037"]
 const HEAT_ID:="BLD-000031"
@@ -23,9 +24,10 @@ var _fuel_history:Dictionary={}
 var _fuel_count:=0
 var _used:Dictionary={}
 var _techs:Array=[]
+var clothing
 
 func _init(w,p,c,camp)->void:
-	_world=w;_stock=p;_construction=c;_camp=camp
+	_world=w;_stock=p;_construction=c;_camp=camp;clothing=Clothing.new(p)
 
 static func spec(id:String)->Dictionary:
 	if id==HEAT_ID:return {"mode":"heat","radius_m":12.0,"delta_c":12.0,"capacity":15,"resource":FUEL,"units":1,"technology":"Starter warmth; paid hearth and owned dry firewood"}
@@ -79,9 +81,10 @@ func _feels(v:float)->String:return "cold" if v<18.0 else ("hot" if v>27.0 else 
 
 # Read only. All fuel is included in the single atomic daily survival stock
 # receipt with food/water. No fuel debited and no service minted on error.
-func prepare(day:int,positions:Dictionary,ids:Array,techs:Array)->Dictionary:
+func prepare(day:int,positions:Dictionary,ids:Array,techs:Array,adults:Dictionary={})->Dictionary:
 	if ids.size()>MAX_PEOPLE or day<=_latest_day:return {"ok":false,"reason":"Invalid thermal day"}
 	var rows:Dictionary={};var used:Dictionary={};var paid:Array=[];var samples:Dictionary={};var candidates:Dictionary={}
+	var gear:Dictionary=clothing.plan()
 	var max_fuel:=mini(MAX_DAILY_HEARTHS,mini(_stock.available(FUEL),MAX_FUEL_HISTORY-_fuel_count))
 	for value in ids:
 		var id:=str(value);var p:Dictionary=positions[id]
@@ -91,33 +94,39 @@ func prepare(day:int,positions:Dictionary,ids:Array,techs:Array)->Dictionary:
 		if not samples.has(key):samples[key]=_temp10(lat,lon,day)
 		if samples[key]==null:return {"ok":false,"reason":"Invalid daily location temperature"}
 		var ambient:float=float(samples[key])/10.0
-		var effective:=ambient;var chosen:=""
+		var garment:String=clothing.choose(id,day,ambient,adults.has(id),gear)
+		var perceived:float=clothing.perceived(ambient,garment)
+		var effective:=perceived;var chosen:=""
 		var kind:=str(p.kind)
-		if kind!="transit" and (ambient<18.0 or ambient>27.0):
+		if kind!="transit" and (perceived<18.0 or perceived>27.0):
 			if not candidates.has(key):candidates[key]=_construction.building_view_nearest(lat,lon,12.0,MAX_NEAR,IDS)
 			for candidate in candidates[key]:
 				var s:=spec(str(candidate.definition_id));var sid:=str(candidate.id)
-				if s.is_empty() or (s.mode=="heat")!=(ambient<18.0) or float(candidate.distance_m)>float(s.radius_m) or int(used.get(sid,0))>=int(s.capacity) or not _construction.is_operational(sid) or not _researched(str(candidate.definition_id),techs):continue
+				if s.is_empty() or (s.mode=="heat")!=(perceived<18.0) or float(candidate.distance_m)>float(s.radius_m) or int(used.get(sid,0))>=int(s.capacity) or not _construction.is_operational(sid) or not _researched(str(candidate.definition_id),techs):continue
 				if s.mode=="heat" and sid not in paid:
 					if paid.size()>=max_fuel:continue
 					paid.append(sid)
 				chosen=sid;used[sid]=int(used.get(sid,0))+1
 				# Never overshoot into the opposite comfort danger.
-				effective=minf(22.0,ambient+float(s.delta_c)) if s.mode=="heat" else maxf(23.0,ambient+float(s.delta_c))
+				effective=minf(22.0,perceived+float(s.delta_c)) if s.mode=="heat" else maxf(23.0,perceived+float(s.delta_c))
 				break
 		rows[id]={"day":day,"temperature_c":ambient,"effective_c":effective,"feels":_feels(effective),"service_id":chosen,"location_kind":kind,"location_id":str(p.get("id","")),"lat_q":lat_q,"lon_q":lon_q}
+		if not garment.is_empty():rows[id]["garment"]=garment
 	paid.sort()
-	return {"ok":true,"latest":rows,"used":used,"paid":paid,"fuel":paid.size(),"techs":techs.duplicate()}
+	return {"ok":true,"latest":rows,"used":used,"paid":paid,"fuel":paid.size(),"techs":techs.duplicate(),"clothing":gear}
 
 func commit(day:int,result:Dictionary)->void:
-	_latest_day=day;_latest=result.latest;_used=result.used;_techs=result.techs
+	_latest_day=day;_latest=result.latest;_used=result.used;_techs=result.techs;clothing.commit(result.clothing)
 	if not result.paid.is_empty():_fuel_history[str(day)]=result.paid;_fuel_count+=result.paid.size()
 
 func fuel_on_day(day:int)->int:return _fuel_history.get(str(day),[]).size()
 
 func snapshot()->Dictionary:
-	if _latest_day<0:return {}
-	return {"schema":1,"day":_latest_day,"latest":_latest.duplicate(true),"fuel_history":_fuel_history.duplicate(true)}
+	var gear:Dictionary=clothing.snapshot()
+	if _latest_day<0 and gear.is_empty():return {}
+	var result:Dictionary={"schema":1,"day":_latest_day,"latest":_latest.duplicate(true),"fuel_history":_fuel_history.duplicate(true)}
+	if not gear.is_empty():result.schema=2;result["clothing"]=gear
+	return result
 
 func _built_by(id:String,day:int,production:Dictionary,proofs:Dictionary)->bool:
 	if not proofs.has(id):
@@ -132,8 +141,12 @@ func _built_by(id:String,day:int,production:Dictionary,proofs:Dictionary)->bool:
 	return int(proof.created_day)<day and int(proof.hour)<=day*24
 
 func restore(raw:Variant,survival_day:int,first:int,people:Dictionary,states:Dictionary,production:Dictionary)->bool:
-	if not raw is Dictionary or raw.size()!=4 or raw.get("schema")!=1 or not _whole(raw.get("day"),first+1,survival_day) or not raw.get("fuel_history") is Dictionary or not raw.get("latest") is Dictionary or raw.latest.size()>MAX_PEOPLE or raw.fuel_history.size()>MAX_FUEL_HISTORY:return false
-	var day:=int(raw.day);var fuel_count:=0;var history:Dictionary={};var used:Dictionary={};var latest:Dictionary={};var proofs:Dictionary={};var samples:Dictionary={};var housing_counts:Dictionary={}
+	if not raw is Dictionary or not _whole(raw.get("schema"),1,2) or raw.size()!=(5 if int(raw.schema)==2 else 4) or (raw.get("day")!=-1 and not _whole(raw.get("day"),first+1,survival_day)) or not raw.get("fuel_history") is Dictionary or not raw.get("latest") is Dictionary or raw.latest.size()>MAX_PEOPLE or raw.fuel_history.size()>MAX_FUEL_HISTORY:return false
+	var day:=int(raw.day)
+	var gear=Clothing.new(_stock)
+	if int(raw.schema)==2 and not gear.restore(raw.get("clothing"),first,survival_day,people,states,production,int(_world.world_seed)):return false
+	if day<0 and (int(raw.schema)!=2 or not raw.latest.is_empty() or not raw.fuel_history.is_empty() or not gear.history.is_empty()):return false
+	var fuel_count:=0;var history:Dictionary={};var used:Dictionary={};var latest:Dictionary={};var proofs:Dictionary={};var samples:Dictionary={};var housing_counts:Dictionary={}
 	for key in raw.fuel_history:
 		if not key is String or not key.is_valid_int() or str(int(key))!=key or not _whole(int(key),first+1,day):return false
 		var paid:Variant=raw.fuel_history[key]
@@ -150,11 +163,11 @@ func restore(raw:Variant,survival_day:int,first:int,people:Dictionary,states:Dic
 	var expected_people:=0
 	for id in people:
 		if int(people[id].joined_day)<day and (int(states[id].death_day)<0 or int(states[id].death_day)>=day):expected_people+=1
-	if raw.latest.size()!=expected_people:return false
+	if day>=0 and raw.latest.size()!=expected_people:return false
 	for id in raw.latest:
 		var r:Variant=raw.latest[id]
 		if not people.has(id) or not states.has(id) or int(people[id].joined_day)>=day or (int(states[id].death_day)>=0 and int(states[id].death_day)<day):return false
-		if not r is Dictionary or r.size()!=9 or not _whole(r.get("day"),day,day) or not r.get("location_kind") in ["camp","shelter","worksite","visit","transit"] or not r.get("location_id") is String or not r.get("service_id") is String:return false
+		if not r is Dictionary or r.size()!=(10 if r.has("garment") else 9) or (r.has("garment") and int(raw.schema)!=2) or not _whole(r.get("day"),day,day) or not r.get("location_kind") in ["camp","shelter","worksite","visit","transit"] or not r.get("location_id") is String or not r.get("service_id") is String:return false
 		if not _whole(r.get("lat_q"),-ceili(PI/2*COORD_SCALE),ceili(PI/2*COORD_SCALE)) or not _whole(r.get("lon_q"),-ceili(PI*COORD_SCALE),ceili(PI*COORD_SCALE)):return false
 		var lat:float=float(r.lat_q)/COORD_SCALE;var lon:float=float(r.lon_q)/COORD_SCALE
 		if _world.has_method("valid_location") and not _world.valid_location(lat,lon):return false
@@ -162,7 +175,10 @@ func restore(raw:Variant,survival_day:int,first:int,people:Dictionary,states:Dic
 		if not samples.has(point_key):samples[point_key]=_temp10(lat,lon,day)
 		var actual:Variant=samples[point_key]
 		if actual==null or not (r.get("temperature_c") is int or r.get("temperature_c") is float) or not is_equal_approx(float(r.temperature_c),float(actual)/10.0):return false
-		var expected:float=float(actual)/10.0
+		var ambient:float=float(actual)/10.0
+		var garment:String=gear.worn(id,day,ambient,day-int(people[id].birth_day)>=18*365)
+		if r.get("garment","")!=garment:return false
+		var expected:float=gear.perceived(ambient,garment)
 		if r.location_kind in ["camp","transit"]:
 			if not r.location_id.is_empty() or float(_world.distance_m(float(_camp.point[0]),float(_camp.point[1]),lat,lon))>.01:return false
 		else:
@@ -189,11 +205,12 @@ func restore(raw:Variant,survival_day:int,first:int,people:Dictionary,states:Dic
 			if int(used[r.service_id])>int(s.capacity):return false
 		if not (r.get("effective_c") is int or r.get("effective_c") is float) or not is_equal_approx(float(r.effective_c),expected) or r.get("feels")!=_feels(expected):return false
 		latest[id]={"day":day,"temperature_c":float(r.temperature_c),"effective_c":expected,"feels":r.feels,"service_id":r.service_id,"location_kind":r.location_kind,"location_id":r.location_id,"lat_q":int(r.lat_q),"lon_q":int(r.lon_q)}
+		if not garment.is_empty():latest[id]["garment"]=garment
 	for id in history.get(str(day),[]):
 		if int(used.get(id,0))<=0:return false
 	# Latest observations are historical read-only; future effects must
 	# rederive actual positions, climate and available fuel.
-	_latest_day=day;_latest=latest;_fuel_history=history;_fuel_count=fuel_count;_used=used
+	_latest_day=day;_latest=latest;_fuel_history=history;_fuel_count=fuel_count;_used=used;clothing=gear
 	return true
 
 func validate_research(techs:Array)->bool:

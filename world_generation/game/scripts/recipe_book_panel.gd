@@ -1,5 +1,6 @@
 class_name OriginFallRecipeBookPanel
 extends PanelContainer
+const ThermalClothing=preload("res://game/scripts/city_thermal_clothing.gd")
 const DependencyPanel=preload("res://game/scripts/recipe_dependency_panel.gd")
 const Workflow=preload("res://game/scripts/recipe_workflow.gd")
 const SupplyCoverage=preload("res://game/scripts/city_resource_supply_coverage.gd")
@@ -443,7 +444,8 @@ func _resource_details(id:String)->String:
 	var supply:=_resource_supply(id)
 	_clear_actions()
 	if bool(supply.get("can_search_nearby",false)):_add_gather_choice(id)
-	var lines:Array[String]=[str(r.get("name",id)),"Era: "+str(r.get("era","")),"Category: "+str(r.get("category","")),"Source: "+str(r.get("source",""))+" (catalog reference)","Acquisition: "+str(r.get("acquisition",""))+" (catalog reference)","Uses: "+str(r.get("uses",""))]
+	var thermal_use:=ThermalClothing.use_text(id,construction_catalog)
+	var lines:Array[String]=[str(r.get("name",id)),"Era: "+str(r.get("era","")),"Category: "+str(r.get("category","")),"Source: "+str(r.get("source",""))+" (catalog reference)","Acquisition: "+str(r.get("acquisition",""))+" (catalog reference)","Uses: "+(thermal_use if not thermal_use.is_empty() else str(r.get("uses","")))]
 	var used_in:Array[String]=[]
 	for use_recipe in catalog.recipes_using(id):used_in.append(str(use_recipe.name))
 	if not used_in.is_empty():lines.append("Used in: "+", ".join(used_in.slice(0,40)))

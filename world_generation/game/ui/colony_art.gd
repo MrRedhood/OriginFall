@@ -112,6 +112,7 @@ const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
+const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
@@ -147,8 +148,19 @@ static func storage_picture(id:String)->Texture2D:
 		var svg:="<svg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'><rect width='128' height='128' rx='12' fill='#ece7d2'/><ellipse cx='64' cy='96' rx='55' ry='14' fill='#a6aa92'/><path d='M13 66L31 38L111 38L115 64L115 99H13Z' fill='#956f48' stroke='#644631' stroke-width='2'/><path d='M8 62L27 32L112 32L121 59Z' fill='#8d4c37'/><path d='M12 99H116V104H12Z' fill='#b9a38a'/><path d='M24 70H43V97H24Z M53 70H72V97H53Z M82 70H101V97H82Z' fill='#644631'/><path d='M22 67H45 M51 67H74 M80 67H103' stroke='#b9a38a' stroke-width='3'/><rect x='15' y='92' width='10' height='10' fill='#b18456'/><rect x='103' y='90' width='12' height='12' fill='#b18456'/></svg>"
 		if image.load_svg_from_string(svg)==OK:_plot_cards[id]=ImageTexture.create_from_image(image)
 	return _plot_cards.get(id,null)
+## Current V2 gallery already indexes original storage art. Prefer that
+## exact existing render for authored stores, with legacy fallback only if
+## its source atlas was not staged. No extra page or pack is allocated.
+static func _authored_storage_preview(id:String)->Texture2D:
+	var cell:=Exteriors.cell(id)
+	if cell<0 or not (StorageBuildings.has(id) or CivicVariants.is_storage(id) or SpecialStorage.has(id)):return null
+	return exterior(cell)
+
 static func v1_picture(id:String)->Texture2D:
+	if MetalWorks.has(id):return v1_picture(MetalWorks.visual_id(id))
 	if StarterMarket.has(id):return v1_picture(StarterMarket.VISUAL)
+	var storage_art:=_authored_storage_preview(id)
+	if storage_art!=null:return storage_art
 	if SafetyBuildings.has(id):return safety_picture(id)
 	if TrainingBuildings.has(id):return icon("Craft")
 	if StorageBuildings.has(id):return storage_picture(id)
@@ -182,7 +194,10 @@ static func v1_picture(id:String)->Texture2D:
 	return region
 
 static func picture(id:String)->Texture2D:
+	if MetalWorks.has(id):return picture(MetalWorks.visual_id(id))
 	if StarterMarket.has(id):return picture(StarterMarket.VISUAL)
+	var storage_art:=_authored_storage_preview(id)
+	if storage_art!=null:return storage_art
 	if SafetyBuildings.has(id):return safety_picture(id)
 	if TrainingBuildings.has(id):return icon("Craft")
 	if StorageBuildings.has(id):return storage_picture(id)

@@ -35,6 +35,7 @@ const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
+const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const PaidKiln=preload("res://game/scripts/city_paid_kiln.gd")
@@ -303,6 +304,8 @@ func _valid_def(r:Dictionary,production)->bool:
 		if r!=SafetyBuildings.definition(id):return false
 	elif id in Upgrades.TRAINING_IDS:
 		if not Training.has(id) or r!=Training.definition(id):return false
+	elif MetalWorks.has(id):
+		if r!=MetalWorks.definition(id):return false
 	elif StarterMarket.has(id):
 		if r!=StarterMarket.definition(id):return false
 	elif StorageBuildings.has(id):
@@ -870,13 +873,16 @@ func building_choice_rows()->Array:
 
 ## On-demand bounded planning overlay read. Spatial broad phase is exact
 ## for the existing metric world; no frame update or simulation scheduling.
-func planning_sites(lat:float,lon:float,radius:float,ids:Array,unfinished:bool=false)->Dictionary:
-	if _world==null or not _coord_valid(lat,lon) or not is_finite(radius) or radius<1 or radius>600 or ids.size()>128:return {"rows":[],"truncated":false}
+func planning_sites(lat:float,lon:float,radius:float,ids:Array,unfinished:bool=false,role_filter:String="")->Dictionary:
+	if _world==null or not _coord_valid(lat,lon) or not is_finite(radius) or radius<1 or radius>600 or ids.size()>128 or role_filter not in ["","shelter"] or (not role_filter.is_empty() and (unfinished or not ids.is_empty())):return {"rows":[],"truncated":false,"total":0}
 	var near:Array=[];var count:=0
 	for bucket in _local_center_buckets(lat,lon):
 		for id in bucket:
 			var r:Dictionary=_records[id]
-			if r.status=="cancelled" or (unfinished and r.status not in ["planned","building","repairing"]) or (not unfinished and r.definition_id not in ids):continue
+			if r.status=="cancelled":continue
+			if role_filter=="shelter":
+				if _defs[r.definition_id].role!="shelter":continue
+			elif (unfinished and r.status not in ["planned","building","repairing"]) or (not unfinished and r.definition_id not in ids):continue
 			var dist:=float(_world.distance_m(lat,lon,r.lat,r.lon))
 			if not is_finite(dist) or dist>radius:continue
 			count+=1
@@ -1623,6 +1629,18 @@ func homes_in_radius(lat:float,lon:float,radius:int)->int:
 			if _defs[row.definition_id].role!="shelter" or not is_operational(id):continue
 			if _world.distance_m(lat,lon,row.lat,row.lon)<=radius:count+=1
 	return count
+
+## Exact owned-site facts, not a per-house household assignment. The
+## survival owner supplies its actual housing radius. This on-demand read
+## does not replace or slow the existing hot scalar/location queries.
+func housing_site_view(id:String,lat:float,lon:float,radius:float)->Dictionary:
+	if _world==null or not _coord_valid(lat,lon) or not is_finite(radius) or radius<=0 or radius>MAX_VIEW_RADIUS_M or not _records.has(id):return {}
+	var row:Dictionary=_records[id];var d:Dictionary=_defs[row.definition_id]
+	if row.status=="cancelled" or d.role!="shelter" or int(d.capacity)<=0:return {}
+	var distance:float=_world.distance_m(lat,lon,row.lat,row.lon)
+	if not is_finite(distance) or distance<0.0:return {}
+	var operational:=is_operational(id)
+	return {"id":id,"lat":float(row.lat),"lon":float(row.lon),"capacity":int(d.capacity),"condition":int(row.condition),"distance_m":distance,"eligible":operational and distance<=radius,"operational":operational,"tiles":row.get("tiles",{}).duplicate()}
 
 ## Scalar shelter capacity for the independent citizen owner. Use exactly
 ## the same center-distance/operational eligibility as its prior full

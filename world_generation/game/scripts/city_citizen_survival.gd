@@ -13,6 +13,8 @@ const EXPOSED_WATER_IDS:=["river_freshwater","stream_freshwater","lake_freshwate
 const EXPOSURE_LIMIT:=12
 const EXPOSURE_ONSET:=7
 const ILLNESS_MAX_DAYS:=7
+# These are the same danger thresholds used by the daily warning journal.
+const DANGER_THRESHOLDS:={"hunger":12,"thirst":3,"cold":7,"heat":7}
 const CRISIS_FIELDS:=["basic_withholding","tax_strike","sanitation_exposure","illness_days"]
 const Families=preload("res://game/scripts/city_citizen_families.gd")
 const CivilCalendar=preload("res://game/scripts/settlement_calendar.gd")
@@ -112,6 +114,16 @@ func _resident_row(id:String)->Dictionary:
 func resident_profile(id:String)->Dictionary:
 	return _resident_row(id) if states.has(id) and families.people.has(id) else {}
 
+# Exact, detached labor evidence for one identity. Daily named shift
+# authorization requires only birth/join/death and a display name, never
+# the lifetime relationship/UI graph. No cache; same-day edits/restore and
+# deaths remain immediately visible. Historical records are not discarded.
+func career_identity(id:String)->Dictionary:
+	if families==null or not states.has(id) or not families.people.has(id):return {}
+	var person:Dictionary=families.people[id]
+	return {"birth_day":int(person.birth_day),"joined_day":int(person.joined_day),"death_day":int(states[id].death_day),"display_name":str(person.display_name)}
+func lifetime_resident_count()->int:return states.size()
+
 func all_residents()->Array[Dictionary]:
 	var out:Array[Dictionary]=[]
 	for id in _stable_ids():out.append(_resident_row(id))
@@ -126,7 +138,7 @@ func living_residents()->Array[Dictionary]:
 # Scan lifetime identities but retain at most MAX_LIVING living keys, and
 # materialize only the bounded set needed by the renderer. No cached
 # authority: a same-day death, labor refusal or loaded registry is visible
-# immediately. Rows contain identity/appearance and bounded current thermal scalars.
+# immediately. Rows contain identity/appearance and bounded current survival scalars.
 func render_roster(limit:int=64,minor_reserve:int=16)->Dictionary:
 	var cap:=clampi(limit,1,64)
 	var living:Array=[]
@@ -158,7 +170,8 @@ func render_roster(limit:int=64,minor_reserve:int=16)->Dictionary:
 			var measured:Variant=call("thermal_status",id)
 			if measured is Dictionary and int(measured.get("day",-1))==last_day and measured.get("feels") in ["cold","hot","comfortable"]:
 				feels=str(measured.feels)
-		people.append({"entity_id":id,"species_id":p.species_id,"sex":p.sex,"visual_stage":families._stage(families.age_days(id,last_day)),"display_name":p.display_name,"cold_exposure":cold,"heat_exposure":heat,"thermal_feels":feels})
+		var need_alert:="thirst" if int(state.thirst)>=DANGER_THRESHOLDS.thirst else "hunger" if int(state.hunger)>=DANGER_THRESHOLDS.hunger else "illness" if int(state.illness_days)>0 else ""
+		people.append({"entity_id":id,"species_id":p.species_id,"sex":p.sex,"visual_stage":families._stage(families.age_days(id,last_day)),"display_name":p.display_name,"cold_exposure":cold,"heat_exposure":heat,"thermal_feels":feels,"need_alert":need_alert})
 		if not bool(states[id].withholding) and families.adult(id,last_day):workers.append(id)
 	return {"people":people,"working_ids":workers,"living_count":living.size()}
 
@@ -349,6 +362,48 @@ func _housing_capacity()->int:
 		if _world.distance_m(_camp.point[0],_camp.point[1],float(row.lat),float(row.lon))>CAMP_RADIUS_M:continue
 		count+=int(d.capacity)
 	return mini(count,Families.MAX_LIVING)
+## On-demand local housing inspection. The existing daily shelter flag is
+## settlement-wide. Only the latest actual thermal location can support a
+## named at-home observation; no permanent household/site mapping exists.
+## Never copy the thermal fuel ledger or family graph for this query.
+func housing_inspection(day:int,site_ids:Array)->Dictionary:
+	if day!=last_day or _construction==null or _stock==null or _camp==null or _camp.point.size()!=2 or site_ids.size()>128 or _construction.current_day()!=day or _construction.pending_work() or _stock.is_tick_pending() or int(_stock.clock)!=day*24:return {}
+	var homes:Dictionary={}
+	for id in site_ids:
+		if not id is String or homes.has(id):return {}
+		var site:Dictionary=_construction.housing_site_view(id,float(_camp.point[0]),float(_camp.point[1]),CAMP_RADIUS_M)
+		if site.is_empty():return {}
+		site["observed"]=0;site["prior_location_observations"]=0;site["cold"]=0;site["comfortable"]=0;site["hot"]=0;site["observed_names"]=[]
+		homes[id]=site
+	var living:=0;var sheltered:=0;var observed:=0;var all_home_observations:=0
+	for id in states:
+		var state:Dictionary=states[id]
+		if int(state.death_day)>=0:continue
+		if not _people.has(id):return {}
+		living+=1
+		if bool(state.sheltered):sheltered+=1
+		var location:Dictionary=thermal.status(str(id))
+		if int(location.get("day",-1))!=day:continue
+		observed+=1
+		if location.get("location_kind")!="shelter":continue
+		all_home_observations+=1
+		var home_id:String=str(location.get("location_id",""))
+		if not homes.has(home_id):continue
+		var entry:Dictionary=homes[home_id]
+		# A portable home can change its geographic site after today's
+		# observation. Do not claim the earlier occupant was at the new site.
+		if _world.distance_m(float(entry.lat),float(entry.lon),float(location.lat),float(location.lon))>.01:
+			entry.prior_location_observations+=1;continue
+		var feels:String=str(location.get("feels",""))
+		if feels not in ["cold","comfortable","hot"]:return {}
+		entry.observed+=1;entry[feels]=int(entry[feels])+1
+		entry.observed_names.append(str(_people[id].display_name))
+	for id in homes:
+		homes[id].observed_names.sort()
+		homes[id].observed_names=homes[id].observed_names.slice(0,8)
+	var capacity:=_housing_capacity()
+	return {"day":day,"sites":homes,"summary":{"living":living,"counted_shelter_beds":capacity,"daily_sheltered":sheltered,"current_bed_shortage":maxi(0,living-capacity),"current_spare_beds":maxi(0,capacity-living),"shelter_radius_m":int(CAMP_RADIUS_M),"capacity_limit":Families.MAX_LIVING,"daily_location_observations":observed,"daily_at_home_observations":all_home_observations}}
+
 func _shelter_capacity()->int:return mini(_housing_capacity(),living_count())
 
 func _sheltered(ids:Array,day:int,temp:float)->Dictionary:
@@ -358,6 +413,11 @@ func _sheltered(ids:Array,day:int,temp:float)->Dictionary:
 	return people
 
 func thermal_status(id:String)->Dictionary:return thermal.status(id)
+
+func thermal_clothing_view()->Dictionary:return thermal.clothing.view(last_day,living_residents())
+func set_thermal_clothing_distribution(value:bool,day:int)->bool:
+	if day!=last_day or _construction.current_day()!=day or _construction.pending_work() or _stock.is_tick_pending() or _stock.clock!=day*24:return false
+	thermal.clothing.set_enabled(value,day);return true
 
 func _thermal_positions(ids:Array,sheltered:Dictionary,context:Dictionary)->Dictionary:
 	var locations:Dictionary={}
@@ -564,9 +624,13 @@ func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={},washed_i
 	var comfort:Dictionary={}
 	if thermal_context is Dictionary:
 		var locations:=_thermal_positions(ids,sheltered,thermal_context)
-		comfort=thermal.prepare(day,locations,_order(ids,"cold" if temp<15 else "heat",day),thermal_context.get("techs",[]))
+		var adults:Dictionary={}
+		for id in ids:
+			if families.adult(id,day):adults[id]=true
+		comfort=thermal.prepare(day,locations,_order(ids,"cold" if temp<15 else "heat",day),thermal_context.get("techs",[]),adults)
 		if not comfort.ok:return comfort
 		if int(comfort.fuel)>0:req[Thermal.FUEL]=int(comfort.fuel)
+		req.merge(comfort.clothing.requirements)
 	if not req.is_empty():
 		var receipt:=_receipt(day)
 		if not _stock.reserve_inputs(req,receipt):return {"ok":false,"reason":"Daily ration stock reservation refused: "+str(_stock.last_error)}
@@ -658,7 +722,7 @@ func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={},washed_i
 		if (int(st.illness_days)>0)!=had_illness:
 			if int(st.illness_days)>0:ill_starts.append(name)
 			else:ill_ends.append(name)
-	var risks:Dictionary={"hunger":12,"thirst":3,"cold":7,"heat":7}
+	var risks:Dictionary=DANGER_THRESHOLDS
 	var labels:Dictionary={"hunger":"Prolonged hunger puts survival at risk. Provide food.", "thirst":"Danger: sustained lack of water can become fatal. Replenish water now.", "cold":"Danger: prolonged cold exposure. Build usable shelter and protect residents.", "heat":"Danger: prolonged extreme heat. Provide shelter and water."}
 	for field in risks:
 		var current:=0
@@ -817,11 +881,12 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 		if ration_day<=first or ration_day>day or str(id)!=_receipt(ration_day):return false
 		var receipt:Variant=production_data.reservations[id]
 		if not receipt is Dictionary or receipt.get("status")!="consumed" or not _whole(receipt.get("hour"),ration_day*24,ration_day*24) or not receipt.get("requirements") is Dictionary or receipt.requirements.is_empty():return false
-		var ration_food:=0;var ration_water:=0;var exposed:=false;var fuel:=0
+		var ration_food:=0;var ration_water:=0;var exposed:=false;var fuel:=0;var garments:Dictionary={}
 		for resource in receipt.requirements:
 			var amount:Variant=receipt.requirements[resource]
 			if not _whole(amount,1,Families.MAX_LIVING):return false
 			if resource==Thermal.FUEL:fuel=int(amount)
+			elif resource in Thermal.Clothing.IDS:garments[resource]=int(amount)
 			elif resource in _food_ids:ration_food+=int(amount)
 			elif resource in _water_ids:
 				ration_water+=int(amount)
@@ -829,7 +894,7 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 			else:return false
 		var change_index:int=change_days.bsearch(ration_day,false)-1
 		var alive_before:int=population_totals[change_index] if change_index>=0 else 0
-		if ration_food>alive_before or ration_water>alive_before or fuel!=next_thermal.fuel_on_day(ration_day):return false
+		if ration_food>alive_before or ration_water>alive_before or fuel!=next_thermal.fuel_on_day(ration_day) or garments!=next_thermal.clothing.count_on_day(ration_day):return false
 		counted_food+=ration_food;counted_water+=ration_water;receipt_ids[id]=true
 		if exposed:exposed_water_days.append(ration_day)
 	if receipt_ids.size()!=int(candidate.ration_days) or counted_food!=int(candidate.total_food) or counted_water!=int(candidate.total_water):return false
