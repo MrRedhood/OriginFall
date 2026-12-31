@@ -1,0 +1,322 @@
+{
+  "audit_sha256": "4455585d9159284bc73e6d401d98d43651b5fb111a1689ef0c0fef3ec8933f3b",
+  "future_only": true,
+  "packs": [
+    {
+      "original_nodes": 60,
+      "output_filename": "Legacy_Air_Rail_001.glb",
+      "pack_rel_path": "assets/runtime/transport/Legacy_Air_Rail_001.glb",
+      "source_bytes": 2027868,
+      "source_git_blob": "5af52244ca6386b55c53a860759db306ffa083ec",
+      "source_sha256": "eb4c1bdd841926d475d8b955d58455878f6c29767d4812c284d7969afa0effbe",
+      "targets": [
+        {
+          "civilian_name": "Metro subway train",
+          "id": "VEH-000095",
+          "max_triangles": 200,
+          "source_node": "VEH-000095_R2",
+          "source_triangles": 212,
+          "target_node": "VEH-000095_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "High-speed electric train",
+          "id": "VEH-000096",
+          "max_triangles": 200,
+          "source_node": "VEH-000096_R2",
+          "source_triangles": 256,
+          "target_node": "VEH-000096_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Early biplane",
+          "id": "VEH-000101",
+          "max_triangles": 200,
+          "source_node": "VEH-000101_R2",
+          "source_triangles": 280,
+          "target_node": "VEH-000101_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Single-engine bush plane",
+          "id": "VEH-000102",
+          "max_triangles": 200,
+          "source_node": "VEH-000102_R2",
+          "source_triangles": 208,
+          "target_node": "VEH-000102_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Passenger turboprop aircraft",
+          "id": "VEH-000103",
+          "max_triangles": 200,
+          "source_node": "VEH-000103_R2",
+          "source_triangles": 304,
+          "target_node": "VEH-000103_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Jet passenger airliner",
+          "id": "VEH-000104",
+          "max_triangles": 200,
+          "source_node": "VEH-000104_R2",
+          "source_triangles": 320,
+          "target_node": "VEH-000104_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Heavy cargo airplane",
+          "id": "VEH-000105",
+          "max_triangles": 200,
+          "source_node": "VEH-000105_R2",
+          "source_triangles": 272,
+          "target_node": "VEH-000105_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Electric vertical-lift air taxi",
+          "id": "VEH-000110",
+          "max_triangles": 200,
+          "source_node": "VEH-000110_R2",
+          "source_triangles": 280,
+          "target_node": "VEH-000110_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Double-deck commuter train",
+          "id": "VEH-000193",
+          "max_triangles": 200,
+          "source_node": "VEH-000193_R2",
+          "source_triangles": 284,
+          "target_node": "VEH-000193_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Intermodal freight train",
+          "id": "VEH-000194",
+          "max_triangles": 200,
+          "source_node": "VEH-000194_R2",
+          "source_triangles": 284,
+          "target_node": "VEH-000194_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Automated airport people mover",
+          "id": "VEH-000195",
+          "max_triangles": 200,
+          "source_node": "VEH-000195_R2",
+          "source_triangles": 212,
+          "target_node": "VEH-000195_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Firefighting water bomber",
+          "id": "VEH-000198",
+          "max_triangles": 200,
+          "source_node": "VEH-000198_R2",
+          "source_triangles": 392,
+          "target_node": "VEH-000198_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Air ambulance plane",
+          "id": "VEH-000199",
+          "max_triangles": 200,
+          "source_node": "VEH-000199_R2",
+          "source_triangles": 352,
+          "target_node": "VEH-000199_R2_mobile_v1"
+        }
+      ]
+    },
+    {
+      "original_nodes": 54,
+      "output_filename": "Legacy_Road_Agri_002.glb",
+      "pack_rel_path": "assets/runtime/transport/Legacy_Road_Agri_002.glb",
+      "source_bytes": 1732528,
+      "source_git_blob": "ef87e89cf57ab8a9179d9a6c4cd73a9844b485d4",
+      "source_sha256": "22f9a2d683b9f136c59b200f9492b08d303f9993a3cfcfdb62b59e8983cf1215",
+      "targets": [
+        {
+          "civilian_name": "Accessible low-floor van",
+          "id": "VEH-000156",
+          "max_triangles": 200,
+          "source_node": "VEH-000156_R2",
+          "source_triangles": 300,
+          "target_node": "VEH-000156_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Livestock transport truck",
+          "id": "VEH-000158",
+          "max_triangles": 200,
+          "source_node": "VEH-000158_R2",
+          "source_triangles": 396,
+          "target_node": "VEH-000158_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Cement mixer truck",
+          "id": "VEH-000159",
+          "max_triangles": 200,
+          "source_node": "VEH-000159_R2",
+          "source_triangles": 312,
+          "target_node": "VEH-000159_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Waste collection truck",
+          "id": "VEH-000160",
+          "max_triangles": 200,
+          "source_node": "VEH-000160_R2",
+          "source_triangles": 288,
+          "target_node": "VEH-000160_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Mobile crane truck",
+          "id": "VEH-000161",
+          "max_triangles": 200,
+          "source_node": "VEH-000161_R2",
+          "source_triangles": 344,
+          "target_node": "VEH-000161_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Road grader",
+          "id": "VEH-000162",
+          "max_triangles": 200,
+          "source_node": "VEH-000162_R2",
+          "source_triangles": 264,
+          "target_node": "VEH-000162_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Hydraulic excavator",
+          "id": "VEH-000164",
+          "max_triangles": 200,
+          "source_node": "VEH-000164_R2",
+          "source_triangles": 216,
+          "target_node": "VEH-000164_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Forklift loader",
+          "id": "VEH-000165",
+          "max_triangles": 200,
+          "source_node": "VEH-000165_R2",
+          "source_triangles": 276,
+          "target_node": "VEH-000165_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Electric warehouse tug",
+          "id": "VEH-000166",
+          "max_triangles": 200,
+          "source_node": "VEH-000166_R2",
+          "source_triangles": 260,
+          "target_node": "VEH-000166_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Cotton picker",
+          "id": "VEH-000172",
+          "max_triangles": 200,
+          "source_node": "VEH-000172_R2",
+          "source_triangles": 240,
+          "target_node": "VEH-000172_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Olive shaker harvester",
+          "id": "VEH-000173",
+          "max_triangles": 200,
+          "source_node": "VEH-000173_R2",
+          "source_triangles": 238,
+          "target_node": "VEH-000173_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Self-driving municipal snowplow",
+          "id": "VEH-000218",
+          "max_triangles": 200,
+          "source_node": "VEH-000218_R2",
+          "source_triangles": 288,
+          "target_node": "VEH-000218_R2_mobile_v1"
+        }
+      ]
+    },
+    {
+      "original_nodes": 33,
+      "output_filename": "Legacy_Water_003.glb",
+      "pack_rel_path": "assets/runtime/transport/Legacy_Water_003.glb",
+      "source_bytes": 1039172,
+      "source_git_blob": "990b52554fe1450d5ae9c83db4b81c24f3bb77c1",
+      "source_sha256": "3cd5e1e222cdb39ded9242df45e9d066b8a5cfc99254dad12161b413ef370f2f",
+      "targets": [
+        {
+          "civilian_name": "Fishing catamaran",
+          "id": "VEH-000178",
+          "max_triangles": 200,
+          "source_node": "VEH-000178_R2",
+          "source_triangles": 304,
+          "target_node": "VEH-000178_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Car ferry",
+          "id": "VEH-000179",
+          "max_triangles": 200,
+          "source_node": "VEH-000179_R2",
+          "source_triangles": 256,
+          "target_node": "VEH-000179_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Harbor tugboat",
+          "id": "VEH-000180",
+          "max_triangles": 200,
+          "source_node": "VEH-000180_R2",
+          "source_triangles": 248,
+          "target_node": "VEH-000180_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Dredging vessel",
+          "id": "VEH-000181",
+          "max_triangles": 200,
+          "source_node": "VEH-000181_R2",
+          "source_triangles": 264,
+          "target_node": "VEH-000181_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Firefighting vessel",
+          "id": "VEH-000182",
+          "max_triangles": 200,
+          "source_node": "VEH-000182_R2",
+          "source_triangles": 288,
+          "target_node": "VEH-000182_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Icebreaker ship",
+          "id": "VEH-000183",
+          "max_triangles": 200,
+          "source_node": "VEH-000183_R2",
+          "source_triangles": 392,
+          "target_node": "VEH-000183_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Research oceanographic ship",
+          "id": "VEH-000184",
+          "max_triangles": 200,
+          "source_node": "VEH-000184_R2",
+          "source_triangles": 324,
+          "target_node": "VEH-000184_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Sail-powered cargo clipper",
+          "id": "VEH-000185",
+          "max_triangles": 200,
+          "source_node": "VEH-000185_R2",
+          "source_triangles": 373,
+          "target_node": "VEH-000185_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Floating river ambulance",
+          "id": "VEH-000186",
+          "max_triangles": 200,
+          "source_node": "VEH-000186_R2",
+          "source_triangles": 268,
+          "target_node": "VEH-000186_R2_mobile_v1"
+        },
+        {
+          "civilian_name": "Tourist observation submarine",
+          "id": "VEH-000187",
+          "max_triangles": 200,
+          "source_node": "VEH-000187_R2",
+          "source_triangles": 236,
+          "target_node": "VEH-000187_R2_mobile_v1"
+        }
+      ]
+    }
+  ],
+  "profile_sha256": "da38a76c677a3e6537c0612d88513efcce13f1a42a1483605b3aaf701b0bf6b0",
+  "schema": 1,
+  "source_tree": "332718b",
+  "target_count": 35,
+  "task_id": "AG-A09-COHORT4-AUTHORED-R2-MOBILE",
+  "triangle_cap": 200
+}

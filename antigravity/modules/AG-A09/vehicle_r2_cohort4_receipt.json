@@ -1,0 +1,4046 @@
+{
+  "audit_sha256": "4455585d9159284bc73e6d401d98d43651b5fb111a1689ef0c0fef3ec8933f3b",
+  "blender_version": "4.3.2",
+  "blocked": 0,
+  "future_only": true,
+  "manifest_sha256": "8ad5e25e331b84b1f4e532f4c03a297e9385b13b42c2b9a425e5b2b88a36109b",
+  "mobile_triangles": 6956,
+  "models_verified": 35,
+  "original_mesh_nodes": 147,
+  "packs": [
+    {
+      "blocked_roles": {},
+      "future_output_bytes": 2187740,
+      "future_output_filename": "Legacy_Air_Rail_001.glb",
+      "future_output_sha256": "24c78f3a610cd0e5727085d7538f15ad7ad6e8d90dd00e0e7a19cf67b72a856d",
+      "models": [
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "civilian_name": "Metro subway train",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000095",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -1.3530000448226929,
+              0.0,
+              -5.518750190734863
+            ],
+            [
+              1.3530000448226929,
+              3.262829542160034,
+              5.518749713897705
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.13563336431980133
+                ],
+                [
+                  0.5840786099433899,
+                  0.6038275361061096,
+                  0.5906190276145935
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 237
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -1.3530000448226929,
+              0.0,
+              -5.518750190734863
+            ],
+            [
+              1.3530000448226929,
+              3.262829542160034,
+              5.518749713897705
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.13563336431980133
+                ],
+                [
+                  0.5840786099433899,
+                  0.6038275361061096,
+                  0.5906190276145935
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000095_R2",
+          "source_triangles": 212,
+          "target_node": "VEH-000095_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.004950463771820068,
+            0.0,
+            0.0
+          ],
+          "civilian_name": "High-speed electric train",
+          "extent_ratios": [
+            0.9965332886103703,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000096",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -1.418099045753479,
+              0.0,
+              -6.930000305175781
+            ],
+            [
+              1.4279999732971191,
+              3.2162294387817383,
+              6.929999828338623
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.07421357929706573
+                ],
+                [
+                  0.7681514024734497,
+                  0.7912981510162354,
+                  0.7454044818878174
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 230
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -1.4279999732971191,
+              0.0,
+              -6.930000305175781
+            ],
+            [
+              1.4279999732971191,
+              3.2162294387817383,
+              6.929999828338623
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.07421357929706573
+                ],
+                [
+                  0.7681514024734497,
+                  0.7912981510162354,
+                  0.7454044818878174
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000096_R2",
+          "source_triangles": 256,
+          "target_node": "VEH-000096_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "civilian_name": "Early biplane",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000101",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -3.200000047683716,
+              0.0,
+              -3.18500018119812
+            ],
+            [
+              3.200000047683716,
+              2.7978689670562744,
+              3.184999942779541
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.5972020030021667,
+                  0.40199777483940125,
+                  0.4125627279281616
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 212
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -3.200000047683716,
+              0.0,
+              -3.18500018119812
+            ],
+            [
+              3.200000047683716,
+              2.7978689670562744,
+              3.184999942779541
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.5972020030021667,
+                  0.4072403013706207,
+                  0.4178851544857025
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000101_R2",
+          "source_triangles": 280,
+          "target_node": "VEH-000101_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "civilian_name": "Single-engine bush plane",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000102",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -4.800000190734863,
+              0.0,
+              -3.884999990463257
+            ],
+            [
+              4.800000190734863,
+              3.0015170574188232,
+              3.884999990463257
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.6938719153404236,
+                  0.6307573318481445,
+                  0.479320228099823
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 198,
+            "vertices": 177
+          },
+          "mobile_triangles": 198,
+          "original_bounds_m": [
+            [
+              -4.800000190734863,
+              0.0,
+              -3.884999990463257
+            ],
+            [
+              4.800000190734863,
+              3.0015170574188232,
+              3.884999990463257
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.6938719153404236,
+                  0.6307573318481445,
+                  0.479320228099823
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000102_R2",
+          "source_triangles": 208,
+          "target_node": "VEH-000102_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "civilian_name": "Passenger turboprop aircraft",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000103",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -7.300000190734863,
+              0.0,
+              -6.75
+            ],
+            [
+              7.300000190734863,
+              4.209516525268555,
+              6.75
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.04773629456758499,
+                  0.04476673901081085
+                ],
+                [
+                  0.7681514024734497,
+                  0.7912981510162354,
+                  0.7454044818878174
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 324
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -7.300000190734863,
+              0.0,
+              -6.75
+            ],
+            [
+              7.300000190734863,
+              4.209516525268555,
+              6.75
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.04518621414899826,
+                  0.043735042214393616
+                ],
+                [
+                  0.7681514024734497,
+                  0.7912981510162354,
+                  0.7454044818878174
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000103_R2",
+          "source_triangles": 304,
+          "target_node": "VEH-000103_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            -8.755494107504092e-09,
+            -0.019361019134521484
+          ],
+          "civilian_name": "Jet passenger airliner",
+          "extent_ratios": [
+            1.0,
+            1.0000000026907623,
+            1.0016835668812627
+          ],
+          "ground_contact_drift_m": 1.7510988215008183e-08,
+          "id": "VEH-000104",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -11.800000190734863,
+              -1.7510988215008183e-08,
+              -11.538722038269043
+            ],
+            [
+              11.800000190734863,
+              6.507816791534424,
+              11.5
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.0453178733587265,
+                  0.04243822768330574
+                ],
+                [
+                  0.7681514024734497,
+                  0.7835380434989929,
+                  0.7454044818878174
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 330
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -11.800000190734863,
+              0.0,
+              -11.5
+            ],
+            [
+              11.800000190734863,
+              6.507816791534424,
+              11.5
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.7681514024734497,
+                  0.7835380434989929,
+                  0.7454044818878174
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000104_R2",
+          "source_triangles": 320,
+          "target_node": "VEH-000104_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            -1.3851115809870862e-08,
+            0.0
+          ],
+          "civilian_name": "Heavy cargo airplane",
+          "extent_ratios": [
+            1.0,
+            1.0000000038489667,
+            1.0
+          ],
+          "ground_contact_drift_m": 2.7702231619741724e-08,
+          "id": "VEH-000105",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -13.100000381469727,
+              -2.7702231619741724e-08,
+              -12.0
+            ],
+            [
+              13.100000381469727,
+              7.197316646575928,
+              12.0
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.046665094792842865,
+                  0.043735042214393616
+                ],
+                [
+                  0.5972020030021667,
+                  0.4072403013706207,
+                  0.4178851544857025
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 322
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -13.100000381469727,
+              0.0,
+              -12.0
+            ],
+            [
+              13.100000381469727,
+              7.197316646575928,
+              12.0
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.046665094792842865,
+                  0.043735042214393616
+                ],
+                [
+                  0.5972020030021667,
+                  0.4072403013706207,
+                  0.4178851544857025
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000105_R2",
+          "source_triangles": 272,
+          "target_node": "VEH-000105_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.008180618286132812
+          ],
+          "civilian_name": "Electric vertical-lift air taxi",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0032398488567829
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000110",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -2.049999952316284,
+              9.947919821229334e-09,
+              -2.5249998569488525
+            ],
+            [
+              2.049999952316284,
+              1.1092562675476074,
+              2.5413613319396973
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.042311422526836395,
+                  0.09380848705768585,
+                  0.14033061265945435
+                ],
+                [
+                  0.7454044818878174,
+                  0.7681514024734497,
+                  0.7304610013961792
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 140
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -2.049999952316284,
+              9.947919821229334e-09,
+              -2.5249998569488525
+            ],
+            [
+              2.049999952316284,
+              1.1092562675476074,
+              2.5250000953674316
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.042311422526836395,
+                  0.0930589810013771,
+                  0.13843165338039398
+                ],
+                [
+                  0.7454044818878174,
+                  0.7681514024734497,
+                  0.7304610013961792
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000110_R2",
+          "source_triangles": 280,
+          "target_node": "VEH-000110_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.005249977111816406,
+            -3.1392604071811547e-09,
+            0.0
+          ],
+          "civilian_name": "Double-deck commuter train",
+          "extent_ratios": [
+            0.9962580348378316,
+            1.0000000013892287,
+            1.0
+          ],
+          "ground_contact_drift_m": 6.278521258451519e-09,
+          "id": "VEH-000193",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -1.3925000429153442,
+              -6.278521258451519e-09,
+              -6.018750190734863
+            ],
+            [
+              1.402999997138977,
+              4.5194292068481445,
+              6.018749713897705
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.13563336431980133
+                ],
+                [
+                  0.366252601146698,
+                  0.4072403013706207,
+                  0.4286905527114868
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 256
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -1.402999997138977,
+              0.0,
+              -6.018750190734863
+            ],
+            [
+              1.402999997138977,
+              4.5194292068481445,
+              6.018749713897705
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.13563336431980133
+                ],
+                [
+                  0.366252601146698,
+                  0.4072403013706207,
+                  0.4286905527114868
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000193_R2",
+          "source_triangles": 284,
+          "target_node": "VEH-000193_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            -2.9917623933783943e-09,
+            0.0
+          ],
+          "civilian_name": "Intermodal freight train",
+          "extent_ratios": [
+            1.0,
+            1.0000000024090878,
+            1.0
+          ],
+          "ground_contact_drift_m": 5.983524786756789e-09,
+          "id": "VEH-000194",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -1.274999976158142,
+              -5.983524786756789e-09,
+              -5.0
+            ],
+            [
+              1.274999976158142,
+              2.4837305545806885,
+              5.0
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.08437621593475342,
+                  0.11953844875097275,
+                  0.07421357929706573
+                ],
+                [
+                  0.5775806307792664,
+                  0.4072403013706207,
+                  0.4178851544857025
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 249
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -1.274999976158142,
+              0.0,
+              -5.0
+            ],
+            [
+              1.274999976158142,
+              2.4837305545806885,
+              5.0
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.08437621593475342,
+                  0.11953844875097275,
+                  0.07421357929706573
+                ],
+                [
+                  0.5775806307792664,
+                  0.4072403013706207,
+                  0.4178851544857025
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000194_R2",
+          "source_triangles": 284,
+          "target_node": "VEH-000194_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "civilian_name": "Automated airport people mover",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000195",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -1.1030000448226929,
+              0.0,
+              -2.8687498569488525
+            ],
+            [
+              1.1030000448226929,
+              2.9744293689727783,
+              2.8687500953674316
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.13563336431980133
+                ],
+                [
+                  0.6866854429244995,
+                  0.623960554599762,
+                  0.4735315442085266
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 210
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -1.1030000448226929,
+              0.0,
+              -2.8687498569488525
+            ],
+            [
+              1.1030000448226929,
+              2.9744293689727783,
+              2.8687500953674316
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.13563336431980133
+                ],
+                [
+                  0.6866854429244995,
+                  0.623960554599762,
+                  0.4735315442085266
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000195_R2",
+          "source_triangles": 212,
+          "target_node": "VEH-000195_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.11290452629327774,
+            0.0031621456146240234
+          ],
+          "civilian_name": "Firefighting water bomber",
+          "extent_ratios": [
+            1.0,
+            0.9522037388114026,
+            1.0023398827037493
+          ],
+          "ground_contact_drift_m": 0.22531695663928986,
+          "id": "VEH-000198",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -7.199999809265137,
+              0.22531695663928986,
+              -6.712514877319336
+            ],
+            [
+              7.199999809265137,
+              4.704308986663818,
+              6.718839168548584
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.07227186113595963
+                ],
+                [
+                  0.7304610013961792,
+                  0.4677838385105133,
+                  0.4178851544857025
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 329
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -7.199999809265137,
+              0.0,
+              -6.699999809265137
+            ],
+            [
+              7.199999809265137,
+              4.703816890716553,
+              6.699999809265137
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.7304610013961792,
+                  0.4677838385105133,
+                  0.4178851544857025
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000198_R2",
+          "source_triangles": 392,
+          "target_node": "VEH-000198_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            -2.384185791015625e-07,
+            0.004749838728457689,
+            0.0
+          ],
+          "civilian_name": "Air ambulance plane",
+          "extent_ratios": [
+            1.00000003973643,
+            0.9973205754729799,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.009499677456915379,
+          "id": "VEH-000199",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -6.000000476837158,
+              0.009499677456915379,
+              -5.150000095367432
+            ],
+            [
+              6.0,
+              3.545417070388794,
+              5.150000095367432
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.042311422526836395,
+                  0.047925375401973724,
+                  0.04526948556303978
+                ],
+                [
+                  0.7681514024734497,
+                  0.7912981510162354,
+                  0.7454044818878174
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 198,
+            "vertices": 283
+          },
+          "mobile_triangles": 198,
+          "original_bounds_m": [
+            [
+              -6.0,
+              0.0,
+              -5.150000095367432
+            ],
+            [
+              6.0,
+              3.545417070388794,
+              5.150000095367432
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.7681514024734497,
+                  0.7912981510162354,
+                  0.7454044818878174
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000199_R2",
+          "source_triangles": 352,
+          "target_node": "VEH-000199_R2_mobile_v1"
+        }
+      ],
+      "original_node_names": [
+        "VEH-000095_R0",
+        "VEH-000095_R1",
+        "VEH-000095_R2",
+        "VEH-000096_R0",
+        "VEH-000096_R1",
+        "VEH-000096_R2",
+        "VEH-000098_R0",
+        "VEH-000098_R1",
+        "VEH-000098_R2",
+        "VEH-000099_R0",
+        "VEH-000099_R1",
+        "VEH-000099_R2",
+        "VEH-000100_R0",
+        "VEH-000100_R1",
+        "VEH-000100_R2",
+        "VEH-000101_R0",
+        "VEH-000101_R1",
+        "VEH-000101_R2",
+        "VEH-000102_R0",
+        "VEH-000102_R1",
+        "VEH-000102_R2",
+        "VEH-000103_R0",
+        "VEH-000103_R1",
+        "VEH-000103_R2",
+        "VEH-000104_R0",
+        "VEH-000104_R1",
+        "VEH-000104_R2",
+        "VEH-000105_R0",
+        "VEH-000105_R1",
+        "VEH-000105_R2",
+        "VEH-000106_R0",
+        "VEH-000106_R1",
+        "VEH-000106_R2",
+        "VEH-000110_R0",
+        "VEH-000110_R1",
+        "VEH-000110_R2",
+        "VEH-000192_R0",
+        "VEH-000192_R1",
+        "VEH-000192_R2",
+        "VEH-000193_R0",
+        "VEH-000193_R1",
+        "VEH-000193_R2",
+        "VEH-000194_R0",
+        "VEH-000194_R1",
+        "VEH-000194_R2",
+        "VEH-000195_R0",
+        "VEH-000195_R1",
+        "VEH-000195_R2",
+        "VEH-000197_R0",
+        "VEH-000197_R1",
+        "VEH-000197_R2",
+        "VEH-000198_R0",
+        "VEH-000198_R1",
+        "VEH-000198_R2",
+        "VEH-000199_R0",
+        "VEH-000199_R1",
+        "VEH-000199_R2",
+        "VEH-000222_R0",
+        "VEH-000222_R1",
+        "VEH-000222_R2"
+      ],
+      "pack_rel_path": "assets/runtime/transport/Legacy_Air_Rail_001.glb",
+      "prefix_proof": {
+        "appended_mobile_nodes": 13,
+        "logical_binary_prefix_bytes": 1977252,
+        "original_accessors": 239,
+        "original_buffer_views": 239,
+        "original_meshes": 60,
+        "original_nodes": 60
+      },
+      "source_bytes": 2027868,
+      "source_git_blob": "5af52244ca6386b55c53a860759db306ffa083ec",
+      "source_sha256": "eb4c1bdd841926d475d8b955d58455878f6c29767d4812c284d7969afa0effbe"
+    },
+    {
+      "blocked_roles": {},
+      "future_output_bytes": 1846088,
+      "future_output_filename": "Legacy_Road_Agri_002.glb",
+      "future_output_sha256": "e39ef835eb761dec6311055bfc42ce833549ef21dff9cc881a3ff70ede0eb3c4",
+      "models": [
+        {
+          "center_delta_m": [
+            -5.960464477539063e-08,
+            0.0,
+            0.0
+          ],
+          "civilian_name": "Accessible low-floor van",
+          "extent_ratios": [
+            1.0000000496085266,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 1.1102230246251565e-16,
+          "id": "VEH-000156",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -1.2015001773834229,
+              -1.1102230246251565e-16,
+              -2.4600000381469727
+            ],
+            [
+              1.2014999389648438,
+              2.2931087017059326,
+              2.4600000381469727
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.041380610316991806,
+                  0.04518621414899826,
+                  0.043735042214393616
+                ],
+                [
+                  0.7681514024734497,
+                  0.7912981510162354,
+                  0.7454044818878174
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 178
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -1.2015000581741333,
+              0.0,
+              -2.4600000381469727
+            ],
+            [
+              1.2014999389648438,
+              2.2931087017059326,
+              2.4600000381469727
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.04518621414899826,
+                  0.043735042214393616
+                ],
+                [
+                  0.7681514024734497,
+                  0.7912981510162354,
+                  0.7454044818878174
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000156_R2",
+          "source_triangles": 300,
+          "target_node": "VEH-000156_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            -0.0018824812723323703,
+            0.0
+          ],
+          "civilian_name": "Livestock transport truck",
+          "extent_ratios": [
+            1.0,
+            1.0017473165143576,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0037649625446647406,
+          "id": "VEH-000158",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -1.3450000286102295,
+              -0.0037649625446647406,
+              -3.1599998474121094
+            ],
+            [
+              1.3450000286102295,
+              2.1547112464904785,
+              3.1600000858306885
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.7454044818878174,
+                  0.7681514024734497,
+                  0.7230552434921265
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 281
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -1.3450000286102295,
+              0.0,
+              -3.1599998474121094
+            ],
+            [
+              1.3450000286102295,
+              2.1547112464904785,
+              3.1600000858306885
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.7454044818878174,
+                  0.7681514024734497,
+                  0.7230552434921265
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000158_R2",
+          "source_triangles": 396,
+          "target_node": "VEH-000158_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            -2.542622645762549e-08,
+            -0.03874993324279785
+          ],
+          "civilian_name": "Cement mixer truck",
+          "extent_ratios": [
+            1.0,
+            1.0000000202295156,
+            0.9883458844883113
+          ],
+          "ground_contact_drift_m": 5.085245291525098e-08,
+          "id": "VEH-000159",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -1.3450000286102295,
+              -5.085245291525098e-08,
+              -3.325000047683716
+            ],
+            [
+              1.3450000286102295,
+              2.513775110244751,
+              3.247499942779541
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.7230552434921265,
+                  0.7454044818878174,
+                  0.7083759307861328
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 214
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -1.3450000286102295,
+              0.0,
+              -3.325000047683716
+            ],
+            [
+              1.3450000286102295,
+              2.513775110244751,
+              3.3249998092651367
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.7454044818878174,
+                  0.7681514024734497,
+                  0.7304610013961792
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000159_R2",
+          "source_triangles": 312,
+          "target_node": "VEH-000159_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            -5.760072419036533e-10,
+            0.0
+          ],
+          "civilian_name": "Waste collection truck",
+          "extent_ratios": [
+            1.0,
+            1.0000000004770817,
+            1.0
+          ],
+          "ground_contact_drift_m": 1.1520142617627016e-09,
+          "id": "VEH-000160",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -1.3450000286102295,
+              -1.1520142617627016e-09,
+              -3.1342499256134033
+            ],
+            [
+              1.3450000286102295,
+              2.4147112369537354,
+              3.1342499256134033
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040998946875333786,
+                  0.046295374631881714,
+                  0.043735042214393616
+                ],
+                [
+                  0.7681514024734497,
+                  0.7912981510162354,
+                  0.7454044818878174
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 204
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -1.3450000286102295,
+              0.0,
+              -3.1342499256134033
+            ],
+            [
+              1.3450000286102295,
+              2.4147112369537354,
+              3.1342499256134033
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.7681514024734497,
+                  0.7912981510162354,
+                  0.7454044818878174
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000160_R2",
+          "source_triangles": 288,
+          "target_node": "VEH-000160_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            -0.0005933339125476778,
+            0.0
+          ],
+          "civilian_name": "Mobile crane truck",
+          "extent_ratios": [
+            1.0,
+            1.0003406138620652,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0011866678250953555,
+          "id": "VEH-000161",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -1.3450000286102295,
+              -0.0011866678250953555,
+              -3.309999942779541
+            ],
+            [
+              1.3450000286102295,
+              3.4839093685150146,
+              3.309999942779541
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.04518621414899826,
+                  0.043735042214393616
+                ],
+                [
+                  0.7681514024734497,
+                  0.7912981510162354,
+                  0.7454044818878174
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 198,
+            "vertices": 219
+          },
+          "mobile_triangles": 198,
+          "original_bounds_m": [
+            [
+              -1.3450000286102295,
+              0.0,
+              -3.309999942779541
+            ],
+            [
+              1.3450000286102295,
+              3.4839093685150146,
+              3.309999942779541
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.7681514024734497,
+                  0.7912981510162354,
+                  0.7454044818878174
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000161_R2",
+          "source_triangles": 344,
+          "target_node": "VEH-000161_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            -0.002699911594390869,
+            0.0,
+            0.0
+          ],
+          "civilian_name": "Road grader",
+          "extent_ratios": [
+            0.9814554789648563,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 2.220446049250313e-16,
+          "id": "VEH-000162",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -1.4110885858535767,
+              -2.220446049250313e-16,
+              -2.8940000534057617
+            ],
+            [
+              1.4056886434555054,
+              2.0523908138275146,
+              2.8939998149871826
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.7304610013961792,
+                  0.4677838385105133,
+                  0.4178851544857025
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 198,
+            "vertices": 158
+          },
+          "mobile_triangles": 198,
+          "original_bounds_m": [
+            [
+              -1.4350000619888306,
+              0.0,
+              -2.8940000534057617
+            ],
+            [
+              1.434999942779541,
+              2.0523908138275146,
+              2.8939998149871826
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.7304610013961792,
+                  0.4677838385105133,
+                  0.4178851544857025
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000162_R2",
+          "source_triangles": 264,
+          "target_node": "VEH-000162_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "civilian_name": "Hydraulic excavator",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000164",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -1.2699999809265137,
+              0.0,
+              -2.9749999046325684
+            ],
+            [
+              1.2699999809265137,
+              3.233966827392578,
+              2.9750001430511475
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.042311422526836395,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.7230552434921265,
+                  0.4677838385105133,
+                  0.4178851544857025
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 198,
+            "vertices": 163
+          },
+          "mobile_triangles": 198,
+          "original_bounds_m": [
+            [
+              -1.2699999809265137,
+              0.0,
+              -2.9749999046325684
+            ],
+            [
+              1.2699999809265137,
+              3.233966827392578,
+              2.9750001430511475
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.042311422526836395,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.7230552434921265,
+                  0.4677838385105133,
+                  0.4178851544857025
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000164_R2",
+          "source_triangles": 216,
+          "target_node": "VEH-000164_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            5.960464477539063e-08
+          ],
+          "civilian_name": "Forklift loader",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0000000304883097
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000165",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -0.7620000243186951,
+              0.0,
+              -1.9549999237060547
+            ],
+            [
+              0.7620000243186951,
+              2.393826961517334,
+              1.9550001621246338
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.04518621414899826,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.7230552434921265,
+                  0.4677838385105133,
+                  0.4178851544857025
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 198,
+            "vertices": 157
+          },
+          "mobile_triangles": 198,
+          "original_bounds_m": [
+            [
+              -0.7620000243186951,
+              0.0,
+              -1.9549999237060547
+            ],
+            [
+              0.7620000243186951,
+              2.393826961517334,
+              1.9550000429153442
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.04518621414899826,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.7230552434921265,
+                  0.4677838385105133,
+                  0.4178851544857025
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000165_R2",
+          "source_triangles": 276,
+          "target_node": "VEH-000165_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.004795849323272705,
+            0.0
+          ],
+          "civilian_name": "Electric warehouse tug",
+          "extent_ratios": [
+            1.0,
+            1.0090328767480072,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000166",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -0.656000018119812,
+              0.0,
+              -0.9999999403953552
+            ],
+            [
+              0.656000018119812,
+              1.071457028388977,
+              1.0
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.04518621414899826,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.366252601146698,
+                  0.4072403013706207,
+                  0.4286905527114868
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 198,
+            "vertices": 123
+          },
+          "mobile_triangles": 198,
+          "original_bounds_m": [
+            [
+              -0.656000018119812,
+              0.0,
+              -0.9999999403953552
+            ],
+            [
+              0.656000018119812,
+              1.0618653297424316,
+              1.0
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.04518621414899826,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.366252601146698,
+                  0.4072403013706207,
+                  0.4286905527114868
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000166_R2",
+          "source_triangles": 260,
+          "target_node": "VEH-000166_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "civilian_name": "Cotton picker",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000172",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -1.4509999752044678,
+              0.0,
+              -2.5950000286102295
+            ],
+            [
+              1.4509999752044678,
+              2.6305959224700928,
+              2.5950000286102295
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.042311422526836395,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.7454044818878174,
+                  0.7681514024734497,
+                  0.7304610013961792
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 198,
+            "vertices": 160
+          },
+          "mobile_triangles": 198,
+          "original_bounds_m": [
+            [
+              -1.4509999752044678,
+              0.0,
+              -2.5950000286102295
+            ],
+            [
+              1.4509999752044678,
+              2.6305959224700928,
+              2.5950000286102295
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.042311422526836395,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.7454044818878174,
+                  0.7681514024734497,
+                  0.7304610013961792
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000172_R2",
+          "source_triangles": 240,
+          "target_node": "VEH-000172_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "civilian_name": "Olive shaker harvester",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000173",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -1.2654999494552612,
+              0.0,
+              -2.349830150604248
+            ],
+            [
+              1.2654999494552612,
+              2.2106924057006836,
+              2.349829912185669
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.3613067865371704,
+                  0.4072403013706207,
+                  0.4178851544857025
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 153
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -1.2654999494552612,
+              0.0,
+              -2.349830150604248
+            ],
+            [
+              1.2654999494552612,
+              2.2106924057006836,
+              2.349829912185669
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.3613067865371704,
+                  0.4072403013706207,
+                  0.4178851544857025
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000173_R2",
+          "source_triangles": 238,
+          "target_node": "VEH-000173_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.001759350299835205,
+            0.0,
+            -0.031697869300842285
+          ],
+          "civilian_name": "Self-driving municipal snowplow",
+          "extent_ratios": [
+            0.9987867371689594,
+            1.0,
+            0.989824119035699
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000218",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -1.4464813470840454,
+              0.0,
+              -3.115000009536743
+            ],
+            [
+              1.4500001668930054,
+              2.059711217880249,
+              3.0516042709350586
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040998127311468124,
+                  0.046665094792842865,
+                  0.043735042214393616
+                ],
+                [
+                  0.7605247497558594,
+                  0.7835380434989929,
+                  0.7379106879234314
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 183
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -1.4499999284744263,
+              0.0,
+              -3.115000009536743
+            ],
+            [
+              1.4500000476837158,
+              2.059711217880249,
+              3.115000009536743
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.04518621414899826,
+                  0.042311422526836395
+                ],
+                [
+                  0.7681514024734497,
+                  0.7912981510162354,
+                  0.7454044818878174
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000218_R2",
+          "source_triangles": 288,
+          "target_node": "VEH-000218_R2_mobile_v1"
+        }
+      ],
+      "original_node_names": [
+        "VEH-000146_R0",
+        "VEH-000146_R1",
+        "VEH-000146_R2",
+        "VEH-000153_R0",
+        "VEH-000153_R1",
+        "VEH-000153_R2",
+        "VEH-000156_R0",
+        "VEH-000156_R1",
+        "VEH-000156_R2",
+        "VEH-000158_R0",
+        "VEH-000158_R1",
+        "VEH-000158_R2",
+        "VEH-000159_R0",
+        "VEH-000159_R1",
+        "VEH-000159_R2",
+        "VEH-000160_R0",
+        "VEH-000160_R1",
+        "VEH-000160_R2",
+        "VEH-000161_R0",
+        "VEH-000161_R1",
+        "VEH-000161_R2",
+        "VEH-000162_R0",
+        "VEH-000162_R1",
+        "VEH-000162_R2",
+        "VEH-000163_R0",
+        "VEH-000163_R1",
+        "VEH-000163_R2",
+        "VEH-000164_R0",
+        "VEH-000164_R1",
+        "VEH-000164_R2",
+        "VEH-000165_R0",
+        "VEH-000165_R1",
+        "VEH-000165_R2",
+        "VEH-000166_R0",
+        "VEH-000166_R1",
+        "VEH-000166_R2",
+        "VEH-000167_R0",
+        "VEH-000167_R1",
+        "VEH-000167_R2",
+        "VEH-000169_R0",
+        "VEH-000169_R1",
+        "VEH-000169_R2",
+        "VEH-000172_R0",
+        "VEH-000172_R1",
+        "VEH-000172_R2",
+        "VEH-000173_R0",
+        "VEH-000173_R1",
+        "VEH-000173_R2",
+        "VEH-000176_R0",
+        "VEH-000176_R1",
+        "VEH-000176_R2",
+        "VEH-000218_R0",
+        "VEH-000218_R1",
+        "VEH-000218_R2"
+      ],
+      "pack_rel_path": "assets/runtime/transport/Legacy_Road_Agri_002.glb",
+      "prefix_proof": {
+        "appended_mobile_nodes": 12,
+        "logical_binary_prefix_bytes": 1686372,
+        "original_accessors": 216,
+        "original_buffer_views": 216,
+        "original_meshes": 54,
+        "original_nodes": 54
+      },
+      "source_bytes": 1732528,
+      "source_git_blob": "ef87e89cf57ab8a9179d9a6c4cd73a9844b485d4",
+      "source_sha256": "22f9a2d683b9f136c59b200f9492b08d303f9993a3cfcfdb62b59e8983cf1215"
+    },
+    {
+      "blocked_roles": {},
+      "future_output_bytes": 1159384,
+      "future_output_filename": "Legacy_Water_003.glb",
+      "future_output_sha256": "e17b2b497d24c8dba1673d60936e152cafc4196b0ef66650edfbb6f748407925",
+      "models": [
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "civilian_name": "Fishing catamaran",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000178",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -1.5399999618530273,
+              2.004006960376614e-09,
+              -3.2669999599456787
+            ],
+            [
+              1.5399999618530273,
+              2.1794846057891846,
+              3.2669999599456787
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.04184601455926895,
+                  0.0930589810013771,
+                  0.06847818195819855
+                ],
+                [
+                  0.6938719153404236,
+                  0.623960554599762,
+                  0.479320228099823
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 221
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -1.5399999618530273,
+              2.004006960376614e-09,
+              -3.2669999599456787
+            ],
+            [
+              1.5399999618530273,
+              2.1794846057891846,
+              3.2669999599456787
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.06847818195819855
+                ],
+                [
+                  0.6938719153404236,
+                  0.623960554599762,
+                  0.479320228099823
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000178_R2",
+          "source_triangles": 304,
+          "target_node": "VEH-000178_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "civilian_name": "Car ferry",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000179",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -3.1500000953674316,
+              -1.2330512166869312e-09,
+              -9.3149995803833
+            ],
+            [
+              3.1500000953674316,
+              3.544745922088623,
+              9.315000534057617
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.13843165338039398
+                ],
+                [
+                  0.7605247497558594,
+                  0.7835380434989929,
+                  0.7379106879234314
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 324
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -3.1500000953674316,
+              -1.2330512166869312e-09,
+              -9.3149995803833
+            ],
+            [
+              3.1500000953674316,
+              3.544745922088623,
+              9.315000534057617
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.13843165338039398
+                ],
+                [
+                  0.7605247497558594,
+                  0.7835380434989929,
+                  0.7379106879234314
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000179_R2",
+          "source_triangles": 256,
+          "target_node": "VEH-000179_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "civilian_name": "Harbor tugboat",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000180",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -1.5499999523162842,
+              -8.2203410745052e-10,
+              -3.8610000610351562
+            ],
+            [
+              1.5499999523162842,
+              2.607330799102783,
+              3.8610000610351562
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.07227186113595963
+                ],
+                [
+                  0.6653874516487122,
+                  0.6038275361061096,
+                  0.45641106367111206
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 193
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -1.5499999523162842,
+              -8.2203410745052e-10,
+              -3.8610000610351562
+            ],
+            [
+              1.5499999523162842,
+              2.607330799102783,
+              3.8610000610351562
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.07227186113595963
+                ],
+                [
+                  0.6653874516487122,
+                  0.6038275361061096,
+                  0.45641106367111206
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000180_R2",
+          "source_triangles": 248,
+          "target_node": "VEH-000180_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "civilian_name": "Dredging vessel",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000181",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -2.1500000953674316,
+              1.592989851140203e-09,
+              -5.544000148773193
+            ],
+            [
+              2.1500000953674316,
+              3.723980665206909,
+              5.543999671936035
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.1094617173075676
+                ],
+                [
+                  0.7230552434921265,
+                  0.4677838385105133,
+                  0.4178851544857025
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 213
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -2.1500000953674316,
+              1.592989851140203e-09,
+              -5.544000148773193
+            ],
+            [
+              2.1500000953674316,
+              3.723980665206909,
+              5.543999671936035
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.1094617173075676
+                ],
+                [
+                  0.7230552434921265,
+                  0.4677838385105133,
+                  0.4178851544857025
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000181_R2",
+          "source_triangles": 264,
+          "target_node": "VEH-000181_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.010595560073852539
+          ],
+          "civilian_name": "Firefighting vessel",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0020581896017728
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000182",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -1.75,
+              -8.2203410745052e-10,
+              -5.148000240325928
+            ],
+            [
+              1.75,
+              2.5698306560516357,
+              5.169190883636475
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.07227186113595963
+                ],
+                [
+                  0.7681514024734497,
+                  0.7912981510162354,
+                  0.7454044818878174
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 224
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -1.75,
+              -8.2203410745052e-10,
+              -5.148000240325928
+            ],
+            [
+              1.75,
+              2.5698306560516357,
+              5.1479997634887695
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.07227186113595963
+                ],
+                [
+                  0.7681514024734497,
+                  0.7912981510162354,
+                  0.7454044818878174
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000182_R2",
+          "source_triangles": 288,
+          "target_node": "VEH-000182_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.005884647369384766
+          ],
+          "civilian_name": "Icebreaker ship",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.000699304503394
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000183",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -2.75,
+              4.804508790812179e-09,
+              -8.414999961853027
+            ],
+            [
+              2.75,
+              5.268669128417969,
+              8.426769256591797
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.07421357929706573
+                ],
+                [
+                  0.7605247497558594,
+                  0.7835380434989929,
+                  0.7454044818878174
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 319
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -2.75,
+              4.804508790812179e-09,
+              -8.414999961853027
+            ],
+            [
+              2.75,
+              5.268669128417969,
+              8.414999961853027
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.07421357929706573
+                ],
+                [
+                  0.7605247497558594,
+                  0.7835380434989929,
+                  0.7454044818878174
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000183_R2",
+          "source_triangles": 392,
+          "target_node": "VEH-000183_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.004572391510009766
+          ],
+          "civilian_name": "Research oceanographic ship",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0006158103083331
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000184",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -2.299999952316284,
+              -4.855587043550713e-09,
+              -7.424999713897705
+            ],
+            [
+              2.299999952316284,
+              4.577892303466797,
+              7.434144973754883
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.1094617173075676
+                ],
+                [
+                  0.7681514024734497,
+                  0.7912981510162354,
+                  0.7454044818878174
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 305
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -2.299999952316284,
+              -4.855587043550713e-09,
+              -7.424999713897705
+            ],
+            [
+              2.299999952316284,
+              4.577892303466797,
+              7.425000190734863
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.1094617173075676
+                ],
+                [
+                  0.7681514024734497,
+                  0.7912981510162354,
+                  0.7454044818878174
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000184_R2",
+          "source_triangles": 324,
+          "target_node": "VEH-000184_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            -0.004425048828125
+          ],
+          "civilian_name": "Sail-powered cargo clipper",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            0.9995936594231059
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000185",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -2.81112003326416,
+              4.804508790812179e-09,
+              -10.889999389648438
+            ],
+            [
+              2.81112003326416,
+              8.836169242858887,
+              10.881150245666504
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.06847818195819855
+                ],
+                [
+                  0.6938719153404236,
+                  0.6307573318481445,
+                  0.479320228099823
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 348
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -2.81112003326416,
+              4.804508790812179e-09,
+              -10.889999389648438
+            ],
+            [
+              2.81112003326416,
+              8.836169242858887,
+              10.890000343322754
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.06847818195819855
+                ],
+                [
+                  0.6938719153404236,
+                  0.6307573318481445,
+                  0.479320228099823
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000185_R2",
+          "source_triangles": 373,
+          "target_node": "VEH-000185_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.005868196487426758
+          ],
+          "civilian_name": "Floating river ambulance",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0014113026691183
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000186",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -1.5,
+              -3.2370581770635454e-09,
+              -4.1579999923706055
+            ],
+            [
+              1.5,
+              2.337761402130127,
+              4.169736385345459
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.13563336431980133
+                ],
+                [
+                  0.7681514024734497,
+                  0.7912981510162354,
+                  0.7454044818878174
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 185
+          },
+          "mobile_triangles": 199,
+          "original_bounds_m": [
+            [
+              -1.5,
+              -3.2370581770635454e-09,
+              -4.1579999923706055
+            ],
+            [
+              1.5,
+              2.337761402130127,
+              4.1579999923706055
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.13563336431980133
+                ],
+                [
+                  0.7681514024734497,
+                  0.7912981510162354,
+                  0.7454044818878174
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000186_R2",
+          "source_triangles": 268,
+          "target_node": "VEH-000186_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "civilian_name": "Tourist observation submarine",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000187",
+          "max_triangles": 200,
+          "mobile_bounds_m": [
+            [
+              -1.25,
+              -1.1044688719152873e-08,
+              -3.564000129699707
+            ],
+            [
+              1.25,
+              2.319422960281372,
+              3.563999891281128
+            ]
+          ],
+          "mobile_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.13563336431980133
+                ],
+                [
+                  0.7454044818878174,
+                  0.7681514024734497,
+                  0.7304610013961792
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "mobile_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 198,
+            "vertices": 135
+          },
+          "mobile_triangles": 198,
+          "original_bounds_m": [
+            [
+              -1.25,
+              -1.1044688719152873e-08,
+              -3.564000129699707
+            ],
+            [
+              1.25,
+              2.319422960281372,
+              3.563999891281128
+            ]
+          ],
+          "pivot_preserved": true,
+          "runtime_promoted": false,
+          "source_color_signature": {
+            "material_channels": [
+              [
+                0,
+                [
+                  "COLOR_0",
+                  "NORMAL",
+                  "POSITION"
+                ]
+              ]
+            ],
+            "opaque_alpha": true,
+            "rgb_ranges": [
+              [
+                [
+                  0.040915198624134064,
+                  0.09084171056747437,
+                  0.13563336431980133
+                ],
+                [
+                  0.7454044818878174,
+                  0.7681514024734497,
+                  0.7304610013961792
+                ]
+              ]
+            ],
+            "uv_channels": []
+          },
+          "source_node": "VEH-000187_R2",
+          "source_triangles": 236,
+          "target_node": "VEH-000187_R2_mobile_v1"
+        }
+      ],
+      "original_node_names": [
+        "VEH-000177_R0",
+        "VEH-000177_R1",
+        "VEH-000177_R2",
+        "VEH-000178_R0",
+        "VEH-000178_R1",
+        "VEH-000178_R2",
+        "VEH-000179_R0",
+        "VEH-000179_R1",
+        "VEH-000179_R2",
+        "VEH-000180_R0",
+        "VEH-000180_R1",
+        "VEH-000180_R2",
+        "VEH-000181_R0",
+        "VEH-000181_R1",
+        "VEH-000181_R2",
+        "VEH-000182_R0",
+        "VEH-000182_R1",
+        "VEH-000182_R2",
+        "VEH-000183_R0",
+        "VEH-000183_R1",
+        "VEH-000183_R2",
+        "VEH-000184_R0",
+        "VEH-000184_R1",
+        "VEH-000184_R2",
+        "VEH-000185_R0",
+        "VEH-000185_R1",
+        "VEH-000185_R2",
+        "VEH-000186_R0",
+        "VEH-000186_R1",
+        "VEH-000186_R2",
+        "VEH-000187_R0",
+        "VEH-000187_R1",
+        "VEH-000187_R2"
+      ],
+      "pack_rel_path": "assets/runtime/transport/Legacy_Water_003.glb",
+      "prefix_proof": {
+        "appended_mobile_nodes": 10,
+        "logical_binary_prefix_bytes": 1010628,
+        "original_accessors": 132,
+        "original_buffer_views": 132,
+        "original_meshes": 33,
+        "original_nodes": 33
+      },
+      "source_bytes": 1039172,
+      "source_git_blob": "990b52554fe1450d5ae9c83db4b81c24f3bb77c1",
+      "source_sha256": "3cd5e1e222cdb39ded9242df45e9d066b8a5cfc99254dad12161b413ef370f2f"
+    }
+  ],
+  "profile_sha256": "da38a76c677a3e6537c0612d88513efcce13f1a42a1483605b3aaf701b0bf6b0",
+  "runtime_promotions": 0,
+  "schema": 1,
+  "source_triangles": 10031,
+  "task_id": "AG-A09-COHORT4-AUTHORED-R2-MOBILE-VERIFIED",
+  "triangle_cap": 200
+}
