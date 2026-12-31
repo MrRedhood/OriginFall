@@ -72,7 +72,12 @@ func refresh()->void:
 	var index:=0
 	for i in fields.size():
 		var row:Dictionary=fields[i]
-		field_choices.add_item("%s • %d×%d • %s"%[str(row.name),int(row.width),int(row.depth),str(row.id)])
+		var plan:Dictionary=row.get("cycle",{}).get("forecast",{})
+		var flag:=""
+		if not plan.is_empty():
+			flag="Check storage" if plan.awaiting_stock else "Too late" if plan.too_late else "%dd left"%plan.days_left
+			flag+=" · "
+		field_choices.add_item("%s%s • %d×%d • %s"%[flag,str(row.name),int(row.width),int(row.depth),str(row.id)])
 		if row.id==selected_field:index=i
 	field_choices.select(index);_select_field(index)
 func _select_field(index:int)->void:
@@ -106,7 +111,16 @@ func _select_field(index:int)->void:
 		if cycle.has("harvest_start_day"):details.text+="\nHarvest window: days %d–%d"%[int(cycle.harvest_start_day),int(cycle.harvest_end_day)]
 		if int(cycle.get("weather_damage_bp",0))>0:details.text+="\nWeather loss: %.1f%% · expected %d of %d units"%[float(cycle.weather_damage_bp)/100.0,int(cycle.harvest_units),int(cycle.base_harvest_units)]
 		if cycle.has("straw_harvest_units"):details.text+="\nExpected straw: %d of %d game units (weather-adjusted). Both outputs must fit stock capacity."%[int(cycle.straw_harvest_units),int(cycle.straw_base_units)]
-		if cycle.get("status")=="harvesting":details.text+="\nHarvest work reserved for this field. Stock arrives only after completion."
+		if cycle.has("forecast"):
+			var plan:Dictionary=cycle.forecast
+			if plan.awaiting_stock:
+				details.text+="\nHarvest cut. Check stock space before the crop expires."
+			elif plan.too_late:
+				details.text+="\nToo late to finish before spoilage, even at full staffing."
+			else:
+				details.text+="\n%d days left · %d worker-days needed · plan for %d workers daily in clear weather."%[plan.days_left,plan.worker_days,plan.daily_crew]
+				if cycle.status=="ready":details.text+="\nOrder harvest now to start tomorrow."
+				else:details.text+="\nCrews harvest the earliest deadlines first."
 	else:
 		var last:Dictionary=field.get("last_cycle",{})
 		if not last.is_empty():

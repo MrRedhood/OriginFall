@@ -57,9 +57,20 @@ func run()->void:
 	check(partial_found,"Reached actual seasonal auto-harvest order")
 	if not partial_found:quit(1);return
 	check(farms.set_auto_harvest(a,false,day).ok and int(farms.rows[one].harvest_order_day)==day,"Disabling future automatic harvest preserves already-ordered work")
+	# Alternate save with only the second field ordered. With zero workers
+	# the daily cursor must still visit that field first, without credit.
+	var single:=farms.snapshot()
+	single.base.rows[one].harvest_order_day=-1
+	var ordered:=Farm.new(w,p,owner)
+	check(ordered.restore(single,day,p.snapshot()),"Load one ordered and one unrequested mature field")
 	day+=1
 	check(advance(owner,day,1000,true) and farms.advance_budget(day,128,0,0).complete,"No volunteer day advances safely")
 	check(int(farms.rows[one].harvest_work)==0 and p.available("bread_wheat")==0,"Zero authorized workers means zero crop work/output")
+	var step:=ordered.advance_budget(day,1,0,0)
+	check(not step.complete and ordered.rows[two].checked_day==day and ordered.rows[one].checked_day==day-1,"Second field moves ahead of unrequested first field")
+	var resumed:=Farm.new(w,p,owner)
+	check(resumed.restore(JSON.parse_string(JSON.stringify(ordered.snapshot())),day,p.snapshot()) and resumed.advance_budget(day,1).complete,"Restore reordered cursor and finish the day")
+	check(resumed.crew_spent_today==0 and p.available("bread_wheat")==0,"Resumed priority cannot invent workers or grain")
 	for n in 10:
 		day+=1
 		check(_day(owner,farms,day,128),"Real assigned field workers progress")

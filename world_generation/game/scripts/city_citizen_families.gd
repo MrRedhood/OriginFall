@@ -162,11 +162,30 @@ func recent_parent_index(day:int)->Dictionary:
 			recent[str(p.mother_id)]=true;recent[str(p.father_id)]=true
 	return recent
 
+# Shared town pressure affects new family plans only. Keep the opening
+# cohort neutral while healthy and housed. No monthly RNG stream to save.
+static func family_stress(living:int,housing:int,wellbeing_sum:int,ill:int)->int:
+	if living<=0:return 0
+	var scale:=mini(20,floori(maxi(0,living-30)/8.0))
+	var crowding:=clampi(ceili(100.0*living/maxi(1,housing))-85,0,25)
+	var morale:=clampi(75-floori(float(wellbeing_sum)/living),0,35)
+	var sickness:=clampi(ceili(40.0*ill/living),0,20)
+	return mini(100,scale+crowding+morale+sickness)
+
+func _postpone(mother:String,father:String,month:String,stress:int)->bool:
+	return stress>0 and _roll([mother,father,month,"family_stress"],100)<stress
+
 func advance_day(day:int,states:Dictionary,stock_food:int,stock_water:int,housing_capacity:int)->Array[Dictionary]:
 	var births:Array[Dictionary]=[]
 	var living:=0
+	var wellbeing_sum:=0
+	var ill:=0
 	for id in states:
-		if _alive(states,id):living+=1
+		if _alive(states,id):
+			living+=1
+			wellbeing_sum+=int(states[id].wellbeing)
+			if int(states[id].get("illness_days",0))>0:ill+=1
+	var stress_index:=family_stress(living,housing_capacity,wellbeing_sum,ill)
 	# Finish any due pregnancies after today's actual survival outcome.
 	# Parent death or prolonged critical maternal distress ends the pending
 	# event without fabricating a newborn, otherwise the newborn arrives.
@@ -240,6 +259,7 @@ func advance_day(day:int,states:Dictionary,stock_food:int,stock_water:int,housin
 		if recent_parents.has(mother) or recent_parents.has(father):continue
 		var anticipated:=living+gestations.size()+1
 		if anticipated>MAX_LIVING or people.size()+gestations.size()>=MAX_LIFETIME or housing_capacity<anticipated or stock_food<anticipated*DESIRED_FOOD_DAYS or stock_water<anticipated*DESIRED_FOOD_DAYS:continue
+		if _postpone(mother,father,month,stress_index):continue
 		gestations[mother]={"father_id":father,"conception_day":day,"due_day":day+GESTATION_DAYS,"mother_willing":true,"father_willing":true}
 	return births
 

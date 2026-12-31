@@ -221,7 +221,7 @@ CORE = {
     "game/tests/verify_berry_cultivation_ui.gd": ("BERRY_CULTIVATION_UI ", 900),
     "tests/verify_local_basket_storage.gd": ("LOCAL BASKET QA checks=83 failures=0",300),
     "tests/verify_economy_overview.gd": ("ECONOMY_OVERVIEW checks=112 failures=0", 550),
-    "tests/verify_connected_route_planning.gd": ("CONNECTED_ROUTE_QA checks=48 failures=0",320),
+    "tests/verify_connected_route_planning.gd": ("CONNECTED_ROUTE_QA checks=50 failures=0",320),
     "tests/verify_compact_site_review.gd": ("COMPACT_SITE_REVIEW checks=64 failures=0",600),
     "game/tests/verify_seed_crop8_projection.gd": ("SEED_CROP8_PROJECTION ", 300),
     "game/tests/verify_seed_stock_revision8.gd": ("SEED_STOCK8_QA ", 900),

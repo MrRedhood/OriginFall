@@ -135,6 +135,7 @@ var owner
 var valid:=false
 var clock:=0
 var pending_day:=0
+var _legacy_queue:=false
 var remaining_crew:=0
 var crew_spent_today:=0
 var rows:Dictionary={}
@@ -433,16 +434,41 @@ func _advance_row(r:Dictionary,day:int)->void:
 			# existing harvest window; never publish only half a harvest.
 			if stock.commit_wheat_harvest(receipt,units,_straw_units(r)):_finish(r,day,false)
 		elif stock.can_credit_external(output,units,receipt) and stock.credit_external(output,units,receipt):_finish(r,day,false)
+# Only orders in force at dawn may take priority. An automatic order
+# issued during this pass must not move the save cursor behind another row.
+func _work_order(source:Dictionary,ids:Array,day:int,legacy:bool)->Array:
+	ids.sort()
+	if legacy or ids.size()<2:return ids
+	var deadlines:Dictionary={}
+	for id in ids:
+		var r:Dictionary=source[id]
+		if int(r.harvest_order_day)>=0 and int(r.harvest_order_day)<day:
+			deadlines[id]=_harvest_window(int(r.mature_day),CROPS[r.crop]).y
+	if not deadlines.is_empty():
+		ids.sort_custom(func(a,b):
+			var left:=int(deadlines.get(a,MAX_DAY+800))
+			var right:=int(deadlines.get(b,MAX_DAY+800))
+			return a<b if left==right else left<right)
+	return ids
+
+func _harvest_forecast(r:Dictionary,day:int,last_day:int)->Dictionary:
+	var tiles:=maxi(0,int(r.area)-int(r.harvest_work))
+	var shifts:=ceili(float(tiles)/HARVEST_TILES_PER_WORKER)
+	var days:=maxi(0,last_day-day)
+	return {"days_left":days,"worker_days":shifts,"daily_crew":ceili(float(shifts)/days) if days>0 else 0,
+		"too_late":shifts>days*MAX_FIELD_WORKERS,"awaiting_stock":tiles==0}
+
 func advance_budget(day:int,budget:int,workers_already_used:int=0,named_capacity:int=-1,techs:Array=[],era:String="")->Dictionary:
 	if not valid or budget<0 or day<0 or day>MAX_DAY or owner.current_day()!=day or owner.pending_work() or stock.is_tick_pending() or stock.clock!=day*24:return {"complete":false,"work":0}
 	if synchronized(day):return {"complete":true,"work":0}
 	if day!=clock+1:return {"complete":false,"work":0}
 	if pending_day==0:
 		pending_day=day
+		_legacy_queue=false
 		remaining_crew=mini(named_capacity,int(owner.workforce_snapshot().capacity)) if named_capacity>=0 else maxi(0,int(owner.workforce_snapshot().available)-maxi(0,workers_already_used))
 		crew_spent_today=0
 	elif pending_day!=day:return {"complete":false,"work":0}
-	var ids:=active.values();ids.sort();var work:=0
+	var ids:=_work_order(rows,active.values(),day,_legacy_queue);var work:=0
 	for id in ids:
 		var r:Dictionary=rows[id]
 		if int(r.checked_day)==day:continue
@@ -470,6 +496,8 @@ func _cycle_view(r:Dictionary,day:int)->Dictionary:
 	if int(r.mature_day)>=0:
 		var window:=_harvest_window(int(r.mature_day),crop)
 		out["harvest_start_day"]=window.x;out["harvest_end_day"]=window.y-1
+		if not _done(r) and day>=window.x and pending_day==0:
+			out["forecast"]=_harvest_forecast(r,day,window.y-1)
 	out.status="harvested" if int(r.harvest_day)>=0 else "expired" if int(r.expired_day)>=0 else "sowing" if int(r.sown_day)<0 else "growing" if int(r.mature_day)<0 else "harvesting" if int(r.harvest_order_day)>=0 else "ready" if day>=_harvest_window(int(r.mature_day),crop).x else "season_wait"
 	return out
 func view(day:int,techs:Array,era:String)->Dictionary:
@@ -537,6 +565,7 @@ func snapshot()->Dictionary:
 	for r in rows.values():
 		if _residue_enabled(r):
 			result.schema=RESIDUE_SCHEMA;result.policy=RESIDUE_POLICY;result["residue_legacy_cycles"]=residue_legacy_cycles;break
+	if pending_day!=0 and not _legacy_queue:result["queue"]="harvest_deadline_v1"
 	if not auto_harvest.is_empty():
 		result={"schema":AUTO_HARVEST_SCHEMA,"policy":AUTO_HARVEST_POLICY,"base":result,"auto_harvest":auto_harvest.duplicate(true)}
 	if not auto_sow.is_empty():
@@ -633,7 +662,9 @@ func restore(raw:Variant,day:int,production_data:Dictionary)->bool:
 	if not raw is Dictionary or not raw.get("rows") is Dictionary or raw.rows.size()>MAX_HISTORY:return false
 	var legacy:bool=raw.get("schema")==1
 	var residue:bool=raw.get("schema")==RESIDUE_SCHEMA
-	if raw.size()!=(7 if legacy else 9 if residue else 8) or raw.get("schema")!=(1 if legacy else RESIDUE_SCHEMA if residue else SCHEMA) or raw.get("policy")!=(LEGACY_POLICY if legacy else RESIDUE_POLICY if residue else POLICY):return false
+	var deadline_queue:bool=raw.has("queue")
+	if deadline_queue and (legacy or raw.queue!="harvest_deadline_v1" or raw.get("pending_day")==0):return false
+	if raw.size()-int(deadline_queue)!=(7 if legacy else 9 if residue else 8) or raw.get("schema")!=(1 if legacy else RESIDUE_SCHEMA if residue else SCHEMA) or raw.get("policy")!=(LEGACY_POLICY if legacy else RESIDUE_POLICY if residue else POLICY):return false
 	if not legacy and not _whole(raw.get("legacy_cycles"),0,raw.rows.size()):return false
 	var cutoff:int=raw.rows.size() if legacy else int(raw.legacy_cycles)
 	if residue and not _whole(raw.get("residue_legacy_cycles"),cutoff,raw.rows.size()-1):return false
@@ -692,13 +723,15 @@ func restore(raw:Variant,day:int,production_data:Dictionary)->bool:
 		for key in ["area","ordered_day","checked_day","sow_work","sown_day","growth_days","mature_day","harvest_order_day","harvest_work","harvest_day","expired_day","weather_streak","weather_damage_bp","weather_damage_day"]:row[key]=int(row[key])
 		new_rows[id]=row
 	if new_active.size()>MAX_ACTIVE or residue!=has_residue_cycle:return false
-	# During bounded daily work, processed cycle IDs must form a prefix of
+	# During bounded daily work, processed cycles must form a prefix of
 	# the day's active cycles. Rows that just ended still count in that prefix.
 	if pending!=0:
 		var unprocessed:=false
+		var dawn_ids:Array=[]
 		for r in new_rows.values():
-			if _done(r) and int(r.checked_day)<pending:continue
-			if int(r.checked_day)<pending:unprocessed=true
+			if not _done(r) or int(r.checked_day)==pending:dawn_ids.append(r.id)
+		for id in _work_order(new_rows,dawn_ids,pending,not deadline_queue):
+			if int(new_rows[id].checked_day)<pending:unprocessed=true
 			elif unprocessed:return false
 		if not unprocessed and (restored_sow.is_empty() or crew<=0):return false
 	for key in production_data.external:
@@ -709,5 +742,6 @@ func restore(raw:Variant,day:int,production_data:Dictionary)->bool:
 	for row in new_rows.values():
 		if int(row.harvest_day)>=0:_note_harvest(restored_harvests,str(row.field),str(row.crop),int(row.harvest_day))
 	_last_harvests=restored_harvests
+	_legacy_queue=pending!=0 and not deadline_queue
 	rows=new_rows;active=new_active;clock=restored_clock;pending_day=pending;remaining_crew=crew;crew_spent_today=spent;legacy_cycles=cutoff;residue_legacy_cycles=straw_cutoff;auto_harvest=restored_auto;auto_sow=restored_sow
 	return true

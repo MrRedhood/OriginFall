@@ -61,6 +61,7 @@ func run()->void:
 		check(hud._workforce_detail.scroll_active and hud._workforce_detail.text.contains("CURRENT WORK REQUESTS") and hud._workforce_detail.text.contains("EDUCATION"),"One scrollable report displays actual workforce and schools")
 		check(hud._workforce_detail.text.contains("Builder: 0 requested") and hud._workforce_detail.text.contains("Starter school: 0 campuses · 0 seats · 0 eligible learners"),"Displayed exact report values reflect actual empty starter construction/school")
 		check(hud._workforce_detail.text.contains("POPULATION & HOUSING") and hud._workforce_detail.text.contains("Housing: 0 usable places · 30 shortfall · 0 spare"),"Displayed actual housing shortage at both mobile sizes")
+		check(hud._workforce_detail.text.contains("Family stress %d/100"%expected.demographics.family_stress),"Family stress matches population report on mobile")
 		check(hud._workforce_detail.text.contains("30 adults (30 available)") and hud._workforce_detail.text.contains("July, Year 1: 0 births · 0 deaths") and hud._workforce_detail.text.contains("POPULATION CHANGES"),"Displayed actual age/worker and current monthly demographics")
 		for i in 3:hud._refresh_workforce()
 		check(int(roster_calls.while_report)==0,"Aggregate tab never calls full resident roster provider while it is active")

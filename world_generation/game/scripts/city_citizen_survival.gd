@@ -227,6 +227,7 @@ func population_planning_report(day:int)->Dictionary:
 		var month:=posmod(ordinal,12)
 		history.append({"year":year,"month":month,"name":CivilCalendar.MONTHS[month],"births":0,"deaths":0})
 	var ages:Dictionary={"infant":0,"young-child":0,"child":0,"adolescent":0,"adult":0,"elder":0}
+	var wellbeing_sum:=0;var ill_count:=0
 	var male:=0;var female:=0;var adults:=0;var available:=0;var sheltered:=0;var population:=0;var deaths:=0;var births:=0
 	# A single pass over bounded persistent identities. No names, family
 	# graphs, sorting, or all_residents() snapshots. Old events outside the
@@ -246,6 +247,8 @@ func population_planning_report(day:int)->Dictionary:
 			if died>=cutoff:_record_population_month(history,first_month,died,"deaths")
 			continue
 		population+=1
+		wellbeing_sum+=int(state.wellbeing)
+		if int(state.illness_days)>0:ill_count+=1
 		var age:int=families.age_days(str(id),day)
 		if age<0:return {}
 		ages[families._stage(age)]+=1
@@ -259,7 +262,7 @@ func population_planning_report(day:int)->Dictionary:
 	var capacity:=_housing_capacity()
 	return {"day":day,"population":population,"ages":ages,"male":male,"female":female,"minors":population-adults,"adults":adults,"available_adults":available,
 		"housing":{"capacity":capacity,"sheltered":sheltered,"not_sheltered":population-sheltered,"shortage":maxi(0,population-capacity),"spare":maxi(0,capacity-population),"radius_m":int(CAMP_RADIUS_M),"capacity_limit":Families.MAX_LIVING},
-		"lifetime_births":births,"lifetime_deaths":deaths,"month":history.back().duplicate(),"history":history}
+		"family_stress":Families.family_stress(population,capacity,wellbeing_sum,ill_count),"lifetime_births":births,"lifetime_deaths":deaths,"month":history.back().duplicate(),"history":history}
 
 func _record_population_month(history:Array[Dictionary],first_month:int,day:int,kind:String)->void:
 	var date:=CivilCalendar.date(day)

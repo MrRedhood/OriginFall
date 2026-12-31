@@ -78,6 +78,24 @@ func run()->void:
 	var partial:Dictionary=farms.advance_budget(first,1)
 	check(not partial.complete and partial.work==1 and farms.pending_day==first and farms.remaining_crew==0,"Bounded first field consumes exactly two available workers, no double allocation")
 	var snap:Dictionary=farms.snapshot()
+	var old_queue:=snap.duplicate(true)
+	old_queue.erase("queue")
+	var old_farms:=Farm.new(w,p,owner)
+	check(old_farms.restore(old_queue,first,p.snapshot()) and old_farms.snapshot()==old_queue,"Old pending saves preserve cycle order")
+	var invalid_queue:=snap.duplicate(true)
+	invalid_queue.queue="unknown"
+	check(not old_farms.restore(invalid_queue,first,p.snapshot()),"Unknown harvest queue rejected")
+	var orders:Dictionary={"a":{"harvest_order_day":-1},"b":{"harvest_order_day":1,"mature_day":1,"crop":"bread_wheat"},"c":{"harvest_order_day":1,"mature_day":1,"crop":"bread_wheat"},"d":{"harvest_order_day":2}}
+	check(farms._work_order(orders,orders.keys(),2,false)==["b","c","a","d"],"Harvest before sowing, stable ties and same-day orders wait")
+	check(farms._work_order(orders,orders.keys(),2,true)==["a","b","c","d"],"Legacy queue uses ID order")
+	orders.b.crop="cassava_stem_cutting"
+	check(farms._work_order(orders,orders.keys(),2,false)==["c","b","a","d"],"Seasonal deadline takes precedence over a longer year-round crop window")
+	var workload:Dictionary={"area":1801,"harvest_work":200}
+	check(farms._harvest_forecast(workload,10,12).too_late,"Two days cannot finish 17 shifts")
+	var plan:Dictionary=farms._harvest_forecast(workload,10,13)
+	check(plan.worker_days==17 and plan.daily_crew==6 and not plan.too_late,"Round partial shifts up after completed work")
+	workload.harvest_work=1801
+	check(farms._harvest_forecast(workload,10,11).awaiting_stock,"Finished labor waits for storage")
 	var restored=Farm.new(w,p,owner)
 	check(restored.restore(snap,first,p.snapshot()),"Mid-day farm cursor and crew allocation restore")
 	farms=restored
@@ -91,7 +109,7 @@ func run()->void:
 		var r:Dictionary=farms.rows[farms.active.get(general,farms._cycle_id(1))]
 		if int(r.mature_day)>=0 and Calendar.season_slot(day) in Farm.CROPS.bread_wheat.harvest:
 			panel.bind(func():return farms.view(day,["wood.basic"],"Neolithic"),func(cmd):return farms.sow(cmd.instance_id,cmd.crop_id,day,["wood.basic"],"Neolithic") if cmd.action=="farm_sow" else farms.harvest(cmd.instance_id,day))
-			check(not panel.harvest_button.disabled,"Completed seasonal crop enables actual harvest control")
+			check(panel.details.text.contains("worker-days") and not panel.harvest_button.disabled,"Completed seasonal crop enables actual harvest control")
 			panel.harvest_button.pressed.emit()
 			check(int(farms.rows[farms.active[general]].harvest_order_day)==day and panel.harvest_button.disabled,"Actual harvest UI signal orders work and disables repeat");break
 	check(p.available("bread_wheat")==1 and p.available("bread_wheat_straw")==0,"No crop outputs or straw before any completed harvest labor")

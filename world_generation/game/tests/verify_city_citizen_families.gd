@@ -66,6 +66,11 @@ func run()->void:
 	def_data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"));catalog=Catalog.new()
 	check(catalog.valid,"Actual stock catalog")
 	var a:=fixture(true)
+	check(Families.family_stress(0,0,0,0)==0 and Families.family_stress(30,40,2250,0)==0,"Healthy founding town with spare capacity has no stress")
+	check(Families.family_stress(30,30,2250,0)==15 and Families.family_stress(30,40,1950,3)==14,"Housing, wellbeing and illness contribute independently")
+	check(Families.family_stress(190,300,14250,0)==20 and Families.family_stress(256,0,0,256)==100,"Population pressure and total stress bounded")
+	var family=a.survival.families
+	check(not family._postpone("m","f","1",0) and family._postpone("m","f","1",100) and family._postpone("m","f","2",50)==family._postpone("m","f","2",50),"Seeded family timing respects stress limits")
 	var original:Array=a.camp.residents.duplicate(true)
 	var awaiting:Dictionary={}
 	var birth_day:=-1

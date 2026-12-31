@@ -685,6 +685,9 @@ func _refresh_staffing_report(state:Dictionary)->void:
 		lines.append("%d living residents sheltered last day · %d without recorded shelter"%[int(housing.sheltered),int(housing.not_sheltered)])
 		lines.append("Completed operational housing within %d km of camp; capacity counted up to %d residents."%[int(float(housing.radius_m)/1000.0),int(housing.capacity_limit)])
 		lines.append("%s, Year %d: %d births · %d deaths"%[str(month.name),int(month.year),int(month.births),int(month.deaths)])
+		if demographics.has("family_stress"):
+			lines.append("Family stress %d/100 · %d%% chance of delay at the next monthly review if conditions hold."%[demographics.family_stress,demographics.family_stress])
+			lines.append("More housing, better wellbeing and fewer illnesses ease stress as the town grows.")
 		lines.append("Lifetime recorded: %d births · %d deaths"%[int(demographics.lifetime_births),int(demographics.lifetime_deaths)])
 		lines.append("")
 	lines.append_array(["CURRENT WORK REQUESTS",
