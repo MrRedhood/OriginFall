@@ -12,7 +12,11 @@
 ## Active claims
 | AS task | Agent | Started IST | Exact base SHA | Exclusive repo-relative paths / scratch folder | State / next checkpoint |
 |---|---|---|---|---|---|
-| — | — | — | — | — | No Astra task claimed when this file was created |
+| AS-U01–11, AS-D01–05, AS-M03, AS-Q04–08/11/12 | Astra utilities | 23:25 IST | df0fef50092eb68cadf4e9e78bca077d39536caa | astra/utilities/ | Cloud work, plus astra/verification/, astra/incidents/ and handover |
+| AS-C01–06/09–11/13 | Astra districts | 23:25 IST | df0fef50092eb68cadf4e9e78bca077d39536caa | astra/districts/ | Isolated proposals |
+| AS-P01–13 | Astra people | 23:25 IST | df0fef50092eb68cadf4e9e78bca077d39536caa | astra/people/ | Isolated proposals |
+| AS-T01–08, AS-C07/08/12 | Astra trade | 23:25 IST | df0fef50092eb68cadf4e9e78bca077d39536caa | astra/trade/ | Isolated proposals |
+
 
 ## Required entry format (append immediately after EACH step)
 
@@ -33,3 +37,47 @@
 - **State:** queue and handover initialized. No Astra implementation claimed or started by creating these files.
 - **Scope:** transferred exclusive gameplay/runtime QA tasks (AS IDs) from old broad Antigravity work queue; removed them from active AG assignments, no overlap.
 - **Next agent:** read the queue and current main. Claim AS-U01 or AS-U03 for genuine live utility integration, or AS-C02 for actual growable paid zoning. On your cloud computer produce real focused tests and a patch for Dot's review. If a required asset/source task is Antigravity-owned, append an exact interface request and continue your own independent work.
+
+### 2026-12-31 23:16 IST — Astra cloud — AS-U03 / U01 / U09 / Q07 / Q11 — claimed
+- Base df0fef50092eb68cadf4e9e78bca077d39536caa, uncommitted. Exclusive astra/utilities/ and this handover. No shared edits. Dot review required for session, construction eligibility, utility and player controls. No AG overlap or asset requests.
+- Read both queues, handovers, continuity and sprint reports. GitHub jobs 53007437046 coding failed, complete-independent unresolved, 53008280603 unresolved, 53007437022 and all four 53007437028 jobs successful. No CI proof for this work.
+- Audited verify_city_sewer_network.gd and owners. Start by reproducing paid route test, then propose lifecycle and session wiring. Old saves must remain inert.
+
+### 2026-12-31 23:17 IST — Astra cloud — AS-U03/U01 baseline tested
+- Same base, uncommitted. Isolated HOME, sparse world_generation copy, Godot 4.8.stable.official.6b1d9928d --headless --import then --headless -s game/tests/verify_city_{sewer_network,renewable_grid}.gd individually. Sewer 84/84 day 8, 18 pipe units, 32 captured, 12 released, 8/6/6 retained. Grid clear 16 allocated of 24 potential, storm 4, disconnected 0. Controlled fixture supplies/crews, no live stock or phone claim. Next implement staged changes.
+
+### 2026-12-31 23:18 IST — Astra cloud — AS-U03/Q07 — implementing
+- Same base, isolated staging only. city_sewer_network.gd, independent_session.gd, city_playability.gd. Proposed one lifetime route, close intake then drain, retain paid receipt, settlement guard, exact shell eligibility and post-hygiene tick. No network in legacy snapshots. Grid baseline 76/76. Next test migration and paid lifecycle, add Plan actions. No shared changes.
+
+### 2026-12-31 23:18 IST — Astra cloud — AS-U03 — fix / Plan controls
+- First Godot run failed parsing native Object.disconnect collision. Renamed close_intake. Added reviewed Plan actions and stale-day guards in city_blueprint_panel.gd, updated city_utility_inspection.gd. At 2048 records pause service with buffers held rather than block calendar. Permanent retirement, no refunds. Patch still isolated. Retest next.
+
+### 2026-12-31 23:19 IST — Astra cloud — AS-U03/Q07 — test and fixture update
+- Same base. Godot headless verify_city_hygiene_session 11/11 and verify_city_utility_inspection 10/10. Sewer 83/84, stale literal prototype assertion. Updated fixture to require route survey and zero credits. Added drain/replay, real gate discovery, malformed session and no-op checks. No schema changes to unconnected saves.
+
+### 2026-12-31 23:20 IST — Astra cloud — AS-U03/Q07 — local tests passed, review pending
+- Same base, staged. Godot 4.8 --headless -s game/tests/verify_city_sewer_network.gd 107/107, day 8 retained 20 → zero day 13, no second debit. verify_city_hygiene_session.gd 17/17 including malformed and old full save. Actual gates BLD-007016 family_5_civic + masonry, PBL-000179 family_1_industry, PBL-000180 family_1_water. Reuse existing gates, Dot review age balance. Paid route fixture and normal session no-route migration are distinct, no late-era end-to-end claim. Historical hygiene has aggregate counts only. Next AS-U01/U09 controlled dispatch.
+
+### 2026-12-31 23:20 IST — Astra cloud — AS-U01/U09 — standalone implementation
+- Same base. city_transformer_dispatch.gd plus verify_city_renewable_grid.gd in scratch. Reuses Grid.read active nodes. One PBL-000181 transformer, direct BLD-000718 inputs, BLD-000139 and BLD-000928 loads, deterministic all-or-none runs, modeled line loss and 8-unit integral reserve (4/day). No separate battery asset or free inventory. Historical replay requires authentic daily inputs. No recipe, live grid or shared authority changed. Test next.
+
+### 2026-12-31 23:21 IST — Astra cloud — AS-U01/U09 — controlled dispatch tested
+- Godot 4.8 --headless -s game/tests/verify_city_renewable_grid.gd 85/85. Day 55 production 24 = 8 equipment + 3 loss + 4 retained + 9 curtailed. Day 56 repaired transformer, 4 stored + 4 storm = 5 lab + 3 loss. Duplicate, unknown, skipped, forged replay and research negatives. No powered recipe or session dispatch claim. Next run clean patch regression.
+
+### 2026-12-31 23:21 IST — Astra cloud — AS-Q07/Q11 — clean patch build
+- Same base. Added creation/status checks, require active history to match actual hygiene day including interrupted boundaries, prevent nonempty restore, test duplicated named visit. Generated astra/utilities/utility.patch and verify.sh. Running clean isolated staged patch against coding-ci sparse assets using bash astra/utilities/verify.sh. No adb, emulator or X display locally.
+
+### 2026-12-31 23:22 IST — Astra cloud — AS-U03 — scene dispatch audit and fix
+- Followed live panel callback to planet_preview.gd. Its paste-only allowlist would reject both new commands despite passing panel inspection. Added only install_sewer and disconnect_sewer through the same day/world guard. Initial clean regression predates this scene hunk. Recheck final scene and panel separately.
+
+### 2026-12-31 23:23 IST — Astra cloud — AS-Q11 — host runtime and display status
+- Clean import and rerun: sewer 109/109 (11s), grid 85/85 (9s), hygiene 17/17 (14s). Godot --headless --check-only -s planet_preview.gd. Isolated dummy Xorg could not open local sockets, X11/Wayland unavailable, no rendered proof. Added verify_city_utility_dispatch.gd exercising real Plan handler with workshop spy; check guards separately.
+
+### 2026-12-31 23:23 IST — Astra cloud — AS-U03/Q11 — scene test
+- Isolated Godot --headless -s game/tests/verify_city_utility_dispatch.gd 14/14 including stale day, map open, unsettled, unrelated action rejection. Plan inspection 10/10 (9s). Real scene allowlist, workshop spy only. git apply --check passed for 11 paths (+304/-29). Next review evidence and release proposal to Dot.
+
+### 2026-12-31 23:24 IST — Astra cloud — AS-Q11 — adjacent regression and final diff verification
+- Same base. verify_city_blueprint_planning.gd 1199/1199 in 55s, verify_city_blueprint_session.gd 21/21 in 15s. Host 130-site overlay sample median 30,530 µs, max 36,842 µs over five queries, not FPS. Fresh copy git apply --check --whitespace=error and cmp all 11 resulting files against tested staging passed. Added README for Dot. Remaining adjacent tests zoning and panel.
+
+### 2026-12-31 23:25 IST — Astra cloud — Parallel claims — 58 tasks, 00:00 IST cutoff
+- Base df0fef50092eb68cadf4e9e78bca077d39536caa. Aman requested parallel implementation before midnight. Exact ownership above. C04 also reserved to districts. Exclusive append-only lane timelines are part of this handover at astra/{people,districts,trade}/timeline.md. Integration by Dot only. QA verify_city_zoning 43/43 in 10s and verify_city_zoning_panel 16/16 in 24s, including actual scene placement, save and load. Adjacent clean run preceded scene allowlist change. Only tested scopes count.
