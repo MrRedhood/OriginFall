@@ -27,10 +27,11 @@ func run()->void:
 	if not census_geometry():quit(1);return
 	var w:=W.new();var e:=E.new();var s:=Session.new()
 	if not ck(w.configure_virtual(20261230,1500000,0,9) and e.initialize(w,Plants.new(w.world_seed),null,false),"Actual seeded V2 world"):quit(1);return
-	# Genuine previous compact-catalog writer through the unchanged V1
-	# scope, with the same V2 world policy and all existing owner definitions.
+	# Genuine current compact writer: the two additional admitted V1 paid
+	# aliases use the explicit authenticated alternate catalog below.
 	ProjectSettings.set_setting("application/config/v1_content_tier","v1")
-	if not ck(s.configure(w) and s.ensure_gathering(e) and s.definitions.records.size()==2364 and s.construction.catalog_fingerprint()==OLD_FINGERPRINT and s.construction.definition(Census.ID).is_empty(),"Exact prior catalog, compact V1 unchanged"):quit(1);return
+	if not ck(s.configure(w) and s.ensure_gathering(e) and s.definitions.records.size()==2366 and s.construction._predecessor_definition_ids(OLD_FINGERPRINT).size()==2364 and s.construction.definition(Census.ID).is_empty(),"Current compact V1 exact append and historical common prefix"):quit(1);return
+	var compact_fingerprint:String=s.construction.catalog_fingerprint()
 	var camp:=temperate_camp(w)
 	if not ck(not camp.is_empty() and s.found_camp(camp[0],camp[1]),"Actual original 30 founders"):quit(1);return
 	s.set_site_async_generation(false)
@@ -50,7 +51,7 @@ func run()->void:
 	ck(legacy.site_width_m==10 and legacy.site_depth_m==8 and Playability.building(legacy,s.catalog,s.construction).status=="reference_only" and not Notice.matches(legacy),"Historical undersized shell remains reference-only")
 	ck(Census.matches(d) and d.width_m==10.3 and d.depth_m==8.8 and d.site_width_m==12 and d.site_depth_m==10 and s.research.gates[Census.ID]==Census.GATE and Playability.building(d,s.catalog,s.construction).effects==["civic_population_information"],"Genuine exact larger paid census plan and old research family")
 	var first:Dictionary=checkpoint(w,s,e,camp)
-	first.construction.catalog_fingerprint=OLD_FINGERPRINT
+	first.construction.catalog_fingerprint=compact_fingerprint
 	ck(first==old,"Old full owner snapshot migrated without changing any old record except catalog prefix")
 	var tiles=preload("res://game/scripts/construction_tiles.gd")
 	ck(tiles.dimensions(d,0)==Vector2i(12,10) and tiles.dimensions(d,90)==Vector2i(10,12),"Exact rotated containing tiles")

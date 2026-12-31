@@ -199,12 +199,12 @@ static func developer_authored_picture(id:String)->Texture2D:
 	return texture if texture!=null and texture.get_size()==Vector2(128,128) else null
 
 static func v1_picture(id:String)->Texture2D:
-	if Glass.has(id):return picture(Glass.VISUAL) if Glass.enabled() else null
+	if Glass.has(id):return exterior(Exteriors.cell(Glass.VISUAL)) if Glass.enabled() else null
 	var exact:=developer_authored_picture(id)
 	if exact!=null:return exact
 	if Census.has(id):return v1_picture(Census.VISUAL)
 	if Grain.has(id):return icon("Stores")
-	if Reserve.has(id):return icon("Stores") if Reserve.enabled() else null
+	if Reserve.has(id):return exterior(Exteriors.cell(Reserve.VISUAL)) if Reserve.enabled() else null
 	if Segmented.has(id):return icon("Water") if Segmented.enabled() else null
 	if MetalWorks.has(id):return v1_picture(MetalWorks.visual_id(id))
 	if StarterMarket.has(id):return v1_picture(StarterMarket.VISUAL)
@@ -244,12 +244,12 @@ static func v1_picture(id:String)->Texture2D:
 	return region
 
 static func picture(id:String)->Texture2D:
-	if Glass.has(id):return picture(Glass.VISUAL) if Glass.enabled() else null
+	if Glass.has(id):return exterior(Exteriors.cell(Glass.VISUAL)) if Glass.enabled() else null
 	var exact:=developer_authored_picture(id)
 	if exact!=null:return exact
 	if Census.has(id):return picture(Census.VISUAL)
 	if Grain.has(id):return icon("Stores")
-	if Reserve.has(id):return icon("Stores") if Reserve.enabled() else null
+	if Reserve.has(id):return exterior(Exteriors.cell(Reserve.VISUAL)) if Reserve.enabled() else null
 	if Segmented.has(id):return icon("Water") if Segmented.enabled() else null
 	if MetalWorks.has(id):return picture(MetalWorks.visual_id(id))
 	if StarterMarket.has(id):return picture(StarterMarket.VISUAL)

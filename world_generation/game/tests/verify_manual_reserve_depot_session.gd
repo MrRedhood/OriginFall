@@ -77,10 +77,31 @@ func run()->void:
 	bad=saved.duplicate(true);bad.research.purchased[Reserve.GATE]=181
 	check(s.load_snapshot(bad).is_empty() and checkpoint()==saved,"Postdated research rejects entire save atomically")
 	var prior:Dictionary=s.definitions.duplicate(true)
-	check(prior.records[2366].id==Reserve.ID and 2366 in prior.compatible_prefix_counts,"Exact append-only reserve predecessor")
-	prior.records.resize(2366);prior.compatible_prefix_counts=prior.compatible_prefix_counts.filter(func(n):return int(n)<2366)
+	var compact_tier:bool=ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1"
+	var prefix:=2364 if compact_tier else 2366
+	check(prior.records[prefix].id==Reserve.ID and prefix in prior.compatible_prefix_counts,"Exact append-only reserve predecessor")
+	prior.records.resize(prefix);prior.compatible_prefix_counts=prior.compatible_prefix_counts.filter(func(n):return int(n)<prefix)
 	bad=saved.duplicate(true);bad.construction.catalog_fingerprint=JSON.stringify(prior).sha256_text()
-	check(s.load_snapshot(bad).is_empty() and checkpoint()==saved,"Old exact developer prefix cannot contain new alias")
+	check(s.load_snapshot(bad).is_empty() and checkpoint()==saved,"Old exact prefix cannot contain new alias")
+	if compact_tier:
+		# Actual paid V1 reserve owner with held stock migrates to a real
+		# developer reader through the exact reconstructed alternate.
+		ProjectSettings.set_setting("application/config/v1_content_tier","legacy")
+		var dev:=FixtureSession.new()
+		if not need(dev.configure(w) and dev.ensure_gathering(e),"Actual developer reader for paid compact reserve"):quit(1);return
+		var old_owner=s;var old_e=e;var migrated:Dictionary=dev.load_snapshot(saved)
+		if not need(not migrated.is_empty(),"Actual current V1 paid reserve with held lot restores in developer"):quit(1);return
+		s=dev;e=migrated.ecology
+		var current:=checkpoint();current.construction.catalog_fingerprint=saved.construction.catalog_fingerprint
+		check(current==saved and s.construction.local_cache_view(id,site.lat,site.lon,day).used==25,"Exact paid held-lot/worker/research state after cross-tier migration")
+		var admitted:Dictionary=s.construction._predecessor_definition_ids(saved.construction.catalog_fingerprint)
+		check(admitted.size()==2366 and admitted.has(Reserve.ID) and not admitted.has("BLD-930005") and not admitted.has("BLD-930009"),"Exact compact alternate authorizes only its own historical IDs")
+		var forged:=saved.duplicate(true)
+		for row in forged.construction.buildings:
+			if row.id==id:row.definition_id="BLD-930005"
+		check(s.load_snapshot(forged).is_empty(),"Developer-only definition cannot borrow exact compact fingerprint")
+		s=old_owner;e=old_e;dev.close_site_clearance()
+		ProjectSettings.set_setting("application/config/v1_content_tier","v1")
 	var r:Dictionary=s.command_local_cache({"api":1,"action":"cache_retrieve","instance_id":id,"lot_id":lot.receipt},site.lat,site.lon,day)
 	check(r.ok and s.production.available("rainwater")==before_deposit and not s.command_local_cache({"api":1,"action":"cache_retrieve","instance_id":id,"lot_id":lot.receipt},site.lat,site.lon,day).ok,"Exact returned stock after save, no duplicates")
 	print("MANUAL_RESERVE_DEPOT_SESSION_QA checks=",checks," failures=",failures," day=",day," residents=",s.living_population()," hash=",JSON.stringify(saved,"",true,true).sha256_text())

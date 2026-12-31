@@ -16,7 +16,7 @@ const WIDTH:=10.6
 const DEPTH:=10.072
 const SITE_WIDTH:=11.0
 const SITE_DEPTH:=11.0
-static func enabled()->bool:return ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="legacy"
+static func enabled()->bool:return ProjectSettings.get_setting("application/config/v1_content_tier","legacy") in ["legacy","v1"]
 static func has(id:String)->bool:return id==ID
 static func definition(id:String)->Dictionary:
 	if id!=ID:return {}
@@ -38,4 +38,4 @@ static func expand(base:Dictionary)->Dictionary:
 static func profile(id:String)->Dictionary:
 	var d:=definition(id)
 	if d.is_empty():return {}
-	return {"name":d.name,"category":"Stores","description":"Existing authored PBL-000159 exterior; fixed 11 × 11 tile reservation. New developer-only paid manual custody plan.","use":d.notes,"find":"Complete or repair the drained site and move within 160 m to access lots.","acquire":"Unlock existing Industrial Storage research; pay three material stages totaling 167 crew-hours. No OriginCoin construction fee.","status":"Operational manual exact-owned-lot storage. No auto-distribution, emergency response, clean-water creation or refrigeration.","era":d.era,"source":d.source,"visual_asset_id":VISUAL}
+	return {"name":d.name,"category":"Stores","description":"Existing authored PBL-000159 exterior; fixed 11 × 11 tile reservation. Separate paid manual custody plan in both active content tiers.","use":d.notes,"find":"Complete or repair the drained site and move within 160 m to access lots.","acquire":"Unlock existing Industrial Storage research; pay three material stages totaling 167 crew-hours. No OriginCoin construction fee.","status":"Operational manual exact-owned-lot storage. No auto-distribution, emergency response, clean-water creation or refrigeration.","era":d.era,"source":d.source,"visual_asset_id":VISUAL}

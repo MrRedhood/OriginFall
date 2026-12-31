@@ -43,6 +43,7 @@ const Grain=preload("res://game/scripts/city_grain_elevator.gd")
 const Segmented=preload("res://game/scripts/city_segmented_raw_tank.gd")
 const Glass=preload("res://game/scripts/city_glass_workshop.gd")
 const Reserve=preload("res://game/scripts/city_manual_reserve_depot.gd")
+const V1PaidAliases=preload("res://game/scripts/city_v1_paid_alias_catalog.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const Power=preload("res://game/scripts/city_commissioned_power.gd")
@@ -2587,7 +2588,9 @@ func _predecessor_definition_ids(fingerprint:String)->Dictionary:
 			for row in prior.records:allowed[row.id]=true
 			return allowed
 		prior_counts.append(count)
-	return {}
+	# Exact alternate current compact writer; normal prefix checks remain
+	# primary and the helper authorizes only its reconstructed known IDs.
+	return V1PaidAliases.developer_predecessor_ids(_catalog,fingerprint)
 
 # The session owns the service and stock; weak reference avoids a cycle.
 var _power_service:WeakRef

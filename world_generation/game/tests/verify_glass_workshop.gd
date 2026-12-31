@@ -24,9 +24,12 @@ func run()->void:
 	check(old.era=="Classical" and old.site_width_m==10 and old.site_depth_m==8 and s.research.gates[Glass.VISUAL]=="family_5_industry" and Playability.building(old,s.catalog,s.construction).status=="reference_only","Historical undersized Classical plan remains reference")
 	check(Playability.building(d,s.catalog,s.construction).effects==["manual_recipe"] and Playability.executable_recipes(d,s.catalog,s.construction)==[Glass.RECIPE],"Only exact existing paid manual pane capability")
 	var prior:Dictionary=s.definitions.duplicate(true)
-	prior.records.resize(2367);prior.compatible_prefix_counts=prior.compatible_prefix_counts.filter(func(n):return int(n)<2367)
+	var original_tier:Variant=ProjectSettings.get_setting("application/config/v1_content_tier","legacy")
+	var compact_tier:bool=original_tier=="v1"
+	var prefix:=2365 if compact_tier else 2367
+	prior.records.resize(prefix);prior.compatible_prefix_counts=prior.compatible_prefix_counts.filter(func(n):return int(n)<prefix)
 	var prior_sha:=JSON.stringify(prior).sha256_text()
-	check(s.definitions.records[2367].id==Glass.ID and s.construction._predecessor_definition_ids(prior_sha).size()==2367,"Exact append-only previous developer prefix")
+	check(s.definitions.records[prefix].id==Glass.ID and s.construction._predecessor_definition_ids(prior_sha).size()==prefix,"Exact append-only current-tier previous prefix")
 	print("GLASS_WORKSHOP_PRIOR ",prior_sha)
 	var path:="res://game/building_assets/"+Glass.PACK
 	check(FileAccess.get_sha256(path)==Glass.PACK_SHA256 and FileAccess.get_file_as_bytes(path).size()==Glass.PACK_BYTES,"Exact existing shared source pack bytes")
@@ -107,6 +110,23 @@ func run()->void:
 	if not need(not restored.is_empty(),"Actual full active job and construction readback"):quit(1);return
 	e=restored.ecology
 	check(checkpoint()==active,"Exact active stock/job/settlement/research replay")
+	if compact_tier:
+		ProjectSettings.set_setting("application/config/v1_content_tier","legacy")
+		var dev:=FixtureSession.new()
+		if not need(dev.configure(w) and dev.ensure_gathering(e),"Actual developer reader for paid compact glass"):quit(1);return
+		var old_owner=s;var old_e=e;var migrated:Dictionary=dev.load_snapshot(active)
+		if not need(not migrated.is_empty(),"Actual V1 active funded glass job restores in developer"):quit(1);return
+		s=dev;e=migrated.ecology
+		var current:=checkpoint();current.construction.catalog_fingerprint=active.construction.catalog_fingerprint
+		check(current==active and s.production.job(jid).station_instance==id,"Exact active funding/job/worker state after cross-tier migration")
+		var admitted:Dictionary=s.construction._predecessor_definition_ids(active.construction.catalog_fingerprint)
+		check(admitted.size()==2366 and admitted.has(Glass.ID) and not admitted.has("BLD-930005") and not admitted.has("BLD-930009"),"Exact compact alternate excludes developer-only IDs")
+		var forged:=active.duplicate(true)
+		for row in forged.construction.buildings:
+			if row.id==id:row.definition_id="BLD-930006"
+		check(s.load_snapshot(forged).is_empty(),"Developer-only plan cannot borrow exact compact fingerprint")
+		s=old_owner;e=old_e;dev.close_site_clearance()
+		ProjectSettings.set_setting("application/config/v1_content_tier","v1")
 	var bad:=active.duplicate(true)
 	for row in bad.construction.buildings:
 		if row.id==id:row.accepted_techs.erase("research."+Glass.GATE)
@@ -148,7 +168,9 @@ func run()->void:
 	check(profiles.related_blueprint_id(Glass.VISUAL,s.construction)==Glass.ID and profiles.inspect(Glass.VISUAL).gameplay_connection.kind=="reference","Original guide remains reference, separate exact related paid alias")
 	ProjectSettings.set_setting("application/config/v1_content_tier","v1")
 	var compact:=Session.new()
-	check(compact.configure(w) and compact.construction.definition(Glass.ID).is_empty() and Industry.recipe_ids(Glass.ID).is_empty() and profiles.related_blueprint_id(Glass.VISUAL,s.construction).is_empty(),"Compact excludes alias and stale operation")
-	ProjectSettings.set_setting("application/config/v1_content_tier","legacy")
+	check(compact.configure(w) and Glass.matches(compact.construction.definition(Glass.ID)) and Industry.recipe_ids(Glass.ID)==[Glass.RECIPE] and profiles.related_blueprint_id(Glass.VISUAL,s.construction)==Glass.ID,"Compact admits exact paid alias and canonical recipe")
+	ProjectSettings.set_setting("application/config/v1_content_tier","unknown")
+	check(not Glass.enabled() and Industry.recipe_ids(Glass.ID).is_empty() and profiles.related_blueprint_id(Glass.VISUAL,s.construction).is_empty(),"Unknown content tier denies exact alias")
+	ProjectSettings.set_setting("application/config/v1_content_tier",original_tier)
 	print("GLASS_WORKSHOP_QA checks=",checks," failures=",failures," day=",day," residents=",s.living_population()," panes=",s.production.available("glass_pane")," hash=",JSON.stringify(finished,"",true,true).sha256_text())
 	s.close_site_clearance();compact.close_site_clearance();await process_frame;quit(int(failures>0))

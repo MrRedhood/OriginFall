@@ -14,7 +14,7 @@ const RECIPE:="civilian_kiln_small_glass_pane"
 const ROLES:={"complete":"R1","near":"R0","far":"R2","construction":"R2","damaged":"R1"}
 const TRIANGLES:={"R0":352,"R1":168,"R2":96}
 const NOTES:="Paid manual small glass pane workshop only. The existing abstract Industrial hand-worked pane recipe consumes its original finite stock, fuel, labor and time. No separate annealing simulation, temperature engineering, float glass, automatic production, electricity or additional pottery/flux recipes."
-static func enabled()->bool:return ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="legacy"
+static func enabled()->bool:return ProjectSettings.get_setting("application/config/v1_content_tier","legacy") in ["legacy","v1"]
 static func has(id:String)->bool:return id==ID
 static func definition(id:String)->Dictionary:
 	if not has(id):return {}
@@ -42,4 +42,4 @@ static func expand(base:Dictionary)->Dictionary:
 static func profile(id:String)->Dictionary:
 	var d:=definition(id)
 	if d.is_empty():return {}
-	return {"name":d.name,"category":"Industry","description":"Original PBL-000137 industrial workshop exterior, 10.05 × 7.65 m ground envelope, 12 × 9 tiles reserved; original R0/R1/R2 meshes.","use":NOTES,"find":"Craft category; Industrial era, drained ground and actual construction clearance.","acquire":"Research Industrial Industry; pay the three material stages and 144 crew-hours; assign actual manual craftsmen and fund the exact existing pane recipe.","status":"Developer-only actual manual small-pane production using canonical recipe and finite inputs.","era":d.era,"source":d.source,"visual_asset_id":VISUAL}
+	return {"name":d.name,"category":"Industry","description":"Original PBL-000137 industrial workshop exterior, 10.05 × 7.65 m ground envelope, 12 × 9 tiles reserved; original R0/R1/R2 meshes.","use":NOTES,"find":"Craft category; Industrial era, drained ground and actual construction clearance.","acquire":"Research Industrial Industry; pay the three material stages and 144 crew-hours; assign actual manual craftsmen and fund the exact existing pane recipe.","status":"Actual manual small-pane production using canonical recipe and finite inputs in both active content tiers.","era":d.era,"source":d.source,"visual_asset_id":VISUAL}

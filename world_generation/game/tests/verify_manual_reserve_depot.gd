@@ -96,7 +96,9 @@ func run()->void:
 	presenter.queue_free();await process_frame
 	var old=ProjectSettings.get_setting("application/config/v1_content_tier","legacy")
 	ProjectSettings.set_setting("application/config/v1_content_tier","v1")
-	check(not Reserve.enabled() and not Reserve.matches(d) and Reserve.expand({"records":[]}).records.is_empty() and not Cache.supports(Reserve.ID) and Cache.capacity_for(Reserve.ID)==0 and Cache.lot_limit_for(Reserve.ID)==0 and Cache.label_for(Reserve.ID).is_empty() and not Reserve.eligible(stock,"rainwater"),"Compact V1 excludes alias and all direct support/custody access")
+	check(Reserve.enabled() and Reserve.matches(d) and Reserve.expand({"records":[]}).records.size()==1 and Cache.supports(Reserve.ID) and Cache.capacity_for(Reserve.ID)==250 and Cache.lot_limit_for(Reserve.ID)==25 and Reserve.eligible(stock,"rainwater"),"Compact V1 uses the same exact bounded custody authority")
+	ProjectSettings.set_setting("application/config/v1_content_tier","unknown")
+	check(not Reserve.enabled() and not Reserve.matches(d) and Reserve.expand({"records":[]}).records.is_empty() and not Cache.supports(Reserve.ID) and Cache.capacity_for(Reserve.ID)==0 and Cache.lot_limit_for(Reserve.ID)==0 and Cache.label_for(Reserve.ID).is_empty() and not Reserve.eligible(stock,"rainwater"),"Unknown content tier remains fail-closed")
 	ProjectSettings.set_setting("application/config/v1_content_tier",old)
 	print("MANUAL_RESERVE_DEPOT_QA checks=",tested," failures=",failed," exact_capacity=250 held=",owner.local_cache_view(site,0,0,today).used)
 	quit(1 if failed else 0)

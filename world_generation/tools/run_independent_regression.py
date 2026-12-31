@@ -197,6 +197,7 @@ CORE = {
     'game/tests/verify_manual_reserve_depot_session.gd': ('MANUAL_RESERVE_DEPOT_SESSION_QA ', 400),
     'game/tests/verify_manual_reserve_depot.gd': ('MANUAL_RESERVE_DEPOT_QA ', 300),
     'game/tests/verify_glass_workshop.gd': ('GLASS_WORKSHOP_QA ', 400),
+    'game/tests/verify_v1_paid_alias_admission.gd': ('V1_PAID_ALIAS_ADMISSION_QA ', 240),
     'game/tests/verify_segmented_raw_water_receiver.gd': ('SEGMENTED_RAW_RECEIVER_QA ', 300),
     'game/tests/verify_segmented_raw_receiver_session.gd': ('SEGMENTED_RAW_RECEIVER_SESSION_QA ', 400),
     'game/tests/verify_grain_elevator.gd': ('GRAIN_ELEVATOR_QA ', 300),
