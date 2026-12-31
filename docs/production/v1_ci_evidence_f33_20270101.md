@@ -9,3 +9,17 @@ Exact source `efed268de6fc0e0cf3205d9f8dd06f870e416f4c` (same gameplay tree as f
 - The previously failing orchard resource guide is clean (84/84); research clock387/387, build catalog refresh30/30, full actual compact virtual game entry319/319. Authenticated reports contain 201 distinct `verify_*.log` files; no SCRIPT ERROR, Parse Error or leading ERROR diagnostic in any. All workflow build stages passed including geometry, ETC2 import, real V1 gameplay and all ABI static APK checks.
 
 Authenticated build report ZIP 18366396177 SHA-256 `b4ff34bd18e74173d507242a2776a56fed19be22e9be01b8954b192c1846060e`. Exact V1 output artifact ZIP sizes: x86_64 207,384,143 bytes, ARMv7 208,367,248 bytes, ARM64 205,434,486 bytes. These are CI artifacts, **not release publication**. Physical 3 GB ARM device and real sustained FPS remain unverified.
+
+## Completed runtime matrix (04:40 IST)
+All four actual Android emulator runtime jobs also passed. Authenticated ZIPs: API24 18366775681 `556c5438f0a577479c917665d0aacc3f56d6a57ab6083da51eee11b70a6813a1`, API30 x86 18364574493 `9fea5c42287fbbe7566679aea7db946aa3c4fae0e0ba4fe29a4f11644056f0d7`, API30 ARMv7 18366860012 `7ecd268a559e57323ce3937ee5a2d28264fe0aee036365f3733a95c794bf7456`, API35 ARM64 18366456836 `e90172835bc1dca82a85575c765ace998b692e78f7e1a3f6dbc49b07f9a80e65`.
+
+| API/ABI | Execution | PSS snapshot KiB | Startup probe ms | Initial p95 process interval ms |
+|---|---|---:|---:|---:|
+|24 x86_64|native x86 emulator|479611|40342|184|
+|30 x86_64|native x86 emulator|621466|26327|77|
+|30 ARMv7|translated ARM emulator|680574|65751|87|
+|35 ARM64|translated ARM emulator|908451|50697|90|
+
+Each installed the actual compact APK, verified V1 citizen registry, exact 47 starter cards, 30 founders, 25 near chunks and 36 coarse sectors, and real 48px Stop Follow. API24 separately ran the non-player telemetry QA package in a 3,079,132 KiB emulator; 15-second samples at requested 1×/8×/120× advanced 1/2/2 actual game days, p95 process interval 223.839/178.527/299.514ms, 311/335/335 sampled max draw submissions and 175365/252486/255481 active-triangle peaks; measured sampled process PSS peak 440275KiB. Thermal and GPU physical measurements unavailable. Software-emulator cadence neither guarantees target physical FPS nor literal accelerated simulation progress.
+
+Exact runtime APK SHA-256 x86_64 `a21ed3886235df18ce5076c10173188985cf299434d699c8b8a2700a7e8ae0dc`, ARMv7 `43a856760db35c760a1e098e58c4d9b933fea793b00179bb3db85d58f7998c70`, ARM64 `0de90fd609e73a9febaf5aa216607fdb469000a27301735c8e098bbffd6ac943`.
