@@ -9,6 +9,7 @@ var crop_choices:OptionButton
 var details:Label
 var crop_details:Label
 var result_label:Label
+var fertilizer:OptionButton
 var sow_button:Button
 var harvest_button:Button
 var auto_harvest_button:Button
@@ -46,6 +47,8 @@ func _build_ui()->void:
 	details=_label("")
 	crop_choices=_picker();crop_choices.item_selected.connect(_select_crop)
 	crop_details=_label("")
+	fertilizer=OptionButton.new();fertilizer.name="FieldFertilizer";fertilizer.custom_minimum_size.y=48;fertilizer.fit_to_longest_item=false;add_child(fertilizer)
+	fertilizer.item_selected.connect(_show_dose)
 	sow_button=Button.new();sow_button.custom_minimum_size.y=44;sow_button.text="Order sowing";sow_button.pressed.connect(func():_act({"api":1,"action":"farm_sow","instance_id":selected_field,"crop_id":selected_crop}));add_child(sow_button)
 	harvest_button=Button.new();harvest_button.custom_minimum_size.y=44;harvest_button.text="Order harvest";harvest_button.pressed.connect(func():_act({"api":1,"action":"farm_harvest","instance_id":selected_field}));add_child(harvest_button)
 	auto_harvest_button=Button.new();auto_harvest_button.custom_minimum_size.y=48;auto_harvest_button.toggle_mode=true
@@ -110,6 +113,10 @@ func _select_field(index:int)->void:
 		if int(cycle.get("mature_day",-1))>=0:details.text+=" · mature day %d"%int(cycle.mature_day)
 		if cycle.has("harvest_start_day"):details.text+="\nHarvest window: days %d–%d"%[int(cycle.harvest_start_day),int(cycle.harvest_end_day)]
 		if int(cycle.get("weather_damage_bp",0))>0:details.text+="\nWeather loss: %.1f%% · expected %d of %d units"%[float(cycle.weather_damage_bp)/100.0,int(cycle.harvest_units),int(cycle.base_harvest_units)]
+		if cycle.has("weather_watch"):
+			var risk:Dictionary=cycle.weather_watch
+			details.text+="\n3-day warning · %s · %.1f%% of base yield at risk from day %d."%[risk.risk,float(risk.loss_bp)/100.0,risk.first_day]
+		if cycle.has("manure"):details.text+="\nFertilized · up to %d %s before weather losses"%[cycle.base_harvest_units,cycle.output_name]
 		if cycle.has("straw_harvest_units"):details.text+="\nExpected straw: %d of %d game units (weather-adjusted). Both outputs must fit stock capacity."%[int(cycle.straw_harvest_units),int(cycle.straw_base_units)]
 		if cycle.has("forecast"):
 			var plan:Dictionary=cycle.forecast
@@ -139,7 +146,13 @@ func _select_field(index:int)->void:
 		crop_choices.add_item(str(crop.name))
 		if crop.id==selected_crop:selection=i
 	crop_choices.select(selection);_select_crop(selection)
+func _show_dose(index:int)->void:
+	if crop_choices.selected<0 or crop_choices.selected>=crops.size():return
+	var crop:Dictionary=crops[crop_choices.selected]
+	sow_button.text="Order sowing • %d units"%int(crop.seed_units) if index<=0 else "Sow with manure · up to %d units"%(int(crop.harvest_units)+floori(int(crop.harvest_units)*0.2))
+
 func _select_crop(index:int)->void:
+	fertilizer.clear();fertilizer.hide()
 	if index<0 or index>=crops.size():
 		selected_crop="";sow_button.disabled=true;auto_sow_button.disabled=true;seed_reserve.editable=false;rotation_picker.disabled=true;crop_details.text="";return
 	var crop:Dictionary=crops[index];selected_crop=str(crop.id)
@@ -151,6 +164,13 @@ func _select_crop(index:int)->void:
 	sow_button.text="Order sowing • %d units"%int(crop.seed_units)
 	sow_button.disabled=not panel_ready or not bool(crop.get("sow_ready",false))
 	var field:Dictionary=fields[field_choices.selected] if field_choices.selected>=0 and field_choices.selected<fields.size() else {}
+	if field.get("kind","")=="general" and not sow_button.disabled and int(crop.harvest_units)>=5:
+		fertilizer.add_item("Manual sowing · no fertilizer")
+		for option in field.get("fertilizers",[]):
+			fertilizer.add_item("%d × %s (+20%%)"%[option.units,option.name])
+			fertilizer.set_item_metadata(fertilizer.item_count-1,option.id)
+		fertilizer.show()
+		if fertilizer.item_count==1:crop_details.text+="\nOptional boost needs one manure type, 1 unit per 10 tiles rounded up."
 	auto_sow_button.disabled=not panel_ready or not bool(field.get("auto_sow_can_enable",false)) or not bool(crop.get("auto_sow_allowed",false))
 	seed_reserve.editable=not auto_sow_button.disabled
 	rotation_picker.clear();rotation_picker.add_item("No rotation");rotation_picker.set_item_metadata(0,"")
@@ -172,6 +192,8 @@ func _save_auto_sow()->void:
 func _act(cmd:Dictionary)->void:
 	if not panel_ready or not dispatch.is_valid() or selected_field.is_empty():return
 	if cmd.action=="farm_sow" and (sow_button.disabled or selected_crop.is_empty()):return
+	if cmd.action=="farm_sow" and fertilizer.visible and fertilizer.selected>0:
+		cmd["manure"]=fertilizer.get_item_metadata(fertilizer.selected)
 	if cmd.action=="farm_harvest" and harvest_button.disabled:return
 	if cmd.action=="farm_auto_harvest" and auto_harvest_button.disabled:return
 	if cmd.action=="farm_auto_sow" and (auto_sow_button.disabled if bool(cmd.enabled) else stop_auto_sow_button.disabled):return

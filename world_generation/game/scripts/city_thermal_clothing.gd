@@ -72,11 +72,15 @@ func commit(draft:Dictionary)->void:
 	for row in draft.issues:_record(row)
 
 func view(day:int,adult_ids:Array[String])->Dictionary:
-	var winter:=0;var summer:=0
+	var winter:=0;var summer:=0;var cloaks_due:=0;var outfits_due:=0
 	for id in adult_ids:
-		if _active(id,WINTER,day):winter+=1
-		if _active(id,SUMMER,day):summer+=1
-	return {"enabled":enabled,"adults":adult_ids.size(),"winter_owned":winter,"summer_owned":summer,"winter_stock":_stock.available(WINTER),"summer_stock":_stock.available(SUMMER),"issued_today":count_on_day(day),"history_full":history.size()>=MAX_HISTORY}
+		if _active(id,WINTER,day):
+			winter+=1
+			if int(_equipped[id][WINTER])+DAYS[WINTER]<=day+30:cloaks_due+=1
+		if _active(id,SUMMER,day):
+			summer+=1
+			if int(_equipped[id][SUMMER])+DAYS[SUMMER]<=day+30:outfits_due+=1
+	return {"enabled":enabled,"adults":adult_ids.size(),"cloaks_due":cloaks_due,"outfits_due":outfits_due,"winter_owned":winter,"summer_owned":summer,"winter_stock":_stock.available(WINTER),"summer_stock":_stock.available(SUMMER),"issued_today":count_on_day(day),"history_full":history.size()>=MAX_HISTORY}
 
 func snapshot()->Dictionary:
 	if not enabled and history.is_empty():return {}

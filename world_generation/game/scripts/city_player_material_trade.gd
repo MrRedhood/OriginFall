@@ -37,6 +37,38 @@ var _haul
 var _used_arrival_sales:Dictionary={}
 var _stock_partner:Dictionary=INITIAL.duplicate()
 var _rows:Array[Dictionary]=[]
+# Derived from successful receipts only. All exchange locations share one partner.
+var _activity:Dictionary={}
+var _sales_days:=0
+var _last_sale:=-1
+const LEVEL_DAYS:=[0,2,5,10,20]
+
+static func standing(days:int)->int:
+	var level:=1
+	while level<LEVEL_DAYS.size() and days>=LEVEL_DAYS[level]:level+=1
+	return level
+
+static func discount(days:int,units:int)->int:
+	# Reduce the merchant markup only. Buying and reselling cannot mint money.
+	return floori(float(units*(standing(days)-1))/10.0)
+
+func _record(row:Dictionary)->void:
+	if row.kind=="sale" and int(row.day)!=_last_sale:
+		_sales_days+=1
+		_last_sale=int(row.day)
+	var totals:Dictionary=_activity.get(row.resource,{"sold":0,"bought":0,"earned":0,"spent":0})
+	var flow:="sold" if row.kind=="sale" else "bought"
+	var coins:="earned" if row.kind=="sale" else "spent"
+	totals[flow]+=int(row.units)
+	totals[coins]+=int(row.amount)
+	_activity[row.resource]=totals
+
+func _rebuild_activity()->void:
+	_activity.clear()
+	_sales_days=0
+	_last_sale=-1
+	for row in _rows:_record(row)
+
 
 func _init(world,stock,construction,money,haul=null)->void:
 	_world=world;_stock=stock;_construction=construction;_money=money;_haul=haul
@@ -94,14 +126,18 @@ func view(instance:String,lat:float,lon:float,day:int,techs:Array)->Dictionary:
 	for res in INITIAL:
 		var item:Dictionary=_stock.resource(res)
 		rows.append({"id":res,"name":str(item.get("name",res)),"category":str(item.get("category","")),"owned":int(_stock.available(res)),"merchant":int(_stock_partner[res]),"sell_price":price("sale",res),"buy_price":price("buy",res),"food":res in FOOD_GOODS,"player_sales_only":res in NEW_GOODS})
+		rows[-1]["activity"]=_activity.get(res,{}).duplicate()
 		if terminal:rows[-1]["arrival_sale_units"]=delivery_quantities.get(res,[])
-	return {"ok":bool(check.ok),"reason":str(check.reason),"instance_id":instance,"day":day,"serial":_rows.size()+1,"player_balance":int(_money.public_balance) if _money!=null else 0,"merchant_balance":int(_money.treasury) if _money!=null and _money.active() else 0,"rows":rows,"limit":MAX_UNITS,"history_full":_rows.size()>=MAX_ROWS,"scope":"One shared finite abstract merchant partner; no restock or new credits. Additional goods enter its stock only through player sales."+(" Retrieve warehouse-held lots into available stock before sale." if _construction.get_instance(instance).get("definition_id")==WAREHOUSE else "")+(" Exchange only on a real regional delivery day. Retrieve one matching whole delivered lot for each sale. No foreign caravan arrival is simulated." if terminal else "")}
+	var level:=standing(_sales_days)
+	return {"standing":level,"sales_days":_sales_days,"next_level_days":LEVEL_DAYS[level] if level<5 else 0,"ok":bool(check.ok),"reason":str(check.reason),"instance_id":instance,"day":day,"serial":_rows.size()+1,"player_balance":int(_money.public_balance) if _money!=null else 0,"merchant_balance":int(_money.treasury) if _money!=null and _money.active() else 0,"rows":rows,"limit":MAX_UNITS,"history_full":_rows.size()>=MAX_ROWS,"scope":"One shared finite abstract merchant partner; no restock or new credits. Additional goods enter its stock only through player sales."+(" Retrieve warehouse-held lots into available stock before sale." if _construction.get_instance(instance).get("definition_id")==WAREHOUSE else "")+(" Exchange only on a real regional delivery day. Retrieve one matching whole delivered lot for each sale. No foreign caravan arrival is simulated." if terminal else "")}
 
 func quote(instance:String,kind:String,resource:String,units:Variant,lat:float,lon:float,day:int,techs:Array)->Dictionary:
 	var v:=_site(instance,lat,lon,day,techs)
 	if not v.ok:return v
 	if kind not in ["sale","buy"] or not INITIAL.has(resource) or not whole(units,1,MAX_UNITS):return {"ok":false,"reason":"Select a supported good, direction and 1–24 whole stock units."}
 	var quantity:=int(units);var amount:=price(kind,resource)*quantity;var serial:=_rows.size()+1
+	var saving:=discount(_sales_days,quantity) if kind=="buy" else 0
+	amount-=saving
 	var terminal:bool=_construction.get_instance(instance).get("definition_id")==TERMINAL
 	var arrival:=_arrival(instance,day,kind,resource,quantity) if terminal else ""
 	if terminal and arrival.is_empty():return {"ok":false,"reason":"Retrieve one matching unused whole regional delivery lot before selling at this terminal."}
@@ -111,14 +147,18 @@ func quote(instance:String,kind:String,resource:String,units:Variant,lat:float,l
 	if not _stock.can_trade_material(kind,resource,quantity,serial,day,instance,arrival):return {"ok":false,"reason":"Insufficient owned available stock, stock capacity, or receipt headroom."}
 	if not _money.trade_can_transfer(kind,amount,day,serial):return {"ok":false,"reason":"Insufficient finite buyer credits or money receipt headroom."}
 	var q:Dictionary={"ok":true,"reason":"Confirm this exact finite trade.","instance_id":instance,"kind":kind,"resource":resource,"units":quantity,"amount":amount,"unit_price":price(kind,resource),"serial":serial,"day":day}
+	if saving>0:q["saving"]=saving
 	if terminal:q["arrival"]=arrival
 	if kind=="sale" and resource in FOOD_GOODS:q["warning"]="Selling available food reduces settlement rations. Keep enough for residents."
 	return q
 
 func commit(raw:Dictionary,lat:float,lon:float,day:int,techs:Array)->Dictionary:
-	if raw.size()!=(10 if raw.has("arrival") else 9) or (raw.has("arrival") and not raw.arrival is String) or raw.get("api")!=1 or raw.get("action")!="confirm_material_trade" or not raw.get("instance_id") is String or not raw.get("kind") is String or not raw.get("resource") is String or not whole(raw.get("units"),1,MAX_UNITS) or not whole(raw.get("day"),day,day) or not whole(raw.get("serial"),1,MAX_ROWS) or not whole(raw.get("amount"),1,MAX_UNITS*MAX_UNIT_PRICE):return {"ok":false,"reason":"Invalid confirmed trade."}
+	if raw.has("keep") and (raw.get("kind")!="sale" or not whole(raw.keep,0,1000000000)):return {"ok":false,"reason":"Invalid sale reserve."}
+	if raw.size()-int(raw.has("keep"))!=(10 if raw.has("arrival") else 9) or (raw.has("arrival") and not raw.arrival is String) or raw.get("api")!=1 or raw.get("action")!="confirm_material_trade" or not raw.get("instance_id") is String or not raw.get("kind") is String or not raw.get("resource") is String or not whole(raw.get("units"),1,MAX_UNITS) or not whole(raw.get("day"),day,day) or not whole(raw.get("serial"),1,MAX_ROWS) or not whole(raw.get("amount"),1,MAX_UNITS*MAX_UNIT_PRICE):return {"ok":false,"reason":"Invalid confirmed trade."}
 	var q:=quote(raw.instance_id,raw.kind,raw.resource,raw.units,lat,lon,day,techs)
 	if not q.ok:return q
+	if raw.has("keep") and _stock.available(q.resource)-int(q.units)<int(raw.keep):
+		return {"ok":false,"reason":"Sale would breach the protected stock amount."}
 	if int(raw.serial)!=int(q.serial) or int(raw.amount)!=int(q.amount) or raw.get("arrival","")!=q.get("arrival","") or raw.has("arrival")!=q.has("arrival"):return {"ok":false,"reason":"Trade quote changed. Review a new quote."}
 	# No user callback, wait, or concurrent owner write occurs between the
 	# two validated commits. The stock owner can unwind only this fresh
@@ -133,6 +173,7 @@ func commit(raw:Dictionary,lat:float,lon:float,day:int,techs:Array)->Dictionary:
 		row["arrival"]=q.arrival
 		if q.kind=="sale":_used_arrival_sales[q.arrival]=true
 	_rows.append(row)
+	_record(row)
 	return {"ok":true,"reason":"%s %d %s · %d OriginCoin"%["Sold" if q.kind=="sale" else "Purchased",q.units,str(_stock.resource(q.resource).get("name",q.resource)),q.amount],"trade":row.duplicate(true)}
 
 func snapshot()->Dictionary:return {} if _rows.is_empty() else {"schema":3 if _rows.any(func(row):return row.resource in NEW_GOODS) else 2 if _rows.any(func(row):return row.has("arrival")) else 1,"rows":_rows.duplicate(true)}
@@ -162,9 +203,10 @@ func restore(raw:Variant,day:int,production:Dictionary)->bool:
 	var money_rows:Dictionary=_money.trade_receipts() if _money!=null and _money.has_method("trade_receipts") else {}
 	if raw==null or raw=={}:
 		if not money_rows.is_empty():return false
-		_rows=[];_used_arrival_sales.clear();_stock_partner=INITIAL.duplicate();return true
+		_rows=[];_rebuild_activity();_used_arrival_sales.clear();_stock_partner=INITIAL.duplicate();return true
 	if not raw is Dictionary or raw.size()!=2 or not whole(raw.get("schema"),1,3) or not raw.get("rows") is Array or raw.rows.is_empty() or raw.rows.size()>MAX_ROWS or money_rows.size()!=raw.rows.size() or _money==null or not _money.active():return false
 	var rows:Array[Dictionary]=[];var partner:=INITIAL.duplicate();var proofs:Dictionary={};var last_day:=-1
+	var sale_days:=0;var prior_sale:=-1;var discounted:=false
 	var restored_sales:Dictionary={};var any_arrival:=false;var any_new:=false
 	for i in raw.rows.size():
 		var r:Variant=raw.rows[i];var serial:int=i+1
@@ -173,6 +215,14 @@ func restore(raw:Variant,day:int,production:Dictionary)->bool:
 			if int(raw.schema)!=3:return false
 			any_new=true
 		var quantity:=int(r.units);var when:=int(r.day);var amount:=price(str(r.kind),str(r.resource))*quantity
+		if r.kind=="sale" and when!=prior_sale:
+			prior_sale=when
+			sale_days+=1
+		if r.kind=="buy":
+			# Historical saves charged full price. After the first rebate the
+			# entire remainder must follow the deterministic discounted tariff.
+			if int(r.amount)!=amount:discounted=true
+			if discounted:amount-=discount(sale_days,quantity)
 		if amount!=int(r.amount) or not _paid_site(r.instance_id,when,production,proofs):return false
 		var coin:Variant=money_rows.get(str(serial),null)
 		if not coin is Dictionary or coin.size()!=3 or coin.get("kind")!=r.kind or not whole(coin.get("amount"),amount,amount) or not whole(coin.get("day"),when,when):return false
@@ -196,7 +246,7 @@ func restore(raw:Variant,day:int,production:Dictionary)->bool:
 		last_day=when
 	var expected_schema:=3 if any_new else 2 if any_arrival else 1
 	if int(raw.schema)!=expected_schema:return false
-	_rows=rows;_stock_partner=partner;_used_arrival_sales=restored_sales
+	_rows=rows;_rebuild_activity();_stock_partner=partner;_used_arrival_sales=restored_sales
 	return true
 
 func validate_research(research)->bool:

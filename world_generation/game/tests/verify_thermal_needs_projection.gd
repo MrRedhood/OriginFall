@@ -32,17 +32,21 @@ func fixture(live:int,lifetime:int)->Dictionary:
 	for n in mini(males.size(),females.size()):city.families.pairs[females[n]]={"father_id":males[n],"status":"married","married_day":0}
 	return a
 
-# Exact old call path copied before replacing it. Assert the entire output,
+# Reference roster path with independent future activity checks,
 # including stock, enabled, issue count and history-full flags.
 func baseline(city)->Dictionary:
 	var gear=city.thermal.clothing;var day:int=city.last_day
-	var winter:=0;var summer:=0;var adults:=0
+	var winter:=0;var summer:=0;var adults:=0;var cloaks_due:=0;var outfits_due:=0
 	for p in city.living_residents():
 		if not p.alive or day-int(p.birth_day)<18*365:continue
 		adults+=1
-		if gear._active(str(p.entity_id),Gear.WINTER,day):winter+=1
-		if gear._active(str(p.entity_id),Gear.SUMMER,day):summer+=1
-	return {"enabled":gear.enabled,"adults":adults,"winter_owned":winter,"summer_owned":summer,"winter_stock":city._stock.available(Gear.WINTER),"summer_stock":city._stock.available(Gear.SUMMER),"issued_today":gear.count_on_day(day),"history_full":gear.history.size()>=Gear.MAX_HISTORY}
+		if gear._active(str(p.entity_id),Gear.WINTER,day):
+			winter+=1
+			if not gear._active(str(p.entity_id),Gear.WINTER,day+30):cloaks_due+=1
+		if gear._active(str(p.entity_id),Gear.SUMMER,day):
+			summer+=1
+			if not gear._active(str(p.entity_id),Gear.SUMMER,day+30):outfits_due+=1
+	return {"enabled":gear.enabled,"adults":adults,"cloaks_due":cloaks_due,"outfits_due":outfits_due,"winter_owned":winter,"summer_owned":summer,"winter_stock":city._stock.available(Gear.WINTER),"summer_stock":city._stock.available(Gear.SUMMER),"issued_today":gear.count_on_day(day),"history_full":gear.history.size()>=Gear.MAX_HISTORY}
 
 func state(a:Dictionary)->String:
 	return JSON.stringify([a.survival.snapshot(),a.stock.snapshot(),a.owner.snapshot()],"",true,true).sha256_text()

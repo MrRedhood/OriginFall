@@ -38,7 +38,7 @@ func run()->void:
 		var b:Dictionary=leisure.benefits()
 		var counts:Dictionary={}
 		for r in leisure.view().visits_today:
-			check(r.entity_id not in occupied and r.entity_id not in patients and b[r.entity_id]==Variants.leisure_relief(r.definition_id),"No duplicate work or care")
+			check(r.entity_id not in occupied and r.entity_id not in patients and b[r.entity_id]==Variants.leisure_relief(r.definition_id)+int(day>=31 and day<=33),"No duplicate work or care")
 			counts[r.station]=int(counts.get(r.station,0))+1
 			check(int(counts[r.station])<=int(a.owner.definition(r.definition_id).capacity),"Venue seat bound")
 			check(a.owner.is_operational(r.station) and day>20,"Actual unlocked operational site")

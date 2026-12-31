@@ -7,7 +7,7 @@ class StressClimate extends Climate:
 class StressWorld extends FieldWorld:
 	func _init()->void:environment=StressClimate.new()
 
-func fixture()->Dictionary:
+func fixture(enriched:bool=false)->Dictionary:
 	var w:=StressWorld.new();var p=Production.new(catalog)
 	var start:=240
 	check(prod_advance(p,start*24,10000),"Initialized spring stock clock")
@@ -18,8 +18,21 @@ func fixture()->Dictionary:
 	check(advance(owner,day,1000,true) and owner.is_operational(field),"Actual operational farm")
 	var farms:=Farm.new(w,p,owner)
 	check(p.credit_external("bread_wheat",800,"fixture:weather:wheat"),"Finite seed supply")
-	var sow:Dictionary=farms.sow(field,"bread_wheat",day,["wood.basic"],"Neolithic")
-	check(sow.ok and p.available("bread_wheat")==400,"Exact committed 400 seed units")
+	if enriched:
+		check(p.credit_external("cattle_manure",39,"fixture:manure"),"Finite manure stock")
+		check(not farms.sow(field,"bread_wheat",day,["wood.basic"],"Neolithic","cattle_manure").ok and p.available("bread_wheat")==800 and p.available("cattle_manure")==39,"Insufficient dose leaves both stocks unchanged")
+		check(p.credit_external("cattle_manure",1,"fixture:manure:last"),"Complete dose")
+		var panel:=FarmPanel.new();root.add_child(panel)
+		panel.bind(func():return farms.view(day,["wood.basic"],"Neolithic"),func(cmd):return farms.sow(field,cmd.crop_id,day,["wood.basic"],"Neolithic",cmd.get("manure","")))
+		for i in panel.crops.size():
+			if panel.crops[i].id=="bread_wheat":panel.crop_choices.select(i);panel.crop_choices.item_selected.emit(i);break
+		check(panel.fertilizer.item_count==2 and panel.fertilizer.get_item_metadata(1)=="cattle_manure","Manual field selector offers actual owned dose")
+		panel.fertilizer.select(1);panel.fertilizer.item_selected.emit(1);panel.sow_button.pressed.emit()
+		check(p.available("cattle_manure")==0 and farms.active.has(field),"Field command consumes manure once")
+		panel.queue_free()
+	else:
+		check(farms.sow(field,"bread_wheat",day,["wood.basic"],"Neolithic").ok,"Ordinary field order")
+	check(p.available("bread_wheat")==400,"Exact committed 400 seed units")
 	day+=1;check(_day(owner,farms,day,128),"Actual paid sowing work")
 	var row:Dictionary=farms.rows.get(farms._cycle_id(1),{})
 	check(int(row.sown_day)==day,"Full sowing completed with actual eight workers")
@@ -84,5 +97,27 @@ func run()->void:
 		if not _day(b.owner,b.farms,next_day,128):check(false,"Advance to next legal sow season");quit(1);return
 	check(b.farms.sow(b.field,"bread_wheat",next_day,["wood.basic"],"Neolithic").ok,"New real crop after migration")
 	check(b.farms._weather_risk_enabled(b.farms.rows[b.farms._cycle_id(2)]) and not b.farms._weather_risk_enabled(b.farms.rows[id]) and b.farms._residue_enabled(b.farms.rows[b.farms._cycle_id(2)]) and not b.farms._residue_enabled(b.farms.rows[id]),"Only pre-upgrade rows are yield and residue grandfathered")
+	var c:=fixture(true)
+	var now:int=c.day
+	var before_watch:Dictionary=c.farms.snapshot()
+	var warning:Dictionary=c.farms.view(now,["wood.basic"],"Neolithic").fields[0].cycle.get("weather_watch",{})
+	check(warning.get("first_day")==now+3 and warning.get("loss_bp")==200 and warning.get("risk")=="drought","Forecast follows three actual future severe days")
+	check(c.farms.report_since(now-1).any(func(ev):return ev.key.begins_with("farm:watch:")) and c.farms.report_since(now).is_empty() and before_watch==c.farms.snapshot(),"Read-only early warning and journal cursor")
+	c.world.environment.stress_end-=10
+	check(c.farms.report_since(now-1).is_empty(),"Two-day weather interruption triggers no loss warning")
+	c.world.environment.stress_end+=10
+	var reused:=Farm.new(c.world,c.stock,c.owner)
+	check(reused.restore(c.farms.snapshot(),now,c.stock.snapshot()),"Fertilized crop restores with matching paid inputs")
+	var fake:Dictionary=c.stock.snapshot().duplicate(true)
+	fake.reservations[c.farms._seed_receipt(id)].requirements.cattle_manure=39
+	check(not reused.restore(c.farms.snapshot(),now,fake),"Underpaid fertilizer receipt rejected")
+	for n in 365:
+		now+=1
+		if not _day(c.owner,reused,now,1):check(false,"Advance enriched crop");quit(1);return
+		if reused.active.is_empty():break
+		if int(reused.rows[id].mature_day)>=0 and int(reused.rows[id].harvest_order_day)<0:reused.harvest(c.field,now)
+	print("ENRICHED grain=",reused.harvested_units(id)," straw=",reused.harvested_straw_units(id))
+	check(reused.harvested_units(id)==1152 and reused.harvested_straw_units(id)==320 and c.stock.audit().valid,"Manure boosts grain before drought without multiplying straw")
+	check(c.farms.restore(reused.snapshot(),now,c.stock.snapshot()),"Final paid harvest and co-product reconcile")
 	print("CROP_WEATHER_METRICS actual_harvest=",a.farms.harvested_units(id)," legacy_harvest=1200 loss=240 damage_bp=2000 saved_day=",saved_day," harvest_day=",day," warnings=",warning_count," current_sha256=",current_hash," legacy_sha256=",base_hash)
 	print("CITY_CROP_WEATHER_QA checks=",tested," failures=",failed);quit(1 if failed else 0)

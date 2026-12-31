@@ -602,7 +602,8 @@ func _research_day(day:int)->void:
 					for staff in civic.staff_assignments():occupied.append(str(staff.entity_id))
 				var visit:Dictionary=leisure.advance_day(day,survival,current_techs(),current_era(),occupied,benefits.keys())
 				if not visit.ok:last_error=str(visit.reason);return
-			for id in leisure.benefits():benefits[id]=maxi(int(benefits.get(id,0)),int(leisure.benefits()[id]))
+			var relief:Dictionary=leisure.benefits()
+			for id in relief:benefits[id]=maxi(int(benefits.get(id,0)),int(relief[id]))
 		# Actual completed sanitation visits and positive OriginCoin tax
 		# payments, not mere facility ownership or a nominal tax setting.
 		var washed:Array=hygiene.washed_ids() if hygiene!=null else []
@@ -1419,7 +1420,8 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 			return farms.set_auto_sow(raw.instance_id,raw.enabled,str(raw.get("crop_id","")),raw.get("retain_units",0),expected_day,current_techs(),current_era(),str(raw.get("alternate_crop_id","")))
 		if raw.action=="farm_sow":
 			if not raw.get("crop_id") is String:return {"ok":false,"reason":"Select a crop"}
-			return farms.sow(raw.instance_id,raw.crop_id,expected_day,current_techs(),current_era())
+			if raw.has("manure") and (not raw.manure is String or raw.manure.is_empty()):return {"ok":false,"reason":"Select a manure type"}
+			return farms.sow(raw.instance_id,raw.crop_id,expected_day,current_techs(),current_era(),raw.get("manure",""))
 		return farms.harvest(raw.instance_id,expected_day)
 	if raw.get("action")=="research_unlock":
 		if research==null or camp==null or not raw.get("research_id") is String:return {"ok":false,"reason":"Research unavailable"}

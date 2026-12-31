@@ -92,9 +92,18 @@ func run()->void:
 	if not ck(select_resource(desk._resource,"oak_log"),"Actual UI selects the exact available material"):quit(1);return
 	desk._units.value=10
 	var logs:int=s.production.available("oak_log")
+	desk._keep.value=logs-9
+	desk.quote_button.pressed.emit()
+	ck(desk.confirm_button.disabled and checkpoint(w,s,e,camp)==original,"Mobile reserve prevents excessive sale")
+	desk._keep.value=logs-10
 	desk.quote_button.pressed.emit()
 	if not ck(not desk.confirm_button.disabled and desk._quote.amount==30 and checkpoint(w,s,e,camp)==original,"Read-only actual sale quote, explicit confirm required"):quit(1);return
 	var old_quote:Dictionary=desk._quote.duplicate(true)
+	var blocked:=trade_command(old_quote)
+	blocked.keep=logs-9
+	ck(not s.command_material_trade(blocked,trade_site.lat,trade_site.lon,day).ok and checkpoint(w,s,e,camp)==original,"Live stock rechecked before transfer")
+	blocked.keep=-1
+	ck(not s.command_material_trade(blocked,trade_site.lat,trade_site.lon,day).ok,"Negative stock floor rejected")
 	desk.confirm_button.pressed.emit()
 	if not ck(s.money.public_balance==30 and s.money.treasury==11970 and s.production.available("oak_log")==logs-10 and s.production.reservation(Trade.receipt("sale",1,trade_site.id)).requirements=={"oak_log":10},"Actual UI sale: ten owned logs move to partner and exactly 30 credits transfer to player"):quit(1);return
 	var saved_sale:=checkpoint(w,s,e,camp)
@@ -148,5 +157,19 @@ func run()->void:
 	if not ck(day_to(e,s,day+1) and s.money.public_balance==10 and s.money.treasury==11990 and s.money.trade_receipts().size()==2,"No automatic player credit or merchant restock on next completed day"):quit(1);return
 	var after_day:Dictionary=s.material_trade_view(trade_site.id,trade_site.lat,trade_site.lon,day+1)
 	ck(after_day.rows.filter(func(r):return r.id=="alluvial_clay")[0].merchant==20,"Same finite partner after elapsed day")
+	ck(after_day.sales_days==1 and after_day.standing==1,"One selling day survives reload and time advancement")
+	for count in [4,6]:
+		var sale:Dictionary=s.material_trade_quote(trade_site.id,"sale","alluvial_clay",count,trade_site.lat,trade_site.lon,day+1)
+		if not ck(sale.ok and s.command_material_trade(trade_command(sale),trade_site.lat,trade_site.lon,day+1).ok,"Second selling day with two lots"):quit(1);return
+	var rep:Dictionary=s.material_trade_view(second_site.id,second_site.lat,second_site.lon,day+1)
+	ck(rep.sales_days==2 and rep.standing==2 and rep.next_level_days==5,"Same-day splits cannot inflate shared standing")
+	var flow:Dictionary=rep.rows.filter(func(r):return r.id=="alluvial_clay")[0].activity
+	ck(flow=={"sold":10,"bought":10,"earned":10,"spent":20},"Per-resource history tracks both flows and actual coin")
+	var buy:Dictionary=s.material_trade_quote(trade_site.id,"buy","alluvial_clay",10,trade_site.lat,trade_site.lon,day+1)
+	if not ck(buy.ok and buy.amount==19 and buy.saving==1 and s.command_material_trade(trade_command(buy),trade_site.lat,trade_site.lon,day+1).ok,"Earned discount affects actual payment"):quit(1);return
+	var discounted:=checkpoint(w,s,e,camp)
+	var loaded:=s.load_snapshot(discounted)
+	ck(not loaded.is_empty() and s.money.public_balance==1 and s.money.treasury==11999 and s.money.audit().valid and s.production.audit().valid and checkpoint(w,s,loaded.ecology,camp)==discounted,"Discount and conserved stock survive save reload")
+	ck(Trade.standing(20)==5 and Trade.discount(20,24)==9 and Trade.discount(20,1)==0,"Highest tariff preserves merchant margin")
 	print("PLAYER_MATERIAL_TRADE_QA checks=",checks," failures=",failures," day=",day," sold_logs=10 bought_clay=10 player_before=0 player_after=10 merchant_after=11990 state_sha256=",h)
 	s.close_site_clearance();quit(1 if failures else 0)

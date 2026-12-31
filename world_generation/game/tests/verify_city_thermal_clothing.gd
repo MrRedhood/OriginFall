@@ -119,6 +119,14 @@ func run()->void:
 	check(a.survival.thermal.clothing.choose("fixture-child",hotday,30.0,false,draft).is_empty() and draft.issues.is_empty(),"Minor admission rejected without stock mutation")
 	check(a.survival.thermal.clothing.worn(warm_id,cold_day+364,12.0,true)==Gear.WINTER and a.survival.thermal.clothing.worn(warm_id,cold_day+365,12.0,true).is_empty(),"Exact documented winter service interval; no immortal heat kit")
 	check(a.survival.thermal.clothing.worn(cool_id,hotday+179,30.0,true)==Gear.SUMMER and a.survival.thermal.clothing.worn(cool_id,hotday+180,30.0,true).is_empty(),"Exact documented summer service interval")
+	var wearers:Array[String]=[warm_id]
+	var gear=a.survival.thermal.clothing
+	check(gear.view(cold_day+334,wearers).cloaks_due==0 and gear.view(cold_day+335,wearers).cloaks_due==1 and gear.view(cold_day+365,wearers).cloaks_due==0,"Only active garments expiring within thirty days count")
+	wearers.assign([cool_id])
+	view["thermal_clothing"]=gear.view(hotday+150,wearers)
+	panel.update_view(view)
+	var warning=panel.find_child("ReplacementWatch",true,false)
+	check(warning!=null and warning.text.contains("1 summer outfits"),"Mobile needs card shows impending summer wear")
 	# Independent restored construction, production and survival owners.
 	var copy_stock:=Production.new(catalog)
 	check(copy_stock.restore(JSON.parse_string(JSON.stringify(stock.snapshot(),"",true,true))),"Exact finite stock restored for budget replay")

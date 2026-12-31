@@ -2,6 +2,13 @@ extends RefCounted
 ## Bounded voluntary visits in the camp district, abstract leisure only.
 ## No visits assign work, create culture credentials, resources or research.
 const Variants=preload("res://game/scripts/city_civic_variant_catalog.gd")
+const Calendar=preload("res://game/scripts/settlement_calendar.gd")
+# Civil months are zero-based. Celebrations never create tickets or extra seats.
+const FAIRS:={2:"First Furrow",7:"Summer Gathering",10:"Harvest Lights"}
+static func celebration(day:int)->String:
+	var date:=Calendar.date(day)
+	return str(FAIRS.get(date.month,"")) if int(date.day)<=3 else ""
+
 const SCHEMA:=1
 const MAX_DAY:=40000000
 const MAX_VISITS:=48
@@ -39,12 +46,16 @@ func _sites(techs:Array,era:String)->Array:
 	return out
 func benefits()->Dictionary:
 	var out:Dictionary={}
-	for row in _visits:out[row.entity_id]=Variants.leisure_relief(row.definition_id)
+	var bonus:=int(not celebration(last_day).is_empty())
+	for row in _visits:out[row.entity_id]=Variants.leisure_relief(row.definition_id)+bonus
 	return out
 func view()->Dictionary:
-	return {"day":last_day,"visits_today":_visits.duplicate(true),"total_by_venue":_totals.duplicate(true),"scope":"Voluntary local communal leisure; modest wellbeing support only."}
+	return {"festival":celebration(last_day),"day":last_day,"visits_today":_visits.duplicate(true),"total_by_venue":_totals.duplicate(true),"scope":"Voluntary local communal leisure; modest wellbeing support only."}
 func report_since(day:int)->Array:
 	if last_day<=day or _visits.is_empty():return []
+	var event:=celebration(last_day)
+	if not event.is_empty():
+		return [{"key":"communal-leisure:%d"%last_day,"day":last_day,"kind":"event","text":"%s · %d residents attended local gatherings for extra wellbeing."%[event,_visits.size()]}]
 	var names:Array[String]=[]
 	for row in _visits.slice(0,3):names.append(str(row.name).left(48))
 	var extra: String=" and %d others"%(_visits.size()-names.size()) if _visits.size()>names.size() else ""

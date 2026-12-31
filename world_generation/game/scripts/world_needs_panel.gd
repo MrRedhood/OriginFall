@@ -52,6 +52,13 @@ func update_view(view:Dictionary)->void:
 		var col:=VBoxContainer.new();card.add_child(col)
 		col.add_child(_small_label("Adult thermal clothing",UITheme.INK))
 		col.add_child(_small_label("Winter cloaks: %d/%d adults with one · %d stock\nSummer outfits: %d/%d adults with one · %d stock"%[int(clothing.winter_owned),int(clothing.adults),int(clothing.winter_stock),int(clothing.summer_owned),int(clothing.adults),int(clothing.summer_stock)],UITheme.MUTED))
+		var cloaks:=int(clothing.get("cloaks_due",0))
+		var outfits:=int(clothing.get("outfits_due",0))
+		if cloaks+outfits>0:
+			var alert:=_small_label("Expiring in 30 days · %d cloaks · %d summer outfits"%[cloaks,outfits],UITheme.MUTED)
+			alert.name="ReplacementWatch"
+			alert.text+="\nShort of replacements at current stock · %d cloaks · %d summer outfits"%[maxi(0,cloaks-int(clothing.winter_stock)),maxi(0,outfits-int(clothing.summer_stock))]
+			col.add_child(alert)
 		col.add_child(_small_label("Optional issue from exact crafted stock on a later cold/hot day. Existing garments remain with their recipients for their service interval. No child fitting or free stock.",UITheme.MUTED))
 		clothing_button=Button.new();clothing_button.name="WorldThermalClothingDistribution";clothing_button.text="Pause new clothing issues" if clothing.enabled else "Enable adult clothing distribution";clothing_button.disabled=not _clothing_dispatch.is_valid();clothing_button.custom_minimum_size.y=maxf(48.0,_touch);clothing_button.add_theme_font_size_override("font_size",_font);col.add_child(clothing_button);rows.append(clothing_button)
 		clothing_button.pressed.connect(_set_clothing.bind(not bool(clothing.enabled)))

@@ -23,6 +23,9 @@ func run()->void:
 	var leisure:=Leisure.new(a.world,a.stock,a.owner,a.camp)
 	var techs:=[ "research.family_5_civic","research.family_8_civic"]
 	check(not leisure.advance_day(1,a.survival,techs,"Modern").ok,"No early service before stock boundary")
+	check(Leisure.celebration(30)=="" and Leisure.celebration(31)=="Summer Gathering" and Leisure.celebration(33)==Leisure.celebration(396) and Leisure.celebration(34)=="","Festival opens for three days each year")
+	check(Leisure.celebration(123)=="Harvest Lights" and Leisure.celebration(243)=="First Furrow","Autumn and spring gatherings use civil months")
+	var celebrated:=false
 	var seen:Dictionary={}
 	var reporter:=false;var measurable:=false
 	for day in range(1,65):
@@ -38,13 +41,14 @@ func run()->void:
 		var b:Dictionary=leisure.benefits()
 		var counts:Dictionary={}
 		for r in leisure.view().visits_today:
-			check(r.entity_id not in occupied and r.entity_id not in patients and b[r.entity_id]==Variants.leisure_relief(r.definition_id),"No duplicate work or care")
+			check(r.entity_id not in occupied and r.entity_id not in patients and b[r.entity_id]==Variants.leisure_relief(r.definition_id)+int(day>=31 and day<=33),"No duplicate work or care")
 			counts[r.station]=int(counts.get(r.station,0))+1
 			check(int(counts[r.station])<=int(a.owner.definition(r.definition_id).capacity),"Venue seat bound")
 			check(a.owner.is_operational(r.station) and (day>20 or r.definition_id=="PBL-000044"),"Actual unlocked operational site")
 			seen[r.definition_id]=true
 		check(b.size()<=48-patients.size() and b.size()==leisure.view().visits_today.size(),"One unique benefit per citizen")
 		if not b.is_empty():
+			if day>=31 and day<=33 and str(result.events[0].text).contains("Summer Gathering"):celebrated=true
 			reporter=true
 			check(not result.events.is_empty() and str(result.events[0].text).length()<=240 and not leisure.report_since(day-1).is_empty(),"Actual named journal event")
 			var raw:Dictionary=leisure.snapshot();var copy:=Leisure.new(a.world,a.stock,a.owner,a.camp)
@@ -56,6 +60,7 @@ func run()->void:
 		if not b.is_empty() and a.survival.mean_wellbeing()>other.survival.mean_wellbeing():measurable=true
 	for station in stations:check(a.owner.is_operational(station),"Actual complete leisure site")
 	check(seen.size()==5 and reporter,"Every authorized venue used by real citizens")
+	check(celebrated,"Festival visits reach town journal")
 	check(measurable,"Measurable positive wellbeing benefit on actual visit day")
 	check(a.survival.total_food==other.survival.total_food and a.survival.total_water==other.survival.total_water and a.stock.audit().valid,"Physical survival and stock remain exact")
 	var saved:=Leisure.new(a.world,a.stock,a.owner,a.camp)

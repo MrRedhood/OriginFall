@@ -1447,6 +1447,8 @@ func _visible_region_status()->String:
 		summary+="\n\nOptional snack retail: %d purchases today · %d OriginCoin returned to communal treasury · %d lifetime paid sales."%[retail.sales.size(),int(retail.coin_today),int(retail.total_sales)]
 	if workshop!=null and workshop.leisure!=null:
 		var leisure:Dictionary=workshop.leisure.view()
+		if not str(leisure.get("festival","")).is_empty():
+			summary+="\n\n%s · days 1–3 of this month. Visits to a local meeting or leisure venue grant 1 extra wellbeing, subject to daily limits."%leisure.festival
 		summary+="\n\nCommunal wellbeing: %d voluntary visits today · %d venue types used."%[leisure.visits_today.size(),leisure.total_by_venue.size()]
 	if workshop!=null and workshop.money!=null:
 		var finances:Dictionary=workshop.money.view()
