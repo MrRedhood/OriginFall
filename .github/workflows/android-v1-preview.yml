@@ -79,6 +79,7 @@ jobs:
             /world_generation/tests/fixtures/village_meeting_pre_activation.json
             /world_generation/tests/fixtures/village_latrine_pre_activation.json
             /world_generation/tests/fixtures/winnowing_yard_pre_activation.json
+            /world_generation/tests/fixtures/v1_pre_joint_paid_alias_save.json
             /world_generation/character_qa/verify_citizen_v1_lod.gd
             /world_generation/tools/
             /assets_archive/v1_archive_index.json
@@ -127,6 +128,7 @@ jobs:
           test "$(git hash-object world_generation/tests/fixtures/regional_paid_pre_trade.json)" = 1c2618f09038d62bfc93781d205ae2fbca7ca3ad
           test "$(git hash-object world_generation/tests/fixtures/root_cellar_pre_activation.json)" = 5845d401bdf9d9653f830214ce0a754cb0ba8eab
           test "$(git hash-object world_generation/tests/fixtures/winnowing_yard_pre_activation.json)" = 7787e0e37a9e90eded6cef3020d047c51801035d
+          test "$(git hash-object world_generation/tests/fixtures/v1_pre_joint_paid_alias_save.json)" = 724c4036ea4daee1ed3e07e68c095e7063798746
           python3 world_generation/tools/build_citizen_profiles.py --check
           python3 world_generation/tools/build_asset_profile_search.py --check
           python3 world_generation/tools/validate_asset_profiles.py .
