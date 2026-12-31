@@ -97,6 +97,7 @@ CORE = {
     'game/tests/verify_city_sewer_network.gd': ('CITY_SEWER_NETWORK_QA ', 360),
     'game/tests/verify_city_sewer_connected_session.gd': ('CITY_SEWER_CONNECTED_SESSION_QA ', 500),
     'game/tests/verify_city_utility_dispatch.gd': ('CITY_UTILITY_DISPATCH_QA ', 360),
+    'game/tests/verify_city_commissioned_power_session.gd': ('CITY_COMMISSIONED_POWER_SESSION_QA ', 500),
     'game/tests/verify_city_utility_inspection.gd': ('CITY_UTILITY_INSPECTION_QA ', 360),
     'game/tests/verify_city_civic_services.gd': ('CITY_CIVIC_SERVICES_QA ', 360),
     'game/tests/verify_alchemical_supportive_care.gd': ('ALCHEMICAL_SUPPORTIVE_QA ', 360),

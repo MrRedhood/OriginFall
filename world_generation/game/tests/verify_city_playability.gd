@@ -4,6 +4,7 @@ extends SceneTree
 const World=preload("res://game/scripts/virtual_world.gd")
 const Session=preload("res://game/scripts/independent_session.gd")
 const Profiles=preload("res://game/scripts/asset_profiles.gd")
+const Power=preload("res://game/scripts/city_commissioned_power.gd")
 const MaterialTrade=preload("res://game/scripts/city_player_material_trade.gd")
 const Supply=preload("res://game/scripts/city_resource_supply_coverage.gd")
 const Binding=preload("res://game/scripts/gather_binding_catalog.gd")
@@ -74,7 +75,10 @@ func run()->void:
 		var imports:Array=[]
 		for route in direct:
 			if route.kind not in route_kinds:route_kinds.append(route.kind)
-			if route.kind=="finite_external_trade":imports.append({"finite_initial_units":route.finite_initial_units,"era":route.era,"research_id":route.research_id,"building_ids":route.building_ids})
+			if route.kind=="finite_external_trade":
+				var evidence:Dictionary={"finite_initial_units":route.finite_initial_units,"era":route.era,"research_id":route.research_id,"building_ids":route.building_ids}
+				if route.has("additional_research_id"):evidence["additional_research_id"]=route.additional_research_id
+				imports.append(evidence)
 			var input:String=str(route.get("input_id",""))
 			if input.is_empty():available[id]=true
 			else:
@@ -141,6 +145,11 @@ func run()->void:
 		var ids:=missing.keys();ids.sort()
 		buildings[d.id]["unwitnessed_material_routes"]=ids
 		if not import_bill.is_empty():buildings[d.id]["finite_external_material_requirements"]=import_bill
+		if d.id==Power.SOLAR:buildings[d.id]["finite_external_commissioning_requirements"]={"solar_cell":Power.SOLAR_CELLS}
+		if d.id==Power.HUB:
+			buildings[d.id]["finite_external_commissioning_requirements"]={"transformer_core":Power.CORE_UNITS,"insulated_cable":ceili(Power.Grid.SOURCE_LINK_M/Power.CABLE_METRES)+ceili(Power.Grid.LOAD_LINK_M/Power.CABLE_METRES)}
+			buildings[d.id]["commissioned_cable_scope"]="Maximum direct distance-priced cable, actual route may cost less."
+		if d.id==Power.LOAD:buildings[d.id]["finite_external_commissioning_requirements"]={"electric_motor":Power.MOTOR_UNITS}
 	# Explicitly keep import-only provenance and the small finite balance in
 	# the source ledger; do not call these domestic production or unlimited.
 	for resource in MaterialTrade.IMPORTS:
@@ -151,6 +160,16 @@ func run()->void:
 		for d in definitions:
 			if buildings[d.id].status=="playable":required+=int(buildings[d.id].get("finite_external_material_requirements",{}).get(resource,0))
 		ck(required>0 and required<=int(spec.units),"Opening merchant allotment covers one copy of every current affected operational plan "+resource)
+	for resource in MaterialTrade.ELECTRICAL_IMPORTS:
+		var offer:Dictionary=MaterialTrade.ELECTRICAL_IMPORTS[resource]
+		var required:=0
+		for type in Power.TYPES:required+=int(buildings[type].get("finite_external_commissioning_requirements",{}).get(resource,0))
+		ck(resources[resource].source_kinds==["finite_external_trade"] and resources[resource].producers.is_empty() and resources[resource].finite_external_trade[0].finite_initial_units==offer.units and resources[resource].finite_external_trade[0].additional_research_id==offer.additional_gate and required>0 and required<=int(offer.units),"Exact finite commissioned hardware import only "+resource)
+	ck(Power.TYPES.all(func(id):return profiles.connection_kind(id)=="build" and str(profiles.definition(id).get("use","")).to_lower().contains("commission")),"Actual build/asset guide exposes only paid conditional feeder endpoints")
+	ck(buildings[Power.SOLAR].effects==["commissioned_solar_generation"] and buildings[Power.HUB].effects==["commissioned_transformer_feeder"] and "commissioned_sawmill_power" in buildings[Power.LOAD].effects,"Only three exact conditional commissioning effects")
+	for id in Power.RECIPE_IDS:ck(recipes[id].stations==[Power.LOAD] and recipes[id].input_chain_witness,"Exact existing named-work powered recipe "+id)
+	for id in Power.REFERENCE_RECIPE_IDS:ck(recipes[id].status=="reference_only","Unwitnessed botanical log input remains reference-only "+id)
+	for id in ["insulated_cable","transformer_core","civilian_solar_stock","civilian_motor_stock"]:ck(recipes[id].status=="reference_only","No activation of unimplemented lab instruments "+id)
 	for id in session.research.nodes:
 		var n:Dictionary=session.research.nodes[id]
 		ck(n.get("playability") in ["playable","reference_only"],"Classified research "+str(id))
@@ -160,7 +179,7 @@ func run()->void:
 		research[id]={"status":n.playability,"playable_buildings":build_count,"reference_buildings":n.buildings.size()-build_count,"playable_recipes":recipe_count,"reference_recipes":n.recipes.size()-recipe_count,"reason":n.playability_reason}
 	for id in catalog.technology_ids():
 		techs[id]={"status":"playable" if needed.has(id) or id in Session.TECHS else "reference_only"}
-	ck(definitions.filter(func(d):return d.role=="exterior").size()==1507 and blocked_count==1477 and actual_count==2364 and buildings["PBL-000111"].status=="playable" and buildings["PBL-000161"].effects==["civic_information"] and buildings["PBL-000148"].effects==["finite_player_material_trade"] and buildings["BLD-000030"].effects==["owned_storage","local_cargo_transfer","finite_player_material_trade"] and buildings["BLD-000761"].effects==["owned_storage","local_cargo_transfer","finite_player_material_trade"] and buildings["BLD-930003"].status=="playable" and buildings["BLD-930004"].status=="playable" and buildings["BLD-000141"].status=="reference_only" and buildings["PBL-000177"].status=="reference_only" and buildings["BLD-000026"].status=="playable" and buildings["BLD-930001"].status=="playable" and buildings["BLD-930002"].status=="playable" and buildings["PBL-000075"].status=="reference_only","Exact original exterior definitions retained; verified paid yard, existing root cellar, notice board and two wastewater endpoints gain only exact effects")
+	ck(definitions.filter(func(d):return d.role=="exterior").size()==1507 and blocked_count==1475 and actual_count==2364 and buildings["PBL-000111"].status=="playable" and buildings["PBL-000161"].effects==["civic_information"] and buildings["PBL-000148"].effects==["finite_player_material_trade"] and buildings["BLD-000030"].effects==["owned_storage","local_cargo_transfer","finite_player_material_trade"] and buildings["BLD-000761"].effects==["owned_storage","local_cargo_transfer","finite_player_material_trade"] and buildings["BLD-930003"].status=="playable" and buildings["BLD-930004"].status=="playable" and buildings["BLD-000141"].status=="reference_only" and buildings["PBL-000177"].status=="reference_only" and buildings["BLD-000026"].status=="playable" and buildings["BLD-930001"].status=="playable" and buildings["BLD-930002"].status=="playable" and buildings["PBL-000075"].status=="reference_only","Exact original exterior definitions retained; verified paid yard, existing root cellar, notice board and two wastewater endpoints gain only exact effects")
 	for id in ["PBL-000179","PBL-000180"]:
 		ck(buildings[id].effects==["paid_wastewater_route"] and buildings[id].unwitnessed_material_routes.is_empty(),"Exact conditional live wastewater endpoint with complete material routes "+id)
 	ck(resources.size()==catalog.resource_count() and recipes.size()==catalog.list_recipes().size() and research.size()==session.research.nodes.size() and techs.size()==catalog.technology_ids().size(),"All catalog IDs classified exactly once")

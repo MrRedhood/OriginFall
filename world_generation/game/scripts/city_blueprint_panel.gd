@@ -282,8 +282,9 @@ func _inspect_utilities()->void:
 	if not net.route.is_empty():
 		var state:String="Retired" if net.retired() else ("Draining" if net.drain_day>=0 else "Connected")
 		_utility_summary.text+="\n%s · Lift %d · Raw %d · Treated %d · Last outflow %d"%[state,net.buffers[0],net.buffers[1],net.buffers[2],net.view().last.get("outflow",0)]
+		_utility_summary.text+="\nEndpoint demolition is not currently supported."
 		if net.exhausted():
-			_utility_summary.text+="\nHistory full. Network paused with buffers retained."
+			_utility_summary.text+="\nHistory retained; route retired." if net.retired() else "\nIntake automatically closed at history limit; retained wastewater drains when route is ready."
 			return
 		if net.drain_day>=0:return
 		_sewer_order={"api":1,"action":"disconnect_sewer"}
@@ -292,6 +293,7 @@ func _inspect_utilities()->void:
 		var q:Dictionary=report.sewer.get("route",{})
 		if not q.get("ok",false) or not net.eligible(_bound_session.research,day):return
 		_utility_summary.text+="\nOne lifetime route · %s → %s → %s"%[q.source,q.lift,q.yard]
+		_utility_summary.text+="\nEndpoint demolition is not currently supported."
 		_sewer_order={"api":1,"action":"install_sewer","source":q.source,"lift":q.lift,"yard":q.yard}
 		_sewer_action.text="Install · spend %d pipes"%q.pipe_units
 	_sewer_action.show()

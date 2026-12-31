@@ -5,6 +5,7 @@ extends RefCounted
 ## implemented effects; never alter persisted construction definitions.
 const PLAYABLE:="playable"
 const REFERENCE:="reference_only"
+const Power=preload("res://game/scripts/city_commissioned_power.gd")
 const PaidKiln=preload("res://game/scripts/city_paid_kiln.gd")
 const MaterialTrade=preload("res://game/scripts/city_player_material_trade.gd")
 const NoticeBoard=preload("res://game/scripts/city_public_notice_board.gd")
@@ -53,7 +54,7 @@ static func executable_recipes(d:Dictionary,catalog,owner)->Array[String]:
 	var id:=str(d.get("id",""))
 	var blockers:Array=d.get("operation_blockers",[])
 	for recipe in Industry.recipes(id,catalog):
-		if blockers.is_empty() or PaidKiln.accepts(d,recipe,owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled()) or (id==Water.FELT_TYPE and str(recipe.id)==Water.FELT_RECIPE and blockers==[Water.FELT_BLOCKER] and owner!=null and owner.has_method("local_water_view")):
+		if blockers.is_empty() or Power.accepts(d,recipe,owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled()) or PaidKiln.accepts(d,recipe,owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled()) or (id==Water.FELT_TYPE and str(recipe.id)==Water.FELT_RECIPE and blockers==[Water.FELT_BLOCKER] and owner!=null and owner.has_method("local_water_view")):
 			out.append(str(recipe.id))
 	return out
 
@@ -116,6 +117,10 @@ static func building(d:Dictionary,catalog,owner=null)->Dictionary:
 		if id=="BLD-000085":effects.append("specialist_carcass_processing")
 		if id=="BLD-000100":effects.append("specialist_feather_collection")
 	if id in [Sewer.LIFT,Sewer.YARD] and Shell.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("paid_wastewater_route")
+	if Power.supported(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():
+		if id==Power.SOLAR:effects.append("commissioned_solar_generation")
+		elif id==Power.HUB:effects.append("commissioned_transformer_feeder")
+		elif id==Power.LOAD:effects.append("commissioned_sawmill_power")
 	if MaterialTrade.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("finite_player_material_trade")
 	if NoticeBoard.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("civic_information")
 	if Storage.aux_matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():

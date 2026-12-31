@@ -205,10 +205,18 @@ var _livestock_collection_last:=-1
 var _livestock_keeper_box:VBoxContainer
 var _livestock_keeper_picker:OptionButton
 var _livestock_keeper_apply:Button
+const CommissionedPower=preload("res://game/scripts/city_commissioned_power.gd")
 const MaterialTrade=preload("res://game/scripts/city_player_material_trade.gd")
 const TradeDesk=preload("res://game/ui/material_trade_panel.gd")
 const NoticeBoard=preload("res://game/scripts/city_public_notice_board.gd")
 var _trade_desk
+var _power_box:VBoxContainer
+var _power_info:Label
+var _power_review:Button
+var _power_confirm:Button
+var _power_retire:Button
+var _power_ticket:Dictionary={}
+var _power_site:=""
 var _trade_view_provider:Callable
 var _trade_quote_provider:Callable
 var _notice_provider:Callable
@@ -487,6 +495,12 @@ func _build_ui()->void:
 	for control in [_maintenance_open,_maintenance_filter,_maintenance_refresh,_maintenance_picker,_maintenance_select]:control.custom_minimum_size.y=48
 	_work_label=_info(col,70)
 	_trade_desk=TradeDesk.new();col.add_child(_trade_desk);_trade_desk.hide()
+	_power_box=VBoxContainer.new();col.add_child(_power_box);_power_box.hide()
+	_heading(_power_box,"Commissioned electricity")
+	_power_info=Label.new();_power_info.name="PowerCommissioningInfo";_power_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_power_box.add_child(_power_info)
+	_power_review=_button(_power_box,"Review local feeder",_review_power);_power_review.name="ReviewPowerFeeder";_power_review.custom_minimum_size.y=48
+	_power_confirm=_button(_power_box,"Confirm paid feeder",_confirm_power);_power_confirm.name="ConfirmPowerFeeder";_power_confirm.custom_minimum_size.y=48;_power_confirm.hide()
+	_power_retire=_button(_power_box,"Retire permanently (no refund)",_retire_power);_power_retire.name="RetirePowerFeeder";_power_retire.custom_minimum_size.y=48;_power_retire.hide()
 	_notice_button=_button(col,"Read public notice board",_read_notice_board);_notice_button.name="ReadPublicNoticeBoard";_notice_button.custom_minimum_size.y=48;_notice_button.hide()
 	_notice_info=_info(col,24);_notice_info.name="PublicNoticeReport";_notice_info.hide()
 	_livestock_breeding_box=VBoxContainer.new();col.add_child(_livestock_breeding_box);_livestock_breeding_box.hide()
@@ -634,6 +648,10 @@ func _build_ui()->void:
 
 func set_mobile_touch_style(height:float,font:int)->void:
 	_review_touch=height;_review_font=font
+	for button in [_power_review,_power_confirm,_power_retire]:
+		if is_instance_valid(button):
+			button.custom_minimum_size.y=maxf(48.0,height);button.add_theme_font_size_override("font_size",font)
+	if is_instance_valid(_power_info):_power_info.add_theme_font_size_override("font_size",font)
 	for button in [_project_priority_button,_recipe_priority_button,_material_queue_button]:
 		if is_instance_valid(button):
 			if button.custom_minimum_size.y!=height:button.custom_minimum_size.y=height
@@ -695,6 +713,60 @@ func bind_density_redevelopment(provider:Callable)->void:
 	_density_quote_provider=provider;_clear_density_review()
 	if _binding_current() and not _current_instance.is_empty():_refresh_density_review(_authority.get_instance(_current_instance))
 
+func _clear_power()->void:
+	_power_site="";_power_ticket={}
+	if is_instance_valid(_power_box):_power_box.hide()
+func _refresh_power(row:Dictionary)->void:
+	if not is_instance_valid(_power_box):return
+	if row.get("definition_id")!=CommissionedPower.HUB or not _authority.has_method("power_status") or not _authority.tile_placement_enabled():
+		_clear_power();return
+	var id:=str(row.id)
+	if id!=_power_site:
+		_power_ticket={};_power_site=id
+	var status:Dictionary=_authority.power_status(id)
+	if status.is_empty():_clear_power();return
+	_power_box.show()
+	_power_review.visible=not bool(status.get("installed",false))
+	_power_review.disabled=_authority.pending_work() or not _authority.is_operational(id)
+	_power_confirm.visible=not _power_ticket.is_empty() and _power_review.visible
+	_power_confirm.disabled=not bool(_power_ticket.get("ok",false)) or int(_power_ticket.get("day",-1))!=_authority.current_day()
+	_power_retire.visible=bool(status.get("active",false))
+	_power_retire.disabled=bool(status.get("job_pending",false)) or _authority.pending_work()
+	if bool(status.get("installed",false)):
+		_power_ticket={}
+		var last:Dictionary=status.get("record",{})
+		_power_info.text="%s · Reserve %d/%d · %d dispatch records remaining.
+%s"%["Retired" if status.retired else "Commissioned; history full" if status.exhausted else "Commissioned",status.reserve,CommissionedPower.RESERVE_CAP,status.remaining_history_days,status.scope]
+		if not last.is_empty():_power_info.text+="
+Day %d · generated %d · delivered %d · loss %d · curtailed %d"%[last.day,last.generation,last.delivered,int(last.feeder_loss)+int(last.wire_loss),last.curtailed]
+		if status.active:_power_info.text+="
+Permanent retirement discards charge and retains paid history. Cancel any running sawmill job first."
+	elif not _power_ticket.is_empty():
+		_power_info.text=_power_quote_text(_power_ticket)
+	else:
+		_power_info.text="Complete the exact researched solar house and electric sawmill nearby. Review the required owned equipment before permanent paid commissioning."
+func _power_quote_text(q:Dictionary)->String:
+	var message:=str(q.get("reason","Feeder unavailable."))
+	if q.has("requirements"):
+		message+="
+Solar "+str(q.source)+" → Transformer "+str(q.hub)+" → Sawmill "+str(q.load)+"
+Required: "+_resources(q.requirements,true)+"
+Missing: "+_resources(q.missing)
+	return message
+func _review_power()->void:
+	if not _guard_binding() or _power_review.disabled or _power_site!=_current_instance:return
+	var c:=_ctx()
+	_power_ticket=_authority.power_quote(_power_site,_authority.current_day(),c.get("techs",[]),str(c.get("era","Stone Age")))
+	_power_info.text=_power_quote_text(_power_ticket)
+	_power_confirm.visible=_power_ticket.has("requirements")
+	_power_confirm.disabled=not bool(_power_ticket.get("ok",false))
+func _confirm_power()->void:
+	if not _guard_binding() or _power_confirm.disabled or _power_site!=_current_instance or not bool(_power_ticket.get("ok",false)):return
+	var q:=_power_ticket.duplicate(true);_power_ticket={}
+	_send({"action":"commission_power","source":q.source,"hub":q.hub,"load":q.load,"day":q.day,"token":q.token})
+func _retire_power()->void:
+	if not _guard_binding() or _power_retire.disabled or _power_site!=_current_instance:return
+	_send({"action":"retire_power","hub":_power_site,"day":_authority.current_day()})
 func bind_material_trade(view_provider:Callable,quote_provider:Callable)->void:
 	_trade_view_provider=view_provider;_trade_quote_provider=quote_provider
 	if is_instance_valid(_trade_desk):_trade_desk.configure(view_provider,quote_provider,_send)
@@ -1465,6 +1537,7 @@ func _refresh_instance()->void:
 		_refresh_material_queue_review({})
 		_clear_notice()
 		if is_instance_valid(_trade_desk):_trade_desk.clear()
+		_clear_power()
 		_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1;_livestock_keeper_pen="";_livestock_keeper_current="";_livestock_collection_pen=""
 		_clear_density_review()
 		_clear_repair_review()
@@ -1473,6 +1546,7 @@ func _refresh_instance()->void:
 	var b:Dictionary=_authority.get_instance(_current_instance)
 	_refresh_material_queue_review(b)
 	_refresh_material_trade(b)
+	_refresh_power(b)
 	_refresh_notice_controls(b)
 	var p:Dictionary=_authority.progress(_current_instance)
 	_crew.max_value=_authority.crew_capacity()
@@ -1674,6 +1748,7 @@ func _refresh_recipe()->void:
 	var reasons:PackedStringArray=[]
 	for reason in q.get("reasons",[]):reasons.append(str(reason))
 	_recipe_label.text="Inputs: "+_resources(r.inputs,true)+"\nOutputs: "+_resources(r.outputs)+"\nMinimum "+str(r.min_hours)+" h • "+str(r.labor_hours)+" crew-hours"
+	if q.has("power_service"):_recipe_label.text+="\n"+str(q.power_service)
 	if q.get("water_service",{}).get("ok",false):_recipe_label.text+="\nLocal non-potable service: %d / %d units before operation"%[q.water_service.available_water,q.water_service.required_water]
 	if not bool(q.ready):_recipe_label.text+="\nBlocked: "+"; ".join(reasons)+"\nMissing: "+_resources(q.get("missing",{}))
 	_start.disabled=not bool(q.ready)
@@ -1835,6 +1910,7 @@ func _send(action:Dictionary)->void:
 	_last_message="Accepted" if _last_ok else str(r.get("reason",r.get("error","Command rejected")))
 	if _last_ok and str(action.action) in ["set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage","set_livestock_protect_staples","set_livestock_preferred_keeper","set_livestock_collection_limit"]:_last_message=str(r.get("reason","Livestock policy updated."))
 	if _last_ok and str(action.action) in ["set_recipe_workers","transfer_project_worker","set_work_priority"]:_last_message=str(r.get("reason","Requested crew updated."))
+	if _last_ok and str(action.action) in ["commission_power","retire_power"]:_last_message=str(r.get("reason","Feeder updated."))
 	if _last_ok and str(action.action)=="confirm_material_trade":_last_message=str(r.get("reason","Actual material trade accepted."))
 	if _last_ok and str(action.action) in ["cache_deposit","cache_retrieve","cache_filter"]:_last_message=str(r.get("reason","Storage transfer accepted."))
 	if str(action.action)=="plan_route_strip":_last_message=str(r.get("reason","Route placement rejected"))

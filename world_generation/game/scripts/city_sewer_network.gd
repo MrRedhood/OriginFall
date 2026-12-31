@@ -24,6 +24,13 @@ var route:Dictionary={}
 var history:Array=[]
 var last_day:=-1
 var drain_day:=-1
+# After normal history reaches its cap, intake closes permanently. Each
+# sparse progress row must actually reduce mass; blocked days need no row.
+const MAX_DRAIN_PROGRESS:=LIFT_CAP+YARD_CAP+FINISHED_CAP
+var drain_progress:Array=[]
+# Old exhausted owners stopped entirely. Preserve their inactive interval
+# rather than retroactively inventing drainage when loading that old shape.
+var legacy_pause_until:=-1
 var buffers:=[0,0,0]
 
 func _init(w,c,p,h)->void:
@@ -131,31 +138,55 @@ func eligible(research,day:int)->bool:
 func retired()->bool:
 	return drain_day>=0 and buffers==[0,0,0]
 
+func history_limit()->int:return MAX_DAYS
+
 func exhausted()->bool:
-	return history.size()>=MAX_DAYS
+	return history.size()>=history_limit()
 
 func settled(day:int)->bool:
-	return route.is_empty() or retired() or exhausted() or last_day==day
+	return route.is_empty() or retired() or last_day==day
 
 func close_intake(day:int)->Dictionary:
 	if route.is_empty() or drain_day>=0 or not _boundary(day) or last_day!=day:
 		return {"ok":false,"reason":"Select an active settled route."}
 	drain_day=day
 	if hygiene!=null:hygiene.witness_washes(false)
-	return {"ok":true,"reason":"Intake closed. Remaining wastewater must drain before demolition. No pipe refund."}
+	return {"ok":true,"reason":"Intake closed. Remaining wastewater drains before permanent retirement. Endpoint demolition is not currently supported. No pipe refund."}
 
 func advance_day(day:int)->Dictionary:
-	if retired() or route.is_empty() or not _boundary(day) or day!=last_day+1 or history.size()>=MAX_DAYS:return {"ok":false,"reason":"No installed route, unsettled/skipped day or history capacity"}
+	if retired() or route.is_empty() or not _boundary(day) or day!=last_day+1 or hygiene==null or not hygiene.synchronized(day):return {"ok":false,"reason":"No installed route or unsettled/skipped day"}
+	var capped:=exhausted()
+	if capped and drain_day<0:return {"ok":false,"reason":"Capped route requires closed intake"}
 	var inflow:=0 if drain_day>=0 else _wash_inflow(day,route.source)
 	if inflow<0:return {"ok":false,"reason":"No matching settled hygiene receipt"}
 	var ready:=bool(quote(world,owner,route.source,route.lift,route.yard,day).ok)
 	var row:=_step(buffers,inflow,ready);row.day=day
-	history.append(row);buffers=row.closing.duplicate();last_day=day
-	if exhausted() and hygiene!=null:hygiene.witness_washes(false)
+	if capped:
+		if int(row.outflow)>0:
+			# With no new intake, every positive row consumes >=1 of the
+			# original <=52 retained units; reaching this guard is invalid.
+			if drain_progress.size()>=MAX_DRAIN_PROGRESS:return {"ok":false,"reason":"Invalid retained-mass progress bound"}
+			drain_progress.append(row)
+		elif row.closing!=buffers:return {"ok":false,"reason":"Invalid non-draining tail change"}
+	else:history.append(row)
+	buffers=row.closing.duplicate();last_day=day
+	if exhausted():
+		if drain_day<0:drain_day=day
+		if hygiene!=null:hygiene.witness_washes(false)
 	return {"ok":true,"day":day,"record":row.duplicate(true)}
 
+func _latest_record()->Dictionary:
+	var last:Dictionary=drain_progress.back() if not drain_progress.is_empty() else history.back() if not history.is_empty() else {}
+	if last.is_empty():return {}
+	if int(last.day)==last_day:return last.duplicate(true)
+	# A sparse gap is an observed no-progress day, not yesterday's outflow.
+	# A legacy migration skip is explicitly distinguished in the view.
+	if legacy_pause_until==last_day:return {}
+	var row:=_step(buffers,0,false);row.day=last_day
+	return row
+
 func view()->Dictionary:
-	return {"installed":not route.is_empty(),"day":last_day,"route":route.duplicate(true),"buffers":{"lift":buffers[0],"yard":buffers[1],"finished":buffers[2]},"capacities":{"lift":LIFT_CAP,"yard":YARD_CAP,"finished":FINISHED_CAP},"last":history.back().duplicate(true) if not history.is_empty() else {},"remaining_history_days":MAX_DAYS-history.size(),"scope":"Treatment accounting; no potable water, sludge stock, or environmental certification"}
+	return {"installed":not route.is_empty(),"day":last_day,"route":route.duplicate(true),"buffers":{"lift":buffers[0],"yard":buffers[1],"finished":buffers[2]},"capacities":{"lift":LIFT_CAP,"yard":YARD_CAP,"finished":FINISHED_CAP},"last":_latest_record(),"remaining_history_days":history_limit()-history.size(),"drain_progress_rows":drain_progress.size(),"legacy_pause_until":legacy_pause_until,"scope":"Treatment accounting; no potable water, sludge stock, or environmental certification"}
 
 static func _exact_array(raw:Variant,expected:Array)->bool:
 	if not raw is Array or raw.size()!=expected.size():return false
@@ -175,17 +206,32 @@ static func _exact_row(raw:Dictionary,expected:Dictionary)->bool:
 	return true
 
 func snapshot()->Dictionary:
-	return {} if route.is_empty() else {"schema":SCHEMA,"drain_day":drain_day,"route":route.duplicate(true),"history":history.duplicate(true),"day":last_day,"buffers":buffers.duplicate()}
+	if route.is_empty():return {}
+	var out:Dictionary={"schema":SCHEMA,"drain_day":drain_day,"route":route.duplicate(true),"history":history.duplicate(true),"day":last_day,"buffers":buffers.duplicate()}
+	# Preserve exact schema-1 keys before the cap. Explicit tail keys on
+	# capped saves distinguish new drainage from old permanently paused saves.
+	if exhausted():
+		out["drain_progress"]=drain_progress.duplicate(true)
+		out["legacy_pause_until"]=legacy_pause_until
+	return out
 
 func restore(raw:Variant)->bool:
 	if not route.is_empty() or not raw is Dictionary:return false
 	if raw.is_empty():return true
-	if raw.size()!=6 or raw.get("schema")!=SCHEMA or not raw.get("route") is Dictionary or not raw.get("history") is Array or raw.history.size()>MAX_DAYS or not raw.get("buffers") is Array:return false
+	var tail_shape:bool=raw.has("drain_progress") or raw.has("legacy_pause_until")
+	if raw.size()!=(8 if tail_shape else 6) or raw.get("schema")!=SCHEMA or not raw.get("route") is Dictionary or not raw.get("history") is Array or raw.history.size()>history_limit() or not raw.get("buffers") is Array:return false
 	var r:Dictionary=raw.route
-	if r.size()!=5 or not _whole(r.get("installed_day"),0,owner.current_day()) or not _whole(r.get("pipe_units"),2,128) or not _whole(raw.get("day"),int(r.installed_day),owner.current_day()) or raw.history.size()!=int(raw.day)-int(r.installed_day):return false
-	if not _whole(raw.get("drain_day"),-1,int(raw.day)):return false
+	if r.size()!=5 or not _whole(r.get("installed_day"),0,owner.current_day()) or not _whole(r.get("pipe_units"),2,128) or not _whole(raw.get("day"),int(r.installed_day),owner.current_day()):return false
+	var dense_end:int=int(r.installed_day)+raw.history.size()
+	if raw.history.size()!=mini(int(raw.day)-int(r.installed_day),history_limit()) or (not tail_shape and dense_end!=int(raw.day)):return false
+	var full:bool=raw.history.size()==history_limit()
+	if tail_shape and (not full or not raw.get("drain_progress") is Array or raw.drain_progress.size()>MAX_DRAIN_PROGRESS or not _whole(raw.get("legacy_pause_until"),-1,int(raw.day))):return false
+	if not _whole(raw.get("drain_day"),-1,dense_end):return false
 	var cutoff:=int(raw.drain_day)
 	if cutoff!=-1 and cutoff<int(r.installed_day):return false
+	if tail_shape and cutoff<0:return false
+	var paused_until:=int(raw.get("legacy_pause_until",-1))
+	if paused_until>=0 and (not tail_shape or paused_until<dense_end):return false
 	var ids:Array=[r.get("source"),r.get("lift"),r.get("yard")];var records:Array=[]
 	for i in 3:
 		if not ids[i] is String:return false
@@ -219,15 +265,47 @@ func restore(raw:Variant)->bool:
 		if cutoff>=0 and day>cutoff:
 			if int(row.inflow)!=0 or current==[0,0,0]:return false
 		elif hygiene!=null and hygiene.synchronized(day) and _wash_inflow(day,ids[0])!=int(row.inflow):return false
+		# A historical ready flag cannot authorize processing across terrain
+		# that deterministic sampling shows was unsuitable on that day.
+		# Past structural condition/repairs are not fully reconstructed.
+		if row.ready and (not _leg(world,_point(records[0]),_point(records[1]),day).ok or not _leg(world,_point(records[1]),_point(records[2]),day).ok):return false
 		var expected:=_step(current,int(row.inflow),row.ready);expected.day=day
 		if not _exact_row(row,expected):return false
 		validated.append(expected);current=expected.closing
+	var progress:Array=[]
+	var final_day:=int(raw.day)
+	if tail_shape:
+		var previous:=maxi(dense_end,paused_until)
+		if current==[0,0,0] and previous!=dense_end:return false
+		for row in raw.drain_progress:
+			if current==[0,0,0] or not row is Dictionary or not _whole(row.get("day"),previous+1,final_day) or row.get("ready")!=true:return false
+			var progress_day:=int(row.day)
+			# Sparse positive progression requires the historical deterministic
+			# route terrain to permit both legs, not guessed dry ground.
+			if not _leg(world,_point(records[0]),_point(records[1]),progress_day).ok or not _leg(world,_point(records[1]),_point(records[2]),progress_day).ok:return false
+			var expected:=_step(current,0,true);expected.day=progress_day
+			if int(expected.outflow)<=0 or not _exact_row(row,expected):return false
+			progress.append(expected);current=expected.closing;previous=progress_day
+		# Once fully drained, the exact completion day is final; no later
+		# empty tail days can be appended. Active latest no-op days must
+		# match current closure when the settled terrain/structure are known.
+		if current==[0,0,0] and final_day!=previous:return false
+		if current!=[0,0,0] and final_day>previous and final_day==owner.current_day() and not owner.pending_work() and quote(world,owner,ids[0],ids[1],ids[2],final_day).ok:return false
 	if not _exact_array(raw.buffers,current):return false
-	if validated.size()<MAX_DAYS and not (cutoff>=0 and current==[0,0,0]):
+	if full and not tail_shape:
+		# Legacy cap shape stopped at dense_end, even if the city advanced.
+		# Migrate only that exact exhausted representation: retain all
+		# mass/rows and close intake, resuming from current hygiene authority.
+		if cutoff<0:cutoff=dense_end
+		if current!=[0,0,0]:
+			if hygiene==null or int(hygiene.last_day)<dense_end or int(hygiene.last_day)<owner.current_day()-1 or int(hygiene.last_day)>owner.current_day():return false
+			final_day=int(hygiene.last_day)
+			if final_day>dense_end:paused_until=final_day
+	if not (cutoff>=0 and current==[0,0,0]):
 		# Construction can settle one day before the hygiene owner during a save.
-		if hygiene==null or not hygiene.synchronized(day) or day<owner.current_day()-1:return false
+		if hygiene==null or not hygiene.synchronized(final_day) or final_day<owner.current_day()-1:return false
 	drain_day=cutoff
 	route={"source":ids[0],"lift":ids[1],"yard":ids[2],"pipe_units":int(r.pipe_units),"installed_day":int(r.installed_day)}
-	history=validated;buffers=current;last_day=int(raw.day)
+	history=validated;buffers=current;last_day=final_day;drain_progress=progress;legacy_pause_until=paused_until
 	if hygiene!=null:hygiene.witness_washes(drain_day<0 and not exhausted())
 	return true

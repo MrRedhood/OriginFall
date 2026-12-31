@@ -10,10 +10,10 @@ const Network=preload("res://game/scripts/city_sewer_network.gd")
 const Coords=preload("res://game/scripts/virtual_world_coordinates.gd")
 const Regions=preload("res://game/scripts/virtual_region_state.gd")
 class FixtureSession extends Session:
-	func _cross_owner_valid(data:Dictionary,water:Dictionary,cultivated,farmed=null,survived=null,secured=null,demolition_ids:Array=[],care=null,hauling=null,tanks=null,lights=null,comfort=null,market=null,husbandry=null,market_distribution_ids:Array=[],trading=null,sewage=null)->bool:
+	func _cross_owner_valid(data:Dictionary,water:Dictionary,cultivated,farmed=null,survived=null,secured=null,demolition_ids:Array=[],care=null,hauling=null,tanks=null,lights=null,comfort=null,market=null,husbandry=null,market_distribution_ids:Array=[],trading=null,sewage=null,power=null)->bool:
 		# Only the existing narrowly scoped fixture: external stock exception.
 		var prior:=_development_fixture;_development_fixture=true
-		var ok:=super._cross_owner_valid(data,water,cultivated,farmed,survived,secured,demolition_ids,care,hauling,tanks,lights,comfort,market,husbandry,market_distribution_ids,trading,sewage)
+		var ok:=super._cross_owner_valid(data,water,cultivated,farmed,survived,secured,demolition_ids,care,hauling,tanks,lights,comfort,market,husbandry,market_distribution_ids,trading,sewage,power)
 		_development_fixture=prior;return ok
 var e
 func checkpoint()->Dictionary:

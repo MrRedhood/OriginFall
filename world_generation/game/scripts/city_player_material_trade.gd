@@ -33,17 +33,26 @@ const SELL_PRICE:={"cobble":1,"oak_log":3,"river_gravel":1,"common_reed_fiber":2
 # not a new geological source, domestic recipe or repeating commodity order.
 # Keep INITIAL and NEW_GOODS immutable for historical schema1–3 receipts.
 const IMPORTS:={"cast_bronze":{"units":12,"gate":"currency_metal","era":"Bronze Age","rank":3,"min_day":Camp.DAYS[3],"min_structures":Camp.TARGETS[3]},"aluminum_ingot":{"units":48,"gate":"currency_digital","era":"Modern","rank":8,"min_day":Camp.DAYS[8],"min_structures":Camp.TARGETS[8]}}
-const IMPORT_SELL_PRICE:={"cast_bronze":3,"aluminum_ingot":3}
+# Separate schema5 extension; existing metal-import schema4 is immutable.
+# Finite components for one commissioned civilian feeder, not domestic output.
+const ELECTRICAL_IMPORTS:={
+	"solar_cell":{"units":8,"gate":"currency_digital","additional_gate":"family_8_industry","era":"Modern","rank":8,"min_day":Camp.DAYS[8],"min_structures":Camp.TARGETS[8]},
+	"transformer_core":{"units":2,"gate":"currency_digital","additional_gate":"family_8_industry","era":"Modern","rank":8,"min_day":Camp.DAYS[8],"min_structures":Camp.TARGETS[8]},
+	"insulated_cable":{"units":64,"gate":"currency_digital","additional_gate":"family_8_industry","era":"Modern","rank":8,"min_day":Camp.DAYS[8],"min_structures":Camp.TARGETS[8]},
+	"electric_motor":{"units":1,"gate":"currency_digital","additional_gate":"family_8_industry","era":"Modern","rank":8,"min_day":Camp.DAYS[8],"min_structures":Camp.TARGETS[8]}}
+const IMPORT_SELL_PRICE:={"cast_bronze":3,"aluminum_ingot":3,"solar_cell":3,"transformer_core":3,"insulated_cable":3,"electric_motor":3}
 const MAX_UNIT_PRICE:=4
 static func initial_partner_stock()->Dictionary:
 	var result:=INITIAL.duplicate()
-	for resource in IMPORTS:result[resource]=int(IMPORTS[resource].units)
+	for resource in import_ids():result[resource]=int(import_detail(resource).units)
 	return result
-static func import_detail(resource:String)->Dictionary:return IMPORTS.get(resource,{}).duplicate()
+static func import_ids()->Array:return IMPORTS.keys()+ELECTRICAL_IMPORTS.keys()
+static func external_import(resource:String)->bool:return IMPORTS.has(resource) or ELECTRICAL_IMPORTS.has(resource)
+static func import_detail(resource:String)->Dictionary:return IMPORTS.get(resource,ELECTRICAL_IMPORTS.get(resource,{})).duplicate()
 func _import_unlocked(resource:String,techs:Array,era:String,day:int)->bool:
-	if not IMPORTS.has(resource):return true
-	var spec:Dictionary=IMPORTS[resource]
-	return "research."+str(spec.gate) in techs and day>=int(spec.min_day) and _stock.catalog.era_allows(era,str(spec.era))
+	if not external_import(resource):return true
+	var spec:Dictionary=import_detail(resource)
+	return "research."+str(spec.gate) in techs and (not spec.has("additional_gate") or "research."+str(spec.additional_gate) in techs) and day>=int(spec.min_day) and _stock.catalog.era_allows(era,str(spec.era))
 const FOOD_GOODS:=["wild_apple"]
 const FOOD_RESERVE_DAYS:=1
 var _world
@@ -162,7 +171,7 @@ func view(instance:String,lat:float,lon:float,day:int,techs:Array,era:String="")
 		var item:Dictionary=_stock.resource(res)
 		rows.append({"id":res,"name":str(item.get("name",res)),"category":str(item.get("category","")),"owned":int(_stock.available(res)),"merchant":int(_stock_partner[res]),"sell_price":price("sale",res),"buy_price":price("buy",res),"food":res in FOOD_GOODS,"player_sales_only":res in NEW_GOODS})
 		rows[-1]["activity"]=_activity.get(res,{}).duplicate()
-		if IMPORTS.has(res):rows[-1]["finite_external_import"]=import_detail(res)
+		if external_import(res):rows[-1]["finite_external_import"]=import_detail(res)
 		if terminal:rows[-1]["arrival_sale_units"]=delivery_quantities.get(res,[])
 	if check.ok:
 		var food:=_food_reserve(day)
@@ -173,14 +182,15 @@ func view(instance:String,lat:float,lon:float,day:int,techs:Array,era:String="")
 			for row in rows:
 				if row.id=="dry_firewood":row["winter_reserve"]=winter;break
 	var level:=standing(_sales_days)
-	return {"standing":level,"sales_days":_sales_days,"next_level_days":LEVEL_DAYS[level] if level<5 else 0,"ok":bool(check.ok),"reason":str(check.reason),"instance_id":instance,"day":day,"serial":_rows.size()+1,"player_balance":int(_money.public_balance) if _money!=null else 0,"merchant_balance":int(_money.treasury) if _money!=null and _money.active() else 0,"rows":rows,"limit":MAX_UNITS,"history_full":_rows.size()>=MAX_ROWS,"scope":"One shared finite abstract merchant partner; no restock or new credits. 12 expanded goods enter stock only via player sales; two era-gated finite external import lots never passively restock."+(" Retrieve warehouse-held lots into available stock before sale." if _construction.get_instance(instance).get("definition_id")==WAREHOUSE else "")+(" Exchange only on a real regional delivery day. Retrieve one matching whole delivered lot for each sale. No foreign caravan arrival is simulated." if terminal else "")}
+	return {"standing":level,"sales_days":_sales_days,"next_level_days":LEVEL_DAYS[level] if level<5 else 0,"ok":bool(check.ok),"reason":str(check.reason),"instance_id":instance,"day":day,"serial":_rows.size()+1,"player_balance":int(_money.public_balance) if _money!=null else 0,"merchant_balance":int(_money.treasury) if _money!=null and _money.active() else 0,"rows":rows,"limit":MAX_UNITS,"history_full":_rows.size()>=MAX_ROWS,"scope":"One shared finite abstract merchant partner; no restock or new credits. 12 expanded goods enter stock only via player sales; six separately era/research-gated finite external import lots never passively restock."+(" Retrieve warehouse-held lots into available stock before sale." if _construction.get_instance(instance).get("definition_id")==WAREHOUSE else "")+(" Exchange only on a real regional delivery day. Retrieve one matching whole delivered lot for each sale. No foreign caravan arrival is simulated." if terminal else "")}
 
 func quote(instance:String,kind:String,resource:String,units:Variant,lat:float,lon:float,day:int,techs:Array,era:String="")->Dictionary:
 	var v:=_site(instance,lat,lon,day,techs)
 	if not v.ok:return v
 	if kind not in ["sale","buy"] or not _stock_partner.has(resource) or not whole(units,1,MAX_UNITS):return {"ok":false,"reason":"Select a supported good, direction and 1–24 whole stock units."}
 	if not _import_unlocked(resource,techs,era,day):
-		return {"ok":false,"reason":"This finite import requires "+str(IMPORTS[resource].era)+" and "+str(IMPORTS[resource].gate).replace("_"," ")+" research."}
+		var spec:=import_detail(resource)
+		return {"ok":false,"reason":"This finite import requires "+str(spec.era)+" and "+str(spec.gate).replace("_"," ")+(" + "+str(spec.additional_gate).replace("_"," ") if spec.has("additional_gate") else "")+" research."}
 	var quantity:=int(units);var amount:=price(kind,resource)*quantity;var serial:=_rows.size()+1
 	var food:Dictionary={}
 	if kind=="sale" and resource in FOOD_GOODS:
@@ -232,7 +242,7 @@ func commit(raw:Dictionary,lat:float,lon:float,day:int,techs:Array,era:String=""
 	_record(row)
 	return {"ok":true,"reason":"%s %d %s · %d OriginCoin"%["Sold" if q.kind=="sale" else "Purchased",q.units,str(_stock.resource(q.resource).get("name",q.resource)),q.amount],"trade":row.duplicate(true)}
 
-func snapshot()->Dictionary:return {} if _rows.is_empty() else {"schema":4 if _rows.any(func(row):return IMPORTS.has(row.resource)) else 3 if _rows.any(func(row):return row.resource in NEW_GOODS) else 2 if _rows.any(func(row):return row.has("arrival")) else 1,"rows":_rows.duplicate(true)}
+func snapshot()->Dictionary:return {} if _rows.is_empty() else {"schema":5 if _rows.any(func(row):return ELECTRICAL_IMPORTS.has(row.resource)) else 4 if _rows.any(func(row):return IMPORTS.has(row.resource)) else 3 if _rows.any(func(row):return row.resource in NEW_GOODS) else 2 if _rows.any(func(row):return row.has("arrival")) else 1,"rows":_rows.duplicate(true)}
 func expected_external_ids()->Array:
 	var out:Array=[]
 	for row in _rows:
@@ -277,22 +287,24 @@ func restore(raw:Variant,day:int,production:Dictionary)->bool:
 	if raw==null or raw=={}:
 		if not money_rows.is_empty():return false
 		_rows=[];_rebuild_activity();_used_arrival_sales.clear();_stock_partner=initial_partner_stock();return true
-	if not raw is Dictionary or raw.size()!=2 or not whole(raw.get("schema"),1,4) or not raw.get("rows") is Array or raw.rows.is_empty() or raw.rows.size()>MAX_ROWS or money_rows.size()!=raw.rows.size() or _money==null or not _money.active():return false
+	if not raw is Dictionary or raw.size()!=2 or not whole(raw.get("schema"),1,5) or not raw.get("rows") is Array or raw.rows.is_empty() or raw.rows.size()>MAX_ROWS or money_rows.size()!=raw.rows.size() or _money==null or not _money.active():return false
 	var rows:Array[Dictionary]=[];var partner:=initial_partner_stock();var proofs:Dictionary={};var last_day:=-1
 	var sale_days:=0;var prior_sale:=-1;var discounted:=false
-	var restored_sales:Dictionary={};var any_arrival:=false;var any_new:=false;var any_import:=false
-	var completion_hours:Array=_completion_hours(production) if int(raw.schema)==4 else []
+	var restored_sales:Dictionary={};var any_arrival:=false;var any_new:=false;var any_import:=false;var any_electrical:=false
+	var completion_hours:Array=_completion_hours(production) if int(raw.schema)>=4 else []
 	for i in raw.rows.size():
 		var r:Variant=raw.rows[i];var serial:int=i+1
 		if not r is Dictionary or r.size()!=(8 if r.has("arrival") else 7) or (r.has("arrival") and (int(raw.schema)<2 or not r.arrival is String)) or not whole(r.get("serial"),serial,serial) or r.get("kind") not in ["sale","buy"] or not partner.has(r.get("resource")) or not r.get("instance_id") is String or not whole(r.get("units"),1,MAX_UNITS) or not whole(r.get("day"),maxi(0,last_day),day) or not whole(r.get("amount"),1,MAX_UNITS*MAX_UNIT_PRICE):return false
 		if r.resource in NEW_GOODS:
 			if int(raw.schema)<3:return false
 			any_new=true
-		if IMPORTS.has(r.resource):
-			var spec:Dictionary=IMPORTS[r.resource]
+		if external_import(r.resource):
+			var spec:=import_detail(r.resource)
 			var needed:=int(spec.min_structures)
-			if int(raw.schema)!=4 or int(r.day)<int(spec.min_day) or completion_hours.size()<needed or int(completion_hours[needed-1])>int(r.day)*24:return false
+			var electrical:=ELECTRICAL_IMPORTS.has(r.resource)
+			if int(raw.schema)<(5 if electrical else 4) or int(r.day)<int(spec.min_day) or completion_hours.size()<needed or int(completion_hours[needed-1])>int(r.day)*24:return false
 			any_import=true
+			if electrical:any_electrical=true
 		var quantity:=int(r.units);var when:=int(r.day);var amount:=price(str(r.kind),str(r.resource))*quantity
 		if r.kind=="sale" and when!=prior_sale:
 			prior_sale=when
@@ -323,7 +335,7 @@ func restore(raw:Variant,day:int,production:Dictionary)->bool:
 		rows.append({"serial":serial,"kind":str(r.kind),"resource":str(r.resource),"units":quantity,"amount":amount,"day":when,"instance_id":str(r.instance_id)})
 		if terminal:rows[-1]["arrival"]=r.arrival
 		last_day=when
-	var expected_schema:=4 if any_import else 3 if any_new else 2 if any_arrival else 1
+	var expected_schema:=5 if any_electrical else 4 if any_import else 3 if any_new else 2 if any_arrival else 1
 	if int(raw.schema)!=expected_schema:return false
 	_rows=rows;_rebuild_activity();_stock_partner=partner;_used_arrival_sales=restored_sales
 	return true
@@ -337,7 +349,8 @@ func validate_research(research)->bool:
 		if not gates.has(site):gates[site]=gate(str(_construction.get_instance(site).get("definition_id","")))
 		var required:String=gates[site]
 		if required.is_empty() or not research.purchased.has(required) or int(research.purchased[required])>int(row.day):return false
-		if IMPORTS.has(row.resource):
-			var spec:Dictionary=IMPORTS[row.resource]
+		if external_import(row.resource):
+			var spec:=import_detail(row.resource)
 			if not research.purchased.has(spec.gate) or int(research.purchased[spec.gate])>int(row.day) or int(row.day)<int(spec.min_day):return false
+			if spec.has("additional_gate") and (not research.purchased.has(spec.additional_gate) or int(research.purchased[spec.additional_gate])>int(row.day)):return false
 	return true

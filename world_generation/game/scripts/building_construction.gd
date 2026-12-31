@@ -38,6 +38,7 @@ const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.g
 const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
+const Power=preload("res://game/scripts/city_commissioned_power.gd")
 const PaidKiln=preload("res://game/scripts/city_paid_kiln.gd")
 const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
@@ -1555,6 +1556,8 @@ func _demolition_refund(r:Dictionary,d:Dictionary,pct:int)->Dictionary:
 	return refund
 
 func demolition_quote(id:String,techs:Array)->Dictionary:
+	var power=_power_provider()
+	if power!=null and power.locked_endpoint(id):return _result(false,"Retire the commissioned feeder before modifying its endpoints.")
 	if not _valid_techs(techs) or pending_work() or not _records.has(id) or _stock.is_tick_pending():return _result(false,"clock_busy_or_unknown_building")
 	var r:Dictionary=_records[id]
 	var d:=_record_definition(r)
@@ -1724,6 +1727,8 @@ func redevelop_housing_appearance(id:String,target_definition_id:String,day:int,
 # Shared eligibility for the existing repair command and the read-only
 # review. No repair, escrow or requested crew is created by inspection.
 func _repair_blocker(id:String)->String:
+	var power=_power_provider()
+	if power!=null and power.locked_endpoint(id):return "Retire the commissioned feeder before requesting endpoint repair."
 	if pending_work() or not _records.has(id):return "clock_busy_or_unknown_building"
 	var r:Dictionary=_records[id]
 	if r.status!="complete" or Portable.active(r) or int(r.condition)>=MAX_CONDITION:return "repair_not_needed_or_unavailable"
@@ -2389,7 +2394,10 @@ func restore(data:Dictionary)->bool:
 				var blockers:Array=_defs[records[inst].definition_id].get("operation_blockers",[])
 				if not blockers.is_empty() and not PaidKiln.accepts(_defs[records[inst].definition_id],_stock.catalog.recipe(str(job.get("recipe_id",""))),tile_placement_enabled()):
 					var utility=_water_provider()
-					if utility==null or records[inst].definition_id!="BLD-000100" or blockers!=["Process water and cloth washing are not yet simulated"] or not utility.can_restore_felt(job):return false
+					var power=_power_provider()
+					if Power.accepts(_defs[records[inst].definition_id],_stock.catalog.recipe(str(job.get("recipe_id",""))),tile_placement_enabled()):
+						if power==null or not power.can_restore_job(job):return false
+					elif utility==null or records[inst].definition_id!="BLD-000100" or blockers!=["Process water and cloth washing are not yet simulated"] or not utility.can_restore_felt(job):return false
 			if str(job.get("status","")) in ["running","blocked_output"]:used_crew+=int(job.get("workers",0))
 		if count!=int(data.recipe_serial):return false
 	if used_crew>int(data.crew_capacity):return false
@@ -2495,6 +2503,17 @@ func _predecessor_definition_ids(fingerprint:String)->Dictionary:
 			return allowed
 		prior_counts.append(count)
 	return {}
+
+# The session owns the service and stock; weak reference avoids a cycle.
+var _power_service:WeakRef
+func set_power_service(provider)->void:_power_service=weakref(provider) if provider!=null else null
+func _power_provider():return _power_service.get_ref() if _power_service!=null else null
+func power_status(hub:String)->Dictionary:
+	var power=_power_provider()
+	return power.view(hub) if power!=null else {}
+func power_quote(hub:String,day:int,techs:Array,era:String)->Dictionary:
+	var power=_power_provider()
+	return power.quote_for_hub(hub,day,techs,era) if power!=null else {}
 
 func set_utility_service(provider)->void:
 	## Trusted independent-session adapter only, never a player command.
@@ -2620,7 +2639,11 @@ func recipe_quote(instance_id:String,recipe_id:String,techs:Array,era:String,wor
 	# Structural condition is not proof that powered/cold/clean process services exist.
 	var operational_blockers:Array=_defs[_records[instance_id].definition_id].get("operation_blockers",[])
 	var service:Dictionary={}
-	if not operational_blockers.is_empty() and not PaidKiln.accepts(_defs[_records[instance_id].definition_id],_stock.catalog.recipe(recipe_id),tile_placement_enabled()):
+	var power=_power_provider()
+	var commissioned:=Power.accepts(_defs[_records[instance_id].definition_id],_stock.catalog.recipe(recipe_id),tile_placement_enabled())
+	if commissioned and (power==null or not power.recipe_allowed(instance_id)):
+		return {"ready":false,"reasons":["Electricity unavailable: commission the exact paid solar feeder and electric motor first."],"missing":{}}
+	if not operational_blockers.is_empty() and not commissioned and not PaidKiln.accepts(_defs[_records[instance_id].definition_id],_stock.catalog.recipe(recipe_id),tile_placement_enabled()):
 		var utility=_water_provider()
 		if utility==null or not utility.exact_felt_type(instance_id,recipe_id,operational_blockers):return {"ready":false,"reasons":operational_blockers.duplicate(),"missing":{}}
 		service=utility.quote_felt(instance_id)
@@ -2629,6 +2652,7 @@ func recipe_quote(instance_id:String,recipe_id:String,techs:Array,era:String,wor
 	if not _stock.has_method("quote"):return {"ready":false,"reasons":["Production engine unavailable"],"missing":{}}
 	var result:Dictionary=_stock.quote(recipe_id,Industry.station(str(_records[instance_id].definition_id)),techs,era,workers,instance_id)
 	if not service.is_empty():result["water_service"]=service
+	if commissioned:result["power_service"]="Commissioned full duty only; weather or absent willing workers may pause this job. No guaranteed next-day output."
 	return result
 
 func start_recipe(instance_id:String,recipe_id:String,techs:Array,era:String,workers:int=1)->Dictionary:

@@ -110,7 +110,7 @@ func credit_external(id:String,quantity:int,receipt_id:String)->bool:
 	# Internal trust boundary: caller already owned/debited finite upstream stock.
 	# UI never invents receipt IDs to acquire materials.
 	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
-	if receipt_id.begins_with("production:") or receipt_id.begins_with("trade:") or not _receipt_identity_available(receipt_id):return _fail("Duplicate or invalid external receipt")
+	if receipt_id.begins_with("production:") or receipt_id.begins_with("trade:") or receipt_id.begins_with("power-commission:") or not _receipt_identity_available(receipt_id):return _fail("Duplicate or invalid external receipt")
 	if not _receipt_capacity_available():return _fail("Production receipt limit reached; existing stock history must be preserved")
 	if not catalog.has_resource(id) or quantity<=0 or quantity>MAX_STOCK:return _fail("Unknown resource or invalid stock units")
 	var req:Dictionary={};req[id]=quantity
@@ -281,9 +281,27 @@ func finish_trade_material(serial:int,accepted:bool)->bool:
 			_subtract(req);_external.erase(row.id)
 	_trade_inflight={};return true
 
+# One synchronous, exact typed hardware debit. No intermediate held lot,
+# incomplete receipt or generic reservation namespace may authorize power.
+# The commissioned service binds the checked physical route into the ID.
+func commit_power_hardware(requirements:Dictionary,receipt_id:String)->bool:
+	if not _ready() or clock%24!=0 or not _receipt_capacity_available() or not _receipt_identity_available(receipt_id):return _fail("Power commissioning boundary or receipt unavailable")
+	var parts:=receipt_id.split(":")
+	if parts.size()!=3 or parts[0]!="power-commission" or not parts[1].begins_with("BUILD-") or parts[2].length()!=64:return _fail("Invalid power commissioning receipt identity")
+	var serial:=parts[1].trim_prefix("BUILD-")
+	if serial.length()!=8 or not serial.is_valid_int() or int(serial)<1 or parts[1]!="BUILD-%08d"%int(serial):return _fail("Invalid power feeder identity")
+	for digit in parts[2]:
+		if digit not in "0123456789abcdef":return _fail("Invalid power route digest")
+	if not _valid_units(requirements) or requirements.size()!=4 or not _whole(requirements.get("solar_cell"),8,8) or not _whole(requirements.get("transformer_core"),2,2) or not _whole(requirements.get("electric_motor"),1,1) or not _whole(requirements.get("insulated_cable"),2,37):return _fail("Invalid exact power equipment bill")
+	for resource in requirements:
+		if available(resource)<int(requirements[resource]):return _fail("Insufficient owned "+str(resource))
+	_subtract(requirements)
+	_reservations[receipt_id]={"status":"consumed","requirements":_normalized(requirements),"hour":clock}
+	return true
+
 func reserve_inputs(requirements:Dictionary,receipt_id:String)->bool:
 	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
-	if receipt_id.begins_with("production:") or receipt_id.begins_with("market-release:") or receipt_id.begins_with("trade:"):return _fail("Private production receipt namespace")
+	if receipt_id.begins_with("production:") or receipt_id.begins_with("market-release:") or receipt_id.begins_with("trade:") or receipt_id.begins_with("power-commission:"):return _fail("Private production receipt namespace")
 	return _reserve(requirements,receipt_id)
 
 func _reserve(requirements:Dictionary,receipt_id:String)->bool:
@@ -299,7 +317,7 @@ func _reserve(requirements:Dictionary,receipt_id:String)->bool:
 
 func consume_reservation(receipt_id:String)->bool:
 	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
-	if receipt_id.begins_with("production:") or receipt_id.begins_with("market-release:") or receipt_id.begins_with("trade:"):return _fail("Private production receipt")
+	if receipt_id.begins_with("production:") or receipt_id.begins_with("market-release:") or receipt_id.begins_with("trade:") or receipt_id.begins_with("power-commission:"):return _fail("Private production receipt")
 	return _consume(receipt_id)
 func _consume(receipt_id:String)->bool:
 	if not _reservations.has(receipt_id) or _reservations[receipt_id].status!="reserved":return _fail("Reservation unavailable")
@@ -308,7 +326,7 @@ func _consume(receipt_id:String)->bool:
 
 func release_reservation(receipt_id:String)->bool:
 	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
-	if receipt_id.begins_with("production:") or receipt_id.begins_with("market-release:") or receipt_id.begins_with("trade:"):return _fail("Private production receipt")
+	if receipt_id.begins_with("production:") or receipt_id.begins_with("market-release:") or receipt_id.begins_with("trade:") or receipt_id.begins_with("power-commission:"):return _fail("Private production receipt")
 	return _release(receipt_id)
 func _release(receipt_id:String)->bool:
 	if not _reservations.has(receipt_id) or _reservations[receipt_id].status!="reserved":return _fail("Reservation unavailable")
@@ -438,10 +456,28 @@ func set_named_workday(day:int,caps:Dictionary)->bool:
 		if not _jobs.has(id) or not _whole(caps[id],0,100):return false
 	_named_workday=day;_named_worker_caps=caps.duplicate()
 	return true
+# Session-only electricity authorization, reconstructed before each live
+# workday. Standalone catalog/exhaustive recipe owners retain old behavior.
+var _electricity_gate:=false
+var _electric_workday:=-1
+var _electric_job:=""
+func enable_electricity_gate()->void:_electricity_gate=true
+func named_workday_workers(day:int,id:String)->int:
+	return int(_named_worker_caps.get(id,0)) if _named_workday==day else 0
+func set_electric_workday(day:int,id:String)->bool:
+	if not _electricity_gate or day<1 or day>40000000:return false
+	if not id.is_empty():
+		var row:Dictionary=_jobs.get(id,{})
+		if row.get("station_type")!="BLD-000139" or not id.begins_with("BUILDJOB-"):return false
+	_electric_workday=day;_electric_job=id;return true
 func _work(id:String,at:int)->void:
 	var j:Dictionary=_jobs[id];var r:=recipe(j.recipe_id)
 	var workers:=int(j.workers)
 	if ceili(float(at)/24.0)==_named_workday:workers=mini(workers,int(_named_worker_caps.get(id,0)))
+	if _electricity_gate and j.station_type=="BLD-000139" and id.begins_with("BUILDJOB-") and (ceili(float(at)/24.0)!=_electric_workday or id!=_electric_job):
+		# A previously fully processed blocked-output job may release its own
+		# held output once space is available, but gets no new labor or time.
+		workers=0
 	if workers>0:
 		j.elapsed_hours=mini(int(r.min_hours),int(j.elapsed_hours)+1)
 		j.labor_done=mini(int(r.labor_hours),int(j.labor_done)+workers)
@@ -486,6 +522,8 @@ func execute_command(command:Dictionary)->Dictionary:
 	return {"ok":ok,"error":"" if ok else (last_error if not last_error.is_empty() else "Malformed command")}
 
 func station_busy(instance_id:String)->bool:return _station_locks.has(instance_id)
+# Existing one-station lock index; no active-job list allocation for feeder UI.
+func active_job_at_station(instance_id:String)->Dictionary:return job(str(_station_locks.get(instance_id,"")))
 func reservations_snapshot()->Dictionary:return _reservations.duplicate(true)
 
 func snapshot()->Dictionary:
@@ -698,7 +736,7 @@ func jobs_snapshot()->Dictionary:return _jobs.duplicate(true)
 
 
 func can_credit_external(id:String,quantity:int,receipt_id:String)->bool:
-	if not catalog.valid or _pending or receipt_id.begins_with("production:") or receipt_id.begins_with("trade:") or not _receipt_available(receipt_id):return false
+	if not catalog.valid or _pending or receipt_id.begins_with("production:") or receipt_id.begins_with("trade:") or receipt_id.begins_with("power-commission:") or not _receipt_available(receipt_id):return false
 	return catalog.has_resource(id) and quantity>0 and quantity<=MAX_STOCK and available(id)<=MAX_STOCK-quantity
 
 

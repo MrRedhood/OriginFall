@@ -21,6 +21,7 @@ const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
 const PortableCatalog=preload("res://game/scripts/city_portable_shelter_catalog.gd")
+const CommissionedPower=preload("res://game/scripts/city_commissioned_power.gd")
 const MaterialTrade=preload("res://game/scripts/city_player_material_trade.gd")
 const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
 const NoticeBoard=preload("res://game/scripts/city_public_notice_board.gd")
@@ -150,15 +151,20 @@ func definition(asset_id:String)->Dictionary:
 		result["find"]="Complete the original reserved drained site. A cellar holds only approved stocks; grains, meat, seeds and water require other specific stores."
 		result["acquire"]="Unlock the original Neolithic Industry family, pay the existing three construction stages, then deposit genuine harvested root crops."
 		result["status"]="Verified original authored cellar exterior within unchanged 10 × 8 m paid reservation; finite owned crop storage implemented."
+	if not result.is_empty() and asset_id in CommissionedPower.TYPES and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and CommissionedPower.supported(construction_catalog.definition(asset_id)):
+		result["profile_construction_scope"]="staged_construction"
+		result["use"]=CommissionedPower.equipment_description(asset_id)
+		result["acquire"]="Research actual Modern electrical family and the original site gate, fund and complete all three original paid structures, buy limited external components with earned OriginCoin, then confirm exact commissioning in the transformer project panel."
+		result["status"]="Conditional one-feeder service; no output from the generic shell or any lab instrumentation."
 	if not result.is_empty() and asset_id==MaterialTrade.ID and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and MaterialTrade.matches(construction_catalog.definition(asset_id)):
 		result["profile_construction_scope"]="staged_construction"
 		result["description"]="Original authored building-materials supply yard, 11.65 × 9.85 m geometry within the unchanged paid 13 × 11 m reservation."
-		result["use"]="Player-confirmed purchases and sales of 17 baseline materials, fuel, crafted goods and wild apples plus two researched finite metal imports with one finite abstract external merchant. Twelve added types start with zero merchant stock and enter its offers only through actual player sales. Transparent prices, finite owned lots and counterparty credits. No tax, passive income, automatic sale or stock restock."
+		result["use"]="Player-confirmed purchases and sales of 17 baseline materials, fuel, crafted goods and wild apples plus researched finite metal and electrical equipment imports with one finite abstract external merchant. Twelve added types start with zero merchant stock and enter its offers only through actual player sales. Transparent prices, finite owned lots and counterparty credits. No tax, passive income, automatic sale or stock restock."
 		result["find"]="Completed researched yard on eligible drained ground. Select within 120 m to trade using OriginCoin after currency research."
 		result["acquire"]="Pay the three historical construction stages and research Neolithic Industry and OriginCoin. Only actual confirmed sales earn player credits."
 		result["status"]="Finite player goods trading implemented; no global NPC civilizations, merchant circulation or automatic income."
 	if not result.is_empty() and asset_id in ["PBL-000179","PBL-000180"] and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and Exteriors.matches(construction_catalog.definition(asset_id)):
-		result=result.duplicate(true);result["profile_construction_scope"]="staged_construction";result["use"]="Completed local wastewater route endpoint: connect in Plan to the researched bathhouse and other endpoint using owned ceramic pipe. Finite paid-wash accounting, no stock output or drinking water.";result["status"]="Conditional playable service endpoint; requires a complete installed route."
+		result=result.duplicate(true);result["profile_construction_scope"]="staged_construction";result["use"]="Completed local wastewater route endpoint: connect in Plan to the researched bathhouse and other endpoint using owned ceramic pipe. Finite paid-wash accounting, no stock output or drinking water.";result["status"]="Conditional playable service endpoint; requires a complete installed route. Endpoint demolition is not currently supported."
 	if not result.is_empty() and asset_id==NoticeBoard.ID and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and NoticeBoard.matches(construction_catalog.definition(asset_id)):
 		result["profile_construction_scope"]="staged_construction"
 		result["description"]="Original authored public information board, 3 × 1.8 m exterior within the historical paid 10 × 8 m site."
