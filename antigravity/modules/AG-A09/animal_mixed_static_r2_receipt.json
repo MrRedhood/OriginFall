@@ -1,0 +1,2318 @@
+{
+  "blender_version": "4.3.2",
+  "blocked": {},
+  "future_only": true,
+  "live_promotions": 0,
+  "packs": [
+    {
+      "future_bytes": 3262340,
+      "future_sha256": "5aff3c3b21ab77445ee1837e88072c82ed19e377accfc625ef9803be234e8690",
+      "logical_binary_prefix_bytes": 2966068,
+      "native_clips": [
+        "PAN-000028_behavior",
+        "PAN-000028_natural_swim",
+        "PAN-000028_natural_fast_swim",
+        "PAN-000029_behavior",
+        "PAN-000029_natural_swim",
+        "PAN-000029_natural_fast_swim",
+        "PAN-000030_behavior",
+        "PAN-000030_natural_walk",
+        "PAN-000030_natural_run",
+        "PAN-000031_behavior",
+        "PAN-000031_natural_flight",
+        "PAN-000031_natural_fast_flight",
+        "PAN-000032_behavior",
+        "PAN-000032_natural_walk",
+        "PAN-000032_natural_run",
+        "PAN-000033_behavior",
+        "PAN-000033_natural_walk",
+        "PAN-000033_natural_run",
+        "PAN-000034_behavior",
+        "PAN-000034_natural_flight",
+        "PAN-000034_natural_fast_flight"
+      ],
+      "original_meshes": 21,
+      "original_nodes": 137,
+      "original_skin_joint_bindings": 109,
+      "original_skins": 7,
+      "output_filename": "Priority_Ecology_001.glb",
+      "roles": [
+        {
+          "center_delta_m": [
+            0.0005258619785308838,
+            0.0009700164664536715,
+            0.00030537694692611694
+          ],
+          "extent_ratios": [
+            1.002871839834343,
+            0.9816445183049932,
+            0.987184465732598
+          ],
+          "ground_contact_drift_m": 0.001940032932907343,
+          "id": "PAN-000030",
+          "mobile_bounds": [
+            [
+              -0.10548188537359238,
+              0.007967736572027206,
+              -0.18932221829891205
+            ],
+            [
+              0.2617894113063812,
+              0.1117199957370758,
+              0.18910831212997437
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.32314029335975647,
+                  0.21223773062229156,
+                  0.1274433583021164
+                ],
+                [
+                  0.6103407144546509,
+                  0.4125429093837738,
+                  0.2050812542438507
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -0.10548188537359238,
+              0.0060277036391198635,
+              -0.19208396971225739
+            ],
+            [
+              0.26073768734931946,
+              0.1117199957370758,
+              0.19125930964946747
+            ]
+          ],
+          "original_r2_triangles": 182,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 148,
+            "vertices": 92
+          },
+          "r2_triangles": 148,
+          "source_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.32314030670634014,
+                  0.21223773556115053,
+                  0.1274433508812085
+                ],
+                [
+                  0.6104982070649272,
+                  0.41254291599908444,
+                  0.2050812542915999
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PAN-000030_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            -0.0003103669732809067,
+            3.725290298461914e-09
+          ],
+          "extent_ratios": [
+            1.0,
+            0.985770999441756,
+            0.9726313623359809
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "PAN-000031",
+          "mobile_bounds": [
+            [
+              -0.07979999482631683,
+              0.015275434590876102,
+              -0.12011996656656265
+            ],
+            [
+              0.06270000338554382,
+              0.058279264718294144,
+              0.12011997401714325
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.16203555464744568,
+                  0.11953917890787125,
+                  0.07618829607963562
+                ],
+                [
+                  0.6795452833175659,
+                  0.5906156897544861,
+                  0.40198367834091187
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -0.07979999482631683,
+              0.015275434590876102,
+              -0.12349999696016312
+            ],
+            [
+              0.06270000338554382,
+              0.05889999866485596,
+              0.12349999696016312
+            ]
+          ],
+          "original_r2_triangles": 168,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 148,
+            "vertices": 84
+          },
+          "r2_triangles": 148,
+          "source_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.1620355535210193,
+                  0.11953917753871977,
+                  0.07618829633020524
+                ],
+                [
+                  0.6795452811474785,
+                  0.5906157015335317,
+                  0.40198367284657055
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PAN-000031_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            1.0386109352111816e-05,
+            -0.000263226218521595,
+            0.0005431361496448517
+          ],
+          "extent_ratios": [
+            0.9999578399909099,
+            1.0044913925272623,
+            1.0048540040031375
+          ],
+          "ground_contact_drift_m": 0.00052645243704319,
+          "id": "PAN-000033",
+          "mobile_bounds": [
+            [
+              -0.3357362151145935,
+              0.004733779933303595,
+              -0.11189445853233337
+            ],
+            [
+              0.15694259107112885,
+              0.12247386574745178,
+              0.11298073083162308
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.18782329559326172,
+                  0.21953155100345612,
+                  0.21223773062229156
+                ],
+                [
+                  0.22696268558502197,
+                  0.2663614749908447,
+                  0.2581826448440552
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -0.33575698733329773,
+              0.005260232370346785,
+              -0.11189445853233337
+            ],
+            [
+              0.15694259107112885,
+              0.12247386574745178,
+              0.11189445853233337
+            ]
+          ],
+          "original_r2_triangles": 180,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 148,
+            "vertices": 82
+          },
+          "r2_triangles": 148,
+          "source_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.18782330052643625,
+                  0.21953154802777142,
+                  0.21223773556115053
+                ],
+                [
+                  0.22696269169146258,
+                  0.26636148622873274,
+                  0.2581826504921035
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PAN-000033_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            -0.0007644370198249817,
+            -0.00016975775361061096,
+            -7.061287760734558e-05
+          ],
+          "extent_ratios": [
+            0.9814681933583718,
+            0.986557209903471,
+            0.9723875735979335
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "PAN-000034",
+          "mobile_bounds": [
+            [
+              -0.045099999755620956,
+              0.008843672461807728,
+              -0.0695963203907013
+            ],
+            [
+              0.035871125757694244,
+              0.03376048430800438,
+              0.0694550946354866
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.046662088483572006,
+                  0.056122682988643646,
+                  0.042313266545534134
+                ],
+                [
+                  0.7156938910484314,
+                  0.39157700538635254,
+                  0.08650339394807816
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -0.045099999755620956,
+              0.008843672461807728,
+              -0.07149999588727951
+            ],
+            [
+              0.03739999979734421,
+              0.0340999998152256,
+              0.07149999588727951
+            ]
+          ],
+          "original_r2_triangles": 182,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 148,
+            "vertices": 84
+          },
+          "r2_triangles": 148,
+          "source_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.04666208896009766,
+                  0.05612268253604944,
+                  0.04231326771953918
+                ],
+                [
+                  0.7304646372167544,
+                  0.40198367284657055,
+                  0.08865491721980621
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PAN-000034_R2_mobile_v1"
+        }
+      ],
+      "source_path": "assets/runtime/fauna/Priority_Ecology_001.glb",
+      "source_pins": {
+        "bytes": 3237572,
+        "git_blob": "bec1d1bf5f5f0c698da853b4b233d9e9cf225e64",
+        "sha256": "2cda41eba9547553e5e6e20ba4f1ce77e1fed06353f132c6a5e291dd68c85995"
+      }
+    },
+    {
+      "future_bytes": 2986912,
+      "future_sha256": "07f6677c076280b8155a62ec510a9a9eb2323f6625a72ef8a1cff582b45aa0da",
+      "logical_binary_prefix_bytes": 2270252,
+      "native_clips": [
+        "PAN-000035_idle",
+        "PAN-000035_attention",
+        "PAN-000035_tail_sway",
+        "PAN-000035_independent_walk",
+        "PAN-000035_independent_run",
+        "PAN-000035_natural_eat",
+        "PAN-000035_natural_drink",
+        "PAN-000036_idle",
+        "PAN-000036_attention",
+        "PAN-000036_tail_sway",
+        "PAN-000036_independent_walk",
+        "PAN-000036_independent_run",
+        "PAN-000036_natural_eat",
+        "PAN-000036_natural_drink",
+        "PAN-000037_idle",
+        "PAN-000037_attention",
+        "PAN-000037_tail_sway",
+        "PAN-000037_independent_walk",
+        "PAN-000037_independent_run",
+        "PAN-000037_natural_eat",
+        "PAN-000037_natural_drink",
+        "PAN-000038_idle",
+        "PAN-000038_attention",
+        "PAN-000038_tail_sway",
+        "PAN-000038_independent_walk",
+        "PAN-000038_independent_run",
+        "PAN-000038_natural_eat",
+        "PAN-000038_natural_drink",
+        "PAN-000039_idle",
+        "PAN-000039_attention",
+        "PAN-000039_tail_sway",
+        "PAN-000039_independent_walk",
+        "PAN-000039_independent_run",
+        "PAN-000039_natural_eat",
+        "PAN-000039_natural_drink",
+        "PAN-000040_idle",
+        "PAN-000040_attention",
+        "PAN-000040_tail_sway",
+        "PAN-000040_independent_walk",
+        "PAN-000040_independent_run",
+        "PAN-000040_natural_eat",
+        "PAN-000040_natural_drink",
+        "PAN-000041_idle",
+        "PAN-000041_attention",
+        "PAN-000041_tail_sway",
+        "PAN-000041_independent_walk",
+        "PAN-000041_independent_run",
+        "PAN-000041_natural_eat",
+        "PAN-000041_natural_drink",
+        "PAN-000042_idle",
+        "PAN-000042_attention",
+        "PAN-000042_tail_sway",
+        "PAN-000042_independent_walk",
+        "PAN-000042_independent_run",
+        "PAN-000042_natural_eat",
+        "PAN-000042_natural_drink",
+        "PAN-000042_natural_attack"
+      ],
+      "original_meshes": 24,
+      "original_nodes": 160,
+      "original_skin_joint_bindings": 128,
+      "original_skins": 8,
+      "output_filename": "Priority_Fictional_Grazers_001.glb",
+      "roles": [
+        {
+          "center_delta_m": [
+            0.0061692893505096436,
+            0.0,
+            0.009307309985160828
+          ],
+          "extent_ratios": [
+            0.9930726708806382,
+            1.0,
+            0.9507346676710112
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "PAN-000035",
+          "mobile_bounds": [
+            [
+              -0.8654730319976807,
+              0.03260460123419762,
+              -0.3673025667667389
+            ],
+            [
+              0.9033335447311401,
+              1.5384246110916138,
+              0.3859078288078308
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.07226672768592834,
+                  0.061249714344739914,
+                  0.045181963592767715
+                ],
+                [
+                  0.5647059082984924,
+                  0.4910200536251068,
+                  0.32777905464172363
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -0.8778116106987,
+              0.03260460123419762,
+              -0.39612486958503723
+            ],
+            [
+              0.9033335447311401,
+              1.5384246110916138,
+              0.3961155116558075
+            ]
+          ],
+          "original_r2_triangles": 182,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 148,
+            "vertices": 89
+          },
+          "r2_triangles": 148,
+          "source_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.07226672770275426,
+                  0.061249713893339434,
+                  0.045181963836118104
+                ],
+                [
+                  0.5647058823529412,
+                  0.49102006561379413,
+                  0.32777904936293584
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PAN-000035_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            -0.0004862546920776367,
+            0.0,
+            0.006159842014312744
+          ],
+          "extent_ratios": [
+            1.0003420795931743,
+            1.0,
+            0.9839905854076639
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "PAN-000036",
+          "mobile_bounds": [
+            [
+              -1.2318371534347534,
+              0.023632457479834557,
+              -0.6179064512252808
+            ],
+            [
+              1.6120684146881104,
+              1.9842292070388794,
+              0.6295355558395386
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.049713894724845886,
+                  0.042313266545534134,
+                  0.029556725174188614
+                ],
+                [
+                  0.38643473386764526,
+                  0.33716335892677307,
+                  0.2501564025878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -1.2308646440505981,
+              0.023632457479834557,
+              -0.6342141628265381
+            ],
+            [
+              1.6120684146881104,
+              1.9842292070388794,
+              0.6335235834121704
+            ]
+          ],
+          "original_r2_triangles": 182,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 148,
+            "vertices": 84
+          },
+          "r2_triangles": 148,
+          "source_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.04971389333943694,
+                  0.04231326771953918,
+                  0.029556725413900968
+                ],
+                [
+                  0.3864347295338369,
+                  0.33716334782940416,
+                  0.25015640497444114
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PAN-000036_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            -0.000376284122467041,
+            -0.06966042518615723,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0004064438050235,
+            0.9312921494982013,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "PAN-000037",
+          "mobile_bounds": [
+            [
+              -0.8330945372581482,
+              0.0494270883500576,
+              -0.26210689544677734
+            ],
+            [
+              1.0192503929138184,
+              1.9378345012664795,
+              0.2549590766429901
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.08650339394807816,
+                  0.07035934925079346,
+                  0.049713894724845886
+                ],
+                [
+                  0.5647059082984924,
+                  0.4910200536251068,
+                  0.32777905464172363
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -0.8323419690132141,
+              0.0494270883500576,
+              -0.26210689544677734
+            ],
+            [
+              1.0192503929138184,
+              2.077155351638794,
+              0.2549590766429901
+            ]
+          ],
+          "original_r2_triangles": 182,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 148,
+            "vertices": 86
+          },
+          "r2_triangles": 148,
+          "source_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.05780117494468605,
+                  0.04666208896009766,
+                  0.033112077515831236
+                ],
+                [
+                  0.5647058823529412,
+                  0.49102006561379413,
+                  0.32777904936293584
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PAN-000037_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            -0.00047767162322998047,
+            -0.0427623987197876,
+            -0.00849604606628418
+          ],
+          "extent_ratios": [
+            1.0003687920729676,
+            0.9680378455139608,
+            0.8777961041184142
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "PAN-000038",
+          "mobile_bounds": [
+            [
+              -1.1718248128890991,
+              0.04499254375696182,
+              -0.5615426898002625
+            ],
+            [
+              1.4195963144302368,
+              2.635282278060913,
+              0.5449077486991882
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.08227664977312088,
+                  0.06662088632583618,
+                  0.046662088483572006
+                ],
+                [
+                  0.5647059082984924,
+                  0.4910200536251068,
+                  0.32777905464172363
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -1.1708694696426392,
+              0.04499254375696182,
+              -0.630064845085144
+            ],
+            [
+              1.4195963144302368,
+              2.7208070755004883,
+              0.6304219961166382
+            ]
+          ],
+          "original_r2_triangles": 182,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 148,
+            "vertices": 86
+          },
+          "r2_triangles": 148,
+          "source_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.06848249027237355,
+                  0.05612268253604944,
+                  0.03955138475623712
+                ],
+                [
+                  0.5647058823529412,
+                  0.49102006561379413,
+                  0.32777904936293584
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PAN-000038_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            -0.07407736778259277,
+            -0.0008526742458343506
+          ],
+          "extent_ratios": [
+            1.0,
+            0.9139508619932053,
+            0.9776400577086196
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "PAN-000039",
+          "mobile_bounds": [
+            [
+              -1.1185678243637085,
+              0.03679180517792702,
+              -0.6213995218276978
+            ],
+            [
+              1.244119644165039,
+              1.6103827953338623,
+              0.6130529642105103
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.0630045011639595,
+                  0.056122682988643646,
+                  0.043732356280088425
+                ],
+                [
+                  0.3813229501247406,
+                  0.3324483036994934,
+                  0.29176774621009827
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -1.1185678243637085,
+              0.03679180517792702,
+              -0.6346636414527893
+            ],
+            [
+              1.244119644165039,
+              1.7585375308990479,
+              0.6280224323272705
+            ]
+          ],
+          "original_r2_triangles": 182,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 148,
+            "vertices": 86
+          },
+          "r2_triangles": 148,
+          "source_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.06300450141145952,
+                  0.05612268253604944,
+                  0.04373235675593194
+                ],
+                [
+                  0.3864347295338369,
+                  0.33716334782940416,
+                  0.2917677576867323
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PAN-000039_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            -0.0003070235252380371,
+            0.0,
+            0.0
+          ],
+          "extent_ratios": [
+            1.000404341724255,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "PAN-000040",
+          "mobile_bounds": [
+            [
+              -0.6701470613479614,
+              0.01322338916361332,
+              -0.2726113796234131
+            ],
+            [
+              0.8491008877754211,
+              0.7569165825843811,
+              0.2665883004665375
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.06662088632583618,
+                  0.05447470769286156,
+                  0.03955138474702835
+                ],
+                [
+                  0.3967498242855072,
+                  0.26225680112838745,
+                  0.18117037415504456
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -0.6695330142974854,
+              0.01322338916361332,
+              -0.2726113796234131
+            ],
+            [
+              0.8491008877754211,
+              0.7569165825843811,
+              0.2665883004665375
+            ]
+          ],
+          "original_r2_triangles": 182,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 148,
+            "vertices": 82
+          },
+          "r2_triangles": 148,
+          "source_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.06662088960097658,
+                  0.054474708171206226,
+                  0.03955138475623712
+                ],
+                [
+                  0.39674982833600364,
+                  0.2622568093385214,
+                  0.1811703669794766
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PAN-000040_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            -0.000722348690032959,
+            -0.00012725591659545898,
+            -0.000298086553812027
+          ],
+          "extent_ratios": [
+            1.0012032049790587,
+            0.9995225947094933,
+            0.9844900683358244
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "PAN-000041",
+          "mobile_bounds": [
+            [
+              -0.6623318195343018,
+              0.026693975552916527,
+              -0.12522220611572266
+            ],
+            [
+              0.5398204922676086,
+              0.5595542788505554,
+              0.1246260330080986
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.05127031356096268,
+                  0.042313266545534134,
+                  0.030716411769390106
+                ],
+                [
+                  0.7166037559509277,
+                  0.5525183081626892,
+                  0.34854957461357117
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -0.6608871221542358,
+              0.026693975552916527,
+              -0.12689220905303955
+            ],
+            [
+              0.5398204922676086,
+              0.5598087906837463,
+              0.12689220905303955
+            ]
+          ],
+          "original_r2_triangles": 182,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 148,
+            "vertices": 78
+          },
+          "r2_triangles": 148,
+          "source_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.051270313572899975,
+                  0.04231326771953918,
+                  0.030716411078049895
+                ],
+                [
+                  0.7529411764705882,
+                  0.5840848401617457,
+                  0.3662470435645075
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PAN-000041_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            6.441771984100342e-05,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            1.00031473796151,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "PAN-000042",
+          "mobile_bounds": [
+            [
+              -0.21018096804618835,
+              -0.0018496045377105474,
+              -0.09715248644351959
+            ],
+            [
+              0.22832095623016357,
+              0.4076211452484131,
+              0.09248317033052444
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.06662088632583618,
+                  0.061249714344739914,
+                  0.049713894724845886
+                ],
+                [
+                  0.8148470520973206,
+                  0.7913023829460144,
+                  0.7083695530891418
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -0.21018096804618835,
+              -0.0018496045377105474,
+              -0.09715248644351959
+            ],
+            [
+              0.22832095623016357,
+              0.4074923098087311,
+              0.09248317033052444
+            ]
+          ],
+          "original_r2_triangles": 170,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 148,
+            "vertices": 82
+          },
+          "r2_triangles": 148,
+          "source_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.06662088960097658,
+                  0.061249713893339434,
+                  0.04971389333943694
+                ],
+                [
+                  0.8148470283054856,
+                  0.791302357518883,
+                  0.708369573510338
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PAN-000042_R2_mobile_v1"
+        }
+      ],
+      "source_path": "assets/runtime/fauna/Priority_Fictional_Grazers_001.glb",
+      "source_pins": {
+        "bytes": 2938012,
+        "git_blob": "f81c12f86ab8db0b43b88a0ca2c75f8127305b47",
+        "sha256": "d8b2e7b768ab5ed165d7792a9ba0ae9e0914ccaaca2dcd68dd46b7d2153d11df"
+      }
+    },
+    {
+      "future_bytes": 3241924,
+      "future_sha256": "985e8f0e6b044aa70028279ee7096fdc9b9e0992f0f9fc616d297ca943ad75d5",
+      "logical_binary_prefix_bytes": 2948200,
+      "native_clips": [
+        "PAN-000043_behavior",
+        "PAN-000043_independent_walk",
+        "PAN-000043_independent_run",
+        "PAN-000043_independent_swim",
+        "PAN-000044_behavior",
+        "PAN-000044_independent_walk",
+        "PAN-000044_independent_run",
+        "PAN-000045_behavior",
+        "PAN-000045_independent_walk",
+        "PAN-000045_independent_run",
+        "PAN-000046_behavior",
+        "PAN-000046_independent_walk",
+        "PAN-000046_independent_run",
+        "PAN-000047_behavior",
+        "PAN-000047_independent_walk",
+        "PAN-000047_independent_run",
+        "PAN-000048_behavior",
+        "PAN-000048_peck",
+        "PAN-000048_drink",
+        "PAN-000048_wing_flight",
+        "PAN-000048_launch"
+      ],
+      "original_meshes": 18,
+      "original_nodes": 117,
+      "original_skin_joint_bindings": 93,
+      "original_skins": 6,
+      "output_filename": "Priority_Wetland_001.glb",
+      "roles": [
+        {
+          "center_delta_m": [
+            -0.0024805665016174316,
+            0.0021221786737442017,
+            0.0024411529302597046
+          ],
+          "extent_ratios": [
+            1.0054152545262014,
+            1.0190970101569066,
+            0.992985838864095
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "PAN-000043",
+          "mobile_bounds": [
+            [
+              -0.42288804054260254,
+              0.014722784981131554,
+              -0.34243759512901306
+            ],
+            [
+              0.49821341037750244,
+              0.24121959507465363,
+              0.3487442135810852
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.1119249239563942,
+                  0.14702068269252777,
+                  0.06848248839378357
+                ],
+                [
+                  0.24228274822235107,
+                  0.34190890192985535,
+                  0.1412680298089981
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -0.4179269075393677,
+              0.014722784981131554,
+              -0.34731990098953247
+            ],
+            [
+              0.49821341037750244,
+              0.23697523772716522,
+              0.3487442135810852
+            ]
+          ],
+          "original_r2_triangles": 182,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 148,
+            "vertices": 92
+          },
+          "r2_triangles": 148,
+          "source_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.11192492561226826,
+                  0.14702067597467003,
+                  0.06848249027237355
+                ],
+                [
+                  0.24228274967574578,
+                  0.34190890363927673,
+                  0.14126802471961547
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PAN-000043_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.019129782915115356,
+            0.0023105815052986145,
+            0.007229834794998169
+          ],
+          "extent_ratios": [
+            0.9389281774165241,
+            0.9853902552665432,
+            0.993085312337679
+          ],
+          "ground_contact_drift_m": 0.006026163697242737,
+          "id": "PAN-000044",
+          "mobile_bounds": [
+            [
+              -0.44645145535469055,
+              0.03918181732296944,
+              -0.33093082904815674
+            ],
+            [
+              0.5808092951774597,
+              0.5403950214385986,
+              0.3450069725513458
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.17788967490196228,
+                  0.13563744723796844,
+                  0.07226672768592834
+                ],
+                [
+                  0.3967498242855072,
+                  0.27888914942741394,
+                  0.13842985033988953
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -0.49898990988731384,
+              0.0331556536257267,
+              -0.3405138850212097
+            ],
+            [
+              0.5950881838798523,
+              0.5418000221252441,
+              0.34013035893440247
+            ]
+          ],
+          "original_r2_triangles": 182,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 148,
+            "vertices": 92
+          },
+          "r2_triangles": 148,
+          "source_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.1778896772716869,
+                  0.13563744563973448,
+                  0.07226672770275426
+                ],
+                [
+                  0.39674982833600364,
+                  0.2788891432059205,
+                  0.13842984664682995
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PAN-000044_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0006500333547592163,
+            0.0032393475994467735,
+            0.0007148906588554382
+          ],
+          "extent_ratios": [
+            1.0015301422018887,
+            0.9742498959410469,
+            0.9757321830098045
+          ],
+          "ground_contact_drift_m": 0.006478695198893547,
+          "id": "PAN-000045",
+          "mobile_bounds": [
+            [
+              -0.5395111441612244,
+              0.012206709943711758,
+              -0.16863617300987244
+            ],
+            [
+              0.3114267587661743,
+              0.25732681155204773,
+              0.17141422629356384
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.34190890192985535,
+                  0.21953155100345612,
+                  0.10223544389009476
+                ],
+                [
+                  0.6104981899261475,
+                  0.38643473386764526,
+                  0.12477302551269531
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -0.5395111441612244,
+              0.005728014744818211,
+              -0.17357982695102692
+            ],
+            [
+              0.3101266920566559,
+              0.25732681155204773,
+              0.17492809891700745
+            ]
+          ],
+          "original_r2_triangles": 182,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 148,
+            "vertices": 92
+          },
+          "r2_triangles": 148,
+          "source_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.34190890363927673,
+                  0.21953154802777142,
+                  0.10223544670786602
+                ],
+                [
+                  0.6104982070649272,
+                  0.3864347295338369,
+                  0.12477302204928664
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PAN-000045_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0033037960529327393,
+            0.0,
+            0.003331221640110016
+          ],
+          "extent_ratios": [
+            1.0054090871952497,
+            1.0,
+            1.0175389747912615
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "PAN-000046",
+          "mobile_bounds": [
+            [
+              -0.7485325336456299,
+              0.01999397948384285,
+              -0.19055095314979553
+            ],
+            [
+              0.47964754700660706,
+              0.43675661087036133,
+              0.19597652554512024
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.3139849007129669,
+                  0.23074692487716675,
+                  0.11953917890787125
+                ],
+                [
+                  0.3813229501247406,
+                  0.27888914942741394,
+                  0.1441214680671692
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -0.7485325336456299,
+              0.01999397948384285,
+              -0.19055095314979553
+            ],
+            [
+              0.4730399549007416,
+              0.43675661087036133,
+              0.1893140822649002
+            ]
+          ],
+          "original_r2_triangles": 182,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 148,
+            "vertices": 88
+          },
+          "r2_triangles": 148,
+          "source_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.31398489356832227,
+                  0.2307469291218433,
+                  0.11953917753871977
+                ],
+                [
+                  0.38132295719844356,
+                  0.2788891432059205,
+                  0.1441214618142977
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PAN-000046_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            -0.001708880066871643,
+            0.0,
+            0.0
+          ],
+          "extent_ratios": [
+            0.9929848654163469,
+            1.0,
+            0.9228336259281072
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "PAN-000047",
+          "mobile_bounds": [
+            [
+              -0.09326488524675369,
+              0.0016940352506935596,
+              -0.061022646725177765
+            ],
+            [
+              0.1045568510890007,
+              0.07795758545398712,
+              0.061022646725177765
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.10946822166442871,
+                  0.09758144617080688,
+                  0.08438239246606827
+                ],
+                [
+                  0.40198367834091187,
+                  0.2663614749908447,
+                  0.2050812542438507
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -0.09225478023290634,
+              0.0016940352506935596,
+              -0.0661252960562706
+            ],
+            [
+              0.10696450620889664,
+              0.07795758545398712,
+              0.0661252960562706
+            ]
+          ],
+          "original_r2_triangles": 182,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 148,
+            "vertices": 94
+          },
+          "r2_triangles": 148,
+          "source_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.10946822308690013,
+                  0.09758144502937362,
+                  0.08438239108873122
+                ],
+                [
+                  0.40198367284657055,
+                  0.26636148622873274,
+                  0.2050812542915999
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PAN-000047_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "PAN-000048",
+          "mobile_bounds": [
+            [
+              -0.1816985011100769,
+              0.025483716279268265,
+              -0.13524366915225983
+            ],
+            [
+              0.14438562095165253,
+              0.4522700011730194,
+              0.13524366915225983
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.01095597818493843,
+                  0.01095597818493843,
+                  0.007492179982364178
+                ],
+                [
+                  0.6038300395011902,
+                  0.5269611477851868,
+                  0.40387406945228577
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -0.1816985011100769,
+              0.025483716279268265,
+              -0.13524366915225983
+            ],
+            [
+              0.14438562095165253,
+              0.4522700011730194,
+              0.13524366915225983
+            ]
+          ],
+          "original_r2_triangles": 180,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 148,
+            "vertices": 109
+          },
+          "r2_triangles": 148,
+          "source_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.01095597772182803,
+                  0.01095597772182803,
+                  0.007492179751277943
+                ],
+                [
+                  0.6239566643778134,
+                  0.5520103761348898,
+                  0.42327000839246204
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PAN-000048_R2_mobile_v1"
+        }
+      ],
+      "source_path": "assets/runtime/fauna/Priority_Wetland_001.glb",
+      "source_pins": {
+        "bytes": 3202236,
+        "git_blob": "a9a2169924182bbdce92013dfd60fe045f940e23",
+        "sha256": "beaa13d62e70b6d1a1c34ce7ee8605c1f425909fa1231e1167c4faf95b4b43a0"
+      }
+    },
+    {
+      "future_bytes": 529688,
+      "future_sha256": "b2076ed2a075945b249b5695b8a6b50fed164be1c011fbe419f044378b1c855e",
+      "logical_binary_prefix_bytes": 485268,
+      "native_clips": [
+        "PAN-000055_idle_peck",
+        "PAN-000056_idle_peck"
+      ],
+      "original_meshes": 6,
+      "original_nodes": 28,
+      "original_skin_joint_bindings": 20,
+      "original_skins": 2,
+      "output_filename": "Priority_Fictional_Birds_Final.glb",
+      "roles": [
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "PAN-000055",
+          "mobile_bounds": [
+            [
+              -0.45571842789649963,
+              0.011905555613338947,
+              -0.11199827492237091
+            ],
+            [
+              0.38868051767349243,
+              0.8039875626564026,
+              0.11717236042022705
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.09849698841571808,
+                  0.019836729392409325,
+                  0.000747692072764039
+                ],
+                [
+                  0.37120622396469116,
+                  0.1103074699640274,
+                  0.0316166952252388
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -0.45571842789649963,
+              0.011905555613338947,
+              -0.11199827492237091
+            ],
+            [
+              0.38868051767349243,
+              0.8039875626564026,
+              0.11717236042022705
+            ]
+          ],
+          "original_r2_triangles": 170,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 148,
+            "vertices": 146
+          },
+          "r2_triangles": 148,
+          "source_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.0984969863431754,
+                  0.019836728465705347,
+                  0.0007476920729381247
+                ],
+                [
+                  0.37120622568093387,
+                  0.11030746929121843,
+                  0.031616693369954985
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PAN-000055_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            -0.0023670494556427,
+            0.0,
+            0.0
+          ],
+          "extent_ratios": [
+            0.9937305465885905,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "PAN-000056",
+          "mobile_bounds": [
+            [
+              -0.3706836402416229,
+              0.008063062094151974,
+              -0.11341062933206558
+            ],
+            [
+              0.3796877861022949,
+              0.5306425094604492,
+              0.12038400024175644
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.051621269434690475,
+                  0.0639963373541832,
+                  0.012893873266875744
+                ],
+                [
+                  0.3325551152229309,
+                  0.26340124011039734,
+                  0.10180819779634476
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -0.3706836402416229,
+              0.008063062094151974,
+              -0.11341062933206558
+            ],
+            [
+              0.3844218850135803,
+              0.5306425094604492,
+              0.12038400024175644
+            ]
+          ],
+          "original_r2_triangles": 172,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 148,
+            "vertices": 135
+          },
+          "r2_triangles": 148,
+          "source_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.05162127107652399,
+                  0.06399633783474479,
+                  0.012893873502708476
+                ],
+                [
+                  0.3325551232166018,
+                  0.26340123598077364,
+                  0.10180819409475853
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PAN-000056_R2_mobile_v1"
+        }
+      ],
+      "source_path": "assets/runtime/fauna/Priority_Fictional_Birds_Final.glb",
+      "source_pins": {
+        "bytes": 512036,
+        "git_blob": "a1ede9d5887d9edc7e122eb0704a43a741616853",
+        "sha256": "7eb3cc32647d10e9f91488a1b9d37d66c8a1fb12f00771fd2bcca7c2aefa7146"
+      }
+    },
+    {
+      "future_bytes": 1863800,
+      "future_sha256": "70befd570ddccc962c097bb8e010fd04f5ebc996c6a3481c46d5be6afcf318e3",
+      "logical_binary_prefix_bytes": 1687688,
+      "native_clips": [
+        "PAN-000057_idle",
+        "PAN-000057_attention",
+        "PAN-000057_tail_sway",
+        "PAN-000057_independent_walk",
+        "PAN-000057_independent_run",
+        "PAN-000057_natural_eat",
+        "PAN-000057_natural_drink",
+        "PAN-000058_idle",
+        "PAN-000058_attention",
+        "PAN-000058_tail_sway",
+        "PAN-000058_independent_walk",
+        "PAN-000058_independent_run",
+        "PAN-000058_natural_eat",
+        "PAN-000058_natural_drink"
+      ],
+      "original_meshes": 6,
+      "original_nodes": 40,
+      "original_skin_joint_bindings": 32,
+      "original_skins": 2,
+      "output_filename": "Priority_Fictional_Grazers_Final.glb",
+      "roles": [
+        {
+          "center_delta_m": [
+            0.009402424097061157,
+            0.007129902485758066,
+            0.0
+          ],
+          "extent_ratios": [
+            0.9856310578618029,
+            0.9893582277488173,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.014259804971516132,
+          "id": "PAN-000057",
+          "mobile_bounds": [
+            [
+              -0.5630288124084473,
+              0.023481735959649086,
+              -0.21413952112197876
+            ],
+            [
+              0.726881206035614,
+              1.3492059707641602,
+              0.22097691893577576
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.0802166759967804,
+                  0.07226672768592834,
+                  0.056122682988643646
+                ],
+                [
+                  0.4620737135410309,
+                  0.4910200536251068,
+                  0.5149157047271729
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -0.5818336606025696,
+              0.009221930988132954,
+              -0.21413952112197876
+            ],
+            [
+              0.726881206035614,
+              1.3492059707641602,
+              0.22097691893577576
+            ]
+          ],
+          "original_r2_triangles": 182,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 148,
+            "vertices": 86
+          },
+          "r2_triangles": 148,
+          "source_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.0742198825055314,
+                  0.06662088960097658,
+                  0.051270313572899975
+                ],
+                [
+                  0.46207370107576107,
+                  0.49102006561379413,
+                  0.5149156939040207
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PAN-000057_R2_mobile_v1"
+        },
+        {
+          "center_delta_m": [
+            0.0015334486961364746,
+            -0.00295257568359375,
+            0.0
+          ],
+          "extent_ratios": [
+            0.999115104516176,
+            0.9979934759792074,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "PAN-000058",
+          "mobile_bounds": [
+            [
+              -1.6431845426559448,
+              0.04136953130364418,
+              -0.4557018578052521
+            ],
+            [
+              1.8195786476135254,
+              2.978440046310425,
+              0.44900622963905334
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.07035934925079346,
+                  0.059510186314582825,
+                  0.04090943932533264
+                ],
+                [
+                  0.6583810448646545,
+                  0.5028916001319885,
+                  0.30498206615448
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -1.6462514400482178,
+              0.04136953130364418,
+              -0.4557018578052521
+            ],
+            [
+              1.8195786476135254,
+              2.9843451976776123,
+              0.44900622963905334
+            ]
+          ],
+          "original_r2_triangles": 176,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 148,
+            "vertices": 82
+          },
+          "r2_triangles": 148,
+          "source_signature": [
+            {
+              "channels": [
+                "COLOR_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "rgb_range": [
+                [
+                  0.0703593499656672,
+                  0.05951018539711604,
+                  0.04090943770504311
+                ],
+                [
+                  0.6583810177767605,
+                  0.502891584649424,
+                  0.3049820706492714
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PAN-000058_R2_mobile_v1"
+        }
+      ],
+      "source_path": "assets/runtime/fauna/Priority_Fictional_Grazers_Final.glb",
+      "source_pins": {
+        "bytes": 1851608,
+        "git_blob": "f2e6f7a758bba5c0a3d573793625a31b250e3ca5",
+        "sha256": "c709c0cd8821df304d38b37cd42f213df0becf815834a0257a49ac24ca323f4f"
+      }
+    }
+  ],
+  "schema": 1,
+  "source_manifest_sha256": "95223a76c6c5b78e3a0824e99cb81184015540faafd0c3b653efd48268a12c53",
+  "task_id": "AG-ANIMAL-MIXED-STATIC-R2-VERIFIED",
+  "triangle_cap": 150,
+  "verified_count": 22
+}
