@@ -17,7 +17,8 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 | AG-A02 | Antigravity | 2027-01-01 00:03 IST | c9b381dac8858e20846f4b41c0e6710766bc1fee | `antigravity/audits/AG-A02/`, `antigravity/tools/ag_a02_playable_matrix.py`, `antigravity/tests/test_ag_a02_playable_matrix.py` | audit verified (released, committed `c1589f99`) |
 | AG-A07 | Antigravity | 2027-01-01 00:06 IST | c1589f994301bdac7f1eb665a807390955c4853e | `antigravity/audits/AG-A07/`, `antigravity/tools/ag_a07_citizen_lod_audit.py`, `antigravity/tests/test_ag_a07_citizen_lod_audit.py` | audit verified (released, committed `5fa6893f`) |
 | AG-A05-LOGS | Antigravity | 2027-01-01 00:12 IST | 5fa6893f23b2dbfdd90e6fc9ce5451715c6c16d2 | `antigravity/audits/AG-A05/botanical_logs_evidence.*`, `antigravity/tools/ag_a05_botanical_logs.py`, `antigravity/tests/test_ag_a05_botanical_logs.py` | audit verified (released) |
-| AG-A09 | Antigravity | 2027-01-01 00:13 IST | 5fa6893f23b2dbfdd90e6fc9ce5451715c6c16d2 | `antigravity/audits/AG-A09/`, `antigravity/tools/ag_a09_vehicle_geometry_audit.py`, `antigravity/tests/test_ag_a09_vehicle_geometry_audit.py` | audit verified (released) |
+| AG-A09 | Antigravity | 2027-01-01 00:13 IST | 5fa6893f23b2dbfdd90e6fc9ce5451715c6c16d2 | `antigravity/audits/AG-A09/`, `antigravity/tools/ag_a09_vehicle_geometry_audit.py`, `antigravity/tests/test_ag_a09_vehicle_geometry_audit.py` | audit verified (released, committed `63038acf`) |
+| AG-A10 | Antigravity | 2027-01-01 00:18 IST | 63038acff2be1cfbc7fd521a2d9548400c35e9d9 | `antigravity/audits/AG-A10/`, `antigravity/tools/ag_a10_building_alignment_textures.py`, `antigravity/tests/test_ag_a10_building_alignment_textures.py` | audit verified (released) |
 
 ## Required entry template (copy into the timeline for every implementation)
 
@@ -157,3 +158,18 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 - **Asset changes:** None (read-only audit).
 - **Integration:** Standalone audit. Identifies exact 90 missing `R2` IDs and 35 over-budget `R2` IDs for future non-destructive Blender derivative generation.
 - **Next agent:** AG-A08 (flora/fauna geometry & lifecycle), AG-A10 (building alignment & texture caps), or AG-Q01 (exact manifest/build audit).
+
+### 2027-01-01 00:19 IST — Antigravity — Task AG-A10
+- **State:** audit verified (released)
+- **Base main SHA / result commit SHA:** `63038acff2be1cfbc7fd521a2d9548400c35e9d9` / committing & pushing next
+- **Exclusive files/paths and purpose:** `antigravity/tools/ag_a10_building_alignment_textures.py`, `antigravity/tests/test_ag_a10_building_alignment_textures.py` (1 test), `antigravity/audits/AG-A10/building_alignment_textures.json`, `antigravity/audits/AG-A10/building_alignment_textures.md`.
+- **What changed:** Binary glTF 2.0 + PNG/JPEG header audit of all 207 building GLB packs under `assets/runtime/buildings/`. Zero edits to original GLBs/Blends, export config, or any non-AG file.
+- **Evidence:**
+  - `python3 antigravity/tests/test_ag_a10_building_alignment_textures.py -v` → 1/1 OK in 0.015s.
+  - `python3 antigravity/tools/ag_a10_building_alignment_textures.py --repo-root . --out-dir antigravity/audits/AG-A10` → `AG-A10 packs=207/207 meshes=12003 y_ok=8285 y_below=3402 y_above=316 imgs=381 over_1024=0`.
+  - **Embedded textures:** 381 PNG/JPEG headers checked; **`0`** over 1024 px; 187 in 513–1024 px; 60 non-power-of-two across 30 packs.
+  - **Materials:** `207/207` `OPAQUE` (`baseColorTexture`: 193, `normalTexture`: 188).
+  - **Alignment:** 8,285/12,003 meshes at `Y_min = 0 ± 0.001 m`; 3,402 below ground (foundation/pit candidates); 316 above ground (floating/raised candidates); 2,626 with `|center X/Z| > 0.5 m` across 96 packs.
+- **Asset changes:** None (read-only audit).
+- **Integration:** Standalone audit. Flags exact 96 misaligned packs and 30 non-POT texture packs for targeted review.
+- **Next agent:** AG-A08 (flora/fauna geometry & lifecycle) or AG-Q01 (exact manifest/build audit).

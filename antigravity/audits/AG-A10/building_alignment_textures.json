@@ -1,0 +1,1356 @@
+{
+  "alpha_modes": {
+    "OPAQUE": 207
+  },
+  "center_tolerance_m": 0.5,
+  "glb_count": 207,
+  "invalid_packs": [],
+  "misaligned_y_packs_count": 96,
+  "misaligned_y_packs_sample": [
+    {
+      "path": "assets/runtime/buildings/Animal_Breeding_Shelters_056.glb",
+      "sample": [
+        {
+          "center_xz": [
+            0.0033,
+            -0.0013
+          ],
+          "footprint_xz": [
+            19.188,
+            16.178
+          ],
+          "mesh": "BLD-000551_R0",
+          "y_min": -0.0176
+        },
+        {
+          "center_xz": [
+            0.0033,
+            -0.0013
+          ],
+          "footprint_xz": [
+            19.188,
+            16.178
+          ],
+          "mesh": "BLD-000551_R1",
+          "y_min": -0.0176
+        },
+        {
+          "center_xz": [
+            0.0033,
+            -0.0013
+          ],
+          "footprint_xz": [
+            19.188,
+            16.178
+          ],
+          "mesh": "BLD-000551_R2",
+          "y_min": -0.0176
+        }
+      ],
+      "y_above_ground": 0,
+      "y_below_ground": 60
+    },
+    {
+      "path": "assets/runtime/buildings/Animal_Byproduct_Workshops_040.glb",
+      "sample": [
+        {
+          "center_xz": [
+            0.001,
+            0.0008
+          ],
+          "footprint_xz": [
+            13.084,
+            10.691
+          ],
+          "mesh": "BLD-000391_R0",
+          "y_min": -0.0055
+        },
+        {
+          "center_xz": [
+            0.001,
+            0.0008
+          ],
+          "footprint_xz": [
+            13.084,
+            10.691
+          ],
+          "mesh": "BLD-000391_R1",
+          "y_min": -0.0055
+        },
+        {
+          "center_xz": [
+            0.001,
+            0.0008
+          ],
+          "footprint_xz": [
+            13.084,
+            10.691
+          ],
+          "mesh": "BLD-000391_R2",
+          "y_min": -0.0055
+        }
+      ],
+      "y_above_ground": 0,
+      "y_below_ground": 60
+    },
+    {
+      "path": "assets/runtime/buildings/Animal_Fat_Oil_Works_038.glb",
+      "sample": [
+        {
+          "center_xz": [
+            -0.0004,
+            0.0104
+          ],
+          "footprint_xz": [
+            15.497,
+            11.976
+          ],
+          "mesh": "BLD-000371_R0",
+          "y_min": -0.0187
+        },
+        {
+          "center_xz": [
+            -0.0004,
+            0.0104
+          ],
+          "footprint_xz": [
+            15.497,
+            11.976
+          ],
+          "mesh": "BLD-000371_R1",
+          "y_min": -0.0187
+        },
+        {
+          "center_xz": [
+            -0.0004,
+            0.0104
+          ],
+          "footprint_xz": [
+            15.497,
+            11.976
+          ],
+          "mesh": "BLD-000371_R2",
+          "y_min": -0.0187
+        }
+      ],
+      "y_above_ground": 1,
+      "y_below_ground": 54
+    },
+    {
+      "path": "assets/runtime/buildings/Animal_Feed_Preparation_Houses_057.glb",
+      "sample": [
+        {
+          "center_xz": [
+            0.0007,
+            -0.0007
+          ],
+          "footprint_xz": [
+            18.189,
+            14.189
+          ],
+          "mesh": "BLD-000561_R0",
+          "y_min": -0.0148
+        },
+        {
+          "center_xz": [
+            0.0007,
+            -0.0007
+          ],
+          "footprint_xz": [
+            18.189,
+            14.189
+          ],
+          "mesh": "BLD-000561_R1",
+          "y_min": -0.0148
+        },
+        {
+          "center_xz": [
+            0.0007,
+            -0.0007
+          ],
+          "footprint_xz": [
+            18.189,
+            14.189
+          ],
+          "mesh": "BLD-000561_R2",
+          "y_min": -0.0148
+        }
+      ],
+      "y_above_ground": 0,
+      "y_below_ground": 60
+    },
+    {
+      "path": "assets/runtime/buildings/Animal_Housing_Facilities_058.glb",
+      "sample": [
+        {
+          "center_xz": [
+            0.0036,
+            -0.0003
+          ],
+          "footprint_xz": [
+            22.186,
+            17.189
+          ],
+          "mesh": "BLD-000571_R0",
+          "y_min": -0.016
+        },
+        {
+          "center_xz": [
+            0.0036,
+            -0.0003
+          ],
+          "footprint_xz": [
+            22.186,
+            17.189
+          ],
+          "mesh": "BLD-000571_R1",
+          "y_min": -0.017
+        },
+        {
+          "center_xz": [
+            0.0036,
+            -0.0003
+          ],
+          "footprint_xz": [
+            22.186,
+            17.189
+          ],
+          "mesh": "BLD-000571_R2",
+          "y_min": -0.0074
+        }
+      ],
+      "y_above_ground": 0,
+      "y_below_ground": 60
+    },
+    {
+      "path": "assets/runtime/buildings/Animal_Preservation_Houses_037.glb",
+      "sample": [
+        {
+          "center_xz": [
+            -0.0072,
+            -0.0118
+          ],
+          "footprint_xz": [
+            13.175,
+            10.668
+          ],
+          "mesh": "BLD-000361_R0",
+          "y_min": -0.018
+        },
+        {
+          "center_xz": [
+            -0.0072,
+            -0.0118
+          ],
+          "footprint_xz": [
+            13.175,
+            10.668
+          ],
+          "mesh": "BLD-000361_R1",
+          "y_min": -0.018
+        },
+        {
+          "center_xz": [
+            -0.0072,
+            -0.0118
+          ],
+          "footprint_xz": [
+            13.175,
+            10.668
+          ],
+          "mesh": "BLD-000361_R2",
+          "y_min": -0.018
+        }
+      ],
+      "y_above_ground": 0,
+      "y_below_ground": 60
+    },
+    {
+      "path": "assets/runtime/buildings/Animal_Processing_009.glb",
+      "sample": [
+        {
+          "center_xz": [
+            0.0,
+            0.0
+          ],
+          "footprint_xz": [
+            4.5,
+            3.332
+          ],
+          "mesh": "BLD-000081_R0",
+          "y_min": 0.0352
+        },
+        {
+          "center_xz": [
+            0.0,
+            0.0
+          ],
+          "footprint_xz": [
+            4.5,
+            3.332
+          ],
+          "mesh": "BLD-000081_R1",
+          "y_min": 0.0352
+        },
+        {
+          "center_xz": [
+            0.0,
+            0.0
+          ],
+          "footprint_xz": [
+            4.5,
+            3.332
+          ],
+          "mesh": "BLD-000081_R2_Optimized",
+          "y_min": 0.0352
+        }
+      ],
+      "y_above_ground": 10,
+      "y_below_ground": 50
+    },
+    {
+      "path": "assets/runtime/buildings/Animal_Processing_Shelters_036.glb",
+      "sample": [
+        {
+          "center_xz": [
+            0.0022,
+            0.0022
+          ],
+          "footprint_xz": [
+            12.575,
+            10.388
+          ],
+          "mesh": "BLD-000351_R0",
+          "y_min": -0.0098
+        },
+        {
+          "center_xz": [
+            0.0022,
+            0.0022
+          ],
+          "footprint_xz": [
+            12.575,
+            10.388
+          ],
+          "mesh": "BLD-000351_R1",
+          "y_min": -0.0098
+        },
+        {
+          "center_xz": [
+            0.0022,
+            0.0022
+          ],
+          "footprint_xz": [
+            12.575,
+            10.388
+          ],
+          "mesh": "BLD-000351_R2",
+          "y_min": -0.0098
+        }
+      ],
+      "y_above_ground": 0,
+      "y_below_ground": 60
+    },
+    {
+      "path": "assets/runtime/buildings/Animal_Product_Collection_Houses_060.glb",
+      "sample": [
+        {
+          "center_xz": [
+            -0.0002,
+            -0.0006
+          ],
+          "footprint_xz": [
+            17.181,
+            13.191
+          ],
+          "mesh": "BLD-000591_R0",
+          "y_min": -0.0176
+        },
+        {
+          "center_xz": [
+            -0.0002,
+            -0.0006
+          ],
+          "footprint_xz": [
+            17.181,
+            13.191
+          ],
+          "mesh": "BLD-000591_R1",
+          "y_min": -0.0179
+        },
+        {
+          "center_xz": [
+            -0.0002,
+            -0.0006
+          ],
+          "footprint_xz": [
+            17.181,
+            13.191
+          ],
+          "mesh": "BLD-000591_R2",
+          "y_min": -0.0067
+        }
+      ],
+      "y_above_ground": 2,
+      "y_below_ground": 54
+    },
+    {
+      "path": "assets/runtime/buildings/Animal_Protein_Processing_Works_039.glb",
+      "sample": [
+        {
+          "center_xz": [
+            0.0044,
+            -0.0011
+          ],
+          "footprint_xz": [
+            17.189,
+            13.094
+          ],
+          "mesh": "BLD-000381_R0",
+          "y_min": -0.0173
+        },
+        {
+          "center_xz": [
+            0.0044,
+            -0.0011
+          ],
+          "footprint_xz": [
+            17.189,
+            13.094
+          ],
+          "mesh": "BLD-000381_R1",
+          "y_min": -0.0173
+        },
+        {
+          "center_xz": [
+            0.0044,
+            -0.0011
+          ],
+          "footprint_xz": [
+            17.189,
+            13.094
+          ],
+          "mesh": "BLD-000381_R2",
+          "y_min": -0.0173
+        }
+      ],
+      "y_above_ground": 6,
+      "y_below_ground": 54
+    },
+    {
+      "path": "assets/runtime/buildings/Animal_Veterinary_Stations_059.glb",
+      "sample": [
+        {
+          "center_xz": [
+            -0.0096,
+            -0.0004
+          ],
+          "footprint_xz": [
+            17.18,
+            14.195
+          ],
+          "mesh": "BLD-000581_R0",
+          "y_min": -0.0157
+        },
+        {
+          "center_xz": [
+            -0.0096,
+            -0.0004
+          ],
+          "footprint_xz": [
+            17.18,
+            14.195
+          ],
+          "mesh": "BLD-000581_R1",
+          "y_min": -0.0176
+        },
+        {
+          "center_xz": [
+            -0.0096,
+            -0.0004
+          ],
+          "footprint_xz": [
+            17.18,
+            14.195
+          ],
+          "mesh": "BLD-000581_damaged",
+          "y_min": -0.0159
+        }
+      ],
+      "y_above_ground": 2,
+      "y_below_ground": 48
+    },
+    {
+      "path": "assets/runtime/buildings/Aquatic_Grow_Out_Facilities_063.glb",
+      "sample": [
+        {
+          "center_xz": [
+            0.0,
+            0.0
+          ],
+          "footprint_xz": [
+            21.12,
+            19.12
+          ],
+          "mesh": "BLD-000630_R0",
+          "y_min": -0.0167
+        },
+        {
+          "center_xz": [
+            0.0,
+            0.0
+          ],
+          "footprint_xz": [
+            21.12,
+            19.12
+          ],
+          "mesh": "BLD-000630_R1",
+          "y_min": -0.0153
+        },
+        {
+          "center_xz": [
+            0.0,
+            0.0
+          ],
+          "footprint_xz": [
+            21.12,
+            19.12
+          ],
+          "mesh": "BLD-000630_damaged",
+          "y_min": -0.017
+        }
+      ],
+      "y_above_ground": 0,
+      "y_below_ground": 3
+    },
+    {
+      "path": "assets/runtime/buildings/Casting_Foundries_023.glb",
+      "sample": [
+        {
+          "center_xz": [
+            -0.0042,
+            -0.0052
+          ],
+          "footprint_xz": [
+            12.784,
+            10.475
+          ],
+          "mesh": "BLD-000221_R0",
+          "y_min": -0.0184
+        },
+        {
+          "center_xz": [
+            -0.0042,
+            -0.0052
+          ],
+          "footprint_xz": [
+            12.784,
+            10.475
+          ],
+          "mesh": "BLD-000221_R1",
+          "y_min": -0.0184
+        },
+        {
+          "center_xz": [
+            -0.0042,
+            -0.0052
+          ],
+          "footprint_xz": [
+            12.784,
+            10.475
+          ],
+          "mesh": "BLD-000221_R2",
+          "y_min": -0.0184
+        }
+      ],
+      "y_above_ground": 6,
+      "y_below_ground": 54
+    },
+    {
+      "path": "assets/runtime/buildings/Civic_Coordination_Hubs_115.glb",
+      "sample": [
+        {
+          "center_xz": [
+            0.0,
+            0.0
+          ],
+          "footprint_xz": [
+            26,
+            23.0
+          ],
+          "mesh": "BLD-001146_R0",
+          "y_min": -0.0046
+        },
+        {
+          "center_xz": [
+            0.0,
+            0.0
+          ],
+          "footprint_xz": [
+            26,
+            23.0
+          ],
+          "mesh": "BLD-001146_R1",
+          "y_min": -0.0046
+        },
+        {
+          "center_xz": [
+            0.0,
+            0.0
+          ],
+          "footprint_xz": [
+            26,
+            23.0
+          ],
+          "mesh": "BLD-001146_damaged",
+          "y_min": -0.0046
+        }
+      ],
+      "y_above_ground": 0,
+      "y_below_ground": 3
+    },
+    {
+      "path": "assets/runtime/buildings/Clay_Preparation_026.glb",
+      "sample": [
+        {
+          "center_xz": [
+            0.0088,
+            0.0015
+          ],
+          "footprint_xz": [
+            10.97,
+            8.58
+          ],
+          "mesh": "BLD-000252_R0",
+          "y_min": -0.0125
+        },
+        {
+          "center_xz": [
+            0.0088,
+            0.0015
+          ],
+          "footprint_xz": [
+            10.97,
+            8.58
+          ],
+          "mesh": "BLD-000252_R1",
+          "y_min": -0.0125
+        },
+        {
+          "center_xz": [
+            0.0088,
+            0.0015
+          ],
+          "footprint_xz": [
+            10.97,
+            8.58
+          ],
+          "mesh": "BLD-000252_R2",
+          "y_min": -0.0125
+        }
+      ],
+      "y_above_ground": 11,
+      "y_below_ground": 37
+    },
+    {
+      "path": "assets/runtime/buildings/Communal_Residences_098.glb",
+      "sample": [
+        {
+          "center_xz": [
+            0.0,
+            0.0
+          ],
+          "footprint_xz": [
+            23.0,
+            19.0
+          ],
+          "mesh": "BLD-000974_R0",
+          "y_min": -0.0055
+        },
+        {
+          "center_xz": [
+            0.0,
+            0.0
+          ],
+          "footprint_xz": [
+            23.0,
+            19.0
+          ],
+          "mesh": "BLD-000974_R1",
+          "y_min": -0.0055
+        },
+        {
+          "center_xz": [
+            0.0,
+            0.0
+          ],
+          "footprint_xz": [
+            23.0,
+            19.0
+          ],
+          "mesh": "BLD-000974_damaged",
+          "y_min": -0.0055
+        }
+      ],
+      "y_above_ground": 0,
+      "y_below_ground": 9
+    },
+    {
+      "path": "assets/runtime/buildings/Community_Offices_111.glb",
+      "sample": [
+        {
+          "center_xz": [
+            0.0,
+            0.0
+          ],
+          "footprint_xz": [
+            24,
+            20
+          ],
+          "mesh": "BLD-001106_R0",
+          "y_min": -0.0045
+        },
+        {
+          "center_xz": [
+            0.0,
+            0.0
+          ],
+          "footprint_xz": [
+            24,
+            20
+          ],
+          "mesh": "BLD-001106_R1",
+          "y_min": -0.0045
+        },
+        {
+          "center_xz": [
+            0.0,
+            0.0
+          ],
+          "footprint_xz": [
+            24,
+            20
+          ],
+          "mesh": "BLD-001106_damaged",
+          "y_min": -0.0045
+        }
+      ],
+      "y_above_ground": 0,
+      "y_below_ground": 3
+    },
+    {
+      "path": "assets/runtime/buildings/Crop_Baking_Houses_034.glb",
+      "sample": [
+        {
+          "center_xz": [
+            0.0016,
+            -0.0021
+          ],
+          "footprint_xz": [
+            10.494,
+            8.793
+          ],
+          "mesh": "BLD-000331_R0",
+          "y_min": -0.0181
+        },
+        {
+          "center_xz": [
+            0.0016,
+            -0.0021
+          ],
+          "footprint_xz": [
+            10.494,
+            8.793
+          ],
+          "mesh": "BLD-000331_R1",
+          "y_min": -0.0181
+        },
+        {
+          "center_xz": [
+            0.0016,
+            -0.0021
+          ],
+          "footprint_xz": [
+            10.494,
+            8.793
+          ],
+          "mesh": "BLD-000331_R2",
+          "y_min": -0.0181
+        }
+      ],
+      "y_above_ground": 0,
+      "y_below_ground": 60
+    },
+    {
+      "path": "assets/runtime/buildings/Crop_Cultivation_Stations_053.glb",
+      "sample": [
+        {
+          "center_xz": [
+            -0.006,
+            0.0032
+          ],
+          "footprint_xz": [
+            23.168,
+            17.165
+          ],
+          "mesh": "BLD-000521_R0",
+          "y_min": -0.0197
+        },
+        {
+          "center_xz": [
+            -0.006,
+            0.0032
+          ],
+          "footprint_xz": [
+            23.168,
+            17.165
+          ],
+          "mesh": "BLD-000521_R1",
+          "y_min": -0.0197
+        },
+        {
+          "center_xz": [
+            -0.006,
+            0.0032
+          ],
+          "footprint_xz": [
+            23.168,
+            17.165
+          ],
+          "mesh": "BLD-000521_R2",
+          "y_min": -0.0197
+        }
+      ],
+      "y_above_ground": 0,
+      "y_below_ground": 60
+    },
+    {
+      "path": "assets/runtime/buildings/Crop_Food_Packaging_Works_035.glb",
+      "sample": [
+        {
+          "center_xz": [
+            -0.0023,
+            -0.0018
+          ],
+          "footprint_xz": [
+            14.688,
+            10.782
+          ],
+          "mesh": "BLD-000341_R0",
+          "y_min": -0.0096
+        },
+        {
+          "center_xz": [
+            -0.0023,
+            -0.0018
+          ],
+          "footprint_xz": [
+            14.688,
+            10.782
+          ],
+          "mesh": "BLD-000341_R1",
+          "y_min": -0.0096
+        },
+        {
+          "center_xz": [
+            -0.0023,
+            -0.0018
+          ],
+          "footprint_xz": [
+            14.688,
+            10.782
+          ],
+          "mesh": "BLD-000341_R2",
+          "y_min": -0.0096
+        }
+      ],
+      "y_above_ground": 0,
+      "y_below_ground": 60
+    },
+    {
+      "path": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+      "sample": [
+        {
+          "center_xz": [
+            0.0016,
+            -0.004
+          ],
+          "footprint_xz": [
+            12.792,
+            10.078
+          ],
+          "mesh": "BLD-000311_R0",
+          "y_min": -0.0166
+        },
+        {
+          "center_xz": [
+            0.0016,
+            -0.004
+          ],
+          "footprint_xz": [
+            12.792,
+            10.078
+          ],
+          "mesh": "BLD-000311_R1",
+          "y_min": -0.0166
+        },
+        {
+          "center_xz": [
+            0.0016,
+            -0.004
+          ],
+          "footprint_xz": [
+            12.792,
+            10.078
+          ],
+          "mesh": "BLD-000311_R2",
+          "y_min": -0.0166
+        }
+      ],
+      "y_above_ground": 0,
+      "y_below_ground": 60
+    },
+    {
+      "path": "assets/runtime/buildings/Crop_Harvest_Handling_Yards_054.glb",
+      "sample": [
+        {
+          "center_xz": [
+            -0.0008,
+            -0.0001
+          ],
+          "footprint_xz": [
+            18.186,
+            14.198
+          ],
+          "mesh": "BLD-000531_R0",
+          "y_min": -0.0186
+        },
+        {
+          "center_xz": [
+            -0.0008,
+            -0.0001
+          ],
+          "footprint_xz": [
+            18.186,
+            14.198
+          ],
+          "mesh": "BLD-000531_R1",
+          "y_min": -0.0186
+        },
+        {
+          "center_xz": [
+            -0.0008,
+            -0.0001
+          ],
+          "footprint_xz": [
+            18.186,
+            14.198
+          ],
+          "mesh": "BLD-000531_R2",
+          "y_min": -0.0186
+        }
+      ],
+      "y_above_ground": 0,
+      "y_below_ground": 60
+    },
+    {
+      "path": "assets/runtime/buildings/Crop_Nurseries_052.glb",
+      "sample": [
+        {
+          "center_xz": [
+            0.0018,
+            -0.0039
+          ],
+          "footprint_xz": [
+            15.196,
+            13.184
+          ],
+          "mesh": "BLD-000511_R0",
+          "y_min": -0.0037
+        },
+        {
+          "center_xz": [
+            0.0018,
+            -0.0039
+          ],
+          "footprint_xz": [
+            15.196,
+            13.184
+          ],
+          "mesh": "BLD-000511_R1",
+          "y_min": -0.0037
+        },
+        {
+          "center_xz": [
+            0.0018,
+            -0.0039
+          ],
+          "footprint_xz": [
+            15.196,
+            13.184
+          ],
+          "mesh": "BLD-000511_R2",
+          "y_min": -0.0037
+        }
+      ],
+      "y_above_ground": 7,
+      "y_below_ground": 51
+    },
+    {
+      "path": "assets/runtime/buildings/Crop_Storage_Facilities_055.glb",
+      "sample": [
+        {
+          "center_xz": [
+            0.0084,
+            -0.0011
+          ],
+          "footprint_xz": [
+            14.182,
+            12.176
+          ],
+          "mesh": "BLD-000541_R0",
+          "y_min": -0.0186
+        },
+        {
+          "center_xz": [
+            0.0084,
+            -0.0011
+          ],
+          "footprint_xz": [
+            14.182,
+            12.176
+          ],
+          "mesh": "BLD-000541_R1",
+          "y_min": -0.0186
+        },
+        {
+          "center_xz": [
+            0.0084,
+            -0.0011
+          ],
+          "footprint_xz": [
+            14.182,
+            12.176
+          ],
+          "mesh": "BLD-000541_R2",
+          "y_min": -0.0186
+        }
+      ],
+      "y_above_ground": 0,
+      "y_below_ground": 48
+    },
+    {
+      "path": "assets/runtime/buildings/Dairy_Food_011.glb",
+      "sample": [
+        {
+          "center_xz": [
+            0.0,
+            -0.0043
+          ],
+          "footprint_xz": [
+            7.5,
+            3.803
+          ],
+          "mesh": "BLD-000101_R0",
+          "y_min": -0.0122
+        },
+        {
+          "center_xz": [
+            0.0,
+            0.0267
+          ],
+          "footprint_xz": [
+            7.5,
+            3.753
+          ],
+          "mesh": "BLD-000101_R1",
+          "y_min": -0.0122
+        },
+        {
+          "center_xz": [
+            0.0,
+            0.022
+          ],
+          "footprint_xz": [
+            7.5,
+            3.744
+          ],
+          "mesh": "BLD-000101_R2_Optimized",
+          "y_min": -0.0122
+        }
+      ],
+      "y_above_ground": 4,
+      "y_below_ground": 56
+    },
+    {
+      "path": "assets/runtime/buildings/Dispatch_Centers_080.glb",
+      "sample": [
+        {
+          "center_xz": [
+            0.0,
+            0.0
+          ],
+          "footprint_xz": [
+            26,
+            22
+          ],
+          "mesh": "BLD-000794_R0",
+          "y_min": -0.0055
+        },
+        {
+          "center_xz": [
+            0.0,
+            0.0
+          ],
+          "footprint_xz": [
+            26,
+            22
+          ],
+          "mesh": "BLD-000794_R1",
+          "y_min": -0.0055
+        },
+        {
+          "center_xz": [
+            0.0,
+            0.0
+          ],
+          "footprint_xz": [
+            26,
+            22
+          ],
+          "mesh": "BLD-000794_frame",
+          "y_min": -0.0055
+        }
+      ],
+      "y_above_ground": 0,
+      "y_below_ground": 8
+    },
+    {
+      "path": "assets/runtime/buildings/Dyeing_Houses_044.glb",
+      "sample": [
+        {
+          "center_xz": [
+            -0.0115,
+            0.0006
+          ],
+          "footprint_xz": [
+            12.565,
+            10.379
+          ],
+          "mesh": "BLD-000431_R0",
+          "y_min": -0.0127
+        },
+        {
+          "center_xz": [
+            -0.0115,
+            0.0006
+          ],
+          "footprint_xz": [
+            12.565,
+            10.379
+          ],
+          "mesh": "BLD-000431_R1",
+          "y_min": -0.0127
+        },
+        {
+          "center_xz": [
+            -0.0115,
+            0.0006
+          ],
+          "footprint_xz": [
+            12.565,
+            10.379
+          ],
+          "mesh": "BLD-000431_R2",
+          "y_min": -0.0127
+        }
+      ],
+      "y_above_ground": 0,
+      "y_below_ground": 60
+    },
+    {
+      "path": "assets/runtime/buildings/Early_Agriculture_005.glb",
+      "sample": [
+        {
+          "center_xz": [
+            0.049,
+            -0.0273
+          ],
+          "footprint_xz": [
+            5.571,
+            3.633
+          ],
+          "mesh": "BLD-000041_ruined",
+          "y_min": -0.0191
+        },
+        {
+          "center_xz": [
+            0.0043,
+            0.1051
+          ],
+          "footprint_xz": [
+            5.029,
+            4.547
+          ],
+          "mesh": "BLD-000042_R0",
+          "y_min": -0.0189
+        },
+        {
+          "center_xz": [
+            0.0,
+            0.187
+          ],
+          "footprint_xz": [
+            5.02,
+            4.374
+          ],
+          "mesh": "BLD-000042_R1",
+          "y_min": -0.0189
+        }
+      ],
+      "y_above_ground": 27,
+      "y_below_ground": 28
+    },
+    {
+      "path": "assets/runtime/buildings/Early_Fishing_007.glb",
+      "sample": [
+        {
+          "center_xz": [
+            0.0309,
+            0.1288
+          ],
+          "footprint_xz": [
+            3.936,
+            1.818
+          ],
+          "mesh": "BLD-000061_ruined",
+          "y_min": -0.0304
+        },
+        {
+          "center_xz": [
+            -0.0063,
+            0.0018
+          ],
+          "footprint_xz": [
+            7.65,
+            2.596
+          ],
+          "mesh": "BLD-000062_R0",
+          "y_min": 0.03
+        },
+        {
+          "center_xz": [
+            -0.0057,
+            -0.0021
+          ],
+          "footprint_xz": [
+            7.651,
+            2.604
+          ],
+          "mesh": "BLD-000062_R1",
+          "y_min": 0.03
+        }
+      ],
+      "y_above_ground": 16,
+      "y_below_ground": 34
+    },
+    {
+      "path": "assets/runtime/buildings/Early_Housing_002.glb",
+      "sample": [
+        {
+          "center_xz": [
+            0.0,
+            -0.0012
+          ],
+          "footprint_xz": [
+            7.0,
+            5.326
+          ],
+          "mesh": "BLD-000011_R0",
+          "y_min": -0.0171
+        },
+        {
+          "center_xz": [
+            0.0,
+            0.0
+          ],
+          "footprint_xz": [
+            7.0,
+            5.0
+          ],
+          "mesh": "BLD-000011_R1_Optimized",
+          "y_min": -0.0171
+        },
+        {
+          "center_xz": [
+            0.0,
+            0.0
+          ],
+          "footprint_xz": [
+            7.0,
+            5.0
+          ],
+          "mesh": "BLD-000011_R2_Optimized",
+          "y_min": -0.0171
+        }
+      ],
+      "y_above_ground": 10,
+      "y_below_ground": 40
+    }
+  ],
+  "non_pow2_packs_count": 30,
+  "non_pow2_packs_sample": [
+    "assets/runtime/buildings/Arctic_Communal_Lodge_160.glb",
+    "assets/runtime/buildings/Ash-Resistant_Cottage_162.glb",
+    "assets/runtime/buildings/Bark_Preparation_Shed_178.glb",
+    "assets/runtime/buildings/Basalt_Stone_Home_161.glb",
+    "assets/runtime/buildings/Botanical_Resource_Depot_170.glb",
+    "assets/runtime/buildings/Drying_And_Stockpile_Shelter_174.glb",
+    "assets/runtime/buildings/Field_Washing_Station_173.glb",
+    "assets/runtime/buildings/Forest_Harvest_Shelter_176.glb",
+    "assets/runtime/buildings/Forest_Product_Store_180.glb",
+    "assets/runtime/buildings/Geothermal_Village_House_163.glb",
+    "assets/runtime/buildings/Hand_Tool_Extraction_Station_175.glb",
+    "assets/runtime/buildings/Intertidal_Storage_Shed_183.glb",
+    "assets/runtime/buildings/Lava-Field_Edge_Shelter_164.glb",
+    "assets/runtime/buildings/Material_Grading_Yard_172.glb",
+    "assets/runtime/buildings/Permafrost_Pile_Home_158.glb",
+    "assets/runtime/buildings/Plant_Sorting_Shelter_167.glb",
+    "assets/runtime/buildings/Polar_Field_Cabin_159.glb",
+    "assets/runtime/buildings/Prairie_Village_House_155.glb",
+    "assets/runtime/buildings/Sap_Collection_Yard_177.glb",
+    "assets/runtime/buildings/Seasonal_Foraging_Camp_166.glb",
+    "assets/runtime/buildings/Seed_Collection_Station_168.glb",
+    "assets/runtime/buildings/Shore_Sorting_Station_182.glb",
+    "assets/runtime/buildings/Snow_Emergency_Shelter_157.glb",
+    "assets/runtime/buildings/Surface_Collection_Camp_171.glb",
+    "assets/runtime/buildings/Tidal_Harvest_Camp_181.glb",
+    "assets/runtime/buildings/Turf_Insulated_House_156.glb",
+    "assets/runtime/buildings/Volcanic_Terrace_Home_165.glb",
+    "assets/runtime/buildings/Wild_Fiber_Harvest_Yard_169.glb",
+    "assets/runtime/buildings/Wild_Product_Drying_Hut_179.glb",
+    "assets/runtime/buildings/Wind-Sheltered_Homestead_154.glb"
+  ],
+  "over_1024_packs": [],
+  "pbr_slots": {
+    "baseColorTexture": 193,
+    "normalTexture": 188
+  },
+  "schema": 1,
+  "scope": "read_only_building_alignment_and_texture_audit",
+  "task_id": "AG-A10",
+  "totals": {
+    "bytes": 456385096,
+    "images_checked": 381,
+    "images_non_pow2": 60,
+    "images_over_1024": 0,
+    "images_over_512": 187,
+    "meshes_checked": 12003,
+    "off_center_xz": 2626,
+    "packs_valid": 207,
+    "y_above_ground": 316,
+    "y_aligned": 8285,
+    "y_below_ground": 3402
+  },
+  "y_tolerance_m": 0.001
+}
