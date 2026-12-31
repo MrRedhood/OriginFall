@@ -163,7 +163,7 @@ func run()->void:
 	ck(presenter.view_snapshot().meshes[c.id].orientation_deg==90 and presenter.inspection_candidates().size()==3,"actual rotated rendering and inspection identities")
 	var profiles:=Profiles.new(catalog);profiles.construction_catalog=owner
 	var p:Dictionary=profiles.inspect(PathType.ID,a.id)
-	ck(not p.is_empty() and int(p.observed["Maintained connected component"])==3 and p.use.contains("not NPC pathfinding"),"honest path profile from real owner")
+	ck(not p.is_empty() and int(p.observed["Maintained connected component"])==3 and p.use.contains("1.25× speed on footpaths") and p.use.contains("Character animation and freight remain unchanged"),"honest path profile from real owner")
 	panel.queue_free();presenter.queue_free();await process_frame
 	print("PEDESTRIAN_PATH_QA checks=",checks," failures=",failed)
 	quit(1 if failed else 0)

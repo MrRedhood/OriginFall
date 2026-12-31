@@ -138,9 +138,14 @@ func _construction_before(r:Dictionary)->Dictionary:
 func _job_before(j:Dictionary)->Dictionary:
 	return {"labor_done":int(j.labor_done),"elapsed_hours":int(j.elapsed_hours)}
 
+func _trip_cost(home:Dictionary,slot:Dictionary,graph)->float:
+	var direct:float=_world.distance_m(home.lat,home.lon,slot.lat,slot.lon)
+	if graph==null:return direct
+	return graph.estimate(home.id,slot.site,direct).get("cost",direct)
+
 # Only exchange already accepted offers in the same role and priority.
 # Each person can move once, and neither commute may get longer.
-func _shorten_commutes(slots:Array,homes:Dictionary)->int:
+func _shorten_commutes(slots:Array,homes:Dictionary,graph=null)->int:
 	var matched:Dictionary={}
 	var swaps:=0
 	for i in slots.size():
@@ -148,7 +153,7 @@ func _shorten_commutes(slots:Array,homes:Dictionary)->int:
 		var a:Dictionary=slots[i]
 		var first:String=a.people[a.index]
 		var origin:Dictionary=homes[first]
-		var old_a:float=_world.distance_m(origin.lat,origin.lon,a.lat,a.lon)
+		var old_a:float=_trip_cost(origin,a,graph)
 		var best:=-1
 		var gain:=0
 		for j in range(i+1,mini(i+13,slots.size())):
@@ -157,10 +162,10 @@ func _shorten_commutes(slots:Array,homes:Dictionary)->int:
 			if a.site==b.site:continue
 			var other:Dictionary=homes[b.people[b.index]]
 			if origin.id==other.id:continue
-			var new_a:float=_world.distance_m(origin.lat,origin.lon,b.lat,b.lon)
+			var new_a:float=_trip_cost(origin,b,graph)
 			if new_a>old_a:continue
-			var old_b:float=_world.distance_m(other.lat,other.lon,b.lat,b.lon)
-			var new_b:float=_world.distance_m(other.lat,other.lon,a.lat,a.lon)
+			var old_b:float=_trip_cost(other,b,graph)
+			var new_b:float=_trip_cost(other,a,graph)
 			if new_b>old_b:continue
 			var saved:=roundi(old_a+old_b-new_a-new_b)
 			if saved>gain:
@@ -189,8 +194,15 @@ func _match_sites(jobs:Dictionary,homes:Dictionary,production,prioritized:bool)-
 		for index in job.people.size():
 			if homes.has(job.people[index]):
 				groups[key].append({"site":site,"lat":building.lat,"lon":building.lon,"people":job.people,"index":index})
+	var endpoints:Dictionary={}
 	for slots in groups.values():
-		if slots.size()>1:_shorten_commutes(slots,homes)
+		if slots.size()<2:continue
+		for slot in slots:
+			endpoints[slot.site]=true
+			endpoints[homes[slot.people[slot.index]].id]=true
+	var graph=_owner.commute_graph(endpoints) if endpoints.size()>=3 and _owner.has_method("commute_graph") else null
+	for slots in groups.values():
+		if slots.size()>1:_shorten_commutes(slots,homes,graph)
 
 func prepare_workday(day:int,survival,production,farms=null)->bool:
 	if _plan.get("day",-1)==day:return apply_workday(day,production)

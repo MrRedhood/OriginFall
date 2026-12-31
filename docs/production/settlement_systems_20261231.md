@@ -17,7 +17,7 @@ Starting revision `e671994`. The table identifies code inspected or located unde
 | 11. Processing | Production catalog, kiln and metal stock | Audit all recipe inputs through final consumers |
 | 12. Homes | Household registration, elder moves and interim housing | Dedicated nursing services and home inventories |
 | 13. Logistics | Specialized storage, local haul and starter market | Weight limits and producer backpressure across routes |
-| 14. Travel | Connected pedestrian route preview and construction | Bridge approaches, tunnels and cemetery capacity |
+| 14. Travel | Connected route construction, preview and commute matching | Bridge approaches, tunnels and cemetery capacity |
 | 15. Trade | Regional routes and finite material trade | Partner reputation and shipping schedules |
 | 16. Events | Weather damages crops and interrupts harvest | Settlement warnings, response policies and area damage |
 | 17. Defense | No combat verification in this pass | Optional raids and squads remain deferred |
@@ -54,7 +54,7 @@ At the end of each day the settlement records home IDs for living residents with
 
 Family saves with registrations use schema 2. Loading verifies resident identity, dwelling type, construction progress and bed capacity. Older saves acquire registrations after the next completed day. Registered homes, current plans and observed locations may differ when a building closes or someone visits a workplace.
 
-The ranked work scheduler can exchange two willing builders or two workshop workers at the same priority. It looks ahead at most 12 slots per worker and allows one exchange per person. Neither commute may grow and the rounded combined saving must be positive. Distances use home and site coordinates. Road routes, barriers and travel time remain outside the estimate.
+The ranked work scheduler can exchange two willing builders or two workshop workers at the same priority. It looks ahead at most 12 slots per worker and allows one exchange per person. Neither estimated trip cost may rise and the rounded combined saving must be positive. The home and station coordinates provide a direct walking estimate when no maintained route improves it.
 
 The population regression exercises 30 residents in three longhouses, a first birth on day 366, migration, invalid registrations and crossed builder offers at equal and different priorities.
 
@@ -87,3 +87,11 @@ All ten Neolithic portable residences (BLD-001341 through BLD-001350) serve as i
 The planner first fits existing dependent households. It prefers a permanent room that can take everyone, including expected children. Existing families may use temporary rooms when displaced. A proposed pregnancy requires a permanent room and cannot take priority over existing dependent groups. Remaining residents keep permanent addresses where possible. Registered boarders have first claim on permanent vacancies before newcomers. The planner then fills temporary beds. Day-end registration and the normal save format persist each change.
 
 Workers → Staffing distinguishes the number of arriving adults who would need interim shelter from occupied and reserved interim beds. The map and citizen profile identify temporary addresses. The population regression builds two longhouses and two portable residences, welcomes eight adults, restores that state and then adds a third longhouse. All 38 residents have permanent addresses after the expansion and reload.
+
+### Road-aware work assignments
+
+Builders and workshop workers can trade otherwise equivalent offers when maintained roads or gravel paths reduce estimated walking time. The game uses provisional walking speeds of 1.25× on footpaths and 1.5× on dirt roads. The selected citizen panel reports the estimated route distance and time saving against a direct walk. Actual character motion, freight, wages and work output are unchanged.
+
+Each matching pass builds a temporary graph from operational route tiles and relevant endpoints. Two rectangles must share an edge of positive length. Each crossing lies at the midpoint of that edge. Walking from a building center to the edge costs normal walking time. Inside each route segment, A* uses the straight crossing distance weighted by the surface. Separate entry and exit points prevent cutting through another building. Repairs and closures take effect on the next query. Untiled sites use direct distance. The direct estimate ignores barriers, and the calculation assumes level terrain.
+
+The planning test builds two 100 m roads with 8 m path extensions. Each worker can choose a 111 m connected route over an 84 m direct walk. Taking one path out of service prevents the exchange. The fixture also checks unfinished roads, corner contact, disconnected segments, resident inspection and unchanged inventory.

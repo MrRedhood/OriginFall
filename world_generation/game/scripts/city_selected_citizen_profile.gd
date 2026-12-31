@@ -53,7 +53,10 @@ static func profile_text(result:Dictionary)->String:
 		if home.get("interim",false):lines.append("Interim shelter · moves when permanent space opens")
 		if home.get("courtyard",false):lines.append("Courtyard house · elder volunteers welcome")
 		lines.append("%s %s · %d residents · %d beds · %d reserved for births"%["Home" if home.get("settled",false) else "Planned home",home.site,home.residents,home.capacity,home.reserved])
-		if home.has("distance_m"):lines.append("Home to recorded workplace · %d m in a straight line"%home.distance_m)
+		if home.has("commute"):
+			var trip:Dictionary=home.commute
+			lines.append("Estimated work route · %d m over %d segments · %.1f%% less time than walking directly"%[roundi(trip.distance_m),trip.segments,trip.saving_pct])
+		elif home.has("distance_m"):lines.append("Home to recorded workplace · %d m in a straight line"%home.distance_m)
 	elif home.has("assigned"):lines.append("No bed assigned in the current shelter plan.")
 	if bool(result.adult):
 		var role:=str(result.get("recorded_role",""))

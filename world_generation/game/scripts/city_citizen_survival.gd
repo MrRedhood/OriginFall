@@ -590,7 +590,13 @@ func home_report(id:String,day:int,workplace:String="")->Dictionary:
 	if not workplace.is_empty():
 		var station:Dictionary=_construction.get_instance(workplace)
 		if not station.is_empty() and station.has("lat") and station.has("lon"):
-			result["distance_m"]=roundi(_world.distance_m(home.lat,home.lon,station.lat,station.lon))
+			var direct:float=_world.distance_m(home.lat,home.lon,station.lat,station.lon)
+			result["distance_m"]=roundi(direct)
+			if _construction.has_method("commute_graph"):
+				var graph=_construction.commute_graph({home.id:true,workplace:true})
+				if graph!=null:
+					var route:Dictionary=graph.estimate(home.id,workplace,direct)
+					if not route.is_empty():result["commute"]=route
 	return result
 
 func _shelter_capacity()->int:return mini(_housing_capacity(),living_count())

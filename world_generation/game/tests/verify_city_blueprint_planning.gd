@@ -125,6 +125,74 @@ func _hygiene_coverage_test()->void:
 	check(data.ok and int(data.summary.visits_today)==s.hygiene.view().visits.size() and int(data.summary.supplies_used_today.get("rainwater",0))==int(s.hygiene.view().today.wash)*2 and s.production.audit().valid,"Comfort evidence matches finite authoritative wash consumption exactly")
 	print("PLANNING_HYGIENE_EVIDENCE day=",day," summary=",data.get("summary",{}))
 
+func _commute_test()->void:
+	var w:=FlatWorld.new()
+	check(w.configure_virtual(20261231),"Commute fixture world")
+	var s:=PlotSession.new()
+	check(s.configure(w),"Commute session")
+	if not s.ready:return
+	s.construction.require_site_clearance(_clear)
+	var camp:Array=w.from_global_meters(750000,750000)
+	check(s.found_camp(camp[0],camp[1]),"Commit real settlement")
+	s.research.earned=30
+	var gate:String=s.research.gates.get(Routes.ROAD_ID,"")
+	if not gate.is_empty():check(_fixture_buy(s.research,gate,1),"Research dirt road")
+	# Parallel 100m roads with 8m paths at the south ends. Homes are at
+	# opposite corners. Each nearer job is across the 84m unpaved gap.
+	var specs:=[[Routes.ROAD_ID,80.5,120],[Routes.ID,81,174],[Routes.ROAD_ID,164.5,120],[Routes.ID,165,174],["BLD-000001",81,68.5],["BLD-000001",165,179.5],["BLD-000001",81,179.5],["BLD-000001",165,68.5],["BLD-000001",77,68.5]]
+	var ids:Array=[]
+	var supply:Dictionary={"hazelnut":1500,"rainwater":1500}
+	for spec in specs:
+		var plan:=place(s,spec[0],750000+spec[1],750000+spec[2])
+		check(plan.ok,"Commute placement "+str(spec)+" "+str(plan.get("reason","")))
+		if not plan.ok:return
+		var id:String=plan.instance.id
+		ids.append(id)
+		var crew:=5 if ids.size()<=6 else 0
+		check(s.command({"api":1,"action":"set_crew","instance_id":id,"workers":crew},0).ok,"Request construction labor")
+		if crew==0:continue
+		for stage in s.construction.placement_definition(spec[0]).stages:
+			for res in stage.materials:supply[res]=int(supply.get(res,0))+int(stage.materials[res])
+	for res in supply:check(s.production.credit_external(res,int(supply[res]),"fixture:commute:"+str(res)),"Finite commute supplies")
+	var endpoints:Dictionary={}
+	for id in ids.slice(4):endpoints[id]=true
+	check(s.construction.commute_graph(endpoints)==null,"Unfinished roads confer no advantage")
+	var day:=0
+	while day<25 and not ids.slice(0,6).all(func(id):return s.construction.is_operational(id)):
+		day+=1
+		if not _advance(s,day):check(false,"Commute construction advance");return
+	check(ids.slice(0,6).all(func(id):return s.construction.is_operational(id)),"Both routes and homes operational")
+	var before:=_state(s)
+	var graph=s.construction.commute_graph(endpoints)
+	check(graph!=null,"Operational frontage creates commute graph")
+	if graph==null:return
+	var route:Dictionary=graph.estimate(ids[4],ids[6],111.0)
+	check(route.get("segments")==2 and absf(route.distance_m-111.0)<0.1 and route.cost<77.0,"Weighted walk across dirt and gravel")
+	var residents:Dictionary=s.survival.registered_locations()
+	var inspected:=false
+	for person in residents:
+		if residents[person].id!=ids[4]:continue
+		var report:Dictionary=s.survival.home_report(person,day,ids[6])
+		check(report.distance_m==111 and report.has("commute") and report.commute.segments==2 and report.commute.saving_pct>30,"Citizen sees both physical distance and weighted estimate")
+		inspected=true
+		break
+	check(inspected,"Occupied home participates in live commute inspection")
+	check(graph.estimate(ids[4],ids[7],84).is_empty(),"Disconnected routes give no advantage")
+	check(graph.estimate(ids[4],ids[8],112).is_empty(),"Corner-only contact is not access")
+	var homes:={"a":s.construction.get_instance(ids[4]),"b":s.construction.get_instance(ids[5])}
+	var jobs:={"left":{"role":"builder","station":ids[6],"people":["b"]},"right":{"role":"builder","station":ids[7],"people":["a"]}}
+	s.careers._match_sites(jobs,homes,s.production,false)
+	check(jobs.left.people==["a"] and jobs.right.people==["b"],"Maintained routes beat the shorter off-road assignments for both people")
+	check(_state(s)==before,"Route estimates never mutate construction or stock")
+	if int(s.construction.get_instance(ids[1]).condition)==Owner.MAX_CONDITION:
+		day+=1;check(_advance(s,day),"Ordinary wear before maintenance")
+	check(s.command({"api":1,"action":"repair","instance_id":ids[1]},day).ok,"Take one path out of service")
+	var repaired=s.construction.commute_graph(endpoints)
+	check(repaired!=null and repaired.estimate(ids[4],ids[6],111.0).is_empty(),"Next query drops a route under repair")
+	jobs.left.people=["b"];jobs.right.people=["a"]
+	s.careers._match_sites(jobs,homes,s.production,false)
+	check(jobs.left.people==["b"] and jobs.right.people==["a"],"No swap if a broken route leaves one worker worse off")
+
 func _route_coverage_test()->void:
 	# Flat declared Neolithic entitlement fixture; actual route construction,
 	# named work, finite explicit stock and calendar are ordinary session owners.
@@ -550,6 +618,7 @@ func run()->void:
 	_thermal_coverage_test()
 	_shade_coverage_test()
 	_housing_inspection_test()
+	_commute_test()
 	_route_coverage_test()
 	_frontage_coverage_test()
 	_frontage_dense_test()

@@ -505,6 +505,106 @@ func path_connectivity(id:String)->Dictionary:
 				if not connected.has(next):connected[next]=true;open.append(next)
 	return {"adjacent":neighbors,"maintained_neighbors":completed,"operational_component_size":connected.size(),"operational":is_operational(id)}
 
+# A short-lived graph for one workday or inspection. Each positive shared
+# edge has one crossing at its midpoint. A segment is a convex rectangle,
+# so the straight line between any two of its crossings stays on the route.
+class CommuteGraph extends AStar2D:
+	const PATH_SPEED:=1.25
+	const ROAD_SPEED:=1.5
+	var entrances:Dictionary={}
+	var exits:Dictionary={}
+	var speeds:Dictionary={}
+	var results:Dictionary={}
+
+	func _estimate_cost(a:int,b:int)->float:
+		return get_point_position(a).distance_to(get_point_position(b))/ROAD_SPEED
+
+	func _compute_cost(a:int,b:int)->float:
+		return get_point_position(a).distance_to(get_point_position(b))/float(speeds[a].get(b,1.0))
+
+	func vertex(point:Vector2)->int:
+		var id:=get_point_count()
+		add_point(id,point)
+		speeds[id]={}
+		return id
+
+	func attach(id:String,rect:Dictionary,crossing:int)->void:
+		if not exits.has(id):
+			var center:=Vector2(rect.x+rect.width*0.5,rect.z+rect.depth*0.5)
+			# Separate nodes prevent using a building as a public shortcut.
+			exits[id]=vertex(center)
+			entrances[id]=vertex(center)
+		connect_points(exits[id],crossing,false)
+		connect_points(crossing,entrances[id],false)
+
+	func link(crossings:Array,speed:float)->void:
+		for i in crossings.size():
+			var a:int=crossings[i]
+			for j in i:
+				var b:int=crossings[j]
+				connect_points(a,b)
+				speeds[a][b]=speed
+				speeds[b][a]=speed
+
+	func estimate(home:String,work:String,direct:float)->Dictionary:
+		if home==work or not exits.has(home) or not entrances.has(work):return {}
+		var key:=Vector2i(exits[home],entrances[work])
+		if results.has(key):return results[key]
+		var path:=get_id_path(key.x,key.y)
+		var cost:=0.0
+		var length:=0.0
+		for i in range(1,path.size()):
+			var a:=path[i-1];var b:=path[i]
+			length+=get_point_position(a).distance_to(get_point_position(b))
+			cost+=_compute_cost(a,b)
+		var result:Dictionary={}
+		if path.size()>=4 and cost<direct:
+			result={"distance_m":length,"cost":cost,"segments":path.size()-3,"saving_pct":100.0*(1.0-cost/direct)}
+		results[key]=result
+		return result
+
+func commute_graph(endpoints:Dictionary)->CommuteGraph:
+	if not tile_placement_enabled() or endpoints.size()<2:return null
+	var routes:Dictionary={}
+	for id in _records:
+		var row:Dictionary=_records[id]
+		if Footpath.is_route(row.definition_id) and is_operational(id) and Tiles.valid_rectangle(row.get("tiles")):
+			routes[id]=[]
+	if routes.is_empty():return null
+	var rows:Array=routes.keys()
+	for id in endpoints:
+		if not _records.has(id):continue
+		var row:Dictionary=_records[id]
+		if row.status!="cancelled" and not Footpath.is_route(row.definition_id) and Tiles.valid_rectangle(row.get("tiles")):rows.append(id)
+	var graph:=CommuteGraph.new()
+	# Index west and north edges, then join east and south edges once.
+	for axis in 2:
+		var starts:Dictionary={}
+		for id in rows:
+			var t:Dictionary=_records[id].tiles
+			var near:=int(t.x if axis==0 else t.z)
+			if not starts.has(near):starts[near]=[]
+			starts[near].append(id)
+		for id in rows:
+			var a:Dictionary=_records[id].tiles
+			var far:=int(a.x+a.width if axis==0 else a.z+a.depth)
+			for other in starts.get(far,[]):
+				if not routes.has(id) and not routes.has(other):continue
+				var b:Dictionary=_records[other].tiles
+				var low:=maxi(a.z,b.z) if axis==0 else maxi(a.x,b.x)
+				var high:=mini(a.z+a.depth,b.z+b.depth) if axis==0 else mini(a.x+a.width,b.x+b.width)
+				if high<=low:continue
+				var mid:=(low+high)*0.5
+				var node:=graph.vertex(Vector2(far,mid) if axis==0 else Vector2(mid,far))
+				if routes.has(id):routes[id].append(node)
+				else:graph.attach(id,a,node)
+				if routes.has(other):routes[other].append(node)
+				else:graph.attach(other,b,node)
+	if graph.exits.size()<2:return null
+	for id in routes:
+		graph.link(routes[id],CommuteGraph.ROAD_SPEED if _records[id].definition_id==Footpath.ROAD_ID else CommuteGraph.PATH_SPEED)
+	return graph
+
 func path_layout_revision()->int:return _path_layout_revision
 
 func snap_path_site(lat:float,lon:float,orientation:Variant,definition_id:String=Footpath.ID)->Dictionary:
