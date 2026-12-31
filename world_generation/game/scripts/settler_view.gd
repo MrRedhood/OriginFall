@@ -322,6 +322,21 @@ func _make_fire()->void:
 	fire=Node3D.new()
 	fire.name="Campfire"
 	add_child(fire)
+	# Founding marker is purely presentation: no heating service, storage,
+	# building capacity or other simulation ownership is created here.
+	var flag:=Node3D.new()
+	flag.name="SettlementFlag"
+	fire.add_child(flag)
+	var pole:=CylinderMesh.new()
+	pole.height=2.8;pole.top_radius=.045;pole.bottom_radius=.055;pole.radial_segments=6
+	pole.material=_surface(Color("#766044"))
+	_piece(flag,pole,Vector3(.9,1.4,.6),Vector3.ONE,0)
+	var banner:=BoxMesh.new()
+	banner.size=Vector3(.92,.56,.025);banner.material=_surface(Color("#28796d"))
+	_piece(flag,banner,Vector3(1.4,2.35,.6),Vector3.ONE,0)
+	var binding:=BoxMesh.new()
+	binding.size=Vector3(.09,.56,.03);binding.material=_surface(Color("#ead0a0"))
+	_piece(flag,binding,Vector3(1.81,2.35,.6),Vector3.ONE,0)
 	# One short-range, shadowless source for faces and ground at night.
 	# Its parent also hides it during a rejected placement and on teardown.
 	firelight=OmniLight3D.new()

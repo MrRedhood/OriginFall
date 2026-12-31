@@ -265,17 +265,63 @@ func _lactating(a:Dictionary,life,day:int)->bool:
 	var elapsed:=day-int(child.birth_day)
 	return elapsed>=1 and elapsed<=180
 
+# A single game-model eligibility rule serves both authoritative collection
+# and selected read-only production diagnostics. No forecast or new biology.
+static func _goods_blocker(a:Dictionary)->String:
+	if not a.get("alive",false):return "Deceased"
+	if a.life_stage!="adult":return "Adult life stage required"
+	if a.health<700:return "Health below 70%"
+	if a.hunger>350:return "Hunger need above 35%"
+	if a.thirst>350:return "Thirst need above 35%"
+	return ""
+
+func _product_blocker(a:Dictionary,life,day:int,resource:String)->String:
+	var species:String=a.species_key
+	if MANURE.get(species,"")==resource:return ""
+	if species=="sheep" and resource=="sheep_wool":
+		return "" if int(a.age_days)%90==0 else "Not on 90-age-day wool collection cadence"
+	if EGGS.get(species,"")==resource:
+		if a.sex!="female":return "Female adult required"
+		# Reproduction eggs belong to lifecycle, not available food stock.
+		if not a.lifecycle.gestation.is_empty() or not a.lifecycle.pending_birth.is_empty():return "Active incubation or pending birth; no food eggs"
+		return "" if int(a.age_days)%2==0 else "Not on two-age-day egg collection cadence"
+	if MILK.get(species,"")==resource:
+		if a.sex!="female":return "Female adult required"
+		return "" if _lactating(a,life,day) else "No actual acknowledged birth in active 1–180 day lactation window"
+	return "No implemented species product"
+
+static func _full_ration(r:Dictionary)->bool:
+	return not r.is_empty() and int(r.food_assigned)==int(r.food_need) and int(r.water_assigned)==int(r.water_need)
+
 func _goods(a:Dictionary,life,day:int)->Array[String]:
 	var out:Array[String]=[]
-	if a.life_stage!="adult" or a.health<700 or a.hunger>350 or a.thirst>350:return out
+	if not _goods_blocker(a).is_empty():return out
 	var species:String=a.species_key
+	# Same stable ordering as the original collection system.
 	if MANURE.has(species):out.append(MANURE[species])
-	if species=="sheep" and int(a.age_days)%90==0:out.append("sheep_wool")
-	if a.sex!="female":return out
-	# Incubating/breeding eggs belong to the lifecycle proposal, not food.
-	if EGGS.has(species) and a.lifecycle.gestation.is_empty() and a.lifecycle.pending_birth.is_empty() and int(a.age_days)%2==0:out.append(EGGS[species])
-	if MILK.has(species) and _lactating(a,life,day):out.append(MILK[species])
+	if species=="sheep" and _product_blocker(a,life,day,"sheep_wool").is_empty():out.append("sheep_wool")
+	if EGGS.has(species) and _product_blocker(a,life,day,EGGS[species]).is_empty():out.append(EGGS[species])
+	if MILK.has(species) and _product_blocker(a,life,day,MILK[species]).is_empty():out.append(MILK[species])
 	return out
+
+# Exact selected-record eligibility and current prepared ration; the daily
+# prepare transaction remains the only collection owner. A pen's product
+# row is aggregate historical output and never proves an individual grant.
+func production_readiness(a:Dictionary,life,owner,stock,era:String,day:int)->Dictionary:
+	var pen:=pen_for(str(a.get("owner","")))
+	if pen.is_empty() or not pens.has(pen) or stock==null or owner==null:return {}
+	var p:Dictionary=pens[pen]
+	var ration:Dictionary=p.rations.get(a.id,{})
+	var global_blocker:=_goods_blocker(a)
+	var goods:Array[Dictionary]=[]
+	var collected:Dictionary={}
+	for resource in _species_outputs(str(a.species_key)):
+		var biological_blocker:=global_blocker if not global_blocker.is_empty() else _product_blocker(a,life,day,resource)
+		var era_allowed:=_eligible_resource(stock,resource,era)
+		var meta:Dictionary=stock.catalog.resource(resource)
+		goods.append({"id":resource,"name":str(meta.get("name",resource)),"biological_ready":biological_blocker.is_empty(),"biological_blocker":biological_blocker,"era_allowed":era_allowed,"resource_available":not meta.is_empty(),"minimum_era":str(meta.get("era","unknown"))})
+		if p.outputs.has(resource):collected[resource]=int(p.outputs[resource])
+	return {"day":day,"condition_blocker":global_blocker,"goods":goods,"ration_recorded":not ration.is_empty(),"ration_ready":_full_ration(ration),"pen_ready":owner.structurally_ready(pen),"last_preparation_day":last_day,"last_pen_keeper_count":p.keepers.size(),"last_pen_products":collected}
 
 func _growth(p:Dictionary,record:Dictionary,life,day:int)->int:
 	# This is managed grass inside the enclosed footprint, not a duplicate
@@ -426,7 +472,7 @@ func prepare(day:int,life,owner,stock,workers:Array,era:String)->bool:
 				food+=_allocate(stock,feed_ids,food_need-food,inputs,allocated,era)
 				water=_allocate(stock,WATER_IDS,water_need,inputs,allocated,era)
 				var last:Dictionary=previous.get(a.id,{})
-				if not last.is_empty() and int(last.food_assigned)==int(last.food_need) and int(last.water_assigned)==int(last.water_need):
+				if _full_ration(last):
 					for resource in _goods(a,life,day):
 						if _eligible_resource(stock,resource,era):candidate_outputs[resource]=int(candidate_outputs.get(resource,0))+1
 			p.rations[a.id]={"food_need":food_need,"water_need":water_need,"food_assigned":food,"water_assigned":water,"food_left":food,"water_left":water,"grazed":grazed}

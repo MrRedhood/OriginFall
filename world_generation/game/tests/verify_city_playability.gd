@@ -133,7 +133,7 @@ func run()->void:
 		research[id]={"status":n.playability,"playable_buildings":build_count,"reference_buildings":n.buildings.size()-build_count,"playable_recipes":recipe_count,"reference_recipes":n.recipes.size()-recipe_count,"reason":n.playability_reason}
 	for id in catalog.technology_ids():
 		techs[id]={"status":"playable" if needed.has(id) or id in Session.TECHS else "reference_only"}
-	ck(blocked_count==1507 and actual_count==2360,"Every prior exterior-only plan and all append-only definitions retained")
+	ck(definitions.filter(func(d):return d.role=="exterior").size()==1507 and blocked_count==1506 and actual_count==2360 and buildings["PBL-000111"].status=="playable","Exact original exterior definitions retained; only the specifically verified paid yard gains manual production")
 	ck(resources.size()==catalog.resource_count() and recipes.size()==catalog.list_recipes().size() and research.size()==session.research.nodes.size() and techs.size()==catalog.technology_ids().size(),"All catalog IDs classified exactly once")
 	ck(buildings["BLD-003971"].status=="reference_only" and buildings["LGT-000002"].status=="reference_only","Exterior-only design references")
 	ck(buildings["BLD-000094"].status=="reference_only" and buildings["BLD-000100"].status=="playable","Blocked tannery excluded; actual conditional felt process retained")

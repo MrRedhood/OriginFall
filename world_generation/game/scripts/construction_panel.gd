@@ -144,6 +144,16 @@ var _recipe_priority_button:Button
 var _recipe_priority_ticket:Dictionary={}
 var _cancel:Button
 var _repair:Button
+var _repair_info:Label
+var _repair_ticket:Dictionary={}
+var _maintenance_open:Button
+var _maintenance_box:VBoxContainer
+var _maintenance_filter:OptionButton
+var _maintenance_refresh:Button
+var _maintenance_picker:OptionButton
+var _maintenance_select:Button
+var _maintenance_info:Label
+var _maintenance_report:Dictionary={}
 var _demolish:Button
 var _demolition_ticket:Dictionary={}
 var _demolish_info:Label
@@ -234,7 +244,7 @@ func bind(authority,production,context_provider:Callable,command_dispatch:Callab
 		if _route_strip_panel!=null:_route_strip_panel.clear(false)
 		_material_definition="";_current_material_plan=MaterialPlans.STANDARD
 		_supply_id=""
-		_density_quote_provider=Callable();_clear_density_review();_livestock_keeper_provider=Callable()
+		_density_quote_provider=Callable();_clear_density_review();_livestock_keeper_provider=Callable();_clear_maintenance_ui()
 		_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1;_livestock_keeper_pen="";_livestock_keeper_current=""
 		_playability_cache.clear();_playable_count=0
 		_all_defs=[];_definitions_scope=-1
@@ -289,6 +299,7 @@ func _reject_binding()->bool:
 	for label in [_site_label,_work_label,_recipe_label,_job_detail,_stock_label]:label.text="Workshop unavailable"
 	_clear_housing_appearance()
 	_clear_density_review()
+	_clear_maintenance_ui()
 	if _quota_panel!=null:_quota_panel.hide()
 	if _basket_panel!=null:_basket_panel.update_view({})
 	if _livestock_breeding_box!=null:_livestock_breeding_box.hide()
@@ -327,7 +338,7 @@ func _switch_tab(index:int)->void:
 		_tab_pages[i].visible=i==index
 		_tab_buttons[i].set_pressed_no_signal(i==index)
 	_tab_scroll.scroll_vertical=0
-	if index!=1:_clear_housing_appearance();_clear_density_review()
+	if index!=1:_clear_housing_appearance();_clear_density_review();_clear_maintenance_ui()
 	elif _binding_current():
 		_refresh_housing_appearance()
 		_refresh_density_review(_authority.get_instance(_current_instance))
@@ -425,6 +436,16 @@ func _build_ui()->void:
 	col=_tab_pages[1]
 	_heading(col,"Construction & maintenance")
 	_instance_picker=_option(col,_select_instance)
+	_maintenance_open=_button(col,"Maintenance backlog",_toggle_maintenance_backlog);_maintenance_open.name="MaintenanceBacklog"
+	_maintenance_box=VBoxContainer.new();col.add_child(_maintenance_box);_maintenance_box.hide()
+	_maintenance_filter=_option(_maintenance_box,func(_i):_inspect_maintenance_backlog());_maintenance_filter.name="MaintenanceConditionFilter"
+	for spec in [["All worn",10000],["90% or below",9000],["75% or below",7500],["50% or below",5000]]:_maintenance_filter.add_item(spec[0],spec[1])
+	_maintenance_filter.select(0)
+	_maintenance_refresh=_button(_maintenance_box,"Refresh list",_inspect_maintenance_backlog);_maintenance_refresh.name="MaintenanceRefresh"
+	_maintenance_info=Label.new();_maintenance_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_maintenance_box.add_child(_maintenance_info)
+	_maintenance_picker=_option(_maintenance_box,func(_i):_maintenance_pick());_maintenance_picker.name="MaintenanceWorstSites"
+	_maintenance_select=_button(_maintenance_box,"Select building",_select_maintenance_site);_maintenance_select.name="MaintenanceSelect";_maintenance_select.disabled=true
+	for control in [_maintenance_open,_maintenance_filter,_maintenance_refresh,_maintenance_picker,_maintenance_select]:control.custom_minimum_size.y=48
 	_work_label=_info(col,70)
 	_livestock_breeding_box=VBoxContainer.new();col.add_child(_livestock_breeding_box);_livestock_breeding_box.hide()
 	_heading(_livestock_breeding_box,"Herd breeding")
@@ -480,7 +501,8 @@ func _build_ui()->void:
 	_transfer_action=_button(_transfer_box,"Move 1 requested worker",_transfer_project_worker);_transfer_action.name="TransferProjectWorker"
 	var actions:=HBoxContainer.new();col.add_child(actions)
 	_cancel=_button(actions,"Cancel project",_cancel_selected)
-	_repair=_button(actions,"Repair",_repair_selected)
+	_repair=_button(actions,"Review repair",_repair_selected);_repair.name="MaintenanceRepairReview";_repair.custom_minimum_size.y=48
+	_repair_info=Label.new();_repair_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;col.add_child(_repair_info);_repair_info.hide()
 	_demolish=_button(col,"Review demolition",_review_demolition);_demolish.hide()
 	_demolish_info=Label.new();_demolish_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;col.add_child(_demolish_info);_demolish_info.hide()
 	_density_box=VBoxContainer.new();col.add_child(_density_box);_density_box.hide()
@@ -583,6 +605,9 @@ func set_mobile_touch_style(height:float,font:int)->void:
 	if is_instance_valid(_density_review):
 		_density_review.custom_minimum_size.y=maxf(height,48.0)
 		_density_review.add_theme_font_size_override("font_size",font)
+	for control in [_maintenance_open,_maintenance_filter,_maintenance_refresh,_maintenance_picker,_maintenance_select,_repair]:
+		if is_instance_valid(control):
+			control.custom_minimum_size.y=maxf(height,48.0);control.add_theme_font_size_override("font_size",font)
 	if _livestock_target!=null:
 		_livestock_target.custom_minimum_size.y=maxf(height,48.0)
 		_livestock_target.get_line_edit().add_theme_font_size_override("font_size",font)
@@ -910,6 +935,7 @@ func _preview_visibility_changed()->void:
 	if not is_visible_in_tree():
 		_clear_housing_appearance()
 		_clear_density_review()
+		_clear_maintenance_ui()
 		_set_review_mode(false)
 		if _route_strip_panel!=null:_route_strip_panel.clear(false);_route_strip_panel.hide()
 		_site_boundary_wait=false;_place.disabled=true;_clearance_button.disabled=true;site_preview_changed.emit({})
@@ -1248,6 +1274,7 @@ func _refresh_livestock_keeper()->void:
 func _refresh_instance()->void:
 	if not _guard_binding():return
 	_project_priority_ticket=_refresh_work_priority_button(_project_priority_button,_current_instance)
+	_refresh_maintenance_backlog_state()
 	_refresh_project_transfer()
 	_refresh_cache()
 	_refresh_housing_appearance()
@@ -1261,8 +1288,9 @@ func _refresh_instance()->void:
 	if _current_instance.is_empty():
 		_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1;_livestock_keeper_pen="";_livestock_keeper_current=""
 		_clear_density_review()
+		_clear_repair_review()
 		_demolish.hide();_demolish_info.hide();_demolition_ticket={}
-		_work_label.text="Place a blueprint to begin.";_set_crew.disabled=true;_cancel.disabled=true;_repair.disabled=true;return
+		_work_label.text="Place a blueprint to begin.";_set_crew.disabled=true;_cancel.disabled=true;_cancel.hide();_repair.disabled=true;_repair.hide();return
 	var b:Dictionary=_authority.get_instance(_current_instance)
 	var p:Dictionary=_authority.progress(_current_instance)
 	_crew.max_value=_authority.crew_capacity()
@@ -1327,8 +1355,8 @@ func _refresh_instance()->void:
 			_work_label.text+="\nTouching path segments: %d • maintained neighbors: %d\nMaintained connected component: %d segments"%[connection.adjacent.size(),connection.maintained_neighbors.size(),int(connection.operational_component_size)]
 	if not str(p.blocker).is_empty():_work_label.text+="\nBlocked: "+str(p.blocker)
 	_set_crew.disabled=b.status not in ["planned","building","repairing"] or _authority.pending_work()
-	_cancel.disabled=b.status not in ["planned","building"] or _authority.pending_work()
-	_repair.disabled=b.status!="complete" or float(b.condition)>=10000 or _authority.pending_work() or (_production.has_method("station_busy") and _production.station_busy(_current_instance))
+	_cancel.visible=b.status in ["planned","building"];_cancel.disabled=not _cancel.visible or _authority.pending_work()
+	_repair.visible=b.status=="complete";_refresh_repair_control(b)
 	if _portable_panel!=null and _authority.has_method("portable_view"):
 		var portable:Dictionary=_authority.portable_view(_current_instance)
 		if not portable.is_empty():_refresh_portable_panel(portable,b)
@@ -1556,7 +1584,7 @@ func _select_orientation(i:int)->void:
 func _select_def(i:int)->void:
 	if i>=0 and i<_defs.size():_current_def=str(_defs[i].id);_explicit_preview_id="" if _explicit_preview_id!=_current_def else _explicit_preview_id;_reset_plot();_preview_cancelled=false;_forget_review();_refresh_material_choices();_refresh_site()
 func _select_instance(i:int)->void:
-	if i>=0 and i<_instances.size():_demolition_ticket={};_clear_density_review();_current_instance=str(_instances[i].id);_current_recipe="";_refresh_instance();_refresh_recipe_list()
+	if i>=0 and i<_instances.size():_demolition_ticket={};_clear_density_review();_clear_repair_review();_current_instance=str(_instances[i].id);_current_recipe="";_refresh_instance();_refresh_recipe_list()
 func _select_recipe(i:int)->void:
 	if i>=0 and i<_recipes.size():_current_recipe=str(_recipes[i].id);_refresh_recipe()
 func _select_job(i:int)->void:
@@ -1580,6 +1608,7 @@ func _send(action:Dictionary)->void:
 		var reasons:Array=assessment.get("blockers",[])+assessment.get("cautions",[])
 		_last_message="Appearance unchanged. "+("; ".join(reasons) if not reasons.is_empty() else str(r.get("reason","Current conditions are not eligible.")).replace("_"," ").capitalize())
 	if _last_ok and str(action.action)=="redevelop_housing_density":_last_message=str(r.get("reason","Replacement planned."))+" Paid %d OriginCoin."%int(r.get("origincoin_paid",0))
+	if _last_ok and str(action.action)=="repair":_last_message="Repair requested. Operation suspended until paid work completes."
 	if _last_ok and str(action.action)=="demolish":_last_message="Building removed. Recovered: "+_resources(r.get("demolition",{}).get("resources",{}))
 	if _last_ok and str(action.action)=="collect_rainwater":_last_message="Collected %d raw rainwater units (not potable)."%int(r.get("units",0))
 	if _last_ok and str(action.action)=="clear_site_obstruction":_last_message="Cleared exact tree source; recovered "+str(int(r.get("units",0)))+" mapped stock units."
@@ -1634,7 +1663,99 @@ func _transfer_project_worker()->void:
 		return
 
 func _cancel_selected()->void:_send({"action":"cancel","instance_id":_current_instance})
-func _repair_selected()->void:_send({"action":"repair","instance_id":_current_instance})
+func _clear_repair_review()->void:
+	_repair_ticket={}
+	if is_instance_valid(_repair):_repair.text="Review repair"
+	if is_instance_valid(_repair_info):_repair_info.text="";_repair_info.hide()
+
+func _clear_maintenance_ui()->void:
+	_clear_repair_review()
+	_maintenance_report={}
+	if is_instance_valid(_maintenance_box):_maintenance_box.hide()
+	if is_instance_valid(_maintenance_open):_maintenance_open.text="Maintenance backlog"
+	if is_instance_valid(_maintenance_picker):_maintenance_picker.clear()
+	if is_instance_valid(_maintenance_select):_maintenance_select.disabled=true
+
+func _refresh_maintenance_backlog_state()->void:
+	if not is_instance_valid(_maintenance_open):return
+	_maintenance_open.disabled=not _authority.has_method("maintenance_backlog")
+	if not _maintenance_box.visible or _maintenance_report.is_empty():return
+	if _authority.pending_work() or not bool(_ctx().get("quota_boundary",true)) or int(_maintenance_report.get("day",-1))!=_authority.current_day():
+		_maintenance_select.disabled=true
+		_maintenance_info.text="Condition report changed or calendar busy. Refresh before selecting a building."
+
+func _toggle_maintenance_backlog()->void:
+	if not _guard_binding() or _active_tab!=1 or _maintenance_open.disabled:return
+	if _maintenance_box.visible:
+		_maintenance_box.hide();_maintenance_report={};_maintenance_open.text="Maintenance backlog";return
+	_maintenance_box.show();_maintenance_open.text="Close backlog";_inspect_maintenance_backlog()
+
+func _inspect_maintenance_backlog()->void:
+	if not _guard_binding() or _active_tab!=1 or not _maintenance_box.visible or not _authority.has_method("maintenance_backlog"):return
+	_maintenance_report={}
+	_maintenance_select.disabled=true
+	if not bool(_ctx().get("quota_boundary",true)):
+		_maintenance_info.text="Wait for the completed local workday.";_maintenance_picker.clear();return
+	var q:Dictionary=_authority.maintenance_backlog(_maintenance_filter.get_selected_id())
+	if not q.get("ok",false):
+		_maintenance_info.text=str(q.get("reason","Condition report unavailable."));_maintenance_picker.clear();return
+	_maintenance_report=q
+	_fill(_maintenance_picker,q.rows,_current_instance,func(row):return "%.1f%% · %s · %s"%[float(row.condition)/100.0,str(row.id),str(row.name)],"No matching worn sites")
+	_maintenance_pick()
+
+func _maintenance_pick()->void:
+	if not _guard_binding() or _maintenance_report.is_empty():return
+	_refresh_maintenance_backlog_state()
+	if _authority.pending_work() or not bool(_ctx().get("quota_boundary",true)) or int(_maintenance_report.day)!=_authority.current_day():return
+	var rows:Array=_maintenance_report.rows;var index:int=_maintenance_picker.selected
+	_maintenance_select.disabled=index<0 or index>=rows.size()
+	_maintenance_info.text="Day %d · %d worn sites · %d below the operating condition threshold. Showing %d worst, lowest condition first."%[int(_maintenance_report.day),int(_maintenance_report.total),int(_maintenance_report.below_operation_condition),rows.size()]
+	if not _maintenance_select.disabled:
+		var row:Dictionary=rows[index]
+		_maintenance_info.text+="\nSelected: %s · %.1f%% condition."%[str(row.name),float(row.condition)/100.0]
+		if not str(row.request_blocker).is_empty():_maintenance_info.text+=" Request unavailable: "+str(row.request_blocker).replace("_"," ")
+	_maintenance_info.text+="\nInspection never starts repairs."
+
+func _select_maintenance_site()->void:
+	if not _guard_binding() or _active_tab!=1 or _maintenance_select.disabled:return
+	_refresh_maintenance_backlog_state()
+	if _maintenance_select.disabled:return
+	var rows:Array=_maintenance_report.get("rows",[]);var index:int=_maintenance_picker.selected
+	if index<0 or index>=rows.size():return
+	if not select_building_instance(str(rows[index].id)):_inspect_maintenance_backlog()
+
+func _refresh_repair_control(b:Dictionary)->void:
+	_repair.disabled=not _authority.has_method("maintenance_repair_quote") or b.status!="complete" or int(b.condition)>=10000 or _authority.pending_work()
+	if not _repair_ticket.is_empty() and (_repair.disabled or not bool(_ctx().get("quota_boundary",true)) or str(_repair_ticket.id)!=_current_instance or int(_repair_ticket.day)!=_authority.current_day() or int(_repair_ticket.condition)!=int(b.condition)):_clear_repair_review()
+
+func _repair_review_text(q:Dictionary)->String:
+	var lines:=PackedStringArray()
+	lines.append("%s · %.1f%% condition · %d repair crew-hours."%[str(q.name),float(q.condition)/100.0,int(q.labor_hours)])
+	var ids:Array=q.materials.keys();ids.sort()
+	for id in ids:lines.append("%s: %d needed / %d currently owned."%[str(_production.resource(str(id)).get("name",id)),int(q.materials[id]),int(q.available[id])])
+	if not q.missing.is_empty():lines.append("Missing: "+_resources(q.missing)+". Repair work waits for actual stock.")
+	if q.receipt_capacity!=null and int(q.receipt_capacity)<=0:lines.append("Receipt history full; ordinary repair work cannot reserve supplies.")
+	lines.append("%d requested position initially, %d unassigned requested slots. Actual willing crew is not guaranteed."%[int(q.initial_requested_workers),int(q.available_requested_slots)])
+	lines.append("Request suspends operation, services and any housing until paid repair work is completed. Materials are not reserved by review.")
+	if not q.ok:lines.append("Request unavailable: "+str(q.reason).replace("_"," "))
+	else:lines.append("Confirm only if you can tolerate downtime. Work may wait for materials or willing builders.")
+	return "\n".join(lines)
+
+func _repair_selected()->void:
+	if not _guard_binding() or _active_tab!=1 or not is_visible_in_tree() or _repair.disabled:return
+	if not bool(_ctx().get("quota_boundary",true)):
+		_clear_repair_review();_repair_info.text="Wait for the completed local workday.";_repair_info.show();return
+	var q:Dictionary=_authority.maintenance_repair_quote(_current_instance)
+	if not q.has("materials"):
+		_clear_repair_review();_repair_info.text=str(q.get("reason","Repair review unavailable.")).replace("_"," ");_repair_info.show();return
+	if not _repair_ticket.is_empty():
+		if q!=_repair_ticket or not bool(q.ok) or not bool(_ctx().get("quota_boundary",true)):
+			_clear_repair_review();_repair_info.text="Repair conditions changed. Review again before suspending operation.\n"+_repair_review_text(q);_repair_info.show();return
+		_clear_repair_review();_send({"action":"repair","instance_id":_current_instance});return
+	_repair_info.text=_repair_review_text(q);_repair_info.show()
+	if q.ok:
+		_repair_ticket=q;_repair.text="Confirm repair"
+
 func _refresh_demolition(b:Dictionary)->void:
 	if not _authority.has_method("demolition_quote") or not _authority.has_method("tile_placement_enabled") or not _authority.tile_placement_enabled() or b.get("status")!="complete":
 		_demolish.hide();_demolish_info.hide();_demolition_ticket={};return

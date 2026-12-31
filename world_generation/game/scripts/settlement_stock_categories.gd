@@ -42,11 +42,14 @@ func totals(inventory:Dictionary)->Dictionary:
 		if by_id.has(id) and int(inventory[id])>0:result[by_id[id].group]+=int(inventory[id])
 	return result
 
-func rows(group:String,inventory:Dictionary,include_zero:bool=false)->Array:
+func rows(group:String,inventory:Dictionary,include_zero:bool=false,held:Dictionary={},search:String="")->Array:
 	var result:Array=[]
 	if not valid or not by_group.has(group):return result
+	var needle:=search.strip_edges().to_lower().left(128)
 	for row in by_group[group]:
+		if not needle.is_empty() and needle not in str(row.id).to_lower() and needle not in str(row.name).to_lower() and needle not in str(row.category).to_lower():continue
 		var count:=maxi(0,int(inventory.get(row.id,0)))
-		if include_zero or count>0:
-			var record:Dictionary=row.duplicate();record["available"]=count;result.append(record)
+		var reserved:=maxi(0,int(held.get(row.id,0)))
+		if include_zero or count>0 or reserved>0:
+			var record:Dictionary=row.duplicate();record["available"]=count;record["reserved"]=reserved;result.append(record)
 	return result

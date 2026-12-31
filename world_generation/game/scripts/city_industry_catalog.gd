@@ -4,6 +4,7 @@ extends RefCounted
 ## Canonical recipe identities, escrow, work durations and station locks remain
 ## in the existing production engine. A specialized place is NOT a license to
 ## run every recipe of its legacy station: the allowlist defines exact scope.
+const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
 const Geometry=preload("res://game/scripts/city_safety_buildings.gd")
 const BASE="res://game/data/building_definitions.json"
 # id: [authored name, canonical workstation, earliest era, measured
@@ -95,19 +96,20 @@ const RecipeVariants=preload("res://game/scripts/city_recipe_variants.gd")
 const Masonry=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
 static func has(id:String)->bool:return ROWS.has(id)
 static func is_specialized(id:String)->bool:return has(id) or RecipeVariants.has(id) or Masonry.has(id)
-static func station(id:String)->String:return Masonry.station(id) if Masonry.has(id) else RecipeVariants.station(id) if RecipeVariants.has(id) else (str(ROWS[id][7] if ROWS[id].size()>7 else ROWS[id][1]) if has(id) else id)
+static func station(id:String)->String:return Winnowing.STATION if id==Winnowing.ID else Masonry.station(id) if Masonry.has(id) else RecipeVariants.station(id) if RecipeVariants.has(id) else (str(ROWS[id][7] if ROWS[id].size()>7 else ROWS[id][1]) if has(id) else id)
 static func recipe_ids(id:String)->Array:
+	if id==Winnowing.ID:return Winnowing.RECIPES.duplicate()
 	var ids:Array=Masonry.recipe_ids(id) if Masonry.has(id) else RecipeVariants.recipe_ids(id) if RecipeVariants.has(id) else (ROWS[id][6].duplicate() if has(id) else [])
 	# Additive runtime specialization does not rewrite historical construction
 	# definitions or their persisted catalog fingerprint.
 	if id=="BLD-000042":ids.append_array(["shell_almond_nut","shell_pistachio_nut"])
 	return ids
-static func supports_recipe(id:String,recipe_id:String)->bool:return Masonry.supports_recipe(id,recipe_id) if Masonry.has(id) else RecipeVariants.supports_recipe(id,recipe_id) if RecipeVariants.has(id) else (not has(id) or recipe_id in recipe_ids(id))
+static func supports_recipe(id:String,recipe_id:String)->bool:return recipe_id in Winnowing.RECIPES if id==Winnowing.ID else Masonry.supports_recipe(id,recipe_id) if Masonry.has(id) else RecipeVariants.supports_recipe(id,recipe_id) if RecipeVariants.has(id) else (not has(id) or recipe_id in recipe_ids(id))
 static func profession(id:String)->String:return Masonry.profession(id) if Masonry.has(id) else RecipeVariants.profession(id) if RecipeVariants.has(id) else (str(PROFESSION[ROWS[id][5]]) if has(id) else "")
 static func recipes(id:String,catalog,era:String="")->Array[Dictionary]:
 	var result:Array[Dictionary]=[]
 	for recipe in catalog.list_recipes(era,station(id)):
-		if supports_recipe(id,str(recipe.id)):result.append(recipe)
+		if supports_recipe(id,str(recipe.id)) and (id!=Winnowing.ID or Winnowing.accepts_recipe(recipe)):result.append(recipe)
 	return result
 
 static func _load_base()->void:

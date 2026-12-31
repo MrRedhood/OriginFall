@@ -23,6 +23,8 @@ var reserve_picker:OptionButton
 var replenish_target_picker:OptionButton
 var replenish_picker:OptionButton
 var replenish_button:Button
+var regional_fee_picker:OptionButton
+var regional_replenish_button:Button
 var remove_replenish_button:Button
 var replenish_details:Label
 var job_picker:OptionButton
@@ -117,16 +119,21 @@ func _build()->void:
 		reserve_picker.add_item("No reserve floor" if amount==0 else "%d unlocked units"%amount)
 		reserve_picker.set_item_metadata(reserve_picker.item_count-1,amount)
 	reserve_picker.select(0)
-	_label("Excludes committed cargo. Manual shipments check once; enabled local routes reuse this floor. Does not prevent later withdrawals.")
+	_label("Excludes committed cargo. Manual shipments check once; enabled routes reuse this floor. Does not prevent later withdrawals.")
 	route_details=_label("")
 	request_button=_button("HaulRequest","Reserve & request haul",_request)
-	_label("4. Automatic local replenishment",true)
-	_label("Use the selected resource, source, destination and source floor. On later days the route sends whole lots up to this target only if an actual idle carrier is at source. It does not automatically return empty carriers or enable regional freight.")
+	_label("4. Automatic depot replenishment",true)
+	_label("Use the selected resource, source, destination and source floor. On later days the route sends whole lots up to this target only if an actual idle carrier is at source. No automatic empty return. Regional rules require separate explicit fee authorization.")
 	replenish_target_picker=_picker("HaulReplenishTarget","Destination stock target")
 	for target in [1,5,10,12,20,24,30,40,50,75,100,150,200,250,320]:
 		replenish_target_picker.add_item("%d units"%target);replenish_target_picker.set_item_metadata(replenish_target_picker.item_count-1,target)
 	replenish_target_picker.select(4)
 	replenish_button=_button("HaulReplenishSet","Enable / update local route",_set_replenishment)
+	regional_fee_picker=_picker("HaulRegionalFeeCap","Regional fee ceiling per shipment")
+	for fee in range(4):
+		regional_fee_picker.add_item("%d OriginCoin"%fee);regional_fee_picker.set_item_metadata(fee,fee)
+	regional_fee_picker.select(0)
+	regional_replenish_button=_button("HaulRegionalReplenishSet","Authorize / update regional route",_set_regional_replenishment)
 	replenish_picker=_picker("HaulReplenishRules","Enabled routes")
 	replenish_details=_label("")
 	remove_replenish_button=_button("HaulReplenishRemove","Stop future automatic requests",_remove_replenishment)
@@ -142,12 +149,13 @@ func _build()->void:
 	destination_picker.item_selected.connect(func(_i):_review_request())
 	reserve_picker.item_selected.connect(func(_i):_review_request())
 	job_picker.item_selected.connect(func(_i):_review_job())
+	regional_fee_picker.item_selected.connect(func(_i):_review_request())
 	replenish_picker.item_selected.connect(func(_i):_review_replenishment())
 	assemble_button.disabled=true;request_button.disabled=true;cancel_assembly_button.disabled=true;cancel_job_button.disabled=true
 
 func set_mobile_touch_style(height:float,font:int)->void:
 	_build()
-	for button in [depot_picker,type_picker,carrier_picker,lot_picker,destination_picker,reserve_picker,replenish_target_picker,replenish_picker,job_picker,assemble_button,replenish_button,remove_replenish_button,cancel_assembly_button,request_button,cancel_job_button,close_button,refresh_button]:
+	for button in [depot_picker,type_picker,carrier_picker,lot_picker,destination_picker,reserve_picker,replenish_target_picker,regional_fee_picker,replenish_picker,job_picker,assemble_button,replenish_button,regional_replenish_button,remove_replenish_button,cancel_assembly_button,request_button,cancel_job_button,close_button,refresh_button]:
 		button.custom_minimum_size.y=maxf(48.0,height);button.add_theme_font_size_override("font_size",font)
 		if button is OptionButton:
 			button.get_popup().add_theme_font_size_override("font_size",font)
@@ -308,7 +316,7 @@ func _haul_command()->Dictionary:
 
 func _review_request()->void:
 	_request_quote={};request_button.disabled=true
-	replenish_button.disabled=true
+	replenish_button.disabled=true;regional_replenish_button.disabled=true
 	if _source.is_empty():
 		route_details.text="Choose an idle assembled carrier at an actual storage endpoint.";return
 	if not _endpoint_near(_source):
@@ -327,6 +335,7 @@ func _review_request()->void:
 		if _request_quote.has("regional"):
 			replenish_button.disabled=true
 			var route:Dictionary=_request_quote.regional
+			regional_replenish_button.disabled=not dispatch.is_valid() or int(route.fee_amount)>int(regional_fee_picker.get_selected_metadata())
 			text_value+="\nRegional caravan · %.2f km · regions %d → %d. %d named workers per shift · at least %d game days; storms and worker shortages can delay."%[float(_request_quote.distance_m)/1000.0,int(route.source_region),int(route.destination_region),int(_request_quote.workers),int(_request_quote.required_shifts)]
 			text_value+="\nEstimated spoilage %d units in uninterrupted travel; waiting and physical return may increase loss. Destination and return capacity remain reserved until settlement."%int(_request_quote.estimated_loss)
 			text_value+="\nFreight toll: %d OriginCoin from public tax funds to operating treasury, nonrefundable once requested."%int(route.fee_amount) if int(route.fee_amount)>0 else "\nBarter-era freight: no OriginCoin toll; real carrier, crew, stored cargo and travel still required."
@@ -340,8 +349,9 @@ func _review_replenishment()->void:
 	var row:Dictionary=_rules.get(_id(replenish_picker),{})
 	remove_replenish_button.disabled=not panel_ready or not dispatch.is_valid() or row.is_empty()
 	if row.is_empty():
-		replenish_details.text="No enabled local route.";return
+		replenish_details.text="No enabled route.";return
 	replenish_details.text="%s · %s → %s\nRetain %d at source, target %d at destination. Currently %d unlocked at source, %d unlocked at destination, %d incoming."%[_resource_name(str(row.resource)),_endpoint_name(str(row.source)),_endpoint_name(str(row.destination)),int(row.retain),int(row.target),int(row.source_available),int(row.destination_available),int(row.incoming)]
+	if row.has("fee_cap"):replenish_details.text+="\nRegional route · up to %d OriginCoin per shipment; no automatic empty returns."%int(row.fee_cap)
 	if int(row.destination_available)+int(row.incoming)>=int(row.target):replenish_details.text+="\nTarget already covered; no new automatic request."
 	elif int(row.source_available)<=int(row.retain):replenish_details.text+="\nWaiting for more source stock."
 	else:replenish_details.text+="\nWaiting for an eligible whole lot, dry route and idle actual carrier at source."
@@ -351,6 +361,12 @@ func _set_replenishment()->void:
 	var lot:Dictionary=_selected_lots.get(_id(lot_picker),{})
 	if lot.is_empty():return
 	_submit({"api":1,"action":"haul_replenish_set","source":_source,"destination":_id(destination_picker),"resource":str(lot.resource),"target":int(replenish_target_picker.get_selected_metadata()),"retain":int(reserve_picker.get_selected_metadata())})
+
+func _set_regional_replenishment()->void:
+	if regional_replenish_button.disabled:return
+	var lot:Dictionary=_selected_lots.get(_id(lot_picker),{})
+	if lot.is_empty():return
+	_submit({"api":1,"action":"haul_regional_replenish_set","source":_source,"destination":_id(destination_picker),"resource":str(lot.resource),"target":int(replenish_target_picker.get_selected_metadata()),"retain":int(reserve_picker.get_selected_metadata()),"fee_cap":int(regional_fee_picker.get_selected_metadata())})
 
 func _remove_replenishment()->void:
 	if remove_replenish_button.disabled:return

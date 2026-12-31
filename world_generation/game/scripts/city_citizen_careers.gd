@@ -73,12 +73,62 @@ func choose(candidates:Array,role:String,education=null)->String:
 
 ## Authorize named work before any construction or production calculation.
 ## Daily requested headcounts remain maximums, not orders to named citizens.
-func _take(pool:Array,role:String,count:int)->Array:
+func _take_small(pool:Array,role:String,count:int)->Array:
 	var result:Array=[]
 	for i in mini(count,pool.size()):
 		var id:=choose(pool,role)
 		if id.is_empty():break
 		pool.erase(id);result.append(id)
+	return result
+
+# Exactly the same independent willingness, continuity bonus and lexical tie
+# as choose(); a batch needs each immutable score only once. No role or
+# successful worker is inferred from an offer.
+func _rank_willing(pool:Array,role:String)->Array[String]:
+	var ordered:Array[String]=[]
+	if not SUPPORTED.has(role):return ordered
+	var values:Dictionary={}
+	for id:String in pool:
+		if id.is_empty():continue
+		var score:=_score(id,role)
+		if score<250:continue
+		if _records.get(id,{}).get("last_role","")==role:score+=100
+		values[id]=score;ordered.append(id)
+	ordered.sort_custom(func(a,b):return int(values[a])>int(values[b]) if values[a]!=values[b] else a<b)
+	return ordered
+
+func _take(pool:Array,role:String,count:int)->Array:
+	var requested:=mini(count,pool.size())
+	if requested<8:return _take_small(pool,role,count)
+	# All actual workforce pools contain unique string identities. Keep the
+	# previous behavior for unexpected direct/noncanonical callers.
+	var distinct:Dictionary={}
+	for id in pool:
+		if not id is String or distinct.has(id):return _take_small(pool,role,count)
+		distinct[id]=true
+	var result:Array=_rank_willing(pool,role).slice(0,requested)
+	for id in result:distinct.erase(id)
+	var remaining:Array=[]
+	for id in pool:
+		if distinct.has(id):remaining.append(id)
+	pool.assign(remaining)
+	return result
+
+# The preparation phase only removes workers; their role scores and last
+# actually worked role do not change until daily work is reconciled. Reuse
+# each local role ranking across projects and priority tiers. Other roles
+# may already have consumed an ID, which the shared membership set detects.
+func _take_workday(available:Dictionary,orders:Dictionary,cursors:Dictionary,role:String,count:int)->Array:
+	if count<=0 or available.is_empty():return []
+	if not orders.has(role):orders[role]=_rank_willing(available.keys(),role)
+	var ordered:Array=orders[role]
+	var cursor:=int(cursors.get(role,0))
+	var result:Array=[]
+	while cursor<ordered.size() and result.size()<count and not available.is_empty():
+		var id:String=ordered[cursor];cursor+=1
+		if not available.has(id):continue
+		available.erase(id);result.append(id)
+	cursors[role]=cursor
 	return result
 
 func _construction_before(r:Dictionary)->Dictionary:
@@ -97,6 +147,10 @@ func prepare_workday(day:int,survival,production,farms=null)->bool:
 	pool.sort()
 	if pool.size()>MAX_DAILY_WORKERS:return false
 	var jobs:Dictionary={}
+	var available:Dictionary={}
+	for id in pool:available[id]=true
+	var ranked:bool=available.size()==pool.size()
+	var orders:Dictionary={};var cursors:Dictionary={}
 	var builds:Array=_owner.list_instances();builds.sort_custom(func(a,b):return str(a.id)<str(b.id))
 	var ids:Array=production.active_jobs();ids.sort()
 	# With no overrides, retain the original builder-first stable ordering
@@ -107,14 +161,19 @@ func prepare_workday(day:int,survival,production,farms=null)->bool:
 	for tier in tiers:
 		for r in builds:
 			if (r.status in ["planned","building","repairing"] or Portable.active(r)) and int(r.crew)>0 and (not prioritized or _owner.work_priority(str(r.id))==tier):
-				var people:=_take(pool,"builder",int(r.crew))
+				var people:=_take_workday(available,orders,cursors,"builder",int(r.crew)) if ranked else _take(pool,"builder",int(r.crew))
 				jobs["builder:"+str(r.id)]={"role":"builder","station":str(r.id),"people":people,"before":_construction_before(r)}
 		for id in ids:
 			if prioritized and _owner.work_priority(str(id))!=tier:continue
 			var j:Dictionary=production.job(id)
 			if int(j.workers)<=0:continue
-			var people:=_take(pool,"craftsman",int(j.workers))
+			var people:=_take_workday(available,orders,cursors,"craftsman",int(j.workers)) if ranked else _take(pool,"craftsman",int(j.workers))
 			jobs["craftsman:"+str(id)]={"role":"craftsman","station":str(id),"people":people,"before":_job_before(j)}
+	if ranked:
+		var free:Array=[]
+		for id in pool:
+			if available.has(id):free.append(id)
+		pool=free
 	var farm_before:Dictionary={}
 	if farms!=null:
 		for id in farms.active.values():
@@ -330,6 +389,13 @@ func _surface_rows(surface,day:int)->Variant:
 
 func synchronized(day:int)->bool:return last_day==day
 func last_profession(id:String)->String:return str(SUPPORTED.get(_records.get(id,{}).get("last_role",""),""))
+# Compact historical evidence for a deceased citizen. Do not claim an
+# aspiration, current assignment, or a role from after the requested date.
+func last_profession_record(id:String,through_day:int)->Dictionary:
+	var record:Dictionary=_records.get(id,{})
+	var day:=int(record.get("last_day",-1));var name:=str(SUPPORTED.get(record.get("last_role",""),""))
+	return {"name":name,"day":day} if not name.is_empty() and day>=0 and day<=through_day else {}
+
 
 func _actual_shifts(education,safety,civic=null,named:Dictionary={},haul=null,day:int=0,hygiene=null,surface=null,market=null)->Dictionary:
 	var out:Dictionary=named.duplicate(true)

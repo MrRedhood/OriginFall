@@ -27,11 +27,12 @@ func configure(parent:Control,accept:Callable,reset:Callable)->void:
 		label.clip_text=true
 		label.add_theme_color_override("font_color",Art.INK)
 		words.add_child(label)
-	heading.text="Choose a camp for 30 settlers"
+	heading.text="Choose a site for 30 settlers"
 	reset_site.text="Reset site"
 	reset_site.pressed.connect(reset)
 	confirm.name="PlaceCampfire"
-	confirm.text="Place campfire"
+	confirm.text="Place marker"
+	confirm.tooltip_text="Founding settlement marker only. Build actual shelter, heating and storage separately."
 	confirm.pressed.connect(accept)
 	for button in [reset_site,confirm]:
 		row.add_child(button)
@@ -47,7 +48,7 @@ func configure(parent:Control,accept:Callable,reset:Callable)->void:
 
 func display(reason:String)->void:
 	confirm.disabled=not reason.is_empty()
-	hint.text=reason if confirm.disabled else "Drag or tap to move the fire"
+	hint.text=reason if confirm.disabled else "Drag or tap to move the marker"
 	hint.add_theme_color_override("font_color",Color("#973f31") if confirm.disabled else Art.SEA)
 
 func _layout()->void:

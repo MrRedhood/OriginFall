@@ -151,6 +151,19 @@ var _finance_reserve_days:SpinBox
 var _finance_reserve_apply:Button
 var _finance_feedback:Label
 var _journal_provider:Callable
+var _life_history_provider:Callable
+var _life_history_mode:=false
+var _life_history_button:Button
+var _life_history_controls:HBoxContainer
+var _life_history_search:LineEdit
+var _life_history_filter:OptionButton
+var _life_history_previous:Button
+var _life_history_next:Button
+var _life_history_cursor:Dictionary={}
+var _life_history_direction:="first"
+var _life_history_page:Dictionary={}
+var _life_history_signature:=""
+var _life_history_owner:=""
 var _journal_dispatch:Callable
 var _journal_style_urgent:=-1
 var _journal_button:Button
@@ -168,6 +181,9 @@ var _city_inventory_provider:Callable
 # save restoration or owner replacement. Legacy fixtures without a key
 # retain the original live polling behavior.
 var _city_inventory_revision_provider:Callable
+var _city_reserved_provider:Callable
+var _city_held_revision:=""
+var _city_held_cache:Dictionary={}
 var _city_inventory_key:=""
 var _city_inventory_cache:Dictionary={}
 var _city_stock_totals:Dictionary={}
@@ -178,6 +194,7 @@ var _stock_dialog:Control
 var _stock_detail:RichTextLabel
 var _stock_title:Label
 var _stock_empty:CheckButton
+var _stock_search:LineEdit
 var _open_stock_group:=""
 var _speed_values:Array=SPEEDS.duplicate()
 var _last_stock_update:=-1000
@@ -255,11 +272,12 @@ var _choosing_camp:=false
 
 ## Original settlement-management layout inspired by the user's reference.
 ## Only the current V2 city world opts in; legacy scenarios retain their UI.
-func enable_city_layout(category_handler:Callable,status_provider:Callable,inventory_provider:Callable,catalog,inventory_revision_provider:Callable=Callable())->void:
+func enable_city_layout(category_handler:Callable,status_provider:Callable,inventory_provider:Callable,catalog,inventory_revision_provider:Callable=Callable(),reserved_provider:Callable=Callable())->void:
 	if _city_mode:return
 	_city_mode=true;_city_category_handler=category_handler;_city_status_provider=status_provider;_city_inventory_provider=inventory_provider
 	_city_inventory_revision_provider=inventory_revision_provider
-	_city_inventory_key="";_city_inventory_cache.clear();_city_stock_totals.clear();_city_stock_detail_key.clear()
+	_city_reserved_provider=reserved_provider
+	_city_inventory_key="";_city_inventory_cache.clear();_city_stock_totals.clear();_city_stock_detail_key.clear();_city_held_revision="";_city_held_cache.clear()
 
 	_stock_groups.bind(catalog)
 	_speed_values=CITY_SPEEDS.duplicate()
@@ -324,7 +342,10 @@ func enable_city_layout(category_handler:Callable,status_provider:Callable,inven
 	var stock_card:PanelContainer=_modal_cards[_stock_dialog]
 	stock_card.theme=ThemeFactory.create_city();stock_card.add_theme_stylebox_override("panel",ThemeFactory.city_panel(14,12))
 	_stock_title=stock_column.get_child(0);_stock_title.add_theme_color_override("font_color",CITY_INK)
-	_stock_empty=CheckButton.new();_stock_empty.text="Include empty catalog resources";_stock_empty.custom_minimum_size.y=48;_stock_empty.toggled.connect(func(_on):_refresh_city_stock_detail());stock_column.add_child(_stock_empty)
+	var stock_filters:=HBoxContainer.new();stock_column.add_child(stock_filters)
+	_stock_search=LineEdit.new();_stock_search.placeholder_text="Find resource";_stock_search.max_length=128;_stock_search.clear_button_enabled=true;_stock_search.size_flags_horizontal=Control.SIZE_EXPAND_FILL;stock_filters.add_child(_stock_search)
+	_stock_search.text_changed.connect(func(_value):_refresh_city_stock_detail())
+	_stock_empty=CheckButton.new();_stock_empty.text="Show empty";_stock_empty.tooltip_text="Include known catalog resources with zero available or held stock";_stock_empty.custom_minimum_size.y=48;_stock_empty.toggled.connect(func(_on):_refresh_city_stock_detail());stock_filters.add_child(_stock_empty)
 	_stock_detail=RichTextLabel.new();_stock_detail.scroll_active=true;_stock_detail.size_flags_vertical=Control.SIZE_EXPAND_FILL;_stock_detail.custom_minimum_size=Vector2(270,120);stock_column.add_child(_stock_detail)
 	_close_control(_stock_dialog,stock_column)
 	_last_style_key=Vector3.ZERO;choosing_camp(_choosing_camp);_refresh_summary()
@@ -561,10 +582,24 @@ func _refresh_workforce()->void:
 	_workforce_detail.text="\n".join(lines)
 
 func _refresh_staffing_report(state:Dictionary)->void:
-	var lines:PackedStringArray=[
-		"CURRENT WORK REQUESTS",
+	var lines:PackedStringArray=[]
+	var demographics:Dictionary=state.get("demographics",{})
+	if not demographics.is_empty():
+		var housing:Dictionary=demographics.housing
+		var month:Dictionary=demographics.month
+		var ages:Dictionary=demographics.ages
+		lines.append("POPULATION & HOUSING")
+		lines.append("%d minors · %d adults (%d available) · %d male / %d female"%[int(demographics.minors),int(demographics.adults),int(demographics.available_adults),int(demographics.male),int(demographics.female)])
+		lines.append("Age 0–1: %d · 2–5: %d · 6–11: %d · 12–17: %d · 18–59: %d · 60+: %d"%[int(ages.infant),int(ages["young-child"]),int(ages.child),int(ages.adolescent),int(ages.adult),int(ages.elder)])
+		lines.append("Housing: %d usable places · %d shortfall · %d spare"%[int(housing.capacity),int(housing.shortage),int(housing.spare)])
+		lines.append("%d living residents sheltered last day · %d without recorded shelter"%[int(housing.sheltered),int(housing.not_sheltered)])
+		lines.append("Completed operational housing within %d km of camp; capacity counted up to %d residents."%[int(float(housing.radius_m)/1000.0),int(housing.capacity_limit)])
+		lines.append("%s, Year %d: %d births · %d deaths"%[str(month.name),int(month.year),int(month.births),int(month.deaths)])
+		lines.append("Lifetime recorded: %d births · %d deaths"%[int(demographics.lifetime_births),int(demographics.lifetime_deaths)])
+		lines.append("")
+	lines.append_array(["CURRENT WORK REQUESTS",
 		"%d adults available · %d requested positions · %d unallocated request capacity"%[int(state.available),int(state.requested),int(state.unallocated_requests)],
-		"Willing adults may qualify for several professions; pools overlap. Recorded shifts are from the completed day, not a promise of future availability.",""]
+		"Willing adults may qualify for several professions; pools overlap. Recorded shifts are from the completed day, not a promise of future availability.",""])
 	var roles:Dictionary=state.get("roles",{})
 	for id in ["builder","craftsman"]:
 		var row:Dictionary=roles.get(id,{})
@@ -586,6 +621,12 @@ func _refresh_staffing_report(state:Dictionary)->void:
 		lines.append("  %d teaching shifts · %d attended · %d lifetime graduates"%[int(row.staffed),int(row.attending),int(row.graduates)])
 		if int(row.minimum_seat_shortfall)>0:lines.append("  At least %d more seats to seat every eligible learner."%int(row.minimum_seat_shortfall))
 		elif int(row.eligible_next_day)>0 and int(row.staffed)==0:lines.append("  No teaching shift recorded last day.")
+	if not demographics.is_empty():
+		lines.append("");lines.append("POPULATION CHANGES · recent recorded months")
+		var history:Array=demographics.history
+		for index in range(history.size()-1,-1,-1):
+			var row:Dictionary=history[index]
+			lines.append("%s, Year %d: %d births · %d deaths"%[str(row.name),int(row.year),int(row.births),int(row.deaths)])
 	_workforce_detail.text="\n".join(lines)
 
 func configure_city_finance(provider:Callable,dispatch:Callable,reserve_dispatch:Callable=Callable())->void:
@@ -661,8 +702,8 @@ func configure_city_planning(open_panel:Callable)->void:
 	_planning_button.visible=not _choosing_camp
 	_queue_layout()
 
-func configure_city_journal(provider:Callable,dispatch:Callable)->void:
-	_journal_provider=provider;_journal_dispatch=dispatch
+func configure_city_journal(provider:Callable,dispatch:Callable,history_provider:Callable=Callable())->void:
+	_journal_provider=provider;_journal_dispatch=dispatch;_life_history_provider=history_provider
 	_journal_button=Button.new();_journal_button.name="SettlementEventJournal";_journal_button.clip_text=true;_journal_button.alignment=HORIZONTAL_ALIGNMENT_LEFT
 	_city_button(_journal_button,null,false);_root.add_child(_journal_button)
 	_journal_button.pressed.connect(_open_journal)
@@ -672,6 +713,14 @@ func configure_city_journal(provider:Callable,dispatch:Callable)->void:
 	card.theme=ThemeFactory.create_city();card.add_theme_stylebox_override("panel",ThemeFactory.city_panel(14,12))
 	var column:VBoxContainer=view.column
 	var title:Label=column.get_child(0);title.add_theme_color_override("font_color",CITY_INK)
+	_life_history_controls=HBoxContainer.new();column.add_child(_life_history_controls);_life_history_controls.hide()
+	_life_history_filter=OptionButton.new();_life_history_filter.name="LifeRecordFilter";_life_history_filter.fit_to_longest_item=false
+	for name in ["All","Births","Deaths"]:_life_history_filter.add_item(name)
+	_life_history_controls.add_child(_life_history_filter);_life_history_filter.item_selected.connect(func(_i):_reset_life_history_page())
+	_life_history_search=LineEdit.new();_life_history_search.name="LifeRecordSearch";_life_history_search.placeholder_text="Name / role / cause / date";_life_history_search.max_length=96;_life_history_search.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_life_history_controls.add_child(_life_history_search);_life_history_search.text_changed.connect(func(_text):_reset_life_history_page())
+	_life_history_previous=Button.new();_life_history_previous.name="LifeRecordsPrevious";_life_history_previous.text="Prev";_life_history_controls.add_child(_life_history_previous);_life_history_previous.pressed.connect(_turn_life_history_page.bind("newer"))
+	_life_history_next=Button.new();_life_history_next.name="LifeRecordsNext";_life_history_next.text="Next";_life_history_controls.add_child(_life_history_next);_life_history_next.pressed.connect(_turn_life_history_page.bind("older"))
 	_journal_detail=RichTextLabel.new();_journal_detail.scroll_active=true;_journal_detail.size_flags_vertical=Control.SIZE_EXPAND_FILL;_journal_detail.custom_minimum_size=Vector2(260,100);column.add_child(_journal_detail)
 	_journal_alert_actions=HBoxContainer.new();column.add_child(_journal_alert_actions);_journal_alert_actions.hide()
 	for group in ["Food","Water"]:
@@ -681,13 +730,90 @@ func configure_city_journal(provider:Callable,dispatch:Callable)->void:
 	for row in [["one","Assign 1"],["two","Assign 2"],["defer","Postpone"]]:
 		var button:=Button.new();button.text=row[1];button.size_flags_horizontal=Control.SIZE_EXPAND_FILL;button.custom_minimum_size.y=48
 		button.pressed.connect(_choose_journal.bind(row[0]));_journal_options.add_child(button);_journal_choices.append(button)
-	_close_control(_journal_dialog,column)
+	var footer:=HBoxContainer.new();column.add_child(footer)
+	_life_history_button=Button.new();_life_history_button.name="CitizenLifeRecords";_life_history_button.text="Life records";_life_history_button.tooltip_text="Search persistent citizen births and deaths";_life_history_button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	footer.add_child(_life_history_button);_life_history_button.visible=_life_history_provider.is_valid();_life_history_button.pressed.connect(_toggle_life_history)
+	_close_control(_journal_dialog,footer)
+	_style_life_history_controls()
 	_journal_button.visible=not _choosing_camp
 	_refresh_journal();_queue_layout()
 
 func _open_journal()->void:
 	if not is_instance_valid(_journal_dialog):return
+	# Events and urgent decisions are always the initial journal view.
+	_life_history_mode=false
+	_life_history_controls.hide();_life_history_button.text="Life records"
 	_popup(_journal_dialog,Vector2(650,450));_refresh_journal()
+
+func _style_life_history_controls()->void:
+	for control in [_life_history_button,_life_history_search,_life_history_filter,_life_history_previous,_life_history_next]:
+		if not is_instance_valid(control):continue
+		control.custom_minimum_size=Vector2(_touch,_touch)
+		control.add_theme_font_size_override("font_size",_font)
+	if is_instance_valid(_life_history_filter):
+		_life_history_filter.custom_minimum_size.x=_touch*1.7
+		var popup:=_life_history_filter.get_popup()
+		popup.add_theme_font_size_override("font_size",_font)
+		popup.add_theme_constant_override("v_separation",maxi(8,roundi(_touch-float(_font)*1.3)))
+
+func _toggle_life_history()->void:
+	if not _life_history_provider.is_valid():return
+	_life_history_mode=not _life_history_mode
+	_life_history_controls.visible=_life_history_mode
+	_life_history_button.text="Events" if _life_history_mode else "Life records"
+	_life_history_cursor={};_life_history_direction="first";_life_history_signature=""
+	_refresh_journal();_queue_layout()
+
+func _reset_life_history_page()->void:
+	_life_history_cursor={};_life_history_direction="first";_life_history_signature=""
+	if _life_history_mode:_refresh_journal()
+
+func _turn_life_history_page(direction:String)->void:
+	if not _life_history_mode or _life_history_page.is_empty():return
+	if direction=="older" and bool(_life_history_page.get("has_next",false)):_life_history_cursor=_life_history_page.last
+	elif direction=="newer" and bool(_life_history_page.get("has_previous",false)):_life_history_cursor=_life_history_page.first
+	else:return
+	_life_history_direction=direction;_life_history_signature="";_refresh_journal()
+
+func _refresh_life_history(state:Dictionary)->void:
+	# Persistent records can change only when a completed owner day changes,
+	# or when the owner is replaced by a load. Repeated visible UI ticks
+	# do not rescan the lifetime registry.
+	var owner_id:=str(state.get("history_owner",""))
+	if owner_id!=_life_history_owner:
+		_life_history_owner=owner_id;_life_history_cursor={};_life_history_direction="first";_life_history_signature=""
+	var filter:String=["all","birth","death"][_life_history_filter.selected]
+	var query:=_life_history_search.text
+	var signature:=owner_id+":"+str(state.get("history_day",-1))+"|"+filter+"|"+query+"|"+_life_history_direction+"|"+JSON.stringify(_life_history_cursor)
+	if signature==_life_history_signature:return
+	var page:Dictionary=_life_history_provider.call(filter,query,_life_history_cursor,_life_history_direction)
+	if not page.get("ok",false):
+		_life_history_page={};_life_history_previous.disabled=true;_life_history_next.disabled=true
+		if bool(page.get("pending",false)):
+			_journal_detail.text="Waiting for completed citizen history."
+			return # provider rejected before any registry scan
+		_journal_detail.text="Citizen history selection changed. Review the current records."
+		if not _life_history_cursor.is_empty():
+			_life_history_cursor={};_life_history_direction="first";_life_history_signature=""
+		else:_life_history_signature=signature
+		return
+	_life_history_signature=signature;_life_history_page=page
+	_life_history_previous.disabled=not bool(page.has_previous);_life_history_next.disabled=not bool(page.has_next)
+	var rows:Array=page.rows
+	var lines:PackedStringArray=[]
+	var total:=int(page.total)
+	if rows.is_empty():lines.append("No citizen birth/death records matching this search.")
+	else:lines.append("Records %d–%d of %d • completed day %d"%[int(page.offset)+1,int(page.offset)+rows.size(),total,int(page.day)])
+	for row in rows:
+		var date:="%s %d, Year %d · game day %d"%[str(row.month_name),int(row.month_day),int(row.year),int(row.day)]
+		if row.kind=="birth":lines.append("%s • Birth\n%s (%s)"%[date,str(row.name),str(row.entity_id)])
+		else:
+			var profession:="No recorded profession"
+			if row.profession_origin=="recorded":profession="Recorded profession: "+str(row.profession)
+			elif row.profession_origin=="last_duty":profession="Last recorded duty: %s (game day %d)"%[str(row.profession),int(row.profession_day)]
+			lines.append("%s • Death\n%s (%s)\n%s · Cause: %s"%[date,str(row.name),str(row.entity_id),profession,str(row.cause)])
+	_journal_detail.text="\n\n".join(lines)
+
 
 func _choose_journal(choice:String)->void:
 	if _journal_dispatch.is_valid() and _journal_provider.is_valid():
@@ -719,6 +845,9 @@ func _refresh_journal()->void:
 		for style in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_hover_pressed_color"]:
 			_journal_button.add_theme_color_override(style,Color.WHITE if urgent else CITY_INK)
 	if not _journal_dialog.visible:return
+	if _life_history_mode and _life_history_provider.is_valid():
+		_journal_options.hide();_journal_alert_actions.hide()
+		_refresh_life_history(state);return
 	_journal_options.visible=decision
 	_journal_alert_actions.visible=not alerts.is_empty()
 	for group in _journal_alert_buttons:
@@ -950,7 +1079,7 @@ func _refresh_city_stock_detail()->void:
 		_city_inventory_key=str(revision) if cacheable else ""
 		_city_inventory_cache=_city_inventory()
 		_city_stock_totals=_stock_groups.totals(_city_inventory_cache)
-		_city_stock_detail_key.clear()
+		_city_stock_detail_key.clear();_city_held_revision=""
 		for group in _stock_group_buttons:
 			var button:Button=_stock_group_buttons[group]
 			var amount:=int(_city_stock_totals.get(group,0))
@@ -959,19 +1088,30 @@ func _refresh_city_stock_detail()->void:
 			var tip:="%s: %d available abstract stock units. Open inventory."%[group,amount]
 			if button.tooltip_text!=tip:button.tooltip_text=tip
 	if not _stock_dialog.visible:return
-	var detail_key:Array=[_city_inventory_key,_open_stock_group,_stock_empty.button_pressed]
+	var query:=_stock_search.text.strip_edges().to_lower().left(128)
+	var detail_key:Array=[_city_inventory_key,_open_stock_group,_stock_empty.button_pressed,query]
 	if cacheable and detail_key==_city_stock_detail_key:return
 	_city_stock_detail_key=detail_key if cacheable else []
-	var rows:=_stock_groups.rows(_open_stock_group,_city_inventory_cache,_stock_empty.button_pressed)
-	var lines:PackedStringArray=["%d available abstract stock units • %d resource types displayed"%[int(_city_stock_totals.get(_open_stock_group,0)),rows.size()],"Stocks are separate resources, not interchangeable."]
-	for row in rows:lines.append("%s  •  %d"%[row.name,int(row.available)])
-	if rows.is_empty():lines.append("No available stock in this category.")
+	if _city_reserved_provider.is_valid() and (not cacheable or _city_held_revision!=_city_inventory_key):
+		var actual:Variant=_city_reserved_provider.call()
+		_city_held_cache=actual if actual is Dictionary else {}
+		_city_held_revision=_city_inventory_key if cacheable else ""
+	var held:Dictionary=_city_held_cache if _city_reserved_provider.is_valid() else {}
+	var rows:=_stock_groups.rows(_open_stock_group,_city_inventory_cache,_stock_empty.button_pressed,held,query)
+	var held_count:=int(_stock_groups.totals(held).get(_open_stock_group,0))
+	var lines:PackedStringArray=["%d available abstract stock units • %d resource types displayed"%[int(_city_stock_totals.get(_open_stock_group,0)),rows.size()]]
+	if _city_reserved_provider.is_valid():lines.append("%d reserved / held units · not free to spend (work, storage or cargo)."%held_count)
+	lines.append("Stocks are separate resources, not interchangeable.")
+	for row in rows:
+		var suffix:=" · %d reserved / held"%int(row.reserved) if int(row.reserved)>0 else ""
+		lines.append("%s  •  %d"%[row.name,int(row.available)]+suffix)
+	if rows.is_empty():lines.append("No resources match this search. Enable Show empty for catalog-only entries." if not query.is_empty() else "No available or held stock in this category.")
 	var output:="\n".join(lines)
 	if _stock_detail.text!=output:_stock_detail.text=output
 
 func _open_stock_inventory(group:String)->void:
 	if not _stock_groups.valid or group not in StockGroups.GROUPS:return
-	_open_stock_group=group;_stock_title.text=group+" inventory";_stock_empty.set_pressed_no_signal(false)
+	_open_stock_group=group;_stock_title.text=group+" inventory";_stock_empty.set_pressed_no_signal(false);_stock_search.text=""
 	_popup(_stock_dialog,Vector2(610,430));_refresh_city_stock_detail()
 
 func _toggle_pause()->void:
@@ -1096,6 +1236,16 @@ func _fit_modal(dialog:Control)->void:
 	if dialog==_finance_dialog and is_instance_valid(_finance_reserve_days):
 		_finance_reserve_days.custom_minimum_size.y=_touch
 		_finance_reserve_apply.custom_minimum_size.y=_touch
+	if dialog==_journal_dialog and _life_history_mode:
+		# Four searchable paging controls and the scrollable content need
+		# physical room even when the canvas is reduced to 75%.
+		var scale:=maxf(.15,Geometry.window_from_local(_root).y.length())
+		preferred.x=maxf(preferred.x,440.0/scale)
+		preferred.y=maxf(preferred.y,290.0/scale)
+	if dialog==_stock_dialog:
+		var stock_scale:=maxf(.15,Geometry.window_from_local(_root).y.length())
+		preferred.x=maxf(preferred.x,440.0/stock_scale)
+		preferred.y=maxf(preferred.y,250.0/stock_scale)
 	if dialog==_research_dialog:
 		# Small phones need room for accessible filter rows, result list,
 		# unlock and close. Prefer a compact drawer on normal wide screens.
@@ -1151,6 +1301,7 @@ func _physical_style()->void:
 	var style_key:=Vector3(_touch,_font,_small_font)
 	if _last_style_key.is_equal_approx(style_key):return
 	_last_style_key=style_key
+	_style_life_history_controls()
 	if is_instance_valid(_workforce_report_button):
 		_workforce_report_button.custom_minimum_size=Vector2(_touch,_touch)
 		_workforce_report_button.add_theme_font_size_override("font_size",_font)
@@ -1162,6 +1313,10 @@ func _physical_style()->void:
 		if control is BaseButton:
 			control.add_theme_font_size_override("font_size",_font)
 			if control is Button:control.add_theme_constant_override("icon_max_width",clampi(roundi(18.0/scale),18,30))
+	if is_instance_valid(_stock_search):
+		for control in [_stock_search,_stock_empty]:
+			control.custom_minimum_size=Vector2(_touch,_touch)
+			control.add_theme_font_size_override("font_size",_font)
 	if is_instance_valid(_research_list):
 		for control in [_research_filter,_research_branch_filter,_research_status_filter,_research_search,_research_prev,_research_next,_research_unlock]:
 			control.custom_minimum_size=Vector2(maxf(100.0 if control==_research_search else 0.0,_touch),_touch)

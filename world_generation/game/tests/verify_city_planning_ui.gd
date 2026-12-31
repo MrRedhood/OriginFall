@@ -41,6 +41,7 @@ func run()->void:
 		for id in phase.materials:stock[id]=int(stock.get(id,0))+int(phase.materials[id])*4
 	for id in stock:ck(w.production.credit_external(str(id),int(stock[id]),"test:planning-ui:"+str(id)),"Finite labeled site supplies")
 	var placed:Dictionary={}
+	var placement_reasons:Dictionary={}
 	var camp:Array=w.camp.point
 	for radius in [8.0,12.0,16.0,22.0,28.0,34.0,42.0,48.0]:
 		for i in 24:
@@ -48,9 +49,11 @@ func run()->void:
 			var point:Array=scene.world.geodesic(camp[0],camp[1],cos(angle)*radius,sin(angle)*radius)
 			var result:Dictionary=scene._workshop_command({"api":1,"action":"place","definition_id":"BLD-000003","lat":point[0],"lon":point[1],"orientation_deg":0,"accept_conditional":true})
 			if result.get("ok",false):placed=result.instance;break
+			var reason:String=str(result.get("reason","unknown"))
+			placement_reasons[reason]=int(placement_reasons.get(reason,0))+1
 		if not placed.is_empty():break
 	ck(not placed.is_empty() and placed.has("tiles"),"Actual paid-requirements shelter plan for source")
-	if placed.is_empty():controller.queue_free();await process_frame;quit(1);return
+	if placed.is_empty():printerr("PLANNING_SOURCE_REJECTIONS ",JSON.stringify(placement_reasons));controller.queue_free();await process_frame;quit(1);return
 	var bounds:Dictionary=placed.tiles
 	var geo_a:Array=scene.world.from_global_meters(float(bounds.x)+.1,float(bounds.z)+.1)
 	var geo_b:Array=scene.world.from_global_meters(float(bounds.x+bounds.width)-.1,float(bounds.z+bounds.depth)-.1)
@@ -108,8 +111,21 @@ func run()->void:
 	ck(scene.planning_coverage_mesh.visible,"Refresh restores only valid actual coverage")
 	panel._overlay_mode.select(4);panel._overlay_mode.item_selected.emit(4)
 	ck(panel._overlay_summary.text.contains("isolated") and scene.planning_coverage_mesh.visible and scene.planning_coverage_mesh.current_mode=="routes" and scene.planning_coverage_mesh.triangles==324 and scene.planning_coverage_mesh.samples==181,"Real route layer rendered with existing bounded terrain mesh and honest legend")
+	var tabs:=panel.find_child("PlanningTabs",true,false) as TabContainer
+	tabs.current_tab=1
+	for i in 6:await process_frame
+	panel._overlay_mode.select(5);panel._overlay_mode.item_selected.emit(5)
+	ck(panel._overlay_summary.text.contains("shared edge") and scene.planning_coverage_mesh.visible and scene.planning_coverage_mesh.current_mode=="frontage" and scene.planning_coverage_mesh.triangles==324 and scene.planning_coverage_mesh.samples==181 and panel._overlay_mode.is_visible_in_tree() and panel._overlay_mode.custom_minimum_size.y*Geometry.window_from_local(panel._overlay_mode).y.length()>=47.5,"Actual visible compact frontage layer shares bounded mesh and physical mobile touch target")
 	panel.close_panel()
 	ck(not panel.visible and not scene.planning_coverage_mesh.visible and scene.site_footprint.current.is_empty(),"Close clears footprint and coverage and restores world")
+	scene._toggle_workshop();var desk=scene.construction_panel
+	if is_instance_valid(scene.build_catalog):scene.build_catalog.hide()
+	desk._switch_tab(1)
+	for i in 6:await process_frame
+	desk._maintenance_open.pressed.emit()
+	for i in 6:await process_frame
+	ck(desk._maintenance_box.visible and desk._maintenance_report.rows.is_empty() and desk._maintenance_select.disabled and desk._maintenance_open.custom_minimum_size.y*Geometry.window_from_local(desk._maintenance_open).y.length()>=47.5 and desk._maintenance_filter.custom_minimum_size.y*Geometry.window_from_local(desk._maintenance_filter).y.length()>=47.5,"Actual compact maintenance backlog, physical touch sizes, no fabricated worn sites or action")
+	desk.hide()
 	ck(w.production.audit().valid and w.living_population()==30,"Population and production conserved")
 	print("CITY_PLANNING_UI_QA checks=",checks," failures=",failures)
 	controller.queue_free();await process_frame;await process_frame;quit(1 if failures else 0)

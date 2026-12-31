@@ -32,6 +32,23 @@ func run()->void:
 	check(dense_peer.restore(dense.snapshot()) and dense_peer.snapshot()==dense.snapshot() and dense_peer.audit().valid,"Dense approved resource registry save restore")
 	var copy=data.recipe("brick_from_clay");copy.inputs.clear()
 	check(not data.recipe("brick_from_clay").inputs.is_empty(),"Read-only view")
+	# Presentation escrow is derived from actual immutable owner receipts,
+	# including transfers and loss. It never changes what's available.
+	var held_owner=Production.new(data)
+	check(held_owner.credit_external("oak_log",20,"test:held-log") and held_owner.reserve_inputs({"oak_log":10},"cache:qa:lot1"),"Actual available stock moved into local hold")
+	check(held_owner.available("oak_log")==10 and held_owner.reserved_stock_snapshot()=={"oak_log":10} and held_owner.audit().valid,"Held stock separate from available")
+	var held_copy:Dictionary=held_owner.reserved_stock_snapshot()
+	held_copy.oak_log=999
+	check(held_owner.reserved_stock_snapshot()=={"oak_log":10},"Held presentation cannot mutate owner")
+	check(held_owner.relocate_local_cargo("cache:qa:lot1","haul:cargo:qa") and held_owner.reserved_stock_snapshot()=={"oak_log":10},"Moving actual local cargo has no duplicate hold")
+	check(held_owner.settle_regional_cargo("haul:cargo:qa","cache:qa:lot2","haul:loss:qa",2) and held_owner.reserved_stock_snapshot()=={"oak_log":8} and held_owner.available("oak_log")==10 and held_owner.audit().valid,"Actual regional loss removes only lost held quantity")
+	check(held_owner.credit_external_reserved("rainwater",4,"utility:rain:1:manual:1","raw-water-tank:1:1") and held_owner.reserved_stock_snapshot()=={"oak_log":8,"rainwater":4} and held_owner.available("rainwater")==0,"Atomic rainwater acquisition is held, not available")
+	var held_peer=Production.new(data)
+	check(held_peer.restore(JSON.parse_string(JSON.stringify(held_owner.snapshot()))) and held_peer.reserved_stock_snapshot()==held_owner.reserved_stock_snapshot() and held_peer.audit()==held_owner.audit(),"Validated restore derives all current holds, no new schema")
+	var held_bad:Dictionary=held_owner.snapshot();held_bad.inventory.oak_log+=1
+	check(not held_peer.restore(held_bad) and held_peer.reserved_stock_snapshot()==held_owner.reserved_stock_snapshot(),"Rejected restore preserves live held projection")
+	check(held_owner.release_reservation("cache:qa:lot2") and held_owner.available("oak_log")==18 and held_owner.reserved_stock_snapshot()=={"rainwater":4},"Actual released cargo becomes available once")
+	check(held_owner.consume_reservation("raw-water-tank:1:1") and held_owner.reserved_stock_snapshot().is_empty() and held_owner.audit().valid,"Consumed held stock does not appear as spendable")
 	var e=Production.new(data)
 	check(e.inventory_snapshot().is_empty(),"No free stock")
 	check(e.credit_external("oak_log",30,"src:forest:1"),"Accepted external stock")

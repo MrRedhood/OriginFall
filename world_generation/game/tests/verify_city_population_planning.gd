@@ -1,0 +1,75 @@
+extends "res://game/tests/verify_city_citizen_families.gd"
+const Civil=preload("res://game/scripts/settlement_calendar.gd")
+
+func run()->void:
+	def_data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"));catalog=Catalog.new()
+	check(catalog.valid,"Actual stock catalog")
+	var a:=fixture(true)
+	var initial:Dictionary=a.survival.population_planning_report(0)
+	check(initial.population==30 and initial.male==10 and initial.female==20 and initial.adults==30 and initial.minors==0 and initial.available_adults==30,"Exact established camp demography")
+	check(initial.ages.adult==30 and initial.ages.infant==0 and initial.ages.elder==0,"Actual opening age stages")
+	check(initial.housing.capacity==0 and initial.housing.shortage==30 and initial.housing.spare==0 and initial.housing.sheltered==0 and initial.housing.not_sheltered==30,"Planned housing never counted as usable places")
+	check(initial.history.size()==1 and initial.month.name=="July" and initial.month.year==1 and initial.month.births==0 and initial.month.deaths==0,"No invented pre-founding month counts")
+	check(a.survival.population_planning_report(1).is_empty(),"Future unsettled demographic projection rejected")
+	var day:=0
+	var first_birth:=-1
+	var housing_seen:=false
+	for target in range(1,1081):
+		day=target
+		var result:=step(a,day)
+		if not result.get("ok",false):quit(1);return
+		if not housing_seen and a.owner.is_operational("BUILD-00000003"):
+			housing_seen=true
+			var home:Dictionary=a.survival.population_planning_report(day)
+			check(home.housing.capacity==45 and home.housing.shortage==0 and home.housing.spare==15 and home.housing.sheltered==30 and home.housing.not_sheltered==0,"Three actual longhouses provide exactly 45 usable places and protect 30 citizens")
+		if not result.get("births",[]).is_empty():first_birth=day;break
+	check(housing_seen and first_birth>0,"Actual built housing and independently chosen birth reached within finite test")
+	if first_birth<=0:quit(1);return
+	var report:Dictionary=a.survival.population_planning_report(day)
+	var live_count:int=a.survival.living_count()
+	var births:int=a.survival.birth_count()
+	check(births>0 and report.lifetime_births==births and report.lifetime_deaths==0 and report.population==live_count and report.population==30+births,"Actual birth count adds real living identities without fabricating adults")
+	check(report.ages.infant==births and report.minors==births and report.adults==30 and report.available_adults==a.survival.workforce_capacity(),"Actual newborns contribute dependency population, never adult workforce")
+	var sheltered:=0
+	for st in a.survival.states.values():
+		if st.death_day<0 and st.sheltered:sheltered+=1
+	check(report.housing.capacity==45 and report.housing.sheltered==sheltered and report.housing.not_sheltered==live_count-sheltered and report.housing.spare==45-live_count,"Living shelter evidence and current capacity gap distinct, newborn assignment not invented")
+	check(report.history.size()<=12 and report.month.births==a.survival.births_this_month(day),"Bounded monthly trend and exact actual current birth total")
+	var month_counts:Dictionary=a.survival.monthly_birth_counts()
+	for row in report.history:
+		var key:="%d-%02d"%[int(row.year),int(row.month)+1]
+		check(int(row.births)==int(month_counts.get(key,0)) and int(row.deaths)==0,"Each displayed birth month reconciles to actual existing family ledger "+key)
+	var before:=JSON.stringify([a.survival.snapshot(),a.owner.snapshot(),a.stock.snapshot()],"",true,true)
+	check(a.survival.population_planning_report(day)==report and JSON.stringify([a.survival.snapshot(),a.owner.snapshot(),a.stock.snapshot()],"",true,true)==before,"Repeated population report changes neither owned resources nor saved events")
+	var restored:=Survival.new(a.world,a.stock,a.owner,a.camp)
+	var saved:Dictionary=JSON.parse_string(JSON.stringify(a.survival.snapshot(),"",true,true))
+	check(restored.restore(saved,day,a.stock.snapshot()) and restored.population_planning_report(day)==report,"Exact same demographics from existing saved survival schema and receipt owners")
+	# A separate genuine resource-exhaustion scenario records actual deaths.
+	var world:=Ground.new();var stock=Production.new(catalog);var owner=make(world,stock,0,2);var camp:=Camp.new();camp.populate(0,0);owner.assign_camp(camp.point)
+	var survival:=Survival.new(world,stock,owner,camp)
+	var d={"world":world,"stock":stock,"owner":owner,"camp":camp,"survival":survival}
+	var death_day:=0
+	for target in range(1,15):
+		death_day=target
+		var result:=step(d,target)
+		if not result.get("ok",false):quit(1);return
+		if survival.living_count()==0:break
+	var deaths:Dictionary=survival.population_planning_report(death_day)
+	check(deaths.population==0 and deaths.minors==0 and deaths.adults==0 and deaths.available_adults==0 and deaths.male==0 and deaths.female==0,"Deceased citizens excluded from all current age and availability groups")
+	check(deaths.lifetime_deaths==30 and deaths.lifetime_births==0 and deaths.month.deaths==30 and deaths.month.births==0,"All actual deaths remain in monthly and lifetime totals")
+	check(deaths.housing.shortage==0 and deaths.housing.sheltered==0 and deaths.housing.not_sheltered==0,"No phantom housing demand from dead population")
+	check(deaths.ages.values().all(func(n):return n==0),"No historical dead residents counted in age distribution")
+	check(stock.audit().valid and a.stock.audit().valid,"Both real populations retain conserved inventory")
+	# Synthetic demographic boundary fixture only: test every age stage
+	# cutoff without simulating a second multidecade population. No save,
+	# source canon, or production birth state is modified.
+	var ages:=fixture(false);var ids:Array=ages.survival.families.people.keys()
+	var test_ages:=[0,1,2,5,6,11,12,17,18,59,60,70]
+	for i in test_ages.size():
+		var person:Dictionary=ages.survival.families.people[ids[i]]
+		person.age_base=test_ages[i]*365;person.birth_day=-test_ages[i]*365
+	var boundary:Dictionary=ages.survival.population_planning_report(0)
+	check(boundary.ages=={"infant":2,"young-child":2,"child":2,"adolescent":2,"adult":20,"elder":2},"Exact six engine age bands across every boundary")
+	check(boundary.minors==8 and boundary.adults==22 and boundary.available_adults==22,"Elder citizens remain adults; only minors consume youth dependency category")
+	print("CITY_POPULATION_PLANNING_QA checks=%d failures=%d first_birth_day=%d birth_count=%d death_day=%d history_months=%d"%[tested,failed,first_birth,births,death_day,report.history.size()])
+	quit(1 if failed else 0)

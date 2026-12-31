@@ -528,12 +528,16 @@ func run()->void:
 		for radius in [12.0,18.0,26.0,40.0,60.0]:
 			for i in range(16):
 				var p:Array=reopened.world.geodesic(restored_point[0],restored_point[1],radius*cos(i*TAU/16.0),radius*sin(i*TAU/16.0))
-				built=reopened._workshop_command({"api":1,"action":"place","definition_id":"BLD-000031","lat":p[0],"lon":p[1],"orientation_deg":0,"accept_conditional":true})
-				if built.get("ok",false):break
-				if str(built.get("vegetation",{}).get("reason","")).contains("Preparing"):
-					await wait_for(func():return reopened.workshop.site_clearance._worker==null,5000)
+				# Site-oracle and focus jobs can be queued independently after a
+				# rejected candidate. Let the actual bounded owners finish before
+				# retrying that same candidate; never bypass real placement/clearance.
+				for attempt in 3:
+					if not await wait_for(func():return reopened._economy_settled() and reopened.living.focus_job==null and reopened.living.ready_for_life and reopened.workshop.site_clearance._worker==null,30000):
+						built={"ok":false,"reason":"Timed out waiting for actual site/focus owner"};break
 					built=reopened._workshop_command({"api":1,"action":"place","definition_id":"BLD-000031","lat":p[0],"lon":p[1],"orientation_deg":0,"accept_conditional":true})
 					if built.get("ok",false):break
+					if str(built.get("reason",""))!="World is preparing" and not str(built.get("vegetation",{}).get("reason","")).contains("Preparing"):break
+				if built.get("ok",false):break
 			if built.get("ok",false):break
 		check(built.get("ok",false),"Starter school is a real legal construction order: "+str(built.get("reason",""))+" "+str(built.get("vegetation",{}).get("reason","")))
 		if built.get("ok",false):

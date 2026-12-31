@@ -185,7 +185,7 @@ func configure(parent:Control,owner:Control)->void:
 		if _valid_owner():
 			_dismiss()
 			camp_requested.emit())
-	home.tooltip_text="Return to the campfire"
+	home.tooltip_text="Return to the settlement marker"
 	home.hide()
 	for i in range(1,4):
 		var button:=_button(bar,["","Projects","Craft","Stock"][i],_manage.bind(i))

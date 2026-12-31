@@ -1,6 +1,7 @@
 class_name OriginFallAssetProfilePanel
 extends PanelContainer
 const UITheme=preload("res://game/ui/workbench_theme.gd")
+const MANAGED_CARE_FIELDS:=["Managed enclosure","Managed life stage","Actual reproduction status","Care ledger","Assigned food (game units)","Assigned water (game units)","Assigned food / water","Last allocated pen shift","Production readiness (not a forecast)","Production support","Last matching pen products","Care details"]
 ## Presentation-only; receives immutable inspection snapshots, never takes stock.
 signal reference_requested(asset_id:String)
 var title_label:Label
@@ -122,6 +123,9 @@ static func profile_text(profile:Dictionary)->String:
 	if named_resident:
 		_line(lines,"Current movement",observed.get("Follow activity",""))
 		_line(lines,"Appearance archetype",profile.get("name",""))
+	# Selected care records are actionable before the long static catalog
+	# descriptions. Do not repeat them at the bottom of the scroll card.
+	for caption in MANAGED_CARE_FIELDS:_line(lines,caption,observed.get(caption,""))
 	_line(lines,"Category",profile.get("category",""))
 	_line(lines,"Description",profile.get("description",""))
 	_line(lines,"Uses",profile.get("use",""))
@@ -166,6 +170,7 @@ static func profile_text(profile:Dictionary)->String:
 	for key in observed:
 		var caption:=str(key)
 		if named_resident and caption=="Follow activity":continue
+		if caption in MANAGED_CARE_FIELDS:continue
 		if caption in ["Wildlife sighting eligible","Observed species key"]:continue # Action metadata, not player-facing biology.
 		if profile.has("plant") and caption in ["Remaining edible units","Remaining wood units","Remaining seed units"]:caption+=" (observed biology, not inventory)"
 		_line(lines,caption,observed[key])

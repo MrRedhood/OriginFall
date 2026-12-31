@@ -3,6 +3,16 @@ extends RefCounted
 ## supply production only. No diagnosis, clinical treatment, cure, credentials,
 ## real medical recipe, wastewater quality, or infection-control claim.
 const Geometry=preload("res://game/scripts/city_safety_buildings.gd")
+# Preserve the original base definition, geometry, research family and
+# construction fingerprint. These are bounded *game visit* counts, not
+# real latrine dimensions, engineering capacity or potable-water advice.
+const LATRINE:="BLD-000034"
+const LATRINE_GATE:="family_1_industry"
+const LATRINE_DAILY:=6
+const LATRINE_CAPACITY:=36
+const LATRINE_SURFACE_SEPARATION_M:=128.0
+const LATRINE_WATER_SITE_SEPARATION_M:=64.0
+const LATRINE_WATER_SITES:=["BLD-000032","BLD-000033","BLD-000073","BLD-000080","BLD-000651","BLD-000652","BLD-000674","BLD-000694"]
 const BATH="BLD-007016"
 const CENTER="BLD-000821"
 const SUPPLY="BLD-000841"
@@ -16,11 +26,35 @@ const ROWS:={
 static var _mesh:Dictionary={}
 static var _pictures:Dictionary={}
 static func has(id:String)->bool:return ROWS.has(id)
-static func kind(id:String)->String:return str(ROWS[id][2]) if has(id) else ""
-static func gate(id:String)->String:return str(ROWS[id][5]) if has(id) else ""
-static func is_service(id:String)->bool:return kind(id) in ["wash","herbal"]
-static func inputs(id:String)->Dictionary:return {"rainwater":2} if id==BATH else ({"herbal_poultice":1} if id==CENTER else {})
-static func relief(id:String)->int:return 1 if id==BATH else (2 if id==CENTER else 0)
+static func kind(id:String)->String:return "latrine" if id==LATRINE else (str(ROWS[id][2]) if has(id) else "")
+static func gate(id:String)->String:return LATRINE_GATE if id==LATRINE else (str(ROWS[id][5]) if has(id) else "")
+static func is_service(id:String)->bool:return kind(id) in ["wash","herbal","latrine"]
+static func inputs(id:String)->Dictionary:return {"rainwater":1 if id==LATRINE else 2} if id in [BATH,LATRINE] else ({"herbal_poultice":1} if id==CENTER else {})
+static func relief(id:String)->int:return 1 if id in [BATH,LATRINE] else (2 if id==CENTER else 0)
+static func visit_capacity(id:String,definition:Dictionary)->int:return LATRINE_DAILY if id==LATRINE else int(definition.get("capacity",0))
+
+## A game-only conservative site screen. The world lacks groundwater flow
+## and contamination transport, so no down-gradient or drinking-water safety
+## certification is asserted. Verified dry footprint, weather and finite
+## separation substitute only as an in-game operating restriction.
+static func latrine_ground_error(world,lat:float,lon:float,day:int,sample:Dictionary={},survey:Dictionary={})->String:
+	if world==null or not world.has_method("virtual_contract") or world.virtual_contract()!="originfall.virtual_square.v2" or not world.valid_location(lat,lon):return "Latrine service requires the current terrestrial city"
+	var terrain:Dictionary=world.sample(lat,lon,day) if sample.is_empty() else sample
+	var footprint:Dictionary=world.assess_site(lat,lon,5.5,day) if survey.is_empty() else survey
+	var moisture:=float(footprint.get("max_moisture",terrain.get("soil_moisture",INF)))
+	var separation:=float(terrain.get("freshwater_distance_m",-1.0))
+	if terrain.get("water")!="none" or bool(footprint.get("submerged",true)) or footprint.get("result","prohibited")=="prohibited" or not is_finite(moisture) or moisture>.70 or float(footprint.get("slope_degrees",INF))>8.0 or "waterlogged" in footprint.get("hazards",[]) or "flood exposure" in footprint.get("hazards",[]) or bool(terrain.get("climate",{}).get("storm",false)):
+		return "Latrine service requires dry non-flooded ground without a storm"
+	if is_nan(separation) or separation<LATRINE_SURFACE_SEPARATION_M:return "Latrine must be separated from surface freshwater"
+	return ""
+
+static func latrine_site_error(world,owner,lat:float,lon:float,day:int,sample:Dictionary={},survey:Dictionary={})->String:
+	var reason:=latrine_ground_error(world,lat,lon,day,sample,survey)
+	if not reason.is_empty():return reason
+	if owner==null or not owner.has_method("building_view_nearest"):return "Latrine water-site separation unavailable"
+	if not owner.building_view_nearest(lat,lon,LATRINE_WATER_SITE_SEPARATION_M,1,LATRINE_WATER_SITES).is_empty():
+		return "Latrine must be separated from nearby water facilities"
+	return ""
 static func definition(id:String)->Dictionary:
 	if not has(id):return {}
 	var r:Array=ROWS[id];var dim:Vector3=r[3];var bath:=id==BATH

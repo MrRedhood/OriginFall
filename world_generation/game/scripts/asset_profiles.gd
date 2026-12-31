@@ -18,6 +18,7 @@ const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.g
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
 const PortableCatalog=preload("res://game/scripts/city_portable_shelter_catalog.gd")
+const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
@@ -123,6 +124,20 @@ func definition(asset_id:String)->Dictionary:
 		group_id+="_"+str(int(number)/int(_index.get("shard_size",128)))
 	var row:Dictionary=_group(group_id).get(asset_id,{})
 	var result:=row.duplicate(true)
+	if not result.is_empty() and asset_id==Winnowing.ID and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and Winnowing.matches(construction_catalog.definition(asset_id)):
+		result["profile_construction_scope"]="staged_construction"
+		result["use"]="Manual cleaning for exact owned bread, durum, einkorn and emmer wheat. Paid elapsed labor produces grain and bran only; straw is credited once by the separate crop-harvest owner, never here. No powered equipment."
+		result["find"]="Build the original reserved dry/drained yard near accessible fields; actual raw wheat and trained willing labor are needed."
+		result["acquire"]="Complete the existing three-stage paid yard and original Neolithic Industry research; own grain and the existing food.mill method, then select the exact manual job."
+		result["status"]="Verified authored 9.05 × 7.85 m exterior within the unchanged 13 × 11 m paid reservation; bounded actual post-harvest production."
+	if not result.is_empty() and asset_id==HygieneCatalog.LATRINE and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled():
+		var latrine:Dictionary=construction_catalog.definition(asset_id)
+		if latrine.get("role")=="sanitation" and latrine.get("pack_file")=="Settlement_Infrastructure_004.glb":
+			result["profile_construction_scope"]="staged_construction"
+			result["use"]="Voluntary abstract latrine and handwashing visits: up to %d per game day, one willing named service worker and one actual owned raw rainwater unit per visit; finite pit closes after %d visits. No free reopening, sewage treatment, clinical treatment or potable-water guarantee."%[HygieneCatalog.LATRINE_DAILY,HygieneCatalog.LATRINE_CAPACITY]
+			result["find"]="Verified dry, non-flooded ground within 160 m of camp and separated from surface freshwater and built water facilities. Game separation only; groundwater flow is not modeled."
+			result["acquire"]="Complete the original paid Neolithic latrine after its existing research gate and maintain the structure. Pit filling is tracked separately and repairs do not empty it."
+			result["status"]="Actual limited staffed sanitation and handwashing; permanently closed when its finite game pit is full."
 	if not result.is_empty() and PaidKiln.SPECS.has(asset_id) and is_instance_valid(construction_catalog) and production_catalog!=null:
 		var kiln:Dictionary=construction_catalog.definition(asset_id)
 		var recipe_id:String=PaidKiln.SPECS[asset_id][0]
@@ -192,6 +207,71 @@ func recipe_lines(resource_id:String)->Array[String]:
 		if not status.is_empty():status=" | "+status
 		result.append("%s • %s | %s | %s | %d game hours minimum%s"%[recipe.name,", ".join(needs),workstation.get("name",recipe.workstation),tech.get("name",recipe.tech),int(recipe.min_hours),status])
 	return result
+
+# Exact selected managed record, only called by the host at a safe
+# authoritative read boundary. No herd enumeration, receipt scan, state
+# mutation or claim of clinical treatment; last prepared rations are the
+# existing owner row for this record, not an invented retrospective total.
+static func managed_livestock_observed(ecology,construction,survival,id:String,stock=null,era:String="")->Dictionary:
+	if ecology==null or construction==null or ecology.test_mode:return {}
+	var actor:Dictionary=ecology.entities.get(id,{})
+	if actor.is_empty():return {}
+	var h=ecology.husbandry
+	var pen_id:String=h.pen_for(str(actor.get("owner","")))
+	if pen_id.is_empty() or not h.pens.has(pen_id):return {}
+	var pen:Dictionary=h.pens[pen_id]
+	var building:Dictionary=construction.get_instance(pen_id)
+	if building.is_empty() or building.get("definition_id")!=pen.get("definition_id"):return {}
+	var definition:Dictionary=construction.definition(str(building.definition_id))
+	var stage:=str(actor.get("life_stage","unknown"))
+	var living:bool=actor.get("alive",false)
+	var life:Dictionary=actor.get("lifecycle",{})
+	var observed:Dictionary={
+		"Managed enclosure":str(definition.get("name",building.definition_id))+" · "+pen_id,
+		"Managed life stage":stage.capitalize()+(" · deceased" if not living else ""),
+		"Care ledger":("Last prepared day %d, for game day %d" %[h.last_day,h.last_day+1]) if h.last_day>=0 else "No completed preparation recorded"
+	}
+	if int(actor.get("represented_count",1))>1:observed["Managed life stage"]+=" · representative group of %d"%int(actor.represented_count)
+	var gestation:Dictionary=life.get("gestation",{})
+	var pending:Dictionary=life.get("pending_birth",{})
+	if not living:observed["Actual reproduction status"]="Not applicable · deceased"
+	elif not pending.is_empty():observed["Actual reproduction status"]="Birth or hatch awaiting admission · due day %d"%int(pending.due_day)
+	elif not gestation.is_empty():
+		var mode:=str(gestation.get("mode",""))
+		var label:=str({"egg_incubation":"Incubating","live_birth":"Gestating","male_brood":"Brooding","cohort_reproduction":"Reproduction in progress"}.get(mode,"Reproduction in progress"))
+		observed["Actual reproduction status"]="%s · due game day %d"%( [label,int(gestation.due_day)] )
+	else:observed["Actual reproduction status"]="No active gestation or pending birth recorded"
+	var ration:Dictionary=pen.get("rations",{}).get(id,{})
+	if ration.is_empty():observed["Assigned food / water"]="No assigned ration in latest preparation for this record"
+	else:
+		observed["Assigned food (game units)"]="%d / %d needed · %d remaining · %d local forage"%[int(ration.food_assigned),int(ration.food_need),int(ration.food_left),int(ration.grazed)]
+		observed["Assigned water (game units)"]="%d / %d needed · %d remaining"%[int(ration.water_assigned),int(ration.water_need),int(ration.water_left)]
+	var keepers:Array=pen.get("keepers",[])
+	var names:PackedStringArray=[]
+	for keeper in keepers.slice(0,3):
+		var resident:Dictionary=survival.resident_profile(keeper) if survival!=null else {}
+		names.append(str(resident.get("display_name",keeper)))
+	var staff:=(", ".join(names)+(" +%d more"%(keepers.size()-3) if keepers.size()>3 else "")) if not names.is_empty() else "None recorded"
+	observed["Last allocated pen shift"]=staff+" · pen-wide, not an individual assignment"
+	if stock!=null:
+		var day:int=int(ecology.tick)/AnimalEcology.DAY_TICKS
+		var readiness:Dictionary=h.production_readiness(actor,ecology,construction,stock,era,day)
+		if not readiness.is_empty():
+			var rows:PackedStringArray=[]
+			for item in readiness.goods:
+				var status:=str(item.biological_blocker) if not item.biological_ready else "Biologically eligible at this boundary"
+				if not item.resource_available:status+=" · Output resource unavailable in catalog"
+				elif not item.era_allowed:status+=" · Requires "+str(item.minimum_era)
+				rows.append(str(item.name)+": "+status)
+			observed["Production readiness (not a forecast)"]="Game day %d · "%day+("\n".join(rows) if not rows.is_empty() else "No implemented collected goods for this species")
+			var ration_status:="Full food and water assigned" if readiness.ration_ready else ("Incomplete food or water assignment" if readiness.ration_recorded else "No assigned ration recorded")
+			observed["Production support"]=ration_status+" · "+("pen structurally ready" if readiness.pen_ready else "pen not structurally ready")+" · last pen shift %d keeper(s). Next shift and biology may change."%int(readiness.last_pen_keeper_count)
+			var products:PackedStringArray=[]
+			for resource in readiness.last_pen_products:
+				var meta:Dictionary=stock.catalog.resource(resource)
+				products.append(str(meta.get("name",resource))+" × %d"%int(readiness.last_pen_products[resource]))
+			observed["Last matching pen products"]=("Prepared day %d · "%int(readiness.last_preparation_day) if int(readiness.last_preparation_day)>=0 else "No completed preparation · ")+(", ".join(products) if not products.is_empty() else "None recorded")+" · pen-wide, not individual credits"
+	return observed
 
 func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dictionary:
 	var p:=definition(asset_id)

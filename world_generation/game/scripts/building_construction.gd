@@ -14,7 +14,14 @@ const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
 const CARDINAL_ORIENTATIONS := [0,90,180,270]
 # Only individually reviewed, authored housing upgrades. No arbitrary ID morphs.
-const DENSITY_PAIRS:={"BLD-000952":"BLD-000015","BLD-000957":"BLD-001307"}
+const DENSITY_PAIRS:={
+	"BLD-000952":"BLD-000015", # Desert Household Shelter -> Courtyard Mudbrick
+	"BLD-000957":"BLD-001307", # Plains Shelter -> Semi-Arid Steppe Courtyard
+	"BLD-000951":"BLD-000015", # Forest Household Shelter -> Courtyard Mudbrick
+	"BLD-001563":"BLD-001357", # Alpine emergency shelter -> Alpine Stone Cottage
+	"BLD-001568":"BLD-001371", # Subarctic emergency shelter -> Snow-Shedding Lodge
+	"BLD-001562":"BLD-001379", # Inland tundra emergency shelter -> Windy Pass Lodge
+}
 const MAX_INSTANCES := 1024
 const SphereWorld=preload("res://planet_world.gd")
 const BasketStorage=preload("res://game/scripts/local_basket_storage.gd")
@@ -30,6 +37,7 @@ const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const PaidKiln=preload("res://game/scripts/city_paid_kiln.gd")
+const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
@@ -616,7 +624,7 @@ func _assess_excluding(definition_id:String,lat:float,lon:float,day:int,techs:Ar
 	var needed:String=d.era
 	if not camp_center.is_empty():
 		needed=preload("res://game/scripts/settler_camp.gd").required(d,ERA_ORDER,_world.has_method("virtual_contract") and _world.virtual_contract()=="originfall.virtual_square.v2")
-		if _world.distance_m(lat,lon,camp_center[0],camp_center[1])<radius+1.5:blockers.append("Keep the campfire clear")
+		if _world.distance_m(lat,lon,camp_center[0],camp_center[1])<radius+1.5:blockers.append("Keep the settlement marker clear")
 	if ERA_ORDER.find(era)<ERA_ORDER.find(needed):blockers.append("requires "+needed)
 	for t in d.techs:
 		if t not in techs:blockers.append("requires technology "+str(t))
@@ -656,6 +664,15 @@ func _assess_excluding(definition_id:String,lat:float,lon:float,day:int,techs:Ar
 		var h:=str(hazard)
 		if h not in cautions:cautions.append(h)
 	if str(site.get("result","suitable"))=="conditional" and cautions.is_empty():cautions.append("terrain hazard assessment is conditional")
+	if definition_id==HygieneCatalog.LATRINE and tile_placement_enabled():
+		var latrine_error:=HygieneCatalog.latrine_site_error(_world,self,lat,lon,day,sample,site)
+		if not latrine_error.is_empty():blockers.append(latrine_error)
+		if camp_center.size()!=2 or _world.distance_m(lat,lon,float(camp_center[0]),float(camp_center[1]))>160.0:blockers.append("Latrine service must remain within local camp reach")
+		# A new paid structure may not claim an old retired pit's space.
+		# The older construction row remains preserved in all saves.
+		for old in _records.values():
+			if old.definition_id==HygieneCatalog.LATRINE and old.status in ["cancelled","demolished"] and int(old.stage_index)>0 and _world.distance_m(lat,lon,float(old.lat),float(old.lon))<8.0:
+				blockers.append("Do not reuse a retired latrine pit");break
 	var candidate:={"definition_id":definition_id,"lat":lat,"lon":lon,"orientation_deg":int(orientation_deg)}
 	if not tile.is_empty():candidate["tiles"]=tile
 	if Plots.is_plot(definition_id):candidate["plot_width"]=int(plot_width);candidate["plot_depth"]=int(plot_depth)
@@ -894,6 +911,69 @@ func planning_route_adjacency(lat:float,lon:float,ids:Array)->Dictionary:
 			if a.x+a.width<b.x or b.x+b.width<a.x or a.z+a.depth<b.z or b.z+b.depth<a.z:continue
 			if _paths_touch(row,other):selected[id]=int(selected[id])+1
 	return selected
+
+# One existing 8m footpath segment is an explicit local planning threshold,
+# not a simulation radius, walking guarantee or construction/logistics bonus.
+const FRONTAGE_NEAR_M:=8
+
+## Read-only district frontage for at most 128 nearest, physically complete,
+## maintained tile sites within 400m. A single local broad phase contains
+## even the largest supported footprint and all touching/nearby routes.
+func planning_frontage(lat:float,lon:float)->Dictionary:
+	if not tile_placement_enabled() or not _coord_valid(lat,lon):return {"ok":false}
+	var near:Array=[];var routes:Array=[];var count:=0;var legacy_sites:=0;var legacy_routes:=0
+	for bucket in _local_center_buckets(lat,lon):
+		for id in bucket:
+			var row:Dictionary=_records[id]
+			if Footpath.is_route(str(row.definition_id)):
+				if not is_operational(str(id)):continue
+				if not Tiles.valid_rectangle(row.get("tiles",{})):
+					# Old untiled reservations have no exact frontage witness.
+					if _world.distance_m(lat,lon,row.lat,row.lon)<=2000.0:legacy_routes+=1
+					continue
+				routes.append(row);continue
+			if not structurally_ready(str(id)):continue
+			var distance:float=_world.distance_m(lat,lon,row.lat,row.lon)
+			if not is_finite(distance) or distance>400.0:continue
+			if not Tiles.valid_rectangle(row.get("tiles",{})):legacy_sites+=1;continue
+			count+=1
+			var candidate:Array=[distance,str(id)]
+			if near.size()==128 and not _view_nearer(candidate,near.back()):continue
+			near.insert(near.bsearch_custom(candidate,_view_nearer),candidate)
+			if near.size()>128:near.pop_back()
+	# Conservative union of selected reservations limits route candidates.
+	# The 4096m local index covers center<=400m, max 2000m site sides,
+	# 8m gap and max 100m road length without scanning all world districts.
+	var left:=INF;var right:=-INF;var top:=INF;var bottom:=-INF
+	for pair in near:
+		var t:Dictionary=_records[pair[1]].tiles
+		left=minf(left,float(t.x));right=maxf(right,float(t.x+t.width));top=minf(top,float(t.z));bottom=maxf(bottom,float(t.z+t.depth))
+	var local_routes:Array=[]
+	for row in routes:
+		var t:Dictionary=row.tiles
+		if t.x+t.width<left-FRONTAGE_NEAR_M or t.x>right+FRONTAGE_NEAR_M or t.z+t.depth<top-FRONTAGE_NEAR_M or t.z>bottom+FRONTAGE_NEAR_M:continue
+		local_routes.append(row)
+	var rows:Array=[]
+	for pair in near:
+		var row:Dictionary=_records[pair[1]];var a:Dictionary=row.tiles
+		var grade:=1;var best_gap_sq:=FRONTAGE_NEAR_M*FRONTAGE_NEAR_M+1;var best_edge:=0;var best_id:=""
+		for route in local_routes:
+			var b:Dictionary=route.tiles
+			var dx:=maxi(0,maxi(int(a.x-b.x-b.width),int(b.x-a.x-a.width)))
+			var dz:=maxi(0,maxi(int(a.z-b.z-b.depth),int(b.z-a.z-a.depth)))
+			if dx>FRONTAGE_NEAR_M or dz>FRONTAGE_NEAR_M:continue
+			var gap_sq:=dx*dx+dz*dz
+			if gap_sq>FRONTAGE_NEAR_M*FRONTAGE_NEAR_M:continue
+			var edge:=0
+			# Strict positive shared edge: a zero-gap corner does not count.
+			if a.x+a.width==b.x or b.x+b.width==a.x:edge=maxi(edge,mini(int(a.z+a.depth),int(b.z+b.depth))-maxi(int(a.z),int(b.z)))
+			if a.z+a.depth==b.z or b.z+b.depth==a.z:edge=maxi(edge,mini(int(a.x+a.width),int(b.x+b.width))-maxi(int(a.x),int(b.x)))
+			var route_id:String=str(route.id)
+			if edge>0:
+				if grade<3 or edge>best_edge or (edge==best_edge and route_id<best_id):grade=3;best_edge=edge;best_gap_sq=0;best_id=route_id
+			elif grade<3 and (gap_sq<best_gap_sq or (gap_sq==best_gap_sq and route_id<best_id)):grade=2;best_gap_sq=gap_sq;best_id=route_id
+		rows.append({"id":str(row.id),"definition_id":str(row.definition_id),"name":str(_defs[row.definition_id].name),"lat":float(row.lat),"lon":float(row.lon),"status":str(row.status),"tiles":a.duplicate(true),"severity":grade,"route_id":best_id,"gap_m":sqrt(float(best_gap_sq)) if grade>1 else null,"shared_edge_m":best_edge})
+	return {"ok":true,"rows":rows,"total":count,"truncated":count>128,"legacy_sites_omitted":legacy_sites,"legacy_routes_omitted_within_2km":legacy_routes,"proximity_limit_m":FRONTAGE_NEAR_M}
 
 ## Explicit clipboard capture (not a periodic render query). Only compact,
 ## current tile geometry is returned; records with partial footprint or
@@ -1237,10 +1317,11 @@ func demolish(id:String,techs:Array)->Dictionary:
 ## Not a same-ID morph: old paid stages remain in demolition history and
 ## the new ID starts at zero progress after an explicit two-step review.
 func density_redevelopment_target(source_id:String)->String:
+	if not tile_placement_enabled():return ""
 	var target_id:String=DENSITY_PAIRS.get(source_id,"")
 	if not _defs.has(source_id) or not _defs.has(target_id):return ""
 	var source:Dictionary=_defs[source_id];var target:Dictionary=_defs[target_id]
-	if source.role!="shelter" or target.role!="shelter" or int(target.capacity)<=int(source.capacity) or ERA_ORDER.find(target.era)<=ERA_ORDER.find(source.era) or source.site_width_m!=target.site_width_m or source.site_depth_m!=target.site_depth_m or not _demolition_safe(source) or not _demolition_safe(target) or PortableCatalog.has(source_id) or PortableCatalog.has(target_id):return ""
+	if source.role!="shelter" or target.role!="shelter" or int(target.capacity)<=int(source.capacity) or ERA_ORDER.find(target.era)<=ERA_ORDER.find(source.era) or Tiles.dimensions(source,0)!=Tiles.dimensions(target,0) or not _demolition_safe(source) or not _demolition_safe(target) or PortableCatalog.has(source_id) or PortableCatalog.has(target_id):return ""
 	return target_id
 
 func density_redevelopment_quote(id:String,day:int,techs:Array,era:String,living:int)->Dictionary:
@@ -1372,12 +1453,54 @@ func redevelop_housing_appearance(id:String,target_definition_id:String,day:int,
 	_records[id]=candidate
 	return _result(true,"Housing appearance changed with existing construction preserved.",{"instance":get_instance(id),"appearance_only":true,"previous_definition_id":r.definition_id,"materials_refunded":{}})
 
-func request_repair(id:String)->Dictionary:
-	if pending_work() or not _records.has(id):return _result(false,"clock_busy_or_unknown_building")
+# Shared eligibility for the existing repair command and the read-only
+# review. No repair, escrow or requested crew is created by inspection.
+func _repair_blocker(id:String)->String:
+	if pending_work() or not _records.has(id):return "clock_busy_or_unknown_building"
 	var r:Dictionary=_records[id]
-	if r.status!="complete" or Portable.active(r) or int(r.condition)>=MAX_CONDITION:return _result(false,"repair_not_needed_or_unavailable")
-	if _stock.has_method("station_busy") and _stock.station_busy(id):return _result(false,"finish_production_first")
-	if int(r.repair_serial)>=4096:return _result(false,"repair_history_capacity")
+	if r.status!="complete" or Portable.active(r) or int(r.condition)>=MAX_CONDITION:return "repair_not_needed_or_unavailable"
+	if _stock.has_method("station_busy") and _stock.station_busy(id):return "finish_production_first"
+	if int(r.repair_serial)>=4096:return "repair_history_capacity"
+	return ""
+
+const MAX_MAINTENANCE_ROWS:=16
+
+## Explicit on-demand inspection, never automatic repair scheduling.
+## Keep the worst 16 condition values with a stable ID tie-break, avoiding
+## projection of every building's stages, repair history or inventory.
+func maintenance_backlog(threshold:int=MAX_CONDITION)->Dictionary:
+	if _stock==null or pending_work() or _stock.is_tick_pending() or threshold<1 or threshold>MAX_CONDITION:return _result(false,"Wait for the completed workday and choose a valid condition threshold.")
+	var near:Array=[];var count:=0;var below:=0
+	for id in _records:
+		var row:Dictionary=_records[id]
+		if row.status!="complete" or Portable.active(row) or int(row.condition)>=MAX_CONDITION or int(row.condition)>threshold:continue
+		count+=1
+		if int(row.condition)<MIN_OPERATIONAL_CONDITION:below+=1
+		var candidate:Array=[int(row.condition),str(id)]
+		if near.size()==MAX_MAINTENANCE_ROWS and not _view_nearer(candidate,near.back()):continue
+		near.insert(near.bsearch_custom(candidate,_view_nearer),candidate)
+		if near.size()>MAX_MAINTENANCE_ROWS:near.pop_back()
+	var rows:Array=[]
+	for pair in near:
+		var row:Dictionary=_records[pair[1]]
+		rows.append({"id":str(row.id),"name":str(_defs[row.definition_id].name),"condition":int(row.condition),"below_operation_condition":int(row.condition)<MIN_OPERATIONAL_CONDITION,"request_blocker":_repair_blocker(str(row.id))})
+	return _result(true,"",{"day":_day,"threshold":threshold,"rows":rows,"total":count,"below_operation_condition":below,"truncated":count>MAX_MAINTENANCE_ROWS})
+
+func maintenance_repair_quote(id:String)->Dictionary:
+	if _stock==null or pending_work() or _stock.is_tick_pending() or not _records.has(id):return _result(false,"clock_busy_or_unknown_building")
+	var r:Dictionary=_records[id];var d:Dictionary=_record_definition(r)
+	var blocker:=_repair_blocker(id)
+	var materials:Dictionary=d.maintenance.duplicate(true);var available:Dictionary={}
+	for key in materials:available[key]=int(_stock.available(key))
+	var slots:=maxi(0,_crew_total-_sum_crew(id))
+	# This is only the current requested-position quota. Real named willing
+	# workers are selected by the existing career owner on the actual workday.
+	return _result(blocker.is_empty(),blocker,{"id":id,"definition_id":str(r.definition_id),"name":str(d.name),"day":_day,"condition":int(r.condition),"materials":materials,"available":available,"missing":_missing(materials),"labor_hours":maxi(8,int(d.stages[0].labor_hours)/4),"available_requested_slots":slots,"initial_requested_workers":mini(1,slots),"workers_guaranteed":false,"suspends_operation":true,"receipt_capacity":int(_stock.receipt_capacity_remaining()) if _stock.has_method("receipt_capacity_remaining") else null})
+
+func request_repair(id:String)->Dictionary:
+	var blocker:=_repair_blocker(id)
+	if not blocker.is_empty():return _result(false,blocker)
+	var r:Dictionary=_records[id]
 	r.repair_serial=int(r.repair_serial)+1;r.repair_active=true;r.repair_labor=0;r.status="repairing";r.crew=mini(1,maxi(0,_crew_total-_sum_crew(id)));r.blocker=""
 	return _result(true,"",{"instance":get_instance(id)})
 
@@ -1853,6 +1976,8 @@ func restore(data:Dictionary)->bool:
 				if job_n.length()!=8 or not job_n.is_valid_int() or int(job_n)<1 or int(job_n)>int(data.recipe_serial):return false
 				var inst:=str(job.get("station_instance",""))
 				if not records.has(inst) or Industry.station(str(records[inst].definition_id))!=str(job.get("station_type","")) or not Industry.supports_recipe(str(records[inst].definition_id),str(job.get("recipe_id",""))) or records[inst].status not in ["complete","repairing"]:return false
+				if records[inst].definition_id==Winnowing.ID:
+					if not tile_placement_enabled() or not Winnowing.matches(_defs[Winnowing.ID]) or not Winnowing.accepts_recipe(_stock.catalog.recipe(str(job.get("recipe_id","")))):return false
 				var blockers:Array=_defs[records[inst].definition_id].get("operation_blockers",[])
 				if not blockers.is_empty() and not PaidKiln.accepts(_defs[records[inst].definition_id],_stock.catalog.recipe(str(job.get("recipe_id",""))),tile_placement_enabled()):
 					var utility=_water_provider()
@@ -2029,6 +2154,9 @@ func recipe_quote(instance_id:String,recipe_id:String,techs:Array,era:String,wor
 	if not is_operational(instance_id):return {"ready":false,"reasons":["Building must be complete and operational"],"missing":{}}
 	if pending_work():return {"ready":false,"reasons":["Construction clock busy"],"missing":{}}
 	if not Industry.supports_recipe(str(_records[instance_id].definition_id),recipe_id):return {"ready":false,"reasons":["Recipe is not supported by this specialized workplace"],"missing":{}}
+	if _records[instance_id].definition_id==Winnowing.ID:
+		if not tile_placement_enabled() or not Winnowing.matches(_defs[Winnowing.ID]) or not Winnowing.accepts_recipe(_stock.catalog.recipe(recipe_id)) or "research."+Winnowing.GATE not in techs:
+			return {"ready":false,"reasons":["Winnowing requires its exact paid yard, manual wheat recipe and original Neolithic research entitlement"],"missing":{}}
 	# Structural condition is not proof that powered/cold/clean process services exist.
 	var operational_blockers:Array=_defs[_records[instance_id].definition_id].get("operation_blockers",[])
 	var service:Dictionary={}

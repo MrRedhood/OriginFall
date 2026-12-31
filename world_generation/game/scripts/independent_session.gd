@@ -30,6 +30,7 @@ const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const OutdoorLighting=preload("res://game/scripts/city_outdoor_lighting.gd")
 const RawTanks=preload("res://game/scripts/city_raw_water_tanks.gd")
 const Haul=preload("res://game/scripts/city_local_haul.gd")
+const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
@@ -576,6 +577,7 @@ func _research_day(day:int)->void:
 		var keepers:=_idle_searchers(day,keepers_excluded)
 		if not gathering.ecology.husbandry.prepare(day,gathering.ecology,construction,production,keepers,current_era()):
 			last_error="Livestock: "+str(gathering.ecology.husbandry.last_error);return
+	if haul!=null and money!=null and living_population()>0:haul.schedule_regional_replenishment(day,money)
 	research.advance_day(day,construction,living_population(),education.practical_staffed_ids() if education!=null else [])
 
 func quota_view()->Array[Dictionary]:
@@ -634,7 +636,7 @@ func advance(day:int,budget:int=48)->Dictionary:
 	if farms!=null and water_service.clock==step_day and not water_service.pending and not construction.pending_work() and construction.current_day()==step_day and cultivation.synchronized(step_day) and not farms.synchronized(step_day):
 		if budget-used<=0:r["pending"]=true;return r
 		var named:bool=careers!=null and careers.has_workday(step_day)
-		var q:Dictionary=farms.advance_budget(step_day,budget-used,0 if named else _already_spent_workers(step_day),careers.farm_capacity(step_day) if named else -1)
+		var q:Dictionary=farms.advance_budget(step_day,budget-used,0 if named else _already_spent_workers(step_day),careers.farm_capacity(step_day) if named else -1,current_techs(),current_era())
 		used+=int(q.work);r["work"]=used
 		if not q.complete:r["pending"]=true;return r
 	_research_day(step_day)
@@ -1108,6 +1110,8 @@ func command_haul(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)->Dicti
 			if raw.get("job_id") is String:return haul.cancel(raw.job_id,actor_lat,actor_lon,day)
 		"haul_replenish_set":
 			if raw.get("source") is String and raw.get("destination") is String and raw.get("resource") is String:return haul.set_replenishment(raw.source,raw.destination,raw.resource,raw.get("target"),raw.get("retain"),actor_lat,actor_lon,day)
+		"haul_regional_replenish_set":
+			if raw.get("source") is String and raw.get("destination") is String and raw.get("resource") is String:return haul.set_regional_replenishment(raw.source,raw.destination,raw.resource,raw.get("target"),raw.get("retain"),raw.get("fee_cap"),actor_lat,actor_lon,day,money)
 		"haul_replenish_remove":
 			if raw.get("rule_id") is String:return haul.remove_replenishment(raw.rule_id,day)
 	return {"ok":false,"reason":"Invalid haul command."}
@@ -1158,12 +1162,17 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 		var target:int=life.husbandry.breeding_target(id)
 		var name:String=construction.definition(str(record.definition_id)).get("name","Livestock pen")
 		return {"ok":true,"reason":name+": "+("New breeding paused." if target==0 else "New breeding target set to %d."%target)+" Existing pregnancies continue, subject to wellbeing and physical capacity.","target":target}
-	if raw.get("action") in ["farm_sow","farm_harvest","farm_auto_harvest"]:
+	if raw.get("action") in ["farm_sow","farm_harvest","farm_auto_harvest","farm_auto_sow"]:
 		if farms==null or camp==null or not raw.get("instance_id") is String:return {"ok":false,"reason":"Select an actual farm"}
 		if _site_read_guard.is_valid() and not bool(_site_read_guard.call()):return {"ok":false,"reason":"Wait for the authoritative world boundary"}
 		if raw.action=="farm_auto_harvest":
 			if raw.size()!=4 or typeof(raw.get("enabled"))!=TYPE_BOOL:return {"ok":false,"reason":"Select automatic harvest on or off"}
 			return farms.set_auto_harvest(raw.instance_id,raw.enabled,expected_day)
+		if raw.action=="farm_auto_sow":
+			if typeof(raw.get("enabled"))!=TYPE_BOOL:return {"ok":false,"reason":"Choose explicit crop and seed reserve or disable auto-sowing"}
+			if raw.size()!=(7 if raw.enabled and raw.has("alternate_crop_id") else 6 if raw.enabled else 4) or (raw.enabled and not raw.get("crop_id") is String) or (raw.has("alternate_crop_id") and (not raw.alternate_crop_id is String or raw.alternate_crop_id.is_empty())):return {"ok":false,"reason":"Choose explicit crop and seed reserve or disable auto-sowing"}
+			if raw.enabled and careers==null:return {"ok":false,"reason":"Automatic sowing requires named citizen workforce"}
+			return farms.set_auto_sow(raw.instance_id,raw.enabled,str(raw.get("crop_id","")),raw.get("retain_units",0),expected_day,current_techs(),current_era(),str(raw.get("alternate_crop_id","")))
 		if raw.action=="farm_sow":
 			if not raw.get("crop_id") is String:return {"ok":false,"reason":"Select a crop"}
 			return farms.sow(raw.instance_id,raw.crop_id,expected_day,current_techs(),current_era())
@@ -1970,6 +1979,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 		if not next_money.restore(data.get("citizen_money",{}),next_construction.current_day(),next_survival,next_careers,next_safety,next_market,next_haul):return {}
 		if not next_survival.validate_tax_history(next_money):return {}
 	elif data.has("citizen_money"):return {}
+	if next_haul!=null and not next_haul.regional_policy_money_valid(next_money):return {}
 	# Restore only proved old delivery identities on a settled calendar.
 	# The new owner starts here with no historical feed or product receipts.
 	if not data.ecology.has("managed_livestock"):
@@ -1990,8 +2000,10 @@ func _restore_validated(data:Dictionary)->Dictionary:
 			elif data.research==null:return {}
 			if not next_research.restore(data.get("research"),next_construction.current_day(),next_camp.rank,historical_skills):return {}
 		if next_camp==null and data.has("research"):return {}
+		var winnowing_shell_seen:=false
 		if next_camp!=null:
 			for record in next_construction.list_instances(true):
+				if record.definition_id==Winnowing.ID:winnowing_shell_seen=true
 				if AdobePlans.is_plan(str(record.get("material_plan",""))):
 					if not next_research.purchased.has("family_1_industry") or int(next_research.purchased["family_1_industry"])>int(record.created_day) or "masonry.adobe" not in record.accepted_techs:return {}
 				for tech in record.accepted_techs:
@@ -2006,6 +2018,15 @@ func _restore_validated(data:Dictionary)->Dictionary:
 				if Plots.is_farm(str(record.definition_id)) or SafetyBuildings.has(str(record.definition_id)) or TrainingBuildings.has(str(record.definition_id)) or StorageBuildings.has(str(record.definition_id)) or ((Industry.has(str(record.definition_id)) or ExtraHousing.has(str(record.definition_id)) or CivicVariants.has(str(record.definition_id)) or SpecialStorage.has(str(record.definition_id)) or HaulCatalog.has(str(record.definition_id)) or RecipeVariants.has(str(record.definition_id)) or RawWaterCatalog.has(str(record.definition_id)) or Lights.has(str(record.definition_id)) or HygieneCatalog.has(str(record.definition_id)) or PracticalSchool.has(str(record.definition_id)) or SurfaceCatalog.has(str(record.definition_id)) or SnackCatalog.has(str(record.definition_id)) or MasonryCatalog.has(str(record.definition_id)) or PortableCatalog.has(str(record.definition_id))) and not next_construction.research_family(str(record.definition_id)).is_empty()):
 					var gate:String=next_construction.research_family(str(record.definition_id))
 					if gate.is_empty() or not next_research.purchased.has(gate) or int(next_research.purchased[gate])>int(record.created_day) or "research."+gate not in record.accepted_techs:return {}
+		# Existing pre-activation yard shells may have no jobs at all.
+		# Only an actual new yard job must have its original family bought
+		# no later than dispatch, even if other workshops share the recipe.
+		if next_camp!=null and winnowing_shell_seen:
+			for recipe_id in Winnowing.RECIPES:
+				for jid in next_stock.validation_job_ids_matching("BUILDJOB-",Winnowing.STATION,recipe_id):
+					var job:Dictionary=next_stock.validation_job(jid)
+					if next_construction.get_instance(str(job.station_instance)).get("definition_id")!=Winnowing.ID:continue
+					if not next_research.purchased.has(Winnowing.GATE) or int(next_research.purchased[Winnowing.GATE])*24>int(job.started_at) or "food.mill" not in next_research.techs():return {}
 	elif data.has("research"):return {}
 	if next_research!=null and next_camp!=null and not next_ecology.husbandry.pens.is_empty() and next_ecology.husbandry.last_day!=next_research.last_day:return {}
 	if next_money!=null and next_research!=null and not next_money.validate_currency(next_research.techs(),next_research.purchased):return {}
@@ -2021,6 +2042,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 	if next_hygiene!=null and next_research!=null and not next_hygiene.validate_research(next_research.purchased):return {}
 	if next_market!=null and next_research!=null and not next_market.validate_research(next_research.purchased,next_camp.era if next_camp!=null else ERA):return {}
 	if next_farms!=null:
+		if not next_farms.auto_sow.is_empty() and (next_research==null or next_camp==null or not next_farms.validate_auto_sow_research(next_research.techs(),next_camp.era,next_research.purchased)):return {}
 		for cycle in next_farms.rows.values():
 			var spec:Dictionary=CropFarms.CROPS.get(str(cycle.get("crop","")),{})
 			var gate:String=str(spec.get("required_research",""))
@@ -2029,18 +2051,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 		if next_research==null or not next_research.purchased.has("agriculture_basic"):return {}
 		for orchard_row in next_cultivation.orchards.rows.values():
 			if int(next_research.purchased["agriculture_basic"])>int(orchard_row.planted_day):return {}
-	if next_safety!=null and next_research!=null:
-		var safety_save:Dictionary=next_safety.snapshot()
-		var staff_checks:Array=[]
-		for id in safety_save.last_duty:staff_checks.append({"role":safety_save.last_duty[id].role,"day":safety_save.last_duty[id].day})
-		for key in ["cases","prevented"]:
-			for incident in safety_save[key].values():
-				for duty in incident.staff:staff_checks.append({"role":duty.role,"day":incident.day})
-				for duty in incident.get("recovery_staff",[]):staff_checks.append({"role":duty.role,"day":incident.recovered_day})
-		for duty in staff_checks:
-			if duty.role=="guard":continue
-			var family:="safety_watch" if duty.role=="watch" else "safety_police"
-			if not next_research.purchased.has(family) or int(next_research.purchased[family])>int(duty.day):return {}
+	if next_safety!=null and next_research!=null and not next_safety.validate_research(next_research.purchased):return {}
 	var next_techs:Array=next_research.techs() if next_research!=null else (next_camp.skills if next_camp!=null else TECHS)
 	var next_quota=Quota.new(next_construction,next_stock,next_techs,next_camp.era if next_camp!=null else ERA)
 	var base_settled:bool=not next_construction.pending_work() and not next_stock.is_tick_pending() and next_loose.clock==next_construction.current_day() and not next_loose.pending and next_water.clock==next_construction.current_day() and not next_water.pending and (next_raw_tanks==null or next_raw_tanks.synchronized(next_construction.current_day())) and next_cultivation.synchronized(next_construction.current_day()) and (next_farms==null or next_farms.synchronized(next_construction.current_day())) and (next_survival==null or next_survival.synchronized(next_construction.current_day())) and (next_safety==null or next_safety.synchronized(next_construction.current_day())) and (next_education==null or next_education.synchronized(next_construction.current_day())) and (next_civic==null or next_civic.synchronized(next_construction.current_day())) and (next_hygiene==null or next_hygiene.synchronized(next_construction.current_day())) and (next_surface==null or next_surface.synchronized(next_construction.current_day())) and (next_market==null or next_market.synchronized(next_construction.current_day())) and (next_leisure==null or next_leisure.synchronized(next_construction.current_day())) and (next_haul==null or next_haul.last_day==next_construction.current_day()) and (next_lighting==null or next_lighting.last_day==next_construction.current_day()) and (next_careers==null or next_careers.synchronized(next_construction.current_day())) and (next_money==null or next_money.synchronized(next_construction.current_day()))

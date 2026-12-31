@@ -9,6 +9,7 @@ const Regional=preload("res://game/scripts/city_regional_route.gd")
 const SCHEMA:=1
 const REGIONAL_SCHEMA:=2
 const REPLENISH_SCHEMA:=3
+const REGIONAL_REPLENISH_SCHEMA:=4
 const MAX_REPLENISH_RULES:=16
 const MAX_DAY:=40000000
 const MAX_VEHICLES:=64
@@ -267,13 +268,13 @@ func request(source:String,destination:String,lot_id:String,vehicle_id:String,la
 	return {"ok":true,"job":row.duplicate(true),"replayed":false}
 
 # Standing, opt-in local replenishment. No new resource or vehicle owner.
-# Regional auto fees are not authorized here: money's day settles later.
+# Regional rules use explicit per-shipment fee authorization and run only after money settles.
 func _rule_key(source:String,destination:String,resource:String)->String:
 	return source+"|"+destination+"|"+resource
 
-func _rule_valid(source:String,destination:String,resource:String,target:Variant,retain:Variant)->bool:
+func _rule_valid(source:String,destination:String,resource:String,target:Variant,retain:Variant,regional:bool=false)->bool:
 	var a:=_site(source,false);var b:=_site(destination,false)
-	return source!=destination and not a.is_empty() and not b.is_empty() and _distance(a,b)>0 and _distance(a,b)<=REACH and _id_ok(resource) and storage.haul_accepts_resource(stock,str(a.definition_id),resource) and storage.haul_accepts_resource(stock,str(b.definition_id),resource) and _whole(target,1,Assets.capacity(str(b.definition_id))) and _whole(retain,0,Assets.capacity(str(a.definition_id)))
+	return source!=destination and not a.is_empty() and not b.is_empty() and _distance(a,b)>0 and (_distance(a,b)>REACH and not _regional_geometry(a,b).is_empty() if regional else _distance(a,b)<=REACH) and _id_ok(resource) and storage.haul_accepts_resource(stock,str(a.definition_id),resource) and storage.haul_accepts_resource(stock,str(b.definition_id),resource) and _whole(target,1,Assets.capacity(str(b.definition_id))) and _whole(retain,0,Assets.capacity(str(a.definition_id)))
 
 func set_replenishment(source:String,destination:String,resource:String,target:Variant,retain:Variant,lat:float,lon:float,day:int)->Dictionary:
 	if not _boundary(day) or not _rule_valid(source,destination,resource,target,retain):return _fail("Choose real local depots within 160 m, supported resource and valid stock limits")
@@ -283,6 +284,15 @@ func set_replenishment(source:String,destination:String,resource:String,target:V
 	if not _replenishment.has(key) and _replenishment.size()>=MAX_REPLENISH_RULES:return _fail("Replenishment rule limit reached")
 	_replenishment[key]={"source":source,"destination":destination,"resource":resource,"target":int(target),"retain":int(retain),"created_day":day}
 	return {"ok":true,"reason":"Local replenishment enabled. Checks start after the next completed haul day."}
+
+func set_regional_replenishment(source:String,destination:String,resource:String,target:Variant,retain:Variant,fee_cap:Variant,lat:float,lon:float,day:int,money)->Dictionary:
+	if money==null or not money.synchronized(day) or not _boundary(day) or not _whole(fee_cap,0,3) or not _rule_valid(source,destination,resource,target,retain,true):return _fail("Choose real distinct regional depots, supported cargo, and a fee ceiling of 0–3 OriginCoin per shipment")
+	var a:=_site(source);var b:=_site(destination)
+	if not _near(a,lat,lon) or b.is_empty():return _fail("Move near the actual operational source depot")
+	var key:=_rule_key(source,destination,resource)
+	if not _replenishment.has(key) and _replenishment.size()>=MAX_REPLENISH_RULES:return _fail("Replenishment rule limit reached")
+	_replenishment[key]={"source":source,"destination":destination,"resource":resource,"target":int(target),"retain":int(retain),"created_day":day,"fee_cap":int(fee_cap),"last_checked_day":day}
+	return {"ok":true,"reason":"Regional replenishment authorized within the per-shipment fee ceiling. No automatic empty return."}
 
 func remove_replenishment(key:String,day:int)->Dictionary:
 	if not _boundary(day) or not _replenishment.has(key):return _fail("Unknown replenishment rule or busy calendar")
@@ -309,17 +319,39 @@ func _replenishment_views()->Array:
 		result.append(row)
 	return result
 
-func _schedule_replenishment(day:int)->void:
+func regional_policy_money_valid(money)->bool:
+	for rule in _replenishment.values():
+		if rule.has("fee_cap") and (money==null or int(rule.last_checked_day)>int(money.last_day)):return false
+	return true
+
+func schedule_regional_replenishment(day:int,money)->void:
+	# Must run after actual public funds have settled. A persisted per-policy
+	# marker makes repeated same-day owner calls and partial-save resumes safe.
+	if _replenishment.is_empty() or money==null or not money.synchronized(day) or not _boundary(day):return
+	if not _replenishment.values().any(func(row):return row.has("fee_cap")):return
+	_schedule_replenishment(day,money)
+
+func _schedule_replenishment(day:int,money=null)->void:
 	var keys:Array=_replenishment.keys();keys.sort()
 	var carriers:Array=vehicles.keys();carriers.sort()
 	for key in keys:
 		var rule:Dictionary=_replenishment[key]
+		var regional:bool=rule.has("fee_cap")
+		if regional!=(money!=null):continue
+		if regional:
+			if int(rule.last_checked_day)>=day:continue
+			rule.last_checked_day=day
 		if day<=int(rule.created_day) or job_serial>=MAX_JOBS or _active_count()>=MAX_ACTIVE or worker_history.size()>=MAX_HISTORY or stock.receipt_capacity_remaining()<2:continue
 		var deficit:int=int(rule.target)-storage.haul_unlocked_units(rule.destination,rule.resource)-_incoming_resource(rule.destination,rule.resource)
 		var surplus:int=storage.haul_unlocked_units(rule.source,rule.resource)-int(rule.retain)
 		if deficit<=0 or surplus<=0:continue
 		var a:=_site(rule.source);var b:=_site(rule.destination)
-		if a.is_empty() or b.is_empty() or not _dry_route(a,b,day):continue
+		if a.is_empty() or b.is_empty():continue
+		if regional:
+			if _regional_geometry(a,b).is_empty():continue
+			var fee:int=Regional.freight_fee(ceili(_distance(a,b))) if money.active() else 0
+			if fee>int(rule.fee_cap) or not money.can_freight_fee(fee,day):continue
+		elif not _dry_route(a,b,day):continue
 		var lots:Array=storage.haul_available_lots(rule.source,rule.resource)
 		var attempted:=false
 		for carrier in carriers:
@@ -331,7 +363,7 @@ func _schedule_replenishment(day:int)->void:
 				if int(lot.units)>max_units or not storage.haul_destination_available(stock,rule.destination,str(b.definition_id),rule.resource,int(lot.units)):continue
 				# Same ordinary validated whole-lot request, exact capacity,
 				# escrow, terrain and paid/assembled existing carrier.
-				request(rule.source,rule.destination,lot.id,carrier,a.lat,a.lon,day,job_serial+1,null,rule.retain)
+				request(rule.source,rule.destination,lot.id,carrier,a.lat,a.lon,day,job_serial+1,money,rule.retain)
 				attempted=true;break
 			if attempted:break
 
@@ -489,7 +521,7 @@ func reservation_ids()->Array:
 func snapshot()->Dictionary:
 	var result:Dictionary={"schema":REGIONAL_SCHEMA if not _regional_corridors.is_empty() else SCHEMA,"day":last_day,"vehicle_serial":vehicle_serial,"job_serial":job_serial,"vehicles":vehicles.duplicate(true),"jobs":jobs.duplicate(true),"worker_history":worker_history.duplicate(true)}
 	if not _replenishment.is_empty():
-		result["schema"]=REPLENISH_SCHEMA;result["replenishment"]=_replenishment.duplicate(true)
+		result["schema"]=REGIONAL_REPLENISH_SCHEMA if _replenishment.values().any(func(row):return row.has("fee_cap")) else REPLENISH_SCHEMA;result["replenishment"]=_replenishment.duplicate(true)
 	return result
 func _receipt(id:String,requirements:Dictionary,status:String,hour:int=-1)->bool:
 	var r:Dictionary=stock.reservation(id)
@@ -587,18 +619,24 @@ func restore(raw:Variant,day:int)->bool:
 		for id in stock.validation_reservation_ids():
 			if str(id).begins_with(ASSEMBLY_PREFIX) or str(id).begins_with(CARGO_PREFIX) or str(id).begins_with(LOSS_PREFIX):return false
 		last_day=day;_replenishment.clear();return true
-	if not raw is Dictionary or not _whole(raw.get("schema"),SCHEMA,REPLENISH_SCHEMA) or raw.size()!=(8 if int(raw.schema)==REPLENISH_SCHEMA else 7) or not _whole(raw.get("day"),day,day) or not _whole(raw.get("vehicle_serial"),0,MAX_VEHICLES) or not _whole(raw.get("job_serial"),0,MAX_JOBS) or not raw.get("vehicles") is Dictionary or raw.vehicles.size()!=int(raw.vehicle_serial) or not raw.get("jobs") is Dictionary or raw.jobs.size()!=int(raw.job_serial) or not raw.get("worker_history") is Array or raw.worker_history.size()>MAX_HISTORY:return false
+	if not raw is Dictionary or not _whole(raw.get("schema"),SCHEMA,REGIONAL_REPLENISH_SCHEMA) or raw.size()!=(8 if int(raw.schema)>=REPLENISH_SCHEMA else 7) or not _whole(raw.get("day"),day,day) or not _whole(raw.get("vehicle_serial"),0,MAX_VEHICLES) or not _whole(raw.get("job_serial"),0,MAX_JOBS) or not raw.get("vehicles") is Dictionary or raw.vehicles.size()!=int(raw.vehicle_serial) or not raw.get("jobs") is Dictionary or raw.jobs.size()!=int(raw.job_serial) or not raw.get("worker_history") is Array or raw.worker_history.size()>MAX_HISTORY:return false
 	var policies:Dictionary={}
-	if int(raw.schema)==REPLENISH_SCHEMA:
+	if int(raw.schema)>=REPLENISH_SCHEMA:
 		if not raw.get("replenishment") is Dictionary or raw.replenishment.is_empty() or raw.replenishment.size()>MAX_REPLENISH_RULES:return false
 		for key in raw.replenishment:
 			var policy:Variant=raw.replenishment[key]
-			if not policy is Dictionary or policy.size()!=6 or not _id_ok(policy.get("source")) or not _id_ok(policy.get("destination")) or not _id_ok(policy.get("resource")) or key!=_rule_key(policy.source,policy.destination,policy.resource) or not _whole(policy.get("created_day"),0,day) or not _rule_valid(policy.source,policy.destination,policy.resource,policy.get("target"),policy.get("retain")):return false
+			if not policy is Dictionary:return false
+			var regional:bool=policy.has("fee_cap")
+			if regional and (not _whole(policy.get("created_day"),0,day) or int(raw.schema)!=REGIONAL_REPLENISH_SCHEMA or not _whole(policy.get("fee_cap"),0,3) or not _whole(policy.get("last_checked_day"),int(policy.get("created_day",-1)),day)):return false
+			if policy.size()!=(8 if regional else 6) or not _id_ok(policy.get("source")) or not _id_ok(policy.get("destination")) or not _id_ok(policy.get("resource")) or key!=_rule_key(policy.source,policy.destination,policy.resource) or not _whole(policy.get("created_day"),0,day) or not _rule_valid(policy.source,policy.destination,policy.resource,policy.get("target"),policy.get("retain"),regional):return false
 			for endpoint in [policy.source,policy.destination]:
 				var site:=_site(endpoint,false)
 				var final_receipt:Dictionary=stock.reservation("build:"+endpoint+":stage:"+str(int(site.stage_index)-1))
 				if int(policy.created_day)<=int(site.created_day) or final_receipt.get("status")!="consumed" or int(final_receipt.get("hour",-1))>int(policy.created_day)*24:return false
 			policies[key]={"source":policy.source,"destination":policy.destination,"resource":policy.resource,"target":int(policy.target),"retain":int(policy.retain),"created_day":int(policy.created_day)}
+			if regional:
+				policies[key]["fee_cap"]=int(policy.fee_cap);policies[key]["last_checked_day"]=int(policy.last_checked_day)
+		if int(raw.schema)==REGIONAL_REPLENISH_SCHEMA and not policies.values().any(func(row):return row.has("fee_cap")):return false
 	var restored_vehicles:Dictionary={};var restored_jobs:Dictionary={};var expected:Dictionary={};var locations:Dictionary={};var vehicle_end_day:Dictionary={};var active_vehicle:Dictionary={};var claims:Array=[];var last_workers_seen:Dictionary={};var used_source:Dictionary={};var arrival_receipts:Dictionary={}
 	var restored_corridors:Dictionary={};var pair_history:Dictionary={}
 	for n in range(1,int(raw.vehicle_serial)+1):
@@ -712,7 +750,7 @@ func restore(raw:Variant,day:int)->bool:
 		for key in ["serial","units","distance_m","progress_m","outbound_steps","return_steps","requested_day","dispatch_day","cancel_day","resolved_day","last_work_day"]:normalized[key]=int(normalized[key])
 		if not regional.is_empty():normalized["regional"]=regional
 		restored_jobs[id]=normalized
-	if claims.size()>MAX_ACTIVE or (int(raw.schema)!=REPLENISH_SCHEMA and (raw.schema==REGIONAL_SCHEMA)!=(not restored_corridors.is_empty())):return false
+	if claims.size()>MAX_ACTIVE or (int(raw.schema)<REPLENISH_SCHEMA and (raw.schema==REGIONAL_SCHEMA)!=(not restored_corridors.is_empty())):return false
 	for id in restored_vehicles:
 		var v:Dictionary=restored_vehicles[id]
 		if v.location!=locations[id] or v.active_job!=active_vehicle.get(id,""):return false

@@ -19,6 +19,7 @@ const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.g
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
 const PortableCatalog=preload("res://game/scripts/city_portable_shelter_catalog.gd")
+const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
@@ -74,7 +75,9 @@ func visual_catalog()->Dictionary:
 		if HaulCatalog.has(str(d.id)):entry["procedural_haul_endpoint"]=true
 		if RecipeVariants.has(str(d.id)):entry["procedural_recipe_variant"]=true
 		if RawWaterCatalog.has(str(d.id)):entry["procedural_raw_water_tank"]=true
-		if d.has("exterior_style"):entry["procedural_exterior"]=true
+		if str(d.id)==Winnowing.ID and owner.has_method("tile_placement_enabled") and owner.has_method("definition") and owner.tile_placement_enabled() and Winnowing.matches(owner.definition(Winnowing.ID)):
+			entry["pack_file"]=Winnowing.PACK;entry["mesh_roles"]=Winnowing.ROLES.duplicate(true);entry["state_mesh_proxy"]=true;entry["authored_winnowing_yard"]=true
+		elif d.has("exterior_style"):entry["procedural_exterior"]=true
 		if PortableCatalog.has(str(d.id)):entry["procedural_portable_shelter"]=true
 		if MasonryCatalog.has(str(d.id)):entry["procedural_masonry_workshop"]=true
 		if SnackCatalog.has(str(d.id)):entry["procedural_snack_market"]=true

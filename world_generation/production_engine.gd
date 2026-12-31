@@ -15,6 +15,8 @@ var catalog:OriginFallProductionCatalog
 var _inventory:Dictionary={}
 var _external:Dictionary={}
 var _reservations:Dictionary={}
+# Derived presentation totals only. Exact typed receipts stay authoritative.
+var _reserved_units:Dictionary={}
 var _jobs:Dictionary={}
 # Derived bounded workshop index: only stable IDs, never copied row state.
 # Jobs are append-only, so accepted starts update it; validated load rebuilds
@@ -74,12 +76,19 @@ func list_recipes(era:String="",workstation:String="")->Array[Dictionary]:return
 func recipes_for_output(id:String)->Array[Dictionary]:return catalog.recipes_for_output(id)
 func available(id:String)->int:return int(_inventory.get(id,0))
 func inventory_snapshot()->Dictionary:return _inventory.duplicate(true)
+func reserved_stock_snapshot()->Dictionary:return _reserved_units.duplicate()
 func reservation(id:String)->Dictionary:return _reservations.get(id,{}).duplicate(true)
 func job(id:String)->Dictionary:return _jobs.get(id,{}).duplicate(true)
 func active_jobs()->Array[String]:return _active.duplicate()
 func is_tick_pending()->bool:return _pending
 func has_new_job_capacity()->bool:
 	return not _pending and _jobs.size()<MAX_JOBS and _active.size()<MAX_ACTIVE and _external.size()+_reservations.size()<MAX_RECEIPTS
+
+func _adjust_reserved(req:Dictionary,direction:int)->void:
+	for id in req:
+		var amount:=int(_reserved_units.get(id,0))+direction*int(req[id])
+		if amount==0:_reserved_units.erase(id)
+		else:_reserved_units[id]=amount
 
 func _credit_fits(req:Dictionary)->bool:
 	for id in req:
@@ -169,6 +178,7 @@ func credit_external_reserved(id:String,quantity:int,external_id:String,reservat
 	if not catalog.has_resource(id) or quantity<1 or quantity>10:return _fail("Invalid raw-water quantity")
 	_external[external_id]={"resource":id,"quantity":quantity,"hour":clock}
 	_reservations[reservation_id]={"status":"reserved","requirements":{id:quantity},"hour":clock}
+	_adjust_reserved({id:quantity},1)
 	_economy_revision+=1
 	return true
 
@@ -223,6 +233,7 @@ func _reserve(requirements:Dictionary,receipt_id:String)->bool:
 		if available(id)<int(requirements[id]):return _fail("Insufficient "+id)
 	_subtract(requirements)
 	_reservations[receipt_id]={"status":"reserved","requirements":_normalized(requirements),"hour":clock}
+	_adjust_reserved(requirements,1)
 	return true
 
 func consume_reservation(receipt_id:String)->bool:
@@ -231,6 +242,7 @@ func consume_reservation(receipt_id:String)->bool:
 	return _consume(receipt_id)
 func _consume(receipt_id:String)->bool:
 	if not _reservations.has(receipt_id) or _reservations[receipt_id].status!="reserved":return _fail("Reservation unavailable")
+	_adjust_reserved(_reservations[receipt_id].requirements,-1)
 	_reservations[receipt_id].status="consumed";_economy_revision+=1;return true
 
 func release_reservation(receipt_id:String)->bool:
@@ -241,7 +253,7 @@ func _release(receipt_id:String)->bool:
 	if not _reservations.has(receipt_id) or _reservations[receipt_id].status!="reserved":return _fail("Reservation unavailable")
 	var req:Dictionary=_reservations[receipt_id].requirements
 	if not _credit_fits(req):return _fail("No room to release stock; reservation retained")
-	_add(req);_reservations[receipt_id].status="released";return true
+	_add(req);_adjust_reserved(req,-1);_reservations[receipt_id].status="released";return true
 
 ## Internal local logistics transaction. Preserve immutable typed receipt
 ## history and available inventory; atomically change reserved ownership.
@@ -278,7 +290,9 @@ func settle_regional_cargo(source_receipt:String,destination_receipt:String,loss
 	if not _receipt_capacity_available(required):return _fail("Production receipt limit reached; regional cargo retained")
 	_reservations[source_receipt].status="released"
 	if delivered>0:_reservations[destination_receipt]={"status":"reserved","requirements":{resource:delivered},"hour":clock}
-	if lost>0:_reservations[loss_receipt]={"status":"consumed","requirements":{resource:lost},"hour":clock}
+	if lost>0:
+		_reservations[loss_receipt]={"status":"consumed","requirements":{resource:lost},"hour":clock}
+		_adjust_reserved({resource:lost},-1)
 	_economy_revision+=1;return true
 
 func quote(recipe_id:String,workstation:String,techs:Array,era:String,workers:int=1,station_instance:String="")->Dictionary:
@@ -411,7 +425,7 @@ func audit()->Dictionary:
 		if j.status=="completed":
 			var r:=recipe(j.recipe_id)
 			_sum_into(expected,r.outputs,1);loss+=int(r.loss_units);completed_count+=1
-	return {"valid":_without_zero(expected)==_inventory,"expected":_without_zero(expected),"reserved":reserved,"completed_jobs":completed_count,"recipe_stock_loss_units":loss,"unit":"abstract_stock_unit"}
+	return {"valid":_without_zero(expected)==_inventory and reserved==_reserved_units,"expected":_without_zero(expected),"reserved":reserved,"completed_jobs":completed_count,"recipe_stock_loss_units":loss,"unit":"abstract_stock_unit"}
 
 func restore(s:Dictionary)->bool:
 	last_error=""
@@ -423,7 +437,7 @@ func restore(s:Dictionary)->bool:
 	# Additive resources must not be forged into an earlier catalog digest.
 	for resource_id in s.inventory:
 		if not catalog.save_resource_allowed(s.catalog_digest,resource_id):return _fail("Stock absent from saved catalog")
-	var expected:Dictionary={};var active:Array[String]=[];var locks:Dictionary={};var used_job_receipts:Dictionary={}
+	var expected:Dictionary={};var held:Dictionary={};var active:Array[String]=[];var locks:Dictionary={};var used_job_receipts:Dictionary={}
 	for id in s.external:
 		var e=s.external[id]
 		if not id is String or not _id_ok(id) or id.begins_with("production:") or s.reservations.has(id) or not e is Dictionary:return _fail("Invalid external receipt")
@@ -435,6 +449,7 @@ func restore(s:Dictionary)->bool:
 		for resource_id in r.requirements:
 			if not catalog.save_resource_allowed(s.catalog_digest,resource_id):return _fail("Reservation stock absent from saved catalog")
 		if r.status in ["reserved","consumed"]:_sum_into(expected,r.requirements,-1)
+		if r.status=="reserved":_sum_into(held,r.requirements,1)
 	var max_completion:int=int(s.clock)+(1 if s.pending else 0)
 	for id in s.jobs:
 		var j=s.jobs[id]
@@ -482,6 +497,7 @@ func restore(s:Dictionary)->bool:
 	if _without_zero(expected)!=_normalized(s.inventory):return _fail("Stock conservation failed")
 	# Atomic replacement only after all validation and typed normalization.
 	_inventory=_normalized(s.inventory);_external=s.external.duplicate(true);_reservations=s.reservations.duplicate(true);_jobs=s.jobs.duplicate(true)
+	_reserved_units=held
 	for id in _external:
 		for k in ["quantity","hour"]:_external[id][k]=int(_external[id][k])
 	for id in _reservations:

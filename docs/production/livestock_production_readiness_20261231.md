@@ -1,0 +1,13 @@
+# Selected livestock production readiness — 2026-12-31
+
+The selected managed animal's care profile now shows the exact currently implemented species-product eligibility, using the same authoritative rules that permit daily collection. It identifies actual biological blockers (adult stage, health, hunger, thirst, female requirement, incubation/pending birth, wool or egg cadence, and actual acknowledged lactation-window evidence), independently of the output catalog/era gate. It also reports whether the most recent prepared ration is complete, pen structural readiness, the actual last pen shift keeper count, and matching goods actually recorded by that pen's latest daily output row.
+
+The presentation explicitly distinguishes current individual eligibility from real historical pen outputs and from future collection. The next day's biology, ration availability, willing staffing, stockpile capacity and calendar can change. Individual credits are not archived in the existing aggregate output ledger and are not claimed. There are no grants, new resources, forecasts, medicines, or revised biological constants.
+
+The engine's original product order and conditions are retained while extracting one shared biological eligibility method, resource-specific gate and full-ration predicate used both by the original collection transaction and the read-only selected projection. No new authoritative save fields or resource receipts exist. The view examines at most one selected record, its pen and its actual supported product types, with no population/receipt scan. The existing care-selection read guard remains authoritative.
+
+Actual existing six-pen deterministic simulation verifies real milk after birth, eggs from mature healthy hens, wool cadence and earlier-era locks; real juveniles, male chickens, active incubation and incomplete finite ration block/no-ready cases; actual pen outputs are not attributed to an individual. Selected ordinary-session profile layout and read-only hash checks and the original 600-day baseline remain covered.
+
+## Transfer remains blocked
+
+Managed pen membership is acquisition-receipt scoped and offspring inherit the same receipt. Ecology validates a fixed home anchor and prohibits moving outside the existing pen; the wilderness escort route admits an unowned source and does not transport an existing animal. Historical ration/product receipts and save validators depend on the existing source assignment. A real transfer therefore requires a dedicated in-transit ownership protocol, time-indexed individual/pen assignment, physical route/keeper progress and durable reconciliation, rather than overwriting the receipt's entire lineage or teleporting an animal. Transfer is not claimed as implemented.

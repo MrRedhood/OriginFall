@@ -7,6 +7,31 @@ const Money=preload("res://game/scripts/city_citizen_money.gd")
 const Upgrades=preload("res://game/scripts/city_construction_upgrades.gd")
 var OLD:="BLD-000952"
 var NEW:="BLD-000015"
+var expected_capacity:=Vector2i(4,8)
+var expected_tiles:=Vector2i(12,10)
+const PAID_PAIRS:=[
+	["BLD-000952","BLD-000015",Vector2i(4,8),Vector2i(12,10)],
+	["BLD-000957","BLD-001307",Vector2i(4,8),Vector2i(12,10)],
+	["BLD-000951","BLD-000015",Vector2i(4,8),Vector2i(12,10)],
+	["BLD-001563","BLD-001357",Vector2i(4,5),Vector2i(7,9)],
+	["BLD-001568","BLD-001371",Vector2i(4,5),Vector2i(7,9)],
+	["BLD-001562","BLD-001379",Vector2i(4,5),Vector2i(7,9)]
+]
+# Real procedural terrain witnesses (terrain-only survey, not vegetation
+# clearance or a climatic protection promise). Full paid tests separately
+# exercise the actual construction owner and live site-clearance contract.
+const TERRAIN_WITNESSES:={
+	"BLD-000951":[895751,1110293,2], # dry Temperate Woodland, seed below
+	"BLD-001563":[162648,197752,9], # Alpine Ridges
+	"BLD-001568":[581564,719204,3], # Boreal Taiga
+	"BLD-001562":[57919,67389,7], # Patterned Tundra
+}
+class DensityWorld extends FlatWorld:
+	var soil_moisture_override:=.4
+	func sample(lat:float,lon:float,day:int=0)->Dictionary:
+		var row:Dictionary=super.sample(lat,lon,day)
+		row.soil_moisture=soil_moisture_override
+		return row
 var s
 var w
 var day:=0
@@ -49,12 +74,41 @@ func _wait_complete(id:String,days:int=30)->bool:
 	return s.construction.is_operational(id)
 func _housing()->int:
 	return s.construction.housing_capacity_in_radius(s.camp.point[0],s.camp.point[1],2000.,1024)
+func _assign_available(id:String,maximum:int)->bool:
+	var row:Dictionary=s.construction.get_instance(id);var work:Dictionary=s.construction.workforce_snapshot()
+	var requested:=mini(maximum,int(row.crew)+int(work.available))
+	if requested<1:printerr("NO REQUESTED SLOT ",id," ",work);return false
+	var result:Dictionary=s.command({"api":1,"action":"set_crew","instance_id":id,"workers":requested},day)
+	if not result.ok:printerr("CREW ",id," ",result," ",work)
+	return bool(result.ok)
+
+func _terrain_witness()->bool:
+	if not TERRAIN_WITNESSES.has(OLD):return true
+	var witness:Array=TERRAIN_WITNESSES[OLD]
+	var real:=World.new()
+	if not real.configure_virtual(20261231):return false
+	var stock:=Stock.new(s.catalog);var owner:=Owner.new()
+	if not owner.configure(real,stock,s.definitions):return false
+	var point:Array=real.from_global_meters(witness[0],witness[1])
+	# Actual unlocked technologies from the paid scenario, exact owner
+	# terrain checks; do not assert vegetation clearance on this witness.
+	var source:Dictionary=owner.assess(OLD,point[0],point[1],20,s.current_techs(),s.current_era(),90)
+	var target:Dictionary=owner.assess(NEW,point[0],point[1],20,s.current_techs(),s.current_era(),90)
+	if not source.get("ok",false) or not target.get("ok",false) or source.get("result")!="suitable" or target.get("result")!="suitable" or source.get("tiles",{})!=target.get("tiles",{}):
+		printerr("TERRAIN WITNESS BAD ",source," ",target);return false
+	var actual:Dictionary=real.sample(source.lat,source.lon,20)
+	var appropriate:bool=int(actual.biome)==int(witness[2]) and str(actual.water)=="none" and ((float(actual.temp)>5.0 and float(actual.soil_moisture)<=.5) if OLD=="BLD-000951" else float(actual.temp)<0.0)
+	if appropriate:print("CITY_DENSITY_TERRAIN_WITNESS ",JSON.stringify({"seed":20261231,"terrain_day":20,"source":OLD,"target":NEW,"x":witness[0],"z":witness[1],"biome":actual.biome,"landform":actual.landform,"temperature_c":actual.temp,"height_m":actual.height,"moisture":actual.soil_moisture,"slope_deg":source.slope_degrees,"tiles":source.tiles,"scope":"actual terrain only; no vegetation or weather immunity claim"}))
+	return appropriate
+
 func _repair()->bool:
 	if int(s.construction.get_instance(old_id).condition)==Owner.MAX_CONDITION:return true
 	var result:Dictionary=s.command({"api":1,"action":"repair","instance_id":old_id},day)
 	if not result.ok:printerr("REPAIR ",result);return false
-	if not s.command({"api":1,"action":"set_crew","instance_id":old_id,"workers":16},day).ok:return false
-	return _wait_complete(old_id,20) and int(s.construction.get_instance(old_id).condition)==Owner.MAX_CONDITION
+	if not _assign_available(old_id,16):return false
+	var done:=_wait_complete(old_id,30) and int(s.construction.get_instance(old_id).condition)==Owner.MAX_CONDITION
+	if not done:printerr("REPAIR INCOMPLETE day=",day," instance=",s.construction.get_instance(old_id)," progress=",s.construction.progress(old_id)," workforce=",s.construction.workforce_snapshot()," stock_audit=",s.production.audit())
+	return done
 func _recover_owners()->bool:
 	var p=Stock.new(s.catalog);var c=Owner.new();var m:Dictionary=JSON.parse_string(JSON.stringify(s.money.snapshot()))
 	var ps:Dictionary=JSON.parse_string(JSON.stringify(s.production.snapshot()));var cs:Dictionary=JSON.parse_string(JSON.stringify(s.construction.snapshot()))
@@ -78,26 +132,28 @@ func _capacity_oracle()->void:
 	check(p.can_redevelopment_salvage("BUILD-00000001",{},"BUILD-00000002",3) and p.commit_redevelopment_salvage("BUILD-00000001",{},"BUILD-00000002",3),"Exact empty zero-percent salvage at cap boundary")
 
 func run()->void:
-	await _exercise()
-	if failures:quit(1);return
-	OLD="BLD-000957";NEW="BLD-001307"
-	day=0;old_id="";extra_id="";new_id=""
-	await _exercise()
+	for pair in PAID_PAIRS:
+		OLD=str(pair[0]);NEW=str(pair[1]);expected_capacity=pair[2];expected_tiles=pair[3]
+		day=0;old_id="";extra_id="";new_id=""
+		await _exercise()
+		if failures:quit(1);return
 	print("CITY_DENSITY_REDEVELOPMENT_QA checks=",checks," failures=",failures)
 	quit(1 if failures else 0)
 
 func _exercise()->void:
 	var starting_checks:=checks
 	root.size=Vector2i(960,600)
-	w=FlatWorld.new();s=Session.new()
+	w=DensityWorld.new();s=Session.new()
 	if not _need(w.configure_virtual(20261231) and s.configure(w),"Actual independent V2 city owner"):quit(1);return
 	s.construction.require_site_clearance(_clear)
 	var center:Array=w.from_global_meters(750000,750000)
 	if not _need(s.found_camp(center[0],center[1]),"Actual 30 original citizens"):quit(1);return
 	var source:Dictionary=s.construction.definition(OLD);var target:Dictionary=s.construction.definition(NEW)
-	check(source.capacity==4 and target.capacity==8 and source.site_width_m==target.site_width_m and source.site_depth_m==target.site_depth_m and source.site_width_m==12.0 and source.site_depth_m==10.0,"Exact authored capacities and same reserved 12x10 envelope")
-	check(s.construction.density_redevelopment_target(OLD)==NEW and s.construction.density_redevelopment_target("BLD-000951").is_empty() and s.construction.density_redevelopment_target(NEW).is_empty(),"Only explicit authored source allowlist; no arbitrary equal-footprint house or reverse upgrade")
-	check(s.construction.tile_footprint(OLD,90)==Vector2i(10,12) and s.construction.tile_footprint(OLD,90)==s.construction.tile_footprint(NEW,90),"Real rotated 1m tile footprint remains identical")
+	check(int(source.capacity)==expected_capacity.x and int(target.capacity)==expected_capacity.y and Owner.ERA_ORDER.find(target.era)>Owner.ERA_ORDER.find(source.era) and s.construction.tile_footprint(OLD,0)==expected_tiles and s.construction.tile_footprint(NEW,0)==expected_tiles,"Exact authored capacities, later era, same reserved tile envelope")
+	check(s.construction.density_redevelopment_target(OLD)==NEW and s.construction.density_redevelopment_target("BLD-001302").is_empty() and s.construction.density_redevelopment_target(NEW).is_empty(),"Only explicit authored source allowlist; no arbitrary equal-footprint house or reverse upgrade")
+	for orientation in [0,90,180,270]:
+		var dims:=Vector2i(expected_tiles.y,expected_tiles.x) if orientation in [90,270] else expected_tiles
+		check(s.construction.tile_footprint(OLD,orientation)==dims and s.construction.tile_footprint(NEW,orientation)==dims,"Real identical reserved 1m tile footprint at cardinal rotation "+str(orientation))
 	if not _need(_supply(s.construction.definition("BLD-000003"),8,"early-homes") and _supply(source,1,"old-home") and s.production.credit_external("hazelnut",12000,"fixture:density:food") and s.production.credit_external("rainwater",12000,"fixture:density:drink"),"Explicit finite QA materials/rations; no production authority bypass for construction"):quit(1);return
 	var tents:Array=[]
 	for i in 7:
@@ -110,16 +166,19 @@ func _exercise()->void:
 	if not _need(_to_day(20),"Actual completed daily simulation to Bronze milestone"):quit(1);return
 	print("DENSITY PREP day=",day," era=",s.current_era()," beds=",_housing()," living=",s.living_population()," funds=",s.money.public_balance," source_gate=",s.research.gates.get(OLD)," target_gate=",s.research.gates.get(NEW))
 	if not _need(s.current_era()=="Bronze Age" and _housing()==28 and s.living_population()==30 and _buy(str(s.research.gates.get(OLD,""))),"Actual other-housing completion, bronze rank, ordered source entitlement"):quit(1);return
-	if not _need(s.money.public_balance>=Money.building_price(source),"Paid source can be funded by actual public tax revenue"):quit(1);return
+	while s.money.public_balance<Money.building_price(source) and day<50:
+		if not _one_day():quit(1);return
+	if not _need(s.money.public_balance>=Money.building_price(source),"Paid source funded by actual public tax revenue, not injected money"):quit(1);return
 	var placed:=place(s,OLD,750045,750080,90)
 	if not _need(placed.ok,"Ordinary paid original shelter plan: "+str(placed.get("reason",""))):quit(1);return
 	old_id=str(placed.instance.id)
 	check(placed.origincoin_paid==Money.building_price(source),"Actual full source fee charged")
-	if not _need(s.command({"api":1,"action":"set_crew","instance_id":old_id,"workers":16},day).ok and _wait_complete(old_id,40),"Actual paid old-building stages completed"):quit(1);return
+	if not _need(_assign_available(old_id,16) and _wait_complete(old_id,90),"Actual paid old-building stages completed"):quit(1);return
 	var before:=_full_state()
 	var locked:Dictionary=s.density_redevelopment_quote(old_id,day)
-	check(not locked.ok and _full_state()==before,"Unresearched Bronze target refuses before changing source or money")
+	check(not locked.ok and _full_state()==before,"Unresearched later-era target refuses before changing source or money")
 	if not _need(_buy(str(s.research.gates.get(NEW,""))) and _buy("demolition_salvage"),"Actual target and 20% salvage research purchases"):quit(1);return
+	if TERRAIN_WITNESSES.has(OLD) and not _need(_terrain_witness(),"Real seed-identified biome terrain remains suitable for both authored reservations; no vegetation or immunity inference"):quit(1);return
 	before=_full_state()
 	var inadequate:Dictionary=s.density_redevelopment_quote(old_id,day)
 	check(not inadequate.ok and str(inadequate.reason).contains("28 of 30") and _full_state()==before,"Insufficient other shelter rejects despite occupied source")
@@ -127,8 +186,11 @@ func _exercise()->void:
 	var spare:=place(s,"BLD-000003",750130,750100)
 	if not _need(spare.ok,"Ordinary paid spare home plan"):quit(1);return
 	extra_id=str(spare.instance.id)
-	if not _need(s.command({"api":1,"action":"set_crew","instance_id":extra_id,"workers":8},day).ok and _wait_complete(extra_id,15),"Complete spare home with actual labor"):quit(1);return
-	check(_housing()==36 and s.living_population()==30,"Enough other operational beds before work")
+	if not _need(_assign_available(extra_id,8) and _wait_complete(extra_id,15),"Complete spare home with actual labor"):quit(1);return
+	check(_housing()==32+expected_capacity.x and s.living_population()==30,"Enough other operational beds before work")
+	while s.money.public_balance<Money.building_price(target) and day<140:
+		if not _one_day():quit(1);return
+	if not _need(s.money.public_balance>=Money.building_price(target),"Replacement full ordinary price funded by actual earned taxes"):quit(1);return
 	before=_full_state();check(not s.density_redevelopment_quote(old_id,day).ok and _full_state()==before,"Worn original cannot be removed; full repair required")
 	for res in source.maintenance:
 		check(s.production.credit_external(res,source.maintenance[res],"fixture:density:repair:"+str(res)),"Explicit existing repair material supply")
@@ -164,6 +226,9 @@ func _exercise()->void:
 	w.conditional=true
 	check(not _submit(q).ok and _full_state()==before,"Changed hazardous soil rejects stale confirmed token without demolition")
 	w.conditional=false
+	w.soil_moisture_override=.95
+	check(not s.density_redevelopment_quote(old_id,day).ok and not _submit(q).ok and _full_state()==before,"Saturated unsuitable ground never bypasses actual drained/dry target rule")
+	w.soil_moisture_override=.4
 	check(not place(s,NEW,750045,750080,90).ok and _full_state()==before,"Ordinary placement cannot overlap source; no payment")
 	# Defensive corruption fixture: an impossible overlapping neighbor is
 	# injected only into the local owner index, never a player-valid record.
@@ -226,7 +291,7 @@ func _exercise()->void:
 	var gone:Dictionary=s.construction.get_instance(old_id);var next:Dictionary=s.construction.get_instance(new_id)
 	check(gone.status=="cancelled" and gone.has("demolition") and gone.demolition.resources==q.demolition_quote.resources and gone.definition_id==OLD and gone.stage_index==old.stage_index and gone.tiles==old.tiles and gone.repair_log==old.repair_log,"Preserved original completed historic identity/stages/repair ledger")
 	check(next.definition_id==NEW and next.tiles==old.tiles and next.orientation_deg==old.orientation_deg and next.status=="planned" and next.stage_index==0 and next.stage_labor==0,"New ordinary zero-progress identity on exact site")
-	check(s.construction.instance_count(true)==old_count+1 and _housing()==old_housing-4 and not s.construction.is_operational(new_id),"No instant beds or duplicate physical buildings")
+	check(s.construction.instance_count(true)==old_count+1 and _housing()==old_housing-expected_capacity.x and not s.construction.is_operational(new_id),"No instant beds or duplicate physical buildings")
 	for rid in old_paid:check(s.production.reservation(rid)==old_paid[rid],"Exact historical paid receipt unchanged "+rid)
 	var expected:=old_stock.duplicate(true)
 	for res in q.demolition_quote.resources:expected[res]=int(expected.get(res,0))+int(q.demolition_quote.resources[res])
@@ -248,9 +313,9 @@ func _exercise()->void:
 	var reject_money=Money.new(w,s.construction)
 	check(not reject_money.restore(wrong_money,day,s.survival,s.careers,s.safety,s.snack_market,s.haul),"Forged replacement fee receipt rejected")
 	# Standard construction still needs actual willing workers and elapsed days.
-	check(s.command({"api":1,"action":"set_crew","instance_id":new_id,"workers":16},day).ok,"Actual ordinary construction crew for replacement")
-	if not _need(_wait_complete(new_id,40),"Actual multi-stage construction completes new residence"):print(s.construction.get_instance(new_id));quit(1);return
-	check(_housing()==old_housing+4 and s.living_population()==30 and s.production.audit().valid and s.money.audit().valid,"Only elapsed complete construction raises capacity by four and conserves all owners")
+	check(_assign_available(new_id,16),"Actual ordinary construction crew for replacement, respecting available requested positions")
+	if not _need(_wait_complete(new_id,90),"Actual multi-stage construction completes new residence"):print(s.construction.get_instance(new_id));quit(1);return
+	check(_housing()==old_housing+expected_capacity.y-expected_capacity.x and s.living_population()==30 and s.production.audit().valid and s.money.audit().valid,"Only elapsed complete construction raises capacity by exact authored difference and conserves all owners")
 	check(_recover_owners(),"Exact JSON owner restoration after actual new-house completion")
 	if OLD=="BLD-000952":_capacity_oracle()
 	print("CITY_DENSITY_PAIR_RESULT pair_checks=",checks-starting_checks," failures=",failures," pair=",OLD,"->",NEW," day=",day," beds_before=",old_housing," beds_after=",_housing()," paid=",q.origincoin_price," refund=",JSON.stringify(q.demolition_quote.resources)," hash=",_full_state())

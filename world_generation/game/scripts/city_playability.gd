@@ -6,6 +6,7 @@ extends RefCounted
 const PLAYABLE:="playable"
 const REFERENCE:="reference_only"
 const PaidKiln=preload("res://game/scripts/city_paid_kiln.gd")
+const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const Civic=preload("res://game/scripts/city_civic_variant_catalog.gd")
 const Care=preload("res://game/scripts/city_civic_services.gd")
@@ -41,7 +42,8 @@ const DIRECT_METHODS:=[
 ## producer, except for the existing water-delivery implementation of felt.
 static func executable_recipes(d:Dictionary,catalog,owner)->Array[String]:
 	var out:Array[String]=[]
-	if catalog==null or not catalog.valid or d.get("role")=="exterior":return out
+	if catalog==null or not catalog.valid:return out
+	if d.get("role")=="exterior" and not (owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled() and Winnowing.matches(d)):return out
 	var id:=str(d.get("id",""))
 	var blockers:Array=d.get("operation_blockers",[])
 	for recipe in Industry.recipes(id,catalog):
@@ -93,7 +95,7 @@ static func building(d:Dictionary,catalog,owner=null)->Dictionary:
 		if Haul.has(id):effects.append("local_cargo_transfer")
 		if Care.SPECS.has(id):effects.append("supportive_care")
 		if Civic.is_leisure(id) and (id!=Civic.BASE_MEETING or (owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled())):effects.append("communal_leisure")
-		if Hygiene.is_service(id):effects.append("staffed_hygiene")
+		if Hygiene.is_service(id) and (id!=Hygiene.LATRINE or (owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled())):effects.append("staffed_hygiene")
 		if SCHOOL_TIERS.has(id):effects.append("education")
 		if INSTITUTES.has(id):effects.append("research_speed_bonus")
 		if Plots.is_farm(id):effects.append("seasonal_cultivation")

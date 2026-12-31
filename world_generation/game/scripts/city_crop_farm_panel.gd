@@ -12,6 +12,13 @@ var result_label:Label
 var sow_button:Button
 var harvest_button:Button
 var auto_harvest_button:Button
+var auto_sow_button:Button
+var stop_auto_sow_button:Button
+var seed_reserve:SpinBox
+var rotation_picker:OptionButton
+var _rotation_choice:=""
+var auto_sow_details:Label
+var _auto_sow_key:Array=[]
 var fields:Array=[]
 var crops:Array=[]
 var selected_field:=""
@@ -19,7 +26,7 @@ var selected_crop:=""
 var panel_ready:=false
 
 func bind(view_provider:Callable,command_dispatch:Callable)->void:
-	provider=view_provider;dispatch=command_dispatch
+	provider=view_provider;dispatch=command_dispatch;_auto_sow_key=[]
 	if field_choices==null:_build_ui()
 	refresh()
 
@@ -43,6 +50,16 @@ func _build_ui()->void:
 	harvest_button=Button.new();harvest_button.custom_minimum_size.y=44;harvest_button.text="Order harvest";harvest_button.pressed.connect(func():_act({"api":1,"action":"farm_harvest","instance_id":selected_field}));add_child(harvest_button)
 	auto_harvest_button=Button.new();auto_harvest_button.custom_minimum_size.y=48;auto_harvest_button.toggle_mode=true
 	auto_harvest_button.toggled.connect(func(enabled):_act({"api":1,"action":"farm_auto_harvest","instance_id":selected_field,"enabled":enabled}));add_child(auto_harvest_button)
+	_label("Auto-sowing • chosen crop and retained seeds")
+	seed_reserve=SpinBox.new();seed_reserve.name="AutoSowSeedReserve";seed_reserve.min_value=0;seed_reserve.max_value=1000000000;seed_reserve.step=1;seed_reserve.prefix="Keep ";seed_reserve.custom_minimum_size.y=48;seed_reserve.size_flags_horizontal=Control.SIZE_EXPAND_FILL;add_child(seed_reserve)
+	_label("Optional rotation crop • same seed floor per crop")
+	rotation_picker=_picker();rotation_picker.name="FarmRotationCrop";rotation_picker.custom_minimum_size.y=48;rotation_picker.clip_text=true
+	rotation_picker.item_selected.connect(func(_i):_rotation_choice=str(rotation_picker.get_selected_metadata()))
+	auto_sow_button=Button.new();auto_sow_button.name="FarmAutoSow";auto_sow_button.custom_minimum_size.y=48;auto_sow_button.text="Enable / update auto-sowing"
+	auto_sow_button.pressed.connect(_save_auto_sow);add_child(auto_sow_button)
+	stop_auto_sow_button=Button.new();stop_auto_sow_button.name="FarmStopAutoSow";stop_auto_sow_button.custom_minimum_size.y=48;stop_auto_sow_button.text="Stop future sowing"
+	stop_auto_sow_button.pressed.connect(func():_act({"api":1,"action":"farm_auto_sow","instance_id":selected_field,"enabled":false}));add_child(stop_auto_sow_button)
+	auto_sow_details=_label("")
 	result_label=_label("")
 func refresh()->void:
 	if field_choices==null:return
@@ -61,13 +78,25 @@ func refresh()->void:
 func _select_field(index:int)->void:
 	crop_choices.clear();crops=[]
 	if index<0 or index>=fields.size():
-		selected_field="";details.text="No field selected. Open Build → Food and choose a general, paddy or specialist farm.";crop_choices.add_item("No available crop");crop_choices.disabled=true;_select_crop(-1);harvest_button.disabled=true;auto_harvest_button.disabled=true;auto_harvest_button.set_pressed_no_signal(false);auto_harvest_button.text="Auto-harvest: OFF";return
+		selected_field="";details.text="No field selected. Open Build → Food and choose a general, paddy or specialist farm.";crop_choices.add_item("No available crop");crop_choices.disabled=true;_select_crop(-1);harvest_button.disabled=true;auto_harvest_button.disabled=true;auto_harvest_button.set_pressed_no_signal(false);auto_harvest_button.text="Auto-harvest: OFF";auto_sow_button.disabled=true;stop_auto_sow_button.disabled=true;seed_reserve.editable=false;rotation_picker.disabled=true;auto_sow_details.text="";return
 	var field:Dictionary=fields[index];selected_field=str(field.id)
 	var cycle:Dictionary=field.get("cycle",{})
 	auto_harvest_button.set_pressed_no_signal(bool(field.get("auto_harvest",false)))
 	auto_harvest_button.text="Auto-harvest: ON" if auto_harvest_button.button_pressed else "Auto-harvest: OFF"
 	auto_harvest_button.disabled=not panel_ready or (not auto_harvest_button.button_pressed and not bool(field.get("auto_harvest_can_enable",false)))
-	auto_harvest_button.tooltip_text="Orders mature crops in their harvest season when workforce is available. Sowing remains manual."
+	auto_harvest_button.tooltip_text="Orders mature crops in their harvest season when workforce is available. Auto-sowing is a separate optional policy."
+	var rule:Dictionary=field.get("auto_sow",{})
+	var key:Array=[selected_field,rule.get("crop",""),rule.get("alternate",""),rule.get("retain",0),not rule.is_empty()]
+	if key!=_auto_sow_key:
+		_auto_sow_key=key.duplicate(true)
+		seed_reserve.value=int(rule.get("retain",0))
+		_rotation_choice=str(rule.get("alternate",""))
+		if not rule.is_empty():selected_crop=str(rule.crop)
+	stop_auto_sow_button.disabled=not panel_ready or not bool(field.get("auto_sow_can_disable",false))
+	auto_sow_details.text="Off. Explicitly select a crop; by default sowing is manual."
+	if not rule.is_empty():
+		auto_sow_details.text="Auto-sowing: %s · keep %d seed units.\n%s."%[str(rule.crop).replace("_"," ").capitalize(),int(rule.retain),str(rule.get("reason","Waiting for eligible field and willing farmer"))]
+		if rule.has("alternate"):auto_sow_details.text+="\nRotation: %s / %s · next: %s. Switch only after completed harvest."%[str(rule.crop).replace("_"," ").capitalize(),str(rule.alternate).replace("_"," ").capitalize(),str(rule.get("next_crop_name",rule.crop))]
 	details.text="%s • %d × %d tiles (%d m²) • %s"%[str(field.name),int(field.width),int(field.depth),int(field.area),"Operational" if field.operational else "Construction or repair needed"]
 	if not cycle.is_empty():
 		details.text+="\n%s · %s"%[str(cycle.name),str(cycle.status).replace("_"," ").capitalize()]
@@ -98,7 +127,7 @@ func _select_field(index:int)->void:
 	crop_choices.select(selection);_select_crop(selection)
 func _select_crop(index:int)->void:
 	if index<0 or index>=crops.size():
-		selected_crop="";sow_button.disabled=true;crop_details.text="";return
+		selected_crop="";sow_button.disabled=true;auto_sow_button.disabled=true;seed_reserve.editable=false;rotation_picker.disabled=true;crop_details.text="";return
 	var crop:Dictionary=crops[index];selected_crop=str(crop.id)
 	crop_details.text="%d owned %s units committed • %d suitable growth days\nSow: %s · Harvest: %s\nExpected raw harvest: %d %s"%[int(crop.seed_units),str(crop.get("input_name","planting stock")),int(crop.growth_days),str(crop.sow_seasons),str(crop.harvest_seasons),int(crop.harvest_units),str(crop.output_name)]
 	crop_details.text+="\nOwned planting stock: %d; missing: %d"%[int(crop.get("seed_stock",0)),maxi(0,int(crop.seed_units)-int(crop.get("seed_stock",0)))]
@@ -107,11 +136,31 @@ func _select_crop(index:int)->void:
 	if not reason.is_empty():crop_details.text+="\n"+reason
 	sow_button.text="Order sowing • %d units"%int(crop.seed_units)
 	sow_button.disabled=not panel_ready or not bool(crop.get("sow_ready",false))
+	var field:Dictionary=fields[field_choices.selected] if field_choices.selected>=0 and field_choices.selected<fields.size() else {}
+	auto_sow_button.disabled=not panel_ready or not bool(field.get("auto_sow_can_enable",false)) or not bool(crop.get("auto_sow_allowed",false))
+	seed_reserve.editable=not auto_sow_button.disabled
+	rotation_picker.clear();rotation_picker.add_item("No rotation");rotation_picker.set_item_metadata(0,"")
+	var selected:=0
+	for candidate in crops:
+		if candidate.id==selected_crop or not bool(candidate.get("auto_sow_allowed",false)):continue
+		rotation_picker.add_item(str(candidate.name));rotation_picker.set_item_metadata(rotation_picker.item_count-1,str(candidate.id))
+		if candidate.id==_rotation_choice:selected=rotation_picker.item_count-1
+	rotation_picker.select(selected)
+	_rotation_choice=str(rotation_picker.get_selected_metadata())
+	rotation_picker.disabled=auto_sow_button.disabled or rotation_picker.item_count<=1
+
+func _save_auto_sow()->void:
+	if auto_sow_button.disabled:return
+	var cmd:Dictionary={"api":1,"action":"farm_auto_sow","instance_id":selected_field,"enabled":true,"crop_id":selected_crop,"retain_units":int(seed_reserve.value)}
+	if not _rotation_choice.is_empty():cmd["alternate_crop_id"]=_rotation_choice
+	_act(cmd)
+
 func _act(cmd:Dictionary)->void:
 	if not panel_ready or not dispatch.is_valid() or selected_field.is_empty():return
 	if cmd.action=="farm_sow" and (sow_button.disabled or selected_crop.is_empty()):return
 	if cmd.action=="farm_harvest" and harvest_button.disabled:return
 	if cmd.action=="farm_auto_harvest" and auto_harvest_button.disabled:return
+	if cmd.action=="farm_auto_sow" and (auto_sow_button.disabled if bool(cmd.enabled) else stop_auto_sow_button.disabled):return
 	var result:Variant=dispatch.call(cmd)
 	result_label.text=str(result.get("reason","Field action returned no result")) if result is Dictionary else "Field action unavailable"
 	refresh()

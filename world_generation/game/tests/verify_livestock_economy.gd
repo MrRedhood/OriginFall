@@ -8,6 +8,10 @@ const Session=preload("res://game/scripts/independent_session.gd")
 const Regions=preload("res://game/scripts/virtual_region_state.gd")
 const Coordinates=preload("res://game/scripts/virtual_world_coordinates.gd")
 const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
+const Profiles=preload("res://game/scripts/asset_profiles.gd")
+const AnimalProfilePanel=preload("res://game/scripts/asset_profile_panel.gd")
+const Preview=preload("res://planet_preview.gd")
+const LivingView=preload("res://game/scripts/living_world.gd")
 const TECHS:=["wood.basic"]
 const KEEPERS:=["keeper-1","keeper-2","keeper-3","keeper-4","keeper-5","keeper-6"]
 class LifetimeFixture:
@@ -125,6 +129,9 @@ func _full_save_fixture(w,position:Dictionary,source:Dictionary)->void:
 	check(owner.structurally_ready(b.id),"Full-save pen completed")
 	b=owner.get_instance(b.id)
 	check(e.admit_managed(source.receipt,source.model,b.lat,b.lon,1,0,b).size()==1,"Real seeded receipt assigned in complete session")
+	var captured:String=e.husbandry.members[b.id].keys()[0]
+	var unprepared:=Profiles.managed_livestock_observed(e,owner,null,captured)
+	check(unprepared.get("Managed enclosure","").contains(b.id) and unprepared.get("Assigned food / water","").contains("No assigned ration"),"New actual managed animal correctly shows no assigned ration before preparation")
 	check(p.credit_external("barley",100,"fixture:full-livestock:feed") and p.credit_external("river_freshwater",100,"fixture:full-livestock:water"),"Explicit finite full-save animal fixture supplies")
 	check(e.husbandry.prepare(target,e,owner,p,["fixture-keeper"],"Neolithic"),"Actual finite livestock provisioning at full save day")
 	target+=1
@@ -418,6 +425,10 @@ func _staples_fixture(w,base:Dictionary,day:int)->void:
 			if int(a.food_assigned)>int(b.food_assigned):witness=id
 	check(normal_paid==before_barley-normal.stock.available("barley") and protected_paid==0,"Actual stock savings agree with dated supply receipts")
 	check(not witness.is_empty() and normal.life.entities==protected.life.entities and normal.life.husbandry.assignments==protected.life.husbandry.assignments,"No free feed or identity changes; a real animal receives fewer feed units")
+	if not witness.is_empty():
+		var animal:Dictionary=protected.life.entities[witness]
+		var readiness:Dictionary=protected.life.husbandry.production_readiness(animal,protected.life,protected.owner,protected.stock,"Neolithic",day)
+		check(readiness.ration_recorded and not readiness.ration_ready,"Actual short feed assignment visible as incomplete production support")
 	var replay:=_copy_state(w,protected)
 	for fixture in [normal,protected,replay]:
 		while int(fixture.life.tick)/Life.DAY_TICKS<day+1:fixture.life.advance_days(day+1,7 if fixture==replay else 128)
@@ -628,6 +639,37 @@ func _keeper_full_session()->void:
 		var result:Dictionary=replacement.advance(next,1)
 		if not result.ok:check(false,"Actual one-unit keeper replay "+str(result));return
 	check(replacement.synchronized(next) and replay.ecology.state_hash()==next_hash and _json(replacement.production.snapshot())==_json(next_save.production),"Real ordinary named shift, supplies and ecology replay identically at one-unit budget")
+	# Real selected animal and completed named keeper day in an ordinary
+	# session. Dispatch method is the exact one invoked on animal ray taps.
+	var actor_id:String=replay.ecology.husbandry.members[pen].keys()[0]
+	var actor:Dictionary=replay.ecology.entities[actor_id]
+	var ration:Dictionary=replay.ecology.husbandry.pens[pen].rations[actor_id]
+	var before_inspect:Dictionary=replacement.production.snapshot()
+	var scene:=Preview.new();var local:=LivingView.new()
+	scene.world=w;scene.workshop=replacement;scene.living=local
+	local.world=w;local.ecology=replay.ecology;local.plants=replay.ecology.plants;local.ready_for_life=true
+	var care:Dictionary=scene._selected_managed_livestock_observed(actor_id)
+	check(care.get("Managed enclosure","")==str(replacement.construction.definition(record.definition_id).name)+" · "+pen and care.get("Managed life stage","")==str(actor.life_stage).capitalize(),"Actual selected managed record shows exact pen and life stage")
+	check(care.get("Care ledger","")=="Last prepared day %d, for game day %d"%[next,next+1],"Care label distinguishes preparation day from applicable day")
+	check(care.get("Assigned food (game units)","")=="%d / %d needed · %d remaining · %d local forage"%[int(ration.food_assigned),int(ration.food_need),int(ration.food_left),int(ration.grazed)] and care.get("Assigned water (game units)","")=="%d / %d needed · %d remaining"%[int(ration.water_assigned),int(ration.water_need),int(ration.water_left)],"Individual displayed ration equals exact selected owner row, not aggregate")
+	var keeper_name:String=replacement.survival.resident_profile(chosen).display_name
+	check(care.get("Last allocated pen shift","").contains(keeper_name) and care.get("Last allocated pen shift","").contains("pen-wide"),"Actual named shift visible without falsely assigning individual caretaker")
+	check(care.has("Production readiness (not a forecast)") and care.get("Production support","").contains("Next shift and biology may change") and care.get("Last matching pen products","").contains("not individual credits"),"Selected card separates current readiness, real support and actual pen-only product receipts")
+
+	check(scene._selected_managed_livestock_observed("W:unowned-absent").is_empty(),"Absent/wild actor does not obtain managed status")
+	local.focus_job=Thread.new()
+	var blocked:=scene._selected_managed_livestock_observed(actor_id)
+	check(blocked.has("Care details") and not blocked.has("Managed enclosure"),"Unsafe focus window does not read mutable owner details")
+	local.focus_job=null
+	var profiles:=Profiles.new(replacement.catalog)
+	var profile:Dictionary=profiles.inspect(actor.model_id,actor_id,care)
+	var animal_panel:=AnimalProfilePanel.new();root.add_child(animal_panel)
+	check(animal_panel.open_profile(profile) and animal_panel.body.scroll_active and animal_panel.body.text.begins_with("Managed enclosure"),"Actual scrollable asset card places actionable care before catalog description")
+	check(animal_panel.body.text.count("Assigned food (game units)")==1 and animal_panel.body.text.contains(keeper_name),"No duplicate care section or accidental name loss")
+	check(animal_panel.body.text.count("Production readiness (not a forecast)")==1 and animal_panel.body.text.find("Production readiness")<animal_panel.body.text.find("Category"),"Actual readiness placed once before static catalog on scroll card")
+	animal_panel.queue_free();await process_frame
+	check(replay.ecology.state_hash()==next_hash and replacement.production.snapshot()==before_inspect,"Inspection, busy denial and actual profile rendering are read-only")
+	scene.living=null;local.free();scene.free()
 	print("LIVESTOCK_KEEPER_SESSION_EVIDENCE ",JSON.stringify({"day":next,"pen":pen,"preferred":chosen,"actual":actual,"population":replacement.survival.living_count(),"stock_valid":replacement.production.audit().valid,"state_sha256":next_hash}))
 	s.close_site_clearance();replacement.close_site_clearance()
 
@@ -691,6 +733,13 @@ func _continue_incubation(w,base:Dictionary,pen:String,parent_id:String,day:int)
 	var event:="animal_birth:"+parent_id+":"+str(int(parent.lifecycle.birth_serial))+":"+str(due)
 	var stock:Dictionary=branch.stock.snapshot()
 	var count_before:int=life.husbandry.count(pen)
+	var profile_before:String=life.state_hash()
+	var observed:=Profiles.managed_livestock_observed(life,branch.owner,null,parent_id)
+	check(observed.get("Actual reproduction status","")=="Incubating · due game day %d"%due and life.state_hash()==profile_before,"Actual ongoing incubation and due day shown without mutating lifecycle")
+	var readiness:Dictionary=life.husbandry.production_readiness(parent,life,branch.owner,branch.stock,"Neolithic",day)
+	var egg_rows:Array=readiness.goods.filter(func(row):return row.id=="chicken_egg")
+	check(not egg_rows.is_empty() and not egg_rows[0].biological_ready and str(egg_rows[0].biological_blocker).contains("incubation"),"Actual incubating hen cannot yield food eggs in selection readiness")
+
 	check(life.husbandry.set_breeding_target(branch.owner.get_instance(pen),0),"Pause new breeding during actual incubation")
 	var input:Dictionary=life._life_input(parent)
 	check(not bool(input.conception_allowed) and bool(input.breeding_allowed) and parent.lifecycle.gestation==gestation and branch.stock.snapshot()==stock,"Conception target does not change gestation, wellbeing gate or finite stock")
@@ -794,6 +843,9 @@ func run()->void:
 	var first_milk_day:=-1
 	var poultry_max:=0
 	var capacity_ok:=true
+	var production_witnesses:Dictionary={}
+	var juvenile_witness:=false
+	var male_egg_witness:=false
 	var start_time:=Time.get_ticks_usec()
 	for day in range(arrival+1,arrival+601):
 		if day==arrival+50:
@@ -813,6 +865,25 @@ func run()->void:
 				check(policy_branch.life.husbandry.count(poultry_pen)==2 and policy_branch.stock.audit().valid,"Paused new breeding preserves original actual poultry pair and owned stock")
 				_continue_incubation(w,base,poultry_pen,animal_id,day)
 				policy_exercised=true;policy_branch={};break
+		# Observe actual production readiness without editing any actor state.
+		# Collect first mature day evidence from each real output and one
+		# genuine juvenile; no invented ages, pregnancy or stock credits.
+		if production_witnesses.size()<3 or not juvenile_witness or not male_egg_witness:
+			for actor in e.entities.values():
+				if not actor.alive or e.husbandry.pen_for(actor.owner).is_empty():continue
+				var readiness:Dictionary=e.husbandry.production_readiness(actor,e,c,p,"Neolithic",day)
+				if not juvenile_witness and actor.life_stage=="juvenile":
+					check(readiness.condition_blocker=="Adult life stage required" and readiness.goods.all(func(row):return not row.biological_ready),"Actual juvenile selected readiness excludes adult output")
+					juvenile_witness=true
+				for item in readiness.goods:
+					if item.id=="chicken_egg" and actor.sex=="male" and not male_egg_witness and readiness.condition_blocker.is_empty():
+						check(not item.biological_ready and item.biological_blocker=="Female adult required","Actual well male chicken cannot supply food eggs");male_egg_witness=true
+					if item.id not in ["cow_milk","chicken_egg","sheep_wool"] or production_witnesses.has(item.id) or not item.biological_ready or not readiness.last_pen_products.has(item.id):continue
+					check(item.era_allowed and item.id in e.husbandry._goods(actor,e,day) and int(readiness.last_pen_products[item.id])>0,"Actual owned pen product receipt and matching individual biological readiness · "+str(item.id))
+					var earlier:Dictionary=e.husbandry.production_readiness(actor,e,c,p,"Stone Age",day)
+					var locked:Array=earlier.goods.filter(func(row):return row.id==item.id)
+					check(not locked.is_empty() and locked[0].biological_ready and not locked[0].era_allowed,"Exact earlier-era stock gate stays separate from biological readiness · "+str(item.id))
+					production_witnesses[item.id]={"day":day,"pen_units":readiness.last_pen_products[item.id],"actor":actor.id}
 		births=int(e.event_counts.births)
 		if first_milk_day<0 and p.available("cow_milk")>0:first_milk_day=day
 		poultry_max=maxi(poultry_max,int(e.pasture_count(c.get_instance(plots["PBL-000099"]))))
@@ -823,6 +894,9 @@ func run()->void:
 			check(e.state_hash()==peer.life.state_hash() and p.snapshot()==peer.stock.snapshot(),"Deterministic 64-vs-7 work budget replay · day "+str(day))
 			peer=_copy_state(w,peer)
 	check(policy_exercised,"Deterministic real fixture exercised both paused conception and existing incubation")
+	check(production_witnesses.size()==3 and juvenile_witness and male_egg_witness,"All actual milk, egg, wool, juvenile and male readiness witnesses observed")
+	print("LIVESTOCK_PRODUCTION_READINESS_EVIDENCE ",JSON.stringify({"products":production_witnesses,"juvenile":juvenile_witness,"male_egg":male_egg_witness}))
+
 	check(capacity_ok,"No pen exceeds its capacity through births or catch-up")
 	check(poultry_max==5,"Ten-by-ten poultry plot reaches, but does not exceed, five-animal capacity")
 	check(first_milk_day>=arrival+283,"No milk before actual cattle gestation and calving")

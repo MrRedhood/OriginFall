@@ -23,6 +23,18 @@ var _last_duty:Dictionary={}
 var _cases:Dictionary={}
 var _prevented:Dictionary={}
 
+# Derived, bounded indexes. No new authoritative incident rows or save fields.
+# Oldest unresolved case is selected by numeric day; separate resource ranks
+# preserve the original insertion order of the HUD's missing-stock map.
+const RECENT_REPORT_DAYS:=64
+var _open_case_keys:Array=[]
+var _open_by_resource:Dictionary={}
+var _open_rank:Dictionary={}
+var _missing_totals:Dictionary={}
+var _recovery_by_day:Dictionary={}
+var _next_case_rank:=0
+var _recent_key_compatible:=true
+
 func _init(world,production,construction,camp)->void:
 	_world=world;_stock=production;_owner=construction;_camp=camp
 	if camp!=null:
@@ -46,6 +58,11 @@ func _recovery(staff:Array)->int:
 func staff_count()->int:return _staff.size()
 func staff_assignments()->Array:return _staff.duplicate(true)
 func last_profession(entity_id:String)->String:return str(_last_duty.get(entity_id,{}).get("profession",""))
+func last_profession_record(entity_id:String,through_day:int)->Dictionary:
+	var record:Dictionary=_last_duty.get(entity_id,{})
+	var day:=int(record.get("day",-1));var name:=str(record.get("profession",""))
+	return {"name":name,"day":day} if not name.is_empty() and day>=0 and day<=through_day else {}
+
 func expected_external_ids()->Array:return []
 func expected_reservation_ids()->Dictionary:
 	var out:Dictionary={}
@@ -91,6 +108,39 @@ func staff_plan(techs:Array,era:String,workforce_residents:Array,workers_already
 		out.append({"entity_id":id,"name":_people[id],"role":seat.role,"profession":PROFS[seat.role],"station":seat.station})
 	return out
 
+func _index_case(key:Variant,row:Dictionary)->void:
+	var rank:=_next_case_rank;_next_case_rank+=1
+	if not key is String:_recent_key_compatible=false
+	if int(row.recovered_day)>0:
+		_recovery_by_day[int(row.recovered_day)]=key
+		return
+	_open_case_keys.append(key)
+	var resource:String=row.resource
+	var keys:Array=_open_by_resource.get(resource,[])
+	keys.append(key);_open_by_resource[resource]=keys
+	_open_rank[key]=rank
+	_missing_totals[resource]=int(_missing_totals.get(resource,0))+int(row.units)
+
+func _index_recovery(key:Variant,row:Dictionary,day:int)->void:
+	_open_case_keys.pop_front()
+	var resource:String=row.resource
+	_open_by_resource[resource].erase(key)
+	_open_rank.erase(key)
+	var remaining:=int(_missing_totals[resource])-int(row.units)
+	if remaining==0:
+		_missing_totals.erase(resource);_open_by_resource.erase(resource)
+	else:_missing_totals[resource]=remaining
+	_recovery_by_day[day]=key
+
+func _rebuild_history_index()->void:
+	_open_case_keys.clear();_open_by_resource.clear();_open_rank.clear()
+	_missing_totals.clear();_recovery_by_day.clear()
+	_next_case_rank=0;_recent_key_compatible=true
+	for key in _cases:_index_case(key,_cases[key])
+	_open_case_keys.sort_custom(func(a,b):return int(a)<int(b))
+	for key in _prevented:
+		if not key is String:_recent_key_compatible=false
+
 func advance_day(day:int,survival,techs:Array,era:String,workers_already_used:int=0,careers=null,occupied_ids:Array=[])->Dictionary:
 	if day==last_day:return {"ok":true,"day":day,"events":[],"crew_spent_today":0,"staff":_staff.duplicate(true)}
 	if day!=last_day+1 or day>MAX_DAY or _camp==null or _camp.point.size()!=2 or survival==null or _owner.current_day()!=day or _owner.pending_work() or _stock.clock!=day*24 or _stock.is_tick_pending():return {"ok":false,"reason":"Safety waits for the completed stock boundary."}
@@ -101,15 +151,13 @@ func advance_day(day:int,survival,techs:Array,era:String,workers_already_used:in
 		elif _people[id]!=citizen_name:return {"ok":false,"reason":"Invalid citizen identity"}
 	_staff=staff_plan(techs,era,roster,workers_already_used,careers,occupied_ids)
 	for p in _staff:_last_duty[p.entity_id]={"day":day,"profession":p.profession,"role":p.role,"station":p.station}
-	var keys:=_cases.keys()
-	keys.sort_custom(func(a,b):return int(a)<int(b))
 	# One bounded recovery attempt per day, oldest open incident first.
-	for key in keys:
+	if not _open_case_keys.is_empty():
+		var key:Variant=_open_case_keys[0]
 		var c:Dictionary=_cases[key]
-		if int(c.recovered_day)>0:continue
 		if not _staff.is_empty() and _roll(day,"recover:"+str(key))<_recovery(_staff) and _stock.release_reservation(_receipt(int(key))):
 			c.recovered_day=day;c.recovery_staff=_staff.duplicate(true)
-		break
+			_index_recovery(key,c,day)
 	if day%INTERVAL==0 and not roster.is_empty() and _cases.size()+_prevented.size()<MAX_CASES:
 		var candidates:Array=[]
 		for id in MATERIALS:
@@ -119,31 +167,77 @@ func advance_day(day:int,survival,techs:Array,era:String,workers_already_used:in
 			var id:String=candidates[_roll(day,"material")%candidates.size()]
 			if roll<_risk(_staff):
 				var units:=mini(_stock.available(id),1+_roll(day,"units")%3)
-				if _stock.reserve_inputs({id:units},_receipt(day)):_cases[str(day)]={"day":day,"resource":id,"units":units,"staff":_staff.duplicate(true),"recovered_day":-1,"recovery_staff":[]}
+				if _stock.reserve_inputs({id:units},_receipt(day)):
+					var key:=str(day)
+					_cases[key]={"day":day,"resource":id,"units":units,"staff":_staff.duplicate(true),"recovered_day":-1,"recovery_staff":[]}
+					_index_case(key,_cases[key])
 			else:_prevented[str(day)]={"day":day,"resource":id,"staff":_staff.duplicate(true)}
 	last_day=day
 	return {"ok":true,"day":day,"events":report_since(day-1),"crew_spent_today":_staff.size(),"staff":_staff.duplicate(true)}
 
+func _theft_event(c:Dictionary)->Dictionary:
+	var name:=str(_stock.catalog.resource(str(c.resource)).get("name",c.resource))
+	return {"key":"theft:"+str(c.day),"day":c.day,"kind":"event","text":"Theft reported: %d %s missing from communal stock."%[c.units,name]}
+
+func _recovery_event(c:Dictionary)->Dictionary:
+	var name:=str(_stock.catalog.resource(str(c.resource)).get("name",c.resource))
+	return {"key":"recovery:"+str(c.day),"day":c.recovered_day,"kind":"event","text":"%s (%s) led recovery of %d %s to communal stock."%[c.recovery_staff[0].name,c.recovery_staff[0].profession,c.units,name]}
+
+func _prevented_event(c:Dictionary)->Dictionary:
+	return {"key":"prevented:"+str(c.day),"day":c.day,"kind":"event","text":"%s (%s) led a patrol that deterred a theft attempt; no communal stock lost."%[c.staff[0].name,c.staff[0].profession]}
+
 func report_since(day:int)->Array:
 	var events:Array=[]
-	for c in _cases.values():
-		var name:=str(_stock.catalog.resource(str(c.resource)).get("name",c.resource))
-		if int(c.day)>day:events.append({"key":"theft:"+str(c.day),"day":c.day,"kind":"event","text":"Theft reported: %d %s missing from communal stock."%[c.units,name]})
-		if int(c.recovered_day)>day and int(c.recovered_day)>0:events.append({"key":"recovery:"+str(c.day),"day":c.recovered_day,"kind":"event","text":"%s (%s) led recovery of %d %s to communal stock."%[c.recovery_staff[0].name,c.recovery_staff[0].profession,c.units,name]})
-	for c in _prevented.values():
-		if int(c.day)>day:events.append({"key":"prevented:"+str(c.day),"day":c.day,"kind":"event","text":"%s (%s) led a patrol that deterred a theft attempt; no communal stock lost."%[c.staff[0].name,c.staff[0].profession]})
+	if day>=last_day:return events
+	if _recent_key_compatible and day>=last_day-RECENT_REPORT_DAYS:
+		# At most 64 direct dates, independent of lifetime history size.
+		for date in range(maxi(day+1,start_day+1),last_day+1):
+			var key:=str(date)
+			if _cases.has(key):events.append(_theft_event(_cases[key]))
+			if _recovery_by_day.has(date):events.append(_recovery_event(_cases[_recovery_by_day[date]]))
+			if _prevented.has(key):events.append(_prevented_event(_prevented[key]))
+	else:
+		# Explicit broad historical requests, and previously accepted direct
+		# non-JSON key types, retain exact legacy enumeration semantics.
+		for c in _cases.values():
+			if int(c.day)>day:events.append(_theft_event(c))
+			if int(c.recovered_day)>day and int(c.recovered_day)>0:events.append(_recovery_event(c))
+		for c in _prevented.values():
+			if int(c.day)>day:events.append(_prevented_event(c))
 	events.sort_custom(func(a,b):return int(a.day)<int(b.day) if int(a.day)!=int(b.day) else str(a.key)<str(b.key))
 	return events
 
 func view()->Dictionary:
-	var missing:Dictionary={};var recovered:=0;var counts:={"guard":0,"watch":0,"police":0}
+	var missing:Dictionary={};var counts:={"guard":0,"watch":0,"police":0}
 	for p in _staff:counts[p.role]+=1
-	for c in _cases.values():
-		if int(c.recovered_day)>0:recovered+=1
-		else:missing[c.resource]=int(missing.get(c.resource,0))+int(c.units)
-	return {"ok":true,"day":last_day,"staff":_staff.duplicate(true),"guard_count":counts.guard,"watch_count":counts.watch,"police_count":counts.police,"risk_permille":_risk(_staff),"thefts":_cases.size(),"prevented":_prevented.size(),"recovered":recovered,"missing_stock":missing,"incidents":report_since(maxi(start_day,last_day-30))}
+	var resources:Array=_missing_totals.keys()
+	resources.sort_custom(func(a,b):return int(_open_rank[_open_by_resource[a][0]])<int(_open_rank[_open_by_resource[b][0]]))
+	for id in resources:missing[id]=_missing_totals[id]
+	return {"ok":true,"day":last_day,"staff":_staff.duplicate(true),"guard_count":counts.guard,"watch_count":counts.watch,"police_count":counts.police,"risk_permille":_risk(_staff),"thefts":_cases.size(),"prevented":_prevented.size(),"recovered":_recovery_by_day.size(),"missing_stock":missing,"incidents":report_since(maxi(start_day,last_day-30))}
 
 func snapshot()->Dictionary:return {"schema":SCHEMA,"start_day":start_day,"last_day":last_day,"staff":_staff.duplicate(true),"last_duty":_last_duty.duplicate(true),"cases":_cases.duplicate(true),"prevented":_prevented.duplicate(true)}
+
+# Additional cross-owner entitlement proof after restore validated every
+# identity, shift, incident roll and stock reservation. No snapshot or
+# per-duty temporary records; every historical occurrence and recovery
+# still uses its own actual date, even for deceased citizens.
+func _research_duty_valid(role:String,day:int,purchased:Dictionary)->bool:
+	if role=="guard":return true
+	var family:="safety_watch" if role=="watch" else "safety_police"
+	return purchased.has(family) and int(purchased[family])<=day
+
+func validate_research(purchased:Dictionary)->bool:
+	for id in _last_duty:
+		var duty:Dictionary=_last_duty[id]
+		if not _research_duty_valid(duty.role,int(duty.day),purchased):return false
+	for history in [_cases,_prevented]:
+		for key in history:
+			var incident:Dictionary=history[key]
+			for duty in incident.staff:
+				if not _research_duty_valid(duty.role,int(incident.day),purchased):return false
+			for duty in incident.get("recovery_staff",[]):
+				if not _research_duty_valid(duty.role,int(incident.recovered_day),purchased):return false
+	return true
 
 func _valid_staff(rows,day:int,survival,known_instances:Variant=null)->bool:
 	if not rows is Array or rows.size()>MAX_STAFF:return false
@@ -180,7 +274,8 @@ func restore(raw,completed_day:int,stock_data:Dictionary,survival=null)->bool:
 	if raw==null or raw=={}:
 		for id in receipts:
 			if str(id).begins_with("safety:"):return false
-		start_day=completed_day;last_day=completed_day;_staff=[];_last_duty={};_cases={};_prevented={};return true
+		start_day=completed_day;last_day=completed_day;_staff=[];_last_duty={};_cases={};_prevented={}
+		_rebuild_history_index();return true
 	if not raw is Dictionary or raw.size()!=7 or raw.get("schema")!=SCHEMA:return false
 	if not _whole(raw.get("start_day")) or not _whole(raw.get("last_day")):return false
 	var first:=int(raw.start_day);var final_day:=int(raw.last_day)
@@ -226,4 +321,5 @@ func restore(raw,completed_day:int,stock_data:Dictionary,survival=null)->bool:
 	for x in _last_duty.values():x.day=int(x.day)
 	for c in _cases.values():c.day=int(c.day);c.units=int(c.units);c.recovered_day=int(c.recovered_day)
 	for c in _prevented.values():c.day=int(c.day)
+	_rebuild_history_index()
 	return true

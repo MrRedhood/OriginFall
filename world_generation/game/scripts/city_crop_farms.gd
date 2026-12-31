@@ -19,6 +19,12 @@ const MAX_ACTIVE:=128
 const MAX_AUTO_HARVEST:=16
 const AUTO_HARVEST_SCHEMA:=4
 const AUTO_HARVEST_POLICY:="city_crop_auto_harvest_v4"
+const AUTO_SOW_SCHEMA:=5
+const AUTO_SOW_POLICY:="city_crop_auto_sow_v5"
+const ROTATION_SCHEMA:=6
+const ROTATION_POLICY:="city_crop_rotation_v6"
+const MAX_AUTO_SOW:=16
+const MAX_SEED_RETAIN:=1000000000
 const MAX_DAY:=40000000
 const MAX_FIELD_WORKERS:=8
 const SOW_TILES_PER_WORKER:=50
@@ -140,6 +146,8 @@ var legacy_cycles:=0
 # crops already planted when the new residue policy becomes available.
 var residue_legacy_cycles:=0
 var auto_harvest:Dictionary={} # field IDs with explicit repeat harvest permission
+var auto_sow:Dictionary={} # field IDs with explicit selected crop/seed floor
+var _last_harvests:Dictionary={} # derived field -> crop -> last validated harvest day; no save field
 var _base_cache:Dictionary={} # field -> immutable terrain data, derived only
 
 func _init(w,p,c)->void:
@@ -237,20 +245,26 @@ func _harvest_window(mature:int,crop:Dictionary)->Vector2i:
 		if Calendar.season_slot(end) not in crop.harvest:break
 		end+=1
 	return Vector2i(begin,end)
-func _sow_reason(f:Dictionary,crop_id:String,day:int,techs:Array,era:String)->String:
+func _sow_authorization(f:Dictionary,crop_id:String,techs:Array,era:String,require_operational:bool=true)->String:
 	if CROPS.has(crop_id) and not crop_supported_at_revision(crop_id,_world_crop_revision()):return "This crop requires its newer V2 world generation revision"
 	if not _supports(f,crop_id):return "This crop requires its corresponding farm type"
-	if not f.operational:return "Finish or repair this farm"
+	if require_operational and not f.operational:return "Finish or repair this farm"
 	if not stock.catalog.era_allows(era,"Neolithic") or not stock.catalog.era_allows(era,f.era):return "Requires Neolithic farming"
 	for tech in f.techs:
 		if tech not in techs:return "Requires researched farm knowledge"
 	if owner.has_method("research_family"):
 		var gate:=str(owner.research_family(str(f.definition_id)))
 		if not gate.is_empty() and "research."+gate not in techs:return "Requires purchased farm research family"
+	var crop:Dictionary=CROPS[crop_id]
+	if crop.get("required_research","")=="agriculture_specialized" and (not stock.catalog.era_allows(era,"Copper Age") or "research.agriculture_specialized" not in techs):return "Requires purchased specialist fibre methods at Copper Age"
+	return ""
+
+func _sow_reason(f:Dictionary,crop_id:String,day:int,techs:Array,era:String)->String:
+	var authorization:=_sow_authorization(f,crop_id,techs,era)
+	if not authorization.is_empty():return authorization
 	if active.has(f.id):return "A crop cycle already occupies this field"
 	if rows.size()>=MAX_HISTORY or active.size()>=MAX_ACTIVE:return "Field crop history or active crop limit reached"
 	var crop:Dictionary=CROPS[crop_id]
-	if crop.get("required_research","")=="agriculture_specialized" and (not stock.catalog.era_allows(era,"Copper Age") or "research.agriculture_specialized" not in techs):return "Requires purchased specialist fibre methods at Copper Age"
 	if Calendar.season_slot(day) not in crop.sow:return "Sow in "+Calendar.names(crop.sow)
 	if not _site_ok(f):return "Requires fertile dry land; rice paddy also needs nearby fresh water"
 	if not _suitable(f,crop,day):return "Current temperature, rain or soil moisture unsuitable for sowing"
@@ -285,7 +299,90 @@ func set_auto_harvest(instance_id:String,enabled:bool,day:int)->Dictionary:
 		if not auto_harvest.has(instance_id) and auto_harvest.size()>=MAX_AUTO_HARVEST:return _fail("Automatic harvest field limit reached")
 		auto_harvest[instance_id]=true
 	else:auto_harvest.erase(instance_id)
-	return {"ok":true,"reason":"Automatic harvest enabled; sowing stays manual." if enabled else "Automatic harvest disabled; existing orders continue.","enabled":enabled}
+	return {"ok":true,"reason":"Automatic harvest enabled; sowing is a separate policy." if enabled else "Automatic harvest disabled; existing orders continue.","enabled":enabled}
+
+func set_auto_sow(instance_id:String,enabled:bool,crop_id:String,retain:Variant,day:int,techs:Array,era:String,alternate:String="")->Dictionary:
+	if not _boundary(day):return _fail("Wait for completed field and calendar work")
+	var f:=_field(instance_id,false)
+	if f.is_empty():return _fail("Select an actual crop farm")
+	if not enabled:
+		auto_sow.erase(instance_id)
+		return {"ok":true,"reason":"Auto-sowing stopped; existing crop and committed seeds remain."}
+	var error:=_sow_authorization(f,crop_id,techs,era)
+	if not error.is_empty():return _fail(error)
+	if not alternate.is_empty():
+		if alternate==crop_id:return _fail("Rotation needs two different compatible crops")
+		error=_sow_authorization(f,alternate,techs,era)
+		if not error.is_empty():return _fail(error)
+	if not _whole(retain,0,MAX_SEED_RETAIN):return _fail("Choose a whole nonnegative seed reserve")
+	if not auto_sow.has(instance_id) and auto_sow.size()>=MAX_AUTO_SOW:return _fail("Automatic sowing field limit reached")
+	var old:Dictionary=auto_sow.get(instance_id,{})
+	var created:=day
+	if not alternate.is_empty() and old.get("crop")==crop_id and old.get("alternate")==alternate:created=int(old.created_day)
+	var rule:Dictionary={"crop":crop_id,"retain":int(retain),"created_day":created}
+	if not alternate.is_empty():rule["alternate"]=alternate
+	auto_sow[instance_id]=rule
+	if not alternate.is_empty():return {"ok":true,"reason":"Rotation enabled: "+str(CROPS[crop_id].name)+" / "+str(CROPS[alternate].name)+". Switch only after a completed harvest."}
+	return {"ok":true,"reason":"Auto-sowing enabled for "+str(CROPS[crop_id].name)+"; next eligible day, with spare willing farmer and owned seed."}
+
+# Only a genuine physical harvest receipt can update this derived index.
+# Expiry, a failed sow, an unrelated crop, or an empty field never rotates.
+func _note_harvest(index:Dictionary,field:String,crop:String,day:int)->void:
+	var crops:Dictionary=index.get(field,{})
+	crops[crop]=maxi(int(crops.get(crop,-1)),day);index[field]=crops
+
+func _next_crop(field:String,rule:Dictionary)->String:
+	var primary:String=rule.crop;var alternate:String=str(rule.get("alternate",""))
+	if alternate.is_empty():return primary
+	var history:Dictionary=_last_harvests.get(field,{})
+	var first:int=int(history.get(primary,-1));var second:int=int(history.get(alternate,-1))
+	return alternate if first>int(rule.created_day) and first>second else primary
+
+func _auto_sow_reason(f:Dictionary,rule:Dictionary,day:int,techs:Array,era:String)->String:
+	if f.is_empty():return "Select a crop farm"
+	var next_crop:=_next_crop(str(f.id),rule)
+	var reason:=_sow_reason(f,next_crop,day,techs,era)
+	if not reason.is_empty():return reason
+	var available:int=stock.available(next_crop)
+	if available-int(f.area)<int(rule.retain):return "Seed reserve: keep %d, %d owned, %d required to sow"%[int(rule.retain),available,int(f.area)]
+	var crop:Dictionary=CROPS[next_crop]
+	if day>=MAX_DAY or Calendar.season_slot(day+1) not in crop.sow:return "Next day outside sowing season"
+	if not _suitable(f,crop,day+1):return "Next day unsuitable for planting"
+	return ""
+
+func _schedule_auto_sow(day:int,techs:Array,era:String)->void:
+	# One order per day, max16 policy candidates, rotating deterministic
+	# start prevents a repeatedly successful early field starving others.
+	var ids:Array=auto_sow.keys();ids.sort()
+	for offset in ids.size():
+		var id:String=ids[(day+offset)%ids.size()]
+		var rule:Dictionary=auto_sow[id]
+		if day<=int(rule.created_day):continue
+		var f:=_field(id,false)
+		if not _auto_sow_reason(f,rule,day,techs,era).is_empty():continue
+		# Existing ordinary seed transaction. No current-day labor or
+		# guarantee of tomorrow's willing worker is created by this order.
+		sow(id,_next_crop(id,rule),day,techs,era)
+		return
+
+func validate_auto_sow_research(techs:Array,era:String,purchased:Dictionary)->bool:
+	for id in auto_sow:
+		var rule:Dictionary=auto_sow[id]
+		var f:=_field(id,false)
+		var selected:Array=[str(rule.crop)]
+		if rule.has("alternate"):selected.append(str(rule.alternate))
+		for crop_id in selected:
+			if not _sow_authorization(f,crop_id,techs,era,false).is_empty():return false
+		var gates:Array=[]
+		if owner.has_method("research_family"):
+			var gate:=str(owner.research_family(str(f.definition_id)))
+			if not gate.is_empty():gates.append(gate)
+		for crop_id in selected:
+			var crop_gate:String=str(CROPS[crop_id].get("required_research",""))
+			if not crop_gate.is_empty():gates.append(crop_gate)
+		for gate in gates:
+			if not purchased.has(gate) or not _whole(purchased[gate],0,int(rule.created_day)):return false
+	return true
 
 func harvest(instance_id:String,day:int)->Dictionary:
 	if not _boundary(day):return _fail("Wait for completed field and calendar work")
@@ -300,7 +397,9 @@ func _progress_work(remaining:int,rate:int)->int:
 	return mini(remaining,workers*rate)
 func _finish(r:Dictionary,day:int,expired:bool)->void:
 	if expired:r.expired_day=day
-	else:r.harvest_day=day
+	else:
+		r.harvest_day=day
+		_note_harvest(_last_harvests,str(r.field),str(r.crop),day)
 	active.erase(r.field)
 func _advance_row(r:Dictionary,day:int)->void:
 	var f:=_field(str(r.field),false)
@@ -334,7 +433,7 @@ func _advance_row(r:Dictionary,day:int)->void:
 			# existing harvest window; never publish only half a harvest.
 			if stock.commit_wheat_harvest(receipt,units,_straw_units(r)):_finish(r,day,false)
 		elif stock.can_credit_external(output,units,receipt) and stock.credit_external(output,units,receipt):_finish(r,day,false)
-func advance_budget(day:int,budget:int,workers_already_used:int=0,named_capacity:int=-1)->Dictionary:
+func advance_budget(day:int,budget:int,workers_already_used:int=0,named_capacity:int=-1,techs:Array=[],era:String="")->Dictionary:
 	if not valid or budget<0 or day<0 or day>MAX_DAY or owner.current_day()!=day or owner.pending_work() or stock.is_tick_pending() or stock.clock!=day*24:return {"complete":false,"work":0}
 	if synchronized(day):return {"complete":true,"work":0}
 	if day!=clock+1:return {"complete":false,"work":0}
@@ -354,7 +453,14 @@ func advance_budget(day:int,budget:int,workers_already_used:int=0,named_capacity
 		# worker planner sees the order. This spends neither seeds nor labor.
 		if remaining_crew>0 and auto_harvest.has(r.field) and not _done(r) and _harvest_reason(r,_field(str(r.field),false),day).is_empty():
 			r.harvest_order_day=day
+	# Spend one bounded management work unit only after ordinary rows. If
+	# budget is exhausted, leave the completed-row pending boundary intact;
+	# next chunk (or restored save) performs this one pass exactly once.
+	var schedule:bool=not auto_sow.is_empty() and named_capacity>crew_spent_today and remaining_crew>0 and not era.is_empty()
+	if schedule and work>=budget:return {"complete":false,"work":work}
 	clock=day;pending_day=0;remaining_crew=0
+	if schedule:
+		_schedule_auto_sow(day,techs,era);work+=1
 	return {"complete":true,"work":work}
 func _cycle_view(r:Dictionary,day:int)->Dictionary:
 	if r.is_empty():return {}
@@ -379,11 +485,17 @@ func view(day:int,techs:Array,era:String)->Dictionary:
 		for id in CROPS:
 			if not _supports(f,id):continue
 			var reason:=_sow_reason(f,id,day,techs,era)
-			crops.append({"id":id,"name":CROPS[id].name,"visual_id":CROP_ASSETS[id],"seed_units":int(f.area),"seed_stock":stock.available(id),"input_name":stock.catalog.resource_name(id),"harvest_units":int(f.area)*int(CROPS[id].yield),"output_name":stock.catalog.resource_name(str(CROPS[id].get("output",id))),"sow_ready":reason.is_empty() and _boundary(day),"reason":reason,"sow_seasons":Calendar.names(CROPS[id].sow),"harvest_seasons":Calendar.names(CROPS[id].harvest),"growth_days":CROPS[id].days})
+			crops.append({"id":id,"name":CROPS[id].name,"visual_id":CROP_ASSETS[id],"seed_units":int(f.area),"seed_stock":stock.available(id),"input_name":stock.catalog.resource_name(id),"harvest_units":int(f.area)*int(CROPS[id].yield),"output_name":stock.catalog.resource_name(str(CROPS[id].get("output",id))),"sow_ready":reason.is_empty() and _boundary(day),"auto_sow_allowed":_sow_authorization(f,id,techs,era).is_empty() and _boundary(day),"reason":reason,"sow_seasons":Calendar.names(CROPS[id].sow),"harvest_seasons":Calendar.names(CROPS[id].harvest),"growth_days":CROPS[id].days})
 			if id=="bread_wheat":crops.back()["straw_base_units"]=int(f.area)
 		var cycle:Dictionary=rows.get(active.get(f.id,""),{})
 		var reason:=_harvest_reason(cycle,f,day)
-		fields.append({"id":f.id,"name":f.name,"kind":f.kind,"width":f.width,"depth":f.depth,"area":f.area,"operational":f.operational,"cycle":_cycle_view(cycle,day),"last_cycle":_cycle_view(latest.get(f.id,{}),day),"crops":crops,"harvest_ready":reason.is_empty() and _boundary(day),"harvest_reason":reason,"auto_harvest":auto_harvest.has(f.id),"auto_harvest_can_enable":f.operational and _boundary(day) and (auto_harvest.has(f.id) or auto_harvest.size()<MAX_AUTO_HARVEST)})
+		var rule:Dictionary=auto_sow.get(f.id,{}).duplicate(true)
+		if not rule.is_empty():
+			rule["next_crop"]=_next_crop(str(f.id),rule)
+			rule["next_crop_name"]=str(CROPS[rule.next_crop].name)
+			var wait:=_auto_sow_reason(f,rule,day,techs,era)
+			rule["reason"]=wait if not wait.is_empty() else "Waiting for spare willing farmer at completed day"
+		fields.append({"id":f.id,"name":f.name,"kind":f.kind,"width":f.width,"depth":f.depth,"area":f.area,"operational":f.operational,"cycle":_cycle_view(cycle,day),"last_cycle":_cycle_view(latest.get(f.id,{}),day),"crops":crops,"harvest_ready":reason.is_empty() and _boundary(day),"harvest_reason":reason,"auto_harvest":auto_harvest.has(f.id),"auto_harvest_can_enable":f.operational and _boundary(day) and (auto_harvest.has(f.id) or auto_harvest.size()<MAX_AUTO_HARVEST),"auto_sow":rule,"auto_sow_can_enable":f.operational and _boundary(day) and (auto_sow.has(f.id) or auto_sow.size()<MAX_AUTO_SOW),"auto_sow_can_disable":_boundary(day) and auto_sow.has(f.id)})
 	return {"ok":true,"day":day,"fields":fields}
 # Persisted per-cycle events are derived from authoritative progress, not
 # a second event ledger. One damage warning and one terminal result/cycle.
@@ -426,7 +538,10 @@ func snapshot()->Dictionary:
 		if _residue_enabled(r):
 			result.schema=RESIDUE_SCHEMA;result.policy=RESIDUE_POLICY;result["residue_legacy_cycles"]=residue_legacy_cycles;break
 	if not auto_harvest.is_empty():
-		return {"schema":AUTO_HARVEST_SCHEMA,"policy":AUTO_HARVEST_POLICY,"base":result,"auto_harvest":auto_harvest.duplicate(true)}
+		result={"schema":AUTO_HARVEST_SCHEMA,"policy":AUTO_HARVEST_POLICY,"base":result,"auto_harvest":auto_harvest.duplicate(true)}
+	if not auto_sow.is_empty():
+		var rotated:bool=auto_sow.values().any(func(rule):return rule.has("alternate"))
+		return {"schema":ROTATION_SCHEMA if rotated else AUTO_SOW_SCHEMA,"policy":ROTATION_POLICY if rotated else AUTO_SOW_POLICY,"base":result,"auto_sow":auto_sow.duplicate(true)}
 	return result
 
 func _sow_history_ok(r:Dictionary,f:Dictionary,crop:Dictionary)->bool:
@@ -481,6 +596,24 @@ func _expiry_ok(r:Dictionary,crop:Dictionary)->bool:
 	return int(r.checked_day)<deadline
 func restore(raw:Variant,day:int,production_data:Dictionary)->bool:
 	if not valid or not _whole(day,0,MAX_DAY):return false
+	var restored_sow:Dictionary={}
+	if raw is Dictionary and (raw.get("schema")==AUTO_SOW_SCHEMA or raw.get("schema")==ROTATION_SCHEMA):
+		var rotated:bool=raw.schema==ROTATION_SCHEMA
+		if raw.size()!=4 or raw.get("policy")!=(ROTATION_POLICY if rotated else AUTO_SOW_POLICY) or not raw.get("base") is Dictionary or not raw.get("auto_sow") is Dictionary or raw.auto_sow.is_empty() or raw.auto_sow.size()>MAX_AUTO_SOW:return false
+		var has_rotation:=false
+		for id in raw.auto_sow:
+			var rule:Variant=raw.auto_sow[id]
+			if not id is String or not rule is Dictionary or rule.size() not in [3,4] or not rule.get("crop") is String or not _whole(rule.get("retain"),0,MAX_SEED_RETAIN):return false
+			var f:=_field(id,false)
+			if not _supports(f,str(rule.crop)) or not _whole(rule.get("created_day"),int(f.created_day)+1,day):return false
+			restored_sow[id]={"crop":str(rule.crop),"retain":int(rule.retain),"created_day":int(rule.created_day)}
+			if rule.has("alternate"):
+				if rule.size()!=4 or not rule.alternate is String or rule.alternate==rule.crop or not _supports(f,str(rule.alternate)):return false
+				restored_sow[id]["alternate"]=str(rule.alternate);has_rotation=true
+			elif rule.size()!=3:return false
+		if has_rotation!=rotated:return false
+		raw=raw.base
+		if raw.is_empty():return false
 	var restored_auto:Dictionary={}
 	if raw is Dictionary and raw.get("schema")==AUTO_HARVEST_SCHEMA:
 		if raw.size()!=4 or raw.get("policy")!=AUTO_HARVEST_POLICY or not raw.get("base") is Dictionary or not raw.get("auto_harvest") is Dictionary:return false
@@ -496,7 +629,7 @@ func restore(raw:Variant,day:int,production_data:Dictionary)->bool:
 		for kind in ["external","reservations"]:
 			for key in production_data.get(kind,{}):
 				if str(key).begins_with("farm:"):return false
-		clock=day;pending_day=0;remaining_crew=0;crew_spent_today=0;rows.clear();active.clear();_base_cache.clear();legacy_cycles=0;residue_legacy_cycles=0;auto_harvest.clear();return true
+		clock=day;pending_day=0;remaining_crew=0;crew_spent_today=0;rows.clear();active.clear();_base_cache.clear();legacy_cycles=0;residue_legacy_cycles=0;auto_harvest.clear();auto_sow.clear();_last_harvests.clear();return true
 	if not raw is Dictionary or not raw.get("rows") is Dictionary or raw.rows.size()>MAX_HISTORY:return false
 	var legacy:bool=raw.get("schema")==1
 	var residue:bool=raw.get("schema")==RESIDUE_SCHEMA
@@ -510,6 +643,8 @@ func restore(raw:Variant,day:int,production_data:Dictionary)->bool:
 	var restored_clock:=int(raw.clock);var pending:=int(raw.pending_day);var crew:=int(raw.remaining_crew);var spent:=int(raw.crew_spent_today)
 	if pending!=0 and (pending!=day or pending!=restored_clock+1 or crew+spent>int(owner.workforce_snapshot().capacity)):return false
 	if pending==0 and crew!=0:return false
+	for rule in restored_sow.values():
+		if int(rule.created_day)>restored_clock:return false
 	if not production_data.get("external") is Dictionary or not production_data.get("reservations") is Dictionary:return false
 	var new_rows:Dictionary={};var new_active:Dictionary={};var finished_by_field:Dictionary={};var seed_ids:Dictionary={};var harvest_ids:Dictionary={}
 	var previous_order:=-1
@@ -565,10 +700,14 @@ func restore(raw:Variant,day:int,production_data:Dictionary)->bool:
 			if _done(r) and int(r.checked_day)<pending:continue
 			if int(r.checked_day)<pending:unprocessed=true
 			elif unprocessed:return false
-		if not unprocessed:return false
+		if not unprocessed and (restored_sow.is_empty() or crew<=0):return false
 	for key in production_data.external:
 		if str(key).begins_with("farm:") and not harvest_ids.has(key):return false
 	for key in production_data.reservations:
 		if str(key).begins_with("farm:") and not seed_ids.has(key):return false
-	rows=new_rows;active=new_active;clock=restored_clock;pending_day=pending;remaining_crew=crew;crew_spent_today=spent;legacy_cycles=cutoff;residue_legacy_cycles=straw_cutoff;auto_harvest=restored_auto
+	var restored_harvests:Dictionary={}
+	for row in new_rows.values():
+		if int(row.harvest_day)>=0:_note_harvest(restored_harvests,str(row.field),str(row.crop),int(row.harvest_day))
+	_last_harvests=restored_harvests
+	rows=new_rows;active=new_active;clock=restored_clock;pending_day=pending;remaining_crew=crew;crew_spent_today=spent;legacy_cycles=cutoff;residue_legacy_cycles=straw_cutoff;auto_harvest=restored_auto;auto_sow=restored_sow
 	return true

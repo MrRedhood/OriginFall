@@ -15,7 +15,7 @@ const GRID:=9
 const CELL_M:=40.0
 const SITE_REACH_M:=160.0
 const LOCAL_PROJECT_M:=32.0
-const MODES:=["water","hygiene","services","bottlenecks","routes"]
+const MODES:=["water","hygiene","services","bottlenecks","routes","frontage"]
 static func _staff(rows:Array,key:String="station")->Dictionary:
 	var out:Dictionary={}
 	for r in rows:
@@ -27,18 +27,18 @@ static func _merge_staff(target:Dictionary,other:Dictionary)->void:
 static func _site_ids(mode:String)->Array:
 	match mode:
 		"water":return [Water.BASIN_TYPE]+Tank.IDS
-		"hygiene":return [Hygiene.BATH,Hygiene.CENTER]
+		"hygiene":return [Hygiene.BATH,Hygiene.CENTER,Hygiene.LATRINE]
 		"services":return Civic.SPECS.keys()+Safety.IDS+Play.SCHOOL_TIERS.keys()
 		"routes":return [Routes.ID,Routes.ROAD_ID]
 	return []
 static func _fail(msg:String)->Dictionary:return {"ok":false,"reason":msg,"cells":[]}
 static func _severity(site:Dictionary,mode:String)->int:
-	if mode in ["bottlenecks","routes"]:return int(site.get("severity",0))
+	if mode in ["bottlenecks","routes","frontage"]:return int(site.get("severity",0))
 	if not site.operational:return 1
 	return 3 if int(site.get("evidence",0))>0 else 2
-## Exact positive-area intersection of the 1m reserved route footprint and
-## the displayed 40m cell. A long road is never reduced to its center point.
-static func _route_in_cell(tiles:Dictionary,x:float,z:float)->bool:
+## Exact positive-area intersection of a reserved tile footprint and the
+## displayed 40m cell, rather than an approximate center-point radius.
+static func _tiles_in_cell(tiles:Dictionary,x:float,z:float)->bool:
 	return float(tiles.x)<x+CELL_M*.5 and float(tiles.x+tiles.width)>x-CELL_M*.5 and float(tiles.z)<z+CELL_M*.5 and float(tiles.z+tiles.depth)>z-CELL_M*.5
 
 static func view(session,point:Variant,mode:String,day:int)->Dictionary:
@@ -47,7 +47,8 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 	var w=session.world;var c=session.construction;var stock=session.production
 	var p:Array=w.global_meters(point[0],point[1])
 	if p.size()!=2 or not is_finite(p[0]) or not is_finite(p[1]) or not w.valid_location(point[0],point[1]):return _fail("Map center outside the world.")
-	var selected:Dictionary=c.planning_sites(float(point[0]),float(point[1]),400.0,_site_ids(mode),mode=="bottlenecks")
+	var selected:Dictionary=c.planning_frontage(float(point[0]),float(point[1])) if mode=="frontage" else c.planning_sites(float(point[0]),float(point[1]),400.0,_site_ids(mode),mode=="bottlenecks")
+	if mode=="frontage" and not selected.get("ok",false):return _fail("Current local frontage unavailable.")
 	var sites:Array=selected.rows;var staff:Dictionary={};var visits:Dictionary={};var summary:Dictionary={};var scope:=""
 	var route_adjacency:Dictionary={}
 	match mode:
@@ -60,7 +61,7 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 		"hygiene":
 			if session.hygiene!=null:
 				var v:Dictionary=session.hygiene.view();staff=_staff(v.staff);visits=_staff(v.visits);summary={"staff_today":v.staff.size(),"visits_today":v.visits.size(),"supplies_used_today":v.supplies_used_today}
-			scope="Nearby wash/comfort sites (160m planning radius); green means real staffed visits today. Not a disease, sanitation or cure prediction."
+			scope="Nearby wash/comfort and latrine sites (160m planning radius); green means real staffed visits today. A full latrine is closed, not an operational sanitation service. Not a disease, sewage or cure prediction."
 		"services":
 			if session.civic!=null:
 				var v:Dictionary=session.civic.view();_merge_staff(staff,_staff(v.staff));_merge_staff(visits,_staff(v.visits));summary["supportive_visits_today"]=v.visits_today
@@ -77,6 +78,9 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 			if route_adjacency.size()!=sites.size():return _fail("Current route geometry unavailable.")
 			summary={"displayed_segments":sites.size(),"incomplete_or_unusable":0,"maintained_isolated":0,"maintained_connected":0}
 			scope="Actual reserved road and path tiles. A maintained segment is connected when an edge touches another maintained segment. Cells show the most urgent route status. No guarantee of access, walking routes, freight, speed or traffic."
+		"frontage":
+			summary={"displayed_maintained_sites":sites.size(),"shared_route_edge":0,"near_route_without_edge":0,"no_near_maintained_tile_route":0,"proximity_limit_m":selected.proximity_limit_m,"legacy_sites_omitted":selected.legacy_sites_omitted,"legacy_routes_omitted_within_2km":selected.legacy_routes_omitted_within_2km}
+			scope="Completed maintained tile sites. Green: positive shared edge with a maintained tile route; amber: geometric gap within %dm but no shared edge (corner contact included); red: no maintained tile route within %dm. Planned/unusable and legacy untiled routes do not count. Not door access, travel, freight, traffic or a gameplay bonus."%[int(selected.proximity_limit_m),int(selected.proximity_limit_m)]
 	for site in sites:
 		site["evidence"]=0
 		match mode:
@@ -85,7 +89,12 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 					var basin:Dictionary=session.water_service.view(site.id,site.lat,site.lon,day);site.evidence=int(basin.get("remaining",0));site["capacity"]=int(basin.get("capacity",0))
 				elif session.raw_tanks!=null:
 					var tank:Dictionary=session.raw_tanks.view(site.id);site.evidence=int(tank.get("stored",0));site["capacity"]=int(tank.get("capacity",0))
-			"hygiene":site.evidence=int(visits.get(site.id,0));site["staff_today"]=int(staff.get(site.id,0))
+			"hygiene":
+				site.evidence=int(visits.get(site.id,0));site["staff_today"]=int(staff.get(site.id,0))
+				if site.definition_id==Hygiene.LATRINE and session.hygiene!=null:
+					var pit:Dictionary=session.hygiene.latrine_view(str(site.id),day);site["latrine"]=pit
+					if not pit.get("available",false):site["operational"]=false
+					summary["closed_latrines"]=int(summary.get("closed_latrines",0))+(1 if pit.get("closed",false) else 0)
 			"services":site.evidence=int(staff.get(site.id,0));site["visits_today"]=int(visits.get(site.id,0))
 			"bottlenecks":
 				var progress:Dictionary=c.progress(site.id);var short:Dictionary=progress.get("material_shortage",{})
@@ -97,6 +106,9 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 				site["severity"]=1 if not bool(site.operational) else 3 if int(site.maintained_neighbors)>0 else 2
 				var status_key:String=["","incomplete_or_unusable","maintained_isolated","maintained_connected"][int(site.severity)]
 				summary[status_key]=int(summary[status_key])+1
+			"frontage":
+				var status_key:String=["","no_near_maintained_tile_route","near_route_without_edge","shared_route_edge"][int(site.severity)]
+				summary[status_key]=int(summary[status_key])+1
 	var cells:Array=[];var step:=LOCAL_PROJECT_M if mode=="bottlenecks" else SITE_REACH_M
 	for iz in range(GRID):
 		for ix in range(GRID):
@@ -104,10 +116,10 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 			var x:=float(p[0])+(ix-4)*CELL_M;var z:=float(p[1])+(iz-4)*CELL_M
 			if x<0 or z<0 or x>=w.side_length_m or z>=w.side_length_m:
 				cells.append({"column":ix,"row":iz,"outside":true,"grade":0,"sites":0});continue
-			var geo:Array=[] if mode=="routes" else w.from_global_meters(x,z);var grade:=0;var nearby:=0
+			var geo:Array=[] if mode in ["routes","frontage"] else w.from_global_meters(x,z);var grade:=0;var nearby:=0
 			for site in sites:
-				if mode=="routes":
-					if not _route_in_cell(site.tiles,x,z):continue
+				if mode in ["routes","frontage"]:
+					if not _tiles_in_cell(site.tiles,x,z):continue
 					var severity:=_severity(site,mode)
 					grade=severity if nearby==0 else mini(grade,severity)
 				else:

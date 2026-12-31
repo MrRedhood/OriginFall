@@ -183,6 +183,114 @@ func _route_coverage_test()->void:
 	check(_state(s)==before,"Repeated dense network inspection read-only")
 	timings.sort();print("CITY_ROUTE_COVERAGE_BOUNDED_HOST routes=130 displayed=128 cells=81 samples=5 median_us=",timings[2]," max_us=",timings.back())
 
+func _frontage_coverage_test()->void:
+	# Exact ordinary V2 tile reservations, construction, crew and finite stock.
+	# Terrain/rations are declared QA fixtures, not an organic acquisition claim.
+	var w:=FlatWorld.new();check(w.configure_virtual(20261231),"Frontage fixture V2 world")
+	var s:=Session.new();check(s.configure(w),"Actual frontage independent session")
+	if not s.ready:return
+	s.construction.require_site_clearance(_clear)
+	var home:Array=w.from_global_meters(750000,750000)
+	var center:Array=w.from_global_meters(750120,750120)
+	check(s.found_camp(home[0],home[1]),"Actual frontage settlement 30 citizens")
+	if s.camp==null:return
+	# Route x79..81,z116..124; homes have actual 4x3m tile reservations.
+	# The first home shares a 3m edge; second touches only a corner; third is
+	# 5m from the route; fourth touches an unbuilt route, which must not count.
+	var specs:Array=[[Routes.ID,750080,750120],["BLD-000001",750083,750120.5],["BLD-000001",750083,750125.5],["BLD-000001",750072,750120.5],["BLD-000001",750160,750120.5],[Routes.ID,750157,750120],["BLD-000001",750200,750120.5]]
+	var ids:Array=[];var supply:Dictionary={"hazelnut":1200,"rainwater":1200}
+	for spec in specs:
+		var plan:=place(s,spec[0],spec[1],spec[2])
+		check(plan.ok,"Actual frontage route/site plan "+str(spec)+": "+str(plan.get("reason","")))
+		if not plan.ok:return
+		var id:String=str(plan.instance.id);ids.append(id)
+		if ids.size()>5:
+			check(s.command({"api":1,"action":"set_crew","instance_id":id,"workers":0},0).ok,"Leave explicit extra route/site unbuilt")
+			continue
+		check(s.command({"api":1,"action":"set_crew","instance_id":id,"workers":4},0).ok,"Ordinary named building/route work")
+		var d:Dictionary=s.construction.placement_definition(spec[0])
+		for stage in d.stages:
+			for res in stage.materials:supply[res]=int(supply.get(res,0))+int(stage.materials[res])
+	for res in supply:check(s.production.credit_external(res,int(supply[res]),"fixture:frontage:"+str(res)),"Finite exact frontage fixture material")
+	var before:=_state(s)
+	var pending:Dictionary=s.planning_coverage(center,"frontage",0)
+	check(pending.ok and pending.sites.is_empty() and pending.cells.all(func(cell):return cell.grade==0),"Unbuilt buildings cannot claim maintained frontage")
+	check(_state(s)==before,"Initial frontage query read-only")
+	var day:=0
+	while day<15 and not ids.slice(0,5).all(func(id):return s.construction.structurally_ready(id)):
+		day+=1;check(_advance(s,day),"Actual elapsed construction and named work")
+	check(ids.slice(0,5).all(func(id):return s.construction.structurally_ready(id)) and not s.construction.structurally_ready(ids[5]) and not s.construction.structurally_ready(ids[6]),"Actual maintained homes and route; extra plans never built")
+	before=_state(s)
+	var report:Dictionary=s.planning_coverage(center,"frontage",day)
+	var rows:Dictionary={}
+	for row in report.get("sites",[]):rows[row.id]=row
+	check(report.ok and report.sites.size()==4 and report.summary.shared_route_edge==1 and report.summary.near_route_without_edge==2 and report.summary.no_near_maintained_tile_route==1 and report.summary.proximity_limit_m==8,"Actual maintained frontage summary with one edge, two nearby, one missing")
+	if rows.size()!=4:printerr("FRONTAGE FIXTURE ",report," instances=",s.construction.list_instances());return
+	check(rows[ids[1]].severity==3 and rows[ids[1]].shared_edge_m==3 and rows[ids[1]].gap_m==0.0 and rows[ids[1]].route_id==ids[0],"Exact 3m positive shared edge green")
+	check(rows[ids[2]].severity==2 and rows[ids[2]].shared_edge_m==0 and rows[ids[2]].gap_m==0.0 and rows[ids[2]].route_id==ids[0],"Corner-only contact never qualifies as shared edge")
+	check(rows[ids[3]].severity==2 and rows[ids[3]].gap_m==5.0 and rows[ids[3]].shared_edge_m==0,"Exact 5m geometric gap amber")
+	check(rows[ids[4]].severity==1 and rows[ids[4]].gap_m==null and rows[ids[4]].route_id.is_empty(),"Adjacent unbuilt route does not count")
+	check(report.cells[4*9+3].grade==2 and report.cells[4*9+5].grade==1 and report.cells[0].grade==0,"Actual intersecting building footprint cells use most urgent grade, no fabricated coverage")
+	for key in rows:check(rows[key].tiles==s.construction.get_instance(key).tiles,"Displayed reserved building tiles match owner")
+	var boundary:Dictionary=s.planning_coverage(w.from_global_meters(750482.5,750120.5),"frontage",day)
+	check(boundary.ok and boundary.sites.any(func(row):return row.id==ids[1] and row.severity==3 and row.route_id==ids[0]),"Actual near route outside 400m building-center display radius still counts")
+	check(_state(s)==before and s.production.audit().valid,"Frontage report preserves exact owner state and payment evidence")
+	print("CITY_FRONTAGE_EVIDENCE day=",day," summary=",JSON.stringify(report.summary)," state=",_state(s))
+	if int(s.construction.get_instance(ids[0]).condition)==Owner.MAX_CONDITION:
+		day+=1;check(_advance(s,day),"Real route wears before requested repair")
+	check(s.command({"api":1,"action":"repair","instance_id":ids[0]},day).ok,"Ordinary route repair")
+	var repair:Dictionary=s.planning_coverage(center,"frontage",day)
+	check(repair.ok and repair.summary.no_near_maintained_tile_route==4 and repair.summary.shared_route_edge==0 and repair.summary.near_route_without_edge==0,"Route repair immediately removes maintained frontage, no phantom access")
+	check(s.production.audit().valid,"Real repair and read-only layer conserve stock")
+
+func _frontage_dense_test()->void:
+	# Independent construction-owner stress fixture (not a claim of organic
+	# full-city workforce growth). Every home must consume real stage receipts.
+	var w:=FlatWorld.new();check(w.configure_virtual(20261233),"Dense frontage fixture V2")
+	var s:=Session.new();check(s.configure(w),"Current authored catalog")
+	if not s.ready:return
+	var stock:=Stock.new(s.catalog);var owner:=Owner.new()
+	check(owner.configure(w,stock,s.definitions,0,16),"Actual standalone construction owner with bounded 16-person crew")
+	owner.require_site_clearance(_clear)
+	var d:Dictionary=owner.definition("BLD-000001");var bill:Dictionary={}
+	for stage in d.stages:
+		for res in stage.materials:bill[res]=int(bill.get(res,0))+int(stage.materials[res])*130
+	for res in bill:check(stock.credit_external(res,int(bill[res]),"fixture:dense-frontage:"+str(res)),"Exact finite stock for all 130 complete houses")
+	var ids:Array=[]
+	for i in range(130):
+		var location:Array=w.from_global_meters(750600+(i%10)*6,750600+floori(float(i)/10)*5)
+		var placed:Dictionary=owner.place("BLD-000001",location[0],location[1],0,Session.TECHS,true,"Stone Age")
+		check(placed.ok,"Actual dense housing plan")
+		if not placed.ok:return
+		ids.append(str(placed.instance.id))
+	var day:=0
+	while day<40 and not ids.all(func(id):return owner.structurally_ready(id)):
+		var available:int=owner.workforce_snapshot().available
+		for id in ids:
+			if available<=0:break
+			var row:Dictionary=owner.get_instance(id)
+			if row.status in ["planned","building"] and int(row.crew)==0:
+				if owner.set_crew(id,1).ok:available-=1
+		day+=1
+		var settled:=false
+		for attempt in range(100):
+			var tick:Dictionary=owner.advance_budget(day,1000)
+			if not tick.ok:break
+			if not tick.pending:settled=true;break
+		check(settled,"Actual bounded dense construction day")
+		if not settled:return
+	check(ids.all(func(id):return owner.structurally_ready(id)) and stock.audit().valid,"All 130 maintained houses completed exact paid-stage work")
+	if not ids.all(func(id):return owner.structurally_ready(id)):return
+	for res in bill:check(stock.available(res)==0,"Exactly all dense house inputs consumed")
+	var area:Array=w.from_global_meters(750627,750630)
+	var before:=JSON.stringify([owner.snapshot(),stock.snapshot()],"",true,true).sha256_text()
+	var timings:Array[int]=[];var view:Dictionary={}
+	for i in 5:
+		var start:=Time.get_ticks_usec();view=owner.planning_frontage(area[0],area[1]);timings.append(Time.get_ticks_usec()-start)
+		check(view.ok and view.total==130 and view.truncated and view.rows.size()==128 and view.rows.all(func(row):return row.severity==1),"Exact dense 128 nearest maintained sites displayed; no routes invented")
+	check(JSON.stringify([owner.snapshot(),stock.snapshot()],"",true,true).sha256_text()==before,"Repeated dense frontage query read-only")
+	timings.sort();print("CITY_FRONTAGE_BOUNDED_HOST sites=130 displayed=128 day=",day," samples=5 median_us=",timings[2]," max_us=",timings.back()," state=",before)
+
 func _positive_coverage_tests()->void:
 	var w:=FlatWorld.new();check(w.configure_virtual(20261231),"Service evidence fixture world")
 	var s:=Session.new();check(s.configure(w),"Actual V2 service session")
@@ -360,7 +468,7 @@ func run()->void:
 	check(JSON.stringify(restored.snapshot(),"",true,true)==JSON.stringify(s.construction.snapshot(),"",true,true),"All pasted tile IDs and receipts round-trip identically")
 	# Four overlay layers from the same owner; no staff/stock may be invented.
 	before=_state(s)
-	for mode in ["water","hygiene","services","bottlenecks","routes"]:
+	for mode in ["water","hygiene","services","bottlenecks","routes","frontage"]:
 		var data:Dictionary=s.planning_coverage(w.from_global_meters(750120,750120),mode,0)
 		check(data.ok and data.cells.size()==81 and data.grid_size==9 and data.cell_m==40,"Bounded on-demand planning grid: "+mode)
 		if not data.ok:continue
@@ -393,7 +501,145 @@ func run()->void:
 	_paid_and_plot_tests()
 	_positive_coverage_tests()
 	_route_coverage_test()
+	_frontage_coverage_test()
+	_frontage_dense_test()
 	_hygiene_coverage_test()
 	_bounded_capacity_test()
+	_maintenance_backlog_test()
+	_maintenance_dense_test()
 	print("CITY_BLUEPRINT_PLANNING_QA checks=%d failures=%d plans=%d state_hash=%s"%[checks,failures,s.construction.instance_count(),_state(s)])
 	quit(1 if failures else 0)
+
+
+func _maintenance_backlog_test()->void:
+	# Actual V2 session repair and named work, on a declared finite stock
+	# fixture; no production or population owner bypass.
+	var w:=FlatWorld.new();check(w.configure_virtual(20261231),"Maintenance V2 fixture")
+	var s:=Session.new();check(s.configure(w),"Actual maintenance session")
+	if not s.ready:return
+	s.construction.require_site_clearance(_clear)
+	var home:Array=w.from_global_meters(750000,750000)
+	check(s.found_camp(home[0],home[1]),"Actual thirty-person maintenance camp")
+	if s.camp==null:return
+	var specs:Array=[[Routes.ID,750080,750120],["BLD-000001",750100,750120],["BLD-000001",750120,750120],["BLD-000001",750140,750120]]
+	var ids:Array=[];var bill:Dictionary={"hazelnut":1200,"rainwater":1200}
+	for spec in specs:
+		var plan:=place(s,spec[0],spec[1],spec[2])
+		check(plan.ok,"Ordinary maintenance fixture site planned")
+		if not plan.ok:return
+		var id:String=str(plan.instance.id);ids.append(id)
+		if ids.size()==4:
+			check(s.command({"api":1,"action":"set_crew","instance_id":id,"workers":0},0).ok,"Leave one actual project unfinished")
+			continue
+		check(s.command({"api":1,"action":"set_crew","instance_id":id,"workers":4},0).ok,"Actual requested construction shifts")
+		var d:Dictionary=s.construction.definition(spec[0])
+		for stage in d.stages:
+			for res in stage.materials:bill[res]=int(bill.get(res,0))+int(stage.materials[res])
+	for res in bill:check(s.production.credit_external(res,int(bill[res]),"fixture:maintenance:"+str(res)),"Explicit finite material and rations")
+	var before:=_state(s)
+	check(s.construction.maintenance_backlog().ok and s.construction.maintenance_backlog().rows.is_empty(),"Unfinished projects never appear as worn buildings")
+	check(_state(s)==before,"Read-only empty backlog")
+	var day:=0
+	while day<15 and not ids.slice(0,3).all(func(id):return s.construction.structurally_ready(id)):
+		day+=1;check(_advance(s,day),"Actual named construction calendar")
+	check(ids.slice(0,3).all(func(id):return s.construction.structurally_ready(id)) and not s.construction.structurally_ready(ids[3]),"Three paid completed sites and one genuinely unfinished project")
+	if not ids.slice(0,3).all(func(id):return s.construction.structurally_ready(id)):return
+	day+=1;check(_advance(s,day),"Ordinary wear without automatic repair")
+	var route_id:String=ids[0];var owner=s.construction
+	var report:Dictionary=owner.maintenance_backlog()
+	check(report.ok and report.total==3 and report.rows.size()==3 and report.rows[0].condition<=report.rows[1].condition and report.rows[1].condition<=report.rows[2].condition,"Actual worn condition ordered lowest first")
+	check(owner.maintenance_backlog(5000).rows.is_empty() and not owner.maintenance_backlog(0).ok,"Real threshold filter rejects invalid or inapplicable conditions")
+	var initial:Dictionary=owner.maintenance_repair_quote(route_id)
+	check(initial.ok and initial.materials=={"river_gravel":2} and initial.missing=={"river_gravel":2} and initial.labor_hours==8 and initial.initial_requested_workers==1 and not initial.workers_guaranteed and initial.suspends_operation,"Exact maintenance quote flags missing stock and only requested crew, no guarantee")
+	var commands:Array=[]
+	var panel=preload("res://game/scripts/construction_panel.gd").new();root.add_child(panel)
+	panel.size=Vector2(300,300);panel.set_mobile_touch_style(48,14)
+	check(panel.bind(owner,s.production,func():return s.context(home[0],home[1]),func(raw):commands.append(raw.duplicate(true));return s.command(raw,day)),"Actual Projects panel maintenance binding")
+	panel._switch_tab(1);panel.show();panel.refresh()
+	before=_state(s);panel._maintenance_open.pressed.emit()
+	check(panel._maintenance_box.visible and panel._maintenance_report.rows==report.rows and panel._maintenance_info.text.contains("lowest condition first"),"On-demand actual bounded maintenance UI report")
+	panel._maintenance_filter.select(3);panel._maintenance_filter.item_selected.emit(3)
+	check(panel._maintenance_report.rows.is_empty() and panel._maintenance_select.disabled,"Actual maintenance condition filter")
+	panel._maintenance_filter.select(0);panel._maintenance_filter.item_selected.emit(0)
+	var route_index:int=panel._maintenance_report.rows.map(func(row):return str(row.id)).find(route_id)
+	check(route_index>=0,"Actual worn route selectable in backlog")
+	if route_index<0:panel.queue_free();return
+	panel._maintenance_picker.select(route_index);panel._maintenance_picker.item_selected.emit(route_index);panel._maintenance_select.pressed.emit()
+	check(panel._current_instance==route_id and _state(s)==before and commands.is_empty(),"Backlog selection changes no owner state")
+	panel._repair.pressed.emit()
+	check(panel._repair_ticket==initial and panel._repair.text=="Confirm repair" and panel._repair_info.text.contains("Missing:") and panel._repair_info.text.contains("not guaranteed") and panel._repair_info.text.contains("suspends operation") and _state(s)==before and commands.is_empty(),"Explicit exact repair review before any operation suspension")
+	check(s.production.credit_external("river_gravel",2,"fixture:maintenance:repair-stock"),"Finite actual repair stock becomes available")
+	before=_state(s);panel._repair.pressed.emit()
+	check(panel._repair_ticket.is_empty() and panel._repair_info.text.contains("conditions changed") and owner.is_operational(route_id) and _state(s)==before and commands.is_empty(),"Changed stock rejects stale reviewed repair without dispatch")
+	panel._repair.pressed.emit()
+	check(not panel._repair_ticket.is_empty() and panel._repair_ticket.missing.is_empty(),"Fresh owner review sees exact available material")
+	var stock_before:Dictionary=s.production.inventory_snapshot()
+	panel._repair.pressed.emit()
+	check(commands.size()==1 and commands[0].action=="repair" and owner.get_instance(route_id).status=="repairing" and not owner.is_operational(route_id) and s.production.inventory_snapshot()==stock_before,"Explicit existing repair request suspends operation, no material consumed by click")
+	panel._repair.pressed.emit()
+	check(commands.size()==1 and owner.get_instance(route_id).repair_serial==1,"Repeated confirmation cannot duplicate repair")
+	var while_repair:Dictionary=owner.maintenance_backlog()
+	check(while_repair.rows.all(func(row):return row.id!=route_id) and while_repair.total==2,"Active repair absent from worn completed backlog")
+	day+=1;check(_advance(s,day),"Actual willing builder and elapsed maintenance work")
+	var worked:Dictionary=s.careers.snapshot().shifts
+	check(owner.is_operational(route_id) and owner.get_instance(route_id).repair_log.size()==1 and s.production.reservation("build:"+route_id+":repair:1").status=="consumed" and s.production.available("river_gravel")==0 and worked.values().any(func(row):return row.role=="builder" and row.station==route_id) and s.production.audit().valid,"Ordinary named paid repair completes with exact consumed receipt")
+	panel.hide();panel.queue_free()
+	print("CITY_MAINTENANCE_REVIEW_EVIDENCE day=",day," repaired=",route_id," stock=",s.production.available("river_gravel")," state=",_state(s))
+
+func _maintenance_dense_test()->void:
+	# Standalone construction-owner fixture: all 20 shelters are actual paid
+	# stages. No population simulation or invented operational state.
+	var w:=FlatWorld.new();check(w.configure_virtual(20261233),"Dense maintenance fixture V2")
+	var s:=Session.new();check(s.configure(w),"Actual authored catalog")
+	if not s.ready:return
+	var stock:=Stock.new(s.catalog);var owner:=Owner.new()
+	check(owner.configure(w,stock,s.definitions,0,16),"Bounded independent construction crew capacity")
+	owner.require_site_clearance(_clear)
+	var d:Dictionary=owner.definition("BLD-000001");var materials:Dictionary={}
+	for stage in d.stages:
+		for res in stage.materials:materials[res]=int(materials.get(res,0))+int(stage.materials[res])*20
+	for res in materials:check(stock.credit_external(res,int(materials[res]),"fixture:dense-maintenance:"+str(res)),"Exact finite dense construction stock")
+	var ids:Array=[]
+	for i in 20:
+		var location:Array=w.from_global_meters(750500+(i%10)*6,750500+floori(float(i)/10)*5)
+		var planned:Dictionary=owner.place("BLD-000001",location[0],location[1],0,Session.TECHS,true,"Stone Age")
+		check(planned.ok,"Actual dense worn shelter plan")
+		if not planned.ok:return
+		ids.append(str(planned.instance.id))
+	var day:=0
+	while day<10 and not ids.all(func(id):return owner.structurally_ready(id)):
+		var available:int=owner.workforce_snapshot().available
+		for id in ids:
+			if available<=0:break
+			var row:Dictionary=owner.get_instance(id)
+			if row.status in ["planned","building"] and int(row.crew)==0 and owner.set_crew(id,1).ok:available-=1
+		day+=1
+		var settled:=false
+		for attempt in 100:
+			var tick:Dictionary=owner.advance_budget(day,1000)
+			if not tick.ok:break
+			if not tick.pending:settled=true;break
+		check(settled,"Actual bounded dense construction day")
+		if not settled:return
+	check(ids.all(func(id):return owner.structurally_ready(id)),"All 20 paid shelters completed")
+	# Real deterministic wear only; this is intentionally not a survival
+	# simulation. Even a below-threshold building never auto-repairs.
+	var done:=false
+	for attempt in 100:
+		var tick:Dictionary=owner.advance_budget(500,1000)
+		if not tick.ok:break
+		if not tick.pending:done=true;break
+	check(done and ids.all(func(id):return owner.get_instance(id).status=="complete" and int(owner.get_instance(id).repair_serial)==0),"500 actual wear days never trigger automatic service suspension")
+	var before:=JSON.stringify([owner.snapshot(),stock.snapshot()],"",true,true).sha256_text()
+	var report:Dictionary=owner.maintenance_backlog(5000)
+	check(report.ok and report.total==20 and report.rows.size()==16 and report.truncated and report.below_operation_condition==20,"Bounded lowest 16 of 20 actually worn and below-threshold structures")
+	for i in range(1,report.rows.size()):
+		var a:Dictionary=report.rows[i-1];var b:Dictionary=report.rows[i]
+		check(int(a.condition)<int(b.condition) or (a.condition==b.condition and str(a.id)<str(b.id)),"Stable exact condition and ID order")
+	check(JSON.stringify([owner.snapshot(),stock.snapshot()],"",true,true).sha256_text()==before and stock.audit().valid,"Dense maintenance inspection no state change")
+	var spare:Array=w.from_global_meters(750650,750650)
+	var new_plan:Dictionary=owner.place("BLD-000001",spare[0],spare[1],500,Session.TECHS,true,"Stone Age")
+	check(new_plan.ok and owner.set_crew(str(new_plan.instance.id),16).ok,"Ordinary existing project holds all requested crew capacity")
+	var quote:Dictionary=owner.maintenance_repair_quote(str(report.rows[0].id))
+	check(quote.ok and quote.initial_requested_workers==0 and quote.available_requested_slots==0 and not quote.workers_guaranteed and not quote.missing.is_empty(),"No free crew or materials still reported as a request only, never ready work")
+	print("CITY_MAINTENANCE_BOUNDED_EVIDENCE total=",report.total," displayed=",report.rows.size()," below=",report.below_operation_condition," state=",before)

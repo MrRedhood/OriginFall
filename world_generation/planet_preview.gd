@@ -108,13 +108,13 @@ func _virtual_ready()->bool:
 	hud_layout._map_button.text="World map"
 	hud_layout._queue_layout()
 	if world.virtual_contract()==VirtualCoordinates.CONTRACT:
-		hud_layout.enable_city_layout(_open_build_category,_city_status,_city_inventory,workshop.catalog,_city_inventory_revision)
+		hud_layout.enable_city_layout(_open_build_category,_city_status,_city_inventory,workshop.catalog,_city_inventory_revision,_city_reserved_inventory)
 		if _choose_camp and workshop.camp==null:_starting_speed=1.0
 		recipe_book.enable_asset_group_icons()
 		profile_panel.enable_city_style()
 		construction_panel.enable_city_style()
 		city_journal=SettlementJournal.new()
-		hud_layout.configure_city_journal(_city_journal_view,_city_journal_choice)
+		hud_layout.configure_city_journal(_city_journal_view,_city_journal_choice,_city_life_history_view)
 		if workshop.research!=null:
 			hud_layout.configure_city_research(_city_research_view,_city_research_buy)
 			hud_layout.configure_city_finance(_city_finance_view,_city_tax_rate,_city_retail_reserve)
@@ -759,7 +759,7 @@ func _place_camp()->void:
 	zoom=38
 	_camera_input_dirty=true
 	living.game_speed=_starting_speed
-	living.message="30 settlers arrived at the campfire"
+	living.message="30 settlers arrived at the settlement marker"
 	if city_journal!=null:city_journal.observe_calendar(0,workshop.camp.residents.size(),"")
 	hud_layout.choosing_camp(false)
 	hud_layout._refresh_stocks()
@@ -1485,6 +1485,14 @@ func _citizen_health_observed(id:String)->Dictionary:
 		"Work status":status,"Age (game years)":age,"Relationship":str(resident.get("relationship_status","single")).capitalize() if age>=18 else "Not applicable",
 		"Sanitation illness":"Recovering; %d game day(s) remaining"%illness if illness>0 else "No current modeled illness"}
 
+# Selected-only live care projection; don't query mutable ecology while
+# either generation/focus work or calendar/stock transactions are pending.
+func _selected_managed_livestock_observed(id:String)->Dictionary:
+	if workshop==null or not workshop.ready or living==null or worker!=null or living.focus_job!=null or not living.ready_for_life or living.world!=world or not living._at_boundary() or not workshop.synchronized(_current_game_day()):
+		return {"Care details":"Select again at a settled game boundary for the authoritative record."} if id.begins_with("M:") else {}
+	if workshop.gathering==null or workshop.gathering.ecology!=living.ecology:return {}
+	return Profiles.managed_livestock_observed(living.ecology,workshop.construction,workshop.survival,id,workshop.production,workshop.current_era())
+
 func inspect_screen(pos:Vector2)->Dictionary:
 	if map_open or camera==null:return {}
 	var hit:=Pick.nearest(camera.project_ray_origin(pos),camera.project_ray_normal(pos),_inspect_candidates())
@@ -1494,6 +1502,7 @@ func inspect_screen(pos:Vector2)->Dictionary:
 	if hit.kind=="animal":
 		if living!=null:
 			observed=living.inspect_observed("animal",hit.id)
+			observed.merge(_selected_managed_livestock_observed(str(hit.id)),true)
 			if workshop!=null and observed.get("Wildlife sighting eligible",false):
 				observed.merge(workshop.wildlife_observations.profile_details(living.ecology,str(observed.get("Observed species key",""))),true)
 		if profile_catalog.definition(asset).is_empty():asset=str(hit.get("adult",asset))
@@ -1953,7 +1962,7 @@ func _current_game_day()->int:
 	return int(living.ecology.tick)/21600
 
 func _workshop_command(cmd:Dictionary)->Dictionary:
-	if camp_picker!=null:return {"ok":false,"reason":"Place the campfire first"}
+	if camp_picker!=null:return {"ok":false,"reason":"Place the settlement marker first"}
 	if workshop!=null and workshop.extinct():return {"ok":false,"reason":"Settlement ended: no living citizens remain"}
 	if living==null or living.focus_job!=null or not living.ready_for_life or workshop==null:return {"ok":false,"reason":"World is preparing"}
 	var result:Dictionary={}
@@ -2205,12 +2214,21 @@ func _city_journal_view()->Dictionary:
 	var ready:=_economy_settled()
 	var available:int=int(workshop.construction.workforce_snapshot().available) if ready and not city_journal.is_tax_pending() else 0
 	var state:Dictionary={"day":_current_game_day(),"entries":city_journal.entries,"pending":city_journal.pending,"available_workers":available,"ready":ready,"reserve_alerts":_city_reserve_alerts()}
+	if workshop!=null and workshop.survival!=null:
+		state["history_owner"]=str(workshop.survival.get_instance_id());state["history_day"]=int(workshop.survival.last_day)
 	if city_journal.is_tax_pending() and workshop.money!=null and workshop.survival!=null:
 		state["tax_rate"]=int(workshop.money.tax_rate)
 		state["wellbeing"]=workshop.survival.mean_wellbeing()
 		state["policy_valid"]=SettlementJournal.tax_pressure(workshop.money.active(),state.tax_rate,state.wellbeing) and not workshop.extinct()
 		state["tax_strikers"]=int(workshop.survival.crisis_view().tax_strikers)
 	return state
+
+func _city_life_history_view(filter:String,query:String,cursor:Dictionary,direction:String)->Dictionary:
+	if workshop==null or not workshop.ready or workshop.survival==null:return {"ok":false,"pending":true}
+	var day:int=workshop.survival.last_day
+	if not workshop.synchronized(day):return {"ok":false,"pending":true}
+	var page:Dictionary=workshop.survival.life_history_page(day,filter,query,cursor,direction,workshop.careers,workshop.safety)
+	return {"ok":false,"pending":false} if page.is_empty() else page
 
 func _city_journal_choice(choice:String)->void:
 	if city_journal==null or city_journal.pending.is_empty() or not _economy_settled():return
@@ -2294,7 +2312,9 @@ func _city_staffing_view()->Dictionary:
 	if workshop==null or workshop.survival==null or workshop.careers==null or workshop.education==null:return {}
 	var day:int=workshop.construction.current_day()
 	if not workshop.synchronized(day):return {}
-	return StaffingReport.build(day,workshop.construction,workshop.production,workshop.survival,workshop.careers,workshop.education,workshop.current_techs(),workshop.current_era())
+	var state:=StaffingReport.build(day,workshop.construction,workshop.production,workshop.survival,workshop.careers,workshop.education,workshop.current_techs(),workshop.current_era())
+	if not state.is_empty():state["demographics"]=workshop.survival.population_planning_report(day)
+	return state
 
 func _city_finance_view()->Dictionary:
 	if workshop==null or workshop.money==null:return {}
@@ -2321,6 +2341,10 @@ func _city_inventory_revision()->String:
 func _city_inventory()->Dictionary:
 	if workshop==null or not workshop.ready:return {}
 	return workshop.production.inventory_snapshot()
+
+func _city_reserved_inventory()->Dictionary:
+	if workshop==null or not workshop.ready:return {}
+	return workshop.production.reserved_stock_snapshot()
 
 func _city_status()->Dictionary:
 	var population:int=workshop.living_population() if workshop!=null and workshop.ready else 0

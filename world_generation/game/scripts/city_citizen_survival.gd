@@ -13,6 +13,8 @@ const EXPOSURE_ONSET:=7
 const ILLNESS_MAX_DAYS:=7
 const CRISIS_FIELDS:=["basic_withholding","tax_strike","sanitation_exposure","illness_days"]
 const Families=preload("res://game/scripts/city_citizen_families.gd")
+const CivilCalendar=preload("res://game/scripts/settlement_calendar.gd")
+const POPULATION_HISTORY_MONTHS:=12
 const MAX_EVENTS:=96
 const MAX_DAY:=40000000
 const WATER_IDS:=[ "potable_water","spring_water","well_water","river_freshwater","stream_freshwater","lake_freshwater","rainwater","desalinated_water" ]
@@ -178,6 +180,62 @@ func visit_staffing_residents(visitor:Callable)->bool:
 		visitor.call(str(id),int(person.birth_day),int(person.joined_day),adult,adult and not bool(state.withholding))
 	return true
 
+# Bounded population statistics for the visible staffing report only.
+# Derived from persistent birth/death and shelter facts; never an event
+# log, roster copy, prediction, or separately stored population count.
+func population_planning_report(day:int)->Dictionary:
+	if day!=last_day or families==null or _construction==null or _stock==null or _camp==null or _camp.point.size()!=2:return {}
+	if _construction.current_day()!=day or _construction.pending_work() or _stock.is_tick_pending() or int(_stock.clock)!=day*24:return {}
+	var current:=CivilCalendar.date(day)
+	var first_recorded:=CivilCalendar.date(start_day)
+	var current_month:=(int(current.year)-1)*12+int(current.month)
+	var first_month:=maxi((int(first_recorded.year)-1)*12+int(first_recorded.month),current_month-POPULATION_HISTORY_MONTHS+1)
+	var history:Array[Dictionary]=[]
+	for ordinal in range(first_month,current_month+1):
+		@warning_ignore("integer_division")
+		var year:int=ordinal/12+1
+		var month:=posmod(ordinal,12)
+		history.append({"year":year,"month":month,"name":CivilCalendar.MONTHS[month],"births":0,"deaths":0})
+	var ages:Dictionary={"infant":0,"young-child":0,"child":0,"adolescent":0,"adult":0,"elder":0}
+	var male:=0;var female:=0;var adults:=0;var available:=0;var sheltered:=0;var population:=0;var deaths:=0;var births:=0
+	# A single pass over bounded persistent identities. No names, family
+	# graphs, sorting, or all_residents() snapshots. Old events outside the
+	# most recent 12 game months need no calendar conversion.
+	var cutoff:=maxi(start_day,day-366)
+	for id in states:
+		var person:Dictionary=families.people.get(id,{})
+		if person.is_empty():return {}
+		var state:Dictionary=states[id]
+		if not bool(person.opening_resident):
+			births+=1
+			var born:=int(person.birth_day)
+			if born>=cutoff:_record_population_month(history,first_month,born,"births")
+		var died:=int(state.death_day)
+		if died>=0:
+			deaths+=1
+			if died>=cutoff:_record_population_month(history,first_month,died,"deaths")
+			continue
+		population+=1
+		var age:int=families.age_days(str(id),day)
+		if age<0:return {}
+		ages[families._stage(age)]+=1
+		if person.sex=="male":male+=1
+		elif person.sex=="female":female+=1
+		if families.adult(str(id),day):
+			adults+=1
+			if not bool(state.withholding):available+=1
+		if bool(state.sheltered):sheltered+=1
+	if births!=families.born_count() or history.is_empty():return {}
+	var capacity:=_housing_capacity()
+	return {"day":day,"population":population,"ages":ages,"male":male,"female":female,"minors":population-adults,"adults":adults,"available_adults":available,
+		"housing":{"capacity":capacity,"sheltered":sheltered,"not_sheltered":population-sheltered,"shortage":maxi(0,population-capacity),"spare":maxi(0,capacity-population),"radius_m":int(CAMP_RADIUS_M),"capacity_limit":Families.MAX_LIVING},
+		"lifetime_births":births,"lifetime_deaths":deaths,"month":history.back().duplicate(),"history":history}
+
+func _record_population_month(history:Array[Dictionary],first_month:int,day:int,kind:String)->void:
+	var date:=CivilCalendar.date(day)
+	var index:=(int(date.year)-1)*12+int(date.month)-first_month
+	if index>=0 and index<history.size():history[index][kind]+=1
+
 # Only actual living identities contribute; minors can be ill but never
 # participate in a strike or count against an adult labor authorization.
 func crisis_view()->Dictionary:
@@ -282,6 +340,86 @@ func _death_row(id:String)->Dictionary:
 	var profession:String=str(st.profession)
 	var text:="%s%s died: %s."%[name," ("+profession+")" if not profession.is_empty() else "",str(st.cause)]
 	return {"key":"death:"+id,"day":int(st.death_day),"kind":"event","entity_id":id,"name":name,"profession":profession,"cause":str(st.cause),"text":text}
+## Persistent citizen life records are read from actual family births
+## and survival deaths, not the bounded notification/event ring. Keyset
+## pagination keeps only twenty rows regardless of lifetime population.
+const LIFE_HISTORY_PAGE_SIZE:=20
+const LIFE_HISTORY_QUERY_MAX:=96
+
+static func _life_history_before(a:Dictionary,b:Dictionary)->bool:
+	return int(a.day)>int(b.day) if int(a.day)!=int(b.day) else str(a.key)<str(b.key)
+
+func _life_history_detail(candidate:Dictionary,careers,safety)->Dictionary:
+	var id:String=candidate.entity_id
+	var row:=candidate.duplicate()
+	row["name"]=str(_people[id].display_name)
+	var date:=Families.Calendar.date(int(row.day))
+	row["month_name"]=str(date.name);row["month"]=int(date.month)+1;row["year"]=int(date.year);row["month_day"]=int(date.day)
+	if row.kind=="death":
+		var state:Dictionary=states[id]
+		row["cause"]=str(state.cause);row["profession"]=str(state.profession)
+		row["profession_origin"]="recorded" if not str(state.profession).is_empty() else ""
+		row["profession_day"]=int(row.day) if not str(state.profession).is_empty() else -1
+		if str(state.profession).is_empty():
+			var prior:Dictionary=careers.last_profession_record(id,int(row.day)) if careers!=null else {}
+			var old_safety:Dictionary=safety.last_profession_record(id,int(row.day)) if safety!=null else {}
+			if not old_safety.is_empty() and (prior.is_empty() or int(old_safety.day)>int(prior.day)):prior=old_safety
+			if not prior.is_empty():
+				row.profession=str(prior.name);row.profession_day=int(prior.day);row.profession_origin="last_duty"
+	return row
+
+func _life_history_matches(candidate:Dictionary,query:String,careers,safety)->bool:
+	if query.is_empty():return true
+	var row:=_life_history_detail(candidate,careers,safety)
+	var date:="%s %d Year %d %d-%02d-%02d day %d"%[row.month_name,row.month_day,row.year,row.year,row.month,row.month_day,row.day]
+	return ("%s %s %s %s %s %s"%[row.name,row.entity_id,row.kind,row.get("cause",""),row.get("profession",""),date]).to_lower().contains(query)
+
+func life_history_page(day:int,filter:String="all",query:String="",cursor:Dictionary={},direction:String="first",careers=null,safety=null)->Dictionary:
+	if day!=last_day or families==null or _construction==null or _stock==null or _construction.current_day()!=day or _construction.pending_work() or _stock.is_tick_pending() or int(_stock.clock)!=day*24:return {}
+	if filter not in ["all","birth","death"] or query.length()>LIFE_HISTORY_QUERY_MAX or direction not in ["first","older","newer"]:return {}
+	if (careers!=null and not careers.synchronized(day)) or (safety!=null and not safety.synchronized(day)):return {}
+	if direction=="first":
+		if not cursor.is_empty():return {}
+	elif cursor.size()!=2 or not cursor.get("key") is String or str(cursor.key).length()>80 or not _whole(cursor.get("day"),0,day):return {}
+	var needle:=query.strip_edges().to_lower()
+	var rows:Array[Dictionary]=[]
+	var total:=0;var preceding:=0;var anchor_found:=direction=="first"
+	# Scan authoritative identities directly; no full roster projection,
+	# whole event array, or history copies are retained.
+	for id in states:
+		var person:Dictionary=_people.get(id,{})
+		if person.is_empty():return {}
+		var state:Dictionary=states[id]
+		for kind in ["birth","death"]:
+			if filter!="all" and filter!=kind:continue
+			var event_day:=int(person.birth_day) if kind=="birth" else int(state.death_day)
+			if (kind=="birth" and bool(person.opening_resident)) or event_day<0 or event_day>day:continue
+			var candidate:Dictionary={"key":kind+":"+str(id),"entity_id":str(id),"kind":kind,"day":event_day}
+			if not _life_history_matches(candidate,needle,careers,safety):continue
+			total+=1
+			if direction!="first":
+				if candidate.key==cursor.key and event_day==int(cursor.day):
+					anchor_found=true;continue
+				var before:=_life_history_before(candidate,cursor)
+				if before:preceding+=1
+				if (direction=="older" and before) or (direction=="newer" and not before):continue
+			# Newer-page scans retain the rows closest to the anchor.
+			# Other scans retain the first (newest) rows in the eligible range.
+			if rows.size()==LIFE_HISTORY_PAGE_SIZE:
+				if direction=="newer" and not _life_history_before(rows.front(),candidate):continue
+				if direction!="newer" and not _life_history_before(candidate,rows.back()):continue
+			rows.insert(rows.bsearch_custom(candidate,_life_history_before),candidate)
+			if rows.size()>LIFE_HISTORY_PAGE_SIZE:
+				if direction=="newer":rows.pop_front()
+				else:rows.pop_back()
+	if not anchor_found:return {}
+	var offset:=0 if direction=="first" else preceding+1 if direction=="older" else maxi(0,preceding-rows.size())
+	var first:Dictionary={} if rows.is_empty() else {"day":rows.front().day,"key":rows.front().key}
+	var last:Dictionary={} if rows.is_empty() else {"day":rows.back().day,"key":rows.back().key}
+	for i in rows.size():rows[i]=_life_history_detail(rows[i],careers,safety)
+	return {"ok":true,"day":day,"total":total,"offset":offset,"rows":rows,"page_size":LIFE_HISTORY_PAGE_SIZE,
+		"has_previous":not rows.is_empty() and offset>0,"has_next":not rows.is_empty() and offset+rows.size()<total,"first":first,"last":last}
+
 func _append_event(day:int,key:String,text:String)->Dictionary:
 	var e:Dictionary={"day":day,"key":key,"kind":"event","text":text}
 	_events.append(e)

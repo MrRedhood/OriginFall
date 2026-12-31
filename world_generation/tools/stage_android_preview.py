@@ -22,6 +22,14 @@ MAX_ASSET_PACKS = 220  # 178 projected exact checked packs (current 148 + 18 sta
 MAX_DATA_BYTES = 24 * 1024**2
 MAX_ICON_BYTES = 8 * 1024**2
 MAX_ICON_PACKS = 32
+# One original already-authored mobile pack for the exact paid winnowing-yard
+# capability. It is not a new core roster identity or a generated mesh.
+WINNOWING_YARD_PACK = {
+    "repo_path": "assets/runtime/buildings/priority/Priority_Husbandry_005.glb",
+    "target": "game/building_assets/Priority_Husbandry_005.glb",
+    "sha256": "01e0fe08c1899e5c4a85e346846761d8fbf48aae4fcbdcd597a7c76c23c262ee",
+    "expected_bytes": 1667264,
+}
 MAX_TERRAIN_DETAIL_BYTES = 192 * 1024
 TERRAIN_DETAIL_PATH = Path("game/assets/terrain_detail.png")
 DATA_ROOT_FILES = {
@@ -118,6 +126,9 @@ def manifest_assets(project, content_tier="legacy"):
                 selected.append({"repo_path":str(path), "target":target, "sha256":row["sha256"],
                                  "expected_bytes":None, "domestic_search":model})
                 targets.add(target)
+        if WINNOWING_YARD_PACK["target"] in targets:
+            raise ValueError("Unexpected duplicate original winnowing-yard visual pack")
+        selected.append(WINNOWING_YARD_PACK.copy())
         return selected
 
     assets = {}
@@ -213,6 +224,8 @@ def manifest_assets(project, content_tier="legacy"):
         if row["path"] != "res://" + target:
             raise ValueError("Building runtime binding mismatch")
         add(str(p), target, row["sha256"], row["bytes"])
+    add(WINNOWING_YARD_PACK["repo_path"], WINNOWING_YARD_PACK["target"],
+        WINNOWING_YARD_PACK["sha256"], WINNOWING_YARD_PACK["expected_bytes"])
     # Independent worlds use just the six adult human R1 rigs. The
     # integrated stage can reuse the identical hash-checked files.
     registry = read_json(project / "game/data/citizen_visual_registry.json")

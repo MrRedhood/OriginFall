@@ -36,6 +36,7 @@ func run()->void:
 	var expected:Dictionary=scene._city_staffing_view()
 	check(not expected.is_empty() and expected.population==30 and expected.available==30 and expected.requested==0,"Actual starter city has authoritative 30 adults and no job requests")
 	check(expected.schools.tiers.starter.seats==0 and expected.schools.tiers.starter.campuses==0,"Unbuilt starter school contributes no classroom capacity")
+	check(expected.demographics.population==30 and expected.demographics.adults==30 and expected.demographics.housing.capacity==0 and expected.demographics.housing.shortage==30,"Actual population and shelter capacity of new settlement")
 	var hud=scene.hud_layout
 	var roster_provider:Callable=hud._workforce_provider
 	var roster_calls={"count":0,"while_report":0}
@@ -59,6 +60,8 @@ func run()->void:
 		check(Rect2(Vector2.ZERO,scene.ui_root.size).grow(2).encloses(hud._modal_cards[hud._workforce_dialog].get_global_rect()),"Aggregate report modal stays inside compact landscape "+str(screen))
 		check(hud._workforce_detail.scroll_active and hud._workforce_detail.text.contains("CURRENT WORK REQUESTS") and hud._workforce_detail.text.contains("EDUCATION"),"One scrollable report displays actual workforce and schools")
 		check(hud._workforce_detail.text.contains("Builder: 0 requested") and hud._workforce_detail.text.contains("Starter school: 0 campuses · 0 seats · 0 eligible learners"),"Displayed exact report values reflect actual empty starter construction/school")
+		check(hud._workforce_detail.text.contains("POPULATION & HOUSING") and hud._workforce_detail.text.contains("Housing: 0 usable places · 30 shortfall · 0 spare"),"Displayed actual housing shortage at both mobile sizes")
+		check(hud._workforce_detail.text.contains("30 adults (30 available)") and hud._workforce_detail.text.contains("July, Year 1: 0 births · 0 deaths") and hud._workforce_detail.text.contains("POPULATION CHANGES"),"Displayed actual age/worker and current monthly demographics")
 		for i in 3:hud._refresh_workforce()
 		check(int(roster_calls.while_report)==0,"Aggregate tab never calls full resident roster provider while it is active")
 		await click_physical(button)

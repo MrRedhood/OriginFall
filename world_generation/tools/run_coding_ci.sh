@@ -27,7 +27,7 @@ run virtual-sector-batching 90 'VIRTUAL_MULTIMESH_QA' --script res://game/tests/
 run building-static-batch 90 'BUILDING_STATIC_BATCH_QA' --script res://game/tests/verify_building_static_batch.gd
 run compatibility-light-budget 60 'COMPATIBILITY_LIGHT_BUDGET' --script res://game/tests/verify_compatibility_light_budget.gd
 run production-cohorts 300 'COHORT_QA' --script res://tests/verify_compatibility_cohorts.gd
-run exact-construction-recipe-bindings 180 'SUMMARY 600 checks; 0 failures' --script res://game/tests/verify_construction.gd
+run exact-construction-recipe-bindings 180 'SUMMARY 601 checks; 0 failures' --script res://game/tests/verify_construction.gd
 run natural-pack-mesh-index 180 'NATURAL_PACK_MESH_INDEX' --script res://tests/verify_natural_pack_mesh_index.gd
 run prepared-world-map 240 'PREPARED_WORLD_MAP' --script res://tests/verify_prepared_world_map.gd
 run chunk-stream-priority 240 'CHUNK_STREAM_PRIORITY' --script res://tests/verify_chunk_stream_priority.gd
@@ -52,6 +52,7 @@ run cross-owner-view 240 'CROSS_OWNER_VIEW_BINDING' --script res://game/tests/ve
 run camp-food 600 'CAMP_FOOD_QA' --script res://game/tests/verify_camp_food_routes.gd
 run regional-recipe 600 'REGIONAL_RECIPE_QA' --script res://game/tests/verify_regional_recipe_routes.gd
 run production-quota 600 'PRODUCTION_QUOTA_QA' --script res://game/tests/verify_production_quota.gd
+run stock-held-projection 180 'CITY_STOCK_REFRESH_CACHE_QA' --script res://game/tests/verify_city_stock_refresh_cache.gd
 run production-quota-reserve 600 'PRODUCTION_QUOTA_RESERVE_QA' --script res://game/tests/verify_production_quota_reserve.gd
 run early-workplaces 900 'EARLY_WORKPLACES_QA' --script res://game/tests/verify_early_workplaces.gd
 run late-regional-processing 900 'LATE_REGIONAL_PROCESSING_QA' --script res://game/tests/verify_late_regional_processing.gd
@@ -79,6 +80,8 @@ run limestone-margin 360 'LIMESTONE_MARGIN_QA' --script res://game/tests/verify_
 run limestone-downstream 360 'LIMESTONE_DOWNSTREAM_QA' --script res://game/tests/verify_limestone_downstream.gd
 run paid-roof-tile 360 'VILLAGE_KILN_ROOF_QA' --script res://game/tests/verify_village_kiln_roof_tile.gd
 run paid-kiln-sites 360 'PAID_KILN_SITES_QA' --script res://game/tests/verify_paid_kiln_sites.gd
+run village-latrine 360 'VILLAGE_LATRINE_QA' --script res://game/tests/verify_village_latrine.gd
+run winnowing-yard 360 'WINNOWING_YARD_QA' --script res://game/tests/verify_winnowing_yard.gd
 run exact-orchard-compatibility 360 'CITY_ORCHARD_PROCESSING_QA' --script res://game/tests/verify_city_orchard_processing.gd
 run paid-lime-chain 360 'LIME_CHAIN_QA' --script res://game/tests/verify_lime_material_chain.gd
 run paid-pozzolanic-concrete 360 'POZZOLANIC_CONCRETE_QA' --script res://game/tests/verify_pozzolanic_concrete.gd
@@ -89,11 +92,19 @@ run named-work-priority 180 'NAMED_WORK_PRIORITY_QA' --script res://game/tests/v
 run retail-ration-reserve 360 'CITY_RETAIL_RATION_RESERVE_QA' --script res://game/tests/verify_city_retail_ration_reserve.gd
 run retail-ration-session 360 'CITY_RETAIL_RATION_SESSION_QA' --script res://game/tests/verify_city_retail_ration_session.gd
 run staffing-report 180 'CITY_STAFFING_REPORT_QA' --script res://game/tests/verify_city_staffing_report.gd
+run population-planning 180 'CITY_POPULATION_PLANNING_QA' --script res://game/tests/verify_city_population_planning.gd
+run life-history 180 'CITY_LIFE_HISTORY_QA' --script res://game/tests/verify_city_life_history.gd
+run life-history-panel 240 'CITY_LIFE_HISTORY_PANEL_QA' --script res://game/tests/verify_city_life_history_panel.gd
 run staffing-panel 240 'CITY_STAFFING_PANEL_QA' --script res://game/tests/verify_city_staffing_panel.gd
 run alchemical-supportive-care 360 'ALCHEMICAL_SUPPORTIVE_QA' --script res://game/tests/verify_alchemical_supportive_care.gd
 run local-replenishment 360 'CITY_HAUL_REPLENISH_QA' --script res://game/tests/verify_city_haul_replenishment.gd
 run local-replenishment-session 360 'CITY_LOCAL_REPLENISH_SESSION_QA' --script res://game/tests/verify_city_haul_replenishment_session.gd
+run regional-replenishment 180 'CITY_REGIONAL_REPLENISH_QA' --script res://game/tests/verify_city_regional_replenish.gd
+run regional-replenishment-session 360 'CITY_REGIONAL_REPLENISH_SESSION_QA' --script res://game/tests/verify_city_regional_replenish_session.gd
 run crop-auto-harvest 180 'CROP_AUTO_HARVEST_QA' --script res://game/tests/verify_crop_auto_harvest.gd
+run crop-auto-sow 360 'CROP_AUTO_SOW_QA' --script res://game/tests/verify_crop_auto_sow.gd
+run crop-rotation 360 'CROP_ROTATION_QA' --script res://game/tests/verify_crop_rotation.gd
+run crop-auto-sow-session 360 'CROP_AUTO_SOW_SESSION_QA' --script res://game/tests/verify_crop_auto_sow_session.gd
 run crop-auto-harvest-session 180 'CROP_AUTO_HARVEST_SESSION_QA' --script res://game/tests/verify_crop_auto_harvest_session.gd
 run livestock-economy 360 'LIVESTOCK_ECONOMY_QA' --script res://game/tests/verify_livestock_economy.gd
 run city-blueprint-session 240 'CITY_BLUEPRINT_SESSION_QA' --script res://game/tests/verify_city_blueprint_session.gd

@@ -7,6 +7,7 @@ const Money=preload("res://game/scripts/city_citizen_money.gd")
 const Presenter=preload("res://game/scripts/building_presenter.gd")
 const Art=preload("res://game/ui/colony_art.gd")
 const Plans=preload("res://game/scripts/city_exterior_plans.gd")
+const Yard=preload("res://game/scripts/city_winnowing_yard.gd")
 var checks:=0
 var failures:=0
 
@@ -25,13 +26,23 @@ func run()->void:
 	check(s.configure(world),"V2 session")
 	var owner=s.construction
 	var presenter=Presenter.new()
+	root.add_child(presenter) # actual threaded mesh request must be allowed to finish
 	check(presenter.bind(world,owner),"renderer binding")
 	var count:=0
 	for plan in owner.definitions():
 		check(Money.building_price(plan)>0 and plan.stages.any(func(stage):return not stage.materials.is_empty()),plan.id+" real costs")
 		if not Plans.has(plan.id):continue
 		count+=1
-		check(presenter.preview_mesh(plan.id)!=null,plan.id+" site model")
+		var mesh:Mesh=presenter.preview_mesh(plan.id)
+		if plan.id==Yard.ID:
+			# This single activated yard now uses the authored imported pack,
+			# not the legacy synchronous procedural exterior preview.
+			var deadline:=Time.get_ticks_msec()+15000
+			while mesh==null and Time.get_ticks_msec()<deadline:
+				await process_frame
+				mesh=presenter.preview_mesh(plan.id)
+			check(mesh!=null and mesh.get_faces().size()/3==352,"Authored yard has exact real R0 preview, not legacy fallback")
+		check(mesh!=null,plan.id+" site model")
 		check(Art.v1_picture(plan.id)!=null,plan.id+" menu picture")
 	check(count==1610,"converted exterior count")
 	presenter.free()

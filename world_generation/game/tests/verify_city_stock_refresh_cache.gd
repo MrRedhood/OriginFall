@@ -30,10 +30,13 @@ func run()->void:
 	for id in ids:
 		if stock.credit_external(str(id),1+count%5,"qa:stockcache:"+str(count)):count+=1
 	ck(count==ids.size() and count>=2500,"actual production owner populated with every catalog resource")
-	var owner:Dictionary={"stock":stock,"calls":0,"use_key":true}
+	var owner:Dictionary={"stock":stock,"calls":0,"held_calls":0,"use_key":true}
 	hud._city_inventory_provider=func()->Dictionary:
 		owner.calls+=1
 		return owner.stock.inventory_snapshot()
+	hud._city_reserved_provider=func()->Dictionary:
+		owner.held_calls+=1
+		return owner.stock.reserved_stock_snapshot()
 	var revision:=func()->String:
 		if not owner.use_key:return ""
 		return str(owner.stock.get_instance_id())+":"+str(owner.stock.economy_revision())
@@ -56,11 +59,19 @@ func run()->void:
 	var new_us:=Time.get_ticks_usec()-new_start
 	var new_calls:int=owner.calls
 	ck(old_calls==ITERATIONS and new_calls==1,"unchanged owner revision projects once instead of every HUD poll")
+	ck(owner.held_calls==0,"Closed detailed inventory never queries held projection")
 	ck(before_totals==hud._city_stock_totals,"cached and uncached exact category totals agree")
 	for key in before_text:ck(before_text[key]==hud._stock_group_buttons[key].text,"exact category caption preserved "+key)
 	hud._open_stock_inventory("Timber")
 	var open_text:String=hud._stock_detail.text
 	ck(open_text.contains("Oak log") or open_text.to_lower().contains("oak log"),"real stock detail remains readable")
+	var held_open_calls:int=owner.held_calls
+	hud._stock_search.text="oak_log";hud._refresh_city_stock_detail()
+	ck(hud._stock_detail.text.to_lower().contains("oak log") and not hud._stock_detail.text.to_lower().contains("maple log"),"Exact resource ID search filters selected category")
+	ck(owner.calls==new_calls and owner.held_calls==held_open_calls,"Search changes reuse both owner projections at the same revision")
+	hud._stock_search.text="not_a_real_resource";hud._refresh_city_stock_detail()
+	ck(hud._stock_detail.text.contains("No resources match"),"Missing category search is explicit")
+	hud._stock_search.text="";hud._refresh_city_stock_detail()
 	hud._stock_empty.set_pressed_no_signal(true)
 	hud._refresh_city_stock_detail()
 	ck(owner.calls==new_calls,"category/filter changes reuse current inventory projection")
@@ -77,6 +88,23 @@ func run()->void:
 	var calls:int=owner.calls
 	hud._refresh_city_stock_detail();hud._refresh_city_stock_detail()
 	ck(owner.calls==calls+2,"empty revision never serves stale cached inventory")
+	owner.use_key=true
+	hud._stock_empty.set_pressed_no_signal(false)
+	ck(replacement.reserve_inputs({"oak_log":2},"qa:stockcache:held"),"Actual entire selected resource held in escrow")
+	hud._refresh_city_stock_detail()
+	var held_calls:int=owner.held_calls
+	ck(hud._stock_detail.text.contains("2 reserved / held") and hud._stock_detail.text.to_lower().contains("oak log  •  0") and int(hud._city_stock_totals.Timber)==0,"Held-only resource displayed without counting as available")
+	for i in 20:hud._refresh_city_stock_detail()
+	ck(owner.held_calls==held_calls,"Unchanged open inventory does not re-project held stock")
+	ck(replacement.release_reservation("qa:stockcache:held"),"Actual held stock returned once")
+	hud._refresh_city_stock_detail()
+	ck(owner.held_calls==held_calls+1 and hud._stock_detail.text.contains("0 reserved / held") and int(hud._city_stock_totals.Timber)==2 and replacement.audit().valid,"Release invalidates both held and available projections")
+	root.size=Vector2i(640,320)
+	for frame in 8:await process_frame
+	var card:Control=hud._modal_cards[hud._stock_dialog]
+	var geo=preload("res://game/scripts/physical_screen_geometry.gd")
+	ck(Rect2(Vector2.ZERO,scene.ui_root.size).grow(2).encloses(card.get_global_rect()),"Searchable stock category remains within compact screen")
+	ck(hud._stock_search.size.y*geo.screen_from_local(hud._stock_search).y.length()>=47.5 and hud._stock_empty.size.y*geo.screen_from_local(hud._stock_empty).y.length()>=47.5,"Search and Show empty retain 48px real touch height")
 	print("CITY_STOCK_REFRESH_CACHE_QA checks=",checks," failures=",failures," resources=",ids.size()," iterations=",ITERATIONS," uncached_usec=",old_us," cached_usec=",new_us," uncached_snapshots=",old_calls," cached_snapshots=",new_calls," static_memory_bytes=",OS.get_static_memory_usage())
 	scene.queue_free();await process_frame
 	quit(1 if failures else 0)

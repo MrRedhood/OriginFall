@@ -183,9 +183,10 @@ func check_settlers()->void:
 	if ProjectSettings.get_setting("application/config/v1_content_tier","legacy")!="v1":check(expected_triangles==15000,"Exact original thirty R1 triangle count")
 	check(visual.fire.visible and visual.actors.size()==30 and tier_ok and expected_triangles<=30*650 and visual.presenter.active_budget().triangles==expected_triangles,"Thirty checked R1 rigs, exact current triangle budget and visible campfire")
 	check(visual.firelight.is_visible_in_tree() and not visual.firelight.shadow_enabled and visual.firelight.omni_range==11.0,"One bounded camp light at close range")
+	check(visual.fire.has_node("SettlementFlag") and visual.fire.get_node("SettlementFlag").get_child_count()==3,"Founding marker has bounded original flag geometry, separate from gameplay services")
 	var cmd:={"api":1,"action":"place","definition_id":"BLD-000001","lat":p[0],"lon":p[1],"accept_conditional":true}
 	var rejected:Dictionary=s.command(cmd,0)
-	check(not rejected.ok and "Keep the campfire clear" in rejected.get("blockers",[]),"Protect the campfire")
+	check(not rejected.ok and "Keep the settlement marker clear" in rejected.get("blockers",[]),"Protect the settlement marker")
 	var result:Dictionary={}
 	for i in 60:
 		var ll:Array=w.geodesic(p[0],p[1],15+i*2,13)
