@@ -49,6 +49,8 @@ func _sync_good()->void:
 	var row:Dictionary=_goods[_resource.selected]
 	var totals:Dictionary=row.get("activity",{})
 	_history.text="All sites · sold %d · bought %d · net %d OriginCoin"%[int(totals.get("sold",0)),int(totals.get("bought",0)),int(totals.get("earned",0))-int(totals.get("spent",0))]
+	var external:Dictionary=row.get("finite_external_import",{})
+	if not external.is_empty():_history.text+="\nFinite external import: %d opening units shared by all sites; no passive restock."%int(external.units)
 	var food:Dictionary=row.get("food_reserve",{})
 	if not food.is_empty():_history.text+="\nLiving rations: %d available · %d protected · %d surplus."%[food.available,food.required,food.surplus]
 	var forecast:Dictionary=row.get("winter_reserve",{})

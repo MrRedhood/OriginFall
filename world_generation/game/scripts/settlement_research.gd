@@ -131,9 +131,9 @@ func bind(owner,catalog,base:Array)->void:
 	# money on unlock. Currency is optional; barter remains available.
 	var currencies:Array=[
 		["currency_cloth","OriginCoin · Cloth Currency","Stone Age",1,"","Enable OriginCoin in cloth form. No money existed before this research; currency does not grant free resources."],
-		["currency_metal","OriginCoin · Metal Coins","Copper Age",2,"currency_cloth","Convert the existing OriginCoin currency form to metal coins without changing balances."],
+		["currency_metal","OriginCoin · Metal Coins","Copper Age",2,"currency_cloth","Convert the existing OriginCoin currency form to metal coins without changing balances. In Bronze Age or later, unlock paid purchase of limited cast bronze at a completed researched trade site; no free stock."],
 		["currency_paper","OriginCoin · Paper Notes","Classical",3,"currency_metal","Convert the same OriginCoin balances to paper currency."],
-		["currency_digital","OriginCoin · Digital Currency","Modern",5,"currency_paper","Enable digital OriginCoin after cloth, metal and paper research. Existing balances remain conserved."]
+		["currency_digital","OriginCoin · Digital Currency","Modern",5,"currency_paper","Enable digital OriginCoin after cloth, metal and paper research. Existing balances remain conserved. In Modern or later, unlock paid purchase of limited aluminum ingot at a completed researched trade site; no passive replenishment."]
 	]
 	for entry in currencies:
 		var currency:=_node(str(entry[0]),str(entry[1]),ages.find(entry[2]),int(entry[3]),str(entry[4]))

@@ -3,6 +3,7 @@ extends RefCounted
 ## a real source mechanism from a reachable source, an owned resource, or a
 ## currently permitted production job. This module never discovers, credits,
 ## reserves, grows, spawns, or transports anything.
+const MaterialTrade=preload("res://game/scripts/city_player_material_trade.gd")
 const Managed=preload("res://game/scripts/managed_livestock.gd")
 const Playability=preload("res://game/scripts/city_playability.gd")
 const Binding=preload("res://game/scripts/gather_binding_catalog.gd")
@@ -93,6 +94,9 @@ func _build(revision:int,city_v2:bool,legacy_sphere:bool)->void:
 			var tree:Array=species[asset]
 			_route(str(tree[1]),"cultivation","Plant the exact owned tree propagule after basic agriculture research, wait through its perennial juvenile suitable days, and collect mature finite annual seasonal fruit. The same tree remains living.",asset,{"input_id":tree[0]})
 	if city_v2:
+		for resource in MaterialTrade.IMPORTS:
+			var offer:=MaterialTrade.import_detail(resource)
+			_route(resource,"finite_external_trade","Finite external merchant opening lot (%d units shared across trade sites, never passively restocked). Complete and maintain a valid researched trade site; reach %s, research %s and OriginCoin; earn finite credits by real sales. No domestic geology or manufacturing route is implied."%[offer.units,offer.era,str(offer.gate).replace("_"," ")],"",{"building_ids":[MaterialTrade.ID,MaterialTrade.WAREHOUSE,MaterialTrade.TERMINAL],"finite_initial_units":offer.units,"research_id":offer.gate,"era":offer.era})
 		_route(Volcanic.RESOURCE,"nearby","Nearby: V2 finite dry volcanic-margin fragments, when an otherwise-empty loose-source cell passes seeded local terrain checks. Not a quarry, ore reserve or guaranteed spawn.",Volcanic.ASSET)
 		_route(Granite.RESOURCE,"nearby","Nearby: V2 finite procedurally placed granite fragments in eligible otherwise-empty dry foothill cells adjoining actual alpine terrain. Collection requires safe local access, remains capped at three units per site per day, and never implies a mapped deposit, quarry or guaranteed spawn.",Granite.ASSET)
 		_route(BallClay.RESOURCE,"nearby","Nearby: V2 finite ball clay at otherwise-empty moist wetland soil margins adjoining verified original alluvial clay stock. Safe dry-footed access, maximum three units/site/day; no excavation, quarry, guaranteed spawn or regeneration.")
@@ -167,7 +171,7 @@ func describe(id:String,construction=null,production=null,context:Dictionary={})
 	for route in routes:lines.append(str(route.detail))
 	if connected>0:lines.append("%d catalog producer recipes have compatible construction definitions. Research, materials, labor, site and operating limits still apply."%connected)
 	elif not producers.is_empty():lines.append("Catalog producer recipes exist, but an executable construction route is not verified in this context.")
-	else:lines.append("No validated manufacturing producer in the catalog; use an actual natural/farm source when supported.")
+	else:lines.append("No validated manufacturing producer in the catalog; use an actual listed acquisition route when supported." if routes.any(func(r):return r.kind=="finite_external_trade") else "No validated manufacturing producer in the catalog; use an actual natural/farm source when supported.")
 	if playability=="reference_only":
 		lines.append("Reference only: no implemented acquisition route verified for this exact resource. Existing owned stock, if any, remains valid.")
 	else:

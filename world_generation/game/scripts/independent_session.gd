@@ -1306,15 +1306,15 @@ func storage_logistics_view(actor_lat:float,actor_lon:float,day:int,cursor:Strin
 
 func material_trade_view(instance_id:String,actor_lat:float,actor_lon:float,day:int)->Dictionary:
 	if player_trade==null or not ready or not synchronized(day) or extinct() or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for the active completed local city day."}
-	return player_trade.view(instance_id,actor_lat,actor_lon,day,current_techs())
+	return player_trade.view(instance_id,actor_lat,actor_lon,day,current_techs(),current_era())
 
 func material_trade_quote(instance_id:String,kind:String,resource:String,units:Variant,actor_lat:float,actor_lon:float,day:int)->Dictionary:
 	if player_trade==null or not ready or not synchronized(day) or extinct() or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for the active completed local city day."}
-	return player_trade.quote(instance_id,kind,resource,units,actor_lat,actor_lon,day,current_techs())
+	return player_trade.quote(instance_id,kind,resource,units,actor_lat,actor_lon,day,current_techs(),current_era())
 
 func command_material_trade(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)->Dictionary:
 	if player_trade==null or not ready or not synchronized(day) or extinct() or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for the active completed local city day."}
-	return player_trade.commit(raw,actor_lat,actor_lon,day,current_techs())
+	return player_trade.commit(raw,actor_lat,actor_lon,day,current_techs(),current_era())
 
 func notice_board_view(instance_id:String,actor_lat:float,actor_lon:float,day:int,journal)->Dictionary:
 	if _site_read_guard.is_valid() and not bool(_site_read_guard.call()):return {"ok":false,"reason":"Wait for the local city boundary."}

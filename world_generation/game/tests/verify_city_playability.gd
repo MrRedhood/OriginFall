@@ -4,6 +4,7 @@ extends SceneTree
 const World=preload("res://game/scripts/virtual_world.gd")
 const Session=preload("res://game/scripts/independent_session.gd")
 const Profiles=preload("res://game/scripts/asset_profiles.gd")
+const MaterialTrade=preload("res://game/scripts/city_player_material_trade.gd")
 const Supply=preload("res://game/scripts/city_resource_supply_coverage.gd")
 const Binding=preload("res://game/scripts/gather_binding_catalog.gd")
 const Guide=preload("res://game/scripts/recipe_book_panel.gd")
@@ -70,8 +71,10 @@ func run()->void:
 		var direct:Array=supply.source_routes(id,Binding.LATEST_REVISION,true)
 		var desc:=supply.describe(id,owner,null,{"flora_revision":Binding.LATEST_REVISION,"city_v2":true})
 		var route_kinds:Array=[]
+		var imports:Array=[]
 		for route in direct:
 			if route.kind not in route_kinds:route_kinds.append(route.kind)
+			if route.kind=="finite_external_trade":imports.append({"finite_initial_units":route.finite_initial_units,"era":route.era,"research_id":route.research_id,"building_ids":route.building_ids})
 			var input:String=str(route.get("input_id",""))
 			if input.is_empty():available[id]=true
 			else:
@@ -84,6 +87,7 @@ func run()->void:
 		ck(desc.playability==state,"Resource and guide classification agree "+id)
 		ck(producers.all(func(rid):return recipes.has(rid)),"Resource claims only executable producer binding "+id)
 		resources[id]={"status":state,"source_kinds":route_kinds,"producers":producers}
+		if not imports.is_empty():resources[id]["finite_external_trade"]=imports
 	for id in Managed.output_resources():
 		var route:=Classifier.livestock_product_route(id)
 		ck(resources.has(id) and resources[id].status=="playable" and "livestock" in resources[id].source_kinds,"Managed output advertises exact catalog resource "+id)
@@ -129,11 +133,24 @@ func run()->void:
 		ck(families.size()==1 and families[0].rank==session.research.ages.find("Industrial") and "material.civilian_hand_glass" in families[0].grants,"Exact later-era researched handcraft "+rid)
 	for d in definitions:
 		var missing:Dictionary={}
+		var import_bill:Dictionary={}
 		for stage in d.stages:
 			for id in stage.materials:
 				if not available.has(id):missing[id]=true
+				if MaterialTrade.IMPORTS.has(id):import_bill[id]=int(import_bill.get(id,0))+int(stage.materials[id])
 		var ids:=missing.keys();ids.sort()
 		buildings[d.id]["unwitnessed_material_routes"]=ids
+		if not import_bill.is_empty():buildings[d.id]["finite_external_material_requirements"]=import_bill
+	# Explicitly keep import-only provenance and the small finite balance in
+	# the source ledger; do not call these domestic production or unlimited.
+	for resource in MaterialTrade.IMPORTS:
+		var spec:Dictionary=MaterialTrade.IMPORTS[resource]
+		ck(resources[resource].source_kinds==["finite_external_trade"] and resources[resource].producers.is_empty() and resources[resource].finite_external_trade[0].finite_initial_units==spec.units,"Exact finite external import only "+resource)
+		ck(session.research.nodes.has(spec.gate) and session.research.nodes[spec.gate].rank<=session.research.ages.find(spec.era),"Exact existing research and later-era import gate "+resource)
+		var required:=0
+		for d in definitions:
+			if buildings[d.id].status=="playable":required+=int(buildings[d.id].get("finite_external_material_requirements",{}).get(resource,0))
+		ck(required>0 and required<=int(spec.units),"Opening merchant allotment covers one copy of every current affected operational plan "+resource)
 	for id in session.research.nodes:
 		var n:Dictionary=session.research.nodes[id]
 		ck(n.get("playability") in ["playable","reference_only"],"Classified research "+str(id))

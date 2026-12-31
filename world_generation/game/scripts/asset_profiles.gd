@@ -152,7 +152,7 @@ func definition(asset_id:String)->Dictionary:
 	if not result.is_empty() and asset_id==MaterialTrade.ID and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and MaterialTrade.matches(construction_catalog.definition(asset_id)):
 		result["profile_construction_scope"]="staged_construction"
 		result["description"]="Original authored building-materials supply yard, 11.65 × 9.85 m geometry within the unchanged paid 13 × 11 m reservation."
-		result["use"]="Player-confirmed purchases and sales of 17 exact supported materials, fuel, crafted goods and wild apples with one finite abstract external merchant. Twelve added types start with zero merchant stock and enter its offers only through actual player sales. Transparent prices, finite owned lots and counterparty credits. No tax, passive income, automatic sale or stock restock."
+		result["use"]="Player-confirmed purchases and sales of 17 baseline materials, fuel, crafted goods and wild apples plus two researched finite metal imports with one finite abstract external merchant. Twelve added types start with zero merchant stock and enter its offers only through actual player sales. Transparent prices, finite owned lots and counterparty credits. No tax, passive income, automatic sale or stock restock."
 		result["find"]="Completed researched yard on eligible drained ground. Select within 120 m to trade using OriginCoin after currency research."
 		result["acquire"]="Pay the three historical construction stages and research Neolithic Industry and OriginCoin. Only actual confirmed sales earn player credits."
 		result["status"]="Finite player goods trading implemented; no global NPC civilizations, merchant circulation or automatic income."
