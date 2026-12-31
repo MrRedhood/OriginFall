@@ -1,0 +1,2495 @@
+{
+  "max_materials_per_static_pack": 1,
+  "max_textures_per_static_pack": 1,
+  "missing_r0_count": 0,
+  "missing_r1_count": 0,
+  "missing_r2_count": 90,
+  "missing_r2_ids": [
+    "VEH-000001",
+    "VEH-000002",
+    "VEH-000003",
+    "VEH-000004",
+    "VEH-000005",
+    "VEH-000006",
+    "VEH-000007",
+    "VEH-000008",
+    "VEH-000009",
+    "VEH-000010",
+    "VEH-000011",
+    "VEH-000012",
+    "VEH-000013",
+    "VEH-000014",
+    "VEH-000015",
+    "VEH-000016",
+    "VEH-000017",
+    "VEH-000018",
+    "VEH-000019",
+    "VEH-000020",
+    "VEH-000021",
+    "VEH-000022",
+    "VEH-000023",
+    "VEH-000024",
+    "VEH-000025",
+    "VEH-000026",
+    "VEH-000027",
+    "VEH-000028",
+    "VEH-000029",
+    "VEH-000030",
+    "VEH-000032",
+    "VEH-000033",
+    "VEH-000034",
+    "VEH-000035",
+    "VEH-000036",
+    "VEH-000037",
+    "VEH-000038",
+    "VEH-000039",
+    "VEH-000040",
+    "VEH-000041",
+    "VEH-000042",
+    "VEH-000043",
+    "VEH-000044",
+    "VEH-000045",
+    "VEH-000046",
+    "VEH-000049",
+    "VEH-000050",
+    "VEH-000052",
+    "VEH-000053",
+    "VEH-000054",
+    "VEH-000055",
+    "VEH-000056",
+    "VEH-000057",
+    "VEH-000058",
+    "VEH-000059",
+    "VEH-000060",
+    "VEH-000061",
+    "VEH-000062",
+    "VEH-000063",
+    "VEH-000064",
+    "VEH-000065",
+    "VEH-000066",
+    "VEH-000067",
+    "VEH-000068",
+    "VEH-000069",
+    "VEH-000070",
+    "VEH-000071",
+    "VEH-000072",
+    "VEH-000073",
+    "VEH-000074",
+    "VEH-000075",
+    "VEH-000076",
+    "VEH-000077",
+    "VEH-000078",
+    "VEH-000079",
+    "VEH-000080",
+    "VEH-000081",
+    "VEH-000082",
+    "VEH-000083",
+    "VEH-000084",
+    "VEH-000085",
+    "VEH-000086",
+    "VEH-000087",
+    "VEH-000088",
+    "VEH-000089",
+    "VEH-000090",
+    "VEH-000091",
+    "VEH-000092",
+    "VEH-000093",
+    "VEH-000094"
+  ],
+  "motion_pack_count": 9,
+  "packs": {
+    "transport/Legacy_Air_Rail_001.glb": {
+      "animations": 0,
+      "bytes": 2027868,
+      "images": 0,
+      "kind": "static",
+      "materials": 1,
+      "mesh_count": 60,
+      "skins": 0,
+      "textures": 0
+    },
+    "transport/Legacy_Road_Agri_002.glb": {
+      "animations": 0,
+      "bytes": 1732528,
+      "images": 0,
+      "kind": "static",
+      "materials": 1,
+      "mesh_count": 54,
+      "skins": 0,
+      "textures": 0
+    },
+    "transport/Legacy_Routes_004.glb": {
+      "animations": 0,
+      "bytes": 1221112,
+      "images": 0,
+      "kind": "static",
+      "materials": 1,
+      "mesh_count": 39,
+      "skins": 0,
+      "textures": 0
+    },
+    "transport/Legacy_Water_003.glb": {
+      "animations": 0,
+      "bytes": 1039172,
+      "images": 0,
+      "kind": "static",
+      "materials": 1,
+      "mesh_count": 33,
+      "skins": 0,
+      "textures": 0
+    },
+    "transport/Priority_Support_003.glb": {
+      "animations": 0,
+      "bytes": 224028,
+      "images": 0,
+      "kind": "static",
+      "materials": 1,
+      "mesh_count": 9,
+      "skins": 0,
+      "textures": 0
+    },
+    "transport/Priority_Transport_001.glb": {
+      "animations": 0,
+      "bytes": 960004,
+      "images": 0,
+      "kind": "static",
+      "materials": 1,
+      "mesh_count": 33,
+      "skins": 0,
+      "textures": 0
+    },
+    "transport/Priority_Vehicles_002.glb": {
+      "animations": 0,
+      "bytes": 1183396,
+      "images": 0,
+      "kind": "static",
+      "materials": 1,
+      "mesh_count": 36,
+      "skins": 0,
+      "textures": 0
+    },
+    "vehicles/Vehicles_Civilian_Farm_008.glb": {
+      "animations": 0,
+      "bytes": 1270440,
+      "images": 1,
+      "kind": "static",
+      "materials": 1,
+      "mesh_count": 50,
+      "skins": 0,
+      "textures": 1
+    },
+    "vehicles/Vehicles_Civilian_Farm_Motion_008.glb": {
+      "animations": 9,
+      "bytes": 679248,
+      "images": 1,
+      "kind": "motion",
+      "materials": 1,
+      "mesh_count": 41,
+      "skins": 0,
+      "textures": 1
+    },
+    "vehicles/Vehicles_Civilian_Field_Rail_009.glb": {
+      "animations": 0,
+      "bytes": 1244460,
+      "images": 1,
+      "kind": "static",
+      "materials": 1,
+      "mesh_count": 50,
+      "skins": 0,
+      "textures": 1
+    },
+    "vehicles/Vehicles_Civilian_Field_Rail_Motion_009.glb": {
+      "animations": 10,
+      "bytes": 731180,
+      "images": 1,
+      "kind": "motion",
+      "materials": 1,
+      "mesh_count": 62,
+      "skins": 0,
+      "textures": 1
+    },
+    "vehicles/Vehicles_Civilian_Freight_007.glb": {
+      "animations": 0,
+      "bytes": 1267920,
+      "images": 1,
+      "kind": "static",
+      "materials": 1,
+      "mesh_count": 50,
+      "skins": 0,
+      "textures": 1
+    },
+    "vehicles/Vehicles_Civilian_Freight_Motion_007.glb": {
+      "animations": 10,
+      "bytes": 716084,
+      "images": 1,
+      "kind": "motion",
+      "materials": 1,
+      "mesh_count": 54,
+      "skins": 0,
+      "textures": 1
+    },
+    "vehicles/Vehicles_Civilian_Road_006.glb": {
+      "animations": 0,
+      "bytes": 1395420,
+      "images": 1,
+      "kind": "static",
+      "materials": 1,
+      "mesh_count": 50,
+      "skins": 0,
+      "textures": 1
+    },
+    "vehicles/Vehicles_Civilian_Road_Motion_006.glb": {
+      "animations": 10,
+      "bytes": 736804,
+      "images": 1,
+      "kind": "motion",
+      "materials": 1,
+      "mesh_count": 46,
+      "skins": 0,
+      "textures": 1
+    },
+    "vehicles/Vehicles_Civilian_Transition_005.glb": {
+      "animations": 0,
+      "bytes": 1063452,
+      "images": 1,
+      "kind": "static",
+      "materials": 1,
+      "mesh_count": 50,
+      "skins": 0,
+      "textures": 1
+    },
+    "vehicles/Vehicles_Civilian_Transition_Motion_005.glb": {
+      "animations": 10,
+      "bytes": 599824,
+      "images": 1,
+      "kind": "motion",
+      "materials": 1,
+      "mesh_count": 16,
+      "skins": 0,
+      "textures": 1
+    },
+    "vehicles/Vehicles_Civilian_Watercraft_004.glb": {
+      "animations": 0,
+      "bytes": 1218808,
+      "images": 1,
+      "kind": "static",
+      "materials": 1,
+      "mesh_count": 50,
+      "skins": 0,
+      "textures": 1
+    },
+    "vehicles/Vehicles_Civilian_Watercraft_Motion_004.glb": {
+      "animations": 10,
+      "bytes": 598848,
+      "images": 1,
+      "kind": "motion",
+      "materials": 1,
+      "mesh_count": 10,
+      "skins": 0,
+      "textures": 1
+    },
+    "vehicles/Vehicles_Cycles_AnimalDrawn_002.glb": {
+      "animations": 0,
+      "bytes": 1438952,
+      "images": 1,
+      "kind": "static",
+      "materials": 1,
+      "mesh_count": 50,
+      "skins": 0,
+      "textures": 1
+    },
+    "vehicles/Vehicles_Cycles_AnimalDrawn_Motion_002.glb": {
+      "animations": 8,
+      "bytes": 723892,
+      "images": 1,
+      "kind": "motion",
+      "materials": 1,
+      "mesh_count": 27,
+      "skins": 0,
+      "textures": 1
+    },
+    "vehicles/Vehicles_HumanPowered_001.glb": {
+      "animations": 0,
+      "bytes": 1202600,
+      "images": 1,
+      "kind": "static",
+      "materials": 1,
+      "mesh_count": 50,
+      "skins": 0,
+      "textures": 1
+    },
+    "vehicles/Vehicles_HumanPowered_Motion_001.glb": {
+      "animations": 7,
+      "bytes": 580208,
+      "images": 1,
+      "kind": "motion",
+      "materials": 1,
+      "mesh_count": 21,
+      "skins": 0,
+      "textures": 1
+    },
+    "vehicles/Vehicles_Wagons_Rivercraft_003.glb": {
+      "animations": 0,
+      "bytes": 1308020,
+      "images": 1,
+      "kind": "static",
+      "materials": 1,
+      "mesh_count": 50,
+      "skins": 0,
+      "textures": 1
+    },
+    "vehicles/Vehicles_Wagons_Rivercraft_Motion_003.glb": {
+      "animations": 10,
+      "bytes": 668204,
+      "images": 1,
+      "kind": "motion",
+      "materials": 1,
+      "mesh_count": 28,
+      "skins": 0,
+      "textures": 1
+    }
+  },
+  "r2_budget": 200,
+  "r2_over_budget": [
+    {
+      "budget": 200,
+      "id": "VEH-000095",
+      "r2_triangles": 212
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000096",
+      "r2_triangles": 256
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000101",
+      "r2_triangles": 280
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000102",
+      "r2_triangles": 208
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000103",
+      "r2_triangles": 304
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000104",
+      "r2_triangles": 320
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000105",
+      "r2_triangles": 272
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000110",
+      "r2_triangles": 280
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000156",
+      "r2_triangles": 300
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000158",
+      "r2_triangles": 396
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000159",
+      "r2_triangles": 312
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000160",
+      "r2_triangles": 288
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000161",
+      "r2_triangles": 344
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000162",
+      "r2_triangles": 264
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000164",
+      "r2_triangles": 216
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000165",
+      "r2_triangles": 276
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000166",
+      "r2_triangles": 260
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000172",
+      "r2_triangles": 240
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000173",
+      "r2_triangles": 238
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000178",
+      "r2_triangles": 304
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000179",
+      "r2_triangles": 256
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000180",
+      "r2_triangles": 248
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000181",
+      "r2_triangles": 264
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000182",
+      "r2_triangles": 288
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000183",
+      "r2_triangles": 392
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000184",
+      "r2_triangles": 324
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000185",
+      "r2_triangles": 373
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000186",
+      "r2_triangles": 268
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000187",
+      "r2_triangles": 236
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000193",
+      "r2_triangles": 284
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000194",
+      "r2_triangles": 284
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000195",
+      "r2_triangles": 212
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000198",
+      "r2_triangles": 392
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000199",
+      "r2_triangles": 352
+    },
+    {
+      "budget": 200,
+      "id": "VEH-000218",
+      "r2_triangles": 288
+    }
+  ],
+  "r2_over_budget_count": 35,
+  "registered_veh_count": 139,
+  "schema": 1,
+  "scope": "read_only_vehicle_geometry_audit",
+  "static_pack_count": 16,
+  "task_id": "AG-A09",
+  "total_glb_bytes": 25832472,
+  "total_ids_seen": 139,
+  "triangle_ranges": {
+    "R0": {
+      "count": 139,
+      "max": 1160,
+      "min": 105
+    },
+    "R1": {
+      "count": 139,
+      "max": 700,
+      "min": 76
+    },
+    "R2": {
+      "count": 49,
+      "max": 396,
+      "min": 80
+    }
+  },
+  "vehicles": {
+    "VEH-000001": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_HumanPowered_001.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 448,
+        "R1": 248
+      }
+    },
+    "VEH-000002": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_HumanPowered_001.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 220,
+        "R1": 164
+      }
+    },
+    "VEH-000003": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_HumanPowered_001.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 372,
+        "R1": 168
+      }
+    },
+    "VEH-000004": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_HumanPowered_001.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 284,
+        "R1": 92
+      }
+    },
+    "VEH-000005": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_HumanPowered_001.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 424,
+        "R1": 150
+      }
+    },
+    "VEH-000006": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_HumanPowered_001.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 796,
+        "R1": 264
+      }
+    },
+    "VEH-000007": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_HumanPowered_001.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 444,
+        "R1": 168
+      }
+    },
+    "VEH-000008": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_HumanPowered_001.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 468,
+        "R1": 204
+      }
+    },
+    "VEH-000009": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_HumanPowered_001.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 724,
+        "R1": 196
+      }
+    },
+    "VEH-000010": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_HumanPowered_001.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 760,
+        "R1": 236
+      }
+    },
+    "VEH-000011": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Cycles_AnimalDrawn_002.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 816,
+        "R1": 292
+      }
+    },
+    "VEH-000012": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Cycles_AnimalDrawn_002.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 856,
+        "R1": 248
+      }
+    },
+    "VEH-000013": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Cycles_AnimalDrawn_002.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 784,
+        "R1": 276
+      }
+    },
+    "VEH-000014": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Cycles_AnimalDrawn_002.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 760,
+        "R1": 244
+      }
+    },
+    "VEH-000015": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Cycles_AnimalDrawn_002.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 668,
+        "R1": 254
+      }
+    },
+    "VEH-000016": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Cycles_AnimalDrawn_002.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 592,
+        "R1": 218
+      }
+    },
+    "VEH-000017": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Cycles_AnimalDrawn_002.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 696,
+        "R1": 270
+      }
+    },
+    "VEH-000018": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Cycles_AnimalDrawn_002.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 130,
+        "R1": 88
+      }
+    },
+    "VEH-000019": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Cycles_AnimalDrawn_002.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 408,
+        "R1": 228
+      }
+    },
+    "VEH-000020": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Cycles_AnimalDrawn_002.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 732,
+        "R1": 272
+      }
+    },
+    "VEH-000021": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Wagons_Rivercraft_003.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 720,
+        "R1": 292
+      }
+    },
+    "VEH-000022": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Wagons_Rivercraft_003.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 718,
+        "R1": 294
+      }
+    },
+    "VEH-000023": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Wagons_Rivercraft_003.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 428,
+        "R1": 188
+      }
+    },
+    "VEH-000024": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Wagons_Rivercraft_003.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 714,
+        "R1": 274
+      }
+    },
+    "VEH-000025": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Wagons_Rivercraft_003.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 602,
+        "R1": 234
+      }
+    },
+    "VEH-000026": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Wagons_Rivercraft_003.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 402,
+        "R1": 178
+      }
+    },
+    "VEH-000027": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Wagons_Rivercraft_003.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 300,
+        "R1": 132
+      }
+    },
+    "VEH-000028": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Wagons_Rivercraft_003.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 232,
+        "R1": 152
+      }
+    },
+    "VEH-000029": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Wagons_Rivercraft_003.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 416,
+        "R1": 272
+      }
+    },
+    "VEH-000030": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Wagons_Rivercraft_003.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 270,
+        "R1": 182
+      }
+    },
+    "VEH-000032": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Watercraft_004.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 336,
+        "R1": 144
+      }
+    },
+    "VEH-000033": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Watercraft_004.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 380,
+        "R1": 208
+      }
+    },
+    "VEH-000034": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Watercraft_004.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 344,
+        "R1": 184
+      }
+    },
+    "VEH-000035": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Watercraft_004.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 376,
+        "R1": 220
+      }
+    },
+    "VEH-000036": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Watercraft_004.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 320,
+        "R1": 180
+      }
+    },
+    "VEH-000037": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Watercraft_004.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 492,
+        "R1": 268
+      }
+    },
+    "VEH-000038": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Watercraft_004.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 324,
+        "R1": 172
+      }
+    },
+    "VEH-000039": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Watercraft_004.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 668,
+        "R1": 292
+      }
+    },
+    "VEH-000040": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Watercraft_004.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 340,
+        "R1": 228
+      }
+    },
+    "VEH-000041": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Watercraft_004.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 228,
+        "R1": 122
+      }
+    },
+    "VEH-000042": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Transition_005.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 258,
+        "R1": 126
+      }
+    },
+    "VEH-000043": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Transition_005.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 416,
+        "R1": 228
+      }
+    },
+    "VEH-000044": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Transition_005.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 396,
+        "R1": 220
+      }
+    },
+    "VEH-000045": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Transition_005.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 386,
+        "R1": 202
+      }
+    },
+    "VEH-000046": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Transition_005.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 470,
+        "R1": 77
+      }
+    },
+    "VEH-000049": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Transition_005.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 286,
+        "R1": 144
+      }
+    },
+    "VEH-000050": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Transition_005.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 200,
+        "R1": 76
+      }
+    },
+    "VEH-000052": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Transition_005.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 308,
+        "R1": 152
+      }
+    },
+    "VEH-000053": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Transition_005.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 880,
+        "R1": 286
+      }
+    },
+    "VEH-000054": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Transition_005.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 760,
+        "R1": 236
+      }
+    },
+    "VEH-000055": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Road_006.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 698,
+        "R1": 258
+      }
+    },
+    "VEH-000056": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Road_006.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 690,
+        "R1": 270
+      }
+    },
+    "VEH-000057": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Road_006.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 484,
+        "R1": 264
+      }
+    },
+    "VEH-000058": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Road_006.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 412,
+        "R1": 206
+      }
+    },
+    "VEH-000059": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Road_006.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 688,
+        "R1": 276
+      }
+    },
+    "VEH-000060": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Road_006.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 684,
+        "R1": 272
+      }
+    },
+    "VEH-000061": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Road_006.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 696,
+        "R1": 284
+      }
+    },
+    "VEH-000062": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Road_006.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 688,
+        "R1": 276
+      }
+    },
+    "VEH-000063": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Road_006.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 670,
+        "R1": 256
+      }
+    },
+    "VEH-000064": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Road_006.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 682,
+        "R1": 260
+      }
+    },
+    "VEH-000065": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Freight_007.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 526,
+        "R1": 214
+      }
+    },
+    "VEH-000066": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Freight_007.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 726,
+        "R1": 270
+      }
+    },
+    "VEH-000067": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Freight_007.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 884,
+        "R1": 290
+      }
+    },
+    "VEH-000068": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Freight_007.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 696,
+        "R1": 272
+      }
+    },
+    "VEH-000069": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Freight_007.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 550,
+        "R1": 246
+      }
+    },
+    "VEH-000070": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Freight_007.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 508,
+        "R1": 216
+      }
+    },
+    "VEH-000071": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Freight_007.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 512,
+        "R1": 220
+      }
+    },
+    "VEH-000072": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Freight_007.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 560,
+        "R1": 260
+      }
+    },
+    "VEH-000073": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Freight_007.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 500,
+        "R1": 204
+      }
+    },
+    "VEH-000074": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Freight_007.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 476,
+        "R1": 188
+      }
+    },
+    "VEH-000075": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Farm_008.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 105,
+        "R1": 77
+      }
+    },
+    "VEH-000076": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Farm_008.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 422,
+        "R1": 190
+      }
+    },
+    "VEH-000077": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Farm_008.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 880,
+        "R1": 276
+      }
+    },
+    "VEH-000078": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Farm_008.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 576,
+        "R1": 260
+      }
+    },
+    "VEH-000079": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Farm_008.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 580,
+        "R1": 232
+      }
+    },
+    "VEH-000080": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Farm_008.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 632,
+        "R1": 272
+      }
+    },
+    "VEH-000081": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Farm_008.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 632,
+        "R1": 292
+      }
+    },
+    "VEH-000082": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Farm_008.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 680,
+        "R1": 284
+      }
+    },
+    "VEH-000083": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Farm_008.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 764,
+        "R1": 248
+      }
+    },
+    "VEH-000084": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Farm_008.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 310,
+        "R1": 160
+      }
+    },
+    "VEH-000085": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Field_Rail_009.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 728,
+        "R1": 288
+      }
+    },
+    "VEH-000086": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Field_Rail_009.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 314,
+        "R1": 158
+      }
+    },
+    "VEH-000087": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Field_Rail_009.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 554,
+        "R1": 232
+      }
+    },
+    "VEH-000088": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Field_Rail_009.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 508,
+        "R1": 220
+      }
+    },
+    "VEH-000089": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Field_Rail_009.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 584,
+        "R1": 240
+      }
+    },
+    "VEH-000090": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Field_Rail_009.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 342,
+        "R1": 86
+      }
+    },
+    "VEH-000091": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Field_Rail_009.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 676,
+        "R1": 260
+      }
+    },
+    "VEH-000092": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Field_Rail_009.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 870,
+        "R1": 274
+      }
+    },
+    "VEH-000093": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Field_Rail_009.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 628,
+        "R1": 288
+      }
+    },
+    "VEH-000094": {
+      "in_veh_profile": true,
+      "packs": [
+        "vehicles/Vehicles_Civilian_Field_Rail_009.glb"
+      ],
+      "states": [
+        "damaged",
+        "maintenance",
+        "used"
+      ],
+      "tiers": {
+        "R0": 660,
+        "R1": 284
+      }
+    },
+    "VEH-000095": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Air_Rail_001.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 908,
+        "R1": 580,
+        "R2": 212
+      }
+    },
+    "VEH-000096": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Air_Rail_001.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 992,
+        "R1": 624,
+        "R2": 256
+      }
+    },
+    "VEH-000098": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Air_Rail_001.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 396,
+        "R1": 284,
+        "R2": 188
+      }
+    },
+    "VEH-000099": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Air_Rail_001.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 612,
+        "R1": 292,
+        "R2": 164
+      }
+    },
+    "VEH-000100": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Air_Rail_001.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 340,
+        "R1": 260,
+        "R2": 200
+      }
+    },
+    "VEH-000101": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Air_Rail_001.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 516,
+        "R1": 388,
+        "R2": 280
+      }
+    },
+    "VEH-000102": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Air_Rail_001.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 444,
+        "R1": 316,
+        "R2": 208
+      }
+    },
+    "VEH-000103": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Air_Rail_001.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 804,
+        "R1": 508,
+        "R2": 304
+      }
+    },
+    "VEH-000104": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Air_Rail_001.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 732,
+        "R1": 436,
+        "R2": 320
+      }
+    },
+    "VEH-000105": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Air_Rail_001.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 516,
+        "R1": 340,
+        "R2": 272
+      }
+    },
+    "VEH-000106": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Air_Rail_001.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 444,
+        "R1": 284,
+        "R2": 164
+      }
+    },
+    "VEH-000110": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Air_Rail_001.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 1160,
+        "R1": 520,
+        "R2": 280
+      }
+    },
+    "VEH-000146": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Road_Agri_002.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 472,
+        "R1": 272,
+        "R2": 188
+      }
+    },
+    "VEH-000153": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Road_Agri_002.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 312,
+        "R1": 216,
+        "R2": 144
+      }
+    },
+    "VEH-000156": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Road_Agri_002.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 748,
+        "R1": 412,
+        "R2": 300
+      }
+    },
+    "VEH-000158": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Road_Agri_002.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 916,
+        "R1": 508,
+        "R2": 396
+      }
+    },
+    "VEH-000159": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Road_Agri_002.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 928,
+        "R1": 496,
+        "R2": 312
+      }
+    },
+    "VEH-000160": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Road_Agri_002.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 736,
+        "R1": 400,
+        "R2": 288
+      }
+    },
+    "VEH-000161": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Road_Agri_002.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 856,
+        "R1": 472,
+        "R2": 344
+      }
+    },
+    "VEH-000162": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Road_Agri_002.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 936,
+        "R1": 432,
+        "R2": 264
+      }
+    },
+    "VEH-000163": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Road_Agri_002.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 732,
+        "R1": 324,
+        "R2": 196
+      }
+    },
+    "VEH-000164": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Road_Agri_002.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 768,
+        "R1": 344,
+        "R2": 216
+      }
+    },
+    "VEH-000165": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Road_Agri_002.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 724,
+        "R1": 388,
+        "R2": 276
+      }
+    },
+    "VEH-000166": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Road_Agri_002.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 1064,
+        "R1": 456,
+        "R2": 260
+      }
+    },
+    "VEH-000167": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Road_Agri_002.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 168,
+        "R1": 104,
+        "R2": 80
+      }
+    },
+    "VEH-000169": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Road_Agri_002.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 808,
+        "R1": 296,
+        "R2": 140
+      }
+    },
+    "VEH-000172": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Road_Agri_002.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 688,
+        "R1": 352,
+        "R2": 240
+      }
+    },
+    "VEH-000173": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Road_Agri_002.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 882,
+        "R1": 398,
+        "R2": 238
+      }
+    },
+    "VEH-000176": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Road_Agri_002.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 772,
+        "R1": 364,
+        "R2": 188
+      }
+    },
+    "VEH-000177": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Water_003.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 488,
+        "R1": 248,
+        "R2": 176
+      }
+    },
+    "VEH-000178": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Water_003.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 680,
+        "R1": 424,
+        "R2": 304
+      }
+    },
+    "VEH-000179": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Water_003.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 492,
+        "R1": 316,
+        "R2": 256
+      }
+    },
+    "VEH-000180": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Water_003.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 504,
+        "R1": 312,
+        "R2": 248
+      }
+    },
+    "VEH-000181": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Water_003.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 528,
+        "R1": 336,
+        "R2": 264
+      }
+    },
+    "VEH-000182": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Water_003.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 552,
+        "R1": 360,
+        "R2": 288
+      }
+    },
+    "VEH-000183": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Water_003.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 752,
+        "R1": 464,
+        "R2": 392
+      }
+    },
+    "VEH-000184": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Water_003.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 720,
+        "R1": 432,
+        "R2": 324
+      }
+    },
+    "VEH-000185": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Water_003.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 561,
+        "R1": 433,
+        "R2": 373
+      }
+    },
+    "VEH-000186": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Water_003.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 504,
+        "R1": 328,
+        "R2": 268
+      }
+    },
+    "VEH-000187": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Water_003.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 532,
+        "R1": 308,
+        "R2": 236
+      }
+    },
+    "VEH-000192": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Air_Rail_001.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 704,
+        "R1": 416,
+        "R2": 120
+      }
+    },
+    "VEH-000193": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Air_Rail_001.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 1100,
+        "R1": 700,
+        "R2": 284
+      }
+    },
+    "VEH-000194": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Air_Rail_001.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 1052,
+        "R1": 556,
+        "R2": 284
+      }
+    },
+    "VEH-000195": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Air_Rail_001.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 812,
+        "R1": 532,
+        "R2": 212
+      }
+    },
+    "VEH-000197": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Air_Rail_001.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 372,
+        "R1": 260,
+        "R2": 192
+      }
+    },
+    "VEH-000198": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Air_Rail_001.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 1036,
+        "R1": 644,
+        "R2": 392
+      }
+    },
+    "VEH-000199": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Air_Rail_001.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 852,
+        "R1": 556,
+        "R2": 352
+      }
+    },
+    "VEH-000218": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Road_Agri_002.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 736,
+        "R1": 400,
+        "R2": 288
+      }
+    },
+    "VEH-000222": {
+      "in_veh_profile": true,
+      "packs": [
+        "transport/Legacy_Air_Rail_001.glb"
+      ],
+      "states": [],
+      "tiers": {
+        "R0": 134,
+        "R1": 106,
+        "R2": 94
+      }
+    }
+  }
+}

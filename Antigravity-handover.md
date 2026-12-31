@@ -15,7 +15,9 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 | AG-A01 | Antigravity | 2026-12-31 23:58 IST | a3b272429721f6b8f8bc19444f7654f85abdbfdc | `antigravity/audits/AG-A01/`, `antigravity/tools/ag_a01_asset_inventory.py`, `antigravity/tests/test_ag_a01_asset_inventory.py` | audit verified (released, committed `d7af4ce7`) |
 | AG-A05 | Antigravity | 2026-12-31 23:59 IST | a3b272429721f6b8f8bc19444f7654f85abdbfdc | `antigravity/audits/AG-A05/`, `antigravity/tools/ag_a05_material_evidence.py`, `antigravity/tests/test_ag_a05_material_evidence.py` | audit verified (released, committed `d7af4ce7`) |
 | AG-A02 | Antigravity | 2027-01-01 00:03 IST | c9b381dac8858e20846f4b41c0e6710766bc1fee | `antigravity/audits/AG-A02/`, `antigravity/tools/ag_a02_playable_matrix.py`, `antigravity/tests/test_ag_a02_playable_matrix.py` | audit verified (released, committed `c1589f99`) |
-| AG-A07 | Antigravity | 2027-01-01 00:06 IST | c1589f994301bdac7f1eb665a807390955c4853e | `antigravity/audits/AG-A07/`, `antigravity/tools/ag_a07_citizen_lod_audit.py`, `antigravity/tests/test_ag_a07_citizen_lod_audit.py` | audit verified (released) |
+| AG-A07 | Antigravity | 2027-01-01 00:06 IST | c1589f994301bdac7f1eb665a807390955c4853e | `antigravity/audits/AG-A07/`, `antigravity/tools/ag_a07_citizen_lod_audit.py`, `antigravity/tests/test_ag_a07_citizen_lod_audit.py` | audit verified (released, committed `5fa6893f`) |
+| AG-A05-LOGS | Antigravity | 2027-01-01 00:12 IST | 5fa6893f23b2dbfdd90e6fc9ce5451715c6c16d2 | `antigravity/audits/AG-A05/botanical_logs_evidence.*`, `antigravity/tools/ag_a05_botanical_logs.py`, `antigravity/tests/test_ag_a05_botanical_logs.py` | audit verified (released) |
+| AG-A09 | Antigravity | 2027-01-01 00:13 IST | 5fa6893f23b2dbfdd90e6fc9ce5451715c6c16d2 | `antigravity/audits/AG-A09/`, `antigravity/tools/ag_a09_vehicle_geometry_audit.py`, `antigravity/tests/test_ag_a09_vehicle_geometry_audit.py` | audit verified (released) |
 
 ## Required entry template (copy into the timeline for every implementation)
 
@@ -126,3 +128,32 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 - ✅ AG-A02 static classification audit and AG-A05 historic material evidence produced. Their old five 'blocked' labels describe static/domestic source paths; live current compiler is the authority and already has finite researched import routes, no unwitnessed ordinary stage bills. Dot working on reconciliation of static/raw vs dynamic/finite-route evidence; do not falsely reblock existing actual paid buildings or promote reference-only plans.
 - ✅ AG-A07 historical GLB audit flags 138 missing R2 tiers, 194 over-budget historical tiers (138 R0 +56 R1), 11,256 degenerate-triangle observations and 40 unskinned primitive observations; distinguish replicated mesh observations and intended rigid accessories before repair. Its active 26-archetype V1 geometry was not verified because 78 generated paths absent in Git checkout. Dot is improving audit integration to verify actual generated V1 geometry, not just count declared tiers; no new models or blanket LOD claims.
 - **Next:** source evidence for seven unsupported exact botanical sawmill log inputs and remaining biome/era/asset QA in independent AG lane. Root current runtime 9a570aa7, 857 operational-effect plans/1507 reference, 761 executable recipes, 868 resource routes, 634 source witnesses. AG audit docs and runtime must remain distinct.
+
+### 2027-01-01 00:14 IST — Antigravity — Task AG-A05 Addendum (7 Botanical Logs)
+- **State:** audit verified (released)
+- **Base main SHA / result commit SHA:** `5fa6893f23b2dbfdd90e6fc9ce5451715c6c16d2` / uncommitted (working copy)
+- **Exclusive files/paths and purpose:** `antigravity/tools/ag_a05_botanical_logs.py`, `antigravity/tests/test_ag_a05_botanical_logs.py` (1 test), `antigravity/audits/AG-A05/botanical_logs_evidence.json`, `antigravity/audits/AG-A05/botanical_logs_evidence.md`.
+- **What changed:** Checked Dot's 7 exact electric-sawmill botanical log inputs against `production_catalog.json`, `PLT.json`, `plant_ecology_profiles.json`, and `gather_bindings*.json` without substituting generic oak/pine IDs.
+- **Evidence:**
+  - `python3 antigravity/tests/test_ag_a05_botanical_logs.py -v` → 1/1 OK in 0.030s.
+  - `python3 antigravity/tools/ag_a05_botanical_logs.py --repo-root . --out-dir antigravity/audits/AG-A05` → `AG-A05-LOGS total=7 exact_matches=1 missing=6`.
+  - **`scots_pine_log`:** Exact authored species match `PLT-000155` (`form: "scots_pine"`, `wood_capacity: 240`, `growth_ticks: 10950`). `gather_bindings.json` currently maps `PLT-000155` `wood` → generic `pine_log`.
+  - **Other 6** (`english_oak_log`, `sessile_oak_log`, `white_oak_log`, `northern_red_oak_log`, `eastern_white_pine_log`, `lodgepole_pine_log`): **0** exact authored `PLT`/ecology witnesses in the current repo.
+- **Asset changes:** None (read-only audit).
+- **Integration:** Ready for Dot's decision on `PLT-000155` (`scots_pine_log` vs `pine_log`) and keeping the other 6 species gated until distinct assets exist.
+- **Next agent:** AG-A09 logged below.
+
+### 2027-01-01 00:15 IST — Antigravity — Task AG-A09
+- **State:** audit verified (released)
+- **Base main SHA / result commit SHA:** `5fa6893f23b2dbfdd90e6fc9ce5451715c6c16d2` / uncommitted (working copy)
+- **Exclusive files/paths and purpose:** `antigravity/tools/ag_a09_vehicle_geometry_audit.py`, `antigravity/tests/test_ag_a09_vehicle_geometry_audit.py` (1 test), `antigravity/audits/AG-A09/vehicle_geometry_audit.json`, `antigravity/audits/AG-A09/vehicle_geometry_audit.md`.
+- **What changed:** Binary glTF 2.0 audit of all 139 registered `VEH-*` IDs across both `assets/runtime/vehicles/` (9 static + 9 motion packs) and `assets/runtime/transport/` (7 static packs). Zero edits to original GLBs/Blends or Dot/Astra files.
+- **Evidence:**
+  - `python3 antigravity/tests/test_ag_a09_vehicle_geometry_audit.py -v` → 1/1 OK in 0.017s.
+  - `python3 antigravity/tools/ag_a09_vehicle_geometry_audit.py --repo-root . --out-dir antigravity/audits/AG-A09` → `AG-A09 veh=139 packs=16+9 missing_r0=0 missing_r1=0 missing_r2=90 r2_over=35`.
+  - All 139/139 vehicles have verified `R0` and `R1` meshes.
+  - **90** civilian vehicle IDs (in `assets/runtime/vehicles/`) lack `R2` tiers.
+  - **35** of the 49 legacy/priority vehicles (in `assets/runtime/transport/`) exceed the `R2 <= 200` triangle budget.
+- **Asset changes:** None (read-only audit).
+- **Integration:** Standalone audit. Identifies exact 90 missing `R2` IDs and 35 over-budget `R2` IDs for future non-destructive Blender derivative generation.
+- **Next agent:** AG-A08 (flora/fauna geometry & lifecycle), AG-A10 (building alignment & texture caps), or AG-Q01 (exact manifest/build audit).

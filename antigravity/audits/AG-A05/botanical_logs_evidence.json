@@ -1,0 +1,269 @@
+{
+  "exact_species_matches_found": 1,
+  "logs": {
+    "eastern_white_pine_log": {
+      "consumer_recipe_count": 2,
+      "consumer_recipes": [
+        {
+          "id": "plank_eastern_white_pine_log",
+          "inputs": {
+            "eastern_white_pine_log": 10
+          },
+          "outputs": {
+            "pine_plank": 7
+          },
+          "workstation": "BLD-000139"
+        },
+        {
+          "id": "city_season_eastern_white_pine_log",
+          "inputs": {
+            "eastern_white_pine_log": 10
+          },
+          "outputs": {
+            "dry_firewood": 5
+          },
+          "workstation": "BLD-000462"
+        }
+      ],
+      "exact_plt_matches": [],
+      "has_exact_authored_species_witness": false,
+      "in_production_catalog": true,
+      "producer_recipes": []
+    },
+    "english_oak_log": {
+      "consumer_recipe_count": 4,
+      "consumer_recipes": [
+        {
+          "id": "plank_english_oak_log",
+          "inputs": {
+            "english_oak_log": 10
+          },
+          "outputs": {
+            "oak_plank": 7
+          },
+          "workstation": "BLD-000139"
+        },
+        {
+          "id": "city_134_manual_english_oak_log",
+          "inputs": {
+            "english_oak_log": 10
+          },
+          "outputs": {
+            "oak_plank": 6
+          },
+          "workstation": "BLD-000134"
+        },
+        {
+          "id": "city_135_manual_english_oak_log",
+          "inputs": {
+            "english_oak_log": 10
+          },
+          "outputs": {
+            "oak_plank": 7
+          },
+          "workstation": "BLD-000135"
+        },
+        {
+          "id": "city_season_english_oak_log",
+          "inputs": {
+            "english_oak_log": 10
+          },
+          "outputs": {
+            "dry_firewood": 5
+          },
+          "workstation": "BLD-000461"
+        }
+      ],
+      "exact_plt_matches": [],
+      "has_exact_authored_species_witness": false,
+      "in_production_catalog": true,
+      "producer_recipes": []
+    },
+    "lodgepole_pine_log": {
+      "consumer_recipe_count": 2,
+      "consumer_recipes": [
+        {
+          "id": "plank_lodgepole_pine_log",
+          "inputs": {
+            "lodgepole_pine_log": 10
+          },
+          "outputs": {
+            "pine_plank": 7
+          },
+          "workstation": "BLD-000139"
+        },
+        {
+          "id": "city_season_lodgepole_pine_log",
+          "inputs": {
+            "lodgepole_pine_log": 10
+          },
+          "outputs": {
+            "dry_firewood": 5
+          },
+          "workstation": "BLD-000462"
+        }
+      ],
+      "exact_plt_matches": [],
+      "has_exact_authored_species_witness": false,
+      "in_production_catalog": true,
+      "producer_recipes": []
+    },
+    "northern_red_oak_log": {
+      "consumer_recipe_count": 2,
+      "consumer_recipes": [
+        {
+          "id": "plank_northern_red_oak_log",
+          "inputs": {
+            "northern_red_oak_log": 10
+          },
+          "outputs": {
+            "oak_plank": 7
+          },
+          "workstation": "BLD-000139"
+        },
+        {
+          "id": "city_season_northern_red_oak_log",
+          "inputs": {
+            "northern_red_oak_log": 10
+          },
+          "outputs": {
+            "dry_firewood": 5
+          },
+          "workstation": "BLD-000461"
+        }
+      ],
+      "exact_plt_matches": [],
+      "has_exact_authored_species_witness": false,
+      "in_production_catalog": true,
+      "producer_recipes": []
+    },
+    "scots_pine_log": {
+      "consumer_recipe_count": 4,
+      "consumer_recipes": [
+        {
+          "id": "plank_scots_pine_log",
+          "inputs": {
+            "scots_pine_log": 10
+          },
+          "outputs": {
+            "pine_plank": 7
+          },
+          "workstation": "BLD-000139"
+        },
+        {
+          "id": "city_134_manual_scots_pine_log",
+          "inputs": {
+            "scots_pine_log": 10
+          },
+          "outputs": {
+            "pine_plank": 6
+          },
+          "workstation": "BLD-000134"
+        },
+        {
+          "id": "city_135_manual_scots_pine_log",
+          "inputs": {
+            "scots_pine_log": 10
+          },
+          "outputs": {
+            "pine_plank": 7
+          },
+          "workstation": "BLD-000135"
+        },
+        {
+          "id": "city_season_scots_pine_log",
+          "inputs": {
+            "scots_pine_log": 10
+          },
+          "outputs": {
+            "dry_firewood": 5
+          },
+          "workstation": "BLD-000462"
+        }
+      ],
+      "exact_plt_matches": [
+        {
+          "form": "scots_pine",
+          "gather_bindings": [
+            {
+              "file": "world_generation/data/gather_bindings.json",
+              "lanes": {
+                "wood": "pine_log"
+              }
+            }
+          ],
+          "growth_ticks": 10950,
+          "name": "Pine",
+          "plt_id": "PLT-000155",
+          "wood_capacity": 240
+        }
+      ],
+      "has_exact_authored_species_witness": true,
+      "in_production_catalog": true,
+      "producer_recipes": []
+    },
+    "sessile_oak_log": {
+      "consumer_recipe_count": 2,
+      "consumer_recipes": [
+        {
+          "id": "plank_sessile_oak_log",
+          "inputs": {
+            "sessile_oak_log": 10
+          },
+          "outputs": {
+            "oak_plank": 7
+          },
+          "workstation": "BLD-000139"
+        },
+        {
+          "id": "city_season_sessile_oak_log",
+          "inputs": {
+            "sessile_oak_log": 10
+          },
+          "outputs": {
+            "dry_firewood": 5
+          },
+          "workstation": "BLD-000461"
+        }
+      ],
+      "exact_plt_matches": [],
+      "has_exact_authored_species_witness": false,
+      "in_production_catalog": true,
+      "producer_recipes": []
+    },
+    "white_oak_log": {
+      "consumer_recipe_count": 2,
+      "consumer_recipes": [
+        {
+          "id": "plank_white_oak_log",
+          "inputs": {
+            "white_oak_log": 10
+          },
+          "outputs": {
+            "oak_plank": 7
+          },
+          "workstation": "BLD-000139"
+        },
+        {
+          "id": "city_season_white_oak_log",
+          "inputs": {
+            "white_oak_log": 10
+          },
+          "outputs": {
+            "dry_firewood": 5
+          },
+          "workstation": "BLD-000461"
+        }
+      ],
+      "exact_plt_matches": [],
+      "has_exact_authored_species_witness": false,
+      "in_production_catalog": true,
+      "producer_recipes": []
+    }
+  },
+  "missing_authored_species_count": 6,
+  "schema": 1,
+  "scope": "read_only_exact_species_audit",
+  "task_id": "AG-A05-botanical-logs",
+  "total_target_logs": 7
+}
