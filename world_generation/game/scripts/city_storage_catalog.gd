@@ -2,11 +2,27 @@ extends RefCounted
 ## Existing verified building identities; the Early Trade Warehouse is already
 ## in the active Storage_Preservation_003.glb. Actual lot ownership always
 ## belongs to the shared production ledger.
+const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
 const Geometry=preload("res://game/scripts/city_safety_buildings.gd")
 static var _warehouse_mesh:ArrayMesh=null
 const ID:="BLD-000030"
 const PACK:="Storage_Preservation_003.glb"
 const IDS:=["BLD-000021","BLD-000023","BLD-000024","BLD-000027",ID]
+# Root Cellar is already an authored visual and an exact historical paid
+# exterior definition. Activate only its distinct finite root-stock custody.
+# Do not insert, replace or rewrite a previous construction catalog row.
+const CELLAR:="BLD-000026"
+const CELLAR_CAPACITY:=300
+const CELLAR_LOT:=50
+const CELLAR_GATE:="family_1_industry" # preserve original generic research family
+const CELLAR_RESOURCES:=["potato","carrot","turnip","beetroot","parsnip","radish","onion","garlic","cassava_root","sweet_potato_tuber","yam_tuber","taro_corm"]
+const CELLAR_ROLES:={"complete":"R1","near":"R0","far":"R2","construction":"R2","damaged":"R1"}
+const CELLAR_TRIANGLES:={"R0":344,"R1":228,"R2":222}
+const CELLAR_PACK_BYTES:=2542232
+const CELLAR_PACK_SHA256:="2e264251f50d8e6e9ad527f33ab255c5aa5cdb465161e1a56a1ecd50e8d97f97"
+static func cellar_matches(d:Dictionary)->bool:
+	return d.get("id")==CELLAR and d.get("role")=="exterior" and d.get("era")=="Neolithic" and d.get("exterior_style")=="hall" and float(d.get("site_width_m",0))==10.0 and float(d.get("site_depth_m",0))==8.0 and Exteriors.matches(d)
+static func cellar_allows(resource_id:String)->bool:return resource_id in CELLAR_RESOURCES
 
 static func has(id:String)->bool:return id==ID
 

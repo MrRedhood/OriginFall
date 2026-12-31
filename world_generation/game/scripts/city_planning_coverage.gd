@@ -11,11 +11,14 @@ const Civic=preload("res://game/scripts/city_civic_services.gd")
 const Safety=preload("res://game/scripts/city_safety_buildings.gd")
 const Play=preload("res://game/scripts/city_playability.gd")
 const Survival=preload("res://game/scripts/city_citizen_survival.gd")
+const Thermal=preload("res://game/scripts/city_thermal_service.gd")
 const GRID:=9
 const CELL_M:=40.0
+const THERMAL_CELL_M:=8.0
 const SITE_REACH_M:=160.0
 const LOCAL_PROJECT_M:=32.0
-const MODES:=["water","hygiene","services","bottlenecks","routes","frontage"]
+const MODES:=["water","hygiene","services","bottlenecks","routes","frontage","heat","cool"]
+static func cell_size(mode:String)->float:return THERMAL_CELL_M if mode in ["heat","cool"] else CELL_M
 static func _staff(rows:Array,key:String="station")->Dictionary:
 	var out:Dictionary={}
 	for r in rows:
@@ -30,10 +33,11 @@ static func _site_ids(mode:String)->Array:
 		"hygiene":return [Hygiene.BATH,Hygiene.CENTER,Hygiene.LATRINE]
 		"services":return Civic.SPECS.keys()+Safety.IDS+Play.SCHOOL_TIERS.keys()
 		"routes":return [Routes.ID,Routes.ROAD_ID]
+		"heat","cool":return Thermal.IDS.filter(func(id):return str(Thermal.spec(id).get("mode",""))==mode)
 	return []
 static func _fail(msg:String)->Dictionary:return {"ok":false,"reason":msg,"cells":[]}
 static func _severity(site:Dictionary,mode:String)->int:
-	if mode in ["bottlenecks","routes","frontage"]:return int(site.get("severity",0))
+	if mode in ["bottlenecks","routes","frontage","heat","cool"]:return int(site.get("severity",0))
 	if not site.operational:return 1
 	return 3 if int(site.get("evidence",0))>0 else 2
 ## Exact positive-area intersection of a reserved tile footprint and the
@@ -47,7 +51,20 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 	var w=session.world;var c=session.construction;var stock=session.production
 	var p:Array=w.global_meters(point[0],point[1])
 	if p.size()!=2 or not is_finite(p[0]) or not is_finite(p[1]) or not w.valid_location(point[0],point[1]):return _fail("Map center outside the world.")
-	var selected:Dictionary=c.planning_frontage(float(point[0]),float(point[1])) if mode=="frontage" else c.planning_sites(float(point[0]),float(point[1]),400.0,_site_ids(mode),mode=="bottlenecks")
+	var query_radius:=400.0
+	var cell_m:=cell_size(mode)
+	var thermal_owner=null
+	if mode in ["heat","cool"]:
+		if session.survival==null or session.survival.thermal==null:return _fail("Thermal service is unavailable for this session.")
+		thermal_owner=session.survival.thermal
+		# Broad phase includes the furthest grid sample center plus the
+		# greatest actual service radius; no whole-world search or fixed fake range.
+		var extent:=float(GRID-1)*.5*cell_m*sqrt(2.0)
+		var reach:=0.0
+		for id in _site_ids(mode):reach=maxf(reach,float(Thermal.spec(id).get("radius_m",0)))
+		query_radius=ceilf(extent+reach+1.0)
+		if not is_finite(query_radius) or query_radius>600.0:return _fail("Thermal service exceeds the bounded local inspection range.")
+	var selected:Dictionary=c.planning_frontage(float(point[0]),float(point[1])) if mode=="frontage" else c.planning_sites(float(point[0]),float(point[1]),query_radius,_site_ids(mode),mode=="bottlenecks")
 	if mode=="frontage" and not selected.get("ok",false):return _fail("Current local frontage unavailable.")
 	var sites:Array=selected.rows;var staff:Dictionary={};var visits:Dictionary={};var summary:Dictionary={};var scope:=""
 	var route_adjacency:Dictionary={}
@@ -81,6 +98,9 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 		"frontage":
 			summary={"displayed_maintained_sites":sites.size(),"shared_route_edge":0,"near_route_without_edge":0,"no_near_maintained_tile_route":0,"proximity_limit_m":selected.proximity_limit_m,"legacy_sites_omitted":selected.legacy_sites_omitted,"legacy_routes_omitted_within_2km":selected.legacy_routes_omitted_within_2km}
 			scope="Completed maintained tile sites. Green: positive shared edge with a maintained tile route; amber: geometric gap within %dm but no shared edge (corner contact included); red: no maintained tile route within %dm. Planned/unusable and legacy untiled routes do not count. Not door access, travel, freight, traffic or a gameplay bonus."%[int(selected.proximity_limit_m),int(selected.proximity_limit_m)]
+		"heat","cool":
+			summary={"displayed_sites":sites.size(),"planned_or_blocked":0,"inactive_today":0,"active_today":0}
+			scope=("Heating" if mode=="heat" else "Cooling / shade")+" service eligibility at the 8m cell centers (not the entire colored cell). Green: owner reports active service today; amber: built but inactive today; red: planned, unavailable or research blocked. Actual relief depends on eligible location, weather, capacity and operating requirements. No guarantee of indoor climate, electricity or service to every citizen. Inspect again after site or day changes."
 	for site in sites:
 		site["evidence"]=0
 		match mode:
@@ -109,11 +129,18 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 			"frontage":
 				var status_key:String=["","no_near_maintained_tile_route","near_route_without_edge","shared_route_edge"][int(site.severity)]
 				summary[status_key]=int(summary[status_key])+1
+			"heat","cool":
+				var thermal:Dictionary=thermal_owner.coverage_site(str(site.id),day)
+				if thermal.is_empty() or str(thermal.get("mode",""))!=mode or str(thermal.get("instance_id",""))!=str(site.id) or not is_finite(float(thermal.get("radius_m",0))) or float(thermal.get("radius_m",0))<=0:return _fail("Current thermal owner evidence unavailable.")
+				site["thermal"]=thermal
+				site["severity"]=1 if not bool(thermal.get("operational",false)) or not bool(thermal.get("researched",false)) else 3 if bool(thermal.get("active",false)) else 2
+				var status_key:String=["","planned_or_blocked","inactive_today","active_today"][int(site.severity)]
+				summary[status_key]=int(summary[status_key])+1
 	var cells:Array=[];var step:=LOCAL_PROJECT_M if mode=="bottlenecks" else SITE_REACH_M
 	for iz in range(GRID):
 		for ix in range(GRID):
 			# Integer metre cells: positive z follows the map coordinate system.
-			var x:=float(p[0])+(ix-4)*CELL_M;var z:=float(p[1])+(iz-4)*CELL_M
+			var x:=float(p[0])+(ix-4)*cell_m;var z:=float(p[1])+(iz-4)*cell_m
 			if x<0 or z<0 or x>=w.side_length_m or z>=w.side_length_m:
 				cells.append({"column":ix,"row":iz,"outside":true,"grade":0,"sites":0});continue
 			var geo:Array=[] if mode in ["routes","frontage"] else w.from_global_meters(x,z);var grade:=0;var nearby:=0
@@ -123,8 +150,9 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 					var severity:=_severity(site,mode)
 					grade=severity if nearby==0 else mini(grade,severity)
 				else:
-					if w.distance_m(geo[0],geo[1],site.lat,site.lon)>step:continue
+					var reach:=float(site.thermal.radius_m) if mode in ["heat","cool"] else step
+					if w.distance_m(geo[0],geo[1],site.lat,site.lon)>reach:continue
 					grade=maxi(grade,_severity(site,mode))
 				nearby+=1
 			cells.append({"column":ix,"row":iz,"x_m":x,"z_m":z,"outside":false,"grade":grade,"sites":nearby})
-	return {"ok":true,"mode":mode,"day":day,"grid_size":GRID,"cell_m":CELL_M,"cells":cells,"sites":sites,"site_count":int(selected.total),"truncated":bool(selected.truncated),"summary":summary,"scope":scope,"reason":"Nearest 128 sites shown; dense-area cells may omit sites." if selected.truncated else "Current completed-day planning evidence."}
+	return {"ok":true,"mode":mode,"day":day,"grid_size":GRID,"cell_m":cell_m,"cells":cells,"sites":sites,"site_count":int(selected.total),"truncated":bool(selected.truncated),"summary":summary,"scope":scope,"reason":"Nearest 128 sites shown; dense-area cells may omit sites." if selected.truncated else "Current completed-day planning evidence."}

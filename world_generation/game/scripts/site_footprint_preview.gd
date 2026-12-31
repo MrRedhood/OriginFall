@@ -133,6 +133,7 @@ var ring:MeshInstance3D
 var _requested:=""
 var _until_ms:=0
 const Art=preload("res://game/ui/colony_art.gd")
+const Thermal=preload("res://game/scripts/city_thermal_service.gd")
 
 func _overlay(label:String,alpha:float)->MeshInstance3D:
 	var node:=MeshInstance3D.new()
@@ -194,8 +195,9 @@ func _draw_preview(world,quote:Dictionary,day:int,points:PackedVector3Array)->vo
 		lines.surface_end()
 		grid.material_override.albedo_color=Color(tint,.82);grid.mesh=lines;grid.show()
 	else:grid.hide()
-	var radius:=int(Art.RANGES.get(id,0))
-	if radius==0:return
+	var thermal:Dictionary=Thermal.spec(id)
+	var radius:=float(thermal.get("radius_m",Art.RANGES.get(id,0)))
+	if not is_finite(radius) or radius<=0 or radius>600:return
 	var band:=ImmediateMesh.new()
 	band.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
 	for i in 49:
@@ -204,5 +206,6 @@ func _draw_preview(world,quote:Dictionary,day:int,points:PackedVector3Array)->vo
 		band.surface_add_vertex(point)
 		band.surface_add_vertex(point-Vector3(dir.x,0,dir.y)*maxf(1.0,radius*.017))
 	band.surface_end()
-	ring.material_override.albedo_color=Color("#53dcdacc")
+	# Thermal rings are planned eligibility, never an active green service.
+	ring.material_override.albedo_color=Color("#53dcdacc") if thermal.is_empty() else Color("#ff9185cc") if quote.status=="prohibited" else Color("#ffd081cc")
 	ring.mesh=band;ring.show()

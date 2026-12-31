@@ -16,6 +16,7 @@ const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
+const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
 const PortableCatalog=preload("res://game/scripts/city_portable_shelter_catalog.gd")
@@ -63,6 +64,8 @@ func visual_catalog()->Dictionary:
 		for k in ["complete","near","far","construction","damaged"]:
 			roles[k]=str(d.mesh_roles.get(k,""))
 		var entry:={"id":str(d.id),"pack_file":str(d.pack_file),"mesh_roles":roles,"state_mesh_proxy":bool(d.get("state_mesh_proxy",false))}
+		if StarterMarket.has(str(d.id)):
+			entry["pack_file"]=StarterMarket.PACK;entry["mesh_roles"]=StarterMarket.ROLES.duplicate(true);entry["authored_starter_market"]=true
 		if Footpath.is_route(str(d.id)):entry["procedural_path"]=true
 		if Plots.is_plot(str(d.id)):entry["procedural_plot"]=true
 		if SafetyBuildings.has(str(d.id)):entry["procedural_safety"]=true
@@ -77,6 +80,8 @@ func visual_catalog()->Dictionary:
 		if RawWaterCatalog.has(str(d.id)):entry["procedural_raw_water_tank"]=true
 		if str(d.id)==Winnowing.ID and owner.has_method("tile_placement_enabled") and owner.has_method("definition") and owner.tile_placement_enabled() and Winnowing.matches(owner.definition(Winnowing.ID)):
 			entry["pack_file"]=Winnowing.PACK;entry["mesh_roles"]=Winnowing.ROLES.duplicate(true);entry["state_mesh_proxy"]=true;entry["authored_winnowing_yard"]=true
+		elif str(d.id)==StorageBuildings.CELLAR and owner.has_method("tile_placement_enabled") and owner.has_method("definition") and owner.tile_placement_enabled() and StorageBuildings.cellar_matches(owner.definition(StorageBuildings.CELLAR)):
+			entry["pack_file"]=StorageBuildings.PACK;entry["mesh_roles"]=StorageBuildings.CELLAR_ROLES.duplicate(true);entry["state_mesh_proxy"]=true;entry["authored_root_cellar"]=true
 		elif d.has("exterior_style"):entry["procedural_exterior"]=true
 		if PortableCatalog.has(str(d.id)):entry["procedural_portable_shelter"]=true
 		if MasonryCatalog.has(str(d.id)):entry["procedural_masonry_workshop"]=true

@@ -4,6 +4,8 @@ extends RefCounted
 ## Day-level abstract exposure, wellbeing, and nonviolent work refusal.
 ## Not a clinical model, not a crime simulator, and never a second stock ledger.
 const SCHEMA:=3
+const THERMAL_SCHEMA:=4
+const Thermal=preload("res://game/scripts/city_thermal_service.gd")
 # Abstract game-health risk, not clinical diagnosis: untreated surface/rain
 # rations increase exposure; completed washing and protected-source rations
 # reduce it. Illness temporarily reduces labor, but does not itself kill.
@@ -37,6 +39,7 @@ var start_day:=0
 var states:Dictionary={}
 var _people:Dictionary={}
 var families
+var thermal
 var _food_ids:Array[String]=[]
 var _water_ids:Array[String]=[]
 var _events:Array=[]
@@ -48,6 +51,7 @@ var last_summary:Dictionary={}
 
 func _init(world,production,construction,camp)->void:
 	_world=world;_stock=production;_construction=construction;_camp=camp
+	thermal=Thermal.new(world,production,construction,camp)
 	families=Families.new(int(world.world_seed) if world!=null else 0,camp)
 	_people=families.people
 	for id in _people:states[id]=_initial_state()
@@ -122,7 +126,7 @@ func living_residents()->Array[Dictionary]:
 # Scan lifetime identities but retain at most MAX_LIVING living keys, and
 # materialize only the bounded set needed by the renderer. No cached
 # authority: a same-day death, labor refusal or loaded registry is visible
-# immediately. Returned rows contain only immutable identity/appearance.
+# immediately. Rows contain identity/appearance and bounded current thermal scalars.
 func render_roster(limit:int=64,minor_reserve:int=16)->Dictionary:
 	var cap:=clampi(limit,1,64)
 	var living:Array=[]
@@ -141,9 +145,20 @@ func render_roster(limit:int=64,minor_reserve:int=16)->Dictionary:
 		selected=adults.slice(0,adult_count)+minors.slice(0,mini(minors.size(),cap-adult_count))
 	var people:Array[Dictionary]=[]
 	var workers:Array[String]=[]
+	var has_measured_thermal:=has_method("thermal_status")
 	for id in selected:
 		var p:Dictionary=families.people[id]
-		people.append({"entity_id":id,"species_id":p.species_id,"sex":p.sex,"visual_stage":families._stage(families.age_days(id,last_day)),"display_name":p.display_name})
+		var state:Dictionary=states[id]
+		var cold:=int(state.cold);var heat:=int(state.heat)
+		var feels:="mixed" if cold>0 and heat>0 else ("cold" if cold>0 else ("hot" if heat>0 else "comfortable"))
+		# New authoritative daily thermal service can supply a current
+		# measured feeling. Legacy saves use only their actual risk
+		# accumulators, never a guessed camera/cosmetic temperature.
+		if has_measured_thermal:
+			var measured:Variant=call("thermal_status",id)
+			if measured is Dictionary and int(measured.get("day",-1))==last_day and measured.get("feels") in ["cold","hot","comfortable"]:
+				feels=str(measured.feels)
+		people.append({"entity_id":id,"species_id":p.species_id,"sex":p.sex,"visual_stage":families._stage(families.age_days(id,last_day)),"display_name":p.display_name,"cold_exposure":cold,"heat_exposure":heat,"thermal_feels":feels})
 		if not bool(states[id].withholding) and families.adult(id,last_day):workers.append(id)
 	return {"people":people,"working_ids":workers,"living_count":living.size()}
 
@@ -257,6 +272,17 @@ func crisis_status(id:String)->Dictionary:
 	if st.is_empty() or int(st.death_day)>=0:return {}
 	return {"illness_days":int(st.illness_days),"tax_strike":bool(st.tax_strike),"basic_withholding":bool(st.basic_withholding)}
 
+# Exact selected-resident availability. No full roster or role history
+# projection, and a preference never changes the authoritative workforce.
+func selected_work_status(id:String)->Dictionary:
+	var state:Dictionary=states.get(id,{})
+	if state.is_empty() or not families.people.has(id):return {}
+	var alive:=int(state.death_day)<0
+	var adult:bool=families.adult(id,last_day)
+	var available:=alive and adult and not bool(state.withholding)
+	var status:="Deceased; no workforce" if not alive else "Child; not in workforce" if not adult else "Voluntary income-tax strike" if state.tax_strike else "Illness leave" if int(state.illness_days)>0 else "Withholding labor" if state.withholding else "Available for work"
+	return {"alive":alive,"adult":adult,"available":available,"status":status}
+
 func mean_wellbeing()->float:
 	var count:=0
 	var total:=0
@@ -330,6 +356,42 @@ func _sheltered(ids:Array,day:int,temp:float)->Dictionary:
 	var candidates:=_order(ids,"cold" if temp<15 else "heat",day)
 	for i in mini(_shelter_capacity(),candidates.size()):people[candidates[i]]=true
 	return people
+
+func thermal_status(id:String)->Dictionary:return thermal.status(id)
+
+func _thermal_positions(ids:Array,sheltered:Dictionary,context:Dictionary)->Dictionary:
+	var locations:Dictionary={}
+	var camp_pos:Dictionary={"lat":float(_camp.point[0]),"lon":float(_camp.point[1]),"kind":"camp","id":""}
+	for id in ids:locations[id]=camp_pos
+	if not sheltered.is_empty() and _construction.has_method("housing_locations_in_radius"):
+		var homes:Array=_construction.housing_locations_in_radius(camp_pos.lat,camp_pos.lon,CAMP_RADIUS_M,sheltered.size())
+		var people:Array=sheltered.keys();var at:=0
+		for home in homes:
+			for n in int(home.capacity):
+				if at>=people.size():break
+				locations[people[at]]={"lat":home.lat,"lon":home.lon,"id":home.id,"kind":"shelter"};at+=1
+	for id in context.get("shifts",{}):
+		if not locations.has(id):continue
+		var shift:Dictionary=context.shifts[id]
+		var station:=str(shift.get("station",""));var role:=str(shift.get("role",""))
+		if role=="craftsman":
+			var job:Dictionary=_stock.job(station);station=str(job.get("station_instance",""))
+		var workplace:Dictionary=_construction.get_instance(station)
+		if not workplace.is_empty():
+			locations[id]={"lat":float(workplace.lat),"lon":float(workplace.lon),"id":station,"kind":"worksite"}
+		else:
+			# The named shift is real, but no authoritative point was
+			# recorded for this travel/work. Never grant proximity comfort.
+			locations[id]={"lat":camp_pos.lat,"lon":camp_pos.lon,"kind":"transit","id":""}
+	for visit in context.get("visits",[]):
+		var id:=str(visit.get("entity_id",""));var station:=str(visit.get("station",""))
+		if not locations.has(id) or context.get("shifts",{}).has(id):continue
+		var venue:Dictionary=_construction.get_instance(station)
+		if not venue.is_empty():
+			locations[id]={"lat":float(venue.lat),"lon":float(venue.lon),"id":station,"kind":"visit"}
+	for id in context.get("travellers",[]):
+		if locations.has(id):locations[id]={"lat":camp_pos.lat,"lon":camp_pos.lon,"kind":"transit","id":""}
+	return locations
 
 func _severity(value:float)->int:return clampi(ceili(value/5.0),1,15)
 
@@ -458,7 +520,7 @@ func _names(names:Array)->String:
 	for i in excerpt.size():excerpt[i]=str(excerpt[i]).left(40)
 	return ", ".join(excerpt)+(" and %d others"%(names.size()-excerpt.size()) if names.size()>excerpt.size() else "")
 
-func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={},washed_ids:Variant=null,taxed_ids:Array=[])->Dictionary:
+func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={},washed_ids:Variant=null,taxed_ids:Array=[],thermal_context:Variant=null)->Dictionary:
 	if tax_percent<0 or tax_percent>100:return {"ok":false,"reason":"Tax percentage outside 0..100."}
 	if day==last_day:return {"ok":true,"day":day,"living":living_count(),"workforce":workforce_capacity(),"food":0,"water":0,"deaths":[],"births":[],"events":[]}
 	if day!=last_day+1 or day>MAX_DAY or _camp==null or _camp.point.size()!=2 or _construction.current_day()!=day or _stock.clock!=day*24 or _stock.is_tick_pending():
@@ -498,6 +560,13 @@ func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={},washed_i
 	var water:=_allocate(ids,_water_ids,"thirst",day)
 	var req:Dictionary=food.requirements.duplicate()
 	req.merge(water.requirements)
+	var sheltered:=_sheltered(ids,day,temp)
+	var comfort:Dictionary={}
+	if thermal_context is Dictionary:
+		var locations:=_thermal_positions(ids,sheltered,thermal_context)
+		comfort=thermal.prepare(day,locations,_order(ids,"cold" if temp<15 else "heat",day),thermal_context.get("techs",[]))
+		if not comfort.ok:return comfort
+		if int(comfort.fuel)>0:req[Thermal.FUEL]=int(comfort.fuel)
 	if not req.is_empty():
 		var receipt:=_receipt(day)
 		if not _stock.reserve_inputs(req,receipt):return {"ok":false,"reason":"Daily ration stock reservation refused: "+str(_stock.last_error)}
@@ -508,7 +577,7 @@ func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={},washed_i
 			return {"ok":false,"reason":"Daily ration consumption refused."}
 		_ration_ids[receipt]=true;ration_days+=1
 		total_food+=int(food.count);total_water+=int(water.count)
-	var sheltered:=_sheltered(ids,day,temp)
+	if not comfort.is_empty():thermal.commit(day,comfort)
 	var deaths:Array=[];var events:Array=[]
 	var old_food_missing:int=int(last_summary.get("food_missing",0));var old_water_missing:int=int(last_summary.get("water_missing",0))
 	var food_missing:=ids.size()-int(food.count);var water_missing:=ids.size()-int(water.count)
@@ -533,12 +602,13 @@ func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={},washed_i
 		var adult:bool=families.adult(id,day)
 		var fed:bool=food.people.has(id);var hydrated:bool=water.people.has(id);var inside:bool=sheltered.has(id)
 		st.sheltered=inside
+		var local_temp:float=float(comfort.get("latest",{}).get(id,{}).get("effective_c",temp))
 		var cold_limit:= (-8.0 if adult else -5.0) if inside else (2.0 if adult else 5.0)
 		var heat_limit:= (38.0 if adult else 36.0) if inside else (32.0 if adult else 30.0)
 		st.hunger=maxi(0,int(st.hunger)-2) if fed else mini(100,int(st.hunger)+1)
-		st.thirst=maxi(0,int(st.thirst)-2) if hydrated else mini(100,int(st.thirst)+ (2 if temp>heat_limit+8 else 1))
-		st.cold=mini(100,int(st.cold)+_severity(cold_limit-temp)) if temp<cold_limit else maxi(0,int(st.cold)-2)
-		st.heat=mini(100,int(st.heat)+_severity(temp-heat_limit)) if temp>heat_limit else maxi(0,int(st.heat)-2)
+		st.thirst=maxi(0,int(st.thirst)-2) if hydrated else mini(100,int(st.thirst)+ (2 if local_temp>heat_limit+8 else 1))
+		st.cold=mini(100,int(st.cold)+_severity(cold_limit-local_temp)) if local_temp<cold_limit else maxi(0,int(st.cold)-2)
+		st.heat=mini(100,int(st.heat)+_severity(local_temp-heat_limit)) if local_temp>heat_limit else maxi(0,int(st.heat)-2)
 		# Sanitation exposure is explicitly tied to today's consumed source,
 		# actual absence of daily wash service and already-ill residents.
 		# The seven-day threshold prevents any single risky ration from
@@ -554,7 +624,7 @@ func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={},washed_i
 			if _crisis_roll(id,day,"illness")<susceptibility:
 				st.illness_days=3+_crisis_roll(id,day,"duration")%5
 				st.sanitation_exposure=0
-		var distress:=int(not fed)*3+int(not hydrated)*5+int(temp<cold_limit or temp>heat_limit)*4+int(int(st.illness_days)>0)*2
+		var distress:=int(not fed)*3+int(not hydrated)*5+int(local_temp<cold_limit or local_temp>heat_limit)*4+int(int(st.illness_days)>0)*2
 		st.wellbeing=_daily_wellbeing(int(st.wellbeing),distress,tax_percent if adult else 0)
 		# A care visit is a small comfort effect, never a cure. Even the
 		# largest visit cannot offset the minimum actual deprivation loss.
@@ -634,7 +704,10 @@ func validate_tax_history(money)->bool:
 	return true
 
 func snapshot()->Dictionary:
-	return {"schema":SCHEMA,"families":families.snapshot(),"start_day":start_day,"last_day":last_day,"states":states.duplicate(true),"events":_events.duplicate(true),"ration_days":ration_days,"total_food":total_food,"total_water":total_water,"summary":last_summary.duplicate(true)}
+	var result:Dictionary={"schema":SCHEMA,"families":families.snapshot(),"start_day":start_day,"last_day":last_day,"states":states.duplicate(true),"events":_events.duplicate(true),"ration_days":ration_days,"total_food":total_food,"total_water":total_water,"summary":last_summary.duplicate(true)}
+	var climate:Dictionary=thermal.snapshot()
+	if not climate.is_empty():result["schema"]=THERMAL_SCHEMA;result["thermal"]=climate
+	return result
 
 static func _whole(value:Variant,minimum:int,maximum:int)->bool:
 	return (value is int or value is float) and is_finite(float(value)) and float(value)==floorf(float(value)) and int(value)>=minimum and int(value)<=maximum
@@ -653,7 +726,7 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 	else:return false
 	var legacy:bool=candidate.get("schema")==1
 	var crisis_legacy:bool=legacy or candidate.get("schema")==2
-	if candidate.size()!=(9 if legacy else 10) or not _whole(candidate.get("schema"),1,SCHEMA) or not _whole(candidate.get("last_day"),maxi(0,completed_day-1),completed_day) or not _whole(candidate.get("start_day"),0,int(candidate.last_day)):return false
+	if candidate.size()!=(9 if legacy else (11 if candidate.get("schema")==THERMAL_SCHEMA else 10)) or not _whole(candidate.get("schema"),1,THERMAL_SCHEMA) or not _whole(candidate.get("last_day"),maxi(0,completed_day-1),completed_day) or not _whole(candidate.get("start_day"),0,int(candidate.last_day)):return false
 	var first:=int(candidate.start_day);var day:=int(candidate.last_day)
 	if not _whole(candidate.get("ration_days"),0,day-first) or not _whole(candidate.get("total_food"),0,(day-first)*Families.MAX_LIVING) or not _whole(candidate.get("total_water"),0,(day-first)*Families.MAX_LIVING):return false
 	if not candidate.get("states") is Dictionary or not candidate.get("events") is Array or candidate.events.size()>MAX_EVENTS or not candidate.get("summary") is Dictionary:return false
@@ -731,6 +804,8 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 	for change_day in change_days:
 		population_at+=int(changes[change_day])
 		population_totals.append(population_at)
+	var next_thermal=Thermal.new(_world,_stock,_construction,_camp)
+	if candidate.get("schema")==THERMAL_SCHEMA and not next_thermal.restore(candidate.get("thermal"),day,first,next_families.people,restored,production_data):return false
 	var receipt_ids:Dictionary={};var counted_food:=0;var counted_water:=0;var exposed_water_days:Array[int]=[]
 	var prefix:="survival:%s:"%str(_world.world_seed)
 	for id in production_data.reservations:
@@ -742,18 +817,19 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 		if ration_day<=first or ration_day>day or str(id)!=_receipt(ration_day):return false
 		var receipt:Variant=production_data.reservations[id]
 		if not receipt is Dictionary or receipt.get("status")!="consumed" or not _whole(receipt.get("hour"),ration_day*24,ration_day*24) or not receipt.get("requirements") is Dictionary or receipt.requirements.is_empty():return false
-		var ration_food:=0;var ration_water:=0;var exposed:=false
+		var ration_food:=0;var ration_water:=0;var exposed:=false;var fuel:=0
 		for resource in receipt.requirements:
 			var amount:Variant=receipt.requirements[resource]
 			if not _whole(amount,1,Families.MAX_LIVING):return false
-			if resource in _food_ids:ration_food+=int(amount)
+			if resource==Thermal.FUEL:fuel=int(amount)
+			elif resource in _food_ids:ration_food+=int(amount)
 			elif resource in _water_ids:
 				ration_water+=int(amount)
 				if resource in EXPOSED_WATER_IDS:exposed=true
 			else:return false
 		var change_index:int=change_days.bsearch(ration_day,false)-1
 		var alive_before:int=population_totals[change_index] if change_index>=0 else 0
-		if ration_food>alive_before or ration_water>alive_before:return false
+		if ration_food>alive_before or ration_water>alive_before or fuel!=next_thermal.fuel_on_day(ration_day):return false
 		counted_food+=ration_food;counted_water+=ration_water;receipt_ids[id]=true
 		if exposed:exposed_water_days.append(ration_day)
 	if receipt_ids.size()!=int(candidate.ration_days) or counted_food!=int(candidate.total_food) or counted_water!=int(candidate.total_water):return false
@@ -774,7 +850,7 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 		var through:int=exposed_water_days.bsearch(int(event.day),false)
 		if through<EXPOSURE_ONSET:return false
 		if str(event.key).begins_with("crisis:illness_start:") and int(exposed_water_days[through-1])!=int(event.day):return false
-	families=next_families;_people=families.people
+	families=next_families;_people=families.people;thermal=next_thermal
 	states=restored;_events=restored_events;_ration_ids=receipt_ids
 	start_day=first;last_day=day;ration_days=receipt_ids.size();total_food=counted_food;total_water=counted_water;last_summary=summary
 	return true

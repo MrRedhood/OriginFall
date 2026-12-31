@@ -7,7 +7,8 @@ const BARN:="PBL-000201"
 const OPERATIONAL_MIN_CONDITION:=3000
 const LIVESTOCK_IDS:=[PASTURE,BARN,"PBL-000093","PBL-000098","PBL-000099","PBL-000204"]
 const FARM_IDS:=["PBL-000115","PBL-000114","PBL-000113","PBL-000208","PBL-000209","PBL-000119"]
-const IDS:=LIVESTOCK_IDS+FARM_IDS
+const STORAGE_YARD:="BLD-930001" # Gameplay-only dry stockyard; no additional authored visual ID.
+const IDS:=LIVESTOCK_IDS+FARM_IDS+[STORAGE_YARD]
 const FARM_KINDS:={"PBL-000115":"general","PBL-000114":"paddy","PBL-000113":"specialized","PBL-000208":"specialized","PBL-000209":"specialized","PBL-000119":"specialized"}
 const FARM_CROPS:={"PBL-000114":["rice"],"PBL-000113":["sugarcane_stalk"],"PBL-000208":["cotton_seed"],"PBL-000209":["flax_seed"],"PBL-000119":["sunflower_seed","mustard_seed"]}
 const FARM_NAMES:={"PBL-000115":"General Crop Farm","PBL-000114":"Rice Paddy Farm","PBL-000113":"Sugarcane Farm","PBL-000208":"Cotton Farm","PBL-000209":"Flax Farm","PBL-000119":"Oilseed Farm"}
@@ -17,13 +18,16 @@ static func supports_species(id:String,species:String)->bool:return species in A
 static func has_shelter(id:String)->bool:return id in [BARN,"PBL-000098","PBL-000099","PBL-000204"]
 static func is_plot(id:String)->bool:return id in IDS
 static func is_farm(id:String)->bool:return id in FARM_IDS
-static func minimum(id:String)->int:return 1 if is_farm(id) else 10
+static func is_storage_yard(id:String)->bool:return id==STORAGE_YARD
+static func minimum(id:String)->int:return 2 if is_storage_yard(id) else 1 if is_farm(id) else 10
+static func maximum(id:String)->int:return 50 if is_storage_yard(id) else 200
 static func valid_size(w:Variant,d:Variant,id:String="")->bool:
 	for n in [w,d]:
-		if not (n is int or n is float) or not is_finite(float(n)) or float(n)!=floorf(float(n)) or n<minimum(id) or n>200:return false
+		if not (n is int or n is float) or not is_finite(float(n)) or float(n)!=floorf(float(n)) or n<minimum(id) or n>maximum(id):return false
 	return true
 static func definition(id:String,w:int=10,d:int=10)->Dictionary:
 	if not is_plot(id) or not valid_size(w,d,id):return {}
+	if is_storage_yard(id):return _yard_definition(w,d)
 	if is_farm(id):return _farm_definition(id,w,d)
 	var perimeter:=2*(w+d)
 	var area:=w*d
@@ -33,6 +37,17 @@ static func definition(id:String,w:int=10,d:int=10)->Dictionary:
 	var stages:Array=[{"name":"Mark and fence enclosure","labor_hours":perimeter*2,"materials":{"oak_branch":fence,"common_reed_fiber":ceili(perimeter/4.0)}}]
 	if barn:stages.append({"name":"Build modular covered shelter","labor_hours":area*2,"materials":{"oak_branch":flooring*4,"common_reed_fiber":flooring*2}})
 	return {"id":id,"name":NAMES[id],"era":"Neolithic","width_m":float(w),"depth_m":float(d),"site_width_m":float(w),"site_depth_m":float(d),"max_slope_deg":8.0 if barn else 12.0,"role":"livestock","capacity":floori(area/20.0),"techs":["wood.basic"],"stages":stages,"maintenance":{"oak_branch":maxi(1,ceili(perimeter/20.0)),"common_reed_fiber":maxi(1,ceili(perimeter/40.0))},"wear_per_day":2,"workstation_tags":[],"site_rule":"drained","notes":"Sized fenced livestock infrastructure. Capacity is geometric planning capacity, not livestock admission or production.","asset_path":"","pack_file":"","mesh_roles":{},"state_mesh_proxy":true,"procedural_plot":true}
+static func storage_capacity(w:int,d:int)->int:return w*d*4 if valid_size(w,d,STORAGE_YARD) else 0
+static func _yard_definition(w:int,d:int)->Dictionary:
+	var area:=w*d
+	var border:=2*(w+d)
+	return {"id":STORAGE_YARD,"name":"Open dry storage yard","era":"Stone Age","width_m":float(w),"depth_m":float(d),"site_width_m":float(w),"site_depth_m":float(d),"max_slope_deg":8.0,"role":"storage","capacity":storage_capacity(w,d),"techs":[],"stages":[{"name":"Clear and mark dry stockyard","labor_hours":maxi(4,ceili(area/2.0)),"materials":{"oak_branch":maxi(1,ceili(border/4.0)),"river_pebble":maxi(1,ceili(area/4.0))}}],"maintenance":{"oak_branch":maxi(1,ceili(border/20.0))},"wear_per_day":1,"workstation_tags":[],"site_rule":"drained","notes":"Open yard for dry durable stone and timber; four stock units per square metre. Completed construction required. Deposits reserve actual available stock, not additional resources. No perishables or automatic cargo delivery.","asset_path":"","pack_file":"","mesh_roles":{},"state_mesh_proxy":true,"procedural_plot":true}
+static func expand_storage_yard(base:Dictionary)->Dictionary:
+	if not base.get("records") is Array:return {}
+	var out:=base.duplicate(true)
+	out.compatible_prefix_counts.append(out.records.size())
+	out.records.append(base_definition(STORAGE_YARD))
+	return out
 static func _farm_definition(id:String,w:int,d:int)->Dictionary:
 	var area:=w*d
 	var specialized:bool=FARM_KINDS[id]!="general"
@@ -68,6 +83,7 @@ static func valid_surface(value:Variant,w:int,d:int)->bool:
 	return true
 static func mesh(id:String,w:int,d:int,heights:Array=[])->ArrayMesh:
 	if not is_plot(id) or not valid_size(w,d,id):return null
+	if is_storage_yard(id):return _yard_mesh(w,d,heights)
 	if is_farm(id):return _farm_mesh(id,w,d,heights)
 	var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var x:=float(w)/2;var z:=float(d)/2
@@ -89,6 +105,20 @@ static func mesh(id:String,w:int,d:int,heights:Array=[])->ArrayMesh:
 		_quad(st,Vector3(0,4.5,-bz),Vector3(bx,3,-bz),Vector3(bx,3,bz),Vector3(0,4.5,bz))
 	st.generate_normals()
 	var mat:=StandardMaterial3D.new();mat.albedo_color=Color("#785b76" if id=="PBL-000204" else "#9f6748" if id==BARN else "#97774c");mat.cull_mode=BaseMaterial3D.CULL_DISABLED;mat.roughness=1.0
+	st.set_material(mat);return st.commit()
+static func _yard_mesh(w:int,d:int,heights:Array)->ArrayMesh:
+	if not heights.is_empty() and not valid_surface(heights,w,d):return null
+	var points:=perimeter_points(w,d)
+	var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in points.size():
+		var j:=(i+1)%points.size()
+		var a:=Vector3(points[i].x,float(heights[i]) if not heights.is_empty() else 0.0,points[i].y)
+		var b:=Vector3(points[j].x,float(heights[j]) if not heights.is_empty() else 0.0,points[j].y)
+		var center:=Vector3(0,0.05,0)
+		for pos in [a+Vector3.UP*0.05,b+Vector3.UP*0.05,center]:st.add_vertex(pos)
+		_quad(st,a,b,b+Vector3.UP*0.18,a+Vector3.UP*0.18)
+	st.generate_normals()
+	var mat:=StandardMaterial3D.new();mat.albedo_color=Color("#90826c");mat.roughness=1.0;mat.cull_mode=BaseMaterial3D.CULL_DISABLED
 	st.set_material(mat);return st.commit()
 static func _quad(st:SurfaceTool,a:Vector3,b:Vector3,c:Vector3,d:Vector3)->void:
 	for p in [a,b,c,a,c,d]:st.add_vertex(p)

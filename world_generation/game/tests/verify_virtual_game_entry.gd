@@ -252,6 +252,18 @@ func run()->void:
 	var services:Array=scene.build_catalog.matches.map(func(d):return d.id)
 	check("BLD-000036" not in services and "BLD-920010" not in services,"Locked watchtower and police station hidden from starter Services menu")
 	check(scene.workshop.research.locked_building("BLD-000036")=="Community Safety & Watch" and scene.workshop.research.locked_building("BLD-920010")=="Police & Public Safety","Safety buildings locked by actual research families")
+	# Starter logistics must be discoverable in the ordinary unlocked mobile
+	# build menu, not merely reachable via backend commands/reference gallery.
+	scene.build_catalog.open_category("Stores")
+	var store_ids:Array=scene.build_catalog.matches.map(func(d):return d.id)
+	var yard_index:int=store_ids.find("BLD-930001");var market_index:int=store_ids.find("BLD-930002")
+	check(yard_index>=0 and market_index>=0 and "BLD-000030" not in store_ids,"Starter yard and fixed market visible; later warehouse still research-locked")
+	if yard_index>=0:
+		scene.build_catalog._select(yard_index)
+		check(not scene.build_catalog.preview.disabled and scene.build_catalog.hero.texture!=null and scene.build_catalog.info.text.contains("drag to size"),"Actual yard visual card describes adjustable paid footprint")
+	if market_index>=0:
+		scene.build_catalog._select(market_index)
+		check(not scene.build_catalog.preview.disabled and scene.build_catalog.hero.texture!=null and scene.build_catalog.info.text.contains("7 × 6 tiles") and not scene.build_catalog.info.text.contains("drag to size"),"Actual market visual card uses fixed 7×6 footprint")
 	var food_button:Button=hud._city_categories[1]
 	var food_point:=preload("res://game/scripts/physical_screen_geometry.gd").point(food_button,food_button.size*.5)
 	for down in [true,false]:
@@ -334,6 +346,30 @@ func run()->void:
 			var profile:Dictionary=scene.profile_catalog.inspect(hit.asset,hit.id,hit.observed)
 			check(profile.has("citizen_visual") and profile.instance_id==hit.id and profile.observed["Resident ID"]==hit.id,"Real resident appearance profile")
 		check(unique.size()==30,"No duplicate citizen pick IDs")
+		# Actual imported V1 actor integration with explicit presentation
+		# fixture statuses. Separate survival test advances real daily
+		# cold/hot/normal conditions; this does not mutate citizen state.
+		root.size=Vector2i(640,320)
+		for frame in 8:await process_frame
+		var thermal_roster:Dictionary=scene.workshop.survival.render_roster()
+		var thermal_state_hash:=JSON.stringify(scene.workshop.survival.snapshot()).sha256_text()
+		for person in thermal_roster.people:person.thermal_feels="comfortable"
+		var thermal_indices:Array=[]
+		for index in scene.settler_view.actors:
+			if index<thermal_roster.people.size() and scene.settler_view.actors[index].position.distance_to(scene.target)<=scene.settler_view.THERMAL_MARKER_DISTANCE:thermal_indices.append(index)
+			if thermal_indices.size()==2:break
+		check(thermal_indices.size()==2,"Two actual nearby rendered citizens available for compact thermal marker check")
+		if thermal_indices.size()==2:
+			thermal_roster.people[thermal_indices[0]].thermal_feels="cold";thermal_roster.people[thermal_indices[1]].thermal_feels="hot"
+		scene.settler_view._sync_thermal_indicators(thermal_roster.people,scene.target,38.0)
+		var labels:Array=scene.settler_view._thermal_markers.values()
+		check(labels.size()==2 and labels.any(func(marker):return marker.text=="COLD") and labels.any(func(marker):return marker.text=="HOT"),"Actual imported citizen actors show distinct overhead status labels at compact size")
+		check(labels.all(func(marker):return marker.fixed_size and marker.font_size==32 and scene.settler_view.actors.values().has(marker.get_parent())),"Actual markers follow imported citizen actors and fixed-size readability settings")
+		for person in thermal_roster.people:person.thermal_feels="comfortable"
+		scene.settler_view._sync_thermal_indicators(thermal_roster.people,scene.target,scene.zoom)
+		check(scene.settler_view.thermal_indicator_count()==0 and JSON.stringify(scene.workshop.survival.snapshot()).sha256_text()==thermal_state_hash,"Clearing actual V1 presentation indicators is read-only")
+		root.size=Vector2i(960,600)
+		for frame in 8:await process_frame
 		var selected_citizen:Dictionary={}
 		for hit in picks:
 			var center:Vector3=hit.transform*hit.bounds.get_center()

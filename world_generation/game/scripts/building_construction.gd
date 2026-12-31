@@ -35,6 +35,7 @@ const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
+const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const PaidKiln=preload("res://game/scripts/city_paid_kiln.gd")
 const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
@@ -131,6 +132,9 @@ const PRIORITY_NORMAL:=1
 var _work_priorities:Dictionary={}
 var _portable_destinations:Dictionary={} # derived bounded occupied destination reservations
 var _basket_storage=BasketStorage.new()
+var _starter_distribution:WeakRef
+func set_starter_distribution(service)->void:
+	_starter_distribution=weakref(service) if service is RefCounted else null
 var _serial := 0
 var _recipe_serial := 0
 var _day := 0
@@ -164,6 +168,7 @@ func configure(world, production, catalog:Dictionary, initial_day:int=0, crew_to
 		if not _whole(count) or int(count)<=previous or int(count)>=catalog.records.size():return false
 		previous=int(count)
 	_utility_service=null
+	_starter_distribution=null
 	_daily_workforce=null
 	_district_tick_target=-1
 	_named_workday=-1;_named_crew_caps={}
@@ -298,6 +303,8 @@ func _valid_def(r:Dictionary,production)->bool:
 		if r!=SafetyBuildings.definition(id):return false
 	elif id in Upgrades.TRAINING_IDS:
 		if not Training.has(id) or r!=Training.definition(id):return false
+	elif StarterMarket.has(id):
+		if r!=StarterMarket.definition(id):return false
 	elif StorageBuildings.has(id):
 		if r!=StorageBuildings.definition(id):return false
 	elif Industry.has(id):
@@ -390,7 +397,7 @@ func snap_tile_site(id:String,lat:float,lon:float,orientation:int,w:Variant=0,d:
 	var def:=placement_definition(id,w,d)
 	if not tile_placement_enabled() or def.is_empty():return {}
 	return Tiles.snap(_world,lat,lon,Tiles.dimensions(def,orientation))
-func tile_drag(a:Array,b:Array,id:String="")->Dictionary:return Tiles.drag(_world,a,b,Plots.minimum(id))
+func tile_drag(a:Array,b:Array,id:String="")->Dictionary:return Tiles.drag(_world,a,b,Plots.minimum(id),Plots.maximum(id))
 func current_day()->int:return _day
 func crew_capacity()->int:return _crew_total
 func pending_work()->bool:
@@ -593,7 +600,7 @@ func _assess_excluding(definition_id:String,lat:float,lon:float,day:int,techs:Ar
 	if not _defs.has(definition_id) or _world==null or not _coord_valid(lat,lon) or day<0 or day>SAFE_NUMBER:
 		return _result(false,"invalid_definition_or_location",{"result":"prohibited","blockers":["invalid_definition_or_location"]})
 	var d:Dictionary=placement_definition(definition_id,plot_width,plot_depth)
-	if d.is_empty():return _result(false,"invalid_plot_dimensions",{"result":"prohibited","blockers":["Fields require sides from %d to 200 integer tiles"%Plots.minimum(definition_id)]})
+	if d.is_empty():return _result(false,"invalid_plot_dimensions",{"result":"prohibited","blockers":["Plots require sides from %d to %d integer tiles"%[Plots.minimum(definition_id),Plots.maximum(definition_id)]]})
 	var tile:Dictionary={}
 	if Tiles.enabled(_world) and (ignored_instance_id.is_empty() or _records.get(ignored_instance_id,{}).has("tiles")):
 		var snapped:=Tiles.snap(_world,lat,lon,Tiles.dimensions(d,int(orientation_deg)))
@@ -1620,6 +1627,31 @@ func homes_in_radius(lat:float,lon:float,radius:int)->int:
 ## Scalar shelter capacity for the independent citizen owner. Use exactly
 ## the same center-distance/operational eligibility as its prior full
 ## snapshot scan, stopping at the caller's existing population cap.
+# Same exact spatial and capacity owner as housing_capacity_in_radius.
+# Return at most one row per required bed rather than copying world records.
+func housing_locations_in_radius(lat:float,lon:float,radius:float,limit:int)->Array:
+	if _world==null or not _coord_valid(lat,lon) or not is_finite(radius) or radius<=0 or radius>MAX_VIEW_RADIUS_M or limit<=0:return []
+	var rows:Array=[]
+	for bucket in _local_center_buckets(lat,lon):
+		for id in bucket:
+			var row:Dictionary=_records[id];var d:Dictionary=_defs[row.definition_id]
+			if d.role!="shelter" or int(d.capacity)<=0 or not is_operational(id):continue
+			var distance:float=_world.distance_m(lat,lon,row.lat,row.lon)
+			if distance>radius:continue
+			# Only need the lowest-distance/ID beds (bounded by living count).
+			var candidate:Array=[distance,str(id)]
+			if rows.size()==limit and not _view_nearer(candidate,rows.back()):continue
+			rows.insert(rows.bsearch_custom(candidate,_view_nearer),candidate)
+			if rows.size()>limit:rows.pop_back()
+	var out:Array=[];var remaining:=limit
+	for pair in rows:
+		var row:Dictionary=_records[pair[1]]
+		var capacity:=mini(remaining,int(_defs[row.definition_id].capacity))
+		out.append({"id":str(row.id),"lat":float(row.lat),"lon":float(row.lon),"capacity":capacity})
+		remaining-=capacity
+		if remaining<=0:break
+	return out
+
 func housing_capacity_in_radius(lat:float,lon:float,radius:float,limit:int,except_id:String="")->int:
 	if _world==null or not _coord_valid(lat,lon) or not is_finite(radius) or radius<=0 or radius>MAX_VIEW_RADIUS_M or limit<=0:return 0
 	var count:=0
@@ -2138,8 +2170,52 @@ func local_water_view(instance_id:String,lat:float,lon:float,day:int)->Dictionar
 	var utility=_water_provider()
 	return utility.view(instance_id,lat,lon,day) if utility!=null else {}
 
+## Read-only local store report. Exact same reservation owner as deposit,
+## retrieval and cargo. No inventory copy and no persistent counter.
+const STORAGE_REPORT_RADIUS_M:=2000.0
+const STORAGE_REPORT_PAGE:=12
+func storage_sites_overview(lat:float,lon:float,day:int,cursor:String="",direction:String="after",limit:int=STORAGE_REPORT_PAGE)->Dictionary:
+	if not _coord_valid(lat,lon) or not _cache_boundary(day) or limit<1 or limit>STORAGE_REPORT_PAGE or direction not in ["before","after"]:return {}
+	if not cursor.is_empty() and (cursor.length()!=14 or not cursor.begins_with("BUILD-") or not cursor.substr(6).is_valid_int() or int(cursor.substr(6))<1):return {}
+	var candidates:Array[String]=[]
+	var totals:Dictionary={"sites":0,"capacity":0,"held":0,"lots":0,"incoming_slots":0,"free":0,"operational":0}
+	var first:="";var last:=""
+	# Existing occupation index prunes distant records. On legacy fixture
+	# owners without the metric index, the existing fallback remains exact.
+	for bucket in _local_center_buckets(lat,lon):
+		for id in bucket:
+			var row:Dictionary=_records[id]
+			if row.status not in ["complete","repairing"] or not BasketStorage.supports(str(row.definition_id)):continue
+			var distance:=float(_world.distance_m(lat,lon,float(row.lat),float(row.lon)))
+			if not is_finite(distance) or distance>STORAGE_REPORT_RADIUS_M:continue
+			var summary:Dictionary=_basket_storage.summary(str(id),str(row.definition_id),row)
+			totals.sites+=1;totals.capacity+=int(summary.capacity);totals.held+=int(summary.used);totals.lots+=int(summary.lots);totals.incoming_slots+=int(summary.incoming)
+			totals.free+=int(summary.capacity)-int(summary.used)-int(summary.incoming)
+			if is_operational(str(id)):totals.operational+=1
+			var key:=str(id)
+			if first.is_empty() or key<first:first=key
+			if last.is_empty() or key>last:last=key
+			if not cursor.is_empty() and ((direction=="after" and key<=cursor) or (direction=="before" and key>=cursor)):continue
+			candidates.insert(candidates.bsearch(key),key)
+			if candidates.size()>limit:
+				if direction=="before":candidates.pop_front()
+				else:candidates.pop_back()
+	var rows:Array[Dictionary]=[]
+	for id in candidates:
+		var row:Dictionary=_records[id]
+		var summary:Dictionary=_basket_storage.summary(id,str(row.definition_id),row)
+		var distance:=float(_world.distance_m(lat,lon,row.lat,row.lon))
+		rows.append({"id":id,"definition_id":str(row.definition_id),"name":str(_defs[row.definition_id].name),"distance_m":roundi(distance),"capacity":int(summary.capacity),"held":int(summary.used),"lots":int(summary.lots),"incoming_slots":int(summary.incoming),"free":int(summary.capacity)-int(summary.used)-int(summary.incoming),"operational":is_operational(id),"in_reach":distance<=BasketStorage.REACH_M})
+	var head:String=candidates.front() if not candidates.is_empty() else ""
+	var tail:String=candidates.back() if not candidates.is_empty() else ""
+	return {"day":day,"radius_m":int(STORAGE_REPORT_RADIUS_M),"totals":totals,"rows":rows,"first":head,"last":tail,"has_previous":not head.is_empty() and first<head,"has_next":not tail.is_empty() and last>tail}
+
 func local_cache_view(id:String,lat:float,lon:float,day:int)->Dictionary:
-	return _basket_storage.view(_world,_stock,_records.get(id,{}),is_operational(id),_cache_boundary(day),lat,lon)
+	var view:Dictionary=_basket_storage.view(_world,_stock,_records.get(id,{}),is_operational(id),_cache_boundary(day),lat,lon)
+	if not view.is_empty() and StarterMarket.has(str(view.definition_id)) and _starter_distribution!=null:
+		var owner=_starter_distribution.get_ref()
+		if owner!=null:view["distribution"]=owner.view(id)
+	return view
 
 func _cache_boundary(day:int)->bool:
 	return day==_day and not pending_work() and not _stock.is_tick_pending() and int(_stock.clock)==_calendar_offset+_day*24
@@ -2246,7 +2322,7 @@ func settlement_needs_snapshot(limit:int=NEEDS_LIMIT)->Dictionary:
 		if status=="cancelled":continue
 		var d:Dictionary=_record_definition(r)
 		if BasketStorage.supports(str(r.definition_id)) and status in ["complete","repairing"]:
-			var stored:Dictionary=_basket_storage.summary(r.id,str(r.definition_id))
+			var stored:Dictionary=_basket_storage.summary(r.id,str(r.definition_id),r)
 			cache_count+=1;cache_used+=int(stored.used)
 			if int(stored.used)>0:
 				var full:bool=int(stored.used)==int(stored.capacity)

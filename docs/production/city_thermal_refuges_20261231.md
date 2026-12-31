@@ -1,0 +1,31 @@
+# Daily cold, heat and local thermal refuges
+
+OriginFall's independent V2 survival remains the owner of hunger, thirst, serious cold/heat exposure, wellbeing, mortality and life events. We now also measure daily local ambient and effective temperature for the selected actual citizen location. A separate **feels cold / comfortable / hot** band (below 18°C, 18–27°C, above 27°C) supports the citizen tracker; ordinary chilly indoor air is not necessarily deadly. Existing shelter-dependent dangerous exposure thresholds remain intact. No renderer interpolation controls health.
+
+## Current supported services
+
+| Exact authored structure | Actual service | Admission and resources |
+|---|---|---|
+| BLD-000031 Communal Fire Hearth, original Stone Age paid 4×3m building | 12m local warmth, up to +12°C toward 22°C, at most 15 measured residents per day per hearth | Existing starter entitlement; completed operational structure, cold conditions, actual nearby resident and one owned dry_firewood stock unit for each daily funded hearth. No new research point required. No invented fuel. |
+| BLD-000037 Village Meeting Shelter, original Neolithic roofed assembly hall | 6m local passive shade, up to −4°C toward 23°C; at most existing 20 occupants/day | Existing actual building material/stage/research prerequisites; genuine current voluntary communal leisure visit/location or other measured actual nearby location. No electric grid, refrigeration, AC or extra water invented. |
+
+The original authored BLD31 design describes warmth for 15 and fuel use. Current actual Stone Age construction consumes 15 river pebbles and 3 alluvial clay. Dry firewood is already produced by paid wood splitting/drying (e.g. `split_oak_branch` and `dry_firewood_hearth_small`). BLD37 is the open roofed hall with actual capacity 20 and the existing family_1_civic gate. Its 8×6m original footprint uses the existing reserved construction envelope. These are abstract daily game comfort effects, not a detailed building thermodynamics model.
+
+Powered room AC (HUT-000130), district heating/cooling (PBL-000147), solar or electric appliances remain **blocked/reference-only**: stock, generation, power-distribution and commissioning authority are not yet available. No fake power transfer or modern technology is granted.
+
+## Location, coverage and stock authority
+
+- Stable housing risk-priority selects existing residents and assigns actual beds in the nearest completed operational local houses. Known real named workstations (including craft production job stations) and current actual voluntary leisure venue visits supply daily representative coordinates; uncertain transit activity is represented as settlement ambient without a nearby-refuge benefit. No renderer position or fictional travel state enters the authority.
+- A bounded existing spatial index identifies real candidate service sites in range. One citizen can receive at most one service each day. The active heat effect requires actual paid fuel. Cold/heat beyond a service's capacity, radius, or finite stock remain exposed. The service does not make an entire district comfortable.
+- Heat fuel is included in the *same* atomic daily survival stock transaction as food and water. Failed stock reservation cannot grant a separate heat effect. There are no new separate production receipts, no double debit on replay, no duplicate stock ledger or electricity teleport. At most 16 hearths can be paid in one day; 100,000 paid hearth-site records form a bounded history with explicit headroom. Existing global production receipt ceilings still apply.
+- Survival schema 4 persists only actual day measurements and fuel-site history when modern daily location context is used; old schema1–3 read paths remain and no historical comfort or heating is invented. Coordinates use integer 1e-12-radian units for deterministic precision. Restore validates completed construction, paid matching survival fuel requirements, actual climate, service radius/capacity, location/housing evidence, named current work and leisure owners, and real research. Prior snapshots with no measured day remain unmeasured.
+- Read-only `survival.thermal_status(id)` exposes the latest measured feels and temperatures. `thermal.coverage_site(id,day)` exposes planned/operational/researched/funded/active states with actual mode, radius, capacity and served count. It never stamps a planned building or previously funded day as currently active.
+
+## Verification
+
+Godot4.8 host focused QA: 76 checks, no failures. Paid heat and real finite fixture stocks: 15 at 22°C from 10°C, an unheated distant house remains chilly but safe, an actual remote worksite leaves heat range; two daily fuel units then exhaustion means no warmth. Real seeded V2 terrain, actual paid roofed meeting hall and genuine named voluntary leisure owner: 30°C ambient falls to 26°C for actual visitors only, others remain hot, no fuel/electricity fabricated. Corrupted heat proof, forged effective temperature and omitted resident observation are refused. Legacy direct survival regression 206 checks, zero failures. These are host tests; physical Android visual/performance certification remains pending.
+
+
+Final historical migration: **1,833/1,833** across six genuine previous save writers, including exact deterministic resume and rejected tamper state preservation. Integer quantized measurement coordinates fixed the exact tiny float-roundtrip issue without relaxing assertions.
+
+Ordinary actual thermal Session: **24/24**. Authentic previous normal player save, 160 finite wilderness gathers including genuine logs; real named workers completed paid hearth and wood-splitting yard and crafted exactly five dry-firewood units from actual owned branches. The test controlled only ambient temperature by dated scenario (warm before cold front, 10°C from cold day); it did not inject any fuel or resource balances. Day 27: two actual nearby hearths consumed two units via the same consumed survival ration receipt, new hearth served 15, 17 residents comfortable and 13 still cold, all 30 alive. Actual checksummed paid-heat save reloads exactly and full state continuation agrees across 128/1 work budgets. Thermal state SHA256 `0d6147d7750be5be25aa219d8889ed55b3b2b2a6d09e266b7a0ce0d9297a4972`.

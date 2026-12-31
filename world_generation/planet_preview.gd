@@ -2,6 +2,7 @@ extends Node3D
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 const PhysicalGeometry=preload("res://game/scripts/physical_screen_geometry.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
+const SelectedCitizenProfile=preload("res://game/scripts/city_selected_citizen_profile.gd")
 const StaffingReport=preload("res://game/scripts/city_staffing_report.gd")
 const HaulPanel=preload("res://game/scripts/city_haul_panel.gd")
 const BlueprintPanel=preload("res://game/scripts/city_blueprint_panel.gd")
@@ -109,6 +110,7 @@ func _virtual_ready()->bool:
 	hud_layout._queue_layout()
 	if world.virtual_contract()==VirtualCoordinates.CONTRACT:
 		hud_layout.enable_city_layout(_open_build_category,_city_status,_city_inventory,workshop.catalog,_city_inventory_revision,_city_reserved_inventory)
+		hud_layout.configure_city_storage(_city_storage_view)
 		if _choose_camp and workshop.camp==null:_starting_speed=1.0
 		recipe_book.enable_asset_group_icons()
 		profile_panel.enable_city_style()
@@ -412,6 +414,7 @@ const MIN_CITY_ZOOM:=5.0
 const FOLLOW_START_ZOOM:=12.0
 var followed_citizen_id:=""
 var _follow_profile_day:=-1
+var _follow_profile_owner:=0
 var follow_button:Button
 var _follow_stream_target:=Vector3(INF,INF,INF)
 var _follow_caption:=""
@@ -1480,10 +1483,20 @@ func _citizen_health_observed(id:String)->Dictionary:
 	var crisis:Dictionary=workshop.survival.crisis_status(id)
 	var age:int=int(resident.age_years)
 	var illness:int=int(crisis.get("illness_days",0))
-	var status:="Child; not in workforce" if age<18 else "Voluntary income-tax strike" if crisis.get("tax_strike",false) else "Illness leave" if illness>0 else "Withholding labor" if st.withholding else "Available for work"
+	var availability:Dictionary=workshop.survival.selected_work_status(id)
+	var status:=str(availability.get("status","Record unavailable"))
 	return {"Hunger deficit":int(st.hunger),"Water deficit":int(st.thirst),"Wellbeing":int(st.wellbeing),
 		"Work status":status,"Age (game years)":age,"Relationship":str(resident.get("relationship_status","single")).capitalize() if age>=18 else "Not applicable",
 		"Sanitation illness":"Recovering; %d game day(s) remaining"%illness if illness>0 else "No current modeled illness"}
+
+# Read only the actual selected citizen at a coherent completed owner
+# boundary. No projection of the rest of the resident roster.
+func _selected_citizen_career_observed(id:String)->Dictionary:
+	if workshop==null or workshop.survival==null or workshop.careers==null or workshop.education==null:return {}
+	var day:int=workshop.survival.last_day
+	if not workshop.synchronized(day):return {"Career & education":"Awaiting completed citizen day."}
+	var record:=SelectedCitizenProfile.report(id,day,workshop.survival,workshop.careers,workshop.education,workshop.construction,workshop.production,workshop.current_techs(),workshop.current_era())
+	return {} if record.is_empty() else {"Career & education":SelectedCitizenProfile.profile_text(record)}
 
 # Selected-only live care projection; don't query mutable ecology while
 # either generation/focus work or calendar/stock transactions are pending.
@@ -1508,24 +1521,8 @@ func inspect_screen(pos:Vector2)->Dictionary:
 		if profile_catalog.definition(asset).is_empty():asset=str(hit.get("adult",asset))
 	elif hit.kind=="citizen":
 		observed=hit.get("observed",{}).duplicate(true)
-		if workshop!=null and workshop.careers!=null:
-			var career:Dictionary=workshop.careers.profile(str(hit.id))
-			if not str(career.current_role).is_empty():observed["Current duty"]=str(career.current_role)
-			if workshop.careers.has_method("workplace_specialty"):
-				var specialty:Dictionary=workshop.careers.workplace_specialty(str(hit.id),workshop.production)
-				if not specialty.is_empty():
-					observed["Actual workplace"]=str(specialty.station_name);observed["Actual recipe worked"]=str(specialty.recipe_name)
-					var building:Dictionary=workshop.construction.get_instance(str(specialty.station_id))
-					if Industry.is_specialized(str(building.get("definition_id",""))):observed["Current duty"]=Industry.profession(str(building.definition_id))
-			if not str(career.last_profession).is_empty():observed["Last recorded profession"]=str(career.last_profession)
-			observed["Career aspiration"]=str(career.preferred)
 		observed.merge(_citizen_health_observed(str(hit.id)),true)
-		if workshop!=null and workshop.education!=null:
-			var learning:Dictionary=workshop.education.profile(str(hit.id))
-			var graduations:Array=learning.graduated
-			observed["Education completed"]=", ".join(graduations) if not graduations.is_empty() else "None recorded"
-			if int(learning.dropout_day)>0 and int(learning.resume_day)==0:observed["Study status"]="Dropped out"
-			elif learning.next_tier!="complete":observed["Next study stage"]=str(learning.next_tier).capitalize()
+		observed.merge(_selected_citizen_career_observed(str(hit.id)),true)
 		if workshop!=null and workshop.money!=null and workshop.money.purchase_state().get("active",false):
 			var wallet:Dictionary=workshop.money.profile(str(hit.id))
 			observed["Personal OriginCoin"]=int(wallet.balance);observed["Wages (last day)"]=int(wallet.last_income);observed["Wages (lifetime)"]=int(wallet.total_income);observed["Living costs (last day)"]=int(wallet.last_living_cost)
@@ -1564,6 +1561,7 @@ func _start_citizen_follow(entity_id:String)->bool:
 	if sample.is_empty():return false
 	followed_citizen_id=entity_id
 	_follow_profile_day=-1
+	_follow_profile_owner=0
 	_follow_stream_target=Vector3(INF,INF,INF)
 	zoom=minf(zoom,FOLLOW_START_ZOOM)
 	settler_refresh=0.0
@@ -1573,6 +1571,7 @@ func _start_citizen_follow(entity_id:String)->bool:
 func _stop_citizen_follow()->void:
 	followed_citizen_id=""
 	_follow_profile_day=-1
+	_follow_profile_owner=0
 	_follow_stream_target=Vector3(INF,INF,INF)
 	_follow_caption=""
 	if is_instance_valid(follow_button):follow_button.hide()
@@ -1614,9 +1613,13 @@ func _update_citizen_follow()->void:
 	if profile_panel!=null and profile_panel.visible and str(profile_panel.current.get("instance_id",""))==followed_citizen_id:
 		var updates:Dictionary={}
 		if str(profile_panel.current.get("observed",{}).get("Follow activity",""))!=str(sample.activity):updates["Follow activity"]=sample.activity
-		if workshop!=null and workshop.survival!=null and workshop.survival.last_day!=_follow_profile_day:
-			_follow_profile_day=workshop.survival.last_day
+		if workshop!=null and workshop.survival!=null and (workshop.survival.last_day!=_follow_profile_day or workshop.survival.get_instance_id()!=_follow_profile_owner) and workshop.synchronized(workshop.survival.last_day):
+			_follow_profile_day=workshop.survival.last_day;_follow_profile_owner=workshop.survival.get_instance_id()
 			updates.merge(_citizen_health_observed(followed_citizen_id),true)
+			# Replace the entire selected career/education section once per
+			# completed day. A finished or lost shift cannot remain stale.
+			var career:=_selected_citizen_career_observed(followed_citizen_id)
+			updates["Career & education"]=str(career.get("Career & education",""))
 		if not updates.is_empty():profile_panel.update_action_observed(updates)
 
 func _input(e:InputEvent)->void:
@@ -1976,6 +1979,14 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 		if result.ok:
 			living.accept_gather_visual(result.source_id,result.asset,result.kind)
 			living.message="Cleared actual tree; recovered %d %s units"%[int(result.units),str(result.resource_id)]
+	elif str(cmd.get("action",""))=="queue_site_clearance":
+		if cmd.get("api")!=1 or not cmd.get("definition_id") is String or cmd.size()!=4 or not construction_panel.visible or construction_panel._current_def!=str(cmd.definition_id):return {"ok":false,"reason":"Confirm the currently reviewed construction site"}
+		var site:Dictionary=construction_panel._site_context()
+		if not site.has("lat") or not site.has("lon"):return {"ok":false,"reason":"Review a valid site"}
+		result=workshop.queue_site_clearance(living.ecology,str(cmd.definition_id),float(site.lat),float(site.lon),_current_game_day(),cmd.get("orientation_deg",0),site.get("plot_width",0),site.get("plot_depth",0))
+	elif str(cmd.get("action",""))=="cancel_site_clearance":
+		if cmd.get("api")!=1 or cmd.size()!=2:return {"ok":false,"reason":"Invalid clearance cancellation"}
+		result=workshop.cancel_site_clearance(_current_game_day())
 	elif str(cmd.get("action",""))=="search_wild_animals":
 		var ctx:=_workshop_context()
 		if ctx.is_empty() or cmd.size()!=2 or cmd.get("api")!=1:return {"ok":false,"reason":"Select a real wilderness location"}
@@ -2332,6 +2343,11 @@ func _city_retail_reserve(days:int)->Dictionary:
 	if not _economy_settled():return {"ok":false,"reason":"Wait for completed simulation work"}
 	return _workshop_command({"api":1,"action":"set_retail_ration_reserve","days":days})
 
+func _city_storage_view(cursor:String,direction:String)->Dictionary:
+	if workshop==null or world==null or not workshop.ready or workshop.camp==null:return {}
+	var point:Array=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
+	return workshop.storage_logistics_view(point[0],point[1],workshop.construction.current_day(),cursor,direction)
+
 # The stock owner increments its economy revision on actual inventory
 # changes and restoration. Include identity to invalidate across owners.
 func _city_inventory_revision()->String:
@@ -2542,6 +2558,9 @@ func _process_workshop()->void:
 	if not was_boundary:
 		var result:Dictionary=workshop.advance(d,48)
 		if not result.ok and workshop_status!=null:workshop_status.text="Workshop blocked: "+str(result.get("reason",""))
+	for visual in workshop.take_clearance_visuals():
+		living.accept_gather_visual(visual.source,visual.asset,"wood")
+		workshop_dirty=true
 	if workshop.construction.current_day()!=old or (not was_boundary and workshop.synchronized(d)):
 		workshop_dirty=true;_virtual_marker_dirty=true
 	_sync_city_population()

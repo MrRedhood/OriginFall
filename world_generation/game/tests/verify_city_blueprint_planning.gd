@@ -8,6 +8,7 @@ const PlanningPanel=preload("res://game/scripts/city_blueprint_panel.gd")
 const Coin=preload("res://game/scripts/city_citizen_money.gd")
 const Routes=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
+const Thermal=preload("res://game/scripts/city_thermal_service.gd")
 class FlatWorld extends World:
 	var conditional:=false
 	var flooded:=false
@@ -15,6 +16,12 @@ class FlatWorld extends World:
 		return {"result":"prohibited" if flooded else "conditional" if conditional else "suitable","slope_degrees":0.0,"submerged":flooded,"soil":"loam","water_distance_m":100.0,"landform":"plain","hazards":["damp ground"] if conditional else []}
 	func sample(_lat:float,_lon:float,_day:int=0)->Dictionary:
 		return {"height":10.0,"water_height":10.0,"water":"lake" if flooded else "none","soil_moisture":.4,"biome":4,"climate":{"rain_mm_day":4.0,"precipitation_mm_day":4.0,"freeze":false,"humidity":.5,"temperature_c":18.0},"soil_type":"loam","landform":"plain","freshwater_distance_m":100.0}
+class ThermalWorld extends FlatWorld:
+	var temperature:=10.0
+	func sample(lat:float,lon:float,day:int=0)->Dictionary:
+		var row:Dictionary=super.sample(lat,lon,day)
+		row.climate.temperature_c=temperature
+		return row
 # Explicit build-only Neolithic QA fixture: no organic research claim.
 class PlotSession extends Session:
 	func current_era()->String:return "Neolithic"
@@ -500,6 +507,8 @@ func run()->void:
 	panel.queue_free();await process_frame
 	_paid_and_plot_tests()
 	_positive_coverage_tests()
+	_thermal_coverage_test()
+	_shade_coverage_test()
 	_route_coverage_test()
 	_frontage_coverage_test()
 	_frontage_dense_test()
@@ -643,3 +652,103 @@ func _maintenance_dense_test()->void:
 	var quote:Dictionary=owner.maintenance_repair_quote(str(report.rows[0].id))
 	check(quote.ok and quote.initial_requested_workers==0 and quote.available_requested_slots==0 and not quote.workers_guaranteed and not quote.missing.is_empty(),"No free crew or materials still reported as a request only, never ready work")
 	print("CITY_MAINTENANCE_BOUNDED_EVIDENCE total=",report.total," displayed=",report.rows.size()," below=",report.below_operation_condition," state=",before)
+
+
+func _thermal_coverage_test()->void:
+	# Declared controlled temperature and finite materials only. The actual
+	# independent session, paid construction and daily thermal owner decide
+	# the service receipts; the overlay never grants or consumes anything.
+	var w:=ThermalWorld.new();check(w.configure_virtual(20261231),"Controlled cold V2 map fixture")
+	var s:=Session.new();check(s.configure(w),"Actual thermal-overlay city session")
+	if not s.ready:return
+	s.construction.require_site_clearance(_clear)
+	var camp:Array=w.from_global_meters(750000,750000)
+	check(s.found_camp(camp[0],camp[1]),"Actual thirty-person thermal camp")
+	if s.camp==null:return
+	var spec:Dictionary=Thermal.spec(Thermal.HEAT_ID)
+	var d:Dictionary=s.construction.placement_definition(Thermal.HEAT_ID)
+	var bill:Dictionary={"hazelnut":1500,"rainwater":1500}
+	for stage in d.stages:
+		for res in stage.materials:bill[res]=int(bill.get(res,0))+int(stage.materials[res])
+	for res in bill:check(s.production.credit_external(res,int(bill[res]),"fixture:thermal-overlay:"+str(res)),"Actual finite materials and rations")
+	var plan:=place(s,Thermal.HEAT_ID,750008,750000)
+	check(plan.ok,"Actual starter hearth near camp")
+	if not plan.ok:printerr(plan);return
+	var id:String=str(plan.instance.id);var point:Array=[float(plan.instance.lat),float(plan.instance.lon)]
+	check(s.command({"api":1,"action":"set_crew","instance_id":id,"workers":4},0).ok,"Actual construction worker request")
+	var before:=JSON.stringify([s.production.snapshot(),s.construction.snapshot(),s.survival.snapshot()],"",true,true).sha256_text()
+	var pending:Dictionary=s.planning_coverage(point,"heat",0)
+	check(pending.ok and pending.cell_m==8.0 and pending.cells.size()==81 and pending.sites.size()==1 and pending.summary.planned_or_blocked==1 and pending.cells[40].grade==1,"Planned hearth registers red exact local radius")
+	if not pending.ok:printerr(pending);return
+	check(pending.sites[0].thermal==s.survival.thermal.coverage_site(id,0),"Exact authoritative planned service projection")
+	check(pending.cells[40].sites==1 and pending.cells[42].grade==0 and pending.cells[40].grade!=3,"8m grid samples actual 12m radius, not a generic 160m range")
+	check(JSON.stringify([s.production.snapshot(),s.construction.snapshot(),s.survival.snapshot()],"",true,true).sha256_text()==before,"Thermal inspection consumes no stock or calendar")
+	var empty_cooling:Dictionary=s.planning_coverage(point,"cool",0)
+	check(empty_cooling.ok and empty_cooling.sites.is_empty() and empty_cooling.cells.all(func(cell):return cell.grade==0),"Heating sites never paint a fictional cooling service")
+	var day:=0
+	while day<15 and not s.construction.is_operational(id):
+		day+=1;check(_advance(s,day),"Actual named construction calendar without fuel")
+	var inactive:Dictionary=s.planning_coverage(point,"heat",day)
+	check(s.construction.is_operational(id) and inactive.ok and inactive.summary.inactive_today==1 and inactive.cells[40].grade==2 and not inactive.sites[0].thermal.active and not inactive.sites[0].thermal.funded,"Built hearth without fuel is amber, not green")
+	if not s.construction.is_operational(id):return
+	check(s.production.credit_external(Thermal.FUEL,3,"fixture:thermal-overlay:finite-fuel"),"Explicit three-unit owned fuel stock")
+	day+=1;check(_advance(s,day),"Actual completed funded thermal day")
+	var active:Dictionary=s.planning_coverage(point,"heat",day)
+	check(active.ok and active.summary.active_today==1 and active.cells[40].grade==3 and active.sites[0].thermal.served>0 and active.sites[0].thermal.served<=spec.capacity and active.sites[0].thermal.funded,"Green exact daily funded real-recipient service, capacity remains bounded")
+	if not active.ok or active.sites.is_empty():return
+	check(active.sites[0].thermal==s.survival.thermal.coverage_site(id,day) and s.production.available(Thermal.FUEL)==2 and s.production.audit().valid,"Actual owner coverage matches spent single fuel and conservation")
+	var edge:Array=w.geodesic(point[0],point[1],float(spec.radius_m)+1.0,0)
+	check(s.planning_coverage(edge,"heat",day).cells[40].grade==0,"Cell center just outside actual radius is gray even when service active")
+	before=JSON.stringify([s.production.snapshot(),s.construction.snapshot(),s.survival.snapshot()],"",true,true).sha256_text()
+	for i in 5:check(s.planning_coverage(point,"heat",day)==active,"Repeated local thermal inspection is deterministic")
+	check(JSON.stringify([s.production.snapshot(),s.construction.snapshot(),s.survival.snapshot()],"",true,true).sha256_text()==before,"Repeated active thermal inspection read-only")
+	day+=1;check(_advance(s,day),"Actual next completed operation wear day")
+	var current:Dictionary=s.planning_coverage(point,"heat",day)
+	check(not s.planning_coverage(point,"heat",day-1).ok,"Stale calendar overlay rejected")
+	var repair:Dictionary=s.command({"api":1,"action":"repair","instance_id":id},day)
+	check(repair.ok,"Ordinary explicit hearth repair request")
+	var blocked:Dictionary=s.planning_coverage(point,"heat",day)
+	check(current.ok and current.summary.active_today==1 and blocked.ok and blocked.summary.planned_or_blocked==1 and blocked.cells[40].grade==1 and not blocked.sites[0].thermal.active,"Real same-day operation suspension removes active radius despite earlier receipt")
+	print("CITY_THERMAL_OVERLAY_EVIDENCE day=",day," radius_m=",spec.radius_m," served=",active.sites[0].thermal.served," fuel_after_first_service=2 state=",before)
+
+
+func _shade_coverage_test()->void:
+	var w:=ThermalWorld.new();w.temperature=20.0
+	check(w.configure_virtual(20261232),"Controlled dry V2 shade fixture")
+	# Explicit Neolithic entitlement with actual ordinary researched civic gate.
+	var s:=PlotSession.new();check(s.configure(w),"Actual voluntary shade coverage city")
+	if not s.ready:return
+	s.construction.require_site_clearance(_clear)
+	var camp:Array=w.from_global_meters(750000,750000)
+	check(s.found_camp(camp[0],camp[1]),"Actual thirty-person shade settlement")
+	if s.camp==null:return
+	s.research.earned=100
+	var gate:String=s.construction.research_family(Thermal.SHADE_ID)
+	check(not gate.is_empty() and _fixture_buy(s.research,gate,1),"Actual ordered purchase of meeting shelter research in entitlement fixture")
+	var d:Dictionary=s.construction.placement_definition(Thermal.SHADE_ID)
+	var bill:Dictionary={"hazelnut":2200,"rainwater":2200}
+	for stage in d.stages:
+		for res in stage.materials:bill[res]=int(bill.get(res,0))+int(stage.materials[res])
+	for res in bill:check(s.production.credit_external(res,int(bill[res]),"fixture:shade-overlay:"+str(res)),"Actual finite shade construction materials")
+	var plan:=place(s,Thermal.SHADE_ID,750024,750000)
+	check(plan.ok,"Actual researched meeting shelter plan")
+	if not plan.ok:printerr(plan);return
+	var id:String=str(plan.instance.id);var point:Array=[float(plan.instance.lat),float(plan.instance.lon)]
+	check(s.command({"api":1,"action":"set_crew","instance_id":id,"workers":8},0).ok,"Actual requested shade construction workforce")
+	var pending:Dictionary=s.planning_coverage(point,"cool",0)
+	check(pending.ok and pending.sites.size()==1 and pending.summary.planned_or_blocked==1 and pending.cells[40].grade==1 and pending.cells[41].grade==0,"Planned passive shade's exact six metre radius is red; neighbouring 8m sample is outside")
+	var day:=0
+	while day<30 and not s.construction.is_operational(id):
+		day+=1;check(_advance(s,day),"Actual paid meeting hall construction day")
+	if not s.construction.is_operational(id):check(false,"Actual paid shade hall completes");return
+	var comfort:Dictionary=s.planning_coverage(point,"cool",day)
+	check(comfort.ok and comfort.summary.inactive_today==1 and comfort.cells[40].grade==2,"Comfortable weather does not mint active shade effect")
+	w.temperature=30.0;day+=1
+	check(_advance(s,day),"Actual completed hot day and voluntary leisure visits")
+	var active:Dictionary=s.planning_coverage(point,"cool",day)
+	var visitors:Array=s.leisure.view().visits_today
+	check(active.ok and active.summary.active_today==1 and active.cells[40].grade==3 and active.cells[41].grade==0 and not visitors.is_empty() and active.sites[0].thermal.active and not active.sites[0].thermal.funded and active.sites[0].thermal.served==visitors.size(),"Actual named shade visitors produce green only inside real range; passive no fuel")
+	if not active.ok or active.sites.is_empty():return
+	check(active.sites[0].thermal==s.survival.thermal.coverage_site(id,day) and s.production.available(Thermal.FUEL)==0 and s.production.audit().valid,"Actual cooling projection uses existing owner; no invented electricity or funding")
+	check(s.planning_coverage(point,"heat",day).sites.is_empty(),"Shade sites never advertise heating")
+	print("CITY_SHADE_OVERLAY_EVIDENCE day=",day," radius_m=",active.sites[0].thermal.radius_m," visitors=",visitors.size())

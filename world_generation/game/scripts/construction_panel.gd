@@ -24,6 +24,7 @@ var _plot_width:=10
 var _plot_depth:=10
 var _plot_dragging:=false
 const Art=preload("res://game/ui/colony_art.gd")
+const Thermal=preload("res://game/scripts/city_thermal_service.gd")
 var catalog:Control:
 	set(value):
 		catalog=value
@@ -105,6 +106,7 @@ var _place:Button
 var _clearance_picker:OptionButton
 var _clearance_detail:RichTextLabel
 var _clearance_button:Button
+var _worker_clearance_button:Button
 var _clearance_rows:Array=[]
 var _selected_clearance:=""
 var _site_boundary_wait:=false
@@ -293,9 +295,9 @@ func _reject_binding()->bool:
 	_job_crew_row.hide()
 	_transfer_box.hide();_transfer_ticket={};_transfer_source=""
 	_project_priority_button.hide();_recipe_priority_button.hide();_project_priority_ticket={};_recipe_priority_ticket={}
-	for button in [_place,_preview_action,_set_crew,_cancel,_repair,_start,_cancel_recipe,_job_crew_less,_job_crew_more,_stock_reference,_collect_water,_clearance_button]:
+	for button in [_place,_preview_action,_set_crew,_cancel,_repair,_start,_cancel_recipe,_job_crew_less,_job_crew_more,_stock_reference,_collect_water,_clearance_button,_worker_clearance_button]:
 		button.disabled=true
-	for control in [_clearance_picker,_clearance_detail,_clearance_button,_water_label,_collect_water,_project_progress,_path_snap]:control.hide()
+	for control in [_clearance_picker,_clearance_detail,_clearance_button,_worker_clearance_button,_water_label,_collect_water,_project_progress,_path_snap]:control.hide()
 	for label in [_site_label,_work_label,_recipe_label,_job_detail,_stock_label]:label.text="Workshop unavailable"
 	_clear_housing_appearance()
 	_clear_density_review()
@@ -420,9 +422,10 @@ func _build_ui()->void:
 	_clearance_picker=_option(col,_select_clearance)
 	_clearance_detail=_info(col,42)
 	_clearance_button=_button(col,"Clear selected mapped tree",_clear_selected)
+	_worker_clearance_button=_button(col,"Send idle citizens to clear site",_queue_worker_clearance)
 	_clearance_picker.hide()
 	_clearance_detail.hide()
-	_clearance_button.hide()
+	_clearance_button.hide();_worker_clearance_button.hide()
 	_condition=CheckBox.new();_condition.text="Accept these site cautions";_condition.custom_minimum_size.y=42;col.add_child(_condition)
 	var placement_actions:=HBoxContainer.new();col.add_child(placement_actions)
 	_place=_button(placement_actions,"Plan blueprint",_place_selected)
@@ -914,7 +917,7 @@ func _review_key(c:Dictionary)->Dictionary:
 	if not (day is int or day is float) or not is_finite(float(day)) or float(int(day))!=float(day) or int(day)<0:return {}
 	if not c.get("era","Stone Age") is String:return {}
 	var techs:Array=technology.duplicate();techs.sort()
-	return {"definition_id":_current_def,"lat":lat,"lon":lon,"day":int(day),"techs":techs,"era":str(c.get("era","Stone Age")),"orientation_deg":_orientation_deg,"material_plan":_current_material_plan,"clock_busy":bool(_authority.pending_work()),"actor_lat":c.get("actor_lat",lat),"actor_lon":c.get("actor_lon",lon),"path_snapped":bool(c.get("path_snapped",false)),"snap_source_id":str(c.get("snap_source_id","")),"plot_width":int(c.get("plot_width",0)),"plot_depth":int(c.get("plot_depth",0)),"origincoin":c.get("origincoin",{}).duplicate(true)}
+	return {"definition_id":_current_def,"lat":lat,"lon":lon,"day":int(day),"techs":techs,"era":str(c.get("era","Stone Age")),"orientation_deg":_orientation_deg,"material_plan":_current_material_plan,"clock_busy":bool(_authority.pending_work()),"actor_lat":c.get("actor_lat",lat),"actor_lon":c.get("actor_lon",lon),"path_snapped":bool(c.get("path_snapped",false)),"snap_source_id":str(c.get("snap_source_id","")),"plot_width":int(c.get("plot_width",0)),"plot_depth":int(c.get("plot_depth",0)),"origincoin":c.get("origincoin",{}).duplicate(true),"clearance_pending":int(c.get("clearance_pending",0)),"clearance_notice":str(c.get("clearance_notice",""))}
 
 func _assessment_key(a:Dictionary)->Dictionary:
 	var v:Dictionary=a.get("vegetation",{})
@@ -1047,13 +1050,13 @@ func _refresh_site_impl()->void:
 		_route_strip_panel.select_definition(_current_def,_orientation_deg,not _preview_cancelled and _active_tab==0 and is_visible_in_tree())
 		if _route_strip_panel.active:
 			_forget_review();_place.disabled=true;_condition.disabled=true
-			_clearance_rows=[];_clearance_picker.hide();_clearance_detail.hide();_clearance_button.hide();_clearance_button.disabled=true
+			_clearance_rows=[];_clearance_picker.hide();_clearance_detail.hide();_clearance_button.hide();_worker_clearance_button.hide();_clearance_button.disabled=true
 			_site_label.text="Connected route preview active. Endpoints are fixed after review; cancel to resume a single blueprint."
 			_preview_action.disabled=true
 			return
 	_clearance_picker.hide()
 	_clearance_detail.hide()
-	_clearance_button.hide()
+	_clearance_button.hide();_worker_clearance_button.hide()
 	_clearance_button.disabled=true
 	_refresh_material_choices()
 	_material_row.visible=_material_rows.size()>1 and not _preview_cancelled and _active_tab==0 and is_visible_in_tree()
@@ -1100,8 +1103,11 @@ func _refresh_site_impl()->void:
 	else:
 		site_preview_changed.emit({"definition_id":_current_def,"lat":float(a.get("lat",ctx.lat)),"lon":float(a.get("lon",ctx.lon)),"width_m":float(a.site_width_m),"depth_m":float(a.site_depth_m),"orientation_deg":_orientation_deg,"status":visual_status,"tile_grid":a.has("tiles"),"plot_width":int(ctx.get("plot_width",0)),"plot_depth":int(ctx.get("plot_depth",0))})
 	_range_caption=""
+	var thermal:Dictionary=Thermal.spec(_current_def)
 	var radius:=int(Art.RANGES.get(_current_def,0))
-	if radius>0 and _authority.has_method("homes_in_radius"):
+	if not thermal.is_empty():
+		_range_caption="%s m %s · planned only"%[str(thermal.radius_m),"heating" if str(thermal.mode)=="heat" else "cooling / shade"]
+	elif radius>0 and _authority.has_method("homes_in_radius"):
 		var homes:int=_authority.homes_in_radius(key.lat,key.lon,radius)
 		_range_caption="%d m planning radius · %d homes"%[radius,homes]
 	var blockers:PackedStringArray=[]
@@ -1117,8 +1123,12 @@ func _refresh_site_impl()->void:
 		_site_label.text+="\nResearch: +%d%% build speed, %d%% material saving (actual per-material quantities rounded up)."%[int(upgrades.speed_pct),int(upgrades.material_pct)]
 	if a.has("tiles"):
 		_site_label.text+="\nFootprint: %d × %d tiles (1 tile = 1 m)."%[int(a.tiles.width),int(a.tiles.depth)]
-	if Plots.is_plot(_current_def):_site_label.text+="\nHold and drag terrain (%d–200 tiles per side). Size capacity: %d."%[Plots.minimum(_current_def),int(d.capacity)]
-	if not _range_caption.is_empty():_site_label.text+="\n"+_range_caption+" within straight-line range. Does not guarantee service."
+	if Plots.is_plot(_current_def):_site_label.text+="\nHold and drag terrain (%d–%d tiles per side). Size capacity: %d."%[Plots.minimum(_current_def),Plots.maximum(_current_def),int(d.capacity)]
+	if not thermal.is_empty():
+		_site_label.text+="\n"+_range_caption+" · up to %d people, %s°C relief when eligible and active. Construction does not grant service; daily eligibility and operating requirements apply."%[int(thermal.capacity),str(absf(float(thermal.delta_c)))]
+		if not str(thermal.resource).is_empty():_site_label.text+="\nFuel: %d %s per active service day."%[int(thermal.units),str(_production.resource(str(thermal.resource)).get("name",thermal.resource))]
+		else:_site_label.text+="\nPassive shade; no fuel or electrical utility."
+	elif not _range_caption.is_empty():_site_label.text+="\n"+_range_caption+" within straight-line range. Does not guarantee service."
 	if _material_rows.size()>1:
 		var chosen_name:String=str(plan.get("name","Original materials"))
 		_site_label.text+="\nMaterial plan: "+chosen_name+" (fixed when placed). First stage: "+_resources(stages[0].materials,true)
@@ -1147,8 +1157,17 @@ func _refresh_site_impl()->void:
 			_clearance_detail.show()
 			_clearance_button.show()
 			if i>=0:_select_clearance(i)
+			if bool(ctx.get("city_v2",false)) and bool(ctx.get("camp",false)) and int(ctx.get("clearance_pending",0))==0:
+				_worker_clearance_button.text="Send idle citizens to clear site"
+				_worker_clearance_button.disabled=bool(key.clock_busy) or not _clearance_rows.any(func(row):return bool(row.can_attempt_fell))
+				_worker_clearance_button.show()
 	elif vegetation.get("status")=="clear":
 		_site_label.text+="\nVegetation clearance: verified clear."
+	if bool(ctx.get("city_v2",false)) and int(ctx.get("clearance_pending",0))>0:
+		_worker_clearance_button.text="Cancel pending worker clearance"
+		_worker_clearance_button.disabled=bool(key.clock_busy)
+		_worker_clearance_button.show()
+	if not str(ctx.get("clearance_notice","")).is_empty():_site_label.text+="\n"+str(ctx.clearance_notice)
 	_place.text="Plan with caution" if str(a.get("result",""))=="conditional" and bool(a.ok) else "Plan blueprint"
 	_place.disabled=not bool(a.ok) or _authority.pending_work()
 	var coin:Dictionary=ctx.get("origincoin",{})
@@ -1567,6 +1586,14 @@ func _select_clearance(i:int)->void:
 	_clearance_button.disabled=not bool(row.can_attempt_fell) or _authority.pending_work() or snapped_away
 	if snapped_away:_clearance_detail.text+="\nMove to the actual proposed site or turn snapping off before clearing."
 
+func _queue_worker_clearance()->void:
+	if _worker_clearance_button.disabled or not _guard_binding():return
+	var c:=_site_context()
+	if int(c.get("clearance_pending",0))>0:
+		_send({"action":"cancel_site_clearance"});return
+	if not _review_matches(c):_review_changed();return
+	_send({"action":"queue_site_clearance","definition_id":_current_def,"orientation_deg":_orientation_deg})
+
 func _clear_selected()->void:
 	if _clearance_button.disabled or _selected_clearance.is_empty():return
 	var c:=_site_context()
@@ -1612,6 +1639,7 @@ func _send(action:Dictionary)->void:
 	if _last_ok and str(action.action)=="demolish":_last_message="Building removed. Recovered: "+_resources(r.get("demolition",{}).get("resources",{}))
 	if _last_ok and str(action.action)=="collect_rainwater":_last_message="Collected %d raw rainwater units (not potable)."%int(r.get("units",0))
 	if _last_ok and str(action.action)=="clear_site_obstruction":_last_message="Cleared exact tree source; recovered "+str(int(r.get("units",0)))+" mapped stock units."
+	if _last_ok and str(action.action) in ["queue_site_clearance","cancel_site_clearance"]:_last_message=str(r.get("reason","Worker clearance updated."))
 	if r.has("instance"):_current_instance=str(r.instance.id)
 	if _last_ok and str(action.action)=="place":
 		_forget_review();_last_message="Blueprint planned • %d crew assigned. Manage work in Projects."%int(r.get("instance",{}).get("crew",0))

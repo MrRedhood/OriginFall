@@ -2,6 +2,7 @@ extends SceneTree
 const Menu=preload("res://game/ui/world_menu_controller.tscn")
 const Camp=preload("res://tests/fixtures/confirm_camp.gd")
 const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
+const Thermal=preload("res://game/scripts/city_thermal_service.gd")
 var checks:=0
 var failures:=0
 func ck(ok:bool,message:String)->void:
@@ -116,8 +117,21 @@ func run()->void:
 	for i in 6:await process_frame
 	panel._overlay_mode.select(5);panel._overlay_mode.item_selected.emit(5)
 	ck(panel._overlay_summary.text.contains("shared edge") and scene.planning_coverage_mesh.visible and scene.planning_coverage_mesh.current_mode=="frontage" and scene.planning_coverage_mesh.triangles==324 and scene.planning_coverage_mesh.samples==181 and panel._overlay_mode.is_visible_in_tree() and panel._overlay_mode.custom_minimum_size.y*Geometry.window_from_local(panel._overlay_mode).y.length()>=47.5,"Actual visible compact frontage layer shares bounded mesh and physical mobile touch target")
+	for mode_index in [6,7]:
+		panel._overlay_mode.select(mode_index);panel._overlay_mode.item_selected.emit(mode_index)
+		ck(panel._overlay_summary.text.contains("capacity") and panel._overlay_summary.text.contains("cell centers") and scene.planning_coverage_mesh.visible and scene.planning_coverage_mesh.current_mode==["heat","cool"][mode_index-6] and scene.planning_coverage_mesh.triangles==324 and scene.planning_coverage_mesh.samples==181 and panel._overlay_mode.custom_minimum_size.y*Geometry.window_from_local(panel._overlay_mode).y.length()>=47.5,"Actual compact thermal range layer uses bounded world mesh and physical 48px selector")
+	# A failed inspection must never leave a previously green grid visible.
+	var saved_point_provider:Callable=panel._point_provider
+	panel._point_provider=func():return [INF,0.0]
+	panel._overlay_cells[40].color=Color("#5da88c")
+	panel._overlay_refresh.pressed.emit()
+	ck(not scene.planning_coverage_mesh.visible and panel._overlay_cells.all(func(cell):return cell.color==Color("#52605d")) and panel._thermal_inspected_day==-1,"Rejected thermal inspection clears old colors and mesh, not just its label")
+	panel._point_provider=saved_point_provider;panel._overlay_refresh.pressed.emit()
+	panel._thermal_inspected_day+=1;panel._process(0.0)
+	ck(not scene.planning_coverage_mesh.visible and panel._overlay_summary.text.contains("Calendar changed") and panel._overlay_cells.all(func(cell):return cell.color==Color("#52605d")),"Stale dated thermal snapshot clears both displays until fresh inspection")
+	panel._overlay_refresh.pressed.emit()
 	panel.close_panel()
-	ck(not panel.visible and not scene.planning_coverage_mesh.visible and scene.site_footprint.current.is_empty(),"Close clears footprint and coverage and restores world")
+	ck(not panel.visible and not scene.planning_coverage_mesh.visible and scene.site_footprint.current.is_empty() and panel._overlay_cells.all(func(cell):return cell.color==Color("#52605d")),"Close clears footprint, 2D coverage and mesh and restores world")
 	scene._toggle_workshop();var desk=scene.construction_panel
 	if is_instance_valid(scene.build_catalog):scene.build_catalog.hide()
 	desk._switch_tab(1)
@@ -125,6 +139,13 @@ func run()->void:
 	desk._maintenance_open.pressed.emit()
 	for i in 6:await process_frame
 	ck(desk._maintenance_box.visible and desk._maintenance_report.rows.is_empty() and desk._maintenance_select.disabled and desk._maintenance_open.custom_minimum_size.y*Geometry.window_from_local(desk._maintenance_open).y.length()>=47.5 and desk._maintenance_filter.custom_minimum_size.y*Geometry.window_from_local(desk._maintenance_filter).y.length()>=47.5,"Actual compact maintenance backlog, physical touch sizes, no fabricated worn sites or action")
+	desk._switch_tab(0)
+	ck(desk.select_building_definition("BLD-000031"),"Actual starter hearth placement definition")
+	desk._set_review_mode(true)
+	for i in 6:await process_frame
+	var heat:Dictionary=Thermal.spec("BLD-000031")
+	ck(not heat.is_empty() and desk._range_caption.contains(str(heat.radius_m)) and desk._range_caption.contains("planned only") and desk._site_label.text.contains("Construction does not grant service"),"Actual proposed heating radius and capacity are owner-defined, never active")
+	ck(is_instance_valid(scene.site_footprint.ring) and scene.site_footprint.ring.visible and scene.site_footprint.ring.material_override.albedo_color in [Color("#ffd081cc"),Color("#ff9185cc")],"Actual planned thermal ring uses amber or prohibited red, not active green")
 	desk.hide()
 	ck(w.production.audit().valid and w.living_population()==30,"Population and production conserved")
 	print("CITY_PLANNING_UI_QA checks=",checks," failures=",failures)

@@ -20,6 +20,22 @@ func click(c:Control)->bool:
   var e:=InputEventMouseButton.new();e.position=p;e.global_position=p;e.button_index=MOUSE_BUTTON_LEFT;e.pressed=d;root.push_input(e,false)
  await frames()
  return true
+func scroll_toward(scroll:ScrollContainer,button:Button)->void:
+ var upper:=Geometry.point(scroll,Vector2(scroll.size.x*0.5,scroll.size.y*0.24))
+ var lower:=Geometry.point(scroll,Vector2(scroll.size.x*0.5,scroll.size.y*0.80))
+ var middle:=(upper.y+lower.y)*0.5
+ var delta:=Geometry.point(button,button.size*0.5).y-middle
+ var distance:=clampf(absf(delta)*0.5,20.0,lower.y-upper.y)
+ var direction:=1.0 if delta>=0 else -1.0
+ var a:=Vector2(lower.x,middle+direction*distance*0.5)
+ var z:=Vector2(lower.x,middle-direction*distance*0.5)
+ var touch:=InputEventScreenTouch.new();touch.position=a;touch.index=0;touch.pressed=true;root.push_input(touch,false)
+ for j in range(1,11):
+  var pos:=a.lerp(z,float(j)/10.0)
+  var drag:=InputEventScreenDrag.new();drag.position=pos;drag.relative=pos-a.lerp(z,float(j-1)/10.0);drag.index=0;root.push_input(drag,false)
+  await create_timer(0.035).timeout
+ touch=InputEventScreenTouch.new();touch.position=z;touch.index=0;touch.pressed=false;root.push_input(touch,false)
+ await create_timer(0.7).timeout
 func key(k:int,u:int=0)->void:
  for d in [true,false]:
   var e:=InputEventKey.new();e.keycode=k;e.physical_keycode=k;e.unicode=u if d else 0;e.pressed=d;root.push_input(e,false)
@@ -47,8 +63,10 @@ func run()->void:
  var m:=Menu.instantiate();root.add_child(m);current_scene=m;await frames()
  ck(await click(m.menu.find_child("PlayButton",true,false)),"Physical Play opens world selection")
  var b:Button=m.menu.find_child("SeededNativeSettlementButton",true,false)
- if not m.menu.scroll.get_global_rect().has_point(b.get_global_rect().get_center()):
-  m.menu.scroll.ensure_control_visible(b);await frames()
+ for i in 8:
+  if m.menu.scroll.get_global_rect().has_point(b.get_global_rect().get_center()):break
+  await scroll_toward(m.menu.scroll,b)
+ ck(m.menu.scroll.get_global_rect().has_point(b.get_global_rect().get_center()),"Actual touch scrolling reaches generated mode without programmatic scroll assignment")
  ck(await click(b),"Physical seed-selected native mode button reachable")
  ck(m.world!=null and str(m.world.scene_file_path).ends_with("native_generated_geographic_preview.tscn"),"Actual generated native scene")
  if m.world==null:m.queue_free();quit(1);return

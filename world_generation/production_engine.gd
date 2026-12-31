@@ -222,7 +222,7 @@ func commit_livestock_day(supplies:Dictionary,products:Dictionary)->bool:
 
 func reserve_inputs(requirements:Dictionary,receipt_id:String)->bool:
 	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
-	if receipt_id.begins_with("production:"):return _fail("Private production receipt namespace")
+	if receipt_id.begins_with("production:") or receipt_id.begins_with("market-release:"):return _fail("Private production receipt namespace")
 	return _reserve(requirements,receipt_id)
 
 func _reserve(requirements:Dictionary,receipt_id:String)->bool:
@@ -238,7 +238,7 @@ func _reserve(requirements:Dictionary,receipt_id:String)->bool:
 
 func consume_reservation(receipt_id:String)->bool:
 	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
-	if receipt_id.begins_with("production:"):return _fail("Private production receipt")
+	if receipt_id.begins_with("production:") or receipt_id.begins_with("market-release:"):return _fail("Private production receipt")
 	return _consume(receipt_id)
 func _consume(receipt_id:String)->bool:
 	if not _reservations.has(receipt_id) or _reservations[receipt_id].status!="reserved":return _fail("Reservation unavailable")
@@ -247,13 +247,39 @@ func _consume(receipt_id:String)->bool:
 
 func release_reservation(receipt_id:String)->bool:
 	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
-	if receipt_id.begins_with("production:"):return _fail("Private production receipt")
+	if receipt_id.begins_with("production:") or receipt_id.begins_with("market-release:"):return _fail("Private production receipt")
 	return _release(receipt_id)
 func _release(receipt_id:String)->bool:
 	if not _reservations.has(receipt_id) or _reservations[receipt_id].status!="reserved":return _fail("Reservation unavailable")
 	var req:Dictionary=_reservations[receipt_id].requirements
 	if not _credit_fits(req):return _fail("No room to release stock; reservation retained")
 	_add(req);_adjust_reserved(req,-1);_reservations[receipt_id].status="released";return true
+
+## Exact finite cache transfer for communal market distribution. Mark the
+## old held lot and an immutable evidence receipt released together. The
+## latter records the actual distribution hour but adds no stock itself.
+func release_market_lots(transfers:Dictionary)->bool:
+	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
+	if transfers.is_empty() or transfers.size()>30 or clock%24!=0 or not _receipt_capacity_available(transfers.size()+1):return _fail("Invalid market batch or receipt capacity")
+	var requirements:Dictionary={};var markers:Dictionary={}
+	for source in transfers:
+		if not source is String or not source.begins_with("cache:") or not _reservations.has(source) or _reservations[source].status!="reserved":return _fail("Unavailable market lot")
+		var marker:Variant=transfers[source]
+		if not marker is String or not marker.begins_with("market-release:") or not marker.ends_with(":"+source) or markers.has(marker) or not _receipt_identity_available(marker):return _fail("Invalid or duplicate market evidence")
+		var fields:=str(marker).split(":")
+		if fields.size()!=6 or fields[1]!=str(int(clock/24)) or fields[2].is_empty() or fields[3]!="cache" or not fields[5].is_valid_int() or int(fields[5])<=0:return _fail("Invalid market evidence day or lot")
+		markers[marker]=true
+		var req:Dictionary=_reservations[source].requirements
+		if not _valid_units(req) or req.size()!=1:return _fail("Invalid market lot requirements")
+		for id in req:requirements[id]=int(requirements.get(id,0))+int(req[id])
+	if not _credit_fits(requirements):return _fail("No available stock room for market lot")
+	_add(requirements);_adjust_reserved(requirements,-1)
+	for source in transfers:
+		var req:Dictionary=_reservations[source].requirements
+		_reservations[source].status="released"
+		_reservations[transfers[source]]={"status":"released","requirements":req.duplicate(true),"hour":clock}
+	_economy_revision+=1
+	return true
 
 ## Internal local logistics transaction. Preserve immutable typed receipt
 ## history and available inventory; atomically change reserved ownership.

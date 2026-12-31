@@ -2,6 +2,7 @@ extends ColorRect
 ## Browse only. The existing workshop owns each quote, review and command.
 const Playability=preload("res://game/scripts/city_playability.gd")
 const Art=preload("res://game/ui/colony_art.gd")
+const Thermal=preload("res://game/scripts/city_thermal_service.gd")
 const Palette=preload("res://game/ui/workbench_theme.gd")
 const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
 const Camp=preload("res://game/scripts/settler_camp.gd")
@@ -31,6 +32,7 @@ const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
+const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
 const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
@@ -385,7 +387,7 @@ func open()->void:
 		exteriors.clear()
 		var active:Array=[]
 		for d in entries:
-			if Exteriors.has(d.id) or Plots.is_plot(str(d.id)) or SafetyBuildings.has(str(d.id)) or TrainingBuildings.has(str(d.id)) or StorageBuildings.has(str(d.id)) or Industry.has(str(d.id)) or ExtraHousing.has(str(d.id)) or CivicVariants.has(str(d.id)) or SpecialStorage.has(str(d.id)) or HaulCatalog.has(str(d.id)) or RecipeVariants.has(str(d.id)) or RawWaterCatalog.has(str(d.id)) or Lights.has(str(d.id)) or HygieneCatalog.has(str(d.id)) or PracticalSchool.has(str(d.id)) or SurfaceCatalog.has(str(d.id)) or SnackCatalog.has(str(d.id)) or MasonryCatalog.has(str(d.id)) or PortableCatalog.has(str(d.id)):active.append(d);continue
+			if StarterMarket.has(str(d.id)) or Exteriors.has(d.id) or Plots.is_plot(str(d.id)) or SafetyBuildings.has(str(d.id)) or TrainingBuildings.has(str(d.id)) or StorageBuildings.has(str(d.id)) or Industry.has(str(d.id)) or ExtraHousing.has(str(d.id)) or CivicVariants.has(str(d.id)) or SpecialStorage.has(str(d.id)) or HaulCatalog.has(str(d.id)) or RecipeVariants.has(str(d.id)) or RawWaterCatalog.has(str(d.id)) or Lights.has(str(d.id)) or HygieneCatalog.has(str(d.id)) or PracticalSchool.has(str(d.id)) or SurfaceCatalog.has(str(d.id)) or SnackCatalog.has(str(d.id)) or MasonryCatalog.has(str(d.id)) or PortableCatalog.has(str(d.id)):active.append(d);continue
 			if not _v1_rows.has(d.id):continue
 			var row:Dictionary=_v1_rows[d.id]
 			# Manifest metadata augments presentation only. Costs and site
@@ -394,7 +396,7 @@ func open()->void:
 			d["v1_biome"]=row.biome if row.get("biome") is String else "";d["v1_archetype"]=str(row.archetype_id)
 			active.append(d)
 		entries=active
-		if _v1_error.is_empty() and entries.filter(func(plan):return not plan.has("exterior_style")).size()-((Plots.IDS.size()+SafetyBuildings.IDS.size()+TrainingBuildings.IDS.size()+1+Industry.ROWS.size()+ExtraHousing.IDS.size()+CivicVariants.IDS.size()+CivicVariants.LEISURE_IDS.size()+CivicVariants.PUBLIC_LEISURE_IDS.size()+SpecialStorage.IDS.size()+HaulCatalog.IDS.size()+RecipeVariants.IDS.size()+RawWaterCatalog.IDS.size()+Lights.IDS.size()+HygieneCatalog.IDS.size()+PracticalSchool.IDS.size()+SpecialStorage.LATE_IDS.size()+SurfaceCatalog.IDS.size()+SnackCatalog.IDS.size()+SnackCatalog.MEAL_IDS.size()+SnackCatalog.SPECIALTY_IDS.size()+MasonryCatalog.IDS.size()+PortableCatalog.IDS.size()) if workshop._authority.has_method("tile_placement_enabled") and workshop._authority.tile_placement_enabled() else 0)!=_v1_rows.size():_v1_error="Some V1 definitions are unavailable in this world"
+		if _v1_error.is_empty() and entries.filter(func(plan):return not plan.has("exterior_style")).size()-((Plots.IDS.size()+SafetyBuildings.IDS.size()+TrainingBuildings.IDS.size()+1+Industry.ROWS.size()+ExtraHousing.IDS.size()+CivicVariants.IDS.size()+CivicVariants.LEISURE_IDS.size()+CivicVariants.PUBLIC_LEISURE_IDS.size()+SpecialStorage.IDS.size()+HaulCatalog.IDS.size()+RecipeVariants.IDS.size()+RawWaterCatalog.IDS.size()+Lights.IDS.size()+HygieneCatalog.IDS.size()+PracticalSchool.IDS.size()+SpecialStorage.LATE_IDS.size()+SurfaceCatalog.IDS.size()+SnackCatalog.IDS.size()+SnackCatalog.MEAL_IDS.size()+SnackCatalog.SPECIALTY_IDS.size()+MasonryCatalog.IDS.size()+PortableCatalog.IDS.size()+1) if workshop._authority.has_method("tile_placement_enabled") and workshop._authority.tile_placement_enabled() else 0)!=_v1_rows.size():_v1_error="Some V1 definitions are unavailable in this world"
 	else:
 		if workshop._ctx().get("research_enabled",false):exteriors.clear()
 		else:_read_exteriors()
@@ -623,20 +625,26 @@ func _describe()->void:
 		if d.playability==Playability.REFERENCE:rows[1]="Reference only · "+rows[1]
 		rows.append(("Reference only · " if d.playability==Playability.REFERENCE else "Playable · ")+str(d.playability_reason))
 	if workshop._authority.has_method("tile_placement_enabled") and workshop._authority.tile_placement_enabled():
-		rows.append(("%d–200 tiles per side · drag to size"%Plots.minimum(d.id)) if Plots.is_plot(d.id) else "%d × %d tiles"%[ceili(d.site_width_m),ceili(d.site_depth_m)])
+		rows.append(("%d–%d tiles per side · drag to size"%[Plots.minimum(d.id),Plots.maximum(d.id)]) if Plots.is_plot(d.id) else "%d × %d tiles"%[ceili(d.site_width_m),ceili(d.site_depth_m)])
 	if _v1_mode:
 		if not _v1_error.is_empty():rows.append(_v1_error)
 		if not str(d.get("v1_biome","")).is_empty():rows.append("Exterior style · "+str(d.v1_biome))
 		if ExtraHousing.has(str(d.id)):rows.append("Housing style · "+str(d.get("housing_biome","")))
 		if str(d.get("v1_archetype",d.id))!=d.id:rows.append("Shared housing rules · "+str(d.v1_archetype))
+	var thermal:Dictionary=Thermal.spec(str(d.id))
 	var radius:=int(Art.RANGES.get(d.id,0))
-	if radius>0:rows.append("Planning radius  %d m"%radius)
+	if not thermal.is_empty():
+		rows.append("%s eligibility radius: %s m · capacity %d"%["Heating" if str(thermal.mode)=="heat" else "Cooling / shade",str(thermal.radius_m),int(thermal.capacity)])
+		rows.append("Planned range only; up to %s°C relief when eligible and operating."%str(absf(float(thermal.delta_c))))
+		rows.append("Fuel: %d %s per active service day."%[int(thermal.units),str(workshop._production.resource(str(thermal.resource)).get("name",thermal.resource))] if not str(thermal.resource).is_empty() else "Passive shade; no fuel or electrical utility.")
+	elif radius>0:rows.append("Planning radius  %d m"%radius)
 	if d.survey_only:
 		rows.append("\nSurvey only · Build in "+d.era)
 		rows.append("Compare nearby homes by straight-line distance. Construction and services are unavailable.")
 		rows.append("Future construction costs")
 	if locked.has(d.id):rows.append("Locked · "+locked[d.id])
 	if not milestone.is_empty():rows.append("Next · "+milestone)
+	if d.id==StorageBuildings.CELLAR and StorageBuildings.cellar_matches(workshop._authority.definition(d.id)):rows.append("Root storage capacity · %d units (%d per lot)"%[StorageBuildings.CELLAR_CAPACITY,StorageBuildings.CELLAR_LOT])
 	if d.capacity>0:rows.append("Safety staff capacity  %d"%d.capacity if SafetyBuildings.has(d.id) else ("Planning capacity (minimum plot)  %d"%d.capacity if Plots.is_plot(d.id) else "Capacity  %d"%d.capacity))
 	if not d.techs.is_empty():rows.append("Requires  "+", ".join(d.techs))
 	if Industry.is_specialized(str(d.id)):
@@ -666,6 +674,7 @@ func _describe()->void:
 	# Preserve the historical catalog fingerprint while displaying the
 	# actual live livestock mechanic, not its former planning-only note.
 	if str(d.get("role",""))=="livestock":rows.append("\nCompleted enclosure: compatible captured animals, finite feed/water and grazing; idle keeper shifts collect species-specific goods. Empty pens remain inactive.")
+	elif d.id==StorageBuildings.CELLAR and StorageBuildings.cellar_matches(workshop._authority.definition(d.id)):rows.append("\nCompleted cellar stores actual harvested roots, up to 300 abstract units. No temperature preservation, spoilage suppression or free stock.")
 	elif not str(d.get("notes","")).is_empty():rows.append("\n"+str(d.notes))
 	var body:="\n".join(rows)
 	if info.text!=body:info.text=body

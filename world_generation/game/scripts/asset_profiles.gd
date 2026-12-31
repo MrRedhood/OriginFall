@@ -15,11 +15,13 @@ const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
+const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
 const PortableCatalog=preload("res://game/scripts/city_portable_shelter_catalog.gd")
 const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
+const YardPlots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
 const EarlyWorkplaces=preload("res://game/scripts/early_workplace_catalog.gd")
@@ -94,8 +96,11 @@ func cache_count()->int:
 func definition(asset_id:String)->Dictionary:
 	# Namespace is validated against the immutable manifest, so no arbitrary file path.
 	if asset_id.length()>40:return {}
+	if StarterMarket.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==StarterMarket.definition(asset_id):return StarterMarket.profile(asset_id)
 	if SafetyBuildings.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==SafetyBuildings.definition(asset_id):return SafetyBuildings.profile(asset_id)
 	if TrainingBuildings.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==TrainingBuildings.definition(asset_id):return TrainingBuildings.profile(asset_id)
+	if YardPlots.is_storage_yard(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==YardPlots.base_definition(asset_id):
+		return {"name":"Open dry storage yard","category":"Storage plot","description":"Drag a 2–50 tile rectangle on drained land. Four units per square metre; completed construction only.","use":"Reserve and retrieve owned durable stone and timber. No fresh food, water, automatic delivery or free stock.","find":"Select Stores, survey level dry terrain near the settlement.","acquire":"Paid branches, river pebbles and construction labor scale with size.","status":"Playable procedural gameplay definition; no additional authored visual asset.","era":"Stone Age","source":"Starter raised-basket storage policy BLD-000021; separate open-yard gameplay variant."}
 	if StorageBuildings.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==StorageBuildings.definition(asset_id):return StorageBuildings.profile(asset_id)
 	if Industry.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==Industry.definition(asset_id):return Industry.profile(asset_id)
 	if ExtraHousing.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==ExtraHousing.definition(asset_id):return ExtraHousing.profile(asset_id)
@@ -124,6 +129,13 @@ func definition(asset_id:String)->Dictionary:
 		group_id+="_"+str(int(number)/int(_index.get("shard_size",128)))
 	var row:Dictionary=_group(group_id).get(asset_id,{})
 	var result:=row.duplicate(true)
+	if not result.is_empty() and asset_id==StorageBuildings.CELLAR and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and StorageBuildings.cellar_matches(construction_catalog.definition(asset_id)):
+		result["profile_construction_scope"]="staged_construction"
+		result["description"]="Original authored cellar exterior, approximately 4.9 × 3.76 m within the historical paid 10 × 8 m reservation. Holds 300 abstract stock units, not kilograms."
+		result["use"]="Finite local custody for harvested roots and tubers (300 abstract stock units, 50 units per lot). Store or retrieve actual owned potato, carrot, turnip, beetroot, parsnip, radish, onion, garlic, cassava root, sweet potato tuber, yam tuber or taro corm. No temperature preservation, spoilage suppression or free inventory."
+		result["find"]="Complete the original reserved drained site. A cellar holds only approved stocks; grains, meat, seeds and water require other specific stores."
+		result["acquire"]="Unlock the original Neolithic Industry family, pay the existing three construction stages, then deposit genuine harvested root crops."
+		result["status"]="Verified original authored cellar exterior within unchanged 10 × 8 m paid reservation; finite owned crop storage implemented."
 	if not result.is_empty() and asset_id==Winnowing.ID and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and Winnowing.matches(construction_catalog.definition(asset_id)):
 		result["profile_construction_scope"]="staged_construction"
 		result["use"]="Manual cleaning for exact owned bread, durum, einkorn and emmer wheat. Paid elapsed labor produces grain and bran only; straw is credited once by the separate crop-harvest owner, never here. No powered equipment."

@@ -503,6 +503,22 @@ func regional_report(day:int)->Array:
 		rows.append({"id":id,"day":day,"resource":row.resource,"units":int(row.units)-loss,"lost":loss,"status":row.status,"dispatched":int(row.dispatch_day)>=0,"source":row.source,"destination":row.destination,"fee":int(row.regional.fee_amount)})
 	return rows
 
+## Bounded active cargo projection, separate from local storage and
+## globally available stock. A queued lot remains at source; a dispatched
+## lot is owned by its cargo receipt until delivery or return.
+func storage_cargo_overview(day:int)->Dictionary:
+	if day!=last_day:return {}
+	var queued:Array[Dictionary]=[];var transit:Array[Dictionary]=[]
+	var queued_units:=0;var transit_units:=0
+	for id in _active_jobs:
+		var row:Dictionary=jobs[id]
+		var item:Dictionary={"id":str(id),"source":str(row.source),"destination":str(row.destination),"resource":str(row.resource),"name":str(stock.resource(str(row.resource)).get("name",row.resource)),"units":int(row.units),"status":str(row.status)}
+		if row.status=="queued":
+			queued_units+=int(row.units);queued.append(item)
+		elif row.status in ["outbound","returning"]:
+			transit_units+=int(row.units);transit.append(item)
+	return {"queued_units":queued_units,"transit_units":transit_units,"queued":queued,"transit":transit}
+
 func view(day:int)->Dictionary:
 	var rows:Array=[]
 	for id in _active_jobs:rows.append(jobs[id].duplicate(true))

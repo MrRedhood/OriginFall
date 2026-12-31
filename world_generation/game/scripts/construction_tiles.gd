@@ -18,11 +18,11 @@ static func snap(world,lat:float,lon:float,dims:Vector2i)->Dictionary:
 	if x<0 or z<0 or (x+dims.x)*TILE_M>world.side_length_m or (z+dims.y)*TILE_M>world.side_length_m:return {}
 	var geo:Array=world.from_global_meters((x+float(dims.x)/2)*TILE_M,(z+float(dims.y)/2)*TILE_M)
 	return {"lat":geo[0],"lon":geo[1],"tiles":{"x":x,"z":z,"width":dims.x,"depth":dims.y}}
-static func drag(world,a:Array,b:Array,min_side:int=10)->Dictionary:
-	if not enabled(world) or a.size()!=2 or b.size()!=2 or min_side not in [1,10]:return {}
+static func drag(world,a:Array,b:Array,min_side:int=10,max_side:int=200)->Dictionary:
+	if not enabled(world) or a.size()!=2 or b.size()!=2 or min_side not in [1,2,10] or max_side<min_side or max_side>200:return {}
 	var p:Array=world.global_meters(a[0],a[1]);var q:Array=world.global_meters(b[0],b[1])
 	var ax:=floori(p[0]);var az:=floori(p[1]);var bx:=floori(q[0]);var bz:=floori(q[1])
-	var w:=clampi(absi(bx-ax)+1,min_side,200);var d:=clampi(absi(bz-az)+1,min_side,200)
+	var w:=clampi(absi(bx-ax)+1,min_side,max_side);var d:=clampi(absi(bz-az)+1,min_side,max_side)
 	var x:=ax-w+1 if bx<ax else ax;var z:=az-d+1 if bz<az else az
 	if x<0 or z<0 or x+w>world.side_length_m or z+d>world.side_length_m:return {}
 	var geo:Array=world.from_global_meters(x+float(w)/2,z+float(d)/2)

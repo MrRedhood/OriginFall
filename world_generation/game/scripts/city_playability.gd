@@ -22,6 +22,7 @@ const Training=preload("res://game/scripts/city_training_buildings.gd")
 const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const Hygiene=preload("res://game/scripts/city_hygiene_catalog.gd")
 const Surface=preload("res://game/scripts/city_surface_worksite_catalog.gd")
+const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const Market=preload("res://game/scripts/city_snack_market_catalog.gd")
 const Haul=preload("res://game/scripts/city_haul_catalog.gd")
 const SCHOOL_TIERS:={"BLD-000853":"starter","BLD-000854":"starter","BLD-000855":"starter","BLD-000873":"elementary","BLD-000874":"elementary","BLD-000875":"elementary","BLD-000883":"high","BLD-000884":"high","BLD-000885":"high","BLD-000851":"starter","BLD-000852":"starter","BLD-000871":"elementary","BLD-000872":"elementary","BLD-000881":"elementary","BLD-000882":"elementary","PBL-000046":"university","PBL-000047":"university","BLD-000031":"starter","PBL-000045":"elementary","BLD-910011":"high","BLD-910001":"university","BLD-910015":"university"}
@@ -83,7 +84,8 @@ static func building(d:Dictionary,catalog,owner=null)->Dictionary:
 	# as a hospital, plant or factory.
 	if role!="exterior":
 		if role=="shelter" and capacity>0:effects.append("housing")
-		if role=="storage" and capacity>0 and (id in Storage.IDS or SpecialStorage.has(id) or Civic.is_storage(id) or Haul.has(id)):effects.append("owned_storage")
+		if role=="storage" and capacity>0 and (id in Storage.IDS or Plots.is_storage_yard(id) or SpecialStorage.has(id) or Civic.is_storage(id) or Haul.has(id)):effects.append("owned_storage")
+		if StarterMarket.has(id) and d==StarterMarket.definition(id):effects.append("owned_market_distribution")
 		if Footpath.is_route(id):effects.append("route_connectivity")
 		if id==Water.BASIN_TYPE:effects.append("rainwater_collection")
 		if RawWater.has(id):effects.append("raw_water_storage")
@@ -105,6 +107,7 @@ static func building(d:Dictionary,catalog,owner=null)->Dictionary:
 			if not products.is_empty():effects.append("conditional_livestock_products")
 		if id=="BLD-000085":effects.append("specialist_carcass_processing")
 		if id=="BLD-000100":effects.append("specialist_feather_collection")
+	if Storage.cellar_matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("owned_storage")
 	var recipes:=executable_recipes(d,catalog,owner)
 	if not recipes.is_empty():effects.append("manual_recipe")
 	var status:=PLAYABLE if not effects.is_empty() else REFERENCE

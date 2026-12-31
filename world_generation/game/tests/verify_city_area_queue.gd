@@ -138,5 +138,109 @@ func run()->void:
 	e=restored.ecology;day_to(e,s,day)
 	ck(s.pending_area_count()==0 and JSON.stringify(_checkpoint(w,s,e),"",true,true).sha256_text()==final_hash,"Exact full-session parallel queue save/resume replay")
 	print("CITY_AREA_QUEUE_METRICS first_day_workers=",first_shift.workers," first_day_tasks=",first_shift.tasks," first_day_receipts=",first_shift.receipts," unique_sources=",seen.size()," completed_day=",day," worker_shifts=",total_workers," final_sha256=",final_hash)
+	_worker_clearance_test(w,s,e,camp,old)
 	print("CITY_AREA_QUEUE_QA checks=",checks," failures=",failures)
 	s.close_site_clearance();quit(1 if failures else 0)
+
+# A new, genuine V2 camp and ordinary construction obstruction. No fixture
+# inventory, named worker insertion, or fictitious source coordinates.
+func _worker_clearance_test(w,s,e,_camp:Array,_old:Dictionary)->void:
+	# Exact surveyed forest camp from the unchanged seeded world. It differs
+	# from the first dry camp used by the existing wilderness area test.
+	var camp:Array=w.from_global_meters(800000,50000)
+	s=Session.new() # the game creates a new Session for each new world
+	e=Ecology.new()
+	ck(s.configure(w) and e.initialize(w,Plants.new(w.world_seed)) and s.ensure_gathering(e) and s.found_camp(camp[0],camp[1]),"Fresh actual forest camp and thirty starting citizens")
+	s.set_site_async_generation(false)
+	var view=w.render_snapshot();view.set_anchor(camp[0],camp[1])
+	var site:Dictionary={}
+	var definition:="BLD-000031"
+	var selected:Dictionary={}
+	for z in range(-2,2):
+		for x in range(-2,2):
+			for tree in view.natural_instances(Vector2i(x,z),180):
+				if tree.get("asset","") not in s.gathering.bindings or not s.gathering.bindings[tree.asset].lanes.has("wood") or w.distance_m(camp[0],camp[1],tree.lat,tree.lon)>140.0:continue
+				var q:Dictionary=s.construction.assess(definition,tree.lat,tree.lon,0,s.current_techs(),s.current_era())
+				if q.get("reason")!="vegetation_clearance_required" or q.vegetation.obstruction_count!=1:continue
+				for row in q.vegetation.obstructions:
+					if not row.can_attempt_fell or not Ecology.AnimalSites.accessible(w,row.latitude,row.longitude,0):continue
+					site=q;selected=row;break
+				if not site.is_empty():break
+			if not site.is_empty():break
+		if not site.is_empty():break
+	ck(not site.is_empty(),"Real local seeded mapped tree obstructs starter construction")
+	if site.is_empty():return
+	var before:Dictionary=s.production.snapshot()
+	var before_count:int=s.gathering.receipts.size()
+	var panel=load("res://game/scripts/construction_panel.gd").new()
+	root.add_child(panel)
+	panel.bind(s.construction,s.production,func():return s.context(site.lat,site.lon),func(cmd):
+		if cmd.action=="queue_site_clearance":return s.queue_site_clearance(e,definition,site.lat,site.lon,0)
+		if cmd.action=="cancel_site_clearance":return s.cancel_site_clearance(0)
+		return {"ok":false,"reason":"Unrelated QA command"}
+	)
+	ck(panel.select_building_definition(definition) and panel._worker_clearance_button.visible and not panel._worker_clearance_button.disabled and panel._place.disabled,"Actual placement panel presents worker order, not immediate place")
+	panel._worker_clearance_button.pressed.emit()
+	ck(panel.shown_state().ok and s.clearance_order.get("sources",[]).has(selected.id) and panel._worker_clearance_button.text.contains("Cancel"),"Confirmed exact overlapping tree IDs queued through actual UI")
+	root.remove_child(panel);panel.free()
+	if s.clearance_order.is_empty():return
+	var area:=_accessible_rect(w,s,camp,1,1,[])
+	ck(not area.is_empty() and _queue(s,w,area,"wood",1,1,0).ok,"Other ordinary wilderness collection queued alongside site clearance")
+	var pending:Dictionary=_checkpoint(w,s,e)
+	ck(s.production.snapshot()==before and s.gathering.receipts.size()==before_count and s.construction.list_instances().is_empty(),"Queue grants no stock or project")
+	ck(not s.command({"api":1,"action":"place","definition_id":definition,"lat":site.lat,"lon":site.lon,"accept_conditional":true},0).ok,"Placement still blocked until authoritative actual clearance")
+	ck(not s.queue_site_clearance(e,definition,site.lat,site.lon,0).ok,"Second pending clearance rejected")
+	var bad:=pending.duplicate(true);bad.clearance_order.sources[0]="PLANT:20261230:0:0"
+	ck(s.load_snapshot(bad).is_empty(),"Forged pending source identity rejected")
+	bad=pending.duplicate(true);bad.clearance_order.tiles.width+=1
+	ck(s.load_snapshot(bad).is_empty(),"Forged footprint rejected")
+	ck(s.cancel_site_clearance(0).ok and s.production.snapshot()==before,"Cancel pending clearance preserves exact inventory")
+	var restored:Dictionary=s.load_snapshot(JSON.parse_string(JSON.stringify(pending,"",true,true)))
+	ck(not restored.is_empty() and s.clearance_order==pending.clearance_order,"Actual pending order round-trip")
+	if restored.is_empty():return
+	e=restored.ecology
+	# No actual work until next game day, and caller-supplied workers cannot
+	# bypass the existing idle/occupied eligibility filter.
+	s._clearance_shift(0,s._idle_searchers(1,[]),[])
+	ck(s.production.snapshot()==before,"Same-day command does not cut trees immediately")
+	day_to(e,s,1)
+	ck(s.synchronized(1),"Real named clearance workday completed")
+	var after:Dictionary=_checkpoint(w,s,e);var shift:Dictionary=after.get("clearance_shift",{})
+	ck(not shift.is_empty() and shift.assignments.size()>0 and shift.assignments.size()<=Session.MAX_CLEARANCE_WORKERS,"Actual bounded successful names and receipts")
+	if shift.is_empty():return
+	var workers:Dictionary={};var wood:=0
+	for assignment in shift.assignments:
+		var receipt:Dictionary=s.gathering.receipts[assignment.receipt]
+		ck(assignment.source in pending.clearance_order.sources and receipt.source_id==assignment.source and receipt.kind=="wood" and int(receipt.units)>0,"Exact measured mapped tree transfer")
+		ck(not workers.has(assignment.worker) and s.survival.families.adult(assignment.worker,1) and assignment.worker not in s.careers.occupied_work_ids(1),"Named adult worker not double assigned")
+		workers[assignment.worker]=true;wood+=int(receipt.units)
+		ck(e.plants.view(assignment.source).stage=="felled","Only an actual felled plant credits wood")
+	ck(s.gathering.receipts.size()==before_count+shift.assignments.size() and s.production.audit().valid,"Authoritative finite stock remains conserved")
+	var other:Dictionary=after.get("area_shift",{})
+	ck(not other.is_empty() and other.workers.all(func(id):return not workers.has(id)),"Ordinary area gathering uses only the other willing adults")
+	var check_again:Dictionary=_checkpoint(w,s,e);s._clearance_shift(1,s._idle_searchers(1,[]),[])
+	ck(JSON.stringify(_checkpoint(w,s,e),"",true,true)==JSON.stringify(check_again,"",true,true),"Same-day retry cannot duplicate actual receipts")
+	bad=after.duplicate(true);bad.clearance_shift.assignments[0].receipt="manual:999999"
+	ck(s.load_snapshot(bad).is_empty(),"Forged clearance shift receipt rejected")
+	bad=after.duplicate(true);bad.erase("clearance_shift")
+	ck(s.load_snapshot(bad).is_empty(),"Actual clearance credit cannot lose named current-day proof")
+	bad=after.duplicate(true);bad.clearance_shift.assignments.append(bad.clearance_shift.assignments[0].duplicate(true))
+	ck(s.load_snapshot(bad).is_empty(),"Duplicate clearance assignment rejected")
+	restored=s.load_snapshot(JSON.parse_string(JSON.stringify(after,"",true,true)))
+	ck(not restored.is_empty(),"Actual completed worker clearance JSON restore")
+	if restored.is_empty():return
+	e=restored.ecology
+	var current:Dictionary=s.construction.assess(definition,site.lat,site.lon,1,s.current_techs(),s.current_era())
+	ck(current.get("ok",false) and current.vegetation.status=="clear","Fresh authoritative site review clear after actual felling")
+	# Existing ecology JSON reader represents integer counters as numeric
+	# floats. Normalize both actual snapshots through the same JSON reader;
+	# compare the complete serialized world, not just clearance counters.
+	var hash:=JSON.stringify(JSON.parse_string(JSON.stringify(_checkpoint(w,s,e),"",true,true)),"",true,true).sha256_text()
+	restored=s.load_snapshot(pending)
+	ck(not restored.is_empty(),"Replay pending real work order")
+	if restored.is_empty():return
+	e=restored.ecology;day_to(e,s,1)
+	ck(JSON.stringify(JSON.parse_string(JSON.stringify(_checkpoint(w,s,e),"",true,true)),"",true,true).sha256_text()==hash,"Exact deterministic clearance replay in canonical decoded JSON")
+	var placed:Dictionary=s.command({"api":1,"action":"place","definition_id":definition,"lat":site.lat,"lon":site.lon,"accept_conditional":true},1)
+	ck(placed.ok and s.construction.list_instances().size()==1,"Explicit ordinary blueprint now permitted; normal material/labor stages remain authoritative")
+	print("CITY_WORKER_CLEARANCE_METRICS workers=",workers.size()," wood_units=",wood," remaining=",s.clearance_order.get("sources",[]).size()," hash=",hash)

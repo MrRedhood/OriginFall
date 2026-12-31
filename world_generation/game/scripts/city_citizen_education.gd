@@ -16,6 +16,7 @@ const TEACHER_SEATS:=[8,12,12,8]
 const MAX_STUDY_AGE_DAYS:=31*365 # Age 30 inclusive.
 const DROPOUT_PAUSE:=365
 const RESUME_PAUSE:=365
+enum Eligibility {READY,DECEASED,NOT_ARRIVED,WRONG_STAGE,TOO_YOUNG,AGE_LIMIT,WITHDRAWN,ADULT_STARTER,HIGHER_DECLINED}
 var _owner
 var last_day:=0
 var start_day:=0
@@ -46,14 +47,36 @@ func _returns(id:String)->bool:
 	return ("resume-study:"+id).sha256_text().left(8).hex_to_int()%100<60
 func _break_event(id:String,name:String,day:int,returned:bool)->Dictionary:
 	return {"key":"education:%s:%s"%[id,"resume" if returned else "dropout"],"day":day,"kind":"event","entity_id":id,"name":name,"text":"%s %s."%[name,"chose to return to study" if returned else "chose to leave school after a prolonged interruption"]}
-func _eligible(p:Dictionary,record:Dictionary,tier:int,day:int)->bool:
-	if not bool(p.alive) or int(p.joined_day)>=day or _tier(record)!=tier:return false
+# Shared exact eligibility predicate and compact reason for the selected
+# citizen inspector. Daily scheduling still evaluates only the code.
+func _eligibility_code(p:Dictionary,record:Dictionary,tier:int,day:int)->int:
+	if not bool(p.alive):return Eligibility.DECEASED
+	if int(p.joined_day)>=day:return Eligibility.NOT_ARRIVED
+	if tier<0 or tier>=TIERS.size() or _tier(record)!=tier:return Eligibility.WRONG_STAGE
 	var age:=_age_day(p,day)
-	if age<AGES[tier]*365 or age>=MAX_STUDY_AGE_DAYS:return false
-	if int(record.dropout_day)>0 and int(record.resume_day)==0:return false
-	if tier==0 and age>=18*365 and int(record.days[0])==0:return false
-	if tier==3 and not _willing(str(p.entity_id)):return false
-	return true
+	if age<AGES[tier]*365:return Eligibility.TOO_YOUNG
+	if age>=MAX_STUDY_AGE_DAYS:return Eligibility.AGE_LIMIT
+	if int(record.dropout_day)>0 and int(record.resume_day)==0:return Eligibility.WITHDRAWN
+	if tier==0 and age>=18*365 and int(record.days[0])==0:return Eligibility.ADULT_STARTER
+	if tier==3 and not _willing(str(p.entity_id)):return Eligibility.HIGHER_DECLINED
+	return Eligibility.READY
+
+func _eligible(p:Dictionary,record:Dictionary,tier:int,day:int)->bool:
+	return _eligibility_code(p,record,tier,day)==Eligibility.READY
+
+func _eligibility_label(code:int,tier:int)->String:
+	match code:
+		Eligibility.READY:return "Age and prior-stage requirements met"
+		Eligibility.DECEASED:return "Deceased"
+		Eligibility.NOT_ARRIVED:return "Not yet eligible after arrival or birth"
+		Eligibility.WRONG_STAGE:return "Previous study stage must be completed"
+		Eligibility.TOO_YOUNG:return "Requires age %d"%AGES[tier]
+		Eligibility.AGE_LIMIT:return "Study stops after age 30"
+		Eligibility.WITHDRAWN:return "Voluntarily withdrew; no return recorded"
+		Eligibility.ADULT_STARTER:return "Starter study must begin before adulthood"
+		Eligibility.HIGHER_DECLINED:return "Citizen does not choose university study"
+	return "Not eligible"
+
 func _schools(techs:Array,era:String)->Array:
 	var out:Array=[]
 	for b in _owner.list_instances():
@@ -190,6 +213,44 @@ func profile(entity_id:String)->Dictionary:
 		if int(record.graduated[i])>0:graduated.append(TIERS[i])
 		stages.append({"tier":TIERS[i],"label":LABELS[i],"attendance_days":int(record.days[i]),"required_days":_stage_days(i),"began_day":int(record.began[i]),"graduated_day":int(record.graduated[i])})
 	return {"entity_id":entity_id,"next_tier":TIERS[tier] if tier<TIERS.size() else "complete","graduated":graduated,"stages":stages,"last_attended":record.last_attended,"higher_study_willing":_willing(entity_id),"dropout_day":int(record.dropout_day),"resume_day":int(record.resume_day)}
+# Selected-only completed-day education evidence. The actual scheduling
+# predicate supplies eligibility; current seats are a maximum before
+# teachers and learners compete for available labor.
+func selected_study_view(person:Dictionary,day:int,techs:Array,era:String)->Dictionary:
+	if day!=last_day or _owner==null or _owner.current_day()!=day or _owner.pending_work():return {}
+	if not person.get("entity_id") is String or not bool(person.get("alive",false)):return {}
+	var id:String=person.entity_id
+	var record:Dictionary=_records.get(id,_new_record())
+	var tier:=_tier(record)
+	var attained:Array[String]=[]
+	for i in TIERS.size():
+		if int(record.graduated[i])>0:attained.append(LABELS[i])
+	var result:Dictionary={"day":day,"attained":attained,"last_attended":int(record.last_attended),"completed":tier>=TIERS.size(),"actual_school":"","actual_school_id":""}
+	for row in _attendance:
+		if row.entity_id!=id:continue
+		result.actual_school_id=str(row.school_id)
+		result.actual_school=str(_owner.definition(str(row.definition_id)).get("name",row.school_id))
+		break
+	if result.completed:return result
+	result["next_stage"]=LABELS[tier];result["minimum_age"]=AGES[tier]
+	result["prior_stage"]="" if tier==0 else LABELS[tier-1]
+	result["attendance_days"]=int(record.days[tier]);result["required_days"]=_stage_days(tier)
+	result["withdrawn"]=int(record.dropout_day)>0 and int(record.resume_day)==0
+	result["eligible_day"]=day+1;result["adult_next_day"]=_age_day(person,day+1)>=18*365;result["eligible"]=false;result["eligibility"]="Simulation calendar limit"
+	if day>=MAX_DAY:return result
+	var code:=_eligibility_code(person,record,tier,day+1)
+	result.eligible=code==Eligibility.READY;result.eligibility=_eligibility_label(code,tier)
+	if not result.eligible:return result
+	var campuses:=0;var seats:=0;var staff:=0;var specialist:=0
+	for school in _schools(techs,era):
+		if int(school.tier)!=tier:continue
+		campuses+=1;seats+=int(school.seats)
+		if Practical.has(str(school.definition_id)):specialist+=1
+	for row in _staff:
+		if row.tier==TIERS[tier]:staff+=1
+	result["campuses"]=campuses;result["seats"]=seats;result["recorded_teachers"]=staff;result["specialist_campuses"]=specialist
+	return result
+
 func validate_practical_mentors(careers)->bool:
 	# This checks the latest actual shift on restore. Grade history remains
 	# general education, not a specialization transcript. Old scenarios

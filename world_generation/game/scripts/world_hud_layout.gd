@@ -195,6 +195,15 @@ var _stock_detail:RichTextLabel
 var _stock_title:Label
 var _stock_empty:CheckButton
 var _stock_search:LineEdit
+var _stores_provider:Callable
+var _stores_mode:=false
+var _stores_toggle:Button
+var _stores_prev:Button
+var _stores_next:Button
+var _stores_cursor:=""
+var _stores_direction:="after"
+var _stores_page:Dictionary={}
+var _stores_last_update:=-100000
 var _open_stock_group:=""
 var _speed_values:Array=SPEEDS.duplicate()
 var _last_stock_update:=-1000
@@ -346,9 +355,75 @@ func enable_city_layout(category_handler:Callable,status_provider:Callable,inven
 	_stock_search=LineEdit.new();_stock_search.placeholder_text="Find resource";_stock_search.max_length=128;_stock_search.clear_button_enabled=true;_stock_search.size_flags_horizontal=Control.SIZE_EXPAND_FILL;stock_filters.add_child(_stock_search)
 	_stock_search.text_changed.connect(func(_value):_refresh_city_stock_detail())
 	_stock_empty=CheckButton.new();_stock_empty.text="Show empty";_stock_empty.tooltip_text="Include known catalog resources with zero available or held stock";_stock_empty.custom_minimum_size.y=48;_stock_empty.toggled.connect(func(_on):_refresh_city_stock_detail());stock_filters.add_child(_stock_empty)
+	_stores_toggle=Button.new();_stores_toggle.name="StockStorageOverview";_stores_toggle.text="Stores & cargo";_stores_toggle.visible=false;_stores_toggle.pressed.connect(_toggle_storage_overview);stock_filters.add_child(_stores_toggle)
+	_stores_prev=Button.new();_stores_prev.name="StoragePrevious";_stores_prev.text="Previous";_stores_prev.visible=false;_stores_prev.pressed.connect(_storage_page.bind("before"));stock_filters.add_child(_stores_prev)
+	_stores_next=Button.new();_stores_next.name="StorageNext";_stores_next.text="Next";_stores_next.visible=false;_stores_next.pressed.connect(_storage_page.bind("after"));stock_filters.add_child(_stores_next)
 	_stock_detail=RichTextLabel.new();_stock_detail.scroll_active=true;_stock_detail.size_flags_vertical=Control.SIZE_EXPAND_FILL;_stock_detail.custom_minimum_size=Vector2(270,120);stock_column.add_child(_stock_detail)
 	_close_control(_stock_dialog,stock_column)
 	_last_style_key=Vector3.ZERO;choosing_camp(_choosing_camp);_refresh_summary()
+
+func configure_city_storage(provider:Callable)->void:
+	_stores_provider=provider
+	if is_instance_valid(_stores_toggle):_stores_toggle.visible=provider.is_valid();_last_style_key=Vector3.ZERO;_queue_layout()
+func _set_storage_overview(enabled:bool)->void:
+	_stores_mode=enabled and _stores_provider.is_valid()
+	if not is_instance_valid(_stores_toggle):return
+	_stores_toggle.text="Resources" if _stores_mode else "Stores & cargo"
+	_stock_search.visible=not _stores_mode;_stock_empty.visible=not _stores_mode
+	_stores_prev.visible=_stores_mode;_stores_next.visible=_stores_mode
+	_stores_prev.disabled=true;_stores_next.disabled=true
+	_stock_title.text="Storage sites & cargo" if _stores_mode else _open_stock_group+" inventory"
+	_city_stock_detail_key.clear()
+	_stores_cursor="";_stores_direction="after";_stores_page={};_stores_last_update=-100000
+func _toggle_storage_overview()->void:
+	_set_storage_overview(not _stores_mode)
+	_refresh_city_stock_detail();_queue_layout()
+func _storage_page(direction:String)->void:
+	if not _stores_mode or _stores_page.is_empty():return
+	if direction=="before" and bool(_stores_page.get("has_previous",false)):_stores_cursor=str(_stores_page.first)
+	elif direction=="after" and bool(_stores_page.get("has_next",false)):_stores_cursor=str(_stores_page.last)
+	else:return
+	_stores_direction=direction;_stores_last_update=-100000;_refresh_storage_overview()
+func _refresh_storage_overview()->void:
+	if not _stores_mode or not _stores_provider.is_valid() or not _stock_dialog.visible:return
+	# This read-only local report does not copy the global stock or job
+	# history. At most one refresh per second while visible, immediately on paging.
+	var now:=Time.get_ticks_msec()
+	if now-_stores_last_update<1000:return
+	_stores_last_update=now
+	var state:Variant=_stores_provider.call(_stores_cursor,_stores_direction)
+	if not state is Dictionary or state.is_empty():
+		_stores_page={};_stores_prev.disabled=true;_stores_next.disabled=true
+		_stock_detail.text="Wait for the completed city day. No new stock or cargo is granted."
+		return
+	# If the camera moved or a site is removed between pages, recover to
+	# the first currently valid page instead of keeping stale rows.
+	if state.get("rows",[]).is_empty() and not _stores_cursor.is_empty():
+		_stores_cursor="";_stores_direction="after";state=_stores_provider.call("","after")
+		if not state is Dictionary or state.is_empty():_stores_page={};_stores_prev.disabled=true;_stores_next.disabled=true;_stock_detail.text="Storage report unavailable.";return
+	_stores_page=state
+	_stores_prev.disabled=not bool(state.has_previous);_stores_next.disabled=not bool(state.has_next)
+	var total:Dictionary=state.totals
+	var lines:PackedStringArray=["Day %d · completed local stores within %d m of camera"%[int(state.day),int(state.radius_m)],"%d sites · %d operational · %d held / %d capacity · %d reserved slots · %d free · %d lots"%[total.sites,total.operational,total.held,total.capacity,total.incoming_slots,total.free,total.lots],"Held stock is not globally available. Reserved slots are capacity claims, not additional goods. Free capacity still requires available lot slots and access."]
+	for site in state.rows:
+		var access:="Needs completion of repair" if not site.operational else "Nearby access" if site.in_reach else "Move closer to access"
+		lines.append("%s · %s · %d m"%[site.name,site.id,site.distance_m])
+		lines.append("Held %d / %d · %d free · %d lots · %d reserved slots · %s"%[site.held,site.capacity,site.free,site.lots,site.incoming_slots,access])
+	if state.rows.is_empty():lines.append("No completed storage sites in this local area.")
+	var cargo:Dictionary=state.get("cargo",{})
+	lines.append("")
+	lines.append("Cargo — all authorized city routes")
+	if cargo.is_empty():lines.append("Cargo report unavailable.");_stock_detail.text="
+".join(lines);return
+	lines.append("Queued: %d jobs, %d units already held at source. Not additional stock."%[cargo.queued.size(),cargo.queued_units])
+	for item in cargo.queued:lines.append("%s · %d %s · %s → %s"%[item.id,item.units,item.name,item.source,item.destination])
+	lines.append("In transit: %d jobs, %d units in cargo custody (not held locally or available)."%[cargo.transit.size(),cargo.transit_units])
+	for item in cargo.transit:
+		var returning:bool=item.status=="returning"
+		lines.append("%s · %d %s · %s → %s · %s"%[item.id,item.units,item.name,item.destination if returning else item.source,item.source if returning else item.destination,item.status])
+	var output:="
+".join(lines)
+	if _stock_detail.text!=output:_stock_detail.text=output
 
 func configure_city_research(provider:Callable,dispatch:Callable)->void:
 	_research_provider=provider;_research_dispatch=dispatch
@@ -1088,6 +1163,7 @@ func _refresh_city_stock_detail()->void:
 			var tip:="%s: %d available abstract stock units. Open inventory."%[group,amount]
 			if button.tooltip_text!=tip:button.tooltip_text=tip
 	if not _stock_dialog.visible:return
+	if _stores_mode:_refresh_storage_overview();return
 	var query:=_stock_search.text.strip_edges().to_lower().left(128)
 	var detail_key:Array=[_city_inventory_key,_open_stock_group,_stock_empty.button_pressed,query]
 	if cacheable and detail_key==_city_stock_detail_key:return
@@ -1111,7 +1187,7 @@ func _refresh_city_stock_detail()->void:
 
 func _open_stock_inventory(group:String)->void:
 	if not _stock_groups.valid or group not in StockGroups.GROUPS:return
-	_open_stock_group=group;_stock_title.text=group+" inventory";_stock_empty.set_pressed_no_signal(false);_stock_search.text=""
+	_open_stock_group=group;_set_storage_overview(false);_stock_title.text=group+" inventory";_stock_empty.set_pressed_no_signal(false);_stock_search.text=""
 	_popup(_stock_dialog,Vector2(610,430));_refresh_city_stock_detail()
 
 func _toggle_pause()->void:
@@ -1314,7 +1390,8 @@ func _physical_style()->void:
 			control.add_theme_font_size_override("font_size",_font)
 			if control is Button:control.add_theme_constant_override("icon_max_width",clampi(roundi(18.0/scale),18,30))
 	if is_instance_valid(_stock_search):
-		for control in [_stock_search,_stock_empty]:
+		for control in [_stock_search,_stock_empty,_stores_toggle,_stores_prev,_stores_next]:
+			if not is_instance_valid(control):continue
 			control.custom_minimum_size=Vector2(_touch,_touch)
 			control.add_theme_font_size_override("font_size",_font)
 	if is_instance_valid(_research_list):

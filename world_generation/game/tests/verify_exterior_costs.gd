@@ -8,6 +8,7 @@ const Presenter=preload("res://game/scripts/building_presenter.gd")
 const Art=preload("res://game/ui/colony_art.gd")
 const Plans=preload("res://game/scripts/city_exterior_plans.gd")
 const Yard=preload("res://game/scripts/city_winnowing_yard.gd")
+const Stores=preload("res://game/scripts/city_storage_catalog.gd")
 var checks:=0
 var failures:=0
 
@@ -34,14 +35,15 @@ func run()->void:
 		if not Plans.has(plan.id):continue
 		count+=1
 		var mesh:Mesh=presenter.preview_mesh(plan.id)
-		if plan.id==Yard.ID:
-			# This single activated yard now uses the authored imported pack,
-			# not the legacy synchronous procedural exterior preview.
+		if plan.id in [Yard.ID,Stores.CELLAR]:
+			# Exact activated plans now load their original authored meshes,
+			# rather than the legacy synchronous procedural exterior preview.
 			var deadline:=Time.get_ticks_msec()+15000
 			while mesh==null and Time.get_ticks_msec()<deadline:
 				await process_frame
 				mesh=presenter.preview_mesh(plan.id)
-			check(mesh!=null and mesh.get_faces().size()/3==352,"Authored yard has exact real R0 preview, not legacy fallback")
+			var expected:int=352 if plan.id==Yard.ID else int(Stores.CELLAR_TRIANGLES.R0)
+			check(mesh!=null and mesh.get_faces().size()/3==expected,"Exact authored R0 preview, not legacy fallback "+str(plan.id))
 		check(mesh!=null,plan.id+" site model")
 		check(Art.v1_picture(plan.id)!=null,plan.id+" menu picture")
 	check(count==1610,"converted exterior count")
@@ -61,7 +63,9 @@ func run()->void:
 	ui.all_plans.button_pressed=true
 	ui.open()
 	var ids:Array=ui.matches.map(func(row):return row.id)
-	check(ids.size()==2360 and ui._v1_error.is_empty(),"all cards")
+	check(ids.size()==2362 and "BLD-930001" in ids and "BLD-930002" in ids and ui._v1_error.is_empty(),"all cards")
+	ui._select(ids.find(Stores.CELLAR))
+	check(ui.info.text.contains("Root storage capacity · 300 units (50 per lot)") and ui.info.text.contains("No temperature preservation") and not ui.info.text.contains("No production or service effects"),"Actual playable Root Cellar card specifies only finite supported custody")
 	ui._select(ids.find("BLD-003971"))
 	check(ui.preview.disabled and ui.info.text.contains("Concrete mix ×60") and ui.info.text.contains("Reference only"),"reference exterior still shows cost estimate without placement")
 	ui._select(ids.find("LGT-000002"))
@@ -73,6 +77,7 @@ func run()->void:
 	check(not ui.preview.disabled,"operational starter hearth permits preview")
 	ui._preview()
 	check(desk._review_mode and not desk._review_card.current.get("bill",[]).is_empty(),"actual site bill from operational blueprint")
+	check(desk._range_caption.contains("heating") and desk._range_caption.contains("planned only") and desk._site_label.text.contains("Construction does not grant service"),"Hearth quote distinguishes planned heating range from service")
 	check(desk.select_building_definition("PBL-000104"),"pasture")
 	desk._set_review_mode(true)
 	check(desk.begin_plot_drag(geo),"begin resizing")

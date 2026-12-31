@@ -12,6 +12,39 @@ from smoke_android_preview import landscape_home, APP, adb, shell, getprop, pid,
 def wait(process,marker,seconds=90,predicate=lambda data:True):
     return find_marker(process,marker,time.monotonic()+seconds,predicate)
 
+def menu_scroll_gesture(play, target):
+    """Aim a bounded physical swipe toward the button, including recovery from overshoot."""
+    a, b = play["swipe_start"], play["swipe_end"]
+    top, bottom = min(a[1], b[1]), max(a[1], b[1])
+    middle = (top + bottom) / 2
+    delta = play[target][1] - middle
+    distance = min(bottom-top, max(20, abs(delta)*0.5))
+    direction = 1 if delta >= 0 else -1
+    x = a[0]
+    return [x, round(middle+direction*distance/2)], [x, round(middle-direction*distance/2)]
+
+
+def reach_native_menu_button(process, play, target, visible, enabled, attempts=8):
+    for _ in range(attempts):
+        if not play.get(enabled) or type(play.get("sequence")) is not int:
+            raise RuntimeError(f"Invalid or disabled menu target {target}")
+        if play.get(visible):
+            return play
+        old = play[target]
+        sequence = play["sequence"]
+        a, b = menu_scroll_gesture(play, target)
+        shell("input", "swipe", *a, *b, 350)
+        # find_marker searches all retained PID log records. A different
+        # coordinate alone can match an older receipt and reverse progress.
+        play = wait(process, "ORIGINFALL_NATIVE_PLAY ", 15,
+                    lambda x: type(x.get("sequence")) is int and x["sequence"] > sequence
+                    and x.get(enabled) is True
+                    and (x.get(visible) is True or x.get(target) != old))
+    if play.get(visible):
+        return play
+    raise RuntimeError(f"Native menu target {target} not reachable after {attempts} physical swipes")
+
+
 def valid_founders(state,day):
     return (state.get('scene')=='native_canonical_preview' and state.get('canonical_extension') is True
             and state.get('workforce_extension') is True and state.get('population')==5 and state.get('day')==day
@@ -87,12 +120,7 @@ def main():
         screenshot(out/'native_menu_home.png');tap(home['play'])
         play=wait(process,'ORIGINFALL_NATIVE_PLAY ')
         if not play.get('enabled'):raise RuntimeError('Native menu is disabled')
-        for i in range(8):
-            if play.get('in_scroll_view'):break
-            a,b=play['swipe_start'],play['swipe_end'];old=play['native_button']
-            shell('input','swipe',*a,*b,350)
-            play=wait(process,'ORIGINFALL_NATIVE_PLAY ',10,lambda x:x.get('in_scroll_view') or x.get('native_button')!=old)
-        if not play.get('in_scroll_view'):raise RuntimeError('Native entry button not accessible in menu')
+        play=reach_native_menu_button(process,play,"native_button","in_scroll_view","enabled")
         screenshot(out/'native_menu_play.png');tap(play['native_button'])
         ready=wait(process,'ORIGINFALL_NATIVE_STATE ',90,lambda x:'New founders' in x.get('buttons',{}))
         tap(ready['buttons']['New founders'])

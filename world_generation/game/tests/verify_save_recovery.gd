@@ -20,6 +20,28 @@ func write_text(path:String,body:String)->void:
 func write_payload(path:String,data:Dictionary)->void:
 	var payload=JSON.stringify(data,"",true,true)
 	write_text(path,JSON.stringify({"sha256":payload.sha256_text(),"payload":payload}))
+# Raw JSON formatting, checksum and exact escaped-byte compatibility,
+# including quote, backslash, Unicode and control sequences at chunk edges.
+func stream_writer_checks()->void:
+	var value:Dictionary={"text":"x".repeat(Session.SAVE_ENVELOPE_CHUNK_CHARS-4)+"\"\\éघर🌍\n\t\r"+("\"\\ñ世界🙂\n").repeat(4000),"nested":[{"quote":"\"","tab":"\t"}],"empty":""}
+	var payload:=JSON.stringify(value,"",true,true)
+	var expected:=JSON.stringify({"sha256":payload.sha256_text(),"payload":payload})
+	var meta:=Session._save_payload_meta(payload)
+	ck(meta.code=="ok" and meta.bytes==payload.to_utf8_buffer().size() and meta.sha256==payload.sha256_text(),"Chunked raw checksum and UTF-8 byte count exactly match historic calculation")
+	ck(Session._save_payload_meta(payload,meta.bytes-1).code=="payload_limit","Exact raw limit rejection")
+	var path:=BASE+".stream.json"
+	var f:=FileAccess.open(path,FileAccess.WRITE)
+	if f==null:ck(false,"Actual stream fixture could open");return
+	var code:=Session._write_payload_envelope(f,payload,meta.sha256,expected.to_utf8_buffer().size())
+	f.flush();var err:=f.get_error();f.close()
+	ck(code=="ok" and err==OK and FileAccess.get_file_as_string(path)==expected,"Chunked writer produces byte-identical historic envelope")
+	var read:=Session._read_verified_payload(path)
+	ck(read.code=="payload" and read.data==value,"Unchanged envelope reader validates every escaped and Unicode value")
+	f=FileAccess.open(path,FileAccess.WRITE)
+	code=Session._write_payload_envelope(f,payload,meta.sha256,expected.to_utf8_buffer().size()-1)
+	f.close()
+	ck(code=="payload_limit" and Session._read_verified_payload(path).code!="payload","One byte short encoded cap leaves only rejected partial output")
+
 func cleanup()->void:
 	var dir=DirAccess.open("user://")
 	for name in dir.get_files():
@@ -28,6 +50,7 @@ func cleanup()->void:
 		if name.begins_with("qa_save_recovery_unique"):dir.remove(name)
 func run()->void:
 	cleanup()
+	stream_writer_checks()
 	var w=World.new()
 	print("SAVE_QA loading actual reference atlas")
 	if not w.load_atlas():quit(1);return
@@ -70,6 +93,9 @@ func run()->void:
 	var view={"lat":tree.lat,"lon":tree.lon,"zoom":150.0}
 	ck(old.save(e,path,view),"Initial actual old-generation save "+str(old.save_status))
 	if not FileAccess.file_exists(path):quit(1);return
+	var same:Dictionary=old.snapshot(e);same["view"]=view
+	var raw_payload:=JSON.stringify(same,"",true,true)
+	ck(FileAccess.get_file_as_string(path)==JSON.stringify({"sha256":raw_payload.sha256_text(),"payload":raw_payload}),"Actual old-catalog owner save bytes match historical envelope exactly")
 	# Exact preceding combined schema, with actual 364 catalog and real
 	# gathered source/stock; previous app had no local water authority.
 	var old_schema:Dictionary=old.snapshot(e);old_schema.schema=Session.LEGACY_SCHEMA;old_schema.erase("water_service");old_schema["view"]=view
@@ -104,6 +130,13 @@ func run()->void:
 	ck(current.save(e,path,view),"Second atomic generation: "+str(current.save_status))
 	var hash2=FileAccess.get_sha256(path)
 	ck(hash1!=hash2 and FileAccess.get_sha256(path+".prev")==hash1,"Prior current retained exactly")
+	# Deterministic insufficient encoded-space probe on the disposable stage.
+	# Neither committed file is opened or changed by the streaming writer.
+	var limited:=FileAccess.open(path+".tmp",FileAccess.WRITE)
+	var limited_code:=Session._write_payload_envelope(limited,raw_payload,raw_payload.sha256_text(),100)
+	limited.close()
+	ck(limited_code=="payload_limit" and Session._read_verified_payload(path+".tmp").code!="payload" and FileAccess.get_sha256(path)==hash2 and FileAccess.get_sha256(path+".prev")==hash1,"Partial bounded-space stage never changes either committed generation")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path+".tmp"))
 	# Force an actual stage open failure without ever touching committed bytes.
 	DirAccess.make_dir_absolute(ProjectSettings.globalize_path(path+".tmp"))
 	ck(not current.save(e,path,view) and FileAccess.get_sha256(path)==hash2 and FileAccess.get_sha256(path+".prev")==hash1,"Interrupted/failed staged write preserves both generations")

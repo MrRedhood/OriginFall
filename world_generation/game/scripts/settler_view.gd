@@ -12,6 +12,12 @@ const V1_CROWD_DISTANCE:=480.0
 const V1_CROWD_CACHE_LIMIT:=16
 const V1_SECTOR_M:=128.0
 const V1_INSTANCE_CAP:=64
+# Only actual nearby individual models receive status labels. Far crowd
+# buckets never spawn markers; the pool cannot grow with population.
+const THERMAL_MARKER_LIMIT:=16
+const THERMAL_MARKER_ZOOM:=130.0
+const THERMAL_MARKER_DISTANCE:=110.0
+const THERMAL_MARKER_PIXEL_SIZE:=.0035
 var resolver:=Resolver.new()
 var presenter:=Presenter.new()
 var actors:Dictionary={}
@@ -47,6 +53,8 @@ var _v1_bucket_signatures:Dictionary={}
 var _v1_crowd_count:=0
 var _v1_crowd_triangles:=0
 var _v1_far_label:Label3D
+var _thermal_markers:Dictionary={}
+var _thermal_pool:Array[Label3D]=[]
 
 ## Only the V1 virtual world entry calls this. Legacy scenes retain their
 ## original 138-model registry and original independent R1 presentation.
@@ -543,7 +551,84 @@ func _advance_search_walks(delta:float)->void:
 			_travel_clip(i,true)
 	_sample_cursor=(_sample_cursor+SEARCH_SAMPLES_PER_FRAME)%keys.size()
 
+# Pooled labels are attached to the actual animated actor, so travel and
+# camera movement do not require per-frame position or roster scans.
+func _release_thermal_marker(index:int)->void:
+	var label:Label3D=_thermal_markers.get(index)
+	_thermal_markers.erase(index)
+	if is_instance_valid(label):
+		label.hide()
+		if label.get_parent()!=self:label.reparent(self,false)
+		label.remove_meta("resident_id")
+
+func _thermal_label_from_pool()->Label3D:
+	for label in _thermal_pool:
+		if is_instance_valid(label) and label.get_parent()==self and not label.visible:return label
+	if _thermal_pool.size()>=THERMAL_MARKER_LIMIT:return null
+	var label:=Label3D.new()
+	label.name="CitizenThermalStatus"
+	label.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+	label.fixed_size=true
+	label.pixel_size=THERMAL_MARKER_PIXEL_SIZE
+	label.font_size=32
+	label.outline_size=10
+	label.outline_modulate=Color("#18252b")
+	label.no_depth_test=false
+	label.double_sided=true
+	label.hide()
+	add_child(label);_thermal_pool.append(label)
+	return label
+
+func thermal_indicator_count()->int:return _thermal_markers.size()
+
+func _sync_thermal_indicators(people:Array,focus:Vector3,zoom:float)->void:
+	var selected:Array=[]
+	if zoom<=THERMAL_MARKER_ZOOM:
+		# The existing roster is already capped at 64. Visit only actual
+		# individual actors; no authoritative population scan here.
+		for index in actors:
+			if index>=people.size() or index>=_recipes.size():continue
+			var row:Dictionary=people[index]
+			var feels:=str(row.get("thermal_feels","comfortable"))
+			if feels not in ["cold","hot","mixed"]:continue
+			var actor:Node3D=actors[index]
+			if not is_instance_valid(actor) or actor.is_queued_for_deletion() or not actor.is_visible_in_tree():continue
+			var tier:=str(_recipes[index].get("tier",""))
+			if tier not in ["R0","R1"]:continue
+			var dist:=actor.position.distance_squared_to(focus)
+			if dist>THERMAL_MARKER_DISTANCE*THERMAL_MARKER_DISTANCE:continue
+			selected.append({"index":index,"distance":dist,"feels":feels,"id":str(row.entity_id)})
+	selected.sort_custom(func(a,b):return a.distance<b.distance if a.distance!=b.distance else a.id<b.id)
+	selected=selected.slice(0,THERMAL_MARKER_LIMIT)
+	var desired:Dictionary={}
+	for row in selected:desired[row.index]=row
+	for index in _thermal_markers.keys():
+		if not desired.has(index):_release_thermal_marker(index)
+	for row in selected:
+		var index:int=row.index
+		var label:Label3D=_thermal_markers.get(index)
+		var actor:Node3D=actors[index]
+		if not is_instance_valid(label) or label.get_parent()!=actor:
+			if is_instance_valid(label):_release_thermal_marker(index)
+			var mesh:=actor.find_child(str(_recipes[index].lod.visible_mesh),true,false) as MeshInstance3D
+			if mesh==null or mesh.mesh==null or not mesh.is_visible_in_tree():continue
+			# Actual actor-local visible mesh bounds, not a guessed adult
+			# height. This also positions labels correctly on children.
+			var bounds:AABB=(actor.global_transform.affine_inverse()*mesh.global_transform)*mesh.mesh.get_aabb()
+			label=_thermal_label_from_pool()
+			if label==null:continue
+			label.reparent(actor,false)
+			label.position=Vector3(bounds.get_center().x,maxf(.2,bounds.end.y)+.35,bounds.get_center().z)
+			label.set_meta("resident_id",row.id)
+			_thermal_markers[index]=label
+		var text:String={"cold":"COLD","hot":"HOT","mixed":"HOT+COLD"}[row.feels]
+		var tint:Color={"cold":Color("#bdeaff"),"hot":Color("#ffca7a"),"mixed":Color("#f3daff")}[row.feels]
+		if label.text!=text:label.text=text
+		if label.modulate!=tint:label.modulate=tint
+		label.show()
+
 func _retire(index:int)->void:
+	_release_thermal_marker(index)
 	_motion.erase(index)
 	_arriving.erase(index)
 	var actor:Node3D=actors[index]
@@ -557,6 +642,7 @@ func reset()->void:
 	_seen_shift.clear()
 	_end_arrival()
 	for index in actors.keys():_retire(index)
+	for index in _thermal_markers.keys():_release_thermal_marker(index)
 	_queue.clear()
 	_targets.clear()
 	_recipes.clear()
@@ -647,6 +733,7 @@ func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:V
 	_queue.clear()
 	if _v1_enabled:
 		_v1_refresh(focus,zoom,paused)
+		_sync_thermal_indicators(people,focus,zoom)
 		return
 	for i in _targets.size():
 		var dest:Vector3=_targets[i].pos
@@ -659,6 +746,7 @@ func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:V
 			actor.rotation.y=_targets[i].angle
 			actor.get_node("CitizenMotion").speed_scale=0.0 if paused else 1.0
 		elif not _failed.has(i):_queue.append(i)
+	_sync_thermal_indicators(people,focus,zoom)
 
 func _process(delta:float)->void:
 	_advance_walks(delta)

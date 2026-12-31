@@ -52,6 +52,11 @@ func update_view(view:Dictionary)->void:
 	if not visible:return
 	title.text=str(view.get("storage_name","Local storage"))
 	caption.text="%d / %d abstract stock units · separate from available stock. Retrieve whole stored lots before crafting or building."%[view.used,view.capacity]
+	if view.has("distribution"):
+		var d:Dictionary=view.distribution
+		caption.text+="\nBarter-era shortage distribution: %d food, %d water today."%[int(d.food),int(d.water)]
+		if not str(d.worker).is_empty():caption.text+=" Named worker: "+str(d.get("worker_name",d.worker))
+		if d.capacity_reached:caption.text+=" History limit reached; manual access remains."
 	if not view.ready:caption.text+="\n"+str(view.reason)
 	_fill(stock_picker,view.choices,func(row):return "%s · %d owned"%[row.name,row.available],"No eligible available stock")
 	_fill(lot_picker,view.lots,func(row):return "%s · %d stored"%[row.name,row.units],"No stored lots")

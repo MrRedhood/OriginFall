@@ -122,6 +122,7 @@ static func profile_text(profile:Dictionary)->String:
 	var named_resident:=not str(observed.get("Resident ID","")).is_empty() and not str(observed.get("Name","")).is_empty()
 	if named_resident:
 		_line(lines,"Current movement",observed.get("Follow activity",""))
+		_line(lines,"Career & education",observed.get("Career & education",""))
 		_line(lines,"Appearance archetype",profile.get("name",""))
 	# Selected care records are actionable before the long static catalog
 	# descriptions. Do not repeat them at the bottom of the scroll card.
@@ -169,7 +170,7 @@ static func profile_text(profile:Dictionary)->String:
 		lines.append("Construction\nReference only: no verified construction plan in the current mode.")
 	for key in observed:
 		var caption:=str(key)
-		if named_resident and caption=="Follow activity":continue
+		if named_resident and caption in ["Follow activity","Career & education"]:continue
 		if caption in MANAGED_CARE_FIELDS:continue
 		if caption in ["Wildlife sighting eligible","Observed species key"]:continue # Action metadata, not player-facing biology.
 		if profile.has("plant") and caption in ["Remaining edible units","Remaining wood units","Remaining seed units"]:caption+=" (observed biology, not inventory)"

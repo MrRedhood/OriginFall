@@ -3,7 +3,7 @@
 import argparse,hashlib,json,math,re,time
 from pathlib import Path
 from smoke_android_preview import landscape_home,APP,adb,shell,getprop,pid,logs_for_pid,tap,screenshot,install_checked_apk
-from smoke_integrated_android import wait,valid_checkpoint,valid_weather
+from smoke_integrated_android import wait,valid_checkpoint,valid_weather,reach_native_menu_button
 
 SOURCE="8d3d80e8672477444fe194bed26a236bfee59fea4589ac1e47b364cea4b73691"
 EXPANDED_SOURCE="b58e7a8b20ed949b88da881d75b1ba1bd5562f2fd6579c3c16569a91dd7989a8"
@@ -67,11 +67,7 @@ def main():
         if not proc:raise RuntimeError("No native generated-mode process")
         home=wait(proc,"ORIGINFALL_NATIVE_HOME ",90,landscape_home);tap(home["play"])
         play=wait(proc,"ORIGINFALL_NATIVE_PLAY ",60,lambda x:x.get("seeded_enabled") is True)
-        for _ in range(8):
-            if play.get("seeded_in_scroll_view"):break
-            old=play["seeded_button"];shell("input","swipe",*play["swipe_start"],*play["swipe_end"],350)
-            play=wait(proc,"ORIGINFALL_NATIVE_PLAY ",15,lambda x:x.get("seeded_in_scroll_view") or x.get("seeded_button")!=old)
-        if not play.get("seeded_in_scroll_view"):raise RuntimeError("Generated mode not reachable")
+        play=reach_native_menu_button(proc,play,"seeded_button","seeded_in_scroll_view","seeded_enabled")
         screenshot(out/"generated_menu_play.png");tap(play["seeded_button"])
         ready=wait(proc,"ORIGINFALL_NATIVE_STATE ",90,lambda x:x.get("scene")==SCENE and "seed_input" in x and "Generate & start" in x.get("buttons",{}))
         tap(ready["seed_input"]);shell("input","keyevent","KEYCODE_MOVE_END")

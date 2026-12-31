@@ -15,6 +15,40 @@ import smoke_android_preview as common
 import smoke_native_generated_android as mapped
 
 class MenuTests(unittest.TestCase):
+    def test_generated_menu_scroll_rejects_stale_receipts_and_recovers_overshoot(self):
+        def receipt(seq,y,visible=False):
+            return {"sequence":seq,"seeded_button":[470,y],"seeded_in_scroll_view":visible,
+                    "seeded_enabled":True,"swipe_start":[320,248],"swipe_end":[320,114]}
+        first=receipt(2,389)
+        overshot=receipt(3,70)
+        current=receipt(4,188,True)
+        def wait(_pid,_marker,_timeout,predicate):
+            self.assertFalse(predicate(first))
+            if len(shell.call_args_list)==1:
+                self.assertTrue(predicate(overshot))
+                return overshot
+            self.assertFalse(predicate(overshot))
+            self.assertTrue(predicate(current))
+            return current
+        with patch.object(smoke,"shell") as shell, patch.object(smoke,"wait",side_effect=wait):
+            self.assertEqual(smoke.reach_native_menu_button("123",first,"seeded_button","seeded_in_scroll_view","seeded_enabled"),current)
+            a,b=shell.call_args_list
+            self.assertGreater(a.args[3],a.args[5])
+            self.assertLess(b.args[3],b.args[5])
+            self.assertEqual(len(shell.call_args_list),2)
+
+    def test_generated_menu_scroll_has_bounded_failure(self):
+        first={"sequence":2,"native_button":[470,389],"in_scroll_view":False,
+               "enabled":True,"swipe_start":[320,248],"swipe_end":[320,114]}
+        def wait(_pid,_marker,_timeout,predicate):
+            result={**first,"sequence":3,"native_button":[470,280]}
+            self.assertTrue(predicate(result))
+            return result
+        with patch.object(smoke,"shell") as shell, patch.object(smoke,"wait",side_effect=wait):
+            with self.assertRaisesRegex(RuntimeError,"not reachable after 1 physical swipes"):
+                smoke.reach_native_menu_button("123",first,"native_button","in_scroll_view","enabled",attempts=1)
+            self.assertEqual(shell.call_count,1)
+
     def test_screenshot_retries_empty_capture_without_reusing_frame(self):
         with tempfile.TemporaryDirectory() as t:
             path=Path(t)/"capture.png"

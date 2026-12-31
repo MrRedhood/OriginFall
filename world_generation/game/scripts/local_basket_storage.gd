@@ -3,9 +3,12 @@ extends RefCounted
 ## No independent stock counters serialized. Receipt release returns exact
 ## owned units, never grants a new external receipt. Each deposit is a lot.
 const TYPE_ID:="BLD-000021"
+const Stores=preload("res://game/scripts/city_storage_catalog.gd")
+const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const CivicVariants=preload("res://game/scripts/city_civic_variant_catalog.gd")
 const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
 const HaulAssets=preload("res://game/scripts/city_haul_catalog.gd")
+const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const PREFIX:="cache:"
 const CAPACITY:=25
 const REACH_M:=160.0
@@ -21,10 +24,22 @@ const STORAGE_WAREHOUSE_CATEGORIES:=["Stone and earth","River & floodplain","Soi
 const DRY_CARGO_KEYS:=["dry_firewood","peat_block","dried_dung_fuel","lignite","bituminous_coal","anthracite","oil_shale","coconut_husk","coconut_coir","bamboo_culm","rattan_cane","cork_bark","common_reed","papyrus_stalk","bulrush_stem","sedge_fiber","willow_withy"]
 const DRY_GRAIN_KEYS:=["amaranth_grain_seed","buckwheat_seed","quinoa_seed","wild_rice_aquatic_grain"]
 const DRY_FOOD_KEYS:=["dried_fish","smoked_meat","dried_fruit","wheat_flour","barley_flour","milk_powder","refined_sugar","corn_starch","pasta","roasted_coffee","camp_dried_wild_forage"]
-static func supports(definition_id:String)->bool:return TYPE_CAPACITY.has(definition_id) or CivicVariants.is_storage(definition_id) or SpecialStorage.has(definition_id) or HaulAssets.has(definition_id)
-static func capacity_for(definition_id:String)->int:return int(TYPE_CAPACITY.get(definition_id,0)) if TYPE_CAPACITY.has(definition_id) else SpecialStorage.capacity(definition_id) if SpecialStorage.has(definition_id) else HaulAssets.capacity(definition_id) if HaulAssets.has(definition_id) else CivicVariants.storage_capacity(definition_id)
-static func lot_limit_for(definition_id:String)->int:return int(TYPE_LOT.get(definition_id,0)) if TYPE_LOT.has(definition_id) else SpecialStorage.lot_limit(definition_id) if SpecialStorage.has(definition_id) else HaulAssets.lot_limit(definition_id) if HaulAssets.has(definition_id) else CivicVariants.storage_lot(definition_id)
-static func label_for(definition_id:String)->String:return str(TYPE_LABEL.get(definition_id,"")) if TYPE_LABEL.has(definition_id) else SpecialStorage.storage_label(definition_id) if SpecialStorage.has(definition_id) else str(HaulAssets.definition(definition_id).name) if HaulAssets.has(definition_id) else CivicVariants.storage_label(definition_id)
+static func supports(definition_id:String)->bool:return definition_id==Stores.CELLAR or StarterMarket.has(definition_id) or Plots.is_storage_yard(definition_id) or TYPE_CAPACITY.has(definition_id) or CivicVariants.is_storage(definition_id) or SpecialStorage.has(definition_id) or HaulAssets.has(definition_id)
+static func capacity_for(definition_id:String,record:Dictionary={})->int:
+	if StarterMarket.has(definition_id):return StarterMarket.CAPACITY
+	if definition_id==Stores.CELLAR:return Stores.CELLAR_CAPACITY
+	if Plots.is_storage_yard(definition_id):return Plots.storage_capacity(int(record.get("plot_width",0)),int(record.get("plot_depth",0)))
+	return int(TYPE_CAPACITY.get(definition_id,0)) if TYPE_CAPACITY.has(definition_id) else SpecialStorage.capacity(definition_id) if SpecialStorage.has(definition_id) else HaulAssets.capacity(definition_id) if HaulAssets.has(definition_id) else CivicVariants.storage_capacity(definition_id)
+static func lot_limit_for(definition_id:String,record:Dictionary={})->int:
+	if StarterMarket.has(definition_id):return StarterMarket.LOT
+	if definition_id==Stores.CELLAR:return Stores.CELLAR_LOT
+	if Plots.is_storage_yard(definition_id):return mini(1000,capacity_for(definition_id,record))
+	return int(TYPE_LOT.get(definition_id,0)) if TYPE_LOT.has(definition_id) else SpecialStorage.lot_limit(definition_id) if SpecialStorage.has(definition_id) else HaulAssets.lot_limit(definition_id) if HaulAssets.has(definition_id) else CivicVariants.storage_lot(definition_id)
+static func label_for(definition_id:String)->String:
+	if StarterMarket.has(definition_id):return "Starter Market"
+	if definition_id==Stores.CELLAR:return "Root Cellar"
+	if Plots.is_storage_yard(definition_id):return "Open dry storage yard"
+	return str(TYPE_LABEL.get(definition_id,"")) if TYPE_LABEL.has(definition_id) else SpecialStorage.storage_label(definition_id) if SpecialStorage.has(definition_id) else str(HaulAssets.definition(definition_id).name) if HaulAssets.has(definition_id) else CivicVariants.storage_label(definition_id)
 static func _grain(resource:Dictionary,id:String)->bool:
 	return resource.get("category") in ["Grains and crops","Legumes","Nuts and seeds"] or id in DRY_GRAIN_KEYS or (resource.get("category")=="Crop-specific resources" and (id.ends_with("_grain") or id.ends_with("_flour") or id.ends_with("_bran") or id.ends_with("_seed")))
 const EXPLICIT_COMPACT=["oak_branch","willow_branch","willow_twig","river_pebble","common_reed_fiber","common_reed_culm","oak_leaf","flint","river_flint_nodule","dry_firewood","camp_dried_wild_forage","reed_cordage"]
@@ -39,6 +54,9 @@ func _whole(v:Variant,minimum:int,maximum:int)->bool:
 func _eligible(stock,id:String,definition_id:String=TYPE_ID)->bool:
 	var resource:Dictionary=stock.resource(id)
 	if resource.is_empty() or not supports(definition_id):return false
+	if definition_id==Stores.CELLAR:return Stores.cellar_allows(id)
+	if StarterMarket.has(definition_id):return StarterMarket.eligible(stock,id)
+	if Plots.is_storage_yard(definition_id):return resource.get("era")=="Stone Age" and (id in ["oak_branch","oak_log","willow_branch","willow_twig","dry_firewood","common_reed_fiber","common_reed_culm","cobble","river_pebble","flint","river_flint_nodule","basalt","river_gravel","river_sand","obsidian"])
 	if SpecialStorage.has(definition_id):return SpecialStorage.storage_allows(definition_id,id)
 	if CivicVariants.is_storage(definition_id):
 		if CivicVariants.tier(definition_id)=="dry-food":return _grain(resource,id) or id in DRY_FOOD_KEYS
@@ -52,9 +70,9 @@ func _units(rows:Dictionary)->int:
 	var total:=0
 	for lot in rows.values():total+=int(lot.units)
 	return total
-func summary(id:String,definition_id:String=TYPE_ID)->Dictionary:
+func summary(id:String,definition_id:String=TYPE_ID,record:Dictionary={})->Dictionary:
 	var rows:Dictionary=active.get(id,{})
-	return {"used":_units(rows),"capacity":capacity_for(definition_id),"lots":rows.size(),"incoming":_incoming_units(id)}
+	return {"used":_units(rows),"capacity":capacity_for(definition_id,record),"lots":rows.size(),"incoming":_incoming_units(id)}
 func _reach(world,record:Dictionary,lat:float,lon:float)->float:
 	if not is_finite(lat) or not is_finite(lon) or absf(lat)>PI/2 or absf(lon)>PI:return INF
 	return float(world.distance_m(lat,lon,float(record.lat),float(record.lon)))
@@ -74,8 +92,8 @@ func view(world,stock,record:Dictionary,operational:bool,boundary:bool,lat:float
 		var lot:Dictionary=rows[id]
 		lots.append({"id":id,"resource":lot.resource,"units":lot.units,"name":stock.resource(lot.resource).get("name",lot.resource),"haul_locked":_haul_locks.has(id),"can_retrieve":not _haul_locks.has(id) and reason.is_empty() and stock.available(lot.resource)<=stock.MAX_STOCK-int(lot.units)})
 	var choices:Array[Dictionary]=[]
-	var capacity:=capacity_for(definition_id)
-	var lot_limit:=lot_limit_for(definition_id)
+	var capacity:=capacity_for(definition_id,record)
+	var lot_limit:=lot_limit_for(definition_id,record)
 	var incoming:=_incoming_units(str(record.id))
 	if reason.is_empty() and used+incoming<capacity and serial+_haul_tokens()<MAX_SERIAL and rows.size()+_incoming_count(str(record.id))<MAX_ACTIVE_LOTS_PER_SITE:
 		# Bounded current compact resource types; no historical receipt scan.
@@ -92,9 +110,9 @@ func transfer(world,stock,record:Dictionary,operational:bool,boundary:bool,raw:D
 	var id:String=record.id
 	var rows:Dictionary=active.get(id,{})
 	if raw.get("action")=="cache_deposit":
-		if not raw.get("resource_id") is String or not _eligible(stock,raw.resource_id,definition_id) or not _whole(raw.get("units"),1,lot_limit_for(definition_id)) or not _whole(raw.get("serial"),1,MAX_SERIAL) or int(raw.serial)!=serial+1:return _fail("Invalid, stale or unsupported deposit; refresh the cache.")
+		if not raw.get("resource_id") is String or not _eligible(stock,raw.resource_id,definition_id) or not _whole(raw.get("units"),1,lot_limit_for(definition_id,record)) or not _whole(raw.get("serial"),1,MAX_SERIAL) or int(raw.serial)!=serial+1:return _fail("Invalid, stale or unsupported deposit; refresh the cache.")
 		var units:=int(raw.units)
-		if used_free(rows,definition_id)-_incoming_units(id)<units or serial+_haul_tokens()>=MAX_SERIAL:return _fail("Storage capacity or reserved cargo slot exceeded.")
+		if used_free(rows,definition_id,record)-_incoming_units(id)<units or serial+_haul_tokens()>=MAX_SERIAL:return _fail("Storage capacity or reserved cargo slot exceeded.")
 		if rows.size()+_incoming_count(id)>=MAX_ACTIVE_LOTS_PER_SITE:return _fail("Storage lot limit reached; retrieve or consolidate a lot.")
 		var key:=_key(id,serial+1)
 		var req:Dictionary={raw.resource_id:units}
@@ -113,7 +131,21 @@ func transfer(world,stock,record:Dictionary,operational:bool,boundary:bool,raw:D
 		else:active[id]=rows
 		return {"ok":true,"reason":"Retrieved %d units into available stock."%int(lot.units),"units":lot.units}
 	return _fail("Unknown storage action.")
-func used_free(rows:Dictionary,definition_id:String=TYPE_ID)->int:return capacity_for(definition_id)-_units(rows)
+# Only the trusted daily market owner calls this exact whole-lot path.
+# Ordinary manual retrieval remains unchanged and creates no typed marker.
+func release_market_batch(stock,record:Dictionary,transfers:Dictionary)->bool:
+	if not StarterMarket.has(str(record.get("definition_id",""))) or record.get("status")!="complete" or transfers.is_empty() or transfers.size()>30:return false
+	var site:String=record.id
+	var rows:Dictionary=active.get(site,{})
+	for source in transfers:
+		if not rows.has(source) or _haul_locks.has(source) or not StarterMarket.eligible(stock,str(rows[source].resource)):return false
+	if not stock.release_market_lots(transfers):return false
+	for source in transfers:rows.erase(source)
+	if rows.is_empty():active.erase(site)
+	else:active[site]=rows
+	return true
+
+func used_free(rows:Dictionary,definition_id:String=TYPE_ID,record:Dictionary={})->int:return capacity_for(definition_id,record)-_units(rows)
 func restore(stock,records:Dictionary,day:int,offset:int)->bool:
 	# Restore only from validated production receipts. Reject orphan, malformed,
 	# consumed, duplicate serial, unknown type, impossible time and overfull lots.
@@ -133,7 +165,7 @@ func restore(stock,records:Dictionary,day:int,offset:int)->bool:
 		if receipt.get("status") not in ["reserved","released"] or receipt.requirements.size()!=1:return false
 		var resource:String=receipt.requirements.keys()[0]
 		var units=receipt.requirements[resource]
-		if not _eligible(stock,resource,str(record.definition_id)) or not _whole(units,1,lot_limit_for(str(record.definition_id))):return false
+		if not _eligible(stock,resource,str(record.definition_id)) or not _whole(units,1,lot_limit_for(str(record.definition_id),record)):return false
 		var hour:=int(receipt.hour)-offset
 		var final_stage:Dictionary=stock.reservation("build:"+id+":stage:"+str(int(record.stage_index)-1))
 		if final_stage.get("status")!="consumed" or int(receipt.hour)<int(final_stage.hour):return false
@@ -142,7 +174,7 @@ func restore(stock,records:Dictionary,day:int,offset:int)->bool:
 		if receipt.status=="reserved":
 			var rows:Dictionary=candidate.get(id,{})
 			rows[key]={"resource":resource,"units":int(units)}
-			if _units(rows)>capacity_for(str(record.definition_id)) or rows.size()>MAX_ACTIVE_LOTS_PER_SITE:return false
+			if _units(rows)>capacity_for(str(record.definition_id),record) or rows.size()>MAX_ACTIVE_LOTS_PER_SITE:return false
 			candidate[id]=rows
 	var previous:=-1
 	for n in range(1,sequence.size()+1):

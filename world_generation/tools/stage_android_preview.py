@@ -30,6 +30,12 @@ WINNOWING_YARD_PACK = {
     "sha256": "01e0fe08c1899e5c4a85e346846761d8fbf48aae4fcbdcd597a7c76c23c262ee",
     "expected_bytes": 1667264,
 }
+STARTER_MARKET_PACK = {
+    "repo_path": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+    "target": "game/building_assets/Priority_Retail_004.glb",
+    "sha256": "066e5f4bb0cb07fe929199a9de5a983a2f2a2664aac38babc66a8807bde996ca",
+    "expected_bytes": 1256544,
+}
 MAX_TERRAIN_DETAIL_BYTES = 192 * 1024
 TERRAIN_DETAIL_PATH = Path("game/assets/terrain_detail.png")
 DATA_ROOT_FILES = {
@@ -129,6 +135,9 @@ def manifest_assets(project, content_tier="legacy"):
         if WINNOWING_YARD_PACK["target"] in targets:
             raise ValueError("Unexpected duplicate original winnowing-yard visual pack")
         selected.append(WINNOWING_YARD_PACK.copy())
+        if STARTER_MARKET_PACK["target"] in targets:
+            raise ValueError("Unexpected duplicate original starter market visual pack")
+        selected.append(STARTER_MARKET_PACK.copy())
         return selected
 
     assets = {}
@@ -226,6 +235,8 @@ def manifest_assets(project, content_tier="legacy"):
         add(str(p), target, row["sha256"], row["bytes"])
     add(WINNOWING_YARD_PACK["repo_path"], WINNOWING_YARD_PACK["target"],
         WINNOWING_YARD_PACK["sha256"], WINNOWING_YARD_PACK["expected_bytes"])
+    add(STARTER_MARKET_PACK["repo_path"], STARTER_MARKET_PACK["target"],
+        STARTER_MARKET_PACK["sha256"], STARTER_MARKET_PACK["expected_bytes"])
     # Independent worlds use just the six adult human R1 rigs. The
     # integrated stage can reuse the identical hash-checked files.
     registry = read_json(project / "game/data/citizen_visual_registry.json")

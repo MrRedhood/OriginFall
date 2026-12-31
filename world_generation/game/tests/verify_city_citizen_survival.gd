@@ -1,6 +1,7 @@
 extends "res://game/tests/verify_construction.gd"
 const Survival=preload("res://game/scripts/city_citizen_survival.gd")
 const Camp=preload("res://game/scripts/settler_camp.gd")
+const View=preload("res://game/scripts/settler_view.gd")
 
 class Ground extends FixtureWorld:
 	var temp:=20.0
@@ -23,6 +24,68 @@ func tick(a:Dictionary,day:int)->Dictionary:
 	var r:Dictionary=a.survival.advance_day(day)
 	check(r.ok,"Actual daily survival step "+str(day))
 	return r
+
+func thermal_marker_test()->void:
+	# Actual daily survival calculation with finite fixture food/water and
+	# controlled authoritative site temperature. No direct status injection.
+	var a:=setup(-7.0,{"hazelnut":1000,"spring_water":1000})
+	tick(a,1)
+	var roster:Dictionary=a.survival.render_roster(20)
+	check(roster.people.size()==20 and roster.people.all(func(row):return row.thermal_feels=="cold" and int(row.cold_exposure)==int(a.survival.states[row.entity_id].cold) and int(row.cold_exposure)>0 and int(row.heat_exposure)==0),"Actual cold exposure projected from selected authoritative citizen rows")
+	# Dedicated host renderer fixture: actual Godot MeshInstance3D actors
+	# stand in for imported art (the V1 staged integration test separately
+	# exercises the same marker pool on the exact authored citizen GLBs).
+	# This test never depends on optional asset staging for survival QA.
+	var view:=View.new();root.add_child(view)
+	for i in roster.people.size():
+		var person:Dictionary=roster.people[i]
+		var actor:=Node3D.new();view.add_child(actor)
+		var mesh:=MeshInstance3D.new();mesh.name="ThermalFixtureMesh"
+		var shape:=BoxMesh.new();shape.size=Vector3(.5,1.8,.4);mesh.mesh=shape;mesh.position.y=.9;actor.add_child(mesh)
+		actor.position=Vector3(float(i)*.6,0,0)
+		view.actors[i]=actor
+		view._targets.append({"pos":actor.position,"angle":0.0})
+		view._recipes.append({"entity_id":person.entity_id,"display_name":person.display_name,"tier":"R1","lod":{"visible_mesh":"ThermalFixtureMesh"}})
+	view._sync_thermal_indicators(roster.people,Vector3.ZERO,100)
+	check(view.actors.size()==20 and view.thermal_indicator_count()==View.THERMAL_MARKER_LIMIT and view._thermal_pool.size()==View.THERMAL_MARKER_LIMIT,"Actual Godot actor fixture uses bounded 16-label overhead pool")
+	if view.thermal_indicator_count()==0:view.free();return
+	var cold_color:Color=view._thermal_markers.values()[0].modulate
+	var index:int=view._thermal_markers.keys()[0]
+	var label:Label3D=view._thermal_markers[index]
+	var actor:Node3D=view.actors[index]
+	var resident_id:String=roster.people[index].entity_id
+	check(label.text=="COLD" and label.fixed_size and label.billboard==BaseMaterial3D.BILLBOARD_ENABLED and label.font_size==32 and label.get_parent()==actor and label.get_meta("resident_id")==resident_id,"Readable cyan camera-facing cold indicator attached to actual exact rendered citizen")
+	check(view._thermal_markers.values().all(func(marker):return marker.text=="COLD" and marker.visible and marker.get_parent()!=view),"Only real visible individual actors display cold indicators")
+	var before:=label.global_position;var motion:=Vector3(2,0,1)
+	var follow_before:Dictionary=view.follow_sample(resident_id)
+	actor.position+=motion
+	check(label.global_position.is_equal_approx(before+motion) and view.follow_sample(resident_id).position.is_equal_approx(follow_before.position+motion),"Overhead label follows actual actor transform and citizen follow identity without per-frame status polling")
+	var ids:Array=view._thermal_pool.map(func(marker):return marker.get_instance_id())
+	var snapshot_before:String=JSON.stringify(a.survival.snapshot()).sha256_text()
+	var stock_before:String=JSON.stringify(a.stock.snapshot()).sha256_text()
+	view._sync_thermal_indicators(a.survival.render_roster(20).people,Vector3.ZERO,100)
+	check(JSON.stringify(a.survival.snapshot()).sha256_text()==snapshot_before and JSON.stringify(a.stock.snapshot()).sha256_text()==stock_before,"Thermal presentation has no influence on survival or owned stock")
+	# Normal site temperature and actual daily decay clear both accumulators.
+	a.world.temp=20.0;tick(a,2);tick(a,3)
+	var normal:Dictionary=a.survival.render_roster(20)
+	check(normal.people.all(func(row):return row.thermal_feels=="comfortable" and int(row.cold_exposure)==0 and int(row.heat_exposure)==0),"Actual survival normalizes both exposure accumulators")
+	view._sync_thermal_indicators(normal.people,Vector3.ZERO,100)
+	check(view.thermal_indicator_count()==0 and view._thermal_pool.all(func(marker):return not marker.visible and marker.get_parent()==view),"Comfortable citizens clear overhead indicators instead of showing normal clutter")
+	a.world.temp=42.0;tick(a,4)
+	var hot:Dictionary=a.survival.render_roster(20)
+	check(hot.people.all(func(row):return row.thermal_feels=="hot" and int(row.heat_exposure)==int(a.survival.states[row.entity_id].heat) and int(row.heat_exposure)>0),"Actual hot exposure projected from the existing survival rule")
+	view._sync_thermal_indicators(hot.people,Vector3.ZERO,100)
+	check(view.thermal_indicator_count()==View.THERMAL_MARKER_LIMIT and view._thermal_pool.map(func(marker):return marker.get_instance_id())==ids,"Hot markers reuse the existing bounded pool, no allocation churn")
+	check(view._thermal_markers.values().all(func(marker):return marker.text=="HOT" and marker.modulate!=cold_color),"Actual hot state uses distinct text and warm color")
+	view._sync_thermal_indicators(hot.people,Vector3.ZERO,300)
+	check(view.thermal_indicator_count()==0 and view._thermal_pool.all(func(marker):return not marker.visible and marker.get_parent()==view),"Crowd/far zoom suppresses all individual thermal labels")
+	view._sync_thermal_indicators(hot.people,Vector3.ZERO,100)
+	var retiring_index:int=view._thermal_markers.keys()[0];var retiring_label:Label3D=view._thermal_markers[retiring_index]
+	view._retire(retiring_index)
+	check(not retiring_label.visible and retiring_label.get_parent()==view and not view._thermal_markers.has(retiring_index),"Actual actor retirement releases label to shared pool before deferred deletion")
+	view.reset();check(view.thermal_indicator_count()==0,"Owner reset clears all thermal labels")
+	view.free()
+	print("CITIZEN_THERMAL_MARKER_EVIDENCE ",JSON.stringify({"cold":roster.people[0].cold_exposure,"normal_cold":normal.people[0].cold_exposure,"normal_heat":normal.people[0].heat_exposure,"hot":hot.people[0].heat_exposure,"pool_cap":View.THERMAL_MARKER_LIMIT,"zoom":100,"scope":"host actual survival + synthetic geometry actor fixture with real Label3D; no Android physical FPS claim"}))
 
 func run()->void:
 	def_data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"));catalog=Catalog.new()
@@ -107,5 +170,6 @@ func run()->void:
 	check(advance(legacy.owner,10,128,true),"Legacy fixture completed day")
 	check(legacy.survival.restore({},10,legacy.stock.snapshot()) and legacy.survival.start_day==10 and legacy.survival.last_day==10 and legacy.survival.living_count()==30,"Legacy save migrates at its date without inventing earlier deaths or rations")
 	check(legacy.survival.report_since(0).is_empty(),"No fabricated historical events on migration")
+	thermal_marker_test()
 	print("CITY_CITIZEN_SURVIVAL_QA checks=",tested," failures=",failed)
 	quit(1 if failed else 0)

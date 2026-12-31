@@ -112,6 +112,7 @@ const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
+const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
 const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
@@ -126,7 +127,7 @@ static func plot_picture(id:String)->Texture2D:
 	if not _plot_cards.has(id):
 		var shelter:="" if not LivestockPlots.has_shelter(id) else "<path fill='#b48756' d='M51 62l28-13 18 10v27l-46 9z'/><path fill='#6b4836' d='M43 64l27-26 35 18-8 8-28-12-18 18z'/><path fill='#584631' d='M73 75l12-3v17l-12 3z'/>"
 		var svg:="<svg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'><rect width='128' height='128' rx='12' fill='#ece7d2'/><path fill='#87a96e' stroke='#557248' stroke-width='2' d='M10 62l60-27 49 31-62 35z'/><path fill='none' stroke='#d8c28c' stroke-width='1.5' d='M22 68l62-28M34 75l62-28M46 82l62-28M57 90l61-29M26 55l48 31M40 48l46 31M54 42l46 30'/><g stroke='#705138' stroke-width='3' fill='none'><path d='M10 62v-13l60-27 49 31v13M10 49l47 38 62-34M10 62l47 38 62-34M57 87v13M23 59v13M36 70v13M49 81v13M72 79v13M87 70v13M102 61v13'/></g>"+shelter+"</svg>"
-		var abbr:String={"PBL-000093":"T","PBL-000098":"O","PBL-000099":"P","PBL-000104":"G","PBL-000201":"C","PBL-000204":"D","PBL-000115":"W","PBL-000114":"R","PBL-000113":"S","PBL-000208":"C","PBL-000209":"F","PBL-000119":"O"}.get(id,"")
+		var abbr:String={LivestockPlots.STORAGE_YARD:"Y","PBL-000093":"T","PBL-000098":"O","PBL-000099":"P","PBL-000104":"G","PBL-000201":"C","PBL-000204":"D","PBL-000115":"W","PBL-000114":"R","PBL-000113":"S","PBL-000208":"C","PBL-000209":"F","PBL-000119":"O"}.get(id,"")
 		svg=svg.replace("</svg>","<circle cx='106' cy='22' r='13' fill='#28554a'/><text x='106' y='28' text-anchor='middle' font-size='17' fill='white'>"+abbr+"</text></svg>")
 		var image:=Image.new()
 		if image.load_svg_from_string(svg)==OK:_plot_cards[id]=ImageTexture.create_from_image(image)
@@ -147,6 +148,7 @@ static func storage_picture(id:String)->Texture2D:
 		if image.load_svg_from_string(svg)==OK:_plot_cards[id]=ImageTexture.create_from_image(image)
 	return _plot_cards.get(id,null)
 static func v1_picture(id:String)->Texture2D:
+	if StarterMarket.has(id):return v1_picture(StarterMarket.VISUAL)
 	if SafetyBuildings.has(id):return safety_picture(id)
 	if TrainingBuildings.has(id):return icon("Craft")
 	if StorageBuildings.has(id):return storage_picture(id)
@@ -180,6 +182,7 @@ static func v1_picture(id:String)->Texture2D:
 	return region
 
 static func picture(id:String)->Texture2D:
+	if StarterMarket.has(id):return picture(StarterMarket.VISUAL)
 	if SafetyBuildings.has(id):return safety_picture(id)
 	if TrainingBuildings.has(id):return icon("Craft")
 	if StorageBuildings.has(id):return storage_picture(id)

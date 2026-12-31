@@ -10,7 +10,7 @@ func run()->void:
 	day_to(e,s,2)
 	if not s.synchronized(2):ck(false,"Full daily crisis boundary synchronized");quit(1);return
 	var current:Dictionary=_checkpoint(w,s,e)
-	ck(int(current.citizen_survival.schema)==3 and int(current.farms.schema)==2,"Current authoritative nested schemas")
+	ck(int(current.citizen_survival.schema)==4 and int(current.citizen_survival.thermal.day)==2 and current.citizen_survival.thermal.latest.size()==30 and current.citizen_survival.thermal.fuel_history.is_empty() and int(current.farms.schema)==2,"Current authoritative nested schemas include real measurements, no invented heat")
 	var actual_rain_days:=0
 	for day in [1,2]:
 		var receipt:Dictionary=s.production.reservation("survival:%s:%d"%[str(w.world_seed),day])
@@ -24,7 +24,11 @@ func run()->void:
 	# Representative pre-upgrade nested schema fixture: no crisis fields
 	# or weather accounting existed in the old save. Preserve every actual
 	# receipt, population and event; migration may not invent exposure.
-	var old:=current.duplicate(true);old.citizen_survival.schema=2
+	var pre_thermal:=current.duplicate(true);pre_thermal.citizen_survival.schema=3;pre_thermal.citizen_survival.erase("thermal")
+	var prior:Dictionary=s.load_snapshot(JSON.parse_string(JSON.stringify(pre_thermal,"",true,true)))
+	ck(not prior.is_empty() and s.survival.thermal_status("camp-01").is_empty() and s.survival.states.values().all(func(st):return st.sanitation_exposure==2),"Prior actual crisis schema preserves exposure without inventing thermal observations")
+	if prior.is_empty():quit(1);return
+	var old:=pre_thermal.duplicate(true);old.citizen_survival.schema=2
 	for st in old.citizen_survival.states.values():
 		for field in Session.Survival.CRISIS_FIELDS:st.erase(field)
 	old.farms.schema=1;old.farms.policy="city_crop_field_work_v1";old.farms.erase("legacy_cycles")
