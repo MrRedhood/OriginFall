@@ -1737,7 +1737,9 @@ func housing_locations_in_radius(lat:float,lon:float,radius:float,limit:int,whol
 		var row:Dictionary=_records[pair[1]]
 		var capacity:=int(_defs[row.definition_id].capacity) if whole_homes else mini(remaining,int(_defs[row.definition_id].capacity))
 		out.append({"id":str(row.id),"lat":float(row.lat),"lon":float(row.lon),"capacity":capacity})
-		if whole_homes:continue
+		if whole_homes:
+			if row.definition_id=="BLD-000015":out.back()["courtyard"]=true
+			continue
 		remaining-=capacity
 		if remaining<=0:break
 	return out

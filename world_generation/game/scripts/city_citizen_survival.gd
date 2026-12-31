@@ -264,7 +264,10 @@ func population_planning_report(day:int)->Dictionary:
 	var registered:=0
 	for id in plan.assigned:
 		if families.residences.get(id,"")==plan.assigned[id].id:registered+=1
-	var household:={"registered":registered,"slots":plan.slots,"together":plan.together,"split":plan.split,"reserved":plan.reserved,"expected":families.gestations.size()}
+	var courtyard_elders:=0
+	for id in plan.assigned:
+		if plan.assigned[id].get("courtyard",false) and families.age_days(id,day)>=60*365:courtyard_elders+=1
+	var household:={"courtyard_elders":courtyard_elders,"registered":registered,"slots":plan.slots,"together":plan.together,"split":plan.split,"reserved":plan.reserved,"expected":families.gestations.size()}
 	return {"households":household,"day":day,"population":population,"ages":ages,"male":male,"female":female,"minors":population-adults,"adults":adults,"available_adults":available,
 		"housing":{"capacity":capacity,"sheltered":sheltered,"not_sheltered":population-sheltered,"shortage":maxi(0,population-capacity),"spare":maxi(0,capacity-population),"radius_m":int(CAMP_RADIUS_M),"capacity_limit":Families.MAX_LIVING},
 		"family_stress":Families.family_stress(population,capacity,wellbeing_sum,ill_count),"lifetime_births":births,"lifetime_deaths":deaths,"month":history.back().duplicate(),"history":history}
@@ -462,6 +465,7 @@ func housing_inspection(day:int,site_ids:Array)->Dictionary:
 	var layout:=_current_households()
 	for id in homes:
 		var room:Dictionary=layout.sites.get(id,{})
+		homes[id]["courtyard"]=room.get("courtyard",false)
 		homes[id]["family_slots"]=int(room.get("slots",0))
 		homes[id]["family_count"]=int(room.get("used",0))
 		homes[id]["reserved_births"]=int(room.get("expected",0))
@@ -512,7 +516,7 @@ func home_report(id:String,day:int,workplace:String="")->Dictionary:
 	var home:Dictionary=layout.assigned.get(id,{})
 	if home.is_empty():return {"assigned":false}
 	var site:Dictionary=layout.sites[home.id]
-	var result:={"assigned":true,"settled":families.residences.get(id,"")==home.id,"site":home.id,"capacity":home.capacity,"residents":site.people.size(),"reserved":site.expected}
+	var result:={"assigned":true,"courtyard":home.get("courtyard",false),"settled":families.residences.get(id,"")==home.id,"site":home.id,"capacity":home.capacity,"residents":site.people.size(),"reserved":site.expected}
 	if not workplace.is_empty():
 		var station:Dictionary=_construction.get_instance(workplace)
 		if not station.is_empty() and station.has("lat") and station.has("lon"):

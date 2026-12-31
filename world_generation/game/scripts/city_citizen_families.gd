@@ -176,6 +176,46 @@ static func family_stress(living:int,housing:int,wellbeing_sum:int,ill:int)->int
 func _postpone(mother:String,father:String,month:String,stress:int)->bool:
 	return stress>0 and _roll([mother,father,month,"family_stress"],100)<stress
 
+# One stable choice per calendar month, even when previews run repeatedly.
+func wants_courtyard(id:String,day:int)->bool:
+	return age_days(id,day)>=60*365 and _roll([id,month_key(day),"courtyard"],100)<60
+
+# Offer only vacancies left after normal shelter and birth reservations.
+# A partner missing from this shelter projection cannot consent to moving.
+func _offer_courtyards(day:int,ordered:Array,homes:Array,sites:Dictionary,assigned:Dictionary,requests:Array)->void:
+	var available:Array=[]
+	for home in homes:
+		if home.get("courtyard",false) and sites[home.id].remaining>0:available.append(home)
+	if available.is_empty():return
+	var protected:Dictionary={}
+	for group in requests:
+		for member in group.members:protected[member]=true
+	var mates:Dictionary={}
+	for mother in pairs:
+		var father:String=pairs[mother].father_id
+		mates[mother]=father
+		mates[father]=mother
+	for id in ordered:
+		if protected.has(id) or not assigned.has(id) or assigned[id].get("courtyard",false):continue
+		if not wants_courtyard(id,day):continue
+		var moving:Array=[id]
+		if mates.has(id):
+			var other:String=mates[id]
+			if other<id or protected.has(other) or not assigned.has(other):continue
+			if assigned[other].get("courtyard",false) or not wants_courtyard(other,day):continue
+			moving.append(other)
+		for home in available:
+			var target:Dictionary=sites[home.id]
+			if target.remaining<moving.size():continue
+			for person in moving:
+				var source:Dictionary=sites[assigned[person].id]
+				source.people.erase(person)
+				source.remaining+=1
+				target.people.append(person)
+				target.remaining-=1
+				assigned[person]=home
+			break
+
 # A room is for a household with dependents, including expected children.
 # Other residents can share unused beds. Rebuild from authoritative kinship
 # and usable homes, so closed buildings never retain invisible reservations.
@@ -213,7 +253,7 @@ func household_plan(day:int,ids:Array,homes:Array,extra_mother:String="",retain:
 		var beds:=int(home.capacity)
 		var slots:=maxi(1,floori(beds/4.0)) if beds>=2 else 0
 		total_slots+=slots
-		sites[home.id]={"slots":slots,"used":0,"remaining":beds,"expected":0,"people":[]}
+		sites[home.id]={"courtyard":home.get("courtyard",false),"slots":slots,"used":0,"remaining":beds,"expected":0,"people":[]}
 	var assigned:Dictionary={}
 	var together:=0
 	var reserved:=0
@@ -280,6 +320,7 @@ func household_plan(day:int,ids:Array,homes:Array,extra_mother:String="",retain:
 	if retain and together<requests.size() and not residences.is_empty():
 		var alternative:=household_plan(day,ids,homes,extra_mother,false)
 		if int(alternative.together)>together:return alternative
+	_offer_courtyards(day,ordered,homes,sites,assigned,requests)
 	for site in sites.values():site.people.sort()
 	return {"assigned":assigned,"sites":sites,"slots":total_slots,"together":together,"split":requests.size()-together,"reserved":reserved}
 

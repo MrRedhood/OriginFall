@@ -687,6 +687,7 @@ func _refresh_staffing_report(state:Dictionary)->void:
 		lines.append("%s, Year %d: %d births · %d deaths"%[str(month.name),int(month.year),int(month.births),int(month.deaths)])
 		if demographics.has("households"):
 			var rooms:Dictionary=demographics.households
+			if demographics.ages.elder>0:lines.append("Courtyard homes · %d of %d elders · spare beds welcome volunteers"%[int(rooms.get("courtyard_elders",0)),demographics.ages.elder])
 			lines.append("Registered residents · %d of %d · home assignments update at day end"%[int(rooms.get("registered",0)),int(demographics.population)])
 			lines.append("Family spaces · %d of %d used · %d of %d expected children have a bed reserved"%[rooms.together,rooms.slots,rooms.reserved,rooms.expected])
 			if rooms.split>0 or rooms.expected>rooms.reserved:

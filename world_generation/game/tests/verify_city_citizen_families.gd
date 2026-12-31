@@ -86,11 +86,67 @@ func check_household_limits()->void:
 	var closed:=registry.household_plan(0,ids,[])
 	check(closed.assigned.is_empty() and closed.reserved==0 and closed.split==2,"Closed sites cannot hold phantom reservations")
 
+func check_courtyard()->void:
+	var town:=fixture(false)
+	var d:Dictionary=town.owner.definition("BLD-000015")
+	add_materials(town.stock,d,"courtyard-test",4)
+	var point:Array=town.world.geodesic(0,0,90,0)
+	var build:Dictionary=town.owner.place(d.id,point[0],point[1],0,d.techs,false,d.era)
+	check(build.ok,"Build a real courtyard home")
+	if not build.ok:return
+	check(town.survival._homes().is_empty(),"An unfinished courtyard offers no beds")
+	check(town.owner.set_crew(build.instance.id,8).ok and advance(town.owner,40,512,true),"Finish courtyard with actual workers")
+	var homes:Array=town.survival._homes()
+	check(homes.size()==1 and homes[0].get("courtyard",false) and homes[0].capacity==8,"Only operational courtyard supplies eight beds")
+	if homes.is_empty():return
+	var yard:String=homes[0].id
+	var cabin:={"id":"cabin","capacity":4}
+	homes.push_front(cabin)
+	var f:=Families.new(11,null)
+	var yes:Array=[]
+	var no:Array=[]
+	for n in 32:
+		var id:="elder-"+str(n)
+		f.people[id]={"opening_resident":true,"age_origin_day":40,"age_base":60*365}
+		if f.wants_courtyard(id,40):yes.append(id)
+		else:no.append(id)
+	check(yes.size()>=2 and no.size()>0,"Individual elder choices vary")
+	if yes.size()<2 or no.is_empty():return
+	var a:String=yes[0];var b:String=yes[1];var c:String=no[0]
+	f.people[a].age_base-=1
+	check(not f.wants_courtyard(a,40),"Day before the elder threshold is ineligible")
+	f.people[a].age_base+=1
+	f.residences={a:"cabin",b:"cabin",c:"cabin"}
+	var plan:=f.household_plan(40,[a,c],homes)
+	check(plan.assigned[a].id==yard and plan.assigned[c].id=="cabin" and plan.sites.cabin.remaining==3,"Only a willing elder releases a bed")
+	check(plan==f.household_plan(40,[c,a],homes) and f.residences[a]=="cabin","Repeated forecasts are stable and read only")
+	f.people["parent"]={"opening_resident":true,"age_base":25*365,"age_origin_day":40}
+	f.residences["parent"]=yard
+	f.gestations["parent"]={}
+	var booked:=f.household_plan(40,[a,"parent"],[cabin,{"id":yard,"capacity":2,"courtyard":true}])
+	check(booked.reserved==1 and booked.sites[yard].expected==1 and booked.assigned[a].id=="cabin","Volunteers cannot use an expected child's bed")
+	f.gestations.clear()
+	f.pairs[a]={"father_id":c}
+	check(f.household_plan(40,[a,c],homes).sites[yard].people.is_empty(),"Partner declining prevents a move")
+	check(f.household_plan(40,[a],homes).sites[yard].people.is_empty(),"Partner absent from shelter list cannot consent")
+	f.pairs[a].father_id=b
+	var tight:=[cabin,{"id":"small","capacity":1,"courtyard":true}]
+	check(f.household_plan(40,[a,b],tight).sites.small.people.is_empty(),"One vacancy cannot split partners")
+	f.people["child"]={"opening_resident":false,"age_base":365,"age_origin_day":40,"mother_id":a,"father_id":b}
+	check(f.household_plan(40,[a,b,"child"],homes).sites.cabin.people.size()==3,"Dependent children keep their guardians")
+	plan=f.household_plan(40,[a,b],homes)
+	check(plan.sites.cabin.remaining==4 and plan.sites[yard].remaining==6,"Mutual move releases both family beds")
+	f.settle_homes(plan)
+	check(f.residences[a]==yard and f.residences[b]==yard,"Day-end registration stores both choices")
+	check(f.household_plan(41,[a,b],homes)==plan,"Courtyard residents retain their beds")
+	check(f.household_plan(41,[a,b],[cabin]).sites.cabin.people.size()==2,"Closure returns residents to available housing")
+
 func run()->void:
 	check_household_limits()
 	benchmark_recent_parents()
 	def_data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"));catalog=Catalog.new()
 	check(catalog.valid,"Actual stock catalog")
+	check_courtyard()
 	var a:=fixture(true)
 	check(Families.family_stress(0,0,0,0)==0 and Families.family_stress(30,40,2250,0)==0,"Healthy founding town with spare capacity has no stress")
 	check(Families.family_stress(30,30,2250,0)==15 and Families.family_stress(30,40,1950,3)==14,"Housing, wellbeing and illness contribute independently")
