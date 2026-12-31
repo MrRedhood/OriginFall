@@ -12,7 +12,8 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 ## Active claims
 | Task ID | Agent | Started IST | Base commit | Exact exclusive paths | State |
 |---|---|---|---|---|---|
-| — | — | — | — | — | No Antigravity work claimed at creation |
+| AG-A01 | Antigravity | 2026-12-31 23:58 IST | a3b272429721f6b8f8bc19444f7654f85abdbfdc | `antigravity/audits/AG-A01/`, `antigravity/tools/ag_a01_asset_inventory.py`, `antigravity/tests/test_ag_a01_asset_inventory.py` | audit verified (released) |
+| AG-A05 | Antigravity | 2026-12-31 23:59 IST | a3b272429721f6b8f8bc19444f7654f85abdbfdc | `antigravity/audits/AG-A05/`, `antigravity/tools/ag_a05_material_evidence.py`, `antigravity/tests/test_ag_a05_material_evidence.py` | audit verified (released) |
 
 ## Required entry template (copy into the timeline for every implementation)
 
@@ -59,3 +60,33 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 - **Current live baseline:** 857 operational-effect construction plans, 1,507 reference-only, 761 executable recipes, 868 conditional resource routes and 634 acquisition witnesses. All earlier five ordinary construction-material gaps have conditional finite researched trade acquisition, not unlimited or domestic geology. Bounded local wastewater and powered sawmill integrated by Dot from Astra handover. Historic asset source files preserved. Complete latest CI pending, physical Android not measured.
 - **Updated AG-A05:** do not repeat solved steel/glass/bronze/aluminum stage-route work. Seven exact botanical log inputs still have no authoritative source route for electric sawmill: `english_oak_log`, `sessile_oak_log`, `white_oak_log`, `northern_red_oak_log`, `scots_pine_log`, `eastern_white_pine_log`, `lodgepole_pine_log`. If real matching authored species/collection profiles exist, provide exact evidence and an isolated, tested proposal for their availability. No substitute generic oak/pine IDs. Four electrical components have limited researched import access, not domestic production; document genuine source evidence rather than claiming unlimited ore/manufacture.
 - **Next:** Antigravity may claim its 28 exclusive AG tasks; produce exact files/IDs, geometry/data provenance, measured QA, and handover entries. Dot will review every completed handover for compatibility with existing gameplay, improve mismatched proposals where justified, and integrate only tested nonconflicting work on main. No shared ownership collision or unsupported playable flags.
+
+### 2026-12-31 23:59 IST — Antigravity — Task AG-A01
+- **State:** audit verified (released)
+- **Base main SHA / result commit SHA:** `a3b272429721f6b8f8bc19444f7654f85abdbfdc` / uncommitted (working copy)
+- **Exclusive files/paths and purpose:** `antigravity/tools/ag_a01_asset_inventory.py` (deterministic read-only inventory & GLB header checker), `antigravity/tests/test_ag_a01_asset_inventory.py` (6 unit tests incl. negative cases), `antigravity/audits/AG-A01/inventory_report.json`, `antigravity/audits/AG-A01/inventory_summary.md`.
+- **What changed:** Read-only audit tooling and report. Zero changes to existing assets, archives, canonical manifests, Dot's active files, or Astra's workspace.
+- **Evidence:**
+  - `python3 antigravity/tests/test_ag_a01_asset_inventory.py -v` (Python 3.14.10) → 6/6 OK in 0.438s (valid minimal repo, corrupt GLB + duplicate hash detection, duplicate ID + missing source ref + shard mismatch, connections vs profiles mismatch, bad GLB length rejection, markdown summary render).
+  - `python3 antigravity/tools/ag_a01_asset_inventory.py --repo-root . --out-dir antigravity/audits/AG-A01` → `AG-A01 status=pass errors=0 primary=4243 juvenile=32 glbs=683/683`.
+  - Exact counts verified: `4,243` primary + `32` `JUV-*` = `4,275` total registered identities; 65 profile shards, 0 duplicate IDs, 4,275 profile source refs checked (0 missing); 683/683 valid runtime GLB files (`1,144,800,760` bytes, 0 invalid, 0 external image refs, 0 SHA-256 duplicates); 20,738 meshes, 23,009 primitives, 2,033 materials, 2,514 textures, 1,439 images, 545 skins, 3,600 animations, 30,777 nodes.
+  - Directory totals: `assets/runtime/` 1,013 files (`1,187,101,837` B), `assets/blender/` 1,085 files (`2,002,630,738` B), `assets/icons/` 564 files (`24,090,873` B), `assets/textures/` 1 file (`106,318` B), `assets/manifests/` 2 files (`20,691` B).
+- **Asset changes:** None (read-only audit).
+- **Integration:** Standalone audit only; no live runtime integration needed.
+- **Next agent:** AG-A05 material evidence handoff claimed next (cast bronze for `LGT-000011/019/022` and aluminum ingot for `BLD-000928/929`).
+
+### 2027-01-01 00:00 IST — Antigravity — Task AG-A05
+- **State:** audit verified (released)
+- **Base main SHA / result commit SHA:** `a3b272429721f6b8f8bc19444f7654f85abdbfdc` / uncommitted (working copy)
+- **Exclusive files/paths and purpose:** `antigravity/tools/ag_a05_material_evidence.py`, `antigravity/tests/test_ag_a05_material_evidence.py` (2 tests), `antigravity/audits/AG-A05/material_evidence.json`, `antigravity/audits/AG-A05/material_evidence.md`.
+- **What changed:** Read-only material & source-asset evidence handoff for the 5 remaining blocked plans. Zero changes to `production_catalog.json`, assets, saves, or Dot/Astra files.
+- **Evidence:**
+  - `python3 antigravity/tests/test_ag_a05_material_evidence.py -v` → 2/2 OK in 0.028s.
+  - `python3 antigravity/tools/ag_a05_material_evidence.py --repo-root . --out-dir antigravity/audits/AG-A05` → `AG-A05 missing_targets=0 bronze_assets=18/18 aluminum_assets=8/8 resolver_keys=6`.
+  - Source SHAs: `production_catalog.json` `b3894b159ebed372bee43085cc2d2f6202345199c6b165acd5a76c127794dc0f`, `refined_metal_material_visual_resolver.json` `a05503acb5a89bf1dc9d82c1b0ecfd100d3fa551fbb98ccbeaf407efb12b7418`.
+  - Key finding for Dot:
+    - `cast_bronze` (`LGT-000011/019/022`): downstream recipes `copper_ingot` (`BLD-000221`), `bronze_stock` (`BLD-000223`), and `cast_bronze_stock` (`BLD-000223`) already exist; 18/18 bronze/copper/tin source assets verified (`PRS-000139/140/143/182`, `BLD-000182/183`, `BLD-000201–203`, `BLD-000211–213`, `BLD-000221–223`, `BLD-000231–233`). Only finite copper/tin ore extraction and recipes producing `refined_copper` and `tin_ingot` are missing.
+    - `aluminum_ingot` (`BLD-000928/929`): 8/8 aluminum/bauxite assets verified (`PRS-000070/152`, `BLD-000210/220/230/240/250`, `BLD-005616`), 0 producer recipes and 0 catalog workstations. Should wait for finite bauxite geology + Astra's industrial power gating (`AS-U01/U09`).
+- **Asset changes:** None (read-only handoff).
+- **Integration:** Ready for Dot's live 5-plan closure review. Do not fabricate non-powered aluminum routes.
+- **Next agent:** Claim **AG-A02** (playable/reference-only matrix), **AG-A07/A08/A09/A10** (LOD/alignment/texture audits), or **AG-Q01** (manifest/build audit). Note: Godot is not installed in this Termux environment, so stick to Python/asset audits or ask owner before installing any packages.

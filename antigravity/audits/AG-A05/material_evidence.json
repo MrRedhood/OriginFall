@@ -1,0 +1,1089 @@
+{
+  "aluminum_chain_assets": {
+    "BLD-000210": {
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "files": [
+        {
+          "bytes": 598665,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/asset_status.md",
+          "sha256": "25c118ccbe4e8af358c7eb41c4bcba8024a1529fddbdde65ec2505675b622566"
+        }
+      ],
+      "found": true,
+      "name": "Aluminum Smelting Furnace",
+      "registered_workstation": false,
+      "shard": "BLD_1.json",
+      "status": "verified exterior visual; original design context, not automatic gameplay functionality"
+    },
+    "BLD-000220": {
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "files": [
+        {
+          "bytes": 598665,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/asset_status.md",
+          "sha256": "25c118ccbe4e8af358c7eb41c4bcba8024a1529fddbdde65ec2505675b622566"
+        }
+      ],
+      "found": true,
+      "name": "Aluminum Refining Works",
+      "registered_workstation": false,
+      "shard": "BLD_1.json",
+      "status": "verified exterior visual; original design context, not automatic gameplay functionality"
+    },
+    "BLD-000230": {
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "files": [
+        {
+          "bytes": 598665,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/asset_status.md",
+          "sha256": "25c118ccbe4e8af358c7eb41c4bcba8024a1529fddbdde65ec2505675b622566"
+        }
+      ],
+      "found": true,
+      "name": "Aluminum Casting Foundry",
+      "registered_workstation": false,
+      "shard": "BLD_1.json",
+      "status": "verified exterior visual; original design context, not automatic gameplay functionality"
+    },
+    "BLD-000240": {
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "files": [
+        {
+          "bytes": 598665,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/asset_status.md",
+          "sha256": "25c118ccbe4e8af358c7eb41c4bcba8024a1529fddbdde65ec2505675b622566"
+        }
+      ],
+      "found": true,
+      "name": "Aluminum Forging Workshop",
+      "registered_workstation": false,
+      "shard": "BLD_1.json",
+      "status": "verified exterior visual; original design context, not automatic gameplay functionality"
+    },
+    "BLD-000250": {
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "files": [
+        {
+          "bytes": 598665,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/asset_status.md",
+          "sha256": "25c118ccbe4e8af358c7eb41c4bcba8024a1529fddbdde65ec2505675b622566"
+        }
+      ],
+      "found": true,
+      "name": "Aluminum Metal Finishing Works",
+      "registered_workstation": false,
+      "shard": "BLD_1.json",
+      "status": "verified exterior visual; original design context, not automatic gameplay functionality"
+    },
+    "BLD-005616": {
+      "category": "Building exterior",
+      "era": "Technology-dependent design",
+      "files": [
+        {
+          "bytes": 2710,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/legacy_priority_buildings_001.md",
+          "sha256": "658ba269c0f3a3c487dad668b4a4d9acb42245429513169e074a660d710e9fe3"
+        }
+      ],
+      "found": true,
+      "name": "Aluminium smelter hall",
+      "registered_workstation": false,
+      "shard": "BLD_43.json",
+      "status": "verified exterior visual; original design context, not automatic gameplay functionality"
+    },
+    "PRS-000070": {
+      "category": "Resource or resource-site visual",
+      "era": null,
+      "files": [
+        {
+          "bytes": 2578,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/priority_resources_status_004.md",
+          "sha256": "337a4a49d3ed4c9310fd485deaf862811c86a1cb1467b82e265580f33e1af6a4"
+        }
+      ],
+      "found": true,
+      "name": "Bauxite mining site",
+      "registered_workstation": false,
+      "shard": "PRS.json",
+      "status": "Verified exterior diorama; terrain blending, collision, operational extraction, yield, access and safety have not been established by this visual. No interior gameplay."
+    },
+    "PRS-000152": {
+      "category": "Resource or resource-site visual",
+      "era": "Industrial",
+      "files": [
+        {
+          "bytes": 5341,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/legacy_priority_resources_010_013.md",
+          "sha256": "608d08b4389277064f174a3446e9ae0104fca9bdaa274ff6cd5071f748521dc5"
+        }
+      ],
+      "found": true,
+      "name": "Bauxite ore stock",
+      "registered_workstation": false,
+      "shard": "PRS.json",
+      "status": "verified exterior visual; gameplay support varies"
+    }
+  },
+  "bronze_chain_assets": {
+    "BLD-000182": {
+      "category": "Building exterior",
+      "era": "Bronze Age",
+      "files": [
+        {
+          "bytes": 598665,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/asset_status.md",
+          "sha256": "25c118ccbe4e8af358c7eb41c4bcba8024a1529fddbdde65ec2505675b622566"
+        }
+      ],
+      "found": true,
+      "name": "Shallow Copper Ore Pit",
+      "registered_workstation": false,
+      "shard": "BLD_1.json",
+      "status": "verified exterior visual; original design context, not automatic gameplay functionality"
+    },
+    "BLD-000183": {
+      "category": "Building exterior",
+      "era": "Bronze Age",
+      "files": [
+        {
+          "bytes": 598665,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/asset_status.md",
+          "sha256": "25c118ccbe4e8af358c7eb41c4bcba8024a1529fddbdde65ec2505675b622566"
+        }
+      ],
+      "found": true,
+      "name": "Tin Ore Streamworks",
+      "registered_workstation": false,
+      "shard": "BLD_1.json",
+      "status": "verified exterior visual; original design context, not automatic gameplay functionality"
+    },
+    "BLD-000201": {
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "files": [
+        {
+          "bytes": 598665,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/asset_status.md",
+          "sha256": "25c118ccbe4e8af358c7eb41c4bcba8024a1529fddbdde65ec2505675b622566"
+        }
+      ],
+      "found": true,
+      "name": "Copper Smelting Furnace",
+      "registered_workstation": false,
+      "shard": "BLD_1.json",
+      "status": "verified exterior visual; original design context, not automatic gameplay functionality"
+    },
+    "BLD-000202": {
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "files": [
+        {
+          "bytes": 598665,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/asset_status.md",
+          "sha256": "25c118ccbe4e8af358c7eb41c4bcba8024a1529fddbdde65ec2505675b622566"
+        }
+      ],
+      "found": true,
+      "name": "Tin Smelting Furnace",
+      "registered_workstation": false,
+      "shard": "BLD_1.json",
+      "status": "verified exterior visual; original design context, not automatic gameplay functionality"
+    },
+    "BLD-000203": {
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "files": [
+        {
+          "bytes": 598665,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/asset_status.md",
+          "sha256": "25c118ccbe4e8af358c7eb41c4bcba8024a1529fddbdde65ec2505675b622566"
+        }
+      ],
+      "found": true,
+      "name": "Bronze Smelting Furnace",
+      "registered_workstation": false,
+      "shard": "BLD_1.json",
+      "status": "verified exterior visual; original design context, not automatic gameplay functionality"
+    },
+    "BLD-000211": {
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "files": [
+        {
+          "bytes": 598665,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/asset_status.md",
+          "sha256": "25c118ccbe4e8af358c7eb41c4bcba8024a1529fddbdde65ec2505675b622566"
+        }
+      ],
+      "found": true,
+      "name": "Copper Refining Works",
+      "registered_workstation": false,
+      "shard": "BLD_1.json",
+      "status": "verified exterior visual; original design context, not automatic gameplay functionality"
+    },
+    "BLD-000212": {
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "files": [
+        {
+          "bytes": 598665,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/asset_status.md",
+          "sha256": "25c118ccbe4e8af358c7eb41c4bcba8024a1529fddbdde65ec2505675b622566"
+        }
+      ],
+      "found": true,
+      "name": "Tin Refining Works",
+      "registered_workstation": false,
+      "shard": "BLD_1.json",
+      "status": "verified exterior visual; original design context, not automatic gameplay functionality"
+    },
+    "BLD-000213": {
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "files": [
+        {
+          "bytes": 598665,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/asset_status.md",
+          "sha256": "25c118ccbe4e8af358c7eb41c4bcba8024a1529fddbdde65ec2505675b622566"
+        }
+      ],
+      "found": true,
+      "name": "Bronze Refining Works",
+      "registered_workstation": false,
+      "shard": "BLD_1.json",
+      "status": "verified exterior visual; original design context, not automatic gameplay functionality"
+    },
+    "BLD-000221": {
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "files": [
+        {
+          "bytes": 598665,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/asset_status.md",
+          "sha256": "25c118ccbe4e8af358c7eb41c4bcba8024a1529fddbdde65ec2505675b622566"
+        }
+      ],
+      "found": true,
+      "name": "Copper Casting Foundry",
+      "registered_workstation": true,
+      "shard": "BLD_1.json",
+      "status": "verified exterior visual; original design context, not automatic gameplay functionality"
+    },
+    "BLD-000222": {
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "files": [
+        {
+          "bytes": 598665,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/asset_status.md",
+          "sha256": "25c118ccbe4e8af358c7eb41c4bcba8024a1529fddbdde65ec2505675b622566"
+        }
+      ],
+      "found": true,
+      "name": "Tin Casting Foundry",
+      "registered_workstation": false,
+      "shard": "BLD_1.json",
+      "status": "verified exterior visual; original design context, not automatic gameplay functionality"
+    },
+    "BLD-000223": {
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "files": [
+        {
+          "bytes": 598665,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/asset_status.md",
+          "sha256": "25c118ccbe4e8af358c7eb41c4bcba8024a1529fddbdde65ec2505675b622566"
+        }
+      ],
+      "found": true,
+      "name": "Bronze Casting Foundry",
+      "registered_workstation": true,
+      "shard": "BLD_1.json",
+      "status": "verified exterior visual; original design context, not automatic gameplay functionality"
+    },
+    "BLD-000231": {
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "files": [
+        {
+          "bytes": 598665,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/asset_status.md",
+          "sha256": "25c118ccbe4e8af358c7eb41c4bcba8024a1529fddbdde65ec2505675b622566"
+        }
+      ],
+      "found": true,
+      "name": "Copper Forging Workshop",
+      "registered_workstation": false,
+      "shard": "BLD_1.json",
+      "status": "verified exterior visual; original design context, not automatic gameplay functionality"
+    },
+    "BLD-000232": {
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "files": [
+        {
+          "bytes": 598665,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/asset_status.md",
+          "sha256": "25c118ccbe4e8af358c7eb41c4bcba8024a1529fddbdde65ec2505675b622566"
+        }
+      ],
+      "found": true,
+      "name": "Tin Forging Workshop",
+      "registered_workstation": false,
+      "shard": "BLD_1.json",
+      "status": "verified exterior visual; original design context, not automatic gameplay functionality"
+    },
+    "BLD-000233": {
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "files": [
+        {
+          "bytes": 598665,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/asset_status.md",
+          "sha256": "25c118ccbe4e8af358c7eb41c4bcba8024a1529fddbdde65ec2505675b622566"
+        }
+      ],
+      "found": true,
+      "name": "Bronze Forging Workshop",
+      "registered_workstation": false,
+      "shard": "BLD_1.json",
+      "status": "verified exterior visual; original design context, not automatic gameplay functionality"
+    },
+    "PRS-000139": {
+      "category": "Resource or resource-site visual",
+      "era": "Copper Age",
+      "files": [
+        {
+          "bytes": 5341,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/legacy_priority_resources_010_013.md",
+          "sha256": "608d08b4389277064f174a3446e9ae0104fca9bdaa274ff6cd5071f748521dc5"
+        }
+      ],
+      "found": true,
+      "name": "Native copper specimen",
+      "registered_workstation": false,
+      "shard": "PRS.json",
+      "status": "verified exterior visual; gameplay support varies"
+    },
+    "PRS-000140": {
+      "category": "Resource or resource-site visual",
+      "era": "Copper Age",
+      "files": [
+        {
+          "bytes": 5341,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/legacy_priority_resources_010_013.md",
+          "sha256": "608d08b4389277064f174a3446e9ae0104fca9bdaa274ff6cd5071f748521dc5"
+        }
+      ],
+      "found": true,
+      "name": "Malachite banded ore stock",
+      "registered_workstation": false,
+      "shard": "PRS.json",
+      "status": "verified exterior visual; gameplay support varies"
+    },
+    "PRS-000143": {
+      "category": "Resource or resource-site visual",
+      "era": "Bronze Age",
+      "files": [
+        {
+          "bytes": 5341,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/legacy_priority_resources_010_013.md",
+          "sha256": "608d08b4389277064f174a3446e9ae0104fca9bdaa274ff6cd5071f748521dc5"
+        }
+      ],
+      "found": true,
+      "name": "Cassiterite ore specimen",
+      "registered_workstation": false,
+      "shard": "PRS.json",
+      "status": "verified exterior visual; gameplay support varies"
+    },
+    "PRS-000182": {
+      "category": "Resource or resource-site visual",
+      "era": "Copper Age",
+      "files": [
+        {
+          "bytes": 5341,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/legacy_priority_resources_010_013.md",
+          "sha256": "608d08b4389277064f174a3446e9ae0104fca9bdaa274ff6cd5071f748521dc5"
+        }
+      ],
+      "found": true,
+      "name": "Cast metal ingot stock (copper exemplar)",
+      "registered_workstation": false,
+      "shard": "PRS.json",
+      "status": "verified exterior visual; gameplay support varies"
+    }
+  },
+  "gaps": [
+    {
+      "blocked_plans": [
+        "LGT-000011",
+        "LGT-000019",
+        "LGT-000022"
+      ],
+      "existing_downstream_recipes": [
+        "copper_ingot",
+        "bronze_stock",
+        "cast_bronze_stock"
+      ],
+      "existing_workstations_in_catalog": [
+        "BLD-000221",
+        "BLD-000223"
+      ],
+      "material": "cast_bronze",
+      "missing_raw_sources": [
+        "finite copper ore extraction (native_copper / malachite / malachite_ore)",
+        "finite tin ore extraction (cassiterite / cassiterite_ore / cassiterite_placer_concentrate)"
+      ],
+      "missing_upstream_recipes_for": [
+        "refined_copper",
+        "tin_ingot"
+      ],
+      "owner_for_closure": "Dot (live production catalog & geology)"
+    },
+    {
+      "blocked_plans": [
+        "BLD-000928",
+        "BLD-000929"
+      ],
+      "existing_downstream_recipes": [],
+      "existing_workstations_in_catalog": [],
+      "material": "aluminum_ingot",
+      "missing_raw_sources": [
+        "finite bauxite extraction (bauxite / PRS-000070)",
+        "industrial alumina refining + electrolytic smelting route (requires power gating coordinated with Astra)"
+      ],
+      "missing_upstream_recipes_for": [
+        "aluminum_ingot"
+      ],
+      "owner_for_closure": "Dot (live production catalog) + Astra (powered industrial dispatch)"
+    }
+  ],
+  "missing_target_profiles": [],
+  "production_catalog_sha256": "b3894b159ebed372bee43085cc2d2f6202345199c6b165acd5a76c127794dc0f",
+  "resolver_mappings": {
+    "aluminum_ingot": {
+      "canonical_era": "Industrial",
+      "canonical_primary_id": "PRS-000182",
+      "canonical_source_catalog": "docs/resource_catalog_cumulative_001_004.md",
+      "counted_as_new_primary": false,
+      "name": "Aluminum ingot",
+      "resource_id": "aluminum_ingot",
+      "runtime_glb": "assets/runtime/resources/Refined_Metal_Stock_Material_Variants.glb",
+      "runtime_nodes": {
+        "R0": "PRS-000182_ALUMINUM_R0",
+        "R1": "PRS-000182_ALUMINUM_R1",
+        "R2": "PRS-000182_ALUMINUM_R2"
+      },
+      "status": "Verified representative material art; shared mesh topology, alternate PBR surface and vertex tint."
+    },
+    "bronze_ingot": {
+      "canonical_era": "Bronze Age",
+      "canonical_primary_id": "PRS-000182",
+      "canonical_source_catalog": "docs/resource_catalog_cumulative_001_004.md",
+      "counted_as_new_primary": false,
+      "name": "Bronze ingot",
+      "resource_id": "bronze_ingot",
+      "runtime_glb": "assets/runtime/resources/Refined_Metal_Stock_Material_Variants.glb",
+      "runtime_nodes": {
+        "R0": "PRS-000182_BRONZE_R0",
+        "R1": "PRS-000182_BRONZE_R1",
+        "R2": "PRS-000182_BRONZE_R2"
+      },
+      "status": "Verified representative material art; shared mesh topology, alternate PBR surface and vertex tint."
+    },
+    "cast_bronze": {
+      "canonical_era": "Bronze Age",
+      "canonical_primary_id": "PRS-000182",
+      "canonical_source_catalog": "docs/resource_catalog_cumulative_001_004.md",
+      "counted_as_new_primary": false,
+      "name": "Cast bronze",
+      "resource_id": "cast_bronze",
+      "runtime_glb": "assets/runtime/resources/Refined_Metal_Stock_Material_Variants.glb",
+      "runtime_nodes": {
+        "R0": "PRS-000182_BRONZE_R0",
+        "R1": "PRS-000182_BRONZE_R1",
+        "R2": "PRS-000182_BRONZE_R2"
+      },
+      "status": "Verified representative material art; shared mesh topology, alternate PBR surface and vertex tint."
+    },
+    "copper_ingot": {
+      "canonical_era": "Copper Age",
+      "canonical_primary_id": "PRS-000182",
+      "canonical_source_catalog": "docs/resource_catalog_cumulative_001_004.md",
+      "counted_as_new_primary": false,
+      "name": "Copper ingot",
+      "resource_id": "copper_ingot",
+      "runtime_glb": "assets/runtime/resources/Legacy_Construction_Stocks_013.glb",
+      "runtime_nodes": {
+        "R0": "PRS-000182_R0",
+        "R1": "PRS-000182_R1",
+        "R2": "PRS-000182_R2"
+      },
+      "status": "Checked original copper exemplar, no new surface."
+    },
+    "refined_copper": {
+      "canonical_era": "Copper Age",
+      "canonical_primary_id": "PRS-000182",
+      "canonical_source_catalog": "docs/resource_catalog_cumulative_001_004.md",
+      "counted_as_new_primary": false,
+      "name": "Refined copper",
+      "resource_id": "refined_copper",
+      "runtime_glb": "assets/runtime/resources/Legacy_Construction_Stocks_013.glb",
+      "runtime_nodes": {
+        "R0": "PRS-000182_R0",
+        "R1": "PRS-000182_R1",
+        "R2": "PRS-000182_R2"
+      },
+      "status": "Checked original copper exemplar, no new surface."
+    },
+    "tin_ingot": {
+      "canonical_era": "Bronze Age",
+      "canonical_primary_id": "PRS-000182",
+      "canonical_source_catalog": "docs/resource_catalog_cumulative_001_004.md",
+      "counted_as_new_primary": false,
+      "name": "Tin ingot",
+      "resource_id": "tin_ingot",
+      "runtime_glb": "assets/runtime/resources/Refined_Metal_Stock_Material_Variants.glb",
+      "runtime_nodes": {
+        "R0": "PRS-000182_TIN_R0",
+        "R1": "PRS-000182_TIN_R1",
+        "R2": "PRS-000182_TIN_R2"
+      },
+      "status": "Verified representative material art; shared mesh topology, alternate PBR surface and vertex tint."
+    }
+  },
+  "resolver_sha256": "a05503acb5a89bf1dc9d82c1b0ecfd100d3fa551fbb98ccbeaf407efb12b7418",
+  "resource_audit": {
+    "aluminum_ingot": {
+      "category": "Refined metals",
+      "consumer_recipes": [
+        {
+          "era": "Space Age",
+          "id": "space_panel",
+          "inputs": {
+            "aluminum_ingot": 10
+          },
+          "outputs": {
+            "space_grade_aluminum_panel": 8
+          },
+          "technology": null,
+          "workstation": "BLD-001161"
+        }
+      ],
+      "era": "Industrial",
+      "present_in_catalog": true,
+      "producer_recipes": [],
+      "source_text": "Smelters, refineries, alloy plants"
+    },
+    "bauxite": {
+      "category": "Ores",
+      "consumer_recipes": [],
+      "era": "Industrial",
+      "present_in_catalog": true,
+      "producer_recipes": [],
+      "source_text": "Specialty metal deposits"
+    },
+    "bronze_ingot": {
+      "category": "Refined metals",
+      "consumer_recipes": [
+        {
+          "era": "Bronze Age",
+          "id": "cast_bronze_stock",
+          "inputs": {
+            "bronze_ingot": 10
+          },
+          "outputs": {
+            "cast_bronze": 9
+          },
+          "technology": null,
+          "workstation": "BLD-000223"
+        }
+      ],
+      "era": "Bronze Age",
+      "present_in_catalog": true,
+      "producer_recipes": [
+        {
+          "era": "Bronze Age",
+          "id": "bronze_stock",
+          "inputs": {
+            "copper_ingot": 8,
+            "tin_ingot": 2
+          },
+          "outputs": {
+            "bronze_ingot": 9
+          },
+          "technology": null,
+          "workstation": "BLD-000223"
+        }
+      ],
+      "source_text": "Alloy furnaces"
+    },
+    "cassiterite": {
+      "category": "Ores",
+      "consumer_recipes": [],
+      "era": "Bronze Age",
+      "present_in_catalog": true,
+      "producer_recipes": [],
+      "source_text": "Tin-bearing hard-rock and placer deposits"
+    },
+    "cassiterite_concentrate": {
+      "category": "Mineral-specific extraction products",
+      "consumer_recipes": [],
+      "era": "Industrial",
+      "present_in_catalog": true,
+      "producer_recipes": [
+        {
+          "era": "Industrial",
+          "id": "city_sort_cassiterite",
+          "inputs": {
+            "cassiterite_ore": 10
+          },
+          "outputs": {
+            "cassiterite_concentrate": 6,
+            "cassiterite_tailings": 3
+          },
+          "technology": null,
+          "workstation": "BLD-000191"
+        }
+      ],
+      "source_text": "Granite-associated tin veins and placers"
+    },
+    "cassiterite_ore": {
+      "category": "Mineral-specific extraction products",
+      "consumer_recipes": [
+        {
+          "era": "Industrial",
+          "id": "city_sort_cassiterite",
+          "inputs": {
+            "cassiterite_ore": 10
+          },
+          "outputs": {
+            "cassiterite_concentrate": 6,
+            "cassiterite_tailings": 3
+          },
+          "technology": null,
+          "workstation": "BLD-000191"
+        }
+      ],
+      "era": "Bronze Age",
+      "present_in_catalog": true,
+      "producer_recipes": [],
+      "source_text": "Granite-associated tin veins and placers"
+    },
+    "cassiterite_placer_concentrate": {
+      "category": "Named geological resources",
+      "consumer_recipes": [],
+      "era": "Industrial",
+      "present_in_catalog": true,
+      "producer_recipes": [],
+      "source_text": "Alluvial tin placers"
+    },
+    "cast_bronze": {
+      "category": "Refined metals",
+      "consumer_recipes": [],
+      "era": "Bronze Age",
+      "present_in_catalog": true,
+      "producer_recipes": [
+        {
+          "era": "Bronze Age",
+          "id": "cast_bronze_stock",
+          "inputs": {
+            "bronze_ingot": 10
+          },
+          "outputs": {
+            "cast_bronze": 9
+          },
+          "technology": null,
+          "workstation": "BLD-000223"
+        }
+      ],
+      "source_text": "Alloy furnaces"
+    },
+    "copper_ingot": {
+      "category": "Refined metals",
+      "consumer_recipes": [
+        {
+          "era": "Bronze Age",
+          "id": "bronze_stock",
+          "inputs": {
+            "copper_ingot": 8,
+            "tin_ingot": 2
+          },
+          "outputs": {
+            "bronze_ingot": 9
+          },
+          "technology": null,
+          "workstation": "BLD-000223"
+        },
+        {
+          "era": "Industrial",
+          "id": "brass_stock",
+          "inputs": {
+            "copper_ingot": 8,
+            "zinc_ingot": 4
+          },
+          "outputs": {
+            "brass_ingot": 11
+          },
+          "technology": null,
+          "workstation": "BLD-000241"
+        }
+      ],
+      "era": "Copper Age",
+      "present_in_catalog": true,
+      "producer_recipes": [
+        {
+          "era": "Copper Age",
+          "id": "copper_ingot",
+          "inputs": {
+            "refined_copper": 10
+          },
+          "outputs": {
+            "copper_ingot": 9
+          },
+          "technology": null,
+          "workstation": "BLD-000221"
+        }
+      ],
+      "source_text": "Smelters and metal workshops"
+    },
+    "malachite": {
+      "category": "Ores",
+      "consumer_recipes": [],
+      "era": "Copper Age",
+      "present_in_catalog": true,
+      "producer_recipes": [],
+      "source_text": "Copper-bearing mineral deposits"
+    },
+    "malachite_concentrate": {
+      "category": "Mineral-specific extraction products",
+      "consumer_recipes": [],
+      "era": "Industrial",
+      "present_in_catalog": true,
+      "producer_recipes": [
+        {
+          "era": "Industrial",
+          "id": "city_sort_malachite",
+          "inputs": {
+            "malachite_ore": 10
+          },
+          "outputs": {
+            "malachite_concentrate": 6,
+            "malachite_tailings": 3
+          },
+          "technology": null,
+          "workstation": "BLD-000191"
+        }
+      ],
+      "source_text": "Oxidized copper deposits"
+    },
+    "malachite_ore": {
+      "category": "Mineral-specific extraction products",
+      "consumer_recipes": [
+        {
+          "era": "Industrial",
+          "id": "city_sort_malachite",
+          "inputs": {
+            "malachite_ore": 10
+          },
+          "outputs": {
+            "malachite_concentrate": 6,
+            "malachite_tailings": 3
+          },
+          "technology": null,
+          "workstation": "BLD-000191"
+        }
+      ],
+      "era": "Bronze Age",
+      "present_in_catalog": true,
+      "producer_recipes": [],
+      "source_text": "Oxidized copper deposits"
+    },
+    "native_copper": {
+      "category": "Ores",
+      "consumer_recipes": [],
+      "era": "Copper Age",
+      "present_in_catalog": true,
+      "producer_recipes": [],
+      "source_text": "Copper-bearing mineral deposits"
+    },
+    "refined_copper": {
+      "category": "Refined metals",
+      "consumer_recipes": [
+        {
+          "era": "Copper Age",
+          "id": "copper_ingot",
+          "inputs": {
+            "refined_copper": 10
+          },
+          "outputs": {
+            "copper_ingot": 9
+          },
+          "technology": null,
+          "workstation": "BLD-000221"
+        },
+        {
+          "era": "Modern",
+          "id": "copper_wire",
+          "inputs": {
+            "refined_copper": 10
+          },
+          "outputs": {
+            "copper_wire": 9
+          },
+          "technology": null,
+          "workstation": "BLD-000241"
+        }
+      ],
+      "era": "Copper Age",
+      "present_in_catalog": true,
+      "producer_recipes": [],
+      "source_text": "Smelters and metal workshops"
+    },
+    "space_grade_aluminum_panel": {
+      "category": "Space",
+      "consumer_recipes": [
+        {
+          "era": "Space Age",
+          "id": "life_support_filter",
+          "inputs": {
+            "cotton_cloth": 6,
+            "space_grade_aluminum_panel": 4
+          },
+          "outputs": {
+            "life_support_filter": 8
+          },
+          "technology": null,
+          "workstation": "BLD-001181"
+        }
+      ],
+      "era": "Space Age",
+      "present_in_catalog": true,
+      "producer_recipes": [
+        {
+          "era": "Space Age",
+          "id": "space_panel",
+          "inputs": {
+            "aluminum_ingot": 10
+          },
+          "outputs": {
+            "space_grade_aluminum_panel": 8
+          },
+          "technology": null,
+          "workstation": "BLD-001161"
+        }
+      ],
+      "source_text": "Cryogenic plants and orbital factories"
+    },
+    "tin_ingot": {
+      "category": "Refined metals",
+      "consumer_recipes": [
+        {
+          "era": "Bronze Age",
+          "id": "bronze_stock",
+          "inputs": {
+            "copper_ingot": 8,
+            "tin_ingot": 2
+          },
+          "outputs": {
+            "bronze_ingot": 9
+          },
+          "technology": null,
+          "workstation": "BLD-000223"
+        }
+      ],
+      "era": "Bronze Age",
+      "present_in_catalog": true,
+      "producer_recipes": [],
+      "source_text": "Alloy furnaces"
+    }
+  },
+  "schema": 1,
+  "scope": "read_only_handoff_evidence",
+  "target_plans": {
+    "BLD-000928": {
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "expected_blocker": "aluminum_ingot",
+      "files": [
+        {
+          "bytes": 42178,
+          "exists": true,
+          "field": "profile_visual_manifest",
+          "path": "assets/qa/applied_research_laboratories_093_manifest.json",
+          "sha256": "ed943b05283dc921eb3d81ebf7def34c1e3a9d34cf6c67cc1cf00cd515695ff1"
+        },
+        {
+          "bytes": 598665,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/asset_status.md",
+          "sha256": "25c118ccbe4e8af358c7eb41c4bcba8024a1529fddbdde65ec2505675b622566"
+        }
+      ],
+      "found": true,
+      "name": "Electricity Applied Research Laboratory",
+      "shard": "BLD_7.json",
+      "status": "Constructible abstract exterior; operation explicitly blocked"
+    },
+    "BLD-000929": {
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "expected_blocker": "aluminum_ingot",
+      "files": [
+        {
+          "bytes": 42178,
+          "exists": true,
+          "field": "profile_visual_manifest",
+          "path": "assets/qa/applied_research_laboratories_093_manifest.json",
+          "sha256": "ed943b05283dc921eb3d81ebf7def34c1e3a9d34cf6c67cc1cf00cd515695ff1"
+        },
+        {
+          "bytes": 598665,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/asset_status.md",
+          "sha256": "25c118ccbe4e8af358c7eb41c4bcba8024a1529fddbdde65ec2505675b622566"
+        }
+      ],
+      "found": true,
+      "name": "Computing Applied Research Laboratory",
+      "shard": "BLD_7.json",
+      "status": "Constructible abstract exterior; operation explicitly blocked"
+    },
+    "LGT-000011": {
+      "category": "Lighting asset",
+      "era": null,
+      "expected_blocker": "cast_bronze",
+      "files": [
+        {
+          "bytes": 711308,
+          "exists": true,
+          "field": "verified_visual_path",
+          "path": "assets/runtime/lighting/Lighting_Primitive_001.glb",
+          "sha256": "18648f911c1e99426d1a4b9224b1f9111d58dc6b11d77bca02a3216f34b2e70b"
+        },
+        {
+          "bytes": 10176,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/lighting_status.md",
+          "sha256": "96102d455df0e0befddaa67f204a66eb9a3de7432e3619956beee87d5a661874"
+        }
+      ],
+      "found": true,
+      "name": "Fire basket beacon \u2014 open rod cage and pedestal",
+      "shard": "LGT.json",
+      "status": "Verified pre-authored exterior lighting states. Lit/off or colour alternatives are appearance states, not actual live light, fuel consumption, electricity, traffic control, navigation, hazard prevention or certified safety."
+    },
+    "LGT-000019": {
+      "category": "Lighting asset",
+      "era": null,
+      "expected_blocker": "cast_bronze",
+      "files": [
+        {
+          "bytes": 713200,
+          "exists": true,
+          "field": "verified_visual_path",
+          "path": "assets/runtime/lighting/Lighting_Classical_002.glb",
+          "sha256": "2735f8a3baa3ca676eec67b0c7b88b23aa476c783aca486452c4c74e1f422408"
+        },
+        {
+          "bytes": 10176,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/lighting_status.md",
+          "sha256": "96102d455df0e0befddaa67f204a66eb9a3de7432e3619956beee87d5a661874"
+        }
+      ],
+      "found": true,
+      "name": "Roadside oil lantern \u2014 rough wooden post and small lantern hood",
+      "shard": "LGT.json",
+      "status": "Verified pre-authored exterior lighting states. Lit/off or colour alternatives are appearance states, not actual live light, fuel consumption, electricity, traffic control, navigation, hazard prevention or certified safety."
+    },
+    "LGT-000022": {
+      "category": "Lighting asset",
+      "era": null,
+      "expected_blocker": "cast_bronze",
+      "files": [
+        {
+          "bytes": 713200,
+          "exists": true,
+          "field": "verified_visual_path",
+          "path": "assets/runtime/lighting/Lighting_Classical_002.glb",
+          "sha256": "2735f8a3baa3ca676eec67b0c7b88b23aa476c783aca486452c4c74e1f422408"
+        },
+        {
+          "bytes": 10176,
+          "exists": true,
+          "field": "source",
+          "path": "docs/assets/lighting_status.md",
+          "sha256": "96102d455df0e0befddaa67f204a66eb9a3de7432e3619956beee87d5a661874"
+        }
+      ],
+      "found": true,
+      "name": "Courtyard tripod lamp \u2014 three-legged metal stand and flame saucer",
+      "shard": "LGT.json",
+      "status": "Verified pre-authored exterior lighting states. Lit/off or colour alternatives are appearance states, not actual live light, fuel consumption, electricity, traffic control, navigation, hazard prevention or certified safety."
+    }
+  },
+  "task_id": "AG-A05"
+}

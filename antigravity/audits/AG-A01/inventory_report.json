@@ -1,0 +1,818 @@
+{
+  "directories": {
+    "blender": {
+      "by_ext": {
+        ".blend": {
+          "bytes": 642218288,
+          "count": 510
+        },
+        ".json": {
+          "bytes": 107644,
+          "count": 118
+        },
+        ".part01": {
+          "bytes": 417828800,
+          "count": 118
+        },
+        ".part02": {
+          "bytes": 290869410,
+          "count": 118
+        },
+        ".part03": {
+          "bytes": 221318501,
+          "count": 66
+        },
+        ".part04": {
+          "bytes": 174846014,
+          "count": 60
+        },
+        ".part05": {
+          "bytes": 97981997,
+          "count": 35
+        },
+        ".part06": {
+          "bytes": 55716479,
+          "count": 21
+        },
+        ".part07": {
+          "bytes": 28608528,
+          "count": 12
+        },
+        ".part08": {
+          "bytes": 11688705,
+          "count": 7
+        },
+        ".part09": {
+          "bytes": 6800000,
+          "count": 2
+        },
+        ".part10": {
+          "bytes": 6800000,
+          "count": 2
+        },
+        ".part11": {
+          "bytes": 6800000,
+          "count": 2
+        },
+        ".part12": {
+          "bytes": 6800000,
+          "count": 2
+        },
+        ".part13": {
+          "bytes": 6800000,
+          "count": 2
+        },
+        ".part14": {
+          "bytes": 6800000,
+          "count": 2
+        },
+        ".part15": {
+          "bytes": 6800000,
+          "count": 2
+        },
+        ".part16": {
+          "bytes": 6800000,
+          "count": 2
+        },
+        ".part17": {
+          "bytes": 6800000,
+          "count": 2
+        },
+        ".part18": {
+          "bytes": 246372,
+          "count": 2
+        }
+      },
+      "by_subdir": {
+        "advanced": {
+          "bytes": 3330040,
+          "count": 8
+        },
+        "buildings": {
+          "bytes": 204801085,
+          "count": 207
+        },
+        "citizens": {
+          "bytes": 42359898,
+          "count": 30
+        },
+        "crops": {
+          "bytes": 2430299,
+          "count": 2
+        },
+        "early_stock": {
+          "bytes": 1330700,
+          "count": 1
+        },
+        "energy": {
+          "bytes": 1682843,
+          "count": 4
+        },
+        "fauna": {
+          "bytes": 1585155019,
+          "count": 673
+        },
+        "flora": {
+          "bytes": 80678826,
+          "count": 27
+        },
+        "food": {
+          "bytes": 17198266,
+          "count": 16
+        },
+        "food_stocks": {
+          "bytes": 5262348,
+          "count": 6
+        },
+        "households": {
+          "bytes": 2548489,
+          "count": 6
+        },
+        "infrastructure": {
+          "bytes": 3132142,
+          "count": 7
+        },
+        "lighting": {
+          "bytes": 5593662,
+          "count": 12
+        },
+        "machinery": {
+          "bytes": 8015131,
+          "count": 13
+        },
+        "magic": {
+          "bytes": 1077844,
+          "count": 1
+        },
+        "resources": {
+          "bytes": 16044899,
+          "count": 17
+        },
+        "terrain": {
+          "bytes": 2355248,
+          "count": 3
+        },
+        "transport": {
+          "bytes": 2284375,
+          "count": 7
+        },
+        "vehicles": {
+          "bytes": 8575305,
+          "count": 18
+        },
+        "water": {
+          "bytes": 3274255,
+          "count": 8
+        },
+        "wearables": {
+          "bytes": 5500064,
+          "count": 19
+        }
+      },
+      "duplicates": [],
+      "exists": true,
+      "file_count": 1085,
+      "total_bytes": 2002630738
+    },
+    "icons": {
+      "by_ext": {
+        ".json": {
+          "bytes": 76338,
+          "count": 61
+        },
+        ".png": {
+          "bytes": 24014535,
+          "count": 503
+        }
+      },
+      "by_subdir": {
+        "<root>": {
+          "bytes": 96022,
+          "count": 2
+        },
+        "advanced": {
+          "bytes": 585595,
+          "count": 16
+        },
+        "buildings": {
+          "bytes": 5292132,
+          "count": 41
+        },
+        "early_stock": {
+          "bytes": 61437,
+          "count": 1
+        },
+        "energy": {
+          "bytes": 420951,
+          "count": 26
+        },
+        "food": {
+          "bytes": 4149648,
+          "count": 20
+        },
+        "food_stocks": {
+          "bytes": 18757,
+          "count": 1
+        },
+        "infrastructure": {
+          "bytes": 1184187,
+          "count": 88
+        },
+        "lighting": {
+          "bytes": 635974,
+          "count": 62
+        },
+        "machinery": {
+          "bytes": 2134972,
+          "count": 16
+        },
+        "magic": {
+          "bytes": 202802,
+          "count": 1
+        },
+        "resource_stocks": {
+          "bytes": 40151,
+          "count": 3
+        },
+        "resources": {
+          "bytes": 17563,
+          "count": 1
+        },
+        "stock": {
+          "bytes": 3532141,
+          "count": 8
+        },
+        "terrain": {
+          "bytes": 100368,
+          "count": 5
+        },
+        "transport": {
+          "bytes": 781771,
+          "count": 14
+        },
+        "vehicles": {
+          "bytes": 2666254,
+          "count": 180
+        },
+        "water": {
+          "bytes": 609824,
+          "count": 39
+        },
+        "wearables": {
+          "bytes": 1560324,
+          "count": 40
+        }
+      },
+      "duplicates": [],
+      "exists": true,
+      "file_count": 564,
+      "total_bytes": 24090873
+    },
+    "manifests": {
+      "by_ext": {
+        ".json": {
+          "bytes": 20691,
+          "count": 2
+        }
+      },
+      "by_subdir": {
+        "<root>": {
+          "bytes": 20691,
+          "count": 2
+        }
+      },
+      "duplicates": [],
+      "exists": true,
+      "file_count": 2,
+      "total_bytes": 20691
+    },
+    "runtime": {
+      "by_ext": {
+        ".glb": {
+          "bytes": 1144800760,
+          "count": 683
+        },
+        ".json": {
+          "bytes": 12409,
+          "count": 14
+        },
+        ".part01": {
+          "bytes": 4194304,
+          "count": 1
+        },
+        ".part02": {
+          "bytes": 4194304,
+          "count": 1
+        },
+        ".part03": {
+          "bytes": 2144992,
+          "count": 1
+        },
+        ".png": {
+          "bytes": 31755068,
+          "count": 313
+        }
+      },
+      "by_subdir": {
+        "advanced": {
+          "bytes": 2835228,
+          "count": 8
+        },
+        "buildings": {
+          "bytes": 456385096,
+          "count": 207
+        },
+        "citizens": {
+          "bytes": 73903048,
+          "count": 73
+        },
+        "crops": {
+          "bytes": 2135912,
+          "count": 2
+        },
+        "early_stock": {
+          "bytes": 888276,
+          "count": 1
+        },
+        "energy": {
+          "bytes": 2572644,
+          "count": 4
+        },
+        "fauna": {
+          "bytes": 441973250,
+          "count": 214
+        },
+        "flora": {
+          "bytes": 58703748,
+          "count": 27
+        },
+        "food": {
+          "bytes": 16559436,
+          "count": 16
+        },
+        "food_stocks": {
+          "bytes": 4255792,
+          "count": 6
+        },
+        "households": {
+          "bytes": 3458692,
+          "count": 6
+        },
+        "infrastructure": {
+          "bytes": 4993904,
+          "count": 7
+        },
+        "lighting": {
+          "bytes": 6568872,
+          "count": 12
+        },
+        "low_texture": {
+          "bytes": 4905684,
+          "count": 4
+        },
+        "machinery": {
+          "bytes": 19538520,
+          "count": 17
+        },
+        "magic": {
+          "bytes": 228216,
+          "count": 11
+        },
+        "map_icons": {
+          "bytes": 31766619,
+          "count": 326
+        },
+        "resources": {
+          "bytes": 18410368,
+          "count": 17
+        },
+        "terrain": {
+          "bytes": 1994024,
+          "count": 3
+        },
+        "transport": {
+          "bytes": 8388108,
+          "count": 7
+        },
+        "vehicles": {
+          "bytes": 17444364,
+          "count": 18
+        },
+        "water": {
+          "bytes": 4683784,
+          "count": 8
+        },
+        "wearables": {
+          "bytes": 4508252,
+          "count": 19
+        }
+      },
+      "duplicates": [],
+      "exists": true,
+      "file_count": 1013,
+      "total_bytes": 1187101837
+    },
+    "textures": {
+      "by_ext": {
+        ".png": {
+          "bytes": 106318,
+          "count": 1
+        }
+      },
+      "by_subdir": {
+        "wearables": {
+          "bytes": 106318,
+          "count": 1
+        }
+      },
+      "duplicates": [],
+      "exists": true,
+      "file_count": 1,
+      "total_bytes": 106318
+    }
+  },
+  "error_count": 0,
+  "registry": {
+    "connections": {
+      "actual_row_count": 4275,
+      "by_prefix": {
+        "APE": 49,
+        "BLD": 1957,
+        "CIT": 138,
+        "CRP": 22,
+        "ENG": 26,
+        "EST": 8,
+        "FAU": 96,
+        "FOD": 39,
+        "HUT": 40,
+        "INF": 56,
+        "JUV": 32,
+        "LGT": 62,
+        "PAN": 60,
+        "PBL": 204,
+        "PFD": 296,
+        "PFS": 104,
+        "PLT": 271,
+        "PMC": 242,
+        "PRS": 203,
+        "PST": 3,
+        "PTE": 11,
+        "PVT": 12,
+        "TRN": 20,
+        "VEH": 139,
+        "WEA": 146,
+        "WTR": 39
+      },
+      "declared_age_variant_count": 32,
+      "declared_primary_count": 4243,
+      "schema": 1
+    },
+    "issues": [],
+    "profiles_index": {
+      "declared_age_variant_count": 32,
+      "declared_primary_count": 4243,
+      "design_enriched": 1965,
+      "exact_resource_matches": 348,
+      "schema": 1,
+      "shard_count": 65,
+      "sum_declared_shard_counts": 4275
+    },
+    "reconciliation": {
+      "actual_juvenile_count": 32,
+      "actual_primary_count": 4243,
+      "actual_total_ids": 4275,
+      "in_connections_not_profiles": [],
+      "in_profiles_not_connections": [],
+      "in_profiles_not_search": [],
+      "in_search_not_profiles": [],
+      "matches_historical_4243_plus_32": true
+    },
+    "search_index": {
+      "row_count": 4275,
+      "schema": 1,
+      "unique_ids": 4275
+    },
+    "shards": {
+      "actual_shard_count": 65,
+      "duplicate_profile_ids": [],
+      "juvenile_id_count": 32,
+      "missing_shards": [],
+      "missing_source_refs": [],
+      "source_refs_checked": 4275,
+      "total_profile_records": 4275,
+      "undeclared_shards": [],
+      "unique_profile_ids": 4275
+    }
+  },
+  "runtime_glb_audit": {
+    "by_category": {
+      "advanced": {
+        "animations": 0,
+        "bin_bytes": 2621136,
+        "bytes": 2835228,
+        "images": 0,
+        "materials": 8,
+        "meshes": 192,
+        "nodes": 192,
+        "primitives": 192,
+        "skins": 0,
+        "textures": 0,
+        "valid_count": 8
+      },
+      "buildings": {
+        "animations": 0,
+        "bin_bytes": 446801104,
+        "bytes": 456385096,
+        "images": 381,
+        "materials": 207,
+        "meshes": 12003,
+        "nodes": 12003,
+        "primitives": 12003,
+        "skins": 0,
+        "textures": 381,
+        "valid_count": 207
+      },
+      "citizens": {
+        "animations": 352,
+        "bin_bytes": 67000448,
+        "bytes": 73903048,
+        "images": 285,
+        "materials": 1178,
+        "meshes": 276,
+        "nodes": 3610,
+        "primitives": 1496,
+        "skins": 178,
+        "textures": 1333,
+        "valid_count": 73
+      },
+      "crops": {
+        "animations": 0,
+        "bin_bytes": 1971812,
+        "bytes": 2135912,
+        "images": 3,
+        "materials": 3,
+        "meshes": 198,
+        "nodes": 198,
+        "primitives": 214,
+        "skins": 0,
+        "textures": 3,
+        "valid_count": 2
+      },
+      "early_stock": {
+        "animations": 0,
+        "bin_bytes": 863220,
+        "bytes": 888276,
+        "images": 0,
+        "materials": 1,
+        "meshes": 24,
+        "nodes": 24,
+        "primitives": 24,
+        "skins": 0,
+        "textures": 0,
+        "valid_count": 1
+      },
+      "energy": {
+        "animations": 3,
+        "bin_bytes": 2441628,
+        "bytes": 2572644,
+        "images": 4,
+        "materials": 4,
+        "meshes": 162,
+        "nodes": 165,
+        "primitives": 162,
+        "skins": 0,
+        "textures": 4,
+        "valid_count": 4
+      },
+      "fauna": {
+        "animations": 3121,
+        "bin_bytes": 383854084,
+        "bytes": 431438792,
+        "images": 605,
+        "materials": 306,
+        "meshes": 718,
+        "nodes": 7296,
+        "primitives": 725,
+        "skins": 367,
+        "textures": 619,
+        "valid_count": 210
+      },
+      "flora": {
+        "animations": 0,
+        "bin_bytes": 57061148,
+        "bytes": 58703748,
+        "images": 71,
+        "materials": 70,
+        "meshes": 1626,
+        "nodes": 1626,
+        "primitives": 2171,
+        "skins": 0,
+        "textures": 71,
+        "valid_count": 27
+      },
+      "food": {
+        "animations": 0,
+        "bin_bytes": 15600968,
+        "bytes": 16559436,
+        "images": 4,
+        "materials": 16,
+        "meshes": 956,
+        "nodes": 956,
+        "primitives": 956,
+        "skins": 0,
+        "textures": 4,
+        "valid_count": 16
+      },
+      "food_stocks": {
+        "animations": 0,
+        "bin_bytes": 3930152,
+        "bytes": 4255792,
+        "images": 3,
+        "materials": 6,
+        "meshes": 312,
+        "nodes": 312,
+        "primitives": 312,
+        "skins": 0,
+        "textures": 3,
+        "valid_count": 6
+      },
+      "households": {
+        "animations": 8,
+        "bin_bytes": 3293740,
+        "bytes": 3458692,
+        "images": 6,
+        "materials": 6,
+        "meshes": 196,
+        "nodes": 204,
+        "primitives": 196,
+        "skins": 0,
+        "textures": 6,
+        "valid_count": 6
+      },
+      "infrastructure": {
+        "animations": 2,
+        "bin_bytes": 4809856,
+        "bytes": 4993904,
+        "images": 7,
+        "materials": 7,
+        "meshes": 227,
+        "nodes": 229,
+        "primitives": 227,
+        "skins": 0,
+        "textures": 7,
+        "valid_count": 7
+      },
+      "lighting": {
+        "animations": 8,
+        "bin_bytes": 6198924,
+        "bytes": 6568872,
+        "images": 24,
+        "materials": 24,
+        "meshes": 321,
+        "nodes": 329,
+        "primitives": 466,
+        "skins": 0,
+        "textures": 36,
+        "valid_count": 12
+      },
+      "low_texture": {
+        "animations": 0,
+        "bin_bytes": 4657248,
+        "bytes": 4905684,
+        "images": 9,
+        "materials": 8,
+        "meshes": 246,
+        "nodes": 246,
+        "primitives": 328,
+        "skins": 0,
+        "textures": 9,
+        "valid_count": 4
+      },
+      "machinery": {
+        "animations": 0,
+        "bin_bytes": 18707664,
+        "bytes": 19538520,
+        "images": 0,
+        "materials": 74,
+        "meshes": 688,
+        "nodes": 688,
+        "primitives": 916,
+        "skins": 0,
+        "textures": 0,
+        "valid_count": 17
+      },
+      "magic": {
+        "animations": 10,
+        "bin_bytes": 177208,
+        "bytes": 228216,
+        "images": 0,
+        "materials": 30,
+        "meshes": 23,
+        "nodes": 33,
+        "primitives": 45,
+        "skins": 0,
+        "textures": 0,
+        "valid_count": 11
+      },
+      "resources": {
+        "animations": 0,
+        "bin_bytes": 17817516,
+        "bytes": 18410368,
+        "images": 9,
+        "materials": 28,
+        "meshes": 645,
+        "nodes": 645,
+        "primitives": 645,
+        "skins": 0,
+        "textures": 9,
+        "valid_count": 17
+      },
+      "terrain": {
+        "animations": 0,
+        "bin_bytes": 1944076,
+        "bytes": 1994024,
+        "images": 0,
+        "materials": 3,
+        "meshes": 60,
+        "nodes": 60,
+        "primitives": 60,
+        "skins": 0,
+        "textures": 0,
+        "valid_count": 3
+      },
+      "transport": {
+        "animations": 0,
+        "bin_bytes": 8164008,
+        "bytes": 8388108,
+        "images": 0,
+        "materials": 7,
+        "meshes": 264,
+        "nodes": 264,
+        "primitives": 264,
+        "skins": 0,
+        "textures": 0,
+        "valid_count": 7
+      },
+      "vehicles": {
+        "animations": 84,
+        "bin_bytes": 16744548,
+        "bytes": 17444364,
+        "images": 18,
+        "materials": 18,
+        "meshes": 755,
+        "nodes": 839,
+        "primitives": 755,
+        "skins": 0,
+        "textures": 18,
+        "valid_count": 18
+      },
+      "water": {
+        "animations": 12,
+        "bin_bytes": 4459076,
+        "bytes": 4683784,
+        "images": 9,
+        "materials": 9,
+        "meshes": 261,
+        "nodes": 273,
+        "primitives": 267,
+        "skins": 0,
+        "textures": 9,
+        "valid_count": 8
+      },
+      "wearables": {
+        "animations": 0,
+        "bin_bytes": 3925824,
+        "bytes": 4508252,
+        "images": 1,
+        "materials": 20,
+        "meshes": 585,
+        "nodes": 585,
+        "primitives": 585,
+        "skins": 0,
+        "textures": 2,
+        "valid_count": 19
+      }
+    },
+    "exists": true,
+    "external_image_refs": [],
+    "glb_count": 683,
+    "invalid": [],
+    "totals": {
+      "animations": 3600,
+      "bin_bytes": 1073045388,
+      "bytes": 1144800760,
+      "images": 1439,
+      "materials": 2033,
+      "meshes": 20738,
+      "nodes": 30777,
+      "primitives": 23009,
+      "skins": 545,
+      "textures": 2514,
+      "valid_count": 683
+    },
+    "valid_count": 683
+  },
+  "schema": 1,
+  "status": "pass",
+  "task_id": "AG-A01"
+}
