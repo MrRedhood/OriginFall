@@ -33,3 +33,9 @@ Ordered harvests take priority over sowing. The earliest closing window wins, wi
 At monthly reviews, eligible couples can postpone a new pregnancy. The seeded percentage adds up to 20 points for population above 30, 25 for housing occupancy above 85%, 35 for average wellbeing below 75 and 20 for illness prevalence. These are provisional game-balance values. Existing pregnancies keep the original survival rules. The population panel shows current conditions.
 
 Local Godot 4.8 headless checks passed for routes, crop farms, automatic harvest and sowing, both crop sessions, rotation, crop weather, families, survival, population planning and the staffing panel. No physical Android performance measurement.
+
+### Field warnings
+
+The town journal checks open harvests at completed day boundaries. It warns seven days before expiry or earlier for large plots that need more days at full staffing, then again before the last work day. A shorter window can combine warnings. If a time jump crosses both alerts the journal shows the latest actionable one. The simulation still requires an order, workers, suitable weather and room in stock.
+
+The real-field regression now follows an idle crop through expiry and checks both reminders, save recovery without repeated warnings, and conservation. Harvest window offsets use the repeating 365-day calendar and season mask. The cache is derived and stays out of save files.

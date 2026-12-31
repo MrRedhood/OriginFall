@@ -137,6 +137,20 @@ func run()->void:
 	check(not again.restore({},day,saved_stock),"Lost farm snapshot with outstanding farm receipts rejected")
 	check(p.audit().valid,"Actual stock conservation audit")
 	check(catalog.has_resource(Farm.CROPS.cotton_seed.output) and catalog.has_resource(Farm.CROPS.flax_seed.output),"Actual cotton boll and flax stalk harvest feed existing production routes")
+	var open_row:Dictionary=farms.rows[farms.active[tiny]]
+	var deadline:=farms._harvest_window(int(open_row.mature_day),Farm.CROPS.bread_wheat).y-1
+	var events:Array=[]
+	var prefix:="farm:deadline:%s:"%open_row.id
+	while day<=deadline:
+		day+=1
+		if not _day(owner,farms,day,128):check(false,"Advance idle field to deadline");quit(1);return
+		for event in farms.report_since(day-1):
+			if event.key.begins_with(prefix):events.append(event)
+		if day==deadline-7:
+			var loaded:=Farm.new(w,p,owner)
+			check(loaded.restore(farms.snapshot(),day,p.snapshot()) and loaded.report_since(day).is_empty(),"Save after warning does not repeat journal events")
+	check(events.size()==2 and events[0].day==deadline-7 and events[1].day==deadline-1 and events[0].text.contains("Order harvest now"),"Idle field warns once at seven days and once before final work day")
+	check(open_row.expired_day==deadline+1 and p.audit().valid,"Warnings do not auto-order, credit or prevent spoilage")
 	panel.queue_free()
 	print("CITY_CROP_FARM_QA checks=",tested," failures=",failed)
 	quit(1 if failed else 0)

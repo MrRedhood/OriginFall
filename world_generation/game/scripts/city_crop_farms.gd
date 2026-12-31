@@ -149,6 +149,7 @@ var residue_legacy_cycles:=0
 var auto_harvest:Dictionary={} # field IDs with explicit repeat harvest permission
 var auto_sow:Dictionary={} # field IDs with explicit selected crop/seed floor
 var _last_harvests:Dictionary={} # derived field -> crop -> last validated harvest day; no save field
+var _window_cache:Dictionary={} # seasonal offsets only, never persisted
 var _base_cache:Dictionary={} # field -> immutable terrain data, derived only
 
 func _init(w,p,c)->void:
@@ -237,6 +238,12 @@ func _straw_units(r:Dictionary,cutoff:int=-1)->int:
 func _harvest_window(mature:int,crop:Dictionary)->Vector2i:
 	# Find first available seasonal harvest day, then the end of that
 	# contiguous seasonal window. A missed season spoils the mature crop.
+	var slot:=posmod(mature,365)
+	var mask:=0
+	for season in crop.harvest:mask|=1<<int(season)
+	var key:=mask*365+slot
+	var origin:=Vector2i(mature,mature)
+	if _window_cache.has(key):return origin+Vector2i(_window_cache[key])
 	var begin:=mature
 	for i in 365:
 		if Calendar.season_slot(begin) in crop.harvest:break
@@ -245,6 +252,7 @@ func _harvest_window(mature:int,crop:Dictionary)->Vector2i:
 	for i in 365:
 		if Calendar.season_slot(end) not in crop.harvest:break
 		end+=1
+	_window_cache[key]=Vector2i(begin,end)-origin
 	return Vector2i(begin,end)
 func _sow_authorization(f:Dictionary,crop_id:String,techs:Array,era:String,require_operational:bool=true)->String:
 	if CROPS.has(crop_id) and not crop_supported_at_revision(crop_id,_world_crop_revision()):return "This crop requires its newer V2 world generation revision"
@@ -525,12 +533,30 @@ func view(day:int,techs:Array,era:String)->Dictionary:
 			rule["reason"]=wait if not wait.is_empty() else "Waiting for spare willing farmer at completed day"
 		fields.append({"id":f.id,"name":f.name,"kind":f.kind,"width":f.width,"depth":f.depth,"area":f.area,"operational":f.operational,"cycle":_cycle_view(cycle,day),"last_cycle":_cycle_view(latest.get(f.id,{}),day),"crops":crops,"harvest_ready":reason.is_empty() and _boundary(day),"harvest_reason":reason,"auto_harvest":auto_harvest.has(f.id),"auto_harvest_can_enable":f.operational and _boundary(day) and (auto_harvest.has(f.id) or auto_harvest.size()<MAX_AUTO_HARVEST),"auto_sow":rule,"auto_sow_can_enable":f.operational and _boundary(day) and (auto_sow.has(f.id) or auto_sow.size()<MAX_AUTO_SOW),"auto_sow_can_disable":_boundary(day) and auto_sow.has(f.id)})
 	return {"ok":true,"day":day,"fields":fields}
-# Persisted per-cycle events are derived from authoritative progress, not
-# a second event ledger. One damage warning and one terminal result/cycle.
+# Use the completed calendar boundary so opening the journal, reloading,
+# or finishing a multi-day tick cannot send repeated warnings.
+func _deadline_notice(r:Dictionary,crop:Dictionary,after:int)->Dictionary:
+	if pending_day!=0 or _done(r) or int(r.mature_day)<0:return {}
+	var window:=_harvest_window(int(r.mature_day),crop)
+	var last:=window.y-1
+	if clock<window.x or clock>last:return {}
+	var full_days:=ceili(float(r.area)/(MAX_FIELD_WORKERS*HARVEST_TILES_PER_WORKER))
+	var warn:=maxi(window.x,last-maxi(7,full_days+2))
+	if clock>=last-1:warn=maxi(window.x,last-1)
+	if warn<=after or warn>clock:return {}
+	var plan:=_harvest_forecast(r,clock,last)
+	var advice:="Order harvest now." if int(r.harvest_order_day)<0 else "Keep harvest workers available."
+	if plan.awaiting_stock:advice="Check storage for the cut crop."
+	elif plan.too_late:advice="Insufficient time to finish."
+	return {"key":"farm:deadline:%s:%d"%[r.id,warn],"day":clock,"kind":"event",
+		"text":"%s · field %s · harvest ends day %d. %d worker-days left to do. %s"%[crop.name,r.field,last,plan.worker_days,advice]}
+
 func report_since(day:int)->Array:
 	var result:Array=[]
 	for r in rows.values():
 		var crop:Dictionary=CROPS[r.crop]
+		var notice:=_deadline_notice(r,crop,day)
+		if not notice.is_empty():result.append(notice)
 		if int(r.weather_damage_day)>day and int(r.weather_damage_day)>=0:
 			result.append({"key":"farm:weather:"+str(r.id),"day":int(r.weather_damage_day),"kind":"event","text":"Severe weather damaged %s crop at field %s. Extended drought, frost or storms can reduce the eventual harvest."%[str(crop.name),str(r.field)]})
 		if int(r.harvest_day)>day and int(r.weather_damage_bp)>0:
