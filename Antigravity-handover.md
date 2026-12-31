@@ -19,7 +19,8 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 | AG-A05-LOGS | Antigravity | 2027-01-01 00:12 IST | 5fa6893f23b2dbfdd90e6fc9ce5451715c6c16d2 | `antigravity/audits/AG-A05/botanical_logs_evidence.*`, `antigravity/tools/ag_a05_botanical_logs.py`, `antigravity/tests/test_ag_a05_botanical_logs.py` | audit verified (released) |
 | AG-A09 | Antigravity | 2027-01-01 00:13 IST | 5fa6893f23b2dbfdd90e6fc9ce5451715c6c16d2 | `antigravity/audits/AG-A09/`, `antigravity/tools/ag_a09_vehicle_geometry_audit.py`, `antigravity/tests/test_ag_a09_vehicle_geometry_audit.py` | audit verified (released, committed `63038acf`) |
 | AG-A10 | Antigravity | 2027-01-01 00:18 IST | 63038acff2be1cfbc7fd521a2d9548400c35e9d9 | `antigravity/audits/AG-A10/`, `antigravity/tools/ag_a10_building_alignment_textures.py`, `antigravity/tests/test_ag_a10_building_alignment_textures.py` | audit verified (released, committed `56da22e6`) |
-| AG-A03/A04/A06-B1 | Antigravity | 2027-01-01 00:26 IST | f2f15cfb2d8073c5fc62b7ffd2453b109deab1f3 | `antigravity/integration_proposals/AG-A03-batch1/`, `antigravity/tools/ag_a03_reference_triage.py`, `antigravity/tests/test_ag_a03_reference_triage.py` | ready for Dot execution/integration (released) |
+| AG-A03/A04/A06-B1 | Antigravity | 2027-01-01 00:26 IST | f2f15cfb2d8073c5fc62b7ffd2453b109deab1f3 | `antigravity/integration_proposals/AG-A03-batch1/`, `antigravity/tools/ag_a03_reference_triage.py`, `antigravity/tests/test_ag_a03_reference_triage.py` | ready for Dot execution/integration (released, committed `8212fb88`) |
+| AG-A09-PIPELINE | Antigravity | 2027-01-01 00:30 IST | 8212fb888202c10fc50a695309652398681f373c | `antigravity/modules/AG-A09/`, `antigravity/tools/ag_a09_build_vehicle_manifest.py`, `antigravity/tools/ag_a09_blender_generate_vehicle_r2.py`, `antigravity/tests/test_ag_a09_vehicle_manifest.py` | ready for Dot execution/integration (released) |
 
 ## Required entry template (copy into the timeline for every implementation)
 
@@ -193,3 +194,16 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 - **Asset changes:** None (data-only proposal referencing existing verified profiles).
 - **Integration:** Dot reviews the 40 Batch 1 proposals, binds accepted items to existing validated owner tables (`city_housing_expansion.json`, `city_specialized_storage.json`, livestock/water owners), runs Godot playability + CI, and rejects anything lacking an exact real owner/recipe.
 - **Next agent:** P0 #2 **AG-A09** executable Blender derivative pipeline script & first-cohort manifest for vehicles.
+
+### 2027-01-01 00:31 IST — Antigravity — Task AG-A09-PIPELINE (Cohort 1 Vehicle R2 Generator)
+- **State:** ready for Dot execution/integration (released; Blender run **unrun — Dot cloud required**)
+- **Base main SHA / result commit SHA:** `8212fb888202c10fc50a695309652398681f373c` / committing & pushing next
+- **Exclusive files/paths and purpose:** `antigravity/tools/ag_a09_build_vehicle_manifest.py`, `antigravity/tools/ag_a09_blender_generate_vehicle_r2.py`, `antigravity/tests/test_ag_a09_vehicle_manifest.py` (2 tests), `antigravity/modules/AG-A09/{vehicle_r2_cohort1_manifest.json,vehicle_r2_cohort1_manifest.md}`.
+- **What changed:** Built SHA-256-pinned Cohort 1 repair manifest (**30** earliest civilian vehicles across 3 packs: `Vehicles_HumanPowered_001.glb`, `Vehicles_Cycles_AnimalDrawn_002.glb`, `Vehicles_Wagons_Rivercraft_003.glb`) and a non-destructive Blender 4.x headless generator that verifies input SHA-256, keeps original `R0`/`R1`/state meshes intact, creates `<VEH-ID>_R2` ≤200 triangles from `<VEH-ID>_R1`, preserves pivot/scale/UV/material, refuses to overwrite sources, and emits a receipt JSON.
+- **Evidence:**
+  - `python3 antigravity/tests/test_ag_a09_vehicle_manifest.py -v` → 2/2 OK in 0.045s (validates 3 packs, 30 targets, 64-char SHA-256 pins, and `py_compile` of Blender script).
+  - `python3 antigravity/tools/ag_a09_build_vehicle_manifest.py --repo-root . --out-dir antigravity/modules/AG-A09` → `AG-A09-MANIFEST packs=3 targets=30`.
+  - Blender execution: **unrun — Dot cloud required**.
+- **Asset changes:** None locally (read-only manifest; derivatives generated only on Dot's cloud).
+- **Integration:** Dot runs `blender --background --python antigravity/tools/ag_a09_blender_generate_vehicle_r2.py -- --manifest antigravity/modules/AG-A09/vehicle_r2_cohort1_manifest.json --repo-root . --out-dir $TMPDIR/ag_a09_cohort1_out`, validates receipt (`failures=0`), runs `ag_a09_vehicle_geometry_audit.py` on output GLBs, and inspects visual silhouettes before expanding to Cohort 2.
+- **Next agent:** P0 #3 **AG-A08** moving flora/fauna derivative package or P0 #6 **AG-A11** build-card mapping for Batch 1.
