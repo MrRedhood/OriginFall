@@ -21,6 +21,8 @@ func count(c:Dictionary)->int:
 func digest(texture:Texture2D)->String:
 	return texture.get_image().get_data().hex_encode().sha256_text() if texture!=null else ""
 func run()->void:
+	var compact:bool="--compact" in OS.get_cmdline_user_args()
+	ProjectSettings.set_setting("application/config/v1_content_tier","v1" if compact else "legacy")
 	var w:=World.new();var s:=Session.new()
 	if not check(w.configure_virtual(20261230) and s.configure(w),"Actual developer authority"):quit(1);return
 	var ctx_point:Array=[]
@@ -34,7 +36,7 @@ func run()->void:
 	var num:=0
 	for d in s.construction.definitions():
 		if Playability.building(d,s.catalog,s.construction).status!=Playability.PLAYABLE:continue
-		if Art.picture(d.id)!=null:num+=1
+		if (Art.v1_picture(d.id) if compact else Art.picture(d.id))!=null:num+=1
 	var before:=Art.browse_cache_counts()
 	check(num>800 and count(before)>Art.BROWSE_CACHE_TRIM_THRESHOLD,"Actual wide browse warms four owner caches")
 	check(before.houses<=32 and before.industry<=48 and before.recipes<=24,"Original per-provider limits preserved")
@@ -42,6 +44,7 @@ func run()->void:
 	var desk:=Desk.new();p.add_child(desk)
 	if not check(desk.bind(s.construction,s.production,func():return s.context(ctx_point[0],ctx_point[1])),"Actual read-only presentation owner"):quit(1);return
 	var view:=Menu.new();view.configure(p,desk);desk.catalog=view
+	if compact and not check(view.set_v1_mode(true),"Actual compact V1 card roster"):quit(1);return
 	view.open();await process_frame
 	check(view.visible and view._valid_owner(),"Actual opened authoritative menu")
 	before=Art.browse_cache_counts()
@@ -64,9 +67,9 @@ func run()->void:
 	check(digest(held)==pixels and not pixels.is_empty(),"Other existing texture references retain valid previously drawn pixels")
 	check(Housing.mesh(house_id)==mesh and Housing.cache_stats().meshes==mesh_count,"Placed mesh cache unaffected")
 	check(Art.trim_cold_browse_cache()==0,"Warm subset is stable, repeated trim no work")
-	var rebuilt:=Art.picture(house_id)
+	var rebuilt:=Art.v1_picture(house_id) if compact else Art.picture(house_id)
 	check(rebuilt!=null and digest(rebuilt)==pixels and rebuilt!=held,"Reopened cold card regenerates exact original pixels")
 	check(Housing._pictures.size()<=32 and Housing._picture_lru.size()==Housing._pictures.size(),"Reopened LRU consistent and bounded")
 	check(JSON.stringify([s.construction.snapshot(),s.production.snapshot(),s.research.snapshot()],"",true,true)==owner_before,"UI texture lifetime changes no game owner")
-	print("BUILD_BROWSE_CACHE_QA checks=",checks," failures=",failures," cards=",num," cached_before=",count(before)," cached_after=",count(after)," released_nominal_rgba_bytes=",65536*(count(before)-count(after)))
+	print("BUILD_BROWSE_CACHE_QA checks=",checks," failures=",failures," compact=",compact," cards=",num," cached_before=",count(before)," cached_after=",count(after)," released_nominal_rgba_bytes=",65536*(count(before)-count(after)))
 	p.queue_free();await process_frame;quit(1 if failures else 0)
