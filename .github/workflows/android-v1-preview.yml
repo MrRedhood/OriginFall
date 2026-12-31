@@ -71,6 +71,7 @@ jobs:
             /world_generation/tests/fixtures/production_catalog_843.json
             /world_generation/tests/fixtures/production_catalog_846.json
             /world_generation/tests/fixtures/production_catalog_848.json
+            /world_generation/tests/fixtures/production_catalog_850.json
             /world_generation/tests/fixtures/village_meeting_pre_activation.json
             /world_generation/tests/fixtures/village_latrine_pre_activation.json
             /world_generation/tests/fixtures/winnowing_yard_pre_activation.json
@@ -105,6 +106,7 @@ jobs:
           test "$(git hash-object world_generation/tests/fixtures/production_catalog_842.json)" = 041cf385d2486e5d4a34764a371b4d36016c3232
           test "$(git hash-object world_generation/tests/fixtures/production_catalog_843.json)" = f7eca5dbac5a455027238b10cbf59203d0feb9a3
           test "$(git hash-object world_generation/tests/fixtures/production_catalog_848.json)" = 60e3d2dba15cd6eb8d7f8a4971214f7354bf5a3e
+          test "$(git hash-object world_generation/tests/fixtures/production_catalog_850.json)" = 2089326f32768a458a7d42180298ecb968a49248
           test "$(git hash-object world_generation/tests/fixtures/production_catalog_846.json)" = 088c785efe991000281bc985ee661836d9b3f1a8
           test "$(git hash-object world_generation/tests/fixtures/village_meeting_pre_activation.json)" = ea4aca385a9b77596f8348d4f5a18ac27ff0414d
           test "$(git hash-object world_generation/tests/fixtures/village_latrine_pre_activation.json)" = 1853fed9363e4a1a52a59f0354247604af319ebe
