@@ -1,0 +1,16 @@
+# Compact live recipe guide selection — tested candidate
+
+Base 332718b556f7c56aeeb6cd1c5b6eaca839514f01, corresponding pending published6a11714. Narrow recipe_book_panel.gd UI projection fix only; no new toolbar, stock, recipe, source route, unlock, workplace or production capability.
+
+Reproduced exact baseline with actual two paid operational Communal Fire Hearths and two actual reed_thatch_handbundle input shortages on 640×320 root. The final 53-check scenario had 15 failures pre-fix: selected second workplace BUILD-00000002 and shortage common_reed_fiber were reset to first BUILD-00000001/common_reed_culm by periodic refresh. Physical press→refresh→release dispatched wrong IDs. Invalidated prior selections and a different actual owner reusing IDs could dispatch stale first choice.
+
+Preserve exact choice metadata by ID, not item index/label. Reuse unchanged picker contents and open popup; preserve current rich detail and outer scroll. Changed display text keeps both scroll positions. If selected shortage or operational station disappears, clear selection, disable navigation and display visible "Choose shortage"/"Choose workplace". Retain invalidation even if options disappear and later reappear. Revalidate exact live current shortage or workstation at dispatch (including before periodic refresh); reject hidden/stale action and actual owner changes even if same instance ID. Keep normal initial first choice for newly selected recipe and pre-existing read-only recipe→Nearby shortcut, including explicit no-direct-source warnings. Resource-mode restrictions unchanged.
+
+Final actual Godot4.8 isolated tests:
+- game/tests/verify_recipe_guide_refresh.gd RECIPE_GUIDE_REFRESH_QA checks=53 failures=0; exact physical center dispatch chosen second BUILD-00000002/common_reed_fiber during refresh, then only explicitly selected first remaining real station/other shortage; unchanged popup, changed stock detail, rich detail369 and outer400 scroll, vanished and returning options, reused instance IDs and unchanged stock/owner snapshots on guide reads.
+- game/tests/verify_city_resource_supply_coverage.gd CITY_RESOURCE_SUPPLY_QA checks=281 failures=0.
+- game/tests/verify_recipe_workflow.gd RECIPE WORKFLOW: 1750 checks, 0 failures (actual full scene resource workflow).
+- tests/verify_recipe_dependency_guide.gd RECIPE_DEPENDENCY_GUIDE checks=138 failures=0 cache=3 (actual compact/wide scene).
+- Separate read-only exact layout probe in actual full compact HUD RECIPE_GUIDE_COMPACT_LAYOUT_PROBE checks=11 failures=0: 640×320, bottom scroll908 (max1200 minus page292), actual browser physical rect (432.8,145.6,198.4,116.8), rendered station button rect (521.6,214.4,106.4,48.00002) entirely within screen and browser. The standalone fixture has an extra four pixels at bottom due standalone min-size, but full HUD is fully bounded. No unrelated padding/fullscreen modification.
+
+Patch SHA256 7ec49d1d2f98f645f09d997cb8d95eb642ae01c9c292abd015e246c2a01b2328. New test runner marker RECIPE_GUIDE_REFRESH_QA to register on integration. No root or remote refs modified by worker. Evidence logs final-baseline-reproduction.log, fixed3.log, final-supply.log, final-workflow.log, final-dependency.log, layout-probe.log.

@@ -331,6 +331,7 @@ CORE = {
     "game/tests/verify_long_calendar.gd": ('"simulated_days":365', 600),
     "game/tests/verify_originai_calendar_chronology.gd": ("DISTRICT_CALENDAR_FIX ", 240),
     "game/tests/verify_recipe_workflow.gd": ("RECIPE WORKFLOW:", 300),
+    "game/tests/verify_recipe_guide_refresh.gd": ("RECIPE_GUIDE_REFRESH_QA checks=53 failures=0", 240),
     "game/tests/verify_season_growth.gd": ("SEASON_QA ", 240),
     "game/tests/verify_solar.gd": ("SOLAR QA ", 60),
     "game/tests/verify_weather_visual.gd": ("WEATHER VISUAL ", 240),

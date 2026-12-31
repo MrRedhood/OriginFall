@@ -52,6 +52,8 @@ var gather_choices:OptionButton
 var gather_button:Button
 var station_choices:OptionButton
 var station_button:Button
+var _gather_reselect:=false
+var _station_reselect:=false
 signal gathering_requested(resource_id:String)
 signal recipe_workshop_requested(instance_id:String,recipe_id:String)
 signal layout_requested
@@ -239,15 +241,14 @@ func _ready()->void:
 	_asset_link_row.hide()
 	var actions:=HBoxContainer.new();col.add_child(actions)
 	gather_choices=OptionButton.new();gather_choices.fit_to_longest_item=false;gather_choices.clip_text=true;gather_choices.size_flags_horizontal=Control.SIZE_EXPAND_FILL;actions.add_child(gather_choices)
-	gather_button=Button.new();gather_button.text="Find nearby";gather_button.custom_minimum_size=Vector2(0,44);actions.add_child(gather_button);gather_button.pressed.connect(func():
-		if gather_choices.selected<0:return
-		var id:=str(gather_choices.get_selected_metadata())
-		if mode.selected==0 and not _resource_supply(id).get("can_search_nearby",false):return
-		gathering_requested.emit(id))
+	gather_button=Button.new();gather_button.text="Find nearby";gather_button.custom_minimum_size=Vector2(0,44);actions.add_child(gather_button);gather_button.pressed.connect(_request_gathering)
+	gather_choices.item_selected.connect(func(_i):
+		_gather_reselect=false;gather_button.disabled=_picker_id(gather_choices).is_empty())
 	var stations:=HBoxContainer.new();col.add_child(stations)
 	station_choices=OptionButton.new();station_choices.fit_to_longest_item=false;station_choices.clip_text=true;station_choices.size_flags_horizontal=Control.SIZE_EXPAND_FILL;stations.add_child(station_choices)
-	station_button=Button.new();station_button.text="Open workplace";station_button.custom_minimum_size=Vector2(0,44);stations.add_child(station_button);station_button.pressed.connect(func():
-		if station_choices.selected>=0 and not selected_id.is_empty():recipe_workshop_requested.emit(str(station_choices.get_selected_metadata()),selected_id))
+	station_button=Button.new();station_button.text="Open workplace";station_button.custom_minimum_size=Vector2(0,44);stations.add_child(station_button);station_button.pressed.connect(_request_workplace)
+	station_choices.item_selected.connect(func(_i):
+		_station_reselect=false;station_button.disabled=_picker_id(station_choices).is_empty())
 	dependency=DependencyPanel.new();wrapper.add_child(dependency)
 	dependency.configure(_dependency_context,_open_dependency_reference,func(id:String):gathering_requested.emit(id))
 	dependency.model.bind(catalog,asset_catalog,visuals);dependency.model.bind_workshop(construction_catalog,_production)
@@ -547,6 +548,13 @@ func find_asset_reference(query:String)->int:
 
 
 func bind_workshop(authority,production,context:Callable)->void:
+	# Instance IDs are scoped to the construction authority. A new owner can
+	# reuse the same ID, so an old deliberate selection must not carry over.
+	if ready_ui and mode.selected==1 and not selected_id.is_empty() and (construction_catalog!=authority or _production!=production):
+		_gather_reselect=_gather_reselect or not _picker_id(gather_choices).is_empty()
+		_station_reselect=_station_reselect or not _picker_id(station_choices).is_empty()
+		gather_choices.select(-1);station_choices.select(-1)
+		gather_button.disabled=true;station_button.disabled=true
 	construction_catalog=authority;_production=production;_context=context
 	if is_instance_valid(dependency):dependency.model.bind_workshop(authority,production)
 	if ready_ui and visible and mode.selected==3:_filter()
@@ -558,7 +566,17 @@ func refresh_live_readiness()->void:
 	if is_instance_valid(dependency) and dependency.visible:
 		dependency.refresh_live();return
 	if ready_ui and visible and not selected_id.is_empty():
-		if mode.selected==1:detail.text=_recipe_details(catalog.recipe(selected_id))+"\n\n"+_live_recipe(catalog.recipe(selected_id))
+		if mode.selected==1:
+			var recipe:Dictionary=catalog.recipe(selected_id)
+			var scroll:float=detail.get_v_scroll_bar().value
+			var outer:int=browser_scroll.scroll_vertical
+			var text:=_recipe_details(recipe)+"\n\n"+_live_recipe(recipe,true)
+			# Replacing unchanged rich text resets selection/scroll on some
+			# render frames. Keep the actual widget and current scroll intact.
+			if detail.text!=text:
+				detail.text=text
+				detail.get_v_scroll_bar().value=scroll
+			browser_scroll.scroll_vertical=outer
 		elif mode.selected==0:
 			var scroll:float=detail.get_v_scroll_bar().value
 			var link:Variant=_asset_resource_picker.get_selected_metadata() if _asset_resource_picker.selected>=0 else null
@@ -569,20 +587,80 @@ func refresh_live_readiness()->void:
 
 func _clear_actions()->void:
 	if gather_choices==null:return
-	gather_choices.clear();gather_button.get_parent().hide()
-	station_choices.clear();station_button.get_parent().hide()
+	_gather_reselect=false;_station_reselect=false
+	gather_choices.clear();gather_button.disabled=true;gather_button.get_parent().hide()
+	station_choices.clear();station_button.disabled=true;station_button.get_parent().hide()
 	if is_instance_valid(_asset_link_row):_asset_link_row.hide()
+
+func _picker_id(picker:OptionButton)->String:
+	if picker.selected<0 or picker.selected>=picker.item_count:return ""
+	var id:Variant=picker.get_selected_metadata()
+	return str(id) if id is String else ""
+
+# Preserve exact metadata, never index or label. If a deliberately chosen
+# route disappears, no new route is selected until the player chooses one.
+# Unchanged lists are not rebuilt (including an open popup or pending tap).
+func _sync_recipe_picker(picker:OptionButton,button:Button,rows:Array[Dictionary],reselect:bool,preserve:bool)->bool:
+	var previous:=_picker_id(picker) if preserve else ""
+	var chosen:=-1
+	var unchanged:=picker.item_count==rows.size()
+	for i in rows.size():
+		if rows[i].id==previous:chosen=i
+		if unchanged and (picker.get_item_metadata(i)!=rows[i].id or picker.get_item_text(i)!=rows[i].label):unchanged=false
+	if preserve and not previous.is_empty() and chosen<0:reselect=true
+	if not unchanged:
+		# A changed option list invalidates pending popup input; explicit
+		# re-open is safe and the still-valid selected ID is kept.
+		if picker.get_popup().visible:picker.get_popup().hide()
+		picker.clear()
+		for row in rows:
+			picker.add_item(row.label);picker.set_item_metadata(picker.item_count-1,row.id)
+	if chosen<0 and not reselect and not rows.is_empty():chosen=0
+	if picker.selected!=chosen:picker.select(chosen)
+	if chosen<0 and reselect and not rows.is_empty():picker.text="Choose shortage" if picker==gather_choices else "Choose workplace"
+	picker.tooltip_text="Choose a current option" if reselect else ""
+	button.disabled=chosen<0
+	button.get_parent().visible=not rows.is_empty()
+	return reselect
+
+func _recipe_live_readiness(recipe_id:String)->Dictionary:
+	var context:Dictionary=_context.call() if _context.is_valid() else {}
+	return _workflow.readiness(recipe_id,construction_catalog,_production,context)
+
+func _request_gathering()->void:
+	var id:=_picker_id(gather_choices)
+	if not is_visible_in_tree() or gather_button.disabled or id.is_empty():return
+	if mode.selected==0:
+		if id!=selected_id or not _resource_supply(id).get("can_search_nearby",false):return
+	elif mode.selected==1:
+		var live:=_recipe_live_readiness(selected_id)
+		if not live.get("known",false) or not live.get("shortages",{}).has(id):
+			refresh_live_readiness();return
+	else:return
+	gathering_requested.emit(id)
+
+func _request_workplace()->void:
+	var id:=_picker_id(station_choices)
+	if not is_visible_in_tree() or mode.selected!=1 or station_button.disabled or id.is_empty() or selected_id.is_empty():return
+	var live:=_recipe_live_readiness(selected_id)
+	if not live.get("known",false) or not live.get("instances",[]).any(func(row):return row.id==id):
+		refresh_live_readiness();return
+	recipe_workshop_requested.emit(id,selected_id)
 
 func _add_gather_choice(id:String)->void:
 	gather_choices.add_item(catalog.resource_name(id))
 	gather_choices.set_item_metadata(gather_choices.item_count-1,id)
-	gather_choices.select(0);gather_button.get_parent().show()
+	gather_choices.select(0);gather_button.disabled=false;gather_button.get_parent().show()
 
-func _live_recipe(recipe:Dictionary)->String:
-	_clear_actions()
+func _live_recipe(recipe:Dictionary,preserve:bool=false)->String:
 	var context:Dictionary=_context.call() if _context.is_valid() else {}
 	var live:Dictionary=_workflow.readiness(str(recipe.get("id","")),construction_catalog,_production,context)
-	if not live.get("known",false):return "Live readiness not available; reference only."
+	var shortages:Array[Dictionary]=[]
+	var workplaces:Array[Dictionary]=[]
+	if not live.get("known",false):
+		_gather_reselect=_sync_recipe_picker(gather_choices,gather_button,shortages,_gather_reselect,preserve)
+		_station_reselect=_sync_recipe_picker(station_choices,station_button,workplaces,_station_reselect,preserve)
+		return "Live readiness not available; reference only."
 	var lines:Array[String]=["Manual workshop stock • Day %s"%str(context.get("day","?"))]
 	for id in live.stock:
 		var stock:Dictionary=live.stock[id]
@@ -590,14 +668,14 @@ func _live_recipe(recipe:Dictionary)->String:
 		if live.shortages.has(id):
 			# Preserve the existing read-only recipe→Nearby shortcut even for
 			# an empty search; make the absence of a direct source explicit.
-			_add_gather_choice(id)
+			shortages.append({"id":id,"label":catalog.resource_name(id)})
 			var supply:=_resource_supply(id)
 			if not supply.get("nearby_discovery",false):lines.append("  No direct Nearby source for this exact stock; open its resource guide for actual routes.")
 	for reason in live.reasons:lines.append("• "+str(reason))
 	for workplace in live.instances:
-		station_choices.add_item(str(workplace.name)+" • "+str(workplace.id))
-		station_choices.set_item_metadata(station_choices.item_count-1,workplace.id)
+		workplaces.append({"id":workplace.id,"label":str(workplace.name)+" • "+str(workplace.id)})
 		lines.append("• %s: %s"%[workplace.id,"Ready to request 1 manual worker" if workplace.ready else "; ".join(workplace.reasons)])
-	if station_choices.item_count>0:station_choices.select(0);station_button.get_parent().show()
+	_gather_reselect=_sync_recipe_picker(gather_choices,gather_button,shortages,_gather_reselect,preserve)
+	_station_reselect=_sync_recipe_picker(station_choices,station_button,workplaces,_station_reselect,preserve)
 	lines.append("Stock is available inventory, excluding reservations. Open the workplace to submit production. Nearby discovery may not contain a matching harvestable source.")
 	return "\n".join(lines)

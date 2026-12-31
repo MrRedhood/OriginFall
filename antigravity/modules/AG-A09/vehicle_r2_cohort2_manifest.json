@@ -1,0 +1,341 @@
+{
+  "cohort": "cohort2_static_civilian_vehicles",
+  "packs": [
+    {
+      "output_filename": "Vehicles_Civilian_Watercraft_004.glb",
+      "pack_rel_path": "assets/runtime/vehicles/Vehicles_Civilian_Watercraft_004.glb",
+      "source_bytes": 1218808,
+      "source_git_blob": "d1a68285f8b69b7b30e77599807b596f59f2f565",
+      "source_sha256": "37ccc62340e57486850f06184a1b009c043c733ac8eb4474090438a465c88ba2",
+      "target_count": 10,
+      "targets": [
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000032",
+          "max_r2_triangles": 200,
+          "r0_triangles": 336,
+          "r1_triangles": 144,
+          "source_mesh": "VEH-000032_R1",
+          "target_mesh": "VEH-000032_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000033",
+          "max_r2_triangles": 200,
+          "r0_triangles": 380,
+          "r1_triangles": 208,
+          "source_mesh": "VEH-000033_R1",
+          "target_mesh": "VEH-000033_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000034",
+          "max_r2_triangles": 200,
+          "r0_triangles": 344,
+          "r1_triangles": 184,
+          "source_mesh": "VEH-000034_R1",
+          "target_mesh": "VEH-000034_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000035",
+          "max_r2_triangles": 200,
+          "r0_triangles": 376,
+          "r1_triangles": 220,
+          "source_mesh": "VEH-000035_R1",
+          "target_mesh": "VEH-000035_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000036",
+          "max_r2_triangles": 200,
+          "r0_triangles": 320,
+          "r1_triangles": 180,
+          "source_mesh": "VEH-000036_R1",
+          "target_mesh": "VEH-000036_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000037",
+          "max_r2_triangles": 200,
+          "r0_triangles": 492,
+          "r1_triangles": 268,
+          "source_mesh": "VEH-000037_R1",
+          "target_mesh": "VEH-000037_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000038",
+          "max_r2_triangles": 200,
+          "r0_triangles": 324,
+          "r1_triangles": 172,
+          "source_mesh": "VEH-000038_R1",
+          "target_mesh": "VEH-000038_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000039",
+          "max_r2_triangles": 200,
+          "r0_triangles": 668,
+          "r1_triangles": 292,
+          "source_mesh": "VEH-000039_R1",
+          "target_mesh": "VEH-000039_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000040",
+          "max_r2_triangles": 200,
+          "r0_triangles": 340,
+          "r1_triangles": 228,
+          "source_mesh": "VEH-000040_R1",
+          "target_mesh": "VEH-000040_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000041",
+          "max_r2_triangles": 200,
+          "r0_triangles": 228,
+          "r1_triangles": 122,
+          "source_mesh": "VEH-000041_R1",
+          "target_mesh": "VEH-000041_R2"
+        }
+      ]
+    },
+    {
+      "output_filename": "Vehicles_Civilian_Transition_005.glb",
+      "pack_rel_path": "assets/runtime/vehicles/Vehicles_Civilian_Transition_005.glb",
+      "source_bytes": 1063452,
+      "source_git_blob": "b9f7f4878af74b027b58f20b7bf03f921eecf125",
+      "source_sha256": "99bcdd909a3984b921a3ab0e86bfc8e71ab2cba879c4c80a6e11c15883ae073c",
+      "target_count": 10,
+      "targets": [
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000042",
+          "max_r2_triangles": 200,
+          "r0_triangles": 258,
+          "r1_triangles": 126,
+          "source_mesh": "VEH-000042_R1",
+          "target_mesh": "VEH-000042_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000043",
+          "max_r2_triangles": 200,
+          "r0_triangles": 416,
+          "r1_triangles": 228,
+          "source_mesh": "VEH-000043_R1",
+          "target_mesh": "VEH-000043_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000044",
+          "max_r2_triangles": 200,
+          "r0_triangles": 396,
+          "r1_triangles": 220,
+          "source_mesh": "VEH-000044_R1",
+          "target_mesh": "VEH-000044_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000045",
+          "max_r2_triangles": 200,
+          "r0_triangles": 386,
+          "r1_triangles": 202,
+          "source_mesh": "VEH-000045_R1",
+          "target_mesh": "VEH-000045_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000046",
+          "max_r2_triangles": 200,
+          "r0_triangles": 470,
+          "r1_triangles": 77,
+          "source_mesh": "VEH-000046_R1",
+          "target_mesh": "VEH-000046_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000049",
+          "max_r2_triangles": 200,
+          "r0_triangles": 286,
+          "r1_triangles": 144,
+          "source_mesh": "VEH-000049_R1",
+          "target_mesh": "VEH-000049_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000050",
+          "max_r2_triangles": 200,
+          "r0_triangles": 200,
+          "r1_triangles": 76,
+          "source_mesh": "VEH-000050_R1",
+          "target_mesh": "VEH-000050_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000052",
+          "max_r2_triangles": 200,
+          "r0_triangles": 308,
+          "r1_triangles": 152,
+          "source_mesh": "VEH-000052_R1",
+          "target_mesh": "VEH-000052_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000053",
+          "max_r2_triangles": 200,
+          "r0_triangles": 880,
+          "r1_triangles": 286,
+          "source_mesh": "VEH-000053_R1",
+          "target_mesh": "VEH-000053_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000054",
+          "max_r2_triangles": 200,
+          "r0_triangles": 760,
+          "r1_triangles": 236,
+          "source_mesh": "VEH-000054_R1",
+          "target_mesh": "VEH-000054_R2"
+        }
+      ]
+    },
+    {
+      "output_filename": "Vehicles_Civilian_Road_006.glb",
+      "pack_rel_path": "assets/runtime/vehicles/Vehicles_Civilian_Road_006.glb",
+      "source_bytes": 1395420,
+      "source_git_blob": "ce5f2ae4770937535d164ad66c869409a2c90a09",
+      "source_sha256": "a35c18a72e5d341dbb6922805e64354bace568ebcf3db7c70855b56938bda9a3",
+      "target_count": 10,
+      "targets": [
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000055",
+          "max_r2_triangles": 200,
+          "r0_triangles": 698,
+          "r1_triangles": 258,
+          "source_mesh": "VEH-000055_R1",
+          "target_mesh": "VEH-000055_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000056",
+          "max_r2_triangles": 200,
+          "r0_triangles": 690,
+          "r1_triangles": 270,
+          "source_mesh": "VEH-000056_R1",
+          "target_mesh": "VEH-000056_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000057",
+          "max_r2_triangles": 200,
+          "r0_triangles": 484,
+          "r1_triangles": 264,
+          "source_mesh": "VEH-000057_R1",
+          "target_mesh": "VEH-000057_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000058",
+          "max_r2_triangles": 200,
+          "r0_triangles": 412,
+          "r1_triangles": 206,
+          "source_mesh": "VEH-000058_R1",
+          "target_mesh": "VEH-000058_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000059",
+          "max_r2_triangles": 200,
+          "r0_triangles": 688,
+          "r1_triangles": 276,
+          "source_mesh": "VEH-000059_R1",
+          "target_mesh": "VEH-000059_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000060",
+          "max_r2_triangles": 200,
+          "r0_triangles": 684,
+          "r1_triangles": 272,
+          "source_mesh": "VEH-000060_R1",
+          "target_mesh": "VEH-000060_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000061",
+          "max_r2_triangles": 200,
+          "r0_triangles": 696,
+          "r1_triangles": 284,
+          "source_mesh": "VEH-000061_R1",
+          "target_mesh": "VEH-000061_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000062",
+          "max_r2_triangles": 200,
+          "r0_triangles": 688,
+          "r1_triangles": 276,
+          "source_mesh": "VEH-000062_R1",
+          "target_mesh": "VEH-000062_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000063",
+          "max_r2_triangles": 200,
+          "r0_triangles": 670,
+          "r1_triangles": 256,
+          "source_mesh": "VEH-000063_R1",
+          "target_mesh": "VEH-000063_R2"
+        },
+        {
+          "action": "create_r2_from_r1",
+          "current_r2_triangles": null,
+          "id": "VEH-000064",
+          "max_r2_triangles": 200,
+          "r0_triangles": 682,
+          "r1_triangles": 260,
+          "source_mesh": "VEH-000064_R1",
+          "target_mesh": "VEH-000064_R2"
+        }
+      ]
+    }
+  ],
+  "r2_budget": 200,
+  "schema": 1,
+  "source_tree": "332718b",
+  "task_id": "AG-A09-COHORT2-PIPELINE",
+  "total_packs": 3,
+  "total_targets": 30
+}
