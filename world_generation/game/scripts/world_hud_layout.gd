@@ -448,7 +448,7 @@ func _describe_research()->void:
 func configure_city_workforce(provider:Callable)->void:
 	_workforce_provider=provider
 	_workforce_button=Button.new();_workforce_button.name="SettlementWorkforce";_workforce_button.text="Workers";_workforce_button.tooltip_text="Citizen jobs and workforce statistics"
-	_city_button(_workforce_button,null,false);_city_dock_row.add_child(_workforce_button);_city_dock_row.move_child(_workforce_button,mini(3,_city_dock_row.get_child_count()-1))
+	_city_button(_workforce_button,Art.icon("People"),false);_city_dock_row.add_child(_workforce_button);_city_dock_row.move_child(_workforce_button,mini(3,_city_dock_row.get_child_count()-1))
 	_workforce_button.pressed.connect(_open_workforce)
 	var view:=_new_modal("Citizen professions","SettlementWorkforceDialog")
 	_workforce_dialog=view.overlay
@@ -514,7 +514,7 @@ func _refresh_workforce()->void:
 func configure_city_finance(provider:Callable,dispatch:Callable)->void:
 	_finance_provider=provider;_finance_dispatch=dispatch
 	_finance_button=Button.new();_finance_button.name="OriginCoinFinance";_finance_button.text="OriginCoin";_finance_button.tooltip_text="Public OriginCoin and tax policy"
-	_city_button(_finance_button,null,false);_city_dock_row.add_child(_finance_button);_city_dock_row.move_child(_finance_button,mini(2,_city_dock_row.get_child_count()-1))
+	_city_button(_finance_button,Art.icon("Finance"),false);_city_dock_row.add_child(_finance_button);_city_dock_row.move_child(_finance_button,mini(2,_city_dock_row.get_child_count()-1))
 	_finance_button.pressed.connect(_open_finance)
 	var view:=_new_modal("OriginCoin and tax policy","OriginCoinFinanceDialog")
 	_finance_dialog=view.overlay
@@ -559,9 +559,9 @@ func configure_city_planning(open_panel:Callable)->void:
 	if not _city_mode or not open_panel.is_valid() or is_instance_valid(_planning_button):return
 	_planning_button=Button.new()
 	_planning_button.name="CityPlanning"
-	_planning_button.text="Plan"
-	_planning_button.tooltip_text="Blueprints, district layout and service coverage"
-	_city_button(_planning_button,null,false)
+	_planning_button.text="District plan"
+	_planning_button.tooltip_text="Copy and rotate existing district blueprints; review construction costs and local service coverage."
+	_city_button(_planning_button,Art.icon("District"),false)
 	_city_dock_row.add_child(_planning_button)
 	_city_dock_row.move_child(_planning_button,mini(4,_city_dock_row.get_child_count()-1))
 	_planning_button.pressed.connect(open_panel)

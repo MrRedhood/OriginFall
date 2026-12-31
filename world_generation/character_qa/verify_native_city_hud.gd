@@ -73,11 +73,18 @@ func run()->void:
 
 	for screen in [Vector2i(640,320),Vector2i(720,480),Vector2i(960,600),Vector2i(1280,720),Vector2i(1600,720),Vector2i(2400,1080)]:
 		root.size=screen;await frames(10)
-		ck(in_bounds(hud) and hud.size.y<=185,"Bounded native bands in physical screen "+str(screen))
+		var actual_height:=hud.size.y*Geometry.window_from_local(hud).y.length()
+		# Preserve the previous 185-logical-unit budget expressed in physical
+		# pixels at the old 1.0 stretch factor, independent of canvas density.
+		var previous_scale:=minf(float(screen.x)/960.0,float(screen.y)/600.0)
+		ck(in_bounds(hud) and actual_height<=185.0*previous_scale+1.0,"Bounded native bands in physical screen "+str(screen))
 		ck(not hud.get_global_rect().intersects(scene.management_panel.panel.get_global_rect()),"No drawer overlap "+str(screen))
-		ck(hud.size.y<=root.get_visible_rect().size.y*0.34,"At least two-thirds height free after HUD "+str(screen))
+		ck(actual_height<=float(screen.y)*0.34,"At least two-thirds height free after HUD "+str(screen))
 		var touch_controls:Array[Control]=[scene._time_toggle,scene._advance,scene._time_speed,scene._inspect,scene._hud_map,scene._save,by_caption(scene,"Load"),by_caption(scene,"Overview"),by_caption(scene,"Menu"),hud.details_button]
-		for c in touch_controls:ck(c.is_visible_in_tree() and in_bounds(c) and c.size.y>=48,"Visible physical touch target "+str(c.name)+" "+str(screen))
+		for c in touch_controls:
+			var physical:=Geometry.window_from_local(c)
+			ck(c.is_visible_in_tree() and in_bounds(c) and c.size.y*physical.y.length()>=47.5 and c.size.x*physical.x.length()>=47.5,"Visible physical touch target "+str(c.name)+" "+str(screen))
+		print("NATIVE_HUD_PHYSICAL ",screen," height_px=",actual_height," logical=",hud.size)
 		for i in touch_controls.size():
 			for j in range(i+1,touch_controls.size()):
 				ck(not touch_controls[i].get_global_rect().intersects(touch_controls[j].get_global_rect()),"Controls never overlap")

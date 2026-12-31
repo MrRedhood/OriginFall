@@ -3,7 +3,7 @@ extends PanelContainer
 ## receipts; this Control cannot step, gather, build or change native state.
 const UI=preload("res://game/ui/workbench_theme.gd")
 const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
-const GOLD:=Color("#e4c38d")
+const HEADER_INK:=UI.CITY_INK
 const TOUCH:=48.0
 const ICON_PATHS:={
 	"play":"<path d='M7 4l12 8-12 8z' fill='currentColor' stroke='none'/>",
@@ -40,29 +40,32 @@ var _queued:=false
 var _last_active:=false
 var _root:Control
 var _touch_controls:Array[Control]=[]
+var _base_widths:Dictionary={}
 
 func configure(parent:Control)->void:
 	_root=parent;name="NativeCityHUD"
 	parent.add_child(self)
 	set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	add_theme_stylebox_override("panel",UI.box(Color("#15292b"),Color("#648a7c"),10,8,5))
+	theme=UI.create_city()
+	add_theme_stylebox_override("panel",UI.city_panel(8,5))
 	var col:=VBoxContainer.new();col.add_theme_constant_override("separation",4);add_child(col)
 	_header=HBoxContainer.new();_header.add_theme_constant_override("separation",8);col.add_child(_header)
-	title_label=Label.new();title_label.text="ORIGINFALL";title_label.add_theme_font_size_override("font_size",20);title_label.add_theme_color_override("font_color",GOLD);_header.add_child(title_label)
-	day_label=_compact_label(_header,UI.INK);day_label.name="NativeDaySummary";day_label.text="Local settlement  ·  No world"
-	details_button=button(_header,"Details",_open_details,"info");details_button.name="NativeHUDDetails"
+	title_label=Label.new();title_label.text="ORIGINFALL";title_label.add_theme_font_size_override("font_size",20);title_label.add_theme_color_override("font_color",HEADER_INK);_header.add_child(title_label)
+	day_label=_compact_label(_header,UI.CITY_INK);day_label.name="NativeDaySummary";day_label.text="Local settlement  ·  No world"
 	_flow=HFlowContainer.new();_flow.name="NativeHUDControlGroups";_flow.add_theme_constant_override("h_separation",10);_flow.add_theme_constant_override("v_separation",4);col.add_child(_flow)
 	setup_group=_group("NativeWorldSetup")
 	time_group=_group("NativeTimeControls")
 	view_group=_group("NativeViewControls")
 	file_group=_group("NativeCheckpointControls")
+	# Share the existing controls row, not a second full-height tap band.
+	details_button=button(_flow,"Details",_open_details,"info");details_button.name="NativeHUDDetails"
 	view_group.hide()
 	var summary:=HBoxContainer.new();summary.add_theme_constant_override("separation",8);col.add_child(summary)
-	stock_label=_compact_label(summary,GOLD);stock_label.name="NativeSelectedCampStocks";stock_label.size_flags_stretch_ratio=1.4;stock_label.text="No selected camp"
-	event_label=_compact_label(summary,UI.MUTED);event_label.name="NativeLatestStatus";event_label.text="Ready"
+	stock_label=_compact_label(summary,HEADER_INK);stock_label.name="NativeSelectedCampStocks";stock_label.size_flags_stretch_ratio=1.4;stock_label.text="No selected camp"
+	event_label=_compact_label(summary,UI.CITY_MUTED);event_label.name="NativeLatestStatus";event_label.text="Ready"
 	details_dialog=AcceptDialog.new();details_dialog.title="Settlement status";details_dialog.ok_button_text="Close"
 	parent.add_child(details_dialog)
-	details_dialog.theme=UI.create(false,1.0)
+	details_dialog.theme=UI.create_city()
 	details_dialog.get_ok_button().hide() # explicit world-theme touch target below
 	var dialog_column:=VBoxContainer.new();dialog_column.add_theme_constant_override("separation",8);details_dialog.add_child(dialog_column)
 	var info:=ScrollContainer.new();info.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;info.custom_minimum_size=Vector2(350,200);info.size_flags_vertical=Control.SIZE_EXPAND_FILL;dialog_column.add_child(info)
@@ -94,7 +97,7 @@ func _compact_label(parent:Control,color:Color)->Label:
 
 func _section(parent:Control,caption:String)->void:
 	var heading:=Label.new();heading.text=caption;heading.add_theme_font_size_override("font_size",18)
-	heading.add_theme_color_override("font_color",UI.TEAL);parent.add_child(heading)
+	heading.add_theme_color_override("font_color",UI.CITY_INK);parent.add_child(heading)
 
 func _long_label(parent:Control)->Label:
 	var l:=Label.new();l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;l.size_flags_horizontal=Control.SIZE_EXPAND_FILL
@@ -103,7 +106,7 @@ func _long_label(parent:Control)->Label:
 func icon(key:String)->Texture2D:
 	if not ICON_PATHS.has(key):return null
 	if not _icons.has(key):
-		var svg:String="<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' color='#d5e8df' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'>"+ICON_PATHS[key]+"</svg>"
+		var svg:String="<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' color='#254647' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'>"+ICON_PATHS[key]+"</svg>"
 		var image:=Image.new()
 		if image.load_svg_from_string(svg)==OK:_icons[key]=ImageTexture.create_from_image(image)
 	return _icons.get(key)
@@ -136,9 +139,26 @@ func _layout()->void:
 	var safe:=Geometry.safe_edges(_root,Vector4(6,4,6,4))
 	offset_left=safe.x;offset_right=-safe.z;offset_top=safe.y
 	var height:=_touch_height()
+	var scale:=maxf(.15,Geometry.window_from_local(self).y.length())
+	# Keep buttons physically tappable and small labels legible after the
+	# density change. Preserve requested widths (seed, speed, etc.) across
+	# viewport resizes instead of retaining the largest previous width.
 	for control in _touch_controls:
-		if is_instance_valid(control) and not is_equal_approx(control.custom_minimum_size.y,height):
-			control.custom_minimum_size.y=height
+		if not is_instance_valid(control):continue
+		if not _base_widths.has(control):_base_widths[control]=control.custom_minimum_size.x
+		var wanted:=Vector2(maxf(float(_base_widths[control]),height),height)
+		if control.custom_minimum_size!=wanted:control.custom_minimum_size=wanted
+		if control is BaseButton or control is LineEdit:
+			var font:=clampi(roundi(11.0/scale),16,28)
+			if control.get_theme_font_size("font_size")!=font:control.add_theme_font_size_override("font_size",font)
+		if control is Button:
+			var icon_width:=clampi(roundi(12.0/scale),18,30)
+			if control.get_theme_constant("icon_max_width")!=icon_width:control.add_theme_constant_override("icon_max_width",icon_width)
+	for label in [day_label,stock_label,event_label]:
+		var font:=clampi(roundi(10.0/scale),14,25)
+		if label.get_theme_font_size("font_size")!=font:label.add_theme_font_size_override("font_size",font)
+	var title_font:=clampi(roundi(13.0/scale),20,33)
+	if title_label.get_theme_font_size("font_size")!=title_font:title_label.add_theme_font_size_override("font_size",title_font)
 	# HFlow's combined minimum height follows its actual packed rows.
 	# Always allow the header to contract after the startup seed field hides.
 	offset_bottom=offset_top+get_combined_minimum_size().y

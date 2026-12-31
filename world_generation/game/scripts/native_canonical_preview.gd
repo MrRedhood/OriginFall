@@ -213,7 +213,7 @@ func _build_ui()->void:
 	_seed=LineEdit.new();_seed.text="20261227";_seed.placeholder_text="World seed";_seed.custom_minimum_size.x=120;setup.add_child(_seed);city_hud.register_touch(_seed)
 	_new_founders=city_hud.button(setup,"New founders",func():start_world(_seed.text,true));_new_founders.name="NativeNewFounders"
 	_new_founders.tooltip_text="Start five founders with voluntary settlement and camp-reserve planning enabled. Disable either in Settlement policies."
-	UITheme.apply_primary(_new_founders)
+	_new_founders.add_theme_stylebox_override("normal",UITheme.box(Color("#c5ddce"),UITheme.CITY_BORDER,9,8,5))
 	var time_row:HBoxContainer=city_hud.time_group
 	_time_toggle=city_hud.button(time_row,"Play",_toggle_native_time,"play");_time_toggle.name="NativeTimeToggle";_time_toggle.custom_minimum_size.x=82
 	_advance=city_hud.button(time_row,"+1 day",func():advance_day(),"step");_advance.name="NativeAdvanceDay";_advance.custom_minimum_size.x=112

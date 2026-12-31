@@ -13,6 +13,8 @@ const PAPER=Color("#fff7de")
 const SEA=Color("#23615e")
 const GOLD=Color("#f8c56d")
 const ICONS={
+	"Finance":"M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20 M12 4a8 8 0 1 0 0 16 8 8 0 1 0 0-16 M9 7h6v2h-4v2h3l2 2v3l-2 2H9v-2h5v-2h-3l-2-2z",
+	"District":"M2 2h9v9H2z M13 2h9v9h-9z M2 13h9v9H2z M14 14h7v7h-7z M16 15v2h-2v2h2v2h2v-2h2v-2h-2v-2z",
 	"All":"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
 	"Homes":"M2 11L12 3l10 8-2 2-1-1v9h-5v-7h-4v7H5v-9l-1 1z",
 	"Food":"M11 22V12Q3 12 3 5Q10 5 11 10V7Q8 4 12 1Q16 4 13 7V10Q14 5 21 5Q21 12 13 12V15Q15 11 21 12Q20 19 13 18V22z M10 18Q4 19 3 12Q10 12 10 18",

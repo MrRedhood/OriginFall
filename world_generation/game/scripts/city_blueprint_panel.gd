@@ -56,7 +56,7 @@ func _build()->void:
 	var tabs:=TabContainer.new();tabs.name="PlanningTabs";tabs.size_flags_vertical=Control.SIZE_EXPAND_FILL;frame.add_child(tabs)
 	var blue_scroll:=ScrollContainer.new();blue_scroll.name="Copy & paste";blue_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;tabs.add_child(blue_scroll)
 	var blue:=VBoxContainer.new();blue.size_flags_horizontal=Control.SIZE_EXPAND_FILL;blue_scroll.add_child(blue)
-	_label(blue,"Move camera to first and opposite district corners; copy 1–24 full tile footprints. Then move to the destination center. Pause the calendar if needed to review.")
+	_label(blue,"Copy up to 24 existing building footprints: set two corners, move the camera to a new location, rotate and review. Citizens build approved plans normally using real materials and labor. Pause the calendar to review if needed.")
 	_copy_first=_button(blue,"Set first corner","PlanningFirst",_capture_first)
 	_copy_second=_button(blue,"Copy to opposite corner","PlanningCopy",_capture_second)
 	_rotate=_button(blue,"Rotate: 0°","PlanningRotate",_change_rotation)

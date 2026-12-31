@@ -112,6 +112,7 @@ static func create_city()->Theme:
 	for key in ["normal","focus","read_only"]:
 		t.set_stylebox(key,"LineEdit",box(Color("#faf8ec"),CITY_BORDER,8,7,5))
 	t.set_stylebox("panel","PanelContainer",city_panel())
+	t.set_stylebox("panel","AcceptDialog",city_panel(8,8))
 	t.set_stylebox("panel","PopupMenu",city_panel(6,6))
 	t.set_stylebox("hover","PopupMenu",box(Color("#c5ddce"),CITY_BORDER,6,5,4))
 	t.set_stylebox("panel","ItemList",box(Color("#faf8ec"),CITY_BORDER,8,6,5))
