@@ -205,6 +205,14 @@ func _refresh()->void:
 		_display(_latest.active_citizens),_display(_latest.citizen_r0),_display(_latest.citizen_r1),_display(_latest.citizen_r2),
 		_memory_text(_latest.engine_static_bytes),_memory_text(_latest.reported_vram_bytes),
 		_display(_latest.active_window_km),_display(_latest.loaded_chunks),_display(_latest.game_speed),_display_tick(_latest.background_tick_usec)]
+	var ledger:Dictionary=scene.get("ledger_capacity",{})
+	var ledger_warnings:Array=ledger.get("warnings",[])
+	if not ledger_warnings.is_empty():
+		var name_key:String=ledger_warnings[0]
+		var remaining:int=ledger.owners[name_key].remaining
+		_label.text+=("\nLedger full: %d left" if remaining==0 else "\nLedger warning: %d left")%remaining
+		_label.text+="\n"+name_key.replace("_"," ")
+		if ledger_warnings.size()>1:_label.text+=" (+%d)"%(ledger_warnings.size()-1)
 	if is_instance_valid(_window_choice) and _latest.active_window_km!=null:
 		var idx:=_window_choice.get_item_index(int(_latest.active_window_km))
 		if idx>=0:_window_choice.select(idx)

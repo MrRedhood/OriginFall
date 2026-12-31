@@ -1,6 +1,6 @@
 {
-  "recipe_count": 843,
-  "unique_products": 591,
+  "recipe_count": 848,
+  "unique_products": 593,
   "required_external_stock_ids": [
     "adzuki_bean_pod",
     "aetherstone",
@@ -331,7 +331,6 @@
     "silver_birch_log",
     "silver_carp_meat",
     "sisal_leaf",
-    "slaked_lime",
     "sloe",
     "smithsonite_ore",
     "soapstone",
@@ -539,5 +538,5 @@
     }
   ],
   "cycles": [],
-  "uncovered_resource_count": 1990
+  "uncovered_resource_count": 1988
 }

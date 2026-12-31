@@ -148,6 +148,8 @@ var _journal_dialog:Control
 var _journal_detail:RichTextLabel
 var _journal_options:HBoxContainer
 var _journal_choices:Array[Button]=[]
+var _journal_alert_actions:HBoxContainer
+var _journal_alert_buttons:Dictionary={}
 var _city_category_handler:Callable
 var _city_status_provider:Callable
 var _city_inventory_provider:Callable
@@ -330,10 +332,10 @@ func configure_city_research(provider:Callable,dispatch:Callable)->void:
 	var column:VBoxContainer=view.column
 	_research_title=column.get_child(0);_research_title.add_theme_color_override("font_color",CITY_INK)
 	var filters:=HBoxContainer.new();column.add_child(filters)
-	_research_filter=OptionButton.new();_research_filter.custom_minimum_size.y=36;_research_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;filters.add_child(_research_filter)
+	_research_filter=OptionButton.new();_research_filter.fit_to_longest_item=false;_research_filter.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;_research_filter.custom_minimum_size.y=36;_research_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;filters.add_child(_research_filter)
 	_research_filter.item_selected.connect(func(i):
 		_research_category=_research_filter.get_item_text(i);_research_offset=0;_research_signature="";_refresh_research())
-	_research_branch_filter=OptionButton.new();_research_branch_filter.custom_minimum_size.y=36;_research_branch_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;filters.add_child(_research_branch_filter)
+	_research_branch_filter=OptionButton.new();_research_branch_filter.fit_to_longest_item=false;_research_branch_filter.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;_research_branch_filter.custom_minimum_size.y=36;_research_branch_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;filters.add_child(_research_branch_filter)
 	_research_branch_filter.item_selected.connect(func(i):
 		_research_branch=str(_research_branch_filter.get_item_metadata(i));_research_offset=0;_research_signature="";_refresh_research())
 	var search_row:=HBoxContainer.new();column.add_child(search_row)
@@ -358,7 +360,7 @@ func configure_city_research(provider:Callable,dispatch:Callable)->void:
 		var result:Dictionary=_research_dispatch.call(_research_selection)
 		_research_message=str(result.get("reason","Research unavailable"));_research_signature="";_refresh_research())
 	buttons.add_child(_research_unlock);_close_control(_research_dialog,buttons)
-	_research_button.visible=not _choosing_camp;_queue_layout()
+	_research_button.visible=not _choosing_camp;_last_style_key=Vector3.ZERO;_queue_layout()
 
 func _open_research()->void:
 	if not is_instance_valid(_research_dialog):return
@@ -580,6 +582,10 @@ func configure_city_journal(provider:Callable,dispatch:Callable)->void:
 	var column:VBoxContainer=view.column
 	var title:Label=column.get_child(0);title.add_theme_color_override("font_color",CITY_INK)
 	_journal_detail=RichTextLabel.new();_journal_detail.scroll_active=true;_journal_detail.size_flags_vertical=Control.SIZE_EXPAND_FILL;_journal_detail.custom_minimum_size=Vector2(260,100);column.add_child(_journal_detail)
+	_journal_alert_actions=HBoxContainer.new();column.add_child(_journal_alert_actions);_journal_alert_actions.hide()
+	for group in ["Food","Water"]:
+		var b:=Button.new();b.text=group+" stock";b.custom_minimum_size.y=48;b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		b.icon=Art.icon(group);b.pressed.connect(_open_stock_inventory.bind(group));_journal_alert_actions.add_child(b);_journal_alert_buttons[group]=b
 	_journal_options=HBoxContainer.new();column.add_child(_journal_options)
 	for row in [["one","Assign 1"],["two","Assign 2"],["defer","Postpone"]]:
 		var button:=Button.new();button.text=row[1];button.size_flags_horizontal=Control.SIZE_EXPAND_FILL;button.custom_minimum_size.y=48
@@ -605,13 +611,16 @@ func _refresh_journal()->void:
 	var state:Dictionary=_journal_provider.call()
 	var pending:Dictionary=state.get("pending",{})
 	var rows:Array=state.get("entries",[])
+	var alerts:Array=state.get("reserve_alerts",[])
 	var today:Dictionary=SettlementCalendar.date(int(state.get("day",0)))
 	var prefix:="%s %d · Year %d"%[today.name,today.day,today.year]
 	var text:String=prefix+" • Events"
 	if not pending.is_empty():text=prefix+" • Decision: "+str(pending.name)
+	elif not alerts.is_empty():text=prefix+" • "+str(alerts[0].severity)+": "+str(alerts[0].group)+" ("+str(alerts.size())+" alert"+("s" if alerts.size()!=1 else "")+")"
 	elif not rows.is_empty():text=prefix+" • "+str(rows.back().text)
 	_journal_button.text=text;_journal_button.tooltip_text=text
-	var urgent:=not pending.is_empty()
+	var decision:=not pending.is_empty()
+	var urgent:=decision or not alerts.is_empty()
 	if _journal_style_urgent!=int(urgent):
 		_journal_style_urgent=int(urgent)
 		for style in ["normal","hover","pressed","focus","hover_pressed"]:
@@ -619,7 +628,10 @@ func _refresh_journal()->void:
 		for style in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_hover_pressed_color"]:
 			_journal_button.add_theme_color_override(style,Color.WHITE if urgent else CITY_INK)
 	if not _journal_dialog.visible:return
-	_journal_options.visible=urgent
+	_journal_options.visible=decision
+	_journal_alert_actions.visible=not alerts.is_empty()
+	for group in _journal_alert_buttons:
+		_journal_alert_buttons[group].visible=alerts.any(func(a):return a.group==group)
 	var available:int=int(state.get("available_workers",0))
 	var tax_policy:bool=str(pending.get("id",""))=="policy:tax"
 	_journal_choices[0].text="Lower tax" if tax_policy else "Assign 1"
@@ -630,9 +642,12 @@ func _refresh_journal()->void:
 	_journal_choices[1].disabled=not ready or (not policy_valid if tax_policy else available<2)
 	_journal_choices[2].disabled=not ready
 	var lines:PackedStringArray=[]
-	if urgent and tax_policy:
+	if decision and tax_policy:
 		lines.append("DECISION: Income tax %d%%; average wellbeing %.1f/100. Actual workers striking over tax: %d. Reduce the rate by 10 percentage points, retain it, or postpone. The next day's income tax uses the new rate; wellbeing recovers through actual simulation."%[int(state.get("tax_rate",0)),float(state.get("wellbeing",0)),int(state.get("tax_strikers",0))])
-	elif urgent:lines.append("DECISION: "+str(pending.name)+" needs workers. Available: "+str(available)+". Assigning crew schedules real work; resources and labor time are still required.")
+	elif decision:lines.append("DECISION: "+str(pending.name)+" needs workers. Available: "+str(available)+". Assigning crew schedules real work; resources and labor time are still required.")
+	for alert in alerts:
+		lines.append(str(alert.severity).to_upper()+": "+str(alert.text))
+	if not alerts.is_empty():lines.append("Review available stock; assigned gatherers and production must actually deliver replenishment.")
 	for i in range(rows.size()-1,-1,-1):
 		var row:Dictionary=rows[i]
 		var stamp:=SettlementCalendar.date(int(row.day))
@@ -987,6 +1002,12 @@ func _fit_modal(dialog:Control)->void:
 	var preferred:Vector2=_modal_sizes.get(dialog,Vector2(570,310))
 	var safe:=Geometry.safe_edges(_root,Vector4(12,8,12,8))
 	var available:=Vector2(_root.size.x-safe.x-safe.z,_root.size.y-safe.y-safe.w)
+	if dialog==_research_dialog:
+		# Small phones need room for accessible filter rows, result list,
+		# unlock and close. Prefer a compact drawer on normal wide screens.
+		var scale:=maxf(.15,Geometry.window_from_local(_root).y.length())
+		preferred.x=maxf(preferred.x,440.0/scale)
+		preferred.y=maxf(preferred.y,290.0/scale)
 	if dialog==_economy_dialog and is_instance_valid(_economy_panel):
 		var physical_height:=available.y*Geometry.screen_from_local(_root).y.length()
 		var compact:=physical_height<400.0
@@ -1037,13 +1058,24 @@ func _physical_style()->void:
 	if _last_style_key.is_equal_approx(style_key):return
 	_last_style_key=style_key
 	var all:Array=[_map_button,_status_button,_menu,_advance_button,_world_button,_speed_picker,_pause_button,_needs_button,_economy_button]
-	all.append_array(_city_categories);all.append_array(_journal_choices);all.append_array(_stock_group_buttons.values());all.append_array(_actions);all.append_array(_calendar_buttons);all.append_array(_world_buttons);all.append_array(_dialog_close_buttons)
+	all.append_array(_city_categories);all.append_array(_journal_choices);all.append_array(_journal_alert_buttons.values());all.append_array(_stock_group_buttons.values());all.append_array(_actions);all.append_array(_calendar_buttons);all.append_array(_world_buttons);all.append_array(_dialog_close_buttons)
 	for control in all:
 		if not is_instance_valid(control):continue
 		control.custom_minimum_size=Vector2(_touch,_touch)
 		if control is BaseButton:
 			control.add_theme_font_size_override("font_size",_font)
 			if control is Button:control.add_theme_constant_override("icon_max_width",clampi(roundi(18.0/scale),18,30))
+	if is_instance_valid(_research_list):
+		for control in [_research_filter,_research_branch_filter,_research_search,_research_prev,_research_next,_research_unlock]:
+			control.custom_minimum_size=Vector2(maxf(100.0 if control==_research_search else 0.0,_touch),_touch)
+			control.add_theme_font_size_override("font_size",_font)
+		for filter in [_research_filter,_research_branch_filter]:
+			filter.get_popup().add_theme_font_size_override("font_size",_font)
+			filter.get_popup().add_theme_constant_override("v_separation",maxi(8,roundi(_touch-float(_font)*1.3)))
+		_research_list.add_theme_font_size_override("font_size",_font)
+		_research_list.add_theme_constant_override("v_separation",maxi(4,roundi(_touch-float(_font)*1.25)))
+		_research_info.add_theme_font_size_override("normal_font_size",_font)
+		_research_page.add_theme_font_size_override("font_size",_small_font)
 	if is_instance_valid(_speed_picker):
 		var popup:=_speed_picker.get_popup()
 		popup.add_theme_font_size_override("font_size",_font)

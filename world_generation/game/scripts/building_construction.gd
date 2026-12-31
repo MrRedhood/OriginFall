@@ -1010,6 +1010,45 @@ func set_crew(id:String,count:int)->Dictionary:
 	r.crew=count
 	return _result(true)
 
+## A priority change moves a *requested* position, never a named citizen.
+## Only existing active construction, repair or portable projects can take
+## part; the actual next-day volunteer selection is unchanged.
+func _project_crew_limit(row:Dictionary)->int:
+	if row.is_empty():return 0
+	if Portable.active(row):return 1
+	return MAX_CREW if row.status in ["planned","building","repairing"] else 0
+
+func project_transfer_options(target_id:String)->Dictionary:
+	var target:Dictionary=_records.get(target_id,{})
+	var current:=int(target.get("crew",0));var maximum:=_project_crew_limit(target)
+	if maximum==0 or current>=maximum:return _result(false,"This project cannot receive another requested worker.")
+	if pending_work() or _stock.is_tick_pending():return _result(false,"Wait for the completed workday.")
+	if _sum_crew()>_crew_total:return _result(false,"Invalid shared workforce allocation.")
+	# Bounded compact projection; the oldest stable project IDs appear first.
+	# At most 64 selectable donors even in a 1,024-record city.
+	var donors:Array=[];var count:=0
+	var ids:=_records.keys();ids.sort()
+	for id in ids:
+		if id==target_id:continue
+		var row:Dictionary=_records[id]
+		if _project_crew_limit(row)<=0 or int(row.crew)<=0:continue
+		count+=1
+		if donors.size()<64:donors.append({"id":str(id),"name":str(_defs[row.definition_id].name),"workers":int(row.crew)})
+	return _result(true,"",{"day":_day,"target_id":target_id,"workers":current,"max_workers":maximum,"donors":donors,"donor_count":count})
+
+func transfer_project_worker(source_id:String,target_id:String,expected_day:int,expected_source:int,expected_target:int)->Dictionary:
+	if source_id==target_id or expected_day!=_day or pending_work() or _stock.is_tick_pending():return _result(false,"Project selection or completed day changed; review again.")
+	var source:Dictionary=_records.get(source_id,{});var target:Dictionary=_records.get(target_id,{})
+	var source_max:=_project_crew_limit(source);var target_max:=_project_crew_limit(target)
+	if source_max<=0 or target_max<=0:return _result(false,"Only active local work projects may exchange a requested worker.")
+	var from_count:=int(source.crew);var to_count:=int(target.crew)
+	if from_count!=expected_source or to_count!=expected_target:return _result(false,"Project allocations changed; review again.")
+	if from_count<=0 or from_count>source_max or to_count<0 or to_count>=target_max or _sum_crew()>_crew_total:return _result(false,"No valid worker transfer within shared capacity.")
+	# All validation is complete before either field changes; no stock,
+	# receipts, construction progress, budget or identity migration occurs.
+	source.crew=from_count-1;target.crew=to_count+1
+	return _result(true,"Moved one requested position; citizens still select willing shifts.",{"source_id":source_id,"target_id":target_id,"source_workers":from_count-1,"target_workers":to_count+1})
+
 func _stage_receipt(id:String,idx:int)->String:return "build:"+id+":stage:"+str(idx)
 func _repair_receipt(id:String,serial:int)->String:return "build:"+id+":repair:"+str(serial)
 func _reserved(receipt:String,req:Dictionary,status:String)->bool:
@@ -1909,6 +1948,37 @@ func start_recipe(instance_id:String,recipe_id:String,techs:Array,era:String,wor
 	_recipe_serial+=1
 	return _result(true,"",{"job_id":job_id,"job":_stock.job(job_id)})
 
+## A requested shift is a maximum, not a command to named citizens. Both
+## manual building crews and workshop jobs consume this same finite pool.
+## The actual next-day career authorization remains the workforce owner.
+func recipe_crew_quote(job_id:String)->Dictionary:
+	if pending_work() or _stock.is_tick_pending():return _result(false,"Wait for the completed workday.")
+	if not job_id.begins_with("BUILDJOB-"):return _result(false,"Unknown local production job.")
+	var serial:=job_id.substr(9)
+	if serial.length()!=8 or not serial.is_valid_int() or int(serial)<1 or int(serial)>_recipe_serial or job_id!="BUILDJOB-%08d"%int(serial):return _result(false,"Unknown local production job.")
+	var job:Dictionary=_stock.job(job_id)
+	if job.is_empty() or job.status not in ["running","blocked_output"] or job_id not in _stock.active_jobs():return _result(false,"Production job is no longer active.")
+	var local:Dictionary=_records.get(str(job.station_instance),{})
+	if local.is_empty() or local.status not in ["complete","repairing"]:return _result(false,"Unknown local production workplace.")
+	var definition_id:=str(local.definition_id)
+	var recipe:Dictionary=_stock.recipe(str(job.recipe_id))
+	if recipe.is_empty() or Industry.station(definition_id)!=str(job.station_type) or str(recipe.workstation)!=str(job.station_type) or not Industry.supports_recipe(definition_id,str(job.recipe_id)):return _result(false,"Production job does not belong to this workplace.")
+	var current:=int(job.workers)
+	var remaining:=_crew_total-(_sum_crew()-current)
+	if remaining<current:return _result(false,"Invalid shared workforce allocation.")
+	var maximum:=mini(int(recipe.max_workers),remaining)
+	# A damaged station may release requested crew, but cannot request more.
+	if not is_operational(str(job.station_instance)):maximum=mini(maximum,current)
+	return _result(true,"",{"job_id":job_id,"day":_day,"workers":current,"max_workers":maximum,"recipe_max_workers":int(recipe.max_workers),"available":remaining-current})
+
+func set_recipe_workers(job_id:String,count:int,expected_day:int,expected_workers:int)->Dictionary:
+	var q:=recipe_crew_quote(job_id)
+	if not q.ok:return q
+	if expected_day!=int(q.day) or expected_workers!=int(q.workers):return _result(false,"Job allocation changed; refresh and retry.")
+	if count<0 or count>int(q.max_workers):return _result(false,"Requested crew exceeds the available workforce or recipe maximum.")
+	if not _stock.set_workers(job_id,count):return _result(false,str(_stock.last_error))
+	return _result(true,"Labor paused; reserved materials remain held." if count==0 else "Requested crew set to %d; citizens select willing shifts."%count,{"job_id":job_id,"workers":count})
+
 func cancel_recipe(job_id:String)->Dictionary:
 	if pending_work() or not job_id.begins_with("BUILDJOB-"):return _result(false,"invalid_job_or_clock_busy")
 	var job:Dictionary=_stock.job(job_id)
@@ -2036,6 +2106,9 @@ func execute_command(cmd:Dictionary)->Dictionary:
 		"set_crew":
 			if not _whole(cmd.get("workers",null)):return _result(false,"invalid_command")
 			return set_crew(str(cmd.get("instance_id","")),int(cmd.workers))
+		"transfer_project_worker":
+			if cmd.size()!=7 or not cmd.get("source_id") is String or not cmd.get("target_id") is String or not _whole(cmd.get("day")) or not _whole(cmd.get("expected_source")) or not _whole(cmd.get("expected_target")):return _result(false,"invalid_command")
+			return transfer_project_worker(cmd.source_id,cmd.target_id,int(cmd.day),int(cmd.expected_source),int(cmd.expected_target))
 		"cancel":return cancel(str(cmd.get("instance_id","")))
 		"demolish":
 			if not cmd.get("instance_id") is String or not _valid_techs(cmd.get("techs")):return _result(false,"invalid_command")
@@ -2047,6 +2120,9 @@ func execute_command(cmd:Dictionary)->Dictionary:
 		"start_recipe":
 			if not _valid_techs(cmd.get("techs",null)) or not cmd.get("instance_id",null) is String or not cmd.get("recipe_id",null) is String or not cmd.get("era","Stone Age") is String or not _whole(cmd.get("workers",null)):return _result(false,"invalid_command")
 			return start_recipe(str(cmd.get("instance_id","")),str(cmd.get("recipe_id","")),cmd.techs,str(cmd.get("era","Stone Age")),int(cmd.workers))
+		"set_recipe_workers":
+			if cmd.size()!=6 or not cmd.get("job_id") is String or not _whole(cmd.get("workers")) or not _whole(cmd.get("day")) or not _whole(cmd.get("expected_workers")):return _result(false,"invalid_command")
+			return set_recipe_workers(cmd.job_id,int(cmd.workers),int(cmd.day),int(cmd.expected_workers))
 		"cancel_recipe":return cancel_recipe(str(cmd.get("job_id","")))
 	return _result(false,"unknown_action")
 

@@ -59,6 +59,10 @@ func _receipt_available(id:String)->bool:
 
 func receipt_capacity_remaining()->int:return MAX_RECEIPTS-_external.size()-_reservations.size()
 
+## Exact O(1) occupancy; diagnostics must not copy lifetime receipt/job maps.
+func ledger_capacity_counts()->Dictionary:
+	return {"receipts":_external.size()+_reservations.size(),"jobs":_jobs.size(),"active_jobs":_active.size()}
+
 func resource(id:String)->Dictionary:return catalog.resource(id)
 func recipe(id:String)->Dictionary:return catalog.recipe(id)
 func list_recipes(era:String="",workstation:String="")->Array[Dictionary]:return catalog.list_recipes(era,workstation)

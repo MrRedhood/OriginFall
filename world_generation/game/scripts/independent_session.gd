@@ -90,6 +90,43 @@ func living_population()->int:return survival.living_count() if survival!=null e
 func living_residents()->Array:return survival.living_residents() if survival!=null else (camp.residents.duplicate(true) if camp!=null else [])
 func extinct()->bool:return survival!=null and survival.living_count()==0
 
+# Read-only diagnostics; fixed number of O(1) owner counts. An exhausted
+# optional owner doesn't necessarily pause the whole calendar. Last reasons
+# remain distinct from occupancy warnings and are not a new authority.
+static func _ledger_headroom(used:int,limit:int)->Dictionary:
+	var remaining:=maxi(0,limit-used)
+	return {"used":used,"limit":limit,"remaining":remaining,
+		"status":"full" if remaining==0 else ("warning" if remaining*10<=limit else "ok")}
+
+func ledger_capacity_report()->Dictionary:
+	if production==null:return {}
+	var counts:Dictionary=production.ledger_capacity_counts()
+	var owners:Dictionary={
+		"production_receipts":_ledger_headroom(counts.receipts,Production.MAX_RECEIPTS),
+		"production_jobs":_ledger_headroom(counts.jobs,Production.MAX_JOBS),
+		"production_active_jobs":_ledger_headroom(counts.active_jobs,Production.MAX_ACTIVE)}
+	var reasons:Dictionary={}
+	if not production.last_error.is_empty():reasons["production"]=production.last_error
+	if gathering!=null:
+		owners["gathering_receipts"]=_ledger_headroom(gathering.receipts.size(),Gather.MAX_RECEIPTS)
+		if gathering.ecology!=null and gathering.ecology.husbandry!=null:
+			var husbandry=gathering.ecology.husbandry
+			owners["livestock_history"]=_ledger_headroom(husbandry.history.size(),husbandry.MAX_HISTORY)
+			if not husbandry.last_error.is_empty():reasons["livestock"]=husbandry.last_error
+	if loose!=null:owners["loose_source_receipts"]=_ledger_headroom(loose.receipts.size(),Loose.MAX_RECEIPTS)
+	if farms!=null:owners["crop_history"]=_ledger_headroom(farms.rows.size(),CropFarms.MAX_HISTORY)
+	if haul!=null:owners["haul_work_history"]=_ledger_headroom(haul.worker_history.size(),Haul.MAX_HISTORY)
+	if surface_worksites!=null:owners["surface_work_history"]=_ledger_headroom(surface_worksites._history.size(),SurfaceWorksites.MAX_HISTORY)
+	if hygiene!=null:owners["hygiene_history"]=_ledger_headroom(hygiene._history.size(),Hygiene.MAX_HISTORY)
+	if lighting!=null:owners["lighting_receipts"]=_ledger_headroom(lighting._receipts.size(),OutdoorLighting.MAX_RECEIPTS)
+	var warnings:Array[String]=[]
+	for severity:String in ["full","warning"]:
+		for id:String in owners:
+			if owners[id].status==severity:warnings.append(id)
+	if not last_error.is_empty():reasons["session"]=last_error
+	return {"owners":owners,"warnings":warnings,"last_reasons":reasons,
+		"warning_threshold_percent_used":90,"capacity_extended":false}
+
 func current_era()->String:return camp.era if camp!=null else ERA
 func current_techs()->Array:return research.techs() if research!=null else (camp.skills if camp!=null else TECHS)
 
@@ -1025,7 +1062,7 @@ func haul_quote(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)->Diction
 		"haul_assemble_quote":
 			if raw.get("depot") is String and raw.get("type") is String:return haul.assembly_quote(raw.depot,raw.type,actor_lat,actor_lon,day,current_techs(),current_era())
 		"haul_request_quote":
-			if raw.get("source") is String and raw.get("destination") is String and raw.get("lot_id") is String and raw.get("vehicle_id") is String:return haul.haul_quote(raw.source,raw.destination,raw.lot_id,raw.vehicle_id,actor_lat,actor_lon,day,money)
+			if raw.get("source") is String and raw.get("destination") is String and raw.get("lot_id") is String and raw.get("vehicle_id") is String:return haul.haul_quote(raw.source,raw.destination,raw.lot_id,raw.vehicle_id,actor_lat,actor_lon,day,money,raw.get("retain_units",0))
 	return {"ok":false,"reason":"Invalid haul quote."}
 
 func command_haul(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)->Dictionary:
@@ -1036,7 +1073,7 @@ func command_haul(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)->Dicti
 		"haul_cancel_assembly":
 			if raw.get("vehicle_id") is String:return haul.cancel_assembly(raw.vehicle_id,actor_lat,actor_lon,day)
 		"haul_request":
-			if raw.get("source") is String and raw.get("destination") is String and raw.get("lot_id") is String and raw.get("vehicle_id") is String and _whole(raw.get("serial"),1,Haul.MAX_JOBS):return haul.request(raw.source,raw.destination,raw.lot_id,raw.vehicle_id,actor_lat,actor_lon,day,int(raw.serial),money)
+			if raw.get("source") is String and raw.get("destination") is String and raw.get("lot_id") is String and raw.get("vehicle_id") is String and _whole(raw.get("serial"),1,Haul.MAX_JOBS):return haul.request(raw.source,raw.destination,raw.lot_id,raw.vehicle_id,actor_lat,actor_lon,day,int(raw.serial),money,raw.get("retain_units",0))
 		"haul_cancel":
 			if raw.get("job_id") is String:return haul.cancel(raw.job_id,actor_lat,actor_lon,day)
 	return {"ok":false,"reason":"Invalid haul command."}
@@ -1049,9 +1086,36 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 	if not synchronized(expected_day):return {"ok":false,"reason":"Wait for the game calendar to settle"}
 	if extinct():return {"ok":false,"reason":"Settlement ended: no living citizens remain"}
 	if raw.get("api")!=1:return {"ok":false,"reason":"Unsupported command version"}
-	if raw.get("action") in ["farm_sow","farm_harvest"]:
+	if raw.get("action") in ["set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage"]:
+		if not Tiles.enabled(world) or raw.size()!=4 or not raw.get("instance_id") is String or gathering==null or gathering.ecology==null:
+			return {"ok":false,"reason":"Select an established managed pen"}
+		if _site_read_guard.is_valid() and not bool(_site_read_guard.call()):return {"ok":false,"reason":"Wait for the authoritative world boundary"}
+		var life=gathering.ecology
+		if life.fast_day!=0 or not life.pending.is_empty() or not life.plant_weather_ids.is_empty() or (life.plants!=null and life.plants.pending) or int(life.tick)!=expected_day*life.DAY_TICKS or production.clock!=expected_day*24 or life.husbandry.last_day!=expected_day:
+			return {"ok":false,"reason":"Wait for the completed livestock day"}
+		var id:String=raw.instance_id
+		var record:Dictionary=construction.get_instance(id)
+		if raw.action=="set_livestock_welfare_triage":
+			if not construction.structurally_ready(id) or not life.husbandry.set_welfare_triage(record,raw.get("enabled")):
+				return {"ok":false,"reason":"Select a completed managed pen and a valid welfare allocation preference"}
+			var enabled:bool=life.husbandry.welfare_triage(id)
+			return {"ok":true,"reason":"Welfare-first allocation "+("enabled" if enabled else "disabled")+". Applies to the next day's finite rations, not immediate treatment.","enabled":enabled}
+		if raw.action=="set_livestock_supply_priority":
+			if not construction.structurally_ready(id) or not life.husbandry.set_supply_priority(record,raw.get("priority")):
+				return {"ok":false,"reason":"Select a completed managed pen and low, normal or high supply priority"}
+			var priority:int=life.husbandry.supply_priority(id)
+			return {"ok":true,"reason":"Livestock supply priority: %s. Applies to the next daily keeper, feed and water allocation."%["Low","Normal","High"][priority],"priority":priority}
+		if not construction.structurally_ready(id) or not life.husbandry.set_breeding_target(record,raw.get("target")):
+			return {"ok":false,"reason":"Select a completed managed pen and a whole target from zero to physical capacity"}
+		var target:int=life.husbandry.breeding_target(id)
+		var name:String=construction.definition(str(record.definition_id)).get("name","Livestock pen")
+		return {"ok":true,"reason":name+": "+("New breeding paused." if target==0 else "New breeding target set to %d."%target)+" Existing pregnancies continue, subject to wellbeing and physical capacity.","target":target}
+	if raw.get("action") in ["farm_sow","farm_harvest","farm_auto_harvest"]:
 		if farms==null or camp==null or not raw.get("instance_id") is String:return {"ok":false,"reason":"Select an actual farm"}
 		if _site_read_guard.is_valid() and not bool(_site_read_guard.call()):return {"ok":false,"reason":"Wait for the authoritative world boundary"}
+		if raw.action=="farm_auto_harvest":
+			if raw.size()!=4 or typeof(raw.get("enabled"))!=TYPE_BOOL:return {"ok":false,"reason":"Select automatic harvest on or off"}
+			return farms.set_auto_harvest(raw.instance_id,raw.enabled,expected_day)
 		if raw.action=="farm_sow":
 			if not raw.get("crop_id") is String:return {"ok":false,"reason":"Select a crop"}
 			return farms.sow(raw.instance_id,raw.crop_id,expected_day,current_techs(),current_era())

@@ -171,6 +171,15 @@ func _release_claim(site:String,token:String)->void:
 func _claimed(site:String,token:String,units:int)->bool:
 	return int(_haul_incoming.get(site,{}).get(token,-1))==units
 
+# Real source lots only; exclude every already committed outbound lot.
+# Return capacity and cargo in transit are not usable stored stock.
+func haul_unlocked_units(site:String,resource:String)->int:
+	var total:=0
+	for id in active.get(site,{}):
+		var lot:Dictionary=active[site][id]
+		if lot.resource==resource and not _haul_locks.has(id):total+=int(lot.units)
+	return total
+
 func haul_lot(site:String,lot_id:String)->Dictionary:
 	if _haul_locks.has(lot_id):return {}
 	return active.get(site,{}).get(lot_id,{}).duplicate(true)

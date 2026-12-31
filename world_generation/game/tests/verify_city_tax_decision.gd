@@ -4,6 +4,7 @@ extends SceneTree
 const Journal=preload("res://game/scripts/settlement_event_journal.gd")
 const Menu=preload("res://game/ui/world_menu_controller.tscn")
 const Camp=preload("res://tests/fixtures/confirm_camp.gd")
+const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
 var checks:=0
 var failures:=0
 func ck(ok:bool,message:String)->void:
@@ -67,12 +68,45 @@ func run()->void:
 	ck(w.survival.all_residents().all(func(person):return w.survival.resident_profile(str(person.entity_id))==person),"Direct inspector projects the identical actual resident without full-list scans")
 	ck(w.survival.resident_profile("missing-resident").is_empty(),"Unknown resident inspector fails closed")
 	var day:int=scene._current_game_day()
+	# A current owner-backed shortage is an alert, not a forced decision.
+	var reserves:Dictionary=w.survival.ration_reserve_view()
+	var starting_alerts:Array=scene._city_journal_view().reserve_alerts
+	ck(reserves.population==30 and reserves.food==90 and reserves.water==90 and starting_alerts.size()==2,"Actual initial three-day supply generates two reserve warnings")
+	var before_alerts:Dictionary=w.production.inventory_snapshot()
+	var alert_hud=scene.hud_layout
+	alert_hud._journal_button.pressed.emit();alert_hud._refresh_journal()
+	ck(alert_hud._journal_dialog.visible and alert_hud._journal_alert_actions.visible and not alert_hud._journal_options.visible and alert_hud._journal_detail.text.contains("3.0 days") and alert_hud._journal_button.text.contains("Low reserve"),"Actual warning opens dated journal without fake policy choices")
+	alert_hud._journal_alert_buttons["Food"].pressed.emit()
+	ck(alert_hud._stock_dialog.visible and not alert_hud._journal_dialog.visible and alert_hud._open_stock_group=="Food" and w.production.inventory_snapshot()==before_alerts,"Food stock shortcut opens actual inventory without stock mutation")
+	scene._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST);await process_frame
+	# Actual compact research drawer and touch hitboxes use the same canvas.
+	root.size=Vector2i(640,320)
+	for i in 8:await process_frame
+	var research_button:Button=alert_hud._research_button
+	var point:=Geometry.point(research_button,research_button.size*.5)
+	for pressed in [true,false]:
+		var e:=InputEventMouseButton.new();e.position=point;e.global_position=point;e.button_index=MOUSE_BUTTON_LEFT;e.pressed=pressed
+		root.push_input(e,false)
+	for i in 8:await process_frame
+	ck(alert_hud._research_dialog.visible,"Physical compact research button opens actual technology list")
+	for control in [alert_hud._research_filter,alert_hud._research_branch_filter,alert_hud._research_search,alert_hud._research_prev,alert_hud._research_next,alert_hud._research_unlock]:
+		var t:=Geometry.window_from_local(control)
+		var box:=Rect2(t*Vector2.ZERO,t.basis_xform(control.size))
+		ck(box.size.x>=47.5 and box.size.y>=47.5 and Rect2(Vector2.ZERO,Vector2(root.size)).grow(1.0).encloses(box),"Research control remains fully physical-touch-sized")
+	ck(alert_hud._research_list.size.y*Geometry.window_from_local(alert_hud._research_list).y.length()>=64.0,"Research results remain usable at compact resolution")
+	alert_hud._research_search.text="medicine";alert_hud._research_search.text_changed.emit("medicine")
+	alert_hud._refresh_research()
+	ck(alert_hud._research_rows.size()>0 and alert_hud._research_unlock.disabled and w.research.points()==0,"Actual searched research stays locked without earned points")
+	scene._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST);await process_frame
+	root.size=Vector2i(960,600)
+	for i in 8:await process_frame
 	ck(not w.money.active() and not scene._city_tax_rate(80).ok,"Real tax command rejected before research")
 	w.research.earned+=1 # test-only RP, paid through actual command below
 	var unlock:Dictionary=scene._workshop_command({"api":1,"action":"research_unlock","research_id":"currency_cloth"})
 	ck(unlock.ok and w.money.active() and w.money.audit().valid,"Real research command activates conserved currency")
 	ck(scene._city_tax_rate(80).ok and w.money.tax_rate==80,"Real tax percentage applied")
 	ck(w.production.credit_external("hazelnut",2000,"test:tax-decision:food") and w.production.credit_external("rainwater",2000,"test:tax-decision:water"),"Finite test rations")
+	ck(scene._city_journal_view().reserve_alerts.is_empty(),"Actual owner revision clears both warnings immediately after replenishment")
 	scene.living.request_days(12)
 	ck(await wait_until(func():return scene._current_game_day()>=day+12 and scene._economy_settled(),120000),"Twelve real simulation days")
 	scene._journal_poll_ms=-1000;scene._city_journal_tick()

@@ -19,6 +19,7 @@ const ASSEMBLY_PREFIX:="haul:assembly:"
 const CARGO_PREFIX:="haul:cargo:"
 const LOSS_PREFIX:="haul:loss:"
 const MAX_ENDPOINT_VIEWS:=64
+const MAX_RETAIN_UNITS:=320
 var world
 var stock
 var owner
@@ -210,7 +211,8 @@ func freight_contract_rows()->Array:
 		if row.has("regional"):rows.append({"id":str(row.id),"serial":int(row.serial),"day":int(row.requested_day),"amount":int(row.regional.fee_amount),"required":Regional.freight_fee(int(row.distance_m))})
 	return rows
 
-func haul_quote(source:String,destination:String,lot_id:String,vehicle_id:String,lat:float,lon:float,day:int,money=null)->Dictionary:
+func haul_quote(source:String,destination:String,lot_id:String,vehicle_id:String,lat:float,lon:float,day:int,money=null,retain_units:Variant=0)->Dictionary:
+	if not _whole(retain_units,0,MAX_RETAIN_UNITS):return _fail("Invalid retained stock floor")
 	if not _boundary(day):return _fail("Wait for completed logistics calendar")
 	if source==destination or not vehicles.has(vehicle_id):return _fail("Select distinct endpoints and built carrier")
 	var a:=_site(source);var b:=_site(destination)
@@ -219,9 +221,11 @@ func haul_quote(source:String,destination:String,lot_id:String,vehicle_id:String
 	if job_serial>=MAX_JOBS or _active_count()>=MAX_ACTIVE:return _fail("Cargo queue limit reached")
 	var lot:Dictionary=storage.haul_lot(source,lot_id)
 	if lot.is_empty() or int(lot.units)>int(spec.load):return _fail("Choose a whole available lot within carrier capacity")
+	var source_remaining:int=storage.haul_unlocked_units(source,str(lot.resource))-int(lot.units)
+	if source_remaining<int(retain_units):return _fail("Source reserve: this shipment leaves %d unlocked units; retain at least %d."%[source_remaining,int(retain_units)])
 	if not storage.haul_destination_available(stock,destination,str(b.definition_id),str(lot.resource),int(lot.units)):return _fail("Destination cannot hold this owned cargo lot")
 	var travel:=maxi(1,ceili(_distance(a,b)))
-	var result:Dictionary={"ok":true,"source":source,"destination":destination,"lot_id":lot_id,"resource":lot.resource,"units":int(lot.units),"carrier":v.type,"distance_m":travel,"required_shifts":ceili(float(travel)/float(spec.travel_m)),"workers":spec.crew,"next_serial":job_serial+1}
+	var result:Dictionary={"ok":true,"source":source,"destination":destination,"lot_id":lot_id,"resource":lot.resource,"units":int(lot.units),"carrier":v.type,"distance_m":travel,"required_shifts":ceili(float(travel)/float(spec.travel_m)),"workers":spec.crew,"next_serial":job_serial+1,"retained_after":source_remaining,"retain_units":int(retain_units)}
 	if _distance(a,b)<=REACH:
 		if not _near(b,lat,lon) or not _dry_route(a,b,day):return _fail("Local dry cargo route is inaccessible")
 		return result
@@ -239,13 +243,14 @@ func haul_quote(source:String,destination:String,lot_id:String,vehicle_id:String
 	result["estimated_loss"]=Regional.loss(int(lot.units),rate,day+1,day+int(result.required_shifts))
 	return result
 
-func request(source:String,destination:String,lot_id:String,vehicle_id:String,lat:float,lon:float,day:int,serial:int,money=null)->Dictionary:
+func request(source:String,destination:String,lot_id:String,vehicle_id:String,lat:float,lon:float,day:int,serial:int,money=null,retain_units:Variant=0)->Dictionary:
+	if not _whole(retain_units,0,MAX_RETAIN_UNITS):return _fail("Invalid retained stock floor")
 	var id:=_job_id(serial)
 	if jobs.has(id):
 		var old:Dictionary=jobs[id]
 		return {"ok":true,"job":old.duplicate(true),"replayed":true} if old.source==source and old.destination==destination and old.source_lot==lot_id and old.vehicle_id==vehicle_id else _fail("Conflicting haul request")
 	if serial!=job_serial+1:return _fail("Invalid cargo serial")
-	var q:=haul_quote(source,destination,lot_id,vehicle_id,lat,lon,day,money)
+	var q:=haul_quote(source,destination,lot_id,vehicle_id,lat,lon,day,money,retain_units)
 	if not q.ok:return q
 	if not storage.prepare_haul(stock,source,lot_id,destination,str(_site(destination).definition_id),id):return _fail("Cargo lot or receiving slot changed")
 	if q.has("regional") and int(q.regional.fee_amount)>0:

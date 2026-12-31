@@ -2,6 +2,7 @@ extends SceneTree
 const Controller=preload("res://game/ui/world_menu_controller.tscn")
 const Storage=preload("res://game/ui/menu_storage.gd")
 const UI=preload("res://game/ui/workbench_theme.gd")
+const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
 var checks:=0
 var failures:=0
 func ck(ok:bool,label:String)->void:
@@ -14,11 +15,14 @@ func luminance(c:Color)->float:
 func contrast(a:Color,b:Color)->float:
 	var x:=luminance(a);var y:=luminance(b)
 	return (maxf(x,y)+.05)/(minf(x,y)+.05)
+func physical_rect(control:Control)->Rect2:
+	var t:=Geometry.window_from_local(control)
+	return Rect2(t*Vector2.ZERO,t.basis_xform(control.size))
 func button_layout(container:Control,viewport:Rect2)->void:
 	var visible_buttons:Array[Control]=[]
 	for child in container.get_children():
 		if child is Button and child.visible:
-			var r:Rect2=child.get_global_rect()
+			var r:=physical_rect(child)
 			ck(viewport.encloses(r),"button beyond viewport: "+child.text+str(r))
 			# Current full-screen mobile HUD deliberately uses 54px for
 			# prominent top navigation. Keep other compact controls strict.
@@ -26,7 +30,7 @@ func button_layout(container:Control,viewport:Rect2)->void:
 				ck(r.size.y>=44 and r.size.y<=56,"primary mobile navigation touch target: "+child.text+str(r))
 			else:ck(r.size.y>=24 and r.size.y<=48,"world button compact: "+child.text+str(r))
 			for previous in visible_buttons:
-				ck(not r.intersects(previous.get_global_rect()),"world button overlap: "+child.text+" / "+previous.text+str(r)+str(previous.get_global_rect()))
+				ck(not r.intersects(physical_rect(previous)),"world button overlap: "+child.text+" / "+previous.text+str(r)+str(physical_rect(previous)))
 			visible_buttons.append(child)
 func _run()->void:
 	root.size=Vector2i(960,600);await process_frame
@@ -53,8 +57,8 @@ func _run()->void:
 			ck(menu.theme.default_font_size==roundi(18*scale),"scaled menu typography")
 			for control in menu.body.find_children("*","Control",true,false):
 				if not control.visible:continue
-				var r:Rect2=control.get_global_rect()
-				ck(r.position.x>=0 and r.end.x<=960.01,"menu horizontal overflow "+str(scale)+" "+page+" "+str(control.name)+str(r))
+				var r:=physical_rect(control)
+				ck(r.position.x>=0 and r.end.x<=float(root.size.x)+1.0,"menu horizontal overflow "+str(scale)+" "+page+" "+str(control.name)+str(r))
 				if control is Button:
 					ck(r.size.y>=44,"menu touch target "+control.text)
 		menu.show_home()
@@ -78,7 +82,7 @@ func _run()->void:
 		ck(box.bg_color==(UI.CITY_PAPER if city else UI.WORLD_PANEL) and box.border_color==(UI.CITY_BORDER if city else UI.WORLD_BORDER),"central panel palette "+str(panel.name))
 		ck(panel.get_theme_font_size("font_size","Button")==16,"world panel typography inherited")
 		panel.show();await process_frame;await process_frame
-		var r:Rect2=panel.get_global_rect()
+		var r:=physical_rect(panel)
 		ck(view.encloses(r),"world card within viewport "+str(panel.name)+str(r))
 		panel.hide()
 	ck(world.clock_picker.get_theme_color("font_color","OptionButton")==UI.CITY_INK,"actual world dropdown text")

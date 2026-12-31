@@ -132,6 +132,12 @@ var _review_font:=16
 signal site_preview_changed(quote:Dictionary)
 
 var _set_crew:Button
+var _transfer_box:VBoxContainer
+var _transfer_info:Label
+var _transfer_picker:OptionButton
+var _transfer_action:Button
+var _transfer_ticket:Dictionary={}
+var _transfer_source:=""
 var _cancel:Button
 var _repair:Button
 var _demolish:Button
@@ -151,6 +157,16 @@ var _appearance_selected:=""
 var _appearance_preview_id:=""
 var _basket_panel
 var _haul_button:Button
+var _livestock_breeding_box:VBoxContainer
+var _livestock_target:SpinBox
+var _livestock_apply:Button
+var _livestock_draft_instance:=""
+var _livestock_current_target:=-1
+var _livestock_priority:OptionButton
+var _livestock_apply_priority:Button
+var _livestock_current_priority:=-1
+var _livestock_triage:Button
+var _livestock_triage_enabled:=false
 var _basket_poll_elapsed:=0.0
 var _basket_poll_key:Array=[]
 var _raw_water_panel
@@ -177,6 +193,10 @@ var _collect_water:Button
 var _start:Button
 var _quota_panel
 var _cancel_recipe:Button
+var _job_crew_row:HBoxContainer
+var _job_crew_less:Button
+var _job_crew_more:Button
+var _job_crew_ticket:Dictionary={}
 var _last_message:=""
 var _last_ok:=true
 var _current_def:=""
@@ -202,6 +222,7 @@ func bind(authority,production,context_provider:Callable,command_dispatch:Callab
 		_material_definition="";_current_material_plan=MaterialPlans.STANDARD
 		_supply_id=""
 		_density_quote_provider=Callable();_clear_density_review()
+		_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1
 		_playability_cache.clear();_playable_count=0
 		_all_defs=[];_definitions_scope=-1
 	_authority=authority;_production=production;_context=context_provider;_production_view=production_view
@@ -245,7 +266,10 @@ func _reject_binding()->bool:
 	_material_row.hide();_material_picker.clear();_material_picker.disabled=true
 	for picker in [_def_picker,_instance_picker,_recipe_picker,_job_picker,_stock_picker,_clearance_picker]:
 		_fill(picker,[],"",func(_r):return "","Workshop unavailable")
-	for button in [_place,_preview_action,_set_crew,_cancel,_repair,_start,_cancel_recipe,_stock_reference,_collect_water,_clearance_button]:
+	_job_crew_ticket={}
+	_job_crew_row.hide()
+	_transfer_box.hide();_transfer_ticket={};_transfer_source=""
+	for button in [_place,_preview_action,_set_crew,_cancel,_repair,_start,_cancel_recipe,_job_crew_less,_job_crew_more,_stock_reference,_collect_water,_clearance_button]:
 		button.disabled=true
 	for control in [_clearance_picker,_clearance_detail,_clearance_button,_water_label,_collect_water,_project_progress,_path_snap]:control.hide()
 	for label in [_site_label,_work_label,_recipe_label,_job_detail,_stock_label]:label.text="Workshop unavailable"
@@ -253,6 +277,8 @@ func _reject_binding()->bool:
 	_clear_density_review()
 	if _quota_panel!=null:_quota_panel.hide()
 	if _basket_panel!=null:_basket_panel.update_view({})
+	if _livestock_breeding_box!=null:_livestock_breeding_box.hide()
+	_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1
 	_message.text=_last_message;_message.add_theme_color_override("font_color",(UITheme.CITY_WARN if _city_style else UITheme.WARNING))
 	site_preview_changed.emit({})
 	return false
@@ -281,7 +307,7 @@ func _switch_tab(index:int)->void:
 		_forget_review()
 		if _route_strip_panel!=null:_route_strip_panel.clear(false)
 	_active_tab=index
-	if index==1 and _binding_current():_refresh_supplies()
+	if index==1 and _binding_current():_refresh_supplies();_refresh_project_transfer()
 	if is_instance_valid(_review_toggle):_review_toggle.visible=index==0
 	for i in _tab_pages.size():
 		_tab_pages[i].visible=i==index
@@ -386,6 +412,28 @@ func _build_ui()->void:
 	_heading(col,"Construction & maintenance")
 	_instance_picker=_option(col,_select_instance)
 	_work_label=_info(col,70)
+	_livestock_breeding_box=VBoxContainer.new();col.add_child(_livestock_breeding_box);_livestock_breeding_box.hide()
+	_heading(_livestock_breeding_box,"Herd breeding")
+	var breed_help:=Label.new();breed_help.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;breed_help.text="New conception target (0 = pause). Existing pregnancies continue if healthy and space is available. The target does not cull animals, forbid capture, or change physical capacity.";_livestock_breeding_box.add_child(breed_help)
+	_livestock_target=SpinBox.new();_livestock_target.name="LivestockBreedingTarget";_livestock_target.min_value=0;_livestock_target.max_value=0;_livestock_target.step=1;_livestock_target.custom_minimum_size.y=48;_livestock_target.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_livestock_breeding_box.add_child(_livestock_target)
+	_livestock_apply=_button(_livestock_breeding_box,"Apply breeding target",func():
+		if not _guard_binding() or _livestock_apply.disabled or _livestock_draft_instance!=_current_instance:return
+		_send({"action":"set_livestock_breeding_target","instance_id":_current_instance,"target":int(_livestock_target.value)}))
+	_livestock_apply.name="LivestockApplyBreedingTarget";_livestock_apply.custom_minimum_size.y=48
+	_heading(_livestock_breeding_box,"Keeper & supply priority")
+	var priority_help:=Label.new();priority_help.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;priority_help.text="High pens get first access to the next day's available workers, feed and water. Equal priorities rotate; high priority may leave other pens short. Does not change already paid supplies.";_livestock_breeding_box.add_child(priority_help)
+	_livestock_priority=OptionButton.new();_livestock_priority.name="LivestockSupplyPriority";_livestock_priority.custom_minimum_size.y=48;_livestock_breeding_box.add_child(_livestock_priority)
+	for label in ["Low","Normal","High"]:_livestock_priority.add_item(label)
+	_livestock_apply_priority=_button(_livestock_breeding_box,"Apply supply priority",func():
+		if not _guard_binding() or _livestock_apply_priority.disabled or _livestock_draft_instance!=_current_instance:return
+		_send({"action":"set_livestock_supply_priority","instance_id":_current_instance,"priority":_livestock_priority.selected}))
+	_livestock_apply_priority.name="LivestockApplySupplyPriority";_livestock_apply_priority.custom_minimum_size.y=48
+	_heading(_livestock_breeding_box,"Welfare-first rations")
+	var triage_help:=Label.new();triage_help.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;triage_help.text="Prioritize weaker, thirsty, hungry, young and expectant animals within this pen. This reallocates scarce existing rations; it is not medicine or guaranteed recovery.";_livestock_breeding_box.add_child(triage_help)
+	_livestock_triage=_button(_livestock_breeding_box,"Enable welfare-first",func():
+		if not _guard_binding() or _livestock_triage.disabled or _livestock_draft_instance!=_current_instance:return
+		_send({"action":"set_livestock_welfare_triage","instance_id":_current_instance,"enabled":not _livestock_triage_enabled}))
+	_livestock_triage.name="LivestockWelfareTriage";_livestock_triage.custom_minimum_size.y=48
 	_basket_panel=BasketPanel.new();col.add_child(_basket_panel);_basket_panel.configure(_send)
 	_haul_button=_button(col,"Open local logistics",func():
 		if _guard_binding() and not _current_instance.is_empty() and HaulCatalog.has(str(_authority.get_instance(_current_instance).get("definition_id",""))):haul_requested.emit(_current_instance))
@@ -395,6 +443,10 @@ func _build_ui()->void:
 	var wl:=Label.new();wl.text="Work crew";workers_row.add_child(wl)
 	_crew=SpinBox.new();_crew.min_value=0;_crew.max_value=16;_crew.step=1;_crew.size_flags_horizontal=Control.SIZE_EXPAND_FILL;workers_row.add_child(_crew)
 	_set_crew=_button(workers_row,"Apply",_apply_crew)
+	_transfer_box=VBoxContainer.new();col.add_child(_transfer_box);_transfer_box.hide()
+	_transfer_info=Label.new();_transfer_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_transfer_box.add_child(_transfer_info)
+	_transfer_picker=_option(_transfer_box,_select_transfer_source);_transfer_picker.name="ProjectCrewDonor"
+	_transfer_action=_button(_transfer_box,"Move 1 requested worker",_transfer_project_worker);_transfer_action.name="TransferProjectWorker"
 	var actions:=HBoxContainer.new();col.add_child(actions)
 	_cancel=_button(actions,"Cancel project",_cancel_selected)
 	_repair=_button(actions,"Repair",_repair_selected)
@@ -455,6 +507,10 @@ func _build_ui()->void:
 	_quota_panel=QuotaPanel.new();col.add_child(_quota_panel);_quota_panel.configure(_send)
 	_job_picker=_option(col,_select_job)
 	_job_detail=_info(col,45)
+	_job_crew_row=HBoxContainer.new();col.add_child(_job_crew_row)
+	_job_crew_less=_button(_job_crew_row,"− Crew",func():_change_job_crew(-1));_job_crew_less.name="DecreaseActiveRecipeCrew"
+	_job_crew_more=_button(_job_crew_row,"+ Crew",func():_change_job_crew(1));_job_crew_more.name="IncreaseActiveRecipeCrew"
+	_job_crew_row.hide()
 	_cancel_recipe=_button(col,"Cancel selected production",_cancel_job)
 	col=_tab_pages[3]
 	_heading(col,"Available stocks")
@@ -468,6 +524,14 @@ func _build_ui()->void:
 
 func set_mobile_touch_style(height:float,font:int)->void:
 	_review_touch=height;_review_font=font
+	if is_instance_valid(_transfer_box):
+		for control in [_transfer_picker,_transfer_action]:
+			if control.custom_minimum_size.y!=height:control.custom_minimum_size.y=height
+			if control.get_theme_font_size("font_size")!=font:control.add_theme_font_size_override("font_size",font)
+	if is_instance_valid(_job_crew_row):
+		for button in [_job_crew_less,_job_crew_more]:
+			if button.custom_minimum_size!=Vector2(height,height):button.custom_minimum_size=Vector2(height,height)
+			if button.get_theme_font_size("font_size")!=font:button.add_theme_font_size_override("font_size",font)
 	if is_instance_valid(_survey_box):
 		_survey_info.add_theme_font_size_override("font_size",font)
 		for button in _survey_box.get_child(1).get_children():button.custom_minimum_size.y=height
@@ -483,6 +547,15 @@ func set_mobile_touch_style(height:float,font:int)->void:
 	if is_instance_valid(_density_review):
 		_density_review.custom_minimum_size.y=maxf(height,48.0)
 		_density_review.add_theme_font_size_override("font_size",font)
+	if _livestock_target!=null:
+		_livestock_target.custom_minimum_size.y=maxf(height,48.0)
+		_livestock_target.get_line_edit().add_theme_font_size_override("font_size",font)
+		_livestock_apply.custom_minimum_size.y=maxf(height,48.0)
+		_livestock_apply.add_theme_font_size_override("font_size",font)
+	if _livestock_priority!=null:
+		for control in [_livestock_priority,_livestock_apply_priority,_livestock_triage]:
+			control.custom_minimum_size.y=maxf(height,48.0)
+			control.add_theme_font_size_override("font_size",font)
 	if _basket_panel!=null:_basket_panel.set_mobile_touch_style(height,font)
 	if _raw_water_panel!=null:_raw_water_panel.set_mobile_touch_style(height,font)
 	if _portable_panel!=null:
@@ -1108,6 +1181,7 @@ Missing: "+_resources(q.missing)
 
 func _refresh_instance()->void:
 	if not _guard_binding():return
+	_refresh_project_transfer()
 	_refresh_cache()
 	_refresh_housing_appearance()
 	_project_progress.hide()
@@ -1116,7 +1190,9 @@ func _refresh_instance()->void:
 	if _portable_panel!=null:_portable_panel.hide()
 	if _surface_panel!=null:_surface_panel.hide()
 	if _light_label!=null:_light_label.hide();_light_toggle.hide()
+	if _livestock_breeding_box!=null:_livestock_breeding_box.hide()
 	if _current_instance.is_empty():
+		_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1
 		_clear_density_review()
 		_demolish.hide();_demolish_info.hide();_demolition_ticket={}
 		_work_label.text="Place a blueprint to begin.";_set_crew.disabled=true;_cancel.disabled=true;_repair.disabled=true;return
@@ -1144,8 +1220,35 @@ func _refresh_instance()->void:
 		var pen:Dictionary=p.livestock
 		_work_label.text+="\nLivestock: %d / %d • keepers %d\nFinite grass: %d / %d • food %d/%d • water %d/%d"%[pen.animals,pen.capacity,pen.keepers,pen.forage,pen.forage_capacity,pen.food,pen.food_need,pen.water,pen.water_need]
 		if pen.animals==0:_work_label.text+="\nEmpty pen. Search the wilderness for compatible animals."
-		else:_work_label.text+="\nAnimals: "+_resources(pen.species)+"\nLast collected goods: "+_resources(pen.outputs)
+		else:
+			_work_label.text+="\nAnimals: "+_resources(pen.species)+"\nLast collected goods: "+_resources(pen.outputs)
+			_work_label.text+="\nAdults/elders %d • young %d • pregnant/incubating %d\nWelfare: hungry %d • thirsty %d • low health %d"%[int(pen.get("adults",0)),int(pen.get("juveniles",0)),int(pen.get("pregnancies",0)),int(pen.get("hungry",0)),int(pen.get("thirsty",0)),int(pen.get("weak",0))]
+			_work_label.text+="\nLast prepared day %d • remaining food %d • remaining water %d"%[int(pen.day),int(pen.get("food_left",0)),int(pen.get("water_left",0))]
+		if bool(pen.get("policy_editable",false)):
+			var target:=int(pen.breeding_target)
+			var priority:=int(pen.get("supply_priority",1))
+			if _livestock_draft_instance!=_current_instance or _livestock_current_priority!=priority:
+				_livestock_priority.select(priority);_livestock_current_priority=priority
+			_work_label.text+="\nKeeper & supplies: "+["Low","Normal","High"][priority]
+			_work_label.text+="\nNew breeding: "+("paused" if target==0 else "target %d%s"%[target," (reached)" if bool(pen.breeding_target_reached) else ""])
+			_livestock_breeding_box.show()
+			_livestock_target.max_value=int(pen.capacity)
+			# Preserve the draft while live stock refreshes; replace only on
+			# owner/selection change or authoritative policy change.
+			if _livestock_draft_instance!=_current_instance or _livestock_current_target!=target:
+				_livestock_target.set_value_no_signal(target)
+				_livestock_draft_instance=_current_instance;_livestock_current_target=target
+			_livestock_apply.disabled=_authority.pending_work() or not bool(_ctx().get("quota_boundary",true))
+			_livestock_target.editable=not _livestock_apply.disabled
+			_livestock_priority.disabled=_livestock_apply.disabled
+			_livestock_apply_priority.disabled=_livestock_apply.disabled
+			_livestock_triage_enabled=bool(pen.get("welfare_triage",false))
+			_livestock_triage.text="Disable welfare-first" if _livestock_triage_enabled else "Enable welfare-first"
+			_livestock_triage.disabled=_livestock_apply.disabled
+			_work_label.text+="\nWelfare-first: "+("enabled" if _livestock_triage_enabled else "disabled")
+		else:_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1
 		if not str(pen.get("blocked","")).is_empty():_work_label.text+="\n"+str(pen.blocked)
+	else:_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1
 	if p.has("path_connectivity"):
 		var connection:Dictionary=p.path_connectivity
 		if not connection.is_empty():
@@ -1310,6 +1413,7 @@ func _refresh_jobs()->void:
 func _refresh_job_detail()->void:
 	if not _guard_binding():return
 	_cancel_recipe.disabled=true
+	_job_crew_ticket={};_job_crew_row.hide();_job_crew_less.disabled=true;_job_crew_more.disabled=true
 	if _current_job.is_empty():_job_detail.text="No selected production job.";return
 	var view:Variant=_production_view.job_snapshot(_current_job)
 	if not ProductionViewSource.valid_job(view,_current_job):
@@ -1318,6 +1422,21 @@ func _refresh_job_detail()->void:
 	var recipe_row:Dictionary=_production.recipe(str(job.recipe_id))
 	_job_detail.text="%s • %s\nElapsed %s/%s h • Labor %s/%s h • Crew %s\nOutput: %s"%[str(recipe_row.get("name",job.recipe_id)),job.status,job.elapsed_hours,recipe_row.get("min_hours",0),job.labor_done,recipe_row.get("labor_hours",0),job.workers,_resources(recipe_row.get("outputs",{}))]
 	_cancel_recipe.disabled=job.status not in ["running","blocked_output"] or _authority.pending_work()
+	if job.status in ["running","blocked_output"] and _authority.has_method("recipe_crew_quote"):
+		var ticket:Dictionary=_authority.recipe_crew_quote(_current_job)
+		if ticket.get("ok",false) and int(ticket.workers)==int(job.workers):
+			_job_crew_ticket=ticket;_job_crew_row.show()
+			_job_crew_less.disabled=int(ticket.workers)<=0
+			_job_crew_more.disabled=int(ticket.workers)>=int(ticket.max_workers)
+			_job_detail.text+="\nRequested this job: %d / %d max (recipe maximum %d; %d unallocated). Citizens select shifts voluntarily."%[ticket.workers,ticket.max_workers,ticket.recipe_max_workers,ticket.available]
+			if int(ticket.workers)==0:_job_detail.text+="\nLabor paused; existing reservations remain held. Completed work may still deliver output."
+
+func _change_job_crew(delta:int)->void:
+	if not _guard_binding() or _job_crew_ticket.is_empty() or _job_crew_ticket.get("job_id","")!=_current_job or delta not in [-1,1]:return
+	var ticket:=_job_crew_ticket
+	var target:=int(ticket.workers)+delta
+	if target<0 or target>int(ticket.max_workers):return
+	_send({"action":"set_recipe_workers","job_id":_current_job,"day":int(ticket.day),"expected_workers":int(ticket.workers),"workers":target})
 
 func _select_clearance(i:int)->void:
 	if not _guard_binding():return
@@ -1362,6 +1481,8 @@ func _send(action:Dictionary)->void:
 	if not r is Dictionary:_last_ok=false;_last_message="Command returned no result";refresh();return
 	_last_ok=bool(r.get("ok",false))
 	_last_message="Accepted" if _last_ok else str(r.get("reason",r.get("error","Command rejected")))
+	if _last_ok and str(action.action) in ["set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage"]:_last_message=str(r.get("reason","Livestock policy updated."))
+	if _last_ok and str(action.action) in ["set_recipe_workers","transfer_project_worker"]:_last_message=str(r.get("reason","Requested crew updated."))
 	if _last_ok and str(action.action) in ["cache_deposit","cache_retrieve"]:_last_message=str(r.get("reason","Storage transfer accepted."))
 	if str(action.action)=="plan_route_strip":_last_message=str(r.get("reason","Route placement rejected"))
 	if _last_ok and str(action.action)=="redevelop_housing_appearance":_last_message=str(r.get("reason","Housing appearance changed; no stock change."))
@@ -1393,6 +1514,36 @@ func _place_selected()->void:
 	if Plots.is_plot(_current_def):action["plot_width"]=_plot_width;action["plot_depth"]=_plot_depth
 	_send(action)
 func _apply_crew()->void:_send({"action":"set_crew","instance_id":_current_instance,"workers":int(_crew.value)})
+## Compact project priority controls: actual donor and receiving workload,
+## not an instruction to move or force a particular citizen.
+func _refresh_project_transfer()->void:
+	if not is_instance_valid(_transfer_box):return
+	if _active_tab!=1 or _current_instance.is_empty() or not _authority.has_method("project_transfer_options"):
+		_transfer_box.hide();_transfer_ticket={};return
+	var option:Dictionary=_authority.project_transfer_options(_current_instance)
+	if not option.get("ok",false):_transfer_box.hide();_transfer_ticket={};return
+	_transfer_box.show()
+	if option==_transfer_ticket:return
+	_transfer_ticket=option
+	var donors:Array=option.donors
+	_transfer_info.text="Move one requested worker here from another active project. Citizens select willing shifts."
+	if donors.is_empty():_transfer_info.text="No other active project has a requested worker to transfer."
+	elif int(option.donor_count)>donors.size():_transfer_info.text+=" Showing the first %d of %d eligible projects."%[donors.size(),option.donor_count]
+	var selected:=_fill(_transfer_picker,donors,_transfer_source,func(row):return "%s · %s (%d)"%[row.id,row.name,row.workers],"No donor project")
+	_transfer_source=str(donors[selected].id) if selected>=0 else ""
+	_transfer_action.disabled=selected<0
+
+func _select_transfer_source(index:int)->void:
+	var donors:Array=_transfer_ticket.get("donors",[])
+	if index>=0 and index<donors.size():_transfer_source=str(donors[index].id);_transfer_action.disabled=false
+
+func _transfer_project_worker()->void:
+	if not _guard_binding() or _active_tab!=1 or _transfer_ticket.get("target_id","")!=_current_instance or _transfer_action.disabled:return
+	for donor in _transfer_ticket.get("donors",[]):
+		if str(donor.id)!=_transfer_source:continue
+		_send({"action":"transfer_project_worker","source_id":_transfer_source,"target_id":_current_instance,"day":int(_transfer_ticket.day),"expected_source":int(donor.workers),"expected_target":int(_transfer_ticket.workers)})
+		return
+
 func _cancel_selected()->void:_send({"action":"cancel","instance_id":_current_instance})
 func _repair_selected()->void:_send({"action":"repair","instance_id":_current_instance})
 func _refresh_demolition(b:Dictionary)->void:

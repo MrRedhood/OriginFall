@@ -120,13 +120,18 @@ func _run() -> void:
 	var pan := setup()
 	pan.set_active_bounds(Vector2i(0, 0), Vector2i(2, 2))
 	ck(pan.advance_to(360) and pan.snapshot() == ref, "camera pan cannot change authority")
+	# Labeled diagnostic view fixture; live cap enforcement is covered by
+	# verify_livestock_economy using actual production receipts.
+	var ledger := {"owners":{"production_receipts":{"remaining":100,"status":"warning"}}, "warnings":["production_receipts"], "last_reasons":{"livestock":"Fixture owner refusal"}}
 	var overlay := Overlay.new()
-	overlay.bind(func(): return {"render_window_km": 12, "loaded_chunks": 9, "active_triangles": 1000, "background_tick_usec": 32})
+	overlay.bind(func(): return {"render_window_km": 12, "loaded_chunks": 9, "active_triangles": 1000, "background_tick_usec": 32, "ledger_capacity":ledger})
 	root.add_child(overlay)
 	overlay.set_open(true)
 	var report: Dictionary = overlay.report()
 	ck(report.active_window_km == 12 and report.loaded_chunks == 9 and report.active_triangles == 1000, "overlay uses actual provider")
 	ck(report.background_tick_usec == 32 and not report.physical_device_verified, "tick and no hardware claim")
+	ck(report.world_metrics.ledger_capacity == ledger, "copyable benchmark preserves exact capacity diagnostics")
+	ck("Ledger warning: 100 left" in overlay._label.text and "production receipts" in overlay._label.text, "visible benchmark warning identifies owner and remaining capacity")
 	if DisplayServer.get_name() == "headless":
 		ck(report.fps == null and report.draw_calls == null, "headless FPS explicitly unavailable")
 	overlay.set_interaction_enabled(false)

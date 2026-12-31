@@ -41289,11 +41289,105 @@
       "min_hours": 12,
       "labor_hours": 5,
       "max_workers": 2
+    },
+    {
+      "id": "village_kiln_quicklime",
+      "name": "Prepare quicklime at village kiln",
+      "inputs": {
+        "limestone": 10,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "quicklime": 8
+      },
+      "loss_units": 4,
+      "workstation": "BLD-000040",
+      "min_hours": 12,
+      "labor_hours": 6,
+      "era": "Classical",
+      "tech": "masonry.mortar",
+      "max_workers": 2
+    },
+    {
+      "id": "stonework_slaked_lime",
+      "name": "Prepare slaked lime at stonecutting workshop",
+      "inputs": {
+        "quicklime": 8,
+        "river_freshwater": 2
+      },
+      "outputs": {
+        "slaked_lime": 8
+      },
+      "loss_units": 2,
+      "workstation": "BLD-000195",
+      "min_hours": 3,
+      "labor_hours": 5,
+      "era": "Classical",
+      "tech": "masonry.mortar",
+      "max_workers": 2
+    },
+    {
+      "id": "stonework_lime_mortar",
+      "name": "Prepare lime mortar at stonecutting workshop",
+      "inputs": {
+        "slaked_lime": 4,
+        "river_sand": 7,
+        "river_freshwater": 2
+      },
+      "outputs": {
+        "lime_mortar": 11
+      },
+      "loss_units": 2,
+      "era": "Classical",
+      "tech": "masonry.mortar",
+      "workstation": "BLD-000195",
+      "min_hours": 3,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "stonework_pumice_aggregate",
+      "name": "Grade pumice aggregate and dust at stonecutting workshop",
+      "inputs": {
+        "pumice_rough_block": 10
+      },
+      "outputs": {
+        "pumice_crushed_aggregate": 7,
+        "pumice_stone_dust": 2
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "stone.aggregate",
+      "workstation": "BLD-000195",
+      "min_hours": 3,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "stonework_pozzolanic_concrete",
+      "name": "Prepare pozzolanic lime-pumice concrete stock",
+      "inputs": {
+        "slaked_lime": 4,
+        "pumice_stone_dust": 2,
+        "pumice_crushed_aggregate": 7,
+        "river_sand": 6,
+        "river_freshwater": 2
+      },
+      "outputs": {
+        "concrete_mix": 18
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "masonry.concrete",
+      "workstation": "BLD-000195",
+      "min_hours": 6,
+      "labor_hours": 8,
+      "max_workers": 2
     }
   ],
   "dependency_report": {
-    "recipe_count": 843,
-    "unique_products": 591,
+    "recipe_count": 848,
+    "unique_products": 593,
     "required_external_stock_ids": [
       "adzuki_bean_pod",
       "aetherstone",
@@ -41624,7 +41718,6 @@
       "silver_birch_log",
       "silver_carp_meat",
       "sisal_leaf",
-      "slaked_lime",
       "sloe",
       "smithsonite_ore",
       "soapstone",
@@ -41832,6 +41925,6 @@
       }
     ],
     "cycles": [],
-    "uncovered_resource_count": 1990
+    "uncovered_resource_count": 1988
   }
 }

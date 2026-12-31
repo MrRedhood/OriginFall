@@ -29,6 +29,8 @@ const SettlementJournal=preload("res://game/scripts/settlement_event_journal.gd"
 var city_journal
 var _journal_poll_ms:=-1000
 var _journal_tax_choice_active:=false
+var _journal_reserve_key:Array=[]
+var _journal_reserve_alerts:Array[Dictionary]=[]
 const VirtualRegionState=preload("res://game/scripts/virtual_region_state.gd")
 const VirtualBenchmark=preload("res://game/scripts/virtual_benchmark_overlay.gd")
 const VirtualMarkers=preload("res://game/scripts/virtual_structure_markers.gd")
@@ -181,6 +183,7 @@ func snapshot_metrics()->Dictionary:
 	report["origin_shifts"]=virtual_rebases
 	report["background_tick_usec"]=virtual_regions.last_tick_usec if virtual_regions!=null else 0
 	report["background_regions"]=virtual_regions.metrics() if virtual_regions!=null else {}
+	if workshop!=null and workshop.ready:report["ledger_capacity"]=workshop.ledger_capacity_report()
 	report["far_structure_markers"]=virtual_markers.metrics() if virtual_markers!=null else {}
 	report["v1_citizen_registry_ready"]=_virtual_citizen_art_ready
 	if settler_view!=null and settler_view.has_method("v1_metrics"):report["citizen_lod"]=settler_view.v1_metrics()
@@ -2020,7 +2023,7 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 			city_journal.record(_current_game_day(),str(result.get("reason","District plans accepted.")),"result")
 	if result.get("ok",false):
 		_virtual_marker_dirty=true
-		if city_journal!=null and not (_journal_tax_choice_active and str(cmd.get("action",""))=="set_origincoin_tax") and str(cmd.get("action","")) in ["set_origincoin_tax","place","redevelop_housing_density","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest","demolish","haul_assemble","haul_cancel_assembly","haul_request","haul_cancel","raw_tank_transfer","raw_tank_withdraw","raw_tank_cancel","surface_bind","surface_clear","portable_relocate","portable_cancel"]:
+		if city_journal!=null and not (_journal_tax_choice_active and str(cmd.get("action",""))=="set_origincoin_tax") and str(cmd.get("action","")) in ["set_origincoin_tax","place","redevelop_housing_density","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest","farm_auto_harvest","demolish","haul_assemble","haul_cancel_assembly","haul_request","haul_cancel","raw_tank_transfer","raw_tank_withdraw","raw_tank_cancel","surface_bind","surface_clear","portable_relocate","portable_cancel","set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage"]:
 			var action:String=str(cmd.action)
 			var text:String=str(result.get("reason",""))
 			if action=="demolish":
@@ -2178,11 +2181,28 @@ func _city_journal_tick()->void:
 		city_journal.observe_tax_pressure(d,workshop.money.active() and not workshop.extinct(),int(workshop.money.tax_rate),workshop.survival.mean_wellbeing())
 	city_journal.observe_projects(d,_settlement_needs_view(),workshop.construction)
 
+func _city_reserve_alerts()->Array[Dictionary]:
+	if not _economy_settled() or workshop.survival==null or workshop.camp==null:return []
+	var key:Array=[_city_inventory_revision(),workshop.survival.get_instance_id(),workshop.survival.last_day]
+	if key==_journal_reserve_key:return _journal_reserve_alerts
+	_journal_reserve_key=key;_journal_reserve_alerts=[]
+	var reserve:Dictionary=workshop.survival.ration_reserve_view()
+	var people:int=reserve.population
+	if people<=0:return _journal_reserve_alerts
+	# Warn early from actual available eligible stock, never overcount
+	# reserved materials or promise future deliveries.
+	for pair in [["Food","food"],["Water","water"]]:
+		var amount:int=reserve[pair[1]]
+		if amount>people*3:continue
+		var severity:="Critical" if amount<people else "Low reserve"
+		_journal_reserve_alerts.append({"group":pair[0],"severity":severity,"text":"%s: %d eligible rations available for %d living residents. %.1f days at current population, assuming no new supply."%[pair[0],amount,people,float(amount)/float(people)]})
+	return _journal_reserve_alerts
+
 func _city_journal_view()->Dictionary:
 	if city_journal==null:return {}
 	var ready:=_economy_settled()
 	var available:int=int(workshop.construction.workforce_snapshot().available) if ready and not city_journal.is_tax_pending() else 0
-	var state:Dictionary={"day":_current_game_day(),"entries":city_journal.entries,"pending":city_journal.pending,"available_workers":available,"ready":ready}
+	var state:Dictionary={"day":_current_game_day(),"entries":city_journal.entries,"pending":city_journal.pending,"available_workers":available,"ready":ready,"reserve_alerts":_city_reserve_alerts()}
 	if city_journal.is_tax_pending() and workshop.money!=null and workshop.survival!=null:
 		state["tax_rate"]=int(workshop.money.tax_rate)
 		state["wellbeing"]=workshop.survival.mean_wellbeing()

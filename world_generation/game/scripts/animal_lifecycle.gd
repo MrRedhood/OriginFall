@@ -322,6 +322,10 @@ func _adult_fertile(l: Dictionary, p: Dictionary, day: int) -> bool:
 	return age >= int(p["maturity_days"]) and age < int(float(p["max_age_days"]) * 0.82) and not l.is_empty() and int(l.get("schema_version", 0)) == SCHEMA_VERSION
 
 func eligible_pair(actor: Dictionary, partner: Dictionary, profile: Dictionary, day: int) -> bool:
+	# A managed herd's soft target applies at conception only. Keeping
+	# this separate from wellbeing preserves an ongoing gestation.
+	if not bool(actor.get("conception_allowed", true)) or not bool(partner.get("conception_allowed", true)):
+		return false
 	var l: Dictionary = _life(actor)
 	var key: String = str(l.get("species_key", ""))
 	if not _ready or not _traits.has(key) or str(profile.get("species_key", key)) != key or _actor_id(actor).is_empty():

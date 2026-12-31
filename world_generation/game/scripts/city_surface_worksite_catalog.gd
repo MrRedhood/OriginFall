@@ -25,7 +25,10 @@ static func _load()->bool:
 		if not r is Dictionary or r.get("id")!=IDS[i] or not r.get("name") is String or r.get("era") not in ["Stone Age","Neolithic"] or r.get("style") not in ["shade","yard","canvas"] or not r.get("resources") is Array or r.resources.is_empty() or r.resources.size()>3 or not r.get("source") is String or not _sha(doc.source_sha256.get(r.source)) or not _sha(r.get("source_mesh_sha256")):return false
 		var prior:=""
 		for res in r.resources:
-			if not res is String or res<=prior or res not in ["cobble","basalt","obsidian","river_sand","river_gravel","alluvial_clay"]:return false
+			if not res is String or res<=prior or res not in ["cobble","basalt","obsidian","river_sand","river_gravel","alluvial_clay","limestone"]:return false
+			# Only the original generic exposed surface-stone camp has this
+			# exact authored capability. Do not admit an unrelated site.
+			if res=="limestone" and r.id!="BLD-000161":return false
 			prior=res
 		for k in ["width_m","height_m","depth_m","site_width_m","site_depth_m"]:
 			if not _num(r.get(k),1,30):return false

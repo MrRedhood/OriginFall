@@ -7,6 +7,7 @@ const Managed=preload("res://game/scripts/managed_livestock.gd")
 const Session=preload("res://game/scripts/independent_session.gd")
 const Regions=preload("res://game/scripts/virtual_region_state.gd")
 const Coordinates=preload("res://game/scripts/virtual_world_coordinates.gd")
+const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
 const TECHS:=["wood.basic"]
 const KEEPERS:=["keeper-1","keeper-2","keeper-3","keeper-4","keeper-5","keeper-6"]
 class LifetimeFixture:
@@ -133,6 +134,82 @@ func _full_save_fixture(w,position:Dictionary,source:Dictionary)->void:
 		if not step.ok:check(false,"Full save fixture follow-up calendar");return
 		if not step.pending:break
 	check(e.husbandry.prepare(target,e,owner,p,["fixture-keeper"],"Neolithic"),"Actual consumed ration and output in complete save")
+	var default_husbandry:Dictionary=e.husbandry.snapshot()
+	var before_policy_stock:Dictionary=p.snapshot()
+	var before_policy_hash:String=e.state_hash()
+	var physical_capacity:int=e.husbandry.capacity(b.id)
+	var request:={"api":1,"action":"set_livestock_breeding_target","instance_id":b.id,"target":physical_capacity}
+	check(session.command(request,target).ok and e.state_hash()==before_policy_hash and not e.husbandry.pens[b.id].has("breed_target"),"Default breeding command is exact legacy no-op")
+	for invalid_target in [-1,physical_capacity+1,1.5,"2",true]:
+		var bad:=request.duplicate(true);bad.target=invalid_target
+		check(not session.command(bad,target).ok,"Reject malformed breeding target "+str(invalid_target))
+	var bad_id:=request.duplicate(true);bad_id.instance_id="nonexistent-pen"
+	check(not session.command(bad_id,target).ok and not session.command(request,target+1).ok,"Reject nonexistent pen and calendar mismatch")
+	check(e.state_hash()==before_policy_hash and p.snapshot()==before_policy_stock,"Rejected targets mutate neither animal identity nor paid stock")
+	var priority_request:={"api":1,"action":"set_livestock_supply_priority","instance_id":b.id,"priority":1}
+	check(session.command(priority_request,target).ok and e.state_hash()==before_policy_hash,"Default priority is exact legacy no-op")
+	for invalid_priority in [-1,3,1.5,"2",true]:
+		var bad:=priority_request.duplicate(true);bad.priority=invalid_priority
+		check(not session.command(bad,target).ok,"Reject malformed supply priority "+str(invalid_priority))
+	check(not session.command(priority_request,target+1).ok and e.state_hash()==before_policy_hash and p.snapshot()==before_policy_stock,"Priority rejects wrong calendar without stock/identity change")
+	var triage_request:={"api":1,"action":"set_livestock_welfare_triage","instance_id":b.id,"enabled":false}
+	check(session.command(triage_request,target).ok and e.state_hash()==before_policy_hash,"Default welfare triage is exact legacy no-op")
+	for invalid_enabled in [-1,0,1,"true",null]:
+		var bad:=triage_request.duplicate(true);bad.enabled=invalid_enabled
+		check(not session.command(bad,target).ok,"Reject malformed welfare policy "+str(invalid_enabled))
+	check(not session.command(triage_request,target+1).ok and e.state_hash()==before_policy_hash and p.snapshot()==before_policy_stock,"Welfare policy rejects wrong calendar without change")
+	# Real project pane, actual session owner, actual physical click. This
+	# is not a synthetic signal or a separate mock breeding authority.
+	root.size=Vector2i(640,320)
+	var panel=PanelScript.new()
+	root.add_child(panel)
+	panel.position=Vector2(20,20);panel.size=Vector2(600,750)
+	check(panel.bind(owner,p,func():return session.context(b.lat,b.lon),func(cmd):return session.command(cmd,target)) and panel.select_building_instance(b.id),"Actual workshop bound to livestock session")
+	panel._switch_tab(1);panel.set_mobile_touch_style(120,32)
+	for n in range(5):await process_frame
+	check(panel._livestock_breeding_box.is_visible_in_tree() and panel._livestock_target.max_value==physical_capacity and panel._livestock_target.value==physical_capacity,"Actual breeding controls visible with real capacity")
+	panel._livestock_target.value=0
+	panel.refresh()
+	check(panel._livestock_target.value==0,"Live refresh preserves unapplied target draft")
+	panel._tab_scroll.ensure_control_visible(panel._livestock_apply)
+	for n in range(8):await process_frame
+	var button:=panel._livestock_apply as Button
+	var point_px:=Geometry.point(button,button.size*.5)
+	check(button.size.y*Geometry.window_from_local(button).y.length()>=47.5 and Rect2(Vector2.ZERO,Vector2(root.size)).has_point(point_px),"Mobile apply has real physical touch target")
+	for pressed in [true,false]:
+		var event:=InputEventMouseButton.new();event.position=point_px;event.global_position=point_px;event.button_index=MOUSE_BUTTON_LEFT;event.pressed=pressed
+		root.push_input(event,false)
+	for n in range(4):await process_frame
+	check(panel.shown_state().ok and e.husbandry.breeding_target(b.id)==0 and panel._work_label.text.contains("New breeding: paused"),"Actual mobile apply pauses new breeding and displays authority receipt")
+	check(p.snapshot()==before_policy_stock and e.husbandry.count(b.id)==1 and e.husbandry.capacity(b.id)==physical_capacity,"Policy changes neither inventory, animal count, nor physical capacity")
+	check(panel._livestock_priority.selected==1,"Real workshop presents preexisting normal priority")
+	panel._livestock_priority.select(2);panel.refresh()
+	check(panel._livestock_priority.selected==2,"Unapplied priority survives live refresh")
+	panel._tab_scroll.ensure_control_visible(panel._livestock_apply_priority)
+	for n in range(8):await process_frame
+	var priority_button:=panel._livestock_apply_priority as Button
+	var priority_px:=Geometry.point(priority_button,priority_button.size*.5)
+	check(priority_button.size.y*Geometry.window_from_local(priority_button).y.length()>=47.5 and Rect2(Vector2.ZERO,Vector2(root.size)).has_point(priority_px),"Priority apply has physical mobile touch target")
+	for pressed in [true,false]:
+		var event:=InputEventMouseButton.new();event.position=priority_px;event.global_position=priority_px;event.button_index=MOUSE_BUTTON_LEFT;event.pressed=pressed
+		root.push_input(event,false)
+	for n in range(4):await process_frame
+	check(panel.shown_state().ok and e.husbandry.supply_priority(b.id)==2 and panel._work_label.text.contains("Keeper & supplies: High"),"Actual mobile priority command and authority view")
+	check(p.snapshot()==before_policy_stock and e.husbandry.count(b.id)==1,"Priority does not retroactively spend paid stock")
+	check(not panel._livestock_triage_enabled,"Project pane initializes welfare policy from actual authority")
+	panel._tab_scroll.ensure_control_visible(panel._livestock_triage)
+	for n in range(8):await process_frame
+	var triage_button:=panel._livestock_triage as Button
+	var triage_px:=Geometry.point(triage_button,triage_button.size*.5)
+	check(triage_button.size.y*Geometry.window_from_local(triage_button).y.length()>=47.5 and Rect2(Vector2.ZERO,Vector2(root.size)).has_point(triage_px),"Welfare toggle physical mobile touch target")
+	for pressed in [true,false]:
+		var event:=InputEventMouseButton.new();event.position=triage_px;event.global_position=triage_px;event.button_index=MOUSE_BUTTON_LEFT;event.pressed=pressed
+		root.push_input(event,false)
+	for n in range(4):await process_frame
+	check(panel.shown_state().ok and e.husbandry.welfare_triage(b.id) and panel._work_label.text.contains("Welfare-first: enabled"),"Actual mobile welfare policy updates real owner and display")
+	check(p.snapshot()==before_policy_stock and e.husbandry.count(b.id)==1,"Welfare changes no paid rations or population")
+	panel.queue_free()
+	for n in range(2):await process_frame
 	var saved:Dictionary=session.snapshot(e)
 	var region=Regions.new();region.configure(w.world_seed,int(w.side_length_m)/Coordinates.REGION_M);region.advance_to(target)
 	var point:Array=w.global_meters(b.lat,b.lon)
@@ -144,6 +221,19 @@ func _full_save_fixture(w,position:Dictionary,source:Dictionary)->void:
 	if not restored.is_empty():
 		check(restored.ecology.husbandry.snapshot()==e.husbandry.snapshot() and replacement.production.snapshot()==p.snapshot(),"Full save retains exact managed ledger and production receipts")
 		check(replacement.construction.is_operational(b.id),"Restored completed pen remains operational")
+		check(restored.ecology.husbandry.breeding_target(b.id)==0 and restored.ecology.husbandry.pens[b.id].breed_target is int,"Full JSON save restores explicit integral breeding policy")
+		check(restored.ecology.husbandry.supply_priority(b.id)==2 and restored.ecology.husbandry.pens[b.id].supply_priority is int,"Full JSON save keeps exact integer supply priority")
+		check(restored.ecology.husbandry.welfare_triage(b.id),"Full save persists real welfare policy")
+		var restore_hash:String=restored.ecology.state_hash()
+		for invalid_enabled in [false,0,1,"true",null]:
+			var tampered_triage:Dictionary=_json(saved);tampered_triage.ecology.managed_livestock.pens[b.id].welfare_triage=invalid_enabled
+			check(replacement.load_snapshot(tampered_triage).is_empty() and restored.ecology.state_hash()==restore_hash,"Reject invalid/noncanonical welfare save "+str(invalid_enabled))
+		for invalid_priority in [-1,1,3,0.5,"2",true]:
+			var tampered_priority:Dictionary=_json(saved);tampered_priority.ecology.managed_livestock.pens[b.id].supply_priority=invalid_priority
+			check(replacement.load_snapshot(tampered_priority).is_empty() and restored.ecology.state_hash()==restore_hash,"Reject invalid/noncanonical priority without mutating live save "+str(invalid_priority))
+		for invalid_target in [-1,physical_capacity,physical_capacity+1,0.5,"1"]:
+			var tampered_policy:Dictionary=_json(saved);tampered_policy.ecology.managed_livestock.pens[b.id].breed_target=invalid_target
+			check(replacement.load_snapshot(tampered_policy).is_empty() and restored.ecology.state_hash()==restore_hash,"Reject invalid/noncanonical policy save without changing live owner "+str(invalid_target))
 	# Test the actual final cross-owner orphan scan and independent external
 	# collision guard on the real full-session fixture. The development
 	# supply credit is legitimate only in this fixture; no new owner is made.
@@ -191,6 +281,89 @@ func _full_save_fixture(w,position:Dictionary,source:Dictionary)->void:
 	check(e.husbandry.validate_owners(owner,e,p.snapshot(),target,people),"A historical deceased but genuine keeper ID remains valid")
 	people.residents=[]
 	check(not e.husbandry.validate_owners(owner,e,p.snapshot(),target,people),"Forged absent keeper identity rejected")
+	if not restored.is_empty():
+		check(replacement.command(priority_request,target).ok,"Reset supply priority to canonical absent field")
+		check(replacement.command(triage_request,target).ok,"Reset welfare-first to canonical absent field")
+		check(replacement.command(request,target).ok and restored.ecology.husbandry.snapshot()==default_husbandry and restored.ecology.state_hash()==before_policy_hash,"Reset to geometric target restores exact legacy ecology state hash")
+
+
+# Two actual copies from the same six constructed and populated plots. One
+# available worker and one remaining stock unit: the preferred pen must
+# receive both without retroactive reassignment or duplicate spending.
+func _priority_fixture(w,base:Dictionary,day:int)->void:
+	var control:=_copy_state(w,base);var edited:=_copy_state(w,base)
+	var ids:Array=control.life.husbandry.pens.keys();ids.sort()
+	var normal_id:String=ids[day%ids.size()]
+	var high_id:String=ids[(day+1)%ids.size()]
+	for fixture in [control,edited]:
+		var stock=fixture.stock
+		var amount:int=stock.available("river_freshwater")-1
+		check(amount>0 and stock.reserve_inputs({"river_freshwater":amount},"fixture:priority-held-water"),"Actual scarce water reservation leaves one available unit")
+		check(stock.available("river_freshwater")==1,"One available water unit, not a fabricated shortage")
+	check(edited.life.husbandry.set_supply_priority(edited.owner.get_instance(high_id),2),"High priority set on different actual managed plot")
+	check(edited.life.husbandry.set_supply_priority(edited.owner.get_instance(normal_id),0),"Previously first plot explicitly set low")
+	for fixture in [control,edited]:
+		check(_boundary(fixture,day,128,["keeper-1"]),"Actual scarcity provisioning under selected policy")
+		check(fixture.stock.audit().valid and fixture.life.husbandry.validate_owners(fixture.owner,fixture.life,fixture.stock.snapshot(),day),"Scarcity state preserves actual stock and animal receipt owners")
+		check(fixture.stock.available("river_freshwater")==0,"Precisely one remaining available water unit is consumed")
+	var c:Dictionary=control.life.husbandry.pens
+	var e:Dictionary=edited.life.husbandry.pens
+	check(c[normal_id].keepers==["keeper-1"] and c[high_id].keepers.is_empty(),"Default rotated pen receives actual scarce worker")
+	check(e[high_id].keepers==["keeper-1"] and e[normal_id].keepers.is_empty(),"High precedence changes real scarce worker allocation")
+	var cr=control.life.husbandry.history[Managed._key(normal_id,day)]
+	var er=edited.life.husbandry.history[Managed._key(high_id,day)]
+	check(int(cr.inputs.get("river_freshwater",0))==1 and int(er.inputs.get("river_freshwater",0))==1,"Exactly one paid freshwater unit allocated to intended pen in each branch")
+	check(control.life.entities.keys()==edited.life.entities.keys() and control.life.husbandry.assignments==edited.life.husbandry.assignments,"Scarce allocation changes neither lifetime IDs nor pen ownership")
+	var before:Dictionary=edited.life.husbandry.snapshot()
+	check(edited.life.husbandry.prepare(day,edited.life,edited.owner,edited.stock,["keeper-1"],"Neolithic") and edited.life.husbandry.snapshot()==before,"Same day cannot reallocate or charge twice")
+	var replay:=_copy_state(w,edited)
+	check(replay.life.husbandry.snapshot()==before,"Priority and actual shortage survive roundtrip")
+
+# Do not create or manipulate condition values. Use two exact real states
+# of the same managed herd after normal calendar advancement. Select an
+# enclosure whose observed vulnerable animal is not its lowest stable ID.
+func _triage_fixture(w,base:Dictionary,day:int)->void:
+	var control:=_copy_state(w,base);var edited:=_copy_state(w,base)
+	for fixture in [control,edited]:
+		var life=fixture.life
+		while int(life.tick)/Life.DAY_TICKS<day:life.advance_days(day,128)
+		check(advance(fixture.owner,day,128,true),"Actual normal herd physiology and production reach next boundary")
+	var life=control.life
+	var selected:=""
+	var first:="";var urgent:=""
+	var pen_ids:Array=life.husbandry.pens.keys();pen_ids.sort()
+	for id in pen_ids:
+		var ids:Array=life.husbandry.members.get(id,{}).keys();ids.sort()
+		if ids.size()<2:continue
+		var ranked:=ids.duplicate()
+		ranked.sort_custom(func(a,b):return Managed._triage_score(life.entities[a])>Managed._triage_score(life.entities[b]) if Managed._triage_score(life.entities[a])!=Managed._triage_score(life.entities[b]) else str(a)<str(b))
+		if ranked[0]!=ids[0]:
+			selected=id;first=ids[0];urgent=ranked[0];break
+	check(not selected.is_empty(),"Seeded actual herd has unequal observed welfare needs")
+	if selected.is_empty():return
+	var ordinary:Dictionary=life.entities[first];var vulnerable:Dictionary=life.entities[urgent]
+	check(Managed._triage_score(vulnerable)>Managed._triage_score(ordinary),"Selected actor has higher actual observed welfare urgency")
+	for fixture in [control,edited]:
+		var stock=fixture.stock
+		var h=fixture.life.husbandry
+		check(h.set_supply_priority(fixture.owner.get_instance(selected),2),"Both branches allocate this real pen first")
+		check(stock.reserve_inputs({"river_freshwater":stock.available("river_freshwater")-1},"fixture:triage-held-water"),"Actual owned water held except one unit")
+	check(edited.life.husbandry.set_welfare_triage(edited.owner.get_instance(selected),true),"Welfare triage enabled on real owned pen")
+	for fixture in [control,edited]:
+		check(fixture.life.husbandry.prepare(day,fixture.life,fixture.owner,fixture.stock,["keeper-1"],"Neolithic"),"Actual finite welfare allocation completes")
+		check(fixture.stock.available("river_freshwater")==0 and fixture.stock.audit().valid and fixture.life.husbandry.validate_owners(fixture.owner,fixture.life,fixture.stock.snapshot(),day),"One stock unit and owner ledger conserved")
+	var c:Dictionary=control.life.husbandry.pens[selected].rations
+	var e:Dictionary=edited.life.husbandry.pens[selected].rations
+	check(int(c[first].water_assigned)==1 and int(c[urgent].water_assigned)==0,"Original ID order receives scarce water")
+	check(int(e[first].water_assigned)==0 and int(e[urgent].water_assigned)==1,"Real welfare ordering prioritizes vulnerable actor")
+	check(control.life.entities==edited.life.entities and control.life.husbandry.assignments==edited.life.husbandry.assignments,"Allocation never modifies actor health or identity before consumption")
+	var before:Dictionary=edited.life.husbandry.snapshot()
+	var replay:=_copy_state(w,edited)
+	check(replay.life.husbandry.snapshot()==before,"Welfare and actual scarce allocations survive JSON")
+	for fixture in [control,edited,replay]:
+		while int(fixture.life.tick)/Life.DAY_TICKS<day+1:fixture.life.advance_days(day+1,7 if fixture==replay else 128)
+	check(edited.life.state_hash()==replay.life.state_hash(),"Actual welfare ration consumption deterministic across step budgets and restored state")
+	check(int(edited.life.entities[urgent].thirst)<int(control.life.entities[urgent].thirst),"Actual allocated water reduces vulnerable animal thirst next day")
 
 func _ledger_limit_fixtures(w,base:Dictionary,day:int)->void:
 	var blocked:=_copy_state(w,base)
@@ -204,6 +377,14 @@ func _ledger_limit_fixtures(w,base:Dictionary,day:int)->void:
 		if not stock.credit_external("oak_branch",1,"fixture:livestock-receipt-cap:"+str(n)):break
 		filled+=1
 	check(filled==needed,"Real production receipt capacity filled by isolated fixture")
+
+	var diagnostic:=Session.new(true)
+	diagnostic.production=stock
+	diagnostic.gathering=Session.Gather.new(life,stock)
+	var before_report:Dictionary=diagnostic.ledger_capacity_report()
+	check(before_report.owners.production_receipts.remaining==0 and before_report.owners.production_receipts.status=="full" and "production_receipts" in before_report.warnings,"Bounded diagnostics expose real full production receipt ledger")
+	check(before_report.owners.production_jobs.used==ledger.jobs.size() and before_report.owners.production_active_jobs.used==stock.active_jobs().size(),"Diagnostic job counts match real existing jobs")
+	check(Session._ledger_headroom(89,100).status=="ok" and Session._ledger_headroom(90,100).status=="warning" and Session._ledger_headroom(100,100).status=="full","Diagnostic warns at exact 90-percent threshold")
 	var before_pens:Dictionary=life.husbandry.pens.duplicate(true)
 	var before_inventory:Dictionary=stock.inventory_snapshot()
 	check(not stock.credit_external("oak_branch",1,"fixture:over-receipt-cap") and stock.last_error.contains("receipt limit"),"Global external credit reports receipt exhaustion, not duplicate ID")
@@ -219,6 +400,12 @@ func _ledger_limit_fixtures(w,base:Dictionary,day:int)->void:
 	var capped:int=life.husbandry.history.size()
 	check(not life.husbandry.prepare(day,life,owner,stock,KEEPERS,"Neolithic") and life.husbandry.last_error.contains("history limit"),"Per-livestock history limit refuses the complete daily transaction")
 	check(life.husbandry.pens==before_pens and life.husbandry.history.size()==capped and life.husbandry.last_day==before_day and stock.inventory_snapshot()==before_inventory,"History capacity preflight changes neither old ration nor shared stock")
+	var receipt_count_before:int=stock.receipt_capacity_remaining()
+	var observed:Dictionary=diagnostic.ledger_capacity_report()
+	check(observed.owners.livestock_history.used==capped and observed.owners.livestock_history.remaining==2 and observed.owners.livestock_history.status=="warning","Diagnostic reports exact remaining owner rows despite an atomic multi-row day refusing")
+	check(observed.last_reasons.livestock==life.husbandry.last_error and "history limit" in observed.last_reasons.livestock,"Actual owner refusal reason preserved in diagnostics")
+	observed.owners.livestock_history.used=-1
+	check(diagnostic.ledger_capacity_report().owners.livestock_history.used==capped and stock.receipt_capacity_remaining()==receipt_count_before,"Diagnostic is a detached view with no receipt mutation")
 	var small=Production.new(catalog)
 	check(small.credit_external("river_freshwater",1,"fixture:one-water"),"Single finite supply unit")
 	var first:={"livestock:A:0:supply":{"river_freshwater":1}}
@@ -227,6 +414,24 @@ func _ledger_limit_fixtures(w,base:Dictionary,day:int)->void:
 	var goods:={"livestock:A:0:output:chicken_egg":{"resource":"chicken_egg","quantity":1}}
 	check(small.commit_livestock_day(first,goods) and small.available("river_freshwater")==0 and small.available("chicken_egg")==1 and small.audit().valid,"Actual single atomic stock debit and product credit balance")
 	check(not small.commit_livestock_day(first,goods) and small.available("chicken_egg")==1 and small.audit().valid,"Atomic day receipt replay cannot duplicate goods")
+
+# Same real six-plot world and exact animal owner. Switching a target on
+# during an actual ongoing incubation must not abort the gestation.
+func _continue_incubation(w,base:Dictionary,pen:String,parent_id:String,day:int)->void:
+	var branch:=_copy_state(w,base)
+	var life=branch.life;var parent:Dictionary=life.entities[parent_id]
+	var gestation:Dictionary=parent.lifecycle.gestation.duplicate(true)
+	var due:=int(gestation.due_day)
+	var event:="animal_birth:"+parent_id+":"+str(int(parent.lifecycle.birth_serial))+":"+str(due)
+	var stock:Dictionary=branch.stock.snapshot()
+	var count_before:int=life.husbandry.count(pen)
+	check(life.husbandry.set_breeding_target(branch.owner.get_instance(pen),0),"Pause new breeding during actual incubation")
+	var input:Dictionary=life._life_input(parent)
+	check(not bool(input.conception_allowed) and bool(input.breeding_allowed) and parent.lifecycle.gestation==gestation and branch.stock.snapshot()==stock,"Conception target does not change gestation, wellbeing gate or finite stock")
+	for advance_day in range(day+1,due+2):
+		if not _boundary(branch,advance_day,64):check(false,"Paused target's real incubation calendar");return
+	check(life.birth_events.has(event) and int(life.birth_events.get(event,0))>0 and life.husbandry.count(pen)>count_before,"Existing healthy incubation actually delivers offspring under paused target")
+	check(life.husbandry.count(pen)<=life.husbandry.capacity(pen) and life.husbandry.breeding_target(pen)==0 and branch.stock.audit().valid and life.husbandry.validate_owners(branch.owner,life,branch.stock.snapshot(),branch.owner.current_day()),"Continued incubation respects actual geometric capacity and conservation")
 
 func run()->void:
 	# Fixture represents a mature Neolithic workforce and stock. Each
@@ -310,7 +515,13 @@ func run()->void:
 	check(initial_stock<100000 and e.husbandry.last_day==arrival,"Provisioning really debits the owned water ledger")
 	var initial_state:Dictionary=e.husbandry.snapshot()
 	check(e.husbandry.prepare(arrival,e,c,p,KEEPERS,"Neolithic") and e.husbandry.snapshot()==initial_state and p.available("river_freshwater")==initial_stock,"Same completed day is idempotent")
+	_priority_fixture(w,base,arrival+1)
+	_triage_fixture(w,base,arrival+1)
 	var peer:=_copy_state(w,base)
+	var policy_branch:=_copy_state(w,base)
+	var poultry_pen:String=plots["PBL-000099"]
+	check(policy_branch.life.husbandry.set_breeding_target(policy_branch.owner.get_instance(poultry_pen),0),"Separate exact replay branch pauses new poultry conceptions before incubation")
+	var policy_exercised:=false
 	var births:=0
 	var first_milk_day:=-1
 	var poultry_max:=0
@@ -324,6 +535,16 @@ func run()->void:
 			peer=_copy_state(w,peer)
 			check(peer.life.state_hash()==partial_hash,"Mid-day save preserves pending animal work and partly consumed rations")
 		if not _boundary(base,day,64) or not _boundary(peer,day,7):check(false,"Daily bounded ecology, construction and stock boundary · "+str(day));quit(1);return
+		if not policy_exercised:
+			if not _boundary(policy_branch,day,7):check(false,"Paused conception replay day "+str(day));quit(1);return
+			for animal_id in e.husbandry.members.get(poultry_pen,{}):
+				var actor:Dictionary=e.entities[animal_id]
+				if actor.lifecycle.gestation.is_empty():continue
+				var paused_actor:Dictionary=policy_branch.life.entities[animal_id]
+				check(paused_actor.alive and paused_actor.lifecycle.gestation.is_empty() and paused_actor.lifecycle.pending_birth.is_empty() and not bool(policy_branch.life._life_input(paused_actor).conception_allowed),"Same stable fed animal starts incubation normally but never under paused target")
+				check(policy_branch.life.husbandry.count(poultry_pen)==2 and policy_branch.stock.audit().valid,"Paused new breeding preserves original actual poultry pair and owned stock")
+				_continue_incubation(w,base,poultry_pen,animal_id,day)
+				policy_exercised=true;policy_branch={};break
 		births=int(e.event_counts.births)
 		if first_milk_day<0 and p.available("cow_milk")>0:first_milk_day=day
 		poultry_max=maxi(poultry_max,int(e.pasture_count(c.get_instance(plots["PBL-000099"]))))
@@ -333,6 +554,7 @@ func run()->void:
 		if day in [arrival+30,arrival+90,arrival+180,arrival+300,arrival+600]:
 			check(e.state_hash()==peer.life.state_hash() and p.snapshot()==peer.stock.snapshot(),"Deterministic 64-vs-7 work budget replay · day "+str(day))
 			peer=_copy_state(w,peer)
+	check(policy_exercised,"Deterministic real fixture exercised both paused conception and existing incubation")
 	check(capacity_ok,"No pen exceeds its capacity through births or catch-up")
 	check(poultry_max==5,"Ten-by-ten poultry plot reaches, but does not exceed, five-animal capacity")
 	check(first_milk_day>=arrival+283,"No milk before actual cattle gestation and calving")
@@ -374,7 +596,7 @@ func run()->void:
 	for actor in discovered:
 		if e.entities[actor].species_id=="PAN-000001":chicken_source=e.discovery_for_receipt(discovered[actor]);break
 	check(not chicken_source.is_empty(),"Actual adult chicken source for complete session save")
-	if not chicken_source.is_empty():_full_save_fixture(w,c.get_instance(plots["PBL-000099"]),chicken_source)
+	if not chicken_source.is_empty():await _full_save_fixture(w,c.get_instance(plots["PBL-000099"]),chicken_source)
 	var deprived:=_copy_state(w,base)
 	var prior_deaths:int=deprived.life.event_counts.deaths
 	var goods_before:int=deprived.stock.available("chicken_egg")

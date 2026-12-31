@@ -77,6 +77,13 @@ run city-wheat-residue-session 360 'CITY_WHEAT_RESIDUE_SESSION_QA' --script res:
 run limestone-margin 360 'LIMESTONE_MARGIN_QA' --script res://game/tests/verify_limestone_margin_stock.gd
 run limestone-downstream 360 'LIMESTONE_DOWNSTREAM_QA' --script res://game/tests/verify_limestone_downstream.gd
 run paid-roof-tile 360 'VILLAGE_KILN_ROOF_QA' --script res://game/tests/verify_village_kiln_roof_tile.gd
+run paid-lime-chain 360 'LIME_CHAIN_QA' --script res://game/tests/verify_lime_material_chain.gd
+run paid-pozzolanic-concrete 360 'POZZOLANIC_CONCRETE_QA' --script res://game/tests/verify_pozzolanic_concrete.gd
+run finite-limestone-worksite 360 'CITY_LIMESTONE_WORKSITE_QA' --script res://game/tests/verify_city_limestone_worksite_session.gd
+run recipe-crew-allocation 180 'RECIPE_CREW_ALLOCATION_QA' --script res://game/tests/verify_recipe_crew_allocation.gd
+run project-crew-transfer 180 'PROJECT_CREW_TRANSFER_QA' --script res://game/tests/verify_project_crew_transfer.gd
+run crop-auto-harvest 180 'CROP_AUTO_HARVEST_QA' --script res://game/tests/verify_crop_auto_harvest.gd
+run crop-auto-harvest-session 180 'CROP_AUTO_HARVEST_SESSION_QA' --script res://game/tests/verify_crop_auto_harvest_session.gd
 run livestock-economy 360 'LIVESTOCK_ECONOMY_QA' --script res://game/tests/verify_livestock_economy.gd
 run city-blueprint-session 240 'CITY_BLUEPRINT_SESSION_QA' --script res://game/tests/verify_city_blueprint_session.gd
 run city-density-redevelopment 360 'CITY_DENSITY_REDEVELOPMENT_QA' --script res://game/tests/verify_city_density_redevelopment.gd
@@ -85,6 +92,7 @@ run city-planning-ui 360 'CITY_PLANNING_UI_QA' --script res://game/tests/verify_
 run optional-profile-default 120 'OPTIONAL_CONTENT_PROFILE_QA' --script res://game/tests/verify_optional_content_profiles.gd
 run long-calendar 600 '"simulated_days":365' --script res://game/tests/verify_long_calendar.gd
 run city-regional-haul 360 'CITY_REGIONAL_HAUL_QA' --script res://game/tests/verify_city_regional_haul.gd
+run city-haul-source-reserve 360 'CITY_HAUL_RESERVE_QA' --script res://game/tests/verify_city_haul_reserve.gd
 run city-regional-session 360 'CITY_REGIONAL_SESSION_QA' --script res://game/tests/verify_city_regional_session.gd
 run city-regional-haul-boundaries 360 'CITY_REGIONAL_HAUL_BOUNDARY_QA' --script res://game/tests/verify_city_regional_haul_boundaries.gd
 run city-regional-chronology 360 'CITY_REGIONAL_CHRONOLOGY_QA' --script res://game/tests/verify_city_regional_chronology.gd

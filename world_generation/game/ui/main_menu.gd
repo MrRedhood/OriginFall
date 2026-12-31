@@ -36,6 +36,7 @@ var _home_flow:BoxContainer
 var _home_hero:PanelContainer
 var _home_actions:PanelContainer
 var _saved_heading:Label
+var _saved_section:VBoxContainer
 var _play_jump:Button
 const GOLD:=Color("#d8bb85")
 const BASE_TOUCH:=60.0
@@ -79,6 +80,7 @@ func _build() -> void:
 	scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	main_stack.add_child(scroll)
+	scroll.resized.connect(_queue_layout)
 	body=VBoxContainer.new()
 	body.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	body.size_flags_vertical=Control.SIZE_EXPAND_FILL
@@ -117,6 +119,16 @@ func _adapt_layout()->void:
 			control.custom_minimum_size.y=maxf(control.custom_minimum_size.y,_touch_height())
 	for control in find_children("*","LineEdit",true,false):
 		control.custom_minimum_size.y=maxf(control.custom_minimum_size.y,_touch_height())
+	# Small centered nav buttons must keep their physical width as well as
+	# height at 75% scale; recompute rather than retaining a larger resize.
+	var back:=_nav.get_node_or_null("BackButton") as Button
+	if is_instance_valid(back):back.custom_minimum_size.x=maxf(100.0,_touch_height())
+	if is_instance_valid(_play_jump):_play_jump.custom_minimum_size.x=maxf(125.0*float(settings.menu_scale),_touch_height())
+	# A short saved-world list must still be able to align its heading at
+	# the top of the scroll viewport when the player presses Saves.
+	if is_instance_valid(_saved_section) and scroll.size.y>0:
+		var wanted:=scroll.size.y
+		if not is_equal_approx(_saved_section.custom_minimum_size.y,wanted):_saved_section.custom_minimum_size.y=wanted
 
 func _touch_height()->float:
 	var canvas_scale:=ScreenGeometry.screen_from_local(self).y.length()
@@ -137,7 +149,7 @@ func _clear_container(container:Container)->void:
 func _clear() -> void:
 	_responsive_rows.clear()
 	_home_flow=null;_home_hero=null;_home_actions=null
-	_saved_heading=null;_play_jump=null
+	_saved_heading=null;_saved_section=null;_play_jump=null
 	_clear_container(body);_clear_container(_nav);_clear_container(_footer)
 	_nav.hide();_footer.hide()
 	scroll.scroll_vertical=0
@@ -308,22 +320,24 @@ func show_play() -> void:
 	seeded_card.add_child(seeded_button)
 	if seeded_button.disabled:seeded_card.add_child(_label("Archived geographic build required." if _v1_package() else "Requires native local terrain schema 1.",13,MUTED))
 	var listing:Dictionary=storage.list_worlds()
+	_saved_section=VBoxContainer.new();_saved_section.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_saved_section.add_theme_constant_override("separation",12);body.add_child(_saved_section)
 	_saved_heading=_label("Saved independent worlds (%d)"%listing.worlds.size(),23)
-	body.add_child(_saved_heading)
+	_saved_section.add_child(_saved_heading)
 	_play_jump=_button("Saves (%d)"%listing.worlds.size(),_jump_worlds_saves,"WorldSavesJumpButton")
 	_play_jump.toggle_mode=true
 	_play_jump.set_meta("save_count",listing.worlds.size())
 	_play_jump.size_flags_horizontal=Control.SIZE_SHRINK_END
 	_play_jump.custom_minimum_size.x=125*float(settings.menu_scale)
 	_nav.add_child(_play_jump)
-	body.add_child(_label("Virtual saves load here. Old geography saves may require the full recovery build; none are removed." if _v1_package() else "Candidate save files only; compatibility and recovery are validated on load.",14,MUTED))
-	if listing.truncated:body.add_child(_label("The saved-world list reached its safe display limit.",14,MUTED))
+	_saved_section.add_child(_label("Virtual saves load here. Old geography saves may require the full recovery build; none are removed." if _v1_package() else "Candidate save files only; compatibility and recovery are validated on load.",14,MUTED))
+	if listing.truncated:_saved_section.add_child(_label("The saved-world list reached its safe display limit.",14,MUTED))
 	if listing.worlds.is_empty():
-		var empty:=_card()
+		var empty:=_card(_saved_section)
 		empty.add_child(_label("No saved worlds yet.",17))
 		empty.add_child(_label("Start a new independent world and save it in-game to see it here.",14,MUTED))
 	for record:Dictionary in listing.worlds:
-		var card:=_card()
+		var card:=_card(_saved_section)
 		var line:=_flow(card,620.0)
 		var details:=VBoxContainer.new();details.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		line.add_child(details)

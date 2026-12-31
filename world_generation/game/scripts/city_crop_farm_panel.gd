@@ -11,6 +11,7 @@ var crop_details:Label
 var result_label:Label
 var sow_button:Button
 var harvest_button:Button
+var auto_harvest_button:Button
 var fields:Array=[]
 var crops:Array=[]
 var selected_field:=""
@@ -40,6 +41,8 @@ func _build_ui()->void:
 	crop_details=_label("")
 	sow_button=Button.new();sow_button.custom_minimum_size.y=44;sow_button.text="Order sowing";sow_button.pressed.connect(func():_act({"api":1,"action":"farm_sow","instance_id":selected_field,"crop_id":selected_crop}));add_child(sow_button)
 	harvest_button=Button.new();harvest_button.custom_minimum_size.y=44;harvest_button.text="Order harvest";harvest_button.pressed.connect(func():_act({"api":1,"action":"farm_harvest","instance_id":selected_field}));add_child(harvest_button)
+	auto_harvest_button=Button.new();auto_harvest_button.custom_minimum_size.y=48;auto_harvest_button.toggle_mode=true
+	auto_harvest_button.toggled.connect(func(enabled):_act({"api":1,"action":"farm_auto_harvest","instance_id":selected_field,"enabled":enabled}));add_child(auto_harvest_button)
 	result_label=_label("")
 func refresh()->void:
 	if field_choices==null:return
@@ -58,15 +61,20 @@ func refresh()->void:
 func _select_field(index:int)->void:
 	crop_choices.clear();crops=[]
 	if index<0 or index>=fields.size():
-		selected_field="";details.text="No field selected. Open Build → Food and choose a general, paddy or specialist farm.";crop_choices.add_item("No available crop");crop_choices.disabled=true;_select_crop(-1);harvest_button.disabled=true;return
+		selected_field="";details.text="No field selected. Open Build → Food and choose a general, paddy or specialist farm.";crop_choices.add_item("No available crop");crop_choices.disabled=true;_select_crop(-1);harvest_button.disabled=true;auto_harvest_button.disabled=true;auto_harvest_button.set_pressed_no_signal(false);auto_harvest_button.text="Auto-harvest: OFF";return
 	var field:Dictionary=fields[index];selected_field=str(field.id)
 	var cycle:Dictionary=field.get("cycle",{})
+	auto_harvest_button.set_pressed_no_signal(bool(field.get("auto_harvest",false)))
+	auto_harvest_button.text="Auto-harvest: ON" if auto_harvest_button.button_pressed else "Auto-harvest: OFF"
+	auto_harvest_button.disabled=not panel_ready or (not auto_harvest_button.button_pressed and not bool(field.get("auto_harvest_can_enable",false)))
+	auto_harvest_button.tooltip_text="Orders mature crops in their harvest season when workforce is available. Sowing remains manual."
 	details.text="%s • %d × %d tiles (%d m²) • %s"%[str(field.name),int(field.width),int(field.depth),int(field.area),"Operational" if field.operational else "Construction or repair needed"]
 	if not cycle.is_empty():
 		details.text+="\n%s · %s"%[str(cycle.name),str(cycle.status).replace("_"," ").capitalize()]
 		details.text+="\nSowing %d%% · growth %d%% · harvest %d%%"%[floori(100.0*float(cycle.sow_progress)),floori(100.0*float(cycle.growth_progress)),floori(100.0*float(cycle.harvest_progress))]
 		if int(cycle.get("sown_day",-1))>=0:details.text+="\nSown on game day %d"%int(cycle.sown_day)
 		if int(cycle.get("mature_day",-1))>=0:details.text+=" · mature day %d"%int(cycle.mature_day)
+		if cycle.has("harvest_start_day"):details.text+="\nHarvest window: days %d–%d"%[int(cycle.harvest_start_day),int(cycle.harvest_end_day)]
 		if int(cycle.get("weather_damage_bp",0))>0:details.text+="\nWeather loss: %.1f%% · expected %d of %d units"%[float(cycle.weather_damage_bp)/100.0,int(cycle.harvest_units),int(cycle.base_harvest_units)]
 		if cycle.has("straw_harvest_units"):details.text+="\nExpected straw: %d of %d game units (weather-adjusted). Both outputs must fit stock capacity."%[int(cycle.straw_harvest_units),int(cycle.straw_base_units)]
 		if cycle.get("status")=="harvesting":details.text+="\nHarvest work reserved for this field. Stock arrives only after completion."
@@ -93,6 +101,7 @@ func _select_crop(index:int)->void:
 		selected_crop="";sow_button.disabled=true;crop_details.text="";return
 	var crop:Dictionary=crops[index];selected_crop=str(crop.id)
 	crop_details.text="%d owned %s units committed • %d suitable growth days\nSow: %s · Harvest: %s\nExpected raw harvest: %d %s"%[int(crop.seed_units),str(crop.get("input_name","planting stock")),int(crop.growth_days),str(crop.sow_seasons),str(crop.harvest_seasons),int(crop.harvest_units),str(crop.output_name)]
+	crop_details.text+="\nOwned planting stock: %d; missing: %d"%[int(crop.get("seed_stock",0)),maxi(0,int(crop.seed_units)-int(crop.get("seed_stock",0)))]
 	if crop.has("straw_base_units"):crop_details.text+="\nPotential wheat straw: %d game units; actual harvest depends on weather, work and stock space."%int(crop.straw_base_units)
 	var reason:=str(crop.get("reason",""))
 	if not reason.is_empty():crop_details.text+="\n"+reason
@@ -102,6 +111,7 @@ func _act(cmd:Dictionary)->void:
 	if not panel_ready or not dispatch.is_valid() or selected_field.is_empty():return
 	if cmd.action=="farm_sow" and (sow_button.disabled or selected_crop.is_empty()):return
 	if cmd.action=="farm_harvest" and harvest_button.disabled:return
+	if cmd.action=="farm_auto_harvest" and auto_harvest_button.disabled:return
 	var result:Variant=dispatch.call(cmd)
 	result_label.text=str(result.get("reason","Field action returned no result")) if result is Dictionary else "Field action unavailable"
 	refresh()

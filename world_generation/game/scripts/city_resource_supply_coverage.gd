@@ -11,6 +11,7 @@ const Botanical=preload("res://game/scripts/botanical_clipping.gd")
 const Volcanic=preload("res://game/scripts/volcanic_margin_stock.gd")
 const Granite=preload("res://game/scripts/granite_margin_stock.gd")
 const Limestone=preload("res://game/scripts/limestone_margin_stock.gd")
+const Pumice=preload("res://game/scripts/pumice_margin_stock.gd")
 const Wildlife=preload("res://game/scripts/animal_ecology.gd")
 const Shed=preload("res://game/scripts/wildlife_shed_stock.gd")
 const Hunt=preload("res://game/scripts/citizen_hunting.gd")
@@ -54,6 +55,7 @@ func _build(revision:int,city_v2:bool,legacy_sphere:bool)->void:
 	if not city_v2 and legacy_sphere:
 		_route(Limestone.RESOURCE,"nearby","Nearby: qualifying legacy karst landform; finite loose limestone, not an underground deposit.")
 	for id in Loose.CALDERA_CHOICES:
+		if id==Pumice.RESOURCE and city_v2:continue
 		_route(id,"nearby","Nearby: qualifying volcanic caldera surface, finite non-regenerating loose material; per-site daily collection capped.")
 	for asset in LITTER_ASSETS:
 		for id in Loose.plant_resource_ids(asset,revision):
@@ -90,7 +92,8 @@ func _build(revision:int,city_v2:bool,legacy_sphere:bool)->void:
 	if city_v2:
 		_route(Volcanic.RESOURCE,"nearby","Nearby: V2 finite dry volcanic-margin fragments, when an otherwise-empty loose-source cell passes seeded local terrain checks. Not a quarry, ore reserve or guaranteed spawn.",Volcanic.ASSET)
 		_route(Granite.RESOURCE,"nearby","Nearby: V2 finite procedurally placed granite fragments in eligible otherwise-empty dry foothill cells adjoining actual alpine terrain. Collection requires safe local access, remains capped at three units per site per day, and never implies a mapped deposit, quarry or guaranteed spawn.",Granite.ASSET)
-		_route(Limestone.RESOURCE,"nearby","Nearby: seeded V2 finite loose limestone fragments at otherwise-empty dry sedimentary freshwater margins. Requires accessible dry ground; maximum three units per site per day, no regeneration, mapped deposit or quarry.")
+		_route(Pumice.RESOURCE,"nearby","Nearby: V2 finite loose pumice fragments at otherwise-empty dry volcanic margins; three units per site/day, safe local access, no mapped deposit, quarry or regeneration.")
+		_route(Limestone.RESOURCE,"nearby","Nearby: seeded V2 finite loose limestone fragments at otherwise-empty dry sedimentary freshwater margins. Requires accessible dry ground; maximum three units per site per day, no regeneration, mapped deposit or quarry. Completed Surface Stone Gathering Camp (BLD-000161) can bind this same eligible finite stock; willing named workers share its daily limit with manual collection.")
 		for id in Seeds.stock_for_revision(revision):
 			_route(id,"wild_seed","Wilderness seed search on the actual current eligible cell. Seeded random outcome may yield nothing or another crop; no targeted or guaranteed reward.")
 		for seed in Farms.CROPS:

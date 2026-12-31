@@ -78,11 +78,10 @@ func run()->void:
 	if not catalog.valid:quit(1);return
 	var f:=FixtureWorld.new();var p=Production.new(catalog);var c=make(f,p)
 	check(c.definitions().size()==95,"95 civilian building definitions (49 preserved + 46 exact additions)")
-	# The exact prior 842-recipe catalog proves all original workstation
-	# bindings remain unmodified. The only addition is the paid roof-tile
-	# recipe at the already operational village pottery kiln.
-	var previous=Catalog.new("res://tests/fixtures/production_catalog_842.json")
-	check(previous.valid and previous.digest=="a7932d9cd5bb77c3917d7569d28b43bbaecb914e76e4cb09fe4adadf418ed13d","exact immutable prior 842-recipe catalog")
+	# The exact prior 846-recipe catalog proves all original workstation
+	# bindings remain unmodified. Two additions use the already operational stonecutting workshop.
+	var previous=Catalog.new("res://tests/fixtures/production_catalog_846.json")
+	check(previous.valid and previous.digest=="cf518d858c1c9e9db8b9b68b457764abeeb20459709853a35b94a45f1175abc1","exact immutable prior 846-recipe catalog")
 	var matched:=0;var baseline_matched:=0;var unchanged:=true
 	var added_stations:Array[String]=[]
 	for d in c.definitions():
@@ -90,11 +89,11 @@ func run()->void:
 		var new_rows:Array[Dictionary]=p.list_recipes("",d.id)
 		var retained:Array[Dictionary]=[]
 		for row in new_rows:
-			if row.id=="village_kiln_roof_tile":added_stations.append(str(d.id))
+			if row.id in ["stonework_pumice_aggregate","stonework_pozzolanic_concrete"]:added_stations.append(str(d.id))
 			else:retained.append(row)
 		baseline_matched+=old_rows.size();matched+=new_rows.size()
 		unchanged=unchanged and retained==old_rows
-	check(baseline_matched==690 and matched==691 and unchanged and added_stations==["BLD-000040"],"all 690 exact prior BLD/PBL recipe bindings and only one intended village-kiln addition "+str(matched))
+	check(baseline_matched==694 and matched==696 and unchanged and added_stations==["BLD-000195","BLD-000195"],"all 694 exact prior BLD/PBL recipe bindings and two intended concrete-chain additions "+str(matched))
 	check(p.inventory_snapshot().is_empty(),"no starting stock grant")
 	f.submerged=true
 	check(c.assess("BLD-000001",0,0,0).result=="prohibited","water footprint forbidden")

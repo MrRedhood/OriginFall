@@ -74,7 +74,7 @@ func run()->void:
 	var before:int=s.production.available("oak_log")
 	control.set_button.pressed.emit()
 	ck(s.quotas.rows.has(h1) and s.quotas.rows[h1].target==11 and s.production.available("oak_log")==before and s.production.active_jobs().is_empty(),"Player click creates policy only; no instant reservation/output")
-	ck(not set_rule(s,h2,FUEL,"green_firewood",20).ok,"Same target stock cannot acquire a second repeat station")
+	ck(not set_rule(s,h2,FUEL,"green_firewood",20).ok,"New station with inconsistent shared target refused")
 	ck(not set_rule(s,h2,"clay_pot","clay_pot",3).ok and not set_rule(s,h2,GRAVEL,"invented_stock",3).ok,"Unsupported recipe/output denied")
 	ck(set_rule(s,h2,GRAVEL,"river_gravel",s.production.available("river_gravel")+7).ok,"Independent second target at second built hearth")
 	ck(s.production.active_jobs().is_empty(),"Both stored policies wait for calendar")
@@ -182,5 +182,58 @@ func run()->void:
 	ck(blocked.production.active_jobs()==[blocked_id] and blocked.production.job(blocked_id).status=="blocked_output" and blocked.production.available("oak_log")==held_input and blocked.production.validation_job_ids().size()==job_count,"Output blocked owned receipt retained, no extra batch")
 	ck(blocked.command({"api":1,"action":"cancel_recipe","job_id":blocked_id},19).ok and blocked.production.available("oak_log")==held_input+10 and not blocked.quotas.rows[h1].enabled and blocked.production.audit().valid,"Blocked job cancel returns exact owed stock, pauses rule")
 	blocked.close_site_clearance()
+	# Multiple real workshops now share one stock threshold, not separate
+	# inventories. Start from the same already-paid two-hearth checkpoint.
+	var shared=Session.new();ck(shared.configure(w),"Shared target world owner")
+	resumed=shared.load_snapshot(finished);ck(not resumed.is_empty(),"Restore actual completed world for shared rules")
+	if resumed.is_empty():quit(1);return
+	var se=resumed.ecology
+	var starting_stock:int=shared.production.available("green_firewood")
+	var starting_logs:int=shared.production.available("oak_log")
+	var shared_target:=starting_stock+12
+	ck(starting_logs>=20 and set_rule(shared,h1,FUEL,"green_firewood",shared_target).ok,"First actual workshop sets shared target")
+	var before_rules:Dictionary=shared.quotas.snapshot()
+	ck(not set_rule(shared,h2,FUEL,"green_firewood",shared_target+1).ok and shared.quotas.snapshot()==before_rules,"Inconsistent new target rejected atomically")
+	panel.bind(shared.construction,shared.production,func():return shared.context(anchor.lat,anchor.lon),func(cmd):return shared.command(cmd,shared.construction.current_day()))
+	ck(panel.select_building_instance(h2) and panel.select_recipe(FUEL),"Second real workshop selected in Craft")
+	await process_frame
+	var shared_output:=-1
+	for i in control.output.item_count:
+		if control.output.get_item_metadata(i)=="green_firewood":shared_output=i
+	ck(shared_output>=0,"Shared output option available")
+	if shared_output<0:quit(1);return
+	control.output.select(shared_output);control.output.item_selected.emit(shared_output)
+	ck(int(control.target.value)==shared_target and not control.set_button.disabled,"Existing target prefilled for second station")
+	control.set_button.pressed.emit()
+	ck(shared.quotas.rows.has(h2) and shared.quotas.rows[h2].target==shared_target,"Actual second station UI joins same stock target")
+	ck(policy(shared,h2,"quota_pause").ok and set_rule(shared,h1,FUEL,"green_firewood",shared_target+1).ok and shared.quotas.rows[h2].target==shared_target+1 and not shared.quotas.rows[h2].enabled,"Explicit shared edit retains other station's paused state")
+	ck(policy(shared,h2,"quota_resume").ok,"Resume second station")
+	var shared_saved:=snapshot(shared,se)
+	var shared_peer=Session.new();ck(shared_peer.configure(w),"Shared-target replay owner")
+	var shared_loaded:Dictionary=shared_peer.load_snapshot(shared_saved)
+	ck(not shared_loaded.is_empty() and shared_peer.quotas.snapshot()==shared.quotas.snapshot(),"Matching duplicate outputs restore as one shared target")
+	if shared_loaded.is_empty():quit(1);return
+	var se2=shared_loaded.ecology
+	var inconsistent:=shared_saved.duplicate(true);inconsistent.quotas.rows[h2].target+=1
+	ck(shared_peer.load_snapshot(inconsistent).is_empty(),"Conflicting shared-target save rejected")
+	advance_ecology(se,17);advance_ecology(se2,17)
+	var partial_steps:=0
+	while shared.quotas.cursor!=1 and partial_steps<10000:
+		var step:Dictionary=shared.advance(17,1);ck(step.ok and int(step.get("work",0))<=1,"Shared rule partial work budget")
+		if not step.ok:quit(1);return
+		partial_steps+=1
+	ck(shared.quotas.cursor==1 and shared.production.active_jobs().size()==1,"First station reserves exactly one batch")
+	finish_day(shared,17,1);finish_day(shared_peer,17,48)
+	ck(shared.production.snapshot()==shared_peer.production.snapshot() and shared.quotas.snapshot()==shared_peer.quotas.snapshot(),"Identical shared-rule continuation across work budgets")
+	ck(shared.production.active_jobs().size()==2 and shared.production.available("oak_log")==starting_logs-20,"Both stations reserve actual different inputs, no duplicate stock")
+	day_to(se,shared,18);day_to(se2,shared_peer,18)
+	ck(shared.production.snapshot()==shared_peer.production.snapshot(),"Shared production deterministic next day")
+	var owned:int=shared.production.available("green_firewood")
+	var shared_view:Array=shared.quota_view()
+	ck(shared_view.size()==2 and shared_view[0].target==shared_target+1 and shared_view[1].target==shared_target+1 and shared_view[0].incoming==shared_view[1].incoming,"Both station views report one common incoming total")
+	ck(shared_view[0].incoming+owned>=shared_target+1 and shared.production.active_jobs().size()==1,"Only one further whole batch scheduled when aggregate incoming covers target")
+	day_to(se,shared,19);day_to(se,shared,20)
+	ck(shared.production.available("green_firewood")==starting_stock+15 and shared.production.active_jobs().is_empty() and shared.production.audit().valid,"Shared target reached with one bounded whole-batch overshoot and exact conserved ledger")
+	shared_peer.close_site_clearance();shared.close_site_clearance()
 	print("PRODUCTION_QUOTA_QA checks=",checks," failures=",failures," real_day=",s.construction.current_day()," stock=",s.production.inventory_snapshot()," real_jobs=",s.production.validation_job_ids().size()," fixture_blocker=",q[0].reason if not q.is_empty() else "")
 	ui.queue_free();panel.queue_free();fixture.close_site_clearance();s.close_site_clearance();await process_frame;quit(1 if failures else 0)

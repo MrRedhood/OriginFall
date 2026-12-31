@@ -64,6 +64,59 @@ func pen_for(receipt:String)->String:return str(assignments.get(receipt,""))
 func count(pen:String)->int:return members.get(pen,{}).size()
 func capacity(pen:String)->int:return _capacity(pens[pen]) if pens.has(pen) else 0
 
+# Soft population target for new conceptions only. The original geometry
+# and birth-admission capacity stay unchanged, including existing gestations.
+# Omitting a default target preserves exact schema-1 legacy save hashes.
+func breeding_target(pen:String)->int:
+	return int(pens[pen].get("breed_target",capacity(pen))) if pens.has(pen) else 0
+
+func set_breeding_target(record:Dictionary,target:Variant)->bool:
+	if not _valid_record(record) or record.get("status")!="complete" or not _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000):return false
+	var pen:String=record.id
+	if not pens.has(pen):return false
+	var p:Dictionary=pens[pen]
+	if p.definition_id!=record.definition_id or int(p.w)!=int(record.plot_width) or int(p.d)!=int(record.plot_depth) or not _whole(target,0,_capacity(p)):return false
+	if int(target)==_capacity(p):p.erase("breed_target")
+	else:p["breed_target"]=int(target)
+	return true
+
+# Optional allocation preference, normal omitted for legacy exactness.
+# Never manufacture workers/rations or take back already committed supplies.
+func supply_priority(pen:String)->int:
+	return int(pens[pen].get("supply_priority",1)) if pens.has(pen) else 1
+
+func set_supply_priority(record:Dictionary,value:Variant)->bool:
+	if not _valid_record(record) or record.get("status")!="complete" or not _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000) or not _whole(value,0,2):return false
+	var pen:String=record.id
+	if not pens.has(pen):return false
+	var p:Dictionary=pens[pen]
+	if p.definition_id!=record.definition_id or int(p.w)!=int(record.plot_width) or int(p.d)!=int(record.plot_depth):return false
+	if int(value)==1:p.erase("supply_priority")
+	else:p.supply_priority=int(value)
+	return true
+
+# Optional welfare triage only changes future within-pen ration order.
+# It makes no new stock, changes no actor health directly and guarantees
+# no recovery. Canonical default remains the original stable ID order.
+func welfare_triage(pen:String)->bool:
+	return bool(pens[pen].get("welfare_triage",false)) if pens.has(pen) else false
+
+func set_welfare_triage(record:Dictionary,value:Variant)->bool:
+	if not _valid_record(record) or record.get("status")!="complete" or not _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000) or not value is bool:return false
+	var pen:String=record.id
+	if not pens.has(pen):return false
+	var p:Dictionary=pens[pen]
+	if p.definition_id!=record.definition_id or int(p.w)!=int(record.plot_width) or int(p.d)!=int(record.plot_depth):return false
+	if value:p.welfare_triage=true
+	else:p.erase("welfare_triage")
+	return true
+
+# Bounded game welfare score: depleted health and unmet needs are urgent;
+# young and gestating/incubating animals have a modest care preference.
+# No clinical diagnosis or real-world treatment claims.
+static func _triage_score(a:Dictionary)->int:
+	return 2*(1000-int(a.health))+int(a.hunger)+int(a.thirst)+(250 if a.life_stage=="juvenile" else 0)+(250 if not a.lifecycle.gestation.is_empty() or not a.lifecycle.pending_birth.is_empty() else 0)
+
 func can_assign(record:Dictionary,species:String,receipt:String,quantity:int=1)->bool:
 	if not _valid_record(record) or record.get("status")!="complete" or not _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000) or history.size()>=MAX_HISTORY or receipt.is_empty() or assignments.has(receipt) or quantity<1 or not Plots.supports_species(record.definition_id,species):return false
 	var id:String=record.id
@@ -113,6 +166,9 @@ func life_input(a:Dictionary,result:Dictionary)->void:
 	# never replaced by the pen; offspring inherit the parent's actual receipt.
 	result.owner="pasture:"+pen;result.herd_id=result.owner;result.cell_key=result.owner
 	result.breeding_allowed=bool(pens[pen].ready)
+	# Do not reuse breeding_allowed: lifecycle also checks that flag during
+	# an existing gestation. The target never aborts a pregnancy.
+	result.conception_allowed=count(pen)<breeding_target(pen) if pens[pen].has("breed_target") else true
 
 func free_birth_slots(a:Dictionary)->int:
 	var pen:=pen_for(str(a.owner))
@@ -265,13 +321,23 @@ func prepare(day:int,life,owner,stock,workers:Array,era:String)->bool:
 	var product_receipts:Dictionary={}
 	var allocated:Dictionary={}
 	var proposed_outputs:Dictionary={}
-	# Deterministic rotation prevents a permanently last pen when labor is scarce.
+	# Keep the old rotation exactly when all pens have normal priority.
+	# Within each priority band, every pen takes turns; high gets first
+	# access, not extra workers/stock. Lower bands may face shortages.
 	var offset:=day%keys.size()
+	var bands:Array=[[],[],[]]
 	for i in keys.size():
 		var id:String=keys[(i+offset)%keys.size()]
+		bands[supply_priority(id)].append(id)
+	for id:String in bands[2]+bands[1]+bands[0]:
 		var p:Dictionary=pens[id].duplicate(true)
 		var record:Dictionary=owner.get_instance(id)
 		var ids:Array=members.get(id,{}).keys();ids.sort()
+		if welfare_triage(id):
+			# Compute each bounded score once, not during every comparison.
+			var ranks:Dictionary={}
+			for actor in ids:ranks[actor]=_triage_score(life.entities[actor])
+			ids.sort_custom(func(a,b):return ranks[a]>ranks[b] if ranks[a]!=ranks[b] else str(a)<str(b))
 		var previous:Dictionary=p.rations
 		p.rations={};p.keepers=[];p.outputs={}
 		p.ready=not record.is_empty() and owner.structurally_ready(id)
@@ -338,13 +404,25 @@ func view(record:Dictionary,life)->Dictionary:
 	var id:String=record.id
 	var p:Dictionary=pens.get(id,{})
 	var species:Dictionary={}
+	var adults:=0;var juveniles:=0;var pregnancies:=0;var hungry:=0;var thirsty:=0;var weak:=0
 	for animal in members.get(id,{}):
 		var a:Dictionary=life.entities.get(animal,{})
-		if not a.is_empty():species[a.species_key]=int(species.get(a.species_key,0))+1
-	var food:=0;var water:=0;var food_need:=0;var water_need:=0
+		if a.is_empty() or not a.alive:continue
+		species[a.species_key]=int(species.get(a.species_key,0))+1
+		if a.life_stage=="juvenile":juveniles+=1
+		else:adults+=1
+		if not a.lifecycle.gestation.is_empty() or not a.lifecycle.pending_birth.is_empty():pregnancies+=1
+		if int(a.hunger)>350:hungry+=1
+		if int(a.thirst)>350:thirsty+=1
+		if int(a.health)<700:weak+=1
+	var food:=0;var water:=0;var food_need:=0;var water_need:=0;var food_left:=0;var water_left:=0
 	for r in p.get("rations",{}).values():
 		food+=int(r.food_assigned);water+=int(r.water_assigned);food_need+=int(r.food_need);water_need+=int(r.water_need)
-	return {"animals":count(id),"capacity":int(record.plot_width)*int(record.plot_depth)/20,"species":species,"forage":int(p.get("forage",0)),"forage_capacity":int(record.plot_width)*int(record.plot_depth)/2,"food":food,"food_need":food_need,"water":water,"water_need":water_need,"keepers":p.get("keepers",[]).size(),"outputs":p.get("outputs",{}).duplicate(),"day":last_day,"history_limit":history.size()>=MAX_HISTORY,"blocked":last_error}
+		food_left+=int(r.food_left);water_left+=int(r.water_left)
+	var physical_capacity:=int(record.plot_width)*int(record.plot_depth)/20
+	var initialized:=pens.has(id)
+	var target:=breeding_target(id) if initialized else physical_capacity
+	return {"animals":count(id),"capacity":physical_capacity,"species":species,"forage":int(p.get("forage",0)),"forage_capacity":int(record.plot_width)*int(record.plot_depth)/2,"food":food,"food_need":food_need,"water":water,"water_need":water_need,"food_left":food_left,"water_left":water_left,"keepers":p.get("keepers",[]).size(),"outputs":p.get("outputs",{}).duplicate(),"day":last_day,"history_limit":history.size()>=MAX_HISTORY,"blocked":last_error,"adults":adults,"juveniles":juveniles,"pregnancies":pregnancies,"hungry":hungry,"thirsty":thirsty,"weak":weak,"breeding_target":target,"breeding_target_reached":count(id)>=target,"supply_priority":supply_priority(id),"welfare_triage":welfare_triage(id),"policy_editable":initialized and record.get("status")=="complete" and _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000)}
 
 func snapshot()->Dictionary:
 	if pens.is_empty():return {}
@@ -369,7 +447,11 @@ func restore(raw:Variant,receipts:Dictionary,actors:Dictionary,cold,day:int)->bo
 	var seen_keepers:Dictionary={}
 	for id in raw.pens:
 		var p:Variant=raw.pens[id]
-		if not id is String or id.is_empty() or id.length()>90 or ":" in id or not p is Dictionary or p.size()!=8 or p.get("definition_id") not in Plots.LIVESTOCK_IDS or not Plots.valid_size(p.get("w"),p.get("d"),p.definition_id) or not _whole(p.get("forage"),0,_forage_capacity(p)) or not p.get("ready") is bool or not p.get("keepers") is Array or p.keepers.size()>MAX_KEEPERS or not p.get("rations") is Dictionary or p.rations.size()>_capacity(p) or not _units(p.get("outputs"),_plot_outputs(p.definition_id),_capacity(p)):return false
+		if not id is String or id.is_empty() or id.length()>90 or ":" in id or not p is Dictionary or p.size()!=8+int(p.has("breed_target"))+int(p.has("supply_priority"))+int(p.has("welfare_triage")) or p.get("definition_id") not in Plots.LIVESTOCK_IDS or not Plots.valid_size(p.get("w"),p.get("d"),p.definition_id) or not _whole(p.get("forage"),0,_forage_capacity(p)) or not p.get("ready") is bool or not p.get("keepers") is Array or p.keepers.size()>MAX_KEEPERS or not p.get("rations") is Dictionary or p.rations.size()>_capacity(p) or not _units(p.get("outputs"),_plot_outputs(p.definition_id),_capacity(p)):return false
+		# Explicit default is noncanonical; absent means the exact old default.
+		if p.has("breed_target") and not _whole(p.breed_target,0,_capacity(p)-1):return false
+		if p.has("supply_priority") and (not _whole(p.supply_priority,0,2) or int(p.supply_priority)==1):return false
+		if p.has("welfare_triage") and (not p.welfare_triage is bool or not p.welfare_triage):return false
 		pen_index[id]=0
 		var seen:Dictionary={}
 		for keeper in p.keepers:
@@ -427,6 +509,8 @@ func restore(raw:Variant,receipts:Dictionary,actors:Dictionary,cold,day:int)->bo
 	# values, never retain a second numeric representation of stock.
 	for p in pens.values():
 		for field in ["w","d","forage"]:p[field]=int(p[field])
+		if p.has("breed_target"):p.breed_target=int(p.breed_target)
+		if p.has("supply_priority"):p.supply_priority=int(p.supply_priority)
 		p.outputs=_int_units(p.outputs)
 		for id in p.rations:p.rations[id]=_int_units(p.rations[id])
 	for row in history.values():

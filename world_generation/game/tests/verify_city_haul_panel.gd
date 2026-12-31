@@ -19,14 +19,14 @@ func run()->void:
 	var quote:=func(cmd:Dictionary)->Dictionary:
 		var day:int=owner.current_day()
 		if cmd.action=="haul_assemble_quote":return haul.assembly_quote(cmd.depot,cmd.type,actor_lat,0,day,techs,"Stone Age")
-		if cmd.action=="haul_request_quote":return haul.haul_quote(cmd.source,cmd.destination,cmd.lot_id,cmd.vehicle_id,actor_lat,0,day)
+		if cmd.action=="haul_request_quote":return haul.haul_quote(cmd.source,cmd.destination,cmd.lot_id,cmd.vehicle_id,actor_lat,0,day,null,cmd.get("retain_units",0))
 		return {"ok":false,"reason":"Invalid fixture quote"}
 	var dispatch:=func(cmd:Dictionary)->Dictionary:
 		calls.append(cmd.duplicate(true));var day:int=owner.current_day()
 		match cmd.action:
 			"haul_assemble":return haul.assemble(cmd.depot,cmd.type,actor_lat,0,day,cmd.serial,techs,"Stone Age")
 			"haul_cancel_assembly":return haul.cancel_assembly(cmd.vehicle_id,actor_lat,0,day)
-			"haul_request":return haul.request(cmd.source,cmd.destination,cmd.lot_id,cmd.vehicle_id,actor_lat,0,day,cmd.serial)
+			"haul_request":return haul.request(cmd.source,cmd.destination,cmd.lot_id,cmd.vehicle_id,actor_lat,0,day,cmd.serial,null,cmd.get("retain_units",0))
 			"haul_cancel":return haul.cancel(cmd.job_id,actor_lat,0,day)
 		return {"ok":false,"reason":"Invalid fixture command"}
 	for id in Assets.vehicle(Assets.SLEDGE).materials:
@@ -59,6 +59,11 @@ func run()->void:
 	panel.refresh(true)
 	check(panel.lot_picker.get_selected_metadata()==lot and panel.destination_picker.get_selected_metadata()==dst,"Exact source lot and receiving endpoint")
 	check(not panel.request_button.disabled and "140 m" in panel.route_details.text and "3 completed travel shifts" in panel.route_details.text,"Real route quote displays bounded measured travel and worker shifts")
+	# Mobile guard is optional, but must reject a real empty reserve.
+	panel.reserve_picker.select(1);panel.reserve_picker.item_selected.emit(1)
+	check(panel.reserve_picker.custom_minimum_size.y>=48 and panel.request_button.disabled and "Source reserve" in panel.route_details.text,"Actual mobile source reserve selector rejects insufficient stock")
+	panel.reserve_picker.select(0);panel.reserve_picker.item_selected.emit(0)
+	check(not panel.request_button.disabled and "0 unlocked units" in panel.route_details.text,"Removing this shipment guard restores original valid quote")
 	# A new terrain blocker between quote and click must not send a stale order.
 	var before_calls:=calls.size()
 	world.blocked=true;panel.request_button.pressed.emit()
@@ -78,7 +83,12 @@ func run()->void:
 	check("Cancelled" in panel.job_details.text and panel.progress.value==0 and owner.local_cache_view(src,0,0,owner.current_day()).used==12,"Completed actual return restores cargo only after travel")
 	check(panel.cancel_job_button.disabled and stock.audit().valid,"Resolved jobs cannot cancel twice; all receipts conserve stock")
 	check(not panel.request_button.disabled,"Returned actual lot can be forwarded")
+	deposit(owner,stock,src,"river_gravel",5,"ui-retained")
+	panel.refresh(true)
+	panel.reserve_picker.select(2);panel.reserve_picker.item_selected.emit(2)
+	check(not panel.request_button.disabled and "5 unlocked units" in panel.route_details.text,"Positive floor quote shows exact retained same-resource stock")
 	panel.request_button.pressed.emit()
+	check(calls[-1].get("retain_units")==5 and owner._basket_storage.haul_unlocked_units(src,"river_gravel")==5,"Touch route sends explicit floor and locks only the chosen whole lot")
 	for i in 3:step(owner,haul,["porter:1"])
 	panel.refresh(true)
 	# Existing selection is intentionally preserved; choose latest delivered job.

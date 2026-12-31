@@ -1,0 +1,228 @@
+{
+  "counts": {
+    "buildings": {
+      "playable": 815,
+      "reference_only": 1545
+    },
+    "recipes": {
+      "playable": 748,
+      "reference_only": 100
+    },
+    "research": {
+      "playable": 87,
+      "reference_only": 6
+    },
+    "resources": {
+      "playable": 854,
+      "reference_only": 1727
+    },
+    "technology_tokens": {
+      "playable": 29,
+      "reference_only": 9
+    }
+  },
+  "gap_plans": 51,
+  "manifest_sha256": "edf2b7002be592aa79506ca50340b39ee47c8597635c347b97f00665f0f329ff",
+  "missing_material_counts": {
+    "aluminum_ingot": 2,
+    "cast_bronze": 3,
+    "glass_pane": 38,
+    "steel_rebar": 6,
+    "structural_steel_beam": 32,
+    "wrought_iron": 4
+  },
+  "missing_material_pairs": 85,
+  "previous_gap_plans": 93,
+  "schema": 1,
+  "scope": "Exact current V2 compiler, conditional playable effects are not full input attainability. Does not include physical Android measurements.",
+  "source_chain_witness_count": 617,
+  "unwitnessed_playable_plans": {
+    "BLD-000114": [
+      "wrought_iron"
+    ],
+    "BLD-000158": [
+      "wrought_iron"
+    ],
+    "BLD-000191": [
+      "steel_rebar",
+      "structural_steel_beam"
+    ],
+    "BLD-000197": [
+      "steel_rebar",
+      "structural_steel_beam"
+    ],
+    "BLD-000403": [
+      "wrought_iron"
+    ],
+    "BLD-000869": [
+      "glass_pane"
+    ],
+    "BLD-000925": [
+      "glass_pane"
+    ],
+    "BLD-000926": [
+      "glass_pane"
+    ],
+    "BLD-000927": [
+      "glass_pane"
+    ],
+    "BLD-000928": [
+      "aluminum_ingot",
+      "glass_pane",
+      "structural_steel_beam"
+    ],
+    "BLD-000929": [
+      "aluminum_ingot",
+      "glass_pane",
+      "structural_steel_beam"
+    ],
+    "BLD-001083": [
+      "steel_rebar",
+      "structural_steel_beam"
+    ],
+    "BLD-001086": [
+      "steel_rebar",
+      "structural_steel_beam"
+    ],
+    "BLD-001088": [
+      "steel_rebar",
+      "structural_steel_beam"
+    ],
+    "BLD-001089": [
+      "steel_rebar",
+      "structural_steel_beam"
+    ],
+    "BLD-001621": [
+      "glass_pane",
+      "structural_steel_beam"
+    ],
+    "BLD-001622": [
+      "glass_pane",
+      "structural_steel_beam"
+    ],
+    "BLD-001623": [
+      "glass_pane",
+      "structural_steel_beam"
+    ],
+    "BLD-001624": [
+      "glass_pane",
+      "structural_steel_beam"
+    ],
+    "BLD-001625": [
+      "glass_pane",
+      "structural_steel_beam"
+    ],
+    "BLD-001626": [
+      "glass_pane",
+      "structural_steel_beam"
+    ],
+    "BLD-001627": [
+      "glass_pane",
+      "structural_steel_beam"
+    ],
+    "BLD-001628": [
+      "glass_pane",
+      "structural_steel_beam"
+    ],
+    "BLD-001629": [
+      "glass_pane",
+      "structural_steel_beam"
+    ],
+    "BLD-001630": [
+      "glass_pane",
+      "structural_steel_beam"
+    ],
+    "BLD-001634": [
+      "glass_pane",
+      "structural_steel_beam"
+    ],
+    "BLD-001644": [
+      "glass_pane",
+      "structural_steel_beam"
+    ],
+    "BLD-003066": [
+      "glass_pane"
+    ],
+    "BLD-003761": [
+      "glass_pane",
+      "structural_steel_beam"
+    ],
+    "BLD-007021": [
+      "glass_pane"
+    ],
+    "BLD-007026": [
+      "glass_pane"
+    ],
+    "BLD-007151": [
+      "glass_pane",
+      "structural_steel_beam"
+    ],
+    "BLD-920010": [
+      "glass_pane"
+    ],
+    "LGT-000011": [
+      "cast_bronze"
+    ],
+    "LGT-000019": [
+      "cast_bronze"
+    ],
+    "LGT-000022": [
+      "cast_bronze"
+    ],
+    "LGT-000035": [
+      "wrought_iron"
+    ],
+    "PBL-000005": [
+      "glass_pane"
+    ],
+    "PBL-000014": [
+      "glass_pane",
+      "structural_steel_beam"
+    ],
+    "PBL-000018": [
+      "glass_pane",
+      "structural_steel_beam"
+    ],
+    "PBL-000020": [
+      "glass_pane",
+      "structural_steel_beam"
+    ],
+    "PBL-000023": [
+      "glass_pane",
+      "structural_steel_beam"
+    ],
+    "PBL-000024": [
+      "glass_pane",
+      "structural_steel_beam"
+    ],
+    "PBL-000029": [
+      "glass_pane",
+      "structural_steel_beam"
+    ],
+    "PBL-000030": [
+      "glass_pane",
+      "structural_steel_beam"
+    ],
+    "PBL-000033": [
+      "glass_pane",
+      "structural_steel_beam"
+    ],
+    "PBL-000039": [
+      "glass_pane"
+    ],
+    "PBL-000046": [
+      "glass_pane"
+    ],
+    "PBL-000047": [
+      "glass_pane"
+    ],
+    "PBL-000151": [
+      "glass_pane",
+      "structural_steel_beam"
+    ],
+    "PBL-000157": [
+      "glass_pane",
+      "structural_steel_beam"
+    ]
+  }
+}

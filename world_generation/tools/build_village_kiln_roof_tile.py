@@ -43,6 +43,12 @@ def main() -> None:
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     c = build()
+    archived = ROOT / "tests/fixtures/production_catalog_843.json"
+    if archived.is_file():
+        if archived.read_bytes() != encoded(c):
+            raise ValueError("Wrong archived 843 catalog")
+        print("Exact 843 roof-tile predecessor reproduced; active successor untouched")
+        return
     for path, value in (
         (ROOT / "data/production_catalog.json", c),
         (ROOT / "data/production_dependency_report.json", c["dependency_report"]),

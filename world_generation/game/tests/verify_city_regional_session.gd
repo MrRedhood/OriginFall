@@ -146,6 +146,17 @@ func run():
 	var loaded_cargo:Dictionary=session.command_local_cache({"api":1,"action":"cache_deposit","instance_id":source_id,"resource_id":"oak_branch","units":24,"serial":cache.next_serial},source_site.lat,source_site.lon,_day())
 	if not _require(loaded_cargo.ok,"Actual wilderness-derived material into source escrow"):quit(1);return
 	var raw:Dictionary={"api":1,"action":"haul_request_quote","source":source_id,"destination":target_id,"lot_id":loaded_cargo.receipt,"vehicle_id":carrier}
+	# Public session rejects invalid/insufficient floor before changing
+	# cargo, fee, serial or receipts. Actual paid route remains unchanged.
+	var preserved:Dictionary=session.snapshot(ecology)
+	raw["retain_units"]=1
+	check(not session.haul_quote(raw,source_site.lat,source_site.lon,_day()).ok,"Ordinary session quote refuses depletion below requested source reserve")
+	raw.action="haul_request";raw.serial=1
+	check(not session.command_haul(raw,source_site.lat,source_site.lon,_day()).ok,"Ordinary session dispatch refuses guard failure before public toll")
+	raw.retain_units=1.5
+	check(not session.command_haul(raw,source_site.lat,source_site.lon,_day()).ok,"Ordinary session rejects fractional retained floor")
+	check(session.snapshot(ecology)==preserved,"Rejected commands leave actual stocks, jobs and currency unchanged")
+	raw.action="haul_request_quote";raw.erase("serial");raw.erase("retain_units")
 	var q:Dictionary=session.haul_quote(raw,source_site.lat,source_site.lon,_day())
 	if not _require(q.ok and q.has("regional") and q.regional.fee_amount==2,"Actual regional command quote "+str(q)):quit(1);return
 	raw.action="haul_request";raw.serial=1

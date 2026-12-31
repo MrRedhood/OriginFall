@@ -5,7 +5,9 @@ from pathlib import Path
 PROJECT=Path(__file__).resolve().parents[1]; REPO=PROJECT.parent
 GROUPS={"geological_gathering_017":range(161,171),"quarry_exteriors_018":range(171,181),"surface_collection_camp_171":range(1701,1711)}
 ROWS={
-    161:("Stone Age",["cobble","basalt"],"shade"),
+    # Original BLD-000161 (building batch 005) allows exposed loose surface
+    # stone. V2 sedimentary-margin limestone is actual finite stone stock.
+    161:("Stone Age",["cobble","basalt","limestone"],"shade"),
     164:("Stone Age",["obsidian"],"shade"),
     169:("Stone Age",["river_sand"],"yard"),
     1703:("Neolithic",["obsidian"],"canvas"),
@@ -24,7 +26,7 @@ BLOCKS={
     1702:"No finite chert-pebble geographic loose source.",
     1705:"No finite beach-pebble geographic loose source.",
     1707:"No finite kaolin-clay geographic loose source.",
-    1709:"Current V2 terrain does not emit limestone karst landform 19; legacy/reference loose limestone is not a current V2 source.",
+    1709:"V2 finite limestone rubble is now available at BLD-000161. Dedicated BLD-001709 remains reference-only; its persisted generic exterior definition requires a separate safe construction migration before a measured functional replacement.",
     1710:"Current V2 terrain does not emit volcanic caldera landform 17; legacy/reference loose pumice is not a current V2 source.",
 }
 def up(v):return math.ceil((v-.00001)*100)/100

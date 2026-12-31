@@ -75,6 +75,14 @@ func ration_food_available()->int:
 	for resource in _food_ids:total+=_stock.available(resource)
 	return total
 
+# Alert projection uses the very same eligible stocks as daily allocation.
+# Counts are game rations (not calories/physical litres); this is a read-only
+# estimate at today's population, not a prediction of incoming production.
+func ration_reserve_view()->Dictionary:
+	var water:=0
+	for resource in _water_ids:water+=_stock.available(resource)
+	return {"population":living_count(),"food":ration_food_available(),"water":water,"day":last_day}
+
 func synchronized(day:int)->bool:return last_day==day
 func living_count()->int:
 	var n:=0

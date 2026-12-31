@@ -19,6 +19,7 @@ var type_picker:OptionButton
 var carrier_picker:OptionButton
 var lot_picker:OptionButton
 var destination_picker:OptionButton
+var reserve_picker:OptionButton
 var job_picker:OptionButton
 var assemble_button:Button
 var cancel_assembly_button:Button
@@ -105,6 +106,12 @@ func _build()->void:
 	_label("3. Send an owned cargo lot",true)
 	lot_picker=_picker("HaulSourceLot","Source lot · whole reserved material")
 	destination_picker=_picker("HaulDestination","Receiving depot")
+	reserve_picker=_picker("HaulRetainUnits","Keep at source · this shipment only")
+	for amount in [0,1,5,10,20,25,50,75,100,150,200,250,320]:
+		reserve_picker.add_item("No reserve floor" if amount==0 else "%d unlocked units"%amount)
+		reserve_picker.set_item_metadata(reserve_picker.item_count-1,amount)
+	reserve_picker.select(0)
+	_label("Retains this resource at the sending depot, excluding committed cargo. Does not prevent later withdrawals or set a recurring route.")
 	route_details=_label("")
 	request_button=_button("HaulRequest","Reserve & request haul",_request)
 	_label("4. Cargo progress",true)
@@ -117,12 +124,13 @@ func _build()->void:
 	carrier_picker.item_selected.connect(func(_i):_review_carrier())
 	lot_picker.item_selected.connect(func(_i):_review_request())
 	destination_picker.item_selected.connect(func(_i):_review_request())
+	reserve_picker.item_selected.connect(func(_i):_review_request())
 	job_picker.item_selected.connect(func(_i):_review_job())
 	assemble_button.disabled=true;request_button.disabled=true;cancel_assembly_button.disabled=true;cancel_job_button.disabled=true
 
 func set_mobile_touch_style(height:float,font:int)->void:
 	_build()
-	for button in [depot_picker,type_picker,carrier_picker,lot_picker,destination_picker,job_picker,assemble_button,cancel_assembly_button,request_button,cancel_job_button,close_button,refresh_button]:
+	for button in [depot_picker,type_picker,carrier_picker,lot_picker,destination_picker,reserve_picker,job_picker,assemble_button,cancel_assembly_button,request_button,cancel_job_button,close_button,refresh_button]:
 		button.custom_minimum_size.y=maxf(48.0,height);button.add_theme_font_size_override("font_size",font)
 		if button is OptionButton:
 			button.get_popup().add_theme_font_size_override("font_size",font)
@@ -271,7 +279,10 @@ func _review_carrier()->void:
 	_review_request()
 
 func _haul_command()->Dictionary:
-	return {"action":"haul_request_quote","source":_source,"destination":_id(destination_picker),"lot_id":_id(lot_picker),"vehicle_id":_id(carrier_picker)}
+	var command:Dictionary={"action":"haul_request_quote","source":_source,"destination":_id(destination_picker),"lot_id":_id(lot_picker),"vehicle_id":_id(carrier_picker)}
+	var floor_units:int=int(reserve_picker.get_selected_metadata())
+	if floor_units>0:command["retain_units"]=floor_units
+	return command
 
 func _review_request()->void:
 	_request_quote={};request_button.disabled=true
@@ -287,6 +298,8 @@ func _review_request()->void:
 	_request_quote=_read_quote(_haul_command())
 	var text_value:="%d %s · source %s\nLot: %s\nDestination: %s"%[int(lot.units),str(lot.get("name",_resource_name(str(lot.resource)))),_endpoint_name(_source),str(lot.id),_endpoint_name(_id(destination_picker))]
 	if bool(_request_quote.get("ok",false)):
+		if _request_quote.has("retained_after"):
+			text_value+="\nAfter reservation: %d unlocked units of this resource remain at source."%int(_request_quote.retained_after)
 		if _request_quote.has("regional"):
 			var route:Dictionary=_request_quote.regional
 			text_value+="\nRegional caravan · %.2f km · regions %d → %d. %d named workers per shift · at least %d game days; storms and worker shortages can delay."%[float(_request_quote.distance_m)/1000.0,int(route.source_region),int(route.destination_region),int(_request_quote.workers),int(_request_quote.required_shifts)]
@@ -351,7 +364,9 @@ func _request()->void:
 	var command:=_haul_command();var fresh:=_read_quote(command)
 	if fresh!=_request_quote or not bool(fresh.get("ok",false)):
 		_review_request();_feedback("Cargo conditions changed. Review the new quote before confirming again.");return
-	_submit({"api":1,"action":"haul_request","source":command.source,"destination":command.destination,"lot_id":command.lot_id,"vehicle_id":command.vehicle_id,"serial":int(fresh.next_serial)})
+	var request:Dictionary={"api":1,"action":"haul_request","source":command.source,"destination":command.destination,"lot_id":command.lot_id,"vehicle_id":command.vehicle_id,"serial":int(fresh.next_serial)}
+	if command.has("retain_units"):request["retain_units"]=command.retain_units
+	_submit(request)
 
 func _cancel_assembly()->void:
 	if cancel_assembly_button.disabled:return

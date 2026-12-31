@@ -4,7 +4,7 @@ extends RefCounted
 ## quotes inputs, reserves, works, consumes and commits output.
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const Production=preload("res://production_engine.gd")
-const MAX_RULES:=8
+const MAX_RULES:=24
 const SCHEMA:=1
 const MAX_DAY:=40000000
 var rows:Dictionary={}
@@ -37,12 +37,19 @@ func command(raw:Dictionary,day:int)->Dictionary:
 			if not _valid_rule(r,station) or not _construction.is_operational(station):return _reply(false,"Select a completed matching station, supported recipe, valid crew and target stock")
 			if rows.has(station) and (rows[station].recipe!=r.recipe or rows[station].output!=r.output):return _reply(false,"Stop the existing repeat rule before changing its recipe or output")
 			if not rows.has(station) and rows.size()>=MAX_RULES:return _reply(false,"Repeat rule limit reached")
+			# Stations making the same stock cooperate on one settlement target.
+			# Adding a station must match the existing target; updating a rule
+			# explicitly edits that shared target, never another station's crew.
+			var existing:=rows.has(station)
 			for id in rows:
-				if id!=station and rows[id].output==r.output:return _reply(false,"Another station already has a repeat rule for this stock")
+				if id!=station and rows[id].output==r.output and not existing and int(rows[id].target)!=int(r.target):
+					return _reply(false,"Match the existing shared stock target of %d units"%int(rows[id].target))
 			r.target=int(r.target);r.workers=int(r.workers)
-			if rows.has(station):r.created_day=rows[station].created_day
+			if existing:r.created_day=rows[station].created_day
+			for id in rows:
+				if rows[id].output==r.output:rows[id].target=r.target
 			rows[station]=r;clock=day
-			return _reply(true,"Repeat rule saved. First attempt on the next completed game day.")
+			return _reply(true,"Shared repeat target saved. First attempt on the next completed game day.")
 		"quota_pause","quota_resume","quota_stop":
 			if not rows.has(station):return _reply(false,"Repeat rule unavailable")
 			# Stop/pause never cancel or alter a reserved production job; the
@@ -120,8 +127,9 @@ func restore(data:Variant,base_settled:bool)->bool:
 	for station in data.rows:
 		if not station is String:return false
 		var r:Variant=data.rows[station]
-		if not _valid_rule(r,station) or outputs.has(r.output) or r.created_day>data.clock:return false
-		outputs[r.output]=true
+		if not _valid_rule(r,station) or r.created_day>data.clock:return false
+		if outputs.has(r.output) and int(outputs[r.output])!=int(r.target):return false
+		outputs[r.output]=int(r.target)
 	# Configurations represent no committed stock, and are admitted only
 	# after all live ledger/structure records have validated independently.
 	rows=data.rows.duplicate(true);clock=int(data.clock);cursor=int(data.cursor)
