@@ -1,0 +1,4314 @@
+{
+  "full": {
+    "archetype_count": 138,
+    "archetypes": [
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-adolescent-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 54,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8434,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "adolescent"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-adolescent-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 70,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8434,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "adolescent"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-adolescent-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 65,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8518,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000001",
+        "stage": "adolescent"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-adolescent-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 64,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8294,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000001",
+        "stage": "adolescent"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-adult-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 66,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8712,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-adult-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 65,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8412,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-adult-female-03",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 65,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8604,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-adult-female-04",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 65,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8444,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-adult-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 65,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8552,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000001",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-adult-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 39,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8974,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000001",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-child-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 96,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8838,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-child-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 75,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8294,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-child-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 75,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8518,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000001",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-child-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 75,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8434,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000001",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-elder-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 69,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 9084,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "elder"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-elder-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 57,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8838,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "elder"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-elder-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 64,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8870,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000001",
+        "stage": "elder"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-elder-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 41,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8594,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000001",
+        "stage": "elder"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-infant-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 160,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 4262,
+            "unique_active_joints": 5
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 476,
+            "unique_active_joints": 5
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "infant"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-infant-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 162,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 4262,
+            "unique_active_joints": 5
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 476,
+            "unique_active_joints": 5
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "infant"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-infant-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 161,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 4262,
+            "unique_active_joints": 5
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 476,
+            "unique_active_joints": 5
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000001",
+        "stage": "infant"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-infant-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 138,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 4262,
+            "unique_active_joints": 5
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 476,
+            "unique_active_joints": 5
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000001",
+        "stage": "infant"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-young-child-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 114,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8434,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "young-child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-young-child-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 158,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8838,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "young-child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-young-child-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 113,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8294,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000001",
+        "stage": "young-child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000001-young-child-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 113,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8518,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000001",
+        "stage": "young-child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000002-adult-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 56,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8434,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000002",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000002-adult-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 41,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8434,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000002",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000002-adult-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 43,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8838,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000002",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000002-adult-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 41,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8294,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000002",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000002-child-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 113,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8434,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000002",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000002-child-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 98,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8434,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000002",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000002-child-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 80,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8838,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000002",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000002-child-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 71,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8294,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000002",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000003-adult-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 56,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8294,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000003",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000003-adult-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 43,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8518,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000003",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000003-adult-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 41,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8434,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000003",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000003-adult-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 40,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8434,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000003",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000003-child-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 81,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8294,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000003",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000003-child-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 73,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8518,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000003",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000003-child-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 75,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8434,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000003",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000003-child-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 70,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8434,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000003",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000004-adult-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 53,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8434,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000004",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000004-adult-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 42,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8838,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000004",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000004-adult-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 41,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8294,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000004",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000004-adult-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 41,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8518,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000004",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000004-child-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 98,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8434,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000004",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000004-child-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 74,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8838,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000004",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000004-child-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 75,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8294,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000004",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000004-child-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 69,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8518,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000004",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000005-adult-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 129,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8518,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000005",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000005-adult-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 75,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8434,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000005",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000005-adult-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 98,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8434,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000005",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000005-adult-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 74,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8838,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000005",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000005-child-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 220,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8518,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000005",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000005-child-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 215,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8434,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000005",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000005-child-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 188,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8434,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000005",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000005-child-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 198,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8838,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 500,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000005",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000006-adult-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 101,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 9010,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 719,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000006",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000006-adult-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 57,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8966,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 719,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000006",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000006-adult-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 64,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8786,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 722,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000006",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000006-adult-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 39,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8814,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 721,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000006",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000006-child-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 123,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 9010,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 719,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000006",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000006-child-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 65,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8966,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 721,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000006",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000006-child-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 117,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8786,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 721,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000006",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000006-child-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 65,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8814,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 721,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000006",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000007-adult-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 117,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 9158,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 721,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000007",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000007-adult-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 81,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 9114,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 721,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000007",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000007-adult-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 80,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8934,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 730,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000007",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000007-adult-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 39,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8962,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 730,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000007",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000007-child-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 125,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 9158,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 725,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000007",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000007-child-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 101,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 9114,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 722,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000007",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000007-child-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 121,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8934,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 725,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000007",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000007-child-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 86,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8962,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 721,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000007",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000008-adult-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 92,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8148,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 721,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000008",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000008-adult-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 44,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8176,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 719,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000008",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000008-adult-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 44,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8148,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 730,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000008",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000008-adult-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 16,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8176,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 726,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000008",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000008-child-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 98,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8148,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 730,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000008",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000008-child-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 76,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8176,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 724,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000008",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000008-child-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 98,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8148,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 731,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000008",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000008-child-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 60,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8176,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 722,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000008",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000009-adult-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 100,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7880,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 714,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000009",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000009-adult-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 64,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7908,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 713,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000009",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000009-adult-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 64,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7880,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 721,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000009",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000009-adult-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 40,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7908,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 722,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000009",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000009-child-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 120,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7880,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 722,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000009",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000009-child-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 68,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7908,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 715,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000009",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000009-child-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 120,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7880,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 721,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000009",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000009-child-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 64,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7908,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 713,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000009",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000010-adult-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 116,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 9010,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 720,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000010",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000010-adult-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 41,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8966,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 720,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000010",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000010-adult-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 40,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8786,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 722,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000010",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000010-adult-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 39,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8814,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 722,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000010",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000010-child-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 118,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 9010,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 720,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000010",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000010-child-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 57,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8966,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 721,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000010",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000010-child-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 117,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8786,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 722,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000010",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000010-child-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 56,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8814,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 723,
+            "unique_active_joints": 17
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000010",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000011-adult-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 50,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7570,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 574,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000011",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000011-adult-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 48,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7570,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 573,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000011",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000011-adult-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 50,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7570,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 574,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000011",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000011-adult-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 48,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7570,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 574,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000011",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000011-child-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 64,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7570,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 573,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000011",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000011-child-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 62,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7570,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 575,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000011",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000011-child-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 64,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7570,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 574,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000011",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000011-child-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 62,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7570,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 574,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000011",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000012-adult-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 84,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8624,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 661,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000012",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000012-adult-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 80,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8624,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 661,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000012",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000012-adult-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 80,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8624,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 663,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000012",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000012-adult-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 80,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8624,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 663,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000012",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000012-child-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 186,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8624,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 662,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000012",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000012-child-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 170,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8624,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 664,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000012",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000012-child-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 170,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8624,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 662,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000012",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000012-child-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 170,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8624,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 672,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000012",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000013-adult-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 56,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7330,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 577,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000013",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000013-adult-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 68,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7330,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 577,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000013",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000013-adult-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 56,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7330,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 575,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000013",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000013-adult-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 64,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7330,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 577,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000013",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000013-child-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 78,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7330,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 574,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000013",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000013-child-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 64,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7330,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 575,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000013",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000013-child-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 78,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7330,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 575,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000013",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000013-child-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 64,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7330,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 574,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000013",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000014-adult-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 91,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8590,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 697,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000014",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000014-adult-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 62,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8590,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 698,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000014",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000014-adult-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 87,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8590,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 697,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000014",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000014-adult-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 62,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8590,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 698,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000014",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000014-child-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 109,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8590,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 695,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000014",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000014-child-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 106,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8590,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 697,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000014",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000014-child-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 109,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8590,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 695,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000014",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000014-child-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 100,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 8590,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 697,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000014",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000015-adult-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 44,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7796,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 576,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000015",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000015-adult-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 44,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7796,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 574,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000015",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000015-adult-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 44,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7796,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 574,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000015",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000015-adult-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 44,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7796,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 573,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000015",
+        "stage": "adult"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000015-child-female-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 56,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7796,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 574,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000015",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000015-child-female-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 56,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7796,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 574,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000015",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000015-child-male-01",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 56,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7796,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 575,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000015",
+        "stage": "child"
+      },
+      {
+        "has_r2": false,
+        "id": "CIT-SPC-000015-child-male-02",
+        "lods": {
+          "R0": {
+            "degenerate_triangles": 56,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 0,
+            "primitives_missing_uv": 0,
+            "triangles": 7796,
+            "unique_active_joints": 17
+          },
+          "R1": {
+            "degenerate_triangles": 0,
+            "invalid_skin_weights": 0,
+            "primitives_missing_skin": 1,
+            "primitives_missing_uv": 0,
+            "triangles": 575,
+            "unique_active_joints": 0
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000015",
+        "stage": "child"
+      }
+    ],
+    "by_sex": {
+      "female": 70,
+      "male": 68
+    },
+    "by_species": {
+      "SPC-000001": 26,
+      "SPC-000002": 8,
+      "SPC-000003": 8,
+      "SPC-000004": 8,
+      "SPC-000005": 8,
+      "SPC-000006": 8,
+      "SPC-000007": 8,
+      "SPC-000008": 8,
+      "SPC-000009": 8,
+      "SPC-000010": 8,
+      "SPC-000011": 8,
+      "SPC-000012": 8,
+      "SPC-000013": 8,
+      "SPC-000014": 8,
+      "SPC-000015": 8
+    },
+    "by_stage": {
+      "adolescent": 4,
+      "adult": 62,
+      "child": 60,
+      "elder": 4,
+      "infant": 4,
+      "young-child": 4
+    },
+    "exists": true,
+    "geometry_issues": {
+      "degenerate_triangles": 11256,
+      "invalid_skin_weights": 0,
+      "primitives_missing_skin": 40,
+      "primitives_missing_uv": 0
+    },
+    "label": "Full historical",
+    "missing_files": [],
+    "missing_files_count": 0,
+    "missing_r2_count": 138,
+    "missing_r2_ids_sample": [
+      "CIT-SPC-000001-adolescent-female-01",
+      "CIT-SPC-000001-adolescent-female-02",
+      "CIT-SPC-000001-adolescent-male-01",
+      "CIT-SPC-000001-adolescent-male-02",
+      "CIT-SPC-000001-adult-female-01",
+      "CIT-SPC-000001-adult-female-02",
+      "CIT-SPC-000001-adult-female-03",
+      "CIT-SPC-000001-adult-female-04",
+      "CIT-SPC-000001-adult-male-01",
+      "CIT-SPC-000001-adult-male-02",
+      "CIT-SPC-000001-child-female-01",
+      "CIT-SPC-000001-child-female-02",
+      "CIT-SPC-000001-child-male-01",
+      "CIT-SPC-000001-child-male-02",
+      "CIT-SPC-000001-elder-female-01",
+      "CIT-SPC-000001-elder-female-02",
+      "CIT-SPC-000001-elder-male-01",
+      "CIT-SPC-000001-elder-male-02",
+      "CIT-SPC-000001-infant-female-01",
+      "CIT-SPC-000001-infant-female-02",
+      "CIT-SPC-000001-infant-male-01",
+      "CIT-SPC-000001-infant-male-02",
+      "CIT-SPC-000001-young-child-female-01",
+      "CIT-SPC-000001-young-child-female-02",
+      "CIT-SPC-000001-young-child-male-01"
+    ],
+    "over_budget_count": 194,
+    "over_budget_sample": [
+      {
+        "budget": 2200,
+        "id": "CIT-SPC-000001-adolescent-female-01",
+        "tier": "R0",
+        "triangles": 8434
+      },
+      {
+        "budget": 2200,
+        "id": "CIT-SPC-000001-adolescent-female-02",
+        "tier": "R0",
+        "triangles": 8434
+      },
+      {
+        "budget": 2200,
+        "id": "CIT-SPC-000001-adolescent-male-01",
+        "tier": "R0",
+        "triangles": 8518
+      },
+      {
+        "budget": 2200,
+        "id": "CIT-SPC-000001-adolescent-male-02",
+        "tier": "R0",
+        "triangles": 8294
+      },
+      {
+        "budget": 2200,
+        "id": "CIT-SPC-000001-adult-female-01",
+        "tier": "R0",
+        "triangles": 8712
+      },
+      {
+        "budget": 2200,
+        "id": "CIT-SPC-000001-adult-female-02",
+        "tier": "R0",
+        "triangles": 8412
+      },
+      {
+        "budget": 2200,
+        "id": "CIT-SPC-000001-adult-female-03",
+        "tier": "R0",
+        "triangles": 8604
+      },
+      {
+        "budget": 2200,
+        "id": "CIT-SPC-000001-adult-female-04",
+        "tier": "R0",
+        "triangles": 8444
+      },
+      {
+        "budget": 2200,
+        "id": "CIT-SPC-000001-adult-male-01",
+        "tier": "R0",
+        "triangles": 8552
+      },
+      {
+        "budget": 2200,
+        "id": "CIT-SPC-000001-adult-male-02",
+        "tier": "R0",
+        "triangles": 8974
+      },
+      {
+        "budget": 2200,
+        "id": "CIT-SPC-000001-child-female-01",
+        "tier": "R0",
+        "triangles": 8838
+      },
+      {
+        "budget": 2200,
+        "id": "CIT-SPC-000001-child-female-02",
+        "tier": "R0",
+        "triangles": 8294
+      },
+      {
+        "budget": 2200,
+        "id": "CIT-SPC-000001-child-male-01",
+        "tier": "R0",
+        "triangles": 8518
+      },
+      {
+        "budget": 2200,
+        "id": "CIT-SPC-000001-child-male-02",
+        "tier": "R0",
+        "triangles": 8434
+      },
+      {
+        "budget": 2200,
+        "id": "CIT-SPC-000001-elder-female-01",
+        "tier": "R0",
+        "triangles": 9084
+      },
+      {
+        "budget": 2200,
+        "id": "CIT-SPC-000001-elder-female-02",
+        "tier": "R0",
+        "triangles": 8838
+      },
+      {
+        "budget": 2200,
+        "id": "CIT-SPC-000001-elder-male-01",
+        "tier": "R0",
+        "triangles": 8870
+      },
+      {
+        "budget": 2200,
+        "id": "CIT-SPC-000001-elder-male-02",
+        "tier": "R0",
+        "triangles": 8594
+      },
+      {
+        "budget": 2200,
+        "id": "CIT-SPC-000001-infant-female-01",
+        "tier": "R0",
+        "triangles": 4262
+      },
+      {
+        "budget": 2200,
+        "id": "CIT-SPC-000001-infant-female-02",
+        "tier": "R0",
+        "triangles": 4262
+      },
+      {
+        "budget": 2200,
+        "id": "CIT-SPC-000001-infant-male-01",
+        "tier": "R0",
+        "triangles": 4262
+      },
+      {
+        "budget": 2200,
+        "id": "CIT-SPC-000001-infant-male-02",
+        "tier": "R0",
+        "triangles": 4262
+      },
+      {
+        "budget": 2200,
+        "id": "CIT-SPC-000001-young-child-female-01",
+        "tier": "R0",
+        "triangles": 8434
+      },
+      {
+        "budget": 2200,
+        "id": "CIT-SPC-000001-young-child-female-02",
+        "tier": "R0",
+        "triangles": 8838
+      },
+      {
+        "budget": 2200,
+        "id": "CIT-SPC-000001-young-child-male-01",
+        "tier": "R0",
+        "triangles": 8294
+      }
+    ],
+    "registry_path": "world_generation/game/data/citizen_visual_registry.json",
+    "sha_mismatches_count": 0,
+    "tier_counts": {
+      "R0": 138,
+      "R1": 138
+    },
+    "tri_mismatches_count": 0,
+    "triangle_ranges": {
+      "R0": {
+        "max": 9158,
+        "min": 4262
+      },
+      "R1": {
+        "max": 731,
+        "min": 476
+      }
+    },
+    "unique_glb_files": 73
+  },
+  "lod_budgets": {
+    "R0": 2200,
+    "R1": 650,
+    "R2": 150
+  },
+  "schema": 1,
+  "scope": "read_only_glb_lod_audit",
+  "task_id": "AG-A07",
+  "v1": {
+    "archetype_count": 26,
+    "archetypes": [
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-adolescent-female-01",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2100
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 500
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 140
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "adolescent"
+      },
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-adolescent-female-02",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2100
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 500
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 140
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "adolescent"
+      },
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-adolescent-male-01",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2099
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 500
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 140
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000001",
+        "stage": "adolescent"
+      },
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-adolescent-male-02",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2100
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 500
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 140
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000001",
+        "stage": "adolescent"
+      },
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-adult-female-01",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2100
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 500
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 140
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "adult"
+      },
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-adult-female-02",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2100
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 500
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 140
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "adult"
+      },
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-adult-female-03",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2099
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 500
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 140
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "adult"
+      },
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-adult-female-04",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2099
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 500
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 140
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "adult"
+      },
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-adult-male-01",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2099
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 500
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 140
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000001",
+        "stage": "adult"
+      },
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-adult-male-02",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2100
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 500
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 140
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000001",
+        "stage": "adult"
+      },
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-child-female-01",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2100
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 500
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 140
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "child"
+      },
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-child-female-02",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2099
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 500
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 140
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "child"
+      },
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-child-male-01",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2100
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 500
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 140
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000001",
+        "stage": "child"
+      },
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-child-male-02",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2100
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 500
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 140
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000001",
+        "stage": "child"
+      },
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-elder-female-01",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2100
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 500
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 140
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "elder"
+      },
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-elder-female-02",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2099
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 500
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 140
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "elder"
+      },
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-elder-male-01",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2100
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 500
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 140
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000001",
+        "stage": "elder"
+      },
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-elder-male-02",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2100
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 500
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 140
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000001",
+        "stage": "elder"
+      },
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-infant-female-01",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2099
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 476
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 139
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "infant"
+      },
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-infant-female-02",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2099
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 476
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 139
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "infant"
+      },
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-infant-male-01",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2099
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 476
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 140
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000001",
+        "stage": "infant"
+      },
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-infant-male-02",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2100
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 476
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 140
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000001",
+        "stage": "infant"
+      },
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-young-child-female-01",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2099
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 500
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 140
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "young-child"
+      },
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-young-child-female-02",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2099
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 500
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 140
+          }
+        },
+        "sex": "female",
+        "species_id": "SPC-000001",
+        "stage": "young-child"
+      },
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-young-child-male-01",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2100
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 500
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 140
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000001",
+        "stage": "young-child"
+      },
+      {
+        "has_r2": true,
+        "id": "CIT-SPC-000001-young-child-male-02",
+        "lods": {
+          "R0": {
+            "binary_verified": false,
+            "declared_triangles": 2100
+          },
+          "R1": {
+            "binary_verified": false,
+            "declared_triangles": 500
+          },
+          "R2": {
+            "binary_verified": false,
+            "declared_triangles": 140
+          }
+        },
+        "sex": "male",
+        "species_id": "SPC-000001",
+        "stage": "young-child"
+      }
+    ],
+    "by_sex": {
+      "female": 14,
+      "male": 12
+    },
+    "by_species": {
+      "SPC-000001": 26
+    },
+    "by_stage": {
+      "adolescent": 4,
+      "adult": 6,
+      "child": 4,
+      "elder": 4,
+      "infant": 4,
+      "young-child": 4
+    },
+    "exists": true,
+    "geometry_issues": {},
+    "label": "V1 active",
+    "missing_files": [
+      "CIT-SPC-000001-adolescent-female-01:R0:assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adolescent-female-01.glb",
+      "CIT-SPC-000001-adolescent-female-01:R1:assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adolescent-female-01.glb",
+      "CIT-SPC-000001-adolescent-female-01:R2:assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adolescent-female-01.glb",
+      "CIT-SPC-000001-adolescent-female-02:R0:assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adolescent-female-02.glb",
+      "CIT-SPC-000001-adolescent-female-02:R1:assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adolescent-female-02.glb",
+      "CIT-SPC-000001-adolescent-female-02:R2:assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adolescent-female-02.glb",
+      "CIT-SPC-000001-adolescent-male-01:R0:assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adolescent-male-01.glb",
+      "CIT-SPC-000001-adolescent-male-01:R1:assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adolescent-male-01.glb",
+      "CIT-SPC-000001-adolescent-male-01:R2:assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adolescent-male-01.glb",
+      "CIT-SPC-000001-adolescent-male-02:R0:assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adolescent-male-02.glb",
+      "CIT-SPC-000001-adolescent-male-02:R1:assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adolescent-male-02.glb",
+      "CIT-SPC-000001-adolescent-male-02:R2:assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adolescent-male-02.glb",
+      "CIT-SPC-000001-adult-female-01:R0:assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adult-female-01.glb",
+      "CIT-SPC-000001-adult-female-01:R1:assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adult-female-01.glb",
+      "CIT-SPC-000001-adult-female-01:R2:assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adult-female-01.glb",
+      "CIT-SPC-000001-adult-female-02:R0:assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adult-female-02.glb",
+      "CIT-SPC-000001-adult-female-02:R1:assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adult-female-02.glb",
+      "CIT-SPC-000001-adult-female-02:R2:assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adult-female-02.glb",
+      "CIT-SPC-000001-adult-female-03:R0:assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adult-female-03.glb",
+      "CIT-SPC-000001-adult-female-03:R1:assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adult-female-03.glb",
+      "CIT-SPC-000001-adult-female-03:R2:assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adult-female-03.glb",
+      "CIT-SPC-000001-adult-female-04:R0:assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adult-female-04.glb",
+      "CIT-SPC-000001-adult-female-04:R1:assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adult-female-04.glb",
+      "CIT-SPC-000001-adult-female-04:R2:assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adult-female-04.glb",
+      "CIT-SPC-000001-adult-male-01:R0:assets/runtime/citizens/v1/SPC-000001/CIT-SPC-000001-adult-male-01.glb"
+    ],
+    "missing_files_count": 78,
+    "missing_r2_count": 0,
+    "missing_r2_ids_sample": [],
+    "over_budget_count": 0,
+    "over_budget_sample": [],
+    "registry_path": "world_generation/game/data/citizen_visual_registry_v1.json",
+    "sha_mismatches_count": 0,
+    "tier_counts": {
+      "R0": 26,
+      "R1": 26,
+      "R2": 26
+    },
+    "tri_mismatches_count": 0,
+    "triangle_ranges": {},
+    "unique_glb_files": 0
+  }
+}

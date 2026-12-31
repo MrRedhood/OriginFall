@@ -14,7 +14,8 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 |---|---|---|---|---|---|
 | AG-A01 | Antigravity | 2026-12-31 23:58 IST | a3b272429721f6b8f8bc19444f7654f85abdbfdc | `antigravity/audits/AG-A01/`, `antigravity/tools/ag_a01_asset_inventory.py`, `antigravity/tests/test_ag_a01_asset_inventory.py` | audit verified (released, committed `d7af4ce7`) |
 | AG-A05 | Antigravity | 2026-12-31 23:59 IST | a3b272429721f6b8f8bc19444f7654f85abdbfdc | `antigravity/audits/AG-A05/`, `antigravity/tools/ag_a05_material_evidence.py`, `antigravity/tests/test_ag_a05_material_evidence.py` | audit verified (released, committed `d7af4ce7`) |
-| AG-A02 | Antigravity | 2027-01-01 00:03 IST | c9b381dac8858e20846f4b41c0e6710766bc1fee | `antigravity/audits/AG-A02/`, `antigravity/tools/ag_a02_playable_matrix.py`, `antigravity/tests/test_ag_a02_playable_matrix.py` | audit verified (released) |
+| AG-A02 | Antigravity | 2027-01-01 00:03 IST | c9b381dac8858e20846f4b41c0e6710766bc1fee | `antigravity/audits/AG-A02/`, `antigravity/tools/ag_a02_playable_matrix.py`, `antigravity/tests/test_ag_a02_playable_matrix.py` | audit verified (released, committed `c1589f99`) |
+| AG-A07 | Antigravity | 2027-01-01 00:06 IST | c1589f994301bdac7f1eb665a807390955c4853e | `antigravity/audits/AG-A07/`, `antigravity/tools/ag_a07_citizen_lod_audit.py`, `antigravity/tests/test_ag_a07_citizen_lod_audit.py` | audit verified (released) |
 
 ## Required entry template (copy into the timeline for every implementation)
 
@@ -104,3 +105,17 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 - **Asset changes:** None (read-only audit).
 - **Integration:** Standalone audit only. Static witness counts are intentionally conservative compared with runtime `CITY_PLAYABILITY_QA` (852 playable / 1,512 reference-only construction plans).
 - **Next agent:** AG-A07/A08/A09/A10 GLB geometry/LOD/texture audits, AG-A06 era/biome completeness, or AG-Q01 manifest/build audit.
+
+### 2027-01-01 00:08 IST — Antigravity — Task AG-A07
+- **State:** audit verified (released)
+- **Base main SHA / result commit SHA:** `c1589f994301bdac7f1eb665a807390955c4853e` / uncommitted (working copy)
+- **Exclusive files/paths and purpose:** `antigravity/tools/ag_a07_citizen_lod_audit.py`, `antigravity/tests/test_ag_a07_citizen_lod_audit.py` (1 binary glTF unit test incl. degenerate tri + sha/tri mismatch), `antigravity/audits/AG-A07/citizen_lod_audit.json`, `antigravity/audits/AG-A07/citizen_lod_audit.md`.
+- **What changed:** Direct binary glTF 2.0 buffer audit of citizen archetypes. Fixed initial `_find_mesh_by_name` lookup to also resolve `info.get("node")` and child mesh nodes so all `SPC-000006`–`SPC-000015` archetypes parsed cleanly. Zero edits to any original GLB, Blend, registry, or Dot/Astra files.
+- **Evidence:**
+  - `python3 antigravity/tests/test_ag_a07_citizen_lod_audit.py -v` → 1/1 OK in 0.016s.
+  - `python3 antigravity/tools/ag_a07_citizen_lod_audit.py --repo-root . --out-dir antigravity/audits/AG-A07` → `AG-A07 V1=26 over_budget=0 missing_r2=0 | FULL=138 over_budget=194 missing_r2=138`.
+  - **Full historical (`citizen_visual_registry.json`, 138 archetypes, 73 unique GLBs):** `0` missing files, `0` SHA mismatches, `0` triangle-count mismatches; `R0` 4,262–9,158 tris (138/138 over 2,200 budget); `R1` 476–731 tris (56/138 over 650 budget); `R2` missing on all 138/138; **11,256** degenerate triangles (area² < 1e-12 or duplicate index), **0** invalid skin weights, **0** primitives missing UV, **40** primitives missing skin (`JOINTS_0`/`WEIGHTS_0`).
+  - **V1 active (`citizen_visual_registry_v1.json`, 26 `SPC-000001` archetypes):** 78/78 tiers declared (`R0`/`R1`/`R2`); V1 GLBs under `assets/runtime/citizens/v1/` are generated during CI/Blender staging and are not committed in git (`missing_files=78`), so V1 binary geometry was **not** verified from disk in this run.
+- **Asset changes:** None (read-only audit).
+- **Integration:** Standalone audit. Flags exact 194 over-budget entries, 138 missing R2 tiers, 11,256 degenerate triangles, and 40 unskinned primitives in the historical source library for future Blender-side derivative repair.
+- **Next agent:** AG-Q01 exact manifest/build audit, AG-A08 flora/fauna audit, or AG-A09 vehicle/prop geometry audit.
