@@ -1,0 +1,3549 @@
+{
+  "compiler_counts": {
+    "buildings": {
+      "playable": 865,
+      "reference_only": 1504
+    },
+    "recipes": {
+      "playable": 761,
+      "reference_only": 94
+    },
+    "research": {
+      "playable": 88,
+      "reference_only": 5
+    },
+    "resources": {
+      "playable": 868,
+      "reference_only": 1715
+    },
+    "technology_tokens": {
+      "playable": 33,
+      "reference_only": 9
+    }
+  },
+  "evidence": {
+    "actual_compiler_failures": 0,
+    "actual_compiler_replay_checks": 17202,
+    "actual_compiler_write_report_checks": 17204,
+    "base_building_definitions_sha256": "cfa8f09f2966073b5bd5c16a934b7750ef0bf7bf05a6d4733c48cd3d793242d3",
+    "compact_manifest_sha256": "66d431c13a5c9b0633658441846eefa13105a0e9e6277d0313d494cd0fde163d",
+    "executable_gap_audit_sha256": "24c4e4066abba64e8b11c7f05078d2106967c91a4d6cb893087102a0594a3b97",
+    "fresh_dependency_export_resource_count": 2583,
+    "full_compiler_report_sha256": "ba5c7e8b9b0178406e80f5b672dade5609b2054c2dc5f896aa32773659c79f48",
+    "gap_audit_algorithm_failures": 0,
+    "gap_audit_algorithm_unit_tests": 9,
+    "gap_audit_deterministic_check": true,
+    "production_catalog_sha256": "b3894b159ebed372bee43085cc2d2f6202345199c6b165acd5a76c127794dc0f",
+    "runtime_source_fingerprint": {
+      "file_count": 379,
+      "scope": "runtime GDScript and game/data JSON plus compiler and fixture; excludes assets and generated audit outputs",
+      "sha256": "adec961b172c4ca3c3197023d3e0eac827305d7152450309feafc4ea5e1eb016"
+    },
+    "source_dependency_export_sha256": "9d3cc0f3e758fb467cc48cfb3f58d265d934eae2c9f19239a66f2ae305332bc9"
+  },
+  "highest_roi_existing_executable_gap_roots": [
+    {
+      "directly_blocked_recipe_count": 47,
+      "disposition": "Natural/source owner prerequisite; outside this read-only recipe-only review.",
+      "root_ids": [
+        "spring_water"
+      ],
+      "upstream_affected_recipe_count": 47,
+      "would_close_if_only_this_component_were_witnessed_count": 35
+    },
+    {
+      "directly_blocked_recipe_count": 1,
+      "disposition": "Natural/source owner prerequisite; outside this read-only recipe-only review.",
+      "root_ids": [
+        "eastern_honey_bee_honey"
+      ],
+      "upstream_affected_recipe_count": 13,
+      "would_close_if_only_this_component_were_witnessed_count": 13
+    },
+    {
+      "directly_blocked_recipe_count": 1,
+      "disposition": "Natural/source owner prerequisite; outside this read-only recipe-only review.",
+      "root_ids": [
+        "giant_honey_bee_honey"
+      ],
+      "upstream_affected_recipe_count": 13,
+      "would_close_if_only_this_component_were_witnessed_count": 13
+    },
+    {
+      "directly_blocked_recipe_count": 1,
+      "disposition": "Natural/source owner prerequisite; outside this read-only recipe-only review.",
+      "root_ids": [
+        "stingless_bee_melipona_honey"
+      ],
+      "upstream_affected_recipe_count": 13,
+      "would_close_if_only_this_component_were_witnessed_count": 13
+    },
+    {
+      "directly_blocked_recipe_count": 1,
+      "disposition": "Natural/source owner prerequisite; outside this read-only recipe-only review.",
+      "root_ids": [
+        "western_honey_bee_honey"
+      ],
+      "upstream_affected_recipe_count": 13,
+      "would_close_if_only_this_component_were_witnessed_count": 13
+    },
+    {
+      "directly_blocked_recipe_count": 5,
+      "disposition": "Natural/source owner prerequisite; outside this read-only recipe-only review.",
+      "root_ids": [
+        "atlantic_cod_meat"
+      ],
+      "upstream_affected_recipe_count": 5,
+      "would_close_if_only_this_component_were_witnessed_count": 4
+    },
+    {
+      "directly_blocked_recipe_count": 5,
+      "disposition": "Natural/source owner prerequisite; outside this read-only recipe-only review.",
+      "root_ids": [
+        "common_carp_meat"
+      ],
+      "upstream_affected_recipe_count": 5,
+      "would_close_if_only_this_component_were_witnessed_count": 4
+    },
+    {
+      "directly_blocked_recipe_count": 5,
+      "disposition": "Natural/source owner prerequisite; outside this read-only recipe-only review.",
+      "root_ids": [
+        "rainbow_trout_meat"
+      ],
+      "upstream_affected_recipe_count": 5,
+      "would_close_if_only_this_component_were_witnessed_count": 4
+    },
+    {
+      "directly_blocked_recipe_count": 4,
+      "disposition": "Natural/source owner prerequisite; outside this read-only recipe-only review.",
+      "root_ids": [
+        "atlantic_salmon_meat"
+      ],
+      "upstream_affected_recipe_count": 4,
+      "would_close_if_only_this_component_were_witnessed_count": 4
+    },
+    {
+      "directly_blocked_recipe_count": 3,
+      "disposition": "Natural/source owner prerequisite; outside this read-only recipe-only review.",
+      "root_ids": [
+        "cayenne_pepper_fruit"
+      ],
+      "upstream_affected_recipe_count": 3,
+      "would_close_if_only_this_component_were_witnessed_count": 3
+    }
+  ],
+  "metrics": {
+    "actual_new_witnessed_resources": 0,
+    "actual_promoted_recipes": 0,
+    "current_witnessed_resources": 634,
+    "executable_input_gaps": 325,
+    "input_complete_rows_with_already_witnessed_outputs": 8,
+    "input_complete_rows_with_declared_service_blockers": 29,
+    "input_complete_rows_with_potential_new_output": 22,
+    "input_complete_rows_without_operational_workstation": 1,
+    "potential_unique_new_output_ids": 15,
+    "reference_recipe_rows": 94,
+    "reference_rows_missing_exact_inputs": 64,
+    "reference_rows_with_all_input_witnesses": 30,
+    "reference_rows_with_declared_service_blockers": 90,
+    "reference_rows_without_operational_workstation": 4,
+    "terminal_missing_roots": 210
+  },
+  "reviewed_followup_contracts": [
+    {
+      "candidate": "civilian_flat_glass_stock",
+      "downstream_executable_recipe_ids": [
+        "glass_panel_finish"
+      ],
+      "prerequisites": [
+        "Exact sodium_carbonate acquisition; no ash-potash substitution",
+        "Actual paid controlled heat/powered precision float-glass equipment and industrial waste control; not small hand-worked pane production"
+      ],
+      "status": "blocked"
+    },
+    {
+      "candidate": "industrial_civilian_board_stock",
+      "downstream_executable_recipe_ids": [],
+      "prerequisites": [
+        "Exact copper_wire and polyethylene acquisition with verified production/import owners"
+      ],
+      "status": "already_executable_input_incomplete"
+    },
+    {
+      "candidate": "space_panel",
+      "downstream_reference_recipe_ids": [
+        "life_support_filter"
+      ],
+      "prerequisites": [
+        "A separate real Space Age paid production owner for historical BLD-001161 reference shell; preserve advanced-era research, stock and processing requirements"
+      ],
+      "status": "outside_ordinary_city_recipe_scope"
+    },
+    {
+      "candidate": "reinforced_concrete_beam",
+      "downstream_executable_recipe_ids": [],
+      "prerequisites": [
+        "Actual industrial equipment and process-water owner at existing BLD-000299; no hand-casting proxy or engineered load rating"
+      ],
+      "status": "blocked"
+    },
+    {
+      "candidate": "leather_deer_hide",
+      "downstream_executable_recipe_ids": [],
+      "prerequisites": [
+        "Actual reliable water and controlled wastewater authority at BLD-000094; existing deer hide and manual rawhide products are not tanned leather"
+      ],
+      "status": "blocked"
+    }
+  ],
+  "rows": [
+    {
+      "canonical_inputs": {
+        "basil_leaf": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 8,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "basil_essential_oil": 2
+      },
+      "canonical_workstation_base_era": "Bronze Age",
+      "canonical_workstation_base_name": "Dye Extraction Workshop",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000117",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Process water, heat and effluent management are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Basil essential oil",
+      "output_ids_without_source_chain_witness": [
+        "basil_essential_oil"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Medieval",
+      "recipe_id": "aroma_basil_leaf",
+      "technology": "fiber.aromatic_stock"
+    },
+    {
+      "canonical_inputs": {
+        "chamomile_flower": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 8,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "chamomile_essential_oil": 2
+      },
+      "canonical_workstation_base_era": "Bronze Age",
+      "canonical_workstation_base_name": "Dye Extraction Workshop",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000117",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Process water, heat and effluent management are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Chamomile essential oil",
+      "output_ids_without_source_chain_witness": [
+        "chamomile_essential_oil"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Medieval",
+      "recipe_id": "aroma_chamomile_flower",
+      "technology": "fiber.aromatic_stock"
+    },
+    {
+      "canonical_inputs": {
+        "lavender_flower": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 8,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "lavender_essential_oil": 2
+      },
+      "canonical_workstation_base_era": "Bronze Age",
+      "canonical_workstation_base_name": "Dye Extraction Workshop",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000117",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Process water, heat and effluent management are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "lavender_flower"
+      ],
+      "name": "Prepare Lavender essential oil",
+      "output_ids_without_source_chain_witness": [
+        "lavender_essential_oil"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Medieval",
+      "recipe_id": "aroma_lavender_flower",
+      "technology": "fiber.aromatic_stock"
+    },
+    {
+      "canonical_inputs": {
+        "lemon_balm_leaf": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 8,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "lemon_balm_essential_oil": 2
+      },
+      "canonical_workstation_base_era": "Bronze Age",
+      "canonical_workstation_base_name": "Dye Extraction Workshop",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000117",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Process water, heat and effluent management are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "lemon_balm_leaf"
+      ],
+      "name": "Prepare Lemon balm essential oil",
+      "output_ids_without_source_chain_witness": [
+        "lemon_balm_essential_oil"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Medieval",
+      "recipe_id": "aroma_lemon_balm_leaf",
+      "technology": "fiber.aromatic_stock"
+    },
+    {
+      "canonical_inputs": {
+        "lemongrass_leaf": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 8,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "lemongrass_essential_oil": 2
+      },
+      "canonical_workstation_base_era": "Bronze Age",
+      "canonical_workstation_base_name": "Dye Extraction Workshop",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000117",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Process water, heat and effluent management are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "lemongrass_leaf"
+      ],
+      "name": "Prepare Lemongrass essential oil",
+      "output_ids_without_source_chain_witness": [
+        "lemongrass_essential_oil"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Medieval",
+      "recipe_id": "aroma_lemongrass_leaf",
+      "technology": "fiber.aromatic_stock"
+    },
+    {
+      "canonical_inputs": {
+        "oregano_leaf": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 8,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "oregano_essential_oil": 2
+      },
+      "canonical_workstation_base_era": "Bronze Age",
+      "canonical_workstation_base_name": "Dye Extraction Workshop",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000117",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Process water, heat and effluent management are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Oregano essential oil",
+      "output_ids_without_source_chain_witness": [
+        "oregano_essential_oil"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Medieval",
+      "recipe_id": "aroma_oregano_leaf",
+      "technology": "fiber.aromatic_stock"
+    },
+    {
+      "canonical_inputs": {
+        "peppermint_leaf": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 8,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "peppermint_essential_oil": 2
+      },
+      "canonical_workstation_base_era": "Bronze Age",
+      "canonical_workstation_base_name": "Dye Extraction Workshop",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000117",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Process water, heat and effluent management are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Peppermint essential oil",
+      "output_ids_without_source_chain_witness": [
+        "peppermint_essential_oil"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Medieval",
+      "recipe_id": "aroma_peppermint_leaf",
+      "technology": "fiber.aromatic_stock"
+    },
+    {
+      "canonical_inputs": {
+        "rosemary_leaf": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 8,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "rosemary_essential_oil": 2
+      },
+      "canonical_workstation_base_era": "Bronze Age",
+      "canonical_workstation_base_name": "Dye Extraction Workshop",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000117",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Process water, heat and effluent management are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "rosemary_leaf"
+      ],
+      "name": "Prepare Rosemary essential oil",
+      "output_ids_without_source_chain_witness": [
+        "rosemary_essential_oil"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Medieval",
+      "recipe_id": "aroma_rosemary_leaf",
+      "technology": "fiber.aromatic_stock"
+    },
+    {
+      "canonical_inputs": {
+        "sage_leaf": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 8,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "sage_essential_oil": 2
+      },
+      "canonical_workstation_base_era": "Bronze Age",
+      "canonical_workstation_base_name": "Dye Extraction Workshop",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000117",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Process water, heat and effluent management are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Sage essential oil",
+      "output_ids_without_source_chain_witness": [
+        "sage_essential_oil"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Medieval",
+      "recipe_id": "aroma_sage_leaf",
+      "technology": "fiber.aromatic_stock"
+    },
+    {
+      "canonical_inputs": {
+        "spearmint_leaf": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 8,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "spearmint_essential_oil": 2
+      },
+      "canonical_workstation_base_era": "Bronze Age",
+      "canonical_workstation_base_name": "Dye Extraction Workshop",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000117",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Process water, heat and effluent management are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "spearmint_leaf"
+      ],
+      "name": "Prepare Spearmint essential oil",
+      "output_ids_without_source_chain_witness": [
+        "spearmint_essential_oil"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Medieval",
+      "recipe_id": "aroma_spearmint_leaf",
+      "technology": "fiber.aromatic_stock"
+    },
+    {
+      "canonical_inputs": {
+        "thyme_leaf": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 8,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "thyme_essential_oil": 2
+      },
+      "canonical_workstation_base_era": "Bronze Age",
+      "canonical_workstation_base_name": "Dye Extraction Workshop",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000117",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Process water, heat and effluent management are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "thyme_leaf"
+      ],
+      "name": "Prepare Thyme essential oil",
+      "output_ids_without_source_chain_witness": [
+        "thyme_essential_oil"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Medieval",
+      "recipe_id": "aroma_thyme_leaf",
+      "technology": "fiber.aromatic_stock"
+    },
+    {
+      "canonical_inputs": {
+        "vetiver_root": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 8,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "vetiver_essential_oil": 2
+      },
+      "canonical_workstation_base_era": "Bronze Age",
+      "canonical_workstation_base_name": "Dye Extraction Workshop",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000117",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Process water, heat and effluent management are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Vetiver essential oil",
+      "output_ids_without_source_chain_witness": [
+        "vetiver_essential_oil"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Medieval",
+      "recipe_id": "aroma_vetiver_root",
+      "technology": "fiber.aromatic_stock"
+    },
+    {
+      "canonical_inputs": {
+        "copper_ingot": 8,
+        "zinc_ingot": 4
+      },
+      "canonical_labor_hours": 7,
+      "canonical_loss_units": 1,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 6,
+      "canonical_outputs": {
+        "brass_ingot": 11
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Copper Metal Finishing Works",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000241",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Metal finishing process utilities and waste services are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "copper_ingot",
+        "zinc_ingot"
+      ],
+      "name": "Prepare Brass ingot",
+      "output_ids_without_source_chain_witness": [
+        "brass_ingot"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "brass_stock",
+      "technology": "metal.finish"
+    },
+    {
+      "canonical_inputs": {
+        "copper_ingot": 8,
+        "tin_ingot": 2
+      },
+      "canonical_labor_hours": 7,
+      "canonical_loss_units": 1,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 6,
+      "canonical_outputs": {
+        "bronze_ingot": 9
+      },
+      "canonical_workstation_base_era": "Bronze Age",
+      "canonical_workstation_base_name": "Bronze Casting Foundry",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000223",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Process energy and workshop utilities are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "copper_ingot",
+        "tin_ingot"
+      ],
+      "name": "Prepare Bronze ingot",
+      "output_ids_without_source_chain_witness": [
+        "bronze_ingot"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Bronze Age",
+      "recipe_id": "bronze_stock",
+      "technology": "metal.finish"
+    },
+    {
+      "canonical_inputs": {
+        "cow_milk": 10
+      },
+      "canonical_labor_hours": 4,
+      "canonical_loss_units": 7,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "butter": 3
+      },
+      "canonical_workstation_base_era": "Neolithic",
+      "canonical_workstation_base_name": "Butter-Churning Hut",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000103",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Dairy water hygiene and cool storage are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Butter",
+      "output_ids_without_source_chain_witness": [
+        "butter"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Neolithic",
+      "recipe_id": "butter_cow_milk",
+      "technology": "food.dairy"
+    },
+    {
+      "canonical_inputs": {
+        "goat_milk": 10
+      },
+      "canonical_labor_hours": 4,
+      "canonical_loss_units": 7,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "butter": 3
+      },
+      "canonical_workstation_base_era": "Neolithic",
+      "canonical_workstation_base_name": "Butter-Churning Hut",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000103",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Dairy water hygiene and cool storage are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Butter",
+      "output_ids_without_source_chain_witness": [
+        "butter"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Neolithic",
+      "recipe_id": "butter_goat_milk",
+      "technology": "food.dairy"
+    },
+    {
+      "canonical_inputs": {
+        "sheep_milk": 10
+      },
+      "canonical_labor_hours": 4,
+      "canonical_loss_units": 7,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "butter": 3
+      },
+      "canonical_workstation_base_era": "Neolithic",
+      "canonical_workstation_base_name": "Butter-Churning Hut",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000103",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Dairy water hygiene and cool storage are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Butter",
+      "output_ids_without_source_chain_witness": [
+        "butter"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Neolithic",
+      "recipe_id": "butter_sheep_milk",
+      "technology": "food.dairy"
+    },
+    {
+      "canonical_inputs": {
+        "pig_iron": 12
+      },
+      "canonical_labor_hours": 10,
+      "canonical_loss_units": 3,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "carbon_steel": 9
+      },
+      "canonical_workstation_base_era": "Iron Age",
+      "canonical_workstation_base_name": "Steel Casting Foundry",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000225",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Process energy and workshop utilities are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "pig_iron"
+      ],
+      "name": "Prepare Carbon steel",
+      "output_ids_without_source_chain_witness": [],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Iron Age",
+      "recipe_id": "carbon_steel_stock",
+      "technology": "metal.finish"
+    },
+    {
+      "canonical_inputs": {
+        "cochineal_insect_dried_biomass": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 5,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 6,
+      "canonical_outputs": {
+        "cochineal_insect_carmine_pigment": 5
+      },
+      "canonical_workstation_base_era": "Bronze Age",
+      "canonical_workstation_base_name": "Dye Extraction Workshop",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000117",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Process water, heat and effluent management are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "cochineal_insect_dried_biomass"
+      ],
+      "name": "Prepare Cochineal insect carmine pigment",
+      "output_ids_without_source_chain_witness": [
+        "cochineal_insect_carmine_pigment"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Medieval",
+      "recipe_id": "carmine_stock",
+      "technology": "fiber.finish"
+    },
+    {
+      "canonical_inputs": {
+        "bronze_ingot": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 1,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 5,
+      "canonical_outputs": {
+        "cast_bronze": 9
+      },
+      "canonical_workstation_base_era": "Bronze Age",
+      "canonical_workstation_base_name": "Bronze Casting Foundry",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000223",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Process energy and workshop utilities are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "bronze_ingot"
+      ],
+      "name": "Prepare Cast bronze",
+      "output_ids_without_source_chain_witness": [],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Bronze Age",
+      "recipe_id": "cast_bronze_stock",
+      "technology": "metal.finish"
+    },
+    {
+      "canonical_inputs": {
+        "cow_milk": 10
+      },
+      "canonical_labor_hours": 4,
+      "canonical_loss_units": 6,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "cheese": 4
+      },
+      "canonical_workstation_base_era": "Neolithic",
+      "canonical_workstation_base_name": "Cheesemaking Hut",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000104",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Dairy water hygiene and cool curing are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Cheese",
+      "output_ids_without_source_chain_witness": [
+        "cheese"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Neolithic",
+      "recipe_id": "cheese_cow_milk",
+      "technology": "food.dairy"
+    },
+    {
+      "canonical_inputs": {
+        "goat_milk": 10
+      },
+      "canonical_labor_hours": 4,
+      "canonical_loss_units": 6,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "cheese": 4
+      },
+      "canonical_workstation_base_era": "Neolithic",
+      "canonical_workstation_base_name": "Cheesemaking Hut",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000104",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Dairy water hygiene and cool curing are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Cheese",
+      "output_ids_without_source_chain_witness": [
+        "cheese"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Neolithic",
+      "recipe_id": "cheese_goat_milk",
+      "technology": "food.dairy"
+    },
+    {
+      "canonical_inputs": {
+        "sheep_milk": 10
+      },
+      "canonical_labor_hours": 4,
+      "canonical_loss_units": 6,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "cheese": 4
+      },
+      "canonical_workstation_base_era": "Neolithic",
+      "canonical_workstation_base_name": "Cheesemaking Hut",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000104",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Dairy water hygiene and cool curing are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Cheese",
+      "output_ids_without_source_chain_witness": [
+        "cheese"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Neolithic",
+      "recipe_id": "cheese_sheep_milk",
+      "technology": "food.dairy"
+    },
+    {
+      "canonical_inputs": {
+        "cacao_bean": 8,
+        "refined_sugar": 4
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 6,
+      "canonical_outputs": {
+        "chocolate": 10
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Wheat Baking House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000331",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Food-grade water and powered processing are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Chocolate",
+      "output_ids_without_source_chain_witness": [],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "chocolate",
+      "technology": "food.refined"
+    },
+    {
+      "canonical_inputs": {
+        "copper_wire": 5,
+        "polyethylene": 5
+      },
+      "canonical_labor_hours": 8,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 6,
+      "canonical_outputs": {
+        "printed_circuit_board": 8
+      },
+      "canonical_workstation_base_era": "Modern",
+      "canonical_workstation_base_name": "Computing Applied Research Laboratory",
+      "canonical_workstation_compiler_status": "playable",
+      "canonical_workstation_id": "BLD-000929",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [
+        "research_speed_bonus"
+      ],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Electricity, controlled research environment and instrumentation are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "copper_wire",
+        "polyethylene"
+      ],
+      "name": "Prepare Printed circuit board",
+      "output_ids_without_source_chain_witness": [
+        "printed_circuit_board"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Modern",
+      "recipe_id": "civilian_board_stock",
+      "technology": "electric.civilian_parts"
+    },
+    {
+      "canonical_inputs": {
+        "alluvial_clay": 8,
+        "limestone": 12
+      },
+      "canonical_labor_hours": 14,
+      "canonical_loss_units": 8,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 12,
+      "canonical_outputs": {
+        "portland_cement": 12
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Cement clinker works",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "PBL-000135",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Process heat, appropriate equipment, electricity and industrial waste control are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Civilian cement stock batch",
+      "output_ids_without_source_chain_witness": [
+        "portland_cement"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "civilian_cement_stock",
+      "technology": "masonry.material_supply"
+    },
+    {
+      "canonical_inputs": {
+        "limestone": 4,
+        "river_sand": 9,
+        "sodium_carbonate": 3
+      },
+      "canonical_labor_hours": 12,
+      "canonical_loss_units": 4,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 12,
+      "canonical_outputs": {
+        "float_glass": 12
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Flat glass sheet factory",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "PBL-000155",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Process heat, powered precision equipment and industrial waste control are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "sodium_carbonate"
+      ],
+      "name": "Civilian glass stock batch",
+      "output_ids_without_source_chain_witness": [
+        "float_glass"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "civilian_flat_glass_stock",
+      "technology": "material.glass_supply"
+    },
+    {
+      "canonical_inputs": {
+        "float_glass": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 1,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 4,
+      "canonical_outputs": {
+        "glass_pane": 9
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Flat glass sheet factory",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "PBL-000155",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Process heat, powered precision equipment and industrial waste control are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "float_glass"
+      ],
+      "name": "Prepare Glass pane",
+      "output_ids_without_source_chain_witness": [],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "civilian_glass_sheet_finish",
+      "technology": "material.glass_finish"
+    },
+    {
+      "canonical_inputs": {
+        "carbon_steel": 5,
+        "copper_wire": 5,
+        "insulated_cable": 3
+      },
+      "canonical_labor_hours": 10,
+      "canonical_loss_units": 3,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "electric_motor": 10
+      },
+      "canonical_workstation_base_era": "Modern",
+      "canonical_workstation_base_name": "Electricity Applied Research Laboratory",
+      "canonical_workstation_compiler_status": "playable",
+      "canonical_workstation_id": "BLD-000928",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [
+        "research_speed_bonus"
+      ],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Electricity, controlled research environment and instrumentation are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "copper_wire"
+      ],
+      "name": "Prepare Electric motor",
+      "output_ids_without_source_chain_witness": [],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Modern",
+      "recipe_id": "civilian_motor_stock",
+      "technology": "electric.civilian_parts"
+    },
+    {
+      "canonical_inputs": {
+        "silicon_transistor": 5,
+        "silicon_wafer": 7
+      },
+      "canonical_labor_hours": 12,
+      "canonical_loss_units": 4,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 12,
+      "canonical_outputs": {
+        "microprocessor": 8
+      },
+      "canonical_workstation_base_era": "Modern",
+      "canonical_workstation_base_name": "Computing Applied Research Laboratory",
+      "canonical_workstation_compiler_status": "playable",
+      "canonical_workstation_id": "BLD-000929",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [
+        "research_speed_bonus"
+      ],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Electricity, controlled research environment and instrumentation are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "silicon_transistor",
+        "silicon_wafer"
+      ],
+      "name": "Prepare Microprocessor",
+      "output_ids_without_source_chain_witness": [
+        "microprocessor"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Modern",
+      "recipe_id": "civilian_processor_stock",
+      "technology": "electric.civilian_parts"
+    },
+    {
+      "canonical_inputs": {
+        "copper_wire": 3,
+        "silicon_wafer": 7
+      },
+      "canonical_labor_hours": 8,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "solar_cell": 8
+      },
+      "canonical_workstation_base_era": "Modern",
+      "canonical_workstation_base_name": "Electricity Applied Research Laboratory",
+      "canonical_workstation_compiler_status": "playable",
+      "canonical_workstation_id": "BLD-000928",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [
+        "research_speed_bonus"
+      ],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Electricity, controlled research environment and instrumentation are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "copper_wire",
+        "silicon_wafer"
+      ],
+      "name": "Prepare Solar cell",
+      "output_ids_without_source_chain_witness": [],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Modern",
+      "recipe_id": "civilian_solar_stock",
+      "technology": "electric.civilian_parts"
+    },
+    {
+      "canonical_inputs": {
+        "silicon_wafer": 10
+      },
+      "canonical_labor_hours": 10,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 10,
+      "canonical_outputs": {
+        "silicon_transistor": 8
+      },
+      "canonical_workstation_base_era": "Modern",
+      "canonical_workstation_base_name": "Computing Applied Research Laboratory",
+      "canonical_workstation_compiler_status": "playable",
+      "canonical_workstation_id": "BLD-000929",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [
+        "research_speed_bonus"
+      ],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Electricity, controlled research environment and instrumentation are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "silicon_wafer"
+      ],
+      "name": "Prepare Silicon transistor",
+      "output_ids_without_source_chain_witness": [
+        "silicon_transistor"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Modern",
+      "recipe_id": "civilian_transistor_stock",
+      "technology": "electric.civilian_parts"
+    },
+    {
+      "canonical_inputs": {
+        "portland_cement": 4,
+        "river_freshwater": 2,
+        "river_gravel": 8,
+        "river_sand": 6
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 4,
+      "canonical_outputs": {
+        "concrete_mix": 18
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Concrete Masonry Works",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000299",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Industrial equipment and process water are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "portland_cement"
+      ],
+      "name": "Prepare Concrete mix",
+      "output_ids_without_source_chain_witness": [],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "concrete",
+      "technology": "masonry.concrete"
+    },
+    {
+      "canonical_inputs": {
+        "refined_copper": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 1,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 5,
+      "canonical_outputs": {
+        "copper_ingot": 9
+      },
+      "canonical_workstation_base_era": "Copper Age",
+      "canonical_workstation_base_name": "Copper Casting Foundry",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000221",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Process energy and workshop utilities are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "refined_copper"
+      ],
+      "name": "Prepare Copper ingot",
+      "output_ids_without_source_chain_witness": [
+        "copper_ingot"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Copper Age",
+      "recipe_id": "copper_ingot",
+      "technology": "metal.finish"
+    },
+    {
+      "canonical_inputs": {
+        "refined_copper": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 1,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 4,
+      "canonical_outputs": {
+        "copper_wire": 9
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Copper Metal Finishing Works",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000241",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Metal finishing process utilities and waste services are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "refined_copper"
+      ],
+      "name": "Prepare Copper wire",
+      "output_ids_without_source_chain_witness": [
+        "copper_wire"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Modern",
+      "recipe_id": "copper_wire",
+      "technology": "electric.civilian_parts"
+    },
+    {
+      "canonical_inputs": {
+        "cow_milk": 10,
+        "yogurt_culture": 1
+      },
+      "canonical_labor_hours": 4,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 12,
+      "canonical_outputs": {
+        "cultured_buttermilk": 9
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Dairy Processing House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000106",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Clean-water service and cooling storage are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "yogurt_culture"
+      ],
+      "name": "Prepare Cultured buttermilk",
+      "output_ids_without_source_chain_witness": [
+        "cultured_buttermilk"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Neolithic",
+      "recipe_id": "cultured_buttermilk_stock",
+      "technology": "food.dairy"
+    },
+    {
+      "canonical_inputs": {
+        "butter": 10
+      },
+      "canonical_labor_hours": 3,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 4,
+      "canonical_outputs": {
+        "ghee": 8
+      },
+      "canonical_workstation_base_era": "Neolithic",
+      "canonical_workstation_base_name": "Butter-Churning Hut",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000103",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Dairy water hygiene and cool storage are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "butter"
+      ],
+      "name": "Prepare Ghee",
+      "output_ids_without_source_chain_witness": [
+        "ghee"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Neolithic",
+      "recipe_id": "ghee",
+      "technology": "food.dairy"
+    },
+    {
+      "canonical_inputs": {
+        "copper_wire": 7,
+        "polyethylene": 4
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 1,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 4,
+      "canonical_outputs": {
+        "insulated_cable": 10
+      },
+      "canonical_workstation_base_era": "Modern",
+      "canonical_workstation_base_name": "Electricity Applied Research Laboratory",
+      "canonical_workstation_compiler_status": "playable",
+      "canonical_workstation_id": "BLD-000928",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [
+        "research_speed_bonus"
+      ],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Electricity, controlled research environment and instrumentation are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "copper_wire",
+        "polyethylene"
+      ],
+      "name": "Prepare Insulated cable",
+      "output_ids_without_source_chain_witness": [],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Modern",
+      "recipe_id": "insulated_cable",
+      "technology": "electric.civilian_parts"
+    },
+    {
+      "canonical_inputs": {
+        "lake_freshwater": 10
+      },
+      "canonical_labor_hours": 5,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 4,
+      "canonical_outputs": {
+        "potable_water": 8
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Lake Treatment Works",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000662",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Verified lake intake, watershed protection, treatment quality, filtration media and process power are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Game treated-water stock from registered lake supply",
+      "output_ids_without_source_chain_witness": [
+        "potable_water"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "lake_water_treatment_stock",
+      "technology": "water.treatment"
+    },
+    {
+      "canonical_inputs": {
+        "boar_hide": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 4,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 24,
+      "canonical_outputs": {
+        "tanned_leather": 6
+      },
+      "canonical_workstation_base_era": "Medieval",
+      "canonical_workstation_base_name": "Vegetable Tannery",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000094",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Reliable water and controlled wastewater services are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "boar_hide"
+      ],
+      "name": "Prepare Tanned leather",
+      "output_ids_without_source_chain_witness": [
+        "tanned_leather"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Neolithic",
+      "recipe_id": "leather_boar_hide",
+      "technology": "fiber.leather"
+    },
+    {
+      "canonical_inputs": {
+        "cattle_hide": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 4,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 24,
+      "canonical_outputs": {
+        "tanned_leather": 6
+      },
+      "canonical_workstation_base_era": "Medieval",
+      "canonical_workstation_base_name": "Vegetable Tannery",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000094",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Reliable water and controlled wastewater services are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "cattle_hide"
+      ],
+      "name": "Prepare Tanned leather",
+      "output_ids_without_source_chain_witness": [
+        "tanned_leather"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Neolithic",
+      "recipe_id": "leather_cattle_hide",
+      "technology": "fiber.leather"
+    },
+    {
+      "canonical_inputs": {
+        "deer_hide": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 4,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 24,
+      "canonical_outputs": {
+        "tanned_leather": 6
+      },
+      "canonical_workstation_base_era": "Medieval",
+      "canonical_workstation_base_name": "Vegetable Tannery",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000094",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Reliable water and controlled wastewater services are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Tanned leather",
+      "output_ids_without_source_chain_witness": [
+        "tanned_leather"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Neolithic",
+      "recipe_id": "leather_deer_hide",
+      "technology": "fiber.leather"
+    },
+    {
+      "canonical_inputs": {
+        "goat_hide": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 4,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 24,
+      "canonical_outputs": {
+        "tanned_leather": 6
+      },
+      "canonical_workstation_base_era": "Medieval",
+      "canonical_workstation_base_name": "Vegetable Tannery",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000094",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Reliable water and controlled wastewater services are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "goat_hide"
+      ],
+      "name": "Prepare Tanned leather",
+      "output_ids_without_source_chain_witness": [
+        "tanned_leather"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Neolithic",
+      "recipe_id": "leather_goat_hide",
+      "technology": "fiber.leather"
+    },
+    {
+      "canonical_inputs": {
+        "sheepskin": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 4,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 24,
+      "canonical_outputs": {
+        "tanned_leather": 6
+      },
+      "canonical_workstation_base_era": "Medieval",
+      "canonical_workstation_base_name": "Vegetable Tannery",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000094",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Reliable water and controlled wastewater services are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "sheepskin"
+      ],
+      "name": "Prepare Tanned leather",
+      "output_ids_without_source_chain_witness": [
+        "tanned_leather"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Neolithic",
+      "recipe_id": "leather_sheepskin",
+      "technology": "fiber.leather"
+    },
+    {
+      "canonical_inputs": {
+        "cotton_cloth": 6,
+        "space_grade_aluminum_panel": 4
+      },
+      "canonical_labor_hours": 9,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "life_support_filter": 8
+      },
+      "canonical_workstation_base_era": null,
+      "canonical_workstation_base_name": null,
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-001181",
+      "canonical_workstation_in_base_catalog": false,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [],
+      "disposition": "no_admitted_operational_workstation_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "space_grade_aluminum_panel"
+      ],
+      "name": "Prepare Life-support filter",
+      "output_ids_without_source_chain_witness": [
+        "life_support_filter"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Space Age",
+      "recipe_id": "life_support_filter",
+      "technology": "space.civilian_fabrication"
+    },
+    {
+      "canonical_inputs": {
+        "river_freshwater": 2,
+        "river_sand": 7,
+        "slaked_lime": 4
+      },
+      "canonical_labor_hours": 5,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 3,
+      "canonical_outputs": {
+        "lime_mortar": 11
+      },
+      "canonical_workstation_base_era": "Classical",
+      "canonical_workstation_base_name": "Gypsum Masonry Works",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000298",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Industrial process equipment and heat requirements are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Lime mortar",
+      "output_ids_without_source_chain_witness": [],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Classical",
+      "recipe_id": "mortar",
+      "technology": "masonry.mortar"
+    },
+    {
+      "canonical_inputs": {
+        "atlantic_cod_meat": 10
+      },
+      "canonical_labor_hours": 5,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 6,
+      "canonical_outputs": {
+        "canned_fish": 8
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "River Fish Catch Processing House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000631",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Verified fish catch, water quality and cold-chain services are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "atlantic_cod_meat"
+      ],
+      "name": "Prepare Canned fish",
+      "output_ids_without_source_chain_witness": [
+        "canned_fish"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "package_atlantic_cod_meat",
+      "technology": "food.refined"
+    },
+    {
+      "canonical_inputs": {
+        "atlantic_salmon_meat": 10
+      },
+      "canonical_labor_hours": 5,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 6,
+      "canonical_outputs": {
+        "canned_fish": 8
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "River Fish Catch Processing House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000631",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Verified fish catch, water quality and cold-chain services are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "atlantic_salmon_meat"
+      ],
+      "name": "Prepare Canned fish",
+      "output_ids_without_source_chain_witness": [
+        "canned_fish"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "package_atlantic_salmon_meat",
+      "technology": "food.refined"
+    },
+    {
+      "canonical_inputs": {
+        "chickpea_seed": 10,
+        "spring_water": 5
+      },
+      "canonical_labor_hours": 5,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 5,
+      "canonical_outputs": {
+        "canned_beans": 13
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Wheat Food Packaging Works",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000341",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Food-grade hygiene and packaging equipment are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "spring_water"
+      ],
+      "name": "Prepare Canned beans",
+      "output_ids_without_source_chain_witness": [
+        "canned_beans"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "package_chickpea_seed",
+      "technology": "food.refined"
+    },
+    {
+      "canonical_inputs": {
+        "common_carp_meat": 10
+      },
+      "canonical_labor_hours": 5,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 6,
+      "canonical_outputs": {
+        "canned_fish": 8
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "River Fish Catch Processing House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000631",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Verified fish catch, water quality and cold-chain services are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "common_carp_meat"
+      ],
+      "name": "Prepare Canned fish",
+      "output_ids_without_source_chain_witness": [
+        "canned_fish"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "package_common_carp_meat",
+      "technology": "food.refined"
+    },
+    {
+      "canonical_inputs": {
+        "cowpea_seed": 10,
+        "spring_water": 5
+      },
+      "canonical_labor_hours": 5,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 5,
+      "canonical_outputs": {
+        "canned_beans": 13
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Wheat Food Packaging Works",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000341",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Food-grade hygiene and packaging equipment are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "cowpea_seed",
+        "spring_water"
+      ],
+      "name": "Prepare Canned beans",
+      "output_ids_without_source_chain_witness": [
+        "canned_beans"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "package_cowpea_seed",
+      "technology": "food.refined"
+    },
+    {
+      "canonical_inputs": {
+        "fava_bean_seed": 10,
+        "spring_water": 5
+      },
+      "canonical_labor_hours": 5,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 5,
+      "canonical_outputs": {
+        "canned_beans": 13
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Wheat Food Packaging Works",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000341",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Food-grade hygiene and packaging equipment are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "fava_bean_seed",
+        "spring_water"
+      ],
+      "name": "Prepare Canned beans",
+      "output_ids_without_source_chain_witness": [
+        "canned_beans"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "package_fava_bean_seed",
+      "technology": "food.refined"
+    },
+    {
+      "canonical_inputs": {
+        "kidney_bean": 10,
+        "spring_water": 5
+      },
+      "canonical_labor_hours": 5,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 5,
+      "canonical_outputs": {
+        "canned_beans": 13
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Wheat Food Packaging Works",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000341",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Food-grade hygiene and packaging equipment are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "spring_water"
+      ],
+      "name": "Prepare Canned beans",
+      "output_ids_without_source_chain_witness": [
+        "canned_beans"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "package_kidney_bean",
+      "technology": "food.refined"
+    },
+    {
+      "canonical_inputs": {
+        "rainbow_trout_meat": 10
+      },
+      "canonical_labor_hours": 5,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 6,
+      "canonical_outputs": {
+        "canned_fish": 8
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "River Fish Catch Processing House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000631",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Verified fish catch, water quality and cold-chain services are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "rainbow_trout_meat"
+      ],
+      "name": "Prepare Canned fish",
+      "output_ids_without_source_chain_witness": [
+        "canned_fish"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "package_rainbow_trout_meat",
+      "technology": "food.refined"
+    },
+    {
+      "canonical_inputs": {
+        "durum_wheat_semolina": 8,
+        "spring_water": 3
+      },
+      "canonical_labor_hours": 5,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 6,
+      "canonical_outputs": {
+        "pasta": 9
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Wheat Baking House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000331",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Food-grade water and powered processing are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "spring_water"
+      ],
+      "name": "Prepare Pasta",
+      "output_ids_without_source_chain_witness": [
+        "pasta"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "pasta",
+      "technology": "food.refined"
+    },
+    {
+      "canonical_inputs": {
+        "eastern_white_pine_log": 10
+      },
+      "canonical_labor_hours": 5,
+      "canonical_loss_units": 3,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 2,
+      "canonical_outputs": {
+        "pine_plank": 7
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Electric Sawmill",
+      "canonical_workstation_compiler_status": "playable",
+      "canonical_workstation_id": "BLD-000139",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [
+        "commissioned_sawmill_power",
+        "manual_recipe"
+      ],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Electricity network and powered sawmill equipment are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "eastern_white_pine_log"
+      ],
+      "name": "Prepare Pine plank",
+      "output_ids_without_source_chain_witness": [],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "plank_eastern_white_pine_log",
+      "technology": "wood.sawmill"
+    },
+    {
+      "canonical_inputs": {
+        "english_oak_log": 10
+      },
+      "canonical_labor_hours": 5,
+      "canonical_loss_units": 3,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 2,
+      "canonical_outputs": {
+        "oak_plank": 7
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Electric Sawmill",
+      "canonical_workstation_compiler_status": "playable",
+      "canonical_workstation_id": "BLD-000139",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [
+        "commissioned_sawmill_power",
+        "manual_recipe"
+      ],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Electricity network and powered sawmill equipment are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "english_oak_log"
+      ],
+      "name": "Prepare Oak plank",
+      "output_ids_without_source_chain_witness": [],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "plank_english_oak_log",
+      "technology": "wood.sawmill"
+    },
+    {
+      "canonical_inputs": {
+        "lodgepole_pine_log": 10
+      },
+      "canonical_labor_hours": 5,
+      "canonical_loss_units": 3,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 2,
+      "canonical_outputs": {
+        "pine_plank": 7
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Electric Sawmill",
+      "canonical_workstation_compiler_status": "playable",
+      "canonical_workstation_id": "BLD-000139",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [
+        "commissioned_sawmill_power",
+        "manual_recipe"
+      ],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Electricity network and powered sawmill equipment are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "lodgepole_pine_log"
+      ],
+      "name": "Prepare Pine plank",
+      "output_ids_without_source_chain_witness": [],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "plank_lodgepole_pine_log",
+      "technology": "wood.sawmill"
+    },
+    {
+      "canonical_inputs": {
+        "northern_red_oak_log": 10
+      },
+      "canonical_labor_hours": 5,
+      "canonical_loss_units": 3,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 2,
+      "canonical_outputs": {
+        "oak_plank": 7
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Electric Sawmill",
+      "canonical_workstation_compiler_status": "playable",
+      "canonical_workstation_id": "BLD-000139",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [
+        "commissioned_sawmill_power",
+        "manual_recipe"
+      ],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Electricity network and powered sawmill equipment are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "northern_red_oak_log"
+      ],
+      "name": "Prepare Oak plank",
+      "output_ids_without_source_chain_witness": [],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "plank_northern_red_oak_log",
+      "technology": "wood.sawmill"
+    },
+    {
+      "canonical_inputs": {
+        "scots_pine_log": 10
+      },
+      "canonical_labor_hours": 5,
+      "canonical_loss_units": 3,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 2,
+      "canonical_outputs": {
+        "pine_plank": 7
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Electric Sawmill",
+      "canonical_workstation_compiler_status": "playable",
+      "canonical_workstation_id": "BLD-000139",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [
+        "commissioned_sawmill_power",
+        "manual_recipe"
+      ],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Electricity network and powered sawmill equipment are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "scots_pine_log"
+      ],
+      "name": "Prepare Pine plank",
+      "output_ids_without_source_chain_witness": [],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "plank_scots_pine_log",
+      "technology": "wood.sawmill"
+    },
+    {
+      "canonical_inputs": {
+        "sessile_oak_log": 10
+      },
+      "canonical_labor_hours": 5,
+      "canonical_loss_units": 3,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 2,
+      "canonical_outputs": {
+        "oak_plank": 7
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Electric Sawmill",
+      "canonical_workstation_compiler_status": "playable",
+      "canonical_workstation_id": "BLD-000139",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [
+        "commissioned_sawmill_power",
+        "manual_recipe"
+      ],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Electricity network and powered sawmill equipment are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "sessile_oak_log"
+      ],
+      "name": "Prepare Oak plank",
+      "output_ids_without_source_chain_witness": [],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "plank_sessile_oak_log",
+      "technology": "wood.sawmill"
+    },
+    {
+      "canonical_inputs": {
+        "white_oak_log": 10
+      },
+      "canonical_labor_hours": 5,
+      "canonical_loss_units": 3,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 2,
+      "canonical_outputs": {
+        "oak_plank": 7
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Electric Sawmill",
+      "canonical_workstation_compiler_status": "playable",
+      "canonical_workstation_id": "BLD-000139",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [
+        "commissioned_sawmill_power",
+        "manual_recipe"
+      ],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Electricity network and powered sawmill equipment are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "white_oak_log"
+      ],
+      "name": "Prepare Oak plank",
+      "output_ids_without_source_chain_witness": [],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "plank_white_oak_log",
+      "technology": "wood.sawmill"
+    },
+    {
+      "canonical_inputs": {
+        "oak_plank": 6,
+        "pine_plank": 6
+      },
+      "canonical_labor_hours": 8,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 5,
+      "canonical_outputs": {
+        "plywood": 10
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Plywood and Veneer Factory",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000159",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Powered industrial process equipment is not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Plywood",
+      "output_ids_without_source_chain_witness": [
+        "plywood"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "plywood_panel",
+      "technology": "wood.panels"
+    },
+    {
+      "canonical_inputs": {
+        "cow_milk": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 7,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "milk_powder": 3
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Dairy Processing House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000106",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Clean-water service and cooling storage are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Milk powder",
+      "output_ids_without_source_chain_witness": [],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "powder_cow_milk",
+      "technology": "food.refined"
+    },
+    {
+      "canonical_inputs": {
+        "goat_milk": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 7,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "milk_powder": 3
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Dairy Processing House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000106",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Clean-water service and cooling storage are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Milk powder",
+      "output_ids_without_source_chain_witness": [],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "powder_goat_milk",
+      "technology": "food.refined"
+    },
+    {
+      "canonical_inputs": {
+        "sheep_milk": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 7,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "milk_powder": 3
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Dairy Processing House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000106",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Clean-water service and cooling storage are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Milk powder",
+      "output_ids_without_source_chain_witness": [],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "powder_sheep_milk",
+      "technology": "food.refined"
+    },
+    {
+      "canonical_inputs": {
+        "silkworm_cocoon": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 1,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 5,
+      "canonical_outputs": {
+        "raw_silk": 6,
+        "silk_waste": 3
+      },
+      "canonical_workstation_base_era": "Classical",
+      "canonical_workstation_base_name": "Silk Fiber Preparation House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000405",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Silk preparation water and process equipment are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "silkworm_cocoon"
+      ],
+      "name": "Prepare Raw silk, Silk waste",
+      "output_ids_without_source_chain_witness": [
+        "raw_silk",
+        "silk_waste"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Classical",
+      "recipe_id": "raw_silk",
+      "technology": "fiber.prepare"
+    },
+    {
+      "canonical_inputs": {
+        "concrete_mix": 16,
+        "steel_rebar": 4
+      },
+      "canonical_labor_hours": 9,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 10,
+      "canonical_outputs": {
+        "reinforced_concrete_beam": 18
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Concrete Masonry Works",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000299",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Industrial equipment and process water are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Reinforced concrete beam",
+      "output_ids_without_source_chain_witness": [
+        "reinforced_concrete_beam"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "reinforced_concrete_beam",
+      "technology": "masonry.concrete"
+    },
+    {
+      "canonical_inputs": {
+        "river_freshwater": 10
+      },
+      "canonical_labor_hours": 5,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 4,
+      "canonical_outputs": {
+        "potable_water": 8
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "River Treatment Works",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000661",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Verified river intake, watershed protection, treatment quality, filtration media and process power are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Game treated-water stock from registered river supply",
+      "output_ids_without_source_chain_witness": [
+        "potable_water"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "river_water_treatment_stock",
+      "technology": "water.treatment"
+    },
+    {
+      "canonical_inputs": {
+        "arabica_coffee_bean": 10,
+        "dry_firewood": 2
+      },
+      "canonical_labor_hours": 4,
+      "canonical_loss_units": 4,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 4,
+      "canonical_outputs": {
+        "roasted_coffee": 8
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Wheat Baking House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000331",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Food-grade water and powered processing are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "arabica_coffee_bean"
+      ],
+      "name": "Prepare Roasted coffee",
+      "output_ids_without_source_chain_witness": [],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "roast_arabica_coffee_bean",
+      "technology": "food.refined"
+    },
+    {
+      "canonical_inputs": {
+        "dry_firewood": 2,
+        "robusta_coffee_bean": 10
+      },
+      "canonical_labor_hours": 4,
+      "canonical_loss_units": 4,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 4,
+      "canonical_outputs": {
+        "roasted_coffee": 8
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Wheat Baking House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000331",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Food-grade water and powered processing are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "robusta_coffee_bean"
+      ],
+      "name": "Prepare Roasted coffee",
+      "output_ids_without_source_chain_witness": [],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "roast_robusta_coffee_bean",
+      "technology": "food.refined"
+    },
+    {
+      "canonical_inputs": {
+        "lac_insect_seedlac": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 4,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 6,
+      "canonical_outputs": {
+        "lac_insect_shellac": 6
+      },
+      "canonical_workstation_base_era": "Bronze Age",
+      "canonical_workstation_base_name": "Dye Extraction Workshop",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000117",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Process water, heat and effluent management are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "lac_insect_seedlac"
+      ],
+      "name": "Prepare Lac insect shellac",
+      "output_ids_without_source_chain_witness": [
+        "lac_insect_shellac"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Medieval",
+      "recipe_id": "shellac_stock",
+      "technology": "fiber.finish"
+    },
+    {
+      "canonical_inputs": {
+        "atlas_moth_cocoon": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 4,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 5,
+      "canonical_outputs": {
+        "atlas_moth_silk": 6
+      },
+      "canonical_workstation_base_era": "Classical",
+      "canonical_workstation_base_name": "Silk Fiber Preparation House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000405",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Silk preparation water and process equipment are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "atlas_moth_cocoon"
+      ],
+      "name": "Prepare Atlas moth silk",
+      "output_ids_without_source_chain_witness": [
+        "atlas_moth_silk"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Stone Age",
+      "recipe_id": "silk_atlas_moth_cocoon",
+      "technology": "fiber.prepare"
+    },
+    {
+      "canonical_inputs": {
+        "domestic_silkworm_cocoon": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 4,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 5,
+      "canonical_outputs": {
+        "domestic_silkworm_silk": 6
+      },
+      "canonical_workstation_base_era": "Classical",
+      "canonical_workstation_base_name": "Silk Fiber Preparation House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000405",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Silk preparation water and process equipment are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "domestic_silkworm_cocoon"
+      ],
+      "name": "Prepare Domestic silkworm silk",
+      "output_ids_without_source_chain_witness": [
+        "domestic_silkworm_silk"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Stone Age",
+      "recipe_id": "silk_domestic_silkworm_cocoon",
+      "technology": "fiber.prepare"
+    },
+    {
+      "canonical_inputs": {
+        "emperor_gum_moth_cocoon": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 4,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 5,
+      "canonical_outputs": {
+        "emperor_gum_moth_silk": 6
+      },
+      "canonical_workstation_base_era": "Classical",
+      "canonical_workstation_base_name": "Silk Fiber Preparation House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000405",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Silk preparation water and process equipment are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "emperor_gum_moth_cocoon"
+      ],
+      "name": "Prepare Emperor gum moth silk",
+      "output_ids_without_source_chain_witness": [
+        "emperor_gum_moth_silk"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Stone Age",
+      "recipe_id": "silk_emperor_gum_moth_cocoon",
+      "technology": "fiber.prepare"
+    },
+    {
+      "canonical_inputs": {
+        "eri_silkworm_cocoon": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 4,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 5,
+      "canonical_outputs": {
+        "eri_silkworm_silk": 6
+      },
+      "canonical_workstation_base_era": "Classical",
+      "canonical_workstation_base_name": "Silk Fiber Preparation House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000405",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Silk preparation water and process equipment are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "eri_silkworm_cocoon"
+      ],
+      "name": "Prepare Eri silkworm silk",
+      "output_ids_without_source_chain_witness": [
+        "eri_silkworm_silk"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Stone Age",
+      "recipe_id": "silk_eri_silkworm_cocoon",
+      "technology": "fiber.prepare"
+    },
+    {
+      "canonical_inputs": {
+        "muga_silkworm_cocoon": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 4,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 5,
+      "canonical_outputs": {
+        "muga_silkworm_silk": 6
+      },
+      "canonical_workstation_base_era": "Classical",
+      "canonical_workstation_base_name": "Silk Fiber Preparation House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000405",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Silk preparation water and process equipment are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "muga_silkworm_cocoon"
+      ],
+      "name": "Prepare Muga silkworm silk",
+      "output_ids_without_source_chain_witness": [
+        "muga_silkworm_silk"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Stone Age",
+      "recipe_id": "silk_muga_silkworm_cocoon",
+      "technology": "fiber.prepare"
+    },
+    {
+      "canonical_inputs": {
+        "atlas_moth_silk": 10
+      },
+      "canonical_labor_hours": 4,
+      "canonical_loss_units": 1,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 4,
+      "canonical_outputs": {
+        "raw_silk": 9
+      },
+      "canonical_workstation_base_era": "Classical",
+      "canonical_workstation_base_name": "Silk Fiber Preparation House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000405",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Silk preparation water and process equipment are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "atlas_moth_silk"
+      ],
+      "name": "Prepare Raw silk",
+      "output_ids_without_source_chain_witness": [
+        "raw_silk"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Classical",
+      "recipe_id": "silk_stock_atlas_moth_silk",
+      "technology": "fiber.prepare"
+    },
+    {
+      "canonical_inputs": {
+        "domestic_silkworm_silk": 10
+      },
+      "canonical_labor_hours": 4,
+      "canonical_loss_units": 1,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 4,
+      "canonical_outputs": {
+        "raw_silk": 9
+      },
+      "canonical_workstation_base_era": "Classical",
+      "canonical_workstation_base_name": "Silk Fiber Preparation House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000405",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Silk preparation water and process equipment are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "domestic_silkworm_silk"
+      ],
+      "name": "Prepare Raw silk",
+      "output_ids_without_source_chain_witness": [
+        "raw_silk"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Classical",
+      "recipe_id": "silk_stock_domestic_silkworm_silk",
+      "technology": "fiber.prepare"
+    },
+    {
+      "canonical_inputs": {
+        "emperor_gum_moth_silk": 10
+      },
+      "canonical_labor_hours": 4,
+      "canonical_loss_units": 1,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 4,
+      "canonical_outputs": {
+        "raw_silk": 9
+      },
+      "canonical_workstation_base_era": "Classical",
+      "canonical_workstation_base_name": "Silk Fiber Preparation House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000405",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Silk preparation water and process equipment are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "emperor_gum_moth_silk"
+      ],
+      "name": "Prepare Raw silk",
+      "output_ids_without_source_chain_witness": [
+        "raw_silk"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Classical",
+      "recipe_id": "silk_stock_emperor_gum_moth_silk",
+      "technology": "fiber.prepare"
+    },
+    {
+      "canonical_inputs": {
+        "eri_silkworm_silk": 10
+      },
+      "canonical_labor_hours": 4,
+      "canonical_loss_units": 1,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 4,
+      "canonical_outputs": {
+        "raw_silk": 9
+      },
+      "canonical_workstation_base_era": "Classical",
+      "canonical_workstation_base_name": "Silk Fiber Preparation House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000405",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Silk preparation water and process equipment are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "eri_silkworm_silk"
+      ],
+      "name": "Prepare Raw silk",
+      "output_ids_without_source_chain_witness": [
+        "raw_silk"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Classical",
+      "recipe_id": "silk_stock_eri_silkworm_silk",
+      "technology": "fiber.prepare"
+    },
+    {
+      "canonical_inputs": {
+        "muga_silkworm_silk": 10
+      },
+      "canonical_labor_hours": 4,
+      "canonical_loss_units": 1,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 4,
+      "canonical_outputs": {
+        "raw_silk": 9
+      },
+      "canonical_workstation_base_era": "Classical",
+      "canonical_workstation_base_name": "Silk Fiber Preparation House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000405",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Silk preparation water and process equipment are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "muga_silkworm_silk"
+      ],
+      "name": "Prepare Raw silk",
+      "output_ids_without_source_chain_witness": [
+        "raw_silk"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Classical",
+      "recipe_id": "silk_stock_muga_silkworm_silk",
+      "technology": "fiber.prepare"
+    },
+    {
+      "canonical_inputs": {
+        "tussar_silkworm_silk": 10
+      },
+      "canonical_labor_hours": 4,
+      "canonical_loss_units": 1,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 4,
+      "canonical_outputs": {
+        "raw_silk": 9
+      },
+      "canonical_workstation_base_era": "Classical",
+      "canonical_workstation_base_name": "Silk Fiber Preparation House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000405",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Silk preparation water and process equipment are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "tussar_silkworm_silk"
+      ],
+      "name": "Prepare Raw silk",
+      "output_ids_without_source_chain_witness": [
+        "raw_silk"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Classical",
+      "recipe_id": "silk_stock_tussar_silkworm_silk",
+      "technology": "fiber.prepare"
+    },
+    {
+      "canonical_inputs": {
+        "tussar_silkworm_cocoon": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 4,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 5,
+      "canonical_outputs": {
+        "tussar_silkworm_silk": 6
+      },
+      "canonical_workstation_base_era": "Classical",
+      "canonical_workstation_base_name": "Silk Fiber Preparation House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000405",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Silk preparation water and process equipment are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "tussar_silkworm_cocoon"
+      ],
+      "name": "Prepare Tussar silkworm silk",
+      "output_ids_without_source_chain_witness": [
+        "tussar_silkworm_silk"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Stone Age",
+      "recipe_id": "silk_tussar_silkworm_cocoon",
+      "technology": "fiber.prepare"
+    },
+    {
+      "canonical_inputs": {
+        "aluminum_ingot": 10
+      },
+      "canonical_labor_hours": 10,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 12,
+      "canonical_outputs": {
+        "space_grade_aluminum_panel": 8
+      },
+      "canonical_workstation_base_era": null,
+      "canonical_workstation_base_name": null,
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-001161",
+      "canonical_workstation_in_base_catalog": false,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [],
+      "disposition": "no_admitted_operational_workstation",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Space-grade aluminum panel",
+      "output_ids_without_source_chain_witness": [
+        "space_grade_aluminum_panel"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Space Age",
+      "recipe_id": "space_panel",
+      "technology": "space.civilian_fabrication"
+    },
+    {
+      "canonical_inputs": {
+        "carbon_steel": 12
+      },
+      "canonical_labor_hours": 7,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 6,
+      "canonical_outputs": {
+        "structural_steel_beam": 10
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Steel Forging Workshop",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000235",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Powered metal shop and process energy are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Structural steel beam",
+      "output_ids_without_source_chain_witness": [],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "steel_beam",
+      "technology": "metal.finish"
+    },
+    {
+      "canonical_inputs": {
+        "carbon_steel": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 1,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 5,
+      "canonical_outputs": {
+        "steel_rebar": 9
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Steel Forging Workshop",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000235",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Powered metal shop and process energy are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Steel rebar",
+      "output_ids_without_source_chain_witness": [],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Industrial",
+      "recipe_id": "steel_rebar",
+      "technology": "metal.finish"
+    },
+    {
+      "canonical_inputs": {
+        "carbon_steel": 10
+      },
+      "canonical_labor_hours": 6,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 6,
+      "canonical_outputs": {
+        "transformer_core": 8
+      },
+      "canonical_workstation_base_era": "Modern",
+      "canonical_workstation_base_name": "Electricity Applied Research Laboratory",
+      "canonical_workstation_compiler_status": "playable",
+      "canonical_workstation_id": "BLD-000928",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [
+        "research_speed_bonus"
+      ],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Electricity, controlled research environment and instrumentation are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Transformer core",
+      "output_ids_without_source_chain_witness": [],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Modern",
+      "recipe_id": "transformer_core",
+      "technology": "electric.civilian_parts"
+    },
+    {
+      "canonical_inputs": {
+        "aetherstone": 6,
+        "lumicrystal": 6
+      },
+      "canonical_labor_hours": 12,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 12,
+      "canonical_outputs": {
+        "voidglass": 10
+      },
+      "canonical_workstation_base_era": null,
+      "canonical_workstation_base_name": null,
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-001167",
+      "canonical_workstation_in_base_catalog": false,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [],
+      "disposition": "no_admitted_operational_workstation_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "aetherstone",
+        "lumicrystal"
+      ],
+      "name": "Prepare Voidglass",
+      "output_ids_without_source_chain_witness": [
+        "voidglass"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Far Future",
+      "recipe_id": "voidglass_fictional",
+      "technology": "future.fictional_material"
+    },
+    {
+      "canonical_inputs": {
+        "pig_iron": 10
+      },
+      "canonical_labor_hours": 8,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 6,
+      "canonical_outputs": {
+        "wrought_iron": 8
+      },
+      "canonical_workstation_base_era": "Iron Age",
+      "canonical_workstation_base_name": "Iron Forging Workshop",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000234",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Process energy and workshop utilities are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "pig_iron"
+      ],
+      "name": "Prepare Wrought iron",
+      "output_ids_without_source_chain_witness": [],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Iron Age",
+      "recipe_id": "wrought_iron_stock",
+      "technology": "metal.finish"
+    },
+    {
+      "canonical_inputs": {
+        "echomoss": 4,
+        "frostbloom_fiber": 8
+      },
+      "canonical_labor_hours": 12,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 12,
+      "canonical_outputs": {
+        "xenofiber": 10
+      },
+      "canonical_workstation_base_era": null,
+      "canonical_workstation_base_name": null,
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-001170",
+      "canonical_workstation_in_base_catalog": false,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [],
+      "disposition": "no_admitted_operational_workstation_and_missing_exact_inputs",
+      "input_chain_witness": false,
+      "missing_exact_input_witnesses": [
+        "echomoss",
+        "frostbloom_fiber"
+      ],
+      "name": "Prepare Xenofiber",
+      "output_ids_without_source_chain_witness": [
+        "xenofiber"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Far Future",
+      "recipe_id": "xenofiber_fictional",
+      "technology": "future.fictional_material"
+    },
+    {
+      "canonical_inputs": {
+        "cow_milk": 10
+      },
+      "canonical_labor_hours": 4,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "yogurt": 8
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Dairy Processing House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000106",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Clean-water service and cooling storage are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Yogurt",
+      "output_ids_without_source_chain_witness": [
+        "yogurt"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Neolithic",
+      "recipe_id": "yogurt_cow_milk",
+      "technology": "food.dairy"
+    },
+    {
+      "canonical_inputs": {
+        "goat_milk": 10
+      },
+      "canonical_labor_hours": 4,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "yogurt": 8
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Dairy Processing House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000106",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Clean-water service and cooling storage are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Yogurt",
+      "output_ids_without_source_chain_witness": [
+        "yogurt"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Neolithic",
+      "recipe_id": "yogurt_goat_milk",
+      "technology": "food.dairy"
+    },
+    {
+      "canonical_inputs": {
+        "sheep_milk": 10
+      },
+      "canonical_labor_hours": 4,
+      "canonical_loss_units": 2,
+      "canonical_max_workers": 2,
+      "canonical_min_game_hours": 8,
+      "canonical_outputs": {
+        "yogurt": 8
+      },
+      "canonical_workstation_base_era": "Industrial",
+      "canonical_workstation_base_name": "Dairy Processing House",
+      "canonical_workstation_compiler_status": "reference_only",
+      "canonical_workstation_id": "BLD-000106",
+      "canonical_workstation_in_base_catalog": true,
+      "canonical_workstation_verified_effects": [],
+      "current_executable_station_ids": [],
+      "declared_operation_blockers": [
+        "Clean-water service and cooling storage are not yet simulated"
+      ],
+      "disposition": "declared_operating_service_blocker",
+      "input_chain_witness": true,
+      "missing_exact_input_witnesses": [],
+      "name": "Prepare Yogurt",
+      "output_ids_without_source_chain_witness": [
+        "yogurt"
+      ],
+      "promotion": false,
+      "reason": "Exact existing paid operational station/required service and all input witnesses must be established before any recipe promotion. Historical recipe remains immutable.",
+      "recipe_era": "Neolithic",
+      "recipe_id": "yogurt_sheep_milk",
+      "technology": "food.dairy"
+    }
+  ],
+  "schema": 1,
+  "scope": "Read-only recipe and resource chain closure review. A source-chain witness is abstract, not stock ownership or proof that required process equipment exists. No catalog, recipe, source, construction, staging, or runtime promotion.",
+  "source_commit": "6d2e2289 (remote metadata); immutable local source 6c00ed37bba038a05999324bb19a00dd3a82b2f1",
+  "source_tree": "27e164b0cfe254bd629d69e7ee4bbff2db9d384c"
+}
