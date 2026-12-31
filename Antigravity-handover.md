@@ -18,7 +18,8 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 | AG-A07 | Antigravity | 2027-01-01 00:06 IST | c1589f994301bdac7f1eb665a807390955c4853e | `antigravity/audits/AG-A07/`, `antigravity/tools/ag_a07_citizen_lod_audit.py`, `antigravity/tests/test_ag_a07_citizen_lod_audit.py` | audit verified (released, committed `5fa6893f`) |
 | AG-A05-LOGS | Antigravity | 2027-01-01 00:12 IST | 5fa6893f23b2dbfdd90e6fc9ce5451715c6c16d2 | `antigravity/audits/AG-A05/botanical_logs_evidence.*`, `antigravity/tools/ag_a05_botanical_logs.py`, `antigravity/tests/test_ag_a05_botanical_logs.py` | audit verified (released) |
 | AG-A09 | Antigravity | 2027-01-01 00:13 IST | 5fa6893f23b2dbfdd90e6fc9ce5451715c6c16d2 | `antigravity/audits/AG-A09/`, `antigravity/tools/ag_a09_vehicle_geometry_audit.py`, `antigravity/tests/test_ag_a09_vehicle_geometry_audit.py` | audit verified (released, committed `63038acf`) |
-| AG-A10 | Antigravity | 2027-01-01 00:18 IST | 63038acff2be1cfbc7fd521a2d9548400c35e9d9 | `antigravity/audits/AG-A10/`, `antigravity/tools/ag_a10_building_alignment_textures.py`, `antigravity/tests/test_ag_a10_building_alignment_textures.py` | audit verified (released) |
+| AG-A10 | Antigravity | 2027-01-01 00:18 IST | 63038acff2be1cfbc7fd521a2d9548400c35e9d9 | `antigravity/audits/AG-A10/`, `antigravity/tools/ag_a10_building_alignment_textures.py`, `antigravity/tests/test_ag_a10_building_alignment_textures.py` | audit verified (released, committed `56da22e6`) |
+| AG-A03/A04/A06-B1 | Antigravity | 2027-01-01 00:26 IST | f2f15cfb2d8073c5fc62b7ffd2453b109deab1f3 | `antigravity/integration_proposals/AG-A03-batch1/`, `antigravity/tools/ag_a03_reference_triage.py`, `antigravity/tests/test_ag_a03_reference_triage.py` | ready for Dot execution/integration (released) |
 
 ## Required entry template (copy into the timeline for every implementation)
 
@@ -179,3 +180,16 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 - Existing AG audits retained. Prior 4,275 identities, 857 conditional playable/1,507 reference plans remain exact runtime baseline. Reconciliation identifies 234 conditional resources and 325 executable recipes lacking abstract source/input-chain witnesses (not the five closed ordinary stage bills). AG-A09 found 90 missing R2 and 35 over 200; AG-A10 observed 3,402 below/316 above Y-min and 2,626 offset meshes—not automatically whole-building defects. Prioritize actual useful roster; no unnecessary regeneration of validated 26 V1 citizens.
 - Botanical audit corrected: one `scots_pine` visual-form candidate is not exact verified Scots species or harvest; zero of seven exact logs presently proven. No generic ID substitution. Provide exact provenance and additive finite bindings/repair proposals for Dot's execution.
 - Next: claim P0 tasks in new priority order, produce concrete proposed fixes and handover, not another repetitive inventory. No duplicate Astra gameplay tasks; Dot handles actual live/runtime/CI integration.
+
+### 2027-01-01 00:29 IST — Antigravity — Task AG-A03 / A04 / A06 (Batch 1)
+- **State:** ready for Dot review/integration (standalone proposal, NOT in-game; released)
+- **Base main SHA / result commit SHA:** `f2f15cfb2d8073c5fc62b7ffd2453b109deab1f3` / committing & pushing next
+- **Exclusive files/paths and purpose:** `antigravity/tools/ag_a03_reference_triage.py`, `antigravity/tests/test_ag_a03_reference_triage.py` (1 test), `antigravity/integration_proposals/AG-A03-batch1/{full_triage_counts.json,full_triage_summary.md,batch1_proposals.json,batch1_proposals.md}`.
+- **What changed:** Triaged all **1,507** live `reference_only_ids` from `world_generation/tests/fixtures/city_playability_manifest.json` (`full_report_sha256: d522693399b78298a7ba490abb399839c978bb45d8d18cdb215c1c98b524079b`) using strict name-only matching for `ready_for_Dot_review` (blocking specialized workshops/harvest/processing/generation/treatment/HUT props/transit terminals). Emitted Batch 1 (**40** earliest-era candidates: 1 housing `BLD-000046`, 16 livestock shelters/pens `BLD-000051–000056` + `BLD-000551–000560`, 1 water well `BLD-000033`, 22 storage/depot/hubs) with concise AG-A04 profile-card metadata. Zero edits to live registries, assets, or Dot files.
+- **Evidence:**
+  - `python3 antigravity/tests/test_ag_a03_reference_triage.py -v` → 1/1 OK in 0.020s (caught and fixed shelter-vs-fishing rule order on first run).
+  - `python3 antigravity/tools/ag_a03_reference_triage.py --repo-root . --out-dir antigravity/integration_proposals/AG-A03-batch1` → `AG-A03-B1 total=1507 ready=123 blocked=840 visual_only=544 batch1=40`.
+  - Godot/Blender/CI checks: **unrun — Dot cloud required**.
+- **Asset changes:** None (data-only proposal referencing existing verified profiles).
+- **Integration:** Dot reviews the 40 Batch 1 proposals, binds accepted items to existing validated owner tables (`city_housing_expansion.json`, `city_specialized_storage.json`, livestock/water owners), runs Godot playability + CI, and rejects anything lacking an exact real owner/recipe.
+- **Next agent:** P0 #2 **AG-A09** executable Blender derivative pipeline script & first-cohort manifest for vehicles.

@@ -1,0 +1,777 @@
+{
+  "batch_size": 40,
+  "effect_counts": {
+    "housing_household_shelter": 1,
+    "livestock_pen_shelter": 16,
+    "storage_specialized_stock": 22,
+    "water_well_cistern": 1
+  },
+  "integration_state": "ready_for_Dot_review",
+  "live_full_report_sha256": "d522693399b78298a7ba490abb399839c978bb45d8d18cdb215c1c98b524079b",
+  "proposed_plans": [
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "early settlement / Neolithic (technology-dependent)",
+      "era_rank": 0,
+      "footprint_hint": null,
+      "id": "BLD-000044",
+      "name": "Hand-Tool Shed",
+      "profile_card": {
+        "description": "Hand-Tool Shed. Stores 40 primitive tools",
+        "find": "Near working fields, above flood line",
+        "use": "Stores 40 primitive tools"
+      },
+      "profile_shard": "BLD_0.json",
+      "proposed_owner_effect": "storage_specialized_stock",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in storage_specialized_stock"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "early settlement / Neolithic (technology-dependent)",
+      "era_rank": 0,
+      "footprint_hint": null,
+      "id": "BLD-000046",
+      "name": "Small Farmhouse",
+      "profile_card": {
+        "description": "Small Farmhouse. Houses 5 citizens",
+        "find": "Near arable land and clean water",
+        "use": "Houses 5 citizens"
+      },
+      "profile_shard": "BLD_0.json",
+      "proposed_owner_effect": "housing_household_shelter",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in housing_household_shelter"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "early settlement / Neolithic (technology-dependent)",
+      "era_rank": 0,
+      "footprint_hint": null,
+      "id": "BLD-000051",
+      "name": "Woven Animal Pen",
+      "profile_card": {
+        "description": "Woven Animal Pen. Holds 12 small animals",
+        "find": "Drained site near pasture and water",
+        "use": "Holds 12 small animals"
+      },
+      "profile_shard": "BLD_0.json",
+      "proposed_owner_effect": "livestock_pen_shelter",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in livestock_pen_shelter"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "early settlement / Neolithic (technology-dependent)",
+      "era_rank": 0,
+      "footprint_hint": null,
+      "id": "BLD-000052",
+      "name": "Goat Shelter",
+      "profile_card": {
+        "description": "Goat Shelter. Houses 12 goats",
+        "find": "Dry slope near browse, sheltered wind",
+        "use": "Houses 12 goats"
+      },
+      "profile_shard": "BLD_0.json",
+      "proposed_owner_effect": "livestock_pen_shelter",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in livestock_pen_shelter"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "early settlement / Neolithic (technology-dependent)",
+      "era_rank": 0,
+      "footprint_hint": null,
+      "id": "BLD-000053",
+      "name": "Sheep Fold",
+      "profile_card": {
+        "description": "Sheep Fold. Holds 30 sheep",
+        "find": "Drained pasture with predator protection",
+        "use": "Holds 30 sheep"
+      },
+      "profile_shard": "BLD_0.json",
+      "proposed_owner_effect": "livestock_pen_shelter",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in livestock_pen_shelter"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "early settlement / Neolithic (technology-dependent)",
+      "era_rank": 0,
+      "footprint_hint": null,
+      "id": "BLD-000054",
+      "name": "Cattle Byre",
+      "profile_card": {
+        "description": "Cattle Byre. Houses 10 cattle",
+        "find": "Firm dry ground, near fodder and water",
+        "use": "Houses 10 cattle"
+      },
+      "profile_shard": "BLD_0.json",
+      "proposed_owner_effect": "livestock_pen_shelter",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in livestock_pen_shelter"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "early settlement / Neolithic (technology-dependent)",
+      "era_rank": 0,
+      "footprint_hint": null,
+      "id": "BLD-000055",
+      "name": "Pig Enclosure",
+      "profile_card": {
+        "description": "Pig Enclosure. Holds 12 pigs",
+        "find": "Drainable soil, away from clean-water intakes",
+        "use": "Holds 12 pigs"
+      },
+      "profile_shard": "BLD_0.json",
+      "proposed_owner_effect": "livestock_pen_shelter",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in livestock_pen_shelter"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "early settlement / Neolithic (technology-dependent)",
+      "era_rank": 0,
+      "footprint_hint": null,
+      "id": "BLD-000056",
+      "name": "Poultry Coop",
+      "profile_card": {
+        "description": "Poultry Coop. Houses 35 poultry",
+        "find": "Dry site with shade and secure enclosure",
+        "use": "Houses 35 poultry"
+      },
+      "profile_shard": "BLD_0.json",
+      "proposed_owner_effect": "livestock_pen_shelter",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in livestock_pen_shelter"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Neolithic onward",
+      "era_rank": 1,
+      "footprint_hint": null,
+      "id": "BLD-000033",
+      "name": "Hand-Dug Well",
+      "profile_card": {
+        "description": "Hand-Dug Well. Neolithic onward; water extraction subject to aquifer yield; shaft depth variable.",
+        "find": "accessible groundwater, safe water quality, separation from latrines; unsuitable where aquifer absent.",
+        "use": "water output limited by recharge and lifting labor; contamination and collapse risks."
+      },
+      "profile_shard": "BLD_0.json",
+      "proposed_owner_effect": "water_well_cistern",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in water_well_cistern"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Bronze Age onward",
+      "era_rank": 3,
+      "footprint_hint": "7\u00d75 m",
+      "id": "BLD-000028",
+      "name": "Salted-Food Store",
+      "profile_card": {
+        "description": "Salted-Food Store. Bronze Age onward; preserved food capacity 5 t; 7 \u00d7 5 m.",
+        "find": "cool dry site, accessible salt supply and transport.",
+        "use": "consumes containers and replacement salt as needed; spoilage tied to salt level and moisture."
+      },
+      "profile_shard": "BLD_0.json",
+      "proposed_owner_effect": "storage_specialized_stock",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in storage_specialized_stock"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Classical onward in suitable climates",
+      "era_rank": 4,
+      "footprint_hint": "8\u00d76 m",
+      "id": "BLD-000029",
+      "name": "Ice House",
+      "profile_card": {
+        "description": "Ice House. Classical onward in suitable climates; ice storage 15 t; 8 \u00d7 6 m.",
+        "find": "shaded, cool, low groundwater, drainage; seasonal natural ice supply or later artificial ice.",
+        "use": "ice loss depends on temperature/insulation; does not generate ice."
+      },
+      "profile_shard": "BLD_0.json",
+      "proposed_owner_effect": "storage_specialized_stock",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in storage_specialized_stock"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000551",
+      "name": "Cattle Breeding Shelter",
+      "profile_card": {
+        "description": "Cattle Breeding Shelter. breeding shelter specialized for cattle; use specialization-specific recipes, equipment, and hazards.",
+        "find": "adequate feed, water and shelter appropriate to cattle.",
+        "use": "breeding shelter specialized for cattle; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_4.json",
+      "proposed_owner_effect": "livestock_pen_shelter",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in livestock_pen_shelter"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000552",
+      "name": "Sheep Breeding Shelter",
+      "profile_card": {
+        "description": "Sheep Breeding Shelter. breeding shelter specialized for sheep; use specialization-specific recipes, equipment, and hazards.",
+        "find": "adequate feed, water and shelter appropriate to sheep.",
+        "use": "breeding shelter specialized for sheep; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_4.json",
+      "proposed_owner_effect": "livestock_pen_shelter",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in livestock_pen_shelter"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000553",
+      "name": "Goat Breeding Shelter",
+      "profile_card": {
+        "description": "Goat Breeding Shelter. breeding shelter specialized for goat; use specialization-specific recipes, equipment, and hazards.",
+        "find": "adequate feed, water and shelter appropriate to goat.",
+        "use": "breeding shelter specialized for goat; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_4.json",
+      "proposed_owner_effect": "livestock_pen_shelter",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in livestock_pen_shelter"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000554",
+      "name": "Pig Breeding Shelter",
+      "profile_card": {
+        "description": "Pig Breeding Shelter. breeding shelter specialized for pig; use specialization-specific recipes, equipment, and hazards.",
+        "find": "adequate feed, water and shelter appropriate to pig.",
+        "use": "breeding shelter specialized for pig; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_4.json",
+      "proposed_owner_effect": "livestock_pen_shelter",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in livestock_pen_shelter"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000555",
+      "name": "Chicken Breeding Shelter",
+      "profile_card": {
+        "description": "Chicken Breeding Shelter. breeding shelter specialized for chicken; use specialization-specific recipes, equipment, and hazards.",
+        "find": "adequate feed, water and shelter appropriate to chicken.",
+        "use": "breeding shelter specialized for chicken; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_4.json",
+      "proposed_owner_effect": "livestock_pen_shelter",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in livestock_pen_shelter"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000556",
+      "name": "Duck Breeding Shelter",
+      "profile_card": {
+        "description": "Duck Breeding Shelter. breeding shelter specialized for duck; use specialization-specific recipes, equipment, and hazards.",
+        "find": "adequate feed, water and shelter appropriate to duck.",
+        "use": "breeding shelter specialized for duck; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_4.json",
+      "proposed_owner_effect": "livestock_pen_shelter",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in livestock_pen_shelter"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000557",
+      "name": "Horse Breeding Shelter",
+      "profile_card": {
+        "description": "Horse Breeding Shelter. breeding shelter specialized for horse; use specialization-specific recipes, equipment, and hazards.",
+        "find": "adequate feed, water and shelter appropriate to horse.",
+        "use": "breeding shelter specialized for horse; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_4.json",
+      "proposed_owner_effect": "livestock_pen_shelter",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in livestock_pen_shelter"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000558",
+      "name": "Camel Breeding Shelter",
+      "profile_card": {
+        "description": "Camel Breeding Shelter. breeding shelter specialized for camel; use specialization-specific recipes, equipment, and hazards.",
+        "find": "adequate feed, water and shelter appropriate to camel.",
+        "use": "breeding shelter specialized for camel; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_4.json",
+      "proposed_owner_effect": "livestock_pen_shelter",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in livestock_pen_shelter"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000559",
+      "name": "Yak Breeding Shelter",
+      "profile_card": {
+        "description": "Yak Breeding Shelter. breeding shelter specialized for yak; use specialization-specific recipes, equipment, and hazards.",
+        "find": "adequate feed, water and shelter appropriate to yak.",
+        "use": "breeding shelter specialized for yak; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_4.json",
+      "proposed_owner_effect": "livestock_pen_shelter",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in livestock_pen_shelter"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000560",
+      "name": "Buffalo Breeding Shelter",
+      "profile_card": {
+        "description": "Buffalo Breeding Shelter. breeding shelter specialized for buffalo; use specialization-specific recipes, equipment, and hazards.",
+        "find": "adequate feed, water and shelter appropriate to buffalo.",
+        "use": "breeding shelter specialized for buffalo; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_4.json",
+      "proposed_owner_effect": "livestock_pen_shelter",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in livestock_pen_shelter"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000734",
+      "name": "Oil Energy Storage Facility",
+      "profile_card": {
+        "description": "Oil Energy Storage Facility. energy storage facility specialized for oil; use specialization-specific recipes, equipment, and hazards.",
+        "find": "accessible oil feedstock or supply route; resource availability, grid or local demand, safety setbacks.",
+        "use": "energy storage facility specialized for oil; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_5.json",
+      "proposed_owner_effect": "storage_specialized_stock",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in storage_specialized_stock"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000735",
+      "name": "Natural Gas Energy Storage Facility",
+      "profile_card": {
+        "description": "Natural Gas Energy Storage Facility. energy storage facility specialized for natural gas; use specialization-specific recipes, equipment, and hazards.",
+        "find": "accessible natural gas feedstock or supply route; resource availability, grid or local demand, safety setbacks.",
+        "use": "energy storage facility specialized for natural gas; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_5.json",
+      "proposed_owner_effect": "storage_specialized_stock",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in storage_specialized_stock"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000736",
+      "name": "Hydropower Energy Storage Facility",
+      "profile_card": {
+        "description": "Hydropower Energy Storage Facility. energy storage facility specialized for hydropower; use specialization-specific recipes, equipment, and hazards.",
+        "find": "accessible hydropower feedstock or supply route; resource availability, grid or local demand, safety setbacks.",
+        "use": "energy storage facility specialized for hydropower; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_5.json",
+      "proposed_owner_effect": "storage_specialized_stock",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in storage_specialized_stock"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000737",
+      "name": "Wind Energy Storage Facility",
+      "profile_card": {
+        "description": "Wind Energy Storage Facility. energy storage facility specialized for wind; use specialization-specific recipes, equipment, and hazards.",
+        "find": "accessible wind feedstock or supply route; resource availability, grid or local demand, safety setbacks.",
+        "use": "energy storage facility specialized for wind; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_5.json",
+      "proposed_owner_effect": "storage_specialized_stock",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in storage_specialized_stock"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000739",
+      "name": "Geothermal Energy Storage Facility",
+      "profile_card": {
+        "description": "Geothermal Energy Storage Facility. energy storage facility specialized for geothermal; use specialization-specific recipes, equipment, and hazards.",
+        "find": "accessible geothermal feedstock or supply route; resource availability, grid or local demand, safety setbacks.",
+        "use": "energy storage facility specialized for geothermal; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_5.json",
+      "proposed_owner_effect": "storage_specialized_stock",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in storage_specialized_stock"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000740",
+      "name": "Nuclear Energy Storage Facility",
+      "profile_card": {
+        "description": "Nuclear Energy Storage Facility. energy storage facility specialized for nuclear; use specialization-specific recipes, equipment, and hazards.",
+        "find": "accessible nuclear feedstock or supply route; resource availability, grid or local demand, safety setbacks.",
+        "use": "energy storage facility specialized for nuclear; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_5.json",
+      "proposed_owner_effect": "storage_specialized_stock",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in storage_specialized_stock"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000752",
+      "name": "Pack Animal Loading Depot",
+      "profile_card": {
+        "description": "Pack Animal Loading Depot. loading depot specialized for pack animal; use specialization-specific recipes, equipment, and hazards.",
+        "find": "accessible pack animal feedstock or supply route; connected transport network, turning and loading space.",
+        "use": "loading depot specialized for pack animal; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_5.json",
+      "proposed_owner_effect": "storage_specialized_stock",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in storage_specialized_stock"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000753",
+      "name": "Cart Loading Depot",
+      "profile_card": {
+        "description": "Cart Loading Depot. loading depot specialized for cart; use specialization-specific recipes, equipment, and hazards.",
+        "find": "accessible cart feedstock or supply route; connected transport network, turning and loading space.",
+        "use": "loading depot specialized for cart; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_5.json",
+      "proposed_owner_effect": "storage_specialized_stock",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in storage_specialized_stock"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000754",
+      "name": "River Barge Loading Depot",
+      "profile_card": {
+        "description": "River Barge Loading Depot. loading depot specialized for river barge; use specialization-specific recipes, equipment, and hazards.",
+        "find": "accessible river barge feedstock or supply route; connected transport network, turning and loading space.",
+        "use": "loading depot specialized for river barge; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_5.json",
+      "proposed_owner_effect": "storage_specialized_stock",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in storage_specialized_stock"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000755",
+      "name": "Sailing Ship Loading Depot",
+      "profile_card": {
+        "description": "Sailing Ship Loading Depot. loading depot specialized for sailing ship; use specialization-specific recipes, equipment, and hazards.",
+        "find": "accessible sailing ship feedstock or supply route; connected transport network, turning and loading space.",
+        "use": "loading depot specialized for sailing ship; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_5.json",
+      "proposed_owner_effect": "storage_specialized_stock",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in storage_specialized_stock"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000757",
+      "name": "Road Truck Loading Depot",
+      "profile_card": {
+        "description": "Road Truck Loading Depot. loading depot specialized for road truck; use specialization-specific recipes, equipment, and hazards.",
+        "find": "accessible road truck feedstock or supply route; connected transport network, turning and loading space.",
+        "use": "loading depot specialized for road truck; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_5.json",
+      "proposed_owner_effect": "storage_specialized_stock",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in storage_specialized_stock"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000758",
+      "name": "Air Cargo Loading Depot",
+      "profile_card": {
+        "description": "Air Cargo Loading Depot. loading depot specialized for air cargo; use specialization-specific recipes, equipment, and hazards.",
+        "find": "accessible air cargo feedstock or supply route; connected transport network, turning and loading space.",
+        "use": "loading depot specialized for air cargo; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_5.json",
+      "proposed_owner_effect": "storage_specialized_stock",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in storage_specialized_stock"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000759",
+      "name": "Pipeline Loading Depot",
+      "profile_card": {
+        "description": "Pipeline Loading Depot. loading depot specialized for pipeline; use specialization-specific recipes, equipment, and hazards.",
+        "find": "accessible pipeline feedstock or supply route; connected transport network, turning and loading space.",
+        "use": "loading depot specialized for pipeline; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_5.json",
+      "proposed_owner_effect": "storage_specialized_stock",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in storage_specialized_stock"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000760",
+      "name": "Orbital Cargo Loading Depot",
+      "profile_card": {
+        "description": "Orbital Cargo Loading Depot. loading depot specialized for orbital cargo; use specialization-specific recipes, equipment, and hazards.",
+        "find": "accessible orbital cargo feedstock or supply route; connected transport network, turning and loading space.",
+        "use": "loading depot specialized for orbital cargo; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_5.json",
+      "proposed_owner_effect": "storage_specialized_stock",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in storage_specialized_stock"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000782",
+      "name": "Pack Animal Freight Storage Hub",
+      "profile_card": {
+        "description": "Pack Animal Freight Storage Hub. freight storage hub specialized for pack animal; use specialization-specific recipes, equipment, and hazards.",
+        "find": "accessible pack animal feedstock or supply route; connected transport network, turning and loading space.",
+        "use": "freight storage hub specialized for pack animal; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_6.json",
+      "proposed_owner_effect": "storage_specialized_stock",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in storage_specialized_stock"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000783",
+      "name": "Cart Freight Storage Hub",
+      "profile_card": {
+        "description": "Cart Freight Storage Hub. freight storage hub specialized for cart; use specialization-specific recipes, equipment, and hazards.",
+        "find": "accessible cart feedstock or supply route; connected transport network, turning and loading space.",
+        "use": "freight storage hub specialized for cart; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_6.json",
+      "proposed_owner_effect": "storage_specialized_stock",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in storage_specialized_stock"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000784",
+      "name": "River Barge Freight Storage Hub",
+      "profile_card": {
+        "description": "River Barge Freight Storage Hub. freight storage hub specialized for river barge; use specialization-specific recipes, equipment, and hazards.",
+        "find": "accessible river barge feedstock or supply route; connected transport network, turning and loading space.",
+        "use": "freight storage hub specialized for river barge; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_6.json",
+      "proposed_owner_effect": "storage_specialized_stock",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in storage_specialized_stock"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000785",
+      "name": "Sailing Ship Freight Storage Hub",
+      "profile_card": {
+        "description": "Sailing Ship Freight Storage Hub. freight storage hub specialized for sailing ship; use specialization-specific recipes, equipment, and hazards.",
+        "find": "accessible sailing ship feedstock or supply route; connected transport network, turning and loading space.",
+        "use": "freight storage hub specialized for sailing ship; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_6.json",
+      "proposed_owner_effect": "storage_specialized_stock",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in storage_specialized_stock"
+    },
+    {
+      "asset_source_ref": "docs/assets/asset_status.md",
+      "category": "Building exterior",
+      "era": "Technology-dependent",
+      "era_rank": 8,
+      "footprint_hint": null,
+      "id": "BLD-000787",
+      "name": "Road Truck Freight Storage Hub",
+      "profile_card": {
+        "description": "Road Truck Freight Storage Hub. freight storage hub specialized for road truck; use specialization-specific recipes, equipment, and hazards.",
+        "find": "accessible road truck feedstock or supply route; connected transport network, turning and loading space.",
+        "use": "freight storage hub specialized for road truck; use specialization-specific recipes, equipment, and hazards."
+      },
+      "profile_shard": "BLD_6.json",
+      "proposed_owner_effect": "storage_specialized_stock",
+      "runtime_status": "reference_only_not_integrated",
+      "triage_class": "ready_for_Dot_review",
+      "triage_reason": "Matched name keyword in storage_specialized_stock"
+    }
+  ],
+  "schema": 1,
+  "scope": "proposal_only_not_integrated",
+  "source_manifest_sha256": "c802f0d88530697b289199eac9998a0aa8b228f321dfec091a227469cc05ca5e",
+  "task_id": "AG-A03/A04/A06-B1"
+}

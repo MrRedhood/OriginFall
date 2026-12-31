@@ -1,0 +1,54 @@
+{
+  "batch1_size": 40,
+  "counts_by_era_rank": {
+    "0": 67,
+    "1": 16,
+    "3": 10,
+    "4": 15,
+    "5": 3,
+    "6": 8,
+    "7": 22,
+    "8": 1366
+  },
+  "counts_by_owner_effect": {
+    "blocked_missing_mechanism:advanced_extraction_metallurgy": 80,
+    "blocked_missing_mechanism:butchery_animal_processing": 8,
+    "blocked_missing_mechanism:defense_security": 8,
+    "blocked_missing_mechanism:energy_power_grid": 29,
+    "blocked_missing_mechanism:fishery_aquaculture": 39,
+    "blocked_missing_mechanism:gathering_harvest_station": 279,
+    "blocked_missing_mechanism:healthcare_education_service": 112,
+    "blocked_missing_mechanism:irrigation_hydrology": 27,
+    "blocked_missing_mechanism:sewer_wastewater_sanitation": 2,
+    "blocked_missing_mechanism:transport_bridge_rail": 256,
+    "ready_for_Dot_review:civic_info_records": 11,
+    "ready_for_Dot_review:housing_household_shelter": 41,
+    "ready_for_Dot_review:livestock_pen_shelter": 16,
+    "ready_for_Dot_review:storage_specialized_stock": 50,
+    "ready_for_Dot_review:water_well_cistern": 5,
+    "visual_only:household_item_prop": 40,
+    "visual_only:outdoor_lighting_visual": 55,
+    "visual_only:unclassified_exterior": 449
+  },
+  "counts_by_prefix": {
+    "BLD": 1162,
+    "HUT": 40,
+    "INF": 56,
+    "LGT": 55,
+    "PBL": 155,
+    "WTR": 39
+  },
+  "counts_by_triage_class": {
+    "blocked_missing_mechanism": 840,
+    "ready_for_Dot_review": 123,
+    "visual_only": 544
+  },
+  "live_full_report_sha256": "d522693399b78298a7ba490abb399839c978bb45d8d18cdb215c1c98b524079b",
+  "ready_pool_size": 123,
+  "schema": 1,
+  "scope": "read_only_reference_plan_triage",
+  "source_manifest": "world_generation/tests/fixtures/city_playability_manifest.json",
+  "source_manifest_sha256": "c802f0d88530697b289199eac9998a0aa8b228f321dfec091a227469cc05ca5e",
+  "task_id": "AG-A03/A04/A06",
+  "total_reference_only_plans": 1507
+}
