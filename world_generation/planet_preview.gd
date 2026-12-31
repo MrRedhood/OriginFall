@@ -531,13 +531,16 @@ func _ready()->void:
 	site_footprint.presenter=building_presenter
 	build_catalog=preload("res://game/ui/build_catalog.gd").new()
 	build_catalog.configure(root,construction_panel)
+	build_catalog.configure_research_shortcut(_build_card_research_gate,_open_build_card_research)
 	build_catalog.exterior_profiles=profile_catalog
 	construction_panel.catalog=build_catalog
 	build_catalog.preview_requested.connect(func(id:String):
 		# Start at a useful inspection scale. The camera target remains the
 		# exact chosen location. Normal pinch and drag controls stay active.
 		var d:Dictionary=workshop.construction.definition(id) if construction_panel.survey.is_empty() else construction_panel.survey
-		var radius:=int(preload("res://game/ui/colony_art.gd").RANGES.get(id,0))
+		var art=preload("res://game/ui/colony_art.gd")
+		var market_range:=art.market_preview_spec(id)
+		var radius:=maxf(float(art.RANGES.get(id,0)),float(market_range.get("manual_reach",0.0)))
 		zoom=clampf(maxf(maxf(d.site_width_m,d.site_depth_m)*3.5,radius*2.9),35,600)
 		_camera_input_dirty=true)
 	construction_panel.site_preview_changed.connect(_show_site_quote)
@@ -2502,6 +2505,14 @@ func _show_planning_coverage(data:Dictionary)->void:
 	if site_footprint!=null:site_footprint.clear()
 	planning_coverage_mesh.show_coverage(world,data,day)
 
+
+func _build_card_research_gate(building_id:String)->String:
+	if map_open or workshop==null or not workshop.ready or workshop.camp==null or workshop.research==null:return ""
+	return workshop.research.locked_playable_building_family(building_id)
+
+func _open_build_card_research(building_id:String,family:String)->bool:
+	if build_catalog==null or not build_catalog.visible or str(build_catalog.selection.get("id",""))!=building_id or family.is_empty() or _build_card_research_gate(building_id)!=family:return false
+	return hud_layout.open_research_family(family)
 
 func _open_build_category(group:String)->void:
 	_hide_planning_panel()

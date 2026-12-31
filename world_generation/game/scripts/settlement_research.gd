@@ -7,6 +7,7 @@ const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
+const Census=preload("res://game/scripts/city_census_office.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
 const PortableCatalog=preload("res://game/scripts/city_portable_shelter_catalog.gd")
@@ -186,6 +187,9 @@ func bind(owner,catalog,base:Array)->void:
 	for d in owner.definitions():
 		var rank:=maxi(0,ages.find(Camp.required(d,ages,true)))
 		var gate:String=SPECIAL.get(d.id,"")
+		if Census.has(str(d.id)):
+			gate=Census.GATE
+			_node(gate,"Neolithic Industry",ages.find("Neolithic"),5)
 		if d.id==MetalWorks.PIT:
 			gate="family_1_energy"
 			_node(gate,"Neolithic Fuel",ages.find("Neolithic"),5)
@@ -300,6 +304,17 @@ func points()->int:return earned-spent
 func locked_building(id:String)->String:
 	var gate:String=gates.get(id,"")
 	return "" if gate.is_empty() or purchased.has(gate) else str(nodes[gate].name)
+## Exact read-only gate identity for a genuinely operational building.
+## A named family may also contain decorative reference rows; those must
+## never be advertised as unlockable construction by a UI shortcut.
+func locked_playable_building_family(id:String)->String:
+	if not catalog_valid:return ""
+	var family:=str(gates.get(id,""))
+	if not nodes.has(family) or purchased.has(family):return ""
+	var row:Dictionary=nodes[family]
+	if row.get("playability")!=Playability.PLAYABLE:return ""
+	return family if row.buildings.any(func(b):return b.id==id and b.get("playability")==Playability.PLAYABLE) else ""
+
 func active_tiers(owner,population:int,practical_staffed:Array=[])->Dictionary:
 	var active:Dictionary={}
 	if population<=0:return active

@@ -530,6 +530,20 @@ func _open_research()->void:
 	if not is_instance_valid(_research_dialog):return
 	_popup(_research_dialog,Vector2(650,490));_research_signature="";_refresh_research()
 
+## External read-only deep link into an exact actual family. Preflight
+## the authority before opening; never send the purchase dispatcher.
+func open_research_family(id:String)->bool:
+	if not is_instance_valid(_research_dialog) or not _research_provider.is_valid() or id.is_empty() or id.length()>125:return false
+	var checked:Dictionary=_research_provider.call("All",0,1,"id:"+id,"","all")
+	var candidates:Array=checked.get("nodes",[])
+	if candidates.size()!=1 or str(candidates[0].get("id",""))!=id:return false
+	_research_category="All";_research_branch="";_research_status="all";_research_offset=0
+	_research_search.text="id:"+id;_research_search.release_focus()
+	_research_selection=id;_research_message="";_research_signature=""
+	_popup(_research_dialog,Vector2(650,490));_refresh_research()
+	if _research_selection!=id:_research_dialog.hide();return false
+	return true
+
 ## Requery the current authority before following a displayed link. An
 ## unlock, changed filter or owner transition can invalidate the old row.
 ## The exact id search cannot silently open a similarly named family.

@@ -1,0 +1,759 @@
+{
+  "current_compact_expected_full_report_sha256": "f89ae4510d220bee28af31cfccef29059844796718e57e41629dc9c90444e2d7",
+  "current_compact_ledger_sha256": "7b052a9f6f7680997a3d515b64a6ef12251b9cd557b905549b1154e9aafa95bf",
+  "evidence_provenance": {
+    "adjacent_tests": "Earlier actual Godot runs confirmed; raw logs lost, counters reconstructed",
+    "authored_bounds_triangles_states": "Freshly re-read Git QA sources matching original SHA256, not new mesh import/measurement",
+    "current_compact_reference_only": "Fresh exact-ID membership check against recovered compact ledger",
+    "old_site_old_era_old_gate_old_paid_stages_notice_owner_matches_historical_full_runtime_fields": "Reconstructed verbatim from prior actual Godot owner probe and prior compiler report tool outputs, not measured again after reset"
+  },
+  "prior_actual_catalog_fingerprint": "2ed51e1f15e376a312cb6328a7f99b2a2be48b35de5ca7b67ab8819cab67f22d",
+  "prior_actual_full_runtime_report_sha256": "f89ae4510d220bee28af31cfccef29059844796718e57e41629dc9c90444e2d7",
+  "prior_actual_owner_probe_commit": "fc1806022a08aeb5e46a88978122b20a348fea4d",
+  "prior_adjacent_tests": {
+    "CITY_POPULATION_PLANNING_QA": {
+      "birth_count": 1,
+      "checks": 260,
+      "death_day": 9,
+      "failures": 0,
+      "first_birth_day": 366,
+      "history_months": 12
+    },
+    "CIVIC_INFORMATION_OFFICES_QA": {
+      "built_day": 3,
+      "checks": 41,
+      "failures": 0,
+      "offices": 20
+    }
+  },
+  "rows": {
+    "BLD-000891": {
+      "accepted_for_runtime": false,
+      "blockers": [
+        "authored_geometry_exceeds_historical_reservation",
+        "no_field_specific_archive_preservation_or_staff_records_owner"
+      ],
+      "current_compact_reference_only": true,
+      "existing_notice_owner_matches": false,
+      "id": "BLD-000891",
+      "lod_triangles": {
+        "R0": 408,
+        "R1": 310,
+        "R2": 118
+      },
+      "minimum_tiles": [
+        24,
+        20
+      ],
+      "name": "Literacy Knowledge Archive",
+      "old_era": "Industrial",
+      "old_gate": "family_7_industry",
+      "old_paid_stages": [
+        {
+          "labor_hours": 45,
+          "materials": {
+            "limestone": 60
+          },
+          "name": "Footings"
+        },
+        {
+          "labor_hours": 180,
+          "materials": {
+            "structural_steel_beam": 30
+          },
+          "name": "Structure"
+        },
+        {
+          "labor_hours": 60,
+          "materials": {
+            "fired_brick": 45,
+            "glass_pane": 15
+          },
+          "name": "Finish"
+        }
+      ],
+      "old_site_m": [
+        16,
+        13
+      ],
+      "prior_full_compiler": {
+        "definition": true,
+        "effects": [],
+        "status": "reference_only",
+        "unwitnessed_material_routes": []
+      },
+      "r0_ground_envelope_m": [
+        24.0,
+        20.0
+      ],
+      "source_qa": "assets/qa/knowledge_archives_090_manifest.json"
+    },
+    "BLD-000892": {
+      "accepted_for_runtime": false,
+      "blockers": [
+        "authored_geometry_exceeds_historical_reservation",
+        "no_field_specific_archive_preservation_or_staff_records_owner"
+      ],
+      "current_compact_reference_only": true,
+      "existing_notice_owner_matches": false,
+      "id": "BLD-000892",
+      "lod_triangles": {
+        "R0": 516,
+        "R1": 338,
+        "R2": 116
+      },
+      "minimum_tiles": [
+        25,
+        21
+      ],
+      "name": "Numeracy Knowledge Archive",
+      "old_era": "Industrial",
+      "old_gate": "family_7_industry",
+      "old_paid_stages": [
+        {
+          "labor_hours": 45,
+          "materials": {
+            "limestone": 60
+          },
+          "name": "Footings"
+        },
+        {
+          "labor_hours": 180,
+          "materials": {
+            "structural_steel_beam": 30
+          },
+          "name": "Structure"
+        },
+        {
+          "labor_hours": 60,
+          "materials": {
+            "fired_brick": 45,
+            "glass_pane": 15
+          },
+          "name": "Finish"
+        }
+      ],
+      "old_site_m": [
+        16,
+        13
+      ],
+      "prior_full_compiler": {
+        "definition": true,
+        "effects": [],
+        "status": "reference_only",
+        "unwitnessed_material_routes": []
+      },
+      "r0_ground_envelope_m": [
+        25.0,
+        21.0
+      ],
+      "source_qa": "assets/qa/knowledge_archives_090_manifest.json"
+    },
+    "BLD-000893": {
+      "accepted_for_runtime": false,
+      "blockers": [
+        "authored_geometry_exceeds_historical_reservation",
+        "no_field_specific_archive_preservation_or_staff_records_owner"
+      ],
+      "current_compact_reference_only": true,
+      "existing_notice_owner_matches": false,
+      "id": "BLD-000893",
+      "lod_triangles": {
+        "R0": 1108,
+        "R1": 436,
+        "R2": 146
+      },
+      "minimum_tiles": [
+        27,
+        22
+      ],
+      "name": "Agronomy Knowledge Archive",
+      "old_era": "Industrial",
+      "old_gate": "family_7_industry",
+      "old_paid_stages": [
+        {
+          "labor_hours": 45,
+          "materials": {
+            "limestone": 60
+          },
+          "name": "Footings"
+        },
+        {
+          "labor_hours": 180,
+          "materials": {
+            "structural_steel_beam": 30
+          },
+          "name": "Structure"
+        },
+        {
+          "labor_hours": 60,
+          "materials": {
+            "fired_brick": 45,
+            "glass_pane": 15
+          },
+          "name": "Finish"
+        }
+      ],
+      "old_site_m": [
+        16,
+        13
+      ],
+      "prior_full_compiler": {
+        "definition": true,
+        "effects": [],
+        "status": "reference_only",
+        "unwitnessed_material_routes": []
+      },
+      "r0_ground_envelope_m": [
+        27.0,
+        22.0
+      ],
+      "source_qa": "assets/qa/knowledge_archives_090_manifest.json"
+    },
+    "BLD-000894": {
+      "accepted_for_runtime": false,
+      "blockers": [
+        "authored_geometry_exceeds_historical_reservation",
+        "no_field_specific_archive_preservation_or_staff_records_owner"
+      ],
+      "current_compact_reference_only": true,
+      "existing_notice_owner_matches": false,
+      "id": "BLD-000894",
+      "lod_triangles": {
+        "R0": 738,
+        "R1": 332,
+        "R2": 144
+      },
+      "minimum_tiles": [
+        27,
+        22
+      ],
+      "name": "Carpentry Knowledge Archive",
+      "old_era": "Industrial",
+      "old_gate": "family_7_industry",
+      "old_paid_stages": [
+        {
+          "labor_hours": 45,
+          "materials": {
+            "limestone": 60
+          },
+          "name": "Footings"
+        },
+        {
+          "labor_hours": 180,
+          "materials": {
+            "structural_steel_beam": 30
+          },
+          "name": "Structure"
+        },
+        {
+          "labor_hours": 60,
+          "materials": {
+            "fired_brick": 45,
+            "glass_pane": 15
+          },
+          "name": "Finish"
+        }
+      ],
+      "old_site_m": [
+        16,
+        13
+      ],
+      "prior_full_compiler": {
+        "definition": true,
+        "effects": [],
+        "status": "reference_only",
+        "unwitnessed_material_routes": []
+      },
+      "r0_ground_envelope_m": [
+        27.0,
+        22.0
+      ],
+      "source_qa": "assets/qa/knowledge_archives_090_manifest.json"
+    },
+    "BLD-000895": {
+      "accepted_for_runtime": false,
+      "blockers": [
+        "authored_geometry_exceeds_historical_reservation",
+        "no_field_specific_archive_preservation_or_staff_records_owner"
+      ],
+      "current_compact_reference_only": true,
+      "existing_notice_owner_matches": false,
+      "id": "BLD-000895",
+      "lod_triangles": {
+        "R0": 506,
+        "R1": 400,
+        "R2": 148
+      },
+      "minimum_tiles": [
+        29,
+        23
+      ],
+      "name": "Masonry Knowledge Archive",
+      "old_era": "Industrial",
+      "old_gate": "family_7_industry",
+      "old_paid_stages": [
+        {
+          "labor_hours": 45,
+          "materials": {
+            "limestone": 60
+          },
+          "name": "Footings"
+        },
+        {
+          "labor_hours": 180,
+          "materials": {
+            "structural_steel_beam": 30
+          },
+          "name": "Structure"
+        },
+        {
+          "labor_hours": 60,
+          "materials": {
+            "fired_brick": 45,
+            "glass_pane": 15
+          },
+          "name": "Finish"
+        }
+      ],
+      "old_site_m": [
+        16,
+        13
+      ],
+      "prior_full_compiler": {
+        "definition": true,
+        "effects": [],
+        "status": "reference_only",
+        "unwitnessed_material_routes": []
+      },
+      "r0_ground_envelope_m": [
+        29.0,
+        23.0
+      ],
+      "source_qa": "assets/qa/knowledge_archives_090_manifest.json"
+    },
+    "BLD-000896": {
+      "accepted_for_runtime": false,
+      "blockers": [
+        "authored_geometry_exceeds_historical_reservation",
+        "no_field_specific_archive_preservation_or_staff_records_owner"
+      ],
+      "current_compact_reference_only": true,
+      "existing_notice_owner_matches": false,
+      "id": "BLD-000896",
+      "lod_triangles": {
+        "R0": 406,
+        "R1": 336,
+        "R2": 160
+      },
+      "minimum_tiles": [
+        30,
+        24
+      ],
+      "name": "Metallurgy Knowledge Archive",
+      "old_era": "Industrial",
+      "old_gate": "family_7_industry",
+      "old_paid_stages": [
+        {
+          "labor_hours": 45,
+          "materials": {
+            "limestone": 60
+          },
+          "name": "Footings"
+        },
+        {
+          "labor_hours": 180,
+          "materials": {
+            "structural_steel_beam": 30
+          },
+          "name": "Structure"
+        },
+        {
+          "labor_hours": 60,
+          "materials": {
+            "fired_brick": 45,
+            "glass_pane": 15
+          },
+          "name": "Finish"
+        }
+      ],
+      "old_site_m": [
+        16,
+        13
+      ],
+      "prior_full_compiler": {
+        "definition": true,
+        "effects": [],
+        "status": "reference_only",
+        "unwitnessed_material_routes": []
+      },
+      "r0_ground_envelope_m": [
+        30.0,
+        24.0
+      ],
+      "source_qa": "assets/qa/knowledge_archives_090_manifest.json"
+    },
+    "BLD-000897": {
+      "accepted_for_runtime": false,
+      "blockers": [
+        "authored_geometry_exceeds_historical_reservation",
+        "no_field_specific_archive_preservation_or_staff_records_owner"
+      ],
+      "current_compact_reference_only": true,
+      "existing_notice_owner_matches": false,
+      "id": "BLD-000897",
+      "lod_triangles": {
+        "R0": 494,
+        "R1": 396,
+        "R2": 170
+      },
+      "minimum_tiles": [
+        31,
+        24
+      ],
+      "name": "Navigation Knowledge Archive",
+      "old_era": "Industrial",
+      "old_gate": "family_7_industry",
+      "old_paid_stages": [
+        {
+          "labor_hours": 45,
+          "materials": {
+            "limestone": 60
+          },
+          "name": "Footings"
+        },
+        {
+          "labor_hours": 180,
+          "materials": {
+            "structural_steel_beam": 30
+          },
+          "name": "Structure"
+        },
+        {
+          "labor_hours": 60,
+          "materials": {
+            "fired_brick": 45,
+            "glass_pane": 15
+          },
+          "name": "Finish"
+        }
+      ],
+      "old_site_m": [
+        16,
+        13
+      ],
+      "prior_full_compiler": {
+        "definition": true,
+        "effects": [],
+        "status": "reference_only",
+        "unwitnessed_material_routes": []
+      },
+      "r0_ground_envelope_m": [
+        31.0,
+        24.0
+      ],
+      "source_qa": "assets/qa/knowledge_archives_090_manifest.json"
+    },
+    "BLD-000898": {
+      "accepted_for_runtime": false,
+      "blockers": [
+        "authored_geometry_exceeds_historical_reservation",
+        "no_field_specific_archive_preservation_or_staff_records_owner"
+      ],
+      "current_compact_reference_only": true,
+      "existing_notice_owner_matches": false,
+      "id": "BLD-000898",
+      "lod_triangles": {
+        "R0": 562,
+        "R1": 418,
+        "R2": 140
+      },
+      "minimum_tiles": [
+        31,
+        24
+      ],
+      "name": "Medicine Knowledge Archive",
+      "old_era": "Industrial",
+      "old_gate": "family_7_medicine",
+      "old_paid_stages": [
+        {
+          "labor_hours": 45,
+          "materials": {
+            "limestone": 60
+          },
+          "name": "Footings"
+        },
+        {
+          "labor_hours": 180,
+          "materials": {
+            "structural_steel_beam": 30
+          },
+          "name": "Structure"
+        },
+        {
+          "labor_hours": 60,
+          "materials": {
+            "fired_brick": 45,
+            "glass_pane": 15
+          },
+          "name": "Finish"
+        }
+      ],
+      "old_site_m": [
+        16,
+        13
+      ],
+      "prior_full_compiler": {
+        "definition": true,
+        "effects": [],
+        "status": "reference_only",
+        "unwitnessed_material_routes": []
+      },
+      "r0_ground_envelope_m": [
+        31.0,
+        24.0
+      ],
+      "source_qa": "assets/qa/knowledge_archives_090_manifest.json"
+    },
+    "BLD-000899": {
+      "accepted_for_runtime": false,
+      "blockers": [
+        "authored_geometry_exceeds_historical_reservation",
+        "no_field_specific_archive_preservation_or_staff_records_owner"
+      ],
+      "current_compact_reference_only": true,
+      "existing_notice_owner_matches": false,
+      "id": "BLD-000899",
+      "lod_triangles": {
+        "R0": 528,
+        "R1": 450,
+        "R2": 192
+      },
+      "minimum_tiles": [
+        33,
+        25
+      ],
+      "name": "Engineering Knowledge Archive",
+      "old_era": "Industrial",
+      "old_gate": "family_7_industry",
+      "old_paid_stages": [
+        {
+          "labor_hours": 45,
+          "materials": {
+            "limestone": 60
+          },
+          "name": "Footings"
+        },
+        {
+          "labor_hours": 180,
+          "materials": {
+            "structural_steel_beam": 30
+          },
+          "name": "Structure"
+        },
+        {
+          "labor_hours": 60,
+          "materials": {
+            "fired_brick": 45,
+            "glass_pane": 15
+          },
+          "name": "Finish"
+        }
+      ],
+      "old_site_m": [
+        16,
+        13
+      ],
+      "prior_full_compiler": {
+        "definition": true,
+        "effects": [],
+        "status": "reference_only",
+        "unwitnessed_material_routes": []
+      },
+      "r0_ground_envelope_m": [
+        33.0,
+        25.0
+      ],
+      "source_qa": "assets/qa/knowledge_archives_090_manifest.json"
+    },
+    "BLD-000900": {
+      "accepted_for_runtime": false,
+      "blockers": [
+        "authored_geometry_exceeds_historical_reservation",
+        "no_field_specific_archive_preservation_or_staff_records_owner"
+      ],
+      "current_compact_reference_only": true,
+      "existing_notice_owner_matches": false,
+      "id": "BLD-000900",
+      "lod_triangles": {
+        "R0": 466,
+        "R1": 340,
+        "R2": 146
+      },
+      "minimum_tiles": [
+        33,
+        25
+      ],
+      "name": "Computing Knowledge Archive",
+      "old_era": "Modern",
+      "old_gate": "family_8_industry",
+      "old_paid_stages": [
+        {
+          "labor_hours": 45,
+          "materials": {
+            "concrete_mix": 60
+          },
+          "name": "Footings"
+        },
+        {
+          "labor_hours": 195,
+          "materials": {
+            "structural_steel_beam": 30
+          },
+          "name": "Structure"
+        },
+        {
+          "labor_hours": 60,
+          "materials": {
+            "fired_brick": 45,
+            "glass_pane": 15
+          },
+          "name": "Finish"
+        }
+      ],
+      "old_site_m": [
+        16,
+        13
+      ],
+      "prior_full_compiler": {
+        "definition": true,
+        "effects": [],
+        "status": "reference_only",
+        "unwitnessed_material_routes": []
+      },
+      "r0_ground_envelope_m": [
+        33.0,
+        25.0
+      ],
+      "source_qa": "assets/qa/knowledge_archives_090_manifest.json"
+    },
+    "BLD-006851": {
+      "accepted_for_runtime": false,
+      "blockers": [
+        "authored_geometry_exceeds_historical_reservation",
+        "existing_catalog_fingerprint_and_placed_record_reservations_must_not_be_edited",
+        "exact_authored_pack_and_future_placement_validation_not_completed"
+      ],
+      "current_compact_reference_only": true,
+      "existing_notice_owner_matches": false,
+      "genuine_reusable_owner": "city_citizen_survival.population_planning_report(day): completed-day read-only bounded statistics; no civil record writes",
+      "id": "BLD-006851",
+      "lod_bounds": {
+        "R0": [
+          [
+            -5.15,
+            5.15
+          ],
+          [
+            0.0,
+            5.1
+          ],
+          [
+            -4.4,
+            4.4
+          ]
+        ],
+        "R1": [
+          [
+            -5.15,
+            5.15
+          ],
+          [
+            0.0,
+            5.1
+          ],
+          [
+            -4.4,
+            4.4
+          ]
+        ],
+        "R2": [
+          [
+            -5.15,
+            5.15
+          ],
+          [
+            0.0,
+            5.1
+          ],
+          [
+            -4.4,
+            4.4
+          ]
+        ]
+      },
+      "lod_triangles": {
+        "R0": 696,
+        "R1": 312,
+        "R2": 204
+      },
+      "minimum_tiles": [
+        11,
+        9
+      ],
+      "name": "Census and civil registry exterior",
+      "nominal_design_m": [
+        10.1,
+        8.6
+      ],
+      "old_era": "Neolithic",
+      "old_gate": "family_1_industry",
+      "old_paid_stages": [
+        {
+          "labor_hours": 18,
+          "materials": {
+            "cobble": 18
+          },
+          "name": "Footings"
+        },
+        {
+          "labor_hours": 36,
+          "materials": {
+            "oak_log": 12
+          },
+          "name": "Structure"
+        },
+        {
+          "labor_hours": 24,
+          "materials": {
+            "alluvial_clay": 6,
+            "common_reed_thatch": 12
+          },
+          "name": "Finish"
+        }
+      ],
+      "old_site_m": [
+        10,
+        8
+      ],
+      "prior_full_compiler": {
+        "definition": true,
+        "effects": [],
+        "status": "reference_only",
+        "unwitnessed_material_routes": []
+      },
+      "r0_ground_envelope_m": [
+        10.3,
+        8.8
+      ],
+      "source_qa": "assets/qa/legacy_exterior_buildings_003_geometry.json"
+    }
+  },
+  "schema": 1,
+  "scope": "Reconstructed read-only AG-A03 acceptance triage after cloud loss. Original historical runtime facts/adjacent test counters recovered from prior actual tool outputs; source QA files and current compact ledger freshly verified. No runtime/geometry/asset change and no duplicate Godot test execution.",
+  "source_sha256": {
+    "knowledge_archives_090_manifest.json": "7a8814e558804851ec21c45800a5a202ebd96a50dbd539866813e628e6b392e1",
+    "legacy_exterior_buildings_003_geometry.json": "f24f80e993e62861901bec1535043abad9e82c88f1c02ae8798606b4b866a959",
+    "legacy_exterior_buildings_003_manifest.json": "05410057379456bf7ecadbb0500d7b5a9a40912efb9cd87c9bb27107a15bbe8d"
+  }
+}

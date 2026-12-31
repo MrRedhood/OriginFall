@@ -123,7 +123,8 @@ static func building(d:Dictionary,catalog,owner=null)->Dictionary:
 		elif id==Power.HUB:effects.append("commissioned_transformer_feeder")
 		elif id==Power.LOAD:effects.append("commissioned_sawmill_power")
 	if MaterialTrade.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("finite_player_material_trade")
-	if NoticeBoard.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("civic_information")
+	if NoticeBoard.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("civic_population_information" if NoticeBoard.Census.has(id) else "civic_information")
+	if RawWater.timber_supported(owner,d):effects.append("raw_water_storage")
 	if ExtraHousing.aux_matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("housing")
 	if Storage.aux_matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():
 		effects.append("owned_storage")

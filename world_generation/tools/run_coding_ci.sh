@@ -66,6 +66,8 @@ run colony-catalog 180 "COLONY_BUILD_QA" --script res://game/tests/verify_colony
 run ag-batch1-acceptance 360 "AG_BATCH1_ACCEPTANCE_QA" --script res://game/tests/verify_ag_batch1_acceptance.gd
 run build-card-truth 360 "BUILD_CARD_TRUTH_QA checks=66 failures=0" --script res://game/tests/verify_build_card_truth.gd
 run aux-asset-guide 360 "AUX_ASSET_GUIDE_QA checks=99 failures=0" --script res://game/tests/verify_aux_asset_guide.gd
+run census-office 360 "CENSUS_OFFICE_QA" --script res://game/tests/verify_census_office.gd
+run timber-raw-tank 360 "TIMBER_RAW_TANK_QA" --script res://game/tests/verify_timber_raw_water_tank.gd
 run regional-chart 120 "REGIONAL_CHART_QA" --script res://game/tests/verify_regional_chart.gd
 run nearest-geography 300 "NEAREST_GEOGRAPHY_QA" --script res://game/tests/verify_nearest_geography.gd
 run starter-craft 360 'STARTER_CRAFT_QA' --script res://game/tests/verify_starter_craft_routes.gd

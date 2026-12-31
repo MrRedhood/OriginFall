@@ -45,6 +45,17 @@ ADDITIONAL_ORIGINAL_OPERATIONAL_PACKS = [
     {"repo_path": "assets/runtime/buildings/priority/Priority_Resilience_008.glb", "target": "game/building_assets/Priority_Resilience_008.glb",
      "sha256": "c3ee9e6fdc0e413c0364a3ad2864d8703d0e11890abaf0e931e6dcc9f97a74ad", "expected_bytes": 473808},
 ]
+# The exact existing census source pack is developer-only; compact V1
+# contains neither the site alias nor this extra original source payload.
+V2_CENSUS_PACK = {"repo_path": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_003.glb",
+                  "target": "game/building_assets/Legacy_Exterior_Buildings_003.glb",
+                  "sha256": "8548c8ccbb7539518b4ba718df6a1646f0f03188e2b4208d7be62d3874db9cdd",
+                  "expected_bytes": 1810088}
+# Exact legacy/developer-only timber tank pack. Not part of V1 roster.
+V2_TIMBER_TANK_PACK = {"repo_path": "assets/runtime/water/Water_Sources_Storage_001.glb",
+                       "target": "game/building_assets/Water_Sources_Storage_001.glb",
+                       "sha256": "bea3134c9f4c4a7d22dd2535d58e884fc5e44cee206520818e22a8f67ab95d08",
+                       "expected_bytes": 896728}
 MAX_TERRAIN_DETAIL_BYTES = 192 * 1024
 TERRAIN_DETAIL_PATH = Path("game/assets/terrain_detail.png")
 DATA_ROOT_FILES = {
@@ -251,8 +262,9 @@ def manifest_assets(project, content_tier="legacy"):
         WINNOWING_YARD_PACK["sha256"], WINNOWING_YARD_PACK["expected_bytes"])
     add(STARTER_MARKET_PACK["repo_path"], STARTER_MARKET_PACK["target"],
         STARTER_MARKET_PACK["sha256"], STARTER_MARKET_PACK["expected_bytes"])
-    for pack in ADDITIONAL_ORIGINAL_OPERATIONAL_PACKS:
+    for pack in ADDITIONAL_ORIGINAL_OPERATIONAL_PACKS + [V2_TIMBER_TANK_PACK]:
         add(pack["repo_path"], pack["target"], pack["sha256"], pack["expected_bytes"])
+    add(V2_CENSUS_PACK["repo_path"], V2_CENSUS_PACK["target"], V2_CENSUS_PACK["sha256"], V2_CENSUS_PACK["expected_bytes"])
     # Independent worlds use just the six adult human R1 rigs. The
     # integrated stage can reuse the identical hash-checked files.
     registry = read_json(project / "game/data/citizen_visual_registry.json")
@@ -509,7 +521,7 @@ def main():
     # bounded allowance. Compact V1 always counts every byte against 360 MiB.
     legacy_operational_extra = 0
     if args.content_tier == "legacy":
-        pinned = {row["target"]:row for row in ADDITIONAL_ORIGINAL_OPERATIONAL_PACKS}
+        pinned = {row["target"]:row for row in ADDITIONAL_ORIGINAL_OPERATIONAL_PACKS + [V2_CENSUS_PACK,V2_TIMBER_TANK_PACK]}
         for row in assets:
             old = pinned.get(row["target"])
             if old is None:

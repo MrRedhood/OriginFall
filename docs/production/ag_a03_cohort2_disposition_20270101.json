@@ -1,0 +1,3898 @@
+{
+  "schema": 1,
+  "task_id": "AG-A03",
+  "source_proposal_manifest_sha256": "7b052a9f6f7680997a3d515b64a6ef12251b9cd557b905549b1154e9aafa95bf",
+  "source_proposals_sha256": "47b458e9a144000e0f8f2b426397f677f991f7c99b6aac36bfb906ca7bdd54dc",
+  "compiler_report_sha256": "f89ae4510d220bee28af31cfccef29059844796718e57e41629dc9c90444e2d7",
+  "source_chain_witness_count": 634,
+  "construction_fingerprint": "2ed51e1f15e376a312cb6328a7f99b2a2be48b35de5ca7b67ab8819cab67f22d",
+  "prior_reviewed_count": 38,
+  "new_candidate_count": 83,
+  "actual_new_live_plans": 0,
+  "disposition_counts": {
+    "blocked": 72,
+    "deferred_civic_review": 11
+  },
+  "dispositions": [
+    {
+      "id": "BLD-000788",
+      "name": "Air Cargo Freight Storage Hub",
+      "status": "blocked",
+      "blocker": "Air cargo has no actual aircraft/airport dispatch. Existing BLD-000751/761 haul owner uses only VEH-000002/004 human-powered dry carriage.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Industrial",
+        "historical_gate": "family_7_storage",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "limestone": 24
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 72,
+            "materials": {
+              "structural_steel_beam": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "fired_brick": 18,
+              "glass_pane": 6
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Actual paid aircraft, airport dispatch, travel and finite cargo owner."
+    },
+    {
+      "id": "BLD-000789",
+      "name": "Pipeline Freight Storage Hub",
+      "status": "blocked",
+      "blocker": "Pipeline freight needs a conserved pipe cargo medium, not a dry inventory hub.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Modern",
+        "historical_gate": "family_8_storage",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "concrete_mix": 24
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 78,
+            "materials": {
+              "structural_steel_beam": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "fired_brick": 18,
+              "glass_pane": 6
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Verified pipe network, route transfer and stock/flow conservation."
+    },
+    {
+      "id": "BLD-000790",
+      "name": "Orbital Cargo Freight Storage Hub",
+      "status": "blocked",
+      "blocker": "Orbital freight has no actual launch, space route or cargo transfer owner.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Space Age",
+        "historical_gate": "family_9_storage",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "concrete_mix": 24
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 84,
+            "materials": {
+              "structural_steel_beam": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "fired_brick": 18,
+              "glass_pane": 6
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Actual launch/orbit route and finite carrier cargo authority."
+    },
+    {
+      "id": "BLD-000856",
+      "name": "Metallurgy Teaching Shelter",
+      "status": "blocked",
+      "blocker": "Teaching shelter needs exact grade/attendance/mentor and measured geometry; active CityPracticalSchool IDs 853–855,873–875,883–885 support only agronomy/carpentry/masonry. Not housing.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Iron Age",
+        "historical_gate": "family_4_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "cobble": 45
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 135,
+            "materials": {
+              "oak_log": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "alluvial_clay": 15,
+              "common_reed_thatch": 30
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Actual exact subject education/mentor authority, original measured footprint and research."
+    },
+    {
+      "id": "BLD-000857",
+      "name": "Navigation Teaching Shelter",
+      "status": "blocked",
+      "blocker": "Teaching shelter needs exact grade/attendance/mentor and measured geometry; active CityPracticalSchool IDs 853–855,873–875,883–885 support only agronomy/carpentry/masonry. Not housing.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Classical",
+        "historical_gate": "family_5_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "limestone": 60
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 150,
+            "materials": {
+              "oak_log": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "fired_brick": 60,
+              "lime_mortar": 15
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Actual exact subject education/mentor authority, original measured footprint and research."
+    },
+    {
+      "id": "BLD-000858",
+      "name": "Medicine Teaching Shelter",
+      "status": "blocked",
+      "blocker": "Teaching shelter needs exact grade/attendance/mentor and measured geometry; active CityPracticalSchool IDs 853–855,873–875,883–885 support only agronomy/carpentry/masonry. Not housing.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Classical",
+        "historical_gate": "family_5_medicine",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "limestone": 60
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 150,
+            "materials": {
+              "oak_log": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "fired_brick": 60,
+              "lime_mortar": 15
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Actual exact subject education/mentor authority, original measured footprint and research."
+    },
+    {
+      "id": "BLD-000859",
+      "name": "Engineering Teaching Shelter",
+      "status": "blocked",
+      "blocker": "Teaching shelter needs exact grade/attendance/mentor and measured geometry; active CityPracticalSchool IDs 853–855,873–875,883–885 support only agronomy/carpentry/masonry. Not housing.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Industrial",
+        "historical_gate": "family_7_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "limestone": 60
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 180,
+            "materials": {
+              "structural_steel_beam": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "fired_brick": 45,
+              "glass_pane": 15
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Actual exact subject education/mentor authority, original measured footprint and research."
+    },
+    {
+      "id": "BLD-000860",
+      "name": "Computing Teaching Shelter",
+      "status": "blocked",
+      "blocker": "Teaching shelter needs exact grade/attendance/mentor and measured geometry; active CityPracticalSchool IDs 853–855,873–875,883–885 support only agronomy/carpentry/masonry. Not housing.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Modern",
+        "historical_gate": "family_8_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "concrete_mix": 60
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 195,
+            "materials": {
+              "structural_steel_beam": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "fired_brick": 45,
+              "glass_pane": 15
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Actual exact subject education/mentor authority, original measured footprint and research."
+    },
+    {
+      "id": "BLD-000891",
+      "name": "Literacy Knowledge Archive",
+      "status": "deferred_civic_review",
+      "blocker": "Subject knowledge archive needs actual specialized record/education semantics; generic notice board does not grant subject credentials/research.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Industrial",
+        "historical_gate": "family_7_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "limestone": 60
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 180,
+            "materials": {
+              "structural_steel_beam": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "fired_brick": 45,
+              "glass_pane": 15
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "civic_info_records",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Separate civic owner assessment of exact archive records and access; no generic substitution."
+    },
+    {
+      "id": "BLD-000892",
+      "name": "Numeracy Knowledge Archive",
+      "status": "deferred_civic_review",
+      "blocker": "Subject knowledge archive needs actual specialized record/education semantics; generic notice board does not grant subject credentials/research.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Industrial",
+        "historical_gate": "family_7_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "limestone": 60
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 180,
+            "materials": {
+              "structural_steel_beam": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "fired_brick": 45,
+              "glass_pane": 15
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "civic_info_records",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Separate civic owner assessment of exact archive records and access; no generic substitution."
+    },
+    {
+      "id": "BLD-000893",
+      "name": "Agronomy Knowledge Archive",
+      "status": "deferred_civic_review",
+      "blocker": "Subject knowledge archive needs actual specialized record/education semantics; generic notice board does not grant subject credentials/research.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Industrial",
+        "historical_gate": "family_7_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "limestone": 60
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 180,
+            "materials": {
+              "structural_steel_beam": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "fired_brick": 45,
+              "glass_pane": 15
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "civic_info_records",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Separate civic owner assessment of exact archive records and access; no generic substitution."
+    },
+    {
+      "id": "BLD-000894",
+      "name": "Carpentry Knowledge Archive",
+      "status": "deferred_civic_review",
+      "blocker": "Subject knowledge archive needs actual specialized record/education semantics; generic notice board does not grant subject credentials/research.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Industrial",
+        "historical_gate": "family_7_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "limestone": 60
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 180,
+            "materials": {
+              "structural_steel_beam": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "fired_brick": 45,
+              "glass_pane": 15
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "civic_info_records",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Separate civic owner assessment of exact archive records and access; no generic substitution."
+    },
+    {
+      "id": "BLD-000895",
+      "name": "Masonry Knowledge Archive",
+      "status": "deferred_civic_review",
+      "blocker": "Subject knowledge archive needs actual specialized record/education semantics; generic notice board does not grant subject credentials/research.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Industrial",
+        "historical_gate": "family_7_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "limestone": 60
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 180,
+            "materials": {
+              "structural_steel_beam": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "fired_brick": 45,
+              "glass_pane": 15
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "civic_info_records",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Separate civic owner assessment of exact archive records and access; no generic substitution."
+    },
+    {
+      "id": "BLD-000896",
+      "name": "Metallurgy Knowledge Archive",
+      "status": "deferred_civic_review",
+      "blocker": "Subject knowledge archive needs actual specialized record/education semantics; generic notice board does not grant subject credentials/research.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Industrial",
+        "historical_gate": "family_7_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "limestone": 60
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 180,
+            "materials": {
+              "structural_steel_beam": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "fired_brick": 45,
+              "glass_pane": 15
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "civic_info_records",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Separate civic owner assessment of exact archive records and access; no generic substitution."
+    },
+    {
+      "id": "BLD-000897",
+      "name": "Navigation Knowledge Archive",
+      "status": "deferred_civic_review",
+      "blocker": "Subject knowledge archive needs actual specialized record/education semantics; generic notice board does not grant subject credentials/research.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Industrial",
+        "historical_gate": "family_7_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "limestone": 60
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 180,
+            "materials": {
+              "structural_steel_beam": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "fired_brick": 45,
+              "glass_pane": 15
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "civic_info_records",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Separate civic owner assessment of exact archive records and access; no generic substitution."
+    },
+    {
+      "id": "BLD-000898",
+      "name": "Medicine Knowledge Archive",
+      "status": "deferred_civic_review",
+      "blocker": "Subject knowledge archive needs actual specialized record/education semantics; generic notice board does not grant subject credentials/research.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Industrial",
+        "historical_gate": "family_7_medicine",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "limestone": 60
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 180,
+            "materials": {
+              "structural_steel_beam": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "fired_brick": 45,
+              "glass_pane": 15
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "civic_info_records",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Separate civic owner assessment of exact archive records and access; no generic substitution."
+    },
+    {
+      "id": "BLD-000899",
+      "name": "Engineering Knowledge Archive",
+      "status": "deferred_civic_review",
+      "blocker": "Subject knowledge archive needs actual specialized record/education semantics; generic notice board does not grant subject credentials/research.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Industrial",
+        "historical_gate": "family_7_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "limestone": 60
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 180,
+            "materials": {
+              "structural_steel_beam": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "fired_brick": 45,
+              "glass_pane": 15
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "civic_info_records",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Separate civic owner assessment of exact archive records and access; no generic substitution."
+    },
+    {
+      "id": "BLD-000900",
+      "name": "Computing Knowledge Archive",
+      "status": "deferred_civic_review",
+      "blocker": "Subject knowledge archive needs actual specialized record/education semantics; generic notice board does not grant subject credentials/research.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Modern",
+        "historical_gate": "family_8_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "concrete_mix": 60
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 195,
+            "materials": {
+              "structural_steel_beam": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "fired_brick": 45,
+              "glass_pane": 15
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "civic_info_records",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Separate civic owner assessment of exact archive records and access; no generic substitution."
+    },
+    {
+      "id": "BLD-001441",
+      "name": "Braided River River Trading House",
+      "status": "blocked",
+      "blocker": "River trading house is specialized trade route, not dwellings. Current dry regional transfer/finite merchant is not navigable river trade.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Paid actual river cargo/trade route and dry-bank/terrain access."
+    },
+    {
+      "id": "BLD-001442",
+      "name": "Meandering River River Trading House",
+      "status": "blocked",
+      "blocker": "River trading house is specialized trade route, not dwellings. Current dry regional transfer/finite merchant is not navigable river trade.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Paid actual river cargo/trade route and dry-bank/terrain access."
+    },
+    {
+      "id": "BLD-001443",
+      "name": "Tropical Delta River Trading House",
+      "status": "blocked",
+      "blocker": "River trading house is specialized trade route, not dwellings. Current dry regional transfer/finite merchant is not navigable river trade.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Paid actual river cargo/trade route and dry-bank/terrain access."
+    },
+    {
+      "id": "BLD-001444",
+      "name": "Temperate Delta River Trading House",
+      "status": "blocked",
+      "blocker": "River trading house is specialized trade route, not dwellings. Current dry regional transfer/finite merchant is not navigable river trade.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Paid actual river cargo/trade route and dry-bank/terrain access."
+    },
+    {
+      "id": "BLD-001445",
+      "name": "Seasonal Floodplain River Trading House",
+      "status": "blocked",
+      "blocker": "River trading house is specialized trade route, not dwellings. Current dry regional transfer/finite merchant is not navigable river trade.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Paid actual river cargo/trade route and dry-bank/terrain access."
+    },
+    {
+      "id": "BLD-001446",
+      "name": "High Sediment River River Trading House",
+      "status": "blocked",
+      "blocker": "River trading house is specialized trade route, not dwellings. Current dry regional transfer/finite merchant is not navigable river trade.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Paid actual river cargo/trade route and dry-bank/terrain access."
+    },
+    {
+      "id": "BLD-001447",
+      "name": "Cold River River Trading House",
+      "status": "blocked",
+      "blocker": "River trading house is specialized trade route, not dwellings. Current dry regional transfer/finite merchant is not navigable river trade.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Paid actual river cargo/trade route and dry-bank/terrain access."
+    },
+    {
+      "id": "BLD-001448",
+      "name": "Reed-Fringed Bank River Trading House",
+      "status": "blocked",
+      "blocker": "River trading house is specialized trade route, not dwellings. Current dry regional transfer/finite merchant is not navigable river trade.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Paid actual river cargo/trade route and dry-bank/terrain access."
+    },
+    {
+      "id": "BLD-001450",
+      "name": "Mountain River River Trading House",
+      "status": "blocked",
+      "blocker": "River trading house is specialized trade route, not dwellings. Current dry regional transfer/finite merchant is not navigable river trade.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Paid actual river cargo/trade route and dry-bank/terrain access."
+    },
+    {
+      "id": "BLD-001662",
+      "name": "Grassland Seeds Plant Sorting Shelter",
+      "status": "blocked",
+      "blocker": "Plant sorting shelter is processor, not residence. Generic dwelling gives no actual sorting, seed/harvest stock or output.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Exact finite input/output sort recipe, labor/site owner and no free stock."
+    },
+    {
+      "id": "BLD-001664",
+      "name": "Desert Succulents Plant Sorting Shelter",
+      "status": "blocked",
+      "blocker": "Plant sorting shelter is processor, not residence. Generic dwelling gives no actual sorting, seed/harvest stock or output.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Exact finite input/output sort recipe, labor/site owner and no free stock."
+    },
+    {
+      "id": "BLD-001665",
+      "name": "Mountain Herbs Plant Sorting Shelter",
+      "status": "blocked",
+      "blocker": "Plant sorting shelter is processor, not residence. Generic dwelling gives no actual sorting, seed/harvest stock or output.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Exact finite input/output sort recipe, labor/site owner and no free stock."
+    },
+    {
+      "id": "BLD-001667",
+      "name": "Coastal Halophytes Plant Sorting Shelter",
+      "status": "blocked",
+      "blocker": "Plant sorting shelter is processor, not residence. Generic dwelling gives no actual sorting, seed/harvest stock or output.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Exact finite input/output sort recipe, labor/site owner and no free stock."
+    },
+    {
+      "id": "BLD-001668",
+      "name": "Savanna Tubers Plant Sorting Shelter",
+      "status": "blocked",
+      "blocker": "Plant sorting shelter is processor, not residence. Generic dwelling gives no actual sorting, seed/harvest stock or output.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Exact finite input/output sort recipe, labor/site owner and no free stock."
+    },
+    {
+      "id": "BLD-001669",
+      "name": "Tundra Berries Plant Sorting Shelter",
+      "status": "blocked",
+      "blocker": "Plant sorting shelter is processor, not residence. Generic dwelling gives no actual sorting, seed/harvest stock or output.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Exact finite input/output sort recipe, labor/site owner and no free stock."
+    },
+    {
+      "id": "BLD-001670",
+      "name": "Riverbank Medicinals Plant Sorting Shelter",
+      "status": "blocked",
+      "blocker": "Plant sorting shelter is processor, not residence. Generic dwelling gives no actual sorting, seed/harvest stock or output.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Exact finite input/output sort recipe, labor/site owner and no free stock."
+    },
+    {
+      "id": "BLD-001697",
+      "name": "Coastal Halophytes Botanical Resource Depot",
+      "status": "blocked",
+      "blocker": "No exact authored coastal-halophyte stock mapping; ordinary witnessed purslane does not prove coastal halophyte identity.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "cobble": 45
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 90,
+            "materials": {
+              "oak_log": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "alluvial_clay": 15,
+              "common_reed_thatch": 30
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {
+          "salicornia": "absent",
+          "samphire": "absent",
+          "saltwort": "absent",
+          "sea_purslane": "absent",
+          "purslane": "witnessed"
+        }
+      },
+      "next_requirement": "Exact living/collection stock identity, actual permitted materials and bounded botanical depot custody."
+    },
+    {
+      "id": "BLD-001821",
+      "name": "Edible Seaweed Intertidal Storage Shed",
+      "status": "blocked",
+      "blocker": "No witnessed exact edible seaweed; marine collection authority missing. Original authored R0 width/depth exceeds reserved compact 5×4; no authored-scale placement.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_storage",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          5,
+          4
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 3,
+            "materials": {
+              "cobble": 3
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 6,
+            "materials": {
+              "oak_log": 2
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 4,
+            "materials": {
+              "alluvial_clay": 1,
+              "common_reed_thatch": 2
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {
+          "nori_seaweed": "unwitnessed",
+          "dulse_seaweed": "unwitnessed",
+          "sea_lettuce": "unwitnessed",
+          "sea_lettuce_frond": "unwitnessed",
+          "wakame_blade": "unwitnessed"
+        },
+        "authored_R0_width_depth_m": [
+          7.87,
+          7.915
+        ],
+        "original_visual_pack": "assets/runtime/buildings/Intertidal_Storage_Shed_183.glb",
+        "original_visual_git_blob": "6fa4f3d4227a823940212aabb8f87899629da841",
+        "source_manifest_git_blob": "7524a7129f2e7393aa7a4829cd97a0417116e5f5"
+      },
+      "next_requirement": "Actual finite species-specific marine harvest source. Preserve historical compact proxy; require explicit footprint migration before authored-scale placement."
+    },
+    {
+      "id": "BLD-001822",
+      "name": "Kelp Intertidal Storage Shed",
+      "status": "blocked",
+      "blocker": "No witnessed kelp/frond source; drying recipes do not establish upstream raw frond ownership. Original authored R0 width/depth exceeds reserved compact 5×4; no authored-scale placement.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_storage",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          5,
+          4
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 3,
+            "materials": {
+              "cobble": 3
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 6,
+            "materials": {
+              "oak_log": 2
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 4,
+            "materials": {
+              "alluvial_clay": 1,
+              "common_reed_thatch": 2
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {
+          "kelp": "unwitnessed",
+          "giant_kelp_frond": "unwitnessed",
+          "sugar_kelp_frond": "unwitnessed",
+          "giant_kelp_meal": "unwitnessed",
+          "sugar_kelp_meal": "unwitnessed"
+        },
+        "authored_R0_width_depth_m": [
+          7.78,
+          7.415
+        ],
+        "original_visual_pack": "assets/runtime/buildings/Intertidal_Storage_Shed_183.glb",
+        "original_visual_git_blob": "6fa4f3d4227a823940212aabb8f87899629da841",
+        "source_manifest_git_blob": "7524a7129f2e7393aa7a4829cd97a0417116e5f5"
+      },
+      "next_requirement": "Actual finite kelp lifecycle and harvest, then exact custody. Preserve historical compact proxy; require explicit footprint migration before authored-scale placement."
+    },
+    {
+      "id": "BLD-001823",
+      "name": "Mussels Intertidal Storage Shed",
+      "status": "blocked",
+      "blocker": "No witnessed marine mussel meat/shell stock. Original authored R0 width/depth exceeds reserved compact 5×4; no authored-scale placement.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_storage",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          5,
+          4
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 3,
+            "materials": {
+              "cobble": 3
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 6,
+            "materials": {
+              "oak_log": 2
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 4,
+            "materials": {
+              "alluvial_clay": 1,
+              "common_reed_thatch": 2
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {
+          "mussel": "unwitnessed",
+          "blue_mussel_meat": "unwitnessed",
+          "blue_mussel_shell": "unwitnessed",
+          "mediterranean_mussel_meat": "unwitnessed",
+          "mediterranean_mussel_shell": "unwitnessed"
+        },
+        "authored_R0_width_depth_m": [
+          8.44,
+          8.225
+        ],
+        "original_visual_pack": "assets/runtime/buildings/Intertidal_Storage_Shed_183.glb",
+        "original_visual_git_blob": "6fa4f3d4227a823940212aabb8f87899629da841",
+        "source_manifest_git_blob": "7524a7129f2e7393aa7a4829cd97a0417116e5f5"
+      },
+      "next_requirement": "Finite exact aquatic species source and collection authority. Preserve historical compact proxy; require explicit footprint migration before authored-scale placement."
+    },
+    {
+      "id": "BLD-001825",
+      "name": "Clams Intertidal Storage Shed",
+      "status": "blocked",
+      "blocker": "No witnessed marine clam meat/shell stock. Original authored R0 width/depth exceeds reserved compact 5×4; no authored-scale placement.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_storage",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          5,
+          4
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 3,
+            "materials": {
+              "cobble": 3
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 6,
+            "materials": {
+              "oak_log": 2
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 4,
+            "materials": {
+              "alluvial_clay": 1,
+              "common_reed_thatch": 2
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {
+          "clam": "unwitnessed",
+          "hard_clam_meat": "unwitnessed",
+          "hard_clam_shell": "unwitnessed",
+          "manila_clam_meat": "unwitnessed",
+          "manila_clam_shell": "unwitnessed"
+        },
+        "authored_R0_width_depth_m": [
+          7.64,
+          7.655
+        ],
+        "original_visual_pack": "assets/runtime/buildings/Intertidal_Storage_Shed_183.glb",
+        "original_visual_git_blob": "6fa4f3d4227a823940212aabb8f87899629da841",
+        "source_manifest_git_blob": "7524a7129f2e7393aa7a4829cd97a0417116e5f5"
+      },
+      "next_requirement": "Finite exact aquatic species source and collection authority. Preserve historical compact proxy; require explicit footprint migration before authored-scale placement."
+    },
+    {
+      "id": "BLD-001827",
+      "name": "Sea Salt Intertidal Storage Shed",
+      "status": "blocked",
+      "blocker": "No exact salt or sea_salt stock ID and no saltern/evaporation owner; no basalt alias. Original authored R0 width/depth exceeds reserved compact 5×4; no authored-scale placement.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_storage",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          5,
+          4
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 3,
+            "materials": {
+              "cobble": 3
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 6,
+            "materials": {
+              "oak_log": 2
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 4,
+            "materials": {
+              "alluvial_clay": 1,
+              "common_reed_thatch": 2
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {
+          "salt": "absent",
+          "sea_salt": "absent"
+        },
+        "authored_R0_width_depth_m": [
+          7.98,
+          8.095
+        ],
+        "original_visual_pack": "assets/runtime/buildings/Intertidal_Storage_Shed_183.glb",
+        "original_visual_git_blob": "6fa4f3d4227a823940212aabb8f87899629da841",
+        "source_manifest_git_blob": "7524a7129f2e7393aa7a4829cd97a0417116e5f5"
+      },
+      "next_requirement": "Define canonical sea salt and prove actual conserved source/production. Preserve historical compact proxy; require explicit footprint migration before authored-scale placement."
+    },
+    {
+      "id": "BLD-001828",
+      "name": "Driftwood Intertidal Storage Shed",
+      "status": "blocked",
+      "blocker": "No coastal driftwood identity; river_driftwood unwitnessed. Ordinary branch/log stock is not exact driftwood. Original authored R0 width/depth exceeds reserved compact 5×4; no authored-scale placement.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_storage",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          5,
+          4
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 3,
+            "materials": {
+              "cobble": 3
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 6,
+            "materials": {
+              "oak_log": 2
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 4,
+            "materials": {
+              "alluvial_clay": 1,
+              "common_reed_thatch": 2
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {
+          "driftwood": "absent",
+          "river_driftwood": "unwitnessed"
+        },
+        "authored_R0_width_depth_m": [
+          8.26,
+          8.205
+        ],
+        "original_visual_pack": "assets/runtime/buildings/Intertidal_Storage_Shed_183.glb",
+        "original_visual_git_blob": "6fa4f3d4227a823940212aabb8f87899629da841",
+        "source_manifest_git_blob": "7524a7129f2e7393aa7a4829cd97a0417116e5f5"
+      },
+      "next_requirement": "Finite source-specific driftwood collection, then custody. Preserve historical compact proxy; require explicit footprint migration before authored-scale placement."
+    },
+    {
+      "id": "BLD-001830",
+      "name": "Marine Shells Intertidal Storage Shed",
+      "status": "blocked",
+      "blocker": "No witnessed exact marine shell stock; unrelated calcium substitute is not valid. Original authored R0 width/depth exceeds reserved compact 5×4; no authored-scale placement.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_storage",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          5,
+          4
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 3,
+            "materials": {
+              "cobble": 3
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 6,
+            "materials": {
+              "oak_log": 2
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 4,
+            "materials": {
+              "alluvial_clay": 1,
+              "common_reed_thatch": 2
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {
+          "marine_shells": "absent",
+          "seashell": "absent",
+          "blue_mussel_shell": "unwitnessed",
+          "hard_clam_shell": "unwitnessed",
+          "pacific_oyster_shell": "unwitnessed",
+          "king_scallop_shell": "unwitnessed"
+        },
+        "authored_R0_width_depth_m": [
+          7.522,
+          7.725
+        ],
+        "original_visual_pack": "assets/runtime/buildings/Intertidal_Storage_Shed_183.glb",
+        "original_visual_git_blob": "6fa4f3d4227a823940212aabb8f87899629da841",
+        "source_manifest_git_blob": "7524a7129f2e7393aa7a4829cd97a0417116e5f5"
+      },
+      "next_requirement": "Finite identified marine shell source and collection owner. Preserve historical compact proxy; require explicit footprint migration before authored-scale placement."
+    },
+    {
+      "id": "BLD-005826",
+      "name": "Industrial textile dye house",
+      "status": "blocked",
+      "blocker": "Dye-house processing worksite, not residence. Generic historical shell lacks exact dyeing station/recipe authority.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Industrial",
+        "historical_gate": "family_7_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "limestone": 24
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 72,
+            "materials": {
+              "structural_steel_beam": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "fired_brick": 18,
+              "glass_pane": 6
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Actual paid dyeing process, suitable material/era gate, no household mapping."
+    },
+    {
+      "id": "BLD-005886",
+      "name": "Animal-powered grain mill shelter",
+      "status": "blocked",
+      "blocker": "Animal-powered grain mill shelter is processing, not residence; no traction owner.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_food",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Exact crop processing and animal traction/work assignments."
+    },
+    {
+      "id": "BLD-005966",
+      "name": "Cheese aging cellars exterior",
+      "status": "blocked",
+      "blocker": "Cheese unwitnessed; aging/time/temperature processing not equivalent to generic dry stock storage.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {
+          "cheese": "unwitnessed"
+        }
+      },
+      "next_requirement": "Actual cheese production source and finite aging owner."
+    },
+    {
+      "id": "BLD-006196",
+      "name": "Coastal desalination house",
+      "status": "blocked",
+      "blocker": "Desalination house is not residence; no potable or desalinated water source.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {
+          "desalinated_water": "unwitnessed",
+          "potable_water": "unwitnessed"
+        }
+      },
+      "next_requirement": "Conserved desalination process, output quality and service authority."
+    },
+    {
+      "id": "BLD-006516",
+      "name": "Electronic scrap recovery depot",
+      "status": "blocked",
+      "blocker": "No exact electronic scrap/waste source or material recovery owner.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "cobble": 45
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 90,
+            "materials": {
+              "oak_log": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "alluvial_clay": 15,
+              "common_reed_thatch": 30
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {
+          "electronic_scrap": "absent",
+          "scrap_electronics": "absent",
+          "e_waste": "absent",
+          "copper_wire": "unwitnessed"
+        }
+      },
+      "next_requirement": "Finite waste stream and validated electronics recovery recipe."
+    },
+    {
+      "id": "BLD-006586",
+      "name": "Flywheel energy storage hall exterior",
+      "status": "blocked",
+      "blocker": "Flywheel stores rotating energy, not inventory; current commissioned feeder lacks flywheel charge/discharge.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Modern",
+        "historical_gate": "family_8_storage",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "concrete_mix": 24
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 78,
+            "materials": {
+              "structural_steel_beam": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "fired_brick": 18,
+              "glass_pane": 6
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Bounded energy reserve owner with power receipts/charge/loss."
+    },
+    {
+      "id": "BLD-006591",
+      "name": "Thermal energy storage exterior",
+      "status": "blocked",
+      "blocker": "Thermal storage requires heat conservation/loss/dispatch, not dry charcoal or firewood custody.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Modern",
+        "historical_gate": "family_8_storage",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "concrete_mix": 24
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 78,
+            "materials": {
+              "structural_steel_beam": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "fired_brick": 18,
+              "glass_pane": 6
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Actual finite thermal energy owner and operational heat network."
+    },
+    {
+      "id": "BLD-006851",
+      "name": "Census and civil registry exterior",
+      "status": "deferred_civic_review",
+      "blocker": "Assigned to another civic owner for actual census/citizen-history registry; this lane does not duplicate.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "civic_info_records",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Independent exact read-only registry owner and tests."
+    },
+    {
+      "id": "BLD-006861",
+      "name": "Civic courthouse exterior",
+      "status": "blocked",
+      "blocker": "Courthouse is justice administration, not home. Existing guard/civic owners do not establish legal case service.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Actual case/court/justice owner, researched staffing."
+    },
+    {
+      "id": "BLD-006966",
+      "name": "Messenger relay house",
+      "status": "blocked",
+      "blocker": "Messenger relay is post/travel service, not residence. No routed mail/message dispatch owner.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Actual finite messages and staffed relay route."
+    },
+    {
+      "id": "BLD-007051",
+      "name": "Riverbank restoration depot",
+      "status": "blocked",
+      "blocker": "Ecological restoration depot has no validated restoration supply set, shoreline restoration work or erosion owner.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "cobble": 45
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 90,
+            "materials": {
+              "oak_log": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "alluvial_clay": 15,
+              "common_reed_thatch": 30
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Exact seed/material route and finite restoration worker task."
+    },
+    {
+      "id": "BLD-007126",
+      "name": "Space greenhouse exterior",
+      "status": "blocked",
+      "blocker": "Space greenhouse is cultivation, not home; no sealed space habitat/environment owner.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Space Age",
+        "historical_gate": "family_9_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "concrete_mix": 24
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 84,
+            "materials": {
+              "structural_steel_beam": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "fired_brick": 18,
+              "glass_pane": 6
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Actual sealed cultivation environment and exact seed/lifecycle owner."
+    },
+    {
+      "id": "INF-000061",
+      "name": "Lighthouse — tapered masonry tower shell with opaque upper room and gallery, no light device",
+      "status": "blocked",
+      "blocker": "Lighthouse has no light device and is not citizen housing; no navigational signal owner.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          6,
+          6
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 9,
+            "materials": {
+              "cobble": 9
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 18,
+            "materials": {
+              "oak_log": 6
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 12,
+            "materials": {
+              "alluvial_clay": 3,
+              "common_reed_thatch": 6
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Exact powered signal and actual vessel route."
+    },
+    {
+      "id": "INF-000076",
+      "name": "Hangar — large arched corrugated opaque civilian aircraft shelter exterior with closed dark facade panels",
+      "status": "blocked",
+      "blocker": "Aircraft hangar is service shell, not residence. No paid aircraft or flight dispatch.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Modern",
+        "historical_gate": "family_8_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "concrete_mix": 24
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 78,
+            "materials": {
+              "structural_steel_beam": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "fired_brick": 18,
+              "glass_pane": 6
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Actual aircraft maintenance/parking/travel owner."
+    },
+    {
+      "id": "INF-000089",
+      "name": "High-altitude airship mooring mast — slender civilian landmark mast with decorative circular cap and closed base shelter",
+      "status": "blocked",
+      "blocker": "Airship mooring mast is transport infrastructure, not home; no airship route.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Actual airship docking/navigation owner."
+    },
+    {
+      "id": "INF-000097",
+      "name": "Grain elevator — modern tall grouped cylindrical storage-shell cluster and closed head house",
+      "status": "blocked",
+      "blocker": "Grain stocks witnessed and original model fits, but authored profile says Modern; actual historical paid definition is Neolithic/family_1_food with logs/thatch/clay and no original gallery cell. Silent primitive-era promotion is invalid.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_food",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {
+          "bread_wheat": "witnessed",
+          "barley": "witnessed",
+          "oats": "witnessed",
+          "maize": "witnessed",
+          "millet": "witnessed"
+        },
+        "authored_R0_width_depth_m": [
+          3.1,
+          2.43
+        ],
+        "original_visual_pack": "assets/runtime/infrastructure/Infrastructure_Civilian_Logistics_004.glb",
+        "original_visual_git_blob": "acf97d797b0f8af3907d23d76f819eeaab986daa",
+        "original_GLBSHA256": "8974ff4553845ebedcebf97fed9affaef6c2d8f2927a619f9ba235c048b486e2",
+        "original_GLB_bytes": 849732,
+        "authored_visual_era": "Modern",
+        "original_preview_atlas_cell": null
+      },
+      "next_requirement": "Explicit save-safe Modern canonical era/gate/site bill correction, original model/card proof; exact finite grain-only owned custody. No freight/rail claim until actual route owner."
+    },
+    {
+      "id": "PBL-000025",
+      "name": "Cheese and yogurt production house",
+      "status": "blocked",
+      "blocker": "Cheese/yogurt house is dairy production, not residence. Actual milk stocks do not establish dairy process.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {
+          "cheese": "unwitnessed",
+          "yogurt": "unwitnessed"
+        }
+      },
+      "next_requirement": "Exact executable dairy/culture recipe and paid station."
+    },
+    {
+      "id": "PBL-000034",
+      "name": "Cold-chain distribution warehouse",
+      "status": "blocked",
+      "blocker": "No cold chain or controlled-temperature preservation; ordinary stock custody cannot claim refrigeration.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "cobble": 45
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 90,
+            "materials": {
+              "oak_log": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "alluvial_clay": 15,
+              "common_reed_thatch": 30
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Actual paid cold-chain utility, finite temperature/spoilage owner."
+    },
+    {
+      "id": "PBL-000038",
+      "name": "Textile and leather recycling depot",
+      "status": "blocked",
+      "blocker": "Virgin wool/linen/cotton cloth is not recyclable waste. No actual sorted textile/leather scrap input or recovery/loss owner.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Modern",
+        "historical_gate": "family_8_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "concrete_mix": 60
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 195,
+            "materials": {
+              "structural_steel_beam": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "fired_brick": 45,
+              "glass_pane": 15
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {
+          "tanned_leather": "unwitnessed",
+          "linen_cloth": "witnessed",
+          "wool_cloth": "witnessed",
+          "cotton_cloth": "witnessed"
+        }
+      },
+      "next_requirement": "Exact waste material stream and finite recovery recipe."
+    },
+    {
+      "id": "PBL-000040",
+      "name": "Ambulance dispatch depot",
+      "status": "blocked",
+      "blocker": "Ambulance depot has no actual ambulance, patient travel or dispatch.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Modern",
+        "historical_gate": "medicine_advanced",
+        "historical_role": "civic",
+        "reserved_site_m": [
+          12.0,
+          9.0
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 56.0,
+            "materials": {
+              "cut_limestone_block": 12.0,
+              "river_gravel": 22.0
+            },
+            "name": "Level vehicle apron"
+          },
+          {
+            "labor_hours": 118.0,
+            "materials": {
+              "fired_brick": 22.0,
+              "roof_tile": 12.0,
+              "timber_beam": 8.0
+            },
+            "name": "Service bays"
+          },
+          {
+            "labor_hours": 48.0,
+            "materials": {
+              "glass_pane": 4.0,
+              "oak_plank": 12.0
+            },
+            "name": "Bay doors and glazing"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Actual paid vehicle/crew, incident and patient response owner."
+    },
+    {
+      "id": "PBL-000041",
+      "name": "Garbage truck loading and transfer depot",
+      "status": "blocked",
+      "blocker": "No actual municipal refuse generation/collection, garbage truck or receiving route.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Modern",
+        "historical_gate": "family_8_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "concrete_mix": 60
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 195,
+            "materials": {
+              "structural_steel_beam": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "fired_brick": 45,
+              "glass_pane": 15
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Finite waste stream, truck collection/transfer and receiver owner."
+    },
+    {
+      "id": "PBL-000042",
+      "name": "Emergency service vehicle depot",
+      "status": "blocked",
+      "blocker": "Generic emergency vehicle depot lacks incident/response vehicle and crew owner.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Industrial",
+        "historical_gate": "family_7_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "limestone": 60
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 180,
+            "materials": {
+              "structural_steel_beam": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "fired_brick": 45,
+              "glass_pane": 15
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Actual emergency service dispatch and finite travel/incident receipts."
+    },
+    {
+      "id": "PBL-000043",
+      "name": "Electric fleet charging depot",
+      "status": "blocked",
+      "blocker": "No fleet battery SoC or charging receipt owner; existing feeder is exact specific station only.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Modern",
+        "historical_gate": "family_8_energy",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "concrete_mix": 60
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 195,
+            "materials": {
+              "structural_steel_beam": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "fired_brick": 45,
+              "glass_pane": 15
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {
+          "lithium_ion_battery_cell": "unwitnessed"
+        }
+      },
+      "next_requirement": "Paid fleet charging and actual battery/vehicle owner."
+    },
+    {
+      "id": "PBL-000055",
+      "name": "Robotics maintenance and automation depot",
+      "status": "blocked",
+      "blocker": "No robot operation, failures, repair or automation part owner.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Modern",
+        "historical_gate": "family_8_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "concrete_mix": 60
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 195,
+            "materials": {
+              "structural_steel_beam": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "fired_brick": 45,
+              "glass_pane": 15
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Exact robot tasks/lifecycle and finite spare-part/repair system."
+    },
+    {
+      "id": "PBL-000058",
+      "name": "Bonded customs warehouse exterior",
+      "status": "blocked",
+      "blocker": "Bonded customs store needs cleared customs escrow, actual freight, counterparty. Existing finite merchant is not customs brokerage.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "cobble": 45
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 90,
+            "materials": {
+              "oak_log": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "alluvial_clay": 15,
+              "common_reed_thatch": 30
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Actual clearance rule, counterparty and route custody."
+    },
+    {
+      "id": "PBL-000061",
+      "name": "Automated warehouse robot charging depot",
+      "status": "blocked",
+      "blocker": "Warehouse robot charging has no automation robot, tasks, battery or power receipt.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Modern",
+        "historical_gate": "family_8_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "concrete_mix": 60
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 195,
+            "materials": {
+              "structural_steel_beam": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "fired_brick": 45,
+              "glass_pane": 15
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Actual warehouse robot and charging owner."
+    },
+    {
+      "id": "PBL-000092",
+      "name": "Turkey range shelter",
+      "status": "blocked",
+      "blocker": "Turkey range shelter is livestock, not citizens. Fixed shelter lacks species admission and plot authority.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Extend exact managed livestock admission with fixed shelter/site/forage and old-save tests."
+    },
+    {
+      "id": "PBL-000095",
+      "name": "Guinea fowl roost and shelter",
+      "status": "blocked",
+      "blocker": "Guinea fowl roost is livestock, not citizen housing. Fixed poultry enclosure owner absent.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Exact admitted species, finite fixed pen/food/health owner."
+    },
+    {
+      "id": "PBL-000100",
+      "name": "Chick brooder heat shelter",
+      "status": "blocked",
+      "blocker": "Chick heat brooder is animal shelter, not citizen residence. No brooder/offspring heat and fixed enclosure owner.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_energy",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Exact juvenile lifecycle and paid heat/fixed-brooder authority."
+    },
+    {
+      "id": "PBL-000108",
+      "name": "Greenhouse exterior",
+      "status": "blocked",
+      "blocker": "Greenhouse is cultivation, not human residence. Existing specific farm plot owner lacks greenhouse climate owner.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Actual climate-controlled paid crop/seed and plot authority."
+    },
+    {
+      "id": "PBL-000137",
+      "name": "Glass furnace and annealing house",
+      "status": "blocked",
+      "blocker": "Glass furnace/annealing house is a processor, not home. Glass pane witness does not grant this exact heat station.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Classical",
+        "historical_gate": "family_5_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "limestone": 24
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "fired_brick": 24,
+              "lime_mortar": 6
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Exact paid furnace and heat cycle/workstation recipe binding."
+    },
+    {
+      "id": "PBL-000159",
+      "name": "Emergency food and water distribution depot",
+      "status": "blocked",
+      "blocker": "Actual food and rainwater are witnessed; emergency essentials distribution requires incident trigger and allocation, plus raw vs potable separation. Generic dry stock does not perform this service.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Industrial",
+        "historical_gate": "family_7_water",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          16,
+          13
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 45,
+            "materials": {
+              "limestone": 60
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 180,
+            "materials": {
+              "structural_steel_beam": 30
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 60,
+            "materials": {
+              "fired_brick": 45,
+              "glass_pane": 15
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {
+          "smoked_meat": "witnessed",
+          "dried_fruit": "witnessed",
+          "camp_dried_wild_forage": "witnessed",
+          "rainwater": "witnessed",
+          "potable_water": "unwitnessed"
+        }
+      },
+      "next_requirement": "Explicit finite emergency reserve, owned stock/release and disaster allocation; raw-water transfer separate."
+    },
+    {
+      "id": "PBL-000160",
+      "name": "Earthquake-resistant emergency shelter exterior",
+      "status": "blocked",
+      "blocker": "Emergency shelter is temporary incident shelter and earthquake protection, not ordinary permanent bed allocation.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Modern",
+        "historical_gate": "family_8_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "concrete_mix": 24
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 78,
+            "materials": {
+              "structural_steel_beam": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "fired_brick": 18,
+              "glass_pane": 6
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Actual crisis activation/occupancy and protection rule, maintained site."
+    },
+    {
+      "id": "PBL-000169",
+      "name": "Advanced disaster-resistant microgrid shelter",
+      "status": "blocked",
+      "blocker": "Microgrid disaster shelter requires real utility islanding and protection as well as shelter. Generic home is not either.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Modern",
+        "historical_gate": "family_8_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "concrete_mix": 24
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 78,
+            "materials": {
+              "structural_steel_beam": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "fired_brick": 18,
+              "glass_pane": 6
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Actual finite energy island/incident service and temporary resident capacity."
+    },
+    {
+      "id": "PBL-000171",
+      "name": "Fictional silkwing moth rearing house",
+      "status": "blocked",
+      "blocker": "Fictional silkwing moth rearing is animal/production not residence. No exact rearing source or silk output owner.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          10,
+          8
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 18,
+            "materials": {
+              "cobble": 18
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "oak_log": 12
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 24,
+            "materials": {
+              "alluvial_clay": 6,
+              "common_reed_thatch": 12
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Canonical species lifecycle, finite feed and verified production."
+    },
+    {
+      "id": "PBL-000191",
+      "name": "Industrial chemical storage tank farm",
+      "status": "blocked",
+      "blocker": "Inert chemical tank-farm art has no exact stored chemical compatibility, containment or conserved flow. Dry stock is inappropriate.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Industrial",
+        "historical_gate": "family_7_storage",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          6,
+          6
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 9,
+            "materials": {
+              "limestone": 12
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 36,
+            "materials": {
+              "structural_steel_beam": 6
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 12,
+            "materials": {
+              "fired_brick": 9,
+              "glass_pane": 3
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "storage_specialized_stock",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Actual chemical-specific stock, containment and transfer owner."
+    },
+    {
+      "id": "WTR-000023",
+      "name": "Timber water tank",
+      "status": "blocked",
+      "blocker": "Rainwater source witnessed; no exact existing RawWaterCatalog admission for this WTR shell.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_water",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          6,
+          6
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 9,
+            "materials": {
+              "cobble": 9
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 18,
+            "materials": {
+              "oak_log": 6
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 12,
+            "materials": {
+              "alluvial_clay": 3,
+              "common_reed_thatch": 6
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "water_well_cistern",
+        "operating_stock_checks": {
+          "rainwater": "witnessed"
+        }
+      },
+      "next_requirement": "Measured art/site, exact paid tank capacity, legacy-safe raw receiver admission and finite transfer/withdrawal."
+    },
+    {
+      "id": "WTR-000024",
+      "name": "Elevated metal water tank",
+      "status": "blocked",
+      "blocker": "Elevated metal tank historical Iron Age bill contains only cobble/logs/thatch/clay, no metal; raw source witnessed but no exact pressure/height flow.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Iron Age",
+        "historical_gate": "family_4_water",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          6,
+          6
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 9,
+            "materials": {
+              "cobble": 9
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 27,
+            "materials": {
+              "oak_log": 6
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 12,
+            "materials": {
+              "alluvial_clay": 3,
+              "common_reed_thatch": 6
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "water_well_cistern",
+        "operating_stock_checks": {
+          "rainwater": "witnessed"
+        }
+      },
+      "next_requirement": "Canonical metal tank material, measured source/footprint, exact conserved transfer; no pressure claim."
+    },
+    {
+      "id": "WTR-000025",
+      "name": "Ribbed rooftop water tank",
+      "status": "blocked",
+      "blocker": "Rooftop water tank requires verified roof attachment/support; current raw tanks are ground-site facilities.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_water",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          6,
+          6
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 9,
+            "materials": {
+              "cobble": 9
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 18,
+            "materials": {
+              "oak_log": 6
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 12,
+            "materials": {
+              "alluvial_clay": 3,
+              "common_reed_thatch": 6
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "water_well_cistern",
+        "operating_stock_checks": {
+          "rainwater": "witnessed"
+        }
+      },
+      "next_requirement": "Actual roof/placement coupling and conserved transfer owner."
+    },
+    {
+      "id": "WTR-000027",
+      "name": "Segmented low water tank",
+      "status": "blocked",
+      "blocker": "Rainwater source witnessed; exact segmented tank not admitted by RawWaterCatalog and shell lacks capacity.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_water",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          6,
+          6
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 9,
+            "materials": {
+              "cobble": 9
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 18,
+            "materials": {
+              "oak_log": 6
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 12,
+            "materials": {
+              "alluvial_clay": 3,
+              "common_reed_thatch": 6
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "water_well_cistern",
+        "operating_stock_checks": {
+          "rainwater": "witnessed"
+        }
+      },
+      "next_requirement": "Measured artwork and site, exact raw receiver owner, paid conserved transfer and save."
+    },
+    {
+      "id": "WTR-000126",
+      "name": "Sloping open chute",
+      "status": "blocked",
+      "blocker": "Sloping open water chute is conveyance, not residence; no exact chute flow authority.",
+      "evidence": {
+        "compiler_status": "reference_only",
+        "effects": [],
+        "unwitnessed_construction_material_routes": [],
+        "historical_era": "Neolithic",
+        "historical_gate": "family_1_industry",
+        "historical_role": "exterior",
+        "reserved_site_m": [
+          6,
+          6
+        ],
+        "historical_stages": [
+          {
+            "labor_hours": 9,
+            "materials": {
+              "cobble": 9
+            },
+            "name": "Footings"
+          },
+          {
+            "labor_hours": 18,
+            "materials": {
+              "oak_log": 6
+            },
+            "name": "Structure"
+          },
+          {
+            "labor_hours": 12,
+            "materials": {
+              "alluvial_clay": 3,
+              "common_reed_thatch": 6
+            },
+            "name": "Finish"
+          }
+        ],
+        "approved_proposal_effect": "housing_household_shelter",
+        "operating_stock_checks": {}
+      },
+      "next_requirement": "Actual connected flow owner and supported placement."
+    }
+  ]
+}

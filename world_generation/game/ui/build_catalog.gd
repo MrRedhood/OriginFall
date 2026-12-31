@@ -34,6 +34,7 @@ const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
+const Census=preload("res://game/scripts/city_census_office.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
@@ -75,6 +76,10 @@ var scroll:ScrollContainer
 var info:RichTextLabel
 var hero:TextureRect
 var preview:Button
+var research_shortcut:Button
+var _shortcut_gate:Callable
+var _shortcut_dispatch:Callable
+var _shortcut_family:=""
 var side:VBoxContainer
 var title:Label
 var all_plans:Button
@@ -223,10 +228,45 @@ func configure(parent:Control,owner:Control)->void:
 	info=RichTextLabel.new();info.size_flags_vertical=SIZE_EXPAND_FILL;info.add_theme_color_override("default_color",Art.INK);side.add_child(info)
 	preview=_button(side,"Preview site",_preview)
 	preview.add_theme_stylebox_override("normal",Palette.box(Art.GOLD,Color("#bb873f"),9,5,3))
+	research_shortcut=_button(side,"Research",_review_required_research)
+	research_shortcut.tooltip_text="Review the required research family; no points spent"
+	research_shortcut.hide();research_shortcut.disabled=true
 	resized.connect(_layout)
 	workshop.visibility_changed.connect(func():
 		if not workshop.visible:hide())
 	hide()
+
+func configure_research_shortcut(gate:Callable,dispatch:Callable)->void:
+	_shortcut_gate=gate;_shortcut_dispatch=dispatch
+
+func _reset_research_shortcut()->void:
+	_shortcut_family=""
+	if is_instance_valid(research_shortcut):
+		research_shortcut.hide();research_shortcut.disabled=true
+	if is_instance_valid(preview):preview.show()
+
+## Reuse the disabled preview's footprint, not another vertical row in
+## the short mobile card. Only a currently locked operational definition
+## with a genuine unpaid family may offer navigation.
+func _sync_research_shortcut()->void:
+	var target:=""
+	if visible and _valid_owner() and not selection.is_empty() and not selection.has("cell") and selection.get("playability")==Playability.PLAYABLE and locked.has(selection.id) and preview.disabled and _shortcut_gate.is_valid() and _shortcut_dispatch.is_valid():
+		target=str(_shortcut_gate.call(str(selection.id)))
+	# A steady 600ms description refresh must not toggle an active touch
+	# target or reflow the card. Update only on real evidence changes.
+	if target==_shortcut_family and research_shortcut.visible==not target.is_empty() and preview.visible==target.is_empty():return
+	_shortcut_family=target
+	research_shortcut.visible=not target.is_empty();research_shortcut.disabled=target.is_empty()
+	preview.visible=target.is_empty()
+
+func _review_required_research()->void:
+	if not visible or not _valid_owner() or not is_instance_valid(research_shortcut) or not research_shortcut.visible or research_shortcut.disabled or _shortcut_family.is_empty():return
+	var id:=str(selection.get("id",""));var family:=_shortcut_family
+	_refresh_access()
+	_sync_research_shortcut()
+	if id.is_empty() or id!=str(selection.get("id","")) or family!=_shortcut_family or research_shortcut.disabled:return
+	if bool(_shortcut_dispatch.call(id,family)):
+		hide();workshop.hide()
 
 # Leave the original HUD Build toggle usable while the catalog is open.
 func _has_point(at:Vector2)->bool:
@@ -388,7 +428,7 @@ func open()->void:
 		exteriors.clear()
 		var active:Array=[]
 		for d in entries:
-			if MetalWorks.has(str(d.id)) or StarterMarket.has(str(d.id)) or Exteriors.has(d.id) or Plots.is_plot(str(d.id)) or SafetyBuildings.has(str(d.id)) or TrainingBuildings.has(str(d.id)) or StorageBuildings.has(str(d.id)) or Industry.has(str(d.id)) or ExtraHousing.has(str(d.id)) or CivicVariants.has(str(d.id)) or SpecialStorage.has(str(d.id)) or HaulCatalog.has(str(d.id)) or RecipeVariants.has(str(d.id)) or RawWaterCatalog.has(str(d.id)) or Lights.has(str(d.id)) or HygieneCatalog.has(str(d.id)) or PracticalSchool.has(str(d.id)) or SurfaceCatalog.has(str(d.id)) or SnackCatalog.has(str(d.id)) or MasonryCatalog.has(str(d.id)) or PortableCatalog.has(str(d.id)):active.append(d);continue
+			if Census.has(str(d.id)) or MetalWorks.has(str(d.id)) or StarterMarket.has(str(d.id)) or Exteriors.has(d.id) or Plots.is_plot(str(d.id)) or SafetyBuildings.has(str(d.id)) or TrainingBuildings.has(str(d.id)) or StorageBuildings.has(str(d.id)) or Industry.has(str(d.id)) or ExtraHousing.has(str(d.id)) or CivicVariants.has(str(d.id)) or SpecialStorage.has(str(d.id)) or HaulCatalog.has(str(d.id)) or RecipeVariants.has(str(d.id)) or RawWaterCatalog.has(str(d.id)) or Lights.has(str(d.id)) or HygieneCatalog.has(str(d.id)) or PracticalSchool.has(str(d.id)) or SurfaceCatalog.has(str(d.id)) or SnackCatalog.has(str(d.id)) or MasonryCatalog.has(str(d.id)) or PortableCatalog.has(str(d.id)):active.append(d);continue
 			if not _v1_rows.has(d.id):continue
 			var row:Dictionary=_v1_rows[d.id]
 			# Manifest metadata augments presentation only. Costs and site
@@ -397,7 +437,7 @@ func open()->void:
 			d["v1_biome"]=row.biome if row.get("biome") is String else "";d["v1_archetype"]=str(row.archetype_id)
 			active.append(d)
 		entries=active
-		if _v1_error.is_empty() and entries.filter(func(plan):return not plan.has("exterior_style")).size()-((Plots.IDS.size()+SafetyBuildings.IDS.size()+TrainingBuildings.IDS.size()+1+Industry.ROWS.size()+ExtraHousing.IDS.size()+CivicVariants.IDS.size()+CivicVariants.LEISURE_IDS.size()+CivicVariants.PUBLIC_LEISURE_IDS.size()+SpecialStorage.IDS.size()+HaulCatalog.IDS.size()+RecipeVariants.IDS.size()+RawWaterCatalog.IDS.size()+Lights.IDS.size()+HygieneCatalog.IDS.size()+PracticalSchool.IDS.size()+SpecialStorage.LATE_IDS.size()+SurfaceCatalog.IDS.size()+SnackCatalog.IDS.size()+SnackCatalog.MEAL_IDS.size()+SnackCatalog.SPECIALTY_IDS.size()+MasonryCatalog.IDS.size()+PortableCatalog.IDS.size()+MetalWorks.IDS.size()+1) if workshop._authority.has_method("tile_placement_enabled") and workshop._authority.tile_placement_enabled() else 0)!=_v1_rows.size():_v1_error="Some V1 definitions are unavailable in this world"
+		if _v1_error.is_empty() and entries.filter(func(plan):return not plan.has("exterior_style")).size()-((Plots.IDS.size()+SafetyBuildings.IDS.size()+TrainingBuildings.IDS.size()+1+Industry.ROWS.size()+ExtraHousing.IDS.size()+CivicVariants.IDS.size()+CivicVariants.LEISURE_IDS.size()+CivicVariants.PUBLIC_LEISURE_IDS.size()+SpecialStorage.IDS.size()+HaulCatalog.IDS.size()+RecipeVariants.IDS.size()+RawWaterCatalog.IDS.size()+Lights.IDS.size()+HygieneCatalog.IDS.size()+PracticalSchool.IDS.size()+SpecialStorage.LATE_IDS.size()+SurfaceCatalog.IDS.size()+SnackCatalog.IDS.size()+SnackCatalog.MEAL_IDS.size()+SnackCatalog.SPECIALTY_IDS.size()+MasonryCatalog.IDS.size()+PortableCatalog.IDS.size()+MetalWorks.IDS.size()+1+int(not workshop._authority.definition(Census.ID).is_empty())) if workshop._authority.has_method("tile_placement_enabled") and workshop._authority.tile_placement_enabled() else 0)!=_v1_rows.size():_v1_error="Some V1 definitions are unavailable in this world"
 	else:
 		if workshop._ctx().get("research_enabled",false):exteriors.clear()
 		else:_read_exteriors()
@@ -590,7 +630,7 @@ func _populate()->void:
 		_reveal.call_deferred(chosen,selection.id)
 	else:
 		workshop.site_preview_changed.emit({})
-		selection={};hero.texture=null;preview.disabled=true;preview.text="Preview site";info.text=_v1_error if _v1_mode and not _v1_error.is_empty() else "No unlocked buildings in this category yet. Use Research to unlock more." if progress_key.size()>4 and bool(progress_key[4]) else "No buildings found. Try another category or search."
+		selection={};hero.texture=null;_reset_research_shortcut();preview.disabled=true;preview.text="Preview site";info.text=_v1_error if _v1_mode and not _v1_error.is_empty() else "No unlocked buildings in this category yet. Use Research to unlock more." if progress_key.size()>4 and bool(progress_key[4]) else "No buildings found. Try another category or search."
 
 func _reveal(index:int,id:String)->void:
 	if not visible or selection.get("id","")!=id:return
@@ -602,6 +642,7 @@ func _select(index:int)->void:
 	if index<0 or index>=matches.size():return
 	var previous_id:String=str(selection.get("id",""))
 	selection=matches[index]
+	_reset_research_shortcut()
 	# An old footprint is not consent to build the newly selected asset.
 	if previous_id!=str(selection.id):workshop.site_preview_changed.emit({})
 	hero.texture=_picture(selection)
@@ -627,6 +668,7 @@ func _select(index:int)->void:
 
 func _describe()->void:
 	if selection.is_empty() or selection.has("cell") or not _valid_owner():return
+	_sync_research_shortcut()
 	var d:=selection
 	var rows:=PackedStringArray([d.name,"%s · %s"%[Art.category(d),requirements.get(d.id,d.era)]])
 	# At compact phone widths the material list fills several lines. Expose
@@ -647,6 +689,7 @@ func _describe()->void:
 		if str(d.get("v1_archetype",d.id))!=d.id:rows.append("Shared housing rules · "+str(d.v1_archetype))
 	var thermal:Dictionary=Thermal.spec(str(d.id))
 	var water_reach:=ManualWater.manual_reach(str(d.id))
+	var market_range:=Art.market_preview_spec(str(d.id))
 	var radius:=int(Art.RANGES.get(d.id,0))
 	if not thermal.is_empty():
 		rows.append("%s eligibility radius: %s m · capacity %d"%["Heating" if str(thermal.mode)=="heat" else "Cooling / shade",str(thermal.radius_m),int(thermal.capacity)])
@@ -655,6 +698,9 @@ func _describe()->void:
 	elif water_reach>0:
 		rows.append("Manual raw-water reach: %.0f m · planned only"%water_reach)
 		rows.append("Completed liquid raw-water stock and communal room required. Not potable water, pipe coverage or automatic delivery.")
+	elif not market_range.is_empty():
+		rows.append("%.0f m manual market stock access · planned only"%market_range.manual_reach)
+		rows.append("Local cargo up to %.0f m; communal ration release only when market is within %.0f m of the camp. Not household service coverage."%[market_range.cargo_reach,market_range.camp_reach])
 	elif radius>0:rows.append("Planning radius  %d m"%radius)
 	if d.survey_only:
 		rows.append("Compare nearby homes by straight-line distance. Construction and services are unavailable.")
@@ -665,6 +711,8 @@ func _describe()->void:
 	var canonical:Dictionary=workshop._authority.definition(d.id)
 	var auxiliary_storage:bool=workshop._authority.tile_placement_enabled() and StorageBuildings.aux_matches(canonical)
 	var auxiliary_housing:bool=workshop._authority.tile_placement_enabled() and ExtraHousing.aux_matches(canonical)
+	var timber_tank:bool=RawWaterCatalog.timber_supported(workshop._authority,canonical)
+	if timber_tank:rows.append("Raw rainwater capacity · %d abstract units; schematic card, original timber exterior in world."%RawWaterCatalog.TIMBER_CAPACITY)
 	if auxiliary_storage:
 		rows.append("Owned stock capacity · %d units (%d per lot)"%[StorageBuildings.aux_capacity(d.id),StorageBuildings.aux_lot(d.id)])
 	if auxiliary_housing:
@@ -699,7 +747,7 @@ func _describe()->void:
 	# actual live livestock mechanic, not its former planning-only note.
 	if str(d.get("role",""))=="livestock":rows.append("\nCompleted enclosure: compatible captured animals, finite feed/water and grazing; idle keeper shifts collect species-specific goods. Empty pens remain inactive.")
 	elif d.id==Plots.STORAGE_YARD:rows.append("\nCompleted open stockpile: finite durable material custody. Local cargo within 160 m needs a paid carrier and named shifts. Optional replenishment only queues whole lots with an idle carrier at source; no free stock or empty return.")
-	elif StarterMarket.has(str(d.id)):rows.append("\nCompleted market: finite owned provisions and material distribution. Local cargo can deliver compatible goods within 160 m through paid carriers. Only non-ration materials may be sent out manually; automatic outgoing routes and hauling away provisions are unavailable.")
+	elif StarterMarket.has(str(d.id)):rows.append("\nCompleted market: finite owned provisions and material distribution. Local cargo can deliver compatible goods within %.0f m through paid carriers. Only non-ration materials may be sent out manually; automatic outgoing routes and hauling away provisions are unavailable."%market_range.cargo_reach)
 	elif preload("res://game/scripts/city_commissioned_power.gd").supported(d):rows.append("\n"+preload("res://game/scripts/city_commissioned_power.gd").equipment_description(str(d.id)))
 	elif StorageBuildings.has(str(d.id)):rows.append("\nCompleted warehouse: finite dry cargo custody. Local cargo within 160 m uses paid carriers and actual named shifts; optional replenishment needs a carrier at source. No regional freight or empty return from this warehouse. The shared finite merchant offers the same 17 baseline goods and researched finite metal and equipment imports here after OriginCoin research; retrieve stored lots before sale.")
 	elif d.id==MaterialTrade.TERMINAL and MaterialTrade.matches(workshop._authority.definition(d.id)):rows.append("\nActual regional delivery terminal: access the same finite merchant only on a real delivery day. Retrieve one matching whole delivered lot before each sale. No external caravan or sailing simulation.")
@@ -707,6 +755,7 @@ func _describe()->void:
 	elif d.id in ["PBL-000179","PBL-000180"] and Exteriors.matches(d):rows.append("\nCompleted wastewater endpoint. In Plan, connect a researched paid bathhouse, lift and yard using owned ceramic pipe. Captures only actual wash receipts; drains finite buffers before permanent retirement. Only installed endpoints of a fully drained, retired route may be demolished; no installed pipe refund. No drinking water or stock output.")
 	elif d.id==NoticeBoard.ID and NoticeBoard.matches(workshop._authority.definition(d.id)):rows.append("\nCompleted board lets the player read actual notices, current workforce requests, trade balance and nearby freight. No automatic citizen bonuses or income.")
 	elif d.id==StorageBuildings.CELLAR and StorageBuildings.cellar_matches(workshop._authority.definition(d.id)):rows.append("\nCompleted cellar stores actual harvested roots, up to 300 abstract units. No temperature preservation, spoilage suppression or free stock.")
+	elif timber_tank:rows.append("\n"+RawWaterCatalog.TIMBER_NOTES)
 	elif auxiliary_housing:rows.append("\nCompleted farmhouse provides household shelter within the normal housing owner. No automatic farming or heating.")
 	elif auxiliary_storage:rows.append("\n"+StorageBuildings.aux_notes(d.id))
 	elif SnackCatalog.has(str(d.id)):rows.append("\n"+str(d.notes).replace("living-cost/ration reserves","essential ration reserves"))

@@ -2,6 +2,30 @@ extends RefCounted
 ## Existing authored facilities, exact measured exterior dimensions. Only
 ## receiving/storing already collected raw rainwater is authorized here.
 const Geometry=preload("res://game/scripts/city_safety_buildings.gd")
+const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
+# Separate legacy/developer-only exact historical exterior. This is not a
+# core V1 roster asset and cannot grant stock from an absent or unbuilt site.
+const TIMBER_ID:="WTR-000023"
+const TIMBER_CAPACITY:=16 # abstract game units, not a measured liquid volume
+const TIMBER_GATE:="family_1_water"
+const TIMBER_PACK:="Water_Sources_Storage_001.glb"
+const TIMBER_PACK_BYTES:=896728
+const TIMBER_PACK_SHA256:="bea3134c9f4c4a7d22dd2535d58e884fc5e44cee206520818e22a8f67ab95d08"
+const TIMBER_ROLES:={"complete":"R1","near":"R0","far":"R2","construction":"R2","damaged":"R1"}
+const TIMBER_TRIANGLES:={"R0":354,"R1":224,"R2":192}
+const TIMBER_NOTES:="Completed finite local raw rainwater receiving/storage only. Transfer already collected basin stock along a valid dry route; withdraw exact arrived lots. No passive collection, water generation, pipe reach, pumps, pressure, treatment, drinking-water service or staffed hauling."
+static func timber_tier()->bool:return str(ProjectSettings.get_setting("application/config/v1_content_tier","legacy"))=="legacy"
+static func timber_matches(d:Dictionary)->bool:
+	return timber_tier() and d.get("id")==TIMBER_ID and d.get("name")=="Timber water tank" and d.get("role")=="exterior" and int(d.get("capacity",-1))==0 and d.get("era")=="Neolithic" and d.get("exterior_style")=="tank" and float(d.get("site_width_m",0))==6.0 and float(d.get("site_depth_m",0))==6.0 and d.get("site_rule")=="drained" and Exteriors.matches(d)
+static func timber_supported(owner,d:Dictionary)->bool:return owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled() and timber_matches(d)
+## A historical exterior may predate research-bound gameplay. Preserve its
+## construction, but do not retrospectively grant a tank service or custody.
+static func timber_admitted(owner,row:Dictionary)->bool:
+	return row.get("definition_id")==TIMBER_ID and "research."+TIMBER_GATE in row.get("accepted_techs",[]) and timber_supported(owner,owner.definition(TIMBER_ID))
+static func supports(owner,d:Dictionary)->bool:
+	return has(str(d.get("id",""))) or timber_supported(owner,d)
+static func active_ids()->Array:return IDS+[TIMBER_ID] if timber_tier() else IDS.duplicate()
+static func storage_capacity(id:String)->int:return TIMBER_CAPACITY if id==TIMBER_ID and timber_tier() else capacity(id)
 const IDS:=["BLD-000073","BLD-000080","BLD-000674","BLD-000694"]
 # R0 bounds-derived W/D/H, site footprint centered conservatively, abstract
 # game-unit tank capacity (not inferred real hydraulic capacity).

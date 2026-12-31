@@ -113,7 +113,11 @@ const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
+const Census=preload("res://game/scripts/city_census_office.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
+const MarketStockOwner=preload("res://game/scripts/local_basket_storage.gd")
+const MarketRationOwner=preload("res://game/scripts/city_starter_distribution.gd")
+const MarketCargoOwner=preload("res://game/scripts/city_local_haul.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
 const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
@@ -122,6 +126,13 @@ const PortableCatalog=preload("res://game/scripts/city_portable_shelter_catalog.
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
+## The real starter market supports local owned-stock access, local
+## custody transport, and finite communal ration release near the camp.
+## These are separate eligibility distances, not household service coverage.
+static func market_preview_spec(id:String)->Dictionary:
+	if not StarterMarket.has(id):return {}
+	return {"manual_reach":MarketStockOwner.REACH_M,"cargo_reach":MarketCargoOwner.REACH,"camp_reach":MarketRationOwner.REACH_M}
+
 static var _plot_cards:Dictionary={}
 static func plot_picture(id:String)->Texture2D:
 	if not LivestockPlots.is_plot(id):return null
@@ -157,6 +168,7 @@ static func _authored_storage_preview(id:String)->Texture2D:
 	return exterior(cell)
 
 static func v1_picture(id:String)->Texture2D:
+	if Census.has(id):return v1_picture(Census.VISUAL)
 	if MetalWorks.has(id):return v1_picture(MetalWorks.visual_id(id))
 	if StarterMarket.has(id):return v1_picture(StarterMarket.VISUAL)
 	var storage_art:=_authored_storage_preview(id)
@@ -171,6 +183,7 @@ static func v1_picture(id:String)->Texture2D:
 	if HaulCatalog.has(id):return HaulCatalog.picture(id)
 	if RecipeVariants.has(id):return RecipeVariants.picture(id)
 	if RawWaterCatalog.has(id):return RawWaterCatalog.picture(id)
+	if id==RawWaterCatalog.TIMBER_ID and RawWaterCatalog.timber_tier():return icon("Water")
 	if Exteriors.has(id):
 		var render:=exterior(Exteriors.cell(id))
 		return render if render!=null else ExteriorArt.icon(id)
@@ -194,6 +207,7 @@ static func v1_picture(id:String)->Texture2D:
 	return region
 
 static func picture(id:String)->Texture2D:
+	if Census.has(id):return picture(Census.VISUAL)
 	if MetalWorks.has(id):return picture(MetalWorks.visual_id(id))
 	if StarterMarket.has(id):return picture(StarterMarket.VISUAL)
 	var storage_art:=_authored_storage_preview(id)
@@ -208,6 +222,7 @@ static func picture(id:String)->Texture2D:
 	if HaulCatalog.has(id):return HaulCatalog.picture(id)
 	if RecipeVariants.has(id):return RecipeVariants.picture(id)
 	if RawWaterCatalog.has(id):return RawWaterCatalog.picture(id)
+	if id==RawWaterCatalog.TIMBER_ID and RawWaterCatalog.timber_tier():return icon("Water")
 	if Exteriors.has(id):
 		var render:=exterior(Exteriors.cell(id))
 		return render if render!=null else ExteriorArt.icon(id)

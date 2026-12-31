@@ -281,6 +281,9 @@ func run()->void:
 	check(reference_index>=0 and browser.matches[reference_index].get("playability")=="reference_only","Exterior-only plan is labeled reference")
 	if reference_index>=0:browser._select(reference_index)
 	check(browser.preview.disabled and browser.preview.text=="View only","Exterior reference cannot enter build review")
+	check(not browser.research_shortcut.visible and scene._build_card_research_gate("BLD-003971").is_empty(),"A reference-only plan cannot open an operational unlock shortcut")
+	browser.research_shortcut.pressed.emit()
+	check(not hud._research_dialog.visible,"Hidden reference research action ignored")
 	var unique_cards:Dictionary={}
 	for card in browser.matches:unique_cards[card.id]=true
 	check(unique_cards.size()==browser.matches.size() and unique_cards.size()>=2358,"Building and infrastructure references included once")
@@ -288,6 +291,40 @@ func run()->void:
 	var clinic_index:=plan_ids.find("BLD-910003")
 	if clinic_index>=0:browser._select(clinic_index)
 	check(clinic_index>=0 and browser.preview.disabled and browser.info.text.contains("Novice Medicine"),"Locked clinic has a named research requirement and cannot be placed")
+	check(browser.research_shortcut.visible and not browser.research_shortcut.disabled and not browser.preview.visible and browser._shortcut_family=="medicine_novice","Locked clinic exposes exact owner gate in the existing card-action slot")
+	var before_link_research:Dictionary=scene.workshop.research.snapshot()
+	var before_link_stock:Dictionary=scene.workshop.production.snapshot()
+	var before_link_construction:Dictionary=scene.workshop.construction.snapshot()
+	# Tampered/stale family displayed by an old card must not be dispatched.
+	browser._shortcut_family="medicine_advanced";browser.research_shortcut.pressed.emit()
+	check(not hud._research_dialog.visible and browser.visible and browser._shortcut_family=="medicine_novice","Stale displayed family revalidated rather than opening a different technology")
+	var geo=preload("res://game/scripts/physical_screen_geometry.gd")
+	for physical_size in [Vector2i(640,320),Vector2i(960,600)]:
+		root.size=physical_size
+		for frame in 8:await process_frame
+		var control:Button=browser.research_shortcut
+		var transform:Transform2D=geo.window_from_local(control)
+		var box:=Rect2(transform*Vector2.ZERO,transform.basis_xform(control.size))
+		check(control.visible and box.size.x>=47.5 and box.size.y>=47.5 and Rect2(Vector2.ZERO,Vector2(root.size)).grow(1.0).encloses(box),"Locked card research action fully touch-sized "+str(physical_size))
+		var tap:=geo.point(control,control.size*.5)
+		for pressed in [true,false]:
+			var event:=InputEventMouseButton.new();event.position=tap;event.global_position=tap;event.button_index=MOUSE_BUTTON_LEFT;event.pressed=pressed;root.push_input(event,false)
+			await process_frame
+		for frame in 8:await process_frame
+		check(hud._research_dialog.visible and hud._research_selection=="medicine_novice" and hud._research_search.text=="id:medicine_novice" and hud._research_unlock.disabled and not browser.visible and not scene.construction_panel.visible,"Physical locked-card click opens exact family without placement or spend "+str(physical_size))
+		hud.close_details_if_open()
+		scene._open_build_category("Services");browser.open_category("All")
+		browser.all_plans.button_pressed=true;browser.all_plans.pressed.emit()
+		browser.search.text="BLD-910003";browser._populate()
+		check(browser.selection.get("id","")=="BLD-910003" and browser.research_shortcut.visible,"Reopen same locked card")
+	# Empty search and unlocked starter cards never advertise a stale family.
+	browser.search.text="no_such_building";browser._populate();browser.research_shortcut.pressed.emit()
+	check(browser.selection.is_empty() and not browser.research_shortcut.visible and not hud._research_dialog.visible,"Empty category result cannot open research")
+	browser.search.text="BLD-930001";browser._populate()
+	check(browser.selection.get("id","")=="BLD-930001" and not browser.preview.disabled and browser.preview.visible and not browser.research_shortcut.visible,"Unlocked starter yard keeps original Preview action")
+	check(not hud.open_research_family("no_such_family") and not hud._research_dialog.visible,"Unknown exact family fails closed without opening modal")
+	check(scene.workshop.research.snapshot()==before_link_research and scene.workshop.production.snapshot()==before_link_stock and scene.workshop.construction.snapshot()==before_link_construction,"All card links, stale and empty actions preserve points, inventory and construction")
+	browser.search.text="";browser._populate()
 	browser.all_plans.button_pressed=false
 	browser.all_plans.pressed.emit()
 	browser.open_category("Food")

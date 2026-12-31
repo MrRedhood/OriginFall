@@ -20,6 +20,7 @@ const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
+const Census=preload("res://game/scripts/city_census_office.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
@@ -175,6 +176,12 @@ func bind_source(source)->bool:
 			for role in MetalWorks.geometry(id):allowed[pack][MetalWorks.visual_id(id)+"_"+role]=true
 			definitions[id]={"id":id,"pack_file":pack,"mesh_roles":MetalWorks.roles(id),"state_mesh_proxy":approved.state_mesh_proxy,"authored_metal_stock":true}
 			continue
+		if Census.has(id):
+			if not Census.enabled() or d.get("authored_census")!=true or d.pack_file!=Census.PACK or d.mesh_roles!=Census.ROLES or not d.state_mesh_proxy or allowed.has(Census.PACK) or approvals.has(Census.PACK):return false
+			allowed[Census.PACK]={}
+			for role in Census.TRIANGLES:allowed[Census.PACK][Census.VISUAL+"_"+str(role)]=true
+			definitions[id]={"id":id,"pack_file":Census.PACK,"mesh_roles":Census.ROLES.duplicate(true),"state_mesh_proxy":true,"authored_census":true}
+			continue
 		if StarterMarket.has(id):
 			if d.get("authored_starter_market")!=true or d.pack_file!=StarterMarket.PACK or d.mesh_roles!=StarterMarket.ROLES or not d.state_mesh_proxy or allowed.has(StarterMarket.PACK) or approvals.has(StarterMarket.PACK):return false
 			allowed[StarterMarket.PACK]={}
@@ -217,6 +224,13 @@ func bind_source(source)->bool:
 			if not allowed.has(StorageBuildings.PACK):allowed[StorageBuildings.PACK]={}
 			for role in StorageBuildings.CELLAR_TRIANGLES:allowed[StorageBuildings.PACK][id+"_"+str(role)]=true
 			definitions[id]={"id":id,"pack_file":StorageBuildings.PACK,"mesh_roles":StorageBuildings.CELLAR_ROLES.duplicate(true),"state_mesh_proxy":true,"authored_root_cellar":true}
+			continue
+		if d.get("authored_timber_raw_tank",false)==true:
+			if not RawWaterCatalog.timber_tier() or id!=RawWaterCatalog.TIMBER_ID or not Exteriors.has(id) or d.pack_file!=RawWaterCatalog.TIMBER_PACK or d.mesh_roles!=RawWaterCatalog.TIMBER_ROLES or not d.state_mesh_proxy or d.get("procedural_exterior",false):return false
+			if allowed.has(RawWaterCatalog.TIMBER_PACK) or approvals.has(RawWaterCatalog.TIMBER_PACK):return false
+			allowed[RawWaterCatalog.TIMBER_PACK]={}
+			for role in RawWaterCatalog.TIMBER_TRIANGLES:allowed[RawWaterCatalog.TIMBER_PACK][id+"_"+role]=true
+			definitions[id]={"id":id,"pack_file":RawWaterCatalog.TIMBER_PACK,"mesh_roles":RawWaterCatalog.TIMBER_ROLES.duplicate(true),"state_mesh_proxy":true,"authored_timber_raw_tank":true}
 			continue
 		if Exteriors.has(id):
 			if d.get("procedural_exterior")!=true or d.pack_file!="" or not d.state_mesh_proxy or d.mesh_roles!={"complete":"","near":"","far":"","construction":"","damaged":""}:return false
@@ -667,7 +681,7 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 			if _eligible_for_batch(row,d,state):_store_batch(key,mesh,asset_id,"procedural_outdoor_light",str(d.id),pos,yaw,state)
 			else:_individual(key,mesh,str(d.id),pos,yaw,state,row);_last[key]=asset_id
 			continue
-		if (Exteriors.has(str(row.definition_id)) and not d.get("authored_winnowing_yard",false) and not d.get("authored_root_cellar",false) and not d.get("authored_notice_board",false) and not d.get("authored_material_trade",false)) or SafetyBuildings.has(str(row.definition_id)) or TrainingBuildings.has(str(row.definition_id)) or StorageBuildings.has(str(row.definition_id)) or Industry.has(str(row.definition_id)) or ExtraHousing.has(str(row.definition_id)) or CivicVariants.has(str(row.definition_id)) or SpecialStorage.has(str(row.definition_id)) or HaulCatalog.has(str(row.definition_id)) or RecipeVariants.has(str(row.definition_id)) or RawWaterCatalog.has(str(row.definition_id)) or HygieneCatalog.has(str(row.definition_id)) or PracticalSchool.has(str(row.definition_id)) or SurfaceCatalog.has(str(row.definition_id)) or SnackCatalog.has(str(row.definition_id)) or MasonryCatalog.has(str(row.definition_id)) or PortableCatalog.has(str(row.definition_id)):
+		if (Exteriors.has(str(row.definition_id)) and not d.get("authored_winnowing_yard",false) and not d.get("authored_root_cellar",false) and not d.get("authored_notice_board",false) and not d.get("authored_material_trade",false) and not d.get("authored_timber_raw_tank",false)) or SafetyBuildings.has(str(row.definition_id)) or TrainingBuildings.has(str(row.definition_id)) or StorageBuildings.has(str(row.definition_id)) or Industry.has(str(row.definition_id)) or ExtraHousing.has(str(row.definition_id)) or CivicVariants.has(str(row.definition_id)) or SpecialStorage.has(str(row.definition_id)) or HaulCatalog.has(str(row.definition_id)) or RecipeVariants.has(str(row.definition_id)) or RawWaterCatalog.has(str(row.definition_id)) or HygieneCatalog.has(str(row.definition_id)) or PracticalSchool.has(str(row.definition_id)) or SurfaceCatalog.has(str(row.definition_id)) or SnackCatalog.has(str(row.definition_id)) or MasonryCatalog.has(str(row.definition_id)) or PortableCatalog.has(str(row.definition_id)):
 			var mesh:=ExteriorArt.mesh(str(row.definition_id)) if Exteriors.has(str(row.definition_id)) else SafetyBuildings.mesh(str(row.definition_id)) if SafetyBuildings.has(str(row.definition_id)) else TrainingBuildings.mesh(str(row.definition_id)) if TrainingBuildings.has(str(row.definition_id)) else StorageBuildings.mesh(str(row.definition_id)) if StorageBuildings.has(str(row.definition_id)) else Industry.mesh(str(row.definition_id)) if Industry.has(str(row.definition_id)) else ExtraHousing.mesh(str(row.definition_id)) if ExtraHousing.has(str(row.definition_id)) else CivicVariants.mesh(str(row.definition_id)) if CivicVariants.has(str(row.definition_id)) else SpecialStorage.mesh(str(row.definition_id)) if SpecialStorage.has(str(row.definition_id)) else HaulCatalog.mesh(str(row.definition_id)) if HaulCatalog.has(str(row.definition_id)) else RecipeVariants.mesh(str(row.definition_id)) if RecipeVariants.has(str(row.definition_id)) else RawWaterCatalog.mesh(str(row.definition_id)) if RawWaterCatalog.has(str(row.definition_id)) else HygieneCatalog.mesh(str(row.definition_id)) if HygieneCatalog.has(str(row.definition_id)) else PracticalSchool.mesh(str(row.definition_id)) if PracticalSchool.has(str(row.definition_id)) else SurfaceCatalog.mesh(str(row.definition_id)) if SurfaceCatalog.has(str(row.definition_id)) else SnackCatalog.mesh(str(row.definition_id)) if SnackCatalog.has(str(row.definition_id)) else MasonryCatalog.mesh(str(row.definition_id)) if MasonryCatalog.has(str(row.definition_id)) else PortableCatalog.mesh(str(row.definition_id))
 			if mesh==null:unresolved+=1;continue
 			var asset_id:=str(row.definition_id)+"_fixed"
@@ -700,7 +714,7 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		if prior_mesh!=null and str(_last.get(key,""))==asset_id:
 			mesh=prior_mesh
 		elif _cache.has(pack):
-			_touch(pack);mesh=_cache[pack].get((MetalWorks.visual_id(str(d.id)) if MetalWorks.has(str(d.id)) else StarterMarket.VISUAL if StarterMarket.has(str(d.id)) else Campus.visual_id(d.id))+"_"+_role(row,d,row.distance_m),null)
+			_touch(pack);mesh=_cache[pack].get((MetalWorks.visual_id(str(d.id)) if MetalWorks.has(str(d.id)) else Census.VISUAL if Census.has(str(d.id)) else StarterMarket.VISUAL if StarterMarket.has(str(d.id)) else Campus.visual_id(d.id))+"_"+_role(row,d,row.distance_m),null)
 		else:_queue(pack)
 		if mesh==null:
 			unresolved+=1
@@ -770,7 +784,7 @@ func preview_mesh(id:String)->Mesh:
 	if HaulCatalog.has(id):return HaulCatalog.mesh(id)
 	if RecipeVariants.has(id):return RecipeVariants.mesh(id)
 	if RawWaterCatalog.has(id):return RawWaterCatalog.mesh(id)
-	if Exteriors.has(id) and not _visual_defs[id].get("authored_winnowing_yard",false) and not _visual_defs[id].get("authored_root_cellar",false) and not _visual_defs[id].get("authored_notice_board",false) and not _visual_defs[id].get("authored_material_trade",false):return ExteriorArt.mesh(id)
+	if Exteriors.has(id) and not _visual_defs[id].get("authored_winnowing_yard",false) and not _visual_defs[id].get("authored_root_cellar",false) and not _visual_defs[id].get("authored_notice_board",false) and not _visual_defs[id].get("authored_material_trade",false) and not _visual_defs[id].get("authored_timber_raw_tank",false):return ExteriorArt.mesh(id)
 	if PortableCatalog.has(id):return PortableCatalog.mesh(id)
 	if MasonryCatalog.has(id):return MasonryCatalog.mesh(id)
 	if SnackCatalog.has(id):return SnackCatalog.mesh(id)
@@ -783,4 +797,4 @@ func preview_mesh(id:String)->Mesh:
 	if not _cache.has(pack):
 		_queue(pack)
 		return null
-	return _cache[pack].get((MetalWorks.visual_id(id) if MetalWorks.has(id) else StarterMarket.VISUAL if StarterMarket.has(id) else Campus.visual_id(id))+"_"+str(d.mesh_roles.near))
+	return _cache[pack].get((MetalWorks.visual_id(id) if MetalWorks.has(id) else Census.VISUAL if Census.has(id) else StarterMarket.VISUAL if StarterMarket.has(id) else Campus.visual_id(id))+"_"+str(d.mesh_roles.near))

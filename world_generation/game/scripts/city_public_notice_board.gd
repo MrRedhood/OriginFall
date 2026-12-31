@@ -5,6 +5,7 @@ extends RefCounted
 const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
 const Staffing=preload("res://game/scripts/city_staffing_report.gd")
 const ID:="PBL-000161"
+const Census=preload("res://game/scripts/city_census_office.gd")
 const GATE:="family_1_industry"
 # Exact information-office and records-hall assets; retain their immutable
 # paid exterior definitions and original research gates. No administrative
@@ -25,6 +26,7 @@ const MAX_NOTICES:=6
 const MAX_CARGO:=6
 
 static func matches(d:Dictionary)->bool:
+	if Census.has(str(d.get("id",""))):return Census.matches(d)
 	if d.get("id") in INFORMATION_OFFICES:
 		var title:=str(d.get("name",""))
 		return d.get("role")=="exterior" and (title.ends_with(" Community Office") or title.ends_with(" Records Hall")) and Exteriors.matches(d)
@@ -42,6 +44,12 @@ static func read(session,instance_id:String,actor_lat:float,actor_lon:float,day:
 	var gate:String=GATE if str(board.definition_id)==ID else str(session.research.gates.get(str(board.definition_id),"")) if session.research!=null else ""
 	if gate.is_empty() or not owner.is_operational(instance_id) or "research."+gate not in session.current_techs():return {"ok":false,"reason":"Complete and maintain the researched civic information site first."}
 	if not is_finite(actor_lat) or not is_finite(actor_lon) or session.world.distance_m(actor_lat,actor_lon,float(board.lat),float(board.lon))>READ_RADIUS:return {"ok":false,"reason":"Move the map within 120 m of this civic information site."}
+	if Census.has(str(board.definition_id)):
+		if gate!=Census.GATE:return {"ok":false,"reason":"Census research unavailable."}
+		# Existing actual bounded population owner; never edit any record.
+		var census:Dictionary=session.survival.population_planning_report(day)
+		if census.is_empty():return {"ok":false,"reason":"Wait for the completed census report."}
+		return {"ok":true,"instance_id":instance_id,"day":day,"census":census}
 	var staff:=Staffing.build(day,owner,session.production,session.survival,session.careers,session.education,session.current_techs(),session.current_era())
 	if staff.is_empty():return {"ok":false,"reason":"Wait for the completed workforce report."}
 	var openings:Array[Dictionary]=[]
@@ -66,6 +74,13 @@ static func read(session,instance_id:String,actor_lat:float,actor_lon:float,day:
 
 static func text(view:Dictionary)->String:
 	if not view.get("ok",false):return str(view.get("reason","Notice board unavailable."))
+	if view.has("census"):
+		var c:Dictionary=view.census
+		var lines:Array[String]=["Census · game day %d"%int(view.day),"%d residents: %d adults, %d minors; %d male, %d female."%[c.population,c.adults,c.minors,c.male,c.female],"Actual occupied home records: %d; sheltered residents: %d."%[c.households.registered,c.housing.sheltered],"Lifetime births: %d · deaths: %d."%[c.lifetime_births,c.lifetime_deaths],"Age groups"]
+		for stage in ["infant","young-child","child","adolescent","adult","elder"]:lines.append("%s: %d"%[stage.replace("-"," ").capitalize(),c.ages[stage]])
+		lines.append("Recorded monthly births / deaths (latest up to 12)")
+		for month in c.history:lines.append("%s Year %d: %d / %d"%[month.name,month.year,month.births,month.deaths])
+		return "\n".join(lines)
 	var rows:Array[String]=["Community bulletin · game day %d"%int(view.day),"Settlement trade: "+("%s · %d player OriginCoin"%[view.policy.currency,int(view.policy.trade_balance)] if view.policy.active else "barter · no OriginCoin"),"Actual work requests · %d available adults"%int(view.available_adults)]
 	for job in view.openings:rows.append("%s: %d requested, %d willing, %d recorded shifts, shortfall ≥%d"%[job.role,job.requested,job.willing,job.recorded,job.minimum_shortfall])
 	rows.append("Nearby cargo (%d m): %d active orders · %d units"%[int(CARGO_RADIUS),view.local_cargo_count,view.local_cargo_units])

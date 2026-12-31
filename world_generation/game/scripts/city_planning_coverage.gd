@@ -33,7 +33,7 @@ static func _merge_staff(target:Dictionary,other:Dictionary)->void:
 	for id in other:target[id]=int(target.get(id,0))+int(other[id])
 static func _site_ids(mode:String)->Array:
 	match mode:
-		"water":return [Water.BASIN_TYPE]+Tank.IDS
+		"water":return [Water.BASIN_TYPE]+Tank.active_ids()
 		"hygiene":return [Hygiene.BATH,Hygiene.CENTER,Hygiene.LATRINE]
 		"services":return Civic.SPECS.keys()+Safety.IDS+Play.SCHOOL_TIERS.keys()
 		"routes":return [Routes.ID,Routes.ROAD_ID]

@@ -29,6 +29,7 @@ var _plot_dragging:=false
 const Art=preload("res://game/ui/colony_art.gd")
 const Thermal=preload("res://game/scripts/city_thermal_service.gd")
 const ManualWater=preload("res://game/scripts/city_raw_water_tanks.gd")
+const TimberTank=preload("res://game/scripts/city_raw_water_catalog.gd")
 var catalog:Control:
 	set(value):
 		catalog=value
@@ -798,7 +799,7 @@ func _refresh_notice_controls(row:Dictionary)->void:
 	var identity:Array=[str(row.id),int(_ctx().get("day",-1))]
 	if identity!=_notice_identity or not _authority.is_operational(str(row.id)):
 		_notice_identity=identity;_notice_info.hide();_notice_info.text=""
-	_notice_button.text="Read public notice board" if str(row.get("definition_id",""))==NoticeBoard.ID else "Read civic information"
+	_notice_button.text="Read public notice board" if str(row.get("definition_id",""))==NoticeBoard.ID else ("Read census" if NoticeBoard.Census.has(str(row.get("definition_id",""))) else "Read civic information")
 	_notice_button.show();_notice_button.disabled=not _authority.is_operational(str(row.id)) or _authority.pending_work()
 
 func _read_notice_board()->void:
@@ -960,7 +961,7 @@ func _refresh_definitions(changed:bool)->void:
 				if tech not in access.get("techs",[]):entitled=false;break
 			if not entitled:continue
 		var keywords:=(str(d.name)+" "+str(d.era)+" "+str(d.id)).to_lower()
-		if (role.is_empty() or str(d.get("role",""))==role or (role=="storage" and StorageCatalog.aux_has(str(d.id))) or (role=="shelter" and _authority.has_method("tile_placement_enabled") and _authority.tile_placement_enabled() and ExtraHousing.aux_matches(d))) and (query.is_empty() or keywords.contains(query)):_defs.append(d)
+		if (role.is_empty() or str(d.get("role",""))==role or (role=="storage" and StorageCatalog.aux_has(str(d.id))) or (role=="water" and TimberTank.timber_supported(_authority,d)) or (role=="shelter" and _authority.has_method("tile_placement_enabled") and _authority.tile_placement_enabled() and ExtraHousing.aux_matches(d))) and (query.is_empty() or keywords.contains(query)):_defs.append(d)
 	_results_label.text="%d of %d blueprints"%[_defs.size(),_all_defs.size()]
 	if bool(access.get("research_enabled",false)):
 		_results_label.text="%d of %d playable plans"%[_defs.size(),_playable_count]
@@ -1337,11 +1338,14 @@ func _refresh_site_impl()->void:
 	_range_caption=""
 	var thermal:Dictionary=Thermal.spec(_current_def)
 	var water_reach:=ManualWater.manual_reach(_current_def)
+	var market_range:=Art.market_preview_spec(_current_def)
 	var radius:=int(Art.RANGES.get(_current_def,0))
 	if not thermal.is_empty():
 		_range_caption="%s m %s · planned only"%[str(thermal.radius_m),"heating" if str(thermal.mode)=="heat" else "cooling / shade"]
 	elif water_reach>0:
 		_range_caption="%.0f m manual raw-water reach · planned only"%water_reach
+	elif not market_range.is_empty():
+		_range_caption="%.0f m manual market stock access · planned only"%market_range.manual_reach
 	elif radius>0 and _authority.has_method("homes_in_radius"):
 		var homes:int=_authority.homes_in_radius(key.lat,key.lon,radius)
 		_range_caption="%d m planning radius · %d homes"%[radius,homes]
@@ -1359,6 +1363,7 @@ func _refresh_site_impl()->void:
 	if a.has("tiles"):
 		_site_label.text+="\nFootprint: %d × %d tiles (1 tile = 1 m)."%[int(a.tiles.width),int(a.tiles.depth)]
 	if _authority.has_method("tile_placement_enabled") and _authority.tile_placement_enabled():
+		if TimberTank.timber_supported(_authority,d):_site_label.text+="\nRaw rainwater receiver: %d abstract units. Only paid local transfer and whole-lot withdrawal."%TimberTank.TIMBER_CAPACITY
 		if ExtraHousing.aux_matches(d):_site_label.text+="\nShelter: %d actual resident beds after completed construction. No farm output."%ExtraHousing.AUX_HOUSE_BEDS
 		if _current_def=="BLD-000028" and StorageCatalog.aux_matches(d):_site_label.text+="\nPreserved-food custody: %d abstract stock units. No salting or preservation service."%StorageCatalog.aux_capacity(_current_def)
 	if Plots.is_plot(_current_def):_site_label.text+="\nHold and drag terrain (%d–%d tiles per side). Size capacity: %d."%[Plots.minimum(_current_def),Plots.maximum(_current_def),int(d.capacity)]
@@ -1368,6 +1373,14 @@ func _refresh_site_impl()->void:
 		else:_site_label.text+="\nPassive shade; no fuel or electrical utility."
 	elif water_reach>0:
 		_site_label.text+="\n"+_range_caption+". A completed operational site, liquid finite stock and communal capacity are required. Not potable water, pipe coverage or automatic delivery."
+	elif not market_range.is_empty():
+		_site_label.text+="\n"+_range_caption+". Completed operational market and owned lots required. Local cargo up to %.0f m needs a paid carrier; communal ration release requires market within %.0f m of the camp, actual need and an idle worker. Not household service coverage or guaranteed delivery."%[market_range.cargo_reach,market_range.camp_reach]
+		var camp:Variant=_authority.get("camp_center")
+		var market_world:Variant=_authority.get("_world")
+		if camp is Array and camp.size()==2 and market_world!=null:
+			var dist:float=market_world.distance_m(float(camp[0]),float(camp[1]),float(a.get("lat",key.lat)),float(a.get("lon",key.lon)))
+			if is_finite(dist):
+				_site_label.text+="\nCamp distance: %.1f m · %s communal ration reach."%[dist,"Inside" if dist<=float(market_range.camp_reach) else "Outside"]
 	elif not _range_caption.is_empty():_site_label.text+="\n"+_range_caption+" within straight-line range. Does not guarantee service."
 	if _material_rows.size()>1:
 		var chosen_name:String=str(plan.get("name","Original materials"))

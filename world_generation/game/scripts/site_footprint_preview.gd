@@ -201,7 +201,8 @@ func _draw_preview(world,quote:Dictionary,day:int,points:PackedVector3Array)->vo
 	else:grid.hide()
 	var thermal:Dictionary=Thermal.spec(id)
 	var water_reach:=ManualWater.manual_reach(id)
-	var radius:=float(thermal.get("radius_m",water_reach if water_reach>0 else Art.RANGES.get(id,0)))
+	var market_range:=Art.market_preview_spec(id)
+	var radius:=float(thermal.get("radius_m",water_reach if water_reach>0 else market_range.get("manual_reach",Art.RANGES.get(id,0))))
 	if not is_finite(radius) or radius<=0 or radius>600:return
 	var band:=ImmediateMesh.new()
 	band.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
@@ -212,5 +213,5 @@ func _draw_preview(world,quote:Dictionary,day:int,points:PackedVector3Array)->vo
 		band.surface_add_vertex(point-Vector3(dir.x,0,dir.y)*maxf(1.0,radius*.017))
 	band.surface_end()
 	# Actual service/manual-reach rings are planned eligibility, never active green.
-	ring.material_override.albedo_color=Color("#53dcdacc") if thermal.is_empty() and water_reach<=0 else Color("#ff9185cc") if quote.status=="prohibited" else Color("#ffd081cc")
+	ring.material_override.albedo_color=Color("#53dcdacc") if thermal.is_empty() and water_reach<=0 and market_range.is_empty() else Color("#ff9185cc") if quote.status=="prohibited" else Color("#ffd081cc")
 	ring.mesh=band;ring.show()

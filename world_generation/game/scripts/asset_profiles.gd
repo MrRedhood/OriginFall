@@ -17,6 +17,7 @@ const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
+const Census=preload("res://game/scripts/city_census_office.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
@@ -102,6 +103,7 @@ func cache_count()->int:
 func definition(asset_id:String)->Dictionary:
 	# Namespace is validated against the immutable manifest, so no arbitrary file path.
 	if asset_id.length()>40:return {}
+	if Census.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and Census.matches(construction_catalog.definition(asset_id)):return Census.profile(asset_id)
 	if MetalWorks.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==MetalWorks.definition(asset_id):return MetalWorks.profile(asset_id)
 	if StarterMarket.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==StarterMarket.definition(asset_id):return StarterMarket.profile(asset_id)
 	if SafetyBuildings.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==SafetyBuildings.definition(asset_id):return SafetyBuildings.profile(asset_id)
@@ -136,6 +138,13 @@ func definition(asset_id:String)->Dictionary:
 		group_id+="_"+str(int(number)/int(_index.get("shard_size",128)))
 	var row:Dictionary=_group(group_id).get(asset_id,{})
 	var result:=row.duplicate(true)
+	if not result.is_empty() and asset_id==RawWaterCatalog.TIMBER_ID and is_instance_valid(construction_catalog) and RawWaterCatalog.timber_supported(construction_catalog,construction_catalog.definition(asset_id)):
+		result["profile_construction_scope"]="staged_construction"
+		result["description"]="Original authored elevated timber tank exterior, 1.43 × 1.395 m within the historical paid 6 × 6 m reservation. Capacity 16 abstract game units (not measured hydraulic volume)."
+		result["use"]=RawWaterCatalog.TIMBER_NOTES
+		result["find"]="Complete the original drained site within 160 m of a rainwater catchment; actual liquid source stock and dry local route required."
+		result["acquire"]="Unlock the original Neolithic water research family and complete all three existing stages with owned materials and labor. Transfer only already captured basin rainwater."
+		result["status"]="Developer V2 only; exact original tank exterior, finite raw rainwater custody. Schematic water card. Compact V1 uses reference-only design."
 	if not result.is_empty() and asset_id==ExtraHousing.AUX_HOUSE and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and ExtraHousing.aux_matches(construction_catalog.definition(asset_id)):
 		result["profile_construction_scope"]="staged_construction"
 		result["description"]="Original authored Small Farmhouse exterior within the historical paid 10 × 8 m reservation; five resident shelter beds."
@@ -427,6 +436,9 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 		if asset_id=="BLD-910003":p["use"]=str(p.get("use",""))+" The Novice Medicine family unlocks this starter clinic; actual construction is still required."
 	if p.has("construction_requirements") and is_instance_valid(construction_catalog) and construction_catalog.has_method("tile_placement_enabled") and construction_catalog.tile_placement_enabled():
 		var req:Dictionary=p.construction_requirements
+		if asset_id==RawWaterCatalog.TIMBER_ID and RawWaterCatalog.timber_supported(construction_catalog,construction_catalog.definition(asset_id)):
+			req["role"]="water";req["capacity"]=RawWaterCatalog.TIMBER_CAPACITY
+			if p.gameplay_connection.get("kind")=="build":p.gameplay_connection["reason"]="Actual raw rainwater receiver, capacity 16 abstract units; owned construction materials and labor, completed local capture and explicit transfer only."
 		# The six exact admitted exterior definitions retain raw role/capacity
 		# for historical saves. Report their current owner-backed capability,
 		# not the old immutable label or an assumed OriginCoin building cost.

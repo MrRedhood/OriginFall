@@ -38,6 +38,7 @@ const WASTEWATER_ENDPOINT_IDS=[HygieneCatalog.BATH,"PBL-000179","PBL-000180"]
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
+const Census=preload("res://game/scripts/city_census_office.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const Power=preload("res://game/scripts/city_commissioned_power.gd")
@@ -320,6 +321,8 @@ func _valid_def(r:Dictionary,production)->bool:
 		if not Training.has(id) or r!=Training.definition(id):return false
 	elif MetalWorks.has(id):
 		if r!=MetalWorks.definition(id):return false
+	elif Census.has(id):
+		if not Census.matches(r):return false
 	elif StarterMarket.has(id):
 		if r!=StarterMarket.definition(id):return false
 	elif StorageBuildings.has(id):
@@ -1068,6 +1071,9 @@ func planning_sites(lat:float,lon:float,radius:float,ids:Array,unfinished:bool=f
 			if role_filter=="shelter":
 				if housing_capacity_for_definition(str(r.definition_id))<=0:continue
 			elif (unfinished and r.status not in ["planned","building","repairing"]) or (not unfinished and r.definition_id not in ids):continue
+			# Service overlays must omit pre-gate timber exteriors before the
+			# bounded nearest-set and total; construction/condition stay intact.
+			if not unfinished and role_filter.is_empty() and r.definition_id==RawWaterCatalog.TIMBER_ID and not RawWaterCatalog.timber_admitted(self,r):continue
 			var dist:=float(_world.distance_m(lat,lon,r.lat,r.lon))
 			if not is_finite(dist) or dist>radius:continue
 			count+=1
@@ -2628,7 +2634,7 @@ func set_raw_tanks(provider)->void:
 	_raw_tanks_ref=weakref(provider) if provider!=null else null
 
 func local_water_view(instance_id:String,lat:float,lon:float,day:int)->Dictionary:
-	if _raw_tanks_ref!=null and RawWaterCatalog.has(str(_records.get(instance_id,{}).get("definition_id",""))):
+	if _raw_tanks_ref!=null and RawWaterCatalog.supports(self,_defs.get(str(_records.get(instance_id,{}).get("definition_id","")),{})):
 		var tanks=_raw_tanks_ref.get_ref()
 		if tanks!=null:return tanks.ui_view(instance_id,lat,lon,day) if tanks.has_method("ui_view") else tanks.view(instance_id)
 	var utility=_water_provider()

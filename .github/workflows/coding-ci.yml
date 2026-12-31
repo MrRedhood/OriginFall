@@ -23,6 +23,11 @@ on:
       - 'antigravity/tests/test_ag_a05_*.py'
       - 'antigravity/tools/ag_a09_*'
       - 'antigravity/tests/test_ag_a09_*.py'
+      - 'antigravity/tools/ag_a03_*.py'
+      - 'antigravity/tests/test_ag_a03_*.py'
+      - 'antigravity/integration_proposals/AG-A03-reviewed/**'
+      - 'docs/production/ag_a03_*'
+      - 'docs/production/ag_batch1_acceptance_20270101.md'
       - 'antigravity/modules/AG-A09/**'
       - 'antigravity/audits/AG-A09/vehicle_geometry_audit.json'
 
@@ -61,6 +66,14 @@ jobs:
             /world_generation/tools/
             /antigravity/tools/
             /antigravity/tests/
+            /antigravity/integration_proposals/AG-A03-reviewed/
+            /antigravity/integration_proposals/AG-A03-batch1/batch1_proposals.json
+            /docs/production/ag_batch1_acceptance_20270101.md
+            /docs/production/ag_a03_cohort2_disposition_20270101.json
+            /docs/production/ag_a03_cohort2_disposition_20270101.md
+            /docs/production/ag_a03_census_archive_review_20270101.json
+            /docs/production/ag_a03_census_archive_review_20270101.md
+            /docs/production/ag_a03_timber_reopen_20270101.md
             /antigravity/modules/AG-A09/
             /antigravity/audits/AG-A09/vehicle_geometry_audit.json
             /assets/runtime/vehicles/Vehicles_HumanPowered_001.glb
@@ -121,6 +134,9 @@ jobs:
           python3 -m unittest discover -s antigravity/tests -p 'test_ag_a0[125]*.py' 2>&1 | tee "$out/static-audit-unit.log"
           python3 -m unittest discover -s antigravity/tests -p 'test_ag_runtime_evidence.py' 2>&1 | tee "$out/runtime-evidence-unit.log"
           python3 -m unittest discover -s antigravity/tests -p 'test_ag_a09_*.py' 2>&1 | tee "$out/vehicle-cohort-unit.log"
+          python3 -m unittest discover -s antigravity/tests -p 'test_ag_a03*.py' 2>&1 | tee "$out/closed-review-unit.log"
+          python3 antigravity/tools/ag_a03_review_queue.py --repo-root "$GITHUB_WORKSPACE" --review-ledger antigravity/integration_proposals/AG-A03-reviewed/review_ledger.json --out "$out/next-unreviewed-plans.json"
+
           XDG_DATA_HOME="$RUNNER_TEMP/ag-runtime-data" XDG_CONFIG_HOME="$RUNNER_TEMP/ag-runtime-config" "$GODOT_BIN" --headless --path "$CODING_PROJECT" --script res://game/tests/verify_city_playability.gd -- --write-report "$out/full_runtime_report.json" 2>&1 | tee "$out/playability-compiler.log"
           grep -E '^CITY_PLAYABILITY_QA .*failures=0( |$)' "$out/playability-compiler.log"
           if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$out/playability-compiler.log"; then exit 1; fi

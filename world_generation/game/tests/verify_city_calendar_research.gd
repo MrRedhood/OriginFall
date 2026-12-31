@@ -146,6 +146,11 @@ func check_catalog_pages(research,owner)->void:
 	check(research.query(owner,0,5,"All",0,10,"id:medicine_").total==0 and research.query(owner,0,5,"All",0,10,"id:").total==0,"Exact ID lookup rejects prefix and empty target")
 	check(research.query(owner,0,5,"All",0,10,"id:medicine_novice").nodes[0].missing_prerequisite_id.is_empty(),"First tier has no prior navigation")
 	check(research.snapshot()==before,"All prerequisite links and exact searches remain read-only")
+	for building_id in research.gates:
+		var family:String=str(research.gates[building_id]);var family_row:Dictionary=research.nodes[family]
+		var expected_family:=family if not research.purchased.has(family) and family_row.get("playability")=="playable" and family_row.buildings.any(func(b):return b.id==building_id and b.get("playability")=="playable") else ""
+		check(research.locked_playable_building_family(building_id)==expected_family,"Read-only exact operational locked building family "+building_id)
+	check(research.locked_playable_building_family("not_a_real_building").is_empty(),"Unknown building cannot expose a research family")
 	var builds:Dictionary=research.query(owner,0,5,"All",0,200,"","construction")
 	check(builds.total==3 and builds.nodes.size()==3,"Three construction method tiers grouped by purpose")
 	for row in builds.nodes:check(not row.methods.is_empty(),"Mechanical effect has visible method description")
@@ -284,6 +289,7 @@ func run()->void:
 	var clinic:Dictionary=owner.assess("BLD-910003",200.0/world.radius,0.0,6,research.techs(),"Stone Age")
 	var herbal:Dictionary=owner.assess("BLD-000116",300.0/world.radius,0.0,6,research.techs(),"Stone Age")
 	check(clinic.ok and herbal.ok,"Both concrete building placement authorities accept purchased novice family")
+	check(research.locked_playable_building_family("BLD-910003").is_empty() and research.locked_playable_building_family("BLD-000116").is_empty(),"Actual paid family no longer exposes locked build-card navigation")
 	check(not research.buy("medicine_novice",0,6).ok and research.points()==before-cost,"No duplicate purchase")
 	check(not research.buy("medicine_advanced",0,6).ok,"Advanced medicine prerequisite and era")
 	var snapshot:=research.snapshot()

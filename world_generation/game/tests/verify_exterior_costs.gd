@@ -11,6 +11,7 @@ const Yard=preload("res://game/scripts/city_winnowing_yard.gd")
 const Stores=preload("res://game/scripts/city_storage_catalog.gd")
 const Trade=preload("res://game/scripts/city_player_material_trade.gd")
 const Board=preload("res://game/scripts/city_public_notice_board.gd")
+const RawWater=preload("res://game/scripts/city_raw_water_catalog.gd")
 var checks:=0
 var failures:=0
 
@@ -37,14 +38,14 @@ func run()->void:
 		if not Plans.has(plan.id):continue
 		count+=1
 		var mesh:Mesh=presenter.preview_mesh(plan.id)
-		if plan.id in [Yard.ID,Stores.CELLAR,Trade.ID,Board.ID]:
+		if plan.id in [Yard.ID,Stores.CELLAR,Trade.ID,Board.ID] or RawWater.timber_supported(owner,plan):
 			# Exact activated plans now load their original authored meshes,
 			# rather than the legacy synchronous procedural exterior preview.
 			var deadline:=Time.get_ticks_msec()+15000
 			while mesh==null and Time.get_ticks_msec()<deadline:
 				await process_frame
 				mesh=presenter.preview_mesh(plan.id)
-			var expected:int=352 if plan.id==Yard.ID else int(Stores.CELLAR_TRIANGLES.R0) if plan.id==Stores.CELLAR else int(Trade.TRIANGLES.R0) if plan.id==Trade.ID else int(Board.TRIANGLES.R0)
+			var expected:int=352 if plan.id==Yard.ID else int(Stores.CELLAR_TRIANGLES.R0) if plan.id==Stores.CELLAR else int(Trade.TRIANGLES.R0) if plan.id==Trade.ID else int(Board.TRIANGLES.R0) if plan.id==Board.ID else int(RawWater.TIMBER_TRIANGLES.R0)
 			check(mesh!=null and mesh.get_faces().size()/3==expected,"Exact authored R0 preview, not legacy fallback "+str(plan.id))
 		check(mesh!=null,plan.id+" site model")
 		check(Art.v1_picture(plan.id)!=null,plan.id+" menu picture")
@@ -65,7 +66,7 @@ func run()->void:
 	ui.all_plans.button_pressed=true
 	ui.open()
 	var ids:Array=ui.matches.map(func(row):return row.id)
-	check(ids.size()==2364 and "BLD-930003" in ids and "BLD-930004" in ids and "BLD-930001" in ids and "BLD-930002" in ids and ui._v1_error.is_empty(),"all cards")
+	check(ids.size()==(2364+int(preload("res://game/scripts/city_census_office.gd").enabled())) and "BLD-930003" in ids and "BLD-930004" in ids and "BLD-930001" in ids and "BLD-930002" in ids and ui._v1_error.is_empty(),"all cards")
 	var water_owner=preload("res://game/scripts/city_raw_water_tanks.gd")
 	var water_service=preload("res://game/scripts/local_water_service.gd")
 	var tanks=preload("res://game/scripts/city_raw_water_catalog.gd")

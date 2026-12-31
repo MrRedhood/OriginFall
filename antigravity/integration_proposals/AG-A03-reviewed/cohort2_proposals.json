@@ -1,0 +1,1579 @@
+[
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-000788",
+    "name": "Air Cargo Freight Storage Hub",
+    "profile_card": {
+      "description": "Air Cargo Freight Storage Hub. freight storage hub specialized for air cargo; use specialization-specific recipes, equipment, and hazards.",
+      "find": "accessible air cargo feedstock or supply route; connected transport network, turning and loading space.",
+      "use": "freight storage hub specialized for air cargo; use specialization-specific recipes, equipment, and hazards."
+    },
+    "profile_shard": "BLD_6.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-000789",
+    "name": "Pipeline Freight Storage Hub",
+    "profile_card": {
+      "description": "Pipeline Freight Storage Hub. freight storage hub specialized for pipeline; use specialization-specific recipes, equipment, and hazards.",
+      "find": "accessible pipeline feedstock or supply route; connected transport network, turning and loading space.",
+      "use": "freight storage hub specialized for pipeline; use specialization-specific recipes, equipment, and hazards."
+    },
+    "profile_shard": "BLD_6.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-000790",
+    "name": "Orbital Cargo Freight Storage Hub",
+    "profile_card": {
+      "description": "Orbital Cargo Freight Storage Hub. freight storage hub specialized for orbital cargo; use specialization-specific recipes, equipment, and hazards.",
+      "find": "accessible orbital cargo feedstock or supply route; connected transport network, turning and loading space.",
+      "use": "freight storage hub specialized for orbital cargo; use specialization-specific recipes, equipment, and hazards."
+    },
+    "profile_shard": "BLD_6.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent",
+    "era_rank": 8,
+    "footprint_hint": "24×19 m",
+    "id": "BLD-000856",
+    "name": "Metallurgy Teaching Shelter",
+    "profile_card": {
+      "description": "Metallurgy stone monitor roof learning hall, shaded instruction area and inert generic samples. R0 visual envelope: 24 × 19 m on the ground plane (includes decorative exterior geometry, not construction footprint).",
+      "find": "Proposed accessible learning site near residents and suitable teaching materials. The source anticipates safe learning space; this is not a placement rule.",
+      "use": "An informal teaching shelter for introductory Metallurgy learning and discussion. Planned staff time, learning material and records; no active teaching system for this model."
+    },
+    "profile_shard": "BLD_6.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent",
+    "era_rank": 8,
+    "footprint_hint": "25×21 m",
+    "id": "BLD-000857",
+    "name": "Navigation Teaching Shelter",
+    "profile_card": {
+      "description": "Navigation raised architectural lookout and hipped learning house, open teaching terrace. R0 visual envelope: 25 × 21 m on the ground plane (includes decorative exterior geometry, not construction footprint).",
+      "find": "Proposed accessible learning site near residents and suitable teaching materials. The source anticipates safe learning space; this is not a placement rule.",
+      "use": "An informal teaching shelter for introductory Navigation learning and discussion. Planned staff time, learning material and records; no active teaching system for this model."
+    },
+    "profile_shard": "BLD_6.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent",
+    "era_rank": 8,
+    "footprint_hint": "23×19 m",
+    "id": "BLD-000858",
+    "name": "Medicine Teaching Shelter",
+    "profile_card": {
+      "description": "Medicine vaulted masonry instruction wing and covered reading porch, ornamental garden. R0 visual envelope: 23 × 19 m on the ground plane (includes decorative exterior geometry, not construction footprint).",
+      "find": "Proposed accessible learning site near residents and suitable teaching materials. The source anticipates safe learning space; this is not a placement rule.",
+      "use": "An informal teaching shelter for introductory Medicine learning and discussion. Planned staff time, learning material and records; no active teaching system for this model."
+    },
+    "profile_shard": "BLD_6.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent",
+    "era_rank": 8,
+    "footprint_hint": "26×21 m",
+    "id": "BLD-000859",
+    "name": "Engineering Teaching Shelter",
+    "profile_card": {
+      "description": "Engineering sawtooth study hall and open drafting veranda, abstract boards and benches. R0 visual envelope: 26 × 21 m on the ground plane (includes decorative exterior geometry, not construction footprint).",
+      "find": "Proposed accessible learning site near residents and suitable teaching materials. The source anticipates safe learning space; this is not a placement rule.",
+      "use": "An informal teaching shelter for introductory Engineering learning and discussion. Planned staff time, learning material and records; no active teaching system for this model."
+    },
+    "profile_shard": "BLD_6.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent",
+    "era_rank": 8,
+    "footprint_hint": "27×22 m",
+    "id": "BLD-000860",
+    "name": "Computing Teaching Shelter",
+    "profile_card": {
+      "description": "Computing contemporary flat/terraced study pavilion and covered classroom court. R0 visual envelope: 27 × 22 m on the ground plane (includes decorative exterior geometry, not construction footprint).",
+      "find": "Proposed accessible learning site near residents and suitable teaching materials. The source anticipates safe learning space; this is not a placement rule.",
+      "use": "An informal teaching shelter for introductory Computing learning and discussion. Planned staff time, learning material and records; no active teaching system for this model."
+    },
+    "profile_shard": "BLD_6.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent",
+    "era_rank": 8,
+    "footprint_hint": "24×20 m",
+    "id": "BLD-000891",
+    "name": "Literacy Knowledge Archive",
+    "profile_card": {
+      "description": "Literacy broad civic library hipped roof, portico and stepped entrance. R0 visual envelope: 24 × 20 m on the ground plane (includes decorative exterior geometry, not construction footprint).",
+      "find": "Proposed accessible learning site near residents and suitable teaching materials. The source anticipates safe learning space; this is not a placement rule.",
+      "use": "A knowledge archive for preserving Literacy records, learning material and institutional memory. Planned staff time, learning material and records; no active teaching system for this model."
+    },
+    "profile_shard": "BLD_6.json",
+    "proposed_owner_effect": "civic_info_records",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in civic_info_records"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent",
+    "era_rank": 8,
+    "footprint_hint": "25×21 m",
+    "id": "BLD-000892",
+    "name": "Numeracy Knowledge Archive",
+    "profile_card": {
+      "description": "Numeracy prominent rotunda and gabled records wing, geometric court. R0 visual envelope: 25 × 21 m on the ground plane (includes decorative exterior geometry, not construction footprint).",
+      "find": "Proposed accessible learning site near residents and suitable teaching materials. The source anticipates safe learning space; this is not a placement rule.",
+      "use": "A knowledge archive for preserving Numeracy records, learning material and institutional memory. Planned staff time, learning material and records; no active teaching system for this model."
+    },
+    "profile_shard": "BLD_6.json",
+    "proposed_owner_effect": "civic_info_records",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in civic_info_records"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent",
+    "era_rank": 8,
+    "footprint_hint": "27×22 m",
+    "id": "BLD-000893",
+    "name": "Agronomy Knowledge Archive",
+    "profile_card": {
+      "description": "Agronomy hipped central archive with two perpendicular record wings, planted court. R0 visual envelope: 27 × 22 m on the ground plane (includes decorative exterior geometry, not construction footprint).",
+      "find": "Proposed accessible learning site near residents and suitable teaching materials. The source anticipates safe learning space; this is not a placement rule.",
+      "use": "A knowledge archive for preserving Agronomy records, learning material and institutional memory. Planned staff time, learning material and records; no active teaching system for this model."
+    },
+    "profile_shard": "BLD_6.json",
+    "proposed_owner_effect": "civic_info_records",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in civic_info_records"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent",
+    "era_rank": 8,
+    "footprint_hint": "27×22 m",
+    "id": "BLD-000894",
+    "name": "Carpentry Knowledge Archive",
+    "profile_card": {
+      "description": "Carpentry tall gambrel records hall and compact hip-roof archive wing. R0 visual envelope: 27 × 22 m on the ground plane (includes decorative exterior geometry, not construction footprint).",
+      "find": "Proposed accessible learning site near residents and suitable teaching materials. The source anticipates safe learning space; this is not a placement rule.",
+      "use": "A knowledge archive for preserving Carpentry records, learning material and institutional memory. Planned staff time, learning material and records; no active teaching system for this model."
+    },
+    "profile_shard": "BLD_6.json",
+    "proposed_owner_effect": "civic_info_records",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in civic_info_records"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent",
+    "era_rank": 8,
+    "footprint_hint": "29×23 m",
+    "id": "BLD-000895",
+    "name": "Masonry Knowledge Archive",
+    "profile_card": {
+      "description": "Masonry heavy tall vaulted archive and transverse low vault, civic colonnade. R0 visual envelope: 29 × 23 m on the ground plane (includes decorative exterior geometry, not construction footprint).",
+      "find": "Proposed accessible learning site near residents and suitable teaching materials. The source anticipates safe learning space; this is not a placement rule.",
+      "use": "A knowledge archive for preserving Masonry records, learning material and institutional memory. Planned staff time, learning material and records; no active teaching system for this model."
+    },
+    "profile_shard": "BLD_6.json",
+    "proposed_owner_effect": "civic_info_records",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in civic_info_records"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent",
+    "era_rank": 8,
+    "footprint_hint": "30×24 m",
+    "id": "BLD-000896",
+    "name": "Metallurgy Knowledge Archive",
+    "profile_card": {
+      "description": "Metallurgy stepped closed archive structure and flat records annex, no production equipment. R0 visual envelope: 30 × 24 m on the ground plane (includes decorative exterior geometry, not construction footprint).",
+      "find": "Proposed accessible learning site near residents and suitable teaching materials. The source anticipates safe learning space; this is not a placement rule.",
+      "use": "A knowledge archive for preserving Metallurgy records, learning material and institutional memory. Planned staff time, learning material and records; no active teaching system for this model."
+    },
+    "profile_shard": "BLD_7.json",
+    "proposed_owner_effect": "civic_info_records",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in civic_info_records"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent",
+    "era_rank": 8,
+    "footprint_hint": "31×24 m",
+    "id": "BLD-000897",
+    "name": "Navigation Knowledge Archive",
+    "profile_card": {
+      "description": "Navigation raised narrow archive tower and long hipped civic pavilion, terrace. R0 visual envelope: 31 × 24 m on the ground plane (includes decorative exterior geometry, not construction footprint).",
+      "find": "Proposed accessible learning site near residents and suitable teaching materials. The source anticipates safe learning space; this is not a placement rule.",
+      "use": "A knowledge archive for preserving Navigation records, learning material and institutional memory. Planned staff time, learning material and records; no active teaching system for this model."
+    },
+    "profile_shard": "BLD_7.json",
+    "proposed_owner_effect": "civic_info_records",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in civic_info_records"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent",
+    "era_rank": 8,
+    "footprint_hint": "31×24 m",
+    "id": "BLD-000898",
+    "name": "Medicine Knowledge Archive",
+    "profile_card": {
+      "description": "Medicine paired pale hipped/gabled records wings and little polygonal reception, planted court. R0 visual envelope: 31 × 24 m on the ground plane (includes decorative exterior geometry, not construction footprint).",
+      "find": "Proposed accessible learning site near residents and suitable teaching materials. The source anticipates safe learning space; this is not a placement rule.",
+      "use": "A knowledge archive for preserving Medicine records, learning material and institutional memory. Planned staff time, learning material and records; no active teaching system for this model."
+    },
+    "profile_shard": "BLD_7.json",
+    "proposed_owner_effect": "civic_info_records",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in civic_info_records"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent",
+    "era_rank": 8,
+    "footprint_hint": "33×25 m",
+    "id": "BLD-000899",
+    "name": "Engineering Knowledge Archive",
+    "profile_card": {
+      "description": "Engineering monitor roof record block and tall stepped archive wing, covered civic forecourt. R0 visual envelope: 33 × 25 m on the ground plane (includes decorative exterior geometry, not construction footprint).",
+      "find": "Proposed accessible learning site near residents and suitable teaching materials. The source anticipates safe learning space; this is not a placement rule.",
+      "use": "A knowledge archive for preserving Engineering records, learning material and institutional memory. Planned staff time, learning material and records; no active teaching system for this model."
+    },
+    "profile_shard": "BLD_7.json",
+    "proposed_owner_effect": "civic_info_records",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in civic_info_records"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent",
+    "era_rank": 8,
+    "footprint_hint": "33×25 m",
+    "id": "BLD-000900",
+    "name": "Computing Knowledge Archive",
+    "profile_card": {
+      "description": "Computing modern faceted archive with flat opaque wing and sheltered civic terrace. R0 visual envelope: 33 × 25 m on the ground plane (includes decorative exterior geometry, not construction footprint).",
+      "find": "Proposed accessible learning site near residents and suitable teaching materials. The source anticipates safe learning space; this is not a placement rule.",
+      "use": "A knowledge archive for preserving Computing records, learning material and institutional memory. Planned staff time, learning material and records; no active teaching system for this model."
+    },
+    "profile_shard": "BLD_7.json",
+    "proposed_owner_effect": "civic_info_records",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in civic_info_records"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-001441",
+    "name": "Braided River River Trading House",
+    "profile_card": {
+      "description": "Braided River River Trading House. river trading house specialized for **Braided River**; retain only if adaptation changes operating rules, hazard response, research topic, or material/biome requirements.",
+      "find": "flood elevation, bank erosion, groundwater, navigable access; verify local **braided river** suitability. No resource collection or habitat use without a valid world-state source.",
+      "use": "shelter; household occupancy; wastewater; determine exact recipes, yields, quality, losses, waste and time in the linked recipe table."
+    },
+    "profile_shard": "BLD_11.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-001442",
+    "name": "Meandering River River Trading House",
+    "profile_card": {
+      "description": "Meandering River River Trading House. river trading house specialized for **Meandering River**; retain only if adaptation changes operating rules, hazard response, research topic, or material/biome requirements.",
+      "find": "flood elevation, bank erosion, groundwater, navigable access; verify local **meandering river** suitability. No resource collection or habitat use without a valid world-state source.",
+      "use": "shelter; household occupancy; wastewater; determine exact recipes, yields, quality, losses, waste and time in the linked recipe table."
+    },
+    "profile_shard": "BLD_11.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-001443",
+    "name": "Tropical Delta River Trading House",
+    "profile_card": {
+      "description": "Tropical Delta River Trading House. river trading house specialized for **Tropical Delta**; retain only if adaptation changes operating rules, hazard response, research topic, or material/biome requirements.",
+      "find": "flood elevation, bank erosion, groundwater, navigable access; verify local **tropical delta** suitability. No resource collection or habitat use without a valid world-state source.",
+      "use": "shelter; household occupancy; wastewater; determine exact recipes, yields, quality, losses, waste and time in the linked recipe table."
+    },
+    "profile_shard": "BLD_11.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-001444",
+    "name": "Temperate Delta River Trading House",
+    "profile_card": {
+      "description": "Temperate Delta River Trading House. river trading house specialized for **Temperate Delta**; retain only if adaptation changes operating rules, hazard response, research topic, or material/biome requirements.",
+      "find": "flood elevation, bank erosion, groundwater, navigable access; verify local **temperate delta** suitability. No resource collection or habitat use without a valid world-state source.",
+      "use": "shelter; household occupancy; wastewater; determine exact recipes, yields, quality, losses, waste and time in the linked recipe table."
+    },
+    "profile_shard": "BLD_11.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-001445",
+    "name": "Seasonal Floodplain River Trading House",
+    "profile_card": {
+      "description": "Seasonal Floodplain River Trading House. river trading house specialized for **Seasonal Floodplain**; retain only if adaptation changes operating rules, hazard response, research topic, or material/biome requirements.",
+      "find": "flood elevation, bank erosion, groundwater, navigable access; verify local **seasonal floodplain** suitability. No resource collection or habitat use without a valid world-state source.",
+      "use": "shelter; household occupancy; wastewater; determine exact recipes, yields, quality, losses, waste and time in the linked recipe table."
+    },
+    "profile_shard": "BLD_11.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-001446",
+    "name": "High Sediment River River Trading House",
+    "profile_card": {
+      "description": "High Sediment River River Trading House. river trading house specialized for **High Sediment River**; retain only if adaptation changes operating rules, hazard response, research topic, or material/biome requirements.",
+      "find": "flood elevation, bank erosion, groundwater, navigable access; verify local **high sediment river** suitability. No resource collection or habitat use without a valid world-state source.",
+      "use": "shelter; household occupancy; wastewater; determine exact recipes, yields, quality, losses, waste and time in the linked recipe table."
+    },
+    "profile_shard": "BLD_11.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-001447",
+    "name": "Cold River River Trading House",
+    "profile_card": {
+      "description": "Cold River River Trading House. river trading house specialized for **Cold River**; retain only if adaptation changes operating rules, hazard response, research topic, or material/biome requirements.",
+      "find": "flood elevation, bank erosion, groundwater, navigable access; verify local **cold river** suitability. No resource collection or habitat use without a valid world-state source.",
+      "use": "shelter; household occupancy; wastewater; determine exact recipes, yields, quality, losses, waste and time in the linked recipe table."
+    },
+    "profile_shard": "BLD_11.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-001448",
+    "name": "Reed-Fringed Bank River Trading House",
+    "profile_card": {
+      "description": "Reed-Fringed Bank River Trading House. river trading house specialized for **Reed-Fringed Bank**; retain only if adaptation changes operating rules, hazard response, research topic, or material/biome requirements.",
+      "find": "flood elevation, bank erosion, groundwater, navigable access; verify local **reed-fringed bank** suitability. No resource collection or habitat use without a valid world-state source.",
+      "use": "shelter; household occupancy; wastewater; determine exact recipes, yields, quality, losses, waste and time in the linked recipe table."
+    },
+    "profile_shard": "BLD_11.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-001450",
+    "name": "Mountain River River Trading House",
+    "profile_card": {
+      "description": "Mountain River River Trading House. river trading house specialized for **Mountain River**; retain only if adaptation changes operating rules, hazard response, research topic, or material/biome requirements.",
+      "find": "flood elevation, bank erosion, groundwater, navigable access; verify local **mountain river** suitability. No resource collection or habitat use without a valid world-state source.",
+      "use": "shelter; household occupancy; wastewater; determine exact recipes, yields, quality, losses, waste and time in the linked recipe table."
+    },
+    "profile_shard": "BLD_11.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-001662",
+    "name": "Grassland Seeds Plant Sorting Shelter",
+    "profile_card": {
+      "description": "Grassland Seeds Plant Sorting Shelter. plant sorting shelter specialized for **Grassland Seeds**; retain only if adaptation changes operating rules, hazard response, research topic, or material/biome requirements.",
+      "find": "actual harvestable plant population, safe access, seasonal yield; verify local **grassland seeds** suitability. No resource collection or habitat use without a valid world-state source.",
+      "use": "sorted plant harvest; seeds; plant residues; determine exact recipes, yields, quality, losses, waste and time in the linked recipe table."
+    },
+    "profile_shard": "BLD_12.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-001664",
+    "name": "Desert Succulents Plant Sorting Shelter",
+    "profile_card": {
+      "description": "Desert Succulents Plant Sorting Shelter. plant sorting shelter specialized for **Desert Succulents**; retain only if adaptation changes operating rules, hazard response, research topic, or material/biome requirements.",
+      "find": "actual harvestable plant population, safe access, seasonal yield; verify local **desert succulents** suitability. No resource collection or habitat use without a valid world-state source.",
+      "use": "sorted plant harvest; seeds; plant residues; determine exact recipes, yields, quality, losses, waste and time in the linked recipe table."
+    },
+    "profile_shard": "BLD_13.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-001665",
+    "name": "Mountain Herbs Plant Sorting Shelter",
+    "profile_card": {
+      "description": "Mountain Herbs Plant Sorting Shelter. plant sorting shelter specialized for **Mountain Herbs**; retain only if adaptation changes operating rules, hazard response, research topic, or material/biome requirements.",
+      "find": "actual harvestable plant population, safe access, seasonal yield; verify local **mountain herbs** suitability. No resource collection or habitat use without a valid world-state source.",
+      "use": "sorted plant harvest; seeds; plant residues; determine exact recipes, yields, quality, losses, waste and time in the linked recipe table."
+    },
+    "profile_shard": "BLD_13.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-001667",
+    "name": "Coastal Halophytes Plant Sorting Shelter",
+    "profile_card": {
+      "description": "Coastal Halophytes Plant Sorting Shelter. plant sorting shelter specialized for **Coastal Halophytes**; retain only if adaptation changes operating rules, hazard response, research topic, or material/biome requirements.",
+      "find": "actual harvestable plant population, safe access, seasonal yield; verify local **coastal halophytes** suitability. No resource collection or habitat use without a valid world-state source.",
+      "use": "sorted plant harvest; seeds; plant residues; determine exact recipes, yields, quality, losses, waste and time in the linked recipe table."
+    },
+    "profile_shard": "BLD_13.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-001668",
+    "name": "Savanna Tubers Plant Sorting Shelter",
+    "profile_card": {
+      "description": "Savanna Tubers Plant Sorting Shelter. plant sorting shelter specialized for **Savanna Tubers**; retain only if adaptation changes operating rules, hazard response, research topic, or material/biome requirements.",
+      "find": "actual harvestable plant population, safe access, seasonal yield; verify local **savanna tubers** suitability. No resource collection or habitat use without a valid world-state source.",
+      "use": "sorted plant harvest; seeds; plant residues; determine exact recipes, yields, quality, losses, waste and time in the linked recipe table."
+    },
+    "profile_shard": "BLD_13.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-001669",
+    "name": "Tundra Berries Plant Sorting Shelter",
+    "profile_card": {
+      "description": "Tundra Berries Plant Sorting Shelter. plant sorting shelter specialized for **Tundra Berries**; retain only if adaptation changes operating rules, hazard response, research topic, or material/biome requirements.",
+      "find": "actual harvestable plant population, safe access, seasonal yield; verify local **tundra berries** suitability. No resource collection or habitat use without a valid world-state source.",
+      "use": "sorted plant harvest; seeds; plant residues; determine exact recipes, yields, quality, losses, waste and time in the linked recipe table."
+    },
+    "profile_shard": "BLD_13.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-001670",
+    "name": "Riverbank Medicinals Plant Sorting Shelter",
+    "profile_card": {
+      "description": "Riverbank Medicinals Plant Sorting Shelter. plant sorting shelter specialized for **Riverbank Medicinals**; retain only if adaptation changes operating rules, hazard response, research topic, or material/biome requirements.",
+      "find": "actual harvestable plant population, safe access, seasonal yield; verify local **riverbank medicinals** suitability. No resource collection or habitat use without a valid world-state source.",
+      "use": "sorted plant harvest; seeds; plant residues; determine exact recipes, yields, quality, losses, waste and time in the linked recipe table."
+    },
+    "profile_shard": "BLD_13.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-001697",
+    "name": "Coastal Halophytes Botanical Resource Depot",
+    "profile_card": {
+      "description": "Coastal Halophytes Botanical Resource Depot. botanical resource depot specialized for **Coastal Halophytes**; retain only if adaptation changes operating rules, hazard response, research topic, or material/biome requirements.",
+      "find": "actual harvestable plant population, safe access, seasonal yield; verify local **coastal halophytes** suitability. No resource collection or habitat use without a valid world-state source.",
+      "use": "sorted plant harvest; seeds; plant residues; determine exact recipes, yields, quality, losses, waste and time in the linked recipe table."
+    },
+    "profile_shard": "BLD_13.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-001821",
+    "name": "Edible Seaweed Intertidal Storage Shed",
+    "profile_card": {
+      "description": "Edible Seaweed Intertidal Storage Shed. intertidal storage shed specialized for **Edible Seaweed**; retain only if adaptation changes operating rules, hazard response, research topic, or material/biome requirements.",
+      "find": "tidal accessibility, water quality, protected habitats, storm exposure; verify local **edible seaweed** suitability. No resource collection or habitat use without a valid world-state source.",
+      "use": "harvested marine resources; shells; organic waste; determine exact recipes, yields, quality, losses, waste and time in the linked recipe table."
+    },
+    "profile_shard": "BLD_14.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-001822",
+    "name": "Kelp Intertidal Storage Shed",
+    "profile_card": {
+      "description": "Kelp Intertidal Storage Shed. intertidal storage shed specialized for **Kelp**; retain only if adaptation changes operating rules, hazard response, research topic, or material/biome requirements.",
+      "find": "tidal accessibility, water quality, protected habitats, storm exposure; verify local **kelp** suitability. No resource collection or habitat use without a valid world-state source.",
+      "use": "harvested marine resources; shells; organic waste; determine exact recipes, yields, quality, losses, waste and time in the linked recipe table."
+    },
+    "profile_shard": "BLD_14.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-001823",
+    "name": "Mussels Intertidal Storage Shed",
+    "profile_card": {
+      "description": "Mussels Intertidal Storage Shed. intertidal storage shed specialized for **Mussels**; retain only if adaptation changes operating rules, hazard response, research topic, or material/biome requirements.",
+      "find": "tidal accessibility, water quality, protected habitats, storm exposure; verify local **mussels** suitability. No resource collection or habitat use without a valid world-state source.",
+      "use": "harvested marine resources; shells; organic waste; determine exact recipes, yields, quality, losses, waste and time in the linked recipe table."
+    },
+    "profile_shard": "BLD_14.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-001825",
+    "name": "Clams Intertidal Storage Shed",
+    "profile_card": {
+      "description": "Clams Intertidal Storage Shed. intertidal storage shed specialized for **Clams**; retain only if adaptation changes operating rules, hazard response, research topic, or material/biome requirements.",
+      "find": "tidal accessibility, water quality, protected habitats, storm exposure; verify local **clams** suitability. No resource collection or habitat use without a valid world-state source.",
+      "use": "harvested marine resources; shells; organic waste; determine exact recipes, yields, quality, losses, waste and time in the linked recipe table."
+    },
+    "profile_shard": "BLD_14.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-001827",
+    "name": "Sea Salt Intertidal Storage Shed",
+    "profile_card": {
+      "description": "Sea Salt Intertidal Storage Shed. intertidal storage shed specialized for **Sea Salt**; retain only if adaptation changes operating rules, hazard response, research topic, or material/biome requirements.",
+      "find": "tidal accessibility, water quality, protected habitats, storm exposure; verify local **sea salt** suitability. No resource collection or habitat use without a valid world-state source.",
+      "use": "harvested marine resources; shells; organic waste; determine exact recipes, yields, quality, losses, waste and time in the linked recipe table."
+    },
+    "profile_shard": "BLD_14.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-001828",
+    "name": "Driftwood Intertidal Storage Shed",
+    "profile_card": {
+      "description": "Driftwood Intertidal Storage Shed. intertidal storage shed specialized for **Driftwood**; retain only if adaptation changes operating rules, hazard response, research topic, or material/biome requirements.",
+      "find": "tidal accessibility, water quality, protected habitats, storm exposure; verify local **driftwood** suitability. No resource collection or habitat use without a valid world-state source.",
+      "use": "harvested marine resources; shells; organic waste; determine exact recipes, yields, quality, losses, waste and time in the linked recipe table."
+    },
+    "profile_shard": "BLD_14.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/asset_status.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-001830",
+    "name": "Marine Shells Intertidal Storage Shed",
+    "profile_card": {
+      "description": "Marine Shells Intertidal Storage Shed. intertidal storage shed specialized for **Marine Shells**; retain only if adaptation changes operating rules, hazard response, research topic, or material/biome requirements.",
+      "find": "tidal accessibility, water quality, protected habitats, storm exposure; verify local **marine shells** suitability. No resource collection or habitat use without a valid world-state source.",
+      "use": "harvested marine resources; shells; organic waste; determine exact recipes, yields, quality, losses, waste and time in the linked recipe table."
+    },
+    "profile_shard": "BLD_14.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/legacy_priority_buildings_001.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-005826",
+    "name": "Industrial textile dye house",
+    "profile_card": {
+      "description": "Industrial Dye House — Low-Resource. 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.",
+      "find": "fiber supply and clean water; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "use": "75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits."
+    },
+    "profile_shard": "BLD_45.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/legacy_priority_buildings_001.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-005886",
+    "name": "Animal-powered grain mill shelter",
+    "profile_card": {
+      "description": "Animal Powered Mill — Low-Resource. 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.",
+      "find": "grain access and hygienic site; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "use": "75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits."
+    },
+    "profile_shard": "BLD_45.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/legacy_priority_buildings_002_004.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-005966",
+    "name": "Cheese aging cellars exterior",
+    "profile_card": {
+      "description": "Cheese Aging Cellar — Low-Resource. 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.",
+      "find": "livestock region with clean water; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "use": "75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits."
+    },
+    "profile_shard": "BLD_46.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/legacy_priority_buildings_002_004.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-006196",
+    "name": "Coastal desalination house",
+    "profile_card": {
+      "description": "Coastal Desalination House — Low-Resource. 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.",
+      "find": "stable coast above mapped surge limits; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "use": "75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits."
+    },
+    "profile_shard": "BLD_48.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/legacy_priority_buildings_002_004.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-006516",
+    "name": "Electronic scrap recovery depot",
+    "profile_card": {
+      "description": "Electronic Waste Recovery Plant — Low-Resource. 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.",
+      "find": "industrial site with containment; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "use": "75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits."
+    },
+    "profile_shard": "BLD_50.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/legacy_priority_buildings_002_004.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-006586",
+    "name": "Flywheel energy storage hall exterior",
+    "profile_card": {
+      "description": "Flywheel Storage Plant — Low-Resource. 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.",
+      "find": "safe utility corridor and grid access; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "use": "75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits."
+    },
+    "profile_shard": "BLD_51.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/legacy_priority_buildings_002_004.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-006591",
+    "name": "Thermal energy storage exterior",
+    "profile_card": {
+      "description": "Thermal Storage Facility — Low-Resource. 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.",
+      "find": "safe utility corridor and grid access; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "use": "75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits."
+    },
+    "profile_shard": "BLD_51.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/legacy_priority_buildings_002_004.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-006851",
+    "name": "Census and civil registry exterior",
+    "profile_card": {
+      "description": "Census Registry — Low-Resource. 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.",
+      "find": "accessible secure civic site; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "use": "75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits."
+    },
+    "profile_shard": "BLD_53.json",
+    "proposed_owner_effect": "civic_info_records",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in civic_info_records"
+  },
+  {
+    "asset_source_ref": "docs/assets/legacy_priority_buildings_002_004.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-006861",
+    "name": "Civic courthouse exterior",
+    "profile_card": {
+      "description": "Court House — Low-Resource. 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.",
+      "find": "accessible secure civic site; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "use": "75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits."
+    },
+    "profile_shard": "BLD_53.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/legacy_priority_buildings_002_004.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-006966",
+    "name": "Messenger relay house",
+    "profile_card": {
+      "description": "Messenger Relay House — Low-Resource. 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.",
+      "find": "line of sight or network corridor; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "use": "75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits."
+    },
+    "profile_shard": "BLD_54.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/legacy_priority_buildings_002_004.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-007051",
+    "name": "Riverbank restoration depot",
+    "profile_card": {
+      "description": "Riverbank Restoration Depot — Low-Resource. 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.",
+      "find": "degraded habitat with restoration plan; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "use": "75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits."
+    },
+    "profile_shard": "BLD_55.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/legacy_priority_buildings_002_004.md",
+    "category": "Building exterior",
+    "era": "Technology-dependent design",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "BLD-007126",
+    "name": "Space greenhouse exterior",
+    "profile_card": {
+      "description": "Space Greenhouse — Low-Resource. 75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits.",
+      "find": "stable orbit or verified planetary site; prohibit when the essential deposit/flux, hazard mitigation, water rights or logistics are absent.",
+      "use": "75% of archetype reference throughput; staff demand 135% of reference; constrained by inventories, skills, grid, transport and local environmental limits."
+    },
+    "profile_shard": "BLD_55.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "assets/runtime/infrastructure/Infrastructure_Transit_Shore_003.glb",
+    "category": "Infrastructure module",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "INF-000061",
+    "name": "Lighthouse — tapered masonry tower shell with opaque upper room and gallery, no light device",
+    "profile_card": {
+      "description": "Tapered masonry tower shell with opaque upper room and gallery, no light device.",
+      "find": "Prominent coastal or harbor approach location. Intended placement or inventory context, not a confirmed available facility.",
+      "use": "Lighthouse visual landmark; no installed light or navigation capability."
+    },
+    "profile_shard": "INF.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "assets/runtime/infrastructure/Infrastructure_Civilian_Logistics_004.glb",
+    "category": "Infrastructure module",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "INF-000076",
+    "name": "Hangar — large arched corrugated opaque civilian aircraft shelter exterior with closed dark facade panels",
+    "profile_card": {
+      "description": "Large arched corrugated opaque civilian aircraft shelter exterior with closed dark facade panels.",
+      "find": "Planned civilian airfield or airport service area. Intended placement or inventory context, not a confirmed available facility.",
+      "use": "Civilian aircraft shelter exterior; no aircraft or interior added."
+    },
+    "profile_shard": "INF.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "assets/runtime/infrastructure/Infrastructure_Civilian_Logistics_004.glb",
+    "category": "Infrastructure module",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "INF-000089",
+    "name": "High-altitude airship mooring mast — slender civilian landmark mast with decorative circular cap and closed base shelter",
+    "profile_card": {
+      "description": "Slender civilian landmark mast with decorative circular cap and closed base shelter.",
+      "find": "Planned airship terminal or service area. Intended placement or inventory context, not a confirmed available facility.",
+      "use": "Speculative civilian airship mooring landmark."
+    },
+    "profile_shard": "INF.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "assets/runtime/infrastructure/Infrastructure_Civilian_Logistics_004.glb",
+    "category": "Infrastructure module",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "INF-000097",
+    "name": "Grain elevator — modern tall grouped cylindrical storage-shell cluster and closed head house",
+    "profile_card": {
+      "description": "Modern tall grouped cylindrical storage-shell cluster and closed head house.",
+      "find": "Agricultural logistics or rail freight district. Intended placement or inventory context, not a confirmed available facility.",
+      "use": "Grain-storage complex silhouette; no storage volume or production assigned."
+    },
+    "profile_shard": "INF.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/priority_commercial_status_002.md",
+    "category": "Civilian facility exterior",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": "8.8×6.7 m",
+    "id": "PBL-000025",
+    "name": "Cheese and yogurt production house",
+    "profile_card": {
+      "description": "Gabled cream dairy house. Authored 8.8 × 6.7 m nominal exterior footprint; not a full real-world engineering scale.",
+      "find": "Food-processing area with milk supply and refrigeration. Proposed location context; no current placeable construction definition for this visual.",
+      "use": "Proposed cheese and yogurt production. Intended planning use only; no implemented service or production for this specific model."
+    },
+    "profile_shard": "PBL.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/priority_commercial_status_002.md",
+    "category": "Civilian facility exterior",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": "15.5×11 m",
+    "id": "PBL-000034",
+    "name": "Cold-chain distribution warehouse",
+    "profile_card": {
+      "description": "White-and-blue cold warehouse. Authored 15.5 × 11 m nominal exterior footprint; not a full real-world engineering scale.",
+      "find": "Food transport hub. Proposed location context; no current placeable construction definition for this visual.",
+      "use": "Temperature-controlled distribution concept. Intended planning use only; no implemented service or production for this specific model."
+    },
+    "profile_shard": "PBL.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/priority_commercial_status_002.md",
+    "category": "Civilian facility exterior",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": "13.5×11 m",
+    "id": "PBL-000038",
+    "name": "Textile and leather recycling depot",
+    "profile_card": {
+      "description": "Brick recycling depot with green trim. Authored 13.5 × 11 m nominal exterior footprint; not a full real-world engineering scale.",
+      "find": "Waste collection and transport area. Proposed location context; no current placeable construction definition for this visual.",
+      "use": "Recovery of textile and leather materials. Intended planning use only; no implemented service or production for this specific model."
+    },
+    "profile_shard": "PBL.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/priority_commercial_status_003.md",
+    "category": "Civilian facility exterior",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": "11.2×8.5 m",
+    "id": "PBL-000040",
+    "name": "Ambulance dispatch depot",
+    "profile_card": {
+      "description": "Red-trimmed dispatch depot. Authored 11.2 × 8.5 m nominal exterior footprint; not a full real-world engineering scale.",
+      "find": "Road-accessible healthcare district. Proposed location context; no current placeable construction definition for this visual.",
+      "use": "Emergency medical transport staging. Intended planning use only; no implemented service or production for this specific model."
+    },
+    "profile_shard": "PBL.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/priority_commercial_status_003.md",
+    "category": "Civilian facility exterior",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": "15×11 m",
+    "id": "PBL-000041",
+    "name": "Garbage truck loading and transfer depot",
+    "profile_card": {
+      "description": "Steel and green transfer shell. Authored 15 × 11 m nominal exterior footprint; not a full real-world engineering scale.",
+      "find": "Designated waste and transport district. Proposed location context; no current placeable construction definition for this visual.",
+      "use": "Municipal refuse vehicle staging. Intended planning use only; no implemented service or production for this specific model."
+    },
+    "profile_shard": "PBL.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/priority_commercial_status_003.md",
+    "category": "Civilian facility exterior",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": "13×10 m",
+    "id": "PBL-000042",
+    "name": "Emergency service vehicle depot",
+    "profile_card": {
+      "description": "Brick emergency-service station. Authored 13 × 10 m nominal exterior footprint; not a full real-world engineering scale.",
+      "find": "Road-accessible civic service area. Proposed location context; no current placeable construction definition for this visual.",
+      "use": "Responder vehicle staging. Intended planning use only; no implemented service or production for this specific model."
+    },
+    "profile_shard": "PBL.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/priority_commercial_status_003.md",
+    "category": "Civilian facility exterior",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": "15×10 m",
+    "id": "PBL-000043",
+    "name": "Electric fleet charging depot",
+    "profile_card": {
+      "description": "Steel and blue charging depot. Authored 15 × 10 m nominal exterior footprint; not a full real-world engineering scale.",
+      "find": "Service yard with future electric utility access. Proposed location context; no current placeable construction definition for this visual.",
+      "use": "Electric fleet charging concept. Intended planning use only; no implemented service or production for this specific model."
+    },
+    "profile_shard": "PBL.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/priority_commercial_status_003.md",
+    "category": "Civilian facility exterior",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": "13.5×10.4 m",
+    "id": "PBL-000055",
+    "name": "Robotics maintenance and automation depot",
+    "profile_card": {
+      "description": "Steel and orange garage exterior. Authored 13.5 × 10.4 m nominal exterior footprint; not a full real-world engineering scale.",
+      "find": "Industrial or logistics support district. Proposed location context; no current placeable construction definition for this visual.",
+      "use": "Civilian automation maintenance. Intended planning use only; no implemented service or production for this specific model."
+    },
+    "profile_shard": "PBL.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/priority_commercial_status_003.md",
+    "category": "Civilian facility exterior",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": "14.7×10.6 m",
+    "id": "PBL-000058",
+    "name": "Bonded customs warehouse exterior",
+    "profile_card": {
+      "description": "Brick customs warehouse exterior. Authored 14.7 × 10.6 m nominal exterior footprint; not a full real-world engineering scale.",
+      "find": "Transport gateway. Proposed location context; no current placeable construction definition for this visual.",
+      "use": "Controlled freight inventory and trade logistics. Intended planning use only; no implemented service or production for this specific model."
+    },
+    "profile_shard": "PBL.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/priority_commercial_status_003.md",
+    "category": "Civilian facility exterior",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": "12.4×9.2 m",
+    "id": "PBL-000061",
+    "name": "Automated warehouse robot charging depot",
+    "profile_card": {
+      "description": "Steel-and-teal logistics depot. Authored 12.4 × 9.2 m nominal exterior footprint; not a full real-world engineering scale.",
+      "find": "Logistics site with future power services. Proposed location context; no current placeable construction definition for this visual.",
+      "use": "Charging and service of warehouse automation. Intended planning use only; no implemented service or production for this specific model."
+    },
+    "profile_shard": "PBL.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/priority_commercial_status_005_006.md",
+    "category": "Civilian facility exterior",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": "8.2×6 m",
+    "id": "PBL-000092",
+    "name": "Turkey range shelter",
+    "profile_card": {
+      "description": "Wide timber range shelter. Authored 8.2 × 6 m nominal exterior footprint; not a full real-world engineering scale.",
+      "find": "Spacious husbandry site. Proposed location context; no current placeable construction definition for this visual.",
+      "use": "Turkey housing support concept. Intended planning use only; no implemented service or production for this specific model."
+    },
+    "profile_shard": "PBL.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/priority_commercial_status_005_006.md",
+    "category": "Civilian facility exterior",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": "5.5×4.3 m",
+    "id": "PBL-000095",
+    "name": "Guinea fowl roost and shelter",
+    "profile_card": {
+      "description": "Timber roost shelter. Authored 5.5 × 4.3 m nominal exterior footprint; not a full real-world engineering scale.",
+      "find": "Poultry husbandry area. Proposed location context; no current placeable construction definition for this visual.",
+      "use": "Guinea-fowl accommodation. Intended planning use only; no implemented service or production for this specific model."
+    },
+    "profile_shard": "PBL.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/priority_commercial_status_005_006.md",
+    "category": "Civilian facility exterior",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": "4.6×3.9 m",
+    "id": "PBL-000100",
+    "name": "Chick brooder heat shelter",
+    "profile_card": {
+      "description": "Compact timber brooder shelter. Authored 4.6 × 3.9 m nominal exterior footprint; not a full real-world engineering scale.",
+      "find": "Protected managed poultry site. Proposed location context; no current placeable construction definition for this visual.",
+      "use": "Chick care concept. Intended planning use only; no implemented service or production for this specific model."
+    },
+    "profile_shard": "PBL.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/priority_commercial_status_005_006.md",
+    "category": "Civilian facility exterior",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": "8.5×5.9 m",
+    "id": "PBL-000108",
+    "name": "Greenhouse exterior",
+    "profile_card": {
+      "description": "Glazed metal-framed greenhouse shell. Authored 8.5 × 5.9 m nominal exterior footprint; not a full real-world engineering scale.",
+      "find": "Agricultural area with future water service. Proposed location context; no current placeable construction definition for this visual.",
+      "use": "Protected cultivation concept. Intended planning use only; no implemented service or production for this specific model."
+    },
+    "profile_shard": "PBL.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/priority_commercial_status_007_008.md",
+    "category": "Civilian facility exterior",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": "9.8×7.4 m",
+    "id": "PBL-000137",
+    "name": "Glass furnace and annealing house",
+    "profile_card": {
+      "description": "Brick and dark-trimmed furnace-house shell. Authored 9.8 × 7.4 m nominal exterior footprint; not a full real-world engineering scale.",
+      "find": "Industrial site. Proposed location context; no current placeable construction definition for this visual.",
+      "use": "Glass manufacture concept. Intended planning use only; no implemented service or production for this specific model."
+    },
+    "profile_shard": "PBL.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/priority_commercial_status_007_008.md",
+    "category": "Civilian facility exterior",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": "10.4×8.8 m",
+    "id": "PBL-000159",
+    "name": "Emergency food and water distribution depot",
+    "profile_card": {
+      "description": "Cream depot with red trim. Authored 10.4 × 8.8 m nominal exterior footprint; not a full real-world engineering scale.",
+      "find": "Accessible civic logistics area. Proposed location context; no current placeable construction definition for this visual.",
+      "use": "Stored essentials distribution during emergencies. Intended planning use only; no implemented service or production for this specific model."
+    },
+    "profile_shard": "PBL.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "docs/assets/priority_commercial_status_007_008.md",
+    "category": "Civilian facility exterior",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": "9.1×7.6 m",
+    "id": "PBL-000160",
+    "name": "Earthquake-resistant emergency shelter exterior",
+    "profile_card": {
+      "description": "Low cream-and-orange emergency shelter. Authored 9.1 × 7.6 m nominal exterior footprint; not a full real-world engineering scale.",
+      "find": "Accessible emergency-service site. Proposed location context; no current placeable construction definition for this visual.",
+      "use": "Temporary shelter concept. Intended planning use only; no implemented service or production for this specific model."
+    },
+    "profile_shard": "PBL.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/priority_commercial_status_007_008.md",
+    "category": "Civilian facility exterior",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": "8.5×6.8 m",
+    "id": "PBL-000169",
+    "name": "Advanced disaster-resistant microgrid shelter",
+    "profile_card": {
+      "description": "Steel-and-teal emergency microgrid shelter. Authored 8.5 × 6.8 m nominal exterior footprint; not a full real-world engineering scale.",
+      "find": "Future essential-service district. Proposed location context; no current placeable construction definition for this visual.",
+      "use": "Resilient utility service concept. Intended planning use only; no implemented service or production for this specific model."
+    },
+    "profile_shard": "PBL.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/priority_commercial_status_007_008.md",
+    "category": "Civilian facility exterior",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": "7.2×5.4 m",
+    "id": "PBL-000171",
+    "name": "Fictional silkwing moth rearing house",
+    "profile_card": {
+      "description": "Timber-and-purple fictional rearing house. Authored 7.2 × 5.4 m nominal exterior footprint; not a full real-world engineering scale.",
+      "find": "Future managed Silkwing habitat. Proposed location context; no current placeable construction definition for this visual.",
+      "use": "Silkwing husbandry and silk planning concept. Intended planning use only; no implemented service or production for this specific model."
+    },
+    "profile_shard": "PBL.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  },
+  {
+    "asset_source_ref": "docs/assets/priority_commercial_status_009_010.md",
+    "category": "Civilian facility exterior",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": "12.8×10.2 m",
+    "id": "PBL-000191",
+    "name": "Industrial chemical storage tank farm",
+    "profile_card": {
+      "description": "Sealed steel-and-orange tank-farm silhouette. Authored 12.8 × 10.2 m nominal exterior footprint; not a full real-world engineering scale.",
+      "find": "Designated abstract restricted industrial area. Proposed location context; no current placeable construction definition for this visual.",
+      "use": "Inert industrial storage scenery. Intended planning use only; no implemented service or production for this specific model."
+    },
+    "profile_shard": "PBL.json",
+    "proposed_owner_effect": "storage_specialized_stock",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in storage_specialized_stock"
+  },
+  {
+    "asset_source_ref": "assets/runtime/water/Water_Sources_Storage_001.glb",
+    "category": "Water infrastructure exterior",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "WTR-000023",
+    "name": "Timber water tank",
+    "profile_card": {
+      "description": "Closed timber tank exterior with staved silhouette.",
+      "find": "Settlement water-service or storage area. Intended placement or inventory context, not a confirmed available facility. Planning progression: Water tanks and storage; Prehistoric/Neolithic.",
+      "use": "Historic water-storage visual, without any assigned water stock or capacity."
+    },
+    "profile_shard": "WTR.json",
+    "proposed_owner_effect": "water_well_cistern",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in water_well_cistern"
+  },
+  {
+    "asset_source_ref": "assets/runtime/water/Water_Sources_Storage_001.glb",
+    "category": "Water infrastructure exterior",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "WTR-000024",
+    "name": "Elevated metal water tank",
+    "profile_card": {
+      "description": "Metal tank silhouette elevated on exterior supports.",
+      "find": "Planned water-distribution or storage site. Intended placement or inventory context, not a confirmed available facility. Planning progression: Water tanks and storage; Industrial–Modern.",
+      "use": "Elevated water-storage marker."
+    },
+    "profile_shard": "WTR.json",
+    "proposed_owner_effect": "water_well_cistern",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in water_well_cistern"
+  },
+  {
+    "asset_source_ref": "assets/runtime/water/Water_Sources_Storage_001.glb",
+    "category": "Water infrastructure exterior",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "WTR-000025",
+    "name": "Ribbed rooftop water tank",
+    "profile_card": {
+      "description": "Ribbed closed rooftop tank exterior.",
+      "find": "Suitable planned building roof or service area. Intended placement or inventory context, not a confirmed available facility. Planning progression: Water tanks and storage; Era-dependent.",
+      "use": "Building roof-water-storage fixture concept."
+    },
+    "profile_shard": "WTR.json",
+    "proposed_owner_effect": "water_well_cistern",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in water_well_cistern"
+  },
+  {
+    "asset_source_ref": "assets/runtime/water/Water_Sources_Storage_001.glb",
+    "category": "Water infrastructure exterior",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "WTR-000027",
+    "name": "Segmented low water tank",
+    "profile_card": {
+      "description": "Low segmented closed water tank.",
+      "find": "Planned utility yard or settlement water-storage area. Intended placement or inventory context, not a confirmed available facility. Planning progression: Water tanks and storage; Era-dependent.",
+      "use": "Low-profile water-storage fixture appearance."
+    },
+    "profile_shard": "WTR.json",
+    "proposed_owner_effect": "water_well_cistern",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in water_well_cistern"
+  },
+  {
+    "asset_source_ref": "assets/runtime/water/Water_Flood_Service_004.glb",
+    "category": "Water infrastructure exterior",
+    "era": "unspecified",
+    "era_rank": 8,
+    "footprint_hint": null,
+    "id": "WTR-000126",
+    "name": "Sloping open chute",
+    "profile_card": {
+      "description": "Sloping open chute art module.",
+      "find": "Planned reservoir overflow route. Intended placement or inventory context, not a confirmed available facility. Planning progression: Flood, safety and monitoring; Era-dependent.",
+      "use": "Spillway landscape reference; no actual water flow or hazard control."
+    },
+    "profile_shard": "WTR.json",
+    "proposed_owner_effect": "housing_household_shelter",
+    "runtime_status": "reference_only_not_integrated",
+    "triage_class": "ready_for_Dot_review",
+    "triage_reason": "Matched name keyword in housing_household_shelter"
+  }
+]

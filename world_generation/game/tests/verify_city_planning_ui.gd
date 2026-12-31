@@ -5,6 +5,10 @@ const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
 const Thermal=preload("res://game/scripts/city_thermal_service.gd")
 const ManualWater=preload("res://game/scripts/city_raw_water_tanks.gd")
 const WaterService=preload("res://game/scripts/local_water_service.gd")
+const Market=preload("res://game/scripts/city_starter_market.gd")
+const MarketStock=preload("res://game/scripts/local_basket_storage.gd")
+const MarketRations=preload("res://game/scripts/city_starter_distribution.gd")
+const MarketCargo=preload("res://game/scripts/city_local_haul.gd")
 var checks:=0
 var failures:=0
 func ck(ok:bool,message:String)->void:
@@ -184,7 +188,49 @@ func run()->void:
 		var extent:Vector3=scene.site_footprint.ring.mesh.get_aabb().size
 		ck(absf(extent.x-water_reach*2.0)<1.0 and absf(extent.z-water_reach*2.0)<1.0,"Actual world-meter ring diameter equals twice authoritative manual radius")
 	else:ck(false,"Actual manual water ring mesh")
+	# Starter Market used to show no ring, despite three real bounded owner
+	# distances. Inspect a paid-plan preview without constructing anything.
+	var before_market:Dictionary=w.production.snapshot()
+	var before_sites:Dictionary=w.construction.snapshot()
+	var prior_point:Array=scene._planning_point()
+	var prior_zoom:float=scene.zoom
+	desk.hide();scene._open_build_category("Stores")
+	var browser=scene.build_catalog
+	var market_index:int=browser.matches.map(func(row):return row.id).find(Market.ID)
+	ck(market_index>=0,"Actual starter market exists in ordinary Stores catalog")
+	if market_index>=0:
+		browser._select(market_index)
+		ck(browser.info.text.contains("%.0f m manual market stock access"%MarketStock.REACH_M) and browser.info.text.contains("%.0f m of the camp"%MarketRations.REACH_M) and browser.info.text.contains("Not household service coverage"),"Actual market card labels real access and camp requirements separately")
+		for i in 8:await process_frame
+		var preview:Button=browser.preview
+		var transform:=Geometry.window_from_local(preview)
+		var box:=Rect2(transform*Vector2.ZERO,transform.basis_xform(preview.size))
+		ck(box.size.x>=47.5 and box.size.y>=47.5 and Rect2(Vector2.ZERO,Vector2(root.size)).grow(1).encloses(box),"Market Preview remains accessible on compact device")
+		var tap:=Geometry.point(preview,preview.size*.5)
+		for pressed in [true,false]:
+			var event:=InputEventMouseButton.new();event.position=tap;event.global_position=tap;event.button_index=MOUSE_BUTTON_LEFT;event.pressed=pressed;root.push_input(event,false);await process_frame
+		for i in 8:await process_frame
+		ck(not browser.visible and desk.visible and desk._current_def==Market.ID and scene.zoom>=MarketStock.REACH_M*2.9-0.1,"Actual physical Preview click frames real market radius instead of only the tiny building")
+		var cp:Array=w.camp.point
+		ck(await center(scene,scene.world.geodesic(cp[0],cp[1],80.0,0.0)),"Actual proposed market site inside camp reach")
+		desk._refresh_site()
+		ck(desk._range_caption.contains("%.0f m manual market stock access"%MarketStock.REACH_M) and desk._site_label.text.contains("Inside communal ration reach") and desk._site_label.text.contains("%.0f m needs a paid carrier"%MarketCargo.REACH),"Market placement describes actual inside-camp eligibility and separate cargo limit")
+		ck(is_instance_valid(scene.site_footprint.ring) and scene.site_footprint.ring.visible and scene.site_footprint.ring.material_override.albedo_color in [Color("#ffd081cc"),Color("#ff9185cc")],"Market access ring planned amber or prohibited red, never active green")
+		if scene.site_footprint.ring.mesh!=null:
+			var extent:Vector3=scene.site_footprint.ring.mesh.get_aabb().size
+			ck(absf(extent.x-MarketStock.REACH_M*2.0)<1.0 and absf(extent.z-MarketStock.REACH_M*2.0)<1.0,"Actual terrain-following market ring diameter equals twice authoritative manual reach")
+		else:ck(false,"Actual market ring geometry")
+		root.size=Vector2i(960,600)
+		for i in 8:await process_frame
+		ck(await center(scene,scene.world.geodesic(cp[0],cp[1],220.0,0.0)),"Actual proposed market site outside camp reach")
+		desk._refresh_site()
+		ck(desk._range_caption.contains("planned only") and desk._site_label.text.contains("Outside communal ration reach") and scene.site_footprint.ring.visible,"Outside camp remains a manual-access preview, never claims ration distribution")
+		root.size=Vector2i(640,320)
+		for i in 8:await process_frame
 	desk.hide()
+	ck(not scene.site_footprint.ring.visible and w.production.snapshot()==before_market and w.construction.snapshot()==before_sites,"Closing market preview clears world range; all navigation remains read-only")
+	scene.zoom=prior_zoom
+	ck(await center(scene,prior_point),"Restore original planning view for independent maintenance checks")
 	# Complete an actual paid source building through the live calendar;
 	# no fake condition row, direct state mutation or forced repair.
 	ck(scene._workshop_command({"api":1,"action":"set_crew","instance_id":str(placed.id),"workers":4}).ok,"Actual source requests ordinary willing builders")

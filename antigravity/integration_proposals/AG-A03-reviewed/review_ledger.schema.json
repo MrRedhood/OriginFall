@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AG-A03 exact plan review ledger",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "kind", "batches"],
+  "properties": {
+    "schema": {"const": 1},
+    "kind": {"const": "ag_a03_exact_plan_review_ledger"},
+    "batches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["batch_id", "proposal_path", "proposal_sha256", "evidence_path", "evidence_sha256", "reviews"],
+        "properties": {
+          "batch_id": {"type": "string", "minLength": 1},
+          "proposal_path": {"type": "string", "minLength": 1},
+          "proposal_sha256": {"$ref": "#/$defs/sha"},
+          "evidence_path": {"type": "string", "minLength": 1},
+          "evidence_sha256": {"$ref": "#/$defs/sha"},
+          "additional_evidence": {
+            "type": "array",
+            "items": {
+              "type":"object",
+              "additionalProperties":false,
+              "required":["path","sha256"],
+              "properties":{"path":{"type":"string","minLength":1},"sha256":{"$ref":"#/$defs/sha"}}
+            }
+          },
+          "reviews": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "disposition", "profile_sha256", "reason"],
+              "properties": {
+                "id": {"type": "string", "pattern": "^[A-Z]+-[0-9]+$"},
+                "disposition": {"enum": ["accepted_playable", "reviewed_reference_blocked"]},
+                "profile_sha256": {"$ref": "#/$defs/sha"},
+                "reason": {"type": "string", "minLength": 1}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {"sha": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}
+}

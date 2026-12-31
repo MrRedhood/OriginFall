@@ -17,6 +17,7 @@ const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
+const Census=preload("res://game/scripts/city_census_office.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
@@ -69,6 +70,9 @@ func visual_catalog()->Dictionary:
 		var entry:={"id":str(d.id),"pack_file":str(d.pack_file),"mesh_roles":roles,"state_mesh_proxy":bool(d.get("state_mesh_proxy",false))}
 		if MetalWorks.has(str(d.id)):
 			entry["pack_file"]=MetalWorks.pack(str(d.id));entry["mesh_roles"]=MetalWorks.roles(str(d.id));entry["authored_metal_stock"]=true
+		if Census.has(str(d.id)):
+			if not Census.matches(owner.definition(str(d.id))):return {"ok":false}
+			entry["pack_file"]=Census.PACK;entry["mesh_roles"]=Census.ROLES.duplicate(true);entry["authored_census"]=true
 		if StarterMarket.has(str(d.id)):
 			entry["pack_file"]=StarterMarket.PACK;entry["mesh_roles"]=StarterMarket.ROLES.duplicate(true);entry["authored_starter_market"]=true
 		if Footpath.is_route(str(d.id)):entry["procedural_path"]=true
@@ -91,6 +95,8 @@ func visual_catalog()->Dictionary:
 			entry["pack_file"]=NoticeBoard.PACK;entry["mesh_roles"]=NoticeBoard.ROLES.duplicate(true);entry["state_mesh_proxy"]=true;entry["authored_notice_board"]=true
 		elif str(d.id)==StorageBuildings.CELLAR and owner.has_method("tile_placement_enabled") and owner.has_method("definition") and owner.tile_placement_enabled() and StorageBuildings.cellar_matches(owner.definition(StorageBuildings.CELLAR)):
 			entry["pack_file"]=StorageBuildings.PACK;entry["mesh_roles"]=StorageBuildings.CELLAR_ROLES.duplicate(true);entry["state_mesh_proxy"]=true;entry["authored_root_cellar"]=true
+		elif str(d.id)==RawWaterCatalog.TIMBER_ID and owner.has_method("definition") and RawWaterCatalog.timber_supported(owner,owner.definition(str(d.id))):
+			entry["pack_file"]=RawWaterCatalog.TIMBER_PACK;entry["mesh_roles"]=RawWaterCatalog.TIMBER_ROLES.duplicate(true);entry["state_mesh_proxy"]=true;entry["authored_timber_raw_tank"]=true
 		elif d.has("exterior_style"):entry["procedural_exterior"]=true
 		if PortableCatalog.has(str(d.id)):entry["procedural_portable_shelter"]=true
 		if MasonryCatalog.has(str(d.id)):entry["procedural_masonry_workshop"]=true

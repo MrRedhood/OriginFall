@@ -188,6 +188,8 @@ CORE = {
     'game/tests/verify_expanded_merchant_goods.gd': ('EXPANDED_MERCHANT_GOODS_QA ', 500),
     'game/tests/verify_player_material_trade.gd': ('PLAYER_MATERIAL_TRADE_QA ', 500),
     'game/tests/verify_public_notice_board.gd': ('PUBLIC_NOTICE_BOARD_QA ', 500),
+    'game/tests/verify_census_office.gd': ('CENSUS_OFFICE_QA ', 360),
+    'game/tests/verify_timber_raw_water_tank.gd': ('TIMBER_RAW_TANK_QA ', 360),
     'game/tests/verify_civic_information_offices.gd': ('CIVIC_INFORMATION_OFFICES_QA ', 360),
     'game/tests/verify_commissioned_wrought_iron.gd': ('COMMISSIONED_WROUGHT_IRON_QA ', 500),
     'game/tests/verify_city_market_currency_session.gd': ('CITY_MARKET_CURRENCY_SESSION_QA ', 360),

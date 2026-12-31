@@ -33,7 +33,7 @@ var _source_mru:Array[String]=[]
 ## water-looking exteriors have no supported manual collection/withdrawal.
 static func manual_reach(definition_id:String)->float:
 	if definition_id==WaterService.BASIN_TYPE:return WaterService.REACH_M
-	return REACH_M if Tanks.has(definition_id) else 0.0
+	return REACH_M if definition_id in Tanks.active_ids() else 0.0
 
 func _init(world,production,construction,water)->void:
 	_world=world;_stock=production;_owner=construction;_water=water
@@ -51,9 +51,11 @@ func _at(point:Array)->bool:
 	return point.size()==2 and (point[0] is float or point[0] is int) and (point[1] is float or point[1] is int) and _water._pos(float(point[0]),float(point[1]))
 func _tank(id:String)->Dictionary:
 	var row:Dictionary=_owner.get_instance(id)
-	if row.is_empty() or not Tanks.has(str(row.definition_id)):return {}
+	if row.is_empty():return {}
+	var definition_id:=str(row.definition_id)
+	if not Tanks.has(definition_id) and not Tanks.timber_admitted(_owner,row):return {}
 	return row
-func _cap(row:Dictionary)->int:return Tanks.capacity(str(row.get("definition_id","")))
+func _cap(row:Dictionary)->int:return Tanks.storage_capacity(str(row.get("definition_id","")))
 func _usable(id:String,row:Dictionary)->bool:return not row.is_empty() and _owner.is_operational(id)
 func _liquid(row:Dictionary,day:int)->bool:
 	var c:Dictionary=_world.sample(float(row.lat),float(row.lon),180+day).get("climate",{})
