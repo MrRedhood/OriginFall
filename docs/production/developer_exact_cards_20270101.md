@@ -17,3 +17,6 @@ python world_generation/tools/encode_exact_developer_cards.py --renders /tmp/ori
 ```
 
 Compare image SHA256 to the exact committed card artifacts above. Different Cycles builds/platforms may render slightly different pixels, so the already recovered verified raster files are authoritative for export. No physical device visual/performance claim.
+
+### 02:26 IST combined regression correction
+An independent runner baseline caught two obsolete timber UI assertions (previously an honest generic Water symbol). Updated them to require the **actual exact imported R0 thumbnail**, resource path/identity, 128×128 dimensions, physical touch bounds, and unchanged raw-water ownership. Profile text now distinguishes an available exact developer R0 build card from the fallback schematic if the raster is unavailable. Actual combined imported stage `TIMBER_RAW_TANK_QA` 72/72, census shortcut25/25, exact cards16/16; original tank footprint/role/save fingerprint unchanged. The original d752 test passed under the old symbol; the newer oracle is strengthened for the actual changed art, not a waived failure.

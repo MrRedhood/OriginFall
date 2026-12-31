@@ -144,7 +144,9 @@ func definition(asset_id:String)->Dictionary:
 		result["use"]=RawWaterCatalog.TIMBER_NOTES
 		result["find"]="Complete the original drained site within 160 m of a rainwater catchment; actual liquid source stock and dry local route required."
 		result["acquire"]="Unlock the original Neolithic water research family and complete all three existing stages with owned materials and labor. Transfer only already captured basin rainwater."
-		result["status"]="Developer V2 only; exact original tank exterior, finite raw rainwater custody. Schematic water card. Compact V1 uses reference-only design."
+		var raster:="res://game/ui/"+"developer_card_%s.webp"%asset_id
+		var card_scope:="Exact authored R0 build card." if ResourceLoader.exists(raster,"Texture2D") else "Schematic water-card fallback."
+		result["status"]="Developer V2 only; exact original tank exterior, finite raw rainwater custody. "+card_scope+" Compact V1 uses reference-only design."
 	if not result.is_empty() and asset_id==ExtraHousing.AUX_HOUSE and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and ExtraHousing.aux_matches(construction_catalog.definition(asset_id)):
 		result["profile_construction_scope"]="staged_construction"
 		result["description"]="Original authored Small Farmhouse exterior within the historical paid 10 × 8 m reservation; five resident shelter beds."
