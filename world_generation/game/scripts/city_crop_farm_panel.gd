@@ -14,6 +14,7 @@ var soil_button:Button
 var survey_sow_button:Button
 var sow_button:Button
 var harvest_button:Button
+var early_button:Button
 var auto_harvest_button:Button
 var auto_sow_button:Button
 var stop_auto_sow_button:Button
@@ -55,6 +56,7 @@ func _build_ui()->void:
 	soil_button=Button.new();soil_button.name="FarmSoilSurvey";soil_button.custom_minimum_size.y=48;soil_button.text="Survey field soil";soil_button.pressed.connect(func():_act({"api":1,"action":"farm_survey","instance_id":selected_field}));add_child(soil_button)
 	survey_sow_button=Button.new();survey_sow_button.name="FarmSurveySow";survey_sow_button.custom_minimum_size.y=48;survey_sow_button.text="Sow with fertile tile bonus";survey_sow_button.pressed.connect(func():_act({"api":1,"action":"farm_sow","instance_id":selected_field,"crop_id":selected_crop,"soil_survey":true}));add_child(survey_sow_button)
 	harvest_button=Button.new();harvest_button.custom_minimum_size.y=44;harvest_button.text="Order harvest";harvest_button.pressed.connect(func():_act({"api":1,"action":"farm_harvest","instance_id":selected_field}));add_child(harvest_button)
+	early_button=Button.new();early_button.name="FarmEmergencyHarvest";early_button.custom_minimum_size.y=48;early_button.text="Emergency cut (reduced yield)";early_button.pressed.connect(func():_act({"api":1,"action":"farm_harvest_early","instance_id":selected_field}));add_child(early_button)
 	auto_harvest_button=Button.new();auto_harvest_button.custom_minimum_size.y=48;auto_harvest_button.toggle_mode=true
 	auto_harvest_button.toggled.connect(func(enabled):_act({"api":1,"action":"farm_auto_harvest","instance_id":selected_field,"enabled":enabled}));add_child(auto_harvest_button)
 	_label("Auto-sowing • chosen crop and retained seeds")
@@ -90,9 +92,14 @@ func refresh()->void:
 func _select_field(index:int)->void:
 	crop_choices.clear();crops=[]
 	if index<0 or index>=fields.size():
-		selected_field="";soil_button.disabled=true;survey_sow_button.hide();details.text="No field selected. Open Build → Food and choose a general, paddy or specialist farm.";crop_choices.add_item("No available crop");crop_choices.disabled=true;_select_crop(-1);harvest_button.disabled=true;auto_harvest_button.disabled=true;auto_harvest_button.set_pressed_no_signal(false);auto_harvest_button.text="Auto-harvest: OFF";auto_sow_button.disabled=true;stop_auto_sow_button.disabled=true;seed_reserve.editable=false;rotation_picker.disabled=true;auto_sow_details.text="";return
+		selected_field="";soil_button.disabled=true;survey_sow_button.hide();early_button.disabled=true;early_button.hide();details.text="No field selected. Open Build → Food and choose a general, paddy or specialist farm.";crop_choices.add_item("No available crop");crop_choices.disabled=true;_select_crop(-1);harvest_button.disabled=true;auto_harvest_button.disabled=true;auto_harvest_button.set_pressed_no_signal(false);auto_harvest_button.text="Auto-harvest: OFF";auto_sow_button.disabled=true;stop_auto_sow_button.disabled=true;seed_reserve.editable=false;rotation_picker.disabled=true;auto_sow_details.text="";return
 	var field:Dictionary=fields[index];selected_field=str(field.id);soil_button.disabled=not panel_ready
 	var cycle:Dictionary=field.get("cycle",{})
+	var early:Dictionary=field.get("early_quote",{})
+	early_button.visible=not cycle.is_empty() and not bool(cycle.get("early_harvest",false)) and int(cycle.get("mature_day",-1))<0
+	early_button.disabled=not panel_ready or not bool(field.get("early_ready",false))
+	early_button.tooltip_text=str(field.get("early_reason",""))
+	early_button.text="Emergency cut · %d units"%int(early.units) if not early.is_empty() else "Emergency cut (reduced yield)"
 	auto_harvest_button.set_pressed_no_signal(bool(field.get("auto_harvest",false)))
 	auto_harvest_button.text="Auto-harvest: ON" if auto_harvest_button.button_pressed else "Auto-harvest: OFF"
 	auto_harvest_button.disabled=not panel_ready or (not auto_harvest_button.button_pressed and not bool(field.get("auto_harvest_can_enable",false)))
@@ -113,18 +120,23 @@ func _select_field(index:int)->void:
 	var soil:Dictionary=field.get("survey",{})
 	if not soil.is_empty():details.text+="\nSurvey (16m cells): %d/%d fertile tiles · %d%% average fertility. Bonus doubles only those tiles."%[int(soil.fertile_tiles),int(field.area),int(soil.average_percent)]
 	if not cycle.is_empty():
+		if cycle.get("early_harvest",false):details.text+="\nEarly cut, frozen at %d%% growth. Expected %d %s; remaining growth forfeited."%[floori(100.0*float(cycle.growth_progress)),int(cycle.harvest_units),str(cycle.output_name)]
+		elif not early.is_empty():
+			details.text+="\nEmergency cut now: %d %s at %d%% growth; lower yield is irreversible."%[int(early.units),str(cycle.output_name),int(early.ripeness_percent)]
+			if int(early.straw)>0:details.text+=" Plus %d straw."%int(early.straw)
+		elif early_button.visible and early_button.disabled:details.text+="\nEmergency cut: "+str(field.get("early_reason",""))
 		if cycle.has("fertile_tiles"):details.text+="\nSurveyed sowing · %d fertile tiles; base yield %d before weather."%[int(cycle.fertile_tiles),int(cycle.base_harvest_units)]
 		details.text+="\n%s · %s"%[str(cycle.name),str(cycle.status).replace("_"," ").capitalize()]
 		details.text+="\nSowing %d%% · growth %d%% · harvest %d%%"%[floori(100.0*float(cycle.sow_progress)),floori(100.0*float(cycle.growth_progress)),floori(100.0*float(cycle.harvest_progress))]
 		if int(cycle.get("sown_day",-1))>=0:details.text+="\nSown on game day %d"%int(cycle.sown_day)
 		if int(cycle.get("mature_day",-1))>=0:details.text+=" · mature day %d"%int(cycle.mature_day)
 		if cycle.has("harvest_start_day"):details.text+="\nHarvest window: days %d–%d"%[int(cycle.harvest_start_day),int(cycle.harvest_end_day)]
-		if int(cycle.get("weather_damage_bp",0))>0:details.text+="\nWeather loss: %.1f%% · expected %d of %d units"%[float(cycle.weather_damage_bp)/100.0,int(cycle.harvest_units),int(cycle.base_harvest_units)]
+		if int(cycle.get("weather_damage_bp",0))>0:details.text+="\nWeather loss: %.1f%% · expected %d of %d units"%[float(cycle.weather_damage_bp)/100.0,int(cycle.harvest_units),int(cycle.get("harvestable_base_units",cycle.base_harvest_units))]
 		if cycle.has("weather_watch"):
 			var risk:Dictionary=cycle.weather_watch
 			details.text+="\n3-day warning · %s · %.1f%% of base yield at risk from day %d."%[risk.risk,float(risk.loss_bp)/100.0,risk.first_day]
 		if cycle.has("manure"):details.text+="\nFertilized · up to %d %s before weather losses"%[cycle.base_harvest_units,cycle.output_name]
-		if cycle.has("straw_harvest_units"):details.text+="\nExpected straw: %d of %d game units (weather-adjusted). Both outputs must fit stock capacity."%[int(cycle.straw_harvest_units),int(cycle.straw_base_units)]
+		if cycle.has("straw_harvest_units"):details.text+="\nExpected straw: %d of %d game units (weather-adjusted). Both outputs must fit stock capacity."%[int(cycle.straw_harvest_units),int(cycle.get("straw_harvestable_base_units",cycle.straw_base_units))]
 		if cycle.has("forecast"):
 			var plan:Dictionary=cycle.forecast
 			if plan.awaiting_stock:
@@ -208,6 +220,7 @@ func _act(cmd:Dictionary)->void:
 	if cmd.action=="farm_sow" and fertilizer.visible and fertilizer.selected>0:
 		cmd["manure"]=fertilizer.get_item_metadata(fertilizer.selected)
 	if cmd.action=="farm_harvest" and harvest_button.disabled:return
+	if cmd.action=="farm_harvest_early" and early_button.disabled:return
 	if cmd.action=="farm_auto_harvest" and auto_harvest_button.disabled:return
 	if cmd.action=="farm_auto_sow" and (auto_sow_button.disabled if bool(cmd.enabled) else stop_auto_sow_button.disabled):return
 	var result:Variant=dispatch.call(cmd)

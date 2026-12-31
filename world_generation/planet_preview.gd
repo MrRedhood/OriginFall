@@ -4,6 +4,7 @@ const PhysicalGeometry=preload("res://game/scripts/physical_screen_geometry.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const SelectedCitizenProfile=preload("res://game/scripts/city_selected_citizen_profile.gd")
 const StaffingReport=preload("res://game/scripts/city_staffing_report.gd")
+const DemographicCohorts=preload("res://game/scripts/city_demographic_cohorts.gd")
 const HaulPanel=preload("res://game/scripts/city_haul_panel.gd")
 const BlueprintPanel=preload("res://game/scripts/city_blueprint_panel.gd")
 const PlanningCoverageMesh=preload("res://game/scripts/city_planning_coverage_mesh.gd")
@@ -2356,6 +2357,9 @@ func _city_staffing_view()->Dictionary:
 	var state:=StaffingReport.build(day,workshop.construction,workshop.production,workshop.survival,workshop.careers,workshop.education,workshop.current_techs(),workshop.current_era())
 	if not state.is_empty():
 		state["demographics"]=workshop.survival.population_planning_report(day)
+		if not state.demographics.is_empty():
+			var cohorts:=DemographicCohorts.build(day,workshop.survival,int(state.demographics.population))
+			if not cohorts.is_empty():state.demographics["cohorts"]=cohorts
 		state["immigration"]=workshop.survival.immigration_offer(day)
 	return state
 

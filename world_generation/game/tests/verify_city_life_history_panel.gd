@@ -77,6 +77,12 @@ func run()->void:
 	for target in range(1,31):
 		day=target
 		if not settle_day(scene,day):check(false,"Actual seeded day settlement");quit(1);return
+		if day==2:
+			var diet:Dictionary=scene._city_journal_view().get("diet",{})
+			check(not diet.is_empty() and diet.total==60 and diet.food_days==2 and diet.consumed.protein==60 and diet.available.protein==30 and not diet.narrow,"Actual fresh city receipt totals and current finite pantry appear in journal state")
+			await click_physical(hud._journal_button)
+			check(hud._journal_dialog.visible and hud._journal_detail.text.contains("DIET OBSERVATION") and hud._journal_detail.text.contains("protein 60 / 30"),"Actual compact journal displays measured food groups and available stock")
+			hud.close_details_if_open();await frames()
 		actual=scene._city_life_history_view("death","",{},"first")
 		if int(actual.get("total",0))>=25:break
 	check(int(actual.get("total",0))>=25 and actual.rows.size()==20,"Actual seeded city produced persistent mortality sufficient for paging")

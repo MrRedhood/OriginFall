@@ -14,6 +14,8 @@ static func build(day:int,owner,production,survival,careers,education,techs:Arra
 	var roles:Dictionary={}
 	for role in Careers.SUPPORTED:
 		roles[role]={"label":Careers.SUPPORTED[role],"recorded":int(actual.get(role,0)),"willing":0}
+	roles.craftsman.educated_willing=0
+	roles.craftsman.educated_recorded=careers.current_craft_foundation_shifts(education,day)
 	var totals={"population":0,"adults":0,"available":0}
 	# Stream only necessary scalar resident facts; never project family
 	# graphs, career histories or citizen profile arrays for this report.
@@ -24,6 +26,7 @@ static func build(day:int,owner,production,survival,careers,education,techs:Arra
 			totals.available+=1
 			for role in roles:
 				if careers.willing(id,role):roles[role].willing+=1
+			if careers.willing(id,"craftsman") and education.prior_craft_foundation(id,day+1):roles.craftsman.educated_willing+=1
 		var study:int=education.staffing_candidate_tier(id,birth_day,joined_day,day+1)
 		if study>=0:schools.tiers[Education.TIERS[study]].eligible_next_day+=1)
 	if not visited:return {}

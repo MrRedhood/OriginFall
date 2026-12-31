@@ -85,9 +85,12 @@ func _qualified_teacher_test(stock:Production,world,techs:Array)->void:
 	check(o.real_defs.size()==2 and int(o.definition("PBL-000045").capacity)==20,"Actual authored Schoolhouse and teaching hearth metadata")
 	var career:=Career.new(world,o)
 	var future_teacher:=""
+	var ordinary_workers:Array=[]
+	for i in 6:ordinary_workers.append("mentor%d"%i)
 	for i in 100:
 		var id:="graduate%d"%i
-		if career.willing(id,"teacher"):future_teacher=id;break
+		if career.willing(id,"teacher") and career.willing(id,"craftsman") and career.choose(ordinary_workers+[id],"craftsman")!=id:
+			future_teacher=id;break
 	check(not future_teacher.is_empty(),"Willing future teacher fixture")
 	for i in 6:r.people.append(person("mentor%d"%i,-30*365))
 	# Adult at graduation, with all education earned through actual days.
@@ -127,6 +130,73 @@ func _qualified_teacher_test(stock:Production,world,techs:Array)->void:
 		if p.entity_id==future_teacher:p.withholding=true
 	check(_named_school_day(e,o,r,career,stock,techs),"Withheld graduate leaves room for willing replacement")
 	check(e.view().tiers.elementary.attending==12 and e.teacher_assignments()[0].entity_id!=future_teacher,"Unavailable graduate cannot create extra teaching capacity")
+	_craft_backfill_test(e,o,r,world,stock.catalog,future_teacher,techs)
+
+func _complete_actual_day(owner,day:int)->bool:
+	for i in 1000:
+		var tick:Dictionary=owner.advance_calendar(day,128)
+		if not tick.ok:return false
+		if not tick.pending:return true
+	return false
+
+func _craft_backfill_test(education:Education,schools:QualifiedOwner,r:QualifiedRegistry,world,catalog,graduate:String,techs:Array)->void:
+	# Prepare a genuine ordinary production workplace, not a simulated
+	# productivity receipt. Keep the earned grade history; the classroom
+	# fixture now has no running campus, as in a temporarily closed school.
+	schools.rows=[]
+	var stock:=Production.new(catalog)
+	var owner:=Construction.new()
+	var defs:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))
+	check(owner.configure(world,stock,defs,schools.day,7),"Actual production-construction owner at graduated cohort day")
+	owner.assign_camp([0.0,0.0])
+	var d:Dictionary=owner.definition("BLD-000133")
+	var req:Dictionary={}
+	for stage in d.stages:
+		for material in stage.materials:req[material]=int(req.get(material,0))+int(stage.materials[material])
+	req["oak_log"]=int(req.get("oak_log",0))+20
+	for material in req:check(stock.credit_external(material,req[material],"educated-craft:"+material),"Actual workshop and two finite recipe inputs")
+	var building:Dictionary=owner.place("BLD-000133",0,60.0/world.radius,schools.day,["wood.basic","stone_tools"],false,"Stone Age")
+	check(building.ok,"Actual ordinary workshop placed")
+	if not building.ok:return
+	var site:String=building.instance.id
+	check(owner.set_crew(site,2).ok,"Actual workshop construction crew")
+	for i in 12:
+		if not _complete_actual_day(owner,schools.day+1) or not step(education,schools,r,techs).ok:
+			check(false,"Actual construction and education day");return
+	check(owner.is_operational(site) and education.view().attendance.is_empty(),"Genuine completed workshop; no phantom school attendance")
+	var e:=Education.new(owner)
+	check(e.restore(education.snapshot(),schools.day,r) and e.prior_craft_foundation(graduate,schools.day+1),"Exact earned grade history carried to the real construction authority")
+	for p in r.people:
+		if p.entity_id==graduate:p.withholding=false
+	var career:=Career.new(world,owner)
+	check(career.restore({},schools.day,r),"Fresh named workshop career authority")
+	var ordinary:Array=[]
+	for p in r.workforce_residents():ordinary.append(p.entity_id)
+	check(career.choose(ordinary,"craftsman")!=graduate and career.willing(graduate,"craftsman"),"Ordinary preference alone would select another willing adult")
+	for attempt in 2:
+		var day:int=r.day+1
+		if attempt==1:
+			for p in r.people:
+				if p.entity_id==graduate:p.withholding=true
+		var made:Dictionary=owner.start_recipe(site,"split_oak_log",["stone_tools","wood.basic"],"Stone Age",1)
+		check(made.ok,"Actual recipe starts from finite stock")
+		if not made.ok:return
+		var job_id:String=made.job_id
+		check(career.prepare_educated_workday(day,r,stock,null,e),"Named production position offered to available adults")
+		var offered:Array=career.snapshot().plan.jobs["craftsman:"+job_id].people
+		check(offered.size()==1 and ((offered[0]==graduate)==(attempt==0)),"Educated willing adult preferred; ordinary willing backfill when unavailable")
+		if offered.is_empty():return
+		var planned:=career.snapshot()
+		var copy:=Career.new(world,owner)
+		check(copy.restore(planned,day-1,r,e,null,null,stock) and copy.prepare_workday(day,r,stock) and copy.snapshot()==planned,"Interrupted named offer restores exactly without reranking")
+		check(_complete_actual_day(owner,day),"Genuine production day")
+		check(career.finish_base_work(day,stock) and career.record_hunt(day,false),"Actual recipe work reconciled")
+		career.authorize_water(day,0)
+		check(career.record_water(day,null) and e.advance_day(day,r,[], "Stone Age",0,career,career.occupied_work_ids(day)).ok and career.advance_day(day,r,e,null).ok,"Education and named career reconcile actual production")
+		r.day=day
+		check(stock.job(job_id).status=="completed" and stock.reservation(stock.job(job_id).reservation_id).status=="consumed" and stock.audit().valid,"Real named recipe consumes input and produces unchanged output once")
+		check(career.view().actual_shifts.get(offered[0],{})=={"role":"craftsman","station":job_id} and career.current_craft_foundation_shifts(e,day)==(1 if attempt==0 else 0),"Actual role receipt and qualified workforce count, not a promised job")
+	check(stock.available("green_firewood")==16,"Two normal recipes, no free educational stock or extra output")
 
 func _initialize()->void:
 	var owner:=Owner.new()

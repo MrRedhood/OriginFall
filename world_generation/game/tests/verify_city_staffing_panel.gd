@@ -37,6 +37,7 @@ func run()->void:
 	check(not expected.is_empty() and expected.population==30 and expected.available==30 and expected.requested==0,"Actual starter city has authoritative 30 adults and no job requests")
 	check(expected.schools.tiers.starter.seats==0 and expected.schools.tiers.starter.campuses==0,"Unbuilt starter school contributes no classroom capacity")
 	check(expected.demographics.population==30 and expected.demographics.adults==30 and expected.demographics.housing.capacity==0 and expected.demographics.housing.shortage==30,"Actual population and shelter capacity of new settlement")
+	check(expected.demographics.cohorts.totals.living==30 and expected.demographics.cohorts.totals.older==0 and expected.demographics.cohorts.totals.to_school==0,"Real camp cohort facts contain all living residents, no fabricated elders or school entrants")
 	var hud=scene.hud_layout
 	var roster_provider:Callable=hud._workforce_provider
 	var roster_calls={"count":0,"while_report":0}
@@ -64,6 +65,9 @@ func run()->void:
 		check(hud._workforce_detail.text.contains("Family spaces · 0 of 0 used") and hud._workforce_detail.text.contains("enough beds in one home"),"Mobile population card explains empty family capacity")
 		check(hud._workforce_detail.text.contains("Family stress %d/100"%expected.demographics.family_stress),"Family stress matches population report on mobile")
 		check(hud._workforce_detail.text.contains("30 adults (30 available)") and hud._workforce_detail.text.contains("July, Year 1: 0 births · 0 deaths") and hud._workforce_detail.text.contains("POPULATION CHANGES"),"Displayed actual age/worker and current monthly demographics")
+		var peak:Dictionary=expected.demographics.cohorts.adult_peak
+		check(hud._workforce_detail.text.contains("AGE COHORTS · living residents") and hud._workforce_detail.text.contains("Largest adult age cohort: %d–%d · %d residents"%[peak.lower,peak.upper,peak.count]) and hud._workforce_detail.text.contains("not predicted deaths"),"Actual cohort concentration presented without a death forecast")
+		check(hud._workforce_detail.text.contains("Next game year · if still living: 0 reach age 6, 0 age 18, 0 age 60.") and hud._workforce_detail.scroll_active,"Actual conditional birthdays and scrollable mobile panel")
 		# UI-only offer fixture. Actual admissions are covered by the population test.
 		var source:Callable=hud._staffing_provider
 		var dispatch:Callable=hud._arrival_dispatch

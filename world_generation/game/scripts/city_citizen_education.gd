@@ -86,6 +86,11 @@ func _prior_graduate(records:Dictionary,id:String,tier:int,day:int)->bool:
 	var graduated:int=int(record.graduated[tier])
 	return graduated>0 and graduated<day
 
+# Completion of elementary study is a general foundation for voluntary
+# craftsmanship: it is not a trade-specific license or free production.
+func prior_craft_foundation(id:String,day:int)->bool:
+	return day>0 and day<=last_day+1 and _prior_graduate(_records,id,1,day)
+
 func _teacher_capacity(capacity:int,tier:int,qualified:bool)->int:
 	var seats:int=TEACHER_SEATS[tier]
 	if qualified:seats=floori(float(seats*QUALIFIED_SEAT_PERCENT)/100.0)

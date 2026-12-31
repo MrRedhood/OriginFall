@@ -26,6 +26,9 @@ const ROTATION_SCHEMA:=6
 const ROTATION_POLICY:="city_crop_rotation_v6"
 const SOIL_SCHEMA:=7
 const SOIL_POLICY:="city_crop_survey_v7"
+const EARLY_SCHEMA:=8
+const EARLY_POLICY:="city_crop_emergency_harvest_v8"
+const EARLY_MIN_PERCENT:=60
 const SOIL_CELL_M:=16
 const SOIL_FERTILE_THRESHOLD:=0.75
 const MAX_SOIL_CACHE:=128
@@ -279,9 +282,13 @@ func _fertilizers(f:Dictionary)->Array:
 			options.append({"id":resource,"name":stock.catalog.resource_name(resource),"units":needed})
 	return options
 
+func _early(r:Dictionary)->bool:return bool(r.get("early_harvest",false))
+func _harvest_anchor(r:Dictionary)->int:return int(r.harvest_order_day) if _early(r) else int(r.mature_day)
+func _yield_after_ripeness_and_weather(r:Dictionary,crop:Dictionary,base:int,damage:int)->int:
+	var ripe:int=int(r.growth_days) if _early(r) else int(crop.days)
+	return floori(float(base*(10000-damage)*ripe)/float(10000*int(crop.days)))
 func _harvest_units(r:Dictionary,crop:Dictionary)->int:
-	var base:=_potential(r,crop)
-	return maxi(1,floori(float(base*(10000-int(r.weather_damage_bp)))/10000.0))
+	return maxi(1,_yield_after_ripeness_and_weather(r,crop,_potential(r,crop),int(r.weather_damage_bp)))
 
 # Straw is a co-product of a completed planted wheat field, never milled
 # grain conversion. Calibrated game units: one/tile at undamaged yield,
@@ -290,7 +297,7 @@ func _residue_enabled(r:Dictionary,cutoff:int=-1)->bool:
 	return str(r.crop)=="bread_wheat" and str(r.id).trim_prefix("FIELD-CYCLE-").to_int()>(residue_legacy_cycles if cutoff<0 else cutoff)
 func _straw_units(r:Dictionary,cutoff:int=-1)->int:
 	if not _residue_enabled(r,cutoff):return 0
-	return floori(float((int(r.area)+int(r.get("fertile_tiles",0)))*(10000-int(r.weather_damage_bp)))/10000.0)
+	return _yield_after_ripeness_and_weather(r,CROPS[r.crop],int(r.area)+int(r.get("fertile_tiles",0)),int(r.weather_damage_bp))
 
 func _harvest_window(mature:int,crop:Dictionary)->Vector2i:
 	# Find first available seasonal harvest day, then the end of that
@@ -366,6 +373,26 @@ func _harvest_reason(r:Dictionary,f:Dictionary,day:int)->String:
 	var window:=_harvest_window(int(r.mature_day),CROPS[r.crop])
 	if day<window.x or day>=window.y:return "Harvest in "+Calendar.names(CROPS[r.crop].harvest)
 	return ""
+func _early_reason(r:Dictionary,f:Dictionary,day:int)->String:
+	if r.is_empty() or f.is_empty():return "Select a growing field"
+	if not f.operational:return "Repair this farm before harvesting"
+	if _done(r) or int(r.harvest_order_day)>=0:return "Crop finished or harvest already ordered"
+	if int(r.mature_day)>=0:return "Crop mature; use normal harvest"
+	if not _weather_risk_enabled(r) or (r.crop=="bread_wheat" and not _residue_enabled(r)):return "Existing grandfathered crop uses its original harvest policy"
+	var crop:Dictionary=CROPS[r.crop]
+	if int(r.sown_day)<0 or int(r.growth_days)*100<int(crop.days)*EARLY_MIN_PERCENT:return "Emergency cut needs at least 60% of suitable growth"
+	if Calendar.season_slot(day) not in crop.harvest:return "Emergency cut is available in "+Calendar.names(crop.harvest)
+	if day>=_harvest_window(day,crop).y-1:return "No remaining harvest work days before spoilage"
+	return ""
+func harvest_early(instance_id:String,day:int)->Dictionary:
+	if not _boundary(day):return _fail("Wait for completed field and calendar work")
+	var r:Dictionary=rows.get(active.get(instance_id,""),{})
+	var error:=_early_reason(r,_field(instance_id,false),day)
+	if not error.is_empty():return _fail(error)
+	# Explicitly forfeit remaining growth. All subsequent labor is harvest
+	# work; neither the crop nor its weather history grows after this order.
+	r.early_harvest=true;r.harvest_order_day=day
+	return {"ok":true,"reason":"Emergency harvest ordered at %d%% growth. Remaining yield forfeited; no stock until workers finish."%floori(float(r.growth_days)*100/int(CROPS[r.crop].days)),"id":str(r.id),"field":instance_id}
 func set_auto_harvest(instance_id:String,enabled:bool,day:int)->Dictionary:
 	if not _boundary(day):return _fail("Wait for completed field and calendar work")
 	var field:=_field(instance_id,false)
@@ -486,7 +513,7 @@ func _advance_row(r:Dictionary,day:int)->void:
 			r.sow_work=int(r.sow_work)+_progress_work(area-int(r.sow_work),SOW_TILES_PER_WORKER)
 			if int(r.sow_work)==area:r.sown_day=day
 		return
-	if int(r.mature_day)<0:
+	if _harvest_anchor(r)<0:
 		if day>int(r.sown_day)+GROWTH_DEADLINE:_finish(r,day,true);return
 		var weather:=_weather(f,day)
 		_weather_step(r,day,weather,crop)
@@ -494,7 +521,7 @@ func _advance_row(r:Dictionary,day:int)->void:
 			r.growth_days=int(r.growth_days)+1
 			if int(r.growth_days)==int(crop.days):r.mature_day=day
 		return
-	var window:=_harvest_window(int(r.mature_day),crop)
+	var window:=_harvest_window(_harvest_anchor(r),crop)
 	if day>=window.y:_finish(r,day,true);return
 	if day<window.x or int(r.harvest_order_day)<0 or not f.operational:return
 	# Storms interrupt harvest; ready crops may wait in their finite window.
@@ -506,7 +533,7 @@ func _advance_row(r:Dictionary,day:int)->void:
 		if _residue_enabled(r):
 			# If either lane cannot fit, keep completed work pending within the
 			# existing harvest window; never publish only half a harvest.
-			if stock.commit_wheat_harvest(receipt,units,_straw_units(r),int(r.weather_damage_bp),int(r.get("fertile_tiles",0))):_finish(r,day,false)
+			if stock.commit_wheat_harvest(receipt,units,_straw_units(r),int(r.weather_damage_bp),int(r.get("fertile_tiles",0)),int(r.growth_days) if _early(r) else -1):_finish(r,day,false)
 		elif stock.can_credit_external(output,units,receipt) and stock.credit_external(output,units,receipt):_finish(r,day,false)
 # Only orders in force at dawn may take priority. An automatic order
 # issued during this pass must not move the save cursor behind another row.
@@ -517,7 +544,7 @@ func _work_order(source:Dictionary,ids:Array,day:int,legacy:bool)->Array:
 	for id in ids:
 		var r:Dictionary=source[id]
 		if int(r.harvest_order_day)>=0 and int(r.harvest_order_day)<day:
-			deadlines[id]=_harvest_window(int(r.mature_day),CROPS[r.crop]).y
+			deadlines[id]=_harvest_window(_harvest_anchor(r),CROPS[r.crop]).y
 	if not deadlines.is_empty():
 		ids.sort_custom(func(a,b):
 			var left:=int(deadlines.get(a,MAX_DAY+800))
@@ -565,7 +592,7 @@ func advance_budget(day:int,budget:int,workers_already_used:int=0,named_capacity
 # Use the same three daily samples and damage rules as live growth.
 # Only the local projection changes. No forecast is written to saves.
 func _weather_watch(r:Dictionary,day:int)->Dictionary:
-	if pending_day!=0 or day!=clock or _done(r) or int(r.sown_day)<0 or int(r.mature_day)>=0 or not _weather_risk_enabled(r):return {}
+	if pending_day!=0 or day!=clock or _done(r) or int(r.sown_day)<0 or _harvest_anchor(r)>=0 or not _weather_risk_enabled(r):return {}
 	var f:=_field(str(r.field),false)
 	if f.is_empty():return {}
 	var crop:Dictionary=CROPS[r.crop]
@@ -588,13 +615,16 @@ func _cycle_view(r:Dictionary,day:int)->Dictionary:
 	var watch:=_weather_watch(r,day)
 	if not watch.is_empty():out["weather_watch"]=watch
 	out.name=str(crop.name);out.visual_id=str(CROP_ASSETS[r.crop]);out.output=str(crop.get("output",r.crop));out.output_name=stock.catalog.resource_name(out.output);out.harvest_units=_harvest_units(r,crop);out.base_harvest_units=_potential(r,crop);out.sow_progress=float(r.sow_work)/float(r.area);out.growth_progress=float(r.growth_days)/float(crop.days);out.harvest_progress=float(r.harvest_work)/float(r.area)
-	if _residue_enabled(r):out["straw_harvest_units"]=_straw_units(r);out["straw_base_units"]=int(r.area)+int(r.get("fertile_tiles",0))
-	if int(r.mature_day)>=0:
-		var window:=_harvest_window(int(r.mature_day),crop)
+	if _early(r):out["harvestable_base_units"]=maxi(1,_yield_after_ripeness_and_weather(r,crop,_potential(r,crop),0))
+	if _residue_enabled(r):
+		out["straw_harvest_units"]=_straw_units(r);out["straw_base_units"]=int(r.area)+int(r.get("fertile_tiles",0))
+		if _early(r):out["straw_harvestable_base_units"]=_yield_after_ripeness_and_weather(r,crop,int(out.straw_base_units),0)
+	if _harvest_anchor(r)>=0:
+		var window:=_harvest_window(_harvest_anchor(r),crop)
 		out["harvest_start_day"]=window.x;out["harvest_end_day"]=window.y-1
 		if not _done(r) and day>=window.x and pending_day==0:
 			out["forecast"]=_harvest_forecast(r,day,window.y-1)
-	out.status="harvested" if int(r.harvest_day)>=0 else "expired" if int(r.expired_day)>=0 else "sowing" if int(r.sown_day)<0 else "growing" if int(r.mature_day)<0 else "harvesting" if int(r.harvest_order_day)>=0 else "ready" if day>=_harvest_window(int(r.mature_day),crop).x else "season_wait"
+	out.status="harvested" if int(r.harvest_day)>=0 else "expired" if int(r.expired_day)>=0 else "sowing" if int(r.sown_day)<0 else "harvesting early" if _early(r) else "growing" if int(r.mature_day)<0 else "harvesting" if int(r.harvest_order_day)>=0 else "ready" if day>=_harvest_window(int(r.mature_day),crop).x else "season_wait"
 	return out
 func view(day:int,techs:Array,era:String)->Dictionary:
 	var fields:Array=[]
@@ -613,19 +643,24 @@ func view(day:int,techs:Array,era:String)->Dictionary:
 			if id=="bread_wheat":crops.back()["straw_base_units"]=int(f.area)
 		var cycle:Dictionary=rows.get(active.get(f.id,""),{})
 		var reason:=_harvest_reason(cycle,f,day)
+		var early_reason:=_early_reason(cycle,f,day)
+		var early_quote:Dictionary={}
+		if early_reason.is_empty():
+			var preview:=cycle.duplicate();preview.early_harvest=true
+			early_quote={"units":_harvest_units(preview,CROPS[cycle.crop]),"straw":_straw_units(preview),"ripeness_percent":floori(float(cycle.growth_days)*100/int(CROPS[cycle.crop].days))}
 		var rule:Dictionary=auto_sow.get(f.id,{}).duplicate(true)
 		if not rule.is_empty():
 			rule["next_crop"]=_next_crop(str(f.id),rule)
 			rule["next_crop_name"]=str(CROPS[rule.next_crop].name)
 			var wait:=_auto_sow_reason(f,rule,day,techs,era)
 			rule["reason"]=wait if not wait.is_empty() else "Waiting for spare willing farmer at completed day"
-		fields.append({"survey":_soil_cache.get(_soil_key(f),{}).duplicate(),"fertilizers":_fertilizers(f) if cycle.is_empty() else [],"id":f.id,"name":f.name,"kind":f.kind,"width":f.width,"depth":f.depth,"area":f.area,"operational":f.operational,"cycle":_cycle_view(cycle,day),"last_cycle":_cycle_view(latest.get(f.id,{}),day),"crops":crops,"harvest_ready":reason.is_empty() and _boundary(day),"harvest_reason":reason,"auto_harvest":auto_harvest.has(f.id),"auto_harvest_can_enable":f.operational and _boundary(day) and (auto_harvest.has(f.id) or auto_harvest.size()<MAX_AUTO_HARVEST),"auto_sow":rule,"auto_sow_can_enable":f.operational and _boundary(day) and (auto_sow.has(f.id) or auto_sow.size()<MAX_AUTO_SOW),"auto_sow_can_disable":_boundary(day) and auto_sow.has(f.id)})
+		fields.append({"survey":_soil_cache.get(_soil_key(f),{}).duplicate(),"fertilizers":_fertilizers(f) if cycle.is_empty() else [],"id":f.id,"name":f.name,"kind":f.kind,"width":f.width,"depth":f.depth,"area":f.area,"operational":f.operational,"cycle":_cycle_view(cycle,day),"last_cycle":_cycle_view(latest.get(f.id,{}),day),"crops":crops,"early_ready":early_reason.is_empty() and _boundary(day),"early_reason":early_reason,"early_quote":early_quote,"harvest_ready":reason.is_empty() and _boundary(day),"harvest_reason":reason,"auto_harvest":auto_harvest.has(f.id),"auto_harvest_can_enable":f.operational and _boundary(day) and (auto_harvest.has(f.id) or auto_harvest.size()<MAX_AUTO_HARVEST),"auto_sow":rule,"auto_sow_can_enable":f.operational and _boundary(day) and (auto_sow.has(f.id) or auto_sow.size()<MAX_AUTO_SOW),"auto_sow_can_disable":_boundary(day) and auto_sow.has(f.id)})
 	return {"ok":true,"day":day,"fields":fields}
 # Use the completed calendar boundary so opening the journal, reloading,
 # or finishing a multi-day tick cannot send repeated warnings.
 func _deadline_notice(r:Dictionary,crop:Dictionary,after:int)->Dictionary:
-	if pending_day!=0 or _done(r) or int(r.mature_day)<0:return {}
-	var window:=_harvest_window(int(r.mature_day),crop)
+	if pending_day!=0 or _done(r) or _harvest_anchor(r)<0:return {}
+	var window:=_harvest_window(_harvest_anchor(r),crop)
 	var last:=window.y-1
 	if clock<window.x or clock>last:return {}
 	var full_days:=ceili(float(r.area)/(MAX_FIELD_WORKERS*HARVEST_TILES_PER_WORKER))
@@ -652,9 +687,11 @@ func report_since(day:int)->Array:
 		if int(r.weather_damage_day)>day and int(r.weather_damage_day)>=0:
 			result.append({"key":"farm:weather:"+str(r.id),"day":int(r.weather_damage_day),"kind":"event","text":"Severe weather damaged %s crop at field %s. Extended drought, frost or storms can reduce the eventual harvest."%[str(crop.name),str(r.field)]})
 		if int(r.harvest_day)>day and int(r.weather_damage_bp)>0:
-			var base:=_potential(r,crop);var actual:=_harvest_units(r,crop)
+			var base:=maxi(1,_yield_after_ripeness_and_weather(r,crop,_potential(r,crop),0));var actual:=_harvest_units(r,crop)
 			result.append({"key":"farm:weather_harvest:"+str(r.id),"day":int(r.harvest_day),"kind":"event","text":"%s harvested: %d units credited; %d potential units lost to sustained severe weather."%[str(crop.name),actual,base-actual]})
-		elif int(r.expired_day)>day and int(r.expired_day)>=0:
+		if int(r.harvest_day)>day and _early(r):
+			result.append({"key":"farm:early_harvest:"+str(r.id),"day":int(r.harvest_day),"kind":"event","text":"Emergency harvest of %s at %d%% growth credited %d units. The remaining growth was forfeited."%[str(crop.name),floori(float(r.growth_days)*100/int(crop.days)),_harvest_units(r,crop)]})
+		if int(r.expired_day)>day and int(r.expired_day)>=0:
 			result.append({"key":"farm:expired:"+str(r.id),"day":int(r.expired_day),"kind":"event","text":"%s crop cycle expired at field %s without harvest. %d committed propagation units yielded no stock."%[str(crop.name),str(r.field),int(r.area)]})
 	result.sort_custom(func(a,b):return int(a.day)<int(b.day) if int(a.day)!=int(b.day) else str(a.key)<str(b.key))
 	return result
@@ -691,6 +728,8 @@ func snapshot()->Dictionary:
 		result={"schema":ROTATION_SCHEMA if rotated else AUTO_SOW_SCHEMA,"policy":ROTATION_POLICY if rotated else AUTO_SOW_POLICY,"base":result,"auto_sow":auto_sow.duplicate(true)}
 	if rows.values().any(func(r):return r.has("fertile_tiles")):
 		result={"schema":SOIL_SCHEMA,"policy":SOIL_POLICY,"base":result}
+	if rows.values().any(func(r):return _early(r)):
+		result={"schema":EARLY_SCHEMA,"policy":EARLY_POLICY,"base":result}
 	return result
 
 func _sow_history_ok(r:Dictionary,f:Dictionary,crop:Dictionary)->bool:
@@ -709,7 +748,7 @@ func _sow_history_ok(r:Dictionary,f:Dictionary,crop:Dictionary)->bool:
 func _growth_history_ok(r:Dictionary,f:Dictionary,crop:Dictionary,cutoff:int)->bool:
 	var sown:=int(r.sown_day);var mature:=int(r.mature_day)
 	if sown<0:return int(r.growth_days)==0 and mature==-1 and int(r.harvest_order_day)==-1 and int(r.harvest_work)==0 and int(r.harvest_day)==-1 and int(r.weather_streak)==0 and int(r.weather_damage_bp)==0 and int(r.weather_damage_day)==-1
-	var stop:=mature if mature>=0 else mini(int(r.checked_day),sown+GROWTH_DEADLINE)
+	var stop:=_harvest_anchor(r) if _harvest_anchor(r)>=0 else mini(int(r.checked_day),sown+GROWTH_DEADLINE)
 	if stop>sown+GROWTH_DEADLINE:return false
 	var count:=0;var computed_mature:=-1
 	var streak:=0;var damage:=0;var warning_day:=-1
@@ -727,8 +766,8 @@ func _growth_history_ok(r:Dictionary,f:Dictionary,crop:Dictionary,cutoff:int)->b
 func _harvest_history_ok(r:Dictionary,f:Dictionary,crop:Dictionary)->bool:
 	var order:=int(r.harvest_order_day);var harvested:=int(r.harvest_day);var mature:=int(r.mature_day)
 	if order<0:return int(r.harvest_work)==0 and harvested==-1
-	if mature<0:return false
-	var window:=_harvest_window(mature,crop)
+	if mature<0 and not _early(r):return false
+	var window:=_harvest_window(_harvest_anchor(r),crop)
 	if order<window.x or order>=window.y:return false
 	if harvested>=0 and (harvested<=order or harvested>=window.y or int(r.harvest_work)!=int(r.area) or _weather(f,harvested).get("storm",true)):return false
 	var last:=harvested if harvested>=0 else mini(int(r.checked_day),window.y-1)
@@ -739,12 +778,16 @@ func _harvest_history_ok(r:Dictionary,f:Dictionary,crop:Dictionary)->bool:
 func _expiry_ok(r:Dictionary,crop:Dictionary)->bool:
 	var deadline:=int(r.ordered_day)+ORDER_DEADLINE+1
 	if int(r.sown_day)>=0:deadline=int(r.sown_day)+GROWTH_DEADLINE+1
-	if int(r.mature_day)>=0:deadline=_harvest_window(int(r.mature_day),crop).y
+	if _harvest_anchor(r)>=0:deadline=_harvest_window(_harvest_anchor(r),crop).y
 	if int(r.harvest_day)>=0:return int(r.expired_day)==-1 and int(r.checked_day)==int(r.harvest_day)
 	if int(r.expired_day)>=0:return int(r.expired_day)==deadline and int(r.checked_day)==deadline
 	return int(r.checked_day)<deadline
 func restore(raw:Variant,day:int,production_data:Dictionary)->bool:
 	if not valid or not _whole(day,0,MAX_DAY):return false
+	var early_history:bool=raw is Dictionary and raw.get("schema")==EARLY_SCHEMA
+	if early_history:
+		if raw.size()!=3 or raw.get("policy")!=EARLY_POLICY or not raw.get("base") is Dictionary or raw.base.is_empty():return false
+		raw=raw.base
 	var surveyed_history:bool=raw is Dictionary and raw.get("schema")==SOIL_SCHEMA
 	if surveyed_history:
 		if raw.size()!=3 or raw.get("policy")!=SOIL_POLICY or not raw.get("base") is Dictionary or raw.base.is_empty():return false
@@ -777,7 +820,7 @@ func restore(raw:Variant,day:int,production_data:Dictionary)->bool:
 		raw=raw.base
 		if raw.is_empty():return false
 	if raw is Dictionary and raw.is_empty():
-		if surveyed_history:return false
+		if surveyed_history or early_history:return false
 		# Older city saves: no historical crop rows; reject unowned farm
 		# receipts rather than ignoring them after a save loses its farm state.
 		for kind in ["external","reservations"]:
@@ -796,6 +839,7 @@ func restore(raw:Variant,day:int,production_data:Dictionary)->bool:
 	var straw_cutoff:int=int(raw.residue_legacy_cycles) if residue else raw.rows.size()
 	var has_residue_cycle:=false
 	var has_surveyed_cycle:=false
+	var has_early_cycle:=false
 	var validated_soil:Dictionary={}
 	if not _whole(raw.get("clock"),maxi(0,day-1),day) or not _whole(raw.get("pending_day"),0,day) or not _whole(raw.get("remaining_crew"),0,owner.workforce_snapshot().capacity) or not _whole(raw.get("crew_spent_today"),0,1024):return false
 	var restored_clock:=int(raw.clock);var pending:=int(raw.pending_day);var crew:=int(raw.remaining_crew);var spent:=int(raw.crew_spent_today)
@@ -810,7 +854,7 @@ func restore(raw:Variant,day:int,production_data:Dictionary)->bool:
 	var raw_rows:Dictionary=raw.rows
 	for n in range(1,raw_rows.size()+1):
 		var id:=_cycle_id(n);var v:Variant=raw_rows.get(id)
-		if not v is Dictionary or v.size()!=(14 if legacy else 17+int(v.has("manure"))+int(v.has("fertile_tiles"))) or v.get("id")!=id or not v.get("field") is String or not v.get("crop") is String:return false
+		if not v is Dictionary or v.size()!=(14 if legacy else 17+int(v.has("manure"))+int(v.has("fertile_tiles"))+int(v.has("early_harvest"))) or v.get("id")!=id or not v.get("field") is String or not v.get("crop") is String:return false
 		if legacy:
 			v=v.duplicate(true);v.weather_streak=0;v.weather_damage_bp=0;v.weather_damage_day=-1
 		var f:=_field(v.field,false)
@@ -834,7 +878,12 @@ func restore(raw:Variant,day:int,production_data:Dictionary)->bool:
 			if not _whole(v.get(k),-1,checked) or (int(v[k])>=0 and int(v[k])<order):return false
 		if int(v.sown_day)>=0 and int(v.sown_day)<=order:return false
 		if int(v.mature_day)>=0 and (int(v.sown_day)<0 or int(v.mature_day)<=int(v.sown_day)):return false
-		if int(v.harvest_order_day)>=0 and (int(v.mature_day)<0 or int(v.harvest_order_day)<int(v.mature_day) or (int(v.harvest_order_day)>restored_clock and not (pending!=0 and int(v.harvest_order_day)==pending and checked==pending and restored_auto.has(v.field) and int(v.harvest_work)==0))):return false
+		if v.has("early_harvest"):
+			if not early_history or legacy or n<=cutoff or (v.crop=="bread_wheat" and n<=straw_cutoff) or typeof(v.early_harvest)!=TYPE_BOOL or not v.early_harvest:return false
+			var cut:=int(v.harvest_order_day)
+			if int(v.mature_day)!=-1 or int(v.sown_day)<0 or cut<=int(v.sown_day) or cut>restored_clock or int(v.growth_days)*100<int(crop.days)*EARLY_MIN_PERCENT or int(v.growth_days)>=int(crop.days) or Calendar.season_slot(cut) not in crop.harvest or cut>=_harvest_window(cut,crop).y-1:return false
+			has_early_cycle=true
+		elif int(v.harvest_order_day)>=0 and (int(v.mature_day)<0 or int(v.harvest_order_day)<int(v.mature_day) or (int(v.harvest_order_day)>restored_clock and not (pending!=0 and int(v.harvest_order_day)==pending and checked==pending and restored_auto.has(v.field) and int(v.harvest_work)==0))):return false
 		if int(v.harvest_day)>=0 and int(v.harvest_order_day)<0:return false
 		if not _sow_history_ok(v,f,crop) or not _growth_history_ok(v,f,crop,cutoff) or not _harvest_history_ok(v,f,crop) or not _expiry_ok(v,crop):return false
 		var seed_id:=_seed_receipt(id);var debit:Dictionary=production_data.reservations.get(seed_id,{})
@@ -860,7 +909,7 @@ func restore(raw:Variant,day:int,production_data:Dictionary)->bool:
 		for key in ["area","ordered_day","checked_day","sow_work","sown_day","growth_days","mature_day","harvest_order_day","harvest_work","harvest_day","expired_day","weather_streak","weather_damage_bp","weather_damage_day"]:row[key]=int(row[key])
 		if row.has("fertile_tiles"):row.fertile_tiles=int(row.fertile_tiles)
 		new_rows[id]=row
-	if new_active.size()>MAX_ACTIVE or surveyed_history!=has_surveyed_cycle or residue!=has_residue_cycle:return false
+	if new_active.size()>MAX_ACTIVE or early_history!=has_early_cycle or surveyed_history!=has_surveyed_cycle or residue!=has_residue_cycle:return false
 	# During bounded daily work, processed cycles must form a prefix of
 	# the day's active cycles. Rows that just ended still count in that prefix.
 	if pending!=0:

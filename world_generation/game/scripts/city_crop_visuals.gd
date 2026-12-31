@@ -36,6 +36,9 @@ static func from_owner(farms,field_id:String)->Dictionary:
 		if int(cycle.harvest_order_day)>=0:
 			phase="harvesting"
 			cover=clampi(ceili((1.0-float(cycle.harvest_work)/float(cycle.area))*STEPS),0,STEPS)
+	if cycle.get("early_harvest",false):
+		phase="harvesting_early"
+		cover=clampi(ceili((1.0-float(cycle.harvest_work)/float(cycle.area))*STEPS),0,STEPS)
 	return {"crop":crop,"asset":asset,"form":str(profile[0]),"phase":phase,"stage":stage,"cover":cover}
 
 static func valid_state(state:Variant)->bool:
@@ -50,6 +53,7 @@ static func valid_state(state:Variant)->bool:
 		"growing":return state.stage>0 and state.stage<STEPS and state.cover==STEPS
 		"mature":return state.stage==STEPS and state.cover==STEPS
 		"harvesting":return state.stage==STEPS
+		"harvesting_early":return state.stage>=6 and state.stage<STEPS
 	return false
 
 static func _triangle(st:SurfaceTool,a:Vector3,b:Vector3,c:Vector3,color:Color)->void:

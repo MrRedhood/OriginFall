@@ -93,6 +93,9 @@ func _rank_willing(pool:Array,role:String)->Array[String]:
 		var score:=_score(id,role)
 		if score<250:continue
 		if _records.get(id,{}).get("last_role","")==role:score+=100
+		# A prior general education foundation has priority in the named
+		# production lane, but never turns an unwilling adult into a worker.
+		if role=="craftsman" and _craft_foundations.has(id):score+=2000
 		values[id]=score;ordered.append(id)
 	ordered.sort_custom(func(a,b):return int(values[a])>int(values[b]) if values[a]!=values[b] else a<b)
 	return ordered
@@ -204,6 +207,17 @@ func _match_sites(jobs:Dictionary,homes:Dictionary,production,prioritized:bool)-
 	for slots in groups.values():
 		if slots.size()>1:_shorten_commutes(slots,homes,graph)
 
+# Transient only during preparation. Saved named offers stay authoritative
+# and can resume through the original API without re-evaluating education.
+var _preparation_education=null
+var _craft_foundations:Dictionary={}
+func prepare_educated_workday(day:int,survival,production,farms,education)->bool:
+	_preparation_education=education
+	var prepared:=prepare_workday(day,survival,production,farms)
+	_preparation_education=null
+	_craft_foundations.clear()
+	return prepared
+
 func prepare_workday(day:int,survival,production,farms=null)->bool:
 	if _plan.get("day",-1)==day:return apply_workday(day,production)
 	if day!=last_day+1 or survival==null or production==null or not survival.synchronized(day-1) or _owner.current_day()!=day-1 or _owner.pending_work() or production.is_tick_pending():return false
@@ -219,6 +233,11 @@ func prepare_workday(day:int,survival,production,farms=null)->bool:
 	var orders:Dictionary={};var cursors:Dictionary={}
 	var builds:Array=_owner.list_instances();builds.sort_custom(func(a,b):return str(a.id)<str(b.id))
 	var ids:Array=production.active_jobs();ids.sort()
+	# Only actual prior graduation records are considered, and only on a
+	# fresh named workday. Interrupted saves retain their existing offers.
+	if not ids.is_empty() and _preparation_education!=null and _preparation_education.synchronized(day-1):
+		for id in pool:
+			if _preparation_education.prior_craft_foundation(str(id),day):_craft_foundations[id]=true
 	# With no overrides, retain the original builder-first stable ordering
 	# and single pass. Explicit overrides only reorder who gets first offer;
 	# willingness and all role/identity checks stay unchanged.
@@ -602,6 +621,13 @@ func current_role_counts()->Dictionary:
 	for role in SUPPORTED:counts[role]=0
 	for s in _shifts.values():counts[s.role]+=1
 	return counts
+
+func current_craft_foundation_shifts(education,day:int)->int:
+	if education==null or day!=last_day or not education.synchronized(day):return 0
+	var count:=0
+	for id in _shifts:
+		if _shifts[id].role=="craftsman" and education.prior_craft_foundation(str(id),day):count+=1
+	return count
 
 func view()->Dictionary:
 	var counts:=current_role_counts()

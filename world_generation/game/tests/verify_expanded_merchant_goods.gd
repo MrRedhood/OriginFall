@@ -21,6 +21,51 @@ func _gather_small(w,s,e,id:String,day:int)->bool:
 						if s.production.available(id)>=2:return true
 	return false
 
+# Independent copy of the actual paid city. The only synthetic action is
+# a fixture hold of already owned edible stock (no credit or new goods);
+# it simulates other pending uses without contaminating the ordinary save.
+func verify_export_floor(w,s,e,camp:Array,yard:Dictionary,day:int)->bool:
+	var source:=checkpoint(w,s,e,camp)
+	var guard:=Session.new()
+	if not ck(guard.configure(w) and not guard.load_snapshot(source).is_empty(),"Exact actual city cloned for reserve boundary proof"):return false
+	var available:int=guard.survival.ration_food_available()
+	var required:int=guard.survival.living_count()*Trade.FOOD_RESERVE_DAYS
+	var stale:Dictionary=guard.material_trade_quote(yard.id,"sale","wild_apple",2,yard.lat,yard.lon,day)
+	if not ck(stale.ok and available>required+2 and guard.production.available("wild_apple")>=2,"Actual initial abundant edible stock and valid sale quote"):return false
+	var to_hold:=available-required-1
+	var held:Dictionary={}
+	for id in guard.survival._food_ids:
+		var retain:=2 if id=="wild_apple" else 0
+		var take:=mini(to_hold,maxi(0,int(guard.production.available(id))-retain))
+		if take>0:held[id]=take;to_hold-=take
+		if to_hold==0:break
+	if not ck(to_hold==0 and guard.production.reserve_inputs(held,"fixture:food-export-reserve-hold"),"Actual stock owner escrows already owned food, leaving exactly one surplus unit"):return false
+	var view:Dictionary=guard.material_trade_view(yard.id,yard.lat,yard.lon,day)
+	var rows:Array=view.rows.filter(func(r):return r.id=="wild_apple")
+	if not ck(rows[0].food_reserve=={"people":guard.survival.living_count(),"available":required+1,"required":required,"surplus":1,"days":1},"Actual reserve uses every eligible unreserved edible resource and real living population"):return false
+	var stock_before:Dictionary=guard.production.snapshot()
+	var coins_before:Dictionary=guard.money.snapshot()
+	var trade_before:Dictionary=guard.player_trade.snapshot()
+	var deny:Dictionary=guard.material_trade_quote(yard.id,"sale","wild_apple",2,yard.lat,yard.lon,day)
+	if not ck(not deny.ok and str(deny.reason).contains("Food export protected") and not guard.command_material_trade(trade_cmd(stale),yard.lat,yard.lon,day).ok and guard.production.snapshot()==stock_before and guard.money.snapshot()==coins_before and guard.player_trade.snapshot()==trade_before,"New quote and stale confirmation both reject a protected ration breach atomically"):return false
+	var desk:=TradeDesk.new();root.add_child(desk)
+	desk.configure(func(site):return guard.material_trade_view(site,yard.lat,yard.lon,day),func(site,kind,resource,units):return guard.material_trade_quote(site,kind,resource,units,yard.lat,yard.lon,day),func(cmd):return guard.command_material_trade(cmd,yard.lat,yard.lon,day))
+	desk.refresh(yard.id)
+	for at in desk._resource.item_count:
+		if desk._resource.get_item_metadata(at)=="wild_apple":desk._resource.select(at);desk._resource.item_selected.emit(at);break
+	desk._units.value=2;desk.quote_button.pressed.emit()
+	if not ck(desk.confirm_button.disabled and desk._history.text.contains("1 surplus") and desk._quote_label.text.contains("Food export protected"),"Actual trade UI blocks protected export and explains remaining ration surplus"):desk.queue_free();return false
+	desk.queue_free()
+	var single:Dictionary=guard.material_trade_quote(yard.id,"sale","wild_apple",1,yard.lat,yard.lon,day)
+	var before_coin:int=guard.money.public_balance
+	if not ck(single.ok and guard.command_material_trade(trade_cmd(single),yard.lat,yard.lon,day).ok and guard.money.public_balance==before_coin+Trade.price("sale","wild_apple") and guard.survival.ration_food_available()==required and guard.production.audit().valid and guard.money.audit().valid,"Exactly surplus one physical unit sold, next-day food and finite money conserved"):return false
+	if not ck(not guard.material_trade_quote(yard.id,"sale","wild_apple",1,yard.lat,yard.lon,day).ok,"No further export at exact next-day ration floor"):return false
+	var reverted:Dictionary=guard.load_snapshot(source)
+	if not ck(not reverted.is_empty(),"Restore original ordinary save after separate fixture branch"):return false
+	if not ck(checkpoint(w,guard,reverted.ecology,camp)==source and guard.survival.ration_food_available()==available,"Restore derives same reserve without persisting or inventing history"):return false
+	guard.close_site_clearance()
+	return true
+
 func verify_expansion(w,s,e,camp:Array,yard:Dictionary,hearth:Dictionary,split:Dictionary,dryer:Dictionary,day:int)->bool:
 	var prior:=checkpoint(w,s,e,camp);var peer:=Session.new()
 	if not ck(peer.configure(w),"Configure independent actual prior city for expanded goods"):return false
@@ -57,6 +102,7 @@ func verify_expansion(w,s,e,camp:Array,yard:Dictionary,hearth:Dictionary,split:D
 		var sale_price:int=Trade.price("sale",id);var buy_price:int=Trade.price("buy",id)
 		if not ck(q.ok and q.serial==serial and sale_price>=1 and buy_price==sale_price+1 and buy_price<=Trade.MAX_UNIT_PRICE and q.amount==sale_price*2,"Exact integer bounded price "+id):return false
 		if id=="wild_apple":
+			if not verify_export_floor(w,peer,ec,camp,yard,day):return false
 			if not ck(q.get("warning","").contains("rations") and rows[0].food,"Actual food sale flags finite ration risk before confirmation"):return false
 			var desk:=TradeDesk.new();root.add_child(desk)
 			desk.configure(func(site):return peer.material_trade_view(site,yard.lat,yard.lon,day),func(site,kind,resource,units):return peer.material_trade_quote(site,kind,resource,units,yard.lat,yard.lon,day),func(cmd):return peer.command_material_trade(cmd,yard.lat,yard.lon,day))

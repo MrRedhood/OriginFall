@@ -29,6 +29,7 @@ const INITIAL:={"cobble":40,"oak_log":20,"river_gravel":40,"common_reed_fiber":3
 const SELL_PRICE:={"cobble":1,"oak_log":3,"river_gravel":1,"common_reed_fiber":2,"alluvial_clay":1,"oak_branch":1,"willow_twig":1,"river_pebble":1,"common_reed_culm":1,"wild_apple":1,"common_reed_thatch":2,"green_firewood":2,"dry_firewood":3,"fired_brick":3,"roof_tile":3,"cut_limestone_block":3,"lime_mortar":3}
 const MAX_UNIT_PRICE:=4
 const FOOD_GOODS:=["wild_apple"]
+const FOOD_RESERVE_DAYS:=1
 var _world
 var _stock
 var _construction
@@ -78,6 +79,17 @@ func _init(world,stock,construction,money,haul=null,survival=null)->void:
 func _winter_reserve(day:int)->Dictionary:
 	var survival=_survival_ref.get_ref() if _survival_ref!=null else null
 	return survival.winter_reserve_view(day) if survival!=null else {}
+
+# This is the survival owner's exact unreserved edible tally, not a
+# fabricated merchant stock pool. Protect one upcoming daily game ration
+# per living resident; other food types count toward the same floor.
+func _food_reserve(day:int)->Dictionary:
+	var survival=_survival_ref.get_ref() if _survival_ref!=null else null
+	if survival==null or int(survival.last_day)!=day:return {}
+	var people:int=survival.living_count()
+	var available:int=survival.ration_food_available()
+	var required:=people*FOOD_RESERVE_DAYS
+	return {"people":people,"available":available,"required":required,"surplus":maxi(0,available-required),"days":FOOD_RESERVE_DAYS}
 
 static func supports(id:String)->bool:return id in [ID,WAREHOUSE,TERMINAL]
 static func gate(id:String)->String:return WAREHOUSE_GATE if id==WAREHOUSE else TERMINAL_GATE if id==TERMINAL else GATE if id==ID else ""
@@ -135,6 +147,9 @@ func view(instance:String,lat:float,lon:float,day:int,techs:Array)->Dictionary:
 		rows[-1]["activity"]=_activity.get(res,{}).duplicate()
 		if terminal:rows[-1]["arrival_sale_units"]=delivery_quantities.get(res,[])
 	if check.ok:
+		var food:=_food_reserve(day)
+		for row in rows:
+			if row.food:row["food_reserve"]=food
 		var winter:=_winter_reserve(day)
 		if not winter.is_empty():
 			for row in rows:
@@ -147,6 +162,12 @@ func quote(instance:String,kind:String,resource:String,units:Variant,lat:float,l
 	if not v.ok:return v
 	if kind not in ["sale","buy"] or not INITIAL.has(resource) or not whole(units,1,MAX_UNITS):return {"ok":false,"reason":"Select a supported good, direction and 1–24 whole stock units."}
 	var quantity:=int(units);var amount:=price(kind,resource)*quantity;var serial:=_rows.size()+1
+	var food:Dictionary={}
+	if kind=="sale" and resource in FOOD_GOODS:
+		food=_food_reserve(day)
+		if food.is_empty():return {"ok":false,"reason":"Wait for the settled resident ration reserve before exporting food."}
+		if quantity>int(food.surplus):return {"ok":false,"reason":"Food export protected: %d available rations, retain %d for %d living residents. At most %d surplus units may be sold."%[food.available,food.required,food.people,food.surplus]}
+
 	var saving:=discount(_sales_days,quantity) if kind=="buy" else 0
 	amount-=saving
 	var terminal:bool=_construction.get_instance(instance).get("definition_id")==TERMINAL
@@ -160,7 +181,7 @@ func quote(instance:String,kind:String,resource:String,units:Variant,lat:float,l
 	var q:Dictionary={"ok":true,"reason":"Confirm this exact finite trade.","instance_id":instance,"kind":kind,"resource":resource,"units":quantity,"amount":amount,"unit_price":price(kind,resource),"serial":serial,"day":day}
 	if saving>0:q["saving"]=saving
 	if terminal:q["arrival"]=arrival
-	if kind=="sale" and resource in FOOD_GOODS:q["warning"]="Selling available food reduces settlement rations. Keep enough for residents."
+	if not food.is_empty():q["warning"]="After sale: %d available rations; %d protected for %d living residents."%[int(food.available)-quantity,food.required,food.people]
 	if kind=="sale" and resource=="dry_firewood":
 		var winter:=_winter_reserve(day)
 		if not winter.is_empty() and int(winter.required)>0 and _stock.available(resource)-quantity<int(winter.required):

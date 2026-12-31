@@ -717,6 +717,25 @@ func _refresh_staffing_report(state:Dictionary)->void:
 		lines.append("POPULATION & HOUSING")
 		lines.append("%d minors · %d adults (%d available) · %d male / %d female"%[int(demographics.minors),int(demographics.adults),int(demographics.available_adults),int(demographics.male),int(demographics.female)])
 		lines.append("Age 0–1: %d · 2–5: %d · 6–11: %d · 12–17: %d · 18–59: %d · 60+: %d"%[int(ages.infant),int(ages["young-child"]),int(ages.child),int(ages.adolescent),int(ages.adult),int(ages.elder)])
+		var cohorts:Dictionary=demographics.get("cohorts",{})
+		if not cohorts.is_empty():
+			lines.append("AGE COHORTS · living residents")
+			var group:PackedStringArray=[]
+			for row in cohorts.rows:
+				group.append("%s: %d"%[row.label,row.count])
+				if group.size()>=3:
+					lines.append(" · ".join(group));group.clear()
+			if not group.is_empty():lines.append(" · ".join(group))
+			var peak:Dictionary=cohorts.adult_peak
+			if not peak.is_empty():
+				lines.append("Largest adult age cohort: %d–%d · %d residents"%[peak.lower,peak.upper,peak.count])
+			var older:Dictionary=cohorts.older_peak
+			if not older.is_empty():
+				lines.append("Largest older age cohort: %d–%d · %d residents"%[older.lower,older.upper,older.count])
+			lines.append("Same-age groups can concentrate future service and workforce changes. These are current age counts, not predicted deaths.")
+			var transitions:Dictionary=cohorts.totals
+			lines.append("Next game year · if still living: %d reach age 6, %d age 18, %d age 60."%[transitions.to_school,transitions.to_adult,transitions.to_older])
+			lines.append("Birthdays only; school seats and labor eligibility are reported separately.")
 		lines.append("Housing: %d usable places · %d shortfall · %d spare"%[int(housing.capacity),int(housing.shortage),int(housing.spare)])
 		lines.append("%d living residents sheltered last day · %d without recorded shelter"%[int(housing.sheltered),int(housing.not_sheltered)])
 		lines.append("Completed operational housing within %d km of camp; capacity counted up to %d residents."%[int(float(housing.radius_m)/1000.0),int(housing.capacity_limit)])
@@ -749,6 +768,8 @@ func _refresh_staffing_report(state:Dictionary)->void:
 		if row.is_empty():continue
 		lines.append("%s: %d requested · %d willing · %d recorded"%[str(row.label),int(row.requested),int(row.willing),int(row.recorded)])
 		if int(row.minimum_shortfall)>0:lines.append("  At least %d requested positions lack a willing adult."%int(row.minimum_shortfall))
+		if id=="craftsman" and row.has("educated_willing"):
+			lines.append("  Elementary graduates: %d willing · %d worked; other adults can fill remaining positions."%[int(row.educated_willing),int(row.educated_recorded)])
 	lines.append("");lines.append("OTHER VOLUNTARY PROFESSIONS · willing / recorded")
 	for role in roles:
 		if role in ["builder","craftsman"]:continue

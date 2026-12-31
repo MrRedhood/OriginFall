@@ -145,7 +145,7 @@ func commit_redevelopment_salvage(old_id:String,refund:Dictionary,new_id:String,
 ## aboveground straw at the same day boundary. The farm owner computes the
 ## weather-adjusted yield and owns all progression. No intermediary partial
 ## stock is visible; this internal transaction cannot be invoked by UI.
-func commit_wheat_harvest(harvest_id:String,grain:int,straw:int,damage_bp:int=-1,fertile_tiles:int=0)->bool:
+func commit_wheat_harvest(harvest_id:String,grain:int,straw:int,damage_bp:int=-1,fertile_tiles:int=0,early_growth_days:int=-1)->bool:
 	if not _ready() or clock%24!=0:return _fail("Invalid crop harvest boundary")
 	var parts:=harvest_id.split(":")
 	if parts.size()!=4 or parts[0]!="farm" or not parts[1].is_valid_int() or not parts[2].begins_with("FIELD-CYCLE-") or parts[3]!="harvest":return _fail("Invalid wheat harvest receipt")
@@ -157,6 +157,12 @@ func commit_wheat_harvest(harvest_id:String,grain:int,straw:int,damage_bp:int=-1
 	var area:=int(seed.requirements.bread_wheat)
 	if fertile_tiles<0 or fertile_tiles>area:return _fail("Soil bonus exceeds the actual planted rectangle")
 	var yield_area:=area+fertile_tiles
+	# Bread wheat reaches full yield after 105 suitable days. The crop owner
+	# validates the actual history; this atomic transaction independently
+	# bounds and recomputes each quantity, never trusting caller output.
+	const WHEAT_GROWTH_DAYS:=105
+	if early_growth_days!=-1 and (early_growth_days<63 or early_growth_days>=WHEAT_GROWTH_DAYS):return _fail("Emergency wheat cut needs 60–99% of actual growth")
+	var ripe:=early_growth_days if early_growth_days!=-1 else WHEAT_GROWTH_DAYS
 	# Fertilized grain and straw use different base quantities but must
 	# reflect the same weather loss. Commit both outputs or neither.
 	if seed.requirements.size()==2:
@@ -166,9 +172,9 @@ func commit_wheat_harvest(harvest_id:String,grain:int,straw:int,damage_bp:int=-1
 			if not str(key).ends_with("_manure") or not catalog.has_resource(key) or not _whole(seed.requirements[key],dose,dose):return _fail("Invalid field amendment")
 		if area<2 or damage_bp<0 or damage_bp>5000 or damage_bp%200!=0:return _fail("Invalid amended wheat harvest")
 		var potential:=yield_area*3+floori(yield_area*3*0.2)
-		if grain!=floori(float(potential*(10000-damage_bp))/10000.0) or straw!=floori(float(yield_area*(10000-damage_bp))/10000.0):return _fail("Inconsistent amended grain and straw")
-	elif fertile_tiles>0:
-		if damage_bp<0 or damage_bp>5000 or damage_bp%200!=0 or grain!=floori(float(yield_area*3*(10000-damage_bp))/10000.0) or straw!=floori(float(yield_area*(10000-damage_bp))/10000.0):return _fail("Inconsistent surveyed grain and straw")
+		if grain!=maxi(1,floori(float(potential*(10000-damage_bp)*ripe)/float(10000*WHEAT_GROWTH_DAYS))) or straw!=floori(float(yield_area*(10000-damage_bp)*ripe)/float(10000*WHEAT_GROWTH_DAYS)):return _fail("Inconsistent amended grain and straw")
+	elif fertile_tiles>0 or early_growth_days!=-1:
+		if damage_bp<0 or damage_bp>5000 or damage_bp%200!=0 or grain!=maxi(1,floori(float(yield_area*3*(10000-damage_bp)*ripe)/float(10000*WHEAT_GROWTH_DAYS))) or straw!=floori(float(yield_area*(10000-damage_bp)*ripe)/float(10000*WHEAT_GROWTH_DAYS)):return _fail("Inconsistent surveyed or emergency grain and straw")
 	elif grain<maxi(1,area*3/2) or grain>area*3 or straw!=grain/3:return _fail("Invalid wheat/straw quantity relationship")
 	var straw_id:=prefix+":straw"
 	if not _receipt_identity_available(harvest_id) or not _receipt_identity_available(straw_id):return _fail("Duplicate or invalid wheat harvest receipts")

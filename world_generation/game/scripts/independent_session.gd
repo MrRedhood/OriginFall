@@ -670,7 +670,7 @@ func advance(day:int,budget:int=48)->Dictionary:
 	if step_day>day or day<construction.current_day():return {"ok":false,"reason":"Invalid calendar target"}
 	if Tiles.enabled(world) and workday!=step_day:
 		workday=step_day;workday_preused=int(construction.workforce_snapshot().used);workday_hunt_used=0
-		if careers!=null and step_day==construction.current_day()+1 and not construction.pending_work() and not careers.prepare_workday(step_day,survival,production,farms):
+		if careers!=null and step_day==construction.current_day()+1 and not construction.pending_work() and not careers.prepare_educated_workday(step_day,survival,production,farms,education):
 			workday=-1
 			return {"ok":false,"reason":"Could not prepare voluntary daily workforce","pending":true}
 	if careers!=null and careers.has_workday(step_day) and (construction.current_day()<step_day or construction.pending_work() or production.is_tick_pending()) and not careers.apply_workday(step_day,production):return {"ok":false,"reason":"Could not restore daily workforce authorization","pending":true}
@@ -1414,9 +1414,12 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 		var target:int=life.husbandry.breeding_target(id)
 		var name:String=construction.definition(str(record.definition_id)).get("name","Livestock pen")
 		return {"ok":true,"reason":name+": "+("New breeding paused." if target==0 else "New breeding target set to %d."%target)+" Existing pregnancies continue, subject to wellbeing and physical capacity.","target":target}
-	if raw.get("action") in ["farm_sow","farm_harvest","farm_auto_harvest","farm_auto_sow","farm_survey"]:
+	if raw.get("action") in ["farm_sow","farm_harvest","farm_auto_harvest","farm_auto_sow","farm_survey","farm_harvest_early"]:
 		if farms==null or camp==null or not raw.get("instance_id") is String:return {"ok":false,"reason":"Select an actual farm"}
 		if _site_read_guard.is_valid() and not bool(_site_read_guard.call()):return {"ok":false,"reason":"Wait for the authoritative world boundary"}
+		if raw.action=="farm_harvest_early":
+			if raw.size()!=3:return {"ok":false,"reason":"Select an actual growing farm for emergency harvest"}
+			return farms.harvest_early(raw.instance_id,expected_day)
 		if raw.action=="farm_survey":
 			if raw.size()!=3:return {"ok":false,"reason":"Select an actual farm for the soil survey"}
 			return farms.survey_soil(raw.instance_id)
