@@ -22,6 +22,8 @@ const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.g
 const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
 const Census=preload("res://game/scripts/city_census_office.gd")
 const Grain=preload("res://game/scripts/city_grain_elevator.gd")
+const Segmented=preload("res://game/scripts/city_segmented_raw_tank.gd")
+const Glass=preload("res://game/scripts/city_glass_workshop.gd")
 const Reserve=preload("res://game/scripts/city_manual_reserve_depot.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
@@ -190,6 +192,17 @@ func bind_source(source)->bool:
 			for role in Grain.TRIANGLES:allowed[Grain.PACK][Grain.VISUAL+"_"+str(role)]=true
 			definitions[id]={"id":id,"pack_file":Grain.PACK,"mesh_roles":Grain.ROLES.duplicate(true),"state_mesh_proxy":true,"authored_grain_elevator":true}
 			continue
+		if Glass.has(id):
+			if not Glass.enabled() or d.get("authored_glass_workshop")!=true or d.pack_file!=Glass.PACK or d.mesh_roles!=Glass.ROLES or not d.state_mesh_proxy:return false
+			var proof:Dictionary=approval_records.get(Glass.PACK,{})
+			if proof.get("sha256")!=Glass.PACK_SHA256 or int(proof.get("bytes",0))!=Glass.PACK_BYTES:return false
+			if not allowed.has(Glass.PACK):allowed[Glass.PACK]={}
+			for role in Glass.TRIANGLES:
+				var mesh_id:=Glass.VISUAL+"_"+str(role)
+				if allowed[Glass.PACK].has(mesh_id) or approvals[Glass.PACK].has(mesh_id):return false
+				allowed[Glass.PACK][mesh_id]=true
+			definitions[id]={"id":id,"pack_file":Glass.PACK,"mesh_roles":Glass.ROLES.duplicate(true),"state_mesh_proxy":true,"authored_glass_workshop":true}
+			continue
 		if Reserve.has(id):
 			if not Reserve.enabled() or d.get("authored_manual_reserve")!=true or d.pack_file!=Reserve.PACK or d.mesh_roles!=Reserve.ROLES or not d.state_mesh_proxy or approvals.has(Reserve.PACK):return false
 			var prior:Dictionary={}
@@ -197,6 +210,14 @@ func bind_source(source)->bool:
 			if Reserve.PACK!=NoticeBoard.PACK or allowed.get(Reserve.PACK,{})!=prior:return false
 			for role in Reserve.TRIANGLES:allowed[Reserve.PACK][Reserve.VISUAL+"_"+str(role)]=true
 			definitions[id]={"id":id,"pack_file":Reserve.PACK,"mesh_roles":Reserve.ROLES.duplicate(true),"state_mesh_proxy":true,"authored_manual_reserve":true}
+			continue
+		if Segmented.has(id):
+			if not Segmented.enabled() or d.get("authored_segmented_raw_tank")!=true or d.pack_file!=Segmented.PACK or d.mesh_roles!=Segmented.ROLES or not d.state_mesh_proxy or approvals.has(Segmented.PACK):return false
+			var prior_tank:Dictionary={}
+			for role in RawWaterCatalog.TIMBER_TRIANGLES:prior_tank[RawWaterCatalog.TIMBER_ID+"_"+str(role)]=true
+			if Segmented.PACK!=RawWaterCatalog.TIMBER_PACK or allowed.get(Segmented.PACK,{})!=prior_tank:return false
+			for role in Segmented.TRIANGLES:allowed[Segmented.PACK][Segmented.VISUAL+"_"+str(role)]=true
+			definitions[id]={"id":id,"pack_file":Segmented.PACK,"mesh_roles":Segmented.ROLES.duplicate(true),"state_mesh_proxy":true,"authored_segmented_raw_tank":true}
 			continue
 		if StarterMarket.has(id):
 			if d.get("authored_starter_market")!=true or d.pack_file!=StarterMarket.PACK or d.mesh_roles!=StarterMarket.ROLES or not d.state_mesh_proxy or allowed.has(StarterMarket.PACK) or approvals.has(StarterMarket.PACK):return false
@@ -688,6 +709,7 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		wanted[key]=true
 		var pos:=Vector3(float(row.position[0]),float(row.position[1]),float(row.position[2]))
 		if Grain.has(str(d.id)):pos.y-=Grain.SOURCE_MIN_Y
+		if Segmented.has(str(d.id)):pos.y-=Segmented.SOURCE_MIN_Y
 		var yaw:float=-deg_to_rad(float(row.orientation_deg))
 		if Lights.has(str(row.definition_id)):
 			var lit:bool=_lighting_night and bool(row.get("lamp_funded",false)) and row.status=="complete"
@@ -731,7 +753,7 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		if prior_mesh!=null and str(_last.get(key,""))==asset_id:
 			mesh=prior_mesh
 		elif _cache.has(pack):
-			_touch(pack);mesh=_cache[pack].get((MetalWorks.visual_id(str(d.id)) if MetalWorks.has(str(d.id)) else Census.VISUAL if Census.has(str(d.id)) else Grain.VISUAL if Grain.has(str(d.id)) else Reserve.VISUAL if Reserve.has(str(d.id)) else StarterMarket.VISUAL if StarterMarket.has(str(d.id)) else Campus.visual_id(d.id))+"_"+_role(row,d,row.distance_m),null)
+			_touch(pack);mesh=_cache[pack].get((MetalWorks.visual_id(str(d.id)) if MetalWorks.has(str(d.id)) else Census.VISUAL if Census.has(str(d.id)) else Grain.VISUAL if Grain.has(str(d.id)) else Glass.VISUAL if Glass.has(str(d.id)) else Reserve.VISUAL if Reserve.has(str(d.id)) else Segmented.VISUAL if Segmented.has(str(d.id)) else StarterMarket.VISUAL if StarterMarket.has(str(d.id)) else Campus.visual_id(d.id))+"_"+_role(row,d,row.distance_m),null)
 		else:_queue(pack)
 		if mesh==null:
 			unresolved+=1
@@ -814,4 +836,4 @@ func preview_mesh(id:String)->Mesh:
 	if not _cache.has(pack):
 		_queue(pack)
 		return null
-	return _cache[pack].get((MetalWorks.visual_id(id) if MetalWorks.has(id) else Census.VISUAL if Census.has(id) else Grain.VISUAL if Grain.has(id) else Reserve.VISUAL if Reserve.has(id) else StarterMarket.VISUAL if StarterMarket.has(id) else Campus.visual_id(id))+"_"+str(d.mesh_roles.near))
+	return _cache[pack].get((MetalWorks.visual_id(id) if MetalWorks.has(id) else Census.VISUAL if Census.has(id) else Grain.VISUAL if Grain.has(id) else Glass.VISUAL if Glass.has(id) else Reserve.VISUAL if Reserve.has(id) else Segmented.VISUAL if Segmented.has(id) else StarterMarket.VISUAL if StarterMarket.has(id) else Campus.visual_id(id))+"_"+str(d.mesh_roles.near))

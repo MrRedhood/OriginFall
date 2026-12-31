@@ -40,6 +40,8 @@ const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.g
 const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
 const Census=preload("res://game/scripts/city_census_office.gd")
 const Grain=preload("res://game/scripts/city_grain_elevator.gd")
+const Segmented=preload("res://game/scripts/city_segmented_raw_tank.gd")
+const Glass=preload("res://game/scripts/city_glass_workshop.gd")
 const Reserve=preload("res://game/scripts/city_manual_reserve_depot.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
@@ -327,6 +329,10 @@ func _valid_def(r:Dictionary,production)->bool:
 		if not Census.matches(r):return false
 	elif Grain.has(id):
 		if not Grain.matches(r):return false
+	elif Glass.has(id):
+		if not Glass.matches(r):return false
+	elif Segmented.has(id):
+		if not Segmented.matches(r):return false
 	elif Reserve.has(id):
 		if not Reserve.matches(r):return false
 	elif StarterMarket.has(id):
@@ -1080,6 +1086,7 @@ func planning_sites(lat:float,lon:float,radius:float,ids:Array,unfinished:bool=f
 			# Service overlays must omit pre-gate timber exteriors before the
 			# bounded nearest-set and total; construction/condition stay intact.
 			if not unfinished and role_filter.is_empty() and r.definition_id==RawWaterCatalog.TIMBER_ID and not RawWaterCatalog.timber_admitted(self,r):continue
+			if not unfinished and role_filter.is_empty() and Segmented.has(str(r.definition_id)) and not Segmented.admitted(self,r):continue
 			var dist:=float(_world.distance_m(lat,lon,r.lat,r.lon))
 			if not is_finite(dist) or dist>radius:continue
 			count+=1
@@ -2284,6 +2291,7 @@ func _valid_record(r:Dictionary,day:int,serial:int)->bool:
 	if int(r.created_day)<0 or int(r.created_day)>day or int(r.last_day)<int(r.created_day) or int(r.last_day)>day+1:return false
 	if int(r.crew)<0 or int(r.crew)>MAX_CREW or int(r.condition)<0 or int(r.condition)>MAX_CONDITION or int(r.repair_serial)<0 or int(r.repair_serial)>4096 or int(r.repair_labor)<0:return false
 	if not r.get("repair_log",null) is Array or not r.get("repair_active",null) is bool or not r.get("site_conditional",null) is bool or not _valid_techs(r.get("accepted_techs",null)):return false
+	if Segmented.has(str(r.definition_id)) and "research."+Segmented.GATE not in r.accepted_techs:return false
 	if ERA_ORDER.find(str(r.construction_era))<ERA_ORDER.find(str(d.era)):return false
 	for t in d.techs:
 		if t not in r.accepted_techs:return false
@@ -2462,6 +2470,10 @@ func restore(data:Dictionary)->bool:
 				if job_n.length()!=8 or not job_n.is_valid_int() or int(job_n)<1 or int(job_n)>int(data.recipe_serial):return false
 				var inst:=str(job.get("station_instance",""))
 				if not records.has(inst) or Industry.station(str(records[inst].definition_id))!=str(job.get("station_type","")) or not Industry.supports_recipe(str(records[inst].definition_id),str(job.get("recipe_id",""))) or records[inst].status not in ["complete","repairing"]:return false
+				if Glass.has(str(records[inst].definition_id)):
+					if not tile_placement_enabled() or not Glass.matches(_defs[Glass.ID]) or not Glass.accepts(_stock.catalog.recipe(str(job.get("recipe_id","")))):return false
+					var final_stage:Dictionary=_stock.reservation(_stage_receipt(inst,Glass.definition(Glass.ID).stages.size()-1))
+					if final_stage.get("status")!="consumed" or int(final_stage.get("hour",-1))<0 or int(job.get("started_at",-1))<int(final_stage.hour):return false
 				if records[inst].definition_id==Winnowing.ID:
 					if not tile_placement_enabled() or not Winnowing.matches(_defs[Winnowing.ID]) or not Winnowing.accepts_recipe(_stock.catalog.recipe(str(job.get("recipe_id","")))):return false
 				var blockers:Array=_defs[records[inst].definition_id].get("operation_blockers",[])
@@ -2706,6 +2718,9 @@ func recipe_quote(instance_id:String,recipe_id:String,techs:Array,era:String,wor
 	if not is_operational(instance_id):return {"ready":false,"reasons":["Building must be complete and operational"],"missing":{}}
 	if pending_work():return {"ready":false,"reasons":["Construction clock busy"],"missing":{}}
 	if not Industry.supports_recipe(str(_records[instance_id].definition_id),recipe_id):return {"ready":false,"reasons":["Recipe is not supported by this specialized workplace"],"missing":{}}
+	if Glass.has(str(_records[instance_id].definition_id)):
+		if not tile_placement_enabled() or not Glass.matches(_defs[Glass.ID]) or not Glass.accepts(_stock.catalog.recipe(recipe_id)) or "research."+Glass.GATE not in techs:
+			return {"ready":false,"reasons":["Requires the exact paid Industrial glass workshop, canonical pane recipe and Industrial Industry research."],"missing":{}}
 	if _records[instance_id].definition_id==Winnowing.ID:
 		if not tile_placement_enabled() or not Winnowing.matches(_defs[Winnowing.ID]) or not Winnowing.accepts_recipe(_stock.catalog.recipe(recipe_id)) or "research."+Winnowing.GATE not in techs:
 			return {"ready":false,"reasons":["Winnowing requires its exact paid yard, manual wheat recipe and original Neolithic research entitlement"],"missing":{}}

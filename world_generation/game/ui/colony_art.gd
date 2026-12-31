@@ -115,6 +115,8 @@ const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.g
 const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
 const Census=preload("res://game/scripts/city_census_office.gd")
 const Grain=preload("res://game/scripts/city_grain_elevator.gd")
+const Segmented=preload("res://game/scripts/city_segmented_raw_tank.gd")
+const Glass=preload("res://game/scripts/city_glass_workshop.gd")
 const Reserve=preload("res://game/scripts/city_manual_reserve_depot.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const MarketStockOwner=preload("res://game/scripts/local_basket_storage.gd")
@@ -189,7 +191,7 @@ static func _authored_storage_preview(id:String)->Texture2D:
 ## Dynamic path is deliberately absent from V1 staging/roster.
 static func developer_authored_picture(id:String)->Texture2D:
 	if not Census.enabled():return null
-	var visual:=Census.VISUAL if id==Census.ID or id==Census.VISUAL else Grain.VISUAL if Grain.enabled() and id in [Grain.ID,Grain.VISUAL] else Reserve.VISUAL if Reserve.enabled() and id in [Reserve.ID,Reserve.VISUAL] else RawWaterCatalog.TIMBER_ID if id==RawWaterCatalog.TIMBER_ID and RawWaterCatalog.timber_tier() else ""
+	var visual:=Census.VISUAL if id==Census.ID or id==Census.VISUAL else Grain.VISUAL if Grain.enabled() and id in [Grain.ID,Grain.VISUAL] else Reserve.VISUAL if Reserve.enabled() and id in [Reserve.ID,Reserve.VISUAL] else Segmented.VISUAL if Segmented.enabled() and id in [Segmented.ID,Segmented.VISUAL] else RawWaterCatalog.TIMBER_ID if id==RawWaterCatalog.TIMBER_ID and RawWaterCatalog.timber_tier() else ""
 	if visual.is_empty():return null
 	var path:=LEGACY_UI_DIR+"developer_card_%s.webp"%visual
 	if not ResourceLoader.exists(path,"Texture2D"):return null
@@ -197,11 +199,13 @@ static func developer_authored_picture(id:String)->Texture2D:
 	return texture if texture!=null and texture.get_size()==Vector2(128,128) else null
 
 static func v1_picture(id:String)->Texture2D:
+	if Glass.has(id):return picture(Glass.VISUAL) if Glass.enabled() else null
 	var exact:=developer_authored_picture(id)
 	if exact!=null:return exact
 	if Census.has(id):return v1_picture(Census.VISUAL)
 	if Grain.has(id):return icon("Stores")
 	if Reserve.has(id):return icon("Stores") if Reserve.enabled() else null
+	if Segmented.has(id):return icon("Water") if Segmented.enabled() else null
 	if MetalWorks.has(id):return v1_picture(MetalWorks.visual_id(id))
 	if StarterMarket.has(id):return v1_picture(StarterMarket.VISUAL)
 	var storage_art:=_authored_storage_preview(id)
@@ -240,11 +244,13 @@ static func v1_picture(id:String)->Texture2D:
 	return region
 
 static func picture(id:String)->Texture2D:
+	if Glass.has(id):return picture(Glass.VISUAL) if Glass.enabled() else null
 	var exact:=developer_authored_picture(id)
 	if exact!=null:return exact
 	if Census.has(id):return picture(Census.VISUAL)
 	if Grain.has(id):return icon("Stores")
 	if Reserve.has(id):return icon("Stores") if Reserve.enabled() else null
+	if Segmented.has(id):return icon("Water") if Segmented.enabled() else null
 	if MetalWorks.has(id):return picture(MetalWorks.visual_id(id))
 	if StarterMarket.has(id):return picture(StarterMarket.VISUAL)
 	var storage_art:=_authored_storage_preview(id)

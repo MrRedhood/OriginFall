@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "blender": "4.3.2",
+  "renderer_sha256": "1f45598e6384ab5079784c3f2469035e69b02b7cf6ffe3db06712031a56eeaff",
+  "rows": [
+    {
+      "visual_id": "WTR-000027",
+      "plan_id": "BLD-930009",
+      "source_path": "assets/runtime/water/Water_Sources_Storage_001.glb",
+      "source_sha256": "bea3134c9f4c4a7d22dd2535d58e884fc5e44cee206520818e22a8f67ab95d08",
+      "role": "WTR-000027_R0",
+      "source_triangles": 344,
+      "imported_triangles": 344,
+      "imported_vertices": 323,
+      "material_names": [
+        "OriginFall water infrastructure natural materials"
+      ],
+      "color_attributes": [],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "blender_xyz_bounds_m": [
+        [
+          -0.9218400120735168,
+          -0.9218400120735168,
+          0.009999999776482582
+        ],
+        [
+          1.0027999877929688,
+          0.9218400120735168,
+          1.034999966621399
+        ]
+      ],
+      "image": "WTR-000027.png",
+      "image_sha256": "3d99073ee7cece5b84b16c6b404b903ac89c2f2f34011ceb68d4b8bfcc5c0d85",
+      "card": "developer_card_WTR-000027.webp",
+      "card_sha256": "4131917bb82c96a063eead1bdc776898d69cfe9a9642750e03140af92d5f4da5",
+      "card_bytes": 11836,
+      "card_size": [
+        128,
+        128
+      ],
+      "card_alpha_bbox": [
+        5,
+        9,
+        123,
+        119
+      ],
+      "nontransparent_pixels": 10723
+    }
+  ],
+  "reproduction": {
+    "runs": 2,
+    "blender_threads": 4,
+    "source_bytes": 896728,
+    "source_rgba_pixels_sha256": "a6834304d813ec581224c128820c747e1d4246a0894ce69e6bbb2b2a01e15ab8",
+    "png_sha256_both": [
+      "3d99073ee7cece5b84b16c6b404b903ac89c2f2f34011ceb68d4b8bfcc5c0d85",
+      "f7b499f158899efb046bfa6cebd18e12d3afbb137c8b407b7915a77a5d78a031"
+    ],
+    "png_byte_identity": false,
+    "png_pixel_identity": true,
+    "png_metadata_note": "Blender writes volatile Date and render-time metadata; decoded 256px RGBA pixels are identical.",
+    "webp_sha256_both": [
+      "4131917bb82c96a063eead1bdc776898d69cfe9a9642750e03140af92d5f4da5",
+      "4131917bb82c96a063eead1bdc776898d69cfe9a9642750e03140af92d5f4da5"
+    ],
+    "webp_byte_identity": true,
+    "provisional_mapping_only": true,
+    "source_glb_unchanged": true
+  }
+}

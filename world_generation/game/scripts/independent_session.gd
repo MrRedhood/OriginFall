@@ -45,6 +45,8 @@ const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.g
 const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
 const Census=preload("res://game/scripts/city_census_office.gd")
 const Grain=preload("res://game/scripts/city_grain_elevator.gd")
+const Segmented=preload("res://game/scripts/city_segmented_raw_tank.gd")
+const Glass=preload("res://game/scripts/city_glass_workshop.gd")
 const Reserve=preload("res://game/scripts/city_manual_reserve_depot.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
@@ -276,6 +278,8 @@ func configure(w,catalog_override=null)->bool:
 	if Tiles.enabled(w):definitions=Census.expand(definitions)
 	if Tiles.enabled(w):definitions=Grain.expand(definitions)
 	if Tiles.enabled(w):definitions=Reserve.expand(definitions)
+	if Tiles.enabled(w):definitions=Glass.expand(definitions)
+	if Tiles.enabled(w):definitions=Segmented.expand(definitions)
 	production=Production.new(catalog)
 	construction=Construction.new()
 	ready=construction.configure(world,production,definitions,0,2)
@@ -2432,7 +2436,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 						if not str(tech).begins_with("research."):continue
 						var family:String=str(tech).trim_prefix("research.")
 						if not next_research.purchased.has(family) or int(next_research.purchased[family])>int(record.demolition.day):return {}
-				if Reserve.has(str(record.definition_id)) or Grain.has(str(record.definition_id)) or Census.has(str(record.definition_id)) or Plots.is_farm(str(record.definition_id)) or SafetyBuildings.has(str(record.definition_id)) or TrainingBuildings.has(str(record.definition_id)) or StorageBuildings.has(str(record.definition_id)) or ((Industry.has(str(record.definition_id)) or ExtraHousing.has(str(record.definition_id)) or CivicVariants.has(str(record.definition_id)) or SpecialStorage.has(str(record.definition_id)) or HaulCatalog.has(str(record.definition_id)) or RecipeVariants.has(str(record.definition_id)) or RawWaterCatalog.has(str(record.definition_id)) or Lights.has(str(record.definition_id)) or HygieneCatalog.has(str(record.definition_id)) or PracticalSchool.has(str(record.definition_id)) or SurfaceCatalog.has(str(record.definition_id)) or SnackCatalog.has(str(record.definition_id)) or MasonryCatalog.has(str(record.definition_id)) or PortableCatalog.has(str(record.definition_id))) and not next_construction.research_family(str(record.definition_id)).is_empty()):
+				if Segmented.has(str(record.definition_id)) or Glass.has(str(record.definition_id)) or Reserve.has(str(record.definition_id)) or Grain.has(str(record.definition_id)) or Census.has(str(record.definition_id)) or Plots.is_farm(str(record.definition_id)) or SafetyBuildings.has(str(record.definition_id)) or TrainingBuildings.has(str(record.definition_id)) or StorageBuildings.has(str(record.definition_id)) or ((Industry.has(str(record.definition_id)) or ExtraHousing.has(str(record.definition_id)) or CivicVariants.has(str(record.definition_id)) or SpecialStorage.has(str(record.definition_id)) or HaulCatalog.has(str(record.definition_id)) or RecipeVariants.has(str(record.definition_id)) or RawWaterCatalog.has(str(record.definition_id)) or Lights.has(str(record.definition_id)) or HygieneCatalog.has(str(record.definition_id)) or PracticalSchool.has(str(record.definition_id)) or SurfaceCatalog.has(str(record.definition_id)) or SnackCatalog.has(str(record.definition_id)) or MasonryCatalog.has(str(record.definition_id)) or PortableCatalog.has(str(record.definition_id))) and not next_construction.research_family(str(record.definition_id)).is_empty()):
 					var gate:String=next_construction.research_family(str(record.definition_id))
 					if gate.is_empty() or not next_research.purchased.has(gate) or int(next_research.purchased[gate])>int(record.created_day) or "research."+gate not in record.accepted_techs:return {}
 		# Existing pre-activation yard shells may have no jobs at all.

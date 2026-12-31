@@ -2,6 +2,7 @@ extends RefCounted
 ## Finite, player-commanded local raw-water transfers. A transfer has one
 ## original collected basin receipt and one exclusive held stock reservation;
 ## waiting/delivered state never changes physical ownership or invents water.
+const Segmented=preload("res://game/scripts/city_segmented_raw_tank.gd")
 const Tanks=preload("res://game/scripts/city_raw_water_catalog.gd")
 const WaterService=preload("res://game/scripts/local_water_service.gd")
 const SCHEMA:=1
@@ -53,7 +54,7 @@ func _tank(id:String)->Dictionary:
 	var row:Dictionary=_owner.get_instance(id)
 	if row.is_empty():return {}
 	var definition_id:=str(row.definition_id)
-	if not Tanks.has(definition_id) and not Tanks.timber_admitted(_owner,row):return {}
+	if not Tanks.has(definition_id) and not Tanks.timber_admitted(_owner,row) and not Segmented.admitted(_owner,row):return {}
 	return row
 func _cap(row:Dictionary)->int:return Tanks.storage_capacity(str(row.get("definition_id","")))
 func _usable(id:String,row:Dictionary)->bool:return not row.is_empty() and _owner.is_operational(id)

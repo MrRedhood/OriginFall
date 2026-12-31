@@ -19,6 +19,8 @@ const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.g
 const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
 const Census=preload("res://game/scripts/city_census_office.gd")
 const Grain=preload("res://game/scripts/city_grain_elevator.gd")
+const Segmented=preload("res://game/scripts/city_segmented_raw_tank.gd")
+const Glass=preload("res://game/scripts/city_glass_workshop.gd")
 const Reserve=preload("res://game/scripts/city_manual_reserve_depot.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
@@ -78,6 +80,12 @@ func visual_catalog()->Dictionary:
 		if Grain.has(str(d.id)):
 			if not Grain.matches(owner.definition(str(d.id))):return {"ok":false}
 			entry["pack_file"]=Grain.PACK;entry["mesh_roles"]=Grain.ROLES.duplicate(true);entry["authored_grain_elevator"]=true
+		if Segmented.has(str(d.id)):
+			if not Segmented.supported(owner,owner.definition(str(d.id))):return {"ok":false}
+			entry["pack_file"]=Segmented.PACK;entry["mesh_roles"]=Segmented.ROLES.duplicate(true);entry["authored_segmented_raw_tank"]=true
+		if Glass.has(str(d.id)):
+			if not Glass.matches(owner.definition(str(d.id))):return {"ok":false}
+			entry["pack_file"]=Glass.PACK;entry["mesh_roles"]=Glass.ROLES.duplicate(true);entry["authored_glass_workshop"]=true
 		if Reserve.has(str(d.id)):
 			if not Reserve.matches(owner.definition(str(d.id))):return {"ok":false}
 			entry["pack_file"]=Reserve.PACK;entry["mesh_roles"]=Reserve.ROLES.duplicate(true);entry["authored_manual_reserve"]=true

@@ -150,7 +150,12 @@ func run()->void:
 		if d.id==Tanks.TIMBER_ID:entry=d;break
 	check(entry.get("authored_timber_raw_tank",false) and entry.pack_file==Tanks.TIMBER_PACK and entry.mesh_roles==Tanks.TIMBER_ROLES,"Exact source roles of original timber art")
 	var presenter:=PresenterScript.new();root.add_child(presenter);check(presenter.bind_source(vs),"Actual strict original art binding")
-	check(presenter._allowed[Tanks.TIMBER_PACK].keys().all(func(k):return k.begins_with(Tanks.TIMBER_ID+"_")) and presenter._allowed[Tanks.TIMBER_PACK].size()==3,"Only three exact timber nodes allowed; all other WTR references excluded")
+	var expected_nodes:Dictionary={}
+	for role in Tanks.TIMBER_TRIANGLES:expected_nodes[Tanks.TIMBER_ID+"_"+str(role)]=true
+	var segmented=preload("res://game/scripts/city_segmented_raw_tank.gd")
+	if segmented.enabled():
+		for role in segmented.TRIANGLES:expected_nodes[segmented.VISUAL+"_"+str(role)]=true
+	check(presenter._allowed[Tanks.TIMBER_PACK]==expected_nodes,"Only exact timber and admitted segmented original nodes allowed; all other WTR references excluded")
 	var mesh:Mesh
 	for i in 500:
 		mesh=presenter.preview_mesh(Tanks.TIMBER_ID)

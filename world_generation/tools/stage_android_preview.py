@@ -334,6 +334,7 @@ DEVELOPER_CARD_ART = {
     "game/ui/developer_card_WTR-000023.webp": ("01f7644e154b90314d3be4510d2cbcba8d604c92a9d9d6e2f8cc4486d2262e47", 9226),
     "game/ui/developer_card_INF-000097.webp": ("e7fd38b446b0731c535a2fe2ada2a44de913f79975e2742d29bce00acf0d4cd3", 11126),
     "game/ui/developer_card_PBL-000159.webp": ("dd6a28b888a758dcdaf4fd44458bebdbfbcac0c54d18390c07804365ee4f3743", 9088),
+    "game/ui/developer_card_WTR-000027.webp": ("4131917bb82c96a063eead1bdc776898d69cfe9a9642750e03140af92d5f4da5", 11836),
 }
 
 def developer_card_paths(project, content_tier="legacy"):

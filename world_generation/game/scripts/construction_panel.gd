@@ -654,6 +654,13 @@ func _build_ui()->void:
 
 func set_mobile_touch_style(height:float,font:int)->void:
 	_review_touch=height;_review_font=font
+	# Craft controls use the same physical touch target as other mobile
+	# workbench actions, even when the UI canvas is scaled down.
+	for control in [_start,_cancel_recipe,_recipe_picker,_recipe_workers,_job_picker]:
+		if is_instance_valid(control):
+			control.custom_minimum_size.y=maxf(48.0,height)
+			control.add_theme_font_size_override("font_size",font)
+	if is_instance_valid(_recipe_workers):_recipe_workers.get_line_edit().add_theme_font_size_override("font_size",font)
 	for button in [_power_review,_power_confirm,_power_retire]:
 		if is_instance_valid(button):
 			button.custom_minimum_size.y=maxf(48.0,height);button.add_theme_font_size_override("font_size",font)

@@ -12,7 +12,7 @@ CARDS = set(map(Path, DEVELOPER_CARD_ART))
 
 class DeveloperCardsStage(unittest.TestCase):
     def test_exact_source_and_scope(self):
-        self.assertEqual(sum(size for _, size in DEVELOPER_CARD_ART.values()), 39914)
+        self.assertEqual(sum(size for _, size in DEVELOPER_CARD_ART.values()), 51750)
         self.assertEqual(set(developer_card_paths(PROJECT)), CARDS)
         self.assertEqual(CARDS & set(source_paths(PROJECT, "legacy")), CARDS)
         self.assertFalse(CARDS & set(source_paths(PROJECT, "v1")))

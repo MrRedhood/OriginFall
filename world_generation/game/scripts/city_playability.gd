@@ -18,6 +18,8 @@ const Civic=preload("res://game/scripts/city_civic_variant_catalog.gd")
 const Care=preload("res://game/scripts/city_civic_services.gd")
 const Storage=preload("res://game/scripts/city_storage_catalog.gd")
 const Grain=preload("res://game/scripts/city_grain_elevator.gd")
+const Segmented=preload("res://game/scripts/city_segmented_raw_tank.gd")
+const Glass=preload("res://game/scripts/city_glass_workshop.gd")
 const Reserve=preload("res://game/scripts/city_manual_reserve_depot.gd")
 const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
@@ -55,6 +57,7 @@ static func executable_recipes(d:Dictionary,catalog,owner)->Array[String]:
 	if catalog==null or not catalog.valid:return out
 	if d.get("role")=="exterior" and not (owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled() and Winnowing.matches(d)):return out
 	var id:=str(d.get("id",""))
+	if Glass.has(id) and (not Glass.matches(d) or owner==null or not owner.has_method("tile_placement_enabled") or not owner.tile_placement_enabled()):return out
 	var blockers:Array=d.get("operation_blockers",[])
 	for recipe in Industry.recipes(id,catalog):
 		if blockers.is_empty() or Power.accepts(d,recipe,owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled()) or PaidKiln.accepts(d,recipe,owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled()) or (id==Water.FELT_TYPE and str(recipe.id)==Water.FELT_RECIPE and blockers==[Water.FELT_BLOCKER] and owner!=null and owner.has_method("local_water_view")):
@@ -126,7 +129,7 @@ static func building(d:Dictionary,catalog,owner=null)->Dictionary:
 		elif id==Power.LOAD:effects.append("commissioned_sawmill_power")
 	if MaterialTrade.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("finite_player_material_trade")
 	if NoticeBoard.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("civic_population_information" if NoticeBoard.Census.has(id) else "civic_information")
-	if RawWater.timber_supported(owner,d):effects.append("raw_water_storage")
+	if RawWater.timber_supported(owner,d) or Segmented.supported(owner,d):effects.append("raw_water_storage")
 	if ExtraHousing.aux_matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("housing")
 	if Storage.aux_matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():
 		effects.append("owned_storage")

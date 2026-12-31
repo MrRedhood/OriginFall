@@ -14,6 +14,7 @@ const MAX_DAILY_WORKERS:=256
 const Portable=preload("res://game/scripts/city_portable_relocation.gd")
 const FarmRules=preload("res://game/scripts/city_crop_farms.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
+const Glass=preload("res://game/scripts/city_glass_workshop.gd")
 const MAX_DAY:=40000000
 const MAX_PEOPLE:=4096
 const MAX_EVENTS:=256
@@ -621,7 +622,12 @@ func workplace_specialty(entity_id:String,production)->Dictionary:
 	var recipe:Dictionary=production.recipe(str(job.recipe_id))
 	var building:Dictionary=_owner.get_instance(str(job.station_instance))
 	var definition:Dictionary=_owner.definition(str(building.get("definition_id","")))
-	var specialty:=Industry.profession(str(building.get("definition_id",""))) if str(recipe.get("workstation",""))==str(building.get("definition_id","")) else ""
+	var physical_id:=str(building.get("definition_id",""))
+	# A real job at the exact paid Industrial alias shares the canonical
+	# kiln recipe but not its physical ID. Display only its verified
+	# specialty; assignment and ordinary craftsman role stay unchanged.
+	var mapped_glass:=Glass.has(physical_id) and Glass.matches(definition) and Glass.accepts(recipe) and str(job.get("station_type",""))==Glass.STATION and str(job.get("recipe_id",""))==Glass.RECIPE
+	var specialty:=Industry.profession(physical_id) if str(recipe.get("workstation",""))==physical_id or mapped_glass else ""
 	return {"job_id":str(job.id),"recipe_id":str(job.recipe_id),"recipe_name":str(recipe.get("name",job.recipe_id)),"station_id":str(job.station_instance),"station_name":str(definition.get("name",job.station_instance)),"specialty_title":specialty}
 # Aggregate read path used by the staffing view; no named shift map copy.
 func current_role_counts()->Dictionary:

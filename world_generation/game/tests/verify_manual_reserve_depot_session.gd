@@ -77,8 +77,8 @@ func run()->void:
 	bad=saved.duplicate(true);bad.research.purchased[Reserve.GATE]=181
 	check(s.load_snapshot(bad).is_empty() and checkpoint()==saved,"Postdated research rejects entire save atomically")
 	var prior:Dictionary=s.definitions.duplicate(true)
-	check(prior.records.back().id==Reserve.ID and prior.compatible_prefix_counts.back()==prior.records.size()-1,"Exact append-only reserve predecessor")
-	prior.records.pop_back();prior.compatible_prefix_counts.pop_back()
+	check(prior.records[2366].id==Reserve.ID and 2366 in prior.compatible_prefix_counts,"Exact append-only reserve predecessor")
+	prior.records.resize(2366);prior.compatible_prefix_counts=prior.compatible_prefix_counts.filter(func(n):return int(n)<2366)
 	bad=saved.duplicate(true);bad.construction.catalog_fingerprint=JSON.stringify(prior).sha256_text()
 	check(s.load_snapshot(bad).is_empty() and checkpoint()==saved,"Old exact developer prefix cannot contain new alias")
 	var r:Dictionary=s.command_local_cache({"api":1,"action":"cache_retrieve","instance_id":id,"lot_id":lot.receipt},site.lat,site.lon,day)
