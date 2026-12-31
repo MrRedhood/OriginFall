@@ -5,6 +5,10 @@ extends "res://game/tests/verify_city_sewer_connected_session.gd"
 const Segmented=preload("res://game/scripts/city_segmented_raw_tank.gd")
 const Desk=preload("res://game/scripts/construction_panel.gd")
 const Geo=preload("res://game/scripts/physical_screen_geometry.gd")
+# Original published 14a66c24 developer catalog immediately before
+# BLD-930009 was appended; later aliases must not redefine this predecessor.
+const PREDECESSOR_COUNT:=2368
+const PREDECESSOR_SHA:="f5409a6129b862bd2cdc56564772b73799ce9593f76213ae647e4c93ea640e0a"
 func run()->void:
 	root.size=Vector2i(640,320)
 	for i in 6:await process_frame
@@ -72,9 +76,13 @@ func run()->void:
 	bad=saved.duplicate(true);bad.research.purchased[Segmented.GATE]=181
 	check(s.load_snapshot(bad).is_empty() and checkpoint()==saved,"Postdated exact family rejects full save atomically")
 	var prior:Dictionary=s.definitions.duplicate(true)
-	check(prior.records.back().id==Segmented.ID and prior.compatible_prefix_counts.back()==prior.records.size()-1,"Exact append-only receiver predecessor")
-	prior.records.pop_back();prior.compatible_prefix_counts.pop_back()
-	bad=saved.duplicate(true);bad.construction.catalog_fingerprint=JSON.stringify(prior).sha256_text()
+	check(prior.records.size()>PREDECESSOR_COUNT and prior.records[PREDECESSOR_COUNT].id==Segmented.ID and prior.records[PREDECESSOR_COUNT-1].id=="BLD-930008" and PREDECESSOR_COUNT in prior.compatible_prefix_counts,"Exact append-only receiver chronology")
+	prior.records.resize(PREDECESSOR_COUNT)
+	prior.compatible_prefix_counts=prior.compatible_prefix_counts.filter(func(n):return int(n)<PREDECESSOR_COUNT)
+	var prior_sha:=JSON.stringify(prior).sha256_text()
+	var included:Dictionary=s.construction._predecessor_definition_ids(PREDECESSOR_SHA)
+	check(prior_sha==PREDECESSOR_SHA and included.size()==PREDECESSOR_COUNT and prior.records.all(func(row):return included.has(str(row.id))) and not included.has(Segmented.ID),"Exact historical receiver predecessor fingerprint and admitted identities")
+	bad=saved.duplicate(true);bad.construction.catalog_fingerprint=PREDECESSOR_SHA
 	check(s.load_snapshot(bad).is_empty() and checkpoint()==saved,"Old exact developer prefix cannot contain new alias")
 	var prior_water:int=s.production.available("rainwater")
 	var r:Dictionary=s.command_raw_water_tank({"api":1,"action":"raw_tank_withdraw","transfer_id":lot.id,"destination":id},site.lat,site.lon,day)
