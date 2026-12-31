@@ -134,6 +134,7 @@ var _requested:=""
 var _until_ms:=0
 const Art=preload("res://game/ui/colony_art.gd")
 const Thermal=preload("res://game/scripts/city_thermal_service.gd")
+const ManualWater=preload("res://game/scripts/city_raw_water_tanks.gd")
 
 func _overlay(label:String,alpha:float)->MeshInstance3D:
 	var node:=MeshInstance3D.new()
@@ -196,7 +197,8 @@ func _draw_preview(world,quote:Dictionary,day:int,points:PackedVector3Array)->vo
 		grid.material_override.albedo_color=Color(tint,.82);grid.mesh=lines;grid.show()
 	else:grid.hide()
 	var thermal:Dictionary=Thermal.spec(id)
-	var radius:=float(thermal.get("radius_m",Art.RANGES.get(id,0)))
+	var water_reach:=ManualWater.manual_reach(id)
+	var radius:=float(thermal.get("radius_m",water_reach if water_reach>0 else Art.RANGES.get(id,0)))
 	if not is_finite(radius) or radius<=0 or radius>600:return
 	var band:=ImmediateMesh.new()
 	band.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
@@ -206,6 +208,6 @@ func _draw_preview(world,quote:Dictionary,day:int,points:PackedVector3Array)->vo
 		band.surface_add_vertex(point)
 		band.surface_add_vertex(point-Vector3(dir.x,0,dir.y)*maxf(1.0,radius*.017))
 	band.surface_end()
-	# Thermal rings are planned eligibility, never an active green service.
-	ring.material_override.albedo_color=Color("#53dcdacc") if thermal.is_empty() else Color("#ff9185cc") if quote.status=="prohibited" else Color("#ffd081cc")
+	# Actual service/manual-reach rings are planned eligibility, never active green.
+	ring.material_override.albedo_color=Color("#53dcdacc") if thermal.is_empty() and water_reach<=0 else Color("#ff9185cc") if quote.status=="prohibited" else Color("#ffd081cc")
 	ring.mesh=band;ring.show()

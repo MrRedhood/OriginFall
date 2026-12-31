@@ -1,4 +1,7 @@
 # City V2 research, education, construction and generations
+
+**Owner correction 2026-12-31:** the historical money/tax mechanics and figures below describe earlier versions. Current policy is [trade-only OriginCoin](trade_only_origincoin_20261231.md): no taxes, passive wages/costs, coin construction fees or new internal freight fees; player earns currency by selling actual goods. Historical balances and receipts are retained.
+
 Scope: standalone 1,500 × 1,500 km city-building preview. Native OriginAI authority is unchanged. No first-person content or asset-library deletion.
 
 ## Research

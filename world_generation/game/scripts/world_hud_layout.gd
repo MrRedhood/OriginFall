@@ -724,10 +724,10 @@ func _refresh_staffing_report(state:Dictionary)->void:
 
 func configure_city_finance(provider:Callable,dispatch:Callable,reserve_dispatch:Callable=Callable())->void:
 	_finance_provider=provider;_finance_dispatch=dispatch;_finance_reserve_dispatch=reserve_dispatch
-	_finance_button=Button.new();_finance_button.name="OriginCoinFinance";_finance_button.text="OriginCoin";_finance_button.tooltip_text="Public OriginCoin and tax policy"
+	_finance_button=Button.new();_finance_button.name="OriginCoinFinance";_finance_button.text="OriginCoin";_finance_button.tooltip_text="OriginCoin trade balance and offers"
 	_city_button(_finance_button,Art.icon("Finance"),false);_city_dock_row.add_child(_finance_button);_city_dock_row.move_child(_finance_button,mini(2,_city_dock_row.get_child_count()-1))
 	_finance_button.pressed.connect(_open_finance)
-	var view:=_new_modal("OriginCoin and tax policy","OriginCoinFinanceDialog")
+	var view:=_new_modal("OriginCoin trading","OriginCoinFinanceDialog")
 	_finance_dialog=view.overlay
 	var card:PanelContainer=_modal_cards[_finance_dialog]
 	card.theme=ThemeFactory.create_city();card.add_theme_stylebox_override("panel",ThemeFactory.city_panel(14,12))
@@ -735,13 +735,9 @@ func configure_city_finance(provider:Callable,dispatch:Callable,reserve_dispatch
 	var title:Label=column.get_child(0);title.add_theme_color_override("font_color",CITY_INK)
 	_finance_detail=RichTextLabel.new();_finance_detail.scroll_active=true;_finance_detail.custom_minimum_size=Vector2(220,80);_finance_detail.size_flags_vertical=Control.SIZE_EXPAND_FILL;column.add_child(_finance_detail)
 	var controls:=HBoxContainer.new();column.add_child(controls)
-	var label:=Label.new();label.text="Income tax %";controls.add_child(label)
-	_finance_tax=SpinBox.new();_finance_tax.min_value=0;_finance_tax.max_value=100;_finance_tax.step=1;_finance_tax.custom_minimum_size=Vector2(100,42);controls.add_child(_finance_tax)
-	_finance_apply=Button.new();_finance_apply.text="Apply";_finance_apply.custom_minimum_size=Vector2(74,42);controls.add_child(_finance_apply)
-	_finance_apply.pressed.connect(func():
-		if not _finance_dispatch.is_valid():return
-		var r:Dictionary=_finance_dispatch.call(int(_finance_tax.value))
-		_finance_feedback.text=str(r.get("reason","Tax policy unavailable"));_refresh_finance())
+	var label:=Label.new();label.text="";controls.add_child(label);label.hide()
+	_finance_tax=SpinBox.new();_finance_tax.min_value=0;_finance_tax.max_value=100;_finance_tax.step=1;_finance_tax.custom_minimum_size=Vector2(100,42);controls.add_child(_finance_tax);_finance_tax.hide();_finance_tax.editable=false
+	_finance_apply=Button.new();_finance_apply.text="Apply";_finance_apply.custom_minimum_size=Vector2(74,42);controls.add_child(_finance_apply);_finance_apply.hide();_finance_apply.disabled=true
 	_close_control(_finance_dialog,controls)
 	if reserve_dispatch.is_valid():
 		var reserve_row:=HBoxContainer.new();column.add_child(reserve_row)
@@ -766,7 +762,7 @@ func _refresh_finance()->void:
 	if not is_instance_valid(_finance_dialog) or not _finance_dialog.visible or not _finance_provider.is_valid():return
 	var state:Dictionary=_finance_provider.call()
 	var active:bool=state.get("active",false)
-	_finance_tax.editable=active and bool(state.get("ready",false));_finance_apply.disabled=not _finance_tax.editable
+	_finance_tax.editable=false;_finance_apply.disabled=true
 	var retail:Dictionary=state.get("retail_reserve",{})
 	if is_instance_valid(_finance_reserve_days):
 		_finance_reserve_days.editable=active and bool(state.get("ready",false)) and not retail.is_empty()
@@ -774,9 +770,9 @@ func _refresh_finance()->void:
 	if not active:
 		_finance_detail.text="Resource economy · currency not invented.\nBuildings and survival require actual materials. Research Cloth currency first, then metal coins, paper notes and digital OriginCoin in order."
 		return
-	var today:Dictionary=state.get("last_totals",{})
-	_finance_detail.text="OriginCoin · %s\nPublic construction budget: %d\nWage reserve: %d · Personal wallets: %d\nCurrent tax: %d%% · Lifetime tax collected: %d\nLatest wages: %d · Paid living expenses: %d\nMean wellbeing: %.1f / 100\nHigher taxes lower happiness. Income taxes fund new blueprints and regional freight; materials and labor are still required."%[str(state.get("stage","")),int(state.get("public_balance",0)),int(state.get("treasury",0)),int(state.get("private_total",0)),int(state.get("tax_rate",0)),int(state.get("tax_collected",0)),int(today.get("wages_paid",0)),int(today.get("living_cost_paid",0)),float(state.get("wellbeing",0.0))]
-	if int(state.get("freight_spent",0))>0:_finance_detail.text+="\nLifetime regional freight charges: %d OriginCoin (public to communal treasury)."%int(state.freight_spent)
+	_finance_detail.text="OriginCoin · %s\nPlayer trade balance: %d\nFinite merchant reserve: %d\nGoods sold: %d OC · Goods purchased: %d OC\nOriginCoin is earned through actual goods sales. No income taxes, construction fees or passive living charges. Building and internal cargo use owned goods and citizen labor."%[str(state.get("stage","")),int(state.get("public_balance",0)),int(state.get("treasury",0)),int(state.get("trade_sales_coin",0)),int(state.get("trade_purchases_coin",0))]
+	_finance_detail.text+="\nTrade: use a completed Materials Supply Yard or Classical Early Trade Warehouse in Stores. Select the site and review a buy or sell offer."
+	if int(state.get("private_total",0))>0:_finance_detail.text+="\nLegacy personal wallets retained: %d OC."%int(state.private_total)
 	if not retail.is_empty():
 		_finance_detail.text+="\nOptional retail protects %d game days of food (%d ration units); %d available, %d surplus. Only optional retail waits; survival rations can still be used."%[int(retail.days),int(retail.target),int(retail.available),int(retail.surplus)]
 
@@ -808,8 +804,8 @@ func configure_city_journal(provider:Callable,dispatch:Callable,history_provider
 	var title:Label=column.get_child(0);title.add_theme_color_override("font_color",CITY_INK)
 	_life_history_controls=HBoxContainer.new();column.add_child(_life_history_controls);_life_history_controls.hide()
 	_life_history_filter=OptionButton.new();_life_history_filter.name="LifeRecordFilter";_life_history_filter.fit_to_longest_item=false
-	for name in ["All","Births","Deaths"]:_life_history_filter.add_item(name)
-	_life_history_controls.add_child(_life_history_filter);_life_history_filter.item_selected.connect(func(_i):_reset_life_history_page())
+	for name in ["All","Births","Deaths","Months"]:_life_history_filter.add_item(name)
+	_life_history_controls.add_child(_life_history_filter);_life_history_filter.item_selected.connect(_life_history_filter_changed)
 	_life_history_search=LineEdit.new();_life_history_search.name="LifeRecordSearch";_life_history_search.placeholder_text="Name / role / cause / date";_life_history_search.max_length=96;_life_history_search.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	_life_history_controls.add_child(_life_history_search);_life_history_search.text_changed.connect(func(_text):_reset_life_history_page())
 	_life_history_previous=Button.new();_life_history_previous.name="LifeRecordsPrevious";_life_history_previous.text="Prev";_life_history_controls.add_child(_life_history_previous);_life_history_previous.pressed.connect(_turn_life_history_page.bind("newer"))
@@ -857,6 +853,13 @@ func _toggle_life_history()->void:
 	_life_history_cursor={};_life_history_direction="first";_life_history_signature=""
 	_refresh_journal();_queue_layout()
 
+func _life_history_filter_changed(index:int)->void:
+	var month_mode:=index==3
+	var was_month_mode:=_life_history_search.placeholder_text=="Year / YYYY-MM"
+	_life_history_search.placeholder_text="Year / YYYY-MM" if month_mode else "Name / role / cause / date"
+	if month_mode!=was_month_mode:_life_history_search.text=""
+	_reset_life_history_page()
+
 func _reset_life_history_page()->void:
 	_life_history_cursor={};_life_history_direction="first";_life_history_signature=""
 	if _life_history_mode:_refresh_journal()
@@ -875,7 +878,7 @@ func _refresh_life_history(state:Dictionary)->void:
 	var owner_id:=str(state.get("history_owner",""))
 	if owner_id!=_life_history_owner:
 		_life_history_owner=owner_id;_life_history_cursor={};_life_history_direction="first";_life_history_signature=""
-	var filter:String=["all","birth","death"][_life_history_filter.selected]
+	var filter:String=["all","birth","death","months"][clampi(_life_history_filter.selected,0,3)]
 	var query:=_life_history_search.text
 	var signature:=owner_id+":"+str(state.get("history_day",-1))+"|"+filter+"|"+query+"|"+_life_history_direction+"|"+JSON.stringify(_life_history_cursor)
 	if signature==_life_history_signature:return
@@ -895,9 +898,14 @@ func _refresh_life_history(state:Dictionary)->void:
 	var rows:Array=page.rows
 	var lines:PackedStringArray=[]
 	var total:=int(page.total)
-	if rows.is_empty():lines.append("No citizen birth/death records matching this search.")
-	else:lines.append("Records %d–%d of %d • completed day %d"%[int(page.offset)+1,int(page.offset)+rows.size(),total,int(page.day)])
+	if rows.is_empty():lines.append("No recorded months match this year/month." if filter=="months" else "No citizen birth/death records matching this search.")
+	else:lines.append(("%s %d–%d of %d • completed day %d")%["Months" if filter=="months" else "Records",int(page.offset)+1,int(page.offset)+rows.size(),total,int(page.day)])
 	for row in rows:
+		if row.kind=="month":
+			var coverage:="Complete month" if row.complete else "Recorded days %d–%d of %d (partial)"%[int(row.month_day),int(row.through_month_day),int(row.month_days)]
+			if bool(row.current):coverage+=" • Current"
+			lines.append("%s, Year %d • %s\n%d children born · %d citizens died"%[str(row.month_name),int(row.year),coverage,int(row.births),int(row.deaths)])
+			continue
 		var date:="%s %d, Year %d · game day %d"%[str(row.month_name),int(row.month_day),int(row.year),int(row.day)]
 		if row.kind=="birth":lines.append("%s • Birth\n%s (%s)"%[date,str(row.name),str(row.entity_id)])
 		else:
@@ -947,16 +955,16 @@ func _refresh_journal()->void:
 		_journal_alert_buttons[group].visible=alerts.any(func(a):return a.group==group)
 	var available:int=int(state.get("available_workers",0))
 	var tax_policy:bool=str(pending.get("id",""))=="policy:tax"
-	_journal_choices[0].text="Lower tax" if tax_policy else "Assign 1"
-	_journal_choices[1].text="Keep tax" if tax_policy else "Assign 2"
+	_journal_choices[0].text="Assign 1"
+	_journal_choices[1].text="Assign 2"
 	var ready:bool=bool(state.get("ready",false))
-	var policy_valid:bool=bool(state.get("policy_valid",false))
-	_journal_choices[0].disabled=not ready or (not policy_valid if tax_policy else available<1)
-	_journal_choices[1].disabled=not ready or (not policy_valid if tax_policy else available<2)
-	_journal_choices[2].disabled=not ready
+	if tax_policy:_journal_options.hide()
+	_journal_choices[0].disabled=not ready or tax_policy or available<1
+	_journal_choices[1].disabled=not ready or tax_policy or available<2
+	_journal_choices[2].disabled=not ready or tax_policy
 	var lines:PackedStringArray=[]
 	if decision and tax_policy:
-		lines.append("DECISION: Income tax %d%%; average wellbeing %.1f/100. Actual workers striking over tax: %d. Reduce the rate by 10 percentage points, retain it, or postpone. The next day's income tax uses the new rate; wellbeing recovers through actual simulation."%[int(state.get("tax_rate",0)),float(state.get("wellbeing",0)),int(state.get("tax_strikers",0))])
+		lines.append("Historical tax decision: taxation is retired.")
 	elif decision:lines.append("DECISION: "+str(pending.name)+" needs workers. Available: "+str(available)+". Assigning crew schedules real work; resources and labor time are still required.")
 	for alert in alerts:
 		lines.append(str(alert.severity).to_upper()+": "+str(alert.text))
@@ -1054,13 +1062,13 @@ func _make_actions_dialog(caption:String,description:String,buttons:Array[Button
 	_close_control(dialog,box)
 	return dialog
 
-func configure_needs(provider:Callable,navigate:Callable,clothing_dispatch:Callable=Callable())->void:
+func configure_needs(provider:Callable,navigate:Callable,clothing_dispatch:Callable=Callable(),wash_dispatch:Callable=Callable())->void:
 	_needs_provider=provider;_needs_navigation=navigate
 	_needs_button=_new_button("Needs","Needs","needs","WorldHUDNeeds",_open_needs)
 	var view:=_new_modal("Settlement needs","WorldHUDNeedsDialog")
 	_needs_dialog=view.overlay
 	_needs_panel=NeedsPanel.new();view.column.add_child(_needs_panel)
-	_needs_panel.configure(_navigate_needs,clothing_dispatch)
+	_needs_panel.configure(_navigate_needs,clothing_dispatch,wash_dispatch)
 	_needs_actions=HBoxContainer.new();_needs_actions.add_theme_constant_override("separation",6);view.column.add_child(_needs_actions)
 	_close_control(_needs_dialog,_needs_actions)
 	_refresh_needs();_last_style_key=Vector3.ZERO;_queue_layout()

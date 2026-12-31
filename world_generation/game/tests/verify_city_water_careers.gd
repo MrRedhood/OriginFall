@@ -27,7 +27,7 @@ func run()->void:
 	registry.people.append({"entity_id":"child-water","display_name":"Child fixture","birth_day":day-5*365,"joined_day":0,"alive":true,"death_day":-1,"opening_resident":false})
 	var careers:=Career.new(w,owner);check(careers.restore({},day,registry),"Career starts before first collection day")
 	var money:=Money.new(w,owner)
-	check(money.restore({},day,registry,careers) and money.sync_currency(["research.currency_cloth"],registry,day),"Actual finite wage ledger activated")
+	check(money.restore({},day,registry,careers) and money.sync_currency(["research.currency_cloth"],registry,day),"Actual finite trade reserve activated")
 	var safety:=Safety.new(w,p,owner,camp);check(safety.restore({},day,p.snapshot()),"Safety actual owner")
 	var next:=day+1
 	check(careers.prepare_workday(next,registry,p),"Voluntary named plan before actual calendar")
@@ -45,9 +45,9 @@ func run()->void:
 	var patrol:Dictionary=safety.advance_day(next,registry,["stone_tools"],"Stone Age",0,careers,used)
 	check(patrol.ok and patrol.staff.all(func(row):return not used.has(row.entity_id)),"Actual water and guard shifts disjoint")
 	check(careers.advance_day(next,registry,null,safety).ok and careers.view().current_counts.water_collector==2,"Two actual Water collector professions")
-	check(money.advance_day(next,registry,careers,safety).ok and money.audit().valid,"Water shift salary conserved")
+	check(money.advance_day(next,registry,careers,safety).ok and money.audit().valid,"Water shift accounting conserved")
 	for worker in used:
-		check(careers.profile(worker).current_role=="Water collector" and money.profile(worker).last_income==3,"Only worked water receipt yields three OriginCoin")
+		check(careers.profile(worker).current_role=="Water collector" and money.profile(worker).last_income==0,"Actual worked water receipt does not mint salary")
 	registry.day=next
 	var saved:=careers.snapshot();var loaded:=Career.new(w,owner)
 	check(loaded.restore(JSON.parse_string(JSON.stringify(saved)),next,registry,null,safety,null,p,null,{},water) and loaded.snapshot()==saved,"Exact water career restore against real receipt")
@@ -71,6 +71,6 @@ func run()->void:
 	check(not resumed.restore(bad,next,registry,null,safety,null,p,null,{},water),"Historical actual water receipt cannot omit occupational shift")
 	check(safety.advance_day(next,registry,["stone_tools"],"Stone Age",0,resumed,[]).ok and resumed.advance_day(next,registry,null,safety).ok,"No-water day completes")
 	check(money.advance_day(next,registry,resumed,safety).ok and resumed.view().current_counts.water_collector==0,"Unused offers have no water income")
-	for worker in used:check(money.profile(worker).current_daily_salary!=3 or resumed.profile(worker).current_role=="Guard","No fabricated water salary; other actual work allowed")
+	for worker in used:check(money.profile(worker).current_daily_salary==0,"No automatic wage for any role")
 	check(p.audit().valid and water.summary().conserved and money.audit().valid,"Physical and money ledgers conserved")
 	print("CITY_WATER_CAREER_QA checks=%d failures=%d"%[tested,failed]);quit(1 if failed else 0)

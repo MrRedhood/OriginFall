@@ -3,6 +3,7 @@ extends RefCounted
 ## original collected basin receipt and one exclusive held stock reservation;
 ## waiting/delivered state never changes physical ownership or invents water.
 const Tanks=preload("res://game/scripts/city_raw_water_catalog.gd")
+const WaterService=preload("res://game/scripts/local_water_service.gd")
 const SCHEMA:=1
 const MAX_TRANSFERS:=4096
 const MAX_ACTIVE:=64
@@ -27,6 +28,12 @@ var _tank_pending:Dictionary={}
 var _tank_lot_ids:Dictionary={}
 var _source_cache:Dictionary={}
 var _source_mru:Array[String]=[]
+
+## One exact manual-access range for placement and menu previews. Other
+## water-looking exteriors have no supported manual collection/withdrawal.
+static func manual_reach(definition_id:String)->float:
+	if definition_id==WaterService.BASIN_TYPE:return WaterService.REACH_M
+	return REACH_M if Tanks.has(definition_id) else 0.0
 
 func _init(world,production,construction,water)->void:
 	_world=world;_stock=production;_owner=construction;_water=water
@@ -60,6 +67,62 @@ func view(id:String)->Dictionary:
 	if row.is_empty():return {}
 	var pending:=int(_tank_pending.get(id,0));var held:=int(_tank_units.get(id,0))
 	return {"kind":"raw_water_tank","capacity":_cap(row),"stored":held-pending,"in_transit":pending,"free":_cap(row)-held,"potable":false,"operational":_owner.is_operational(id)}
+
+## Shared preflight with the ordinary release command. A remote, frozen or
+## unavailable site cannot release a single whole lot, regardless of stock.
+func _release_site_error(site:Dictionary,point:Array,day:int)->String:
+	if site.is_empty() or not _owner.is_operational(str(site.id)):return "Complete operational local raw-water site required"
+	if not _near(point,_point(site)):return "Move within local water access reach"
+	if not _liquid(site,day):return "Water frozen; no liquid access"
+	return ""
+
+func _release_receipt_error(row:Dictionary)->String:
+	var units:=int(row.units)
+	var receipt:Dictionary=_stock.reservation(str(row.receipt_id))
+	if receipt.get("status")!="reserved" or receipt.get("requirements")!={RESOURCE:units}:return "Held raw-water receipt unavailable"
+	if _stock.available(RESOURCE)>_stock.MAX_STOCK-units:return "Communal stock cannot accept held quantity"
+	return ""
+
+func _release_quote(id:String,lat:float,lon:float,day:int,withdraw:bool)->Dictionary:
+	if not _boundary(day) or not _rows.has(id) or not _at([lat,lon]):return _error("No valid local transfer")
+	var r:Dictionary=_rows[id]
+	if (str(r.status)!="stored" if withdraw else str(r.status) not in ["in_transit","waiting"]):return _error("Transfer already resolved or not ready")
+	var site:Dictionary=_tank(r.destination) if withdraw else _owner.get_instance(r.source)
+	var reason:=_release_site_error(site,[lat,lon],day)
+	if reason.is_empty():reason=_release_receipt_error(r)
+	if not reason.is_empty():return _error(reason)
+	return {"ok":true,"id":id,"units":int(r.units),"potable":false}
+
+func withdrawal_quote(id:String,lat:float,lon:float,day:int)->Dictionary:
+	return _release_quote(id,lat,lon,day,true)
+
+## Local water access projection uses one site/climate check and only this
+## tank's held lots (at most its actual capacity, each lot >= 1 unit). The
+## largest eligible whole lot is one action; competing lots share communal
+## room and must be rechecked after each release.
+func access_view(id:String,lat:float,lon:float,day:int)->Dictionary:
+	var row:=_tank(id)
+	if row.is_empty():return {}
+	var out:=view(id)
+	out["reach_m"]=REACH_M;out["ready"]=false;out["withdrawable_lots"]=0;out["largest_withdrawal_units"]=0
+	if not _boundary(day) or not _at([lat,lon]):out["reason"]="Wait for completed local water boundary";return out
+	var reason:=_release_site_error(row,[lat,lon],day)
+	if not reason.is_empty():out["reason"]=reason;return out
+	var ids:Array=_tank_lot_ids.get(id,[])
+	if ids.size()>_cap(row):out["reason"]="Invalid local held-lot capacity";return out
+	var blocked_reason:=""
+	for transfer_id in ids:
+		var lot:Dictionary=_rows.get(transfer_id,{})
+		if lot.get("status")!="stored" or lot.get("destination")!=id:continue
+		var issue:=_release_receipt_error(lot)
+		if not issue.is_empty():
+			if blocked_reason.is_empty():blocked_reason=issue
+			continue
+		out.withdrawable_lots+=1
+		out.largest_withdrawal_units=maxi(int(out.largest_withdrawal_units),int(lot.units))
+	out.ready=int(out.withdrawable_lots)>0
+	out["reason"]="" if out.ready else blocked_reason if not blocked_reason.is_empty() else "Incoming raw water has not arrived" if int(out.in_transit)>0 else "No stored raw-water lot"
+	return out
 
 # Modal-only source candidate cache, invalidated on catchment count changes.
 # The authoritative quote still rechecks exact user coordinates and terrain.
@@ -99,11 +162,8 @@ func ui_view(instance_id:String,lat:float,lon:float,day:int)->Dictionary:
 	var ids:Array=_tank_lot_ids.get(instance_id,[])
 	for id in ids.slice(0,UI_LOT_LIMIT):
 		var r:Dictionary=_rows[id]
-		var enough:bool=_stock.available(RESOURCE)<=_stock.MAX_STOCK-int(r.units)
-		var source:Dictionary=_owner.get_instance(r.source)
-		var can_release:=ready and enough
-		var can_withdraw:bool=can_release and r.status=="stored" and _usable(instance_id,town) and _near(at,_point(town)) and _liquid(town,day)
-		var can_cancel:bool=can_release and r.status in ["in_transit","waiting"] and _usable(r.source,source) and _near(at,_point(source)) and _liquid(source,day)
+		var can_withdraw:bool=ready and r.status=="stored" and bool(_release_quote(id,lat,lon,day,true).ok)
+		var can_cancel:bool=ready and r.status in ["in_transit","waiting"] and bool(_release_quote(id,lat,lon,day,false).ok)
 		lots.append({"id":id,"source":r.source,"units":int(r.units),"status":str(r.status),"due_day":int(r.due_day),"can_withdraw":can_withdraw,"can_cancel":can_cancel})
 	return {"instance_id":instance_id,"day":day,"summary":base,"sources":sources,"lots":lots,"next_serial":serial+1,"ready":ready,"more_lots":maxi(0,ids.size()-lots.size()),"scope":"Raw rainwater only; player-confirmed local transfer, no treatment or staffed hauling."}
 
@@ -159,11 +219,9 @@ func advance_day(day:int)->Dictionary:
 	return {"ok":true,"day":day,"arrivals":arrivals}
 
 func _release(id:String,lat:float,lon:float,day:int,withdraw:bool)->Dictionary:
-	if not _boundary(day) or not _rows.has(id) or not _at([lat,lon]):return _error("No valid local transfer")
+	var q:=_release_quote(id,lat,lon,day,withdraw)
+	if not q.ok:return q
 	var r:Dictionary=_rows[id]
-	if (str(r.status)!="stored" if withdraw else str(r.status) not in ["in_transit","waiting"]):return _error("Transfer already resolved or not ready")
-	var site:Dictionary=_tank(r.destination) if withdraw else _owner.get_instance(r.source)
-	if site.is_empty() or not _owner.is_operational(str(site.id)) or not _near([lat,lon],_point(site)) or not _liquid(site,day):return _error("Access to local liquid raw water unavailable")
 	if not _stock.release_reservation(r.receipt_id):return _error("Communal stock cannot accept held quantity")
 	if not withdraw:
 		_active.erase(id);_tank_pending[r.destination]=int(_tank_pending[r.destination])-int(r.units)

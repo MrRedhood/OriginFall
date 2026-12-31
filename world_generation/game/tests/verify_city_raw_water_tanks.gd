@@ -60,6 +60,8 @@ func run()->void:
 		if not q.ok:quit(1);return
 		transfer_ids.append(q.id)
 		check(tanks.view(ids[i]).in_transit==4 and tanks.view(ids[i]).stored==0 and not tanks.withdraw(q.id,0,0,day).ok,"No early arrival or available inventory")
+		var pending_access:=tanks.access_view(ids[i],0,0,day)
+		check(not pending_access.ready and pending_access.in_transit==4 and pending_access.withdrawable_lots==0 and str(pending_access.reason).contains("arrived") and not tanks.withdrawal_quote(q.id,0,0,day).ok,"Incoming exclusive lot is visible but not withdrawable")
 		var held:int=p.reservation(q.receipt_id).requirements.rainwater
 		check(held==4 and p.reservation(q.receipt_id).status=="reserved" and p.available("rainwater")==available,"Atomic exclusive held units, no visible credit")
 		check(tanks.transfer(source_id,ids[i],4,0,0,day,i+1).replayed and not tanks.transfer(source_id,ids[i],5,0,0,day,i+1).ok,"Idempotent exact replay, conflicting payload rejected")
@@ -78,6 +80,11 @@ func run()->void:
 	day+=1;check(_tank_day(owner,water,tanks,day),"Actual dated arrival boundary")
 	for i in range(1,4):
 		check(tanks.view(ids[i]).stored==4 and tanks.view(ids[i]).in_transit==0 and tanks.has_held_stock(ids[i]),"Real stored quantity and demolition protection")
+		var stock_before_access:Dictionary=p.snapshot();var owner_before_access:Dictionary=tanks.snapshot()
+		var access:=tanks.access_view(ids[i],0,0,day)
+		check(access.ready and access.withdrawable_lots==1 and access.largest_withdrawal_units==4 and access.reach_m==TankOwner.REACH_M and tanks.withdrawal_quote(transfer_ids[i],0,0,day).units==4,"Exact arrived lot and shared ordinary withdrawal quote")
+		check(not tanks.access_view(ids[i],0,1000.0/w.radius,day).ready and not tanks.withdrawal_quote(transfer_ids[i],0,1000.0/w.radius,day).ok and not tanks.withdrawal_quote(transfer_ids[i],0,0,day-1).ok,"Remote and stale withdrawal preflight rejected")
+		check(p.snapshot()==stock_before_access and tanks.snapshot()==owner_before_access,"Actual water access inspection is read-only")
 		check(tanks.withdraw(transfer_ids[i],0,0,day).ok and not tanks.withdraw(transfer_ids[i],0,0,day).ok and not tanks.has_held_stock(ids[i]),"Withdraw same exact escrow once")
 	check(p.available("rainwater")==available+16 and p.available("potable_water")==0 and p.audit().valid and water.summary().conserved,"All four exact raw-water ownership transfers conserved")
 	# Fill the smallest destination with real weather and exact lots until
@@ -91,6 +98,8 @@ func run()->void:
 		if not q.ok:break
 		remainder-=n;day+=1;check(_tank_day(owner,water,tanks,day),"Actual weather and transfer day")
 	check(remainder==0 and tanks.view(smallest).stored==32 and tanks.view(smallest).free==0,"Exact finite destination capacity")
+	var full_access:Dictionary=tanks.access_view(smallest,0,0,day)
+	check(full_access.ready and full_access.withdrawable_lots==4 and full_access.largest_withdrawal_units==10,"Full tank reports four real selectable whole lots, not an invented 32-unit single withdrawal")
 	check(not tanks.transfer(source_id,smallest,1,0,0,day,tanks.serial+1).ok and p.audit().valid and water.summary().conserved,"Overflow denied without new water")
 	# Real UI view comes from exact authority near the empty first tank.
 	var panel:=TankPanel.new();root.add_child(panel)
@@ -126,15 +135,37 @@ func run()->void:
 	var raw_before:int=p.available("rainwater")
 	w.freezing=true;day+=1
 	check(_tank_day(owner,water,tanks,day) and tanks.ui_view(ids[0],0,0,day).lots[0].status=="waiting" and not tanks.withdraw(pending_transfer.id,0,0,day).ok and int(p.available("rainwater"))==raw_before,"Frozen destination waits without teleporting or releasing stock")
+	var frozen_existing:Dictionary=tanks.access_view(smallest,0,0,day)
+	check(frozen_existing.stored>0 and not frozen_existing.ready and frozen_existing.withdrawable_lots==0 and str(frozen_existing.reason).contains("frozen"),"Already stored water can freeze without losing its ownership or offering withdrawal")
 	w.freezing=false;day+=1
 	check(_tank_day(owner,water,tanks,day) and tanks.view(ids[0]).stored==3 and tanks.withdraw(pending_transfer.id,0,0,day).ok and p.available("rainwater")==raw_before+3,"Thaw completes dated actual transfer and exact release")
+	# Actual finite fixture fills the communal stock ceiling, not the tank.
+	var remaining_lots:Array=tanks.ui_view(smallest,0,0,day).lots.filter(func(row):return row.status=="stored")
+	check(not remaining_lots.is_empty(),"Actual stored lot available before destination capacity test")
+	if remaining_lots.is_empty():quit(1);return
+	var held_id:String=remaining_lots[0].id
+	var fill_units:int=Production.MAX_STOCK-p.available("rainwater")
+	check(fill_units>0 and p.credit_external("rainwater",fill_units,"fixture:raw-water:communal-capacity"),"Explicit finite communal stock-cap fixture")
+	var pre_full_stock:Dictionary=p.snapshot();var pre_full_tank:Dictionary=tanks.snapshot()
+	var full_destination:Dictionary=tanks.access_view(smallest,0,0,day)
+	check(full_destination.stored>0 and not full_destination.ready and str(full_destination.reason).contains("Communal stock") and not tanks.withdrawal_quote(held_id,0,0,day).ok and not tanks.withdraw(held_id,0,0,day).ok,"No whole-lot release into saturated communal stock")
+	check(not water.manual_collection_quote(source_id,0,0,day).ok and p.snapshot()==pre_full_stock and tanks.snapshot()==pre_full_tank,"Full communal stock blocks actual basin and tank access without custody mutation")
+	check(p.reserve_inputs({"rainwater":p.available("rainwater")},"fixture:raw-water:restore-room") and p.consume_reservation("fixture:raw-water:restore-room"),"Explicit finite fixture consumption frees communal room")
 	# The true production cap needs two free receipt slots, not just one.
-	var capped=Production.new(catalog);var fill_ok:=true
-	for n in range(Production.MAX_RECEIPTS-1):
+	# Keep the original exact atomic rejection and last-slot test, now also
+	# against the same real paid basin and stored tank receipts.
+	var capped=p;var slots:int=capped.receipt_capacity_remaining();var baseline_pebbles:int=capped.available("river_pebble");var fill_ok:=true
+	for n in range(slots-1):
 		if not capped.credit_external("river_pebble",1,"ceiling:%d"%n):fill_ok=false;break
-	check(fill_ok and capped.available("river_pebble")==Production.MAX_RECEIPTS-1,"Actual ledger with exactly one remaining receipt slot")
+	check(fill_ok and capped.receipt_capacity_remaining()==1 and capped.available("river_pebble")==baseline_pebbles+slots-1,"Actual ledger with exactly one remaining receipt slot")
+	check(water.manual_collection_quote(source_id,0,0,day).ok,"One free receipt permits an actual next manual collection")
 	var revision:int=capped.economy_revision()
-	check(not capped.credit_external_reserved("rainwater",1,"utility:rain:763:manual:1","raw-water-tank:763:1") and capped.economy_revision()==revision and capped.available("rainwater")==0 and capped.reservation("raw-water-tank:763:1").is_empty(),"Two-slot atomic rejection creates neither entry")
+	var next_external:String=water._collection_id(water.collection_serial+1);var held_probe:="raw-water-tank:"+str(w.world_seed)+":ceiling-probe"
+	check(not capped.credit_external_reserved("rainwater",1,next_external,held_probe) and capped.economy_revision()==revision and capped.available("rainwater")==0 and capped.reservation(held_probe).is_empty(),"Two-slot atomic rejection creates neither entry")
 	check(capped.credit_external("river_pebble",1,"ceiling:last") and capped.audit().valid,"Final slot still usable after rejection")
+	var pre_cap_water:Dictionary=water.snapshot()
+	var blocked_collection:Dictionary=water.manual_collection_quote(source_id,0,0,day)
+	check(not blocked_collection.ok and str(blocked_collection.reason).contains("receipt capacity") and not water.collect(source_id,1,0,0,day,water.collection_serial+1).ok and water.snapshot()==pre_cap_water,"Full receipt history blocks next manual collection even with finite liquid basin stock")
+	check(tanks.withdrawal_quote(held_id,0,0,day).ok and tanks.withdraw(held_id,0,0,day).ok and capped.receipt_capacity_remaining()==0 and capped.audit().valid and water.summary().conserved,"Existing tank receipt can still release exactly once at full ledger without a new receipt")
 	print("CITY_RAW_WATER_TANKS_QA checks=",tested," failures=",failed," transfers=",tanks.serial)
 	quit(1 if failed else 0)

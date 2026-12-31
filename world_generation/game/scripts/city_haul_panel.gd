@@ -5,6 +5,7 @@ extends PanelContainer
 signal closed
 const ThemeUI=preload("res://game/ui/workbench_theme.gd")
 const Assets=preload("res://game/scripts/city_haul_catalog.gd")
+const Cache=preload("res://game/scripts/local_basket_storage.gd")
 const MAX_ENDPOINTS:=64
 const MAX_CARRIERS:=64
 const MAX_LOTS:=128
@@ -122,15 +123,15 @@ func _build()->void:
 	_label("Excludes committed cargo. Manual shipments check once; enabled routes reuse this floor. Does not prevent later withdrawals.")
 	route_details=_label("")
 	request_button=_button("HaulRequest","Reserve & request haul",_request)
-	_label("4. Automatic depot replenishment",true)
-	_label("Use the selected resource, source, destination and source floor. On later days the route sends whole lots up to this target only if an actual idle carrier is at source. No automatic empty return. Regional rules require separate explicit fee authorization.")
+	_label("4. Automatic storage replenishment",true)
+	_label("Use the selected resource, source, destination and source floor. On later days the route sends whole lots up to this target only if an actual idle carrier is at source. No automatic empty return. Yards, markets and warehouses accept local cargo only. Market provisions are protected; automatic shipping out is unavailable. Regional depot rules require actual route and named cargo work; no OriginCoin toll.")
 	replenish_target_picker=_picker("HaulReplenishTarget","Destination stock target")
 	for target in [1,5,10,12,20,24,30,40,50,75,100,150,200,250,320]:
 		replenish_target_picker.add_item("%d units"%target);replenish_target_picker.set_item_metadata(replenish_target_picker.item_count-1,target)
 	replenish_target_picker.select(4)
 	replenish_button=_button("HaulReplenishSet","Enable / update local route",_set_replenishment)
-	regional_fee_picker=_picker("HaulRegionalFeeCap","Regional fee ceiling per shipment")
-	for fee in range(4):
+	regional_fee_picker=_picker("HaulRegionalFeeCap","Internal freight has no fee")
+	for fee in range(1):
 		regional_fee_picker.add_item("%d OriginCoin"%fee);regional_fee_picker.set_item_metadata(fee,fee)
 	regional_fee_picker.select(0)
 	regional_replenish_button=_button("HaulRegionalReplenishSet","Authorize / update regional route",_set_regional_replenishment)
@@ -148,6 +149,7 @@ func _build()->void:
 	lot_picker.item_selected.connect(func(_i):_review_request())
 	destination_picker.item_selected.connect(func(_i):_review_request())
 	reserve_picker.item_selected.connect(func(_i):_review_request())
+	replenish_target_picker.item_selected.connect(func(_i):_review_request())
 	job_picker.item_selected.connect(func(_i):_review_job())
 	regional_fee_picker.item_selected.connect(func(_i):_review_request())
 	replenish_picker.item_selected.connect(func(_i):_review_replenishment())
@@ -221,7 +223,7 @@ func refresh(force:bool=false)->void:
 	_rules=_indexed(_haul.get("replenishment",[]),16)
 	var day:=int(_haul.get("day",0))
 	status_label.text="Day %d · %d active cargo jobs. Whole owned lots only; no free materials or instant delivery."%[day,int(_haul.get("active_jobs",0))]
-	if _haul.get("regional_enabled",false):status_label.text+=" Nearby depots use local shifts; dry interregional corridors use abstract caravan days."
+	if _haul.get("regional_enabled",false):status_label.text+=" Nearby storage sites use local shifts; dry interregional corridors connect the original depots only."
 	if not panel_ready:status_label.text+="\n"+str(_state.get("reason","Wait for a completed logistics calendar and valid V2 settlement."))
 	var endpoints:Array=[];var depots:=_endpoints.keys();depots.sort()
 	for id in depots:
@@ -294,13 +296,13 @@ func _review_carrier()->void:
 				var source:Dictionary=_endpoints.get(_source,{})
 				for lot in source.get("lots",[]):
 					if _selected_lots.size()>=MAX_LOTS:break
-					if not lot is Dictionary or not lot.get("id") is String or lot.id.is_empty() or bool(lot.get("haul_locked",false)) or int(lot.get("units",0))<=0 or int(lot.units)>int(spec.get("load",0)):continue
+					if not lot is Dictionary or not lot.get("id") is String or lot.id.is_empty() or bool(lot.get("haul_locked",false)) or int(lot.get("units",0))<=0 or int(lot.units)>int(spec.get("load",0)) or not Cache.haul_source_resource_allowed(str(source.get("definition_id","")),str(lot.get("resource",""))):continue
 					_selected_lots[lot.id]=lot
 					lot_rows.append({"id":lot.id,"label":"%s · %d stored units"%[str(lot.get("name",_resource_name(str(lot.resource)))),int(lot.units)]})
 				var endpoint_ids:=_endpoints.keys();endpoint_ids.sort()
 				for id in endpoint_ids:
 					var r:Dictionary=_endpoints[id]
-					if id==_source or not Assets.has(str(r.get("definition_id",""))):continue
+					if id==_source or not Cache.haul_endpoint_supported(str(r.get("definition_id",""))):continue
 					var free:=maxi(0,int(r.get("capacity",0))-int(r.get("used",0))-int(r.get("incoming",0)))
 					destinations.append({"id":id,"label":"%s · %d free units%s"%[_endpoint_name(id),free," · %.1f km away"%(float(r.distance_m)/1000.0) if float(r.get("distance_m",0))>REACH_M else ""]})
 	cancel_assembly_button.visible=not carrier.is_empty() and carrier.get("status")=="assembling"
@@ -325,8 +327,12 @@ func _review_request()->void:
 	if lot.is_empty():
 		route_details.text="Store an owned whole cargo lot at %s. Locked lots or loads above carrier capacity cannot be sent."%_endpoint_name(_source);return
 	if _id(destination_picker).is_empty():
-		route_details.text="Choose another completed receiving depot. Distinct regions within a surveyed dry 30 km corridor may use caravan freight.";return
-	replenish_button.disabled=not panel_ready or not dispatch.is_valid() or not _endpoint_near(_id(destination_picker))
+		route_details.text="Choose another completed receiving storage endpoint. Only the original depots support regional freight.";return
+	var source_site:Dictionary=_endpoints.get(_source,{})
+	var destination_site:Dictionary=_endpoints.get(_id(destination_picker),{})
+	var automatic_source:=Cache.haul_automatic_source_allowed(str(source_site.get("definition_id","")))
+	var valid_limits:=int(replenish_target_picker.get_selected_metadata())<=int(destination_site.get("capacity",0)) and int(reserve_picker.get_selected_metadata())<=int(source_site.get("capacity",0))
+	replenish_button.disabled=not panel_ready or not dispatch.is_valid() or not _endpoint_near(_id(destination_picker)) or not automatic_source or not valid_limits
 	_request_quote=_read_quote(_haul_command())
 	var text_value:="%d %s · source %s\nLot: %s\nDestination: %s"%[int(lot.units),str(lot.get("name",_resource_name(str(lot.resource)))),_endpoint_name(_source),str(lot.id),_endpoint_name(_id(destination_picker))]
 	if bool(_request_quote.get("ok",false)):
@@ -335,14 +341,16 @@ func _review_request()->void:
 		if _request_quote.has("regional"):
 			replenish_button.disabled=true
 			var route:Dictionary=_request_quote.regional
-			regional_replenish_button.disabled=not dispatch.is_valid() or int(route.fee_amount)>int(regional_fee_picker.get_selected_metadata())
+			regional_replenish_button.disabled=not dispatch.is_valid() or int(route.fee_amount)>int(regional_fee_picker.get_selected_metadata()) or not valid_limits or not automatic_source
 			text_value+="\nRegional caravan · %.2f km · regions %d → %d. %d named workers per shift · at least %d game days; storms and worker shortages can delay."%[float(_request_quote.distance_m)/1000.0,int(route.source_region),int(route.destination_region),int(_request_quote.workers),int(_request_quote.required_shifts)]
 			text_value+="\nEstimated spoilage %d units in uninterrupted travel; waiting and physical return may increase loss. Destination and return capacity remain reserved until settlement."%int(_request_quote.estimated_loss)
-			text_value+="\nFreight toll: %d OriginCoin from public tax funds to operating treasury, nonrefundable once requested."%int(route.fee_amount) if int(route.fee_amount)>0 else "\nBarter-era freight: no OriginCoin toll; real carrier, crew, stored cargo and travel still required."
+			text_value+="\nNo internal OriginCoin toll; real carrier, crew, stored cargo and travel still required."
 		else:
 			text_value+="\n%d m · %d named workers per shift · at least %d completed travel shifts. Source lot and receiving capacity are reserved; no stock arrives until actual delivery."%[int(_request_quote.get("distance_m",0)),int(_request_quote.get("workers",0)),int(_request_quote.get("required_shifts",0))]
 		request_button.disabled=not dispatch.is_valid() or int(_request_quote.get("next_serial",0))<=0
 	else:text_value+="\n"+str(_request_quote.get("reason","Route unavailable."))
+	if not automatic_source:text_value+="\nStarter market preserves its local ration service; automatic outgoing replenishment is unavailable."
+	if not valid_limits:text_value+="\nReplenishment target and retained floor must fit actual endpoint capacities."
 	route_details.text=text_value
 
 func _review_replenishment()->void:
@@ -351,7 +359,7 @@ func _review_replenishment()->void:
 	if row.is_empty():
 		replenish_details.text="No enabled route.";return
 	replenish_details.text="%s · %s → %s\nRetain %d at source, target %d at destination. Currently %d unlocked at source, %d unlocked at destination, %d incoming."%[_resource_name(str(row.resource)),_endpoint_name(str(row.source)),_endpoint_name(str(row.destination)),int(row.retain),int(row.target),int(row.source_available),int(row.destination_available),int(row.incoming)]
-	if row.has("fee_cap"):replenish_details.text+="\nRegional route · up to %d OriginCoin per shipment; no automatic empty returns."%int(row.fee_cap)
+	if row.has("fee_cap"):replenish_details.text+="\nRegional route · no currency fee or automatic empty returns."
 	if int(row.destination_available)+int(row.incoming)>=int(row.target):replenish_details.text+="\nTarget already covered; no new automatic request."
 	elif int(row.source_available)<=int(row.retain):replenish_details.text+="\nWaiting for more source stock."
 	else:replenish_details.text+="\nWaiting for an eligible whole lot, dry route and idle actual carrier at source."
@@ -384,7 +392,7 @@ func _review_job()->void:
 	job_details.text="%s · %s\n%s × %d · carrier %s\nFrom %s\nTo %s\n%d / %d m from source · %d outbound shifts · %d return shifts"%[str(job.id),_status_text(state),_resource_name(str(job.get("resource",""))),int(job.get("units",0)),str(job.get("vehicle_id","")),_endpoint_name(str(job.get("source",""))),_endpoint_name(str(job.get("destination",""))),moved,travel,int(job.get("outbound_steps",0)),int(job.get("return_steps",0))]
 	if job.has("regional"):
 		var route:Dictionary=job.regional
-		job_details.text+="\nRegional route %d → %d · max %d m per working day. Toll paid: %d OriginCoin."%[int(route.source_region),int(route.destination_region),int(route.speed_m),int(route.fee_amount)]
+		job_details.text+="\nRegional route %d → %d · max %d m per working day. Historical toll paid: %d OriginCoin."%[int(route.source_region),int(route.destination_region),int(route.speed_m),int(route.fee_amount)]
 	match state:
 		"queued":job_details.text+="\nCargo still reserved at source; cancellation unlocks it."
 		"outbound":job_details.text+="\nCargo currently in transit. Cancellation requests a real return journey."

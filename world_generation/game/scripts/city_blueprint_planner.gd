@@ -79,8 +79,7 @@ static func quote(session,request:Variant,day:int)->Dictionary:
 	var x:=roundi(float(p[0])-width*.5);var z:=roundi(float(p[1])-depth*.5)
 	if x<0 or z<0 or x+width>w.side_length_m or z+depth>w.side_length_m:return fail("Pasted district extends outside the map.")
 	var rows:Array=[];var materials:Dictionary={};var first_stage:Dictionary={};var labor:=0;var price:=0
-	var techs:Array=session.current_techs();var era:String=session.current_era();var money=session.money
-	var currency:bool=money!=null and bool(money.purchase_state().get("active",false))
+	var techs:Array=session.current_techs();var era:String=session.current_era()
 	for r in layout.rows:
 		var rect:=_rotate(r,int(layout.width),int(layout.depth),rotation);rect.x+=x;rect.z+=z
 		var point:Array=w.from_global_meters(rect.x+rect.width*.5,rect.z+rect.depth*.5)
@@ -91,8 +90,7 @@ static func quote(session,request:Variant,day:int)->Dictionary:
 		for i in effective.stages.size():
 			var stage:Dictionary=effective.stages[i];labor+=int(stage.labor_hours);_add_materials(materials,stage.materials)
 			if i==0:_add_materials(first_stage,stage.materials)
-		var row_price:int=Coin.building_price(d) if currency else 0
-		if currency and row_price<=0:return fail("Invalid OriginCoin price for "+str(r.definition_id))
+		var row_price:int=0
 		price+=row_price
 		rows.append({"definition_id":str(r.definition_id),"name":str(d.name),"lat":float(point[0]),"lon":float(point[1]),"width_m":float(rect.width),"depth_m":float(rect.depth),"orientation_deg":ori,"material_plan":str(r.material_plan),"plot_width":int(r.plot_width),"plot_depth":int(r.plot_depth),"tiles":rect,"status":"pending","origincoin_price":row_price})
 	if materials.size()>MAX_COST_IDS:return fail("District material bill exceeds its bounded review capacity.")
@@ -100,7 +98,7 @@ static func quote(session,request:Variant,day:int)->Dictionary:
 	for id in materials:
 		available[id]=stock.available(id)
 		if int(materials[id])>int(available[id]):shortage[id]=int(materials[id])-int(available[id])
-	var base:Dictionary={"ok":false,"reason":"","rows":rows,"pending":false,"conditional":false,"count":rows.size(),"width":width,"depth":depth,"materials":materials,"first_stage":first_stage,"available":available,"shortage":shortage,"labor_hours":labor,"origincoin_price":price,"origincoin_available":int(money.purchase_state().get("public_balance",0)) if currency else 0}
+	var base:Dictionary={"ok":false,"reason":"","rows":rows,"pending":false,"conditional":false,"count":rows.size(),"width":width,"depth":depth,"materials":materials,"first_stage":first_stage,"available":available,"shortage":shortage,"labor_hours":labor,"origincoin_price":price,"origincoin_available":0}
 	# One bounded union prepares the exact vegetation cache. The gap area's
 	# vegetation is not an obstruction; each real footprint is checked below.
 	if session.site_clearance!=null:
@@ -110,7 +108,6 @@ static func quote(session,request:Variant,day:int)->Dictionary:
 			base.reason=str(union.get("reason","Site survey unavailable."));base.pending=base.reason.begins_with("Preparing") or base.reason.begins_with("Wait");return base
 	var legal:=true
 	if c.instance_count(true)+rows.size()>c.MAX_INSTANCES:legal=false;base.reason="Construction record capacity would be exceeded."
-	if currency and not money.can_purchase(price,day):legal=false;base.reason="Insufficient OriginCoin for the full district quote."
 	for row in rows:
 		var a:Dictionary=c.assess(row.definition_id,row.lat,row.lon,day,techs,era,row.orientation_deg,row.material_plan,row.plot_width,row.plot_depth)
 		var blockers:Array=a.get("blockers",[]).duplicate();var cautions:Array=a.get("cautions",[]).duplicate()

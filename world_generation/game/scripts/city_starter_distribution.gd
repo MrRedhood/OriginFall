@@ -36,14 +36,27 @@ func view(site:String)->Dictionary:
 	var survival=_survival_ref.get_ref() if _survival_ref!=null else null
 	var worker:=str(today.get("worker",""))
 	var worker_name:=str(survival.families.people.get(worker,{}).get("display_name",worker)) if survival!=null else worker
-	return {"day":last_day,"worker":worker,"worker_name":worker_name,"food":int(today.get("food",0)),"water":int(today.get("water",0)),"capacity_reached":_history.size()>=MAX_HISTORY}
-func advance_day(day:int,survival,blocked:Array,currency_active:bool)->Dictionary:
+	var held:Dictionary={"food":0,"water":0};var locked:Dictionary={"food":0,"water":0}
+	var deficit:Dictionary={"food":0,"water":0}
+	var operational:bool=_site_ok(_construction.get_instance(site)) and _construction.is_operational(site)
+	if survival!=null:
+		var stock:Dictionary=survival.ration_reserve_view()
+		deficit={"food":maxi(0,int(stock.population)-int(stock.food)),"water":maxi(0,int(stock.population)-int(stock.water))}
+		var basket=_construction._basket_storage
+		for id in basket.active.get(site,{}):
+			var lot:Dictionary=basket.active[site][id];var kind:=_food_kind(str(lot.resource),survival)
+			if kind.is_empty():continue
+			held[kind]+=int(lot.units)
+			if basket._haul_locks.has(id):locked[kind]+=int(lot.units)
+	return {"day":last_day,"worker":worker,"worker_name":worker_name,"food":int(today.get("food",0)),"water":int(today.get("water",0)),"capacity_reached":_history.size()>=MAX_HISTORY,"held_food":held.food,"held_water":held.water,"locked_food":locked.food,"locked_water":locked.water,"deficit_food":deficit.food,"deficit_water":deficit.water,"operational":operational,"reserve_known":survival!=null}
+func advance_day(day:int,survival,blocked:Array,_currency_active:bool)->Dictionary:
 	_survival_ref=weakref(survival)
 	if day==last_day:return {"ok":true,"worker":assignment(day)}
 	if day!=last_day+1 or _construction.current_day()!=day or _construction.pending_work() or not survival.synchronized(day-1):return _fail("Market requires the next real ration boundary")
-	# This is a communal barter-era service, not a salaried commercial job.
-	# After currency activation manual custody still works, no implied wage.
-	if currency_active or _history.size()>=MAX_HISTORY:
+	# Communal ration duty remains available after currency research. No
+	# extra fee, wage or merchant sale: physical obligations and accounting
+	# stay independent, and survival retains the only ration debit.
+	if _history.size()>=MAX_HISTORY:
 		last_day=day;return {"ok":true,"worker":""}
 	var stock:Dictionary=survival.ration_reserve_view()
 	var deficit:Dictionary={"food":maxi(0,int(stock.population)-int(stock.food)),"water":maxi(0,int(stock.population)-int(stock.water))}

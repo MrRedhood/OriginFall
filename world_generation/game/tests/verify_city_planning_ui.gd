@@ -3,6 +3,8 @@ const Menu=preload("res://game/ui/world_menu_controller.tscn")
 const Camp=preload("res://tests/fixtures/confirm_camp.gd")
 const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
 const Thermal=preload("res://game/scripts/city_thermal_service.gd")
+const ManualWater=preload("res://game/scripts/city_raw_water_tanks.gd")
+const WaterService=preload("res://game/scripts/local_water_service.gd")
 var checks:=0
 var failures:=0
 func ck(ok:bool,message:String)->void:
@@ -116,7 +118,7 @@ func run()->void:
 	ck(scene.city_journal.entries.any(func(e):return str(e.text).contains("district sites")),"Ordinary city journal records actual district plan")
 	ck(scene.site_footprint.current.is_empty(),"Confirmation clears preview")
 	panel._overlay_refresh.pressed.emit()
-	ck(panel._overlay_cells.size()==81 and panel._overlay_summary.text.contains("9 × 9"),"Actual bounded service coverage grid")
+	ck(panel._overlay_cells.size()==81 and panel._overlay_summary.text.contains("9 × 9") and panel._overlay_summary.text.contains("eligible manual action") and panel._overlay_summary.text.contains("Not potable water"),"Actual bounded manual raw-water access grid, no invented supply or treatment")
 	ck(scene.planning_coverage_mesh.visible and scene.planning_coverage_mesh.triangles==324 and scene.planning_coverage_mesh.samples==181,"Single actual terrain-following 81-cell world overlay with shared bounded samples")
 	var overlay:Dictionary=w.planning_coverage(scene._planning_point(),"water",scene._current_game_day())
 	var bad_overlay:Dictionary=overlay.duplicate(true);bad_overlay.cells.append(overlay.cells[0])
@@ -128,6 +130,10 @@ func run()->void:
 	var tabs:=panel.find_child("PlanningTabs",true,false) as TabContainer
 	tabs.current_tab=1
 	for i in 6:await process_frame
+	panel._overlay_mode.select(0);panel._overlay_mode.item_selected.emit(0)
+	ck(scene.planning_coverage_mesh.visible and scene.planning_coverage_mesh.current_mode=="water" and panel._overlay_mode.is_visible_in_tree() and panel._overlay_mode.custom_minimum_size.y*Geometry.window_from_local(panel._overlay_mode).y.length()>=47.5 and panel._overlay_summary.text.contains("ready at camera sites"),"Actual visible 48px manual water-access selector and real owner summary")
+	panel._dated_inspected_day+=1;panel._process(0.0)
+	ck(not scene.planning_coverage_mesh.visible and panel._overlay_cells.all(func(cell):return cell.color==Color("#52605d")),"Stale manual water access clears both actual displays")
 	panel._overlay_mode.select(5);panel._overlay_mode.item_selected.emit(5)
 	ck(panel._overlay_summary.text.contains("shared edge") and scene.planning_coverage_mesh.visible and scene.planning_coverage_mesh.current_mode=="frontage" and scene.planning_coverage_mesh.triangles==324 and scene.planning_coverage_mesh.samples==181 and panel._overlay_mode.is_visible_in_tree() and panel._overlay_mode.custom_minimum_size.y*Geometry.window_from_local(panel._overlay_mode).y.length()>=47.5,"Actual visible compact frontage layer shares bounded mesh and physical mobile touch target")
 	for mode_index in [6,7]:
@@ -161,6 +167,16 @@ func run()->void:
 	var heat:Dictionary=Thermal.spec("BLD-000031")
 	ck(not heat.is_empty() and desk._range_caption.contains(str(heat.radius_m)) and desk._range_caption.contains("planned only") and desk._site_label.text.contains("Construction does not grant service"),"Actual proposed heating radius and capacity are owner-defined, never active")
 	ck(is_instance_valid(scene.site_footprint.ring) and scene.site_footprint.ring.visible and scene.site_footprint.ring.material_override.albedo_color in [Color("#ffd081cc"),Color("#ff9185cc")],"Actual planned thermal ring uses amber or prohibited red, not active green")
+	ck(desk.select_building_definition(WaterService.BASIN_TYPE),"Actual starter catchment placement definition")
+	desk._set_review_mode(true)
+	for i in 6:await process_frame
+	var water_reach:=ManualWater.manual_reach(WaterService.BASIN_TYPE)
+	ck(water_reach==WaterService.REACH_M and desk._range_caption.contains("%.0f m"%water_reach) and desk._range_caption.contains("planned only") and desk._site_label.text.contains("Not potable water, pipe coverage or automatic delivery"),"Actual compact planned manual catchment reach, no 70m placeholder or network claim")
+	ck(is_instance_valid(scene.site_footprint.ring) and scene.site_footprint.ring.visible and scene.site_footprint.ring.material_override.albedo_color in [Color("#ffd081cc"),Color("#ff9185cc")],"Actual catchment range preview is amber/red planned, not operating")
+	if is_instance_valid(scene.site_footprint.ring) and scene.site_footprint.ring.mesh!=null:
+		var extent:Vector3=scene.site_footprint.ring.mesh.get_aabb().size
+		ck(absf(extent.x-water_reach*2.0)<1.0 and absf(extent.z-water_reach*2.0)<1.0,"Actual world-meter ring diameter equals twice authoritative manual radius")
+	else:ck(false,"Actual manual water ring mesh")
 	desk.hide()
 	ck(w.production.audit().valid and w.living_population()==30,"Population and production conserved")
 	print("CITY_PLANNING_UI_QA checks=",checks," failures=",failures)

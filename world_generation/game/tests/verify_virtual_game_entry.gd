@@ -138,7 +138,7 @@ func run()->void:
 	check(scene.workshop.research.locked_building("BLD-910003")=="Novice Medicine" and scene.workshop.research.locked_building("BLD-000116")=="Novice Medicine","One medicine family gates both starter clinic and herbal workplace")
 	check(not scene._city_research_buy("medicine_novice").ok,"No research purchase without earned points")
 	check(scene.hud_layout._research_button!=null,"Central technology menu button")
-	check(not scene._city_research_buy("currency_cloth").ok and not scene._city_tax_rate(10).ok,"Currency and tax are unavailable until first earned research point")
+	check(not scene._city_research_buy("currency_cloth").ok and not scene._city_tax_rate(10).ok,"Currency needs earned research; new tax policies are retired")
 	hud._finance_button.pressed.emit()
 	check(hud._finance_dialog.visible and hud._finance_apply.disabled and hud._finance_detail.text.contains("currency not invented"),"OriginCoin finance panel correctly locked in barter era")
 	root.size=Vector2i(640,320)
@@ -523,12 +523,25 @@ func run()->void:
 			trial.research.earned=1
 			var trial_day:int=trial.construction.current_day()
 			var unlocked:Dictionary=trial.command({"api":1,"action":"research_unlock","research_id":"currency_cloth"},trial_day)
-			check(unlocked.ok and trial.research.points()==0 and trial.money.view().active and trial.money.view().total==12000 and trial.money.view().public_balance==0,"Real session research command spends point and activates conserved cloth OriginCoin, no free public cash")
+			check(unlocked.ok and trial.research.points()==0 and trial.money.view().active and trial.money.view().total==12000 and trial.money.view().public_balance==0 and trial.money.view().private_total==0,"Real session research enables conserved trade currency, no free public or private cash")
 			check(not trial.command({"api":1,"action":"research_unlock","research_id":"currency_digital"},trial_day).ok,"Cannot skip ordered currency technologies")
-			check(trial.command({"api":1,"action":"set_origincoin_tax","percent":20},trial_day).ok and trial.money.view().tax_rate==20,"Real session tax command sets next-day percentage")
+			var monetary_before:Dictionary=trial.money.snapshot()
+			check(not trial.command({"api":1,"action":"set_origincoin_tax","percent":20},trial_day).ok and trial.money.snapshot()==monetary_before,"Public command rejects retired taxation without changing any account or tax history")
+			trial.set_site_async_generation(false)
 			var building_count:int=trial.construction.instance_count(true)
-			var unpaid:Dictionary=trial.command({"api":1,"action":"place","definition_id":"BLD-000031","lat":chosen[0],"lon":chosen[1]},trial_day)
-			check(not unpaid.ok and str(unpaid.reason).contains("OriginCoin") and trial.construction.instance_count(true)==building_count,"OriginCoin purchase preflight rejects unfunded blueprint before placement")
+			var actual_site:Dictionary={}
+			for dist in [20,32,48,64,80]:
+				for angle_index in 24:
+					var angle:=float(angle_index)*TAU/24.0
+					var point:Array=scene.world.geodesic(chosen[0],chosen[1],dist*cos(angle),dist*sin(angle))
+					var assessed:Dictionary=trial.construction.assess("BLD-000031",point[0],point[1],trial_day,trial.current_techs(),trial.current_era())
+					if assessed.ok:actual_site={"lat":assessed.lat,"lon":assessed.lon};break
+				if not actual_site.is_empty():break
+			check(not actual_site.is_empty(),"Genuine cleared legal material blueprint in separate currency trial")
+			if not actual_site.is_empty():
+				var stock_before:Dictionary=trial.production.inventory_snapshot()
+				var placed:Dictionary=trial.command({"api":1,"action":"place","definition_id":"BLD-000031","lat":actual_site.lat,"lon":actual_site.lon,"accept_conditional":true},trial_day)
+				check(placed.ok and placed.get("origincoin_paid")==0 and trial.construction.instance_count(true)==building_count+1 and trial.money.snapshot()==monetary_before and trial.production.inventory_snapshot()==stock_before,"Zero-coin plan succeeds with genuine site; actual material stages remain payable and no currency or stock is silently charged")
 		trial.close_site_clearance()
 
 	if saved.code!="payload":

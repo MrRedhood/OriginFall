@@ -6,6 +6,7 @@ const Routes=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const Tiles=preload("res://game/scripts/construction_tiles.gd")
 const Water=preload("res://game/scripts/local_water_service.gd")
 const Tank=preload("res://game/scripts/city_raw_water_catalog.gd")
+const TankOwner=preload("res://game/scripts/city_raw_water_tanks.gd")
 const Hygiene=preload("res://game/scripts/city_hygiene_catalog.gd")
 const Civic=preload("res://game/scripts/city_civic_services.gd")
 const Safety=preload("res://game/scripts/city_safety_buildings.gd")
@@ -54,6 +55,9 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 	var query_radius:=400.0
 	var cell_m:=cell_size(mode)
 	var thermal_owner=null
+	if mode=="water":
+		query_radius=ceilf(float(GRID-1)*.5*cell_m*sqrt(2.0)+maxf(Water.REACH_M,TankOwner.REACH_M)+1.0)
+		if query_radius>600.0:return _fail("Manual water access exceeds bounded local inspection range.")
 	if mode in ["heat","cool"]:
 		if session.survival==null or session.survival.thermal==null:return _fail("Thermal service is unavailable for this session.")
 		thermal_owner=session.survival.thermal
@@ -67,14 +71,23 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 	var selected:Dictionary=c.planning_frontage(float(point[0]),float(point[1])) if mode=="frontage" else c.planning_sites(float(point[0]),float(point[1]),query_radius,_site_ids(mode),mode=="bottlenecks","shelter" if mode=="housing" else "")
 	if mode=="frontage" and not selected.get("ok",false):return _fail("Current local frontage unavailable.")
 	var sites:Array=selected.rows;var staff:Dictionary={};var visits:Dictionary={};var summary:Dictionary={};var scope:=""
-	var route_adjacency:Dictionary={};var housing:Dictionary={}
+	var route_adjacency:Dictionary={};var housing:Dictionary={};var water_workers:Dictionary={}
 	match mode:
 		"water":
+			if session.water_service==null or session.raw_tanks==null:return _fail("Current raw-water owners unavailable.")
 			var total:=0
 			for id in Survival.WATER_IDS:
 				if stock.catalog.has_resource(id):total+=stock.available(id)
-			summary={"communal_water_units":total,"living_citizens":session.living_population()}
-			scope="Distance to operational raw-water catchments and receiving tanks (160m): stored units only, not potable network coverage, dry route or automatic delivery."
+			var assignments:Array=session.water_service.staffed_assignments(day);var collected:=0
+			for assignment in assignments:
+				var id:String=str(assignment.building_id)
+				if not water_workers.has(id):water_workers[id]={"workers":0,"units":0,"names":[]}
+				water_workers[id].workers+=1;water_workers[id].units+=int(assignment.units);collected+=int(assignment.units)
+				if session.survival!=null:
+					var person:Dictionary=session.survival.resident_profile(str(assignment.entity_id))
+					if not str(person.get("display_name","")).is_empty():water_workers[id].names.append(str(person.display_name))
+			summary={"communal_water_units":total,"communal_raw_rainwater_units":stock.available(Water.RESOURCE),"living_citizens":session.living_population(),"displayed_stored_raw_units":0,"displayed_incoming_raw_units":0,"displayed_manual_action_sites":0,"ready_at_camera_sites":0,"settlement_water_workers_today":assignments.size(),"settlement_staffed_collected_units_today":collected}
+			scope="Actual manual raw-water collection/withdrawal reach at cell centers, using real liquid stock, receipt capacity and held whole lots. Green: at least one currently eligible manual action; amber: operational but no eligible action; red: unavailable structure. Incoming water is not withdrawable. Shared communal capacity is rechecked for every action. Named worker counts are actual completed shifts. Not potable water, pipes, dry-route coverage or automatic delivery."
 		"hygiene":
 			if session.hygiene!=null:
 				var v:Dictionary=session.hygiene.view();staff=_staff(v.staff);visits=_staff(v.visits);summary={"staff_today":v.staff.size(),"visits_today":v.visits.size(),"supplies_used_today":v.supplies_used_today}
@@ -111,10 +124,19 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 		site["evidence"]=0
 		match mode:
 			"water":
-				if site.definition_id==Water.BASIN_TYPE and session.water_service!=null:
-					var basin:Dictionary=session.water_service.view(site.id,site.lat,site.lon,day);site.evidence=int(basin.get("remaining",0));site["capacity"]=int(basin.get("capacity",0))
-				elif session.raw_tanks!=null:
-					var tank:Dictionary=session.raw_tanks.view(site.id);site.evidence=int(tank.get("stored",0));site["capacity"]=int(tank.get("capacity",0))
+				var access:Dictionary=session.water_service.view(site.id,site.lat,site.lon,day) if site.definition_id==Water.BASIN_TYPE else session.raw_tanks.access_view(site.id,site.lat,site.lon,day)
+				if access.is_empty() or not is_finite(float(access.get("reach_m",0))) or float(access.get("reach_m",0))<=0:return _fail("Current manual water access evidence unavailable.")
+				var stored:=int(access.get("remaining",access.get("stored",0)));var incoming:=int(access.get("in_transit",0))
+				site["water_access"]=access;site["capacity"]=int(access.get("capacity",0))
+				site.evidence=int(access.get("collect_units",access.get("largest_withdrawal_units",0))) if bool(access.get("ready",false)) else 0
+				site["camera_distance_m"]=float(w.distance_m(float(point[0]),float(point[1]),site.lat,site.lon))
+				site["camera_ready"]=site.evidence>0 and site.camera_distance_m<=float(access.reach_m)
+				var shift:Dictionary=water_workers.get(site.id,{"workers":0,"units":0,"names":[]})
+				shift.names.sort();site["water_workers_today"]=int(shift.workers);site["water_collected_today"]=int(shift.units);site["water_worker_names"]=shift.names.slice(0,8)
+				summary["displayed_stored_raw_units"]=int(summary.displayed_stored_raw_units)+stored
+				summary["displayed_incoming_raw_units"]=int(summary.displayed_incoming_raw_units)+incoming
+				if site.evidence>0:summary["displayed_manual_action_sites"]=int(summary.displayed_manual_action_sites)+1
+				if site.camera_ready:summary["ready_at_camera_sites"]=int(summary.ready_at_camera_sites)+1
 			"hygiene":
 				site.evidence=int(visits.get(site.id,0));site["staff_today"]=int(staff.get(site.id,0))
 				if site.definition_id==Hygiene.LATRINE and session.hygiene!=null:
@@ -165,7 +187,7 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 					var severity:=_severity(site,mode)
 					grade=severity if nearby==0 else mini(grade,severity)
 				else:
-					var reach:=float(site.thermal.radius_m) if mode in ["heat","cool"] else step
+					var reach:=float(site.thermal.radius_m) if mode in ["heat","cool"] else float(site.water_access.reach_m) if mode=="water" else step
 					if w.distance_m(geo[0],geo[1],site.lat,site.lon)>reach:continue
 					grade=maxi(grade,_severity(site,mode))
 				nearby+=1

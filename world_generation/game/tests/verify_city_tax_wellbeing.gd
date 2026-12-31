@@ -1,7 +1,10 @@
 extends "res://game/tests/verify_city_citizen_survival.gd"
+## Historical/direct survival API compatibility only. Current player policy
+## never supplies a nonzero rate or a payer. Preserve old wellbeing
+## calibration for migrated low wellbeing, adversarial input and recovery.
 func taxed_tick(a:Dictionary,day:int,rate:int)->void:
 	check(advance(a.owner,day,128,true),"Completed stock and construction boundary")
-	check(a.survival.advance_day(day,rate).ok,"Tax-aware survival day")
+	check(a.survival.advance_day(day,rate).ok,"Legacy-compatible direct survival day")
 func run()->void:
 	def_data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"));catalog=Catalog.new()
 	check(catalog.valid,"Real catalog")
@@ -30,7 +33,7 @@ func run()->void:
 	for day in range(16,23):
 		taxed_tick(high,day,0)
 		taxed_tick(replay,day,0)
-	check(high.survival.mean_wellbeing()==59.0,"Lowering rate allows gradual recovery")
+	check(high.survival.mean_wellbeing()==59.0,"Retired policy zero-tax continuation allows gradual recovery")
 	check(JSON.stringify(replay.survival.snapshot())==JSON.stringify(high.survival.snapshot()),"Deterministic save/resume after tax policy change")
 	check(Survival._daily_wellbeing(10,4,80)==6 and Survival._daily_wellbeing(0,4,0)==0,"Tax does not hide actual deprivation or introduce invalid levels")
 	print("CITY_TAX_WELLBEING_QA checks=",tested," failures=",failed)

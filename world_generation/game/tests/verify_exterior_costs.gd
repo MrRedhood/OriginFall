@@ -64,6 +64,15 @@ func run()->void:
 	ui.open()
 	var ids:Array=ui.matches.map(func(row):return row.id)
 	check(ids.size()==2364 and "BLD-930003" in ids and "BLD-930004" in ids and "BLD-930001" in ids and "BLD-930002" in ids and ui._v1_error.is_empty(),"all cards")
+	var water_owner=preload("res://game/scripts/city_raw_water_tanks.gd")
+	var water_service=preload("res://game/scripts/local_water_service.gd")
+	var tanks=preload("res://game/scripts/city_raw_water_catalog.gd")
+	for id in [water_service.BASIN_TYPE]+tanks.IDS:
+		var index:int=ids.find(id)
+		check(index>=0,"Actual V2 water construction card "+str(id))
+		if index<0:continue
+		ui._select(index)
+		check(ui.info.text.contains("%.0f m"%water_owner.manual_reach(id)) and ui.info.text.contains("Manual raw-water reach") and ui.info.text.contains("planned only") and ui.info.text.contains("Not potable water"),"Actual V2 owner-defined manual reach and honest build card "+str(id))
 	ui._select(ids.find(Stores.CELLAR))
 	check(ui.info.text.contains("Root storage capacity · 300 units (50 per lot)") and ui.info.text.contains("No temperature preservation") and not ui.info.text.contains("No production or service effects"),"Actual playable Root Cellar card specifies only finite supported custody")
 	ui._select(ids.find("BLD-003971"))

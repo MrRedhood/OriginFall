@@ -39,11 +39,13 @@ def merge_citizen_packs(project, manifest, citizen, blobs):
 def omit_optional_close_packs(project, manifest):
     # Integrated/native developer builds are already near their bounded
     # raw-art ceiling. Do not raise that ceiling for one real carrier pack.
-    # Two optional inspection-only HQ wildlife packs (not active V2
-    # selection IDs) are excluded from this isolated export only. Their
+    # Optional inspection-only HQ packs are excluded from this isolated
+    # integrated export only. Compact V2 uses measured mobile rigs. Their
     # normal mobile models, source files and legacy inspection stage are
     # untouched; the renderer already falls back when HQ is absent.
-    omit = {"animal_assets/close/African_Elephant_close.glb", "animal_assets/close/Bengal_Tiger_close.glb"}
+    omit = {"animal_assets/close/African_Elephant_close.glb", "animal_assets/close/Bengal_Tiger_close.glb",
+            "animal_assets/close/Rabbit_close.glb", "animal_assets/close/WildBoar_close.glb",
+            "animal_assets/close/Horse_close.glb"}
     omitted = []
     kept = []
     for row in manifest["asset_packs"]:

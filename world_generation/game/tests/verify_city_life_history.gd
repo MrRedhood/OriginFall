@@ -75,6 +75,48 @@ func run()->void:
 	var birth:Dictionary=born.survival.life_history_page(birth_day,"birth")
 	check(birth.total==born.survival.birth_count() and birth.rows.size()>0 and birth.rows.all(func(r):return r.kind=="birth" and r.day==birth_day and r.name==born.survival.families.people[r.entity_id].display_name),"Exact actual newborn identities and birth dates")
 	check(born.survival.life_history_page(birth_day,"death").total==0,"Birth scenario has no fabricated deaths")
+	# Actual monthly reports are regenerated from the same births/deaths as
+	# the lower-left rollover journal, including months with zero events.
+	var month_deaths:Dictionary=survival.life_history_page(day,"months","",{},"first",careers,safety)
+	check(month_deaths.ok and month_deaths.total==1 and month_deaths.rows[0].month_name=="July" and month_deaths.rows[0].year==1 and month_deaths.rows[0].births==0 and month_deaths.rows[0].deaths==30 and not month_deaths.rows[0].complete and month_deaths.rows[0].current,"Exact current partial month includes all thirty genuine deaths, no invented opening births")
+	check(restored.life_history_page(day,"months","",{},"first",restored_career,restored_safety)==month_deaths,"Monthly population report regenerates exactly from existing save schema")
+	# Continue the independently fed genuine family experiment across more
+	# than twenty months. No fabricated births/deaths or journal entries.
+	var through:=750
+	for target in range(birth_day+1,through+1):
+		if not step(born,target).get("ok",false):quit(1);return
+	var monthly:Dictionary=born.survival.life_history_page(through,"months")
+	check(monthly.ok and monthly.total==25 and monthly.rows.size()==20 and monthly.has_next and monthly.rows[0].year==3 and monthly.rows[0].month_name=="July" and monthly.rows[0].through_month_day==21 and not monthly.rows[0].complete and monthly.rows[0].current,"Arithmetic month coverage across actual two-year boundary and partial current month")
+	var older:Dictionary=born.survival.life_history_page(through,"months","",monthly.last,"older")
+	check(older.ok and older.offset==20 and older.rows.size()==5 and not older.has_next and older.rows.back().month_name=="July" and older.rows.back().year==1,"Bounded older month page includes initial actual month")
+	check(born.survival.life_history_page(through,"months","",older.first,"newer")==monthly,"Reverse arithmetic month keyset exactly reproduces previous page")
+	var birth_counts:Dictionary=born.survival.monthly_birth_counts();var death_counts:Dictionary=born.survival.monthly_death_counts()
+	var seen_months:Dictionary={};var counted_births:=0;var counted_deaths:=0;var zeros:=0
+	for row in monthly.rows+older.rows:
+		var key:="%d-%02d"%[int(row.year),int(row.month)]
+		check(not seen_months.has(key) and int(row.births)==int(birth_counts.get(key,0)) and int(row.deaths)==int(death_counts.get(key,0)),"Exact historic month/year and same actual rollover birth/death totals")
+		seen_months[key]=true;counted_births+=int(row.births);counted_deaths+=int(row.deaths)
+		if int(row.births)==0 and int(row.deaths)==0:zeros+=1
+		if not row.current:check(row.complete and int(row.month_day)==1 and int(row.through_month_day)==int(row.month_days),"Elapsed full month displays exact full coverage")
+	check(seen_months.size()==25 and counted_births==born.survival.birth_count() and counted_deaths==0 and zeros>0,"All actual births accounted across months, including explicit zero-event months")
+	var year_page:Dictionary=born.survival.life_history_page(through,"months","Year 2")
+	check(year_page.total==12 and year_page.rows.size()==12 and year_page.rows[0].year==2 and year_page.rows[0].month==12 and year_page.rows.back().month==1,"Exact year-only query without scanning elapsed month range")
+	var one_month:Dictionary=born.survival.life_history_page(through,"months","2-07")
+	check(one_month.total==1 and one_month.rows[0].births==int(birth_counts.get("2-07",0)) and one_month.rows[0].year==2 and one_month.rows[0].month==7,"Exact numeric year/month search")
+	check(born.survival.life_history_page(through,"months","2-13").total==0 and born.survival.life_history_page(through,"months","No invented dates").total==0,"Invalid monthly query yields no fabricated report")
+	check(born.survival.life_history_page(through,"months","",{"key":monthly.last.key,"day":monthly.last.day+1},"older").is_empty() and born.survival.life_history_page(through,"months","3",monthly.last,"older").is_empty(),"Forged or out-of-filter month cursor rejected")
+	var family_before:=JSON.stringify(born.survival.snapshot(),"",true,true)
+	born.survival.life_history_page(through,"months","",monthly.last,"older")
+	check(JSON.stringify(born.survival.snapshot(),"",true,true)==family_before,"Monthly history queries never change authoritative family state")
+	# A migrated pre-family save begins recording in a partial civil month,
+	# not at an invented founding-day history spanning unknown prior months.
+	var migrate:=fixture(false)
+	check(advance(migrate.owner,17,512,true),"Actual legacy completed workshop day")
+	var newly_recorded:=Survival.new(migrate.world,migrate.stock,migrate.owner,migrate.camp)
+	check(newly_recorded.restore({},17,migrate.stock.snapshot()),"Existing no-survival-schema migration begins at actual completed day")
+	var migrated_month:Dictionary=newly_recorded.life_history_page(17,"months")
+	check(migrated_month.ok and migrated_month.rows.size()==1 and migrated_month.rows[0].month_day==18 and migrated_month.rows[0].through_month_day==18 and not migrated_month.rows[0].complete and migrated_month.rows[0].births==0 and migrated_month.rows[0].deaths==0,"Migrated partial start displays only recorded days, never invents unknown history")
+	print("MONTHLY_CITIZEN_HISTORY_EVIDENCE months=",seen_months.size()," zeros=",zeros," real_births=",counted_births," real_deaths=",counted_deaths," sha256=",JSON.stringify(monthly,"",true,true).sha256_text())
 	# Synthetic bounded query stress only. Populate 130 historical identity
 	# pairs directly to exercise all pages beyond the 96-notification ring;
 	# this fixture is never saved or presented as ordinary simulated births.

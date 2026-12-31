@@ -37,7 +37,7 @@ func owner_checks()->void:
 	s.construction.require_site_clearance(func(_a,_b,_w,_d,_day):return {"ok":true,"clear":true,"status":"clear"})
 	var a:=[0.0,0.0];var b:=[16.0/R,0.0];var request:=req(a,b)
 	var p:Dictionary=s.route_strip_quote(request,0)
-	ck(p.ok and p.count==3 and p.length_m==24.0 and p.labor_hours==48 and p.materials=={"river_pebble":18,"river_gravel":36},"Exact three canonical route segments from endpoint")
+	ck(p.ok and p.count==3 and p.length_m==24.0 and p.labor_hours==48 and p.materials=={"river_pebble":18,"river_gravel":36} and int(p.get("origincoin_price",0))==0,"Exact three canonical route segments with material/labor only")
 	ck(p.shortage==p.materials and s.production.inventory_snapshot().is_empty(),"Missing owned stock displayed; no implicit credits")
 	ck(s.construction.list_instances().is_empty(),"Read-only quote creates no plans")
 	ck(not s.route_strip_quote(req(a,[80.0/R,0.0]),0).ok,"Bounded max-eight strip")
@@ -154,6 +154,7 @@ func run()->void:
 		var deadline:=Time.get_ticks_msec()+15000
 		while helper.quote.get("pending",false) and Time.get_ticks_msec()<deadline:await create_timer(.1).timeout
 		ck(helper.quote.get("ok",false) and helper.quote.count==3 and helper.quote.materials=={"river_pebble":18,"river_gravel":36},"Actual exact three-segment quote")
+		ck(int(helper.quote.get("origincoin_price",0))==0 and not helper.caption.text.contains("OriginCoin"),"Actual route review displays material and labor requirements, no construction coin price")
 		ck(scene.site_footprint.current.get("strip",[]).size()==3 and scene.site_footprint._strip_markers.size()==3,"Three real perimeter preview actors")
 		ck(JSON.stringify([s.production.snapshot(),s.construction.snapshot()]).sha256_text()==initial,"Navigation and route preview read-only")
 		if OS.get_environment("ROUTE_CAPTURE")!="":

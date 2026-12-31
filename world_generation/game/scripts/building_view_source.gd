@@ -21,6 +21,8 @@ const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
 const PortableCatalog=preload("res://game/scripts/city_portable_shelter_catalog.gd")
+const MaterialTrade=preload("res://game/scripts/city_player_material_trade.gd")
+const NoticeBoard=preload("res://game/scripts/city_public_notice_board.gd")
 const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
@@ -83,6 +85,10 @@ func visual_catalog()->Dictionary:
 		if RawWaterCatalog.has(str(d.id)):entry["procedural_raw_water_tank"]=true
 		if str(d.id)==Winnowing.ID and owner.has_method("tile_placement_enabled") and owner.has_method("definition") and owner.tile_placement_enabled() and Winnowing.matches(owner.definition(Winnowing.ID)):
 			entry["pack_file"]=Winnowing.PACK;entry["mesh_roles"]=Winnowing.ROLES.duplicate(true);entry["state_mesh_proxy"]=true;entry["authored_winnowing_yard"]=true
+		elif str(d.id)==MaterialTrade.ID and owner.has_method("tile_placement_enabled") and owner.has_method("definition") and owner.tile_placement_enabled() and MaterialTrade.matches(owner.definition(MaterialTrade.ID)):
+			entry["pack_file"]=MaterialTrade.PACK;entry["mesh_roles"]=MaterialTrade.ROLES.duplicate(true);entry["state_mesh_proxy"]=true;entry["authored_material_trade"]=true
+		elif str(d.id)==NoticeBoard.ID and owner.has_method("tile_placement_enabled") and owner.has_method("definition") and owner.tile_placement_enabled() and NoticeBoard.matches(owner.definition(NoticeBoard.ID)):
+			entry["pack_file"]=NoticeBoard.PACK;entry["mesh_roles"]=NoticeBoard.ROLES.duplicate(true);entry["state_mesh_proxy"]=true;entry["authored_notice_board"]=true
 		elif str(d.id)==StorageBuildings.CELLAR and owner.has_method("tile_placement_enabled") and owner.has_method("definition") and owner.tile_placement_enabled() and StorageBuildings.cellar_matches(owner.definition(StorageBuildings.CELLAR)):
 			entry["pack_file"]=StorageBuildings.PACK;entry["mesh_roles"]=StorageBuildings.CELLAR_ROLES.duplicate(true);entry["state_mesh_proxy"]=true;entry["authored_root_cellar"]=true
 		elif d.has("exterior_style"):entry["procedural_exterior"]=true

@@ -52,7 +52,7 @@ func _day(owner,haul,careers,money,registry,budget:int=64,block_all:bool=false)-
 	var result:Dictionary=haul.advance_day(d,workers)
 	if not result.ok:check(false,"Actual regional day "+str(result));return false
 	check(careers.advance_day(d,registry,null,null,null,haul).ok,"Actual named transport/assembly career proof")
-	check(money.advance_day(d,registry,careers).ok and money.audit().valid,"Exact actual wage/tax/treasury and cargo fee conservation")
+	check(money.advance_day(d,registry,careers).ok and money.audit().valid,"Exact actual trade-only currency and historical balance conservation")
 	registry.day=d
 	return true
 
@@ -105,6 +105,44 @@ func _peer(owner,stock,haul,careers,money,registry)->Dictionary:
 	if not m.restore(_json(money.snapshot()),reg.day,reg,c,null,null,h):check(false,"Exact regional freight money schema restore");return {}
 	_same(_state(o,p,h,c,m),_state(owner,stock,haul,careers,money),"Full stock/building/haul/careers/money semantic numeric state round trip")
 	return {"owner":o,"stock":p,"haul":h,"careers":c,"money":m,"registry":reg}
+
+# Authentic component fixture emitted by the preceding actual freight test
+# writer at commit 6fe72ff after paying the original two tolls. Preserve the
+# old receipts and balance rather than synthesizing an old fee/tax ledger.
+func _historical_paid_fixture()->void:
+	const PATH:="res://tests/fixtures/regional_paid_pre_trade.json"
+	check(FileAccess.get_sha256(PATH)=="3b2c17be06bdda60b7a8b9f61bf8849995d15d83966eb9123cc3cb73a55765f8","Authentic old actual writer fixture checksum")
+	var fixture:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(PATH))
+	var d:Dictionary=fixture.state
+	var p=Production.new(catalog)
+	check(p.restore(d.production),"Restore genuine old stock and reservations")
+	var o=make(real_world,p,0,16)
+	check(o.restore(d.construction),"Restore genuine old regional construction")
+	var h=Haul.new(real_world,p,o,o._basket_storage)
+	var reg:=Registry.new();reg.people.assign(fixture.registry_people);reg.day=int(fixture.registry_day)
+	check(h.restore(d.haul,reg.day),"Restore genuine paid queued cargo and returned spoilage")
+	var c=Careers.new(real_world,o)
+	check(c.restore(d.careers,reg.day,reg,null,null,null,p,null,{},null,h),"Restore actual former paid voluntary shifts")
+	var m=Money.new(real_world,o)
+	var migrated:bool=m.restore(d.money,reg.day,reg,c,null,null,h)
+	check(migrated,"Actual former paid/taxed schema migrates without fabricating balances")
+	if not migrated:return
+	var a:Dictionary=m.audit()
+	check(a.valid and a.freight_fees==2 and a.freight_spent==4 and a.tax_collected==6 and a.public_balance==2 and a.treasury==11818 and a.private_total==180 and a.total==12000 and m.tax_rate==0,"Exact paid history conserved; current tax policy retired")
+	check(m.snapshot().schema==Money.TRADE_ONLY_SCHEMA and _first_difference(m.snapshot().regional_freight,d.money.regional_freight).is_empty(),"Old paid receipt identities/quantities remain exact in new schema")
+	var bad:Dictionary=_json(m.snapshot());bad.regional_freight.fees.erase("HAUL-00000004")
+	check(not m.restore(bad,reg.day,reg,c,null,null,h),"Missing actual historical fee proof rejected")
+	bad=_json(m.snapshot());bad.regional_freight.fees["HAUL-00000004"].amount=1
+	check(not m.restore(bad,reg.day,reg,c,null,null,h),"Forged actual historical fee quantity rejected")
+	check(not m.restore(_json(m.snapshot()),reg.day,reg,c),"Historical fees cannot be proven without the actual haul owner")
+	var old_currency:Dictionary=m.audit()
+	for i in 12:
+		if h.jobs["HAUL-00000004"].status=="delivered":break
+		if not _day(o,h,c,m,reg,128):return
+	check(h.jobs["HAUL-00000004"].status=="delivered" and p.audit().valid,"Former genuinely paid pending cargo completes under the new rules without changing its identity")
+	check(m.audit().valid and m.audit().freight_spent==old_currency.freight_spent and m.audit().tax_collected==old_currency.tax_collected and m.public_balance==old_currency.public_balance,"No new fees or taxes while continuing genuine former paid work")
+	var peer:=_peer(o,p,h,c,m,reg)
+	check(not peer.is_empty(),"Migrated old paid route and retained historical currency round trip")
 
 func _select(picker:OptionButton,id:String)->bool:
 	for i in picker.item_count:
@@ -197,21 +235,21 @@ func run()->void:
 	check(delivered.regional.loss_units==0 and stock.reservation(delivered.delivery_receipt).requirements=={"oak_branch":24} and haul.vehicles[carriers[1]].location==destination_id,"Durable cargo delivered intact, carrier stays at real receiving depot")
 	check(stock.audit().valid and stock.inventory_snapshot()==all_before,"Reserved and consumed goods conserve exact single ledger")
 	check(not haul.request(source_id,destination_id,wood,carriers[1],src.lat,src.lon,owner.current_day(),3,money).ok,"Carrier cannot teleport to previous origin")
-	# Actual money authority starts after old barter jobs; persisted cutoff
-	# prevents new currency charges from retroactively applying to them.
+	# Actual money authority starts after old barter jobs; internal freight
+	# remains free of OriginCoin regardless of the currency stage.
 	day=owner.current_day()
-	check(money.sync_currency(["research.currency_cloth"],registry,day,haul) and money.set_tax_rate(100,day),"One finite OriginCoin issuance and actual income-tax policy")
-	check(money.snapshot().schema==Money.FREIGHT_SCHEMA and money.snapshot().regional_freight.activation_serial==2,"Historical barter job serial cutoff retained")
+	check(money.sync_currency(["research.currency_cloth"],registry,day,haul) and not money.set_tax_rate(100,day),"One finite OriginCoin issuance and retired tax command rejected")
+	check(money.snapshot().schema==Money.TRADE_ONLY_SCHEMA and money.snapshot().regional_freight.activation_serial==2,"Historical barter job serial cutoff retained")
 	q=haul.haul_quote(source_id,destination_id,nuts,carriers[2],src.lat,src.lon,day,money)
-	check(not q.ok and str(q.reason).contains("OriginCoin"),"No free freight after currency with empty public tax budget")
+	check(q.ok and q.regional.fee_amount==0 and money.public_balance==0,"Internal freight remains available after currency with empty player balance")
 	var fourth:=_carrier(owner,stock,haul,4)
 	for i in 2:
 		if not _day(owner,haul,careers,money,registry):quit(1);return
-	check(haul.vehicles[fourth].status=="ready" and money.public_balance>=3,"Real assembly wages and tax contributions fund freight")
+	check(haul.vehicles[fourth].status=="ready" and money.public_balance==0 and money.audit().tax_collected==0,"Real material and worker assembly without invented tax income")
 	day=owner.current_day()
 	var funds:int=money.public_balance;var treasury:int=money.treasury
 	q=haul.haul_quote(source_id,destination_id,nuts,carriers[2],src.lat,src.lon,day,money)
-	check(q.ok and int(q.regional.fee_amount)==2,"Actual distance-based 2 OriginCoin freight toll")
+	check(q.ok and int(q.regional.fee_amount)==0,"Actual distance-based route has no internal OriginCoin toll")
 	if not q.ok:printerr(q);quit(1);return
 	# Exercise actual existing touch panel selecting remote endpoint and
 	# dispatching through the authoritative quote+command callback.
@@ -221,33 +259,36 @@ func run()->void:
 	panel._review_carrier()
 	check(_select(panel.lot_picker,nuts) and _select(panel.destination_picker,destination_id),"Touch panel selects actual remote depot and reserved cargo")
 	panel._review_request()
-	check(not panel.request_button.disabled and panel.route_details.text.contains("Regional caravan") and panel.route_details.text.contains("Freight toll: 2 OriginCoin"),"Actual touch quote exposes distance, delay, spoilage and real toll")
+	check(not panel.request_button.disabled and panel.route_details.text.contains("Regional caravan") and panel.route_details.text.contains("No internal OriginCoin toll"),"Actual touch quote exposes distance, delay, spoilage and no currency toll")
 	panel._request()
-	check(haul.jobs.has("HAUL-00000003") and money.public_balance==funds-2 and money.treasury==treasury+2 and money.audit().valid,"Panel accepted real job and transfers fee once between existing public and communal balances")
-	check(haul.request(source_id,destination_id,nuts,carriers[2],src.lat,src.lon,day,3,money).replayed and money.public_balance==funds-2,"Exact repeated regional request cannot debit a second fee")
-	check(haul.cancel("HAUL-00000003",src.lat,src.lon,day).ok and money.public_balance==funds-2 and not owner._basket_storage.haul_lot(source_id,nuts).is_empty(),"Undispatched cancellation unlocks same cargo; disclosed scheduling fee remains paid")
-	check(haul.regional_report(day).any(func(r):return r.id=="HAUL-00000003" and not r.dispatched and r.fee==2),"Queued cancellation journal preserves actual fee and non-dispatched outcome")
+	check(haul.jobs.has("HAUL-00000003") and money.public_balance==funds and money.treasury==treasury and money.audit().valid,"Panel accepts real job without transferring any currency")
+	check(haul.request(source_id,destination_id,nuts,carriers[2],src.lat,src.lon,day,3,money).replayed and money.public_balance==funds,"Exact repeated regional request neither duplicates cargo nor debits currency")
+	check(haul.cancel("HAUL-00000003",src.lat,src.lon,day).ok and money.public_balance==funds and not owner._basket_storage.haul_lot(source_id,nuts).is_empty(),"Undispatched cancellation unlocks same cargo with no currency cost")
+	check(haul.regional_report(day).any(func(r):return r.id=="HAUL-00000003" and not r.dispatched and r.fee==0),"Queued cancellation journal preserves exact zero fee and non-dispatched outcome")
 	panel.queue_free()
 	var fourth_request:Dictionary=haul.request(source_id,destination_id,nuts,carriers[2],src.lat,src.lon,day,4,money)
-	check(fourth_request.ok and money.audit().freight_spent==4,"Second actual paid route has its own receipt")
+	check(fourth_request.ok and money.audit().freight_spent==0 and money.audit().freight_fees==0,"Second actual route reserves real cargo, never charges a fee")
 	if not fourth_request.ok:printerr(fourth_request);quit(1);return
 	var roundtrip:=_peer(owner,stock,haul,careers,money,registry)
 	if roundtrip.is_empty():quit(1);return
-	var money_bad:Dictionary=_json(money.snapshot());money_bad.regional_freight.fees.erase("HAUL-00000004")
-	check(not roundtrip.money.restore(money_bad,registry.day,roundtrip.registry,roundtrip.careers,null,null,roundtrip.haul),"Missing actual fee proof rejected")
-	money_bad=_json(money.snapshot());money_bad.regional_freight.fees["HAUL-00000004"].amount=1
-	check(not roundtrip.money.restore(money_bad,registry.day,roundtrip.registry,roundtrip.careers,null,null,roundtrip.haul),"Forged fee quantity rejected against actual route")
-	check(not roundtrip.money.restore(_json(money.snapshot()),registry.day,roundtrip.registry,roundtrip.careers),"Cannot restore fee ledger without matching haul owner")
+	var money_bad:Dictionary=_json(money.snapshot());money_bad.regional_freight.fees["HAUL-00000004"]={"day":day,"amount":2}
+	check(not roundtrip.money.restore(money_bad,registry.day,roundtrip.registry,roundtrip.careers,null,null,roundtrip.haul),"Fabricated current freight fee proof is rejected")
+	var wrong_route:Dictionary=_json(haul.snapshot());wrong_route.jobs["HAUL-00000004"].regional.fee_amount=2
+	check(roundtrip.haul.restore(wrong_route,day),"Historical route reader accepts old distance-consistent fee shape")
+	check(not roundtrip.money.restore(_json(money.snapshot()),registry.day,roundtrip.registry,roundtrip.careers,null,null,roundtrip.haul),"Trade-only currency rejects positive fee after retirement serial")
+	check(roundtrip.haul.restore(_json(haul.snapshot()),day),"Restore actual no-fee cargo after tamper probe")
+	check(not roundtrip.money.restore(_json(money.snapshot()),registry.day,roundtrip.registry,roundtrip.careers),"Cannot prove historical cutoff without matching haul owner")
 	var steps:=0
 	while haul.jobs[fourth_request.job.id].status!="delivered" and steps<60:
 		if not _day(owner,haul,careers,money,registry,7) or not _day(roundtrip.owner,roundtrip.haul,roundtrip.careers,roundtrip.money,roundtrip.registry,128):quit(1);return
 		steps+=1
-	check(haul.jobs[fourth_request.job.id].status=="delivered" and money.audit().valid and stock.audit().valid,"Actual paid interregional journey completes with both conserved ledgers")
-	_same(_state(owner,stock,haul,careers,money),_state(roundtrip.owner,roundtrip.stock,roundtrip.haul,roundtrip.careers,roundtrip.money),"Exact paid route deterministic save/resume including taxes and spoilage")
+	check(haul.jobs[fourth_request.job.id].status=="delivered" and money.audit().valid and stock.audit().valid,"Actual internal interregional journey completes with both conserved ledgers")
+	_same(_state(owner,stock,haul,careers,money),_state(roundtrip.owner,roundtrip.stock,roundtrip.haul,roundtrip.careers,roundtrip.money),"Exact no-fee route deterministic save/resume and spoilage")
 	var saved:=_peer(owner,stock,haul,careers,money,registry)
 	check(not saved.is_empty(),"Completed regional history restores as exact verified state")
 	if not saved.is_empty():
 		corrupt=_json(haul.snapshot());corrupt.jobs[first.job.id].regional.loss_units=0
 		check(not saved.haul.restore(corrupt,owner.current_day()),"Cannot hide consumed regional spoilage with a forged cargo history")
-	print("CITY_REGIONAL_HAUL_EVIDENCE ",JSON.stringify({"terrain_seed":SEED,"source_region":geometry.source_region,"destination_region":geometry.destination_region,"distance_m":geometry.distance_m,"route_roughness_permille":geometry.roughness_permille,"initial_cargo":24,"returned_food_lost":lost,"delivered_wood":24,"paid_freight":money.audit().freight_spent,"money_total":money.audit().total,"jobs":haul.jobs.size(),"authoritative_cargo_sha256":JSON.stringify(_json({"production":stock.snapshot(),"haul":haul.snapshot(),"careers":careers.snapshot(),"money":money.snapshot()}),"",true,true).sha256_text(),"return_dispatch_day":returned.dispatch_day,"return_settlement_day":returned.resolved_day,"delivery_dispatch_day":delivered.dispatch_day,"delivery_settlement_day":delivered.resolved_day,"paid_dispatch_day":haul.jobs[fourth_request.job.id].dispatch_day,"paid_settlement_day":haul.jobs[fourth_request.job.id].resolved_day,"money_audit":money.audit(),"elapsed_ms":Time.get_ticks_msec()-started}))
+	_historical_paid_fixture()
+	print("CITY_REGIONAL_HAUL_EVIDENCE ",JSON.stringify({"terrain_seed":SEED,"source_region":geometry.source_region,"destination_region":geometry.destination_region,"distance_m":geometry.distance_m,"route_roughness_permille":geometry.roughness_permille,"initial_cargo":24,"returned_food_lost":lost,"delivered_wood":24,"paid_freight":money.audit().freight_spent,"money_total":money.audit().total,"jobs":haul.jobs.size(),"authoritative_cargo_sha256":JSON.stringify(_json({"production":stock.snapshot(),"haul":haul.snapshot(),"careers":careers.snapshot(),"money":money.snapshot()}),"",true,true).sha256_text(),"return_dispatch_day":returned.dispatch_day,"return_settlement_day":returned.resolved_day,"delivery_dispatch_day":delivered.dispatch_day,"delivery_settlement_day":delivered.resolved_day,"final_dispatch_day":haul.jobs[fourth_request.job.id].dispatch_day,"final_settlement_day":haul.jobs[fourth_request.job.id].resolved_day,"money_audit":money.audit(),"elapsed_ms":Time.get_ticks_msec()-started}))
 	print("CITY_REGIONAL_HAUL_QA checks=",tested," failures=",failed);quit(1 if failed else 0)

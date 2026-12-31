@@ -13,6 +13,7 @@ const MAX_ACTIVE:=2048
 const MAX_WORK:=10000
 var catalog:OriginFallProductionCatalog
 var _inventory:Dictionary={}
+var _trade_inflight:Dictionary={}
 var _external:Dictionary={}
 var _reservations:Dictionary={}
 # Derived presentation totals only. Exact typed receipts stay authoritative.
@@ -41,7 +42,7 @@ func _fail(msg:String)->bool:
 	last_error=msg;return false
 func _ready()->bool:
 	last_error=""
-	return catalog.valid and not _pending
+	return catalog.valid and not _pending and _trade_inflight.is_empty()
 func _id_ok(id:String)->bool:
 	return not id.is_empty() and id.length()<=160
 func _whole(x:Variant,lo:int,hi:int)->bool:
@@ -81,6 +82,7 @@ func reservation(id:String)->Dictionary:return _reservations.get(id,{}).duplicat
 func job(id:String)->Dictionary:return _jobs.get(id,{}).duplicate(true)
 func active_jobs()->Array[String]:return _active.duplicate()
 func is_tick_pending()->bool:return _pending
+func trade_inflight()->bool:return not _trade_inflight.is_empty()
 func has_new_job_capacity()->bool:
 	return not _pending and _jobs.size()<MAX_JOBS and _active.size()<MAX_ACTIVE and _external.size()+_reservations.size()<MAX_RECEIPTS
 
@@ -108,7 +110,7 @@ func credit_external(id:String,quantity:int,receipt_id:String)->bool:
 	# Internal trust boundary: caller already owned/debited finite upstream stock.
 	# UI never invents receipt IDs to acquire materials.
 	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
-	if receipt_id.begins_with("production:") or not _receipt_identity_available(receipt_id):return _fail("Duplicate or invalid external receipt")
+	if receipt_id.begins_with("production:") or receipt_id.begins_with("trade:") or not _receipt_identity_available(receipt_id):return _fail("Duplicate or invalid external receipt")
 	if not _receipt_capacity_available():return _fail("Production receipt limit reached; existing stock history must be preserved")
 	if not catalog.has_resource(id) or quantity<=0 or quantity>MAX_STOCK:return _fail("Unknown resource or invalid stock units")
 	var req:Dictionary={};req[id]=quantity
@@ -220,9 +222,45 @@ func commit_livestock_day(supplies:Dictionary,products:Dictionary)->bool:
 	for receipt in products:_external[receipt]={"resource":str(products[receipt].resource),"quantity":int(products[receipt].quantity),"hour":clock}
 	return true
 
+## Typed exact player trade stock transaction. The external merchant
+## owner has already validated its separate finite lot and coin transfer.
+## Only the new in-flight row may unwind before the coordinator returns.
+func can_trade_material(kind:String,resource:String,units:int,serial:int,day:int,site:String)->bool:
+	if not _ready() or not _trade_inflight.is_empty() or kind not in ["sale","buy"] or units<1 or units>24 or serial<1 or serial>4096 or day<0 or day>40000000 or clock!=day*24 or not catalog.has_resource(resource):return false
+	var n:=site.trim_prefix("BUILD-")
+	if not site.begins_with("BUILD-") or n.length()!=8 or not n.is_valid_int() or int(n)<1 or site!="BUILD-%08d"%int(n):return false
+	var id:="trade:%s:%08d:%s"%[kind,serial,site]
+	if not _receipt_available(id) or not _receipt_identity_available("trade:%s:%08d:%s"%["buy" if kind=="sale" else "sale",serial,site]):return false
+	return available(resource)>=units if kind=="sale" else available(resource)<=MAX_STOCK-units
+
+func begin_trade_material(kind:String,resource:String,units:int,serial:int,day:int,site:String)->bool:
+	if not can_trade_material(kind,resource,units,serial,day,site):return false
+	var id:="trade:%s:%08d:%s"%[kind,serial,site];var req:Dictionary={};req[resource]=units
+	if kind=="sale":
+		_subtract(req)
+		# Sold goods leave the player ledger. A settled consumed receipt
+		# is not a held reservation and must never inflate the hold index.
+		_reservations[id]={"status":"consumed","requirements":req,"hour":clock}
+	else:
+		_add(req);_external[id]={"resource":resource,"quantity":units,"hour":clock}
+	_trade_inflight={"id":id,"serial":serial,"kind":kind,"resource":resource,"units":units,"hour":clock}
+	return true
+
+func finish_trade_material(serial:int,accepted:bool)->bool:
+	if _trade_inflight.is_empty() or int(_trade_inflight.serial)!=serial or int(_trade_inflight.hour)!=clock:return false
+	if not accepted:
+		var row:Dictionary=_trade_inflight;var req:Dictionary={};req[row.resource]=int(row.units)
+		if row.kind=="sale":
+			if _reservations.get(row.id,{})!={"status":"consumed","requirements":req,"hour":clock} or not _credit_fits(req):return false
+			_add(req);_reservations.erase(row.id)
+		else:
+			if _external.get(row.id,{})!={"resource":str(row.resource),"quantity":int(row.units),"hour":clock} or available(str(row.resource))<int(row.units):return false
+			_subtract(req);_external.erase(row.id)
+	_trade_inflight={};return true
+
 func reserve_inputs(requirements:Dictionary,receipt_id:String)->bool:
 	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
-	if receipt_id.begins_with("production:") or receipt_id.begins_with("market-release:"):return _fail("Private production receipt namespace")
+	if receipt_id.begins_with("production:") or receipt_id.begins_with("market-release:") or receipt_id.begins_with("trade:"):return _fail("Private production receipt namespace")
 	return _reserve(requirements,receipt_id)
 
 func _reserve(requirements:Dictionary,receipt_id:String)->bool:
@@ -238,7 +276,7 @@ func _reserve(requirements:Dictionary,receipt_id:String)->bool:
 
 func consume_reservation(receipt_id:String)->bool:
 	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
-	if receipt_id.begins_with("production:") or receipt_id.begins_with("market-release:"):return _fail("Private production receipt")
+	if receipt_id.begins_with("production:") or receipt_id.begins_with("market-release:") or receipt_id.begins_with("trade:"):return _fail("Private production receipt")
 	return _consume(receipt_id)
 func _consume(receipt_id:String)->bool:
 	if not _reservations.has(receipt_id) or _reservations[receipt_id].status!="reserved":return _fail("Reservation unavailable")
@@ -247,7 +285,7 @@ func _consume(receipt_id:String)->bool:
 
 func release_reservation(receipt_id:String)->bool:
 	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
-	if receipt_id.begins_with("production:") or receipt_id.begins_with("market-release:"):return _fail("Private production receipt")
+	if receipt_id.begins_with("production:") or receipt_id.begins_with("market-release:") or receipt_id.begins_with("trade:"):return _fail("Private production receipt")
 	return _release(receipt_id)
 func _release(receipt_id:String)->bool:
 	if not _reservations.has(receipt_id) or _reservations[receipt_id].status!="reserved":return _fail("Reservation unavailable")
@@ -394,6 +432,7 @@ func _work(id:String,at:int)->void:
 	_active.erase(id);_station_locks.erase(j.station_instance)
 
 func advance_budget(target_tick:int,budget:int)->Dictionary:
+	if not _trade_inflight.is_empty():return {"clock":clock,"work":0,"complete":false}
 	if target_tick<clock or target_tick>1000000000 or (_pending and target_tick==clock) or budget<=0:return {"clock":clock,"work":0,"complete":target_tick==clock and not _pending}
 	var work:=0;var cap:=mini(budget,MAX_WORK)
 	while work<cap and (clock<target_tick or _pending):
@@ -427,6 +466,7 @@ func station_busy(instance_id:String)->bool:return _station_locks.has(instance_i
 func reservations_snapshot()->Dictionary:return _reservations.duplicate(true)
 
 func snapshot()->Dictionary:
+	if not _trade_inflight.is_empty():return {}
 	return {"schema":SCHEMA,"api":API_VERSION,"catalog_digest":catalog.digest,"clock_unit":"game_hour","clock":clock,"inventory":_inventory.duplicate(true),"external":_external.duplicate(true),"reservations":_reservations.duplicate(true),"jobs":_jobs.duplicate(true),"pending":_pending,"pending_ids":_pending_ids.duplicate(),"cursor":_cursor}
 
 func _sum_into(total:Dictionary,req:Dictionary,sign_value:int)->void:
@@ -454,6 +494,7 @@ func audit()->Dictionary:
 	return {"valid":_without_zero(expected)==_inventory and reserved==_reserved_units,"expected":_without_zero(expected),"reserved":reserved,"completed_jobs":completed_count,"recipe_stock_loss_units":loss,"unit":"abstract_stock_unit"}
 
 func restore(s:Dictionary)->bool:
+	if not _trade_inflight.is_empty():return _fail("Unfinished trade transaction")
 	last_error=""
 	if not catalog.valid or s.get("schema")!=SCHEMA or s.get("api")!=API_VERSION or (not s.get("catalog_digest") is String or not catalog.accepts_save_digest(s.catalog_digest)) or s.get("clock_unit")!="game_hour":return _fail("Incompatible production save contract or catalog")
 	if not _whole(s.get("clock"),0,1000000000) or typeof(s.get("pending"))!=TYPE_BOOL:return _fail("Invalid clock")
@@ -534,7 +575,7 @@ func restore(s:Dictionary)->bool:
 		for k in ["workers","elapsed_hours","labor_done","started_at","completed_at"]:_jobs[id][k]=int(_jobs[id][k])
 		_index_workshop_job(str(id))
 	_active=active;_station_locks=locks;clock=int(s.clock);_pending=bool(s.pending);_pending_ids.assign(pending_list);_cursor=int(s.cursor)
-	_named_workday=-1;_named_worker_caps={}
+	_named_workday=-1;_named_worker_caps={};_trade_inflight={}
 	_economy_revision+=1
 	return true
 
@@ -634,7 +675,7 @@ func jobs_snapshot()->Dictionary:return _jobs.duplicate(true)
 
 
 func can_credit_external(id:String,quantity:int,receipt_id:String)->bool:
-	if not catalog.valid or _pending or receipt_id.begins_with("production:") or not _receipt_available(receipt_id):return false
+	if not catalog.valid or _pending or receipt_id.begins_with("production:") or receipt_id.begins_with("trade:") or not _receipt_available(receipt_id):return false
 	return catalog.has_resource(id) and quantity>0 and quantity<=MAX_STOCK and available(id)<=MAX_STOCK-quantity
 
 

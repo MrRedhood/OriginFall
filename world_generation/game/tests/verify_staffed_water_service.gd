@@ -76,6 +76,11 @@ func run()->void:
 	day+=1;check(_day(owner,service,day),"Actual rainfall advance")
 	var opening:int=service.basins[id].remaining
 	check(opening>10 and opening<=16,"Rain collected from actual daily weather fixture")
+	var pre_access:Dictionary=service.snapshot();var pre_inventory:Dictionary=p.snapshot();var pre_error:String=service.last_error
+	var ready:Dictionary=service.manual_collection_quote(id,0,0,day)
+	check(ready.ok and ready.collect_units==10 and service.view(id,0,0,day).reach_m==Water.REACH_M,"Actual next manual collection quote capped at ten units and real reach")
+	check(not service.manual_collection_quote(id,0,161.0/w.radius,day).ok and not service.manual_collection_quote(id,0,0,day-1).ok,"Outside actual manual reach and stale day denied")
+	check(service.snapshot()==pre_access and p.snapshot()==pre_inventory and service.last_error==pre_error,"Manual quote is read-only, including prior owner error")
 	check(not service.collect_for_workers(day,["PERSON-0001","PERSON-0001"],0.0,0.0,20).ok,"Duplicate worker denied")
 	var before:int=p.available("rainwater")
 	var result:=service.collect_for_workers(day,["PERSON-0001","PERSON-0002"],0.0,0.0,12)
@@ -105,10 +110,13 @@ func run()->void:
 	w.submerged=true
 	result=service.collect_for_workers(day,["PERSON-0001"],0.0,0.0,100)
 	check(result.ok and result.collected==0,"Blocked land route cannot create or teleport water")
+	check(service.manual_collection_quote(id,0,0,day).ok,"Manual local collection reach is not a staffed dry-route guarantee")
 	w.submerged=false;w.freezing=true
 	day+=1;check(_day(owner,service,day),"Advance freezing weather")
 	result=service.collect_for_workers(day,["PERSON-0001"],0.0,0.0,100)
 	check(result.ok and result.collected==0,"Frozen water cannot be collected")
+	var frozen_access:Dictionary=service.view(id,0,0,day)
+	check(frozen_access.remaining>0 and not frozen_access.ready and frozen_access.collect_units==0 and str(frozen_access.reason).contains("frozen"),"Frozen physical stock is unavailable for manual collection")
 	w.freezing=false;w.rainfall=0.0
 	day+=1;check(_day(owner,service,day),"Advance dry existing stock")
 	result=service.collect_for_workers(day,["PERSON-0001"],0.0,0.0,10)

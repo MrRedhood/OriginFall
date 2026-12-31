@@ -24,13 +24,13 @@ func step_named(owner,haul,careers,money,registry,blocked:Array)->Array:
 	check(result.ok,"Actual transport advances only offered labor")
 	check(careers.advance_day(d,registry,null,null,null,haul).ok,"Career consumes actual transport proof")
 	var prior:int=money.treasury
-	check(money.advance_day(d,registry,careers).ok,"Exact wage and living cost owner")
+	check(money.advance_day(d,registry,careers).ok,"Exact trade-only accounting owner")
 	check(money.audit().valid,"OriginCoin supply remains conserved")
 	var actual:Dictionary=careers.view().actual_shifts
 	check(actual.size()==result.assignments.size(),"No extra careers from unused offered workers")
 	for row in result.assignments:
 		check(actual[row.entity_id].role=="hauler" and actual[row.entity_id].station==row.station and haul.proof(row.entity_id,d)==row,"Hauler profession tied to actual work receipt")
-		check(money.profile(row.entity_id).get("last_due",0)==Money.PAY.hauler or int(money.snapshot().accounts[row.entity_id].last_due)==3,"Real haul shift earns exact due")
+		check(int(money.snapshot().accounts[row.entity_id].last_due)==0 and money.profile(row.entity_id).last_income==0,"Real haul shift has no automatic wage")
 		check(careers.last_profession(row.entity_id)=="Hauler","Actual worker gets profession label")
 	check(money.treasury<=Money.TOTAL_CREDITS and prior<=Money.TOTAL_CREDITS,"No invented wage funding")
 	registry.day=d
@@ -51,8 +51,8 @@ func run()->void:
 	registry.people.append({"entity_id":"underage-fixture","display_name":"Underage fixture","birth_day":registry.day-6*365,"joined_day":0,"death_day":-1,"alive":true,"opening_resident":false})
 	var careers:=Careers.new(world,owner);var money:=Money.new(world,owner)
 	check(careers.restore(null,registry.day,registry) and money.restore(null,registry.day,registry,careers),"Migrate prior owner without phantom professions")
-	check(money.sync_currency(["research.currency_cloth"],registry,registry.day),"Fixture paid-currency approval creates one finite ledger")
-	check(careers.snapshot().schema==3 and money.snapshot().schema==4,"Pre-haul schema layouts preserved")
+	check(money.sync_currency(["research.currency_cloth"],registry,registry.day),"Fixture currency approval creates reserved trade ledger")
+	check(careers.snapshot().schema==3 and money.snapshot().schema==Money.TRADE_ONLY_SCHEMA,"Pre-haul schema layouts preserved")
 	var legacy_money:=Money.new(world,owner);var legacy_careers:=Careers.new(world,owner)
 	check(legacy_careers.restore(JSON.parse_string(JSON.stringify(careers.snapshot())),registry.day,registry,null,null,null,null,null,{},null,haul),"Old career schema without transport history")
 	check(legacy_money.restore(JSON.parse_string(JSON.stringify(money.snapshot())),registry.day,registry,legacy_careers),"Old money account shape restores")
@@ -72,9 +72,9 @@ func run()->void:
 	check(no_workers.is_empty() and haul.vehicles[made.vehicle.id].status=="assembling","No available workers, no shift or wage")
 	var actual:=step_named(owner,haul,careers,money,registry,[chosen])
 	check(actual.size()==1 and str(actual[0].entity_id)!=chosen and str(actual[0].action)=="assemble","Actual willing substitute assembly")
-	check(careers.snapshot().schema==4 and money.snapshot().schema==5,"Hauler-specific versioned histories activate only after real work")
+	check(careers.snapshot().schema==4 and money.snapshot().schema==Money.TRADE_ONLY_SCHEMA,"Hauler-specific versioned histories activate only after real work")
 	var worker:String=actual[0].entity_id
-	check(careers.profile(worker).work_history.hauler.days==1 and money.snapshot().accounts[worker].due.hauler==3,"Actual one paid haul day")
+	check(careers.profile(worker).work_history.hauler.days==1 and money.snapshot().accounts[worker].due.hauler==0,"Actual one named haul day, no salary")
 	var lot:=deposit(owner,stock,src,"river_gravel",12,"career-stone")
 	var job:Dictionary=haul.request(src,dst,lot,made.vehicle.id,0,0,registry.day,1)
 	check(job.ok,"Actual finite source lot queued for carrier")
@@ -85,7 +85,7 @@ func run()->void:
 	var career_save:Dictionary=JSON.parse_string(JSON.stringify(careers.snapshot()))
 	var money_save:Dictionary=JSON.parse_string(JSON.stringify(money.snapshot()))
 	check(c2.restore(career_save,registry.day,registry,null,null,null,peer[1],null,{},null,peer[2]),"Historical haul worker evidence cross-validates career save")
-	check(m2.restore(money_save,registry.day,registry,c2),"Historical actual hauler wages restore")
+	check(m2.restore(money_save,registry.day,registry,c2),"Actual career and trade-only money restore")
 	check(JSON.stringify(c2.snapshot())==JSON.stringify(careers.snapshot()) and JSON.stringify(m2.snapshot())==JSON.stringify(money.snapshot()),"Exact role and money replay")
 	var forged:Dictionary=career_save.duplicate(true)
 	forged.records.erase(worker)

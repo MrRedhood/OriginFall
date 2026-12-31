@@ -35,6 +35,7 @@ const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
 const PublicSafety=preload("res://game/scripts/city_public_safety.gd")
+const MaterialTrade=preload("res://game/scripts/city_player_material_trade.gd")
 const CityMoney=preload("res://game/scripts/city_citizen_money.gd")
 const Careers=preload("res://game/scripts/city_citizen_careers.gd")
 const Civic=preload("res://game/scripts/city_civic_services.gd")
@@ -88,6 +89,7 @@ var haul
 var lighting
 var careers
 var money
+var player_trade
 var workday:=-1
 var workday_preused:=0
 var workday_hunt_used:=0
@@ -125,6 +127,7 @@ func ledger_capacity_report()->Dictionary:
 	if surface_worksites!=null:owners["surface_work_history"]=_ledger_headroom(surface_worksites._history.size(),SurfaceWorksites.MAX_HISTORY)
 	if hygiene!=null:owners["hygiene_history"]=_ledger_headroom(hygiene._history.size(),Hygiene.MAX_HISTORY)
 	if lighting!=null:owners["lighting_receipts"]=_ledger_headroom(lighting._receipts.size(),OutdoorLighting.MAX_RECEIPTS)
+	if money!=null:owners["trade_receipts"]=_ledger_headroom(money._trade_receipts.size(),CityMoney.MAX_TRADES)
 	if starter_distribution!=null:owners["starter_market_history"]=_ledger_headroom(starter_distribution._history.size(),StarterDistribution.MAX_HISTORY)
 	if survival!=null:
 		owners["thermal_fuel_history"]=_ledger_headroom(survival.thermal._fuel_count,survival.thermal.MAX_FUEL_HISTORY)
@@ -172,6 +175,7 @@ func found_camp(lat:float,lon:float)->bool:
 		careers=Careers.new(world,construction)
 		money=CityMoney.new(world,construction)
 		if not money.initialize(survival):return false
+		player_trade=MaterialTrade.new(world,production,construction,money)
 	_refresh_age()
 	return true
 
@@ -236,7 +240,7 @@ func configure(w,catalog_override=null)->bool:
 	lighting=null
 	raw_tanks=null
 	careers=null
-	money=null
+	money=null;player_trade=null
 	workday=-1;workday_preused=0;workday_hunt_used=0
 	wildlife_observations=WildlifeObservations.new()
 	district=null
@@ -578,7 +582,7 @@ func _research_day(day:int)->void:
 		var finances:Dictionary=money.advance_day(day,survival,careers,safety)
 		if not finances.ok:last_error=str(finances.reason);return
 	if survival!=null and not survival.synchronized(day):
-		var tax:int=int(money.purchase_state().get("tax_rate",0)) if money!=null and money.purchase_state().get("active",false) else 0
+		var tax:int=0
 		var benefits:Dictionary=civic.benefits() if civic!=null else {}
 		if hygiene!=null:
 			for person in hygiene.benefits():benefits[person]=hygiene.benefits()[person]
@@ -1224,7 +1228,7 @@ func blueprint_quote(request:Variant,day:int)->Dictionary:
 ## can be reviewed, then re-evaluate it again on confirmation. The UI token
 ## contains the exact quote (including relevant stock, price, day and ID).
 func density_redevelopment_quote(id:String,day:int)->Dictionary:
-	if not synchronized(day) or extinct() or camp==null or survival==null or research==null or money==null or not money.active() or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for the completed independent city day and research OriginCoin first."}
+	if not synchronized(day) or extinct() or camp==null or survival==null or research==null or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for the completed independent city day."}
 	var target_id:String=construction.density_redevelopment_target(str(construction.get_instance(id).get("definition_id","")))
 	if target_id.is_empty():return {"ok":false,"reason":"No supported density redevelopment for this exact home."}
 	var lock:String=research.locked_building(target_id)
@@ -1234,9 +1238,7 @@ func density_redevelopment_quote(id:String,day:int)->Dictionary:
 	var row:Dictionary=q.candidate
 	var definition:Dictionary=construction.placement_definition(target_id)
 	if cultivation!=null and not cultivation.obstruction(float(row.lat),float(row.lon),construction._radius(definition),day).is_empty():return {"ok":false,"reason":"Active cultivation overlaps the replacement footprint."}
-	var price:=CityMoney.building_price(definition)
-	if price<=0 or not money.can_purchase_prospective(row,price,day):return {"ok":false,"reason":"Insufficient OriginCoin or purchase history capacity. Required: %d."%price}
-	q["origincoin_price"]=price;q["origincoin_available"]=money.purchase_state().public_balance
+	q["origincoin_price"]=0;q["origincoin_available"]=0
 	q["token"]=JSON.stringify(q,"",true,true).sha256_text()
 	return q
 
@@ -1291,13 +1293,29 @@ func storage_logistics_view(actor_lat:float,actor_lon:float,day:int,cursor:Strin
 	view["cargo"]=cargo
 	return view
 
+func material_trade_view(instance_id:String,actor_lat:float,actor_lon:float,day:int)->Dictionary:
+	if player_trade==null or not ready or not synchronized(day) or extinct() or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for the active completed local city day."}
+	return player_trade.view(instance_id,actor_lat,actor_lon,day,current_techs())
+
+func material_trade_quote(instance_id:String,kind:String,resource:String,units:Variant,actor_lat:float,actor_lon:float,day:int)->Dictionary:
+	if player_trade==null or not ready or not synchronized(day) or extinct() or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for the active completed local city day."}
+	return player_trade.quote(instance_id,kind,resource,units,actor_lat,actor_lon,day,current_techs())
+
+func command_material_trade(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)->Dictionary:
+	if player_trade==null or not ready or not synchronized(day) or extinct() or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for the active completed local city day."}
+	return player_trade.commit(raw,actor_lat,actor_lon,day,current_techs())
+
+func notice_board_view(instance_id:String,actor_lat:float,actor_lon:float,day:int,journal)->Dictionary:
+	if _site_read_guard.is_valid() and not bool(_site_read_guard.call()):return {"ok":false,"reason":"Wait for the local city boundary."}
+	return preload("res://game/scripts/city_public_notice_board.gd").read(self,instance_id,actor_lat,actor_lon,day,journal)
+
 func haul_view(actor_lat:float,actor_lon:float,day:int)->Dictionary:
 	if haul==null or not synchronized(day) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for an active settled city."}
 	if Haul.Regional.enabled(world):
 		return {"ok":true,"haul":haul.view(day),"endpoints":haul.endpoint_views(actor_lat,actor_lon,day)}
 	var rows:Array=[]
-	for b in construction.building_view_nearest(actor_lat,actor_lon,320.0,48,HaulCatalog.IDS):
-		if not HaulCatalog.has(str(b.definition_id)) or b.status not in ["complete","repairing"]:continue
+	for b in construction.building_view_nearest(actor_lat,actor_lon,320.0,48,HaulCatalog.IDS+Haul.Cache.LOCAL_HAUL_ADDITIONS):
+		if not Haul.Cache.haul_endpoint_supported(str(b.definition_id)) or b.status not in ["complete","repairing"]:continue
 		var row:Dictionary=construction.local_cache_view(str(b.id),actor_lat,actor_lon,day)
 		if not row.is_empty():rows.append(row)
 	return {"ok":true,"haul":haul.view(day),"endpoints":rows}
@@ -1338,8 +1356,8 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 	if not synchronized(expected_day):return {"ok":false,"reason":"Wait for the game calendar to settle"}
 	if extinct():return {"ok":false,"reason":"Settlement ended: no living citizens remain"}
 	if raw.get("api")!=1:return {"ok":false,"reason":"Unsupported command version"}
-	if raw.get("action") in ["set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage","set_livestock_protect_staples","set_livestock_preferred_keeper"]:
-		if not Tiles.enabled(world) or raw.size()!=4 or not raw.get("instance_id") is String or gathering==null or gathering.ecology==null:
+	if raw.get("action") in ["set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage","set_livestock_protect_staples","set_livestock_preferred_keeper","set_livestock_care_target"]:
+		if not Tiles.enabled(world) or raw.size()!=(5 if raw.action=="set_livestock_care_target" else 4) or not raw.get("instance_id") is String or gathering==null or gathering.ecology==null:
 			return {"ok":false,"reason":"Select an established managed pen"}
 		if _site_read_guard.is_valid() and not bool(_site_read_guard.call()):return {"ok":false,"reason":"Wait for the authoritative world boundary"}
 		var life=gathering.ecology
@@ -1347,6 +1365,10 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 			return {"ok":false,"reason":"Wait for the completed livestock day"}
 		var id:String=raw.instance_id
 		var record:Dictionary=construction.get_instance(id)
+		if raw.action=="set_livestock_care_target":
+			if life.test_mode or not raw.get("animal_id") is String or not construction.structurally_ready(id) or not life.husbandry.set_care_target(record,life.entities.get(raw.animal_id,{}),raw.get("enabled")):
+				return {"ok":false,"reason":"Select a living animal in this completed managed pen and a valid care request."}
+			return {"ok":true,"reason":"First ration priority updated for future ordinary keeper allocation. No extra stock or guaranteed recovery.","animal_id":life.husbandry.care_target(id)}
 		if raw.action=="set_livestock_preferred_keeper":
 			var keeper:Variant=raw.get("keeper_id")
 			if survival==null or not keeper is String or not construction.structurally_ready(id):
@@ -1401,8 +1423,10 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 				return {"ok":false,"reason":"Currency synchronization failed; save validation required."}
 		return result
 	if raw.get("action")=="set_origincoin_tax":
-		if money==null or not _whole(raw.get("percent"),0,100) or not money.set_tax_rate(int(raw.percent),expected_day):return {"ok":false,"reason":"Research currency first and select a valid 0–100% rate."}
-		return {"ok":true,"reason":"OriginCoin tax rate set to %d%%, effective next game day."%int(raw.percent)}
+		return {"ok":false,"reason":"Taxation is retired. OriginCoin is earned by selling actual traded goods."}
+	if raw.get("action")=="set_preventive_wash_priority":
+		if raw.size()!=3 or not raw.get("enabled") is bool or hygiene==null or not Tiles.enabled(world) or not hygiene.set_preventive_priority(raw.enabled,expected_day):return {"ok":false,"reason":"Choose a valid preventive wash priority at a completed city day."}
+		return {"ok":true,"reason":"Preventive wash priority "+("enabled" if raw.enabled else "disabled")+". Future voluntary paid washes prioritize actual sanitation exposure, not medical treatment."}
 	if raw.get("action")=="set_thermal_clothing_distribution":
 		if raw.size()!=3 or not raw.get("enabled") is bool or survival==null or not Tiles.enabled(world) or not survival.set_thermal_clothing_distribution(raw.enabled,expected_day):return {"ok":false,"reason":"Choose a valid thermal clothing distribution policy at the completed city day."}
 		return {"ok":true,"reason":"Thermal apparel distribution "+("enabled" if raw.enabled else "paused")+". Existing issued adult garments remain owned; future issues require exact available crafted stock."}
@@ -1422,7 +1446,6 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 		if _site_read_guard.is_valid() and not bool(_site_read_guard.call()):return {"ok":false,"reason":"Wait for the authoritative world boundary"}
 		return RouteStrip.submit(self,raw,expected_day)
 	var cmd:=raw.duplicate(true)
-	var purchase_price:=0
 	if cmd.get("action") in ["quota_set","quota_pause","quota_resume","quota_stop"]:
 		if quotas==null or district!=null:return {"ok":false,"reason":"Repeat rules are available only in the independent manual workshop"}
 		return quotas.command(cmd,expected_day)
@@ -1450,25 +1473,12 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 		if cultivation!=null and not def.is_empty() and typeof(lat) in [TYPE_INT,TYPE_FLOAT] and typeof(lon) in [TYPE_INT,TYPE_FLOAT]:
 			var occupied:String=cultivation.obstruction(float(lat),float(lon),construction._radius(def),expected_day)
 			if not occupied.is_empty():return {"ok":false,"reason":"Active cultivation plot "+occupied+" overlaps this construction"}
-		if money!=null and money.purchase_state().get("active",false):
-			if def.is_empty():return {"ok":false,"reason":"Invalid building blueprint."}
-			purchase_price=CityMoney.building_price(def)
-			if purchase_price<=0 or not money.can_purchase(purchase_price,expected_day):return {"ok":false,"reason":"Insufficient OriginCoin in public construction budget. Required %d."%purchase_price}
 	var result:Dictionary=construction.execute_command(cmd)
-	if purchase_price>0 and result.get("ok",false):
-		var id:String=str(result.get("instance",{}).get("id",""))
-		# No asynchronous/yielding call between the balance preflight and placement.
-		# A failed money commit cancels the newly created untouched plan; no materials were reserved.
-		if id.is_empty() or not money.purchase(id,purchase_price,expected_day):
-			if not id.is_empty():
-				var cancelled:Dictionary=construction.cancel(id)
-				if cancelled.ok:money.void_failed_purchase(id,expected_day)
-			return {"ok":false,"reason":"OriginCoin purchase rejected; plan cancelled without material consumption."}
-		result["origincoin_paid"]=purchase_price
+	if cmd.get("action")=="place" and result.get("ok",false):result["origincoin_paid"]=0
 	return result
 
 func snapshot(ecology)->Dictionary:
-	if not ensure_gathering(ecology):return {}
+	if production==null or production.trade_inflight() or not ensure_gathering(ecology):return {}
 	var data:Dictionary={"schema":SCHEMA,"world_seed":str(world.world_seed),"atlas":world.atlas_hash(),"environment":world.environment_hash(),"preview_mode":"independent_manual_workshop","ecology":ecology.snapshot(),"production":production.snapshot(),"construction":construction.snapshot(),"gathering":gathering.snapshot(),"gather_serial":gather_serial,"loose":loose.snapshot(),"loose_serial":loose_serial,"water_service":water_service.snapshot()}
 	if not area_order.is_empty():data["area_order"]=area_order.duplicate(true)
 	if not area_queue.is_empty():data["area_queue"]=area_queue.duplicate(true)
@@ -1507,6 +1517,9 @@ func snapshot(ecology)->Dictionary:
 		if lighting!=null:data["outdoor_lighting"]=lighting.snapshot()
 		if careers!=null:data["citizen_careers"]=careers.snapshot()
 		if money!=null:data["citizen_money"]=money.snapshot()
+		if player_trade!=null:
+			var trade_state:Dictionary=player_trade.snapshot()
+			if not trade_state.is_empty():data["player_material_trade"]=trade_state
 		if Tiles.enabled(world):data["daily_workforce"]={"day":workday,"preused":workday_preused,"hunt_used":workday_hunt_used}
 	if district!=null:
 		data["district"]=district.checkpoint()
@@ -1858,7 +1871,7 @@ static func _reservation_owner_index(groups:Array)->Dictionary:
 		for id in ids:owned[id]=true
 	return owned
 
-func _cross_owner_valid(data:Dictionary,water:Dictionary,cultivated,farmed=null,survived=null,secured=null,demolition_ids:Array=[],care=null,hauling=null,tanks=null,lights=null,comfort=null,market=null,husbandry=null,market_distribution_ids:Array=[])->bool:
+func _cross_owner_valid(data:Dictionary,water:Dictionary,cultivated,farmed=null,survived=null,secured=null,demolition_ids:Array=[],care=null,hauling=null,tanks=null,lights=null,comfort=null,market=null,husbandry=null,market_distribution_ids:Array=[],trading=null)->bool:
 	var s:Dictionary=data.production;var c:Dictionary=data.construction;var e:Dictionary=data.ecology;var l:Dictionary=data.loose
 	var day:int=int(e.tick)/Ecology.DAY_TICKS
 	var construction_day:int=int(c.day)
@@ -1947,6 +1960,10 @@ func _cross_owner_valid(data:Dictionary,water:Dictionary,cultivated,farmed=null,
 		for id in husbandry.external_ids():
 			if credited.has(id):return false
 			credited[id]=true
+	if trading!=null:
+		for id in trading.expected_external_ids():
+			if credited.has(id):return false
+			credited[id]=true
 	for id in s.external:
 		if not credited.has(id) and not (_development_fixture and str(id).begins_with("fixture:")):return false
 	for id in s.jobs:
@@ -1965,7 +1982,7 @@ func _cross_owner_valid(data:Dictionary,water:Dictionary,cultivated,farmed=null,
 		var reservation:Dictionary=s.reservations.get(id,{})
 		var req:Dictionary=reservation.get("requirements",{})
 		if reservation.get("status")!="consumed" or int(reservation.get("hour",-1))!=int(r.production_hour) or req.size()!=1 or int(req.get(Ecology.HAND_FEED_RESOURCE,0))!=1:return false
-	var array_owned:=_reservation_owner_index([farm_reservations,haul_reservations,tank_reservations,lamp_reservations,livestock_supplies,market_distribution_ids])
+	var array_owned:=_reservation_owner_index([farm_reservations,haul_reservations,tank_reservations,lamp_reservations,livestock_supplies,market_distribution_ids,trading.expected_reservation_ids() if trading!=null else []])
 	for id in s.reservations:
 		if feeds.has(id) or hunting_audit.receipts.has(id) or survival_reservations.has(id) or safety_reservations.has(id) or civic_reservations.has(id) or array_owned.has(id):continue
 		if not str(id).begins_with("build:") and not str(id).begins_with("production:BUILDJOB-") and not str(id).begins_with("cultivate:") and not str(id).begins_with("cache:"):return false
@@ -2283,13 +2300,19 @@ func _restore_validated(data:Dictionary)->Dictionary:
 		if not next_money.restore(data.get("citizen_money",{}),next_construction.current_day(),next_survival,next_careers,next_safety,next_market,next_haul):return {}
 		if not next_survival.validate_tax_history(next_money):return {}
 	elif data.has("citizen_money"):return {}
+	var next_trade=null
+	if next_money!=null:
+		if data.has("player_material_trade") and not data.player_material_trade is Dictionary:return {}
+		next_trade=MaterialTrade.new(world,next_stock,next_construction,next_money)
+		if not next_trade.restore(data.get("player_material_trade",{}),next_construction.current_day(),data.production):return {}
+	elif data.has("player_material_trade"):return {}
 	if next_haul!=null and not next_haul.regional_policy_money_valid(next_money):return {}
 	# Restore only proved old delivery identities on a settled calendar.
 	# The new owner starts here with no historical feed or product receipts.
 	if not data.ecology.has("managed_livestock"):
 		next_ecology.husbandry.reconcile_legacy_boundary(next_construction.current_day(),next_ecology,next_construction,next_stock)
 	if not next_ecology.husbandry.validate_owners(next_construction,next_ecology,data.production,next_construction.current_day(),next_survival):return {}
-	if not _cross_owner_valid(data,next_water.snapshot(),next_cultivation,next_farms,next_survival,next_safety,next_construction.expected_demolition_external_ids(),next_civic,next_haul,next_raw_tanks,next_lighting,next_hygiene,next_market,next_ecology.husbandry,next_starter_distribution.expected_receipts() if next_starter_distribution!=null else []):return {}
+	if not _cross_owner_valid(data,next_water.snapshot(),next_cultivation,next_farms,next_survival,next_safety,next_construction.expected_demolition_external_ids(),next_civic,next_haul,next_raw_tanks,next_lighting,next_hygiene,next_market,next_ecology.husbandry,next_starter_distribution.expected_receipts() if next_starter_distribution!=null else [],next_trade):return {}
 	if Tiles.enabled(world) and next_camp!=null and not data.ecology.has("citizen_hunting"):
 		next_ecology.hunting_state.last_day=next_construction.current_day()
 		if next_construction.current_day()>0:next_ecology.hunting_state.origin=next_camp.point.duplicate()
@@ -2414,7 +2437,8 @@ func _restore_validated(data:Dictionary)->Dictionary:
 	var area_shift:Dictionary=data.get("area_shift",{}).duplicate(true)
 	if not area_shift.is_empty():
 		for field in ["day","first_receipt","last_receipt"]:area_shift[field]=int(area_shift[field])
-	return {"clearance_order":saved_clearance.duplicate(true),"clearance_shift":clearance_shift.duplicate(true),"area_order":areas.head,"area_queue":areas.tail,"area_progress":areas.progress,"area_shift":area_shift,"pasture_trip":data.get("pasture_trip",{}).duplicate(true),"camp":next_camp,"research":next_research,"survival":next_survival,"safety":next_safety,"education":next_education,"civic":next_civic,"hygiene":next_hygiene,"surface_worksites":next_surface,"snack_market":next_market,"starter_distribution":next_starter_distribution,"leisure":next_leisure,"haul":next_haul,"lighting":next_lighting,"careers":next_careers,"money":next_money,"workday":next_workday,"workday_preused":next_preused,"workday_hunt_used":next_hunt_used,"wildlife_observations":observations,"district":next_district,"production":next_stock,"construction":next_construction,"plants":next_plants,"ecology":next_ecology,"gathering":next_gather,"gather_serial":int(serial),"loose":next_loose,"loose_serial":int(lserial),"water_service":next_water,"raw_tanks":next_raw_tanks,"cultivation":next_cultivation,"farms":next_farms,"quotas":next_quota,"view":view.duplicate(true)}
+	if next_trade!=null and not next_trade.validate_research(next_research):return {}
+	return {"player_trade":next_trade,"clearance_order":saved_clearance.duplicate(true),"clearance_shift":clearance_shift.duplicate(true),"area_order":areas.head,"area_queue":areas.tail,"area_progress":areas.progress,"area_shift":area_shift,"pasture_trip":data.get("pasture_trip",{}).duplicate(true),"camp":next_camp,"research":next_research,"survival":next_survival,"safety":next_safety,"education":next_education,"civic":next_civic,"hygiene":next_hygiene,"surface_worksites":next_surface,"snack_market":next_market,"starter_distribution":next_starter_distribution,"leisure":next_leisure,"haul":next_haul,"lighting":next_lighting,"careers":next_careers,"money":next_money,"workday":next_workday,"workday_preused":next_preused,"workday_hunt_used":next_hunt_used,"wildlife_observations":observations,"district":next_district,"production":next_stock,"construction":next_construction,"plants":next_plants,"ecology":next_ecology,"gathering":next_gather,"gather_serial":int(serial),"loose":next_loose,"loose_serial":int(lserial),"water_service":next_water,"raw_tanks":next_raw_tanks,"cultivation":next_cultivation,"farms":next_farms,"quotas":next_quota,"view":view.duplicate(true)}
 
 func load_snapshot(data:Dictionary)->Dictionary:
 	var validated:=_restore_validated(data)
@@ -2425,7 +2449,7 @@ func load_snapshot(data:Dictionary)->Dictionary:
 func _apply_restored(validated:Dictionary,generation:String)->Dictionary:
 	production=validated.production;construction=validated.construction;gathering=validated.gathering;gather_serial=validated.gather_serial;loose=validated.loose;loose_serial=validated.loose_serial;water_service=validated.water_service;raw_tanks=validated.get("raw_tanks");cultivation=validated.cultivation;farms=validated.get("farms");quotas=validated.quotas
 	district=validated.get("district")
-	camp=validated.get("camp");research=validated.get("research");survival=validated.get("survival");safety=validated.get("safety");education=validated.get("education");civic=validated.get("civic");hygiene=validated.get("hygiene");surface_worksites=validated.get("surface_worksites");snack_market=validated.get("snack_market");starter_distribution=validated.get("starter_distribution");leisure=validated.get("leisure");haul=validated.get("haul");lighting=validated.get("lighting");careers=validated.get("careers");money=validated.get("money");workday=int(validated.get("workday",-1));workday_preused=int(validated.get("workday_preused",0));workday_hunt_used=int(validated.get("workday_hunt_used",0))
+	camp=validated.get("camp");research=validated.get("research");survival=validated.get("survival");safety=validated.get("safety");education=validated.get("education");civic=validated.get("civic");hygiene=validated.get("hygiene");surface_worksites=validated.get("surface_worksites");snack_market=validated.get("snack_market");starter_distribution=validated.get("starter_distribution");leisure=validated.get("leisure");haul=validated.get("haul");lighting=validated.get("lighting");careers=validated.get("careers");money=validated.get("money");player_trade=validated.get("player_trade");workday=int(validated.get("workday",-1));workday_preused=int(validated.get("workday_preused",0));workday_hunt_used=int(validated.get("workday_hunt_used",0))
 	wildlife_observations=validated.wildlife_observations
 	# The candidate owner/calendar pair was already validated and bound during restore.
 	# Do not retroactively invalidate valid historical buildings. Rebind only new placement assessment.

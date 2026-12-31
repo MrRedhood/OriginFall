@@ -395,6 +395,56 @@ func _triage_fixture(w,base:Dictionary,day:int)->void:
 	check(edited.life.state_hash()==replay.life.state_hash(),"Actual welfare ration consumption deterministic across step budgets and restored state")
 	check(int(edited.life.entities[urgent].thirst)<int(control.life.entities[urgent].thirst),"Actual allocated water reduces vulnerable animal thirst next day")
 
+# One explicit animal goes first, independently of triage. The existing
+# keeper/stock authority must still be present, and no direct health boost.
+func _selected_care_fixture(w,base:Dictionary,day:int)->void:
+	var control:=_copy_state(w,base);var chosen:=_copy_state(w,base);var unattended:=_copy_state(w,base)
+	for fixture in [control,chosen,unattended]:
+		while int(fixture.life.tick)/Life.DAY_TICKS<day:fixture.life.advance_days(day,128)
+		check(advance(fixture.owner,day,128,true),"Actual selected animal daily boundary")
+	var selected:="";var first:="";var target:=""
+	for pen in control.life.husbandry.pens:
+		var ids:Array=control.life.husbandry.members.get(pen,{}).keys();ids.sort()
+		if ids.size()<2:continue
+		selected=pen;first=ids[0];target=ids.back();break
+	check(not selected.is_empty() and first!=target,"Actual two distinct members share the same pen")
+	if selected.is_empty():return
+	for fixture in [control,chosen,unattended]:
+		var h=fixture.life.husbandry
+		check(h.set_supply_priority(fixture.owner.get_instance(selected),2),"Same actual enclosure receives first stock allocation")
+		check(fixture.stock.reserve_inputs({"river_freshwater":fixture.stock.available("river_freshwater")-1},"fixture:target-held-water"),"Hold owned water except exactly one unit")
+	var selected_animal:Dictionary=chosen.life.entities[target]
+	var record:Dictionary=chosen.owner.get_instance(selected)
+	var h=chosen.life.husbandry
+	var other_pen:String=h.pens.keys().filter(func(id):return id!=selected)[0]
+	check(not h.set_care_target(chosen.owner.get_instance(other_pen),selected_animal,true) and not h.set_care_target(record,{},true) and not h.set_care_target(record,selected_animal,1),"Reject wrong pen, absent actor and nonboolean target preference")
+	var before_stock:Dictionary=chosen.stock.snapshot()
+	check(h.set_care_target(record,selected_animal,true) and chosen.stock.snapshot()==before_stock and chosen.life.entities==control.life.entities,"Selected living animal preference never spends stock or alters physiology immediately")
+	check(unattended.life.husbandry.set_care_target(unattended.owner.get_instance(selected),unattended.life.entities[target],true),"Same target in no-willing-worker scenario")
+	for fixture in [control,chosen,unattended]:
+		var workers:Array=[] if fixture==unattended else ["keeper-1"]
+		check(fixture.life.husbandry.prepare(day,fixture.life,fixture.owner,fixture.stock,workers,"Neolithic"),"Actual finite day preparation")
+		check(fixture.stock.audit().valid and fixture.life.husbandry.validate_owners(fixture.owner,fixture.life,fixture.stock.snapshot(),day),"All actual supply receipts reconcile")
+	var c:Dictionary=control.life.husbandry.pens[selected].rations
+	var r:Dictionary=chosen.life.husbandry.pens[selected].rations
+	var u:Dictionary=unattended.life.husbandry.pens[selected].rations
+	check(c[first].water_assigned==1 and c[target].water_assigned==0 and r[first].water_assigned==0 and r[target].water_assigned==1,"Exactly one available water unit goes first to selected animal rather than ordinary stable actor order")
+	check(chosen.life.husbandry.pens[selected].keepers==["keeper-1"] and unattended.life.husbandry.pens[selected].keepers.is_empty() and u[target].water_assigned==0 and unattended.stock.available("river_freshwater")==1,"No willing worker means no stock delivery or phantom ration")
+	var replay:=_copy_state(w,chosen)
+	check(replay.life.husbandry.care_target(selected)==target and replay.life.husbandry.snapshot()==h.snapshot(),"Exact selected animal and ration policy restored")
+	for invalid in ["unknown",control.life.husbandry.members[other_pen].keys()[0],""]:
+		var corrupted:Dictionary=_json(chosen.life.snapshot());corrupted.managed_livestock.pens[selected].care_target=invalid
+		var next:=Life.new();check(next.initialize(w,Plants.new(w.world_seed),null,false) and not next.restore(corrupted),"Reject forged/cross-pen/empty care target")
+	for fixture in [chosen,control,replay]:
+		while int(fixture.life.tick)/Life.DAY_TICKS<day+1:fixture.life.advance_days(day+1,7 if fixture==replay else 128)
+	check(chosen.life.state_hash()==replay.life.state_hash() and int(chosen.life.entities[target].thirst)<int(control.life.entities[target].thirst),"Target consumed actual ration and reduced thirst; restored work-budget replay exact")
+	# Actual owner kill method clears pending preference and leaves all
+	# historical supply/identity records unchanged; no player kill action.
+	var before:Dictionary=h.history.duplicate(true)
+	chosen.life._kill(chosen.life.entities[target],"fixture mortality")
+	check(h.care_target(selected).is_empty() and not chosen.life.entities[target].alive and h.history==before and not h.set_care_target(record,chosen.life.entities[target],true),"Actual death clears preference, rejects deceased target and preserves supply history")
+	print("LIVESTOCK_SELECTED_CARE_EVIDENCE ",JSON.stringify({"day":day,"pen":selected,"selected":target,"ordinary":first,"paid_water":int(r[target].water_assigned),"thirst_after":chosen.life.entities[target].thirst,"control_thirst":control.life.entities[target].thirst,"keeper":"keeper-1","scope":"actual seeded herd and finite ration; no medical efficacy claim"}))
+
 # Identical actual six-pen branches, same available workers and finite
 # stored feed. Merely opting out of staple fallback preserves barley
 # without producing free rations when dedicated fodder runs low.
@@ -667,8 +717,34 @@ func _keeper_full_session()->void:
 	check(animal_panel.open_profile(profile) and animal_panel.body.scroll_active and animal_panel.body.text.begins_with("Managed enclosure"),"Actual scrollable asset card places actionable care before catalog description")
 	check(animal_panel.body.text.count("Assigned food (game units)")==1 and animal_panel.body.text.contains(keeper_name),"No duplicate care section or accidental name loss")
 	check(animal_panel.body.text.count("Production readiness (not a forecast)")==1 and animal_panel.body.text.find("Production readiness")<animal_panel.body.text.find("Category"),"Actual readiness placed once before static catalog on scroll card")
-	animal_panel.queue_free();await process_frame
 	check(replay.ecology.state_hash()==next_hash and replacement.production.snapshot()==before_inspect,"Inspection, busy denial and actual profile rendering are read-only")
+	scene.profile_panel=animal_panel;scene.selected_natural_id=actor_id
+	check(care.get("Care priority eligible",false) and not care.get("Care priority active",true) and scene._gather_actions(profile).any(func(action):return action.kind=="managed_priority"),"Actual managed individual card exposes ration-priority action")
+	check(animal_panel.open_profile(profile,scene._gather_actions(profile),scene._queue_selected_gather),"Actual selected-animal UI sends queued care action")
+	await process_frame
+	var care_button:Button=animal_panel.action_bar.get_child(0)
+	var touch:=Geometry.point(care_button,care_button.size*0.5)
+	check(care_button.text.contains("ration priority") and care_button.custom_minimum_size.y>=48 and Rect2(Vector2.ZERO,Vector2(root.size)).has_point(touch),"Actual selected animal care action has a visible touch-sized button")
+	for pressed in [true,false]:
+		var event:=InputEventMouseButton.new();event.button_index=MOUSE_BUTTON_LEFT;event.pressed=pressed;event.position=touch;event.global_position=touch;root.push_input(event,false)
+	await process_frame
+	check(scene.pending_gather.get("kind")=="managed_priority" and scene.pending_gather.get("item",{}).get("id")==actor_id and scene.pending_gather.get("item",{}).get("enabled")==true,"Actual physical card button queues exact selected target, not an anonymous herd")
+	var selected_request:Dictionary=scene.pending_gather
+	scene.pending_gather={}
+	if not selected_request.is_empty():
+		var request_result:Dictionary=scene._selected_livestock_priority_request(str(selected_request.item.id),bool(selected_request.item.enabled),next)
+		check(request_result.ok and replay.ecology.husbandry.care_target(pen)==actor_id and replacement.production.snapshot()==before_inspect,"Exact queued production dispatcher requests already-owned animal's future care with no immediate debit")
+		animal_panel.update_action_observed(scene._selected_managed_livestock_observed(actor_id))
+		check(animal_panel.body.text.contains("First claim on future ordinary pen rations"),"Acknowledged UI reflects actual target, not guaranteed treatment")
+		check(not scene._selected_livestock_priority_request("W:unowned-absent",true,next).ok and not scene._selected_livestock_priority_request(actor_id,true,next+1).ok,"Unified real command rejects unavailable and unsettled target")
+		var care_save:Dictionary=replacement.snapshot(replay.ecology)
+		care_save.view=next_save.view.duplicate(true)
+		var target_restored:=Session.new();check(target_restored.configure(w),"Independent save restore setup for selected animal")
+		var managed_loaded:Dictionary=target_restored.load_snapshot(_json(care_save))
+		check(not managed_loaded.is_empty() and managed_loaded.ecology.husbandry.care_target(pen)==actor_id,"Complete combined session save restores requested individual")
+		target_restored.close_site_clearance()
+		check(scene._selected_livestock_priority_request(actor_id,false,next).ok and replay.ecology.husbandry.care_target(pen).is_empty() and replay.ecology.state_hash()==next_hash,"Clear selected target, canonical former schema/hash preserved")
+	scene.profile_panel=null;animal_panel.queue_free();await process_frame
 	scene.living=null;local.free();scene.free()
 	print("LIVESTOCK_KEEPER_SESSION_EVIDENCE ",JSON.stringify({"day":next,"pen":pen,"preferred":chosen,"actual":actual,"population":replacement.survival.living_count(),"stock_valid":replacement.production.audit().valid,"state_sha256":next_hash}))
 	s.close_site_clearance();replacement.close_site_clearance()
@@ -832,6 +908,7 @@ func run()->void:
 	check(e.husbandry.prepare(arrival,e,c,p,KEEPERS,"Neolithic") and e.husbandry.snapshot()==initial_state and p.available("river_freshwater")==initial_stock,"Same completed day is idempotent")
 	_priority_fixture(w,base,arrival+1)
 	_triage_fixture(w,base,arrival+1)
+	_selected_care_fixture(w,base,arrival+1)
 	_staples_fixture(w,base,arrival+1)
 	_keeper_fixture(w,base,arrival+1)
 	var peer:=_copy_state(w,base)

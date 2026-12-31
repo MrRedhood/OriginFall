@@ -1,15 +1,33 @@
 extends SceneTree
-## Actual city menu/HUD, production, research and tax owner. The test-only
-## point and finite supplies never enter a normal new-game inventory.
+## Actual city menu/HUD, production, research and retirement of tax policy.
+## Historical journal oracle remains an isolated legacy reader test. The
+## test-only point and finite supplies never enter normal new-game inventory.
 const Journal=preload("res://game/scripts/settlement_event_journal.gd")
 const Menu=preload("res://game/ui/world_menu_controller.tscn")
 const Camp=preload("res://tests/fixtures/confirm_camp.gd")
 const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
+const OLD_TAX_PATH="res://tests/fixtures/historical_tax_crisis_6fe72ff.json"
+const OLD_TAX_SHA="7b97f0b04c874debb4d37eebde58ec92819eafdf40658f5e792a961f2a2be796"
 var checks:=0
 var failures:=0
 func ck(ok:bool,message:String)->void:
 	checks+=1
 	if not ok:failures+=1;printerr("FAIL: "+message)
+# JSON reads whole-valued numbers as float while the journal stores canonical
+# int days. Compare every value exactly under its established JSON semantics.
+func equal_value(a,b)->bool:
+	if typeof(a) in [TYPE_INT,TYPE_FLOAT] and typeof(b) in [TYPE_INT,TYPE_FLOAT]:return float(a)==float(b)
+	if a is Dictionary and b is Dictionary:
+		if a.size()!=b.size():return false
+		for key in a:
+			if not b.has(key) or not equal_value(a[key],b[key]):return false
+		return true
+	if a is Array and b is Array:
+		if a.size()!=b.size():return false
+		for i in a.size():
+			if not equal_value(a[i],b[i]):return false
+		return true
+	return a==b
 func wait_until(p:Callable,ms:int)->bool:
 	var deadline:=Time.get_ticks_msec()+ms
 	while not p.call() and Time.get_ticks_msec()<deadline:
@@ -17,6 +35,8 @@ func wait_until(p:Callable,ms:int)->bool:
 	return p.call()
 func _initialize()->void:call_deferred("run")
 func test_oracle()->void:
+	# Verify historical schema/old decision interpretation only; the current
+	# scene never generates or applies these proposals.
 	var j=Journal.new()
 	j.observe_tax_pressure(0,false,80,40)
 	ck(j.pending.is_empty(),"Barter mode cannot create tax policy")
@@ -48,6 +68,15 @@ func test_oracle()->void:
 	j.observe_tax_pressure(62,true,80,40)
 	j.resolve_tax(62,"retain",{},80,80)
 	ck(j.pending.is_empty() and j.entries.back().text.contains("retained"),"Retain explicitly records choice without economic mutation")
+	var fixture_text:=FileAccess.get_file_as_string(OLD_TAX_PATH)
+	ck(fixture_text.sha256_text()==OLD_TAX_SHA,"Authentic earlier tax-pressure journal embedded in actual old paid strike fixture")
+	var fixture:Dictionary=JSON.parse_string(fixture_text);var historic=Journal.new()
+	ck(historic.restore(fixture.journal,28) and historic.is_tax_pending() and equal_value(historic.snapshot(),fixture.journal),"Exact actual earlier pending tax decision reader")
+	var original:Array=historic.entries.duplicate(true)
+	historic.retire_tax_policy(28)
+	ck(historic.pending.is_empty() and historic.entries.slice(0,original.size())==original and historic.entries.back().kind=="result" and historic.entries.back().text.contains("removed"),"Close actual obsolete pending policy; preserve original dated history")
+	var retired:Dictionary=historic.snapshot();historic.retire_tax_policy(28)
+	ck(historic.snapshot()==retired and Journal.valid_snapshot(retired,28),"Retired historical closure is idempotent and saveable")
 func run()->void:
 	test_oracle()
 	root.size=Vector2i(960,600)
@@ -100,38 +129,47 @@ func run()->void:
 	scene._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST);await process_frame
 	root.size=Vector2i(960,600)
 	for i in 8:await process_frame
-	ck(not w.money.active() and not scene._city_tax_rate(80).ok,"Real tax command rejected before research")
+	ck(not w.money.active() and not scene._city_tax_rate(80).ok,"Legacy tax command rejected before currency")
 	w.research.earned+=1 # test-only RP, paid through actual command below
 	var unlock:Dictionary=scene._workshop_command({"api":1,"action":"research_unlock","research_id":"currency_cloth"})
-	ck(unlock.ok and w.money.active() and w.money.audit().valid,"Real research command activates conserved currency")
-	ck(scene._city_tax_rate(80).ok and w.money.tax_rate==80,"Real tax percentage applied")
-	ck(w.production.credit_external("hazelnut",2000,"test:tax-decision:food") and w.production.credit_external("rainwater",2000,"test:tax-decision:water"),"Finite test rations")
+	ck(unlock.ok and w.money.active() and w.money.audit().valid and w.money.audit().public_balance==0,"Actual research unlocks trade currency without player gift/tax")
+	var before_tax:Dictionary=w.money.snapshot()
+	ck(not scene._city_tax_rate(80).ok and not scene._workshop_command({"api":1,"action":"set_origincoin_tax","percent":80}).ok and w.money.tax_rate==0 and w.money.snapshot()==before_tax,"Current public UI and command reject income tax even after research, no mutation")
+	alert_hud._finance_button.pressed.emit();alert_hud._refresh_finance()
+	ck(alert_hud._finance_dialog.visible and not alert_hud._finance_tax.visible and not alert_hud._finance_tax.editable and not alert_hud._finance_apply.visible and alert_hud._finance_apply.disabled and alert_hud._finance_detail.text.contains("Player trade balance") and alert_hud._finance_detail.text.contains("No income taxes"),"Actual finance UI exposes trade and no active tax controls")
+	scene._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST);await process_frame
+	ck(w.production.credit_external("hazelnut",2000,"test:tax-retirement:food") and w.production.credit_external("spring_water",2000,"test:tax-retirement:water"),"Finite test rations")
 	ck(scene._city_journal_view().reserve_alerts.is_empty(),"Actual owner revision clears both warnings immediately after replenishment")
-	scene.living.request_days(12)
-	ck(await wait_until(func():return scene._current_game_day()>=day+12 and scene._economy_settled(),120000),"Twelve real simulation days")
+	scene.living.request_days(28)
+	ck(await wait_until(func():return scene._current_game_day()>=day+28 and scene._economy_settled(),180000),"Twenty-eight real current simulation days")
 	scene._journal_poll_ms=-1000;scene._city_journal_tick()
-	ck(w.survival.mean_wellbeing()<=60.0 and w.living_population()==30 and scene.city_journal.is_tax_pending(),"Actual high-tax citizen outcome creates review")
-	if not scene.city_journal.is_tax_pending():
-		controller.queue_free();await process_frame;quit(1);return
-	var journal:Dictionary=scene.city_journal.snapshot()
-	var loaded=Journal.new()
-	ck(loaded.restore(JSON.parse_string(JSON.stringify(journal)),scene._current_game_day()) and loaded.snapshot()==journal,"Actual pending event persisted without schema change")
+	ck(w.living_population()==30 and w.survival.crisis_view().tax_strikers==0 and not scene.city_journal.is_tax_pending() and w.money.audit().tax_collected==0 and w.money.audit().public_balance==0 and w.money.taxed_ids(scene._current_game_day()).is_empty(),"Actual current simulation creates no income taxes, no tax strikes and no new tax review")
+	ck(not w.survival.report_since(0).any(func(e):return str(e.key).begins_with("crisis:strike_start:")) and not scene.city_journal.entries.any(func(e):return e.kind=="decision" and str(e.text).contains("tax")),"No new historic tax-pressure proposal or strike event in current game")
+	if scene._current_game_day()<28:controller.queue_free();await process_frame;quit(1);return
+	# Authentic earlier pending journal restore into the settled actual scene.
+	# No old cash/stock is injected; the compatibility path may only close it.
+	var old:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(OLD_TAX_PATH));var historical=Journal.new()
+	ck(historical.restore(old.journal,28),"Actual historical values normalized by old journal reader")
+	var original:Array=historical.entries.duplicate(true)
+	ck(scene.city_journal.restore(old.journal,scene._current_game_day()) and scene.city_journal.is_tax_pending(),"Actual previous paid-strike journal reader admits legacy pending")
 	root.size=Vector2i(640,320)
 	for i in 8:await process_frame
 	var hud=scene.hud_layout
-	hud._journal_button.pressed.emit()
-	hud._refresh_journal()
+	# Current tick may already close during those frames. In either case,
+	# the historical tax UI cannot expose an actionable choice.
+	hud._journal_button.pressed.emit();hud._refresh_journal()
 	for i in 4:await process_frame
-	ck(hud._journal_dialog.visible and hud._journal_detail.text.contains("10 percentage points") and hud._journal_button.text.contains("Decision: Tax pressure"),"Maroon dated decision opens actual policy options")
-	ck(hud._journal_button.get_theme_stylebox("normal") is StyleBoxFlat and hud._journal_button.get_theme_stylebox("normal").bg_color.is_equal_approx(Color("#762c3d")),"Urgent policy uses actual maroon button style")
-	ck(hud._journal_choices[0].text=="Lower tax" and hud._journal_choices[1].text=="Keep tax" and not hud._journal_choices[0].disabled,"Actual touch policy buttons configured")
-	ck(Rect2(Vector2.ZERO,scene.ui_root.size).grow(2).encloses(hud._modal_cards[hud._journal_dialog].get_global_rect()),"Compact policy modal fits screen")
-	var before_money:Dictionary=w.money.audit()
-	var before_stock:Dictionary=w.production.inventory_snapshot()
-	hud._journal_choices[0].pressed.emit()
-	ck(w.money.tax_rate==70 and scene.city_journal.pending.is_empty(),"Actual player choice uses existing accepted 80→70 tax command")
-	ck(w.money.audit()==before_money and w.production.inventory_snapshot()==before_stock,"Policy choice neither creates credits nor changes stock")
-	ck(scene.city_journal.entries.back().text.contains("80% to 70%") and scene.city_journal.entries.back().text.contains("next game day"),"Dated actual result in journal")
+	ck(hud._journal_dialog.visible and (not hud._journal_options.visible or hud._journal_choices.all(func(button):return button.disabled)),"Historical tax decision never actionable in compact live UI")
+	ck(Rect2(Vector2.ZERO,scene.ui_root.size).grow(2).encloses(hud._modal_cards[hud._journal_dialog].get_global_rect()),"Compact journal still fits screen")
+	var before_money:Dictionary=w.money.snapshot();var before_stock:Dictionary=w.production.inventory_snapshot()
+	# Restore again to prove direct stale choice invokes only retirement.
+	ck(scene.city_journal.restore(old.journal,scene._current_game_day()),"Restore exact prior legacy journal for stale choice guard")
+	scene._city_journal_choice("relief")
+	ck(scene.city_journal.pending.is_empty() and scene.city_journal.entries.slice(0,original.size())==original and scene.city_journal.entries.back().text.contains("removed"),"Stale legacy choice closes actual historical decision without pretending tax changed")
+	ck(w.money.snapshot()==before_money and w.production.inventory_snapshot()==before_stock,"Retirement neither confiscates money nor changes stock")
+	ck(scene.city_journal.restore(old.journal,scene._current_game_day()),"Restore exact prior legacy journal for ordinary poll")
+	scene._journal_poll_ms=-1000;scene._city_journal_tick()
+	ck(not scene.city_journal.is_tax_pending() and scene.city_journal.entries.slice(0,original.size())==original,"Normal journal poll retires prior tax decision while keeping actual history")
 	ck(w.production.audit().valid and w.money.audit().valid,"Real owners conserved")
 	print("CITY_TAX_DECISION_QA checks=",checks," failures=",failures," rate=",w.money.tax_rate," wellbeing=",w.survival.mean_wellbeing())
 	controller.queue_free();await process_frame;await process_frame;quit(1 if failures else 0)

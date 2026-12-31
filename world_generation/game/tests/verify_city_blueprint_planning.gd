@@ -5,11 +5,13 @@ const Owner=preload("res://game/scripts/building_construction.gd")
 const Stock=preload("res://production_engine.gd")
 const Blueprint=preload("res://game/scripts/city_blueprint_planner.gd")
 const PlanningPanel=preload("res://game/scripts/city_blueprint_panel.gd")
-const Coin=preload("res://game/scripts/city_citizen_money.gd")
 const Routes=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const Thermal=preload("res://game/scripts/city_thermal_service.gd")
 const Classifier=preload("res://game/scripts/city_playability.gd")
+const Water=preload("res://game/scripts/local_water_service.gd")
+const Tanks=preload("res://game/scripts/city_raw_water_catalog.gd")
+const Survival=preload("res://game/scripts/city_citizen_survival.gd")
 class FlatWorld extends World:
 	var conditional:=false
 	var flooded:=false
@@ -22,6 +24,13 @@ class ThermalWorld extends FlatWorld:
 	func sample(lat:float,lon:float,day:int=0)->Dictionary:
 		var row:Dictionary=super.sample(lat,lon,day)
 		row.climate.temperature_c=temperature
+		return row
+class WaterAccessWorld extends FlatWorld:
+	var freezing:=false
+	func sample(lat:float,lon:float,day:int=0)->Dictionary:
+		var row:Dictionary=super.sample(lat,lon,day)
+		row["travel_cost"]=1.0;row["hazards"]=[]
+		row.climate.freeze=freezing;row.climate.rain_mm_day=12.0;row.climate.precipitation_mm_day=12.0
 		return row
 # Explicit build-only Neolithic QA fixture: no organic research claim.
 class PlotSession extends Session:
@@ -331,7 +340,9 @@ func _positive_coverage_tests()->void:
 		if water.ok and service.ok and water.sites.any(func(row):return row.evidence>0 and row.operational) and service.sites.any(func(row):return row.evidence>0 and row.operational):break
 	check(water.ok and water.sites.size()==1 and water.sites[0].operational and int(water.sites[0].evidence)>0 and water.cells.any(func(cell):return cell.grade==3),"Green water cell reflects real finite rainwater, no invented pipe service")
 	check(service.ok and service.sites.any(func(row):return row.definition_id=="BLD-910003" and row.operational and row.evidence>0) and service.cells.any(func(cell):return cell.grade==3),"Green care site has actual named staffing")
-	if water.ok and not water.sites.is_empty():check(int(water.sites[0].evidence)==int(s.water_service.basins[ids[0]].remaining),"Water cell evidence exactly equals catchment owner remaining")
+	if water.ok and not water.sites.is_empty():
+		var actual:Dictionary=s.water_service.view(ids[0],water.sites[0].lat,water.sites[0].lon,day)
+		check(int(water.sites[0].water_access.remaining)==int(s.water_service.basins[ids[0]].remaining) and int(water.sites[0].evidence)==int(actual.collect_units) and water.sites[0].water_access==actual,"Physical basin stock and eligible single manual action exactly match the real owner, distinct quantities")
 	if service.ok:check(int(service.summary.supportive_visits_today)==int(s.civic.view().visits_today),"Service visit total exactly matches authoritative daily care record")
 	check(s.production.audit().valid and s.water_service.summary().conserved,"Coverage cannot fabricate or consume any real stock")
 	print("PLANNING_COVERAGE_EVIDENCE day=",day," basin_units=",water.get("sites",[])," service=",service.get("summary",{}))
@@ -344,30 +355,47 @@ func _paid_and_plot_tests()->void:
 	var home:Array=w.from_global_meters(750000,750000)
 	check(s.found_camp(home[0],home[1]),"Actual 30-survivor opening camp")
 	if s.camp==null:return
-	check(place(s,"BLD-000001",750025,750025).ok and place(s,"BLD-000002",750038,750032).ok,"Pre-currency source homes are ordinary building records")
+	var source:=place(s,"BLD-000001",750025,750025)
+	var other:=place(s,"BLD-000002",750038,750032)
+	check(source.ok and other.ok,"Pre-currency source homes are ordinary building records")
+	if not source.ok or not other.ok:return
 	var copied:Dictionary=s.blueprint_copy(w.from_global_meters(750020.2,750020.2),w.from_global_meters(750044.2,750037.2),0)
 	check(copied.ok,"Actual camp blueprint clipboard")
 	if not copied.ok:return
 	var request:Dictionary={"layout":copied.layout,"anchor":w.from_global_meters(750115,750115),"rotation":0}
-	# Deliberately accelerate only RP earning in this fixture. Purchase,
-	# OriginCoin issuance, income tax, construction price and balance use the
-	# same real production owner and verified daily/command transactions.
+	# Deliberately accelerate only RP earning in this fixture. Ordinary
+	# researched currency remains available for trade, not building fees.
 	s.research.earned=3
 	check(s.command({"api":1,"action":"research_unlock","research_id":"currency_cloth"},0).ok and s.money.purchase_state().active,"Actual paid cloth currency research")
-	check(s.command({"api":1,"action":"set_origincoin_tax","percent":100},0).ok,"Actual public tax policy")
+	var money_before:Dictionary=s.money.snapshot()
+	check(not s.command({"api":1,"action":"set_origincoin_tax","percent":100},0).ok and s.money.snapshot()==money_before,"New tax command rejected with no public or private monetary mutation")
 	var q:Dictionary=s.blueprint_quote(request,0)
-	check(not q.ok and q.origincoin_price==Coin.building_price(s.construction.definition("BLD-000001"))+Coin.building_price(s.construction.definition("BLD-000002")) and q.origincoin_available==0,"Insufficient public budget rejects full district before any construction")
-	check(s.production.credit_external("hazelnut",600,"fixture:blueprint:food") and s.production.credit_external("rainwater",600,"fixture:blueprint:drink"),"Explicit finite camp survival supplies")
-	var day:=0
-	while day<8 and s.money.public_balance<int(q.origincoin_price):
-		day+=1;check(_advance(s,day),"Actual completed workday with tax transfers")
-	check(s.money.public_balance>=int(q.origincoin_price) and s.money.audit().valid,"Real earnings fund full OriginCoin quote")
-	q=s.blueprint_quote(request,day);check(q.ok,"Public balance now permits quote")
+	check(q.ok and int(q.get("origincoin_price",0))==0 and s.money.public_balance==0 and not q.shortage.is_empty(),"Zero player funds still permit the exact district material-shortage review")
 	if q.ok:
-		var balance:int=s.money.public_balance;var inventory:Dictionary=s.production.snapshot();var posted:=paste(s,request,q)
-		check(posted.ok and posted.origincoin_paid==q.origincoin_price and s.money.public_balance==balance-int(q.origincoin_price) and s.money.audit().valid,"Exact aggregate OriginCoin fee taken once by ordinary per-site commands")
-		check(s.production.snapshot()==inventory,"Currency fee does not mint construction materials")
-		check(not paste(s,request,q).ok and s.money.public_balance==balance-int(q.origincoin_price),"Replay cannot charge twice")
+		var inventory:Dictionary=s.production.snapshot();var posted:=paste(s,request,q)
+		check(posted.ok and int(posted.get("origincoin_paid",0))==0 and posted.planned_ids.size()==2 and s.money.snapshot()==money_before and s.money.audit().valid,"Actual ordinary district plan charges neither private wallets nor public/central treasury")
+		check(s.production.snapshot()==inventory and posted.planned_ids.all(func(id):return not s.construction.is_operational(id)),"No monetary fee does not mint materials or instantly complete construction")
+		check(not paste(s,request,q).ok and s.money.snapshot()==money_before,"Overlapping stale district replay cannot change money")
+	# Actual currency-active route strip also plans without any coin charge.
+	var route_request:Dictionary={"definition_id":Routes.ID,"orientation_deg":0,"start":w.from_global_meters(750240,750240),"end":w.from_global_meters(750240,750256)}
+	var route:Dictionary=s.route_strip_quote(route_request,0)
+	check(route.ok and route.count==3 and route.materials=={"river_pebble":18,"river_gravel":36} and int(route.get("origincoin_price",0))==0,"Exact three-segment route still quotes finite materials and no OriginCoin fee")
+	if route.ok:
+		var inventory:Dictionary=s.production.snapshot()
+		var posted:Dictionary=s.command({"api":1,"action":"plan_route_strip","request":route_request,"token":route.token,"accept_conditional":true},0)
+		check(posted.ok and posted.planned_ids.size()==3 and int(posted.get("origincoin_paid",0))==0 and s.money.snapshot()==money_before and s.money.audit().valid,"Ordinary route commits all plans without changing wallets or treasury")
+		check(s.production.snapshot()==inventory and not s.route_strip_quote(route_request,0).ok and posted.planned_ids.all(func(id):return not s.construction.is_operational(id)),"No hidden material grant, instant road construction or duplicate footprint")
+	# One actual funded workday proves that removing taxes did not skip
+	# named construction labor or invent public income. Placement commands
+	# above must leave every account and monetary ledger unchanged.
+	check(s.production.credit_external("hazelnut",600,"fixture:blueprint:food") and s.production.credit_external("rainwater",600,"fixture:blueprint:drink"),"Explicit finite camp survival supplies")
+	var definition:Dictionary=s.construction.definition("BLD-000001")
+	for resource in definition.stages[0].materials:
+		check(s.production.credit_external(resource,int(definition.stages[0].materials[resource]),"fixture:blueprint:first-stage:"+resource),"Explicit exact first-stage material")
+	check(s.command({"api":1,"action":"set_crew","instance_id":source.instance.id,"workers":2},0).ok,"Actual voluntary construction crew request")
+	var day:=1
+	check(_advance(s,day),"Actual completed ordinary workday without taxes")
+	check(s.production.audit().valid and s.money.audit().valid and int(s.money.audit().get("tax_collected",0))==0 and s.money.public_balance==0 and not s.careers.view().actual_shifts.is_empty(),"Real named work and finite stock retained, no new public tax income")
 	# Locked crop blueprint forged with exact valid size must still fail the
 	# ordinary live entitlement gate; quote never treats geometry as entitlement.
 	var locked:=request.duplicate(true);var d:Dictionary=s.construction.placement_definition("PBL-000115",10,12)
@@ -511,6 +539,8 @@ func run()->void:
 	panel.queue_free();await process_frame
 	_paid_and_plot_tests()
 	_positive_coverage_tests()
+	_water_access_test()
+	_water_access_bounded_test()
 	_thermal_coverage_test()
 	_shade_coverage_test()
 	_housing_inspection_test()
@@ -837,3 +867,114 @@ func _housing_inspection_test()->void:
 	check(suspended.ok and suspended.cells[40].grade==1 and suspended.summary.counted_shelter_beds==0 and suspended.summary.current_bed_shortage==30 and suspended.summary.daily_sheltered==4,"Repair immediately closes currently counted beds without erasing the earlier daily observation")
 	check(s.production.audit().valid,"Housing inspection and actual repair conserve production")
 	print("CITY_HOUSING_INSPECTION_EVIDENCE day=",day," counted_beds=",data.summary.counted_shelter_beds," shortage=",data.summary.current_bed_shortage," at_home=",home.observed," observed_names=",home.observed_names," repaired_beds=",suspended.summary.counted_shelter_beds," state=",before)
+
+
+func _water_access_test()->void:
+	# Declared dry/rain/freeze weather and paid material/ration fixture only.
+	# The real city owner supplies named workers and each actual water receipt.
+	var w:=WaterAccessWorld.new();check(w.configure_virtual(20261231),"Controlled dry V2 raw-water access fixture")
+	var s:=PlotSession.new();check(s.configure(w),"Actual independent city water owners")
+	if not s.ready:return
+	s.construction.require_site_clearance(_clear)
+	var camp:Array=w.from_global_meters(750000,750000)
+	check(s.found_camp(camp[0],camp[1]),"Actual thirty-person settlement")
+	if s.camp==null:return
+	s.research.earned=100
+	var tank_type:="BLD-000080"
+	check(_fixture_buy(s.research,str(s.construction.research_family(tank_type)),1),"Actual ordered Neolithic raw-water tank entitlement fixture")
+	var bill:Dictionary={"hazelnut":1600,"spring_water":1600};var ids:Array=[]
+	for item in [[Water.BASIN_TYPE,750035,750035],[tank_type,750080,750035]]:
+		var d:Dictionary=s.construction.placement_definition(str(item[0]))
+		for stage in d.stages:
+			for resource in stage.materials:bill[resource]=int(bill.get(resource,0))+int(stage.materials[resource])
+		var plan:Dictionary=place(s,str(item[0]),float(item[1]),float(item[2]))
+		check(plan.ok,"Actual paid-requirements raw-water site "+str(item[0]))
+		if not plan.ok:printerr(plan);return
+		ids.append(str(plan.instance.id))
+		check(s.command({"api":1,"action":"set_crew","instance_id":plan.instance.id,"workers":8},0).ok,"Ordinary requested named construction workforce")
+	for resource in bill:check(s.production.credit_external(resource,int(bill[resource]),"fixture:water-access:"+str(resource)),"Finite actual construction/ration supplies")
+	var pending:Dictionary=s.planning_coverage(camp,"water",0)
+	check(pending.ok and pending.sites.size()==2 and pending.summary.displayed_manual_action_sites==0 and pending.cells[40].grade==1,"Both actual planned sites red, no resource or action invented")
+	var day:=0
+	while day<30 and not (s.construction.is_operational(ids[0]) and s.construction.is_operational(ids[1]) and int(s.water_service.basins.get(ids[0],{}).get("remaining",0))>=32):
+		day+=1;check(_advance(s,day),"Actual paid construction, rain capture and city calendar")
+	check(s.construction.is_operational(ids[0]) and s.construction.is_operational(ids[1]) and int(s.water_service.basins.get(ids[0],{}).get("remaining",0))>=32,"Actual completed basin and finite stock, actual tank capacity")
+	if not s.construction.is_operational(ids[0]) or not s.construction.is_operational(ids[1]):return
+	var report:Dictionary=s.planning_coverage(camp,"water",day)
+	check(report.ok and report.cells[40].grade==3 and report.summary.ready_at_camera_sites==1 and report.summary.displayed_manual_action_sites==1 and report.scope.contains("Not potable water"),"Actual finite liquid basin eligible now, empty tank not green, no pipe fiction")
+	if not report.ok:return
+	var source:Dictionary=report.sites.filter(func(row):return row.id==ids[0])[0]
+	var destination:Dictionary=report.sites.filter(func(row):return row.id==ids[1])[0]
+	check(source.water_access==s.water_service.view(ids[0],source.lat,source.lon,day) and source.evidence==10 and source.camera_ready and destination.water_access.stored==0 and not destination.water_access.ready,"Exact owner collection cap and empty receiving tank")
+	var raw_before:int=s.production.available(Water.RESOURCE)
+	var shipment:Dictionary=s.command_raw_water_tank({"api":1,"action":"raw_tank_transfer","source":ids[0],"destination":ids[1],"units":4,"serial":s.raw_tanks.serial+1},camp[0],camp[1],day)
+	check(shipment.ok and s.production.available(Water.RESOURCE)==raw_before,"Actual ordinary dry-route transfer holds four source units exclusively")
+	if not shipment.ok:printerr(shipment);return
+	var in_transit:Dictionary=s.planning_coverage(camp,"water",day)
+	var incoming:Dictionary=in_transit.sites.filter(func(row):return row.id==ids[1])[0]
+	check(incoming.water_access.in_transit==4 and incoming.water_access.stored==0 and incoming.evidence==0 and not incoming.camera_ready and in_transit.summary.displayed_incoming_raw_units==4,"On-route lot shown separately but never appears withdrawable")
+	day+=1;check(_advance(s,day),"Actual dated arrival")
+	var arrived:Dictionary=s.planning_coverage(camp,"water",day)
+	var stored:Dictionary=arrived.sites.filter(func(row):return row.id==ids[1])[0]
+	check(stored.water_access.stored==4 and stored.water_access.in_transit==0 and stored.evidence==4 and stored.camera_ready and arrived.summary.ready_at_camera_sites==2 and s.raw_tanks.withdrawal_quote(shipment.id,camp[0],camp[1],day).ok,"Actual arrived whole lot adds true local manual action")
+	w.freezing=true;day+=1;check(_advance(s,day),"Actual frozen local calendar")
+	var frozen:Dictionary=s.planning_coverage(camp,"water",day)
+	check(frozen.ok and frozen.summary.displayed_stored_raw_units>4 and frozen.summary.displayed_manual_action_sites==0 and frozen.cells[40].grade==2 and frozen.sites.all(func(row):return row.evidence==0 and str(row.water_access.reason).contains("frozen")),"Frozen basin and stored tank remain physically owned but both amber; no liquid manual action")
+	check(not s.raw_tanks.withdrawal_quote(shipment.id,camp[0],camp[1],day).ok and not s.water_service.manual_collection_quote(ids[0],camp[0],camp[1],day).ok,"Actual frozen direct commands share blocked owner eligibility")
+	w.freezing=false;day+=1;check(_advance(s,day),"Actual thawed day")
+	var thawed:Dictionary=s.planning_coverage(camp,"water",day)
+	check(thawed.ok and thawed.summary.ready_at_camera_sites==2 and thawed.cells[40].grade==3,"Thaw restores actual eligible manual actions, not invented stock")
+	raw_before=s.production.available(Water.RESOURCE)
+	check(s.command_raw_water_tank({"api":1,"action":"raw_tank_withdraw","transfer_id":shipment.id,"destination":ids[1]},camp[0],camp[1],day).ok and s.production.available(Water.RESOURCE)==raw_before+4,"Ordinary exact whole-lot withdrawal once")
+	var withdrawn:Dictionary=s.planning_coverage(camp,"water",day)
+	check(withdrawn.sites.filter(func(row):return row.id==ids[1])[0].evidence==0 and withdrawn.summary.ready_at_camera_sites==1 and not s.raw_tanks.withdrawal_quote(shipment.id,camp[0],camp[1],day).ok,"Released lot cannot still paint a green receiving tank")
+	# Explicit fixture consumption lowers the communal supply to 50 units;
+	# subsequent collection is the existing actual autonomous named workforce.
+	var communal:=0
+	for resource in Survival.WATER_IDS:
+		if s.catalog.has_resource(resource):communal+=s.production.available(resource)
+	var remove:=maxi(0,communal-50);var requirements:Dictionary={}
+	for resource in Survival.WATER_IDS:
+		if not s.catalog.has_resource(resource) or remove<=0:continue
+		var amount:=mini(remove,s.production.available(resource))
+		if amount>0:requirements[resource]=amount;remove-=amount
+	if not requirements.is_empty():check(s.production.reserve_inputs(requirements,"fixture:water-access:reduce-rations") and s.production.consume_reservation("fixture:water-access:reduce-rations"),"Explicit fixture consumption frees actual target-water need")
+	if communal<50:check(s.production.credit_external("spring_water",50-communal,"fixture:water-access:raise-rations"),"Explicit exact finite five-dozen-minus-ten ration fixture")
+	day+=1;check(_advance(s,day),"Actual named water collection workday")
+	var staff:Dictionary=s.planning_coverage(camp,"water",day)
+	var workers:Array=s.water_service.staffed_assignments(day)
+	var expected_names:Array=[];var expected_units:=0
+	for row in workers:expected_names.append(str(s.survival.resident_profile(str(row.entity_id)).display_name));expected_units+=int(row.units)
+	expected_names.sort()
+	var staffed_basin:Dictionary=staff.sites.filter(func(row):return row.id==ids[0])[0]
+	check(not workers.is_empty() and expected_units>0 and staff.summary.settlement_water_workers_today==workers.size() and staff.summary.settlement_staffed_collected_units_today==expected_units and staffed_basin.water_workers_today==workers.size() and staffed_basin.water_collected_today==expected_units and staffed_basin.water_worker_names==expected_names.slice(0,8),"Exact actual named daily water receipts and observed quantities, not assumed staffing")
+	var far:Array=w.from_global_meters(750280,750035)
+	var remote:Dictionary=s.planning_coverage(far,"water",day)
+	check(remote.ok and remote.sites.size()==2 and remote.cells[40].grade==0 and remote.summary.ready_at_camera_sites==0 and remote.sites.all(func(row):return not row.camera_ready),"Actual map samples outside both owner collection reaches never green at camera")
+	var before:=JSON.stringify([s.production.snapshot(),s.water_service.snapshot(),s.raw_tanks.snapshot(),s.careers.snapshot()],"",true,true).sha256_text()
+	for i in 3:check(s.planning_coverage(camp,"water",day)==staff,"Repeated raw-water access inspection deterministic")
+	check(JSON.stringify([s.production.snapshot(),s.water_service.snapshot(),s.raw_tanks.snapshot(),s.careers.snapshot()],"",true,true).sha256_text()==before and s.production.audit().valid and s.water_service.summary().conserved,"Raw-water inspection grants no stock, receipt or workers")
+	print("CITY_MANUAL_WATER_ACCESS_EVIDENCE day=",day," staffed_units=",expected_units," workers=",expected_names," frozen_stock=",frozen.summary.displayed_stored_raw_units," actual_incoming=4 actual_withdrawn=4 state=",before)
+
+
+func _water_access_bounded_test()->void:
+	# The dense planning limit must not become 81 full owner/climate scans
+	# per basin. Actual nearby records; no construction or stock is invented.
+	var w:=WaterAccessWorld.new();check(w.configure_virtual(20261233),"Dense V2 raw-water planning world")
+	var s:=Session.new();check(s.configure(w),"Actual dense water site owner")
+	if not s.ready:return
+	s.construction.require_site_clearance(_clear)
+	for i in 130:
+		check(place(s,Water.BASIN_TYPE,750100+(i%13)*8,750100+floori(float(i)/13)*8).ok,"Actual dense nonoverlapping catchment plan")
+	check(place(s,Water.BASIN_TYPE,752000,752000).ok,"Actual distant unrelated catchment")
+	var point:Array=w.from_global_meters(750150,750140)
+	var before:=JSON.stringify([s.construction.snapshot(),s.production.snapshot(),s.water_service.snapshot(),s.raw_tanks.snapshot()],"",true,true).sha256_text()
+	var timings:Array[int]=[]
+	for i in 5:
+		var start:=Time.get_ticks_usec()
+		var data:Dictionary=s.planning_coverage(point,"water",0)
+		timings.append(Time.get_ticks_usec()-start)
+		check(data.ok and data.truncated and data.site_count==130 and data.sites.size()==128 and data.cells.size()==81 and data.summary.displayed_manual_action_sites==0 and data.sites.all(func(row):return row.evidence==0 and not row.water_access.ready),"Only 128 actual local planned water sites inspected, distant excluded")
+	check(JSON.stringify([s.construction.snapshot(),s.production.snapshot(),s.water_service.snapshot(),s.raw_tanks.snapshot()],"",true,true).sha256_text()==before,"Repeated dense water access inspection remains read-only")
+	timings.sort()
+	print("CITY_WATER_ACCESS_BOUNDED_HOST sites=130 displayed=128 cells=81 samples=5 median_us=",timings[2]," max_us=",timings.back()," state=",before)

@@ -87,7 +87,7 @@ static func profile(id:String)->Dictionary:
 	if d.is_empty():return {}
 	var kinds:Array[String]=[]
 	for r in products(id):kinds.append("%s (%d OC)"%[r,price(id,r)])
-	return {"name":d.name,"category":"Food","description":"Measured original %.3f × %.3f m exterior; %d possible sales per actual merchant shift."%[d.width_m,d.depth_m,d.capacity],"use":d.notes+" Listed stock: "+", ".join(kinds)+".","find":"Build a safe local commercial frontage within the settlement.","acquire":"Meet "+d.era+" and research "+gate(id)+", fund and complete the building; currency must be active before optional sales.","status":"Compact strategy exterior, original art archived; real settlement-owned prepared-food retail only.","source":d.source,"era":d.era}
+	return {"name":d.name,"category":"Food","description":"Measured original %.3f × %.3f m exterior; %d possible sales per actual merchant shift."%[d.width_m,d.depth_m,d.capacity],"use":d.notes.replace("living-cost/ration reserves","essential ration reserves")+" No passive living charge or building fee. Listed stock: "+", ".join(kinds)+".","find":"Build a safe local commercial frontage within the settlement.","acquire":"Meet "+d.era+" and research "+gate(id)+", fund and complete the building; currency must be active before optional sales.","status":"Compact strategy exterior, original art archived; real settlement-owned prepared-food retail only.","source":d.source,"era":d.era}
 static func mesh(id:String)->ArrayMesh:
 	if not has(id):return null
 	if _meshes.has(id):return _meshes[id]

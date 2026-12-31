@@ -123,7 +123,7 @@ func set_ration_reserve(days:Variant,day:int,money)->bool:
 func view()->Dictionary:
 	var rows:=sales_on_day(last_day);var total:=0
 	for r in rows:total+=int(r.price)
-	return {"day":last_day,"sales":rows,"staff":staff_assignments(),"total_sales":_sale_count,"coin_today":total,"stock_used_today":_requirements(rows),"ration_reserve_days":_ration_reserve_days,"scope":"Optional communal ready-food retail; protected essential rations and living costs, real existing wallets only."}
+	return {"day":last_day,"sales":rows,"staff":staff_assignments(),"total_sales":_sale_count,"coin_today":total,"stock_used_today":_requirements(rows),"ration_reserve_days":_ration_reserve_days,"scope":"Optional communal ready-food retail; protected essential rations, real existing wallets only; no daily flat living charge."}
 
 func advance_day(day:int,survival,techs:Array,era:String,occupied_ids:Array=[],care_patients:Array=[],careers=null,money=null)->Dictionary:
 	if day==last_day:return {"ok":true,"day":day,"events":[]}
@@ -140,7 +140,7 @@ func advance_day(day:int,survival,techs:Array,era:String,occupied_ids:Array=[],c
 		if not _adult(p,day) or id in occupied_ids or id in care_patients:continue
 		people[id]=p
 		var wallet:Dictionary=money.profile(id)
-		var available:=int(wallet.get("balance",0))-int(money.ADULT_COST)
+		var available:=int(wallet.get("balance",0))
 		if available>0 and int(p.get("wellbeing",100))<99 and _roll(day,id,"shop")<550:buyer_pool.append(id);balances[id]=available
 	buyer_pool.sort_custom(func(a,b):return _roll(day,str(a),"priority")<_roll(day,str(b),"priority") if _roll(day,str(a),"priority")!=_roll(day,str(b),"priority") else str(a)<str(b))
 	var workers:Array=[]

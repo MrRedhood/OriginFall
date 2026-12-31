@@ -78,10 +78,10 @@ func run()->void:
 	check(v.builder>0 and v.craftsman>0 and v.farmer>0 and v.hunter==0,"Real construction, craft and farming professions, no fake hunt")
 	check(p.available("green_firewood")==8 and p.audit().valid,"Finite real produced recipe output")
 	check(careers.view().actual_shifts.size()==v.builder+v.craftsman+v.farmer+v.guard,"Exclusive shift totals")
-	check(money.advance_day(next,registry,careers,safety).ok and money.audit().valid,"Actual expanded-work payroll conservation")
+	check(money.advance_day(next,registry,careers,safety).ok and money.audit().valid,"Actual expanded-work career and coin conservation")
 	for id in careers.view().actual_shifts:
 		var role:String=careers.view().actual_shifts[id].role
-		check(money.profile(id).last_income==Money.PAY[role],"Actual role-specific wage")
+		check(money.profile(id).last_income==0,"Actual role has no automatic wage")
 		if role=="craftsman":
 			var specialty:Dictionary=careers.workplace_specialty(id,p)
 			check(specialty.recipe_id=="split_oak_log" and specialty.station_id==workshop,"Actual specialty uses canonical job and station")

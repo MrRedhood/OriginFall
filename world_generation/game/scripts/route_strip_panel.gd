@@ -104,7 +104,7 @@ func _update()->void:
 	var text_value:=str(quote.get("reason","Preparing exact route surveys."))
 	if quote.has("count"):
 		text_value+="\n%d segments · %.1f m total · end snap %.1f m\n%d crew-hours. No material reserved at planning."%[quote.count,quote.length_m,quote.end_snap_m,quote.labor_hours]
-		if quote.has("origincoin_price"):text_value+="\nOriginCoin: %d required / %d available."%[int(quote.origincoin_price),int(quote.origincoin_available)]
+		if quote.has("origincoin_price"):text_value+="\nMaterials and labor only; no currency fee."
 		var keys:Array=quote.materials.keys();keys.sort()
 		for id in keys:
 			text_value+="\n%s: %d required / %d available"%[str(id).replace("_"," ").capitalize(),quote.materials[id],quote.available[id]]

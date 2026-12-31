@@ -3,6 +3,7 @@ const Shops=preload("res://game/scripts/city_snack_market_catalog.gd")
 const Market=preload("res://game/scripts/city_snack_market.gd")
 const Careers=preload("res://game/scripts/city_citizen_careers.gd")
 const Money=preload("res://game/scripts/city_citizen_money.gd")
+const HistoricalWallets=preload("res://game/tests/city_test_historical_wallets.gd")
 const Research=preload("res://game/scripts/settlement_research.gd")
 
 func _build(a:Dictionary,id:String,x:int)->String:
@@ -62,7 +63,8 @@ func run()->void:
 	for id in snacks:
 		if a.stock.available(id)==0:check(a.stock.credit_external(id,1,"fixture:next-market:"+id),"Explicit replenished owned snack")
 	careers=Careers.new(a.world,a.owner);check(careers.restore({},day,a.survival),"Named registry prior day")
-	money=Money.new(a.world,a.owner);check(money.restore({},day,a.survival,careers) and money.sync_currency(["research.currency_cloth"],a.survival,day),"Actual existing OriginCoin activation")
+	check(money.restore({},day,a.survival,careers) and money.sync_currency(["research.currency_cloth"],a.survival,day) and money.audit().private_total==0 and money.public_balance==0,"Fresh currency grants no personal or player coins")
+	money=Money.new(a.world,a.owner);check(HistoricalWallets.restore(money,a.survival,careers,day),"Controlled historical schema1 migration supplies previously existing wallets for actual retail test")
 	day+=1;check(day%7==0 and advance(a.owner,day,1024,true),"Actual weekly purchase boundary")
 	var initial_money:Dictionary=money.snapshot();var person:Dictionary=a.survival.workforce_residents()[0]
 	var payment:Array=[{"id":"market-sale:763:%d:%s"%[day,person.entity_id],"buyer":str(person.entity_id),"day":day,"amount":2}]
@@ -101,7 +103,7 @@ func run()->void:
 		check(not buyers.has(r.buyer) and not merchants.has(r.buyer) and merchants.has(r.merchant),"Actual independent adult buyer/merchant, no duplicate worker")
 		buyers[r.buyer]=true;spent+=int(r.price);types[r.definition_id]=true
 		check(int(before_stock.get(r.resource,0))-int(a.stock.available(r.resource))==1,"Exact unique physical item consumed")
-		check(money.profile(r.buyer).balance==10-int(r.price) and money.profile(r.buyer).balance>=money.ADULT_COST,"Actual buyer payment leaves living cost reserve")
+		check(money.profile(r.buyer).balance==10-int(r.price) and money.profile(r.buyer).balance>=0,"Actual buyer pays only exact listed good")
 	check(sales.size()==5 and staff.size()==5 and types.size()==5,"Every actual storefront made a named stock-and-coin sale")
 	check(a.survival.ration_food_available()==before_food-5 and a.survival.ration_food_available()>=a.survival.living_count() and a.stock.audit().valid and money.audit().valid,"Physical stock and all OriginCoin conserved; essential food protected")
 	# A real interrupted pre-payroll checkpoint already owns paid items,
@@ -115,8 +117,8 @@ func run()->void:
 	check(early_money.restore(JSON.parse_string(JSON.stringify(money.snapshot())),day,a.survival,early_careers,null,early_market) and early_money.snapshot()==money.snapshot(),"Paid optional purchase survives exact pre-payroll checkpoint")
 	check(early_careers.advance_day(day,a.survival,null,null,null,null,null,null,early_market).ok and early_money.advance_day(day,a.survival,early_careers).ok and early_money.audit().valid,"Restored actual pending merchant payroll proceeds exactly once")
 	check(careers.advance_day(day,a.survival,null,null,null,null,null,null,market).ok,"Actual merchant shift reconciled in shared career authority")
-	check(money.advance_day(day,a.survival,careers).ok and money.audit().valid and money.snapshot()==early_money.snapshot(),"Actual merchant salaries use existing treasury; pre-payroll replay identical")
-	for id in merchants:check(careers.profile(id).current_role=="Merchant" and money.profile(id).last_income==4,"Only actual merchant shift receives four OriginCoin")
+	check(money.advance_day(day,a.survival,careers).ok and money.audit().valid and money.snapshot()==early_money.snapshot(),"Actual merchant duty has no automatic salary; accounting replay identical")
+	for id in merchants:check(careers.profile(id).current_role=="Merchant" and money.profile(id).last_income==0,"Actual merchant role receives no automatic salary")
 	var saved_market:=market.snapshot();var saved_money:=money.snapshot();var saved_career:=careers.snapshot()
 	var loaded:=Market.new(a.world,a.stock,a.owner,a.camp)
 	check(loaded.restore(JSON.parse_string(JSON.stringify(saved_market)),day,a.survival,a.stock.snapshot()) and loaded.snapshot()==saved_market,"Exact current sale and stock receipt JSON restore")

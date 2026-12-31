@@ -402,6 +402,7 @@ func snap_tile_site(id:String,lat:float,lon:float,orientation:int,w:Variant=0,d:
 	return Tiles.snap(_world,lat,lon,Tiles.dimensions(def,orientation))
 func tile_drag(a:Array,b:Array,id:String="")->Dictionary:return Tiles.drag(_world,a,b,Plots.minimum(id),Plots.maximum(id))
 func current_day()->int:return _day
+func construction_serial()->int:return _serial
 func crew_capacity()->int:return _crew_total
 func pending_work()->bool:
 	return not _pending.is_empty() or (_calendar_enabled and (int(_stock.clock)!=_calendar_offset+_day*24 or (_stock.has_method("is_tick_pending") and _stock.is_tick_pending())))
@@ -1371,30 +1372,25 @@ func density_redevelopment_quote(id:String,day:int,techs:Array,era:String,living
 	if not missing.is_empty():return _result(false,"Full construction bill must be available after salvage.",{"materials":total,"available_after_salvage":available,"missing":missing})
 	return _result(true,"",{"day":day,"source":old.duplicate(true),"candidate":candidate,"target_stages":target.stages.size(),"demolition_quote":demolition,"materials":total,"available_after_salvage":available,"hours":hours,"living":living,"other_operational_beds":spare,"target_capacity":int(target.capacity),"source_capacity":int(source.capacity),"receipt_capacity":_stock.receipt_capacity_remaining()})
 
-## Internal session-only synchronous commit of a freshly validated quote.
-## The candidate is not indexed/published before its ordinary payment.
-## All subsequent salvage mutations are a preflighted atomic stock batch.
-func _commit_density_redevelopment(q:Dictionary,money,price:int,techs:Array)->Dictionary:
+## Fresh synchronous quote; only owned material salvage and named labor.
+## The money arguments are retained for response/caller compatibility; no
+## fee is valid, and the money owner is never mutated by redevelopment.
+func _commit_density_redevelopment(q:Dictionary,_money,price:int,techs:Array)->Dictionary:
 	var old:Dictionary=q.source;var candidate:Dictionary=q.candidate
 	var old_id:=str(old.id);var new_id:=str(candidate.id);var demolition:Dictionary=q.demolition_quote
-	if str(candidate.get("definition_id",""))!=density_redevelopment_target(str(old.get("definition_id",""))) or _records.get(old_id,{})!=old or _records.has(new_id) or new_id!="BUILD-%08d"%(_serial+1) or not money.can_purchase_prospective(candidate,price,_day) or not _stock.can_redevelopment_salvage(old_id,demolition.resources,new_id,int(q.target_stages)):return _result(false,"Reviewed replacement changed; no construction or payment was made.")
+	if price!=0 or str(candidate.get("definition_id",""))!=density_redevelopment_target(str(old.get("definition_id",""))) or _records.get(old_id,{})!=old or _records.has(new_id) or new_id!="BUILD-%08d"%(_serial+1) or not _stock.can_redevelopment_salvage(old_id,demolition.resources,new_id,int(q.target_stages)):return _result(false,"Reviewed replacement changed; original home preserved.")
 	_records[new_id]=candidate
-	if not money.purchase(new_id,price,_day):
-		_records.erase(new_id)
-		return _result(false,"OriginCoin purchase rejected; original home preserved.")
 	if not _stock.commit_redevelopment_salvage(old_id,demolition.resources,new_id,int(q.target_stages)):
-		# Unexpected invariant failure before demolition: retain only a valid
-		# ordinary cancelled plan and voided fee receipt, never destroy the home.
+		# Before demolition, an unexpected stock failure retains a valid
+		# ordinary cancelled plan. No coin was paid or refunded.
 		candidate.status="cancelled";candidate.crew=0;candidate.cancelled_stage=0;candidate.blocker="replacement cancelled before demolition"
 		_serial+=1
-		if not money.rollback_purchase(new_id,_day):push_error("Prevalidated redevelopment purchase rollback failed")
 		return _result(false,"Redevelopment salvage failed; original home preserved and new plan cancelled.")
-	# From here there are no fallible checks or interleaved owner callbacks.
 	_records[old_id]["demolition"]={"day":_day,"hour":demolition.hour,"refund_pct":demolition.refund_pct,"resources":demolition.resources.duplicate(true),"techs":techs.duplicate()}
 	_unindex_occupation(old_id)
 	_records[old_id].status="cancelled";_records[old_id].blocker="demolished"
 	_serial+=1;_index_occupation(new_id)
-	return _result(true,"Old home removed with paid-material salvage; new higher-capacity home planned, not yet habitable.",{"instance":get_instance(new_id),"previous_instance_id":old_id,"demolition":_records[old_id].demolition.duplicate(true),"origincoin_paid":price})
+	return _result(true,"Old home removed with paid-material salvage; new higher-capacity home planned, not yet habitable.",{"instance":get_instance(new_id),"previous_instance_id":old_id,"demolition":_records[old_id].demolition.duplicate(true),"origincoin_paid":0})
 
 func expected_demolition_external_ids()->Array:
 	var ids:Array=[]

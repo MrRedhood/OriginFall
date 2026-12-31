@@ -132,7 +132,8 @@ func compare_owned(old:Dictionary,s,e,label:String)->void:
 					for role in wallet[field]:check(wallet[field][role]==new_wallet[field].get(role,-1),label+" "+id+" "+field+" "+role)
 				else:check(wallet[field]==new_wallet[field],label+" "+id+" "+field)
 		if old.citizen_money.has("currency"):
-			check(equal_value(old.citizen_money.currency,money.currency),label+" exact currency progression, tax, public budget and purchases")
+			var old_currency:Dictionary=old.citizen_money.currency.duplicate(true);old_currency.tax_rate=0
+			check(equal_value(old_currency,money.currency),label+" exact currency progression, public balance and purchases; former tax rate retired")
 		else:
 			check(money.currency.legacy and money.currency.stage==0 and money.currency.tax_rate==0 and money.currency.public_balance==0,label+" historical finite credit converted into legacy cloth currency, no free money")
 	else:
@@ -226,7 +227,7 @@ func run()->void:
 		if name=="schema1_research":
 			check(a.current_era()=="Copper Age" and a.research.historical_purchases.get("medicine_novice")==3 and a.research.purchased.medicine_novice==20,name+" historical school-earned points and old paid purchase date/cost retained")
 		if name=="currency_catalog":
-			check(a.current_era()=="Bronze Age" and a.money.purchase_state().stage_index==1 and a.money.purchase_state().tax_rate==25 and a.money.purchase_state().public_balance>0,name+" real post-unlock tax and metal OriginCoin balances")
+			check(a.current_era()=="Bronze Age" and a.money.purchase_state().stage_index==1 and a.money.purchase_state().tax_rate==0 and a.money.purchase_state().public_balance>0,name+" real historical tax balance preserved; no operative tax, metal OriginCoin")
 			var def:Dictionary=a.construction.definition("LGT-000002")
 			check(Playability.building(def,a.catalog,a.construction).get("status")=="reference_only",name+" formerly buildable exterior not misrepresented as operational now")
 			check(a.construction.instance_count()==5,name+" previously built reference exterior retained")
@@ -273,7 +274,7 @@ func run()->void:
 			var recovered:Dictionary=restored.restore_previous(destination)
 			check(not recovered.is_empty() and recovered.restore_generation=="previous",name+" explicit exact historical previous restore")
 			if not recovered.is_empty():
-				check(restored.money.purchase_state().stage_index==1 and restored.money.purchase_state().tax_rate==25,name+" recovered money state")
+				check(restored.money.purchase_state().stage_index==1 and restored.money.purchase_state().tax_rate==0,name+" recovered money state")
 				check(restored.save_recovered(recovered.ecology,destination,recovered.view),name+" explicit recovered save")
 				var damaged_preserved:=false
 				for file in DirAccess.open("user://").get_files():

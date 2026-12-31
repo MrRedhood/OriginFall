@@ -280,6 +280,25 @@ func crisis_view()->Dictionary:
 
 # Small optional profile query; no change to the full resident row or
 # bounded render projection. Unknown/dead IDs expose no current symptoms.
+# Previous completed daily evidence, not a diagnosis or new exposure model.
+func sanitation_need(id:String)->Dictionary:
+	var st:Dictionary=states.get(id,{})
+	if st.is_empty() or int(st.death_day)>=0:return {}
+	return {"exposure":int(st.sanitation_exposure),"illness_days":int(st.illness_days)}
+
+# Cheap actual resident counts for the Needs view. Eligibility is potential
+# before the next day's available staff/work and voluntary visit selection.
+func sanitation_queue(day:int)->Dictionary:
+	var exposed:=0;var ill:=0;var eligible:=0
+	for id in states:
+		var st:Dictionary=states[id]
+		if int(st.death_day)>=0:continue
+		var p:Dictionary=_people[id];var risk:bool=int(st.sanitation_exposure)>0 or int(st.illness_days)>0
+		if int(st.sanitation_exposure)>0:exposed+=1
+		if int(st.illness_days)>0:ill+=1
+		if risk and int(p.joined_day)<day+1 and day+1-int(p.birth_day)>=5*365:eligible+=1
+	return {"exposed":exposed,"ill":ill,"eligible_risk":eligible}
+
 func crisis_status(id:String)->Dictionary:
 	var st:Dictionary=states.get(id,{})
 	if st.is_empty() or int(st.death_day)>=0:return {}
@@ -414,7 +433,14 @@ func _sheltered(ids:Array,day:int,temp:float)->Dictionary:
 
 func thermal_status(id:String)->Dictionary:return thermal.status(id)
 
-func thermal_clothing_view()->Dictionary:return thermal.clothing.view(last_day,living_residents())
+func thermal_clothing_view()->Dictionary:
+	# The Needs card requires counts only, not every resident's relationship,
+	# name, profession, or age-stage projection. Keep exact previous birth-day
+	# eligibility; only bounded current living adult IDs cross the owner boundary.
+	var adults:Array[String]=[]
+	for id in states:
+		if int(states[id].death_day)<0 and last_day-int(_people[id].birth_day)>=18*365:adults.append(str(id))
+	return thermal.clothing.view(last_day,adults)
 func set_thermal_clothing_distribution(value:bool,day:int)->bool:
 	if day!=last_day or _construction.current_day()!=day or _construction.pending_work() or _stock.is_tick_pending() or _stock.clock!=day*24:return false
 	thermal.clothing.set_enabled(value,day);return true
@@ -496,13 +522,87 @@ func _life_history_matches(candidate:Dictionary,query:String,careers,safety)->bo
 	var date:="%s %d Year %d %d-%02d-%02d day %d"%[row.month_name,row.month_day,row.year,row.year,row.month,row.month_day,row.day]
 	return ("%s %s %s %s %s %s"%[row.name,row.entity_id,row.kind,row.get("cause",""),row.get("profession",""),date]).to_lower().contains(query)
 
+# Month ordinals are arithmetic in the actual fixed civil calendar.
+# The full month span may be centuries long; never allocate/scan that
+# span. A query selects one year or YYYY-MM, and one bounded page counts
+# only real dated births/deaths from the authoritative identity registry.
+static func _life_month_ordinal(day:int)->int:
+	var date:=CivilCalendar.date(day)
+	return (int(date.year)-1)*12+int(date.month)
+
+static func _life_month_start(ordinal:int)->int:
+	@warning_ignore("integer_division")
+	var year:int=ordinal/12
+	var month:=posmod(ordinal,12)
+	var start:=year*365-CivilCalendar.START_DAY
+	for i in month:start+=int(CivilCalendar.MONTH_DAYS[i])
+	return start
+
+func _life_month_page(day:int,query:String,cursor:Dictionary,direction:String)->Dictionary:
+	var minimum:=_life_month_ordinal(start_day)
+	var maximum:=_life_month_ordinal(day)
+	var low:=minimum;var high:=maximum
+	var needle:=query.strip_edges().to_lower().trim_prefix("year ")
+	if not needle.is_empty():
+		var parts:=needle.split("-",true)
+		var valid:=parts.size() in [1,2] and parts[0].is_valid_int()
+		var year:=int(parts[0]) if valid else 0
+		if year<1 or year>int(CivilCalendar.date(MAX_DAY).year):valid=false
+		var month:=0
+		if valid and parts.size()==2:
+			valid=parts[1].is_valid_int()
+			month=int(parts[1]) if valid else 0
+			valid=valid and month>=1 and month<=12
+		if not valid:high=low-1
+		else:
+			low=maxi(low,(year-1)*12+(month-1 if month>0 else 0))
+			high=mini(high,(year-1)*12+(month-1 if month>0 else 11))
+	var total:=maxi(0,high-low+1)
+	var newest:=high
+	var oldest:=maxi(low,newest-LIFE_HISTORY_PAGE_SIZE+1)
+	if direction!="first":
+		# The canonical cursor identifies a recorded month, never a caller
+		# invented ordinal or a day from outside the chosen recorded range.
+		var key:String=cursor.key
+		if not key.begins_with("month:") or not key.trim_prefix("month:").is_valid_int():return {}
+		var anchor:=int(key.trim_prefix("month:"))
+		if key!="month:"+str(anchor) or anchor<low or anchor>high or int(cursor.day)!=maxi(start_day,_life_month_start(anchor)):return {}
+		if direction=="older":
+			newest=anchor-1;oldest=maxi(low,newest-LIFE_HISTORY_PAGE_SIZE+1)
+		else:
+			newest=mini(high,anchor+LIFE_HISTORY_PAGE_SIZE);oldest=maxi(anchor+1,newest-LIFE_HISTORY_PAGE_SIZE+1)
+	var rows:Array[Dictionary]=[]
+	for ordinal in range(newest,oldest-1,-1):
+		var from:=maxi(start_day,_life_month_start(ordinal))
+		var through:=mini(day,_life_month_start(ordinal+1)-1)
+		var date:=CivilCalendar.date(from);var end:=CivilCalendar.date(through)
+		rows.append({"kind":"month","key":"month:"+str(ordinal),"day":from,"month_name":str(date.name),"month":int(date.month)+1,"year":int(date.year),"month_day":int(date.day),"through_month_day":int(end.day),"month_days":int(date.month_days),"complete":int(date.day)==1 and int(end.day)==int(date.month_days),"current":ordinal==maximum,"births":0,"deaths":0})
+	if not rows.is_empty():
+		var first_day:int=rows.back().day
+		var last_day_in_page:=mini(day,_life_month_start(newest+1)-1)
+		for id in states:
+			var person:Dictionary=_people.get(id,{})
+			if person.is_empty():return {}
+			var born:=int(person.birth_day);var died:=int(states[id].death_day)
+			# Only dates inside this page need calendar conversion. Founding
+			# residents are not invented births; absent deaths are not events.
+			if not bool(person.opening_resident) and born>=first_day and born<=last_day_in_page:
+				var i:=newest-_life_month_ordinal(born);rows[i].births+=1
+			if died>=first_day and died<=last_day_in_page:
+				var i:=newest-_life_month_ordinal(died);rows[i].deaths+=1
+	var offset:=0 if direction=="first" else clampi(high-newest,0,total)
+	var first:Dictionary={} if rows.is_empty() else {"key":rows.front().key,"day":rows.front().day}
+	var last:Dictionary={} if rows.is_empty() else {"key":rows.back().key,"day":rows.back().day}
+	return {"ok":true,"day":day,"total":total,"offset":offset,"rows":rows,"page_size":LIFE_HISTORY_PAGE_SIZE,"has_previous":not rows.is_empty() and offset>0,"has_next":not rows.is_empty() and offset+rows.size()<total,"first":first,"last":last}
+
 func life_history_page(day:int,filter:String="all",query:String="",cursor:Dictionary={},direction:String="first",careers=null,safety=null)->Dictionary:
 	if day!=last_day or families==null or _construction==null or _stock==null or _construction.current_day()!=day or _construction.pending_work() or _stock.is_tick_pending() or int(_stock.clock)!=day*24:return {}
-	if filter not in ["all","birth","death"] or query.length()>LIFE_HISTORY_QUERY_MAX or direction not in ["first","older","newer"]:return {}
+	if filter not in ["all","birth","death","months"] or query.length()>LIFE_HISTORY_QUERY_MAX or direction not in ["first","older","newer"]:return {}
 	if (careers!=null and not careers.synchronized(day)) or (safety!=null and not safety.synchronized(day)):return {}
 	if direction=="first":
 		if not cursor.is_empty():return {}
 	elif cursor.size()!=2 or not cursor.get("key") is String or str(cursor.key).length()>80 or not _whole(cursor.get("day"),0,day):return {}
+	if filter=="months":return _life_month_page(day,query,cursor,direction)
 	var needle:=query.strip_edges().to_lower()
 	var rows:Array[Dictionary]=[]
 	var total:=0;var preceding:=0;var anchor_found:=direction=="first"

@@ -138,12 +138,13 @@ func run()->void:
 	check(tile.stock_badge=="Need stock" and not view.preview.disabled,"Live first-stage shortage badge; reviewing a site remains allowed")
 	ctx["origincoin"]={"active":true,"public_balance":0};view._refresh_access(true)
 	tile=view._active_tiles.get(0)
-	check(tile!=null and tile.stock_badge=="Need both","Actual stock shortage plus fixture's insufficient public funds")
+	check(tile!=null and tile.stock_badge=="Need stock" and not tile.stock_tip.contains("OriginCoin") and not view.preview.disabled,"Actual stock shortage alone; zero player funds are not a construction blocker")
 	check(stock.release_reservation("test:card-first-hold"),"Release the actual reserved inventory")
 	view._refresh_access()
-	check(tile.stock_badge=="Need coin","Live stock restoration does not invent public funds")
+	check(tile.stock_badge=="All stock" and not tile.stock_tip.contains("OriginCoin"),"Restored real stock covers the plan even at zero player funds")
+	var material_tip:String=tile.stock_tip
 	ctx.origincoin.public_balance=99999;view._refresh_access()
-	check(tile.stock_badge=="All stock","Current fixture public balance covers the exact plan price")
+	check(tile.stock_badge=="All stock" and tile.stock_tip==material_tip,"Wallet wealth has no role in material-readiness card")
 	var later_resource:="alluvial_clay"
 	check(not selected.stages[0].materials.has(later_resource) and stock.reserve_inputs({later_resource:stock.available(later_resource)},"test:card-later-hold"),"Actual later-stage shortage kept separate")
 	view._refresh_access()

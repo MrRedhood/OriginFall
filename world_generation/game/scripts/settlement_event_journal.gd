@@ -77,6 +77,11 @@ func is_tax_pending()->bool:
 static func tax_pressure(active:bool,rate:int,wellbeing:float)->bool:
 	return active and rate>=50 and rate<=100 and is_finite(wellbeing) and wellbeing>=0.0 and wellbeing<=60.0
 
+func retire_tax_policy(day:int)->void:
+	if is_tax_pending():
+		record(day,"Historical income tax decision closed: taxation has been removed. Trade goods to earn OriginCoin.","result")
+		pending={}
+
 func observe_tax_pressure(day:int,active:bool,rate:int,wellbeing:float)->void:
 	if day<0:return
 	var pressure:=tax_pressure(active,rate,wellbeing)

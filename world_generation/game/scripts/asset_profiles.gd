@@ -21,6 +21,8 @@ const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
 const PortableCatalog=preload("res://game/scripts/city_portable_shelter_catalog.gd")
+const MaterialTrade=preload("res://game/scripts/city_player_material_trade.gd")
+const NoticeBoard=preload("res://game/scripts/city_public_notice_board.gd")
 const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const YardPlots=preload("res://game/scripts/livestock_plot_catalog.gd")
@@ -103,7 +105,7 @@ func definition(asset_id:String)->Dictionary:
 	if SafetyBuildings.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==SafetyBuildings.definition(asset_id):return SafetyBuildings.profile(asset_id)
 	if TrainingBuildings.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==TrainingBuildings.definition(asset_id):return TrainingBuildings.profile(asset_id)
 	if YardPlots.is_storage_yard(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==YardPlots.base_definition(asset_id):
-		return {"name":"Open dry storage yard","category":"Storage plot","description":"Drag a 2–50 tile rectangle on drained land. Four units per square metre; completed construction only.","use":"Reserve and retrieve owned durable stone and timber. No fresh food, water, automatic delivery or free stock.","find":"Select Stores, survey level dry terrain near the settlement.","acquire":"Paid branches, river pebbles and construction labor scale with size.","status":"Playable procedural gameplay definition; no additional authored visual asset.","era":"Stone Age","source":"Starter raised-basket storage policy BLD-000021; separate open-yard gameplay variant."}
+		return {"name":"Open dry storage yard","category":"Storage plot","description":"Drag a 2–50 tile rectangle on drained land. Four units per square metre; completed construction only.","use":"Reserve and retrieve owned durable stone and timber. Completed yards support compatible whole-lot local cargo within 160 m via a paid carrier and actual named shifts. Opt-in replenishment needs a carrier already at source; no empty return, regional freight, fresh food, water or free stock.","find":"Select Stores, survey level dry terrain near the settlement.","acquire":"Paid branches, river pebbles and construction labor scale with size.","status":"Playable procedural gameplay definition; no additional authored visual asset.","era":"Stone Age","source":"Starter raised-basket storage policy BLD-000021; separate open-yard gameplay variant."}
 	if StorageBuildings.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==StorageBuildings.definition(asset_id):return StorageBuildings.profile(asset_id)
 	if Industry.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==Industry.definition(asset_id):return Industry.profile(asset_id)
 	if ExtraHousing.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==ExtraHousing.definition(asset_id):return ExtraHousing.profile(asset_id)
@@ -139,6 +141,20 @@ func definition(asset_id:String)->Dictionary:
 		result["find"]="Complete the original reserved drained site. A cellar holds only approved stocks; grains, meat, seeds and water require other specific stores."
 		result["acquire"]="Unlock the original Neolithic Industry family, pay the existing three construction stages, then deposit genuine harvested root crops."
 		result["status"]="Verified original authored cellar exterior within unchanged 10 × 8 m paid reservation; finite owned crop storage implemented."
+	if not result.is_empty() and asset_id==MaterialTrade.ID and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and MaterialTrade.matches(construction_catalog.definition(asset_id)):
+		result["profile_construction_scope"]="staged_construction"
+		result["description"]="Original authored building-materials supply yard, 11.65 × 9.85 m geometry within the unchanged paid 13 × 11 m reservation."
+		result["use"]="Player-confirmed purchases and sales of exact owned building materials with one finite abstract external merchant. Transparent prices, finite material lots and counterparty credits. No tax, passive income, automatic sale or stock restock."
+		result["find"]="Completed researched yard on eligible drained ground. Select within 120 m to trade using OriginCoin after currency research."
+		result["acquire"]="Pay the three historical construction stages and research Neolithic Industry and OriginCoin. Only actual confirmed sales earn player credits."
+		result["status"]="Finite player material trading implemented; no global NPC civilizations, merchant circulation or automatic income."
+	if not result.is_empty() and asset_id==NoticeBoard.ID and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and NoticeBoard.matches(construction_catalog.definition(asset_id)):
+		result["profile_construction_scope"]="staged_construction"
+		result["description"]="Original authored public information board, 3 × 1.8 m exterior within the historical paid 10 × 8 m site."
+		result["use"]="Read actual settlement notices, current work requests, trade balance and nearby cargo. Bounded read-only civic information; no new jobs, trade, money or citizen bonuses."
+		result["find"]="Complete a researched board on the original drained site; select it within 120 m to read."
+		result["acquire"]="Unlock the original Neolithic Industry family and complete its existing three paid construction stages."
+		result["status"]="Verified authored board and civic-information interaction; no additional economic simulation."
 	if not result.is_empty() and asset_id==Winnowing.ID and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and Winnowing.matches(construction_catalog.definition(asset_id)):
 		result["profile_construction_scope"]="staged_construction"
 		result["use"]="Manual cleaning for exact owned bread, durum, einkorn and emmer wheat. Paid elapsed labor produces grain and bran only; straw is credited once by the separate crop-harvest owner, never here. No powered equipment."
@@ -250,6 +266,9 @@ static func managed_livestock_observed(ecology,construction,survival,id:String,s
 		"Managed life stage":stage.capitalize()+(" · deceased" if not living else ""),
 		"Care ledger":("Last prepared day %d, for game day %d" %[h.last_day,h.last_day+1]) if h.last_day>=0 else "No completed preparation recorded"
 	}
+	observed["Care priority eligible"]=living and construction.structurally_ready(pen_id) and h.members.get(pen_id,{}).has(id)
+	observed["Care priority active"]=living and h.care_target(pen_id)==id
+	observed["Individual ration priority"]=("First claim on future ordinary pen rations; keeper and stock required" if observed["Care priority active"] else "Ordinary pen allocation order")
 	if int(actor.get("represented_count",1))>1:observed["Managed life stage"]+=" · representative group of %d"%int(actor.represented_count)
 	var gestation:Dictionary=life.get("gestation",{})
 	var pending:Dictionary=life.get("pending_birth",{})

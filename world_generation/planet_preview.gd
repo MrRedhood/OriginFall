@@ -626,7 +626,7 @@ func _ready()->void:
 		return {"speed":living.game_speed,"day":completed_day,"message":living.message,"calendar_target":living.calendar_target,"calendar_pending":living.calendar_target>completed_day})
 	hud_layout.configure_observation(_frame_observation_snapshot)
 	hud_layout.configure_region_status(_visible_region_status)
-	hud_layout.configure_needs(_settlement_needs_view,_open_needs_target,_city_clothing_distribution)
+	hud_layout.configure_needs(_settlement_needs_view,_open_needs_target,_city_clothing_distribution,_city_preventive_wash_priority)
 	hud_layout.configure_economy(_economy_view,_open_economy_target)
 	hud_layout.configure_stocks(func():
 		var values:Dictionary={}
@@ -1452,7 +1452,7 @@ func _visible_region_status()->String:
 		if not finances.get("active",false):summary+="\n\nResource economy · OriginCoin not yet researched."
 		else:
 			var today:Dictionary=finances.get("last_totals",{})
-			summary+="\n\nOriginCoin • %s · day %d\nPublic construction budget: %d · wage reserve: %d · private wallets: %d\nIncome tax: %d%% · collected %d\nWages paid: %d · living costs paid: %d · unpaid costs: %d\nPublic money misconduct: %d cases · %d recovered · %d outstanding"%[str(finances.get("stage","")),int(finances.day),int(finances.public_balance),int(finances.treasury),int(finances.private_total),int(finances.tax_rate),int(finances.tax_collected),int(today.get("wages_paid",0)),int(today.get("living_cost_paid",0)),int(today.get("living_cost_unpaid",0)),int(finances.misconduct_cases),int(finances.recovered),int(finances.outstanding_diverted)]
+			summary+="\n\nOriginCoin • %s · day %d\nPlayer trade balance: %d · finite merchant reserve: %d\nGoods sold: %d OC · goods purchased: %d OC\nBuildings and internal cargo require materials and labor; no tax or construction fee."%[str(finances.get("stage","")),int(finances.day),int(finances.public_balance),int(finances.treasury),int(finances.get("trade_sales_coin",0)),int(finances.get("trade_purchases_coin",0))]
 	return summary
 
 func _inspect_candidates()->Array:
@@ -1857,6 +1857,8 @@ func _setup_workshop()->void:
 	construction_panel.bind_route_planner(_route_strip_quote)
 	construction_panel.bind_density_redevelopment(_density_redevelopment_quote)
 	construction_panel.bind_livestock_keeper_options(workshop.livestock_keeper_options)
+	construction_panel.bind_notice_board(_public_notice_board_view)
+	construction_panel.bind_material_trade(_material_trade_view,_material_trade_quote)
 	if recipe_book!=null:recipe_book.bind_workshop(workshop.construction,workshop.production,_workshop_context)
 	workshop_dirty=true;workshop_last_day=-1;workshop_save="";pending_gather={};selected_natural_id="";pending_discovery=false;pending_loose=""
 
@@ -1874,6 +1876,7 @@ func _settlement_needs_view()->Dictionary:
 		_needs_cache=owner.settlement_needs_snapshot()
 		_needs_cache["quotas"]=workshop.quota_view()
 		if workshop.survival!=null:_needs_cache["thermal_clothing"]=workshop.survival.thermal_clothing_view()
+		if workshop.hygiene!=null and workshop.survival!=null:_needs_cache["preventive_wash"]=workshop.hygiene.preventive_view(workshop.survival,workshop.current_techs(),workshop.current_era())
 		_needs_cache["owner_key"]=owner_key;_needs_cache_key=key
 	return _needs_cache
 
@@ -2009,6 +2012,10 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 		var ctx:=_workshop_context()
 		if ctx.is_empty():return {"ok":false,"reason":"Select a genuine local target."}
 		result=workshop.command_portable_shelter(cmd,float(ctx.lat),float(ctx.lon),_current_game_day())
+	elif str(cmd.get("action",""))=="confirm_material_trade":
+		var ctx:=_workshop_context()
+		if not ctx.has("lat") or not ctx.has("lon"):return {"ok":false,"reason":"Select a genuine local trade yard."}
+		result=workshop.command_material_trade(cmd,float(ctx.lat),float(ctx.lon),_current_game_day())
 	elif str(cmd.get("action","")) in ["surface_bind","surface_clear"]:
 		var ctx:=_workshop_context()
 		if ctx.is_empty():return {"ok":false,"reason":"Select an actual collection worksite."}
@@ -2055,12 +2062,11 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 			if action=="redevelop_housing_density" and result.get("instance") is Dictionary:
 				var building:Dictionary=workshop.construction.definition(str(result.instance.definition_id))
 				city_journal.track_project(str(result.instance.id),str(building.name))
-				text="Redeveloped old shelter site; %s planned (new beds only on completion). Recovered %d%% of paid materials; paid %d OriginCoin."%[str(building.name),int(result.demolition.refund_pct),int(result.origincoin_paid)]
+				text="Redeveloped old shelter site; %s planned (new beds only on completion). Recovered %d%% of paid materials."%[str(building.name),int(result.demolition.refund_pct)]
 			if action=="place" and result.get("instance") is Dictionary:
 				var building:Dictionary=workshop.construction.definition(str(cmd.get("definition_id","")))
 				var name:String=str(building.get("name","Building"))
 				city_journal.track_project(str(result.instance.id),name);text=name+" construction planned."
-				if result.has("origincoin_paid"):text+=" Paid %d OriginCoin from public tax budget."%int(result.origincoin_paid)
 			if text.is_empty():text=action.capitalize().replace("_"," ")+" accepted."
 			city_journal.record(_current_game_day(),text,"result")
 	workshop_dirty=true
@@ -2201,7 +2207,7 @@ func _city_journal_tick()->void:
 	elif ms-_journal_poll_ms<500:return
 	_journal_poll_ms=ms
 	if workshop.money!=null and workshop.survival!=null:
-		city_journal.observe_tax_pressure(d,workshop.money.active() and not workshop.extinct(),int(workshop.money.tax_rate),workshop.survival.mean_wellbeing())
+		city_journal.retire_tax_policy(d)
 	city_journal.observe_projects(d,_settlement_needs_view(),workshop.construction)
 
 func _city_reserve_alerts()->Array[Dictionary]:
@@ -2228,11 +2234,6 @@ func _city_journal_view()->Dictionary:
 	var state:Dictionary={"day":_current_game_day(),"entries":city_journal.entries,"pending":city_journal.pending,"available_workers":available,"ready":ready,"reserve_alerts":_city_reserve_alerts()}
 	if workshop!=null and workshop.survival!=null:
 		state["history_owner"]=str(workshop.survival.get_instance_id());state["history_day"]=int(workshop.survival.last_day)
-	if city_journal.is_tax_pending() and workshop.money!=null and workshop.survival!=null:
-		state["tax_rate"]=int(workshop.money.tax_rate)
-		state["wellbeing"]=workshop.survival.mean_wellbeing()
-		state["policy_valid"]=SettlementJournal.tax_pressure(workshop.money.active(),state.tax_rate,state.wellbeing) and not workshop.extinct()
-		state["tax_strikers"]=int(workshop.survival.crisis_view().tax_strikers)
 	return state
 
 func _city_life_history_view(filter:String,query:String,cursor:Dictionary,direction:String)->Dictionary:
@@ -2247,19 +2248,7 @@ func _city_journal_choice(choice:String)->void:
 	var d:=_current_game_day()
 	var id:String=str(city_journal.pending.id)
 	if city_journal.is_tax_pending():
-		if choice not in ["relief","retain","defer"] or workshop.money==null or workshop.survival==null or workshop.extinct():return
-		var old_rate:int=workshop.money.tax_rate
-		var pressure:bool=SettlementJournal.tax_pressure(workshop.money.active(),old_rate,workshop.survival.mean_wellbeing())
-		if not pressure:
-			city_journal.observe_tax_pressure(d,workshop.money.active(),old_rate,workshop.survival.mean_wellbeing())
-			return
-		var new_rate:=old_rate-10 if choice=="relief" else old_rate
-		var result:Dictionary={}
-		if choice=="relief":
-			_journal_tax_choice_active=true
-			result=_city_tax_rate(new_rate)
-			_journal_tax_choice_active=false
-		city_journal.resolve_tax(d,choice,result,old_rate,new_rate)
+		city_journal.retire_tax_policy(d)
 		return
 	if choice not in ["one","two","defer"]:return
 	if choice=="defer":
@@ -2320,6 +2309,22 @@ func _city_workforce_view()->Dictionary:
 		residents.append(row);counts[status]=int(counts.get(status,0))+1
 	return {"day":int(careers.get("day",0)),"population":residents.size(),"available":available.size(),"worked":actual.size(),"counts":counts,"residents":residents,"crisis":workshop.survival.crisis_view()}
 
+func _material_trade_view(instance_id:String)->Dictionary:
+	if workshop==null or world==null or not workshop.ready or living==null or worker!=null or map_open:return {"ok":false,"reason":"Wait for a completed local city day."}
+	var p:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
+	return workshop.material_trade_view(instance_id,p[0],p[1],_current_game_day())
+
+func _material_trade_quote(instance_id:String,kind:String,resource:String,units:int)->Dictionary:
+	if workshop==null or world==null or not workshop.ready or living==null or worker!=null or map_open:return {"ok":false,"reason":"Wait for a completed local city day."}
+	var p:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
+	return workshop.material_trade_quote(instance_id,kind,resource,units,p[0],p[1],_current_game_day())
+
+func _public_notice_board_view(instance_id:String)->Dictionary:
+	if workshop==null or world==null or not workshop.ready or living==null or worker!=null or map_open:return {"ok":false,"reason":"Wait for a completed local city day."}
+	var context:=_workshop_context()
+	if not context.has("lat") or not context.has("lon"):return {"ok":false,"reason":"Select a local board."}
+	return workshop.notice_board_view(instance_id,float(context.lat),float(context.lon),_current_game_day(),city_journal)
+
 func _city_staffing_view()->Dictionary:
 	if workshop==null or workshop.survival==null or workshop.careers==null or workshop.education==null:return {}
 	var day:int=workshop.construction.current_day()
@@ -2336,13 +2341,18 @@ func _city_finance_view()->Dictionary:
 		if workshop.snack_market!=null:state["retail_reserve"]=workshop.snack_market.reserve_view(workshop.survival)
 	return state
 
-func _city_tax_rate(percent:int)->Dictionary:
-	if not _economy_settled():return {"ok":false,"reason":"Wait for completed simulation work"}
-	return _workshop_command({"api":1,"action":"set_origincoin_tax","percent":percent})
+func _city_tax_rate(_percent:int)->Dictionary:
+	return {"ok":false,"reason":"Taxation is retired. Sell actual goods to earn OriginCoin."}
 
 func _city_clothing_distribution(enabled:bool)->Dictionary:
 	if not _economy_settled():return {"ok":false,"reason":"Wait for completed simulation work"}
 	var result:Dictionary=_workshop_command({"api":1,"action":"set_thermal_clothing_distribution","enabled":enabled})
+	if result.get("ok",false):_needs_cache_key=[]
+	return result
+
+func _city_preventive_wash_priority(enabled:bool)->Dictionary:
+	if not _economy_settled():return {"ok":false,"reason":"Wait for completed simulation work"}
+	var result:Dictionary=_workshop_command({"api":1,"action":"set_preventive_wash_priority","enabled":enabled})
 	if result.get("ok",false):_needs_cache_key=[]
 	return result
 
@@ -2602,25 +2612,30 @@ func _process_workshop()->void:
 		var is_carcass:bool=request.kind=="carcass"
 		var is_managed_feed:bool=request.kind=="managed_feed"
 		var is_observation:bool=request.kind=="observe_wildlife"
+		var is_priority:bool=request.kind=="managed_priority"
 		var result:Dictionary
-		if is_observation:result=workshop.record_wildlife_observation(living.ecology,request.item.id,c.lat,c.lon)
+		if is_priority:result=_selected_livestock_priority_request(request.item.id,bool(request.item.enabled),d)
+		elif is_observation:result=workshop.record_wildlife_observation(living.ecology,request.item.id,c.lat,c.lon)
 		elif is_managed_feed:result=workshop.feed_managed_animal(living.ecology,request.item.id,c.lat,c.lon)
 		elif is_carcass:result=workshop.collect_carcass(living.ecology,request.item.id,c.lat,c.lon)
 		elif is_loose:result=workshop.gather_selected_loose(living.ecology,request.item,str(request.kind).substr(6),c.lat,c.lon)
 		else:result=workshop.gather_plant(living.ecology,request.item,request.kind,c.lat,c.lon)
 		if result.ok:
-			if is_observation:pass # Observation never changes biological or stock state.
+			if is_observation or is_priority:pass # Neither action changes biological or stock state immediately.
 			elif is_carcass or is_managed_feed:living.last_published=-1
 			elif not is_loose:living.accept_gather_visual(result.source_id,result.asset,result.kind)
-			if is_observation:living.message="Wildlife sighting recorded in World guide"
+			if is_priority:living.message=str(result.reason)
+			elif is_observation:living.message="Wildlife sighting recorded in World guide"
 			elif is_managed_feed:living.message="Offered one owned duckweed stock unit; the duck may eat locally during simulation"
 			else:living.message="Recovered %d %s stock units"%[int(result.units),workshop.production.resource(result.resource_id).get("name",result.resource_id)]
 			workshop_dirty=true
-		else:living.message=("Observation blocked: " if is_observation else "Gathering blocked: ")+str(result.get("error","Unknown blocker"))
+		else:living.message=("Care priority blocked: " if is_priority else "Observation blocked: " if is_observation else "Gathering blocked: ")+str(result.get("error",result.get("reason","Unknown blocker")))
 		# A queued action can finish after a player taps elsewhere or closes
 		# the card. Only update the precise original profile revision.
 		if profile_panel.visible and int(request.get("profile_revision",-1))==profile_panel.profile_revision and str(profile_panel.current.get("instance_id",""))==str(request.item.id):
-			if is_observation:
+			if is_priority:
+				profile_panel.update_action_observed(_selected_managed_livestock_observed(str(request.item.id)))
+			elif is_observation:
 				var observed:Dictionary=living.inspect_observed("animal",request.item.id)
 				observed.merge(workshop.wildlife_observations.profile_details(living.ecology,str(profile_panel.current.get("observed",{}).get("Observed species key",""))),true)
 				profile_panel.update_action_observed(observed)
@@ -2703,11 +2718,20 @@ func _natural_candidate(id:String)->Dictionary:
 		if row.id==id:return row.duplicate(true)
 	return {}
 
+func _selected_livestock_priority_request(id:String,enabled:bool,day:int)->Dictionary:
+	if workshop==null or living==null or living.ecology==null or workshop.gathering==null or workshop.gathering.ecology!=living.ecology:return {"ok":false,"reason":"Managed animal care owner unavailable."}
+	var life=living.ecology
+	var animal:Dictionary=life.entities.get(id,{})
+	var pen:String=life.husbandry.pen_for(str(animal.get("owner","")))
+	return workshop.command({"api":1,"action":"set_livestock_care_target","instance_id":pen,"animal_id":id,"enabled":enabled},day)
+
 func _gather_actions(profile:Dictionary)->Array:
 	var result:Array=[]
 	var id:String=profile.get("instance_id","")
 	if workshop==null or workshop.gathering==null:return result
 	var observed:Dictionary=profile.get("observed",{})
+	if not id.is_empty() and observed.get("Care priority eligible",false):
+		result.append({"kind":"managed_priority","label":"Toggle first ration priority"})
 	if not id.is_empty() and observed.get("Managed duck feed eligible",false) and workshop.catalog.has_resource("duckweed_biomass"):
 		result.append({"kind":"managed_feed","label":"Offer 1 owned duckweed stock unit (12 m)"})
 		return result
@@ -2737,14 +2761,15 @@ func _queue_selected_gather(kind:String)->void:
 	if not pending_gather.is_empty():
 		if not profile_panel.action_pending:profile_panel.set_action_status("Another gathering request is finishing. Try again once it completes.")
 		return
-	var item:Dictionary={"id":selected_natural_id} if kind in ["carcass","managed_feed","observe_wildlife"] else _natural_candidate(selected_natural_id)
+	var item:Dictionary={"id":selected_natural_id} if kind in ["carcass","managed_feed","observe_wildlife","managed_priority"] else _natural_candidate(selected_natural_id)
 	if item.is_empty():
 		profile_panel.set_action_status("This plant is no longer in the visible area. Select it again.");return
 	if not _gather_actions(profile_panel.current).any(func(a):return a.kind==kind):
 		profile_panel.set_action_status("This collection action is not available for the selected source.");return
+	if kind=="managed_priority":item.enabled=not bool(profile_panel.current.get("observed",{}).get("Care priority active",false))
 	pending_gather={"item":item,"kind":kind,"profile_revision":profile_panel.profile_revision}
-	living.message="Observation request queued" if kind=="observe_wildlife" else "Gathering request queued"
-	profile_panel.set_action_status(("Observation" if kind=="observe_wildlife" else "Gathering")+" queued. Waiting for the current simulation step…",true)
+	living.message="Care priority queued" if kind=="managed_priority" else "Observation request queued" if kind=="observe_wildlife" else "Gathering request queued"
+	profile_panel.set_action_status(("Care priority" if kind=="managed_priority" else "Observation" if kind=="observe_wildlife" else "Gathering")+" queued. Waiting for the current simulation step…",true)
 
 func _queue_nearest_tree()->void:
 	if workshop==null or workshop.gathering==null or not pending_gather.is_empty():return

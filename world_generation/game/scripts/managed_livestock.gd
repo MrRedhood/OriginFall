@@ -133,6 +133,22 @@ func set_protect_staples(record:Dictionary,value:Variant)->bool:
 	else:p.erase("protect_staples")
 	return true
 
+# One selected live resident of a pen can take first claim on ordinary
+# finite future rations. This is not a medical treatment or added ration.
+func care_target(pen:String)->String:
+	return str(pens[pen].get("care_target","")) if pens.has(pen) else ""
+
+func set_care_target(record:Dictionary,animal:Dictionary,enabled:Variant)->bool:
+	if not _valid_record(record) or record.get("status")!="complete" or not _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000) or not enabled is bool:return false
+	var id:String=record.id
+	if not pens.has(id) or not animal.get("alive",false) or not animal.get("id") is String or pen_for(str(animal.get("owner","")))!=id or not members.get(id,{}).has(animal.id):return false
+	var p:Dictionary=pens[id]
+	if p.definition_id!=record.definition_id or int(p.w)!=int(record.plot_width) or int(p.d)!=int(record.plot_depth):return false
+	if enabled:p.care_target=animal.id
+	elif care_target(id)==animal.id:p.erase("care_target")
+	else:return false
+	return true
+
 # A preference does not create a profession or override the actual
 # eligible/idle workforce passed by the settlement owner.
 func preferred_keeper(pen:String)->String:
@@ -180,6 +196,7 @@ func add_actor(a:Dictionary)->void:
 func remove_actor(a:Dictionary)->void:
 	var pen:=pen_for(str(a.get("owner","")))
 	if members.has(pen):members[pen].erase(str(a.id))
+	if care_target(pen)==str(a.id):pens[pen].erase("care_target")
 
 func reindex(actors:Dictionary)->void:
 	members.clear()
@@ -429,6 +446,9 @@ func prepare(day:int,life,owner,stock,workers:Array,era:String)->bool:
 			var ranks:Dictionary={}
 			for actor in ids:ranks[actor]=_triage_score(life.entities[actor])
 			ids.sort_custom(func(a,b):return ranks[a]>ranks[b] if ranks[a]!=ranks[b] else str(a)<str(b))
+		var target:=care_target(id)
+		if not target.is_empty() and ids.has(target):
+			ids.erase(target);ids.push_front(target)
 		var previous:Dictionary=p.rations
 		p.rations={};p.keepers=[];p.outputs={}
 		p.ready=not record.is_empty() and owner.structurally_ready(id)
@@ -549,7 +569,7 @@ func restore(raw:Variant,receipts:Dictionary,actors:Dictionary,cold,day:int)->bo
 	var seen_preferences:Dictionary={}
 	for id in raw.pens:
 		var p:Variant=raw.pens[id]
-		if not id is String or id.is_empty() or id.length()>90 or ":" in id or not p is Dictionary or p.size()!=8+int(p.has("breed_target"))+int(p.has("supply_priority"))+int(p.has("welfare_triage"))+int(p.has("protect_staples"))+int(p.has("preferred_keeper")) or p.get("definition_id") not in Plots.LIVESTOCK_IDS or not Plots.valid_size(p.get("w"),p.get("d"),p.definition_id) or not _whole(p.get("forage"),0,_forage_capacity(p)) or not p.get("ready") is bool or not p.get("keepers") is Array or p.keepers.size()>MAX_KEEPERS or not p.get("rations") is Dictionary or p.rations.size()>_capacity(p) or not _units(p.get("outputs"),_plot_outputs(p.definition_id),_capacity(p)):return false
+		if not id is String or id.is_empty() or id.length()>90 or ":" in id or not p is Dictionary or p.size()!=8+int(p.has("breed_target"))+int(p.has("supply_priority"))+int(p.has("welfare_triage"))+int(p.has("protect_staples"))+int(p.has("preferred_keeper"))+int(p.has("care_target")) or p.get("definition_id") not in Plots.LIVESTOCK_IDS or not Plots.valid_size(p.get("w"),p.get("d"),p.definition_id) or not _whole(p.get("forage"),0,_forage_capacity(p)) or not p.get("ready") is bool or not p.get("keepers") is Array or p.keepers.size()>MAX_KEEPERS or not p.get("rations") is Dictionary or p.rations.size()>_capacity(p) or not _units(p.get("outputs"),_plot_outputs(p.definition_id),_capacity(p)):return false
 		# Explicit default is noncanonical; absent means the exact old default.
 		if p.has("breed_target") and not _whole(p.breed_target,0,_capacity(p)-1):return false
 		if p.has("supply_priority") and (not _whole(p.supply_priority,0,2) or int(p.supply_priority)==1):return false
@@ -558,6 +578,10 @@ func restore(raw:Variant,receipts:Dictionary,actors:Dictionary,cold,day:int)->bo
 		if p.has("preferred_keeper"):
 			if not p.preferred_keeper is String or p.preferred_keeper.is_empty() or p.preferred_keeper.length()>120 or seen_preferences.has(p.preferred_keeper):return false
 			seen_preferences[p.preferred_keeper]=true
+		if p.has("care_target"):
+			if not p.care_target is String or p.care_target.is_empty() or not actors.has(p.care_target):return false
+			var target:Dictionary=actors[p.care_target]
+			if not target.get("alive",false) or target.get("id")!=p.care_target or raw.assignments.get(target.get("owner",""),"")!=id:return false
 		pen_index[id]=0
 		var seen:Dictionary={}
 		for keeper in p.keepers:

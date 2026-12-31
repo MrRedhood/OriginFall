@@ -54,8 +54,12 @@ func update_view(view:Dictionary)->void:
 	caption.text="%d / %d abstract stock units · separate from available stock. Retrieve whole stored lots before crafting or building."%[view.used,view.capacity]
 	if view.has("distribution"):
 		var d:Dictionary=view.distribution
-		caption.text+="\nBarter-era shortage distribution: %d food, %d water today."%[int(d.food),int(d.water)]
+		caption.text+="\nCommunal ration distribution: %d food, %d water today."%[int(d.food),int(d.water)]
 		if not str(d.worker).is_empty():caption.text+=" Named worker: "+str(d.get("worker_name",d.worker))
+		if d.get("reserve_known",false):
+			caption.text+="\nHeld provisions: %d food / %d water (%d / %d locked for cargo). Next ration shortage at current stock: %d food / %d water."%[int(d.held_food),int(d.held_water),int(d.locked_food),int(d.locked_water),int(d.deficit_food),int(d.deficit_water)]
+		if not d.get("operational",false):caption.text+="\nComplete/repair a market within 160 m of camp for communal service."
+		caption.text+="\nVoluntary whole-lot release; no added ration fee or merchant wage after OriginCoin. No passive living charge."
 		if d.capacity_reached:caption.text+=" History limit reached; manual access remains."
 	if not view.ready:caption.text+="\n"+str(view.reason)
 	_fill(stock_picker,view.choices,func(row):return "%s · %d owned"%[row.name,row.available],"No eligible available stock")

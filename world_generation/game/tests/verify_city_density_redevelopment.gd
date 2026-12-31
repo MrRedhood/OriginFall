@@ -1,7 +1,9 @@
 extends "res://game/tests/verify_city_blueprint_planning.gd"
 ## A declared flat terrain/finite stock QA scenario. All construction stages,
-## named work, research purchases, tax revenue, salvage and fees are handled by
+## named work, research purchases and salvage are handled by
 ## ordinary live owners. No injected completed building or OriginCoin balance.
+## Construction never charges currency; one pair runs without researching it,
+## remaining pairs with researched OriginCoin and no sales or public funds.
 const DensityPanel=preload("res://game/scripts/construction_panel.gd")
 const Money=preload("res://game/scripts/city_citizen_money.gd")
 const Upgrades=preload("res://game/scripts/city_construction_upgrades.gd")
@@ -156,23 +158,28 @@ func _exercise()->void:
 		check(s.construction.tile_footprint(OLD,orientation)==dims and s.construction.tile_footprint(NEW,orientation)==dims,"Real identical reserved 1m tile footprint at cardinal rotation "+str(orientation))
 	if not _need(_supply(s.construction.definition("BLD-000003"),8,"early-homes") and _supply(source,1,"old-home") and s.production.credit_external("hazelnut",12000,"fixture:density:food") and s.production.credit_external("rainwater",12000,"fixture:density:drink"),"Explicit finite QA materials/rations; no production authority bypass for construction"):quit(1);return
 	var tents:Array=[]
+	var pre_currency:Dictionary=s.money.snapshot()
 	for i in 7:
 		var plan:=place(s,"BLD-000003",750030+i*12,750030)
 		if not _need(plan.ok,"Actual pre-currency shelter plan "+str(i)):quit(1);return
+		check(plan.origincoin_paid==0 and s.money.snapshot()==pre_currency,"Pre-currency shelter placement leaves all money accounts and receipts unchanged")
 		tents.append(str(plan.instance.id))
 		check(s.command({"api":1,"action":"set_crew","instance_id":plan.instance.id,"workers":4},day).ok,"Request real willing crew")
 	s.research.earned=100 # declared accelerated QA points only; all purchases ordered
-	if not _need(_buy("currency_cloth") and s.command({"api":1,"action":"set_origincoin_tax","percent":50},day).ok,"Real currency research and actual tax policy; no injected cash"):quit(1);return
+	var currency_expected:bool=OLD!="BLD-000952"
+	if currency_expected and not _need(_buy("currency_cloth"),"Real ordered currency research, without trade or public income"):quit(1);return
+	check(s.money.active()==currency_expected and s.money.public_balance==0 and s.money.audit().valid,"Natural zero public funds before or after currency research")
+	var tax_before:Dictionary=s.money.snapshot()
+	check(not s.command({"api":1,"action":"set_origincoin_tax","percent":50},day).ok and s.money.snapshot()==tax_before,"Retired taxation cannot create public money")
 	if not _need(_to_day(20),"Actual completed daily simulation to Bronze milestone"):quit(1);return
 	print("DENSITY PREP day=",day," era=",s.current_era()," beds=",_housing()," living=",s.living_population()," funds=",s.money.public_balance," source_gate=",s.research.gates.get(OLD)," target_gate=",s.research.gates.get(NEW))
 	if not _need(s.current_era()=="Bronze Age" and _housing()==28 and s.living_population()==30 and _buy(str(s.research.gates.get(OLD,""))),"Actual other-housing completion, bronze rank, ordered source entitlement"):quit(1);return
-	while s.money.public_balance<Money.building_price(source) and day<50:
-		if not _one_day():quit(1);return
-	if not _need(s.money.public_balance>=Money.building_price(source),"Paid source funded by actual public tax revenue, not injected money"):quit(1);return
+	if not _need(s.money.active()==currency_expected and s.money.public_balance==0 and s.money.snapshot().currency.purchases.is_empty() and s.money.trade_receipts().is_empty(),"Ordinary construction requires no trade or public money"):quit(1);return
+	var source_money:Dictionary=s.money.snapshot()
 	var placed:=place(s,OLD,750045,750080,90)
-	if not _need(placed.ok,"Ordinary paid original shelter plan: "+str(placed.get("reason",""))):quit(1);return
+	if not _need(placed.ok,"Ordinary material-paid original shelter plan: "+str(placed.get("reason",""))):quit(1);return
 	old_id=str(placed.instance.id)
-	check(placed.origincoin_paid==Money.building_price(source),"Actual full source fee charged")
+	check(placed.origincoin_paid==0 and s.money.snapshot()==source_money and s.money.audit().valid,"Actual source placement charges no money before or after currency research")
 	if not _need(_assign_available(old_id,16) and _wait_complete(old_id,90),"Actual paid old-building stages completed"):quit(1);return
 	var before:=_full_state()
 	var locked:Dictionary=s.density_redevelopment_quote(old_id,day)
@@ -183,14 +190,14 @@ func _exercise()->void:
 	var inadequate:Dictionary=s.density_redevelopment_quote(old_id,day)
 	check(not inadequate.ok and str(inadequate.reason).contains("28 of 30") and _full_state()==before,"Insufficient other shelter rejects despite occupied source")
 	print("DENSITY OLD COMPLETE day=",day," condition=",s.construction.get_instance(old_id).condition," funds=",s.money.public_balance," beds=",_housing()," missing=",inadequate)
+	var spare_money:Dictionary=s.money.snapshot()
 	var spare:=place(s,"BLD-000003",750130,750100)
 	if not _need(spare.ok,"Ordinary paid spare home plan"):quit(1);return
+	check(spare.origincoin_paid==0 and s.money.snapshot()==spare_money,"Spare housing placement never creates a money purchase receipt")
 	extra_id=str(spare.instance.id)
 	if not _need(_assign_available(extra_id,8) and _wait_complete(extra_id,15),"Complete spare home with actual labor"):quit(1);return
 	check(_housing()==32+expected_capacity.x and s.living_population()==30,"Enough other operational beds before work")
-	while s.money.public_balance<Money.building_price(target) and day<140:
-		if not _one_day():quit(1);return
-	if not _need(s.money.public_balance>=Money.building_price(target),"Replacement full ordinary price funded by actual earned taxes"):quit(1);return
+	if not _need(s.money.active()==currency_expected and s.money.public_balance==0 and s.money.audit().valid,"Replacement can proceed with actual zero public OriginCoin"):quit(1);return
 	before=_full_state();check(not s.density_redevelopment_quote(old_id,day).ok and _full_state()==before,"Worn original cannot be removed; full repair required")
 	for res in source.maintenance:
 		check(s.production.credit_external(res,source.maintenance[res],"fixture:density:repair:"+str(res)),"Explicit existing repair material supply")
@@ -217,11 +224,12 @@ func _exercise()->void:
 				check(int(q.demolition_quote.resources.get(res,0))==int(int(original[res])*pct/100),"Rounded original consumed material only "+str(res)+" rate "+str(pct))
 	var q:Dictionary=s.density_redevelopment_quote(old_id,day)
 	if not _need(q.ok,"Fully eligible same-site quote: "+str(q.get("reason",""))):quit(1);return
-	check(q.candidate.tiles==s.construction.get_instance(old_id).tiles and q.candidate.orientation_deg==90 and q.candidate.status=="planned" and q.candidate.stage_index==0 and q.origincoin_price==Money.building_price(target),"Exact same oriented reserved footprint and full ordinary bill")
+	check(q.candidate.tiles==s.construction.get_instance(old_id).tiles and q.candidate.orientation_deg==90 and q.candidate.status=="planned" and q.candidate.stage_index==0 and q.origincoin_price==0 and q.origincoin_available==0,"Exact same oriented footprint and real material/labor bill, no construction fee")
 	before=_full_state()
 	var malicious:Dictionary=q.duplicate(true)
 	malicious.candidate.definition_id="BLD-000951"
 	check(not s.construction._commit_density_redevelopment(malicious,s.money,int(q.origincoin_price),s.current_techs()).ok and _full_state()==before,"Owner commit independently rejects altered target ID")
+	check(not s.construction._commit_density_redevelopment(q,s.money,1,s.current_techs()).ok and _full_state()==before,"Owner rejects forged nonzero construction fee without changing any owner")
 	check(not s.command({"api":1,"action":"redevelop_housing_density","instance_id":old_id,"token":q.token,"target_definition_id":"BLD-000951"},day).ok and _full_state()==before,"Public request cannot substitute a different target")
 	w.conditional=true
 	check(not _submit(q).ok and _full_state()==before,"Changed hazardous soil rejects stale confirmed token without demolition")
@@ -252,14 +260,9 @@ func _exercise()->void:
 	var dup_before:=_full_state()
 	check(not s.density_redevelopment_quote(old_id,day).ok and not _submit(q).ok and _full_state()==dup_before,"Existing future-stage receipt ID fails before fee or old-home mutation")
 	check(s.production.restore(ledger) and _full_state()==before,"Exact production fixture restored after rejected duplicate")
-	# Adversarial QA-only balance perturbation isolates the live preflight,
-	# then restores the exact actual earned balance; no accepted command here.
-	var actual_funds:int=s.money.public_balance
-	s.money.public_balance=0
+	# Real zero-public-budget quote succeeds; no private test balance mutation.
 	var poor_before:=_full_state()
-	check(not s.density_redevelopment_quote(old_id,day).ok and not _submit(q).ok and _full_state()==poor_before,"Insufficient fee fails before changing either owner")
-	s.money.public_balance=actual_funds
-	check(_full_state()==before and s.money.audit().valid,"Actual public account restored unchanged after adversarial rejection")
+	check(s.money.public_balance==0 and s.money.active()==currency_expected and s.density_redevelopment_quote(old_id,day)==q and _full_state()==poor_before,"Zero public funds never block an otherwise valid material-only replacement")
 	# Inspect actual Projects UI two-step behavior and token invalidation.
 	var panel=DensityPanel.new();root.add_child(panel)
 	check(panel.bind(s.construction,s.production,func():return s.context(center[0],center[1]),func(raw):return s.command(raw,day)),"Actual Projects panel binds current owner")
@@ -270,7 +273,7 @@ func _exercise()->void:
 	check(panel._density_box.visible and not panel._density_review.disabled,"Real selected shelter exposes explicit density review")
 	before=_full_state()
 	panel._density_review.pressed.emit();await process_frame
-	check(not panel._density_ticket.is_empty() and panel._density_info.text.contains("Permanent removal") and panel._density_info.text.contains(source.name) and panel._density_info.text.contains(target.name) and panel._density_info.text.contains("OriginCoin") and panel._density_info.text.contains("No new beds") and _full_state()==before,"Review displays exact fee, no state mutation")
+	check(not panel._density_ticket.is_empty() and panel._density_info.text.contains("Permanent removal") and panel._density_info.text.contains(source.name) and panel._density_info.text.contains(target.name) and panel._density_info.text.contains("crew-hours") and not panel._density_info.text.contains("OriginCoin") and panel._density_info.text.contains("No new beds") and _full_state()==before,"Review displays exact material bill and labor, no currency charge or state mutation")
 	# Legitimate fixture stock acquisition changes the quoted bill availability.
 	check(s.production.credit_external("river_gravel",1,"fixture:density:stale"),"Explicit finite resource acquisition changes relevant stock")
 	before=_full_state()
@@ -283,7 +286,7 @@ func _exercise()->void:
 	var old_paid:Dictionary={}
 	for i in source.stages.size():old_paid["build:"+old_id+":stage:"+str(i)]=s.production.reservation("build:"+old_id+":stage:"+str(i))
 	var old_stock:Dictionary=s.production.inventory_snapshot()
-	var old_currency:Dictionary=s.money.audit()
+	var old_currency:Dictionary=s.money.snapshot()
 	var old_count:int=s.construction.instance_count(true);var old_housing:=_housing()
 	panel._density_review.pressed.emit();await process_frame
 	new_id=str(q.candidate.id)
@@ -296,8 +299,8 @@ func _exercise()->void:
 	var expected:=old_stock.duplicate(true)
 	for res in q.demolition_quote.resources:expected[res]=int(expected.get(res,0))+int(q.demolition_quote.resources[res])
 	check(s.production.inventory_snapshot()==expected and s.production.audit().valid,"Only exact actual eligible salvage credited; new materials not consumed before labor")
-	check(s.money.public_balance==int(old_currency.public_balance)-int(q.origincoin_price) and s.money.audit().valid,"One real OriginCoin transfer from genuine tax budget")
-	before=_full_state();check(not _submit(q).ok and _full_state()==before,"Old quote cannot replay or charge twice")
+	check(s.money.snapshot()==old_currency and s.money.public_balance==0 and s.money.snapshot().currency.purchases.is_empty() and s.money.trade_receipts().is_empty() and s.money.audit().valid,"Replacement leaves public, treasury, private accounts and all purchase/trade receipts unchanged")
+	before=_full_state();check(not _submit(q).ok and _full_state()==before,"Old quote cannot replay or duplicate salvage")
 	panel.hide();panel.queue_free();await process_frame
 	check(_recover_owners(),"Exact JSON production + construction + money owner roundtrip after accepted paid redevelopment")
 	var damaged_data:Dictionary=s.construction.snapshot()
@@ -309,13 +312,13 @@ func _exercise()->void:
 	check(corrupt_stock.restore(s.production.snapshot()) and corrupt_owner.configure(w,corrupt_stock,s.definitions),"Isolated corrupt save owner fixture")
 	corrupt_owner.assign_camp(s.camp.point)
 	check(not corrupt_owner.restore(damaged_data),"Corrupted original paid-stage salvage receipt rejected")
-	var wrong_money:Dictionary=s.money.snapshot();wrong_money.currency.purchases[new_id].amount+=1
+	var wrong_money:Dictionary=s.money.snapshot();wrong_money.currency.purchases[new_id]={"day":day,"amount":1,"voided":false}
 	var reject_money=Money.new(w,s.construction)
-	check(not reject_money.restore(wrong_money,day,s.survival,s.careers,s.safety,s.snack_market,s.haul),"Forged replacement fee receipt rejected")
+	check(not reject_money.restore(wrong_money,day,s.survival,s.careers,s.safety,s.snack_market,s.haul),"Forged post-policy construction-fee receipt rejected")
 	# Standard construction still needs actual willing workers and elapsed days.
 	check(_assign_available(new_id,16),"Actual ordinary construction crew for replacement, respecting available requested positions")
 	if not _need(_wait_complete(new_id,90),"Actual multi-stage construction completes new residence"):print(s.construction.get_instance(new_id));quit(1);return
 	check(_housing()==old_housing+expected_capacity.y-expected_capacity.x and s.living_population()==30 and s.production.audit().valid and s.money.audit().valid,"Only elapsed complete construction raises capacity by exact authored difference and conserves all owners")
 	check(_recover_owners(),"Exact JSON owner restoration after actual new-house completion")
 	if OLD=="BLD-000952":_capacity_oracle()
-	print("CITY_DENSITY_PAIR_RESULT pair_checks=",checks-starting_checks," failures=",failures," pair=",OLD,"->",NEW," day=",day," beds_before=",old_housing," beds_after=",_housing()," paid=",q.origincoin_price," refund=",JSON.stringify(q.demolition_quote.resources)," hash=",_full_state())
+	print("CITY_DENSITY_PAIR_RESULT pair_checks=",checks-starting_checks," failures=",failures," pair=",OLD,"->",NEW," day=",day," beds_before=",old_housing," beds_after=",_housing()," currency_active=",currency_expected," public_balance=",s.money.public_balance," construction_fee=",q.origincoin_price," refund=",JSON.stringify(q.demolition_quote.resources)," hash=",_full_state())

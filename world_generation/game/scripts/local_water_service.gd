@@ -215,6 +215,20 @@ func basin_quote(id:String,lat:float,lon:float,day:int)->Dictionary:
 	if available<=0:return _fail("No accessible rainwater stock or destination capacity")
 	return {"ok":true,"instance_id":id,"resource_id":RESOURCE,"available":available,"capacity":BASIN_CAPACITY,"potable":false}
 
+## Exact next ordinary manual collection availability. A full history or
+## unavailable destination receipt is not a green water-access service even
+## when physical rainwater remains in the basin. Preserve owner error state.
+func manual_collection_quote(id:String,lat:float,lon:float,day:int)->Dictionary:
+	var prior_error:=last_error
+	var q:=basin_quote(id,lat,lon,day)
+	last_error=prior_error
+	if not q.ok:return q
+	if collection_serial>=MAX_COLLECTIONS:return {"ok":false,"reason":"Collection history capacity reached; existing water remains held"}
+	var units:=mini(MAX_TRANSFER,int(q.available))
+	if units<=0 or not production.can_credit_external(RESOURCE,units,_collection_id(collection_serial+1)):return {"ok":false,"reason":"Communal stock or production receipt capacity cannot accept collection"}
+	q["collect_units"]=units
+	return q
+
 func collect(id:String,units:int,lat:float,lon:float,day:int,request_serial:int)->Dictionary:
 	return _collect(id,units,lat,lon,day,request_serial,"")
 
@@ -612,11 +626,9 @@ func summary()->Dictionary:
 func view(instance_id:String,lat:float,lon:float,day:int)->Dictionary:
 	var building:Dictionary=construction.get_instance(instance_id)
 	if building.get("definition_id")==BASIN_TYPE:
-		var prior_error:=last_error
-		var q:=basin_quote(instance_id,lat,lon,day)
-		last_error=prior_error
+		var q:=manual_collection_quote(instance_id,lat,lon,day)
 		var b:Dictionary=basins.get(instance_id,{})
-		return {"kind":"rain_basin","remaining":int(b.get("remaining",0)),"capacity":BASIN_CAPACITY,"collected":int(b.get("collected",0)),"captured":int(b.get("captured",0)),"available":int(q.get("available",0)),"collect_units":mini(MAX_TRANSFER,int(q.get("available",0))),"ready":bool(q.ok),"reason":q.get("reason",""),"potable":false}
+		return {"kind":"rain_basin","remaining":int(b.get("remaining",0)),"capacity":BASIN_CAPACITY,"collected":int(b.get("collected",0)),"captured":int(b.get("captured",0)),"available":int(q.get("available",0)),"collect_units":int(q.get("collect_units",0)),"ready":bool(q.ok),"reason":q.get("reason",""),"reach_m":REACH_M,"potable":false}
 	if building.get("definition_id")==FELT_TYPE:
 		var b:Dictionary=stations.get(instance_id,{})
 		return {"kind":"felt_station","remaining":int(b.get("remaining",0)),"capacity":STATION_CAPACITY,"in_transit":_incoming(instance_id),"spent":int(b.get("spent",0)),"required_per_felt":FELT_WATER,"potable":false}

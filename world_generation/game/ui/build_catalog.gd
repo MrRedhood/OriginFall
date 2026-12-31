@@ -3,6 +3,7 @@ extends ColorRect
 const Playability=preload("res://game/scripts/city_playability.gd")
 const Art=preload("res://game/ui/colony_art.gd")
 const Thermal=preload("res://game/scripts/city_thermal_service.gd")
+const ManualWater=preload("res://game/scripts/city_raw_water_tanks.gd")
 const Palette=preload("res://game/ui/workbench_theme.gd")
 const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
 const Camp=preload("res://game/scripts/settler_camp.gd")
@@ -39,6 +40,8 @@ const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.g
 const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
 const PortableCatalog=preload("res://game/scripts/city_portable_shelter_catalog.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
+const MaterialTrade=preload("res://game/scripts/city_player_material_trade.gd")
+const NoticeBoard=preload("res://game/scripts/city_public_notice_board.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
 const GROUPS=["All","Homes","Food","Stores","Craft","Water","Services","Roads","Research"]
@@ -302,9 +305,6 @@ func _show_window()->void:
 		tile.caption_size=font_size-2
 		tile.tooltip_text=d.name
 		if d.get("playability")==Playability.REFERENCE:tile.tooltip_text+=" · Reference only"
-		if progress_key.size()>5 and bool(progress_key[5]) and not d.has("cell") and d.get("playability")!=Playability.REFERENCE:
-			var pricing:Dictionary=workshop._authority.placement_definition(d.id,Plots.minimum(d.id) if Plots.is_plot(d.id) else 0,Plots.minimum(d.id) if Plots.is_plot(d.id) else 0)
-			tile.tooltip_text+=" · %d OC"%Coin.building_price(pricing)
 		tile.base_tip=tile.tooltip_text
 		_update_tile_stock(tile,context)
 		tile.toggle_mode=true
@@ -339,10 +339,8 @@ func _stock_status(d:Dictionary,context:Dictionary)->Dictionary:
 	var full_ok:=true
 	for id in total:
 		if int(workshop._production.available(id))<int(total[id]):full_ok=false;break
-	var coin:Dictionary=context.get("origincoin",{})
-	var coin_ok:=not bool(coin.get("active",false)) or int(coin.get("public_balance",-1))>=Coin.building_price(definition)
-	var badge:="All stock" if full_ok and coin_ok else "Stage 1 OK" if first_ok and coin_ok else "Need both" if not first_ok and not coin_ok else "Need stock" if not first_ok else "Need coin"
-	var reason:="Standard materials for "+("minimum plot" if minimum>0 else "this footprint")+": "+("all stages held in available stock" if full_ok else "first stage held in available stock" if first_ok else "first-stage materials missing")+". "+("Current public funds cover price. " if coin_ok and coin.get("active",false) else "Public OriginCoin short. " if not coin_ok else "")+"Stock check only; site and labor still need review."
+	var badge:="All stock" if full_ok else "Stage 1 OK" if first_ok else "Need stock"
+	var reason:="Standard materials for "+("minimum plot" if minimum>0 else "this footprint")+": "+("all stages held in available stock" if full_ok else "first stage held in available stock" if first_ok else "first-stage materials missing")+". Stock check only; site and labor still need review."
 	return {"badge":badge,"reason":reason}
 
 func _update_tile_stock(tile:Tile,context:Dictionary)->void:
@@ -355,8 +353,7 @@ func _update_tile_stock(tile:Tile,context:Dictionary)->void:
 	tile.queue_redraw()
 
 func _refresh_visible_stock(context:Dictionary)->void:
-	var coin:Dictionary=context.get("origincoin",{})
-	var key:Array=[workshop._production.economy_revision(),bool(context.get("camp",false)),context.get("techs",[]),bool(context.get("quota_boundary",true)),bool(coin.get("active",false)),int(coin.get("public_balance",0))]
+	var key:Array=[workshop._production.economy_revision(),bool(context.get("camp",false)),context.get("techs",[]),bool(context.get("quota_boundary",true))]
 	if key==_stock_badge_key:return
 	_stock_badge_key=key.duplicate(true)
 	for tile in _active_tiles.values():_update_tile_stock(tile,context)
@@ -561,6 +558,7 @@ func _populate()->void:
 		var words:="%s %s %s %s %s %s"%[d.name,requirements.get(d.id,d.era),d.id,kind,d.get("v1_biome",""),d.get("v1_archetype","")]
 		if d.id=="BLD-910003":words+=" clinic health"
 		words+=" "+StorageBuildings.search_aliases(str(d.id))
+		if d.id==MaterialTrade.ID:words+=" trade trading merchant materials exchange"
 		if locked.has(d.id):words+=" "+str(locked[d.id])
 		if not query.is_empty() and not words.to_lower().contains(query):continue
 		if d.id==selection.get("id",""):chosen=matches.size()
@@ -634,11 +632,15 @@ func _describe()->void:
 		if ExtraHousing.has(str(d.id)):rows.append("Housing style · "+str(d.get("housing_biome","")))
 		if str(d.get("v1_archetype",d.id))!=d.id:rows.append("Shared housing rules · "+str(d.v1_archetype))
 	var thermal:Dictionary=Thermal.spec(str(d.id))
+	var water_reach:=ManualWater.manual_reach(str(d.id))
 	var radius:=int(Art.RANGES.get(d.id,0))
 	if not thermal.is_empty():
 		rows.append("%s eligibility radius: %s m · capacity %d"%["Heating" if str(thermal.mode)=="heat" else "Cooling / shade",str(thermal.radius_m),int(thermal.capacity)])
 		rows.append("Planned range only; up to %s°C relief when eligible and operating."%str(absf(float(thermal.delta_c))))
 		rows.append("Fuel: %d %s per active service day."%[int(thermal.units),str(workshop._production.resource(str(thermal.resource)).get("name",thermal.resource))] if not str(thermal.resource).is_empty() else "Passive shade; no fuel or electrical utility.")
+	elif water_reach>0:
+		rows.append("Manual raw-water reach: %.0f m · planned only"%water_reach)
+		rows.append("Completed liquid raw-water stock and communal room required. Not potable water, pipe coverage or automatic delivery.")
 	elif radius>0:rows.append("Planning radius  %d m"%radius)
 	if d.survey_only:
 		rows.append("\nSurvey only · Build in "+d.era)
@@ -677,7 +679,13 @@ func _describe()->void:
 	# Preserve the historical catalog fingerprint while displaying the
 	# actual live livestock mechanic, not its former planning-only note.
 	if str(d.get("role",""))=="livestock":rows.append("\nCompleted enclosure: compatible captured animals, finite feed/water and grazing; idle keeper shifts collect species-specific goods. Empty pens remain inactive.")
+	elif d.id==Plots.STORAGE_YARD:rows.append("\nCompleted open stockpile: finite durable material custody. Local cargo within 160 m needs a paid carrier and named shifts. Optional replenishment only queues whole lots with an idle carrier at source; no free stock or empty return.")
+	elif StarterMarket.has(str(d.id)):rows.append("\nCompleted market: finite owned provisions and material distribution. Local cargo can deliver compatible goods within 160 m through paid carriers. Only non-ration materials may be sent out manually; automatic outgoing routes and hauling away provisions are unavailable.")
+	elif StorageBuildings.has(str(d.id)):rows.append("\nCompleted warehouse: finite dry cargo custody. Local cargo within 160 m uses paid carriers and actual named shifts; optional replenishment needs a carrier at source. No regional freight or empty return from this warehouse. The shared finite merchant offers the same material trades here after OriginCoin research; retrieve stored lots before sale.")
+	elif d.id==MaterialTrade.ID and MaterialTrade.matches(workshop._authority.definition(d.id)):rows.append("\nCompleted trading yard supports explicit purchases and sales of finite owned materials with one abstract external merchant. OriginCoin is earned by actual sales; no automatic wealth or stock.")
+	elif d.id==NoticeBoard.ID and NoticeBoard.matches(workshop._authority.definition(d.id)):rows.append("\nCompleted board lets the player read actual notices, current workforce requests, trade balance and nearby freight. No automatic citizen bonuses or income.")
 	elif d.id==StorageBuildings.CELLAR and StorageBuildings.cellar_matches(workshop._authority.definition(d.id)):rows.append("\nCompleted cellar stores actual harvested roots, up to 300 abstract units. No temperature preservation, spoilage suppression or free stock.")
+	elif SnackCatalog.has(str(d.id)):rows.append("\n"+str(d.notes).replace("living-cost/ration reserves","essential ration reserves"))
 	elif not str(d.get("notes","")).is_empty():rows.append("\n"+str(d.notes))
 	var body:="\n".join(rows)
 	if info.text!=body:info.text=body

@@ -26,7 +26,8 @@ func run()->void:
 	var legacy:=market.snapshot()
 	check(legacy.schema==1 and not legacy.has("ration_reserve_days") and market.reserve_view(a.survival).days==1,"Historical one-day behavior and format")
 	check(not market.set_ration_reserve(2,day,money) and market.snapshot()==legacy,"Cannot enable paid retail policy before real currency")
-	check(money.sync_currency(["research.currency_cloth"],a.survival,day),"Actual OriginCoin activation")
+	check(money.restore({},day,a.survival,careers) and money.sync_currency(["research.currency_cloth"],a.survival,day) and money.audit().private_total==0 and money.public_balance==0,"Fresh currency grants no personal or player coins")
+	money=Money.new(a.world,a.owner);check(HistoricalWallets.restore(money,a.survival,careers,day),"Controlled historical schema1 migration supplies previously existing wallets for actual retail test")
 	var stock_before:Dictionary=a.stock.snapshot();var coin_before:Dictionary=money.snapshot()
 	for invalid in [0,31,-1,1.5,true,"2",null,INF]:
 		check(not market.set_ration_reserve(invalid,day,money),"Invalid reserve rejected")

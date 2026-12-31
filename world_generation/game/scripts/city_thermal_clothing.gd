@@ -71,14 +71,12 @@ func _record(row:Dictionary)->void:
 func commit(draft:Dictionary)->void:
 	for row in draft.issues:_record(row)
 
-func view(day:int,residents:Array)->Dictionary:
-	var winter:=0;var summer:=0;var adults:=0
-	for p in residents:
-		if not p.alive or day-int(p.birth_day)<18*365:continue
-		adults+=1
-		if _active(str(p.entity_id),WINTER,day):winter+=1
-		if _active(str(p.entity_id),SUMMER,day):summer+=1
-	return {"enabled":enabled,"adults":adults,"winter_owned":winter,"summer_owned":summer,"winter_stock":_stock.available(WINTER),"summer_stock":_stock.available(SUMMER),"issued_today":count_on_day(day),"history_full":history.size()>=MAX_HISTORY}
+func view(day:int,adult_ids:Array[String])->Dictionary:
+	var winter:=0;var summer:=0
+	for id in adult_ids:
+		if _active(id,WINTER,day):winter+=1
+		if _active(id,SUMMER,day):summer+=1
+	return {"enabled":enabled,"adults":adult_ids.size(),"winter_owned":winter,"summer_owned":summer,"winter_stock":_stock.available(WINTER),"summer_stock":_stock.available(SUMMER),"issued_today":count_on_day(day),"history_full":history.size()>=MAX_HISTORY}
 
 func snapshot()->Dictionary:
 	if not enabled and history.is_empty():return {}

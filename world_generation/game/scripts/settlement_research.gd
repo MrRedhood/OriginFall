@@ -222,6 +222,10 @@ func bind(owner,catalog,base:Array)->void:
 		for tech in d.techs:_grant(row,str(tech),catalog)
 	for rank in ages.size():
 		for recipe in catalog.list_recipes(ages[rank]):
+			# Commissioned routes belong only to their actual station and own
+			# era. A historical catalog prefix without that new station must
+			# not grow phantom later families or alter old prerequisites.
+			if MetalWorks.has(str(recipe.workstation)) and (not gates.has(str(recipe.workstation)) or str(recipe.era)!=str(ages[rank])):continue
 			var tech:String=str(recipe.tech)
 			if tech in starter:continue
 			var gate:String=str(gates.get(recipe.workstation,""))

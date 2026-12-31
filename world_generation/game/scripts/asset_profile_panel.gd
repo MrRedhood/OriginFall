@@ -1,7 +1,7 @@
 class_name OriginFallAssetProfilePanel
 extends PanelContainer
 const UITheme=preload("res://game/ui/workbench_theme.gd")
-const MANAGED_CARE_FIELDS:=["Managed enclosure","Managed life stage","Actual reproduction status","Care ledger","Assigned food (game units)","Assigned water (game units)","Assigned food / water","Last allocated pen shift","Production readiness (not a forecast)","Production support","Last matching pen products","Care details"]
+const MANAGED_CARE_FIELDS:=["Managed enclosure","Managed life stage","Individual ration priority","Actual reproduction status","Care ledger","Assigned food (game units)","Assigned water (game units)","Assigned food / water","Last allocated pen shift","Production readiness (not a forecast)","Production support","Last matching pen products","Care details"]
 ## Presentation-only; receives immutable inspection snapshots, never takes stock.
 signal reference_requested(asset_id:String)
 var title_label:Label
@@ -79,7 +79,7 @@ func open_profile(profile:Dictionary,actions:Array=[],dispatcher:Callable=Callab
 	action_dispatch=dispatcher;set_action_status("")
 	for child in action_bar.get_children():action_bar.remove_child(child);child.queue_free()
 	for action in actions:
-		var button:=Button.new();button.text=str(action.get("label","Gather"));button.custom_minimum_size=Vector2(0,42);action_bar.add_child(button)
+		var button:=Button.new();button.text=str(action.get("label","Gather"));button.custom_minimum_size=Vector2(0,48 if action.get("kind")=="managed_priority" else 42);action_bar.add_child(button)
 		button.pressed.connect(func():
 			if not action_pending and not button.disabled and action_dispatch.is_valid():action_dispatch.call(str(action.get("kind",""))))
 
@@ -172,7 +172,7 @@ static func profile_text(profile:Dictionary)->String:
 		var caption:=str(key)
 		if named_resident and caption in ["Follow activity","Career & education"]:continue
 		if caption in MANAGED_CARE_FIELDS:continue
-		if caption in ["Wildlife sighting eligible","Observed species key"]:continue # Action metadata, not player-facing biology.
+		if caption in ["Wildlife sighting eligible","Observed species key","Care priority eligible","Care priority active"]:continue # Action metadata, not player-facing biology.
 		if profile.has("plant") and caption in ["Remaining edible units","Remaining wood units","Remaining seed units"]:caption+=" (observed biology, not inventory)"
 		_line(lines,caption,observed[key])
 	if not profile.get("linked_resources",[]).is_empty():

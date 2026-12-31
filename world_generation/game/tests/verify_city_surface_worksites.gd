@@ -117,8 +117,8 @@ func run()->void:
 		var surv:=Survival.new(world,stock,owner,camp)
 		var registry:=Registry.new();registry.day=2;registry.people=surv.all_residents()
 		var careers:=Careers.new(world,owner);var money:=Money.new(world,owner)
-		ck(careers.restore(null,2,registry,null,null,null,null,null,{},null,null,null,service) and money.restore(null,2,registry,careers) and money.sync_currency(["research.currency_cloth"],registry,2),"Explicit finite wage fixture; no prior fictional work")
-		ck(careers.snapshot().schema==3 and money.snapshot().schema==4,"Previous save schemas remain exact before actual surface work")
+		ck(careers.restore(null,2,registry,null,null,null,null,null,{},null,null,null,service) and money.restore(null,2,registry,careers) and money.sync_currency(["research.currency_cloth"],registry,2),"Explicit finite trade reserve fixture; no prior fictional work")
+		ck(careers.snapshot().schema==3 and money.snapshot().schema==Money.TRADE_ONLY_SCHEMA,"Previous save schemas remain exact before actual surface work")
 		ck(advance_base(owner,e,loose,3,64),"Actual day without available named labor")
 		ck(service.needs_workers(d.era) and service.advance_day(3,[],d.era,0).ok and careers.advance_day(3,registry,null,null,null,null,null,service).ok and money.advance_day(3,registry,careers).ok,"No work or wage without volunteers")
 		registry.day=3
@@ -134,13 +134,13 @@ func run()->void:
 		shifts+=int(result.workers);total_units+=int(result.units)
 		ck(stock.available(resource)==int(result.units) and loose.sites[source.id].remaining==int(source.capacity)-int(result.units) and stock.audit().valid and money.audit().valid,"Exact single-owner source and currency conservation")
 		for row in service.daily_assignments(4):
-			ck(service.proof(row.entity_id,4)==row and careers.profile(row.entity_id).current_role=="Surface collector" and money.snapshot().accounts[row.entity_id].due.surface_collector==3,"Actual proof role and wage")
-		ck(careers.snapshot().schema==5 and money.snapshot().schema==6,"Conditional surface save versions")
+			ck(service.proof(row.entity_id,4)==row and careers.profile(row.entity_id).current_role=="Surface collector" and money.snapshot().accounts[row.entity_id].due.surface_collector==0,"Actual source and role without automatic salary")
+		ck(careers.snapshot().schema==5 and money.snapshot().schema==Money.TRADE_ONLY_SCHEMA,"Conditional surface save versions")
 		var old:=service.snapshot()
 		ck(not service.advance_day(4,offers,d.era,2).ok and service.snapshot()==old,"No duplicate same-day execution")
 		var c2:=Careers.new(world,owner);var m2:=Money.new(world,owner);var s2:=Surface.new()
 		ck(s2.configure(world,stock,owner,loose,4) and s2.restore(JSON.parse_string(JSON.stringify(old)),4,2),"Exact paired proof restore")
-		ck(c2.restore(JSON.parse_string(JSON.stringify(careers.snapshot())),4,registry,null,null,null,null,null,{},null,null,null,s2) and m2.restore(JSON.parse_string(JSON.stringify(money.snapshot())),4,registry,c2),"Exact career and wage restore")
+		ck(c2.restore(JSON.parse_string(JSON.stringify(careers.snapshot())),4,registry,null,null,null,null,null,{},null,null,null,s2) and m2.restore(JSON.parse_string(JSON.stringify(money.snapshot())),4,registry,c2),"Exact career and trade-only money restore")
 		var tamper:Dictionary=old.duplicate(true);tamper.history[0].units+=1
 		ck(not s2.restore(tamper,4,2),"Forged extra material rejected")
 		tamper=old.duplicate(true);tamper.history.append(tamper.history[0])

@@ -77,11 +77,7 @@ static func quote(session,request:Dictionary,day:int)->Dictionary:
 			return base
 	var legal:=true
 	if c.instance_count(true)+count>c.MAX_INSTANCES:legal=false;base.reason="Construction record capacity would be exceeded."
-	var money= session.get("money")
-	if money!=null and money.purchase_state().get("active",false):
-		base["origincoin_price"]=Coin.building_price(d)*count
-		base["origincoin_available"]=int(money.purchase_state().get("public_balance",0))
-		if not money.can_purchase(int(base.origincoin_price),day):legal=false;base.reason="Insufficient OriginCoin for the full route plan."
+	base["origincoin_price"]=0;base["origincoin_available"]=0
 	var conditional:=false;var pending:=false
 	for i in rows.size():
 		var row:Dictionary=rows[i]

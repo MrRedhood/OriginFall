@@ -81,6 +81,16 @@ func run()->void:
 	category_examples.append_array([["BLD-000136","Craft"],["BLD-000079","Stores"],["BLD-005891","Food"],["PBL-000106","Services"],["PBL-000187","Homes"],["PBL-000054","Research"]])
 	for pair in category_examples:
 		check(reached.get(pair[0])==pair[1],"Category by function "+pair[0]+" in "+pair[1])
+	var water_owner=preload("res://game/scripts/city_raw_water_tanks.gd")
+	var water_service=preload("res://game/scripts/local_water_service.gd")
+	for id in [water_service.BASIN_TYPE]:
+		view._filter("All");view.search.text=str(s.construction.definition(id).name);view._populate()
+		var index:int=view.matches.map(func(d):return d.id).find(id)
+		check(index>=0,"Actual raw-water construction card "+str(id))
+		if index>=0:
+			view._select(index)
+			check(view.info.text.contains("%.0f m"%water_owner.manual_reach(id)) and view.info.text.contains("Manual raw-water reach") and view.info.text.contains("planned only") and view.info.text.contains("Not potable water"),"Actual owner-defined manual reach and honest build card "+str(id))
+	check(water_owner.manual_reach("BLD-000654")==0.0 and water_owner.manual_reach("BLD-000661")==0.0,"Unsupported water infrastructure cannot inherit raw-water manual radius")
 	view._filter("All");view.search.text="hospital";view._populate()
 	check(view.selection.id=="PBL-000039" and "200 m" in view.info.text,"Dedicated general hospital")
 	view.preview.pressed.emit();await frames()

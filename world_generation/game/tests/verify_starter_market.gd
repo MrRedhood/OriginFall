@@ -42,7 +42,7 @@ func run()->void:
 	s.set_site_async_generation(false)
 	var d:Dictionary=s.construction.definition(Starter.ID);var original:Dictionary=s.construction.definition(Starter.VISUAL)
 	ck(d==Starter.definition(Starter.ID) and d.site_width_m==7 and d.site_depth_m==6 and d.era=="Stone Age" and original.role=="exterior" and original.era=="Copper Age","New fixed paid plan, historical visual definition unchanged")
-	ck(not s.research.gates.has(Starter.ID) and s.research.gates.has(Starter.VISUAL) and Playability.building(d,s.catalog,s.construction).effects==["owned_market_distribution"],"No starter research gate; original reference remains historical")
+	ck(not s.research.gates.has(Starter.ID) and s.research.gates.has(Starter.VISUAL) and Playability.building(d,s.catalog,s.construction).effects==["owned_market_distribution","local_cargo_transfer"],"No starter research gate; original reference remains historical")
 	var camp:=find_camp(w)
 	if not ck(not camp.is_empty() and s.found_camp(camp[0],camp[1]) and gather_other_stock(w,s,e) and collect_sources(w,s) and gather_mineral(w,s,"cobble",[43811962,87578895],12),"Actual gathered resources and normal opening stock"):quit(1);return
 	var p:=find_site(w,s,Starter.ID,camp,0)

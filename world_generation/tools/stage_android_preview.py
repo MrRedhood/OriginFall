@@ -17,7 +17,8 @@ import subprocess
 from v1_stage_contract import (CORE_PATH, VARIANTS_PATH, CARDS_PATH, CITIZENS_PATH, GEOMETRY_PLAN_PATH, OVERLAY_PATHS, FAUNA4_PATH, FAUNA5_PATH, FAUNA6_PATH, FAUNA7_PATH,
                                approved_card_pages, approved_legacy_additions, selected_assets, geometry_evidence_paths)
 
-MAX_SOURCE_BYTES = 360 * 1024**2  # bounded raw staged GLBs, not measured runtime RAM
+MAX_SOURCE_BYTES = 360 * 1024**2  # hard V1 source/geometry budget, not runtime RAM
+MAX_LEGACY_OPERATIONAL_EXTRA_BYTES = 8 * 1024**2  # exact allowlisted original art only for expanded developer/host stages
 MAX_ASSET_PACKS = 220  # 178 projected exact checked packs (current 148 + 18 station + 12 juveniles); allow bounded additions, retain 360 MiB raw cap
 MAX_DATA_BYTES = 24 * 1024**2
 MAX_ICON_BYTES = 8 * 1024**2
@@ -36,11 +37,13 @@ STARTER_MARKET_PACK = {
     "sha256": "066e5f4bb0cb07fe929199a9de5a983a2f2a2664aac38babc66a8807bde996ca",
     "expected_bytes": 1256544,
 }
-COMMISSIONED_METAL_PACKS = [
+ADDITIONAL_ORIGINAL_OPERATIONAL_PACKS = [
     {"repo_path": "assets/runtime/buildings/Fuel_Biomass_015.glb", "target": "game/building_assets/Fuel_Biomass_015.glb",
      "sha256": "c44f37cdbe1bb7897bc888938de99313500bade75d6c62affe4c59d079bc9bfb", "expected_bytes": 2365876},
     {"repo_path": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb", "target": "game/building_assets/Priority_Civic_Utilities_009.glb",
      "sha256": "79d8a670f79e5ec20030ba20a2965ed49b89f53c8a5f5bfdbae0db2fed033327", "expected_bytes": 1545720},
+    {"repo_path": "assets/runtime/buildings/priority/Priority_Resilience_008.glb", "target": "game/building_assets/Priority_Resilience_008.glb",
+     "sha256": "c3ee9e6fdc0e413c0364a3ad2864d8703d0e11890abaf0e931e6dcc9f97a74ad", "expected_bytes": 473808},
 ]
 MAX_TERRAIN_DETAIL_BYTES = 192 * 1024
 TERRAIN_DETAIL_PATH = Path("game/assets/terrain_detail.png")
@@ -145,7 +148,7 @@ def manifest_assets(project, content_tier="legacy"):
             raise ValueError("Unexpected duplicate original starter market visual pack")
         selected.append(STARTER_MARKET_PACK.copy())
         targets.add(STARTER_MARKET_PACK["target"])
-        for pack in COMMISSIONED_METAL_PACKS:
+        for pack in ADDITIONAL_ORIGINAL_OPERATIONAL_PACKS:
             if pack["target"] not in targets:
                 selected.append(pack.copy())
                 targets.add(pack["target"])
@@ -248,7 +251,7 @@ def manifest_assets(project, content_tier="legacy"):
         WINNOWING_YARD_PACK["sha256"], WINNOWING_YARD_PACK["expected_bytes"])
     add(STARTER_MARKET_PACK["repo_path"], STARTER_MARKET_PACK["target"],
         STARTER_MARKET_PACK["sha256"], STARTER_MARKET_PACK["expected_bytes"])
-    for pack in COMMISSIONED_METAL_PACKS:
+    for pack in ADDITIONAL_ORIGINAL_OPERATIONAL_PACKS:
         add(pack["repo_path"], pack["target"], pack["sha256"], pack["expected_bytes"])
     # Independent worlds use just the six adult human R1 rigs. The
     # integrated stage can reuse the identical hash-checked files.
@@ -500,7 +503,24 @@ def main():
             src_total += src.stat().st_size
             geometry_total += item.get("geometry_bytes",src.stat().st_size)
     if icon_total>MAX_ICON_BYTES:raise ValueError("Icon source budget exceeded")
-    if src_total > MAX_SOURCE_BYTES or geometry_total > MAX_SOURCE_BYTES:
+    # Expanded legacy developer/host staging is not the compact Android
+    # core. Preserve the original base cap, and permit only the exact
+    # separately pinned newly operational original packs within a small
+    # bounded allowance. Compact V1 always counts every byte against 360 MiB.
+    legacy_operational_extra = 0
+    if args.content_tier == "legacy":
+        pinned = {row["target"]:row for row in ADDITIONAL_ORIGINAL_OPERATIONAL_PACKS}
+        for row in assets:
+            old = pinned.get(row["target"])
+            if old is None:
+                continue
+            if (row["repo_path"] != old["repo_path"] or row["actual_sha256"] != old["sha256"]
+                    or row["actual_bytes"] != old["expected_bytes"] or row.get("geometry_repo_path")):
+                raise ValueError("Unexpected original operational supplement provenance")
+            legacy_operational_extra += row["actual_bytes"]
+        if legacy_operational_extra > MAX_LEGACY_OPERATIONAL_EXTRA_BYTES:
+            raise ValueError("Expanded developer operational supplement exceeds exact 8 MiB cap")
+    if src_total-legacy_operational_extra > MAX_SOURCE_BYTES or geometry_total-legacy_operational_extra > MAX_SOURCE_BYTES:
         raise ValueError(f"Asset source/geometry size exceeds deliberate preview cap: {src_total}/{geometry_total}")
     verified_blobs={}
     if args.source_commit and not args.from_staged:
@@ -527,6 +547,7 @@ def main():
                 files[p]=root/p
         verified_blobs=verify_git_snapshot(root,args.source_commit,files)
     report = {"schema": 1, "content_tier":args.content_tier, "source_commit":args.source_commit, "source_git_verification":"verified_exact_commit" if verified_blobs else "external_verification_required" if args.source_commit else "local_uncommitted_stage", "verified_git_blob_count":len(verified_blobs), "asset_packs": [], "icon_atlases": [], "runtime_sources": [], "raw_glb_bytes": src_total, "runtime_data_bytes": data_size,"icon_bytes":icon_total}
+    report["legacy_operational_extra_bytes"]=legacy_operational_extra
     if args.content_tier == "v1":
         report["source_raw_glb_bytes"]=src_total
         report["geometry_raw_glb_bytes"]=geometry_total

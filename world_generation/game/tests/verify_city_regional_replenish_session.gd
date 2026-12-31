@@ -29,30 +29,30 @@ func run():
 		if not _next():quit(1);return
 	if not _require(session.construction.is_operational(source_id) and session.construction.is_operational(target_id),"Both actual depots complete"):print(session.construction.get_instance(source_id),session.construction.get_instance(target_id));quit(1);return
 	source_site=session.construction.get_instance(source_id);target_site=session.construction.get_instance(target_id)
-	if not _require(session.command({"api":1,"action":"research_unlock","research_id":"currency_cloth"},_day()).ok and session.command({"api":1,"action":"set_origincoin_tax","percent":100},_day()).ok,"Unlock currency with actual school points and tax"):quit(1);return
+	if not _require(session.command({"api":1,"action":"research_unlock","research_id":"currency_cloth"},_day()).ok and not session.command({"api":1,"action":"set_origincoin_tax","percent":100},_day()).ok,"Unlock currency with actual school points; retired tax rejected"):quit(1);return
 	var assembled:Dictionary=session.command_haul({"api":1,"action":"haul_assemble","depot":source_id,"type":Assets.BARROW,"serial":1},source_site.lat,source_site.lon,_day())
 	if not _require(assembled.ok,"Real paid barrow assembly "+str(assembled)):quit(1);return
 	var carrier:String=assembled.vehicle.id
 	for i in range(8):
-		if session.haul.vehicles[carrier].status=="ready" and session.money.public_balance>=2:break
+		if session.haul.vehicles[carrier].status=="ready":break
 		if not _next():quit(1);return
-	if not _require(session.haul.vehicles[carrier].status=="ready" and session.money.public_balance>=2,"Named paid shifts, actual public tax fund"):quit(1);return
+	if not _require(session.haul.vehicles[carrier].status=="ready","Named actual material and labor assembly"):quit(1);return
 	var cache:Dictionary=session.construction.local_cache_view(source_id,source_site.lat,source_site.lon,_day())
 	var loaded_cargo:Dictionary=session.command_local_cache({"api":1,"action":"cache_deposit","instance_id":source_id,"resource_id":"oak_branch","units":12,"serial":cache.next_serial},source_site.lat,source_site.lon,_day())
 	if not _require(loaded_cargo.ok,"Actual wilderness-derived material into source escrow"):quit(1);return
 	cache=session.construction.local_cache_view(source_id,source_site.lat,source_site.lon,_day())
 	var tail:Dictionary=session.command_local_cache({"api":1,"action":"cache_deposit","instance_id":source_id,"resource_id":"oak_branch","units":5,"serial":int(cache.next_serial)},source_site.lat,source_site.lon,_day())
 	if not _require(tail.ok,"Five additional real retained units "+str(tail)+" available="+str(session.production.available("oak_branch"))):quit(1);return
-	var raw:Dictionary={"api":1,"action":"haul_regional_replenish_set","source":source_id,"destination":target_id,"resource":"oak_branch","target":12,"retain":5,"fee_cap":1}
+	var raw:Dictionary={"api":1,"action":"haul_regional_replenish_set","source":source_id,"destination":target_id,"resource":"oak_branch","target":12,"retain":5,"fee_cap":0}
 	var saved:Dictionary=session.snapshot(ecology)
 	check(not session.command_haul(raw,target_site.lat,target_site.lon,_day()).ok,"Remote actor cannot authorize regional policy")
 	raw.fee_cap=1.5
 	check(not session.command_haul(raw,source_site.lat,source_site.lon,_day()).ok,"Fractional cap rejected")
 	check(equal_value(saved,session.snapshot(ecology)),"Invalid actions preserve all authoritative owners")
-	raw.fee_cap=1
-	if not _require(session.command_haul(raw,source_site.lat,source_site.lon,_day()).ok,"Explicit one-coin ceiling may wait"):quit(1);return
-	if not _next():quit(1);return
-	check(session.haul.jobs.is_empty() and session.money.audit().freight_spent==0 and session.haul.storage.haul_unlocked_units(source_id,"oak_branch")==17,"Actual two-coin route refuses underfunded authorization without stock or fee")
+	raw.fee_cap=4
+	check(not session.command_haul(raw,source_site.lat,source_site.lon,_day()).ok,"Out-of-range legacy fee cap rejected")
+	check(equal_value(saved,session.snapshot(ecology)),"Invalid legacy cap cannot change cargo or currency")
+	raw.fee_cap=0
 	var panel:=HaulUI.new();root.add_child(panel)
 	var provider:=func():return session.haul_view(source_site.lat,source_site.lon,_day())
 	var quote:=func(cmd):return session.haul_quote(cmd,source_site.lat,source_site.lon,_day())
@@ -63,17 +63,16 @@ func run():
 		if panel.lot_picker.get_item_metadata(i)==loaded_cargo.receipt:panel.lot_picker.select(i);panel.lot_picker.item_selected.emit(i)
 	panel.reserve_picker.select(2);panel.reserve_picker.item_selected.emit(2)
 	panel.replenish_target_picker.select(3)
-	check(panel.regional_replenish_button.disabled and panel.replenish_button.disabled,"Separate local control and explicit regional cap prohibit accidental auto-fee")
-	panel.regional_fee_picker.select(2);panel.regional_fee_picker.item_selected.emit(2)
-	check(not panel.regional_replenish_button.disabled and panel.regional_replenish_button.custom_minimum_size.y>=48 and "Freight toll: 2" in panel.route_details.text,"Touch control and real quote disclose two-coin fee")
+	check(panel.replenish_button.disabled and panel.regional_fee_picker.item_count==1 and int(panel.regional_fee_picker.get_selected_metadata())==0,"Separate local-only control; regional internal route uses exact zero fee")
+	check(not panel.regional_replenish_button.disabled and panel.regional_replenish_button.custom_minimum_size.y>=48 and "No internal OriginCoin toll" in panel.route_details.text,"Touch control and actual regional quote disclose no currency toll")
 	panel.regional_replenish_button.pressed.emit()
-	check(calls.size()==1 and calls[0].action=="haul_regional_replenish_set" and calls[0].fee_cap==2 and calls[0].retain==5 and calls[0].target==12,"Actual touch sends explicit target, floor and fee ceiling")
+	check(calls.size()==1 and calls[0].action=="haul_regional_replenish_set" and calls[0].fee_cap==0 and calls[0].retain==5 and calls[0].target==12,"Actual touch sends explicit target, source floor and zero fee")
 	panel.queue_free()
 	check(session.haul.jobs.is_empty() and session.haul.snapshot().schema==4,"Opt-in does not dispatch immediately")
 	if not _next():quit(1);return
 	var job: String="HAUL-00000001"
-	if not _require(session.haul.jobs.has(job) and session.haul.jobs[job].status=="queued" and session.haul.jobs[job].regional.fee_amount==2,"After actual tax settlement reserve cargo and pay exact ordinary regional fee"):quit(1);return
-	check(session.haul.storage.haul_unlocked_units(source_id,"oak_branch")==5 and session.money.audit().freight_spent==2 and session.money.audit().freight_fees==1,"Five actual source units retained and exactly one two-coin fee")
+	if not _require(session.haul.jobs.has(job) and session.haul.jobs[job].status=="queued" and session.haul.jobs[job].regional.fee_amount==0,"Actual next-day ordinary regional reservation uses no currency"):quit(1);return
+	check(session.haul.storage.haul_unlocked_units(source_id,"oak_branch")==5 and session.money.audit().freight_spent==0 and session.money.audit().freight_fees==0 and session.money.audit().tax_collected==0,"Five actual source units retained, zero fee and tax")
 	var same:Dictionary=session.snapshot(ecology)
 	session.haul.schedule_regional_replenishment(_day(),session.money)
 	check(equal_value(same,session.snapshot(ecology)),"Repeated completed day cannot duplicate reservation or fee")
@@ -95,7 +94,7 @@ func run():
 	var cargo_equal=equal_value(own.local_haul,other.local_haul) and equal_value(own.production,other.production) and equal_value(own.citizen_money,other.citizen_money) and equal_value(own.citizen_careers,other.citizen_careers)
 	check(cargo_equal,"Exact authoritative cargo, stock, money and career state across real file and budgets")
 	var finished:Dictionary=session.haul.jobs[job]
-	check(session.haul.vehicles[carrier].location==target_id and session.haul.jobs.size()==1 and session.money.audit().freight_fees==1,"Carrier remains at actual destination; no empty return, duplicate shipment or extra fee")
+	check(session.haul.vehicles[carrier].location==target_id and session.haul.jobs.size()==1 and session.money.audit().freight_fees==0 and session.money.audit().tax_collected==0,"Carrier remains at actual destination; no empty return, duplicate shipment or currency fee")
 	check(session.survival.living_count()==30 and session.production.audit().valid and session.money.audit().valid,"All actual inhabitants alive; stock and currency ledger conserved")
 	check(finished.regional.loss_units==0 and session.production.reservation(finished.delivery_receipt).requirements=={"oak_branch":12},"Exactly 12 real wilderness oak branches at destination; no invented cargo or loss")
 	check(session.save(ecology,REPLENISH_SAVE,view),"Actual completed state saves")

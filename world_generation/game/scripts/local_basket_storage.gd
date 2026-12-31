@@ -214,8 +214,19 @@ func haul_unlocked_units(site:String,resource:String)->int:
 		if lot.resource==resource and not _haul_locks.has(id):total+=int(lot.units)
 	return total
 
-func haul_accepts_resource(stock,definition_id:String,resource:String)->bool:
-	return HaulAssets.has(definition_id) and _eligible(stock,resource,definition_id)
+## Only these specific existing storage sites join local cargo. Depot
+## assembly and interregional freight remain the original depot-only scope.
+const LOCAL_HAUL_ADDITIONS:=[Plots.STORAGE_YARD,StarterMarket.ID,Stores.ID]
+static func haul_endpoint_supported(definition_id:String)->bool:
+	return HaulAssets.has(definition_id) or definition_id in LOCAL_HAUL_ADDITIONS
+static func haul_source_resource_allowed(definition_id:String,resource:String)->bool:
+	# The starter market must retain provisions and water for its actual
+	# ration distribution service. Only non-ration materials may be moved out.
+	return haul_endpoint_supported(definition_id) and (not StarterMarket.has(definition_id) or resource in StarterMarket.MATERIALS)
+static func haul_automatic_source_allowed(definition_id:String)->bool:
+	return haul_endpoint_supported(definition_id) and not StarterMarket.has(definition_id)
+func haul_accepts_resource(stock,definition_id:String,resource:String,as_source:bool=false)->bool:
+	return haul_endpoint_supported(definition_id) and _eligible(stock,resource,definition_id) and (not as_source or haul_source_resource_allowed(definition_id,resource))
 
 func haul_available_lots(site:String,resource:String)->Array:
 	var rows:Dictionary=active.get(site,{})
@@ -230,14 +241,14 @@ func haul_lot(site:String,lot_id:String)->Dictionary:
 	if _haul_locks.has(lot_id):return {}
 	return active.get(site,{}).get(lot_id,{}).duplicate(true)
 
-func haul_destination_available(stock,site:String,definition_id:String,resource:String,units:int)->bool:
+func haul_destination_available(stock,site:String,definition_id:String,resource:String,units:int,record:Dictionary={})->bool:
 	var rows:Dictionary=active.get(site,{})
-	return HaulAssets.has(definition_id) and units>0 and units<=lot_limit_for(definition_id) and _eligible(stock,resource,definition_id) and serial+_haul_tokens()<MAX_SERIAL and _units(rows)+_incoming_units(site)+units<=capacity_for(definition_id) and rows.size()+_incoming_count(site)<MAX_ACTIVE_LOTS_PER_SITE
+	return haul_endpoint_supported(definition_id) and units>0 and units<=lot_limit_for(definition_id,record) and _eligible(stock,resource,definition_id) and serial+_haul_tokens()<MAX_SERIAL and _units(rows)+_incoming_units(site)+units<=capacity_for(definition_id,record) and rows.size()+_incoming_count(site)<MAX_ACTIVE_LOTS_PER_SITE
 
-func prepare_haul(stock,source:String,lot_id:String,destination:String,destination_type:String,token:String)->bool:
+func prepare_haul(stock,source:String,lot_id:String,destination:String,destination_type:String,token:String,destination_record:Dictionary={})->bool:
 	if source==destination:return false
 	var lot:=haul_lot(source,lot_id)
-	if lot.is_empty() or not haul_destination_available(stock,destination,destination_type,str(lot.resource),int(lot.units)):return false
+	if lot.is_empty() or not haul_destination_available(stock,destination,destination_type,str(lot.resource),int(lot.units),destination_record):return false
 	# Source reservation is retained while queued; a player cannot retrieve it.
 	_haul_locks[lot_id]=token;_claim(destination,token,int(lot.units));return true
 
@@ -247,7 +258,7 @@ func cancel_queued_haul(lot_id:String,destination:String,token:String)->bool:
 
 func dispatch_haul(stock,source:String,source_type:String,lot_id:String,token:String,receipt:String)->bool:
 	var rows:Dictionary=active.get(source,{})
-	if not HaulAssets.has(source_type) or not rows.has(lot_id) or _haul_locks.get(lot_id)!=token:return false
+	if not haul_endpoint_supported(source_type) or not rows.has(lot_id) or _haul_locks.get(lot_id)!=token or not haul_accepts_resource(stock,source_type,str(rows[lot_id].resource),true):return false
 	var lot:Dictionary=rows[lot_id];var units:int=int(lot.units)
 	# Replace the original source occupancy with an equal return reservation.
 	# This synchronous atomic ledger operation leaves available stock unchanged.
@@ -258,20 +269,20 @@ func dispatch_haul(stock,source:String,source_type:String,lot_id:String,token:St
 	_claim(source,token,units)
 	return true
 
-func finish_haul(stock,receipt:String,endpoint:String,endpoint_type:String,token:String,resource:String,units:int,source:String,destination:String)->String:
-	var result:=_finish_cargo(stock,receipt,endpoint,endpoint_type,token,resource,units,source,destination,false,0,"")
+func finish_haul(stock,receipt:String,endpoint:String,endpoint_type:String,token:String,resource:String,units:int,source:String,destination:String,endpoint_record:Dictionary={})->String:
+	var result:=_finish_cargo(stock,receipt,endpoint,endpoint_type,token,resource,units,source,destination,false,0,"",endpoint_record)
 	return str(result.get("receipt","")) if result.get("ok",false) else ""
 
-func finish_regional_haul(stock,receipt:String,endpoint:String,endpoint_type:String,token:String,resource:String,units:int,source:String,destination:String,lost:int,loss_receipt:String)->Dictionary:
-	return _finish_cargo(stock,receipt,endpoint,endpoint_type,token,resource,units,source,destination,true,lost,loss_receipt)
+func finish_regional_haul(stock,receipt:String,endpoint:String,endpoint_type:String,token:String,resource:String,units:int,source:String,destination:String,lost:int,loss_receipt:String,endpoint_record:Dictionary={})->Dictionary:
+	return _finish_cargo(stock,receipt,endpoint,endpoint_type,token,resource,units,source,destination,true,lost,loss_receipt,endpoint_record)
 
-func _finish_cargo(stock,receipt:String,endpoint:String,endpoint_type:String,token:String,resource:String,units:int,source:String,destination:String,regional:bool,lost:int,loss_receipt:String)->Dictionary:
-	if not _claimed(source,token,units) or not _claimed(destination,token,units) or endpoint not in [source,destination] or not HaulAssets.has(endpoint_type) or not _eligible(stock,resource,endpoint_type) or serial>=MAX_SERIAL or lost<0 or lost>units or (not regional and lost!=0):return {}
+func _finish_cargo(stock,receipt:String,endpoint:String,endpoint_type:String,token:String,resource:String,units:int,source:String,destination:String,regional:bool,lost:int,loss_receipt:String,record:Dictionary)->Dictionary:
+	if not _claimed(source,token,units) or not _claimed(destination,token,units) or endpoint not in [source,destination] or not haul_endpoint_supported(endpoint_type) or (regional and not HaulAssets.has(endpoint_type)) or not _eligible(stock,resource,endpoint_type) or units>lot_limit_for(endpoint_type,record) or serial>=MAX_SERIAL or lost<0 or lost>units or (not regional and lost!=0):return {}
 	var requirements:Dictionary={resource:units}
 	var old:Dictionary=stock.reservation(receipt)
 	if old.get("status")!="reserved" or old.get("requirements")!=requirements:return {}
 	var rows:Dictionary=active.get(endpoint,{})
-	if _units(rows)+_incoming_units(endpoint)>capacity_for(endpoint_type) or rows.size()+_incoming_count(endpoint)>MAX_ACTIVE_LOTS_PER_SITE:return {}
+	if _units(rows)+_incoming_units(endpoint)>capacity_for(endpoint_type,record) or rows.size()+_incoming_count(endpoint)>MAX_ACTIVE_LOTS_PER_SITE:return {}
 	var delivered:=units-lost
 	var key:=_key(endpoint,serial+1) if delivered>0 else ""
 	if regional:
@@ -282,14 +293,18 @@ func _finish_cargo(stock,receipt:String,endpoint:String,endpoint_type:String,tok
 	_release_claim(source,token);_release_claim(destination,token)
 	return {"ok":true,"receipt":key,"delivered":delivered,"lost":lost}
 
-func restore_haul_claims(stock,claims:Array)->bool:
+func restore_haul_claims(stock,claims:Array,records:Dictionary={})->bool:
 	# Validate all expected locks and incoming capacities against ledger-derived
 	# active lots before publishing the derived state.
 	var locks:Dictionary={};var incoming:Dictionary={};var types:Dictionary={};var tokens:Dictionary={}
 	for row in claims:
-		if not row is Dictionary or tokens.has(row.get("token")) or not HaulAssets.has(str(row.get("source_type",""))) or not HaulAssets.has(str(row.get("destination_type",""))) or row.source==row.destination or not row.get("dispatched") is bool or not _whole(row.get("units"),1,24):return false
+		if not row is Dictionary or tokens.has(row.get("token")) or not haul_endpoint_supported(str(row.get("source_type",""))) or not haul_endpoint_supported(str(row.get("destination_type",""))) or row.source==row.destination or not row.get("dispatched") is bool or not _whole(row.get("units"),1,24):return false
 		var token:String=row.token;var units:int=int(row.units);tokens[token]=true
-		if not _eligible(stock,str(row.resource),str(row.source_type)) or not _eligible(stock,str(row.resource),str(row.destination_type)):return false
+		var source_record:Dictionary=records.get(row.source,{})
+		var dest_record:Dictionary=records.get(row.destination,{})
+		if str(row.source_type) in LOCAL_HAUL_ADDITIONS and source_record.get("definition_id")!=row.source_type:return false
+		if str(row.destination_type) in LOCAL_HAUL_ADDITIONS and dest_record.get("definition_id")!=row.destination_type:return false
+		if not haul_accepts_resource(stock,str(row.source_type),str(row.resource),true) or not haul_accepts_resource(stock,str(row.destination_type),str(row.resource)) or units>lot_limit_for(str(row.source_type),source_record) or units>lot_limit_for(str(row.destination_type),dest_record):return false
 		if not row.dispatched:
 			var lot:Dictionary=active.get(row.source,{}).get(row.lot,{})
 			if locks.has(row.lot) or lot.get("resource")!=row.resource or int(lot.get("units",-1))!=units:return false
@@ -302,5 +317,5 @@ func restore_haul_claims(stock,claims:Array)->bool:
 	for site in incoming:
 		var rows:Dictionary=active.get(site,{});var used:=_units(rows)
 		for amount in incoming[site].values():used+=int(amount)
-		if used>capacity_for(str(types[site])) or rows.size()+incoming[site].size()>MAX_ACTIVE_LOTS_PER_SITE:return false
+		if used>capacity_for(str(types[site]),records.get(site,{})) or rows.size()+incoming[site].size()>MAX_ACTIVE_LOTS_PER_SITE:return false
 	_haul_locks=locks;_haul_incoming=incoming;return true

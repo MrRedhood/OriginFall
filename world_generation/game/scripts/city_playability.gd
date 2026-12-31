@@ -6,6 +6,8 @@ extends RefCounted
 const PLAYABLE:="playable"
 const REFERENCE:="reference_only"
 const PaidKiln=preload("res://game/scripts/city_paid_kiln.gd")
+const MaterialTrade=preload("res://game/scripts/city_player_material_trade.gd")
+const NoticeBoard=preload("res://game/scripts/city_public_notice_board.gd")
 const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const Civic=preload("res://game/scripts/city_civic_variant_catalog.gd")
@@ -25,6 +27,7 @@ const Surface=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const Market=preload("res://game/scripts/city_snack_market_catalog.gd")
 const Haul=preload("res://game/scripts/city_haul_catalog.gd")
+const CargoStorage=preload("res://game/scripts/local_basket_storage.gd")
 const SCHOOL_TIERS:={"BLD-000853":"starter","BLD-000854":"starter","BLD-000855":"starter","BLD-000873":"elementary","BLD-000874":"elementary","BLD-000875":"elementary","BLD-000883":"high","BLD-000884":"high","BLD-000885":"high","BLD-000851":"starter","BLD-000852":"starter","BLD-000871":"elementary","BLD-000872":"elementary","BLD-000881":"elementary","BLD-000882":"elementary","PBL-000046":"university","PBL-000047":"university","BLD-000031":"starter","PBL-000045":"elementary","BLD-910011":"high","BLD-910001":"university","BLD-910015":"university"}
 const INSTITUTES:={"BLD-000921":3,"BLD-000922":3,"BLD-000923":3,"BLD-000924":3,"BLD-000925":10,"BLD-000926":10,"BLD-000927":10,"BLD-000928":3,"BLD-910010":10,"BLD-000929":20}
 
@@ -94,7 +97,10 @@ static func building(d:Dictionary,catalog,owner=null)->Dictionary:
 		if Lights.has(id):effects.append("fuelled_outdoor_lighting")
 		if Surface.has(id):effects.append("finite_surface_collection")
 		if Market.has(id):effects.append("staffed_retail")
-		if Haul.has(id):effects.append("local_cargo_transfer")
+		# Exact existing storage definitions only. The local owner uses
+		# actual dynamic area capacity and named paid carrier work.
+		var local_storage_endpoint:bool=owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled() and id in CargoStorage.LOCAL_HAUL_ADDITIONS and ((Plots.is_storage_yard(id) and d==Plots.base_definition(id)) or (StarterMarket.has(id) and d==StarterMarket.definition(id)) or (Storage.has(id) and d==Storage.definition(id)))
+		if Haul.has(id) or local_storage_endpoint:effects.append("local_cargo_transfer")
 		if Care.SPECS.has(id):effects.append("supportive_care")
 		if Civic.is_leisure(id) and (id!=Civic.BASE_MEETING or (owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled())):effects.append("communal_leisure")
 		if Hygiene.is_service(id) and (id!=Hygiene.LATRINE or (owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled())):effects.append("staffed_hygiene")
@@ -107,6 +113,8 @@ static func building(d:Dictionary,catalog,owner=null)->Dictionary:
 			if not products.is_empty():effects.append("conditional_livestock_products")
 		if id=="BLD-000085":effects.append("specialist_carcass_processing")
 		if id=="BLD-000100":effects.append("specialist_feather_collection")
+	if MaterialTrade.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("finite_player_material_trade")
+	if NoticeBoard.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("civic_information")
 	if Storage.cellar_matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("owned_storage")
 	var recipes:=executable_recipes(d,catalog,owner)
 	if not recipes.is_empty():effects.append("manual_recipe")
