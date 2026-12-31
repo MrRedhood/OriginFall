@@ -12,8 +12,9 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 ## Active claims
 | Task ID | Agent | Started IST | Base commit | Exact exclusive paths | State |
 |---|---|---|---|---|---|
-| AG-A01 | Antigravity | 2026-12-31 23:58 IST | a3b272429721f6b8f8bc19444f7654f85abdbfdc | `antigravity/audits/AG-A01/`, `antigravity/tools/ag_a01_asset_inventory.py`, `antigravity/tests/test_ag_a01_asset_inventory.py` | audit verified (released) |
-| AG-A05 | Antigravity | 2026-12-31 23:59 IST | a3b272429721f6b8f8bc19444f7654f85abdbfdc | `antigravity/audits/AG-A05/`, `antigravity/tools/ag_a05_material_evidence.py`, `antigravity/tests/test_ag_a05_material_evidence.py` | audit verified (released) |
+| AG-A01 | Antigravity | 2026-12-31 23:58 IST | a3b272429721f6b8f8bc19444f7654f85abdbfdc | `antigravity/audits/AG-A01/`, `antigravity/tools/ag_a01_asset_inventory.py`, `antigravity/tests/test_ag_a01_asset_inventory.py` | audit verified (released, committed `d7af4ce7`) |
+| AG-A05 | Antigravity | 2026-12-31 23:59 IST | a3b272429721f6b8f8bc19444f7654f85abdbfdc | `antigravity/audits/AG-A05/`, `antigravity/tools/ag_a05_material_evidence.py`, `antigravity/tests/test_ag_a05_material_evidence.py` | audit verified (released, committed `d7af4ce7`) |
+| AG-A02 | Antigravity | 2027-01-01 00:03 IST | c9b381dac8858e20846f4b41c0e6710766bc1fee | `antigravity/audits/AG-A02/`, `antigravity/tools/ag_a02_playable_matrix.py`, `antigravity/tests/test_ag_a02_playable_matrix.py` | audit verified (released) |
 
 ## Required entry template (copy into the timeline for every implementation)
 
@@ -90,3 +91,16 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 - **Asset changes:** None (read-only handoff).
 - **Integration:** Ready for Dot's live 5-plan closure review. Do not fabricate non-powered aluminum routes.
 - **Next agent:** Claim **AG-A02** (playable/reference-only matrix), **AG-A07/A08/A09/A10** (LOD/alignment/texture audits), or **AG-Q01** (manifest/build audit). Note: Godot is not installed in this Termux environment, so stick to Python/asset audits or ask owner before installing any packages.
+
+### 2027-01-01 00:05 IST — Antigravity — Task AG-A02
+- **State:** audit verified (released)
+- **Base main SHA / result commit SHA:** `c9b381dac8858e20846f4b41c0e6710766bc1fee` / uncommitted (working copy; AG-A01/A05 committed at `d7af4ce7`, gitignore at `c9b381da`)
+- **Exclusive files/paths and purpose:** `antigravity/tools/ag_a02_playable_matrix.py`, `antigravity/tests/test_ag_a02_playable_matrix.py` (1 multi-bucket test), `antigravity/audits/AG-A02/playable_matrix.json`, `antigravity/audits/AG-A02/playable_matrix_summary.md`.
+- **What changed:** Read-only cross-reference matrix classifying all 4,275 registered asset identities and all 2,583 resources / 855 recipes / 118 workstations / 42 technologies against static data-owner witness files. Zero changes to live registries, definitions, assets, or Dot/Astra files.
+- **Evidence:**
+  - `python3 antigravity/tests/test_ag_a02_playable_matrix.py -v` → 1/1 OK in 0.029s.
+  - `python3 antigravity/tools/ag_a02_playable_matrix.py --repo-root . --out-dir antigravity/audits/AG-A02` → `AG-A02 assets=4275 exec=577 blocked=5 living=619 stock_recipe=205 stock_ref=162 visual_ref=2707`.
+  - Exact reconciliation: `577 + 5 + 619 + 205 + 162 + 2707 = 4,275`; `855/855` recipes reference a registered workstation; `2,583` resources = `595` produced by recipe + `400` external input only + `1,588` reference-only (`0` dependency cycles).
+- **Asset changes:** None (read-only audit).
+- **Integration:** Standalone audit only. Static witness counts are intentionally conservative compared with runtime `CITY_PLAYABILITY_QA` (852 playable / 1,512 reference-only construction plans).
+- **Next agent:** AG-A07/A08/A09/A10 GLB geometry/LOD/texture audits, AG-A06 era/biome completeness, or AG-Q01 manifest/build audit.
