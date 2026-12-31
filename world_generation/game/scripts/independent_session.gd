@@ -512,6 +512,8 @@ func synchronized(day:int)->bool:
 func research_view(category:String="All",offset:int=0,limit:int=80,search:String="",branch:String="",status_filter:String="all")->Dictionary:
 	if research==null or camp==null or not ready or production==null:return {}
 	var out:Dictionary=research.query(construction,camp.rank,living_population(),category,offset,limit,search,branch,education.practical_staffed_ids() if education!=null else [],status_filter)
+	# Presentation-only owner identity changes when a save replaces research.
+	out["owner_key"]=str(research.get_instance_id())
 	var counts:Dictionary=production.ledger_capacity_counts()
 	out["horizon"]=Research.horizon_summary(out.get("tiers",[]),research.last_day,maxi(0,Production.MAX_RECEIPTS-int(counts.receipts)))
 	return out

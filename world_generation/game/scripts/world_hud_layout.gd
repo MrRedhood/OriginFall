@@ -128,6 +128,10 @@ var _research_rows:Array=[]
 var _research_selection:=""
 var _research_message:=""
 var _research_signature:=""
+var _research_owner_key:=""
+var _research_allow_default:=true
+var _research_action_ticket:Dictionary={}
+var _research_action_serial:=0
 var _workforce_provider:Callable
 var _staffing_provider:Callable
 var _arrival_dispatch:Callable
@@ -492,44 +496,57 @@ func configure_city_research(provider:Callable,dispatch:Callable)->void:
 	var filters:=HBoxContainer.new();column.add_child(filters)
 	_research_filter=OptionButton.new();_research_filter.fit_to_longest_item=false;_research_filter.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;_research_filter.custom_minimum_size.y=36;_research_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;filters.add_child(_research_filter)
 	_research_filter.item_selected.connect(func(i):
-		_research_category=_research_filter.get_item_text(i);_research_offset=0;_research_signature="";_refresh_research())
+		_research_category=_research_filter.get_item_text(i);_research_offset=0;_permit_research_default();_refresh_research())
 	_research_branch_filter=OptionButton.new();_research_branch_filter.fit_to_longest_item=false;_research_branch_filter.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;_research_branch_filter.custom_minimum_size.y=36;_research_branch_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;filters.add_child(_research_branch_filter)
 	_research_branch_filter.item_selected.connect(func(i):
-		_research_branch=str(_research_branch_filter.get_item_metadata(i));_research_offset=0;_research_signature="";_refresh_research())
+		_research_branch=str(_research_branch_filter.get_item_metadata(i));_research_offset=0;_permit_research_default();_refresh_research())
 	_research_status_filter=OptionButton.new();_research_status_filter.fit_to_longest_item=false;_research_status_filter.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;_research_status_filter.custom_minimum_size.y=36;_research_status_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;filters.add_child(_research_status_filter)
 	_research_status_filter.item_selected.connect(func(i):
-		_research_status=str(_research_status_filter.get_item_metadata(i));_research_offset=0;_research_signature="";_refresh_research())
+		_research_status=str(_research_status_filter.get_item_metadata(i));_research_offset=0;_permit_research_default();_refresh_research())
 	var search_row:=HBoxContainer.new();column.add_child(search_row)
 	_research_search=LineEdit.new();_research_search.placeholder_text="Find technology or building";_research_search.max_length=128;_research_search.custom_minimum_size=Vector2(100,34);_research_search.size_flags_horizontal=Control.SIZE_EXPAND_FILL;search_row.add_child(_research_search)
-	_research_search.text_changed.connect(func(_value):_research_offset=0;_research_signature="")
-	_research_search.text_submitted.connect(func(_value):_research_offset=0;_research_signature="";_refresh_research())
+	_research_search.text_changed.connect(func(_value):_research_offset=0;_permit_research_default())
+	_research_search.text_submitted.connect(func(_value):_research_offset=0;_permit_research_default();_refresh_research())
 	_research_prev=Button.new();_research_prev.text="‹";_research_prev.custom_minimum_size=Vector2(36,34);search_row.add_child(_research_prev)
-	_research_prev.pressed.connect(func():_research_offset=maxi(0,_research_offset-RESEARCH_PAGE_SIZE);_research_signature="";_refresh_research())
+	_research_prev.pressed.connect(func():_research_offset=maxi(0,_research_offset-RESEARCH_PAGE_SIZE);_permit_research_default();_refresh_research())
 	_research_page=Label.new();_research_page.text="0/0";search_row.add_child(_research_page)
 	_research_next=Button.new();_research_next.text="›";_research_next.custom_minimum_size=Vector2(36,34);search_row.add_child(_research_next)
 	_research_next.pressed.connect(func():
-		if _research_next_offset>=0:_research_offset=_research_next_offset;_research_signature="";_refresh_research())
+		if _research_next_offset>=0:_research_offset=_research_next_offset;_permit_research_default();_refresh_research())
 	var body:=HBoxContainer.new();body.size_flags_vertical=Control.SIZE_EXPAND_FILL;column.add_child(body)
 	_research_list=ItemList.new();_research_list.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_research_list.custom_minimum_size=Vector2(200,90);body.add_child(_research_list)
 	_research_list.item_selected.connect(func(i):
-		if i>=0 and i<_research_rows.size():_research_selection=_research_rows[i].id;_describe_research())
+		if i>=0 and i<_research_rows.size():_research_action_ticket.clear();_research_selection=_research_rows[i].id;_describe_research())
 	_research_info=RichTextLabel.new();_research_info.scroll_active=true;_research_info.custom_minimum_size=Vector2(190,90);_research_info.size_flags_horizontal=Control.SIZE_EXPAND_FILL;body.add_child(_research_info)
 	var buttons:=HBoxContainer.new();column.add_child(buttons)
 	_research_unlock=Button.new();_research_unlock.text="Spend points";_research_unlock.custom_minimum_size.y=48;_research_unlock.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	_research_unlock.pressed.connect(func():
-		if _research_selection.is_empty() or not _research_dispatch.is_valid():return
-		var result:Dictionary=_research_dispatch.call(_research_selection)
-		_research_message=str(result.get("reason","Research unavailable"));_research_signature="";_refresh_research())
+	_research_unlock.button_down.connect(_capture_research_action.bind("unlock"))
+	_research_unlock.button_up.connect(_finish_research_hold.bind("unlock"))
+	_research_unlock.pressed.connect(_commit_research_unlock)
 	buttons.add_child(_research_unlock)
 	_research_prerequisite=Button.new();_research_prerequisite.name="ReviewResearchPrerequisite";_research_prerequisite.text="Prerequisite";_research_prerequisite.custom_minimum_size.y=48;_research_prerequisite.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_research_prerequisite.button_down.connect(_capture_research_action.bind("prerequisite"))
+	_research_prerequisite.button_up.connect(_finish_research_hold.bind("prerequisite"))
 	_research_prerequisite.pressed.connect(_review_research_prerequisite)
 	buttons.add_child(_research_prerequisite);_research_prerequisite.hide()
 	_close_control(_research_dialog,buttons)
+	_research_dialog.visibility_changed.connect(func():
+		if not _research_dialog.visible:_research_action_ticket.clear())
 	_research_button.visible=not _choosing_camp;_last_style_key=Vector3.ZERO;_queue_layout()
+
+# Only explicit navigation may intentionally choose another default row.
+# While editing a search, immediately disarm the old displayed actions.
+func _permit_research_default()->void:
+	_research_allow_default=true
+	_research_action_ticket.clear()
+	_research_signature=""
+	if is_instance_valid(_research_unlock):_research_unlock.disabled=true
+	if is_instance_valid(_research_prerequisite):_research_prerequisite.disabled=true
 
 func _open_research()->void:
 	if not is_instance_valid(_research_dialog):return
-	_popup(_research_dialog,Vector2(650,490));_research_signature="";_refresh_research()
+	_permit_research_default()
+	_popup(_research_dialog,Vector2(650,490));_refresh_research()
 
 ## External read-only deep link into an exact actual family. Preflight
 ## the authority before opening; never send the purchase dispatcher.
@@ -540,28 +557,70 @@ func open_research_family(id:String)->bool:
 	if candidates.size()!=1 or str(candidates[0].get("id",""))!=id:return false
 	_research_category="All";_research_branch="";_research_status="all";_research_offset=0
 	_research_search.text="id:"+id;_research_search.release_focus()
+	_research_action_ticket.clear()
+	_research_allow_default=false
+	_research_owner_key=str(checked.get("owner_key",""))
 	_research_selection=id;_research_message="";_research_signature=""
 	_popup(_research_dialog,Vector2(650,490));_refresh_research()
 	if _research_selection!=id:_research_dialog.hide();return false
 	return true
 
-## Requery the current authority before following a displayed link. An
-## unlock, changed filter or owner transition can invalidate the old row.
-## The exact id search cannot silently open a similarly named family.
-func _review_research_prerequisite()->void:
-	if not is_instance_valid(_research_dialog) or not _research_dialog.visible or not is_instance_valid(_research_prerequisite) or not _research_prerequisite.visible or _research_prerequisite.disabled:return
-	var selected:=_research_selection
-	_refresh_research()
-	if selected.is_empty() or selected!=_research_selection:return
+# Capture the family and owner the player actually touched, not whatever
+# a periodic refresh happens to select when the finger is released.
+func _capture_research_action(kind:String)->void:
+	_research_action_ticket.clear()
+	if not is_instance_valid(_research_dialog) or not _research_dialog.visible or _research_selection.is_empty() or _research_owner_key.is_empty():return
+	var button:Button=_research_unlock if kind=="unlock" else _research_prerequisite
+	if not is_instance_valid(button) or not button.visible or button.disabled:return
 	for row in _research_rows:
-		if row.id!=selected:continue
-		var target:=str(row.get("missing_prerequisite_id",""))
-		if target.is_empty() or target==selected:return
-		_research_category="All";_research_branch="";_research_status="all";_research_offset=0
-		_research_search.text="id:"+target;_research_search.release_focus()
-		_research_selection=target;_research_message="";_research_signature=""
-		_refresh_research()
+		if row.id!=_research_selection:continue
+		var target:String=str(row.id) if kind=="unlock" else str(row.get("missing_prerequisite_id",""))
+		if target.is_empty() or (kind=="unlock" and (not bool(row.ready) or _research_calendar_busy)):return
+		_research_action_serial+=1
+		_research_action_ticket={"kind":kind,"owner":_research_owner_key,"family":str(row.id),"target":target,"serial":_research_action_serial}
 		return
+
+# A cancelled drag/release must not leave a usable gesture ticket. Defer
+# cleanup so a normal BaseButton pressed signal can consume it first.
+func _finish_research_hold(kind:String)->void:
+	if _research_action_ticket.get("kind")==kind:
+		_expire_research_hold.call_deferred(int(_research_action_ticket.serial))
+
+func _expire_research_hold(serial:int)->void:
+	if int(_research_action_ticket.get("serial",-1))==serial:_research_action_ticket.clear()
+
+func _take_research_action(kind:String)->Dictionary:
+	var ticket:=_research_action_ticket.duplicate()
+	_research_action_ticket.clear()
+	if ticket.get("kind")!=kind or not is_instance_valid(_research_dialog) or not _research_dialog.visible:return {}
+	var button:Button=_research_unlock if kind=="unlock" else _research_prerequisite
+	if not is_instance_valid(button) or not button.visible or button.disabled:return {}
+	# Requery even if the normal periodic refresh has not fired yet.
+	_refresh_research()
+	if ticket.owner!=_research_owner_key or ticket.family!=_research_selection or button.disabled or not button.visible:return {}
+	for row in _research_rows:
+		if row.id!=ticket.family:continue
+		if kind=="unlock":
+			if bool(row.ready) and not _research_calendar_busy and str(row.id)==ticket.target:return ticket
+		elif str(row.get("missing_prerequisite_id",""))==ticket.target:return ticket
+		return {}
+	return {}
+
+func _commit_research_unlock()->void:
+	var ticket:=_take_research_action("unlock")
+	if ticket.is_empty() or not _research_dispatch.is_valid():return
+	var result:Dictionary=_research_dispatch.call(str(ticket.family))
+	_research_message=str(result.get("reason","Research unavailable"));_research_signature="";_refresh_research()
+
+func _review_research_prerequisite()->void:
+	var ticket:=_take_research_action("prerequisite")
+	if ticket.is_empty():return
+	var target:=str(ticket.target)
+	_research_category="All";_research_branch="";_research_status="all";_research_offset=0
+	_research_search.text="id:"+target;_research_search.release_focus()
+	_research_allow_default=false
+	_research_selection=target;_research_message="";_research_signature=""
+	_refresh_research()
 
 func _catalog_summary(state:Dictionary)->String:
 	if not state.has("grant_count"):return ""
@@ -631,6 +690,11 @@ func _refresh_research()->void:
 	if _research_offset>0 and _research_offset>=available_total:
 		_research_offset=maxi(0,floori(float(available_total-1)/float(RESEARCH_PAGE_SIZE))*RESEARCH_PAGE_SIZE)
 		state=_research_provider.call(_research_category,_research_offset,RESEARCH_PAGE_SIZE,_research_search.text,_research_branch,_research_status)
+	var owner_key:=str(state.get("owner_key",""))
+	if owner_key!=_research_owner_key:
+		_research_action_ticket.clear()
+		if not _research_owner_key.is_empty():_research_selection=""
+		_research_owner_key=owner_key
 	var signature:=JSON.stringify(state)
 	if signature==_research_signature:return
 	_research_signature=signature
@@ -674,9 +738,12 @@ func _refresh_research()->void:
 		var status:="Researched" if row.unlocked else ("Reference only" if row.get("playability")=="reference_only" else ("Ready • %d RP"%int(row.cost) if row.ready else "%d RP"%int(row.cost)))
 		_research_list.add_item(str(row.name)+" • "+status)
 		if row.id==_research_selection:index=i
-	if index<0 and not _research_rows.is_empty():index=0
-	if index>=0:_research_list.select(index);_research_selection=_research_rows[index].id
-	else:_research_selection=""
+	if index<0 and _research_allow_default and not _research_rows.is_empty():index=0
+	_research_allow_default=false
+	var selected:=str(_research_rows[index].id) if index>=0 else ""
+	if selected!=_research_selection:_research_action_ticket.clear()
+	_research_selection=selected
+	if index>=0:_research_list.select(index)
 	_describe_research()
 
 func _describe_research()->void:
@@ -721,7 +788,9 @@ func _describe_research()->void:
 			_research_prerequisite.tooltip_text="Review "+str(row.prerequisite)+" (no points spent)"
 		_research_unlock.text="Researched" if row.unlocked else ("Reference only" if row.get("playability")=="reference_only" else "Spend %d points"%int(row.cost))
 		return
-	_research_info.text="No research families match this filter\n"+_research_summary+"\n"+_research_progress;_research_unlock.disabled=true
+	var prompt:="No research families match this filter" if _research_rows.is_empty() else "Select a technology family to continue."
+	_research_info.text=prompt+"\n"+_research_summary+"\n"+_research_progress
+	_research_unlock.text="Spend points";_research_unlock.disabled=true
 
 func configure_city_workforce(provider:Callable,staffing_provider:Callable=Callable(),arrival_dispatch:Callable=Callable())->void:
 	_arrival_dispatch=arrival_dispatch
