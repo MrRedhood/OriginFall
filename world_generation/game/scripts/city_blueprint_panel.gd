@@ -4,6 +4,8 @@ extends PanelContainer
 ## copied resource ledger. Camera remains independently controlled by player.
 const Coverage=preload("res://game/scripts/city_planning_coverage.gd")
 const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
+const Zones=preload("res://game/scripts/city_zoning_registry.gd")
+const Utilities=preload("res://game/scripts/city_utility_inspection.gd")
 signal quote_changed(quote:Dictionary)
 signal coverage_changed(data:Dictionary)
 signal maintenance_site_requested(instance_id:String)
@@ -34,18 +36,37 @@ var _accept:CheckBox
 var _overlay_mode:OptionButton
 var _overlay_grid:GridContainer
 var _overlay_summary:Label
+var _utility_button:Button
+var _utility_summary:Label
+var _utility_day:=-1
 var _overlay_cells:Array=[]
 var _overlay_refresh:Button
 var _dated_inspected_day:=-1
 var _condition_picker:OptionButton
 var _condition_open:Button
 var _condition_ids:Array=[]
+var _zone_provider:Callable
+var _zone_first:Array=[]
+var _zone_selected:=0
+var _zone_quote:Dictionary={}
+var _zone_kind:OptionButton
+var _zone_status:Label
+var _zone_confirm:Button
+var _zone_delete:Button
+var _zone_controls:Array[Control]=[]
+var _zone_tab:Control
 
 func configure(session_provider:Callable,point_provider:Callable,dispatch:Callable=Callable())->void:
 	_session_provider=session_provider;_point_provider=point_provider;_dispatch=dispatch
 	if not _built:_build()
 	_reset()
 	hide()
+func configure_zoning(provider:Callable)->void:
+	_zone_provider=provider
+	if is_instance_valid(_zone_tab):
+		var tabs:=_zone_tab.get_parent() as TabContainer
+		tabs.set_tab_hidden(tabs.get_tab_idx_from_control(_zone_tab),not provider.is_valid())
+	_zone_reset()
 func _label(parent:Control,value:String)->Label:
 	var label:=Label.new();label.text=value;label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;label.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	parent.add_child(label);return label
@@ -84,7 +105,29 @@ func _build()->void:
 	_condition_picker=OptionButton.new();_condition_picker.name="ConditionSite";_condition_picker.custom_minimum_size.y=48;_condition_picker.hide();overlay.add_child(_condition_picker)
 	_condition_open=_button(overlay,"Open site / repair review","ConditionOpen",_open_condition_site);_condition_open.hide()
 	_condition_picker.item_selected.connect(func(i):_condition_open.disabled=i<0 or i>=_condition_ids.size())
+	_utility_button=_button(overlay,"Inspect utility network readiness","UtilitySurvey",_inspect_utilities)
+	_utility_summary=_label(overlay,"Utilities are planning/readiness only; select to inspect.")
 	_overlay_summary=_label(overlay,"Select a layer and inspect the current camera area.")
+	var zone_scroll:=ScrollContainer.new();zone_scroll.name="Zones";zone_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;tabs.add_child(zone_scroll);_zone_tab=zone_scroll
+	var zone_box:=VBoxContainer.new();zone_box.size_flags_horizontal=Control.SIZE_EXPAND_FILL;zone_scroll.add_child(zone_box)
+	_label(zone_box,"District zones mark development intent only. Set corners on the 1m tile map. A maintained dirt road must share an edge; use Build for real construction.")
+	_zone_kind=OptionButton.new();_zone_kind.name="ZoneCategory";_zone_kind.custom_minimum_size.y=48
+	for kind in Zones.TYPES:_zone_kind.add_item(kind.capitalize())
+	_zone_kind.item_selected.connect(func(_i):_zone_invalidate("Category changed. Review the zone again."));zone_box.add_child(_zone_kind);_zone_controls.append(_zone_kind)
+	_zone_controls.append(_button(zone_box,"New zone","ZoneNew",_zone_reset))
+	_zone_controls.append(_button(zone_box,"Select zone at camera","ZoneSelect",_zone_select))
+	_zone_controls.append(_button(zone_box,"View nearby zones","ZoneNearby",_zone_nearby))
+	_zone_controls.append(_button(zone_box,"Set first corner","ZoneFirst",_zone_capture))
+	var zone_review_button:=_button(zone_box,"Review zone","ZoneReview",_zone_review)
+	zone_review_button.tooltip_text="Review the opposite camera corner, or the selected existing zone."
+	_zone_controls.append(zone_review_button)
+	_zone_confirm=_button(zone_box,"Save reviewed zone","ZoneConfirm",_zone_commit);_zone_controls.append(_zone_confirm)
+	_zone_delete=_button(zone_box,"Remove selected zone","ZoneDelete",_zone_erase);_zone_controls.append(_zone_delete)
+	_zone_status=_label(zone_box,"Select a category and first corner.")
+	tabs.set_tab_hidden(tabs.get_tab_idx_from_control(zone_scroll),not _zone_provider.is_valid())
+	tabs.tab_changed.connect(func(_i):
+		_forget_quote();_zone_invalidate("Select or review a zone here.");coverage_changed.emit({}))
+	_zone_update()
 	set_process(true)
 func _session():
 	return _session_provider.call() if _session_provider.is_valid() else null
@@ -124,8 +167,12 @@ func _apply_layout()->void:
 		var actual_scale:=Geometry.window_from_local(canvas).y.length()
 		if is_finite(actual_scale) and actual_scale>=.25:scale=actual_scale
 	var touch:=maxf(48.0,ceilf(48.0/scale))
-	for control in [_copy_first,_copy_second,_rotate,_review,_confirm,_accept,_overlay_refresh,_overlay_mode,_condition_picker,_condition_open,find_child("PlanningClose",true,false),find_child("PlanningClear",true,false)]:
+	for control in [_copy_first,_copy_second,_rotate,_review,_confirm,_accept,_overlay_refresh,_overlay_mode,_condition_picker,_condition_open,_utility_button,find_child("PlanningClose",true,false),find_child("PlanningClear",true,false)]:
 		if is_instance_valid(control):control.custom_minimum_size.y=touch
+	for control in _zone_controls:
+		if is_instance_valid(control):control.custom_minimum_size.y=touch
+	if is_instance_valid(_zone_kind):
+		_zone_kind.get_popup().add_theme_constant_override("v_separation",ceili(touch))
 	var tabs:=find_child("PlanningTabs",true,false) as TabContainer
 	if is_instance_valid(tabs):tabs.get_tab_bar().custom_minimum_size.y=touch
 	size=_layout_size
@@ -135,7 +182,7 @@ func open_for_world()->void:
 	_sync_owner();show();_update_buttons();call_deferred("_apply_layout")
 func close_panel()->void:
 	_clear_overlay_cells("Select a layer and inspect the current camera area.")
-	hide();_forget_quote();coverage_changed.emit({});closed.emit()
+	hide();_forget_quote();_zone_invalidate("");coverage_changed.emit({});closed.emit()
 func _forget_quote()->void:
 	_request={};_quote={};_elapsed=0.0;_quoted_day=-1
 	if is_instance_valid(_accept):_accept.set_pressed_no_signal(false)
@@ -145,11 +192,13 @@ func _clear_condition_picker()->void:
 	if is_instance_valid(_condition_picker):_condition_picker.clear();_condition_picker.hide()
 	if is_instance_valid(_condition_open):_condition_open.disabled=true;_condition_open.hide()
 func _clear_overlay_cells(message:String)->void:
+	_utility_day=-1
+	if is_instance_valid(_utility_summary):_utility_summary.text="Utilities are planning/readiness only; select to inspect."
 	_dated_inspected_day=-1;_clear_condition_picker()
 	if is_instance_valid(_overlay_summary):_overlay_summary.text=message
 	for cell in _overlay_cells:cell.color=Color("#52605d")
 func _reset()->void:
-	_first=[];_layout={};_rotation=0;_forget_quote()
+	_first=[];_layout={};_rotation=0;_forget_quote();_zone_reset()
 	if is_instance_valid(_status):_status.text="Select the first corner.";_bill.text=""
 	coverage_changed.emit({})
 	_clear_overlay_cells("Select a layer and inspect the current camera area.")
@@ -213,6 +262,13 @@ func _open_condition_site()->void:
 	var latest:Dictionary=_bound_session.planning_coverage(_point(),"condition",day)
 	if not latest.ok or not latest.sites.any(func(row):return str(row.id)==id):_refresh_overlay();return
 	maintenance_site_requested.emit(id)
+
+func _inspect_utilities()->void:
+	if not _sync_owner():return
+	var day:int=_bound_session.construction.current_day()
+	var report:=Utilities.read(_bound_session,_point(),day)
+	_utility_summary.text=Utilities.caption(report)
+	_utility_day=day
 
 func _refresh_overlay()->void:
 	if not _sync_owner():return
@@ -306,14 +362,74 @@ func _refresh_overlay()->void:
 	_overlay_summary.text="\n".join(lines)
 	if mode in ["water","heat","cool","housing","condition","development"]:_dated_inspected_day=day
 	coverage_changed.emit(data.duplicate(true))
+func _zone_owner():
+	return _zone_provider.call() if _zone_provider.is_valid() else null
+func _zone_context()->bool:
+	return visible and _sync_owner() and _zone_owner()!=null and not _point().is_empty() and _bound_session.synchronized(int(_bound_session.construction.current_day()))
+func _zone_update()->void:
+	if is_instance_valid(_zone_confirm):_zone_confirm.disabled=not bool(_zone_quote.get("ok",false))
+	if is_instance_valid(_zone_delete):_zone_delete.disabled=_zone_selected==0
+func _zone_invalidate(message:String)->void:
+	_zone_quote={}
+	if not message.is_empty() and is_instance_valid(_zone_status):_zone_status.text=message
+	quote_changed.emit({})
+	_zone_update()
+func _zone_reset()->void:
+	_zone_selected=0;_zone_first=[];_zone_invalidate("Select a category and first corner.")
+func _zone_marker(row:Dictionary)->void:
+	if row.has("lat"):quote_changed.emit({"rows":[row]})
+func _zone_select()->void:
+	if not _zone_context():return
+	var row:Dictionary=_zone_owner().at_point(_bound_session.world,_point())
+	if row.is_empty():_zone_reset();_zone_status.text="No zone under the camera.";return
+	_zone_selected=int(row.id);_zone_first=[]
+	_zone_kind.select(Zones.TYPES.find(str(row.kind)))
+	_zone_invalidate("Zone %d · %s · %d × %d tiles. Change category, review current, set new corners, or remove."%[row.id,str(row.kind).capitalize(),row.tiles.width,row.tiles.depth])
+	var geo:Array=_bound_session.world.from_global_meters(float(row.tiles.x)+float(row.tiles.width)*.5,float(row.tiles.z)+float(row.tiles.depth)*.5)
+	_zone_marker({"lat":float(geo[0]),"lon":float(geo[1]),"width_m":row.tiles.width,"depth_m":row.tiles.depth,"orientation_deg":0,"status":"pending","zone_kind":row.kind})
+func _zone_nearby()->void:
+	if not _zone_context():return
+	var rows:Array=_zone_owner().nearby(_bound_session.world,_point())
+	_zone_invalidate("Showing %d nearest zones within 200m (maximum 24). Green housing · blue commerce · ochre industry · violet office · teal municipal."%rows.size())
+	if not rows.is_empty():quote_changed.emit({"rows":rows})
+func _zone_capture()->void:
+	if not _zone_context():return
+	_zone_first=_point()
+	_zone_invalidate("First corner captured. Move the camera to the opposite corner.")
+func _zone_review()->void:
+	if not _zone_context():return
+	var rect:Dictionary={}
+	if not _zone_first.is_empty():rect=Zones.rect_points(_bound_session.world,_zone_first,_point())
+	elif _zone_selected>0:rect=_zone_owner().record(_zone_selected).get("tiles",{})
+	if rect.is_empty():_zone_invalidate("Choose valid corners within 1–32 tiles per side.");return
+	_zone_quote=_zone_owner().quote(_bound_session.world,_bound_session.construction,int(_bound_session.construction.current_day()),Zones.TYPES[maxi(0,_zone_kind.selected)],rect,_zone_selected)
+	_zone_status.text=str(_zone_quote.get("reason","Zone review unavailable."))
+	_zone_update()
+	_zone_marker(_zone_quote)
+func _zone_commit()->void:
+	if not _zone_context() or _zone_confirm.disabled:return
+	var result:Dictionary=_zone_owner().commit(_bound_session.world,_bound_session.construction,int(_bound_session.construction.current_day()),_zone_quote)
+	if result.get("ok",false):
+		_zone_selected=int(result.id);_zone_first=[]
+	_zone_invalidate(str(result.get("reason","Zone not saved.")))
+func _zone_erase()->void:
+	if not _zone_context() or _zone_selected<=0:return
+	var id:=_zone_selected
+	var removed:bool=_zone_owner().erase(id)
+	_zone_reset()
+	_zone_status.text="Zone %d removed. Construction is unchanged."%id if removed else "Zone already removed."
 func _process(delta:float)->void:
 	if not visible or not _built:return
+	if _utility_day>=0 and _bound_session!=null and int(_bound_session.construction.current_day())!=_utility_day:
+		_utility_day=-1;_utility_summary.text="Calendar changed. Inspect utility readiness again."
 	# The first TabContainer minimum-size pass may grow the window before
 	# its scroll children settle. Restore the safe viewport dimensions.
 	if _layout_size!=Vector2.ZERO and (size.x>_layout_size.x+.5 or size.y>_layout_size.y+.5):_apply_layout()
 	if not _sync_owner():return
 	if _dated_inspected_day>=0 and int(_bound_session.construction.current_day())!=_dated_inspected_day:
 		_clear_overlay_cells("Calendar changed. Inspect the current area again.");coverage_changed.emit({})
+	if not _zone_quote.is_empty() and int(_bound_session.construction.current_day())!=int(_zone_quote.get("day",-1)):
+		_zone_invalidate("Calendar changed. Review zoning again.")
 	if _request.is_empty():return
 	if int(_bound_session.construction.current_day())!=_quoted_day:
 		_forget_quote();_status.text="Calendar changed. Review destination again.";_update_buttons();return

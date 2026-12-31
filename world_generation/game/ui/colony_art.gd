@@ -231,6 +231,7 @@ static func picture(id:String)->Texture2D:
 	return t
 
 static func category(d:Dictionary)->String:
+	if StorageBuildings.aux_has(str(d.get("id",""))):return "Stores"
 	if d.has("gallery_group"):return d.gallery_group
 	if HaulCatalog.has(str(d.id)):return "Roads"
 	if PortableCatalog.has(str(d.id)):return "Homes"

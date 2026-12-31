@@ -2065,6 +2065,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 			if not virtual_ledger.restore(view.virtual_region_state) or virtual_ledger.seed!=world.world_seed or virtual_ledger.region_count!=int(world.side_length_m)/coords.REGION_M:return {}
 			if not data.get("ecology") is Dictionary or not _whole(data.ecology.get("tick"),0,MAX_GAME_DAY*Ecology.DAY_TICKS):return {}
 			if virtual_ledger.day!=int(data.ecology.tick)/Ecology.DAY_TICKS:return {}
+			if view.has("city_zoning") and not preload("res://game/scripts/city_zoning_registry.gd").valid_snapshot(world,view.city_zoning,virtual_ledger.day):return {}
 			if view.has("city_journal") or view.has("city_calendar_credit"):
 				if world.virtual_contract()!=coords.CONTRACT:return {}
 				var journal=preload("res://game/scripts/settlement_event_journal.gd")
@@ -2072,7 +2073,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 				var credit:Variant=view.get("city_calendar_credit")
 				if not (credit is int or credit is float) or not is_finite(float(credit)) or float(credit)<0.0 or float(credit)>calendar.CREDIT_LIMIT:return {}
 				if not journal.valid_snapshot(view.get("city_journal"),virtual_ledger.day):return {}
-		elif float(view.zoom)>600:return {}
+		elif float(view.zoom)>600 or view.has("city_zoning"):return {}
 	if not _ecology_shape_ok(data.ecology):return {}
 	var next_stock=Production.new(catalog)
 	if not next_stock.restore(data.production):return {}

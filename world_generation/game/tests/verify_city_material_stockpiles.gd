@@ -43,8 +43,9 @@ func retrieve(owner,id:String,lot:String,point:Array)->Dictionary:
 func run()->void:
 	var audit:=Special.late_summary()
 	ck(Special.LATE_IDS.size()==16 and audit.audited==18 and audit.blocked==2 and Special.IDS.size()==23,"actual exact source data")
-	for id in ["BLD-000028","BLD-001735","BLD-000732","BLD-001697","PBL-000034"]:
+	for id in ["BLD-000028","BLD-001735","BLD-001697","PBL-000034"]:
 		ck(not Special.has(id) and not Storage.supports(id),"unsupported stock/coldchain/power not faked "+id)
+	ck(not Special.has("BLD-000732") and Storage.supports("BLD-000732"),"Original powered-energy art remains outside specialized catalog; exact historical dry charcoal custody is now supported separately")
 	var base:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))
 	var expanded:=Special.expand_late(base)
 	ck(expanded.records.size()==base.records.size()+16 and expanded.compatible_prefix_counts.back()==base.records.size(),"append-only specialized warehouses")

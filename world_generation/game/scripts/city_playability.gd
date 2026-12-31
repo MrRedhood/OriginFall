@@ -115,6 +115,9 @@ static func building(d:Dictionary,catalog,owner=null)->Dictionary:
 		if id=="BLD-000100":effects.append("specialist_feather_collection")
 	if MaterialTrade.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("finite_player_material_trade")
 	if NoticeBoard.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("civic_information")
+	if Storage.aux_matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():
+		effects.append("owned_storage")
+		if id==Storage.AUX_HAUL:effects.append("local_cargo_transfer")
 	if Storage.cellar_matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("owned_storage")
 	var recipes:=executable_recipes(d,catalog,owner)
 	if not recipes.is_empty():effects.append("manual_recipe")

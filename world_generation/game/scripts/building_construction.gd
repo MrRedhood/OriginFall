@@ -511,21 +511,41 @@ func path_connectivity(id:String)->Dictionary:
 class CommuteGraph extends AStar2D:
 	const PATH_SPEED:=1.25
 	const ROAD_SPEED:=1.5
+	# A deliberately abstract peak workday pulse, not physical traffic
+	# throughput: eight named commute offers per maintained metre of width.
+	const OFFERS_PER_METRE:=8
+	const MAX_WORK_TRIPS:=256
+	const MAX_ROUTE_CACHE:=1024
+	const MAX_CONGESTION_MULTIPLIER:=2.0
 	var entrances:Dictionary={}
 	var exits:Dictionary={}
 	var speeds:Dictionary={}
+	var route_edges:Dictionary={}
+	var route_capacities:Dictionary={}
+	var route_load:Dictionary={}
+	var demand_trips:=0
 	var results:Dictionary={}
 
 	func _estimate_cost(a:int,b:int)->float:
 		return get_point_position(a).distance_to(get_point_position(b))/ROAD_SPEED
 
-	func _compute_cost(a:int,b:int)->float:
+	func _free_flow_cost(a:int,b:int)->float:
 		return get_point_position(a).distance_to(get_point_position(b))/float(speeds[a].get(b,1.0))
+
+	func _congestion_multiplier(route:String)->float:
+		var capacity:=int(route_capacities.get(route,0))
+		if capacity<=0:return 1.0
+		var utilization:=float(route_load.get(route,0))/float(capacity)
+		return minf(MAX_CONGESTION_MULTIPLIER,1.0+maxf(0.0,utilization-1.0)*0.5)
+
+	func _compute_cost(a:int,b:int)->float:
+		return _free_flow_cost(a,b)*_congestion_multiplier(str(route_edges[a].get(b,"")))
 
 	func vertex(point:Vector2)->int:
 		var id:=get_point_count()
 		add_point(id,point)
 		speeds[id]={}
+		route_edges[id]={}
 		return id
 
 	func attach(id:String,rect:Dictionary,crossing:int)->void:
@@ -537,7 +557,8 @@ class CommuteGraph extends AStar2D:
 		connect_points(exits[id],crossing,false)
 		connect_points(crossing,entrances[id],false)
 
-	func link(crossings:Array,speed:float)->void:
+	func link(crossings:Array,speed:float,route:String="",capacity:int=0)->void:
+		if not route.is_empty():route_capacities[route]=capacity
 		for i in crossings.size():
 			var a:int=crossings[i]
 			for j in i:
@@ -545,22 +566,67 @@ class CommuteGraph extends AStar2D:
 				connect_points(a,b)
 				speeds[a][b]=speed
 				speeds[b][a]=speed
+				route_edges[a][b]=route
+				route_edges[b][a]=route
 
-	func estimate(home:String,work:String,direct:float)->Dictionary:
+	func _route_summary(home:String,work:String,track_routes:bool=false)->Dictionary:
 		if home==work or not exits.has(home) or not entrances.has(work):return {}
 		var key:=Vector2i(exits[home],entrances[work])
 		if results.has(key):return results[key]
 		var path:=get_id_path(key.x,key.y)
-		var cost:=0.0
-		var length:=0.0
-		for i in range(1,path.size()):
-			var a:=path[i-1];var b:=path[i]
-			length+=get_point_position(a).distance_to(get_point_position(b))
-			cost+=_compute_cost(a,b)
 		var result:Dictionary={}
-		if path.size()>=4 and cost<direct:
-			result={"distance_m":length,"cost":cost,"segments":path.size()-3,"saving_pct":100.0*(1.0-cost/direct)}
-		results[key]=result
+		if path.size()>=4:
+			var cost:=0.0
+			var free_flow:=0.0
+			var length:=0.0
+			var routes:Dictionary={}
+			for i in range(1,path.size()):
+				var a:=path[i-1];var b:=path[i]
+				length+=get_point_position(a).distance_to(get_point_position(b))
+				free_flow+=_free_flow_cost(a,b)
+				cost+=_compute_cost(a,b)
+				var route:String=route_edges[a].get(b,"")
+				if track_routes and not route.is_empty():routes[route]=true
+			result={"distance_m":length,"cost":cost,"free_flow_cost":free_flow,"segments":path.size()-3}
+			if track_routes:result["routes"]=routes.keys()
+		# Existing commute matching considers only a bounded neighborhood
+		# of offers, and the cache no longer grows with all possible pairs.
+		if results.size()<MAX_ROUTE_CACHE:results[key]=result
+		return result
+
+	# Freeze all free-flow route choices for the initially offered named
+	# shifts. Counting in one separate pass avoids order-dependent loads.
+	# Each offer contributes at most once per traversed physical segment.
+	func set_work_demand(trips:Array)->bool:
+		if trips.size()>MAX_WORK_TRIPS:return false
+		var seen:Dictionary={}
+		for trip in trips:
+			if not trip is Dictionary or not trip.get("person") is String or str(trip.person).is_empty() or seen.has(trip.person) or not trip.get("home") is String or not trip.get("work") is String or not (trip.get("direct") is int or trip.get("direct") is float) or not is_finite(float(trip.direct)) or float(trip.direct)<0.0:return false
+			seen[trip.person]=true
+		route_load.clear();results.clear();demand_trips=0
+		var incoming:Dictionary={}
+		for trip in trips:
+			var summary:=_route_summary(trip.home,trip.work,true)
+			if summary.is_empty() or float(summary.cost)>=float(trip.direct):continue
+			demand_trips+=1
+			for route in summary.routes:incoming[route]=int(incoming.get(route,0))+1
+		route_load=incoming;results.clear()
+		return true
+
+	func demand_view()->Dictionary:
+		var rows:Array=[]
+		var ids:=route_load.keys();ids.sort()
+		for id in ids:
+			rows.append({"route_id":id,"offered_commutes":int(route_load[id]),"pulse_capacity":int(route_capacities[id]),"estimated_multiplier":_congestion_multiplier(str(id))})
+		return {"routed_offers":demand_trips,"segments":rows,"basis":"initial named work offers; estimated pedestrian commute pulse"}
+
+	func estimate(home:String,work:String,direct:float)->Dictionary:
+		if not is_finite(direct) or direct<=0.0:return {}
+		var summary:=_route_summary(home,work)
+		if summary.is_empty() or float(summary.cost)>=direct:return {}
+		var result:Dictionary=summary.duplicate()
+		result["saving_pct"]=100.0*(1.0-float(summary.cost)/direct)
+		result["congestion_penalty_pct"]=maxf(0.0,100.0*(float(summary.cost)/maxf(float(summary.free_flow_cost),0.000001)-1.0))
 		return result
 
 func commute_graph(endpoints:Dictionary)->CommuteGraph:
@@ -571,8 +637,9 @@ func commute_graph(endpoints:Dictionary)->CommuteGraph:
 		if Footpath.is_route(row.definition_id) and is_operational(id) and Tiles.valid_rectangle(row.get("tiles")):
 			routes[id]=[]
 	if routes.is_empty():return null
-	var rows:Array=routes.keys()
-	for id in endpoints:
+	var rows:Array=routes.keys();rows.sort()
+	var endpoint_ids:Array=endpoints.keys();endpoint_ids.sort()
+	for id in endpoint_ids:
 		if not _records.has(id):continue
 		var row:Dictionary=_records[id]
 		if row.status!="cancelled" and not Footpath.is_route(row.definition_id) and Tiles.valid_rectangle(row.get("tiles")):rows.append(id)
@@ -602,7 +669,10 @@ func commute_graph(endpoints:Dictionary)->CommuteGraph:
 				else:graph.attach(other,b,node)
 	if graph.exits.size()<2:return null
 	for id in routes:
-		graph.link(routes[id],CommuteGraph.ROAD_SPEED if _records[id].definition_id==Footpath.ROAD_ID else CommuteGraph.PATH_SPEED)
+		var route:Dictionary=_records[id]
+		var width:=mini(int(route.tiles.width),int(route.tiles.depth))
+		var capacity:=maxi(1,floori(float(width*CommuteGraph.OFFERS_PER_METRE)*float(route.condition)/MAX_CONDITION))
+		graph.link(routes[id],CommuteGraph.ROAD_SPEED if route.definition_id==Footpath.ROAD_ID else CommuteGraph.PATH_SPEED,str(id),capacity)
 	return graph
 
 func path_layout_revision()->int:return _path_layout_revision
@@ -1127,6 +1197,55 @@ func planning_frontage(lat:float,lon:float)->Dictionary:
 			elif grade<3 and (gap_sq<best_gap_sq or (gap_sq==best_gap_sq and route_id<best_id)):grade=2;best_gap_sq=gap_sq;best_id=route_id
 		rows.append({"id":str(row.id),"definition_id":str(row.definition_id),"name":str(_defs[row.definition_id].name),"lat":float(row.lat),"lon":float(row.lon),"status":str(row.status),"tiles":a.duplicate(true),"severity":grade,"route_id":best_id,"gap_m":sqrt(float(best_gap_sq)) if grade>1 else null,"shared_edge_m":best_edge})
 	return {"ok":true,"rows":rows,"total":count,"truncated":count>128,"legacy_sites_omitted":legacy_sites,"legacy_routes_omitted_within_2km":legacy_routes,"proximity_limit_m":FRONTAGE_NEAR_M}
+
+## Local zoning preflight. Uses the actual occupied-center index and exact
+## tile rectangles; only completed usable dirt-road edges authorize frontage.
+## It grants no building reservation and does not bypass the ordinary review.
+func zoning_site_review(rect:Dictionary,day:int)->Dictionary:
+	if not tile_placement_enabled() or not Tiles.valid_rectangle(rect) or rect.width>32 or rect.depth>32 or rect.x+rect.width>_world.side_length_m or rect.z+rect.depth>_world.side_length_m or day!=current_day() or pending_work() or _stock==null or _stock.is_tick_pending() or int(_stock.clock)!=day*24:return {"ok":false,"reason":"Invalid or unsettled zoning site."}
+	var center:Array=_world.from_global_meters(float(rect.x)+float(rect.width)*.5,float(rect.z)+float(rect.depth)*.5)
+	var best:=0;var road:=""
+	for bucket in _local_center_buckets(center[0],center[1]):
+		for id in bucket:
+			var record:Dictionary=_records[id]
+			if record.status=="cancelled":continue
+			if not Tiles.valid_rectangle(record.get("tiles",{})):
+				var pos:Array=_world.global_meters(record.lat,record.lon)
+				var radius:=_record_radius(record)
+				if pos.size()==2 and pos[0]+radius>rect.x and pos[0]-radius<rect.x+rect.width and pos[1]+radius>rect.z and pos[1]-radius<rect.z+rect.depth:return {"ok":false,"reason":"Legacy occupied site has no exact tile footprint."}
+				continue
+			var b:Dictionary=record.tiles
+			if Tiles.overlaps(rect,b):return {"ok":false,"reason":"The zone crosses occupied or reserved construction tiles."}
+			if record.definition_id!=Footpath.ROAD_ID or not is_operational(str(id)):continue
+			var edge:=0
+			if rect.x+rect.width==b.x or b.x+b.width==rect.x:edge=maxi(edge,mini(int(rect.z+rect.depth),int(b.z+b.depth))-maxi(int(rect.z),int(b.z)))
+			if rect.z+rect.depth==b.z or b.z+b.depth==rect.z:edge=maxi(edge,mini(int(rect.x+rect.width),int(b.x+b.width))-maxi(int(rect.x),int(b.x)))
+			if edge>best or (edge>0 and edge==best and str(id)<road):best=edge;road=str(id)
+	# Never run thousands of terrain samples on an obvious frontage blocker.
+	if best<=0:return {"ok":false,"reason":"A maintained dirt road must share a positive zone edge; paths, corner contact and planned roads do not count.","frontage_m":0}
+	# 32×32 maximum. Sample tile centers plus grid corners for actual water
+	# and local grade; this is a planning survey, not a building terrain/soil quote.
+	var max_slope:=0.0;var heights:PackedFloat64Array=[]
+	var width:=int(rect.width);var depth:=int(rect.depth)
+	for z in range(depth+1):
+		for x in range(width+1):
+			var geo:Array=_world.from_global_meters(float(rect.x+x),float(rect.z+z))
+			var sample:Dictionary=_world.sample(float(geo[0]),float(geo[1]),day)
+			if sample.get("water")!="none" or not is_finite(float(sample.get("height",INF))):return {"ok":false,"reason":"Water, invalid terrain or world edge in the selected zone."}
+			var h:=float(sample.height)
+			if x>0:max_slope=maxf(max_slope,rad_to_deg(atan(absf(h-heights[-1]))))
+			if z>0:max_slope=maxf(max_slope,rad_to_deg(atan(absf(h-heights[(z-1)*(width+1)+x]))))
+			heights.append(h)
+	for z in depth:
+		for x in width:
+			var geo:Array=_world.from_global_meters(float(rect.x+x)+.5,float(rect.z+z)+.5)
+			var sample:Dictionary=_world.sample(float(geo[0]),float(geo[1]),day)
+			if sample.get("water")!="none" or not is_finite(float(sample.get("height",INF))):return {"ok":false,"reason":"Water or invalid tile center in the selected zone."}
+			var h:=float(sample.height)
+			for k in [z*(width+1)+x,z*(width+1)+x+1,(z+1)*(width+1)+x,(z+1)*(width+1)+x+1]:
+				max_slope=maxf(max_slope,rad_to_deg(atan(absf(h-heights[k])*sqrt(2.0))))
+	if max_slope>12.0:return {"ok":false,"reason":"Selected land exceeds the 12° zone planning grade limit.","max_slope":max_slope,"frontage_m":best}
+	return {"ok":true,"frontage_m":best,"road_id":road,"max_slope":max_slope}
 
 ## Explicit clipboard capture (not a periodic render query). Only compact,
 ## current tile geometry is returned; records with partial footprint or

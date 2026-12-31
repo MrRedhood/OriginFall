@@ -25836,6 +25836,16 @@
       "acquisition": "Complete the exact abstract staffed charcoal stock recipe using owned dry firewood",
       "uses": "Bounded abstract iron-bloomery fuel; no electric energy, actual process or environmental safety claim",
       "source_document": "docs/buildings/originfall_buildings_batch_004.md"
+    },
+    "wood_ash_potash": {
+      "id": "wood_ash_potash",
+      "name": "Wood ash potash flux",
+      "category": "Construction products",
+      "era": "Industrial",
+      "source": "Original Village Pottery Kiln BLD-000040, refractory clay fuel-fired handcraft chamber with documented ash",
+      "acquisition": "Complete the abstract researched kiln flux recipe using owned dry wood and water",
+      "uses": "Abstract small civilian hand-worked pane stock only; not sodium carbonate, no physical engineering or chemical process guidance",
+      "source_document": "docs/buildings/originfall_buildings_batch_001.md"
     }
   },
   "workstations": {
@@ -26118,7 +26128,9 @@
     "medical.herbal_supply": "Abstract herbal care supply preparation",
     "masonry.adobe": "Adobe material preparation and non-fired curing",
     "fuel.charcoal": "Fuel / Charcoal stock preparation",
-    "metal.bloomery": "Metal / Abstract bloomery stock working"
+    "metal.bloomery": "Metal / Abstract bloomery stock working",
+    "metal.civilian_steel": "Civilian construction / Steel stock working",
+    "material.civilian_hand_glass": "Civilian construction / Small hand-worked glass panes"
   },
   "recipes": [
     {
@@ -41434,11 +41446,102 @@
       "min_hours": 20,
       "labor_hours": 12,
       "max_workers": 2
+    },
+    {
+      "id": "civilian_yard_steel_stock",
+      "name": "Industrial civilian steel stock",
+      "inputs": {
+        "wrought_iron": 6,
+        "charcoal": 2
+      },
+      "outputs": {
+        "carbon_steel": 5
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "metal.civilian_steel",
+      "workstation": "BLD-930004",
+      "min_hours": 24,
+      "labor_hours": 16,
+      "max_workers": 2
+    },
+    {
+      "id": "civilian_yard_steel_beam",
+      "name": "Industrial civilian construction beams",
+      "inputs": {
+        "carbon_steel": 5
+      },
+      "outputs": {
+        "structural_steel_beam": 4
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "metal.civilian_steel",
+      "workstation": "BLD-930004",
+      "min_hours": 12,
+      "labor_hours": 12,
+      "max_workers": 2
+    },
+    {
+      "id": "civilian_yard_steel_rebar",
+      "name": "Industrial civilian reinforcement stock",
+      "inputs": {
+        "carbon_steel": 5
+      },
+      "outputs": {
+        "steel_rebar": 4
+      },
+      "loss_units": 1,
+      "era": "Industrial",
+      "tech": "metal.civilian_steel",
+      "workstation": "BLD-930004",
+      "min_hours": 12,
+      "labor_hours": 12,
+      "max_workers": 2
+    },
+    {
+      "id": "civilian_kiln_potash_flux",
+      "name": "Industrial handcraft wood ash flux",
+      "inputs": {
+        "dry_firewood": 8,
+        "river_freshwater": 2
+      },
+      "outputs": {
+        "wood_ash_potash": 2
+      },
+      "loss_units": 8,
+      "era": "Industrial",
+      "tech": "material.civilian_hand_glass",
+      "workstation": "BLD-000040",
+      "min_hours": 16,
+      "labor_hours": 12,
+      "max_workers": 2
+    },
+    {
+      "id": "civilian_kiln_small_glass_pane",
+      "name": "Industrial small hand-worked civilian glass panes",
+      "inputs": {
+        "river_sand": 6,
+        "quicklime": 2,
+        "wood_ash_potash": 2,
+        "charcoal": 3,
+        "fireclay": 2
+      },
+      "outputs": {
+        "glass_pane": 4
+      },
+      "loss_units": 11,
+      "era": "Industrial",
+      "tech": "material.civilian_hand_glass",
+      "workstation": "BLD-000040",
+      "min_hours": 24,
+      "labor_hours": 18,
+      "max_workers": 2
     }
   ],
   "dependency_report": {
-    "recipe_count": 850,
-    "unique_products": 594,
+    "recipe_count": 855,
+    "unique_products": 595,
     "required_external_stock_ids": [
       "adzuki_bean_pod",
       "aetherstone",
@@ -41586,6 +41689,7 @@
       "fenugreek_seed",
       "finger_millet_grain",
       "fir_log",
+      "fireclay",
       "flax_seed",
       "flax_stalk",
       "flint",

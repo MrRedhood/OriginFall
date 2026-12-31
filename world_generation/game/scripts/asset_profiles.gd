@@ -134,6 +134,14 @@ func definition(asset_id:String)->Dictionary:
 		group_id+="_"+str(int(number)/int(_index.get("shard_size",128)))
 	var row:Dictionary=_group(group_id).get(asset_id,{})
 	var result:=row.duplicate(true)
+	if not result.is_empty() and StorageBuildings.aux_has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and StorageBuildings.aux_matches(construction_catalog.definition(asset_id)):
+		var actual:Dictionary=construction_catalog.definition(asset_id)
+		result["profile_construction_scope"]="staged_construction"
+		result["description"]="Original archived exterior identity; historical compact paid %d × %d m site preview; capacity %d abstract stock units."%[int(actual.site_width_m),int(actual.site_depth_m),StorageBuildings.aux_capacity(asset_id)]
+		result["use"]=StorageBuildings.aux_notes(asset_id)+" Reserve owned approved goods and retrieve the exact lot. Approved: "+", ".join(StorageBuildings.aux_resources(asset_id))+"."
+		result["find"]="Complete the original drained site; select within 160 m of the store. No aquatic siting."
+		result["acquire"]="Unlock the existing research gate and pay the original construction stages, then deposit actually owned stock."
+		result["status"]="Finite stock custody implemented; original archived art and historical compact site preview unchanged."
 	if not result.is_empty() and asset_id==StorageBuildings.CELLAR and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and StorageBuildings.cellar_matches(construction_catalog.definition(asset_id)):
 		result["profile_construction_scope"]="staged_construction"
 		result["description"]="Original authored cellar exterior, approximately 4.9 × 3.76 m within the historical paid 10 × 8 m reservation. Holds 300 abstract stock units, not kilograms."
@@ -155,6 +163,12 @@ func definition(asset_id:String)->Dictionary:
 		result["find"]="Complete a researched board on the original drained site; select it within 120 m to read."
 		result["acquire"]="Unlock the original Neolithic Industry family and complete its existing three paid construction stages."
 		result["status"]="Verified authored board and civic-information interaction; no additional economic simulation."
+	if not result.is_empty() and asset_id in NoticeBoard.INFORMATION_OFFICES and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and NoticeBoard.matches(construction_catalog.definition(asset_id)):
+		result["profile_construction_scope"]="staged_construction"
+		result["use"]="Read actual settlement notices, current job requests, trade balance and nearby cargo. A local civic information terminal only; no automated administration, specialized service, additional employment or passive income."
+		result["find"]="Complete and maintain the original researched paid exterior; select it within 120 m to read."
+		result["acquire"]="Unlock the original construction research and era, then complete the existing paid stages."
+		result["status"]="Verified civic information interaction on the retained simplified exterior; no additional administrative simulation."
 	if not result.is_empty() and asset_id==Winnowing.ID and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and Winnowing.matches(construction_catalog.definition(asset_id)):
 		result["profile_construction_scope"]="staged_construction"
 		result["use"]="Manual cleaning for exact owned bread, durum, einkorn and emmer wheat. Paid elapsed labor produces grain and bran only; straw is credited once by the separate crop-harvest owner, never here. No powered equipment."

@@ -1,0 +1,14 @@
+# Four existing paid stock stores activated
+
+Four already registered reference-only construction plans now have narrowly scoped real stock-custody effects in V2. Their original construction definitions, catalog order, era/research gates, material costs, footprint, site rules, labor and compact exterior previews remain unchanged. No new model, pack, definition or stock is minted by this change. The original Blender/GLB assets and QA records remain archived; this is service activation on the existing compact historical sites, not a claim that their larger original art geometry fits that site.
+
+| Existing ID | Actual effect | Capacity / maximum lot (abstract units) | Original model QA source |
+|---|---|---:|---|
+| BLD-000058 | Hay Barn: reserve/retrieve owned dry grain, azolla feed meal and wheat straw bedding. No hay production or automatic feeding. | 250 / 50 | `assets/qa/early_livestock_006_manifest.json` |
+| BLD-000732 | Charcoal Energy Storage Facility: reserve/retrieve actual charcoal only. No energy grid, generation, or fireproofing. | 250 / 50 | `assets/qa/energy_storage_facilities_074_manifest.json` |
+| BLD-000781 | Footpath Freight Storage Hub: exact owned dry cargo lots, with existing local named-carrier transport within 160m. No regional travel or carrier assembly. | 250 / 50 | `assets/qa/freight_storage_hubs_079_manifest.json` |
+| BLD-001829 | Coastal Reeds Intertidal Storage Shed: reserve/retrieve exact owned reed stocks on its existing drained land site. No tidal siting, harvesting or preservation. | 48 / 12 | `assets/qa/intertidal_storage_shed_183_manifest.json` |
+
+The exact immutable plan match is required for playable classification. The existing production reservation owner stores every lot, including existing filters, construction readiness, proximity, local hauling claims and exact release. Older definitions and saves retain the same construction identity; no specialized-storage cohort is reordered (the historical specialized charcoal exclusion predates the actual charcoal stock route and remains historical). Only four explicit IDs are supported; other marine and energy facilities remain reference-only when genuine stock/operation is missing. All plans still depend on their historical material access and era gates; industrial/modern material acquisition requires actual available supply, not automatic inventory.
+
+`verify_auxiliary_storage.gd` tests paid original stages, all four actual stores, exact profile/menu grouping, invalid stock and forged definition refusal, finite lot reservation/retrieval, and actual local sledge delivery of eight oak branches to the freight hub, with exact stock/construction/cargo save roundtrip. Test inputs are explicitly finite QA fixture stock, not a guarantee of natural acquisition. Broader cold-chain or specialized utility mechanics remain outside this activation.

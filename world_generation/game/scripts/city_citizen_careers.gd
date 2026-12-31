@@ -197,13 +197,21 @@ func _match_sites(jobs:Dictionary,homes:Dictionary,production,prioritized:bool)-
 		for index in job.people.size():
 			if homes.has(job.people[index]):
 				groups[key].append({"site":site,"lat":building.lat,"lon":building.lon,"people":job.people,"index":index})
+	if not groups.values().any(func(slots):return slots.size()>1):return
 	var endpoints:Dictionary={}
+	var trips:Array=[]
 	for slots in groups.values():
-		if slots.size()<2:continue
 		for slot in slots:
+			var id:String=slot.people[slot.index]
+			var home:Dictionary=homes[id]
 			endpoints[slot.site]=true
-			endpoints[homes[slot.people[slot.index]].id]=true
+			endpoints[home.id]=true
+			trips.append({"person":id,"home":home.id,"work":slot.site,"direct":_world.distance_m(home.lat,home.lon,slot.lat,slot.lon)})
 	var graph=_owner.commute_graph(endpoints) if endpoints.size()>=3 and _owner.has_method("commute_graph") else null
+	# Freeze a single load estimate from all initial named commute offers,
+	# including single-position professions. Swaps still preserve every
+	# offered role/priority and neither worker may incur a longer estimate.
+	if graph!=null and graph.has_method("set_work_demand"):graph.set_work_demand(trips)
 	for slots in groups.values():
 		if slots.size()>1:_shorten_commutes(slots,homes,graph)
 

@@ -117,6 +117,16 @@ func run()->void:
 				if not available.has(output):available[output]=true;changed=true
 	for id in resources:resources[id]["source_chain_witness"]=available.has(id)
 	for q in catalog.list_recipes():recipes[q.id]["input_chain_witness"]=q.inputs.keys().all(func(input):return available.has(input))
+	# The new finished stock witness is derived only through the real
+	# commissioned building's manual recipes and its Industrial branch.
+	for rid in ["civilian_yard_steel_stock","civilian_yard_steel_beam","civilian_yard_steel_rebar"]:
+		ck(recipes[rid].stations==["BLD-930004"] and recipes[rid].input_chain_witness,"Exact paid yard and source witness "+rid)
+		var families:Array=session.research.nodes.values().filter(func(row):return row.recipes.any(func(r):return r.id==rid))
+		ck(families.size()==1 and families[0].rank==session.research.ages.find("Industrial") and "metal.civilian_steel" in families[0].grants,"Exact later-era research branch "+rid)
+	for rid in ["civilian_kiln_potash_flux","civilian_kiln_small_glass_pane"]:
+		ck(recipes[rid].stations==["BLD-000040"] and recipes[rid].input_chain_witness,"Exact paid handcraft chamber and source witness "+rid)
+		var families:Array=session.research.nodes.values().filter(func(row):return row.recipes.any(func(r):return r.id==rid))
+		ck(families.size()==1 and families[0].rank==session.research.ages.find("Industrial") and "material.civilian_hand_glass" in families[0].grants,"Exact later-era researched handcraft "+rid)
 	for d in definitions:
 		var missing:Dictionary={}
 		for stage in d.stages:
@@ -133,7 +143,7 @@ func run()->void:
 		research[id]={"status":n.playability,"playable_buildings":build_count,"reference_buildings":n.buildings.size()-build_count,"playable_recipes":recipe_count,"reference_recipes":n.recipes.size()-recipe_count,"reason":n.playability_reason}
 	for id in catalog.technology_ids():
 		techs[id]={"status":"playable" if needed.has(id) or id in Session.TECHS else "reference_only"}
-	ck(definitions.filter(func(d):return d.role=="exterior").size()==1507 and blocked_count==1503 and actual_count==2364 and buildings["PBL-000111"].status=="playable" and buildings["PBL-000161"].effects==["civic_information"] and buildings["PBL-000148"].effects==["finite_player_material_trade"] and buildings["BLD-000030"].effects==["owned_storage","local_cargo_transfer","finite_player_material_trade"] and buildings["BLD-000761"].effects==["owned_storage","local_cargo_transfer","finite_player_material_trade"] and buildings["BLD-930003"].status=="playable" and buildings["BLD-930004"].status=="playable" and buildings["BLD-000141"].status=="reference_only" and buildings["PBL-000177"].status=="reference_only" and buildings["BLD-000026"].status=="playable" and buildings["BLD-930001"].status=="playable" and buildings["BLD-930002"].status=="playable" and buildings["PBL-000075"].status=="reference_only","Exact original exterior definitions retained; verified paid yard, existing root cellar and notice board gain only their exact effects")
+	ck(definitions.filter(func(d):return d.role=="exterior").size()==1507 and blocked_count==1479 and actual_count==2364 and buildings["PBL-000111"].status=="playable" and buildings["PBL-000161"].effects==["civic_information"] and buildings["PBL-000148"].effects==["finite_player_material_trade"] and buildings["BLD-000030"].effects==["owned_storage","local_cargo_transfer","finite_player_material_trade"] and buildings["BLD-000761"].effects==["owned_storage","local_cargo_transfer","finite_player_material_trade"] and buildings["BLD-930003"].status=="playable" and buildings["BLD-930004"].status=="playable" and buildings["BLD-000141"].status=="reference_only" and buildings["PBL-000177"].status=="reference_only" and buildings["BLD-000026"].status=="playable" and buildings["BLD-930001"].status=="playable" and buildings["BLD-930002"].status=="playable" and buildings["PBL-000075"].status=="reference_only","Exact original exterior definitions retained; verified paid yard, existing root cellar and notice board gain only their exact effects")
 	ck(resources.size()==catalog.resource_count() and recipes.size()==catalog.list_recipes().size() and research.size()==session.research.nodes.size() and techs.size()==catalog.technology_ids().size(),"All catalog IDs classified exactly once")
 	ck(buildings["BLD-003971"].status=="reference_only" and buildings["LGT-000002"].status=="reference_only","Exterior-only design references")
 	ck(buildings["BLD-000094"].status=="reference_only" and buildings["BLD-000100"].status=="playable","Blocked tannery excluded; actual conditional felt process retained")

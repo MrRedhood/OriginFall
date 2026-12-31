@@ -87,6 +87,7 @@ jobs:
           set -euo pipefail
           python3 world_generation/tools/build_pozzolanic_concrete.py --check | tee "$RUNNER_TEMP/coding-reports/pozzolanic-catalog-reproduction.log"
           python3 world_generation/tools/build_wrought_iron_chain.py --check | tee "$RUNNER_TEMP/coding-reports/wrought-iron-catalog-reproduction.log"
+          python3 world_generation/tools/build_civilian_steel_chain.py --check | tee "$RUNNER_TEMP/coding-reports/civilian-steel-reproduction.log"
           python3 world_generation/tools/test_integrated_android_smoke_helpers.py 2>&1 | tee "$RUNNER_TEMP/coding-reports/android-smoke-helper-tests.log"
           python3 world_generation/tools/test_android_follow_receipts.py 2>&1 | tee "$RUNNER_TEMP/coding-reports/android-follow-receipts.log"
           python3 world_generation/tools/test_optional_content_packs.py 2>&1 | tee "$RUNNER_TEMP/coding-reports/optional-content-pack-tests.log"

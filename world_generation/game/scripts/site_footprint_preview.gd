@@ -4,6 +4,7 @@ extends Node3D
 const MAX_SIDE_M:=2000.0
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const Routes=preload("res://game/scripts/pedestrian_path_catalog.gd")
+const ZONE_COLORS:={"residential":Color("#72e298"),"commercial":Color("#68abf7"),"industrial":Color("#e5b252"),"office":Color("#c6a0ee"),"municipal":Color("#70d8d1")}
 const COLORS:={"suitable":Color("#8ce3ae"),"conditional":Color("#ffd081"),"prohibited":Color("#ff9185"),"pending":Color("#b6c8d8")}
 var marker:MeshInstance3D
 var orientation_marker:MeshInstance3D
@@ -67,7 +68,7 @@ func show_quote(world,quote:Dictionary,day:int)->bool:
 	var full:=quote.duplicate(true)
 	full["seed"]=str(world.world_seed);full["anchor_lat"]=world.anchor_lat;full["anchor_lon"]=world.anchor_lon;full["anchor_height"]=world.anchor_height;full["day"]=day
 	if full==current:
-		marker.show();orientation_marker.show();return true
+		marker.show();orientation_marker.visible=not quote.has("zone_kind");return true
 	# Quote dimensions already reflect the validated cardinal rotation. Build
 	# a bounded ribbon along exact site perimeter, split at midpoint to follow
 	# local relief. Sample at actual geographic metre offsets, not map pixels.
@@ -115,7 +116,9 @@ func show_quote(world,quote:Dictionary,day:int)->bool:
 		arrow_vertices.append(av+Vector3(0,.04,0))
 	var arrow_arrays:=[];arrow_arrays.resize(Mesh.ARRAY_MAX);arrow_arrays[Mesh.ARRAY_VERTEX]=arrow_vertices
 	var arrow_mesh:=ArrayMesh.new();arrow_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrow_arrays)
-	marker.mesh=mesh;orientation_marker.mesh=arrow_mesh;_material.albedo_color=COLORS[quote.status];marker.show();orientation_marker.show()
+	marker.mesh=mesh;orientation_marker.mesh=arrow_mesh
+	_material.albedo_color=ZONE_COLORS.get(quote.get("zone_kind",""),COLORS[quote.status]) if quote.status in ["suitable","pending"] else COLORS[quote.status]
+	marker.show();orientation_marker.visible=not quote.has("zone_kind")
 	_draw_preview(world,quote,day,outer_points)
 	current=full;updates+=1;return true
 

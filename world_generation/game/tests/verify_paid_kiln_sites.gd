@@ -163,7 +163,7 @@ func run()->void:
 	if not ck(w.configure_virtual(20261230,1500000,0,9) and e.initialize(w,Plants.new(w.world_seed),null,false) and s.configure(w) and s.ensure_gathering(e),"Actual normal V2 owner"):quit(1);return
 	s.set_site_async_generation(false)
 	var catalog_sha:String=s.catalog.digest;var fingerprint:String=s.construction.catalog_fingerprint()
-	ck((fingerprint=="70df2c9d518092d6fd03c3b17bc29145c6dcd058b32b388d69482edc1d6af54b" or s.construction._predecessor_definition_ids("70df2c9d518092d6fd03c3b17bc29145c6dcd058b32b388d69482edc1d6af54b").has(COMPLEX)) and s.catalog.list_recipes().size()==850,"No changed historical building definitions or recipes")
+	ck((fingerprint=="70df2c9d518092d6fd03c3b17bc29145c6dcd058b32b388d69482edc1d6af54b" or s.construction._predecessor_definition_ids("70df2c9d518092d6fd03c3b17bc29145c6dcd058b32b388d69482edc1d6af54b").has(COMPLEX)) and s.catalog.list_recipes().size()==855,"No changed historical building definitions or recipes")
 	for id in [COMPLEX,TILE]:
 		var d:Dictionary=s.construction.definition(id);var p:=Playability.building(d,s.catalog,s.construction);var recipe_id:String=Paid.SPECS[id][0]
 		var expected:Array=[recipe_id] if id==TILE else ["brick_from_ball_clay","ceramic_pipe"]

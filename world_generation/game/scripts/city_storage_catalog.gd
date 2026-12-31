@@ -23,6 +23,28 @@ const CELLAR_PACK_SHA256:="2e264251f50d8e6e9ad527f33ab255c5aa5cdb465161e1a56a1ec
 static func cellar_matches(d:Dictionary)->bool:
 	return d.get("id")==CELLAR and d.get("role")=="exterior" and d.get("era")=="Neolithic" and d.get("exterior_style")=="hall" and float(d.get("site_width_m",0))==10.0 and float(d.get("site_depth_m",0))==8.0 and Exteriors.matches(d)
 static func cellar_allows(resource_id:String)->bool:return resource_id in CELLAR_RESOURCES
+# Exact historical exterior plans activated as finite stock custody. Keep
+# their original paid definition and compact preview untouched for save
+# compatibility. These are NOT authored-scale GLB replacements or plants.
+const AUX_STORES:={
+	"BLD-000058":["Hay Barn","Neolithic",10,8,250,50,["barley","oats","maize","bread_wheat","millet","azolla_fern_feed_meal","bread_wheat_straw"],"Dry fodder and straw bedding custody only; no hay creation, drying, or automatic feeding."],
+	"BLD-000732":["Charcoal Energy Storage Facility","Modern",10,8,250,50,["charcoal"],"Solid charcoal custody only; no energy generation, batteries or fireproofing."],
+	"BLD-000781":["Footpath Freight Storage Hub","Industrial",10,8,250,50,["oak_branch","oak_log","river_pebble","common_reed_fiber","dry_firewood","cobble","river_gravel","charcoal"],"Local dry freight escrow and named carrier transfer only; no regional dispatch, vehicle assembly or free cargo."],
+	"BLD-001829":["Coastal Reeds Intertidal Storage Shed","Neolithic",5,4,48,12,["common_reed","common_reed_culm","common_reed_fiber","common_reed_thatch","common_reed_leaves"],"Dry-ground reed custody only; no tidal-water construction, harvesting or preservation."]
+}
+const AUX_HAUL:="BLD-000781"
+static func aux_has(id:String)->bool:return AUX_STORES.has(id)
+static func aux_matches(d:Dictionary)->bool:
+	var id:String=str(d.get("id",""))
+	if not aux_has(id):return false
+	var r:Array=AUX_STORES[id]
+	return d.get("name")==r[0] and d.get("role")=="exterior" and d.get("era")==r[1] and d.get("site_width_m")==r[2] and d.get("site_depth_m")==r[3] and d.get("site_rule")=="drained" and Exteriors.matches(d)
+static func aux_capacity(id:String)->int:return int(AUX_STORES[id][4]) if aux_has(id) else 0
+static func aux_lot(id:String)->int:return int(AUX_STORES[id][5]) if aux_has(id) else 0
+static func aux_label(id:String)->String:return str(AUX_STORES[id][0]) if aux_has(id) else ""
+static func aux_resources(id:String)->Array:return AUX_STORES[id][6].duplicate() if aux_has(id) else []
+static func aux_allows(id:String,resource:String)->bool:return aux_has(id) and resource in AUX_STORES[id][6]
+static func aux_notes(id:String)->String:return str(AUX_STORES[id][7]) if aux_has(id) else ""
 ## UI search aliases only. Actual availability and research are still
 ## determined by the existing construction and research owners.
 const STORAGE_SEARCH_ALIASES:={
@@ -36,7 +58,7 @@ const STORAGE_SEARCH_ALIASES:={
 		"BLD-000027":"communal grain storage granary",
 		ID:"enclosed warehouse dry storage depot logistics"
 }
-static func search_aliases(id:String)->String:return STORAGE_SEARCH_ALIASES.get(id,"")
+static func search_aliases(id:String)->String:return "storage owned stock freight fodder fuel reeds" if aux_has(id) else STORAGE_SEARCH_ALIASES.get(id,"")
 
 
 static func has(id:String)->bool:return id==ID

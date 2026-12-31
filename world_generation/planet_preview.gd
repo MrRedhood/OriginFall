@@ -7,6 +7,8 @@ const StaffingReport=preload("res://game/scripts/city_staffing_report.gd")
 const DemographicCohorts=preload("res://game/scripts/city_demographic_cohorts.gd")
 const HaulPanel=preload("res://game/scripts/city_haul_panel.gd")
 const BlueprintPanel=preload("res://game/scripts/city_blueprint_panel.gd")
+const Zoning=preload("res://game/scripts/city_zoning_registry.gd")
+var city_zoning
 const PlanningCoverageMesh=preload("res://game/scripts/city_planning_coverage_mesh.gd")
 const HaulPresenter=preload("res://game/scripts/city_haul_presenter.gd")
 const GeographyObserved=preload("res://game/scripts/geography_observed.gd")
@@ -125,6 +127,7 @@ func _virtual_ready()->bool:
 		profile_panel.enable_city_style()
 		construction_panel.enable_city_style()
 		city_journal=SettlementJournal.new()
+		city_zoning=Zoning.new()
 		hud_layout.configure_city_journal(_city_journal_view,_city_journal_choice,_city_life_history_view)
 		if workshop.research!=null:
 			hud_layout.configure_city_research(_city_research_view,_city_research_buy)
@@ -137,6 +140,7 @@ func _virtual_ready()->bool:
 				planning_panel.add_theme_stylebox_override("panel",UITheme.city_panel(10,8))
 				ui_root.add_child(planning_panel)
 				planning_panel.configure(func():return workshop,_planning_point,_planning_dispatch)
+				planning_panel.configure_zoning(func():return city_zoning)
 				planning_panel.quote_changed.connect(_show_blueprint_quote)
 				planning_panel.coverage_changed.connect(_show_planning_coverage)
 				planning_panel.maintenance_site_requested.connect(_open_planned_maintenance_site)
@@ -2726,6 +2730,7 @@ func _process_workshop()->void:
 				view["virtual_position"]=VirtualCoordinates.from_meters(global_point[0],global_point[1],world.side_length_m)
 				view["virtual_region_state"]=virtual_regions.snapshot()
 				view["render_window_km"]=render_window_km
+				if city_zoning!=null and not city_zoning.empty():view["city_zoning"]=city_zoning.snapshot(world)
 				if city_journal!=null:
 					view["city_journal"]=city_journal.snapshot()
 					view["city_calendar_credit"]=living.city_calendar_credit
@@ -2759,6 +2764,9 @@ func _process_workshop()->void:
 						if not virtual_regions.restore(view.virtual_region_state):
 							push_error("Validated virtual region checkpoint unexpectedly rejected")
 						set_render_window_km(int(view.render_window_km))
+						if city_zoning!=null:
+							city_zoning=Zoning.new()
+							if view.has("city_zoning") and not city_zoning.restore(world,view.city_zoning,_current_game_day()):push_error("Validated zone annotations unexpectedly rejected")
 						if city_journal!=null:
 							city_journal=SettlementJournal.new()
 							if view.has("city_journal"):city_journal.restore(view.city_journal,_current_game_day())

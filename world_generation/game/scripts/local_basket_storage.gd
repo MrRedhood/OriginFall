@@ -27,20 +27,23 @@ const STORAGE_WAREHOUSE_CATEGORIES:=["Stone and earth","River & floodplain","Soi
 const DRY_CARGO_KEYS:=["dry_firewood","peat_block","dried_dung_fuel","lignite","bituminous_coal","anthracite","oil_shale","coconut_husk","coconut_coir","bamboo_culm","rattan_cane","cork_bark","common_reed","papyrus_stalk","bulrush_stem","sedge_fiber","willow_withy"]
 const DRY_GRAIN_KEYS:=["amaranth_grain_seed","buckwheat_seed","quinoa_seed","wild_rice_aquatic_grain"]
 const DRY_FOOD_KEYS:=["dried_fish","smoked_meat","dried_fruit","wheat_flour","barley_flour","milk_powder","refined_sugar","corn_starch","pasta","roasted_coffee","camp_dried_wild_forage"]
-static func supports(definition_id:String)->bool:return definition_id==Stores.CELLAR or StarterMarket.has(definition_id) or Plots.is_storage_yard(definition_id) or TYPE_CAPACITY.has(definition_id) or CivicVariants.is_storage(definition_id) or SpecialStorage.has(definition_id) or HaulAssets.has(definition_id)
+static func supports(definition_id:String)->bool:return definition_id==Stores.CELLAR or Stores.aux_has(definition_id) or StarterMarket.has(definition_id) or Plots.is_storage_yard(definition_id) or TYPE_CAPACITY.has(definition_id) or CivicVariants.is_storage(definition_id) or SpecialStorage.has(definition_id) or HaulAssets.has(definition_id)
 static func capacity_for(definition_id:String,record:Dictionary={})->int:
 	if StarterMarket.has(definition_id):return StarterMarket.CAPACITY
 	if definition_id==Stores.CELLAR:return Stores.CELLAR_CAPACITY
+	if Stores.aux_has(definition_id):return Stores.aux_capacity(definition_id)
 	if Plots.is_storage_yard(definition_id):return Plots.storage_capacity(int(record.get("plot_width",0)),int(record.get("plot_depth",0)))
 	return int(TYPE_CAPACITY.get(definition_id,0)) if TYPE_CAPACITY.has(definition_id) else SpecialStorage.capacity(definition_id) if SpecialStorage.has(definition_id) else HaulAssets.capacity(definition_id) if HaulAssets.has(definition_id) else CivicVariants.storage_capacity(definition_id)
 static func lot_limit_for(definition_id:String,record:Dictionary={})->int:
 	if StarterMarket.has(definition_id):return StarterMarket.LOT
 	if definition_id==Stores.CELLAR:return Stores.CELLAR_LOT
+	if Stores.aux_has(definition_id):return Stores.aux_lot(definition_id)
 	if Plots.is_storage_yard(definition_id):return mini(1000,capacity_for(definition_id,record))
 	return int(TYPE_LOT.get(definition_id,0)) if TYPE_LOT.has(definition_id) else SpecialStorage.lot_limit(definition_id) if SpecialStorage.has(definition_id) else HaulAssets.lot_limit(definition_id) if HaulAssets.has(definition_id) else CivicVariants.storage_lot(definition_id)
 static func label_for(definition_id:String)->String:
 	if StarterMarket.has(definition_id):return "Starter Market"
 	if definition_id==Stores.CELLAR:return "Root Cellar"
+	if Stores.aux_has(definition_id):return Stores.aux_label(definition_id)
 	if Plots.is_storage_yard(definition_id):return "Open dry storage yard"
 	return str(TYPE_LABEL.get(definition_id,"")) if TYPE_LABEL.has(definition_id) else SpecialStorage.storage_label(definition_id) if SpecialStorage.has(definition_id) else str(HaulAssets.definition(definition_id).name) if HaulAssets.has(definition_id) else CivicVariants.storage_label(definition_id)
 static func _grain(resource:Dictionary,id:String)->bool:
@@ -89,6 +92,7 @@ func _eligible(stock,id:String,definition_id:String=TYPE_ID)->bool:
 	var resource:Dictionary=stock.resource(id)
 	if resource.is_empty() or not supports(definition_id):return false
 	if definition_id==Stores.CELLAR:return Stores.cellar_allows(id)
+	if Stores.aux_has(definition_id):return Stores.aux_allows(definition_id,id)
 	if StarterMarket.has(definition_id):return StarterMarket.eligible(stock,id)
 	if Plots.is_storage_yard(definition_id):return resource.get("era")=="Stone Age" and (id in ["oak_branch","oak_log","willow_branch","willow_twig","dry_firewood","common_reed_fiber","common_reed_culm","cobble","river_pebble","flint","river_flint_nodule","basalt","river_gravel","river_sand","obsidian"])
 	if SpecialStorage.has(definition_id):return SpecialStorage.storage_allows(definition_id,id)
@@ -277,7 +281,7 @@ func haul_unlocked_units(site:String,resource:String)->int:
 
 ## Only these specific existing storage sites join local cargo. Depot
 ## assembly and interregional freight remain the original depot-only scope.
-const LOCAL_HAUL_ADDITIONS:=[Plots.STORAGE_YARD,StarterMarket.ID,Stores.ID]
+const LOCAL_HAUL_ADDITIONS:=[Plots.STORAGE_YARD,StarterMarket.ID,Stores.ID,Stores.AUX_HAUL]
 static func haul_endpoint_supported(definition_id:String)->bool:
 	return HaulAssets.has(definition_id) or definition_id in LOCAL_HAUL_ADDITIONS
 static func haul_source_resource_allowed(definition_id:String,resource:String)->bool:

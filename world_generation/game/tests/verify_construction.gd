@@ -89,11 +89,11 @@ func run()->void:
 		var new_rows:Array[Dictionary]=p.list_recipes("",d.id)
 		var retained:Array[Dictionary]=[]
 		for row in new_rows:
-			if row.id in ["stonework_pumice_aggregate","stonework_pozzolanic_concrete"]:added_stations.append(str(d.id))
+			if row.id in ["stonework_pumice_aggregate","stonework_pozzolanic_concrete","civilian_kiln_potash_flux","civilian_kiln_small_glass_pane"]:added_stations.append(str(d.id))
 			else:retained.append(row)
 		baseline_matched+=old_rows.size();matched+=new_rows.size()
 		unchanged=unchanged and retained==old_rows
-	check(baseline_matched==694 and matched==696 and unchanged and added_stations==["BLD-000195","BLD-000195"],"all 694 exact prior BLD/PBL recipe bindings and two intended concrete-chain additions "+str(matched))
+	check(baseline_matched==694 and matched==698 and unchanged and added_stations==["BLD-000040","BLD-000040","BLD-000195","BLD-000195"],"all 694 exact prior BLD/PBL recipe bindings and four intended concrete/glass-chain additions "+str(matched))
 	check(p.inventory_snapshot().is_empty(),"no starting stock grant")
 	f.submerged=true
 	check(c.assess("BLD-000001",0,0,0).result=="prohibited","water footprint forbidden")

@@ -650,6 +650,9 @@ func _describe()->void:
 	if not milestone.is_empty():rows.append("Next · "+milestone)
 	if d.id==Plots.STORAGE_YARD:rows.append("Early open stockpile; later enclosed warehouse requires its own research.")
 	if d.id==StorageBuildings.CELLAR and StorageBuildings.cellar_matches(workshop._authority.definition(d.id)):rows.append("Root storage capacity · %d units (%d per lot)"%[StorageBuildings.CELLAR_CAPACITY,StorageBuildings.CELLAR_LOT])
+	if StorageBuildings.aux_matches(workshop._authority.definition(d.id)):
+		rows.append("Owned stock capacity · %d units (%d per lot)"%[StorageBuildings.aux_capacity(d.id),StorageBuildings.aux_lot(d.id)])
+		rows.append(StorageBuildings.aux_notes(d.id))
 	if d.capacity>0:rows.append("Safety staff capacity  %d"%d.capacity if SafetyBuildings.has(d.id) else ("Planning capacity (minimum plot)  %d"%d.capacity if Plots.is_plot(d.id) else "Capacity  %d"%d.capacity))
 	if not d.techs.is_empty():rows.append("Requires  "+", ".join(d.techs))
 	if Industry.is_specialized(str(d.id)):

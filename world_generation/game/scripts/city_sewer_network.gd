@@ -1,0 +1,189 @@
+extends RefCounted
+## Bounded independent city wastewater-network prototype. No potable-water,
+## sludge inventory, health, or environmental benefit is credited. Existing
+## bathhouse supply and visit receipts retain their original authority.
+const Hygiene=preload("res://game/scripts/city_hygiene_catalog.gd")
+const LIFT:="PBL-000179"
+const YARD:="PBL-000180"
+const TYPES:=[Hygiene.BATH,LIFT,YARD]
+const PIPE:="ceramic_pipe"
+const LEG_M:=256.0
+const LIFT_CAP:=16
+const YARD_CAP:=24
+const FINISHED_CAP:=12
+const TRANSFER:=8
+const TREAT:=6
+const OUTFLOW:=4
+const MAX_DAYS:=2048
+const SCHEMA:=1
+var world
+var owner
+var stock
+var hygiene
+var route:Dictionary={}
+var history:Array=[]
+var last_day:=-1
+var buffers:=[0,0,0]
+
+func _init(w,c,p,h)->void:
+	world=w;owner=c;stock=p;hygiene=h
+
+static func _whole(v:Variant,lo:int,hi:int)->bool:
+	return (v is int or v is float) and is_finite(float(v)) and float(v)==floorf(float(v)) and v>=lo and v<=hi
+
+static func _point(b:Dictionary)->Array:return [float(b.lat),float(b.lon)]
+static func _leg(w,a:Array,b:Array,day:int)->Dictionary:
+	if not w.has_method("virtual_contract") or w.virtual_contract()!="originfall.virtual_square.v2" or not w.valid_location(a[0],a[1]) or not w.valid_location(b[0],b[1]):return {"ok":false,"reason":"Local terrestrial route only"}
+	var dist:float=w.distance_m(a[0],a[1],b[0],b[1])
+	if not is_finite(dist) or dist<1.0 or dist>LEG_M:return {"ok":false,"reason":"Each pipe leg must be between 1 and 256 m"}
+	var steps:=ceili(dist/8.0);var points:Array=[]
+	for i in range(steps+1):
+		var t:=float(i)/steps;var p:=[lerpf(a[0],b[0],t),lerpf(a[1],b[1],t)]
+		var terrain:Dictionary=w.sample(p[0],p[1],180+day)
+		var cost:=float(terrain.get("travel_cost",INF))
+		if terrain.get("water","unknown")!="none" or not is_finite(cost) or cost>4.0 or "steep terrain" in terrain.get("hazards",[]) or "flood exposure" in terrain.get("hazards",[]):return {"ok":false,"reason":"Pipe route crosses water or unsuitable ground"}
+		points.append(p)
+	return {"ok":true,"length_m":dist,"pipe_units":ceili(dist/4.0),"points":points}
+
+static func quote(w,c,source:String,lift:String,yard:String,day:int)->Dictionary:
+	if w==null or c==null or c.current_day()!=day or c.pending_work():return {"ok":false,"reason":"Wait for settled construction day"}
+	var ids:=[source,lift,yard];var records:Array=[]
+	for i in 3:
+		var b:Dictionary=c.get_instance(ids[i])
+		if b.is_empty() or b.get("definition_id")!=TYPES[i] or not c.structurally_ready(ids[i]):return {"ok":false,"reason":"Requires a completed, structurally ready bathhouse, sewer lift station and wastewater yard"}
+		records.append(b)
+	var a:=_leg(w,_point(records[0]),_point(records[1]),day)
+	if not a.ok:return a
+	var b:=_leg(w,_point(records[1]),_point(records[2]),day)
+	if not b.ok:return b
+	return {"ok":true,"source":source,"lift":lift,"yard":yard,"pipe_units":int(a.pipe_units)+int(b.pipe_units),"distance_m":float(a.length_m)+float(b.length_m),"legs":[a.points,b.points],"scope":"Local route proposal; no claim of physical engineering or installed pipes"}
+
+# Read-only planning UI: references remain references until the owner is
+# fully connected to gameplay/save dispatch. Nearest rows are tightly bounded.
+static func planning_view(session,point:Array,day:int)->Dictionary:
+	if session==null or session.world==null or session.construction==null or point.size()!=2:return {}
+	var c=session.construction;var nearest:Dictionary={};var ids:Array=[]
+	for type in TYPES:
+		var rows:Array=c.building_view_nearest(float(point[0]),float(point[1]),LEG_M*2.0,8,[type])
+		var selected:=""
+		for row in rows:
+			if c.structurally_ready(str(row.id)):selected=str(row.id);break
+		ids.append(selected);nearest[type]={"nearby":rows.size(),"completed":not selected.is_empty(),"instance_id":selected}
+	var q:=quote(session.world,c,ids[0],ids[1],ids[2],day) if ids.all(func(id):return not id.is_empty()) else {"ok":false,"reason":"Completed local service endpoints not all present"}
+	return {"scope":"Wastewater network readiness (prototype; not an operational player service)","nearby":nearest,"route":q,"pipe_stock":session.production.available(PIPE) if session.production!=null else 0,"lift_capacity":LIFT_CAP,"yard_capacity":YARD_CAP,"finished_capacity":FINISHED_CAP,"daily_transfer":TRANSFER,"daily_treatment":TREAT,"daily_outflow":OUTFLOW,"available_stock_credit":0}
+
+func _boundary(day:int)->bool:
+	return owner!=null and stock!=null and owner.current_day()==day and not owner.pending_work() and stock.clock==day*24 and not stock.is_tick_pending()
+func _receipt(q:Dictionary)->String:return "sewer-pipe:%s:%s:%s:%s"%[str(world.world_seed),q.source,q.lift,q.yard]
+
+# Prototype owner only; not currently dispatched by the ordinary session.
+# Explicit material consumption: no fictitious pipe purchase or charge.
+func install(source:String,lift:String,yard:String,day:int)->Dictionary:
+	if not route.is_empty() or not _boundary(day):return {"ok":false,"reason":"One installed route per prototype owner, at a settled day"}
+	var q:=quote(world,owner,source,lift,yard,day)
+	if not q.ok:return q
+	var receipt:=_receipt(q);var req:Dictionary={PIPE:int(q.pipe_units)}
+	if not stock.reserve_inputs(req,receipt):return {"ok":false,"reason":"Insufficient actual unreserved pipe stock"}
+	if not stock.consume_reservation(receipt):stock.release_reservation(receipt);return {"ok":false,"reason":"Pipe reservation could not settle"}
+	route={"source":source,"lift":lift,"yard":yard,"pipe_units":int(q.pipe_units),"installed_day":day}
+	last_day=day
+	return {"ok":true,"receipt":receipt,"pipe_units":route.pipe_units}
+
+# Actual named bathhouse completed visits are the only inflow. Latrine and
+# herbal visits are not wastewater capture. Existing hygiene stock is never
+# debited again. The prior ledger's exact consumed receipt is mandatory.
+func _wash_inflow(day:int,source:String)->int:
+	if hygiene==null or not hygiene.synchronized(day):return -1
+	var view:Dictionary=hygiene.view();var today:Dictionary=view.today;var wash:=int(today.get("wash",0));var count:=0;var total:=0;var seen:Dictionary={}
+	for v in view.visits:
+		if v.definition_id!=Hygiene.BATH:continue
+		if seen.has(v.entity_id):return -1
+		seen[v.entity_id]=true;total+=1
+		if v.station==source:count+=1
+	if total!=wash:return -1
+	if wash==0:return 0
+	var receipt:Dictionary=stock.reservation(hygiene._receipt(day,today))
+	if receipt.get("status")!="consumed" or int(receipt.get("hour",-1))!=day*24 or receipt.get("requirements",{})!=view.supplies_used_today or int(view.supplies_used_today.get("rainwater",0))<wash*2:return -1
+	return count*2
+
+static func _step(opening:Array,inflow:int,ready:bool)->Dictionary:
+	var captured:=mini(inflow,LIFT_CAP-int(opening[0])) if ready else 0
+	var lift:=int(opening[0])+captured
+	var transfer:=mini(TRANSFER,mini(lift,YARD_CAP-int(opening[1]))) if ready else 0
+	var raw:=int(opening[1])+transfer
+	var treated:=mini(TREAT,mini(raw,FINISHED_CAP-int(opening[2]))) if ready else 0
+	var finished:=int(opening[2])+treated
+	var out:=mini(OUTFLOW,finished) if ready else 0
+	return {"opening":opening.duplicate(),"inflow":inflow,"captured":captured,"uncaptured":inflow-captured,"transfer":transfer,"treated":treated,"outflow":out,"closing":[lift-transfer,raw-treated,finished-out],"ready":ready}
+
+func advance_day(day:int)->Dictionary:
+	if route.is_empty() or not _boundary(day) or day!=last_day+1 or history.size()>=MAX_DAYS:return {"ok":false,"reason":"No installed route, unsettled/skipped day or history capacity"}
+	var inflow:=_wash_inflow(day,route.source)
+	if inflow<0:return {"ok":false,"reason":"No matching settled hygiene receipt"}
+	var ready:=bool(quote(world,owner,route.source,route.lift,route.yard,day).ok)
+	var row:=_step(buffers,inflow,ready);row.day=day
+	history.append(row);buffers=row.closing.duplicate();last_day=day
+	return {"ok":true,"day":day,"record":row.duplicate(true)}
+
+func view()->Dictionary:
+	return {"installed":not route.is_empty(),"day":last_day,"route":route.duplicate(true),"buffers":{"lift":buffers[0],"yard":buffers[1],"finished":buffers[2]},"capacities":{"lift":LIFT_CAP,"yard":YARD_CAP,"finished":FINISHED_CAP},"last":history.back().duplicate(true) if not history.is_empty() else {},"remaining_history_days":MAX_DAYS-history.size(),"scope":"Standalone in-game treatment-accounting prototype; no potable water, sludge stock, or environmental certification"}
+
+static func _exact_array(raw:Variant,expected:Array)->bool:
+	if not raw is Array or raw.size()!=expected.size():return false
+	for i in expected.size():
+		if not _whole(raw[i],int(expected[i]),int(expected[i])):return false
+	return true
+
+static func _exact_row(raw:Dictionary,expected:Dictionary)->bool:
+	if raw.size()!=expected.size():return false
+	for k in expected:
+		if not raw.has(k):return false
+		if expected[k] is Array:
+			if not _exact_array(raw[k],expected[k]):return false
+		elif expected[k] is bool:
+			if not raw[k] is bool or raw[k]!=expected[k]:return false
+		elif not _whole(raw[k],int(expected[k]),int(expected[k])):return false
+	return true
+
+func snapshot()->Dictionary:
+	return {} if route.is_empty() else {"schema":SCHEMA,"route":route.duplicate(true),"history":history.duplicate(true),"day":last_day,"buffers":buffers.duplicate()}
+
+func restore(raw:Variant)->bool:
+	if not raw is Dictionary:return false
+	if raw.is_empty():return route.is_empty()
+	if raw.size()!=5 or raw.get("schema")!=SCHEMA or not raw.get("route") is Dictionary or not raw.get("history") is Array or raw.history.size()>MAX_DAYS or not raw.get("buffers") is Array:return false
+	var r:Dictionary=raw.route
+	if r.size()!=5 or not _whole(r.get("installed_day"),0,owner.current_day()) or not _whole(r.get("pipe_units"),2,128) or not _whole(raw.get("day"),int(r.installed_day),owner.current_day()) or raw.history.size()!=int(raw.day)-int(r.installed_day):return false
+	var ids:Array=[r.get("source"),r.get("lift"),r.get("yard")];var records:Array=[]
+	for i in 3:
+		if not ids[i] is String:return false
+		var b:Dictionary=owner.get_instance(ids[i])
+		if b.is_empty() or b.get("definition_id")!=TYPES[i]:return false
+		records.append(b)
+	var expected_pipes:=0
+	for i in 2:
+		var a:Array=_point(records[i]);var z:Array=_point(records[i+1]);var meters:float=world.distance_m(a[0],a[1],z[0],z[1])
+		if not is_finite(meters) or meters<1.0 or meters>LEG_M:return false
+		expected_pipes+=ceili(meters/4.0)
+	if int(r.pipe_units)!=expected_pipes:return false
+	var receipt:Dictionary=stock.reservation(_receipt(r))
+	if receipt.get("status")!="consumed" or int(receipt.get("hour",-1))!=int(r.installed_day)*24 or receipt.get("requirements",{})!={PIPE:int(r.pipe_units)}:return false
+	var current:=[0,0,0];var validated:Array=[];var day:=int(r.installed_day)
+	for row in raw.history:
+		day+=1
+		if not row is Dictionary or not _whole(row.get("day"),day,day) or not row.get("ready") is bool or not _whole(row.get("inflow"),0,64) or int(row.inflow)%2!=0:return false
+		# Historical hygiene owns aggregate per-day wash counts, not per-site
+		# visit IDs. Validate aggregate funded upper bound; latest runtime
+		# collection above checks the exact selected source's named visits.
+		var h:Dictionary=hygiene._history.get(str(day),{}) if hygiene!=null else {}
+		if int(row.inflow)>int(h.get("wash",0))*2:return false
+		if int(row.inflow)>0:
+			var paid:Dictionary=stock.reservation(hygiene._receipt(day,h))
+			if paid.get("status")!="consumed" or int(paid.get("hour",-1))!=day*24 or paid.get("requirements",{})!=hygiene._requirements(h) or int(paid.get("requirements",{}).get("rainwater",0))<int(row.inflow):return false
+		if hygiene!=null and hygiene.synchronized(day) and _wash_inflow(day,ids[0])!=int(row.inflow):return false
+		var expected:=_step(current,int(row.inflow),row.ready);expected.day=day
+		if not _exact_row(row,expected):return false
+		validated.append(expected);current=expected.closing
+	if not _exact_array(raw.buffers,current):return false
+	route={"source":ids[0],"lift":ids[1],"yard":ids[2],"pipe_units":int(r.pipe_units),"installed_day":int(r.installed_day)}
+	history=validated;buffers=current;last_day=int(raw.day);return true

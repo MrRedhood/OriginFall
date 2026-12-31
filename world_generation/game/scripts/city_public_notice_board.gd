@@ -6,6 +6,14 @@ const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
 const Staffing=preload("res://game/scripts/city_staffing_report.gd")
 const ID:="PBL-000161"
 const GATE:="family_1_industry"
+# Exact information-office and records-hall assets; retain their immutable
+# paid exterior definitions and original research gates. No administrative
+# service, automated trade, staffing, medical or utility effects are granted.
+const INFORMATION_OFFICES:=[
+	"BLD-001101","BLD-001102","BLD-001103","BLD-001104","BLD-001105",
+	"BLD-001106","BLD-001107","BLD-001108","BLD-001109","BLD-001110",
+	"BLD-001111","BLD-001112","BLD-001113","BLD-001114","BLD-001115",
+	"BLD-001116","BLD-001117","BLD-001118","BLD-001119","BLD-001120"]
 const PACK:="Priority_Resilience_008.glb"
 const PACK_BYTES:=473808
 const PACK_SHA256:="c3ee9e6fdc0e413c0364a3ad2864d8703d0e11890abaf0e931e6dcc9f97a74ad"
@@ -17,6 +25,9 @@ const MAX_NOTICES:=6
 const MAX_CARGO:=6
 
 static func matches(d:Dictionary)->bool:
+	if d.get("id") in INFORMATION_OFFICES:
+		var title:=str(d.get("name",""))
+		return d.get("role")=="exterior" and (title.ends_with(" Community Office") or title.ends_with(" Records Hall")) and Exteriors.matches(d)
 	return d.get("id")==ID and d.get("role")=="exterior" and d.get("era")=="Neolithic" and d.get("exterior_style")=="hall" and float(d.get("site_width_m",0))==10.0 and float(d.get("site_depth_m",0))==8.0 and Exteriors.matches(d)
 
 static func _near(world,owner,id:String,board:Dictionary)->bool:
@@ -27,9 +38,10 @@ static func read(session,instance_id:String,actor_lat:float,actor_lon:float,day:
 	if session==null or not session.ready or not session.synchronized(day) or not session.construction.tile_placement_enabled():return {"ok":false,"reason":"Wait for the completed local city day."}
 	if journal==null or int(journal.last_day)!=day:return {"ok":false,"reason":"Wait for the settlement journal to reach the completed day."}
 	var owner=session.construction;var board:Dictionary=owner.get_instance(instance_id)
-	if board.is_empty() or not matches(owner.definition(str(board.definition_id))):return {"ok":false,"reason":"Select the existing public notice board."}
-	if not owner.is_operational(instance_id) or "research."+GATE not in session.current_techs():return {"ok":false,"reason":"Complete and maintain the researched notice board first."}
-	if not is_finite(actor_lat) or not is_finite(actor_lon) or session.world.distance_m(actor_lat,actor_lon,float(board.lat),float(board.lon))>READ_RADIUS:return {"ok":false,"reason":"Move the map within 120 m of this notice board."}
+	if board.is_empty() or not matches(owner.definition(str(board.definition_id))):return {"ok":false,"reason":"Select a supported civic information site."}
+	var gate:String=GATE if str(board.definition_id)==ID else str(session.research.gates.get(str(board.definition_id),"")) if session.research!=null else ""
+	if gate.is_empty() or not owner.is_operational(instance_id) or "research."+gate not in session.current_techs():return {"ok":false,"reason":"Complete and maintain the researched civic information site first."}
+	if not is_finite(actor_lat) or not is_finite(actor_lon) or session.world.distance_m(actor_lat,actor_lon,float(board.lat),float(board.lon))>READ_RADIUS:return {"ok":false,"reason":"Move the map within 120 m of this civic information site."}
 	var staff:=Staffing.build(day,owner,session.production,session.survival,session.careers,session.education,session.current_techs(),session.current_era())
 	if staff.is_empty():return {"ok":false,"reason":"Wait for the completed workforce report."}
 	var openings:Array[Dictionary]=[]

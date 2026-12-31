@@ -6,6 +6,7 @@ var _city_style:=false
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const HaulCatalog=preload("res://game/scripts/city_haul_catalog.gd")
 const LocalStorage=preload("res://game/scripts/local_basket_storage.gd")
+const StorageCatalog=preload("res://game/scripts/city_storage_catalog.gd")
 const BasketPanel=preload("res://game/scripts/local_basket_panel.gd")
 const RawWaterPanel=preload("res://game/scripts/city_raw_water_panel.gd")
 const QuotaPanel=preload("res://game/scripts/production_quota_panel.gd")
@@ -719,11 +720,12 @@ func _clear_notice()->void:
 	if is_instance_valid(_notice_info):_notice_info.hide();_notice_info.text=""
 
 func _refresh_notice_controls(row:Dictionary)->void:
-	if not is_instance_valid(_notice_button) or not _notice_provider.is_valid() or row.get("definition_id")!=NoticeBoard.ID or not _authority.tile_placement_enabled() or not NoticeBoard.matches(_authority.definition(NoticeBoard.ID)):
+	if not is_instance_valid(_notice_button) or not _notice_provider.is_valid() or not _authority.tile_placement_enabled() or not NoticeBoard.matches(_authority.definition(str(row.get("definition_id","")))):
 		_clear_notice();return
 	var identity:Array=[str(row.id),int(_ctx().get("day",-1))]
 	if identity!=_notice_identity or not _authority.is_operational(str(row.id)):
 		_notice_identity=identity;_notice_info.hide();_notice_info.text=""
+	_notice_button.text="Read public notice board" if str(row.get("definition_id",""))==NoticeBoard.ID else "Read civic information"
 	_notice_button.show();_notice_button.disabled=not _authority.is_operational(str(row.id)) or _authority.pending_work()
 
 func _read_notice_board()->void:
@@ -885,7 +887,7 @@ func _refresh_definitions(changed:bool)->void:
 				if tech not in access.get("techs",[]):entitled=false;break
 			if not entitled:continue
 		var keywords:=(str(d.name)+" "+str(d.era)+" "+str(d.id)).to_lower()
-		if (role.is_empty() or str(d.get("role",""))==role) and (query.is_empty() or keywords.contains(query)):_defs.append(d)
+		if (role.is_empty() or str(d.get("role",""))==role or (role=="storage" and StorageCatalog.aux_has(str(d.id)))) and (query.is_empty() or keywords.contains(query)):_defs.append(d)
 	_results_label.text="%d of %d blueprints"%[_defs.size(),_all_defs.size()]
 	if bool(access.get("research_enabled",false)):
 		_results_label.text="%d of %d playable plans"%[_defs.size(),_playable_count]
