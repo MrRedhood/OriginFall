@@ -26,6 +26,7 @@ const Segmented=preload("res://game/scripts/city_segmented_raw_tank.gd")
 const Glass=preload("res://game/scripts/city_glass_workshop.gd")
 const WoodTool=preload("res://game/scripts/city_wood_tool_workshop.gd")
 const WoodTub=preload("res://game/scripts/city_wood_tub_workshop.gd")
+const Cobbler=preload("res://game/scripts/city_cobbler_workshop.gd")
 const Reserve=preload("res://game/scripts/city_manual_reserve_depot.gd")
 const SeedBank=preload("res://game/scripts/city_seed_bank.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
@@ -260,6 +261,14 @@ func bind_source(source)->bool:
 			allowed[StarterMarket.PACK]={}
 			for role in StarterMarket.GEOMETRY:allowed[StarterMarket.PACK][StarterMarket.VISUAL+"_"+role]=true
 			definitions[id]={"id":id,"pack_file":StarterMarket.PACK,"mesh_roles":StarterMarket.ROLES.duplicate(true),"state_mesh_proxy":true,"authored_starter_market":true}
+			continue
+		if Cobbler.has(id):
+			if not Cobbler.enabled() or d.get("authored_cobbler_workshop")!=true or d.pack_file!=Cobbler.PACK or d.mesh_roles!=Cobbler.ROLES or not d.state_mesh_proxy or approvals.has(Cobbler.PACK):return false
+			var prior_market:Dictionary={}
+			for role in StarterMarket.GEOMETRY:prior_market[StarterMarket.VISUAL+"_"+role]=true
+			if Cobbler.PACK!=StarterMarket.PACK or allowed.get(Cobbler.PACK,{})!=prior_market:return false
+			for role in Cobbler.TRIANGLES:allowed[Cobbler.PACK][Cobbler.VISUAL+"_"+str(role)]=true
+			definitions[id]={"id":id,"pack_file":Cobbler.PACK,"mesh_roles":Cobbler.ROLES.duplicate(true),"state_mesh_proxy":true,"authored_cobbler_workshop":true}
 			continue
 		if d.get("authored_winnowing_yard",false)==true:
 			# Exact additional render binding; never rewrite the historical
@@ -790,7 +799,7 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		if prior_mesh!=null and str(_last.get(key,""))==asset_id:
 			mesh=prior_mesh
 		elif _cache.has(pack):
-			_touch(pack);mesh=_cache[pack].get((MetalWorks.visual_id(str(d.id)) if MetalWorks.has(str(d.id)) else Census.VISUAL if Census.has(str(d.id)) else Grain.VISUAL if Grain.has(str(d.id)) else WoodTub.VISUAL if WoodTub.has(str(d.id)) else WoodTool.VISUAL if WoodTool.has(str(d.id)) else Glass.VISUAL if Glass.has(str(d.id)) else Reserve.VISUAL if Reserve.has(str(d.id)) else SeedBank.VISUAL if SeedBank.has(str(d.id)) else Segmented.VISUAL if Segmented.has(str(d.id)) else StarterMarket.VISUAL if StarterMarket.has(str(d.id)) else Campus.visual_id(d.id))+"_"+_role(row,d,row.distance_m),null)
+			_touch(pack);mesh=_cache[pack].get((MetalWorks.visual_id(str(d.id)) if MetalWorks.has(str(d.id)) else Census.VISUAL if Census.has(str(d.id)) else Grain.VISUAL if Grain.has(str(d.id)) else Cobbler.VISUAL if Cobbler.has(str(d.id)) else WoodTub.VISUAL if WoodTub.has(str(d.id)) else WoodTool.VISUAL if WoodTool.has(str(d.id)) else Glass.VISUAL if Glass.has(str(d.id)) else Reserve.VISUAL if Reserve.has(str(d.id)) else SeedBank.VISUAL if SeedBank.has(str(d.id)) else Segmented.VISUAL if Segmented.has(str(d.id)) else StarterMarket.VISUAL if StarterMarket.has(str(d.id)) else Campus.visual_id(d.id))+"_"+_role(row,d,row.distance_m),null)
 		else:_queue(pack)
 		if mesh==null:
 			unresolved+=1
@@ -874,4 +883,4 @@ func preview_mesh(id:String)->Mesh:
 	if not _cache.has(pack):
 		_queue(pack)
 		return null
-	return _cache[pack].get((MetalWorks.visual_id(id) if MetalWorks.has(id) else Census.VISUAL if Census.has(id) else Grain.VISUAL if Grain.has(id) else WoodTub.VISUAL if WoodTub.has(id) else WoodTool.VISUAL if WoodTool.has(id) else Glass.VISUAL if Glass.has(id) else Reserve.VISUAL if Reserve.has(id) else SeedBank.VISUAL if SeedBank.has(id) else Segmented.VISUAL if Segmented.has(id) else StarterMarket.VISUAL if StarterMarket.has(id) else Campus.visual_id(id))+"_"+str(d.mesh_roles.near))
+	return _cache[pack].get((MetalWorks.visual_id(id) if MetalWorks.has(id) else Census.VISUAL if Census.has(id) else Grain.VISUAL if Grain.has(id) else Cobbler.VISUAL if Cobbler.has(id) else WoodTub.VISUAL if WoodTub.has(id) else WoodTool.VISUAL if WoodTool.has(id) else Glass.VISUAL if Glass.has(id) else Reserve.VISUAL if Reserve.has(id) else SeedBank.VISUAL if SeedBank.has(id) else Segmented.VISUAL if Segmented.has(id) else StarterMarket.VISUAL if StarterMarket.has(id) else Campus.visual_id(id))+"_"+str(d.mesh_roles.near))

@@ -49,6 +49,7 @@ const Segmented=preload("res://game/scripts/city_segmented_raw_tank.gd")
 const Glass=preload("res://game/scripts/city_glass_workshop.gd")
 const WoodTool=preload("res://game/scripts/city_wood_tool_workshop.gd")
 const WoodTub=preload("res://game/scripts/city_wood_tub_workshop.gd")
+const Cobbler=preload("res://game/scripts/city_cobbler_workshop.gd")
 const Reserve=preload("res://game/scripts/city_manual_reserve_depot.gd")
 const SeedBank=preload("res://game/scripts/city_seed_bank.gd")
 const V1PaidAliases=preload("res://game/scripts/city_v1_paid_alias_catalog.gd")
@@ -292,6 +293,7 @@ func configure(w,catalog_override=null)->bool:
 			definitions=SeedBank.expand(definitions)
 			definitions=WoodTool.expand(definitions)
 			definitions=WoodTub.expand(definitions)
+			definitions=Cobbler.expand(definitions)
 	production=Production.new(catalog)
 	construction=Construction.new()
 	ready=construction.configure(world,production,definitions,0,2)
@@ -2448,7 +2450,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 						if not str(tech).begins_with("research."):continue
 						var family:String=str(tech).trim_prefix("research.")
 						if not next_research.purchased.has(family) or int(next_research.purchased[family])>int(record.demolition.day):return {}
-				if WoodTub.has(str(record.definition_id)) or WoodTool.has(str(record.definition_id)) or SeedBank.has(str(record.definition_id)) or Segmented.has(str(record.definition_id)) or Glass.has(str(record.definition_id)) or Reserve.has(str(record.definition_id)) or Grain.has(str(record.definition_id)) or Census.has(str(record.definition_id)) or Plots.is_farm(str(record.definition_id)) or SafetyBuildings.has(str(record.definition_id)) or TrainingBuildings.has(str(record.definition_id)) or StorageBuildings.has(str(record.definition_id)) or ((Industry.has(str(record.definition_id)) or ExtraHousing.has(str(record.definition_id)) or CivicVariants.has(str(record.definition_id)) or SpecialStorage.has(str(record.definition_id)) or HaulCatalog.has(str(record.definition_id)) or RecipeVariants.has(str(record.definition_id)) or RawWaterCatalog.has(str(record.definition_id)) or Lights.has(str(record.definition_id)) or HygieneCatalog.has(str(record.definition_id)) or PracticalSchool.has(str(record.definition_id)) or SurfaceCatalog.has(str(record.definition_id)) or SnackCatalog.has(str(record.definition_id)) or MasonryCatalog.has(str(record.definition_id)) or PortableCatalog.has(str(record.definition_id))) and not next_construction.research_family(str(record.definition_id)).is_empty()):
+				if Cobbler.has(str(record.definition_id)) or WoodTub.has(str(record.definition_id)) or WoodTool.has(str(record.definition_id)) or SeedBank.has(str(record.definition_id)) or Segmented.has(str(record.definition_id)) or Glass.has(str(record.definition_id)) or Reserve.has(str(record.definition_id)) or Grain.has(str(record.definition_id)) or Census.has(str(record.definition_id)) or Plots.is_farm(str(record.definition_id)) or SafetyBuildings.has(str(record.definition_id)) or TrainingBuildings.has(str(record.definition_id)) or StorageBuildings.has(str(record.definition_id)) or ((Industry.has(str(record.definition_id)) or ExtraHousing.has(str(record.definition_id)) or CivicVariants.has(str(record.definition_id)) or SpecialStorage.has(str(record.definition_id)) or HaulCatalog.has(str(record.definition_id)) or RecipeVariants.has(str(record.definition_id)) or RawWaterCatalog.has(str(record.definition_id)) or Lights.has(str(record.definition_id)) or HygieneCatalog.has(str(record.definition_id)) or PracticalSchool.has(str(record.definition_id)) or SurfaceCatalog.has(str(record.definition_id)) or SnackCatalog.has(str(record.definition_id)) or MasonryCatalog.has(str(record.definition_id)) or PortableCatalog.has(str(record.definition_id))) and not next_construction.research_family(str(record.definition_id)).is_empty()):
 					var gate:String=next_construction.research_family(str(record.definition_id))
 					if gate.is_empty() or not next_research.purchased.has(gate) or int(next_research.purchased[gate])>int(record.created_day) or "research."+gate not in record.accepted_techs:return {}
 		# Existing pre-activation yard shells may have no jobs at all.

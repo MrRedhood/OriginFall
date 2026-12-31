@@ -483,8 +483,12 @@ func _sync_resource_links(rows:Array[Dictionary],preserve:bool)->void:
 	var chosen:=-1
 	var unchanged:=_asset_resource_picker.item_count==rows.size()
 	for i in rows.size():
-		if rows[i].link==prior:chosen=i
-		if unchanged and (_asset_resource_picker.get_item_metadata(i)!=rows[i].link or _asset_resource_picker.get_item_text(i)!=rows[i].label):unchanged=false
+		# The same picker previously displayed asset-mode String stock
+		# IDs. Guard the metadata type before comparing route Dictionaries.
+		if prior is Dictionary and rows[i].link==prior:chosen=i
+		if unchanged:
+			var held:Variant=_asset_resource_picker.get_item_metadata(i)
+			if not held is Dictionary or held!=rows[i].link or _asset_resource_picker.get_item_text(i)!=rows[i].label:unchanged=false
 	if preserve and prior is Dictionary and chosen<0:_resource_reselect=true
 	if not unchanged:
 		if _asset_resource_picker.get_popup().visible:_asset_resource_picker.get_popup().hide()

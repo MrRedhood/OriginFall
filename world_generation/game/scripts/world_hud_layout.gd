@@ -103,6 +103,7 @@ var _research_button:Button
 var _research_dialog:Control
 var _research_title:Label
 var _research_progress:=""
+var _research_next_summary:=""
 var _research_summary:=""
 var _research_filter:OptionButton
 var _research_category:="All"
@@ -583,6 +584,44 @@ static func _research_horizon_text(horizon:Dictionary)->String:
 	else:second+=" If one survival receipt/day continues, at most %d slots remain for other work."%spare
 	return first+"\n"+second+" Other owner limits may bind sooner; not a forecast."
 
+# A short estimate remains near the selected family name on small screens;
+# the scrollable detailed clock/receipt report stays available below.
+static func _research_next_line(horizon:Dictionary)->String:
+	if horizon.is_empty():return ""
+	if not bool(horizon.get("active",false)):return "No active point clock."
+	var names:Array=horizon.get("tier_names",[])
+	var name:String=str(names[0]) if not names.is_empty() else "Education"
+	if names.size()>1:name+=" +%d tied"%(names.size()-1)
+	var days:=int(horizon.get("remaining_days",0))
+	return "Next point estimate: %s · %dy %dd"%[name,floori(float(days)/365.0),days%365]
+
+# Read-only projection of the completed research owner's exact clock rows.
+# Work-days are base-equivalent progress, not elapsed days when boosted.
+static func _research_clock_text(state:Dictionary)->String:
+	if not state.has("tiers"):return ""
+	var bonus:=int(state.get("institute_bonus",0))
+	var rows:PackedStringArray=["Education clocks • one point pool; same-tier schools do not stack"]
+	if bool(state.get("calendar_busy",false)):rows.append("Calendar settling; clock status may update after the next completed day.")
+	var horizon:=_research_horizon_text(state.get("horizon",{}))
+	if not horizon.is_empty():rows.append(horizon)
+	rows.append("School boost +%d%% from strongest operating institute (3/10/20%%; no stacking). Unaided discovery is never boosted."%bonus)
+	rows.append("Ordinary operating schools qualify; practical schools also need a recorded teacher. Unaided clock runs only without an active school.")
+	rows.append("Work-days measure base-rate equivalent progress; left = estimated game time at shown rate.")
+	for tier in state.get("tiers",[]):
+		var years:=int(tier.years)
+		var remaining:=int(tier.remaining_days)
+		var left_years:=floori(float(remaining)/365.0)
+		var left_days:=remaining%365
+		var rate:=100 if str(tier.id)=="fallback" else 100+bonus
+		var active:=bool(tier.active)
+		var progress:=float(tier.get("progress_days",0.0))
+		var progress_text:=str(int(progress)) if progress==floorf(progress) else String.num(progress,2)
+		rows.append("%s · %s · 1 RP/%dy base\n%s/%d work-days • %d%% rate • %dy %dd %s"%[
+			str(tier.name),"active" if active else "paused",years,
+			progress_text,years*365,rate,left_years,left_days,
+			"left" if active else "left if resumed"])
+	return "\n".join(rows)
+
 func _refresh_research()->void:
 	if not is_instance_valid(_research_dialog) or not _research_dialog.visible or not _research_provider.is_valid():return
 	var state:Dictionary=_research_provider.call(_research_category,_research_offset,RESEARCH_PAGE_SIZE,_research_search.text,_research_branch,_research_status)
@@ -596,13 +635,10 @@ func _refresh_research()->void:
 	if signature==_research_signature:return
 	_research_signature=signature
 	_research_summary=_catalog_summary(state)
-	_research_title.text="Research • %d points • +%d%% speed"%[int(state.get("points",0)),int(state.get("institute_bonus",0))]
-	var progress:PackedStringArray=[]
-	for tier in state.get("tiers",[]):
-		progress.append("%s · %dy • %d days left%s"%[str(tier.name),int(tier.years),int(tier.remaining_days),"" if tier.active else " (paused)"])
-	var horizon_text:=_research_horizon_text(state.get("horizon",{}))
-	if not horizon_text.is_empty():progress.append(horizon_text)
-	_research_progress="\n".join(progress)
+	_research_title.text="Research • %d points • schools +%d%%"%[int(state.get("points",0)),int(state.get("institute_bonus",0))]
+	_research_title.tooltip_text="Only the strongest operating institute accelerates school work; no duplicate boost and no unaided boost."
+	_research_progress=_research_clock_text(state)
+	_research_next_summary=_research_next_line(state.get("horizon",{}))
 	var categories:Array=state.get("categories",["All"])
 	if _research_category not in categories:_research_category="All"
 	_research_filter.clear()
@@ -648,7 +684,9 @@ func _describe_research()->void:
 		_research_prerequisite.hide();_research_prerequisite.disabled=true
 	for row in _research_rows:
 		if row.id!=_research_selection:continue
-		var lines:PackedStringArray=[str(row.name)+" • "+str(row.era),str(row.get("description",""))]
+		var lines:PackedStringArray=[str(row.name)+" • "+str(row.era)]
+		if not _research_next_summary.is_empty():lines.append(_research_next_summary)
+		lines.append(str(row.get("description","")))
 		if not row.get("requirements_left",[]).is_empty():
 			lines.append("Still needed • "+", ".join(row.requirements_left))
 		elif row.ready:lines.append("Ready to research")
@@ -661,6 +699,9 @@ func _describe_research()->void:
 		if row.has("playability_reason"):lines.append(str(row.playability_reason))
 		var references:int=row.buildings.size()-int(row.get("playable_building_count",row.buildings.size()))
 		if references>0:lines.append("%d additional designs are references only; researching does not make them operational."%references)
+		# Keep point-clock evidence ahead of potentially hundreds of linked
+		# plans/recipes in the same scrollable details pane.
+		if not _research_progress.is_empty():lines.append("\n"+_research_progress+"\n")
 		lines.append("Categories: "+", ".join(row.categories))
 		if not row.recipes.is_empty():lines.append(str(row.get("playable_recipe_count",row.recipes.size()))+" executable recipe bindings, "+str(row.recipes.size())+" catalog references.")
 		for method in row.get("methods",[]):lines.append("Method: "+str(method))
@@ -672,7 +713,6 @@ func _describe_research()->void:
 		if not row.recipes.is_empty():
 			lines.append("Related recipes:")
 			for recipe in row.recipes:lines.append("• "+str(recipe.name)+(" · Reference only" if recipe.get("playability")=="reference_only" else ""))
-		lines.append("\nEducation clocks • one point pool; duplicate schools do not stack. Strongest institute: +3%, +10% or +20%.\n"+_research_progress)
 		if not _research_message.is_empty():lines.append(_research_message)
 		_research_info.text="\n".join(lines)
 		_research_unlock.disabled=not bool(row.ready)
@@ -681,7 +721,7 @@ func _describe_research()->void:
 			_research_prerequisite.tooltip_text="Review "+str(row.prerequisite)+" (no points spent)"
 		_research_unlock.text="Researched" if row.unlocked else ("Reference only" if row.get("playability")=="reference_only" else "Spend %d points"%int(row.cost))
 		return
-	_research_info.text="No research families match this filter\n"+_research_summary+"\nEducation clocks:\n"+_research_progress;_research_unlock.disabled=true
+	_research_info.text="No research families match this filter\n"+_research_summary+"\n"+_research_progress;_research_unlock.disabled=true
 
 func configure_city_workforce(provider:Callable,staffing_provider:Callable=Callable(),arrival_dispatch:Callable=Callable())->void:
 	_arrival_dispatch=arrival_dispatch

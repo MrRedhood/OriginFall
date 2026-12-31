@@ -23,6 +23,7 @@ const Segmented=preload("res://game/scripts/city_segmented_raw_tank.gd")
 const Glass=preload("res://game/scripts/city_glass_workshop.gd")
 const WoodTool=preload("res://game/scripts/city_wood_tool_workshop.gd")
 const WoodTub=preload("res://game/scripts/city_wood_tub_workshop.gd")
+const Cobbler=preload("res://game/scripts/city_cobbler_workshop.gd")
 const Reserve=preload("res://game/scripts/city_manual_reserve_depot.gd")
 const SeedBank=preload("res://game/scripts/city_seed_bank.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
@@ -112,6 +113,7 @@ func definition(asset_id:String)->Dictionary:
 	if asset_id.length()>40:return {}
 	if Grain.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and Grain.matches(construction_catalog.definition(asset_id)):return Grain.profile(asset_id)
 	if Segmented.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and Segmented.supported(construction_catalog,construction_catalog.definition(asset_id)):return Segmented.profile(asset_id)
+	if Cobbler.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and Cobbler.matches(construction_catalog.definition(asset_id)):return Cobbler.profile(asset_id)
 	if WoodTub.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and WoodTub.matches(construction_catalog.definition(asset_id)):return WoodTub.profile(asset_id)
 	if WoodTool.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and WoodTool.matches(construction_catalog.definition(asset_id)):return WoodTool.profile(asset_id)
 	if Glass.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and Glass.matches(construction_catalog.definition(asset_id)):return Glass.profile(asset_id)
@@ -373,7 +375,7 @@ static func managed_livestock_observed(ecology,construction,survival,id:String,s
 ## Original authored shells remain reference-only. A shortcut may refer
 ## to a distinct exact paid plan only in the same admitted current owner.
 func related_blueprint_id(asset_id:String,authority)->String:
-	if asset_id not in [Census.VISUAL,Grain.VISUAL,Reserve.VISUAL,Glass.VISUAL,Segmented.VISUAL,SeedBank.VISUAL,WoodTool.VISUAL,WoodTub.VISUAL,StarterMarket.VISUAL,MetalWorks.PIT_VISUAL,MetalWorks.BLOOM_VISUAL] or not is_instance_valid(authority) or authority!=construction_catalog:return ""
+	if asset_id not in [Census.VISUAL,Grain.VISUAL,Reserve.VISUAL,Glass.VISUAL,Segmented.VISUAL,SeedBank.VISUAL,WoodTool.VISUAL,WoodTub.VISUAL,Cobbler.VISUAL,StarterMarket.VISUAL,MetalWorks.PIT_VISUAL,MetalWorks.BLOOM_VISUAL] or not is_instance_valid(authority) or authority!=construction_catalog:return ""
 	if not authority.has_method("tile_placement_enabled") or not authority.tile_placement_enabled() or not authority.has_method("definition") or not authority.has_method("research_family"):return ""
 	var old:Dictionary=authority.definition(asset_id)
 	# These three owners are admitted in either active content tier. Require
@@ -389,6 +391,8 @@ func related_blueprint_id(asset_id:String,authority)->String:
 		return SeedBank.ID if not old.is_empty() and Exteriors.matches(old) and SeedBank.matches(authority.definition(SeedBank.ID)) and authority.research_family(SeedBank.ID)==SeedBank.GATE else ""
 	if asset_id==Segmented.VISUAL:
 		return Segmented.ID if not old.is_empty() and Exteriors.matches(old) and Segmented.supported(authority,authority.definition(Segmented.ID)) and authority.research_family(Segmented.ID)==Segmented.GATE else ""
+	if asset_id==Cobbler.VISUAL:
+		return Cobbler.ID if not old.is_empty() and Exteriors.matches(old) and Cobbler.matches(authority.definition(Cobbler.ID)) and authority.research_family(Cobbler.ID)==Cobbler.GATE else ""
 	if asset_id==WoodTub.VISUAL:
 		return WoodTub.ID if not old.is_empty() and Exteriors.matches(old) and WoodTub.matches(authority.definition(WoodTub.ID)) and authority.research_family(WoodTub.ID)==WoodTub.GATE else ""
 	if asset_id==WoodTool.VISUAL:

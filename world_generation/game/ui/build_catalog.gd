@@ -40,6 +40,7 @@ const Segmented=preload("res://game/scripts/city_segmented_raw_tank.gd")
 const Glass=preload("res://game/scripts/city_glass_workshop.gd")
 const WoodTool=preload("res://game/scripts/city_wood_tool_workshop.gd")
 const WoodTub=preload("res://game/scripts/city_wood_tub_workshop.gd")
+const Cobbler=preload("res://game/scripts/city_cobbler_workshop.gd")
 const Reserve=preload("res://game/scripts/city_manual_reserve_depot.gd")
 const SeedBank=preload("res://game/scripts/city_seed_bank.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
@@ -96,6 +97,7 @@ var nav:Array[Button]=[]
 var entries:Array=[]
 var _catalog_entries:Array=[]
 var selection:Dictionary={}
+var _selection_reselect:=false
 var group:="All"
 var touch:=48.0
 var font_size:=16
@@ -442,7 +444,7 @@ func open()->void:
 		exteriors.clear()
 		var active:Array=[]
 		for d in entries:
-			if WoodTub.has(str(d.id)) or WoodTool.has(str(d.id)) or SeedBank.has(str(d.id)) or Segmented.has(str(d.id)) or Glass.has(str(d.id)) or Reserve.has(str(d.id)) or Grain.has(str(d.id)) or Census.has(str(d.id)) or MetalWorks.has(str(d.id)) or StarterMarket.has(str(d.id)) or Exteriors.has(d.id) or Plots.is_plot(str(d.id)) or SafetyBuildings.has(str(d.id)) or TrainingBuildings.has(str(d.id)) or StorageBuildings.has(str(d.id)) or Industry.has(str(d.id)) or ExtraHousing.has(str(d.id)) or CivicVariants.has(str(d.id)) or SpecialStorage.has(str(d.id)) or HaulCatalog.has(str(d.id)) or RecipeVariants.has(str(d.id)) or RawWaterCatalog.has(str(d.id)) or Lights.has(str(d.id)) or HygieneCatalog.has(str(d.id)) or PracticalSchool.has(str(d.id)) or SurfaceCatalog.has(str(d.id)) or SnackCatalog.has(str(d.id)) or MasonryCatalog.has(str(d.id)) or PortableCatalog.has(str(d.id)):active.append(d);continue
+			if Cobbler.has(str(d.id)) or WoodTub.has(str(d.id)) or WoodTool.has(str(d.id)) or SeedBank.has(str(d.id)) or Segmented.has(str(d.id)) or Glass.has(str(d.id)) or Reserve.has(str(d.id)) or Grain.has(str(d.id)) or Census.has(str(d.id)) or MetalWorks.has(str(d.id)) or StarterMarket.has(str(d.id)) or Exteriors.has(d.id) or Plots.is_plot(str(d.id)) or SafetyBuildings.has(str(d.id)) or TrainingBuildings.has(str(d.id)) or StorageBuildings.has(str(d.id)) or Industry.has(str(d.id)) or ExtraHousing.has(str(d.id)) or CivicVariants.has(str(d.id)) or SpecialStorage.has(str(d.id)) or HaulCatalog.has(str(d.id)) or RecipeVariants.has(str(d.id)) or RawWaterCatalog.has(str(d.id)) or Lights.has(str(d.id)) or HygieneCatalog.has(str(d.id)) or PracticalSchool.has(str(d.id)) or SurfaceCatalog.has(str(d.id)) or SnackCatalog.has(str(d.id)) or MasonryCatalog.has(str(d.id)) or PortableCatalog.has(str(d.id)):active.append(d);continue
 			if not _v1_rows.has(d.id):continue
 			var row:Dictionary=_v1_rows[d.id]
 			# Manifest metadata augments presentation only. Costs and site
@@ -451,7 +453,7 @@ func open()->void:
 			d["v1_biome"]=row.biome if row.get("biome") is String else "";d["v1_archetype"]=str(row.archetype_id)
 			active.append(d)
 		entries=active
-		if _v1_error.is_empty() and entries.filter(func(plan):return not plan.has("exterior_style")).size()-((Plots.IDS.size()+SafetyBuildings.IDS.size()+TrainingBuildings.IDS.size()+1+Industry.ROWS.size()+ExtraHousing.IDS.size()+CivicVariants.IDS.size()+CivicVariants.LEISURE_IDS.size()+CivicVariants.PUBLIC_LEISURE_IDS.size()+SpecialStorage.IDS.size()+HaulCatalog.IDS.size()+RecipeVariants.IDS.size()+RawWaterCatalog.IDS.size()+Lights.IDS.size()+HygieneCatalog.IDS.size()+PracticalSchool.IDS.size()+SpecialStorage.LATE_IDS.size()+SurfaceCatalog.IDS.size()+SnackCatalog.IDS.size()+SnackCatalog.MEAL_IDS.size()+SnackCatalog.SPECIALTY_IDS.size()+MasonryCatalog.IDS.size()+PortableCatalog.IDS.size()+MetalWorks.IDS.size()+1+int(not workshop._authority.definition(Census.ID).is_empty())+int(not workshop._authority.definition(Grain.ID).is_empty())+int(not workshop._authority.definition(Reserve.ID).is_empty())+int(not workshop._authority.definition(Glass.ID).is_empty())+int(not workshop._authority.definition(Segmented.ID).is_empty())+int(not workshop._authority.definition(SeedBank.ID).is_empty())+int(not workshop._authority.definition(WoodTool.ID).is_empty())+int(not workshop._authority.definition(WoodTub.ID).is_empty())) if workshop._authority.has_method("tile_placement_enabled") and workshop._authority.tile_placement_enabled() else 0)!=_v1_rows.size():_v1_error="Some V1 definitions are unavailable in this world"
+		if _v1_error.is_empty() and entries.filter(func(plan):return not plan.has("exterior_style")).size()-((Plots.IDS.size()+SafetyBuildings.IDS.size()+TrainingBuildings.IDS.size()+1+Industry.ROWS.size()+ExtraHousing.IDS.size()+CivicVariants.IDS.size()+CivicVariants.LEISURE_IDS.size()+CivicVariants.PUBLIC_LEISURE_IDS.size()+SpecialStorage.IDS.size()+HaulCatalog.IDS.size()+RecipeVariants.IDS.size()+RawWaterCatalog.IDS.size()+Lights.IDS.size()+HygieneCatalog.IDS.size()+PracticalSchool.IDS.size()+SpecialStorage.LATE_IDS.size()+SurfaceCatalog.IDS.size()+SnackCatalog.IDS.size()+SnackCatalog.MEAL_IDS.size()+SnackCatalog.SPECIALTY_IDS.size()+MasonryCatalog.IDS.size()+PortableCatalog.IDS.size()+MetalWorks.IDS.size()+1+int(not workshop._authority.definition(Census.ID).is_empty())+int(not workshop._authority.definition(Grain.ID).is_empty())+int(not workshop._authority.definition(Reserve.ID).is_empty())+int(not workshop._authority.definition(Glass.ID).is_empty())+int(not workshop._authority.definition(Segmented.ID).is_empty())+int(not workshop._authority.definition(SeedBank.ID).is_empty())+int(not workshop._authority.definition(WoodTool.ID).is_empty())+int(not workshop._authority.definition(WoodTub.ID).is_empty())+int(not workshop._authority.definition(Cobbler.ID).is_empty())) if workshop._authority.has_method("tile_placement_enabled") and workshop._authority.tile_placement_enabled() else 0)!=_v1_rows.size():_v1_error="Some V1 definitions are unavailable in this world"
 	else:
 		if workshop._ctx().get("research_enabled",false):exteriors.clear()
 		else:_read_exteriors()
@@ -511,7 +513,7 @@ func _refresh_access(force:bool=false)->void:
 			locked[d.id]=", ".join(reasons)
 			future.append(d)
 	entries=ready if bool(key[4]) and not include_locked else ready+future+surveys+references
-	_populate()
+	_populate(not force)
 
 func _valid_owner()->bool:
 	return workshop._binding_current() and owner_id==workshop._authority.get_instance_id() and owner_revision==workshop._binding_revision
@@ -602,13 +604,28 @@ func _load_remaining_exteriors()->void:
 		_unplanned.append({"id":id,"name":row[1],"gallery_group":row[2],"era":row[3],"cell":-1,"reference_card":true,"keywords":(" ".join(row)).to_lower()})
 	_unplanned_owner=owner_id
 
-func _populate()->void:
+func _chosen_identity(d:Dictionary,preserve:bool)->bool:
+	if d.id!=selection.get("id",""):return false
+	# A legacy gallery card is not the same action as a real paid plan,
+	# even when the old authored visual happens to share its ID.
+	return not preserve or d.has("cell")==selection.has("cell") and d.get("cell",-2)==selection.get("cell",-2)
+
+func _empty_selection(message:String)->void:
+	workshop.site_preview_changed.emit({})
+	selection={};hero.texture=null;_reset_research_shortcut();preview.disabled=true
+	preview.text="Select a plan" if _selection_reselect else "Preview site"
+	info.text=message
+
+func _populate(preserve:bool=false)->void:
+	if not preserve:_selection_reselect=false
+	var previous:=str(selection.get("id",""))
+	var prior_scroll:=scroll.scroll_horizontal
 	_clear_tiles()
 	matches.clear()
 	title.text="Construction" if group=="All" else group
 	for i in tabs.size():tabs[i].set_pressed_no_signal(GROUPS[i]==group)
 	var query:=search.text.strip_edges().to_lower()
-	var chosen:=0
+	var chosen:=-1
 	for d in entries:
 		var kind:=Art.category(d)
 		if group!="All" and group!=kind:continue
@@ -622,13 +639,13 @@ func _populate()->void:
 		if d.id in [MaterialTrade.ID,MaterialTrade.TERMINAL]:words+=" trade trading merchant materials exchange"
 		if locked.has(d.id):words+=" "+str(locked[d.id])
 		if not query.is_empty() and not words.to_lower().contains(query):continue
-		if d.id==selection.get("id",""):chosen=matches.size()
+		if _chosen_identity(d,preserve):chosen=matches.size()
 		matches.append(d)
 	if all_plans.visible and all_plans.button_pressed and group=="All":
 		_load_remaining_exteriors()
 		for record in _unplanned:
 			if not query.is_empty() and not record.keywords.contains(query):continue
-			if record.id==selection.get("id",""):chosen=matches.size()
+			if _chosen_identity(record,preserve):chosen=matches.size()
 			matches.append(record)
 	for d in exteriors:
 		if _v1_mode:break
@@ -639,16 +656,20 @@ func _populate()->void:
 		var kind:=Art.category(d)
 		if group!="All" and group!=kind:continue
 		if not query.is_empty() and not (str(d.keywords)+" "+kind.to_lower()).contains(query):continue
-		if d.id==selection.get("id",""):chosen=matches.size()
+		if _chosen_identity(d,preserve):chosen=matches.size()
 		matches.append(d)
-	scroll.scroll_horizontal=0
+	if not preserve:scroll.scroll_horizontal=0
 	_arrange()
+	if preserve:scroll.scroll_horizontal=prior_scroll
+	if preserve and not previous.is_empty() and chosen<0:_selection_reselect=true
 	if not matches.is_empty():
-		_select(chosen)
-		_reveal.call_deferred(chosen,selection.id)
+		if chosen>=0 or not _selection_reselect:
+			_select(chosen if chosen>=0 else 0,preserve and chosen>=0)
+			if not preserve:_reveal.call_deferred(chosen if chosen>=0 else 0,selection.id)
+		else:
+			_empty_selection("The selected plan is no longer in these results. Choose another plan.")
 	else:
-		workshop.site_preview_changed.emit({})
-		selection={};hero.texture=null;_reset_research_shortcut();preview.disabled=true;preview.text="Preview site";info.text=_v1_error if _v1_mode and not _v1_error.is_empty() else "No unlocked buildings in this category yet. Use Research to unlock more." if progress_key.size()>4 and bool(progress_key[4]) else "No buildings found. Try another category or search."
+		_empty_selection(_v1_error if _v1_mode and not _v1_error.is_empty() else "No unlocked buildings in this category yet. Use Research to unlock more." if progress_key.size()>4 and bool(progress_key[4]) else "No buildings found. Try another category or search.")
 
 func _reveal(index:int,id:String)->void:
 	if not visible or selection.get("id","")!=id:return
@@ -656,16 +677,19 @@ func _reveal(index:int,id:String)->void:
 	if start+stride.x>scroll.scroll_horizontal+scroll.size.x or start<scroll.scroll_horizontal:
 		scroll.scroll_horizontal=int(start)
 
-func _select(index:int)->void:
+func _select(index:int,preserve:bool=false)->void:
 	if index<0 or index>=matches.size():return
 	var previous_id:String=str(selection.get("id",""))
+	var same:=preserve and _chosen_identity(matches[index],true)
+	_selection_reselect=false
 	selection=matches[index]
-	_reset_research_shortcut()
-	# An old footprint is not consent to build the newly selected asset.
-	if previous_id!=str(selection.id):workshop.site_preview_changed.emit({})
-	hero.texture=_picture(selection)
+	if not same:
+		_reset_research_shortcut()
+		# An old footprint is not consent to build the newly selected asset.
+		if previous_id!=str(selection.id):workshop.site_preview_changed.emit({})
+		hero.texture=_picture(selection)
 	for i in _active_tiles:_active_tiles[i].set_pressed_no_signal(i==index)
-	info.scroll_to_line(0)
+	if not same:info.scroll_to_line(0)
 	if selection.has("cell"):
 		workshop.site_preview_changed.emit({})
 		preview.disabled=true
@@ -676,13 +700,18 @@ func _select(index:int)->void:
 			var profile:Dictionary=exterior_profiles.definition(selection.id)
 			if not profile.get("description","").is_empty():details.append(profile.description)
 		details.append("Design reference. No construction plan available." if selection.get("reference_card",false) else "Exterior preview. No construction plan available.")
-		info.text="\n".join(details)
+		var body:="\n".join(details)
+		if info.text!=body:
+			var scroll_value:float=info.get_v_scroll_bar().value
+			info.text=body
+			if same:info.get_v_scroll_bar().value=scroll_value
 		return
 	preview.text="Survey range" if selection.survey_only else "Preview site"
 	preview.disabled=selection.get("playability")==Playability.REFERENCE or (locked.has(selection.id) and (progress_key[0] or _v1_mode or all_plans.button_pressed))
 	if preview.disabled:
 		preview.text="View only" if selection.get("playability")==Playability.REFERENCE else "Locked";workshop.site_preview_changed.emit({})
-	info.scroll_to_line(0);_describe()
+	if not same:info.scroll_to_line(0)
+	_describe()
 
 func _describe()->void:
 	if selection.is_empty() or selection.has("cell") or not _valid_owner():return
@@ -776,6 +805,7 @@ func _describe()->void:
 	elif d.id==StorageBuildings.CELLAR and StorageBuildings.cellar_matches(workshop._authority.definition(d.id)):rows.append("\nCompleted cellar stores actual harvested roots, up to 300 abstract units. No temperature preservation, spoilage suppression or free stock.")
 	elif Grain.matches(canonical):rows.append("\n"+Grain.NOTES+" Capacity %d, whole lot up to %d abstract units."%[Grain.CAPACITY,Grain.LOT])
 	elif Reserve.matches(canonical):rows.append("\n"+str(canonical.notes))
+	elif Cobbler.matches(canonical):rows.append("\n"+Cobbler.NOTES)
 	elif WoodTub.matches(canonical):rows.append("\n"+WoodTub.NOTES)
 	elif WoodTool.matches(canonical):rows.append("\n"+WoodTool.NOTES)
 	elif SeedBank.matches(canonical):rows.append("\n"+SeedBank.NOTES)
@@ -785,7 +815,10 @@ func _describe()->void:
 	elif SnackCatalog.has(str(d.id)):rows.append("\n"+str(d.notes).replace("living-cost/ration reserves","essential ration reserves"))
 	elif not str(d.get("notes","")).is_empty():rows.append("\n"+str(d.notes))
 	var body:="\n".join(rows)
-	if info.text!=body:info.text=body
+	if info.text!=body:
+		var scroll_value:float=info.get_v_scroll_bar().value
+		info.text=body
+		info.get_v_scroll_bar().value=scroll_value
 
 func _preview()->void:
 	if not visible or selection.is_empty() or selection.has("cell") or not _valid_owner() or preview.disabled or not preview.visible:return
