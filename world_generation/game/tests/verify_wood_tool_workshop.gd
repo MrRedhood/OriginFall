@@ -136,7 +136,7 @@ func run()->void:
 	e=restored.ecology;check(checkpoint()==finished,"Exact final normalized source state")
 	var source:=ViewSource.new();check(source.configure(w,s.construction),"Actual local visual projection")
 	var presenter:=Presenter.new();root.add_child(presenter)
-	if not need(presenter.bind_source(source) and presenter._allowed[WoodTool.PACK].size()==15 and WoodTool.TRIANGLES.keys().all(func(r):return presenter._allowed[WoodTool.PACK].has(WoodTool.VISUAL+"_"+r)) and not presenter._allowed[WoodTool.PACK].has(WoodTool.VISUAL+"_ruined"),"Exact existing pack admitted with only original five additional nodes"):quit(1);return
+	if not need(presenter.bind_source(source) and presenter._allowed[WoodTool.PACK].size()==15+int(preload("res://game/scripts/city_wood_tub_workshop.gd").enabled())*5 and WoodTool.TRIANGLES.keys().all(func(r):return presenter._allowed[WoodTool.PACK].has(WoodTool.VISUAL+"_"+r)) and not presenter._allowed[WoodTool.PACK].has(WoodTool.VISUAL+"_ruined"),"Exact existing pack admitted with only original five additional nodes"):quit(1);return
 	w.set_anchor(site.lat,site.lon)
 	for lod in [[0.0,"R0"],[150.0,"R1"],[380.0,"R2"]]:
 		var cam:Array=w.geodesic(site.lat,site.lon,float(lod[0]),0);var wanted:=WoodTool.ID+"_"+str(lod[1]);var deadline:=Time.get_ticks_msec()+15000

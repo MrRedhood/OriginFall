@@ -114,6 +114,7 @@ jobs:
           python3 world_generation/tools/stage_android_preview.py --repo-root "$GITHUB_WORKSPACE" --content-tier v1 --geometry-root "$RUNNER_TEMP/v1-geometry" --manifest-only >> "$RUNNER_TEMP/v1-source-paths"
           sort -u "$RUNNER_TEMP/v1-source-paths" -o "$RUNNER_TEMP/v1-source-paths"
           git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/v1-source-paths"
+          python3 world_generation/tools/check_v1_fixture_checkout.py --repo-root "$GITHUB_WORKSPACE" --require-present
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           # Exact prior production catalog is QA-only; verify before geometry work.
           test "$(git hash-object world_generation/tests/fixtures/production_catalog_842.json)" = 041cf385d2486e5d4a34764a371b4d36016c3232
