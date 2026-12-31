@@ -122,6 +122,7 @@ const RESEARCH_PAGE_SIZE:=80
 var _research_list:ItemList
 var _research_info:RichTextLabel
 var _research_unlock:Button
+var _research_prerequisite:Button
 var _research_rows:Array=[]
 var _research_selection:=""
 var _research_message:=""
@@ -195,6 +196,12 @@ var _stock_detail:RichTextLabel
 var _stock_title:Label
 var _stock_empty:CheckButton
 var _stock_search:LineEdit
+const STOCK_GUIDE_LIMIT:=64
+var _stock_guide_provider:Callable
+var _stock_guide_picker:OptionButton
+var _stock_guide_button:Button
+var _stock_guide_ids:Array=[]
+var _stock_guide_selection:=""
 var _stores_provider:Callable
 var _stores_mode:=false
 var _stores_toggle:Button
@@ -359,8 +366,50 @@ func enable_city_layout(category_handler:Callable,status_provider:Callable,inven
 	_stores_prev=Button.new();_stores_prev.name="StoragePrevious";_stores_prev.text="Previous";_stores_prev.visible=false;_stores_prev.pressed.connect(_storage_page.bind("before"));stock_filters.add_child(_stores_prev)
 	_stores_next=Button.new();_stores_next.name="StorageNext";_stores_next.text="Next";_stores_next.visible=false;_stores_next.pressed.connect(_storage_page.bind("after"));stock_filters.add_child(_stores_next)
 	_stock_detail=RichTextLabel.new();_stock_detail.scroll_active=true;_stock_detail.size_flags_vertical=Control.SIZE_EXPAND_FILL;_stock_detail.custom_minimum_size=Vector2(270,120);stock_column.add_child(_stock_detail)
-	_close_control(_stock_dialog,stock_column)
+	var stock_footer:=HBoxContainer.new();stock_column.add_child(stock_footer)
+	_stock_guide_picker=OptionButton.new();_stock_guide_picker.name="StockGuideResource";_stock_guide_picker.fit_to_longest_item=false;_stock_guide_picker.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;_stock_guide_picker.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_stock_guide_picker.custom_minimum_size.y=48;stock_footer.add_child(_stock_guide_picker)
+	_stock_guide_picker.item_selected.connect(func(i):_stock_guide_selection=str(_stock_guide_picker.get_item_metadata(i)))
+	_stock_guide_button=Button.new();_stock_guide_button.name="OpenCategoryStockGuide";_stock_guide_button.text="Guide";_stock_guide_button.tooltip_text="Open selected exact resource in the world guide";_stock_guide_button.custom_minimum_size.y=48;stock_footer.add_child(_stock_guide_button)
+	_stock_guide_button.pressed.connect(_open_category_stock_guide)
+	_stock_guide_picker.hide();_stock_guide_button.hide()
+	_close_control(_stock_dialog,stock_footer)
 	_last_style_key=Vector3.ZERO;choosing_camp(_choosing_camp);_refresh_summary()
+
+func configure_city_stock_guide(provider:Callable)->void:
+	_stock_guide_provider=provider
+	_city_stock_detail_key.clear()
+	_refresh_city_stock_detail()
+
+## A bounded picker for the exact displayed rows. Large categories still
+## show every stock line; narrow the existing search before opening guidance.
+func _refresh_stock_guide(rows:Array)->void:
+	if not is_instance_valid(_stock_guide_picker):return
+	var enabled:=_stock_guide_provider.is_valid() and not _stores_mode
+	_stock_guide_picker.visible=enabled;_stock_guide_button.visible=enabled
+	if not enabled:return
+	var ids:Array=rows.map(func(row):return str(row.id)) if rows.size()<=STOCK_GUIDE_LIMIT else []
+	var previous:=_stock_guide_selection
+	if ids!=_stock_guide_ids or _stock_guide_picker.item_count==0 or ids.is_empty():
+		_stock_guide_ids=ids;_stock_guide_picker.clear()
+		if ids.is_empty():
+			_stock_guide_picker.add_item("Search to narrow guide choices" if rows.size()>STOCK_GUIDE_LIMIT else "No matching resource")
+			_stock_guide_picker.set_item_metadata(0,"");_stock_guide_selection=""
+		else:
+			for row in rows:
+				_stock_guide_picker.add_item(str(row.name)+" · "+str(row.id))
+				_stock_guide_picker.set_item_metadata(_stock_guide_picker.item_count-1,str(row.id))
+			var exact:=_stock_search.text.strip_edges().to_lower()
+			var preferred:=exact if exact in ids else previous
+			_stock_guide_picker.select(maxi(0,ids.find(preferred)))
+			_stock_guide_selection=str(_stock_guide_picker.get_selected_metadata())
+	_stock_guide_picker.disabled=ids.is_empty();_stock_guide_button.disabled=ids.is_empty()
+
+func _open_category_stock_guide()->void:
+	if not is_instance_valid(_stock_dialog) or not _stock_dialog.visible or _stores_mode or not _stock_guide_provider.is_valid() or not is_instance_valid(_stock_guide_button) or _stock_guide_button.disabled:return
+	var requested:=_stock_guide_selection
+	_refresh_city_stock_detail()
+	if requested.is_empty() or requested!=_stock_guide_selection or requested not in _stock_guide_ids or _stock_guide_button.disabled:return
+	if bool(_stock_guide_provider.call(requested)):_stock_dialog.hide()
 
 func configure_city_storage(provider:Callable)->void:
 	_stores_provider=provider
@@ -370,6 +419,8 @@ func _set_storage_overview(enabled:bool)->void:
 	if not is_instance_valid(_stores_toggle):return
 	_stores_toggle.text="Resources" if _stores_mode else "Stores & cargo"
 	_stock_search.visible=not _stores_mode;_stock_empty.visible=not _stores_mode
+	_stock_guide_selection="";_stock_guide_ids.clear()
+	_refresh_stock_guide([])
 	_stores_prev.visible=_stores_mode;_stores_next.visible=_stores_mode
 	_stores_prev.disabled=true;_stores_next.disabled=true
 	_stock_title.text="Storage sites & cargo" if _stores_mode else _open_stock_group+" inventory"
@@ -468,12 +519,34 @@ func configure_city_research(provider:Callable,dispatch:Callable)->void:
 		if _research_selection.is_empty() or not _research_dispatch.is_valid():return
 		var result:Dictionary=_research_dispatch.call(_research_selection)
 		_research_message=str(result.get("reason","Research unavailable"));_research_signature="";_refresh_research())
-	buttons.add_child(_research_unlock);_close_control(_research_dialog,buttons)
+	buttons.add_child(_research_unlock)
+	_research_prerequisite=Button.new();_research_prerequisite.name="ReviewResearchPrerequisite";_research_prerequisite.text="Prerequisite";_research_prerequisite.custom_minimum_size.y=48;_research_prerequisite.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_research_prerequisite.pressed.connect(_review_research_prerequisite)
+	buttons.add_child(_research_prerequisite);_research_prerequisite.hide()
+	_close_control(_research_dialog,buttons)
 	_research_button.visible=not _choosing_camp;_last_style_key=Vector3.ZERO;_queue_layout()
 
 func _open_research()->void:
 	if not is_instance_valid(_research_dialog):return
 	_popup(_research_dialog,Vector2(650,490));_research_signature="";_refresh_research()
+
+## Requery the current authority before following a displayed link. An
+## unlock, changed filter or owner transition can invalidate the old row.
+## The exact id search cannot silently open a similarly named family.
+func _review_research_prerequisite()->void:
+	if not is_instance_valid(_research_dialog) or not _research_dialog.visible or not is_instance_valid(_research_prerequisite) or not _research_prerequisite.visible or _research_prerequisite.disabled:return
+	var selected:=_research_selection
+	_refresh_research()
+	if selected.is_empty() or selected!=_research_selection:return
+	for row in _research_rows:
+		if row.id!=selected:continue
+		var target:=str(row.get("missing_prerequisite_id",""))
+		if target.is_empty() or target==selected:return
+		_research_category="All";_research_branch="";_research_status="all";_research_offset=0
+		_research_search.text="id:"+target;_research_search.release_focus()
+		_research_selection=target;_research_message="";_research_signature=""
+		_refresh_research()
+		return
 
 func _catalog_summary(state:Dictionary)->String:
 	if not state.has("grant_count"):return ""
@@ -557,6 +630,8 @@ func _refresh_research()->void:
 	_describe_research()
 
 func _describe_research()->void:
+	if is_instance_valid(_research_prerequisite):
+		_research_prerequisite.hide();_research_prerequisite.disabled=true
 	for row in _research_rows:
 		if row.id!=_research_selection:continue
 		var lines:PackedStringArray=[str(row.name)+" • "+str(row.era),str(row.get("description",""))]
@@ -587,6 +662,9 @@ func _describe_research()->void:
 		if not _research_message.is_empty():lines.append(_research_message)
 		_research_info.text="\n".join(lines)
 		_research_unlock.disabled=not bool(row.ready)
+		if is_instance_valid(_research_prerequisite) and not str(row.get("missing_prerequisite_id","")).is_empty():
+			_research_prerequisite.show();_research_prerequisite.disabled=false
+			_research_prerequisite.tooltip_text="Review "+str(row.prerequisite)+" (no points spent)"
 		_research_unlock.text="Researched" if row.unlocked else ("Reference only" if row.get("playability")=="reference_only" else "Spend %d points"%int(row.cost))
 		return
 	_research_info.text="No research families match this filter\n"+_research_summary+"\nEducation clocks:\n"+_research_progress;_research_unlock.disabled=true
@@ -1272,6 +1350,7 @@ func _refresh_city_stock_detail()->void:
 		_city_held_revision=_city_inventory_key if cacheable else ""
 	var held:Dictionary=_city_held_cache if _city_reserved_provider.is_valid() else {}
 	var rows:=_stock_groups.rows(_open_stock_group,_city_inventory_cache,_stock_empty.button_pressed,held,query)
+	_refresh_stock_guide(rows)
 	var held_count:=int(_stock_groups.totals(held).get(_open_stock_group,0))
 	var lines:PackedStringArray=["%d available abstract stock units • %d resource types displayed"%[int(_city_stock_totals.get(_open_stock_group,0)),rows.size()]]
 	if _city_reserved_provider.is_valid():lines.append("%d reserved / held units · not free to spend (work, storage or cargo)."%held_count)
@@ -1337,7 +1416,7 @@ func _refresh_summary()->void:
 		if is_instance_valid(_finance_button):
 			var wallet:Dictionary=actual.get("origincoin",{})
 			_finance_button.text="%d OC"%int(wallet.get("public_balance",0)) if wallet.get("active",false) else "Barter"
-			_finance_button.tooltip_text="OriginCoin public construction balance" if wallet.get("active",false) else "Resources only; currency research required"
+			_finance_button.tooltip_text="OriginCoin trade balance" if wallet.get("active",false) else "Resources only; currency research required"
 	var message:String=str(view.get("message","")) if view is Dictionary else ""
 	if message.is_empty():message=_life.text.get_slice("|",0).strip_edges()
 	_event.text="Advancing to day %s"%str(view.get("calendar_target",current_day)) if pending else message
@@ -1488,12 +1567,15 @@ func _physical_style()->void:
 			control.add_theme_font_size_override("font_size",_font)
 			if control is Button:control.add_theme_constant_override("icon_max_width",clampi(roundi(18.0/scale),18,30))
 	if is_instance_valid(_stock_search):
-		for control in [_stock_search,_stock_empty,_stores_toggle,_stores_prev,_stores_next]:
+		for control in [_stock_search,_stock_empty,_stores_toggle,_stores_prev,_stores_next,_stock_guide_picker,_stock_guide_button]:
 			if not is_instance_valid(control):continue
 			control.custom_minimum_size=Vector2(_touch,_touch)
 			control.add_theme_font_size_override("font_size",_font)
+		if is_instance_valid(_stock_guide_picker):
+			_stock_guide_picker.get_popup().add_theme_font_size_override("font_size",_font)
+			_stock_guide_picker.get_popup().add_theme_constant_override("v_separation",maxi(8,roundi(_touch-float(_font)*1.3)))
 	if is_instance_valid(_research_list):
-		for control in [_research_filter,_research_branch_filter,_research_status_filter,_research_search,_research_prev,_research_next,_research_unlock]:
+		for control in [_research_filter,_research_branch_filter,_research_status_filter,_research_search,_research_prev,_research_next,_research_unlock,_research_prerequisite]:
 			control.custom_minimum_size=Vector2(maxf(100.0 if control==_research_search else 0.0,_touch),_touch)
 			control.add_theme_font_size_override("font_size",_font)
 		for filter in [_research_filter,_research_branch_filter,_research_status_filter]:

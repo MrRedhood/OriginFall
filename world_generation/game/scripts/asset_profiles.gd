@@ -141,15 +141,18 @@ func definition(asset_id:String)->Dictionary:
 		result["description"]="Original authored Small Farmhouse exterior within the historical paid 10 × 8 m reservation; five resident shelter beds."
 		result["use"]="Completed operational dry shelter for up to five actual residents. Ordinary housing allocation and upkeep apply; no automatic farming, food, heating or construction income."
 		result["find"]="Complete the original drained site within the normal settlement shelter radius."
-		result["acquire"]="Unlock the original Neolithic research family and complete all three existing paid stages."
+		result["acquire"]="Unlock the original Neolithic research family and complete all three existing stages with owned construction materials and labor."
 		result["status"]="Verified conditional five-bed housing; original archived art and historical compact site preview unchanged."
 	if not result.is_empty() and StorageBuildings.aux_has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and StorageBuildings.aux_matches(construction_catalog.definition(asset_id)):
 		var actual:Dictionary=construction_catalog.definition(asset_id)
 		result["profile_construction_scope"]="staged_construction"
-		result["description"]="Original archived exterior identity; historical compact paid %d × %d m site preview; capacity %d abstract stock units."%[int(actual.site_width_m),int(actual.site_depth_m),StorageBuildings.aux_capacity(asset_id)]
-		result["use"]=StorageBuildings.aux_notes(asset_id)+" Reserve owned approved goods and retrieve the exact lot. Approved: "+", ".join(StorageBuildings.aux_resources(asset_id))+"."
+		result["description"]="Original archived exterior identity; historical compact paid %d × %d m site preview; capacity %d abstract stock units (%d units per lot)."%[int(actual.site_width_m),int(actual.site_depth_m),StorageBuildings.aux_capacity(asset_id),StorageBuildings.aux_lot(asset_id)]
+		var approved:=PackedStringArray()
+		for resource in StorageBuildings.aux_resources(asset_id):
+			approved.append(production_catalog.resource_name(resource)+" ("+resource+")" if production_catalog!=null and production_catalog.has_resource(resource) else resource)
+		result["use"]=StorageBuildings.aux_notes(asset_id)+" Reserve owned approved goods and retrieve the exact lot. Approved: "+", ".join(approved)+"."
 		result["find"]="Complete the original drained site; select within 160 m of the store. No aquatic siting."
-		result["acquire"]="Unlock the existing research gate and pay the original construction stages, then deposit actually owned stock."
+		result["acquire"]="Unlock the existing research gate and complete the original stages with owned construction materials and labor, then deposit actually owned stock."
 		result["status"]="Finite stock custody implemented; original archived art and historical compact site preview unchanged."
 	if not result.is_empty() and asset_id==StorageBuildings.CELLAR and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and StorageBuildings.cellar_matches(construction_catalog.definition(asset_id)):
 		result["profile_construction_scope"]="staged_construction"
@@ -424,10 +427,17 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 		if asset_id=="BLD-910003":p["use"]=str(p.get("use",""))+" The Novice Medicine family unlocks this starter clinic; actual construction is still required."
 	if p.has("construction_requirements") and is_instance_valid(construction_catalog) and construction_catalog.has_method("tile_placement_enabled") and construction_catalog.tile_placement_enabled():
 		var req:Dictionary=p.construction_requirements
-		if asset_id==ExtraHousing.AUX_HOUSE and ExtraHousing.aux_matches(construction_catalog.definition(asset_id)):
-			req["role"]="shelter";req["capacity"]=ExtraHousing.AUX_HOUSE_BEDS
-		if asset_id=="BLD-000028" and StorageBuildings.aux_matches(construction_catalog.definition(asset_id)):
+		# The six exact admitted exterior definitions retain raw role/capacity
+		# for historical saves. Report their current owner-backed capability,
+		# not the old immutable label or an assumed OriginCoin building cost.
+		var canonical:Dictionary=construction_catalog.definition(asset_id)
+		if asset_id==ExtraHousing.AUX_HOUSE and ExtraHousing.aux_matches(canonical):
+			req["role"]="shelter";req["capacity"]=construction_catalog.housing_capacity_for_definition(asset_id)
+			if p.gameplay_connection.get("kind")=="build":p.gameplay_connection["reason"]="Actual shelter blueprint in this world; five resident beds after eligible researched construction with owned materials and labor."
+		if StorageBuildings.aux_matches(canonical):
 			req["role"]="storage";req["capacity"]=StorageBuildings.aux_capacity(asset_id)
+			req["storage_lot_capacity"]=StorageBuildings.aux_lot(asset_id)
+			if p.gameplay_connection.get("kind")=="build":p.gameplay_connection["reason"]="Actual storage blueprint in this world; finite custody after eligible researched construction with owned materials and labor."
 		req["tile_footprint"]="%d × %d tiles"%[ceili(float(req.site_width_m)),ceili(float(req.site_depth_m))]
 		if preload("res://game/scripts/livestock_plot_catalog.gd").is_plot(asset_id):
 			req["tile_footprint"]="%d × %d to 200 × 200 tiles; drag to size"%[preload("res://game/scripts/livestock_plot_catalog.gd").minimum(asset_id),preload("res://game/scripts/livestock_plot_catalog.gd").minimum(asset_id)]

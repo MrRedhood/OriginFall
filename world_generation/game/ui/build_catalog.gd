@@ -256,7 +256,10 @@ func _layout()->void:
 		tabs[i].text=GROUPS[i] if bounds.x>=9*(font_size*5+touch*.6+14) else ""
 		tabs[i].icon_alignment=HORIZONTAL_ALIGNMENT_CENTER if tabs[i].text.is_empty() else HORIZONTAL_ALIGNMENT_LEFT
 	side.custom_minimum_size.x=roundf(clampf(bounds.x*.27,195,320))
-	hero.visible=bounds.y>touch*3+240
+	# The selected strip card already shows this exact image. Avoid a
+	# redundant large illustration on short Android screens; the reclaimed
+	# physical height makes its costs and actual effects easier to read.
+	hero.visible=bounds.y>touch*3+240 and bounds.y*scale>=400.0
 	hero.custom_minimum_size.y=clampf(bounds.y*.22,90,175) if hero.visible else 0.0
 	info.add_theme_font_size_override("normal_font_size",font_size)
 	var space:=maxf(104,bounds.y-2*touch-76)
@@ -625,9 +628,15 @@ func _select(index:int)->void:
 func _describe()->void:
 	if selection.is_empty() or selection.has("cell") or not _valid_owner():return
 	var d:=selection
-	var rows:=PackedStringArray([d.name,"%s · %s"%[Art.category(d),requirements.get(d.id,d.era)],"%s × %s m"%[d.site_width_m,d.site_depth_m]])
+	var rows:=PackedStringArray([d.name,"%s · %s"%[Art.category(d),requirements.get(d.id,d.era)]])
+	# At compact phone widths the material list fills several lines. Expose
+	# the access state before it; a quoted cost never implies permission.
+	if d.get("playability")==Playability.REFERENCE:rows[1]="Reference only · "+rows[1]
+	elif locked.has(d.id):rows.append("Locked · "+locked[d.id])
+	elif d.survey_only:rows.append("Survey only · Build in "+d.era)
+	var bill_at:=rows.size()
+	rows.append("%s × %s m"%[d.site_width_m,d.site_depth_m])
 	if d.has("playability"):
-		if d.playability==Playability.REFERENCE:rows[1]="Reference only · "+rows[1]
 		rows.append(("Reference only · " if d.playability==Playability.REFERENCE else "Playable · ")+str(d.playability_reason))
 	if workshop._authority.has_method("tile_placement_enabled") and workshop._authority.tile_placement_enabled():
 		rows.append(("%d–%d tiles per side · drag to size"%[Plots.minimum(d.id),Plots.maximum(d.id)]) if Plots.is_plot(d.id) else "%d × %d tiles"%[ceili(d.site_width_m),ceili(d.site_depth_m)])
@@ -648,16 +657,18 @@ func _describe()->void:
 		rows.append("Completed liquid raw-water stock and communal room required. Not potable water, pipe coverage or automatic delivery.")
 	elif radius>0:rows.append("Planning radius  %d m"%radius)
 	if d.survey_only:
-		rows.append("\nSurvey only · Build in "+d.era)
 		rows.append("Compare nearby homes by straight-line distance. Construction and services are unavailable.")
 		rows.append("Future construction costs")
-	if locked.has(d.id):rows.append("Locked · "+locked[d.id])
 	if not milestone.is_empty():rows.append("Next · "+milestone)
 	if d.id==Plots.STORAGE_YARD:rows.append("Early open stockpile; later enclosed warehouse requires its own research.")
 	if d.id==StorageBuildings.CELLAR and StorageBuildings.cellar_matches(workshop._authority.definition(d.id)):rows.append("Root storage capacity · %d units (%d per lot)"%[StorageBuildings.CELLAR_CAPACITY,StorageBuildings.CELLAR_LOT])
-	if StorageBuildings.aux_matches(workshop._authority.definition(d.id)):
+	var canonical:Dictionary=workshop._authority.definition(d.id)
+	var auxiliary_storage:bool=workshop._authority.tile_placement_enabled() and StorageBuildings.aux_matches(canonical)
+	var auxiliary_housing:bool=workshop._authority.tile_placement_enabled() and ExtraHousing.aux_matches(canonical)
+	if auxiliary_storage:
 		rows.append("Owned stock capacity · %d units (%d per lot)"%[StorageBuildings.aux_capacity(d.id),StorageBuildings.aux_lot(d.id)])
-		rows.append(StorageBuildings.aux_notes(d.id))
+	if auxiliary_housing:
+		rows.append("Housing capacity · %d residents"%workshop._authority.housing_capacity_for_definition(d.id))
 	if d.capacity>0:rows.append("Safety staff capacity  %d"%d.capacity if SafetyBuildings.has(d.id) else ("Planning capacity (minimum plot)  %d"%d.capacity if Plots.is_plot(d.id) else "Capacity  %d"%d.capacity))
 	if not d.techs.is_empty():rows.append("Requires  "+", ".join(d.techs))
 	if Industry.is_specialized(str(d.id)):
@@ -681,8 +692,8 @@ func _describe()->void:
 	var price_def:Dictionary=workshop._authority.placement_definition(d.id,size_min,size_min)
 	var bill:=Bill.lines(total,workshop._production,context.get("origincoin",{}),price_def)
 	if size_min>0:bill.insert(0,"%d × %d minimum plot · resize on site"%[size_min,size_min])
-	# Keep costs above long research and service descriptions.
-	for i in bill.size():rows.insert(i+2,bill[i])
+	# Keep costs above long service descriptions, but below access state.
+	for i in bill.size():rows.insert(i+bill_at,bill[i])
 	rows.append("Materials are consumed by stage. Work waits for missing stock.")
 	# Preserve the historical catalog fingerprint while displaying the
 	# actual live livestock mechanic, not its former planning-only note.
@@ -696,6 +707,8 @@ func _describe()->void:
 	elif d.id in ["PBL-000179","PBL-000180"] and Exteriors.matches(d):rows.append("\nCompleted wastewater endpoint. In Plan, connect a researched paid bathhouse, lift and yard using owned ceramic pipe. Captures only actual wash receipts; drains finite buffers before permanent retirement. Only installed endpoints of a fully drained, retired route may be demolished; no installed pipe refund. No drinking water or stock output.")
 	elif d.id==NoticeBoard.ID and NoticeBoard.matches(workshop._authority.definition(d.id)):rows.append("\nCompleted board lets the player read actual notices, current workforce requests, trade balance and nearby freight. No automatic citizen bonuses or income.")
 	elif d.id==StorageBuildings.CELLAR and StorageBuildings.cellar_matches(workshop._authority.definition(d.id)):rows.append("\nCompleted cellar stores actual harvested roots, up to 300 abstract units. No temperature preservation, spoilage suppression or free stock.")
+	elif auxiliary_housing:rows.append("\nCompleted farmhouse provides household shelter within the normal housing owner. No automatic farming or heating.")
+	elif auxiliary_storage:rows.append("\n"+StorageBuildings.aux_notes(d.id))
 	elif SnackCatalog.has(str(d.id)):rows.append("\n"+str(d.notes).replace("living-cost/ration reserves","essential ration reserves"))
 	elif not str(d.get("notes","")).is_empty():rows.append("\n"+str(d.notes))
 	var body:="\n".join(rows)

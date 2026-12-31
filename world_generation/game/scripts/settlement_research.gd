@@ -438,6 +438,9 @@ func query(owner,rank:int,population:int,category:String="All",offset:int=0,limi
 	var categories:Array=category_order.keys();categories.sort();categories.push_front("All")
 	var branch_rows:Array=branches.values();branch_rows.sort_custom(func(a,b):return str(a.id)<str(b.id))
 	var needle:=search.to_lower().strip_edges().left(128)
+	# The mobile prerequisite button uses an exact stable identity. General
+	# player searches still match descriptions, names, grants and buildings.
+	var exact_id:=needle.substr(3) if needle.begins_with("id:") else ""
 	var source:Array=node_order if category=="All" else category_order.get(category,[])
 	var begin:=maxi(0,offset);var page_limit:=clampi(limit,1,MAX_PAGE);var total:=0
 	var status_counts:Dictionary={"all":0,"ready":0,"locked":0,"researched":0,"reference":0}
@@ -445,7 +448,9 @@ func query(owner,rank:int,population:int,category:String="All",offset:int=0,limi
 	if catalog_valid:
 		for id in source:
 			if not branch.is_empty() and nodes[id].branch_id!=branch:continue
-			if not needle.is_empty() and not str(search_index[id]).contains(needle):continue
+			if needle.begins_with("id:"):
+				if str(id)!=exact_id:continue
+			elif not needle.is_empty() and not str(search_index[id]).contains(needle):continue
 			var status:=_research_status(str(id),nodes[id],rank,balance)
 			status_counts.all+=1;status_counts[status]+=1
 			if status_filter!="all" and status!=status_filter:continue
@@ -453,6 +458,9 @@ func query(owner,rank:int,population:int,category:String="All",offset:int=0,limi
 				var n:Dictionary=nodes[id].duplicate(true)
 				n["era"]=ages[n.rank];n["unlocked"]=purchased.has(id)
 				n["prerequisite"]=str(nodes[n.prior].name) if not str(n.prior).is_empty() else ""
+				# Navigation only: an already researched family, or a terminal
+				# reference, must not offer a misleading unlock shortcut.
+				n["missing_prerequisite_id"]=str(n.prior) if status=="locked" and not str(n.prior).is_empty() and not purchased.has(n.prior) else ""
 				var missing:=PackedStringArray()
 				if not n.unlocked:
 					if n.get("playability")==Playability.REFERENCE:missing.append("Reference only — no implemented operational unlock")

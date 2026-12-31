@@ -68,9 +68,11 @@ func run()->void:
 	var held_open_calls:int=owner.held_calls
 	hud._stock_search.text="oak_log";hud._refresh_city_stock_detail()
 	ck(hud._stock_detail.text.to_lower().contains("oak log") and not hud._stock_detail.text.to_lower().contains("maple log"),"Exact resource ID search filters selected category")
+	ck(hud._stock_guide_picker.get_selected_metadata()=="oak_log" and not hud._stock_guide_button.disabled,"Exact category search exposes real stock guide target")
 	ck(owner.calls==new_calls and owner.held_calls==held_open_calls,"Search changes reuse both owner projections at the same revision")
 	hud._stock_search.text="not_a_real_resource";hud._refresh_city_stock_detail()
 	ck(hud._stock_detail.text.contains("No resources match"),"Missing category search is explicit")
+	ck(hud._stock_guide_button.disabled and hud._stock_guide_selection.is_empty(),"Empty search cannot open a stale guide target")
 	hud._stock_search.text="";hud._refresh_city_stock_detail()
 	hud._stock_empty.set_pressed_no_signal(true)
 	hud._refresh_city_stock_detail()
@@ -105,6 +107,31 @@ func run()->void:
 	var geo=preload("res://game/scripts/physical_screen_geometry.gd")
 	ck(Rect2(Vector2.ZERO,scene.ui_root.size).grow(2).encloses(card.get_global_rect()),"Searchable stock category remains within compact screen")
 	ck(hud._stock_search.size.y*geo.screen_from_local(hud._stock_search).y.length()>=47.5 and hud._stock_empty.size.y*geo.screen_from_local(hud._stock_empty).y.length()>=47.5,"Search and Show empty retain 48px real touch height")
+	hud._stock_search.text="oak_log";hud._refresh_city_stock_detail()
+	for frame in 8:await process_frame
+	var guide_button:Button=hud._stock_guide_button
+	var picker:OptionButton=hud._stock_guide_picker
+	for control in [guide_button,picker]:
+		var transform:Transform2D=geo.window_from_local(control)
+		var box:=Rect2(transform*Vector2.ZERO,transform.basis_xform(control.size))
+		ck(box.size.x>=47.5 and box.size.y>=47.5 and Rect2(Vector2.ZERO,Vector2(root.size)).grow(1).encloses(box),"Stock guide control remains usable at 640×320")
+	var original_owner_snapshot:Dictionary=stock.snapshot()
+	var replacement_snapshot:Dictionary=replacement.snapshot()
+	var point:=geo.point(guide_button,guide_button.size*.5)
+	for pressed in [true,false]:
+		var event:=InputEventMouseButton.new();event.position=point;event.global_position=point;event.button_index=MOUSE_BUTTON_LEFT;event.pressed=pressed;root.push_input(event,false)
+	for frame in 8:await process_frame
+	ck(scene.recipe_book.visible and scene.recipe_book.selected_id=="oak_log" and not hud._stock_dialog.visible,"Actual compact tap opens exact resource in world guide")
+	ck(stock.snapshot()==original_owner_snapshot and replacement.snapshot()==replacement_snapshot,"Stock guide navigation is strictly read-only")
+	scene.recipe_book.hide();root.size=Vector2i(960,600)
+	for frame in 8:await process_frame
+	hud._open_stock_inventory("Timber");hud._stock_search.text="oak_log";hud._refresh_city_stock_detail()
+	for frame in 8:await process_frame
+	point=geo.point(guide_button,guide_button.size*.5)
+	for pressed in [true,false]:
+		var event:=InputEventMouseButton.new();event.position=point;event.global_position=point;event.button_index=MOUSE_BUTTON_LEFT;event.pressed=pressed;root.push_input(event,false)
+	for frame in 8:await process_frame
+	ck(scene.recipe_book.visible and scene.recipe_book.selected_id=="oak_log" and not hud._stock_dialog.visible,"Actual wide tap opens exact resource in world guide")
 	print("CITY_STOCK_REFRESH_CACHE_QA checks=",checks," failures=",failures," resources=",ids.size()," iterations=",ITERATIONS," uncached_usec=",old_us," cached_usec=",new_us," uncached_snapshots=",old_calls," cached_snapshots=",new_calls," static_memory_bytes=",OS.get_static_memory_usage())
 	scene.queue_free();await process_frame
 	quit(1 if failures else 0)

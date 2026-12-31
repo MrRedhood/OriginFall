@@ -40,7 +40,10 @@ func run()->void:
 		var id:String=row[0];var kind:=profiles.connection_kind(id)
 		ck(not seen.has(id) and kind in ["build","living","stock","reference","transport"],"Unique valid connection "+id)
 		seen[id]=true
-		if kind=="build":ck(not session.construction.definition(id).is_empty(),"Build connection owns real definition "+id)
+		if kind=="build":
+			ck(not session.construction.definition(id).is_empty(),"Build connection owns real definition "+id)
+			var reason:String=profiles._connections.details(id,{}).reason
+			ck(reason.contains("owned materials and citizen labor") and reason.contains("OriginCoin is for trade only") and not reason.contains("budget"),"Trade-only construction description "+id)
 	ck(profiles.cache_count()<=3,"Coverage scan does not load all rich profiles")
 	ck(Housing.IDS.size()>=350 and profiles.connection_kind(Housing.IDS[0])=="build","Large measured housing expansion actually available")
 	var home:Dictionary=profiles.inspect(Housing.IDS[0])

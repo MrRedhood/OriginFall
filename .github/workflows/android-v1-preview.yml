@@ -17,6 +17,8 @@ on:
       - 'assets/authoring/citizens/v1_lowpoly/**'
       - 'antigravity/tools/ag_a07_citizen_lod_audit.py'
       - 'antigravity/tests/test_ag_a07_citizen_lod_audit.py'
+      - 'antigravity/tools/ag_a10_*.py'
+      - 'antigravity/tests/test_ag_a10_*.py'
       - 'assets_archive/v1_archive_index.json'
       - 'docs/assets/building_visual_index/**'
       - 'docs/assets/vehicles/**'
@@ -98,6 +100,12 @@ jobs:
             /assets/authoring/citizens/v1_lowpoly/
             /antigravity/tools/ag_a07_citizen_lod_audit.py
             /antigravity/tests/test_ag_a07_citizen_lod_audit.py
+            /antigravity/tools/ag_a10_v1_model_audit.py
+            /antigravity/tools/ag_a10_building_alignment_textures.py
+            /antigravity/tests/test_ag_a10_v1_model_audit.py
+            /assets/authoring/primitive_shelters_001.py
+            /assets/authoring/early_housing_002.py
+            /assets/authoring/settlement_infrastructure_004.py
       - name: Fetch exact canonical V1 packs and geometry audit inputs
         run: |
           set -euo pipefail
@@ -175,6 +183,9 @@ jobs:
           "$V1_PYTHON" antigravity/tests/test_ag_a07_citizen_lod_audit.py 2>&1 | tee "$RUNNER_TEMP/v1-reports/ag-a07-unit.log"
           "$V1_PYTHON" antigravity/tools/ag_a07_citizen_lod_audit.py --repo-root "$GITHUB_WORKSPACE" --geometry-root "$RUNNER_TEMP/v1-geometry" --source-commit "$GITHUB_SHA" --out-dir "$RUNNER_TEMP/v1-reports/ag-a07" --active-only --strict-v1 2>&1 | tee "$RUNNER_TEMP/v1-reports/ag-a07.log"
           grep -E '^AG_A07_CITIZEN_LOD status=pass active=26 registered=78 measured=78 verified=78 unknown=0 over_budget=0( |$)' "$RUNNER_TEMP/v1-reports/ag-a07.log"
+          "$V1_PYTHON" antigravity/tests/test_ag_a10_v1_model_audit.py 2>&1 | tee "$RUNNER_TEMP/v1-reports/ag-a10-unit.log"
+          "$V1_PYTHON" antigravity/tools/ag_a10_v1_model_audit.py --repo-root "$GITHUB_WORKSPACE" --geometry-root "$RUNNER_TEMP/v1-geometry" --out "$RUNNER_TEMP/v1-reports/ag-a10-model-audit.json" 2>&1 | tee "$RUNNER_TEMP/v1-reports/ag-a10.log"
+          grep -F 'AG_A10_V1_MODEL_AUDIT ' "$RUNNER_TEMP/v1-reports/ag-a10.log"
           cp "$RUNNER_TEMP/v1-geometry"/v1_*_report.json "$RUNNER_TEMP/v1-reports/"
 
       - name: Stage isolated V1 core and non-destructive texture derivatives

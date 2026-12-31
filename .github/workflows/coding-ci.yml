@@ -124,6 +124,14 @@ jobs:
           XDG_DATA_HOME="$RUNNER_TEMP/ag-runtime-data" XDG_CONFIG_HOME="$RUNNER_TEMP/ag-runtime-config" "$GODOT_BIN" --headless --path "$CODING_PROJECT" --script res://game/tests/verify_city_playability.gd -- --write-report "$out/full_runtime_report.json" 2>&1 | tee "$out/playability-compiler.log"
           grep -E '^CITY_PLAYABILITY_QA .*failures=0( |$)' "$out/playability-compiler.log"
           if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$out/playability-compiler.log"; then exit 1; fi
+          python3 -m unittest discover -s world_generation/tools -p 'test_audit_recipe_gap_roots.py' 2>&1 | tee "$out/recipe-gap-unit.log"
+          mkdir -p "$CODING_PROJECT/tools"
+          cp world_generation/tools/export_recipe_gap_inputs.gd "$CODING_PROJECT/tools/"
+          XDG_DATA_HOME="$RUNNER_TEMP/ag-recipe-gap-data" XDG_CONFIG_HOME="$RUNNER_TEMP/ag-recipe-gap-config" "$GODOT_BIN" --headless --path "$CODING_PROJECT" --script res://tools/export_recipe_gap_inputs.gd -- "$out/recipe-source-dependencies.json" 2>&1 | tee "$out/recipe-source-export.log"
+          grep -E '^RECIPE_GAP_DEPENDENCIES resources=[0-9]+ revision=[0-9]+' "$out/recipe-source-export.log"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$out/recipe-source-export.log"; then exit 1; fi
+          python3 world_generation/tools/audit_recipe_gap_roots.py --full-report "$out/full_runtime_report.json" --source-dependencies "$out/recipe-source-dependencies.json" --output "$out/recipe-gap-roots.json"
+          python3 world_generation/tools/audit_recipe_gap_roots.py --full-report "$out/full_runtime_report.json" --source-dependencies "$out/recipe-source-dependencies.json" --output "$out/recipe-gap-roots.json" --check-output
           for tool in ag_a02_playable_matrix ag_a05_material_evidence ag_a05_botanical_logs; do
             python3 "antigravity/tools/$tool.py" --repo-root "$GITHUB_WORKSPACE" --out-dir "$out" --full-report "$out/full_runtime_report.json" --require-full-report
             python3 "antigravity/tools/$tool.py" --repo-root "$GITHUB_WORKSPACE" --out-dir "$out" --full-report "$out/full_runtime_report.json" --require-full-report --check-output

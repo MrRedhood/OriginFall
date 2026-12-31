@@ -126,6 +126,36 @@ func run()->void:
 	alert_hud._research_search.text="medicine";alert_hud._research_search.text_changed.emit("medicine")
 	alert_hud._refresh_research()
 	ck(alert_hud._research_rows.size()>0 and alert_hud._research_unlock.disabled and w.research.points()==0,"Actual searched research stays locked without earned points")
+	var research_before:Dictionary=w.research.snapshot()
+	var stock_before_prereq:Dictionary=w.production.snapshot()
+	# A real future medical tier requires the previous research family. The
+	# exact button must navigate without spending RP or unlocking any plans.
+	alert_hud._research_category="Medical";alert_hud._research_branch="medicine";alert_hud._research_status="locked";alert_hud._research_signature=""
+	alert_hud._research_search.text="id:medicine_advanced";alert_hud._research_search.text_changed.emit("id:medicine_advanced")
+	alert_hud._refresh_research()
+	for i in 8:await process_frame
+	var prior_button:Button=alert_hud._research_prerequisite
+	ck(alert_hud._research_selection=="medicine_advanced" and prior_button.visible and not prior_button.disabled and alert_hud._research_unlock.disabled,"Actual locked advanced medicine exposes exact prior navigation")
+	var prior_box:=Rect2(Geometry.window_from_local(prior_button)*Vector2.ZERO,Geometry.window_from_local(prior_button).basis_xform(prior_button.size))
+	ck(prior_box.size.x>=47.5 and prior_box.size.y>=47.5 and Rect2(Vector2.ZERO,Vector2(root.size)).grow(1.0).encloses(prior_box),"Compact 640×320 prerequisite button remains fully physical touch-sized")
+	point=Geometry.point(prior_button,prior_button.size*.5)
+	for pressed in [true,false]:
+		var event:=InputEventMouseButton.new();event.position=point;event.global_position=point;event.button_index=MOUSE_BUTTON_LEFT;event.pressed=pressed
+		root.push_input(event,false)
+	for i in 8:await process_frame
+	ck(alert_hud._research_selection=="medicine_intermediate" and alert_hud._research_search.text=="id:medicine_intermediate" and prior_button.visible and alert_hud._research_unlock.disabled and alert_hud._research_category=="All" and alert_hud._research_branch.is_empty() and alert_hud._research_status=="all","Actual compact physical tap follows precisely intermediate medicine (no purchase)")
+	root.size=Vector2i(960,600)
+	for i in 8:await process_frame
+	prior_box=Rect2(Geometry.window_from_local(prior_button)*Vector2.ZERO,Geometry.window_from_local(prior_button).basis_xform(prior_button.size))
+	ck(prior_box.size.x>=47.5 and prior_box.size.y>=47.5 and Rect2(Vector2.ZERO,Vector2(root.size)).grow(1.0).encloses(prior_box),"Wide prerequisite button physical bounds")
+	point=Geometry.point(prior_button,prior_button.size*.5)
+	for pressed in [true,false]:
+		var event:=InputEventMouseButton.new();event.position=point;event.global_position=point;event.button_index=MOUSE_BUTTON_LEFT;event.pressed=pressed
+		root.push_input(event,false)
+	for i in 8:await process_frame
+	ck(alert_hud._research_selection=="medicine_novice" and alert_hud._research_search.text=="id:medicine_novice" and not prior_button.visible and alert_hud._research_unlock.disabled,"Wide physical tap follows exactly novice medicine and hides absent prior")
+	prior_button.pressed.emit()
+	ck(alert_hud._research_selection=="medicine_novice" and w.research.snapshot()==research_before and w.production.snapshot()==stock_before_prereq,"Hidden stale action rejected; prerequisite browsing does not mutate points, stock or purchases")
 	scene._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST);await process_frame
 	root.size=Vector2i(960,600)
 	for i in 8:await process_frame
@@ -133,8 +163,16 @@ func run()->void:
 	w.research.earned+=1 # test-only RP, paid through actual command below
 	var unlock:Dictionary=scene._workshop_command({"api":1,"action":"research_unlock","research_id":"currency_cloth"})
 	ck(unlock.ok and w.money.active() and w.money.audit().valid and w.money.audit().public_balance==0,"Actual research unlocks trade currency without player gift/tax")
+	# Once the real previous family is bought, later-tier era requirements
+	# still matter but the obsolete unpaid-prerequisite action disappears.
+	alert_hud._research_button.pressed.emit()
+	alert_hud._research_search.text="id:currency_metal";alert_hud._research_search.text_changed.emit("id:currency_metal")
+	alert_hud._refresh_research()
+	ck(alert_hud._research_selection=="currency_metal" and not prior_button.visible and alert_hud._research_unlock.disabled and w.research.purchased.has("currency_cloth"),"Paid prerequisite disappears while copper-era/point requirements remain")
+	scene._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST);await process_frame
 	var before_tax:Dictionary=w.money.snapshot()
 	ck(not scene._city_tax_rate(80).ok and not scene._workshop_command({"api":1,"action":"set_origincoin_tax","percent":80}).ok and w.money.tax_rate==0 and w.money.snapshot()==before_tax,"Current public UI and command reject income tax even after research, no mutation")
+	ck(alert_hud._finance_button.tooltip_text=="OriginCoin trade balance","Finance button tooltip identifies trade-only wallet")
 	alert_hud._finance_button.pressed.emit();alert_hud._refresh_finance()
 	ck(alert_hud._finance_dialog.visible and alert_hud._finance_dialog.find_children("*","SpinBox",true,false).size()==1 and alert_hud._finance_dialog.find_children("*","SpinBox",true,false)[0]==alert_hud._finance_reserve_days and alert_hud._finance_detail.text.contains("Player trade balance") and alert_hud._finance_detail.text.contains("No income taxes"),"Actual finance UI exposes trade and no active tax controls")
 	scene._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST);await process_frame

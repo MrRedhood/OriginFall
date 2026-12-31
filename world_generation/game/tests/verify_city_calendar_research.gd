@@ -121,6 +121,7 @@ func check_catalog_pages(research,owner)->void:
 		for row in page.nodes:
 			check(not found.has(row.id) and not row.description.is_empty() and research.branches.has(row.branch_id),"Research row unique, explained and indexed by real branch")
 			check(row.ready==(not row.unlocked and row.requirements_left.is_empty()),"Readiness agrees with displayed blockers")
+			check(row.missing_prerequisite_id==(str(row.prior) if row.status=="locked" and not str(row.prior).is_empty() and not research.purchased.has(row.prior) else ""),"Exact read-only missing prerequisite navigation identity")
 			found[row.id]=true
 		offset=page.next_offset
 	check(found.size()==view.total,"Pagination covers each actual node exactly once")
@@ -140,6 +141,11 @@ func check_catalog_pages(research,owner)->void:
 	check(research.query(owner,0,5,"All",0,10,"","",[],"invalid").total==0,"Unknown status cannot expose other families")
 	var medicine:Dictionary=research.query(owner,0,5,"Medical",0,1,"BLD-910003")
 	check(medicine.total==1 and medicine.nodes[0].id=="medicine_novice","Category + actual unlock search")
+	var exact:Dictionary=research.query(owner,0,5,"All",0,10,"id:medicine_advanced")
+	check(exact.total==1 and exact.nodes[0].id=="medicine_advanced" and exact.nodes[0].missing_prerequisite_id=="medicine_intermediate","Exact family search with authoritative immediate prerequisite")
+	check(research.query(owner,0,5,"All",0,10,"id:medicine_").total==0 and research.query(owner,0,5,"All",0,10,"id:").total==0,"Exact ID lookup rejects prefix and empty target")
+	check(research.query(owner,0,5,"All",0,10,"id:medicine_novice").nodes[0].missing_prerequisite_id.is_empty(),"First tier has no prior navigation")
+	check(research.snapshot()==before,"All prerequisite links and exact searches remain read-only")
 	var builds:Dictionary=research.query(owner,0,5,"All",0,200,"","construction")
 	check(builds.total==3 and builds.nodes.size()==3,"Three construction method tiers grouped by purpose")
 	for row in builds.nodes:check(not row.methods.is_empty(),"Mechanical effect has visible method description")

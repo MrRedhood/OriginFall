@@ -122,6 +122,7 @@ func _virtual_ready()->bool:
 	if world.virtual_contract()==VirtualCoordinates.CONTRACT:
 		hud_layout.enable_city_layout(_open_build_category,_city_status,_city_inventory,workshop.catalog,_city_inventory_revision,_city_reserved_inventory)
 		hud_layout.configure_city_storage(_city_storage_view)
+		hud_layout.configure_city_stock_guide(_open_city_stock_guide)
 		if _choose_camp and workshop.camp==null:_starting_speed=1.0
 		recipe_book.enable_asset_group_icons()
 		profile_panel.enable_city_style()
@@ -2106,6 +2107,17 @@ func _open_supply_reference(resource_id:String)->void:
 	if map_open or not construction_panel.visible or resource_id!=construction_panel._supply_id or resource_id.is_empty():return
 	if recipe_book.open_resource_reference(resource_id):
 		construction_panel.hide();gather_panel.hide();profile_panel.close_profile()
+
+func _open_city_stock_guide(resource_id:String)->bool:
+	if map_open or recipe_book==null or workshop==null or not workshop.ready or not workshop.catalog.has_resource(resource_id):return false
+	if not recipe_book.open_resource_reference(resource_id):return false
+	_hide_planning_panel()
+	if haul_panel!=null:haul_panel.hide()
+	if cultivation_panel!=null:cultivation_panel.hide()
+	if gather_panel!=null:gather_panel.hide()
+	if profile_panel!=null:profile_panel.close_profile()
+	construction_panel.hide()
+	return true
 
 func _open_stock_reference(resource_id:String)->void:
 	if map_open or not construction_panel.visible or resource_id!=construction_panel._selected_stock_id:return

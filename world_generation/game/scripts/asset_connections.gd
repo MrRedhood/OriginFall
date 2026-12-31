@@ -116,7 +116,7 @@ func details(id:String,profile:Dictionary)->Dictionary:
 	var detail:Dictionary={"kind":status,"label":KINDS[status],"resource_ids":exact}
 	match status:
 		"build":
-			reason="Actual %s blueprint in this world; construction requires the shown research, terrain, materials, labor and applicable OriginCoin budget."%str(_buildings[id]).replace("_"," ")
+			reason="Actual %s blueprint in this world; construction requires the shown research, terrain, owned materials and citizen labor; OriginCoin is for trade only."%str(_buildings[id]).replace("_"," ")
 		"living":
 			if _world!=null and _orchard.has(id):
 				var spec:Array=_orchard[id]

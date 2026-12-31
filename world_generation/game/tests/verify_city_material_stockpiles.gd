@@ -1,6 +1,8 @@
 extends SceneTree
 const Special=preload("res://game/scripts/city_specialized_storage.gd")
 const Storage=preload("res://game/scripts/local_basket_storage.gd")
+const AuxStores=preload("res://game/scripts/city_storage_catalog.gd")
+const Playability=preload("res://game/scripts/city_playability.gd")
 const Construction=preload("res://game/scripts/building_construction.gd")
 const Production=preload("res://production_engine.gd")
 const Catalog=preload("res://production_catalog.gd")
@@ -43,8 +45,14 @@ func retrieve(owner,id:String,lot:String,point:Array)->Dictionary:
 func run()->void:
 	var audit:=Special.late_summary()
 	ck(Special.LATE_IDS.size()==16 and audit.audited==18 and audit.blocked==2 and Special.IDS.size()==23,"actual exact source data")
-	for id in ["BLD-000028","BLD-001735","BLD-001697","PBL-000034"]:
+	for id in ["BLD-001735","BLD-001697","PBL-000034"]:
 		ck(not Special.has(id) and not Storage.supports(id),"unsupported stock/coldchain/power not faked "+id)
+	# BLD-000028 retains its historical exterior definition. V2 admits
+	# only already-prepared preserved food custody, not a cold chain or
+	# a production station; the specialized-storage catalog is unchanged.
+	var preserved:="BLD-000028"
+	ck(not Special.has(preserved) and Storage.supports(preserved) and Storage.capacity_for(preserved)==250 and Storage.lot_limit_for(preserved)==50,"Exact separately admitted preserved-food custody")
+	ck(AuxStores.aux_resources(preserved)==["smoked_meat","dried_fruit","camp_dried_wild_forage"] and not AuxStores.aux_allows(preserved,"salt") and not AuxStores.aux_allows(preserved,"dried_fish") and not AuxStores.aux_allows(preserved,"glacier_ice"),"Only proven prepared goods; no invented salting, fish or ice stock")
 	ck(not Special.has("BLD-000732") and Storage.supports("BLD-000732"),"Original powered-energy art remains outside specialized catalog; exact historical dry charcoal custody is now supported separately")
 	var base:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))
 	var expanded:=Special.expand_late(base)
@@ -57,6 +65,9 @@ func run()->void:
 	if "--data-only" not in OS.get_cmdline_user_args():
 		var session=Session.new()
 		ck(session.configure(world),"actual V2 session with all expanded storage")
+		var preserved_def:Dictionary=session.construction.definition(preserved)
+		var evidence:=Playability.building(preserved_def,catalog,session.construction)
+		ck(session.construction.tile_placement_enabled() and AuxStores.aux_matches(preserved_def) and preserved_def.role=="exterior" and preserved_def.capacity==0 and evidence.effects==["owned_storage"] and Playability.executable_recipes(preserved_def,catalog,session.construction).is_empty(),"Actual V2 owner grants finite stock custody only; no production, cooling or power")
 		var prior:Dictionary=session.definitions.duplicate(true)
 		ck(prior.records.size()>=716 and 691 in prior.compatible_prefix_counts and 707 in prior.compatible_prefix_counts,"actual 691-definition predecessor preserved")
 		for i in Special.LATE_IDS.size():ck(prior.records[691+i].id==Special.LATE_IDS[i],"actual append-only material stockpile identity")
