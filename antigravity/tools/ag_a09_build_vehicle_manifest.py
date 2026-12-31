@@ -98,7 +98,8 @@ def render_markdown(manifest: dict[str, Any]) -> str:
     lines = [
         "# AG-A09 — Vehicle R2 Derivative Pipeline (Cohort 1)",
         "",
-        f"- **Status:** `{manifest['execution_status']}`",
+        f"- **Original planning status (immutable manifest input):** `{manifest['execution_status']}`",
+        "- **Actual execution evidence:** See [verified cohort receipt](vehicle_r2_cohort1_receipt.json) and [execution report](vehicle_r2_cohort1_execution.md) when available. This manifest is an input proposal, not a live-runtime admission record.",
         f"- **Target budget:** `R2 <= {manifest['r2_budget']}` triangles per vehicle",
         f"- **Packs:** `{manifest['total_packs']}` · **Target vehicles:** `{manifest['total_targets']}`",
         f"- **Generator script:** `{manifest['generator_script']}`",

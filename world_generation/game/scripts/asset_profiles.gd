@@ -136,6 +136,13 @@ func definition(asset_id:String)->Dictionary:
 		group_id+="_"+str(int(number)/int(_index.get("shard_size",128)))
 	var row:Dictionary=_group(group_id).get(asset_id,{})
 	var result:=row.duplicate(true)
+	if not result.is_empty() and asset_id==ExtraHousing.AUX_HOUSE and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and ExtraHousing.aux_matches(construction_catalog.definition(asset_id)):
+		result["profile_construction_scope"]="staged_construction"
+		result["description"]="Original authored Small Farmhouse exterior within the historical paid 10 × 8 m reservation; five resident shelter beds."
+		result["use"]="Completed operational dry shelter for up to five actual residents. Ordinary housing allocation and upkeep apply; no automatic farming, food, heating or construction income."
+		result["find"]="Complete the original drained site within the normal settlement shelter radius."
+		result["acquire"]="Unlock the original Neolithic research family and complete all three existing paid stages."
+		result["status"]="Verified conditional five-bed housing; original archived art and historical compact site preview unchanged."
 	if not result.is_empty() and StorageBuildings.aux_has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and StorageBuildings.aux_matches(construction_catalog.definition(asset_id)):
 		var actual:Dictionary=construction_catalog.definition(asset_id)
 		result["profile_construction_scope"]="staged_construction"
@@ -417,6 +424,10 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 		if asset_id=="BLD-910003":p["use"]=str(p.get("use",""))+" The Novice Medicine family unlocks this starter clinic; actual construction is still required."
 	if p.has("construction_requirements") and is_instance_valid(construction_catalog) and construction_catalog.has_method("tile_placement_enabled") and construction_catalog.tile_placement_enabled():
 		var req:Dictionary=p.construction_requirements
+		if asset_id==ExtraHousing.AUX_HOUSE and ExtraHousing.aux_matches(construction_catalog.definition(asset_id)):
+			req["role"]="shelter";req["capacity"]=ExtraHousing.AUX_HOUSE_BEDS
+		if asset_id=="BLD-000028" and StorageBuildings.aux_matches(construction_catalog.definition(asset_id)):
+			req["role"]="storage";req["capacity"]=StorageBuildings.aux_capacity(asset_id)
 		req["tile_footprint"]="%d × %d tiles"%[ceili(float(req.site_width_m)),ceili(float(req.site_depth_m))]
 		if preload("res://game/scripts/livestock_plot_catalog.gd").is_plot(asset_id):
 			req["tile_footprint"]="%d × %d to 200 × 200 tiles; drag to size"%[preload("res://game/scripts/livestock_plot_catalog.gd").minimum(asset_id),preload("res://game/scripts/livestock_plot_catalog.gd").minimum(asset_id)]

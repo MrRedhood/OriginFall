@@ -27,6 +27,7 @@ static func cellar_allows(resource_id:String)->bool:return resource_id in CELLAR
 # their original paid definition and compact preview untouched for save
 # compatibility. These are NOT authored-scale GLB replacements or plants.
 const AUX_STORES:={
+	"BLD-000028":["Salted-Food Store","Bronze Age",10,8,250,50,["smoked_meat","dried_fruit","camp_dried_wild_forage"],"Finite custody for already-prepared, source-witnessed preserved food only. Salted food, salting, refrigeration, spoilage reduction and new food creation are not implemented."],
 	"BLD-000058":["Hay Barn","Neolithic",10,8,250,50,["barley","oats","maize","bread_wheat","millet","azolla_fern_feed_meal","bread_wheat_straw"],"Dry fodder and straw bedding custody only; no hay creation, drying, or automatic feeding."],
 	"BLD-000732":["Charcoal Energy Storage Facility","Modern",10,8,250,50,["charcoal"],"Solid charcoal custody only; no energy generation, batteries or fireproofing."],
 	"BLD-000781":["Footpath Freight Storage Hub","Industrial",10,8,250,50,["oak_branch","oak_log","river_pebble","common_reed_fiber","dry_firewood","cobble","river_gravel","charcoal"],"Local dry freight escrow and named carrier transfer only; no regional dispatch, vehicle assembly or free cargo."],

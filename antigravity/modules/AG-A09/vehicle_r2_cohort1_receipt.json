@@ -1,0 +1,1935 @@
+{
+  "active_roster_or_runtime_changes": 0,
+  "approved_v1_container_bytes": 4067948,
+  "approved_v1_roles_preserved": 11,
+  "blender_version": "4.3.2",
+  "canonical_decimations": 14,
+  "core_manifest_sha256": "bfe22a221052360985739554e70723502b7282732656ef75595c2d45150cc648",
+  "exact_under_cap_copies": 5,
+  "failures": 0,
+  "future_container_bytes": 4251676,
+  "future_r1_triangle_total": 4408,
+  "future_r2_triangle_max": 199,
+  "future_r2_triangle_min": 132,
+  "future_r2_triangle_total": 3627,
+  "geometry_overlay_sha256": "a8de81bab797c0472727955b627a3df3b4abc4218eb79d1bb9447d4a287a8ddd",
+  "geometry_plan_sha256": "e8088c8183b2ebe8d3ca9be260fb7253b81f0abda52bb55924be924281a32e80",
+  "live_carriers_already_supported": [
+    "VEH-000002",
+    "VEH-000004"
+  ],
+  "manifest_sha256": "3fc495365100fc412bbf973a9db634844a96b142693872189a0e1ce030b6f5d7",
+  "new_future_roles": 19,
+  "packs": [
+    {
+      "approved_prefix_proof": {
+        "appended_nodes": 5,
+        "preserved_accessors": 188,
+        "preserved_animation_clips": 0,
+        "preserved_binary_bytes": 1161984,
+        "preserved_buffer_views": 189,
+        "preserved_condition_nodes": 30,
+        "preserved_mesh_nodes": 50,
+        "preserved_mesh_records": 50,
+        "preserved_skin_records": 0
+      },
+      "approved_v1_bytes": 1255840,
+      "approved_v1_sha256": "9e790bd86e03a9419347f3f2d20392ffc4e81bbab91293922cb8e4e330f576b0",
+      "future_output_bytes": 1278352,
+      "future_output_filename": "Vehicles_HumanPowered_001.glb",
+      "future_output_sha256": "213cf9f667b195dfea009a9c56773f41c3d55003a127f8042cf052113cbbd4c9",
+      "future_prefix_proof": {
+        "appended_nodes": 5,
+        "preserved_accessors": 208,
+        "preserved_animation_clips": 0,
+        "preserved_binary_bytes": 1211020,
+        "preserved_buffer_views": 209,
+        "preserved_condition_nodes": 30,
+        "preserved_mesh_nodes": 55,
+        "preserved_mesh_records": 55,
+        "preserved_skin_records": 0
+      },
+      "models": [
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "future_reference_derivative",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000001",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "canonical_Blender_decimation",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 448,
+          "r1_bounds_m": [
+            [
+              -1.0800000429153442,
+              0.07000000029802322,
+              -0.36369067430496216
+            ],
+            [
+              1.0800000429153442,
+              0.2735077142715454,
+              0.3638474643230438
+            ]
+          ],
+          "r1_triangles": 248,
+          "r2_bounds_m": [
+            [
+              -1.0800000429153442,
+              0.07000000029802322,
+              -0.36369067430496216
+            ],
+            [
+              1.0800000429153442,
+              0.2735077142715454,
+              0.3638474643230438
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 198,
+            "vertices": 235
+          },
+          "r2_triangles": 198,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "approved_v1_r2_reused",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000002",
+          "live_carrier_owner": true,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "existing_pinned_v1_derivative",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 220,
+          "r1_bounds_m": [
+            [
+              -0.9900000095367432,
+              0.03018055483698845,
+              -0.4000000059604645
+            ],
+            [
+              1.3178949356079102,
+              0.32470276951789856,
+              0.4000000059604645
+            ]
+          ],
+          "r1_triangles": 164,
+          "r2_bounds_m": [
+            [
+              -0.9900000095367432,
+              0.03018055483698845,
+              -0.4000000059604645
+            ],
+            [
+              1.3178949356079102,
+              0.32470276951789856,
+              0.4000000059604645
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 164,
+            "vertices": 240
+          },
+          "r2_triangles": 164,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "future_reference_derivative",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000003",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "exact_R1_geometry_copy",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 372,
+          "r1_bounds_m": [
+            [
+              -0.9700000286102295,
+              0.045265138149261475,
+              -0.44999998807907104
+            ],
+            [
+              1.156046986579895,
+              0.8116739988327026,
+              0.44999998807907104
+            ]
+          ],
+          "r1_triangles": 168,
+          "r2_bounds_m": [
+            [
+              -0.9700000286102295,
+              0.045265138149261475,
+              -0.44999998807907104
+            ],
+            [
+              1.156046986579895,
+              0.8116739988327026,
+              0.44999998807907104
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 168,
+            "vertices": 318
+          },
+          "r2_triangles": 168,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "approved_v1_r2_reused",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000004",
+          "live_carrier_owner": true,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "existing_pinned_v1_derivative",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 284,
+          "r1_bounds_m": [
+            [
+              -0.9300000071525574,
+              0.15000000596046448,
+              -0.3425000011920929
+            ],
+            [
+              0.9300000071525574,
+              0.5674999952316284,
+              0.3425000011920929
+            ]
+          ],
+          "r1_triangles": 92,
+          "r2_bounds_m": [
+            [
+              -0.9300000071525574,
+              0.15000000596046448,
+              -0.3425000011920929
+            ],
+            [
+              0.9300000071525574,
+              0.5674999952316284,
+              0.3425000011920929
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 92,
+            "vertices": 152
+          },
+          "r2_triangles": 92,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "approved_v1_r2_reused",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000005",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "existing_pinned_v1_derivative",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 424,
+          "r1_bounds_m": [
+            [
+              -0.8750876784324646,
+              0.009999990463256836,
+              -0.3475000262260437
+            ],
+            [
+              1.1200000047683716,
+              0.6175000071525574,
+              0.3475000262260437
+            ]
+          ],
+          "r1_triangles": 150,
+          "r2_bounds_m": [
+            [
+              -0.8750876784324646,
+              0.009999990463256836,
+              -0.3475000262260437
+            ],
+            [
+              1.1200000047683716,
+              0.6175000071525574,
+              0.3475000262260437
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 150,
+            "vertices": 258
+          },
+          "r2_triangles": 150,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "approved_v1_r2_reused",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000006",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "existing_pinned_v1_derivative",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 796,
+          "r1_bounds_m": [
+            [
+              -0.6995999813079834,
+              0.010000020265579224,
+              -0.6471999883651733
+            ],
+            [
+              1.1125962734222412,
+              1.0,
+              0.6471999883651733
+            ]
+          ],
+          "r1_triangles": 264,
+          "r2_bounds_m": [
+            [
+              -0.6995999813079834,
+              0.010000020265579224,
+              -0.6471999883651733
+            ],
+            [
+              1.1125962734222412,
+              1.0,
+              0.6471999883651733
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 198,
+            "vertices": 371
+          },
+          "r2_triangles": 198,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "future_reference_derivative",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000007",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "exact_R1_geometry_copy",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 444,
+          "r1_bounds_m": [
+            [
+              -0.591556966304779,
+              0.012126922607421875,
+              -0.20000000298023224
+            ],
+            [
+              0.6000000238418579,
+              1.0625,
+              0.20000000298023224
+            ]
+          ],
+          "r1_triangles": 168,
+          "r2_bounds_m": [
+            [
+              -0.591556966304779,
+              0.012126922607421875,
+              -0.20000000298023224
+            ],
+            [
+              0.6000000238418579,
+              1.0625,
+              0.20000000298023224
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 168,
+            "vertices": 314
+          },
+          "r2_triangles": 168,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "future_reference_derivative",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000008",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "canonical_Blender_decimation",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 468,
+          "r1_bounds_m": [
+            [
+              -0.8913047313690186,
+              0.01470959186553955,
+              -0.20000000298023224
+            ],
+            [
+              0.9100000262260437,
+              1.0525000095367432,
+              0.20000000298023224
+            ]
+          ],
+          "r1_triangles": 204,
+          "r2_bounds_m": [
+            [
+              -0.8913047313690186,
+              0.01470959186553955,
+              -0.20000000298023224
+            ],
+            [
+              0.9100000262260437,
+              1.0525000095367432,
+              0.20000000298023224
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 198,
+            "vertices": 326
+          },
+          "r2_triangles": 198,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "future_reference_derivative",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000009",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "exact_R1_geometry_copy",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 724,
+          "r1_bounds_m": [
+            [
+              -0.9200000166893005,
+              0.009999990463256836,
+              -0.2150000035762787
+            ],
+            [
+              1.1200000047683716,
+              1.6949999332427979,
+              0.2150000035762787
+            ]
+          ],
+          "r1_triangles": 196,
+          "r2_bounds_m": [
+            [
+              -0.9200000166893005,
+              0.009999990463256836,
+              -0.2150000035762787
+            ],
+            [
+              1.1200000047683716,
+              1.6949999332427979,
+              0.2150000035762787
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 196,
+            "vertices": 406
+          },
+          "r2_triangles": 196,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            5.960464477539063e-08,
+            0.0
+          ],
+          "disposition": "approved_v1_r2_reused",
+          "extent_ratios": [
+            1.0,
+            1.0000001091160455,
+            1.0000000709579127
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000010",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "existing_pinned_v1_derivative",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 760,
+          "r1_bounds_m": [
+            [
+              -0.9199999570846558,
+              0.009999990463256836,
+              -0.20999999344348907
+            ],
+            [
+              0.9199999570846558,
+              1.102500081062317,
+              0.20999999344348907
+            ]
+          ],
+          "r1_triangles": 236,
+          "r2_bounds_m": [
+            [
+              -0.9199999570846558,
+              0.009999990463256836,
+              -0.21000000834465027
+            ],
+            [
+              0.9199999570846558,
+              1.1025002002716064,
+              0.21000000834465027
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 198,
+            "vertices": 361
+          },
+          "r2_triangles": 198,
+          "runtime_promoted": false,
+          "static": true
+        }
+      ],
+      "original_prefix_proof": {
+        "appended_nodes": 10,
+        "preserved_accessors": 188,
+        "preserved_animation_clips": 0,
+        "preserved_binary_bytes": 1161984,
+        "preserved_buffer_views": 189,
+        "preserved_condition_nodes": 30,
+        "preserved_mesh_nodes": 50,
+        "preserved_mesh_records": 50,
+        "preserved_skin_records": 0
+      },
+      "pack_rel_path": "assets/runtime/vehicles/Vehicles_HumanPowered_001.glb",
+      "source_bytes": 1202600,
+      "source_sha256": "28e5f1ccd03ca04fa2a89cadfd15563653539c194a7ae479695ddc09f14f725a"
+    },
+    {
+      "approved_prefix_proof": {
+        "appended_nodes": 2,
+        "preserved_accessors": 190,
+        "preserved_animation_clips": 0,
+        "preserved_binary_bytes": 1397876,
+        "preserved_buffer_views": 191,
+        "preserved_condition_nodes": 30,
+        "preserved_mesh_nodes": 50,
+        "preserved_mesh_records": 50,
+        "preserved_skin_records": 0
+      },
+      "approved_v1_bytes": 1458036,
+      "approved_v1_sha256": "956213884e3dcdb8429a95a4a89d66265ac1055424d410d9e6fefb548fd3662a",
+      "future_output_bytes": 1562404,
+      "future_output_filename": "Vehicles_Cycles_AnimalDrawn_002.glb",
+      "future_output_sha256": "228e52240b5394688d83ac485724173209b34914a90731e205983128e4b89108",
+      "future_prefix_proof": {
+        "appended_nodes": 8,
+        "preserved_accessors": 198,
+        "preserved_animation_clips": 0,
+        "preserved_binary_bytes": 1415272,
+        "preserved_buffer_views": 199,
+        "preserved_condition_nodes": 30,
+        "preserved_mesh_nodes": 52,
+        "preserved_mesh_records": 52,
+        "preserved_skin_records": 0
+      },
+      "models": [
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "future_reference_derivative",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.000000089631042
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000011",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "canonical_Blender_decimation",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 816,
+          "r1_bounds_m": [
+            [
+              -1.100000023841858,
+              0.009999990463256836,
+              -0.33250001072883606
+            ],
+            [
+              1.2599999904632568,
+              1.1725000143051147,
+              0.33250001072883606
+            ]
+          ],
+          "r1_triangles": 292,
+          "r2_bounds_m": [
+            [
+              -1.100000023841858,
+              0.009999990463256836,
+              -0.33250004053115845
+            ],
+            [
+              1.2599999904632568,
+              1.1725000143051147,
+              0.33250004053115845
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 367
+          },
+          "r2_triangles": 199,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "future_reference_derivative",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000012",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "canonical_Blender_decimation",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 856,
+          "r1_bounds_m": [
+            [
+              -0.9500000476837158,
+              0.010000020265579224,
+              -0.25999999046325684
+            ],
+            [
+              0.9500000476837158,
+              1.152500033378601,
+              0.25999999046325684
+            ]
+          ],
+          "r1_triangles": 248,
+          "r2_bounds_m": [
+            [
+              -0.9500000476837158,
+              0.010000020265579224,
+              -0.25999999046325684
+            ],
+            [
+              0.9500000476837158,
+              1.152500033378601,
+              0.25999999046325684
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 365
+          },
+          "r2_triangles": 199,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "future_reference_derivative",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000013",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "canonical_Blender_decimation",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 784,
+          "r1_bounds_m": [
+            [
+              -0.9800000190734863,
+              0.009999990463256836,
+              -0.22519034147262573
+            ],
+            [
+              0.9800000190734863,
+              1.0649999380111694,
+              0.2226368635892868
+            ]
+          ],
+          "r1_triangles": 276,
+          "r2_bounds_m": [
+            [
+              -0.9800000190734863,
+              0.009999990463256836,
+              -0.22519034147262573
+            ],
+            [
+              0.9800000190734863,
+              1.0649999380111694,
+              0.2226368635892868
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 198,
+            "vertices": 335
+          },
+          "r2_triangles": 198,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            5.960464477539063e-08,
+            0.0
+          ],
+          "disposition": "future_reference_derivative",
+          "extent_ratios": [
+            1.0,
+            1.0000001071544107,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000014",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "canonical_Blender_decimation",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 760,
+          "r1_bounds_m": [
+            [
+              -0.9500000476837158,
+              0.009999990463256836,
+              -0.2199999988079071
+            ],
+            [
+              0.9500000476837158,
+              1.1225000619888306,
+              0.2199999988079071
+            ]
+          ],
+          "r1_triangles": 244,
+          "r2_bounds_m": [
+            [
+              -0.9500000476837158,
+              0.009999990463256836,
+              -0.2199999988079071
+            ],
+            [
+              0.9500000476837158,
+              1.1225001811981201,
+              0.2199999988079071
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 198,
+            "vertices": 354
+          },
+          "r2_triangles": 198,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "future_reference_derivative",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000015",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "canonical_Blender_decimation",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 668,
+          "r1_bounds_m": [
+            [
+              -0.9599999785423279,
+              0.009999990463256836,
+              -0.6003999710083008
+            ],
+            [
+              1.0299999713897705,
+              1.1924999952316284,
+              0.6003999710083008
+            ]
+          ],
+          "r1_triangles": 254,
+          "r2_bounds_m": [
+            [
+              -0.9599999785423279,
+              0.009999990463256836,
+              -0.6003999710083008
+            ],
+            [
+              1.0299999713897705,
+              1.1924999952316284,
+              0.6003999710083008
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 198,
+            "vertices": 374
+          },
+          "r2_triangles": 198,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "future_reference_derivative",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0000000597959917
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000016",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "canonical_Blender_decimation",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 592,
+          "r1_bounds_m": [
+            [
+              -0.9000000357627869,
+              0.009999990463256836,
+              -0.4984000027179718
+            ],
+            [
+              1.190000057220459,
+              0.8199999928474426,
+              0.4984000027179718
+            ]
+          ],
+          "r1_triangles": 218,
+          "r2_bounds_m": [
+            [
+              -0.9000000357627869,
+              0.009999990463256836,
+              -0.4984000325202942
+            ],
+            [
+              1.190000057220459,
+              0.8199999928474426,
+              0.4984000325202942
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 198,
+            "vertices": 382
+          },
+          "r2_triangles": 198,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "future_reference_derivative",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000017",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "canonical_Blender_decimation",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 696,
+          "r1_bounds_m": [
+            [
+              -0.949999988079071,
+              0.009999990463256836,
+              -0.6003999710083008
+            ],
+            [
+              1.090000033378601,
+              1.6425000429153442,
+              0.6003999710083008
+            ]
+          ],
+          "r1_triangles": 270,
+          "r2_bounds_m": [
+            [
+              -0.949999988079071,
+              0.009999990463256836,
+              -0.6003999710083008
+            ],
+            [
+              1.090000033378601,
+              1.6425000429153442,
+              0.6003999710083008
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 198,
+            "vertices": 379
+          },
+          "r2_triangles": 198,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "approved_v1_r2_reused",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000018",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "existing_pinned_v1_derivative",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 130,
+          "r1_bounds_m": [
+            [
+              -1.0763932466506958,
+              0.030579958111047745,
+              -0.4743637442588806
+            ],
+            [
+              1.0543107986450195,
+              0.46070757508277893,
+              0.47927427291870117
+            ]
+          ],
+          "r1_triangles": 88,
+          "r2_bounds_m": [
+            [
+              -1.0763932466506958,
+              0.030579958111047745,
+              -0.4743637442588806
+            ],
+            [
+              1.0543107986450195,
+              0.46070757508277893,
+              0.47927427291870117
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 88,
+            "vertices": 120
+          },
+          "r2_triangles": 88,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "future_reference_derivative",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000019",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "canonical_Blender_decimation",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 408,
+          "r1_bounds_m": [
+            [
+              -0.5400000214576721,
+              0.03500000014901161,
+              -0.5757964849472046
+            ],
+            [
+              0.5400000214576721,
+              0.5559495687484741,
+              0.5751685500144958
+            ]
+          ],
+          "r1_triangles": 228,
+          "r2_bounds_m": [
+            [
+              -0.5400000214576721,
+              0.03500000014901161,
+              -0.5757964849472046
+            ],
+            [
+              0.5400000214576721,
+              0.5559495687484741,
+              0.5751685500144958
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 198,
+            "vertices": 197
+          },
+          "r2_triangles": 198,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            5.960464477539063e-08,
+            0.0,
+            0.0
+          ],
+          "disposition": "approved_v1_r2_reused",
+          "extent_ratios": [
+            1.000000045682808,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000020",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "existing_pinned_v1_derivative",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 732,
+          "r1_bounds_m": [
+            [
+              -1.1675000190734863,
+              0.009999990463256836,
+              -0.7599999904632568
+            ],
+            [
+              1.4420000314712524,
+              1.3200000524520874,
+              0.7599999904632568
+            ]
+          ],
+          "r1_triangles": 272,
+          "r2_bounds_m": [
+            [
+              -1.1675000190734863,
+              0.009999990463256836,
+              -0.7599999904632568
+            ],
+            [
+              1.442000150680542,
+              1.3200000524520874,
+              0.7599999904632568
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 198,
+            "vertices": 370
+          },
+          "r2_triangles": 198,
+          "runtime_promoted": false,
+          "static": true
+        }
+      ],
+      "original_prefix_proof": {
+        "appended_nodes": 10,
+        "preserved_accessors": 190,
+        "preserved_animation_clips": 0,
+        "preserved_binary_bytes": 1397876,
+        "preserved_buffer_views": 191,
+        "preserved_condition_nodes": 30,
+        "preserved_mesh_nodes": 50,
+        "preserved_mesh_records": 50,
+        "preserved_skin_records": 0
+      },
+      "pack_rel_path": "assets/runtime/vehicles/Vehicles_Cycles_AnimalDrawn_002.glb",
+      "source_bytes": 1438952,
+      "source_sha256": "9e3a4729ab7e7553146dac6f44aa451f0f776bdf2aff46c104cca5e92a6a2454"
+    },
+    {
+      "approved_prefix_proof": {
+        "appended_nodes": 4,
+        "preserved_accessors": 190,
+        "preserved_animation_clips": 0,
+        "preserved_binary_bytes": 1267280,
+        "preserved_buffer_views": 191,
+        "preserved_condition_nodes": 30,
+        "preserved_mesh_nodes": 50,
+        "preserved_mesh_records": 50,
+        "preserved_skin_records": 0
+      },
+      "approved_v1_bytes": 1354072,
+      "approved_v1_sha256": "56ee0c7027a659f8d118666a0132cf837c2268388e0cb3572c2efad4bdfad0ca",
+      "future_output_bytes": 1410920,
+      "future_output_filename": "Vehicles_Wagons_Rivercraft_003.glb",
+      "future_output_sha256": "44f5403883aab8f11c74036898e9401ffd1ed972efa651a35bed419f78fbb8c2",
+      "future_prefix_proof": {
+        "appended_nodes": 6,
+        "preserved_accessors": 206,
+        "preserved_animation_clips": 0,
+        "preserved_binary_bytes": 1309980,
+        "preserved_buffer_views": 207,
+        "preserved_condition_nodes": 30,
+        "preserved_mesh_nodes": 54,
+        "preserved_mesh_records": 54,
+        "preserved_skin_records": 0
+      },
+      "models": [
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "approved_v1_r2_reused",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0000000738778436
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000021",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "existing_pinned_v1_derivative",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 720,
+          "r1_bounds_m": [
+            [
+              -1.559999942779541,
+              0.033003419637680054,
+              -0.8068000078201294
+            ],
+            [
+              2.0585882663726807,
+              1.3849999904632568,
+              0.8068000078201294
+            ]
+          ],
+          "r1_triangles": 292,
+          "r2_bounds_m": [
+            [
+              -1.559999942779541,
+              0.033003419637680054,
+              -0.8068000674247742
+            ],
+            [
+              2.0585882663726807,
+              1.3849999904632568,
+              0.8068000674247742
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 397
+          },
+          "r2_triangles": 199,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "future_reference_derivative",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000022",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "canonical_Blender_decimation",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 718,
+          "r1_bounds_m": [
+            [
+              -1.4560000896453857,
+              0.03289216756820679,
+              -0.8104000091552734
+            ],
+            [
+              2.048588275909424,
+              2.240000009536743,
+              0.8104000091552734
+            ]
+          ],
+          "r1_triangles": 294,
+          "r2_bounds_m": [
+            [
+              -1.4560000896453857,
+              0.03289216756820679,
+              -0.8104000091552734
+            ],
+            [
+              2.048588275909424,
+              2.240000009536743,
+              0.8104000091552734
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 385
+          },
+          "r2_triangles": 199,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "future_reference_derivative",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000023",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "exact_R1_geometry_copy",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 428,
+          "r1_bounds_m": [
+            [
+              -1.0799999237060547,
+              0.04985547065734863,
+              -0.5040000081062317
+            ],
+            [
+              1.4653797149658203,
+              1.3200000524520874,
+              0.5040000081062317
+            ]
+          ],
+          "r1_triangles": 188,
+          "r2_bounds_m": [
+            [
+              -1.0799999237060547,
+              0.04985547065734863,
+              -0.5040000081062317
+            ],
+            [
+              1.4653797149658203,
+              1.3200000524520874,
+              0.5040000081062317
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 188,
+            "vertices": 374
+          },
+          "r2_triangles": 188,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "future_reference_derivative",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000024",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "canonical_Blender_decimation",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 714,
+          "r1_bounds_m": [
+            [
+              -2.7149999141693115,
+              0.035172492265701294,
+              -0.7996000051498413
+            ],
+            [
+              2.7149999141693115,
+              2.4099998474121094,
+              0.7996000051498413
+            ]
+          ],
+          "r1_triangles": 274,
+          "r2_bounds_m": [
+            [
+              -2.7149999141693115,
+              0.035172492265701294,
+              -0.7996000051498413
+            ],
+            [
+              2.7149999141693115,
+              2.4099998474121094,
+              0.7996000051498413
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 198,
+            "vertices": 378
+          },
+          "r2_triangles": 198,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "future_reference_derivative",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000025",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "canonical_Blender_decimation",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 602,
+          "r1_bounds_m": [
+            [
+              -1.5700000524520874,
+              0.010000020265579224,
+              -0.9700000286102295
+            ],
+            [
+              2.314138889312744,
+              2.259999990463257,
+              0.9700000286102295
+            ]
+          ],
+          "r1_triangles": 234,
+          "r2_bounds_m": [
+            [
+              -1.5700000524520874,
+              0.010000020265579224,
+              -0.9700000286102295
+            ],
+            [
+              2.314138889312744,
+              2.259999990463257,
+              0.9700000286102295
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 198,
+            "vertices": 354
+          },
+          "r2_triangles": 198,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "approved_v1_r2_reused",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000026",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "existing_pinned_v1_derivative",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 402,
+          "r1_bounds_m": [
+            [
+              -1.552628755569458,
+              -0.0842382088303566,
+              -0.6600605845451355
+            ],
+            [
+              1.5455694198608398,
+              0.37827157974243164,
+              0.6600605845451355
+            ]
+          ],
+          "r1_triangles": 178,
+          "r2_bounds_m": [
+            [
+              -1.552628755569458,
+              -0.0842382088303566,
+              -0.6600605845451355
+            ],
+            [
+              1.5455694198608398,
+              0.37827157974243164,
+              0.6600605845451355
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 178,
+            "vertices": 164
+          },
+          "r2_triangles": 178,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "future_reference_derivative",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000027",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "exact_R1_geometry_copy",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 300,
+          "r1_bounds_m": [
+            [
+              -1.9039138555526733,
+              -0.029994502663612366,
+              -0.8299999833106995
+            ],
+            [
+              1.903828501701355,
+              0.39000001549720764,
+              0.8299999833106995
+            ]
+          ],
+          "r1_triangles": 132,
+          "r2_bounds_m": [
+            [
+              -1.9039138555526733,
+              -0.029994502663612366,
+              -0.8299999833106995
+            ],
+            [
+              1.903828501701355,
+              0.39000001549720764,
+              0.8299999833106995
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 132,
+            "vertices": 274
+          },
+          "r2_triangles": 132,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "approved_v1_r2_reused",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000028",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "existing_pinned_v1_derivative",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 232,
+          "r1_bounds_m": [
+            [
+              -2.240000009536743,
+              0.052799999713897705,
+              -0.4300000071525574
+            ],
+            [
+              2.240000009536743,
+              0.6200000047683716,
+              0.4300000071525574
+            ]
+          ],
+          "r1_triangles": 152,
+          "r2_bounds_m": [
+            [
+              -2.240000009536743,
+              0.052799999713897705,
+              -0.4300000071525574
+            ],
+            [
+              2.240000009536743,
+              0.6200000047683716,
+              0.4300000071525574
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 152,
+            "vertices": 291
+          },
+          "r2_triangles": 152,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.001767309382557869,
+            -0.004002690315246582
+          ],
+          "disposition": "future_reference_derivative",
+          "extent_ratios": [
+            1.0,
+            0.9985530462020159,
+            0.9956134900368304
+          ],
+          "ground_contact_drift_m": 0.003534618765115738,
+          "id": "VEH-000029",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "canonical_Blender_decimation",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 416,
+          "r1_bounds_m": [
+            [
+              -2.5,
+              0.03720000013709068,
+              -1.0299999713897705
+            ],
+            [
+              2.5,
+              2.4800000190734863,
+              0.7950000166893005
+            ]
+          ],
+          "r1_triangles": 272,
+          "r2_bounds_m": [
+            [
+              -2.5,
+              0.04073461890220642,
+              -1.0299999713897705
+            ],
+            [
+              2.5,
+              2.4800000190734863,
+              0.7869946360588074
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 198,
+            "vertices": 396
+          },
+          "r2_triangles": 198,
+          "runtime_promoted": false,
+          "static": true
+        },
+        {
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "disposition": "approved_v1_r2_reused",
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "VEH-000030",
+          "live_carrier_owner": false,
+          "material_uv_signature": {
+            "0": [
+              "TEXCOORD_0"
+            ]
+          },
+          "method": "existing_pinned_v1_derivative",
+          "pivot_transform_preserved": true,
+          "r0_triangles": 270,
+          "r1_bounds_m": [
+            [
+              -2.7699999809265137,
+              0.08399999886751175,
+              -1.149999976158142
+            ],
+            [
+              2.7699999809265137,
+              3.5,
+              1.149999976158142
+            ]
+          ],
+          "r1_triangles": 182,
+          "r2_bounds_m": [
+            [
+              -2.7699999809265137,
+              0.08399999886751175,
+              -1.149999976158142
+            ],
+            [
+              2.7699999809265137,
+              3.5,
+              1.149999976158142
+            ]
+          ],
+          "r2_quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 182,
+            "vertices": 349
+          },
+          "r2_triangles": 182,
+          "runtime_promoted": false,
+          "static": true
+        }
+      ],
+      "original_prefix_proof": {
+        "appended_nodes": 10,
+        "preserved_accessors": 190,
+        "preserved_animation_clips": 0,
+        "preserved_binary_bytes": 1267280,
+        "preserved_buffer_views": 191,
+        "preserved_condition_nodes": 30,
+        "preserved_mesh_nodes": 50,
+        "preserved_mesh_records": 50,
+        "preserved_skin_records": 0
+      },
+      "pack_rel_path": "assets/runtime/vehicles/Vehicles_Wagons_Rivercraft_003.glb",
+      "source_bytes": 1308020,
+      "source_sha256": "dfca82b339616cd3927fbde53b0aed68a826eb78f1ad2e78c0049babadc16e10"
+    }
+  ],
+  "r2_triangle_cap": 200,
+  "schema": 2,
+  "source_container_bytes": 3949572,
+  "status": "verified_future_derivatives_not_runtime_promoted",
+  "task_id": "AG-A09-COHORT1-VERIFIED"
+}

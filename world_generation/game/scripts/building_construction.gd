@@ -1066,7 +1066,7 @@ func planning_sites(lat:float,lon:float,radius:float,ids:Array,unfinished:bool=f
 			var r:Dictionary=_records[id]
 			if r.status=="cancelled":continue
 			if role_filter=="shelter":
-				if _defs[r.definition_id].role!="shelter":continue
+				if housing_capacity_for_definition(str(r.definition_id))<=0:continue
 			elif (unfinished and r.status not in ["planned","building","repairing"]) or (not unfinished and r.definition_id not in ids):continue
 			var dist:=float(_world.distance_m(lat,lon,r.lat,r.lon))
 			if not is_finite(dist) or dist>radius:continue
@@ -1959,6 +1959,10 @@ func workstations()->Array:
 		out.append(entry)
 	return out
 
+# Read the actual capacity policy while preserving immutable catalog rows.
+func housing_capacity_for_definition(id:String)->int:
+	return ExtraHousing.capacity_for(_defs.get(id,{}),tile_placement_enabled())
+
 ## Geographic planning query only. No service entitlement or resident data.
 func homes_in_radius(lat:float,lon:float,radius:int)->int:
 	if _world==null or not _coord_valid(lat,lon) or radius<=0 or radius>2000:return 0
@@ -1966,7 +1970,7 @@ func homes_in_radius(lat:float,lon:float,radius:int)->int:
 	for bucket in _local_center_buckets(lat,lon):
 		for id in bucket:
 			var row:Dictionary=_records[id]
-			if _defs[row.definition_id].role!="shelter" or not is_operational(id):continue
+			if housing_capacity_for_definition(str(row.definition_id))<=0 or not is_operational(id):continue
 			if _world.distance_m(lat,lon,row.lat,row.lon)<=radius:count+=1
 	return count
 
@@ -1975,12 +1979,12 @@ func homes_in_radius(lat:float,lon:float,radius:int)->int:
 ## does not replace or slow the existing hot scalar/location queries.
 func housing_site_view(id:String,lat:float,lon:float,radius:float)->Dictionary:
 	if _world==null or not _coord_valid(lat,lon) or not is_finite(radius) or radius<=0 or radius>MAX_VIEW_RADIUS_M or not _records.has(id):return {}
-	var row:Dictionary=_records[id];var d:Dictionary=_defs[row.definition_id]
-	if row.status=="cancelled" or d.role!="shelter" or int(d.capacity)<=0:return {}
+	var row:Dictionary=_records[id];var cap:=housing_capacity_for_definition(str(row.definition_id))
+	if row.status=="cancelled" or cap<=0:return {}
 	var distance:float=_world.distance_m(lat,lon,row.lat,row.lon)
 	if not is_finite(distance) or distance<0.0:return {}
 	var operational:=is_operational(id)
-	return {"id":id,"lat":float(row.lat),"lon":float(row.lon),"capacity":int(d.capacity),"condition":int(row.condition),"distance_m":distance,"eligible":operational and distance<=radius,"operational":operational,"tiles":row.get("tiles",{}).duplicate()}
+	return {"id":id,"lat":float(row.lat),"lon":float(row.lon),"capacity":cap,"condition":int(row.condition),"distance_m":distance,"eligible":operational and distance<=radius,"operational":operational,"tiles":row.get("tiles",{}).duplicate()}
 
 ## Scalar shelter capacity for the independent citizen owner. Use exactly
 ## the same center-distance/operational eligibility as its prior full
@@ -1992,8 +1996,8 @@ func housing_locations_in_radius(lat:float,lon:float,radius:float,limit:int,whol
 	var rows:Array=[]
 	for bucket in _local_center_buckets(lat,lon):
 		for id in bucket:
-			var row:Dictionary=_records[id];var d:Dictionary=_defs[row.definition_id]
-			if d.role!="shelter" or int(d.capacity)<=0 or not is_operational(id):continue
+			var row:Dictionary=_records[id]
+			if housing_capacity_for_definition(str(row.definition_id))<=0 or not is_operational(id):continue
 			var distance:float=_world.distance_m(lat,lon,row.lat,row.lon)
 			if distance>radius:continue
 			# Only need the lowest-distance/ID beds (bounded by living count).
@@ -2004,7 +2008,8 @@ func housing_locations_in_radius(lat:float,lon:float,radius:float,limit:int,whol
 	var out:Array=[];var remaining:=limit
 	for pair in rows:
 		var row:Dictionary=_records[pair[1]]
-		var capacity:=int(_defs[row.definition_id].capacity) if whole_homes else mini(remaining,int(_defs[row.definition_id].capacity))
+		var cap:=housing_capacity_for_definition(str(row.definition_id))
+		var capacity:=cap if whole_homes else mini(remaining,cap)
 		out.append({"id":str(row.id),"lat":float(row.lat),"lon":float(row.lon),"capacity":capacity})
 		if whole_homes:
 			if row.definition_id=="BLD-000015":out.back()["courtyard"]=true
@@ -2021,10 +2026,10 @@ func housing_capacity_in_radius(lat:float,lon:float,radius:float,limit:int,excep
 		for id in bucket:
 			if id==except_id:continue
 			var row:Dictionary=_records[id]
-			var d:Dictionary=_defs[row.definition_id]
-			if d.role!="shelter" or int(d.capacity)<=0 or not is_operational(id):continue
+			var cap:=housing_capacity_for_definition(str(row.definition_id))
+			if cap<=0 or not is_operational(id):continue
 			if _world.distance_m(lat,lon,row.lat,row.lon)>radius:continue
-			count+=int(d.capacity)
+			count+=cap
 			if count>=limit:return limit
 	return count
 

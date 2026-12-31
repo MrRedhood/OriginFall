@@ -33,6 +33,17 @@ var _catalog
 var _source_index:Dictionary={}
 var _cache_key:=""
 var _binding_valid:=false
+## A single lazy compact reachability view, never a second stock authority.
+## Owner definitions are immutable until configure; mode/revision and both
+## catalog fingerprints define the witness. The weak owner does not pin a
+## previous world when the guide is rebound.
+const WITNESS_SCOPE:="Abstract catalog source-chain witness; excludes quantities, research, site conditions, staff, time, hardware and construction bootstrapping. Does not guarantee supply."
+var _witness_owner:WeakRef
+var _witness_owner_key:=""
+var _witness_key:=""
+var _witness_executable:Dictionary={}
+var _witness_available:Dictionary={}
+var _witness_rebuilds:=0
 
 func _init(catalog)->void:
 	_catalog=catalog
@@ -132,8 +143,7 @@ func source_routes(id:String,revision:int=Binding.LATEST_REVISION,city_v2:bool=t
 	_build(revision,city_v2,legacy_sphere)
 	return _source_index.get(id,[]).duplicate(true)
 
-func describe(id:String,construction=null,production=null,context:Dictionary={})->Dictionary:
-	if _catalog==null or not _catalog.valid or not _catalog.has_resource(id):return {}
+func _select_source_context(construction,context:Dictionary)->void:
 	var revision:=int(context.get("flora_revision",Binding.LATEST_REVISION))
 	var city_v2:=bool(context.get("city_v2",context.get("research_enabled",true)))
 	var legacy_sphere:=true
@@ -141,7 +151,67 @@ func describe(id:String,construction=null,production=null,context:Dictionary={})
 	# V2 source policy. The actual construction world distinguishes it.
 	if not city_v2 and construction!=null and construction.get("_world")!=null:
 		legacy_sphere=not construction.get("_world").has_method("virtual_contract")
-	var routes:=source_routes(id,revision,city_v2,legacy_sphere)
+	_build(revision,city_v2,legacy_sphere)
+
+## Same monotone fixed point as the independent build-time compiler.
+## The only generators are existing source routes and real executable
+## recipe owner links; owned inventory and player choices are not inputs.
+func _ensure_witness(construction,context:Dictionary)->bool:
+	if _catalog==null or not _catalog.valid or construction==null or not construction.has_method("definitions") or not construction.has_method("catalog_fingerprint"):return false
+	_select_source_context(construction,context)
+	if not _binding_valid:return false
+	var owner_key:="%s:%s:%d"%[_catalog.digest,construction.catalog_fingerprint(),int(construction.has_method("tile_placement_enabled") and construction.tile_placement_enabled())]
+	if _witness_owner==null or _witness_owner.get_ref()!=construction or _witness_owner_key!=owner_key:
+		_witness_owner=weakref(construction);_witness_owner_key=owner_key
+		_witness_key="";_witness_executable.clear()
+		for d in construction.definitions():
+			for rid in Playability.executable_recipes(d,_catalog,construction):_witness_executable[rid]=true
+	var key:="%s:%s"%[owner_key,_cache_key]
+	if _witness_key==key:return true
+	_witness_available.clear()
+	var inputs:Dictionary={}
+	for id in _source_index:
+		for route in _source_index[id]:
+			var dependency:=str(route.get("input_id",""))
+			if dependency.is_empty():_witness_available[id]=true
+			else:
+				if not inputs.has(id):inputs[id]=[]
+				if dependency not in inputs[id]:inputs[id].append(dependency)
+	var recipes:Array=_catalog.list_recipes()
+	var changed:=true
+	while changed:
+		changed=false
+		for id in inputs:
+			if not _witness_available.has(id) and inputs[id].any(func(input):return _witness_available.has(input)):
+				_witness_available[id]=true;changed=true
+		for q in recipes:
+			if not _witness_executable.has(q.id) or not q.inputs.keys().all(func(input):return _witness_available.has(input)):continue
+			for output in q.outputs:
+				if not _witness_available.has(output):_witness_available[output]=true;changed=true
+	_witness_key=key;_witness_rebuilds+=1
+	return true
+
+## Missing IDs refer to the exact immediate inputs of this recipe, not
+## every transitive prerequisite, nor the player's current shortages.
+## Null means unresolved scope/owner, not a false assertion about a recipe.
+func recipe_source_chain(recipe_id:String,construction=null,context:Dictionary={})->Dictionary:
+	if _catalog==null or not _catalog.valid:return {}
+	var recipe:Dictionary=_catalog.recipe(recipe_id)
+	if recipe.is_empty():return {}
+	if not _ensure_witness(construction,context):
+		return {"input_chain_witness":null,"executable":null,"unresolved_input_ids":[],"source_chain_scope":WITNESS_SCOPE}
+	var missing:Array=[]
+	for id in recipe.inputs:
+		if not _witness_available.has(id):missing.append(id)
+	missing.sort()
+	return {"input_chain_witness":missing.is_empty(),"executable":_witness_executable.has(recipe_id),"unresolved_input_ids":missing,"source_chain_scope":WITNESS_SCOPE}
+
+func describe(id:String,construction=null,production=null,context:Dictionary={})->Dictionary:
+	if _catalog==null or not _catalog.valid or not _catalog.has_resource(id):return {}
+	_select_source_context(construction,context)
+	var city_v2:=bool(context.get("city_v2",context.get("research_enabled",true)))
+	var routes:Array=_source_index.get(id,[]).duplicate(true)
+	var witness:Variant=_witness_available.has(id) if _ensure_witness(construction,context) else null
 	var available_known:bool=production!=null and production.catalog.valid and production.catalog.digest==_catalog.digest and not production.is_tick_pending()
 	var units:int=production.available(id) if available_known else 0
 	var nearby:=false
@@ -176,7 +246,10 @@ func describe(id:String,construction=null,production=null,context:Dictionary={})
 	if playability=="reference_only":
 		lines.append("Reference only: no implemented acquisition route verified for this exact resource. Existing owned stock, if any, remains valid.")
 	else:
-		lines.append("Playable acquisition route; availability, inputs, research and current site conditions are still conditional.")
+		if witness==false:lines.append("Playable mechanism or producer exists, but upstream acquisition route incomplete for this exact resource.")
+		elif witness==true:lines.append("Abstract acquisition chain witnessed; live availability, inputs, research and site conditions remain conditional.")
+		else:lines.append("Acquisition mechanism found; complete source-chain witness unknown in this owner/world context.")
+	if playability!="reference_only":lines.append(WITNESS_SCOPE)
 	var meta:Dictionary=_catalog.resource(id)
 	var can_search:bool=nearby and available_known and bool(context.get("camp",true))
 	if can_search and context.has("era") and not _catalog.era_allows(str(context.era),str(meta.era)):
@@ -184,4 +257,4 @@ func describe(id:String,construction=null,production=null,context:Dictionary={})
 	if can_search and id==Shed.RESOURCE and city_v2:
 		can_search=construction!=null and Hunt.feather_ready(construction,production,context.get("techs",[]),str(context.get("era","Stone Age")))
 		if not can_search:lines.append("Nearby feather collection is locked until specialist processing, operational workshop and owned tools are available.")
-	return {"resource_id":id,"name":str(meta.name),"available_known":available_known,"available_units":units,"status":status,"playability":playability,"nearby_discovery":nearby,"can_search_nearby":can_search,"routes":routes,"producers":producers,"lines":lines}
+	return {"resource_id":id,"name":str(meta.name),"available_known":available_known,"available_units":units,"status":status,"playability":playability,"source_chain_witness":witness,"source_chain_scope":WITNESS_SCOPE,"nearby_discovery":nearby,"can_search_nearby":can_search,"routes":routes,"producers":producers,"lines":lines}

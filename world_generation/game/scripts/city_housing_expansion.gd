@@ -6,6 +6,18 @@ const PATH:="res://game/data/city_housing_expansion.json"
 const BASE_PATH:="res://game/data/building_definitions.json"
 const POLICY:="originfall.city_housing_expansion.v1"
 const Geometry=preload("res://game/scripts/city_safety_buildings.gd")
+const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
+# The historical compact farmhouse is already a paid exterior. Its original
+# authored R0 bound (7.036 × 6.440 m centered) fits the 10×8 reserved plot.
+# Keep the historical definition/fingerprint and grant only real V2 beds.
+const AUX_HOUSE:="BLD-000046"
+const AUX_HOUSE_BEDS:=5
+static func aux_matches(d:Dictionary)->bool:
+	return d.get("id")==AUX_HOUSE and d.get("name")=="Small Farmhouse" and d.get("era")=="Neolithic" and d.get("role")=="exterior" and int(d.get("capacity",-1))==0 and d.get("gallery_group")=="Food" and d.get("exterior_style")=="hall" and d.get("site_rule")=="drained" and float(d.get("site_width_m",0))==10.0 and float(d.get("site_depth_m",0))==8.0 and Exteriors.matches(d)
+static func capacity_for(d:Dictionary,city_v2:bool)->int:
+	if d.get("role")=="shelter":return maxi(0,int(d.get("capacity",0)))
+	return AUX_HOUSE_BEDS if city_v2 and aux_matches(d) else 0
+
 const CACHE_LIMIT:=32
 const MAX_RECORDS:=600
 const STYLES:=["stilt","hipped","gable","courtyard","flat","round"]

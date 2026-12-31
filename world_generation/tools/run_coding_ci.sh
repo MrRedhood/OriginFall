@@ -63,6 +63,7 @@ run river-maintenance 900 'RIVER_MAINTENANCE_QA' --script res://game/tests/verif
 run material-plans 900 'MATERIAL_PLANS_QA' --script res://game/tests/verify_construction_material_plans.gd
 run project-supplies 120 "PROJECT_SUPPLIES_QA" --script res://game/tests/verify_project_supplies.gd
 run colony-catalog 180 "COLONY_BUILD_QA" --script res://game/tests/verify_colony_catalog.gd
+run ag-batch1-acceptance 360 "AG_BATCH1_ACCEPTANCE_QA" --script res://game/tests/verify_ag_batch1_acceptance.gd
 run regional-chart 120 "REGIONAL_CHART_QA" --script res://game/tests/verify_regional_chart.gd
 run nearest-geography 300 "NEAREST_GEOGRAPHY_QA" --script res://game/tests/verify_nearest_geography.gd
 run starter-craft 360 'STARTER_CRAFT_QA' --script res://game/tests/verify_starter_craft_routes.gd

@@ -1,6 +1,7 @@
 # AG-A09 — Vehicle R2 Derivative Pipeline (Cohort 1)
 
-- **Status:** `unrun_Dot_cloud_required`
+- **Original planning status (immutable manifest input):** `unrun_Dot_cloud_required`
+- **Actual execution evidence:** See [verified cohort receipt](vehicle_r2_cohort1_receipt.json) and [execution report](vehicle_r2_cohort1_execution.md) when available. This manifest is an input proposal, not a live-runtime admission record.
 - **Target budget:** `R2 <= 200` triangles per vehicle
 - **Packs:** `3` · **Target vehicles:** `30`
 - **Generator script:** `antigravity/tools/ag_a09_blender_generate_vehicle_r2.py`

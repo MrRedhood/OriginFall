@@ -1,158 +1,151 @@
 #!/usr/bin/env python3
-"""AG-A09: Non-destructive Blender 4.x headless generator for vehicle R2 LODs.
+"""AG-A09: strict non-destructive vehicle cohort creation (Blender 4.3.2).
 
-UNRUN in Antigravity environment (no Blender available). Execute on Dot's cloud:
-  blender --background --python antigravity/tools/ag_a09_blender_generate_vehicle_r2.py -- \\
-    --manifest antigravity/modules/AG-A09/vehicle_r2_cohort1_manifest.json \\
-    --repo-root . --out-dir /tmp/ag_a09_cohort1_out
+Reuses the exact current approved V1 derivatives for 11 cohort vehicles and
+adds only 19 missing, currently unadmitted future R2 roles. The two real haul
+carriers already have approved V1 geometry; this tool does not modify the live
+roster, geometry overlay, source packs or runtime. The old whole-scene Blender
+gltf import/re-export approach is deliberately replaced by binary append-only
+grafting via the existing canonical V1 optimizer.
 
-Contract:
-- Verifies exact SHA-256 of every input GLB before processing.
-- Never overwrites source files under assets/runtime/.
-- Preserves all existing R0, R1, used, damaged, and maintenance meshes intact.
-- Creates <VEH-ID>_R2 (or decimates existing <VEH-ID>_R2) to <= max_r2_triangles (200)
-  while preserving origin/pivot, scale, UV layers, and shared material assignment.
-- Emits a deterministic receipt JSON with exact triangle counts & output SHA-256 hashes.
+Run in cloud Blender:
+  blender -b --factory-startup --threads 2 --python-exit-code 2 --python \
+    antigravity/tools/ag_a09_blender_generate_vehicle_r2.py -- \
+    --manifest antigravity/modules/AG-A09/vehicle_r2_cohort1_manifest.json \
+    --repo-root . --out-dir /tmp/ag_a09_cohort1_out --check-expected
 """
-
 from __future__ import annotations
-
 import argparse
-import hashlib
+import copy
 import json
+import shutil
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
-from typing import Any
+
+import bpy
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ag_a09_vehicle_r2_contract import (  # noqa: E402
+    BLENDER_VERSION, MAX_R2, GLB, approved_path, build_receipt, read_contract,
+    require, sha, verify_file, verify_pack, verify_prefix,
+)
+
+# Same in-memory GLB append-only reduction used by V1. No import/export of
+# original vehicle scene, materials, rig or original vertices occurs here.
+from optimize_v1_lods_blender import prepare_one  # noqa: E402
+
+RECEIPT_REL = "antigravity/modules/AG-A09/vehicle_r2_cohort1_receipt.json"
 
 
-def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
-def parse_args() -> argparse.Namespace:
-    argv = sys.argv
-    if "--" in argv:
-        argv = argv[argv.index("--") + 1 :]
-    else:
-        argv = []
-    p = argparse.ArgumentParser(description="Generate non-destructive vehicle R2 GLB derivatives")
+def parse_args():
+    args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--manifest", type=Path, required=True)
     p.add_argument("--repo-root", type=Path, default=Path("."))
     p.add_argument("--out-dir", type=Path, required=True)
-    return p.parse_args(argv)
+    p.add_argument("--approved-geometry-root", type=Path,
+                   help="Reuse existing generate_v1_geometry output; exact overlay hashes required")
+    p.add_argument("--check-expected", action="store_true",
+                   help="Require exact checked deterministic cohort receipt before publishing")
+    return p.parse_args(args)
 
 
-def count_tris(obj: Any) -> int:
-    mesh = obj.data
-    mesh.calc_loop_triangles()
-    return len(mesh.loop_triangles)
+def prepare_approved(contract, work: Path) -> Path:
+    """Reproduce only three approved source packs using the existing pipeline."""
+    root = contract["root"]
+    plan_file = work / "approved-plan.json"
+    plan_file.write_text(json.dumps([r["plan"] for r in contract["rows"]], indent=2) + "\n")
+    generated = work / "canonical-v1-optimizer"
+    script = root / "world_generation/tools/optimize_v1_lods_blender.py"
+    subprocess.run([
+        bpy.app.binary_path, "-b", "--factory-startup", "--threads", "2",
+        "--python-exit-code", "2", "--python", str(script), "--",
+        "--plan", str(plan_file), "--root", str(root), "--out", str(generated),
+    ], check=True)
+    # Recreate the exact existing geometry-root contract. These temporary
+    # baseline files are checked against pinned V1 hashes and not published.
+    approved = work / "approved-geometry-root"
+    for row in contract["rows"]:
+        source = generated / row["manifest"]["pack_rel_path"]
+        dest = approved / row["overlay"]["derivative_path"]
+        verify_file(source, row["overlay"]["derivative_sha256"], row["overlay"]["bytes"])
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, dest)
+    return approved
 
 
-def decimate_to_budget(bpy_mod: Any, obj: Any, max_tris: int) -> int:
-    current = count_tris(obj)
-    if current <= max_tris:
-        return current
-    ratio = max(0.05, min(0.99, (max_tris - 2) / float(max(current, 1))))
-    bpy_mod.ops.object.select_all(action="DESELECT")
-    obj.select_set(True)
-    bpy_mod.context.view_layer.objects.active = obj
-    mod = obj.modifiers.new(name="AG_R2_Decimate", type="DECIMATE")
-    mod.decimate_type = "COLLAPSE"
-    mod.ratio = ratio
-    mod.use_collapse_triangulate = True
-    bpy_mod.ops.object.modifier_apply(modifier=mod.name)
-    return count_tris(obj)
-
-
-def process_pack(bpy_mod: Any, pack: dict[str, Any], repo_root: Path, out_dir: Path) -> dict[str, Any]:
-    src = (repo_root / pack["pack_rel_path"]).resolve()
-    actual_sha = sha256_file(src)
-    if actual_sha != pack["source_sha256"]:
-        raise RuntimeError(
-            f"SHA-256 mismatch for {src}: expected {pack['source_sha256']}, got {actual_sha}"
-        )
-
-    bpy_mod.ops.wm.read_factory_settings(use_empty=True)
-    bpy_mod.ops.import_scene.gltf(filepath=str(src))
-
-    results = []
-    for target in pack["targets"]:
-        src_name = target["source_mesh"]
-        dst_name = target["target_mesh"]
-        max_tris = int(target["max_r2_triangles"])
-
-        if target["action"] == "decimate_r2" and dst_name in bpy_mod.data.objects:
-            r2_obj = bpy_mod.data.objects[dst_name]
+def future_pack(row, approved: Path, output: Path):
+    original, prior = GLB(row["source"]), GLB(approved)
+    verify_prefix(original, prior, row["active_ids"])
+    future_ids = set(row["targets"]) - row["active_ids"]
+    result = GLB(approved)
+    for aid in sorted(future_ids):
+        source_id = result.mesh_node_id(aid + "_R1")
+        require(source_id is not None and result.mesh_node_id(aid + "_R2") is None,
+                f"Future role no longer genuinely missing: {aid}")
+        q = result.quality(source_id)
+        # Already-under-cap, healthy source geometry must not be unnecessarily
+        # decimated. Duplicate its primitive references only, retaining the
+        # byte-identical original positions, UVs, indices and material.
+        if q["triangles"] <= MAX_R2 and q["degenerate"] == q["bad_skin_vertices"] == q["bad_uv_accessors"] == 0:
+            result.append_lod_node(source_id, aid + "_R2", copy.deepcopy(result.mesh_primitives(source_id)))
+            mode = "exact_R1_geometry_copy"
         else:
-            src_obj = bpy_mod.data.objects.get(src_name)
-            if src_obj is None:
-                results.append({"id": target["id"], "status": "missing_source_mesh", "source_mesh": src_name})
-                continue
-            r2_obj = src_obj.copy()
-            r2_obj.data = src_obj.data.copy()
-            r2_obj.name = dst_name
-            r2_obj.data.name = dst_name
-            bpy_mod.context.collection.objects.link(r2_obj)
-
-        before = count_tris(r2_obj)
-        after = decimate_to_budget(bpy_mod, r2_obj, max_tris)
-        # Preserve exact transform/pivot and verify budget
-        results.append({
-            "id": target["id"],
-            "status": "ok" if after <= max_tris else "over_budget",
-            "before_triangles": before,
-            "after_triangles": after,
-            "budget": max_tris,
-        })
-
-    out_dir.mkdir(parents=True, exist_ok=True)
-    dst_glb = out_dir / pack["output_filename"]
-    if dst_glb.resolve() == src.resolve():
-        raise RuntimeError("Refusing to overwrite source GLB")
-
-    bpy_mod.ops.export_scene.gltf(
-        filepath=str(dst_glb),
-        export_format="GLB",
-        export_texcoords=True,
-        export_normals=True,
-        export_materials="EXPORT",
-        export_yup=True,
-    )
-    return {
-        "pack_rel_path": pack["pack_rel_path"],
-        "source_sha256": actual_sha,
-        "output_glb": str(dst_glb),
-        "output_bytes": dst_glb.stat().st_size,
-        "output_sha256": sha256_file(dst_glb),
-        "targets": results,
-    }
+            report = prepare_one(result, aid, MAX_R2)
+            require(report["status"] == "generated", f"Unexpected canonical reduction result: {aid}")
+            mode = "canonical_Blender_decimation"
+        print("AG_A09_FUTURE_R2", aid, mode, result.quality(result.mesh_node_id(aid + "_R2"))["triangles"], flush=True)
+    result.save(output)
+    return verify_pack(row, approved, output)
 
 
-def main() -> int:
-    import bpy  # type: ignore[import-not-found]
+def publish_verified(temp: Path, out: Path, receipt: dict):
+    # Never replace a changed user output; all cohort members are checked before
+    # publication. Existing identically verified files are reusable.
+    paths = [p["future_output_filename"] for p in receipt["packs"]] + ["vehicle_r2_generation_receipt.json"]
+    out.mkdir(parents=True, exist_ok=True)
+    for name in paths:
+        dest = out / name
+        require(dest.resolve().is_relative_to(out.resolve()), "Cohort output escaped destination")
+        if dest.exists():
+            require(dest.is_file() and sha(dest) == sha(temp / name), f"Existing cohort output differs: {name}")
+    for name in paths:
+        dest = out / name
+        if not dest.exists():
+            with (temp / name).open("rb") as src, dest.open("xb") as target:
+                shutil.copyfileobj(src, target)
 
+
+def main():
+    require(tuple(bpy.app.version)[:3] == (4, 3, 2), f"Exact Blender {BLENDER_VERSION} required")
     args = parse_args()
-    manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
-    receipts = []
-    failures = 0
-    for pack in manifest["packs"]:
-        rec = process_pack(bpy, pack, args.repo_root.resolve(), args.out_dir.resolve())
-        receipts.append(rec)
-        failures += sum(1 for t in rec["targets"] if t["status"] != "ok")
-
-    receipt_path = args.out_dir.resolve() / "vehicle_r2_generation_receipt.json"
-    receipt_path.write_text(
-        json.dumps({"schema": 1, "task_id": manifest["task_id"], "failures": failures, "packs": receipts}, indent=2)
-        + "\n",
-        encoding="utf-8",
-    )
-    print(f"AG-A09-BLENDER packs={len(receipts)} failures={failures} receipt={receipt_path}")
-    return 0 if failures == 0 else 2
+    root, out = args.repo_root.resolve(), args.out_dir.resolve()
+    # Generation never publishes into the project or source/archive paths.
+    require(not out.is_relative_to(root) and not root.is_relative_to(out), "Use an isolated output directory outside the source repository")
+    contract = read_contract(root, args.manifest.resolve())
+    with tempfile.TemporaryDirectory(prefix="originfall_ag_a09_") as tmp:
+        work = Path(tmp)
+        approved_root = args.approved_geometry_root.resolve() if args.approved_geometry_root else prepare_approved(contract, work)
+        output = work / "future-cohort"
+        output.mkdir()
+        packages = []
+        for row in contract["rows"]:
+            approved = approved_path(approved_root, row)
+            target = output / row["manifest"]["output_filename"]
+            packages.append(future_pack(row, approved, target))
+        receipt = build_receipt(contract, packages)
+        text = json.dumps(receipt, indent=2, sort_keys=True) + "\n"
+        if args.check_expected:
+            expected = (root / RECEIPT_REL).read_text(encoding="utf-8")
+            require(text == expected, "Future cohort receipt drift; no outputs published")
+        (output / "vehicle_r2_generation_receipt.json").write_text(text, encoding="utf-8")
+        publish_verified(output, out, receipt)
+    print(f"AG_A09_COHORT_VERIFIED packs={len(packages)} approved_reused={receipt['approved_v1_roles_preserved']} "
+          f"future_generated={receipt['new_future_roles']} exact_copies={receipt['exact_under_cap_copies']} "
+          f"decimated={receipt['canonical_decimations']} failures=0 live_promotions=0", flush=True)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

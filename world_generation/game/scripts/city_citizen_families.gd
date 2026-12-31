@@ -624,8 +624,9 @@ func restore(raw:Variant,day:int,states:Dictionary,construction=null)->bool:
 				var record:Dictionary=construction.get_instance(site)
 				if record.is_empty() or int(record.created_day)>day:return false
 				var definition:Dictionary=construction.definition(str(record.definition_id))
-				if definition.get("role")!="shelter" or int(record.stage_index)<definition.stages.size():return false
-				available[site]=int(definition.capacity)
+				var beds:int=construction.housing_capacity_for_definition(str(record.definition_id)) if construction.has_method("housing_capacity_for_definition") else int(definition.get("capacity",0)) if definition.get("role")=="shelter" else 0
+				if beds<=0 or int(record.stage_index)<definition.stages.size():return false
+				available[site]=beds
 			if int(available[site])<=0:return false
 			available[site]-=1
 			verified[id]=site

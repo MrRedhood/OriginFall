@@ -377,6 +377,17 @@ func _recipe_details(r:Dictionary)->String:
 	var lines:Array[String]=[str(r.name),"Era: "+str(r.era),"Station: "+str(catalog.workstation(r.workstation).get("name",r.workstation)),"Technology: "+str(catalog.technology(r.tech).get("name",r.tech)),"Minimum %d game hours; %d person-hours; up to %d workers."%[int(r.min_hours),int(r.labor_hours),int(r.max_workers)],"Inputs (abstract game stock units):"]
 	var status:=RecipeReferenceStatus.describe(r,construction_catalog)
 	if not status.is_empty():lines.append(status)
+	var context:Dictionary=_context.call() if _context.is_valid() else {}
+	var chain:Dictionary=_supply.recipe_source_chain(str(r.id),construction_catalog,context) if _supply!=null else {}
+	if chain.get("executable")==true:
+		if chain.get("input_chain_witness")==true:lines.append("Executable recipe; abstract input acquisition chain witnessed.")
+		else:lines.append("Executable recipe, upstream acquisition route incomplete. Exact unresolved inputs: "+", ".join(chain.unresolved_input_ids)+".")
+	elif chain.get("executable")==false:
+		lines.append("Reference only: no executable construction route verified for this exact recipe.")
+		if chain.get("input_chain_witness")==false:lines.append("Exact unresolved input IDs: "+", ".join(chain.unresolved_input_ids)+".")
+	elif not chain.is_empty():
+		lines.append("Source-chain witness unknown; no compatible construction owner/world revision verified.")
+	if not chain.is_empty():lines.append(str(chain.source_chain_scope))
 	for id in r.inputs:lines.append("• %s × %d"%[catalog.resource(id).get("name",id),int(r.inputs[id])])
 	lines.append("Outputs:")
 	for id in r.outputs:lines.append("• %s × %d"%[catalog.resource(id).get("name",id),int(r.outputs[id])])
@@ -463,7 +474,10 @@ func _resource_details(id:String)->String:
 	if _asset_resource_picker.item_count>0:_asset_resource_picker.select(0)
 	_asset_resource_picker.visible=_asset_resource_picker.item_count>0;_asset_resource_button.visible=_asset_resource_picker.visible
 	_asset_link_row.visible=_asset_resource_picker.visible
-	lines.append("Gameplay: "+("Playable route (conditional)" if supply.get("playability")=="playable" else "Reference only"))
+	var gameplay:="Playable route (conditional)" if supply.get("playability")=="playable" else "Reference only"
+	if supply.get("playability")=="playable" and supply.get("source_chain_witness")==false:
+		gameplay+=" • upstream acquisition route incomplete"
+	lines.append("Gameplay: "+gameplay)
 	lines.append("Actual game source and availability")
 	for line in supply.get("lines",[]):lines.append(str(line))
 	return "\n\n".join(lines)

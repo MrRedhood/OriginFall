@@ -66,6 +66,7 @@ CORE = {
     'game/tests/verify_city_outdoor_lighting_session.gd': ('CITY_OUTDOOR_LIGHT_SESSION_QA ', 360),
     'game/tests/verify_v2_flora_revision10.gd': ('V2_FLORA10_QA ', 360),
     'game/tests/verify_city_playability.gd': ('CITY_PLAYABILITY_QA ', 360),
+    'game/tests/verify_ag_batch1_acceptance.gd': ('AG_BATCH1_ACCEPTANCE_QA checks=', 360),
     'game/tests/verify_finite_metal_import_session.gd': ('FINITE_METAL_IMPORT_SESSION_QA ', 500),
     'game/tests/verify_finite_metal_import_modern.gd': ('FINITE_METAL_IMPORT_MODERN_QA ', 500),
     'game/tests/verify_city_density_redevelopment.gd': ('CITY_DENSITY_REDEVELOPMENT_QA ', 360),

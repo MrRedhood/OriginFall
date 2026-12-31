@@ -228,7 +228,8 @@ func restore(raw:Variant,survival_day:int,first:int,people:Dictionary,states:Dic
 			if r.location_kind=="shelter":
 				var d:Dictionary=_construction.definition(str(location.definition_id))
 				housing_counts[r.location_id]=int(housing_counts.get(r.location_id,0))+1
-				if d.get("role")!="shelter" or int(housing_counts[r.location_id])>int(d.capacity) or _world.distance_m(float(_camp.point[0]),float(_camp.point[1]),lat,lon)>2000.01:return false
+				var beds:int=_construction.housing_capacity_for_definition(str(location.definition_id)) if _construction.has_method("housing_capacity_for_definition") else int(d.get("capacity",0)) if d.get("role")=="shelter" else 0
+				if beds<=0 or int(housing_counts[r.location_id])>beds or _world.distance_m(float(_camp.point[0]),float(_camp.point[1]),lat,lon)>2000.01:return false
 				if day==survival_day and int(states[id].death_day)<0 and not bool(states[id].sheltered):return false
 		if not r.service_id.is_empty():
 			if r.location_kind=="transit" or not _built_by(r.service_id,day,production,proofs):return false

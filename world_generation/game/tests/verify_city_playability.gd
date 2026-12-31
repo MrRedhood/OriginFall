@@ -68,9 +68,14 @@ func run()->void:
 		if id.get_slice("-",0) not in ["BLD","PBL","INF","LGT","WTR","HUT"]:continue
 		if not buildings.has(id):buildings[id]={"status":"reference_only","definition":false,"effects":[]}
 	var supply:=Supply.new(catalog)
+	var source_context:Dictionary={"flora_revision":Binding.LATEST_REVISION,"city_v2":true}
+	var runtime_witnesses:Dictionary={}
+	var production_before:Dictionary=session.production.snapshot()
+	var construction_before:Dictionary=owner.snapshot()
 	for id in catalog.resource_ids():
 		var direct:Array=supply.source_routes(id,Binding.LATEST_REVISION,true)
-		var desc:=supply.describe(id,owner,null,{"flora_revision":Binding.LATEST_REVISION,"city_v2":true})
+		var desc:=supply.describe(id,owner,null,source_context)
+		runtime_witnesses[id]=desc.get("source_chain_witness")
 		var route_kinds:Array=[]
 		var imports:Array=[]
 		for route in direct:
@@ -125,6 +130,38 @@ func run()->void:
 				if not available.has(output):available[output]=true;changed=true
 	for id in resources:resources[id]["source_chain_witness"]=available.has(id)
 	for q in catalog.list_recipes():recipes[q.id]["input_chain_witness"]=q.inputs.keys().all(func(input):return available.has(input))
+	# Independent compiler fixed point remains unchanged. Compare every
+	# runtime resource and every recipe against it (including references).
+	var gap_resource:=""
+	var gap_recipe:=""
+	var resource_gaps:=0
+	var recipe_gaps:=0
+	for id in resources:
+		ck(runtime_witnesses[id] is bool and runtime_witnesses[id]==resources[id].source_chain_witness,"Runtime source-chain matches compiler "+id)
+		if resources[id].status=="playable" and not available.has(id):
+			if gap_resource.is_empty():gap_resource=id
+			resource_gaps+=1
+	for q in catalog.list_recipes():
+		var result:=supply.recipe_source_chain(q.id,owner,source_context)
+		var expected_missing:Array=q.inputs.keys().filter(func(input):return not available.has(input));expected_missing.sort()
+		ck(result.input_chain_witness==recipes[q.id].input_chain_witness and result.executable==(recipes[q.id].status=="playable") and result.unresolved_input_ids==expected_missing,"Runtime recipe and exact unresolved IDs match compiler "+q.id)
+		if result.executable and not result.input_chain_witness:
+			if gap_recipe.is_empty():gap_recipe=q.id
+			recipe_gaps+=1
+	ck(resources.size()==2583 and recipes.size()==855 and resource_gaps==234 and recipe_gaps==325,"Exact reconciled current supplier-input gaps (not ordinary construction gaps)")
+	ck(supply._witness_rebuilds==1,"All guide inspections reuse one immutable owner/catalog/revision witness")
+	ck(session.production.snapshot()==production_before and owner.snapshot()==construction_before,"All source-chain inspections are read-only across the actual owners")
+	ck(supply.describe(gap_resource,null,null,source_context).source_chain_witness==null and supply.recipe_source_chain(gap_recipe,null,source_context).input_chain_witness==null,"Missing owner returns unknown, never reuses a positive/negative stale witness")
+	ck(supply.recipe_source_chain("not_a_real_recipe",owner,source_context).is_empty(),"Unknown recipe not classified")
+	var old_context:Dictionary={"flora_revision":Binding.LATEST_REVISION-1,"city_v2":true}
+	var old_key:=supply._witness_key
+	ck(supply.describe(gap_resource,owner,null,old_context).source_chain_witness is bool and supply._witness_rebuilds==2 and supply._witness_key!=old_key,"Generation change invalidates compact witness")
+	ck(supply.describe(gap_resource,owner,null,source_context).source_chain_witness==false and supply._witness_rebuilds==3 and supply._witness_key==old_key,"Restored immutable world scope recomputes exact witness")
+	var other:=Session.new()
+	ck(other.configure(world,catalog) and other.construction!=owner,"Alternate actual construction owner")
+	ck(supply.describe(gap_resource,other.construction,null,source_context).source_chain_witness==false and supply._witness_rebuilds==4,"New owner invalidates witness even with identical immutable catalog")
+	ck(supply.describe(gap_resource,owner,null,source_context).source_chain_witness==false and supply._witness_rebuilds==5,"Old owner rebound exactly")
+	other=null
 	# The new finished stock witness is derived only through the real
 	# commissioned building's manual recipes and its Industrial branch.
 	for rid in ["civilian_yard_steel_stock","civilian_yard_steel_beam","civilian_yard_steel_rebar"]:
@@ -179,7 +216,14 @@ func run()->void:
 		research[id]={"status":n.playability,"playable_buildings":build_count,"reference_buildings":n.buildings.size()-build_count,"playable_recipes":recipe_count,"reference_recipes":n.recipes.size()-recipe_count,"reason":n.playability_reason}
 	for id in catalog.technology_ids():
 		techs[id]={"status":"playable" if needed.has(id) or id in Session.TECHS else "reference_only"}
-	ck(definitions.filter(func(d):return d.role=="exterior").size()==1507 and blocked_count==1475 and actual_count==2364 and buildings["PBL-000111"].status=="playable" and buildings["PBL-000161"].effects==["civic_information"] and buildings["PBL-000148"].effects==["finite_player_material_trade"] and buildings["BLD-000030"].effects==["owned_storage","local_cargo_transfer","finite_player_material_trade"] and buildings["BLD-000761"].effects==["owned_storage","local_cargo_transfer","finite_player_material_trade"] and buildings["BLD-930003"].status=="playable" and buildings["BLD-930004"].status=="playable" and buildings["BLD-000141"].status=="reference_only" and buildings["PBL-000177"].status=="reference_only" and buildings["BLD-000026"].status=="playable" and buildings["BLD-930001"].status=="playable" and buildings["BLD-930002"].status=="playable" and buildings["PBL-000075"].status=="reference_only","Exact original exterior definitions retained; verified paid yard, existing root cellar, notice board and two wastewater endpoints gain only exact effects")
+	ck(definitions.filter(func(d):return d.role=="exterior").size()==1507 and blocked_count==1473 and actual_count==2364 and buildings["PBL-000111"].status=="playable" and buildings["PBL-000161"].effects==["civic_information"] and buildings["PBL-000148"].effects==["finite_player_material_trade"] and buildings["BLD-000030"].effects==["owned_storage","local_cargo_transfer","finite_player_material_trade"] and buildings["BLD-000761"].effects==["owned_storage","local_cargo_transfer","finite_player_material_trade"] and buildings["BLD-930003"].status=="playable" and buildings["BLD-930004"].status=="playable" and buildings["BLD-000141"].status=="reference_only" and buildings["PBL-000177"].status=="reference_only" and buildings["BLD-000026"].status=="playable" and buildings["BLD-930001"].status=="playable" and buildings["BLD-930002"].status=="playable" and buildings["PBL-000075"].status=="reference_only","Exact original exterior definitions retained; verified paid yard, existing root cellar, notice board and two wastewater endpoints gain only exact effects")
+	ck(buildings["BLD-000046"].effects==["housing"] and buildings["BLD-000028"].effects==["owned_storage"],"Exact AG batch1 accepted housing and preserved-food custody, no new farm or salting effect")
+	for id in ["BLD-000046","BLD-000028"]:
+		ck(buildings[id].unwitnessed_material_routes.is_empty() and owner.definition(id).role=="exterior","Exact paid historical definition with witnessed stage materials "+id)
+	for resource in ["smoked_meat","dried_fruit","camp_dried_wild_forage"]:
+		ck(resources[resource].source_chain_witness,"Accepted preserved-food store stock has an actual source chain "+resource)
+	for id in ["BLD-000044","BLD-000033","BLD-000029","BLD-000051","BLD-000052","BLD-000053","BLD-000054","BLD-000055","BLD-000056","BLD-000551","BLD-000552","BLD-000553","BLD-000554","BLD-000555","BLD-000556","BLD-000557","BLD-000558","BLD-000559","BLD-000560","BLD-000734","BLD-000735","BLD-000736","BLD-000737","BLD-000739","BLD-000740","BLD-000752","BLD-000753","BLD-000754","BLD-000755","BLD-000757","BLD-000758","BLD-000759","BLD-000760","BLD-000782","BLD-000783","BLD-000784","BLD-000785","BLD-000787"]:
+		ck(buildings[id].status=="reference_only","Unproven AG proposal stays reference-only "+id)
 	for id in ["PBL-000179","PBL-000180"]:
 		ck(buildings[id].effects==["paid_wastewater_route"] and buildings[id].unwitnessed_material_routes.is_empty(),"Exact conditional live wastewater endpoint with complete material routes "+id)
 	ck(resources.size()==catalog.resource_count() and recipes.size()==catalog.list_recipes().size() and research.size()==session.research.nodes.size() and techs.size()==catalog.technology_ids().size(),"All catalog IDs classified exactly once")
@@ -234,6 +278,19 @@ func run()->void:
 		if link.kind=="asset":facility_ids.append(link.id)
 	ck("PBL-000104" in facility_ids and "PBL-000201" in facility_ids,"Milk guide links exact compatible pasture and cattle barn")
 	ck(session.production.snapshot()==stock_before,"Viewing animal product route grants no stock")
+	ck(guide.detail.text.contains("Abstract acquisition chain witnessed"),"Actual witnessed resource describes conditional abstract source chain")
+	ck(guide.open_resource_reference(gap_resource) and guide.detail.text.contains("upstream acquisition route incomplete") and guide.detail.text.contains("Available owned stock: 0"),"Actual resource UI distinguishes executable mechanism from missing source chain")
+	ck(guide.open_recipe_reference(gap_recipe) and guide.detail.text.contains("Executable recipe, upstream acquisition route incomplete"),"Actual recipe UI labels missing chain without reclassifying executable recipe")
+	var expected_missing:Array=supply.recipe_source_chain(gap_recipe,owner,source_context).unresolved_input_ids
+	ck(expected_missing.all(func(id):return guide.detail.text.contains(id)),"Actual recipe screen names every exact unresolved input ID")
+	ck(guide.open_recipe_reference("split_oak_log") and guide.detail.text.contains("Executable recipe; abstract input acquisition chain witnessed"),"Actual executable sourced recipe UI distinguishes full abstract chain")
+	ck(guide.open_recipe_reference(Power.REFERENCE_RECIPE_IDS[0]) and guide.detail.text.contains("Reference only: no executable construction route verified"),"Existing blocked recipe remains explicitly reference only")
+	for i in 10:guide.refresh_live_readiness()
+	ck(guide._supply._witness_rebuilds==1 and session.production.snapshot()==stock_before,"Mobile live refresh does not recompute immutable witness or grant stock")
+	# Actual owned stock remains valid regardless of source chain. This
+	# finite test-only credit occurs after the no-mutation assertion.
+	ck(session.production.credit_external(gap_resource,3,"fixture:owned-unwitnessed-stock"),"Explicit finite QA stock")
+	ck(guide.open_resource_reference(gap_resource) and guide.detail.text.contains("Available owned stock: 3") and guide.detail.text.contains("upstream acquisition route incomplete"),"Owning existing stock never fabricates an acquisition witness")
 	guide.queue_free()
 	var model=session.research
 	model.earned=100
