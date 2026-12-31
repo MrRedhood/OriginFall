@@ -2443,5 +2443,31 @@
   },
   "main_fast_forwarded": true,
   "all_required_workflows_success": true,
-  "corrected_final_gate": "passed"
+  "corrected_final_gate": "passed",
+  "post_promotion_main_confirmation": {
+    "source_commit": "07495641b0ed300a2bc020c1827d5327bc247da7",
+    "all_required_workflows_success": true,
+    "workflows": {
+      "coding_and_full": 52863545700,
+      "developer_android": 52863545662,
+      "v1_android": 52863545718,
+      "integrated_android": 52863545756,
+      "host_integration": 52863545738
+    },
+    "strict": {
+      "artifact_id": 18289334485,
+      "artifact_sha256": "f14c8a2d0d29003838ad428e6e3c3f68dd551137534fe885110071dc89a6b354",
+      "counts": {
+        "pass": 319
+      },
+      "source_label": "07495641b0ed300a2bc020c1827d5327bc247da7",
+      "input_file_count": 1096,
+      "input_manifest_sha256": "74048a4ef800efa5faa72ccc13adedabca9b8b5d8176c1c8a6b6417ca081ff3f",
+      "explicit_counter_suites": 253,
+      "explicit_check_count": 538944,
+      "missing_scripts": [],
+      "unclassified_scripts": []
+    },
+    "scope": "Independent fresh runs on main after non-force promotion, exact same runtime source as branch acceptance. No new physical device testing."
+  }
 }
