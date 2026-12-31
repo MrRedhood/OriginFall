@@ -9,6 +9,8 @@ const Art=preload("res://game/ui/colony_art.gd")
 const Plans=preload("res://game/scripts/city_exterior_plans.gd")
 const Yard=preload("res://game/scripts/city_winnowing_yard.gd")
 const Stores=preload("res://game/scripts/city_storage_catalog.gd")
+const Trade=preload("res://game/scripts/city_player_material_trade.gd")
+const Board=preload("res://game/scripts/city_public_notice_board.gd")
 var checks:=0
 var failures:=0
 
@@ -31,18 +33,18 @@ func run()->void:
 	check(presenter.bind(world,owner),"renderer binding")
 	var count:=0
 	for plan in owner.definitions():
-		check(Money.building_price(plan)>0 and plan.stages.any(func(stage):return not stage.materials.is_empty()),plan.id+" real costs")
+		check(plan.stages.any(func(stage):return not stage.materials.is_empty()) and plan.stages.all(func(stage):return int(stage.labor_hours)>0),plan.id+" real material and labor costs")
 		if not Plans.has(plan.id):continue
 		count+=1
 		var mesh:Mesh=presenter.preview_mesh(plan.id)
-		if plan.id in [Yard.ID,Stores.CELLAR]:
+		if plan.id in [Yard.ID,Stores.CELLAR,Trade.ID,Board.ID]:
 			# Exact activated plans now load their original authored meshes,
 			# rather than the legacy synchronous procedural exterior preview.
 			var deadline:=Time.get_ticks_msec()+15000
 			while mesh==null and Time.get_ticks_msec()<deadline:
 				await process_frame
 				mesh=presenter.preview_mesh(plan.id)
-			var expected:int=352 if plan.id==Yard.ID else int(Stores.CELLAR_TRIANGLES.R0)
+			var expected:int=352 if plan.id==Yard.ID else int(Stores.CELLAR_TRIANGLES.R0) if plan.id==Stores.CELLAR else int(Trade.TRIANGLES.R0) if plan.id==Trade.ID else int(Board.TRIANGLES.R0)
 			check(mesh!=null and mesh.get_faces().size()/3==expected,"Exact authored R0 preview, not legacy fallback "+str(plan.id))
 		check(mesh!=null,plan.id+" site model")
 		check(Art.v1_picture(plan.id)!=null,plan.id+" menu picture")
@@ -100,17 +102,18 @@ func run()->void:
 	check(int(surveyed.tile_count)==961 and surveyed.area_m2==961.0 and surveyed.width_m==31.0 and surveyed.depth_m==31.0,"Exact 31 × 31 snapped tile area in released site survey")
 	check(str(desk._review_card.current.survey_brief).contains("31×31 tiles") and str(desk._review_card.current.survey_water_note).contains("Freshwater estimate"),"Compact live resized pasture survey and original exact bill")
 	frame.free()
-	# Isolate the payment and staged construction path from vegetation and wages.
+	# Isolate staged construction compatibility from vegetation. This old
+	# direct test-only plan is intentionally not a playable menu item. The
+	# synthetic currency flag cannot grant stock, coins, or operation.
 	s.money=Money.new(world,owner)
 	s.money.stage_index=0
 	s.money.public_balance=0
 	owner.require_site_clearance(func(_a,_b,_c,_d,_e):return {"ok":true,"clear":true})
 	var cmd:={"api":1,"action":"place","definition_id":"LGT-000002","lat":geo[0],"lon":geo[1],"accept_conditional":true}
-	check(not s.command(cmd,0).ok and owner.list_instances().is_empty(),"insufficient money")
-	s.money.public_balance=100
+	check(owner.list_instances().is_empty() and s.money.public_balance==0,"No previous plan or player coins")
 	var result:Dictionary=s.command(cmd,0)
-	check(result.ok and s.money.public_balance==99,"pay once")
-	check(not s.command(cmd,0).ok and s.money.public_balance==99,"overlap costs nothing")
+	check(result.ok and result.get("origincoin_paid",-1)==0 and s.money.public_balance==0,"Plan accepts zero player coins and charges no fee")
+	check(not s.command(cmd,0).ok and s.money.public_balance==0,"Overlap rejected without any coins")
 	owner.advance_budget(1,100)
 	check(owner.get_instance(result.instance.id).stage_index==0,"cannot build without stock")
 	s.production._add({"cobble":3,"oak_branch":5,"common_reed_fiber":2})

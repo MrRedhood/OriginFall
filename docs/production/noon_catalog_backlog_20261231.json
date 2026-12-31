@@ -22,7 +22,7 @@
     }
   },
   "gap_plans": 47,
-  "manifest_sha256": "bf8407ccf8872e06de8f7a78aaca9f220f7ce14ba621facb7a2c4d0684fb1571",
+  "manifest_sha256": "c5e26c19a3ebf9752275a48fa77eefc9e4eabfac6514a58dc6d5e9d639f26929",
   "missing_material_counts": {
     "aluminum_ingot": 2,
     "cast_bronze": 3,

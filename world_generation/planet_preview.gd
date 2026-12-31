@@ -119,7 +119,7 @@ func _virtual_ready()->bool:
 		hud_layout.configure_city_journal(_city_journal_view,_city_journal_choice,_city_life_history_view)
 		if workshop.research!=null:
 			hud_layout.configure_city_research(_city_research_view,_city_research_buy)
-			hud_layout.configure_city_finance(_city_finance_view,_city_tax_rate,_city_retail_reserve)
+			hud_layout.configure_city_finance(_city_finance_view,_city_retail_reserve)
 			hud_layout.configure_city_workforce(_city_workforce_view,_city_staffing_view)
 			if not is_instance_valid(planning_panel):
 				planning_coverage_mesh=PlanningCoverageMesh.new();add_child(planning_coverage_mesh)
@@ -130,6 +130,7 @@ func _virtual_ready()->bool:
 				planning_panel.configure(func():return workshop,_planning_point,_planning_dispatch)
 				planning_panel.quote_changed.connect(_show_blueprint_quote)
 				planning_panel.coverage_changed.connect(_show_planning_coverage)
+				planning_panel.maintenance_site_requested.connect(_open_planned_maintenance_site)
 				planning_panel.visibility_changed.connect(_refresh_virtual_benchmark_visibility)
 				ui_root.resized.connect(_layout_planning_panel)
 				_layout_planning_panel()
@@ -626,7 +627,7 @@ func _ready()->void:
 		return {"speed":living.game_speed,"day":completed_day,"message":living.message,"calendar_target":living.calendar_target,"calendar_pending":living.calendar_target>completed_day})
 	hud_layout.configure_observation(_frame_observation_snapshot)
 	hud_layout.configure_region_status(_visible_region_status)
-	hud_layout.configure_needs(_settlement_needs_view,_open_needs_target,_city_clothing_distribution,_city_preventive_wash_priority)
+	hud_layout.configure_needs(_settlement_needs_view,_open_needs_target,_city_clothing_distribution,_city_preventive_wash_priority,_city_vulnerable_ration_priority)
 	hud_layout.configure_economy(_economy_view,_open_economy_target)
 	hud_layout.configure_stocks(func():
 		var values:Dictionary={}
@@ -1857,6 +1858,7 @@ func _setup_workshop()->void:
 	construction_panel.bind_route_planner(_route_strip_quote)
 	construction_panel.bind_density_redevelopment(_density_redevelopment_quote)
 	construction_panel.bind_livestock_keeper_options(workshop.livestock_keeper_options)
+	construction_panel.bind_livestock_supply_check(workshop.livestock_supply_check)
 	construction_panel.bind_notice_board(_public_notice_board_view)
 	construction_panel.bind_material_trade(_material_trade_view,_material_trade_quote)
 	if recipe_book!=null:recipe_book.bind_workshop(workshop.construction,workshop.production,_workshop_context)
@@ -1876,6 +1878,7 @@ func _settlement_needs_view()->Dictionary:
 		_needs_cache=owner.settlement_needs_snapshot()
 		_needs_cache["quotas"]=workshop.quota_view()
 		if workshop.survival!=null:_needs_cache["thermal_clothing"]=workshop.survival.thermal_clothing_view()
+		if workshop.survival!=null:_needs_cache["vulnerable_rations"]=workshop.survival.vulnerable_ration_view()
 		if workshop.hygiene!=null and workshop.survival!=null:_needs_cache["preventive_wash"]=workshop.hygiene.preventive_view(workshop.survival,workshop.current_techs(),workshop.current_era())
 		_needs_cache["owner_key"]=owner_key;_needs_cache_key=key
 	return _needs_cache
@@ -2119,7 +2122,8 @@ func _city_journal_tick()->void:
 	if is_instance_valid(planning_coverage_mesh) and planning_coverage_mesh.visible and planning_coverage_mesh.report_day!=d:planning_coverage_mesh.clear()
 	var ms:=Time.get_ticks_msec()
 	if city_journal.last_day!=d:
-		var prior_day:int=city_journal.last_day
+		city_journal.begin_owner_catchup()
+		var prior_day:int=city_journal.visible_prior(city_journal.last_day,d)
 		if workshop.survival!=null:
 			for event in workshop.survival.report_since(prior_day):
 				var caption:String=str(event.text)
@@ -2127,14 +2131,7 @@ func _city_journal_tick()->void:
 					var profession:String=workshop.careers.last_profession(str(event.entity_id)) if workshop.careers!=null else workshop.safety.last_profession(str(event.entity_id))
 					if not profession.is_empty():caption="%s (last duty: %s) died: %s."%[event.name,profession,event.cause]
 				city_journal.record(int(event.day),caption,"event")
-			if workshop.survival.has_method("monthly_birth_counts") and prior_day>=0:
-				var birth_counts:Dictionary=workshop.survival.monthly_birth_counts()
-				var death_counts:Dictionary=workshop.survival.monthly_death_counts()
-				for completed_day in range(prior_day+1,d+1):
-					var previous:=CivilCalendar.date(completed_day-1);var arrived:=CivilCalendar.date(completed_day)
-					if arrived.month!=previous.month:
-						var key:="%d-%02d"%[int(previous.year),int(previous.month)+1]
-						city_journal.record(completed_day,"%s, Year %d population report: %d children born, %d citizens died."%[previous.name,previous.year,int(birth_counts.get(key,0)),int(death_counts.get(key,0))],"calendar")
+			city_journal.observe_population_months(prior_day,d,workshop.survival)
 			if workshop.extinct():
 				city_journal.record(d,"Settlement ended: no living citizens remain.","event");living.game_speed=0.0
 		if workshop.safety!=null:
@@ -2148,7 +2145,7 @@ func _city_journal_tick()->void:
 		if workshop.haul!=null:
 			var assignments:Array=workshop.haul.daily_assignments(d)
 			if not assignments.is_empty():city_journal.record(d,"%d named workers completed real carrier assembly or travel work."%assignments.size(),"result")
-			for completed_day in range(maxi(0,prior_day+1),mini(d,prior_day+366)+1):
+			for completed_day in workshop.haul.regional_report_days(prior_day,d):
 				for cargo in workshop.haul.regional_report(completed_day):
 					var resource:String=workshop.catalog.resource_name(str(cargo.resource))
 					var destination:String=str(cargo.destination) if cargo.status=="delivered" else str(cargo.source)
@@ -2204,6 +2201,7 @@ func _city_journal_tick()->void:
 		var climate:Dictionary=world.sample(point[0],point[1],180+d).get("climate",{})
 		var hazard:="Storm" if climate.get("storm",false) else "Drought" if climate.get("drought",false) else "Freezing conditions" if climate.get("freeze",false) else ""
 		city_journal.observe_calendar(d,workshop.living_population(),hazard)
+		city_journal.end_owner_catchup()
 	elif ms-_journal_poll_ms<500:return
 	_journal_poll_ms=ms
 	if workshop.money!=null and workshop.survival!=null:
@@ -2350,6 +2348,12 @@ func _city_clothing_distribution(enabled:bool)->Dictionary:
 	if result.get("ok",false):_needs_cache_key=[]
 	return result
 
+func _city_vulnerable_ration_priority(enabled:bool)->Dictionary:
+	if not _economy_settled():return {"ok":false,"reason":"Wait for completed simulation work"}
+	var result:Dictionary=_workshop_command({"api":1,"action":"set_vulnerable_ration_priority","enabled":enabled})
+	if result.get("ok",false):_needs_cache_key=[]
+	return result
+
 func _city_preventive_wash_priority(enabled:bool)->Dictionary:
 	if not _economy_settled():return {"ok":false,"reason":"Wait for completed simulation work"}
 	var result:Dictionary=_workshop_command({"api":1,"action":"set_preventive_wash_priority","enabled":enabled})
@@ -2412,6 +2416,13 @@ func _planning_point()->Array:
 	var ctx:=_workshop_context()
 	if not ctx.has("lat") or not ctx.has("lon"):return []
 	return [float(ctx.lat),float(ctx.lon)]
+
+func _open_planned_maintenance_site(id:String)->void:
+	if not is_instance_valid(planning_panel) or not planning_panel.visible or not is_instance_valid(construction_panel) or workshop==null or not workshop.ready or map_open or not _economy_settled():return
+	# Uses the same existing Projects selection and repair review as other
+	# navigation entry points. No repair action, escrow or crew mutation.
+	if construction_panel.focus_queue_item("project",id):
+		planning_panel.close_panel();construction_panel.show()
 
 func _planning_dispatch(raw:Dictionary,requested_day:int)->Dictionary:
 	if requested_day!=_current_game_day() or not _economy_settled() or map_open or camp_picker!=null:
@@ -2695,6 +2706,7 @@ func _process_workshop()->void:
 				construction_panel.bind_route_planner(_route_strip_quote)
 				construction_panel.bind_density_redevelopment(_density_redevelopment_quote)
 				construction_panel.bind_livestock_keeper_options(workshop.livestock_keeper_options)
+				construction_panel.bind_livestock_supply_check(workshop.livestock_supply_check)
 				recipe_book.bind_workshop(workshop.construction,workshop.production,_workshop_context)
 				workshop_dirty=true
 				var view:Dictionary=restored.get("view",{})

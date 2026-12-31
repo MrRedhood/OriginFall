@@ -175,7 +175,7 @@ func found_camp(lat:float,lon:float)->bool:
 		careers=Careers.new(world,construction)
 		money=CityMoney.new(world,construction)
 		if not money.initialize(survival):return false
-		player_trade=MaterialTrade.new(world,production,construction,money)
+		player_trade=MaterialTrade.new(world,production,construction,money,haul)
 	_refresh_age()
 	return true
 
@@ -457,6 +457,14 @@ func livestock_keeper_options(pen:String)->Dictionary:
 		var person:Dictionary=survival.resident_profile(id)
 		actual.append(str(person.get("display_name",id)))
 	return {"options":options,"preferred":preferred,"preferred_name":preferred_name,"actual":actual}
+
+# Explicit one-pen planning request; no daily scheduling, stock debit or
+# second workforce allocation. Current willing candidates are not promised.
+func livestock_supply_check(pen:String)->Dictionary:
+	var day:int=construction.current_day()
+	if survival==null or not synchronized(day) or gathering==null or gathering.ecology==null or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for the completed settlement day."}
+	var life=gathering.ecology
+	return life.husbandry.supply_check(construction.get_instance(pen),life,construction,production,current_era(),day,_idle_searchers(day+1,[]).slice(0,life.husbandry.MAX_KEEPERS))
 
 func _base_synchronized(day:int)->bool:
 	return ready and construction.current_day()==day and not construction.pending_work() and not production.is_tick_pending() and (loose==null or (loose.clock==day and not loose.pending)) and water_service!=null and water_service.clock==day and not water_service.pending and (raw_tanks==null or raw_tanks.synchronized(day)) and (cultivation==null or cultivation.synchronized(day)) and (farms==null or farms.synchronized(day))
@@ -1424,6 +1432,9 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 		return result
 	if raw.get("action")=="set_origincoin_tax":
 		return {"ok":false,"reason":"Taxation is retired. OriginCoin is earned by selling actual traded goods."}
+	if raw.get("action")=="set_vulnerable_ration_priority":
+		if raw.size()!=3 or not raw.get("enabled") is bool or survival==null or not Tiles.enabled(world) or not survival.set_vulnerable_ration_priority(raw.enabled,expected_day):return {"ok":false,"reason":"Choose a valid vulnerable ration priority at a completed city day."}
+		return {"ok":true,"reason":"Vulnerable ration priority "+("enabled" if raw.enabled else "disabled")+". Greater existing deprivation still comes first; equal need receives optional vulnerable-group priority only in shortages."}
 	if raw.get("action")=="set_preventive_wash_priority":
 		if raw.size()!=3 or not raw.get("enabled") is bool or hygiene==null or not Tiles.enabled(world) or not hygiene.set_preventive_priority(raw.enabled,expected_day):return {"ok":false,"reason":"Choose a valid preventive wash priority at a completed city day."}
 		return {"ok":true,"reason":"Preventive wash priority "+("enabled" if raw.enabled else "disabled")+". Future voluntary paid washes prioritize actual sanitation exposure, not medical treatment."}
@@ -2303,7 +2314,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 	var next_trade=null
 	if next_money!=null:
 		if data.has("player_material_trade") and not data.player_material_trade is Dictionary:return {}
-		next_trade=MaterialTrade.new(world,next_stock,next_construction,next_money)
+		next_trade=MaterialTrade.new(world,next_stock,next_construction,next_money,next_haul)
 		if not next_trade.restore(data.get("player_material_trade",{}),next_construction.current_day(),data.production):return {}
 	elif data.has("player_material_trade"):return {}
 	if next_haul!=null and not next_haul.regional_policy_money_valid(next_money):return {}

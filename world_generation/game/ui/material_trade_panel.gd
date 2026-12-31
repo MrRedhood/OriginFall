@@ -20,7 +20,7 @@ var _syncing:=false
 
 func _ready()->void:
 	name="MaterialTradeDesk"
-	var heading:=Label.new();heading.text="Materials trade · OriginCoin";add_child(heading)
+	var heading:=Label.new();heading.text="Goods trade · OriginCoin";add_child(heading)
 	_info=Label.new();_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;add_child(_info)
 	_direction=OptionButton.new();_direction.name="MaterialTradeDirection";_direction.fit_to_longest_item=false;_direction.custom_minimum_size.y=48;_direction.add_item("Sell to merchant");_direction.add_item("Buy from merchant");add_child(_direction)
 	_resource=OptionButton.new();_resource.name="MaterialTradeResource";_resource.fit_to_longest_item=false;_resource.custom_minimum_size.y=48;add_child(_resource)
@@ -58,7 +58,7 @@ func refresh(site:String)->void:
 		_resource.clear();var at:=0
 		for i in _goods.size():
 			var r:Dictionary=_goods[i]
-			_resource.add_item("%s · you %d / merchant %d"%[r.name,r.owned,r.merchant]);_resource.set_item_metadata(i,str(r.id))
+			_resource.add_item("%s · you %d / merchant %d"%[r.name,r.owned,r.merchant]+(" · food" if r.get("food",false) else "")+(" · sale lots "+str(r.arrival_sale_units) if r.has("arrival_sale_units") else ""));_resource.set_item_metadata(i,str(r.id))
 			if str(r.id)==selected:at=i
 		if not _goods.is_empty():_resource.select(at)
 		_syncing=false;_forget_quote()
@@ -78,9 +78,13 @@ func _read_quote()->void:
 	if not answer.get("ok",false):_quote_label.text=str(answer.get("reason","Trade unavailable."));return
 	_quote=answer.duplicate(true)
 	_quote_label.text="%s %d × %s · %d each = %d OriginCoin. Confirm to transfer exact owned units."%["Sell" if answer.kind=="sale" else "Buy",answer.units,str(_goods[_resource.selected].name),answer.unit_price,answer.amount]
+	if answer.has("arrival"):_quote_label.text+=" · Regional delivery "+str(answer.arrival)
+	if answer.has("warning"):_quote_label.text+="\n"+str(answer.warning)
 	confirm_button.disabled=false
 
 func _confirm()->void:
 	if confirm_button.disabled or _quote.is_empty() or not _dispatch.is_valid():return
 	var q:=_quote.duplicate(true);_forget_quote()
-	_dispatch.call({"api":1,"action":"confirm_material_trade","instance_id":str(q.instance_id),"kind":str(q.kind),"resource":str(q.resource),"units":int(q.units),"amount":int(q.amount),"serial":int(q.serial),"day":int(q.day)})
+	var raw:Dictionary={"api":1,"action":"confirm_material_trade","instance_id":str(q.instance_id),"kind":str(q.kind),"resource":str(q.resource),"units":int(q.units),"amount":int(q.amount),"serial":int(q.serial),"day":int(q.day)}
+	if q.has("arrival"):raw["arrival"]=q.arrival
+	_dispatch.call(raw)

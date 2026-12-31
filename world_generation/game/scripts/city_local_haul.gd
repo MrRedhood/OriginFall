@@ -512,6 +512,22 @@ func _index_regional_completion(row:Dictionary)->void:
 	var ids:Array=_regional_completed_by_day.get(day,[])
 	ids.append(str(row.id));ids.sort();_regional_completed_by_day[day]=ids
 
+# Journal catch-up must not walk every elapsed day or silently stop at
+# day 366. The completed-day index is derived from validated owner jobs.
+# Normal one-day polling remains a single indexed lookup; larger gaps
+# enumerate only the bounded retained regional job dates.
+func regional_report_days(prior_day:int,through:int)->Array[int]:
+	var days:Array[int]=[]
+	if through<=prior_day:return days
+	if through-prior_day<=32:
+		for day in range(maxi(0,prior_day+1),through+1):
+			if _regional_completed_by_day.has(day):days.append(day)
+	else:
+		for day in _regional_completed_by_day:
+			if int(day)>prior_day and int(day)<=through:days.append(int(day))
+		days.sort()
+	return days
+
 func regional_report(day:int)->Array:
 	# Derived from persisted authoritative job history, no global job scan.
 	# Use the resolved day once at the journal boundary.

@@ -136,7 +136,7 @@ func run()->void:
 	var before_tax:Dictionary=w.money.snapshot()
 	ck(not scene._city_tax_rate(80).ok and not scene._workshop_command({"api":1,"action":"set_origincoin_tax","percent":80}).ok and w.money.tax_rate==0 and w.money.snapshot()==before_tax,"Current public UI and command reject income tax even after research, no mutation")
 	alert_hud._finance_button.pressed.emit();alert_hud._refresh_finance()
-	ck(alert_hud._finance_dialog.visible and not alert_hud._finance_tax.visible and not alert_hud._finance_tax.editable and not alert_hud._finance_apply.visible and alert_hud._finance_apply.disabled and alert_hud._finance_detail.text.contains("Player trade balance") and alert_hud._finance_detail.text.contains("No income taxes"),"Actual finance UI exposes trade and no active tax controls")
+	ck(alert_hud._finance_dialog.visible and alert_hud._finance_dialog.find_children("*","SpinBox",true,false).size()==1 and alert_hud._finance_dialog.find_children("*","SpinBox",true,false)[0]==alert_hud._finance_reserve_days and alert_hud._finance_detail.text.contains("Player trade balance") and alert_hud._finance_detail.text.contains("No income taxes"),"Actual finance UI exposes trade and no active tax controls")
 	scene._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST);await process_frame
 	ck(w.production.credit_external("hazelnut",2000,"test:tax-retirement:food") and w.production.credit_external("spring_water",2000,"test:tax-retirement:water"),"Finite test rations")
 	ck(scene._city_journal_view().reserve_alerts.is_empty(),"Actual owner revision clears both warnings immediately after replenishment")

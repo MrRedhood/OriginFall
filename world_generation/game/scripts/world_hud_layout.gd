@@ -140,13 +140,10 @@ var _workforce_detail:RichTextLabel
 var _workforce_role:="All"
 var _workforce_signature:=""
 var _finance_provider:Callable
-var _finance_dispatch:Callable
 var _finance_reserve_dispatch:Callable
 var _finance_button:Button
 var _finance_dialog:Control
 var _finance_detail:RichTextLabel
-var _finance_tax:SpinBox
-var _finance_apply:Button
 var _finance_reserve_days:SpinBox
 var _finance_reserve_apply:Button
 var _finance_feedback:Label
@@ -722,8 +719,8 @@ func _refresh_staffing_report(state:Dictionary)->void:
 			lines.append("%s, Year %d: %d births · %d deaths"%[str(row.name),int(row.year),int(row.births),int(row.deaths)])
 	_workforce_detail.text="\n".join(lines)
 
-func configure_city_finance(provider:Callable,dispatch:Callable,reserve_dispatch:Callable=Callable())->void:
-	_finance_provider=provider;_finance_dispatch=dispatch;_finance_reserve_dispatch=reserve_dispatch
+func configure_city_finance(provider:Callable,reserve_dispatch:Callable=Callable())->void:
+	_finance_provider=provider;_finance_reserve_dispatch=reserve_dispatch
 	_finance_button=Button.new();_finance_button.name="OriginCoinFinance";_finance_button.text="OriginCoin";_finance_button.tooltip_text="OriginCoin trade balance and offers"
 	_city_button(_finance_button,Art.icon("Finance"),false);_city_dock_row.add_child(_finance_button);_city_dock_row.move_child(_finance_button,mini(2,_city_dock_row.get_child_count()-1))
 	_finance_button.pressed.connect(_open_finance)
@@ -735,9 +732,6 @@ func configure_city_finance(provider:Callable,dispatch:Callable,reserve_dispatch
 	var title:Label=column.get_child(0);title.add_theme_color_override("font_color",CITY_INK)
 	_finance_detail=RichTextLabel.new();_finance_detail.scroll_active=true;_finance_detail.custom_minimum_size=Vector2(220,80);_finance_detail.size_flags_vertical=Control.SIZE_EXPAND_FILL;column.add_child(_finance_detail)
 	var controls:=HBoxContainer.new();column.add_child(controls)
-	var label:=Label.new();label.text="";controls.add_child(label);label.hide()
-	_finance_tax=SpinBox.new();_finance_tax.min_value=0;_finance_tax.max_value=100;_finance_tax.step=1;_finance_tax.custom_minimum_size=Vector2(100,42);controls.add_child(_finance_tax);_finance_tax.hide();_finance_tax.editable=false
-	_finance_apply=Button.new();_finance_apply.text="Apply";_finance_apply.custom_minimum_size=Vector2(74,42);controls.add_child(_finance_apply);_finance_apply.hide();_finance_apply.disabled=true
 	_close_control(_finance_dialog,controls)
 	if reserve_dispatch.is_valid():
 		var reserve_row:=HBoxContainer.new();column.add_child(reserve_row)
@@ -754,7 +748,7 @@ func configure_city_finance(provider:Callable,dispatch:Callable,reserve_dispatch
 func _open_finance()->void:
 	if not is_instance_valid(_finance_dialog):return
 	var state:Dictionary=_finance_provider.call() if _finance_provider.is_valid() else {}
-	_finance_tax.value=int(state.get("tax_rate",0));_finance_feedback.text=""
+	_finance_feedback.text=""
 	if is_instance_valid(_finance_reserve_days):_finance_reserve_days.value=int(state.get("retail_reserve",{}).get("days",1))
 	_popup(_finance_dialog,Vector2(560,330));_refresh_finance()
 
@@ -762,7 +756,6 @@ func _refresh_finance()->void:
 	if not is_instance_valid(_finance_dialog) or not _finance_dialog.visible or not _finance_provider.is_valid():return
 	var state:Dictionary=_finance_provider.call()
 	var active:bool=state.get("active",false)
-	_finance_tax.editable=false;_finance_apply.disabled=true
 	var retail:Dictionary=state.get("retail_reserve",{})
 	if is_instance_valid(_finance_reserve_days):
 		_finance_reserve_days.editable=active and bool(state.get("ready",false)) and not retail.is_empty()
@@ -771,7 +764,7 @@ func _refresh_finance()->void:
 		_finance_detail.text="Resource economy · currency not invented.\nBuildings and survival require actual materials. Research Cloth currency first, then metal coins, paper notes and digital OriginCoin in order."
 		return
 	_finance_detail.text="OriginCoin · %s\nPlayer trade balance: %d\nFinite merchant reserve: %d\nGoods sold: %d OC · Goods purchased: %d OC\nOriginCoin is earned through actual goods sales. No income taxes, construction fees or passive living charges. Building and internal cargo use owned goods and citizen labor."%[str(state.get("stage","")),int(state.get("public_balance",0)),int(state.get("treasury",0)),int(state.get("trade_sales_coin",0)),int(state.get("trade_purchases_coin",0))]
-	_finance_detail.text+="\nTrade: use a completed Materials Supply Yard or Classical Early Trade Warehouse in Stores. Select the site and review a buy or sell offer."
+	_finance_detail.text+="\nTrade: use a completed Materials Supply Yard or Classical Early Trade Warehouse in Stores, or a Footpath Transfer Terminal on a genuine regional delivery day. Select the site and review a buy or sell offer."
 	if int(state.get("private_total",0))>0:_finance_detail.text+="\nLegacy personal wallets retained: %d OC."%int(state.private_total)
 	if not retail.is_empty():
 		_finance_detail.text+="\nOptional retail protects %d game days of food (%d ration units); %d available, %d surplus. Only optional retail waits; survival rations can still be used."%[int(retail.days),int(retail.target),int(retail.available),int(retail.surplus)]
@@ -1062,13 +1055,13 @@ func _make_actions_dialog(caption:String,description:String,buttons:Array[Button
 	_close_control(dialog,box)
 	return dialog
 
-func configure_needs(provider:Callable,navigate:Callable,clothing_dispatch:Callable=Callable(),wash_dispatch:Callable=Callable())->void:
+func configure_needs(provider:Callable,navigate:Callable,clothing_dispatch:Callable=Callable(),wash_dispatch:Callable=Callable(),ration_dispatch:Callable=Callable())->void:
 	_needs_provider=provider;_needs_navigation=navigate
 	_needs_button=_new_button("Needs","Needs","needs","WorldHUDNeeds",_open_needs)
 	var view:=_new_modal("Settlement needs","WorldHUDNeedsDialog")
 	_needs_dialog=view.overlay
 	_needs_panel=NeedsPanel.new();view.column.add_child(_needs_panel)
-	_needs_panel.configure(_navigate_needs,clothing_dispatch,wash_dispatch)
+	_needs_panel.configure(_navigate_needs,clothing_dispatch,wash_dispatch,ration_dispatch)
 	_needs_actions=HBoxContainer.new();_needs_actions.add_theme_constant_override("separation",6);view.column.add_child(_needs_actions)
 	_close_control(_needs_dialog,_needs_actions)
 	_refresh_needs();_last_style_key=Vector3.ZERO;_queue_layout()

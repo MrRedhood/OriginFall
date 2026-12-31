@@ -38,6 +38,12 @@ var _visual_receipts:Dictionary={}
 var _visual_publication:=0
 var visual_reuses:=0
 var visual_applications:=0
+# Render-only prior camera signature. Exact equality is intentional: any
+# pan, zoom, content-tier change or new publication takes the full path.
+var _paused_view_center:=Vector2(INF,INF)
+var _paused_view_zoom:=-1.0
+var _paused_view_v1:=false
+var _paused_view_compact:=false
 var watched_by_chunk:Dictionary={}
 var watched_candidates:Dictionary={}
 var visual_stages:Dictionary={}
@@ -291,6 +297,8 @@ func _present(delta:float)->void:
 	var visual_center:=Vector2(float(focus_xy[0]),float(focus_xy[1]))
 	var v1_lod:bool=V1Roster.applies(world) and ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1"
 	var compact_lod:bool=v1_lod and world.virtual_contract()=="originfall.virtual_square.v2"
+	var stable_view:=visual_center==_paused_view_center and _virtual_view_zoom==_paused_view_zoom and v1_lod==_paused_view_v1 and compact_lod==_paused_view_compact
+	_paused_view_center=visual_center;_paused_view_zoom=_virtual_view_zoom;_paused_view_v1=v1_lod;_paused_view_compact=compact_lod
 	for actor in actor_snapshots:
 		desired[actor.id]=true
 		var next:Vector3=actor.render_position
@@ -303,13 +311,21 @@ func _present(delta:float)->void:
 		elif not display_tracks.has(actor.id):
 			display_tracks[actor.id]=RenderMotion.initial(displays[actor.id],bearing,last_published)
 		var track:Dictionary=display_tracks[actor.id]
+		var previous:Variant=_visual_receipts.get(actor.id)
+		# On an unchanged paused publication RenderMotion.step would set
+		# this same in_motion=false and return without moving or turning.
+		# Keep the presenter's actual wrapper/token/LOD admission validation,
+		# so eviction, camera transitions, resumed motion and new endpoints
+		# still use the original full interpolation/application path.
+		if stable_view and visual_paused and close_inspection_id.is_empty() and previous is Dictionary and previous.publication==_visual_publication and previous.paused and not previous.in_motion and track.target==next and track.position==previous.position and track.bearing==previous.bearing and not track.in_motion and displays[actor.id]==track.position and presenter.retains_normal_visual(actor.id,previous.want_near,previous.token):
+			visual_reuses+=1
+			continue
 		RenderMotion.step(track,next,bearing,last_published,delta,game_speed,Ecology.TICK_SECONDS,visual_paused,str(actor.action))
 		displays[actor.id]=track.position
 		var drawn:Vector3=displays[actor.id]
 		var heading:float=float(track.bearing)
 		var in_motion:bool=track.in_motion
 		if actor.id==close_inspection_id and Vector2(drawn.x,drawn.z).distance_to(close_inspection_focus)>CLOSE_INSPECTION_DISTANCE_M:presenter.set_close_inspection("")
-		var previous:Variant=_visual_receipts.get(actor.id)
 		var prior_detail:String=str(previous.get("detail","")) if previous is Dictionary else ""
 		var distance:=Vector2(drawn.x,drawn.z).distance_to(visual_center)
 		var detail:String=V1FaunaLOD.choose(v1_lod,_virtual_view_zoom,distance,prior_detail,compact_lod)

@@ -225,17 +225,22 @@ func commit_livestock_day(supplies:Dictionary,products:Dictionary)->bool:
 ## Typed exact player trade stock transaction. The external merchant
 ## owner has already validated its separate finite lot and coin transfer.
 ## Only the new in-flight row may unwind before the coordinator returns.
-func can_trade_material(kind:String,resource:String,units:int,serial:int,day:int,site:String)->bool:
+func can_trade_material(kind:String,resource:String,units:int,serial:int,day:int,site:String,arrival:String="")->bool:
 	if not _ready() or not _trade_inflight.is_empty() or kind not in ["sale","buy"] or units<1 or units>24 or serial<1 or serial>4096 or day<0 or day>40000000 or clock!=day*24 or not catalog.has_resource(resource):return false
 	var n:=site.trim_prefix("BUILD-")
 	if not site.begins_with("BUILD-") or n.length()!=8 or not n.is_valid_int() or int(n)<1 or site!="BUILD-%08d"%int(n):return false
-	var id:="trade:%s:%08d:%s"%[kind,serial,site]
-	if not _receipt_available(id) or not _receipt_identity_available("trade:%s:%08d:%s"%["buy" if kind=="sale" else "sale",serial,site]):return false
+	var suffix:=""
+	if not arrival.is_empty():
+		var job:=arrival.trim_prefix("HAUL-")
+		if not arrival.begins_with("HAUL-") or job.length()!=8 or not job.is_valid_int() or int(job)<1 or arrival!="HAUL-%08d"%int(job):return false
+		suffix=":"+arrival
+	var id:="trade:%s:%08d:%s"%[kind,serial,site]+suffix
+	if not _receipt_available(id) or not _receipt_identity_available("trade:%s:%08d:%s"%["buy" if kind=="sale" else "sale",serial,site]+suffix):return false
 	return available(resource)>=units if kind=="sale" else available(resource)<=MAX_STOCK-units
 
-func begin_trade_material(kind:String,resource:String,units:int,serial:int,day:int,site:String)->bool:
-	if not can_trade_material(kind,resource,units,serial,day,site):return false
-	var id:="trade:%s:%08d:%s"%[kind,serial,site];var req:Dictionary={};req[resource]=units
+func begin_trade_material(kind:String,resource:String,units:int,serial:int,day:int,site:String,arrival:String="")->bool:
+	if not can_trade_material(kind,resource,units,serial,day,site,arrival):return false
+	var id:="trade:%s:%08d:%s"%[kind,serial,site]+(":"+arrival if not arrival.is_empty() else "");var req:Dictionary={};req[resource]=units
 	if kind=="sale":
 		_subtract(req)
 		# Sold goods leave the player ledger. A settled consumed receipt

@@ -5,6 +5,7 @@ extends RefCounted
 ## Not a clinical model, not a crime simulator, and never a second stock ledger.
 const SCHEMA:=3
 const THERMAL_SCHEMA:=4
+const RATION_PRIORITY_SCHEMA:=5
 const Thermal=preload("res://game/scripts/city_thermal_service.gd")
 # Abstract game-health risk, not clinical diagnosis: untreated surface/rain
 # rations increase exposure; completed washing and protected-source rations
@@ -50,6 +51,7 @@ var ration_days:=0
 var total_food:=0
 var total_water:=0
 var last_summary:Dictionary={}
+var _vulnerable_rations:=false
 
 func _init(world,production,construction,camp)->void:
 	_world=world;_stock=production;_construction=construction;_camp=camp
@@ -336,15 +338,47 @@ func pregnancy_count()->int:return families.gestations.size()
 func expected_reservation_ids()->Dictionary:return _ration_ids.duplicate()
 func _receipt(day:int)->String:return "survival:%s:%d"%[str(_world.world_seed),day]
 
-func _order(ids:Array,field:String,day:int)->Array:
+# Exactly the existing age and gestation authority. No reproductive or
+# medical decisions are changed by the player's ration distribution policy.
+func _vulnerable(id:String,day:int)->bool:
+	var age:int=families.age_days(id,day)
+	return age<Families.ADULT_DAYS or age>=60*365 or families.gestations.has(id)
+
+func set_vulnerable_ration_priority(value:bool,day:int)->bool:
+	if day!=last_day or _construction.current_day()!=day or _construction.pending_work() or _stock.is_tick_pending() or _stock.clock!=day*24:return false
+	_vulnerable_rations=value;return true
+
+func vulnerable_ration_view()->Dictionary:
+	var children:=0;var pregnant:=0;var elderly:=0;var vulnerable:=0;var hunger:=0;var thirst:=0;var living:=0
+	for id in states:
+		var st:Dictionary=states[id]
+		if int(st.death_day)>=0:continue
+		living+=1
+		var age:int=families.age_days(str(id),last_day)
+		var child:bool=age<Families.ADULT_DAYS;var elder:bool=age>=60*365;var gestation:bool=families.gestations.has(id)
+		if child:children+=1
+		if elder:elderly+=1
+		if gestation:pregnant+=1
+		if child or elder or gestation:
+			vulnerable+=1
+			if int(st.hunger)>0:hunger+=1
+			if int(st.thirst)>0:thirst+=1
+	return {"enabled":_vulnerable_rations,"children":children,"pregnant":pregnant,"elderly":elderly,"vulnerable":vulnerable,"vulnerable_hunger":hunger,"vulnerable_thirst":thirst,"living":living}
+
+func _order(ids:Array,field:String,day:int,vulnerable_ties:bool=false)->Array:
 	var ordered:=ids.duplicate()
 	var ids_sorted:=_stable_ids()
 	# Rotate equal-priority residents rather than feeding fixed IDs first.
 	var pos:Dictionary={}
 	for i in ids_sorted.size():pos[ids_sorted[i]]=posmod(i-day,ids_sorted.size())
+	var priority:Dictionary={}
+	if vulnerable_ties:
+		for id in ids:
+			if _vulnerable(str(id),day):priority[id]=true
 	ordered.sort_custom(func(a,b):
 		var av:int=int(states[a][field]);var bv:int=int(states[b][field])
 		if av!=bv:return av>bv
+		if vulnerable_ties and priority.has(a)!=priority.has(b):return priority.has(a)
 		return int(pos[a])<int(pos[b]))
 	return ordered
 
@@ -356,7 +390,7 @@ func _allocate(ids:Array,food_ids:Array[String],field:String,day:int)->Dictionar
 		if n>0:requirements[resource]=n;fed+=n
 		if fed>=available:break
 	var people:Dictionary={}
-	var ordered:=_order(ids,field,day)
+	var ordered:=_order(ids,field,day,_vulnerable_rations and fed<available)
 	for i in fed:people[ordered[i]]=true
 	# Assign the exact consumed lots to the same ordered ration recipients.
 	# This introduces no stock, no alternate water ledger and no extra draw.
@@ -871,6 +905,7 @@ func snapshot()->Dictionary:
 	var result:Dictionary={"schema":SCHEMA,"families":families.snapshot(),"start_day":start_day,"last_day":last_day,"states":states.duplicate(true),"events":_events.duplicate(true),"ration_days":ration_days,"total_food":total_food,"total_water":total_water,"summary":last_summary.duplicate(true)}
 	var climate:Dictionary=thermal.snapshot()
 	if not climate.is_empty():result["schema"]=THERMAL_SCHEMA;result["thermal"]=climate
+	if _vulnerable_rations:result["schema"]=RATION_PRIORITY_SCHEMA;result["vulnerable_rations"]=true
 	return result
 
 static func _whole(value:Variant,minimum:int,maximum:int)->bool:
@@ -883,6 +918,8 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 	# historical ration/death record.
 	var candidate:=snapshot()
 	if raw==null or raw is Dictionary and raw.is_empty():
+		# No old save without survival records could authorize this policy.
+		if candidate.erase("vulnerable_rations"):candidate.schema=THERMAL_SCHEMA if candidate.has("thermal") else SCHEMA
 		candidate.start_day=completed_day;candidate.last_day=completed_day
 		candidate.families=Families.new(int(_world.world_seed),_camp,completed_day).snapshot()
 	elif raw is Dictionary:
@@ -890,7 +927,11 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 	else:return false
 	var legacy:bool=candidate.get("schema")==1
 	var crisis_legacy:bool=legacy or candidate.get("schema")==2
-	if candidate.size()!=(9 if legacy else (11 if candidate.get("schema")==THERMAL_SCHEMA else 10)) or not _whole(candidate.get("schema"),1,THERMAL_SCHEMA) or not _whole(candidate.get("last_day"),maxi(0,completed_day-1),completed_day) or not _whole(candidate.get("start_day"),0,int(candidate.last_day)):return false
+	var ration_priority:bool=candidate.get("schema")==RATION_PRIORITY_SCHEMA
+	var thermal_present:bool=candidate.get("schema")==THERMAL_SCHEMA or (ration_priority and candidate.has("thermal"))
+	if ration_priority and (not candidate.get("vulnerable_rations") is bool or not candidate.vulnerable_rations):return false
+	if not ration_priority and candidate.has("vulnerable_rations"):return false
+	if candidate.size()!=(9 if legacy else 10+int(ration_priority)+int(thermal_present)) or not _whole(candidate.get("schema"),1,RATION_PRIORITY_SCHEMA) or not _whole(candidate.get("last_day"),maxi(0,completed_day-1),completed_day) or not _whole(candidate.get("start_day"),0,int(candidate.last_day)):return false
 	var first:=int(candidate.start_day);var day:=int(candidate.last_day)
 	if not _whole(candidate.get("ration_days"),0,day-first) or not _whole(candidate.get("total_food"),0,(day-first)*Families.MAX_LIVING) or not _whole(candidate.get("total_water"),0,(day-first)*Families.MAX_LIVING):return false
 	if not candidate.get("states") is Dictionary or not candidate.get("events") is Array or candidate.events.size()>MAX_EVENTS or not candidate.get("summary") is Dictionary:return false
@@ -969,7 +1010,7 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 		population_at+=int(changes[change_day])
 		population_totals.append(population_at)
 	var next_thermal=Thermal.new(_world,_stock,_construction,_camp)
-	if candidate.get("schema")==THERMAL_SCHEMA and not next_thermal.restore(candidate.get("thermal"),day,first,next_families.people,restored,production_data):return false
+	if thermal_present and not next_thermal.restore(candidate.get("thermal"),day,first,next_families.people,restored,production_data):return false
 	var receipt_ids:Dictionary={};var counted_food:=0;var counted_water:=0;var exposed_water_days:Array[int]=[]
 	var prefix:="survival:%s:"%str(_world.world_seed)
 	for id in production_data.reservations:
@@ -1016,6 +1057,6 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 		if through<EXPOSURE_ONSET:return false
 		if str(event.key).begins_with("crisis:illness_start:") and int(exposed_water_days[through-1])!=int(event.day):return false
 	families=next_families;_people=families.people;thermal=next_thermal
-	states=restored;_events=restored_events;_ration_ids=receipt_ids
+	states=restored;_events=restored_events;_ration_ids=receipt_ids;_vulnerable_rations=ration_priority
 	start_day=first;last_day=day;ration_days=receipt_ids.size();total_food=counted_food;total_water=counted_water;last_summary=summary
 	return true

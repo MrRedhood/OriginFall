@@ -6,6 +6,7 @@ const Coverage=preload("res://game/scripts/city_planning_coverage.gd")
 const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
 signal quote_changed(quote:Dictionary)
 signal coverage_changed(data:Dictionary)
+signal maintenance_site_requested(instance_id:String)
 signal closed
 var _session_provider:Callable
 var _point_provider:Callable
@@ -36,6 +37,9 @@ var _overlay_summary:Label
 var _overlay_cells:Array=[]
 var _overlay_refresh:Button
 var _dated_inspected_day:=-1
+var _condition_picker:OptionButton
+var _condition_open:Button
+var _condition_ids:Array=[]
 
 func configure(session_provider:Callable,point_provider:Callable,dispatch:Callable=Callable())->void:
 	_session_provider=session_provider;_point_provider=point_provider;_dispatch=dispatch
@@ -70,13 +74,16 @@ func _build()->void:
 	var overlay_scroll:=ScrollContainer.new();overlay_scroll.name="Local overlays";overlay_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;tabs.add_child(overlay_scroll)
 	var overlay:=VBoxContainer.new();overlay.size_flags_horizontal=Control.SIZE_EXPAND_FILL;overlay_scroll.add_child(overlay)
 	_overlay_mode=OptionButton.new();_overlay_mode.name="PlanningLayer";_overlay_mode.custom_minimum_size.y=48
-	for label in ["Raw-water access","Hygiene / comfort","Service sites","Construction bottlenecks","Road & path network","Roadside frontage","Heating range","Cooling / shade range","Housing & shelter"]:_overlay_mode.add_item(label)
+	for label in ["Raw-water access","Hygiene / comfort","Service sites","Construction bottlenecks","Road & path network","Roadside frontage","Heating range","Cooling / shade range","Housing & shelter","Building condition"]:_overlay_mode.add_item(label)
 	_overlay_mode.item_selected.connect(func(_i):_refresh_overlay());overlay.add_child(_overlay_mode)
 	_overlay_refresh=_button(overlay,"Inspect current camera area","PlanningOverlayRefresh",_refresh_overlay)
 	var grid_wrap:=CenterContainer.new();overlay.add_child(grid_wrap)
 	_overlay_grid=GridContainer.new();_overlay_grid.columns=Coverage.GRID;_overlay_grid.add_theme_constant_override("h_separation",2);_overlay_grid.add_theme_constant_override("v_separation",2);grid_wrap.add_child(_overlay_grid)
 	for i in Coverage.GRID*Coverage.GRID:
 		var cell:=ColorRect.new();cell.custom_minimum_size=Vector2(22,22);cell.color=Color("#52605d");cell.mouse_filter=Control.MOUSE_FILTER_IGNORE;_overlay_grid.add_child(cell);_overlay_cells.append(cell)
+	_condition_picker=OptionButton.new();_condition_picker.name="ConditionSite";_condition_picker.custom_minimum_size.y=48;_condition_picker.hide();overlay.add_child(_condition_picker)
+	_condition_open=_button(overlay,"Open site / repair review","ConditionOpen",_open_condition_site);_condition_open.hide()
+	_condition_picker.item_selected.connect(func(i):_condition_open.disabled=i<0 or i>=_condition_ids.size())
 	_overlay_summary=_label(overlay,"Select a layer and inspect the current camera area.")
 	set_process(true)
 func _session():
@@ -117,7 +124,7 @@ func _apply_layout()->void:
 		var actual_scale:=Geometry.window_from_local(canvas).y.length()
 		if is_finite(actual_scale) and actual_scale>=.25:scale=actual_scale
 	var touch:=maxf(48.0,ceilf(48.0/scale))
-	for control in [_copy_first,_copy_second,_rotate,_review,_confirm,_accept,_overlay_refresh,_overlay_mode,find_child("PlanningClose",true,false),find_child("PlanningClear",true,false)]:
+	for control in [_copy_first,_copy_second,_rotate,_review,_confirm,_accept,_overlay_refresh,_overlay_mode,_condition_picker,_condition_open,find_child("PlanningClose",true,false),find_child("PlanningClear",true,false)]:
 		if is_instance_valid(control):control.custom_minimum_size.y=touch
 	var tabs:=find_child("PlanningTabs",true,false) as TabContainer
 	if is_instance_valid(tabs):tabs.get_tab_bar().custom_minimum_size.y=touch
@@ -133,8 +140,12 @@ func _forget_quote()->void:
 	_request={};_quote={};_elapsed=0.0;_quoted_day=-1
 	if is_instance_valid(_accept):_accept.set_pressed_no_signal(false)
 	quote_changed.emit({})
+func _clear_condition_picker()->void:
+	_condition_ids.clear()
+	if is_instance_valid(_condition_picker):_condition_picker.clear();_condition_picker.hide()
+	if is_instance_valid(_condition_open):_condition_open.disabled=true;_condition_open.hide()
 func _clear_overlay_cells(message:String)->void:
-	_dated_inspected_day=-1
+	_dated_inspected_day=-1;_clear_condition_picker()
 	if is_instance_valid(_overlay_summary):_overlay_summary.text=message
 	for cell in _overlay_cells:cell.color=Color("#52605d")
 func _reset()->void:
@@ -191,11 +202,23 @@ func _confirm_paste()->void:
 	_status.text=str(result.get("reason","Placement rejected."))
 	if result.get("planned_ids",[]) is Array and not result.get("planned_ids",[]).is_empty():_bill.text="Accepted: "+", ".join(result.planned_ids)
 	_update_buttons()
+func _open_condition_site()->void:
+	if not visible or not _sync_owner() or _overlay_mode.selected!=Coverage.MODES.find("condition") or not _condition_open.visible or _condition_open.disabled:return
+	var selected:=_condition_picker.selected
+	if selected<0 or selected>=_condition_ids.size():return
+	var id:String=str(_condition_ids[selected])
+	var day:int=_bound_session.construction.current_day()
+	if day!=_dated_inspected_day:_refresh_overlay();return
+	# Fresh live owner query; no repair is scheduled by navigation.
+	var latest:Dictionary=_bound_session.planning_coverage(_point(),"condition",day)
+	if not latest.ok or not latest.sites.any(func(row):return str(row.id)==id):_refresh_overlay();return
+	maintenance_site_requested.emit(id)
+
 func _refresh_overlay()->void:
 	if not _sync_owner():return
 	if not _request.is_empty():_forget_quote();_update_buttons()
 	var mode:String=Coverage.MODES[_overlay_mode.selected];var point:=_point();var day:int=_bound_session.construction.current_day()
-	_dated_inspected_day=-1
+	_dated_inspected_day=-1;_clear_condition_picker()
 	var data:Dictionary=_bound_session.planning_coverage(point,mode,day)
 	if not data.ok:_clear_overlay_cells(str(data.reason));coverage_changed.emit({});return
 	var palette:=[Color("#53605d"),Color("#b87765"),Color("#d1ad68"),Color("#5da88c")]
@@ -208,11 +231,25 @@ func _refresh_overlay()->void:
 	if mode=="frontage":legend="Gray: no maintained site · red: no maintained route nearby · amber: nearby route · green: shared edge"
 	if mode in ["heat","cool"]:legend="Gray: no eligible radius · red: planned/blocked · amber: no active service · green: active today (limited capacity)"
 	if mode=="housing":legend="Gray: no tile shelter · red: unavailable · amber: outside settlement · green: eligible beds"
+	if mode=="condition":legend="Gray: no completed structure · red: unavailable or repair · amber: worn at/below 50% · green: above 50%"
 	var lines:Array[String]=["Day %d · 9 × 9 cells, %dm each · %d nearby sites"%[day,int(data.cell_m),int(data.site_count)],"Center cell = camera. "+legend,str(data.scope),str(data.reason)]
 	for key in data.summary:
 		if data.summary[key] is Array:
 			for row in data.summary[key]:lines.append("%s: missing %d now, %d total"%[row.id,row.missing_now,row.missing_total])
 		else:lines.append("%s: %s"%[str(key).replace("_"," "),str(data.summary[key])])
+	if mode=="condition":
+		# Prioritize structurally unavailable then lowest current condition
+		# among the owner's bounded 128 local rows, stable ID tie-break.
+		var ordered:Array=data.sites.duplicate()
+		ordered.sort_custom(func(a,b):return int(a.severity)<int(b.severity) if a.severity!=b.severity else int(a.condition)<int(b.condition) if a.condition!=b.condition else str(a.id)<str(b.id))
+		for site in ordered.slice(0,16):
+			_condition_ids.append(str(site.id))
+			_condition_picker.add_item("%s · %.1f%%"%[str(site.name).left(42),float(site.condition)/100.0])
+		_condition_picker.visible=not _condition_ids.is_empty();_condition_open.visible=_condition_picker.visible
+		_condition_open.disabled=_condition_ids.is_empty()
+		if not _condition_ids.is_empty():_condition_picker.select(0)
+		# List the same urgent sites first, without modifying owner output.
+		data.sites=ordered
 	for row in data.sites.slice(0,12):
 		var detail:=" · %d maintained adjacent"%int(row.maintained_neighbors) if mode=="routes" else " · "+str(row.blocker) if not str(row.get("blocker","")).is_empty() else ""
 		if mode=="water":
@@ -241,9 +278,25 @@ func _refresh_overlay()->void:
 				detail+=" · %d observed at home (%d cold, %d comfortable, %d hot)"%[int(h.observed),int(h.cold),int(h.comfortable),int(h.hot)]
 				if not h.observed_names.is_empty():detail+=" · "+", ".join(h.observed_names)+(" +%d more"%(int(h.observed)-h.observed_names.size()) if int(h.observed)>h.observed_names.size() else "")
 				if int(h.prior_location_observations)>0:detail+=" · %d earlier observations at previous site"%int(h.prior_location_observations)
+		if mode=="condition":
+			detail=" · %.1f%% condition · %.2f percentage points wear/day%s"%[float(row.condition)/100.0,float(row.wear_per_day)/100.0," (conditional site)" if row.conditional_site else ""]
+			if row.status=="repairing":
+				detail+=" · repair %d / %d crew-hours%s"%[int(row.repair_hours_done),int(row.repair_hours)," · materials reserved" if row.repair_materials_reserved else ""]
+			elif row.days_to_threshold==0:detail+=" · already below structural threshold"
+			else:detail+=" · estimated %d days to closure at unchanged wear"%int(row.days_to_threshold)
+			if not row.repair_materials.is_empty():
+				detail+=" · paid repair needs "
+				var bill:Array[String]=[]
+				for resource in row.repair_materials:bill.append("%s ×%d"%[str(resource).replace("_"," "),int(row.repair_materials[resource])])
+				detail+=", ".join(bill)
+				if not row.shortage.is_empty():
+					var short:Array[String]=[]
+					for resource in row.shortage:short.append("%s ×%d"%[str(resource).replace("_"," "),int(row.shortage[resource])])
+					detail+=" · missing "+", ".join(short)
+			if not str(row.blocker).is_empty():detail+=" · "+str(row.blocker).replace("_"," ")
 		lines.append("%s • %s%s"%[row.name,row.status,detail])
 	_overlay_summary.text="\n".join(lines)
-	if mode in ["water","heat","cool","housing"]:_dated_inspected_day=day
+	if mode in ["water","heat","cool","housing","condition"]:_dated_inspected_day=day
 	coverage_changed.emit(data.duplicate(true))
 func _process(delta:float)->void:
 	if not visible or not _built:return

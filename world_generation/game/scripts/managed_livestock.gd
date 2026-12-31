@@ -273,6 +273,56 @@ func _allocate(stock,resources:Array,amount:int,inputs:Dictionary,earlier:Dictio
 		if take>0:inputs[id]=int(inputs.get(id,0))+take;total+=take
 	return total
 
+# Shared exact ration order and row calculation. The planning reader uses
+# scratch allocations only, never writes current rations or stock.
+func _ration_order(id:String,life)->Array:
+	var ids:Array=members.get(id,{}).keys();ids.sort()
+	if welfare_triage(id):
+		var ranks:Dictionary={}
+		for actor in ids:ranks[actor]=_triage_score(life.entities[actor])
+		ids.sort_custom(func(a,b):return ranks[a]>ranks[b] if ranks[a]!=ranks[b] else str(a)<str(b))
+	var target:=care_target(id)
+	if not target.is_empty() and ids.has(target):
+		ids.erase(target);ids.push_front(target)
+	return ids
+
+func _ration_row(a:Dictionary,profile:Dictionary,forage:int,served:bool,stock,inputs:Dictionary,earlier:Dictionary,era:String,plant_feed:Array)->Dictionary:
+	var food_need:=_food_need(a,profile);var water_need:=_water_need(a,profile)
+	var grazed:=0
+	if profile.diet=="grazer":grazed=mini(food_need,forage)
+	elif profile.diet=="omnivore":grazed=mini(ceili(float(food_need)*.5),forage)
+	var food:=grazed;var water:=0
+	if served:
+		var feed_ids:Array=MEAT_FEED if profile.diet in ["predator","scavenger"] else plant_feed
+		food+=_allocate(stock,feed_ids,food_need-food,inputs,earlier,era)
+		water=_allocate(stock,WATER_IDS,water_need,inputs,earlier,era)
+	return {"food_need":food_need,"water_need":water_need,"food_assigned":food,"water_assigned":water,"food_left":food,"water_left":water,"grazed":grazed}
+
+# On-demand stock check for one selected finished pen. Existing day D+1
+# rations have already been paid; this checks requirements of the following
+# preparation with today's free stock/forage, without forecast growth or
+# competing future human/pen/worker claims. It is never a reservation.
+func supply_check(record:Dictionary,life,owner,stock,era:String,day:int,candidates:Array)->Dictionary:
+	if not _valid_record(record) or not pens.has(str(record.id)) or not owner.structurally_ready(record.id) or day!=last_day or int(life.tick)!=day*life.DAY_TICKS or owner.current_day()!=day or owner.pending_work() or stock.clock!=day*24 or stock.is_tick_pending() or not life.pending.is_empty() or life.fast_day!=0 or not life.plant_weather_ids.is_empty() or (life.plants!=null and life.plants.pending) or life.test_mode:return {"ok":false,"reason":"Wait for a completed managed-pen day."}
+	var id:String=record.id
+	var p:Dictionary=pens[id]
+	if p.definition_id!=record.definition_id or int(p.w)!=int(record.plot_width) or int(p.d)!=int(record.plot_depth):return {"ok":false,"reason":"Pen geometry changed."}
+	var ids:=_ration_order(id,life)
+	var workers:Array=[]
+	for worker in candidates:
+		if worker is String and not worker.is_empty() and worker not in workers and workers.size()<MAX_KEEPERS:workers.append(worker)
+	var required:=ceili(float(ids.size())/ANIMALS_PER_KEEPER)
+	var served:=mini(ids.size(),mini(required,workers.size())*ANIMALS_PER_KEEPER)
+	var forage:=int(p.forage);var inputs:Dictionary={};var other_claims:Dictionary={}
+	var food_need:=0;var water_need:=0;var food:=0;var water:=0
+	var plant_feed:Array=DEDICATED_FODDER if protect_staples(id) else PLANT_FEED
+	for j in ids.size():
+		var a:Dictionary=life.entities[ids[j]]
+		var r:=_ration_row(a,life.profiles[a.species_id],forage,j<served,stock,inputs,other_claims,era,plant_feed)
+		forage-=int(r.grazed);food_need+=int(r.food_need);water_need+=int(r.water_need);food+=int(r.food_assigned);water+=int(r.water_assigned)
+	var grazed:=int(p.forage)-forage
+	return {"ok":true,"pen":id,"day":day,"stock_revision":stock.economy_revision(),"animals":ids.size(),"eligible_keepers":workers.size(),"keeper_need":required,"animals_served":served,"food_need":food_need,"food_from_forage":grazed,"food_from_stock":food-grazed,"food_short":food_need-food,"water_need":water_need,"water_from_stock":water,"water_short":water_need-water,"inputs":inputs}
+
 func _lactating(a:Dictionary,life,day:int)->bool:
 	var state:Dictionary=a.lifecycle
 	var event:=str(state.get("last_ack_event_id",""))
@@ -440,15 +490,7 @@ func prepare(day:int,life,owner,stock,workers:Array,era:String)->bool:
 	for id:String in bands[2]+bands[1]+bands[0]:
 		var p:Dictionary=pens[id].duplicate(true)
 		var record:Dictionary=owner.get_instance(id)
-		var ids:Array=members.get(id,{}).keys();ids.sort()
-		if welfare_triage(id):
-			# Compute each bounded score once, not during every comparison.
-			var ranks:Dictionary={}
-			for actor in ids:ranks[actor]=_triage_score(life.entities[actor])
-			ids.sort_custom(func(a,b):return ranks[a]>ranks[b] if ranks[a]!=ranks[b] else str(a)<str(b))
-		var target:=care_target(id)
-		if not target.is_empty() and ids.has(target):
-			ids.erase(target);ids.push_front(target)
+		var ids:=_ration_order(id,life)
 		var previous:Dictionary=p.rations
 		p.rations={};p.keepers=[];p.outputs={}
 		p.ready=not record.is_empty() and owner.structurally_ready(id)
@@ -481,21 +523,14 @@ func prepare(day:int,life,owner,stock,workers:Array,era:String)->bool:
 		for j in ids.size():
 			var a:Dictionary=life.entities[ids[j]]
 			var profile:Dictionary=life.profiles[a.species_id]
-			var food_need:=_food_need(a,profile);var water_need:=_water_need(a,profile)
-			var grazed:=0
-			if profile.diet=="grazer":grazed=mini(food_need,int(p.forage))
-			elif profile.diet=="omnivore":grazed=mini(ceili(float(food_need)*.5),int(p.forage))
-			p.forage-=grazed
-			var food:=grazed;var water:=0
+			var ration:=_ration_row(a,profile,int(p.forage),j<served,stock,inputs,allocated,era,plant_feed)
+			p.forage-=int(ration.grazed)
 			if j<served:
-				var feed_ids:Array=MEAT_FEED if profile.diet in ["predator","scavenger"] else plant_feed
-				food+=_allocate(stock,feed_ids,food_need-food,inputs,allocated,era)
-				water=_allocate(stock,WATER_IDS,water_need,inputs,allocated,era)
 				var last:Dictionary=previous.get(a.id,{})
 				if _full_ration(last):
 					for resource in _goods(a,life,day):
 						if _eligible_resource(stock,resource,era):candidate_outputs[resource]=int(candidate_outputs.get(resource,0))+1
-			p.rations[a.id]={"food_need":food_need,"water_need":water_need,"food_assigned":food,"water_assigned":water,"food_left":food,"water_left":water,"grazed":grazed}
+			p.rations[a.id]=ration
 		if not inputs.is_empty():
 			supply_receipts[_supply(key)]=inputs
 			for resource in inputs:allocated[resource]=int(allocated.get(resource,0))+int(inputs[resource])
@@ -543,7 +578,7 @@ func view(record:Dictionary,life)->Dictionary:
 	var physical_capacity:=int(record.plot_width)*int(record.plot_depth)/20
 	var initialized:=pens.has(id)
 	var target:=breeding_target(id) if initialized else physical_capacity
-	return {"animals":count(id),"capacity":physical_capacity,"species":species,"forage":int(p.get("forage",0)),"forage_capacity":int(record.plot_width)*int(record.plot_depth)/2,"food":food,"food_need":food_need,"water":water,"water_need":water_need,"food_left":food_left,"water_left":water_left,"keepers":p.get("keepers",[]).size(),"outputs":p.get("outputs",{}).duplicate(),"day":last_day,"history_limit":history.size()>=MAX_HISTORY,"blocked":last_error,"adults":adults,"juveniles":juveniles,"pregnancies":pregnancies,"hungry":hungry,"thirsty":thirsty,"weak":weak,"breeding_target":target,"breeding_target_reached":count(id)>=target,"supply_priority":supply_priority(id),"welfare_triage":welfare_triage(id),"protect_staples":protect_staples(id),"preferred_keeper":preferred_keeper(id),"keeper_ids":p.get("keepers",[]).duplicate(),"last_supply":history.get(_key(id,last_day),{}).get("inputs",{}).duplicate(),"policy_editable":initialized and record.get("status")=="complete" and _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000)}
+	return {"animals":count(id),"capacity":physical_capacity,"species":species,"forage":int(p.get("forage",0)),"forage_capacity":int(record.plot_width)*int(record.plot_depth)/2,"food":food,"food_need":food_need,"water":water,"water_need":water_need,"food_left":food_left,"water_left":water_left,"keepers":p.get("keepers",[]).size(),"outputs":p.get("outputs",{}).duplicate(),"day":last_day,"history_limit":history.size()>=MAX_HISTORY,"blocked":last_error,"adults":adults,"juveniles":juveniles,"pregnancies":pregnancies,"hungry":hungry,"thirsty":thirsty,"weak":weak,"breeding_target":target,"breeding_target_reached":count(id)>=target,"supply_priority":supply_priority(id),"welfare_triage":welfare_triage(id),"protect_staples":protect_staples(id),"preferred_keeper":preferred_keeper(id),"care_target":care_target(id),"keeper_ids":p.get("keepers",[]).duplicate(),"last_supply":history.get(_key(id,last_day),{}).get("inputs",{}).duplicate(),"policy_editable":initialized and record.get("status")=="complete" and _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000)}
 
 func snapshot()->Dictionary:
 	if pens.is_empty():return {}

@@ -9,14 +9,16 @@ var _view:Dictionary={}
 var _navigate:Callable
 var _clothing_dispatch:Callable
 var _wash_dispatch:Callable
+var _ration_dispatch:Callable
+var ration_button:Button
 var wash_button:Button
 var clothing_button:Button
 var _touch:=48.0
 var _font:=16
 var rows:Array[Button]=[]
 var _labels:Array[Label]=[]
-func configure(navigate:Callable,clothing_dispatch:Callable=Callable(),wash_dispatch:Callable=Callable())->void:
-	_navigate=navigate;_clothing_dispatch=clothing_dispatch;_wash_dispatch=wash_dispatch
+func configure(navigate:Callable,clothing_dispatch:Callable=Callable(),wash_dispatch:Callable=Callable(),ration_dispatch:Callable=Callable())->void:
+	_navigate=navigate;_clothing_dispatch=clothing_dispatch;_wash_dispatch=wash_dispatch;_ration_dispatch=ration_dispatch
 	add_theme_constant_override("separation",8)
 	size_flags_vertical=Control.SIZE_EXPAND_FILL
 	_summary=Label.new();_summary.name="WorldNeedsSummary";_summary.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_summary.add_theme_color_override("font_color",UITheme.MUTED);add_child(_summary)
@@ -29,11 +31,11 @@ func set_touch_style(touch:float,font:int)->void:
 	_summary.add_theme_font_size_override("font_size",font)
 	for label in _labels:label.add_theme_font_size_override("font_size",font)
 	for b in rows:
-		b.custom_minimum_size.y=maxf(48.0,_touch) if b in [clothing_button,wash_button] else _touch
+		b.custom_minimum_size.y=maxf(48.0,_touch) if b in [clothing_button,wash_button,ration_button] else _touch
 		b.add_theme_font_size_override("font_size",font)
 func _clear_rows()->void:
 	for child in _list.get_children():_list.remove_child(child);child.queue_free()
-	rows.clear();_labels.clear();clothing_button=null;wash_button=null
+	rows.clear();_labels.clear();clothing_button=null;wash_button=null;ration_button=null
 func _small_label(text_value:String,color:Color)->Label:
 	var label:=Label.new();label.text=text_value;label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;label.add_theme_color_override("font_color",color);label.add_theme_font_size_override("font_size",_font);_labels.append(label);return label
 func update_view(view:Dictionary)->void:
@@ -54,6 +56,15 @@ func update_view(view:Dictionary)->void:
 		clothing_button=Button.new();clothing_button.name="WorldThermalClothingDistribution";clothing_button.text="Pause new clothing issues" if clothing.enabled else "Enable adult clothing distribution";clothing_button.disabled=not _clothing_dispatch.is_valid();clothing_button.custom_minimum_size.y=maxf(48.0,_touch);clothing_button.add_theme_font_size_override("font_size",_font);col.add_child(clothing_button);rows.append(clothing_button)
 		clothing_button.pressed.connect(_set_clothing.bind(not bool(clothing.enabled)))
 		if clothing.get("history_full",false):col.add_child(_small_label("Clothing history limit reached; no new issue until supported capacity expansion.",UITheme.WARNING))
+	var rations:Dictionary=view.get("vulnerable_rations",{})
+	if not rations.is_empty():
+		var card:=PanelContainer.new();card.add_theme_stylebox_override("panel",UITheme.box(Color("#203736"),Color("#41645b"),8,8,6));_list.add_child(card)
+		var col:=VBoxContainer.new();card.add_child(col)
+		col.add_child(_small_label("Vulnerable ration priority",UITheme.INK))
+		col.add_child(_small_label("%d of %d residents eligible: %d children · %d pregnancies · %d elders (groups may overlap)\nCurrent accumulated need: %d eligible residents hungry · %d thirsty"%[int(rations.vulnerable),int(rations.living),int(rations.children),int(rations.pregnant),int(rations.elderly),int(rations.vulnerable_hunger),int(rations.vulnerable_thirst)],UITheme.MUTED))
+		col.add_child(_small_label("Optional when food or water runs short. Greater accumulated deprivation comes first; only equal need favors children, currently pregnant residents and elders aged 60+. Rotating fairness within each group; no additional rations or immunity.",UITheme.MUTED))
+		ration_button=Button.new();ration_button.name="WorldVulnerableRationPriority";ration_button.text="Disable vulnerable ration priority" if rations.enabled else "Enable vulnerable ration priority";ration_button.disabled=not _ration_dispatch.is_valid();ration_button.custom_minimum_size.y=maxf(48.0,_touch);ration_button.add_theme_font_size_override("font_size",_font);col.add_child(ration_button);rows.append(ration_button)
+		ration_button.pressed.connect(_set_ration.bind(not bool(rations.enabled)))
 	var hygiene:Dictionary=view.get("preventive_wash",{})
 	if not hygiene.is_empty():
 		var card:=PanelContainer.new();card.add_theme_stylebox_override("panel",UITheme.box(Color("#203736"),Color("#41645b"),8,8,6));_list.add_child(card)
@@ -100,6 +111,12 @@ func _set_clothing(enabled:bool)->void:
 	var result:Variant=_clothing_dispatch.call(enabled)
 	if result is Dictionary:_summary.text=str(result.get("reason","Clothing policy updated."))
 	if result is Dictionary and result.get("ok",false) and clothing_button!=null:clothing_button.disabled=true
+
+func _set_ration(enabled:bool)->void:
+	if not _ration_dispatch.is_valid():return
+	var result:Variant=_ration_dispatch.call(enabled)
+	if result is Dictionary:_summary.text=str(result.get("reason","Vulnerable ration priority updated."))
+	if result is Dictionary and result.get("ok",false) and ration_button!=null:ration_button.disabled=true
 
 func _set_wash(enabled:bool)->void:
 	if not _wash_dispatch.is_valid():return

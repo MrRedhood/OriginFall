@@ -50,12 +50,17 @@ func run()->void:
 	var food:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(FOOD));var props:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(PROPS))
 	check(catalog.valid and prior.valid and catalog.accepts_save_digest(prior.digest),"Exact previous 800 catalog accepted")
 	check(prior.resource_count()==2559 and prior.list_recipes().size()==800 and food.recipes.size()==36 and props.recipes.size()==6 and food.resources.size()==11 and props.resources.size()==6 and archived.valid and archived.resource_count()==2581 and archived.list_recipes().size()==842 and catalog.accepts_save_digest(archived.digest),"Exactly approved orchard processing, shop, textile and field stock additions in pinned 842 release")
-	var expected_new:Array=["stonework_lime_mortar","stonework_pozzolanic_concrete","stonework_pumice_aggregate","stonework_slaked_lime","village_kiln_quicklime","village_kiln_roof_tile"]
+	var expected_new:Array=["bloomery_wrought_iron_stock","primitive_pit_charcoal_stock","stonework_lime_mortar","stonework_pozzolanic_concrete","stonework_pumice_aggregate","stonework_slaked_lime","village_kiln_quicklime","village_kiln_roof_tile"]
 	var added:Array=[]
 	for row in catalog.list_recipes():
 		if archived.recipe(row.id).is_empty():added.append(row.id)
 	added.sort()
-	check(catalog.resource_count()==archived.resource_count() and catalog.list_recipes().size()==archived.list_recipes().size()+expected_new.size() and added==expected_new,"Only the six approved later kiln, mortar and concrete recipes; no new orchard or other stock identities")
+	var resource_additions:Array=[]
+	for id in catalog.resource_ids():
+		if not archived.has_resource(id):resource_additions.append(id)
+	resource_additions.sort()
+	check(catalog.resource_count()==archived.resource_count()+1 and resource_additions==["charcoal"] and catalog.list_recipes().size()==archived.list_recipes().size()+expected_new.size() and added==expected_new,"Exactly eight approved later kiln, mortar, concrete and commissioned iron recipes plus charcoal; no orchard changes")
+	for id in archived.resource_ids():check(catalog.resource(id)==archived.resource(id),"Exact archived 842 resource "+id)
 	for row in archived.list_recipes():check(catalog.recipe(row.id)==row,"Exact archived 842 recipe "+row.id)
 	for id in prior.resource_ids():check(catalog.resource(id)==prior.resource(id),"Exact prior resource "+id)
 	for row in prior.list_recipes():check(catalog.recipe(row.id)==row,"Exact prior recipe "+row.id)

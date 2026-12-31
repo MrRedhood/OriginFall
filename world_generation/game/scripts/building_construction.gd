@@ -128,6 +128,9 @@ var _records: Dictionary = {}
 # Optional compact player preference; named workforce owner remains the
 # only authority for willing worker allocation and actual shift receipts.
 const WORK_PRIORITY_POLICY:="named_work_priority_v1"
+const MATERIAL_PRIORITY_ORDER:="construction_material_priority_v1"
+const MAX_MATERIAL_FORECAST_REQUESTS:=256
+const MAX_MATERIAL_FORECAST_LINES:=4096
 const MAX_WORK_PRIORITIES:=128
 const PRIORITY_NORMAL:=1
 var _work_priorities:Dictionary={}
@@ -897,6 +900,42 @@ func planning_sites(lat:float,lon:float,radius:float,ids:Array,unfinished:bool=f
 		rows.append({"id":str(r.id),"definition_id":str(r.definition_id),"name":str(_defs[r.definition_id].name),"lat":float(r.lat),"lon":float(r.lon),"status":str(r.status),"crew":int(r.crew),"operational":is_operational(r.id)})
 	return {"rows":rows,"truncated":count>128,"total":count}
 
+## Explicit, bounded condition survey of completed or repairing local
+## structures. Only their real reservations are colored; empty livestock
+## plots still have structural condition, not necessarily an active service.
+func planning_condition(lat:float,lon:float)->Dictionary:
+	if not tile_placement_enabled() or not _coord_valid(lat,lon) or pending_work() or _stock==null or _stock.is_tick_pending():return {"ok":false}
+	var nearest:Array=[];var count:=0;var untiled:=0;var moving:=0
+	for bucket in _local_center_buckets(lat,lon):
+		for id in bucket:
+			var r:Dictionary=_records[id]
+			if r.status not in ["complete","repairing"]:continue
+			var dist:=float(_world.distance_m(lat,lon,r.lat,r.lon))
+			if not is_finite(dist) or dist>400.0:continue
+			if Portable.active(r):moving+=1;continue
+			if not Tiles.valid_rectangle(r.get("tiles",{})):untiled+=1;continue
+			count+=1
+			var candidate:Array=[dist,str(id)]
+			if nearest.size()==128 and not _view_nearer(candidate,nearest.back()):continue
+			nearest.insert(nearest.bsearch_custom(candidate,_view_nearer),candidate)
+			if nearest.size()>128:nearest.pop_back()
+	var rows:Array=[]
+	for pair in nearest:
+		var r:Dictionary=_records[pair[1]];var d:Dictionary=_record_definition(r)
+		var condition:=int(r.condition);var wear:=_daily_condition_wear(r)
+		var repairing:bool=r.status=="repairing"
+		var structural:bool=structurally_ready(str(r.id))
+		var days_to_threshold:=0 if condition<MIN_OPERATIONAL_CONDITION else (condition-MIN_OPERATIONAL_CONDITION)/wear+1
+		var missing:Dictionary={}
+		var requirements:Dictionary={}
+		var blocker:=str(r.get("blocker","")) if repairing else ""
+		if condition<MAX_CONDITION or repairing:
+			requirements=d.maintenance.duplicate()
+			if not repairing or str(r.receipt).is_empty():missing=_missing(requirements)
+			if not repairing:blocker=_repair_blocker(str(r.id))
+		rows.append({"id":str(r.id),"definition_id":str(r.definition_id),"name":str(d.name),"lat":float(r.lat),"lon":float(r.lon),"status":str(r.status),"crew":int(r.crew),"operational":is_operational(str(r.id)),"structurally_ready":structural,"tiles":r.tiles.duplicate(),"condition":condition,"wear_per_day":wear,"conditional_site":bool(r.site_conditional),"days_to_threshold":-1 if repairing else days_to_threshold,"repair_materials":requirements,"shortage":missing,"repair_hours":maxi(8,int(d.stages[0].labor_hours)/4),"repair_hours_done":int(r.repair_labor),"repair_materials_reserved":repairing and not str(r.receipt).is_empty(),"blocker":blocker,"severity":1 if not structural else 2 if condition<=5000 else 3})
+	return {"ok":true,"rows":rows,"total":count,"truncated":count>128,"untiled":untiled,"moving":moving,"operating_condition":MIN_OPERATIONAL_CONDITION}
+
 ## On-demand exact maintained adjacency for the local route planning layer.
 ## A single local broad phase covers 400m selected centers plus the longest
 ## possible touching pair (100m total half-length); no component traversal.
@@ -1226,7 +1265,8 @@ func set_work_priority(id:String,value:int,expected_day:int,expected_priority:in
 		if not next.has(id) and next.size()>=MAX_WORK_PRIORITIES:return _result(false,"Priority override limit reached.")
 		next[id]=value
 	_work_priorities=next
-	return _result(true,"Priority set to %s for the next willing workday. No citizen is forced."%["Low","Normal","High"][value],{"id":id,"priority":value})
+	var scope:="willing workday and construction material queue" if _records.has(id) else "willing workday"
+	return _result(true,"Priority set to %s for the next %s. No citizen is forced."%[["Low","Normal","High"][value],scope],{"id":id,"priority":value})
 
 func _stage_receipt(id:String,idx:int)->String:return "build:"+id+":stage:"+str(idx)
 func _repair_receipt(id:String,serial:int)->String:return "build:"+id+":repair:"+str(serial)
@@ -1477,12 +1517,24 @@ const MAX_MAINTENANCE_ROWS:=16
 ## Explicit on-demand inspection, never automatic repair scheduling.
 ## Keep the worst 16 condition values with a stable ID tie-break, avoiding
 ## projection of every building's stages, repair history or inventory.
-func maintenance_backlog(threshold:int=MAX_CONDITION)->Dictionary:
+func maintenance_backlog(threshold:int=MAX_CONDITION,ready_only:bool=false)->Dictionary:
 	if _stock==null or pending_work() or _stock.is_tick_pending() or threshold<1 or threshold>MAX_CONDITION:return _result(false,"Wait for the completed workday and choose a valid condition threshold.")
 	var near:Array=[];var count:=0;var below:=0
+	# Explicit ready-for-review mode only. Compute shared requested-position
+	# availability and receipt ceiling once, never a per-building full scan.
+	# No material is reserved and shared inputs are not promised to each site.
+	var worn:=0;var blocked:Dictionary={"request":0,"materials":0,"crew_slots":0,"receipts":0}
+	var slots:=maxi(0,_crew_total-_sum_crew()) if ready_only else 0
+	var receipt_space:bool=not _stock.has_method("receipt_capacity_remaining") or int(_stock.receipt_capacity_remaining())>0
 	for id in _records:
 		var row:Dictionary=_records[id]
 		if row.status!="complete" or Portable.active(row) or int(row.condition)>=MAX_CONDITION or int(row.condition)>threshold:continue
+		worn+=1
+		if ready_only:
+			if not _repair_blocker(str(id)).is_empty():blocked.request+=1;continue
+			if not receipt_space:blocked.receipts+=1;continue
+			if slots==0:blocked.crew_slots+=1;continue
+			if not _missing(_record_definition(row).maintenance).is_empty():blocked.materials+=1;continue
 		count+=1
 		if int(row.condition)<MIN_OPERATIONAL_CONDITION:below+=1
 		var candidate:Array=[int(row.condition),str(id)]
@@ -1493,7 +1545,9 @@ func maintenance_backlog(threshold:int=MAX_CONDITION)->Dictionary:
 	for pair in near:
 		var row:Dictionary=_records[pair[1]]
 		rows.append({"id":str(row.id),"name":str(_defs[row.definition_id].name),"condition":int(row.condition),"below_operation_condition":int(row.condition)<MIN_OPERATIONAL_CONDITION,"request_blocker":_repair_blocker(str(row.id))})
-	return _result(true,"",{"day":_day,"threshold":threshold,"rows":rows,"total":count,"below_operation_condition":below,"truncated":count>MAX_MAINTENANCE_ROWS})
+	var result:Dictionary={"day":_day,"threshold":threshold,"rows":rows,"total":count,"below_operation_condition":below,"truncated":count>MAX_MAINTENANCE_ROWS}
+	if ready_only:result.merge({"ready_only":true,"worn_total":worn,"blocked":blocked,"available_requested_slots":slots,"stock_revision":int(_stock.economy_revision()) if _stock.has_method("economy_revision") else -1})
+	return _result(true,"",result)
 
 func maintenance_repair_quote(id:String)->Dictionary:
 	if _stock==null or pending_work() or _stock.is_tick_pending() or not _records.has(id):return _result(false,"clock_busy_or_unknown_building")
@@ -1524,6 +1578,13 @@ func set_named_workday(day:int,caps:Dictionary)->bool:
 		if not _records.has(id) or not _whole(caps[id]) or int(caps[id])<0 or int(caps[id])>MAX_CREW:return false
 	_named_workday=day;_named_crew_caps=caps.duplicate()
 	return true
+# Single exact owner rule for wear and the read-only condition estimate.
+# This includes existing siting caution, not dynamic storm damage.
+func _daily_condition_wear(r:Dictionary)->int:
+	var wear:=int(_record_definition(r).wear_per_day) if Plots.is_plot(str(r.definition_id)) else int(_defs[r.definition_id].wear_per_day)
+	if bool(r.site_conditional):wear+=maxi(1,wear/2)
+	return wear
+
 func _work_day(r:Dictionary,day:int)->void:
 	if r.status=="cancelled":return
 	if int(r.last_day)>=day:return
@@ -1531,9 +1592,7 @@ func _work_day(r:Dictionary,day:int)->void:
 	var portable:=Portable.active(r)
 	if r.status=="complete" and not portable:
 		var current:=int(r.condition)
-		var wear:=int(_record_definition(r).wear_per_day) if Plots.is_plot(str(r.definition_id)) else int(_defs[r.definition_id].wear_per_day)
-		if bool(r.site_conditional):wear+=maxi(1,wear/2)
-		r.condition=maxi(0,current-wear)
+		r.condition=maxi(0,current-_daily_condition_wear(r))
 		if int(r.condition)<MIN_OPERATIONAL_CONDITION:r.blocker="condition too poor to operate; repair required"
 		return
 	if portable:
@@ -1574,6 +1633,17 @@ func _work_day(r:Dictionary,day:int)->void:
 			r.status="complete";r.crew=0;r.condition=MAX_CONDITION
 			if str(r.definition_id) in Upgrades.TRAINING_IDS:r.training_completed_day=day
 
+# Only the existing construction-stage owner reserves materials. Existing
+# paid receipts stay attached to their project and can never be displaced.
+# Earlier requested work priority also determines the order of fresh
+# material requests made by willing crews; equal priorities retain ID order.
+static func _material_order(records:Dictionary,priorities:Dictionary)->Array:
+	var ids:Array=records.keys()
+	ids.sort_custom(func(a,b):
+		var pa:=int(priorities.get(a,PRIORITY_NORMAL));var pb:=int(priorities.get(b,PRIORITY_NORMAL))
+		return pa>pb if pa!=pb else str(a)<str(b))
+	return ids
+
 func advance_budget(target_day:int,budget:int)->Dictionary:
 	if target_day<_day or target_day>SAFE_NUMBER or budget<1 or budget>100000:return _result(false,"invalid_target_or_budget")
 	if _stock.has_method("is_tick_pending") and _stock.is_tick_pending():return _result(false,"production_hour_in_progress")
@@ -1583,7 +1653,12 @@ func advance_budget(target_day:int,budget:int)->Dictionary:
 	while work<budget and (_day<limit or not _pending.is_empty()):
 		if _pending.is_empty():
 			var ids:Array=_records.keys();ids.sort()
-			_pending={"day":_day+1,"ids":ids,"cursor":0}
+			var ordered:Array=_material_order(_records,_work_priorities) if not _work_priorities.is_empty() else ids
+			_pending={"day":_day+1,"ids":ordered,"cursor":0}
+			# Legacy pending days used stable ID order, even if priority
+			# preferences existed. Mark a changed order so restore accepts
+			# the precise original cursor without silently reranking it.
+			if ordered!=ids:_pending["order_policy"]=MATERIAL_PRIORITY_ORDER
 		var p:Dictionary=_pending
 		if int(p.cursor)<p.ids.size():
 			_work_day(_records[p.ids[int(p.cursor)]],int(p.day))
@@ -1691,6 +1766,68 @@ func is_operational(id:String)->bool:
 
 func structurally_ready(id:String)->bool:
 	return _records.has(id) and _records[id].status=="complete" and not Portable.active(_records[id]) and int(_records[id].condition)>=MIN_OPERATIONAL_CONDITION
+
+## Current exact next-stage bill for a regular active construction or repair.
+## Portable relocation uses a different work mechanism and is not projected.
+func _material_forecast_bill(record:Dictionary)->Dictionary:
+	if record.get("status") not in ["planned","building","repairing"] or Portable.active(record):return {}
+	var definition:Dictionary=_record_definition(record)
+	if record.status=="repairing":
+		var maintenance:Dictionary={}
+		for key in definition.maintenance:maintenance[key]=int(definition.maintenance[key])
+		return {"name":"Repair","requirements":maintenance,"receipt":_repair_receipt(str(record.id),int(record.repair_serial))}
+	var i:=int(record.stage_index)
+	return {"name":definition.stages[i].name,"requirements":_stage_materials(record,definition,i),"receipt":_stage_receipt(str(record.id),i)}
+
+## A read-only snapshot of today's stock competition, not a material
+## reservation, worker assignment or future production/delivery prediction.
+## It is invoked only by the selected-project review button. Earlier requests
+## are processed in the real new-workday order; an unaffordable complete
+## bill removes nothing. Existing escrow has already left available stock.
+func material_queue_forecast(id:String,day:int)->Dictionary:
+	if _stock==null or not _records.has(id) or not _cache_boundary(day) or _named_workday>_day:return _result(false,"Wait for the completed workday and select an active project.")
+	var selected:Dictionary=_records[id];var bill:=_material_forecast_bill(selected)
+	if bill.is_empty():return _result(false,"Select a construction or repair project with an ordinary material stage.")
+	var req:Dictionary=bill.requirements
+	var available:Dictionary={};var missing:Dictionary={}
+	for key in req:
+		available[key]=int(_stock.available(key))
+		if int(req[key])>int(available[key]):missing[key]=int(req[key])-int(available[key])
+	var result:Dictionary={"id":id,"day":day,"stage":str(bill.name),"priority":work_priority(id),"crew_requested":int(selected.crew),"requirements":req.duplicate(),"available_now":available,"available_after_earlier":available.duplicate(),"missing_after_earlier":missing,"held":{},"earlier_requests":0,"earlier_affordable":0,"earlier_blocked":0,"earlier_held":0,"earlier_paused":0,"status":"paused" if int(selected.crew)==0 else "stock_only","receipt_capacity":int(_stock.receipt_capacity_remaining()) if _stock.has_method("receipt_capacity_remaining") else -1}
+	if not str(selected.receipt).is_empty():
+		if str(selected.receipt)!=str(bill.receipt) or not _reserved(str(bill.receipt),req,"reserved"):return _result(false,"Existing stage material receipt is not valid.")
+		result.held=req.duplicate();result.missing_after_earlier={};result.status="held"
+		return _result(true,"",result)
+	if int(selected.crew)==0:return _result(true,"",result)
+	var balances:Dictionary=available.duplicate();var lines:=req.size()
+	# MAX_INSTANCES bounds enumeration. Only 256 preceding active fresh
+	# requests / 4096 material lines are examined on a single review tap.
+	var ordered:=_material_order(_records,_work_priorities)
+	for earlier in ordered:
+		if earlier==id:break
+		var row:Dictionary=_records[earlier]
+		if row.status not in ["planned","building","repairing"] or Portable.active(row):continue
+		if not str(row.receipt).is_empty():
+			result.earlier_held+=1;continue
+		if int(row.crew)==0:
+			result.earlier_paused+=1;continue
+		var earlier_bill:=_material_forecast_bill(row)
+		var needs:Dictionary=earlier_bill.requirements
+		result.earlier_requests+=1;lines+=needs.size()
+		if int(result.earlier_requests)>MAX_MATERIAL_FORECAST_REQUESTS or lines>MAX_MATERIAL_FORECAST_LINES:return _result(false,"Too many earlier requests for this bounded stock review. No partial forecast is shown.")
+		var can_fund:=true
+		for key in needs:
+			if not balances.has(key):balances[key]=int(_stock.available(key))
+			if int(needs[key])>int(balances[key]):can_fund=false
+		if not can_fund:
+			result.earlier_blocked+=1;continue
+		result.earlier_affordable+=1
+		for key in needs:balances[key]-=int(needs[key])
+	for key in req:
+		result.available_after_earlier[key]=int(balances[key])
+		if int(req[key])>int(balances[key]):result.missing_after_earlier[key]=int(req[key])-int(balances[key])
+		else:result.missing_after_earlier.erase(key)
+	return _result(true,"",result)
 
 ## Read-only procurement for all placed sites. A live receipt already covers
 ## its entire stage and is already excluded from production.available().
@@ -2031,6 +2168,19 @@ func restore(data:Dictionary)->bool:
 			if str(job.get("status","")) in ["running","blocked_output"]:used_crew+=int(job.get("workers",0))
 		if count!=int(data.recipe_serial):return false
 	if used_crew>int(data.crew_capacity):return false
+	var restored_priorities:Dictionary={}
+	if data.has("work_priorities"):
+		var saved_priority:Variant=data.work_priorities
+		if not saved_priority is Dictionary or saved_priority.size()!=2 or saved_priority.get("policy")!=WORK_PRIORITY_POLICY or not saved_priority.get("entries") is Dictionary or saved_priority.entries.is_empty() or saved_priority.entries.size()>MAX_WORK_PRIORITIES:return false
+		for id in saved_priority.entries:
+			if not id is String or not _whole(saved_priority.entries[id]) or int(saved_priority.entries[id]) not in [0,2]:return false
+			if not records.has(id):
+				if not id.begins_with("BUILDJOB-"):return false
+				var serial:String=id.substr(9)
+				if serial.length()!=8 or not serial.is_valid_int() or int(serial)<1 or int(serial)>int(data.recipe_serial) or id!="BUILDJOB-%08d"%int(serial):return false
+				var job:Dictionary=_stock.job(id)
+				if job.is_empty() or not records.has(str(job.station_instance)):return false
+			restored_priorities[id]=int(saved_priority.entries[id])
 	var pending:Dictionary=data.pending
 	if bool(data.calendar_enabled):
 		var now:=int(_stock.clock);var boundary:=int(data.calendar_offset)+day*24
@@ -2039,6 +2189,12 @@ func restore(data:Dictionary)->bool:
 	if not pending.is_empty():
 		if not _whole(pending.get("day",null)) or int(pending.day)!=day+1 or not pending.get("ids",null) is Array or not _whole(pending.get("cursor",null)):return false
 		var ids:Array=records.keys();ids.sort()
+		if pending.has("order_policy"):
+			if pending.size()!=4 or pending.order_policy!=MATERIAL_PRIORITY_ORDER:return false
+			var ordered:=_material_order(records,restored_priorities)
+			if ordered==ids:return false
+			ids=ordered
+		elif pending.size()!=3:return false
 		if pending.ids!=ids or int(pending.cursor)<0 or int(pending.cursor)>ids.size():return false
 		for i in int(pending.cursor):processed[pending.ids[i]]=true
 	for k in records:
@@ -2080,19 +2236,6 @@ func restore(data:Dictionary)->bool:
 		var all_receipt_ids:Array=_stock.validation_reservation_ids_matching("build:") if _stock.has_method("validation_reservation_ids_matching") else (_stock.validation_reservation_ids() if _stock.has_method("validation_reservation_ids") else _stock.reservations_snapshot().keys())
 		for receipt in all_receipt_ids:
 			if str(receipt).begins_with("build:") and not expected.has(receipt):return false
-	var restored_priorities:Dictionary={}
-	if data.has("work_priorities"):
-		var saved_priority:Variant=data.work_priorities
-		if not saved_priority is Dictionary or saved_priority.size()!=2 or saved_priority.get("policy")!=WORK_PRIORITY_POLICY or not saved_priority.get("entries") is Dictionary or saved_priority.entries.is_empty() or saved_priority.entries.size()>MAX_WORK_PRIORITIES:return false
-		for id in saved_priority.entries:
-			if not id is String or not _whole(saved_priority.entries[id]) or int(saved_priority.entries[id]) not in [0,2]:return false
-			if not records.has(id):
-				if not id.begins_with("BUILDJOB-"):return false
-				var serial:String=id.substr(9)
-				if serial.length()!=8 or not serial.is_valid_int() or int(serial)<1 or int(serial)>int(data.recipe_serial) or id!="BUILDJOB-%08d"%int(serial):return false
-				var job:Dictionary=_stock.job(id)
-				if job.is_empty() or not records.has(str(job.station_instance)):return false
-			restored_priorities[id]=int(saved_priority.entries[id])
 	var basket=BasketStorage.new()
 	if not basket.restore(_stock,records,day,int(data.calendar_offset)):return false
 	_basket_storage=basket
@@ -2459,7 +2602,8 @@ func execute_command(cmd:Dictionary)->Dictionary:
 func advance_calendar(target_day:int,budget:int)->Dictionary:
 	# Recommended production integration: one authoritative ordered calendar.
 	# Each day first completes its 24 workshop hours; then all building work,
-	# maintenance wear and station availability are committed in ID order.
+	# maintenance wear and station availability are committed in deterministic
+	# material-priority order (stable IDs for equal priority).
 	# UI cannot mutate between the two boundaries. No wall-clock dependence.
 	if not _stock.has_method("advance_budget") or _stock.get("clock")==null:return _result(false,"production_calendar_unavailable")
 	if target_day<_day or (pending_work() and target_day<=_day) or target_day>40000000 or budget<1 or budget>100000:return _result(false,"invalid_calendar_target")

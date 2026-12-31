@@ -310,6 +310,12 @@ func _frontage_dense_test()->void:
 		check(view.ok and view.total==130 and view.truncated and view.rows.size()==128 and view.rows.all(func(row):return row.severity==1),"Exact dense 128 nearest maintained sites displayed; no routes invented")
 	check(JSON.stringify([owner.snapshot(),stock.snapshot()],"",true,true).sha256_text()==before,"Repeated dense frontage query read-only")
 	timings.sort();print("CITY_FRONTAGE_BOUNDED_HOST sites=130 displayed=128 day=",day," samples=5 median_us=",timings[2]," max_us=",timings.back()," state=",before)
+	var condition_timings:Array[int]=[];var condition:Dictionary={}
+	for i in 5:
+		var start:=Time.get_ticks_usec();condition=owner.planning_condition(area[0],area[1]);condition_timings.append(Time.get_ticks_usec()-start)
+		check(condition.ok and condition.total==130 and condition.truncated and condition.rows.size()==128 and condition.rows.all(func(row):return row.severity==3 and row.days_to_threshold>0),"Dense condition owner keeps exact nearest 128 paid structures")
+	check(JSON.stringify([owner.snapshot(),stock.snapshot()],"",true,true).sha256_text()==before,"Repeated 128-row condition inspection read-only")
+	condition_timings.sort();print("CITY_CONDITION_BOUNDED_HOST sites=130 displayed=128 day=",day," samples=5 median_us=",condition_timings[2]," max_us=",condition_timings.back()," state=",before)
 
 func _positive_coverage_tests()->void:
 	var w:=FlatWorld.new();check(w.configure_virtual(20261231),"Service evidence fixture world")
@@ -568,6 +574,7 @@ func _maintenance_backlog_test()->void:
 	var specs:Array=[[Routes.ID,750080,750120],["BLD-000001",750100,750120],["BLD-000001",750120,750120],["BLD-000001",750140,750120]]
 	var ids:Array=[];var bill:Dictionary={"hazelnut":1200,"rainwater":1200}
 	for spec in specs:
+		w.conditional=ids.size()==2
 		var plan:=place(s,spec[0],spec[1],spec[2])
 		check(plan.ok,"Ordinary maintenance fixture site planned")
 		if not plan.ok:return
@@ -582,6 +589,7 @@ func _maintenance_backlog_test()->void:
 	for res in bill:check(s.production.credit_external(res,int(bill[res]),"fixture:maintenance:"+str(res)),"Explicit finite material and rations")
 	var before:=_state(s)
 	check(s.construction.maintenance_backlog().ok and s.construction.maintenance_backlog().rows.is_empty(),"Unfinished projects never appear as worn buildings")
+	check(s.planning_coverage(home,"condition",0).sites.is_empty(),"Unfinished plans do not paint condition cells")
 	check(_state(s)==before,"Read-only empty backlog")
 	var day:=0
 	while day<15 and not ids.slice(0,3).all(func(id):return s.construction.structurally_ready(id)):
@@ -589,10 +597,41 @@ func _maintenance_backlog_test()->void:
 	check(ids.slice(0,3).all(func(id):return s.construction.structurally_ready(id)) and not s.construction.structurally_ready(ids[3]),"Three paid completed sites and one genuinely unfinished project")
 	if not ids.slice(0,3).all(func(id):return s.construction.structurally_ready(id)):return
 	day+=1;check(_advance(s,day),"Ordinary wear without automatic repair")
+	# One declared accelerated QA research point, purchased through the real
+	# owner. No sale, tax, private balance injection or construction fee.
+	s.research.earned+=1
+	check(s.command({"api":1,"action":"research_unlock","research_id":"currency_cloth"},day).ok and s.money.active() and s.money.public_balance==0 and s.money.audit().valid,"Actual trade-only OriginCoin active with zero public funds")
+	var currency_before:Dictionary=s.money.snapshot()
+	var balance_before:Dictionary=s.money.audit()
 	var route_id:String=ids[0];var owner=s.construction
 	var report:Dictionary=owner.maintenance_backlog()
 	check(report.ok and report.total==3 and report.rows.size()==3 and report.rows[0].condition<=report.rows[1].condition and report.rows[1].condition<=report.rows[2].condition,"Actual worn condition ordered lowest first")
 	check(owner.maintenance_backlog(5000).rows.is_empty() and not owner.maintenance_backlog(0).ok,"Real threshold filter rejects invalid or inapplicable conditions")
+	var survey:Dictionary=s.planning_coverage(home,"condition",day)
+	var evidence:Dictionary={}
+	for site in survey.sites:evidence[site.id]=site
+	check(survey.ok and survey.cells.size()==81 and evidence.size()==3 and not evidence.has(ids[3]) and survey.summary.above_50_percent==3,"Actual exact tile condition layer shows completed structures only")
+	var ordinary:Dictionary=evidence.get(ids[1],{});var cautious:Dictionary=evidence.get(ids[2],{})
+	check(not ordinary.is_empty() and not cautious.is_empty() and not ordinary.conditional_site and cautious.conditional_site and cautious.wear_per_day==ordinary.wear_per_day+maxi(1,int(ordinary.wear_per_day)/2),"Conditional actual site wear is exactly the existing daily rule")
+	check(ordinary.days_to_threshold==(int(ordinary.condition)-Owner.MIN_OPERATIONAL_CONDITION)/int(ordinary.wear_per_day)+1 and cautious.days_to_threshold==(int(cautious.condition)-Owner.MIN_OPERATIONAL_CONDITION)/int(cautious.wear_per_day)+1,"Projected closure matches exact integral threshold")
+	var route_geo:Array=w.global_meters(evidence[route_id].lat,evidence[route_id].lon)
+	var paint:Dictionary=s.planning_coverage(w.from_global_meters(route_geo[0],route_geo[1]),"condition",day)
+	check(paint.cells[40].grade==3 and paint.cells[40].sites>0 and paint.scope.contains("not a storm forecast"),"Actual exact occupied cell and honest fixed-wear scope")
+	check(not s.planning_coverage(home,"condition",day-1).ok and s.planning_coverage(home,"condition",day)==survey,"Stale day rejected and deterministic same-day condition read")
+	var immutable:=_state(s)
+	var overview:=PlanningPanel.new();root.add_child(overview)
+	overview.configure(func():return s,func():return home)
+	overview.open_for_world()
+	overview._overlay_mode.select(9);overview._refresh_overlay()
+	var navigations:Array=[]
+	overview.maintenance_site_requested.connect(func(id):navigations.append(id))
+	var navigation_index:int=overview._condition_ids.find(route_id)
+	check(navigation_index>=0 and overview._condition_open.visible and overview._overlay_summary.text.contains("estimated") and overview._overlay_summary.text.contains("missing river gravel ×2"),"Actual maintenance layer shows exact material shortage and selectable paid structure")
+	if navigation_index>=0:
+		overview._condition_picker.select(navigation_index);overview._condition_picker.item_selected.emit(navigation_index);overview._condition_open.pressed.emit()
+		check(navigations==[route_id] and _state(s)==immutable,"Open site emits only existing navigation, no repair or stock mutation")
+	overview.close_panel();overview.queue_free()
+	check(s.money.snapshot()==currency_before,"Condition survey and site navigation leave exact OriginCoin ledger unchanged")
 	var initial:Dictionary=owner.maintenance_repair_quote(route_id)
 	check(initial.ok and initial.materials=={"river_gravel":2} and initial.missing=={"river_gravel":2} and initial.labor_hours==8 and initial.initial_requested_workers==1 and not initial.workers_guaranteed and initial.suspends_operation,"Exact maintenance quote flags missing stock and only requested crew, no guarantee")
 	var commands:Array=[]
@@ -622,11 +661,22 @@ func _maintenance_backlog_test()->void:
 	check(commands.size()==1 and commands[0].action=="repair" and owner.get_instance(route_id).status=="repairing" and not owner.is_operational(route_id) and s.production.inventory_snapshot()==stock_before,"Explicit existing repair request suspends operation, no material consumed by click")
 	panel._repair.pressed.emit()
 	check(commands.size()==1 and owner.get_instance(route_id).repair_serial==1,"Repeated confirmation cannot duplicate repair")
+	check(s.money.snapshot()==currency_before and s.money.public_balance==0,"Actual repair request and inspection charge no currency")
+
+	var repairing:Dictionary=s.planning_coverage(home,"condition",day)
+	var repair_rows:Array=repairing.sites.filter(func(row):return row.id==route_id)
+	check(repair_rows.size()==1 and repair_rows[0].severity==1 and repair_rows[0].days_to_threshold==-1 and repair_rows[0].repair_hours_done==0 and repair_rows[0].shortage.is_empty(),"Actual accepted repair paints red and never claims fixed closure time")
 	var while_repair:Dictionary=owner.maintenance_backlog()
 	check(while_repair.rows.all(func(row):return row.id!=route_id) and while_repair.total==2,"Active repair absent from worn completed backlog")
 	day+=1;check(_advance(s,day),"Actual willing builder and elapsed maintenance work")
 	var worked:Dictionary=s.careers.snapshot().shifts
 	check(owner.is_operational(route_id) and owner.get_instance(route_id).repair_log.size()==1 and s.production.reservation("build:"+route_id+":repair:1").status=="consumed" and s.production.available("river_gravel")==0 and worked.values().any(func(row):return row.role=="builder" and row.station==route_id) and s.production.audit().valid,"Ordinary named paid repair completes with exact consumed receipt")
+	var repaired:Dictionary=s.planning_coverage(home,"condition",day)
+	var final_rows:Array=repaired.sites.filter(func(row):return row.id==route_id)
+	check(final_rows.size()==1 and final_rows[0].severity==3 and final_rows[0].condition==Owner.MAX_CONDITION and final_rows[0].repair_materials.is_empty(),"Actual finished paid repair returns full condition without a new request")
+	check(s.money.audit()==balance_before and s.money.snapshot().currency==currency_before.currency and s.money.snapshot().accounts==currency_before.accounts and s.money.trade_receipts().is_empty(),"Completed paid-material repair preserves every balance and receipt without fees, taxes or trade")
+	print("CITY_CONDITION_TRADE_ONLY_EVIDENCE day=",day," public=",s.money.public_balance," treasury=",s.money.treasury," purchase_receipts=",s.money.snapshot().currency.purchases.size()," trades=",s.money.trade_receipts().size())
+
 	panel.hide();panel.queue_free()
 	print("CITY_MAINTENANCE_REVIEW_EVIDENCE day=",day," repaired=",route_id," stock=",s.production.available("river_gravel")," state=",_state(s))
 
@@ -666,6 +716,26 @@ func _maintenance_dense_test()->void:
 		check(settled,"Actual bounded dense construction day")
 		if not settled:return
 	check(ids.all(func(id):return owner.structurally_ready(id)),"All 20 paid shelters completed")
+	var survey_point:Array=w.from_global_meters(750525,750500)
+	var current:Dictionary=owner.planning_condition(survey_point[0],survey_point[1])
+	var earliest:Dictionary=current.rows[0]
+	for item in current.rows:
+		if int(item.days_to_threshold)<int(earliest.days_to_threshold):earliest=item
+	var exact_target:int=day+int(earliest.days_to_threshold)
+	check(exact_target>day and exact_target<500,"Actual finite projection crossing is within ordinary owner test horizon")
+	var target_before:=exact_target-1
+	var settled_before:=false
+	for attempt in 100:
+		var tick:Dictionary=owner.advance_budget(target_before,1000)
+		if not tick.ok:break
+		if not tick.pending:settled_before=true;break
+	check(settled_before and owner.structurally_ready(str(earliest.id)),"Actual day immediately before projected closure remains structurally usable")
+	var before_crossing:Dictionary=owner.planning_condition(survey_point[0],survey_point[1])
+	check(before_crossing.rows.any(func(row):return row.id==earliest.id and row.days_to_threshold==1 and row.severity==2),"Actual below-50% structure remains amber until exact threshold")
+	check(owner.advance_budget(exact_target,1000).ok and not owner.structurally_ready(str(earliest.id)),"Actual next wear day crosses predicted operating threshold")
+	var crossed:Dictionary=owner.planning_condition(survey_point[0],survey_point[1])
+	check(crossed.rows.any(func(row):return row.id==earliest.id and row.days_to_threshold==0 and row.severity==1),"Actual below-threshold condition red")
+	print("CITY_CONDITION_THRESHOLD_EVIDENCE start_day=",day," predicted_closure=",exact_target," remaining_at_start=",earliest.condition," wear_per_day=",earliest.wear_per_day," actual_condition=",owner.get_instance(str(earliest.id)).condition)
 	# Real deterministic wear only; this is intentionally not a survival
 	# simulation. Even a below-threshold building never auto-repairs.
 	var done:=false
@@ -675,6 +745,8 @@ func _maintenance_dense_test()->void:
 		if not tick.pending:done=true;break
 	check(done and ids.all(func(id):return owner.get_instance(id).status=="complete" and int(owner.get_instance(id).repair_serial)==0),"500 actual wear days never trigger automatic service suspension")
 	var before:=JSON.stringify([owner.snapshot(),stock.snapshot()],"",true,true).sha256_text()
+	var all_red:Dictionary=owner.planning_condition(survey_point[0],survey_point[1])
+	check(all_red.ok and all_red.total==20 and all_red.rows.size()==20 and all_red.rows.all(func(row):return row.severity==1 and row.days_to_threshold==0),"Actual twenty aged sites report exact red unavailable condition, no invented disaster")
 	var report:Dictionary=owner.maintenance_backlog(5000)
 	check(report.ok and report.total==20 and report.rows.size()==16 and report.truncated and report.below_operation_condition==20,"Bounded lowest 16 of 20 actually worn and below-threshold structures")
 	for i in range(1,report.rows.size()):

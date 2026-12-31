@@ -71,7 +71,7 @@ func run()->void:
 		ck(bill.status=="consumed" and bill.requirements==d.stages[i].materials,"Exact paid original material bill")
 	var original:=checkpoint(w,s,e,camp)
 	var view:Dictionary=s.material_trade_view(trade_site.id,trade_site.lat,trade_site.lon,day)
-	ck(view.ok and view.rows.size()==5 and view.player_balance==0 and view.merchant_balance==12000 and view.rows.all(func(row):return int(row.merchant)==int(Trade.INITIAL[row.id])),"Explicit finite abstract counterpart lot; no player stock injection")
+	ck(view.ok and view.rows.size()==Trade.INITIAL.size() and Trade.LEGACY_INITIAL.size()==5 and Trade.NEW_GOODS.size()==12 and view.player_balance==0 and view.merchant_balance==12000 and view.rows.all(func(row):return int(row.merchant)==int(Trade.INITIAL[row.id])),"Explicit finite abstract counterpart lot; no player stock injection")
 	var remote:Array=w.geodesic(trade_site.lat,trade_site.lon,240,0)
 	ck(not s.material_trade_quote(trade_site.id,"sale","oak_log",1,remote[0],remote[1],day).ok and not s.material_trade_quote(starter.id,"sale","oak_log",1,starter.lat,starter.lon,day).ok,"Remote or wrong site cannot trade")
 	ck(not s.material_trade_quote(trade_site.id,"buy","oak_log",1,trade_site.lat,trade_site.lon,day).ok and not s.material_trade_quote(trade_site.id,"sale","oak_log",25,trade_site.lat,trade_site.lon,day).ok and not s.material_trade_quote(trade_site.id,"sale","oak_log",1.5,trade_site.lat,trade_site.lon,day).ok,"Zero buyer credits and invalid quantities rejected")

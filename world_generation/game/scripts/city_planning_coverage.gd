@@ -18,7 +18,7 @@ const CELL_M:=40.0
 const THERMAL_CELL_M:=8.0
 const SITE_REACH_M:=160.0
 const LOCAL_PROJECT_M:=32.0
-const MODES:=["water","hygiene","services","bottlenecks","routes","frontage","heat","cool","housing"]
+const MODES:=["water","hygiene","services","bottlenecks","routes","frontage","heat","cool","housing","condition"]
 static func cell_size(mode:String)->float:return THERMAL_CELL_M if mode in ["heat","cool"] else CELL_M
 static func _staff(rows:Array,key:String="station")->Dictionary:
 	var out:Dictionary={}
@@ -38,7 +38,7 @@ static func _site_ids(mode:String)->Array:
 	return []
 static func _fail(msg:String)->Dictionary:return {"ok":false,"reason":msg,"cells":[]}
 static func _severity(site:Dictionary,mode:String)->int:
-	if mode in ["bottlenecks","routes","frontage","heat","cool","housing"]:return int(site.get("severity",0))
+	if mode in ["bottlenecks","routes","frontage","heat","cool","housing","condition"]:return int(site.get("severity",0))
 	if not site.operational:return 1
 	return 3 if int(site.get("evidence",0))>0 else 2
 ## Exact positive-area intersection of a reserved tile footprint and the
@@ -68,8 +68,8 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 		for id in _site_ids(mode):reach=maxf(reach,float(Thermal.spec(id).get("radius_m",0)))
 		query_radius=ceilf(extent+reach+1.0)
 		if not is_finite(query_radius) or query_radius>600.0:return _fail("Thermal service exceeds the bounded local inspection range.")
-	var selected:Dictionary=c.planning_frontage(float(point[0]),float(point[1])) if mode=="frontage" else c.planning_sites(float(point[0]),float(point[1]),query_radius,_site_ids(mode),mode=="bottlenecks","shelter" if mode=="housing" else "")
-	if mode=="frontage" and not selected.get("ok",false):return _fail("Current local frontage unavailable.")
+	var selected:Dictionary=c.planning_frontage(float(point[0]),float(point[1])) if mode=="frontage" else c.planning_condition(float(point[0]),float(point[1])) if mode=="condition" else c.planning_sites(float(point[0]),float(point[1]),query_radius,_site_ids(mode),mode=="bottlenecks","shelter" if mode=="housing" else "")
+	if mode in ["frontage","condition"] and not selected.get("ok",false):return _fail("Current local "+mode+" unavailable.")
 	var sites:Array=selected.rows;var staff:Dictionary={};var visits:Dictionary={};var summary:Dictionary={};var scope:=""
 	var route_adjacency:Dictionary={};var housing:Dictionary={};var water_workers:Dictionary={}
 	match mode:
@@ -111,6 +111,9 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 		"frontage":
 			summary={"displayed_maintained_sites":sites.size(),"shared_route_edge":0,"near_route_without_edge":0,"no_near_maintained_tile_route":0,"proximity_limit_m":selected.proximity_limit_m,"legacy_sites_omitted":selected.legacy_sites_omitted,"legacy_routes_omitted_within_2km":selected.legacy_routes_omitted_within_2km}
 			scope="Completed maintained tile sites. Green: positive shared edge with a maintained tile route; amber: geometric gap within %dm but no shared edge (corner contact included); red: no maintained tile route within %dm. Planned/unusable and legacy untiled routes do not count. Not door access, travel, freight, traffic or a gameplay bonus."%[int(selected.proximity_limit_m),int(selected.proximity_limit_m)]
+		"condition":
+			summary={"displayed_structures":sites.size(),"structurally_unavailable":0,"worn_at_or_below_50_percent":0,"above_50_percent":0,"untiled_omitted":selected.untiled,"moving_omitted":selected.moving}
+			scope="Real reserved tiles of completed and repairing structures centered within 400m. Green: above 50%% condition; amber: at or below 50%% but structurally usable; red: repairing or below the %d%% operating threshold. Does not establish staffing or active service. Estimated days to threshold assume unchanged current fixed wear, no repair, no moving; siting caution increases wear, not a storm forecast. A repair request suspends structural use until paid work completes."%int(selected.operating_condition/100)
 		"heat","cool":
 			summary={"displayed_sites":sites.size(),"planned_or_blocked":0,"inactive_today":0,"active_today":0}
 			scope=("Heating" if mode=="heat" else "Cooling / shade")+" service eligibility at the 8m cell centers (not the entire colored cell). Green: owner reports active service today; amber: built but inactive today; red: planned, unavailable or research blocked. Actual relief depends on eligible location, weather, capacity and operating requirements. No guarantee of indoor climate, electricity or service to every citizen. Inspect again after site or day changes."
@@ -157,6 +160,9 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 			"frontage":
 				var status_key:String=["","no_near_maintained_tile_route","near_route_without_edge","shared_route_edge"][int(site.severity)]
 				summary[status_key]=int(summary[status_key])+1
+			"condition":
+				var status_key:String=["","structurally_unavailable","worn_at_or_below_50_percent","above_50_percent"][int(site.severity)]
+				summary[status_key]=int(summary[status_key])+1
 			"heat","cool":
 				var thermal:Dictionary=thermal_owner.coverage_site(str(site.id),day)
 				if thermal.is_empty() or str(thermal.get("mode",""))!=mode or str(thermal.get("instance_id",""))!=str(site.id) or not is_finite(float(thermal.get("radius_m",0))) or float(thermal.get("radius_m",0))<=0:return _fail("Current thermal owner evidence unavailable.")
@@ -179,9 +185,9 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 			var x:=float(p[0])+(ix-4)*cell_m;var z:=float(p[1])+(iz-4)*cell_m
 			if x<0 or z<0 or x>=w.side_length_m or z>=w.side_length_m:
 				cells.append({"column":ix,"row":iz,"outside":true,"grade":0,"sites":0});continue
-			var geo:Array=[] if mode in ["routes","frontage","housing"] else w.from_global_meters(x,z);var grade:=0;var nearby:=0
+			var geo:Array=[] if mode in ["routes","frontage","housing","condition"] else w.from_global_meters(x,z);var grade:=0;var nearby:=0
 			for site in sites:
-				if mode in ["routes","frontage","housing"]:
+				if mode in ["routes","frontage","housing","condition"]:
 					if mode=="housing" and not Tiles.valid_rectangle(site.tiles):continue
 					if not _tiles_in_cell(site.tiles,x,z):continue
 					var severity:=_severity(site,mode)

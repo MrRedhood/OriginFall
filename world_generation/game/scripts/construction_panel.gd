@@ -143,6 +143,9 @@ var _transfer_ticket:Dictionary={}
 var _transfer_source:=""
 var _project_priority_button:Button
 var _project_priority_ticket:Dictionary={}
+var _material_queue_button:Button
+var _material_queue_info:Label
+var _material_queue_review:Dictionary={}
 var _recipe_priority_button:Button
 var _recipe_priority_ticket:Dictionary={}
 var _cancel:Button
@@ -199,6 +202,11 @@ var _notice_provider:Callable
 var _notice_button:Button
 var _notice_info:RichTextLabel
 var _notice_identity:Array=[]
+var _livestock_supply_provider:Callable
+var _livestock_supply_button:Button
+var _livestock_supply_info:Label
+var _livestock_supply_check:Dictionary={}
+var _livestock_supply_policy:=""
 var _livestock_keeper_provider:Callable
 var _livestock_keeper_rows:Array=[]
 var _livestock_keeper_pen:=""
@@ -306,6 +314,7 @@ func _reject_binding()->bool:
 	_job_crew_row.hide()
 	_transfer_box.hide();_transfer_ticket={};_transfer_source=""
 	_project_priority_button.hide();_recipe_priority_button.hide();_project_priority_ticket={};_recipe_priority_ticket={}
+	_clear_material_queue_review();_material_queue_button.hide()
 	for button in [_place,_preview_action,_set_crew,_cancel,_repair,_start,_cancel_recipe,_job_crew_less,_job_crew_more,_stock_reference,_collect_water,_clearance_button,_worker_clearance_button]:
 		button.disabled=true
 	for control in [_clearance_picker,_clearance_detail,_clearance_button,_worker_clearance_button,_water_label,_collect_water,_project_progress,_path_snap]:control.hide()
@@ -316,6 +325,8 @@ func _reject_binding()->bool:
 	if _quota_panel!=null:_quota_panel.hide()
 	if _basket_panel!=null:_basket_panel.update_view({})
 	if _livestock_breeding_box!=null:_livestock_breeding_box.hide()
+	if not _livestock_supply_check.is_empty() and _livestock_supply_check.pen!=_current_instance:
+		_livestock_supply_check={};_livestock_supply_info.hide()
 	_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1;_livestock_keeper_pen="";_livestock_keeper_current=""
 	_message.text=_last_message;_message.add_theme_color_override("font_color",(UITheme.CITY_WARN if _city_style else UITheme.WARNING))
 	site_preview_changed.emit({})
@@ -342,6 +353,7 @@ func _switch_tab(index:int)->void:
 	if index<0 or index>=_tab_pages.size():return
 	_set_review_mode(false)
 	if index!=_active_tab:
+		_clear_material_queue_review()
 		_forget_review()
 		if _route_strip_panel!=null:_route_strip_panel.clear(false)
 	_active_tab=index
@@ -453,7 +465,7 @@ func _build_ui()->void:
 	_maintenance_open=_button(col,"Maintenance backlog",_toggle_maintenance_backlog);_maintenance_open.name="MaintenanceBacklog"
 	_maintenance_box=VBoxContainer.new();col.add_child(_maintenance_box);_maintenance_box.hide()
 	_maintenance_filter=_option(_maintenance_box,func(_i):_inspect_maintenance_backlog());_maintenance_filter.name="MaintenanceConditionFilter"
-	for spec in [["All worn",10000],["90% or below",9000],["75% or below",7500],["50% or below",5000]]:_maintenance_filter.add_item(spec[0],spec[1])
+	for spec in [["All worn",10000],["90% or below",9000],["75% or below",7500],["50% or below",5000],["Ready for review",10001]]:_maintenance_filter.add_item(spec[0],spec[1])
 	_maintenance_filter.select(0)
 	_maintenance_refresh=_button(_maintenance_box,"Refresh list",_inspect_maintenance_backlog);_maintenance_refresh.name="MaintenanceRefresh"
 	_maintenance_info=Label.new();_maintenance_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_maintenance_box.add_child(_maintenance_info)
@@ -465,6 +477,9 @@ func _build_ui()->void:
 	_notice_button=_button(col,"Read public notice board",_read_notice_board);_notice_button.name="ReadPublicNoticeBoard";_notice_button.custom_minimum_size.y=48;_notice_button.hide()
 	_notice_info=_info(col,24);_notice_info.name="PublicNoticeReport";_notice_info.hide()
 	_livestock_breeding_box=VBoxContainer.new();col.add_child(_livestock_breeding_box);_livestock_breeding_box.hide()
+	_livestock_supply_button=_button(_livestock_breeding_box,"Check upcoming animal supplies",_inspect_livestock_supplies)
+	_livestock_supply_button.name="LivestockSupplyCheck";_livestock_supply_button.custom_minimum_size.y=48
+	_livestock_supply_info=Label.new();_livestock_supply_info.name="LivestockSupplyReport";_livestock_supply_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_livestock_breeding_box.add_child(_livestock_supply_info);_livestock_supply_info.hide()
 	_heading(_livestock_breeding_box,"Herd breeding")
 	var breed_help:=Label.new();breed_help.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;breed_help.text="New conception target (0 = pause). Existing pregnancies continue if healthy and space is available. The target does not cull animals, forbid capture, or change physical capacity.";_livestock_breeding_box.add_child(breed_help)
 	_livestock_target=SpinBox.new();_livestock_target.name="LivestockBreedingTarget";_livestock_target.min_value=0;_livestock_target.max_value=0;_livestock_target.step=1;_livestock_target.custom_minimum_size.y=48;_livestock_target.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_livestock_breeding_box.add_child(_livestock_target)
@@ -512,6 +527,8 @@ func _build_ui()->void:
 	_crew=SpinBox.new();_crew.min_value=0;_crew.max_value=16;_crew.step=1;_crew.size_flags_horizontal=Control.SIZE_EXPAND_FILL;workers_row.add_child(_crew)
 	_set_crew=_button(workers_row,"Apply",_apply_crew)
 	_project_priority_button=_button(col,"Work priority: Normal",func():_cycle_work_priority(_project_priority_ticket));_project_priority_button.name="ProjectWorkPriority";_project_priority_button.hide()
+	_material_queue_button=_button(col,"Review material queue",_review_material_queue);_material_queue_button.name="ReviewMaterialQueue";_material_queue_button.custom_minimum_size.y=48;_material_queue_button.hide()
+	_material_queue_info=Label.new();_material_queue_info.name="MaterialQueueForecast";_material_queue_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_material_queue_info.size_flags_horizontal=Control.SIZE_EXPAND_FILL;col.add_child(_material_queue_info);_material_queue_info.hide()
 	_transfer_box=VBoxContainer.new();col.add_child(_transfer_box);_transfer_box.hide()
 	_transfer_info=Label.new();_transfer_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_transfer_box.add_child(_transfer_info)
 	_transfer_picker=_option(_transfer_box,_select_transfer_source);_transfer_picker.name="ProjectCrewDonor"
@@ -595,10 +612,12 @@ func _build_ui()->void:
 
 func set_mobile_touch_style(height:float,font:int)->void:
 	_review_touch=height;_review_font=font
-	for button in [_project_priority_button,_recipe_priority_button]:
+	for button in [_project_priority_button,_recipe_priority_button,_material_queue_button]:
 		if is_instance_valid(button):
 			if button.custom_minimum_size.y!=height:button.custom_minimum_size.y=height
 			if button.get_theme_font_size("font_size")!=font:button.add_theme_font_size_override("font_size",font)
+	if is_instance_valid(_material_queue_info):_material_queue_info.add_theme_font_size_override("font_size",font)
+	if is_instance_valid(_material_queue_button):_material_queue_button.custom_minimum_size.y=maxf(48.0,height)
 	if is_instance_valid(_transfer_box):
 		for control in [_transfer_picker,_transfer_action]:
 			if control.custom_minimum_size.y!=height:control.custom_minimum_size.y=height
@@ -631,7 +650,7 @@ func set_mobile_touch_style(height:float,font:int)->void:
 		_livestock_apply.custom_minimum_size.y=maxf(height,48.0)
 		_livestock_apply.add_theme_font_size_override("font_size",font)
 	if _livestock_priority!=null:
-		for control in [_livestock_priority,_livestock_apply_priority,_livestock_triage,_livestock_staples,_livestock_keeper_picker,_livestock_keeper_apply]:
+		for control in [_livestock_priority,_livestock_apply_priority,_livestock_triage,_livestock_staples,_livestock_keeper_picker,_livestock_keeper_apply,_livestock_supply_button]:
 			control.custom_minimum_size.y=maxf(height,48.0)
 			control.add_theme_font_size_override("font_size",font)
 	if _basket_panel!=null:_basket_panel.set_mobile_touch_style(height,font)
@@ -685,6 +704,32 @@ func _read_notice_board()->void:
 	var result:Variant=_notice_provider.call(_current_instance)
 	if not result is Dictionary:result={"ok":false,"reason":"Unavailable notice board."}
 	_notice_info.text=NoticeBoard.text(result);_notice_info.show()
+
+func bind_livestock_supply_check(provider:Callable)->void:
+	_livestock_supply_provider=provider;_livestock_supply_check={}
+	if is_instance_valid(_livestock_supply_info):_livestock_supply_info.hide()
+	if _binding_current() and not _current_instance.is_empty():_refresh_instance()
+
+func _supply_policy_key(pen:Dictionary)->String:
+	return JSON.stringify([pen.get("animals"),pen.get("protect_staples"),pen.get("welfare_triage"),pen.get("care_target"),pen.get("preferred_keeper")])
+
+func _inspect_livestock_supplies()->void:
+	if not _guard_binding() or not _livestock_supply_provider.is_valid() or _livestock_supply_button.disabled:return
+	var q:Variant=_livestock_supply_provider.call(_current_instance)
+	if not q is Dictionary or not q.get("ok",false):
+		_livestock_supply_check={}
+		_livestock_supply_info.text=str(q.get("reason","Unavailable supply check.") if q is Dictionary else "Unavailable supply check.");_livestock_supply_info.show();return
+	_livestock_supply_check=q
+	_livestock_supply_policy=_supply_policy_key(_authority.progress(_current_instance).get("livestock",{}))
+	_livestock_supply_info.text="Day %d stock check • %d owned animals. Day %d rations were already prepared. Next preparation uses currently unreserved stock; this check is not a reservation.\nEligible idle keeper candidates (shared): %d / %d needed. If allocated here: %d animals served.\nFood (game units): %d needed • %d current forage + %d stored • %d short\nWater (game units): %d needed • %d stored • %d short\nStock contribution: %s\nOther pens, human rations, new growth, births and jobs may change the next preparation. Check again after changes."%[int(q.day),int(q.animals),int(q.day)+1,int(q.eligible_keepers),int(q.keeper_need),int(q.animals_served),int(q.food_need),int(q.food_from_forage),int(q.food_from_stock),int(q.food_short),int(q.water_need),int(q.water_from_stock),int(q.water_short),_resources(q.inputs)]
+	_livestock_supply_info.show()
+
+func _refresh_livestock_supply_check(pen:Dictionary)->void:
+	if not is_instance_valid(_livestock_supply_button):return
+	_livestock_supply_button.visible=_livestock_supply_provider.is_valid()
+	_livestock_supply_button.disabled=not bool(pen.get("policy_editable",false)) or _livestock_apply.disabled
+	if _livestock_supply_check.is_empty() or _livestock_supply_check.pen!=_current_instance or int(_livestock_supply_check.day)!=_authority.current_day() or not _production.has_method("economy_revision") or int(_livestock_supply_check.stock_revision)!=_production.economy_revision() or _livestock_supply_policy!=_supply_policy_key(pen) or _livestock_supply_button.disabled:
+		_livestock_supply_info.hide();_livestock_supply_check={}
 
 func bind_livestock_keeper_options(provider:Callable)->void:
 	_livestock_keeper_provider=provider;_livestock_keeper_pen="";_livestock_keeper_current=""
@@ -1355,6 +1400,7 @@ func _refresh_instance()->void:
 	if _light_label!=null:_light_label.hide();_light_toggle.hide()
 	if _livestock_breeding_box!=null:_livestock_breeding_box.hide()
 	if _current_instance.is_empty():
+		_refresh_material_queue_review({})
 		_clear_notice()
 		if is_instance_valid(_trade_desk):_trade_desk.clear()
 		_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1;_livestock_keeper_pen="";_livestock_keeper_current=""
@@ -1363,6 +1409,7 @@ func _refresh_instance()->void:
 		_demolish.hide();_demolish_info.hide();_demolition_ticket={}
 		_work_label.text="Place a blueprint to begin.";_set_crew.disabled=true;_cancel.disabled=true;_cancel.hide();_repair.disabled=true;_repair.hide();return
 	var b:Dictionary=_authority.get_instance(_current_instance)
+	_refresh_material_queue_review(b)
 	_refresh_material_trade(b)
 	_refresh_notice_controls(b)
 	var p:Dictionary=_authority.progress(_current_instance)
@@ -1370,6 +1417,7 @@ func _refresh_instance()->void:
 	_crew.value=int(b.crew)
 	_work_label.text="%s • %s\n%s/%s crew-hours • condition %.1f%%\nCrew: %s | Missing: %s"%[str(b.status).capitalize(),p.stage_name,p.labor_done,p.labor_total,p.condition_percent,b.crew,_resources(p.material_shortage)]
 	_work_label.text+="\nOrientation: %d°"%int(b.get("orientation_deg",0))
+	if not _project_priority_ticket.is_empty():_work_label.text+="\nPriority applies to willing crew and new material requests; reserved materials stay with their project."
 	if p.has("construction_upgrade"):
 		var upgrade:Dictionary=p.construction_upgrade
 		_work_label.text+="\nPlacement upgrades: +%d%% construction speed · %d%% material saving"%[int(upgrade.get("speed_pct",0)),int(upgrade.get("material_pct",0))]
@@ -1419,6 +1467,7 @@ func _refresh_instance()->void:
 			_livestock_staples.disabled=_livestock_apply.disabled
 			_work_label.text+="\nStaple protection: "+("enabled" if _livestock_staples_enabled else "disabled")+"\nLast paid supplies: "+_resources(pen.get("last_supply",{}))
 			_refresh_livestock_keeper()
+			_refresh_livestock_supply_check(pen)
 		else:_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1;_livestock_keeper_pen="";_livestock_keeper_current=""
 		if not str(pen.get("blocked","")).is_empty():_work_label.text+="\n"+str(pen.blocked)
 	else:_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1;_livestock_keeper_pen="";_livestock_keeper_current=""
@@ -1605,13 +1654,54 @@ func _refresh_job_detail()->void:
 			_job_detail.text+="\nRequested this job: %d / %d max (recipe maximum %d; %d unallocated). Citizens select shifts voluntarily."%[ticket.workers,ticket.max_workers,ticket.recipe_max_workers,ticket.available]
 			if int(ticket.workers)==0:_job_detail.text+="\nLabor paused; existing reservations remain held. Completed work may still deliver output."
 
+func _clear_material_queue_review()->void:
+	_material_queue_review={}
+	if is_instance_valid(_material_queue_info):_material_queue_info.hide();_material_queue_info.text=""
+
+func _material_queue_stamp(row:Dictionary={})->Array:
+	# This is a cheap staleness guard, not a recomputation of the queue.
+	# Any workshop command clears the review. Same-day external edits can
+	# change other requests: the displayed text is explicitly a snapshot.
+	if row.is_empty():row=_authority.get_instance(_current_instance)
+	var rev:int=int(_production.economy_revision()) if _production.has_method("economy_revision") else -1
+	return [_current_instance,_authority.current_day(),_authority.construction_serial(),rev,row.get("status"),row.get("stage_index"),row.get("receipt"),row.get("crew"),_authority.work_priority(_current_instance)]
+
+func _refresh_material_queue_review(row:Dictionary)->void:
+	if not is_instance_valid(_material_queue_button):return
+	var active:bool=not _current_instance.is_empty() and _authority.has_method("material_queue_forecast") and row.get("status") in ["planned","building","repairing"]
+	_material_queue_button.visible=active
+	_material_queue_button.disabled=not active or _project_priority_ticket.is_empty() or not bool(_ctx().get("quota_boundary",true))
+	if not active or _material_queue_button.disabled or not _material_queue_review.is_empty() and _material_queue_review.stamp!=_material_queue_stamp(row):_clear_material_queue_review()
+
+func _review_material_queue()->void:
+	if not _guard_binding() or _active_tab!=1 or not is_visible_in_tree() or _material_queue_button.disabled:return
+	var q:Dictionary=_authority.material_queue_forecast(_current_instance,int(_ctx().get("day",_authority.current_day())))
+	_material_queue_review={"stamp":_material_queue_stamp()}
+	if not q.get("ok",false):
+		_material_queue_info.text=str(q.get("reason","Review unavailable."));_material_queue_info.show();return
+	var text:="Stock snapshot • day %d • %s\nStage needs: %s"%[int(q.day),str(q.stage),_resources(q.requirements)]
+	if q.status=="held":
+		text+="\nAlready reserved for this project: "+_resources(q.held)+". Not taken from current stock again."
+		if int(q.crew_requested)==0:text+=" Crew request paused; reservation stays held."
+	elif q.status=="paused":
+		text+="\nCrew request paused; no new material request until crew is requested. Available now: "+_resources(q.available_now)+"."
+	else:
+		text+="\nAvailable now: "+_resources(q.available_now)
+		text+="\nEarlier fresh requests: %d affordable / %d short"%[int(q.earlier_affordable),int(q.earlier_blocked)]
+		text+="\nIf earlier requested crews work on today's stock: "+_resources(q.available_after_earlier)
+		text+="\nSelected shortage in that scenario: "+_resources(q.missing_after_earlier)
+		text+="\nEarlier held: %d • paused: %d (excluded from new requests)."%[int(q.earlier_held),int(q.earlier_paused)]
+		if int(q.receipt_capacity)==0:text+="\nReceipt ledger full; no new material reservation can currently be made."
+	text+="\nSnapshot only. Does not predict future deliveries, willing workers or guarantee a reservation. Recheck after changes."
+	_material_queue_info.text=text;_material_queue_info.show()
+
 func _refresh_work_priority_button(button:Button,id:String)->Dictionary:
 	button.hide();button.disabled=true
 	if id.is_empty() or not _authority.has_method("work_priority_quote"):return {}
 	var q:Dictionary=_authority.work_priority_quote(id)
 	if not q.get("ok",false):return {}
 	button.text="Work priority: %s • tap to change"%["Low","Normal","High"][int(q.priority)]
-	button.tooltip_text="High projects get earlier offers to willing idle workers. Equal priority keeps stable order. Crew requests and citizen choices are unchanged."
+	button.tooltip_text="High projects get earlier offers to willing idle workers and first new construction-stage material requests. Equal priority keeps stable order. No existing material reservation is taken away." if button==_project_priority_button else "High production jobs get earlier offers to willing idle workers. Equal priority keeps stable order. Crew requests, already paid inputs and citizen choices are unchanged."
 	button.disabled=false;button.show()
 	return q
 
@@ -1675,6 +1765,7 @@ func _send(action:Dictionary)->void:
 	if not _guard_binding():return
 	action["api"]=1
 	if not _dispatch.is_valid():return
+	_clear_material_queue_review()
 	var r=_dispatch.call(action)
 	if not r is Dictionary:_last_ok=false;_last_message="Command returned no result";refresh();return
 	_last_ok=bool(r.get("ok",false))
@@ -1762,7 +1853,8 @@ func _refresh_maintenance_backlog_state()->void:
 	if not is_instance_valid(_maintenance_open):return
 	_maintenance_open.disabled=not _authority.has_method("maintenance_backlog")
 	if not _maintenance_box.visible or _maintenance_report.is_empty():return
-	if _authority.pending_work() or not bool(_ctx().get("quota_boundary",true)) or int(_maintenance_report.get("day",-1))!=_authority.current_day():
+	var stock_changed:bool=bool(_maintenance_report.get("ready_only",false)) and _production.has_method("economy_revision") and int(_maintenance_report.get("stock_revision",-1))!=int(_production.economy_revision())
+	if stock_changed or _authority.pending_work() or not bool(_ctx().get("quota_boundary",true)) or int(_maintenance_report.get("day",-1))!=_authority.current_day():
 		_maintenance_select.disabled=true
 		_maintenance_info.text="Condition report changed or calendar busy. Refresh before selecting a building."
 
@@ -1778,7 +1870,8 @@ func _inspect_maintenance_backlog()->void:
 	_maintenance_select.disabled=true
 	if not bool(_ctx().get("quota_boundary",true)):
 		_maintenance_info.text="Wait for the completed local workday.";_maintenance_picker.clear();return
-	var q:Dictionary=_authority.maintenance_backlog(_maintenance_filter.get_selected_id())
+	var selected:int=_maintenance_filter.get_selected_id()
+	var q:Dictionary=_authority.maintenance_backlog(10000,true) if selected==10001 else _authority.maintenance_backlog(selected)
 	if not q.get("ok",false):
 		_maintenance_info.text=str(q.get("reason","Condition report unavailable."));_maintenance_picker.clear();return
 	_maintenance_report=q
@@ -1789,9 +1882,13 @@ func _maintenance_pick()->void:
 	if not _guard_binding() or _maintenance_report.is_empty():return
 	_refresh_maintenance_backlog_state()
 	if _authority.pending_work() or not bool(_ctx().get("quota_boundary",true)) or int(_maintenance_report.day)!=_authority.current_day():return
+	if bool(_maintenance_report.get("ready_only",false)) and _production.has_method("economy_revision") and int(_maintenance_report.get("stock_revision",-1))!=int(_production.economy_revision()):return
 	var rows:Array=_maintenance_report.rows;var index:int=_maintenance_picker.selected
 	_maintenance_select.disabled=index<0 or index>=rows.size()
 	_maintenance_info.text="Day %d · %d worn sites · %d below the operating condition threshold. Showing %d worst, lowest condition first."%[int(_maintenance_report.day),int(_maintenance_report.total),int(_maintenance_report.below_operation_condition),rows.size()]
+	if bool(_maintenance_report.get("ready_only",false)):
+		var blocks:Dictionary=_maintenance_report.blocked
+		_maintenance_info.text="Day %d · %d of %d worn sites individually match current material and requested crew-slot checks. Showing %d worst, lowest condition first.\nBlocked (first reason): %d busy/unavailable · %d missing materials · %d no requested slot · %d receipt limit.\nShared stock is not promised; actual willing crew not guaranteed."%[int(_maintenance_report.day),int(_maintenance_report.total),int(_maintenance_report.worn_total),rows.size(),int(blocks.request),int(blocks.materials),int(blocks.crew_slots),int(blocks.receipts)]
 	if not _maintenance_select.disabled:
 		var row:Dictionary=rows[index]
 		_maintenance_info.text+="\nSelected: %s · %.1f%% condition."%[str(row.name),float(row.condition)/100.0]
@@ -1804,6 +1901,12 @@ func _select_maintenance_site()->void:
 	if _maintenance_select.disabled:return
 	var rows:Array=_maintenance_report.get("rows",[]);var index:int=_maintenance_picker.selected
 	if index<0 or index>=rows.size():return
+	if bool(_maintenance_report.get("ready_only",false)):
+		# Same-day crew/operation changes may not touch the stock revision.
+		# Recheck the exact existing quote on selection before opening review.
+		var q:Dictionary=_authority.maintenance_repair_quote(str(rows[index].id))
+		if not q.get("ok",false) or not q.get("missing",{}).is_empty() or int(q.get("available_requested_slots",0))<=0 or (q.get("receipt_capacity")!=null and int(q.receipt_capacity)<=0):
+			_inspect_maintenance_backlog();_maintenance_info.text+="\nConditions changed. Select a currently ready building.";return
 	if not select_building_instance(str(rows[index].id)):_inspect_maintenance_backlog()
 
 func _refresh_repair_control(b:Dictionary)->void:

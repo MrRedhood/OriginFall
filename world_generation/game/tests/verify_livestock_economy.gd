@@ -445,6 +445,36 @@ func _selected_care_fixture(w,base:Dictionary,day:int)->void:
 	check(h.care_target(selected).is_empty() and not chosen.life.entities[target].alive and h.history==before and not h.set_care_target(record,chosen.life.entities[target],true),"Actual death clears preference, rejects deceased target and preserves supply history")
 	print("LIVESTOCK_SELECTED_CARE_EVIDENCE ",JSON.stringify({"day":day,"pen":selected,"selected":target,"ordinary":first,"paid_water":int(r[target].water_assigned),"thirst_after":chosen.life.entities[target].thirst,"control_thirst":control.life.entities[target].thirst,"keeper":"keeper-1","scope":"actual seeded herd and finite ration; no medical efficacy claim"}))
 
+# Exact selected-pen stock check against finite ordinary stock. The
+# preparation shares its actor-ration calculation; the check is not a
+# reservation or an extra day's simulation.
+func _supply_check_fixture(w,base:Dictionary,day:int)->void:
+	var state:=_copy_state(w,base);var h=state.life.husbandry
+	var pen: String=""
+	for id in h.pens:
+		if h.count(id)>=2:pen=id;break
+	check(not pen.is_empty(),"Actual populated multi-animal pen for supply check")
+	if pen.is_empty():return
+	var record:Dictionary=state.owner.get_instance(pen)
+	check(h.set_supply_priority(record,2),"Selected actual pen receives first subsequent allocation")
+	var water:int=state.stock.available("river_freshwater")
+	check(water>1 and state.stock.reserve_inputs({"river_freshwater":water-1},"fixture:next-supply-check"),"Finite actual unreserved water reduced to one unit")
+	var before:Dictionary=state.stock.snapshot()
+	var before_hash:String=state.life.state_hash()
+	var ready:Dictionary=h.supply_check(record,state.life,state.owner,state.stock,"Neolithic",day,["keeper-1","keeper-1"])
+	check(ready.ok and ready.animals==h.count(pen) and ready.eligible_keepers==1 and ready.keeper_need==1 and ready.animals_served==h.count(pen),"Exact actual pen needs and deduplicated named candidates")
+	check(ready.water_from_stock==1 and ready.water_short==ready.water_need-1 and ready.inputs.get("river_freshwater")==1,"Real one-unit free water and exact unmet requirement; held stock unavailable")
+	check(ready.food_from_forage+ready.food_from_stock+ready.food_short==ready.food_need and ready.food_from_forage<=h.pens[pen].forage,"Existing finite forage and stored food contribution reconcile")
+	var no_workers:Dictionary=h.supply_check(record,state.life,state.owner,state.stock,"Neolithic",day,[])
+	check(no_workers.ok and no_workers.animals_served==0 and no_workers.water_from_stock==0 and no_workers.food_from_stock==0 and no_workers.food_from_forage==ready.food_from_forage,"No actual eligible worker means no stored supply delivery, remaining local grazing only")
+	check(state.stock.snapshot()==before and state.life.state_hash()==before_hash,"Repeated supply checks never mutate current rations, identities, stock or history")
+	check(not h.supply_check(record,state.life,state.owner,state.stock,"Neolithic",day+1,[]).ok and not h.supply_check({},state.life,state.owner,state.stock,"Neolithic",day,[]).ok,"Reject unknown pen and unavailable future boundary")
+	check(_boundary(state,day+1,128,["keeper-1"]),"Next actual prepared ration uses same finite stock and real keeper")
+	var assigned:int=0
+	for r in h.pens[pen].rations.values():assigned+=int(r.water_assigned)
+	check(assigned==ready.water_from_stock and h.history["%s:%d"%[pen,day+1]].inputs.get("river_freshwater")==1 and state.stock.available("river_freshwater")==0 and state.stock.audit().valid,"Actual following preparation debits exactly reviewed water; complete owner ledger conserved")
+	print("LIVESTOCK_SUPPLY_CHECK_EVIDENCE ",JSON.stringify({"pen":pen,"day":day,"water_need":ready.water_need,"free_water":ready.water_from_stock,"water_short":ready.water_short,"food_need":ready.food_need,"food_from_stock":ready.food_from_stock,"forage":ready.food_from_forage,"real_next_water":assigned,"no_worker_water":no_workers.water_from_stock,"state_sha256":before_hash}))
+
 # Identical actual six-pen branches, same available workers and finite
 # stored feed. Merely opting out of staple fallback preserves barley
 # without producing free rations when dedicated fodder runs low.
@@ -638,6 +668,7 @@ func _keeper_full_session()->void:
 	var panel=PanelScript.new();root.add_child(panel);panel.position=Vector2(20,20);panel.size=Vector2(600,750)
 	check(panel.bind(s.construction,s.production,func():return s.context(record.lat,record.lon),func(cmd):return s.command(cmd,day)) and panel.select_building_instance(pen),"Bind actual normal keeper Projects UI")
 	panel.bind_livestock_keeper_options(s.livestock_keeper_options)
+	panel.bind_livestock_supply_check(s.livestock_supply_check)
 	panel._switch_tab(1);panel.set_mobile_touch_style(120,32)
 	for n in range(5):await process_frame
 	check(panel._livestock_keeper_box.is_visible_in_tree() and panel._livestock_keeper_rows.size()==options.options.size(),"Actual bounded named options shown")
@@ -653,6 +684,23 @@ func _keeper_full_session()->void:
 	for n in range(4):await process_frame
 	check(panel.shown_state().ok and life.husbandry.preferred_keeper(pen)==chosen and panel._work_label.text.contains(str(options.options.back().name)),"Actual player preference command and named display")
 	check(s.production.snapshot()==stock_before,"Preferred worker policy does not spend or reserve supplies prematurely")
+	var checked:Dictionary=s.livestock_supply_check(pen)
+	check(checked.ok and checked.animals==1 and checked.eligible_keepers==mini(32,s._idle_searchers(day+1,[]).size()),"Actual normal session supply reader uses current willing adult owner without promising workers")
+	check(not s.livestock_supply_check("forged-pen").ok,"Normal session rejects unavailable pen")
+	panel._tab_scroll.ensure_control_visible(panel._livestock_supply_button)
+	for n in 8:await process_frame
+	var supply_button:Button=panel._livestock_supply_button
+	var supply_point:=Geometry.point(supply_button,supply_button.size*.5)
+	check(supply_button.is_visible_in_tree() and not supply_button.disabled and supply_button.size.y*Geometry.window_from_local(supply_button).y.length()>=47.5 and Rect2(Vector2.ZERO,Vector2(root.size)).has_point(supply_point),"Actual visible mobile supply button is touch-sized")
+	var before_supply:String=life.state_hash()
+	for pressed in [true,false]:
+		var event:=InputEventMouseButton.new();event.position=supply_point;event.global_position=supply_point;event.button_index=MOUSE_BUTTON_LEFT;event.pressed=pressed;root.push_input(event,false)
+	for n in 4:await process_frame
+	check(panel._livestock_supply_info.visible and panel._livestock_supply_check==checked and panel._livestock_supply_info.text.contains("Water (game units): %d needed"%checked.water_need) and panel._livestock_supply_info.text.contains("not a reservation") and panel._livestock_supply_info.text.contains("already prepared"),"Physical player supply check displays actual requirements and unpaid future caveat")
+	check(life.state_hash()==before_supply and s.production.snapshot()==stock_before,"Actual UI supply check changes neither stock nor animal authority")
+	# Explicit presentation-only stale stock receipt, not a fake resource change.
+	panel._livestock_supply_check.stock_revision-=1;panel.refresh()
+	check(not panel._livestock_supply_info.visible and panel._livestock_supply_check.is_empty(),"Refresh hides a stale stock-revision estimate")
 	panel.queue_free();await process_frame
 	var save:Dictionary=s.snapshot(life)
 	var xy:Array=w.global_meters(s.camp.point[0],s.camp.point[1]);var ledger=Regions.new();ledger.configure(w.world_seed)
@@ -908,6 +956,7 @@ func run()->void:
 	check(e.husbandry.prepare(arrival,e,c,p,KEEPERS,"Neolithic") and e.husbandry.snapshot()==initial_state and p.available("river_freshwater")==initial_stock,"Same completed day is idempotent")
 	_priority_fixture(w,base,arrival+1)
 	_triage_fixture(w,base,arrival+1)
+	_supply_check_fixture(w,base,arrival)
 	_selected_care_fixture(w,base,arrival+1)
 	_staples_fixture(w,base,arrival+1)
 	_keeper_fixture(w,base,arrival+1)

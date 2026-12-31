@@ -84,7 +84,7 @@ func run()->void:
 	ck(panel._site_label.text.contains("Freshwater estimate: 100.0 m") and panel._site_label.text.contains("Ground moisture index: 40%") and panel._site_label.text.contains("Site rule: drained ground") and panel._site_label.text.contains("not access or potable supply"),"Honest readable survey detail")
 	panel._set_review_mode(true);panel.refresh();await process_frame
 	var receipt:Dictionary=panel._review_card.current
-	ck(str(receipt.survey_brief).contains("3.1×2.2 m") and str(receipt.survey_brief).contains("2.0°/12.0°") and str(receipt.survey_water_note).contains("100.0 m") and str(receipt.survey_issue).contains("seasonal wind") and panel._review_card.full_detail.text.contains("OriginCoin"),"Compact live survey retains actual caution and price/material bill")
+	ck(str(receipt.survey_brief).contains("3.1×2.2 m") and str(receipt.survey_brief).contains("2.0°/12.0°") and str(receipt.survey_water_note).contains("100.0 m") and str(receipt.survey_issue).contains("seasonal wind") and not receipt.total_materials.is_empty() and receipt.total_materials==panel._review_total and panel._review_card.full_detail.text.contains("Materials (needed / available now)") and panel._review_card.full_detail.text.contains("Total work:") and not panel._review_card.full_detail.text.contains("OriginCoin"),"Compact live survey retains actual caution and exact material/labor bill without currency fee")
 	panel._set_review_mode(false);panel.refresh()
 	ck(outline.marker.visible and outline.orientation_marker.visible and outline.marker.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX].size()==48 and outline.orientation_marker.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX].size()==9,"real bounded footprint and directional marker")
 	_place_button()

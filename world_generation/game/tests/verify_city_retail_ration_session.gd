@@ -28,7 +28,7 @@ func run()->void:
 	var surface:=Control.new();root.add_child(surface);surface.size=Vector2(640,320)
 	var row:=HBoxContainer.new();surface.add_child(row)
 	var hud:=Hud.new();hud._root=surface;hud._city_dock_row=row;hud._pending=true
-	hud.configure_city_finance(provider,Callable(),command)
+	hud.configure_city_finance(provider,command)
 	hud._finance_button.pressed.emit()
 	await process_frame;await process_frame
 	hud._fit_modal(hud._finance_dialog)

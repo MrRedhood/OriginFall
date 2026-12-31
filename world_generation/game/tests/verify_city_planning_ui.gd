@@ -151,6 +151,11 @@ func run()->void:
 	panel._overlay_refresh.pressed.emit()
 	panel._overlay_mode.select(8);panel._overlay_mode.item_selected.emit(8)
 	ck(scene.planning_coverage_mesh.visible and scene.planning_coverage_mesh.current_mode=="housing" and scene.planning_coverage_mesh.triangles==324 and scene.planning_coverage_mesh.samples==181 and panel._overlay_summary.text.contains("current bed shortage") and panel._overlay_summary.text.contains("not a permanent household assignment") and panel._overlay_mode.custom_minimum_size.y*Geometry.window_from_local(panel._overlay_mode).y.length()>=47.5,"Actual compact housing layer uses real live shelter capacity, honest observations, bounded mesh and 48px selector")
+	panel._overlay_mode.select(9);panel._overlay_mode.item_selected.emit(9)
+	ck(scene.planning_coverage_mesh.visible and scene.planning_coverage_mesh.current_mode=="condition" and scene.planning_coverage_mesh.triangles==324 and scene.planning_coverage_mesh.samples==181 and panel._overlay_summary.text.contains("not a storm forecast") and not panel._condition_picker.visible and not panel._condition_open.visible,"Actual compact condition layer shows real empty completed-site grid, no bogus damaged structures")
+	panel._dated_inspected_day+=1;panel._process(0.0)
+	ck(not scene.planning_coverage_mesh.visible and panel._overlay_cells.all(func(cell):return cell.color==Color("#52605d")) and not panel._condition_open.visible,"Stale condition report clears both meshes and action")
+	panel._overlay_refresh.pressed.emit()
 	panel.close_panel()
 	ck(not panel.visible and not scene.planning_coverage_mesh.visible and scene.site_footprint.current.is_empty() and panel._overlay_cells.all(func(cell):return cell.color==Color("#52605d")),"Close clears footprint, 2D coverage and mesh and restores world")
 	scene._toggle_workshop();var desk=scene.construction_panel
@@ -177,6 +182,29 @@ func run()->void:
 		var extent:Vector3=scene.site_footprint.ring.mesh.get_aabb().size
 		ck(absf(extent.x-water_reach*2.0)<1.0 and absf(extent.z-water_reach*2.0)<1.0,"Actual world-meter ring diameter equals twice authoritative manual radius")
 	else:ck(false,"Actual manual water ring mesh")
+	desk.hide()
+	# Complete an actual paid source building through the live calendar;
+	# no fake condition row, direct state mutation or forced repair.
+	ck(scene._workshop_command({"api":1,"action":"set_crew","instance_id":str(placed.id),"workers":4}).ok,"Actual source requests ordinary willing builders")
+	ck(w.production.credit_external("hazelnut",400,"test:condition-ui:rations") and w.production.credit_external("rainwater",400,"test:condition-ui:water"),"Finite explicit fixture rations for live construction")
+	var target_day:int=scene._current_game_day()+4
+	scene.living.request_days(4)
+	var advanced:bool=await wait_until(func():return scene._current_game_day()>=target_day and scene.living.calendar_target==0 and scene._economy_settled(),150000)
+	ck(advanced and w.construction.structurally_ready(str(placed.id)) and int(w.construction.get_instance(str(placed.id)).condition)<10000,"Actual completed paid source and elapsed daily wear")
+	if advanced and w.construction.structurally_ready(str(placed.id)):
+		hud._planning_button.pressed.emit()
+		panel.find_child("PlanningTabs",true,false).current_tab=1
+		panel._overlay_mode.select(9);panel._overlay_mode.item_selected.emit(9)
+		for i in 6:await process_frame
+		var selected:int=panel._condition_ids.find(str(placed.id))
+		ck(selected>=0 and panel._condition_picker.visible and panel._condition_open.visible and panel._condition_picker.custom_minimum_size.y*Geometry.window_from_local(panel._condition_picker).y.length()>=47.5 and panel._condition_open.custom_minimum_size.y*Geometry.window_from_local(panel._condition_open).y.length()>=47.5,"Actual compact completed-site option and open-review physical touch controls")
+		if selected>=0:
+			panel._condition_picker.select(selected);panel._condition_picker.item_selected.emit(selected)
+			var state_before:String=JSON.stringify([w.construction.snapshot(),w.production.snapshot()],"",true,true).sha256_text()
+			panel._condition_open.pressed.emit()
+			ck(not panel.visible and desk.visible and desk._current_instance==str(placed.id) and desk._active_tab==1 and JSON.stringify([w.construction.snapshot(),w.production.snapshot()],"",true,true).sha256_text()==state_before,"Actual site navigation opens Projects without mutation or service suspension")
+			desk._repair.pressed.emit()
+			ck(not desk._repair_ticket.is_empty() and desk._repair_info.text.contains("suspends operation") and w.construction.structurally_ready(str(placed.id)) and JSON.stringify([w.construction.snapshot(),w.production.snapshot()],"",true,true).sha256_text()==state_before,"Fresh explicit repair review, no click-through repair or stock mutation")
 	desk.hide()
 	ck(w.production.audit().valid and w.living_population()==30,"Population and production conserved")
 	print("CITY_PLANNING_UI_QA checks=",checks," failures=",failures)

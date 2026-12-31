@@ -140,7 +140,7 @@ func run()->void:
 	check(scene.hud_layout._research_button!=null,"Central technology menu button")
 	check(not scene._city_research_buy("currency_cloth").ok and not scene._city_tax_rate(10).ok,"Currency needs earned research; new tax policies are retired")
 	hud._finance_button.pressed.emit()
-	check(hud._finance_dialog.visible and hud._finance_apply.disabled and hud._finance_detail.text.contains("currency not invented"),"OriginCoin finance panel correctly locked in barter era")
+	check(hud._finance_dialog.visible and hud._finance_reserve_apply.disabled and hud._finance_detail.text.contains("currency not invented"),"OriginCoin finance panel correctly locked in barter era")
 	root.size=Vector2i(640,320)
 	for frame in 8:await process_frame
 	check(Rect2(Vector2.ZERO,scene.ui_root.size).grow(2).encloses(hud._modal_cards[hud._finance_dialog].get_global_rect()),"Finance panel fits compact landscape")

@@ -90,6 +90,10 @@ func job_day(s,e,instance:String,recipe:String,day:int,workers:int=2)->int:
 func trade_cmd(q:Dictionary)->Dictionary:
 	return {"api":1,"action":"confirm_material_trade","instance_id":q.instance_id,"kind":q.kind,"resource":q.resource,"units":q.units,"amount":q.amount,"serial":q.serial,"day":q.day}
 
+# Extension hook for the independent expanded commodity test. The default
+# scenario is unchanged and continues with its original schema1 sale.
+func verify_expansion(w,s,e,camp:Array,yard:Dictionary,hearth:Dictionary,split:Dictionary,dryer:Dictionary,day:int)->bool:return true
+
 func run()->void:
 	var w:=W.new();var e:=E.new();var s:=Session.new()
 	if not ck(w.configure_virtual(20261230,1500000,0,9) and e.initialize(w,Plants.new(w.world_seed),null,false) and s.configure(w) and s.ensure_gathering(e),"Ordinary actual seeded V2 session"):quit(1);return
@@ -182,6 +186,7 @@ func run()->void:
 	if not ck(s.production.available("cut_limestone_block")==32 and s.production.available("lime_mortar")==33 and s.production.available("fired_brick")==104 and s.production.available("roof_tile")==64 and s.production.available("oak_log")>=155,"Every warehouse material organically present"):quit(1);return
 	var q:Dictionary=s.material_trade_quote(yard.id,"sale","oak_log",5,yard.lat,yard.lon,day)
 	if not ck(q.ok and s.command_material_trade(trade_cmd(q),yard.lat,yard.lon,day).ok and s.money.public_balance==15,"Actual initial sale at genuine material yard only"):quit(1);return
+	if not verify_expansion(w,s,e,camp,yard,hearth,split,dryer,day):quit(1);return
 	var earlier:Dictionary=s.material_trade_view(yard.id,yard.lat,yard.lon,day)
 	# Warehouse vendor access must not grant construction coin or another
 	# merchant inventory. The historical 760-hour bill remains unchanged.

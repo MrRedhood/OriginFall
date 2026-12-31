@@ -265,12 +265,22 @@ func run()->void:
 	check(haul.request(source_id,destination_id,nuts,carriers[2],src.lat,src.lon,day,3,money).replayed and money.public_balance==funds,"Exact repeated regional request neither duplicates cargo nor debits currency")
 	check(haul.cancel("HAUL-00000003",src.lat,src.lon,day).ok and money.public_balance==funds and not owner._basket_storage.haul_lot(source_id,nuts).is_empty(),"Undispatched cancellation unlocks same cargo with no currency cost")
 	check(haul.regional_report(day).any(func(r):return r.id=="HAUL-00000003" and not r.dispatched and r.fee==0),"Queued cancellation journal preserves exact zero fee and non-dispatched outcome")
+	var reported_days:Array[int]=[]
+	for job_id in [first.job.id,second.job.id,"HAUL-00000003"]:
+		var resolved:=int(haul.jobs[job_id].resolved_day)
+		if not reported_days.has(resolved):reported_days.append(resolved)
+	reported_days.sort()
+	check(haul.regional_report_days(-1,day+750)==reported_days and haul.regional_report_days(day,day+750).is_empty(),"Long journal catch-up enumerates exact existing regional completion days, not elapsed-day scans")
+	check(haul.regional_report_days(day-1,day)==[day] and haul.regional_report_days(day,day).is_empty(),"Normal daily journal query stays indexed and excludes already observed outcomes")
+
 	panel.queue_free()
 	var fourth_request:Dictionary=haul.request(source_id,destination_id,nuts,carriers[2],src.lat,src.lon,day,4,money)
 	check(fourth_request.ok and money.audit().freight_spent==0 and money.audit().freight_fees==0,"Second actual route reserves real cargo, never charges a fee")
 	if not fourth_request.ok:printerr(fourth_request);quit(1);return
 	var roundtrip:=_peer(owner,stock,haul,careers,money,registry)
 	if roundtrip.is_empty():quit(1);return
+	check(roundtrip.haul.regional_report_days(-1,day+750)==reported_days,"Validated restore rebuilds exact regional journal day index")
+
 	var money_bad:Dictionary=_json(money.snapshot());money_bad.regional_freight.fees["HAUL-00000004"]={"day":day,"amount":2}
 	check(not roundtrip.money.restore(money_bad,registry.day,roundtrip.registry,roundtrip.careers,null,null,roundtrip.haul),"Fabricated current freight fee proof is rejected")
 	var wrong_route:Dictionary=_json(haul.snapshot());wrong_route.jobs["HAUL-00000004"].regional.fee_amount=2
