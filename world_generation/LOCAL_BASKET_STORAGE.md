@@ -19,3 +19,55 @@ Build a Raised Basket Cache using normal actual staged construction. Select the 
 - Final complete headless **83/83** passed (54 owner + 29 scene), production save hash `4fdc3c54b1e3d4153103b4efc0f2f774335f85011ec9f6f6cb3cb5ebc3b400a9`.
 - Actual graphical Godot 4.8 Mesa GLES3.2 llvmpipe **76/76** passed (original owner set + same 29 scene assertions), same production hash. Inspected actual physical 640×320 and 1600×720 screenshots showing five deposited hazelnuts, tenable touch-sized retrieve/store targets, and exact HUD available hazelnuts dropping from 35 to 30. The test pauses and jumps to the cache; the terrain background is at its asynchronous boundary, not a screenshot of fully loaded all nearby chunks. This is a software GLES host result, not Android hardware performance.
 - Existing local water **141/141**, Needs **126/126**, Workbench Theme **423/423** all passed.
+
+## Per-store exact incoming filters (31 December 2026)
+This policy extends the later independent-city storage implementations (operational
+basket/warehouse/granary/specialized store/market/yard/depot definitions already
+supported by the local storage owner), without adding a new storage asset,
+resource, currency charge or stock balance.
+
+- At a completed, operational store within the existing 160 m interaction
+  distance, Projects → Local storage → Incoming filter lets the player maintain
+  up to eight distinct exact eligible resource IDs for that physical store.
+  The compact touch controls use the bounded currently owned/held/configured
+  resource picker, add/remove one item at a time or clear all; an empty filter
+  means all goods normally eligible for that store. The picker does not expose
+  undiscovered/unowned catalog entries. Existing fixed storage-type eligibility
+  and capacity are still enforced.
+- A filter is checked before a fresh manual deposit or local/regional cargo
+  destination reservation. Automatic replenishment waits while the destination
+  excludes its resource and displays that reason; clearing/adjusting a filter
+  resumes normal eligibility on the next eligible workday. No new workers or
+  routes are invented.
+- Changing a filter never retrieves, destroys, moves or reclaims historical
+  lots. Existing physically held stock, existing reserved incoming cargo and
+  physical cancellation returns retain their original rights. Market ration
+  release and outgoing source policy are not modified. Capacity remains in
+  the existing abstract stock units, not the kilograms used by other games.
+- A sparse additive construction snapshot section `storage_filters` contains
+  only policy ID `exact-incoming-allowlist-v1` plus nonempty sorted allowlists,
+  capped at 1,024 configured sites / eight resources each. No section is
+  serialized when no filter is configured; legacy saves remain unchanged.
+  Current restore validates real completed/repairing supported store IDs,
+  canonical eligible resources, unique sorted IDs and bounded shapes before
+  publishing any owner state. A policy-bearing save should not be downgraded
+  to an older binary that does not understand incoming filters.
+
+Verification on the actual 1a6321f7 baseline with the above patch, Godot 4.8
+headless, code-only sparse checkout:
+- Storage local haul owner: **326/326**, seven actual jobs. Invalid/remote edits,
+  independently specialized physical stores, new manual deposit/haul rejection,
+  authorized finite deposit/whole-lot retrieve, committed queue and outbound
+  grandfathering, cancellation return after filter change, automatic refill
+  wait/resume, exact saved policy and malformed restore rejection.
+- Ordinary historical city local-haul session: **43/43**. Actual 640×320
+  touch-sized filter controls submitted real commands; normal save/restore at
+  in-transit boundary and budget-one vs ordinary replay retained the policy and
+  delivered exactly 12 gathered oak branches; all 30 residents survived and
+  production conservation audit passed.
+- Additional independent regressions: storage **104/104**; replenishment
+  **160/160**; starter-market distribution **178/178**; original basket
+  **83/83**; regional haul **148/148**.
+
+These are owner and host headless results, not a physical Android FPS or layout
+certification. No new model or archive changes were required.

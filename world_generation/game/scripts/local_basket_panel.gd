@@ -8,6 +8,9 @@ var amount:SpinBox
 var deposit:Button
 var lot_picker:OptionButton
 var retrieve:Button
+var filter_picker:OptionButton
+var filter_toggle:Button
+var filter_clear:Button
 var _send:Callable
 var _view:Dictionary={}
 func configure(dispatch:Callable)->void:
@@ -20,11 +23,15 @@ func configure(dispatch:Callable)->void:
 	deposit=_button("Store selected units","CacheDeposit",_deposit)
 	lot_picker=_picker("CacheStoredLot")
 	retrieve=_button("Retrieve selected lot","CacheRetrieve",_retrieve)
+	filter_picker=_picker("CacheFilterResource")
+	filter_toggle=_button("Allow selected resource only / add","CacheFilterToggle",_toggle_filter)
+	filter_clear=_button("Clear incoming filter","CacheFilterClear",_clear_filter)
+	filter_picker.item_selected.connect(func(_i):_controls())
 	stock_picker.item_selected.connect(func(_i):_controls())
 	lot_picker.item_selected.connect(func(_i):_controls())
 	hide()
 func set_mobile_touch_style(height:float,font:int)->void:
-	for control in [stock_picker,amount,deposit,lot_picker,retrieve]:
+	for control in [stock_picker,amount,deposit,lot_picker,retrieve,filter_picker,filter_toggle,filter_clear]:
 		if is_instance_valid(control):
 			control.custom_minimum_size.y=maxf(48.0,height)
 			control.add_theme_font_size_override("font_size",font)
@@ -61,9 +68,15 @@ func update_view(view:Dictionary)->void:
 		if not d.get("operational",false):caption.text+="\nComplete/repair a market within 160 m of camp for communal service."
 		caption.text+="\nVoluntary whole-lot release; no added ration fee or merchant wage after OriginCoin. No passive living charge."
 		if d.capacity_reached:caption.text+=" History limit reached; manual access remains."
+	var allowed:Array=view.get("filter",[])
+	var names:PackedStringArray=[]
+	for row in view.get("filter_choices",[]):
+		if row.id in allowed:names.append(str(row.name))
+	caption.text+="\nIncoming filter: "+("all eligible goods" if allowed.is_empty() else ", ".join(names))+". Existing held and committed cargo remains valid."
 	if not view.ready:caption.text+="\n"+str(view.reason)
 	_fill(stock_picker,view.choices,func(row):return "%s · %d owned"%[row.name,row.available],"No eligible available stock")
 	_fill(lot_picker,view.lots,func(row):return "%s · %d stored"%[row.name,row.units],"No stored lots")
+	_fill(filter_picker,view.get("filter_choices",[]),func(row):return ("%s · Allowed" if row.id in allowed else "%s")%row.name,"No known eligible filter choices")
 	_controls()
 func _controls()->void:
 	if _view.is_empty():return
@@ -73,6 +86,14 @@ func _controls()->void:
 	deposit.disabled=not can_store;stock_picker.disabled=not can_store;amount.editable=can_store
 	if can_store:amount.max_value=int(choices[stock_picker.selected].max_units)
 	retrieve.disabled=not can_retrieve;lot_picker.disabled=lots.is_empty() or not _view.ready
+	var allowed:Array=_view.get("filter",[])
+	var options:Array=_view.get("filter_choices",[])
+	var selecting:bool=_view.ready and filter_picker.selected>=0 and filter_picker.selected<options.size()
+	var selected:=str(filter_picker.get_selected_metadata()) if selecting else ""
+	filter_picker.disabled=not selecting
+	filter_toggle.disabled=not selecting or (allowed.size()>=8 and selected not in allowed)
+	filter_toggle.text="Clear filter (allow all)" if selected in allowed and allowed.size()==1 else "Remove selected from filter" if selected in allowed else "Allow selected resource only" if allowed.is_empty() else "Add selected to filter"
+	filter_clear.disabled=not _view.ready or allowed.is_empty()
 	retrieve.tooltip_text="Free space in available stock before retrieving this lot." if _view.ready and not lots.is_empty() and not can_retrieve else "Return this exact lot to available stock."
 func _deposit()->void:
 	if deposit.disabled or not _send.is_valid():return
@@ -80,3 +101,14 @@ func _deposit()->void:
 func _retrieve()->void:
 	if retrieve.disabled or not _send.is_valid():return
 	_send.call({"action":"cache_retrieve","instance_id":_view.id,"lot_id":str(lot_picker.get_selected_metadata())})
+
+func _toggle_filter()->void:
+	if filter_toggle.disabled or not _send.is_valid():return
+	var selected:=str(filter_picker.get_selected_metadata())
+	var allowed:Array=_view.get("filter",[]).duplicate()
+	if selected in allowed:allowed.erase(selected)
+	else:allowed.append(selected)
+	_send.call({"action":"cache_filter","instance_id":_view.id,"allowlist":allowed})
+func _clear_filter()->void:
+	if filter_clear.disabled or not _send.is_valid():return
+	_send.call({"action":"cache_filter","instance_id":_view.id,"allowlist":[]})

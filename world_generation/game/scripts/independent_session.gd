@@ -146,16 +146,18 @@ func ledger_capacity_report()->Dictionary:
 func current_era()->String:return camp.era if camp!=null else ERA
 func current_techs()->Array:return research.techs() if research!=null else (camp.skills if camp!=null else TECHS)
 
-func found_camp(lat:float,lon:float)->bool:
+func found_camp(lat:float,lon:float,difficulty:String="normal")->bool:
+	var supplies:=Camp.opening_supplies(difficulty)
+	if supplies.is_empty():return false
 	if not ready or camp!=null or district!=null or not synchronized(0) or construction.instance_count()!=0 or production.clock!=0:return false
 	if not Camp.site(world,lat,lon).is_empty() or not production.inventory_snapshot().is_empty():return false
 	var ledger:Dictionary=production.economy_index_snapshot()
 	if ledger.is_empty() or not ledger.external.is_empty() or not ledger.reservations.is_empty() or not ledger.jobs.is_empty():return false
-	for id in Camp.SUPPLIES:
-		if not production.can_credit_external(id,Camp.SUPPLIES[id],"camp:"+id):return false
-	for id in Camp.SUPPLIES:
-		if not production.credit_external(id,Camp.SUPPLIES[id],"camp:"+id):return false
-	camp=Camp.new();camp.populate(lat,lon);construction.assign_camp(camp.point)
+	for id in supplies:
+		if not production.can_credit_external(id,supplies[id],"camp:"+id):return false
+	for id in supplies:
+		if not production.credit_external(id,supplies[id],"camp:"+id):return false
+	camp=Camp.new();camp.populate(lat,lon,difficulty);construction.assign_camp(camp.point)
 	if Tiles.enabled(world) and not _development_fixture:
 		survival=Survival.new(world,production,construction,camp)
 		safety=PublicSafety.new(world,production,construction,camp)
@@ -175,7 +177,7 @@ func found_camp(lat:float,lon:float)->bool:
 		careers=Careers.new(world,construction)
 		money=CityMoney.new(world,construction)
 		if not money.initialize(survival):return false
-		player_trade=MaterialTrade.new(world,production,construction,money,haul)
+		player_trade=MaterialTrade.new(world,production,construction,money,haul,survival)
 	_refresh_age()
 	return true
 
@@ -1365,8 +1367,8 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 	if not synchronized(expected_day):return {"ok":false,"reason":"Wait for the game calendar to settle"}
 	if extinct():return {"ok":false,"reason":"Settlement ended: no living citizens remain"}
 	if raw.get("api")!=1:return {"ok":false,"reason":"Unsupported command version"}
-	if raw.get("action") in ["set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage","set_livestock_protect_staples","set_livestock_preferred_keeper","set_livestock_care_target"]:
-		if not Tiles.enabled(world) or raw.size()!=(5 if raw.action=="set_livestock_care_target" else 4) or not raw.get("instance_id") is String or gathering==null or gathering.ecology==null:
+	if raw.get("action") in ["set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage","set_livestock_protect_staples","set_livestock_preferred_keeper","set_livestock_care_target","set_livestock_collection_limit"]:
+		if not Tiles.enabled(world) or raw.size()!=(5 if raw.action in ["set_livestock_care_target","set_livestock_collection_limit"] else 4) or not raw.get("instance_id") is String or gathering==null or gathering.ecology==null:
 			return {"ok":false,"reason":"Select an established managed pen"}
 		if _site_read_guard.is_valid() and not bool(_site_read_guard.call()):return {"ok":false,"reason":"Wait for the authoritative world boundary"}
 		var life=gathering.ecology
@@ -1374,6 +1376,11 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 			return {"ok":false,"reason":"Wait for the completed livestock day"}
 		var id:String=raw.instance_id
 		var record:Dictionary=construction.get_instance(id)
+		if raw.action=="set_livestock_collection_limit":
+			if not raw.get("resource_id") is String or production.resource(raw.resource_id).is_empty() or not construction.structurally_ready(id) or not life.husbandry.set_collection_limit(record,raw.resource_id,raw.get("limit")):
+				return {"ok":false,"reason":"Select a completed managed pen, compatible product and whole collection limit"}
+			var limit:int=life.husbandry.collection_limit(id,raw.resource_id)
+			return {"ok":true,"reason":"Future collection limit updated; existing goods, feeding, breeding and animal health are unchanged.","resource_id":raw.resource_id,"limit":limit}
 		if raw.action=="set_livestock_care_target":
 			if life.test_mode or not raw.get("animal_id") is String or not construction.structurally_ready(id) or not life.husbandry.set_care_target(record,life.entities.get(raw.animal_id,{}),raw.get("enabled")):
 				return {"ok":false,"reason":"Select a living animal in this completed managed pen and a valid care request."}
@@ -1407,9 +1414,12 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 		var target:int=life.husbandry.breeding_target(id)
 		var name:String=construction.definition(str(record.definition_id)).get("name","Livestock pen")
 		return {"ok":true,"reason":name+": "+("New breeding paused." if target==0 else "New breeding target set to %d."%target)+" Existing pregnancies continue, subject to wellbeing and physical capacity.","target":target}
-	if raw.get("action") in ["farm_sow","farm_harvest","farm_auto_harvest","farm_auto_sow"]:
+	if raw.get("action") in ["farm_sow","farm_harvest","farm_auto_harvest","farm_auto_sow","farm_survey"]:
 		if farms==null or camp==null or not raw.get("instance_id") is String:return {"ok":false,"reason":"Select an actual farm"}
 		if _site_read_guard.is_valid() and not bool(_site_read_guard.call()):return {"ok":false,"reason":"Wait for the authoritative world boundary"}
+		if raw.action=="farm_survey":
+			if raw.size()!=3:return {"ok":false,"reason":"Select an actual farm for the soil survey"}
+			return farms.survey_soil(raw.instance_id)
 		if raw.action=="farm_auto_harvest":
 			if raw.size()!=4 or typeof(raw.get("enabled"))!=TYPE_BOOL:return {"ok":false,"reason":"Select automatic harvest on or off"}
 			return farms.set_auto_harvest(raw.instance_id,raw.enabled,expected_day)
@@ -1421,7 +1431,8 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 		if raw.action=="farm_sow":
 			if not raw.get("crop_id") is String:return {"ok":false,"reason":"Select a crop"}
 			if raw.has("manure") and (not raw.manure is String or raw.manure.is_empty()):return {"ok":false,"reason":"Select a manure type"}
-			return farms.sow(raw.instance_id,raw.crop_id,expected_day,current_techs(),current_era(),raw.get("manure",""))
+			if raw.has("soil_survey") and (typeof(raw.soil_survey)!=TYPE_BOOL or not raw.soil_survey or raw.size()!=5+int(raw.has("manure"))):return {"ok":false,"reason":"Select surveyed soil sowing explicitly"}
+			return farms.sow(raw.instance_id,raw.crop_id,expected_day,current_techs(),current_era(),raw.get("manure",""),raw.get("soil_survey",false))
 		return farms.harvest(raw.instance_id,expected_day)
 	if raw.get("action")=="research_unlock":
 		if research==null or camp==null or not raw.get("research_id") is String:return {"ok":false,"reason":"Research unavailable"}
@@ -2320,7 +2331,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 	var next_trade=null
 	if next_money!=null:
 		if data.has("player_material_trade") and not data.player_material_trade is Dictionary:return {}
-		next_trade=MaterialTrade.new(world,next_stock,next_construction,next_money,next_haul)
+		next_trade=MaterialTrade.new(world,next_stock,next_construction,next_money,next_haul,next_survival)
 		if not next_trade.restore(data.get("player_material_trade",{}),next_construction.current_day(),data.production):return {}
 	elif data.has("player_material_trade"):return {}
 	if next_haul!=null and not next_haul.regional_policy_money_valid(next_money):return {}

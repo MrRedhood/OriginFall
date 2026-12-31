@@ -10,6 +10,8 @@ const MAX_HISTORY:=50000
 const MAX_KEEPERS:=32
 const ANIMALS_PER_KEEPER:=20
 const MAX_DAY:=40000000
+# Matches the production ledger hard stock limit; default is absent from saves.
+const COLLECTION_UNLIMITED:=1000000000
 const WATER_IDS:=["river_freshwater","lake_freshwater","stream_freshwater","rainwater","spring_water","well_water","potable_water","desalinated_water"]
 const PLANT_FEED:=["duckweed_biomass","azolla_fern_feed_meal","barley","oats","maize","bread_wheat","millet","carrot"]
 const DEDICATED_FODDER:=["duckweed_biomass","azolla_fern_feed_meal"]
@@ -168,6 +170,26 @@ func set_preferred_keeper(record:Dictionary,value:Variant)->bool:
 	if p.definition_id!=record.definition_id or int(p.w)!=int(record.plot_width) or int(p.d)!=int(record.plot_depth) or keeper_requested_elsewhere(pen,value):return false
 	if value.is_empty():p.erase("preferred_keeper")
 	else:p.preferred_keeper=value
+	return true
+
+# A collection ceiling affects only the pen's future product receipts.
+# It is a free-inventory threshold, not a life, breeding, or feed policy.
+# Different pens can have different ceilings; shared same-day proposals are
+# counted before collection so equal configured caps do not overfill stock.
+func collection_limit(pen:String,resource:String)->int:
+	return int(pens[pen].get("collection_limits",{}).get(resource,COLLECTION_UNLIMITED)) if pens.has(pen) else COLLECTION_UNLIMITED
+
+func set_collection_limit(record:Dictionary,resource:Variant,value:Variant)->bool:
+	if not _valid_record(record) or record.get("status")!="complete" or not _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000) or not resource is String or resource not in _plot_outputs(record.definition_id) or not _whole(value,0,COLLECTION_UNLIMITED):return false
+	var id:String=record.id
+	if not pens.has(id):return false
+	var p:Dictionary=pens[id]
+	if p.definition_id!=record.definition_id or int(p.w)!=int(record.plot_width) or int(p.d)!=int(record.plot_depth):return false
+	var limits:Dictionary=p.get("collection_limits",{})
+	if int(value)==COLLECTION_UNLIMITED:limits.erase(resource)
+	else:limits[resource]=int(value)
+	if limits.is_empty():p.erase("collection_limits")
+	else:p.collection_limits=limits
 	return true
 
 func can_assign(record:Dictionary,species:String,receipt:String,quantity:int=1)->bool:
@@ -537,6 +559,12 @@ func prepare(day:int,life,owner,stock,workers:Array,era:String)->bool:
 		var resources:Array=candidate_outputs.keys();resources.sort()
 		for resource in resources:
 			var units:=int(candidate_outputs[resource])
+			var limit:=collection_limit(id,resource)
+			# Explicit ceilings may partially collect a group of eligible products.
+			# Existing physical stockpile/default behavior remains unchanged.
+			if limit<COLLECTION_UNLIMITED:
+				units=mini(units,maxi(0,limit-int(stock.available(resource))-int(proposed_outputs.get(resource,0))))
+				if units==0:continue
 			# A full physical stockpile blocks collection; receipt capacity
 			# exhaustion instead pauses the whole day, checked atomically.
 			if int(stock.available(resource))+int(proposed_outputs.get(resource,0))+units>stock.MAX_STOCK:continue
@@ -578,7 +606,14 @@ func view(record:Dictionary,life)->Dictionary:
 	var physical_capacity:=int(record.plot_width)*int(record.plot_depth)/20
 	var initialized:=pens.has(id)
 	var target:=breeding_target(id) if initialized else physical_capacity
-	return {"animals":count(id),"capacity":physical_capacity,"species":species,"forage":int(p.get("forage",0)),"forage_capacity":int(record.plot_width)*int(record.plot_depth)/2,"food":food,"food_need":food_need,"water":water,"water_need":water_need,"food_left":food_left,"water_left":water_left,"keepers":p.get("keepers",[]).size(),"outputs":p.get("outputs",{}).duplicate(),"day":last_day,"history_limit":history.size()>=MAX_HISTORY,"blocked":last_error,"adults":adults,"juveniles":juveniles,"pregnancies":pregnancies,"hungry":hungry,"thirsty":thirsty,"weak":weak,"breeding_target":target,"breeding_target_reached":count(id)>=target,"supply_priority":supply_priority(id),"welfare_triage":welfare_triage(id),"protect_staples":protect_staples(id),"preferred_keeper":preferred_keeper(id),"care_target":care_target(id),"keeper_ids":p.get("keepers",[]).duplicate(),"last_supply":history.get(_key(id,last_day),{}).get("inputs",{}).duplicate(),"policy_editable":initialized and record.get("status")=="complete" and _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000)}
+	var collection_resources:Array[String]=[]
+	for kind in species:
+		for resource in _species_outputs(kind):
+			if not collection_resources.has(resource):collection_resources.append(resource)
+	for resource in p.get("collection_limits",{}):
+		if not collection_resources.has(resource):collection_resources.append(resource)
+	collection_resources.sort()
+	return {"animals":count(id),"capacity":physical_capacity,"species":species,"forage":int(p.get("forage",0)),"forage_capacity":int(record.plot_width)*int(record.plot_depth)/2,"food":food,"food_need":food_need,"water":water,"water_need":water_need,"food_left":food_left,"water_left":water_left,"keepers":p.get("keepers",[]).size(),"outputs":p.get("outputs",{}).duplicate(),"day":last_day,"history_limit":history.size()>=MAX_HISTORY,"blocked":last_error,"adults":adults,"juveniles":juveniles,"pregnancies":pregnancies,"hungry":hungry,"thirsty":thirsty,"weak":weak,"breeding_target":target,"breeding_target_reached":count(id)>=target,"supply_priority":supply_priority(id),"welfare_triage":welfare_triage(id),"protect_staples":protect_staples(id),"preferred_keeper":preferred_keeper(id),"care_target":care_target(id),"collection_resources":collection_resources,"collection_limits":p.get("collection_limits",{}).duplicate(),"keeper_ids":p.get("keepers",[]).duplicate(),"last_supply":history.get(_key(id,last_day),{}).get("inputs",{}).duplicate(),"policy_editable":initialized and record.get("status")=="complete" and _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000)}
 
 func snapshot()->Dictionary:
 	if pens.is_empty():return {}
@@ -604,7 +639,7 @@ func restore(raw:Variant,receipts:Dictionary,actors:Dictionary,cold,day:int)->bo
 	var seen_preferences:Dictionary={}
 	for id in raw.pens:
 		var p:Variant=raw.pens[id]
-		if not id is String or id.is_empty() or id.length()>90 or ":" in id or not p is Dictionary or p.size()!=8+int(p.has("breed_target"))+int(p.has("supply_priority"))+int(p.has("welfare_triage"))+int(p.has("protect_staples"))+int(p.has("preferred_keeper"))+int(p.has("care_target")) or p.get("definition_id") not in Plots.LIVESTOCK_IDS or not Plots.valid_size(p.get("w"),p.get("d"),p.definition_id) or not _whole(p.get("forage"),0,_forage_capacity(p)) or not p.get("ready") is bool or not p.get("keepers") is Array or p.keepers.size()>MAX_KEEPERS or not p.get("rations") is Dictionary or p.rations.size()>_capacity(p) or not _units(p.get("outputs"),_plot_outputs(p.definition_id),_capacity(p)):return false
+		if not id is String or id.is_empty() or id.length()>90 or ":" in id or not p is Dictionary or p.size()!=8+int(p.has("breed_target"))+int(p.has("supply_priority"))+int(p.has("welfare_triage"))+int(p.has("protect_staples"))+int(p.has("preferred_keeper"))+int(p.has("care_target"))+int(p.has("collection_limits")) or p.get("definition_id") not in Plots.LIVESTOCK_IDS or not Plots.valid_size(p.get("w"),p.get("d"),p.definition_id) or not _whole(p.get("forage"),0,_forage_capacity(p)) or not p.get("ready") is bool or not p.get("keepers") is Array or p.keepers.size()>MAX_KEEPERS or not p.get("rations") is Dictionary or p.rations.size()>_capacity(p) or not _units(p.get("outputs"),_plot_outputs(p.definition_id),_capacity(p)):return false
 		# Explicit default is noncanonical; absent means the exact old default.
 		if p.has("breed_target") and not _whole(p.breed_target,0,_capacity(p)-1):return false
 		if p.has("supply_priority") and (not _whole(p.supply_priority,0,2) or int(p.supply_priority)==1):return false
@@ -613,6 +648,11 @@ func restore(raw:Variant,receipts:Dictionary,actors:Dictionary,cold,day:int)->bo
 		if p.has("preferred_keeper"):
 			if not p.preferred_keeper is String or p.preferred_keeper.is_empty() or p.preferred_keeper.length()>120 or seen_preferences.has(p.preferred_keeper):return false
 			seen_preferences[p.preferred_keeper]=true
+		if p.has("collection_limits"):
+			var limits:Variant=p.collection_limits
+			if not limits is Dictionary or limits.is_empty() or limits.size()>_plot_outputs(p.definition_id).size():return false
+			for resource in limits:
+				if resource not in _plot_outputs(p.definition_id) or not _whole(limits[resource],0,COLLECTION_UNLIMITED-1):return false
 		if p.has("care_target"):
 			if not p.care_target is String or p.care_target.is_empty() or not actors.has(p.care_target):return false
 			var target:Dictionary=actors[p.care_target]
@@ -676,6 +716,7 @@ func restore(raw:Variant,receipts:Dictionary,actors:Dictionary,cold,day:int)->bo
 		for field in ["w","d","forage"]:p[field]=int(p[field])
 		if p.has("breed_target"):p.breed_target=int(p.breed_target)
 		if p.has("supply_priority"):p.supply_priority=int(p.supply_priority)
+		if p.has("collection_limits"):p.collection_limits=_int_units(p.collection_limits)
 		p.outputs=_int_units(p.outputs)
 		for id in p.rations:p.rations[id]=_int_units(p.rations[id])
 	for row in history.values():

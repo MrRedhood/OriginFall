@@ -171,6 +171,13 @@ func _full_save_fixture(w,position:Dictionary,source:Dictionary)->void:
 		var bad:=staples_request.duplicate(true);bad.enabled=invalid_enabled
 		check(not session.command(bad,target).ok,"Reject malformed staple protection "+str(invalid_enabled))
 	check(not session.command(staples_request,target+1).ok and e.state_hash()==before_policy_hash and p.snapshot()==before_policy_stock,"Staple protection rejects wrong calendar without change")
+	var collection_request:={"api":1,"action":"set_livestock_collection_limit","instance_id":b.id,"resource_id":"domestic_chicken_manure","limit":Managed.COLLECTION_UNLIMITED}
+	check(session.command(collection_request,target).ok and e.state_hash()==before_policy_hash,"Unlimited collection is exact legacy no-op")
+	for invalid_limit in [-1,Managed.COLLECTION_UNLIMITED+1,1.5,"2",true]:
+		var bad:=collection_request.duplicate(true);bad.limit=invalid_limit
+		check(not session.command(bad,target).ok,"Reject malformed collection limit "+str(invalid_limit))
+	var wrong_product:=collection_request.duplicate(true);wrong_product.resource_id="cow_milk"
+	check(not session.command(wrong_product,target).ok and not session.command(collection_request,target+1).ok and e.state_hash()==before_policy_hash and p.snapshot()==before_policy_stock,"Collection limits reject incompatible products and wrong boundary without mutation")
 	# Real project pane, actual session owner, actual physical click. This
 	# is not a synthetic signal or a separate mock breeding authority.
 	root.size=Vector2i(640,320)
@@ -233,6 +240,20 @@ func _full_save_fixture(w,position:Dictionary,source:Dictionary)->void:
 	for n in range(4):await process_frame
 	check(panel.shown_state().ok and e.husbandry.protect_staples(b.id) and panel._work_label.text.contains("Staple protection: enabled") and panel._work_label.text.contains("Last paid supplies:"),"Real mobile policy and actual paid-supply view")
 	check(p.snapshot()==before_policy_stock and e.husbandry.count(b.id)==1,"Staple protection changes no previous paid rations or population")
+	check(panel._livestock_collection_rows.has("domestic_chicken_manure"),"Actual owned chicken product exposed in collection menu")
+	panel._livestock_collection_picker.select(panel._livestock_collection_rows.find("domestic_chicken_manure"));panel._update_livestock_collection_draft()
+	panel._livestock_collection_spin.value=0
+	panel._tab_scroll.ensure_control_visible(panel._livestock_collection_apply)
+	for n in range(8):await process_frame
+	var collection_button:=panel._livestock_collection_apply as Button
+	var collection_px:=Geometry.point(collection_button,collection_button.size*.5)
+	check(collection_button.size.y*Geometry.window_from_local(collection_button).y.length()>=47.5 and Rect2(Vector2.ZERO,Vector2(root.size)).has_point(collection_px),"Physical mobile collection-limit touch target")
+	for pressed in [true,false]:
+		var event:=InputEventMouseButton.new();event.position=collection_px;event.global_position=collection_px;event.button_index=MOUSE_BUTTON_LEFT;event.pressed=pressed
+		root.push_input(event,false)
+	for n in range(4):await process_frame
+	check(panel.shown_state().ok and e.husbandry.collection_limit(b.id,"domestic_chicken_manure")==0 and panel._livestock_collection_info.text.contains("Collection paused"),"Real mobile collection control changes owner and displays policy")
+	check(p.snapshot()==before_policy_stock and e.husbandry.count(b.id)==1,"Collection policy never retroactively changes stock or removes animals")
 	panel.queue_free()
 	for n in range(2):await process_frame
 	var saved:Dictionary=session.snapshot(e)
@@ -250,7 +271,11 @@ func _full_save_fixture(w,position:Dictionary,source:Dictionary)->void:
 		check(restored.ecology.husbandry.supply_priority(b.id)==2 and restored.ecology.husbandry.pens[b.id].supply_priority is int,"Full JSON save keeps exact integer supply priority")
 		check(restored.ecology.husbandry.welfare_triage(b.id),"Full save persists real welfare policy")
 		check(restored.ecology.husbandry.protect_staples(b.id),"Full save persists actual staple policy")
+		check(restored.ecology.husbandry.collection_limit(b.id,"domestic_chicken_manure")==0 and restored.ecology.husbandry.pens[b.id].collection_limits.domestic_chicken_manure is int,"Full JSON save keeps explicit zero integral collection cap")
 		var restore_hash:String=restored.ecology.state_hash()
+		for invalid_limits in [{},{"cow_milk":1},{"domestic_chicken_manure":Managed.COLLECTION_UNLIMITED},{"domestic_chicken_manure":-1},{"domestic_chicken_manure":1.5},{"domestic_chicken_manure":true},[]]:
+			var invalid_cap:Dictionary=_json(saved);invalid_cap.ecology.managed_livestock.pens[b.id].collection_limits=invalid_limits
+			check(replacement.load_snapshot(invalid_cap).is_empty() and restored.ecology.state_hash()==restore_hash,"Reject invalid/noncanonical collection-limit save "+str(invalid_limits))
 		for invalid_enabled in [false,0,1,"true",null]:
 			var tampered_staples:Dictionary=_json(saved);tampered_staples.ecology.managed_livestock.pens[b.id].protect_staples=invalid_enabled
 			check(replacement.load_snapshot(tampered_staples).is_empty() and restored.ecology.state_hash()==restore_hash,"Reject invalid/noncanonical staple protection "+str(invalid_enabled))
@@ -314,12 +339,58 @@ func _full_save_fixture(w,position:Dictionary,source:Dictionary)->void:
 		check(replacement.command(priority_request,target).ok,"Reset supply priority to canonical absent field")
 		check(replacement.command(triage_request,target).ok,"Reset welfare-first to canonical absent field")
 		check(replacement.command(staples_request,target).ok,"Reset staple protection to canonical absent field")
+		check(replacement.command(collection_request,target).ok and not restored.ecology.husbandry.pens[b.id].has("collection_limits"),"Reset collection limit to absent field")
 		check(replacement.command(request,target).ok and restored.ecology.husbandry.snapshot()==default_husbandry and restored.ecology.state_hash()==before_policy_hash,"Reset to geometric target restores exact legacy ecology state hash")
 
 
 # Two actual copies from the same six constructed and populated plots. One
 # available worker and one remaining stock unit: the preferred pen must
 # receive both without retroactive reassignment or duplicate spending.
+# Two actual owned cattle pens collect from the same inventory stock space.
+# Create the extra admitted cattle only in this divergent fixture, keeping
+# the original six-pen reference replay and biological state unchanged.
+func _collection_limit_fixture(w,base:Dictionary,day:int,pasture_id:String,barn_id:String)->void:
+	var branch:=_copy_state(w,base)
+	var pasture:Dictionary=branch.owner.get_instance(pasture_id)
+	var life=branch.life
+	var admitted:=""
+	for n in range(24000):
+		var pt:Array=w.from_global_meters(16+32*((n*3739)%46870),16+32*((n*2903)%46871))
+		var site:Dictionary=life.animal_discovery_site(pt[0],pt[1])
+		if site.get("model")!="PAN-000026" or life.managed_receipts.has(site.receipt):continue
+		var ids:Array=life.admit_managed(site.receipt,site.model,pasture.lat,pasture.lon,1,0,pasture)
+		if ids.size()==1:admitted=ids[0];break
+	check(not admitted.is_empty(),"Additional actual cattle capture admitted to a different compatible constructed pen")
+	if admitted.is_empty():return
+	check(_boundary(branch,day,128),"Both cattle pens receive actual rations before collection")
+	var control:=_copy_state(w,branch);var capped:=_copy_state(w,branch)
+	var resource:="cattle_manure"
+	var existing:int=control.stock.available(resource)
+	var limit:=existing+1
+	var before:Dictionary=capped.stock.snapshot()
+	for id in [pasture_id,barn_id]:
+		check(capped.life.husbandry.set_collection_limit(capped.owner.get_instance(id),resource,limit),"Set actual compatible per-pen stock ceiling")
+	check(capped.stock.snapshot()==before,"Policy does not modify current stock")
+	check(_boundary(control,day+1,128) and _boundary(capped,day+1,7),"Both branches settle actual following collection day")
+	var control_units:int=control.stock.available(resource)-existing
+	var capped_units:int=capped.stock.available(resource)-existing
+	check(control_units>=2 and capped_units==1,"Shared ceiling across two real pens credits only one unit, despite multiple eligible products")
+	for id in [pasture_id,barn_id]:
+		var a:Dictionary=control.life.husbandry.pens[id];var b:Dictionary=capped.life.husbandry.pens[id]
+		check(a.rations==b.rations and a.keepers==b.keepers and a.forage==b.forage,"Collection cap changes no actual rations, keepers or grazing")
+	check(control.life.entities==capped.life.entities and control.life.husbandry.assignments==capped.life.husbandry.assignments,"Collection cap changes no animal biology, IDs or ownership")
+	check(capped.stock.audit().valid and capped.life.husbandry.validate_owners(capped.owner,capped.life,capped.stock.snapshot(),day+1),"Capped receipt history reconciles with actual stock")
+	var replay:=_copy_state(w,capped)
+	check(replay.life.husbandry.snapshot()==capped.life.husbandry.snapshot(),"Collection caps and paid history survive JSON restoration")
+	for id in [pasture_id,barn_id]:
+		check(replay.life.husbandry.set_collection_limit(replay.owner.get_instance(id),resource,0),"Zero explicitly pauses future collection")
+	var paused_before:int=replay.stock.available(resource)
+	check(_boundary(replay,day+2,128) and replay.stock.available(resource)==paused_before,"Zero cap blocks further actual goods but does not pause day")
+	for id in [pasture_id,barn_id]:
+		check(replay.life.husbandry.set_collection_limit(replay.owner.get_instance(id),resource,Managed.COLLECTION_UNLIMITED) and not replay.life.husbandry.pens[id].has("collection_limits"),"Removing limit canonicalizes optional policy")
+	check(_boundary(replay,day+3,128) and replay.stock.available(resource)>paused_before,"Actual collection resumes after policy reset")
+	print("LIVESTOCK_COLLECTION_LIMIT_EVIDENCE ",JSON.stringify({"resource":resource,"actual_start_stock":existing,"limit":limit,"unrestricted_day":control_units,"capped_day":capped_units,"after_paused_day":paused_before,"after_resumed_day":replay.stock.available(resource)}))
+
 func _priority_fixture(w,base:Dictionary,day:int)->void:
 	var control:=_copy_state(w,base);var edited:=_copy_state(w,base)
 	var ids:Array=control.life.husbandry.pens.keys();ids.sort()
@@ -955,6 +1026,7 @@ func run()->void:
 	var initial_state:Dictionary=e.husbandry.snapshot()
 	check(e.husbandry.prepare(arrival,e,c,p,KEEPERS,"Neolithic") and e.husbandry.snapshot()==initial_state and p.available("river_freshwater")==initial_stock,"Same completed day is idempotent")
 	_priority_fixture(w,base,arrival+1)
+	_collection_limit_fixture(w,base,arrival+1,plots[Plot.PASTURE],plots[Plot.BARN])
 	_triage_fixture(w,base,arrival+1)
 	_supply_check_fixture(w,base,arrival)
 	_selected_care_fixture(w,base,arrival+1)

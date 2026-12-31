@@ -93,6 +93,72 @@ func ration_reserve_view()->Dictionary:
 	for resource in _water_ids:water+=_stock.available(resource)
 	return {"population":living_count(),"food":ration_food_available(),"water":water,"day":last_day}
 
+# Conservative game-food tags. Only resources the existing authority can
+# actually consume are observed. Mixed camp rations and named multi-ingredient
+# dishes deliberately stay unclassified; no invented ingredients or nutrition.
+const DIET_GROUPS:=[ "fruit","vegetables","grain","protein","other" ]
+func _diet_group(resource:String)->String:
+	if resource in EDIBLE_NUTS or resource in RAW_MEALS or resource in ["dried_fish","smoked_meat","cheese","yogurt","canned_beans","canned_fish","almond_kernel","pistachio_kernel"]:return "protein"
+	if resource in RAW_VEGETABLES or resource in ["kale","pickled_vegetables"]:return "vegetables"
+	if resource in RAW_ORCHARD13 or resource in RAW_ORCHARD14 or resource in ["pineapple","dried_fruit","fruit_jam"] or _stock.resource(resource).get("category")=="Wild fruits":return "fruit"
+	if resource in ["flatbread","leavened_bread","grain_porridge","wheat_grain_flakes","wheat_puffed_grain","wheat_sprouted_grain"]:return "grain"
+	return "other"
+
+# Exact settlement-wide consumed game ration units over at most 7 completed
+# days. This is a read of typed receipts, not a per-person diet or an extra
+# food owner. Stock availability excludes reservations. No save changes.
+func diet_view(day:int)->Dictionary:
+	if day!=last_day or day<=start_day or _construction.current_day()!=day or _construction.pending_work() or _stock.is_tick_pending() or int(_stock.clock)!=day*24:return {}
+	var consumed:Dictionary={};var stock:Dictionary={};var groups:Dictionary={}
+	for group in DIET_GROUPS:consumed[group]=0;stock[group]=0
+	for resource in _food_ids:
+		var group:=_diet_group(resource)
+		groups[resource]=group
+		stock[group]+=int(_stock.available(resource))
+	var first:=maxi(start_day+1,day-6)
+	var food_days:=0
+	var total:=0
+	for at in range(first,day+1):
+		var key:=_receipt(at)
+		if not _ration_ids.has(key):continue
+		var receipt:Dictionary=_stock.reservation(key)
+		if receipt.get("status")!="consumed" or int(receipt.get("hour",-1))!=at*24 or not receipt.get("requirements") is Dictionary:return {}
+		var eaten:=0
+		for resource in receipt.requirements:
+			if not groups.has(resource):continue # water/fuel/clothing
+			var amount:int=int(receipt.requirements[resource])
+			consumed[groups[resource]]+=amount;eaten+=amount
+		food_days+=int(eaten>0)
+		total+=eaten
+	var known:=0
+	for group in DIET_GROUPS:
+		if group!="other" and int(consumed[group])>0:known+=1
+	# Flag sustained one-group intake only when every completed day has
+	# evidence and no meal was unclassified. Unknown never means unhealthy.
+	return {"day":day,"days":day-first+1,"food_days":food_days,"consumed":consumed,"available":stock,"total":total,"identified_groups":known,"narrow":food_days==7 and known==1 and int(consumed.other)==0}
+
+# Seven-day readiness estimate based on current occupied homes and camp
+# residents. Actual warm-clothing, work routes and daily fuel receipts still
+# decide real consumption. No stock is reserved or created by this read.
+func winter_reserve_view(day:int)->Dictionary:
+	if day!=last_day or day>=MAX_DAY or _camp==null or _camp.point.size()!=2 or _construction.current_day()!=day or _construction.pending_work() or _stock.is_tick_pending() or int(_stock.clock)!=day*24:return {}
+	var population:=living_count()
+	if population<=0:return {}
+	var homes:=_homes().duplicate()
+	var plan:=_current_households(homes)
+	var sites:Dictionary=plan.sites
+	# Count current residents only, not predicted births or immigration.
+	for site in sites.values():site.expected=0
+	var at_camp:=maxi(0,population-plan.assigned.size())
+	if at_camp>0:
+		homes.append({"id":"forecast_camp","lat":float(_camp.point[0]),"lon":float(_camp.point[1])})
+		var people:Array=[];people.resize(at_camp)
+		sites["forecast_camp"]={"people":people,"expected":0}
+	var horizon:=mini(7,MAX_DAY-day)
+	var outlook:Dictionary=thermal.home_heating_outlook(day,horizon,homes,sites)
+	if not outlook.has("required"):return {} # unavailable weather is not zero demand
+	return {"day":day,"horizon":horizon,"cold_days":int(outlook.days),"low":float(outlook.low),"hearths":int(outlook.hearths),"uncovered":int(outlook.uncovered),"population":population,"required":int(outlook.required),"available":int(outlook.available),"deficit":maxi(0,int(outlook.required)-int(outlook.available))}
+
 func immigration_offer(day:int)->Dictionary:
 	if day!=last_day or day<=start_day or _construction.current_day()!=day or _construction.pending_work():return {}
 	var wave:=Families.wave_start(day)

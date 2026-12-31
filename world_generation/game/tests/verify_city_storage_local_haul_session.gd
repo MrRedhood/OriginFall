@@ -1,6 +1,7 @@
 extends "res://game/tests/verify_city_regional_session.gd"
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const HaulUI=preload("res://game/scripts/city_haul_panel.gd")
+const CacheUI=preload("res://game/scripts/local_basket_panel.gd")
 const Playable=preload("res://game/scripts/city_playability.gd")
 const Profiles=preload("res://game/scripts/asset_profiles.gd")
 const LOCAL_SAVE="user://qa_storage_local_full_session.json"
@@ -68,6 +69,25 @@ func run()->void:
 	var cv:Dictionary=session.construction.local_cache_view(source_id,source_site.lat,source_site.lon,_day())
 	var deposited:Dictionary=session.command_local_cache({"api":1,"action":"cache_deposit","instance_id":source_id,"resource_id":"oak_branch","units":12,"serial":cv.next_serial},source_site.lat,source_site.lon,_day())
 	if not _require(deposited.ok,"Actual gathered oak branch lot in source custody"):quit(1);return
+	# The actual storage controls submit an ordinary local command using
+	# genuinely acquired current stock, not a fake menu source.
+	root.size=Vector2i(640,320)
+	var cache_panel:=CacheUI.new();root.add_child(cache_panel)
+	var cache_calls:Array=[]
+	cache_panel.configure(func(cmd:Dictionary)->void:
+		cmd["api"]=1;cache_calls.append(cmd.duplicate(true))
+		check(session.command_local_cache(cmd,target_site.lat,target_site.lon,_day()).ok,"Actual cache filter command accepted")
+		cache_panel.update_view(session.construction.local_cache_view(target_id,target_site.lat,target_site.lon,_day())))
+	cache_panel.set_mobile_touch_style(50,15)
+	cache_panel.update_view(session.construction.local_cache_view(target_id,target_site.lat,target_site.lon,_day()))
+	for i in cache_panel.filter_picker.item_count:
+		if cache_panel.filter_picker.get_item_metadata(i)=="oak_branch":cache_panel.filter_picker.select(i);cache_panel.filter_picker.item_selected.emit(i);break
+	check(cache_panel.filter_picker.get_selected_metadata()=="oak_branch" and not cache_panel.filter_toggle.disabled and cache_panel.filter_toggle.custom_minimum_size.y>=48,"Exact owned resource and 48px touch filter control")
+	cache_panel.filter_toggle.pressed.emit()
+	check(cache_calls==[{"api":1,"action":"cache_filter","instance_id":target_id,"allowlist":["oak_branch"]}] and cache_panel.caption.text.contains("Incoming filter:") and session.construction.snapshot().storage_filters.entries[target_id]==["oak_branch"],"Actual mobile policy configured by UI")
+	cache_panel.filter_clear.pressed.emit()
+	check(cache_calls.size()==2 and not session.construction.snapshot().has("storage_filters"),"Actual mobile clear restores default")
+	cache_panel.queue_free();await process_frame
 	# Actual bound mobile logistics panel, not a fabricated picker or
 	# policy implementation. A 20-unit default cannot over-target this
 	# real 16-unit yard; select the valid whole-lot 12-unit target.
@@ -100,6 +120,9 @@ func run()->void:
 	var worker:String=session.haul.jobs[job].last_workers[0]
 	check(session.careers.profile(worker).current_role=="Hauler" and session.careers.profile(worker).work_history.hauler.days>0,"Actual named resident career and haul proof")
 	check(session.construction.local_cache_view(target_id,target_site.lat,target_site.lon,_day()).incoming==12,"Real destination area-capacity reservation")
+	var filter_stock:Dictionary=session.production.snapshot()
+	check(session.command_local_cache({"api":1,"action":"cache_filter","instance_id":target_id,"allowlist":["cobble"]},target_site.lat,target_site.lon,_day()).ok,"Actual destination filter changed during outbound cargo")
+	check(session.production.snapshot()==filter_stock and session.haul.view(_day()).replenishment[0].filter_blocked,"New filter edits no owned material and blocks future refill")
 	if not _require(session.save(ecology,LOCAL_SAVE,view),"Actual checksummed save with new dynamic endpoint in transit"):quit(1);return
 	var peer:=Session.new();peer.configure(world)
 	var restored:Dictionary=peer.restore_file(LOCAL_SAVE)
@@ -108,11 +131,12 @@ func run()->void:
 		if session.haul.jobs[job].status=="delivered":break
 		if not _next() or not advance(peer,restored.ecology,_day(),1):quit(1);return
 	if not _require(session.haul.jobs[job].status=="delivered","Real named carriers finished measured local journey"):quit(1);return
+	check(session.construction.snapshot().storage_filters==peer.construction.snapshot().storage_filters,"Actual filter policy preserved in checksummed historical-city continuation")
 	var own:Dictionary=session.snapshot(ecology);var other:Dictionary=peer.snapshot(restored.ecology)
 	check(equal_value(own.local_haul,other.local_haul) and equal_value(own.production,other.production) and equal_value(own.citizen_careers,other.citizen_careers),"Identical actual cargo, stock, careers with budget1 vs128 replay")
 	var finished:Dictionary=session.haul.jobs[job]
 	var final_view:Dictionary=session.construction.local_cache_view(target_id,target_site.lat,target_site.lon,_day())
-	check(final_view.used==12 and final_view.capacity==16 and session.production.reservation(finished.delivery_receipt).requirements=={"oak_branch":12},"Exactly twelve real wilderness units delivered to 16-unit yard")
+	check(final_view.used==12 and final_view.capacity==16 and final_view.filter==["cobble"] and session.production.reservation(finished.delivery_receipt).requirements=={"oak_branch":12},"Exactly twelve real wilderness units delivered to 16-unit yard")
 	check(session.survival.living_count()==30 and session.production.audit().valid,"All real residents alive; stock conserved")
 	check(session.save(ecology,LOCAL_SAVE,view) and not peer.restore_file(LOCAL_SAVE).is_empty(),"Actual completed policy save and reload")
 	print("CITY_STORAGE_LOCAL_HAUL_SESSION_EVIDENCE ",JSON.stringify({"gathers":gather_checks,"worker":worker,"job":finished,"save_bytes":FileAccess.get_file_as_bytes(LOCAL_SAVE).size(),"state_sha256":JSON.stringify(own.local_haul,"",true,true).sha256_text()}))

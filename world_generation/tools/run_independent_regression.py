@@ -68,6 +68,7 @@ CORE = {
     'game/tests/verify_city_playability.gd': ('CITY_PLAYABILITY_QA ', 360),
     'game/tests/verify_city_density_redevelopment.gd': ('CITY_DENSITY_REDEVELOPMENT_QA ', 360),
     'game/tests/verify_city_blueprint_planning.gd': ('CITY_BLUEPRINT_PLANNING_QA ', 360),
+    'game/tests/verify_development_survey.gd': ('DEVELOPMENT_SURVEY_QA ', 240),
     'game/tests/verify_maintenance_readiness.gd': ('CITY_MAINTENANCE_READINESS_QA ', 240),
     'game/tests/verify_city_blueprint_session.gd': ('CITY_BLUEPRINT_SESSION_QA ', 360),
     "game/tests/verify_city_stock_refresh_cache.gd": ("CITY_STOCK_REFRESH_CACHE_QA ", 180),
@@ -94,6 +95,8 @@ CORE = {
     'game/tests/verify_city_communal_leisure.gd': ('CITY_LEISURE_QA ', 360),
     'game/tests/verify_city_communal_leisure_session.gd': ('CITY_LEISURE_SESSION_QA ', 360),
     'game/tests/verify_village_meeting_activation.gd': ('VILLAGE_MEETING_QA ', 360),
+    'game/tests/verify_crop_soil_survey.gd': ('CROP_SOIL_SURVEY_QA ', 360),
+    'game/tests/verify_crop_soil_survey_session.gd': ('CROP_SOIL_SURVEY_SESSION_QA ', 480),
     'game/tests/verify_city_crop_farms.gd': ('CITY_CROP_FARM_QA ', 360),
     'game/tests/verify_city_haul_careers.gd': ('CITY_HAUL_CAREERS_QA ', 360),
     'game/tests/verify_city_haul_panel.gd': ('CITY_HAUL_PANEL_QA ', 360),
@@ -312,6 +315,7 @@ CORE = {
     "tests/verify_geography_build_performance.gd": ("GEOGRAPHY_BUILD_QA ", 240),
 }
 SCENE = {
+    "game/tests/verify_new_game_difficulty.gd": ("NEW_GAME_DIFFICULTY_QA ", 480),
     "game/tests/verify_virtual_game_entry.gd": ("VIRTUAL_GAME_ENTRY_QA", 360),
     "game/tests/verify_v1_build_catalog.gd": ("V1_BUILD_CATALOG_QA checks=", 360),
     "game/tests/verify_housing_redevelopment.gd": ("HOUSING_APPEARANCE_QA checks=", 360),

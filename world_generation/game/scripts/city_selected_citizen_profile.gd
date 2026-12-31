@@ -90,6 +90,8 @@ static func profile_text(result:Dictionary)->String:
 			lines.append("Day %d education eligibility: %s."%[int(study.eligible_day),str(study.eligibility)])
 			if study.eligible:
 				lines.append("Current researched operational capacity: %d campuses, %d seats; %d teachers recorded last day."%[int(study.campuses),int(study.seats),int(study.recorded_teachers)])
+				if int(study.get("qualified_seats",study.seats))>int(study.seats):
+					lines.append("Capacity can reach %d with prior graduates as willing teachers."%int(study.qualified_seats))
 				if int(study.campuses)==0:lines.append("Build and staff a researched "+str(study.next_stage).to_lower()+" to offer study.")
 				else:lines.append("Attendance still needs a willing teacher, a seat and an available learner.")
 				if int(study.specialist_campuses)>0:lines.append("Specialist campuses also require eligible practical mentors.")

@@ -13,6 +13,9 @@ const YEARS:=[2,4,6,4]
 const AGES:=[6,8,12,18]
 const LABELS:=["Starter school","Elementary school","High school","University"]
 const TEACHER_SEATS:=[8,12,12,8]
+# An existing graduate can support up to 20% more pupils in the same
+# working day, but never expand the physical classroom or grant extra days.
+const QUALIFIED_SEAT_PERCENT:=120
 const MAX_STUDY_AGE_DAYS:=31*365 # Age 30 inclusive.
 const DROPOUT_PAUSE:=365
 const RESUME_PAUSE:=365
@@ -77,6 +80,21 @@ func _eligibility_label(code:int,tier:int)->String:
 		Eligibility.HIGHER_DECLINED:return "Citizen does not choose university study"
 	return "Not eligible"
 
+func _prior_graduate(records:Dictionary,id:String,tier:int,day:int)->bool:
+	var record:Dictionary=records.get(id,{})
+	if record.is_empty():return false
+	var graduated:int=int(record.graduated[tier])
+	return graduated>0 and graduated<day
+
+func _teacher_capacity(capacity:int,tier:int,qualified:bool)->int:
+	var seats:int=TEACHER_SEATS[tier]
+	if qualified:seats=floori(float(seats*QUALIFIED_SEAT_PERCENT)/100.0)
+	return mini(capacity,seats)
+
+func _physical_capacity(def:Dictionary,tier:int)->int:
+	var capacity:=int(def.get("capacity",0))
+	return 8 if tier==0 and capacity==0 else capacity
+
 func _schools(techs:Array,era:String)->Array:
 	var out:Array=[]
 	for b in _owner.list_instances():
@@ -92,11 +110,9 @@ func _schools(techs:Array,era:String)->Array:
 		var tier:int=TIERS.find(Research.SCHOOL_TIERS[def_id])
 		# The open-air starter hearth does not declare classrooms; its explicit
 		# teaching circle holds eight. Other zero-capacity definitions cannot teach.
-		var capacity:=int(d.get("capacity",0))
-		if tier==0 and capacity==0:capacity=8
-		capacity=mini(capacity,TEACHER_SEATS[tier])
+		var capacity:=_physical_capacity(d,tier)
 		if capacity<=0:continue
-		out.append({"tier":tier,"school_id":str(b.id),"definition_id":def_id,"seats":capacity})
+		out.append({"tier":tier,"school_id":str(b.id),"definition_id":def_id,"seats":_teacher_capacity(capacity,tier,false),"qualified_seats":_teacher_capacity(capacity,tier,true)})
 	out.sort_custom(func(a,b):return int(a.tier)<int(b.tier) or (a.tier==b.tier and str(a.school_id)<str(b.school_id)))
 	return out
 func _graduation(id:String,name:String,tier:int,day:int)->Dictionary:
@@ -148,10 +164,15 @@ func advance_day(day:int,survival,techs:Array,era:String,workers_already_used:in
 			if people[a].birth_day!=people[b].birth_day:return int(people[a].birth_day)<int(people[b].birth_day)
 			return str(a)<str(b))
 	var study_candidates:Dictionary={}
-	for q in queues:
-		for id in q:study_candidates[id]=true
+	var schools:=_schools(techs,era)
+	# Eligible adults waiting for a nonexistent or locked school can work.
+	# Do not exempt them from mentoring simply because a later tier exists.
+	var offered_tiers:Dictionary={}
+	for school in schools:offered_tiers[int(school.tier)]=true
+	for offered in offered_tiers:
+		for id in queues[int(offered)]:study_candidates[id]=true
 	var practical_history:Dictionary={}
-	for school in _schools(techs,era):
+	for school in schools:
 		if pool.is_empty():break
 		var tier:=int(school.tier)
 		var candidates:Array=queues[tier]
@@ -175,19 +196,23 @@ func advance_day(day:int,survival,techs:Array,era:String,workers_already_used:in
 			# teachers exist, rather than creating a bootstrapping deadlock.
 			var qualified:Array=[]
 			for id in mentors:
-				if TIERS[tier] in profile(str(id)).graduated:qualified.append(id)
+				if _prior_graduate(_records,str(id),tier,day):qualified.append(id)
 			teacher=careers.choose(qualified,"teacher",self)
 			if teacher.is_empty():teacher=careers.choose(mentors,"teacher",self)
 			if teacher.is_empty():teacher=careers.choose(eligible_teachers,"teacher",self)
 			if teacher.is_empty():continue
 		else:
 			teacher=str(mentors[0]) if not mentors.is_empty() else str(pool[0])
+		# Legacy/anonymous days cannot claim the graduate throughput bonus.
+		# Career authority will commit this exact named teacher/station shift.
+		var qualified_day:bool=careers!=null and careers.has_workday(day) and _prior_graduate(_records,teacher,tier,day)
+		var seat_limit:int=int(school.qualified_seats) if qualified_day else int(school.seats)
 		for id in candidates:
 			if id==teacher or attended.has(id):continue
 			var adult:=_age_day(people[id],day)>=18*365
 			if adult and id not in pool:continue
 			learners.append(id)
-			if learners.size()>=int(school.seats):break
+			if learners.size()>=seat_limit:break
 		if learners.is_empty():continue
 		pool.erase(teacher);_staff.append({"entity_id":teacher,"school_id":school.school_id,"definition_id":school.definition_id,"tier":TIERS[tier]})
 		for id in learners:
@@ -241,24 +266,44 @@ func selected_study_view(person:Dictionary,day:int,techs:Array,era:String)->Dict
 	var code:=_eligibility_code(person,record,tier,day+1)
 	result.eligible=code==Eligibility.READY;result.eligibility=_eligibility_label(code,tier)
 	if not result.eligible:return result
-	var campuses:=0;var seats:=0;var staff:=0;var specialist:=0
+	var campuses:=0;var seats:=0;var qualified_seats:=0;var staff:=0;var specialist:=0
 	for school in _schools(techs,era):
 		if int(school.tier)!=tier:continue
-		campuses+=1;seats+=int(school.seats)
+		campuses+=1;seats+=int(school.seats);qualified_seats+=int(school.qualified_seats)
 		if Practical.has(str(school.definition_id)):specialist+=1
 	for row in _staff:
 		if row.tier==TIERS[tier]:staff+=1
-	result["campuses"]=campuses;result["seats"]=seats;result["recorded_teachers"]=staff;result["specialist_campuses"]=specialist
+	result["campuses"]=campuses;result["seats"]=seats;result["qualified_seats"]=qualified_seats;result["recorded_teachers"]=staff;result["specialist_campuses"]=specialist
 	return result
 
 func validate_practical_mentors(careers)->bool:
 	# This checks the latest actual shift on restore. Grade history remains
 	# general education, not a specialization transcript. Old scenarios
 	# without any career authority intentionally retain ordinary schooling.
-	if careers==null:return true
+	# Validate any attendance above the baseline against the independently
+	# restored completed career shift; a graduation alone is insufficient.
+	var counts:Dictionary={}
+	for pupil in _attendance:
+		var school_id:String=pupil.school_id
+		counts[school_id]=int(counts.get(school_id,0))+1
+	var shifts:Dictionary={}
+	var checked_shifts:=false
 	for row in _staff:
 		var def_id:=str(row.definition_id)
-		if not Practical.has(def_id):continue
+		var tier:int=TIERS.find(row.tier)
+		var definition:Dictionary=_owner.definition(def_id)
+		var capacity:=_physical_capacity(definition,tier)
+		if int(counts.get(row.school_id,0))>_teacher_capacity(capacity,tier,false):
+			if careers==null or careers.last_day!=last_day or not _prior_graduate(_records,str(row.entity_id),tier,last_day):return false
+			if not checked_shifts:
+				shifts=careers.view().actual_shifts
+				checked_shifts=true
+			var shift:Dictionary=shifts.get(row.entity_id,{})
+			if shift.get("role")!="teacher" or shift.get("station")!=row.school_id or not careers.willing(str(row.entity_id),"teacher",self):return false
+			if _owner.has_method("get_instance"):
+				var site:Dictionary=_owner.get_instance(str(row.school_id))
+				if site.is_empty() or str(site.definition_id)!=def_id or int(site.created_day)>=last_day or int(site.stage_index)!=definition.stages.size():return false
+		if careers==null or not Practical.has(def_id):continue
 		if not Practical.mentor_eligible(def_id,careers.profile(str(row.entity_id)).get("work_history",{}),last_day):return false
 		if _owner.has_method("get_instance"):
 			var building:Dictionary=_owner.get_instance(str(row.school_id));var def:Dictionary=_owner.definition(def_id)
@@ -290,12 +335,12 @@ func staffing_candidate_tier(entity_id:String,birth_day:int,joined_day:int,day:i
 func staffing_capacity(day:int,techs:Array,era:String)->Dictionary:
 	if day!=last_day or _owner.current_day()!=day or _owner.pending_work():return {}
 	var tiers:Dictionary={}
-	for i in TIERS.size():tiers[TIERS[i]]={"label":LABELS[i],"campuses":0,"seats":0,"staffed":0,"attending":0,"graduates":0,"eligible_next_day":0}
+	for i in TIERS.size():tiers[TIERS[i]]={"label":LABELS[i],"campuses":0,"seats":0,"qualified_seats":0,"staffed":0,"attending":0,"graduates":0,"eligible_next_day":0}
 	# Identical research, era, condition and effective class-size rules as
 	# actual teacher scheduling; do not count planned/locked campuses.
 	for school in _schools(techs,era):
 		var tier:String=TIERS[int(school.tier)]
-		tiers[tier].campuses+=1;tiers[tier].seats+=int(school.seats)
+		tiers[tier].campuses+=1;tiers[tier].seats+=int(school.seats);tiers[tier].qualified_seats+=int(school.qualified_seats)
 	for row in _staff:tiers[row.tier].staffed+=1
 	for row in _attendance:tiers[row.tier].attending+=1
 	for record in _records.values():
@@ -375,10 +420,11 @@ func restore(raw:Variant,completed_day:int,survival)->bool:
 		if int(teacher.joined_day)>=completed_day or (not bool(teacher.alive) and int(teacher.death_day)<completed_day):return false
 		var d:Dictionary=_owner.definition(str(row.definition_id))
 		if d.is_empty():return false
-		var cap:=int(d.get("capacity",0))
-		if t==0 and cap==0:cap=8
+		var cap:=_physical_capacity(d,t)
 		if cap<=0:return false
-		schools[row.school_id]={"tier":row.tier,"definition_id":row.definition_id,"count":0,"max":mini(TEACHER_SEATS[t],cap)}
+		# Career authority is restored immediately after education in a
+		# session; validate_practical_mentors cross-checks above-base shifts.
+		schools[row.school_id]={"tier":row.tier,"definition_id":row.definition_id,"count":0,"max":_teacher_capacity(cap,t,_prior_graduate(records,str(row.entity_id),t,completed_day))}
 		users[row.entity_id]=true;clean_staff.append(row.duplicate(true))
 	for row in raw.attendance:
 		if not row is Dictionary or not row.get("entity_id") is String or not records.has(row.entity_id) or users.has(row.entity_id) or not schools.has(row.get("school_id","")):return false

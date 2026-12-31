@@ -156,6 +156,8 @@ func run()->void:
 	panel._dated_inspected_day+=1;panel._process(0.0)
 	ck(not scene.planning_coverage_mesh.visible and panel._overlay_cells.all(func(cell):return cell.color==Color("#52605d")) and not panel._condition_open.visible,"Stale condition report clears both meshes and action")
 	panel._overlay_refresh.pressed.emit()
+	panel._overlay_mode.select(10);panel._overlay_mode.item_selected.emit(10)
+	ck(scene.planning_coverage_mesh.visible and scene.planning_coverage_mesh.current_mode=="development" and scene.planning_coverage_mesh.triangles==324 and scene.planning_coverage_mesh.samples==181 and panel._overlay_summary.text.contains("8m indicative terrain footprint") and panel._overlay_summary.text.contains("actual Build review"),"Actual compact development layer uses real terrain and bounded mesh")
 	panel.close_panel()
 	ck(not panel.visible and not scene.planning_coverage_mesh.visible and scene.site_footprint.current.is_empty() and panel._overlay_cells.all(func(cell):return cell.color==Color("#52605d")),"Close clears footprint, 2D coverage and mesh and restores world")
 	scene._toggle_workshop();var desk=scene.construction_panel

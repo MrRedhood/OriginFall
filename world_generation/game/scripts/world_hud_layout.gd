@@ -761,6 +761,7 @@ func _refresh_staffing_report(state:Dictionary)->void:
 		var row:Dictionary=schools.get("tiers",{}).get(tier,{})
 		if row.is_empty():continue
 		lines.append("%s: %d campuses · %d seats · %d eligible learners"%[str(row.label),int(row.campuses),int(row.seats),int(row.eligible_next_day)])
+		if int(row.get("qualified_seats",row.seats))>int(row.seats):lines.append("  Up to %d seats with qualified teachers."%int(row.qualified_seats))
 		lines.append("  %d teaching shifts · %d attended · %d lifetime graduates"%[int(row.staffed),int(row.attending),int(row.graduates)])
 		if int(row.minimum_seat_shortfall)>0:lines.append("  At least %d more seats to seat every eligible learner."%int(row.minimum_seat_shortfall))
 		elif int(row.eligible_next_day)>0 and int(row.staffed)==0:lines.append("  No teaching shift recorded last day.")
@@ -858,7 +859,7 @@ func configure_city_journal(provider:Callable,dispatch:Callable,history_provider
 	_life_history_next=Button.new();_life_history_next.name="LifeRecordsNext";_life_history_next.text="Next";_life_history_controls.add_child(_life_history_next);_life_history_next.pressed.connect(_turn_life_history_page.bind("older"))
 	_journal_detail=RichTextLabel.new();_journal_detail.scroll_active=true;_journal_detail.size_flags_vertical=Control.SIZE_EXPAND_FILL;_journal_detail.custom_minimum_size=Vector2(260,100);column.add_child(_journal_detail)
 	_journal_alert_actions=HBoxContainer.new();column.add_child(_journal_alert_actions);_journal_alert_actions.hide()
-	for group in ["Food","Water"]:
+	for group in ["Food","Water","Energy"]:
 		var b:=Button.new();b.text=group+" stock";b.custom_minimum_size.y=48;b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		b.icon=Art.icon(group);b.pressed.connect(_open_stock_inventory.bind(group));_journal_alert_actions.add_child(b);_journal_alert_buttons[group]=b
 	_journal_options=HBoxContainer.new();column.add_child(_journal_options)
@@ -1015,6 +1016,10 @@ func _refresh_journal()->void:
 	for alert in alerts:
 		lines.append(str(alert.severity).to_upper()+": "+str(alert.text))
 	if not alerts.is_empty():lines.append("Review available stock; assigned gatherers and production must actually deliver replenishment.")
+	var diet:Dictionary=state.get("diet",{})
+	if not diet.is_empty():
+		var eaten:Dictionary=diet.consumed;var stocked:Dictionary=diet.available
+		lines.append("DIET OBSERVATION · last %d completed days (%d with food)\n%d game ration units consumed; %d/4 identifiable food groups.\nConsumed / available now: fruit %d / %d · vegetables %d / %d · grain %d / %d · protein %d / %d · mixed/unclassified %d / %d.\nSettlement totals only; not a per-citizen diet or medical assessment."%[diet.days,diet.food_days,diet.total,diet.identified_groups,eaten.fruit,stocked.fruit,eaten.vegetables,stocked.vegetables,eaten.grain,stocked.grain,eaten.protein,stocked.protein,eaten.other,stocked.other])
 	for i in range(rows.size()-1,-1,-1):
 		var row:Dictionary=rows[i]
 		var stamp:=SettlementCalendar.date(int(row.day))

@@ -1,4 +1,5 @@
 extends Control
+const Camp=preload("res://game/scripts/settler_camp.gd")
 const ScreenGeometry=preload("res://game/scripts/physical_screen_geometry.gd")
 ## Standalone main menu. Saved-world UI is metadata-only, not a simulation loader.
 signal start_requested(seed: int, load_existing: bool)
@@ -24,6 +25,8 @@ var scroll: ScrollContainer
 var status: Label
 var seed_editor: LineEdit
 var start_button: Button
+var difficulty_picker:OptionButton
+var opening_hint:Label
 var pending_settings: Dictionary
 var last_graphics_application: Dictionary = {}
 var _built := false
@@ -119,6 +122,12 @@ func _adapt_layout()->void:
 			control.custom_minimum_size.y=maxf(control.custom_minimum_size.y,_touch_height())
 	for control in find_children("*","LineEdit",true,false):
 		control.custom_minimum_size.y=maxf(control.custom_minimum_size.y,_touch_height())
+	# Native dropdowns are shorter than the ordinary menu buttons unless the
+	# rows carry their own separation. Preserve physical touch comfort.
+	if is_instance_valid(difficulty_picker):
+		var popup:=difficulty_picker.get_popup()
+		popup.add_theme_font_size_override("font_size",roundi(18.0*float(settings.menu_scale)))
+		popup.add_theme_constant_override("v_separation",ceili(_touch_height()))
 	# Small centered nav buttons must keep their physical width as well as
 	# height at 75% scale; recompute rather than retaining a larger resize.
 	var back:=_nav.get_node_or_null("BackButton") as Button
@@ -153,7 +162,7 @@ func _clear() -> void:
 	_clear_container(body);_clear_container(_nav);_clear_container(_footer)
 	_nav.hide();_footer.hide()
 	scroll.scroll_vertical=0
-	status=null;seed_editor=null;start_button=null
+	status=null;seed_editor=null;start_button=null;difficulty_picker=null;opening_hint=null
 
 func _flow(parent:Container,threshold:float=780.0)->BoxContainer:
 	var row:=BoxContainer.new()
@@ -290,9 +299,27 @@ func show_play() -> void:
 	seed_editor.custom_minimum_size.y=BASE_TOUCH
 	seed_editor.text_changed.connect(_validate_seed)
 	new_card.add_child(seed_editor)
+	var launch_row:=HBoxContainer.new()
+	launch_row.add_theme_constant_override("separation",8)
+	new_card.add_child(launch_row)
+	difficulty_picker=OptionButton.new()
+	difficulty_picker.name="OpeningDifficulty"
+	difficulty_picker.custom_minimum_size.y=_touch_height()
+	difficulty_picker.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	difficulty_picker.add_theme_font_size_override("font_size",roundi(18.0*float(settings.menu_scale)))
+	difficulty_picker.tooltip_text="Opening stock difficulty; seed and population unchanged."
+	for id in Camp.DIFFICULTIES:
+		difficulty_picker.add_item(Camp.difficulty_name(id))
+		difficulty_picker.set_item_metadata(difficulty_picker.item_count-1,id)
+	difficulty_picker.select(Camp.DIFFICULTIES.find("normal"))
+	launch_row.add_child(difficulty_picker)
 	start_button=_button("Start New",_start_new,"StartNewButton")
-	new_card.add_child(start_button)
-	new_card.add_child(_label("Explore 1,500 × 1,500 km. Place camp, welcome 30 settlers and advance ages.",16,MUTED))
+	launch_row.add_child(start_button)
+	opening_hint=_label("",16,MUTED)
+	opening_hint.tooltip_text="Opening construction stock also varies. No ongoing bonus; seed and population unchanged."
+	new_card.add_child(opening_hint)
+	difficulty_picker.item_selected.connect(func(_index:int):_refresh_opening_hint())
+	_refresh_opening_hint()
 	var native_card:=_card(primary_modes,true)
 	_tag(native_card,"02  /  AUTONOMOUS FOUNDERS",GOLD)
 	native_card.add_child(_label("Native settlement",24))
@@ -352,6 +379,14 @@ func show_play() -> void:
 		line.add_child(load_button)
 	_page_feedback("Choose a world mode or continue an independent save.")
 	_adapt_layout()
+
+func requested_difficulty()->String:
+	if difficulty_picker==null or difficulty_picker.selected<0:return "normal"
+	var id:Variant=difficulty_picker.get_item_metadata(difficulty_picker.selected)
+	return id if Camp.valid_difficulty(id) else "normal"
+
+func _refresh_opening_hint()->void:
+	if opening_hint!=null:opening_hint.text="1,500 × 1,500 km · 30 settlers. "+Camp.difficulty_summary(requested_difficulty())
 
 func _validate_seed(text_value: String) -> void:
 	var valid := text_value.is_empty() or (storage.canonical_seed(text_value) and text_value != "0")

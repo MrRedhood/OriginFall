@@ -38,7 +38,7 @@ static func build(day:int,owner,production,survival,careers,education,techs:Arra
 		roles[role].minimum_shortfall=maxi(0,int(roles[role].requested)-int(roles[role].willing))
 	for tier in schools.tiers:
 		var row:Dictionary=schools.tiers[tier]
-		row.minimum_seat_shortfall=maxi(0,int(row.eligible_next_day)-int(row.seats))
+		row.minimum_seat_shortfall=maxi(0,int(row.eligible_next_day)-int(row.qualified_seats))
 	var worked:=0
 	for role in roles:worked+=int(roles[role].recorded)
 	return {"day":day,"population":int(totals.population),"adults":int(totals.adults),"available":int(totals.available),"worked":worked,

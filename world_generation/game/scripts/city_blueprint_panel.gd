@@ -74,7 +74,7 @@ func _build()->void:
 	var overlay_scroll:=ScrollContainer.new();overlay_scroll.name="Local overlays";overlay_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;tabs.add_child(overlay_scroll)
 	var overlay:=VBoxContainer.new();overlay.size_flags_horizontal=Control.SIZE_EXPAND_FILL;overlay_scroll.add_child(overlay)
 	_overlay_mode=OptionButton.new();_overlay_mode.name="PlanningLayer";_overlay_mode.custom_minimum_size.y=48
-	for label in ["Raw-water access","Hygiene / comfort","Service sites","Construction bottlenecks","Road & path network","Roadside frontage","Heating range","Cooling / shade range","Housing & shelter","Building condition"]:_overlay_mode.add_item(label)
+	for label in ["Raw-water access","Hygiene / comfort","Service sites","Construction bottlenecks","Road & path network","Roadside frontage","Heating range","Cooling / shade range","Housing & shelter","Building condition","Development suitability"]:_overlay_mode.add_item(label)
 	_overlay_mode.item_selected.connect(func(_i):_refresh_overlay());overlay.add_child(_overlay_mode)
 	_overlay_refresh=_button(overlay,"Inspect current camera area","PlanningOverlayRefresh",_refresh_overlay)
 	var grid_wrap:=CenterContainer.new();overlay.add_child(grid_wrap)
@@ -232,6 +232,7 @@ func _refresh_overlay()->void:
 	if mode in ["heat","cool"]:legend="Gray: no eligible radius · red: planned/blocked · amber: no active service · green: active today (limited capacity)"
 	if mode=="housing":legend="Gray: no tile shelter · red: unavailable · amber: outside settlement · green: eligible beds"
 	if mode=="condition":legend="Gray: no completed structure · red: unavailable or repair · amber: worn at/below 50% · green: above 50%"
+	if mode=="development":legend="Gray: outside · red: terrain prohibited or route surface · amber: missing access or conditional ground · green: suitable with nearby road and service"
 	var lines:Array[String]=["Day %d · 9 × 9 cells, %dm each · %d nearby sites"%[day,int(data.cell_m),int(data.site_count)],"Center cell = camera. "+legend,str(data.scope),str(data.reason)]
 	for key in data.summary:
 		if data.summary[key] is Array:
@@ -303,7 +304,7 @@ func _refresh_overlay()->void:
 			if not str(row.blocker).is_empty():detail+=" · "+str(row.blocker).replace("_"," ")
 		lines.append("%s • %s%s"%[row.name,row.status,detail])
 	_overlay_summary.text="\n".join(lines)
-	if mode in ["water","heat","cool","housing","condition"]:_dated_inspected_day=day
+	if mode in ["water","heat","cool","housing","condition","development"]:_dated_inspected_day=day
 	coverage_changed.emit(data.duplicate(true))
 func _process(delta:float)->void:
 	if not visible or not _built:return

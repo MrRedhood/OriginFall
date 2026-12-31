@@ -361,6 +361,7 @@ func _review_replenishment()->void:
 	replenish_details.text="%s · %s → %s\nRetain %d at source, target %d at destination. Currently %d unlocked at source, %d unlocked at destination, %d incoming."%[_resource_name(str(row.resource)),_endpoint_name(str(row.source)),_endpoint_name(str(row.destination)),int(row.retain),int(row.target),int(row.source_available),int(row.destination_available),int(row.incoming)]
 	if row.has("fee_cap"):replenish_details.text+="\nRegional route · no currency fee or automatic empty returns."
 	if int(row.destination_available)+int(row.incoming)>=int(row.target):replenish_details.text+="\nTarget already covered; no new automatic request."
+	elif row.get("filter_blocked",false):replenish_details.text+="\nWaiting: destination incoming filter excludes this resource."
 	elif int(row.source_available)<=int(row.retain):replenish_details.text+="\nWaiting for more source stock."
 	else:replenish_details.text+="\nWaiting for an eligible whole lot, dry route and idle actual carrier at source."
 

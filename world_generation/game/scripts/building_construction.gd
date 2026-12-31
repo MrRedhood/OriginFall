@@ -2015,6 +2015,8 @@ func snapshot()->Dictionary:
 	for r in _records.values():
 		if r.has("portable_moves"):result["portable_policy"]=Portable.Policy;break
 	if not _work_priorities.is_empty():result["work_priorities"]={"policy":WORK_PRIORITY_POLICY,"entries":_work_priorities.duplicate()}
+	var filters:Dictionary=_basket_storage.filter_snapshot()
+	if not filters.is_empty():result["storage_filters"]=filters
 	return result
 
 func _expected_receipts(records:Dictionary)->Dictionary:
@@ -2342,6 +2344,8 @@ func restore(data:Dictionary)->bool:
 			if str(receipt).begins_with("build:") and not expected.has(receipt):return false
 	var basket=BasketStorage.new()
 	if not basket.restore(_stock,records,day,int(data.calendar_offset)):return false
+	if data.has("storage_filters"):
+		if data.storage_filters=={} or not basket.restore_filters(_stock,records,data.storage_filters):return false
 	_basket_storage=basket
 	_records=records;_work_priorities=restored_priorities;_portable_destinations=destinations;_occupied_cells.clear();_clear_nearest_cache();_occupation_rank=0;_path_layout_revision+=1
 	_named_workday=-1;_named_crew_caps={}

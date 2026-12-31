@@ -15,6 +15,9 @@ const REACH_M:=160.0
 const MAX_LOT:=10
 const MAX_SERIAL:=100000
 const MAX_CHOICES:=30
+const MAX_FILTER_ITEMS:=8
+const MAX_FILTER_SITES:=1024
+const FILTER_POLICY:="exact-incoming-allowlist-v1"
 ## Storage in abstract units, not kilograms. Preserve original basket limits.
 const TYPE_CAPACITY:={"BLD-000021":25,"BLD-000023":200,"BLD-000024":500,"BLD-000027":3000,"BLD-000030":5000}
 const TYPE_LOT:={"BLD-000021":10,"BLD-000023":50,"BLD-000024":100,"BLD-000027":250,"BLD-000030":500}
@@ -45,6 +48,37 @@ static func _grain(resource:Dictionary,id:String)->bool:
 const EXPLICIT_COMPACT=["oak_branch","willow_branch","willow_twig","river_pebble","common_reed_fiber","common_reed_culm","oak_leaf","flint","river_flint_nodule","dry_firewood","camp_dried_wild_forage","reed_cordage"]
 var serial:=0
 var active:Dictionary={}
+# A policy on NEW incoming stock, not a second inventory ledger. Existing
+# stored lots and queued/dispatched cargo retain their original rights.
+var _filters:Dictionary={}
+func filter_allows_incoming(site:String,resource:String)->bool:
+	return not _filters.has(site) or resource in _filters[site]
+func _valid_filter(stock,definition_id:String,values:Variant)->bool:
+	if not values is Array or values.size()>MAX_FILTER_ITEMS:return false
+	var seen:Dictionary={}
+	for value in values:
+		if not value is String or value.is_empty() or value.length()>160 or seen.has(value) or not _eligible(stock,value,definition_id):return false
+		seen[value]=true
+	return true
+func filter_snapshot()->Dictionary:
+	return {} if _filters.is_empty() else {"policy":FILTER_POLICY,"entries":_filters.duplicate(true)}
+func restore_filters(stock,records:Dictionary,data:Variant)->bool:
+	if not data is Dictionary:return false
+	if data.is_empty():return true
+	if data.size()!=2 or data.get("policy")!=FILTER_POLICY or not data.get("entries") is Dictionary or data.entries.is_empty() or data.entries.size()>MAX_FILTER_SITES:return false
+	var candidate:Dictionary={}
+	for site in data.entries:
+		if not site is String or not records.has(site):return false
+		var record:Dictionary=records[site]
+		var values:Variant=data.entries[site]
+		if record.status not in ["complete","repairing"] or not supports(str(record.definition_id)) or not _valid_filter(stock,str(record.definition_id),values) or values.is_empty():return false
+		var sorted:Array=values.duplicate()
+		sorted.sort()
+		if sorted!=values:return false
+		candidate[site]=sorted
+	_filters=candidate
+	return true
+
 # Derived from the haul authority. Never serialized separately from jobs.
 var _haul_locks:Dictionary={} # cache lot -> queued job token
 var _haul_incoming:Dictionary={} # storage instance -> job token: units
@@ -92,25 +126,52 @@ func view(world,stock,record:Dictionary,operational:bool,boundary:bool,lat:float
 		var lot:Dictionary=rows[id]
 		lots.append({"id":id,"resource":lot.resource,"units":lot.units,"name":stock.resource(lot.resource).get("name",lot.resource),"haul_locked":_haul_locks.has(id),"can_retrieve":not _haul_locks.has(id) and reason.is_empty() and stock.available(lot.resource)<=stock.MAX_STOCK-int(lot.units)})
 	var choices:Array[Dictionary]=[]
+	var filter_choices:Array[Dictionary]=[]
+	var allowlist:Array=_filters.get(str(record.id),[])
+	var owned:Dictionary=stock.inventory_snapshot() if reason.is_empty() else {}
 	var capacity:=capacity_for(definition_id,record)
 	var lot_limit:=lot_limit_for(definition_id,record)
 	var incoming:=_incoming_units(str(record.id))
 	if reason.is_empty() and used+incoming<capacity and serial+_haul_tokens()<MAX_SERIAL and rows.size()+_incoming_count(str(record.id))<MAX_ACTIVE_LOTS_PER_SITE:
 		# Bounded current compact resource types; no historical receipt scan.
-		var owned:Dictionary=stock.inventory_snapshot()
 		var keys:=owned.keys();keys.sort()
 		for id in keys:
-			if not _eligible(stock,str(id),definition_id):continue
+			if not _eligible(stock,str(id),definition_id) or not filter_allows_incoming(str(record.id),str(id)):continue
 			choices.append({"id":id,"name":stock.resource(id).get("name",id),"available":int(owned[id]),"max_units":mini(lot_limit,mini(capacity-used-incoming,int(owned[id])))})
 			if choices.size()>=MAX_CHOICES:break
-	return {"kind":"basket_cache" if definition_id==TYPE_ID else "local_storage","storage_name":label_for(definition_id),"definition_id":definition_id,"id":record.id,"used":used,"incoming":incoming,"capacity":capacity,"lot_limit":lot_limit,"distance_m":distance,"ready":reason.is_empty(),"reason":reason,"next_serial":serial+1,"choices":choices,"lots":lots}
+	# Include configured resources and bounded held/current owned choices,
+	# even when the store has no capacity for further deposits.
+	var filter_keys:Dictionary={}
+	for id in allowlist:filter_keys[id]=true
+	for lot in lots:
+		if filter_keys.size()>=MAX_CHOICES:break
+		filter_keys[lot.resource]=true
+	var owned_keys:Array=owned.keys()
+	owned_keys.sort()
+	for id in owned_keys:
+		if filter_keys.size()>=MAX_CHOICES:break
+		if _eligible(stock,str(id),definition_id):filter_keys[id]=true
+	var filter_ids:Array=filter_keys.keys()
+	filter_ids.sort()
+	for id in filter_ids:
+		filter_choices.append({"id":id,"name":stock.resource(id).get("name",id)})
+	return {"filter":allowlist.duplicate(),"filter_choices":filter_choices,"kind":"basket_cache" if definition_id==TYPE_ID else "local_storage","storage_name":label_for(definition_id),"definition_id":definition_id,"id":record.id,"used":used,"incoming":incoming,"capacity":capacity,"lot_limit":lot_limit,"distance_m":distance,"ready":reason.is_empty(),"reason":reason,"next_serial":serial+1,"choices":choices,"lots":lots}
 func transfer(world,stock,record:Dictionary,operational:bool,boundary:bool,raw:Dictionary,lat:float,lon:float)->Dictionary:
 	var definition_id:=str(record.get("definition_id",""))
 	if not supports(definition_id) or not operational or not boundary or _reach(world,record,lat,lon)>REACH_M:return _fail("Complete, operational local storage and settled calendar required.")
 	var id:String=record.id
 	var rows:Dictionary=active.get(id,{})
+	if raw.get("action")=="cache_filter":
+		var values:Variant=raw.get("allowlist")
+		if not _valid_filter(stock,definition_id,values):return _fail("Select up to eight distinct eligible resource types.")
+		if values.is_empty():_filters.erase(id)
+		else:
+			if not _filters.has(id) and _filters.size()>=MAX_FILTER_SITES:return _fail("Storage filter site limit reached.")
+			var sorted:Array=values.duplicate();sorted.sort();_filters[id]=sorted
+		return {"ok":true,"reason":"Incoming storage filter updated. Existing stored and committed cargo is unchanged."}
 	if raw.get("action")=="cache_deposit":
 		if not raw.get("resource_id") is String or not _eligible(stock,raw.resource_id,definition_id) or not _whole(raw.get("units"),1,lot_limit_for(definition_id,record)) or not _whole(raw.get("serial"),1,MAX_SERIAL) or int(raw.serial)!=serial+1:return _fail("Invalid, stale or unsupported deposit; refresh the cache.")
+		if not filter_allows_incoming(id,raw.resource_id):return _fail("Incoming storage filter rejects this resource.")
 		var units:=int(raw.units)
 		if used_free(rows,definition_id,record)-_incoming_units(id)<units or serial+_haul_tokens()>=MAX_SERIAL:return _fail("Storage capacity or reserved cargo slot exceeded.")
 		if rows.size()+_incoming_count(id)>=MAX_ACTIVE_LOTS_PER_SITE:return _fail("Storage lot limit reached; retrieve or consolidate a lot.")
@@ -243,7 +304,7 @@ func haul_lot(site:String,lot_id:String)->Dictionary:
 
 func haul_destination_available(stock,site:String,definition_id:String,resource:String,units:int,record:Dictionary={})->bool:
 	var rows:Dictionary=active.get(site,{})
-	return haul_endpoint_supported(definition_id) and units>0 and units<=lot_limit_for(definition_id,record) and _eligible(stock,resource,definition_id) and serial+_haul_tokens()<MAX_SERIAL and _units(rows)+_incoming_units(site)+units<=capacity_for(definition_id,record) and rows.size()+_incoming_count(site)<MAX_ACTIVE_LOTS_PER_SITE
+	return haul_endpoint_supported(definition_id) and units>0 and units<=lot_limit_for(definition_id,record) and _eligible(stock,resource,definition_id) and filter_allows_incoming(site,resource) and serial+_haul_tokens()<MAX_SERIAL and _units(rows)+_incoming_units(site)+units<=capacity_for(definition_id,record) and rows.size()+_incoming_count(site)<MAX_ACTIVE_LOTS_PER_SITE
 
 func prepare_haul(stock,source:String,lot_id:String,destination:String,destination_type:String,token:String,destination_record:Dictionary={})->bool:
 	if source==destination:return false

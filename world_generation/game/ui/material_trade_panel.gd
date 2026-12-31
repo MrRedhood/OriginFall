@@ -14,6 +14,7 @@ var _direction:OptionButton
 var _resource:OptionButton
 var _units:SpinBox
 var _keep:SpinBox
+var _winter_floor:Button
 var _history:Label
 var _quote_label:Label
 var quote_button:Button
@@ -30,6 +31,8 @@ func _ready()->void:
 	_history=Label.new();_history.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;add_child(_history)
 	_keep=SpinBox.new();_keep.name="ProtectedStock";_keep.prefix="Keep at least";_keep.min_value=0;_keep.max_value=1000000000;_keep.rounded=true;_keep.custom_minimum_size.y=48;add_child(_keep)
 	_keep.value_changed.connect(func(_v):_forget_quote())
+	_winter_floor=Button.new();_winter_floor.name="UseWinterFuelFloor";_winter_floor.custom_minimum_size.y=48;_winter_floor.hide();add_child(_winter_floor)
+	_winter_floor.pressed.connect(_use_winter_floor)
 	quote_button=Button.new();quote_button.name="MaterialTradeQuote";quote_button.text="Review trade quote";quote_button.custom_minimum_size.y=48;add_child(quote_button);quote_button.pressed.connect(_read_quote)
 	_quote_label=Label.new();_quote_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;add_child(_quote_label)
 	confirm_button=Button.new();confirm_button.name="ConfirmMaterialTrade";confirm_button.text="Confirm exact trade";confirm_button.custom_minimum_size.y=48;confirm_button.disabled=true;UITheme.apply_primary(confirm_button);add_child(confirm_button);confirm_button.pressed.connect(_confirm)
@@ -40,10 +43,26 @@ func _ready()->void:
 
 func _sync_good()->void:
 	_keep.visible=_direction.selected==0
+	_winter_floor.hide()
 	_history.text=""
 	if _resource.selected<0 or _resource.selected>=_goods.size():return
-	var totals:Dictionary=_goods[_resource.selected].get("activity",{})
+	var row:Dictionary=_goods[_resource.selected]
+	var totals:Dictionary=row.get("activity",{})
 	_history.text="All sites · sold %d · bought %d · net %d OriginCoin"%[int(totals.get("sold",0)),int(totals.get("bought",0)),int(totals.get("earned",0))-int(totals.get("spent",0))]
+	var forecast:Dictionary=row.get("winter_reserve",{})
+	if not forecast.is_empty():
+		_history.text+="\n%d-day camp forecast: low %.1f°C · %d heating days. %d hearths need up to %d dry firewood; %d owned available. %d residents outside projected coverage."%[forecast.horizon,forecast.low,forecast.cold_days,forecast.hearths,forecast.required,forecast.available,forecast.uncovered]
+		_winter_floor.text="Keep estimated %d heat fuel units"%int(forecast.required)
+		_winter_floor.visible=_direction.selected==0 and int(forecast.required)>0
+
+func _use_winter_floor()->void:
+	if not _winter_floor.visible or _winter_floor.disabled or _resource.selected<0 or _resource.selected>=_goods.size():return
+	var forecast:Dictionary=_goods[_resource.selected].get("winter_reserve",{})
+	if forecast.is_empty():return
+	# The player explicitly selects this floor; no automatic block on trade,
+	# and raising a manually selected larger reserve is unnecessary.
+	_keep.value=maxf(_keep.value,float(forecast.required))
+	_forget_quote()
 
 func configure(view_provider:Callable,quote_provider:Callable,dispatch:Callable)->void:
 	_view_provider=view_provider;_quote_provider=quote_provider;_dispatch=dispatch
@@ -83,7 +102,7 @@ func refresh(site:String)->void:
 			var progress:="Top level" if result.standing==5 else "%d more selling days to advance"%(result.next_level_days-result.sales_days)
 			_info.text+="\nMerchant level %d/5 · %s · save %d per 10 units bought."%[result.standing,progress,result.standing-1]
 	else:_info.text=str(result.get("reason","Trade unavailable."))+("\nTrade history is full; previous records retained." if result.get("history_full",false) else "")
-	quote_button.disabled=not ready;_direction.disabled=not ready;_resource.disabled=not ready;_units.editable=ready
+	quote_button.disabled=not ready;_direction.disabled=not ready;_resource.disabled=not ready;_units.editable=ready;_winter_floor.disabled=not ready
 	if not ready:confirm_button.disabled=true
 	show()
 

@@ -1,5 +1,7 @@
 extends "res://game/tests/verify_city_regional_session.gd"
 const Thermal=preload("res://game/scripts/city_thermal_service.gd")
+const Trade=preload("res://game/scripts/city_player_material_trade.gd")
+const HeatDesk=preload("res://game/ui/material_trade_panel.gd")
 const THERMAL_SAVE="user://qa_thermal_real_session.json"
 ## Ordinary historical Session, genuine gathered resources and crafted fuel.
 ## A date-indexed controlled cold front is the only environmental test input.
@@ -78,7 +80,30 @@ func run()->void:
 	var available:int=session.production.available(Thermal.FUEL)
 	if not _require(available==5,"Five actual paid produced dry-firewood units before cold front"):quit(1);return
 	check(session.production.snapshot().external.values().all(func(row):return row.resource not in ["green_firewood","dry_firewood"]),"No external fixture fuel stock")
+	var warm:Dictionary=session.survival.winter_reserve_view(_day())
+	check(warm.cold_days==0 and warm.required==0 and warm.available==5 and warm.deficit==0,"Mild seven-day forecast protects no additional fuel")
 	world.cold_day=_day()+1
+	var before_watch:Dictionary=session.snapshot(ecology)
+	var watch:Dictionary=session.survival.winter_reserve_view(_day())
+	print("CITY_COLD_READINESS_OUTLOOK ",JSON.stringify(watch))
+	check(watch.horizon==7 and watch.cold_days==7 and watch.low==10.0 and watch.hearths>0 and watch.required==7*watch.hearths and watch.available==5 and watch.deficit==watch.required-5 and watch.uncovered>=0 and watch.population==30,"Real occupied-home/camp forecast identifies finite seven-day heat fuel shortage before cold front")
+	check(session.survival.winter_reserve_view(_day())==watch and equal_value(session.snapshot(ecology),before_watch),"Repeated readiness projection creates no units, receipts, or assignments")
+	check(session.survival.winter_reserve_view(_day()+1).is_empty(),"Future-day forecast requests without a completed city boundary rejected")
+	check(session.player_trade._winter_reserve(_day())==watch,"Actual session trade owner bound to current survival outlook")
+	var desk:=HeatDesk.new();root.add_child(desk)
+	var sent:Array=[]
+	# Widget-only transport seam: genuine session outlook and owned stock;
+	# the ordinary trade owner regression separately validates atomic keep
+	# enforcement. Never claim this fixture makes a merchant transaction.
+	var offer:Dictionary={"id":Thermal.FUEL,"name":"Dry firewood","owned":watch.available,"merchant":0,"winter_reserve":watch}
+	desk.configure(func(_id):return {"ok":true,"day":watch.day,"serial":1,"player_balance":0,"merchant_balance":12,"rows":[offer]},func(id,kind,resource,units):return {"ok":true,"day":watch.day,"serial":1,"instance_id":id,"kind":kind,"resource":resource,"units":units,"amount":3*units,"unit_price":3},func(raw):sent.append(raw))
+	desk.refresh("fixture:market")
+	check(desk._winter_floor.visible and desk._winter_floor.custom_minimum_size.y>=48 and desk._history.text.contains("7-day camp forecast") and desk._keep.value==0,"Actual mobile desk offers optional forecast floor without silently changing default")
+	desk._winter_floor.pressed.emit();desk.quote_button.pressed.emit()
+	check(desk._keep.value==watch.required and desk.confirm_button.disabled and sent.is_empty(),"Explicit floor refuses even a one-unit sale that breaches heat readiness")
+	desk._keep.value=3;desk.quote_button.pressed.emit();desk.confirm_button.pressed.emit()
+	check(sent.size()==1 and sent[0].keep==3 and sent[0].resource==Thermal.FUEL,"User-adjusted floor is dispatched through existing authoritative trade contract")
+	desk.free()
 	if not _next():quit(1);return
 	var day:=_day();var cover:Dictionary=session.survival.thermal.coverage_site(heater,day)
 	if not _require(cover.active and cover.funded and int(cover.served)>0 and int(cover.served)<=15,"Real funded hearth reaches actual residents on cold day"):quit(1);return
@@ -96,6 +121,7 @@ func run()->void:
 	var peer=Session.new();peer.configure(world);var restored:Dictionary=peer.restore_file(THERMAL_SAVE)
 	if not _require(not restored.is_empty(),"Ordinary save reader validates paid heat, actual evidence and stock"):quit(1);return
 	check(equal_value(prior,peer.snapshot(restored.ecology)),"Exact actual paid thermal state across real save/resume")
+	check(session.survival.winter_reserve_view(day)==peer.survival.winter_reserve_view(day) and int(peer.survival.winter_reserve_view(day).available)==available-spent,"Readiness and updated genuine fuel shortage reconstruct after exact session restore")
 	if not _next() or not advance(peer,restored.ecology,_day(),1):quit(1);return
 	var own:Dictionary=session.snapshot(ecology)
 	check(equal_value(own,peer.snapshot(restored.ecology)),"Actual paid thermal next-day deterministic state budgets128/1")

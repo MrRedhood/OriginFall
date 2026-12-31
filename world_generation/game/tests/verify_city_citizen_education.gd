@@ -4,6 +4,7 @@ const ConstructionTest=preload("res://game/tests/verify_construction.gd")
 const Construction=preload("res://game/scripts/building_construction.gd")
 const Production=preload("res://production_engine.gd")
 const Catalog=preload("res://production_catalog.gd")
+const Career=preload("res://game/scripts/city_citizen_careers.gd")
 
 class Owner:
 	const ERA_ORDER=["Stone Age","Neolithic","Copper Age","Bronze Age","Iron Age","Classical","Medieval","Industrial","Modern"]
@@ -30,6 +31,26 @@ class Registry:
 			if p.alive and day-int(p.birth_day)>=18*365:out.append(p)
 		return out
 
+# Isolate multi-year classroom continuity from unrelated asset/rendering,
+# wear and survival constraints. Real Education, Career and Production
+# owners execute the named workday; construction gating is tested below.
+class QualifiedOwner extends Owner:
+	var real_defs:Dictionary={}
+	func definition(id:String)->Dictionary:return real_defs.get(id,{})
+	func has_work_priorities()->bool:return false
+	func set_named_workday(_day:int,counts:Dictionary)->bool:return counts.is_empty()
+	func get_instance(id:String)->Dictionary:
+		for row in rows:
+			if row.id==id:return {"definition_id":row.definition_id,"created_day":0,"stage_index":definition(str(row.definition_id)).stages.size()}
+		return {}
+
+class QualifiedRegistry extends Registry:
+	func workforce_residents()->Array[Dictionary]:
+		var out:Array[Dictionary]=[]
+		for p in super.workforce_residents():
+			if not bool(p.get("withholding",false)):out.append(p)
+		return out
+
 var checks:=0
 var failed:=0
 func check(condition:bool,label:String)->void:
@@ -41,6 +62,71 @@ func step(s:Education,o:Owner,r:Registry,techs:Array,used:int=0)->Dictionary:
 	var result:Dictionary=s.advance_day(o.day,r,techs,"Modern",used)
 	r.day=o.day
 	return result
+
+func _named_school_day(e:Education,o:QualifiedOwner,r:QualifiedRegistry,career:Career,stock:Production,techs:Array)->bool:
+	var day:=o.day+1
+	if not career.prepare_workday(day,r,stock):return false
+	o.day=day
+	if not career.finish_base_work(day,stock) or not career.record_hunt(day,false):return false
+	career.authorize_water(day,0)
+	if not career.record_water(day,null):return false
+	var learned:Dictionary=e.advance_day(day,r,techs,"Modern",0,career,career.occupied_work_ids(day))
+	if not learned.ok:return false
+	if not career.advance_day(day,r,e,null).ok:return false
+	r.day=day
+	return e.validate_practical_mentors(career)
+
+func _qualified_teacher_test(stock:Production,world,techs:Array)->void:
+	var o:=QualifiedOwner.new();var r:=QualifiedRegistry.new();var e:=Education.new(o)
+	for path in ["res://game/data/building_definitions.json","res://game/data/civic_buildings.json"]:
+		var definitions:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(path))
+		for row in definitions.records:
+			if row.id in ["BLD-000031","PBL-000045"]:o.real_defs[row.id]=row
+	check(o.real_defs.size()==2 and int(o.definition("PBL-000045").capacity)==20,"Actual authored Schoolhouse and teaching hearth metadata")
+	var career:=Career.new(world,o)
+	var future_teacher:=""
+	for i in 100:
+		var id:="graduate%d"%i
+		if career.willing(id,"teacher"):future_teacher=id;break
+	check(not future_teacher.is_empty(),"Willing future teacher fixture")
+	for i in 6:r.people.append(person("mentor%d"%i,-30*365))
+	# Adult at graduation, with all education earned through actual days.
+	r.people.append(person(future_teacher,-12*365-2))
+	for i in 14:r.people.append(person("classmate%d"%i,-4*365))
+	o.rows=[{"id":"hearth_a","definition_id":"BLD-000031","status":"complete","crew":0},{"id":"hearth_b","definition_id":"BLD-000031","status":"complete","crew":0},{"id":"school","definition_id":"PBL-000045","status":"complete","crew":0}]
+	for i in 2191:
+		var learned:=step(e,o,r,techs)
+		if not learned.ok:check(false,"Actual multi-year attendance failed at day %d"%o.day);return
+	check(e.profile(future_teacher).stages[1].graduated_day==2191,"Teacher earns actual ordered 730+1460 attendance days")
+	check(not e._prior_graduate(e.snapshot().records,future_teacher,1,o.day),"Graduation on the shift day is not a prior degree")
+	check(e.view().tiers.elementary.attending==12,"Anonymous pre-career day limited to baseline")
+	check(step(e,o,r,techs).ok and e.view().tiers.elementary.attending==12,"Legacy day with prior graduate still limited to baseline without named work authority")
+	var school_capacity:Dictionary=e.staffing_capacity(o.day,techs,"Modern").tiers.elementary
+	check(school_capacity.seats==12 and school_capacity.qualified_seats==14,"Physical 20-seat classroom: 12 ordinary, 14 potential qualified places")
+	check(career.restore({},o.day,r),"Name authority begins on current completed day")
+	var previous_records:Dictionary=e.snapshot().records
+	check(_named_school_day(e,o,r,career,stock,techs),"Named career and education complete next actual workday")
+	var duty:=e.teacher_assignments()
+	check(duty.size()==1 and duty[0].entity_id==future_teacher and duty[0].school_id=="school","Qualified adult actually chosen for named teacher shift")
+	check(e.view().tiers.elementary.attending==14,"Prior graduate teaches 14 pupils")
+	for pupil in e.view().attendance:
+		check(int(e.profile(pupil.entity_id).stages[1].attendance_days)==int(previous_records[pupil.entity_id].days[1])+1,"Actual qualified throughput grants exactly one attendance day per pupil")
+	check(career.view().actual_shifts.get(future_teacher,{})=={"role":"teacher","station":"school"},"Actual named teaching receipt matches the classroom")
+	var alternate:=Education.new(o)
+	check(alternate.restore(e.snapshot(),o.day,r),"Above-baseline attendance state structurally restored")
+	var restored_career:=Career.new(world,o)
+	check(restored_career.restore(career.snapshot(),o.day,r,alternate,null,null,stock) and alternate.validate_practical_mentors(restored_career),"Above-baseline attendance restored with independently validated teaching shift")
+	check(not alternate.validate_practical_mentors(null),"No career owner cannot justify extra places")
+	var absent_career:=Career.new(world,o)
+	check(absent_career.restore({},o.day,r) and not alternate.validate_practical_mentors(absent_career),"Missing teaching shift rejected")
+	var tampered:=e.snapshot()
+	tampered.records[future_teacher].graduated[1]=o.day
+	tampered.records[future_teacher].last_attended=o.day
+	check(not Education.new(o).restore(tampered,o.day,r),"Same-day credential cannot grant additional seats")
+	for p in r.people:
+		if p.entity_id==future_teacher:p.withholding=true
+	check(_named_school_day(e,o,r,career,stock,techs),"Withheld graduate leaves room for willing replacement")
+	check(e.view().tiers.elementary.attending==12 and e.teacher_assignments()[0].entity_id!=future_teacher,"Unavailable graduate cannot create extra teaching capacity")
 
 func _initialize()->void:
 	var owner:=Owner.new()
@@ -135,6 +221,7 @@ func _initialize()->void:
 	var w:=ConstructionTest.FixtureWorld.new()
 	var catalog:=Catalog.new()
 	var stock:=Production.new(catalog)
+	_qualified_teacher_test(Production.new(catalog),w,techs)
 	var c:=Construction.new()
 	var defs:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))
 	check(c.configure(w,stock,defs,0,6),"actual construction authority")

@@ -18,7 +18,10 @@ const CELL_M:=40.0
 const THERMAL_CELL_M:=8.0
 const SITE_REACH_M:=160.0
 const LOCAL_PROJECT_M:=32.0
-const MODES:=["water","hygiene","services","bottlenecks","routes","frontage","heat","cool","housing","condition"]
+const MODES:=["water","hygiene","services","bottlenecks","routes","frontage","heat","cool","housing","condition","development"]
+const DEVELOPMENT_FOOTPRINT_M:=8.0
+const DEVELOPMENT_ROAD_REACH_M:=30.0
+const DEVELOPMENT_SERVICE_REACH_M:=160.0
 static func cell_size(mode:String)->float:return THERMAL_CELL_M if mode in ["heat","cool"] else CELL_M
 static func _staff(rows:Array,key:String="station")->Dictionary:
 	var out:Dictionary={}
@@ -46,12 +49,69 @@ static func _severity(site:Dictionary,mode:String)->int:
 static func _tiles_in_cell(tiles:Dictionary,x:float,z:float)->bool:
 	return float(tiles.x)<x+CELL_M*.5 and float(tiles.x+tiles.width)>x-CELL_M*.5 and float(tiles.z)<z+CELL_M*.5 and float(tiles.z+tiles.depth)>z-CELL_M*.5
 
+# An on-demand, local settlement development survey. Every sampled 8m
+# candidate is scored from actual geography and maintained route rectangles;
+# nearby services use actual built/operational records, not fictional land
+# values, money, zoning demand, or a promise of a free construction site.
+static func _development_view(session,p:Array,point:Array,day:int)->Dictionary:
+	var w=session.world;var owner=session.construction
+	var road_query:Dictionary=owner.planning_sites(point[0],point[1],400.0,[Routes.ID,Routes.ROAD_ID])
+	var service_ids:Array=_site_ids("services")+_site_ids("water")
+	var service_query:Dictionary=owner.planning_sites(point[0],point[1],400.0,service_ids)
+	var roads:Array=[];var services:Array=[];var sites:Array=[]
+	for r in road_query.rows:
+		if not r.operational:continue
+		var record:Dictionary=owner.get_instance(str(r.id))
+		var rect:Dictionary=record.get("tiles",{})
+		if not Tiles.valid_rectangle(rect):continue
+		roads.append(rect);sites.append(r)
+	for r in service_query.rows:
+		if not r.operational:continue
+		var geo:Array=w.global_meters(r.lat,r.lon)
+		if geo.size()!=2 or not is_finite(geo[0]) or not is_finite(geo[1]):continue
+		services.append(geo);sites.append(r)
+	var summary:Dictionary={"maintained_route_segments":roads.size(),"operational_service_sites":services.size(),"suitable_near_road_and_service":0,"terrain_or_access_caution":0,"prohibited_or_route_surface":0,"outside_world":0}
+	var cells:Array=[]
+	for iz in GRID:
+		for ix in GRID:
+			var x:float=float(p[0])+(ix-4)*CELL_M
+			var z:float=float(p[1])+(iz-4)*CELL_M
+			if x<DEVELOPMENT_FOOTPRINT_M*.5 or z<DEVELOPMENT_FOOTPRINT_M*.5 or x>w.side_length_m-DEVELOPMENT_FOOTPRINT_M*.5 or z>w.side_length_m-DEVELOPMENT_FOOTPRINT_M*.5:
+				summary.outside_world+=1
+				cells.append({"column":ix,"row":iz,"outside":true,"grade":0,"sites":0})
+				continue
+			var geo:Array=w.from_global_meters(x,z)
+			var survey:Dictionary=w.assess_site(geo[0],geo[1],DEVELOPMENT_FOOTPRINT_M,day)
+			var terrain:String=str(survey.get("result","prohibited"))
+			if terrain not in ["suitable","conditional","prohibited"]:terrain="prohibited"
+			var min_gap:=INF;var route_surface:=false
+			for rect in roads:
+				var dx:=maxf(0.0,maxf(float(rect.x)-x,x-float(rect.x+rect.width)))
+				var dz:=maxf(0.0,maxf(float(rect.z)-z,z-float(rect.z+rect.depth)))
+				min_gap=minf(min_gap,Vector2(dx,dz).length())
+				if dx<DEVELOPMENT_FOOTPRINT_M*.5 and dz<DEVELOPMENT_FOOTPRINT_M*.5:route_surface=true
+			var count:=0
+			for site in services:
+				if Vector2(x-float(site[0]),z-float(site[1])).length_squared()<=DEVELOPMENT_SERVICE_REACH_M*DEVELOPMENT_SERVICE_REACH_M:count+=1
+			var grade:=1 if terrain=="prohibited" or route_surface else 3 if terrain=="suitable" and min_gap<=DEVELOPMENT_ROAD_REACH_M and count>0 else 2
+			var status_key:String=["","prohibited_or_route_surface","terrain_or_access_caution","suitable_near_road_and_service"][grade]
+			summary[status_key]+=1
+			var gap:float=min_gap if is_finite(min_gap) else -1.0
+			cells.append({"column":ix,"row":iz,"x_m":x,"z_m":z,"outside":false,"grade":grade,"sites":count,"terrain":terrain,"route_gap_m":gap,"route_surface":route_surface})
+			if ix==4 and iz==4:
+				summary["center_terrain"]=terrain
+				summary["center_road_gap_m"]=snappedf(gap,.1)
+				summary["center_operational_services"]=count
+	var truncated:bool=road_query.truncated or service_query.truncated
+	return {"ok":true,"mode":"development","day":day,"grid_size":GRID,"cell_m":CELL_M,"cells":cells,"sites":sites,"site_count":int(road_query.total)+int(service_query.total),"truncated":truncated,"summary":summary,"scope":"Actual 8m indicative terrain footprint at each cell center. Green: suitable terrain, maintained route within 30m and operational supported service/water site within 160m. Red: prohibited or route surface. Does not test other occupied structures, materials, ownership, staff, utility capacity, demand or land price. Use the actual Build review before placement.","reason":"Nearest 128 per category inspected; dense areas may omit sites." if truncated else "Current completed-day development survey; no building is placed or reserved."}
+
 static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 	if session==null or not session.ready or not session.synchronized(day) or not Tiles.enabled(session.world) or mode not in MODES:return _fail("Select a planning layer at the completed city calendar boundary.")
 	if not point is Array or point.size()!=2 or not (point[0] is int or point[0] is float) or not (point[1] is int or point[1] is float) or not is_finite(float(point[0])) or not is_finite(float(point[1])) or absf(float(point[0]))>PI/2 or absf(float(point[1]))>PI:return _fail("Invalid map center.")
 	var w=session.world;var c=session.construction;var stock=session.production
 	var p:Array=w.global_meters(point[0],point[1])
 	if p.size()!=2 or not is_finite(p[0]) or not is_finite(p[1]) or not w.valid_location(point[0],point[1]):return _fail("Map center outside the world.")
+	if mode=="development":return _development_view(session,p,point,day)
 	var query_radius:=400.0
 	var cell_m:=cell_size(mode)
 	var thermal_owner=null

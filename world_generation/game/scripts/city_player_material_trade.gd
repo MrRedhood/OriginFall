@@ -34,6 +34,7 @@ var _stock
 var _construction
 var _money
 var _haul
+var _survival_ref:WeakRef
 var _used_arrival_sales:Dictionary={}
 var _stock_partner:Dictionary=INITIAL.duplicate()
 var _rows:Array[Dictionary]=[]
@@ -70,8 +71,13 @@ func _rebuild_activity()->void:
 	for row in _rows:_record(row)
 
 
-func _init(world,stock,construction,money,haul=null)->void:
+func _init(world,stock,construction,money,haul=null,survival=null)->void:
 	_world=world;_stock=stock;_construction=construction;_money=money;_haul=haul
+	if survival!=null:_survival_ref=weakref(survival)
+
+func _winter_reserve(day:int)->Dictionary:
+	var survival=_survival_ref.get_ref() if _survival_ref!=null else null
+	return survival.winter_reserve_view(day) if survival!=null else {}
 
 static func supports(id:String)->bool:return id in [ID,WAREHOUSE,TERMINAL]
 static func gate(id:String)->String:return WAREHOUSE_GATE if id==WAREHOUSE else TERMINAL_GATE if id==TERMINAL else GATE if id==ID else ""
@@ -128,6 +134,11 @@ func view(instance:String,lat:float,lon:float,day:int,techs:Array)->Dictionary:
 		rows.append({"id":res,"name":str(item.get("name",res)),"category":str(item.get("category","")),"owned":int(_stock.available(res)),"merchant":int(_stock_partner[res]),"sell_price":price("sale",res),"buy_price":price("buy",res),"food":res in FOOD_GOODS,"player_sales_only":res in NEW_GOODS})
 		rows[-1]["activity"]=_activity.get(res,{}).duplicate()
 		if terminal:rows[-1]["arrival_sale_units"]=delivery_quantities.get(res,[])
+	if check.ok:
+		var winter:=_winter_reserve(day)
+		if not winter.is_empty():
+			for row in rows:
+				if row.id=="dry_firewood":row["winter_reserve"]=winter;break
 	var level:=standing(_sales_days)
 	return {"standing":level,"sales_days":_sales_days,"next_level_days":LEVEL_DAYS[level] if level<5 else 0,"ok":bool(check.ok),"reason":str(check.reason),"instance_id":instance,"day":day,"serial":_rows.size()+1,"player_balance":int(_money.public_balance) if _money!=null else 0,"merchant_balance":int(_money.treasury) if _money!=null and _money.active() else 0,"rows":rows,"limit":MAX_UNITS,"history_full":_rows.size()>=MAX_ROWS,"scope":"One shared finite abstract merchant partner; no restock or new credits. Additional goods enter its stock only through player sales."+(" Retrieve warehouse-held lots into available stock before sale." if _construction.get_instance(instance).get("definition_id")==WAREHOUSE else "")+(" Exchange only on a real regional delivery day. Retrieve one matching whole delivered lot for each sale. No foreign caravan arrival is simulated." if terminal else "")}
 
@@ -150,6 +161,10 @@ func quote(instance:String,kind:String,resource:String,units:Variant,lat:float,l
 	if saving>0:q["saving"]=saving
 	if terminal:q["arrival"]=arrival
 	if kind=="sale" and resource in FOOD_GOODS:q["warning"]="Selling available food reduces settlement rations. Keep enough for residents."
+	if kind=="sale" and resource=="dry_firewood":
+		var winter:=_winter_reserve(day)
+		if not winter.is_empty() and int(winter.required)>0 and _stock.available(resource)-quantity<int(winter.required):
+			q["warning"]="Cold forecast: selling leaves fewer than the estimated %d dry firewood units for the next %d game days. You may choose that protected stock floor before confirming."%[winter.required,winter.horizon]
 	return q
 
 func commit(raw:Dictionary,lat:float,lon:float,day:int,techs:Array)->Dictionary:

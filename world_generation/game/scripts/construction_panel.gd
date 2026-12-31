@@ -18,6 +18,7 @@ const MaterialPlans=preload("res://game/scripts/construction_material_plans.gd")
 const Bill=preload("res://game/scripts/construction_bill.gd")
 const Coin=preload("res://game/scripts/city_citizen_money.gd")
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
+const Managed=preload("res://game/scripts/managed_livestock.gd")
 var _plot_anchor:Array=[]
 var _plot_geo:Array=[]
 var _plot_width:=10
@@ -189,6 +190,17 @@ var _livestock_triage:Button
 var _livestock_triage_enabled:=false
 var _livestock_staples:Button
 var _livestock_staples_enabled:=false
+var _livestock_collection_box:VBoxContainer
+var _livestock_collection_picker:OptionButton
+var _livestock_collection_spin:SpinBox
+var _livestock_collection_apply:Button
+var _livestock_collection_reset:Button
+var _livestock_collection_info:Label
+var _livestock_collection_pen:=""
+var _livestock_collection_rows:Array=[]
+var _livestock_collection_limits:Dictionary={}
+var _livestock_collection_resource:=""
+var _livestock_collection_last:=-1
 var _livestock_keeper_box:VBoxContainer
 var _livestock_keeper_picker:OptionButton
 var _livestock_keeper_apply:Button
@@ -266,7 +278,7 @@ func bind(authority,production,context_provider:Callable,command_dispatch:Callab
 		_material_definition="";_current_material_plan=MaterialPlans.STANDARD
 		_supply_id=""
 		_density_quote_provider=Callable();_clear_density_review();_livestock_keeper_provider=Callable();_clear_maintenance_ui();_notice_provider=Callable();_clear_notice();_clear_material_trade()
-		_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1;_livestock_keeper_pen="";_livestock_keeper_current=""
+		_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1;_livestock_keeper_pen="";_livestock_keeper_current="";_livestock_collection_pen=""
 		_playability_cache.clear();_playable_count=0
 		_all_defs=[];_definitions_scope=-1
 	_authority=authority;_production=production;_context=context_provider;_production_view=production_view
@@ -327,7 +339,7 @@ func _reject_binding()->bool:
 	if _livestock_breeding_box!=null:_livestock_breeding_box.hide()
 	if not _livestock_supply_check.is_empty() and _livestock_supply_check.pen!=_current_instance:
 		_livestock_supply_check={};_livestock_supply_info.hide()
-	_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1;_livestock_keeper_pen="";_livestock_keeper_current=""
+	_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1;_livestock_keeper_pen="";_livestock_keeper_current="";_livestock_collection_pen=""
 	_message.text=_last_message;_message.add_theme_color_override("font_color",(UITheme.CITY_WARN if _city_style else UITheme.WARNING))
 	site_preview_changed.emit({})
 	return false
@@ -507,6 +519,15 @@ func _build_ui()->void:
 		if not _guard_binding() or _livestock_staples.disabled or _livestock_draft_instance!=_current_instance:return
 		_send({"action":"set_livestock_protect_staples","instance_id":_current_instance,"enabled":not _livestock_staples_enabled}))
 	_livestock_staples.name="LivestockProtectStaples";_livestock_staples.custom_minimum_size.y=48
+	_livestock_collection_box=VBoxContainer.new();_livestock_breeding_box.add_child(_livestock_collection_box);_livestock_collection_box.hide()
+	_heading(_livestock_collection_box,"Product collection limits")
+	var collection_help:=Label.new();collection_help.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;collection_help.text="Set a free settlement-stock limit per product. 0 pauses this pen's collection. Keepers still feed and care for animals; no existing goods, breeding, or animals are removed. Other sources may raise stock above a pen's limit.";_livestock_collection_box.add_child(collection_help)
+	_livestock_collection_picker=OptionButton.new();_livestock_collection_picker.name="LivestockCollectionProduct";_livestock_collection_picker.fit_to_longest_item=false;_livestock_collection_picker.custom_minimum_size.y=48;_livestock_collection_box.add_child(_livestock_collection_picker)
+	_livestock_collection_picker.item_selected.connect(func(_i):_update_livestock_collection_draft())
+	_livestock_collection_info=Label.new();_livestock_collection_info.name="LivestockCollectionStatus";_livestock_collection_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_livestock_collection_box.add_child(_livestock_collection_info)
+	_livestock_collection_spin=SpinBox.new();_livestock_collection_spin.name="LivestockCollectionLimit";_livestock_collection_spin.min_value=0;_livestock_collection_spin.max_value=Managed.COLLECTION_UNLIMITED-1;_livestock_collection_spin.step=1;_livestock_collection_spin.custom_minimum_size.y=48;_livestock_collection_box.add_child(_livestock_collection_spin)
+	_livestock_collection_apply=_button(_livestock_collection_box,"Apply stock limit",func():_apply_livestock_collection_limit(false));_livestock_collection_apply.name="LivestockApplyCollectionLimit";_livestock_collection_apply.custom_minimum_size.y=48
+	_livestock_collection_reset=_button(_livestock_collection_box,"Remove stock limit",func():_apply_livestock_collection_limit(true));_livestock_collection_reset.name="LivestockResetCollectionLimit";_livestock_collection_reset.custom_minimum_size.y=48
 	_livestock_keeper_box=VBoxContainer.new();_livestock_breeding_box.add_child(_livestock_keeper_box);_livestock_keeper_box.hide()
 	_heading(_livestock_keeper_box,"Preferred keeper")
 	var keeper_help:=Label.new();keeper_help.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;keeper_help.text="Request a named willing idle adult for this pen. Their other jobs, availability and refusal come first. If unavailable, automatic staffing resumes. A willing preferred keeper is reserved for their pen before filling other pens.";_livestock_keeper_box.add_child(keeper_help)
@@ -653,6 +674,12 @@ func set_mobile_touch_style(height:float,font:int)->void:
 		for control in [_livestock_priority,_livestock_apply_priority,_livestock_triage,_livestock_staples,_livestock_keeper_picker,_livestock_keeper_apply,_livestock_supply_button]:
 			control.custom_minimum_size.y=maxf(height,48.0)
 			control.add_theme_font_size_override("font_size",font)
+	if _livestock_collection_picker!=null:
+		for control in [_livestock_collection_picker,_livestock_collection_apply,_livestock_collection_reset]:
+			control.custom_minimum_size.y=maxf(height,48.0)
+			control.add_theme_font_size_override("font_size",font)
+		_livestock_collection_spin.custom_minimum_size.y=maxf(height,48.0)
+		_livestock_collection_spin.get_line_edit().add_theme_font_size_override("font_size",font)
 	if _basket_panel!=null:_basket_panel.set_mobile_touch_style(height,font)
 	if _raw_water_panel!=null:_raw_water_panel.set_mobile_touch_style(height,font)
 	if _portable_panel!=null:
@@ -732,7 +759,7 @@ func _refresh_livestock_supply_check(pen:Dictionary)->void:
 		_livestock_supply_info.hide();_livestock_supply_check={}
 
 func bind_livestock_keeper_options(provider:Callable)->void:
-	_livestock_keeper_provider=provider;_livestock_keeper_pen="";_livestock_keeper_current=""
+	_livestock_keeper_provider=provider;_livestock_keeper_pen="";_livestock_keeper_current="";_livestock_collection_pen=""
 	if _binding_current() and not _current_instance.is_empty():_refresh_instance()
 
 func bind_route_planner(provider:Callable)->void:
@@ -758,6 +785,39 @@ func _fill(picker:OptionButton,rows:Array,selected:String,labeler:Callable,empty
 	if index<0:index=0
 	picker.select(index)
 	return index
+
+func _update_livestock_collection_draft()->void:
+	var index:=_livestock_collection_picker.selected
+	if index<0 or index>=_livestock_collection_rows.size():return
+	var resource:String=_livestock_collection_rows[index]
+	var limit:=int(_livestock_collection_limits.get(resource,Managed.COLLECTION_UNLIMITED))
+	if resource!=_livestock_collection_resource or limit!=_livestock_collection_last:
+		_livestock_collection_spin.set_value_no_signal(0 if limit==Managed.COLLECTION_UNLIMITED else limit)
+		_livestock_collection_resource=resource;_livestock_collection_last=limit
+	_livestock_collection_info.text="Free settlement stock: %d · %s"%[int(_production.available(resource)),"No limit" if limit==Managed.COLLECTION_UNLIMITED else "Collection paused" if limit==0 else "Collect up to %d"%limit]
+	_livestock_collection_reset.disabled=_livestock_collection_apply.disabled or limit==Managed.COLLECTION_UNLIMITED
+
+func _apply_livestock_collection_limit(reset:bool)->void:
+	if not _guard_binding() or _livestock_collection_apply.disabled or _livestock_collection_pen!=_current_instance or _livestock_collection_resource.is_empty():return
+	_send({"action":"set_livestock_collection_limit","instance_id":_current_instance,"resource_id":_livestock_collection_resource,"limit":Managed.COLLECTION_UNLIMITED if reset else int(_livestock_collection_spin.value)})
+
+func _refresh_livestock_collection(pen:Dictionary)->void:
+	var rows:Array=[]
+	for resource in pen.get("collection_resources",[]):
+		if not _production.resource(resource).is_empty():rows.append(resource)
+	_livestock_collection_box.visible=not rows.is_empty()
+	if rows.is_empty():_livestock_collection_pen="";return
+	_livestock_collection_limits=pen.get("collection_limits",{})
+	if _livestock_collection_pen!=_current_instance or _livestock_collection_rows!=rows:
+		var desired:=_livestock_collection_resource if _livestock_collection_pen==_current_instance else ""
+		_livestock_collection_pen=_current_instance;_livestock_collection_rows=rows;_livestock_collection_resource="";_livestock_collection_last=-1
+		_livestock_collection_picker.clear()
+		for resource in rows:_livestock_collection_picker.add_item(str(_production.resource(resource).get("name",resource)))
+		_livestock_collection_picker.select(maxi(0,rows.find(desired)))
+	_livestock_collection_apply.disabled=_livestock_apply.disabled
+	_livestock_collection_picker.disabled=_livestock_apply.disabled
+	_livestock_collection_spin.editable=not _livestock_apply.disabled
+	_update_livestock_collection_draft()
 
 func _resources(req:Dictionary,include_available:bool=false)->String:
 	var labels:PackedStringArray=[]
@@ -1403,7 +1463,7 @@ func _refresh_instance()->void:
 		_refresh_material_queue_review({})
 		_clear_notice()
 		if is_instance_valid(_trade_desk):_trade_desk.clear()
-		_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1;_livestock_keeper_pen="";_livestock_keeper_current=""
+		_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1;_livestock_keeper_pen="";_livestock_keeper_current="";_livestock_collection_pen=""
 		_clear_density_review()
 		_clear_repair_review()
 		_demolish.hide();_demolish_info.hide();_demolition_ticket={}
@@ -1466,11 +1526,12 @@ func _refresh_instance()->void:
 			_livestock_staples.text="Allow staple feed" if _livestock_staples_enabled else "Protect staple crops"
 			_livestock_staples.disabled=_livestock_apply.disabled
 			_work_label.text+="\nStaple protection: "+("enabled" if _livestock_staples_enabled else "disabled")+"\nLast paid supplies: "+_resources(pen.get("last_supply",{}))
+			_refresh_livestock_collection(pen)
 			_refresh_livestock_keeper()
 			_refresh_livestock_supply_check(pen)
-		else:_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1;_livestock_keeper_pen="";_livestock_keeper_current=""
+		else:_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1;_livestock_keeper_pen="";_livestock_keeper_current="";_livestock_collection_pen=""
 		if not str(pen.get("blocked","")).is_empty():_work_label.text+="\n"+str(pen.blocked)
-	else:_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1;_livestock_keeper_pen="";_livestock_keeper_current=""
+	else:_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1;_livestock_keeper_pen="";_livestock_keeper_current="";_livestock_collection_pen=""
 	if p.has("path_connectivity"):
 		var connection:Dictionary=p.path_connectivity
 		if not connection.is_empty():
@@ -1770,10 +1831,10 @@ func _send(action:Dictionary)->void:
 	if not r is Dictionary:_last_ok=false;_last_message="Command returned no result";refresh();return
 	_last_ok=bool(r.get("ok",false))
 	_last_message="Accepted" if _last_ok else str(r.get("reason",r.get("error","Command rejected")))
-	if _last_ok and str(action.action) in ["set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage","set_livestock_protect_staples","set_livestock_preferred_keeper"]:_last_message=str(r.get("reason","Livestock policy updated."))
+	if _last_ok and str(action.action) in ["set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage","set_livestock_protect_staples","set_livestock_preferred_keeper","set_livestock_collection_limit"]:_last_message=str(r.get("reason","Livestock policy updated."))
 	if _last_ok and str(action.action) in ["set_recipe_workers","transfer_project_worker","set_work_priority"]:_last_message=str(r.get("reason","Requested crew updated."))
 	if _last_ok and str(action.action)=="confirm_material_trade":_last_message=str(r.get("reason","Actual material trade accepted."))
-	if _last_ok and str(action.action) in ["cache_deposit","cache_retrieve"]:_last_message=str(r.get("reason","Storage transfer accepted."))
+	if _last_ok and str(action.action) in ["cache_deposit","cache_retrieve","cache_filter"]:_last_message=str(r.get("reason","Storage transfer accepted."))
 	if str(action.action)=="plan_route_strip":_last_message=str(r.get("reason","Route placement rejected"))
 	if _last_ok and str(action.action)=="redevelop_housing_appearance":_last_message=str(r.get("reason","Housing appearance changed; no stock change."))
 	if not _last_ok and str(action.action)=="redevelop_housing_appearance":

@@ -244,6 +244,7 @@ func haul_quote(source:String,destination:String,lot_id:String,vehicle_id:String
 	if not storage.haul_accepts_resource(stock,str(a.definition_id),str(lot.resource),true):return _fail("This source lot is protected for market distribution or not supported for cargo")
 	var source_remaining:int=storage.haul_unlocked_units(source,str(lot.resource))-int(lot.units)
 	if source_remaining<int(retain_units):return _fail("Source reserve: this shipment leaves %d unlocked units; retain at least %d."%[source_remaining,int(retain_units)])
+	if not storage.filter_allows_incoming(destination,str(lot.resource)):return _fail("Destination incoming filter excludes this lot")
 	if not storage.haul_destination_available(stock,destination,str(b.definition_id),str(lot.resource),int(lot.units),b):return _fail("Destination cannot hold this owned cargo lot")
 	var travel:=maxi(1,ceili(_distance(a,b)))
 	var result:Dictionary={"ok":true,"source":source,"destination":destination,"lot_id":lot_id,"resource":lot.resource,"units":int(lot.units),"carrier":v.type,"distance_m":travel,"required_shifts":ceili(float(travel)/float(spec.travel_m)),"workers":spec.crew,"next_serial":job_serial+1,"retained_after":source_remaining,"retain_units":int(retain_units)}
@@ -335,6 +336,7 @@ func _replenishment_views()->Array:
 		row["source_available"]=storage.haul_unlocked_units(row.source,row.resource)
 		row["destination_available"]=storage.haul_unlocked_units(row.destination,row.resource)
 		row["incoming"]=_incoming_resource(row.destination,row.resource)
+		row["filter_blocked"]=not storage.filter_allows_incoming(row.destination,row.resource)
 		result.append(row)
 	return result
 

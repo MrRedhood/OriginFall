@@ -22,6 +22,8 @@ var _graphics_focused:=true
 var requested_start_seed:=0
 var requested_restore:=false
 var requested_virtual:=false
+var requested_difficulty:="normal"
+const OpeningCamp=preload("res://game/scripts/settler_camp.gd")
 const FaunaRoster=preload("res://game/scripts/v1_roster_policy.gd")
 const VirtualWorld=preload("res://game/scripts/virtual_world.gd")
 const VirtualCoordinates=preload("res://game/scripts/virtual_world_coordinates.gd")
@@ -33,6 +35,7 @@ var _journal_poll_ms:=-1000
 var _journal_tax_choice_active:=false
 var _journal_reserve_key:Array=[]
 var _journal_reserve_alerts:Array[Dictionary]=[]
+var _journal_diet:Dictionary={}
 const VirtualRegionState=preload("res://game/scripts/virtual_region_state.gd")
 const VirtualBenchmark=preload("res://game/scripts/virtual_benchmark_overlay.gd")
 const VirtualMarkers=preload("res://game/scripts/virtual_structure_markers.gd")
@@ -46,6 +49,11 @@ var _virtual_setup_error:=""
 var virtual_rebases:=0
 var prepared_map_sha256:=""
 var render_window_km:=12
+func set_requested_difficulty(challenge:String)->bool:
+	if is_inside_tree() or requested_restore or not OpeningCamp.valid_difficulty(challenge):return false
+	requested_difficulty=challenge
+	return true
+
 func set_virtual_world_requested()->void:
 	if not is_inside_tree():requested_virtual=true
 
@@ -644,6 +652,7 @@ func _ready()->void:
 		hud_layout.choosing_camp(true)
 		camp_picker=CampPlacement.new()
 		camp_picker.configure(root,_place_camp,_reset_camp_site)
+		if requested_difficulty!="normal":camp_picker.heading.text=OpeningCamp.difficulty_name(requested_difficulty)+" · 30 settlers"
 	generation_seed=requested_start_seed if requested_start_seed!=0 else World.SEED
 	new_button.disabled=true
 	label.text="Preparing seamless virtual world…" if requested_virtual else ("Loading reference planet offline…" if generation_seed==World.SEED else "Preparing archived geography…")
@@ -744,7 +753,7 @@ func _place_camp()->void:
 	_preview_camp()
 	if camp_picker.confirm.disabled:return
 	var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
-	if not workshop.found_camp(ll[0],ll[1]):
+	if not workshop.found_camp(ll[0],ll[1],requested_difficulty):
 		camp_picker.display("Cannot settle here. Try another site.")
 		return
 	if virtual_regions!=null:
@@ -1422,6 +1431,7 @@ func _visible_region_status()->String:
 	var authority:Dictionary=virtual_regions.metrics()
 	var history:="No registered regional population or economic balances." if ledger.is_empty() else "%d registered residents • %d resource balances"%( [int(ledger.get("population",0)),ledger.get("stocks",{}).size()] )
 	var summary:="Region %d of %d • 10 × 10 km\n%s • mean elevation %.0f m • %.1f°C • rainfall %.1f mm/day\nTerrain/climate: five sampled locations, not full survey.\n%s\nRegional equation clock: day %d • %d recorded regions • %d coarse-owned • render window %d km."%[int(address.region_id)+1,int(authority.addressable_regions),regional.dominant_biome,float(regional.mean_elevation_m),float(regional.mean_temperature_c),float(regional.mean_rain_mm_day),history,int(authority.day),int(authority.regions),int(authority.coarse_regions),render_window_km]
+	if workshop!=null and workshop.camp!=null and workshop.camp.difficulty!="normal":summary+="\nOpening challenge: "+OpeningCamp.difficulty_name(workshop.camp.difficulty)
 	if workshop!=null and workshop.safety!=null:
 		var security:Dictionary=workshop.safety.view()
 		summary+="\n\nPublic safety • last completed day %d\n%d guards · %d watch guards · %d police officers\nTheft risk: %.1f%% per opportunity · %d prevented · %d cases recovered"%[int(security.day),int(security.guard_count),int(security.watch_count),int(security.police_count),float(security.risk_permille)/10,int(security.prevented),int(security.recovered)]
@@ -2037,7 +2047,7 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 		var ctx:=_workshop_context()
 		if ctx.is_empty():return {"ok":false,"reason":"Select an actual depot location"}
 		result=workshop.command_haul(cmd,float(ctx.lat),float(ctx.lon),_current_game_day())
-	elif str(cmd.get("action","")) in ["cache_deposit","cache_retrieve"]:
+	elif str(cmd.get("action","")) in ["cache_deposit","cache_retrieve","cache_filter"]:
 		var ctx:=_workshop_context()
 		if not ctx.has("lat") or not ctx.has("lon"):return {"ok":false,"reason":"Select an actual world location"}
 		result=workshop.command_local_cache(cmd,float(ctx.lat),float(ctx.lon),_current_game_day())
@@ -2058,6 +2068,9 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 			city_journal.record(_current_game_day(),str(result.get("reason","District plans accepted.")),"result")
 	if result.get("ok",false):
 		_virtual_marker_dirty=true
+		# Same-day demolition/relocation can change heating coverage even if
+		# no available stock changes. Invalidate the live advisory on success.
+		_journal_reserve_key=[]
 		if city_journal!=null and not (_journal_tax_choice_active and str(cmd.get("action",""))=="set_origincoin_tax") and str(cmd.get("action","")) in ["answer_immigration","set_origincoin_tax","place","redevelop_housing_density","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest","farm_auto_harvest","demolish","haul_assemble","haul_cancel_assembly","haul_request","haul_cancel","raw_tank_transfer","raw_tank_withdraw","raw_tank_cancel","surface_bind","surface_clear","portable_relocate","portable_cancel","set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage","set_livestock_protect_staples","set_livestock_preferred_keeper"]:
 			var action:String=str(cmd.action)
 			var text:String=str(result.get("reason",""))
@@ -2215,10 +2228,11 @@ func _city_journal_tick()->void:
 	city_journal.observe_projects(d,_settlement_needs_view(),workshop.construction)
 
 func _city_reserve_alerts()->Array[Dictionary]:
-	if not _economy_settled() or workshop.survival==null or workshop.camp==null:return []
+	if not _economy_settled() or workshop.survival==null or workshop.camp==null:_journal_diet={};_journal_reserve_key=[];return []
 	var key:Array=[_city_inventory_revision(),workshop.survival.get_instance_id(),workshop.survival.last_day]
 	if key==_journal_reserve_key:return _journal_reserve_alerts
 	_journal_reserve_key=key;_journal_reserve_alerts=[]
+	_journal_diet=workshop.survival.diet_view(int(workshop.survival.last_day))
 	var reserve:Dictionary=workshop.survival.ration_reserve_view()
 	var people:int=reserve.population
 	if people<=0:return _journal_reserve_alerts
@@ -2229,6 +2243,11 @@ func _city_reserve_alerts()->Array[Dictionary]:
 		if amount>people*3:continue
 		var severity:="Critical" if amount<people else "Low reserve"
 		_journal_reserve_alerts.append({"group":pair[0],"severity":severity,"text":"%s: %d eligible rations available for %d living residents. %.1f days at current population, assuming no new supply."%[pair[0],amount,people,float(amount)/float(people)]})
+	var winter:Dictionary=workshop.survival.winter_reserve_view(int(workshop.survival.last_day))
+	if not winter.is_empty() and int(winter.deficit)>0:
+		_journal_reserve_alerts.append({"group":"Energy","severity":"Low heat reserve","text":"%d-day camp forecast: %d heating days, low %.1f°C. %d dry firewood available; up to %d needed for current occupied homes and camp hearth coverage. %d residents outside projected coverage. Actual work locations and clothing may change demand."%[winter.horizon,winter.cold_days,winter.low,winter.available,winter.required,winter.uncovered]})
+	if _journal_diet.get("narrow",false):
+		_journal_reserve_alerts.append({"group":"Food","severity":"Narrow diet variety","text":"The last seven completed days used only one identified food group in actual ration receipts. Check fruit, vegetables, grain and protein supplies. This does not diagnose resident health."})
 	return _journal_reserve_alerts
 
 func _city_journal_view()->Dictionary:
@@ -2237,6 +2256,7 @@ func _city_journal_view()->Dictionary:
 	var available:int=int(workshop.construction.workforce_snapshot().available) if ready and not city_journal.is_tax_pending() else 0
 	var state:Dictionary={"day":_current_game_day(),"entries":city_journal.entries,"pending":city_journal.pending,"available_workers":available,"ready":ready,"reserve_alerts":_city_reserve_alerts()}
 	if workshop!=null and workshop.survival!=null:
+		state["diet"]=_journal_diet
 		state["history_owner"]=str(workshop.survival.get_instance_id());state["history_day"]=int(workshop.survival.last_day)
 	return state
 
