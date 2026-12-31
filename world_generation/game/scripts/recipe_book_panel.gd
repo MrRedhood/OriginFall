@@ -39,6 +39,7 @@ var _connection_row:HBoxContainer
 var _asset_link_row:HBoxContainer
 var _asset_resource_picker:OptionButton
 var _asset_resource_button:Button
+var _resource_reselect:=false
 var _asset_build_button:Button
 signal asset_build_requested(asset_id:String)
 signal asset_transport_requested(asset_id:String)
@@ -233,11 +234,9 @@ func _ready()->void:
 	_asset_build_button.pressed.connect(_review_asset_blueprint)
 	_asset_resource_picker=OptionButton.new();_asset_resource_picker.name="AssetStockLinks";_asset_resource_picker.fit_to_longest_item=false;_asset_resource_picker.clip_text=true;_asset_resource_picker.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_asset_link_row.add_child(_asset_resource_picker)
 	_asset_resource_button=Button.new();_asset_resource_button.name="AssetOpenStock";_asset_resource_button.text="Open stock";_asset_resource_button.custom_minimum_size.y=44;_asset_link_row.add_child(_asset_resource_button)
-	_asset_resource_button.pressed.connect(func():
-		if _asset_resource_picker.selected<0:return
-		var link:Variant=_asset_resource_picker.get_selected_metadata()
-		if link is Dictionary:_open_dependency_reference(str(link.kind),str(link.id))
-		else:open_resource_reference(str(link)))
+	_asset_resource_button.pressed.connect(_request_resource_link)
+	_asset_resource_picker.item_selected.connect(func(_i):
+		_resource_reselect=false;_asset_resource_button.disabled=_asset_resource_picker.selected<0)
 	_asset_link_row.hide()
 	var actions:=HBoxContainer.new();col.add_child(actions)
 	gather_choices=OptionButton.new();gather_choices.fit_to_longest_item=false;gather_choices.clip_text=true;gather_choices.size_flags_horizontal=Control.SIZE_EXPAND_FILL;actions.add_child(gather_choices)
@@ -417,6 +416,7 @@ func _selected(i:int)->void:
 			if catalog!=null and catalog.has_resource(resource):
 				_asset_resource_picker.add_item(catalog.resource_name(resource));_asset_resource_picker.set_item_metadata(_asset_resource_picker.item_count-1,resource)
 		if _asset_resource_picker.item_count>0:_asset_resource_picker.select(0)
+		_asset_resource_picker.tooltip_text="";_asset_resource_button.disabled=_asset_resource_picker.selected<0
 		_asset_resource_picker.visible=_asset_resource_picker.item_count>0;_asset_resource_button.visible=_asset_resource_picker.visible
 		_asset_link_row.visible=_asset_build_button.visible or _asset_resource_picker.visible
 		_icon_asset_id=selected_id
@@ -452,7 +452,7 @@ func _resource_supply(id:String)->Dictionary:
 	var context:Dictionary=_context.call() if _context.is_valid() else {}
 	return _supply.describe(id,construction_catalog,_production,context)
 
-func _resource_link(kind:String,id:String,title:String,seen:Dictionary)->void:
+func _resource_link(kind:String,id:String,title:String,seen:Dictionary,rows:Array[Dictionary])->void:
 	var key:=kind+":"+id
 	if id.is_empty() or seen.has(key):return
 	if kind=="asset":
@@ -461,15 +461,63 @@ func _resource_link(kind:String,id:String,title:String,seen:Dictionary)->void:
 		if profile.is_empty():return
 		title=title.get_slice(":",0)+": "+str(profile.get("name",id))
 	seen[key]=true
-	_asset_resource_picker.add_item(title)
-	_asset_resource_picker.set_item_metadata(_asset_resource_picker.item_count-1,{"kind":kind,"id":id})
+	rows.append({"label":title,"link":{"kind":kind,"id":id}})
 
-func _resource_details(id:String)->String:
+func _resource_links(supply:Dictionary)->Array[Dictionary]:
+	var rows:Array[Dictionary]=[]
+	var seen:Dictionary={}
+	for route in supply.get("routes",[]):
+		if route.has("asset_id"):_resource_link("asset",str(route.asset_id),"Source: "+str(route.asset_id),seen,rows)
+		if route.has("building_id"):_resource_link("asset",str(route.building_id),"Facility: "+str(route.building_id),seen,rows)
+		for building_id in route.get("building_ids",[]):_resource_link("asset",str(building_id),"Facility: "+str(building_id),seen,rows)
+	for producer in supply.get("producers",[]).slice(0,12):
+		_resource_link("recipe",str(producer.id),("Producer: " if producer.connected else "Recipe reference: ")+str(producer.name),seen,rows)
+	return rows
+
+func _selected_resource_link()->Variant:
+	if _asset_resource_picker.selected<0 or _asset_resource_picker.selected>=_asset_resource_picker.item_count:return null
+	return _asset_resource_picker.get_selected_metadata()
+
+func _sync_resource_links(rows:Array[Dictionary],preserve:bool)->void:
+	var prior:Variant=_selected_resource_link() if preserve else null
+	var chosen:=-1
+	var unchanged:=_asset_resource_picker.item_count==rows.size()
+	for i in rows.size():
+		if rows[i].link==prior:chosen=i
+		if unchanged and (_asset_resource_picker.get_item_metadata(i)!=rows[i].link or _asset_resource_picker.get_item_text(i)!=rows[i].label):unchanged=false
+	if preserve and prior is Dictionary and chosen<0:_resource_reselect=true
+	if not unchanged:
+		if _asset_resource_picker.get_popup().visible:_asset_resource_picker.get_popup().hide()
+		_asset_resource_picker.clear()
+		for row in rows:
+			_asset_resource_picker.add_item(row.label);_asset_resource_picker.set_item_metadata(_asset_resource_picker.item_count-1,row.link)
+	if chosen<0 and not _resource_reselect and not rows.is_empty():chosen=0
+	if _asset_resource_picker.selected!=chosen:_asset_resource_picker.select(chosen)
+	if chosen<0 and _resource_reselect and not rows.is_empty():_asset_resource_picker.text="Choose route"
+	_asset_resource_picker.tooltip_text="Choose a current route" if _resource_reselect else ""
+	_asset_resource_button.disabled=chosen<0
+	_asset_resource_picker.visible=not rows.is_empty();_asset_resource_button.visible=_asset_resource_picker.visible
+	_asset_link_row.visible=_asset_resource_picker.visible
+
+func _request_resource_link()->void:
+	if not is_visible_in_tree() or _asset_resource_button.disabled:return
+	var link:Variant=_selected_resource_link()
+	if mode.selected==0 and link is Dictionary:
+		# Revalidate the exact reference link against the current actual source
+		# policy. A removed route may never redirect a pending physical tap.
+		if not _resource_links(_resource_supply(selected_id)).any(func(row):return row.link==link):
+			refresh_live_readiness();return
+		_open_dependency_reference(str(link.kind),str(link.id))
+	elif mode.selected==2 and link is String and not link.is_empty():open_resource_reference(link)
+
+func _resource_details(id:String,preserve:bool=false)->String:
 	var r:Dictionary=catalog.resource(id)
 	if r.is_empty():return "Unknown resource"
 	var supply:=_resource_supply(id)
-	_clear_actions()
-	if bool(supply.get("can_search_nearby",false)):_add_gather_choice(id)
+	if not preserve:_clear_actions()
+	var gather_rows:Array[Dictionary]=[]
+	if bool(supply.get("can_search_nearby",false)):gather_rows.append({"id":id,"label":catalog.resource_name(id)})
+	_gather_reselect=_sync_recipe_picker(gather_choices,gather_button,gather_rows,_gather_reselect,preserve)
 	var thermal_use:=ThermalClothing.use_text(id,construction_catalog)
 	var lines:Array[String]=[str(r.get("name",id)),"Era: "+str(r.get("era","")),"Category: "+str(r.get("category","")),"Source: "+str(r.get("source",""))+" (catalog reference)","Acquisition: "+str(r.get("acquisition",""))+" (catalog reference)","Uses: "+(thermal_use if not thermal_use.is_empty() else str(r.get("uses","")))]
 	var used_in:Array[String]=[]
@@ -477,18 +525,8 @@ func _resource_details(id:String)->String:
 	if not used_in.is_empty():lines.append("Used in: "+", ".join(used_in.slice(0,40)))
 	# Real source and producer links use the existing compact guide action row,
 	# avoiding a second toolbar and extra height on small landscape displays.
-	_asset_resource_picker.clear()
 	_asset_build_button.hide();_asset_resource_button.text="Open route"
-	var seen:Dictionary={}
-	for route in supply.get("routes",[]):
-		if route.has("asset_id"):_resource_link("asset",str(route.asset_id),"Source: "+str(route.asset_id),seen)
-		if route.has("building_id"):_resource_link("asset",str(route.building_id),"Facility: "+str(route.building_id),seen)
-		for building_id in route.get("building_ids",[]):_resource_link("asset",str(building_id),"Facility: "+str(building_id),seen)
-	for producer in supply.get("producers",[]).slice(0,12):
-		_resource_link("recipe",str(producer.id),("Producer: " if producer.connected else "Recipe reference: ")+str(producer.name),seen)
-	if _asset_resource_picker.item_count>0:_asset_resource_picker.select(0)
-	_asset_resource_picker.visible=_asset_resource_picker.item_count>0;_asset_resource_button.visible=_asset_resource_picker.visible
-	_asset_link_row.visible=_asset_resource_picker.visible
+	_sync_resource_links(_resource_links(supply),preserve)
 	var gameplay:="Playable route (conditional)" if supply.get("playability")=="playable" else "Reference only"
 	if supply.get("playability")=="playable" and supply.get("source_chain_witness")==false:
 		gameplay+=" • upstream acquisition route incomplete"
@@ -555,6 +593,13 @@ func bind_workshop(authority,production,context:Callable)->void:
 		_station_reselect=_station_reselect or not _picker_id(station_choices).is_empty()
 		gather_choices.select(-1);station_choices.select(-1)
 		gather_button.disabled=true;station_button.disabled=true
+	if ready_ui and mode.selected==0 and not selected_id.is_empty() and (construction_catalog!=authority or _production!=production):
+		_resource_reselect=_resource_reselect or _selected_resource_link() is Dictionary
+		_gather_reselect=_gather_reselect or not _picker_id(gather_choices).is_empty()
+		if _asset_resource_picker.get_popup().visible:_asset_resource_picker.get_popup().hide()
+		if gather_choices.get_popup().visible:gather_choices.get_popup().hide()
+		_asset_resource_picker.select(-1);gather_choices.select(-1)
+		_asset_resource_button.disabled=true;gather_button.disabled=true
 	construction_catalog=authority;_production=production;_context=context
 	if is_instance_valid(dependency):dependency.model.bind_workshop(authority,production)
 	if ready_ui and visible and mode.selected==3:_filter()
@@ -579,15 +624,17 @@ func refresh_live_readiness()->void:
 			browser_scroll.scroll_vertical=outer
 		elif mode.selected==0:
 			var scroll:float=detail.get_v_scroll_bar().value
-			var link:Variant=_asset_resource_picker.get_selected_metadata() if _asset_resource_picker.selected>=0 else null
-			detail.text=_resource_details(selected_id)
-			for i in _asset_resource_picker.item_count:
-				if _asset_resource_picker.get_item_metadata(i)==link:_asset_resource_picker.select(i);break
-			detail.get_v_scroll_bar().value=scroll
+			var outer:int=browser_scroll.scroll_vertical
+			var text:=_resource_details(selected_id,true)
+			if detail.text!=text:
+				detail.text=text
+				detail.get_v_scroll_bar().value=scroll
+			browser_scroll.scroll_vertical=outer
 
 func _clear_actions()->void:
 	if gather_choices==null:return
-	_gather_reselect=false;_station_reselect=false
+	_gather_reselect=false;_station_reselect=false;_resource_reselect=false
+	if is_instance_valid(_asset_resource_button):_asset_resource_button.disabled=true
 	gather_choices.clear();gather_button.disabled=true;gather_button.get_parent().hide()
 	station_choices.clear();station_button.disabled=true;station_button.get_parent().hide()
 	if is_instance_valid(_asset_link_row):_asset_link_row.hide()
@@ -617,7 +664,7 @@ func _sync_recipe_picker(picker:OptionButton,button:Button,rows:Array[Dictionary
 			picker.add_item(row.label);picker.set_item_metadata(picker.item_count-1,row.id)
 	if chosen<0 and not reselect and not rows.is_empty():chosen=0
 	if picker.selected!=chosen:picker.select(chosen)
-	if chosen<0 and reselect and not rows.is_empty():picker.text="Choose shortage" if picker==gather_choices else "Choose workplace"
+	if chosen<0 and reselect and not rows.is_empty():picker.text=("Choose resource" if mode.selected==0 else "Choose shortage") if picker==gather_choices else "Choose workplace"
 	picker.tooltip_text="Choose a current option" if reselect else ""
 	button.disabled=chosen<0
 	button.get_parent().visible=not rows.is_empty()
@@ -631,7 +678,8 @@ func _request_gathering()->void:
 	var id:=_picker_id(gather_choices)
 	if not is_visible_in_tree() or gather_button.disabled or id.is_empty():return
 	if mode.selected==0:
-		if id!=selected_id or not _resource_supply(id).get("can_search_nearby",false):return
+		if id!=selected_id or not _resource_supply(id).get("can_search_nearby",false):
+			refresh_live_readiness();return
 	elif mode.selected==1:
 		var live:=_recipe_live_readiness(selected_id)
 		if not live.get("known",false) or not live.get("shortages",{}).has(id):
