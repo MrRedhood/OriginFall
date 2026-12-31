@@ -46,7 +46,7 @@ func run()->void:
 	var d:Dictionary=s.construction.definition(Census.ID)
 	var legacy:Dictionary=s.construction.definition(Census.VISUAL)
 	var prior:=s.definitions.duplicate(true);prior.records.resize(2364);prior.compatible_prefix_counts=prior.compatible_prefix_counts.filter(func(n):return int(n)<2364)
-	ck(s.definitions.records.size()==2365+int(preload("res://game/scripts/city_grain_elevator.gd").enabled()) and s.definitions.records[2364].id==Census.ID and 2364 in s.definitions.compatible_prefix_counts and JSON.stringify(prior).sha256_text()==OLD_FINGERPRINT,"Exact previous prefix; append one paid alias only")
+	ck(s.definitions.records.size()==2365+int(preload("res://game/scripts/city_grain_elevator.gd").enabled())+int(preload("res://game/scripts/city_manual_reserve_depot.gd").enabled()) and s.definitions.records[2364].id==Census.ID and 2364 in s.definitions.compatible_prefix_counts and JSON.stringify(prior).sha256_text()==OLD_FINGERPRINT,"Exact previous prefix; append one paid alias only")
 	ck(legacy.site_width_m==10 and legacy.site_depth_m==8 and Playability.building(legacy,s.catalog,s.construction).status=="reference_only" and not Notice.matches(legacy),"Historical undersized shell remains reference-only")
 	ck(Census.matches(d) and d.width_m==10.3 and d.depth_m==8.8 and d.site_width_m==12 and d.site_depth_m==10 and s.research.gates[Census.ID]==Census.GATE and Playability.building(d,s.catalog,s.construction).effects==["civic_population_information"],"Genuine exact larger paid census plan and old research family")
 	var first:Dictionary=checkpoint(w,s,e,camp)

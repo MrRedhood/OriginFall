@@ -19,9 +19,9 @@ func run()->void:
 	check(old.era=="Neolithic" and old.role=="exterior" and session.research.gates[Grain.VISUAL]=="family_1_food" and Playability.building(old,session.catalog,session.construction).status=="reference_only","Historical primitive bill remains immutable reference")
 	check(Playability.building(d,session.catalog,session.construction).effects==["owned_storage"],"Only actual storage capability")
 	var previous:Dictionary=session.definitions.duplicate(true)
-	previous.records.pop_back();previous.compatible_prefix_counts.pop_back()
+	previous.records.resize(2365);previous.compatible_prefix_counts=previous.compatible_prefix_counts.filter(func(n):return int(n)<2365)
 	var prior:=JSON.stringify(previous).sha256_text()
-	check(session.definitions.records.size()==2366 and previous.records.size()==2365 and session.construction._predecessor_definition_ids(prior).size()==2365,"Append-only previous exact catalog prefix")
+	check(session.definitions.records.size()==2366+int(preload("res://game/scripts/city_manual_reserve_depot.gd").enabled()) and session.definitions.records[2365].id==Grain.ID and previous.records.size()==2365 and session.construction._predecessor_definition_ids(prior).size()==2365,"Append-only previous exact catalog prefix")
 	print("GRAIN_ELEVATOR_PRIOR ",prior)
 	var model_path:="res://game/building_assets/"+Grain.PACK
 	check(FileAccess.get_sha256(model_path)==Grain.PACK_SHA256 and FileAccess.get_file_as_bytes(model_path).size()==Grain.PACK_BYTES,"Exact original source bytes")
