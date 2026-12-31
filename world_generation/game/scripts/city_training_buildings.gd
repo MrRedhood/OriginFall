@@ -44,3 +44,20 @@ static func mesh(id:String)->ArrayMesh:
 	st.generate_normals()
 	var mat:=StandardMaterial3D.new();mat.vertex_color_use_as_albedo=true;mat.roughness=.91
 	st.set_material(mat);var result:=st.commit();_meshes[id]=result;return result
+
+## Compact in-game exterior schematic. Use the same three facade palettes,
+## rectangular two-tier roof and supported porch as the actual procedural
+## mesh; this is not a claim to render the archived original GLB.
+static var _pictures:Dictionary={}
+static func picture(id:String)->Texture2D:
+	if not has(id):return null
+	if _pictures.has(id):return _pictures[id]
+	var wall:String="#bdad90" if id=="BLD-000865" else "#b27752" if id=="BLD-000869" else "#896342"
+	var shadow:String=Color(wall).darkened(.13).to_html(false)
+	var label:String={"BLD-000864":"Carpentry","BLD-000865":"Masonry","BLD-000869":"Engineering"}[id]
+	var svg:="<svg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'><rect width='128' height='128' rx='12' fill='#e1dfd0'/><path fill='#afa394' d='M9 83L65 53L120 84L64 116Z'/><path fill='%s' d='M20 55L64 77V101L20 78Z'/><path fill='#%s' d='M64 77L105 54V77L64 101Z'/><path fill='#666b64' d='M15 55L57 30L113 55L65 81Z'/><path fill='#7a8078' d='M25 49L57 31L98 50L65 68Z'/><path fill='#666b64' d='M20 69L64 94L105 70L109 76L65 102L18 76Z'/><path fill='#49696e' d='M27 65L34 69V78L27 74Z M40 72L47 76V85L40 81Z M52 79L59 83V91L52 87Z'/><path fill='none' stroke='#896342' stroke-width='3' d='M23 74V92M64 98V112M102 76V91'/><text x='64' y='17' text-anchor='middle' font-size='11' fill='#374d43'>%s</text></svg>"%[wall,shadow,label]
+	var image:=Image.new()
+	if image.load_svg_from_string(svg)!=OK:return null
+	var texture:=ImageTexture.create_from_image(image)
+	_pictures[id]=texture
+	return texture

@@ -167,14 +167,27 @@ static func _authored_storage_preview(id:String)->Texture2D:
 	if cell<0 or not (StorageBuildings.has(id) or CivicVariants.is_storage(id) or SpecialStorage.has(id)):return null
 	return exterior(cell)
 
+## Exact developer-only renders of the two newly admitted original R0s.
+## Dynamic path is deliberately absent from V1 staging/roster.
+static func developer_authored_picture(id:String)->Texture2D:
+	if not Census.enabled():return null
+	var visual:=Census.VISUAL if id==Census.ID or id==Census.VISUAL else RawWaterCatalog.TIMBER_ID if id==RawWaterCatalog.TIMBER_ID and RawWaterCatalog.timber_tier() else ""
+	if visual.is_empty():return null
+	var path:=LEGACY_UI_DIR+"developer_card_%s.webp"%visual
+	if not ResourceLoader.exists(path,"Texture2D"):return null
+	var texture:=ResourceLoader.load(path,"Texture2D") as Texture2D
+	return texture if texture!=null and texture.get_size()==Vector2(128,128) else null
+
 static func v1_picture(id:String)->Texture2D:
+	var exact:=developer_authored_picture(id)
+	if exact!=null:return exact
 	if Census.has(id):return v1_picture(Census.VISUAL)
 	if MetalWorks.has(id):return v1_picture(MetalWorks.visual_id(id))
 	if StarterMarket.has(id):return v1_picture(StarterMarket.VISUAL)
 	var storage_art:=_authored_storage_preview(id)
 	if storage_art!=null:return storage_art
 	if SafetyBuildings.has(id):return safety_picture(id)
-	if TrainingBuildings.has(id):return icon("Craft")
+	if TrainingBuildings.has(id):return TrainingBuildings.picture(id)
 	if StorageBuildings.has(id):return storage_picture(id)
 	if Industry.has(id):return Industry.picture(id)
 	if ExtraHousing.has(id):return ExtraHousing.picture(id)
@@ -207,13 +220,15 @@ static func v1_picture(id:String)->Texture2D:
 	return region
 
 static func picture(id:String)->Texture2D:
+	var exact:=developer_authored_picture(id)
+	if exact!=null:return exact
 	if Census.has(id):return picture(Census.VISUAL)
 	if MetalWorks.has(id):return picture(MetalWorks.visual_id(id))
 	if StarterMarket.has(id):return picture(StarterMarket.VISUAL)
 	var storage_art:=_authored_storage_preview(id)
 	if storage_art!=null:return storage_art
 	if SafetyBuildings.has(id):return safety_picture(id)
-	if TrainingBuildings.has(id):return icon("Craft")
+	if TrainingBuildings.has(id):return TrainingBuildings.picture(id)
 	if StorageBuildings.has(id):return storage_picture(id)
 	if Industry.has(id):return Industry.picture(id)
 	if ExtraHousing.has(id):return ExtraHousing.picture(id)

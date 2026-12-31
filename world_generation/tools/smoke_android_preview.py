@@ -521,6 +521,57 @@ def dismiss_immersive_education(out):
         try:shell("rm","-f",remote,timeout=10,check=False)
         except (RuntimeError,subprocess.TimeoutExpired):pass
 
+CI_LAUNCHER_PACKAGE = "com.google.android.apps.nexuslauncher"
+
+def focused_ci_launcher_anr(window_state):
+    """Recognize only the unrelated Pixel Launcher ANR over our live app.
+
+    No OriginFall ANR, arbitrary popup, permission dialog or ambiguous window
+    state is eligible. This matches the actual API35 translated guest receipt.
+    """
+    if not isinstance(window_state, str) or len(window_state)>2_000_000:
+        return False
+    focus = re.findall(r"^\s*mCurrentFocus=(.+)$", window_state, re.M)
+    app = re.findall(r"^\s*mFocusedApp=(.+)$", window_state, re.M)
+    return (len(focus)==1 and len(app)==1
+            and focus[0].endswith(" Application Not Responding: "+CI_LAUNCHER_PACKAGE+"}")
+            and re.search(r" u0 "+re.escape(APP)+r"/[^ ]+ ", app[0]) is not None)
+
+def focused_originfall(window_state):
+    focus = re.findall(r"^\s*mCurrentFocus=(.+)$", window_state, re.M)
+    return (len(focus)==1 and re.search(r" u0 "+re.escape(APP)+r"/[^ }]+}",focus[0]) is not None)
+
+def recover_ci_launcher_anr(process,out):
+    """Clear exactly the guest launcher ANR before a real menu-coordinate tap.
+
+    This is only a disposable CI guest, not an app fallback or test bypass.
+    Preserve actual evidence and verify the same live OriginFall process and
+    restored focus. Never force-stop OriginFall itself or another package.
+    """
+    before=shell("dumpsys","window",timeout=15,check=False)
+    if not focused_ci_launcher_anr(before):return False
+    if getprop("ro.kernel.qemu") not in ("1","true") or pid()!=process:
+        raise RuntimeError("Refusing unrelated launcher recovery outside the same live CI emulator process")
+    (out/"ci-launcher-anr-before.txt").write_text(before)
+    screenshot(out/"ci-launcher-anr-before.png")
+    # Re-read focus immediately before acting; an unrelated new dialog or
+    # an already-resolved launcher must not cause a package force-stop.
+    current=shell("dumpsys","window",timeout=15,check=False)
+    if not focused_ci_launcher_anr(current):
+        if focused_originfall(current) and pid()==process:return False
+        raise RuntimeError("CI launcher focus changed during recovery")
+    shell("am","force-stop",CI_LAUNCHER_PACKAGE,timeout=15)
+    deadline=time.monotonic()+12
+    while time.monotonic()<deadline:
+        if pid()!=process:raise RuntimeError("OriginFall process changed during unrelated launcher recovery")
+        state=shell("dumpsys","window",timeout=15,check=False)
+        if focused_originfall(state):
+            (out/"ci-launcher-anr-after.txt").write_text(state)
+            screenshot(out/"ci-launcher-anr-after.png")
+            return True
+        time.sleep(.4)
+    raise RuntimeError("OriginFall did not regain focus after exact CI launcher recovery")
+
 def prepare_ci_immersive_confirmation(api):
     """Android's first immersive-mode education is not part of game UI.
     Match AOSP CTS's own setup on a verified disposable emulator only.
@@ -695,6 +746,11 @@ def main():
         if api>=24 and dismiss_immersive_education(a.output):
             context["dismissed_system_fullscreen_education"]=True
         home=find_marker(current_pid,"ORIGINFALL_MENU_HOME ",time.monotonic()+90,landscape_home)
+        if api>=35 and translated and recover_ci_launcher_anr(current_pid,a.output):
+            context["ci_unrelated_launcher_anr_recovered"]=True
+            # Read actual home geometry again after focus restoration; the
+            # real Play button must still emit the original next-stage marker.
+            home=find_marker(current_pid,"ORIGINFALL_MENU_HOME ",time.monotonic()+15,landscape_home)
         screenshot(a.output/"menu_home.png")
         tap(home["play"])
         play=find_marker(current_pid,"ORIGINFALL_MENU_PLAY ",time.monotonic()+45)

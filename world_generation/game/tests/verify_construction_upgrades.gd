@@ -2,6 +2,7 @@ extends SceneTree
 const Construction=preload("res://game/scripts/building_construction.gd")
 const Production=preload("res://production_engine.gd")
 const Catalog=preload("res://production_catalog.gd")
+const Art=preload("res://game/ui/colony_art.gd")
 const Training=preload("res://game/scripts/city_training_buildings.gd")
 const Policy=preload("res://game/scripts/city_construction_upgrades.gd")
 class FixtureWorld:
@@ -150,6 +151,16 @@ func run()->void:
 	var expanded:=Training.expand(defs)
 	check(training.configure(world,ts,expanded,0,3),"actual training catalog validated")
 	var professional:Array=["stone_tools","wood.basic",Policy.ORGANIZATION]
+	# All three actual compact workshop meshes have distinct honest schematic
+	# cards through both UI routes; no cold authored geometry is loaded.
+	var card_digests:Dictionary={}
+	for training_id in Training.IDS:
+		var td:Dictionary=training.definition(training_id)
+		var mesh:=Training.mesh(training_id);var pic:=Training.picture(training_id)
+		check(td.get("procedural_training",false) and td.pack_file=="" and mesh!=null and mesh.get_aabb().size.x<=td.site_width_m and mesh.get_aabb().size.z<=td.site_depth_m,"Exact compact training geometry "+training_id)
+		check(pic!=null and pic.get_size()==Vector2(128,128) and Art.picture(training_id)==pic and Art.v1_picture(training_id)==pic and pic!=Art.icon("Craft"),"Actual dedicated workshop schematic through both card routes "+training_id)
+		if pic!=null:card_digests[pic.get_image().get_data().hex_encode().sha256_text()]=true
+	check(card_digests.size()==Training.IDS.size(),"Three distinct bounded workshop cards")
 	var tr:Dictionary=training.definition("BLD-000864")
 	for stage in tr.stages:
 		for r in stage.materials:check(ts.credit_external(r,int(stage.materials[r]),"fixture:"+str(checks)+":"+r),"training finite inputs")

@@ -322,6 +322,26 @@ def prepare_exterior_import(dst):
         encoding="utf-8",
     )
 
+# Exact original model thumbnails, deliberately absent from the compact V1.
+DEVELOPER_CARD_ART = {
+    "game/ui/developer_card_BLD-006851.webp": ("4021121e520a10f0d1265aa39d867ae88cc2c0046ab6f2f0eef68bdf56e65418", 10474),
+    "game/ui/developer_card_WTR-000023.webp": ("01f7644e154b90314d3be4510d2cbcba8d604c92a9d9d6e2f8cc4486d2262e47", 9226),
+}
+
+def developer_card_paths(project, content_tier="legacy"):
+    if content_tier == "v1":
+        return []
+    if content_tier != "legacy":
+        raise ValueError("Unknown content tier for authored developer cards")
+    result = []
+    for raw, (expected_sha, expected_bytes) in DEVELOPER_CARD_ART.items():
+        rel = Path(raw)
+        image = project / rel
+        if image.is_symlink() or not image.is_file() or image.stat().st_size != expected_bytes or sha256(image) != expected_sha:
+            raise ValueError(f"Missing/mismatched authored developer card: {raw}")
+        result.append(rel)
+    return result
+
 def source_paths(project, content_tier="legacy"):
     paths = [Path("project.godot"), Path("export_presets.cfg")]
     # V1 card atlases are individually hash-verified and capped to 1024.
@@ -332,6 +352,7 @@ def source_paths(project, content_tier="legacy"):
         raise ValueError("V1 export requires checked core roster and build cards")
     if content_tier != "v1" and (project / "game/ui/colony_art.gd").is_file():
         paths.append(Path("game/ui/buildings.webp"))
+        paths.extend(developer_card_paths(project, content_tier))
     if (project / "game/data/exterior_previews.json").is_file():
         paths.append(Path("game/data/exterior_previews.json"))
         pages = [Path(f"game/ui/exteriors_{i:02}.webp") for i in range(32)]

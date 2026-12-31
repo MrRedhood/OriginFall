@@ -85,6 +85,41 @@ class CatalogReceipts(unittest.TestCase):
         with self.assertRaises(RuntimeError):smoke.catalog_markers(smoke.CATALOG_ERROR_MARKER+'{"sequence":1}')
 
 
+class LauncherFocusRecovery(unittest.TestCase):
+    ANR = ("    mCurrentFocus=Window{2e83126 u0 Application Not Responding: com.google.android.apps.nexuslauncher}\n"
+           "    mFocusedApp=ActivityRecord{56bb0ec u0 com.originfall.preview/com.godot.game.GodotAppLauncher t8}\n")
+    APP_FOCUS = ("    mCurrentFocus=Window{abcd u0 com.originfall.preview/com.godot.game.GodotApp}\n"
+                 "    mFocusedApp=ActivityRecord{56bb0ec u0 com.originfall.preview/com.godot.game.GodotAppLauncher t8}\n")
+
+    def test_exact_observed_launcher_anr_only(self):
+        self.assertTrue(smoke.focused_ci_launcher_anr(self.ANR))
+        self.assertTrue(smoke.focused_originfall(self.APP_FOCUS))
+        for wrong in (self.APP_FOCUS, self.ANR.replace("com.google.android.apps.nexuslauncher","com.originfall.preview"),
+                      self.ANR.replace("com.originfall.preview","com.other.app"), self.ANR+self.ANR,
+                      self.ANR.replace("Application Not Responding:", "Permission Request:"), ""):
+            self.assertFalse(smoke.focused_ci_launcher_anr(wrong))
+
+    def test_bounded_real_recovery_verifies_same_process_and_app_focus(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d, patch.object(smoke,"shell",side_effect=[self.ANR,self.ANR,"",self.APP_FOCUS]) as sh, patch.object(smoke,"pid",return_value="3318"), patch.object(smoke,"getprop",return_value="1"), patch.object(smoke,"screenshot") as shots:
+            self.assertTrue(smoke.recover_ci_launcher_anr("3318",Path(d)))
+            self.assertTrue((Path(d)/"ci-launcher-anr-before.txt").is_file())
+            self.assertTrue((Path(d)/"ci-launcher-anr-after.txt").is_file())
+            self.assertEqual(shots.call_count,2)
+            sh.assert_any_call("am","force-stop","com.google.android.apps.nexuslauncher",timeout=15)
+
+    def test_never_force_stop_physical_app_anr_or_changed_pid(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            for focus, prop, process in [(self.ANR,"0","3318"),(self.ANR,"1","9999"),(self.ANR.replace("com.google.android.apps.nexuslauncher","com.originfall.preview"),"1","3318")]:
+                with patch.object(smoke,"shell",return_value=focus) as sh, patch.object(smoke,"getprop",return_value=prop), patch.object(smoke,"pid",return_value=process):
+                    if "nexuslauncher" in focus:
+                        with self.assertRaises(RuntimeError):smoke.recover_ci_launcher_anr("3318",Path(d))
+                    else:
+                        self.assertFalse(smoke.recover_ci_launcher_anr("3318",Path(d)))
+                    self.assertEqual(sh.call_count,1)
+
+
 if __name__=="__main__":
     if len(sys.argv)==3 and sys.argv[1]=="--godot-log":
         log=Path(sys.argv[2]).read_text()

@@ -353,6 +353,16 @@ static func managed_livestock_observed(ecology,construction,survival,id:String,s
 			observed["Last matching pen products"]=("Prepared day %d · "%int(readiness.last_preparation_day) if int(readiness.last_preparation_day)>=0 else "No completed preparation · ")+(", ".join(products) if not products.is_empty() else "None recorded")+" · pen-wide, not individual credits"
 	return observed
 
+## Read-only relation, not a connection promotion or a construction grant.
+## The old authored census shell stays reference-only. A shortcut may refer
+## to the distinct exact larger paid plan only in the same admitted owner.
+func related_blueprint_id(asset_id:String,authority)->String:
+	if asset_id!=Census.VISUAL or not is_instance_valid(authority) or authority!=construction_catalog:return ""
+	if not authority.has_method("tile_placement_enabled") or not authority.tile_placement_enabled() or not authority.has_method("definition") or not authority.has_method("research_family"):return ""
+	var old:Dictionary=authority.definition(Census.VISUAL)
+	if old.is_empty() or not Exteriors.matches(old) or not Census.matches(authority.definition(Census.ID)) or authority.research_family(Census.ID)!=Census.GATE:return ""
+	return Census.ID
+
 func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dictionary:
 	var p:=definition(asset_id)
 	if p.is_empty():return {}
@@ -470,6 +480,9 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 		p["acquire"]="Browse as a design reference; not available for new construction in this city menu."
 	if asset_id.begins_with("BLD-") and not p.has("construction_requirements"):
 		p["construction_reference_only"]=true
+	var related:=related_blueprint_id(asset_id,construction_catalog)
+	if not related.is_empty() and p.gameplay_connection.get("kind")=="reference" and p.get("construction_reference_only",false):
+		p["related_blueprint_id"]=related
 	return p
 
 func reference_rows()->Array:

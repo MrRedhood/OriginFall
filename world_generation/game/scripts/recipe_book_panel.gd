@@ -228,10 +228,7 @@ func _ready()->void:
 	detail=RichTextLabel.new();detail.bbcode_enabled=false;detail.scroll_active=true;detail.custom_minimum_size=Vector2(0,110);detail.size_flags_vertical=Control.SIZE_EXPAND_FILL;col.add_child(detail)
 	_asset_link_row=HBoxContainer.new();col.add_child(_asset_link_row)
 	_asset_build_button=Button.new();_asset_build_button.name="AssetReviewBlueprint";_asset_build_button.text="Review blueprint";_asset_build_button.custom_minimum_size.y=44;_asset_build_button.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_asset_link_row.add_child(_asset_build_button)
-	_asset_build_button.pressed.connect(func():
-		if not selected_id.is_empty():
-			if asset_catalog!=null and asset_catalog.connection_kind(selected_id)=="transport":asset_transport_requested.emit(selected_id)
-			else:asset_build_requested.emit(selected_id))
+	_asset_build_button.pressed.connect(_review_asset_blueprint)
 	_asset_resource_picker=OptionButton.new();_asset_resource_picker.name="AssetStockLinks";_asset_resource_picker.fit_to_longest_item=false;_asset_resource_picker.clip_text=true;_asset_resource_picker.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_asset_link_row.add_child(_asset_resource_picker)
 	_asset_resource_button=Button.new();_asset_resource_button.name="AssetOpenStock";_asset_resource_button.text="Open stock";_asset_resource_button.custom_minimum_size.y=44;_asset_link_row.add_child(_asset_resource_button)
 	_asset_resource_button.pressed.connect(func():
@@ -407,10 +404,12 @@ func _selected(i:int)->void:
 	elif mode.selected==2:
 		var profile:Dictionary=asset_catalog.inspect(selected_id) if asset_catalog!=null else {}
 		if profile.is_empty():detail.text="Asset reference unavailable";return
-		detail.text=ProfilePanel.profile_text(profile)
 		var connection:Dictionary=profile.get("gameplay_connection",{})
-		_asset_build_button.visible=connection.get("kind","") in ["build","transport"]
-		_asset_build_button.text="Open logistics" if connection.get("kind","")=="transport" else "Review blueprint"
+		var related:=_asset_related_blueprint() if connection.get("kind","")=="reference" else ""
+		if related.is_empty():profile.erase("related_blueprint_id")
+		detail.text=ProfilePanel.profile_text(profile)
+		_asset_build_button.visible=connection.get("kind","") in ["build","transport"] or not related.is_empty()
+		_asset_build_button.text="Review related blueprint" if not related.is_empty() else ("Open logistics" if connection.get("kind","")=="transport" else "Review blueprint")
 		_asset_resource_button.text="Open stock"
 		_asset_resource_picker.clear()
 		for resource in connection.get("resource_ids",[]):
@@ -431,6 +430,21 @@ func _selected(i:int)->void:
 
 	_refresh_selected_icon()
 	detail.scroll_to_line(0)
+
+func _asset_related_blueprint()->String:
+	if mode.selected!=2 or asset_catalog==null or not asset_catalog.has_method("related_blueprint_id"):return ""
+	return asset_catalog.related_blueprint_id(selected_id,construction_catalog)
+
+func _review_asset_blueprint()->void:
+	if mode.selected!=2 or selected_id.is_empty() or asset_catalog==null or not _asset_link_row.visible or not _asset_build_button.visible:return
+	var related:=_asset_related_blueprint()
+	var kind:String=asset_catalog.connection_kind(selected_id)
+	if not related.is_empty() and kind=="reference":
+		asset_build_requested.emit(related)
+	elif kind=="build":asset_build_requested.emit(selected_id)
+	elif kind=="transport":asset_transport_requested.emit(selected_id)
+	# A stale related button or a reference-only original never emits a
+	# build request after switching owners or content tiers.
 
 func _resource_supply(id:String)->Dictionary:
 	if _supply==null:return {}
@@ -536,6 +550,8 @@ func bind_workshop(authority,production,context:Callable)->void:
 	construction_catalog=authority;_production=production;_context=context
 	if is_instance_valid(dependency):dependency.model.bind_workshop(authority,production)
 	if ready_ui and visible and mode.selected==3:_filter()
+	if ready_ui and visible and mode.selected==2 and not selected_id.is_empty() and (_asset_build_button.text=="Review related blueprint" or not _asset_related_blueprint().is_empty()):
+		select_reference(selected_id)
 	refresh_live_readiness()
 
 func refresh_live_readiness()->void:
