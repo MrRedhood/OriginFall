@@ -2,6 +2,12 @@ name: OriginFall coding and mobile UX CI
 
 on:
   workflow_dispatch:
+    inputs:
+      independent_workers:
+        description: Optional experimental strict regression workers
+        type: choice
+        options: ['1', '2']
+        default: '1'
   push:
     branches: [main, fix/live-placement-tile-quote]
     paths:
@@ -268,9 +274,12 @@ jobs:
           cp world_generation/game/tests/verify_v2_mobile_lod.gd "$mobile/game/tests/"
           echo "FULL_PROJECT=$project" >> "$GITHUB_ENV"
       - name: Execute every classified independent regression with strict diagnostics
+        env:
+          INDEPENDENT_WORKERS: ${{ inputs.independent_workers || '1' }}
         run: |
           set -euo pipefail
-          python3 world_generation/tools/run_independent_regression.py --project "$FULL_PROJECT" --mobile-project "$RUNNER_TEMP/mobile-stage" --godot "$GODOT_BIN" --output "$RUNNER_TEMP/full-reports" --suite all --source-label "$GITHUB_SHA"
+          case "$INDEPENDENT_WORKERS" in 1|2) ;; *) exit 2 ;; esac
+          python3 world_generation/tools/run_independent_regression.py --project "$FULL_PROJECT" --mobile-project "$RUNNER_TEMP/mobile-stage" --godot "$GODOT_BIN" --output "$RUNNER_TEMP/full-reports" --suite all --source-label "$GITHUB_SHA" --workers "$INDEPENDENT_WORKERS"
           python3 - "$RUNNER_TEMP/full-reports/summary.json" <<'PY'
           import json, pathlib, sys
           report=json.loads(pathlib.Path(sys.argv[1]).read_text())

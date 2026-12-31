@@ -3,6 +3,7 @@
 from __future__ import annotations
 import argparse
 import collections
+import concurrent.futures
 import hashlib
 import json
 import os
@@ -12,6 +13,7 @@ import signal
 import subprocess
 import sys
 import time
+import threading
 from pathlib import Path
 
 # Explicit suite and completion contract. Exit 0 alone is insufficient.
@@ -553,16 +555,44 @@ def signal_group(process: subprocess.Popen, sig: int) -> None:
     except ProcessLookupError:
         pass  # child exited between wait and signal
 
-def run_command(args: list[str], cwd: Path, env: dict, log: Path, seconds: float) -> tuple[int | None,bool,float]:
+class ProcessSupervisor:
+    """Own every spawned session, including cancellation during parallel work."""
+    def __init__(self):
+        self.lock=threading.Lock()
+        self.active=set()
+        self.cancelled=False
+
+    def start(self,args,cwd,env,handle):
+        with self.lock:
+            if self.cancelled:raise InterruptedError("runner cancelled")
+            p=subprocess.Popen(args,cwd=cwd,env=env,stdout=handle,stderr=subprocess.STDOUT,start_new_session=True)
+            self.active.add(p)
+            return p
+
+    def reap(self,process):
+        with self.lock:
+            # A helper can survive its leader. Always close the owned group
+            # before releasing it from the supervisor, even on a clean exit.
+            signal_group(process,signal.SIGKILL)
+            self.active.discard(process)
+
+    def cancel(self):
+        with self.lock:
+            self.cancelled=True
+            for p in self.active:signal_group(p,signal.SIGKILL)
+
+
+def run_command(args: list[str], cwd: Path, env: dict, log: Path, seconds: float,
+                supervisor=None) -> tuple[int | None,bool,float]:
     start=time.monotonic()
     timed=False
+    supervisor=supervisor or ProcessSupervisor()
     with log.open("wb") as handle:
-        process=subprocess.Popen(args,cwd=cwd,env=env,stdout=handle,stderr=subprocess.STDOUT,start_new_session=True)
+        process=supervisor.start(args,cwd,env,handle)
         try:
             code=process.wait(timeout=seconds)
         except subprocess.TimeoutExpired:
             timed=True
-            # Terminate entire spawned process group, including helper children.
             signal_group(process,signal.SIGTERM)
             try:code=process.wait(timeout=5)
             except subprocess.TimeoutExpired:
@@ -572,7 +602,104 @@ def run_command(args: list[str], cwd: Path, env: dict, log: Path, seconds: float
             signal_group(process,signal.SIGKILL)
             process.wait()
             raise
+        finally:
+            supervisor.reap(process)
     return code,timed,round(time.monotonic()-start,3)
+
+
+def imported_tree_identity(root: Path) -> dict:
+    """Independent exact byte receipt for every regular imported-project file."""
+    h=hashlib.sha256();count=0;size=0
+    for p in sorted(root.rglob("*")):
+        if p.is_symlink():raise ValueError("imported worker tree unexpectedly contains symlink: "+str(p))
+        if not p.is_file():continue
+        n=p.stat().st_size
+        row=[p.relative_to(root).as_posix(),n,sha256(p)]
+        h.update((json.dumps(row,separators=(",",":"))+"\n").encode())
+        count+=1;size+=n
+    return {"files":count,"bytes":size,"sha256":h.hexdigest()}
+
+
+def prepare_worker(snapshot: Path, output: Path, external: list[dict]) -> tuple[Path,dict]:
+    """Copy already imported exact project and read-only evidence independently."""
+    parent=output/"worker-2";parent.mkdir()
+    dest=parent/"project"
+    expected=imported_tree_identity(snapshot)
+    shutil.copytree(snapshot,dest,symlinks=False)
+    actual=imported_tree_identity(dest)
+    if actual!=expected:raise ValueError("imported worker copy differs from verified snapshot")
+    for row in external:
+        src=output/row["path"];dst=parent/row["path"]
+        dst.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(src,dst)
+        if sha256(dst)!=row["sha256"]:raise ValueError("worker external evidence SHA mismatch")
+    return dest,expected
+
+
+def execute_tests(selected, stages, mobile, mobile_script, output, godot, timeout_factor,
+                  supervisor, record):
+    """Bounded one-process-per-stage scheduler. Publish original selection order.
+
+    Mobile runs alone at its original index. No worker shares a writable project
+    or per-test XDG. Only the main thread publishes summaries/console rows.
+    """
+    completed={}
+    next_report=1
+    def publish(index,row):
+        nonlocal next_report
+        completed[index]=row
+        while next_report in completed:
+            record(next_report,completed.pop(next_report))
+            next_report+=1
+
+    def run_one(index,script,stage):
+        name=f"{index:02d}-{Path(script).stem}"
+        log=output/(name+".log")
+        if not (stage/script).is_file():
+            return {"script":script,"status":"missing","exit_code":None}
+        marker,timeout=ALL[script]
+        cmd=[str(godot),"--headless","--path",str(stage),"--script",script]
+        home=output/(name+"-xdg")
+        code,timed,elapsed=run_command(cmd,stage,isolated_env(home),log,timeout*timeout_factor,supervisor)
+        row=classify(log,script,marker,code,timed)
+        row.update({"script":script,"command":cmd,"elapsed_seconds":elapsed,"timeout_seconds":timeout*timeout_factor,
+                    "log":log.name,"xdg":home.name})
+        return row
+
+    def wave(items):
+        if len(stages)==1:
+            for index,script in items:publish(index,run_one(index,script,stages[0]))
+            return
+        # Dynamic stage assignment, never two tests in one stage at once.
+        todo=iter(items);pool=concurrent.futures.ThreadPoolExecutor(max_workers=len(stages))
+        active={}
+        def submit(stage):
+            item=next(todo,None)
+            if item is not None:
+                i,script=item
+                active[pool.submit(run_one,i,script,stage)]=(i,stage)
+        try:
+            for stage in stages:submit(stage)
+            while active:
+                done,_=concurrent.futures.wait(active,return_when=concurrent.futures.FIRST_COMPLETED)
+                for future in sorted(done,key=lambda f:active[f][0]):
+                    i,stage=active.pop(future)
+                    publish(i,future.result())
+                    submit(stage)
+        except BaseException:
+            supervisor.cancel()
+            for future in active:future.cancel()
+            raise
+        finally:pool.shutdown(wait=True,cancel_futures=True)
+
+    batch=[]
+    for i,script in enumerate(selected,1):
+        if script==mobile_script:
+            wave(batch);batch=[]
+            publish(i,run_one(i,script,mobile))
+        else:batch.append((i,script))
+    wave(batch)
+    if completed or next_report!=len(selected)+1:raise RuntimeError("regression result ordering incomplete")
 
 def write_json(path: Path, data: dict) -> None:
     temp=path.with_suffix(".tmp")
@@ -606,6 +733,7 @@ def main() -> int:
     parser.add_argument("--suite",choices=list(SUITES),default="all",help="all = independent only; complete = independent + native (requires compiled host bridge)")
     parser.add_argument("--only",action="append",choices=sorted(ALL),help="choose explicit tests; repeat")
     parser.add_argument("--timeout-factor",type=float,default=1.0)
+    parser.add_argument("--workers",type=int,choices=(1,2),default=1,help="opt-in two independently imported snapshot copies; default serial")
     parser.add_argument("--source-label",default="local staged snapshot (not immutable remote verification)")
     args=parser.parse_args()
     project=args.project.resolve()
@@ -622,11 +750,14 @@ def main() -> int:
     if missing_native:
         parser.error("native suite requires staged host bridge: "+", ".join(missing_native))
     output.mkdir(parents=True)
+    supervisor=ProcessSupervisor()
+    def terminate(_sig,_frame):raise KeyboardInterrupt("runner terminated")
+    previous_sigterm=signal.signal(signal.SIGTERM,terminate)
     summary={"schema":1,"source_label":args.source_label,"project":str(project),
              "godot":str(godot),"godot_sha256":sha256(godot),"selected":selected,
              "not_selected":sorted(set(ALL)-set(selected)),"excluded_helpers":sorted(EXCLUDED),
              "native_not_selected":sorted(set(NATIVE)-set(selected)),"native_selected":sorted(set(NATIVE)&set(selected)),
-             "results":[],"status":"in_progress","scope":"Linux host Godot; not Android runtime or FPS evidence"}
+             "results":[],"workers":args.workers,"status":"in_progress","scope":"Linux host Godot; not Android runtime or FPS evidence"}
     result_path=output/"summary.json"
     write_json(result_path,summary)
     try:
@@ -652,7 +783,7 @@ def main() -> int:
         # Fresh import may expose source or shader parse failures. Capture them.
         import_log=output/"import.log"
         cmd=[str(godot),"--headless","--path",str(snapshot),"--editor","--import"]
-        code,timed,elapsed=run_command(cmd,snapshot,isolated_env(output/"import-xdg"),import_log,900*args.timeout_factor)
+        code,timed,elapsed=run_command(cmd,snapshot,isolated_env(output/"import-xdg"),import_log,900*args.timeout_factor,supervisor)
         imp=classify(import_log,"<import>","",code,timed)
         imp.update({"command":cmd,"elapsed_seconds":elapsed,"log":"import.log"})
         summary["import"]=imp
@@ -664,38 +795,41 @@ def main() -> int:
         mobile_script="game/tests/verify_v2_mobile_lod.gd"
         mobile=snapshot
         if args.mobile_project and mobile_script in selected:
-            mobile=args.mobile_project.resolve()
-            if (mobile/mobile_script).read_bytes()!=(snapshot/mobile_script).read_bytes():
+            mobile_input=args.mobile_project.resolve()
+            if output==mobile_input or mobile_input in output.parents:
+                raise ValueError("Mobile project must not contain runner output")
+            if (mobile_input/mobile_script).read_bytes()!=(snapshot/mobile_script).read_bytes():
                 raise ValueError("Mobile and full regression sources differ")
+            mobile=output/"mobile-project"
+            shutil.copytree(mobile_input,mobile,symlinks=False,ignore=shutil.ignore_patterns(".godot",".git","__pycache__","*.orig","*.rej"))
             cmd=[str(godot),"--headless","--path",str(mobile),"--editor","--import"]
             mobile_log=output/"mobile-import.log"
-            code,timed,elapsed=run_command(cmd,mobile,isolated_env(output/"mobile-import-xdg"),mobile_log,900*args.timeout_factor)
+            code,timed,elapsed=run_command(cmd,mobile,isolated_env(output/"mobile-import-xdg"),mobile_log,900*args.timeout_factor,supervisor)
             summary["mobile_import"]=classify(mobile_log,"<import>","",code,timed)
             summary["mobile_project_sha256"]=sha256(mobile/"project.godot")
             if summary["mobile_import"]["status"]!="pass":
                 summary["status"]="import_failed"
                 write_json(result_path,summary)
                 return 1
-        for index,script in enumerate(selected,1):
+        stages=[snapshot]
+        if args.workers==2 and any(script!=mobile_script for script in selected):
+            copy_start=time.monotonic()
+            second,identity=prepare_worker(snapshot,output,external_evidence)
+            stages.append(second)
+            summary["worker_snapshot_identity"]=identity
+            summary["worker_snapshot_copy_seconds"]=round(time.monotonic()-copy_start,3)
+        summary["worker_project_paths"]=[str(stage) for stage in stages]
+        write_json(result_path,summary)
+        def record(index,row):
+            script=row["script"]
             name=f"{index:02d}-{Path(script).stem}"
-            log=output/(name+".log")
-            if not (snapshot/script).is_file():
-                row={"script":script,"status":"missing","exit_code":None}
-                summary["results"].append(row)
-                write_json(result_path,summary)
-                print(f"{name}: missing",flush=True)
-                continue
-            marker,timeout=ALL[script]
-            stage=mobile if script==mobile_script else snapshot
-            cmd=[str(godot),"--headless","--path",str(stage),"--script",script]
-            home=output/(name+"-xdg")
-            code,timed,elapsed=run_command(cmd,stage,isolated_env(home),log,timeout*args.timeout_factor)
-            row=classify(log,script,marker,code,timed)
-            row.update({"script":script,"command":cmd,"elapsed_seconds":elapsed,"timeout_seconds":timeout*args.timeout_factor,
-                        "log":log.name,"xdg":home.name})
             summary["results"].append(row)
             write_json(result_path,summary)
-            print(f"{name}: {row['status']} exit={code} seconds={elapsed}",flush=True)
+            if row["status"]=="missing":print(f"{name}: missing",flush=True)
+            else:print(f"{name}: {row['status']} exit={row['exit_code']} seconds={row['elapsed_seconds']}",flush=True)
+        test_start=time.monotonic()
+        execute_tests(selected,stages,mobile,mobile_script,output,godot,args.timeout_factor,supervisor,record)
+        summary["test_phase_seconds"]=round(time.monotonic()-test_start,3)
         counts=collections.Counter(row["status"] for row in summary["results"])
         summary["counts"]=dict(counts)
         # A subset may pass, but report missing and unclassified full-suite
@@ -711,11 +845,14 @@ def main() -> int:
         write_json(result_path,summary)
         return 0 if ok else 1
     except BaseException as e:
+        supervisor.cancel()
         summary["status"]="interrupted" if isinstance(e,KeyboardInterrupt) else "runner_error"
         summary["runner_error"]=f"{type(e).__name__}: {e}"
         write_json(result_path,summary)
         print(summary["runner_error"],file=sys.stderr)
         return 130 if isinstance(e,KeyboardInterrupt) else 2
+    finally:
+        signal.signal(signal.SIGTERM,previous_sigterm)
 
 if __name__=="__main__":
     sys.exit(main())

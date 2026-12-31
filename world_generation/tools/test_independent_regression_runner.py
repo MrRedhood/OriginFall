@@ -4,6 +4,9 @@ import os
 import sys
 import tempfile
 import unittest
+import threading
+import time
+from unittest.mock import patch
 from pathlib import Path
 
 import run_independent_regression as runner
@@ -85,6 +88,145 @@ class RunnerTest(unittest.TestCase):
         r=self.result(["DONE","ERROR: unexpected","ERROR: unexpected"])
         self.assertEqual(r["unexpected_diagnostics"],{"ERROR: unexpected":2})
         self.assertEqual(r["log_sha256"],runner.sha256(self.log))
+
+    def test_exact_worker_copy_and_external_evidence(self):
+        out=self.dir/"out";snapshot=out/"project"
+        (snapshot/".godot/imported").mkdir(parents=True)
+        (snapshot/"project.godot").write_text("project")
+        (snapshot/".godot/imported/a.ctex").write_bytes(b"art")
+        evidence=out/"assets/qa/source.json";evidence.parent.mkdir(parents=True);evidence.write_text("proof")
+        rows=[{"path":"assets/qa/source.json","sha256":runner.sha256(evidence)}]
+        copy,receipt=runner.prepare_worker(snapshot,out,rows)
+        self.assertEqual(receipt,runner.imported_tree_identity(copy))
+        self.assertEqual(receipt["files"],2)
+        self.assertEqual((copy.parent/rows[0]["path"]).read_bytes(),evidence.read_bytes())
+        (copy/".godot/imported/a.ctex").write_bytes(b"changed")
+        self.assertEqual((snapshot/".godot/imported/a.ctex").read_bytes(),b"art")
+        (copy.parent/rows[0]["path"]).write_text("changed")
+        self.assertEqual(evidence.read_text(),"proof")
+
+    def test_parallel_order_and_exclusive_stages_and_mobile(self):
+        stages=[self.dir/"worker1",self.dir/"worker2"];mobile=self.dir/"mobile"
+        selected=["a.gd","b.gd","mobile.gd","c.gd","d.gd"]
+        for stage in stages+[mobile]:
+            stage.mkdir()
+            for script in selected:(stage/script).write_text("fixture")
+        state={"active":set(),"peak":0,"mobile_active":False};lock=threading.Lock();seen=[];reports=[]
+        def fake_run(cmd,cwd,env,log,timeout,supervisor):
+            script=cmd[-1]
+            with lock:
+                self.assertNotIn(cwd,state["active"]);self.assertFalse(state["mobile_active"])
+                if script=="mobile.gd":
+                    self.assertEqual(cwd,mobile);self.assertFalse(state["active"]);state["mobile_active"]=True
+                state["active"].add(cwd);state["peak"]=max(state["peak"],len(state["active"]))
+                seen.append((script,cwd,env["XDG_DATA_HOME"]))
+            time.sleep(.05 if script in ("a.gd","c.gd") else .01)
+            log.write_text("DONE failures=0\n")
+            with lock:
+                state["active"].remove(cwd)
+                if script=="mobile.gd":state["mobile_active"]=False
+            return 0,False,.05
+        suites={s:("DONE",1) for s in selected}
+        with patch.object(runner,"ALL",suites),patch.object(runner,"run_command",fake_run):
+            runner.execute_tests(selected,stages,mobile,"mobile.gd",self.dir,Path("/bin/true"),1,runner.ProcessSupervisor(),lambda i,r:reports.append((i,r["script"],r["status"])))
+        self.assertEqual(reports,list(zip(range(1,6),selected,["pass"]*5)))
+        self.assertEqual(state["peak"],2)
+        self.assertEqual(len({home for _,_,home in seen}),5)
+
+    def test_supervisor_cancels_running_group_and_refuses_new_work(self):
+        supervisor=runner.ProcessSupervisor();errors=[]
+        def work():
+            try:runner.run_command([sys.executable,"-c","import time;time.sleep(30)"],self.dir,runner.isolated_env(self.dir/"cancel"),self.log,60,supervisor)
+            except BaseException as exc:errors.append(exc)
+        t=threading.Thread(target=work);t.start()
+        end=time.monotonic()+2
+        while time.monotonic()<end:
+            with supervisor.lock:
+                if supervisor.active:break
+            time.sleep(.01)
+        supervisor.cancel();t.join(5)
+        self.assertFalse(t.is_alive());self.assertFalse(supervisor.active);self.assertFalse(errors)
+        with self.assertRaises(InterruptedError):
+            runner.run_command([sys.executable,"-c","pass"],self.dir,runner.isolated_env(self.dir/"cancel2"),self.dir/"another.log",5,supervisor)
+
+    @unittest.skipUnless(sys.platform.startswith("linux"),"requires Linux process groups")
+    def test_timeout_reaps_helper_that_ignores_term(self):
+        child="import signal,time;signal.signal(signal.SIGTERM,signal.SIG_IGN);time.sleep(30)"
+        parent="import subprocess,sys,time;p=subprocess.Popen([sys.executable,'-c',"+repr(child)+"]);print(p.pid,flush=True);time.sleep(30)"
+        _,timed,_=runner.run_command([sys.executable,"-c",parent],self.dir,
+                                   runner.isolated_env(self.dir/"helper"),self.log,.3)
+        self.assertTrue(timed)
+        pid=int(self.log.read_text().strip().splitlines()[0])
+        # The OS can transiently retain an orphan as zombie. It may not
+        # remain runnable after the leader exited on SIGTERM.
+        proc=Path(f"/proc/{pid}/stat")
+        end=time.monotonic()+2
+        while proc.exists() and time.monotonic()<end:
+            try:
+                if proc.read_text().split(") ",1)[1][0]=="Z":break
+            except FileNotFoundError:break
+            time.sleep(.02)
+        if proc.exists():
+            try:self.assertEqual(proc.read_text().split(") ",1)[1][0],"Z")
+            except FileNotFoundError:pass
+
+    def test_mobile_project_import_and_test_never_write_input(self):
+        project=self.dir/"source";mobile=self.dir/"mobile-source";out=self.dir/"out"
+        script="game/tests/verify_v2_mobile_lod.gd"
+        for stage in (project,mobile):
+            (stage/script).parent.mkdir(parents=True)
+            (stage/script).write_text("same source")
+            (stage/"project.godot").write_text("stage")
+        fake=self.dir/"fake-godot"
+        fake.write_text("#!/usr/bin/env python3\nfrom pathlib import Path\nimport sys\na=sys.argv; p=Path(a[a.index('--path')+1]); (p/'ran-in-isolation').write_text('proof')\nif '--script' in a: print('V2_MOBILE_LOD_QA checks=1 failures=0')\n")
+        fake.chmod(0o755)
+        argv=["runner","--project",str(project),"--mobile-project",str(mobile),"--godot",str(fake),"--output",str(out),"--only",script,"--workers","2"]
+        with patch.object(sys,"argv",argv):
+            self.assertEqual(runner.main(),0)
+        self.assertFalse((project/"ran-in-isolation").exists())
+        self.assertFalse((mobile/"ran-in-isolation").exists())
+        self.assertTrue((out/"mobile-project/ran-in-isolation").exists())
+        import json
+        result=json.loads((out/"summary.json").read_text())
+        self.assertEqual(result["status"],"selected_pass")
+        self.assertEqual(result["counts"],{"pass":1})
+        self.assertEqual(len(result["worker_project_paths"]),1)
+        self.assertEqual(result["results"][0]["script"],script)
+
+    def test_two_worker_full_gate_fails_missing_and_unclassified(self):
+        project=self.dir/"gate-source";out=self.dir/"gate-out"
+        script="game/tests/a.gd";missing="game/tests/b.gd"
+        (project/script).parent.mkdir(parents=True)
+        (project/script).write_text("known source")
+        (project/"game/tests/unknown.gd").write_text("unclassified source")
+        (project/"project.godot").write_text("project")
+        fake=self.dir/"fake-engine";fake.write_text("#!/usr/bin/env python3\nimport sys\nif '--script' in sys.argv: print('DONE failures=0')\n");fake.chmod(0o755)
+        suites={script:("DONE",5),missing:("DONE",5)}
+        argv=["runner","--project",str(project),"--godot",str(fake),"--output",str(out),"--workers","2"]
+        with patch.object(runner,"ALL",suites),patch.object(runner,"INDEPENDENT",suites),patch.object(runner,"SUITES",{"all":suites}),patch.object(sys,"argv",argv):
+            self.assertEqual(runner.main(),1)
+        import json
+        result=json.loads((out/"summary.json").read_text())
+        self.assertEqual(result["status"],"fail")
+        self.assertEqual(result["counts"],{"pass":1,"missing":1})
+        self.assertEqual(result["unclassified_scripts"],["game/tests/unknown.gd"])
+        self.assertEqual(result["missing_scripts"],[missing])
+        self.assertEqual([r["script"] for r in result["results"]],[script,missing])
+
+    def test_parallel_abort_cancels_active_work(self):
+        stages=[self.dir/"worker1",self.dir/"worker2"];selected=["a.gd","b.gd"]
+        for stage in stages:
+            stage.mkdir()
+            for s in selected:(stage/s).write_text("fixture")
+        supervisor=runner.ProcessSupervisor()
+        def fake(cmd,cwd,env,log,timeout,sup):
+            if cmd[-1]=="a.gd":raise RuntimeError("simulated worker failure")
+            while not sup.cancelled:time.sleep(.01)
+            log.write_text("DONE\n");return 0,False,.1
+        with patch.object(runner,"ALL",{s:("DONE",1) for s in selected}),patch.object(runner,"run_command",fake):
+            with self.assertRaisesRegex(RuntimeError,"simulated worker failure"):
+                runner.execute_tests(selected,stages,stages[0],"mobile.gd",self.dir,Path("/bin/true"),1,supervisor,lambda i,r:None)
+        self.assertTrue(supervisor.cancelled)
 
 if __name__=="__main__":
     unittest.main(verbosity=2)
