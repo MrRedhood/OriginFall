@@ -360,12 +360,21 @@ static func managed_livestock_observed(ecology,construction,survival,id:String,s
 	return observed
 
 ## Read-only relation, not a connection promotion or a construction grant.
-## The old authored census shell stays reference-only. A shortcut may refer
-## to the distinct exact larger paid plan only in the same admitted owner.
+## Original authored shells remain reference-only. A shortcut may refer
+## to a distinct exact paid plan only in the same admitted current owner.
 func related_blueprint_id(asset_id:String,authority)->String:
-	if asset_id not in [Census.VISUAL,Grain.VISUAL,Reserve.VISUAL] or not is_instance_valid(authority) or authority!=construction_catalog:return ""
+	if asset_id not in [Census.VISUAL,Grain.VISUAL,Reserve.VISUAL,StarterMarket.VISUAL,MetalWorks.PIT_VISUAL,MetalWorks.BLOOM_VISUAL] or not is_instance_valid(authority) or authority!=construction_catalog:return ""
 	if not authority.has_method("tile_placement_enabled") or not authority.tile_placement_enabled() or not authority.has_method("definition") or not authority.has_method("research_family"):return ""
 	var old:Dictionary=authority.definition(asset_id)
+	# These three owners are admitted in either active content tier. Require
+	# exact original reference, exact canonical paid plan, and current gate.
+	if asset_id in [StarterMarket.VISUAL,MetalWorks.PIT_VISUAL,MetalWorks.BLOOM_VISUAL]:
+		if old.is_empty() or not Exteriors.matches(old):return ""
+		if asset_id==StarterMarket.VISUAL:
+			return StarterMarket.ID if authority.definition(StarterMarket.ID)==StarterMarket.definition(StarterMarket.ID) and authority.research_family(StarterMarket.ID).is_empty() else ""
+		var target:String=MetalWorks.PIT if asset_id==MetalWorks.PIT_VISUAL else MetalWorks.BLOOM
+		var gate:String="family_1_energy" if target==MetalWorks.PIT else "family_4_industry"
+		return target if authority.definition(target)==MetalWorks.definition(target) and authority.research_family(target)==gate else ""
 	if asset_id==Reserve.VISUAL:
 		return Reserve.ID if not old.is_empty() and Exteriors.matches(old) and Reserve.matches(authority.definition(Reserve.ID)) and authority.research_family(Reserve.ID)==Reserve.GATE else ""
 	if asset_id==Grain.VISUAL:
@@ -494,6 +503,7 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 	var related:=related_blueprint_id(asset_id,construction_catalog)
 	if not related.is_empty() and p.gameplay_connection.get("kind")=="reference" and p.get("construction_reference_only",false):
 		p["related_blueprint_id"]=related
+		p["related_blueprint_scope"]="current_city" if related in [StarterMarket.ID,MetalWorks.PIT,MetalWorks.BLOOM] else "developer_v2"
 	return p
 
 func reference_rows()->Array:

@@ -611,7 +611,7 @@ func _populate()->void:
 		# A separately paid plan can use an original authored visual under
 		# a different ID. Find that exact commissioned identity without
 		# relabeling or hiding its historical reference-only plan.
-		if d.get("playability")==Playability.PLAYABLE:words+=" "+str(d.get("commissioned_visual",""))
+		if d.get("playability")==Playability.PLAYABLE:words+=" "+str(d.get("commissioned_visual",""))+" "+str(d.get("starter_market_visual",""))
 		if d.id=="BLD-910003":words+=" clinic health"
 		words+=" "+StorageBuildings.search_aliases(str(d.id))
 		if d.id in [MaterialTrade.ID,MaterialTrade.TERMINAL]:words+=" trade trading merchant materials exchange"
