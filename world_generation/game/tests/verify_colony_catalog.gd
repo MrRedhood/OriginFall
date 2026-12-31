@@ -77,6 +77,14 @@ func run()->void:
 		if tab.tooltip_text=="All":continue
 		for item in view.matches:reached[item.id]=tab.tooltip_text
 	check(reached==unique,"Every card can be reached via its category")
+	# Promoted auxiliary storage variants retain the immutable authored
+	# reference gallery in legacy sessions but must use the same category
+	# for filtering, displayed description and search in both owners.
+	for id in ["BLD-000058","BLD-000732","BLD-000781","BLD-001829"]:
+		check(reached.get(id)=="Stores" and unique.get(id)=="Stores","Exact legacy auxiliary-store card reachable in Stores: "+id)
+	view._filter("Stores");view.search.text="BLD-001829";view._populate()
+	check(view.matches.size()==1 and view.selection.id=="BLD-001829" and view.info.text.contains("Stores"),"Legacy reference details use matching category")
+	view.search.clear();view._populate()
 	var category_examples:=[["BLD-000001","Homes"],["BLD-000021","Stores"],["BLD-000132","Craft"],["BLD-910003","Services"],["BLD-910001","Research"],["BLD-000661","Water"],["BLD-000038","Roads"]]
 	category_examples.append_array([["BLD-000136","Craft"],["BLD-000079","Stores"],["BLD-005891","Food"],["PBL-000106","Services"],["PBL-000187","Homes"],["PBL-000054","Research"]])
 	for pair in category_examples:

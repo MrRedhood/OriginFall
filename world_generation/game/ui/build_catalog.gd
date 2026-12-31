@@ -571,8 +571,13 @@ func _populate()->void:
 			matches.append(record)
 	for d in exteriors:
 		if _v1_mode:break
-		if group!="All" and group!=d.gallery_group:continue
-		if not query.is_empty() and not d.keywords.contains(query):continue
+		# Use the identical semantic categorization as live cards. A
+		# legacy reference gallery may contain the same visual identity as
+		# a newer auxiliary store; its source gallery label is not the
+		# authoritative category shown in the current build menu.
+		var kind:=Art.category(d)
+		if group!="All" and group!=kind:continue
+		if not query.is_empty() and not (str(d.keywords)+" "+kind.to_lower()).contains(query):continue
 		if d.id==selection.get("id",""):chosen=matches.size()
 		matches.append(d)
 	scroll.scroll_horizontal=0
@@ -603,7 +608,7 @@ func _select(index:int)->void:
 		workshop.site_preview_changed.emit({})
 		preview.disabled=true
 		preview.text="View only"
-		var details:=PackedStringArray([selection.name,selection.id+" · "+selection.gallery_group])
+		var details:=PackedStringArray([selection.name,selection.id+" · "+Art.category(selection)])
 		if not selection.era.is_empty():details.append(selection.era)
 		if exterior_profiles!=null:
 			var profile:Dictionary=exterior_profiles.definition(selection.id)
