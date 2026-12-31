@@ -35,6 +35,56 @@ var failures:=0
 func check(value:bool,label:String)->void:
 	count+=1
 	if not value:failures+=1;printerr("FAIL: "+label)
+# Exact historical reference implementation. The old production view scanned
+# every lifetime job even for limit=0; the comparison deliberately excludes
+# the cost of deep-snapshot copying (which the old view already avoided).
+func legacy_recent_view(p,limit:int)->Dictionary:
+	var keys:Array[String]=[]
+	var matches:=0
+	for id in p._jobs:
+		if not str(id).begins_with("BUILDJOB-"):continue
+		matches+=1
+		if limit==0:continue
+		if keys.size()==limit and str(id)<keys[0]:continue
+		if keys.size()==limit:keys.pop_front()
+		keys.insert(keys.bsearch(str(id)),str(id))
+	keys.reverse()
+	var rows:Array[Dictionary]=[]
+	for id in keys:rows.append(p._workshop_job_row(id))
+	return {"ok":true,"version":Production.VIEW_VERSION,"rows":rows,"matches":matches}
+
+func benchmark_recent_view(p,source)->void:
+	var old:Array[int]=[];var current:Array[int]=[]
+	var before:Dictionary=p.snapshot()
+	for limit in range(Production.VIEW_MAX_JOBS+1):
+		check(legacy_recent_view(p,limit)==source.jobs_snapshot(limit),"Every recent page matches legacy ordering and count "+str(limit))
+	# Warm both methods, then alternate to reduce warm-cache bias. Query
+	# results stay actual scalar projections, not fabricated model rows.
+	for i in range(30):
+		var limit:=Production.VIEW_MAX_JOBS if i%2==0 else 0
+		var a:Dictionary={};var b:Dictionary={}
+		for method in ([0,1] if i%2==0 else [1,0]):
+			var start:=Time.get_ticks_usec()
+			if method==0:
+				a=legacy_recent_view(p,limit);old.append(Time.get_ticks_usec()-start)
+			else:
+				b=source.jobs_snapshot(limit);current.append(Time.get_ticks_usec()-start)
+		check(a==b,"Paired legacy/current query "+str(i))
+	old.sort();current.sort()
+	print("RECENT_JOB_INDEX_BENCHMARK jobs=",p.ledger_capacity_counts().jobs," pairs=",old.size()," legacy_median_us=",old[old.size()/2]," current_median_us=",current[current.size()/2]," legacy_p95_us=",old[28]," current_p95_us=",current[28]," projection_sha256=",JSON.stringify(source.jobs_snapshot(),"",true,true).sha256_text())
+	check(p.snapshot()==before and p.audit().valid,"Paired projection leaves full save and stock unchanged")
+	var restored=Production.new(p.catalog)
+	check(restored.restore(JSON.parse_string(JSON.stringify(before))),"Actual 10k history save restores for derived view")
+	check(restored.workshop_jobs_view()==source.jobs_snapshot() and restored.audit()==p.audit(),"Restored index and stock reconciliation match")
+	var corrupt:Dictionary=before.duplicate(true);corrupt.inventory["oak_log"]=999999
+	check(not restored.restore(corrupt) and restored.workshop_jobs_view()==source.jobs_snapshot(),"Rejected replacement cannot change derived recent index")
+	# The rendered rows must stay live as worker counts and statuses change;
+	# only stable IDs are indexed, not presentation-row snapshots.
+	check(restored.start("split_oak_log","BUILDJOB-ZZ","BLD-000133",["wood.basic"],2,"Stone Age","qa:new"),"Newest real job enters recent page")
+	check(restored.workshop_jobs_view().rows[0].id=="BUILDJOB-ZZ" and restored.workshop_jobs_view().matches==10002,"Newest job increments exact filtered count")
+	check(restored.set_workers("BUILDJOB-ZZ",1) and restored.workshop_jobs_view().rows[0].workers==1,"Recent row shows live crew")
+	check(restored.advance_budget(4,64).complete and restored.workshop_jobs_view().rows[0].status=="completed" and restored.audit().valid,"Recent row shows actual completion and conserved stock")
+
 func _initialize()->void:call_deferred("run")
 func run()->void:
 	var catalog=Catalog.new()
@@ -104,6 +154,7 @@ func run()->void:
 		check(projected.rows.size()==24,"repeated bounded projection")
 	print("JOB_VIEW_MEASURE full_json_bytes=",JSON.stringify(full).to_utf8_buffer().size()," projected_json_bytes=",JSON.stringify(source.jobs_snapshot()).to_utf8_buffer().size()," old_7_usec=",old_elapsed," projected_7_usec=",projected_elapsed)
 	check(p.snapshot()==before and p.audit().valid,"projection does not change authority or conservation")
+	benchmark_recent_view(p,source)
 	var restore_ids:Array=p.validation_job_ids()
 	check(restore_ids==full.keys(),"Exact full original order for persistence validation")
 	var valid_rows:=0;var largest_row:=0

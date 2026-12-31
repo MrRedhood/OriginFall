@@ -50,6 +50,11 @@ const ROWS:={
 	"PBL-000194":["Public assembly plaza","PBL-000045","Classical","leisure","assembly","family_5_civic",12,0,"assembly",Vector3(13.630,11.630,2.067),"priority_civic_utilities_009",[]]
 }
 const IDS:=["BLD-000022","BLD-000079","BLD-000541","BLD-000542","BLD-000543","BLD-000544","BLD-000545","BLD-000546","BLD-000547","BLD-000548","BLD-000549","BLD-000550","BLD-000801","BLD-000811","BLD-000851","BLD-000852","BLD-000871","BLD-000872","BLD-000881","BLD-000882","BLD-000921","BLD-000922","BLD-000923","BLD-000924","BLD-000925","BLD-000926","BLD-000927","PBL-000046","PBL-000047"]
+## Existing paid original 95-definition asset, not a variant and not an
+## appended definition. Its original capacity, exterior, stage costs and
+## historical construction fingerprints remain authoritative.
+const BASE_MEETING:="BLD-000037"
+const BASE_MEETING_GATE:="family_1_civic"
 const LEISURE_IDS:=["PBL-000044","BLD-007006","BLD-007011","BLD-003066","BLD-007026"]
 const PUBLIC_LEISURE_IDS:=["BLD-007021","PBL-000194"]
 const PUBLIC_LEISURE_HASHES:={"BLD-007021":"49bf91224bc48eeb637323ce8094faefa348cea88e7b92a133de91cf8a01a6e5","PBL-000194":"7d489e42f606c27a78d61f5350306dc6e6f73e6ca0503fe21c1a690024d08cf8"}
@@ -61,11 +66,11 @@ static var _pictures:Dictionary={}
 static func has(id:String)->bool:return ROWS.has(id)
 static func kind(id:String)->String:return str(ROWS[id][3]) if has(id) else ""
 static func tier(id:String)->String:return str(ROWS[id][4]) if has(id) else ""
-static func gate(id:String)->String:return str(ROWS[id][5]) if has(id) else ""
+static func gate(id:String)->String:return BASE_MEETING_GATE if id==BASE_MEETING else (str(ROWS[id][5]) if has(id) else "")
 static func school_tier(id:String)->String:return tier(id) if kind(id)=="school" else ""
 static func institute_bonus(id:String)->int:return (3 if tier(id)=="basic" else 10) if kind(id)=="institute" else 0
-static func is_leisure(id:String)->bool:return kind(id)=="leisure"
-static func leisure_relief(id:String)->int:return (1 if tier(id)=="meeting" else 2) if is_leisure(id) else 0
+static func is_leisure(id:String)->bool:return id==BASE_MEETING or kind(id)=="leisure"
+static func leisure_relief(id:String)->int:return (1 if id==BASE_MEETING or tier(id)=="meeting" else 2) if is_leisure(id) else 0
 static func is_clinic(id:String)->bool:return kind(id)=="clinic"
 static func is_storage(id:String)->bool:return kind(id)=="storage"
 static func storage_capacity(id:String)->int:return int(ROWS[id][6]) if is_storage(id) else 0

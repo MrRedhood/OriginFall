@@ -1998,7 +1998,7 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 		var ctx:=_workshop_context()
 		if ctx.is_empty():return {"ok":false,"reason":"Select an actual water facility"}
 		result=workshop.command_raw_water_tank(cmd,float(ctx.lat),float(ctx.lon),_current_game_day())
-	elif str(cmd.get("action","")) in ["haul_assemble","haul_cancel_assembly","haul_request","haul_cancel"]:
+	elif str(cmd.get("action","")) in ["haul_assemble","haul_cancel_assembly","haul_request","haul_cancel","haul_replenish_set","haul_replenish_remove"]:
 		var ctx:=_workshop_context()
 		if ctx.is_empty():return {"ok":false,"reason":"Select an actual depot location"}
 		result=workshop.command_haul(cmd,float(ctx.lat),float(ctx.lon),_current_game_day())
@@ -2023,7 +2023,7 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 			city_journal.record(_current_game_day(),str(result.get("reason","District plans accepted.")),"result")
 	if result.get("ok",false):
 		_virtual_marker_dirty=true
-		if city_journal!=null and not (_journal_tax_choice_active and str(cmd.get("action",""))=="set_origincoin_tax") and str(cmd.get("action","")) in ["set_origincoin_tax","place","redevelop_housing_density","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest","farm_auto_harvest","demolish","haul_assemble","haul_cancel_assembly","haul_request","haul_cancel","raw_tank_transfer","raw_tank_withdraw","raw_tank_cancel","surface_bind","surface_clear","portable_relocate","portable_cancel","set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage"]:
+		if city_journal!=null and not (_journal_tax_choice_active and str(cmd.get("action",""))=="set_origincoin_tax") and str(cmd.get("action","")) in ["set_origincoin_tax","place","redevelop_housing_density","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest","farm_auto_harvest","demolish","haul_assemble","haul_cancel_assembly","haul_request","haul_cancel","raw_tank_transfer","raw_tank_withdraw","raw_tank_cancel","surface_bind","surface_clear","portable_relocate","portable_cancel","set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage","set_livestock_protect_staples"]:
 			var action:String=str(cmd.action)
 			var text:String=str(result.get("reason",""))
 			if action=="demolish":

@@ -5,8 +5,8 @@ extends "res://game/tests/verify_city_blueprint_planning.gd"
 const DensityPanel=preload("res://game/scripts/construction_panel.gd")
 const Money=preload("res://game/scripts/city_citizen_money.gd")
 const Upgrades=preload("res://game/scripts/city_construction_upgrades.gd")
-const OLD:="BLD-000952"
-const NEW:="BLD-000015"
+var OLD:="BLD-000952"
+var NEW:="BLD-000015"
 var s
 var w
 var day:=0
@@ -78,6 +78,16 @@ func _capacity_oracle()->void:
 	check(p.can_redevelopment_salvage("BUILD-00000001",{},"BUILD-00000002",3) and p.commit_redevelopment_salvage("BUILD-00000001",{},"BUILD-00000002",3),"Exact empty zero-percent salvage at cap boundary")
 
 func run()->void:
+	await _exercise()
+	if failures:quit(1);return
+	OLD="BLD-000957";NEW="BLD-001307"
+	day=0;old_id="";extra_id="";new_id=""
+	await _exercise()
+	print("CITY_DENSITY_REDEVELOPMENT_QA checks=",checks," failures=",failures)
+	quit(1 if failures else 0)
+
+func _exercise()->void:
+	var starting_checks:=checks
 	root.size=Vector2i(960,600)
 	w=FlatWorld.new();s=Session.new()
 	if not _need(w.configure_virtual(20261231) and s.configure(w),"Actual independent V2 city owner"):quit(1);return
@@ -85,7 +95,9 @@ func run()->void:
 	var center:Array=w.from_global_meters(750000,750000)
 	if not _need(s.found_camp(center[0],center[1]),"Actual 30 original citizens"):quit(1);return
 	var source:Dictionary=s.construction.definition(OLD);var target:Dictionary=s.construction.definition(NEW)
-	check(source.capacity==4 and target.capacity==8 and source.site_width_m==target.site_width_m and source.site_depth_m==target.site_depth_m,"Exact authored capacities and same reserved 12x10 envelope")
+	check(source.capacity==4 and target.capacity==8 and source.site_width_m==target.site_width_m and source.site_depth_m==target.site_depth_m and source.site_width_m==12.0 and source.site_depth_m==10.0,"Exact authored capacities and same reserved 12x10 envelope")
+	check(s.construction.density_redevelopment_target(OLD)==NEW and s.construction.density_redevelopment_target("BLD-000951").is_empty() and s.construction.density_redevelopment_target(NEW).is_empty(),"Only explicit authored source allowlist; no arbitrary equal-footprint house or reverse upgrade")
+	check(s.construction.tile_footprint(OLD,90)==Vector2i(10,12) and s.construction.tile_footprint(OLD,90)==s.construction.tile_footprint(NEW,90),"Real rotated 1m tile footprint remains identical")
 	if not _need(_supply(s.construction.definition("BLD-000003"),8,"early-homes") and _supply(source,1,"old-home") and s.production.credit_external("hazelnut",12000,"fixture:density:food") and s.production.credit_external("rainwater",12000,"fixture:density:drink"),"Explicit finite QA materials/rations; no production authority bypass for construction"):quit(1);return
 	var tents:Array=[]
 	for i in 7:
@@ -145,6 +157,10 @@ func run()->void:
 	if not _need(q.ok,"Fully eligible same-site quote: "+str(q.get("reason",""))):quit(1);return
 	check(q.candidate.tiles==s.construction.get_instance(old_id).tiles and q.candidate.orientation_deg==90 and q.candidate.status=="planned" and q.candidate.stage_index==0 and q.origincoin_price==Money.building_price(target),"Exact same oriented reserved footprint and full ordinary bill")
 	before=_full_state()
+	var malicious:Dictionary=q.duplicate(true)
+	malicious.candidate.definition_id="BLD-000951"
+	check(not s.construction._commit_density_redevelopment(malicious,s.money,int(q.origincoin_price),s.current_techs()).ok and _full_state()==before,"Owner commit independently rejects altered target ID")
+	check(not s.command({"api":1,"action":"redevelop_housing_density","instance_id":old_id,"token":q.token,"target_definition_id":"BLD-000951"},day).ok and _full_state()==before,"Public request cannot substitute a different target")
 	w.conditional=true
 	check(not _submit(q).ok and _full_state()==before,"Changed hazardous soil rejects stale confirmed token without demolition")
 	w.conditional=false
@@ -189,7 +205,7 @@ func run()->void:
 	check(panel._density_box.visible and not panel._density_review.disabled,"Real selected shelter exposes explicit density review")
 	before=_full_state()
 	panel._density_review.pressed.emit();await process_frame
-	check(not panel._density_ticket.is_empty() and panel._density_info.text.contains("Permanent removal") and panel._density_info.text.contains("OriginCoin") and panel._density_info.text.contains("No new beds") and _full_state()==before,"Review displays exact fee, no state mutation")
+	check(not panel._density_ticket.is_empty() and panel._density_info.text.contains("Permanent removal") and panel._density_info.text.contains(source.name) and panel._density_info.text.contains(target.name) and panel._density_info.text.contains("OriginCoin") and panel._density_info.text.contains("No new beds") and _full_state()==before,"Review displays exact fee, no state mutation")
 	# Legitimate fixture stock acquisition changes the quoted bill availability.
 	check(s.production.credit_external("river_gravel",1,"fixture:density:stale"),"Explicit finite resource acquisition changes relevant stock")
 	before=_full_state()
@@ -236,6 +252,5 @@ func run()->void:
 	if not _need(_wait_complete(new_id,40),"Actual multi-stage construction completes new residence"):print(s.construction.get_instance(new_id));quit(1);return
 	check(_housing()==old_housing+4 and s.living_population()==30 and s.production.audit().valid and s.money.audit().valid,"Only elapsed complete construction raises capacity by four and conserves all owners")
 	check(_recover_owners(),"Exact JSON owner restoration after actual new-house completion")
-	_capacity_oracle()
-	print("CITY_DENSITY_REDEVELOPMENT_QA checks=",checks," failures=",failures," day=",day," beds_before=",old_housing," beds_after=",_housing()," paid=",q.origincoin_price," refund=",JSON.stringify(q.demolition_quote.resources)," hash=",_full_state())
-	quit(1 if failures else 0)
+	if OLD=="BLD-000952":_capacity_oracle()
+	print("CITY_DENSITY_PAIR_RESULT pair_checks=",checks-starting_checks," failures=",failures," pair=",OLD,"->",NEW," day=",day," beds_before=",old_housing," beds_after=",_housing()," paid=",q.origincoin_price," refund=",JSON.stringify(q.demolition_quote.resources)," hash=",_full_state())

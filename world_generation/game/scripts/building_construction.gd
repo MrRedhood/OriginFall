@@ -13,8 +13,8 @@ const Tiles=preload("res://game/scripts/construction_tiles.gd")
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
 const CARDINAL_ORIENTATIONS := [0,90,180,270]
-const DENSITY_SOURCE:="BLD-000952" # authored 4-bed 12x10 shelter
-const DENSITY_TARGET:="BLD-000015" # authored 8-bed 12x10 house
+# Only individually reviewed, authored housing upgrades. No arbitrary ID morphs.
+const DENSITY_PAIRS:={"BLD-000952":"BLD-000015","BLD-000957":"BLD-001307"}
 const MAX_INSTANCES := 1024
 const SphereWorld=preload("res://planet_world.gd")
 const BasketStorage=preload("res://game/scripts/local_basket_storage.gd")
@@ -114,6 +114,12 @@ var _housing_mechanics:Dictionary={} # derived exact signatures, never persisted
 var _catalog: Dictionary = {}
 var _catalog_hash:="" # immutable copied catalog, derived lazily per configure
 var _records: Dictionary = {}
+# Optional compact player preference; named workforce owner remains the
+# only authority for willing worker allocation and actual shift receipts.
+const WORK_PRIORITY_POLICY:="named_work_priority_v1"
+const MAX_WORK_PRIORITIES:=128
+const PRIORITY_NORMAL:=1
+var _work_priorities:Dictionary={}
 var _portable_destinations:Dictionary={} # derived bounded occupied destination reservations
 var _basket_storage=BasketStorage.new()
 var _serial := 0
@@ -154,7 +160,7 @@ func configure(world, production, catalog:Dictionary, initial_day:int=0, crew_to
 	_named_workday=-1;_named_crew_caps={}
 	_world=world;_stock=production;_defs=validated;_catalog=catalog.duplicate(true);_catalog_hash=""
 	_build_housing_styles()
-	camp_center=[];_records={};_portable_destinations={};_basket_storage=BasketStorage.new();_occupied_cells.clear();_clear_nearest_cache();_occupation_rank=0;_serial=0;_recipe_serial=0;_pending={};_day=initial_day;_crew_total=crew_total;_world_seed=int(world.world_seed)
+	camp_center=[];_records={};_work_priorities.clear();_portable_destinations={};_basket_storage=BasketStorage.new();_occupied_cells.clear();_clear_nearest_cache();_occupation_rank=0;_serial=0;_recipe_serial=0;_pending={};_day=initial_day;_crew_total=crew_total;_world_seed=int(world.world_seed)
 	_calendar_enabled=false
 	_site_clearance_required=false
 	_site_clearance=Callable()
@@ -1049,6 +1055,45 @@ func transfer_project_worker(source_id:String,target_id:String,expected_day:int,
 	source.crew=from_count-1;target.crew=to_count+1
 	return _result(true,"Moved one requested position; citizens still select willing shifts.",{"source_id":source_id,"target_id":target_id,"source_workers":from_count-1,"target_workers":to_count+1})
 
+func work_priority(id:String)->int:return int(_work_priorities.get(id,PRIORITY_NORMAL))
+func has_work_priorities()->bool:return not _work_priorities.is_empty()
+
+func _work_priority_active(id:String)->bool:
+	if _records.has(id):return _project_crew_limit(_records[id])>0
+	if not id.begins_with("BUILDJOB-"):return false
+	var job:Dictionary=_stock.job(id)
+	return not job.is_empty() and job.get("status","") in ["running","blocked_output"] and _records.has(str(job.get("station_instance","")))
+
+func _prune_work_priorities()->void:
+	for id in _work_priorities.keys():
+		if not _work_priority_active(str(id)):_work_priorities.erase(id)
+
+func work_priority_quote(id:String)->Dictionary:
+	if pending_work() or _stock.is_tick_pending() or _named_workday>_day or int(_stock.clock)!=_calendar_offset+_day*24:
+		return _result(false,"Wait for the completed workday.")
+	if not _work_priority_active(id):return _result(false,"Select an active local construction or production project.")
+	if not _records.has(id):
+		var job_q:=recipe_crew_quote(id)
+		if not job_q.ok:return job_q
+	return _result(true,"",{"id":id,"day":_day,"priority":work_priority(id)})
+
+func set_work_priority(id:String,value:int,expected_day:int,expected_priority:int)->Dictionary:
+	var q:=work_priority_quote(id)
+	if not q.ok:return q
+	if expected_day!=_day or expected_priority!=int(q.priority) or value<0 or value>2:
+		return _result(false,"Project priority or completed day changed; review again.")
+	# Preflight a filtered copy so an invalid capacity change cannot alter
+	# even an expired override. A bounded preference map is not a labor plan.
+	var next:Dictionary={}
+	for key in _work_priorities:
+		if _work_priority_active(str(key)):next[key]=_work_priorities[key]
+	if value==PRIORITY_NORMAL:next.erase(id)
+	else:
+		if not next.has(id) and next.size()>=MAX_WORK_PRIORITIES:return _result(false,"Priority override limit reached.")
+		next[id]=value
+	_work_priorities=next
+	return _result(true,"Priority set to %s for the next willing workday. No citizen is forced."%["Low","Normal","High"][value],{"id":id,"priority":value})
+
 func _stage_receipt(id:String,idx:int)->String:return "build:"+id+":stage:"+str(idx)
 func _repair_receipt(id:String,serial:int)->String:return "build:"+id+":repair:"+str(serial)
 func _reserved(receipt:String,req:Dictionary,status:String)->bool:
@@ -1147,31 +1192,38 @@ func demolish(id:String,techs:Array)->Dictionary:
 	r.status="cancelled";r.blocker="demolished"
 	return _result(true,"",{"demolition":r.demolition.duplicate(true)})
 
-## Deliberately narrow paid density redevelopment. A static fully repaired
-## 4-bed desert shelter can be replaced only by an unlocked, ordinary
-## 8-bed mudbrick house in that identical 12x10 reserved tile footprint.
+## Paid density redevelopment is limited to explicitly reviewed authored
+## housing pairs in the identical reserved footprint, not arbitrary homes.
 ## Not a same-ID morph: old paid stages remain in demolition history and
 ## the new ID starts at zero progress after an explicit two-step review.
+func density_redevelopment_target(source_id:String)->String:
+	var target_id:String=DENSITY_PAIRS.get(source_id,"")
+	if not _defs.has(source_id) or not _defs.has(target_id):return ""
+	var source:Dictionary=_defs[source_id];var target:Dictionary=_defs[target_id]
+	if source.role!="shelter" or target.role!="shelter" or int(target.capacity)<=int(source.capacity) or ERA_ORDER.find(target.era)<=ERA_ORDER.find(source.era) or source.site_width_m!=target.site_width_m or source.site_depth_m!=target.site_depth_m or not _demolition_safe(source) or not _demolition_safe(target) or PortableCatalog.has(source_id) or PortableCatalog.has(target_id):return ""
+	return target_id
+
 func density_redevelopment_quote(id:String,day:int,techs:Array,era:String,living:int)->Dictionary:
 	if day!=_day or pending_work() or _stock.is_tick_pending() or not tile_placement_enabled() or camp_center.size()!=2 or living<1:return _result(false,"Wait for the completed independent city day and a living settlement.")
 	if not _valid_techs(techs) or era not in ERA_ORDER or _records.size()>=MAX_INSTANCES:return _result(false,"Building history capacity or invalid technology.")
 	var old:Dictionary=_records.get(id,{})
-	if old.get("definition_id")!=DENSITY_SOURCE or not _defs.has(DENSITY_TARGET):return _result(false,"Select the exact supported Desert Household Shelter.")
-	if not is_operational(id) or int(old.condition)!=MAX_CONDITION or not old.has("tiles") or old.has("material_plan") or old.has("portable_moves") or PortableCatalog.has(DENSITY_SOURCE) or PortableCatalog.has(DENSITY_TARGET):return _result(false,"The original shelter must be completed, fully repaired, static and standard-plan.")
-	var source:Dictionary=_record_definition(old);var target:Dictionary=placement_definition(DENSITY_TARGET)
-	if source.role!="shelter" or target.get("role")!="shelter" or int(source.capacity)!=4 or int(target.get("capacity",0))!=8 or not _demolition_safe(source) or not _demolition_safe(target):return _result(false,"Unsupported source or target housing mechanics.")
+	var target_id:=density_redevelopment_target(str(old.get("definition_id","")))
+	if target_id.is_empty():return _result(false,"Select a housing redevelopment supported by the exact authored allowlist.")
+	if not is_operational(id) or int(old.condition)!=MAX_CONDITION or not old.has("tiles") or old.has("material_plan") or old.has("portable_moves"):return _result(false,"The original shelter must be completed, fully repaired, static and standard-plan.")
+	var source:Dictionary=_record_definition(old);var target:Dictionary=placement_definition(target_id)
+	if source.role!="shelter" or target.get("role")!="shelter" or int(source.capacity)>=int(target.get("capacity",0)) or not _demolition_safe(source) or not _demolition_safe(target):return _result(false,"Unsupported source or target housing mechanics.")
 	if _world.distance_m(float(old.lat),float(old.lon),camp_center[0],camp_center[1])>2000.0:return _result(false,"Redevelopment is limited to homes within the settlement housing radius.")
 	# Exact same aggregate housing definition as survival; only this existing
 	# home is excluded. No invented individual tenancy or instant new beds.
 	var spare:=housing_capacity_in_radius(camp_center[0],camp_center[1],2000.0,living,id)
 	if spare<living:return _result(false,"Other operational homes provide %d of %d required beds. Build spare housing before demolition."%[spare,living])
-	var site:=_assess_excluding(DENSITY_TARGET,float(old.lat),float(old.lon),day,techs,era,int(old.orientation_deg),MaterialPlans.STANDARD,id)
+	var site:=_assess_excluding(target_id,float(old.lat),float(old.lon),day,techs,era,int(old.orientation_deg),MaterialPlans.STANDARD,id)
 	if not site.ok or site.result!="suitable":return _result(false,"The exact replacement site must currently be suitable and vegetation-clear.",{"assessment":site})
 	if site.get("tiles",{})!=old.tiles or absf(float(site.height_m)-float(old.height_m))>.05 or _world.distance_m(float(site.lat),float(site.lon),float(old.lat),float(old.lon))>.00001:return _result(false,"Replacement must keep the exact original foundation and tiles.")
 	var demolition:=demolition_quote(id,techs)
 	if not demolition.ok:return demolition
 	var new_id:="BUILD-%08d"%(_serial+1)
-	var candidate:=_planned_record(new_id,DENSITY_TARGET,float(old.lat),float(old.lon),day,techs,era,int(old.orientation_deg),MaterialPlans.STANDARD,0,0,site)
+	var candidate:=_planned_record(new_id,target_id,float(old.lat),float(old.lon),day,techs,era,int(old.orientation_deg),MaterialPlans.STANDARD,0,0,site)
 	if _records.has(new_id) or not _valid_record(candidate,day,_serial+1):return _result(false,"Replacement record would be invalid.")
 	if not _stock.can_redevelopment_salvage(id,demolition.resources,new_id,target.stages.size()):return _result(false,"Salvage stock or receipt capacity would be exceeded.")
 	var total:Dictionary={};var available:Dictionary={};var missing:Dictionary={};var hours:=0
@@ -1183,7 +1235,7 @@ func density_redevelopment_quote(id:String,day:int,techs:Array,era:String,living
 		available[res]=_stock.available(res)+int(demolition.resources.get(res,0))
 		if int(available[res])<int(total[res]):missing[res]=int(total[res])-int(available[res])
 	if not missing.is_empty():return _result(false,"Full construction bill must be available after salvage.",{"materials":total,"available_after_salvage":available,"missing":missing})
-	return _result(true,"",{"day":day,"source":old.duplicate(true),"candidate":candidate,"target_stages":target.stages.size(),"demolition_quote":demolition,"materials":total,"available_after_salvage":available,"hours":hours,"living":living,"other_operational_beds":spare,"target_capacity":8,"source_capacity":4,"receipt_capacity":_stock.receipt_capacity_remaining()})
+	return _result(true,"",{"day":day,"source":old.duplicate(true),"candidate":candidate,"target_stages":target.stages.size(),"demolition_quote":demolition,"materials":total,"available_after_salvage":available,"hours":hours,"living":living,"other_operational_beds":spare,"target_capacity":int(target.capacity),"source_capacity":int(source.capacity),"receipt_capacity":_stock.receipt_capacity_remaining()})
 
 ## Internal session-only synchronous commit of a freshly validated quote.
 ## The candidate is not indexed/published before its ordinary payment.
@@ -1191,7 +1243,7 @@ func density_redevelopment_quote(id:String,day:int,techs:Array,era:String,living
 func _commit_density_redevelopment(q:Dictionary,money,price:int,techs:Array)->Dictionary:
 	var old:Dictionary=q.source;var candidate:Dictionary=q.candidate
 	var old_id:=str(old.id);var new_id:=str(candidate.id);var demolition:Dictionary=q.demolition_quote
-	if _records.get(old_id,{})!=old or _records.has(new_id) or new_id!="BUILD-%08d"%(_serial+1) or not money.can_purchase_prospective(candidate,price,_day) or not _stock.can_redevelopment_salvage(old_id,demolition.resources,new_id,int(q.target_stages)):return _result(false,"Reviewed replacement changed; no construction or payment was made.")
+	if str(candidate.get("definition_id",""))!=density_redevelopment_target(str(old.get("definition_id",""))) or _records.get(old_id,{})!=old or _records.has(new_id) or new_id!="BUILD-%08d"%(_serial+1) or not money.can_purchase_prospective(candidate,price,_day) or not _stock.can_redevelopment_salvage(old_id,demolition.resources,new_id,int(q.target_stages)):return _result(false,"Reviewed replacement changed; no construction or payment was made.")
 	_records[new_id]=candidate
 	if not money.purchase(new_id,price,_day):
 		_records.erase(new_id)
@@ -1208,7 +1260,7 @@ func _commit_density_redevelopment(q:Dictionary,money,price:int,techs:Array)->Di
 	_unindex_occupation(old_id)
 	_records[old_id].status="cancelled";_records[old_id].blocker="demolished"
 	_serial+=1;_index_occupation(new_id)
-	return _result(true,"Old home removed with paid-material salvage; new 8-bed home planned, not yet habitable.",{"instance":get_instance(new_id),"previous_instance_id":old_id,"demolition":_records[old_id].demolition.duplicate(true),"origincoin_paid":price})
+	return _result(true,"Old home removed with paid-material salvage; new higher-capacity home planned, not yet habitable.",{"instance":get_instance(new_id),"previous_instance_id":old_id,"demolition":_records[old_id].demolition.duplicate(true),"origincoin_paid":price})
 
 func expected_demolition_external_ids()->Array:
 	var ids:Array=[]
@@ -1374,6 +1426,7 @@ func advance_budget(target_day:int,budget:int)->Dictionary:
 				_district_tick_target=-1
 				if not daily.ok:return _result(false,"district_day_failed")
 			_day=int(p.day);_pending={}
+			if not _work_priorities.is_empty():_prune_work_priorities()
 			work+=1
 	return _result(true,"",{"day":_day,"work":work,"pending":not _pending.is_empty() or _day<target_day})
 
@@ -1511,6 +1564,7 @@ func snapshot()->Dictionary:
 			result["schema_version"]=UPGRADE_SAVE_SCHEMA;result["upgrade_policy"]=Upgrades.POLICY;break
 	for r in _records.values():
 		if r.has("portable_moves"):result["portable_policy"]=Portable.Policy;break
+	if not _work_priorities.is_empty():result["work_priorities"]={"policy":WORK_PRIORITY_POLICY,"entries":_work_priorities.duplicate()}
 	return result
 
 func _expected_receipts(records:Dictionary)->Dictionary:
@@ -1813,10 +1867,23 @@ func restore(data:Dictionary)->bool:
 		var all_receipt_ids:Array=_stock.validation_reservation_ids() if _stock.has_method("validation_reservation_ids") else _stock.reservations_snapshot().keys()
 		for receipt in all_receipt_ids:
 			if str(receipt).begins_with("build:") and not expected.has(receipt):return false
+	var restored_priorities:Dictionary={}
+	if data.has("work_priorities"):
+		var saved_priority:Variant=data.work_priorities
+		if not saved_priority is Dictionary or saved_priority.size()!=2 or saved_priority.get("policy")!=WORK_PRIORITY_POLICY or not saved_priority.get("entries") is Dictionary or saved_priority.entries.is_empty() or saved_priority.entries.size()>MAX_WORK_PRIORITIES:return false
+		for id in saved_priority.entries:
+			if not id is String or not _whole(saved_priority.entries[id]) or int(saved_priority.entries[id]) not in [0,2]:return false
+			if not records.has(id):
+				if not id.begins_with("BUILDJOB-"):return false
+				var serial:String=id.substr(9)
+				if serial.length()!=8 or not serial.is_valid_int() or int(serial)<1 or int(serial)>int(data.recipe_serial) or id!="BUILDJOB-%08d"%int(serial):return false
+				var job:Dictionary=_stock.job(id)
+				if job.is_empty() or not records.has(str(job.station_instance)):return false
+			restored_priorities[id]=int(saved_priority.entries[id])
 	var basket=BasketStorage.new()
 	if not basket.restore(_stock,records,day,int(data.calendar_offset)):return false
 	_basket_storage=basket
-	_records=records;_portable_destinations=destinations;_occupied_cells.clear();_clear_nearest_cache();_occupation_rank=0;_path_layout_revision+=1
+	_records=records;_work_priorities=restored_priorities;_portable_destinations=destinations;_occupied_cells.clear();_clear_nearest_cache();_occupation_rank=0;_path_layout_revision+=1
 	_named_workday=-1;_named_crew_caps={}
 	for id in _records:_index_occupation(id)
 	_day=day;_serial=int(data.serial);_recipe_serial=int(data.recipe_serial);_calendar_enabled=bool(data.calendar_enabled);_calendar_offset=int(data.calendar_offset);_crew_total=int(data.crew_capacity);_pending=pending.duplicate(true)
@@ -2109,6 +2176,9 @@ func execute_command(cmd:Dictionary)->Dictionary:
 		"transfer_project_worker":
 			if cmd.size()!=7 or not cmd.get("source_id") is String or not cmd.get("target_id") is String or not _whole(cmd.get("day")) or not _whole(cmd.get("expected_source")) or not _whole(cmd.get("expected_target")):return _result(false,"invalid_command")
 			return transfer_project_worker(cmd.source_id,cmd.target_id,int(cmd.day),int(cmd.expected_source),int(cmd.expected_target))
+		"set_work_priority":
+			if cmd.size()!=6 or not cmd.get("work_id") is String or not _whole(cmd.get("priority")) or not _whole(cmd.get("day")) or not _whole(cmd.get("expected_priority")):return _result(false,"invalid_command")
+			return set_work_priority(cmd.work_id,int(cmd.priority),int(cmd.day),int(cmd.expected_priority))
 		"cancel":return cancel(str(cmd.get("instance_id","")))
 		"demolish":
 			if not cmd.get("instance_id") is String or not _valid_techs(cmd.get("techs")):return _result(false,"invalid_command")

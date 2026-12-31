@@ -98,16 +98,23 @@ func prepare_workday(day:int,survival,production,farms=null)->bool:
 	if pool.size()>MAX_DAILY_WORKERS:return false
 	var jobs:Dictionary={}
 	var builds:Array=_owner.list_instances();builds.sort_custom(func(a,b):return str(a.id)<str(b.id))
-	for r in builds:
-		if (r.status in ["planned","building","repairing"] or Portable.active(r)) and int(r.crew)>0:
-			var people:=_take(pool,"builder",int(r.crew))
-			jobs["builder:"+str(r.id)]={"role":"builder","station":str(r.id),"people":people,"before":_construction_before(r)}
 	var ids:Array=production.active_jobs();ids.sort()
-	for id in ids:
-		var j:Dictionary=production.job(id)
-		if int(j.workers)<=0:continue
-		var people:=_take(pool,"craftsman",int(j.workers))
-		jobs["craftsman:"+str(id)]={"role":"craftsman","station":str(id),"people":people,"before":_job_before(j)}
+	# With no overrides, retain the original builder-first stable ordering
+	# and single pass. Explicit overrides only reorder who gets first offer;
+	# willingness and all role/identity checks stay unchanged.
+	var prioritized:bool=_owner.has_work_priorities()
+	var tiers:Array=[2,1,0] if prioritized else [1]
+	for tier in tiers:
+		for r in builds:
+			if (r.status in ["planned","building","repairing"] or Portable.active(r)) and int(r.crew)>0 and (not prioritized or _owner.work_priority(str(r.id))==tier):
+				var people:=_take(pool,"builder",int(r.crew))
+				jobs["builder:"+str(r.id)]={"role":"builder","station":str(r.id),"people":people,"before":_construction_before(r)}
+		for id in ids:
+			if prioritized and _owner.work_priority(str(id))!=tier:continue
+			var j:Dictionary=production.job(id)
+			if int(j.workers)<=0:continue
+			var people:=_take(pool,"craftsman",int(j.workers))
+			jobs["craftsman:"+str(id)]={"role":"craftsman","station":str(id),"people":people,"before":_job_before(j)}
 	var farm_before:Dictionary={}
 	if farms!=null:
 		for id in farms.active.values():

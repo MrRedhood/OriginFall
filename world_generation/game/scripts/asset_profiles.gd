@@ -122,6 +122,22 @@ func definition(asset_id:String)->Dictionary:
 		group_id+="_"+str(int(number)/int(_index.get("shard_size",128)))
 	var row:Dictionary=_group(group_id).get(asset_id,{})
 	var result:=row.duplicate(true)
+	if not result.is_empty() and asset_id=="BLD-910009" and is_instance_valid(construction_catalog):
+		var dispensary:Dictionary=construction_catalog.definition(asset_id)
+		if dispensary.get("role")=="civic" and int(dispensary.get("capacity",0))==8:
+			result["profile_construction_scope"]="staged_construction"
+			result["use"]="Abstract supportive-care visits: up to four eligible citizens per operational day, one willing named care worker and one finite owned plantain leaf per visit. Modest wellbeing support only. No alchemy, spell production, diagnosis, treatment or magical effects are implemented."
+			result["find"]="Complete the original dedicated dispensary after Medieval Intermediate Medicine research, on its verified dry site."
+			result["acquire"]="Fund the exact original staged building and maintain it; staffing and owned supplies are required. The original dedicated exterior is preserved."
+			result["status"]="Actual limited supportive-care owner; alchemy and magic remain unimplemented."
+	if not result.is_empty() and asset_id==CivicVariants.BASE_MEETING and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled():
+		var meeting:Dictionary=construction_catalog.definition(asset_id)
+		if meeting.get("role")=="civic" and int(meeting.get("capacity",0))==20 and meeting.get("pack_file")=="Settlement_Infrastructure_004.glb":
+			result["profile_construction_scope"]="staged_construction"
+			result["use"]="Up to 20 voluntary local leisure visits per completed game day, subject to eligibility and the shared daily cap. Each visit provides modest wellbeing support. No governance, housing, research points or inventory production."
+			result["find"]="Drained, clear, sufficiently level ground within 160 m of the settlement camp, after Neolithic civic research."
+			result["acquire"]="Fund and complete the original three construction stages and maintain the shelter. Uses the original authored exterior."
+			result["status"]="Actual completed civic service with named citizen visits; verified original paid construction."
 	if not result.is_empty() and asset_id in Civic.IDS and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition"):
 		var civic:Dictionary=construction_catalog.definition(asset_id)
 		if civic.get("pack_file")==Civic.PACK:

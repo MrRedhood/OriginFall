@@ -24,11 +24,14 @@ func _reachable(row:Dictionary)->bool:
 	if _camp==null or _camp.point.size()!=2:return false
 	var dist:float=_world.distance_m(_camp.point[0],_camp.point[1],float(row.lat),float(row.lon))
 	return is_finite(dist) and dist<=REACH_M
+func _eligible_definition(id:String)->bool:
+	return Variants.is_leisure(id) and (id!=Variants.BASE_MEETING or _owner.tile_placement_enabled())
+
 func _sites(techs:Array,era:String)->Array:
 	var out:Array=[]
 	for b in _owner.list_instances():
 		var id:=str(b.definition_id);var gate:=Variants.gate(id)
-		if not Variants.is_leisure(id) or not _owner.is_operational(str(b.id)) or not _reachable(b):continue
+		if not _eligible_definition(id) or not _owner.is_operational(str(b.id)) or not _reachable(b):continue
 		var d:Dictionary=_owner.definition(id)
 		if d.is_empty() or (not gate.is_empty() and "research."+gate not in techs) or not _stock.catalog.era_allows(era,str(d.era)):continue
 		out.append({"station":str(b.id),"definition_id":id,"capacity":int(d.capacity),"relief":Variants.leisure_relief(id)})
@@ -76,14 +79,14 @@ func restore(raw:Variant,completed_day:int,survival)->bool:
 	if raw.get("schema")!=SCHEMA or not _whole(raw.get("last_day"),maxi(0,completed_day-1),completed_day) or not _whole(raw.get("start_day"),0,int(raw.last_day)):return false
 	var day:=int(raw.last_day)
 	if not (survival.synchronized(day) or (day>0 and day==completed_day and survival.synchronized(day-1))):return false
-	if not raw.get("visits") is Array or raw.visits.size()>MAX_VISITS or not raw.get("totals") is Dictionary or raw.totals.size()>Variants.LEISURE_IDS.size()+Variants.PUBLIC_LEISURE_IDS.size():return false
+	if not raw.get("visits") is Array or raw.visits.size()>MAX_VISITS or not raw.get("totals") is Dictionary or raw.totals.size()>Variants.LEISURE_IDS.size()+Variants.PUBLIC_LEISURE_IDS.size()+(1 if _owner.tile_placement_enabled() else 0):return false
 	if day==int(raw.start_day) and (not raw.visits.is_empty() or not raw.totals.is_empty()):return false
 	var people:Dictionary={}
 	for p in survival.all_residents():people[str(p.entity_id)]=p
 	var seen:Dictionary={};var counts:Dictionary={};var by_type:Dictionary={}
 	for r in raw.visits:
 		if not r is Dictionary or r.size()!=4 or not r.get("entity_id") is String or not r.get("name") is String or not r.get("definition_id") is String or not r.get("station") is String:return false
-		if seen.has(r.entity_id) or not people.has(r.entity_id) or not Variants.is_leisure(r.definition_id):return false
+		if seen.has(r.entity_id) or not people.has(r.entity_id) or not _eligible_definition(r.definition_id):return false
 		var p:Dictionary=people[r.entity_id];var b:Dictionary=_owner.get_instance(r.station);var d:Dictionary=_owner.definition(r.definition_id)
 		if str(p.display_name)!=r.name or int(p.joined_day)>=day or day-int(p.birth_day)<5*365 or (int(p.death_day)>=0 and int(p.death_day)<day):return false
 		if b.is_empty() or str(b.definition_id)!=r.definition_id or d.is_empty() or int(b.created_day)>=day or int(b.stage_index)!=d.stages.size() or not _reachable(b) or _roll(day,r.entity_id,r.station)<250:return false
@@ -92,7 +95,7 @@ func restore(raw:Variant,completed_day:int,survival)->bool:
 		if int(counts[r.station])>int(d.capacity):return false
 	var sum:=0
 	for id in raw.totals:
-		if not id is String or not Variants.is_leisure(id) or not _whole(raw.totals[id],maxi(1,int(by_type.get(id,0))),MAX_VISITS*(day-int(raw.start_day))):return false
+		if not id is String or not _eligible_definition(id) or not _whole(raw.totals[id],maxi(1,int(by_type.get(id,0))),MAX_VISITS*(day-int(raw.start_day))):return false
 		sum+=int(raw.totals[id])
 	if sum>MAX_VISITS*(day-int(raw.start_day)):return false
 	for id in by_type:

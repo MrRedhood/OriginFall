@@ -16,6 +16,11 @@ var _inventory:Dictionary={}
 var _external:Dictionary={}
 var _reservations:Dictionary={}
 var _jobs:Dictionary={}
+# Derived bounded workshop index: only stable IDs, never copied row state.
+# Jobs are append-only, so accepted starts update it; validated load rebuilds
+# it once. Exact historical jobs remain in the authoritative map unchanged.
+var _workshop_recent_ids:Array[String]=[]
+var _workshop_job_count:=0
 var _active:Array[String]=[]
 var _station_locks:Dictionary={}
 var _pending_ids:Array[String]=[]
@@ -303,6 +308,7 @@ func start(recipe_id:String,job_id:String,workstation:String,techs:Array,workers
 	var receipt_id:="production:"+job_id
 	if not _reserve(r.inputs,receipt_id):return false
 	_jobs[job_id]={"id":job_id,"recipe_id":recipe_id,"station_type":workstation,"station_instance":instance,"workers":workers,"status":"running","elapsed_hours":0,"labor_done":0,"reservation_id":receipt_id,"started_at":clock,"completed_at":-1,"era":era,"technology":r.tech}
+	_index_workshop_job(job_id)
 	_active.insert(_active.bsearch(job_id),job_id);_station_locks[instance]=job_id
 	return true
 
@@ -481,8 +487,10 @@ func restore(s:Dictionary)->bool:
 	for id in _reservations:
 		_reservations[id].hour=int(_reservations[id].hour)
 		_reservations[id].requirements=_normalized(_reservations[id].requirements)
+	_workshop_recent_ids.clear();_workshop_job_count=0
 	for id in _jobs:
 		for k in ["workers","elapsed_hours","labor_done","started_at","completed_at"]:_jobs[id][k]=int(_jobs[id][k])
+		_index_workshop_job(str(id))
 	_active=active;_station_locks=locks;clock=int(s.clock);_pending=bool(s.pending);_pending_ids.assign(pending_list);_cursor=int(s.cursor)
 	_named_workday=-1;_named_worker_caps={}
 	_economy_revision+=1
@@ -511,22 +519,21 @@ func _workshop_job_row(id:String)->Dictionary:
 	var j:Dictionary=_jobs[id]
 	return {"id":id,"recipe_id":str(j.recipe_id),"status":str(j.status),"elapsed_hours":int(j.elapsed_hours),"labor_done":int(j.labor_done),"workers":int(j.workers)}
 
+func _index_workshop_job(id:String)->void:
+	if not id.begins_with("BUILDJOB-"):return
+	_workshop_job_count+=1
+	if _workshop_recent_ids.size()==VIEW_MAX_JOBS:
+		if id<_workshop_recent_ids[0]:return
+		_workshop_recent_ids.pop_front()
+	_workshop_recent_ids.insert(_workshop_recent_ids.bsearch(id),id)
+
 func workshop_jobs_view(limit:int=VIEW_MAX_JOBS)->Dictionary:
 	if not catalog.valid or limit<0 or limit>VIEW_MAX_JOBS:return {"ok":false}
-	var keys:Array[String]=[]
-	var matches:=0
-	for id in _jobs:
-		if not str(id).begins_with("BUILDJOB-"):continue
-		matches+=1
-		if limit==0:continue
-		# Keep at most 24 sorted IDs, then reverse for the historical UI order.
-		if keys.size()==limit and str(id)<keys[0]:continue
-		if keys.size()==limit:keys.pop_front()
-		keys.insert(keys.bsearch(str(id)),str(id))
-	keys.reverse()
 	var rows:Array[Dictionary]=[]
-	for id in keys:rows.append(_workshop_job_row(id))
-	return {"ok":true,"version":VIEW_VERSION,"rows":rows,"matches":matches}
+	# Fresh live fields, newest lexical IDs first; no historical scan.
+	for i in mini(limit,_workshop_recent_ids.size()):
+		rows.append(_workshop_job_row(_workshop_recent_ids[_workshop_recent_ids.size()-1-i]))
+	return {"ok":true,"version":VIEW_VERSION,"rows":rows,"matches":_workshop_job_count}
 
 func workshop_job_view(id:String)->Dictionary:
 	if not catalog.valid or not id.begins_with("BUILDJOB-") or not _jobs.has(id):return {"ok":false}
@@ -537,6 +544,26 @@ func workshop_job_view(id:String)->Dictionary:
 ## private escrow ledger needs to be resident in the secondary validator.
 func validation_job_ids()->Array:
 	return _jobs.keys()
+
+# Internal owner-proof queries. These inspect authority in place, never
+# copy every unrelated historical row or expose mutable ledger references.
+func validation_job_ids_matching(prefix:String,station_type:String,recipe_id:String)->Array[String]:
+	var ids:Array[String]=[]
+	for id:String in _jobs:
+		var row:Dictionary=_jobs[id]
+		if id.begins_with(prefix) and row.station_type==station_type and row.recipe_id==recipe_id:ids.append(id)
+	return ids
+
+func validation_external_ids_matching(prefix:String)->Array[String]:
+	var ids:Array[String]=[]
+	for id:String in _external:
+		if id.begins_with(prefix):ids.append(id)
+	return ids
+
+func validation_external_matches(id:String,resource:String,quantity:Variant,hour:Variant)->bool:
+	if not _external.has(id):return false
+	var row:Dictionary=_external[id]
+	return row.resource==resource and row.quantity==quantity and row.hour==hour
 
 func validation_job(id:String)->Dictionary:
 	if not _jobs.has(id):return {}

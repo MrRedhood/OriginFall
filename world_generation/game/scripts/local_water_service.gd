@@ -411,10 +411,11 @@ func _felt_proof(raw:Dictionary)->Variant:
 		var j:Dictionary=production.validation_job(id)
 		if j.is_empty() or j.get("recipe_id")!=FELT_RECIPE or j.get("station_type")!=FELT_TYPE or j.get("station_instance")!=r.station or int(j.started_at)!=int(r.day)*24:return null
 		proof[id]=r.station
-	for id in production.validation_job_ids():
-		var j:Dictionary=production.validation_job(str(id))
-		if j.is_empty():return null
-		if str(id).begins_with("BUILDJOB-") and j.get("station_type")==FELT_TYPE and j.get("recipe_id")==FELT_RECIPE and not proof.has(id):return null
+	# Exact matching job identities only; every restored job was already
+	# independently validated by Production.restore(). The owner still
+	# rejects every matching job whose service proof is missing.
+	for id in production.validation_job_ids_matching("BUILDJOB-",FELT_TYPE,FELT_RECIPE):
+		if not proof.has(id):return null
 	return proof
 
 func prepare_restore(raw:Dictionary)->bool:
@@ -497,7 +498,6 @@ func restore(s:Dictionary)->bool:
 		var r=s.stations[id];var facility:=_complete_type(str(id),FELT_TYPE)
 		if not r is Dictionary or r.get("instance_id")!=id or facility.is_empty() or not _validate_coords(r,facility):return false
 		if not _whole(r.get("remaining"),0,STATION_CAPACITY) or not _whole(r.get("delivered"),0,MAX_DELIVERIES*MAX_TRANSFER) or not _whole(r.get("spent"),0,MAX_SERVICE_JOBS*FELT_WATER) or int(r.delivered)-int(r.spent)!=int(r.remaining):return false
-	var external:Dictionary=production.snapshot().external
 	var seen:Dictionary={};var held_seen:Dictionary={};var previous_day:=-1
 	for n in range(1,int(s.collection_serial)+1):
 		var id:="manual:"+str(n);var r=s.collections[id]
@@ -515,13 +515,13 @@ func restore(s:Dictionary)->bool:
 			var held:Dictionary=production.reservation(r.held_receipt)
 			if held.get("status") not in ["reserved","released"] or held.get("requirements")!={RESOURCE:int(r.units)} or int(held.get("hour",-1))!=int(r.production_hour):return false
 			held_seen[r.held_receipt]=true
-		if not external.has(r.receipt_id):return false
-		var ext:Dictionary=external[r.receipt_id]
-		if ext.resource!=RESOURCE or ext.quantity!=r.units or ext.hour!=r.production_hour:return false
+		if not production.validation_external_matches(r.receipt_id,RESOURCE,r.units,r.production_hour):return false
 		seen[r.receipt_id]=true;basin_collect[r.instance_id]=int(basin_collect.get(r.instance_id,0))+int(r.units)
 		if int(r.day)==int(s.basins[r.instance_id].last_day):last_collect[r.instance_id]=int(last_collect.get(r.instance_id,0))+int(r.units)
-	for id in external:
-		if str(id).begins_with("utility:rain:") and not seen.has(id):return false
+	# Include every rain namespace, not just this world's seed. An unrelated
+	# or forged rain credit remains an orphan and still rejects the restore.
+	for id in production.validation_external_ids_matching("utility:rain:"):
+		if not seen.has(id):return false
 	var active:=0;previous_day=-1
 	for n in range(1,int(s.delivery_serial)+1):
 		var id:="HAUL-%08d"%n;var r=s.deliveries[id]

@@ -157,6 +157,7 @@ func run():
 	check(not session.command_haul(raw,source_site.lat,source_site.lon,_day()).ok,"Ordinary session rejects fractional retained floor")
 	check(session.snapshot(ecology)==preserved,"Rejected commands leave actual stocks, jobs and currency unchanged")
 	raw.action="haul_request_quote";raw.erase("serial");raw.erase("retain_units")
+	check(not session.command_haul({"api":1,"action":"haul_replenish_set","source":source_id,"destination":target_id,"resource":"oak_branch","target":24,"retain":0},source_site.lat,source_site.lon,_day()).ok,"Ordinary public session rejects automatic regional fee authorization")
 	var q:Dictionary=session.haul_quote(raw,source_site.lat,source_site.lon,_day())
 	if not _require(q.ok and q.has("regional") and q.regional.fee_amount==2,"Actual regional command quote "+str(q)):quit(1);return
 	raw.action="haul_request";raw.serial=1

@@ -152,6 +152,16 @@ func birth_report(id:String)->Dictionary:
 	if p.is_empty() or p.opening_resident:return {}
 	return {"key":"birth:"+id,"day":int(p.birth_day),"kind":"event","entity_id":id,"name":p.display_name,"mother_id":p.mother_id,"father_id":p.father_id,"text":"%s was born to %s and %s."%[p.display_name,people[p.mother_id].display_name,people[p.father_id].display_name]}
 
+# One bounded projection per conception scan, rather than rescanning every
+# lifetime identity for each eligible adult pair. Only existing births matter,
+# including a baby just born earlier in the same completed day.
+func recent_parent_index(day:int)->Dictionary:
+	var recent:Dictionary={}
+	for p in people.values():
+		if not p.opening_resident and day-int(p.birth_day)<365:
+			recent[str(p.mother_id)]=true;recent[str(p.father_id)]=true
+	return recent
+
 func advance_day(day:int,states:Dictionary,stock_food:int,stock_water:int,housing_capacity:int)->Array[Dictionary]:
 	var births:Array[Dictionary]=[]
 	var living:=0
@@ -217,17 +227,17 @@ func advance_day(day:int,states:Dictionary,stock_food:int,stock_water:int,housin
 	# world. Food/water reserves and actual shelter capacity govern each new
 	# voluntary pregnancy independently; no resource credit or forced pairing.
 	var conception_keys:=pairs.keys();conception_keys.sort()
+	var recent_parents:Dictionary={}
+	var indexed_recent:=false
 	for mother in conception_keys:
 		var pair:Dictionary=pairs[mother];var father:String=str(pair.father_id)
 		if gestations.has(mother) or int(pair.bond_months)<MIN_BOND_MONTHS or int(pair.last_contact_day)!=day:continue
 		if not _eligible(mother,states,day) or not _eligible(father,states,day) or not wants_child(mother,day) or not wants_child(father,day):continue
 		if _close_kin(mother,father):continue
 		# Minimum recovery time between births for both parents.
-		var recent:=false
-		for p in people.values():
-			if not p.opening_resident and (p.mother_id==mother or p.father_id==father) and day-int(p.birth_day)<365:
-				recent=true;break
-		if recent:continue
+		if not indexed_recent:
+			recent_parents=recent_parent_index(day);indexed_recent=true
+		if recent_parents.has(mother) or recent_parents.has(father):continue
 		var anticipated:=living+gestations.size()+1
 		if anticipated>MAX_LIVING or people.size()+gestations.size()>=MAX_LIFETIME or housing_capacity<anticipated or stock_food<anticipated*DESIRED_FOOD_DAYS or stock_water<anticipated*DESIRED_FOOD_DAYS:continue
 		gestations[mother]={"father_id":father,"conception_day":day,"due_day":day+GESTATION_DAYS,"mother_willing":true,"father_willing":true}

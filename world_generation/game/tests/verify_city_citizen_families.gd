@@ -28,7 +28,41 @@ func step(a:Dictionary,day:int)->Dictionary:
 	if not r.ok:check(false,"Daily citizen boundary "+str(day))
 	return r
 
+# Synthetic lookup stress only, no fabricated simulation population or save.
+# Compare original scan semantics including exact one-year and opening rules.
+func benchmark_recent_parents()->void:
+	var registry:=Families.new(761,null)
+	var day:=20000
+	for i in range(Families.MAX_LIFETIME-2):
+		registry.people["fixture-%d"%i]={"opening_resident":i<30,"mother_id":"mother-%d"%(i%128),"father_id":"father-%d"%(i%128),"birth_day":day-(i*137)%4000}
+	var pairs_to_check:Array=[]
+	for i in 128:pairs_to_check.append(["mother-%d"%i,"father-%d"%i])
+	# Include parents exactly 365 days after birth, absent IDs, and opening
+	# identities: they must not falsely block a subsequent pregnancy.
+	registry.people["fixture-boundary"]={"opening_resident":false,"mother_id":"boundary-m","father_id":"boundary-f","birth_day":day-365}
+	registry.people["fixture-opening"]={"opening_resident":true,"mother_id":"opening-m","father_id":"opening-f","birth_day":day}
+	pairs_to_check.append_array([["boundary-m","boundary-f"],["opening-m","opening-f"],["missing-m","missing-f"]])
+	var slow_times:Array[int]=[];var fast_times:Array[int]=[]
+	var same:=true;var digest:=""
+	for repeat in 10:
+		var start:=Time.get_ticks_usec();var prior:Array[bool]=[]
+		for pair in pairs_to_check:
+			var blocked:=false
+			for p in registry.people.values():
+				if not p.opening_resident and (p.mother_id==pair[0] or p.father_id==pair[1]) and day-int(p.birth_day)<365:blocked=true;break
+			prior.append(blocked)
+		slow_times.append(Time.get_ticks_usec()-start)
+		start=Time.get_ticks_usec();var recent:=registry.recent_parent_index(day);var next:Array[bool]=[]
+		for pair in pairs_to_check:next.append(recent.has(pair[0]) or recent.has(pair[1]))
+		fast_times.append(Time.get_ticks_usec()-start)
+		same=same and prior==next;digest=JSON.stringify(next).sha256_text()
+	check(same,"Exact original recent-parent decisions for bounded large lifetime lookup")
+	check(not registry.recent_parent_index(day).has("boundary-m") and not registry.recent_parent_index(day).has("opening-m"),"Opening and exact 365-day cases do not falsely block")
+	slow_times.sort();fast_times.sort()
+	print("FAMILY_RECENT_PARENT_BENCH synthetic_identities=",registry.people.size()," pairs=",pairs_to_check.size()," old_median_us=",slow_times[5]," index_median_us=",fast_times[5]," digest=",digest)
+
 func run()->void:
+	benchmark_recent_parents()
 	def_data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"));catalog=Catalog.new()
 	check(catalog.valid,"Actual stock catalog")
 	var a:=fixture(true)

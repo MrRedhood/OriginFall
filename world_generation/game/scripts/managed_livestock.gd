@@ -12,6 +12,7 @@ const ANIMALS_PER_KEEPER:=20
 const MAX_DAY:=40000000
 const WATER_IDS:=["river_freshwater","lake_freshwater","stream_freshwater","rainwater","spring_water","well_water","potable_water","desalinated_water"]
 const PLANT_FEED:=["duckweed_biomass","azolla_fern_feed_meal","barley","oats","maize","bread_wheat","millet","carrot"]
+const DEDICATED_FODDER:=["duckweed_biomass","azolla_fern_feed_meal"]
 const MEAT_FEED:=["rabbit_meat","deer_meat","chicken_meat","duck_meat","catfish","freshwater_salmon"]
 const EGGS:={"chicken":"chicken_egg","duck":"duck_egg","turkey":"domestic_turkey_eggs","goose":"domestic_goose_eggs","quail":"domestic_quail_eggs","guinea_fowl":"guinea_fowl_eggs","pigeon":"domestic_pigeon_eggs","muscovy_duck":"muscovy_duck_eggs","ostrich":"ostrich_egg","emu":"emu_egg"}
 const MILK:={"cattle":"cow_milk","sheep":"sheep_milk","goat":"goat_milk","water_buffalo":"water_buffalo_milk","donkey":"domestic_donkey_milk"}
@@ -116,6 +117,21 @@ func set_welfare_triage(record:Dictionary,value:Variant)->bool:
 # No clinical diagnosis or real-world treatment claims.
 static func _triage_score(a:Dictionary)->int:
 	return 2*(1000-int(a.health))+int(a.hunger)+int(a.thirst)+(250 if a.life_stage=="juvenile" else 0)+(250 if not a.lifecycle.gestation.is_empty() or not a.lifecycle.pending_birth.is_empty() else 0)
+
+# Preserve edible staple crops by opting out of the existing plant-feed
+# fallback. Grazing remains local, and meat-dependent diets stay unchanged.
+func protect_staples(pen:String)->bool:
+	return bool(pens[pen].get("protect_staples",false)) if pens.has(pen) else false
+
+func set_protect_staples(record:Dictionary,value:Variant)->bool:
+	if not _valid_record(record) or record.get("status")!="complete" or not _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000) or not value is bool:return false
+	var pen:String=record.id
+	if not pens.has(pen):return false
+	var p:Dictionary=pens[pen]
+	if p.definition_id!=record.definition_id or int(p.w)!=int(record.plot_width) or int(p.d)!=int(record.plot_depth):return false
+	if value:p.protect_staples=true
+	else:p.erase("protect_staples")
+	return true
 
 func can_assign(record:Dictionary,species:String,receipt:String,quantity:int=1)->bool:
 	if not _valid_record(record) or record.get("status")!="complete" or not _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000) or history.size()>=MAX_HISTORY or receipt.is_empty() or assignments.has(receipt) or quantity<1 or not Plots.supports_species(record.definition_id,species):return false
@@ -357,6 +373,7 @@ func prepare(day:int,life,owner,stock,workers:Array,era:String)->bool:
 		p.forage=forage_before+grown
 		var inputs:Dictionary={};var outputs:Dictionary={}
 		var candidate_outputs:Dictionary={}
+		var plant_feed:Array=DEDICATED_FODDER if protect_staples(id) else PLANT_FEED
 		for j in ids.size():
 			var a:Dictionary=life.entities[ids[j]]
 			var profile:Dictionary=life.profiles[a.species_id]
@@ -367,7 +384,7 @@ func prepare(day:int,life,owner,stock,workers:Array,era:String)->bool:
 			p.forage-=grazed
 			var food:=grazed;var water:=0
 			if j<served:
-				var feed_ids:Array=MEAT_FEED if profile.diet in ["predator","scavenger"] else PLANT_FEED
+				var feed_ids:Array=MEAT_FEED if profile.diet in ["predator","scavenger"] else plant_feed
 				food+=_allocate(stock,feed_ids,food_need-food,inputs,allocated,era)
 				water=_allocate(stock,WATER_IDS,water_need,inputs,allocated,era)
 				var last:Dictionary=previous.get(a.id,{})
@@ -422,7 +439,7 @@ func view(record:Dictionary,life)->Dictionary:
 	var physical_capacity:=int(record.plot_width)*int(record.plot_depth)/20
 	var initialized:=pens.has(id)
 	var target:=breeding_target(id) if initialized else physical_capacity
-	return {"animals":count(id),"capacity":physical_capacity,"species":species,"forage":int(p.get("forage",0)),"forage_capacity":int(record.plot_width)*int(record.plot_depth)/2,"food":food,"food_need":food_need,"water":water,"water_need":water_need,"food_left":food_left,"water_left":water_left,"keepers":p.get("keepers",[]).size(),"outputs":p.get("outputs",{}).duplicate(),"day":last_day,"history_limit":history.size()>=MAX_HISTORY,"blocked":last_error,"adults":adults,"juveniles":juveniles,"pregnancies":pregnancies,"hungry":hungry,"thirsty":thirsty,"weak":weak,"breeding_target":target,"breeding_target_reached":count(id)>=target,"supply_priority":supply_priority(id),"welfare_triage":welfare_triage(id),"policy_editable":initialized and record.get("status")=="complete" and _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000)}
+	return {"animals":count(id),"capacity":physical_capacity,"species":species,"forage":int(p.get("forage",0)),"forage_capacity":int(record.plot_width)*int(record.plot_depth)/2,"food":food,"food_need":food_need,"water":water,"water_need":water_need,"food_left":food_left,"water_left":water_left,"keepers":p.get("keepers",[]).size(),"outputs":p.get("outputs",{}).duplicate(),"day":last_day,"history_limit":history.size()>=MAX_HISTORY,"blocked":last_error,"adults":adults,"juveniles":juveniles,"pregnancies":pregnancies,"hungry":hungry,"thirsty":thirsty,"weak":weak,"breeding_target":target,"breeding_target_reached":count(id)>=target,"supply_priority":supply_priority(id),"welfare_triage":welfare_triage(id),"protect_staples":protect_staples(id),"last_supply":history.get(_key(id,last_day),{}).get("inputs",{}).duplicate(),"policy_editable":initialized and record.get("status")=="complete" and _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000)}
 
 func snapshot()->Dictionary:
 	if pens.is_empty():return {}
@@ -447,11 +464,12 @@ func restore(raw:Variant,receipts:Dictionary,actors:Dictionary,cold,day:int)->bo
 	var seen_keepers:Dictionary={}
 	for id in raw.pens:
 		var p:Variant=raw.pens[id]
-		if not id is String or id.is_empty() or id.length()>90 or ":" in id or not p is Dictionary or p.size()!=8+int(p.has("breed_target"))+int(p.has("supply_priority"))+int(p.has("welfare_triage")) or p.get("definition_id") not in Plots.LIVESTOCK_IDS or not Plots.valid_size(p.get("w"),p.get("d"),p.definition_id) or not _whole(p.get("forage"),0,_forage_capacity(p)) or not p.get("ready") is bool or not p.get("keepers") is Array or p.keepers.size()>MAX_KEEPERS or not p.get("rations") is Dictionary or p.rations.size()>_capacity(p) or not _units(p.get("outputs"),_plot_outputs(p.definition_id),_capacity(p)):return false
+		if not id is String or id.is_empty() or id.length()>90 or ":" in id or not p is Dictionary or p.size()!=8+int(p.has("breed_target"))+int(p.has("supply_priority"))+int(p.has("welfare_triage"))+int(p.has("protect_staples")) or p.get("definition_id") not in Plots.LIVESTOCK_IDS or not Plots.valid_size(p.get("w"),p.get("d"),p.definition_id) or not _whole(p.get("forage"),0,_forage_capacity(p)) or not p.get("ready") is bool or not p.get("keepers") is Array or p.keepers.size()>MAX_KEEPERS or not p.get("rations") is Dictionary or p.rations.size()>_capacity(p) or not _units(p.get("outputs"),_plot_outputs(p.definition_id),_capacity(p)):return false
 		# Explicit default is noncanonical; absent means the exact old default.
 		if p.has("breed_target") and not _whole(p.breed_target,0,_capacity(p)-1):return false
 		if p.has("supply_priority") and (not _whole(p.supply_priority,0,2) or int(p.supply_priority)==1):return false
 		if p.has("welfare_triage") and (not p.welfare_triage is bool or not p.welfare_triage):return false
+		if p.has("protect_staples") and (not p.protect_staples is bool or not p.protect_staples):return false
 		pen_index[id]=0
 		var seen:Dictionary={}
 		for keeper in p.keepers:

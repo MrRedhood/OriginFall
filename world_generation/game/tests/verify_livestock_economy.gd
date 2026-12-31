@@ -158,6 +158,12 @@ func _full_save_fixture(w,position:Dictionary,source:Dictionary)->void:
 		var bad:=triage_request.duplicate(true);bad.enabled=invalid_enabled
 		check(not session.command(bad,target).ok,"Reject malformed welfare policy "+str(invalid_enabled))
 	check(not session.command(triage_request,target+1).ok and e.state_hash()==before_policy_hash and p.snapshot()==before_policy_stock,"Welfare policy rejects wrong calendar without change")
+	var staples_request:={"api":1,"action":"set_livestock_protect_staples","instance_id":b.id,"enabled":false}
+	check(session.command(staples_request,target).ok and e.state_hash()==before_policy_hash,"Default staples policy is exact legacy no-op")
+	for invalid_enabled in [-1,0,1,"true",null]:
+		var bad:=staples_request.duplicate(true);bad.enabled=invalid_enabled
+		check(not session.command(bad,target).ok,"Reject malformed staple protection "+str(invalid_enabled))
+	check(not session.command(staples_request,target+1).ok and e.state_hash()==before_policy_hash and p.snapshot()==before_policy_stock,"Staple protection rejects wrong calendar without change")
 	# Real project pane, actual session owner, actual physical click. This
 	# is not a synthetic signal or a separate mock breeding authority.
 	root.size=Vector2i(640,320)
@@ -208,6 +214,18 @@ func _full_save_fixture(w,position:Dictionary,source:Dictionary)->void:
 	for n in range(4):await process_frame
 	check(panel.shown_state().ok and e.husbandry.welfare_triage(b.id) and panel._work_label.text.contains("Welfare-first: enabled"),"Actual mobile welfare policy updates real owner and display")
 	check(p.snapshot()==before_policy_stock and e.husbandry.count(b.id)==1,"Welfare changes no paid rations or population")
+	check(not panel._livestock_staples_enabled,"Actual Projects pane initializes staple policy")
+	panel._tab_scroll.ensure_control_visible(panel._livestock_staples)
+	for n in range(8):await process_frame
+	var staples_button:=panel._livestock_staples as Button
+	var staples_px:=Geometry.point(staples_button,staples_button.size*.5)
+	check(staples_button.size.y*Geometry.window_from_local(staples_button).y.length()>=47.5 and Rect2(Vector2.ZERO,Vector2(root.size)).has_point(staples_px),"Staple protection physical mobile touch target")
+	for pressed in [true,false]:
+		var event:=InputEventMouseButton.new();event.position=staples_px;event.global_position=staples_px;event.button_index=MOUSE_BUTTON_LEFT;event.pressed=pressed
+		root.push_input(event,false)
+	for n in range(4):await process_frame
+	check(panel.shown_state().ok and e.husbandry.protect_staples(b.id) and panel._work_label.text.contains("Staple protection: enabled") and panel._work_label.text.contains("Last paid supplies:"),"Real mobile policy and actual paid-supply view")
+	check(p.snapshot()==before_policy_stock and e.husbandry.count(b.id)==1,"Staple protection changes no previous paid rations or population")
 	panel.queue_free()
 	for n in range(2):await process_frame
 	var saved:Dictionary=session.snapshot(e)
@@ -224,7 +242,11 @@ func _full_save_fixture(w,position:Dictionary,source:Dictionary)->void:
 		check(restored.ecology.husbandry.breeding_target(b.id)==0 and restored.ecology.husbandry.pens[b.id].breed_target is int,"Full JSON save restores explicit integral breeding policy")
 		check(restored.ecology.husbandry.supply_priority(b.id)==2 and restored.ecology.husbandry.pens[b.id].supply_priority is int,"Full JSON save keeps exact integer supply priority")
 		check(restored.ecology.husbandry.welfare_triage(b.id),"Full save persists real welfare policy")
+		check(restored.ecology.husbandry.protect_staples(b.id),"Full save persists actual staple policy")
 		var restore_hash:String=restored.ecology.state_hash()
+		for invalid_enabled in [false,0,1,"true",null]:
+			var tampered_staples:Dictionary=_json(saved);tampered_staples.ecology.managed_livestock.pens[b.id].protect_staples=invalid_enabled
+			check(replacement.load_snapshot(tampered_staples).is_empty() and restored.ecology.state_hash()==restore_hash,"Reject invalid/noncanonical staple protection "+str(invalid_enabled))
 		for invalid_enabled in [false,0,1,"true",null]:
 			var tampered_triage:Dictionary=_json(saved);tampered_triage.ecology.managed_livestock.pens[b.id].welfare_triage=invalid_enabled
 			check(replacement.load_snapshot(tampered_triage).is_empty() and restored.ecology.state_hash()==restore_hash,"Reject invalid/noncanonical welfare save "+str(invalid_enabled))
@@ -284,6 +306,7 @@ func _full_save_fixture(w,position:Dictionary,source:Dictionary)->void:
 	if not restored.is_empty():
 		check(replacement.command(priority_request,target).ok,"Reset supply priority to canonical absent field")
 		check(replacement.command(triage_request,target).ok,"Reset welfare-first to canonical absent field")
+		check(replacement.command(staples_request,target).ok,"Reset staple protection to canonical absent field")
 		check(replacement.command(request,target).ok and restored.ecology.husbandry.snapshot()==default_husbandry and restored.ecology.state_hash()==before_policy_hash,"Reset to geometric target restores exact legacy ecology state hash")
 
 
@@ -364,6 +387,46 @@ func _triage_fixture(w,base:Dictionary,day:int)->void:
 		while int(fixture.life.tick)/Life.DAY_TICKS<day+1:fixture.life.advance_days(day+1,7 if fixture==replay else 128)
 	check(edited.life.state_hash()==replay.life.state_hash(),"Actual welfare ration consumption deterministic across step budgets and restored state")
 	check(int(edited.life.entities[urgent].thirst)<int(control.life.entities[urgent].thirst),"Actual allocated water reduces vulnerable animal thirst next day")
+
+# Identical actual six-pen branches, same available workers and finite
+# stored feed. Merely opting out of staple fallback preserves barley
+# without producing free rations when dedicated fodder runs low.
+func _staples_fixture(w,base:Dictionary,day:int)->void:
+	var normal:=_copy_state(w,base);var protected:=_copy_state(w,base)
+	for fixture in [normal,protected]:
+		check(fixture.stock.credit_external("duckweed_biomass",1,"fixture:staple-protection-fodder"),"Explicit finite fixture-owned dedicated fodder unit")
+	for id in protected.life.husbandry.pens.keys():
+		check(protected.life.husbandry.set_protect_staples(protected.owner.get_instance(id),true),"Enable protection for real completed managed pen")
+	var before_barley:int=protected.stock.available("barley")
+	for fixture in [normal,protected]:
+		check(_boundary(fixture,day,128),"Actual daily provisioning under plant-feed policy")
+		check(fixture.stock.available("duckweed_biomass")==0 and fixture.stock.audit().valid and fixture.life.husbandry.validate_owners(fixture.owner,fixture.life,fixture.stock.snapshot(),day),"Real dedicated fodder unit debited exactly once with owner checks")
+	check(normal.stock.available("barley")<before_barley and protected.stock.available("barley")==before_barley,"Protection keeps shared barley in actual settlement stock instead of consuming fallback")
+	var witness:=""
+	var normal_paid:=0;var protected_paid:=0
+	for pen in normal.life.husbandry.pens:
+		var normal_row:Dictionary=normal.life.husbandry.history.get(Managed._key(pen,day),{})
+		var protected_row:Dictionary=protected.life.husbandry.history.get(Managed._key(pen,day),{})
+		normal_paid+=int(normal_row.get("inputs",{}).get("barley",0))
+		protected_paid+=int(protected_row.get("inputs",{}).get("barley",0))
+		if not protected_row.is_empty():
+			var view:Dictionary=protected.life.husbandry.view(protected.owner.get_instance(pen),protected.life)
+			check(view.last_supply==protected_row.inputs and view.protect_staples,"Displayed paid supply breakdown matches authoritative history")
+		for id in normal.life.husbandry.pens[pen].rations:
+			var a:Dictionary=normal.life.husbandry.pens[pen].rations[id]
+			var b:Dictionary=protected.life.husbandry.pens[pen].rations[id]
+			if int(a.food_assigned)>int(b.food_assigned):witness=id
+	check(normal_paid==before_barley-normal.stock.available("barley") and protected_paid==0,"Actual stock savings agree with dated supply receipts")
+	check(not witness.is_empty() and normal.life.entities==protected.life.entities and normal.life.husbandry.assignments==protected.life.husbandry.assignments,"No free feed or identity changes; a real animal receives fewer feed units")
+	var replay:=_copy_state(w,protected)
+	for fixture in [normal,protected,replay]:
+		while int(fixture.life.tick)/Life.DAY_TICKS<day+1:fixture.life.advance_days(day+1,7 if fixture==replay else 128)
+	check(protected.life.state_hash()==replay.life.state_hash(),"Protected supply and ration consumption replay exactly across step budgets")
+	if not witness.is_empty():check(int(protected.life.entities[witness].hunger)>int(normal.life.entities[witness].hunger),"Lack of dedicated fodder raises actual hunger, not a free replacement")
+	var after:Dictionary=protected.life.husbandry.snapshot()
+	check(replay.life.husbandry.snapshot()==after,"Saved supply history and future protection unchanged after deterministic consumption")
+	if not witness.is_empty():
+		print("LIVESTOCK_STAPLE_PROTECTION_EVIDENCE ",JSON.stringify({"day":day,"pens":protected.life.husbandry.pens.size(),"barley_before":before_barley,"normal_barley":normal.stock.available("barley"),"protected_barley":protected.stock.available("barley"),"normal_paid":normal_paid,"protected_paid":protected_paid,"dedicated_fodder_units":1,"actor":witness,"normal_hunger":normal.life.entities[witness].hunger,"protected_hunger":protected.life.entities[witness].hunger,"state_sha256":protected.life.state_hash()}))
 
 func _ledger_limit_fixtures(w,base:Dictionary,day:int)->void:
 	var blocked:=_copy_state(w,base)
@@ -517,6 +580,7 @@ func run()->void:
 	check(e.husbandry.prepare(arrival,e,c,p,KEEPERS,"Neolithic") and e.husbandry.snapshot()==initial_state and p.available("river_freshwater")==initial_stock,"Same completed day is idempotent")
 	_priority_fixture(w,base,arrival+1)
 	_triage_fixture(w,base,arrival+1)
+	_staples_fixture(w,base,arrival+1)
 	var peer:=_copy_state(w,base)
 	var policy_branch:=_copy_state(w,base)
 	var poultry_pen:String=plots["PBL-000099"]

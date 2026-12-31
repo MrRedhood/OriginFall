@@ -20,6 +20,11 @@ var carrier_picker:OptionButton
 var lot_picker:OptionButton
 var destination_picker:OptionButton
 var reserve_picker:OptionButton
+var replenish_target_picker:OptionButton
+var replenish_picker:OptionButton
+var replenish_button:Button
+var remove_replenish_button:Button
+var replenish_details:Label
 var job_picker:OptionButton
 var assemble_button:Button
 var cancel_assembly_button:Button
@@ -42,6 +47,7 @@ var _haul:Dictionary={}
 var _endpoints:Dictionary={}
 var _carriers:Dictionary={}
 var _jobs:Dictionary={}
+var _rules:Dictionary={}
 var _assembly_quote:Dictionary={}
 var _request_quote:Dictionary={}
 var _source:=""
@@ -106,15 +112,25 @@ func _build()->void:
 	_label("3. Send an owned cargo lot",true)
 	lot_picker=_picker("HaulSourceLot","Source lot · whole reserved material")
 	destination_picker=_picker("HaulDestination","Receiving depot")
-	reserve_picker=_picker("HaulRetainUnits","Keep at source · this shipment only")
+	reserve_picker=_picker("HaulRetainUnits","Keep at source · selected request")
 	for amount in [0,1,5,10,20,25,50,75,100,150,200,250,320]:
 		reserve_picker.add_item("No reserve floor" if amount==0 else "%d unlocked units"%amount)
 		reserve_picker.set_item_metadata(reserve_picker.item_count-1,amount)
 	reserve_picker.select(0)
-	_label("Retains this resource at the sending depot, excluding committed cargo. Does not prevent later withdrawals or set a recurring route.")
+	_label("Excludes committed cargo. Manual shipments check once; enabled local routes reuse this floor. Does not prevent later withdrawals.")
 	route_details=_label("")
 	request_button=_button("HaulRequest","Reserve & request haul",_request)
-	_label("4. Cargo progress",true)
+	_label("4. Automatic local replenishment",true)
+	_label("Use the selected resource, source, destination and source floor. On later days the route sends whole lots up to this target only if an actual idle carrier is at source. It does not automatically return empty carriers or enable regional freight.")
+	replenish_target_picker=_picker("HaulReplenishTarget","Destination stock target")
+	for target in [1,5,10,12,20,24,30,40,50,75,100,150,200,250,320]:
+		replenish_target_picker.add_item("%d units"%target);replenish_target_picker.set_item_metadata(replenish_target_picker.item_count-1,target)
+	replenish_target_picker.select(4)
+	replenish_button=_button("HaulReplenishSet","Enable / update local route",_set_replenishment)
+	replenish_picker=_picker("HaulReplenishRules","Enabled routes")
+	replenish_details=_label("")
+	remove_replenish_button=_button("HaulReplenishRemove","Stop future automatic requests",_remove_replenishment)
+	_label("5. Cargo progress",true)
 	job_picker=_picker("HaulJobs","Active and recent jobs")
 	job_details=_label("")
 	progress=ProgressBar.new();progress.name="HaulProgress";progress.custom_minimum_size.y=24;progress.min_value=0;progress.max_value=100;progress.show_percentage=false;_content.add_child(progress)
@@ -126,11 +142,12 @@ func _build()->void:
 	destination_picker.item_selected.connect(func(_i):_review_request())
 	reserve_picker.item_selected.connect(func(_i):_review_request())
 	job_picker.item_selected.connect(func(_i):_review_job())
+	replenish_picker.item_selected.connect(func(_i):_review_replenishment())
 	assemble_button.disabled=true;request_button.disabled=true;cancel_assembly_button.disabled=true;cancel_job_button.disabled=true
 
 func set_mobile_touch_style(height:float,font:int)->void:
 	_build()
-	for button in [depot_picker,type_picker,carrier_picker,lot_picker,destination_picker,reserve_picker,job_picker,assemble_button,cancel_assembly_button,request_button,cancel_job_button,close_button,refresh_button]:
+	for button in [depot_picker,type_picker,carrier_picker,lot_picker,destination_picker,reserve_picker,replenish_target_picker,replenish_picker,job_picker,assemble_button,replenish_button,remove_replenish_button,cancel_assembly_button,request_button,cancel_job_button,close_button,refresh_button]:
 		button.custom_minimum_size.y=maxf(48.0,height);button.add_theme_font_size_override("font_size",font)
 		if button is OptionButton:
 			button.get_popup().add_theme_font_size_override("font_size",font)
@@ -193,6 +210,7 @@ func refresh(force:bool=false)->void:
 	_endpoints=_indexed(_state.get("endpoints",[]),MAX_ENDPOINTS)
 	_carriers=_indexed(_haul.get("vehicles",[]),MAX_CARRIERS)
 	_jobs=_indexed(_haul.get("jobs",[]),MAX_JOBS)
+	_rules=_indexed(_haul.get("replenishment",[]),16)
 	var day:=int(_haul.get("day",0))
 	status_label.text="Day %d · %d active cargo jobs. Whole owned lots only; no free materials or instant delivery."%[day,int(_haul.get("active_jobs",0))]
 	if _haul.get("regional_enabled",false):status_label.text+=" Nearby depots use local shifts; dry interregional corridors use abstract caravan days."
@@ -212,7 +230,11 @@ func refresh(force:bool=false)->void:
 	# Preserve authority's active-first + newest history ordering.
 	for row in _jobs.values():recent.append({"id":row.id,"label":"%s · %s · %d units"%[row.id,_status_text(str(row.get("status",""))),int(row.get("units",0))]})
 	_fill(job_picker,recent,"No cargo job")
-	_review_assembly();_review_carrier();_review_job()
+	var routes:Array=[]
+	for row in _rules.values():
+		routes.append({"id":row.id,"label":"%s · %s → %s"%[_resource_name(str(row.resource)),row.source,row.destination]})
+	_fill(replenish_picker,routes,"No enabled route")
+	_review_assembly();_review_carrier();_review_job();_review_replenishment()
 
 func _read_quote(command:Dictionary)->Dictionary:
 	if not panel_ready or _busy:return {"ok":false,"reason":"Wait for completed logistics calendar."}
@@ -286,6 +308,7 @@ func _haul_command()->Dictionary:
 
 func _review_request()->void:
 	_request_quote={};request_button.disabled=true
+	replenish_button.disabled=true
 	if _source.is_empty():
 		route_details.text="Choose an idle assembled carrier at an actual storage endpoint.";return
 	if not _endpoint_near(_source):
@@ -295,12 +318,14 @@ func _review_request()->void:
 		route_details.text="Store an owned whole cargo lot at %s. Locked lots or loads above carrier capacity cannot be sent."%_endpoint_name(_source);return
 	if _id(destination_picker).is_empty():
 		route_details.text="Choose another completed receiving depot. Distinct regions within a surveyed dry 30 km corridor may use caravan freight.";return
+	replenish_button.disabled=not panel_ready or not dispatch.is_valid() or not _endpoint_near(_id(destination_picker))
 	_request_quote=_read_quote(_haul_command())
 	var text_value:="%d %s · source %s\nLot: %s\nDestination: %s"%[int(lot.units),str(lot.get("name",_resource_name(str(lot.resource)))),_endpoint_name(_source),str(lot.id),_endpoint_name(_id(destination_picker))]
 	if bool(_request_quote.get("ok",false)):
 		if _request_quote.has("retained_after"):
 			text_value+="\nAfter reservation: %d unlocked units of this resource remain at source."%int(_request_quote.retained_after)
 		if _request_quote.has("regional"):
+			replenish_button.disabled=true
 			var route:Dictionary=_request_quote.regional
 			text_value+="\nRegional caravan · %.2f km · regions %d → %d. %d named workers per shift · at least %d game days; storms and worker shortages can delay."%[float(_request_quote.distance_m)/1000.0,int(route.source_region),int(route.destination_region),int(_request_quote.workers),int(_request_quote.required_shifts)]
 			text_value+="\nEstimated spoilage %d units in uninterrupted travel; waiting and physical return may increase loss. Destination and return capacity remain reserved until settlement."%int(_request_quote.estimated_loss)
@@ -310,6 +335,26 @@ func _review_request()->void:
 		request_button.disabled=not dispatch.is_valid() or int(_request_quote.get("next_serial",0))<=0
 	else:text_value+="\n"+str(_request_quote.get("reason","Route unavailable."))
 	route_details.text=text_value
+
+func _review_replenishment()->void:
+	var row:Dictionary=_rules.get(_id(replenish_picker),{})
+	remove_replenish_button.disabled=not panel_ready or not dispatch.is_valid() or row.is_empty()
+	if row.is_empty():
+		replenish_details.text="No enabled local route.";return
+	replenish_details.text="%s · %s → %s\nRetain %d at source, target %d at destination. Currently %d unlocked at source, %d unlocked at destination, %d incoming."%[_resource_name(str(row.resource)),_endpoint_name(str(row.source)),_endpoint_name(str(row.destination)),int(row.retain),int(row.target),int(row.source_available),int(row.destination_available),int(row.incoming)]
+	if int(row.destination_available)+int(row.incoming)>=int(row.target):replenish_details.text+="\nTarget already covered; no new automatic request."
+	elif int(row.source_available)<=int(row.retain):replenish_details.text+="\nWaiting for more source stock."
+	else:replenish_details.text+="\nWaiting for an eligible whole lot, dry route and idle actual carrier at source."
+
+func _set_replenishment()->void:
+	if replenish_button.disabled:return
+	var lot:Dictionary=_selected_lots.get(_id(lot_picker),{})
+	if lot.is_empty():return
+	_submit({"api":1,"action":"haul_replenish_set","source":_source,"destination":_id(destination_picker),"resource":str(lot.resource),"target":int(replenish_target_picker.get_selected_metadata()),"retain":int(reserve_picker.get_selected_metadata())})
+
+func _remove_replenishment()->void:
+	if remove_replenish_button.disabled:return
+	_submit({"api":1,"action":"haul_replenish_remove","rule_id":_id(replenish_picker)})
 
 func _review_job()->void:
 	var job:Dictionary=_jobs.get(_id(job_picker),{})

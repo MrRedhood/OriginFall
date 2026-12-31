@@ -8,6 +8,53 @@ class RainWorld extends FixtureWorld:
 		return {"height":10.0,"water":"river" if submerged else "none","soil_moisture":wetness,"biome":4,"travel_cost":1.0,"hazards":[],"climate":{"precipitation_mm_day":rainfall,"freeze":freezing,"temperature_c":20.0,"humidity":.7}}
 func _day(owner,service,day:int)->bool:
 	return advance(owner,day,1000,true) and service.advance_budget(day,1000).complete
+# Explicit isolated late-settlement workload: actual accepted stock credits,
+# cancelled job escrows and released reservations, not direct record writes.
+# Weather and terrain remain the declared RainWorld development fixture.
+func _restore_ledger_benchmark(p,owner,w,service)->void:
+	var stock=Production.new(catalog)
+	check(stock.restore(JSON.parse_string(JSON.stringify(p.snapshot()))),"Copy actual paid stock history")
+	var clone=Construction.new()
+	check(clone.configure(w,stock,def_data,0,2) and clone.restore(JSON.parse_string(JSON.stringify(owner.snapshot()))),"Copy actual completed basin")
+	var snapshot:Dictionary=service.snapshot()
+	check(stock.credit_external("oak_log",100,"fixture:ledger-workbench"),"Finite synthetic log fixture")
+	var accepted_jobs:=0
+	for i in 10000:
+		var job_id:="BUILDJOB-bench:%05d"%i
+		if not stock.start("split_oak_log",job_id,"BLD-000133",["wood.basic"],1,"Stone Age","fixture:bench-station") or not stock.cancel(job_id):break
+		accepted_jobs+=1
+	check(accepted_jobs==10000,"Actual cancelled job history created")
+	var accepted_reservations:=0
+	for i in 20000:
+		var receipt:="fixture:ledger-reservation:%05d"%i
+		if not stock.reserve_inputs({"oak_log":1},receipt) or not stock.release_reservation(receipt):break
+		accepted_reservations+=1
+	check(accepted_reservations==20000,"Actual released reservation history created")
+	var credit_count:=stock.receipt_capacity_remaining()-10000
+	var accepted_credits:=0
+	for i in credit_count:
+		if not stock.credit_external("oak_branch",1,"fixture:ledger-credit:%05d"%i):break
+		accepted_credits+=1
+	check(accepted_credits==credit_count and stock.receipt_capacity_remaining()==10000 and stock.audit().valid,"90k valid typed receipts conserve stock")
+	var peer:=Water.new(w,stock,clone)
+	check(peer.restore(snapshot) and peer.snapshot()==snapshot,"Actual basin and named collection owners restore against large mixed ledger")
+	var durations:Array[int]=[]
+	var initial_static:=OS.get_static_memory_usage()
+	for i in 7:
+		peer=Water.new(w,stock,clone)
+		var start:=Time.get_ticks_usec()
+		var ok:=peer.restore(snapshot)
+		durations.append(Time.get_ticks_usec()-start)
+		check(ok and peer.snapshot()==snapshot,"Identical real utility restore "+str(i))
+	durations.sort()
+	var projection_hash:=JSON.stringify(peer.snapshot(),"",true,true).sha256_text()
+	print("WATER_LEDGER_RESTORE_BENCHMARK receipts=",stock.ledger_capacity_counts().receipts," jobs=",stock.ledger_capacity_counts().jobs," utility_collections=",snapshot.collections.size()," restore_7_usec=",durations," median_us=",durations[3]," static_before_bytes=",initial_static," global_static_peak_bytes=",OS.get_static_memory_peak_usage()," owner_sha256=",projection_hash)
+	var bad:Dictionary=snapshot.duplicate(true)
+	bad.collections["manual:1"].units+=1
+	check(not peer.restore(bad) and peer.snapshot()==snapshot,"Wrong exact credit amount rejected with no owner mutation")
+	check(stock.credit_external("rainwater",1,"utility:rain:forged:orphan"),"Explicit unowned source tamper fixture")
+	check(not peer.restore(snapshot) and peer.snapshot()==snapshot,"Orphan utility credit of another seed rejected, with no owner mutation")
+
 func run()->void:
 	def_data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))
 	catalog=Catalog.new();check(catalog.valid,"Actual catalog")
@@ -49,6 +96,7 @@ func run()->void:
 	check(not peer.restore(bad),"Missing staffed day witness rejected")
 	bad=snap.duplicate(true);bad.collections["manual:1"].units+=1
 	check(not peer.restore(bad),"Mismatched underlying receipt rejected")
+	_restore_ledger_benchmark(p,owner,w,service)
 	day+=1;check(_day(owner,service,day),"Advance next rain day")
 	var far:Array=w.geodesic(0,0,1000,0)
 	result=service.collect_for_workers(day,["PERSON-0001"],far[0],far[1],100)

@@ -91,7 +91,7 @@ static func building(d:Dictionary,catalog,owner=null)->Dictionary:
 		if Market.has(id):effects.append("staffed_retail")
 		if Haul.has(id):effects.append("local_cargo_transfer")
 		if Care.SPECS.has(id):effects.append("supportive_care")
-		if Civic.is_leisure(id):effects.append("communal_leisure")
+		if Civic.is_leisure(id) and (id!=Civic.BASE_MEETING or (owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled())):effects.append("communal_leisure")
 		if Hygiene.is_service(id):effects.append("staffed_hygiene")
 		if SCHOOL_TIERS.has(id):effects.append("education")
 		if INSTITUTES.has(id):effects.append("research_speed_bonus")

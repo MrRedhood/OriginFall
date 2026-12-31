@@ -180,6 +180,18 @@ func haul_unlocked_units(site:String,resource:String)->int:
 		if lot.resource==resource and not _haul_locks.has(id):total+=int(lot.units)
 	return total
 
+func haul_accepts_resource(stock,definition_id:String,resource:String)->bool:
+	return HaulAssets.has(definition_id) and _eligible(stock,resource,definition_id)
+
+func haul_available_lots(site:String,resource:String)->Array:
+	var rows:Dictionary=active.get(site,{})
+	var ids:Array=rows.keys();ids.sort()
+	var result:Array=[]
+	for id in ids:
+		if rows[id].resource==resource and not _haul_locks.has(id):
+			result.append({"id":id,"units":int(rows[id].units)})
+	return result
+
 func haul_lot(site:String,lot_id:String)->Dictionary:
 	if _haul_locks.has(lot_id):return {}
 	return active.get(site,{}).get(lot_id,{}).duplicate(true)

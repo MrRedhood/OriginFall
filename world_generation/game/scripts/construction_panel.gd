@@ -138,6 +138,10 @@ var _transfer_picker:OptionButton
 var _transfer_action:Button
 var _transfer_ticket:Dictionary={}
 var _transfer_source:=""
+var _project_priority_button:Button
+var _project_priority_ticket:Dictionary={}
+var _recipe_priority_button:Button
+var _recipe_priority_ticket:Dictionary={}
 var _cancel:Button
 var _repair:Button
 var _demolish:Button
@@ -167,6 +171,8 @@ var _livestock_apply_priority:Button
 var _livestock_current_priority:=-1
 var _livestock_triage:Button
 var _livestock_triage_enabled:=false
+var _livestock_staples:Button
+var _livestock_staples_enabled:=false
 var _basket_poll_elapsed:=0.0
 var _basket_poll_key:Array=[]
 var _raw_water_panel
@@ -269,6 +275,7 @@ func _reject_binding()->bool:
 	_job_crew_ticket={}
 	_job_crew_row.hide()
 	_transfer_box.hide();_transfer_ticket={};_transfer_source=""
+	_project_priority_button.hide();_recipe_priority_button.hide();_project_priority_ticket={};_recipe_priority_ticket={}
 	for button in [_place,_preview_action,_set_crew,_cancel,_repair,_start,_cancel_recipe,_job_crew_less,_job_crew_more,_stock_reference,_collect_water,_clearance_button]:
 		button.disabled=true
 	for control in [_clearance_picker,_clearance_detail,_clearance_button,_water_label,_collect_water,_project_progress,_path_snap]:control.hide()
@@ -434,6 +441,12 @@ func _build_ui()->void:
 		if not _guard_binding() or _livestock_triage.disabled or _livestock_draft_instance!=_current_instance:return
 		_send({"action":"set_livestock_welfare_triage","instance_id":_current_instance,"enabled":not _livestock_triage_enabled}))
 	_livestock_triage.name="LivestockWelfareTriage";_livestock_triage.custom_minimum_size.y=48
+	_heading(_livestock_breeding_box,"Preserve staple crops")
+	var staples_help:=Label.new();staples_help.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;staples_help.text="Plant-eating animals use local grazing, duckweed and azolla feed only. Save grains and carrots for the settlement. No change for meat-dependent diets. Poor fodder supply can leave animals hungry.";_livestock_breeding_box.add_child(staples_help)
+	_livestock_staples=_button(_livestock_breeding_box,"Protect staple crops",func():
+		if not _guard_binding() or _livestock_staples.disabled or _livestock_draft_instance!=_current_instance:return
+		_send({"action":"set_livestock_protect_staples","instance_id":_current_instance,"enabled":not _livestock_staples_enabled}))
+	_livestock_staples.name="LivestockProtectStaples";_livestock_staples.custom_minimum_size.y=48
 	_basket_panel=BasketPanel.new();col.add_child(_basket_panel);_basket_panel.configure(_send)
 	_haul_button=_button(col,"Open local logistics",func():
 		if _guard_binding() and not _current_instance.is_empty() and HaulCatalog.has(str(_authority.get_instance(_current_instance).get("definition_id",""))):haul_requested.emit(_current_instance))
@@ -443,6 +456,7 @@ func _build_ui()->void:
 	var wl:=Label.new();wl.text="Work crew";workers_row.add_child(wl)
 	_crew=SpinBox.new();_crew.min_value=0;_crew.max_value=16;_crew.step=1;_crew.size_flags_horizontal=Control.SIZE_EXPAND_FILL;workers_row.add_child(_crew)
 	_set_crew=_button(workers_row,"Apply",_apply_crew)
+	_project_priority_button=_button(col,"Work priority: Normal",func():_cycle_work_priority(_project_priority_ticket));_project_priority_button.name="ProjectWorkPriority";_project_priority_button.hide()
 	_transfer_box=VBoxContainer.new();col.add_child(_transfer_box);_transfer_box.hide()
 	_transfer_info=Label.new();_transfer_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_transfer_box.add_child(_transfer_info)
 	_transfer_picker=_option(_transfer_box,_select_transfer_source);_transfer_picker.name="ProjectCrewDonor"
@@ -454,7 +468,7 @@ func _build_ui()->void:
 	_demolish_info=Label.new();_demolish_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;col.add_child(_demolish_info);_demolish_info.hide()
 	_density_box=VBoxContainer.new();col.add_child(_density_box);_density_box.hide()
 	_heading(_density_box,"Housing density")
-	_density_review=_button(_density_box,"Review 4 → 8 beds",_review_density_redevelopment);_density_review.custom_minimum_size.y=48
+	_density_review=_button(_density_box,"Review density upgrade",_review_density_redevelopment);_density_review.custom_minimum_size.y=48
 	_density_info=Label.new();_density_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_density_info.text="Pause once the old home is fully repaired. It is removed only after an exact paid review. New beds become available only after construction.";_density_box.add_child(_density_info)
 	_appearance_box=VBoxContainer.new();col.add_child(_appearance_box);_appearance_box.hide()
 	_heading(_appearance_box,"Housing appearance")
@@ -511,6 +525,7 @@ func _build_ui()->void:
 	_job_crew_less=_button(_job_crew_row,"− Crew",func():_change_job_crew(-1));_job_crew_less.name="DecreaseActiveRecipeCrew"
 	_job_crew_more=_button(_job_crew_row,"+ Crew",func():_change_job_crew(1));_job_crew_more.name="IncreaseActiveRecipeCrew"
 	_job_crew_row.hide()
+	_recipe_priority_button=_button(col,"Work priority: Normal",func():_cycle_work_priority(_recipe_priority_ticket));_recipe_priority_button.name="RecipeWorkPriority";_recipe_priority_button.hide()
 	_cancel_recipe=_button(col,"Cancel selected production",_cancel_job)
 	col=_tab_pages[3]
 	_heading(col,"Available stocks")
@@ -524,6 +539,10 @@ func _build_ui()->void:
 
 func set_mobile_touch_style(height:float,font:int)->void:
 	_review_touch=height;_review_font=font
+	for button in [_project_priority_button,_recipe_priority_button]:
+		if is_instance_valid(button):
+			if button.custom_minimum_size.y!=height:button.custom_minimum_size.y=height
+			if button.get_theme_font_size("font_size")!=font:button.add_theme_font_size_override("font_size",font)
 	if is_instance_valid(_transfer_box):
 		for control in [_transfer_picker,_transfer_action]:
 			if control.custom_minimum_size.y!=height:control.custom_minimum_size.y=height
@@ -553,7 +572,7 @@ func set_mobile_touch_style(height:float,font:int)->void:
 		_livestock_apply.custom_minimum_size.y=maxf(height,48.0)
 		_livestock_apply.add_theme_font_size_override("font_size",font)
 	if _livestock_priority!=null:
-		for control in [_livestock_priority,_livestock_apply_priority,_livestock_triage]:
+		for control in [_livestock_priority,_livestock_apply_priority,_livestock_triage,_livestock_staples]:
 			control.custom_minimum_size.y=maxf(height,48.0)
 			control.add_theme_font_size_override("font_size",font)
 	if _basket_panel!=null:_basket_panel.set_mobile_touch_style(height,font)
@@ -1145,19 +1164,19 @@ func _apply_housing_appearance()->void:
 func _clear_density_review()->void:
 	_density_ticket={}
 	if is_instance_valid(_density_box):
-		_density_box.hide();_density_review.text="Review 4 → 8 beds"
+		_density_box.hide();_density_review.text="Review density upgrade"
 		_density_info.text="Pause once the old home is fully repaired. It is removed only after an exact paid review. New beds become available only after construction."
 
 func _refresh_density_review(b:Dictionary)->void:
 	if not is_instance_valid(_density_box):return
-	if not _density_quote_provider.is_valid() or _active_tab!=1 or not is_visible_in_tree() or b.get("definition_id")!="BLD-000952" or b.get("status")!="complete":
+	if not _density_quote_provider.is_valid() or _active_tab!=1 or not is_visible_in_tree() or str(_authority.density_redevelopment_target(str(b.get("definition_id","")))).is_empty() or b.get("status")!="complete":
 		_clear_density_review();return
 	_density_box.show()
 	var c:=_ctx()
 	_density_review.disabled=_authority.pending_work() or not bool(c.get("quota_boundary",true))
 	if not _density_ticket.is_empty() and (str(_density_ticket.source.id)!=_current_instance or int(_density_ticket.day)!=int(c.get("day",-1))):
 		_density_ticket={}
-		_density_review.text="Review 4 → 8 beds"
+		_density_review.text="Review density upgrade"
 		_density_info.text="The city day or selected home changed. Review again before confirming."
 
 func _review_density_redevelopment()->void:
@@ -1171,16 +1190,17 @@ Missing: "+_resources(q.missing)
 			return
 		_density_ticket=q
 		_density_review.text="Confirm replacement"
-		_density_info.text="Permanent removal of the old 4-bed shelter. At least %d other operational beds for %d residents. Recover %d%% of actual original paid materials (rounded down): %s. New 8-bed house: %s materials, %d crew-hours, %d OriginCoin (public balance %d). No new beds until completed. Full materials currently available after salvage; not reserved until ordinary stages."%[int(q.other_operational_beds),int(q.living),int(q.demolition_quote.refund_pct),_resources(q.demolition_quote.resources),_resources(q.materials),int(q.hours),int(q.origincoin_price),int(q.origincoin_available)]
+		_density_info.text="Permanent removal of %s (%d beds). At least %d other operational beds for %d residents. Recover %d%% of actual original paid materials (rounded down): %s. New %s (%d beds): %s materials, %d crew-hours, %d OriginCoin (public balance %d). No new beds until completed. Full materials currently available after salvage; not reserved until ordinary stages."%[str(_authority.definition(str(q.source.definition_id)).name),int(q.source_capacity),int(q.other_operational_beds),int(q.living),int(q.demolition_quote.refund_pct),_resources(q.demolition_quote.resources),str(_authority.definition(str(q.candidate.definition_id)).name),int(q.target_capacity),_resources(q.materials),int(q.hours),int(q.origincoin_price),int(q.origincoin_available)]
 		return
 	var token:=str(_density_ticket.token);_density_ticket={}
-	_density_review.text="Review 4 → 8 beds"
+	_density_review.text="Review density upgrade"
 	_density_info.text="The review has been submitted. No new beds until ordinary construction finishes."
 	_send({"action":"redevelop_housing_density","instance_id":_current_instance,"token":token})
 	if not _last_ok and _density_box.visible:_density_info.text="Replacement not accepted. Review again. "+_last_message
 
 func _refresh_instance()->void:
 	if not _guard_binding():return
+	_project_priority_ticket=_refresh_work_priority_button(_project_priority_button,_current_instance)
 	_refresh_project_transfer()
 	_refresh_cache()
 	_refresh_housing_appearance()
@@ -1246,6 +1266,10 @@ func _refresh_instance()->void:
 			_livestock_triage.text="Disable welfare-first" if _livestock_triage_enabled else "Enable welfare-first"
 			_livestock_triage.disabled=_livestock_apply.disabled
 			_work_label.text+="\nWelfare-first: "+("enabled" if _livestock_triage_enabled else "disabled")
+			_livestock_staples_enabled=bool(pen.get("protect_staples",false))
+			_livestock_staples.text="Allow staple feed" if _livestock_staples_enabled else "Protect staple crops"
+			_livestock_staples.disabled=_livestock_apply.disabled
+			_work_label.text+="\nStaple protection: "+("enabled" if _livestock_staples_enabled else "disabled")+"\nLast paid supplies: "+_resources(pen.get("last_supply",{}))
 		else:_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1
 		if not str(pen.get("blocked","")).is_empty():_work_label.text+="\n"+str(pen.blocked)
 	else:_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1
@@ -1412,6 +1436,7 @@ func _refresh_jobs()->void:
 
 func _refresh_job_detail()->void:
 	if not _guard_binding():return
+	_recipe_priority_ticket=_refresh_work_priority_button(_recipe_priority_button,_current_job)
 	_cancel_recipe.disabled=true
 	_job_crew_ticket={};_job_crew_row.hide();_job_crew_less.disabled=true;_job_crew_more.disabled=true
 	if _current_job.is_empty():_job_detail.text="No selected production job.";return
@@ -1430,6 +1455,22 @@ func _refresh_job_detail()->void:
 			_job_crew_more.disabled=int(ticket.workers)>=int(ticket.max_workers)
 			_job_detail.text+="\nRequested this job: %d / %d max (recipe maximum %d; %d unallocated). Citizens select shifts voluntarily."%[ticket.workers,ticket.max_workers,ticket.recipe_max_workers,ticket.available]
 			if int(ticket.workers)==0:_job_detail.text+="\nLabor paused; existing reservations remain held. Completed work may still deliver output."
+
+func _refresh_work_priority_button(button:Button,id:String)->Dictionary:
+	button.hide();button.disabled=true
+	if id.is_empty() or not _authority.has_method("work_priority_quote"):return {}
+	var q:Dictionary=_authority.work_priority_quote(id)
+	if not q.get("ok",false):return {}
+	button.text="Work priority: %s • tap to change"%["Low","Normal","High"][int(q.priority)]
+	button.tooltip_text="High projects get earlier offers to willing idle workers. Equal priority keeps stable order. Crew requests and citizen choices are unchanged."
+	button.disabled=false;button.show()
+	return q
+
+func _cycle_work_priority(ticket:Dictionary)->void:
+	if not _guard_binding() or ticket.is_empty():return
+	var id:String=str(ticket.id)
+	if id!=_current_job and id!=_current_instance:return
+	_send({"action":"set_work_priority","work_id":id,"day":int(ticket.day),"expected_priority":int(ticket.priority),"priority":(int(ticket.priority)+1)%3})
 
 func _change_job_crew(delta:int)->void:
 	if not _guard_binding() or _job_crew_ticket.is_empty() or _job_crew_ticket.get("job_id","")!=_current_job or delta not in [-1,1]:return
@@ -1481,8 +1522,8 @@ func _send(action:Dictionary)->void:
 	if not r is Dictionary:_last_ok=false;_last_message="Command returned no result";refresh();return
 	_last_ok=bool(r.get("ok",false))
 	_last_message="Accepted" if _last_ok else str(r.get("reason",r.get("error","Command rejected")))
-	if _last_ok and str(action.action) in ["set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage"]:_last_message=str(r.get("reason","Livestock policy updated."))
-	if _last_ok and str(action.action) in ["set_recipe_workers","transfer_project_worker"]:_last_message=str(r.get("reason","Requested crew updated."))
+	if _last_ok and str(action.action) in ["set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage","set_livestock_protect_staples"]:_last_message=str(r.get("reason","Livestock policy updated."))
+	if _last_ok and str(action.action) in ["set_recipe_workers","transfer_project_worker","set_work_priority"]:_last_message=str(r.get("reason","Requested crew updated."))
 	if _last_ok and str(action.action) in ["cache_deposit","cache_retrieve"]:_last_message=str(r.get("reason","Storage transfer accepted."))
 	if str(action.action)=="plan_route_strip":_last_message=str(r.get("reason","Route placement rejected"))
 	if _last_ok and str(action.action)=="redevelop_housing_appearance":_last_message=str(r.get("reason","Housing appearance changed; no stock change."))

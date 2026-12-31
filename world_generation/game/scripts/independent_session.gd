@@ -989,12 +989,14 @@ func blueprint_quote(request:Variant,day:int)->Dictionary:
 ## contains the exact quote (including relevant stock, price, day and ID).
 func density_redevelopment_quote(id:String,day:int)->Dictionary:
 	if not synchronized(day) or extinct() or camp==null or survival==null or research==null or money==null or not money.active() or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for the completed independent city day and research OriginCoin first."}
-	var lock:String=research.locked_building(Construction.DENSITY_TARGET)
+	var target_id:String=construction.density_redevelopment_target(str(construction.get_instance(id).get("definition_id","")))
+	if target_id.is_empty():return {"ok":false,"reason":"No supported density redevelopment for this exact home."}
+	var lock:String=research.locked_building(target_id)
 	if not lock.is_empty():return {"ok":false,"reason":"Research required: "+lock}
 	var q:Dictionary=construction.density_redevelopment_quote(id,day,current_techs(),current_era(),living_population())
 	if not q.ok:return q
 	var row:Dictionary=q.candidate
-	var definition:Dictionary=construction.placement_definition(Construction.DENSITY_TARGET)
+	var definition:Dictionary=construction.placement_definition(target_id)
 	if cultivation!=null and not cultivation.obstruction(float(row.lat),float(row.lon),construction._radius(definition),day).is_empty():return {"ok":false,"reason":"Active cultivation overlaps the replacement footprint."}
 	var price:=CityMoney.building_price(definition)
 	if price<=0 or not money.can_purchase_prospective(row,price,day):return {"ok":false,"reason":"Insufficient OriginCoin or purchase history capacity. Required: %d."%price}
@@ -1076,6 +1078,10 @@ func command_haul(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)->Dicti
 			if raw.get("source") is String and raw.get("destination") is String and raw.get("lot_id") is String and raw.get("vehicle_id") is String and _whole(raw.get("serial"),1,Haul.MAX_JOBS):return haul.request(raw.source,raw.destination,raw.lot_id,raw.vehicle_id,actor_lat,actor_lon,day,int(raw.serial),money,raw.get("retain_units",0))
 		"haul_cancel":
 			if raw.get("job_id") is String:return haul.cancel(raw.job_id,actor_lat,actor_lon,day)
+		"haul_replenish_set":
+			if raw.get("source") is String and raw.get("destination") is String and raw.get("resource") is String:return haul.set_replenishment(raw.source,raw.destination,raw.resource,raw.get("target"),raw.get("retain"),actor_lat,actor_lon,day)
+		"haul_replenish_remove":
+			if raw.get("rule_id") is String:return haul.remove_replenishment(raw.rule_id,day)
 	return {"ok":false,"reason":"Invalid haul command."}
 
 func command_local_cache(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)->Dictionary:
@@ -1086,7 +1092,7 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 	if not synchronized(expected_day):return {"ok":false,"reason":"Wait for the game calendar to settle"}
 	if extinct():return {"ok":false,"reason":"Settlement ended: no living citizens remain"}
 	if raw.get("api")!=1:return {"ok":false,"reason":"Unsupported command version"}
-	if raw.get("action") in ["set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage"]:
+	if raw.get("action") in ["set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage","set_livestock_protect_staples"]:
 		if not Tiles.enabled(world) or raw.size()!=4 or not raw.get("instance_id") is String or gathering==null or gathering.ecology==null:
 			return {"ok":false,"reason":"Select an established managed pen"}
 		if _site_read_guard.is_valid() and not bool(_site_read_guard.call()):return {"ok":false,"reason":"Wait for the authoritative world boundary"}
@@ -1095,6 +1101,11 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 			return {"ok":false,"reason":"Wait for the completed livestock day"}
 		var id:String=raw.instance_id
 		var record:Dictionary=construction.get_instance(id)
+		if raw.action=="set_livestock_protect_staples":
+			if not construction.structurally_ready(id) or not life.husbandry.set_protect_staples(record,raw.get("enabled")):
+				return {"ok":false,"reason":"Select a completed managed pen and a valid staple-protection preference"}
+			var enabled:bool=life.husbandry.protect_staples(id)
+			return {"ok":true,"reason":"Staple protection "+("enabled" if enabled else "disabled")+". Applies to future plant-feed stock allocation; low fodder may leave animals hungry.","enabled":enabled}
 		if raw.action=="set_livestock_welfare_triage":
 			if not construction.structurally_ready(id) or not life.husbandry.set_welfare_triage(record,raw.get("enabled")):
 				return {"ok":false,"reason":"Select a completed managed pen and a valid welfare allocation preference"}
@@ -1779,7 +1790,18 @@ func _restore_validated(data:Dictionary)->Dictionary:
 	var next_leisure=null
 	if next_survival!=null:
 		next_leisure=Leisure.new(world,next_stock,next_construction,next_camp)
-		if not data.has("communal_leisure") and next_construction.list_instances(true).any(func(b):return CivicVariants.is_leisure(str(b.definition_id))):return {}
+		# The original meeting shelter predates the leisure owner. An exact
+		# accepted historical prefix with no council variant is proof that
+		# its older save legitimately has no leisure history. Do not silently
+		# accept missing service state for later paid operational venues.
+		if not data.has("communal_leisure") or (data.get("communal_leisure") is Dictionary and data.communal_leisure.is_empty()):
+			var predecessor:=next_construction._predecessor_definition_ids(str(data.construction.catalog_fingerprint))
+			var pre_leisure:bool=not predecessor.is_empty() and not predecessor.has("PBL-000044")
+			for b in next_construction.list_instances(true):
+				var venue:=str(b.definition_id)
+				if not CivicVariants.is_leisure(venue):continue
+				if venue==CivicVariants.BASE_MEETING and (not next_construction.tile_placement_enabled() or pre_leisure):continue
+				return {}
 		if not next_leisure.restore(data.get("communal_leisure",{}),next_construction.current_day(),next_survival):return {}
 	elif data.has("communal_leisure"):return {}
 	var next_haul=null
@@ -1948,6 +1970,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 	if next_research!=null and next_camp!=null and not next_ecology.husbandry.pens.is_empty() and next_ecology.husbandry.last_day!=next_research.last_day:return {}
 	if next_money!=null and next_research!=null and not next_money.validate_currency(next_research.techs(),next_research.purchased):return {}
 	if next_civic!=null and next_research!=null:
+		if not next_civic.validate_dispensary_research(next_research.purchased):return {}
 		var care_state:Dictionary=next_civic.snapshot()
 		for key in care_state.history:
 			var visits:Dictionary=care_state.history[key]

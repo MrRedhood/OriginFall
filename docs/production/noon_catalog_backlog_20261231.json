@@ -1,8 +1,8 @@
 {
   "counts": {
     "buildings": {
-      "playable": 815,
-      "reference_only": 1545
+      "playable": 817,
+      "reference_only": 1543
     },
     "recipes": {
       "playable": 748,
@@ -22,7 +22,7 @@
     }
   },
   "gap_plans": 51,
-  "manifest_sha256": "edf2b7002be592aa79506ca50340b39ee47c8597635c347b97f00665f0f329ff",
+  "manifest_sha256": "efa5104951dc41e0931c5b75f0c253e618c2c6605206b2ed6dd7b8e3a5adc596",
   "missing_material_counts": {
     "aluminum_ingot": 2,
     "cast_bronze": 3,
