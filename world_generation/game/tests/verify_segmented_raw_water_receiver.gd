@@ -84,7 +84,7 @@ func run()->void:
 	check(tanks2.withdraw(q.id,0,0,day).ok and not tanks2.withdraw(q.id,0,0,day).ok and tanks2.withdraw(q2.id,0,0,day).ok and tanks2.view(tid).stored==0 and p2.available("rainwater")==before+20 and p2.available("potable_water")==0 and p2.audit().valid and water2.summary().conserved,"Exact held 20 raw water returned only once; no potable stock")
 	var profile:=Profiles.new(catalog);profile.construction_catalog=c2;profile.bind_gameplay_scope(w,null,p2)
 	var guide:Dictionary=profile.inspect(Segmented.ID)
-	check(guide.gameplay_connection.kind=="build" and guide.construction_requirements.capacity==20 and guide.use.contains("No passive") and profile.related_blueprint_id(Segmented.VISUAL,c2)==Segmented.ID,"Actual separate guide and historical related paid plan")
+	check(guide.gameplay_connection.kind=="build" and guide.construction_requirements.capacity==20 and guide.use.contains("No passive") and guide.acquire.contains("totaling 60 crew-hours") and profile.related_blueprint_id(Segmented.VISUAL,c2)==Segmented.ID,"Actual separate guide and historical related paid plan")
 	check(Art.category(d)=="Water" and Art.picture(Segmented.ID)!=null,"Actual Water menu category and bounded preview fallback")
 	var vs:=Source.new();check(vs.configure(w,c2),"Actual source-bound view")
 	var presenter:=PresenterScript.new();root.add_child(presenter);check(presenter.bind_source(vs),"Strict original shared pack binding")

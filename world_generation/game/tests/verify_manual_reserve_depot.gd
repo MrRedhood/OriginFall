@@ -70,7 +70,7 @@ func run()->void:
 	check(not owner.transfer_local_cache({"api":1,"action":"cache_deposit","instance_id":site,"resource_id":"oak_log","units":1,"serial":v.next_serial},0,0,today).ok,"Reject unrelated actual stock")
 	check(not owner.transfer_local_cache({"api":1,"action":"cache_deposit","instance_id":site,"resource_id":"hazelnut","units":26,"serial":v.next_serial},0,0,today).ok,"Reject oversized lot")
 	var profile:=Profiles.new(catalog);profile.construction_catalog=session.construction
-	check(profile.definition(Reserve.ID).use.contains("Manually reserve") and profile.related_blueprint_id(Reserve.VISUAL,session.construction)==Reserve.ID,"Actual separate guide and historical related paid shortcut")
+	check(profile.definition(Reserve.ID).use.contains("Manually reserve") and profile.definition(Reserve.ID).acquire.contains("totaling 167 crew-hours") and profile.related_blueprint_id(Reserve.VISUAL,session.construction)==Reserve.ID,"Actual separate guide and historical related paid shortcut")
 	var source:=Source.new()
 	check(source.configure(world,session.construction),"Actual read-only building source")
 	var presenter:=Presenter.new();root.add_child(presenter)
