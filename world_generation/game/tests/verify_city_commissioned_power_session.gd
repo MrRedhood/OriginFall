@@ -106,7 +106,7 @@ func run()->void:
 	var install_day:=day
 	var receipt:Dictionary=s.production.reservation(Power.receipt(s.commissioned_power.route))
 	check(receipt.status=="consumed" and normalized(receipt.requirements)==normalized(q.requirements),"Exact authoritative commissioning material receipt")
-	check(not s.command(_power_cmd(q),day).ok and not s.command({"api":1,"action":"repair","instance_id":hub},day).ok and not s.command({"api":1,"action":"demolish","instance_id":source},day).ok,"Duplicate commission and active endpoint modification rejected")
+	check(not s.command(_power_cmd(q),day).ok and not s.command({"api":1,"action":"demolish","instance_id":source},day).ok,"Duplicate commission and active endpoint demolition rejected")
 	# Ensure the next game day is a stable storm, independently repeated by
 	# the candidate historical weather evaluator; reserve alone cannot meet 9.
 	while posmod(day+1,5) not in [1,2]:
@@ -135,6 +135,8 @@ func run()->void:
 	if not need(not restored.is_empty(),"Actual full connected live power session restore under labeled fixture-credit exception"):quit(1);return
 	e=restored.ecology
 	if not need(checkpoint()==connected,"Exact normalized paid equipment/worker/history save roundtrip"):quit(1);return
+	bad=connected.duplicate(true);bad.commissioned_power.schema=2
+	check(s.load_snapshot(bad).is_empty() and checkpoint()==connected,"Power maintenance schema cannot claim nonexistent typed receipts")
 	bad=connected.duplicate(true);bad.commissioned_power.history.back().delivered-=1
 	check(s.load_snapshot(bad).is_empty() and checkpoint()==connected,"Altered daily energy delivery rejects restore atomically")
 	bad=connected.duplicate(true);bad.commissioned_power.history.back().generation+=1;bad.commissioned_power.history.back().curtailed+=1
@@ -158,17 +160,137 @@ func run()->void:
 	if not need(partial.ok and partial.pending and s.commissioned_power.pending() and s.snapshot(e).is_empty(),"Half-prepared powered day cannot escape as a save"):quit(1);return
 	day=next
 	if not need(_advance(s,day) and not s.commissioned_power.pending() and s.commissioned_power.settled(day) and s.commissioned_power.history.size()==connected.commissioned_power.history.size()+1 and s.production.available("oak_plank")==7,"Budget-interrupted day resumes one exact generation record, no repeat work"):quit(1);return
+	# Legacy route schema1 and exact seven-plank result already replayed.
+	# Begin a second actual job and maintain its transformer in service.
+	var maintenance_quote:Dictionary=s.construction.maintenance_repair_quote(hub)
+	if not need(maintenance_quote.get("feeder_maintenance")==true and not maintenance_quote.materials.is_empty(),"Live attached endpoint exposes real ordinary maintenance bill"):quit(1);return
+	if not maintenance_quote.missing.is_empty():
+		var before_missing:=checkpoint()
+		check(not s.command({"api":1,"action":"repair","instance_id":hub},day).ok and checkpoint()==before_missing,"Missing actual feeder repair materials cannot suspend the route or create a receipt")
+	# Only explicitly labeled finite non-equipment maintenance fixture stock.
+	# Commissioning electronics came solely from the actual merchant.
+	for id in maintenance_quote.materials:
+		if not need(not Trade.ELECTRICAL_IMPORTS.has(id),"Original maintenance bill uses no replacement electronics "+id):quit(1);return
+		if not need(s.production.credit_external(id,int(maintenance_quote.materials[id])*3,"fixture:power:maintenance:"+id),"Explicit ordinary maintenance supplies "+id):quit(1);return
+	var second:Dictionary=s.command({"api":1,"action":"start_recipe","instance_id":load_id,"recipe_id":"plank_oak_log","workers":2},day)
+	if not need(second.ok and s.production.available("oak_plank")==7,"Actual second paid sawmill job, no instant output"):quit(1);return
+	var blocked_load:Dictionary=s.command({"api":1,"action":"repair","instance_id":load_id},day)
+	check(not blocked_load.ok,"Busy sawmill cannot be repaired until its job settles")
+	var repair_day:=day
+	var repair_id:String=s.construction._repair_receipt(hub,1)
+	var repair_quote:Dictionary=s.construction.maintenance_repair_quote(hub)
+	var repair_before:=checkpoint()
+	var repair_panel:=BuildPanel.new();root.add_child(repair_panel);repair_panel.size=Vector2(640,360)
+	if not need(repair_panel.bind(s.construction,s.production,func():return s.context(camp[0],camp[1]),_dispatch),"Actual attached-feeder maintenance UI binding"):repair_panel.queue_free();quit(1);return
+	repair_panel._switch_tab(1);repair_panel.show()
+	if not need(repair_panel.select_building_instance(hub) and not repair_panel._repair.disabled,"Actual live endpoint repair review control"):repair_panel.queue_free();quit(1);return
+	repair_panel._repair.pressed.emit()
+	if not need(repair_panel._repair.text=="Confirm repair" and repair_panel._repair_info.text.contains("reserves the exact owned maintenance") and checkpoint()==repair_before,"Review shows immediate paid escrow and outage without premature spend"):repair_panel.queue_free();quit(1);return
+	repair_panel._repair.pressed.emit();repair_panel.queue_free()
+	var repair_receipt:Dictionary=s.production.reservation(repair_id)
+	if not need(s.commissioned_power.active() and s.commissioned_power.snapshot().schema==2 and repair_receipt.status=="reserved" and int(repair_receipt.hour)==repair_day*24 and repair_receipt.power_repair.completed_hour==-1 and repair_receipt.power_repair.commission==Power.receipt(s.commissioned_power.route) and normalized(repair_receipt.requirements)==normalized(repair_quote.materials) and not s.construction.is_operational(hub),"Confirm preserves installed hardware and escrows exact ordinary repair bill with typed start proof"):quit(1);return
+	for id in repair_quote.materials:
+		check(s.production.available(id)==int(repair_before.production.inventory.get(id,0))-int(repair_quote.materials[id]),"Exact single repair debit "+id)
+	check(not s.production.consume_reservation(repair_id) and not s.production.release_reservation(repair_id),"Generic stock caller cannot finish or release typed paid feeder repair")
+	check(not s.production.consume_power_repair(repair_id,Power.receipt(s.commissioned_power.route)) and not s.production.reserve_power_repair(repair_quote.materials,repair_id,Power.receipt(s.commissioned_power.route)),"Typed repair cannot complete on its start boundary or reserve the bill twice")
+	var requested:=checkpoint();bad=requested.duplicate(true)
+	for r in bad.construction.buildings:
+		if r.id==hub:r.repair_labor=1
+	check(s.load_snapshot(bad).is_empty() and checkpoint()==requested,"Requested paid repair cannot claim any labor before its first eligible day")
+	check(not s.command({"api":1,"action":"retire_power","hub":hub,"day":day},day).ok and not s.command({"api":1,"action":"repair","instance_id":hub},day).ok,"Retirement or duplicate same endpoint repair rejected while work pending")
+	if not need(s.command({"api":1,"action":"set_crew","instance_id":hub,"workers":0},day).ok and step_with_ecology(day+1),"Actual voluntary crew-zero wait produces saved outage without fabricating repair labor"):quit(1);return
+	last=s.commissioned_power.history.back()
+	if not need(not last.hub_ready and last.delivered==0 and last.job==second.job_id and last.workers>0 and s.production.job(second.job_id).labor_done==0 and s.production.available("oak_plank")==7 and s.construction.get_instance(hub).repair_active,"Actual assigned production stays zero throughout unstaffed transformer maintenance"):quit(1);return
+	var pending_repair:=checkpoint()
+	restored=s.load_snapshot(pending_repair)
+	if not need(not restored.is_empty(),"Real full game save during paid pending feeder repair"):quit(1);return
+	e=restored.ecology
+	check(checkpoint()==pending_repair,"Exact pending repair normalized save replay")
+	bad=pending_repair.duplicate(true);bad.commissioned_power.schema=1
+	check(s.load_snapshot(bad).is_empty() and checkpoint()==pending_repair,"Legacy power schema cannot hide real paid maintenance")
+	bad=pending_repair.duplicate(true);bad.production.reservations[repair_id].erase("power_repair")
+	check(s.load_snapshot(bad).is_empty() and checkpoint()==pending_repair,"Missing independent maintenance evidence rejects pending save")
+	bad=pending_repair.duplicate(true);bad.production.reservations[repair_id].hour+=24
+	check(s.load_snapshot(bad).is_empty() and checkpoint()==pending_repair,"Moving the paid start day cannot rewrite actual historical outage")
+	bad=pending_repair.duplicate(true);bad.production.reservations[repair_id].power_repair.completed_hour=day*24
+	check(s.load_snapshot(bad).is_empty() and checkpoint()==pending_repair,"Pending repair cannot claim paid completion")
+	if not need(s.command({"api":1,"action":"set_crew","instance_id":hub,"workers":2},day).ok,"Assign ordinary willing repair crew"):quit(1);return
+	for i in 10:
+		if s.construction.is_operational(hub):break
+		if not step_with_ecology(day+1):quit(1);return
+	var repaired:Dictionary=s.construction.get_instance(hub)
+	repair_receipt=s.production.reservation(repair_id)
+	if not need(s.construction.is_operational(hub) and repaired.repair_log.size()==1 and repaired.repair_log[0].day==day and repaired.condition==10000 and repair_receipt.status=="consumed" and int(repair_receipt.power_repair.completed_hour)==day*24 and s.commissioned_power.active(),"Actual ordinary named paid repair resets condition and restores original feeder without replacement hardware"):quit(1);return
+	var completion_day:=day
+	for i in 6:
+		if s.production.job(second.job_id).status=="completed":break
+		if not step_with_ecology(day+1):quit(1);return
+	if not need(s.production.job(second.job_id).status=="completed" and s.production.available("oak_plank")==14 and s.commissioned_power.history.back().delivered==8 and s.commissioned_power.active(),"Actual next clear powered shift completes original second paid plank job exactly once after repair"):quit(1);return
+	for r in s.commissioned_power.history:
+		if int(r.day)>repair_day and int(r.day)<=completion_day:
+			check(not r.hub_ready and int(r.delivered)==0,"Historical feeder outage preserved across actual repair interval")
+	var maintained:=checkpoint();restored=s.load_snapshot(maintained)
+	if not need(not restored.is_empty(),"Actual full session restore after paid in-service repair and resumed production"):quit(1);return
+	e=restored.ecology
+	check(checkpoint()==maintained and s.production.reservation(Power.receipt(s.commissioned_power.route))==receipt and s.production.available("solar_cell")==0,"Exact paid route/hardware/repair history; no replacement hardware or refund")
+	bad=maintained.duplicate(true);bad.production.reservations[repair_id].power_repair.completed_hour+=24
+	check(s.load_snapshot(bad).is_empty() and checkpoint()==maintained,"Independent typed completion hour cannot diverge from actual construction repair log")
+	bad=maintained.duplicate(true)
+	for r in bad.construction.buildings:
+		if r.id==hub:r.repair_log[0].day-=1
+	check(s.load_snapshot(bad).is_empty() and checkpoint()==maintained,"Changed construction repair log cannot rewrite independently recorded paid completion")
+	# Repeat transformer maintenance and overlap source/load maintenance.
+	# Existing ownership remains one fixed feeder; original hardware is
+	# never bought/credited again. Save and replay multiple independent
+	# exact serials before resuming the third real powered batch.
+	var repair_ids:Array=[]
+	for site_id in [source,hub,load_id]:
+		var bill:Dictionary=s.construction.maintenance_repair_quote(site_id).materials
+		if site_id!=hub:
+			for id in bill:
+				if not need(not Trade.ELECTRICAL_IMPORTS.has(id) and s.production.credit_external(id,int(bill[id]),"fixture:power:maintenance:"+site_id+":"+id),"Explicit existing non-equipment site repair supply "+site_id+" "+id):quit(1);return
+		var serial_no:=int(s.construction.get_instance(site_id).repair_serial)+1
+		repair_ids.append(s.construction._repair_receipt(site_id,serial_no))
+		if not need(s.command({"api":1,"action":"repair","instance_id":site_id},day).ok and s.command({"api":1,"action":"set_crew","instance_id":site_id,"workers":2},day).ok,"Actual repeated/overlapping paid repair at "+site_id):quit(1);return
+	if not need(s.commissioned_power.view(hub).repair_pending and s.commissioned_power.active() and not s.command({"api":1,"action":"retire_power","hub":hub,"day":day},day).ok,"Attached maintenance is visible and retirement stays locked until all paid work completes"):quit(1);return
+	if not need(step_with_ecology(day+1),"Actual overlapping endpoint outage day"):quit(1);return
+	last=s.commissioned_power.history.back()
+	check(not last.source_ready and not last.hub_ready and not last.load_ready and int(last.generation)==0 and int(last.delivered)==0,"All three ordinary repairs temporarily stop exact feeder service")
+	for i in 12:
+		if sites.all(func(id):return s.construction.is_operational(id)):break
+		if not step_with_ecology(day+1):quit(1);return
+	if not need(sites.all(func(id):return s.construction.is_operational(id)) and s.commissioned_power.active() and not s.commissioned_power.view(hub).repair_pending,"All three original endpoints become operational again, same paid feeder"):quit(1);return
+	for id in repair_ids:
+		var paid_repair:Dictionary=s.production.reservation(id)
+		check(paid_repair.status=="consumed" and int(paid_repair.power_repair.completed_hour)>int(paid_repair.hour),"Each repeated endpoint repair has its own exact consumed ordinary bill "+id)
+	var repeated:=checkpoint();restored=s.load_snapshot(repeated)
+	if not need(not restored.is_empty(),"Actual multiple completed endpoint repair histories survive full connected restore"):quit(1);return
+	e=restored.ecology
+	check(checkpoint()==repeated and s.construction.get_instance(hub).repair_log.size()==2 and s.production.reservation(Power.receipt(s.commissioned_power.route))==receipt,"Exact repeated serials preserved without changing original commissioning receipt")
+	if s.production.available("oak_log")<10:
+		if not need(s.production.credit_external("oak_log",10,"fixture:power:third-batch-log"),"Explicit finite third ordinary recipe input fixture"):quit(1);return
+	var third:Dictionary=s.command({"api":1,"action":"start_recipe","instance_id":load_id,"recipe_id":"plank_oak_log","workers":2},day)
+	if not need(third.ok,"Actual third paid recipe starts after all endpoint repairs"):quit(1);return
+	for i in 6:
+		if s.production.job(third.job_id).status=="completed":break
+		if not step_with_ecology(day+1):quit(1);return
+	if not need(s.production.job(third.job_id).status=="completed" and s.production.available("oak_plank")==21 and s.commissioned_power.history.back().delivered==8,"Actual third ordinary powered batch completes exactly once after repeated overlapping maintenance"):quit(1);return
 	if not need(s.command({"api":1,"action":"retire_power","hub":hub,"day":day},day).ok and not s.commissioned_power.active() and not s.construction.recipe_quote(load_id,"plank_oak_log",s.current_techs(),s.current_era(),1).ready,"Explicit permanent retirement stops new powered work, no returned hardware"):quit(1);return
 	if not need(s.command({"api":1,"action":"repair","instance_id":hub},day).ok and s.command({"api":1,"action":"set_crew","instance_id":hub,"workers":2},day).ok,"Actual endpoint repair enabled after permanent retirement"):quit(1);return
-	if not need(step_with_ecology(day+2) and s.construction.is_operational(hub) and s.construction.get_instance(hub).repair_log.size()==1 and s.production.available("oak_plank")==7 and s.production.audit().valid and s.money.audit().valid,"Ordinary simulation continues after retirement, no extra output"):quit(1);return
+	if not need(step_with_ecology(day+2) and s.construction.is_operational(hub) and s.construction.get_instance(hub).repair_log.size()==3 and s.production.available("oak_plank")==21 and s.production.audit().valid and s.money.audit().valid,"Ordinary simulation continues after retirement, no extra output"):quit(1);return
 	var retired:=checkpoint();restored=s.load_snapshot(retired)
 	if not need(not restored.is_empty(),"Real retired full-session history restores"):quit(1);return
 	e=restored.ecology
 	check(checkpoint()==retired and s.commissioned_power.retired_day>=0 and s.production.available("solar_cell")==0,"Exact retired state and no stock refund")
+	bad=retired.duplicate(true)
+	var ordinary_id:String=s.construction._repair_receipt(hub,3)
+	var ordinary_day:int=s.construction.get_instance(hub).repair_log.back().day
+	bad.production.reservations[ordinary_id]["power_repair"]={"commission":Power.receipt(s.commissioned_power.route),"completed_hour":ordinary_day*24}
+	check(s.load_snapshot(bad).is_empty() and checkpoint()==retired,"A legitimate ordinary post-retirement receipt cannot be misrepresented as an in-service feeder repair")
 	var supply:=ResourceSupply.new(s.catalog)
 	for id in Trade.ELECTRICAL_IMPORTS:
 		var routes:=supply.source_routes(id,9,true)
 		check(routes.size()==1 and routes[0].kind=="finite_external_trade" and supply.source_routes(id,9,false).is_empty(),"Exact external-only source guide "+id)
 	s.close_site_clearance()
-	print("CITY_COMMISSIONED_POWER_SESSION_QA checks=",checks," failures=",failures," day=",day," installed=",install_day," paid_equipment=",paid_total," consumed_cable=",q.requirements.insulated_cable," planks=7")
+	print("CITY_COMMISSIONED_POWER_SESSION_QA checks=",checks," failures=",failures," day=",day," installed=",install_day," paid_equipment=",paid_total," consumed_cable=",q.requirements.insulated_cable," planks=21 maintenance_day=",completion_day)
 	quit(1 if failures else 0)

@@ -139,3 +139,5 @@ Every active AS task requires exact task ID, claimed files, actual base commit; 
 - ✅ Additional AS-U03 long-run safety: at dense history cap, halt intake while retaining all 2,048 rows; continue bounded sparse drain progress until retained mass reaches zero even after long outages. The existing construction demolition allowlist still excludes the wastewater endpoints, and the UI now says so. Future reusable networks and actual endpoint demolition are separate extensions.
 
 - ✅ AS-U03 exact endpoint removal extension: only the fully retired, drained, paid route endpoints may be demolished through the ordinary researched salvage owner; historical hygiene and original pipe ownership persist. 103/103 connected session. No broad demolition permission.
+
+- ✅ AS-U11 / AS-U01 maintenance substep: in-service paid repairs now pause an exact commissioned endpoint and resume the same feeder after actual named work. Each typed receipt is the existing repair bill, no replacement hardware or duplicate resource credit. Repeated/overlapping actual repairs and history validated; one feeder/2,048-day record cap remains.

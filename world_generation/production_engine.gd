@@ -299,6 +299,35 @@ func commit_power_hardware(requirements:Dictionary,receipt_id:String)->bool:
 	_reservations[receipt_id]={"status":"consumed","requirements":_normalized(requirements),"hour":clock}
 	return true
 
+# An in-service feeder repair uses the ordinary construction escrow once.
+# Independent typed completion evidence is written into that same receipt;
+# no second bill, free hardware, or separate stock credit is created.
+func _power_repair_identity(id:String)->bool:
+	var fields:=id.split(":")
+	if fields.size()!=4 or fields[0]!="build" or fields[2]!="repair" or not fields[1].begins_with("BUILD-"):return false
+	var number:=fields[1].trim_prefix("BUILD-")
+	return number.length()==8 and number.is_valid_int() and int(number)>0 and fields[1]=="BUILD-%08d"%int(number) and fields[3].is_valid_int() and str(int(fields[3]))==fields[3] and int(fields[3])>=1 and int(fields[3])<=4096
+
+func _power_repair_commission(id:String,records:Dictionary,hour:int)->bool:
+	if not id.begins_with("power-commission:"):return false
+	var row:Variant=records.get(id,{})
+	return row is Dictionary and row.get("status")=="consumed" and _whole(row.get("hour"),0,hour)
+
+func reserve_power_repair(requirements:Dictionary,id:String,commission:String)->bool:
+	if not _ready() or clock%24!=0 or not _power_repair_identity(id) or not _power_repair_commission(commission,_reservations,clock):return _fail("Invalid paid feeder repair boundary")
+	if not _reserve(requirements,id):return false
+	_reservations[id]["power_repair"]={"commission":commission,"completed_hour":-1}
+	return true
+
+func consume_power_repair(id:String,commission:String)->bool:
+	if not _ready() or clock%24!=0 or not _power_repair_identity(id):return _fail("Invalid paid feeder repair completion boundary")
+	var row:Dictionary=_reservations.get(id,{})
+	var evidence:Dictionary=row.get("power_repair",{})
+	if row.get("status")!="reserved" or evidence.get("commission")!=commission or evidence.get("completed_hour")!=-1 or int(row.get("hour",clock))>=clock or not _power_repair_commission(commission,_reservations,int(row.hour)):return _fail("Invalid exact feeder repair escrow")
+	if not _consume(id):return false
+	_reservations[id].power_repair.completed_hour=clock
+	return true
+
 func reserve_inputs(requirements:Dictionary,receipt_id:String)->bool:
 	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
 	if receipt_id.begins_with("production:") or receipt_id.begins_with("market-release:") or receipt_id.begins_with("trade:") or receipt_id.begins_with("power-commission:"):return _fail("Private production receipt namespace")
@@ -317,7 +346,7 @@ func _reserve(requirements:Dictionary,receipt_id:String)->bool:
 
 func consume_reservation(receipt_id:String)->bool:
 	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
-	if receipt_id.begins_with("production:") or receipt_id.begins_with("market-release:") or receipt_id.begins_with("trade:") or receipt_id.begins_with("power-commission:"):return _fail("Private production receipt")
+	if receipt_id.begins_with("production:") or receipt_id.begins_with("market-release:") or receipt_id.begins_with("trade:") or receipt_id.begins_with("power-commission:") or _reservations.get(receipt_id,{}).has("power_repair"):return _fail("Private production receipt")
 	return _consume(receipt_id)
 func _consume(receipt_id:String)->bool:
 	if not _reservations.has(receipt_id) or _reservations[receipt_id].status!="reserved":return _fail("Reservation unavailable")
@@ -326,7 +355,7 @@ func _consume(receipt_id:String)->bool:
 
 func release_reservation(receipt_id:String)->bool:
 	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
-	if receipt_id.begins_with("production:") or receipt_id.begins_with("market-release:") or receipt_id.begins_with("trade:") or receipt_id.begins_with("power-commission:"):return _fail("Private production receipt")
+	if receipt_id.begins_with("production:") or receipt_id.begins_with("market-release:") or receipt_id.begins_with("trade:") or receipt_id.begins_with("power-commission:") or _reservations.get(receipt_id,{}).has("power_repair"):return _fail("Private production receipt")
 	return _release(receipt_id)
 func _release(receipt_id:String)->bool:
 	if not _reservations.has(receipt_id) or _reservations[receipt_id].status!="reserved":return _fail("Reservation unavailable")
@@ -574,6 +603,12 @@ func restore(s:Dictionary)->bool:
 	for id in s.reservations:
 		var r=s.reservations[id]
 		if not id is String or not _id_ok(id) or not r is Dictionary or r.get("status") not in ["reserved","consumed","released"] or not _valid_units(r.get("requirements")) or not _whole(r.get("hour"),0,int(s.clock)):return _fail("Invalid reservation")
+		if r.has("power_repair"):
+			var ev=r.power_repair
+			if not _power_repair_identity(id) or not ev is Dictionary or ev.size()!=2 or not ev.get("commission") is String or not _power_repair_commission(ev.commission,s.reservations,int(r.hour)) or int(r.hour)%24!=0:return _fail("Invalid feeder repair receipt")
+			if r.status=="reserved":
+				if ev.get("completed_hour")!=-1:return _fail("Pending feeder repair claims completion")
+			elif r.status!="consumed" or not _whole(ev.get("completed_hour"),int(r.hour)+24,int(s.clock)) or int(ev.completed_hour)%24!=0:return _fail("Invalid feeder repair completion")
 		for resource_id in r.requirements:
 			if not catalog.save_resource_allowed(s.catalog_digest,resource_id):return _fail("Reservation stock absent from saved catalog")
 		if r.status in ["reserved","consumed"]:_sum_into(expected,r.requirements,-1)
@@ -631,6 +666,7 @@ func restore(s:Dictionary)->bool:
 	for id in _reservations:
 		_reservations[id].hour=int(_reservations[id].hour)
 		_reservations[id].requirements=_normalized(_reservations[id].requirements)
+		if _reservations[id].has("power_repair"):_reservations[id].power_repair.completed_hour=int(_reservations[id].power_repair.completed_hour)
 	_workshop_recent_ids.clear();_workshop_job_count=0
 	for id in _jobs:
 		for k in ["workers","elapsed_hours","labor_done","started_at","completed_at"]:_jobs[id][k]=int(_jobs[id][k])

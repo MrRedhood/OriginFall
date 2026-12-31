@@ -1754,7 +1754,7 @@ func redevelop_housing_appearance(id:String,target_definition_id:String,day:int,
 # review. No repair, escrow or requested crew is created by inspection.
 func _repair_blocker(id:String)->String:
 	var power=_power_provider()
-	if power!=null and power.locked_endpoint(id):return "Retire the commissioned feeder before requesting endpoint repair."
+	if power!=null and power.locked_endpoint(id) and not power.can_begin_maintenance(id):return "Wait for the completed feeder workday before requesting endpoint repair."
 	if pending_work() or not _records.has(id):return "clock_busy_or_unknown_building"
 	var r:Dictionary=_records[id]
 	if r.status!="complete" or Portable.active(r) or int(r.condition)>=MAX_CONDITION:return "repair_not_needed_or_unavailable"
@@ -1808,12 +1808,26 @@ func maintenance_repair_quote(id:String)->Dictionary:
 	var slots:=maxi(0,_crew_total-_sum_crew(id))
 	# This is only the current requested-position quota. Real named willing
 	# workers are selected by the existing career owner on the actual workday.
-	return _result(blocker.is_empty(),blocker,{"id":id,"definition_id":str(r.definition_id),"name":str(d.name),"day":_day,"condition":int(r.condition),"materials":materials,"available":available,"missing":_missing(materials),"labor_hours":maxi(8,int(d.stages[0].labor_hours)/4),"available_requested_slots":slots,"initial_requested_workers":mini(1,slots),"workers_guaranteed":false,"suspends_operation":true,"receipt_capacity":int(_stock.receipt_capacity_remaining()) if _stock.has_method("receipt_capacity_remaining") else null})
+	var power=_power_provider()
+	var feeder:bool=power!=null and power.locked_endpoint(id)
+	var missing:=_missing(materials)
+	if feeder and blocker.is_empty() and not missing.is_empty():blocker="Paid feeder maintenance requires all repair materials before suspending the endpoint."
+	var quote:=_result(blocker.is_empty(),blocker,{"id":id,"definition_id":str(r.definition_id),"name":str(d.name),"day":_day,"condition":int(r.condition),"materials":materials,"available":available,"missing":missing,"labor_hours":maxi(8,int(d.stages[0].labor_hours)/4),"available_requested_slots":slots,"initial_requested_workers":mini(1,slots),"workers_guaranteed":false,"suspends_operation":true,"receipt_capacity":int(_stock.receipt_capacity_remaining()) if _stock.has_method("receipt_capacity_remaining") else null})
+	if feeder:quote["feeder_maintenance"]=true
+	return quote
 
 func request_repair(id:String)->Dictionary:
 	var blocker:=_repair_blocker(id)
 	if not blocker.is_empty():return _result(false,blocker)
 	var r:Dictionary=_records[id]
+	var power=_power_provider()
+	if power!=null and power.locked_endpoint(id):
+		# In-service maintenance reserves the original site bill immediately.
+		# No owner state changes if material/receipt checks fail.
+		var rec:=_repair_receipt(id,int(r.repair_serial)+1)
+		if not str(r.receipt).is_empty() or not _stock.reserve_power_repair(_record_definition(r).maintenance,rec,power.commission_receipt()):return _result(false,"Paid feeder repair materials or receipt capacity unavailable; endpoint unchanged.")
+		r.receipt=rec
+		power.note_maintenance()
 	r.repair_serial=int(r.repair_serial)+1;r.repair_active=true;r.repair_labor=0;r.status="repairing";r.crew=mini(1,maxi(0,_crew_total-_sum_crew(id)));r.blocker=""
 	return _result(true,"",{"instance":get_instance(id)})
 
@@ -1860,7 +1874,12 @@ func _work_day(r:Dictionary,day:int)->void:
 		r.repair_labor=mini(needed,int(r.repair_labor)+available_work)
 		r.blocker=""
 		if int(r.repair_labor)>=needed:
-			if not _consume(r,rec,req):return
+			var power=_power_provider()
+			if power!=null and power.locked_endpoint(str(r.id)):
+				if not _reserved(rec,req,"reserved") or not _stock.consume_power_repair(rec,power.commission_receipt()) or not _reserved(rec,req,"consumed"):
+					r.blocker="paid feeder repair receipt invalid";return
+				r.receipt=""
+			elif not _consume(r,rec,req):return
 			r.condition=MAX_CONDITION;r.repair_active=false;r.repair_labor=0;r.crew=0;r.status="complete";r.repair_log.append({"serial":int(r.repair_serial),"day":day})
 		return
 	var i:=int(r.stage_index)
@@ -2020,6 +2039,10 @@ func is_operational(id:String)->bool:
 
 func structurally_ready(id:String)->bool:
 	return _records.has(id) and _records[id].status=="complete" and not Portable.active(_records[id]) and int(_records[id].condition)>=MIN_OPERATIONAL_CONDITION
+
+# Scalar check for the selected feeder and maintenance UI; no historical
+# building projection is needed just to show a pending repair.
+func repair_in_progress(id:String)->bool:return _records.has(id) and _records[id].status=="repairing"
 
 ## Current exact next-stage bill for a regular active construction or repair.
 ## Portable relocation uses a different work mechanism and is not projected.

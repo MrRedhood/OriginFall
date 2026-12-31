@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """AG-A02: Deterministic playable / reference-only matrix for OriginFall.
 
-Read-only cross-reference of all 4,275 registered asset identities and all
-production_catalog.json resources, recipes, workstations, and technologies
-against actual data-owner witness files.
+Read-only cross-reference of registered assets and static registrations with
+the authoritative runtime playability ledger. The static witness evidence is
+retained only as historical context, not an executable capability claim.
 
 Does NOT modify any live registry, definition, recipe, or asset file.
 """
@@ -16,6 +16,8 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
+
+from ag_runtime_evidence import EvidenceError, RuntimeEvidence
 
 KNOWN_MATERIAL_BLOCKERS: dict[str, str] = {
     "LGT-000011": "cast_bronze",
@@ -68,7 +70,7 @@ def _load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def build_matrix(repo_root: Path) -> dict[str, Any]:
+def build_static_witness_matrix(repo_root: Path) -> dict[str, Any]:
     data_dir = repo_root / "world_generation" / "game" / "data"
     wd_data = repo_root / "world_generation" / "data"
 
@@ -220,92 +222,124 @@ def build_matrix(repo_root: Path) -> dict[str, Any]:
     }
 
 
+def build_matrix(repo_root: Path, full_report: Path | None = None, *, require_full: bool = False) -> dict[str, Any]:
+    """Reconcile, never promote assets from their static registration alone."""
+    runtime = RuntimeEvidence(repo_root, full_report, require_full=require_full)
+    report = build_static_witness_matrix(repo_root)
+    old_counts = report["totals"].pop("by_classification")
+    old_prefix = report.pop("by_prefix")
+    report["scope"] = "current_runtime_classification_and_separate_historical_static_witness"
+    report["schema"] = 2
+    report["runtime_evidence"] = runtime.metadata
+    report["runtime_domain_counts"] = runtime.ledger["counts"]
+    report["runtime_gameplay_only_building_ids"] = runtime.gameplay_only_building_ids
+    report["historical_static_material_notes"] = report.pop("material_blockers")
+    report["historical_static_classification_counts"] = old_counts
+    report["historical_static_by_prefix"] = old_prefix
+    counts: Counter[str] = Counter()
+    by_prefix: dict[str, Counter[str]] = defaultdict(Counter)
+    for id, row in report["rows"].items():
+        row["historical_static_classification"] = row.pop("classification")
+        row["historical_material_note"] = row.pop("blocker")
+        status = runtime.status("buildings", id)
+        linked = {res: runtime.status("resources", res) for res in row["linked_resources"]}
+        row["runtime_building_status"] = status
+        row["linked_resource_runtime_statuses"] = linked
+        if status != "not_in_runtime_domain":
+            classification = "runtime_building_" + status
+            detail = runtime.row("buildings", id)
+            if detail is not None:
+                row["runtime_building_evidence"] = detail
+        elif linked:
+            # Runtime resource playability does not prove this visual has an
+            # active scene, production binding, or independently playable role.
+            classification = "linked_stock_resource_playable" if "playable" in linked.values() else "linked_stock_reference_or_unclassified"
+        elif row["living_witnesses"]:
+            classification = "living_registration_only"
+        else:
+            classification = "asset_not_classified_by_runtime_ledger"
+        row["classification"] = classification
+        counts[classification] += 1
+        by_prefix[row["prefix"]][classification] += 1
+    report["totals"]["by_classification"] = dict(sorted(counts.items()))
+    report["by_prefix"] = {p: dict(sorted(c.items())) for p, c in sorted(by_prefix.items())}
+    report["runtime_material_summary"] = runtime.material_summary()
+    report["historical_target_reconciliation"] = {
+        id: {
+            "former_static_material_note": resource,
+            "current_runtime_status": runtime.status("buildings", id),
+            "current_resource_status": runtime.status("resources", resource),
+            "current_material_provenance": runtime.resource_provenance(resource),
+            "current_building_evidence": runtime.row("buildings", id),
+        }
+        for id, resource in sorted(KNOWN_MATERIAL_BLOCKERS.items())
+    }
+    return report
+
+
 def render_markdown(report: dict[str, Any]) -> str:
     t = report["totals"]
+    evidence = report["runtime_evidence"]
     lines = [
-        "# AG-A02 — Playable / Reference-Only Matrix",
+        "# AG-A02 — Runtime-reconciled asset matrix",
         "",
-        f"- **Registered asset identities:** `{t['asset_identities']}`",
-        f"- **Workstations (`production_catalog.json`):** `{t['workstations']}`",
-        f"- **Technologies (`production_catalog.json`):** `{t['technologies']}`",
-        f"- **Recipes:** `{t['recipes']}` (`{t['recipes_by_workstation_status']}`)",
-        f"- **Resources:** `{t['resources']}` (`{t['resources_by_recipe_status']}`)",
-        f"- **Dependency cycles:** `{t['dependency_report_cycles']}` · **Uncovered resources:** `{t['dependency_report_uncovered_resources']}`",
+        f"- **Registered visual identities:** {t['asset_identities']}",
+        f"- **Runtime ledger SHA-256:** `{evidence['ledger_sha256']}`",
+        f"- **Evidence level:** `{evidence['verification']}`",
+        f"- **Runtime input fingerprint:** `{evidence['runtime_source_fingerprint']['sha256']}` ({evidence['runtime_source_fingerprint']['file_count']} files)",
+        "- The runtime ledger is conditional owner-backed capability, not a guarantee of stock availability, research eligibility or actual deployment. A full-report digest match verifies the evidence bytes; only a fresh Godot compiler invocation proves the current source reproduces them.",
+        "- The separate historical AG-A02 outputs and static registration counts are preserved. A registered workstation or exterior definition is not evidence of a playable building or recipe.",
         "",
-        "> **Note:** `executable_witnessed` here reflects strict static data-owner witness files (construction definitions, expansions, workplaces, workstations). Runtime playability checks (such as Dot's `CITY_PLAYABILITY_QA`: 852 playable / 1,512 reference-only construction plans) also evaluate dynamic research/material chains.",
+        "## Current runtime domain counts (authoritative compact ledger)",
         "",
-        "## Asset Identities by Classification",
-        "",
-        "| Classification | Count |",
-        "|---|---:|",
+        "| Domain | Playable | Reference-only |",
+        "|---|---:|---:|",
     ]
-    for cls, cnt in t["by_classification"].items():
-        lines.append(f"| `{cls}` | {cnt} |")
-
-    lines.extend([
-        "",
-        "## Construction Witness Files",
-        "",
-        "| Witness File | Extracted IDs |",
-        "|---|---:|",
-    ])
-    for fname, cnt in sorted(report["construction_witness_file_counts"].items()):
-        lines.append(f"| `{fname}` | {cnt} |")
-
-    lines.extend([
-        "",
-        "## Classification Breakdown by ID Prefix",
-        "",
-        "| Prefix | executable_witnessed | material_blocked | living_ecology | stock_with_recipe | stock_external_or_reference | visual_only_reference |",
-        "|---|---:|---:|---:|---:|---:|---:|",
-    ])
-    for prefix, counts in report["by_prefix"].items():
-        lines.append(
-            f"| `{prefix}` | {counts.get('executable_witnessed', 0)} | "
-            f"{counts.get('material_blocked', 0)} | {counts.get('living_ecology', 0)} | "
-            f"{counts.get('stock_with_recipe', 0)} | {counts.get('stock_external_or_reference', 0)} | "
-            f"{counts.get('visual_only_reference', 0)} |"
-        )
-
-    lines.extend([
-        "",
-        "## Known Material-Blocked Plans",
-        "",
-        "| Plan ID | Blocker |",
-        "|---|---|",
-    ])
-    for pid, blocker in report["material_blockers"].items():
-        lines.append(f"| `{pid}` | `{blocker}` |")
-
+    for domain, counts in report["runtime_domain_counts"].items():
+        lines.append(f"| {domain} | {counts['playable']} | {counts['reference_only']} |")
+    lines.extend(["", f"Gameplay-only building IDs absent from the visual register: `{', '.join(report['runtime_gameplay_only_building_ids'])}`. Do not compare the full building-domain count directly to the visual register.", "", "## Visual identity classification", "", "| Classification | Count |", "|---|---:|"])
+    for name, count in t["by_classification"].items():
+        lines.append(f"| `{name}` | {count} |")
+    lines.extend(["", "`linked_stock_resource_playable` means at least one linked stock ID is runtime-playable, not that the visual itself has an implemented gameplay role. `living_registration_only` is static registry evidence, not a runtime population or mesh certification.", "", "## Former five material targets", "", "| Plan | Former static concern | Current runtime status | Current material provenance |", "|---|---|---|---|"])
+    for id, row in report["historical_target_reconciliation"].items():
+        lines.append(f"| `{id}` | `{row['former_static_material_note']}` | {row['current_runtime_status']} | {row['current_material_provenance']} |")
+    material = report["runtime_material_summary"]
+    if material is None:
+        lines.extend(["", "**Material availability remains unverified here.** Supply an exact matching full runtime report to distinguish unwitnessed source chains, finite imports and commissioning; no static producer list can establish those facts."])
+    else:
+        lines.extend(["", "## Full-report source evidence", "", f"- Playable construction-stage gaps: {material['construction_stage_missing_plan_counts']['playable']}", f"- Reference-only construction-stage gaps: {material['construction_stage_missing_plan_counts']['reference_only']}", f"- Playable resources lacking abstract source-chain witness: {len(material['playable_resources_without_abstract_source_chain'])}", f"- Playable recipes lacking abstract input-chain witness: {len(material['playable_recipes_without_abstract_input_chain'])}", "- Finite import quantities and commissioning demands are not domestic supply or recurring stock. See AG-A05 for exact per-material evidence."])
+    lines.extend(["", "## Historical static classification (not current runtime truth)", "", "| Original static label | Count |", "|---|---:|"])
+    for name, count in report["historical_static_classification_counts"].items():
+        lines.append(f"| `{name}` | {count} |")
     return "\n".join(lines) + "\n"
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="AG-A02 playable/reference-only matrix")
+    parser = argparse.ArgumentParser(description="AG-A02 runtime-reconciled asset matrix")
     parser.add_argument("--repo-root", type=Path, default=Path("."))
     parser.add_argument("--out-dir", type=Path, default=Path("antigravity/audits/AG-A02"))
+    parser.add_argument("--full-report", type=Path, help="Exact fresh Godot compiler full report")
+    parser.add_argument("--require-full-report", action="store_true")
+    parser.add_argument("--check-output", action="store_true", help="Check generated reconciled outputs without rewriting them")
     args = parser.parse_args(argv)
-
     repo_root = args.repo_root.resolve()
     out_dir = args.out_dir if args.out_dir.is_absolute() else (repo_root / args.out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
-
-    report = build_matrix(repo_root)
-    (out_dir / "playable_matrix.json").write_text(
-        json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
-    )
-    (out_dir / "playable_matrix_summary.md").write_text(render_markdown(report), encoding="utf-8")
-
-    t = report["totals"]
-    print(
-        f"AG-A02 assets={t['asset_identities']} "
-        f"exec={t['by_classification'].get('executable_witnessed', 0)} "
-        f"blocked={t['by_classification'].get('material_blocked', 0)} "
-        f"living={t['by_classification'].get('living_ecology', 0)} "
-        f"stock_recipe={t['by_classification'].get('stock_with_recipe', 0)} "
-        f"stock_ref={t['by_classification'].get('stock_external_or_reference', 0)} "
-        f"visual_ref={t['by_classification'].get('visual_only_reference', 0)}"
-    )
+    try:
+        report = build_matrix(repo_root, args.full_report, require_full=args.require_full_report)
+        outputs = {"runtime_reconciled_matrix.json": json.dumps(report, indent=2, ensure_ascii=False, sort_keys=True) + "\n", "runtime_reconciled_summary.md": render_markdown(report)}
+        if args.check_output:
+            for name, text in outputs.items():
+                if (out_dir / name).read_text(encoding="utf-8") != text:
+                    raise EvidenceError(f"Stale reconciled output: {name}")
+        else:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            for name, text in outputs.items():
+                (out_dir / name).write_text(text, encoding="utf-8")
+    except (EvidenceError, OSError) as exc:
+        print(f"AG-A02 evidence error: {exc}", file=sys.stderr)
+        return 2
+    t = report["runtime_domain_counts"]["buildings"]
+    print(f"AG-A02 assets={report['totals']['asset_identities']} playable_buildings={t['playable']} reference_buildings={t['reference_only']} evidence={report['runtime_evidence']['verification']}")
     return 0
 
 

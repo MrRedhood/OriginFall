@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AG-A05: Deterministic material & asset evidence handoff for the 5 blocked plans.
+"""AG-A05: Runtime-reconciled material & asset evidence for five historical targets.
 
 Read-only audit covering:
 - cast_bronze blockers: LGT-000011, LGT-000019, LGT-000022
@@ -21,8 +21,10 @@ import argparse
 import hashlib
 import json
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
+
+from ag_runtime_evidence import EvidenceError, RuntimeEvidence
 
 TARGET_PLAN_IDS = ("LGT-000011", "LGT-000019", "LGT-000022", "BLD-000928", "BLD-000929")
 
@@ -85,7 +87,7 @@ def extract_visual_file_evidence(repo_root: Path, profile: dict[str, Any]) -> di
         if not isinstance(val, str):
             continue
         clean = val.split("#", 1)[0].strip()
-        if not clean or clean in seen or not clean.startswith(("assets/", "docs/", "world_generation/")):
+        if not clean or clean in seen or ".." in PurePosixPath(clean).parts or not clean.startswith(("assets/", "docs/", "world_generation/")):
             continue
         seen.add(clean)
         full = repo_root / clean
@@ -113,7 +115,7 @@ def extract_visual_file_evidence(repo_root: Path, profile: dict[str, Any]) -> di
     }
 
 
-def analyze_material_closure(repo_root: Path) -> dict[str, Any]:
+def analyze_static_material_evidence(repo_root: Path) -> dict[str, Any]:
     pc_path = repo_root / "world_generation" / "data" / "production_catalog.json"
     profiles_dir = repo_root / "world_generation" / "game" / "data" / "asset_profiles"
     resolver_path = repo_root / "assets" / "manifests" / "refined_metal_material_visual_resolver.json"
@@ -138,7 +140,7 @@ def analyze_material_closure(repo_root: Path) -> dict[str, Any]:
             "id": rec.get("id"),
             "workstation": rec.get("workstation"),
             "era": rec.get("era"),
-            "technology": rec.get("technology"),
+            "technology": rec.get("tech", rec.get("technology")),
             "inputs": inputs,
             "outputs": outputs,
         }
@@ -239,104 +241,127 @@ def analyze_material_closure(repo_root: Path) -> dict[str, Any]:
     }
 
 
+def analyze_material_closure(repo_root: Path, full_report: Path | None = None, *, require_full: bool = False) -> dict[str, Any]:
+    runtime = RuntimeEvidence(repo_root, full_report, require_full=require_full)
+    report = analyze_static_material_evidence(repo_root)
+    report["schema"] = 2
+    report["scope"] = "runtime_reconciled_material_provenance_and_separate_historical_static_evidence"
+    report["runtime_evidence"] = runtime.metadata
+    report["runtime_domain_counts"] = runtime.ledger["counts"]
+    report["file_evidence_scope"] = "Presence and hash in the local checkout only; absence in a sparse checkout does not prove a missing Git source."
+    report["historical_static_hypotheses"] = report.pop("gaps")
+    for id, plan in report["target_plans"].items():
+        material = "cast_bronze" if id.startswith("LGT-") else "aluminum_ingot"
+        plan.pop("expected_blocker", None)
+        plan["historical_material_concern"] = material
+        plan["runtime_status"] = runtime.status("buildings", id)
+        plan["runtime_evidence"] = runtime.row("buildings", id)
+        plan["material_provenance"] = runtime.resource_provenance(material)
+    for id, res in report["resource_audit"].items():
+        res["runtime_status"] = runtime.status("resources", id)
+        res["runtime_evidence"] = runtime.row("resources", id)
+        res["runtime_provenance"] = runtime.resource_provenance(id)
+        for recipe in res["producer_recipes"] + res["consumer_recipes"]:
+            recipe["runtime_status"] = runtime.status("recipes", recipe["id"])
+            recipe["runtime_evidence"] = runtime.row("recipes", recipe["id"])
+    report["runtime_material_summary"] = runtime.material_summary()
+    report["current_target_materials"] = {}
+    for material in ("cast_bronze", "aluminum_ingot"):
+        plans = [id for id, plan in report["target_plans"].items() if plan["historical_material_concern"] == material]
+        report["current_target_materials"][material] = {
+            "plan_ids": plans,
+            "playable_plan_ids": [id for id in plans if runtime.status("buildings", id) == "playable"],
+            "reference_plan_ids": [id for id in plans if runtime.status("buildings", id) == "reference_only"],
+            "runtime_resource_status": runtime.status("resources", material),
+            "runtime_resource_provenance": runtime.resource_provenance(material),
+            "runtime_resource_evidence": runtime.row("resources", material),
+            "plans_with_unwitnessed_stage_material": None if runtime.full is None or any(runtime.row("buildings", id) is None for id in plans) else [id for id in plans if material in (runtime.row("buildings", id) or {}).get("unwitnessed_material_routes", [])],
+        }
+    return report
+
+
 def render_markdown(report: dict[str, Any]) -> str:
+    evidence = report["runtime_evidence"]
     lines = [
-        "# AG-A05 — Material & Asset Evidence Handoff (5 Blocked Plans)",
+        "# AG-A05 — Runtime-reconciled material provenance",
         "",
+        f"- **Runtime ledger SHA-256:** `{evidence['ledger_sha256']}`",
+        f"- **Expected full report SHA-256:** `{evidence['expected_full_report_sha256']}`",
+        f"- **Evidence level:** `{evidence['verification']}`",
         f"- **production_catalog.json SHA-256:** `{report['production_catalog_sha256']}`",
-        f"- **refined_metal_material_visual_resolver.json SHA-256:** `{report['resolver_sha256']}`",
-        f"- **Missing target profiles:** `{len(report['missing_target_profiles'])}`",
-        "- **Boundary:** Read-only evidence handoff. Dot owns live `production_catalog.json`, geology, and the 5-plan closure. Astra owns powered industrial dispatch.",
+        f"- **Visual resolver SHA-256:** `{report['resolver_sha256']}`",
+        "- Runtime capabilities, construction-stage material reachability, finite external stock and commissioning are distinct evidence. No import is described as domestic sourcing or replenishing stock.",
+        "- The original static AG-A05 outputs remain historical evidence. Their five-plan blocker hypothesis is not today's runtime classification.",
+        "- Local visual file presence is scoped to the available checkout, not a proof of absence from Git.",
         "",
-        "## 1. Blocked Construction Plans",
+        "## Historical five plans, reconciled against the runtime ledger",
         "",
-        "| Plan ID | Name | Blocker | Shard | Verified Visual Files |",
+        "| Plan | Former material concern | Current classification | Construction-stage bill from finite import | Unwitnessed construction-stage materials |",
         "|---|---|---|---|---|",
     ]
-    for pid, info in report["target_plans"].items():
-        if not info.get("found"):
-            lines.append(f"| `{pid}` | MISSING | — | — | — |")
-            continue
-        f_ok = sum(1 for f in info["files"] if f.get("exists"))
-        lines.append(
-            f"| `{pid}` | {info.get('name')} | `{info.get('expected_blocker')}` | `{info.get('shard')}` | {f_ok}/{len(info['files'])} exist |"
-        )
-
-    lines.extend(["", "## 2. Exact Recipe Chain Status", ""])
-    for gap in report["gaps"]:
-        lines.append(f"### `{gap['material']}` — blocks {', '.join(f'`{p}`' for p in gap['blocked_plans'])}")
-        lines.append(f"- **Existing recipes in catalog:** `{gap['existing_downstream_recipes']}`")
-        lines.append(f"- **Missing upstream recipe producers:** `{gap['missing_upstream_recipes_for']}`")
-        lines.append(f"- **Existing catalog workstations:** `{gap['existing_workstations_in_catalog']}`")
-        lines.append(f"- **Owner:** {gap['owner_for_closure']}")
-        lines.append("- **Missing raw/source steps:**")
-        for s in gap["missing_raw_sources"]:
-            lines.append(f"  - {s}")
-        lines.append("")
-
-    lines.extend([
-        "## 3. Verified Existing Source/Asset Candidates",
-        "",
-        "### Bronze / Copper / Tin Chain",
-        "",
-        "| Asset ID | Name | Shard | In `workstations` |",
-        "|---|---|---|---|",
-    ])
-    for aid, info in report["bronze_chain_assets"].items():
-        lines.append(
-            f"| `{aid}` | {info.get('name', 'MISSING')} | `{info.get('shard', '—')}` | `{info.get('registered_workstation', False)}` |"
-        )
-
-    lines.extend([
-        "",
-        "### Aluminum / Bauxite Chain",
-        "",
-        "| Asset ID | Name | Shard | In `workstations` |",
-        "|---|---|---|---|",
-    ])
-    for aid, info in report["aluminum_chain_assets"].items():
-        lines.append(
-            f"| `{aid}` | {info.get('name', 'MISSING')} | `{info.get('shard', '—')}` | `{info.get('registered_workstation', False)}` |"
-        )
-
-    lines.extend([
-        "",
-        "## 4. Metal Visual Resolver Coverage",
-        "",
-        f"- Mapped keys found: `{sorted(report['resolver_mappings'].keys())}`",
-        "",
-        "## 5. Key Integration Recommendation for Dot",
-        "",
-        "1. **`cast_bronze` is closer than `aluminum_ingot`:** `copper_ingot`, `bronze_stock`, and `cast_bronze_stock` recipes already exist on `BLD-000221` and `BLD-000223`, and all ore/smelter/refinery/foundry visual assets (`PRS-000139/140/143`, `BLD-000182/183`, `BLD-000201–203`, `BLD-000211–213`, `BLD-000221–223`) are already verified. Only finite copper/tin ore extraction and recipes producing `refined_copper` and `tin_ingot` remain.",
-        "2. **`aluminum_ingot` has verified visual assets (`PRS-000070/152`, `BLD-000210/220/230/240/250`, `BLD-005616`) but zero producer recipes and no registered workstation in `production_catalog.json`.** Real closure should wait for finite bauxite geology + industrial electricity gating (Astra AS-U01/U09) rather than inventing a non-powered placeholder route.",
-    ])
+    for id, plan in sorted(report["target_plans"].items()):
+        b = plan["runtime_evidence"]
+        bill = json.dumps(b.get("finite_external_material_requirements", {}), sort_keys=True) if b is not None else "unverified"
+        missing = (", ".join(b.get("unwitnessed_material_routes", [])) or "none") if b is not None and b.get("definition") else "not a construction definition" if b is not None else "unverified"
+        lines.append(f"| `{id}` | `{plan['historical_material_concern']}` | {plan['runtime_status']} | {bill} | {missing} |")
+    material = report["runtime_material_summary"]
+    if material is None:
+        lines.extend(["", "**Exact source and quantity evidence unavailable.** The checked-in compact ledger classifies the plans but does not contain individual material receipts, source routes or commissioning demand. Generate the matching full Godot report before making material-closure or domestic-source claims."])
+    else:
+        lines.extend(["", "## Finite imported stock: stages and commissioning separately", "", "Each demand assumes one copy of every relevant current playable plan, not simultaneous affordability or an unlimited building allowance. Multiple listed trade endpoints share a finite offer; they are not independent stocks. The residual is initial allotment minus this abstract one-each demand, not a current player balance.", "", "| Material | Initial finite offer | Stage total | Commissioning total | Single-offer residual | Runtime producer bindings |", "|---|---:|---:|---:|---:|---|"])
+        for id, row in sorted(material["finite_external_requirements"].items()):
+            offers = ", ".join(str(o["finite_initial_units"]) for o in row["offers"])
+            residual = row["single_offer_remaining_after_one_each"]
+            producers = ", ".join(row["runtime_producers"]) or "none"
+            lines.append(f"| `{id}` | {offers} | {row['stage_total_one_each']} | {row['commissioning_total_one_each']} | {residual if residual is not None else 'unknown'} | {producers} |")
+        lines.extend(["", "### Exact import research and era gates", ""])
+        for id, row in sorted(material["finite_external_requirements"].items()):
+            for offer in row["offers"]:
+                extra = f" + `{offer['additional_research_id']}`" if offer.get("additional_research_id") else ""
+                lines.append(f"- `{id}`: {offer['finite_initial_units']} units; {offer['era']}; `{offer['research_id']}`{extra}; eligible endpoints `{', '.join(offer['building_ids'])}`.")
+        lines.extend(["", "### Conditional commissioning (not construction-stage costs)", ""])
+        for id, row in sorted(material["finite_external_requirements"].items()):
+            for plan, units in sorted(row["commissioning_requirements_by_playable_plan"].items()):
+                caveat = material["commissioning_caveats"].get(plan, "") if id == "insulated_cable" else ""
+                lines.append(f"- `{plan}`: {units} `{id}`. {caveat}".rstrip())
+        lines.extend(["", "## Remaining actual route gaps", "", f"- Playable plans with an unwitnessed construction-stage material: **{material['construction_stage_missing_plan_counts']['playable']}**.", f"- Reference-only plans with an unwitnessed construction-stage material: **{material['construction_stage_missing_plan_counts']['reference_only']}** (not operational blockers for playable plans).", f"- Playable resource IDs without abstract source-chain witness: **{len(material['playable_resources_without_abstract_source_chain'])}**.", f"- Playable recipe IDs without abstract input-chain witness: **{len(material['playable_recipes_without_abstract_input_chain'])}**.", "- An abstract witness is not a quantity, site, research, replenishment, or domestic end-to-end availability guarantee."])
+        for plan, missing in sorted(material["construction_stage_missing_routes_by_status"]["reference_only"].items()):
+            lines.append(f"  - `{plan}` — {', '.join(missing)}")
+    lines.extend(["", "## Exact targeted upstream evidence", "", "| Resource | Current runtime status | Provenance (not static recipe count) | Executable producers |", "|---|---|---|---|"])
+    for id, row in report["resource_audit"].items():
+        detail = row["runtime_evidence"]
+        producers = ", ".join(detail["producers"]) or "none" if detail is not None else "unverified"
+        lines.append(f"| `{id}` | {row['runtime_status']} | {row['runtime_provenance']} | {producers} |")
+    lines.extend(["", "The machine-readable report retains the original static recipe consumers/producers and visual-file evidence; each recipe now carries its actual runtime status. No new smelting, mining, generation, research capacity, or infinite supply is asserted by the audit."])
     return "\n".join(lines) + "\n"
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="AG-A05 material evidence handoff")
+    parser = argparse.ArgumentParser(description="AG-A05 runtime-reconciled material evidence")
     parser.add_argument("--repo-root", type=Path, default=Path("."))
     parser.add_argument("--out-dir", type=Path, default=Path("antigravity/audits/AG-A05"))
+    parser.add_argument("--full-report", type=Path, help="Exact fresh Godot compiler full report")
+    parser.add_argument("--require-full-report", action="store_true")
+    parser.add_argument("--check-output", action="store_true", help="Check generated reconciled outputs without rewriting them")
     args = parser.parse_args(argv)
-
     repo_root = args.repo_root.resolve()
     out_dir = args.out_dir if args.out_dir.is_absolute() else (repo_root / args.out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
-
-    report = analyze_material_closure(repo_root)
-    (out_dir / "material_evidence.json").write_text(
-        json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
-    )
-    (out_dir / "material_evidence.md").write_text(render_markdown(report), encoding="utf-8")
-
-    bronze_found = sum(1 for v in report["bronze_chain_assets"].values() if v.get("found"))
-    alum_found = sum(1 for v in report["aluminum_chain_assets"].values() if v.get("found"))
-    print(
-        f"AG-A05 missing_targets={len(report['missing_target_profiles'])} "
-        f"bronze_assets={bronze_found}/{len(BRONZE_CHAIN_ASSETS)} "
-        f"aluminum_assets={alum_found}/{len(ALUMINUM_CHAIN_ASSETS)} "
-        f"resolver_keys={len(report['resolver_mappings'])}"
-    )
+    try:
+        report = analyze_material_closure(repo_root, args.full_report, require_full=args.require_full_report)
+        outputs = {"runtime_reconciled_material_evidence.json": json.dumps(report, indent=2, sort_keys=True, ensure_ascii=False) + "\n", "runtime_reconciled_material_evidence.md": render_markdown(report)}
+        if args.check_output:
+            for name, text in outputs.items():
+                if (out_dir / name).read_text(encoding="utf-8") != text:
+                    raise EvidenceError(f"Stale reconciled output: {name}")
+        else:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            for name, text in outputs.items():
+                (out_dir / name).write_text(text, encoding="utf-8")
+    except (EvidenceError, OSError) as exc:
+        print(f"AG-A05 evidence error: {exc}", file=sys.stderr)
+        return 2
+    current = sum(len(row["playable_plan_ids"]) for row in report["current_target_materials"].values())
+    print(f"AG-A05 target_playable={current}/{len(TARGET_PLAN_IDS)} missing_target_profiles={len(report['missing_target_profiles'])} evidence={report['runtime_evidence']['verification']}")
     return 0 if not report["missing_target_profiles"] else 2
 
 

@@ -731,16 +731,16 @@ func _refresh_power(row:Dictionary)->void:
 	_power_confirm.visible=not _power_ticket.is_empty() and _power_review.visible
 	_power_confirm.disabled=not bool(_power_ticket.get("ok",false)) or int(_power_ticket.get("day",-1))!=_authority.current_day()
 	_power_retire.visible=bool(status.get("active",false))
-	_power_retire.disabled=bool(status.get("job_pending",false)) or _authority.pending_work()
+	_power_retire.disabled=bool(status.get("job_pending",false)) or bool(status.get("repair_pending",false)) or _authority.pending_work()
 	if bool(status.get("installed",false)):
 		_power_ticket={}
 		var last:Dictionary=status.get("record",{})
 		_power_info.text="%s · Reserve %d/%d · %d dispatch records remaining.
-%s"%["Retired" if status.retired else "Commissioned; history full" if status.exhausted else "Commissioned",status.reserve,CommissionedPower.RESERVE_CAP,status.remaining_history_days,status.scope]
+%s"%["Retired" if status.retired else "Commissioned; history full" if status.exhausted else "Commissioned; maintenance in progress" if bool(status.get("repair_pending",false)) else "Commissioned",status.reserve,CommissionedPower.RESERVE_CAP,status.remaining_history_days,status.scope]
 		if not last.is_empty():_power_info.text+="
 Day %d · generated %d · delivered %d · loss %d · curtailed %d"%[last.day,last.generation,last.delivered,int(last.feeder_loss)+int(last.wire_loss),last.curtailed]
 		if status.active:_power_info.text+="
-Permanent retirement discards charge and retains paid history. Cancel any running sawmill job first."
+Endpoint repairs keep the feeder and interrupt its actual service. Permanent retirement discards charge and retains paid history. Finish paid repairs and cancel any running sawmill job first."
 	elif not _power_ticket.is_empty():
 		_power_info.text=_power_quote_text(_power_ticket)
 	else:
@@ -2057,12 +2057,14 @@ func _repair_review_text(q:Dictionary)->String:
 	lines.append("%s · %.1f%% condition · %d repair crew-hours."%[str(q.name),float(q.condition)/100.0,int(q.labor_hours)])
 	var ids:Array=q.materials.keys();ids.sort()
 	for id in ids:lines.append("%s: %d needed / %d currently owned."%[str(_production.resource(str(id)).get("name",id)),int(q.materials[id]),int(q.available[id])])
-	if not q.missing.is_empty():lines.append("Missing: "+_resources(q.missing)+". Repair work waits for actual stock.")
+	var feeder:bool=bool(q.get("feeder_maintenance",false))
+	if not q.missing.is_empty():lines.append("Missing: "+_resources(q.missing)+(". Feeder repair cannot be requested without all materials." if feeder else ". Repair work waits for actual stock."))
 	if q.receipt_capacity!=null and int(q.receipt_capacity)<=0:lines.append("Receipt history full; ordinary repair work cannot reserve supplies.")
 	lines.append("%d requested position initially, %d unassigned requested slots. Actual willing crew is not guaranteed."%[int(q.initial_requested_workers),int(q.available_requested_slots)])
 	lines.append("Request suspends operation, services and any housing until paid repair work is completed. Materials are not reserved by review.")
+	if feeder:lines.append("This endpoint belongs to the commissioned feeder. Confirm reserves the exact owned maintenance materials immediately; no power hardware refund, and no need to retire the feeder. Requests wait for real willing builders.")
 	if not q.ok:lines.append("Request unavailable: "+str(q.reason).replace("_"," "))
-	else:lines.append("Confirm only if you can tolerate downtime. Work may wait for materials or willing builders.")
+	else:lines.append("Confirm only if you can tolerate downtime. "+("Work may wait for willing builders." if feeder else "Work may wait for materials or willing builders."))
 	return "\n".join(lines)
 
 func _repair_selected()->void:

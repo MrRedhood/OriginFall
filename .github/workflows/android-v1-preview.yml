@@ -15,6 +15,8 @@ on:
       - 'world_generation/export_presets.cfg'
       - 'world_generation/tools/**'
       - 'assets/authoring/citizens/v1_lowpoly/**'
+      - 'antigravity/tools/ag_a07_citizen_lod_audit.py'
+      - 'antigravity/tests/test_ag_a07_citizen_lod_audit.py'
       - 'assets_archive/v1_archive_index.json'
       - 'docs/assets/building_visual_index/**'
       - 'docs/assets/vehicles/**'
@@ -94,6 +96,8 @@ jobs:
             /docs/assets/citizen_v1_lod_report.json
             /completed assets.md
             /assets/authoring/citizens/v1_lowpoly/
+            /antigravity/tools/ag_a07_citizen_lod_audit.py
+            /antigravity/tests/test_ag_a07_citizen_lod_audit.py
       - name: Fetch exact canonical V1 packs and geometry audit inputs
         run: |
           set -euo pipefail
@@ -168,6 +172,9 @@ jobs:
           "$V1_PYTHON" world_generation/tools/generate_v1_geometry.py --repo-root "$GITHUB_WORKSPACE" --output "$RUNNER_TEMP/v1-geometry" --blender "$V1_BLENDER" 2>&1 | tee "$RUNNER_TEMP/v1-reports/geometry.log"
           "$V1_BLENDER" -b -t 1 --python-exit-code 1 --python assets/authoring/citizens/v1_lowpoly/build.py -- --repo-root "$GITHUB_WORKSPACE" --output "$RUNNER_TEMP/v1-geometry" --check-expected 2>&1 | tee "$RUNNER_TEMP/v1-reports/citizen-geometry.log"
           "$V1_PYTHON" assets/authoring/citizens/v1_lowpoly/verify.py --repo-root "$GITHUB_WORKSPACE" --geometry-root "$RUNNER_TEMP/v1-geometry" --check-expected 2>&1 | tee "$RUNNER_TEMP/v1-reports/citizen-verify.log"
+          "$V1_PYTHON" antigravity/tests/test_ag_a07_citizen_lod_audit.py 2>&1 | tee "$RUNNER_TEMP/v1-reports/ag-a07-unit.log"
+          "$V1_PYTHON" antigravity/tools/ag_a07_citizen_lod_audit.py --repo-root "$GITHUB_WORKSPACE" --geometry-root "$RUNNER_TEMP/v1-geometry" --source-commit "$GITHUB_SHA" --out-dir "$RUNNER_TEMP/v1-reports/ag-a07" --active-only --strict-v1 2>&1 | tee "$RUNNER_TEMP/v1-reports/ag-a07.log"
+          grep -E '^AG_A07_CITIZEN_LOD status=pass active=26 registered=78 measured=78 verified=78 unknown=0 over_budget=0( |$)' "$RUNNER_TEMP/v1-reports/ag-a07.log"
           cp "$RUNNER_TEMP/v1-geometry"/v1_*_report.json "$RUNNER_TEMP/v1-reports/"
 
       - name: Stage isolated V1 core and non-destructive texture derivatives

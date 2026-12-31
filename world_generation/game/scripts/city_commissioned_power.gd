@@ -31,6 +31,10 @@ var history:Array[Dictionary]=[]
 var reserve:=0
 var retired_day:=-1
 var retired_charge:=0
+var _maintenance_enabled:=false
+# Transient cache only; rebuilt from authoritative receipts after restore.
+var _maintenance_cache:Dictionary={}
+var _maintenance_key:Array=[]
 var _prepared:Dictionary={}
 var _restore_candidate:Dictionary={}
 
@@ -47,7 +51,7 @@ static func accepts(d:Dictionary,recipe:Dictionary,tile:bool)->bool:
 static func equipment_description(id:String)->String:
 	match id:
 		SOLAR:return "Requires one paid feeder commissioning: 8 imported solar cells plus shared cable. A completed shell alone generates nothing."
-		HUB:return "Commissioning requires two imported transformer-core units, actual connected solar and sawmill, length-priced insulated cable. One lifetime feeder, 2048 recorded days; permanent retirement before endpoint repair, no hardware refund."
+		HUB:return "Commissioning requires two imported transformer-core units, actual connected solar and sawmill, length-priced insulated cable. One lifetime feeder, 2048 recorded days; paid endpoint maintenance pauses its service, but keeps the feeder. Permanent retirement before demolition, no hardware refund."
 		LOAD:return "Requires one imported electric motor and commissioned feeder. Three exact witnessed oak, pine and stone-pine plank recipes wait for a full powered named shift."
 	return ""
 
@@ -92,7 +96,7 @@ func quote(source:String,hub:String,load:String,day:int,techs:Array,era:String)-
 	for id in bill:
 		var need:=int(bill[id])-int(stock.available(id))
 		if need>0:missing[id]=need
-	var out:Dictionary={"ok":missing.is_empty(),"reason":"Confirm one lifetime paid feeder. Repairs/demolition require permanent retirement first; cancel pending sawmill job before retiring." if missing.is_empty() else "Insufficient owned electrical commissioning materials.","source":source,"hub":hub,"load":load,"day":day,"requirements":bill,"missing":missing}
+	var out:Dictionary={"ok":missing.is_empty(),"reason":"Confirm one lifetime paid feeder. Paid endpoint maintenance interrupts service without retiring. Retire before demolition; finish repairs and cancel pending sawmill jobs first." if missing.is_empty() else "Insufficient owned electrical commissioning materials.","source":source,"hub":hub,"load":load,"day":day,"requirements":bill,"missing":missing}
 	out["token"]=JSON.stringify([source,hub,load,day,bill,stock.economy_revision()],"",true,true).sha256_text()
 	return out
 
@@ -146,6 +150,15 @@ func install(raw:Dictionary,day:int,techs:Array,era:String)->Dictionary:
 
 func active()->bool:return not route.is_empty() and retired_day<0
 func locked_endpoint(id:String)->bool:return active() and id in [str(route.source),str(route.hub),str(route.load)]
+func commission_receipt()->String:return receipt(route)
+func can_begin_maintenance(id:String)->bool:return locked_endpoint(id) and _boundary(owner.current_day())
+func note_maintenance()->void:
+	_maintenance_enabled=true;_maintenance_cache={};_maintenance_key=[]
+func _repair_pending()->bool:
+	if not active():return false
+	for id in [route.source,route.hub,route.load]:
+		if owner.repair_in_progress(str(id)):return true
+	return false
 func exhausted()->bool:return history.size()>=HISTORY_MAX
 func pending()->bool:return not _prepared.is_empty()
 func settled(day:int)->bool:return not pending() and (not active() or exhausted() or history.size()==maxi(0,day-int(route.installed_day)))
@@ -164,22 +177,88 @@ func _load_jobs()->Array:
 func recipe_allowed(instance:String)->bool:return active() and not exhausted() and instance==route.load
 
 func retire(hub:String,day:int)->Dictionary:
-	if not _boundary(day) or not active() or hub!=route.hub or not _load_jobs().is_empty():return {"ok":false,"reason":"Select the live settled feeder and cancel any pending sawmill job first."}
+	if not _boundary(day) or not active() or hub!=route.hub or not _load_jobs().is_empty() or _repair_pending():return {"ok":false,"reason":"Select the live settled feeder, finish any paid endpoint repairs and cancel any pending sawmill job first."}
 	retired_day=day;retired_charge=reserve;reserve=0
 	return {"ok":true,"reason":"Feeder permanently retired. Stored charge dissipated; hardware and history retained with no refund. Endpoints may be repaired."}
 
-# Exact historical wear during commissioned period. Endpoints cannot request
-# repair/demolition while route active, so previous-day condition is derived
-# solely from paid baseline, immutable wear and elapsed days.
-func _ready_at(row:Dictionary,previous_day:int,installed:Dictionary)->bool:
-	var base:=int(installed.conditions.get(row.id,-1))
-	var wear:int=owner._daily_condition_wear(row)
-	return base>=0 and maxi(0,base-wear*(previous_day-int(installed.installed_day)))>=owner.MIN_OPERATIONAL_CONDITION
+# Each in-service repair uses the *same* ordinary construction material
+# escrow and consumes it exactly once. The typed stock receipt records the
+# independent start and completion hours, matched to the construction
+# repair serial/log. No duplicate repair journal is persisted.
+func _maintenance_schedule(rows:Array,installed:Dictionary,last:int,retire:int,resolve:Callable)->Variant:
+	var result:Dictionary={};var receipt_ids:Dictionary={}
+	var baseline:=int(installed.installed_day)
+	var commission:=receipt(installed)
+	for row in rows:
+		var events:Array=[]
+		var reset:=baseline
+		var condition:=int(installed.conditions.get(row.id,-1))
+		var wear:int=owner._daily_condition_wear(row)
+		if condition<0:return null
+		var definition:Dictionary=owner.definition(str(row.definition_id))
+		var maintenance:Dictionary=definition.maintenance
+		var labor:=maxi(8,int(definition.stages[0].labor_hours)/4)
+		for ev in row.repair_log:
+			var end:=int(ev.day)
+			var rec:String=owner._repair_receipt(str(row.id),int(ev.serial))
+			var paid:Dictionary=resolve.call(rec)
+			if end<=baseline:
+				# Before commissioning, only ordinary repair receipts exist.
+				if paid.has("power_repair"):return null
+				continue
+			if end>last:
+				# Retirement requires any in-service repair to finish. A
+				# subsequent ordinary repair cannot begin before retirement.
+				if paid.has("power_repair") or retire<0 or int(paid.get("hour",-1))<retire*24:return null
+				continue
+			var evidence:Variant=paid.get("power_repair")
+			if not evidence is Dictionary or evidence.size()!=2 or evidence.get("commission")!=commission or not _whole(evidence.get("completed_hour"),end*24,end*24) or paid.get("status")!="consumed" or _normalized(paid.get("requirements",{}))!=_normalized(maintenance) or not _whole(paid.get("hour"),reset*24,(end-1)*24) or int(paid.hour)%24!=0:return null
+			var begin:=int(paid.hour)/24
+			var worn:=maxi(0,condition-wear*(begin-reset))
+			if worn>=owner.MAX_CONDITION or receipt_ids.has(rec) or labor>(end-begin)*owner.MAX_CREW*owner.HOURS_PER_DAY:return null
+			events.append({"begin":begin,"end":end,"condition":worn})
+			receipt_ids[rec]=true
+			condition=owner.MAX_CONDITION;reset=end
+		if row.get("status")=="repairing":
+			var rec:String=owner._repair_receipt(str(row.id),int(row.repair_serial))
+			var paid:Dictionary=resolve.call(rec)
+			if retire<0:
+				var evidence:Variant=paid.get("power_repair")
+				if row.get("receipt")!=rec or not evidence is Dictionary or evidence.size()!=2 or evidence.get("commission")!=commission or evidence.get("completed_hour")!=-1 or paid.get("status")!="reserved" or _normalized(paid.get("requirements",{}))!=_normalized(maintenance) or not _whole(paid.get("hour"),reset*24,last*24) or int(paid.hour)%24!=0:return null
+				var begin:=int(paid.hour)/24
+				var worn:=maxi(0,condition-wear*(begin-reset))
+				if worn>=owner.MAX_CONDITION or receipt_ids.has(rec) or int(row.repair_labor)>(last-begin)*owner.MAX_CREW*owner.HOURS_PER_DAY:return null
+				events.append({"begin":begin,"end":-1,"condition":worn})
+				receipt_ids[rec]=true
+			elif paid.has("power_repair") or (not paid.is_empty() and int(paid.get("hour",-1))<retire*24):return null
+		result[row.id]=events
+	return {"sites":result,"receipt_ids":receipt_ids}
 
-func _step(rows:Array,installed:Dictionary,day:int,opening:int,request:bool)->Dictionary:
-	var source:bool=_ready_at(rows[0],day-1,installed)
-	var hub:bool=_ready_at(rows[1],day-1,installed)
-	var load_ready:bool=_ready_at(rows[2],day-1,installed)
+# Exact condition/readiness at the opening of a day. During paid repair
+# condition freezes and the endpoint is offline; completion resets to MAX
+# on its actual stock-consumed day. Binary search keeps historical replay
+# bounded even for many maintenance events.
+func _state_at(row:Dictionary,previous_day:int,installed:Dictionary,schedule:Dictionary)->Dictionary:
+	var base:=int(installed.conditions.get(row.id,-1))
+	var reset:=int(installed.installed_day)
+	var wear:int=owner._daily_condition_wear(row)
+	var events:Array=schedule.get(row.id,[])
+	var lo:=0;var hi:=events.size()
+	while lo<hi:
+		var mid:=(lo+hi)/2
+		if int(events[mid].begin)<=previous_day:lo=mid+1
+		else:hi=mid
+	if lo>0:
+		var ev:Dictionary=events[lo-1]
+		if int(ev.end)<0 or previous_day<int(ev.end):return {"ready":false,"condition":int(ev.condition)}
+		base=owner.MAX_CONDITION;reset=int(ev.end)
+	var condition:=maxi(0,base-wear*(previous_day-reset))
+	return {"ready":base>=0 and condition>=owner.MIN_OPERATIONAL_CONDITION,"condition":condition}
+
+func _step(rows:Array,installed:Dictionary,day:int,opening:int,request:bool,schedule:Dictionary)->Dictionary:
+	var source:bool=_state_at(rows[0],day-1,installed,schedule).ready
+	var hub:bool=_state_at(rows[1],day-1,installed,schedule).ready
+	var load_ready:bool=_state_at(rows[2],day-1,installed,schedule).ready
 	var climate:Variant=world.sample(float(rows[0].lat),float(rows[0].lon),180+day).get("climate",{})
 	var generation:=Grid.solar_capacity(climate) if source and climate is Dictionary else 0
 	var feeder_loss:=mini(1,generation) if hub and source else 0
@@ -201,8 +280,15 @@ func prepare_day(day:int,techs:Array,era:String)->bool:
 	if owner.current_day()!=day-1 or not _boundary(day-1) or day!=int(route.installed_day)+history.size()+1 or not _research_ok(techs,era):return false
 	var rows:=_sites(route.source,route.hub,route.load)
 	if rows.is_empty():return false
+	var key:Array=[]
+	for r in rows:key.append([int(r.repair_serial),str(r.status)])
+	if _maintenance_cache.is_empty() or key!=_maintenance_key:
+		var maintenance:Variant=_maintenance_schedule(rows,route,day-1,-1,stock.reservation)
+		if maintenance==null:return false
+		_maintenance_cache=maintenance;_maintenance_key=key
 	for r in rows:
-		if not locked_endpoint(str(r.id)) or bool(owner.is_operational(str(r.id)))!=_ready_at(r,day-1,route):return false
+		var state:=_state_at(r,day-1,route,_maintenance_cache.sites)
+		if not locked_endpoint(str(r.id)) or bool(owner.is_operational(str(r.id)))!=state.ready or int(r.condition)!=int(state.condition):return false
 	var jobs:=_load_jobs()
 	if jobs.size()>1:return false
 	var job:Dictionary=jobs[0] if jobs.size()==1 else {}
@@ -210,7 +296,7 @@ func prepare_day(day:int,techs:Array,era:String)->bool:
 	if not job.is_empty() and int(job.labor_done)<int(stock.recipe(job.recipe_id).labor_hours):
 		assigned=int(stock.named_workday_workers(day,str(job.id)))
 		if assigned<0 or assigned>int(job.workers) or assigned>2:return false
-	var row:=_step(rows,route,day,reserve,assigned>0)
+	var row:=_step(rows,route,day,reserve,assigned>0,_maintenance_cache.sites)
 	if row.is_empty():return false
 	row["job"]=str(job.id) if assigned>0 else ""
 	row["workers"]=assigned
@@ -241,18 +327,18 @@ static func _expected_progress(row:Dictionary,spec:Dictionary)->Array:
 func view(hub:String)->Dictionary:
 	if route.is_empty():return {"ok":false,"reason":"No commissioned feeder here."}
 	if hub!=route.hub:return {"ok":false,"reason":"The one lifetime feeder belongs to another transformer."}
-	return {"ok":true,"installed":true,"active":active(),"retired":retired_day>=0,"exhausted":exhausted(),"route":route.duplicate(true),"reserve":reserve,"record":history.back().duplicate(true) if not history.is_empty() else {},"job_pending":not _load_jobs().is_empty(),"remaining_history_days":HISTORY_MAX-history.size(),"scope":SCOPE}
+	return {"ok":true,"installed":true,"active":active(),"retired":retired_day>=0,"exhausted":exhausted(),"route":route.duplicate(true),"reserve":reserve,"record":history.back().duplicate(true) if not history.is_empty() else {},"job_pending":not _load_jobs().is_empty(),"repair_pending":_repair_pending(),"remaining_history_days":HISTORY_MAX-history.size(),"scope":SCOPE}
 
 func snapshot()->Dictionary:
 	if route.is_empty():return {}
-	return {"schema":1,"route":route.duplicate(true),"history":history.duplicate(true),"reserve":reserve,"retired_day":retired_day,"retired_charge":retired_charge}
+	return {"schema":2 if _maintenance_enabled else 1,"route":route.duplicate(true),"history":history.duplicate(true),"reserve":reserve,"retired_day":retired_day,"retired_charge":retired_charge}
 
 # Used only before candidate construction.restore: that owner must still
 # reject arbitrary powered jobs unless an exact candidate route is present.
 func prepare_restore(raw:Variant)->bool:
 	if not raw is Dictionary:return false
 	if raw.is_empty():return true
-	if raw.size()!=6 or raw.get("schema")!=1 or not raw.get("route") is Dictionary or not raw.get("history") is Array or raw.history.size()>HISTORY_MAX:return false
+	if raw.size()!=6 or not _whole(raw.get("schema"),1,2) or not raw.get("route") is Dictionary or not raw.get("history") is Array or raw.history.size()>HISTORY_MAX:return false
 	var r:Dictionary=raw.route
 	if r.size()!=6 or not r.get("source") is String or not r.get("hub") is String or not r.get("load") is String or not r.get("conditions") is Dictionary or not r.get("requirements") is Dictionary or not _whole(r.get("installed_day"),0,40000000):return false
 	_restore_candidate=raw.duplicate(true)
@@ -280,6 +366,10 @@ func restore_validated(research,final_day:int,production:Dictionary,era:String)-
 	if bill.is_empty() or _normalized(r.requirements)!=_normalized(bill) or r.conditions.size()!=3:return false
 	var payment:Dictionary=production.reservations.get(receipt(r),{})
 	if payment.get("status")!="consumed" or int(payment.get("hour",-1))!=installed*24 or _normalized(payment.get("requirements",{}))!=_normalized(bill):return false
+	var maintenance:Variant=_maintenance_schedule(rows,r,last,retire,func(id):return production.reservations.get(id,{}))
+	if maintenance==null or (int(raw.schema)==2)!=(not maintenance.receipt_ids.is_empty()):return false
+	for id in production.reservations:
+		if production.reservations[id].has("power_repair") and not maintenance.receipt_ids.has(id):return false
 	for i in 3:
 		var site:Dictionary=rows[i]
 		var d:Dictionary=owner.definition(TYPES[i])
@@ -291,9 +381,8 @@ func restore_validated(research,final_day:int,production:Dictionary,era:String)-
 		var repair_after:=false
 		for event in site.repair_log:
 			var repair_day:=int(event.day)
-			if repair_day>installed and repair_day<=last:return false
 			if repair_day<=installed:reset_day=maxi(reset_day,repair_day)
-			else:repair_after=true
+			elif repair_day>last:repair_after=true
 		if site.has("demolition") and int(site.demolition.day)<=last:return false
 		var wear:int=owner._daily_condition_wear(site)
 		if not _whole(r.conditions.get(site.id),owner.MIN_OPERATIONAL_CONDITION,owner.MAX_CONDITION):return false
@@ -306,15 +395,16 @@ func restore_validated(research,final_day:int,production:Dictionary,era:String)-
 			# and condition wear; it cannot precede the final reservation.
 			var shortfall:=int(owner.MAX_CONDITION)-base
 			if wear<=0 or shortfall%wear!=0 or installed-int(shortfall/wear)<ceili(float(paid.hour)/24.0):return false
-		if retire<0 and site.get("status")!="complete":return false
-		if not repair_after and site.get("status")=="complete" and int(site.condition)!=maxi(0,base-wear*(final_day-installed)):return false
+		if retire<0 and site.get("status") not in ["complete","repairing"]:return false
+		if not repair_after and (site.get("status")=="complete" or (retire<0 and site.get("status")=="repairing")):
+			if int(site.condition)!=int(_state_at(site,final_day,r,maintenance.sites).condition):return false
 	var opening:=0
 	var progress:Dictionary={}
 	var records:Array[Dictionary]=[]
 	for n in raw.history.size():
 		var row:Variant=raw.history[n];var day:int=installed+n+1
 		if not row is Dictionary or not _whole(row.get("day"),day,day) or not row.get("job") is String or not _whole(row.get("workers"),0,2) or not row.get("before") is Array or row.before.size()!=2 or not row.get("after") is Array or row.after.size()!=2:return false
-		var result:=_step(rows,r,day,opening,int(row.workers)>0)
+		var result:=_step(rows,r,day,opening,int(row.workers)>0,maintenance.sites)
 		if result.is_empty():return false
 		result["job"]=row.job;result["workers"]=int(row.workers)
 		result["before"]=[0,0];result["after"]=[0,0]
@@ -339,5 +429,5 @@ func restore_validated(research,final_day:int,production:Dictionary,era:String)-
 	route=r.duplicate(true);route.installed_day=installed
 	for id in route.conditions:route.conditions[id]=int(route.conditions[id])
 	for id in route.requirements:route.requirements[id]=int(route.requirements[id])
-	history=records;reserve=int(raw.reserve);retired_day=retire;retired_charge=int(raw.retired_charge);_restore_candidate={}
+	history=records;reserve=int(raw.reserve);retired_day=retire;retired_charge=int(raw.retired_charge);_maintenance_enabled=int(raw.schema)==2;_restore_candidate={}
 	return true

@@ -11,6 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import ag_a05_material_evidence as me  # noqa: E402
+from runtime_evidence_fixture import make_runtime
 
 
 def write_json(path: Path, data: dict) -> None:
@@ -69,15 +70,13 @@ class TestMaterialEvidence(unittest.TestCase):
                 {"resource_mappings": {"cast_bronze": {"mesh": "dummy"}}},
             )
 
-            rep = me.analyze_material_closure(root)
+            rep = me.analyze_static_material_evidence(root)
             self.assertEqual(rep["missing_target_profiles"], [])
             self.assertEqual(len(rep["resource_audit"]["cast_bronze"]["producer_recipes"]), 1)
             self.assertEqual(len(rep["resource_audit"]["aluminum_ingot"]["producer_recipes"]), 0)
             self.assertFalse(rep["target_plans"]["LGT-000019"]["files"][0]["exists"])
             self.assertTrue(rep["target_plans"]["LGT-000011"]["files"][0]["exists"])
-            md = me.render_markdown(rep)
-            self.assertIn("AG-A05", md)
-            self.assertIn("cast_bronze", md)
+
 
     def test_missing_target_profile_detected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -86,8 +85,44 @@ class TestMaterialEvidence(unittest.TestCase):
                 root / "world_generation" / "data" / "production_catalog.json",
                 {"resources": {}, "workstations": {}, "recipes": []},
             )
-            rep = me.analyze_material_closure(root)
+            rep = me.analyze_static_material_evidence(root)
             self.assertEqual(len(rep["missing_target_profiles"]), 5)
+
+    def test_finite_import_is_playable_without_claiming_a_domestic_producer(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _, full = make_runtime(root)
+            rep = me.analyze_material_closure(root, full, require_full=True)
+            self.assertEqual(rep["target_plans"]["BLD-000928"]["runtime_status"], "playable")
+            self.assertEqual(rep["current_target_materials"]["cast_bronze"]["plans_with_unwitnessed_stage_material"], [])
+            self.assertEqual(rep["resource_audit"]["cast_bronze"]["producer_recipes"][0]["runtime_status"], "reference_only")
+            self.assertEqual(rep["resource_audit"]["cast_bronze"]["runtime_provenance"], "finite_import_only_no_domestic_producer")
+            self.assertEqual(rep["resource_audit"]["bauxite"]["runtime_provenance"], "no_executable_source_or_producer")
+            self.assertEqual(rep, me.analyze_material_closure(root, full, require_full=True))
+            md = me.render_markdown(rep)
+            self.assertIn("AG-A05", md)
+            self.assertIn("| `cast_bronze` | 12 | 5 | 0 | 7 | none |", md)
+            self.assertIn("| `electric_motor` | 1 | 0 | 1 | 0 | none |", md)
+            compact = me.analyze_material_closure(root)
+            self.assertIsNone(compact["current_target_materials"]["cast_bronze"]["plans_with_unwitnessed_stage_material"])
+            self.assertIn("Exact source and quantity evidence unavailable", me.render_markdown(compact))
+
+    def test_reconciled_file_generation_retains_historical_handoff(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _, full = make_runtime(root)
+            out = root / "audit"
+            out.mkdir()
+            history = out / "material_evidence.json"
+            history.write_text("historical bytes\n", encoding="utf-8")
+            args = ["--repo-root", str(root), "--out-dir", str(out), "--full-report", str(full), "--require-full-report"]
+            self.assertEqual(me.main(args), 0)
+            self.assertEqual(me.main(args + ["--check-output"]), 0)
+            self.assertEqual(history.read_text(), "historical bytes\n")
+            generated = out / "runtime_reconciled_material_evidence.json"
+            generated.write_text("tampered audit\n", encoding="utf-8")
+            self.assertEqual(me.main(args + ["--check-output"]), 2)
+            self.assertEqual(generated.read_text(), "tampered audit\n")
 
 
 if __name__ == "__main__":
