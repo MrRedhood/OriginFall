@@ -33,6 +33,8 @@ const RecipeVariants=preload("res://game/scripts/city_recipe_variants.gd")
 const RawWaterCatalog=preload("res://game/scripts/city_raw_water_catalog.gd")
 const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
+const WastewaterAuthority=preload("res://game/scripts/city_sewer_network.gd")
+const WASTEWATER_ENDPOINT_IDS=[HygieneCatalog.BATH,"PBL-000179","PBL-000180"]
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
@@ -149,6 +151,13 @@ var _world_seed := 0
 # Presentation binding epoch only; not part of simulation or save state.
 var _view_binding_revision:=0
 var _utility_service:WeakRef
+var _wastewater_service:WeakRef
+func set_wastewater_service(provider)->bool:
+	if provider==null:_wastewater_service=null;return true
+	if not provider is WastewaterAuthority or provider.owner!=self or provider.stock!=_stock:return false
+	_wastewater_service=weakref(provider)
+	return true
+func _wastewater_provider():return _wastewater_service.get_ref() if _wastewater_service!=null else null
 var _calendar_enabled:=false
 var _calendar_offset:=0
 var _site_clearance_required:=false
@@ -173,6 +182,7 @@ func configure(world, production, catalog:Dictionary, initial_day:int=0, crew_to
 		if not _whole(count) or int(count)<=previous or int(count)>=catalog.records.size():return false
 		previous=int(count)
 	_utility_service=null
+	_wastewater_service=null
 	_starter_distribution=null
 	_daily_workforce=null
 	_district_tick_target=-1
@@ -1540,7 +1550,19 @@ func cancel(id:String)->Dictionary:
 # Completed demolition is a terminal cancellation *with paid stages intact*.
 # Safe initial scope excludes structures potentially holding state in another
 # authority (water, local storage, farms, services, training).
+# Definition-only exception: exactly the canonical paid bathhouse and
+# two authored exterior definitions, never a general civic/exterior role.
+func _exact_wastewater_endpoint(definition_id:String)->bool:
+	if not tile_placement_enabled() or not _defs.has(definition_id):return false
+	var d:Dictionary=_defs[definition_id]
+	if definition_id==HygieneCatalog.BATH:return d==HygieneCatalog.definition(definition_id)
+	return definition_id in ["PBL-000179","PBL-000180"] and Exteriors.matches(d)
+
+func wastewater_demolition_endpoint(id:String)->bool:
+	return _records.has(id) and _exact_wastewater_endpoint(str(_records[id].definition_id))
+
 func _demolition_safe(d:Dictionary)->bool:
+	if str(d.id) in WASTEWATER_ENDPOINT_IDS:return _exact_wastewater_endpoint(str(d.id))
 	return str(d.role) in ["shelter","processing"] and str(d.id) not in Upgrades.TRAINING_IDS and not SafetyBuildings.has(str(d.id)) and str(d.id) not in ["BLD-000085","BLD-000100"] and d.get("operation_blockers",[]).is_empty()
 
 func _demolition_refund(r:Dictionary,d:Dictionary,pct:int)->Dictionary:
@@ -1562,6 +1584,10 @@ func demolition_quote(id:String,techs:Array)->Dictionary:
 	var r:Dictionary=_records[id]
 	var d:=_record_definition(r)
 	if r.status!="complete" or Portable.active(r) or not _demolition_safe(d):return _result(false,"unsafe_or_unfinished_demolition")
+	if _exact_wastewater_endpoint(str(d.id)):
+		var wastewater=_wastewater_provider()
+		if wastewater==null or not wastewater.endpoint_demolition_allowed(id,_day):return _result(false,"Retire and fully drain the installed wastewater route before removing its exact endpoints.")
+		if not structurally_ready(id):return _result(false,"Repair the wastewater endpoint to structural readiness before demolition.")
 	for jid in _stock.validation_job_ids():
 		if str(_stock.validation_job(str(jid)).get("station_instance",""))==id:return _result(false,"workstation_has_persistent_job_history")
 	for i in d.stages.size():
@@ -2239,6 +2265,13 @@ func _valid_record(r:Dictionary,day:int,serial:int)->bool:
 	if destroyed:
 		var ev=r.demolition
 		if r.status!="cancelled" or not _demolition_safe(d) or not ev is Dictionary or not _whole(ev.get("day")) or int(ev.day)<int(r.created_day) or int(ev.day)!=int(r.last_day) or int(ev.day)>day or not _whole(ev.get("hour")) or int(ev.hour)<0 or not _valid_techs(ev.get("techs")) or not _whole(ev.get("refund_pct")) or int(ev.refund_pct)!=Upgrades.salvage(ev.techs) or not ev.get("resources") is Dictionary:return false
+		# Construction's first restore pass is before the hygiene owner.
+		# A bound candidate sewer must have prepared the exact retired
+		# endpoint identities and chronology; the session subsequently
+		# validates the entire paid sewer and wash history before publish.
+		if _exact_wastewater_endpoint(str(d.id)):
+			var wastewater=_wastewater_provider()
+			if wastewater==null or int(r.condition)<MIN_OPERATIONAL_CONDITION or not wastewater.can_restore_endpoint_demolition(r):return false
 		var refund:=_demolition_refund(r,d,int(ev.refund_pct))
 		if ev.resources.size()!=refund.size():return false
 		for resource in refund:

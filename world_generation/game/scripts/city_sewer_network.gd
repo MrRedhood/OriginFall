@@ -32,6 +32,12 @@ var drain_progress:Array=[]
 # rather than retroactively inventing drainage when loading that old shape.
 var legacy_pause_until:=-1
 var buffers:=[0,0,0]
+# Provisional first-pass IDs permit construction's historical record
+# validation before hygiene and sewer have been restored. Never used to
+# permit a live demolition or to substitute for full paid-history replay.
+var _prepared_demolitions:Dictionary={}
+var _prepared_retired_day:=-1
+const MAX_CALENDAR_DAY:=40000000
 
 func _init(w,c,p,h)->void:
 	world=w;owner=c;stock=p;hygiene=h
@@ -138,6 +144,39 @@ func eligible(research,day:int)->bool:
 func retired()->bool:
 	return drain_day>=0 and buffers==[0,0,0]
 
+func _route_type(id:String,record:Dictionary)->String:
+	var keys:=["source","lift","yard"]
+	for i in keys.size():
+		if record.get(keys[i])==id:return TYPES[i]
+	return ""
+
+func endpoint_demolition_allowed(id:String,day:int)->bool:
+	if route.is_empty() or not retired() or not _boundary(day) or hygiene==null or not hygiene.synchronized(day) or last_day<drain_day or day<last_day:return false
+	var expected:=_route_type(id,route)
+	var building:Dictionary=owner.get_instance(id)
+	if expected.is_empty() or building.get("definition_id")!=expected or building.get("status")!="complete":return false
+	var paid:Dictionary=stock.reservation(_receipt(route))
+	return paid.get("status")=="consumed" and int(paid.get("hour",-1))==int(route.installed_day)*24 and paid.get("requirements",{})=={PIPE:int(route.pipe_units)}
+
+func prepare_restore(raw:Variant)->bool:
+	if not route.is_empty() or not raw is Dictionary or owner==null or not owner.has_method("instance_count") or owner.current_day()!=0 or owner.instance_count(true)!=0:return false
+	_prepared_demolitions={};_prepared_retired_day=-1
+	if raw.is_empty():return true
+	# Active, draining and old unclosed capped saves cannot authorize a
+	# demolition. Their full shape is validated later in ordinary restore.
+	if not _whole(raw.get("day"),0,MAX_CALENDAR_DAY) or not _whole(raw.get("drain_day"),-1,int(raw.day)) or not raw.get("route") is Dictionary:return false
+	if int(raw.drain_day)<0 or not _exact_array(raw.get("buffers"),[0,0,0]):return true
+	var ids:=["source","lift","yard"];var candidate:Dictionary={}
+	for i in ids.size():
+		var id:Variant=raw.route.get(ids[i])
+		if not id is String or str(id).is_empty() or candidate.has(id):return false
+		candidate[id]=TYPES[i]
+	_prepared_demolitions=candidate;_prepared_retired_day=int(raw.day)
+	return true
+
+func can_restore_endpoint_demolition(record:Dictionary)->bool:
+	return _prepared_retired_day>=0 and _prepared_demolitions.get(record.get("id"),"")==record.get("definition_id") and record.get("demolition") is Dictionary and _whole(record.demolition.get("day"),_prepared_retired_day,MAX_CALENDAR_DAY)
+
 func history_limit()->int:return MAX_DAYS
 
 func exhausted()->bool:
@@ -151,7 +190,7 @@ func close_intake(day:int)->Dictionary:
 		return {"ok":false,"reason":"Select an active settled route."}
 	drain_day=day
 	if hygiene!=null:hygiene.witness_washes(false)
-	return {"ok":true,"reason":"Intake closed. Remaining wastewater drains before permanent retirement. Endpoint demolition is not currently supported. No pipe refund."}
+	return {"ok":true,"reason":"Intake closed. Remaining wastewater drains before permanent retirement. Only these retired endpoints then permit ordinary paid-stage demolition. No pipe refund."}
 
 func advance_day(day:int)->Dictionary:
 	if retired() or route.is_empty() or not _boundary(day) or day!=last_day+1 or hygiene==null or not hygiene.synchronized(day):return {"ok":false,"reason":"No installed route or unsettled/skipped day"}
@@ -217,6 +256,9 @@ func snapshot()->Dictionary:
 
 func restore(raw:Variant)->bool:
 	if not route.is_empty() or not raw is Dictionary:return false
+	# Construction has already completed its candidate pass. No successful
+	# or failed full sewer restore leaves a reusable provisional permission.
+	_prepared_demolitions={};_prepared_retired_day=-1
 	if raw.is_empty():return true
 	var tail_shape:bool=raw.has("drain_progress") or raw.has("legacy_pause_until")
 	if raw.size()!=(8 if tail_shape else 6) or raw.get("schema")!=SCHEMA or not raw.get("route") is Dictionary or not raw.get("history") is Array or raw.history.size()>history_limit() or not raw.get("buffers") is Array:return false
@@ -301,11 +343,16 @@ func restore(raw:Variant)->bool:
 			if hygiene==null or int(hygiene.last_day)<dense_end or int(hygiene.last_day)<owner.current_day()-1 or int(hygiene.last_day)>owner.current_day():return false
 			final_day=int(hygiene.last_day)
 			if final_day>dense_end:paused_until=final_day
+	# A demolished paid endpoint remains an auditable historical record,
+	# but no demolition may precede the actual final drain/retirement day.
+	for record in records:
+		if record.has("demolition") and (cutoff<0 or current!=[0,0,0] or not _whole(record.demolition.get("day"),final_day,owner.current_day())):return false
 	if not (cutoff>=0 and current==[0,0,0]):
 		# Construction can settle one day before the hygiene owner during a save.
 		if hygiene==null or not hygiene.synchronized(final_day) or final_day<owner.current_day()-1:return false
 	drain_day=cutoff
 	route={"source":ids[0],"lift":ids[1],"yard":ids[2],"pipe_units":int(r.pipe_units),"installed_day":int(r.installed_day)}
 	history=validated;buffers=current;last_day=final_day;drain_progress=progress;legacy_pause_until=paused_until
+	_prepared_demolitions={};_prepared_retired_day=-1
 	if hygiene!=null:hygiene.witness_washes(drain_day<0 and not exhausted())
 	return true

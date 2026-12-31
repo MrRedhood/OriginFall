@@ -63,6 +63,15 @@ func _receipt(day:int,record:Dictionary={})->String:
 func _whole(v,lo:int,hi:int)->bool:return (v is int or v is float) and is_finite(float(v)) and floorf(float(v))==float(v) and v>=lo and v<=hi
 func _roll(day:int,id:String,station:String)->int:return ("%s:comfort:%d:%s:%s"%[str(_world.world_seed),day,id,station]).sha256_text().left(8).hex_to_int()%1000
 func _staff_willing(id:String)->bool:return ("%s:career:%s:care_worker"%[str(_world.world_seed),id]).sha256_text().left(8).hex_to_int()%1000>=250
+# A server may be removed after the completed day; that day's genuine
+# named visits and paid site witness still belong to its historical record.
+func _existed_for_wash(b:Dictionary,day:int)->bool:
+	if b.has("demolition") and int(b.demolition.day)<day:return false
+	var definition:Dictionary=_owner.definition(Facilities.BATH)
+	if definition.is_empty() or not b.get("id") is String:return false
+	var completion:Dictionary=_stock.reservation("build:"+str(b.id)+":stage:"+str(definition.stages.size()-1))
+	return completion.get("status")=="consumed" and int(completion.get("hour",-1))>=0 and int(completion.hour)<=day*24
+
 func _reachable(b:Dictionary)->bool:
 	if _camp==null or _camp.point.size()!=2 or b.is_empty():return false
 	var dist:float=_world.distance_m(float(_camp.point[0]),float(_camp.point[1]),float(b.lat),float(b.lon))
@@ -283,7 +292,7 @@ func restore(raw:Variant,completed_day:int,survival,production_data:Dictionary)-
 			for id in r.wash_sites:
 				if not id is String:return false
 				var instance:Dictionary=_owner.get_instance(id)
-				if instance.is_empty() or instance.definition_id!=Facilities.BATH or int(instance.created_day)>=int(key) or int(instance.stage_index)!=_owner.definition(Facilities.BATH).stages.size() or not _reachable(instance):return false
+				if instance.is_empty() or instance.definition_id!=Facilities.BATH or int(instance.created_day)>=int(key) or int(instance.stage_index)!=_owner.definition(Facilities.BATH).stages.size() or not _reachable(instance) or not _existed_for_wash(instance,int(key)):return false
 				if not _whole(r.wash_sites[id],1,Facilities.visit_capacity(Facilities.BATH,_owner.definition(Facilities.BATH))):return false
 				var units:=int(r.wash_sites[id]);counted+=units;per_site[id]=units
 			if counted!=int(r.wash):return false
@@ -306,6 +315,7 @@ func restore(raw:Variant,completed_day:int,survival,production_data:Dictionary)-
 		var p:Dictionary=people[r.entity_id];var b:Dictionary=_owner.get_instance(r.station)
 		if int(p.joined_day)>=day or day-int(p.birth_day)<18*365 or (int(p.death_day)>=0 and int(p.death_day)<day):return false
 		if b.is_empty() or b.definition_id!=r.definition_id or int(b.created_day)>=day or int(b.stage_index)!=_owner.definition(r.definition_id).stages.size() or not _reachable(b):return false
+		if r.definition_id==Facilities.BATH and not _existed_for_wash(b,day):return false
 		workers[r.entity_id]=r;sites[r.station]=0
 	var seen:Dictionary={}
 	for r in raw.visits:

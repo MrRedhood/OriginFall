@@ -169,6 +169,7 @@ func found_camp(lat:float,lon:float,difficulty:String="normal")->bool:
 		civic=Civic.new(world,production,construction)
 		hygiene=Hygiene.new(world,production,construction,camp)
 		sewer=Sewer.new(world,construction,production,hygiene)
+		if not construction.set_wastewater_service(sewer):return false
 		starter_distribution=StarterDistribution.new(world,production,construction,camp)
 		construction.set_starter_distribution(starter_distribution)
 		snack_market=SnackMarket.new(world,production,construction,camp)
@@ -1473,8 +1474,9 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 		if raw.action!="install_sewer" or raw.size()!=5 or not raw.get("source") is String or not raw.get("lift") is String or not raw.get("yard") is String or not sewer.eligible(research,expected_day):
 			return {"ok":false,"reason":"Select three researched sanitation sites."}
 		return sewer.install(raw.source,raw.lift,raw.yard,expected_day)
-	if raw.get("action")=="demolish" and sewer!=null and not sewer.retired() and raw.get("instance_id") in sewer.route.values():
-		return {"ok":false,"reason":"Disconnect and drain wastewater first."}
+	if raw.get("action")=="demolish" and raw.get("instance_id") is String and construction.wastewater_demolition_endpoint(raw.instance_id):
+		if sewer==null or not sewer.endpoint_demolition_allowed(raw.instance_id,expected_day):
+			return {"ok":false,"reason":"Select an exact installed wastewater endpoint after complete route drainage and retirement."}
 	if raw.get("action")=="answer_immigration":
 		if raw.size()!=4 or not raw.get("accept") is bool or not raw.get("wave") is int or survival==null or not Tiles.enabled(world):
 			return {"ok":false,"reason":"Choose a current immigration offer"}
@@ -2134,6 +2136,13 @@ func _restore_validated(data:Dictionary)->Dictionary:
 		if not next_power.prepare_restore(data.get("commissioned_power",{})):return {}
 		next_construction.set_power_service(next_power)
 	elif data.has("commissioned_power"):return {}
+	# Bind the candidate for construction's exact historical demolition
+	# proof; complete hygiene/pipe/flow replay below is still mandatory.
+	var next_sewer=null
+	if next_camp!=null and Tiles.enabled(world) and not _development_fixture:
+		next_sewer=Sewer.new(world,next_construction,next_stock,null)
+		if not next_sewer.prepare_restore(data.get("wastewater",{})) or not next_construction.set_wastewater_service(next_sewer):return {}
+	elif data.has("wastewater"):return {}
 	if not next_construction.restore(data.construction):return {}
 	if next_camp!=null:
 		next_camp.update(next_construction,catalog,TECHS)
@@ -2221,9 +2230,11 @@ func _restore_validated(data:Dictionary)->Dictionary:
 		if not data.has("hygiene_care") and next_construction.list_instances(true).any(func(b):return HygieneCatalog.has(str(b.definition_id))):return {}
 		if not next_hygiene.restore(data.get("hygiene_care"),next_construction.current_day(),next_survival,data.production):return {}
 	elif data.has("hygiene_care"):return {}
-	var next_sewer=Sewer.new(world,next_construction,next_stock,next_hygiene) if next_hygiene!=null else null
-	if data.has("wastewater"):
-		if next_sewer==null or not next_sewer.restore(data.wastewater) or next_sewer.route.is_empty():return {}
+	if next_sewer!=null:
+		if next_hygiene==null:return {}
+		next_sewer.hygiene=next_hygiene
+		if not next_sewer.restore(data.get("wastewater",{})) or (data.has("wastewater") and next_sewer.route.is_empty()):return {}
+	elif data.has("wastewater"):return {}
 	var next_leisure=null
 	if next_survival!=null:
 		next_leisure=Leisure.new(world,next_stock,next_construction,next_camp)

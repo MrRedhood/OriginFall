@@ -1,0 +1,21 @@
+# Safe retired wastewater endpoint demolition — 2027-01-01
+
+The existing ordinary demolition workflow now permits the exact paid endpoints of one installed, fully drained and permanently retired wastewater route: canonical public bathhouse `BLD-007016`, sewer lift `PBL-000179`, and wastewater yard `PBL-000180`. Other civic/exterior roles, unrelated completed instances of those types, and unconnected construction remain outside this narrow allowlist.
+
+Both the session command and lower construction quote enforce the bound actual wastewater owner, exact route membership, completed city/hygiene day, retired route with zero retained mass, and the original consumed ceramic-pipe receipt. Lower construction also requires paid stage receipts, a structurally ready complete endpoint, and the existing no-workstation-history rules. Damaged, repairing, active, draining, unowned, stale and duplicate operations cannot grant salvage. The optional research-gated refund uses only original paid building-stage material quantities under the existing 0/20/35/50% whole-unit policy; neither installed pipe nor utility materials are separately refunded. No new money, research or salvage mechanism is added.
+
+Before construction's first restore pass the session binds a fresh typed candidate wastewater authority. Only the exact retired route IDs and claimed final retirement day can provisionally authorize historical endpoint demolitions. This preflight requires a pristine candidate construction owner; it is cleared before full wastewater replay, so it cannot be used as live authorization. Ordinary construction validation still checks actual paid stages and exact salvage receipts, and the full session must subsequently validate the original consumed pipe receipt, dense and sparse flow history, retirement chronology, hygiene owner and purchased research before publishing the loaded candidate. A missing owner or a demolition before the actual final drain fails restore.
+
+Paid bathhouse visits made earlier on a completed day remain valid if the player removes the building that day. Retained source records and stage receipts are used for historical validation; claimed named or per-site paid washes after the recorded demolition day fail. The bathhouse's original final stage must also have a genuine consumed receipt by the visit date. Future daily service ignores the canceled site.
+
+The ordinary two-step demolition review remains the player's control. Route status, asset profile, and building cards explain the exact retired-route scope and absence of installed pipe refund. No other civic or exterior demolition capability, catalog fingerprints, save schemas, source assets, or power-provider hooks changed.
+
+## Local Godot 4.8 evidence
+
+- `CITY_SEWER_CONNECTED_SESSION_QA checks=103 failures=0 day=101 captured=40 predrain_outflow=16 pipe_units=13`. Actual funded connected fixture retires day 86; all three exact endpoints removed by day 99. First lift removed without researched salvage (forged client tech ignored), then actual 20% salvage research acquired for the bathhouse and yard. Verified total recovered materials: 2 alluvial clay, 9 river gravel, 6 fired brick, 2 lime mortar, 2 oak branch, 3 roof tile, 6 cobble, 4 oak log. Installed pipe stock remains exactly one; the original 13-pipe receipt remains consumed.
+- The same-day named bathhouse wash remains exact across demolition and full normalized session reload. Later day 101 save/load retains original sewer and wash history, with no further visits at the demolished source.
+- Lower active/draining/unbound/unpaid/damaged/repairing/unrelated and duplicate failures verified. Stale session command rejected. Provisional restore requires exact bound candidate; missing owner and manipulated pre-retirement zero-refund demolition rejected atomically. Both latest named and historical per-site paid wash chronology corruption rejected.
+- Existing bounded wastewater cap: `CITY_SEWER_NETWORK_QA checks=135 failures=0`.
+- Existing hygiene: `CITY_HYGIENE_CARE_QA checks=166 failures=0`; `CITY_HYGIENE_SESSION_QA checks=17 failures=0`; `PREVENTIVE_WASH_PRIORITY_QA checks=297 failures=0`.
+
+This is host/headless verification on actual independent simulation authorities. No physical Android frame-rate, real-world sanitation or engineering claims.

@@ -137,3 +137,5 @@ Every active AS task requires exact task ID, claimed files, actual base commit; 
 - ✅ AS-Q07/Q11 power substep: 109/109 controlled full-session connection, interrupted day, tamper/replay and retirement; 13,689/13,689 compiler; broader CI and physical Android are separate.
 
 - ✅ Additional AS-U03 long-run safety: at dense history cap, halt intake while retaining all 2,048 rows; continue bounded sparse drain progress until retained mass reaches zero even after long outages. The existing construction demolition allowlist still excludes the wastewater endpoints, and the UI now says so. Future reusable networks and actual endpoint demolition are separate extensions.
+
+- ✅ AS-U03 exact endpoint removal extension: only the fully retired, drained, paid route endpoints may be demolished through the ordinary researched salvage owner; historical hygiene and original pipe ownership persist. 103/103 connected session. No broad demolition permission.
