@@ -273,6 +273,11 @@ func _refresh_overlay()->void:
 		if mode=="housing":
 			var h:Dictionary=row.housing
 			detail=" · %d nominal beds · %s · %.1fm from camp · %s"%[int(h.capacity),"%.1f%% condition"%(float(h.condition)/100.0) if row.status in ["complete","repairing"] else "construction pending",float(h.distance_m),"eligible" if h.eligible else "outside radius" if h.operational else "unavailable"]
+			if h.eligible and h.has("assigned_names"):
+				detail+=" · family spaces %d/%d · %d beds reserved for births"%[h.family_count,h.family_slots,h.reserved_births]
+				if not h.assigned_names.is_empty():
+					detail+=" · planned beds for "+", ".join(h.assigned_names.slice(0,6))
+					if h.assigned_names.size()>6:detail+=" and %d others"%(h.assigned_names.size()-6)
 			if int(data.summary.daily_location_observations)==0:detail+=" · no daily observations yet"
 			else:
 				detail+=" · %d observed at home (%d cold, %d comfortable, %d hot)"%[int(h.observed),int(h.cold),int(h.comfortable),int(h.hot)]

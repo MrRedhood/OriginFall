@@ -39,3 +39,15 @@ Local Godot 4.8 headless checks passed for routes, crop farms, automatic harvest
 The town journal checks open harvests at completed day boundaries. It warns seven days before expiry or earlier for large plots that need more days at full staffing, then again before the last work day. A shorter window can combine warnings. If a time jump crosses both alerts the journal shows the latest actionable one. The simulation still requires an order, workers, suitable weather and room in stock.
 
 The real-field regression now follows an idle crop through expiry and checks both reminders, save recovery without repeated warnings, and conservation. Harvest window offsets use the repeating 365-day calendar and season mask. The cache is derived and stays out of save files.
+
+### Household allocation and birth capacity
+
+Homes now have two limits. A bed accommodates one person. A family space accommodates a household with children or an expected birth. One-bed shelters have no family spaces. Homes with two or more beds have at least one space, increasing to two at eight beds and one more per four additional beds. This is a provisional balancing rule. Unrelated residents may still use spare beds.
+
+The planner looks at up to 256 nearest operational homes in camp range. It considers larger households first and chooses the smallest suitable remaining space, resolving ties by distance and building ID. Children stay with their living mother or, when unavailable, their father where possible. The current partner joins the group when eligible. Residents without a fitting household can still shelter separately. Heat and cold priority still determines who receives shelter during a shortage. Living residents take priority over a reserved bed after housing loss.
+
+A monthly family decision now checks that the proposed household fits, the other dependent groups fit, every resident has a bed and every expected birth can be accommodated. Food, water, health, consent and timing rules still apply. An existing pregnancy continues under the original survival rules. A change in housing does not cancel it.
+
+The plan is rebuilt from current kinship and buildings. It is a deterministic allocation, not a permanent lease. A greedy fit can miss an alternative arrangement. Workers and visitors can spend the day away from the planned home. The housing overlay therefore reports planned beds separately from observed occupants. The selected citizen card reports a planned site and, when a physical job site is recorded, the straight-line distance. This does not estimate travel time.
+
+Local regressions include a paired 45-bed scenario, separate family-space exhaustion, loss of housing, newborn placement, save reconstruction, the housing overlay and touch selection. In the supported 30-person scenario the first birth occurred on day 366. Immigration, voluntary elder relocation and commute-sensitive job matching remain open.

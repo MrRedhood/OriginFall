@@ -10,7 +10,10 @@ static func report(id:String,day:int,survival,careers,education,owner,production
 	var result:Dictionary={"id":id,"day":day,"availability":str(availability.status),"adult":bool(availability.adult),"available":bool(availability.available)}
 	result["education"]=education.selected_study_view(resident,day,techs,era)
 	# Minors are not offered jobs or presented occupational decisions.
-	if not availability.adult:return result
+	if not availability.adult:
+		result["home"]=survival.home_report(id,day)
+		return result
+	var work_site:=""
 	var career:Dictionary=careers.profile(id)
 	result["recorded_role"]=str(career.current_role)
 	result["last_duty"]=str(career.last_profession);result["last_duty_day"]=int(career.last_work_day)
@@ -24,8 +27,10 @@ static func report(id:String,day:int,survival,careers,education,owner,production
 			result.recipe=str(specialty.recipe_name);result.specialty=str(specialty.specialty_title)
 		var building:Dictionary=owner.get_instance(station)
 		if not building.is_empty():
+			work_site=station
 			var def:Dictionary=owner.definition(str(building.definition_id))
 			result.workplace="%s (%s)"%[str(def.get("name",station)),station]
+	result["home"]=survival.home_report(id,day,work_site)
 	result["aspiration"]=str(career.preferred);result["aspiration_implemented"]=false
 	var willing:Array[String]=[];var refused:=0
 	for interest in career.interests:
@@ -43,6 +48,11 @@ static func profile_text(result:Dictionary)->String:
 	if result.is_empty():return ""
 	var day:=int(result.day)
 	var lines:PackedStringArray=["Evidence: completed game day %d"%day,"Work status: "+str(result.availability)]
+	var home:Dictionary=result.get("home",{})
+	if home.get("assigned",false):
+		lines.append("Planned home %s · %d residents · %d beds · %d reserved for births"%[home.site,home.residents,home.capacity,home.reserved])
+		if home.has("distance_m"):lines.append("Home to recorded workplace · %d m in a straight line"%home.distance_m)
+	elif home.has("assigned"):lines.append("No bed assigned in the current shelter plan.")
 	if bool(result.adult):
 		var role:=str(result.get("recorded_role",""))
 		if role.is_empty():

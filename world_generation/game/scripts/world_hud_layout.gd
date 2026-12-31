@@ -685,6 +685,14 @@ func _refresh_staffing_report(state:Dictionary)->void:
 		lines.append("%d living residents sheltered last day · %d without recorded shelter"%[int(housing.sheltered),int(housing.not_sheltered)])
 		lines.append("Completed operational housing within %d km of camp; capacity counted up to %d residents."%[int(float(housing.radius_m)/1000.0),int(housing.capacity_limit)])
 		lines.append("%s, Year %d: %d births · %d deaths"%[str(month.name),int(month.year),int(month.births),int(month.deaths)])
+		if demographics.has("households"):
+			var rooms:Dictionary=demographics.households
+			lines.append("Family spaces · %d of %d used · %d of %d expected children have a bed reserved"%[rooms.together,rooms.slots,rooms.reserved,rooms.expected])
+			if rooms.split>0 or rooms.expected>rooms.reserved:
+				lines.append("Housing pressure · %d households cannot stay together. Build or repair larger homes near camp."%rooms.split)
+			elif rooms.slots==rooms.together or int(housing.spare)<=int(rooms.reserved):
+				lines.append("New households need an open family space and enough beds in one home.")
+			lines.append("Each dependent household needs one space. Other residents can share spare beds.")
 		if demographics.has("family_stress"):
 			lines.append("Family stress %d/100 · %d%% chance of delay at the next monthly review if conditions hold."%[demographics.family_stress,demographics.family_stress])
 			lines.append("More housing, better wellbeing and fewer illnesses ease stress as the town grows.")

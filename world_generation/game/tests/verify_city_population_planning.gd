@@ -26,6 +26,18 @@ func run()->void:
 	check(housing_seen and first_birth>0,"Actual built housing and independently chosen birth reached within finite test")
 	if first_birth<=0:quit(1);return
 	var report:Dictionary=a.survival.population_planning_report(day)
+	var plan:Dictionary=a.survival._current_households()
+	check(report.households.slots==9 and report.households.together>=1 and report.households.split==0,"Three operating longhouses provide nine family spaces")
+	var newborn:String="born-000001"
+	var parent:String=a.survival.families.people[newborn].mother_id
+	check(plan.assigned[newborn].id==plan.assigned[parent].id,"Newborn and living guardian share one assigned home")
+	var positions:Dictionary=a.survival._thermal_positions(a.survival.states.keys(),plan.assigned,{})
+	check(positions[newborn].id==positions[parent].id and positions[parent].kind=="shelter","Shared home supplies thermal location when off duty")
+	var assigned:Dictionary=a.survival.home_report(newborn,day)
+	check(assigned.assigned and assigned.site==plan.assigned[parent].id and assigned.residents<=assigned.capacity and not assigned.has("distance_m"),"Newborn bed report has a real site and no workplace")
+	var other_site:="BUILD-00000003" if assigned.site!="BUILD-00000003" else "BUILD-00000001"
+	var location:Dictionary=a.survival.home_report(parent,day,other_site)
+	check(location.distance_m in [50,100] and a.survival.home_report(parent,day+1).is_empty(),"Measured home-to-site distance and stale day rejection")
 	var live_count:int=a.survival.living_count()
 	var births:int=a.survival.birth_count()
 	check(births>0 and report.lifetime_births==births and report.lifetime_deaths==0 and report.population==live_count and report.population==30+births,"Actual birth count adds real living identities without fabricating adults")
@@ -44,6 +56,7 @@ func run()->void:
 	var restored:=Survival.new(a.world,a.stock,a.owner,a.camp)
 	var saved:Dictionary=JSON.parse_string(JSON.stringify(a.survival.snapshot(),"",true,true))
 	check(restored.restore(saved,day,a.stock.snapshot()) and restored.population_planning_report(day)==report,"Exact same demographics from existing saved survival schema and receipt owners")
+	check(restored._current_households()==plan,"Exact household reconstruction from prior save fields")
 	# A separate genuine resource-exhaustion scenario records actual deaths.
 	var world:=Ground.new();var stock=Production.new(catalog);var owner=make(world,stock,0,2);var camp:=Camp.new();camp.populate(0,0);owner.assign_camp(camp.point)
 	var survival:=Survival.new(world,stock,owner,camp)

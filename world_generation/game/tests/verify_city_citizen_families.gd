@@ -61,7 +61,23 @@ func benchmark_recent_parents()->void:
 	slow_times.sort();fast_times.sort()
 	print("FAMILY_RECENT_PARENT_BENCH synthetic_identities=",registry.people.size()," pairs=",pairs_to_check.size()," old_median_us=",slow_times[5]," index_median_us=",fast_times[5]," digest=",digest)
 
+func check_household_limits()->void:
+	var registry:=Families.new(11,null)
+	var ids:Array=["a","b","c","d"]
+	for id in ids:registry.people[id]={"opening_resident":true}
+	registry.pairs={"a":{"father_id":"b"},"c":{"father_id":"d"}}
+	registry.gestations={"a":{"father_id":"b"},"c":{"father_id":"d"}}
+	var small:=registry.household_plan(0,ids,[{"id":"one","capacity":7}])
+	check(small.slots==1 and small.together==1 and small.split==1 and small.reserved==1 and small.sites.one.remaining==2,"A second household needs its own space even with spare beds")
+	var large:=registry.household_plan(0,ids,[{"id":"two","capacity":8}])
+	check(large.slots==2 and large.reserved==2 and large.split==0 and large.assigned.size()==4,"Larger home accepts both families and reserves both births")
+	ids.reverse()
+	check(registry.household_plan(0,ids,[{"id":"two","capacity":8}])==large,"Registry input order cannot decide a housing tie")
+	var closed:=registry.household_plan(0,ids,[])
+	check(closed.assigned.is_empty() and closed.reserved==0 and closed.split==2,"Closed sites cannot hold phantom reservations")
+
 func run()->void:
+	check_household_limits()
 	benchmark_recent_parents()
 	def_data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"));catalog=Catalog.new()
 	check(catalog.valid,"Actual stock catalog")
@@ -72,6 +88,9 @@ func run()->void:
 	var family=a.survival.families
 	check(not family._postpone("m","f","1",0) and family._postpone("m","f","1",100) and family._postpone("m","f","2",50)==family._postpone("m","f","2",50),"Seeded family timing respects stress limits")
 	var original:Array=a.camp.residents.duplicate(true)
+	var replay:=Families.new(a.world.world_seed,a.camp)
+	var fragmented:Array=[]
+	for n in 45:fragmented.append({"id":"single-%d"%n,"capacity":1})
 	var awaiting:Dictionary={}
 	var birth_day:=-1
 	var birth_rows:Array=[]
@@ -99,7 +118,14 @@ func run()->void:
 				var father:String=str(pair.father_id);var married:int=int(pair.married_day)
 				check(a.survival.families.wants_marriage(mother,married) and a.survival.families.wants_marriage(father,married),"Marriage follows separate mutual choices")
 				check(a.survival.families.relationship(father).partner_id==mother and a.survival.families.relationship(mother).partner_id==father,"Persistent reciprocal dating or marriage status")
+		if not found_pregnancy:
+			replay.advance_day(day,a.survival.states,100000,100000,a.survival._housing_capacity(),fragmented)
 		if not found_pregnancy and not a.survival.families.gestations.is_empty():
+			check(replay.gestations.is_empty() and replay.pairs==a.survival.families.pairs,"Same relationships and total beds cannot start a family across one-bed homes")
+			var allocation:Dictionary=a.survival._current_households()
+			check(allocation.reserved==a.survival.families.gestations.size() and allocation.assigned.size()==30,"Pregnancy reserves a bed without adding a resident")
+			var emergency:Dictionary=family.household_plan(day,a.survival.states.keys(),[{"id":"temporary","capacity":30}])
+			check(emergency.assigned.size()==30 and emergency.reserved==0,"Living residents keep beds after loss of housing")
 			found_pregnancy=true
 			var mother:String=str(a.survival.families.gestations.keys()[0])
 			var gestation:Dictionary=a.survival.families.gestations[mother].duplicate(true)

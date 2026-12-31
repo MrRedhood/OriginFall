@@ -1718,7 +1718,7 @@ func housing_site_view(id:String,lat:float,lon:float,radius:float)->Dictionary:
 ## snapshot scan, stopping at the caller's existing population cap.
 # Same exact spatial and capacity owner as housing_capacity_in_radius.
 # Return at most one row per required bed rather than copying world records.
-func housing_locations_in_radius(lat:float,lon:float,radius:float,limit:int)->Array:
+func housing_locations_in_radius(lat:float,lon:float,radius:float,limit:int,whole_homes:bool=false)->Array:
 	if _world==null or not _coord_valid(lat,lon) or not is_finite(radius) or radius<=0 or radius>MAX_VIEW_RADIUS_M or limit<=0:return []
 	var rows:Array=[]
 	for bucket in _local_center_buckets(lat,lon):
@@ -1735,8 +1735,9 @@ func housing_locations_in_radius(lat:float,lon:float,radius:float,limit:int)->Ar
 	var out:Array=[];var remaining:=limit
 	for pair in rows:
 		var row:Dictionary=_records[pair[1]]
-		var capacity:=mini(remaining,int(_defs[row.definition_id].capacity))
+		var capacity:=int(_defs[row.definition_id].capacity) if whole_homes else mini(remaining,int(_defs[row.definition_id].capacity))
 		out.append({"id":str(row.id),"lat":float(row.lat),"lon":float(row.lon),"capacity":capacity})
+		if whole_homes:continue
 		remaining-=capacity
 		if remaining<=0:break
 	return out

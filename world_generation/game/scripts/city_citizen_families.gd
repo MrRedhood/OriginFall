@@ -175,7 +175,87 @@ static func family_stress(living:int,housing:int,wellbeing_sum:int,ill:int)->int
 func _postpone(mother:String,father:String,month:String,stress:int)->bool:
 	return stress>0 and _roll([mother,father,month,"family_stress"],100)<stress
 
-func advance_day(day:int,states:Dictionary,stock_food:int,stock_water:int,housing_capacity:int)->Array[Dictionary]:
+# A room is for a household with dependents, including expected children.
+# Other residents can share unused beds. Rebuild from authoritative kinship
+# and usable homes, so closed buildings never retain invisible reservations.
+func household_plan(day:int,ids:Array,homes:Array,extra_mother:String="")->Dictionary:
+	var eligible:Dictionary={}
+	for id in ids:eligible[id]=true
+	var partners:Dictionary={}
+	for mother in pairs:
+		var father:String=pairs[mother].father_id
+		if eligible.has(mother) and eligible.has(father):partners[father]=mother
+	var groups:Dictionary={}
+	for id in ids:
+		var person:Dictionary=people.get(id,{})
+		if person.is_empty() or person.opening_resident or adult(id,day):continue
+		var parent:String=person.mother_id if eligible.has(person.mother_id) else person.father_id
+		if not eligible.has(parent):continue
+		var guardian:String=partners.get(parent,parent)
+		if not groups.has(guardian):groups[guardian]=[]
+		groups[guardian].append(id)
+	for id in gestations:
+		if eligible.has(id) and not groups.has(id):groups[id]=[]
+	if not extra_mother.is_empty() and not groups.has(extra_mother):groups[extra_mother]=[]
+	var requests:Array=[]
+	for guardian in groups:
+		var members:Array=groups[guardian]
+		members.append(guardian)
+		var partner:String=pairs.get(guardian,{}).get("father_id","")
+		if eligible.has(partner):members.append(partner)
+		var expected:=int(gestations.has(guardian) or guardian==extra_mother)
+		requests.append({"guardian":guardian,"members":members,"expected":expected,"size":members.size()+expected})
+	requests.sort_custom(func(a,b):return a.size>b.size if a.size!=b.size else a.guardian<b.guardian)
+	var sites:Dictionary={}
+	var total_slots:=0
+	for home in homes:
+		var beds:=int(home.capacity)
+		var slots:=maxi(1,floori(beds/4.0)) if beds>=2 else 0
+		total_slots+=slots
+		sites[home.id]={"slots":slots,"used":0,"remaining":beds,"expected":0,"people":[]}
+	var assigned:Dictionary={}
+	var together:=0
+	var reserved:=0
+	for group in requests:
+		var best:Dictionary={}
+		for home in homes:
+			var site:Dictionary=sites[home.id]
+			if site.used>=site.slots or site.remaining<group.size:continue
+			if best.is_empty() or site.remaining<sites[best.id].remaining:best=home
+		if best.is_empty():continue
+		var selected:Dictionary=sites[best.id]
+		selected.used+=1
+		selected.remaining-=group.size
+		selected.expected+=group.expected
+		reserved+=group.expected
+		together+=1
+		for id in group.members:
+			assigned[id]=best
+			selected.people.append(id)
+	# Living residents take precedence over reservations after a loss of
+	# housing. Fill free beds first, then lend any reserved beds temporarily.
+	var ordered:=ids.duplicate()
+	ordered.sort()
+	for emergency in [false,true]:
+		var cursor:=0
+		for id in ordered:
+			if assigned.has(id):continue
+			while cursor<homes.size():
+				var room:Dictionary=sites[homes[cursor].id]
+				if room.remaining>0 or (emergency and room.expected>0):break
+				cursor+=1
+			if cursor==homes.size():break
+			var home:Dictionary=homes[cursor]
+			var site:Dictionary=sites[home.id]
+			if site.remaining>0:site.remaining-=1
+			else:
+				site.expected-=1
+				reserved-=1
+			site.people.append(id)
+			assigned[id]=home
+	return {"assigned":assigned,"sites":sites,"slots":total_slots,"together":together,"split":requests.size()-together,"reserved":reserved}
+
+func advance_day(day:int,states:Dictionary,stock_food:int,stock_water:int,housing_capacity:int,homes:Array=[])->Array[Dictionary]:
 	var births:Array[Dictionary]=[]
 	var living:=0
 	var wellbeing_sum:=0
@@ -245,6 +325,10 @@ func advance_day(day:int,states:Dictionary,stock_food:int,stock_water:int,housin
 	# The expected unborn population reserves future capacity in this bounded
 	# world. Food/water reserves and actual shelter capacity govern each new
 	# voluntary pregnancy independently; no resource credit or forced pairing.
+	var residents:Array=[]
+	for id in states:
+		if _alive(states,id):residents.append(id)
+	for baby in births:residents.append(baby.entity_id)
 	var conception_keys:=pairs.keys();conception_keys.sort()
 	var recent_parents:Dictionary={}
 	var indexed_recent:=false
@@ -260,6 +344,8 @@ func advance_day(day:int,states:Dictionary,stock_food:int,stock_water:int,housin
 		var anticipated:=living+gestations.size()+1
 		if anticipated>MAX_LIVING or people.size()+gestations.size()>=MAX_LIFETIME or housing_capacity<anticipated or stock_food<anticipated*DESIRED_FOOD_DAYS or stock_water<anticipated*DESIRED_FOOD_DAYS:continue
 		if _postpone(mother,father,month,stress_index):continue
+		var layout:=household_plan(day,residents,homes,mother)
+		if layout.split>0 or layout.assigned.size()!=living or layout.reserved!=gestations.size()+1:continue
 		gestations[mother]={"father_id":father,"conception_day":day,"due_day":day+GESTATION_DAYS,"mother_willing":true,"father_willing":true}
 	return births
 

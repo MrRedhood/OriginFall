@@ -917,6 +917,7 @@ func _housing_inspection_test()->void:
 	var local:Array=data.sites.filter(func(row):return row.id==ids[0])
 	if local.size()!=1:check(false,"Exact local house row");return
 	var home:Dictionary=local[0].housing
+	check(home.family_slots==1 and home.assigned_names.size()==4 and home.reserved_births==0,"Four planned beds remain separate from physical observations")
 	check(home.eligible and home.operational and home.capacity==4 and home.tiles==home_record.tiles and home.condition==s.construction.get_instance(ids[0]).condition,"Exact actual owner capacity, condition and occupied tile envelope")
 	var expected_names:Array=[];var feels:Dictionary={"cold":0,"comfortable":0,"hot":0}
 	for id in s.survival.states:

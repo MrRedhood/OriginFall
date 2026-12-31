@@ -22,6 +22,7 @@ func run()->void:
 	var careers:=Career.new(a.world,a.owner);var education:=Education.new(a.owner)
 	var id:String=a.survival.families.people.keys()[0]
 	var initial:=selected(a,careers,education,id,0,techs)
+	check(not initial.home.assigned and Selection.profile_text(initial).contains("No bed assigned"),"Unhoused citizen reports no planned bed")
 	check(initial.id==id and initial.adult and initial.available and initial.recorded_role=="" and initial.last_duty=="" and not initial.aspiration.is_empty(),"Exact real opening citizen; no fabricated actual role")
 	var opening_age:int=a.survival.resident_profile(id).age_days
 	var opening_reason:="Study stops after age 30" if opening_age+1>=31*365 else "Starter study must begin before adulthood"
