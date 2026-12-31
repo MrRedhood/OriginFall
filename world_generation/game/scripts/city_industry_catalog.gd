@@ -258,3 +258,10 @@ static func picture(id:String)->Texture2D:
 	var texture:=ImageTexture.create_from_image(image)
 	if _pictures.size()>=MAX_PICTURE_CACHE:_pictures.erase(_pictures.keys()[0])
 	_pictures[id]=texture;return texture
+
+
+# Release only cold generated card textures, never placed geometry or data.
+static func picture_cache_count()->int:return _pictures.size()
+static func trim_pictures(keep:int)->void:
+	while _pictures.size()>maxi(0,keep):
+		_pictures.erase(_pictures.keys()[0])

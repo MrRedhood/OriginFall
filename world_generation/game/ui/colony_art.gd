@@ -133,6 +133,22 @@ static func market_preview_spec(id:String)->Dictionary:
 	if not StarterMarket.has(id):return {}
 	return {"manual_reach":MarketStockOwner.REACH_M,"cargo_reach":MarketCargoOwner.REACH,"camp_reach":MarketRationOwner.REACH_M}
 
+# Large browse-only generated textures are already bounded per provider.
+# After an unusually broad catalog browse and 20 seconds back in gameplay,
+# keep only a warm recent subset. Small icon caches and actual loaded meshes
+# are unaffected. A reopened card regenerates from the same exact ID.
+const BROWSE_CACHE_TRIM_THRESHOLD:=72
+static func browse_cache_counts()->Dictionary:
+	return {"houses":ExtraHousing.picture_cache_count(),"industry":Industry.picture_cache_count(),"civic":CivicVariants.picture_cache_count(),"recipes":RecipeVariants.picture_cache_count()}
+static func trim_cold_browse_cache()->int:
+	var before:int=0
+	for count in browse_cache_counts().values():before+=int(count)
+	if before<=BROWSE_CACHE_TRIM_THRESHOLD:return 0
+	ExtraHousing.trim_pictures(8);Industry.trim_pictures(12);CivicVariants.trim_pictures(8);RecipeVariants.trim_pictures(8)
+	var after:int=0
+	for count in browse_cache_counts().values():after+=int(count)
+	return before-after
+
 static var _plot_cards:Dictionary={}
 static func plot_picture(id:String)->Texture2D:
 	if not LivestockPlots.is_plot(id):return null

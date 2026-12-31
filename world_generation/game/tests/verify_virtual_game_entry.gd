@@ -347,6 +347,69 @@ func run()->void:
 	root.push_input(release,false);await process_frame
 	check(changed_size and not panel._plot_dragging and scene._plot_pointer==-2,"Touch stretch sizes and releases the blueprint: %sx%s; active=%s pointer=%s"%[panel._plot_width,panel._plot_depth,panel._plot_dragging,scene._plot_pointer])
 	check(scene.workshop.construction.instance_count(true)==old_records,"Dragging never auto-builds or consumes stock")
+	# Preserve a real prior resized/rotated draft when Android interrupts
+	# a second gesture; it is only an unconfirmed placement preview.
+	panel._orientation_picker.select(1);panel._select_orientation(1)
+	var prior_plot:Array=[panel._plot_width,panel._plot_depth,panel._plot_geo.duplicate(),panel._plot_anchor.duplicate(),panel._orientation_deg]
+	var plot_stock_before:Dictionary=scene.workshop.production.snapshot()
+	var plot_sites_before:Dictionary=scene.workshop.construction.snapshot()
+	press=InputEventScreenTouch.new();press.index=0;press.position=drag_start;press.pressed=true
+	root.push_input(press,false);await process_frame
+	check(panel._plot_dragging and scene._plot_pointer==0,"Second real terrain gesture reopens the reviewed plot")
+	drag_event=InputEventScreenDrag.new();drag_event.index=0;drag_event.position=Vector2(430,260);drag_event.relative=drag_event.position-drag_start
+	root.push_input(drag_event,false);await process_frame
+	var extra:=InputEventScreenTouch.new();extra.index=1;extra.position=Vector2(450,245);extra.pressed=true
+	root.push_input(extra,false);await process_frame
+	check(not panel._plot_dragging and scene._plot_pointer==-2 and [panel._plot_width,panel._plot_depth,panel._plot_geo,panel._plot_anchor,panel._orientation_deg]==prior_plot,"Second finger cancels only the current gesture and restores prior exact dimensions, center and rotation")
+	for index in [1,0]:
+		var up:=InputEventScreenTouch.new();up.index=index;up.position=drag_start;up.pressed=false;root.push_input(up,false);await process_frame
+	check(scene.workshop.production.snapshot()==plot_stock_before and scene.workshop.construction.snapshot()==plot_sites_before,"Interrupted gesture preserves complete stock and construction snapshots")
+	# The compact landscape uses the same real physical capture. Focus
+	# interruption is common on Android when switching briefly to a popup.
+	root.size=Vector2i(640,320)
+	for frame in 8:await process_frame
+	var compact_start:=Vector2(235,135);var compact_end:=Vector2(365,225)
+	var compact_press:=InputEventScreenTouch.new();compact_press.index=0;compact_press.position=compact_start;compact_press.pressed=true
+	root.push_input(compact_press,false);await process_frame
+	check(panel._plot_dragging and scene._plot_pointer==0,"Actual compact terrain press captures plot")
+	var compact_drag:=InputEventScreenDrag.new();compact_drag.index=0;compact_drag.position=compact_end;compact_drag.relative=compact_end-compact_start
+	root.push_input(compact_drag,false);await process_frame
+	check(str(panel._review_card.current.get("compact_summary","")).contains("×") and not bool(panel._review_card.current.get("plan",true)),"Compact live drag shows changing dimensions and cannot confirm construction")
+	scene.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	scene.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+	var compact_release:=InputEventScreenTouch.new();compact_release.index=0;compact_release.position=compact_end;compact_release.pressed=false
+	root.push_input(compact_release,false);await process_frame
+	check(not panel._plot_dragging and scene._plot_pointer==-2 and [panel._plot_width,panel._plot_depth,panel._plot_geo,panel._plot_anchor,panel._orientation_deg]==prior_plot,"Actual focus interruption restores prior draft at compact landscape")
+	# Real tile owner controls every variable plot, including rectangular
+	# farms and the different dry-yard bound. All bills are read-only.
+	var plot_owner=scene.workshop.construction
+	var cp:Array=scene.workshop.camp.point
+	var start_geo:Array=scene.world.geodesic(cp[0],cp[1],100.0,100.0)
+	var east_geo:Array=scene.world.geodesic(start_geo[0],start_geo[1],600.0,0.0)
+	var far_geo:Array=scene.world.geodesic(start_geo[0],start_geo[1],600.0,600.0)
+	for plot_spec in [["PBL-000115",1,200],["PBL-000119",1,200],["PBL-000104",10,200],["PBL-000201",10,200],["BLD-930001",2,50]]:
+		var plot_id:String=plot_spec[0];var minimum:int=plot_spec[1];var maximum:int=plot_spec[2]
+		check(panel.select_building_definition(plot_id) and panel.plot_drag_enabled(),"Exact resizable definition "+plot_id)
+		panel._set_review_mode(true)
+		check(panel.begin_plot_drag(start_geo) and panel._plot_width==minimum and panel._plot_depth==minimum and str(panel._review_card.current.get("compact_summary","")).contains("min edge"),"Minimum owner-bound visible during drag "+plot_id)
+		check(panel.update_plot_drag(east_geo) and panel._plot_width==maximum and panel._plot_depth==minimum,"Independent rectangular axis clamp "+plot_id)
+		check(panel.update_plot_drag(far_geo) and panel._plot_width==maximum and panel._plot_depth==maximum and str(panel._review_card.current.get("compact_summary","")).contains("max edge") and panel._site_label.text.contains("%d–%d per side"%[minimum,maximum]),"Maximum owner-bound visible during drag "+plot_id)
+		var expected_bill:Dictionary={}
+		var actual_definition:Dictionary=plot_owner.upgraded_placement_definition(plot_id,maximum,maximum,scene.workshop.current_techs())
+		for stage in actual_definition.get("stages",[]):
+			for input in stage.materials:expected_bill[input]=int(expected_bill.get(input,0))+int(stage.materials[input])
+		check(panel._review_card.current.get("total_materials",{})==expected_bill and not bool(panel._review_card.current.get("plan",true)),"Actual maximum material bill, no placement authorization "+plot_id)
+		panel.finish_plot_drag(far_geo)
+		check(not panel._plot_dragging and panel._plot_width==maximum and panel._plot_depth==maximum,"Maximum draft retained after release "+plot_id)
+		var max_draft:Array=[panel._plot_width,panel._plot_depth,panel._plot_geo.duplicate(),panel._plot_anchor.duplicate(),panel._orientation_deg]
+		check(panel.begin_plot_drag(start_geo),"Start new draft from prior maximum "+plot_id)
+		panel.finish_plot_drag([],true)
+		check([panel._plot_width,panel._plot_depth,panel._plot_geo,panel._plot_anchor,panel._orientation_deg]==max_draft,"Cancel restores max draft, no silent reset "+plot_id)
+	# Market remains a fixed owner-approved 7×6 plan, never adjustable.
+	check(panel.select_building_definition("BLD-930002") and not panel.plot_drag_enabled() and not panel.begin_plot_drag(start_geo) and plot_owner.tile_footprint("BLD-930002")==Vector2i(7,6) and plot_owner.placement_definition("BLD-930002",2,2).is_empty(),"Fixed market rejects drag and resized footprint")
+	check(scene.workshop.production.snapshot()==plot_stock_before and scene.workshop.construction.snapshot()==plot_sites_before,"All plot sizing and cancellation preserve exact authoritative stock/projects")
+	root.size=Vector2i(960,600)
+	for frame in 8:await process_frame
 	panel.hide()
 
 	hud._city_categories[-1].pressed.emit()

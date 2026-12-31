@@ -1,0 +1,113 @@
+extends "res://game/tests/verify_census_office.gd"
+const Menu=preload("res://game/ui/build_catalog.gd")
+const Geo=preload("res://game/scripts/physical_screen_geometry.gd")
+const Timber=preload("res://game/scripts/city_raw_water_catalog.gd")
+func frames()->void:
+	for i in 6:await process_frame
+func click(control:Control)->void:
+	var point:=Geo.point(control,control.size*.5)
+	print("CLICK ",control.name," ",control.text," rect=",Rect2(Geo.point(control,Vector2.ZERO),Geo.point(control,control.size)-Geo.point(control,Vector2.ZERO)))
+	for down in [true,false]:
+		var event:=InputEventMouseButton.new();event.button_index=MOUSE_BUTTON_LEFT;event.pressed=down;event.position=point;event.global_position=point
+		root.push_input(event,false);await process_frame
+	await frames()
+func search(view:Control,query:String)->void:
+	view.search.text=query;view._populate();await frames()
+func ids(view:Control)->Array:return view.matches.map(func(d):return d.id)
+func run()->void:
+	root.size=Vector2i(640,320)
+	await frames()
+	if not ck(Census.enabled(),"Developer tier"):quit(1);return
+	var w:=W.new();var e:=E.new();var s:=Session.new()
+	if not ck(w.configure_virtual(20261230,1500000,0,9) and e.initialize(w,Plants.new(w.world_seed),null,false) and s.configure(w) and s.ensure_gathering(e),"Actual seeded world and owners"):quit(1);return
+	var camp:=temperate_camp(w)
+	if not ck(not camp.is_empty() and s.found_camp(camp[0],camp[1]),"Real founder settlement"):quit(1);return
+	s.set_site_async_generation(false)
+	var parent:=Control.new();root.add_child(parent);parent.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var desk:=CensusPanel.new();parent.add_child(desk)
+	if not ck(desk.bind(s.construction,s.production,func():return s.context(camp[0],camp[1])),"Real bound catalog owner"):quit(1);return
+	var view:=Menu.new();view.configure(parent,desk);desk.catalog=view
+	var previewed:Array[String]=[];var research_opened:Array[String]=[]
+	view.preview_requested.connect(func(id):previewed.append(id))
+	view.configure_research_shortcut(func(id):return s.research.locked_playable_building_family(id),func(id,family):
+		if s.research.locked_playable_building_family(id)!=family:return false
+		research_opened.append(family);return true)
+	view.open();await frames()
+	ck(view.entries.size()==47,"Exact fresh 47 available plans")
+	var starter:=ids(view)
+	var before:=JSON.stringify([s.construction.snapshot(),s.production.snapshot(),s.research.snapshot()],"",true,true)
+	for group in Menu.GROUPS:
+		await click(view.tabs[Menu.GROUPS.find(group)])
+		ck(view.group==group and view.matches.all(func(d):return group=="All" or Art.category(d)==group),"Physical navigation limits exact category "+group)
+		ck(view.matches.all(func(d):return d.id in starter),"Default category excludes locked and references "+group)
+	ck(Census.ID not in starter and Timber.TIMBER_ID not in starter,"Census/timber hidden initially")
+	await click(view.all_plans)
+	ck(view.entries.filter(func(d):return d.playability==Playability.PLAYABLE).size()==861 and view.entries.filter(func(d):return d.playability==Playability.REFERENCE).size()==1504,"Exact developer 861 playable +1504 reference definitions")
+	await click(view.tabs[Menu.GROUPS.find("All")])
+	await search(view,Census.VISUAL)
+	ck(Census.ID in ids(view) and Census.VISUAL in ids(view) and view.matches.filter(func(d):return d.id==Census.VISUAL).front().playability==Playability.REFERENCE,"Original historical reference still independently searchable and non-placeable")
+	await click(view.tabs[Menu.GROUPS.find("Services")])
+	await search(view,Census.VISUAL)
+	ck(Census.ID in ids(view) and view.matches.all(func(d):return Art.category(d)=="Services"),"Search original visual finds actual alias only in matching category")
+	var index:=ids(view).find(Census.ID)
+	if not ck(index>=0,"Exact census alias search"):quit(1);return
+	view._select(index);await frames()
+	ck(view.preview.disabled and view.research_shortcut.visible and view._shortcut_family==Census.GATE and view.info.text.contains("12 × 10 tiles"),"Census locked with correct research and containing reservation")
+	view._preview()
+	ck(view.visible and previewed.is_empty(),"Locked preview click cannot navigate")
+	await click(view.research_shortcut)
+	ck(research_opened==[Census.GATE] and previewed.is_empty(),"Physical locked shortcut navigates exact family only")
+	ck(JSON.stringify([s.construction.snapshot(),s.production.snapshot(),s.research.snapshot()],"",true,true)==before,"All browsing preserves actual owners")
+	desk.show();view.open();await frames()
+	await click(view.tabs[Menu.GROUPS.find("Water")])
+	await search(view,Timber.TIMBER_ID)
+	ck(ids(view)==[Timber.TIMBER_ID] and view.preview.disabled and view._shortcut_family==Timber.TIMBER_GATE,"Timber exists only in correct water category, exact lock")
+	# Progress normal game using actual paid hearth; explicit historical QA
+	# earned research balance accelerates only point accrual, not purchases.
+	if not ck(gather_other_stock(w,s,e) and gather_mineral(w,s,"cobble",[43811962,87578895],27) and gather_mineral(w,s,"river_pebble",[43804466,87596256],15) and gather_mineral(w,s,"alluvial_clay",[43804467,87596256],12),"Real finite materials"):quit(1);return
+	var hearth:=paid_plan(w,s,"BLD-000031",camp,0,8)
+	if not ck(not hearth.is_empty(),"Real paid hearth"):quit(1);return
+	var day:=0
+	for target in range(1,25):
+		day=target
+		if not ck(day_to(e,s,day),"Elapsed named labor"):quit(1);return
+		if s.current_era()=="Neolithic" and s.construction.is_operational(hearth.id):break
+	if not ck(s.current_era()=="Neolithic" and construction_bills(s,hearth),"Actual Neolithic era, paid hearth"):quit(1);return
+	view._refresh_access()
+	ck(view.preview.disabled and view._shortcut_family==Timber.TIMBER_GATE,"Era advancement alone cannot bypass research")
+	if not ck(s.research.restore({"schema":1,"earned":60,"spent":0,"last_day":day,"purchased":{},"legacy":[]},day,s.camp.rank,s.research.starter) and buy_family(s,Census.ID,day) and buy_family(s,Timber.TIMBER_ID,day),"Actual ordered paid unlock commands from explicit QA earned balance"):quit(1);return
+	view.all_plans.set_pressed_no_signal(false);view._refresh_access(true);await frames()
+	ck(view.group=="Water" and ids(view)==[Timber.TIMBER_ID] and not view.preview.disabled and not view.research_shortcut.visible,"Purchased timber becomes previewable without all-plans mode")
+	await click(view.tabs[Menu.GROUPS.find("Services")])
+	await search(view,Census.VISUAL)
+	ck(ids(view)==[Census.ID] and not view.preview.disabled and not view.research_shortcut.visible,"After full gate, visual search resolves only real eligible census")
+	var after:=JSON.stringify([s.construction.snapshot(),s.production.snapshot(),s.research.snapshot()],"",true,true)
+	var target:=Geo.point(view.preview,view.preview.size)-Geo.point(view.preview,Vector2.ZERO)
+	ck(target.x>=47.5 and target.y>=47.5,"Compact Preview touch target")
+	await click(view.preview)
+	ck(previewed==[Census.ID] and not view.visible and desk._current_def==Census.ID,"Physical unlocked button opens exact read-only site review")
+	ck(JSON.stringify([s.construction.snapshot(),s.production.snapshot(),s.research.snapshot()],"",true,true)==after,"Site review does not place, spend, or consume")
+	view._preview()
+	ck(previewed==[Census.ID],"Hidden stale preview cannot emit")
+	parent.queue_free();s.close_site_clearance();await frames()
+	ProjectSettings.set_setting("application/config/v1_content_tier","v1")
+	var compact:=Session.new()
+	if not ck(compact.configure(w) and compact.found_camp(camp[0],camp[1]) and compact.construction.definition(Census.ID).is_empty(),"Actual compact V1 owner excludes census alias"):quit(1);return
+	var p2:=Control.new();root.add_child(p2);p2.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var d2:=CensusPanel.new();p2.add_child(d2)
+	if not ck(d2.bind(compact.construction,compact.production,func():return compact.context(camp[0],camp[1])),"Actual compact menu owner"):quit(1);return
+	var v2:=Menu.new();v2.configure(p2,d2);d2.catalog=v2
+	ck(v2.set_v1_mode(true),"Actual compact art roster")
+	v2.open();await frames()
+	ck(v2.entries.size()==47,"Same 47 compact starter plans")
+	await click(v2.all_plans)
+	await click(v2.tabs[Menu.GROUPS.find("All")])
+	await search(v2,Census.VISUAL)
+	ck(Census.ID not in ids(v2) and ids(v2)==[Census.VISUAL] and v2.preview.disabled and not v2.research_shortcut.visible,"Compact sees original census reference, no operational alias or shortcut")
+	await click(v2.tabs[Menu.GROUPS.find("Water")])
+	await search(v2,Timber.TIMBER_ID)
+	ck(ids(v2)==[Timber.TIMBER_ID] and v2.preview.disabled and v2.selection.playability==Playability.REFERENCE,"Compact timber reference cannot become operational")
+	await click(v2.all_plans)
+	ck(v2.matches.is_empty(),"Compact default water category hides timber reference")
+	print("BUILD_CATEGORY_GATE_QA checks=",checks," failures=",failures," starter=",starter.size()," developer=2365")
+	p2.queue_free();compact.close_site_clearance();await frames();quit(int(failures>0))

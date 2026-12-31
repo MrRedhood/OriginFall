@@ -26,6 +26,10 @@ var _plot_geo:Array=[]
 var _plot_width:=10
 var _plot_depth:=10
 var _plot_dragging:=false
+# Unconfirmed presentation draft only. A phone can interrupt a gesture
+# with a second finger, focus loss or an invalid release; cancellation
+# restores the previous reviewed shape, never a placement authorization.
+var _plot_pre_drag:Dictionary={}
 const Art=preload("res://game/ui/colony_art.gd")
 const Thermal=preload("res://game/scripts/city_thermal_service.gd")
 const ManualWater=preload("res://game/scripts/city_raw_water_tanks.gd")
@@ -1050,14 +1054,31 @@ func _open_stock_reference()->void:
 ## shown to the player. Cache diagnostics are deliberately excluded; the owner
 ## still repeats authoritative validation for every command.
 func _reset_plot()->void:
-	_plot_anchor=[];_plot_geo=[];_plot_width=Plots.minimum(_current_def);_plot_depth=Plots.minimum(_current_def);_plot_dragging=false
+	_plot_anchor=[];_plot_geo=[];_plot_width=Plots.minimum(_current_def);_plot_depth=Plots.minimum(_current_def);_plot_dragging=false;_plot_pre_drag.clear()
+func _restore_plot_draft()->void:
+	if _plot_pre_drag.is_empty() or str(_plot_pre_drag.definition_id)!=_current_def:
+		_reset_plot();return
+	_plot_anchor=_plot_pre_drag.anchor.duplicate();_plot_geo=_plot_pre_drag.geo.duplicate()
+	_plot_width=int(_plot_pre_drag.width);_plot_depth=int(_plot_pre_drag.depth)
+	_orientation_deg=int(_plot_pre_drag.orientation)
+	for i in _orientation_picker.item_count:
+		if _orientation_picker.get_item_id(i)==_orientation_deg:_orientation_picker.select(i);break
+	_plot_pre_drag.clear()
+
+func _plot_drag_brief()->String:
+	var min_side:=Plots.minimum(_current_def);var max_side:=Plots.maximum(_current_def)
+	var suffix:=" max edge" if _plot_width==max_side or _plot_depth==max_side else " min edge" if _plot_width==min_side or _plot_depth==min_side else " tiles"
+	return "%d×%d%s"%[_plot_width,_plot_depth,suffix]
 func plot_drag_enabled()->bool:
 	return _binding_current() and is_visible_in_tree() and _active_tab==0 and not _preview_cancelled and survey.is_empty() and Plots.is_plot(_current_def) and _authority.tile_placement_enabled()
 func begin_plot_drag(point:Array)->bool:
-	if not plot_drag_enabled() or point.size()!=2:return false
+	if _plot_dragging or not plot_drag_enabled() or point.size()!=2:return false
+	_plot_pre_drag={"definition_id":_current_def,"anchor":_plot_anchor.duplicate(),"geo":_plot_geo.duplicate(),"width":_plot_width,"depth":_plot_depth,"orientation":_orientation_deg}
 	_plot_anchor=point.duplicate();_plot_dragging=true;_forget_review()
 	_place.disabled=true;_sync_review_card()
-	return update_plot_drag(point)
+	if update_plot_drag(point):return true
+	_restore_plot_draft();_plot_dragging=false;_forget_review();_refresh_site()
+	return false
 func update_plot_drag(point:Array)->bool:
 	if not _plot_dragging or not plot_drag_enabled():return false
 	var row:Dictionary=_authority.tile_drag(_plot_anchor,point,_current_def)
@@ -1065,7 +1086,7 @@ func update_plot_drag(point:Array)->bool:
 		_plot_geo=[];site_preview_changed.emit({});return false
 	_plot_geo=[row.lat,row.lon];_plot_width=row.width;_plot_depth=row.depth
 	_orientation_deg=0;_orientation_picker.select(0)
-	_site_label.text="Drag size: %d × %d tiles. Release to assess; no materials spent."%[_plot_width,_plot_depth]
+	_site_label.text="Drag size: %s · %d–%d per side. Release to assess; no materials spent."%[_plot_drag_brief(),Plots.minimum(_current_def),Plots.maximum(_current_def)]
 	if _review_mode:
 		var ctx:=_ctx()
 		var priced:Dictionary=_authority.placement_definition(_current_def,row.width,row.depth)
@@ -1074,12 +1095,15 @@ func update_plot_drag(point:Array)->bool:
 		for stage in upgraded.get("stages",[]):
 			for id in stage.materials:total[id]=int(total.get(id,0))+int(stage.materials[id])
 		var bill:=Bill.lines(total,_production,ctx.get("origincoin",{}),priced)
-		_review_card.show_receipt({"bill":"\n".join(bill),"total_materials":total,"name":priced.get("name","Livestock plot"),"definition_id":_current_def,"status":"Waiting","summary":_site_label.text,"compact_summary":_site_label.text,"full_detail":_site_label.text,"plan":false,"rotate":false,"preview":false})
+		_review_card.show_receipt({"bill":"\n".join(bill),"total_materials":total,"name":priced.get("name","Livestock plot"),"definition_id":_current_def,"status":"Waiting","summary":_site_label.text,"compact_summary":_plot_drag_brief(),"full_detail":_site_label.text,"plan":false,"rotate":false,"preview":false})
 	site_preview_changed.emit({"definition_id":_current_def,"lat":row.lat,"lon":row.lon,"width_m":float(row.width),"depth_m":float(row.depth),"orientation_deg":0,"status":"pending","dragging":true,"tile_grid":true,"plot_width":row.width,"plot_depth":row.depth})
 	return true
 func finish_plot_drag(point:Array,cancelled:bool=false)->void:
 	if not _plot_dragging:return
-	if cancelled or not update_plot_drag(point):_reset_plot()
+	if cancelled or not update_plot_drag(point):_restore_plot_draft()
+	else:_plot_pre_drag.clear()
+	# Never reinstate a prior conditional consent or stale quote. Re-assess
+	# the restored draft against the current owner and calendar.
 	_plot_dragging=false;_forget_review();_refresh_site()
 func _site_context()->Dictionary:
 	var c:=_ctx()
@@ -2248,8 +2272,8 @@ func _sync_review_card()->void:
 	var cautious:=status=="Caution" and not _condition.button_pressed
 	var compact_summary:=str(selected.get("name","Choose blueprint"))+" · %d°\n"%_orientation_deg
 	if Plots.is_plot(_current_def):
-		summary+="\n%d × %d tiles • hold and drag terrain to resize"%[_plot_width,_plot_depth]
-		compact_summary+="%d × %d tiles · drag terrain\n"%[_plot_width,_plot_depth]
+		summary+="\n%d × %d tiles • hold and drag terrain (%d–%d per side)"%[_plot_width,_plot_depth,Plots.minimum(_current_def),Plots.maximum(_current_def)]
+		compact_summary+="%d × %d tiles · drag (%d–%d)\n"%[_plot_width,_plot_depth,Plots.minimum(_current_def),Plots.maximum(_current_def)]
 	elif _review_context.has("definition_id") and _authority.has_method("tile_placement_enabled") and _authority.tile_placement_enabled():
 		var foot:Vector2i=_authority.tile_footprint(_current_def,_orientation_deg)
 		compact_summary+="%d × %d tiles\n"%[foot.x,foot.y]

@@ -173,3 +173,10 @@ static func picture(id:String)->Texture2D:
 	var image:=Image.new()
 	if image.load_svg_from_string(svg)!=OK:return null
 	return _store(_cards,_card_lru,id,ImageTexture.create_from_image(image))
+
+
+# Release only cold generated card textures, never placed geometry or data.
+static func picture_cache_count()->int:return _cards.size()
+static func trim_pictures(keep:int)->void:
+	while _card_lru.size()>maxi(0,keep):
+		_cards.erase(_card_lru.pop_front())

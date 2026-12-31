@@ -277,7 +277,21 @@ static func picture(id:String)->Texture2D:
 	var p:=_palette(id);var a:String=p[0].to_html(false);var b:String=p[1].to_html(false);var c:String=p[2].to_html(false)
 	var form:=str(ROWS[id][8]);var label:=str({"storage":"Storage","clinic":"Care","school":"School","institute":"Research","leisure":"Community"}[kind(id)])
 	var svg:='<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><rect width="128" height="128" rx="12" fill="#ddd8c8"/><path fill="#a5a28d" d="M8 88L66 57L121 87L61 119Z"/>'
-	if form=="assembly":svg+='<path fill="#'+a+'" d="M19 74L64 47L109 74L64 102Z"/><path fill="#'+b+'" d="M25 72L63 52L68 57L31 78ZM64 95L104 74L98 69L59 90Z"/><path fill="#'+c+'" d="M43 56L65 43L83 53L63 66Z"/>'
+	# These two starter shelters share one teaching-service owner and the
+	# actual post-supported canopy + adjacent hut mesh form. Distinguish
+	# their existing names and measured envelope, not invented curricula.
+	if id in ["BLD-000851","BLD-000852"]:
+		var dims:Vector3=ROWS[id][9]
+		label="Literacy" if id=="BLD-000851" else "Numeracy"
+		svg+='<g transform="translate(64 84) scale(%.4f %.4f) translate(-64 -84)">'%[dims.x/18.0,dims.z/4.568]
+		svg+='<path fill="#'+a+'" d="M70 55L95 67V92L70 80Z"/><path fill="#'+c+'" d="M95 67L112 56V80L95 92Z"/><path fill="#'+b+'" d="M65 55L84 36L117 56L95 72Z"/><path fill="#51443a" d="M97 72L105 67V86L97 91Z"/>'
+		svg+='<path stroke="#'+c+'" stroke-width="3" d="M19 60V89M64 72V102M40 49V76M80 60V86"/><path fill="#'+b+'" d="M12 59L32 31L83 55L64 77Z"/><path fill="#'+c+'" d="M22 87L34 80L43 85L31 92ZM38 94L50 87L59 92L47 99ZM54 101L66 94L75 99L63 106Z"/></g>'
+		# Vector badge is legible even when a platform SVG decoder cannot
+		# rasterize text; it identifies the existing plan title only.
+		svg+='<circle cx="15" cy="15" r="11" fill="#374d43"/>'
+		if id=="BLD-000851":svg+='<path d="M8 9Q12 8 15 11Q18 8 22 9V21Q18 20 15 23Q12 20 8 21Z M15 11V23" fill="none" stroke="#fff7de" stroke-width="1.5" stroke-linejoin="round"/>'
+		else:svg+='<path d="M9 10V21M13 10V21M17 10V21M21 10V21M7 18L23 13" fill="none" stroke="#fff7de" stroke-width="1.6" stroke-linecap="round"/>'
+	elif form=="assembly":svg+='<path fill="#'+a+'" d="M19 74L64 47L109 74L64 102Z"/><path fill="#'+b+'" d="M25 72L63 52L68 57L31 78ZM64 95L104 74L98 69L59 90Z"/><path fill="#'+c+'" d="M43 56L65 43L83 53L63 66Z"/>'
 	elif form=="pit":svg+='<ellipse cx="64" cy="81" rx="37" ry="18" fill="#'+a+'"/><ellipse cx="64" cy="76" rx="31" ry="15" fill="#'+b+'"/><path stroke="#'+c+'" stroke-width="3" d="M41 73L84 82M44 66L88 75"/>'
 	else:
 		svg+='<path fill="#'+a+'" d="M20 53L62 73L62 101L20 81Z"/><path fill="#'+c+'" d="M62 73L96 52L96 80L62 101Z"/><path fill="#'+b+'" d="M14 53L43 28L68 39L103 50L62 76Z"/><path fill="#394748" d="M72 75L83 69L83 90L72 96Z"/>'
@@ -289,3 +303,10 @@ static func picture(id:String)->Texture2D:
 	var image:=Image.new()
 	if image.load_svg_from_string(svg)!=OK:return null
 	var texture:=ImageTexture.create_from_image(image);_pictures[id]=texture;return texture
+
+
+# Release only cold generated card textures, never placed geometry or data.
+static func picture_cache_count()->int:return _pictures.size()
+static func trim_pictures(keep:int)->void:
+	while _pictures.size()>maxi(0,keep):
+		_pictures.erase(_pictures.keys()[0])

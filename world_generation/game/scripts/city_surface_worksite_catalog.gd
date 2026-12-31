@@ -108,7 +108,20 @@ static func picture(id:String)->Texture2D:
 	if not has(id):return null
 	if _cards.has(id):return _cards[id]
 	var row:Dictionary=_rows[id]
-	var svg:='<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><rect width="128" height="128" rx="12" fill="#dbe0d4"/><path d="M12 83L62 61L116 83L64 112Z" fill="#9a907f"/><path d="M24 77L71 98L102 84M25 71V89M72 93V104M102 77V94" stroke="#9b784f" stroke-width="5" fill="none"/>'
+	# The two starter shade camps share an empty-yard form. The actual
+	# Obsidian mesh has darker ground; use the same palette and an exact
+	# existing source-purpose caption, never a visible stock promise.
+	var ground:String="#9a907f"
+	var label:=""
+	if id=="BLD-000161":ground="#8c8470";label="Stone camp"
+	elif id=="BLD-000164":ground="#6c6967";label="Obsidian"
+	var svg:='<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><rect width="128" height="128" rx="12" fill="#dbe0d4"/><path d="M12 83L62 61L116 83L64 112Z" fill="'+ground+'"/><path d="M24 77L71 98L102 84M25 71V89M72 93V104M102 77V94" stroke="#9b784f" stroke-width="5" fill="none"/>'
+	# A small UI-only marker identifies source type; it does not depict
+	# stocked materials on the empty worksite itself.
+	if not label.is_empty():
+		svg+='<circle cx="15" cy="15" r="11" fill="#374d43"/>'
+		if id=="BLD-000161":svg+='<path d="M7 17L9 12L14 10L18 14L17 20L10 22Z M17 17L21 13L24 19L22 23L17 23Z" fill="#c6c2ad" stroke="#fff7de" stroke-width="1"/>'
+		else:svg+='<path d="M7 19L14 7L22 11L24 19L15 24Z M14 7L16 17L24 19M7 19L16 17L15 24" fill="#6c6967" stroke="#fff7de" stroke-width="1.2" stroke-linejoin="round"/>'
 	if row.style!="yard":svg+='<path stroke="#9a7951" stroke-width="5" d="M20 42V84 M72 45V90 M42 29V71"/><path d="M10 43L39 20L83 42L64 53Z" fill="#9da47a"/>'
 	else:svg+='<path d="M44 47L76 61L76 86L44 72Z" fill="#9a7951"/><path d="M78 58L109 72L99 79L68 65Z" fill="#726b59"/>'
 	svg+='</svg>'

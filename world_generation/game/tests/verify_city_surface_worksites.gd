@@ -67,6 +67,10 @@ func run()->void:
 		var p:Array=WITNESS[resource]
 		var d:=Loose.geographic_source(world,p[0],p[1])
 		ck(d.resource_id==resource and d.interval==0 and d.capacity>0 and world.valid_location(d.lat,d.lon),"Actual current V2 source "+resource)
+	var stone_card:=Assets.picture("BLD-000161");var obsidian_card:=Assets.picture("BLD-000164")
+	ck(stone_card!=null and obsidian_card!=null and stone_card.get_image().get_data()!=obsidian_card.get_image().get_data(),"Stone and obsidian starter shade camp schematics visually distinct")
+	ck(Art.picture("BLD-000161")==stone_card and Art.v1_picture("BLD-000161")==stone_card and Art.picture("BLD-000164")==obsidian_card and Art.v1_picture("BLD-000164")==obsidian_card,"Both UI routes use exact correct camp schematic")
+	ck(Assets.resources("BLD-000161")==["basalt","cobble","limestone"] and Assets.resources("BLD-000164")==["obsidian"],"Exact original finite surface source capabilities preserved")
 	var session:=Session.new();ck(session.configure(world),"Actual full V2 catalog")
 	var defs:Dictionary=session.definitions
 	ck(defs.records.size()>=723 and 716 in defs.compatible_prefix_counts,"Exact predecessor 716 prefix")

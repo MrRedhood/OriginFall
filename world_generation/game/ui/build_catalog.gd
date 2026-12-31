@@ -50,6 +50,7 @@ signal preview_requested(id:String)
 signal camp_requested
 var home:Button
 var close_button:Button
+var _browse_cache_timer:Timer
 var workshop:Control
 var frame:PanelContainer
 var search:LineEdit
@@ -218,11 +219,17 @@ func configure(parent:Control,owner:Control)->void:
 	_selected.set_border_width_all(3)
 	scroll.get_h_scroll_bar().value_changed.connect(func(_v):_show_window())
 	scroll.resized.connect(_show_window)
+	_browse_cache_timer=Timer.new();_browse_cache_timer.one_shot=true;_browse_cache_timer.wait_time=20.0
+	_browse_cache_timer.process_mode=Node.PROCESS_MODE_ALWAYS;add_child(_browse_cache_timer)
+	_browse_cache_timer.timeout.connect(func():
+		if not visible:Art.trim_cold_browse_cache())
 	visibility_changed.connect(func():
 		if not visible:
 			_stop_drag()
 			_clear_tiles()
-			hero.texture=null)
+			hero.texture=null
+			_browse_cache_timer.start()
+		else:_browse_cache_timer.stop())
 	side=VBoxContainer.new();body.add_child(side)
 	hero=TextureRect.new();hero.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;hero.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;side.add_child(hero)
 	info=RichTextLabel.new();info.size_flags_vertical=SIZE_EXPAND_FILL;info.add_theme_color_override("default_color",Art.INK);side.add_child(info)
@@ -599,6 +606,10 @@ func _populate()->void:
 		var kind:=Art.category(d)
 		if group!="All" and group!=kind:continue
 		var words:="%s %s %s %s %s %s"%[d.name,requirements.get(d.id,d.era),d.id,kind,d.get("v1_biome",""),d.get("v1_archetype","")]
+		# A separately paid plan can use an original authored visual under
+		# a different ID. Find that exact commissioned identity without
+		# relabeling or hiding its historical reference-only plan.
+		if d.get("playability")==Playability.PLAYABLE:words+=" "+str(d.get("commissioned_visual",""))
 		if d.id=="BLD-910003":words+=" clinic health"
 		words+=" "+StorageBuildings.search_aliases(str(d.id))
 		if d.id in [MaterialTrade.ID,MaterialTrade.TERMINAL]:words+=" trade trading merchant materials exchange"
@@ -764,8 +775,12 @@ func _describe()->void:
 	if info.text!=body:info.text=body
 
 func _preview()->void:
-	if selection.is_empty() or selection.has("cell") or not _valid_owner() or preview.disabled:return
+	if not visible or selection.is_empty() or selection.has("cell") or not _valid_owner() or preview.disabled or not preview.visible:return
 	var id:=str(selection.id)
+	# The catalog polls progression for display. A physical tap between
+	# polls must not act on another plan or a now-ineligible old selection.
+	_refresh_access()
+	if str(selection.get("id",""))!=id or preview.disabled or not preview.visible:return
 	if selection.survey_only:
 		hide();workshop.start_survey(selection);preview_requested.emit(id);return
 	if workshop._current_def==id and workshop._current_material_plan!="standard":

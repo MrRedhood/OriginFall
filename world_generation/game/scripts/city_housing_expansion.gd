@@ -224,3 +224,10 @@ static func picture(id:String)->Texture2D:
 	return _cache_touch(_pictures,_picture_lru,id,ImageTexture.create_from_image(image))
 
 static func cache_stats()->Dictionary:return {"meshes":_meshes.size(),"pictures":_pictures.size(),"limit":CACHE_LIMIT}
+
+
+# Release only cold preview images; authoritative rows and 3D meshes stay.
+static func picture_cache_count()->int:return _pictures.size()
+static func trim_pictures(keep:int)->void:
+	while _picture_lru.size()>maxi(0,keep):
+		_pictures.erase(_picture_lru.pop_front())

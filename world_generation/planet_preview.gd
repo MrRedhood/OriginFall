@@ -1747,7 +1747,8 @@ func _plot_input(e:InputEvent)->bool:
 		if pointer>=0 and _camera_gestures.raw.size()!=1:return false
 		var geo:=_terrain_pointer_geo(p)
 		if geo.is_empty():return false
-		_plot_pointer=pointer;_camera_gestures.reset();construction_panel.begin_plot_drag(geo)
+		if not construction_panel.begin_plot_drag(geo):return false
+		_plot_pointer=pointer;_camera_gestures.reset()
 		return true
 	if pointer!=_plot_pointer:return false
 	if moving:
