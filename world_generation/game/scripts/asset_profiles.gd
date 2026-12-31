@@ -18,6 +18,7 @@ const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
 const Census=preload("res://game/scripts/city_census_office.gd")
+const Grain=preload("res://game/scripts/city_grain_elevator.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
@@ -103,6 +104,7 @@ func cache_count()->int:
 func definition(asset_id:String)->Dictionary:
 	# Namespace is validated against the immutable manifest, so no arbitrary file path.
 	if asset_id.length()>40:return {}
+	if Grain.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and Grain.matches(construction_catalog.definition(asset_id)):return Grain.profile(asset_id)
 	if Census.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and Census.matches(construction_catalog.definition(asset_id)):return Census.profile(asset_id)
 	if MetalWorks.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==MetalWorks.definition(asset_id):return MetalWorks.profile(asset_id)
 	if StarterMarket.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==StarterMarket.definition(asset_id):return StarterMarket.profile(asset_id)
@@ -359,9 +361,12 @@ static func managed_livestock_observed(ecology,construction,survival,id:String,s
 ## The old authored census shell stays reference-only. A shortcut may refer
 ## to the distinct exact larger paid plan only in the same admitted owner.
 func related_blueprint_id(asset_id:String,authority)->String:
-	if asset_id!=Census.VISUAL or not is_instance_valid(authority) or authority!=construction_catalog:return ""
+	if asset_id not in [Census.VISUAL,Grain.VISUAL] or not is_instance_valid(authority) or authority!=construction_catalog:return ""
 	if not authority.has_method("tile_placement_enabled") or not authority.tile_placement_enabled() or not authority.has_method("definition") or not authority.has_method("research_family"):return ""
-	var old:Dictionary=authority.definition(Census.VISUAL)
+	var old:Dictionary=authority.definition(asset_id)
+	if asset_id==Grain.VISUAL:
+		if old.is_empty() or not Exteriors.matches(old) or not Grain.matches(authority.definition(Grain.ID)) or authority.research_family(Grain.ID)!=Grain.GATE:return ""
+		return Grain.ID
 	if old.is_empty() or not Exteriors.matches(old) or not Census.matches(authority.definition(Census.ID)) or authority.research_family(Census.ID)!=Census.GATE:return ""
 	return Census.ID
 

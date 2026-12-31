@@ -18,6 +18,7 @@ const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
 const Census=preload("res://game/scripts/city_census_office.gd")
+const Grain=preload("res://game/scripts/city_grain_elevator.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
@@ -73,6 +74,9 @@ func visual_catalog()->Dictionary:
 		if Census.has(str(d.id)):
 			if not Census.matches(owner.definition(str(d.id))):return {"ok":false}
 			entry["pack_file"]=Census.PACK;entry["mesh_roles"]=Census.ROLES.duplicate(true);entry["authored_census"]=true
+		if Grain.has(str(d.id)):
+			if not Grain.matches(owner.definition(str(d.id))):return {"ok":false}
+			entry["pack_file"]=Grain.PACK;entry["mesh_roles"]=Grain.ROLES.duplicate(true);entry["authored_grain_elevator"]=true
 		if StarterMarket.has(str(d.id)):
 			entry["pack_file"]=StarterMarket.PACK;entry["mesh_roles"]=StarterMarket.ROLES.duplicate(true);entry["authored_starter_market"]=true
 		if Footpath.is_route(str(d.id)):entry["procedural_path"]=true

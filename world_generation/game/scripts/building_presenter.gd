@@ -21,6 +21,7 @@ const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
 const Census=preload("res://game/scripts/city_census_office.gd")
+const Grain=preload("res://game/scripts/city_grain_elevator.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
@@ -181,6 +182,12 @@ func bind_source(source)->bool:
 			allowed[Census.PACK]={}
 			for role in Census.TRIANGLES:allowed[Census.PACK][Census.VISUAL+"_"+str(role)]=true
 			definitions[id]={"id":id,"pack_file":Census.PACK,"mesh_roles":Census.ROLES.duplicate(true),"state_mesh_proxy":true,"authored_census":true}
+			continue
+		if Grain.has(id):
+			if not Grain.enabled() or d.get("authored_grain_elevator")!=true or d.pack_file!=Grain.PACK or d.mesh_roles!=Grain.ROLES or not d.state_mesh_proxy or allowed.has(Grain.PACK) or approvals.has(Grain.PACK):return false
+			allowed[Grain.PACK]={}
+			for role in Grain.TRIANGLES:allowed[Grain.PACK][Grain.VISUAL+"_"+str(role)]=true
+			definitions[id]={"id":id,"pack_file":Grain.PACK,"mesh_roles":Grain.ROLES.duplicate(true),"state_mesh_proxy":true,"authored_grain_elevator":true}
 			continue
 		if StarterMarket.has(id):
 			if d.get("authored_starter_market")!=true or d.pack_file!=StarterMarket.PACK or d.mesh_roles!=StarterMarket.ROLES or not d.state_mesh_proxy or allowed.has(StarterMarket.PACK) or approvals.has(StarterMarket.PACK):return false
@@ -671,6 +678,7 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		var state:=_view_state(row,d)
 		wanted[key]=true
 		var pos:=Vector3(float(row.position[0]),float(row.position[1]),float(row.position[2]))
+		if Grain.has(str(d.id)):pos.y-=Grain.SOURCE_MIN_Y
 		var yaw:float=-deg_to_rad(float(row.orientation_deg))
 		if Lights.has(str(row.definition_id)):
 			var lit:bool=_lighting_night and bool(row.get("lamp_funded",false)) and row.status=="complete"
@@ -714,7 +722,7 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		if prior_mesh!=null and str(_last.get(key,""))==asset_id:
 			mesh=prior_mesh
 		elif _cache.has(pack):
-			_touch(pack);mesh=_cache[pack].get((MetalWorks.visual_id(str(d.id)) if MetalWorks.has(str(d.id)) else Census.VISUAL if Census.has(str(d.id)) else StarterMarket.VISUAL if StarterMarket.has(str(d.id)) else Campus.visual_id(d.id))+"_"+_role(row,d,row.distance_m),null)
+			_touch(pack);mesh=_cache[pack].get((MetalWorks.visual_id(str(d.id)) if MetalWorks.has(str(d.id)) else Census.VISUAL if Census.has(str(d.id)) else Grain.VISUAL if Grain.has(str(d.id)) else StarterMarket.VISUAL if StarterMarket.has(str(d.id)) else Campus.visual_id(d.id))+"_"+_role(row,d,row.distance_m),null)
 		else:_queue(pack)
 		if mesh==null:
 			unresolved+=1
@@ -797,4 +805,4 @@ func preview_mesh(id:String)->Mesh:
 	if not _cache.has(pack):
 		_queue(pack)
 		return null
-	return _cache[pack].get((MetalWorks.visual_id(id) if MetalWorks.has(id) else Census.VISUAL if Census.has(id) else StarterMarket.VISUAL if StarterMarket.has(id) else Campus.visual_id(id))+"_"+str(d.mesh_roles.near))
+	return _cache[pack].get((MetalWorks.visual_id(id) if MetalWorks.has(id) else Census.VISUAL if Census.has(id) else Grain.VISUAL if Grain.has(id) else StarterMarket.VISUAL if StarterMarket.has(id) else Campus.visual_id(id))+"_"+str(d.mesh_roles.near))

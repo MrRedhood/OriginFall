@@ -104,7 +104,7 @@ func run()->void:
 	var d:Dictionary=s.construction.definition(MeetingID)
 	var original:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))
 	var row:Dictionary=original.records.filter(func(r):return r.id==MeetingID)[0]
-	ck(d==row and d.capacity==20 and d.role=="civic" and d.pack_file=="Settlement_Infrastructure_004.glb" and s.definitions.records.size()==(2364+int(preload("res://game/scripts/city_census_office.gd").enabled())) and 2362 in s.definitions.compatible_prefix_counts and 2360 in s.definitions.compatible_prefix_counts,"Exact original authored definition, real visual, capacity and all 2360 plan IDs unchanged")
+	ck(d==row and d.capacity==20 and d.role=="civic" and d.pack_file=="Settlement_Infrastructure_004.glb" and s.definitions.records.size()==(2364+int(preload("res://game/scripts/city_census_office.gd").enabled())+int(preload("res://game/scripts/city_grain_elevator.gd").enabled())) and 2362 in s.definitions.compatible_prefix_counts and 2360 in s.definitions.compatible_prefix_counts,"Exact original authored definition, real visual, capacity and all 2360 plan IDs unchanged")
 	var gate:String=s.research.gates.get(MeetingID,"")
 	ck(gate==Gate and int(s.research.nodes[gate].rank)==1 and not s.research.locked_building(MeetingID).is_empty(),"Original Neolithic research gate")
 	if emit<0:

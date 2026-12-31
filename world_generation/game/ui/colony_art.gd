@@ -114,6 +114,7 @@ const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
 const Census=preload("res://game/scripts/city_census_office.gd")
+const Grain=preload("res://game/scripts/city_grain_elevator.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const MarketStockOwner=preload("res://game/scripts/local_basket_storage.gd")
 const MarketRationOwner=preload("res://game/scripts/city_starter_distribution.gd")
@@ -183,11 +184,11 @@ static func _authored_storage_preview(id:String)->Texture2D:
 	if cell<0 or not (StorageBuildings.has(id) or CivicVariants.is_storage(id) or SpecialStorage.has(id)):return null
 	return exterior(cell)
 
-## Exact developer-only renders of the two newly admitted original R0s.
+## Exact developer-only renders of the admitted original R0s.
 ## Dynamic path is deliberately absent from V1 staging/roster.
 static func developer_authored_picture(id:String)->Texture2D:
 	if not Census.enabled():return null
-	var visual:=Census.VISUAL if id==Census.ID or id==Census.VISUAL else RawWaterCatalog.TIMBER_ID if id==RawWaterCatalog.TIMBER_ID and RawWaterCatalog.timber_tier() else ""
+	var visual:=Census.VISUAL if id==Census.ID or id==Census.VISUAL else Grain.VISUAL if Grain.enabled() and id in [Grain.ID,Grain.VISUAL] else RawWaterCatalog.TIMBER_ID if id==RawWaterCatalog.TIMBER_ID and RawWaterCatalog.timber_tier() else ""
 	if visual.is_empty():return null
 	var path:=LEGACY_UI_DIR+"developer_card_%s.webp"%visual
 	if not ResourceLoader.exists(path,"Texture2D"):return null
@@ -198,6 +199,7 @@ static func v1_picture(id:String)->Texture2D:
 	var exact:=developer_authored_picture(id)
 	if exact!=null:return exact
 	if Census.has(id):return v1_picture(Census.VISUAL)
+	if Grain.has(id):return icon("Stores")
 	if MetalWorks.has(id):return v1_picture(MetalWorks.visual_id(id))
 	if StarterMarket.has(id):return v1_picture(StarterMarket.VISUAL)
 	var storage_art:=_authored_storage_preview(id)
@@ -239,6 +241,7 @@ static func picture(id:String)->Texture2D:
 	var exact:=developer_authored_picture(id)
 	if exact!=null:return exact
 	if Census.has(id):return picture(Census.VISUAL)
+	if Grain.has(id):return icon("Stores")
 	if MetalWorks.has(id):return picture(MetalWorks.visual_id(id))
 	if StarterMarket.has(id):return picture(StarterMarket.VISUAL)
 	var storage_art:=_authored_storage_preview(id)

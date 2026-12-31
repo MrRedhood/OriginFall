@@ -142,7 +142,7 @@ static func profile_text(profile:Dictionary)->String:
 		if not connection.get("producer_ids",[]).is_empty():_line(lines,"Supported producer recipes",str(connection.producer_ids.size()))
 
 	if not str(profile.get("related_blueprint_id","")).is_empty():
-		_line(lines,"Related paid blueprint",str(profile.related_blueprint_id)+" · separate larger developer/V2 census plan. This historical visual remains reference-only; normal research, materials and construction still apply.")
+		_line(lines,"Related paid blueprint",str(profile.related_blueprint_id)+" · separate developer/V2 paid plan. This historical visual remains reference-only; normal research, materials and construction still apply.")
 	_line(lines,"Research family",profile.get("research_family",""))
 	_line(lines,"Reference tile footprint",profile.get("reference_tile_footprint",""))
 	if profile.has("lifecycle"):

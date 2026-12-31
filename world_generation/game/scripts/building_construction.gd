@@ -39,6 +39,7 @@ const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
 const Census=preload("res://game/scripts/city_census_office.gd")
+const Grain=preload("res://game/scripts/city_grain_elevator.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const Power=preload("res://game/scripts/city_commissioned_power.gd")
@@ -323,6 +324,8 @@ func _valid_def(r:Dictionary,production)->bool:
 		if r!=MetalWorks.definition(id):return false
 	elif Census.has(id):
 		if not Census.matches(r):return false
+	elif Grain.has(id):
+		if not Grain.matches(r):return false
 	elif StarterMarket.has(id):
 		if r!=StarterMarket.definition(id):return false
 	elif StorageBuildings.has(id):

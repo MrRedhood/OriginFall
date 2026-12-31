@@ -4,6 +4,7 @@ extends RefCounted
 ## owned units, never grants a new external receipt. Each deposit is a lot.
 const TYPE_ID:="BLD-000021"
 const Stores=preload("res://game/scripts/city_storage_catalog.gd")
+const Grain=preload("res://game/scripts/city_grain_elevator.gd")
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const CivicVariants=preload("res://game/scripts/city_civic_variant_catalog.gd")
 const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
@@ -27,20 +28,23 @@ const STORAGE_WAREHOUSE_CATEGORIES:=["Stone and earth","River & floodplain","Soi
 const DRY_CARGO_KEYS:=["dry_firewood","peat_block","dried_dung_fuel","lignite","bituminous_coal","anthracite","oil_shale","coconut_husk","coconut_coir","bamboo_culm","rattan_cane","cork_bark","common_reed","papyrus_stalk","bulrush_stem","sedge_fiber","willow_withy"]
 const DRY_GRAIN_KEYS:=["amaranth_grain_seed","buckwheat_seed","quinoa_seed","wild_rice_aquatic_grain"]
 const DRY_FOOD_KEYS:=["dried_fish","smoked_meat","dried_fruit","wheat_flour","barley_flour","milk_powder","refined_sugar","corn_starch","pasta","roasted_coffee","camp_dried_wild_forage"]
-static func supports(definition_id:String)->bool:return definition_id==Stores.CELLAR or Stores.aux_has(definition_id) or StarterMarket.has(definition_id) or Plots.is_storage_yard(definition_id) or TYPE_CAPACITY.has(definition_id) or CivicVariants.is_storage(definition_id) or SpecialStorage.has(definition_id) or HaulAssets.has(definition_id)
+static func supports(definition_id:String)->bool:return (Grain.enabled() and Grain.has(definition_id)) or definition_id==Stores.CELLAR or Stores.aux_has(definition_id) or StarterMarket.has(definition_id) or Plots.is_storage_yard(definition_id) or TYPE_CAPACITY.has(definition_id) or CivicVariants.is_storage(definition_id) or SpecialStorage.has(definition_id) or HaulAssets.has(definition_id)
 static func capacity_for(definition_id:String,record:Dictionary={})->int:
+	if Grain.enabled() and Grain.has(definition_id):return Grain.CAPACITY
 	if StarterMarket.has(definition_id):return StarterMarket.CAPACITY
 	if definition_id==Stores.CELLAR:return Stores.CELLAR_CAPACITY
 	if Stores.aux_has(definition_id):return Stores.aux_capacity(definition_id)
 	if Plots.is_storage_yard(definition_id):return Plots.storage_capacity(int(record.get("plot_width",0)),int(record.get("plot_depth",0)))
 	return int(TYPE_CAPACITY.get(definition_id,0)) if TYPE_CAPACITY.has(definition_id) else SpecialStorage.capacity(definition_id) if SpecialStorage.has(definition_id) else HaulAssets.capacity(definition_id) if HaulAssets.has(definition_id) else CivicVariants.storage_capacity(definition_id)
 static func lot_limit_for(definition_id:String,record:Dictionary={})->int:
+	if Grain.enabled() and Grain.has(definition_id):return Grain.LOT
 	if StarterMarket.has(definition_id):return StarterMarket.LOT
 	if definition_id==Stores.CELLAR:return Stores.CELLAR_LOT
 	if Stores.aux_has(definition_id):return Stores.aux_lot(definition_id)
 	if Plots.is_storage_yard(definition_id):return mini(1000,capacity_for(definition_id,record))
 	return int(TYPE_LOT.get(definition_id,0)) if TYPE_LOT.has(definition_id) else SpecialStorage.lot_limit(definition_id) if SpecialStorage.has(definition_id) else HaulAssets.lot_limit(definition_id) if HaulAssets.has(definition_id) else CivicVariants.storage_lot(definition_id)
 static func label_for(definition_id:String)->String:
+	if Grain.enabled() and Grain.has(definition_id):return "Modern Grain Elevator"
 	if StarterMarket.has(definition_id):return "Starter Market"
 	if definition_id==Stores.CELLAR:return "Root Cellar"
 	if Stores.aux_has(definition_id):return Stores.aux_label(definition_id)
@@ -91,6 +95,7 @@ func _whole(v:Variant,minimum:int,maximum:int)->bool:
 func _eligible(stock,id:String,definition_id:String=TYPE_ID)->bool:
 	var resource:Dictionary=stock.resource(id)
 	if resource.is_empty() or not supports(definition_id):return false
+	if Grain.has(definition_id):return Grain.enabled() and Grain.allows(id)
 	if definition_id==Stores.CELLAR:return Stores.cellar_allows(id)
 	if Stores.aux_has(definition_id):return Stores.aux_allows(definition_id,id)
 	if StarterMarket.has(definition_id):return StarterMarket.eligible(stock,id)

@@ -56,6 +56,11 @@ V2_TIMBER_TANK_PACK = {"repo_path": "assets/runtime/water/Water_Sources_Storage_
                        "target": "game/building_assets/Water_Sources_Storage_001.glb",
                        "sha256": "bea3134c9f4c4a7d22dd2535d58e884fc5e44cee206520818e22a8f67ab95d08",
                        "expected_bytes": 896728}
+# Developer only: exact modern grain elevator original, never in compact V1.
+V2_GRAIN_ELEVATOR_PACK = {"repo_path": "assets/runtime/infrastructure/Infrastructure_Civilian_Logistics_004.glb",
+                         "target": "game/building_assets/Infrastructure_Civilian_Logistics_004.glb",
+                         "sha256": "8974ff4553845ebedcebf97fed9affaef6c2d8f2927a619f9ba235c048b486e2",
+                         "expected_bytes": 849732}
 MAX_TERRAIN_DETAIL_BYTES = 192 * 1024
 TERRAIN_DETAIL_PATH = Path("game/assets/terrain_detail.png")
 DATA_ROOT_FILES = {
@@ -265,6 +270,7 @@ def manifest_assets(project, content_tier="legacy"):
     for pack in ADDITIONAL_ORIGINAL_OPERATIONAL_PACKS + [V2_TIMBER_TANK_PACK]:
         add(pack["repo_path"], pack["target"], pack["sha256"], pack["expected_bytes"])
     add(V2_CENSUS_PACK["repo_path"], V2_CENSUS_PACK["target"], V2_CENSUS_PACK["sha256"], V2_CENSUS_PACK["expected_bytes"])
+    add(V2_GRAIN_ELEVATOR_PACK["repo_path"], V2_GRAIN_ELEVATOR_PACK["target"], V2_GRAIN_ELEVATOR_PACK["sha256"], V2_GRAIN_ELEVATOR_PACK["expected_bytes"])
     # Independent worlds use just the six adult human R1 rigs. The
     # integrated stage can reuse the identical hash-checked files.
     registry = read_json(project / "game/data/citizen_visual_registry.json")
@@ -326,6 +332,7 @@ def prepare_exterior_import(dst):
 DEVELOPER_CARD_ART = {
     "game/ui/developer_card_BLD-006851.webp": ("4021121e520a10f0d1265aa39d867ae88cc2c0046ab6f2f0eef68bdf56e65418", 10474),
     "game/ui/developer_card_WTR-000023.webp": ("01f7644e154b90314d3be4510d2cbcba8d604c92a9d9d6e2f8cc4486d2262e47", 9226),
+    "game/ui/developer_card_INF-000097.webp": ("e7fd38b446b0731c535a2fe2ada2a44de913f79975e2742d29bce00acf0d4cd3", 11126),
 }
 
 def developer_card_paths(project, content_tier="legacy"):
@@ -542,7 +549,7 @@ def main():
     # bounded allowance. Compact V1 always counts every byte against 360 MiB.
     legacy_operational_extra = 0
     if args.content_tier == "legacy":
-        pinned = {row["target"]:row for row in ADDITIONAL_ORIGINAL_OPERATIONAL_PACKS + [V2_CENSUS_PACK,V2_TIMBER_TANK_PACK]}
+        pinned = {row["target"]:row for row in ADDITIONAL_ORIGINAL_OPERATIONAL_PACKS + [V2_CENSUS_PACK,V2_TIMBER_TANK_PACK,V2_GRAIN_ELEVATOR_PACK]}
         for row in assets:
             old = pinned.get(row["target"])
             if old is None:

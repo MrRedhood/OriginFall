@@ -11,20 +11,21 @@ const Market=preload("res://game/scripts/city_starter_market.gd")
 const Metals=preload("res://game/scripts/city_commissioned_metal_stock.gd")
 const Source=preload("res://game/scripts/building_view_source.gd")
 const Training=preload("res://game/scripts/city_training_buildings.gd")
+const Grain=preload("res://game/scripts/city_grain_elevator.gd")
 const RawWater=preload("res://game/scripts/city_raw_water_catalog.gd")
 var fails:=0
 func _initialize()->void:call_deferred("run")
 func check(ok:bool,txt:String)->void:
 	if not ok:fails+=1;printerr("FAIL "+txt)
 func _source(id:String)->String:
-	return Census.VISUAL if Census.has(id) else Market.VISUAL if Market.has(id) else Metals.visual_id(id) if Metals.has(id) else id
+	return Census.VISUAL if Census.has(id) else Grain.VISUAL if Grain.has(id) else Market.VISUAL if Market.has(id) else Metals.visual_id(id) if Metals.has(id) else id
 func describe(pic:Texture2D,d:Dictionary,gallery:Dictionary,v1:Dictionary)->Dictionary:
 	var id:String=_source(d.id)
 	if pic==null:
 		check(false,"missing card "+d.id)
 		return {"kind":"missing","source_id":id}
 	if not pic.resource_path.is_empty() and pic.resource_path.get_file().begins_with("developer_card_"):
-		check(d.id in [Census.ID,RawWater.TIMBER_ID] and pic.resource_path=="res://game/ui/developer_card_%s.webp"%id and Art.developer_authored_picture(d.id)==pic and pic.get_size()==Vector2(128,128),"exact developer card "+d.id)
+		check(d.id in [Census.ID,RawWater.TIMBER_ID,Grain.ID] and pic.resource_path=="res://game/ui/developer_card_%s.webp"%id and Art.developer_authored_picture(d.id)==pic and pic.get_size()==Vector2(128,128),"exact developer card "+d.id)
 		return {"kind":"authored_developer","source_id":id,"path":pic.resource_path}
 	if pic is AtlasTexture:
 		var path:String=pic.atlas.resource_path
