@@ -73,6 +73,16 @@ func check_household_limits()->void:
 	check(large.slots==2 and large.reserved==2 and large.split==0 and large.assigned.size()==4,"Larger home accepts both families and reserves both births")
 	ids.reverse()
 	check(registry.household_plan(0,ids,[{"id":"two","capacity":8}])==large,"Registry input order cannot decide a housing tie")
+	registry.settle_homes(large)
+	var new_homes:=[{"id":"closer","capacity":3},{"id":"two","capacity":8}]
+	var stable:=registry.household_plan(1,ids,new_homes)
+	check(stable.assigned.a.id=="two" and stable.assigned.c.id=="two","New smaller home does not uproot existing households")
+	var relocated:=registry.household_plan(2,ids,[{"id":"replacement","capacity":8}])
+	check(relocated.assigned.a.id=="replacement" and relocated.assigned.c.id=="replacement","Closed home cannot grant shelter")
+	registry.gestations.clear()
+	var guests:=registry.household_plan(3,["a","b","c","d","0"],new_homes)
+	check(guests.assigned["0"].id=="closer" and guests.assigned.a.id=="two","Boarders keep their beds ahead of an earlier-sorting newcomer")
+	registry.gestations={"a":{},"c":{}}
 	var closed:=registry.household_plan(0,ids,[])
 	check(closed.assigned.is_empty() and closed.reserved==0 and closed.split==2,"Closed sites cannot hold phantom reservations")
 

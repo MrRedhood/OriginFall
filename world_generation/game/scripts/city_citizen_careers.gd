@@ -138,6 +138,60 @@ func _construction_before(r:Dictionary)->Dictionary:
 func _job_before(j:Dictionary)->Dictionary:
 	return {"labor_done":int(j.labor_done),"elapsed_hours":int(j.elapsed_hours)}
 
+# Only exchange already accepted offers in the same role and priority.
+# Each person can move once, and neither commute may get longer.
+func _shorten_commutes(slots:Array,homes:Dictionary)->int:
+	var matched:Dictionary={}
+	var swaps:=0
+	for i in slots.size():
+		if matched.has(i):continue
+		var a:Dictionary=slots[i]
+		var first:String=a.people[a.index]
+		var origin:Dictionary=homes[first]
+		var old_a:float=_world.distance_m(origin.lat,origin.lon,a.lat,a.lon)
+		var best:=-1
+		var gain:=0
+		for j in range(i+1,mini(i+13,slots.size())):
+			if matched.has(j):continue
+			var b:Dictionary=slots[j]
+			if a.site==b.site:continue
+			var other:Dictionary=homes[b.people[b.index]]
+			if origin.id==other.id:continue
+			var new_a:float=_world.distance_m(origin.lat,origin.lon,b.lat,b.lon)
+			if new_a>old_a:continue
+			var old_b:float=_world.distance_m(other.lat,other.lon,b.lat,b.lon)
+			var new_b:float=_world.distance_m(other.lat,other.lon,a.lat,a.lon)
+			if new_b>old_b:continue
+			var saved:=roundi(old_a+old_b-new_a-new_b)
+			if saved>gain:
+				gain=saved;best=j
+		if best>=0:
+			var chosen:Dictionary=slots[best]
+			a.people[a.index]=chosen.people[chosen.index]
+			chosen.people[chosen.index]=first
+			matched[best]=true
+			swaps+=1
+	return swaps
+
+func _match_sites(jobs:Dictionary,homes:Dictionary,production,prioritized:bool)->void:
+	if homes.size()<2:return
+	var groups:Dictionary={}
+	for job in jobs.values():
+		if job.people.is_empty():continue
+		var site:String=job.station
+		if job.role=="craftsman":site=str(production.job(site).get("station_instance",""))
+		if site.is_empty():continue
+		var building:Dictionary=_owner.get_instance(site)
+		if building.is_empty():continue
+		var tier:int=_owner.work_priority(job.station) if prioritized else 1
+		var key:="%s:%d"%[job.role,tier]
+		if not groups.has(key):groups[key]=[]
+		for index in job.people.size():
+			if homes.has(job.people[index]):
+				groups[key].append({"site":site,"lat":building.lat,"lon":building.lon,"people":job.people,"index":index})
+	for slots in groups.values():
+		if slots.size()>1:_shorten_commutes(slots,homes)
+
 func prepare_workday(day:int,survival,production,farms=null)->bool:
 	if _plan.get("day",-1)==day:return apply_workday(day,production)
 	if day!=last_day+1 or survival==null or production==null or not survival.synchronized(day-1) or _owner.current_day()!=day-1 or _owner.pending_work() or production.is_tick_pending():return false
@@ -169,6 +223,8 @@ func prepare_workday(day:int,survival,production,farms=null)->bool:
 			if int(j.workers)<=0:continue
 			var people:=_take_workday(available,orders,cursors,"craftsman",int(j.workers)) if ranked else _take(pool,"craftsman",int(j.workers))
 			jobs["craftsman:"+str(id)]={"role":"craftsman","station":str(id),"people":people,"before":_job_before(j)}
+	if ranked and jobs.size()>1 and survival.has_method("registered_locations"):
+		_match_sites(jobs,survival.registered_locations(),production,prioritized)
 	if ranked:
 		var free:Array=[]
 		for id in pool:

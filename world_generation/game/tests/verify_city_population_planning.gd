@@ -57,6 +57,50 @@ func run()->void:
 	var saved:Dictionary=JSON.parse_string(JSON.stringify(a.survival.snapshot(),"",true,true))
 	check(restored.restore(saved,day,a.stock.snapshot()) and restored.population_planning_report(day)==report,"Exact same demographics from existing saved survival schema and receipt owners")
 	check(restored._current_households()==plan,"Exact household reconstruction from prior save fields")
+	check(saved.families.schema==2 and saved.families.residences.size()==live_count and assigned.settled and report.households.registered==live_count,"Living residents and newborn have saved homes")
+	var original:Dictionary=restored.snapshot()
+	var bad:Dictionary=saved.duplicate(true)
+	bad.families.residences[parent]="BUILD-99999999"
+	check(not restored.restore(bad,day,a.stock.snapshot()) and restored.snapshot()==original,"Unknown dwelling rejected atomically")
+	bad=saved.duplicate(true)
+	for id in bad.families.residences:bad.families.residences[id]="BUILD-00000001"
+	check(not restored.restore(bad,day,a.stock.snapshot()) and restored.snapshot()==original,"Overcrowded dwelling rejected atomically")
+	bad=saved.duplicate(true)
+	bad.families.residences["missing"]=assigned.site
+	check(not restored.restore(bad,day,a.stock.snapshot()),"Unknown occupant rejected")
+	var legacy:Dictionary=saved.duplicate(true)
+	legacy.families.erase("residences");legacy.families.schema=1
+	check(restored.restore(legacy,day,a.stock.snapshot()) and restored.families.residences.is_empty(),"Legacy family save opens without fabricated registrations")
+	check(advance(a.owner,day+1,512,true) and restored.advance_day(day+1).ok and restored.families.residences.size()==live_count,"Homes settle on the first completed day after migration")
+	# Cross two offers between actual sites after migrating the housing registry.
+	var homes:Dictionary=restored.registered_locations()
+	var workers:Array=[]
+	var sites:Array=[]
+	for person in restored.workforce_residents():
+		var worker:=str(person.entity_id)
+		if not homes.has(worker):continue
+		var home:Dictionary=homes[worker]
+		if workers.size() and homes[workers[0]].id==home.id:continue
+		var building:Dictionary=a.owner.definition("BLD-000014")
+		add_materials(a.stock,building,"commute"+str(workers.size()),4)
+		var point:Array=a.world.geodesic(home.lat,home.lon,0,50.0)
+		var site:Dictionary=a.owner.place(building.id,point[0],point[1],day+1,building.techs,false,"Neolithic")
+		if site.ok:
+			workers.append(worker)
+			sites.append(site.instance.id)
+		if workers.size()==2:break
+	check(workers.size()==2,"Two new construction sites near different registered homes")
+	if workers.size()==2:
+		var careers=preload("res://game/scripts/city_citizen_careers.gd").new(a.world,a.owner)
+		var offers:Dictionary={}
+		for i in 2:offers[sites[i]]={"role":"builder","station":sites[i],"people":[workers[1-i]]}
+		var crossed:Dictionary=offers.duplicate(true)
+		careers._match_sites(offers,homes,a.stock,true)
+		check(offers[sites[0]].people==[workers[0]] and offers[sites[1]].people==[workers[1]],"Normal offers swap toward registered homes")
+		var changed:Dictionary=a.owner.execute_command({"api":1,"action":"set_work_priority","work_id":sites[0],"priority":2,"day":day+1,"expected_priority":1})
+		check(changed.ok,"Raise one site priority")
+		careers._match_sites(crossed,homes,a.stock,true)
+		check(crossed[sites[0]].people==[workers[1]] and crossed[sites[1]].people==[workers[0]],"Priority protects both existing offers")
 	# A separate genuine resource-exhaustion scenario records actual deaths.
 	var world:=Ground.new();var stock=Production.new(catalog);var owner=make(world,stock,0,2);var camp:=Camp.new();camp.populate(0,0);owner.assign_camp(camp.point)
 	var survival:=Survival.new(world,stock,owner,camp)

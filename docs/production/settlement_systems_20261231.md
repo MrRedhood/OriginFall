@@ -48,6 +48,12 @@ The planner looks at up to 256 nearest operational homes in camp range. It consi
 
 A monthly family decision now checks that the proposed household fits, the other dependent groups fit, every resident has a bed and every expected birth can be accommodated. Food, water, health, consent and timing rules still apply. An existing pregnancy continues under the original survival rules. A change in housing does not cancel it.
 
-The plan is rebuilt from current kinship and buildings. It is a deterministic allocation, not a permanent lease. A greedy fit can miss an alternative arrangement. Workers and visitors can spend the day away from the planned home. The housing overlay therefore reports planned beds separately from observed occupants. The selected citizen card reports a planned site and, when a physical job site is recorded, the straight-line distance. This does not estimate travel time.
+### Registered homes and work assignments
 
-Local regressions include a paired 45-bed scenario, separate family-space exhaustion, loss of housing, newborn placement, save reconstruction, the housing overlay and touch selection. In the supported 30-person scenario the first birth occurred on day 366. Immigration, voluntary elder relocation and commute-sensitive job matching remain open.
+At the end of each day the settlement records home IDs for living residents with beds, including newborns. Families prefer a home that accommodates them and keeps the most returning members. Other residents keep available places before newcomers fill vacancies. When that would split groups, the planner also tries a fresh allocation and takes it if more groups stay together. This greedy search can miss an arrangement. A closed home cannot provide shelter.
+
+Family saves with registrations use schema 2. Loading verifies resident identity, dwelling type, construction progress and bed capacity. Older saves acquire registrations after the next completed day. Registered homes, current plans and observed locations may differ when a building closes or someone visits a workplace.
+
+The ranked work scheduler can exchange two willing builders or two workshop workers at the same priority. It looks ahead at most 12 slots per worker and allows one exchange per person. Neither commute may grow and the rounded combined saving must be positive. Distances use home and site coordinates. Road routes, barriers and travel time remain outside the estimate.
+
+The population regression exercises 30 residents in three longhouses, a first birth on day 366, migration, invalid registrations and crossed builder offers at equal and different priorities. Immigration and voluntary elder relocation remain open.

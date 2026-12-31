@@ -179,6 +179,17 @@ func _daily_workforce_benchmark()->void:
 		check(int(b.daily_identity_rows)==int(b.named_shifts) and int(a.daily_identity_rows)==8*int(scale[0]),"Actual career evidence resolves only assigned identities, old path projects every lifetime resident")
 		print("DAILY_WORKFORCE_BENCHMARK ",JSON.stringify([a,b],"",true,true))
 
+func commute_tests(careers,world)->void:
+	var east:=100.0/float(world.radius)
+	var homes:={"west":{"id":"west-home","lat":0.0,"lon":0.0},"east":{"id":"east-home","lat":0.0,"lon":east}}
+	var left:=["east"];var right:=["west"]
+	var slots:=[{"people":left,"index":0,"site":"left","lat":0.0,"lon":0.0},{"people":right,"index":0,"site":"right","lat":0.0,"lon":east}]
+	check(careers._shorten_commutes(slots,homes)==1 and left==["west"] and right==["east"],"Two willing workers exchange crossed routes and keep both jobs filled")
+	check(careers._shorten_commutes(slots,homes)==0,"Optimized assignments are stable")
+	homes.east.lon=-east
+	homes.west.lon=-east*2
+	check(careers._shorten_commutes(slots,homes)==0 and left==["west"],"No worker accepts a longer trip to subsidize another")
+
 func run()->void:
 	def_data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))
 	def_data=SafetyBuildings.expand(def_data)
@@ -191,6 +202,7 @@ func run()->void:
 	var registry:=Registry.new();registry.people=survival.all_residents()
 	registry.people.append({"entity_id":"test-child","display_name":"Child fixture","birth_day":-6*365,"joined_day":0,"alive":true,"death_day":-1})
 	var careers:=Careers.new(world,owner)
+	commute_tests(careers,world)
 	var safety:=Safety.new(world,stock,owner,camp);var education:=Education.new(owner)
 	var refuses:=""
 	for p in registry.workforce_residents():

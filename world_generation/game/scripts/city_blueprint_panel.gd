@@ -276,7 +276,7 @@ func _refresh_overlay()->void:
 			if h.eligible and h.has("assigned_names"):
 				detail+=" · family spaces %d/%d · %d beds reserved for births"%[h.family_count,h.family_slots,h.reserved_births]
 				if not h.assigned_names.is_empty():
-					detail+=" · planned beds for "+", ".join(h.assigned_names.slice(0,6))
+					detail+=" · %d registered · beds for "%int(h.get("registered",0))+", ".join(h.assigned_names.slice(0,6))
 					if h.assigned_names.size()>6:detail+=" and %d others"%(h.assigned_names.size()-6)
 			if int(data.summary.daily_location_observations)==0:detail+=" · no daily observations yet"
 			else:

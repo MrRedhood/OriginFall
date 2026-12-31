@@ -23,6 +23,7 @@ var people:Dictionary={}
 var _names:Dictionary={}
 var pairs:Dictionary={} # female ID -> mutual adult association record
 var gestations:Dictionary={} # mother ID -> father, conception and due day
+var residences:Dictionary={} # living resident ID -> last settled shelter ID
 var serial:=0
 var initialized_day:=0
 
@@ -178,7 +179,7 @@ func _postpone(mother:String,father:String,month:String,stress:int)->bool:
 # A room is for a household with dependents, including expected children.
 # Other residents can share unused beds. Rebuild from authoritative kinship
 # and usable homes, so closed buildings never retain invisible reservations.
-func household_plan(day:int,ids:Array,homes:Array,extra_mother:String="")->Dictionary:
+func household_plan(day:int,ids:Array,homes:Array,extra_mother:String="",retain:bool=true)->Dictionary:
 	var eligible:Dictionary={}
 	for id in ids:eligible[id]=true
 	var partners:Dictionary={}
@@ -218,10 +219,20 @@ func household_plan(day:int,ids:Array,homes:Array,extra_mother:String="")->Dicti
 	var reserved:=0
 	for group in requests:
 		var best:Dictionary={}
+		var support:Dictionary={}
+		if retain:
+			for id in group.members:
+				if not residences.has(id):continue
+				var previous:String=residences[id]
+				support[previous]=int(support.get(previous,0))+1
+		var most:=-1
 		for home in homes:
 			var site:Dictionary=sites[home.id]
 			if site.used>=site.slots or site.remaining<group.size:continue
-			if best.is_empty() or site.remaining<sites[best.id].remaining:best=home
+			var returning:=int(support.get(home.id,0))
+			if returning>most or (returning==most and site.remaining<sites[best.id].remaining):
+				best=home
+				most=returning
 		if best.is_empty():continue
 		var selected:Dictionary=sites[best.id]
 		selected.used+=1
@@ -236,6 +247,18 @@ func household_plan(day:int,ids:Array,homes:Array,extra_mother:String="")->Dicti
 	# housing. Fill free beds first, then lend any reserved beds temporarily.
 	var ordered:=ids.duplicate()
 	ordered.sort()
+	# Claim existing beds before filling vacancies, so unrelated newcomers
+	# and newly constructed homes cannot displace a returning resident.
+	if retain and not residences.is_empty():
+		var by_id:Dictionary={}
+		for home in homes:by_id[home.id]=home
+		for id in ordered:
+			if assigned.has(id) or not residences.has(id):continue
+			var previous:String=residences[id]
+			if not sites.has(previous) or sites[previous].remaining<=0:continue
+			sites[previous].remaining-=1
+			sites[previous].people.append(id)
+			assigned[id]=by_id[previous]
 	for emergency in [false,true]:
 		var cursor:=0
 		for id in ordered:
@@ -253,6 +276,11 @@ func household_plan(day:int,ids:Array,homes:Array,extra_mother:String="")->Dicti
 				reserved-=1
 			site.people.append(id)
 			assigned[id]=home
+	# Moving a family is preferable to splitting one solely for continuity.
+	if retain and together<requests.size() and not residences.is_empty():
+		var alternative:=household_plan(day,ids,homes,extra_mother,false)
+		if int(alternative.together)>together:return alternative
+	for site in sites.values():site.people.sort()
 	return {"assigned":assigned,"sites":sites,"slots":total_slots,"together":together,"split":requests.size()-together,"reserved":reserved}
 
 func advance_day(day:int,states:Dictionary,stock_food:int,stock_water:int,housing_capacity:int,homes:Array=[])->Array[Dictionary]:
@@ -349,8 +377,18 @@ func advance_day(day:int,states:Dictionary,stock_food:int,stock_water:int,housin
 		gestations[mother]={"father_id":father,"conception_day":day,"due_day":day+GESTATION_DAYS,"mother_willing":true,"father_willing":true}
 	return births
 
+func settle_homes(layout:Dictionary)->void:
+	residences.clear()
+	var ids:Array=layout.assigned.keys()
+	ids.sort()
+	for id in ids:residences[id]=str(layout.assigned[id].id)
+
 func snapshot()->Dictionary:
-	return {"schema":SCHEMA,"initialized_day":initialized_day,"serial":serial,"people":people.duplicate(true),"pairs":pairs.duplicate(true),"gestations":gestations.duplicate(true)}
+	var result:Dictionary={"schema":SCHEMA,"initialized_day":initialized_day,"serial":serial,"people":people.duplicate(true),"pairs":pairs.duplicate(true),"gestations":gestations.duplicate(true)}
+	if not residences.is_empty():
+		result.schema=2
+		result["residences"]=residences.duplicate()
+	return result
 
 static func _whole(v:Variant,low:int,high:int)->bool:
 	return (v is int or v is float) and is_finite(float(v)) and float(v)==floorf(float(v)) and int(v)>=low and int(v)<=high
@@ -359,8 +397,10 @@ func _live_at(states:Dictionary,id:String,day:int)->bool:
 	var died:=int(states[id].death_day)
 	return died<0 or died>day
 
-func restore(raw:Variant,day:int,states:Dictionary)->bool:
-	if not raw is Dictionary or raw.size()!=6 or raw.get("schema")!=SCHEMA or not _whole(raw.get("initialized_day"),0,day) or not _whole(raw.get("serial"),0,MAX_LIFETIME-_camp.residents.size()):return false
+func restore(raw:Variant,day:int,states:Dictionary,construction=null)->bool:
+	if not raw is Dictionary:return false
+	var has_homes:bool=raw.has("residences")
+	if raw.size()!=(7 if has_homes else 6) or raw.get("schema")!=(2 if has_homes else SCHEMA) or not _whole(raw.get("initialized_day"),0,day) or not _whole(raw.get("serial"),0,MAX_LIFETIME-_camp.residents.size()):return false
 	if not raw.get("people") is Dictionary or not raw.get("pairs") is Dictionary or not raw.get("gestations") is Dictionary:return false
 	if raw.people.size()!=_camp.residents.size()+int(raw.serial) or raw.people.size()!=states.size() or raw.pairs.size()>MAX_LIVING/2 or raw.gestations.size()>MAX_LIVING/2:return false
 	# Reproduce every founder's intact identity and deterministic initialized
@@ -432,5 +472,25 @@ func restore(raw:Variant,day:int,states:Dictionary)->bool:
 		if not initial.adult(mother,conception) or not initial.adult(father,conception) or initial.age_days(mother,conception)>FEMALE_MAX_DAYS or initial.age_days(father,conception)>MALE_MAX_DAYS or initial._close_kin(mother,father) or not initial.wants_child(mother,conception) or not initial.wants_child(father,conception):return false
 		var copy:Dictionary=g.duplicate(true);copy.conception_day=conception;copy.due_day=int(g.due_day)
 		restored_gestations[mother]=copy
+	# A same-day repair, relocation or demolition may close a previous home.
+	# Check its historical identity and bed limit here. The planner separately
+	# requires a currently operating building before granting actual shelter.
+	var verified:Dictionary={}
+	if has_homes:
+		if construction==null or not raw.residences is Dictionary or raw.residences.is_empty() or raw.residences.size()>MAX_LIVING:return false
+		var available:Dictionary={}
+		for id in raw.residences:
+			var site:Variant=raw.residences[id]
+			if not id is String or not restored.has(id) or not _live_at(states,id,day) or not site is String or site.length()>64:return false
+			if not available.has(site):
+				var record:Dictionary=construction.get_instance(site)
+				if record.is_empty() or int(record.created_day)>day:return false
+				var definition:Dictionary=construction.definition(str(record.definition_id))
+				if definition.get("role")!="shelter" or int(record.stage_index)<definition.stages.size():return false
+				available[site]=int(definition.capacity)
+			if int(available[site])<=0:return false
+			available[site]-=1
+			verified[id]=site
+	residences=verified
 	people=restored;_names=names;serial=int(raw.serial);initialized_day=int(raw.initialized_day);pairs=restored_pairs;gestations=restored_gestations
 	return true

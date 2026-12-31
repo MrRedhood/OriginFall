@@ -261,7 +261,10 @@ func population_planning_report(day:int)->Dictionary:
 	if births!=families.born_count() or history.is_empty():return {}
 	var capacity:=_housing_capacity()
 	var plan:=_current_households()
-	var household:={"slots":plan.slots,"together":plan.together,"split":plan.split,"reserved":plan.reserved,"expected":families.gestations.size()}
+	var registered:=0
+	for id in plan.assigned:
+		if families.residences.get(id,"")==plan.assigned[id].id:registered+=1
+	var household:={"registered":registered,"slots":plan.slots,"together":plan.together,"split":plan.split,"reserved":plan.reserved,"expected":families.gestations.size()}
 	return {"households":household,"day":day,"population":population,"ages":ages,"male":male,"female":female,"minors":population-adults,"adults":adults,"available_adults":available,
 		"housing":{"capacity":capacity,"sheltered":sheltered,"not_sheltered":population-sheltered,"shortage":maxi(0,population-capacity),"spare":maxi(0,capacity-population),"radius_m":int(CAMP_RADIUS_M),"capacity_limit":Families.MAX_LIVING},
 		"family_stress":Families.family_stress(population,capacity,wellbeing_sum,ill_count),"lifetime_births":births,"lifetime_deaths":deaths,"month":history.back().duplicate(),"history":history}
@@ -422,7 +425,7 @@ func _housing_capacity()->int:
 	return mini(count,Families.MAX_LIVING)
 ## On-demand local housing inspection. The existing daily shelter flag is
 ## settlement-wide. Only the latest actual thermal location can support a
-## named at-home observation; no permanent household/site mapping exists.
+## named at-home observation. Home registration does not imply attendance.
 ## Never copy the thermal fuel ledger or family graph for this query.
 func housing_inspection(day:int,site_ids:Array)->Dictionary:
 	if day!=last_day or _construction==null or _stock==null or _camp==null or _camp.point.size()!=2 or site_ids.size()>128 or _construction.current_day()!=day or _construction.pending_work() or _stock.is_tick_pending() or int(_stock.clock)!=day*24:return {}
@@ -463,7 +466,10 @@ func housing_inspection(day:int,site_ids:Array)->Dictionary:
 		homes[id]["family_count"]=int(room.get("used",0))
 		homes[id]["reserved_births"]=int(room.get("expected",0))
 		homes[id]["assigned_names"]=[]
-		for resident in room.get("people",[]):homes[id].assigned_names.append(str(_people[resident].display_name))
+		homes[id]["registered"]=0
+		for resident in room.get("people",[]):
+			homes[id].assigned_names.append(str(_people[resident].display_name))
+			if families.residences.get(resident,"")==id:homes[id].registered+=1
 		homes[id].observed_names.sort()
 		homes[id].observed_names=homes[id].observed_names.slice(0,8)
 	var capacity:=_housing_capacity()
@@ -473,18 +479,30 @@ func _homes()->Array:
 	if _camp==null or _camp.point.size()!=2 or not _construction.has_method("housing_locations_in_radius"):return []
 	return _construction.housing_locations_in_radius(float(_camp.point[0]),float(_camp.point[1]),CAMP_RADIUS_M,Families.MAX_LIVING,true)
 
-func _current_households()->Dictionary:
+func _current_households(known_homes:Variant=null)->Dictionary:
 	var ids:Array=[]
 	var sheltered:Array=[]
 	for id in states:
 		if int(states[id].death_day)>=0:continue
 		ids.append(id)
 		if states[id].sheltered:sheltered.append(id)
-	var homes:=_homes()
+	var homes:Array=_homes() if known_homes==null else known_homes
 	var capacity:=0
 	for home in homes:capacity+=int(home.capacity)
 	# Preserve the daily exposure priority whenever there is a shortage.
 	return families.household_plan(last_day,sheltered if capacity<ids.size() and sheltered.size()==capacity else ids,homes)
+
+# Only last night's registrations at still usable sites can influence
+# commute matching. Residents without a home retain their original offers.
+func registered_locations()->Dictionary:
+	var result:Dictionary={}
+	if families.residences.is_empty():return result
+	var sites:Dictionary={}
+	for home in _homes():sites[home.id]=home
+	for id in families.residences:
+		var site:String=families.residences[id]
+		if sites.has(site):result[id]=sites[site]
+	return result
 
 # This is a current bed plan. Workplace or service visits can supersede
 # the home location during today's thermal observation.
@@ -494,7 +512,7 @@ func home_report(id:String,day:int,workplace:String="")->Dictionary:
 	var home:Dictionary=layout.assigned.get(id,{})
 	if home.is_empty():return {"assigned":false}
 	var site:Dictionary=layout.sites[home.id]
-	var result:={"assigned":true,"site":home.id,"capacity":home.capacity,"residents":site.people.size(),"reserved":site.expected}
+	var result:={"assigned":true,"settled":families.residences.get(id,"")==home.id,"site":home.id,"capacity":home.capacity,"residents":site.people.size(),"reserved":site.expected}
 	if not workplace.is_empty():
 		var station:Dictionary=_construction.get_instance(workplace)
 		if not station.is_empty() and station.has("lat") and station.has("lon"):
@@ -523,12 +541,12 @@ func set_thermal_clothing_distribution(value:bool,day:int)->bool:
 	if day!=last_day or _construction.current_day()!=day or _construction.pending_work() or _stock.is_tick_pending() or _stock.clock!=day*24:return false
 	thermal.clothing.set_enabled(value,day);return true
 
-func _thermal_positions(ids:Array,sheltered:Dictionary,context:Dictionary)->Dictionary:
+func _thermal_positions(ids:Array,sheltered:Dictionary,context:Dictionary,known_homes:Variant=null)->Dictionary:
 	var locations:Dictionary={}
 	var camp_pos:Dictionary={"lat":float(_camp.point[0]),"lon":float(_camp.point[1]),"kind":"camp","id":""}
 	for id in ids:locations[id]=camp_pos
 	if not sheltered.is_empty() and _construction.has_method("housing_locations_in_radius"):
-		var layout:Dictionary=families.household_plan(last_day+1,sheltered.keys(),_homes())
+		var layout:Dictionary=families.household_plan(last_day+1,sheltered.keys(),_homes() if known_homes==null else known_homes)
 		for id in layout.assigned:
 			var home:Dictionary=layout.assigned[id]
 			locations[id]={"lat":home.lat,"lon":home.lon,"id":home.id,"kind":"shelter"}
@@ -797,9 +815,10 @@ func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={},washed_i
 	var req:Dictionary=food.requirements.duplicate()
 	req.merge(water.requirements)
 	var sheltered:=_sheltered(ids,day,temp)
+	var homes:=_homes() if not sheltered.is_empty() else []
 	var comfort:Dictionary={}
 	if thermal_context is Dictionary:
-		var locations:=_thermal_positions(ids,sheltered,thermal_context)
+		var locations:=_thermal_positions(ids,sheltered,thermal_context,homes)
 		var adults:Dictionary={}
 		for id in ids:
 			if families.adult(id,day):adults[id]=true
@@ -914,13 +933,15 @@ func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={},washed_i
 	var food_stock:=0;var water_stock:=0
 	for resource in _food_ids:food_stock+=_stock.available(resource)
 	for resource in _water_ids:water_stock+=_stock.available(resource)
-	var newborns:Array[Dictionary]=families.advance_day(day,states,food_stock,water_stock,_housing_capacity(),_homes() if families.month_key(day)!=families.month_key(day-1) else [])
+	var newborns:Array[Dictionary]=families.advance_day(day,states,food_stock,water_stock,_housing_capacity(),homes)
 	_people=families.people
 	var birth_reports:Array=[]
 	for born in newborns:
 		states[born.entity_id]=_initial_state()
 		birth_reports.append(families.birth_report(born.entity_id))
 	last_day=day
+	if homes.is_empty():families.residences.clear()
+	else:families.settle_homes(_current_households(homes))
 	last_summary={"day":day,"living":living_count(),"workforce":workforce_capacity(),"food":int(food.count),"water":int(water.count),"food_missing":ids.size()-int(food.count),"water_missing":ids.size()-int(water.count),"sheltered":sheltered.size(),"births":birth_reports.size()}
 	return {"ok":true,"day":day,"living":living_count(),"workforce":workforce_capacity(),"food":food.count,"water":water.count,"deaths":deaths,"births":birth_reports,"events":events}
 
@@ -980,7 +1001,7 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 	var next_families=Families.new(int(_world.world_seed),_camp,day if legacy else 0)
 	if legacy:
 		if candidate.states.size()!=_camp.residents.size():return false
-	elif not next_families.restore(candidate.get("families"),day,candidate.states):return false
+	elif not next_families.restore(candidate.get("families"),day,candidate.states,_construction):return false
 	if candidate.states.size()!=next_families.people.size():return false
 	var restored:Dictionary={}
 	var ids:Array=next_families.people.keys();ids.sort()

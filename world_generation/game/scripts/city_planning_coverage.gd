@@ -122,7 +122,7 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 			housing=session.survival.housing_inspection(day,sites.map(func(row):return str(row.id)))
 			if housing.is_empty():return _fail("Current housing owner evidence unavailable.")
 			summary=housing.summary.duplicate();summary["displayed_shelters"]=sites.size();summary["displayed_nominal_beds"]=0;summary["displayed_eligible_nominal_beds"]=0;summary["legacy_sites_not_painted"]=0
-			scope="Actual reserved shelter tiles. Green: operational and eligible for the settlement shelter pool within %dm; amber: operational but outside that radius; red: planned, repairing or otherwise unavailable. Capacity is not a permanent household assignment. Daily at-home observations are actual living citizens' recorded locations, excluding work or visits; absent observation does not mean a vacant home. Settlement bed count is capped by the living population limit; local nominal beds may exceed it."%int(summary.shelter_radius_m)
+			scope="Actual reserved shelter tiles. Green: operational and eligible for the settlement shelter pool within %dm; amber: operational but outside that radius; red: planned, repairing or otherwise unavailable. Residents retain their homes while eligible. New assignments settle at day end. Daily at-home observations are actual living citizens' recorded locations, excluding work or visits; absent observation does not mean a vacant home. Settlement bed count is capped by the living population limit; local nominal beds may exceed it."%int(summary.shelter_radius_m)
 	for site in sites:
 		site["evidence"]=0
 		match mode:
