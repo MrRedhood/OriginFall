@@ -120,7 +120,7 @@ func _virtual_ready()->bool:
 		if workshop.research!=null:
 			hud_layout.configure_city_research(_city_research_view,_city_research_buy)
 			hud_layout.configure_city_finance(_city_finance_view,_city_retail_reserve)
-			hud_layout.configure_city_workforce(_city_workforce_view,_city_staffing_view)
+			hud_layout.configure_city_workforce(_city_workforce_view,_city_staffing_view,_answer_immigration)
 			if not is_instance_valid(planning_panel):
 				planning_coverage_mesh=PlanningCoverageMesh.new();add_child(planning_coverage_mesh)
 				planning_panel=BlueprintPanel.new()
@@ -2058,7 +2058,7 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 			city_journal.record(_current_game_day(),str(result.get("reason","District plans accepted.")),"result")
 	if result.get("ok",false):
 		_virtual_marker_dirty=true
-		if city_journal!=null and not (_journal_tax_choice_active and str(cmd.get("action",""))=="set_origincoin_tax") and str(cmd.get("action","")) in ["set_origincoin_tax","place","redevelop_housing_density","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest","farm_auto_harvest","demolish","haul_assemble","haul_cancel_assembly","haul_request","haul_cancel","raw_tank_transfer","raw_tank_withdraw","raw_tank_cancel","surface_bind","surface_clear","portable_relocate","portable_cancel","set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage","set_livestock_protect_staples","set_livestock_preferred_keeper"]:
+		if city_journal!=null and not (_journal_tax_choice_active and str(cmd.get("action",""))=="set_origincoin_tax") and str(cmd.get("action","")) in ["answer_immigration","set_origincoin_tax","place","redevelop_housing_density","repair","plant_hazel","plant_crop","harvest_hazel","harvest_plot","irrigate_crop","cancel","search_wild_seeds","farm_sow","farm_harvest","farm_auto_harvest","demolish","haul_assemble","haul_cancel_assembly","haul_request","haul_cancel","raw_tank_transfer","raw_tank_withdraw","raw_tank_cancel","surface_bind","surface_clear","portable_relocate","portable_cancel","set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage","set_livestock_protect_staples","set_livestock_preferred_keeper"]:
 			var action:String=str(cmd.action)
 			var text:String=str(result.get("reason",""))
 			if action=="demolish":
@@ -2202,6 +2202,10 @@ func _city_journal_tick()->void:
 		var point:Array=workshop.camp.point
 		var climate:Dictionary=world.sample(point[0],point[1],180+d).get("climate",{})
 		var hazard:="Storm" if climate.get("storm",false) else "Drought" if climate.get("drought",false) else "Freezing conditions" if climate.get("freeze",false) else ""
+		if workshop.survival!=null and workshop.survival.has_method("immigration_offer"):
+			var offer:Dictionary=workshop.survival.immigration_offer(d)
+			if offer.get("open",false) and int(offer.wave)>prior_day:
+				city_journal.record(d,"%d travelers request settlement. Open Workers → Staffing by day %d to answer."%[offer.size,offer.deadline],"event")
 		city_journal.observe_calendar(d,workshop.living_population(),hazard)
 		city_journal.end_owner_catchup()
 	elif ms-_journal_poll_ms<500:return
@@ -2330,8 +2334,19 @@ func _city_staffing_view()->Dictionary:
 	var day:int=workshop.construction.current_day()
 	if not workshop.synchronized(day):return {}
 	var state:=StaffingReport.build(day,workshop.construction,workshop.production,workshop.survival,workshop.careers,workshop.education,workshop.current_techs(),workshop.current_era())
-	if not state.is_empty():state["demographics"]=workshop.survival.population_planning_report(day)
+	if not state.is_empty():
+		state["demographics"]=workshop.survival.population_planning_report(day)
+		state["immigration"]=workshop.survival.immigration_offer(day)
 	return state
+
+func _answer_immigration(wave:int,accept:bool)->Dictionary:
+	if not _economy_settled():return {"ok":false,"reason":"Wait for completed simulation work"}
+	var result:=_workshop_command({"api":1,"action":"answer_immigration","wave":wave,"accept":accept})
+	if result.get("ok",false):
+		_needs_cache_key=[]
+		_journal_reserve_key=[]
+		_sync_city_population()
+	return result
 
 func _city_finance_view()->Dictionary:
 	if workshop==null or workshop.money==null:return {}
@@ -2573,8 +2588,9 @@ func _sync_city_population()->bool:
 		var births:=0;var deaths:=0
 		for count in workshop.survival.monthly_birth_counts().values():births+=int(count)
 		for count in workshop.survival.monthly_death_counts().values():deaths+=int(count)
-		if workshop.camp.residents.size()+births-deaths!=workshop.living_population():return false
-		return virtual_regions.reconcile_active_citizens(region,workshop.camp.residents.size(),births,deaths)
+		var arrivals:int=workshop.survival.arrival_count() if workshop.survival.has_method("arrival_count") else 0
+		if workshop.camp.residents.size()+births+arrivals-deaths!=workshop.living_population():return false
+		return virtual_regions.reconcile_active_citizens(region,workshop.camp.residents.size(),births,deaths,arrivals)
 	return virtual_regions.record_active_mortality(region,workshop.living_population())
 
 func _process_workshop()->void:

@@ -108,6 +108,10 @@ func _run() -> void:
 	bad = prior.duplicate(true)
 	bad.regions["0:0"].last_sim_day = 359
 	ck(not cloned.restore(bad) and cloned.snapshot() == prior, "stale region day rejected atomically")
+	var migration:=setup()
+	ck(migration.claim_active(A) and migration.reconcile_active_citizens(A,10,1,2,8) and migration.region_snapshot(A).population==17,"Arrivals add to births and deaths exactly once")
+	ck(migration.reconcile_active_citizens(A,10,1,2,8) and migration.region_snapshot(A).population==17,"Repeated active sync keeps arrivals stable")
+	ck(not migration.reconcile_active_citizens(A,10,1,2,-1) and not migration.reconcile_active_citizens(B,5,0,0,8),"Reject negative arrivals or inactive region")
 	var active := setup()
 	ck(active.claim_active(A) and not active.claim_active(A), "exclusive active ownership")
 	ck(active.apply_active_delta(A, "oak_log", 5, 4), "active finite transfer")

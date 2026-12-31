@@ -17,6 +17,34 @@ const MIN_MARRIAGE_MONTHS:=6
 const MAX_MATCH_CANDIDATES:=8
 const MALE_NAMES:=["Aarav","Vihaan","Aditya","Ishaan","Reyansh","Atharv","Dhruv","Arjun","Shaurya","Ayaan","Ritvik","Naveen","Pranav","Madhav","Abhay","Darpan","Samar","Tarun","Aman","Manav","Raghav","Varun","Harsh","Aniket","Veeraj","Ayush","Laksh","Rudra","Sahil","Krish","Mihir","Nirav"]
 const FEMALE_NAMES:=["Aarohi","Anika","Avni","Kiara","Iraja","Samaira","Ishani","Myra","Aditi","Anvi","Prisha","Riya","Naina","Roshni","Vidya","Pari","Sia","Navya","Vani","Ritika","Saanvi","Tanvi","Aanya","Manya","Hridya","Leena","Kaira","Anaya","Lavanya","Ishita"," Kavya","Mira"]
+const WAVE_SIZE:=8
+const FIRST_OFFER:=90
+const WINDOW:=30
+var arrivals:Array=[]
+var declined:=-1
+
+static func wave_start(day:int)->int:
+	if day<FIRST_OFFER:return -1
+	return day-(day-FIRST_OFFER)%365
+
+func _traveller(day:int,index:int)->Dictionary:
+	var id:="arrival-%d-%d"%[wave_start(day),index]
+	var sex:="female" if _roll([id,"sex"],2)==0 else "male"
+	var pool:=FEMALE_NAMES if sex=="female" else MALE_NAMES
+	var name:=str(pool[_roll([id,"name"],pool.size())]).strip_edges()+" · %d/%d"%[wave_start(day),index+1]
+	var age:=20*365+_roll([id,"age"],21*365)
+	return {"entity_id":id,"species_id":"SPC-000001","sex":sex,"display_name":name,"opening_resident":false,"joined_day":day,"birth_day":day-age,"age_origin_day":day,"age_base":age,"lifespan_days":_lifespan(id),"mother_id":"","father_id":"","conception_day":-1}
+
+func welcome(day:int)->Array:
+	var ids:Array=[]
+	for i in WAVE_SIZE:
+		var person:=_traveller(day,i)
+		people[person.entity_id]=person
+		_names[person.display_name]=true
+		ids.append(person.entity_id)
+	arrivals.append(day)
+	return ids
+
 var _seed:String
 var _camp
 var people:Dictionary={}
@@ -45,6 +73,11 @@ func age_days(id:String,day:int)->int:
 	var p:Dictionary=people.get(id,{})
 	return -1 if p.is_empty() else int(p.age_base)+maxi(0,day-int(p.age_origin_day))
 func adult(id:String,day:int)->bool:return age_days(id,day)>=ADULT_DAYS
+# Older history projections may omit conception details. New arrivals have
+# a verified join date after birth and no local conception record.
+static func local_birth(person:Dictionary)->bool:
+	return not person.opening_resident and int(person.get("conception_day",0))>=0
+
 func born_count()->int:return serial
 func birth_count_for_month(day:int)->int:
 	var key:=month_key(day);return int(monthly_birth_counts().get(key,0))
@@ -53,7 +86,7 @@ static func month_key(day:int)->String:
 func monthly_birth_counts()->Dictionary:
 	var out:Dictionary={}
 	for p in people.values():
-		if not p.opening_resident:
+		if local_birth(p):
 			var key:=month_key(int(p.birth_day));out[key]=int(out.get(key,0))+1
 	return out
 func _stage(age:int)->String:
@@ -150,7 +183,7 @@ func _write_birth(mother:String,pregnancy:Dictionary,day:int)->Dictionary:
 
 func birth_report(id:String)->Dictionary:
 	var p:Dictionary=people.get(id,{})
-	if p.is_empty() or p.opening_resident:return {}
+	if p.is_empty() or not local_birth(p):return {}
 	return {"key":"birth:"+id,"day":int(p.birth_day),"kind":"event","entity_id":id,"name":p.display_name,"mother_id":p.mother_id,"father_id":p.father_id,"text":"%s was born to %s and %s."%[p.display_name,people[p.mother_id].display_name,people[p.father_id].display_name]}
 
 # One bounded projection per conception scan, rather than rescanning every
@@ -429,6 +462,9 @@ func snapshot()->Dictionary:
 	if not residences.is_empty():
 		result.schema=2
 		result["residences"]=residences.duplicate()
+	if declined>=0 or not arrivals.is_empty():
+		result.schema=3
+		result["migration"]={"days":arrivals.duplicate(),"declined":declined}
 	return result
 
 static func _whole(v:Variant,low:int,high:int)->bool:
@@ -441,9 +477,23 @@ func _live_at(states:Dictionary,id:String,day:int)->bool:
 func restore(raw:Variant,day:int,states:Dictionary,construction=null)->bool:
 	if not raw is Dictionary:return false
 	var has_homes:bool=raw.has("residences")
-	if raw.size()!=(7 if has_homes else 6) or raw.get("schema")!=(2 if has_homes else SCHEMA) or not _whole(raw.get("initialized_day"),0,day) or not _whole(raw.get("serial"),0,MAX_LIFETIME-_camp.residents.size()):return false
+	var migration:bool=raw.has("migration")
+	var days:Array=[]
+	var refused:=-1
+	if migration:
+		var record:Variant=raw.migration
+		if not record is Dictionary or record.size()!=2 or not record.get("days") is Array or record.days.size()>MAX_LIFETIME/WAVE_SIZE or not _whole(record.get("declined"),-1,day):return false
+		refused=int(record.declined)
+		if refused!=-1 and (refused<FIRST_OFFER or wave_start(refused)!=refused):return false
+		if refused==-1 and record.days.is_empty():return false
+		for value in record.days:
+			if not _whole(value,FIRST_OFFER,day):return false
+			var start:=wave_start(int(value))
+			if int(value)>=start+WINDOW or start==refused or (not days.is_empty() and start<=int(days.back())):return false
+			days.append(int(value))
+	if raw.size()!=6+int(has_homes)+int(migration) or raw.get("schema")!=(3 if migration else 2 if has_homes else SCHEMA) or not _whole(raw.get("initialized_day"),0,day) or not _whole(raw.get("serial"),0,MAX_LIFETIME-_camp.residents.size()):return false
 	if not raw.get("people") is Dictionary or not raw.get("pairs") is Dictionary or not raw.get("gestations") is Dictionary:return false
-	if raw.people.size()!=_camp.residents.size()+int(raw.serial) or raw.people.size()!=states.size() or raw.pairs.size()>MAX_LIVING/2 or raw.gestations.size()>MAX_LIVING/2:return false
+	if raw.people.size()!=_camp.residents.size()+int(raw.serial)+days.size()*WAVE_SIZE or raw.people.size()!=states.size() or raw.pairs.size()>MAX_LIVING/2 or raw.gestations.size()>MAX_LIVING/2:return false
 	# Reproduce every founder's intact identity and deterministic initialized
 	# age. New names/sexes/lifespans/identifiers are reproduced in birth order.
 	var initial=get_script().new(int(_seed),_camp,int(raw.initialized_day))
@@ -456,6 +506,19 @@ func restore(raw:Variant,day:int,states:Dictionary,construction=null)->bool:
 			if key in ["joined_day","birth_day","age_origin_day","age_base","lifespan_days","conception_day"]:
 				if not _whole(input.get(key),int(restored[id][key]),int(restored[id][key])):return false
 			elif input.get(key)!=restored[id][key]:return false
+	for joined in days:
+		if joined<=int(raw.initialized_day):return false
+		for i in WAVE_SIZE:
+			var person:=_traveller(joined,i)
+			var id:String=person.entity_id
+			if not states.has(id) or not raw.people.get(id) is Dictionary or raw.people[id].size()!=person.size():return false
+			for key in person:
+				var value:Variant=raw.people[id].get(key)
+				if person[key] is int:
+					if not _whole(value,person[key],person[key]):return false
+				elif value!=person[key]:return false
+			restored[id]=person
+			names[person.display_name]=true
 	var previous_day:=int(raw.initialized_day)
 	for n in range(1,int(raw.serial)+1):
 		var id:=_birth_id(n);var p:Variant=raw.people.get(id)
@@ -465,6 +528,7 @@ func restore(raw:Variant,day:int,states:Dictionary,construction=null)->bool:
 		if not _whole(p.get("conception_day"),int(raw.initialized_day)+1,day-GESTATION_DAYS) or int(p.birth_day)!=conception+GESTATION_DAYS:return false
 		var mother:String=str(p.get("mother_id",""));var father:String=str(p.get("father_id",""))
 		if not restored.has(mother) or not restored.has(father) or restored[mother].sex!="female" or restored[father].sex!="male":return false
+		if restored[mother].joined_day>=conception or restored[father].joined_day>=conception:return false
 		if not _live_at(states,mother,int(p.birth_day)) or not _live_at(states,father,conception):return false
 		var ma:int=int(restored[mother].age_base)+maxi(0,conception-int(restored[mother].age_origin_day))
 		var fa:int=int(restored[father].age_base)+maxi(0,conception-int(restored[father].age_origin_day))
@@ -493,6 +557,7 @@ func restore(raw:Variant,day:int,states:Dictionary,construction=null)->bool:
 		var father:String=p.father_id
 		if not restored.has(father) or restored[father].sex!="male" or not _live_at(states,father,day) or father_ids.has(father) or initial._close_kin(mother,father) or not initial._mutual_compatibility(mother,father):return false
 		if not _whole(p.get("formed_day"),int(raw.initialized_day)+1,day) or not _whole(p.get("last_contact_day"),int(p.formed_day),day) or not _whole(p.get("bond_months"),1,120) or not _whole(p.get("inactive_months"),0,5):return false
+		if maxi(restored[mother].joined_day,restored[father].joined_day)>=int(p.formed_day):return false
 		if not initial.adult(mother,int(p.formed_day)) or not initial.adult(father,int(p.formed_day)):return false
 		if p.get("status") not in ["dating","married"] or not _whole(p.get("married_day"),-1,day):return false
 		if p.status=="dating":
@@ -509,6 +574,7 @@ func restore(raw:Variant,day:int,states:Dictionary,construction=null)->bool:
 		if not g is Dictionary or g.size()!=5 or not restored.has(mother) or restored[mother].sex!="female" or not _live_at(states,mother,day) or not g.get("father_id") is String or g.get("mother_willing")!=true or g.get("father_willing")!=true:return false
 		if not _whole(g.get("conception_day"),int(raw.initialized_day)+1,day) or not _whole(g.get("due_day"),day+1,40000000) or int(g.due_day)!=int(g.conception_day)+GESTATION_DAYS:return false
 		var father:String=g.father_id;var conception:=int(g.conception_day)
+		if not restored.has(father) or maxi(restored[mother].joined_day,restored[father].joined_day)>=conception:return false
 		if not restored.has(father) or restored[father].sex!="male" or not _live_at(states,father,conception):return false
 		if not initial.adult(mother,conception) or not initial.adult(father,conception) or initial.age_days(mother,conception)>FEMALE_MAX_DAYS or initial.age_days(father,conception)>MALE_MAX_DAYS or initial._close_kin(mother,father) or not initial.wants_child(mother,conception) or not initial.wants_child(father,conception):return false
 		var copy:Dictionary=g.duplicate(true);copy.conception_day=conception;copy.due_day=int(g.due_day)
@@ -532,6 +598,7 @@ func restore(raw:Variant,day:int,states:Dictionary,construction=null)->bool:
 			if int(available[site])<=0:return false
 			available[site]-=1
 			verified[id]=site
+	arrivals=days;declined=refused
 	residences=verified
 	people=restored;_names=names;serial=int(raw.serial);initialized_day=int(raw.initialized_day);pairs=restored_pairs;gestations=restored_gestations
 	return true

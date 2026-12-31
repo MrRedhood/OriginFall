@@ -64,6 +64,24 @@ func run()->void:
 		check(hud._workforce_detail.text.contains("Family spaces · 0 of 0 used") and hud._workforce_detail.text.contains("enough beds in one home"),"Mobile population card explains empty family capacity")
 		check(hud._workforce_detail.text.contains("Family stress %d/100"%expected.demographics.family_stress),"Family stress matches population report on mobile")
 		check(hud._workforce_detail.text.contains("30 adults (30 available)") and hud._workforce_detail.text.contains("July, Year 1: 0 births · 0 deaths") and hud._workforce_detail.text.contains("POPULATION CHANGES"),"Displayed actual age/worker and current monthly demographics")
+		# UI-only offer fixture. Actual admissions are covered by the population test.
+		var source:Callable=hud._staffing_provider
+		var dispatch:Callable=hud._arrival_dispatch
+		var state:Dictionary=expected.duplicate(true)
+		state.immigration={"open":true,"size":8,"wave":90,"deadline":119,"beds":45,"need":38,"food":600,"water":0,"required":532,"reason":"Short by 532 water"}
+		var decisions:Array=[]
+		hud._staffing_provider=func():return state
+		hud._arrival_dispatch=func(wave,answer):
+			decisions.append([wave,answer])
+			return {"ok":true}
+		hud._refresh_workforce();await frames()
+		check(hud._arrival_buttons[0].visible and hud._arrival_buttons[0].disabled and hud._workforce_detail.text.contains("Short by 532 water"),"Offer shows shortage on mobile")
+		state.immigration.water=600;state.immigration.reason=""
+		hud._refresh_workforce();await frames()
+		await click_physical(hud._arrival_buttons[0])
+		await click_physical(hud._arrival_buttons[1])
+		check(decisions==[[90,true],[90,false]],"Both touch choices carry displayed wave ID")
+		hud._staffing_provider=source;hud._arrival_dispatch=dispatch
 		for i in 3:hud._refresh_workforce()
 		check(int(roster_calls.while_report)==0,"Aggregate tab never calls full resident roster provider while it is active")
 		await click_physical(button)

@@ -1,9 +1,48 @@
 extends "res://game/tests/verify_city_citizen_families.gd"
 const Civil=preload("res://game/scripts/settlement_calendar.gd")
 
+func check_immigration()->void:
+	var bare:=fixture(false)
+	for day in range(1,121):
+		if not step(bare,day).get("ok",false):return
+		if day==119:
+			var waiting:Dictionary=bare.survival.immigration_offer(day)
+			check(waiting.open and waiting.reason.contains("beds") and not bare.survival.decide_immigration(day,90,true).ok,"No beds on final offer day")
+	check(not bare.survival.immigration_offer(120).open and not bare.survival.decide_immigration(120,90,false).ok,"Expired offers cannot be answered")
+	var t:=fixture(true)
+	var s:Survival=t.survival
+	for day in range(1,91):
+		if not step(t,day).get("ok",false):return
+		if day==89:check(not s.immigration_offer(day).open,"No advance admission")
+	var before:=s.snapshot()
+	var offer:=s.immigration_offer(90)
+	check(offer.open and offer.deadline==119 and offer.reason.is_empty() and s.snapshot()==before,"Offer opens for 30 days without changing stock or people")
+	check(not s.decide_immigration(90,455,true).ok,"Future offer rejected")
+	check(t.stock.reserve_inputs({"spring_water":t.stock.available("spring_water")},"test:hold_water"),"Commit water before decision")
+	check(not s.decide_immigration(90,90,true).ok and s.snapshot()==before,"Water shortage blocks admission without consuming offer")
+	check(t.stock.release_reservation("test:hold_water"),"Release water")
+	var alternate:=Survival.new(t.world,t.stock,t.owner,t.camp)
+	check(alternate.restore(before,90,t.stock.snapshot()) and alternate.decide_immigration(90,90,false).ok,"Decline on a separate save")
+	check(alternate.restore(alternate.snapshot(),90,t.stock.snapshot()) and not alternate.decide_immigration(90,90,true).ok and alternate.living_count()==30,"Decline survives reload")
+	var stock:Dictionary=t.stock.snapshot()
+	check(s.decide_immigration(90,90,true).ok and s.living_count()==38 and s.workforce_capacity()==38 and t.stock.snapshot()==stock,"Acceptance adds eight adults without retroactive ration charges")
+	check(not s.decide_immigration(90,90,true).ok and s.families.residences.size()==38,"Each arrival gets one home and cannot enter twice")
+	check(s.arrival_count()==8 and s.monthly_birth_counts().is_empty() and s.life_history_page(90,"birth").get("total",-1)==0,"Arrival counts never appear in birth history")
+	var saved:Dictionary=JSON.parse_string(JSON.stringify(s.snapshot(),"",true,true))
+	check(alternate.restore(saved,90,stock) and alternate.living_count()==38 and alternate.birth_count()==0,"Arrival day reload separates arrivals from births")
+	var bad:=saved.duplicate(true)
+	bad.families.people["arrival-90-0"].age_base=0
+	check(not alternate.restore(bad,90,stock) and alternate.living_count()==38,"Altered newcomer fails atomically")
+	bad=saved.duplicate(true);bad.families.migration.days.append(90)
+	check(not alternate.restore(bad,90,stock),"Duplicate wave rejected")
+	var result:=step(t,91)
+	check(result.get("food")==38 and result.get("water")==38 and s.population_planning_report(91).lifetime_births==0,"Next daily rations include arrivals exactly once")
+	check(alternate.restore(s.snapshot(),91,t.stock.snapshot()) and alternate.snapshot()==s.snapshot(),"Next-day migration state round trips")
+
 func run()->void:
 	def_data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"));catalog=Catalog.new()
 	check(catalog.valid,"Actual stock catalog")
+	check_immigration()
 	var a:=fixture(true)
 	var initial:Dictionary=a.survival.population_planning_report(0)
 	check(initial.population==30 and initial.male==10 and initial.female==20 and initial.adults==30 and initial.minors==0 and initial.available_adults==30,"Exact established camp demography")

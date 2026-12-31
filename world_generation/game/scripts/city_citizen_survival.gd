@@ -93,6 +93,45 @@ func ration_reserve_view()->Dictionary:
 	for resource in _water_ids:water+=_stock.available(resource)
 	return {"population":living_count(),"food":ration_food_available(),"water":water,"day":last_day}
 
+func immigration_offer(day:int)->Dictionary:
+	if day!=last_day or day<=start_day or _construction.current_day()!=day or _construction.pending_work():return {}
+	var wave:=Families.wave_start(day)
+	var count:=Families.WAVE_SIZE
+	var last:int=families.arrivals.back() if not families.arrivals.is_empty() else -1
+	var result:={"open":false,"wave":wave,"next":Families.FIRST_OFFER if wave<0 else wave+365,"last":last,"total":families.arrivals.size()*count,"declined":wave>=0 and families.declined==wave}
+	if wave<0 or day>=wave+Families.WINDOW or last>=wave or result.declined:return result
+	var stock:=ration_reserve_view()
+	var expected:int=families.gestations.size()
+	var need:int=stock.population+expected+count
+	var beds:=_housing_capacity()
+	var required:=need*Families.DESIRED_FOOD_DAYS
+	var reason:=""
+	if stock.population<=0 or need>Families.MAX_LIVING or states.size()+expected+count>Families.MAX_LIFETIME:reason="Population limit reached"
+	elif beds<need:reason="Need %d more usable beds"%(need-beds)
+	elif stock.food<required or stock.water<required:reason="Short by %d food and %d water"%[maxi(0,required-stock.food),maxi(0,required-stock.water)]
+	else:
+		var plan:=_current_households()
+		if plan.split>0 or plan.reserved<expected:reason="Make room for existing families first"
+	result.merge({"open":true,"size":count,"deadline":wave+Families.WINDOW-1,"beds":beds,"need":need,"food":stock.food,"water":stock.water,"required":required,"reason":reason},true)
+	return result
+
+func decide_immigration(day:int,wave:int,accept:bool)->Dictionary:
+	var offer:=immigration_offer(day)
+	if not offer.get("open",false) or offer.wave!=wave:return {"ok":false,"reason":"Offer expired or already answered"}
+	if not accept:
+		families.declined=wave
+		return {"ok":true,"reason":"Travelers continued onward"}
+	if not offer.reason.is_empty():return {"ok":false,"reason":offer.reason}
+	# Reconcile before adding identities. An increase never releases existing crews.
+	if _construction.tile_placement_enabled() and not _construction.reconcile_city_workforce(workforce_capacity()+Families.WAVE_SIZE):
+		return {"ok":false,"reason":"Workforce is still updating"}
+	for id in families.welcome(day):states[id]=_initial_state()
+	_people=families.people
+	families.settle_homes(_current_households())
+	last_summary.living=living_count()
+	last_summary.workforce=workforce_capacity()
+	return {"ok":true,"reason":"Eight adults joined. Their first shifts and rations start tomorrow."}
+
 func synchronized(day:int)->bool:return last_day==day
 func living_count()->int:
 	var n:=0
@@ -237,7 +276,7 @@ func population_planning_report(day:int)->Dictionary:
 		var person:Dictionary=families.people.get(id,{})
 		if person.is_empty():return {}
 		var state:Dictionary=states[id]
-		if not bool(person.opening_resident):
+		if Families.local_birth(person):
 			births+=1
 			var born:=int(person.birth_day)
 			if born>=cutoff:_record_population_month(history,first_month,born,"births")
@@ -336,6 +375,7 @@ func mean_wellbeing()->float:
 			count+=1;total+=int(st.wellbeing)
 	return float(total)/float(count) if count>0 else 0.0
 
+func arrival_count()->int:return families.arrivals.size()*Families.WAVE_SIZE
 func birth_count()->int:return families.born_count()
 func births_this_month(day:int=-1)->int:return families.birth_count_for_month(last_day if day<0 else day)
 func monthly_birth_counts()->Dictionary:return families.monthly_birth_counts()
@@ -684,7 +724,7 @@ func _life_month_page(day:int,query:String,cursor:Dictionary,direction:String)->
 			var born:=int(person.birth_day);var died:=int(states[id].death_day)
 			# Only dates inside this page need calendar conversion. Founding
 			# residents are not invented births; absent deaths are not events.
-			if not bool(person.opening_resident) and born>=first_day and born<=last_day_in_page:
+			if Families.local_birth(person) and born>=first_day and born<=last_day_in_page:
 				var i:=newest-_life_month_ordinal(born);rows[i].births+=1
 			if died>=first_day and died<=last_day_in_page:
 				var i:=newest-_life_month_ordinal(died);rows[i].deaths+=1
@@ -713,7 +753,7 @@ func life_history_page(day:int,filter:String="all",query:String="",cursor:Dictio
 		for kind in ["birth","death"]:
 			if filter!="all" and filter!=kind:continue
 			var event_day:=int(person.birth_day) if kind=="birth" else int(state.death_day)
-			if (kind=="birth" and bool(person.opening_resident)) or event_day<0 or event_day>day:continue
+			if (kind=="birth" and not Families.local_birth(person)) or event_day<0 or event_day>day:continue
 			var candidate:Dictionary={"key":kind+":"+str(id),"entity_id":str(id),"kind":kind,"day":event_day}
 			if not _life_history_matches(candidate,needle,careers,safety):continue
 			total+=1
@@ -753,7 +793,7 @@ func report_since(day:int)->Array:
 	for id in _stable_ids():
 		if int(states[id].death_day)>day and int(states[id].death_day)>=0:result.append(_death_row(id))
 		var p:Dictionary=_people[id]
-		if not p.opening_resident and int(p.birth_day)>day:result.append(families.birth_report(id))
+		if Families.local_birth(p) and int(p.birth_day)>day:result.append(families.birth_report(id))
 	result.sort_custom(func(a,b):return int(a.day)<int(b.day) if int(a.day)!=int(b.day) else str(a.key)<str(b.key))
 	return result
 
@@ -1053,7 +1093,7 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 		for id in restored:
 			var st:Dictionary=restored[id];var person:Dictionary=next_families.people[id]
 			if int(person.joined_day)<day and (int(st.death_day)<0 or int(st.death_day)>=day):before+=1
-			if not person.opening_resident and int(person.birth_day)==day:born_today+=1
+			if Families.local_birth(person) and int(person.birth_day)==day:born_today+=1
 			if int(st.death_day)<0:alive+=1;workforce+=int(not st.withholding and next_families.adult(id,day))
 		for field in ["food","water","food_missing","water_missing","sheltered"]:
 			if not _whole(summary.get(field),0,before):return false

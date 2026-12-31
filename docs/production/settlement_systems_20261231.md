@@ -56,10 +56,18 @@ Family saves with registrations use schema 2. Loading verifies resident identity
 
 The ranked work scheduler can exchange two willing builders or two workshop workers at the same priority. It looks ahead at most 12 slots per worker and allows one exchange per person. Neither commute may grow and the rounded combined saving must be positive. Distances use home and site coordinates. Road routes, barriers and travel time remain outside the estimate.
 
-The population regression exercises 30 residents in three longhouses, a first birth on day 366, migration, invalid registrations and crossed builder offers at equal and different priorities. Immigration remains open.
+The population regression exercises 30 residents in three longhouses, a first birth on day 366, migration, invalid registrations and crossed builder offers at equal and different priorities.
 
 ### Voluntary elder moves
 
 The Bronze Age Courtyard Mudbrick House (BLD-000015) shares its eight beds with residents of all ages. After ordinary placement and expected births, each resident aged 60 or older has a seeded 60% monthly chance of volunteering for an open courtyard bed. The choice is stable within a month. Partners must both volunteer and fit together. Households with dependents or an expected birth stay out of this voluntary move. A move frees the old beds and uses the ordinary day-end residence registry. Closure triggers normal housing reassignment.
 
 The population panel counts elders currently assigned to courtyard homes, including ordinary occupants. These are shared homes without dedicated nursing, staffing or medical bonuses. The family suite constructs the actual building and uses synthetic ages and relationships to test the move rules.
+
+### Immigration decisions
+
+Starting on simulation day 90, a new group of eight adults requests settlement every 365 days. The decision stays open for 30 days including the opening day. The journal directs players to Workers → Staffing. The panel displays the deadline, bed demand and current ration stocks. Declining closes the current wave. Ignoring it until expiry has no population effect.
+
+Welcome checks current shelter capacity, household placement, expected children, lifetime and living population limits, and 14 daily food and water rations per person after admission. This reserve is a threshold, so accepting spends no stock. Recheck the reserve after subsequent trades. New residents join the household register immediately and start consuming rations and taking shifts the following day. No separate fuel threshold, dock requirement or immigration building applies.
+
+Family schema 3 stores the accepted days and latest refused wave. The loader reconstructs individual names, ages, sexes and lifespans from the world seed and wave. Earlier family saves remain readable. Region totals include arrivals separately from births. The population test covers a live 30-to-38 transition, a reserved-water shortage, expiry, decline, daily consumption and save replay. The mobile panel test uses a controlled offer to exercise both touch choices.

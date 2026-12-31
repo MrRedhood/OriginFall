@@ -128,6 +128,9 @@ var _research_message:=""
 var _research_signature:=""
 var _workforce_provider:Callable
 var _staffing_provider:Callable
+var _arrival_dispatch:Callable
+var _arrival_buttons:Array[Button]=[]
+var _arrival_wave:=-1
 var _workforce_report_button:Button
 var _workforce_report_mode:=false
 var _workforce_button:Button
@@ -588,7 +591,8 @@ func _describe_research()->void:
 		return
 	_research_info.text="No research families match this filter\n"+_research_summary+"\nEducation clocks:\n"+_research_progress;_research_unlock.disabled=true
 
-func configure_city_workforce(provider:Callable,staffing_provider:Callable=Callable())->void:
+func configure_city_workforce(provider:Callable,staffing_provider:Callable=Callable(),arrival_dispatch:Callable=Callable())->void:
+	_arrival_dispatch=arrival_dispatch
 	_workforce_provider=provider;_staffing_provider=staffing_provider
 	_workforce_button=Button.new();_workforce_button.name="SettlementWorkforce";_workforce_button.text="Workers";_workforce_button.tooltip_text="Citizen jobs and workforce statistics"
 	_city_button(_workforce_button,Art.icon("People"),false);_city_dock_row.add_child(_workforce_button);_city_dock_row.move_child(_workforce_button,mini(3,_city_dock_row.get_child_count()-1))
@@ -606,12 +610,28 @@ func configure_city_workforce(provider:Callable,staffing_provider:Callable=Calla
 	_workforce_report_button=Button.new();_workforce_report_button.name="WorkforceReport";_workforce_report_button.text="Staffing";_workforce_report_button.tooltip_text="View actual work requests and school capacity"
 	_workforce_report_button.custom_minimum_size=Vector2(_touch,_touch);_workforce_report_button.add_theme_font_size_override("font_size",_font);filters.add_child(_workforce_report_button)
 	_workforce_report_button.visible=_staffing_provider.is_valid();_workforce_report_button.pressed.connect(_toggle_staffing_report)
+	for accept in [true,false]:
+		var choice:=Button.new()
+		choice.text="Welcome 8" if accept else "Decline"
+		choice.custom_minimum_size=Vector2(_touch,_touch)
+		choice.add_theme_font_size_override("font_size",_font)
+		choice.visible=false
+		choice.pressed.connect(_answer_arrival.bind(accept))
+		filters.add_child(choice)
+		_arrival_buttons.append(choice)
 	_workforce_search=LineEdit.new();_workforce_search.placeholder_text="Citizen name or profession";_workforce_search.max_length=96;_workforce_search.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_workforce_search.custom_minimum_size.y=38;filters.add_child(_workforce_search)
 	_workforce_search.text_changed.connect(func(_value):_workforce_signature="";_refresh_workforce())
 	_workforce_filter=OptionButton.new();_workforce_filter.custom_minimum_size=Vector2(100,38);filters.add_child(_workforce_filter)
 	_workforce_filter.item_selected.connect(func(i):_workforce_role=_workforce_filter.get_item_text(i);_workforce_signature="";_refresh_workforce())
 	_workforce_detail=RichTextLabel.new();_workforce_detail.scroll_active=true;_workforce_detail.custom_minimum_size=Vector2(240,94);_workforce_detail.size_flags_vertical=Control.SIZE_EXPAND_FILL;column.add_child(_workforce_detail)
 	_workforce_button.visible=not _choosing_camp;_queue_layout()
+
+func _answer_arrival(accept:bool)->void:
+	if _arrival_wave<0 or not _arrival_dispatch.is_valid():return
+	var result:Dictionary=_arrival_dispatch.call(_arrival_wave,accept)
+	_workforce_signature=""
+	_refresh_workforce()
+	if not result.get("ok",false):_workforce_summary.text=str(result.get("reason","Offer unavailable"))
 
 func _open_workforce()->void:
 	if not is_instance_valid(_workforce_dialog):return
@@ -630,6 +650,10 @@ func _refresh_workforce()->void:
 	# The aggregate report is separately requested only when visible; do
 	# not materialize the resident/profile roster to display these totals.
 	var state:Dictionary=_staffing_provider.call() if _workforce_report_mode and _staffing_provider.is_valid() else _workforce_provider.call()
+	var offer:Dictionary=state.get("immigration",{})
+	_arrival_wave=int(offer.wave) if _workforce_report_mode and _arrival_dispatch.is_valid() and offer.get("open",false) else -1
+	for choice in _arrival_buttons:choice.visible=_arrival_wave>=0
+	_arrival_buttons[0].disabled=not str(offer.get("reason","")).is_empty()
 	if state.is_empty():
 		_workforce_signature=""
 		_workforce_summary.text="Awaiting completed simulation day"
@@ -673,6 +697,13 @@ func _refresh_workforce()->void:
 
 func _refresh_staffing_report(state:Dictionary)->void:
 	var lines:PackedStringArray=[]
+	var offer:Dictionary=state.get("immigration",{})
+	if offer.get("open",false):
+		lines.append("ARRIVALS · %d adults waiting through day %d"%[offer.size,offer.deadline])
+		lines.append("Beds %d/%d · 14-day reserves · food %d/%d · water %d/%d"%[offer.beds,offer.need,offer.food,offer.required,offer.water,offer.required])
+		lines.append("Ready to welcome. Work and meals begin tomorrow." if offer.reason.is_empty() else offer.reason)
+	elif not offer.is_empty():
+		lines.append("Immigration · %d welcomed · next offer day %d%s"%[offer.total,offer.next," · declined this wave" if offer.declined else ""])
 	var demographics:Dictionary=state.get("demographics",{})
 	if not demographics.is_empty():
 		var housing:Dictionary=demographics.housing

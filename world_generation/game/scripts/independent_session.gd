@@ -1434,6 +1434,10 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 		return result
 	if raw.get("action")=="set_origincoin_tax":
 		return {"ok":false,"reason":"Taxation is retired. OriginCoin is earned by selling actual traded goods."}
+	if raw.get("action")=="answer_immigration":
+		if raw.size()!=4 or not raw.get("accept") is bool or not raw.get("wave") is int or survival==null or not Tiles.enabled(world):
+			return {"ok":false,"reason":"Choose a current immigration offer"}
+		return survival.decide_immigration(expected_day,raw.wave,raw.accept)
 	if raw.get("action")=="set_vulnerable_ration_priority":
 		if raw.size()!=3 or not raw.get("enabled") is bool or survival==null or not Tiles.enabled(world) or not survival.set_vulnerable_ration_priority(raw.enabled,expected_day):return {"ok":false,"reason":"Choose a valid vulnerable ration priority at a completed city day."}
 		return {"ok":true,"reason":"Vulnerable ration priority "+("enabled" if raw.enabled else "disabled")+". Greater existing deprivation still comes first; equal need receives optional vulnerable-group priority only in shortages."}
