@@ -1,0 +1,7 @@
+test_full_lifecycle_harvest_and_timber_recovery (__main__.TestPerennialOrchard.test_full_lifecycle_harvest_and_timber_recovery) ... ok
+test_save_restore_and_tamper_rejection (__main__.TestPerennialOrchard.test_save_restore_and_tamper_rejection) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK

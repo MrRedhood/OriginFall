@@ -1,0 +1,8 @@
+REJECTED_PLANT_LOSES_SEED OBSERVED {'saplings_remaining': 1, 'initial': 2, 'trees': 0, 'receipts': 0}
+ARBITRARY_SPECIES_RESOURCE_NONFINITE_LIFESPAN OBSERVED {'species': 'imagined_species', 'infinite_lifespan': True, 'credit': 500000, 'resource': 'imagined_medicine'}
+CALLER_SEASON_FALSE_HARVEST OBSERVED {'actual_calendar': 'January/winter', 'caller_season': 'summer', 'credit': 10}
+DISEASE_BATCH_DEPENDENCE OBSERVED {'daily_stage': 'dead', 'daily_disease': 1.0, 'batch_stage': 'sapling', 'batch_disease': 0.2}
+AGE_BATCH_OVERSHOOT OBSERVED {'daily_age': 100, 'batch_age': 200, 'stage': 'dead'}
+REHASHED_IMPOSSIBLE_TREE_AND_RECEIPT OBSERVED {'age': -500, 'disease': 1.5, 'stage': 'mature', 'receipt': {'kind': 'harvest_fruit', 'receipt_id': 'P', 'worker_id': 'A', 'day': 999999, 'tree_id': 'unregistered', 'species_id': 'apple_tree', 'resource_id': 'ghost', 'credited_units': 1000000}}
+REHASHED_DUPLICATE_FRUIT OBSERVED {'first': 10, 'same_day_same_worker_second': 10, 'historical_receipt_retained': True}
+REHASHED_DUPLICATE_TIMBER OBSERVED {'first': 8, 'second': 8, 'historical_receipt_retained': True}

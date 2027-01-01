@@ -1,0 +1,8 @@
+CROSS_BODY_ALIAS OBSERVED {'overlap_reported': False, 'same_coords': True, 'catch_a': 6, 'catch_b': 6, 'invented_species': 'invented_fish_meat', 'arbitrary_gear': 'arbitrary_paper'}
+FLOOR_BYPASS OBSERVED {'catch': 4, 'stock_after': 0, 'min_broodstock': 4, 'restore_ok': 0}
+CALLER_ACTIVE_AND_HATCHERY OBSERVED {'active': True, 'hatchery': True, 'catch': 1}
+REHASHED_FORGED_RECEIPT OBSERVED {'receipt_id': 'r1', 'worker_id': 'F1', 'day': 999999, 'zone_id': 'nonexistent', 'water_body_id': 'ghost', 'species_id': 'imagined', 'gear_debited': 'phantom', 'catch_credited': 1000000, 'stock_after': -500, 'connected_to_external_trade': True}
+REHASHED_WORKER_REPLAY_AND_STOCK_MINT OBSERVED {'repeated_worker_before': True, 'second_receipt': 'r2', 'second_catch': 6, 'gear_remaining': 998}
+INVALID_REGEN_DAY_RESTORE OBSERVED -999
+NON_ASSOCIATIVE_WINTER_REGEN_AND_CATCH OBSERVED {'one_day_ticks_stock': 4, 'batch_stock_before': 7, 'winter_catch': 2}
+INVALID_ROUNDED_GEOMETRY_ROUNDTRIP OBSERVED {'registered_area': 0.0, 'restored': 'ValueError: area_m2 must be > 0'}

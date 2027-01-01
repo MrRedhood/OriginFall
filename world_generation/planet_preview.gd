@@ -2842,6 +2842,7 @@ func _gather_actions(profile:Dictionary)->Array:
 		var rid:String=mapping.lanes[kind]
 		var name:String=workshop.production.resource(rid).get("name",rid)
 		result.append({"kind":kind,"label":("Fell for "+name) if kind=="wood" else ("Collect "+name)})
+		if kind=="wood" and workshop.gathering.selective_felling_enabled():result.append({"kind":"wood_reserve","label":"Fell selectively (retain 2 nearby trees)"})
 	if workshop.loose!=null:
 		for rid in workshop.loose._plant_litter_resources(item.asset):
 			var name:String=workshop.production.resource(rid).get("name",rid)

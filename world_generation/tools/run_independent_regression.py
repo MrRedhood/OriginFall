@@ -321,6 +321,7 @@ CORE = {
     "game/tests/verify_plant_harvest_chronology.gd": ("PLANT_HARVEST_CHRONOLOGY checks=29 failures=0", 360),
     "tests/verify_caldera_sources.gd": ("CALDERA_QA ", 240),
     "tests/verify_loose_sources.gd": ("LOOSE_QA:", 240),
+    "game/tests/verify_selective_felling.gd": ("SELECTIVE_FELLING_QA ", 180),
     "game/tests/verify_loose_chronology.gd": ("LOOSE_CHRONOLOGY checks=20 failures=0", 360),
     "tests/verify_reed_pool.gd": ("REED POOL QA ", 240),
     "tests/verify_plant_ecology.gd": ("PLANT_ECOLOGY_QA:", 240),

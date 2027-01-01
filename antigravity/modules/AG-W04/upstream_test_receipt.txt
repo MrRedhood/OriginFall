@@ -1,0 +1,8 @@
+test_overlapping_zones_share_finite_stock_and_trade_flag (__main__.TestPersistentFishery.test_overlapping_zones_share_finite_stock_and_trade_flag) ... ok
+test_rejects_off_window_nonfinite_unauthorized_and_duplicate_worker (__main__.TestPersistentFishery.test_rejects_off_window_nonfinite_unauthorized_and_duplicate_worker) ... ok
+test_seasonal_regeneration_and_save_tamper_rejection (__main__.TestPersistentFishery.test_seasonal_regeneration_and_save_tamper_rejection) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

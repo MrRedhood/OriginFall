@@ -416,11 +416,14 @@ func gather_plant(ecology,item:Dictionary,kind:String,actor_lat:float,actor_lon:
 	if not ensure_gathering(ecology) or not synchronized(int(ecology.tick)/Ecology.DAY_TICKS):return {"ok":false,"error":"Wait for game calendar"}
 	if not ecology.plant_locations.has(item.get("id","")):
 		if not gathering.register_candidate(item,actor_lat,actor_lon,true):return {"ok":false,"error":gathering.last_registration_error if not gathering.last_registration_error.is_empty() else "Selected plant is not an eligible reachable source"}
-	var quote:Dictionary=gathering.quote(item.id,kind,actor_lat,actor_lon,current_era(),true)
+	var lane:="wood" if kind=="wood_reserve" else kind
+	var quote:Dictionary=gathering.quote(item.id,lane,actor_lat,actor_lon,current_era(),true)
 	if not quote.ready:return {"ok":false,"error":quote.reason}
 	var units:int=int(quote.source_stock) if quote.whole else mini(10,int(quote.available))
 	var serial:=gather_serial+1
-	var receipt:Dictionary=gathering.gather({"api":1,"action":"gather_plant","request_id":"manual:"+str(serial),"source_id":item.id,"quantity":units,"kind":kind},actor_lat,actor_lon,current_era(),true)
+	var command:Dictionary={"api":1,"action":"gather_plant","request_id":"manual:"+str(serial),"source_id":item.id,"quantity":units,"kind":lane}
+	if kind=="wood_reserve":command["retain_mature"]=true
+	var receipt:Dictionary=gathering.gather(command,actor_lat,actor_lon,current_era(),true)
 	if receipt.ok:gather_serial=serial
 	return receipt
 

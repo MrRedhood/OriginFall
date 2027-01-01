@@ -6,6 +6,8 @@ const API_VERSION:=1
 const SCHEMA:=1
 const MAX_RECEIPTS:=50000
 const REACH_M:=160.0
+const WOODLAND_RESERVE_M:=96.0
+const WOODLAND_RESERVE_COUNT:=2
 const BindingCatalog=preload("res://game/scripts/gather_binding_catalog.gd")
 const PATH:=BindingCatalog.BASE_PATH
 const HabitatRules=preload("res://habitats.gd")
@@ -127,20 +129,54 @@ func register_candidate(item:Dictionary,actor_lat:float,actor_lon:float,permitte
 	last_registration_error="Selected source does not match deterministic procedural identity"
 	return false
 
+func selective_felling_enabled()->bool:
+	return world!=null and not ecology.test_mode and world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2"
+
+## Read-only conservative materialized woodland reserve. Never count
+## unloaded visuals, saplings, non-timber stock, depleted/felled trees or
+## duplicate plant IDs. The existing bounded patch index is the authority.
+func woodland_reserve(source_id:String)->Array[Dictionary]:
+	var result:Array[Dictionary]=[]
+	if not selective_felling_enabled() or not _boundary() or not ecology.plant_locations.has(source_id):return result
+	var source:Dictionary=ecology.plant_locations[source_id]
+	var tile:Vector2i=ecology.tile(float(source.lat),float(source.lon))
+	var candidates:Dictionary={}
+	for z in range(-1,2):
+		for x in range(-1,2):
+			var row:Dictionary=ecology.patches.get(ecology.key(tile+Vector2i(x,z)),{})
+			for id in row.get("plant_ids",[]):
+				if id!=source_id:candidates[id]=true
+	var ordered:=candidates.keys();ordered.sort()
+	for id in ordered:
+		var loc:Dictionary=ecology.plant_locations.get(id,{})
+		if loc.is_empty() or not bindings.get(loc.asset,{}).get("lanes",{}).has("wood"):continue
+		var distance:float=world.distance_m(float(source.lat),float(source.lon),float(loc.lat),float(loc.lon))
+		if not is_finite(distance) or distance>WOODLAND_RESERVE_M:continue
+		var state:Dictionary=plants.view(id)
+		if state.get("asset")!=loc.asset or state.get("stage")!="mature" or int(state.get("wood",0))<=0:continue
+		result.append({"source_id":id,"generation":int(state.generation)})
+		if result.size()>=WOODLAND_RESERVE_COUNT:break
+	return result
+
 func gather(command:Dictionary,actor_lat:float,actor_lon:float,era:String,permitted:bool=false)->Dictionary:
 	if not permitted:return _failure("Explicit gathering access is required")
 	if command.get("api")!=API_VERSION or command.get("action")!="gather_plant" or not command.get("request_id") is String or not _request_ok(command.request_id) or not command.get("source_id") is String or command.get("kind") not in ["edible","wood","seed"]:return _failure("Invalid gathering command")
+	if command.has("retain_mature") and (typeof(command.get("retain_mature"))!=TYPE_BOOL or not command.retain_mature or command.kind!="wood" or not selective_felling_enabled()):return _failure("Invalid selective felling request")
 	var quantity=command.get("quantity")
 	if typeof(quantity) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(float(quantity)) or float(quantity)!=floorf(float(quantity)) or quantity<1 or quantity>1000000:return _failure("Invalid requested stock units")
 	var id:String=command.request_id
 	if receipts.has(id):
 		var old:Dictionary=receipts[id]
-		if old.source_id!=command.source_id or old.kind!=command.kind or old.units!=int(quantity):return _failure("Conflicting replay request")
+		if old.source_id!=command.source_id or old.kind!=command.kind or old.units!=int(quantity) or old.has("woodland_reserve")!=command.has("retain_mature"):return _failure("Conflicting replay request")
 		var replay:=old.duplicate(true);replay.ok=true;replay.replayed=true
 		return replay
 	if receipts.size()>=MAX_RECEIPTS:return _failure("Gathering receipt limit reached")
 	var q:=quote(command.source_id,command.kind,actor_lat,actor_lon,era,true)
 	if not q.ready:return _failure(q.reason)
+	var retained:Array[Dictionary]=[]
+	if command.has("retain_mature"):
+		retained=woodland_reserve(command.source_id)
+		if retained.size()<WOODLAND_RESERVE_COUNT:return _failure("Selective felling needs two other actual mature timber trees within 96 m. Leave this tree standing or inspect other trees first.")
 	if quantity>q.available or (q.whole and quantity!=q.source_stock):return _failure("Requested units exceed stock or require complete tree harvest")
 	var receipt_id:=_receipt_id(id)
 	if not production.can_credit_external(q.resource_id,int(quantity),receipt_id):return _failure("Unavailable destination receipt or capacity")
@@ -150,6 +186,7 @@ func gather(command:Dictionary,actor_lat:float,actor_lon:float,era:String,permit
 	if command.kind=="wood":ecology.wood_harvested+=transferred
 	var record:Dictionary={"request_id":id,"receipt_id":receipt_id,"source_id":command.source_id,"asset":q.asset,"generation":int(q.generation),"kind":command.kind,"resource_id":q.resource_id,"units":transferred,"ecology_tick":int(ecology.tick),"production_hour":int(production.clock)}
 	if q.asset in FLOATING_STOCK:record["shore_actor"]={"lat":actor_lat,"lon":actor_lon}
+	if command.has("retain_mature"):record["woodland_reserve"]=retained
 	receipts[id]=record
 	var result:=record.duplicate(true);result.ok=true;result.replayed=false
 	return result
@@ -237,6 +274,23 @@ func validate_snapshot(data:Dictionary,stock_save:Dictionary,life_save:Dictionar
 			var source_generation:String=r.source_id+":"+str(int(r.generation))
 			if wood_generations.has(source_generation):return false
 			wood_generations[source_generation]=true
+		if r.has("woodland_reserve"):
+			if r.kind!="wood" or not selective_felling_enabled() or not r.woodland_reserve is Array or r.woodland_reserve.size()!=WOODLAND_RESERVE_COUNT:return false
+			var prior:=""
+			for witness in r.woodland_reserve:
+				if not witness is Dictionary or witness.size()!=2 or not witness.get("source_id") is String:return false
+				var rid:String=witness.source_id
+				if rid==r.source_id or rid<=prior or not life_save.plant_locations.has(rid) or not life_save.plants.plants.has(rid):return false
+				prior=rid
+				var neighbor:Dictionary=life_save.plant_locations[rid]
+				var tree:Dictionary=life_save.plants.plants[rid]
+				if neighbor.get("asset")!=tree.get("asset") or not bindings.get(tree.asset,{}).get("lanes",{}).has("wood"):return false
+				var distance:float=world.distance_m(float(loc.lat),float(loc.lon),float(neighbor.lat),float(neighbor.lon))
+				var receipt_day:int=int(r.ecology_tick)/ecology.DAY_TICKS
+				if not is_finite(distance) or distance>WOODLAND_RESERVE_M or int(tree.registered_tick)>receipt_day or not _whole(witness.get("generation"),0,int(tree.generation)):return false
+				if not yield_totals.has(rid):yield_totals[rid]={"edible":0,"seed":0}
+				if not mature_episodes.has(rid):mature_episodes[rid]={}
+				_observe_mature(mature_episodes[rid],int(witness.generation),receipt_day)
 		if not stock_save.external.has(r.receipt_id) or seen.has(r.receipt_id):return false
 		var receipt:Dictionary=stock_save.external[r.receipt_id]
 		if receipt.get("resource")!=r.resource_id or receipt.get("quantity")!=r.units or receipt.get("hour")!=r.production_hour:return false
@@ -278,5 +332,6 @@ func restore(data:Dictionary)->bool:
 	var next:Dictionary=data.receipts.duplicate(true)
 	for id in next:
 		for key in ["generation","units","ecology_tick","production_hour"]:next[id][key]=int(next[id][key])
+		for witness in next[id].get("woodland_reserve",[]):witness.generation=int(witness.generation)
 	receipts=next
 	return true
