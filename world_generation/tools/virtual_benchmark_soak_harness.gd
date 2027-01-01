@@ -96,6 +96,8 @@ func run()->void:
 		push_error("Soak fixture needs isolated user data, will not overwrite existing game")
 		finish(1);return
 	controller.menu._start_new()
+	ck(await controller.await_world_instance(),"Actual asynchronously selected world scene instantiated")
+	if failures:finish(1);return
 	var scene=controller.world
 	ck(scene!=null and await wait_until(func():return scene.workshop!=null and scene.workshop.ready and scene.camp_picker!=null,60000),"Actual finite virtual world ready")
 	if scene==null or scene.workshop==null or scene.camp_picker==null:finish(1);return
@@ -104,7 +106,9 @@ func run()->void:
 	if not await CampStart.place(get_tree(),scene):
 		push_error("Actual camp placement required");finish(1);return
 	scene.living.game_speed=0.0
-	ck(await wait_until(func():return scene._benchmark_context().ready and scene.settler_view.actors.size()==30 and scene.settler_view._arriving.is_empty(),90000),"Thirty actual rendered residents and settled work window")
+	ck(await wait_until(func():
+		var m:Dictionary=scene.settler_view.v1_metrics()
+		return scene._benchmark_context().ready and m.visible_total==30 and m.individual_actors==scene.settler_view.V1_PERFORMANCE_ANIMATED_LIMIT and m.crowd_instances==30-m.individual_actors and m.fallback_instances==0 and scene.settler_view._arriving.is_empty(),90000),"Thirty actual rendered residents and settled work window")
 	if failures:finish(1);return
 	ck(scene.workshop.synchronized(scene._current_game_day()),"Finite test workload starts at authoritative boundary")
 	if not fixture_supplies_and_shelters(scene):finish(1);return

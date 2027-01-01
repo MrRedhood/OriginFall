@@ -46,7 +46,21 @@ func run()->void:
 		ck(view.matches.all(func(d):return d.id in starter),"Default category excludes locked and references "+group)
 	ck(Census.ID not in starter and Timber.TIMBER_ID not in starter,"Census/timber hidden initially")
 	await click(view.all_plans)
-	ck(view.entries.filter(func(d):return d.playability==Playability.PLAYABLE).size()==1387 and view.entries.filter(func(d):return d.playability==Playability.REFERENCE).size()==988,"Exact developer 1387 playable +988 reference definitions")
+	# This fixture deliberately uses historical flora revision9; the current
+	# compiler's revision15 adds only three exact perennial orchard modules.
+	var ledger:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/city_playability_manifest.json"))
+	var current_ids:Array=ledger.domains.buildings.playable_ids
+	var reference_ids:Array=ledger.domains.buildings.reference_only_ids
+	var historic_orchards:Array=["PBL-000128","PBL-000129","PBL-000130"]
+	var actual:Dictionary={};var owner_actual:Dictionary={};var expected:Dictionary={}
+	for d in view.entries:actual[str(d.id)]=str(d.playability)
+	for d in s.construction.definitions():owner_actual[str(d.id)]=Playability.building(d,s.catalog,s.construction).status
+	for id in current_ids:expected[id]=Playability.REFERENCE if id in historic_orchards else Playability.PLAYABLE
+	for id in reference_ids:expected[id]=Playability.REFERENCE
+	var playable_count:=view.entries.filter(func(d):return d.playability==Playability.PLAYABLE).size()
+	var reference_count:=view.entries.filter(func(d):return d.playability==Playability.REFERENCE).size()
+	print("BUILD_CATEGORY_SCOPE revision=",w.flora_revision()," playable=",playable_count," reference=",reference_count)
+	ck(w.flora_revision()==9 and ledger.flora_revision==15 and ledger.counts.buildings=={"playable":1387,"reference_only":988} and historic_orchards.all(func(id):return id in current_ids) and view.entries.size()==2375 and playable_count==1384 and reference_count==991 and owner_actual==expected and actual==expected,"Exact revision9 gate: only three later orchard modules remain reference; all other current manifest IDs/statuses match")
 	for id in ["PBL-000076","PBL-000086","PBL-000090"]:
 		var rows:Array=view.entries.filter(func(d):return d.id==id)
 		ck(rows.size()==1 and rows[0].playability==Playability.PLAYABLE and Art.category(rows[0])=="Stores" and id not in starter and view.locked.has(id),"New exact finite custody plan is research-gated in Stores "+id)
@@ -168,5 +182,5 @@ func run()->void:
 	ck(ids(v2)==[Timber.TIMBER_ID] and v2.preview.disabled and v2.selection.playability==Playability.REFERENCE,"Compact timber reference cannot become operational")
 	await click(v2.all_plans)
 	ck(v2.matches.is_empty(),"Compact default water category hides timber reference")
-	print("BUILD_CATEGORY_GATE_QA checks=",checks," failures=",failures," starter=",starter.size()," developer=2375")
+	print("BUILD_CATEGORY_GATE_QA checks=",checks," failures=",failures," starter=",starter.size()," developer=",playable_count+reference_count)
 	p2.queue_free();compact.close_site_clearance();await frames();quit(int(failures>0))

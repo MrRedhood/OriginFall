@@ -42,6 +42,8 @@ func run()->void:
 	controller.menu.show_play();controller.menu.seed_editor.text="20261227"
 	if controller.storage.save_exists(20261227):printerr("FAIL: follow proof requires fresh user data");quit(1);return
 	controller.menu._start_new()
+	ck(await controller.await_world_instance(),"Actual asynchronously selected world scene instantiated")
+	if failures:quit(1);return
 	var world=controller.world
 	ck(await wait_until(func():return probe._reported and world!=null and world.camp_picker!=null,90000),"Actual seeded city ready")
 	if failures:quit(1);return

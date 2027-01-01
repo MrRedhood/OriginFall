@@ -140,6 +140,9 @@ func run()->void:
 	var lifetime:WeakRef=weakref(source);source=null
 	sc.world_return.emit();await process_frame;await process_frame
 	ck(menu.world==null and lifetime.get_ref()==null,"per-world shared provider released on actual world return")
-	menu.queue_free();await process_frame
+	ck(is_instance_valid(menu.audio_director) and menu.audio_director.audio_snapshot().music_playing,"Actual return-to-menu soundtrack active before fixture teardown")
+	ck(await menu.audio_director.drain_shutdown(),"Actual menu teardown drains detached audio-server decoder before controller disposal")
+	ck(menu.audio_director.shutdown_drained() and not menu.audio_director.audio_snapshot().music_loaded and menu.audio_director.audio_snapshot().simultaneous==0,"No retained playable audio stream at menu controller teardown")
+	menu.queue_free();await process_frame;await process_frame
 	print("SHARED_ICON_LIFETIME checks=",checks," failures=",failures," exact_refs=",actual_refs)
 	quit(1 if failures else 0)

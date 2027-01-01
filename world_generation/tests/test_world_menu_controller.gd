@@ -40,7 +40,12 @@ func _run() -> void:
 	check(c.world.entered_graphics_configured and c.world.graphics_preferences.profile=="high" and c.world.graphics_preferences.fps_cap==90,"restore launch retains exact graphics")
 	c.world.world_return.emit()
 	await process_frame
+	check(is_instance_valid(c.audio_director),"Menu audio owner active before fixture disposal")
+	if is_instance_valid(c.audio_director):
+		check(await c.audio_director.drain_shutdown(),"Actual menu audio decoder drained")
+		check(c.audio_director.shutdown_drained() and not c.audio_director.audio_snapshot().music_loaded and c.audio_director.audio_snapshot().simultaneous==0,"No retained playback at menu fixture disposal")
 	c.queue_free()
+	await process_frame;await process_frame
 	if issues.is_empty():
 		print("PASS menu bridge: configured before ready, duplicate launch guarded, save metadata on actual save signal, exact restore seed, committed graphics before ready, actual cap/viewport, safe return")
 		quit(0)

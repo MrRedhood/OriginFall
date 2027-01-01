@@ -38,6 +38,8 @@ func run()->void:
 	var controller=Menu.instantiate();root.add_child(controller);current_scene=controller
 	await process_frame
 	controller.menu.show_play();controller.menu.seed_editor.text="20261227";controller.menu._start_new()
+	ck(await controller.await_world_instance(),"Actual asynchronously selected world scene instantiated")
+	if failures:quit(1);return
 	var w=controller.world
 	ck(await wait_until(func():return probe._reported and w!=null and w.camp_picker!=null,90000),"Actual real world")
 	if failures:quit(1);return
