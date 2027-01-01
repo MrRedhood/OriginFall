@@ -302,3 +302,6 @@
 - ✅ AS-U07/T04/Q08 partial: BLD-000117's six finite sealed aromatic recipes verified as a matching process, with explicit paid water/fuel/clay vessel consumption and 12-slot spent-effluent cap. Combined process 98/98; 17,450/17,450 compiler and 640/640 manual-workshop regression. No unlimited chemical/waste measure or extra primary role claimed.
 - Combined catalog: 901 developer operational plans / 1,472 reference-only, 767 executable recipes, 92 operational research families, 679 acquisition witnesses. Physical Android verification remains pending.
 - ✅ Combined actual historical migration regression 1,833/1,833; canonical profile path retest confirmed corrupted generation quarantine exact bytes. Compact actual catalog 893/1,473; 71/71 compact content-profile acceptance, not Android physical certification.
+
+### 2027-01-01 23:08 IST — Aman replaced the entire active queue
+Previous queue retired intact in docs/production/agent_task_archive/Astra6.3_pre_20270101_2308.md. Historic test/review/acceptance entries remain unchanged. NEW AS-F01–AS-F32 future work only, isolated under future_work/astra/. Do not modify the 06:00 IST APK sources, assets, workflow, export, runtime or tests. Dot is continuing the morning-build work independently; no prior task carries over as an active assignment. See Astra6.3.md for new task scope and proof requirements.
