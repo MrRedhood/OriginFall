@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "task_id": "AG-W02",
+  "scope": "data_only_natural_scenarios_not_live",
+  "scenarios": [
+    {
+      "scenario_id": "mild_river_valley",
+      "name": "Mild River Valley",
+      "description": "Gentle seasonal swing, fertile lowland valley terrain, and steady freshwater access.",
+      "world_seed": 20270101,
+      "world_size_m": 1500000,
+      "climate_id": "mild",
+      "terrain_bias_id": "valley",
+      "preferred_biome": "temperate_broadleaf_forest",
+      "constraints": {
+        "max_slope_deg": 18.0,
+        "min_moisture": 0.45,
+        "min_elevation_m": 10.0,
+        "max_elevation_m": 900.0
+      }
+    },
+    {
+      "scenario_id": "temperate_uplands",
+      "name": "Temperate Uplands",
+      "description": "Balanced four-season climate with mixed ridges, forest cover, and exposed stone.",
+      "world_seed": 20270102,
+      "world_size_m": 1500000,
+      "climate_id": "temperate",
+      "terrain_bias_id": "balanced",
+      "preferred_biome": "temperate_mixed_forest",
+      "constraints": {
+        "max_slope_deg": 28.0,
+        "min_moisture": 0.30,
+        "min_elevation_m": 80.0,
+        "max_elevation_m": 2200.0
+      }
+    },
+    {
+      "scenario_id": "harsh_alpine_basin",
+      "name": "Harsh Alpine Basin",
+      "description": "Severe winters, short growing season, steep mountain slopes, and high mineral outcrops.",
+      "world_seed": 20270103,
+      "world_size_m": 1500000,
+      "climate_id": "harsh",
+      "terrain_bias_id": "mountain",
+      "preferred_biome": "alpine_tundra",
+      "constraints": {
+        "max_slope_deg": 40.0,
+        "min_moisture": 0.20,
+        "min_elevation_m": 450.0,
+        "max_elevation_m": 4200.0
+      }
+    },
+    {
+      "scenario_id": "arid_steppe_corridor",
+      "name": "Arid Steppe Corridor",
+      "description": "Low precipitation, wide flat plains, and scarce surface water requiring careful siting.",
+      "world_seed": 20270104,
+      "world_size_m": 1500000,
+      "climate_id": "harsh",
+      "terrain_bias_id": "valley",
+      "preferred_biome": "temperate_grassland",
+      "constraints": {
+        "max_slope_deg": 15.0,
+        "min_moisture": 0.12,
+        "min_elevation_m": 20.0,
+        "max_elevation_m": 1400.0
+      }
+    },
+    {
+      "scenario_id": "legacy_v1_temperate",
+      "name": "Legacy V1 Temperate Square",
+      "description": "Compact 1000 km legacy-domain natural baseline matching balanced temperate conditions.",
+      "world_seed": 20261227,
+      "world_size_m": 1000000,
+      "climate_id": "temperate",
+      "terrain_bias_id": "balanced",
+      "preferred_biome": "temperate_mixed_forest",
+      "constraints": {
+        "max_slope_deg": 25.0,
+        "min_moisture": 0.25,
+        "min_elevation_m": 0.0,
+        "max_elevation_m": 2500.0
+      }
+    }
+  ]
+}
