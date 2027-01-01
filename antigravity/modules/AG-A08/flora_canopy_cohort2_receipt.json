@@ -1,0 +1,4616 @@
+{
+  "blender_version": "4.3.2",
+  "blocked": {
+    "PLT-000036": "Original material/UV range",
+    "PLT-000039": "Original material/UV range",
+    "PLT-000119": "Bounds guard",
+    "PLT-000154": "Original material/UV range",
+    "PLT-000156": "Original material/UV range",
+    "PLT-000157": "Original material/UV range",
+    "PLT-000166": "Original material/UV range"
+  },
+  "future_only": true,
+  "future_r2_triangles": 5131,
+  "live_promotions": 0,
+  "packs": [
+    {
+      "future_bytes": 2423676,
+      "future_sha256": "4a5d467c03d1bd9424d8efd4d71e5c572283cd8eb757990c02e6a8ec9fe7839c",
+      "logical_binary_prefix_bytes": 2357520,
+      "native_clips": [],
+      "original_meshes": 60,
+      "original_nodes": 60,
+      "original_skin_joint_bindings": 0,
+      "original_skins": 0,
+      "output_filename": "Botanical_Herbs_Flora_006.glb",
+      "roles": [
+        {
+          "binding": {
+            "autumn_palette": "gold",
+            "can_fell": true,
+            "form": "willow",
+            "kind": "tree",
+            "name": "Willow bark",
+            "pack": "Botanical_Herbs_Flora_006.glb",
+            "phenology": "temperate_deciduous",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "PLT-000055",
+          "mobile_bounds": [
+            [
+              -5.609594821929932,
+              0.0,
+              -6.084095001220703
+            ],
+            [
+              5.843226909637451,
+              10.447515487670898,
+              5.253951549530029
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.0035000001080334187,
+                  0.7534999847412109
+                ],
+                [
+                  0.24650000035762787,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 2,
+              "uv_range": [
+                [
+                  0.37674999237060547,
+                  0.0034999847412109375
+                ],
+                [
+                  0.49825000762939453,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -5.609594821929932,
+              0.0,
+              -6.084095001220703
+            ],
+            [
+              5.843226909637451,
+              10.447515487670898,
+              5.253951549530029
+            ]
+          ],
+          "original_r1_triangles": 280,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 337
+          },
+          "r2_triangles": 199,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.0035000001080334187,
+                  0.7534999847412109
+                ],
+                [
+                  0.24650000035762787,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 2,
+              "uv_range": [
+                [
+                  0.37674999237060547,
+                  0.0034999847412109375
+                ],
+                [
+                  0.49825000762939453,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000055_R2_mobile_v1"
+        }
+      ],
+      "source_path": "assets/runtime/flora/Botanical_Herbs_Flora_006.glb",
+      "source_pins": {
+        "bytes": 2409984,
+        "git_blob": "e2af4238cd5c93e0232b427b82b72a184723c338",
+        "sha256": "243a2ed9dbc5ea29feb5ab55ae76d7eb38f051c49d8a2f0bf71d6f5eeee5a8e3"
+      }
+    },
+    {
+      "future_bytes": 2756744,
+      "future_sha256": "3b109630080a9d030529b3ec5670cdbdc5cf5cd220afc816e3614a9dd1d7e843",
+      "logical_binary_prefix_bytes": 2646000,
+      "native_clips": [],
+      "original_meshes": 60,
+      "original_nodes": 60,
+      "original_skin_joint_bindings": 0,
+      "original_skins": 0,
+      "output_filename": "Fiber_Woodland_Flora_015.glb",
+      "roles": [
+        {
+          "binding": {
+            "autumn_palette": "gold",
+            "can_fell": true,
+            "form": "birch",
+            "kind": "tree",
+            "name": "Birch",
+            "pack": "Fiber_Woodland_Flora_015.glb",
+            "phenology": "temperate_deciduous",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.015466415323317051,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            0.9963710551480124,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.030932830646634102,
+          "id": "PLT-000147",
+          "mobile_bounds": [
+            [
+              -2.97489070892334,
+              0.03193656727671623,
+              -3.423676013946533
+            ],
+            [
+              2.782398223876953,
+              8.524922370910645,
+              2.294295072555542
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.5034999847412109,
+                  0.5034999847412109
+                ],
+                [
+                  0.7465000152587891,
+                  0.7465000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 2,
+              "uv_range": [
+                [
+                  0.37674999237060547,
+                  0.0034999847412109375
+                ],
+                [
+                  0.49825000762939453,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -2.97489070892334,
+              0.0010037366300821304,
+              -3.423676013946533
+            ],
+            [
+              2.782398223876953,
+              8.524922370910645,
+              2.294295072555542
+            ]
+          ],
+          "original_r1_triangles": 152,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 113,
+            "vertices": 177
+          },
+          "r2_triangles": 113,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.5034999847412109,
+                  0.5034999847412109
+                ],
+                [
+                  0.7465000152587891,
+                  0.7465000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 2,
+              "uv_range": [
+                [
+                  0.37674999237060547,
+                  0.0034999847412109375
+                ],
+                [
+                  0.49825000762939453,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000147_R2_mobile_v1"
+        },
+        {
+          "binding": {
+            "autumn_palette": "red",
+            "can_fell": true,
+            "form": "maple",
+            "kind": "tree",
+            "name": "Maple",
+            "pack": "Fiber_Woodland_Flora_015.glb",
+            "phenology": "temperate_deciduous",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.009079501498490572,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            0.997926220527615,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.018159002996981144,
+          "id": "PLT-000149",
+          "mobile_bounds": [
+            [
+              -5.005773544311523,
+              0.016825763508677483,
+              -6.326953411102295
+            ],
+            [
+              6.272978782653809,
+              8.755144119262695,
+              4.930234432220459
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 2,
+              "uv_range": [
+                [
+                  0.5017499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.6232500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -5.005773544311523,
+              -0.0013332394883036613,
+              -6.326953411102295
+            ],
+            [
+              6.272978782653809,
+              8.755144119262695,
+              4.930234432220459
+            ]
+          ],
+          "original_r1_triangles": 196,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 146,
+            "vertices": 224
+          },
+          "r2_triangles": 146,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 2,
+              "uv_range": [
+                [
+                  0.5017499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.6232500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000149_R2_mobile_v1"
+        },
+        {
+          "binding": {
+            "autumn_palette": "gold",
+            "can_fell": true,
+            "form": "ash",
+            "kind": "tree",
+            "name": "Ash",
+            "pack": "Fiber_Woodland_Flora_015.glb",
+            "phenology": "temperate_deciduous",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.033345937728881836
+          ],
+          "extent_ratios": [
+            1.0,
+            1.0,
+            0.9930654005567492
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "PLT-000150",
+          "mobile_bounds": [
+            [
+              -4.284379005432129,
+              0.003418251406401396,
+              -4.681418418884277
+            ],
+            [
+              4.093416690826416,
+              9.765974044799805,
+              4.86915397644043
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 2,
+              "uv_range": [
+                [
+                  0.6267499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.7482500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -4.284379005432129,
+              0.003418251406401396,
+              -4.748110294342041
+            ],
+            [
+              4.093416690826416,
+              9.765974044799805,
+              4.86915397644043
+            ]
+          ],
+          "original_r1_triangles": 196,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 146,
+            "vertices": 223
+          },
+          "r2_triangles": 146,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 2,
+              "uv_range": [
+                [
+                  0.6267499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.7482500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000150_R2_mobile_v1"
+        },
+        {
+          "binding": {
+            "autumn_palette": "gold",
+            "can_fell": true,
+            "form": "elm",
+            "kind": "tree",
+            "name": "Elm",
+            "pack": "Fiber_Woodland_Flora_015.glb",
+            "phenology": "temperate_deciduous",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.005278517957776785,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            0.9989580620507398,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.01055703591555357,
+          "id": "PLT-000151",
+          "mobile_bounds": [
+            [
+              -6.535501480102539,
+              0.012808266095817089,
+              -5.569188594818115
+            ],
+            [
+              4.611791610717773,
+              10.134366989135742,
+              6.60871696472168
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000748634338
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 2,
+              "uv_range": [
+                [
+                  0.7517499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.8732500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -6.535501480102539,
+              0.0022512301802635193,
+              -5.569188594818115
+            ],
+            [
+              4.611791610717773,
+              10.134366989135742,
+              6.60871696472168
+            ]
+          ],
+          "original_r1_triangles": 196,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 146,
+            "vertices": 213
+          },
+          "r2_triangles": 146,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 2,
+              "uv_range": [
+                [
+                  0.7517499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.8732500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000151_R2_mobile_v1"
+        },
+        {
+          "binding": {
+            "can_fell": true,
+            "form": "scots_pine",
+            "kind": "tree",
+            "name": "Pine",
+            "pack": "Fiber_Woodland_Flora_015.glb",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.005764389876276255,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            0.9989281894883009,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.01152877975255251,
+          "id": "PLT-000155",
+          "mobile_bounds": [
+            [
+              -4.143815994262695,
+              0.013354131951928139,
+              -3.76400089263916
+            ],
+            [
+              3.1937904357910156,
+              10.758185386657715,
+              3.2648813724517822
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.7534999847412109,
+                  0.5034999847412109
+                ],
+                [
+                  0.9965000152587891,
+                  0.7465000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 2,
+              "uv_range": [
+                [
+                  0.0017500000540167093,
+                  0.25349998474121094
+                ],
+                [
+                  0.12325000017881393,
+                  0.49650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -4.143815994262695,
+              0.0018253521993756294,
+              -3.76400089263916
+            ],
+            [
+              3.1937904357910156,
+              10.758185386657715,
+              3.2648813724517822
+            ]
+          ],
+          "original_r1_triangles": 196,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 146,
+            "vertices": 235
+          },
+          "r2_triangles": 146,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.7534999847412109,
+                  0.5034999847412109
+                ],
+                [
+                  0.9965000152587891,
+                  0.7465000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 2,
+              "uv_range": [
+                [
+                  0.0017500000540167093,
+                  0.25349998474121094
+                ],
+                [
+                  0.12325000017881393,
+                  0.49650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000155_R2_mobile_v1"
+        }
+      ],
+      "source_path": "assets/runtime/flora/Fiber_Woodland_Flora_015.glb",
+      "source_pins": {
+        "bytes": 2709620,
+        "git_blob": "514464e63679af7cb0611b5241fea32add0d64fc",
+        "sha256": "351f229eb37ec79cc60f91327994bfd423e6ce3ec8893a5b1cc86c5547314ea6"
+      }
+    },
+    {
+      "future_bytes": 2786968,
+      "future_sha256": "19e091f1783c8f5bd75ff8d61725dedc6bd69ab843e1e06a13201d0f781e7527",
+      "logical_binary_prefix_bytes": 2680832,
+      "native_clips": [],
+      "original_meshes": 60,
+      "original_nodes": 60,
+      "original_skin_joint_bindings": 0,
+      "original_skins": 0,
+      "output_filename": "Forest_Coastal_Ornamental_Flora_019.glb",
+      "roles": [
+        {
+          "binding": {
+            "can_fell": true,
+            "form": "red_mangrove",
+            "kind": "tree",
+            "name": "Mangrove red",
+            "pack": "Forest_Coastal_Ornamental_Flora_019.glb",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.002539820969104767,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            0.9994950752009554,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.005079641938209534,
+          "id": "PLT-000195",
+          "mobile_bounds": [
+            [
+              -7.153874397277832,
+              -0.03501380980014801,
+              -6.222792625427246
+            ],
+            [
+              6.4871931076049805,
+              10.020101547241211,
+              5.758846282958984
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.5034999847412109,
+                  0.0034999847412109375
+                ],
+                [
+                  0.7465000152587891,
+                  0.24650001525878906
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.25174999237060547,
+                  0.0034999847412109375
+                ],
+                [
+                  0.37325000762939453,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -7.153874397277832,
+              -0.040093451738357544,
+              -6.222792625427246
+            ],
+            [
+              6.4871931076049805,
+              10.020101547241211,
+              5.758846282958984
+            ]
+          ],
+          "original_r1_triangles": 244,
+          "original_r2_triangles": 184,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 181,
+            "vertices": 277
+          },
+          "r2_triangles": 181,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.5034999847412109,
+                  0.0034999847412109375
+                ],
+                [
+                  0.7465000152587891,
+                  0.24650001525878906
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.25174999237060547,
+                  0.0034999847412109375
+                ],
+                [
+                  0.37325000762939453,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000195_R2_mobile_v1"
+        },
+        {
+          "binding": {
+            "can_fell": true,
+            "form": "black_mangrove",
+            "kind": "tree",
+            "name": "Mangrove black",
+            "pack": "Forest_Coastal_Ornamental_Flora_019.glb",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.0005644438788294792,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            0.9998745700829482,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0011288877576589584,
+          "id": "PLT-000196",
+          "mobile_bounds": [
+            [
+              -6.344661712646484,
+              -0.013236015103757381,
+              -6.021785259246826
+            ],
+            [
+              5.398530960083008,
+              8.985782623291016,
+              5.1631879806518555
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.7534999847412109,
+                  0.003499984508380294
+                ],
+                [
+                  0.9965000152587891,
+                  0.24650001525878906
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.37674999237060547,
+                  0.0034999847412109375
+                ],
+                [
+                  0.49825000762939453,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -6.344661712646484,
+              -0.01436490286141634,
+              -6.021785259246826
+            ],
+            [
+              5.398530960083008,
+              8.985782623291016,
+              5.1631879806518555
+            ]
+          ],
+          "original_r1_triangles": 224,
+          "original_r2_triangles": 200,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 167,
+            "vertices": 287
+          },
+          "r2_triangles": 167,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.7534999847412109,
+                  0.0034999847412109375
+                ],
+                [
+                  0.9965000152587891,
+                  0.24650001525878906
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.37674999237060547,
+                  0.0034999847412109375
+                ],
+                [
+                  0.49825000762939453,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000196_R2_mobile_v1"
+        },
+        {
+          "binding": {
+            "autumn_palette": "copper",
+            "can_fell": true,
+            "form": "sycamore",
+            "kind": "tree",
+            "name": "Sycamore",
+            "pack": "Forest_Coastal_Ornamental_Flora_019.glb",
+            "phenology": "temperate_deciduous",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.014630911406129599,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            0.9986670495374922,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.029261822812259197,
+          "id": "PLT-000199",
+          "mobile_bounds": [
+            [
+              -10.164978981018066,
+              0.0072855157777667046,
+              -11.642924308776855
+            ],
+            [
+              10.92505931854248,
+              21.930694580078125,
+              11.82973861694336
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.5034999847412109,
+                  0.25349998474121094
+                ],
+                [
+                  0.7465000152587891,
+                  0.49650001525878906
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.7517499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.8732500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -10.164978981018066,
+              -0.021976307034492493,
+              -11.642924308776855
+            ],
+            [
+              10.92505931854248,
+              21.930694580078125,
+              11.82973861694336
+            ]
+          ],
+          "original_r1_triangles": 236,
+          "original_r2_triangles": 184,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 176,
+            "vertices": 274
+          },
+          "r2_triangles": 176,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.5034999847412109,
+                  0.25349998474121094
+                ],
+                [
+                  0.7465000152587891,
+                  0.49650001525878906
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.7517499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.8732500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000199_R2_mobile_v1"
+        }
+      ],
+      "source_path": "assets/runtime/flora/Forest_Coastal_Ornamental_Flora_019.glb",
+      "source_pins": {
+        "bytes": 2751812,
+        "git_blob": "1760314ac6e71e104824e0525f569b44c1b45952",
+        "sha256": "1f52afd7f610e22281ef8f9b785922db7b2f20c8ed7f3b34748292c7b04e7539"
+      }
+    },
+    {
+      "future_bytes": 2797688,
+      "future_sha256": "f36426852229d9597b8edcc63203df6930e1cd987f06e64273ea3484dc8cae52",
+      "logical_binary_prefix_bytes": 2648684,
+      "native_clips": [],
+      "original_meshes": 60,
+      "original_nodes": 60,
+      "original_skin_joint_bindings": 0,
+      "original_skins": 0,
+      "output_filename": "Mediterranean_Tropical_Flora_013.glb",
+      "roles": [
+        {
+          "binding": {
+            "can_fell": true,
+            "form": "olive",
+            "kind": "tree",
+            "name": "Olive tree",
+            "pack": "Mediterranean_Tropical_Flora_013.glb",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.06688872165977955,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            0.9714181813626864,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.1337774433195591,
+          "id": "PLT-000122",
+          "mobile_bounds": [
+            [
+              -2.7215213775634766,
+              0.08884668350219727,
+              -3.055368661880493
+            ],
+            [
+              3.479543924331665,
+              4.63557767868042,
+              3.534266471862793
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.0017500000540167093,
+                  0.0034999847412109375
+                ],
+                [
+                  0.12325000017881393,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -2.7215213775634766,
+              -0.04493075981736183,
+              -3.055368661880493
+            ],
+            [
+              3.479543924331665,
+              4.63557767868042,
+              3.534266471862793
+            ]
+          ],
+          "original_r1_triangles": 212,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 158,
+            "vertices": 240
+          },
+          "r2_triangles": 158,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.0017500000540167093,
+                  0.0034999847412109375
+                ],
+                [
+                  0.12325000017881393,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000122_R2_mobile_v1"
+        },
+        {
+          "binding": {
+            "can_fell": true,
+            "form": "date_palm",
+            "kind": "palm",
+            "name": "Date palm",
+            "pack": "Mediterranean_Tropical_Flora_013.glb",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            1.5698838979005814e-05,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            0.9999949801210979,
+            1.0
+          ],
+          "ground_contact_drift_m": 3.139767795801163e-05,
+          "id": "PLT-000123",
+          "mobile_bounds": [
+            [
+              -1.8314851522445679,
+              0.00832438189536333,
+              -2.1827750205993652
+            ],
+            [
+              2.0183863639831543,
+              6.262961387634277,
+              2.2750134468078613
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.5034999847412109
+                ],
+                [
+                  0.9965000152587891,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.12675000727176666,
+                  0.0034999847412109375
+                ],
+                [
+                  0.24824999272823334,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -1.8314851522445679,
+              0.00829298421740532,
+              -2.1827750205993652
+            ],
+            [
+              2.0183863639831543,
+              6.262961387634277,
+              2.2750134468078613
+            ]
+          ],
+          "original_r1_triangles": 184,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 137,
+            "vertices": 260
+          },
+          "r2_triangles": 137,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.5034999847412109
+                ],
+                [
+                  0.9965000152587891,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.12675000727176666,
+                  0.0034999847412109375
+                ],
+                [
+                  0.24824999272823334,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000123_R2_mobile_v1"
+        },
+        {
+          "binding": {
+            "can_fell": true,
+            "form": "orange",
+            "kind": "tree",
+            "name": "Orange",
+            "pack": "Mediterranean_Tropical_Flora_013.glb",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.006108820671215653,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            0.996999966195116,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.012217641342431307,
+          "id": "PLT-000125",
+          "mobile_bounds": [
+            [
+              -2.7693963050842285,
+              0.009799081832170486,
+              -3.005648612976074
+            ],
+            [
+              2.99606990814209,
+              4.070082664489746,
+              2.7013442516326904
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.37674999237060547,
+                  0.0034999847412109375
+                ],
+                [
+                  0.49825000762939453,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -2.7693963050842285,
+              -0.0024185595102608204,
+              -3.005648612976074
+            ],
+            [
+              2.99606990814209,
+              4.070082664489746,
+              2.7013442516326904
+            ]
+          ],
+          "original_r1_triangles": 270,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 289
+          },
+          "r2_triangles": 199,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.37674999237060547,
+                  0.0034999847412109375
+                ],
+                [
+                  0.49825000762939453,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000125_R2_mobile_v1"
+        },
+        {
+          "binding": {
+            "can_fell": true,
+            "form": "lemon",
+            "kind": "tree",
+            "name": "Lemon",
+            "pack": "Mediterranean_Tropical_Flora_013.glb",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.0039209413807839155,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            0.9976745340000337,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.007841882761567831,
+          "id": "PLT-000126",
+          "mobile_bounds": [
+            [
+              -3.32505464553833,
+              0.004453686997294426,
+              -2.6997904777526855
+            ],
+            [
+              2.589081287384033,
+              3.368788719177246,
+              3.3160431385040283
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.5017499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.6232500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -3.32505464553833,
+              -0.003388195764273405,
+              -2.6997904777526855
+            ],
+            [
+              2.589081287384033,
+              3.368788719177246,
+              3.3160431385040283
+            ]
+          ],
+          "original_r1_triangles": 270,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 289
+          },
+          "r2_triangles": 199,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.5017499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.6232500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000126_R2_mobile_v1"
+        },
+        {
+          "binding": {
+            "can_fell": true,
+            "form": "lime",
+            "kind": "tree",
+            "name": "Lime",
+            "pack": "Mediterranean_Tropical_Flora_013.glb",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "PLT-000127",
+          "mobile_bounds": [
+            [
+              -2.213191270828247,
+              -0.0022493302822113037,
+              -2.2077629566192627
+            ],
+            [
+              1.7207915782928467,
+              2.9168591499328613,
+              2.1204512119293213
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.6267499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.7482500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -2.213191270828247,
+              -0.0022493302822113037,
+              -2.2077629566192627
+            ],
+            [
+              1.7207915782928467,
+              2.9168591499328613,
+              2.1204512119293213
+            ]
+          ],
+          "original_r1_triangles": 200,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 149,
+            "vertices": 223
+          },
+          "r2_triangles": 149,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.6267499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.7482500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000127_R2_mobile_v1"
+        },
+        {
+          "binding": {
+            "can_fell": true,
+            "form": "pomegranate",
+            "kind": "tree",
+            "name": "Pomegranate",
+            "pack": "Mediterranean_Tropical_Flora_013.glb",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "PLT-000129",
+          "mobile_bounds": [
+            [
+              -2.4410207271575928,
+              -0.0021393627393990755,
+              -1.8010636568069458
+            ],
+            [
+              2.808190107345581,
+              3.45710825920105,
+              2.722574472427368
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.8767499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.9982500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -2.4410207271575928,
+              -0.0021393627393990755,
+              -1.8010636568069458
+            ],
+            [
+              2.808190107345581,
+              3.45710825920105,
+              2.722574472427368
+            ]
+          ],
+          "original_r1_triangles": 264,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 197,
+            "vertices": 299
+          },
+          "r2_triangles": 197,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.8767499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.9982500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000129_R2_mobile_v1"
+        },
+        {
+          "binding": {
+            "can_fell": true,
+            "form": "orchard_mango",
+            "kind": "tree",
+            "name": "Mango",
+            "pack": "Mediterranean_Tropical_Flora_013.glb",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.004246418597176671,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            0.9983503529508553,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.008492837194353342,
+          "id": "PLT-000130",
+          "mobile_bounds": [
+            [
+              -3.925342321395874,
+              0.004778805188834667,
+              -3.8111705780029297
+            ],
+            [
+              3.389099359512329,
+              5.144561290740967,
+              3.942486524581909
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.0017500000540167093,
+                  0.25349998474121094
+                ],
+                [
+                  0.12325000017881393,
+                  0.49650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -3.925342321395874,
+              -0.003714032005518675,
+              -3.8111705780029297
+            ],
+            [
+              3.389099359512329,
+              5.144561290740967,
+              3.942486524581909
+            ]
+          ],
+          "original_r1_triangles": 274,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 305
+          },
+          "r2_triangles": 199,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.0017500000540167093,
+                  0.25349998474121094
+                ],
+                [
+                  0.12325000017881393,
+                  0.49650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000130_R2_mobile_v1"
+        }
+      ],
+      "source_path": "assets/runtime/flora/Mediterranean_Tropical_Flora_013.glb",
+      "source_pins": {
+        "bytes": 2717188,
+        "git_blob": "7fae538fd94c76494419246902df3550a8b91571",
+        "sha256": "8b0837b7f31ea4f041008660bd2c5ca5e02ecfc2647a791589ab6b0c85eb1018"
+      }
+    },
+    {
+      "future_bytes": 2589268,
+      "future_sha256": "588338bfa807571a6e6667eebeb38fbc23b972ca6f13cc3621dc43b6c660f96e",
+      "logical_binary_prefix_bytes": 2479836,
+      "native_clips": [],
+      "original_meshes": 60,
+      "original_nodes": 60,
+      "original_skin_joint_bindings": 0,
+      "original_skins": 0,
+      "output_filename": "Nut_Trees_Flora_004.glb",
+      "roles": [
+        {
+          "binding": {
+            "can_fell": true,
+            "form": "palm",
+            "kind": "palm",
+            "name": "Coconut",
+            "pack": "Nut_Trees_Flora_004.glb",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.00019830622477456927,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            0.9999694344154281,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.00039661244954913855,
+          "id": "PLT-000035",
+          "mobile_bounds": [
+            [
+              -2.809129238128662,
+              -0.0008875922067090869,
+              -3.37912917137146
+            ],
+            [
+              3.7091293334960938,
+              12.97450065612793,
+              3.139129400253296
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.7534999251365662,
+                  0.0034999847412109375
+                ],
+                [
+                  0.9965000152587891,
+                  0.49650001525878906
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.8767499923706055,
+                  0.5034999847412109
+                ],
+                [
+                  0.9982500076293945,
+                  0.7465000152587891
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -2.809129238128662,
+              -0.0012842046562582254,
+              -3.37912917137146
+            ],
+            [
+              3.7091293334960938,
+              12.97450065612793,
+              3.139129400253296
+            ]
+          ],
+          "original_r1_triangles": 152,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 113,
+            "vertices": 202
+          },
+          "r2_triangles": 113,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.7534999847412109,
+                  0.0034999847412109375
+                ],
+                [
+                  0.9965000152587891,
+                  0.49650001525878906
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.8767499923706055,
+                  0.5034999847412109
+                ],
+                [
+                  0.9982500076293945,
+                  0.7465000152587891
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000035_R2_mobile_v1"
+        },
+        {
+          "binding": {
+            "can_fell": true,
+            "form": "tree_cashew",
+            "kind": "tree",
+            "name": "Cashew nut",
+            "pack": "Nut_Trees_Flora_004.glb",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.005222391569986939,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            0.9988825134020549,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.010444783139973879,
+          "id": "PLT-000037",
+          "mobile_bounds": [
+            [
+              -6.681980133056641,
+              0.005318561568856239,
+              -7.2385334968566895
+            ],
+            [
+              6.840865135192871,
+              9.341547966003418,
+              5.673724174499512
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.0034999847412109375
+                ],
+                [
+                  0.4964999854564667,
+                  0.24650001525878906
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.6267499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.7482500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -6.681980133056641,
+              -0.0051262215711176395,
+              -7.2385334968566895
+            ],
+            [
+              6.840865135192871,
+              9.341547966003418,
+              5.673724174499512
+            ]
+          ],
+          "original_r1_triangles": 184,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 137,
+            "vertices": 249
+          },
+          "r2_triangles": 137,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.0034999847412109375
+                ],
+                [
+                  0.4964999854564667,
+                  0.24650001525878906
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.6267499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.7482500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000037_R2_mobile_v1"
+        },
+        {
+          "binding": {
+            "can_fell": true,
+            "form": "tree_macadamia",
+            "kind": "tree",
+            "name": "Macadamia nut",
+            "pack": "Nut_Trees_Flora_004.glb",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.0072246992494910955,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            0.9986954252471075,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.014449398498982191,
+          "id": "PLT-000038",
+          "mobile_bounds": [
+            [
+              -5.7020134925842285,
+              0.007017094641923904,
+              -5.662988185882568
+            ],
+            [
+              5.272127151489258,
+              11.068512916564941,
+              6.0406389236450195
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.5034999847412109,
+                  0.0034999847412109375
+                ],
+                [
+                  0.7465000152587891,
+                  0.24650001525878906
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.7517499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.8732500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -5.7020134925842285,
+              -0.007432303857058287,
+              -5.662988185882568
+            ],
+            [
+              5.272127151489258,
+              11.068512916564941,
+              6.0406389236450195
+            ]
+          ],
+          "original_r1_triangles": 176,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 131,
+            "vertices": 233
+          },
+          "r2_triangles": 131,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.5034999847412109,
+                  0.0034999847412109375
+                ],
+                [
+                  0.7465000152587891,
+                  0.24650001525878906
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.7517499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.8732500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000038_R2_mobile_v1"
+        },
+        {
+          "binding": {
+            "can_fell": true,
+            "form": "tree_kola",
+            "kind": "tree",
+            "name": "Kola nut",
+            "pack": "Nut_Trees_Flora_004.glb",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "PLT-000040",
+          "mobile_bounds": [
+            [
+              -4.99921178817749,
+              -0.006811563856899738,
+              -5.720817565917969
+            ],
+            [
+              6.012077331542969,
+              12.686906814575195,
+              5.528454303741455
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.003499984508380294
+                ],
+                [
+                  0.4964999854564667,
+                  0.24650001525878906
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.0017500000540167093,
+                  0.25349998474121094
+                ],
+                [
+                  0.12325000017881393,
+                  0.49650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -4.99921178817749,
+              -0.006811563856899738,
+              -5.720817565917969
+            ],
+            [
+              6.012077331542969,
+              12.686906814575195,
+              5.528454303741455
+            ]
+          ],
+          "original_r1_triangles": 176,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 131,
+            "vertices": 237
+          },
+          "r2_triangles": 131,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.0034999847412109375
+                ],
+                [
+                  0.4964999854564667,
+                  0.24650001525878906
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.0017500000540167093,
+                  0.25349998474121094
+                ],
+                [
+                  0.12325000017881393,
+                  0.49650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000040_R2_mobile_v1"
+        }
+      ],
+      "source_path": "assets/runtime/flora/Nut_Trees_Flora_004.glb",
+      "source_pins": {
+        "bytes": 2549808,
+        "git_blob": "71589fbd00f334fa17d14009c36c505df6450b10",
+        "sha256": "dd57a1c9bc6977239bfc33930af63864269919438bd0e1ba9047e35d22586c9e"
+      }
+    },
+    {
+      "future_bytes": 2780032,
+      "future_sha256": "3efb68c5dee45c641deb339a72c9ac2b0e616089a422b8e5e9bf24a5df004085",
+      "logical_binary_prefix_bytes": 2654752,
+      "native_clips": [],
+      "original_meshes": 60,
+      "original_nodes": 60,
+      "original_skin_joint_bindings": 0,
+      "original_skins": 0,
+      "output_filename": "Orchard_And_Vegetable_Flora_012.glb",
+      "roles": [
+        {
+          "binding": {
+            "autumn_palette": "gold",
+            "can_fell": true,
+            "form": "orchard_apple",
+            "kind": "tree",
+            "name": "Apple tree",
+            "pack": "Orchard_And_Vegetable_Flora_012.glb",
+            "phenology": "temperate_deciduous",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.002601649903226644,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            0.9986699982870195,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.005203299806453288,
+          "id": "PLT-000116",
+          "mobile_bounds": [
+            [
+              -3.3489115238189697,
+              0.0014845108380541205,
+              -2.7364249229431152
+            ],
+            [
+              3.0720019340515137,
+              3.908531665802002,
+              3.563405752182007
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.5017499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.6232500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -3.3489115238189697,
+              -0.003718788968399167,
+              -2.7364249229431152
+            ],
+            [
+              3.0720019340515137,
+              3.908531665802002,
+              3.563405752182007
+            ]
+          ],
+          "original_r1_triangles": 206,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 153,
+            "vertices": 223
+          },
+          "r2_triangles": 153,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.5017499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.6232500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000116_R2_mobile_v1"
+        },
+        {
+          "binding": {
+            "autumn_palette": "gold",
+            "can_fell": true,
+            "form": "orchard_pear",
+            "kind": "tree",
+            "name": "Pear tree",
+            "pack": "Orchard_And_Vegetable_Flora_012.glb",
+            "phenology": "temperate_deciduous",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.0010379146551713347,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            0.9995678191156195,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0020758293103426695,
+          "id": "PLT-000117",
+          "mobile_bounds": [
+            [
+              -2.488910436630249,
+              -0.0011872395407408476,
+              -1.9253675937652588
+            ],
+            [
+              2.2259151935577393,
+              4.799886226654053,
+              2.4604713916778564
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.6267499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.7482500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -2.488910436630249,
+              -0.003263068851083517,
+              -1.9253675937652588
+            ],
+            [
+              2.2259151935577393,
+              4.799886226654053,
+              2.4604713916778564
+            ]
+          ],
+          "original_r1_triangles": 274,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 308
+          },
+          "r2_triangles": 199,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.6267499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.7482500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000117_R2_mobile_v1"
+        },
+        {
+          "binding": {
+            "autumn_palette": "gold",
+            "can_fell": true,
+            "form": "peach",
+            "kind": "tree",
+            "name": "Peach",
+            "pack": "Orchard_And_Vegetable_Flora_012.glb",
+            "phenology": "temperate_deciduous",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.0020990248303860426,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            0.9988858491809011,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.004198049660772085,
+          "id": "PLT-000118",
+          "mobile_bounds": [
+            [
+              -2.6208224296569824,
+              0.0003050088416785002,
+              -3.381866216659546
+            ],
+            [
+              3.7109410762786865,
+              3.7640435695648193,
+              3.1969246864318848
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.7517499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.8732500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -2.6208224296569824,
+              -0.003893040819093585,
+              -3.381866216659546
+            ],
+            [
+              3.7109410762786865,
+              3.7640435695648193,
+              3.1969246864318848
+            ]
+          ],
+          "original_r1_triangles": 206,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 153,
+            "vertices": 223
+          },
+          "r2_triangles": 153,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.7517499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.8732500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000118_R2_mobile_v1"
+        },
+        {
+          "binding": {
+            "autumn_palette": "gold",
+            "can_fell": true,
+            "form": "apricot",
+            "kind": "tree",
+            "name": "Apricot",
+            "pack": "Orchard_And_Vegetable_Flora_012.glb",
+            "phenology": "temperate_deciduous",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.026396613800898194,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            0.9882370846369247,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.05279322760179639,
+          "id": "PLT-000120",
+          "mobile_bounds": [
+            [
+              -3.2331724166870117,
+              0.048585887998342514,
+              -3.0934689044952393
+            ],
+            [
+              3.355005979537964,
+              4.48390007019043,
+              3.153460741043091
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.0017500000540167093,
+                  0.25349998474121094
+                ],
+                [
+                  0.12325000017881393,
+                  0.49650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -3.2331724166870117,
+              -0.004207339603453875,
+              -3.0934689044952393
+            ],
+            [
+              3.355005979537964,
+              4.48390007019043,
+              3.153460741043091
+            ]
+          ],
+          "original_r1_triangles": 270,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 287
+          },
+          "r2_triangles": 199,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.0017500000540167093,
+                  0.25349998474121094
+                ],
+                [
+                  0.12325000017881393,
+                  0.49650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000120_R2_mobile_v1"
+        },
+        {
+          "binding": {
+            "autumn_palette": "gold",
+            "can_fell": true,
+            "form": "cherry",
+            "kind": "tree",
+            "name": "Cherry",
+            "pack": "Orchard_And_Vegetable_Flora_012.glb",
+            "phenology": "temperate_deciduous",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.005078570684418082,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            0.9982053189277824,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.010157141368836164,
+          "id": "PLT-000121",
+          "mobile_bounds": [
+            [
+              -2.6046462059020996,
+              0.007943268865346909,
+              -3.006944417953491
+            ],
+            [
+              3.0218124389648438,
+              5.6573662757873535,
+              2.741140842437744
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999251365662
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000748634338
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.12675000727176666,
+                  0.25349998474121094
+                ],
+                [
+                  0.24824999272823334,
+                  0.49650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -2.6046462059020996,
+              -0.002213872503489256,
+              -3.006944417953491
+            ],
+            [
+              3.0218124389648438,
+              5.6573662757873535,
+              2.741140842437744
+            ]
+          ],
+          "original_r1_triangles": 274,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 199,
+            "vertices": 308
+          },
+          "r2_triangles": 199,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.12675000727176666,
+                  0.25349998474121094
+                ],
+                [
+                  0.24824999272823334,
+                  0.49650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000121_R2_mobile_v1"
+        }
+      ],
+      "source_path": "assets/runtime/flora/Orchard_And_Vegetable_Flora_012.glb",
+      "source_pins": {
+        "bytes": 2722784,
+        "git_blob": "7fd854053c5c665e4d50db2a75318520878cd122",
+        "sha256": "b5fa1368ec6c93ef30c4ab55b3de6225acbc0048c4eaaeb0fbd9d5278b9c3543"
+      }
+    },
+    {
+      "future_bytes": 2607784,
+      "future_sha256": "f9fecef2553845fd5853e82cea43a1b439ed5ec00deab25fe30f08034f486652",
+      "logical_binary_prefix_bytes": 2539632,
+      "native_clips": [],
+      "original_meshes": 60,
+      "original_nodes": 60,
+      "original_skin_joint_bindings": 0,
+      "original_skins": 0,
+      "output_filename": "Plantation_Fiber_Flora_014.glb",
+      "roles": [
+        {
+          "binding": {
+            "can_fell": true,
+            "form": "cacao_tree",
+            "kind": "tree",
+            "name": "Cacao tree",
+            "pack": "Plantation_Fiber_Flora_014.glb",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "PLT-000132",
+          "mobile_bounds": [
+            [
+              -1.9980709552764893,
+              -0.007985400035977364,
+              -2.1655781269073486
+            ],
+            [
+              2.757192850112915,
+              3.839818000793457,
+              2.7693417072296143
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.5034999847412109
+                ],
+                [
+                  0.9965000152587891,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.0017500000540167093,
+                  0.0034999847412109375
+                ],
+                [
+                  0.12325000017881393,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -1.9980709552764893,
+              -0.007985400035977364,
+              -2.1655781269073486
+            ],
+            [
+              2.757192850112915,
+              3.839818000793457,
+              2.7693417072296143
+            ]
+          ],
+          "original_r1_triangles": 298,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 198,
+            "vertices": 310
+          },
+          "r2_triangles": 198,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.5034999847412109
+                ],
+                [
+                  0.9965000152587891,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.0017500000540167093,
+                  0.0034999847412109375
+                ],
+                [
+                  0.12325000017881393,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000132_R2_mobile_v1"
+        }
+      ],
+      "source_path": "assets/runtime/flora/Plantation_Fiber_Flora_014.glb",
+      "source_pins": {
+        "bytes": 2594936,
+        "git_blob": "ca432c984691170f52b5bc2ca4b0a6ebb129878e",
+        "sha256": "3012019b2af67f1e2f9c7c4f8fcb3486238790e69a82f3f036ac7d11d230af0a"
+      }
+    },
+    {
+      "future_bytes": 3052596,
+      "future_sha256": "b83bd6a9f508049a2b641c3dc99bbc140d06bec5a7a76b6d4e8841c8ce0486be",
+      "logical_binary_prefix_bytes": 2928764,
+      "native_clips": [],
+      "original_meshes": 60,
+      "original_nodes": 60,
+      "original_skin_joint_bindings": 0,
+      "original_skins": 0,
+      "output_filename": "Timber_Palm_Flora_016.glb",
+      "roles": [
+        {
+          "binding": {
+            "can_fell": true,
+            "form": "cedar",
+            "kind": "tree",
+            "name": "Cedar",
+            "pack": "Timber_Palm_Flora_016.glb",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.006657497491687536,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            0.9987417067182826,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.013314994983375072,
+          "id": "PLT-000158",
+          "mobile_bounds": [
+            [
+              -4.84985876083374,
+              0.0163717158138752,
+              -3.6488330364227295
+            ],
+            [
+              6.080045223236084,
+              10.584846496582031,
+              4.410001754760742
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.7534999847412109,
+                  0.5034999847412109
+                ],
+                [
+                  0.9965000152587891,
+                  0.7465000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.12675000727176666,
+                  0.0034999847412109375
+                ],
+                [
+                  0.24824999272823334,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -4.84985876083374,
+              0.003056720830500126,
+              -3.6488330364227295
+            ],
+            [
+              6.080045223236084,
+              10.584846496582031,
+              4.410001754760742
+            ]
+          ],
+          "original_r1_triangles": 230,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 171,
+            "vertices": 263
+          },
+          "r2_triangles": 171,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.7534999847412109,
+                  0.5034999847412109
+                ],
+                [
+                  0.9965000152587891,
+                  0.7465000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.12675000727176666,
+                  0.0034999847412109375
+                ],
+                [
+                  0.24824999272823334,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000158_R2_mobile_v1"
+        },
+        {
+          "binding": {
+            "autumn_palette": "gold",
+            "can_fell": true,
+            "form": "larch",
+            "kind": "tree",
+            "name": "Larch",
+            "pack": "Timber_Palm_Flora_016.glb",
+            "phenology": "temperate_deciduous",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            -0.00835561752319336,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            0.9984849504071713,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "PLT-000159",
+          "mobile_bounds": [
+            [
+              -3.325448513031006,
+              0.003476116806268692,
+              -3.8372700214385986
+            ],
+            [
+              4.010098457336426,
+              11.016921997070312,
+              2.1853394508361816
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000748634338
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.25174999237060547,
+                  0.0034999847412109375
+                ],
+                [
+                  0.37325000762939453,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -3.325448513031006,
+              0.003476116806268692,
+              -3.8372700214385986
+            ],
+            [
+              4.010098457336426,
+              11.0336332321167,
+              2.1853394508361816
+            ]
+          ],
+          "original_r1_triangles": 230,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 171,
+            "vertices": 266
+          },
+          "r2_triangles": 171,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.25174999237060547,
+                  0.0034999847412109375
+                ],
+                [
+                  0.37325000762939453,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000159_R2_mobile_v1"
+        },
+        {
+          "binding": {
+            "can_fell": true,
+            "form": "teak",
+            "kind": "tree",
+            "name": "Teak",
+            "pack": "Timber_Palm_Flora_016.glb",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.01467799860984087,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            0.9965864798466952,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.02935599721968174,
+          "id": "PLT-000161",
+          "mobile_bounds": [
+            [
+              -4.619909763336182,
+              0.030366141349077225,
+              -5.148499488830566
+            ],
+            [
+              4.529184818267822,
+              8.600929260253906,
+              3.336925506591797
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.37674999237060547,
+                  0.0034999847412109375
+                ],
+                [
+                  0.49825000762939453,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -4.619909763336182,
+              0.001010144129395485,
+              -5.148499488830566
+            ],
+            [
+              4.529184818267822,
+              8.600929260253906,
+              3.336925506591797
+            ]
+          ],
+          "original_r1_triangles": 152,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 113,
+            "vertices": 168
+          },
+          "r2_triangles": 113,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.37674999237060547,
+                  0.0034999847412109375
+                ],
+                [
+                  0.49825000762939453,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000161_R2_mobile_v1"
+        },
+        {
+          "binding": {
+            "can_fell": true,
+            "form": "mahogany",
+            "kind": "tree",
+            "name": "Mahogany",
+            "pack": "Timber_Palm_Flora_016.glb",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.009224314242601395,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            0.9983183200931378,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.01844862848520279,
+          "id": "PLT-000162",
+          "mobile_bounds": [
+            [
+              -5.486547470092773,
+              0.016587266698479652,
+              -7.067051410675049
+            ],
+            [
+              7.009378910064697,
+              10.96849536895752,
+              5.409339427947998
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000748634338
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.5017499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.6232500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -5.486547470092773,
+              -0.001861361786723137,
+              -7.067051410675049
+            ],
+            [
+              7.009378910064697,
+              10.96849536895752,
+              5.409339427947998
+            ]
+          ],
+          "original_r1_triangles": 196,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 146,
+            "vertices": 226
+          },
+          "r2_triangles": 146,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.5017499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.6232500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000162_R2_mobile_v1"
+        },
+        {
+          "binding": {
+            "can_fell": true,
+            "form": "rubber",
+            "kind": "tree",
+            "name": "Rubber tree",
+            "pack": "Timber_Palm_Flora_016.glb",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            -0.018864154815673828,
+            0.010391367366537452,
+            0.0
+          ],
+          "extent_ratios": [
+            1.005919386015385,
+            0.9975971706970237,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.020782734733074903,
+          "id": "PLT-000165",
+          "mobile_bounds": [
+            [
+              -3.6129729747772217,
+              0.023654602468013763,
+              -3.403216600418091
+            ],
+            [
+              2.7984416484832764,
+              8.652148246765137,
+              4.008251190185547
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.5034999847412109,
+                  0.5034985542297363
+                ],
+                [
+                  0.7465000152587891,
+                  0.7465000748634338
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.7517499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.8732500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -3.575244665145874,
+              0.00287186773493886,
+              -3.403216600418091
+            ],
+            [
+              2.7984416484832764,
+              8.652148246765137,
+              4.008251190185547
+            ]
+          ],
+          "original_r1_triangles": 152,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 113,
+            "vertices": 174
+          },
+          "r2_triangles": 113,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.5034999847412109,
+                  0.5034999847412109
+                ],
+                [
+                  0.7465000152587891,
+                  0.7465000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.7517499923706055,
+                  0.0034999847412109375
+                ],
+                [
+                  0.8732500076293945,
+                  0.24650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000165_R2_mobile_v1"
+        },
+        {
+          "binding": {
+            "can_fell": true,
+            "form": "ebony",
+            "kind": "tree",
+            "name": "Ebony",
+            "pack": "Timber_Palm_Flora_016.glb",
+            "states": [
+              "seedling",
+              "harvested",
+              "dead"
+            ]
+          },
+          "center_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "extent_ratios": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ground_contact_drift_m": 0.0,
+          "id": "PLT-000169",
+          "mobile_bounds": [
+            [
+              -3.3944666385650635,
+              0.003785123582929373,
+              -3.0529770851135254
+            ],
+            [
+              3.8452634811401367,
+              9.66175651550293,
+              3.5087950229644775
+            ]
+          ],
+          "mobile_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.12675000727176666,
+                  0.25349998474121094
+                ],
+                [
+                  0.24824999272823334,
+                  0.49650001525878906
+                ]
+              ]
+            }
+          ],
+          "original_bounds": [
+            [
+              -3.3944666385650635,
+              0.003785123582929373,
+              -3.0529770851135254
+            ],
+            [
+              3.8452634811401367,
+              9.66175651550293,
+              3.5087950229644775
+            ]
+          ],
+          "original_r1_triangles": 196,
+          "original_r2_triangles": 6,
+          "quality": {
+            "bad_skin_vertices": 0,
+            "bad_uv_accessors": 0,
+            "degenerate": 0,
+            "triangles": 146,
+            "vertices": 225
+          },
+          "r2_triangles": 146,
+          "source_signature": [
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 0,
+              "uv_range": [
+                [
+                  0.2535000145435333,
+                  0.7534999847412109
+                ],
+                [
+                  0.4964999854564667,
+                  0.9965000152587891
+                ]
+              ]
+            },
+            {
+              "channels": [
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0"
+              ],
+              "material": 1,
+              "uv_range": [
+                [
+                  0.12675000727176666,
+                  0.25349998474121094
+                ],
+                [
+                  0.24824999272823334,
+                  0.49650001525878906
+                ]
+              ]
+            }
+          ],
+          "static_far_only": true,
+          "target": "PLT-000169_R2_mobile_v1"
+        }
+      ],
+      "source_path": "assets/runtime/flora/Timber_Palm_Flora_016.glb",
+      "source_pins": {
+        "bytes": 2994756,
+        "git_blob": "8616a6840ec0f5d85dd241c38f97f8c664aca5fe",
+        "sha256": "d778cb2340c02cd08469dc1da3d1d108c2c639d24fa8d9a2423b82c4081c5a7e"
+      }
+    }
+  ],
+  "proposal_sha256": "5ac256bc594bd17e64108c2dfa5d419f8276b6e0fa3c0a89c4dffd56013daff3",
+  "r1_triangles": 6966,
+  "schema": 1,
+  "source_manifest_sha256": "b6045c45d1a3a641785cb3ca01163219382f2f01cce471a97fb18d77d5a1dc7f",
+  "task_id": "AG-A08-CANOPY-COHORT2-VERIFIED",
+  "triangle_cap": 200,
+  "verified_count": 32
+}

@@ -35,11 +35,87 @@ func inspect_batch_slots(p:Node,expected:int,expected_batches:int,why:String)->v
 	ck(m.get("instances")==expected and m.get("batches")==expected_batches and int(m.get("cached_models",999))<=68,why+" metrics reconcile")
 	max_bind_delta=maxf(max_bind_delta,float(m.get("max_bind_delta",0.0)))
 
+# A partially departed herd used to retain its peak MultiMesh capacity
+# indefinitely. Exercise actual imported wolf R2, not substitute geometry.
+func verify_capacity(p:Node)->void:
+	var manager:=p.get_node("V1StaticFauna")
+	var tokens:Dictionary={}
+	var keys:Dictionary={}
+	for sector in 2:
+		for i in 64:
+			var id:="capacity_%d_%d"%[sector,i]
+			var pos:=Vector3(2+float(i%8)+float(sector)*256,1.0,2+floorf(i/8.0))
+			ck(p.show_entity({"id":id,"species_id":"FAU-000006","visual_detail":"far"},pos,float(i)*.01,"idle"),id+" actual imported R2")
+			tokens[id]=p.normal_visual_token(id)
+	await process_frame
+	inspect_batch_slots(p,128,2,"capacity peak")
+	ck(manager.metrics().instance_capacity==128 and manager.metrics().triangles==128*148,"two peak buffers")
+	var meshes:Dictionary={}
+	for node in manager.get_children():meshes[node.get_instance_id()]=node.multimesh
+	for sector in 2:
+		for i in range(2,64):
+			var id:="capacity_%d_%d"%[sector,i]
+			p.remove_entity(id);tokens.erase(id)
+		for i in 2:
+			var id:="capacity_%d_%d"%[sector,i]
+			var pos:=Vector3(4+float(i)+float(sector)*256,1.0,4)
+			ck(p.show_entity({"id":id,"species_id":"FAU-000006","visual_detail":"far"},pos,float(i)*.01,"idle"),id+" move before trim")
+	for row in p.inspection_candidates():keys[row.id]=row.transform
+	# Invoke the same bounded process callback once to verify the hard
+	# per-frame trim budget, then let the real process drain its remainder.
+	manager._process(0.0)
+	ck(manager.metrics().instance_capacity==68,"one allocation trim only (64+4)")
+	await process_frame
+	await process_frame
+	inspect_batch_slots(p,4,2,"capacity compacted")
+	ck(manager.metrics().instance_capacity==8 and manager.metrics().triangles==4*148,"128 -> 8 retained slots, same live R2s")
+	ck(not manager.is_processing(),"no stationary compaction traversal")
+	for node in manager.get_children():
+		ck(meshes.get(node.get_instance_id())==node.multimesh,"same MultiMesh and node after shrink")
+	for row in p.inspection_candidates():
+		var actual:Variant=manager.actor_transform(row.id)
+		ck(tokens.has(row.id) and p.normal_visual_token(row.id)==tokens[row.id] and actual is Transform3D and actual.is_equal_approx(keys[row.id]),"exact dense-slot transform and identity "+row.id)
+		if DisplayServer.get_name()!="headless":
+			var uploaded:Variant=manager.uploaded_actor_transform(row.id)
+			ck(uploaded is Transform3D and uploaded.is_equal_approx(keys[row.id]),"actual reuploaded slot "+row.id)
+	# One sector regrows and then fluctuates just above the quarter-full
+	# threshold. Headroom prevents repetitive shrink/grow allocations.
+	for i in range(2,11):
+		var id:="capacity_0_%d"%i
+		ck(p.show_entity({"id":id,"species_id":"FAU-000006","visual_detail":"far"},Vector3(5+float(i),1,5),0.0,"idle"),id+" regrow")
+	await process_frame
+	await process_frame
+	ck(manager.metrics().instance_capacity==20 and manager.metrics().instances==13,"16-slot regrowth plus other sector's 4")
+	for i in range(5,11):p.remove_entity("capacity_0_%d"%i)
+	await process_frame
+	await process_frame
+	ck(manager.metrics().instance_capacity==20 and manager.metrics().instances==7,"five occupants retain 16-slot headroom")
+	ck(p.show_entity({"id":"capacity_0_5","species_id":"FAU-000006","visual_detail":"far"},Vector3(5,1,5),0.0,"idle"),"regrow one")
+	await process_frame
+	await process_frame
+	ck(manager.metrics().instance_capacity==20 and manager.metrics().instances==8,"nearby oscillation does not allocate")
+	for row in p.inspection_candidates():
+		var actual:Variant=manager.actor_transform(row.id)
+		ck(actual is Transform3D and actual.is_equal_approx(row.transform),"exact regrown slot "+row.id)
+		if DisplayServer.get_name()!="headless":
+			var uploaded:Variant=manager.uploaded_actor_transform(row.id)
+			ck(uploaded is Transform3D and uploaded.is_equal_approx(row.transform),"actual uploaded regrown slot "+row.id)
+	p.clear_entities()
+	await process_frame
+	ck(manager.metrics().instance_capacity==0 and manager.metrics().instances==0 and not manager.is_processing(),"all buckets and pending trim work released")
+	print("V1_FAUNA_CAPACITY_QA peak_slots=128 remaining_actors=4 compacted_slots=8 unchanged_triangles=592")
+
 func _run()->void:
 	var doc:Variant=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/v1_geometry_overlay.json"))
 	if not doc is Dictionary:quit(1);return
 	var p:=Presenter.new()
 	root.add_child(p)
+	if "--capacity-only" in OS.get_cmdline_user_args():
+		await verify_capacity(p)
+		p.queue_free();await process_frame
+		print("V1_FAUNA_BATCH_QA checks=%d failures=%d capacity_only=1"%[checks,failures])
+		quit(1 if failures else 0)
+		return
 	var n:=0
 	for pack in doc.packs:
 		for spec in pack.models:
@@ -118,6 +194,7 @@ func _run()->void:
 	p.clear_entities()
 	inspect_batch_slots(p,0,0,"all actors gone")
 	ck(p.get_visual_counts().active==0,"no leaked actor state")
+	await verify_capacity(p)
 	p.queue_free();await process_frame
 	print("V1_FAUNA_BATCH_QA checks=%d failures=%d models=%d max_bind_delta=%.9f herd_instances=64 herd_batches=1 sector_m=128"%[checks,failures,n,max_bind_delta])
 	quit(1 if failures else 0)

@@ -70,7 +70,7 @@ func check_far(a:MeshInstance3D,b:MeshInstance3D,row:Dictionary)->void:
 func _initialize()->void:call_deferred("run")
 func run()->void:
 	var receipt:Variant=JSON.parse_string(FileAccess.get_file_as_string("res://receipt.json"))
-	if not receipt is Dictionary or receipt.get("task_id")!="AG-FLORA-TREE-FUTURE-R2-VERIFIED":quit(1);return
+	if not receipt is Dictionary or receipt.get("task_id") not in ["AG-FLORA-TREE-FUTURE-R2-VERIFIED","AG-A08-CANOPY-COHORT2-VERIFIED"]:quit(1);return
 	for pack in receipt.packs:
 		var a:=load("res://source/"+str(pack.output_filename)) as PackedScene
 		var b:=load("res://future/"+str(pack.output_filename)) as PackedScene

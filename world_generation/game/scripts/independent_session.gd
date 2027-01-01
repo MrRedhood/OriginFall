@@ -2438,9 +2438,13 @@ func _restore_validated(data:Dictionary)->Dictionary:
 			if not next_research.restore(data.get("research"),next_construction.current_day(),next_camp.rank,historical_skills):return {}
 		if next_camp==null and data.has("research"):return {}
 		var winnowing_shell_seen:=false
+		var unproven_supply_shops:Dictionary={}
 		if next_camp!=null:
 			for record in next_construction.list_instances(true):
 				if record.definition_id==Winnowing.ID:winnowing_shell_seen=true
+				if StorageBuildings.aux_authored(str(record.definition_id)):
+					var gate:=StorageBuildings.AUX_AUTHORED_GATE
+					if next_construction.research_family(str(record.definition_id))!=gate or not next_research.purchased.has(gate) or int(next_research.purchased[gate])>int(record.created_day) or "research."+gate not in record.accepted_techs:unproven_supply_shops[record.id]=true
 				if AdobePlans.is_plan(str(record.get("material_plan",""))):
 					if not next_research.purchased.has("family_1_industry") or int(next_research.purchased["family_1_industry"])>int(record.created_day) or "masonry.adobe" not in record.accepted_techs:return {}
 				for tech in record.accepted_techs:
@@ -2455,6 +2459,16 @@ func _restore_validated(data:Dictionary)->Dictionary:
 				if Cobbler.has(str(record.definition_id)) or WoodTub.has(str(record.definition_id)) or WoodTool.has(str(record.definition_id)) or SeedBank.has(str(record.definition_id)) or Segmented.has(str(record.definition_id)) or Glass.has(str(record.definition_id)) or Reserve.has(str(record.definition_id)) or Grain.has(str(record.definition_id)) or Census.has(str(record.definition_id)) or Plots.is_farm(str(record.definition_id)) or SafetyBuildings.has(str(record.definition_id)) or TrainingBuildings.has(str(record.definition_id)) or StorageBuildings.has(str(record.definition_id)) or ((Industry.has(str(record.definition_id)) or ExtraHousing.has(str(record.definition_id)) or CivicVariants.has(str(record.definition_id)) or SpecialStorage.has(str(record.definition_id)) or HaulCatalog.has(str(record.definition_id)) or RecipeVariants.has(str(record.definition_id)) or RawWaterCatalog.has(str(record.definition_id)) or Lights.has(str(record.definition_id)) or HygieneCatalog.has(str(record.definition_id)) or PracticalSchool.has(str(record.definition_id)) or SurfaceCatalog.has(str(record.definition_id)) or SnackCatalog.has(str(record.definition_id)) or MasonryCatalog.has(str(record.definition_id)) or PortableCatalog.has(str(record.definition_id))) and not next_construction.research_family(str(record.definition_id)).is_empty()):
 					var gate:String=next_construction.research_family(str(record.definition_id))
 					if gate.is_empty() or not next_research.purchased.has(gate) or int(next_research.purchased[gate])>int(record.created_day) or "research."+gate not in record.accepted_techs:return {}
+		# Existing pre-activation empty shop shells are preserved, but actual
+		# new custody (including released history and saved incoming filters)
+		# must prove the original research at placement. Normal verified saves
+		# avoid this additional receipt scan entirely.
+		if not unproven_supply_shops.is_empty():
+			for key in next_stock.validation_reservation_ids_matching("cache:"):
+				var parts:=str(key).split(":")
+				if parts.size()==3 and unproven_supply_shops.has(parts[1]):return {}
+			for id in data.construction.get("storage_filters",{}).get("entries",{}):
+				if unproven_supply_shops.has(id):return {}
 		# Existing pre-activation yard shells may have no jobs at all.
 		# Only an actual new yard job must have its original family bought
 		# no later than dispatch, even if other workshops share the recipe.

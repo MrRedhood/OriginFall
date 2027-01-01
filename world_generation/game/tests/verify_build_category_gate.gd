@@ -46,7 +46,10 @@ func run()->void:
 		ck(view.matches.all(func(d):return d.id in starter),"Default category excludes locked and references "+group)
 	ck(Census.ID not in starter and Timber.TIMBER_ID not in starter,"Census/timber hidden initially")
 	await click(view.all_plans)
-	ck(view.entries.filter(func(d):return d.playability==Playability.PLAYABLE).size()==869 and view.entries.filter(func(d):return d.playability==Playability.REFERENCE).size()==1504,"Exact developer 869 playable +1504 reference definitions")
+	ck(view.entries.filter(func(d):return d.playability==Playability.PLAYABLE).size()==872 and view.entries.filter(func(d):return d.playability==Playability.REFERENCE).size()==1501,"Exact developer 872 playable +1501 reference definitions")
+	for id in ["PBL-000076","PBL-000086","PBL-000090"]:
+		var rows:Array=view.entries.filter(func(d):return d.id==id)
+		ck(rows.size()==1 and rows[0].playability==Playability.PLAYABLE and Art.category(rows[0])=="Stores" and id not in starter and view.locked.has(id),"New exact finite custody plan is research-gated in Stores "+id)
 	await click(view.tabs[Menu.GROUPS.find("All")])
 	await search(view,Census.VISUAL)
 	ck(Census.ID in ids(view) and Census.VISUAL in ids(view) and view.matches.filter(func(d):return d.id==Census.VISUAL).front().playability==Playability.REFERENCE,"Original historical reference still independently searchable and non-placeable")

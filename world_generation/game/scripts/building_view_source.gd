@@ -127,6 +127,8 @@ func visual_catalog()->Dictionary:
 			entry["pack_file"]=NoticeBoard.PACK;entry["mesh_roles"]=NoticeBoard.ROLES.duplicate(true);entry["state_mesh_proxy"]=true;entry["authored_notice_board"]=true
 		elif str(d.id)==StorageBuildings.CELLAR and owner.has_method("tile_placement_enabled") and owner.has_method("definition") and owner.tile_placement_enabled() and StorageBuildings.cellar_matches(owner.definition(StorageBuildings.CELLAR)):
 			entry["pack_file"]=StorageBuildings.PACK;entry["mesh_roles"]=StorageBuildings.CELLAR_ROLES.duplicate(true);entry["state_mesh_proxy"]=true;entry["authored_root_cellar"]=true
+		elif StorageBuildings.aux_authored(str(d.id)) and owner.has_method("tile_placement_enabled") and owner.has_method("definition") and owner.tile_placement_enabled() and StorageBuildings.aux_matches(owner.definition(str(d.id))):
+			entry["pack_file"]=StorageBuildings.AUX_AUTHORED_PACK;entry["mesh_roles"]=StorageBuildings.AUX_AUTHORED_ROLES.duplicate(true);entry["state_mesh_proxy"]=true;entry["authored_aux_supply"]=true
 		elif str(d.id)==RawWaterCatalog.TIMBER_ID and owner.has_method("definition") and RawWaterCatalog.timber_supported(owner,owner.definition(str(d.id))):
 			entry["pack_file"]=RawWaterCatalog.TIMBER_PACK;entry["mesh_roles"]=RawWaterCatalog.TIMBER_ROLES.duplicate(true);entry["state_mesh_proxy"]=true;entry["authored_timber_raw_tank"]=true
 		elif d.has("exterior_style"):entry["procedural_exterior"]=true

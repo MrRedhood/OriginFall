@@ -16,6 +16,8 @@ const BallClay=preload("res://game/scripts/ball_clay_margin_stock.gd")
 const Fireclay=preload("res://game/scripts/fireclay_margin_stock.gd")
 const Magnetite=preload("res://game/scripts/river_magnetite_margin_stock.gd")
 const Pumice=preload("res://game/scripts/pumice_margin_stock.gd")
+const SpringSeep=preload("res://game/scripts/spring_seep_stock.gd")
+const HaliteCoast=preload("res://game/scripts/halite_coast_stock.gd")
 const Wildlife=preload("res://game/scripts/animal_ecology.gd")
 const Shed=preload("res://game/scripts/wildlife_shed_stock.gd")
 const Hunt=preload("res://game/scripts/citizen_hunting.gd")
@@ -116,6 +118,8 @@ func _build(revision:int,city_v2:bool,legacy_sphere:bool)->void:
 		_route(Magnetite.RESOURCE,"nearby","Nearby: V2 finite temperate river placer sand at otherwise-empty dry margin adjoining verified original river sand and actual freshwater; max three units/site/day, no mapped ore reserve or regeneration.")
 		_route(Pumice.RESOURCE,"nearby","Nearby: V2 finite loose pumice fragments at otherwise-empty dry volcanic margins; three units per site/day, safe local access, no mapped deposit, quarry or regeneration.")
 		_route(Limestone.RESOURCE,"nearby","Nearby: seeded V2 finite loose limestone fragments at otherwise-empty dry sedimentary freshwater margins. Requires accessible dry ground; maximum three units per site per day, no regeneration, mapped deposit or quarry. Completed Surface Stone Gathering Camp (BLD-000161) can bind this same eligible finite stock; willing named workers share its daily limit with manual collection.")
+		_route(HaliteCoast.RESOURCE,"nearby","Nearby: seeded finite dry warm low-relief marine salt crust in an otherwise-empty source cell beside actual sea. Safe dry access, at most three units/site/day, no regeneration. Not ocean-water conversion, mine or guaranteed spawn.")
+		_route(SpringSeep.RESOURCE,"nearby","Nearby: seeded fresh spring seep on an otherwise-empty inland wet hillside; finite initial pool, at most two units/day replenishment on open days. Requires safe dry access, unoccupied ground and unfrozen, moist local weather. Not a river, lake, modeled aquifer or guaranteed spawn.")
 		for id in Seeds.stock_for_revision(revision):
 			_route(id,"wild_seed","Wilderness seed search on the actual current eligible cell. Seeded random outcome may yield nothing or another crop; no targeted or guaranteed reward.")
 		for seed in Farms.CROPS:

@@ -14,6 +14,8 @@ const BallClayMargin=preload("res://game/scripts/ball_clay_margin_stock.gd")
 const FireclayMargin=preload("res://game/scripts/fireclay_margin_stock.gd")
 const MagnetiteMargin=preload("res://game/scripts/river_magnetite_margin_stock.gd")
 const PumiceMargin=preload("res://game/scripts/pumice_margin_stock.gd")
+const SpringSeep=preload("res://game/scripts/spring_seep_stock.gd")
+const HaliteCoast=preload("res://game/scripts/halite_coast_stock.gd")
 const BAMBOO_SCHEMA:=3
 const REED_POOL_SCHEMA:=2
 const LEGACY_SCHEMA:=1
@@ -48,6 +50,8 @@ func _init(source_ecology,stock_backend)->void:
 		if not production.catalog.has_resource(id):return
 	if not production.catalog.has_resource(VolcanicMargin.RESOURCE):return
 	if WildSeedSites.enabled(world) and not production.catalog.has_resource(GraniteMargin.RESOURCE):return
+	if SpringSeep.enabled(world) and not production.catalog.has_resource(SpringSeep.RESOURCE):return
+	if HaliteCoast.enabled(world) and not production.catalog.has_resource(HaliteCoast.RESOURCE):return
 	if Botanical.enabled(world):
 		for asset in Botanical.PRODUCTS:
 			if not production.catalog.has_resource(str(Botanical.PRODUCTS[asset][0])):return
@@ -162,7 +166,11 @@ static func geographic_source(world,row:int,col:int)->Dictionary:
 		if not fireclay.is_empty():return fireclay
 		var ball_clay:=BallClayMargin.candidate(world,row,col,lat,lon,s,has_nearby_original_clay)
 		if not ball_clay.is_empty():return ball_clay
-		return MagnetiteMargin.candidate(world,row,col,lat,lon,s,has_nearby_original_sand,source_near_river)
+		var magnetite:=MagnetiteMargin.candidate(world,row,col,lat,lon,s,has_nearby_original_sand,source_near_river)
+		if not magnetite.is_empty():return magnetite
+		var spring:=SpringSeep.candidate(world,row,col,lat,lon,s)
+		if not spring.is_empty():return spring
+		return HaliteCoast.candidate(world,row,col,lat,lon,s)
 	var capacity:=20+floori(n*17) if kind=="water" else 10+floori(n*13)
 	var source_id:="SITE:%s:%s:%s:%s"%[world.world_seed,row,col,resource]
 	var evidence:="Actual freshwater sampled point" if kind=="water" else "Actual eligible terrestrial landform; finite loose surface material only"
@@ -360,6 +368,12 @@ func quote(id:String,lat:float,lon:float,era:String,permitted:bool=false,crew:bo
 	if d.resource_id==BallClayMargin.RESOURCE and d.evidence.contains(BallClayMargin.POLICY):
 		if _wild_seed_occupation_guard.is_valid() and not str(_wild_seed_occupation_guard.call(float(d.lat),float(d.lon),0.0)).is_empty():return {"ready":false,"reason":"Ball clay surface fragment is covered by construction"}
 		if not WildSeedSites.accessible(world,lat,lon,clock) or not WildSeedSites.accessible(world,float(d.lat),float(d.lon),clock):return {"ready":false,"reason":"Ball clay fragments require accessible dry ground without deep snow or storm"}
+	if HaliteCoast.is_crust(d):
+		if _wild_seed_occupation_guard.is_valid() and not str(_wild_seed_occupation_guard.call(float(d.lat),float(d.lon),0.0)).is_empty():return {"ready":false,"reason":"Salt crust is covered by construction"}
+		if not HaliteCoast.route_accessible(world,lat,lon,d,clock):return {"ready":false,"reason":"Salt crust requires safe dry unfrozen access"}
+	if SpringSeep.is_spring(d):
+		if _wild_seed_occupation_guard.is_valid() and not str(_wild_seed_occupation_guard.call(float(d.lat),float(d.lon),0.0)).is_empty():return {"ready":false,"reason":"Spring seep is covered by construction"}
+		if not SpringSeep.route_accessible(world,lat,lon,d,clock):return {"ready":false,"reason":"Spring seep requires an open, unfrozen source and safe dry access"}
 	if not sites.has(pool_id) and not _new_allowed(d):return {"ready":false,"reason":"No mature named tree for initial detached litter"}
 	var dist:float=world.distance_m(lat,lon,float(d.lat),float(d.lon))
 	if not is_finite(dist) or dist>REACH_M:return {"ready":false,"reason":"Loose material outside gathering reach"}
@@ -390,6 +404,7 @@ func quote(id:String,lat:float,lon:float,era:String,permitted:bool=false,crew:bo
 	return q
 
 func _water_open(d:Dictionary,day:int)->bool:
+	if SpringSeep.is_spring(d):return SpringSeep.water_open(world,d,day)
 	var s:Dictionary=world.sample(float(d.lat),float(d.lon),180+day)
 	var target:="river" if d.resource_id=="river_freshwater" else "freshwater lake"
 	return s.water==target and s.get("salinity","")=="fresh" and float(s.get("water_depth_m",INF))<=3.0 and not bool(s.get("climate",{}).get("freeze",false))
@@ -547,6 +562,8 @@ func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)-
 		if d.resource_id==PumiceMargin.RESOURCE and d.evidence.contains(PumiceMargin.POLICY) and not WildSeedSites.accessible(world,float(d.lat),float(d.lon),int(r.day)):return false
 		if d.resource_id==FireclayMargin.RESOURCE and d.evidence.contains(FireclayMargin.POLICY) and not WildSeedSites.accessible(world,float(d.lat),float(d.lon),int(r.day)):return false
 		if d.resource_id==BallClayMargin.RESOURCE and d.evidence.contains(BallClayMargin.POLICY) and not WildSeedSites.accessible(world,float(d.lat),float(d.lon),int(r.day)):return false
+		if SpringSeep.is_spring(d) and not SpringSeep.water_open(world,d,int(r.day)):return false
+		if HaliteCoast.is_crust(d) and not HaliteCoast.accessible(world,float(d.lat),float(d.lon),int(r.day)):return false
 		if not stock_save.external.has(r.receipt_id) or seen.has(r.receipt_id):return false
 		var ext:Dictionary=stock_save.external[r.receipt_id]
 		if ext.get("resource")!=r.resource_id or ext.get("quantity")!=r.units or ext.get("hour")!=r.production_hour:return false

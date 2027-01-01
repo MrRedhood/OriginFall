@@ -55,6 +55,8 @@ func verify_export_floor(w,s,e,camp:Array,yard:Dictionary,day:int)->bool:
 		if desk._resource.get_item_metadata(at)=="wild_apple":desk._resource.select(at);desk._resource.item_selected.emit(at);break
 	desk._units.value=2;desk.quote_button.pressed.emit()
 	if not ck(desk.confirm_button.disabled and desk._history.text.contains("1 surplus") and desk._quote_label.text.contains("Food export protected"),"Actual trade UI blocks protected export and explains remaining ration surplus"):desk.queue_free();return false
+	desk.max_button.pressed.emit()
+	if not ck(not desk.confirm_button.disabled and desk._quote.units==1 and int(desk._units.value)==1 and guard.production.snapshot()==stock_before and guard.money.snapshot()==coins_before and guard.player_trade.snapshot()==trade_before,"Max review uses exactly the one surplus ration and never consumes it"):desk.queue_free();return false
 	desk.queue_free()
 	var single:Dictionary=guard.material_trade_quote(yard.id,"sale","wild_apple",1,yard.lat,yard.lon,day)
 	var before_coin:int=guard.money.public_balance

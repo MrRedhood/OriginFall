@@ -138,6 +138,32 @@ func _run() -> void:
 	ck("Ledger warning: 100 left" in overlay._label.text and "production receipts" in overlay._label.text, "visible benchmark warning identifies owner and remaining capacity")
 	if DisplayServer.get_name() == "headless":
 		ck(report.fps == null and report.draw_calls == null, "headless FPS explicitly unavailable")
+	# Comparison history math: deliberately synthetic completed measurements,
+	# not physical FPS samples. Distinct settings/durations must not overwrite.
+	var measure:Dictionary={"start_workload":{"world_seed":"seed-1","render_window_km":12,
+		"game_speed":1,"quality":"low","fps_cap":30,"auto_quality":false},"requested_duration_seconds":15,"sample_id":"one"}
+	var first_key:=Overlay.history_key(measure)
+	overlay._store_sample(measure)
+	var peer:Dictionary=measure.duplicate(true);peer.start_workload.quality="high";peer.sample_id="two"
+	overlay._store_sample(peer)
+	ck(Overlay.history_key(peer)!=first_key and overlay.report().soak_samples.size()==2,"Same window and speed compare distinct graphics profiles")
+	peer=measure.duplicate(true);peer.start_workload.fps_cap=60;peer.sample_id="three"
+	overlay._store_sample(peer)
+	peer=measure.duplicate(true);peer.start_workload.auto_quality=true;peer.sample_id="four"
+	overlay._store_sample(peer)
+	peer=measure.duplicate(true);peer.requested_duration_seconds=60;peer.sample_id="five"
+	overlay._store_sample(peer)
+	peer=measure.duplicate(true);peer.start_workload.world_seed="seed-2";peer.sample_id="six"
+	overlay._store_sample(peer)
+	ck(overlay.report().soak_samples.size()==6,"Frame cap, auto quality, requested duration and world seed retained separately")
+	peer=measure.duplicate(true);peer.sample_id="one-repeat";overlay._store_sample(peer)
+	ck(overlay.report().soak_samples.size()==6 and overlay.report().soak_samples[-1].sample_id=="one-repeat","Repeat exact workload replaces old sample and retains newest order")
+	peer.start_workload.quality="mutated"
+	ck(overlay.report().soak_samples[-1].start_workload.quality=="low","Caller cannot mutate preserved sample")
+	for i in range(20):
+		peer=measure.duplicate(true);peer.start_workload.world_seed="seed-"+str(i+10);peer.sample_id=str(i);overlay._store_sample(peer)
+	ck(overlay.report().soak_samples.size()==Overlay.MAX_HISTORY and overlay.report().soak_samples[0].sample_id=="8" and overlay.report().soak_samples[-1].sample_id=="19","History evicts oldest exact workload at fixed capacity")
+	ck(overlay._copy_button.text=="Copy report (12)","Copy control shows number of retained reports")
 	overlay.set_interaction_enabled(false)
 	ck(not overlay.visible and not overlay.is_processing(), "modal overlay hidden and sampling suspended")
 	overlay.set_open(true)

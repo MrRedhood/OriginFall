@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       independent_workers:
-        description: Optional experimental strict regression workers
+        description: Optional isolated strict regression workers (host resource cap applied)
         type: choice
-        options: ['1', '2']
+        options: ['1', '2', '4', '8', '12', '20']
         default: '1'
   push:
     branches: [main, fix/live-placement-tile-quote]
@@ -35,6 +35,10 @@ on:
       - 'docs/production/ag_a03_*'
       - 'docs/production/ag_batch1_acceptance_20270101.md'
       - 'antigravity/modules/AG-A09/**'
+      - 'antigravity/modules/AG-A08/**'
+      - 'antigravity/tools/ag_a08_*'
+      - 'antigravity/tools/ag_generate_canopy_cohort2.py'
+      - 'antigravity/tests/test_ag_a08_*.py'
       - 'antigravity/audits/AG-A09/vehicle_geometry_audit.json'
 
 permissions:
@@ -81,6 +85,15 @@ jobs:
             /docs/production/ag_a03_census_archive_review_20270101.md
             /docs/production/ag_a03_timber_reopen_20270101.md
             /antigravity/modules/AG-A09/
+            /antigravity/modules/AG-A08/
+            /assets/runtime/flora/Botanical_Herbs_Flora_006.glb
+            /assets/runtime/flora/Fiber_Woodland_Flora_015.glb
+            /assets/runtime/flora/Forest_Coastal_Ornamental_Flora_019.glb
+            /assets/runtime/flora/Mediterranean_Tropical_Flora_013.glb
+            /assets/runtime/flora/Nut_Trees_Flora_004.glb
+            /assets/runtime/flora/Orchard_And_Vegetable_Flora_012.glb
+            /assets/runtime/flora/Plantation_Fiber_Flora_014.glb
+            /assets/runtime/flora/Timber_Palm_Flora_016.glb
             /antigravity/audits/AG-A09/vehicle_geometry_audit.json
             /assets/runtime/vehicles/Vehicles_HumanPowered_001.glb
             /assets/runtime/vehicles/Vehicles_Cycles_AnimalDrawn_002.glb
@@ -140,6 +153,7 @@ jobs:
           python3 -m unittest discover -s antigravity/tests -p 'test_ag_a0[125]*.py' 2>&1 | tee "$out/static-audit-unit.log"
           python3 -m unittest discover -s antigravity/tests -p 'test_ag_runtime_evidence.py' 2>&1 | tee "$out/runtime-evidence-unit.log"
           python3 -m unittest discover -s antigravity/tests -p 'test_ag_a09_*.py' 2>&1 | tee "$out/vehicle-cohort-unit.log"
+          python3 -m unittest discover -s antigravity/tests -p 'test_ag_a08_flora_cohort2_manifest.py' 2>&1 | tee "$out/canopy-cohort-source-unit.log"
           python3 -m unittest discover -s antigravity/tests -p 'test_ag_a03*.py' 2>&1 | tee "$out/closed-review-unit.log"
           python3 antigravity/tools/ag_a03_review_queue.py --repo-root "$GITHUB_WORKSPACE" --review-ledger antigravity/integration_proposals/AG-A03-reviewed/review_ledger.json --out "$out/next-unreviewed-plans.json"
 
@@ -278,7 +292,7 @@ jobs:
           INDEPENDENT_WORKERS: ${{ inputs.independent_workers || '1' }}
         run: |
           set -euo pipefail
-          case "$INDEPENDENT_WORKERS" in 1|2) ;; *) exit 2 ;; esac
+          case "$INDEPENDENT_WORKERS" in 1|2|4|8|12|20) ;; *) exit 2 ;; esac
           python3 world_generation/tools/run_independent_regression.py --project "$FULL_PROJECT" --mobile-project "$RUNNER_TEMP/mobile-stage" --godot "$GODOT_BIN" --output "$RUNNER_TEMP/full-reports" --suite all --source-label "$GITHUB_SHA" --workers "$INDEPENDENT_WORKERS"
           python3 - "$RUNNER_TEMP/full-reports/summary.json" <<'PY'
           import json, pathlib, sys

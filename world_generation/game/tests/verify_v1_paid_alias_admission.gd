@@ -57,7 +57,10 @@ func run()->void:
 	ck(compare==old and s.living_population()==30,"All prior full owner state preserved, only exact catalog fingerprint changes")
 	var counts:={"playable":0,"reference_only":0}
 	for d in s.construction.definitions():counts[Play.building(d,s.catalog,s.construction).status]+=1
-	ck(counts=={"playable":861,"reference_only":1505},"Exact compact playable/reference counts, two new late paid plans only")
+	ck(counts=={"playable":864,"reference_only":1502},"Exact compact playable/reference counts: two paid aliases and three newly operational existing custody IDs")
+	for id in ["PBL-000076","PBL-000086","PBL-000090"]:
+		var d:Dictionary=s.construction.definition(id)
+		ck(not d.is_empty() and Play.building(d,s.catalog,s.construction).status==Play.PLAYABLE and s.research.gates.has(id),"Existing compact identity now admits exact research-gated custody "+id)
 	for plan in [[Reserve.ID,Reserve.VISUAL,Reserve.GATE,Reserve.PACK,Reserve.PACK_BYTES,Reserve.PACK_SHA256,1986],[Glass.ID,Glass.VISUAL,Glass.GATE,Glass.PACK,Glass.PACK_BYTES,Glass.PACK_SHA256,193]]:
 		var id:String=plan[0];var visual:String=plan[1]
 		ck(s.construction.definition(id).era=="Industrial" and s.construction.research_family(id)==plan[2] and Play.building(s.construction.definition(visual),s.catalog,s.construction).status==Play.REFERENCE,"Actual Industrial gate and unchanged original reference "+id)

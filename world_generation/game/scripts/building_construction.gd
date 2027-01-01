@@ -2700,7 +2700,7 @@ func storage_sites_overview(lat:float,lon:float,day:int,cursor:String="",directi
 	for bucket in _local_center_buckets(lat,lon):
 		for id in bucket:
 			var row:Dictionary=_records[id]
-			if row.status not in ["complete","repairing"] or not BasketStorage.supports(str(row.definition_id)):continue
+			if row.status not in ["complete","repairing"] or not BasketStorage.supports(str(row.definition_id)) or not _approved_supply_custody(row):continue
 			var distance:=float(_world.distance_m(lat,lon,float(row.lat),float(row.lon)))
 			if not is_finite(distance) or distance>STORAGE_REPORT_RADIUS_M:continue
 			var summary:Dictionary=_basket_storage.summary(str(id),str(row.definition_id),row)
@@ -2725,8 +2725,19 @@ func storage_sites_overview(lat:float,lon:float,day:int,cursor:String="",directi
 	var tail:String=candidates.back() if not candidates.is_empty() else ""
 	return {"day":day,"radius_m":int(STORAGE_REPORT_RADIUS_M),"totals":totals,"rows":rows,"first":head,"last":tail,"has_previous":not head.is_empty() and first<head,"has_next":not tail.is_empty() and last>tail}
 
+# Pre-activation exterior shells can survive an old save. A shell without
+# its historical paid research token does not acquire custody by loading it;
+# normal fresh placements already carry the exact gate from the live owner.
+func _approved_supply_custody(row:Dictionary)->bool:
+	var type:=str(row.get("definition_id",""))
+	if not StorageBuildings.aux_authored(type):return true
+	return tile_placement_enabled() and StorageBuildings.aux_matches(_defs.get(type,{})) and (not research_active() or (research_family(type)==StorageBuildings.AUX_AUTHORED_GATE and "research."+StorageBuildings.AUX_AUTHORED_GATE in row.get("accepted_techs",[])))
+
 func local_cache_view(id:String,lat:float,lon:float,day:int)->Dictionary:
-	var view:Dictionary=_basket_storage.view(_world,_stock,_records.get(id,{}),is_operational(id),_cache_boundary(day),lat,lon)
+	var record:Dictionary=_records.get(id,{})
+	var custody:=_approved_supply_custody(record)
+	var view:Dictionary=_basket_storage.view(_world,_stock,record,is_operational(id) and custody,_cache_boundary(day),lat,lon)
+	if not custody and not view.is_empty():view["reason"]="Historical exterior only. Build the paid researched supply store to access custody."
 	if not view.is_empty() and StarterMarket.has(str(view.definition_id)) and _starter_distribution!=null:
 		var owner=_starter_distribution.get_ref()
 		if owner!=null:view["distribution"]=owner.view(id)
@@ -2739,7 +2750,9 @@ func transfer_local_cache(raw:Dictionary,lat:float,lon:float,day:int)->Dictionar
 	if raw.get("api")!=1 or not raw.get("instance_id") is String:return _result(false,"Invalid cache command.")
 	if not _stock.has_method("validation_reservation_ids"):return _result(false,"Storage unavailable for this backend.")
 	var id:String=raw.instance_id
-	return _basket_storage.transfer(_world,_stock,_records.get(id,{}),is_operational(id),_cache_boundary(day),raw,lat,lon)
+	var record:Dictionary=_records.get(id,{})
+	if not _approved_supply_custody(record):return _result(false,"Historical exterior only. Build the paid researched supply store to access custody.")
+	return _basket_storage.transfer(_world,_stock,record,is_operational(id),_cache_boundary(day),raw,lat,lon)
 
 func recipe_quote(instance_id:String,recipe_id:String,techs:Array,era:String,workers:int=1)->Dictionary:
 	if not is_operational(instance_id):return {"ready":false,"reasons":["Building must be complete and operational"],"missing":{}}

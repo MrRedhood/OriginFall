@@ -27,6 +27,9 @@ const FALLBACK_INTERVAL:=FALLBACK_YEARS*DAYS_PER_YEAR*WORK_PER_DAY
 const MAX_NODES:=20000
 const MAX_BRANCHES:=500
 const MAX_PAGE:=200
+# Bounded display; the exact path count and price include all missing steps.
+const MAX_PATH_PREVIEW:=8
+const PATH_MEMO_STRIDE:=32
 const BRANCH_PURPOSE:={
 	"housing":"Housing, shelter and settlement capacity.",
 	"food":"Food production, preservation and agricultural processing.",
@@ -42,7 +45,7 @@ const BRANCH_PURPOSE:={
 	"animal":"Animal-resource processing and recovery.",
 	"safety":"Community protection and crime prevention.",
 	"construction":"Specialized builders and faster construction.",
-	"material":"Material-saving construction methods.",
+	"material":"Material-saving construction methods from early planning to precision fabrication.",
 	"demolition":"Recovery of materials from completed buildings.",
 	"currency":"OriginCoin exchange mediums; settlements use goods and barter before currency.",
 	"lighting":"Fueled outdoor lighting and oil fixtures. Actual owned fuel supports visual night emission.",
@@ -72,6 +75,9 @@ var fallback_work:=0
 var branches:Dictionary={}
 var node_order:Array=[]
 var category_order:Dictionary={}
+var branch_order:Dictionary={}
+var branch_ids:Array=[]
+var category_ids:Array=["All"]
 var search_index:Dictionary={}
 var catalog_valid:=true
 var tier_work:Dictionary={"starter":0,"elementary":0,"high":0,"university":0}
@@ -162,6 +168,8 @@ func bind(owner,catalog,base:Array)->void:
 		"construction_mechanization":[ "Construction Mechanization", "Industrial", 12, "construction_methods", "Up to 20% faster construction and engineering apprenticeship; total speed bonus capped at 20%."],
 		"material_efficiency":[ "Material Efficiency", "Copper Age", 4, "", "Reduce construction material requirements by up to 5%."],
 		"material_efficiency_advanced":[ "Advanced Material Efficiency", "Industrial", 10, "material_efficiency", "Reduce construction material requirements by up to 10%."],
+		"material_precision_prefab":[ "Precision Prefabrication", "Modern", 0, "material_efficiency_advanced", "Reduce new construction material requirements by up to 15% through standardized components; existing paid plans keep their original accepted costs."],
+		"material_modular_fabrication":[ "Modular Fabrication", "Space Age", 0, "material_precision_prefab", "Reduce new construction material requirements by up to 20%; whole-unit rounding and minimum one unit per required material prevent free construction."],
 		"demolition_salvage":[ "Demolition Salvage", "Neolithic", 3, "", "Recover 20% of a completed building's consumed construction materials."],
 		"demolition_recovery":[ "Organized Demolition Recovery", "Classical", 6, "demolition_salvage", "Recover 35% of a completed building's consumed construction materials."],
 		"demolition_recycling":[ "Demolition Recycling", "Industrial", 12, "demolition_recovery", "Recover up to 50% of a completed building's consumed construction materials."]
@@ -272,7 +280,6 @@ func bind(owner,catalog,base:Array)->void:
 			var domain:=_branch(str(id))
 			nodes[id].prior=HISTORIC_GENERIC_PRIORS.get(id,preceding.get(domain,""))
 			preceding[domain]=id
-	_reindex()
 	var building_status:Dictionary={}
 	var supported_recipes:Dictionary={}
 	var required_techs:Dictionary={}
@@ -286,6 +293,7 @@ func bind(owner,catalog,base:Array)->void:
 		var q:Dictionary=catalog.recipe(id)
 		if not q.is_empty():required_techs[q.tech]=true
 	Playability.classify_research(nodes,building_status,supported_recipes,required_techs)
+	_reindex()
 	if owner.has_method("set_research_gates"):owner.set_research_gates(gates)
 
 func techs()->Array:
@@ -399,10 +407,11 @@ func _branch(id:String)->String:
 
 var _grant_count:=0
 var _recipe_count:=0
+var _playable_count:=0
 func _reindex()->void:
 	var grant_ids:Dictionary={}
 	var recipe_ids:Dictionary={}
-	branches.clear();node_order.clear();category_order.clear();search_index.clear()
+	branches.clear();node_order.clear();category_order.clear();branch_order.clear();branch_ids.clear();category_ids.clear();search_index.clear();_playable_count=0
 	# Build once rather than sorting and deep-copying the full catalog on
 	# every HUD refresh. Stable rank/name/id ordering supports pagination.
 	node_order=nodes.keys()
@@ -416,8 +425,13 @@ func _reindex()->void:
 		var branch:=_branch(str(id))
 		var purpose:String=BRANCH_PURPOSE.get(branch,"Settlement development and production methods.")
 		if not branches.has(branch):
-			branches[branch]={"id":branch,"name":branch.capitalize(),"purpose":purpose,"count":0}
+			branches[branch]={"id":branch,"name":branch.capitalize(),"purpose":purpose,"count":0,"playable_count":0,"reference_count":0}
 		branches[branch].count+=1
+		if not branch_order.has(branch):branch_order[branch]=[]
+		branch_order[branch].append(id)
+		if row.get("playability")==Playability.PLAYABLE:
+			branches[branch].playable_count+=1;_playable_count+=1
+		else:branches[branch].reference_count+=1
 		row["branch_id"]=branch
 		row["description"]=purpose+" Research this family once to unlock supported buildings, recipes and methods; reference designs remain non-operational. Era, resources and labor may still be required."
 		row["unlock_technologies"]=[]
@@ -435,6 +449,8 @@ func _reindex()->void:
 		for method in row.methods:words.append(str(method))
 		for technology in row.unlock_technologies:words.append(str(technology.name)+" "+str(technology.id))
 		search_index[id]=" ".join(words).to_lower()
+	branch_ids=branches.keys();branch_ids.sort()
+	category_ids=category_order.keys();category_ids.sort();category_ids.push_front("All")
 	_grant_count=grant_ids.size()
 	_recipe_count=recipe_ids.size()
 	catalog_valid=nodes.size()<=MAX_NODES and branches.size()<=MAX_BRANCHES
@@ -448,24 +464,108 @@ func _research_status(id:String,row:Dictionary,rank:int,balance:int)->String:
 	if rank<int(row.rank) or (not str(row.prior).is_empty() and not purchased.has(row.prior)) or balance<int(row.cost):return "locked"
 	return "ready"
 
+## Single-row lookup needs no shared cache. Accumulate once on the
+## backward walk and retain only eight IDs from its earliest steps.
+func _single_path_totals(id:String)->Array:
+	var seen:Dictionary={}
+	var at:=id
+	var steps:=0;var cost:=0;var highest_rank:=0
+	var first:Array[String]=[]
+	while not at.is_empty() and not purchased.has(at):
+		if seen.has(at) or not nodes.has(at) or nodes[at].get("playability")==Playability.REFERENCE:return []
+		seen[at]=true
+		var row:Dictionary=nodes[at]
+		steps+=1;cost+=int(row.cost);highest_rank=maxi(highest_rank,int(row.rank))
+		first.append(at)
+		if first.size()>MAX_PATH_PREVIEW:first.pop_front()
+		at=str(row.prior)
+	first.reverse()
+	return [steps,cost,highest_rank,first]
+
+## One sparse projection cache per page query: [steps, cost, highest
+## required rank, earliest <= 8 step IDs]. Cache the requested node and
+## every 32nd ancestor, bounding extra allocations while allowing nearby
+## paths to reuse the exact same ancestor proof. Never retain a cache
+## across purchases, restored owners or HUD queries.
+func _path_totals(id:String,memo:Variant)->Array:
+	if not nodes.has(id) or nodes[id].get("playability")==Playability.REFERENCE:return []
+	if purchased.has(id):return [0,0,0,[]]
+	if memo==null:return _single_path_totals(id)
+	var base:Array=[0,0,0,[]]
+	var trail:Array[String]=[]
+	var seen:Dictionary={}
+	var at:=id
+	while not at.is_empty() and not purchased.has(at):
+		if memo.has(at):
+			base=memo[at];break
+		if seen.has(at) or not nodes.has(at) or nodes[at].get("playability")==Playability.REFERENCE:
+			base=[];break
+		seen[at]=true;trail.append(at);at=str(nodes[at].prior)
+	if base.is_empty():
+		for key in trail:memo[key]=[]
+		return []
+	var steps:=int(base[0]);var cost:=int(base[1]);var highest_rank:=int(base[2])
+	var first:Array=base[3]
+	for i in range(trail.size()-1,-1,-1):
+		var key:=trail[i]
+		var step:Dictionary=nodes[key]
+		steps+=1;cost+=int(step.cost);highest_rank=maxi(highest_rank,int(step.rank))
+		if first.size()<MAX_PATH_PREVIEW:
+			first=first.duplicate();first.append(key)
+		if i%PATH_MEMO_STRIDE==0 or i==trail.size()-1:memo[key]=[steps,cost,highest_rank,first]
+	return [steps,cost,highest_rank,first]
+
+## Compute the genuinely still-unpaid chain. Stop at a paid predecessor:
+## historical purchases may legitimately have skipped a now-required tier.
+## This is a read-only projection, never a multi-family purchase.
+func _remaining_path(id:String,rank:int,balance:int,memo:Variant=null)->Dictionary:
+	var totals:=_path_totals(id,memo)
+	if totals.is_empty():return {}
+	var first:Array[Dictionary]=[]
+	for key in totals[3]:
+		var step:Dictionary=nodes[key]
+		first.append({"id":str(key),"name":str(step.name),"era":str(ages[step.rank]),"cost":int(step.cost)})
+	var count:=int(totals[0]);var cost:=int(totals[1]);var required_rank:=int(totals[2])
+	return {"remaining_steps":count,"total_cost":cost,"shortfall":maxi(0,cost-balance),"era":str(ages[required_rank]) if required_rank>rank else "","next_steps":first,"omitted_steps":count-first.size()}
+
+## Exact ID navigation does not scan the catalog. Branch/category queries use
+## the smallest sorted index and apply any remaining intersection below.
+## The source order stays identical to node_order.
+func _query_source(category:String,branch:String,exact_id:String,exact:bool)->Array:
+	if exact:return [exact_id] if nodes.has(exact_id) else []
+	var by_category:Array=node_order if category=="All" else category_order.get(category,[])
+	if branch.is_empty():return by_category
+	var by_branch:Array=branch_order.get(branch,[])
+	return by_branch if by_branch.size()<by_category.size() else by_category
+
 func query(owner,rank:int,population:int,category:String="All",offset:int=0,limit:int=MAX_PAGE,search:String="",branch:String="",practical_staffed:Array=[],status_filter:String="all")->Dictionary:
 	var rows:Array=[]
-	var categories:Array=category_order.keys();categories.sort();categories.push_front("All")
-	var branch_rows:Array=branches.values();branch_rows.sort_custom(func(a,b):return str(a.id)<str(b.id))
+	var categories:Array=category_ids.duplicate()
+	var branch_rows:Array=[]
+	# Static playable totals come from bind-time classification. Recount
+	# only the paid families, never traverse the whole catalog for each branch.
+	var paid_branches:Dictionary={};var paid_playable:=0
+	for id in purchased:
+		if not nodes.has(id) or nodes[id].get("playability")!=Playability.PLAYABLE:continue
+		var key:=str(nodes[id].branch_id)
+		paid_branches[key]=int(paid_branches.get(key,0))+1;paid_playable+=1
+	for key in branch_ids:
+		var row:Dictionary=branches[key].duplicate()
+		row["purchased_playable_count"]=int(paid_branches.get(key,0));branch_rows.append(row)
 	var needle:=search.to_lower().strip_edges().left(128)
 	# The mobile prerequisite button uses an exact stable identity. General
 	# player searches still match descriptions, names, grants and buildings.
 	var exact_id:=needle.substr(3) if needle.begins_with("id:") else ""
-	var source:Array=node_order if category=="All" else category_order.get(category,[])
+	var source:=_query_source(category,branch,exact_id,needle.begins_with("id:"))
 	var begin:=maxi(0,offset);var page_limit:=clampi(limit,1,MAX_PAGE);var total:=0
 	var status_counts:Dictionary={"all":0,"ready":0,"locked":0,"researched":0,"reference":0}
 	var balance:=points()
+	var path_memo:Variant=null if needle.begins_with("id:") or page_limit==1 else {}
 	if catalog_valid:
 		for id in source:
 			if not branch.is_empty() and nodes[id].branch_id!=branch:continue
-			if needle.begins_with("id:"):
-				if str(id)!=exact_id:continue
-			elif not needle.is_empty() and not str(search_index[id]).contains(needle):continue
+			if category!="All" and category not in nodes[id].categories:continue
+			if not needle.is_empty() and not needle.begins_with("id:") and not str(search_index[id]).contains(needle):continue
 			var status:=_research_status(str(id),nodes[id],rank,balance)
 			status_counts.all+=1;status_counts[status]+=1
 			if status_filter!="all" and status!=status_filter:continue
@@ -481,17 +581,18 @@ func query(owner,rank:int,population:int,category:String="All",offset:int=0,limi
 					if n.get("playability")==Playability.REFERENCE:missing.append("Reference only — no implemented operational unlock")
 					if rank<int(n.rank):missing.append("Reach "+str(n.era))
 					if not str(n.prior).is_empty() and not purchased.has(n.prior):missing.append("Research "+str(n.prerequisite))
-					var shortfall:=int(n.cost)-points()
+					var shortfall:=int(n.cost)-balance
 					if shortfall>0:missing.append("Earn %d more RP"%shortfall)
 				n["requirements_left"]=missing
 				n["ready"]=not n.unlocked and missing.is_empty()
 				n["status"]=status
+				n["remaining_path"]=_remaining_path(str(id),rank,balance,path_memo)
 				n["paid_cost"]=int(n.legacy_cost) if historical_purchases.has(id) else (int(n.cost) if n.unlocked else 0)
 				n["legacy_cost_preserved"]=historical_purchases.has(id)
 				n.erase("legacy_cost");n.erase("legacy_prior")
 				rows.append(n)
 			total+=1
-	return {"points":points(),"earned":earned,"spent":spent,"tiers":tier_view(owner,population,practical_staffed),"institute_bonus":institute_bonus(owner,population),"categories":categories,"branches":branch_rows.duplicate(true),"nodes":rows,"starter_school":STARTER_SCHOOL,"total":total,"offset":begin,"next_offset":begin+rows.size() if begin+rows.size()<total else -1,"purchased_count":purchased.size(),"grant_count":_grant_count,"recipe_count":_recipe_count,"gated_building_count":gates.size(),"node_count":nodes.size(),"branch_count":branches.size(),"max_nodes":MAX_NODES,"max_branches":MAX_BRANCHES,"catalog_valid":catalog_valid,"status_counts":status_counts,"status_filter":status_filter}
+	return {"points":points(),"earned":earned,"spent":spent,"tiers":tier_view(owner,population,practical_staffed),"institute_bonus":institute_bonus(owner,population),"categories":categories,"branches":branch_rows,"nodes":rows,"starter_school":STARTER_SCHOOL,"total":total,"offset":begin,"next_offset":begin+rows.size() if begin+rows.size()<total else -1,"purchased_count":purchased.size(),"grant_count":_grant_count,"recipe_count":_recipe_count,"gated_building_count":gates.size(),"node_count":nodes.size(),"playable_node_count":_playable_count,"reference_node_count":nodes.size()-_playable_count,"purchased_playable_count":paid_playable,"branch_count":branches.size(),"max_nodes":MAX_NODES,"max_branches":MAX_BRANCHES,"catalog_valid":catalog_valid,"status_counts":status_counts,"status_filter":status_filter}
 
 func view(owner,rank:int,population:int,practical_staffed:Array=[])->Dictionary:
 	return query(owner,rank,population,"All",0,MAX_PAGE,"","",practical_staffed)

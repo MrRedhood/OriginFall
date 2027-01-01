@@ -2,6 +2,7 @@ extends "res://game/tests/verify_winnowing_yard.gd"
 const Starter=preload("res://game/scripts/city_starter_market.gd")
 const Cobbler=preload("res://game/scripts/city_cobbler_workshop.gd")
 const Cache=preload("res://game/scripts/local_basket_storage.gd")
+const AuxStores=preload("res://game/scripts/city_storage_catalog.gd")
 
 func meshes_market(node:Node,out:Dictionary)->void:
 	if node is MeshInstance3D and str(node.name).begins_with(Starter.VISUAL+"_"):out[str(node.name)]=node.mesh
@@ -27,7 +28,9 @@ func market_appearance(w,s,inst:String)->bool:
 	for role in Starter.GEOMETRY:approved[Starter.VISUAL+"_"+role]=true
 	if Cobbler.enabled():
 		for role in Cobbler.TRIANGLES:approved[Cobbler.VISUAL+"_"+str(role)]=true
-	if not ck(presenter.bind_source(source) and presenter._allowed.get(Starter.PACK,{})==approved,"Strict exact market and developer-only cobbler node approval"):presenter.queue_free();return false
+	for id in AuxStores.AUX_AUTHORED_TRIANGLES:
+		for role in AuxStores.AUX_AUTHORED_TRIANGLES[id]:approved[id+"_"+str(role)]=true
+	if not ck(presenter.bind_source(source) and presenter._allowed.get(Starter.PACK,{})==approved,"Strict exact market, developer cobbler and three supply-shop node approval"):presenter.queue_free();return false
 	var site:Dictionary=s.construction.get_instance(inst);w.set_anchor(site.lat,site.lon)
 	for pair in [[0.0,"R0"],[150.0,"R1"],[380.0,"R2"]]:
 		var cam:Array=w.geodesic(site.lat,site.lon,float(pair[0]),0.0)

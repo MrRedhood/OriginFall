@@ -1397,6 +1397,7 @@ func _refresh_site_impl()->void:
 		if TimberTank.timber_supported(_authority,d):_site_label.text+="\nRaw rainwater receiver: %d abstract units. Only paid local transfer and whole-lot withdrawal."%TimberTank.TIMBER_CAPACITY
 		if ExtraHousing.aux_matches(d):_site_label.text+="\nShelter: %d actual resident beds after completed construction. No farm output."%ExtraHousing.AUX_HOUSE_BEDS
 		if _current_def=="BLD-000028" and StorageCatalog.aux_matches(d):_site_label.text+="\nPreserved-food custody: %d abstract stock units. No salting or preservation service."%StorageCatalog.aux_capacity(_current_def)
+		elif StorageCatalog.aux_authored(_current_def) and StorageCatalog.aux_matches(d):_site_label.text+="\nManual owned-stock custody: %d abstract units, %d per lot. No sales or manufacture."%[StorageCatalog.aux_capacity(_current_def),StorageCatalog.aux_lot(_current_def)]
 	if Plots.is_plot(_current_def):_site_label.text+="\nHold and drag terrain (%d–%d tiles per side). Size capacity: %d."%[Plots.minimum(_current_def),Plots.maximum(_current_def),int(d.capacity)]
 	if not thermal.is_empty():
 		_site_label.text+="\n"+_range_caption+" · up to %d people, %s°C relief when eligible and active. Construction does not grant service; daily eligibility and operating requirements apply."%[int(thermal.capacity),str(absf(float(thermal.delta_c)))]

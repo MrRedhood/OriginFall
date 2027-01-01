@@ -36,3 +36,24 @@ If a gate fails, inspect its actual log, preserve the failure, fix the underlyin
 The actual active construction icon test compares imported tile alpha/opaque RGB against the original checked QA manifest outside the Godot project. The first 86-suite core13 isolation run correctly failed just this test (85 passed) because the project copy omitted that sibling file. The runner now copies only the fixed canonical external manifest into the isolated output sibling, validates size/path, rejects symlinks or missing evidence, and includes its SHA in the input manifest. The same unmodified strict test passed in a fresh isolated selected rerun; runner self-tests now7/7. Preserve initial failure evidence and require a complete current rerun. This developer evidence is not included in Android runtime.
 
 The final revision1 candidate additionally includes actual supplemental-flora generation/finite harvest/save compatibility and viewport tests, both animal and priority exterior profile checks, and the bounded decoration budget guard. The two supplemental and decoration benchmarks remain correctly excluded from mandatory regression completion counts; their measured reports are retained separately. The immediately preceding isolated core14 run completed all 92 selected suites with zero failures, including the same unchanged active construction icon check that initially failed in core13 isolation.
+
+## Optional resource-bounded parallel host execution
+
+Serial execution remains the default for automatic CI. On a suitable workstation, add
+`--workers 20` to request up to twenty independent test workers. Manual coding CI
+also offers 1, 2, 4, 8, 12 and 20 requests. **A requested worker count is not
+a guarantee of concurrency.** After import, the runner caps actual workers by the
+largest non-mobile test wave, CPU affinity, available RAM (2 GiB per worker plus
+1 GiB host reserve), and free disk for independently copied imported trees
+(1 GiB reserve). Unknown available RAM falls back to serial. Container memory
+limits are considered when visible. These are conservative host scheduling
+heuristics, not measured device requirements.
+
+Each worker gets an exact SHA-256-verified copy of the imported project,
+including external canonical evidence. One test per writable tree, separate
+XDG directories per test, original selected reporting order, and exclusive
+mobile test execution are unchanged. `summary.json` records requested and
+effective worker counts, resource limits, snapshot identity and copy time.
+The scheduler can use up to 20 workers in its isolated synthetic unit test;
+reported actual Godot timings must use the effective count. Never claim a
+selected pass is full regression coverage or an Android performance result.

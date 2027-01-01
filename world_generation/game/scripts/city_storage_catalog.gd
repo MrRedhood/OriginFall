@@ -31,8 +31,22 @@ const AUX_STORES:={
 	"BLD-000058":["Hay Barn","Neolithic",10,8,250,50,["barley","oats","maize","bread_wheat","millet","azolla_fern_feed_meal","bread_wheat_straw"],"Dry fodder and straw bedding custody only; no hay creation, drying, or automatic feeding."],
 	"BLD-000732":["Charcoal Energy Storage Facility","Modern",10,8,250,50,["charcoal"],"Solid charcoal custody only; no energy generation, batteries or fireproofing."],
 	"BLD-000781":["Footpath Freight Storage Hub","Industrial",10,8,250,50,["oak_branch","oak_log","river_pebble","common_reed_fiber","dry_firewood","cobble","river_gravel","charcoal"],"Local dry freight escrow and named carrier transfer only; no regional dispatch, vehicle assembly or free cargo."],
-	"BLD-001829":["Coastal Reeds Intertidal Storage Shed","Neolithic",5,4,48,12,["common_reed","common_reed_culm","common_reed_fiber","common_reed_thatch","common_reed_leaves"],"Dry-ground reed custody only; no tidal-water construction, harvesting or preservation."]
+	"BLD-001829":["Coastal Reeds Intertidal Storage Shed","Neolithic",5,4,48,12,["common_reed","common_reed_culm","common_reed_fiber","common_reed_thatch","common_reed_leaves"],"Dry-ground reed custody only; no tidal-water construction, harvesting or preservation."],
+	"PBL-000076":["Pottery and ceramic market shop","Neolithic",10,8,250,50,["clay_pot","civilian_stock_clay_cooking_pot","civilian_stock_clay_griddle","civilian_stock_clay_water_jar"],"Manual custody of finished owned clay pots, cooking vessels, griddles and water jars only. Retail sales, ceramic manufacturing, autonomous transport and free stock are not implemented."],
+	"PBL-000086":["Winter clothing outfitter shop","Neolithic",10,8,250,50,["apparel_scraped_fur_winter_cloak","apparel_fur_lined_sleeping_mantle"],"Manual custody of already-owned winter cloaks and sleeping mantles only; the later Bronze Age garment recipes remain independently required. Retail sales, clothing manufacture, automatic equipment and warmth effects are not implemented here."],
+	"PBL-000090":["Rope and net supply shop","Neolithic",10,8,250,50,["hemp_rope","rawhide_cord"],"Manual custody of owned hemp rope and rawhide cord only. Nets, actual sales, manufacturing, automatic distribution and vessel or fishing bonuses are not implemented."]
 }
+# Nine original nodes from the already-staged Starter Market pack; no new
+# GLB/card payload or change to historical paid reservations is required.
+const AUX_AUTHORED_GATE:="family_1_industry"
+const AUX_AUTHORED_PACK:="Priority_Retail_004.glb"
+const AUX_AUTHORED_ROLES:={"complete":"R1","near":"R0","far":"R2","construction":"R2","damaged":"R1"}
+const AUX_AUTHORED_TRIANGLES:={
+	"PBL-000076":{"R0":432,"R1":212,"R2":68},
+	"PBL-000086":{"R0":256,"R1":160,"R2":112},
+	"PBL-000090":{"R0":248,"R1":176,"R2":92}
+}
+static func aux_authored(id:String)->bool:return AUX_AUTHORED_TRIANGLES.has(id)
 const AUX_HAUL:="BLD-000781"
 static func aux_has(id:String)->bool:return AUX_STORES.has(id)
 static func aux_matches(d:Dictionary)->bool:

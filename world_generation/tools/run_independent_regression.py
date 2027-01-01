@@ -71,7 +71,7 @@ CORE = {
     'game/tests/verify_ag_batch1_acceptance.gd': ('AG_BATCH1_ACCEPTANCE_QA checks=71 failures=0', 360),
     'game/tests/verify_build_browse_cache.gd': ('BUILD_BROWSE_CACHE_QA ', 180),
     'game/tests/verify_build_card_truth.gd': ('BUILD_CARD_TRUTH_QA checks=66 failures=0', 360),
-    'game/tests/verify_aux_asset_guide.gd': ('AUX_ASSET_GUIDE_QA checks=99 failures=0', 360),
+    'game/tests/verify_aux_asset_guide.gd': ('AUX_ASSET_GUIDE_QA checks=143 failures=0', 360),
     'game/tests/verify_finite_metal_import_session.gd': ('FINITE_METAL_IMPORT_SESSION_QA ', 500),
     'game/tests/verify_finite_metal_import_modern.gd': ('FINITE_METAL_IMPORT_MODERN_QA ', 500),
     'game/tests/verify_city_density_redevelopment.gd': ('CITY_DENSITY_REDEVELOPMENT_QA ', 360),
@@ -162,6 +162,8 @@ CORE = {
     'game/tests/verify_complete_asset_guide.gd': ('COMPLETE_ASSET_GUIDE_QA ', 360),
     'game/tests/verify_construction_tiles.gd': ('CITY_CONSTRUCTION_TILES_QA ', 360),
     'game/tests/verify_construction_upgrades.gd': ('CONSTRUCTION_UPGRADES_QA ', 360),
+    'game/tests/verify_material_research_live.gd': ('MATERIAL_RESEARCH_LIVE_QA ', 600),
+    'game/tests/verify_research_query_scale.gd': ('RESEARCH_QUERY_SCALE_QA ', 300),
     'game/tests/verify_crop_visuals.gd': ('CROP_VISUAL_QA ', 360),
     'game/tests/verify_expanded_crop_assets.gd': ('EXPANDED_CROP_ASSET_QA ', 360),
     'game/tests/verify_living_catalog_identity.gd': ('LIVING_CATALOG_IDENTITY_QA ', 360),
@@ -176,6 +178,8 @@ CORE = {
     'game/tests/verify_volcanic_margin_stock.gd': ('VOLCANIC_MARGIN_QA ', 360),
     'game/tests/verify_granite_margin_stock.gd': ('GRANITE_MARGIN_QA ', 360),
     'game/tests/verify_limestone_margin_stock.gd': ('LIMESTONE_MARGIN_QA ', 360),
+    'game/tests/verify_spring_seep_stock.gd': ('SPRING_SEEP_QA ', 180),
+    'game/tests/verify_halite_coast_stock.gd': ('HALITE_COAST_QA ', 180),
     'game/tests/verify_limestone_downstream.gd': ('LIMESTONE_DOWNSTREAM_QA ', 360),
     'game/tests/verify_village_kiln_roof_tile.gd': ('VILLAGE_KILN_ROOF_QA ', 360),
     'game/tests/verify_paid_kiln_sites.gd': ('PAID_KILN_SITES_QA ', 360),
@@ -184,6 +188,7 @@ CORE = {
     'game/tests/verify_city_storage_discoverability.gd': ('CITY_STORAGE_DISCOVERABILITY_QA ', 360),
     'game/tests/verify_city_storage_local_haul.gd': ('CITY_STORAGE_LOCAL_HAUL_QA ', 360),
     'game/tests/verify_auxiliary_storage.gd': ('AUXILIARY_STORAGE_QA ', 360),
+    'game/tests/verify_aux_supply_shops_session.gd': ('AUX_SUPPLY_SHOPS_SESSION_QA ', 360),
     'game/tests/verify_city_storage_local_haul_session.gd': ('CITY_STORAGE_LOCAL_HAUL_SESSION_QA ', 360),
     'game/tests/verify_city_storage_overview.gd': ('CITY_STORAGE_OVERVIEW_QA ', 360),
     'game/tests/verify_city_storage_overview_panel.gd': ('CITY_STORAGE_OVERVIEW_PANEL_QA ', 360),
@@ -632,11 +637,67 @@ def imported_tree_identity(root: Path) -> dict:
     return {"files":count,"bytes":size,"sha256":h.hexdigest()}
 
 
-def prepare_worker(snapshot: Path, output: Path, external: list[dict]) -> tuple[Path,dict]:
+MAX_WORKERS = 20
+# Conservative workstation-only guard, not a measured Android memory budget.
+WORKER_RAM_BYTES = 2 * 1024**3
+HOST_RESERVE_BYTES = 1024**3
+
+def host_capacity(output: Path) -> dict:
+    """Snapshot resources before duplicating imported trees; no optimistic guesses."""
+    try:
+        cpus=len(os.sched_getaffinity(0))
+    except (AttributeError,OSError):
+        cpus=os.cpu_count() or 1
+    available=None
+    try:
+        for line in Path("/proc/meminfo").read_text().splitlines():
+            if line.startswith("MemAvailable:"):
+                available=int(line.split()[1])*1024
+                break
+    except (OSError,ValueError,IndexError):
+        pass
+    # Container limits can be lower than Linux host MemAvailable.
+    for maximum,current in (
+        ("/sys/fs/cgroup/memory.max","/sys/fs/cgroup/memory.current"),
+        ("/sys/fs/cgroup/memory/memory.limit_in_bytes","/sys/fs/cgroup/memory/memory.usage_in_bytes"),
+    ):
+        try:
+            cap=Path(maximum).read_text().strip()
+            if cap!="max":
+                remaining=max(0,int(cap)-int(Path(current).read_text().strip()))
+                available=remaining if available is None else min(available,remaining)
+        except (OSError,ValueError):
+            continue
+    return {"cpu_count":max(1,cpus),"available_ram_bytes":available,
+            "free_disk_bytes":shutil.disk_usage(output).free}
+
+def worker_plan(requested: int, parallel_tests: int, snapshot_bytes: int, capacity: dict) -> dict:
+    """Choose a safe upper bound, reserving host RAM and disk for logs and processes."""
+    ram=capacity["available_ram_bytes"]
+    ram_cap=max(1,(ram-HOST_RESERVE_BYTES)//WORKER_RAM_BYTES) if ram is not None else 1
+    disk_cap=1+max(0,(capacity["free_disk_bytes"]-HOST_RESERVE_BYTES)//max(1,snapshot_bytes))
+    caps={"request":requested,"parallel_tests":max(1,parallel_tests),
+          "cpu":max(1,capacity["cpu_count"]),"ram":ram_cap,"disk":disk_cap}
+    return {"requested":requested,"effective":max(1,min(caps.values())),
+            "caps":caps,**capacity,"snapshot_copy_bytes":snapshot_bytes,
+            "per_worker_ram_reserve_bytes":WORKER_RAM_BYTES,
+            "host_reserve_bytes":HOST_RESERVE_BYTES}
+
+def largest_parallel_wave(selected, mobile_script):
+    biggest=current=0
+    for script in selected:
+        if script==mobile_script:current=0
+        else:
+            current+=1;biggest=max(biggest,current)
+    return biggest
+
+def prepare_worker(snapshot: Path, output: Path, external: list[dict], number: int=2,
+                   expected: dict | None=None) -> tuple[Path,dict]:
     """Copy already imported exact project and read-only evidence independently."""
-    parent=output/"worker-2";parent.mkdir()
+    if not 2<=number<=MAX_WORKERS:raise ValueError("invalid worker number")
+    parent=output/f"worker-{number}";parent.mkdir()
     dest=parent/"project"
-    expected=imported_tree_identity(snapshot)
+    expected=expected if expected is not None else imported_tree_identity(snapshot)
     shutil.copytree(snapshot,dest,symlinks=False)
     actual=imported_tree_identity(dest)
     if actual!=expected:raise ValueError("imported worker copy differs from verified snapshot")
@@ -745,7 +806,7 @@ def main() -> int:
     parser.add_argument("--suite",choices=list(SUITES),default="all",help="all = independent only; complete = independent + native (requires compiled host bridge)")
     parser.add_argument("--only",action="append",choices=sorted(ALL),help="choose explicit tests; repeat")
     parser.add_argument("--timeout-factor",type=float,default=1.0)
-    parser.add_argument("--workers",type=int,choices=(1,2),default=1,help="opt-in two independently imported snapshot copies; default serial")
+    parser.add_argument("--workers",type=int,choices=range(1,MAX_WORKERS+1),default=1,help="opt-in up to 20 isolated workers, conservatively capped by CPU/RAM/disk; default serial")
     parser.add_argument("--source-label",default="local staged snapshot (not immutable remote verification)")
     args=parser.parse_args()
     project=args.project.resolve()
@@ -824,12 +885,19 @@ def main() -> int:
                 write_json(result_path,summary)
                 return 1
         stages=[snapshot]
-        if args.workers==2 and any(script!=mobile_script for script in selected):
+        if args.workers>1 and largest_parallel_wave(selected,mobile_script)>1:
             copy_start=time.monotonic()
-            second,identity=prepare_worker(snapshot,output,external_evidence)
-            stages.append(second)
+            identity=imported_tree_identity(snapshot)
+            size=identity["bytes"]+sum(row["bytes"] for row in external_evidence)
+            plan=worker_plan(args.workers,largest_parallel_wave(selected,mobile_script),
+                             size,host_capacity(output))
+            summary["worker_limits"]=plan
+            for number in range(2,plan["effective"]+1):
+                stage,_=prepare_worker(snapshot,output,external_evidence,number,identity)
+                stages.append(stage)
             summary["worker_snapshot_identity"]=identity
             summary["worker_snapshot_copy_seconds"]=round(time.monotonic()-copy_start,3)
+        summary["effective_workers"]=len(stages)
         summary["worker_project_paths"]=[str(stage) for stage in stages]
         write_json(result_path,summary)
         def record(index,row):

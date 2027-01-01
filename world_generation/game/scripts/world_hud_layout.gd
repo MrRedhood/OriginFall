@@ -624,8 +624,8 @@ func _review_research_prerequisite()->void:
 
 func _catalog_summary(state:Dictionary)->String:
 	if not state.has("grant_count"):return ""
-	return "Research progress • %d/%d families completed\nFull catalog • %d distinct technology grants, %d gated buildings, %d linked recipes"%[
-		int(state.purchased_count),int(state.node_count),int(state.grant_count),int(state.gated_building_count),int(state.recipe_count)]
+	return "Research progress • %d/%d playable families completed\nFull catalog • %d reference-only families, %d distinct technology grants, %d gated buildings, %d linked recipes"%[
+		int(state.get("purchased_playable_count",state.purchased_count)),int(state.get("playable_node_count",state.node_count)),int(state.get("reference_node_count",0)),int(state.grant_count),int(state.gated_building_count),int(state.recipe_count)]
 
 static func _research_horizon_text(horizon:Dictionary)->String:
 	if horizon.is_empty():return ""
@@ -710,9 +710,12 @@ func _refresh_research()->void:
 		_research_filter.add_item(str(category))
 		if category==_research_category:_research_filter.select(_research_filter.item_count-1)
 	_research_branch_filter.clear();_research_branch_filter.add_item("All branches");_research_branch_filter.set_item_metadata(0,"")
+	_research_branch_filter.tooltip_text="Branch counts show purchased / playable families; reference-only designs are not progression requirements"
 	var branch_found:bool=_research_branch.is_empty()
 	for branch in state.get("branches",[]):
-		_research_branch_filter.add_item(str(branch.name)+" ("+str(branch.count)+")")
+		var playable:=int(branch.get("playable_count",branch.count))
+		var owned:=int(branch.get("purchased_playable_count",0))
+		_research_branch_filter.add_item(str(branch.name)+" (%d/%d)"%[owned,playable])
 		var index:=_research_branch_filter.item_count-1
 		_research_branch_filter.set_item_metadata(index,str(branch.id))
 		if str(branch.id)==_research_branch:_research_branch_filter.select(index);branch_found=true
@@ -746,6 +749,17 @@ func _refresh_research()->void:
 	if index>=0:_research_list.select(index)
 	_describe_research()
 
+## Whole path cost is a budget estimate, not a purchase command. The
+## existing button still opens only one exact missing predecessor.
+static func _research_path_text(path:Dictionary)->String:
+	if int(path.get("remaining_steps",0))<=1:return ""
+	var rows:PackedStringArray=["Remaining research path: %d RP across %d families (one at a time)"%[int(path.total_cost),int(path.remaining_steps)]]
+	if int(path.shortfall)>0:rows.append("Earn %d more RP for the whole path."%int(path.shortfall))
+	if not str(path.era).is_empty():rows.append("Later steps need "+str(path.era)+".")
+	for step in path.next_steps:rows.append("%s · %s · %d RP"%[str(step.name),str(step.era),int(step.cost)])
+	if int(path.omitted_steps)>0:rows.append("+%d further steps"%int(path.omitted_steps))
+	return "\n".join(rows)
+
 func _describe_research()->void:
 	if is_instance_valid(_research_prerequisite):
 		_research_prerequisite.hide();_research_prerequisite.disabled=true
@@ -761,6 +775,8 @@ func _describe_research()->void:
 		elif not str(row.prerequisite).is_empty():lines.append("Prerequisite • "+str(row.prerequisite))
 		if row.unlocked:lines.append("Paid %d RP%s"%[int(row.get("paid_cost",row.cost))," (legacy cost retained)" if row.get("legacy_cost_preserved",false) else ""])
 		else:lines.append("Cost: %d RP"%int(row.cost))
+		var path_text:=_research_path_text(row.get("remaining_path",{}))
+		if not path_text.is_empty():lines.append(path_text)
 		if not _research_summary.is_empty():lines.append(_research_summary)
 		lines.append("Unlocks "+str(row.get("playable_building_count",row.buildings.size()))+" operational building plans and "+str(row.grants.size())+" knowledge prerequisites.")
 		if row.has("playability_reason"):lines.append(str(row.playability_reason))

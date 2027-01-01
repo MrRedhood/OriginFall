@@ -75,7 +75,7 @@ func run()->void:
 		ck(hud.open_research_family("medicine_advanced"),"Exact current locked research deep link")
 		await frames()
 		check_panel(hud,s,screen,false)
-		ck(hud._research_prerequisite.visible and not hud._research_prerequisite.disabled and hud._research_unlock.disabled,"Actual current prerequisite navigation available; no points to buy")
+		ck(hud._research_prerequisite.visible and not hud._research_prerequisite.disabled and hud._research_unlock.disabled and hud._research_info.text.contains("Remaining research path:") and hud._research_info.text.contains("Novice Medicine") and hud._research_info.text.contains("Intermediate Medicine") and hud._research_info.text.contains("one at a time") and hud._research_info.text.contains("playable families completed") and hud._research_branch_filter.tooltip_text.contains("purchased / playable"),"Actual locked navigation and complete ordered path; no points to buy")
 		var prior:String=s.research.nodes["medicine_advanced"].prior
 		await click(hud._research_prerequisite)
 		ck(hud._research_selection==prior and hud._research_info.text.contains("Education clocks"),"Physical prerequisite route retains clock evidence")

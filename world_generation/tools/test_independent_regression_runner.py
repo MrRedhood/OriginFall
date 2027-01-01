@@ -164,11 +164,11 @@ class RunnerTest(unittest.TestCase):
         while proc.exists() and time.monotonic()<end:
             try:
                 if proc.read_text().split(") ",1)[1][0]=="Z":break
-            except FileNotFoundError:break
+            except (FileNotFoundError,ProcessLookupError):break
             time.sleep(.02)
         if proc.exists():
             try:self.assertEqual(proc.read_text().split(") ",1)[1][0],"Z")
-            except FileNotFoundError:pass
+            except (FileNotFoundError,ProcessLookupError):pass
 
     def test_mobile_project_import_and_test_never_write_input(self):
         project=self.dir/"source";mobile=self.dir/"mobile-source";out=self.dir/"out"
@@ -212,6 +212,56 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual(result["unclassified_scripts"],["game/tests/unknown.gd"])
         self.assertEqual(result["missing_scripts"],[missing])
         self.assertEqual([r["script"] for r in result["results"]],[script,missing])
+
+
+    def test_worker_capacity_bounded_and_unknown_memory_serial(self):
+        gib=1024**3
+        capacity={"cpu_count":32,"available_ram_bytes":64*gib,"free_disk_bytes":64*gib}
+        self.assertEqual(runner.worker_plan(20,38,2*gib,capacity)["effective"],20)
+        self.assertEqual(runner.worker_plan(20,38,2*gib,{**capacity,"cpu_count":8})["effective"],8)
+        self.assertEqual(runner.worker_plan(20,38,2*gib,{**capacity,"available_ram_bytes":9*gib})["effective"],4)
+        self.assertEqual(runner.worker_plan(20,38,2*gib,{**capacity,"free_disk_bytes":5*gib})["effective"],3)
+        self.assertEqual(runner.worker_plan(20,38,2*gib,{**capacity,"available_ram_bytes":None})["effective"],1)
+        self.assertEqual(runner.worker_plan(20,2,2*gib,capacity)["effective"],2)
+        self.assertEqual(runner.worker_plan(20,0,2*gib,capacity)["effective"],1)
+        self.assertEqual(runner.worker_plan(1,38,2*gib,capacity)["effective"],1)
+        self.assertEqual(runner.largest_parallel_wave(["a","b","m","c","d","e","m"],"m"),3)
+
+    def test_twenty_worker_scheduler_preserves_unique_stage_and_order(self):
+        stages=[self.dir/f"stage-{i}" for i in range(20)]
+        selected=[f"test-{i}.gd" for i in range(40)]
+        for stage in stages:
+            stage.mkdir()
+            for script in selected:(stage/script).write_text("fixture")
+        lock=threading.Lock();barrier=threading.Barrier(20);active=set();seen=set();reports=[];peak=0
+        def fake(cmd,cwd,env,log,timeout,supervisor):
+            nonlocal peak
+            with lock:
+                self.assertNotIn(cwd,active);active.add(cwd);peak=max(peak,len(active))
+                self.assertNotIn(env["XDG_DATA_HOME"],seen);seen.add(env["XDG_DATA_HOME"])
+            if int(cmd[-1].split("-")[1].split(".")[0])<20:barrier.wait(timeout=10)
+            log.write_text("DONE failures=0\n")
+            with lock:active.remove(cwd)
+            return 0,False,.01
+        with patch.object(runner,"ALL",{s:("DONE",5) for s in selected}),patch.object(runner,"run_command",fake):
+            runner.execute_tests(selected,stages,stages[0],"mobile.gd",self.dir,Path("/bin/true"),1,
+                runner.ProcessSupervisor(),lambda i,r:reports.append((i,r["script"],r["status"])))
+        self.assertEqual(peak,20)
+        self.assertEqual(len(seen),40)
+        self.assertEqual(reports,list(zip(range(1,41),selected,["pass"]*40)))
+
+    def test_multiple_worker_copies_independent(self):
+        out=self.dir/"out";snapshot=out/"project";snapshot.mkdir(parents=True)
+        (snapshot/"project.godot").write_text("project")
+        identity=runner.imported_tree_identity(snapshot)
+        copies=[runner.prepare_worker(snapshot,out,[],n,identity)[0] for n in (2,3,4)]
+        self.assertEqual(len(set(copies)),3)
+        for n,copy in enumerate(copies):
+            self.assertEqual(runner.imported_tree_identity(copy),identity)
+            (copy/"project.godot").write_text(str(n))
+        self.assertEqual((snapshot/"project.godot").read_text(),"project")
+        self.assertEqual([(copy/"project.godot").read_text() for copy in copies],["0","1","2"])
+        with self.assertRaises(ValueError):runner.prepare_worker(snapshot,out,[],21,identity)
 
     def test_parallel_abort_cancels_active_work(self):
         stages=[self.dir/"worker1",self.dir/"worker2"];selected=["a.gd","b.gd"]

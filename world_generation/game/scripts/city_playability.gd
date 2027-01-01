@@ -47,7 +47,7 @@ const INSTITUTES:={"BLD-000921":3,"BLD-000922":3,"BLD-000923":3,"BLD-000924":3,"
 const DIRECT_METHODS:=[
 	"currency_cloth","currency_metal","currency_paper","currency_digital",
 	"construction_organization","construction_methods","construction_mechanization",
-	"material_efficiency","material_efficiency_advanced","demolition_salvage",
+	"material_efficiency","material_efficiency_advanced","material_precision_prefab","material_modular_fabrication","demolition_salvage",
 	"demolition_recovery","demolition_recycling","animal_processing","safety_watch",
 	"safety_police","agriculture_basic","agriculture_irrigated","agriculture_specialized",
 	"education_school","education_advanced","education_university","outdoor_lighting",

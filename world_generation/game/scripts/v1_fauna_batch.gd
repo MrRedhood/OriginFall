@@ -7,6 +7,9 @@ const MAX_MODELS := 68 # 34 checked V1 animal presentations × R1/R2
 const MAX_ACTORS := 512 # presenter hard maximum
 const MAX_BUCKETS := MAX_ACTORS
 const MAX_FAR_TRIANGLES := 150
+# Capacity grows by powers of two. Return idle retained slots after a
+# quarter-full threshold, with headroom for a nearby herd to regrow.
+const MIN_CAPACITY := 4
 var _records:Dictionary={}
 var _buckets:Dictionary={}
 var _actors:Dictionary={}
@@ -173,43 +176,67 @@ func _recompute_bounds(bucket:Dictionary,record:Dictionary)->void:
 		var b:AABB=t*record.mesh_bounds
 		box=b if i==0 else box.merge(b)
 	if not ids.is_empty():
-		bucket.bounds=box
-		bucket.mm.custom_aabb=box.grow(0.01)
+		if bucket.bounds!=box:
+			bucket.bounds=box
+			bucket.mm.custom_aabb=box.grow(0.01)
 
 ## Expand immediately so a new transform is never culled with stale bounds;
 ## shrink once per process frame per changed bucket, not once per actor.
 func _queue_bounds(key:String,bucket:Dictionary,record:Dictionary,t:Transform3D)->void:
 	var b:AABB=t*record.mesh_bounds
-	bucket.bounds=b if bucket.ids.size()==1 else (bucket.bounds as AABB).merge(b)
-	bucket.mm.custom_aabb=(bucket.bounds as AABB).grow(0.01)
+	var expanded:AABB=b if bucket.ids.size()==1 else (bucket.bounds as AABB).merge(b)
+	if expanded!=bucket.bounds:
+		bucket.bounds=expanded
+		bucket.mm.custom_aabb=expanded.grow(0.01)
 	_dirty[key]=true
 	set_process(true)
 
 func _process(_delta:float)->void:
+	var trimmed:=false
 	for key in _dirty.keys():
+		_dirty.erase(key)
 		if _buckets.has(key):
 			var bucket:Dictionary=_buckets[key]
-			_recompute_bounds(bucket,_records[bucket.record_key])
-	_dirty.clear()
-	set_process(false)
+			var record:Dictionary=_records[bucket.record_key]
+			_recompute_bounds(bucket,record)
+			var live:int=bucket.ids.size()
+			var current:int=bucket.mm.instance_count
+			if live>0 and current>MIN_CAPACITY and live*4<=current:
+				# At most one capacity trim/upload this frame. Later buckets
+				# will be revalidated next frame, not resized from a stale count.
+				if trimmed:
+					_dirty[key]=true
+					continue
+				_resize_capacity(bucket,record,_capacity_for(live*2))
+				trimmed=true
+	set_process(not _dirty.is_empty())
 
-func _ensure_capacity(bucket:Dictionary,record:Dictionary,needed:int)->void:
+func _capacity_for(needed:int)->int:
+	var capacity:=MIN_CAPACITY
+	while capacity<needed and capacity<MAX_ACTORS:capacity*=2
+	return mini(capacity,MAX_ACTORS)
+
+func _resize_capacity(bucket:Dictionary,record:Dictionary,capacity:int)->void:
 	var mm:MultiMesh=bucket.mm
-	if needed<=mm.instance_count:return
-	var cap:=maxi(4,mm.instance_count)
-	while cap<needed:cap*=2
-	cap=mini(cap,MAX_ACTORS)
-	mm.instance_count=cap
+	# Godot's instance_count setter reallocates/reset slots. Re-upload all
+	# dense live records before publishing visible count; preserve exact
+	# transforms, indices, mesh/material and bounds.
+	mm.instance_count=capacity
 	for i in bucket.ids.size():
 		var actor:Dictionary=_actors[bucket.ids[i]]
 		mm.set_instance_transform(i,_slot_transform(actor.transform,record,bucket))
 	mm.visible_instance_count=bucket.ids.size()
+	if not bucket.ids.is_empty():mm.custom_aabb=(bucket.bounds as AABB).grow(0.01)
+
+func _ensure_capacity(bucket:Dictionary,record:Dictionary,needed:int)->void:
+	if needed<=bucket.mm.instance_count:return
+	_resize_capacity(bucket,record,_capacity_for(needed))
 
 func _create_bucket(key:String, record_key:String,sector:Vector2i,record:Dictionary)->Dictionary:
 	var mm:=MultiMesh.new()
 	mm.transform_format=MultiMesh.TRANSFORM_3D
 	mm.mesh=record.mesh
-	mm.instance_count=4
+	mm.instance_count=MIN_CAPACITY
 	mm.visible_instance_count=0
 	var node:=MultiMeshInstance3D.new()
 	node.name="FaunaSector"

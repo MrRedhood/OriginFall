@@ -123,14 +123,19 @@ func run()->void:
 	var desk:=Desk.new();root.add_child(desk)
 	desk.configure(func(site):return session.material_trade_view(site,target_site.lat,target_site.lon,day),func(site,kind,res,units):return session.material_trade_quote(site,kind,res,units,target_site.lat,target_site.lon,day),func(cmd):return session.command_material_trade(cmd,target_site.lat,target_site.lon,day))
 	desk.refresh(target_id)
-	check(desk.visible and not desk.quote_button.disabled and desk.quote_button.custom_minimum_size.y==48 and desk.confirm_button.custom_minimum_size.y==48 and _select(desk._resource,CARGO),"Actual touch-sized terminal trade desk")
-	desk._units.value=24;desk.quote_button.pressed.emit()
-	if not _require(not desk.confirm_button.disabled and desk._quote.arrival==job and desk._quote_label.text.contains(job),"Actual terminal desk confirms exact delivery identity"):quit(1);return
+	check(desk.visible and not desk.quote_button.disabled and desk.quote_button.custom_minimum_size.y>=48 and desk.confirm_button.custom_minimum_size.y>=48 and _select(desk._resource,CARGO),"Actual touch-sized terminal trade desk")
+	desk._keep.value=session.production.available(CARGO)-23
+	desk.max_button.pressed.emit()
+	check(desk.confirm_button.disabled and equal_value(prior,session.snapshot(ecology)),"Max cannot split a whole delivered lot to fit protected stock")
+	desk._keep.value=0;desk.max_button.pressed.emit()
+	if not _require(not desk.confirm_button.disabled and desk._quote.units==24 and int(desk._units.value)==24 and desk._quote.arrival==job and desk._quote_label.text.contains(job) and equal_value(prior,session.snapshot(ecology)),"Actual terminal Max reviews exact whole delivery identity without any transfer"):quit(1);return
 	desk.confirm_button.pressed.emit()
 	var rid:=Trade.receipt("sale",1,target_id,job)
 	if not _require(session.money.public_balance==48 and session.money.treasury==11952 and session.production.available(CARGO)==owned and session.production.reservation(rid).requirements=={CARGO:24},"Explicit actual delivery lot sale credits 48 and consumes real units exactly"):quit(1);return
 	check(not session.material_trade_quote(target_id,"sale",CARGO,24,target_site.lat,target_site.lon,day).ok and not session.command_material_trade(_trade_command(q),target_site.lat,target_site.lon,day).ok,"One delivery cannot authorize a second sale even if available stock remains")
-	desk.refresh(target_id);desk._direction.select(1);desk._direction.item_selected.emit(1)
+	desk.refresh(target_id);var after_sale_state:Dictionary=session.snapshot(ecology);desk.max_button.pressed.emit()
+	check(desk.confirm_button.disabled and equal_value(after_sale_state,session.snapshot(ecology)),"Used delivery cannot be sold again by Max review")
+	desk._direction.select(1);desk._direction.item_selected.emit(1)
 	if not _require(_select(desk._resource,"cobble"),"Select actual merchant purchase"):quit(1);return
 	var stone:int=session.production.available("cobble")
 	desk._units.value=8;desk.quote_button.pressed.emit()

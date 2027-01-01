@@ -112,6 +112,13 @@ func check_catalog_pages(research,owner)->void:
 		check(summary.gated_building_count==research.gates.size() and summary.purchased_count==research.purchased.size(),"Building gates and research progress use the ledger")
 	print("REAL_RESEARCH_CATALOG families=",view.node_count," branches=",view.branch_count," gated_buildings=",research.gates.size()," recipes=",recipe_ids.size()," grants=",grant_ids.size())
 	check(view.max_nodes==20000 and view.max_branches==500 and view.catalog_valid,"Documented catalog bounds")
+	var playable:int=research.nodes.values().filter(func(n):return n.playability=="playable").size()
+	check(view.playable_node_count==playable and view.reference_node_count==view.node_count-playable and view.purchased_playable_count==0,"Playable progression excludes reference-only research")
+	var branch_playable:=0;var branch_reference:=0
+	for branch in view.branches:
+		check(branch.playable_count+branch.reference_count==branch.count and branch.purchased_playable_count==0,"Exact playable/reference branch counts "+str(branch.id))
+		branch_playable+=int(branch.playable_count);branch_reference+=int(branch.reference_count)
+	check(branch_playable==playable and branch_reference==view.reference_node_count and filtered.playable_node_count==playable,"Whole-catalog progression remains independent of page/filter")
 	check(view.total==research.nodes.size() and view.branch_count==view.branches.size() and view.branch_count>5,"Actual family and purpose branch catalog")
 	var found:Dictionary={}
 	var offset:=0
@@ -194,6 +201,8 @@ func check_currency_costs(owner)->void:
 	check(not reloaded.restore(corrupt,10,r.ages.size()-1,r.starter),"Corrupted save cannot skip currency predecessor")
 	var currency:=r.query(owner,r.ages.size()-1,5,"Currency")
 	check(currency.total==4 and currency.nodes[0].cost==1 and currency.nodes[3].prerequisite.contains("Paper"),"Visible four-tier currency chain and prices")
+	var currency_branch:Dictionary=currency.branches.filter(func(b):return b.id=="currency")[0]
+	check(currency.purchased_playable_count==4 and currency_branch.purchased_playable_count==4 and currency_branch.playable_count==4,"Paid playable research reflected in exact branch progress")
 	check(r.query(owner,r.ages.size()-1,5,"Currency",0,2,"","",[],"researched").total==4 and r.query(owner,r.ages.size()-1,5,"Currency",0,20,"","",[],"ready").total==0,"Actual paid research filters and bounded page")
 	var chosen:=""
 	for n in r.nodes.values():
@@ -211,11 +220,63 @@ func check_currency_costs(owner)->void:
 	v4.historical_purchases.medicine_advanced=1
 	check(not again.restore(v4,10,r.ages.size()-1,r.starter),"Tampered historical charge rejected")
 
+func check_material_research(owner)->void:
+	var policy=preload("res://game/scripts/city_construction_upgrades.gd")
+	var r:=Research.new()
+	r.bind(owner,catalog,preload("res://game/scripts/independent_session.gd").TECHS)
+	var initial:=r.snapshot()
+	var route:Dictionary=r.query(owner,0,30,"All",0,1,"id:material_modular_fabrication").nodes[0].remaining_path
+	var ladder:Array=["material_efficiency","material_efficiency_advanced","material_precision_prefab","material_modular_fabrication"]
+	check(route.remaining_steps==4 and route.total_cost==17 and route.shortfall==17 and route.era=="Space Age" and route.omitted_steps==0,"Actual four-tier construction savings budget, no unearned points")
+	check(route.next_steps.map(func(n):return n.id)==ladder and route.next_steps.map(func(n):return n.cost)==[2,5,5,5],"Exact unowned purchase order and prices")
+	var detail:=HUDLayout._research_path_text(route)
+	check(detail.contains("17 RP across 4 families") and detail.contains("Earn 17 more RP") and detail.contains("Space Age"),"Real chain UI shows complete budget and later era")
+	check(r.snapshot()==initial,"Query never purchases or changes clock")
+	# Legacy points fixture only; the real research owner validates each
+	# ordered purchase and exposes tokens to the existing construction owner.
+	check(r.restore({"schema":1,"earned":25,"spent":0,"last_day":10,"purchased":{},"legacy":[]},10,r.ages.size()-1,r.starter),"Historical earned-balance fixture")
+	check(not r.buy(ladder[3],r.ages.size()-1,10).ok and r.points()==25,"Modular fabrication cannot skip prior tiers")
+	var previous_cost:=0
+	for i in ladder.size():
+		var row:Dictionary=r.nodes[ladder[i]]
+		check(row.playability=="playable" and row.cost>=1 and row.cost<=5,"Owner-backed research node "+str(row.id))
+		check(not r.buy(row.id,int(row.rank)-1,10).ok,"Cannot skip minimum age for "+str(row.id))
+		check(r.buy(row.id,int(row.rank),10).ok,"Actual paid research "+str(row.id))
+		previous_cost+=int(row.cost)
+		check(r.spent==previous_cost and owner.construction_upgrade_effects(r.techs()).material_pct==[5,10,15,20][i],"Actual construction owner reads the purchased method only")
+		check(not r.buy(row.id,int(row.rank),10).ok and r.spent==previous_cost,"No repeat purchase")
+		var remaining:Dictionary=r.query(owner,int(row.rank),30,"All",0,1,"id:material_modular_fabrication").nodes[0].remaining_path
+		check(remaining.remaining_steps==3-i and remaining.total_cost==17-previous_cost and remaining.shortfall==0,"Exact path budget decreases after successful purchase")
+	check(policy.materials({"oak_log":20,"cobble":1},owner.construction_upgrade_effects(r.techs()).material_pct)=={"oak_log":16,"cobble":1},"20% whole-unit construction saving with one-unit floor")
+	var saved:=r.snapshot()
+	var another:=Research.new();another.bind(owner,catalog,r.starter)
+	check(another.restore(JSON.parse_string(JSON.stringify(saved)),10,r.ages.size()-1,r.starter) and another.snapshot()==saved and owner.construction_upgrade_effects(another.techs()).material_pct==20,"Exact current research restore and effective construction costs")
+	var invalid:=saved.duplicate(true);invalid.purchased.erase(ladder[2]);invalid.spent-=5
+	check(not another.restore(invalid,10,r.ages.size()-1,r.starter),"Tampered current save cannot bypass precision prerequisite")
+	var historic:=saved.duplicate(true);historic.historical_purchases[ladder[2]]=5
+	check(not another.restore(historic,10,r.ages.size()-1,r.starter),"New methods cannot claim nonexistent legacy price")
+
+func check_long_research_path()->void:
+	var r:=Research.new();r.ages=["Stone Age"]
+	for i in 12:
+		var id:="path_"+str(i)
+		r._node(id,id,0,1,"path_"+str(i-1) if i>0 else "").playability="playable"
+	var route:=r._remaining_path("path_11",0,4)
+	check(route.remaining_steps==12 and route.total_cost==12 and route.shortfall==8 and route.omitted_steps==4 and route.next_steps.size()==8,"Long chain retains exact totals with bounded eight-step display")
+	check(route.next_steps.front().id=="path_0" and route.next_steps.back().id=="path_7","Long chain previews the earliest payable steps")
+	r.purchased["path_4"]=1
+	route=r._remaining_path("path_11",0,4)
+	check(route.remaining_steps==7 and route.total_cost==7 and route.next_steps.front().id=="path_5","Owned predecessor stops traversal, preserving legitimate historic purchases")
+	r.purchased.clear()
+	r.nodes.path_0.prior="path_11"
+	check(r._remaining_path("path_11",0,4).is_empty(),"Invalid cyclic path fails closed")
+
 func run()->void:
 	check_education_clocks()
 	check_fallback_clock()
 	check_horizon_report()
 	check_catalog_capacity()
+	check_long_research_path()
 	var month:=0.0;var count:=0
 	for d in 365:
 		month+=Calendar.day_seconds(d)
@@ -249,6 +310,7 @@ func run()->void:
 	check(research.locked_building("BLD-000031").is_empty() and research.locked_building("BLD-910003")=="Novice Medicine" and research.locked_building("BLD-000116")=="Novice Medicine","Starter school free research; shared medicine gate")
 	check_catalog_pages(research,owner)
 	check_currency_costs(owner)
+	check_material_research(owner)
 	var categories:Array=research.view(owner,0,30).categories
 	print("RESEARCH_CATEGORIES ",categories)
 	for category in ["Buildings","Food","Plants","Animals","People","Materials","Tools","Transport","Clothes","Utilities","Landscape"]:

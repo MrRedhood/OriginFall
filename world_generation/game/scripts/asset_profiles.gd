@@ -181,6 +181,9 @@ func definition(asset_id:String)->Dictionary:
 		result["find"]="Complete the original drained site; select within 160 m of the store. No aquatic siting."
 		result["acquire"]="Unlock the existing research gate and complete the original stages with owned construction materials and labor, then deposit actually owned stock."
 		result["status"]="Finite stock custody implemented; original archived art and historical compact site preview unchanged."
+		if StorageBuildings.aux_authored(asset_id):
+			result["description"]="Original authored shop exterior and existing gallery card; historical paid %d × %d m site reservation; capacity %d abstract stock units (%d units per lot)."%[int(actual.site_width_m),int(actual.site_depth_m),StorageBuildings.aux_capacity(asset_id),StorageBuildings.aux_lot(asset_id)]
+			result["status"]="Actual original R0/R1/R2 exterior and finite owned-stock custody implemented; historical construction costs, research and reservation unchanged."
 	if not result.is_empty() and asset_id==StorageBuildings.CELLAR and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and StorageBuildings.cellar_matches(construction_catalog.definition(asset_id)):
 		result["profile_construction_scope"]="staged_construction"
 		result["description"]="Original authored cellar exterior, approximately 4.9 × 3.76 m within the historical paid 10 × 8 m reservation. Holds 300 abstract stock units, not kilograms."

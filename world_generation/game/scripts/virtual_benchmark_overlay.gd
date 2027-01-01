@@ -287,13 +287,25 @@ func _finish_sample(now:int)->void:
 	_measurement["counter_samples"]=_counter_samples
 	_measurement["counter_summary"]=counter_summary(_counter_stats)
 	_measurement["counter_scope"]="At most one snapshot per 500 ms plus endpoint; background time is the last observed completed regional tick, not a complete tick distribution. No Android PSS/thermal inside Godot."
-	var key:="%s|%s"%[_sample_signature.render_window_km,_sample_signature.game_speed]
-	if not _samples_by_workload.has(key) and _history_order.size()>=MAX_HISTORY:_samples_by_workload.erase(_history_order.pop_front())
-	_history_order.erase(key);_history_order.append(key);_samples_by_workload[key]=_measurement.duplicate(true)
+	_store_sample(_measurement)
 	if OS.is_debug_build():_log_sample(_measurement)
-	_sample_status="Sample complete."
+	_sample_status="Sample complete · %d retained."%_history_order.size()
 	_reset_sample_controls()
 	_refresh()
+
+## Same window/speed can be measured under different quality or frame caps.
+## Keep the latest full sample per exact workload/duration; bounded to 12.
+static func history_key(measurement:Dictionary)->String:
+	var start:Dictionary=measurement.get("start_workload",{})
+	var signature:=workload_signature(start)
+	return JSON.stringify([signature.world_seed,signature.render_window_km,signature.game_speed,
+		signature.quality,signature.fps_cap,signature.auto_quality,measurement.get("requested_duration_seconds")])
+
+func _store_sample(measurement:Dictionary)->void:
+	var key:=history_key(measurement)
+	if not _samples_by_workload.has(key) and _history_order.size()>=MAX_HISTORY:_samples_by_workload.erase(_history_order.pop_front())
+	_history_order.erase(key);_history_order.append(key);_samples_by_workload[key]=measurement.duplicate(true)
+	if is_instance_valid(_copy_button):_copy_button.text="Copy report (%d)"%_history_order.size()
 
 ## Both complete compact records fit Android's bounded print transport.
 ## The detailed clipboard report retains min/mean/max/last and full context.
