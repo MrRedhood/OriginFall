@@ -44,7 +44,8 @@ func run()->void:
 	hud.configure_stocks(func():return {"oak_branch":54,"maple_log":18,"rainwater":14})
 	var catalog=Catalog.new();ck(catalog.valid,"real catalog valid")
 	hud.enable_city_layout(func(group):clicks.append(group),func():return {"population":30,"temperature":23,"research_points":0},func():return {"oak_branch":54,"maple_log":18,"rainwater":14},catalog)
-	hud.configure_city_journal(func():return {"day":15,"entries":[{"day":15,"text":"Thirty citizens settled"}]},Callable())
+	var journal_state:Dictionary={"day":15,"entries":[{"day":15,"text":"Thirty citizens settled"}]}
+	hud.configure_city_journal(func():return journal_state,Callable())
 	hud.configure_city_research(func():return {},Callable())
 	hud.configure_city_finance(func():return {})
 	hud.configure_city_workforce(func():return {})
@@ -64,7 +65,22 @@ func run()->void:
 		ck(not rect(hud._city_stats).intersects(rect(hud._speed_picker)),"stats no speed overlap")
 		ck(not rect(hud._city_stock_scroll).intersects(rect(hud._journal_button)),"stock/event separate")
 		ck(not rect(hud._city_stock_scroll).intersects(rect(hud._city_dock_scroll)),"stock/dock separate")
+		ck(hud._city_stat_chips.size()==3,"three separate status chips")
+		for i in hud._city_stat_chips.size():
+			var chip:Dictionary=hud._city_stat_chips[i]
+			ck(chip.panel.visible and bounds.encloses(rect(chip.panel)),"visible status chip in physical bounds")
+			if i>0:ck(not rect(chip.panel).intersects(rect(hud._city_stat_chips[i-1].panel)),"separate status chips")
+		ck(hud._city_stat_chips[0].label.text==hud._city_stat_values[0],"population chip preserves live status")
 		var timber:Button=hud._stock_group_buttons["Timber"]
+		var badge:Dictionary=hud._stock_badges["Timber"]
+		ck(badge.count.text=="72" and rect(badge.body).size.y<rect(timber).size.y,"slim badge shows actual stock with larger touch target")
+		ck(badge.body.mouse_filter==Control.MOUSE_FILTER_IGNORE and badge.icon.mouse_filter==Control.MOUSE_FILTER_IGNORE,"badge cannot intercept stock touch")
+		journal_state["pending"]={"name":"Test choice"}
+		hud._refresh_journal()
+		ck((hud._journal_button.get_theme_stylebox("normal") as StyleBoxFlat).bg_color==HUD.MAROON and "Test choice" in hud._journal_button.text,"urgent decision retains actual name and maroon")
+		journal_state.erase("pending")
+		hud._refresh_journal()
+		ck((hud._journal_button.get_theme_stylebox("normal") as StyleBoxFlat).bg_color==HUD.CITY_SEA,"ordinary journal is teal")
 		ck(timber.text=="Timber\n72","exact live amount")
 		await press(timber);ck(hud._stock_dialog.visible,"real inventory opens");hud.close_details_if_open()
 		if hud._dock_next.visible:
@@ -72,7 +88,10 @@ func run()->void:
 			await press(hud._dock_next);ck(hud._city_dock_scroll.scroll_horizontal>prior,"actual next arrow")
 			await press(hud._dock_prev);ck(hud._city_dock_scroll.scroll_horizontal==prior,"actual previous arrow")
 		hud._city_dock_scroll.ensure_control_visible(hud._city_categories[0]);await frames()
-		await press(hud._city_categories[0]);ck("Homes" in clicks,"actual category handler")
+		var home:Button=hud._city_categories[0]
+		var circular:=home.get_theme_stylebox("normal") as StyleBoxFlat
+		ck(circular.corner_radius_top_left>=floori(home.size.y*.45) and rect(home).size.y>=47.5,"circular category surface preserves 48px hitbox")
+		await press(home);ck("Homes" in clicks,"actual category handler")
 		print("HUD ",screen," top=",rect(hud._city_stats)," clock=",rect(clock)," dock=",rect(hud._city_dock_scroll)," rail=",rect(hud._city_stock_scroll)," event=",rect(hud._journal_button)," stats toggle=",rect(bench._toggle)," arrows=",hud._dock_next.visible," dock required=",hud._city_dock_row.get_combined_minimum_size())
 		await frames()
 	print("COMPACT_CITY_HUD_QA checks=",checks," failures=",fails)

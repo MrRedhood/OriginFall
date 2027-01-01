@@ -2,6 +2,8 @@ extends Control
 const Camp=preload("res://game/scripts/settler_camp.gd")
 const ClimateScenarios=preload("res://game/scripts/virtual_world_environment.gd")
 const StartPresets=preload("res://game/scripts/virtual_start_presets.gd")
+const SetupPanel=preload("res://game/ui/world_setup_panel.gd")
+const SetupPreview=preload("res://game/scripts/world_setup_preview.gd")
 const ScreenGeometry=preload("res://game/scripts/physical_screen_geometry.gd")
 ## Standalone main menu. Saved-world UI is metadata-only, not a simulation loader.
 signal start_requested(seed: int, load_existing: bool)
@@ -18,7 +20,7 @@ const INK := UI.INK
 const MUTED := UI.MUTED
 const TEAL := UI.TEAL
 const BG := UI.BG
-enum Page { HOME, PLAY, SETTINGS }
+enum Page { HOME, PLAY, SETTINGS, SETUP }
 var storage := Storage.new()
 var settings: Dictionary
 var page := Page.HOME
@@ -45,6 +47,8 @@ var _home_actions:PanelContainer
 var _saved_heading:Label
 var _saved_section:VBoxContainer
 var _play_jump:Button
+var _setup_panel
+var _setup_request:Dictionary={}
 const GOLD:=Color("#d8bb85")
 const BASE_TOUCH:=60.0
 
@@ -133,6 +137,7 @@ func _adapt_layout()->void:
 			var popup:PopupMenu=picker.get_popup()
 			popup.add_theme_font_size_override("font_size",roundi(18.0*float(settings.menu_scale)))
 			popup.add_theme_constant_override("v_separation",ceili(_touch_height()))
+	if is_instance_valid(_setup_panel):_setup_panel.refresh_touch_floor(_touch_height())
 	# Small centered nav buttons must keep their physical width as well as
 	# height at 75% scale; recompute rather than retaining a larger resize.
 	var back:=_nav.get_node_or_null("BackButton") as Button
@@ -161,6 +166,7 @@ func _clear_container(container:Container)->void:
 		child.queue_free()
 
 func _clear() -> void:
+	_setup_panel=null;_setup_request.clear()
 	_responsive_rows.clear()
 	_home_flow=null;_home_hero=null;_home_actions=null
 	_saved_heading=null;_saved_section=null;_play_jump=null
@@ -195,7 +201,7 @@ func _button(text_value: String, target: Callable, node_name: String = "") -> Bu
 	b.text_overrun_behavior=TextServer.OVERRUN_NO_TRIMMING
 	b.clip_text=false
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	if node_name in ["PlayButton", "StartNewButton", "SavePreferencesButton", "NativeSettlementButton"]:
+	if node_name in ["PlayButton", "MapSetupButton", "StartPreparedWorld", "SavePreferencesButton", "NativeSettlementButton"]:
 		UI.apply_primary(b)
 	b.pressed.connect(target)
 	return b
@@ -214,9 +220,9 @@ func _tag(parent:Container,text_value:String,color:Color=GOLD)->void:
 	var label:=_label(text_value,13,color)
 	parent.add_child(label)
 
-func _page_header(kicker:String,title:String,subtitle:String)->void:
+func _page_header(kicker:String,title:String,subtitle:String,to_worlds:bool=false)->void:
 	_nav.show()
-	var back:=_button("‹  Back",show_home,"BackButton")
+	var back:=_button("‹  Back",show_play if to_worlds else show_home,"BackButton")
 	back.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN
 	back.custom_minimum_size.x=100
 	_nav.add_child(back)
@@ -287,6 +293,10 @@ func _v1_package()->bool:
 	return ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1"
 
 func show_play() -> void:
+	var from_setup:=page==Page.SETUP and is_instance_valid(_setup_panel)
+	var prior_seed:String=_setup_panel.seed_field.text if from_setup else ""
+	var prior_difficulty:String=_setup_panel.difficulty() if from_setup else "normal"
+	var prior_climate:String=_setup_panel.climate() if from_setup else "temperate"
 	page=Page.PLAY
 	_clear()
 	_page_header("WORLD SELECT","Choose a world","Offline worlds • Separate saves • Independent simulation owners")
@@ -295,11 +305,20 @@ func show_play() -> void:
 	var primary_modes:=_flow(body,880.0)
 	var new_card:=_card(primary_modes,true)
 	_tag(new_card,"01  /  SEAMLESS WORLD",TEAL)
-	new_card.add_child(_label("Independent world",24))
+	var title_row:=HBoxContainer.new()
+	title_row.add_theme_constant_override("separation",8);new_card.add_child(title_row)
+	var new_heading:=_label("New settlement",24)
+	new_heading.size_flags_horizontal=Control.SIZE_EXPAND_FILL;title_row.add_child(new_heading)
+	var map_setup:=_button("Start New",show_map_setup,"MapSetupButton")
+	map_setup.size_flags_horizontal=Control.SIZE_SHRINK_END;UI.apply_primary(map_setup)
+	map_setup.tooltip_text="Create the map, preview real terrain and choose your starting area before placing the camp."
+	title_row.add_child(map_setup)
+	new_card.add_child(_label("Optional quick start · suggested camp",14,MUTED))
 	seed_editor=LineEdit.new()
 	seed_editor.name="WorldSeed"
 	seed_editor.placeholder_text="World seed (blank = random)"
 	seed_editor.max_length=20
+	seed_editor.text=prior_seed
 	seed_editor.add_theme_font_size_override("font_size",roundi(20.0*float(settings.menu_scale)))
 	seed_editor.custom_minimum_size.y=BASE_TOUCH
 	seed_editor.text_changed.connect(_validate_seed)
@@ -316,9 +335,11 @@ func show_play() -> void:
 	for id in Camp.DIFFICULTIES:
 		difficulty_picker.add_item(Camp.difficulty_name(id))
 		difficulty_picker.set_item_metadata(difficulty_picker.item_count-1,id)
-	difficulty_picker.select(Camp.DIFFICULTIES.find("normal"))
+	difficulty_picker.select(Camp.DIFFICULTIES.find(prior_difficulty))
 	launch_row.add_child(difficulty_picker)
-	start_button=_button("Start New",_start_new,"StartNewButton")
+	# Legacy node ID remains for existing direct-start test probes; the
+	# visible secondary action is explicit Quick start, not Start New.
+	start_button=_button("Quick start",_start_new,"StartNewButton")
 	launch_row.add_child(start_button)
 	opening_hint=_label("",16,MUTED)
 	opening_hint.tooltip_text="Opening construction stock also varies. No ongoing bonus; seed and population unchanged."
@@ -332,7 +353,7 @@ func show_play() -> void:
 	for climate in ClimateScenarios.CLIMATE_IDS:
 		climate_picker.add_item("Climate: "+ClimateScenarios.climate_name(climate))
 		climate_picker.set_item_metadata(climate_picker.item_count-1,climate)
-	climate_picker.select(ClimateScenarios.CLIMATE_IDS.find("temperate"))
+	climate_picker.select(ClimateScenarios.CLIMATE_IDS.find(prior_climate))
 	var climate_row:=HBoxContainer.new()
 	climate_row.add_theme_constant_override("separation",8)
 	new_card.add_child(climate_row)
@@ -408,18 +429,60 @@ func show_play() -> void:
 		var load_button:=_button("Load World",_load_world.bind(int(record.seed)),"LoadSeed_"+str(record.seed))
 		load_button.custom_minimum_size.x=150;load_button.size_flags_horizontal=Control.SIZE_FILL
 		line.add_child(load_button)
-	_page_feedback("Choose a world mode or continue an independent save.")
+	_page_feedback("Choose a world mode, quick start, map setup or continue a save.")
+	if not prior_seed.is_empty():_validate_seed(prior_seed)
 	_adapt_layout()
 
 func requested_difficulty()->String:
+	if not _setup_request.is_empty():return str(_setup_request.difficulty)
 	if difficulty_picker==null or difficulty_picker.selected<0:return "normal"
 	var id:Variant=difficulty_picker.get_item_metadata(difficulty_picker.selected)
 	return id if Camp.valid_difficulty(id) else "normal"
 
 func requested_climate()->String:
+	if not _setup_request.is_empty():return str(_setup_request.climate)
 	if climate_picker==null or climate_picker.selected<0:return "temperate"
 	var id:Variant=climate_picker.get_item_metadata(climate_picker.selected)
 	return id if ClimateScenarios.valid_climate(id) else "temperate"
+
+func show_map_setup()->void:
+	# Keep Quick Start and existing save/native paths intact. The dedicated
+	# map creator is the primary verified starting-area path.
+	var seed_text:=seed_editor.text if is_instance_valid(seed_editor) else ""
+	var difficulty:=requested_difficulty();var climate:=requested_climate()
+	page=Page.SETUP;_clear()
+	_page_header("NEW SETTLEMENT","Create your map","Choose a seed, weather and supplies, then preview actual terrain and select your starting region.",true)
+	_page_feedback("Generate a preview to choose a real starting site.")
+	var launch:=_button("Start settlement",_launch_prepared_setup,"StartPreparedWorld")
+	launch.disabled=true;UI.apply_primary(launch);_footer.add_child(launch)
+	_setup_panel=SetupPanel.new()
+	_setup_panel.name="WorldSetupPanel"
+	_setup_panel.configure(seed_text,difficulty,climate,float(settings.menu_scale),_touch_height())
+	_setup_panel.feedback_changed.connect(func(text:String,ready:bool):
+		if is_instance_valid(status):status.text=text
+		if is_instance_valid(launch):launch.disabled=not ready)
+	_setup_panel.launch_requested.connect(_prepared_setup_requested)
+	body.add_child(_setup_panel)
+	_adapt_layout()
+
+func _launch_prepared_setup()->void:
+	if is_instance_valid(_setup_panel):_setup_panel.launch()
+
+func _prepared_setup_requested(request:Dictionary)->void:
+	var seed:Variant=request.get("seed")
+	var climate:Variant=request.get("climate")
+	var difficulty:Variant=request.get("difficulty")
+	if not seed is int or not Camp.valid_difficulty(difficulty) or not ClimateScenarios.valid_climate(climate) or not SetupPreview.valid_site_payload(request.get("site"),seed,climate):return
+	if storage.save_exists(seed):
+		status.text="This seed already has a saved generation. Choose another seed or load the existing world."
+		status.add_theme_color_override("font_color",UI.WARNING)
+		return
+	_setup_request=request.duplicate(true)
+	start_requested.emit(seed,false)
+
+func requested_start_site(seed:int)->Dictionary:
+	if _setup_request.get("seed",0)!=seed or not SetupPreview.valid_site_payload(_setup_request.get("site"),seed,requested_climate()):return {}
+	return _setup_request.site.duplicate(true)
 
 func _select_suggested_seed()->void:
 	if seed_editor==null:return
@@ -439,6 +502,7 @@ func _validate_seed(text_value: String) -> void:
 	status.add_theme_color_override("font_color",MUTED if valid else UI.WARNING)
 
 func _start_new() -> void:
+	_setup_request.clear()
 	if seed_editor == null:
 		return
 	var text_value := seed_editor.text
@@ -452,6 +516,7 @@ func _start_new() -> void:
 	start_requested.emit(seed, false)
 
 func _load_world(seed: int) -> void:
+	_setup_request.clear()
 	if not storage.has_load_candidate(seed):
 		status.text = "No nonempty saved generation is available. Return and refresh the list."
 		status.add_theme_color_override("font_color",UI.WARNING)
@@ -549,4 +614,5 @@ func _commit_settings() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST and _built and is_visible_in_tree():
 		if page == Page.HOME:_ask_exit()
+		elif page==Page.SETUP:show_play()
 		else:show_home()

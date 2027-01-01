@@ -13,6 +13,8 @@ const V1_CROWD_DISTANCE:=480.0
 const V1_CROWD_CACHE_LIMIT:=16
 const V1_SECTOR_M:=128.0
 const V1_INSTANCE_CAP:=64
+const V1_PERFORMANCE_ANIMATED_LIMIT:=12
+const V1_RETRY_DELAY_MSEC:=750
 # Only actual nearby individual models receive status labels. Far crowd
 # buckets never spawn markers; the pool cannot grow with population.
 const THERMAL_MARKER_LIMIT:=8
@@ -36,6 +38,9 @@ var _targets:Array=[]
 var _recipes:Array=[]
 var _queue:Array[int]=[]
 var _failed:Dictionary={}
+var _retry_at:Dictionary={}
+var _load_failures:Dictionary={}
+var _static_retryable:=false
 var _anchor:Array=[]
 var _last_sites:Array=[]
 var _paused:=false
@@ -56,6 +61,11 @@ var _v1_bucket_signatures:Dictionary={}
 var _v1_crowd_count:=0
 var _v1_crowd_triangles:=0
 var _v1_far_label:Label3D
+var _v1_fallback:MultiMeshInstance3D
+var _v1_fallback_indices:Array=[]
+var _v1_fallback_transforms:Array=[]
+var _v1_desired_individuals:=0
+var _v1_desired_crowd:=0
 var _thermal_markers:Dictionary={}
 var _thermal_pool:Array[Sprite3D]=[]
 var _status_icons:=StatusIcons.new()
@@ -72,7 +82,7 @@ func enable_v1()->bool:
 func v1_metrics()->Dictionary:
 	var budget:Dictionary=presenter.active_budget(true)
 	var allocated:Dictionary=presenter.active_budget()
-	return {"v1_enabled":_v1_enabled,"individual_actors":budget.actors,"individual_close":budget.close,"individual_triangles":budget.triangles,"individual_allocated_actors":allocated.actors,"individual_allocated_close":allocated.close,"individual_allocated_triangles":allocated.triangles,"crowd_instances":_v1_crowd_count,"crowd_triangles":_v1_crowd_triangles,"crowd_buckets":_v1_buckets.size(),"crowd_meshes":_v1_meshes.size()}
+	return {"v1_enabled":_v1_enabled,"individual_actors":budget.actors,"individual_close":budget.close,"individual_triangles":budget.triangles,"individual_allocated_actors":allocated.actors,"individual_allocated_close":allocated.close,"individual_allocated_triangles":allocated.triangles,"crowd_instances":_v1_crowd_count,"crowd_triangles":_v1_crowd_triangles,"crowd_buckets":_v1_buckets.size(),"crowd_meshes":_v1_meshes.size(),"fallback_instances":_v1_fallback_indices.size(),"fallback_triangles":_v1_fallback_indices.size()*72,"desired_individuals":_v1_desired_individuals,"desired_crowd":_v1_desired_crowd,"visible_total":int(budget.actors)+_v1_crowd_count+_v1_fallback_indices.size()}
 
 ## Inspect only currently rendered individuals or actual visible crowd
 ## instances. This is presentation metadata; no new resident or action.
@@ -97,7 +107,19 @@ func inspection_candidates()->Array:
 		for i in mini(visible,mini(indices.size(),transforms.size())):
 			var recipe:Dictionary=_v1_crowd.get(indices[i],{})
 			if recipe.is_empty():continue
-			result.append(_inspection_row(recipe,bucket.multimesh.mesh.get_aabb(),bucket.global_transform*transforms[i]))
+			var row:=_inspection_row(recipe,bucket.multimesh.mesh.get_aabb(),bucket.global_transform*transforms[i])
+			row.observed["Representation"]="Exact batched rest pose"
+			result.append(row)
+	# Temporary low-poly silhouettes are explicitly identified as such;
+	# they retain only the already admitted, live resident identity.
+	if is_instance_valid(_v1_fallback) and _v1_fallback.visible and _v1_fallback.multimesh!=null:
+		for i in mini(_v1_fallback_indices.size(),_v1_fallback_transforms.size()):
+			var index:int=_v1_fallback_indices[i]
+			if index>=_recipes.size() or not _recipes[index].get("ok",false):continue
+			var row:=_inspection_row(_recipes[index],_v1_fallback.multimesh.mesh.get_aabb(),_v1_fallback.global_transform*_v1_fallback_transforms[i])
+			row.observed["Render tier"]="Temporary silhouette"
+			row.observed["Presentation"]="Existing resident; exact appearance loading or temporarily unavailable."
+			result.append(row)
 	return result
 
 ## Bounded read-only lookup for a camera following an existing resident ID.
@@ -141,6 +163,7 @@ func _v1_clear_buckets()->void:
 ## Bone/weight channels are omitted in the static ArrayMesh only. The original
 ## rig and authored poses remain unchanged in the GLB and close actor path.
 func _v1_prepare_static(recipe:Dictionary)->bool:
+	_static_retryable=false
 	var key:=_v1_mesh_key(recipe)
 	if _v1_meshes.has(key):return true
 	if _v1_meshes.size()>=V1_CROWD_CACHE_LIMIT:
@@ -149,13 +172,16 @@ func _v1_prepare_static(recipe:Dictionary)->bool:
 		var evict:=""
 		for old in _v1_mesh_order:
 			if not needed.has(old):evict=old;break
-		if evict.is_empty():return false
+		if evict.is_empty():_static_retryable=true;return false
 		_v1_meshes.erase(evict);_v1_mesh_order.erase(evict)
 	var rest_recipe:=recipe.duplicate(true)
 	rest_recipe.scale=Vector3.ONE
 	rest_recipe.cloth_materials=[]
+	rest_recipe.lod.animations=[] # static rest pose never copies rig animation clips
 	var loaded:=presenter.instantiate_ready(rest_recipe)
-	if not loaded.ok:return false
+	if not loaded.ok:
+		_static_retryable=loaded.get("reason","") in ["Active citizen render budget reached","Pack is not ready"]
+		return false
 	var actor:Node3D=loaded.actor
 	var source:MeshInstance3D=null
 	var stack:Array[Node]=[actor]
@@ -188,7 +214,8 @@ func _v1_prepare_static(recipe:Dictionary)->bool:
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 		mesh.surface_set_material(mesh.get_surface_count()-1,source.mesh.surface_get_material(surface))
 	actor.free()
-	if triangles!=int(recipe.lod.triangles) or triangles>Resolver.V1_R2_TRIANGLES:return false
+	var static_limit:=Resolver.V1_R2_TRIANGLES if _v1_enabled else Resolver.R1_TRIANGLES
+	if triangles!=int(recipe.lod.triangles) or triangles>static_limit:return false
 	_v1_meshes[key]={"mesh":mesh,"transform":local,"triangles":triangles}
 	_v1_mesh_order.append(key)
 	return true
@@ -265,14 +292,81 @@ func _v1_marker(count:int,zoom:float,focus:Vector3)->void:
 		_v1_far_label.pixel_size=maxf(.015,zoom*.0009)
 		_v1_far_label.text="%d residents"%count
 
-func _v1_refresh(focus:Vector3,zoom:float,paused:bool)->void:
+# One bounded shared mesh only while the genuine tier has not loaded.
+# No live resident is silently dropped or substituted with someone else's art.
+func _v1_make_fallback()->void:
+	if is_instance_valid(_v1_fallback):return
+	# A simple neutral standing silhouette made of six low-poly boxes.
+	# Geometry is original placeholder art, not a claimed exact GLB.
+	var surface:=SurfaceTool.new();surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for box in [[Vector3(0,1.1,0),Vector3(.38,.56,.24),Color("#648c88")],[Vector3(0,1.58,0),Vector3(.25,.28,.25),Color("#d4b79a")],[Vector3(-.105,.39,0),Vector3(.17,.76,.23),Color("#4e5760")],[Vector3(.105,.39,0),Vector3(.17,.76,.23),Color("#4e5760")],[Vector3(-.28,1.04,0),Vector3(.15,.57,.19),Color("#648c88")],[Vector3(.28,1.04,0),Vector3(.15,.57,.19),Color("#648c88")]]:
+		var center:Vector3=box[0];var half:Vector3=box[1]*.5
+		var corners:Array[Vector3]=[]
+		for z in [-1,1]:
+			for y in [-1,1]:
+				for x in [-1,1]:corners.append(center+Vector3(x*half.x,y*half.y,z*half.z))
+		for face in [[0,1,3,0,3,2],[4,6,7,4,7,5],[0,2,6,0,6,4],[1,5,7,1,7,3],[0,4,5,0,5,1],[2,3,7,2,7,6]]:
+			for corner in face:surface.set_color(box[2]);surface.add_vertex(corners[corner])
+	surface.generate_normals()
+	var mesh:=surface.commit()
+	var material:=StandardMaterial3D.new();material.vertex_color_use_as_albedo=true;material.roughness=.95;material.cull_mode=BaseMaterial3D.CULL_DISABLED
+	mesh.surface_set_material(0,material)
+	_v1_fallback=MultiMeshInstance3D.new();_v1_fallback.name="CitizenLoadingSilhouettes";_v1_fallback.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var mm:=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.mesh=mesh;mm.instance_count=V1_INSTANCE_CAP;mm.visible_instance_count=0
+	_v1_fallback.multimesh=mm;add_child(_v1_fallback);_v1_fallback.hide()
+
+func _v1_sync_fallback()->void:
+	var indices:Array=[]
+	var transforms:Array=[]
+	for index in _v1_tiers:
+		if index>=_targets.size() or index>=_recipes.size() or not _recipes[index].get("ok",false):continue
+		if actors.has(index) and is_instance_valid(actors[index]) and not actors[index].is_queued_for_deletion():continue
+		var recipe:Dictionary=_recipes[index]
+		if _v1_crowd.has(index) and _v1_meshes.has(_v1_mesh_key(recipe)):continue
+		var target:Dictionary=_targets[index]
+		var height:=.66 if recipe.visual_stage in ["infant","young-child","child"] else .84 if recipe.visual_stage=="adolescent" else 1.0
+		indices.append(index)
+		transforms.append(Transform3D(Basis(Vector3.UP,float(target.angle)).scaled(Vector3.ONE*height),target.pos))
+	if indices==_v1_fallback_indices and transforms==_v1_fallback_transforms:return
+	_v1_fallback_indices=indices;_v1_fallback_transforms=transforms
+	if indices.is_empty():
+		if is_instance_valid(_v1_fallback):_v1_fallback.multimesh.visible_instance_count=0;_v1_fallback.hide()
+		return
+	_v1_make_fallback()
+	var mm:MultiMesh=_v1_fallback.multimesh
+	var bounds:=AABB()
+	for i in transforms.size():
+		mm.set_instance_transform(i,transforms[i])
+		var extent:AABB=transforms[i]*mm.mesh.get_aabb()
+		bounds=extent if i==0 else bounds.merge(extent)
+	mm.custom_aabb=bounds.grow(.1);mm.visible_instance_count=indices.size()
+	_v1_fallback.show()
+
+func _retry_ready(index:int)->bool:
+	return not _failed.has(index) and int(_retry_at.get(index,0))<=Time.get_ticks_msec()
+
+func _defer_retry(index:int,load_error:bool=false)->void:
+	if load_error:
+		_load_failures[index]=int(_load_failures.get(index,0))+1
+		if int(_load_failures[index])>=3:_failed[index]=true;return
+	_retry_at[index]=Time.get_ticks_msec()+V1_RETRY_DELAY_MSEC
+
+func _v1_refresh(focus:Vector3,zoom:float,paused:bool,selected_id:String="",quality:String="balanced")->void:
 	var near:Array=[]
 	for i in mini(_targets.size(),V1_INSTANCE_CAP):
 		var d:float=_targets[i].pos.distance_to(focus)
-		if zoom<=V1_CLOSE_ZOOM and d<=V1_CLOSE_M:near.append({"index":i,"distance":d})
-	near.sort_custom(func(a,b):return a.distance<b.distance if a.distance!=b.distance else a.index<b.index)
+		if zoom<=215.0 and d<=LIMIT_M:
+			near.append({"index":i,"distance":d,"selected":str(_recipes[i].get("entity_id",""))==selected_id})
+	# Selection survives R2->R1/R0 promotion; stable near ordering keeps
+	# the low profile bounded to twelve actual animated rigs.
+	near.sort_custom(func(a,b):return a.selected if a.selected!=b.selected else a.distance<b.distance if a.distance!=b.distance else a.index<b.index)
+	var individual:Dictionary={}
 	var close:Dictionary={}
-	for j in mini(near.size(),V1_CLOSE_LIMIT):close[near[j].index]=true
+	var max_animated:=V1_PERFORMANCE_ANIMATED_LIMIT if quality=="low" else V1_INSTANCE_CAP
+	for j in mini(near.size(),max_animated):
+		var row:Dictionary=near[j];individual[row.index]=true
+		if _v1_enabled and zoom<=V1_CLOSE_ZOOM and row.distance<=V1_CLOSE_M and close.size()<V1_CLOSE_LIMIT:close[row.index]=true
+	_v1_desired_individuals=0;_v1_desired_crowd=0
 	_v1_crowd.clear()
 	var far_count:=0
 	for i in mini(_targets.size(),V1_INSTANCE_CAP):
@@ -280,36 +374,43 @@ func _v1_refresh(focus:Vector3,zoom:float,paused:bool)->void:
 		var d:float=target.pos.distance_to(focus)
 		var tier:=""
 		if close.has(i):tier="R0"
-		elif zoom<=215.0 and d<=LIMIT_M:tier="R1"
-		elif zoom<=V1_CROWD_ZOOM and d<=V1_CROWD_DISTANCE:tier="R2"
+		elif individual.has(i):tier="R1"
+		elif _v1_enabled and zoom<=V1_CROWD_ZOOM and d<=V1_CROWD_DISTANCE:tier="R2"
+		elif not _v1_enabled and quality=="low" and zoom<=215.0 and d<=LIMIT_M:tier="R1S"
 		if tier.is_empty():
 			far_count+=1;_entering.erase(i);_v1_tiers.erase(i)
+			_retry_at.erase(i);_load_failures.erase(i)
 			if actors.has(i):_retire(i)
 			continue
 		if _v1_tiers.get(i,"")!=tier:
-			# A changed render tier does not create a new resident or job.
 			if actors.has(i):_retire(i)
-			if i<_v1_people.size():
-				_recipes[i]=resolver.resolve(_v1_people[i],_v1_seed,tier)
-			_v1_tiers[i]=tier;_failed.erase(i)
+			if i<_v1_people.size():_recipes[i]=resolver.resolve(_v1_people[i],_v1_seed,"R1" if tier=="R1S" else tier)
+			_v1_tiers[i]=tier;_failed.erase(i);_retry_at.erase(i);_load_failures.erase(i)
 		var recipe:Dictionary=_recipes[i]
 		if not recipe.get("ok",false):far_count+=1;continue
-		if tier=="R2":
+		if tier in ["R2","R1S"]:
+			_v1_desired_crowd+=1
 			_entering.erase(i);_v1_crowd[i]=recipe
 			if actors.has(i):_retire(i)
-			if _v1_meshes.has(_v1_mesh_key(recipe)):_failed.erase(i)
-			elif not _failed.has(i):_queue.append(i)
-			else:far_count+=1
-		elif actors.has(i):
-			var actor:Node3D=actors[i]
-			if not _arriving.has(i):actor.position=target.pos
-			actor.rotation.y=target.angle
-			var player:AnimationPlayer=actor.get_node_or_null("CitizenMotion")
-			if player!=null:player.speed_scale=0.0 if paused else 1.0
-		elif not _failed.has(i):_queue.append(i)
-		else:far_count+=1
+			if _v1_meshes.has(_v1_mesh_key(recipe)):_failed.erase(i);_retry_at.erase(i)
+			elif _retry_ready(i):_queue.append(i)
+		else:
+			_v1_desired_individuals+=1
+			if actors.has(i):
+				var actor:Node3D=actors[i]
+				if not _arriving.has(i):actor.position=target.pos
+				actor.rotation.y=target.angle
+				var player:AnimationPlayer=actor.get_node_or_null("CitizenMotion")
+				if player!=null:player.speed_scale=0.0 if paused else 1.0
+			elif _retry_ready(i):_queue.append(i)
+	# Selected individual before other queued appearance loads.
+	if not selected_id.is_empty():
+		for i in _queue:
+			if str(_recipes[i].get("entity_id",""))==selected_id:
+				_queue.erase(i);_queue.push_front(i);break
 	_v1_sync_crowd()
-	_v1_marker(far_count+_unrendered_residents+maxi(0,_targets.size()-V1_INSTANCE_CAP),zoom,focus)
+	_v1_sync_fallback()
+	if _v1_enabled:_v1_marker(far_count+_unrendered_residents+maxi(0,_targets.size()-V1_INSTANCE_CAP),zoom,focus)
 
 func _piece(parent:Node3D,mesh:Mesh,at:Vector3,scale_by:Vector3,angle:float)->void:
 	var part:=MeshInstance3D.new()
@@ -396,9 +497,9 @@ func preview_fire(at:Vector3,valid:bool,zoom:float)->void:
 
 # An opening walk is presentation only. Never replay it after loading a
 # checkpoint, returning from far zoom, or switching to a different anchor.
-func begin_arrival(w,camp,owner,focus:Vector3,zoom:float)->void:
+func begin_arrival(w,camp,owner,focus:Vector3,zoom:float,quality:String="balanced")->void:
 	if camp==null or camp.get_instance_id()==_arrival_started_camp_id:return
-	refresh(w,camp,owner,focus,zoom,false)
+	refresh(w,camp,owner,focus,zoom,false,null,null,{},{},"",quality)
 	# Exactly once for a real camp object. Resetting render actors because
 	# ages, deaths, zoom or origin changed cannot replay the introduction.
 	if _camp_id!=camp.get_instance_id():return
@@ -681,11 +782,14 @@ func reset()->void:
 	_targets.clear()
 	_recipes.clear()
 	_anchor.clear()
-	_failed.clear()
+	_failed.clear();_retry_at.clear();_load_failures.clear()
 	_last_sites=[]
 	_camp_id=0;_living_ids=[];_working_ids=[]
 	_v1_people.clear();_v1_seed="";_v1_tiers.clear();_v1_crowd.clear()
 	_v1_clear_buckets()
+	_v1_fallback_indices.clear();_v1_fallback_transforms.clear()
+	_v1_desired_individuals=0;_v1_desired_crowd=0
+	if is_instance_valid(_v1_fallback):_v1_fallback.multimesh.visible_instance_count=0;_v1_fallback.hide()
 	if _v1_far_label!=null:_v1_far_label.hide()
 	if fire!=null:fire.hide()
 
@@ -717,7 +821,7 @@ func _locate(w,camp,sites:Array,people:Array,working_ids:Array)->void:
 		if w.sample(point[0],point[1],0).water!="none":point=camp.point
 		_targets.append({"pos":_ground(w,point),"angle":angle-PI*.5})
 
-func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:Variant=null,working_override:Variant=null,search_orders:Dictionary={},render_roster:Dictionary={},selected_id:String="")->void:
+func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:Variant=null,working_override:Variant=null,search_orders:Dictionary={},render_roster:Dictionary={},selected_id:String="",quality:String="balanced")->void:
 	if camp==null:
 		if _camp_id!=0:reset()
 		return
@@ -744,8 +848,7 @@ func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:V
 			if not (resolver.load_v1_catalog() if _v1_enabled else resolver.load_catalog()):return
 		_camp_id=camp.get_instance_id()
 		if fire==null:_make_fire()
-		if _v1_enabled:
-			_v1_people=people.duplicate(true);_v1_seed=str(w.world_seed)
+		_v1_people=people.duplicate(true);_v1_seed=str(w.world_seed)
 		for person in people:
 			_recipes.append(resolver.resolve(person,str(w.world_seed),"R1"))
 	_unrendered_residents=unrendered
@@ -765,21 +868,7 @@ func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:V
 	fire.visible=fire.position.distance_to(focus)<LIMIT_M*2
 	firelight.visible=zoom<90 and fire.position.distance_squared_to(focus)<90.0*90.0
 	_queue.clear()
-	if _v1_enabled:
-		_v1_refresh(focus,zoom,paused)
-		_sync_thermal_indicators(people,focus,zoom,selected_id)
-		return
-	for i in _targets.size():
-		var dest:Vector3=_targets[i].pos
-		if zoom>215 or dest.distance_to(focus)>LIMIT_M:
-			_entering.erase(i)
-			if actors.has(i):_retire(i)
-		elif actors.has(i):
-			var actor:Node3D=actors[i]
-			if not _arriving.has(i):actor.position=dest
-			actor.rotation.y=_targets[i].angle
-			actor.get_node("CitizenMotion").speed_scale=0.0 if paused else 1.0
-		elif not _failed.has(i):_queue.append(i)
+	_v1_refresh(focus,zoom,paused,selected_id,quality)
 	_sync_thermal_indicators(people,focus,zoom,selected_id)
 
 func _process(delta:float)->void:
@@ -788,7 +877,7 @@ func _process(delta:float)->void:
 	var state:=presenter.poll()
 	if not state.ok and not _queue.is_empty():
 		for i in _queue:
-			if _recipes[i].get("lod",{}).get("path")==state.path:_failed[i]=true
+			if _recipes[i].get("lod",{}).get("path")==state.path:_defer_retry(i,true)
 	if fire!=null and fire.visible and not _paused:
 		_phase=fmod(_phase+delta,TAU)
 		flames.scale.y=1.0+.09*sin(_phase*12)+.07*cos(_phase*21)
@@ -796,22 +885,29 @@ func _process(delta:float)->void:
 	if _queue.is_empty() or not presenter.pending.is_empty():return
 	var index:int=_queue.front()
 	var recipe:Dictionary=_recipes[index]
-	if _v1_enabled and recipe.get("tier","")=="R2" and _v1_meshes.has(_v1_mesh_key(recipe)):
-		_queue.pop_front();_v1_sync_crowd();return
+	if not _retry_ready(index):_queue.pop_front();return
+	if _v1_crowd.has(index) and _v1_meshes.has(_v1_mesh_key(recipe)):
+		_queue.pop_front();_v1_sync_crowd();_v1_sync_fallback();return
 	var req:=presenter.request(recipe) if not _failed.has(index) else {"ok":false}
 	if req.ok and req.status=="loading":return
 	_queue.pop_front()
 	if not req.ok:
-		_failed[index]=true
+		if req.get("status","") in ["busy","request_failed"]:_defer_retry(index,req.get("status","")=="request_failed")
+		else:_failed[index]=true
 		return
-	if _v1_enabled and recipe.get("tier","")=="R2":
-		if not _v1_prepare_static(recipe):_failed[index]=true
-		_v1_sync_crowd()
+	if _v1_crowd.has(index):
+		if not _v1_prepare_static(recipe):
+			if _static_retryable:_defer_retry(index)
+			else:_failed[index]=true
+		else:_retry_at.erase(index)
+		_v1_sync_crowd();_v1_sync_fallback()
 		return
 	var result:=presenter.instantiate_ready(recipe)
 	if not result.ok:
-		_failed[index]=true
+		if result.get("reason","") in ["Active citizen render budget reached","Pack is not ready"]:_defer_retry(index)
+		else:_failed[index]=true
 		return
+	_retry_at.erase(index)
 	var actor:Node3D=result.actor
 	actors[index]=actor
 	_motion[index]=result.animation_map
@@ -826,3 +922,4 @@ func _process(delta:float)->void:
 			player.seek(player.current_animation_length*fmod(index*.381966,1.0),true)
 			player.speed_scale=0.0 if _paused else 1.0
 		if result.animation_map.has("idle"):_start_walk(index,actor,result.animation_map)
+	_v1_sync_fallback()

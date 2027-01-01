@@ -1,0 +1,152 @@
+[
+  {
+    "title": "A \u2014 First Light on the Valley",
+    "genre": "cinematic",
+    "tempo": 72,
+    "meter": 4,
+    "note_events": 161,
+    "file": "A_First_Light_on_the_Valley.ogg",
+    "ogg": {
+      "seconds": 53.33334,
+      "expected_seconds": 53.33333,
+      "decoded_peak_dbfs": -1.92,
+      "decoded_rms_dbfs": -18.0,
+      "seam_jump": 0.0005669,
+      "max_adjacent_jump": 0.210811,
+      "size_bytes": 373168,
+      "sha256": "6ea5e879da427d354ca91175ca3bd57bd4ed5a8a00fcb7cb8283dae1fdd5c1c3",
+      "peak_samples_clipped": 0
+    },
+    "mp3": {
+      "seconds": 53.33334,
+      "expected_seconds": 53.33333,
+      "decoded_peak_dbfs": -2.44,
+      "decoded_rms_dbfs": -18.46,
+      "seam_jump": 0.00033,
+      "max_adjacent_jump": 0.201135,
+      "size_bytes": 641217,
+      "sha256": "3b8a93fc2ed8d07acba6e2d27a797df3098f75b4c8dabdae39b5cd3af14546d7",
+      "peak_samples_clipped": 0
+    }
+  },
+  {
+    "title": "B \u2014 The River\u2019s First Bridge",
+    "genre": "folk acoustic",
+    "tempo": 92,
+    "meter": 6,
+    "note_events": 242,
+    "file": "B_The_Rivers_First_Bridge.ogg",
+    "ogg": {
+      "seconds": 62.60869,
+      "expected_seconds": 62.6087,
+      "decoded_peak_dbfs": -3.83,
+      "decoded_rms_dbfs": -17.47,
+      "seam_jump": 0.0005908,
+      "max_adjacent_jump": 0.202199,
+      "size_bytes": 657975,
+      "sha256": "fd2064bf3b2e5c6d39e09a68d38de04a3bbb71af93eba2a75cb8cadf70ec1376",
+      "peak_samples_clipped": 0
+    },
+    "mp3": {
+      "seconds": 62.60869,
+      "expected_seconds": 62.6087,
+      "decoded_peak_dbfs": -4.37,
+      "decoded_rms_dbfs": -17.94,
+      "seam_jump": 0.0002197,
+      "max_adjacent_jump": 0.211312,
+      "size_bytes": 752674,
+      "sha256": "13cd2a351d8611bc3444fcdcaa3e5ecf133ac048baa28214bc013e0b9b8ee81f",
+      "peak_samples_clipped": 0
+    }
+  },
+  {
+    "title": "C \u2014 Under an Unwritten Sky",
+    "genre": "ambient science fiction",
+    "tempo": 76,
+    "meter": 5,
+    "note_events": 123,
+    "file": "C_Under_an_Unwritten_Sky.ogg",
+    "ogg": {
+      "seconds": 55.26316,
+      "expected_seconds": 55.26316,
+      "decoded_peak_dbfs": -2.04,
+      "decoded_rms_dbfs": -17.51,
+      "seam_jump": 8.51e-05,
+      "max_adjacent_jump": 0.178378,
+      "size_bytes": 311518,
+      "sha256": "38d07845378532fd466d632359974ce42a61798beda441e42357f5ec55221f8c",
+      "peak_samples_clipped": 0
+    },
+    "mp3": {
+      "seconds": 55.26316,
+      "expected_seconds": 55.26316,
+      "decoded_peak_dbfs": -2.45,
+      "decoded_rms_dbfs": -17.96,
+      "seam_jump": 6.6e-06,
+      "max_adjacent_jump": 0.167245,
+      "size_bytes": 664542,
+      "sha256": "fcb739467b18f5bd94844e049d41df0e31a5e7043656d3bf2d14ce961f06e86f",
+      "peak_samples_clipped": 0
+    }
+  },
+  {
+    "title": "D \u2014 A City of Tomorrow",
+    "genre": "chamber orchestral",
+    "tempo": 72,
+    "meter": 3,
+    "note_events": 202,
+    "file": "D_A_City_of_Tomorrow.ogg",
+    "ogg": {
+      "seconds": 50.0,
+      "expected_seconds": 50.0,
+      "decoded_peak_dbfs": -3.09,
+      "decoded_rms_dbfs": -17.49,
+      "seam_jump": 0.0009686,
+      "max_adjacent_jump": 0.273804,
+      "size_bytes": 470717,
+      "sha256": "3abcad8d236bebb90586bce4dd9362eaf9815b72b55a5f3b2016c5b88f7d46ed",
+      "peak_samples_clipped": 0
+    },
+    "mp3": {
+      "seconds": 50.0,
+      "expected_seconds": 50.0,
+      "decoded_peak_dbfs": -3.78,
+      "decoded_rms_dbfs": -17.94,
+      "seam_jump": 0.0001179,
+      "max_adjacent_jump": 0.255527,
+      "size_bytes": 601034,
+      "sha256": "d4f8ad46beb0a94bf3f99013842d1554f51327dfde0f21b9cc182e672b504389",
+      "peak_samples_clipped": 0
+    }
+  },
+  {
+    "title": "E \u2014 Lanterns After Rain",
+    "genre": "warm jazz indie",
+    "tempo": 88,
+    "meter": 4,
+    "note_events": 368,
+    "file": "E_Lanterns_After_Rain.ogg",
+    "ogg": {
+      "seconds": 54.54547,
+      "expected_seconds": 54.54545,
+      "decoded_peak_dbfs": -4.32,
+      "decoded_rms_dbfs": -17.48,
+      "seam_jump": 0.0002977,
+      "max_adjacent_jump": 0.139357,
+      "size_bytes": 533464,
+      "sha256": "dcea5cbffc9b9831224ba4594a6382502d9d51cfbe61c4b037074d398964ce77",
+      "peak_samples_clipped": 0
+    },
+    "mp3": {
+      "seconds": 54.54547,
+      "expected_seconds": 54.54545,
+      "decoded_peak_dbfs": -4.66,
+      "decoded_rms_dbfs": -17.94,
+      "seam_jump": 9e-07,
+      "max_adjacent_jump": 0.130568,
+      "size_bytes": 655899,
+      "sha256": "281c4dd0d950cb853ef69202e5e8b38cec779a1be78ad739fe626f2dc31ebbef",
+      "peak_samples_clipped": 0
+    }
+  }
+]

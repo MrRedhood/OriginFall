@@ -15,6 +15,9 @@ const BUILD_GROUPS:=["Homes","Food","Stores","Craft","Water","Services","Roads",
 const CITY_INK:=Color("#254647")
 const CITY_PAPER:=Color("#f2f1df")
 const CITY_LINE:=Color("#94b4a7")
+const CITY_SEA:=Color("#285b57")
+const CITY_CREAM:=Color("#f6f4e5")
+const STOCK_TINTS:={"Food":"#974c31","Water":"#397a9b","Timber":"#557344","Stone":"#71756c","Plants":"#58804c","Animals":"#977449","Aquatic":"#457b85","Minerals":"#737f86","Goods":"#926b46","Energy":"#b58235","Medical":"#994d59","Advanced":"#506e8b"}
 const GOLD:=Color("#e7c989")
 const MARGIN:=10.0
 const GAP:=6.0
@@ -32,6 +35,8 @@ const ICONS:={
 	"cultivate":"<path d='M12 21V9 M12 14C4 15 3 9 4 6c6 0 8 3 8 8 M12 9c1-5 5-6 8-6 0 6-3 9-8 10 M5 21h14'/>",
 	"advance":"<path d='M4 5l8 7-8 7z M12 5l8 7-8 7z' fill='currentColor' stroke='none'/>",
 	"world":"<path d='M3 7h7l2 2h9v10H3z M3 7V4h8l2 2h6v3'/>",
+	"temperature":"<path d='M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0z M12 8v8'/><circle cx='12' cy='18' r='1.8' fill='currentColor' stroke='none'/>",
+	"calendar":"<rect x='3' y='5' width='18' height='16' rx='2'/><path d='M3 10h18 M7 3v4 M17 3v4 M8 14h2 M14 14h2 M8 18h2'/>",
 	"pause":"<path d='M8 5v14 M16 5v14' stroke-width='4'/>",
 	"play":"<path d='M7 4l12 8-12 8z' fill='currentColor' stroke='none'/>"
 }
@@ -97,6 +102,9 @@ var _city_dock_row:HBoxContainer
 var _city_stock_scroll:ScrollContainer
 var _city_categories:Array[Button]=[]
 var _city_stats:Label
+var _city_stat_chips:Array[Dictionary]=[]
+var _city_stat_values:Array[String]=["Citizens —","—°C","Preparing settlement"]
+var _stock_badges:Dictionary={}
 var _dock_prev:Button
 var _dock_next:Button
 var _research_provider:Callable
@@ -309,16 +317,19 @@ func enable_city_layout(category_handler:Callable,status_provider:Callable,inven
 		_speed_picker.add_item("Paused" if rate==0.0 else "%d×"%int(rate))
 		_speed_picker.set_item_metadata(_speed_picker.item_count-1,rate)
 	_resume_speed_index=1
-	_city_stats=_short_label("Preparing settlement",CITY_INK,16)
+	_city_stats=_short_label("Preparing settlement",Color.TRANSPARENT,16)
 	_city_stats.name="SettlementPopulationWeather"
 	_city_stats.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
 	_city_stats.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	_make_stat_chips()
 	for label in [_brand,_compact_clock,_context,_event]:
 		label.add_theme_color_override("font_color",CITY_INK)
-	for panel in [_header,_dock]:
-		var surface:=ThemeFactory.box(Color("#f2f1dfe8"),CITY_LINE,12,0,0)
-		surface.shadow_size=3;surface.shadow_color=Color("#20372a66")
-		panel.add_theme_stylebox_override("panel",surface)
+	# A clear header and slight dark wash underneath the separate category
+	# circles leave more actual terrain visible than a single cream strip.
+	_header.add_theme_stylebox_override("panel",ThemeFactory.box(Color.TRANSPARENT,Color.TRANSPARENT,0,0,0))
+	var dock_surface:=ThemeFactory.box(Color("#24433d44"),Color("#bbd6c766"),22,0,0)
+	dock_surface.shadow_size=2;dock_surface.shadow_color=Color("#20372a55")
+	_dock.add_theme_stylebox_override("panel",dock_surface)
 	_city_dock_scroll=ScrollContainer.new();_city_dock_scroll.name="SettlementCategoryDock"
 	_city_dock_scroll.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	_city_dock_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_AUTO
@@ -362,13 +373,14 @@ func enable_city_layout(category_handler:Callable,status_provider:Callable,inven
 	_city_stock_scroll.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_AUTO
 	_root.add_child(_city_stock_scroll)
 	var vertical:=VBoxContainer.new();vertical.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	vertical.add_theme_constant_override("separation",3);_city_stock_scroll.add_child(vertical)
+	vertical.add_theme_constant_override("separation",1);_city_stock_scroll.add_child(vertical)
 	for group in StockGroups.GROUPS:
 		var button:=Button.new();button.name="StockCategory"+group;button.tooltip_text=group+" inventory"
 		button.set_meta("stock_group",group);button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		_city_button(button,Art.icon(StockGroups.ICONS[group]),false);button.clip_text=true
 		button.alignment=HORIZONTAL_ALIGNMENT_LEFT;button.text=group+"\n0"
 		button.pressed.connect(_open_stock_inventory.bind(group));vertical.add_child(button);_stock_group_buttons[group]=button
+		_make_stock_badge(button,group)
 	var stock_view:=_new_modal("Category inventory","SettlementCategoryInventory")
 	_stock_dialog=stock_view.overlay
 	var stock_column:VBoxContainer=stock_view.column
@@ -1239,9 +1251,12 @@ func _refresh_journal()->void:
 	if _journal_style_urgent!=int(urgent):
 		_journal_style_urgent=int(urgent)
 		for style in ["normal","hover","pressed","focus","hover_pressed"]:
-			_journal_button.add_theme_stylebox_override(style,ThemeFactory.box(MAROON if urgent else CITY_PAPER,CITY_LINE,8,8,4))
+			var base:=MAROON if urgent else CITY_SEA
+			var surface:=ThemeFactory.box(base if style=="normal" else base.lightened(.11),Color("#cfdbce"),7,8,4)
+			surface.shadow_size=2;surface.shadow_color=Color("#26352d77")
+			_journal_button.add_theme_stylebox_override(style,surface)
 		for style in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_hover_pressed_color"]:
-			_journal_button.add_theme_color_override(style,Color.WHITE if urgent else CITY_INK)
+			_journal_button.add_theme_color_override(style,CITY_CREAM)
 	if not _journal_dialog.visible:return
 	if _life_history_mode and _life_history_provider.is_valid():
 		_journal_options.hide();_journal_alert_actions.hide()
@@ -1280,12 +1295,108 @@ func _refresh_journal()->void:
 func _city_button(button:Button,texture:Texture2D,icon_only:bool=true)->void:
 	if texture!=null:button.icon=texture
 	button.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER if icon_only else HORIZONTAL_ALIGNMENT_LEFT
-	for state in ["normal","hover","pressed","hover_pressed","focus"]:
-		var color:=CITY_PAPER if state=="normal" else Color("#cce1cf")
-		button.add_theme_stylebox_override(state,ThemeFactory.box(color,CITY_LINE,24 if icon_only else 9,5,3))
+	button.set_meta("city_icon_only",icon_only)
+	_paint_city_button(button,_touch)
 	for state in ["font_color","font_hover_color","font_pressed_color","font_hover_pressed_color","font_focus_color","icon_normal_color","icon_hover_color","icon_pressed_color","icon_focus_color"]:
 		button.add_theme_color_override(state,CITY_INK)
 	if icon_only:button.text=""
+
+func _paint_city_button(button:Button,height:float)->void:
+	var circle:bool=bool(button.get_meta("city_icon_only",false))
+	var paint_key:=Vector2(height,1.0 if circle else 0.0)
+	if button.get_meta("city_paint_key",Vector2.ZERO)==paint_key:return
+	button.set_meta("city_paint_key",paint_key)
+	var radius:=roundi(height*.50 if circle else height*.28)
+	for state in ["normal","hover","pressed","hover_pressed","focus"]:
+		var color:=CITY_CREAM if state=="normal" else Color("#d8eadb") if state=="hover" else Color("#c2ddcf")
+		var surface:=ThemeFactory.box(color,CITY_LINE,radius,5,3)
+		if state=="focus":surface.bg_color=Color.TRANSPARENT;surface.border_color=Color("#458b7d");surface.set_border_width_all(2)
+		else:surface.shadow_size=2;surface.shadow_color=Color("#23443966")
+		button.add_theme_stylebox_override(state,surface)
+	button.add_theme_stylebox_override("disabled",ThemeFactory.box(Color("#e5e7d9"),Color("#9bb3a9"),radius,5,3))
+
+func _make_stat_chips()->void:
+	var icons:Array=[Art.icon("People",CITY_INK),_icon("temperature"),_icon("calendar")]
+	for i in icons.size():
+		var panel:=Panel.new();panel.name=["SettlementPopulationChip","SettlementTemperatureChip","SettlementCalendarChip"][i]
+		panel.mouse_filter=Control.MOUSE_FILTER_IGNORE;_city_stats.add_child(panel)
+		var icon:=TextureRect.new();icon.mouse_filter=Control.MOUSE_FILTER_IGNORE;icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.texture=icons[i]
+		if i>0:icon.modulate=CITY_INK
+		panel.add_child(icon)
+		var label:=Label.new();label.mouse_filter=Control.MOUSE_FILTER_IGNORE;label.clip_text=true;label.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+		label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER;label.add_theme_color_override("font_color",CITY_INK);panel.add_child(label)
+		_city_stat_chips.append({"panel":panel,"icon":icon,"label":label})
+
+func _chip_widths(height:float)->Array[float]:
+	var out:Array[float]=[]
+	var font:Font=_city_stats.get_theme_font("font")
+	for text in _city_stat_values:
+		out.append(ceilf(font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,_small_font).x+height*.74+12.0))
+	return out
+
+func _layout_stat_chips(height:float,widths:Array[float])->void:
+	var x:=0.0
+	var available:=_city_stats.size.x
+	for i in _city_stat_chips.size():
+		var row:Dictionary=_city_stat_chips[i];var panel:Panel=row.panel;var icon:TextureRect=row.icon;var label:Label=row.label
+		var remaining:=maxf(1.0,available-x)
+		var w:=minf(widths[i],remaining)
+		panel.position=Vector2(x,(_city_stats.size.y-height)*.5);panel.size=Vector2(w,height)
+		var skin:=ThemeFactory.box(CITY_CREAM,CITY_LINE,roundi(height*.25),0,0)
+		skin.shadow_size=2;skin.shadow_color=Color("#2c423866")
+		panel.add_theme_stylebox_override("panel",skin)
+		var glyph:=height*.53
+		icon.position=Vector2(height*.15,(height-glyph)*.5);icon.size=Vector2(glyph,glyph)
+		label.text=_city_stat_values[i];label.add_theme_font_size_override("font_size",_small_font)
+		label.position=Vector2(height*.74,0);label.size=Vector2(maxf(1.0,w-height*.74-5),height)
+		panel.visible=w>height*.8
+		x+=w+GAP
+
+func _make_stock_badge(button:Button,group:String)->void:
+	# Keep the genuine >=48px Button and its exact existing text/handler.
+	# Only its child drawing is a slimmer segmented ivory/celadon badge.
+	for style in ["normal","hover","pressed","hover_pressed","disabled"]:
+		button.add_theme_stylebox_override(style,ThemeFactory.box(Color.TRANSPARENT,Color.TRANSPARENT,0,0,0))
+	for style in ["font_color","font_hover_color","font_pressed_color","font_hover_pressed_color","font_focus_color","font_disabled_color","icon_normal_color","icon_hover_color","icon_pressed_color","icon_focus_color","icon_disabled_color"]:
+		button.add_theme_color_override(style,Color.TRANSPARENT)
+	var body:=Panel.new();body.name="StockCounterBadge";body.mouse_filter=Control.MOUSE_FILTER_IGNORE;button.add_child(body)
+	var facet:=Panel.new();facet.name="StockCounterIconSegment";facet.mouse_filter=Control.MOUSE_FILTER_IGNORE;body.add_child(facet)
+	var icon:=TextureRect.new();icon.mouse_filter=Control.MOUSE_FILTER_IGNORE;icon.texture=Art.icon(StockGroups.ICONS[group],Color(STOCK_TINTS[group]))
+	icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;facet.add_child(icon)
+	var name_label:=Label.new();name_label.text=group;name_label.mouse_filter=Control.MOUSE_FILTER_IGNORE;name_label.clip_text=true;name_label.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	name_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;name_label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER;name_label.add_theme_color_override("font_color",CITY_INK);body.add_child(name_label)
+	var count:=Label.new();count.text="0";count.mouse_filter=Control.MOUSE_FILTER_IGNORE;count.clip_text=true;count.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;count.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	count.vertical_alignment=VERTICAL_ALIGNMENT_CENTER;count.add_theme_color_override("font_color",Color("#173c3a"));body.add_child(count)
+	_stock_badges[group]={"button":button,"body":body,"facet":facet,"icon":icon,"name":name_label,"count":count}
+	button.resized.connect(_layout_stock_badge.bind(group))
+	button.mouse_entered.connect(_stock_badge_highlight.bind(group,true))
+	button.mouse_exited.connect(_stock_badge_highlight.bind(group,false))
+	_layout_stock_badge(group)
+
+func _stock_badge_highlight(group:String,highlight:bool)->void:
+	if not _stock_badges.has(group):return
+	var row:Dictionary=_stock_badges[group];var body:Panel=row.body
+	var skin:=ThemeFactory.box(Color("#d3e6d9") if highlight else CITY_CREAM,CITY_LINE,roundi(body.size.y*.28),0,0)
+	skin.set_border_width_all(1);body.add_theme_stylebox_override("panel",skin)
+
+func _layout_stock_badge(group:String)->void:
+	if not _stock_badges.has(group):return
+	var row:Dictionary=_stock_badges[group];var button:Button=row.button;var body:Panel=row.body;var facet:Panel=row.facet
+	var height:=maxf(12.0,button.size.y*.74);var width:=maxf(1.0,button.size.x-3.0)
+	body.position=Vector2(1.5,maxf(0.0,(button.size.y-height)*.5));body.size=Vector2(width,height)
+	_stock_badge_highlight(group,false)
+	var segment:=minf(height*.72,width*.38)
+	facet.position=Vector2(1,1);facet.size=Vector2(maxf(1.0,segment-1),maxf(1.0,height-2))
+	var skin:=ThemeFactory.box(Color("#d6e6d8"),Color.TRANSPARENT,roundi(height*.25),0,0)
+	skin.set_border_width_all(0);skin.corner_radius_top_right=0;skin.corner_radius_bottom_right=0;facet.add_theme_stylebox_override("panel",skin)
+	var icon:TextureRect=row.icon;var glyph:=minf(height*.60,segment*.72)
+	icon.position=(facet.size-Vector2(glyph,glyph))*.5;icon.size=Vector2(glyph,glyph)
+	var label:Label=row.name;var count:Label=row.count
+	label.add_theme_font_size_override("font_size",maxi(10,_small_font-1));count.add_theme_font_size_override("font_size",_font)
+	var text_width:=maxf(1.0,width-segment-3.0)
+	label.position=Vector2(segment+1,0);label.size=Vector2(text_width,height*.42)
+	count.position=Vector2(segment+1,height*.40);count.size=Vector2(text_width,height*.60)
 
 func choosing_camp(active:bool)->void:
 	_choosing_camp=active
@@ -1488,6 +1599,7 @@ func _refresh_city_stock_detail()->void:
 			var amount:=int(_city_stock_totals.get(group,0))
 			var caption:="%s\n%d"%[group,amount]
 			if button.text!=caption:button.text=caption;_queue_layout()
+			if _stock_badges.has(group):_stock_badges[group].count.text=str(amount)
 			var tip:="%s: %d available abstract stock units. Open inventory."%[group,amount]
 			if button.tooltip_text!=tip:button.tooltip_text=tip
 	if not _stock_dialog.visible:return
@@ -1563,7 +1675,8 @@ func _refresh_summary()->void:
 		var date:=SettlementCalendar.date(current_day)
 		var stats_text:="Population %s  •  %s°C  •  %s %d, Year %d  •  %s"%[str(actual.get("population","—")),str(actual.get("temperature","—")),date.name,date.day,date.year,date.season]
 		if bool(actual.get("calendar_catching_up",false)):stats_text+=" • Calendar catching up"
-		if _city_stats.text!=stats_text:_city_stats.text=stats_text;_queue_layout()
+		var values:Array[String]=["%s Citizens"%str(actual.get("population","—")),"%s°C"%str(actual.get("temperature","—")),"%s %d · Y%d · %s"%[str(date.name).left(3),date.day,date.year,date.season]]
+		if _city_stats.text!=stats_text or values!=_city_stat_values:_city_stats.text=stats_text;_city_stat_values=values;_queue_layout()
 		_city_stats.tooltip_text=_city_stats.text
 		if is_instance_valid(_research_button):_research_button.text="%d RP"%int(actual.get("research_points",0))
 		if is_instance_valid(_finance_button):
@@ -1893,22 +2006,29 @@ func _layout_city_header(left:float,right:float,top:float,bottom:float,width:flo
 	for button in [_menu,_status_button,_needs_button,_map_button]:
 		if not is_instance_valid(button) or not button.visible:continue
 		button.text="" # Map icon is its own control, never overlaid with text.
-		cursor-=h;button.position=Vector2(cursor,top);button.size=Vector2(h,h);cursor-=GAP
+		cursor-=h;button.position=Vector2(cursor,top);button.size=Vector2(h,h);_paint_city_button(button,h);cursor-=GAP
 	var clock_w:=maxf(h*2.3,112.0)
 	_clock.position=Vector2(left,top);_clock.size=Vector2(clock_w,h)
 	_speed_picker.fit_to_longest_item=false
 	_speed_picker.custom_minimum_size.x=_touch
 	_pause_button.custom_minimum_size.x=_touch
+	_paint_city_button(_pause_button,h);_paint_city_button(_speed_picker,h)
 	_brand.visible=false;_context.visible=false;_compact_clock.visible=false;_event.visible=false
 	_city_stats.add_theme_font_size_override("font_size",_small_font)
-	var label_min:=_city_stats.get_theme_font("font").get_string_size(_city_stats.text,HORIZONTAL_ALIGNMENT_LEFT,-1,_small_font).x+12.0
+	var chip_height:=h*.75
+	var widths:=_chip_widths(chip_height)
+	var label_min:=widths[0]+widths[1]+widths[2]+2.0*GAP+10.0
 	var inline_left:=left+clock_w+GAP
 	var inline_width:=cursor-inline_left
 	var stat_x:=inline_left if inline_width>=label_min else left
 	var stat_y:=top if inline_width>=label_min else top+h+3.0
-	var stat_h:=h if stat_y==top else maxf(20.0,_city_stats.get_combined_minimum_size().y+4.0)
+	var stat_h:=h if stat_y==top else maxf(24.0,float(_small_font)*1.65+7.0)
+	if stat_y!=top:
+		chip_height=stat_h-2.0;widths=_chip_widths(chip_height)
+		label_min=widths[0]+widths[1]+widths[2]+2.0*GAP+10.0
 	var stat_w:=minf(label_min,inline_width if stat_y==top else width)
 	_fit_label(_city_stats,stat_x+5.0,stat_y,stat_w-10.0,stat_h)
+	_layout_stat_chips(chip_height,widths)
 	hud_bottom=stat_y+stat_h
 	_header.position=Vector2(stat_x,stat_y);_header.size=Vector2(stat_w,stat_h)
 	var dock_h:=h+10.0
@@ -1917,7 +2037,8 @@ func _layout_city_header(left:float,right:float,top:float,bottom:float,width:flo
 		if child is Button:
 			var extended:=child in [_research_button,_finance_button,_workforce_button,_planning_button]
 			child.custom_minimum_size=Vector2(h*1.25 if extended else h,h)
-			child.add_theme_constant_override("icon_max_width",roundi(h*.46))
+			child.add_theme_constant_override("icon_max_width",roundi(h*.50))
+			_paint_city_button(child,h)
 			if extended:child.add_theme_font_size_override("font_size",_small_font)
 	var required:=_city_dock_row.get_combined_minimum_size().x
 	var arrows:=required>width and not _choosing_camp
@@ -1928,19 +2049,20 @@ func _layout_city_header(left:float,right:float,top:float,bottom:float,width:flo
 	_dock.position=Vector2(dock_x-3,_action_top-3);_dock.size=Vector2(dock_width+6,dock_h+6)
 	_city_dock_scroll.position=Vector2(dock_x+arrow_space,_action_top);_city_dock_scroll.size=Vector2(maxf(1.0,dock_width-arrow_space*2.0),dock_h)
 	for pair in [[_dock_prev,dock_x],[_dock_next,dock_x+dock_width-h]]:
-		var arrow:Button=pair[0];arrow.custom_minimum_size=Vector2(h,h);arrow.position=Vector2(pair[1],_action_top);arrow.size=Vector2(h,h)
+		var arrow:Button=pair[0];arrow.custom_minimum_size=Vector2(h,h);arrow.position=Vector2(pair[1],_action_top);arrow.size=Vector2(h,h);_paint_city_button(arrow,h)
 	_update_dock_arrows.call_deferred()
 	_city_stock_scroll.position=Vector2(left,hud_bottom+4.0)
 	var journal_h:=h+2.0 if is_instance_valid(_journal_button) and not _choosing_camp else 0.0
-	var rail_width:=maxf(h*1.8,84.0)
+	var rail_width:=maxf(h*1.65,84.0)
 	for button in _stock_group_buttons.values():
 		button.add_theme_font_size_override("font_size",_small_font);button.custom_minimum_size=Vector2(0,h)
 		button.add_theme_constant_override("icon_max_width",roundi(h*.35))
 		# Account for the actual widest category and current stock amount.
 		var stock_font:Font=button.get_theme_font("font")
 		for line in button.text.split("\n"):
-			rail_width=maxf(rail_width,stock_font.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,_small_font).x+h*.75+10.0)
-	_city_stock_scroll.size=Vector2(minf(rail_width,width*.30),maxf(1.0,_action_top-hud_bottom-10.0-journal_h))
+			rail_width=maxf(rail_width,stock_font.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,_small_font).x+h*.65+6.0)
+	_city_stock_scroll.size=Vector2(minf(rail_width,width*.26),maxf(1.0,_action_top-hud_bottom-10.0-journal_h))
+	for group in _stock_badges:_layout_stock_badge(group)
 	if is_instance_valid(_journal_button):
 		_journal_button.position=Vector2(left,_action_top-journal_h-4.0)
 		_journal_button.size=Vector2(clampf(width*.33,170.0,320.0),maxf(h,journal_h))

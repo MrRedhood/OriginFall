@@ -22,7 +22,8 @@ func check_opening(s,profile:String)->bool:
 	for id in supplies:
 		check(s.production.available(id)==supplies[id] and actual.external["camp:"+id].quantity==supplies[id] and actual.external["camp:"+id].hour==0,"Actual exact finite opening stock "+profile+" "+id)
 	check(s.money!=null and not s.money.active() and s.money.public_balance==0 and s.production.audit().valid and s.money.audit().valid,"No currency created by difficulty or camp")
-	check((int(s.camp.snapshot().version)==1 and not s.camp.snapshot().has("difficulty")) if profile=="normal" else (int(s.camp.snapshot().version)==2 and s.camp.snapshot().difficulty==profile),"Default legacy camp shape or exact explicit new profile")
+	check(int(s.camp.snapshot().version)==3 and int(s.camp.snapshot().opening_policy)==Camp.OPENING_POLICY_CURRENT and s.camp.snapshot().difficulty==profile,"New V2 camp pins finite opening policy and exact profile")
+	check(s.production.available("hazelnut")==int(Camp.PROVISION_DAYS[profile])*30 and s.production.available("rainwater")==int(Camp.PROVISION_DAYS[profile])*30,"Exact finite adult-days of opening food/water")
 	return failures==0
 func direct_profiles()->void:
 	var w:=V.new()
@@ -64,7 +65,11 @@ func direct_profiles()->void:
 			else:forged.camp["difficulty"]="easy" if id!="easy" else "hard"
 			check(peer.load_snapshot(forged).is_empty() and peer.camp.difficulty==id and same(peer.snapshot(restored.ecology).production,frozen.production),"Forged profile or legacy shape cannot change previously credited stock")
 			forged=frozen.duplicate(true);forged.camp.version=2;forged.camp["difficulty"]="normal"
-			check(peer.load_snapshot(forged).is_empty(),"No ambiguous duplicate Standard schema")
+			check(peer.load_snapshot(forged).is_empty(),"No ambiguous old-shaped policy rewrite")
+			forged=frozen.duplicate(true);forged.camp.opening_policy=Camp.OPENING_POLICY_LEGACY
+			check(peer.load_snapshot(forged).is_empty(),"Current camp cannot claim legacy receipt policy")
+			forged=frozen.duplicate(true);forged.camp.erase("opening_policy")
+			check(peer.load_snapshot(forged).is_empty(),"Current camp cannot omit policy provenance")
 		peer.close_site_clearance();s.close_site_clearance()
 func check_setup(w,s,e)->bool:
 	return e.initialize(w,Plants.new(w.world_seed),null,false) and s.configure(w) and s.ensure_gathering(e)
@@ -84,7 +89,7 @@ func run()->void:
 	check(Geometry.screen_from_local(choose).x.length()*choose.size.x>=43.9 and choose.get_popup().get_theme_constant("v_separation")*Geometry.screen_from_local(choose).y.length()>=43.9,"Dropdown and options preserve physical touch spacing")
 	check(choose.get_item_metadata(0)=="easy" and choose.get_item_metadata(1)=="normal" and choose.get_item_metadata(2)=="hard" and choose.get_item_metadata(3)=="extreme","Stable semantic keys in all menu selections")
 	choose.select(3);choose.item_selected.emit(3)
-	check(controller.menu.requested_difficulty()=="extreme" and controller.menu.opening_hint.text.contains("30 initial food / 30 water"),"Visible exact extreme stock quote")
+	check(controller.menu.requested_difficulty()=="extreme" and controller.menu.opening_hint.text.contains("210 food / 210 water") and controller.menu.opening_hint.text.contains("7 days"),"Visible exact extreme stock quote")
 	controller.menu.seed_editor.text=str(DIFFICULTY_SEED)
 	if controller.storage.save_exists(DIFFICULTY_SEED):check(false,"Dedicated QA seed already exists");controller.queue_free();await process_frame;quit(1);return
 	controller.menu.start_button.pressed.emit()
@@ -106,7 +111,7 @@ func run()->void:
 			check(scene.workshop.save(scene.living.ecology,path,view),"Actual checksummed Extreme game file")
 			var peer:=Workshop.new();check(peer.configure(scene.world),"Actual new restore owner")
 			var restored:Dictionary=peer.restore_file(path)
-			check(not restored.is_empty() and peer.camp.difficulty=="extreme" and peer.production.available("rainwater")==30,"File restore preserves exact nondefault opening challenge")
+			check(not restored.is_empty() and peer.camp.difficulty=="extreme" and peer.production.available("rainwater")==210,"File restore preserves exact nondefault opening challenge")
 			peer.close_site_clearance()
 	controller.queue_free();await process_frame
 	print("NEW_GAME_DIFFICULTY_QA checks=",checks," failures=",failures," profiles=4 settlers=30 hard_map_km=1500 window_km=12")

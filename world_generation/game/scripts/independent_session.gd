@@ -167,7 +167,11 @@ func current_era()->String:return camp.era if camp!=null else ERA
 func current_techs()->Array:return research.techs() if research!=null else (camp.skills if camp!=null else TECHS)
 
 func found_camp(lat:float,lon:float,difficulty:String="normal")->bool:
-	var supplies:=Camp.opening_supplies(difficulty)
+	# Current playable V2 worlds get the finite starter reserve exactly once.
+	# Archived geography and explicit development fixtures retain the old
+	# receipt policy. Restore never calls founding and never credits stock.
+	var policy:int=Camp.OPENING_POLICY_CURRENT if world!=null and world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2" and not _development_fixture else Camp.OPENING_POLICY_LEGACY
+	var supplies:=Camp.opening_supplies(difficulty,policy)
 	if supplies.is_empty():return false
 	if not ready or camp!=null or district!=null or not synchronized(0) or construction.instance_count()!=0 or production.clock!=0:return false
 	if not Camp.site(world,lat,lon).is_empty() or not production.inventory_snapshot().is_empty():return false
@@ -177,7 +181,7 @@ func found_camp(lat:float,lon:float,difficulty:String="normal")->bool:
 		if not production.can_credit_external(id,supplies[id],"camp:"+id):return false
 	for id in supplies:
 		if not production.credit_external(id,supplies[id],"camp:"+id):return false
-	camp=Camp.new();camp.populate(lat,lon,difficulty);construction.assign_camp(camp.point)
+	camp=Camp.new();camp.populate(lat,lon,difficulty,policy);construction.assign_camp(camp.point)
 	if Tiles.enabled(world) and not _development_fixture:
 		survival=Survival.new(world,production,construction,camp)
 		safety=PublicSafety.new(world,production,construction,camp)

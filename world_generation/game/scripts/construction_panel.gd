@@ -5,6 +5,7 @@ const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.
 const Playability=preload("res://game/scripts/city_playability.gd")
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 var _city_style:=false
+var _city_title_shell:PanelContainer
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const Tailor=preload("res://game/scripts/city_tailor_workshop.gd")
 const Forage=preload("res://game/scripts/city_forage_worksite_aliases.gd")
@@ -2294,7 +2295,8 @@ func _set_review_mode(enabled:bool)->void:
 	_tab_scroll.visible=not enabled
 	_message.visible=not enabled
 	_review_title.text="Placement" if enabled else "Workshop"
-	_review_title.remove_theme_color_override("font_color")
+	if _city_style:_review_title.add_theme_color_override("font_color",Color("#f6f4e5"))
+	else:_review_title.remove_theme_color_override("font_color")
 	_review_title.add_theme_font_size_override("font_size",_review_font if enabled else 18)
 	_review_toggle.text="Details" if enabled else "Review"
 	_review_toggle.tooltip_text="Return to the complete site assessment and blueprint browser" if enabled else "Compact placement controls and current site quote"
@@ -2319,7 +2321,9 @@ func _sync_review_card()->void:
 	var route_active:bool=_route_strip_panel!=null and _route_strip_panel.active
 	_review_toggle.disabled=not _binding_current() or _current_def.is_empty() or route_active
 	if route_active and _review_mode:_set_review_mode(false)
-	if not _review_mode:return
+	if not _review_mode:
+		_refresh_city_header_title()
+		return
 	var a:=_review_assessment
 	var selected:Dictionary={}
 	if _def_picker.selected>=0 and _def_picker.selected<_defs.size():
@@ -2330,7 +2334,7 @@ func _sync_review_card()->void:
 	elif not a.is_empty() and not bool(_review_context.get("clock_busy",false)) and a.get("reason")!="site_clearance_unavailable":
 		status={"suitable":"Suitable","conditional":"Caution","prohibited":"Blocked"}.get(str(a.get("result","")),"Waiting")
 	_review_title.text=status
-	_review_title.add_theme_color_override("font_color",(UITheme.CITY_GOOD if status=="Suitable" else UITheme.CITY_WARN if status in ["Caution","Blocked"] else UITheme.CITY_INK) if _city_style else (UITheme.TEAL if status=="Suitable" else UITheme.WARNING if status in ["Caution","Blocked"] else UITheme.INK))
+	_review_title.add_theme_color_override("font_color",(Color("#e2f6d9") if status=="Suitable" else Color("#ffe1a7") if status in ["Caution","Blocked"] else Color("#f6f4e5")) if _city_style else (UITheme.TEAL if status=="Suitable" else UITheme.WARNING if status in ["Caution","Blocked"] else UITheme.INK))
 	var site_brief:String=PlacementReview.survey_brief(a.get("site_survey",{})) if status in ["Suitable","Caution","Blocked"] else ""
 	var issues:Array=a.get("blockers",[]) if status=="Blocked" else a.get("cautions",[]) if status=="Caution" else []
 	var site_issue:String=str(issues[0]) if not issues.is_empty() else ""
@@ -2383,8 +2387,39 @@ func _sync_review_card()->void:
 	_review_card.show_receipt({"survey_brief":site_brief,"survey_compact":PlacementReview.survey_compact(a.get("site_survey",{})) if not site_brief.is_empty() else "","survey_issue":site_issue,"survey_water_note":PlacementReview.survey_water_note(a.get("site_survey",{})) if not site_brief.is_empty() else "","bill":"\n".join(bill),"name":str(selected.get("name","Choose blueprint")),"status":status,"summary":summary,"compact_summary":compact_summary,"full_detail":_site_label.text,"plan":not _place.disabled and not cautious and not _preview_cancelled,"rotate":not _preview_cancelled and not _current_def.is_empty(),"preview":not _preview_action.disabled,"cancelled":_preview_cancelled,"shortage":shortage.duplicate(),"orientation":_orientation_deg,"definition_id":_current_def,"material_plan":str(a.get("material_plan","standard")),"total_materials":_review_total.duplicate()})
 
 
+func _refresh_city_header_title()->void:
+	if not _city_style or not is_instance_valid(_review_title) or _review_mode:return
+	var caption:String=["Construction","Projects","Production","Storage"][_active_tab]
+	if _binding_current():
+		if _active_tab==0 and not _current_def.is_empty():caption=str(_authority.definition(_current_def).get("name",caption))
+		elif _active_tab==1 and not _current_instance.is_empty():
+			var row:Dictionary=_authority.get_instance(_current_instance)
+			caption=str(_authority.definition(str(row.get("definition_id",""))).get("name",caption))
+	_review_title.text=caption;_review_title.tooltip_text=caption
+	_review_title.add_theme_color_override("font_color",Color("#f6f4e5"))
+
 func enable_city_style()->void:
 	_city_style=true;theme=UITheme.create_city()
+	if not is_instance_valid(_city_title_shell):
+		var title_row:HBoxContainer=_review_title.get_parent()
+		var index:=title_row.get_index()
+		_city_title_shell=PanelContainer.new();_city_title_shell.name="SettlementInspectorHeader"
+		_content.add_child(_city_title_shell);_content.move_child(_city_title_shell,index)
+		_city_title_shell.add_theme_stylebox_override("panel",UITheme.box(Color("#285d59"),Color("#86b2a3"),7,2,1))
+		title_row.reparent(_city_title_shell,false)
+		_review_title.clip_text=true;_review_title.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+		_review_close.text="×";_review_close.tooltip_text="Close building inspector"
+		for button in [_review_toggle,_review_close]:
+			for state in ["normal","hover","pressed","hover_pressed","focus"]:
+				button.add_theme_stylebox_override(state,UITheme.box(Color("#eaf0e1") if state=="normal" else Color("#b9d7cd"),Color("#8eb9aa"),6,5,2))
+			for state in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_hover_pressed_color"]:button.add_theme_color_override(state,UITheme.CITY_INK)
+		for button in _tab_buttons:
+			button.add_theme_stylebox_override("normal",UITheme.box(Color("#e0ede1"),UITheme.CITY_BORDER,6,4,3))
+			button.add_theme_stylebox_override("pressed",UITheme.box(Color("#38756a"),Color("#75aa98"),6,4,3))
+			button.add_theme_stylebox_override("hover_pressed",UITheme.box(Color("#46897a"),Color("#75aa98"),6,4,3))
+			button.add_theme_color_override("font_pressed_color",Color("#f6f4e5"))
+			button.add_theme_color_override("font_hover_pressed_color",Color("#f6f4e5"))
+	_refresh_city_header_title()
 	add_theme_stylebox_override("panel",UITheme.city_panel())
 	_results_label.add_theme_color_override("font_color",UITheme.CITY_MUTED)
 	var hint:=find_child("ConstructionSiteHint",true,false) as Label

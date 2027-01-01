@@ -55,6 +55,7 @@ func _show_menu()->void:
 func _start_world(seed:int,restore:bool)->void:
 	if world!=null or not _pending.is_empty():return
 	var request={"path":WORLD_PATH,"seed":seed,"restore":restore,"native":false,"difficulty":menu.requested_difficulty(),"climate":menu.requested_climate(),"graphics":storage.graphics_preferences(menu.settings).duplicate(true)}
+	if not restore and menu.has_method("requested_start_site"):request["start_site"]=menu.requested_start_site(seed)
 	# Existing injected test/alternate scenes retain deterministic immediate
 	# configure-before-ready behavior. No actual game path sets this override.
 	if _injected_scene!=null:
@@ -145,6 +146,7 @@ func _enter_world(scene:PackedScene)->void:
 		if requested.has_method("set_virtual_world_requested"):requested.call("set_virtual_world_requested")
 		if not request.restore and requested.has_method("set_requested_difficulty"):requested.call("set_requested_difficulty",request.difficulty)
 		if not request.restore and requested.has_method("set_requested_climate"):requested.call("set_requested_climate",request.climate)
+		if not request.restore and not request.get("start_site",{}).is_empty() and requested.has_method("set_requested_start_site"):requested.call("set_requested_start_site",request.start_site)
 		if not request.restore and requested.has_method("request_camp_placement"):requested.call("request_camp_placement")
 		_world_seed=int(request.seed)
 		if requested.has_signal("world_saved"):requested.connect("world_saved",_record_saved_world)

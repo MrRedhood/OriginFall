@@ -29,6 +29,8 @@ var requested_difficulty:="normal"
 var requested_climate:="temperate"
 const ClimateScenarios=preload("res://game/scripts/virtual_world_environment.gd")
 const StartPresets=preload("res://game/scripts/virtual_start_presets.gd")
+const SetupPreview=preload("res://game/scripts/world_setup_preview.gd")
+var _requested_start_site:Dictionary={}
 const OpeningCamp=preload("res://game/scripts/settler_camp.gd")
 const FaunaRoster=preload("res://game/scripts/v1_roster_policy.gd")
 const VirtualWorld=preload("res://game/scripts/virtual_world.gd")
@@ -63,6 +65,11 @@ func set_requested_difficulty(challenge:String)->bool:
 func set_requested_climate(scenario:String)->bool:
 	if is_inside_tree() or requested_restore or not ClimateScenarios.valid_climate(scenario):return false
 	requested_climate=scenario
+	return true
+
+func set_requested_start_site(site:Dictionary)->bool:
+	if is_inside_tree() or requested_restore or not requested_virtual or not SetupPreview.valid_site_payload(site,requested_start_seed,requested_climate):return false
+	_requested_start_site=site.duplicate(true)
 	return true
 
 func set_virtual_world_requested()->void:
@@ -766,6 +773,14 @@ func _initial_focus()->void:
 		# Real camp validation is repeated, and any failed witness falls back
 		# to the ordinary bounded seeded search. Saved camera is unchanged.
 		if camp_picker!=null and not requested_restore:
+			if not _requested_start_site.is_empty():
+				var chosen:Array=SetupPreview.resolve_site(world,_requested_start_site)
+				_requested_start_site.clear()
+				if not chosen.is_empty() and _camp_candidate(chosen):
+					zoom=38
+					_jump(chosen[0],chosen[1])
+					return
+				push_warning("Selected preview site did not match generated terrain; choose a legal camp site.")
 			var suggested:Array=StartPresets.point(world)
 			if not suggested.is_empty() and _camp_candidate(suggested):
 				zoom=38
@@ -887,7 +902,7 @@ func _place_camp()->void:
 	workshop_dirty=true
 	settler_refresh=0
 	building_presenter.bind_lighting(workshop.lighting)
-	settler_view.begin_arrival(world,workshop.camp,workshop.construction,target,zoom)
+	settler_view.begin_arrival(world,workshop.camp,workshop.construction,target,zoom,str(graphics_preferences.profile))
 
 func _toggle_map()->void:
 	_hide_planning_panel()
@@ -1114,7 +1129,7 @@ func _process(_delta:float)->void:
 		# The survival owner supplies a render-only projection capped at the
 		# display budget; gameplay still uses its full authoritative roster.
 		var roster:Dictionary=workshop.survival.render_roster(SettlerView.V1_INSTANCE_CAP) if workshop.survival!=null else {}
-		settler_view.refresh(world,workshop.camp,workshop.construction,target,zoom,living.game_speed<=0,null,null,workshop.search_walks,roster,followed_citizen_id)
+		settler_view.refresh(world,workshop.camp,workshop.construction,target,zoom,living.game_speed<=0,null,null,workshop.search_walks,roster,followed_citizen_id,str(graphics_preferences.profile))
 	_update_citizen_follow()
 	_update_vegetation_motion()
 	if worker!=null:

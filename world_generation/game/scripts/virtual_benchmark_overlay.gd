@@ -160,7 +160,8 @@ static func citizen_counts(scene:Dictionary)->Dictionary:
 	var crowd:Variant=lod.get("crowd_instances")
 	if not individuals is int or not close is int or not crowd is int or close<0 or individuals<close or crowd<0:
 		return {"R0":null,"R1":null,"R2":null,"total":null}
-	return {"R0":close,"R1":individuals-close,"R2":crowd,"total":individuals+crowd}
+	var legacy_batched:bool=lod.get("v1_enabled",true)==false
+	return {"R0":close,"R1":individuals-close+(crowd if legacy_batched else 0),"R2":0 if legacy_batched else crowd,"total":individuals+crowd}
 
 static func citizen_allocations(scene:Dictionary)->Dictionary:
 	var lod:Variant=scene.get("citizen_lod")
@@ -195,6 +196,7 @@ func _refresh()->void:
 		"active_triangles":scene.get("active_triangles"),"background_tick_usec":scene.get("background_tick_usec"),
 		"game_speed":scene.get("game_speed"),"game_day":scene.get("game_day"),
 		"citizen_r0":citizens.R0,"citizen_r1":citizens.R1,"citizen_r2":citizens.R2,"active_citizens":citizens.total,
+		"citizen_loading_silhouettes":scene.get("citizen_lod",{}).get("fallback_instances") if scene.get("citizen_lod") is Dictionary else null,
 		"allocated_citizen_r0":allocations.R0,"allocated_citizen_actors":allocations.actors,"allocated_citizen_triangles":allocations.triangles,
 		"world_metrics":scene.duplicate(true),"physical_device_verified":false,
 		"frame_observation":_measurement.duplicate(true),
@@ -206,6 +208,8 @@ func _refresh()->void:
 		_display(_latest.active_citizens),_display(_latest.citizen_r0),_display(_latest.citizen_r1),_display(_latest.citizen_r2),
 		_memory_text(_latest.engine_static_bytes),_memory_text(_latest.reported_vram_bytes),
 		_display(_latest.active_window_km),_display(_latest.loaded_chunks),_display(_latest.game_speed),_display_tick(_latest.background_tick_usec)]
+	if _latest.citizen_loading_silhouettes is int and int(_latest.citizen_loading_silhouettes)>0:
+		_label.text+="\nCitizens loading: "+str(_latest.citizen_loading_silhouettes)
 	var ledger:Dictionary=scene.get("ledger_capacity",{})
 	var ledger_warnings:Array=ledger.get("warnings",[])
 	if not ledger_warnings.is_empty():

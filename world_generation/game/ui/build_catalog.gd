@@ -171,9 +171,9 @@ class Tile extends Button:
 func _button(parent:Control,caption:String,action:Callable)->Button:
 	var b:=Button.new()
 	b.text=caption;b.pressed.connect(action);parent.add_child(b)
-	b.add_theme_stylebox_override("normal",Palette.box(Color("#d6eadc"),Color("#80a89a"),8,5,2))
+	b.add_theme_stylebox_override("normal",Palette.box(Color("#e0ede1"),Color("#91b2a5"),8,5,2))
 	for state in ["hover","pressed","hover_pressed","focus"]:
-		b.add_theme_stylebox_override(state,Palette.box(Art.GOLD,Color("#bd8438"),8,5,2))
+		b.add_theme_stylebox_override(state,Palette.box(Color("#bedfd0"),Color("#649f91"),8,5,2))
 	for state in ["font_color","font_hover_color","font_pressed_color","font_hover_pressed_color","font_focus_color"]:b.add_theme_color_override(state,Art.INK)
 	nav.append(b)
 	return b
@@ -201,12 +201,14 @@ func configure(parent:Control,owner:Control)->void:
 	name="ColonyBlueprints";color=Color("#071e25a8")
 	parent.add_child(self);set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	frame=PanelContainer.new();add_child(frame)
-	var paper:=Palette.box(Art.PAPER,Color("#76b6a3"),16,12,10)
-	paper.set_border_width_all(3);paper.shadow_size=10;paper.shadow_color=Color("#081e2466")
+	var paper:=Palette.box(Palette.CITY_PAPER,Color("#86ada0"),12,12,10)
+	paper.set_border_width_all(2);paper.shadow_size=6;paper.shadow_color=Color("#17393066")
 	frame.add_theme_stylebox_override("panel",paper)
 	var col:=VBoxContainer.new();frame.add_child(col)
-	var bar:=HBoxContainer.new();col.add_child(bar)
-	title=Label.new();title.text="Construction";title.add_theme_color_override("font_color",Art.INK);bar.add_child(title)
+	var header:=PanelContainer.new();header.name="ConstructionCatalogHeader";col.add_child(header)
+	header.add_theme_stylebox_override("panel",Palette.box(Color("#285d59"),Color("#86b2a3"),7,2,1))
+	var bar:=HBoxContainer.new();header.add_child(bar)
+	title=Label.new();title.text="Construction";title.add_theme_color_override("font_color",Color("#f6f4e5"));bar.add_child(title)
 	all_plans=_button(bar,"All plans",func():
 		if _valid_owner():_refresh_access(true))
 	all_plans.toggle_mode=true
@@ -236,8 +238,8 @@ func configure(parent:Control,owner:Control)->void:
 	scroll.size_flags_horizontal=SIZE_EXPAND_FILL;scroll.scroll_deadzone=10;body.add_child(scroll)
 	grid=Control.new();scroll.add_child(grid)
 	grid.mouse_filter=Control.MOUSE_FILTER_PASS
-	_normal=Palette.box(Color("#f4ecd2"),Color("#b4c8b4"),10,0,0)
-	_selected=Palette.box(Color("#ffebba"),Color("#cc8c37"),10,0,0)
+	_normal=Palette.box(Color("#f4f3e5"),Color("#adc6b7"),8,0,0)
+	_selected=Palette.box(Color("#e0eedc"),Color("#568e7d"),8,0,0)
 	_selected.set_border_width_all(3)
 	scroll.get_h_scroll_bar().value_changed.connect(func(_v):_show_window())
 	scroll.resized.connect(_show_window)
@@ -252,11 +254,15 @@ func configure(parent:Control,owner:Control)->void:
 			hero.texture=null
 			_browse_cache_timer.start()
 		else:_browse_cache_timer.stop())
-	side=VBoxContainer.new();body.add_child(side)
+	var detail_shell:=PanelContainer.new();detail_shell.name="CatalogDetailInspector";body.add_child(detail_shell)
+	detail_shell.add_theme_stylebox_override("panel",Palette.box(Color("#faf8ea"),Color("#94b4a7"),8,2,1))
+	side=VBoxContainer.new();detail_shell.add_child(side)
 	hero=TextureRect.new();hero.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;hero.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;side.add_child(hero)
 	info=RichTextLabel.new();info.size_flags_vertical=SIZE_EXPAND_FILL;info.add_theme_color_override("default_color",Art.INK);side.add_child(info)
 	preview=_button(side,"Preview site",_preview)
-	preview.add_theme_stylebox_override("normal",Palette.box(Art.GOLD,Color("#bb873f"),9,5,3))
+	preview.add_theme_stylebox_override("normal",Palette.box(Color("#417b6e"),Color("#83b8a5"),8,5,3))
+	for state in ["hover","pressed","hover_pressed","focus"]:preview.add_theme_stylebox_override(state,Palette.box(Color("#4b887a"),Color("#91c4af"),8,5,3))
+	for state in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_hover_pressed_color"]:preview.add_theme_color_override(state,Color("#fff8e6"))
 	research_shortcut=_button(side,"Research",_review_required_research)
 	research_shortcut.tooltip_text="Review the required research family; no points spent"
 	research_shortcut.hide();research_shortcut.disabled=true

@@ -1,6 +1,7 @@
 extends "res://game/tests/verify_virtual_game_entry.gd"
 const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
 const Eco=preload("res://game/scripts/animal_ecology.gd")
+const CampPolicy=preload("res://game/scripts/settler_camp.gd")
 const HISTORY_SEED: int = -2026123117
 
 func frames(count:int=8)->void:
@@ -34,16 +35,21 @@ func run()->void:
 	root.size=Vector2i(960,600)
 	var controller:=Menu.instantiate();root.add_child(controller);await process_frame
 	controller.menu.show_play();controller.menu.seed_editor.text=str(HISTORY_SEED)
+	# This specific history-paging test deliberately chooses the genuine
+	# harsher opening challenge; it then lets the unassisted simulation
+	# naturally exhaust its finite stock. No artificial deaths or stock edits.
+	var extreme_index:=CampPolicy.DIFFICULTIES.find("extreme")
+	controller.menu.difficulty_picker.select(extreme_index);controller.menu.difficulty_picker.item_selected.emit(extreme_index)
 	if controller.storage.save_exists(HISTORY_SEED):printerr("Existing QA seed, refusing overwrite");quit(1);return
 	controller.menu._start_new()
 	await controller.await_world_instance()
 	var scene=controller.world
 	if scene==null:quit(1);return
-	var ready:=await wait_for(func():return scene.workshop!=null and scene.workshop.ready and scene.camp_picker!=null and not scene.camp_picker.confirm.disabled and scene.living.focus_job==null and scene.living.requested.is_empty(),90000)
+	var ready:=await wait_for(func():return scene.workshop!=null and scene.workshop.ready and scene.camp_picker!=null and not scene.camp_picker.confirm.disabled and scene.living.focus_job==null and scene.living.requested.is_empty() and not controller.is_loading_world(),180000)
 	check(ready,"Real menu-launched city and valid camp site")
 	if not ready:controller.queue_free();await process_frame;quit(1);return
 	scene._place_camp();await frames()
-	check(scene.camp_picker==null and scene.workshop.camp!=null and scene.workshop.synchronized(0),"Actual completed initial citizen owner")
+	check(scene.camp_picker==null and scene.workshop.camp!=null and scene.workshop.camp.difficulty=="extreme" and scene.workshop.synchronized(0),"Actual completed Extreme initial citizen owner")
 	if scene.workshop.camp==null:quit(1);return
 	scene.living.game_speed=0
 	var hud=scene.hud_layout
@@ -70,19 +76,22 @@ func run()->void:
 	hud._life_history_filter.select(0);hud._life_history_filter.item_selected.emit(0);await frames()
 	check(hud._life_history_search.text.is_empty() and hud._life_history_search.placeholder_text.contains("Name") and hud._journal_detail.text.contains("No citizen birth/death records"),"Return to individual record filter restores its search and original result")
 	hud.close_details_if_open();await frames()
-	# Use the actual independent city and existing normal rations. No player
+	# Use the actual independent city and existing Extreme rations. No player
 	# supply orders or fictional deaths; the unassisted camp eventually
 	# exhausts its water and keeps its authoritative survival records.
 	var day:=0
 	var actual:Dictionary={}
-	for target in range(1,31):
+	var provision_days:int=CampPolicy.PROVISION_DAYS.extreme
+	var expected_pantry:int=CampPolicy.opening_supplies("extreme").hazelnut-60
+	check(expected_pantry==150,"Actual Extreme policy leaves 150 after two full daily rations")
+	for target in range(1,provision_days+31):
 		day=target
 		if not settle_day(scene,day):check(false,"Actual seeded day settlement");quit(1);return
 		if day==2:
 			var diet:Dictionary=scene._city_journal_view().get("diet",{})
-			check(not diet.is_empty() and diet.total==60 and diet.food_days==2 and diet.consumed.protein==60 and diet.available.protein==30 and not diet.narrow,"Actual fresh city receipt totals and current finite pantry appear in journal state")
+			check(not diet.is_empty() and diet.total==60 and diet.food_days==2 and diet.consumed.protein==60 and diet.available.protein==expected_pantry and not diet.narrow,"Actual fresh city receipt totals and current finite pantry appear in journal state")
 			await click_physical(hud._journal_button)
-			check(hud._journal_dialog.visible and hud._journal_detail.text.contains("DIET OBSERVATION") and hud._journal_detail.text.contains("protein 60 / 30"),"Actual compact journal displays measured food groups and available stock")
+			check(hud._journal_dialog.visible and hud._journal_detail.text.contains("DIET OBSERVATION") and hud._journal_detail.text.contains("protein 60 / "+str(expected_pantry)),"Actual compact journal displays measured food groups and available stock")
 			hud.close_details_if_open();await frames()
 		actual=scene._city_life_history_view("death","",{},"first")
 		if int(actual.get("total",0))>=25:break

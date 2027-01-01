@@ -551,6 +551,27 @@ func run()->void:
 		check(is_instance_valid(scene.settler_view._v1_far_label) and scene.settler_view._v1_far_label.visible and scene.settler_view._v1_far_label.text=="30 residents","far overview marker is actual population")
 		scene.zoom=38.0;scene._camera_input_dirty=true;scene._flush_camera_input()
 		check(await wait_for(func():return scene.settler_view.actors.size()==30 and scene.settler_view.v1_metrics().crowd_instances==0,30000),"R0/R1 rehydration after zoom back")
+		# Explicit Performance profile keeps every existing resident
+		# represented while reducing animated rigs/draw work, not simulation.
+		var old_graphics:Dictionary=scene.graphics_requested.duplicate(true)
+		scene.set_graphics_preferences({"schema":1,"profile":"low","fps_cap":60})
+		check(await wait_for(func():
+			var g:Dictionary=scene.settler_view.v1_metrics()
+			return g.individual_actors==scene.settler_view.V1_PERFORMANCE_ANIMATED_LIMIT and g.crowd_instances==30-g.individual_actors and g.fallback_instances==0,30000),"Performance profile rehydrates all original thirty with capped individual rigs and exact R2")
+		var low:Dictionary=scene.settler_view.v1_metrics();var low_ids:Dictionary={}
+		for hit in scene.settler_view.inspection_candidates():low_ids[hit.id]=true
+		check(low.visible_total==30 and low_ids==unique and low.individual_close<=4 and low.crowd_triangles<=30*150,"No resident lost in Performance tier switch")
+		var chosen_id:=""
+		for hit in scene.settler_view.inspection_candidates():
+			if hit.observed.get("Render tier")=="R2":chosen_id=hit.id;break
+		if not chosen_id.is_empty():
+			check(scene._start_citizen_follow(chosen_id),"Performance crowd citizen selected by exact identity")
+			check(await wait_for(func():
+				return scene.settler_view.inspection_candidates().any(func(hit):return hit.id==chosen_id and hit.observed.get("Render tier") in ["R0","R1"]),30000),"Selected crowd resident promoted to actual individual under same cap")
+			scene._stop_citizen_follow()
+		else:check(false,"Performance crowd identities available for selection")
+		scene.set_graphics_preferences(old_graphics)
+		check(await wait_for(func():return scene.settler_view.actors.size()==30 and scene.settler_view.v1_metrics().fallback_instances==0,30000),"Balanced/Detail restores original animated tier after explicit Performance test")
 	scene.living.game_speed=0.0
 	check(await wait_for(func():return scene.workshop.synchronized(scene._current_game_day()),30000),"existing workshop boundary")
 	scene.set_render_window_km(8)
@@ -741,10 +762,17 @@ func run()->void:
 			var loaded:Dictionary=reopened.workshop._restore_validated(second.data)
 			check(not loaded.is_empty() and JSON.stringify(loaded.research.snapshot())==JSON.stringify(school_cost),"Research ownership and point ledger round-trip")
 			if loaded.is_empty() or JSON.stringify(loaded.research.snapshot())!=JSON.stringify(school_cost):printerr("Research restore: ",loaded.is_empty()," expected: ",school_cost)
-			# Actual unsupplied settlement reaches mortality and HUD/journal/region
-			# must reconcile without stale 30-person render/worker counters.
-			reopened.living.request_days(14)
-			check(await wait_for(func():return reopened.workshop.extinct() and reopened._economy_settled(),90000),"Real unsupplied settlement reaches zero living citizens")
+			# Actual Standard opening provisions are finite but now last 30
+			# days. Preserve the ordinary menu/settlement and paid-school
+			# proofs above, then explicitly run through their real remaining
+			# ration horizon plus the historical 14-day shortage challenge.
+			# No fixture deletion/reservation or invented mortality.
+			var reserve:Dictionary=reopened.workshop.survival.ration_reserve_view()
+			var live_count:int=int(reserve.population)
+			check(live_count==30 and reserve.food>=0 and reserve.water>=0,"Actual remaining Standard food/water and thirty named citizens before crisis")
+			var remaining_days:int=ceili(float(maxi(int(reserve.food),int(reserve.water)))/maxi(1,live_count))
+			reopened.living.request_days(remaining_days+14)
+			check(await wait_for(func():return reopened.workshop.extinct() and reopened._economy_settled(),180000),"Real unsupplied settlement depletes finite provisions and reaches zero living citizens")
 			if reopened.workshop.extinct():
 				check(await wait_for(func():return reopened.virtual_regions.day==reopened._current_game_day() and reopened._sync_city_population(),30000),"Region mortality reconciled")
 				reopened._journal_poll_ms=-1000;reopened._city_journal_tick()
