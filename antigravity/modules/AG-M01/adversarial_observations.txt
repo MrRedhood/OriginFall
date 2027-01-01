@@ -1,0 +1,7 @@
+ARBITRARY_PATH_STRINGS OBSERVED ['sample:meadow']
+BOOL_SCHEMA_NEWLINE_ID_VERSION_NAN OBSERVED {'pack_id': 'sample\n', 'version': '1.0.0\n', 'kind': 'biome', 'dependencies': [], 'entry_ids': ['sample\n:'], 'digest': '50f2531ebb486724d366bf371f870a597dc3bcad1c9e5dc39590b930da429a04'}
+EMPTY_SUFFIX_CONTROL_ID_INF OBSERVED ['sample:', 'sample:\u202eevil']
+DUPLICATE_DEP_AND_UNPINNED_VERSION OBSERVED ['parent', 'child']
+UNBOUNDED_PACKS_MEMBERS OBSERVED {'packs': 17, 'members': 257}
+MUTABLE_ROLLBACK OBSERVED {'restored_active_ids': ['sample:meadow', 'sample:base'], 'base_collision': True}
+FORGED_VALIDATED_SUMMARY OBSERVED ['../bad']

@@ -225,3 +225,9 @@ Dot reviewed all 121 current keyword hypotheses for the 1,505 reference-only des
 ### Latest natural-world acceptance (morning)
 - ✅ AG-W03 partial actual selective-felling reserve implemented and verified both content policies22/22; remaining named forestry staff, authorized planting, wider stand policy not implemented. Do NOT duplicate existing plant ecology. Read exact acceptance doc.
 - AG-W04, AG-W06, AG-W07 standalone proposals reviewed, upstream3/3,3/3,2/2 respectively. Not admitted as second game owners. Exact adversarial observations and future owner-level work in each `antigravity/modules/AG-W0*/dot_review_20270101.md`; existing crop rotation/emergency harvest and 18 perennial orchards already operational. Avoid repeating those inspections, address documented exact source/species, worksite, pest, lifecycle and save-proof blockers. Antigravity stays repository-only, no cloud/Blender/Godot; actual implementation and engine tests by Dot.
+
+### AG-M01 exact review
+- Existing optional-content reference-only compiler/profile gate remains canonical. Submitted standalone validator2/2, current compiler14/14, seven independently reproduced malformed/unpinned/path/rollback acceptance observations. No new runtime loader or active gameplay pack. Follow exact owner-level data-pack criteria at `antigravity/modules/AG-M01/dot_review_20270101.md` before further integration. User requires each commit reviewed by SHA, through existing Dot acceptance and handover.
+
+### AG-W09 exact disposition
+Standalone3/3 reviewed, terrain delta math is a design proposal, not active terraform. Existing world seed and local/far render/habitat authority remains unchanged; no competing owner. See precise blockers/acceptance plan `antigravity/modules/AG-W09/dot_review_20270101.md`.

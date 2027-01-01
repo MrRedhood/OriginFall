@@ -1,0 +1,19 @@
+test_base_catalog_corruption (__main__.Packs.test_base_catalog_corruption) ... ok
+test_budgets (__main__.Packs.test_budgets) ... ok
+test_dependency_missing_conflicting_and_cycle (__main__.Packs.test_dependency_missing_conflicting_and_cycle) ... ok
+test_disable_and_unselected_manifest_ignored (__main__.Packs.test_disable_and_unselected_manifest_ignored) ... ok
+test_duplicate_json_nonfinite_and_text_controls (__main__.Packs.test_duplicate_json_nonfinite_and_text_controls) ... ok
+test_duplicate_lock_wrong_version_and_path_traversal (__main__.Packs.test_duplicate_lock_wrong_version_and_path_traversal) ... ok
+test_exact_order_determinism_and_dependency (__main__.Packs.test_exact_order_determinism_and_dependency) ... ok
+test_manifest_tamper (__main__.Packs.test_manifest_tamper) ... ok
+test_originai_abi_and_no_runtime_authority (__main__.Packs.test_originai_abi_and_no_runtime_authority) ... ok
+test_scope_and_executable_or_unknown_fields (__main__.Packs.test_scope_and_executable_or_unknown_fields) ... ok
+test_symlink_unregular_and_bounded_read (__main__.Packs.test_symlink_unregular_and_bounded_read) ... ok
+test_unknown_asset_duplicate_asset_and_no_members (__main__.Packs.test_unknown_asset_duplicate_asset_and_no_members) ... ok
+test_wrong_pack_version_and_ids (__main__.Packs.test_wrong_pack_version_and_ids) ... ok
+test_wrong_source_commit_tier_catalog (__main__.Packs.test_wrong_source_commit_tier_catalog) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.126s
+
+OK
