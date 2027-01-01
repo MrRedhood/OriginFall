@@ -179,3 +179,30 @@
 
 ### 2027-01-01 14:14 IST — Astra cloud — AS-C10/Q04/Q06/Q07/Q08 — final checkpoint
 - Pinned Godot 4.8 clean immutable combined.sh at 6d1a8f8, ASTRA_JOBS=4, exit 0, 21 distinct suites, compiler 17,445 twice including regeneration. Subsequent isolated changes verified individually on matching patch stack. District growth 68/68, scale 41/41, process 98/98, zoning panel 16/16 after import correction, blueprint planning 1,199/1,199, commute 46/46 with 43 late out of 256 stress walkers. 5/5 Python diagnostics tests. No physical or CI claims. All 58 IDs mapped in astra/README.md. Next review the six-minute walking limit, service bills and vessel balance, plus official manifest regeneration with Dot. Only U01 and U03 currently checked in the source list.
+
+### 2027-01-01 16:09 IST — Astra cloud — AS-P09/D01/D02/D04 — routed watch response
+- Base 66b4d3e. Rechecked current main and both handovers. Claim astra/incidents and astra/verification/combined.sh. Replace direct-distance protection for proposed tiled V2 towns with named watch dispatch over real maintained roads. Require a timed arrival, protect drinking reserves, test isolated flooding/replay, retain untiled trial separately. No changes to shared owners.
+
+### 2027-01-01 16:10 IST — Astra cloud — AS-P09/D01 — watch and network fixture
+- verify_dispatch.gd 23/23 baseline. Real day-five watch staff at completed tower, two paid road segments and occupied target, controlled wildfire. Add deterministic one-job dispatch, 360-second limit and revalidation on arrival.
+
+### 2027-01-01 16:11 IST — Astra cloud — AS-P09/D01/D04/Q07 timed dispatch
+- Godot verify_dispatch 41/41, day 5 named guard camp-07, two paid segments, 78 simulated seconds. Water floor, disconnected route, interruption, no early work and forged arrival negatives passed. Original verify_incidents 148/148. Next add bounded multi-site queue and in-progress replay with trusted dispatch witness.
+
+### 2027-01-01 16:12 IST — Astra cloud — AS-D04/Q06 — incident controls
+- Expanded verify_dispatch.gd 58/58. Second disconnected house, ordered risk queue, active guard, seven forged resume cases, successful resumed final second and journal receipt. Add lower-left incident panel for isolated proposal with 48 px controls and elapsed time only from host. Test actual button interactions at 640×320.
+
+### 2027-01-01 16:12 IST — Astra cloud — AS-Q06 host watch layout retest
+- Button-driven dispatch completed but 640×320 initial layout check failed (62/63). Inspect final control rectangles after text wrapping. Keep lower edge anchored when content expands.
+
+### 2027-01-01 16:13 IST — Astra cloud — AS-Q06 first layout finding
+- Controls were 48 px high. Labels measured before the initial width wrapped to 2,221 px. Set label width from the safe rectangle before measuring height. Rerun the same panel test.
+
+### 2027-01-01 16:13 IST — Astra cloud — AS-Q06 layout corrected, AS-P09/D04 edge cases
+- 63/63 dispatch controls. 372×202 panel at (8,110) in 640×320, controls 48 high. Extend with storm slowdown, mid-route save without floating display fields and a stand-down test on next actual day. Ensure mixed weather damage is not discounted by fire response.
+
+### 2027-01-01 16:14 IST — Astra cloud — AS-P09/Q07 mixed incidents
+- Dispatch 68/68 and incident 148/148. In-motion and final-second saves, actual storm slowdown and stand-down at second 8 passed. Extend mixed damage assertion with a controlled hot target and confirm stock floor, ordinary wear and heat still apply after watch service.
+
+### 2027-01-01 16:14 IST — Astra cloud — AS-P09/D01/D04/Q06/Q07 review submission
+- Godot 4.8.stable.official.6b1d9928d --headless -s game/astra/verify_dispatch.gd 68/68 (heat + fire 7,780 before and 3,980 after, exactly three water), verify_incidents.gd 148/148. bash -n astra/verification/combined.sh passed. Full expanded runner not rerun in this pass. Dependencies and host hooks in astra/incidents/README.md. No live owners, official acceptance or CI edits. Next integrate trusted elapsed time and incident receipts under Dot review, then formal emergency service training and evacuation.

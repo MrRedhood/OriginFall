@@ -39,4 +39,4 @@ run_suite generate
 echo "1fc4b3408d9b131b4a4ebf3d3567a53d6087f3972a8c4c2093b2b799a607a017  $fixture" | sha256sum -c -
 export -f run_suite
 export stage bin
-printf '%s\n' astra/verify_{incidents,native,scale} tests/verify_city_{playability,aromatic_process,commute_flow,district_growth,density_redevelopment,zoning_panel,service_locality,equipment_care,pantry,resident_outlook,utility_inspection,sewer_connected_session,commissioned_power_session} tests/verify_{production_quota,production_quota_reserve,astra_exchange,caravan_terminal_trade,pre_currency_barter} | xargs -n1 -P "${ASTRA_JOBS:-2}" bash -ec 'run_suite "$1"' _
+printf '%s\n' astra/verify_{incidents,dispatch,native,scale} tests/verify_city_{playability,aromatic_process,commute_flow,district_growth,density_redevelopment,zoning_panel,service_locality,equipment_care,pantry,resident_outlook,utility_inspection,sewer_connected_session,commissioned_power_session} tests/verify_{production_quota,production_quota_reserve,astra_exchange,caravan_terminal_trade,pre_currency_barter} | xargs -n1 -P "${ASTRA_JOBS:-2}" bash -ec 'run_suite "$1"' _

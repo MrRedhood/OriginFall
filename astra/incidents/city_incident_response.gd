@@ -77,6 +77,116 @@ func survey(day:int)->Dictionary:
 		sites[row.id]={"flags":flags,"opening":int(b.condition),"damage":mini(int(b.condition),damage)}
 	return {"day":day,"sites":sites,"fire":fire}
 
+# A single duty slot is shared by all surveyed fires. The session supplies
+# elapsed simulation seconds. No wall clock and no separate worker inventory.
+const Flow=preload("res://game/scripts/city_commute_flow.gd")
+var _trip:Dictionary={}
+var _elapsed:=0
+
+func _route(day:int,target:String,safety,careers)->Dictionary:
+	if not _owner.tile_placement_enabled() or safety==null or careers==null:return {}
+	if safety._owner!=_owner or careers._owner!=_owner or not safety.synchronized(day) or not careers.synchronized(day):return {}
+	var endpoints:Dictionary={target:true}
+	var candidates:Array=[]
+	for worker in safety.staff_assignments():
+		if worker.role!="watch" or worker.station==target or not _owner.is_operational(worker.station):continue
+		var who:String=worker.entity_id
+		if not careers.willing(who,"watch") or not _people.families.adult(who,day) or not _people.resident_profile(who).get("alive",false):continue
+		candidates.append(worker)
+		endpoints[worker.station]=true
+	if candidates.is_empty():return {}
+	var graph=_owner.commute_graph(endpoints,day)
+	if graph==null:return {}
+	var best:Dictionary={}
+	for worker in candidates:
+		var who:String=worker.entity_id
+		# Each route is a mutually exclusive alternative. A direct walk is
+		# not permitted for a loaded responder, even when it would be faster.
+		var trip:={"person":who,"home":worker.station,"work":target,"direct":float(Flow.START_WINDOW+1)}
+		var flow:=Flow.simulate(graph,[trip],true)
+		if flow.get("routed",0)!=1 or not flow.late.is_empty():continue
+		var roads:Array=[]
+		for leg in flow.walkers[who].legs:
+			if not leg.route.is_empty() and leg.route not in roads:roads.append(leg.route)
+		if roads.is_empty():continue
+		var eta:int=flow.walkers[who].arrival_s
+		if not best.is_empty() and (eta>best.eta or (eta==best.eta and who>=best.worker)):continue
+		best={"worker":who,"station":worker.station,"target":target,"day":day,"roads":roads,"eta":eta,"flow":flow}
+	return best
+
+func _fire(day:int,target:String)->bool:
+	return "wildfire" in survey(day).get("sites",{}).get(target,{}).get("flags",[])
+
+func dispatch(day:int,target:String,safety,careers)->Dictionary:
+	if not _trip.is_empty() or not _fire(day,target) or _stock.available(WATER)<COST+_people.living_count():return {}
+	_trip=_route(day,target,safety,careers)
+	_elapsed=0
+	return travel()
+
+func travel()->Dictionary:
+	if _trip.is_empty():return {}
+	return _progress(_trip,_elapsed)
+
+func _progress(trip:Dictionary,elapsed:int)->Dictionary:
+	var step:=Flow.status(trip.flow,trip.worker,elapsed)
+	return {"worker":trip.worker,"target":trip.target,"station":trip.station,"roads":trip.roads.duplicate(),"elapsed":elapsed,"eta":trip.eta,"step":step}
+
+# Present sites in risk order. The player can override the order, but not
+# assign a second duty or draw from tomorrow's incident survey.
+func fire_queue(day:int)->Array:
+	var report:=survey(day)
+	var rows:Array=[]
+	if not report.has("sites"):return rows
+	var assigned:Dictionary=_people._current_households().assigned
+	var counts:Dictionary={}
+	for home in assigned.values():counts[home.id]=int(counts.get(home.id,0))+1
+	for id in report.sites:
+		var hit:Dictionary=report.sites[id]
+		if "wildfire" not in hit.flags:continue
+		var closes:bool=hit.opening>=_owner.MIN_OPERATIONAL_CONDITION and hit.opening-hit.damage<_owner.MIN_OPERATIONAL_CONDITION
+		var status:="waiting"
+		if _trip.get("target")==id:status="arrived" if _elapsed==_trip.eta else "en_route"
+		rows.append({"id":id,"at_risk":int(counts.get(id,0)) if closes else 0,"closing":closes,"damage":hit.damage,"status":status})
+	rows.sort_custom(func(a,b):
+		if a.at_risk!=b.at_risk:return a.at_risk>b.at_risk
+		if a.closing!=b.closing:return a.closing
+		if a.damage!=b.damage:return a.damage>b.damage
+		return a.id<b.id)
+	return rows
+
+# Resume only after the host has reconstructed the same prior incident history
+# and supplied the dispatch target and elapsed time from its command replay.
+# Treat saved route metadata as evidence, never as a grant of service.
+func pending_snapshot()->Dictionary:
+	if _trip.is_empty():return {}
+	return _checkpoint(_trip,_elapsed)
+
+func _checkpoint(trip:Dictionary,elapsed:int)->Dictionary:
+	var row:=_progress(trip,elapsed)
+	# Position is reconstructed from the validated integer clock, never
+	# persisted as a fractional display value.
+	row.step.erase("fraction")
+	return {"version":1,"day":trip.day,"severity":_mode,"journey":row}
+
+func resume_response(raw:Variant,day:int,target:String,elapsed:int,safety,careers)->bool:
+	if not _trip.is_empty() or not raw is Dictionary or elapsed<0 or not _fire(day,target):return false
+	var fresh:=_route(day,target,safety,careers)
+	if fresh.is_empty() or elapsed>fresh.eta:return false
+	var expected:=_checkpoint(fresh,elapsed)
+	if JSON.stringify(raw,"",true,true)!=JSON.stringify(JSON.parse_string(JSON.stringify(expected,"",true,true)),"",true,true):return false
+	_trip=fresh
+	_elapsed=elapsed
+	return true
+
+func advance_response(day:int,seconds:int,safety,careers)->Dictionary:
+	if _trip.is_empty() or _trip.day!=day or seconds<=0 or seconds>_trip.eta-_elapsed:return {}
+	if not _fire(day,_trip.target) or _route(day,_trip.target,safety,careers)!=_trip:
+		_trip={}
+		_elapsed=0
+		return {}
+	_elapsed+=seconds
+	return travel()
+
 func _response(day:int,target:String,safety,careers)->String:
 	if safety==null or careers==null or not safety.synchronized(day):return ""
 	var b:Dictionary=_owner.get_instance(target)
@@ -96,7 +206,10 @@ func settle(day:int,choice:String,target:String="",safety=null,careers=null)->Di
 	var receipt:=""
 	if choice=="bucket_watch":
 		if "wildfire" not in report.sites.get(target,{}).get("flags",[]):return {}
-		responder=_response(day,target,safety,careers)
+		if _owner.tile_placement_enabled():
+			if _trip.is_empty() or _trip.target!=target or _elapsed!=_trip.eta or _route(day,target,safety,careers)!=_trip:return {}
+			responder=_trip.worker
+		else:responder=_response(day,target,safety,careers)
 		if responder.is_empty() or _stock.available(WATER)<COST+_people.living_count():return {}
 		receipt="incident-watch:%s:%d"%[str(_world.world_seed),day]
 		if not _stock.reserve_inputs({WATER:COST},receipt):return {}
@@ -104,7 +217,14 @@ func settle(day:int,choice:String,target:String="",safety=null,careers=null)->Di
 			_stock.release_reservation(receipt)
 			return {}
 		report.fire.erase(target)
-		report.sites[target].damage=ceili(report.sites[target].damage*0.5)
+		# Mitigate only fire. Weather damage is still applied in full, then
+		# capped against the remaining condition of this building.
+		var hit:Dictionary=report.sites[target]
+		var remaining:=0
+		for flag in hit.flags:
+			var loss:=int(IMPACT[flag])*_mode
+			remaining+=ceili(loss*0.5) if flag=="wildfire" else loss
+		hit.damage=mini(int(hit.opening),remaining)
 	var displaced:Dictionary={}
 	var before:Dictionary=_people._current_households().assigned if not report.sites.is_empty() else {}
 	for id in report.sites:
@@ -121,10 +241,18 @@ func settle(day:int,choice:String,target:String="",safety=null,careers=null)->Di
 		for person in displaced:relocation[person]=after.get(person,{}).get("id","")
 	var date:=Calendar.date(day)
 	var record:={"day":day,"month":date.month,"year":date.year,"choice":choice,"target":target,"worker":responder,"receipt":receipt,"sites":report.sites,"displaced":displaced,"bed_plan":relocation}
+	if not _trip.is_empty():
+		record["dispatch"]=travel()
+		record.dispatch["outcome"]="served" if choice=="bucket_watch" else "stood_down"
+		_trip={}
+		_elapsed=0
 	_burning=report.fire
 	_last=day
 	_history.append(record)
 	if _journal!=null and not report.sites.is_empty():
+		if record.has("dispatch"):
+			var duty:Dictionary=record.dispatch
+			_journal.record(day,"Watch %s · %s · %s · %d/%d seconds · %d route segments"%[duty.worker,duty.target,duty.outcome.replace("_"," "),duty.elapsed,duty.eta,duty.roads.size()],"result")
 		_journal.record(day,"%s Y%d · %s · %d damaged sites, %d displaced, %d without another bed. %d rainwater spent."%[date.name,date.year,choice.replace("_"," "),report.sites.size(),displaced.size(),relocation.values().count(""),COST if not responder.is_empty() else 0],"result")
 	return record.duplicate(true)
 

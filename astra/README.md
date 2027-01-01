@@ -7,7 +7,7 @@ Base 29107a0c28d40568a531dec612be5241e8552573. Run `bash astra/verification/comb
 | districts | Parcel groups, paid growth, density survey and pedestrian queues. The proposed six-minute assembly limit supersedes the earlier trial. No motor traffic. |
 | people | Resident profiles, local service access, household planning, pantry and equipment trials. Standalone stock and household trials still need live integration review. |
 | trade | Order and carrier planning on main's existing barter and freight owners. Requires confirmation. No automatic recurring dispatch. |
-| incidents | Controlled local fire, watch and maintenance tests. Journal is isolated. No autonomous event activation. |
+| incidents | Timed road dispatch, two-fire queue, fire journal and paid repairs. See incidents/README.md. No autonomous activation. |
 | utilities/process.patch | Six single-use sealed extraction batches by recipe type. Temporary compiler fixture only. See utilities/process.md. |
 | utilities/diagnostics.patch | History and inspection for commissioned services. |
 | verification | Host receipt and household scale checks, native interface mock and Android diagnostic parser. No physical device readings. |
@@ -24,7 +24,7 @@ The source checklist is [Astra6.3.md](../Astra6.3.md). Only U01 and U03 are chec
 | P02, P03 | Isolated household pantry and equipment custody | Live allocation, clothing, repair and migration |
 | P04, P05, P06 | Local care, leisure, staffing, shared ration and comfort evidence | Disease, individual nutrition and occupation consequences |
 | P07 | Parent-loss tie-break tested at the boundary | Deathcare capacity and retirement |
-| P09, P12 | Named watch response and staffing review | Dispatch and social decision coverage |
+| P09, P12 | Timed watch dispatch and staffing review | Other emergency services and social decisions |
 | P13 | Open | Staffed community offices and work requests |
 | C01, C02, C09, C11 | Connected parcels, demand, density, reserve policy and approved paid sites | Expand compatible project types and policy effects |
 | C03, C04 | Density replacement review and adjacent basin | More upgrade types, compatible footprints and upkeep |
@@ -40,7 +40,7 @@ The source checklist is [Astra6.3.md](../Astra6.3.md). Only U01 and U03 are chec
 | T01, T08 | Main barter and currency tested with proposed orders | Broader progression and acceptance |
 | T02, T03, T04, T06, T07 | Carrier, order, stock floor and load planning | More partners, recurring dispatch, labor and full automatic priorities |
 | T05 | Open | Visitor arrivals and culture services |
-| D01, D02, D04, D05 | Controlled fire, response, review journal and paid repair | Live orchestration, evacuation, recovery and event choices |
+| D01, D02, D04, D05 | Controlled fire, routed watch, lower-left journal and paid repair | Live orchestration, evacuation, recovery and event choices |
 | D03 | Open | Epidemic and contamination chains |
 | M03 | Read-only mock interface | Real host compatibility and authorized integration |
 | Q04, Q12 | Receipt ceiling, research replay, household and pedestrian stress | Full town at scale and sustainable long-save strategy |

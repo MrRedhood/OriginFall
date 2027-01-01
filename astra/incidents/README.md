@@ -1,0 +1,12 @@
+# Watch dispatch and fire journal
+
+This proposal runs against the tiled independent town in the Astra test project. It depends on the district traffic graph and incident damage patch. The existing untiled fixture still uses its original 60 m local response. Run `bash astra/verification/combined.sh` from the source checkout. In a prepared test project run `godot --headless -s game/astra/verify_dispatch.gd` and `godot --headless -s game/astra/verify_incidents.gd` with separate profiles.
+
+## Proposed integration
+
+1. The session host owns a single incident controller. Explicitly select severity 1 or 2 to participate. Zero is disabled. Start after the previous settled day. Keep the current day synchronized while reviewing the survey. The panel is for fire events. Quiet days and other hazards use the controller's observation path.
+2. Add watch_panel.gd to the HUD and call bind with that controller, day, safety and careers. Pass the usable viewport rectangle to layout. Residents at risk come from the current household assignments to sites projected to close. The player may choose a different reachable site. A guard must have an existing watch assignment and a maintained path. Neither a new crew nor a vehicle is created.
+3. Feed elapsed game seconds into advance only from the simulation host. Freeze during pause. The panel never runs a wall-clock timer. One watch duty may respond per day. Flooding or a changed assignment interrupts the trip. The arrival button spends three available rainwater while preserving one per living resident. Fire damage is halved. Other damage remains. Stand-down leaves the full impact and spends nothing.
+4. To reload, reconstruct prior settled history using the same inputs. Validate the pending snapshot against the host's independently replayed target, day and elapsed seconds with resume_response. The controller recomputes staff, route and arrival. Saving the pending snapshot alone cannot establish elapsed time. The finalized journal records the actual outcome.
+
+The daily review boundary, 360-second travel limit and one-duty capacity are provisional. This is a staged host test with controlled weather, credited finite starting supplies and accelerated research. It does not install automatic events or modify the live save schema. Dot still needs to integrate a trusted clock, command replay and the incident receipt type into ordinary sessions. Ambulance, evacuation transport and specialist fire-training progression remain open.
