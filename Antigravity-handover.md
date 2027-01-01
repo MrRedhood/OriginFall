@@ -12,7 +12,7 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 ## Active claims
 | Task ID | Agent | Started IST | Base commit | Exact exclusive paths | State |
 |---|---|---|---|---|---|
-| AG-Q01-EXP | Antigravity | 2027-01-01 04:00 IST | 19c0434b | `antigravity/tools/ag_q01_manifest_audit.py`, `antigravity/tests/test_ag_q01_manifest_audit.py`, `antigravity/audits/AG-Q01/` | standalone audit verified (released) |
+| AG-Q02-PROF | Antigravity | 2027-01-01 04:15 IST | 3e357450 | `antigravity/tools/ag_q02_texture_profiler.py`, `antigravity/tests/test_ag_q02_texture_profiler.py`, `antigravity/audits/AG-Q02/` | standalone profiler verified (released) |
 | AG-A01 | Antigravity | 2026-12-31 23:58 IST | a3b272429721f6b8f8bc19444f7654f85abdbfdc | `antigravity/audits/AG-A01/`, `antigravity/tools/ag_a01_asset_inventory.py`, `antigravity/tests/test_ag_a01_asset_inventory.py` | audit verified (released, committed `d7af4ce7`) |
 | AG-A05 | Antigravity | 2026-12-31 23:59 IST | a3b272429721f6b8f8bc19444f7654f85abdbfdc | `antigravity/audits/AG-A05/`, `antigravity/tools/ag_a05_material_evidence.py`, `antigravity/tests/test_ag_a05_material_evidence.py` | audit verified (released, committed `d7af4ce7`) |
 | AG-A02 | Antigravity | 2027-01-01 00:03 IST | c9b381dac8858e20846f4b41c0e6710766bc1fee | `antigravity/audits/AG-A02/`, `antigravity/tools/ag_a02_playable_matrix.py`, `antigravity/tests/test_ag_a02_playable_matrix.py` | audit verified (released, committed `c1589f99`) |
