@@ -1,4 +1,5 @@
 extends "res://game/tests/verify_city_life_history_panel.gd"
+const ActualCampStart=preload("res://tests/fixtures/confirm_camp.gd")
 const StoreArt=preload("res://game/ui/colony_art.gd")
 const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
 const Stores=preload("res://game/scripts/city_storage_catalog.gd")
@@ -42,10 +43,11 @@ func run()->void:
 	await controller.await_world_instance()
 	var scene=controller.world
 	if scene==null:quit(1);return
-	var ready:=await wait_for(func():return scene.workshop!=null and scene.workshop.ready and scene.camp_picker!=null and not scene.camp_picker.confirm.disabled and scene.living.focus_job==null and scene.living.requested.is_empty(),90000)
+	var ready:=await wait_for(func():return scene.workshop!=null and scene.workshop.ready and scene.camp_picker!=null and not scene.camp_picker.confirm.disabled and scene.living.focus_job==null and scene.living.requested.is_empty() and not controller.is_loading_world(),150000)
 	check(ready,"Actual menu-launched city and safe camp")
 	if not ready:controller.queue_free();await process_frame;quit(1);return
-	scene._place_camp();await frames()
+	check(await ActualCampStart.place(self,scene),"Actual physical camp confirmation after loading curtain")
+	await frames()
 	check(scene.workshop.camp!=null and scene.workshop.synchronized(0),"Actual ordinary starting world")
 	if scene.workshop.camp==null:quit(1);return
 	scene.living.game_speed=0

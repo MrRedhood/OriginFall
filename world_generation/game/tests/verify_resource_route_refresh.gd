@@ -7,6 +7,14 @@ const Trade=preload("res://game/scripts/city_player_material_trade.gd")
 func frames()->void:
 	for i in 6:await process_frame
 func picked(p:OptionButton)->Variant:return p.get_selected_metadata() if p.selected>=0 else null
+func route_index(p:OptionButton,kind:String,id:String)->int:
+	for i in p.item_count:
+		if p.get_item_metadata(i)=={"kind":kind,"id":id}:return i
+	return -1
+func exact_legacy_routes(p:OptionButton)->bool:
+	# Both immutable producer IDs remain as references in legacy; newer
+	# domestic metal casting must not silently retarget a removed trade link.
+	return p.item_count==2 and route_index(p,"recipe","cast_bronze_stock")>=0 and route_index(p,"recipe","domestic_paid_cast_bronze")>=0
 func press(down:bool,tap:Vector2)->void:
 	var event:=InputEventMouseButton.new();event.button_index=MOUSE_BUTTON_LEFT;event.pressed=down;event.position=tap;event.global_position=tap
 	root.push_input(event,false);await process_frame
@@ -56,7 +64,7 @@ func run()->void:
 	# an older independent save/context; catalog producer reference remains.
 	context.clear();context.merge(legacy_ctx)
 	guide.refresh_live_readiness();await frames()
-	check(guide._asset_resource_picker.item_count==1 and guide._asset_resource_picker.selected<0 and guide._asset_resource_picker.text=="Choose route" and guide._asset_resource_button.disabled,"Disappearing exact warehouse clears choice despite remaining recipe")
+	check(exact_legacy_routes(guide._asset_resource_picker) and guide._asset_resource_picker.selected<0 and guide._asset_resource_picker.text=="Choose route" and guide._asset_resource_button.disabled,"Disappearing exact warehouse clears choice despite remaining recipe")
 	await press(false,tap)
 	check(guide.mode.selected==0 and guide.selected_id=="cast_bronze","Physical stale release cannot retarget remaining recipe")
 	tap=await center(guide,guide._asset_resource_button)
@@ -72,7 +80,10 @@ func run()->void:
 	context.clear();context.merge(legacy_ctx);guide.refresh_live_readiness();await frames()
 	if guide.mode.selected!=0 or guide.selected_id!="cast_bronze":guide.open_resource_reference("cast_bronze")
 	# Deliberate new route choice is still possible.
-	guide._asset_resource_picker.select(0);guide._asset_resource_picker.item_selected.emit(0)
+	var exact_recipe_index:=route_index(guide._asset_resource_picker,"recipe","cast_bronze_stock")
+	check(exact_recipe_index>=0,"Exact earlier bronze recipe remains selectable")
+	if exact_recipe_index<0:quit(1);return
+	guide._asset_resource_picker.select(exact_recipe_index);guide._asset_resource_picker.item_selected.emit(exact_recipe_index)
 	check(not guide._asset_resource_button.disabled and picked(guide._asset_resource_picker)=={"kind":"recipe","id":"cast_bronze_stock"},"Explicit remaining reference producer only")
 	tap=await center(guide,guide._asset_resource_button)
 	await press(true,tap);await press(false,tap)
@@ -86,7 +97,7 @@ func run()->void:
 	context.clear();context.merge(legacy_ctx);profiles.construction_catalog=legacy.construction
 	guide.bind_workshop(legacy.construction,legacy.production,func():return context)
 	await frames()
-	check(guide._asset_resource_picker.item_count==1 and guide._asset_resource_picker.selected<0 and guide._asset_resource_button.disabled,"Actual owner transition invalidates prior exact link")
+	check(exact_legacy_routes(guide._asset_resource_picker) and guide._asset_resource_picker.selected<0 and guide._asset_resource_button.disabled,"Actual owner transition invalidates prior exact link")
 	# Route click before refresh must revalidate against actual current context.
 	context.clear();context.merge(modern_ctx);profiles.construction_catalog=modern.construction;guide.bind_workshop(modern.construction,modern.production,func():return context)
 	check(guide.open_resource_reference("cast_bronze"),"Actual source guide before stale tap")
@@ -98,9 +109,12 @@ func run()->void:
 	check(guide.mode.selected==0 and guide.selected_id=="cast_bronze" and guide._asset_resource_button.disabled,"Stale direct physical action before refresh refuses removed warehouse")
 	# Same exact remaining route across actual owner transition still needs
 	# deliberate reselection, even though its reference ID is unchanged.
-	guide._asset_resource_picker.select(0);guide._asset_resource_picker.item_selected.emit(0)
+	exact_recipe_index=route_index(guide._asset_resource_picker,"recipe","cast_bronze_stock")
+	check(exact_recipe_index>=0,"Exact identical producer link before owner transition")
+	if exact_recipe_index<0:quit(1);return
+	guide._asset_resource_picker.select(exact_recipe_index);guide._asset_resource_picker.item_selected.emit(exact_recipe_index)
 	profiles.construction_catalog=legacy.construction;guide.bind_workshop(legacy.construction,legacy.production,func():return context)
-	check(guide._asset_resource_picker.item_count==1 and guide._asset_resource_picker.selected<0 and guide._asset_resource_button.disabled,"Same exact route in another owner is not silently inherited")
+	check(exact_legacy_routes(guide._asset_resource_picker) and guide._asset_resource_picker.selected<0 and guide._asset_resource_button.disabled,"Same exact route in another owner is not silently inherited")
 	# Nearby resource is still guarded by actual source eligibility and
 	# never emits other stock. Existing resource mode source remains genuine.
 	context.camp=true;context.era="Stone Age"

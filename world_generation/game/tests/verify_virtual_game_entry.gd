@@ -2,6 +2,7 @@ extends SceneTree
 const C=preload("res://game/scripts/virtual_world_coordinates.gd")
 const V=preload("res://game/scripts/virtual_world.gd")
 const Menu=preload("res://game/ui/world_menu_controller.tscn")
+const EntryCampStart=preload("res://tests/fixtures/confirm_camp.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const Storage=preload("res://game/scripts/city_storage_catalog.gd")
 const Workshop=preload("res://game/scripts/independent_session.gd")
@@ -91,11 +92,11 @@ func run()->void:
 	# Restore the exact legal camp preview selected by the actual site rules.
 	scene._reset_camp_site()
 	await process_frame
-	check(await wait_for(func():return not scene.camp_picker.confirm.disabled and scene.living.focus_job==null and scene.living.requested.is_empty() and scene.chunks.has(Vector2i(floori(scene.target.x/128),floori(scene.target.z/128))),45000),"real legal camp remains placeable after rebase")
-	if scene.camp_picker.confirm.disabled:
+	check(await wait_for(func():return not scene.camp_picker.confirm.disabled and scene.living.focus_job==null and scene.living.requested.is_empty() and scene.chunks.has(Vector2i(floori(scene.target.x/128),floori(scene.target.z/128))) and not controller.is_loading_world(),150000),"real legal camp remains placeable after rebase and actual first-view curtain")
+	if scene.camp_picker.confirm.disabled or controller.is_loading_world():
 		controller.queue_free();await process_frame;quit(1);return
 	var chosen:Array=scene.world.geodesic(scene.world.anchor_lat,scene.world.anchor_lon,scene.target.x,-scene.target.z)
-	scene._place_camp()
+	check(await EntryCampStart.place(self,scene),"Actual physical camp confirmation on the rebased legal point")
 	check(scene.camp_picker==null and scene.workshop.camp!=null,"actual settlement established")
 	if scene.camp_picker!=null:printerr("Camp blocked: ",scene.camp_picker.hint.text," sync ",scene.workshop.synchronized(0)," clock ",scene.workshop.production.clock," inventory ",scene.workshop.production.inventory_snapshot())
 	if scene.workshop.camp==null:
@@ -684,7 +685,7 @@ func run()->void:
 	controller._start_world(SEED,true)
 	await controller.await_world_instance()
 	var reopened=controller.world
-	check(await wait_for(func():return reopened!=null and reopened.worker==null and reopened.world is V and reopened.workshop!=null and reopened.workshop.camp!=null and reopened.workshop_save=="",90000),"menu restore reopens same virtual game")
+	check(await wait_for(func():return reopened!=null and reopened.worker==null and reopened.world is V and reopened.workshop!=null and reopened.workshop.camp!=null and reopened.workshop_save=="" and not controller.is_loading_world(),150000),"menu restore reopens same virtual game after actual first-view curtain")
 	if reopened!=null and reopened.workshop!=null and reopened.workshop.camp!=null:
 		reopened.living.game_speed=0.0
 		var restored_point:Array=reopened.workshop.camp.point
@@ -696,7 +697,9 @@ func run()->void:
 		check(reopened.render_window_km==12,"restored render setting")
 		check(reopened.atlas_panel.catalog.is_bound()==false,"restore still avoids retired sphere atlas")
 		check(reopened.city_journal.entries.size()>0 and reopened.workshop.research.points()==0,"Journal and research restored with the same city")
-		check(await wait_for(func():return reopened._economy_settled(),30000),"Research test requires a completed world boundary")
+		# Explicit host-only direct clock commands must wait for the
+		# post-first-view release, after the exact restored state proof above.
+		check(await wait_for(func():return not reopened.living.startup_calendar_held and reopened._economy_settled(),30000),"Research test requires a completed interactive world boundary and released startup clock")
 		var prior_day:int=reopened._current_game_day()
 		reopened.living.city_calendar_credit=0.0
 		reopened.living.game_speed=1.0

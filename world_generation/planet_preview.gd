@@ -507,6 +507,14 @@ var _startup_mutex:=Mutex.new()
 var _startup_worker_phase:="Preparing terrain"
 var _startup_error:=""
 var _startup_restore_requested:=false
+var _startup_calendar_held:=false
+
+func set_startup_calendar_held(active:bool)->void:
+	# Called only by the actual world-entry controller; not a persistent
+	# player setting, never changes the selected simulation speed or credit.
+	_startup_calendar_held=active
+	if is_instance_valid(living):living.startup_calendar_held=active
+
 var _startup_restore_handled:=false
 var _startup_begin_ms:=0
 const STARTUP_DEADLINE_MS:=240000
@@ -610,7 +618,7 @@ func _ready()->void:
 	add_child(camera);camera.current=true
 	var layer:=CanvasLayer.new();add_child(layer)
 	var root:=Control.new();root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);root.mouse_filter=Control.MOUSE_FILTER_IGNORE;root.theme=UITheme.create(false);layer.add_child(root);ui_root=root
-	living=Living.new();add_child(living);living.vegetation_changed.connect(_vegetation_changed);living.calendar_gate=_calendar_gate
+	living=Living.new();living.startup_calendar_held=_startup_calendar_held;add_child(living);living.vegetation_changed.connect(_vegetation_changed);living.calendar_gate=_calendar_gate
 	Graphics.apply_preferences(graphics_preferences,get_viewport(),camera,living.presenter)
 	profile_catalog=Profiles.new(ProductionCatalog.new())
 	building_presenter=BuildingPresenter.new();add_child(building_presenter)
@@ -1030,7 +1038,7 @@ func local_audio_context()->Dictionary:
 			var p:Dictionary=workshop.construction.progress(str(row.id))
 			if not p.is_empty() and p.get("status","") in ["planned","building","complete"]:
 				work[str(row.id)]=int(p.get("labor_done",0))
-	return {"ready":true,"birds":birds,"crowd":crowd,"weather":weather,"weather_volume":weather_volume,"work":work,"paused":living.game_speed<=0.0}
+	return {"ready":true,"birds":birds,"crowd":crowd,"weather":weather,"weather_volume":weather_volume,"work":work,"paused":_startup_calendar_held or living.game_speed<=0.0}
 
 func _update_camera(sampled_surface:Dictionary={})->void:
 	if _is_virtual_world() and living!=null and living.has_method("set_virtual_view_zoom"):living.set_virtual_view_zoom(zoom)
@@ -1130,7 +1138,7 @@ func _process(_delta:float)->void:
 		# The survival owner supplies a render-only projection capped at the
 		# display budget; gameplay still uses its full authoritative roster.
 		var roster:Dictionary=workshop.survival.render_roster(SettlerView.V1_INSTANCE_CAP) if workshop.survival!=null else {}
-		settler_view.refresh(world,workshop.camp,workshop.construction,target,zoom,living.game_speed<=0,null,null,workshop.search_walks,roster,followed_citizen_id,str(graphics_preferences.profile))
+		settler_view.refresh(world,workshop.camp,workshop.construction,target,zoom,_startup_calendar_held or living.game_speed<=0,null,null,workshop.search_walks,roster,followed_citizen_id,str(graphics_preferences.profile))
 	_update_citizen_follow()
 	_update_vegetation_motion()
 	if worker!=null:

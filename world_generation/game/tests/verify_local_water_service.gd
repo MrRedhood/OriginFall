@@ -55,10 +55,27 @@ func find_sites(w,s)->Dictionary:
 						return {"basin":basin,"felt":felt}
 		if tries>=40:break
 	return {}
+# Exact blocked station/reason/recipe inventory, excluding only the local
+# felt station that this raw-water service may actually commission.
+func unrelated_blockers(s)->Dictionary:
+	var rows:Dictionary={}
+	for d in s.construction.definitions():
+		if d.id==Water.FELT_TYPE or d.get("operation_blockers",[]).is_empty():continue
+		var recipes:Array=[]
+		for r in s.catalog.list_recipes("",d.id):recipes.append(r.id)
+		recipes.sort()
+		rows[d.id]={"reasons":d.operation_blockers.duplicate(true),"recipes":recipes}
+	return rows
+
 func run()->void:
 	var w=World.new();print("WATER_QA actual reference atlas")
 	if not w.load_atlas():quit(1);return
-	var s=Session.new(true);ck(s.configure(w),"QA explicit fixture owner with actual 95 definitions")
+	var s=Session.new(true);ck(s.configure(w),"QA explicit fixture owner with actual spherical definitions")
+	var initial_blockers:=unrelated_blockers(s)
+	# Later paid V2 workshops do not automatically enable these recipes in
+	# this actual legacy spherical context. Pin newly introduced recipe IDs,
+	# not a stale global count from an older catalog release.
+	ck(initial_blockers.get("BLD-000104",{}).get("recipes",[]).has("foodlane6_mature_cheese") and initial_blockers.get("BLD-000298",{}).get("recipes",[]).has("domestic_form_gypsum_wall_panel") and initial_blockers.get("BLD-000299",{}).get("recipes",[]).has("domestic_mix_graded_concrete") and initial_blockers.get("BLD-000299",{}).get("recipes",[]).has("domestic_mix_reclaimed_concrete"),"Actual unrelated legacy dairy and masonry recipes remain gated")
 	var e=Ecology.new();e.initialize(w,Plants.new(w.world_seed),null,false)
 	ck(s.ensure_gathering(e),"Real ecology/site/gathering owners")
 	s.set_site_async_generation(false)
@@ -237,11 +254,10 @@ func run()->void:
 	ck(service_ref.get_ref()==null and lifetime_construction.local_water_view("BUILD-00000001",0.0,0.0,0).is_empty(),"Released session leaves no retained utility and construction fails closed")
 	# Final conservation and blocked unrelated services.
 	ck(s.water_service.summary().conserved and s.production.audit().valid and s.production.available("potable_water")==0,"Final exact conserved non-potable service")
+	var final_blockers:=unrelated_blockers(s)
 	var expected_blocked:=0
-	for d in s.construction.definitions():
-		if not d.get("operation_blockers",[]).is_empty() and d.id!=Water.FELT_TYPE:
-			expected_blocked+=s.catalog.list_recipes("",d.id).size()
-	ck(expected_blocked==96,"All other station blockers unchanged")
+	for row in final_blockers.values():expected_blocked+=row.recipes.size()
+	ck(expected_blocked==103 and final_blockers==initial_blockers,"All 103 unrelated station recipe IDs and exact blocker reasons unchanged by local water commissioning")
 	for suffix in ["",".prev",".tmp",".prev.tmp"]:
 		if FileAccess.file_exists(path+suffix):DirAccess.remove_absolute(ProjectSettings.globalize_path(path+suffix))
 	s.close_site_clearance();p.close_site_clearance();old_peer.close_site_clearance()

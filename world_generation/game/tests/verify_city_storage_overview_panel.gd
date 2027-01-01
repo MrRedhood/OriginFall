@@ -1,4 +1,5 @@
 extends "res://game/tests/verify_city_life_history_panel.gd"
+const ActualCampStart=preload("res://tests/fixtures/confirm_camp.gd")
 const Yard=preload("res://game/scripts/livestock_plot_catalog.gd")
 const STORE_SEED:int=-2026123191
 func run()->void:
@@ -14,10 +15,11 @@ func run()->void:
 	await controller.await_world_instance()
 	var scene=controller.world
 	if scene==null:quit(1);return
-	var ready:=await wait_for(func():return scene.workshop!=null and scene.workshop.ready and scene.camp_picker!=null and not scene.camp_picker.confirm.disabled and scene.living.focus_job==null and scene.living.requested.is_empty(),90000)
+	var ready:=await wait_for(func():return scene.workshop!=null and scene.workshop.ready and scene.camp_picker!=null and not scene.camp_picker.confirm.disabled and scene.living.focus_job==null and scene.living.requested.is_empty() and not controller.is_loading_world(),150000)
 	check(ready,"Real menu-launched city and valid camp site")
 	if not ready:controller.queue_free();await process_frame;quit(1);return
-	scene._place_camp();await frames()
+	check(await ActualCampStart.place(self,scene),"Actual physical camp confirmation after loading curtain")
+	await frames()
 	var s=scene.workshop
 	check(scene.camp_picker==null and s.camp!=null and s.synchronized(0),"Actual starter city")
 	if s.camp==null:quit(1);return

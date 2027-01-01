@@ -2,6 +2,9 @@ extends "res://game/tests/verify_city_sewer_connected_session.gd"
 const PavedRoads=preload("res://game/scripts/city_paved_road_variants.gd")
 const RouteOwner=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const Play=preload("res://game/scripts/city_playability.gd")
+const RouteBrowser=preload("res://game/ui/build_catalog.gd")
+const RouteDesk=preload("res://game/scripts/construction_panel.gd")
+const RouteArt=preload("res://game/ui/colony_art.gd")
 const ProfilesOwner=preload("res://game/scripts/asset_profiles.gd")
 class RoadTerrain extends WaterAccessWorld:
 	var flood:=false
@@ -10,6 +13,7 @@ class RoadTerrain extends WaterAccessWorld:
 		if flood:row["water"]="river"
 		return row
 func run()->void:
+	if "--compact" in OS.get_cmdline_user_args():ProjectSettings.set_setting("application/config/v1_content_tier","v1")
 	w=RoadTerrain.new();s=FixtureSession.new();e=Ecology.new()
 	if not need(w.configure_virtual(20261231) and s.configure(w) and e.initialize(w,Plants.new(w.world_seed)) and s.ensure_gathering(e),"Actual V2 owners with declared flat terrain"):quit(1);return
 	s.construction.require_site_clearance(_clear)
@@ -28,6 +32,25 @@ func run()->void:
 	if not need(step_with_ecology(90) and s.current_era()=="Medieval","Actual era milestone"):quit(1);return
 	if not need(s.research.restore({"schema":1,"earned":300,"spent":0,"last_day":day,"purchased":{},"legacy":[]},day,s.camp.rank,s.research.starter),"Explicit QA research point acceleration"):quit(1);return
 	var profile:=ProfilesOwner.new(s.catalog);profile.construction_catalog=s.construction;profile.bind_gameplay_scope(w,e,s.production)
+	var frame:=Control.new();root.add_child(frame);frame.size=Vector2(800,400)
+	var desk:=RouteDesk.new();frame.add_child(desk);desk.size=frame.size
+	var site:Dictionary={"point":camp}
+	var replies:Array=[]
+	var dispatch:=func(action:Dictionary)->Dictionary:
+		var result:Dictionary=s.command(action,day);replies.append(result);return result
+	if not need(desk.bind(s.construction,s.production,func():return s.context(site.point[0],site.point[1]),dispatch),"Actual live route construction desk"):quit(1);return
+	var browser:=RouteBrowser.new();browser.configure(frame,desk);desk.catalog=browser
+	if not need(browser.set_v1_mode(true),"Actual V1 build card catalog"):quit(1);return
+	browser.configure_research_shortcut(func(id):return s.research.locked_playable_building_family(id),func(id,family):return s.research.locked_playable_building_family(id)==family)
+	browser.all_plans.set_pressed_no_signal(true);browser.open()
+	for def_id in PavedRoads.IDS:
+		browser.group="Roads";browser.search.text=PavedRoads.visual(def_id);browser._populate()
+		var exact_index:int=browser.matches.map(func(row):return row.id).find(def_id)
+		var original_index:int=browser.matches.map(func(row):return row.id).find(PavedRoads.visual(def_id))
+		if not need(exact_index>=0 and original_index>=0,"Search original visual exposes exactly distinct paid and reference road rows "+def_id):quit(1);return
+		browser._select(original_index);check(browser.preview.disabled and browser.preview.text=="View only","Original road design remains non-placeable "+def_id)
+		browser._select(exact_index)
+		check(browser.preview.disabled and browser.research_shortcut.visible and browser._shortcut_family==s.research.gates[def_id] and RouteArt.v1_picture(def_id)!=null,"New route card locked by real exact research and original art present "+def_id)
 	for def_id in PavedRoads.IDS:
 		var visual:=PavedRoads.visual(def_id)
 		var d:Dictionary=s.construction.definition(def_id)
@@ -37,8 +60,26 @@ func run()->void:
 		if not need(buy_gate(str(s.research.gates.get(def_id,""))) and seed_bill(def_id,1,"paved-"+def_id),"Actual research and finite material bills"):quit(1);return
 	var a:=request("BLD-000001",750150,750112.5,2)
 	var b:=request("BLD-000001",750151,750131.5,2)
-	var first:=request(PavedRoads.STONE,750150.5,750116,2)
-	var second:=request(PavedRoads.COBBLE,750151,750124,2)
+	var placed:Array[String]=[]
+	var points:Array=[w.from_global_meters(750150.5,750116),w.from_global_meters(750151,750124)]
+	for i in PavedRoads.IDS.size():
+		var def_id:String=PavedRoads.IDS[i];site.point=points[i]
+		browser.group="Roads";browser.search.text=def_id;browser.all_plans.set_pressed_no_signal(false);browser.open()
+		var index:int=browser.matches.map(func(row):return row.id).find(def_id)
+		if not need(index>=0,"Research-unlocked exact route now shown in default Roads menu "+def_id):quit(1);return
+		browser._select(index)
+		if not need(not browser.preview.disabled and not browser.research_shortcut.visible,"Actually paid research unlocks preview "+def_id):quit(1);return
+		browser.preview.pressed.emit()
+		if not need(desk._current_def==def_id and desk._review_mode and desk._review_card.current.definition_id==def_id,"Actual route preview enters exact site review "+def_id):quit(1);return
+		if desk._condition.visible and not desk._condition.disabled:desk._condition.set_pressed(true);desk._sync_review_card()
+		if not need(not desk._review_card.plan_button.disabled,"Exact reviewed site can submit paid route "+def_id):quit(1);return
+		var previous_count:=replies.size()
+		desk._review_card.plan_button.pressed.emit()
+		if not need(replies.size()==previous_count+1 and replies[-1].ok and replies[-1].instance.definition_id==def_id,"Actual reviewed route button places exact construction "+def_id):quit(1);return
+		var inst:String=replies[-1].instance.id;placed.append(inst)
+		if not need(s.command({"api":1,"action":"set_crew","instance_id":inst,"workers":2},day).ok,"Real paid named work assignment "+def_id):quit(1);return
+	var first:=placed[0];var second:=placed[1]
+	frame.queue_free()
 	if not need(not a.is_empty() and not b.is_empty() and not first.is_empty() and not second.is_empty(),"Two paid route segments and real endpoint sites"):quit(1);return
 	if not need(s.construction.commute_graph({a:true,b:true})==null,"No unfinished route connectivity or travel benefit"):quit(1);return
 	if not need(step_with_ecology(day+15) and paid(a) and paid(b) and paid(first) and paid(second),"Actual citizen work completed all exact stone bills"):quit(1);return

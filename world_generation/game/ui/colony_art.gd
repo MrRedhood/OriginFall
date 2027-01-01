@@ -206,6 +206,7 @@ static func developer_authored_picture(id:String)->Texture2D:
 	return texture if texture!=null and texture.get_size()==Vector2(128,128) else null
 
 static func v1_picture(id:String)->Texture2D:
+	if PavedRoads.has(id):return v1_picture(PavedRoads.visual(id))
 	if Glass.has(id):return exterior(Exteriors.cell(Glass.VISUAL)) if Glass.enabled() else null
 	if Cobbler.has(id):return exterior(Exteriors.cell(Cobbler.VISUAL)) if Cobbler.enabled() else null
 	if WoodTub.has(id):return exterior(Exteriors.cell(WoodTub.VISUAL)) if WoodTub.enabled() else null

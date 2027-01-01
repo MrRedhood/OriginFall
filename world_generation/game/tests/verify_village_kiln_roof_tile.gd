@@ -9,7 +9,7 @@ const Regions=preload("res://game/scripts/virtual_region_state.gd")
 const Catalog=preload("res://production_catalog.gd")
 const Stock=preload("res://production_engine.gd")
 const Supply=preload("res://game/scripts/city_resource_supply_coverage.gd")
-const Loose=preload("res://game/scripts/loose_sources.gd")
+const HistoricalLooseSource=preload("res://game/scripts/loose_sources.gd")
 const Coast=preload("res://game/scripts/coastal_debris_stock.gd")
 const R:="village_kiln_roof_tile"
 const OLD_SHA:="a7932d9cd5bb77c3917d7569d28b43bbaecb914e76e4cb09fe4adadf418ed13d"
@@ -100,8 +100,8 @@ func run()->void:
 	var coastal_cells:={"coastal_driftwood":[43788681,87566632],"coastal_beach_pebble":[43788680,87566633]}
 	for resource in Coast.RESOURCES:
 		var ix:Array=coastal_cells[resource]
-		var source:=Loose.geographic_source(w,ix[0],ix[1])
-		if not ck(source.get("resource_id")==resource and Loose.geographic_source(w,ix[0],ix[1],true,true,true,false).is_empty(),"Exact later coast source has no predecessor source: "+resource):quit(1);return
+		var source:=HistoricalLooseSource.geographic_source(w,ix[0],ix[1])
+		if not ck(source.get("resource_id")==resource and HistoricalLooseSource.geographic_source(w,ix[0],ix[1],true,true,true,false).is_empty(),"Exact later coast source has no predecessor source: "+resource):quit(1);return
 		coastal[resource]=source
 		ck(not old.has_resource(resource) and not current.save_resource_allowed(old.digest,resource) and s.loose._site_definition(ix[0],ix[1]).is_empty() and s.loose._definition(source.id,e.plant_locations).is_empty() and s.loose.exact_area_source(resource,source.lat,source.lon).is_empty() and not s.production.credit_external(resource,1,"fixture:forged_coast:"+resource),"Historical authority cannot expose or credit later coastal resource: "+resource)
 	s.set_site_async_generation(false)

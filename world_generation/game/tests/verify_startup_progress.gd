@@ -2,6 +2,7 @@ extends SceneTree
 ## Real lightweight entry, requested scene, failure/back, new world and resume.
 ## Run with isolated XDG user-data. No player's save files are touched.
 const CampStart=preload("res://tests/fixtures/confirm_camp.gd")
+const Ecology=preload("res://game/scripts/animal_ecology.gd")
 const SEED:=20270101
 var checks:=0
 var failures:=0
@@ -85,6 +86,27 @@ func _run()->void:
 	ck(await CampStart.place(self,w),"Real campfire tap after loading")
 	if w.workshop.camp==null:quit(1);return
 	w.clock_picker.select(0);w.clock_picker.item_selected.emit(0)
+	var saved_day:int=w._current_game_day()
+	var order:Dictionary={}
+	# Actual pending wilderness search with an accessible cell, never a
+	# fabricated job, stock or worker. It must not run behind Resume.
+	for dx in [64,96,128,-64,-96,-128]:
+		for dz in [64,96,-64,-96]:
+			var pos:Array=w.world.geodesic(w.workshop.camp.point[0],w.workshop.camp.point[1],dx,dz)
+			var meters:Array=w.world.global_meters(pos[0],pos[1])
+			pos=w.world.from_global_meters(floorf(meters[0]/32.0)*32.0+16.0,floorf(meters[1]/32.0)*32.0+16.0)
+			if pos.size()!=2 or not Ecology.AnimalSites.accessible(w.world,pos[0],pos[1],saved_day) or not w.workshop.construction.vegetation_occupation(pos[0],pos[1],2.0).is_empty():continue
+			order=w.workshop.queue_area("wood",pos[0],pos[1],1,1,saved_day)
+			if order.get("ok",false):break
+		if order.get("ok",false):break
+	ck(order.get("ok",false) and w.workshop.pending_area_count()==1,"Actual pending named local wilderness order before save")
+	if not order.get("ok",false):quit(1);return
+	w.living.city_calendar_credit=0.25
+	var saved_credit:float=w.living.city_calendar_credit
+	var saved_production:Dictionary=w.workshop.production.snapshot()
+	var saved_loose:Dictionary=w.workshop.loose.snapshot()
+	var saved_order:Dictionary=w.workshop.area_order.duplicate(true)
+	var saved_water:int=w.workshop.survival.ration_reserve_view().water
 	w._queue_world_save()
 	ck(await wait_until(func():return w.workshop_save=="" and FileAccess.file_exists(c.storage.save_path(SEED)),45000),"Actual save with settlement")
 	var before:=FileAccess.get_sha256(c.storage.save_path(SEED))
@@ -97,9 +119,29 @@ func _run()->void:
 	metrics.resume_resource_warm_usec=resume_warm.usec
 	if c.world==null:quit(1);return
 	var restored=c.world
-	ck(await wait_until(func():return not c.is_loading_world() and not c._loading_failed),"Resume overlay waits for actual restored world")
+	ck(c.is_loading_world() and restored.living.startup_calendar_held,"Actual Resume curtain freezes only the clock before restore")
+	var held_observed:=false
+	var held_exact:=true
+	var restore_speed:float=restored.living.game_speed
+	var restore_deadline:=Time.get_ticks_msec()+180000
+	while c.is_loading_world() and not c._loading_failed and Time.get_ticks_msec()<restore_deadline:
+		if restored._startup_restore_handled and restored.workshop!=null and restored.workshop.camp!=null:
+			held_observed=true
+			held_exact=held_exact and restored.living.startup_calendar_held and restored._current_game_day()==saved_day and restored.living.city_calendar_credit==saved_credit and restored.workshop.production.snapshot()==saved_production and restored.workshop.loose.snapshot()==saved_loose and restored.workshop.area_order==saved_order and restored.workshop.pending_area_count()==1
+		await process_frame
+	ck(not c.is_loading_world() and not c._loading_failed,"Resume overlay waits for actual restored world")
+	ck(held_observed and held_exact,"Every actual hidden restored boundary preserves day, credit, production, loose stock and queued work exactly")
 	ck(restored.workshop!=null and restored.workshop.camp!=null and restored.workshop.camp.residents.size()==30 and restored._startup_restore_handled,"Exact saved population restored")
+	ck(restored._current_game_day()==saved_day and restored.living.city_calendar_credit==saved_credit and restored.living.game_speed==restore_speed and restored.workshop.production.snapshot()==saved_production and restored.workshop.loose.snapshot()==saved_loose and restored.workshop.area_order==saved_order,"First interactive frame preserves saved clock, credit, selected speed and pending work")
 	ck(FileAccess.get_sha256(c.storage.save_path(SEED))==before,"Resume leaves saved bytes unchanged")
+	restored.living.game_speed=0.0
+	await process_frame;await process_frame
+	ck(not restored.living.startup_calendar_held and restored._current_game_day()==saved_day and restored.living.city_calendar_credit==saved_credit,"Clock hold releases after the visible frame without changing paused speed or calendar credit")
+	restored.living.request_days(1)
+	ck(await wait_until(func():return restored._current_game_day()>=saved_day+1 and restored._economy_settled(),180000),"Next explicitly requested day resumes actual saved work")
+	var resumed:Dictionary=restored.workshop.snapshot(restored.living.ecology)
+	var shift:Dictionary=resumed.get("area_shift",{})
+	ck(restored._current_game_day()==saved_day+1 and restored.workshop.pending_area_count()==0 and restored.workshop.survival.ration_reserve_view().water==saved_water-30 and shift.get("day",-1)==saved_day+1 and not shift.get("workers",[]).is_empty(),"First resumed day spends one real water ration per resident and completes actual queued worker shift once")
 	c._return_to_menu();await process_frame;await process_frame
 	# Actual app teardown during the bounded warm must not leave any loader
 	# work or temporary render-resource ownership behind. No save mutation.

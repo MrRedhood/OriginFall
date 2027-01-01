@@ -141,7 +141,19 @@ func run()->void:
 	var prior:Dictionary=JSON.parse_string(raw)
 	var loaded:=s.load_snapshot(prior)
 	var migrated_prior:=prior.duplicate(true);migrated_prior.construction.catalog_fingerprint=s.construction.catalog_fingerprint();migrated_prior.production.catalog_digest=s.catalog.digest
-	if not ck(not loaded.is_empty() and checkpoint(w,s,loaded.ecology,camp)==migrated_prior and s.production.snapshot().jobs.is_empty(),"Prior paid reference structure exact migration, no invented job or stock"):quit(1);return
+	# The fresh demonstration above has its own live camera and placement
+	# coordinate. Restore verifies the historical view and exact region ledger
+	# and returns them separately from the persisted game owner.
+	if not ck(not loaded.is_empty() and loaded.view==prior.view,"Actual pinned historical camera and regional ledger restored exactly"):quit(1);return
+	var migrated_owner:Dictionary=s.snapshot(loaded.ecology);migrated_owner.view=loaded.view
+	migrated_owner=JSON.parse_string(JSON.stringify(migrated_owner,"",true,true))
+	if not ck(migrated_owner==migrated_prior and s.production.snapshot().jobs.is_empty(),"Prior paid reference structure exact migration, no invented job or stock"):quit(1);return
+	# Operate the historical yard and its restored settlement, not the
+	# newly demonstrated camp/instance locality.
+	camp=s.camp.point.duplicate()
+	var original_yards:Array=prior.construction.buildings.filter(func(row):return row.definition_id==Yard.ID)
+	if not ck(original_yards.size()==1 and s.construction.get_instance(original_yards[0].id).definition_id==Yard.ID and s.construction.is_operational(original_yards[0].id),"Exactly one historical paid yard with original operational identity restored"):quit(1);return
+	inst=original_yards[0].id
 	e=loaded.ecology;day=int(prior.construction.day)
 	var did_render:bool=await verify_real_appearance(w,s,inst)
 	if not ck(did_render,"Actual real render binding verified"):quit(1);return

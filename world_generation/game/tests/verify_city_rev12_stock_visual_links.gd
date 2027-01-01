@@ -25,7 +25,13 @@ func run()->void:
 			var expected_name:String=str(profile.source_name) if aid.begins_with("PFS-") else str(profile.name)
 			check(expected_name==catalog.resource_name(rid) and profile.get("visual_alias_resources",[]).is_empty(),"Exact authored semantic identity; no generic aliases "+aid)
 			var recipes:Array=catalog.recipes_for_output(rid)
-			check(recipes.size()==1 and recipes[0].id in profile.staged_recipe_links and profile.recipes.size()==1,"Actual exact producer "+aid)
+			if aid=="PFD-000293":
+				var expected:Array=["prepare_dish_fufu","foodlane2_cook_cleaned_cassava_root","foodlane2_cook_basket_packed_cassava"]
+				check(rid=="dish_fufu" and recipes.map(func(q):return q.id)==expected and profile.staged_recipe_links==expected and profile.recipes==profiles.recipe_lines(rid) and profile.recipes.size()==3,"Exact original Fufu and two paid cassava-chain producers, same one stock identity")
+				for i in recipes.size():
+					var q:Dictionary=recipes[i]
+					check(q.workstation=="BLD-000031" and q.outputs=={"dish_fufu":5.0 if i==0 else 7.0} and q.inputs.has(["cassava_root","cleaned_cassava_root","basket_packed_cassava"][i]) and q.era==("Industrial" if i==2 else "Neolithic"),"Exact Fufu producer station/ingredient/era "+str(q.id))
+			else:check(recipes.size()==1 and recipes[0].id in profile.staged_recipe_links and profile.recipes.size()==1,"Actual exact producer "+aid)
 			if aid.begins_with("FOD-") or aid.begins_with("APE-"):
 				check(profile.use.contains("No operating") or profile.use.contains("No carrying"),"No fabricated equipment/cargo capability "+aid)
 			var item:=visuals.resource_icon(rid);var artwork:=visuals.asset_icon(aid)

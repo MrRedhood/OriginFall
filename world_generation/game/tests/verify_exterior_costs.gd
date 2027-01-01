@@ -68,6 +68,10 @@ func run()->void:
 	ui.open()
 	var ids:Array=ui.matches.map(func(row):return row.id)
 	check(ids.size()==(2364+2+int(preload("res://game/scripts/city_census_office.gd").enabled())+int(preload("res://game/scripts/city_grain_elevator.gd").enabled())+int(preload("res://game/scripts/city_manual_reserve_depot.gd").enabled())+int(preload("res://game/scripts/city_glass_workshop.gd").enabled())+int(preload("res://game/scripts/city_segmented_raw_tank.gd").enabled())+int(preload("res://game/scripts/city_seed_bank.gd").enabled())+int(preload("res://game/scripts/city_wood_tool_workshop.gd").enabled())+int(preload("res://game/scripts/city_wood_tub_workshop.gd").enabled())+int(preload("res://game/scripts/city_cobbler_workshop.gd").enabled())) and "BLD-930003" in ids and "BLD-930004" in ids and "BLD-930001" in ids and "BLD-930002" in ids and ui._v1_error.is_empty(),"all cards")
+	var paved=preload("res://game/scripts/city_paved_road_variants.gd")
+	for id in paved.IDS:
+		check(ids.count(id)==1 and ids.count(paved.visual(id))==1,"Exact paid road and preserved original reference card "+id)
+		check(Art.v1_picture(id)!=null and Art.v1_picture(paved.visual(id))!=null,"Exact original road art available on paid V1 card "+id)
 	var water_owner=preload("res://game/scripts/city_raw_water_tanks.gd")
 	var water_service=preload("res://game/scripts/local_water_service.gd")
 	var tanks=preload("res://game/scripts/city_raw_water_catalog.gd")

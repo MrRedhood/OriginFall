@@ -50,16 +50,20 @@ func run()->void:
 	var food:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(FOOD));var props:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(PROPS))
 	check(catalog.valid and prior.valid and catalog.accepts_save_digest(prior.digest),"Exact previous 800 catalog accepted")
 	check(prior.resource_count()==2559 and prior.list_recipes().size()==800 and food.recipes.size()==36 and props.recipes.size()==6 and food.resources.size()==11 and props.resources.size()==6 and archived.valid and archived.resource_count()==2581 and archived.list_recipes().size()==842 and catalog.accepts_save_digest(archived.digest),"Exactly approved orchard processing, shop, textile and field stock additions in pinned 842 release")
+	var later=Catalog.new("res://tests/fixtures/production_catalog_855.json")
+	check(later.valid and later.digest=="b3894b159ebed372bee43085cc2d2f6202345199c6b165acd5a76c127794dc0f" and catalog.accepts_save_digest(later.digest),"Exact 855 construction-method release, admitted by current catalog")
 	var expected_new:Array=["bloomery_wrought_iron_stock","civilian_kiln_potash_flux","civilian_kiln_small_glass_pane","civilian_yard_steel_beam","civilian_yard_steel_rebar","civilian_yard_steel_stock","primitive_pit_charcoal_stock","stonework_lime_mortar","stonework_pozzolanic_concrete","stonework_pumice_aggregate","stonework_slaked_lime","village_kiln_quicklime","village_kiln_roof_tile"]
 	var added:Array=[]
-	for row in catalog.list_recipes():
+	for row in later.list_recipes():
 		if archived.recipe(row.id).is_empty():added.append(row.id)
 	added.sort()
 	var resource_additions:Array=[]
-	for id in catalog.resource_ids():
+	for id in later.resource_ids():
 		if not archived.has_resource(id):resource_additions.append(id)
 	resource_additions.sort()
-	check(catalog.resource_count()==archived.resource_count()+2 and resource_additions==["charcoal","wood_ash_potash"] and catalog.list_recipes().size()==archived.list_recipes().size()+expected_new.size() and added==expected_new,"Exactly thirteen approved later construction recipes plus charcoal and wood ash potash; no orchard changes")
+	check(later.resource_count()==archived.resource_count()+2 and resource_additions==["charcoal","wood_ash_potash"] and later.list_recipes().size()==archived.list_recipes().size()+expected_new.size() and added==expected_new,"Exactly thirteen approved 842 to 855 construction recipes plus charcoal and wood ash potash; no orchard changes")
+	for id in later.resource_ids():check(catalog.resource(id)==later.resource(id) and catalog.save_resource_allowed(later.digest,id),"Exact retained approved 855 resource "+id)
+	for row in later.list_recipes():check(catalog.recipe(row.id)==row and catalog.save_recipe_allowed(later.digest,row.id),"Exact retained approved 855 recipe "+row.id)
 	for id in archived.resource_ids():check(catalog.resource(id)==archived.resource(id),"Exact archived 842 resource "+id)
 	for row in archived.list_recipes():check(catalog.recipe(row.id)==row,"Exact archived 842 recipe "+row.id)
 	for id in prior.resource_ids():check(catalog.resource(id)==prior.resource(id),"Exact prior resource "+id)

@@ -46,7 +46,7 @@ func actual_geometry()->bool:
 	return failures==0
 
 func collect_iron(w,s)->bool:
-	var seen:Dictionary={};var old:Dictionary={};var silica:Dictionary={};var sources:Array=[];var acquired:=0
+	var seen:Dictionary={};var old:Dictionary={};var silica:Dictionary={};var outcrops:Dictionary={};var sources:Array=[];var acquired:=0
 	for i in 5:
 		for z in range(120000,1400000,60000):
 			var midpoint:float=(float(i)+.5)*float(w.side_length_m)/5.0
@@ -58,7 +58,14 @@ func collect_iron(w,s)->bool:
 					seen[key]=true
 					var d:=Loose.geographic_source(w,ij[0],ij[1])
 					if Loose.MineralOutcrop.Ore.is_ore(d):
-						ck(Loose.geographic_source(w,ij[0],ij[1],true,true,false).is_empty(),"New exact weathered ore did not replace original magnetite or other source")
+						ck(Loose.geographic_source(w,ij[0],ij[1],true,true,false,false).is_empty(),"New exact weathered ore did not replace original magnetite or other source")
+						continue
+					if Loose.MineralOutcrop.is_outcrop(d):
+						ck(Loose.geographic_source(w,ij[0],ij[1],true,false,false,false).is_empty(),"Exact later outcrop did not replace an original river, magnetite or silica source")
+						outcrops[key]=d
+						continue
+					if Loose.CoastalDebris.is_debris(d):
+						ck(Loose.geographic_source(w,ij[0],ij[1],true,true,true,false).is_empty(),"Exact new coastal debris cannot alter the earlier river or ore transect")
 						continue
 					if d.is_empty():continue
 					if d.resource_id in ["chert","flint"]:silica[key]=d;continue
@@ -73,6 +80,7 @@ func collect_iron(w,s)->bool:
 					if r.ok:
 						ck(r.units==3 and r.resource_id==Magnetite.RESOURCE and s.loose.sites[d.id].remaining==d.capacity-3 and not s.gather_loose(d.id,d.lat,d.lon,0).ok,"Finite exact daily 3-unit source, no duplicate")
 						acquired+=int(r.units)
+	ck(outcrops.size()==128 and outcrops.values().all(func(row):return row.resource_id=="gypsum_rock") and JSON.stringify(outcrops,"",true,true).sha256_text()==OUTCROP_GEOGRAPHY_SHA,"Exact separate 128 later gypsum-only outcrops in this transect, no original source replacement")
 	if not ck(seen.size()==3630 and old.size()==1772 and JSON.stringify(old,"",true,true).sha256_text()==PREVIOUS_SOURCE_SHA and exact_silica_additions(silica) and sources.size()==6 and acquired==15,"All historical sources and exact additive silica retained; six candidate/five actual magnetite sites"):return false
 	var replay:=W.new();replay.configure_virtual(w.world_seed)
 	var legacy:=W.new();legacy.configure_virtual(w.world_seed,Coords.LEGACY_SIDE_M)
@@ -132,7 +140,13 @@ func run()->void:
 	if not ck(w.configure_virtual(20261230,1500000,0,9) and e.initialize(w,Plants.new(w.world_seed),null,false) and s.configure(w) and s.ensure_gathering(e),"Actual current seeded V2 owners"):quit(1);return
 	s.set_site_async_generation(false)
 	var predecessor:=Catalog.new(PreviousCatalog)
-	ck(predecessor.valid and predecessor.digest==PREVIOUS_SHA and predecessor.list_recipes().size()==848 and s.catalog.list_recipes().size()==952 and s.catalog.resource_count()==2652 and s.catalog.accepts_save_digest(predecessor.digest) and not s.catalog.save_resource_allowed(predecessor.digest,"charcoal"),"Exact 848 ancestry; new stock and recipes cannot leak into old digest")
+	var release_path:="res://tests/fixtures/production_catalog_952.json"
+	var release:=Catalog.new(release_path)
+	var approved:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/city_playability_manifest.json"))
+	ck(predecessor.valid and predecessor.digest==PREVIOUS_SHA and predecessor.list_recipes().size()==848 and s.catalog.accepts_save_digest(predecessor.digest) and not s.catalog.save_resource_allowed(predecessor.digest,"charcoal"),"Exact 848 ancestry; new stock and recipes cannot leak into old digest")
+	ck(FileAccess.get_sha256(release_path)=="17513d27c4ba396ff8134fef4262f8b120b357ae5118d64db037bee487259496" and release.valid and release.list_recipes().size()==952 and release.resource_count()==2652 and s.catalog.accepts_save_digest(release.digest) and s.catalog.compatibility_errors.is_empty(),"Exact published 952 recipe/2652 resource predecessor retained")
+	ck(release.list_recipes().all(func(q):return s.catalog.save_recipe_allowed(release.digest,q.id) and s.catalog.recipe(q.id)==q) and release.resource_ids().all(func(id):return s.catalog.save_resource_allowed(release.digest,id) and s.catalog.resource(id)==release.resource(id)),"Every released 952 recipe and resource remains exact and historically admitted")
+	ck(approved.schema==1 and s.catalog.list_recipes().size()==int(approved.counts.recipes.playable)+int(approved.counts.recipes.reference_only) and s.catalog.resource_count()==int(approved.counts.resources.playable)+int(approved.counts.resources.reference_only),"Live catalog totals match the current canonical compiled evidence, not a stale release count")
 	ck(s.definitions.records.size()==(2364+2+int(preload("res://game/scripts/city_census_office.gd").enabled())+int(preload("res://game/scripts/city_grain_elevator.gd").enabled())+int(preload("res://game/scripts/city_manual_reserve_depot.gd").enabled())+int(preload("res://game/scripts/city_glass_workshop.gd").enabled())+int(preload("res://game/scripts/city_segmented_raw_tank.gd").enabled())+int(preload("res://game/scripts/city_seed_bank.gd").enabled())+int(preload("res://game/scripts/city_wood_tool_workshop.gd").enabled())+int(preload("res://game/scripts/city_wood_tub_workshop.gd").enabled())+int(preload("res://game/scripts/city_cobbler_workshop.gd").enabled())) and 2362 in s.definitions.compatible_prefix_counts and s.definitions.records.slice(2362,2364).map(func(d):return d.id)==Metal.IDS and s.construction.definition(Metal.PIT_VISUAL).role=="exterior" and s.construction.definition(Metal.BLOOM_VISUAL).role=="exterior","Original reference definitions retained; only two paid gameplay plans added")
 	for id in Metal.IDS:
 		ck(Playability.building(s.construction.definition(id),s.catalog,s.construction).effects==["manual_recipe"],"Exact manual production capability "+id)

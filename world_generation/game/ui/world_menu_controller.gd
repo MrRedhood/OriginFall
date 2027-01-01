@@ -38,6 +38,7 @@ var _loading_failed:=false
 var _started_ms:=0
 var _next_world_poll_ms:=0
 var _world_input_flags:Vector2i=Vector2i.ZERO
+var _startup_clock_release:WeakRef
 var audio_director
 
 func _ready()->void:
@@ -146,6 +147,15 @@ func render_resource_warm_snapshot()->Dictionary:
 
 
 func _process(_delta:float)->void:
+	# Release on the next process frame, after the first interactive frame
+	# has been published without any invisible day or inventory changes.
+	# A return/failure can invalidate this exact owner while it is queued.
+	if _startup_clock_release!=null:
+		var ready_world=_startup_clock_release.get_ref()
+		_startup_clock_release=null
+		if is_instance_valid(ready_world) and ready_world==world:ready_world.call("set_startup_calendar_held",false)
+		set_process(false)
+		return
 	if _loading_failed:return
 	if _warming_render_resources:
 		_warm_next_render_resource();return
@@ -173,7 +183,9 @@ func _process(_delta:float)->void:
 		if status.get("failed",false):_fail_loading(str(status.get("detail","World could not be prepared.")))
 		elif status.get("ready",false):
 			world.set_process_input(bool(_world_input_flags.x));world.set_process_unhandled_input(bool(_world_input_flags.y))
-			_loading_world=false;_pending={};_loading.hide_progress();set_process(false)
+			_loading_world=false;_pending={};_loading.hide_progress()
+			if world.has_method("set_startup_calendar_held"):_startup_clock_release=weakref(world)
+			else:set_process(false)
 			print("ORIGINFALL_WORLD_LOAD_READY elapsed_ms=",Time.get_ticks_msec()-_started_ms)
 		else:_loading.show_phase(str(status.get("title","Preparing world…")),str(status.get("detail","")),float(status.get("fraction",-1.0)))
 
@@ -197,6 +209,10 @@ func _enter_world(scene:PackedScene)->void:
 	storage.apply_graphics(menu.settings,get_viewport())
 	if requested.has_method("set_graphics_preferences"):requested.call("set_graphics_preferences",request.graphics)
 	requested.connect(return_signal,_return_to_menu)
+	if is_instance_valid(_loading) and requested.has_method("startup_loading_snapshot") and requested.has_method("set_startup_calendar_held"):
+		# Before _ready creates the real living-world node. Native and
+		# injected scenes without this interface retain their own lifecycles.
+		requested.call("set_startup_calendar_held",true)
 	menu.hide();world=requested;add_child(world)
 	_warm_render_resources.clear()
 	if is_instance_valid(audio_director):audio_director.set_world(world)
@@ -214,7 +230,7 @@ func _enter_world(scene:PackedScene)->void:
 		set_process(false)
 
 func _fail_loading(reason:String)->void:
-	_resource_pending=false;_warming_render_resources=false;_warm_render_resources.clear();_scene_to_enter=null;_loading_world=false;_loading_failed=true
+	_resource_pending=false;_warming_render_resources=false;_warm_render_resources.clear();_startup_clock_release=null;_scene_to_enter=null;_loading_world=false;_loading_failed=true
 	set_process(false)
 	if is_instance_valid(_loading):_loading.show_failure(reason)
 	else:push_error(reason)
@@ -237,7 +253,7 @@ func _discard_failed_world()->void:
 	if is_instance_valid(world):
 		if is_instance_valid(audio_director):audio_director.set_world(null)
 		world.queue_free();world=null
-	_pending={};_loading_failed=false
+	_pending={};_loading_failed=false;_startup_clock_release=null
 
 # Host/UI callers can await a selected scene without forcing synchronous
 # resource loading. Failure/timeout remains observable to the caller.
@@ -258,7 +274,7 @@ func _return_to_menu()->void:
 	var returning:=world;world=null
 	if is_instance_valid(audio_director):audio_director.set_world(null)
 	returning.queue_free()
-	_pending={};_warming_render_resources=false;_warm_render_resources.clear();_loading_world=false;_loading_failed=false
+	_pending={};_warming_render_resources=false;_warm_render_resources.clear();_startup_clock_release=null;_loading_world=false;_loading_failed=false
 	if is_instance_valid(_loading):_loading.hide_progress()
 	set_process(false)
 	storage.apply_graphics(menu.settings,get_viewport())
@@ -278,3 +294,4 @@ func _exit_tree()->void:
 		_resource_pending=false
 	_warming_render_resources=false
 	_warm_render_resources.clear()
+	_startup_clock_release=null

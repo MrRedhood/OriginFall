@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import unittest
 from pathlib import Path
-from check_v1_fixture_checkout import WORKFLOW, verify, contracts
+from check_v1_fixture_checkout import WORKFLOW, verify, contracts, verify_direct_copies, covered_by_sparse
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW_TEXT = (ROOT / WORKFLOW).read_text()
@@ -32,6 +32,20 @@ class V1FixtureCheckout(unittest.TestCase):
         bad = WORKFLOW_TEXT + "\n          cp " + FIXTURE + "* /tmp/\n"
         with self.assertRaisesRegex(ValueError, "Unsupported V1 fixture copy"):
             contracts(bad)
+
+    def test_all_literal_copy_sources_exact_and_sparse(self):
+        self.assertGreater(verify_direct_copies(WORKFLOW_TEXT, ROOT, True), 300)
+
+    def test_actual_canopy_test_omitted_checkout_regression_fails(self):
+        path = "world_generation/tests/verify_measured_canopy_roles.gd"
+        bad = WORKFLOW_TEXT.replace("            /" + path + "\n", "")
+        self.assertNotEqual(bad, WORKFLOW_TEXT)
+        with self.assertRaisesRegex(ValueError, "sparse checkout lacks direct copy.*verify_measured_canopy_roles"):
+            verify_direct_copies(bad, ROOT, False)
+
+    def test_anchored_wildcard_does_not_hide_missing_nested_test(self):
+        self.assertTrue(covered_by_sparse("world_generation/planet_preview.gd", "world_generation/*.gd"))
+        self.assertFalse(covered_by_sparse("world_generation/tests/new.gd", "world_generation/*.gd"))
 
 if __name__ == "__main__":
     unittest.main()

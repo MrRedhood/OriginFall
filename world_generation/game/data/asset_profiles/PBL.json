@@ -607,7 +607,7 @@
       "name": "Food packaging and labelling factory",
       "category": "Civilian facility exterior",
       "description": "Steel-toned packaging warehouse. Authored 14 × 10 m nominal exterior footprint; not a full real-world engineering scale.",
-      "use": "Abstract packaged bean and fish products. Current production catalog lists 8 abstract recipe(s) for Canned beans, Canned fish. Actual output requires an operational completed station, technology, finite owned inputs, time and allocated labor. It is not automatic production.",
+      "use": "Abstract manual packaged bean, fish, grain and cassava products. Current production catalog lists 17 abstract recipes for Canned beans, Canned fish, Basket-packed barley, Basket-packed rye, Basket-packed oat, Basket-packed rice, Basket-packed maize, Basket-packed millet, Basket-packed sorghum, Basket-packed buckwheat, Basket-packed cassava. Actual output requires an operational completed station, technology, finite owned inputs, time and allocated labor. No automatic packaging, labelling machinery or powered production is implied.",
       "find": "Drained site with access to food supplies and packaging. Actual build rule: drained site, max slope 5°, current Industrial era and construction technologies masonry, industrial_construction; validate site in construction placement.",
       "acquire": "Place the exact construction definition, meet its site/technology/material requirements and assign crew for staged completion. Recipe eligibility is separate; the reference grants nothing. Construction and damage appearance use tinted intact art proxies.",
       "status": "Constructible abstract exterior and conditional recipe station; no simulated factory interior",
@@ -627,7 +627,16 @@
         "industrial_package_atlantic_cod_meat",
         "industrial_package_atlantic_salmon_meat",
         "industrial_package_common_carp_meat",
-        "industrial_package_rainbow_trout_meat"
+        "industrial_package_rainbow_trout_meat",
+        "foodlane2_pack_barley",
+        "foodlane2_pack_rye",
+        "foodlane2_pack_oat",
+        "foodlane2_pack_rice",
+        "foodlane2_pack_maize",
+        "foodlane2_pack_millet",
+        "foodlane2_pack_sorghum",
+        "foodlane2_pack_buckwheat",
+        "foodlane2_pack_cassava"
       ],
       "profile_operation_blockers": []
     },

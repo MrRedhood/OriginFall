@@ -4,6 +4,11 @@ const Catalog=preload("res://production_catalog.gd")
 const Production=preload("res://production_engine.gd")
 const Construction=preload("res://game/scripts/building_construction.gd")
 const PanelView=preload("res://game/scripts/asset_profile_panel.gd")
+const VWorld=preload("res://game/scripts/virtual_world.gd")
+const Session=preload("res://game/scripts/independent_session.gd")
+const Classifier=preload("res://game/scripts/city_playability.gd")
+const Manual=preload("res://game/scripts/city_manual_workshop_variants.gd")
+const V2_ONLY_STATIONS={"PBL-000038":["reclaim_owned_cotton_tunics","reclaim_owned_linen_loincloths","craft_reclaimed_patch_foot_wrap"],"PBL-000091":["domestic_weave_wool_rug"],"PBL-000154":["domestic_form_glass_bottles","domestic_form_recovered_glass_bottles"]}
 const RecipeStatus=preload("res://game/scripts/recipe_reference_status.gd")
 class FixtureWorld extends RefCounted:
 	var world_seed:=763
@@ -52,7 +57,9 @@ func _run()->void:
 		ck(p.linked_resources.is_empty() and p.recipes.is_empty() and p.used_in.is_empty() and not p.has("resource_id") and p.instance_id=="","No static stock or authority "+id)
 		ck(panel.open_profile(p) and panel.title_label.text==p.name and panel.body.text.contains(p.description) and panel.body.text.contains(p.status) and panel.action_bar.get_child_count()==0,"Actual visible read-only panel wording "+id)
 		if d.is_empty():
-			ck(rr.is_empty() and scope in ["art_only","field_art_only"] and p.find.contains("no current placeable construction definition"),"No false station claim "+id)
+			if V2_ONLY_STATIONS.has(id):
+				ck(rr.map(func(q):return q.id)==V2_ONLY_STATIONS[id] and rr.all(func(q):return RecipeStatus.describe(q,owner).contains("Station unavailable")) and scope=="art_only" and p.gameplay_connection.kind=="reference" and p.find.contains("no current placeable construction definition"),"Exact V2-only metadata remains unavailable in legacy owner "+id)
+			else:ck(rr.is_empty() and scope in ["art_only","field_art_only"] and p.find.contains("no current placeable construction definition"),"No false station claim "+id)
 			ck(not owner.place(id,0,0,0,[]).ok,"No unavailable construction by static profile "+id)
 			if scope=="field_art_only":
 				ck(p.profile_visual_nominal_dimensions_m==[12.0,12.0] and p.use.contains("no crop yield") and p.acquire.contains("not a botanical species"),"Field tile not independently planted/harvested "+id)
@@ -71,9 +78,24 @@ func _run()->void:
 			ck(ids==p.profile_station_recipe_ids and d.get("operation_blockers",[])==p.profile_operation_blockers,"No invented recipe associations "+id)
 			recipe_count+=rr.size()
 		panel.close_profile()
-	ck(counts=={"art_only":163,"field_art_only":29,"abstract_station_conditional":10,"construction_only_operation_blocked":2} and recipe_count==51,"Exact checked status and recipe station counts")
+	ck(counts=={"art_only":163,"field_art_only":29,"abstract_station_conditional":10,"construction_only_operation_blocked":2} and recipe_count==60,"Exact checked legacy scope and 51 historical plus nine paid basket recipe stations")
 	ck(before==JSON.stringify(prod.snapshot()).sha256_text() and owner.list_instances().is_empty(),"Inspection cannot grant stock or structure ownership")
 	ck(profiles.cache_count()<=3,"Existing bounded cache preserved")
+	var virtual:=VWorld.new();var session:=Session.new()
+	ck(virtual.configure_virtual(763) and session.configure(virtual) and session.construction.tile_placement_enabled(),"Actual separate V2 gameplay owner")
+	if session.ready:
+		var current:=Profiles.new(session.catalog);current.construction_catalog=session.construction;current.bind_gameplay_scope(virtual,null,session.production)
+		var baseline:String=JSON.stringify(session.production.snapshot()).sha256_text()
+		for id in V2_ONLY_STATIONS:
+			var d:Dictionary=session.construction.definition(id)
+			var proof:=Classifier.building(d,session.catalog,session.construction)
+			var p:Dictionary=current.inspect(id)
+			ck(Manual.matches(d) and proof.effects==["manual_recipe"] and proof.recipe_ids==V2_ONLY_STATIONS[id] and p.gameplay_connection.kind=="build" and p.profile_construction_scope=="staged_construction" and p.construction_requirements.role=="processing","Exact V2 owner and only paid manual capability "+id)
+			ck(p.recipes.size()==V2_ONLY_STATIONS[id].size() and p.use==Manual.notes(id) and p.linked_resources.is_empty() and p.instance_id=="" and not p.has("resource_id"),"Exact V2 recipe list and honest scene/stock wording "+id)
+			for rid in V2_ONLY_STATIONS[id]:
+				var q:Dictionary=session.catalog.recipe(rid)
+				ck(q.workstation==id and Manual.accepts(id,q) and RecipeStatus.describe(q,session.construction).is_empty(),"Exact V2 recipe has real canonical owner "+rid)
+		ck(baseline==JSON.stringify(session.production.snapshot()).sha256_text() and session.construction.list_instances().is_empty() and current.cache_count()<=3,"V2 profile inspection also cannot create stock, sites or unbounded cache")
 	print("PRIORITY_BUILDING_PROFILE_QA profiles=",pbl.size()," recipes=",recipe_count," scopes=",counts," checks=",checks," failures=",failures)
 	panel.queue_free();await process_frame
 	quit(0 if failures==0 else 1)

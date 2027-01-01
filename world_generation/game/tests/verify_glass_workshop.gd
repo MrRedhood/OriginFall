@@ -4,6 +4,7 @@ extends "res://game/tests/verify_city_sewer_connected_session.gd"
 ## construction/work and full cross-owner replay; only explicit finite QA
 ## material/ration receipts use the existing narrow fixture exception.
 const Glass=preload("res://game/scripts/city_glass_workshop.gd")
+const OriginalGlassManual=preload("res://game/scripts/city_manual_workshop_variants.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const Playability=preload("res://game/scripts/city_playability.gd")
 const ViewSource=preload("res://game/scripts/building_view_source.gd")
@@ -21,7 +22,7 @@ func run()->void:
 	var d:Dictionary=s.construction.definition(Glass.ID)
 	var old:Dictionary=s.construction.definition(Glass.VISUAL)
 	check(Glass.matches(d) and d.era=="Industrial" and s.research.gates[Glass.ID]==Glass.GATE and s.research.nodes[Glass.GATE].rank==7 and Glass.TECH in s.research.nodes[Glass.GATE].grants,"Exact existing Industrial research gate and technology")
-	check(old.era=="Classical" and old.site_width_m==10 and old.site_depth_m==8 and s.research.gates[Glass.VISUAL]=="family_5_industry" and Playability.building(old,s.catalog,s.construction).status=="reference_only","Historical undersized Classical plan remains reference")
+	check(old.era=="Classical" and old.site_width_m==10 and old.site_depth_m==8 and s.research.gates[Glass.VISUAL]=="family_5_industry" and OriginalGlassManual.matches(old) and OriginalGlassManual.recipe_ids(Glass.VISUAL)==[Glass.RECIPE] and OriginalGlassManual.accepts(Glass.VISUAL,s.catalog.recipe(Glass.RECIPE)) and Playability.building(old,s.catalog,s.construction).effects==["manual_recipe"] and s.catalog.recipe(Glass.RECIPE).era=="Industrial" and s.catalog.recipe(Glass.RECIPE).tech==Glass.TECH,"Original smaller Classical furnace now has its own paid manual pane capability with unchanged later recipe technology, distinct from commissioned Industrial alias")
 	check(Playability.building(d,s.catalog,s.construction).effects==["manual_recipe"] and Playability.executable_recipes(d,s.catalog,s.construction)==[Glass.RECIPE],"Only exact existing paid manual pane capability")
 	var prior:Dictionary=s.definitions.duplicate(true)
 	var original_tier:Variant=ProjectSettings.get_setting("application/config/v1_content_tier","legacy")
@@ -165,10 +166,11 @@ func run()->void:
 		check(presenter.view_snapshot().meshes.get(id,{}).get("mesh")==wanted,"Original actual authored in-world "+str(lod))
 	presenter.queue_free();await process_frame
 	var profiles:=Profiles.new(s.catalog);profiles.construction_catalog=s.construction;profiles.bind_gameplay_scope(w,null,s.production)
-	check(profiles.related_blueprint_id(Glass.VISUAL,s.construction)==Glass.ID and profiles.inspect(Glass.VISUAL).gameplay_connection.kind=="reference","Original guide remains reference, separate exact related paid alias")
+	var original_profile:Dictionary=profiles.inspect(Glass.VISUAL)
+	check(profiles.related_blueprint_id(Glass.VISUAL,s.construction).is_empty() and original_profile.gameplay_connection.kind=="build" and not original_profile.get("construction_reference_only",false) and not original_profile.has("related_blueprint_id"),"Original guide now points to its own genuine paid workshop, no false redirect to commissioned glass alias")
 	ProjectSettings.set_setting("application/config/v1_content_tier","v1")
 	var compact:=Session.new()
-	check(compact.configure(w) and Glass.matches(compact.construction.definition(Glass.ID)) and Industry.recipe_ids(Glass.ID)==[Glass.RECIPE] and profiles.related_blueprint_id(Glass.VISUAL,s.construction)==Glass.ID,"Compact admits exact paid alias and canonical recipe")
+	check(compact.configure(w) and Glass.matches(compact.construction.definition(Glass.ID)) and Industry.recipe_ids(Glass.ID)==[Glass.RECIPE] and OriginalGlassManual.matches(compact.construction.definition(Glass.VISUAL)) and Playability.building(compact.construction.definition(Glass.VISUAL),compact.catalog,compact.construction).effects==["manual_recipe"] and profiles.related_blueprint_id(Glass.VISUAL,compact.construction).is_empty(),"Compact admits distinct original and commissioned actual paid sites with same exact canonical recipe and no redirect")
 	ProjectSettings.set_setting("application/config/v1_content_tier","unknown")
 	check(not Glass.enabled() and Industry.recipe_ids(Glass.ID).is_empty() and profiles.related_blueprint_id(Glass.VISUAL,s.construction).is_empty(),"Unknown content tier denies exact alias")
 	ProjectSettings.set_setting("application/config/v1_content_tier",original_tier)

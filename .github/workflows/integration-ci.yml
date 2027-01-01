@@ -113,6 +113,17 @@ jobs:
           LD_LIBRARY_PATH="$GITHUB_WORKSPACE/_originai/target/release" "$RUNNER_TEMP/verify_work_fixture" 2>&1 | tee "$RUNNER_TEMP/integration-reports/work-synthetic-fixture.log"
           grep -F 'NATIVE WORK FIXTURE checks=19 failures=0' "$RUNNER_TEMP/integration-reports/work-synthetic-fixture.log"
           { echo "$GITHUB_SHA"; echo "$ORIGINAI_REF"; sha256sum _originai/target/release/liboriginai.so "$RUNNER_TEMP/libworkforce.so" "$RUNNER_TEMP/libcanonical.so"; } > "$RUNNER_TEMP/integration-reports/build-identity.txt"
+          # Host QA only: preserve the already-verified Linux fixture bytes
+          # in the existing host CI report artifact for exact lifecycle
+          # reproduction. Not an Android/player or Release payload.
+          native_fixture="$RUNNER_TEMP/integration-reports/native-host-fixture"
+          mkdir -p "$native_fixture"
+          cp _originai/target/release/liboriginai.so "$RUNNER_TEMP/libworkforce.so" "$RUNNER_TEMP/libcanonical.so" "$native_fixture/"
+          printf 'originfall=%s\noriginai=%s\n' "$GITHUB_SHA" "$ORIGINAI_REF" > "$native_fixture/source-pins.txt"
+          cmp _originai/target/release/liboriginai.so "$native_fixture/liboriginai.so"
+          cmp "$RUNNER_TEMP/libworkforce.so" "$native_fixture/libworkforce.so"
+          cmp "$RUNNER_TEMP/libcanonical.so" "$native_fixture/libcanonical.so"
+          (cd "$native_fixture" && sha256sum liboriginai.so libworkforce.so libcanonical.so > SHA256SUMS && sha256sum --check SHA256SUMS)
       - name: Stage checked game, tests and native visual assets
         shell: bash
         run: |

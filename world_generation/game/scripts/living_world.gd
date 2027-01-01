@@ -26,6 +26,10 @@ const SettlementCalendar=preload("res://game/scripts/settlement_calendar.gd")
 var city_calendar_credit:=0.0
 var time_debt:=0.0
 var game_speed:=8.0
+# The actual world-entry curtain owns only the clock gate. Keep the chosen
+# speed, accrued credit and pending work unchanged until first interactive
+# view; focus/asset publication and validated restore still run.
+var startup_calendar_held:=false
 var visual_seconds:=0.0
 var _virtual_view_zoom:=260.0
 var actor_snapshots:Array[Dictionary]=[]
@@ -292,7 +296,7 @@ func _present(delta:float)->void:
 	# falls keep their existing visual_seconds behavior. Manual calendar
 	# skips hold biological poses until the final authoritative snapshot.
 	var calendar_busy:bool=ecology!=null and (calendar_target>ecology.tick/Ecology.DAY_TICKS or ecology.fast_day>0)
-	var visual_paused:bool=game_speed<=0.0 or calendar_busy
+	var visual_paused:bool=startup_calendar_held or game_speed<=0.0 or calendar_busy
 	var focus_xy:Array=world.local_xy(focus_lat,focus_lon)
 	var visual_center:=Vector2(float(focus_xy[0]),float(focus_xy[1]))
 	var v1_lod:bool=V1Roster.applies(world) and ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1"
@@ -373,7 +377,7 @@ func _advance_automatic_city_day(target_day:int,delta:float)->void:
 func _process(delta:float)->void:
 	visual_seconds+=delta
 	var city_clock:bool=world!=null and world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2"
-	if city_clock and ecology!=null and ready_for_life and game_speed>0.0 and calendar_target<=int(ecology.tick)/Ecology.DAY_TICKS:
+	if not startup_calendar_held and city_clock and ecology!=null and ready_for_life and game_speed>0.0 and calendar_target<=int(ecology.tick)/Ecology.DAY_TICKS:
 		city_calendar_credit=minf(SettlementCalendar.CREDIT_LIMIT,city_calendar_credit+maxf(0.0,delta)*game_speed)
 	for id in fall_ids.keys():
 		var v:Dictionary=journal.visual(id,fall_ids[id],visual_seconds)
@@ -386,8 +390,14 @@ func _process(delta:float)->void:
 	if not requested.is_empty() and (ecology==null or _at_boundary()):
 		_begin_focus();return
 	if ecology==null:return
-	if _at_boundary() and pending_cut:_apply_cut()
-	if _at_boundary() and pending_save!="none":_apply_save()
+	if _at_boundary() and pending_cut and not startup_calendar_held:_apply_cut()
+	# Actual saved-world restore and the pure focus worker must complete
+	# behind the loading surface. Do not start a new day, spend saved credit,
+	# advance a queued order or grant any new production while input is held.
+	if _at_boundary() and pending_save!="none" and (not startup_calendar_held or pending_save=="restore"):_apply_save()
+	if startup_calendar_held:
+		_present(delta)
+		return
 	# A connected independent workshop/loose-source adapter must finish the
 	# previous game day before ecology advances another one. No skipped daily
 	# regeneration, regardless of frame or work-budget chunk size.

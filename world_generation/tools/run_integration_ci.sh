@@ -34,7 +34,7 @@ run coordinate 240 'NATIVE COORDINATE FRAME' --script res://character_qa/verify_
 run resource 180 'OriginAI resource view:' --script res://character_qa/verify_originai_resource_view.gd
 run geography-audit 240 'NATIVE SPATIAL SNAPSHOT' --script res://character_qa/verify_native_spatial_snapshot.gd
 run native-canonical 300 'CANONICAL_NATIVE_GAMEPLAY' --script res://character_qa/verify_native_canonical_gameplay.gd
-run native-menu 300 'NATIVE MENU GAMEPLAY' --script res://character_qa/verify_native_menu_gameplay.gd
+run native-menu 300 'NATIVE MENU GAMEPLAY' --verbose --script res://character_qa/verify_native_menu_gameplay.gd
 run native-stream 300 'NATIVE_CHUNK_STREAM' --script res://character_qa/verify_native_chunk_stream.gd
 run native-cover 300 'NATIVE_DECORATIVE_COVER' --script res://character_qa/verify_native_decorative_cover.gd
 run native-time-controller 300 'NATIVE_TIME_CONTROLLER' --script res://character_qa/verify_native_time_controller.gd

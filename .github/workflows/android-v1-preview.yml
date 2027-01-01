@@ -105,12 +105,15 @@ jobs:
             /world_generation/tests/fixtures/production_catalog_855.json
             /world_generation/tests/fixtures/production_catalog_864.json
             /world_generation/tests/fixtures/production_catalog_952.json
+            /world_generation/tests/fixtures/city_playability_manifest.json
             /world_generation/tests/fixtures/production_catalog_1058.json
             /world_generation/tests/fixtures/production_catalog_1069.json
             /world_generation/tests/fixtures/village_meeting_pre_activation.json
             /world_generation/tests/fixtures/village_latrine_pre_activation.json
             /world_generation/tests/fixtures/winnowing_yard_pre_activation.json
             /world_generation/tests/fixtures/v1_pre_joint_paid_alias_save.json
+            /world_generation/tests/verify_measured_canopy_roles.gd
+            /world_generation/tests/verify_flora_lod_policy.gd
             /world_generation/character_qa/verify_citizen_v1_lod.gd
             /world_generation/tools/
             /assets_archive/v1_archive_index.json
@@ -273,7 +276,7 @@ jobs:
           reports="$RUNNER_TEMP/v1-reports"
           mkdir -p "$stage/game/tests" "$stage/tests/fixtures"
           cp world_generation/tests/{test_city_audio_director.gd,verify_world_setup_preview.gd,setup_world_stub.gd,setup_world_stub.tscn} "$stage/tests/"
-          cp world_generation/tests/fixtures/{confirm_camp.gd,production_catalog_522.json,production_catalog_652.json,production_catalog_682.json,production_catalog_683.json,production_catalog_742.json,production_catalog_787.json,production_catalog_789.json,production_catalog_800.json,production_catalog_842.json,production_catalog_843.json,production_catalog_846.json,production_catalog_848.json,production_catalog_850.json,production_catalog_855.json,production_catalog_864.json,production_catalog_952.json,production_catalog_1058.json,production_catalog_1069.json,village_meeting_pre_activation.json,village_latrine_pre_activation.json,winnowing_yard_pre_activation.json} "$stage/tests/fixtures/"
+          cp world_generation/tests/fixtures/{city_playability_manifest.json,confirm_camp.gd,production_catalog_522.json,production_catalog_652.json,production_catalog_682.json,production_catalog_683.json,production_catalog_742.json,production_catalog_787.json,production_catalog_789.json,production_catalog_800.json,production_catalog_842.json,production_catalog_843.json,production_catalog_846.json,production_catalog_848.json,production_catalog_850.json,production_catalog_855.json,production_catalog_864.json,production_catalog_952.json,production_catalog_1058.json,production_catalog_1069.json,village_meeting_pre_activation.json,village_latrine_pre_activation.json,winnowing_yard_pre_activation.json} "$stage/tests/fixtures/"
           mkdir -p "$stage/tests/fixtures/city_legacy"
           cp world_generation/tests/fixtures/city_legacy/schema1_research.json "$stage/tests/fixtures/city_legacy/"
           # Tests copied AFTER import and excluded from every Android APK.
