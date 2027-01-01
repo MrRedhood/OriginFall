@@ -8,6 +8,7 @@ Base 29107a0c28d40568a531dec612be5241e8552573. Run `bash astra/verification/comb
 | people | Resident profiles, local service access, household planning, pantry and equipment trials. Standalone stock and household trials still need live integration review. |
 | trade | Order and carrier planning on main's existing barter and freight owners. Requires confirmation. No automatic recurring dispatch. |
 | incidents | Controlled local fire, watch and maintenance tests. Journal is isolated. No autonomous event activation. |
+| utilities/process.patch | Six single-use sealed extraction batches by recipe type. Temporary compiler fixture only. See utilities/process.md. |
 | utilities/diagnostics.patch | History and inspection for commissioned services. |
 | verification | Host receipt and household scale checks, native interface mock and Android diagnostic parser. No physical device readings. |
 

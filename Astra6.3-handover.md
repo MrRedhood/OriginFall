@@ -137,3 +137,24 @@
 
 ### 2027-01-01 14:05 IST — Astra cloud — AS-C / U01 staged retest and submission
 - Godot 4.8 --headless -s game/tests/verify_city_commissioned_power_session.gd now 162/162 through day 260 with 21 planks, including diagnostics. Commute 46, district 63, locality 36, pantry 33, gear 33, sewer 105, density 726 passed again. See astra/README.md and astra/verification/combined.sh for scope and ordered dependencies. Submit only Astra paths for review. Process trial excluded until verified.
+
+### 2027-01-01 14:05 IST — Astra cloud — AS-U02/U07/U09/U10 process proposal — research and quote
+- Confirmed main 19b9ab0 with zero tree difference. Caravan retest 81/81. Process grant iteration encountered Industrial first. Restrict to eligible rank. Actual family_6_food unlock succeeded. Exact basil check failed with catalog quantities encoded as floats. Compare single entries numerically and add the additional inputs and remaining sealed capacity to the proposed workshop display.
+
+### 2027-01-01 14:06 IST — Astra cloud — AS-U process initial host proof
+- Godot 4.8 --headless -s game/tests/verify_city_aromatic_process.gd passed 68/68 with 12 completed batches and full reload. Next assert named shifts, exact inventory and cancellation, reject adjusted receipt plus corresponding stock compensation. Add to staged combined runner.
+
+### 2027-01-01 14:06 IST — Astra cloud — AS-Q07/Q08 verification — process evidence and regressions
+- Running ASTRA_JOBS=4 bash astra/verification/combined.sh on 19b9ab0 + proposed process diff. Separate scratch verify_city_playability, verify_production_quota and verify_production_quota_reserve against process changes. Check whether exact registry expectations need revision before integration.
+
+### 2027-01-01 14:08 IST — Astra cloud — AS-U09/Q08 — exact compiler dependencies
+- verify_production_quota passed 190. verify_city_playability 17,420 assertions, 9 failures (six missing producer links in reference helpers, source and tech totals, historical manifest). Update reference and supply witnesses for process costs, confirm exact identity delta via temporary --write-manifest and independently repeat compiler. No official registry writes.
+
+### 2027-01-01 14:09 IST — Astra cloud — AS-U09/Q07/Q08 — compiler regeneration in scratch
+- Initial assertion referenced recipe_ids on a summary row. Replaced with reverse lookup from compiler station links. Scratch Godot verify_city_playability.gd -- --write-manifest passed 17,445 with 899 buildings, 767 recipes, 888 resources, 92 research and 34 tech tokens conditionally playable, 679 chain witnesses. Quota reserves 96/96. Process test 95/95 including compensated forgery + atomic rejection. Next repeat against the exact expected fixture on the combined patch stack.
+
+### 2027-01-01 14:09 IST — Astra cloud — AS-Q07/Q08 exact candidate validation, AS-Q05 profile intervals
+- Second isolated combined project with final patches: verify_city_playability 17,445/17,445 and verify_city_aromatic_process 95/95. Only one building (BLD-000117), six aroma recipes, six corresponding oils and fiber.aromatic_stock changed to playable, zero demotions or new research IDs. Expected temporary manifest SHA256 1fc4b3408d9b131b4a4ebf3d3567a53d6087f3972a8c4c2093b2b799a607a017. Combined runner now guards exact old and temporary hashes. Continuing AS-Q05 in astra/verification/android_profile.py and tests. Separate before/after samples from stale frame history and reject preview restarts. No adb device here.
+
+### 2027-01-01 14:10 IST — Astra cloud — AS-Q05/Q08 host results and clean runner repeat
+- Python unittest 5/5 including changed pid, speed mismatch, rolling samples and PSS delta. No Android measurements. 18/18 original combined engine logs show failures=0. Shell reported unexpected EOF after suite output because the script changed mid-run while adding the compiler. Rerunning expanded 21-suite harness from an immutable copy after bash -n.

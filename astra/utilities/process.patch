@@ -1,0 +1,406 @@
+--- /dev/null
++++ b/world_generation/game/scripts/city_aromatic_process.gd
+@@ -0,0 +1,46 @@
++extends RefCounted
++## Non-food extraction only. Each paid single-use pot permanently contains
++## its own spent process water. No treated water or reusable stock is credited.
++const STATION:="BLD-000117"
++const TECH:="fiber.aromatic_stock"
++const BLOCK:="Process water, heat and effluent management are not yet simulated"
++const FEEDS:={"basil_leaf":"basil","chamomile_flower":"chamomile","oregano_leaf":"oregano","peppermint_leaf":"peppermint","sage_leaf":"sage","vetiver_root":"vetiver"}
++const SUPPLIES:={"rainwater":2,"dry_firewood":2,"clay_pot":1}
++const MAX_VESSELS:=12
++
++static func match_recipe(r:Dictionary)->bool:
++	var id:String=str(r.get("id",""))
++	if not id.begins_with("aroma_") or r.get("workstation")!=STATION or r.get("tech")!=TECH or r.get("era")!="Medieval":return false
++	var feed:=id.trim_prefix("aroma_")
++	if not FEEDS.has(feed) or r.get("inputs",{}).size()!=1 or r.inputs.get(feed)!=10 or r.get("outputs",{}).size()!=1 or r.outputs.get(str(FEEDS[feed])+"_essential_oil")!=2:return false
++	return r.get("labor_hours")==6 and r.get("loss_units")==8 and r.get("min_hours")==8 and r.get("max_workers")==2
++
++static func accepts(d:Dictionary,r:Dictionary,enabled:bool)->bool:
++	return enabled and d.get("id")==STATION and d.get("role")=="processing" and d.get("operation_blockers")==[BLOCK] and match_recipe(r)
++
++static func applies(r:Dictionary,job:String,site:String)->bool:
++	return job.begins_with("BUILDJOB-") and site.begins_with("BUILD-") and match_recipe(r)
++
++static func bill(r:Dictionary,job:String,site:String)->Dictionary:
++	return ingredients(r) if applies(r,job,site) else r.inputs
++
++static func occupancy(jobs:Dictionary,site:String)->Dictionary:
++	var sealed:=0
++	var held:=0
++	for id in jobs:
++		var j:Dictionary=jobs[id]
++		if j.station_instance!=site or j.station_type!=STATION or not str(id).begins_with("BUILDJOB-"):continue
++		if j.status=="completed":sealed+=1
++		elif j.status!="cancelled":held+=1
++	return {"sealed":sealed,"effluent":sealed*int(SUPPLIES.rainwater),"held":held,"free":MAX_VESSELS-sealed-held}
++
++static func gate_at(research,started:int)->bool:
++	for key in research.purchased:
++		if int(research.purchased[key])*24<=started and TECH in research.nodes[key].grants:return true
++	return false
++
++static func ingredients(r:Dictionary)->Dictionary:
++	if not match_recipe(r):return r.inputs
++	var req:Dictionary=r.inputs.duplicate()
++	req.merge(SUPPLIES)
++	return req
+--- /dev/null
++++ b/world_generation/game/tests/verify_city_aromatic_process.gd
+@@ -0,0 +1,57 @@
++extends "res://game/tests/verify_city_sewer_connected_session.gd"
++const Proc=preload("res://game/scripts/city_aromatic_process.gd")
++
++func batch(id:String,feed:String)->Dictionary:
++	return s.command({"api":1,"action":"start_recipe","instance_id":id,"recipe_id":"aroma_"+feed,"workers":2},day)
++
++func run()->void:
++	w=WaterAccessWorld.new();s=FixtureSession.new();e=Ecology.new()
++	if not need(w.configure_virtual(20261231) and s.configure(w) and e.initialize(w,Plants.new(w.world_seed)) and s.ensure_gathering(e),"Actual V2 owners and specified controlled terrain"):quit(1);return
++	s.construction.require_site_clearance(_clear)
++	var camp:Array=w.from_global_meters(750000,750000)
++	if not need(s.found_camp(camp[0],camp[1]) and seed_bill("BLD-000001",24,"aroma-homes") and s.production.credit_external("hazelnut",24000,"fixture:sewer-connected:food") and s.production.credit_external("spring_water",24000,"fixture:sewer-connected:water") and s.production.credit_external("rainwater",10000,"fixture:sewer-connected:rain"),"Actual 30 founders and explicitly finite fixture inputs"):quit(1);return
++	for i in 24:
++		if not need(not request("BLD-000001",750030+(i%8)*9,750030+floori(float(i)/8.0)*9).is_empty(),"Actual housing plan "+str(i)):quit(1);return
++	if not need(step_with_ecology(90) and s.current_era()=="Medieval" and s.construction.finished_structures()>=12,"Real Medieval era milestone and living calendar"):quit(1);return
++	if not need(s.research.restore({"schema":1,"earned":300,"spent":0,"last_day":day,"purchased":{},"legacy":[]},day,s.camp.rank,s.research.starter),"Labeled inherited QA point acceleration"):quit(1);return
++	if not need(buy_gate(str(s.research.gates.get(Proc.STATION,""))) and seed_bill(Proc.STATION,1,"aromas"),"Ordered station and exact bill"):quit(1);return
++	var id:=request(Proc.STATION,750090,750070,8)
++	if not need(not id.is_empty() and step_with_ecology(day+12) and paid(id),"Real named construction"):quit(1);return
++	for key in s.research.nodes:
++		if Proc.gate_at(s.research,day*24):break
++		if Proc.TECH in s.research.nodes[key].grants and s.research.nodes[key].rank<=s.camp.rank:
++			if not need(buy_gate(key),"Ordered extraction research"):quit(1);return
++	if not need(Proc.gate_at(s.research,day*24),"Aromatic grant"):quit(1);return
++	for feed in Proc.FEEDS:
++		var r:Dictionary=s.production.catalog.recipe("aroma_"+feed)
++		if not need(Proc.accepts(s.construction.definition(Proc.STATION),r,true) and s.production.credit_external(feed,30,"fixture:aroma:"+feed),"Exact recipe "+feed):print(r);quit(1);return
++	if not need(not batch(id,"basil_leaf").ok,"Missing process inputs"):quit(1);return
++	if not need(s.production.credit_external("dry_firewood",26,"fixture:aroma:fuel") and s.production.credit_external("clay_pot",13,"fixture:aroma:vessel"),"Finite process supplies"):quit(1);return
++	var stock:Dictionary=s.production.snapshot().inventory
++	if not need(not batch(id,"unknown_feed").ok,"Unknown feed rejected"):quit(1);return
++	var first:=batch(id,"basil_leaf")
++	if not need(first.ok,"Funded reservation"):print(first);quit(1);return
++	if not need(s.command({"api":1,"action":"cancel_recipe","job_id":first.job_id},day).ok and s.production.aromatic_space(id).free==12,"Unworked refund frees vessel"):quit(1);return
++	if not need(stock==s.production.snapshot().inventory,"Exact four-input refund"):quit(1);return
++	var last_receipt:String=""
++	for i in 12:
++		var feed:String=Proc.FEEDS.keys()[i%6]
++		var oil:String=Proc.FEEDS[feed]+"_essential_oil"
++		var before:int=s.production.available(oil)
++		var job:=batch(id,feed)
++		if not need(job.ok and s.production.aromatic_space(id).held==1,"Sealed slot held"):quit(1);return
++		last_receipt="production:"+job.job_id
++		var held:Dictionary=s.production.reservation(last_receipt)
++		if not need(held.status=="reserved" and held.requirements=={feed:10,"rainwater":2,"dry_firewood":2,"clay_pot":1},"Exact four-input hold"):print(held);quit(1);return
++		if not need(step_with_ecology(day+1) and s.production.job(job.job_id).status=="completed" and s.production.available(oil)==before+2,"Completed paid batch"):print(s.production.job(job.job_id));quit(1);return
++		var actual:Dictionary=s.careers.view().actual_shifts
++		if not need({"role":"craftsman","station":job.job_id} in actual.values() and s.production.reservation(last_receipt).status=="consumed","Named paid shift and spent bill"):quit(1);return
++	if not need(not batch(id,"basil_leaf").ok and s.production.aromatic_space(id).effluent==24 and s.production.audit().valid,"Storage bound and conservation"):quit(1);return
++	var saved:=checkpoint()
++	var bad:Dictionary=saved.duplicate(true)
++	bad.production.reservations[last_receipt].requirements.dry_firewood=1
++	bad.production.inventory.dry_firewood+=1
++	if not need(s.load_snapshot(bad).is_empty() and checkpoint()==saved,"Compensated fuel forgery refused atomically"):quit(1);return
++	if not need(not s.load_snapshot(saved).is_empty() and s.production.aromatic_space(id).sealed==12,"Complete session reload"):quit(1);return
++	print("ASTRA_PROCESS_QA checks=",checks," failures=0")
++	quit(0)
+--- a/world_generation/production_engine.gd
++++ b/world_generation/production_engine.gd
+@@ -5,6 +5,7 @@
+ ## this backend, never mutates a second simultaneous inventory.
+ const Catalog=preload("res://production_catalog.gd")
+ const SeedEfficiency=preload("res://game/scripts/city_seed_efficiency.gd")
++const Aromatic=preload("res://game/scripts/city_aromatic_process.gd")
+ const SCHEMA:=1
+ const API_VERSION:=1
+ const MAX_STOCK:=1000000000
+@@ -478,6 +479,9 @@
+ 	if not missing.is_empty():reasons.append("Insufficient resources")
+ 	return {"ready":reasons.is_empty(),"reasons":reasons,"missing":missing,"recipe":r}
+ 
++func aromatic_space(site:String)->Dictionary:
++	return Aromatic.occupancy(_jobs,site)
++
+ func start(recipe_id:String,job_id:String,workstation:String,techs:Array,workers:int=1,era:String="Stone Age",station_instance:String="")->bool:
+ 	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
+ 	if not _id_ok(job_id) or job_id.length()>140 or _jobs.has(job_id) or _jobs.size()>=MAX_JOBS or _active.size()>=MAX_ACTIVE:return _fail("Duplicate or invalid job ID or job cap")
+@@ -487,7 +491,8 @@
+ 	if not _id_ok(instance):return _fail("Invalid workstation instance")
+ 	var r:Dictionary=q.recipe
+ 	var receipt_id:="production:"+job_id
+-	if not _reserve(r.inputs,receipt_id):return false
++	if Aromatic.applies(r,job_id,instance) and aromatic_space(instance).free<=0:return _fail("Sealed process storage full")
++	if not _reserve(Aromatic.bill(r,job_id,instance),receipt_id):return false
+ 	_jobs[job_id]={"id":job_id,"recipe_id":recipe_id,"station_type":workstation,"station_instance":instance,"workers":workers,"status":"running","elapsed_hours":0,"labor_done":0,"reservation_id":receipt_id,"started_at":clock,"completed_at":-1,"era":era,"technology":r.tech}
+ 	_index_workshop_job(job_id)
+ 	_active.insert(_active.bsearch(job_id),job_id);_station_locks[instance]=job_id
+@@ -503,6 +508,7 @@
+ func cancel(job_id:String)->bool:
+ 	if not _ready() or not _jobs.has(job_id) or _jobs[job_id].status not in ["running","blocked_output"]:return _fail("Job unavailable")
+ 	var j:Dictionary=_jobs[job_id]
++	if Aromatic.applies(recipe(j.recipe_id),job_id,j.station_instance) and int(j.elapsed_hours)>0:return _fail("This heated batch must finish before its vessel is sealed")
+ 	if not _release(j.reservation_id):return false
+ 	j.status="cancelled";j.completed_at=clock
+ 	_active.erase(job_id);_station_locks.erase(j.station_instance)
+@@ -535,6 +541,7 @@
+ func _work(id:String,at:int)->void:
+ 	var j:Dictionary=_jobs[id];var r:=recipe(j.recipe_id)
+ 	var workers:=int(j.workers)
++	if j.station_type==Aromatic.STATION and id.begins_with("BUILDJOB-") and ceili(float(at)/24.0)!=_named_workday:workers=0
+ 	if ceili(float(at)/24.0)==_named_workday:workers=mini(workers,int(_named_worker_caps.get(id,0)))
+ 	if _electricity_gate and j.station_type=="BLD-000139" and id.begins_with("BUILDJOB-") and (ceili(float(at)/24.0)!=_electric_workday or id!=_electric_job):
+ 		# A previously fully processed blocked-output job may release its own
+@@ -628,6 +635,7 @@
+ 	for resource_id in s.inventory:
+ 		if not catalog.save_resource_allowed(s.catalog_digest,resource_id):return _fail("Stock absent from saved catalog")
+ 	var expected:Dictionary={};var held:Dictionary={};var active:Array[String]=[];var locks:Dictionary={};var used_job_receipts:Dictionary={}
++	var vessels:Dictionary={}
+ 	for id in s.external:
+ 		var e=s.external[id]
+ 		if not id is String or not _id_ok(id) or id.begins_with("production:") or s.reservations.has(id) or not e is Dictionary:return _fail("Invalid external receipt")
+@@ -658,7 +666,12 @@
+ 		if j.get("reservation_id")!=receipt_id or not s.reservations.has(receipt_id) or used_job_receipts.has(receipt_id):return _fail("Missing job reservation")
+ 		used_job_receipts[receipt_id]=true
+ 		var receipt:Dictionary=s.reservations[receipt_id]
+-		if _normalized(receipt.requirements)!=_normalized(r.inputs) or int(receipt.hour)!=int(j.started_at):return _fail("Mismatched recipe escrow")
++		if Aromatic.applies(r,id,j.station_instance):
++			if j.status=="cancelled" and int(j.elapsed_hours)>0:return _fail("Heated batch cancellation")
++			if j.status!="cancelled":
++				vessels[j.station_instance]=int(vessels.get(j.station_instance,0))+1
++				if vessels[j.station_instance]>Aromatic.MAX_VESSELS:return _fail("Sealed vessel capacity")
++		if _normalized(receipt.requirements)!=_normalized(Aromatic.bill(r,id,j.station_instance)) or int(receipt.hour)!=int(j.started_at):return _fail("Mismatched recipe escrow")
+ 		if j.status in ["running","blocked_output"]:
+ 			if receipt.status!="reserved" or j.completed_at!=-1 or locks.has(j.station_instance):return _fail("Invalid active job escrow or lock")
+ 			if j.status=="blocked_output" and (j.elapsed_hours!=r.min_hours or j.labor_done!=r.labor_hours):return _fail("Invalid blocked production")
+--- a/world_generation/game/scripts/building_construction.gd
++++ b/world_generation/game/scripts/building_construction.gd
+@@ -51,6 +51,7 @@
+ const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
+ const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
+ const Power=preload("res://game/scripts/city_commissioned_power.gd")
++const Aromatic=preload("res://game/scripts/city_aromatic_process.gd")
+ const PaidKiln=preload("res://game/scripts/city_paid_kiln.gd")
+ const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
+ const Tailor=preload("res://game/scripts/city_tailor_workshop.gd")
+@@ -2516,7 +2517,10 @@
+ 				if not blockers.is_empty() and not PaidKiln.accepts(_defs[records[inst].definition_id],_stock.catalog.recipe(str(job.get("recipe_id",""))),tile_placement_enabled()):
+ 					var utility=_water_provider()
+ 					var power=_power_provider()
+-					if Power.accepts(_defs[records[inst].definition_id],_stock.catalog.recipe(str(job.get("recipe_id",""))),tile_placement_enabled()):
++					if Aromatic.accepts(_defs[records[inst].definition_id],_stock.catalog.recipe(str(job.recipe_id)),tile_placement_enabled()):
++						var built:Dictionary=_stock.reservation(_stage_receipt(inst,_defs[Aromatic.STATION].stages.size()-1))
++						if built.get("status")!="consumed" or int(built.hour)>int(job.started_at):return false
++					elif Power.accepts(_defs[records[inst].definition_id],_stock.catalog.recipe(str(job.get("recipe_id",""))),tile_placement_enabled()):
+ 						if power==null or not power.can_restore_job(job):return false
+ 					elif utility==null or records[inst].definition_id!="BLD-000100" or blockers!=["Process water and cloth washing are not yet simulated"] or not utility.can_restore_felt(job):return false
+ 			if str(job.get("status","")) in ["running","blocked_output"]:used_crew+=int(job.get("workers",0))
+@@ -2809,7 +2813,10 @@
+ 	var commissioned:=Power.accepts(_defs[_records[instance_id].definition_id],_stock.catalog.recipe(recipe_id),tile_placement_enabled())
+ 	if commissioned and (power==null or not power.recipe_allowed(instance_id)):
+ 		return {"ready":false,"reasons":["Electricity unavailable: commission the exact paid solar feeder and electric motor first."],"missing":{}}
+-	if not operational_blockers.is_empty() and not commissioned and not PaidKiln.accepts(_defs[_records[instance_id].definition_id],_stock.catalog.recipe(recipe_id),tile_placement_enabled()):
++	var aromatic:=Aromatic.accepts(_defs[_records[instance_id].definition_id],_stock.catalog.recipe(recipe_id),tile_placement_enabled())
++	if aromatic and (not research_active() or "research."+research_family(Aromatic.STATION) not in techs):
++		return {"ready":false,"reasons":["Research the extraction workshop first"],"missing":{}}
++	if not operational_blockers.is_empty() and not commissioned and not aromatic and not PaidKiln.accepts(_defs[_records[instance_id].definition_id],_stock.catalog.recipe(recipe_id),tile_placement_enabled()):
+ 		var utility=_water_provider()
+ 		if utility==null or not utility.exact_felt_type(instance_id,recipe_id,operational_blockers):return {"ready":false,"reasons":operational_blockers.duplicate(),"missing":{}}
+ 		service=utility.quote_felt(instance_id)
+@@ -2817,6 +2824,16 @@
+ 	if workers<1 or workers+_sum_crew()>_crew_total:return {"ready":false,"reasons":["Insufficient assigned manual workforce"],"missing":{}}
+ 	if not _stock.has_method("quote"):return {"ready":false,"reasons":["Production engine unavailable"],"missing":{}}
+ 	var result:Dictionary=_stock.quote(recipe_id,Industry.station(str(_records[instance_id].definition_id)),techs,era,workers,instance_id)
++	if aromatic:
++		var space:Dictionary=_stock.aromatic_space(instance_id)
++		result["process_storage"]=space
++		result["process_supplies"]=Aromatic.SUPPLIES.duplicate()
++		if int(space.free)<=0:result.reasons.append("Sealed process storage full")
++		for key in Aromatic.SUPPLIES:
++			var need:=int(Aromatic.SUPPLIES[key])-int(_stock.available(key))
++			if need>0:result.missing[key]=need
++		if not result.missing.is_empty():result.reasons.append("Requires feedstock, two rainwater, two dry firewood and a clay pot")
++		result.ready=result.reasons.is_empty()
+ 	if not service.is_empty():result["water_service"]=service
+ 	if commissioned:result["power_service"]="Commissioned full duty only; weather or absent willing workers may pause this job. No guaranteed next-day output."
+ 	return result
+--- a/world_generation/game/scripts/city_playability.gd
++++ b/world_generation/game/scripts/city_playability.gd
+@@ -8,6 +8,7 @@
+ const SeedEfficiency=preload("res://game/scripts/city_seed_efficiency.gd")
+ const REFERENCE:="reference_only"
+ const Power=preload("res://game/scripts/city_commissioned_power.gd")
++const Aromatic=preload("res://game/scripts/city_aromatic_process.gd")
+ const PaidKiln=preload("res://game/scripts/city_paid_kiln.gd")
+ const MaterialTrade=preload("res://game/scripts/city_player_material_trade.gd")
+ const NoticeBoard=preload("res://game/scripts/city_public_notice_board.gd")
+@@ -74,7 +75,7 @@
+ 	if Cobbler.has(id) and (not Cobbler.matches(d) or owner==null or not owner.has_method("tile_placement_enabled") or not owner.tile_placement_enabled()):return out
+ 	var blockers:Array=d.get("operation_blockers",[])
+ 	for recipe in Industry.recipes(id,catalog):
+-		if blockers.is_empty() or Power.accepts(d,recipe,owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled()) or PaidKiln.accepts(d,recipe,owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled()) or (id==Water.FELT_TYPE and str(recipe.id)==Water.FELT_RECIPE and blockers==[Water.FELT_BLOCKER] and owner!=null and owner.has_method("local_water_view")):
++		if blockers.is_empty() or Aromatic.accepts(d,recipe,owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled()) or Power.accepts(d,recipe,owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled()) or PaidKiln.accepts(d,recipe,owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled()) or (id==Water.FELT_TYPE and str(recipe.id)==Water.FELT_RECIPE and blockers==[Water.FELT_BLOCKER] and owner!=null and owner.has_method("local_water_view")):
+ 			out.append(str(recipe.id))
+ 	return out
+ 
+--- a/world_generation/game/scripts/independent_session.gd
++++ b/world_generation/game/scripts/independent_session.gd
+@@ -86,6 +86,7 @@
+ const TECHS=["stone_tools","wood.basic","wood.drying","stone.cut","stone.aggregate","fiber.prepare","fiber.rope","food.hearth"]
+ const Tiles=preload("res://game/scripts/construction_tiles.gd")
+ const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
++const Aromatic=preload("res://game/scripts/city_aromatic_process.gd")
+ const Research=preload("res://game/scripts/settlement_research.gd")
+ var research
+ const Camp=preload("res://game/scripts/settler_camp.gd")
+@@ -2591,6 +2592,12 @@
+ 					var shell:Dictionary=next_construction.get_instance(str(job.station_instance))
+ 					if not Tailor.has(str(shell.get("definition_id",""))):continue
+ 					if next_construction.research_family(Tailor.ID)!=Tailor.GATE or not next_research.purchased.has(Tailor.GATE) or int(next_research.purchased[Tailor.GATE])>int(shell.created_day) or "research."+Tailor.GATE not in shell.accepted_techs or Tailor.TECH not in next_research.techs() or int(next_research.purchased[Tailor.GATE])*24>int(job.started_at):return {}
++		if next_camp!=null:
++			for feed in Aromatic.FEEDS:
++				for jid in next_stock.validation_job_ids_matching("BUILDJOB-",Aromatic.STATION,"aroma_"+feed):
++					var batch:Dictionary=next_stock.validation_job(jid)
++					var gate_id:String=next_construction.research_family(Aromatic.STATION)
++					if not next_research.purchased.has(gate_id) or int(next_research.purchased[gate_id])*24>int(batch.started_at) or not Aromatic.gate_at(next_research,int(batch.started_at)):return {}
+ 		# Existing pre-activation yard shells may have no jobs at all.
+ 		# Only an actual new yard job must have its original family bought
+ 		# no later than dispatch, even if other workshops share the recipe.
+--- a/world_generation/game/scripts/construction_panel.gd
++++ b/world_generation/game/scripts/construction_panel.gd
+@@ -1803,6 +1803,9 @@
+ 	var reasons:PackedStringArray=[]
+ 	for reason in q.get("reasons",[]):reasons.append(str(reason))
+ 	_recipe_label.text="Inputs: "+_resources(r.inputs,true)+"\nOutputs: "+_resources(r.outputs)+"\nMinimum "+str(r.min_hours)+" h • "+str(r.labor_hours)+" crew-hours"
++	if q.has("process_storage"):
++		_recipe_label.text+="\nProcess inputs • "+_resources(q.process_supplies,true)
++		_recipe_label.text+="\nSealed waste • %d vessels used, %d reserved, %d free"%[q.process_storage.sealed,q.process_storage.held,q.process_storage.free]
+ 	if q.has("power_service"):_recipe_label.text+="\n"+str(q.power_service)
+ 	if q.get("water_service",{}).get("ok",false):_recipe_label.text+="\nLocal non-potable service: %d / %d units before operation"%[q.water_service.available_water,q.water_service.required_water]
+ 	if not bool(q.ready):_recipe_label.text+="\nBlocked: "+"; ".join(reasons)+"\nMissing: "+_resources(q.get("missing",{}))
+--- a/world_generation/game/scripts/recipe_reference_status.gd
++++ b/world_generation/game/scripts/recipe_reference_status.gd
+@@ -1,5 +1,6 @@
+ extends RefCounted
+ const Power=preload("res://game/scripts/city_commissioned_power.gd")
++const Aromatic=preload("res://game/scripts/city_aromatic_process.gd")
+ const PaidKiln=preload("res://game/scripts/city_paid_kiln.gd")
+ ## Read-only wording shared by tap profiles and the full World guide.
+ ## This does not grant tech, stock, station access or authorize job enqueue.
+@@ -10,6 +11,8 @@
+ 	var blockers:Array=d.get("operation_blockers",[])
+ 	if recipe.get("id")=="felt" and recipe.get("workstation")=="BLD-000100" and blockers==["Process water and cloth washing are not yet simulated"] and construction_catalog.has_method("local_water_view"):
+ 		return "Conditional local water service: 2 delivered raw rainwater stock units per accepted job, from a completed nearby catchment. Bronze Age workshop entitlement required; not unlocked by this reference."
++	if Aromatic.accepts(d,recipe,construction_catalog.has_method("tile_placement_enabled") and construction_catalog.tile_placement_enabled()):
++		return "Conditional sealed extraction requires 2 rainwater, 2 dry firewood and 1 clay pot per batch in addition to the plant feed. The workshop holds 12 sealed vessels with no disposal service."
+ 	if PaidKiln.accepts(d,recipe,construction_catalog.has_method("tile_placement_enabled") and construction_catalog.tile_placement_enabled()):return "Conditional paid kiln service: exact finite fuel, feedstock, labor and time in the abstract game ledger; no general heat or other blocked recipe is authorized."
+ 	if Power.accepts(d,recipe,construction_catalog.has_method("tile_placement_enabled") and construction_catalog.tile_placement_enabled()):return "Conditional commissioned power: one exact paid electric sawmill, owned inputs, commissioned solar feeder and full daily named-labor electricity authorization. No guaranteed output or other powered recipe."
+ 	if not blockers.is_empty():return "Operation service blockers: "+", ".join(blockers)
+--- a/world_generation/game/scripts/city_nonbuilding_assets.gd
++++ b/world_generation/game/scripts/city_nonbuilding_assets.gd
+@@ -34,7 +34,7 @@
+ 	var exact:Dictionary=construction.definition(station)
+ 	if not exact.is_empty() and exact.get("role")!="exterior" and Industry.supports_recipe(station,rid):
+ 		var status:=Reference.describe(recipe,construction)
+-		if status.is_empty() or status.begins_with("Conditional local water service:") or status.begins_with("Conditional paid kiln service:") or status.begins_with("Conditional commissioned power:"):return true
++		if status.is_empty() or status.begins_with("Conditional sealed extraction ") or status.begins_with("Conditional local water service:") or status.begins_with("Conditional paid kiln service:") or status.begins_with("Conditional commissioned power:"):return true
+ 	# A verified specialized building can only admit an explicitly allowed
+ 	# canonical recipe. Other models sharing its visual art cannot craft.
+ 	for asset in Industry.IDS+Industry.RecipeVariants.IDS+Industry.Masonry.IDS:
+--- a/world_generation/game/scripts/city_resource_supply_coverage.gd
++++ b/world_generation/game/scripts/city_resource_supply_coverage.gd
+@@ -3,6 +3,7 @@
+ ## a real source mechanism from a reachable source, an owned resource, or a
+ ## currently permitted production job. This module never discovers, credits,
+ ## reserves, grows, spawns, or transports anything.
++const Aromatic=preload("res://game/scripts/city_aromatic_process.gd")
+ const MaterialTrade=preload("res://game/scripts/city_player_material_trade.gd")
+ const Managed=preload("res://game/scripts/managed_livestock.gd")
+ const Playability=preload("res://game/scripts/city_playability.gd")
+@@ -199,7 +200,7 @@
+ 			if not _witness_available.has(id) and inputs[id].any(func(input):return _witness_available.has(input)):
+ 				_witness_available[id]=true;changed=true
+ 		for q in recipes:
+-			if not _witness_executable.has(q.id) or not q.inputs.keys().all(func(input):return _witness_available.has(input)):continue
++			if not _witness_executable.has(q.id) or not Aromatic.ingredients(q).keys().all(func(input):return _witness_available.has(input)):continue
+ 			for output in q.outputs:
+ 				if not _witness_available.has(output):_witness_available[output]=true;changed=true
+ 	_witness_key=key;_witness_rebuilds+=1
+@@ -215,7 +216,7 @@
+ 	if not _ensure_witness(construction,context):
+ 		return {"input_chain_witness":null,"executable":null,"unresolved_input_ids":[],"source_chain_scope":WITNESS_SCOPE}
+ 	var missing:Array=[]
+-	for id in recipe.inputs:
++	for id in Aromatic.ingredients(recipe):
+ 		if not _witness_available.has(id):missing.append(id)
+ 	missing.sort()
+ 	return {"input_chain_witness":missing.is_empty(),"executable":_witness_executable.has(recipe_id),"unresolved_input_ids":missing,"source_chain_scope":WITNESS_SCOPE}
+--- a/world_generation/game/tests/verify_city_playability.gd
++++ b/world_generation/game/tests/verify_city_playability.gd
+@@ -1,6 +1,12 @@
+ extends SceneTree
+ ## Build-time compiler and regression: all real V2 identities and effects.
+ ## Output stays in test fixtures, not an extra runtime authority or asset pack.
++func compiler_inputs(q:Dictionary)->Array:
++	var ids:Array=q.inputs.keys()
++	if q.id in ["aroma_basil_leaf","aroma_chamomile_flower","aroma_oregano_leaf","aroma_peppermint_leaf","aroma_sage_leaf","aroma_vetiver_root"]:
++		ids.append_array(["rainwater","dry_firewood","clay_pot"])
++	return ids
++
+ const World=preload("res://game/scripts/virtual_world.gd")
+ const Session=preload("res://game/scripts/independent_session.gd")
+ const Profiles=preload("res://game/scripts/asset_profiles.gd")
+@@ -122,7 +128,7 @@
+ 		else:
+ 			recipes[q.id].stations.sort()
+ 			needed[str(q.tech)]=true
+-		for input in q.inputs:
++		for input in compiler_inputs(q):
+ 			ck(resources.has(input),"Known recipe input "+str(input))
+ 		for output in q.outputs:
+ 			ck(resources.has(output),"Known recipe output "+str(output))
+@@ -137,11 +143,11 @@
+ 			if not available.has(id) and inputs[id].any(func(input):return available.has(input)):
+ 				available[id]=true;changed=true
+ 		for q in catalog.list_recipes():
+-			if recipes[q.id].status!="playable" or not q.inputs.keys().all(func(input):return available.has(input)):continue
++			if recipes[q.id].status!="playable" or not compiler_inputs(q).all(func(input):return available.has(input)):continue
+ 			for output in q.outputs:
+ 				if not available.has(output):available[output]=true;changed=true
+ 	for id in resources:resources[id]["source_chain_witness"]=available.has(id)
+-	for q in catalog.list_recipes():recipes[q.id]["input_chain_witness"]=q.inputs.keys().all(func(input):return available.has(input))
++	for q in catalog.list_recipes():recipes[q.id]["input_chain_witness"]=compiler_inputs(q).all(func(input):return available.has(input))
+ 	# Independent compiler fixed point remains unchanged. Compare every
+ 	# runtime resource and every recipe against it (including references).
+ 	var gap_resource:=""
+@@ -155,12 +161,17 @@
+ 			resource_gaps+=1
+ 	for q in catalog.list_recipes():
+ 		var result:=supply.recipe_source_chain(q.id,owner,source_context)
+-		var expected_missing:Array=q.inputs.keys().filter(func(input):return not available.has(input));expected_missing.sort()
++		var expected_missing:Array=compiler_inputs(q).filter(func(input):return not available.has(input));expected_missing.sort()
+ 		ck(result.input_chain_witness==recipes[q.id].input_chain_witness and result.executable==(recipes[q.id].status=="playable") and result.unresolved_input_ids==expected_missing,"Runtime recipe and exact unresolved IDs match compiler "+q.id)
+ 		if result.executable and not result.input_chain_witness:
+ 			if gap_recipe.is_empty():gap_recipe=q.id
+ 			recipe_gaps+=1
+-	ck(resources.size()==2583 and recipes.size()==855 and resource_gaps==209 and recipe_gaps==240 and available.size()==673,"Exact supplier-input gaps after finite sources, hazel pruning and researched terminal purchases (not ordinary construction gaps)")
++	var extracted:Array=recipes.keys().filter(func(rid):return "BLD-000117" in recipes[rid].stations)
++	extracted.sort()
++	ck(extracted==["aroma_basil_leaf","aroma_chamomile_flower","aroma_oregano_leaf","aroma_peppermint_leaf","aroma_sage_leaf","aroma_vetiver_root"],"Only the six witnessed extractions")
++	for id in extracted:
++		ck(recipes[id].input_chain_witness and recipes[id].stations==["BLD-000117"],"Sealed batch supplier witness "+id)
++	ck(resources.size()==2583 and recipes.size()==855 and resource_gaps==209 and recipe_gaps==240 and available.size()==679,"Exact supplier-input gaps after finite sources, hazel pruning and researched terminal purchases (not ordinary construction gaps)")
+ 	ck(resources["spring_water"].status=="playable" and resources["spring_water"].source_kinds==["nearby"],"Exact earned local spring water route with no invented producer or import")
+ 	ck(resources["halite"].status=="playable" and resources["halite"].source_kinds==["nearby"],"Exact finite coastal halite route with no invented producer or import")
+ 	for id in ["chert","flint","boar_bone","boar_fat","boar_hide","boar_meat"]:
+@@ -288,7 +299,7 @@
+ 		research[id]={"status":n.playability,"playable_buildings":build_count,"reference_buildings":n.buildings.size()-build_count,"playable_recipes":recipe_count,"reference_recipes":n.recipes.size()-recipe_count,"reason":n.playability_reason}
+ 	for id in catalog.technology_ids():
+ 		techs[id]={"status":"playable" if needed.has(id) or id in Session.TECHS else "reference_only"}
+-	ck(_counts(research)=={"playable":92,"reference_only":5} and _counts(techs)=={"playable":33,"reference_only":9},"Two direct material methods and two direct seed allocation methods; no invented grants")
++	ck(_counts(research)=={"playable":92,"reference_only":5} and _counts(techs)=={"playable":34,"reference_only":8},"Two direct material methods and two direct seed allocation methods; no invented grants")
+ 	for id in ["material_precision_prefab","material_modular_fabrication","agriculture_seed_selection","agriculture_seed_precision"]:
+ 		var method:Dictionary=research[id]
+ 		ck(method.status=="playable" and method.playable_buildings==0 and method.reference_buildings==0 and method.playable_recipes==0 and method.reference_recipes==0 and session.research.nodes[id].grants.is_empty() and id in Classifier.DIRECT_METHODS,"Direct paid research method only, not fabricated building or recipe unlock "+id)
