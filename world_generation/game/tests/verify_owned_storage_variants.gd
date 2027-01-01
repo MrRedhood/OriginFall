@@ -27,8 +27,9 @@ func run()->void:
    unique[rid]=true
  for rid in unique:
   check(supply.describe(rid,s.construction,s.production,scope).source_chain_witness,"Existing genuine acquisition chain "+rid)
- for other in ["PBL-000079","PBL-000061","BLD-000641","BLD-000782","BLD-001441","BLD-001827","BLD-006586"]:
-  check(not Shops.aux_has(other) and Classifier.building(s.construction.definition(other),s.catalog,s.construction).status==Classifier.REFERENCE,"No unsupported retail, refrigeration, freight, river, salt or energy claim "+other)
+ for other in ["PBL-000079","PBL-000061","BLD-000641","BLD-000782","BLD-001827","BLD-006586"]:
+  check(not Shops.aux_has(other) and Classifier.building(s.construction.definition(other),s.catalog,s.construction).status==Classifier.REFERENCE,"No unsupported retail, refrigeration, freight, salt or energy claim "+other)
+ check(not Shops.aux_has("BLD-001441") and Trade.supports("BLD-001441") and Classifier.building(s.construction.definition("BLD-001441"),s.catalog,s.construction).effects==["finite_player_material_trade"],"New dry-shore merchant has exact paid trade role, not custody or cargo")
  var camp:Array=w.from_global_meters(750000,750000)
  if not need(s.found_camp(camp[0],camp[1]) and seed_bill("BLD-000001",24,"storage-homes") and s.production.credit_external("hazelnut",34000,"fixture:stores:food") and s.production.credit_external("spring_water",34000,"fixture:stores:water"),"Actual original founders and explicit finite input fixture"):quit(1);return
  var container:=Control.new();root.add_child(container);container.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

@@ -82,18 +82,35 @@ func run()->void:
 	# bindings remain unmodified. Two additions use the already operational stonecutting workshop.
 	var previous=Catalog.new("res://tests/fixtures/production_catalog_846.json")
 	check(previous.valid and previous.digest=="cf518d858c1c9e9db8b9b68b457764abeeb20459709853a35b94a45f1175abc1","exact immutable prior 846-recipe catalog")
-	var matched:=0;var baseline_matched:=0;var unchanged:=true
+	# Preserve the exact 855 release independently of later additions.
+	var civilian=Catalog.new("res://tests/fixtures/production_catalog_855.json")
+	check(civilian.valid and civilian.digest=="b3894b159ebed372bee43085cc2d2f6202345199c6b165acd5a76c127794dc0f" and civilian.list_recipes().size()==855 and catalog.accepts_save_digest(civilian.digest),"Exact immutable 855 predecessor and live compatibility")
+	# Derive the current expected index directly from canonical raw rows,
+	# not from the catalog's list_recipes() implementation under test.
+	var raw:Variant=JSON.parse_string(FileAccess.get_file_as_string("res://data/production_catalog.json"))
+	var by_station:Dictionary={}
+	if raw is Dictionary and raw.get("recipes") is Array:
+		for recipe in raw.recipes:
+			var station:String=str(recipe.get("workstation",""))
+			if not by_station.has(station):by_station[station]=[]
+			by_station[station].append(recipe)
+	var matched:=0;var expected_live:=0;var baseline_matched:=0;var civilian_matched:=0;var unchanged:=true;var exact_live:=true
 	var added_stations:Array[String]=[]
 	for d in c.definitions():
 		var old_rows:Array[Dictionary]=previous.list_recipes("",d.id)
+		var civilian_rows:Array[Dictionary]=civilian.list_recipes("",d.id)
 		var new_rows:Array[Dictionary]=p.list_recipes("",d.id)
+		var expected:Array=by_station.get(d.id,[])
 		var retained:Array[Dictionary]=[]
-		for row in new_rows:
+		for row in civilian_rows:
 			if row.id in ["stonework_pumice_aggregate","stonework_pozzolanic_concrete","civilian_kiln_potash_flux","civilian_kiln_small_glass_pane"]:added_stations.append(str(d.id))
 			else:retained.append(row)
-		baseline_matched+=old_rows.size();matched+=new_rows.size()
+			unchanged=unchanged and catalog.recipe(row.id)==row and catalog.save_recipe_allowed(civilian.digest,row.id)
+		baseline_matched+=old_rows.size();civilian_matched+=civilian_rows.size();matched+=new_rows.size();expected_live+=expected.size()
 		unchanged=unchanged and retained==old_rows
-	check(baseline_matched==694 and matched==698 and unchanged and added_stations==["BLD-000040","BLD-000040","BLD-000195","BLD-000195"],"all 694 exact prior BLD/PBL recipe bindings and four intended concrete/glass-chain additions "+str(matched))
+		exact_live=exact_live and new_rows==expected
+	check(baseline_matched==694 and civilian_matched==698 and unchanged and added_stations==["BLD-000040","BLD-000040","BLD-000195","BLD-000195"],"All 694 exact 846 bindings and four original concrete/glass additions unchanged in immutable 855 and live successor")
+	check(exact_live and matched==expected_live and matched>=civilian_matched,"Every live canonical BLD/PBL recipe is indexed exactly once at the correct original station: "+str(matched))
 	check(p.inventory_snapshot().is_empty(),"no starting stock grant")
 	f.submerged=true
 	check(c.assess("BLD-000001",0,0,0).result=="prohibited","water footprint forbidden")

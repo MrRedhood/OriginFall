@@ -35,7 +35,7 @@ func run()->void:
 	var p:=profiles.inspect(Census.VISUAL)
 	ck(p.get("related_blueprint_id","")==Census.ID and p.construction_reference_only and p.gameplay_connection.kind=="reference","Original exact visual remains reference-only; metadata points to distinct admitted plan")
 	ck(profiles.definition(Census.VISUAL)==static_profile and p.construction_requirements.site_width_m==10 and p.construction_requirements.site_depth_m==8,"Unchanged original profile and historical estimate")
-	ck(profiles.related_blueprint_id("BLD-000891",s.construction).is_empty(),"No inferred relation for unrelated knowledge archive")
+	ck(profiles.related_blueprint_id("BLD-000891",s.construction).is_empty() and profiles.inspect("BLD-000891").gameplay_connection.kind=="build","Activated knowledge archive owns a direct blueprint, not an inferred related plan")
 	ck(ProfileText.profile_text(p).contains("Related paid blueprint") and ProfileText.profile_text(p).contains("reference estimate — no placement"),"Truthful profile text displays both historical reference and separate alias")
 	if not ck(guide.open_asset_reference(Census.VISUAL) and guide.selected_id==Census.VISUAL and guide._asset_build_button.visible and guide._asset_build_button.text=="Review related blueprint" and guide.detail.text.contains(Census.ID),"Actual guide has exact related review affordance"):quit(1);return
 	await process_frame
@@ -60,7 +60,8 @@ func run()->void:
 	ck(requests==[Census.ID] and desk.visible and desk._current_def==Census.ID and desk._place.disabled,"Review opens exact larger alias even while research/era locked; no placement")
 	ck(JSON.stringify([s.construction.snapshot(),s.production.snapshot(),s.research.snapshot()],"",true,true)==before,"Navigation changes no owner/stock/research state")
 	desk.hide()
-	ck(guide.open_asset_reference("BLD-000891") and not guide._asset_build_button.visible,"Another reference has no related build action")
+	ck(guide.open_asset_reference("BLD-000891") and guide._asset_build_button.visible and guide._asset_build_button.text=="Review blueprint","Actually activated knowledge archive now opens its own paid review")
+	ck(profiles.inspect("BLD-003971").gameplay_connection.kind=="reference" and guide.open_asset_reference("BLD-003971") and not guide._asset_build_button.visible,"Exact unrelated still-reference design has no build action")
 	guide._asset_build_button.pressed.emit()
 	ck(requests==[Census.ID],"Hidden unrelated reference cannot emit build request")
 	ck(guide.open_asset_reference(Census.VISUAL),"Return to original visual")
