@@ -2857,6 +2857,54 @@
           "roster_revision": 7
         }
       ]
+    },
+    {
+      "repository_path": "assets/runtime/flora/Botanical_Herbs_Flora_006.glb",
+      "derivative_path": "assets/runtime/v1/flora/Botanical_Herbs_Flora_006.glb",
+      "source_sha256": "243a2ed9dbc5ea29feb5ab55ae76d7eb38f051c49d8a2f0bf71d6f5eeee5a8e3",
+      "derivative_sha256": "4a5d467c03d1bd9424d8efd4d71e5c572283cd8eb757990c02e6a8ec9fe7839c",
+      "bytes": 2423676,
+      "source_bytes": 2409984,
+      "models": [
+        {
+          "id": "PLT-000055",
+          "node": "PLT-000055_R2_mobile_v1",
+          "triangles": 199,
+          "budget": 200,
+          "mobile_canopy": true
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/flora/Forest_Coastal_Ornamental_Flora_019.glb",
+      "derivative_path": "assets/runtime/v1/flora/Forest_Coastal_Ornamental_Flora_019.glb",
+      "source_sha256": "1f52afd7f610e22281ef8f9b785922db7b2f20c8ed7f3b34748292c7b04e7539",
+      "derivative_sha256": "19e091f1783c8f5bd75ff8d61725dedc6bd69ab843e1e06a13201d0f781e7527",
+      "bytes": 2786968,
+      "source_bytes": 2751812,
+      "models": [
+        {
+          "id": "PLT-000195",
+          "node": "PLT-000195_R2_mobile_v1",
+          "triangles": 181,
+          "budget": 200,
+          "mobile_canopy": true
+        },
+        {
+          "id": "PLT-000196",
+          "node": "PLT-000196_R2_mobile_v1",
+          "triangles": 167,
+          "budget": 200,
+          "mobile_canopy": true
+        },
+        {
+          "id": "PLT-000199",
+          "node": "PLT-000199_R2_mobile_v1",
+          "triangles": 176,
+          "budget": 200,
+          "mobile_canopy": true
+        }
+      ]
     }
   ]
 }

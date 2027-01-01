@@ -19,6 +19,8 @@ func actual_mesh(root_node:Node,id:String,tier:String)->Mesh:
 func _initialize()->void:call_deferred("run")
 func run()->void:
 	var policy=Policy.new()
+	var compact:bool=ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1"
+	expect(policy.mobile_far.size()==(4 if compact else 0),"Only compact V1 admits versioned canopy")
 	var data:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://data/vegetation_motion_bindings.json"))
 	expect(data.size()==293 and policy.low_far.size()==100 and policy.high_near.size()==253,"Exact original policy catalog")
 	expect(Policy.ring_tier("low",Vector2i(2,-1),Vector2i.ZERO)=="R2" and Policy.ring_tier("low",Vector2i(1,1),Vector2i.ZERO)=="R1","Far ring only")
@@ -43,15 +45,20 @@ func run()->void:
 			var r1:=actual_mesh(model,id,"R1")
 			var r0:=actual_mesh(model,id,"R0")
 			var r2:=actual_mesh(model,id,"R2")
+			var approved_r2:=model.find_child(policy.mesh_name(id,"R2"),true,false) as MeshInstance3D
 			expect(r1!=null and r0!=null and r2!=null,"Actual three authored tiers "+id)
 			if r1==null or r0==null or r2==null:continue
 			var base_count:=tri_count(r1)
+			if policy.mobile_far.has(id):
+				expect(approved_r2!=null and approved_r2.mesh!=r2 and policy.validate_mobile_mesh(id,file,approved_r2.mesh),"Exact imported versioned role "+id)
 			if tri_count(r2)<=6:
 				billboard_count+=1
-				expect(not policy.allowed(id,"R2"),"Exclude planar/baked far tier "+id)
+				expect(not policy.allowed(id,"R2") or (approved_r2!=null and approved_r2.mesh!=r2 and policy.validate_mobile_mesh(id,file,approved_r2.mesh)),"Exclude planar/baked far tier "+id)
 			for tier in ["R0","R2"]:
 				if not policy.allowed(id,tier):continue
-				var m:Mesh=r0 if tier=="R0" else r2
+				if tier=="R2" and approved_r2==null:
+					expect(false,"Admitted actual far mesh missing "+id);continue
+				var m:Mesh=r0 if tier=="R0" else approved_r2.mesh
 				var tri:=tri_count(m)
 				expect(m.get_surface_count()==r1.get_surface_count(),"Actual surface count "+id+tier)
 				for s in range(m.get_surface_count()):

@@ -38,3 +38,109 @@ Godot's headless dummy renderer does not return actual nonzero transform/custom 
 - Existing quality, flora, phenology, occupied vegetation, living projection, site clearance, living preview and read-boundary regressions pass.
 
 Matched Blender QA comparison uses actual imported R0/R1/R2 Ironroot, alder and switchgrass geometry, unchanged original textures. The visibly sparser R2 is used only in the far Performance ring, while Detail adds original denser R0 geometry nearby. These are explanatory art comparisons, not game or physical Android screenshots.
+
+## Compact V1 first versioned Willow canopy admission (2027-01-01)
+
+AG-A08's independently verified canopy-C2 geometry evidence accepted 32 of 39
+proposed static far roles. The first compact admission admitted **only Willow bark
+PLT-000055** of that cohort: 280 original R1 triangles → 199 verified geometric
+R2 triangles (−81, 28.9%). The original six-triangle rejected cutout card,
+all 60 original sibling meshes, every original texture/material, and the
+canonical source pack remain unchanged. At that first admission the other 31 accepted cohort roles
+remained future-only; seven remained blocked. The historical proposal's
+`future_reference_only` node metadata is preserved exactly in the generated
+binary; explicit checked V1 overlay admission, not that historical metadata,
+determines the current compact runtime selection.
+
+The same 179 compact pack targets remain. Only
+`natural_assets/Botanical_Herbs_Flora_006.glb` acquires its exact separately
+generated V1 derivative: source 2,409,984 B → geometry 2,423,676 B, SHA-256
+`4a5d467c03d1bd9424d8efd4d71e5c572283cd8eb757990c02e6a8ec9fe7839c`.
+The normal production Blender 4.3.2 generation tool reproduces the checked
+AG geometry SHA and preserves the exact GLB binary prefix. Normal V1 embedded
+texture transformation yields 1,274,700 B → 1,288,392 B (+13,692 B), with
+identical extracted images. In separate actual Godot ETC2 imports, all
+three compressed texture files and complete receipts were byte-identical
+(1,048,820 B total; zero class-cap violations). No new texture atlas, pack,
+or RAM cap is introduced. The developer/legacy manifest is exactly unchanged.
+
+Original legacy geometric far allowlist: 95 of 271 primary flora, or 100 of
+293 moving flora/crop roles. That compact admission raised coverage to **96 of 271 primary flora,
+101 of 293 moving flora/crop roles** (313 total natural-support IDs include
+non-moving assets). The previously approved 100 original roles are not
+changed. Compact actual imported aggregate across 101 eligible roles:
+22,200 R1 triangles → 13,566 selected R2 triangles.
+
+The optional versioned sibling is chosen only by an exact validated compact
+geometry overlay. The actual pack metadata index excludes the original
+rejected card, and the runtime verifies the exact expected pack and imported
+triangle count before caching the versioned mesh; a missing or wrong mesh
+falls back to R1. State/identity unchanged: the existing real world decoration
+queue attaches a single mature Willow and switches it back to R1 in place
+without reallocation, preserving picking IDs and instance buffer. Lifecycle
+stages retain R1; no ecology, ownership, save, geography or harvest changes.
+Developer and legacy content policies do not select the new sibling.
+
+Host Godot 4.8 actual imported flora policy: 2,442/2,442 compact checks and
+2,432/2,432 legacy checks, zero changed textures. Actual production geometry
+driver (one approved pack fixture) reproduced the derivative twice through its
+normal generation and verify-only entry points; Godot import geometry gate
+10/10. The new stage-admission and adjacent existing Python tests passed 19/19. Full compact V2 mobile LOD: 1,854/1,854 headless and 1,855/1,855
+actual OpenGL ES 3.2 Mesa llvmpipe checks, including real uploaded Willow
+picking transform; all 34 original base fauna models and 313 natural-support
+IDs retained. These use actual texture-processed imported packs on Linux,
+not a physical Android FPS/RAM/thermal measurement. Fresh complete Android
+CI is still required for any newly committed candidate.
+
+### Second bounded canopy admission: coastal Forest pack
+
+The next compact V1 admission is **one already-staged pack with exactly three
+more checked roles**, not a blanket canopy promotion. All three are the
+same exact AG-A08 generated static siblings and preserve their original,
+previously unapproved authored R2 geometry:
+
+| Exact visual | Original R1 | Original rejected R2 | Admitted R2 |
+|---|---:|---:|---:|
+| PLT-000195 red mangrove | 244 | 184 | 181 |
+| PLT-000196 black mangrove | 224 | 200 | 167 |
+| PLT-000199 sycamore | 236 | 184 | 176 |
+
+704 → 524 triangles (−180, 25.57%) across these three approved far roles.
+Combined with Willow, four of the 32 prepared AG-A08 canopy-C2 candidates
+are admitted; **28 remain future-only and seven blocked**. The first 19
+accepted canopy-C1 alternatives remain unadmitted. The production verifier
+limits an exact canopy derivative to one to three explicitly ordered,
+unique original IDs per source pack, with independent sibling-link,
+binary-prefix, original material/UV/geometry and actual bounds guards.
+
+179 compact pack targets remain. Compared with the Willow-only manifest,
+exactly one target changes:
+`natural_assets/Forest_Coastal_Ornamental_Flora_019.glb`. Original source
+2,751,812 B → generated 2,786,968 B (+35,156 B), SHA-256
+`19e091f1783c8f5bd75ff8d61725dedc6bd69ab843e1e06a13201d0f781e7527`.
+Normal V1 image/geometry staging 1,097,892 B → 1,133,048 B (+35,156 B);
+no additional pack or texture. The two actual original vs derivative
+Godot ETC2 compressed texture files and receipts are byte-identical
+(349,680 B total, zero class-cap violations). Across both Willow and this
+Forest derivative, raw staged GLB increase is +48,848 B, while all five
+existing imported ETC2 files and bytes (1,398,500 B) are unchanged. The
+developer/legacy original asset manifest is exactly unchanged.
+
+Compact verified geometric far coverage is now **99 of 271 primary flora,
+104 of 293 moving flora/crop roles**. Other 313 total natural-support IDs
+include non-moving assets; counts must not be conflated. Compact actual
+imported aggregate across 104 eligible roles:
+22,904 R1 triangles → 14,090 selected R2 triangles.
+Actual V2 natural support fixture 59,977 total R1 triangles → 51,163
+selected compact triangles, not a physical frame-rate estimate.
+
+Normal production Blender 4.3.2 generation + verify-only entry points
+independently reproduced both exact AG derivative hashes
+(5,210,644 B total); actual Godot geometry gate 38/38 checks. Actual compact
+flora policy 2,476/2,476 vs original legacy policy 2,432/2,432 checks.
+Full compact V2 mobile LOD headless 1,896/1,896 and actual OpenGL ES 3.2
+Mesa llvmpipe 1,900/1,900 checks, including each
+actual imported canopy role in the real planet decoration queue, same
+MultiMesh identity and original R1 restoration. See the separate exact
+receipt for all host test outputs and texture hashes. Physical Android
+FPS/RAM/thermal and full exact main CI remain separate acceptance gates.

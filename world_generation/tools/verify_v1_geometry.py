@@ -15,6 +15,7 @@ from pathlib import Path
 from generate_v1_geometry import PLAN, OVERLAY, safe_rel, source_file, verify_result, load_json
 from normalize_v1_building_pivots import INTENTIONAL, model_hash, non_position_hash, center
 from v1_glb_geometry import GLB,digest
+from v1_canopy_geometry import verify_canopies
 from v1_stage_contract import read_core,FAUNA4_IDS,FAUNA4_SOURCE,FAUNA5_IDS,FAUNA5_SOURCE,FAUNA5_PATH,FAUNA6_IDS,FAUNA6_PACKS,FAUNA7_IDS,FAUNA7_PACKS
 
 
@@ -50,7 +51,9 @@ def main():
     manifest=load_json(root/"world_generation/game/data/v1_core_manifest.json")
     _,core=read_core(root/"world_generation")
     expected=set(p["path"] for p in plan["lods"])|set(p["repository_path"] for p in plan["buildings"])
-    require(expected=={path for path,p in core.items() if p["kind"] in ("animal","vehicle","building")},"V1 geometry plan differs from active roster")
+    canopy_paths={r["path"] for r in plan["lods"] if r.get("mobile_canopy") is True}
+    require(all(path in core and core[path]["kind"]=="natural_support" for path in canopy_paths),"Canopy derivative outside exact natural support")
+    require(expected=={path for path,p in core.items() if p["kind"] in ("animal","vehicle","building")}|canopy_paths,"V1 geometry plan differs from active roster")
     source_checks=0
     lod_stats=[]
     shared_extension_geometry={}
@@ -82,6 +85,26 @@ def main():
             rel=safe_rel(path,("assets","runtime"))
             source=source_file(root,rel)
             require(digest(source)==row["sha256"],f"Canonical LOD input changed {rel}")
+            if path in canopy_paths:
+                require(1<=len(row["ids"])<=3 and row["ids"]==sorted(set(row["ids"])) and set(row["ids"])<=set(core[path]["ids"]) and row["budget"]==200 and rel.parts[:3]==("assets","runtime","flora"),"Unexpected compact canopy cohort")
+                derivative=packs[path]
+                require(len(derivative["models"])==len(row["ids"]) and all(r.get("mobile_canopy") is True for r in derivative["models"]),"Missing explicit canopy admission")
+                dst=geo/derivative["derivative_path"]
+                original=GLB(source)
+                final=GLB(dst)
+                proofs=verify_canopies(original,final,row["ids"],row["budget"])
+                require(derivative["models"]==[{"id":r["id"],"node":r["node"],"triangles":r["triangles"],"budget":r["budget"],"mobile_canopy":True} for r in proofs],"Exact canopy role count mismatch")
+                source_bytes+=source.stat().st_size;final_bytes+=dst.stat().st_size
+                source_checks+=len(proofs)
+                target=mesh_project/"assets"/rel.name
+                require(not target.exists(),"Duplicate canopy staged name")
+                shutil.copyfile(dst,target)
+                case["packs"].append({"path":"res://assets/"+rel.name,"models":proofs})
+                staged[path]=dst
+                for proof in proofs:
+                    id=proof["id"]
+                    lod_stats.append({"id":id,"source_R2":original.triangles(original.mesh_node_id(id+"_R2")),"source_R1":proof["source_R1"],"final_R2":proof["triangles"],"mobile_canopy":True,"skinned":False})
+                continue
             extras2=set(row.get("v2_extra_ids",[]));extras3=set(row.get("v3_extra_ids",[]));extras4=set(row.get("v4_extra_ids",[]));extras5=set(row.get("v5_extra_ids",[]));extras6=set(row.get("v6_extra_ids",[]));extras7=set(row.get("v7_extra_ids",[]));extras=extras2|extras3|extras4|extras5|extras6|extras7
             base=set(core[path]["ids"]) if core[path].get("roster_revision",0) not in (4,5,6,7) else set()
             require(not extras & base and not extras2 & extras3 and extras2<=revision2_expected and extras3<=revision3_expected and extras4<=FAUNA4_IDS and extras5<=FAUNA5_IDS and extras6<=FAUNA6_IDS and extras7<=FAUNA7_IDS and set(row["ids"])==base|extras,f"LOD roster ID mismatch {rel}")

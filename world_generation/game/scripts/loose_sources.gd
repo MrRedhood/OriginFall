@@ -22,6 +22,7 @@ const LEGACY_SCHEMA:=1
 const REED_CHOICES=["common_reed_fiber","common_reed_culm","common_reed"]
 const CALDERA_CHOICES=["andesite","pumice","rhyolite","scoria","tuff"]
 const CALDERA_DAILY_LIMIT:=3
+const EXACT_SOURCE_WORKER_MAX:=6
 const API_VERSION:=1
 const CELL_M:=32.0
 const REACH_M:=160.0
@@ -39,6 +40,9 @@ var pending:bool=false
 var cursor:int=0
 var valid:=false
 var _wild_seed_occupation_guard:Callable
+# Derived current-day per-worker exact source receipt guard; never a second stock authority.
+var _named_source_day:=-1
+var _named_source_workers:Dictionary={}
 func _init(source_ecology,stock_backend)->void:
 	ecology=source_ecology;production=stock_backend
 	if ecology==null or production==null:return
@@ -311,6 +315,35 @@ func _new_allowed(d:Dictionary)->bool:
 	var plant:Dictionary=ecology.plants.view(d.plant_id) if ecology.plants!=null else {}
 	return not plant.is_empty() and plant.stage=="mature"
 
+## Exact selected area cell, not an adjacent, duplicate or invented source.
+## The planar area grid and historical loose-source grid have different origins:
+## resolve the at-most-nine nearby centers, then verify actual membership.
+func exact_area_source(resource:String,lat:float,lon:float)->Dictionary:
+	if resource not in [SpringSeep.RESOURCE,HaliteCoast.RESOURCE] or not WildSeedSites.enabled(world) or not world.valid_location(lat,lon):return {}
+	var point:Array=world.global_meters(lat,lon)
+	var cell:=Vector2i(floori(float(point[0])/CELL_M),floori(float(point[1])/CELL_M))
+	var ij:=_site_indices(lat,lon)
+	var best:Dictionary={}
+	var nearest:=INF
+	for z in range(-1,2):
+		for x in range(-1,2):
+			var row:int=ij[0]+z
+			var col:int=ij[1]+x
+			var p:=_site_point(row,col)
+			if p.is_empty() or not world.valid_location(p[0],p[1]):continue
+			var meters:Array=world.global_meters(p[0],p[1])
+			if Vector2i(floori(float(meters[0])/CELL_M),floori(float(meters[1])/CELL_M))!=cell:continue
+			# Cheap actual terrain candidate rejection before resolving the
+			# full original-source precedence chain.
+			var base:Dictionary=world.sample_base(p[0],p[1],180)
+			var proposed:=SpringSeep.candidate(world,row,col,p[0],p[1],base) if resource==SpringSeep.RESOURCE else HaliteCoast.candidate(world,row,col,p[0],p[1],base)
+			if proposed.is_empty():continue
+			var actual:=_site_definition(row,col)
+			if actual!=proposed:continue
+			var distance:float=world.distance_m(lat,lon,float(actual.lat),float(actual.lon))
+			if is_finite(distance) and (distance<nearest or (distance==nearest and str(actual.id)<str(best.get("id","")))):best=actual;nearest=distance
+	return best
+
 func discover(lat:float,lon:float,era:String,permitted:bool=false)->Array[Dictionary]:
 	var out:Array[Dictionary]=[]
 	if not permitted or not _boundary() or not _pos_ok(lat,lon):return out
@@ -416,13 +449,18 @@ func gather(cmd:Dictionary,lat:float,lon:float,era:String,permitted:bool=false,c
 	if not permitted:return _fail("Gathering access required")
 	if cmd.get("api")!=API_VERSION or cmd.get("action")!="gather_loose" or not cmd.get("request_id") is String or not _request_ok(cmd.request_id) or not cmd.get("source_id") is String or not _whole(cmd.get("quantity"),1,1000000):return _fail("Invalid loose-gather command")
 	var request_id:String=cmd.request_id;var id:String=cmd.source_id;var qty:=int(cmd.quantity)
+	var worker:Variant=cmd.get("worker_id","")
+	if cmd.has("worker_id") and (not crew or clock<=0 or not worker is String or not _request_ok(worker) or qty>EXACT_SOURCE_WORKER_MAX):return _fail("Invalid named exact-source shift")
 	if receipts.has(request_id):
 		var prior:Dictionary=receipts[request_id]
-		if prior.source_id!=id or prior.units!=qty:return _fail("Conflicting replay request")
+		if prior.source_id!=id or prior.units!=qty or prior.get("worker_id","")!=worker:return _fail("Conflicting replay request")
 		var replay:=prior.duplicate(true);replay.ok=true;replay.replayed=true;return replay
 	if receipts.size()>=MAX_RECEIPTS:return _fail("Receipt cap reached")
 	var q:=quote(id,lat,lon,era,true,crew)
 	if not q.ready:return _fail(q.reason)
+	if cmd.has("worker_id"):
+		if not SpringSeep.is_spring(q) and not HaliteCoast.is_crust(q):return _fail("Named exact-source shift requires a spring or salt crust")
+		if _named_source_day==clock and _named_source_workers.has(worker):return _fail("This named worker has already collected a source today")
 	if qty>q.available:return _fail("Insufficient finite source or destination capacity")
 	if q.kind=="wild_seed" and qty!=q.stock:return _fail("A wilderness seed cache must be collected once as a whole")
 	var receipt_id:=_receipt_id(request_id)
@@ -445,6 +483,9 @@ func gather(cmd:Dictionary,lat:float,lon:float,era:String,permitted:bool=false,c
 		row.daily_taken=(int(row.get("daily_taken",0)) if int(row.last_day)==clock else 0)+qty
 		row.last_day=clock
 	var rec:Dictionary={"request_id":request_id,"receipt_id":receipt_id,"source_id":id,"pool_id":pool_id,"resource_id":q.resource_id,"units":qty,"day":clock,"production_hour":int(production.clock)}
+	if cmd.has("worker_id"):
+		if _named_source_day!=clock:_named_source_day=clock;_named_source_workers.clear()
+		_named_source_workers[worker]=true;rec["worker_id"]=worker
 	receipts[request_id]=rec
 	var result:=rec.duplicate(true);result.ok=true;result.replayed=false
 	return result
@@ -520,7 +561,7 @@ func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)-
 	if not valid or (s.get("schema")!=SCHEMA and s.get("schema")!=BAMBOO_SCHEMA and s.get("schema")!=REED_POOL_SCHEMA and s.get("schema")!=LEGACY_SCHEMA and s.get("schema")!=WILD_SEED_SCHEMA and s.get("schema")!=BOTANICAL_SCHEMA) or s.get("api")!=API_VERSION or s.get("world_seed")!=str(world.world_seed) or not s.get("sites") is Dictionary or not s.get("receipts") is Dictionary or not stock_save.get("external") is Dictionary or not life_save.get("plant_locations") is Dictionary:return false
 	var life_day:int=int(life_save.get("tick",-1))/int(ecology.DAY_TICKS)
 	if not _whole(s.get("clock"),0,life_day) or typeof(s.get("pending"))!=TYPE_BOOL or s.sites.size()>MAX_SITES or s.receipts.size()>MAX_RECEIPTS:return false
-	var renewable:Array[String]=[];var totals:Dictionary={};var seen:Dictionary={};var consumed_by_day:Dictionary={};var has_clipping:=false
+	var renewable:Array[String]=[];var totals:Dictionary={};var seen:Dictionary={};var consumed_by_day:Dictionary={};var has_clipping:=false;var named_workers:Dictionary={}
 	for id in s.sites:
 		if not id is String or _pool_id(id)!=id:return false
 		var row=s.sites[id];var expected:=_definition(id,life_save.plant_locations)
@@ -564,6 +605,11 @@ func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)-
 		if d.resource_id==BallClayMargin.RESOURCE and d.evidence.contains(BallClayMargin.POLICY) and not WildSeedSites.accessible(world,float(d.lat),float(d.lon),int(r.day)):return false
 		if SpringSeep.is_spring(d) and not SpringSeep.water_open(world,d,int(r.day)):return false
 		if HaliteCoast.is_crust(d) and not HaliteCoast.accessible(world,float(d.lat),float(d.lon),int(r.day)):return false
+		if r.has("worker_id"):
+			if not r.worker_id is String or not _request_ok(r.worker_id) or int(r.units)>EXACT_SOURCE_WORKER_MAX or not (SpringSeep.is_spring(d) or HaliteCoast.is_crust(d)):return false
+			var worker_day:="%d:%s"%[int(r.day),r.worker_id]
+			if named_workers.has(worker_day):return false
+			named_workers[worker_day]=true
 		if not stock_save.external.has(r.receipt_id) or seen.has(r.receipt_id):return false
 		var ext:Dictionary=stock_save.external[r.receipt_id]
 		if ext.get("resource")!=r.resource_id or ext.get("quantity")!=r.units or ext.get("hour")!=r.production_hour:return false
@@ -609,4 +655,7 @@ func restore(s:Dictionary)->bool:
 		receipts[id].pool_id=_pool_id(receipts[id].source_id)
 		for k in ["units","day","production_hour"]:receipts[id][k]=int(receipts[id][k])
 	renewable_ids.sort();clock=int(s.clock);pending=bool(s.pending);cursor=int(s.cursor)
+	_named_source_day=clock;_named_source_workers.clear()
+	for r in receipts.values():
+		if int(r.day)==clock and r.has("worker_id"):_named_source_workers[r.worker_id]=true
 	return true

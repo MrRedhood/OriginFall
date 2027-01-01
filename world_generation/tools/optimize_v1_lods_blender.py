@@ -20,6 +20,7 @@ import bmesh
 from mathutils.kdtree import KDTree
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from v1_glb_geometry import GLB, digest
+from v1_canopy_geometry import verify_canopies
 
 
 def arguments():
@@ -297,6 +298,31 @@ def prepare_one(glb, asset_id, budget):
     return {"id": asset_id, "node": target_name, "status": "generated" if existing is None else "reduced_existing", "source_node": glb.doc["nodes"][source_id]["name"], "source_quality": source_quality, "quality": q, "source_bounds": before_bounds, "bounds": after_bounds, "extent_ratios": extents, "source_skin": skin_id, "clips": [a.get("name","") for a in glb.doc.get("animations", [])], "unweighted_donor_repaired": repaired, "skipped_degenerate": degenerate, "welded_source_faces": welded_faces, "attempts": attempts}
 
 
+def prepare_canopy(glb, original, asset_id, budget, prior_ids):
+    """Reproduce the exact already verified AG static canopy sibling."""
+    source_id = glb.mesh_node_id(asset_id + "_R1")
+    target_name = asset_id + "_R2_mobile_v1"
+    if source_id is None or glb.mesh_node_id(target_name) is not None:
+        raise ValueError("Expected original canopy source with no future sibling")
+    if glb.doc.get("skins") or glb.doc.get("animations") or "skin" in glb.doc["nodes"][source_id]:
+        raise ValueError("Never invent canopy skin")
+    clean_scene()
+    obj, prim_data, joints, uv, donor_kd, donor_w, has_color = source_mesh(glb,source_id)
+    if joints:
+        raise ValueError("Static canopy cannot acquire a rig")
+    reduced, _, _ = simplify(obj,min(budget,int(glb.triangles(source_id)*.75)))
+    prims,repaired,_ = mesh_primitives(glb,reduced,prim_data,joints,uv,donor_kd,donor_w,has_color)
+    bpy.data.meshes.remove(reduced)
+    if repaired:
+        raise ValueError("Unexpected static canopy skin repair")
+    dest = glb.append_lod_node(source_id,target_name,prims)
+    extras = dict(glb.doc["nodes"][source_id].get("extras", {}))
+    extras.update(lod="R2_mobile_v1",source_node=asset_id+"_R1",future_reference_only=True,static_far_only=True)
+    glb.doc["nodes"][dest]["extras"]=extras
+    proof = verify_canopies(original,glb,prior_ids+[asset_id],budget)[-1]
+    return {**proof,"status":"generated","quality":glb.quality(dest)}
+
+
 def main():
     args = arguments()
     if tuple(bpy.app.version)[:3] != (4,3,2):
@@ -316,6 +342,11 @@ def main():
             raise ValueError("Canonical source hash mismatch: "+str(rel))
         report = {"path": str(rel), "source_sha256": digest(source), "source_bytes": source.stat().st_size, "models": []}
         glb = GLB(source)
+        canopy = row.get("mobile_canopy",False)
+        if canopy:
+            if canopy is not True or rel.parts[:3] != ("assets","runtime","flora") or not 1<=len(row["ids"])<=3 or row["ids"]!=sorted(set(row["ids"])) or not all(i.startswith("PLT-") for i in row["ids"]) or int(row["budget"])!=200:
+                raise ValueError("Unexpected compact canopy plan")
+            original = GLB(source)
         changed = False
         for asset_id in sorted(row["ids"]):
             # Per-model mutation is transactional inside a pack: never persist
@@ -323,7 +354,7 @@ def main():
             original_doc = copy.deepcopy(glb.doc)
             original_len = len(glb.bin)
             try:
-                model = prepare_one(glb, asset_id, int(row["budget"]))
+                model = prepare_canopy(glb, original, asset_id, int(row["budget"]), [r["id"] for r in report["models"] if r["status"]!="failed"]) if canopy else prepare_one(glb, asset_id, int(row["budget"]))
                 report["models"].append(model)
                 changed |= model["status"] != "existing_verified"
             except Exception as exc:

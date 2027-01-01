@@ -583,6 +583,7 @@ def main():
             files.update({p:root/p for p in geometry_evidence_paths(project)})
             for p in ("world_generation/tools/generate_v1_geometry.py",
                       "world_generation/tools/v1_glb_geometry.py",
+                      "world_generation/tools/v1_canopy_geometry.py",
                       "world_generation/tools/optimize_v1_lods_blender.py",
                       "world_generation/tools/normalize_v1_building_pivots.py",
                       "assets/authoring/citizens/v1_lowpoly/build.py"):

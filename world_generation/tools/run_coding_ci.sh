@@ -84,6 +84,8 @@ run city-wheat-residue-session 360 'CITY_WHEAT_RESIDUE_SESSION_QA' --script res:
 run limestone-margin 360 'LIMESTONE_MARGIN_QA' --script res://game/tests/verify_limestone_margin_stock.gd
 run spring-seep 180 'SPRING_SEEP_QA' --script res://game/tests/verify_spring_seep_stock.gd
 run halite-coast 180 'HALITE_COAST_QA' --script res://game/tests/verify_halite_coast_stock.gd
+run exact-source-workers 180 'EXACT_SOURCE_AREA_QA' --script res://game/tests/verify_exact_source_area_workers.gd
+run spring-salt-recipes 120 'SPRING_SALT_RECIPE_QA' --script res://game/tests/verify_spring_salt_recipe_consumption.gd
 run limestone-downstream 360 'LIMESTONE_DOWNSTREAM_QA' --script res://game/tests/verify_limestone_downstream.gd
 run paid-roof-tile 360 'VILLAGE_KILN_ROOF_QA' --script res://game/tests/verify_village_kiln_roof_tile.gd
 run paid-kiln-sites 360 'PAID_KILN_SITES_QA' --script res://game/tests/verify_paid_kiln_sites.gd

@@ -18,6 +18,7 @@ const Glass=preload("res://game/scripts/city_glass_workshop.gd")
 const WoodTool=preload("res://game/scripts/city_wood_tool_workshop.gd")
 const WoodTub=preload("res://game/scripts/city_wood_tub_workshop.gd")
 const Cobbler=preload("res://game/scripts/city_cobbler_workshop.gd")
+const Tailor=preload("res://game/scripts/city_tailor_workshop.gd")
 const MAX_DAY:=40000000
 const MAX_PEOPLE:=4096
 const MAX_EVENTS:=256
@@ -633,7 +634,8 @@ func workplace_specialty(entity_id:String,production)->Dictionary:
 	var mapped_tool:=WoodTool.has(physical_id) and WoodTool.matches(definition) and WoodTool.accepts(recipe) and str(job.get("station_type",""))==WoodTool.STATION and str(job.get("recipe_id",""))==WoodTool.RECIPE
 	var mapped_tub:=WoodTub.has(physical_id) and WoodTub.matches(definition) and WoodTub.accepts(recipe) and str(job.get("station_type",""))==WoodTub.STATION and str(job.get("recipe_id",""))==WoodTub.RECIPE
 	var mapped_cobbler:=Cobbler.has(physical_id) and Cobbler.matches(definition) and Cobbler.accepts(recipe) and str(job.get("station_type",""))==Cobbler.STATION and str(job.get("recipe_id",""))==Cobbler.RECIPE
-	var specialty:=Industry.profession(physical_id) if str(recipe.get("workstation",""))==physical_id or mapped_glass or mapped_tool or mapped_tub or mapped_cobbler else ""
+	var mapped_tailor:=Tailor.has(physical_id) and Tailor.matches(definition) and Tailor.accepts(recipe) and str(job.get("station_type",""))==Tailor.STATION
+	var specialty:=Industry.profession(physical_id) if str(recipe.get("workstation",""))==physical_id or mapped_glass or mapped_tool or mapped_tub or mapped_cobbler or mapped_tailor else ""
 	return {"job_id":str(job.id),"recipe_id":str(job.recipe_id),"recipe_name":str(recipe.get("name",job.recipe_id)),"station_id":str(job.station_instance),"station_name":str(definition.get("name",job.station_instance)),"specialty_title":specialty}
 # Aggregate read path used by the staffing view; no named shift map copy.
 func current_role_counts()->Dictionary:

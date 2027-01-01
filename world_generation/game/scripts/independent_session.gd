@@ -31,6 +31,7 @@ const OutdoorLighting=preload("res://game/scripts/city_outdoor_lighting.gd")
 const RawTanks=preload("res://game/scripts/city_raw_water_tanks.gd")
 const Haul=preload("res://game/scripts/city_local_haul.gd")
 const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
+const Tailor=preload("res://game/scripts/city_tailor_workshop.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
@@ -775,7 +776,9 @@ func command_local_water(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)
 		return {"ok":false,"reason":"Invalid local water command"}
 	return collect_rainwater(raw.instance_id,actor_lat,actor_lon,day,WaterService.MAX_TRANSFER)
 
-const SEARCH_TASKS:=["wood","stone","seeds","crops","herbs","animals"]
+const EXACT_SOURCE_TASKS:=["spring_water","halite"]
+const EXACT_SOURCE_CAMP_REACH_M:=160.0
+const SEARCH_TASKS:=["wood","stone","seeds","crops","herbs","animals"]+EXACT_SOURCE_TASKS
 # Transient presentation feed. No stock, worker or save ownership.
 var search_walks:Dictionary={}
 # Legacy head remains exactly the six-field area_order. Additional entries,
@@ -953,14 +956,26 @@ func _valid_area(order:Variant,day:int)->bool:
 		if not (value is int or value is float) or not is_finite(value) or value<0 or value>100000000 or value!=int(value):return false
 	return order.day<=day and order.w>=1 and order.w<=6 and order.h>=1 and order.h<=6 and (order.x+order.w)*32<=world.side_length_m and (order.z+order.h)*32<=world.side_length_m
 
-func _validate_area_queue(head:Variant,tail:Variant,progress:Variant,day:int,escort:bool)->Dictionary:
+## New exact source orders use the existing local worker queue, but
+## do not let a worker teleport to a far-off camera position. Check all
+## rectangle corners against the authoritative saved camp on enqueue/restore.
+func _exact_source_area_local(order:Dictionary,settlement)->bool:
+	if order.task not in EXACT_SOURCE_TASKS:return true
+	if settlement==null or settlement.point.size()!=2:return false
+	for x in [float(order.x)*32.0+.5,(float(order.x)+float(order.w))*32.0-.5]:
+		for z in [float(order.z)*32.0+.5,(float(order.z)+float(order.h))*32.0-.5]:
+			var p:Array=world.from_global_meters(x,z)
+			if p.size()!=2 or world.distance_m(p[0],p[1],settlement.point[0],settlement.point[1])>EXACT_SOURCE_CAMP_REACH_M:return false
+	return true
+
+func _validate_area_queue(head:Variant,tail:Variant,progress:Variant,day:int,escort:bool,settlement=null)->Dictionary:
 	if not _valid_area(head,day) or not tail is Array or tail.size()>=MAX_AREA_ORDERS or not progress is Dictionary or progress.size()>MAX_AREA_ORDERS:return {}
 	if head.is_empty() and (not tail.is_empty() or not progress.is_empty()):return {}
 	var all:Array=[] if head.is_empty() else [head]+tail
 	if escort and not all.is_empty():return {}
 	var normalized:Array=[];var checked:Dictionary={};var keys:Dictionary={};var previous:=-1
 	for row in all:
-		if not _valid_area(row,day) or row.is_empty() or int(row.day)<previous or (row.task=="animals" and all.size()!=1):return {}
+		if not _valid_area(row,day) or row.is_empty() or int(row.day)<previous or (row.task=="animals" and all.size()!=1) or not _exact_source_area_local(row,settlement):return {}
 		for other in normalized:
 			if _area_overlap(other,row):return {}
 		previous=int(row.day);var order:=_normalize_area(row);normalized.append(order);keys[_area_key(order)]=int(order.w)*int(order.h)
@@ -971,7 +986,15 @@ func _validate_area_queue(head:Variant,tail:Variant,progress:Variant,day:int,esc
 
 func _valid_area_shift(raw:Variant,day:int,people,serial:int,receipts:Dictionary,busy:Array)->bool:
 	if not raw is Dictionary:return false
-	if raw.is_empty():return true
+	# Loose ownership already validates monotone serial chronology. A newly
+	# named source receipt must not survive erasure of its same-day worker
+	# proof, nor become free to be collected by a second assigned shift.
+	var named:Dictionary={}
+	for n in range(serial,0,-1):
+		var r:Dictionary=receipts.get("manual:"+str(n),{})
+		if r.is_empty() or int(r.get("day",-1))!=day:break
+		if r.has("worker_id"):named[r.worker_id]=n
+	if raw.is_empty():return named.is_empty()
 	if raw.size()!=4 or people==null or not _whole(raw.get("day"),day,day) or day<1 or not raw.get("workers") is Array or raw.workers.is_empty() or raw.workers.size()>Survival.Families.MAX_LIVING:return false
 	if not _whole(raw.get("first_receipt"),1,serial+1) or not _whole(raw.get("last_receipt"),0,serial) or int(raw.first_receipt)>int(raw.last_receipt)+1 or int(raw.last_receipt)-int(raw.first_receipt)+1>MAX_AREA_VISITS_PER_DAY*3:return false
 	var seen:Dictionary={}
@@ -980,6 +1003,8 @@ func _valid_area_shift(raw:Variant,day:int,people,serial:int,receipts:Dictionary
 		var st:Dictionary=people.states[id];var p:Dictionary=people.families.people[id]
 		if int(p.joined_day)>=day or not people.families.adult(id,day) or int(st.death_day)>=0 and int(st.death_day)<day:return false
 		seen[id]=true
+	for id in named:
+		if not seen.has(id) or int(named[id])<int(raw.first_receipt) or int(named[id])>int(raw.last_receipt):return false
 	for n in range(int(raw.first_receipt),int(raw.last_receipt)+1):
 		var receipt:Dictionary=receipts.get("manual:"+str(n),{})
 		if receipt.is_empty() or int(receipt.get("day",-1))!=day:return false
@@ -1017,6 +1042,7 @@ func queue_area(task:String,lat:float,lon:float,w:int,h:int,day:int)->Dictionary
 	var parts:=cell.split(":")
 	var order:={"x":int(parts[2]),"z":int(parts[3]),"w":w,"h":h,"day":day,"task":task}
 	if not _valid_area(order,day):return {"ok":false,"reason":"Choose an area inside the world"}
+	if not _exact_source_area_local(order,camp):return {"ok":false,"reason":"Spring and salt searches must stay within 160 m of the settlement marker"}
 	for row in existing:
 		if _area_overlap(row,order):return {"ok":false,"reason":"Search area overlaps a pending order; choose distinct terrain"}
 	if task=="animals" and not construction.list_instances().any(func(r):return r.definition_id in Plots.LIVESTOCK_IDS and construction.structurally_ready(r.id)):
@@ -1036,11 +1062,13 @@ func cancel_area_orders(day:int)->Dictionary:
 func _idle_searchers(day:int,excluded:Array)->Array:
 	return survival.idle_search_ids(day,excluded) if survival!=null else []
 
-func _area_take(source:String,pt:Array,quantity:int,totals:Dictionary)->void:
+func _area_take(source:String,pt:Array,quantity:int,totals:Dictionary,worker:String="")->void:
 	var q:Dictionary=loose.quote(source,pt[0],pt[1],current_era(),true,true)
 	if not q.get("ready",false):return
 	var n:=int(q.available) if q.kind=="wild_seed" else mini(quantity,int(q.available))
-	var result:Dictionary=loose.gather({"api":1,"action":"gather_loose","request_id":"manual:"+str(loose_serial+1),"source_id":source,"quantity":n},pt[0],pt[1],current_era(),true,true)
+	var command:Dictionary={"api":1,"action":"gather_loose","request_id":"manual:"+str(loose_serial+1),"source_id":source,"quantity":n}
+	if not worker.is_empty():command["worker_id"]=worker
+	var result:Dictionary=loose.gather(command,pt[0],pt[1],current_era(),true,true)
 	if result.ok:
 		loose_serial+=1
 		totals[q.resource_id]=int(totals.get(q.resource_id,0))+n
@@ -1048,13 +1076,33 @@ func _area_take(source:String,pt:Array,quantity:int,totals:Dictionary)->void:
 # Scan a bounded raw-cell prefix. Unsurveyed cells remain pending rather
 # than granting every cell's yield to a single worker. Existing finite loose
 # receipts and terrain eligibility are still the only stock source.
+func _exact_source_walk_ok(task:String,point:Array,day:int)->bool:
+	if task not in EXACT_SOURCE_TASKS or camp==null or point.size()!=2:return false
+	var distance:float=world.distance_m(camp.point[0],camp.point[1],point[0],point[1])
+	if not is_finite(distance) or distance>EXACT_SOURCE_CAMP_REACH_M:return false
+	var segments:=maxi(1,ceili(distance/10.0))
+	for i in range(segments+1):
+		var t:=float(i)/float(segments)
+		var lat:=lerpf(float(camp.point[0]),float(point[0]),t)
+		var lon:=lerpf(float(camp.point[1]),float(point[1]),t)
+		if not (Loose.SpringSeep.point_accessible(world,lat,lon,day) if task=="spring_water" else Loose.HaliteCoast.accessible(world,lat,lon,day)):return false
+	return true
+
 func _area_points(order:Dictionary,day:int,slots:int)->Dictionary:
 	var key:=_area_key(order);var cursor:=int(area_progress.get(key,0));var points:Array=[]
 	var total:=int(order.w)*int(order.h)
 	while cursor<total and points.size()<slots:
 		var x:=int(order.x)+cursor%int(order.w);var z:=int(order.z)+floori(float(cursor)/int(order.w));cursor+=1
 		var pt:Array=world.from_global_meters(x*32+16,z*32+16)
-		if pt.size()==2 and Ecology.AnimalSites.accessible(world,pt[0],pt[1],day) and construction.vegetation_occupation(pt[0],pt[1],2.0).is_empty():points.append(pt)
+		if pt.size()!=2:continue
+		if order.task in EXACT_SOURCE_TASKS:
+			# A 32m coastal cell can have an underwater center while
+			# containing a real dry salt crust at another point. Search
+			# its exact source coordinates, never the adjacent ocean.
+			var exact:Dictionary=loose.exact_area_source(str(order.task),pt[0],pt[1])
+			if not exact.is_empty():pt=[exact.lat,exact.lon]
+			if not _exact_source_walk_ok(str(order.task),pt,day):continue
+		if Ecology.AnimalSites.accessible(world,pt[0],pt[1],day) and construction.vegetation_occupation(pt[0],pt[1],2.0).is_empty():points.append(pt)
 	return {"points":points,"cursor":cursor,"total":total}
 
 func _area_collect(order:Dictionary,day:int,workers:Array,points:Array,occupied:Array)->String:
@@ -1065,6 +1113,16 @@ func _area_collect(order:Dictionary,day:int,workers:Array,points:Array,occupied:
 	var totals:Dictionary={};var task:String=order.task;var life=gathering.ecology
 	for i in points.size():
 		var pt:Array=points[i]
+		if task in EXACT_SOURCE_TASKS:
+			var source:Dictionary=loose.exact_area_source(task,pt[0],pt[1])
+			if not source.is_empty() and i<workers.size():
+				# Exact source lookup does not grant anything. The same
+				# authoritative quote verifies a safe route from the camp,
+				# unoccupied ground, weather, stock and worker-day limits.
+				var worker:String=workers[i]
+				search_walks[worker]={"point":[source.lat,source.lon],"day":day,"task":task}
+				_area_take(source.id,camp.point,loose.EXACT_SOURCE_WORKER_MAX,totals,worker)
+			continue
 		var cell:String=Ecology.AnimalSites.cell_id(world,pt[0],pt[1])
 		# Every searched cell has at least one actual assigned citizen. Extra
 		# coworkers at the same cell improve yield within the old caps.
@@ -1110,13 +1168,20 @@ func _area_shift(day:int,workers:Array,occupied:Array)->void:
 	for index in due.size():
 		if pool.is_empty() or remaining_visits<=0:break
 		var order:Dictionary=due[index];var key:=_area_key(order)
+		# Existing legacy scheduler probes may inspect future cells in
+		# isolation. New named exact-source jobs may not issue a receipt
+		# before their authoritative ecology/production source day.
+		if order.task in EXACT_SOURCE_TASKS and int(loose.clock)!=day:continue
 		var count:=ceili(float(pool.size())/float(due.size()-index))
 		var slots:=mini(count,ceili(float(remaining_visits)/float(due.size()-index)))
 		var surveyed:=_area_points(order,day,slots)
 		if surveyed.points.is_empty():
 			done[key]=true;reports.append(str(order.task)+" • no accessible remaining wilderness");continue
 		remaining_visits-=surveyed.points.size()
-		var crew:Array=pool.slice(0,count);pool=pool.slice(count)
+		# Exact source jobs use one actual worker per visited cell, not
+		# all idle citizens assigned to an already exclusive single spring.
+		var assigned_count:=mini(count,surveyed.points.size()) if order.task in EXACT_SOURCE_TASKS else count
+		var crew:Array=pool.slice(0,assigned_count);pool=pool.slice(assigned_count)
 		all_workers.append_array(crew)
 		var report:=_area_collect(order,day,crew,surveyed.points,occupied)
 		if int(surveyed.cursor)>=int(surveyed.total) or not pasture_trip.is_empty():done[key]=true
@@ -2002,6 +2067,11 @@ func _cross_owner_valid(data:Dictionary,water:Dictionary,cultivated,farmed=null,
 		if int(r.day)<last_day:return false
 		last_day=int(r.day)
 		if int(r.production_hour)!=int(r.day)*24 or credited.has(r.receipt_id):return false
+		if r.has("worker_id"):
+			if survived==null or not survived.states.has(r.worker_id) or not survived.families.people.has(r.worker_id):return false
+			var worker:Dictionary=survived.families.people[r.worker_id]
+			var worker_state:Dictionary=survived.states[r.worker_id]
+			if int(worker.joined_day)>=int(r.day) or not survived.families.adult(r.worker_id,int(r.day)) or (int(worker_state.death_day)>=0 and int(worker_state.death_day)<int(r.day)):return false
 		credited[r.receipt_id]=true
 	for r in water.collections.values():
 		if credited.has(r.receipt_id):return false
@@ -2438,10 +2508,12 @@ func _restore_validated(data:Dictionary)->Dictionary:
 			if not next_research.restore(data.get("research"),next_construction.current_day(),next_camp.rank,historical_skills):return {}
 		if next_camp==null and data.has("research"):return {}
 		var winnowing_shell_seen:=false
+		var tailor_shell_seen:=false
 		var unproven_supply_shops:Dictionary={}
 		if next_camp!=null:
 			for record in next_construction.list_instances(true):
 				if record.definition_id==Winnowing.ID:winnowing_shell_seen=true
+				if Tailor.has(str(record.definition_id)):tailor_shell_seen=true
 				if StorageBuildings.aux_authored(str(record.definition_id)):
 					var gate:=StorageBuildings.AUX_AUTHORED_GATE
 					if next_construction.research_family(str(record.definition_id))!=gate or not next_research.purchased.has(gate) or int(next_research.purchased[gate])>int(record.created_day) or "research."+gate not in record.accepted_techs:unproven_supply_shops[record.id]=true
@@ -2469,6 +2541,16 @@ func _restore_validated(data:Dictionary)->Dictionary:
 				if parts.size()==3 and unproven_supply_shops.has(parts[1]):return {}
 			for id in data.construction.get("storage_filters",{}).get("entries",{}):
 				if unproven_supply_shops.has(id):return {}
+		# Existing empty historic tailoring shells are preserved. Genuine
+		# active or completed new jobs must prove the original paid family,
+		# exact accepted placement token and existing method chronology.
+		if next_camp!=null and tailor_shell_seen:
+			for recipe_id in Tailor.RECIPES:
+				for jid in next_stock.validation_job_ids_matching("BUILDJOB-",Tailor.STATION,recipe_id):
+					var job:Dictionary=next_stock.validation_job(jid)
+					var shell:Dictionary=next_construction.get_instance(str(job.station_instance))
+					if not Tailor.has(str(shell.get("definition_id",""))):continue
+					if next_construction.research_family(Tailor.ID)!=Tailor.GATE or not next_research.purchased.has(Tailor.GATE) or int(next_research.purchased[Tailor.GATE])>int(shell.created_day) or "research."+Tailor.GATE not in shell.accepted_techs or Tailor.TECH not in next_research.techs() or int(next_research.purchased[Tailor.GATE])*24>int(job.started_at):return {}
 		# Existing pre-activation yard shells may have no jobs at all.
 		# Only an actual new yard job must have its original family bought
 		# no later than dispatch, even if other workshops share the recipe.
@@ -2519,7 +2601,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 		if not next_construction.follow_calendar(next_district):return {}
 	if not _valid_pasture_trip(data.get("pasture_trip",{}),next_ecology,next_construction,next_survival):return {}
 	if (data.has("area_queue") or data.has("area_progress")) and not data.has("area_shift"):return {}
-	var areas:=_validate_area_queue(data.get("area_order",{}),data.get("area_queue",[]),data.get("area_progress",{}),next_construction.current_day(),data.has("pasture_trip"))
+	var areas:=_validate_area_queue(data.get("area_order",{}),data.get("area_queue",[]),data.get("area_progress",{}),next_construction.current_day(),data.has("pasture_trip"),next_camp)
 	if areas.is_empty() or (not areas.head.is_empty() and next_camp==null):return {}
 	var area_busy:Array=[];var area_day:int=next_construction.current_day()
 	if next_careers!=null:

@@ -106,6 +106,8 @@ def main():
 
     bindings = data("data/vegetation_motion_bindings.json")
     allowed = set(data("data/vegetation_lod_policy.json")["low_far_ids"])
+    mobile_canopy = {r["id"]: (path,r) for path,pack in derivatives.items() for r in pack["models"] if r.get("mobile_canopy") is True}
+    require(not set(mobile_canopy)&allowed, "Canopy admission must not replace an original approved tier")
     flora = []
     packs = {}
     growth = []
@@ -124,13 +126,21 @@ def main():
         if id in allowed:
             row["R2"] = role(glb, id + "_R2")
             require(clean(row["R2"], 200), "Approved plant R2 regression " + id)
+        elif id in mobile_canopy:
+            path,spec=mobile_canopy[id]
+            require(path==canonical and spec["node"]==id+"_R2_mobile_v1","Canopy role path mismatch "+id)
+            derivative=derivatives[path]
+            actual=geometry/derivative["derivative_path"]
+            require(actual.is_file() and actual.stat().st_size==derivative["bytes"] and digest(actual)==derivative["derivative_sha256"],"Canopy derivative drift "+id)
+            row["R2"]=role(GLB(actual),spec["node"])
+            require(clean(row["R2"],200) and row["R2"]["triangles"]==spec["triangles"] and row["R2"]["triangles"]<=row["R1"]["triangles"]*.75,"Versioned active plant R2 regression "+id)
         flora.append(row)
         for state in bindings[id]["states"]:
             v = role(glb, id + "_" + state)
             require(0 < v["triangles"] <= 324, "Authored growth geometry regression " + id + " " + state)
             growth.append({"id": id, "state": state, "geometry": v})
     require(len(flora) == 293 and len(packs) == 29 and len(allowed) == 100
-            and len([r for r in flora if "R2" in r]) == len(allowed) and len(growth) == 945,
+            and len([r for r in flora if "R2" in r]) == len(allowed)+len(mobile_canopy) and len(growth) == 945,
             "Unexpected moving vegetation coverage")
     report = {
         "scope": "Actual geometry before texture staging; no physical-device performance claim",

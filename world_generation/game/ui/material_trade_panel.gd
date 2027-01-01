@@ -13,6 +13,7 @@ var _key:Array=[]
 # only the filtered dropdown list; all action IDs come from that exact row.
 var _all_goods:Array=[]
 var _goods:Array=[]
+var _goods_signature:Array=[]
 var _site_ready:=false
 var _search:LineEdit
 var _stocked:Button
@@ -142,9 +143,11 @@ func clear()->void:
 	if is_instance_valid(_keep):_keep.value=0
 	if is_instance_valid(_search):_search.text=""
 	if is_instance_valid(_stocked):_stocked.set_pressed_no_signal(false)
-	if is_instance_valid(_resource):_resource.clear()
+	if is_instance_valid(_resource):
+		if _resource.get_popup().visible:_resource.get_popup().hide()
+		_resource.clear()
 	if is_instance_valid(_filter_status):_filter_status.hide()
-	_site="";_all_goods=[];_goods=[];_key=[];_quote={};_site_ready=false
+	_site="";_all_goods=[];_goods=[];_goods_signature=[];_key=[];_quote={};_site_ready=false
 	_syncing=false
 	_action_revision+=1
 	if is_instance_valid(confirm_button):confirm_button.disabled=true;_quote_label.text=""
@@ -170,7 +173,7 @@ func _filter_changed()->void:
 func _rebuild_goods(selected:String,choose_first:bool)->void:
 	_syncing=true
 	_goods=[]
-	_resource.clear()
+	var signature:Array=[]
 	var query:=_search.text.strip_edges().to_lower()
 	var tokens:=query.split(" ",false)
 	var buying:=_direction.selected==1
@@ -183,12 +186,23 @@ func _rebuild_goods(selected:String,choose_first:bool)->void:
 		if not tokens.is_empty() and not Array(tokens).all(func(token):return words.contains(token)):continue
 		if _stocked.button_pressed and int(r.merchant if buying else r.owned)<=0:continue
 		var index:=_goods.size();_goods.append(r)
-		_resource.add_item("%s · you %d / merchant %d"%[r.name,r.owned,r.merchant]+(" · food" if r.get("food",false) else "")+(" · sale lots "+str(r.arrival_sale_units) if r.has("arrival_sale_units") else ""));_resource.set_item_metadata(index,str(r.id))
+		var caption:="%s · you %d / merchant %d"%[r.name,r.owned,r.merchant]+(" · food" if r.get("food",false) else "")+(" · sale lots "+str(r.arrival_sale_units) if r.has("arrival_sale_units") else "")
+		signature.append([str(r.id),caption])
 		if str(r.id)==selected:at=index
+	if signature!=_goods_signature:
+		# An open popup must not receive the release of a touch aimed at
+		# a row whose rendered identity/position changed during refresh.
+		# Unchanged display rows retain their popup even if day, serial
+		# or non-caption details changed; exact quote validity is separate.
+		if _resource.get_popup().visible:_resource.get_popup().hide()
+		_resource.clear()
+		for i in signature.size():
+			_resource.add_item(signature[i][1]);_resource.set_item_metadata(i,signature[i][0])
+		_goods_signature=signature
 	if at<0 and choose_first and not _goods.is_empty():at=0
 	# Never silently switch to another resource when a search, stock
 	# filter or live owner refresh removes the current selected ID.
-	_resource.select(at)
+	if _resource.selected!=at:_resource.select(at)
 	if at<0 or selected!=str(_goods[at].id):_keep.value=0
 	_update_filter_status()
 	_syncing=false;_sync_good();_forget_quote()

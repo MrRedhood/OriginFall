@@ -207,6 +207,27 @@ def read_overlays(project, core):
                 raise ValueError("Geometry derivative must preserve basename and separate V1 source: "+str(derivative))
             if item.get("source_sha256")!=core[canonical]["sha256"]:
                 raise ValueError("Geometry overlay references different canonical source: "+canonical)
+            if core[canonical]["kind"]=="natural_support":
+                models=item.get("models")
+                if manifest!=OVERLAY_PATHS[0] or not isinstance(models,list) or not 1<=len(models)<=3:
+                    raise ValueError("A natural support derivative requires a small explicit admitted canopy cohort")
+                ids=[]
+                for role in models:
+                    ident=role.get("id") if isinstance(role,dict) else None
+                    if (not isinstance(ident,str) or ident in ids or ident not in core[canonical]["ids"] or not re.fullmatch(r"PLT-[0-9]{6}",ident)
+                            or not canonical.startswith("assets/runtime/flora/")
+                            or derivative.as_posix()!=canonical.replace("assets/runtime/","assets/runtime/v1/",1)
+                            or role.get("mobile_canopy") is not True or role.get("node")!=ident+"_R2_mobile_v1"
+                            or role.get("budget")!=200 or type(role.get("triangles")) is not int or not 6<role["triangles"]<=200
+                            or item.get("source_bytes")!=core[canonical]["expected_bytes"]):
+                        raise ValueError("Invalid explicitly admitted compact canopy geometry")
+                    ids.append(ident)
+                if ids!=sorted(ids):raise ValueError("Compact canopy role order is not canonical")
+                plan=read(project/GEOMETRY_PLAN_PATH)
+                expected={"path":canonical,"ids":ids,"budget":200,"sha256":item["source_sha256"],
+                          "source_bytes":item["source_bytes"],"mobile_canopy":True}
+                if [row for row in plan.get("lods",[]) if row.get("path")==canonical]!=[expected]:
+                    raise ValueError("Compact canopy plan/overlay mismatch")
             overlays[canonical]={"geometry_repo_path":derivative.as_posix(),
                                  "geometry_sha256":digest(item["derivative_sha256"],"geometry derivative"),
                                  "geometry_bytes":count(item["bytes"],"geometry bytes"),

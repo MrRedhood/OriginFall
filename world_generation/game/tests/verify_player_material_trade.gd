@@ -135,6 +135,19 @@ func run()->void:
 	var desk=panel._trade_desk
 	if not ck(select_resource(desk._resource,"oak_log"),"Actual UI selects the exact available material"):quit(1);return
 	ck(desk.max_button.custom_minimum_size.x>=48 and desk.max_button.custom_minimum_size.y>=48,"Max review is a distinct mobile-size control")
+	# Refreshing an open dropdown must never reinterpret a held tap on
+	# an old index after search/stock changes the rendered row list.
+	desk._resource.show_popup();await process_frame
+	if not ck(desk._resource.get_popup().visible and desk._resource.item_count==17,"Actual trade dropdown open with all original goods"):quit(1);return
+	desk._search.text="oak_log";desk._search.text_changed.emit(desk._search.text);await process_frame
+	if not ck(not desk._resource.get_popup().visible and desk._resource.item_count==1 and desk._selected_id()=="oak_log","Changed filtered rows close prior popup and preserve exact still-present ID"):quit(1);return
+	desk._resource.show_popup();await process_frame
+	desk._search.text="OAK LOG";desk._search.text_changed.emit(desk._search.text);await process_frame
+	ck(desk._resource.get_popup().visible and desk._resource.item_count==1 and desk._selected_id()=="oak_log","Equivalent search retains unchanged rendered popup and selected ID")
+	desk._search.text="alluvial clay";desk._search.text_changed.emit(desk._search.text);await process_frame
+	ck(not desk._resource.get_popup().visible and desk._selected_id().is_empty() and desk.confirm_button.disabled and checkpoint(w,s,e,camp)==original,"Different filtered row closes popup, removes prior ID and creates no transaction")
+	desk._search.text="";desk._search.text_changed.emit("")
+	if not ck(select_resource(desk._resource,"oak_log"),"Explicitly restore exact good after popup refresh test"):quit(1);return
 	# Search and stock availability are presentation-only filters backed by
 	# the ordinary merchant view. They never create a trade or auto-select
 	# a different ID when the old one disappears from filtered rows.

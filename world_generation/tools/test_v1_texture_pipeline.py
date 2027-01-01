@@ -11,6 +11,7 @@ from pathlib import Path
 import struct
 import tempfile
 import unittest
+from test_v1_canopy_stage import CompactCanopyStage
 
 from PIL import Image
 from audit_runtime_glb_textures import (AuditError, inspect_glb, reconstruct_split,

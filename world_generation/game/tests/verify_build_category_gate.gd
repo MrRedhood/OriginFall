@@ -46,10 +46,12 @@ func run()->void:
 		ck(view.matches.all(func(d):return d.id in starter),"Default category excludes locked and references "+group)
 	ck(Census.ID not in starter and Timber.TIMBER_ID not in starter,"Census/timber hidden initially")
 	await click(view.all_plans)
-	ck(view.entries.filter(func(d):return d.playability==Playability.PLAYABLE).size()==872 and view.entries.filter(func(d):return d.playability==Playability.REFERENCE).size()==1501,"Exact developer 872 playable +1501 reference definitions")
+	ck(view.entries.filter(func(d):return d.playability==Playability.PLAYABLE).size()==873 and view.entries.filter(func(d):return d.playability==Playability.REFERENCE).size()==1500,"Exact developer 873 playable +1500 reference definitions")
 	for id in ["PBL-000076","PBL-000086","PBL-000090"]:
 		var rows:Array=view.entries.filter(func(d):return d.id==id)
 		ck(rows.size()==1 and rows[0].playability==Playability.PLAYABLE and Art.category(rows[0])=="Stores" and id not in starter and view.locked.has(id),"New exact finite custody plan is research-gated in Stores "+id)
+	var tailor_rows:Array=view.entries.filter(func(d):return d.id=="PBL-000088")
+	ck(tailor_rows.size()==1 and tailor_rows[0].playability==Playability.PLAYABLE and Art.category(tailor_rows[0])=="Craft" and "PBL-000088" not in starter and view.locked.has("PBL-000088"),"New exact manual tailor plan is research-gated in Craft")
 	await click(view.tabs[Menu.GROUPS.find("All")])
 	await search(view,Census.VISUAL)
 	ck(Census.ID in ids(view) and Census.VISUAL in ids(view) and view.matches.filter(func(d):return d.id==Census.VISUAL).front().playability==Playability.REFERENCE,"Original historical reference still independently searchable and non-placeable")

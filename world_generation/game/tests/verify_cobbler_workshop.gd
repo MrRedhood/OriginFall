@@ -137,11 +137,11 @@ func run()->void:
 	var source:=ViewSource.new();check(source.configure(w,s.construction),"Actual local visual projection")
 	var presenter:=Presenter.new();root.add_child(presenter)
 	var compact_approved:Dictionary={}
-	for visual_id in ["PBL-000075","PBL-000076","PBL-000086","PBL-000090"]:
+	for visual_id in ["PBL-000075","PBL-000076","PBL-000086","PBL-000088","PBL-000090"]:
 		for role in ["R0","R1","R2"]:compact_approved[visual_id+"_"+role]=true
 	var developer_approved:=compact_approved.duplicate()
 	for role in ["R0","R1","R2"]:developer_approved[Cobbler.VISUAL+"_"+role]=true
-	if not need(presenter.bind_source(source) and presenter._allowed.get(Cobbler.PACK,{})==developer_approved,"Exact 15 approved developer nodes: starter market, three finite supply shops and cobbler"):quit(1);return
+	if not need(presenter.bind_source(source) and presenter._allowed.get(Cobbler.PACK,{})==developer_approved,"Exact 18 approved developer nodes: starter market, three finite supply shops, tailor and cobbler"):quit(1);return
 	w.set_anchor(site.lat,site.lon)
 	for lod in [[0.0,"R0"],[150.0,"R1"],[380.0,"R2"]]:
 		var cam:Array=w.geodesic(site.lat,site.lon,float(lod[0]),0);var wanted:=Cobbler.ID+"_"+str(lod[1]);var deadline:=Time.get_ticks_msec()+15000
@@ -154,7 +154,7 @@ func run()->void:
 		var projected:Array=source.render_snapshot(cam[0],cam[1],420,48).rows.filter(func(row):return row.id==id)
 		check(not shown.is_empty() and projected.size()==1 and absf(float(shown.position[1])-float(projected[0].position[1]))<.002,"Exact original mesh ground correction "+str(lod))
 	var cached:Dictionary=presenter._cache.get(Cobbler.PACK,{})
-	check(cached.size()==developer_approved.size() and developer_approved.keys().all(func(node):return cached.has(node) and cached[node] is Mesh),"Actual lazy pack caches exactly the 15 explicitly approved original meshes")
+	check(cached.size()==developer_approved.size() and developer_approved.keys().all(func(node):return cached.has(node) and cached[node] is Mesh),"Actual lazy pack caches exactly the 18 explicitly approved original meshes")
 	presenter.queue_free();await process_frame
 	var profiles:=Profiles.new(s.catalog);profiles.construction_catalog=s.construction;profiles.bind_gameplay_scope(w,null,s.production)
 	check(profiles.related_blueprint_id(Cobbler.VISUAL,s.construction)==Cobbler.ID and profiles.inspect(Cobbler.VISUAL).gameplay_connection.kind=="reference","Original guide remains reference, separate exact related paid alias")
@@ -162,7 +162,7 @@ func run()->void:
 	var compact:=Session.new()
 	check(compact.configure(w) and compact.definitions.records.size()==2366 and compact.construction.definition(Cobbler.ID).is_empty() and not Industry.supports_recipe(Cobbler.ID,Cobbler.RECIPE) and profiles.related_blueprint_id(Cobbler.VISUAL,s.construction).is_empty(),"Compact V1 exact sequence excludes developer cobbler alias and stale link")
 	var compact_source:=ViewSource.new();var compact_presenter:=Presenter.new();root.add_child(compact_presenter)
-	check(compact_source.configure(w,compact.construction) and compact_presenter.bind_source(compact_source) and compact_presenter._allowed.get(Cobbler.PACK,{})==compact_approved,"Actual compact V1 source retains exactly 12 market/supply nodes; no cobbler render activation")
+	check(compact_source.configure(w,compact.construction) and compact_presenter.bind_source(compact_source) and compact_presenter._allowed.get(Cobbler.PACK,{})==compact_approved,"Actual compact V1 source retains exactly 15 market/supply/tailor nodes; no cobbler render activation")
 	compact_presenter.queue_free();await process_frame
 	ProjectSettings.set_setting("application/config/v1_content_tier","unknown")
 	check(not Cobbler.enabled() and not Cobbler.accepts(recipe) and profiles.related_blueprint_id(Cobbler.VISUAL,s.construction).is_empty(),"Unknown content tier denies exact alias")

@@ -7,6 +7,7 @@ const Storage=preload("res://game/scripts/city_storage_catalog.gd")
 const Workshop=preload("res://game/scripts/independent_session.gd")
 const Loose=preload("res://game/scripts/loose_sources.gd")
 const CivilCalendar=preload("res://game/scripts/settlement_calendar.gd")
+const CultivationPanel=preload("res://game/scripts/cultivation_panel.gd")
 const SEED: int = -2026122917
 var checks:=0
 var failures:=0
@@ -110,7 +111,9 @@ func run()->void:
 	scene._toggle_cultivation()
 	await process_frame
 	var area_ui=scene.cultivation_panel
-	check(area_ui.area_box.visible and area_ui.area_task.item_count==6 and not area_ui.seed_search_button.visible,"Six citizen orders replace direct seed and animal shortcuts")
+	var area_labels:Array[String]=[]
+	for index in area_ui.area_task.item_count:area_labels.append(area_ui.area_task.get_item_text(index))
+	check(area_ui.area_box.visible and area_labels==["Collect wood","Collect stones","Search for seeds","Search for crops","Gather herbs","Search for domestic animals","Collect spring water","Collect salt crust"] and CultivationPanel.AREA_ACTIONS==["wood","stone","seeds","crops","herbs","animals","spring_water","halite"] and not area_ui.seed_search_button.visible,"Exact eight named citizen orders preserve original six and add finite spring/salt gathering")
 	area_ui.area_pick.button_pressed=true
 	var area_center:Vector2=scene.camera.get_viewport().get_visible_rect().size*0.5
 	var area_press:=InputEventScreenTouch.new();area_press.position=area_center;area_press.index=0;area_press.pressed=true

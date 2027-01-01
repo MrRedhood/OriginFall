@@ -5,6 +5,7 @@ extends "res://game/tests/verify_city_sewer_connected_session.gd"
 ## Flat terrain, earned QA points and explicitly owned fixture inputs match
 ## the existing connected-session test's narrowly scoped fixture contract.
 const Shops=preload("res://game/scripts/city_storage_catalog.gd")
+const Tailor=preload("res://game/scripts/city_tailor_workshop.gd")
 const Menu=preload("res://game/ui/build_catalog.gd")
 const Desk=preload("res://game/scripts/construction_panel.gd")
 const Geo=preload("res://game/scripts/physical_screen_geometry.gd")
@@ -77,6 +78,7 @@ func _art_tests(ids:Dictionary)->bool:
 		for role in Cobbler.TRIANGLES:approved[Cobbler.VISUAL+"_"+str(role)]=true
 	for id in Shops.AUX_AUTHORED_TRIANGLES:
 		for role in Shops.AUX_AUTHORED_TRIANGLES[id]:approved[id+"_"+str(role)]=true
+	for role in Tailor.TRIANGLES:approved[Tailor.ID+"_"+str(role)]=true
 	if not need(presenter.bind_source(source) and presenter._allowed.get(Shops.AUX_AUTHORED_PACK,{})==approved,"Only exact approved original market, optional cobbler and supply-shop geometries"):presenter.queue_free();return false
 	for id in ids:
 		var site:Dictionary=s.construction.get_instance(ids[id]);w.set_anchor(site.lat,site.lon)

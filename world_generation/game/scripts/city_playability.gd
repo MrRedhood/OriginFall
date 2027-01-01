@@ -12,6 +12,7 @@ const NoticeBoard=preload("res://game/scripts/city_public_notice_board.gd")
 const Sewer=preload("res://game/scripts/city_sewer_network.gd")
 const Shell=preload("res://game/scripts/city_exterior_plans.gd")
 const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
+const Tailor=preload("res://game/scripts/city_tailor_workshop.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const ExtraHousing=preload("res://game/scripts/city_housing_expansion.gd")
 const Civic=preload("res://game/scripts/city_civic_variant_catalog.gd")
@@ -59,8 +60,9 @@ const DIRECT_METHODS:=[
 static func executable_recipes(d:Dictionary,catalog,owner)->Array[String]:
 	var out:Array[String]=[]
 	if catalog==null or not catalog.valid:return out
-	if d.get("role")=="exterior" and not (owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled() and Winnowing.matches(d)):return out
+	if d.get("role")=="exterior" and not (owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled() and (Winnowing.matches(d) or Tailor.matches(d))):return out
 	var id:=str(d.get("id",""))
+	if Tailor.has(id) and (not Tailor.matches(d) or owner==null or not owner.has_method("tile_placement_enabled") or not owner.tile_placement_enabled()):return out
 	if Glass.has(id) and (not Glass.matches(d) or owner==null or not owner.has_method("tile_placement_enabled") or not owner.tile_placement_enabled()):return out
 	if WoodTool.has(id) and (not WoodTool.matches(d) or owner==null or not owner.has_method("tile_placement_enabled") or not owner.tile_placement_enabled()):return out
 	if WoodTub.has(id) and (not WoodTub.matches(d) or owner==null or not owner.has_method("tile_placement_enabled") or not owner.tile_placement_enabled()):return out

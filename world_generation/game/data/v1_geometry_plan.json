@@ -585,6 +585,28 @@
       "v7_extra_ids": [
         "FAU-000011"
       ]
+    },
+    {
+      "path": "assets/runtime/flora/Botanical_Herbs_Flora_006.glb",
+      "ids": [
+        "PLT-000055"
+      ],
+      "budget": 200,
+      "sha256": "243a2ed9dbc5ea29feb5ab55ae76d7eb38f051c49d8a2f0bf71d6f5eeee5a8e3",
+      "source_bytes": 2409984,
+      "mobile_canopy": true
+    },
+    {
+      "path": "assets/runtime/flora/Forest_Coastal_Ornamental_Flora_019.glb",
+      "ids": [
+        "PLT-000195",
+        "PLT-000196",
+        "PLT-000199"
+      ],
+      "budget": 200,
+      "sha256": "1f52afd7f610e22281ef8f9b785922db7b2f20c8ed7f3b34748292c7b04e7539",
+      "source_bytes": 2751812,
+      "mobile_canopy": true
     }
   ],
   "buildings": [

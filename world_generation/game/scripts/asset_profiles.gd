@@ -35,6 +35,7 @@ const MaterialTrade=preload("res://game/scripts/city_player_material_trade.gd")
 const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
 const NoticeBoard=preload("res://game/scripts/city_public_notice_board.gd")
 const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
+const Tailor=preload("res://game/scripts/city_tailor_workshop.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const YardPlots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
@@ -218,6 +219,13 @@ func definition(asset_id:String)->Dictionary:
 		result["find"]="Complete and maintain the original researched paid exterior; select it within 120 m to read."
 		result["acquire"]="Unlock the original construction research and era, then complete the existing paid stages."
 		result["status"]="Verified civic information interaction on the retained simplified exterior; no additional administrative simulation."
+	if not result.is_empty() and Tailor.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and Tailor.matches(construction_catalog.definition(asset_id)):
+		result["profile_construction_scope"]="staged_construction"
+		result["description"]="Original authored tailor workshop exterior, approximately 4.8 × 4.43 m, within unchanged 10 × 8 tile reservation."
+		result["use"]=Tailor.NOTES
+		result["find"]="Complete the original drained site; exact actual owned linen cloth and flax yarn, existing weaving knowledge and available craftsman shifts are required."
+		result["acquire"]="Unlock original Neolithic Industry, supply the three paid stages with owned construction materials and labor, then choose one exact manual garment recipe."
+		result["status"]="Verified original authored R0/R1/R2 exterior and finite named-worker production. Historical paid construction unchanged."
 	if not result.is_empty() and asset_id==Winnowing.ID and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and Winnowing.matches(construction_catalog.definition(asset_id)):
 		result["profile_construction_scope"]="staged_construction"
 		result["use"]="Manual cleaning for exact owned bread, durum, einkorn and emmer wheat. Paid elapsed labor produces grain and bran only; straw is credited once by the separate crop-harvest owner, never here. No powered equipment."
@@ -503,6 +511,9 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 		if asset_id==ExtraHousing.AUX_HOUSE and ExtraHousing.aux_matches(canonical):
 			req["role"]="shelter";req["capacity"]=construction_catalog.housing_capacity_for_definition(asset_id)
 			if p.gameplay_connection.get("kind")=="build":p.gameplay_connection["reason"]="Actual shelter blueprint in this world; five resident beds after eligible researched construction with owned materials and labor."
+		if Tailor.matches(canonical):
+			req["role"]="processing"
+			if p.gameplay_connection.get("kind")=="build":p.gameplay_connection["reason"]="Actual manual tailoring blueprint in this world; original research, owned materials and named work apply."
 		if StorageBuildings.aux_matches(canonical):
 			req["role"]="storage";req["capacity"]=StorageBuildings.aux_capacity(asset_id)
 			req["storage_lot_capacity"]=StorageBuildings.aux_lot(asset_id)

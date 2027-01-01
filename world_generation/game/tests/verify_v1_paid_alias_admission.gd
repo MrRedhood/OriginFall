@@ -57,10 +57,12 @@ func run()->void:
 	ck(compare==old and s.living_population()==30,"All prior full owner state preserved, only exact catalog fingerprint changes")
 	var counts:={"playable":0,"reference_only":0}
 	for d in s.construction.definitions():counts[Play.building(d,s.catalog,s.construction).status]+=1
-	ck(counts=={"playable":864,"reference_only":1502},"Exact compact playable/reference counts: two paid aliases and three newly operational existing custody IDs")
+	ck(counts=={"playable":865,"reference_only":1501},"Exact compact playable/reference counts: two paid aliases, three existing custody IDs and one actual tailor workshop")
 	for id in ["PBL-000076","PBL-000086","PBL-000090"]:
 		var d:Dictionary=s.construction.definition(id)
 		ck(not d.is_empty() and Play.building(d,s.catalog,s.construction).status==Play.PLAYABLE and s.research.gates.has(id),"Existing compact identity now admits exact research-gated custody "+id)
+	var tailor:Dictionary=s.construction.definition("PBL-000088")
+	ck(not tailor.is_empty() and Play.building(tailor,s.catalog,s.construction).effects==["manual_recipe"] and s.research.gates.has("PBL-000088"),"Existing compact tailor identity admits only the real research-gated manual recipe effect")
 	for plan in [[Reserve.ID,Reserve.VISUAL,Reserve.GATE,Reserve.PACK,Reserve.PACK_BYTES,Reserve.PACK_SHA256,1986],[Glass.ID,Glass.VISUAL,Glass.GATE,Glass.PACK,Glass.PACK_BYTES,Glass.PACK_SHA256,193]]:
 		var id:String=plan[0];var visual:String=plan[1]
 		ck(s.construction.definition(id).era=="Industrial" and s.construction.research_family(id)==plan[2] and Play.building(s.construction.definition(visual),s.catalog,s.construction).status==Play.REFERENCE,"Actual Industrial gate and unchanged original reference "+id)

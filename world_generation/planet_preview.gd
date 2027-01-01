@@ -1411,14 +1411,20 @@ func _cached_mesh(id:String,file:String,mesh_name:String="")->Mesh:
 	var selected:=mesh_name if not mesh_name.is_empty() else id+"_R1"
 	if meshes.has(selected):return meshes[selected]
 	if not pack_cache.has(file):return null
+	var wanted:String=flora_lod.mesh_name(id,"R2") if selected==id+"_R2" else selected
 	for meshname in pack_cache[file]:
-		if str(meshname)==selected or (selected==id+"_R1" and str(meshname).replace("_","-").contains(id) and str(meshname).ends_with("R1")):
+		if str(meshname)==wanted or (selected==id+"_R1" and str(meshname).replace("_","-").contains(id) and str(meshname).ends_with("R1")):
+			var raw:Mesh=pack_cache[file][meshname]
+			# Never fall back to a rejected original card just because the
+			# approved versioned sibling is absent or has the wrong geometry.
+			if wanted!=selected and not flora_lod.validate_mobile_mesh(id,file,raw):return null
 			if meshes.size()>=48:meshes.erase(meshes.keys()[0])
-			meshes[selected]=pack_cache[file][meshname];return meshes[selected]
+			meshes[selected]=raw;return meshes[selected]
 	return null
 
 func _is_pack_mesh_name(nm:String)->bool:
-	var optional:bool=(nm.ends_with("_R0") and flora_lod.allowed(nm.trim_suffix("_R0"),"R0")) or (nm.ends_with("_R2") and flora_lod.allowed(nm.trim_suffix("_R2"),"R2"))
+	var far_id:=nm.trim_suffix("_R2_mobile_v1") if nm.ends_with("_R2_mobile_v1") else nm.trim_suffix("_R2")
+	var optional:bool=(nm.ends_with("_R0") and flora_lod.allowed(nm.trim_suffix("_R0"),"R0")) or (flora_lod.allowed(far_id,"R2") and flora_lod.mesh_name(far_id,"R2")==nm)
 	return optional or nm.ends_with("R1") or nm.ends_with("_seedling") or nm.ends_with("_harvested") or nm.ends_with("_dead") or nm.ends_with("_vegetative") or nm.ends_with("_flowering") or nm.ends_with("_stressed")
 
 func _collect(n:Node,found:Dictionary)->void:

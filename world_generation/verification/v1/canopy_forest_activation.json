@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "scope": "Second exact compact canopy cohort, three roles in one existing Forest pack; no physical Android claim.",
+  "source_reconciliation_commit": "6710151adf2e059144492c370ba0aad0bb70fee6",
+  "source_path": "assets/runtime/flora/Forest_Coastal_Ornamental_Flora_019.glb",
+  "source_sha256": "1f52afd7f610e22281ef8f9b785922db7b2f20c8ed7f3b34748292c7b04e7539",
+  "source_bytes": 2751812,
+  "derivative_sha256": "19e091f1783c8f5bd75ff8d61725dedc6bd69ab843e1e06a13201d0f781e7527",
+  "derivative_bytes": 2786968,
+  "roles": [
+    {
+      "id": "PLT-000195",
+      "role": "PLT-000195_R2_mobile_v1",
+      "source_r1_triangles": 244,
+      "original_excluded_r2_triangles": 184,
+      "admitted_r2_triangles": 181
+    },
+    {
+      "id": "PLT-000196",
+      "role": "PLT-000196_R2_mobile_v1",
+      "source_r1_triangles": 224,
+      "original_excluded_r2_triangles": 200,
+      "admitted_r2_triangles": 167
+    },
+    {
+      "id": "PLT-000199",
+      "role": "PLT-000199_R2_mobile_v1",
+      "source_r1_triangles": 236,
+      "original_excluded_r2_triangles": 184,
+      "admitted_r2_triangles": 176
+    }
+  ],
+  "compact_pack_targets_before": 179,
+  "compact_pack_targets_after": 179,
+  "legacy_asset_manifest_identical": true,
+  "legacy_primary_geometric_far": 95,
+  "compact_primary_geometric_far": 99,
+  "legacy_all_moving_geometric_far": 100,
+  "compact_all_moving_geometric_far": 104,
+  "runtime_natural_support_ids": 313,
+  "approved_compact_role_triangle_totals": {
+    "R1": 22904,
+    "R2": 14090
+  },
+  "texture_stage_original_bytes": 1097892,
+  "texture_stage_candidate_bytes": 1133048,
+  "texture_stage_original_sha256": "e51b56359d3621ac52168e3115f2104b7914d0688850056d03386d49031c5450",
+  "texture_stage_candidate_sha256": "6cdfbf6fd0316c916829742589accfb649a55036cb7b0c57933244d057de0dd8",
+  "etc2_import_receipts_equal": true,
+  "etc2_actual_receipt": {
+    "schema": 1,
+    "content_tier": "v1",
+    "phase": "verified_actual_etc2_files",
+    "texture_count": 2,
+    "embedded_images_covered": 2,
+    "standalone_3d_textures": 0,
+    "textures_above_class_cap": 0,
+    "raw_rgba8_equivalent_with_mips": 2097152,
+    "estimated_etc2_upper_bound_with_mips": 524352,
+    "actual_etc2_ctex_bytes": 349680,
+    "measurement_scope": "Theoretical all-texture GPU-equivalent estimate, not resident RAM or measured device memory. Actual compressed .ctex disk bytes verified after reimport; actual Android GPU residency requires hardware profiling.",
+    "unchanged_staged_glb_sha256": true,
+    "unchanged_source_glb_sha256": false,
+    "ui_icons_untouched": true,
+    "textures": [
+      {
+        "pack": "natural_assets/Forest_Coastal_Ornamental_Flora_019.glb",
+        "image": "natural_assets/Forest_Coastal_Ornamental_Flora_019_flora_bark_fruit.jpg",
+        "width": 512,
+        "height": 512,
+        "source_sha256": "c08760b0d98ad4e2ec6c3e64deca590ff4ab4322f62e4bfa502c5165d09110e2",
+        "embedded_source_count": 1,
+        "has_alpha": false,
+        "dimension_cap": 512,
+        "above_class_cap": false,
+        "alpha_test_mipmap_coverage": false,
+        "alpha_test_threshold": null,
+        "estimated_rgba8_with_mips": 1398100,
+        "etc2_upper_bound_blocks_with_mips": 349552,
+        "actual_etc2_ctex_bytes": 174828,
+        "archive_required_path": "assets/.godot/imported/Forest_Coastal_Ornamental_Flora_019_flora_bark_fruit.jpg-9220b3589cac4956cf1395b312c42962.etc2.ctex"
+      },
+      {
+        "pack": "natural_assets/Forest_Coastal_Ornamental_Flora_019.glb",
+        "image": "natural_assets/Forest_Coastal_Ornamental_Flora_019_flora_sprays.png",
+        "width": 512,
+        "height": 256,
+        "source_sha256": "30e630074aaf97b5c083004eedd0a011f4ee4b93224b841d5c1b7982424efba2",
+        "embedded_source_count": 1,
+        "has_alpha": true,
+        "dimension_cap": 512,
+        "above_class_cap": false,
+        "alpha_test_mipmap_coverage": true,
+        "alpha_test_threshold": 0.42,
+        "estimated_rgba8_with_mips": 699052,
+        "etc2_upper_bound_blocks_with_mips": 174800,
+        "actual_etc2_ctex_bytes": 174852,
+        "archive_required_path": "assets/.godot/imported/Forest_Coastal_Ornamental_Flora_019_flora_sprays.png-f15a3ebd984a90542edb8a1fb3fed967.etc2.ctex"
+      }
+    ]
+  },
+  "etc2_each_file_sha256": {
+    "assets/.godot/imported/Forest_Coastal_Ornamental_Flora_019_flora_bark_fruit.jpg-9220b3589cac4956cf1395b312c42962.etc2.ctex": "fc099ada10da3bf373a70bfebd2cb9c9ca0d9ce242ed45a80ec914bf541771ae",
+    "assets/.godot/imported/Forest_Coastal_Ornamental_Flora_019_flora_sprays.png-f15a3ebd984a90542edb8a1fb3fed967.etc2.ctex": "1d55c230e0c5cc3440a1f6f8d7607a88dd403b406c384f783cbebe5e85865d20"
+  },
+  "all_active_C2_canopy_roles": 4,
+  "remaining_verified_future_only_C2_roles": 28,
+  "blocked_C2_roles": 7,
+  "tests": {
+    "production_two_pack_driver": "V1_GEOMETRY_REPRODUCIBLE packs=2 bytes=5210644 source_packs=2",
+    "production_verify_only": "V1_GEOMETRY_REPRODUCIBLE packs=2 bytes=5210644 verify_only=1",
+    "geometry_import_checks": 38,
+    "actual_compact_flora_policy_checks": 2476,
+    "actual_legacy_flora_policy_checks": 2432,
+    "actual_mobile_lod_headless_checks": 1896,
+    "actual_mobile_lod_rendered_checks": 1900,
+    "mandatory_stage_unit_tests": 11,
+    "stage_and_adjacent_python_test_invocations": 23,
+    "of_which_duplicate_registered_checks": 3,
+    "all_reported_failures": 0
+  },
+  "host_render_backend": "Godot 4.8 / OpenGL ES 3.2 Mesa llvmpipe",
+  "fresh_full_ci_required": true,
+  "source_and_archive_files_deleted": 0
+}
