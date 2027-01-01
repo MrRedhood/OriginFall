@@ -1,0 +1,457 @@
+{
+  "by_era": {
+    "Bronze Age": {
+      "recipes_playable": 142,
+      "recipes_reference_only": 2,
+      "recipes_total": 144,
+      "resources_playable": 125,
+      "resources_reference_only": 79,
+      "resources_total": 204
+    },
+    "Classical": {
+      "recipes_playable": 16,
+      "recipes_reference_only": 8,
+      "recipes_total": 24,
+      "resources_playable": 16,
+      "resources_reference_only": 30,
+      "resources_total": 46
+    },
+    "Copper Age": {
+      "recipes_playable": 0,
+      "recipes_reference_only": 1,
+      "recipes_total": 1,
+      "resources_playable": 0,
+      "resources_reference_only": 8,
+      "resources_total": 8
+    },
+    "Far Future": {
+      "recipes_playable": 0,
+      "recipes_reference_only": 2,
+      "recipes_total": 2,
+      "resources_playable": 1,
+      "resources_reference_only": 10,
+      "resources_total": 11
+    },
+    "Industrial": {
+      "recipes_playable": 192,
+      "recipes_reference_only": 33,
+      "recipes_total": 225,
+      "resources_playable": 162,
+      "resources_reference_only": 258,
+      "resources_total": 420
+    },
+    "Iron Age": {
+      "recipes_playable": 1,
+      "recipes_reference_only": 2,
+      "recipes_total": 3,
+      "resources_playable": 2,
+      "resources_reference_only": 6,
+      "resources_total": 8
+    },
+    "Medieval": {
+      "recipes_playable": 1,
+      "recipes_reference_only": 14,
+      "recipes_total": 15,
+      "resources_playable": 0,
+      "resources_reference_only": 23,
+      "resources_total": 23
+    },
+    "Modern": {
+      "recipes_playable": 2,
+      "recipes_reference_only": 8,
+      "recipes_total": 10,
+      "resources_playable": 6,
+      "resources_reference_only": 18,
+      "resources_total": 24
+    },
+    "Neolithic": {
+      "recipes_playable": 265,
+      "recipes_reference_only": 16,
+      "recipes_total": 281,
+      "resources_playable": 320,
+      "resources_reference_only": 189,
+      "resources_total": 509
+    },
+    "Space Age": {
+      "recipes_playable": 0,
+      "recipes_reference_only": 2,
+      "recipes_total": 2,
+      "resources_playable": 0,
+      "resources_reference_only": 13,
+      "resources_total": 13
+    },
+    "Stone Age": {
+      "recipes_playable": 142,
+      "recipes_reference_only": 6,
+      "recipes_total": 148,
+      "resources_playable": 250,
+      "resources_reference_only": 1067,
+      "resources_total": 1317
+    }
+  },
+  "by_token": [
+    {
+      "label": "Ceramic / Basic",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "ceramic.basic"
+    },
+    {
+      "label": "Electric / Civilian Parts",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "electric.civilian_parts"
+    },
+    {
+      "label": "Fiber / Aromatic Stock",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "reference_only",
+      "token_id": "fiber.aromatic_stock"
+    },
+    {
+      "label": "Fiber / Felt",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "fiber.felt"
+    },
+    {
+      "label": "Fiber / Finish",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "reference_only",
+      "token_id": "fiber.finish"
+    },
+    {
+      "label": "Fiber / Leather",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "fiber.leather"
+    },
+    {
+      "label": "Fiber / Prepare",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "fiber.prepare"
+    },
+    {
+      "label": "Fiber / Rope",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "fiber.rope"
+    },
+    {
+      "label": "Fiber / Spin",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "fiber.spin"
+    },
+    {
+      "label": "Fiber / Weave",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "fiber.weave"
+    },
+    {
+      "label": "Food / Baking",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "food.baking"
+    },
+    {
+      "label": "Food / Dairy",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "reference_only",
+      "token_id": "food.dairy"
+    },
+    {
+      "label": "Food / Ferment",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "food.ferment"
+    },
+    {
+      "label": "Food / Hearth",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "food.hearth"
+    },
+    {
+      "label": "Food / Mill",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "food.mill"
+    },
+    {
+      "label": "Food / Oil",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "food.oil"
+    },
+    {
+      "label": "Food / Prepare",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "food.prepare"
+    },
+    {
+      "label": "Food / Preserve",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "food.preserve"
+    },
+    {
+      "label": "Food / Refined",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "food.refined"
+    },
+    {
+      "label": "Food / Starch",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "food.starch"
+    },
+    {
+      "label": "Fuel / Charcoal stock preparation",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "fuel.charcoal"
+    },
+    {
+      "label": "Future / Fictional Material",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "reference_only",
+      "token_id": "future.fictional_material"
+    },
+    {
+      "label": "Adobe material preparation and non-fired curing",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "masonry.adobe"
+    },
+    {
+      "label": "Masonry / Concrete",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "masonry.concrete"
+    },
+    {
+      "label": "Masonry / Material Supply",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "reference_only",
+      "token_id": "masonry.material_supply"
+    },
+    {
+      "label": "Masonry / Mortar",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "masonry.mortar"
+    },
+    {
+      "label": "Civilian construction / Small hand-worked glass panes",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "material.civilian_hand_glass"
+    },
+    {
+      "label": "Material / Glass Finish",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "material.glass_finish"
+    },
+    {
+      "label": "Material / Glass Supply",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "reference_only",
+      "token_id": "material.glass_supply"
+    },
+    {
+      "label": "Abstract herbal care supply preparation",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "medical.herbal_supply"
+    },
+    {
+      "label": "Metal / Abstract bloomery stock working",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "metal.bloomery"
+    },
+    {
+      "label": "Civilian construction / Steel stock working",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "metal.civilian_steel"
+    },
+    {
+      "label": "Metal / Finish",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "metal.finish"
+    },
+    {
+      "label": "Space / Civilian Fabrication",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "reference_only",
+      "token_id": "space.civilian_fabrication"
+    },
+    {
+      "label": "Stone / Aggregate",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "stone.aggregate"
+    },
+    {
+      "label": "Stone / Cut",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "stone.cut"
+    },
+    {
+      "label": "Water / Treatment",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "reference_only",
+      "token_id": "water.treatment"
+    },
+    {
+      "label": "Wood / Basic",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "wood.basic"
+    },
+    {
+      "label": "Wood / Beams",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "wood.beams"
+    },
+    {
+      "label": "Wood / Drying",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "wood.drying"
+    },
+    {
+      "label": "Wood / Panels",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "reference_only",
+      "token_id": "wood.panels"
+    },
+    {
+      "label": "Wood / Sawmill",
+      "recipes_playable": 0,
+      "recipes_reference_only": 0,
+      "recipes_total": 0,
+      "status": "playable",
+      "token_id": "wood.sawmill"
+    }
+  ],
+  "era_count": 11,
+  "playability_manifest_sha256": "ca6225013c9d2faa60cc48cd5fef3d0c8cb17abc12b7f39c34c6fe771f84c3ac",
+  "playable_token_count": 33,
+  "production_catalog_sha256": "b3894b159ebed372bee43085cc2d2f6202345199c6b165acd5a76c127794dc0f",
+  "reference_only_token_count": 9,
+  "reference_only_token_ids": [
+    "fiber.aromatic_stock",
+    "fiber.finish",
+    "food.dairy",
+    "future.fictional_material",
+    "masonry.material_supply",
+    "material.glass_supply",
+    "space.civilian_fabrication",
+    "water.treatment",
+    "wood.panels"
+  ],
+  "schema": 1,
+  "scope": "read_only_era_technology_completeness",
+  "task_id": "AG-A06",
+  "technology_token_count": 42,
+  "unmapped_era_recipes": 0,
+  "unmapped_era_resources": 0,
+  "zero_playable_recipe_eras": [
+    "Copper Age",
+    "Space Age",
+    "Far Future"
+  ]
+}

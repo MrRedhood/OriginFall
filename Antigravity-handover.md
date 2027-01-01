@@ -511,3 +511,19 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 - **Asset changes:** None (read-only card coverage manifest).
 - **Integration:** Dot can add explicit alias-to-original card/profile links for `BLD-920010`/`BLD-930001–930013` and thumbnails/profiles for the 7 `LGT-*` plans where appropriate.
 - **Next agent:** **AG-A05** exact missing-material/species provenance checks or **AG-A03** next batch of unreviewed non-keyword reference plans.
+
+### 2027-01-01 09:00 IST — Antigravity — Task AG-A06
+- **State:** standalone audit/manifest implemented and tested — ready for Dot review (released; **NOT in-game**)
+- **Base main SHA / result commit SHA:** `bd613eda` / committing & pushing next
+- **Exclusive paths:** `antigravity/tools/ag_a06_era_completeness.py`, `antigravity/tests/test_ag_a06_era_completeness.py` (1 test), `antigravity/modules/AG-A06/{era_completeness.json,era_completeness.md}`.
+- **What changed:** Reconciled all **11 eras** (`Stone Age` → `Far Future`), **42 technology tokens**, **2,583 resources**, and **855 recipes** against live `city_playability_manifest.json` (`ca622501...`). Zero live runtime or asset edits.
+- **Evidence:**
+  - `python3 -W error antigravity/tests/test_ag_a06_era_completeness.py -v` → 1/1 OK in 0.011s.
+  - `python3 -W error antigravity/tools/ag_a06_era_completeness.py --repo-root . --out-dir antigravity/modules/AG-A06` → `AG-A06 eras=11 tokens=33/42 zero_recipe_eras=3`.
+  - **Zero-playable-recipe eras:** `Copper Age` (0/1), `Space Age` (0/2), `Far Future` (0/2).
+  - **Thin eras:** `Iron Age` (1/3), `Medieval` (1/15), `Modern` (2/10).
+  - **9 reference-only tech tokens:** `fiber.aromatic_stock`, `fiber.finish`, `food.dairy`, `future.fictional_material`, `masonry.material_supply`, `material.glass_supply`, `space.civilian_fabrication`, `water.treatment`, `wood.panels`.
+  - Godot/CI checks: **unrun — Dot cloud required**.
+- **Asset changes:** None (read-only completeness map).
+- **Integration:** Use to prioritize real early/mid-era gap closures (`Copper Age`, `Iron Age`, `Medieval`, `Modern`) before exotic late-era content.
+- **Next agent:** **AG-W08** (standalone livestock movement/split-herd & care contract) or **AG-A05** specific missing-species provenance.
