@@ -71,6 +71,16 @@ func _run()->void:
 	settings.master_muted=false;d.set_preferences(settings)
 	d.set_world(null)
 	check(d.audio_snapshot().track=="OriginFall Theme" and d.audio_snapshot().simultaneous==1 and d._music.stream.loop,"Returning menu restores separate main theme")
+	# Real shutdown must release the active backend decoder, not just the
+	# scene's stream property. Hold only weak playback refs to prove release.
+	var active:=d._music.get_stream_playback()
+	var playback_ref:WeakRef=weakref(active) if active!=null else null
+	active=null
+	check(playback_ref!=null,"Actual playing menu decoder captured before shutdown")
+	check(await d.drain_shutdown(),"Actual detached audio-server playback ownership drains before graceful exit")
+	check(playback_ref!=null and playback_ref.get_ref()==null and d.shutdown_drained() and d.audio_snapshot().simultaneous==0 and not d.audio_snapshot().music_loaded,"No decoder or active owned stream after shutdown")
+	d.set_world(context);d.set_preferences(settings);d._next_track()
+	check(d.audio_snapshot().simultaneous==0 and not d.audio_snapshot().music_loaded,"Closed director cannot restart soundtrack from late scene/preferences/finished callbacks")
 	context.free();d.free()
 	# Real scene bridge, not just direct scheduler. The same single director
 	# spans menu/world/return, and committed settings survive local storage.
@@ -95,6 +105,8 @@ func _run()->void:
 		await process_frame
 		if c.world==null:break
 	check(c.audio_director.get_instance_id()==instance_id and c.audio_director.audio_snapshot().track=="OriginFall Theme" and c.audio_director.audio_snapshot().simultaneous==1,"Actual return bridge uses same player and theme")
-	c.free()
+	# Exercise the actual menu Exit signal (not a synthetic direct quit).
+	c.menu.exit_requested.emit()
+	check(c._exiting and c.audio_director._closing and c.audio_director.audio_snapshot().simultaneous==0 and not c.audio_director.audio_snapshot().music_loaded,"Actual confirmed menu Exit stops and detaches audio before process shutdown")
 	print("CITY_AUDIO_QA checks=",checks," failures=",failures," music_tracks=5 simultaneous_cap=5")
-	quit(1 if failures else 0)
+	if failures:quit(1)

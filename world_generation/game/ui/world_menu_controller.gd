@@ -39,6 +39,7 @@ var _started_ms:=0
 var _next_world_poll_ms:=0
 var _world_input_flags:Vector2i=Vector2i.ZERO
 var _startup_clock_release:WeakRef
+var _exiting:=false
 var audio_director
 
 func _ready()->void:
@@ -50,9 +51,9 @@ func _ready()->void:
 	print("ORIGINFALL_MENU_READY ticks_ms=",Time.get_ticks_msec())
 
 func _start_audio()->void:
-	if is_instance_valid(audio_director) or not is_inside_tree():return
+	if _exiting or is_instance_valid(audio_director) or not is_inside_tree():return
 	await get_tree().process_frame
-	if not is_inside_tree():return
+	if _exiting or not is_inside_tree():return
 	audio_director=AudioDirector.new();audio_director.name="OriginFallAudio"
 	audio_director.set_preferences(menu.settings);add_child(audio_director)
 	menu.preferences_saved.connect(audio_director.set_preferences)
@@ -69,7 +70,7 @@ func _show_menu()->void:
 	menu.native_seeded_requested.connect(_start_seeded_native_world)
 
 func _start_world(seed:int,restore:bool)->void:
-	if world!=null or not _pending.is_empty():return
+	if _exiting or world!=null or not _pending.is_empty():return
 	var request={"path":WORLD_PATH,"seed":seed,"restore":restore,"native":false,"difficulty":menu.requested_difficulty(),"climate":menu.requested_climate(),"graphics":storage.graphics_preferences(menu.settings).duplicate(true)}
 	if not restore and menu.has_method("requested_start_site"):request["start_site"]=menu.requested_start_site(seed)
 	# Existing injected test/alternate scenes retain deterministic immediate
@@ -93,7 +94,7 @@ func _start_seeded_native_world()->void:
 	_request_native("res://native_generated_geographic_preview.tscn")
 
 func _request_native(path:String)->void:
-	if world!=null or not _pending.is_empty():return
+	if _exiting or world!=null or not _pending.is_empty():return
 	_request_world({"path":path,"native":true,"restore":false,"graphics":storage.graphics_preferences(menu.settings).duplicate(true)})
 
 func _request_world(request:Dictionary)->void:
@@ -281,7 +282,12 @@ func _return_to_menu()->void:
 	menu.show();menu.show_home()
 
 func _exit_requested()->void:
-	if world==null and _pending.is_empty():get_tree().quit()
+	if _exiting or world!=null or not _pending.is_empty():return
+	_exiting=true
+	# Stop audio before engine shutdown so an active Vorbis decoder is not
+	# stranded in the audio server. This is bounded and driver-aware.
+	if is_instance_valid(audio_director):await audio_director.drain_shutdown()
+	if is_inside_tree():get_tree().quit()
 
 func _exit_tree()->void:
 	# Scene resources are detached data until the selected PackedScene

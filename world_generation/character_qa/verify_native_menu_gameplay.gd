@@ -40,6 +40,9 @@ func _run()->void:
 	await process_frame
 	ck(controller.world==null and controller.menu.visible,"Safe menu return; no duplicate live worlds")
 	ck(not is_instance_valid(scene),"Native world node released")
+	ck(is_instance_valid(controller.audio_director) and controller.audio_director.audio_snapshot().music_playing,"Actual return-to-menu soundtrack active before app teardown")
+	ck(await controller.audio_director.drain_shutdown(),"Actual native menu teardown drains detached audio-server decoder before controller disposal")
+	ck(controller.audio_director.shutdown_drained() and not controller.audio_director.audio_snapshot().music_loaded and controller.audio_director.audio_snapshot().simultaneous==0,"No retained playable audio stream at native controller teardown")
 	controller.free()
 	print("NATIVE MENU GAMEPLAY checks=",checks," failures=",failures)
 	quit(1 if failures else 0)

@@ -16,6 +16,7 @@ const WORK:="res://game/audio/ambient_work.ogg"
 const CONTEXT_INTERVAL_MS:=1200
 const FADE_SECONDS:=1.4
 const MAX_PLAYERS:=5
+const SHUTDOWN_DEADLINE_MS:=500
 var _music:AudioStreamPlayer
 var _ambient:Dictionary={}
 var _work:AudioStreamPlayer
@@ -32,6 +33,8 @@ var _last_process_msec:=0
 var _music_failed:Dictionary={}
 var _load_failures:Dictionary={}
 var _last_context:Dictionary={}
+var _closing:=false
+var _shutdown_playbacks:Array[WeakRef]=[]
 
 func _ready()->void:
 	process_mode=Node.PROCESS_MODE_ALWAYS
@@ -51,14 +54,15 @@ func _player(title:String,bus:StringName)->AudioStreamPlayer:
 	return p
 
 func set_preferences(settings:Dictionary)->void:
+	if _closing:return
 	_settings=settings.duplicate(true)
 	if is_instance_valid(_music):_apply_preferences()
 
 func _music_allowed()->bool:
-	return _foreground and not bool(_settings.get("master_muted",false)) and not bool(_settings.get("music_muted",false)) and float(_settings.get("music_volume",.55))>0 and float(_settings.get("master_volume",.75))>0
+	return not _closing and _foreground and not bool(_settings.get("master_muted",false)) and not bool(_settings.get("music_muted",false)) and float(_settings.get("music_volume",.55))>0 and float(_settings.get("master_volume",.75))>0
 
 func _sfx_allowed()->bool:
-	return _foreground and not bool(_settings.get("master_muted",false)) and not bool(_settings.get("sfx_muted",false)) and float(_settings.get("sfx_volume",.65))>0 and float(_settings.get("master_volume",.75))>0
+	return not _closing and _foreground and not bool(_settings.get("master_muted",false)) and not bool(_settings.get("sfx_muted",false)) and float(_settings.get("sfx_volume",.65))>0 and float(_settings.get("master_volume",.75))>0
 
 func _apply_preferences()->void:
 	Storage.new().apply_audio(_settings)
@@ -102,6 +106,7 @@ func _play_song(song:AudioStreamOggVorbis)->void:
 	_music.stop();_music.stream=song;_music.volume_db=-80;_music.stream_paused=false;_music_gain=0.0;_music.play()
 
 func _next_track()->void:
+	if _closing:return
 	if _mode=="menu":
 		_music.stream=null
 		if _music_allowed():_start_track()
@@ -111,6 +116,7 @@ func _next_track()->void:
 	if _music_allowed():_start_track()
 
 func set_world(world:Node)->void:
+	if _closing:return
 	_world=weakref(world) if is_instance_valid(world) else null
 	_silence_world()
 	_next_context=0
@@ -129,12 +135,62 @@ func _silence_world()->void:
 	_work_seen.clear();_last_context={}
 
 func _notification(what:int)->void:
+	if _closing:return
 	if what==NOTIFICATION_APPLICATION_PAUSED:
 		_foreground=false
 		if is_instance_valid(_music):_apply_preferences()
 	elif what==NOTIFICATION_APPLICATION_RESUMED:
 		_foreground=true
 		if is_instance_valid(_music):_apply_preferences()
+
+
+# The audio server owns active decoder/playback refs independently of the
+# scene tree. Explicitly stop and detach every stream before a graceful app
+# exit; do not rely on AudioStreamPlayer destruction during engine teardown.
+func begin_shutdown()->void:
+	if _closing:return
+	_closing=true
+	set_process(false)
+	_world=null
+	if is_instance_valid(_music):
+		if _music.finished.is_connected(_next_track):_music.finished.disconnect(_next_track)
+		_remember_shutdown_playback(_music)
+		_music.stop();_music.stream=null;_music.volume_db=-80
+	for row in _ambient.values():
+		if is_instance_valid(row.player):_remember_shutdown_playback(row.player)
+	if is_instance_valid(_work):_remember_shutdown_playback(_work)
+	_silence_world()
+
+func _remember_shutdown_playback(player:AudioStreamPlayer)->void:
+	if not player.has_stream_playback():return
+	var playback:=player.get_stream_playback()
+	if playback!=null:_shutdown_playbacks.append(weakref(playback))
+
+func shutdown_pending_playbacks()->int:
+	var pending:=0
+	for reference in _shutdown_playbacks:
+		if reference.get_ref()!=null:pending+=1
+	return pending
+
+func shutdown_drained()->bool:
+	return _closing and shutdown_pending_playbacks()==0
+
+func drain_shutdown()->bool:
+	begin_shutdown()
+	# Let the actual audio server release detached playback objects. The
+	# weak references prove ownership was released; no arbitrary fake wait.
+	# A stalled driver must never trap the user trying to exit.
+	var began:=Time.get_ticks_msec()
+	var deadline:=began+SHUTDOWN_DEADLINE_MS
+	while not shutdown_drained() and is_inside_tree() and Time.get_ticks_msec()<deadline:
+		await get_tree().process_frame
+	var drained:=shutdown_drained()
+	if not drained:push_warning("Audio shutdown still has %d detached decoder playback(s) after %d ms; exit remains available."%[shutdown_pending_playbacks(),Time.get_ticks_msec()-began])
+	return drained
+
+func _exit_tree()->void:
+	# Covers scene disposal and OS-driven teardown as well as normal Exit.
+	begin_shutdown()
 
 func _visible_context()->Dictionary:
 	if not _sfx_allowed() or _world==null:return {}
