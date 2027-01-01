@@ -3,6 +3,11 @@ extends "res://game/tests/verify_tailor_workshop_session.gd"
 ## complete named-worker construction, all exact recipe station jobs and
 ## full producer ledger replay. No fake stock/output or automatic machinery.
 const Variants=preload("res://game/scripts/city_manual_workshop_variants.gd")
+const FoodVariants=preload("res://game/scripts/city_manual_food_variants.gd")
+const IndustrialVariants=preload("res://game/scripts/city_manual_industrial_variants.gd")
+func variant_ids()->Array:return Variants.ids().filter(func(id):return not IndustrialVariants.ROWS.has(id) and not FoodVariants.ROWS.has(id))
+func legacy_test_id(ids:Array)->String:return "BLD-000141"
+func result_marker()->String:return "MANUAL_WORKSHOP_VARIANTS_QA"
 func ensure_method(tech:String)->bool:
  if tech in s.current_techs():return true
  var nodes:Array=s.research.nodes.values().filter(func(n):return tech in n.grants)
@@ -19,7 +24,8 @@ func run()->void:
  var fingerprint:String=s.construction.catalog_fingerprint()
  var supply:=Supply.new(s.catalog);var scope:={"city_v2":true,"flora_revision":Binding.LATEST_REVISION}
  var p:=Profiles.new(s.catalog);p.construction_catalog=s.construction;p.bind_gameplay_scope(w,null,s.production)
- var ids:=Variants.ids();var total_recipes:=0
+ var ids:=variant_ids();var total_recipes:=0
+ var legacy_id:=legacy_test_id(ids)
  for id in ids:
   var d:Dictionary=s.construction.definition(id)
   var evidence:=Classifier.building(d,s.catalog,s.construction)
@@ -90,11 +96,11 @@ func run()->void:
   check(s.construction.workstations().any(func(row):return row.id==inst and row.definition_id==Variants.station(id) and row.visual_definition_id==id and row.recipe_ids==Variants.recipe_ids(id)),"Exact physical paid station in actual owner projection "+id)
  var verified:=checkpoint();var old:=verified.duplicate(true)
  for row in old.construction.buildings:
-  if row.id==physicals["BLD-000141"]:row.accepted_techs.erase("research."+Variants.gate("BLD-000141"))
+  if row.id==physicals[legacy_id]:row.accepted_techs.erase("research."+Variants.gate(legacy_id))
  var loaded:Dictionary=s.load_snapshot(old)
  if not need(not loaded.is_empty(),"Old empty charcoal exterior preserves old save"):quit(1);return
  e=loaded.ecology
- check(not s.construction.recipe_quote(physicals["BLD-000141"],"primitive_pit_charcoal_stock",s.current_techs(),s.current_era(),1).ready and not s.construction.workstations().any(func(row):return row.id==physicals["BLD-000141"]),"Unentitled old shell remains inert in job quote and station picker")
+ check(not s.construction.recipe_quote(physicals[legacy_id],Variants.recipe_ids(legacy_id)[0],s.current_techs(),s.current_era(),1).ready and not s.construction.workstations().any(func(row):return row.id==physicals[legacy_id]),"Unentitled old shell remains inert in job quote and station picker")
  loaded=s.load_snapshot(verified)
  if not need(not loaded.is_empty(),"Restore verified paid sites"):quit(1);return
  e=loaded.ecology
@@ -148,5 +154,5 @@ func run()->void:
  if not need(not loaded.is_empty(),"Full completed workshop history saved and restored"):quit(1);return
  e=loaded.ecology;check(checkpoint()==finished and s.construction.catalog_fingerprint()==fingerprint,"Exact unchanged historical catalog fingerprint and complete stock/work replay")
  s.close_site_clearance();await frames()
- print("MANUAL_WORKSHOP_VARIANTS_QA checks=",checks," failures=",failures," sites=",physicals.size()," completed_jobs=",completed," actual_craft_shifts=",shifts," outputs=",outputs," compact=",not Cobbler.enabled())
+ print(result_marker()+" checks=",checks," failures=",failures," sites=",physicals.size()," completed_jobs=",completed," actual_craft_shifts=",shifts," outputs=",outputs," compact=",not Cobbler.enabled())
  quit(int(failures>0))

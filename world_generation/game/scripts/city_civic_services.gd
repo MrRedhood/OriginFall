@@ -3,11 +3,13 @@ extends RefCounted
 ## care, not clinical disease or injury treatment. Each visit consumes finite
 ## inventory and a voluntary named worker shift. No stock, staff or campus
 ## means no service. Disease, mortality and essential rations are unchanged.
+const Targeted=preload("res://game/scripts/city_targeted_care.gd")
 const Camp=preload("res://game/scripts/settler_camp.gd")
 const SCHEMA:=1
 # Only saves containing actual advanced dispensary visits need the new
 # provenance-preserving history subtype. Legacy care-only saves remain exact.
 const DISPENSARY_SCHEMA:=2
+const TARGETED_SCHEMA:=3
 const MAX_DAY:=40000000
 const MAX_ACTIVE_DAYS:=36500
 const MAX_SHIFTS:=8
@@ -38,11 +40,16 @@ var _hospital_visits:=0
 func _init(world,production,construction)->void:
 	_world=world;_stock=production;_owner=construction
 func synchronized(day:int)->bool:return last_day==day
-func _receipt(day:int,dispensary:int=0)->String:
+func _receipt(day:int,dispensary:int=0,targeted:Dictionary={})->String:
 	# Preserve every old tier-only receipt. Distinct new provenance is part
 	# of the authoritative physical debit ID, not merely an optional label.
 	var id:="civic-care:%s:%d"%[str(_world.world_seed),day]
-	return id+(":dispensary:%d"%dispensary if dispensary>0 else "")
+	var base:=id+(":dispensary:%d"%dispensary if dispensary>0 else "")
+	if targeted.is_empty():return base
+	var ids:=targeted.keys();ids.sort()
+	var rows:PackedStringArray=[]
+	for definition in ids:rows.append("%s=%d"%[str(definition),int(targeted[definition])])
+	return base+":targeted:"+("|".join(rows)).sha256_text()
 func _whole(v,lo:int,hi:int)->bool:
 	return (v is int or v is float) and is_finite(float(v)) and float(v)==floor(float(v)) and float(v)>=lo and float(v)<=hi
 func _people(survival)->Dictionary:
@@ -51,25 +58,40 @@ func _people(survival)->Dictionary:
 	return out
 func _willing(id:String)->bool:
 	return ("%s:career:%s:care_worker"%[str(_world.world_seed),id]).sha256_text().left(8).hex_to_int()%1000>=250
+static func specification(id:String)->Dictionary:
+	return SPECS[id] if SPECS.has(id) else Targeted.spec(id)
+
 func _site_seats(definition_id:String)->int:
 	var d:Dictionary=_owner.definition(definition_id)
 	if d.is_empty():return 0
-	return mini(int(SPECS[definition_id].seats),int(d.get("capacity",0)))
+	if definition_id in Targeted.IDS:return int(Targeted.spec(definition_id).seats) if _owner.tile_placement_enabled() and Targeted.matches(d) else 0
+	return mini(int(SPECS[definition_id].seats),int(d.get("capacity",0))) if SPECS.has(definition_id) else 0
 func _sites(techs:Array,era:String)->Array:
 	var sites:Array=[]
 	for row in _owner.list_instances():
 		var id:=str(row.definition_id)
-		if not SPECS.has(id) or not _owner.is_operational(str(row.id)):continue
-		var d:Dictionary=_owner.definition(id);var spec:Dictionary=SPECS[id]
+		var spec:=specification(id)
+		if spec.is_empty() or not _owner.is_operational(str(row.id)):continue
+		var d:Dictionary=_owner.definition(id)
+		if id in Targeted.IDS:
+			var center:Array=_owner.camp_center
+			if center.size()!=2 or _world.distance_m(center[0],center[1],float(row.lat),float(row.lon))>Targeted.REACH:continue
 		if d.is_empty() or spec.research not in techs or not _stock.catalog.era_allows(era,Camp.required(d,_owner.ERA_ORDER,true)):continue
 		var seats:=_site_seats(id)
 		if seats>0:sites.append({"station":str(row.id),"definition_id":id,"tier":spec.tier,"seats":seats})
-	sites.sort_custom(func(a,b):return str(a.tier)>str(b.tier) if a.tier!=b.tier else str(a.station)<str(b.station))
+	sites.sort_custom(func(a,b):
+		var a_targeted:bool=a.definition_id in Targeted.IDS
+		var b_targeted:bool=b.definition_id in Targeted.IDS
+		if a_targeted!=b_targeted:return a_targeted
+		return str(a.tier)>str(b.tier) if a.tier!=b.tier else str(a.station)<str(b.station))
 	return sites
 func _record(visits:Array)->Dictionary:
 	var out:Dictionary={"clinic":0,"hospital":0}
 	for visit in visits:
-		out[SPECS[visit.definition_id].tier]+=1
+		out[specification(visit.definition_id).tier]+=1
+		if visit.definition_id in Targeted.IDS:
+			if not out.has("targeted"):out["targeted"]={}
+			out.targeted[visit.definition_id]=int(out.targeted.get(visit.definition_id,0))+1
 		if visit.definition_id==DISPENSARY:out["dispensary"]=int(out.get("dispensary",0))+1
 	return out
 func _requirements(record:Dictionary)->Dictionary:
@@ -97,12 +119,12 @@ func report_since(day:int)->Array:
 	return out
 func benefits()->Dictionary:
 	var out:Dictionary={}
-	for row in _visits:out[row.entity_id]=int(SPECS[row.definition_id].relief)
+	for row in _visits:out[row.entity_id]=int(specification(row.definition_id).relief)
 	return out
 func staff_assignments()->Array:return _staff.duplicate(true)
 func expected_reservation_ids()->Dictionary:
 	var out:Dictionary={}
-	for key in _history:out[_receipt(int(key),int(_history[key].get("dispensary",0)))]=true
+	for key in _history:out[_receipt(int(key),int(_history[key].get("dispensary",0)),_history[key].get("targeted",{}))]=true
 	return out
 func view()->Dictionary:
 	var today:=_record(_visits)
@@ -136,6 +158,7 @@ func advance_day(day:int,survival,techs:Array,era:String,workers_already_used:in
 		pool=pool.slice(0,mini(maxi(0,free),pool.size()))
 	var staff:Array=[];var visits:Array=[]
 	var needed:Dictionary={}
+	var target_context:Dictionary={}
 	if _history.size()<MAX_ACTIVE_DAYS:
 		for site in _sites(techs,era):
 			if staff.size()>=MAX_SHIFTS or pool.is_empty() or candidates.is_empty():break
@@ -145,20 +168,25 @@ func advance_day(day:int,survival,techs:Array,era:String,workers_already_used:in
 				for id in pool:
 					if _willing(id):worker=id;break
 			if worker.is_empty() or worker not in pool or not _willing(worker):break
-			var spec:Dictionary=SPECS[site.definition_id]
-			var seats:int=mini(int(site.seats),candidates.size())
+			var spec:=specification(site.definition_id)
+			var eligible:Array=candidates
+			if site.definition_id in Targeted.IDS:
+				if target_context.is_empty():target_context=Targeted.context(survival,day)
+				eligible=candidates.filter(func(id):return Targeted.eligible(spec,people[id],survival,day,target_context))
+			var seats:int=mini(int(site.seats),eligible.size())
 			for input in spec.inputs:
 				seats=mini(seats,floori(float(maxi(0,_stock.available(input)-int(needed.get(input,0))))/float(spec.inputs[input])))
 			if seats<=0:continue
 			pool.erase(worker)
 			staff.append({"entity_id":worker,"role":"care_worker","station":site.station,"definition_id":site.definition_id})
 			for i in seats:
-				var patient:String=candidates.pop_front()
+				var patient:String=eligible[i] if site.definition_id in Targeted.IDS else candidates.front()
+				candidates.erase(patient)
 				visits.append({"entity_id":patient,"station":site.station,"definition_id":site.definition_id,"worker_id":worker})
 				for input in spec.inputs:needed[input]=int(needed.get(input,0))+int(spec.inputs[input])
 	if not needed.is_empty():
 		var record:=_record(visits)
-		var receipt:=_receipt(day,int(record.get("dispensary",0)))
+		var receipt:=_receipt(day,int(record.get("dispensary",0)),record.get("targeted",{}))
 		if not _stock.reserve_inputs(needed,receipt):return {"ok":false,"reason":"Care supply reservation failed: "+str(_stock.last_error)}
 		if not _stock.consume_reservation(receipt):
 			_stock.release_reservation(receipt)
@@ -173,6 +201,7 @@ func advance_day(day:int,survival,techs:Array,era:String,workers_already_used:in
 # New visits have an explicit subset count, so old tier-aggregated
 # clinic history cannot be reinterpreted as the new advanced service.
 func validate_dispensary_research(purchased:Dictionary)->bool:
+	if not _validate_targeted_research(purchased):return false
 	var days:Array=[]
 	for key in _history:
 		if int(_history[key].get("dispensary",0))>0:days.append(int(key))
@@ -204,9 +233,47 @@ func validate_dispensary_research(purchased:Dictionary)->bool:
 		if int(_history[str(day)].dispensary)>available:return false
 	return true
 
+func _validate_targeted_research(purchased:Dictionary)->bool:
+	# Sweep paid site intervals once per exactly supported visual, rather than
+	# matching every historical visit against every current building.
+	var by_definition:Dictionary={}
+	for key in _history:
+		for id in _history[key].get("targeted",{}):
+			if not by_definition.has(id):by_definition[id]=[]
+			by_definition[id].append(int(key))
+	if by_definition.is_empty():return true
+	var sites:Array=_owner.list_instances(true)
+	for id in by_definition:
+		var spec:=Targeted.spec(id)
+		var days:Array=by_definition[id];days.sort()
+		var purchase:Variant=purchased.get(spec.gate,-1)
+		if not _whole(purchase,0,days[0]):return false
+		var changes:Dictionary={}
+		for row in sites:
+			if row.definition_id!=id:continue
+			var d:Dictionary=_owner.definition(id)
+			if not Targeted.matches(d) or int(row.stage_index)!=d.stages.size():continue
+			var center:Array=_owner.camp_center
+			if center.size()!=2 or _world.distance_m(center[0],center[1],float(row.lat),float(row.lon))>Targeted.REACH:continue
+			var paid:Dictionary=_stock.reservation("build:"+str(row.id)+":stage:"+str(d.stages.size()-1))
+			if paid.get("status")!="consumed":continue
+			var first:=maxi(maxi(int(row.created_day)+1,int(purchase)),floori(float(paid.hour)/24.0))
+			var end:=int(row.demolition.day)+1 if row.has("demolition") else MAX_DAY+1
+			if end<=first:continue
+			changes[first]=int(changes.get(first,0))+int(spec.seats)
+			changes[end]=int(changes.get(end,0))-int(spec.seats)
+		var times:Array=changes.keys();times.sort()
+		var cursor:=0;var available:=0
+		for d in days:
+			while cursor<times.size() and int(times[cursor])<=d:
+				available+=int(changes[times[cursor]]);cursor+=1
+			if int(_history[str(d)].targeted[id])>available:return false
+	return true
+
 func snapshot()->Dictionary:
 	var modern:bool=_history.values().any(func(record):return int(record.get("dispensary",0))>0)
-	return {"schema":DISPENSARY_SCHEMA if modern else SCHEMA,"last_day":last_day,"start_day":start_day,"staff":_staff.duplicate(true),"visits":_visits.duplicate(true),"history":_history.duplicate(true)}
+	var targeted:bool=_history.values().any(func(record):return record.has("targeted"))
+	return {"schema":TARGETED_SCHEMA if targeted else DISPENSARY_SCHEMA if modern else SCHEMA,"last_day":last_day,"start_day":start_day,"staff":_staff.duplicate(true),"visits":_visits.duplicate(true),"history":_history.duplicate(true)}
 
 func restore(raw:Variant,completed_day:int,survival,production_data:Dictionary)->bool:
 	if not raw is Dictionary or survival==null or not production_data.get("reservations") is Dictionary:return false
@@ -217,7 +284,7 @@ func restore(raw:Variant,completed_day:int,survival,production_data:Dictionary)-
 		if migrated_day<maxi(0,completed_day-1) or migrated_day>completed_day:return false
 		last_day=migrated_day;start_day=migrated_day;_history={};_staff=[];_visits=[];_clinic_visits=0;_hospital_visits=0
 		return true
-	if not _whole(raw.get("schema"),SCHEMA,DISPENSARY_SCHEMA) or not _whole(raw.get("last_day"),maxi(0,completed_day-1),completed_day) or not _whole(raw.get("start_day"),0,int(raw.last_day)):return false
+	if not _whole(raw.get("schema"),SCHEMA,TARGETED_SCHEMA) or not _whole(raw.get("last_day"),maxi(0,completed_day-1),completed_day) or not _whole(raw.get("start_day"),0,int(raw.last_day)):return false
 	var final_day:=int(raw.last_day)
 	if not (survival.synchronized(final_day) or (final_day>0 and survival.synchronized(final_day-1) and final_day==completed_day)):return false
 	if not raw.get("staff") is Array or raw.staff.size()>MAX_SHIFTS or not raw.get("visits") is Array or raw.visits.size()>MAX_PATIENTS or not raw.get("history") is Dictionary or raw.history.size()>MAX_ACTIVE_DAYS:return false
@@ -228,12 +295,25 @@ func restore(raw:Variant,completed_day:int,survival,production_data:Dictionary)-
 		var value:Variant=raw.history[key]
 		if not value is Dictionary or not _whole(value.get("clinic"),0,MAX_SHIFTS*4) or not _whole(value.get("hospital"),0,MAX_SHIFTS*6) or _count(value)<=0 or _count(value)>MAX_PATIENTS:return false
 		var has_dispensary:bool=value.has("dispensary")
-		if value.size()!=(3 if has_dispensary else 2) or (has_dispensary and (raw.schema!=DISPENSARY_SCHEMA or not _whole(value.dispensary,1,int(value.clinic)))):return false
-		var receipt:=_receipt(int(key),int(value.get("dispensary",0)));var real:Variant=production_data.reservations.get(receipt)
+		var has_targeted:bool=value.has("targeted")
+		if value.size()!=2+int(has_dispensary)+int(has_targeted) or (has_dispensary and (raw.schema<DISPENSARY_SCHEMA or not _whole(value.dispensary,1,int(value.clinic)))):return false
+		var counts:Dictionary={}
+		if has_targeted:
+			if raw.schema!=TARGETED_SCHEMA or not value.targeted is Dictionary or value.targeted.is_empty() or value.targeted.size()>Targeted.IDS.size():return false
+			var clinic:=int(value.get("dispensary",0));var hospital:=0
+			for id in value.targeted:
+				if not id is String or id not in Targeted.IDS or not _whole(value.targeted[id],1,MAX_PATIENTS):return false
+				counts[id]=int(value.targeted[id])
+				if Targeted.spec(id).tier=="clinic":clinic+=counts[id]
+				else:hospital+=counts[id]
+			if clinic>int(value.clinic) or hospital>int(value.hospital):return false
+		var receipt:=_receipt(int(key),int(value.get("dispensary",0)),counts);var real:Variant=production_data.reservations.get(receipt)
 		if not real is Dictionary or real.get("status")!="consumed" or not _whole(real.get("hour"),int(key)*24,int(key)*24) or real.get("requirements")!=_requirements(value):return false
 		expected[receipt]=true;history[key]={"clinic":int(value.clinic),"hospital":int(value.hospital)}
 		if has_dispensary:history[key]["dispensary"]=int(value.dispensary)
+		if has_targeted:history[key]["targeted"]=counts
 	if raw.schema==DISPENSARY_SCHEMA and not history.values().any(func(record):return int(record.get("dispensary",0))>0):return false
+	if raw.schema==TARGETED_SCHEMA and not history.values().any(func(record):return record.has("targeted")):return false
 	for id in production_data.reservations:
 		if str(id).begins_with("civic-care:") and not expected.has(id):return false
 	var known:Dictionary={}
@@ -242,11 +322,17 @@ func restore(raw:Variant,completed_day:int,survival,production_data:Dictionary)-
 	var workers:Dictionary={}
 	var patients:Dictionary={}
 	for row in raw.staff:
-		if not row is Dictionary or row.size()!=4 or not row.get("entity_id") is String or not people.has(row.entity_id) or workers.has(row.entity_id) or row.get("role")!="care_worker" or not row.get("station") is String or not SPECS.has(row.get("definition_id","")) or known.get(row.station)!=row.definition_id or station_workers.has(row.station):return false
+		if not row is Dictionary or row.size()!=4 or not row.get("entity_id") is String or not people.has(row.entity_id) or workers.has(row.entity_id) or row.get("role")!="care_worker" or not row.get("station") is String or specification(str(row.get("definition_id",""))).is_empty() or known.get(row.station)!=row.definition_id or station_workers.has(row.station):return false
 		if row.definition_id==DISPENSARY:
 			var facility:Dictionary=_owner.get_instance(row.station)
 			var d:Dictionary=_owner.definition(DISPENSARY)
-			if raw.schema!=DISPENSARY_SCHEMA or d.is_empty() or int(facility.stage_index)!=d.stages.size() or int(facility.created_day)>=final_day:return false
+			if raw.schema<DISPENSARY_SCHEMA or d.is_empty() or int(facility.stage_index)!=d.stages.size() or int(facility.created_day)>=final_day:return false
+		if row.definition_id in Targeted.IDS:
+			var facility:Dictionary=_owner.get_instance(row.station)
+			var d:Dictionary=_owner.definition(row.definition_id)
+			if raw.schema!=TARGETED_SCHEMA or not Targeted.matches(d) or int(facility.stage_index)!=d.stages.size() or int(facility.created_day)>=final_day:return false
+			var center:Array=_owner.camp_center
+			if center.size()!=2 or _world.distance_m(center[0],center[1],float(facility.lat),float(facility.lon))>Targeted.REACH:return false
 		var p:Dictionary=people[row.entity_id]
 		if not _willing(str(row.entity_id)) or final_day-int(p.birth_day)<18*365 or int(p.joined_day)>=final_day or (not bool(p.alive) and int(p.death_day)<final_day):return false
 		workers[row.entity_id]=1;station_workers[row.station]={"id":row.entity_id,"def":row.definition_id,"count":0}
@@ -254,6 +340,7 @@ func restore(raw:Variant,completed_day:int,survival,production_data:Dictionary)-
 		if not visit is Dictionary or visit.size()!=4 or not visit.get("entity_id") is String or not people.has(visit.entity_id) or patients.has(visit.entity_id) or not station_workers.has(visit.get("station","")):return false
 		var p:Dictionary=people[visit.entity_id];var station:Dictionary=station_workers[visit.station]
 		if int(p.joined_day)>=final_day or (not bool(p.alive) and int(p.death_day)<final_day) or visit.get("worker_id")!=station.id or visit.get("definition_id")!=station.def:return false
+		if station.def in Targeted.IDS and Targeted.spec(station.def).cohort=="child" and final_day-int(p.birth_day)>=18*365:return false
 		station.count+=1
 		if int(station.count)>_site_seats(station.def):return false
 		patients[visit.entity_id]=true

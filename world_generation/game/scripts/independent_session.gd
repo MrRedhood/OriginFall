@@ -781,7 +781,7 @@ func command_local_water(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)
 		return {"ok":false,"reason":"Invalid local water command"}
 	return collect_rainwater(raw.instance_id,actor_lat,actor_lon,day,WaterService.MAX_TRANSFER)
 
-const EXACT_SOURCE_TASKS:=["spring_water","halite"]
+const EXACT_SOURCE_TASKS:=["spring_water","halite"]+Loose.MineralOutcrop.RESOURCES
 const EXACT_SOURCE_CAMP_REACH_M:=160.0
 const SEARCH_TASKS:=["wood","stone","seeds","crops","herbs","animals"]+EXACT_SOURCE_TASKS
 # Transient presentation feed. No stock, worker or save ownership.
@@ -1047,7 +1047,8 @@ func queue_area(task:String,lat:float,lon:float,w:int,h:int,day:int)->Dictionary
 	var parts:=cell.split(":")
 	var order:={"x":int(parts[2]),"z":int(parts[3]),"w":w,"h":h,"day":day,"task":task}
 	if not _valid_area(order,day):return {"ok":false,"reason":"Choose an area inside the world"}
-	if not _exact_source_area_local(order,camp):return {"ok":false,"reason":"Spring and salt searches must stay within 160 m of the settlement marker"}
+	if task in Loose.MineralOutcrop.RESOURCES and not catalog.era_allows(current_era(),str(catalog.resource(task).get("era",""))):return {"ok":false,"reason":"Reach the resource era before collecting this mineral"}
+	if not _exact_source_area_local(order,camp):return {"ok":false,"reason":"Exact source searches must stay within 160 m of the settlement marker"}
 	for row in existing:
 		if _area_overlap(row,order):return {"ok":false,"reason":"Search area overlaps a pending order; choose distinct terrain"}
 	if task=="animals" and not construction.list_instances().any(func(r):return r.definition_id in Plots.LIVESTOCK_IDS and construction.structurally_ready(r.id)):
@@ -1090,7 +1091,11 @@ func _exact_source_walk_ok(task:String,point:Array,day:int)->bool:
 		var t:=float(i)/float(segments)
 		var lat:=lerpf(float(camp.point[0]),float(point[0]),t)
 		var lon:=lerpf(float(camp.point[1]),float(point[1]),t)
-		if not (Loose.SpringSeep.point_accessible(world,lat,lon,day) if task=="spring_water" else Loose.HaliteCoast.accessible(world,lat,lon,day)):return false
+		if task=="spring_water":
+			if not Loose.SpringSeep.point_accessible(world,lat,lon,day):return false
+		elif task=="halite":
+			if not Loose.HaliteCoast.accessible(world,lat,lon,day):return false
+		elif not Loose.MineralOutcrop.accessible(world,lat,lon,day):return false
 	return true
 
 func _area_points(order:Dictionary,day:int,slots:int)->Dictionary:
@@ -1444,7 +1449,7 @@ func haul_view(actor_lat:float,actor_lon:float,day:int)->Dictionary:
 		return {"ok":true,"haul":haul.view(day),"endpoints":haul.endpoint_views(actor_lat,actor_lon,day)}
 	var rows:Array=[]
 	for b in construction.building_view_nearest(actor_lat,actor_lon,320.0,48,HaulCatalog.IDS+Haul.Cache.LOCAL_HAUL_ADDITIONS):
-		if not Haul.Cache.haul_endpoint_supported(str(b.definition_id)) or b.status not in ["complete","repairing"]:continue
+		if not Haul.Cache.haul_endpoint_supported(str(b.definition_id)) or b.status not in ["complete","repairing"] or haul._site(str(b.id),false).is_empty():continue
 		var row:Dictionary=construction.local_cache_view(str(b.id),actor_lat,actor_lon,day)
 		if not row.is_empty():rows.append(row)
 	return {"ok":true,"haul":haul.view(day),"endpoints":rows}
@@ -2283,6 +2288,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 		if str(id).begins_with("manual:") and (not str(id).get_slice(":",1).is_valid_int() or int(str(id).get_slice(":",1))>int(serial)):return {}
 	var next_loose=Loose.new(next_ecology,next_stock)
 	if not next_loose.restore(data.loose):return {}
+	if not Loose.MineralOutcrop.validate_era_history(next_loose.receipts,next_construction,next_stock,next_camp,Camp.DAYS,Camp.TARGETS):return {}
 	var lserial=data.get("loose_serial",-1)
 	if not (lserial is int or lserial is float) or not is_finite(float(lserial)) or int(lserial)!=float(lserial) or lserial<0 or lserial>1000000000:return {}
 	for id in next_loose.receipts:
@@ -2537,7 +2543,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 				if Tailor.has(str(record.definition_id)):tailor_shell_seen=true
 				if ManualWorkshops.has(str(record.definition_id)):manual_shell_seen=true
 				if StorageBuildings.aux_guarded(str(record.definition_id)):
-					var gate:=StorageBuildings.AUX_AUTHORED_GATE
+					var gate:=StorageBuildings.aux_gate(str(record.definition_id))
 					if next_construction.research_family(str(record.definition_id))!=gate or not next_research.purchased.has(gate) or int(next_research.purchased[gate])>int(record.created_day) or "research."+gate not in record.accepted_techs:unproven_supply_shops[record.id]=true
 				if AdobePlans.is_plan(str(record.get("material_plan",""))):
 					if not next_research.purchased.has("family_1_industry") or int(next_research.purchased["family_1_industry"])>int(record.created_day) or "masonry.adobe" not in record.accepted_techs:return {}
@@ -2563,6 +2569,15 @@ func _restore_validated(data:Dictionary)->Dictionary:
 				if parts.size()==3 and unproven_supply_shops.has(parts[1]):return {}
 			for id in data.construction.get("storage_filters",{}).get("entries",{}):
 				if unproven_supply_shops.has(id):return {}
+			# A queued arrival reserves destination space before the first
+			# cache receipt exists. Both endpoint histories and standing rules
+			# require the original research entitlement, not a later grant.
+			if next_haul!=null:
+				for row in next_haul.jobs.values():
+					if unproven_supply_shops.has(str(row.source)) or unproven_supply_shops.has(str(row.destination)):return {}
+				for row in next_haul._replenishment.values():
+					if unproven_supply_shops.has(str(row.source)) or unproven_supply_shops.has(str(row.destination)):return {}
+
 		# Actual jobs at historical manual shell aliases need the original
 		# family purchased no later than placement and the exact method no
 		# later than dispatch. Empty historical shells gain nothing on load.

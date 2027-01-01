@@ -16,6 +16,7 @@ const MagnetiteMargin=preload("res://game/scripts/river_magnetite_margin_stock.g
 const PumiceMargin=preload("res://game/scripts/pumice_margin_stock.gd")
 const SpringSeep=preload("res://game/scripts/spring_seep_stock.gd")
 const HaliteCoast=preload("res://game/scripts/halite_coast_stock.gd")
+const MineralOutcrop=preload("res://game/scripts/mineral_outcrop_stock.gd")
 const SilicaNodule=preload("res://game/scripts/silica_nodule_stock.gd")
 const BAMBOO_SCHEMA:=3
 const REED_POOL_SCHEMA:=2
@@ -59,6 +60,9 @@ func _init(source_ecology,stock_backend)->void:
 	if HaliteCoast.enabled(world) and not production.catalog.has_resource(HaliteCoast.RESOURCE):return
 	if SilicaNodule.enabled(world):
 		for id in SilicaNodule.RESOURCES:
+			if not production.catalog.has_resource(id):return
+	if MineralOutcrop.enabled(world):
+		for id in MineralOutcrop.RESOURCES:
 			if not production.catalog.has_resource(id):return
 	if Botanical.enabled(world):
 		var products:=Botanical.products_for_revision(int(world.flora_revision()))
@@ -154,7 +158,26 @@ static func has_nearby_limestone(world,lat:float,lon:float)->bool:
 			if prior.get("resource_id")=="limestone":return true
 	return false
 
-static func geographic_source(world,row:int,col:int,allow_silica:bool=true)->Dictionary:
+# Verify actual granite already selected by an earlier source policy, not
+# a hypothetical deposit. The pre-silica lookup cannot recurse here.
+static func has_nearby_granite(world,lat:float,lon:float)->bool:
+	var visited:Dictionary={}
+	for i in 8:
+		var angle:=float(i)*TAU/8.0
+		for reach in [32.0,64.0,96.0]:
+			var p:Array=world.geodesic(lat,lon,reach*cos(angle),reach*sin(angle))
+			if not world.valid_location(p[0],p[1]):continue
+			var ix:=source_indices(world,p[0],p[1])
+			if visited.has(ix):continue
+			visited[ix]=true
+			var center:=source_point(world,ix[0],ix[1])
+			if center.is_empty() or world.distance_m(lat,lon,center[0],center[1])>MineralOutcrop.REACH_M:continue
+			# Only dry high foothills can contain this earlier source.
+			var prior:Dictionary=geographic_source(world,ix[0],ix[1],false)
+			if prior.get("resource_id")=="granite":return true
+	return false
+
+static func geographic_source(world,row:int,col:int,allow_silica:bool=true,allow_outcrop:bool=true)->Dictionary:
 	var pt:=source_point(world,row,col)
 	if pt.is_empty():return {}
 	var lat:float=pt[0];var lon:float=pt[1]
@@ -200,7 +223,9 @@ static func geographic_source(world,row:int,col:int,allow_silica:bool=true)->Dic
 		var salt:=HaliteCoast.candidate(world,row,col,lat,lon,s)
 		if not salt.is_empty():return salt
 		if not allow_silica:return {}
-		return SilicaNodule.candidate(world,row,col,lat,lon,s,has_nearby_limestone)
+		var silica:=SilicaNodule.candidate(world,row,col,lat,lon,s,has_nearby_limestone)
+		if not silica.is_empty() or not allow_outcrop:return silica
+		return MineralOutcrop.candidate(world,row,col,lat,lon,s,has_nearby_limestone,has_nearby_granite)
 	var capacity:=20+floori(n*17) if kind=="water" else 10+floori(n*13)
 	var source_id:="SITE:%s:%s:%s:%s"%[world.world_seed,row,col,resource]
 	var evidence:="Actual freshwater sampled point" if kind=="water" else "Actual eligible terrestrial landform; finite loose surface material only"
@@ -345,7 +370,7 @@ func _new_allowed(d:Dictionary)->bool:
 ## The planar area grid and historical loose-source grid have different origins:
 ## resolve the at-most-nine nearby centers, then verify actual membership.
 func exact_area_source(resource:String,lat:float,lon:float)->Dictionary:
-	if resource not in [SpringSeep.RESOURCE,HaliteCoast.RESOURCE] or not WildSeedSites.enabled(world) or not world.valid_location(lat,lon):return {}
+	if resource not in [SpringSeep.RESOURCE,HaliteCoast.RESOURCE]+MineralOutcrop.RESOURCES or not WildSeedSites.enabled(world) or not world.valid_location(lat,lon):return {}
 	var point:Array=world.global_meters(lat,lon)
 	var cell:=Vector2i(floori(float(point[0])/CELL_M),floori(float(point[1])/CELL_M))
 	var ij:=_site_indices(lat,lon)
@@ -362,7 +387,11 @@ func exact_area_source(resource:String,lat:float,lon:float)->Dictionary:
 			# Cheap actual terrain candidate rejection before resolving the
 			# full original-source precedence chain.
 			var base:Dictionary=world.sample_base(p[0],p[1],180)
-			var proposed:=SpringSeep.candidate(world,row,col,p[0],p[1],base) if resource==SpringSeep.RESOURCE else HaliteCoast.candidate(world,row,col,p[0],p[1],base)
+			var proposed:Dictionary={}
+			if resource==SpringSeep.RESOURCE:proposed=SpringSeep.candidate(world,row,col,p[0],p[1],base)
+			elif resource==HaliteCoast.RESOURCE:proposed=HaliteCoast.candidate(world,row,col,p[0],p[1],base)
+			else:proposed=MineralOutcrop.candidate(world,row,col,p[0],p[1],base,has_nearby_limestone,has_nearby_granite)
+			if not proposed.is_empty() and proposed.resource_id!=resource:continue
 			if proposed.is_empty():continue
 			var actual:=_site_definition(row,col)
 			if actual!=proposed:continue
@@ -433,6 +462,9 @@ func quote(id:String,lat:float,lon:float,era:String,permitted:bool=false,crew:bo
 	if SilicaNodule.is_nodule(d):
 		if _wild_seed_occupation_guard.is_valid() and not str(_wild_seed_occupation_guard.call(float(d.lat),float(d.lon),0.0)).is_empty():return {"ready":false,"reason":"Silica nodule is covered by construction"}
 		if not SilicaNodule.route_accessible(world,lat,lon,d,clock):return {"ready":false,"reason":"Silica nodules require safe dry local access"}
+	if MineralOutcrop.is_outcrop(d):
+		if _wild_seed_occupation_guard.is_valid() and not str(_wild_seed_occupation_guard.call(float(d.lat),float(d.lon),0.0)).is_empty():return {"ready":false,"reason":"Mineral outcrop is covered by construction"}
+		if not MineralOutcrop.route_accessible(world,lat,lon,d,clock):return {"ready":false,"reason":"Mineral outcrop requires safe dry local access"}
 	if SpringSeep.is_spring(d):
 		if _wild_seed_occupation_guard.is_valid() and not str(_wild_seed_occupation_guard.call(float(d.lat),float(d.lon),0.0)).is_empty():return {"ready":false,"reason":"Spring seep is covered by construction"}
 		if not SpringSeep.route_accessible(world,lat,lon,d,clock):return {"ready":false,"reason":"Spring seep requires an open, unfrozen source and safe dry access"}
@@ -488,7 +520,7 @@ func gather(cmd:Dictionary,lat:float,lon:float,era:String,permitted:bool=false,c
 	var q:=quote(id,lat,lon,era,true,crew)
 	if not q.ready:return _fail(q.reason)
 	if cmd.has("worker_id"):
-		if not SpringSeep.is_spring(q) and not HaliteCoast.is_crust(q):return _fail("Named exact-source shift requires a spring or salt crust")
+		if not SpringSeep.is_spring(q) and not HaliteCoast.is_crust(q) and not MineralOutcrop.is_outcrop(q):return _fail("Named exact-source shift requires a verified exact source")
 		if _named_source_day==clock and _named_source_workers.has(worker):return _fail("This named worker has already collected a source today")
 	if qty>q.available:return _fail("Insufficient finite source or destination capacity")
 	if q.kind=="wild_seed" and qty!=q.stock:return _fail("A wilderness seed cache must be collected once as a whole")
@@ -635,8 +667,9 @@ func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)-
 		if SpringSeep.is_spring(d) and not SpringSeep.water_open(world,d,int(r.day)):return false
 		if HaliteCoast.is_crust(d) and not HaliteCoast.accessible(world,float(d.lat),float(d.lon),int(r.day)):return false
 		if SilicaNodule.is_nodule(d) and not SilicaNodule.accessible(world,float(d.lat),float(d.lon),int(r.day)):return false
+		if MineralOutcrop.is_outcrop(d) and not MineralOutcrop.accessible(world,float(d.lat),float(d.lon),int(r.day)):return false
 		if r.has("worker_id"):
-			if not r.worker_id is String or not _request_ok(r.worker_id) or int(r.units)>EXACT_SOURCE_WORKER_MAX or not (SpringSeep.is_spring(d) or HaliteCoast.is_crust(d)):return false
+			if not r.worker_id is String or not _request_ok(r.worker_id) or int(r.units)>EXACT_SOURCE_WORKER_MAX or not (SpringSeep.is_spring(d) or HaliteCoast.is_crust(d) or MineralOutcrop.is_outcrop(d)):return false
 			var worker_day:="%d:%s"%[int(r.day),r.worker_id]
 			if named_workers.has(worker_day):return false
 			named_workers[worker_day]=true

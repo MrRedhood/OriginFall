@@ -22,3 +22,6 @@ Runtime limits are explicit: 64 ordered ancestors, 1 MiB of UTF-8 manifest data,
 - Actual current and historical membership tested for every 500 valid recipe and 2,370 resource IDs at all eight exact releases. The real 500 partial production job restores into a test-only additive future fixture, deterministic across budget choices, and rejects falsely claiming new stock under the 500 digest.
 - Existing historical additive replay and 500-recipe transaction tests remain mandatory. The new cohort gate is also registered in coding and independent test runners.
 - Host timing is not an Android measurement; startup and simulated 64-release timings depend on concurrent host load. No physical-device performance claim.
+
+### 2027-01-02 test-build sprint, first additive food release
+The exact 855-recipe catalog is preserved at `tests/fixtures/production_catalog_855.json` (SHA256 b3894b159ebed372bee43085cc2d2f6202345199c6b165acd5a76c127794dc0f). Added eight stock IDs and nine conserved game recipes without changing prior immutable entries. Generated 25-cohort manifest SHA256 eb2e3a5c4b6c9f2b5500405dca74f287d2f9d104d4e678def411f16aac6cd3fe; 86,458 membership/negative/size checks passed. Exact prior digest membership and pending production replay remain authoritative. This is additive catalog compatibility, not a new save schema.

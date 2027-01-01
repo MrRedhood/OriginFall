@@ -171,9 +171,11 @@ func run()->void:
 	ck(extracted==["aroma_basil_leaf","aroma_chamomile_flower","aroma_oregano_leaf","aroma_peppermint_leaf","aroma_sage_leaf","aroma_vetiver_root"],"Only the six witnessed extractions")
 	for id in extracted:
 		ck(recipes[id].input_chain_witness and recipes[id].stations==["BLD-000117"],"Sealed batch supplier witness "+id)
-	ck(resources.size()==2583 and recipes.size()==855 and resource_gaps==209 and recipe_gaps==240 and available.size()==679,"Exact supplier-input gaps after finite sources, hazel pruning and researched terminal purchases (not ordinary construction gaps)")
+	ck(resources.size()==2591 and recipes.size()==864 and resource_gaps==196 and recipe_gaps==205 and available.size()==722,"Exact supplier-input gaps after finite sources, hazel pruning and researched terminal purchases (not ordinary construction gaps)")
 	ck(resources["spring_water"].status=="playable" and resources["spring_water"].source_kinds==["nearby"],"Exact earned local spring water route with no invented producer or import")
 	ck(resources["halite"].status=="playable" and resources["halite"].source_kinds==["nearby"],"Exact finite coastal halite route with no invented producer or import")
+	for id in ["gypsum_rock","native_copper","cassiterite"]:
+		ck(resources[id].status=="playable" and resources[id].source_kinds==["nearby"] and resources[id].source_chain_witness and resources[id].producers.is_empty(),"Exact finite domestic outcrop route, no fabricated mine or producer "+id)
 	for id in ["chert","flint","boar_bone","boar_fat","boar_hide","boar_meat"]:
 		var kinds:Array=["nearby"] if id in ["chert","flint"] else (["carcass","hunting"] if id=="boar_meat" else ["hunting"])
 		ck(resources[id].status=="playable" and resources[id].source_kinds==kinds and resources[id].producers.is_empty() and resources[id].source_chain_witness,"Exact new finite source with no synthetic maker/import "+id)
@@ -199,6 +201,17 @@ func run()->void:
 	var raw_honey:Dictionary=resources["western_honey_bee_honey"]
 	ck(raw_honey.status=="playable" and raw_honey.source_kinds==["finite_external_trade"] and raw_honey.producers.is_empty() and raw_honey.source_chain_witness and raw_honey.finite_external_trade==[expected_honey_import] and supply.source_routes("western_honey_bee_honey",Binding.LATEST_REVISION,false).is_empty(),"Exact finite Western honeybee ingredient purchase only, no apiary or legacy route")
 	ck(resources["honey"].source_chain_witness and resources["honey"].source_kinds.is_empty() and recipes["city_107_sort_western_honey_bee_honey"].input_chain_witness and recipes["city_107_sort_western_honey_bee_honey"].stations==["BLD-000107","BLD-001027"],"Owned raw species honey traverses exact preexisting sorting station; generic honey is not imported")
+	var additional_ids:Array=MaterialTrade.ADDITIONAL_TERMINAL_IMPORTS.keys()
+	additional_ids.sort()
+	ck(additional_ids==["anise_seed","arabica_coffee_bean","aspergillus_oryzae_spore_culture","black_pepper_peppercorn","bronze_ingot","cayenne_pepper_fruit","copper_ingot","cumin_seed","english_oak_log","groundnut_seed","nile_tilapia_meat","paprika_pepper_fruit","refined_copper","robusta_coffee_bean","scots_pine_log","silver_birch_log","western_red_cedar_log"],"Exact additional finite import roster")
+	for id in additional_ids:
+		var expected:Dictionary=MaterialTrade.import_detail(id)
+		var routes:Array=supply.source_routes(id,Binding.LATEST_REVISION,true)
+		ck(resources[id].source_chain_witness and resources[id].status=="playable" and session.research.nodes.has(expected.gate) and session.research.nodes.has(expected.additional_gate),"Exact known imported stock and research gates "+id)
+		ck(routes.any(func(r):return r.kind=="finite_external_trade" and r.building_ids==[MaterialTrade.TERMINAL] and r.arrival_required and r.purchase_only and r.finite_initial_units==expected.units),"Only paid exact terminal import claim "+id)
+		ck(supply.source_routes(id,Binding.LATEST_REVISION,false).all(func(r):return r.kind!="finite_external_trade"),"No legacy import route "+id)
+	for id in ["camp_dry_nile_tilapia_meat","city_63_smoke_nile_tilapia_meat","dry_nile_tilapia_meat","city_134_manual_english_oak_log","city_135_manual_english_oak_log","city_season_english_oak_log","rice_koji_stock","soy_koji_stock","miso_stock","soy_sauce_stock"]:
+		ck(recipes[id].status=="playable" and recipes[id].input_chain_witness,"Newly witnessed exact executable chain "+id)
 	for id in ["eastern_honey_bee_honey","giant_honey_bee_honey","stingless_bee_melipona_honey"]:
 		ck(not resources[id].source_chain_witness and resources[id].source_kinds.is_empty() and not recipes["city_107_sort_"+id].input_chain_witness,"No fabricated substitute species honey or input witness "+id)
 	for fruit in ["blackberry","blueberry","raspberry","wild_apple","wild_pear","wild_strawberry"]:
@@ -233,6 +246,7 @@ func run()->void:
 		ck(families.size()==1 and families[0].rank==session.research.ages.find("Industrial") and "metal.civilian_steel" in families[0].grants,"Exact later-era research branch "+rid)
 	for rid in ["civilian_kiln_potash_flux","civilian_kiln_small_glass_pane"]:
 		var expected_stations:=["BLD-000040","BLD-930008"] if rid=="civilian_kiln_small_glass_pane" and preload("res://game/scripts/city_glass_workshop.gd").enabled() else ["BLD-000040"]
+		if rid=="civilian_kiln_potash_flux":expected_stations.append("BLD-000149")
 		ck(recipes[rid].stations==expected_stations and recipes[rid].input_chain_witness,"Exact paid handcraft chamber and source witness "+rid)
 		var families:Array=session.research.nodes.values().filter(func(row):return row.recipes.any(func(r):return r.id==rid))
 		ck(families.size()==1 and families[0].rank==session.research.ages.find("Industrial") and "material.civilian_hand_glass" in families[0].grants,"Exact later-era researched handcraft "+rid)
@@ -299,11 +313,11 @@ func run()->void:
 		research[id]={"status":n.playability,"playable_buildings":build_count,"reference_buildings":n.buildings.size()-build_count,"playable_recipes":recipe_count,"reference_recipes":n.recipes.size()-recipe_count,"reason":n.playability_reason}
 	for id in catalog.technology_ids():
 		techs[id]={"status":"playable" if needed.has(id) or id in Session.TECHS else "reference_only"}
-	ck(_counts(research)=={"playable":92,"reference_only":5} and _counts(techs)=={"playable":34,"reference_only":8},"Two direct material methods and two direct seed allocation methods; no invented grants")
+	ck(_counts(research)=={"playable":93,"reference_only":5} and _counts(techs)=={"playable":35,"reference_only":7},"Two direct material methods and two direct seed allocation methods; no invented grants")
 	for id in ["material_precision_prefab","material_modular_fabrication","agriculture_seed_selection","agriculture_seed_precision"]:
 		var method:Dictionary=research[id]
 		ck(method.status=="playable" and method.playable_buildings==0 and method.reference_buildings==0 and method.playable_recipes==0 and method.reference_recipes==0 and session.research.nodes[id].grants.is_empty() and id in Classifier.DIRECT_METHODS,"Direct paid research method only, not fabricated building or recipe unlock "+id)
-	ck(definitions.filter(func(d):return d.role=="exterior").size()==1507 and blocked_count==(1442-int(preload("res://game/scripts/city_raw_water_catalog.gd").timber_tier())) and actual_count==(2364+int(preload("res://game/scripts/city_census_office.gd").enabled())+int(preload("res://game/scripts/city_grain_elevator.gd").enabled())+int(preload("res://game/scripts/city_manual_reserve_depot.gd").enabled())+int(preload("res://game/scripts/city_glass_workshop.gd").enabled())+int(preload("res://game/scripts/city_segmented_raw_tank.gd").enabled())+int(preload("res://game/scripts/city_seed_bank.gd").enabled())+int(preload("res://game/scripts/city_wood_tool_workshop.gd").enabled())+int(preload("res://game/scripts/city_wood_tub_workshop.gd").enabled())+int(preload("res://game/scripts/city_cobbler_workshop.gd").enabled())) and buildings["PBL-000111"].status=="playable" and buildings["PBL-000161"].effects==["civic_information"] and buildings["PBL-000148"].effects==["finite_player_material_trade"] and buildings["BLD-000030"].effects==["owned_storage","local_cargo_transfer","finite_player_material_trade"] and buildings["BLD-000761"].effects==["owned_storage","local_cargo_transfer","finite_player_material_trade"] and buildings["BLD-930003"].status=="playable" and buildings["BLD-930004"].status=="playable" and buildings["BLD-000141"].effects==["manual_recipe"] and buildings["PBL-000177"].status=="reference_only" and buildings["BLD-000026"].status=="playable" and buildings["BLD-930001"].status=="playable" and buildings["BLD-930002"].status=="playable" and buildings["PBL-000075"].status=="reference_only","Exact original exterior definitions retained; verified paid yard, existing root cellar, notice board and two wastewater endpoints gain only exact effects")
+	ck(definitions.filter(func(d):return d.role=="exterior").size()==1507 and blocked_count==(1298-int(preload("res://game/scripts/city_raw_water_catalog.gd").timber_tier())) and actual_count==(2364+int(preload("res://game/scripts/city_census_office.gd").enabled())+int(preload("res://game/scripts/city_grain_elevator.gd").enabled())+int(preload("res://game/scripts/city_manual_reserve_depot.gd").enabled())+int(preload("res://game/scripts/city_glass_workshop.gd").enabled())+int(preload("res://game/scripts/city_segmented_raw_tank.gd").enabled())+int(preload("res://game/scripts/city_seed_bank.gd").enabled())+int(preload("res://game/scripts/city_wood_tool_workshop.gd").enabled())+int(preload("res://game/scripts/city_wood_tub_workshop.gd").enabled())+int(preload("res://game/scripts/city_cobbler_workshop.gd").enabled())) and buildings["PBL-000111"].status=="playable" and buildings["PBL-000161"].effects==["civic_information"] and buildings["PBL-000148"].effects==["finite_player_material_trade"] and buildings["BLD-000030"].effects==["owned_storage","local_cargo_transfer","finite_player_material_trade"] and buildings["BLD-000761"].effects==["owned_storage","local_cargo_transfer","finite_player_material_trade"] and buildings["BLD-930003"].status=="playable" and buildings["BLD-930004"].status=="playable" and buildings["BLD-000141"].effects==["manual_recipe"] and buildings["PBL-000177"].status=="reference_only" and buildings["BLD-000026"].status=="playable" and buildings["BLD-930001"].status=="playable" and buildings["BLD-930002"].status=="playable" and buildings["PBL-000075"].effects==["owned_storage","local_cargo_transfer"],"Exact original exterior definitions retained; verified paid yard, existing root cellar, notice board and two wastewater endpoints gain only exact effects")
 	var timber_enabled:=preload("res://game/scripts/city_raw_water_catalog.gd").timber_tier()
 	ck((buildings["WTR-000023"].effects==["raw_water_storage"] if timber_enabled else buildings["WTR-000023"].status=="reference_only") and buildings["WTR-000027"].status=="reference_only","Exact developer timber raw-water receiver only; ferrocement and compact V1 blocked")
 	ck(buildings["BLD-000046"].effects==["housing"] and buildings["BLD-000028"].effects==["owned_storage"],"Exact AG batch1 accepted housing and preserved-food custody, no new farm or salting effect")
@@ -314,21 +328,25 @@ func run()->void:
 	for id in expected_wood_ids:
 		ck(buildings[id].effects==["owned_storage"] and buildings[id].unwitnessed_material_routes.is_empty() and owner.definition(id).role=="exterior" and session.research.gates.has(id),"Actual existing paid wood yard: witnessed custody only "+id)
 		ck(not Storage.aux_resources(id).is_empty() and Storage.aux_resources(id).all(func(resource):return resources.has(resource) and resources[resource].source_chain_witness),"Every accepted wood yard stock has exact acquisition witness "+id)
-	var expected_school_ids:Array=["BLD-000858","BLD-000859","BLD-000878","BLD-000879","BLD-000888","BLD-000889"]
+	var expected_school_ids:Array=["BLD-000856","BLD-000857","BLD-000858","BLD-000859","BLD-000861","BLD-000862","BLD-000863","BLD-000866","BLD-000867","BLD-000868","BLD-000876","BLD-000877","BLD-000878","BLD-000879","BLD-000886","BLD-000887","BLD-000888","BLD-000889","BLD-003031"]
 	var actual_school_ids:Array=PracticalSchool.ALIASES.keys();actual_school_ids.sort()
-	ck(actual_school_ids==expected_school_ids,"Exactly six existing subject school identities")
+	ck(actual_school_ids==expected_school_ids,"Exactly nineteen existing subject school identities")
 	for id in expected_school_ids:
 		var d:Dictionary=owner.definition(id)
 		ck(buildings[id].effects==["education"] and buildings[id].unwitnessed_material_routes.is_empty() and d.role=="exterior" and owner.research_family(id)==PracticalSchool.gate(id) and session.research.gates.has(id) and Classifier.executable_recipes(d,catalog,owner).is_empty(),"Exact paid ordinary grade education only, no specialist recipe or skill effect "+id)
-	var expected_manual_ids:Array=["BLD-000141","BLD-000142","BLD-000143","BLD-000144","BLD-000151","BLD-000267","BLD-005701","BLD-005861","BLD-005916","PBL-000015","PBL-000031","PBL-000112","PBL-000175"]
+	for id in ["BLD-001071","BLD-001072","BLD-001073","BLD-001074","BLD-001076","BLD-001077","PBL-000075","PBL-000078","PBL-000081","PBL-000083","PBL-000084","PBL-000085","PBL-000087","PBL-000089","PBL-000170"]:
+		ck(buildings[id].status=="playable" and "owned_storage" in buildings[id].effects and "local_cargo_transfer" in buildings[id].effects and buildings[id].unwitnessed_material_routes.is_empty(),"Exact paid custody and local cargo endpoint "+id)
+	var expected_manual_ids:Array=["BLD-000105","BLD-000113","BLD-000140","BLD-000141","BLD-000142","BLD-000143","BLD-000144","BLD-000145","BLD-000149","BLD-000151","BLD-000152","BLD-000154","BLD-000267","BLD-000291","BLD-000292","BLD-000297","BLD-000355","BLD-000357","BLD-000471","BLD-000472","BLD-000633","BLD-000634","BLD-005701","BLD-005806","BLD-005861","BLD-005916","PBL-000007","PBL-000013","PBL-000015","PBL-000022","PBL-000025","PBL-000028","PBL-000031","PBL-000067","PBL-000069","PBL-000070","PBL-000112","PBL-000175","PBL-000192"]
 	var actual_manual_ids:Array=ManualWorkshops.ids();actual_manual_ids.sort()
-	ck(actual_manual_ids==expected_manual_ids,"Exactly thirteen existing paid manual workshop identities")
+	ck(actual_manual_ids==expected_manual_ids,"Exactly thirty-nine existing paid manual workshop identities")
 	for id in expected_manual_ids:
 		var d:Dictionary=owner.definition(id);var expected_recipes:Array=ManualWorkshops.recipe_ids(id);expected_recipes.sort()
 		var actual_recipes:Array=Classifier.executable_recipes(d,catalog,owner);actual_recipes.sort()
 		ck(buildings[id].effects==["manual_recipe"] and buildings[id].unwitnessed_material_routes.is_empty() and d.role=="exterior" and owner.research_family(id)==ManualWorkshops.gate(id) and session.research.gates.has(id) and actual_recipes==expected_recipes and not expected_recipes.is_empty(),"Exact paid manual station and no automatic/powered production "+id)
 		for recipe_id in expected_recipes:
-			ck(recipes[recipe_id].input_chain_witness and id in recipes[recipe_id].stations and ManualWorkshops.station(id) in recipes[recipe_id].stations,"Exact existing recipe, canonical station retained with additional physical site "+recipe_id+" "+id)
+			var canonical:String=ManualWorkshops.station(id)
+			var deliberate_dairy_alias:bool=(id=="BLD-000105" and canonical=="BLD-000103") or (id=="PBL-000025" and canonical=="BLD-000104")
+			ck(recipes[recipe_id].input_chain_witness and id in recipes[recipe_id].stations and (canonical in recipes[recipe_id].stations or (deliberate_dairy_alias and buildings[canonical].status=="reference_only")),"Exact existing recipe, owner-backed physical site; original blocked dairy shell stays reference "+recipe_id+" "+id)
 	ck(buildings["PBL-000088"].effects==["manual_recipe"] and buildings["PBL-000088"].unwitnessed_material_routes.is_empty() and owner.definition("PBL-000088").role=="exterior","Exact original tailor gains finite existing manual recipes only")
 	for id in ["prepare_apparel_linen_shirt","prepare_apparel_early_woven_loincloth","prepare_apparel_breathable_summer_outfit"]:
 		ck(recipes[id].stations==["BLD-000421","PBL-000088"] and recipes[id].input_chain_witness,"Exact old and new physical tailoring stations with witnessed materials "+id)

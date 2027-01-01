@@ -4,6 +4,7 @@ extends RefCounted
 ## ownership grant, vehicle instance, wearable equipment slot or job.
 ## Resolve only the selected profile; no eager model, profile or texture loads.
 const GROUPS:=["APE","ENG","EST","FOD","HUT","INF","LGT","PFD","PFS","PMC","PRS","PST","PTE","PVT","TRN","VEH","WEA","WTR"]
+const ManualWorkshops=preload("res://game/scripts/city_manual_workshop_variants.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const Reference=preload("res://game/scripts/recipe_reference_status.gd")
 const MAX_RESOURCES:=32
@@ -35,6 +36,12 @@ static func _site_support(recipe:Dictionary,construction)->bool:
 	if not exact.is_empty() and exact.get("role")!="exterior" and Industry.supports_recipe(station,rid):
 		var status:=Reference.describe(recipe,construction)
 		if status.is_empty() or status.begins_with("Conditional sealed extraction ") or status.begins_with("Conditional local water service:") or status.begins_with("Conditional paid kiln service:") or status.begins_with("Conditional commissioned power:"):return true
+	# Some authored canonical shells remain blocked, while a separate paid
+	# exact manual site may actually execute the same stock recipe. Resolve
+	# the live definition, not an inferred producer from the recipe name.
+	for id in ManualWorkshops.ids():
+		if ManualWorkshops.station(id)!=station or not ManualWorkshops.accepts(id,recipe):continue
+		if ManualWorkshops.matches(construction.definition(id)):return true
 	# A verified specialized building can only admit an explicitly allowed
 	# canonical recipe. Other models sharing its visual art cannot craft.
 	for asset in Industry.IDS+Industry.RecipeVariants.IDS+Industry.Masonry.IDS:

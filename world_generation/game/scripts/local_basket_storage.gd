@@ -296,7 +296,7 @@ func haul_unlocked_units(site:String,resource:String)->int:
 
 ## Only these specific existing storage sites join local cargo. Depot
 ## assembly and interregional freight remain the original depot-only scope.
-const LOCAL_HAUL_ADDITIONS:=[Plots.STORAGE_YARD,StarterMarket.ID,Stores.ID,Stores.AUX_HAUL]
+const LOCAL_HAUL_ADDITIONS:=[Plots.STORAGE_YARD,StarterMarket.ID,Stores.ID,Stores.AUX_HAUL]+Stores.MineralHaul.IDS+Stores.ExpandedStores.IDS
 static func haul_endpoint_supported(definition_id:String)->bool:
 	return HaulAssets.has(definition_id) or definition_id in LOCAL_HAUL_ADDITIONS
 static func haul_source_resource_allowed(definition_id:String,resource:String)->bool:

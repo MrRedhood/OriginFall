@@ -22,7 +22,14 @@ const ROWS:={
 const ALIASES:={
 	"BLD-000858":["starter","medicine"],"BLD-000859":["starter","engineering"],
 	"BLD-000878":["elementary","medicine"],"BLD-000879":["elementary","engineering"],
-	"BLD-000888":["high","medicine"],"BLD-000889":["high","engineering"]
+	"BLD-000888":["high","medicine"],"BLD-000889":["high","engineering"],
+	"BLD-000856":["starter","metallurgy"],"BLD-000857":["starter","navigation"],
+	"BLD-000876":["elementary","metallurgy"],"BLD-000877":["elementary","navigation"],
+	"BLD-000886":["high","metallurgy"],"BLD-000887":["high","navigation"],
+	"BLD-000861":["high","literacy"],"BLD-000862":["high","numeracy"],
+	"BLD-000863":["high","agronomy"],"BLD-000866":["high","metallurgy"],
+	"BLD-000867":["high","navigation"],"BLD-000868":["high","medicine"],
+	"BLD-003031":["university","teacher_training"]
 }
 static func is_alias(id:String)->bool:return ALIASES.has(id)
 static func requires_mentor(id:String)->bool:return has(id) or is_alias(id)
@@ -34,17 +41,17 @@ static func alias_entitled(owner,site:Dictionary)->bool:
 	var required:=gate(id)
 	return owner.research_family(id)==required and "research."+required in site.get("accepted_techs",[])
 static func alias_description(id:String)->String:
-	return "%s-themed ordinary %s education; up to %d grade seats after real construction. Requires a willing named teacher with a prior actual %s work day and eligible learners. Shares the grade's research clock only on staffed days. No specialist credential, clinical treatment or engineering production."%[subject(id).capitalize(),tier(id),seats(id),"care-worker" if subject(id)=="medicine" else "builder"]
+	return "%s-themed ordinary %s education; up to %d grade seats after real construction. Requires a willing named teacher with a prior actual %s work day and eligible learners. Shares the grade's research clock only on staffed days. No specialist credential, clinical treatment or engineering production."%[subject(id).replace("_"," ").capitalize(),tier(id),seats(id),", ".join(mentor_roles(id)).replace("_"," ")]
 
 static var _meshes:Dictionary={}
 static var _cards:Dictionary={}
 static func has(id:String)->bool:return ROWS.has(id)
 static func tier(id:String)->String:return str(ROWS[id][1]) if has(id) else (str(ALIASES[id][0]) if is_alias(id) else "")
 static func subject(id:String)->String:return str(ROWS[id][2]) if has(id) else (str(ALIASES[id][1]) if is_alias(id) else "")
-static func gate(id:String)->String:return "education_school" if is_alias(id) and tier(id)=="starter" else str({"starter":"","elementary":"education_school","high":"education_advanced"}.get(tier(id),""))
-static func seats(id:String)->int:return int({"starter":8,"elementary":12,"high":12}.get(tier(id),0))
+static func gate(id:String)->String:return "education_school" if is_alias(id) and tier(id)=="starter" else str({"starter":"","elementary":"education_school","high":"education_advanced","university":"education_university"}.get(tier(id),""))
+static func seats(id:String)->int:return int({"starter":8,"elementary":12,"high":12,"university":8}.get(tier(id),0))
 static func mentor_roles(id:String)->Array:
-	return {"agronomy":["farmer"],"carpentry":["builder","craftsman"],"masonry":["builder"],"engineering":["builder"],"medicine":["care_worker"]}.get(subject(id),[]).duplicate()
+	return {"agronomy":["farmer"],"carpentry":["builder","craftsman"],"masonry":["builder"],"engineering":["builder"],"medicine":["care_worker"],"metallurgy":["craftsman"],"navigation":["hauler","merchant"],"literacy":["teacher"],"numeracy":["teacher"],"teacher_training":["teacher"]}.get(subject(id),[]).duplicate()
 static func mentor_eligible(definition_id:String,history:Dictionary,day:int)->bool:
 	if not requires_mentor(definition_id):return false
 	# A real prior role day is evidence of practical exposure, not a trade

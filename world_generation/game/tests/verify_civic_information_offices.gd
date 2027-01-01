@@ -18,7 +18,7 @@ func run()->void:
 	for id in Notice.INFORMATION_OFFICES:
 		var def:Dictionary=s.construction.definition(id)
 		check(Notice.matches(def) and not str(s.research.gates.get(id,"")).is_empty() and Classifier.building(def,s.catalog,s.construction).effects==["civic_information"],"Exact retained information office "+id)
-	check(Notice.INFORMATION_OFFICES.size()==20 and not Notice.matches(s.construction.definition("BLD-001121")),"No blanket public-service promotion")
+	check(Notice.INFORMATION_OFFICES.size()==20 and not Notice.matches(s.construction.definition("BLD-001151")),"No blanket public-service promotion")
 	var id:="BLD-001101"
 	var d:Dictionary=s.construction.definition(id)
 	s.research.earned=100

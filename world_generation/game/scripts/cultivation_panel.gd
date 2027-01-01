@@ -27,7 +27,7 @@ var area_send:Button
 var area_cancel_pending:Button
 var area_size:Label
 var area_control:Callable
-const AREA_ACTIONS:=["wood","stone","seeds","crops","herbs","animals","spring_water","halite"]
+const AREA_ACTIONS:=["wood","stone","seeds","crops","herbs","animals","spring_water","halite","gypsum_rock","native_copper","cassiterite"]
 
 func area_selection(width:int,height:int)->void:
 	area_send.disabled=width<=0 or height<=0
@@ -36,7 +36,7 @@ func area_selection(width:int,height:int)->void:
 func _area_controls(col:Control)->void:
 	area_box=VBoxContainer.new();col.add_child(area_box);area_box.hide()
 	area_task=OptionButton.new();area_task.custom_minimum_size.y=44
-	for title in ["Collect wood","Collect stones","Search for seeds","Search for crops","Gather herbs","Search for domestic animals","Collect spring water","Collect salt crust"]:area_task.add_item(title)
+	for title in ["Collect wood","Collect stones","Search for seeds","Search for crops","Gather herbs","Search for domestic animals","Collect spring water","Collect salt crust","Collect gypsum","Collect native copper","Collect cassiterite"]:area_task.add_item(title)
 	area_box.add_child(area_task)
 	area_size=Label.new();area_size.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;area_box.add_child(area_size)
 	area_pick=Button.new();area_pick.toggle_mode=true;area_pick.text="Select search area";area_pick.custom_minimum_size.y=44;area_box.add_child(area_pick)

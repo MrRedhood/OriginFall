@@ -4,6 +4,8 @@ extends RefCounted
 ## The existing strategy proxy/gallery displays the original reserved site.
 ## The shared production owner remains responsible for escrow, worker
 ## assignment, work time, receipts and outputs.
+const FoodVariants=preload("res://game/scripts/city_manual_food_variants.gd")
+const IndustrialVariants=preload("res://game/scripts/city_manual_industrial_variants.gd")
 const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
 # name, era, original site metres, proxy style, historical family, canonical
 # station, real craft display, exact recipes, truthful operational scope.
@@ -47,22 +49,24 @@ const SPECS:={
 	"vinegar_stock_rice":{"id":"vinegar_stock_rice","workstation":"BLD-000077","era":"Neolithic","tech":"food.ferment","inputs":{"rice":10.0,"spring_water":2.0},"outputs":{"rice_vinegar":8.0},"loss_units":4.0,"min_hours":48.0,"labor_hours":4.0,"max_workers":2.0},
 	"vinegar_stock_wild_apple":{"id":"vinegar_stock_wild_apple","workstation":"BLD-000077","era":"Neolithic","tech":"food.ferment","inputs":{"spring_water":2.0,"wild_apple":10.0},"outputs":{"apple_cider_vinegar":8.0},"loss_units":4.0,"min_hours":48.0,"labor_hours":4.0,"max_workers":2.0}
 }
-static func has(id:String)->bool:return ROWS.has(id)
-static func ids()->Array:return ROWS.keys()
+static func _row(id:String)->Array:return ROWS.get(id,IndustrialVariants.ROWS.get(id,FoodVariants.ROWS.get(id,[])))
+static func _spec(id:String)->Dictionary:return SPECS.get(id,IndustrialVariants.SPECS.get(id,FoodVariants.SPECS.get(id,{})))
+static func has(id:String)->bool:return ROWS.has(id) or IndustrialVariants.ROWS.has(id) or FoodVariants.ROWS.has(id)
+static func ids()->Array:return ROWS.keys()+IndustrialVariants.ROWS.keys()+FoodVariants.ROWS.keys()
 static func matches(d:Dictionary)->bool:
 	var id:=str(d.get("id",""))
 	if not has(id):return false
-	var row:Array=ROWS[id]
+	var row:Array=_row(id)
 	return d.get("name")==row[0] and d.get("role")=="exterior" and d.get("era")==row[1] and d.get("site_width_m")==row[2] and d.get("site_depth_m")==row[3] and d.get("exterior_style")==row[4] and d.get("site_rule")=="drained" and Exteriors.matches(d)
-static func gate(id:String)->String:return str(ROWS[id][5]) if has(id) else ""
-static func station(id:String)->String:return str(ROWS[id][6]) if has(id) else ""
-static func profession(id:String)->String:return str(ROWS[id][7]) if has(id) else ""
-static func recipe_ids(id:String)->Array:return ROWS[id][8].duplicate() if has(id) else []
-static func notes(id:String)->String:return str(ROWS[id][9]) if has(id) else ""
+static func gate(id:String)->String:return str(_row(id)[5]) if has(id) else ""
+static func station(id:String)->String:return str(_row(id)[6]) if has(id) else ""
+static func profession(id:String)->String:return str(_row(id)[7]) if has(id) else ""
+static func recipe_ids(id:String)->Array:return _row(id)[8].duplicate() if has(id) else []
+static func notes(id:String)->String:return str(_row(id)[9]) if has(id) else ""
 static func accepts(id:String,recipe:Dictionary)->bool:
 	var rid:=str(recipe.get("id",""))
-	if not has(id) or rid not in ROWS[id][8] or not SPECS.has(rid):return false
-	var expected:Dictionary=SPECS[rid]
+	if not has(id) or rid not in _row(id)[8] or _spec(rid).is_empty():return false
+	var expected:Dictionary=_spec(rid)
 	for key in expected:
 		if recipe.get(key)!=expected[key]:return false
 	return true

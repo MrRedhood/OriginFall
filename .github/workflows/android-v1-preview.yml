@@ -77,6 +77,7 @@ jobs:
             /world_generation/tests/fixtures/production_catalog_846.json
             /world_generation/tests/fixtures/production_catalog_848.json
             /world_generation/tests/fixtures/production_catalog_850.json
+            /world_generation/tests/fixtures/production_catalog_855.json
             /world_generation/tests/fixtures/village_meeting_pre_activation.json
             /world_generation/tests/fixtures/village_latrine_pre_activation.json
             /world_generation/tests/fixtures/winnowing_yard_pre_activation.json
@@ -122,6 +123,7 @@ jobs:
           test "$(git hash-object world_generation/tests/fixtures/production_catalog_843.json)" = f7eca5dbac5a455027238b10cbf59203d0feb9a3
           test "$(git hash-object world_generation/tests/fixtures/production_catalog_848.json)" = 60e3d2dba15cd6eb8d7f8a4971214f7354bf5a3e
           test "$(git hash-object world_generation/tests/fixtures/production_catalog_850.json)" = 2089326f32768a458a7d42180298ecb968a49248
+          test "$(git hash-object world_generation/tests/fixtures/production_catalog_855.json)" = d9f65ca7331d12b47cd062f82424e6e23d7a9627
           test "$(git hash-object world_generation/tests/fixtures/production_catalog_846.json)" = 088c785efe991000281bc985ee661836d9b3f1a8
           test "$(git hash-object world_generation/tests/fixtures/village_meeting_pre_activation.json)" = ea4aca385a9b77596f8348d4f5a18ac27ff0414d
           test "$(git hash-object world_generation/tests/fixtures/village_latrine_pre_activation.json)" = 1853fed9363e4a1a52a59f0354247604af319ebe
@@ -236,7 +238,7 @@ jobs:
           stage="$RUNNER_TEMP/v1-export"
           reports="$RUNNER_TEMP/v1-reports"
           mkdir -p "$stage/game/tests" "$stage/tests/fixtures"
-          cp world_generation/tests/fixtures/{confirm_camp.gd,production_catalog_522.json,production_catalog_652.json,production_catalog_682.json,production_catalog_683.json,production_catalog_742.json,production_catalog_787.json,production_catalog_789.json,production_catalog_800.json,production_catalog_842.json,production_catalog_843.json,production_catalog_846.json,production_catalog_848.json,production_catalog_850.json,village_meeting_pre_activation.json,village_latrine_pre_activation.json,winnowing_yard_pre_activation.json} "$stage/tests/fixtures/"
+          cp world_generation/tests/fixtures/{confirm_camp.gd,production_catalog_522.json,production_catalog_652.json,production_catalog_682.json,production_catalog_683.json,production_catalog_742.json,production_catalog_787.json,production_catalog_789.json,production_catalog_800.json,production_catalog_842.json,production_catalog_843.json,production_catalog_846.json,production_catalog_848.json,production_catalog_850.json,production_catalog_855.json,village_meeting_pre_activation.json,village_latrine_pre_activation.json,winnowing_yard_pre_activation.json} "$stage/tests/fixtures/"
           mkdir -p "$stage/tests/fixtures/city_legacy"
           cp world_generation/tests/fixtures/city_legacy/schema1_research.json "$stage/tests/fixtures/city_legacy/"
           # Tests copied AFTER import and excluded from every Android APK.
@@ -251,6 +253,7 @@ jobs:
           cp world_generation/game/tests/verify_common_paid_alias_guide.gd "$stage/game/tests/"
           cp world_generation/game/tests/{verify_climate_scenarios,verify_suggested_world_starts,verify_precision_seed_research_session,verify_precision_wheat_residue,verify_wood_sorting_yards_session,verify_pre_currency_barter,verify_boar_hunting,verify_boar_specialist,verify_silica_nodule_stock}.gd "$stage/game/tests/"
           cp world_generation/game/tests/{verify_manual_workshop_variants,verify_hazel_rod_pruning,verify_terminal_ingredient_imports,verify_terminal_honey_chain,verify_subject_school_alias_mentors,verify_subject_school_alias_session}.gd "$stage/game/tests/"
+          cp world_generation/game/tests/{verify_industrial_manual_variants,verify_city_public_service_reports,verify_city_targeted_care,verify_city_research_support,verify_food_manual_variants,verify_owned_storage_variants,verify_city_mineral_haul_session,verify_mineral_outcrop_workers,verify_terminal_expansion_v8,verify_w08_adult_sex_mix,verify_city_aromatic_process}.gd "$stage/game/tests/"
           cp world_generation/game/tests/{verify_material_research_live,verify_spring_seep_stock,verify_halite_coast_stock,verify_aux_supply_shops_session,verify_tailor_workshop_session,verify_exact_source_area_workers,verify_spring_salt_recipe_consumption,verify_selective_felling}.gd "$stage/game/tests/"
           cp world_generation/game/tests/verify_recipe_guide_refresh.gd "$stage/game/tests/"
           cp world_generation/game/tests/verify_resource_route_refresh.gd "$stage/game/tests/"
@@ -290,8 +293,15 @@ jobs:
             "game/tests/verify_precision_wheat_residue.gd:PRECISION_WHEAT_QA"
             "game/tests/verify_wood_sorting_yards_session.gd:WOOD_SORTING_YARDS_QA"
             "game/tests/verify_manual_workshop_variants.gd:MANUAL_WORKSHOP_VARIANTS_QA"
+            "game/tests/verify_industrial_manual_variants.gd:INDUSTRIAL_MANUAL_VARIANTS_QA"
+            "game/tests/verify_food_manual_variants.gd:FOOD_MANUAL_VARIANTS_QA"
+            "game/tests/verify_owned_storage_variants.gd:OWNED_STORAGE_VARIANTS_QA"
+            "game/tests/verify_city_mineral_haul_session.gd:MINERAL_HAUL_SESSION_QA"
+            "game/tests/verify_mineral_outcrop_workers.gd:MINERAL_OUTCROP_WORKERS_QA"
             "game/tests/verify_hazel_rod_pruning.gd:HAZEL_ROD_QA"
             "game/tests/verify_terminal_ingredient_imports.gd:TERMINAL_INGREDIENT_IMPORTS_QA"
+            "game/tests/verify_terminal_expansion_v8.gd:TERMINAL_EXPANSION_V8_QA"
+            "game/tests/verify_city_aromatic_process.gd:ASTRA_PROCESS_QA"
             "game/tests/verify_terminal_honey_chain.gd:TERMINAL_HONEY_CHAIN_QA"
             "game/tests/verify_subject_school_alias_mentors.gd:SUBJECT_SCHOOL_ALIAS_MENTORS_QA"
             "game/tests/verify_subject_school_alias_session.gd:SUBJECT_SCHOOL_ALIAS_SESSION_QA"
@@ -310,6 +320,7 @@ jobs:
             "game/tests/verify_crop_soil_survey_session.gd:CROP_SOIL_SURVEY_SESSION_QA"
             "game/tests/verify_city_crop_farms.gd:CITY_CROP_FARM_QA"
             "game/tests/verify_livestock_economy.gd:LIVESTOCK_ECONOMY_QA"
+            "game/tests/verify_w08_adult_sex_mix.gd:W08_ADULT_SEX_MIX"
             "game/tests/verify_wild_seed_search.gd:WILD_SEED_SEARCH_QA"
             "game/tests/verify_citizen_hunting.gd:CITIZEN_HUNTING_QA"
             "game/tests/verify_boar_hunting.gd:BOAR_HUNT_QA"
@@ -359,6 +370,9 @@ jobs:
             "game/tests/verify_expanded_merchant_terminal.gd:EXPANDED_MERCHANT_TERMINAL_QA"
             "game/tests/verify_public_notice_board.gd:PUBLIC_NOTICE_BOARD_QA"
             "game/tests/verify_civic_information_offices.gd:CIVIC_INFORMATION_OFFICES_QA"
+            "game/tests/verify_city_public_service_reports.gd:CITY_PUBLIC_SERVICE_REPORTS_QA"
+            "game/tests/verify_city_targeted_care.gd:CITY_TARGETED_CARE_QA"
+            "game/tests/verify_city_research_support.gd:CITY_RESEARCH_SUPPORT_QA"
             "game/tests/verify_preventive_wash_priority.gd:PREVENTIVE_WASH_PRIORITY_QA"
             "game/tests/verify_city_storage_local_haul.gd:CITY_STORAGE_LOCAL_HAUL_QA"
             "game/tests/verify_auxiliary_storage.gd:AUXILIARY_STORAGE_QA"

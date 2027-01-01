@@ -57,7 +57,7 @@ func run()->void:
 	ck(compare==old and s.living_population()==30,"All prior full owner state preserved, only exact catalog fingerprint changes")
 	var counts:={"playable":0,"reference_only":0}
 	for d in s.construction.definitions():counts[Play.building(d,s.catalog,s.construction).status]+=1
-	ck(counts=={"playable":893,"reference_only":1473},"Exact compact playable/reference counts: actual paid aliases, custody, education and manual workshops")
+	ck(counts=={"playable":1037,"reference_only":1329},"Exact compact playable/reference counts: actual paid aliases, custody, education and manual workshops")
 	for id in ["PBL-000076","PBL-000086","PBL-000090"]:
 		var d:Dictionary=s.construction.definition(id)
 		ck(not d.is_empty() and Play.building(d,s.catalog,s.construction).status==Play.PLAYABLE and s.research.gates.has(id),"Existing compact identity now admits exact research-gated custody "+id)

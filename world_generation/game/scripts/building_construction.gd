@@ -2746,7 +2746,12 @@ func storage_sites_overview(lat:float,lon:float,day:int,cursor:String="",directi
 func _approved_supply_custody(row:Dictionary)->bool:
 	var type:=str(row.get("definition_id",""))
 	if not StorageBuildings.aux_guarded(type):return true
-	return tile_placement_enabled() and StorageBuildings.aux_matches(_defs.get(type,{})) and (not research_active() or (research_family(type)==StorageBuildings.AUX_AUTHORED_GATE and "research."+StorageBuildings.AUX_AUTHORED_GATE in row.get("accepted_techs",[])))
+	var gate:=StorageBuildings.aux_gate(type)
+	return tile_placement_enabled() and StorageBuildings.aux_matches(_defs.get(type,{})) and (not research_active() or (research_family(type)==gate and "research."+gate in row.get("accepted_techs",[])))
+
+func guarded_haul_endpoint_admitted(id:String)->bool:
+	var row:Dictionary=_records.get(id,{})
+	return StorageBuildings.aux_guarded(str(row.get("definition_id",""))) and _approved_supply_custody(row)
 
 func local_cache_view(id:String,lat:float,lon:float,day:int)->Dictionary:
 	var record:Dictionary=_records.get(id,{})

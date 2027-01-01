@@ -3,6 +3,7 @@ extends RefCounted
 ## Reading a genuine paid operational board is a read-only interaction. It
 ## exposes current settlement-wide policy/jobs/events and nearby cargo only.
 const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
+const PublicServices=preload("res://game/scripts/city_public_service_report.gd")
 const Staffing=preload("res://game/scripts/city_staffing_report.gd")
 const ID:="PBL-000161"
 const Census=preload("res://game/scripts/city_census_office.gd")
@@ -27,6 +28,8 @@ const MAX_CARGO:=6
 
 static func matches(d:Dictionary)->bool:
 	if Census.has(str(d.get("id",""))):return Census.matches(d)
+	var service:=PublicServices.spec(str(d.get("id","")))
+	if not service.is_empty():return d.get("role")=="exterior" and d.get("name")==service.name and Exteriors.matches(d)
 	if d.get("id") in INFORMATION_OFFICES:
 		var title:=str(d.get("name",""))
 		return d.get("role")=="exterior" and (title.ends_with(" Community Office") or title.ends_with(" Records Hall")) and Exteriors.matches(d)
@@ -70,10 +73,16 @@ static func read(session,instance_id:String,actor_lat:float,actor_lon:float,day:
 			if not _near(session.world,owner,str(item.source),board) and not _near(session.world,owner,str(item.destination),board):continue
 			local_count+=1;local_units+=int(item.units)
 			if cargo.size()<MAX_CARGO:cargo.append({"id":str(item.id),"source":str(item.source),"destination":str(item.destination),"name":str(item.name),"units":int(item.units),"status":str(item.status)})
-	return {"ok":true,"instance_id":instance_id,"day":day,"openings":openings,"available_adults":int(staff.available),"policy":policy,"notices":notices,"pending":journal.pending.duplicate(true),"cargo":cargo,"local_cargo_count":local_count,"local_cargo_units":local_units,"cargo_truncated":local_count>MAX_CARGO}
+	var result:Dictionary={"ok":true,"instance_id":instance_id,"day":day,"openings":openings,"available_adults":int(staff.available),"policy":policy,"notices":notices,"pending":journal.pending.duplicate(true),"cargo":cargo,"local_cargo_count":local_count,"local_cargo_units":local_units,"cargo_truncated":local_count>MAX_CARGO}
+	if not PublicServices.spec(str(board.definition_id)).is_empty():
+		var service:=PublicServices.read(session,board,day,result,staff)
+		if service.is_empty():return {"ok":false,"reason":"Completed service report unavailable."}
+		result["public_service"]=service
+	return result
 
 static func text(view:Dictionary)->String:
 	if not view.get("ok",false):return str(view.get("reason","Notice board unavailable."))
+	if view.has("public_service"):return "\n".join(PublicServices.text(view.public_service))
 	if view.has("census"):
 		var c:Dictionary=view.census
 		var lines:Array[String]=["Census · game day %d"%int(view.day),"%d residents: %d adults, %d minors; %d male, %d female."%[c.population,c.adults,c.minors,c.male,c.female],"Actual occupied home records: %d; sheltered residents: %d."%[c.households.registered,c.housing.sheltered],"Lifetime births: %d · deaths: %d."%[c.lifetime_births,c.lifetime_deaths],"Age groups"]

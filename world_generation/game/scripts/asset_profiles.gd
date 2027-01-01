@@ -14,6 +14,7 @@ const RecipeVariants=preload("res://game/scripts/city_recipe_variants.gd")
 const RawWaterCatalog=preload("res://game/scripts/city_raw_water_catalog.gd")
 const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
+const ResearchSupport=preload("res://game/scripts/city_research_support_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
@@ -33,6 +34,7 @@ const PortableCatalog=preload("res://game/scripts/city_portable_shelter_catalog.
 const CommissionedPower=preload("res://game/scripts/city_commissioned_power.gd")
 const MaterialTrade=preload("res://game/scripts/city_player_material_trade.gd")
 const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
+const TargetedCare=preload("res://game/scripts/city_targeted_care.gd")
 const NoticeBoard=preload("res://game/scripts/city_public_notice_board.gd")
 const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
 const Tailor=preload("res://game/scripts/city_tailor_workshop.gd")
@@ -214,6 +216,18 @@ func definition(asset_id:String)->Dictionary:
 		result["find"]="Complete a researched board on the original drained site; select it within 120 m to read."
 		result["acquire"]="Unlock the original Neolithic Industry family and complete its existing three paid construction stages."
 		result["status"]="Verified authored board and civic-information interaction; no additional economic simulation."
+	if not result.is_empty() and asset_id in TargetedCare.IDS and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and TargetedCare.matches(construction_catalog.definition(asset_id)):
+		result["profile_construction_scope"]="staged_construction"
+		result["use"]=TargetedCare.notes(asset_id)
+		result["find"]="Complete and maintain the original site within 160 m of the settlement."
+		result["acquire"]="Pay original researched construction materials and labor; acquire the exact medicine tier and operating supplies."
+		result["status"]="Paid named targeted wellbeing services, not real medical treatment."
+	if not result.is_empty() and not NoticeBoard.PublicServices.spec(asset_id).is_empty() and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and NoticeBoard.matches(construction_catalog.definition(asset_id)):
+		result["profile_construction_scope"]="staged_construction"
+		result["use"]=NoticeBoard.PublicServices.notes(asset_id)
+		result["find"]="Complete and maintain the original researched paid exterior; select within 120 m."
+		result["acquire"]="Unlock the original era and construction research; pay existing materials and labor."
+		result["status"]="Operational local planning reports from actual owners. No other service effect."
 	if not result.is_empty() and asset_id in NoticeBoard.INFORMATION_OFFICES and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and NoticeBoard.matches(construction_catalog.definition(asset_id)):
 		result["profile_construction_scope"]="staged_construction"
 		result["use"]="Read actual settlement notices, current job requests, trade balance and nearby cargo. A local civic information terminal only; no automated administration, specialized service, additional employment or passive income."
@@ -535,6 +549,14 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 			p["profile_construction_scope"]="staged_construction";p["era"]=str(canonical.era)
 			p["acquire"]="Research "+PracticalSchool.gate(asset_id).replace("_"," ").capitalize()+" before placement, and pay the unchanged finite materials and labor. Existing unentitled shells remain inactive."
 			if p.gameplay_connection.get("kind")=="build":p.gameplay_connection["reason"]=PracticalSchool.alias_description(asset_id)
+		if ResearchSupport.matches(canonical,construction_catalog):
+			req["role"]="civic"
+			p["use"]=ResearchSupport.description(asset_id)
+			p["status"]="Operational staffed research facilitation in the existing compact exterior; no specialty experiment is simulated."
+			p["find"]="Choose a drained site with the unchanged footprint and clearance."
+			p["profile_construction_scope"]="staged_construction";p["era"]=str(canonical.era)
+			p["acquire"]="Research "+ResearchSupport.gate(asset_id).replace("_"," ").capitalize()+" before placement and pay all original materials and labor."
+			if p.gameplay_connection.get("kind")=="build":p.gameplay_connection["reason"]=ResearchSupport.description(asset_id)
 		if ManualWorkshops.matches(canonical):
 			req["role"]="processing"
 			if p.gameplay_connection.get("kind")=="build":p.gameplay_connection["reason"]="Actual manual production blueprint in this world; original research, owned materials and named work apply."

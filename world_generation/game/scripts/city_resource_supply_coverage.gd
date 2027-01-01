@@ -19,6 +19,7 @@ const Magnetite=preload("res://game/scripts/river_magnetite_margin_stock.gd")
 const Pumice=preload("res://game/scripts/pumice_margin_stock.gd")
 const SpringSeep=preload("res://game/scripts/spring_seep_stock.gd")
 const HaliteCoast=preload("res://game/scripts/halite_coast_stock.gd")
+const MineralOutcrop=preload("res://game/scripts/mineral_outcrop_stock.gd")
 const SilicaNodule=preload("res://game/scripts/silica_nodule_stock.gd")
 const Wildlife=preload("res://game/scripts/animal_ecology.gd")
 const Shed=preload("res://game/scripts/wildlife_shed_stock.gd")
@@ -116,7 +117,7 @@ func _build(revision:int,city_v2:bool,legacy_sphere:bool)->void:
 		for resource in MaterialTrade.import_ids():
 			var offer:=MaterialTrade.import_detail(resource)
 			if offer.get("terminal_only",false):
-				_route(resource,"finite_external_trade","Purchase-only exact imported ingredient (%d opening units, no restock); requires researched food and OriginCoin, completed Footpath Transfer Terminal, and actual delivered regional caravan today. Earn coins by genuine goods sales; no local species, capture, apiary, fishery or foreign ship arrival asserted."%offer.units,"",{"building_ids":[MaterialTrade.TERMINAL],"finite_initial_units":offer.units,"research_id":offer.gate,"era":offer.era,"additional_research_id":offer.additional_gate,"arrival_required":true,"purchase_only":true})
+				_route(resource,"finite_external_trade","Purchase-only exact imported ingredient (%d opening units, no restock); requires %s and %s research, completed Footpath Transfer Terminal, and actual delivered regional caravan today. Earn coins by genuine goods sales; no domestic source or foreign ship arrival asserted."%[offer.units,str(offer.gate).replace("_"," "),str(offer.additional_gate).replace("_"," ")],"",{"building_ids":[MaterialTrade.TERMINAL],"finite_initial_units":offer.units,"research_id":offer.gate,"era":offer.era,"additional_research_id":offer.additional_gate,"arrival_required":true,"purchase_only":true})
 				continue
 			_route(resource,"finite_external_trade","Finite external merchant opening lot (%d units shared across trade sites, never passively restocked). Complete and maintain a valid researched trade site; reach %s, research %s and OriginCoin; earn finite credits by real sales. No domestic geology or manufacturing route is implied."%[offer.units,offer.era,str(offer.gate).replace("_"," ")+(" + "+str(offer.additional_gate).replace("_"," ") if offer.has("additional_gate") else "")],"",{"building_ids":[MaterialTrade.ID,MaterialTrade.WAREHOUSE,MaterialTrade.TERMINAL],"finite_initial_units":offer.units,"research_id":offer.gate,"era":offer.era})
 			if offer.has("additional_gate"):_source_index[resource][-1]["additional_research_id"]=offer.additional_gate
@@ -130,6 +131,8 @@ func _build(revision:int,city_v2:bool,legacy_sphere:bool)->void:
 		_route(HaliteCoast.RESOURCE,"nearby","Nearby: seeded finite dry warm low-relief marine salt crust in an otherwise-empty source cell beside actual sea. Safe dry access, at most three units/site/day, no regeneration. Not ocean-water conversion, mine or guaranteed spawn. A local named citizen area-search order can also collect this same finite crust within 160 m of the camp.")
 		for id in SilicaNodule.RESOURCES:
 			_route(id,"nearby","Nearby: seeded finite exposed "+id+" nodules adjoining an actual earlier limestone source on otherwise-empty dry sedimentary ground. Safe local access, three units per site/day, no quarry, conversion, guaranteed spawn or regeneration.")
+		for id in MineralOutcrop.RESOURCES:
+			_route(id,"nearby",str(MineralOutcrop.DETAILS[id])+" Safe dry route, maximum three units per site/day, finite non-regenerating. No mine, guaranteed spawn or fabricated product. Named local citizen search available within 160 m after exact resource era.")
 		_route(SpringSeep.RESOURCE,"nearby","Nearby: seeded fresh spring seep on an otherwise-empty inland wet hillside; finite initial pool, at most two units/day replenishment on open days. Requires safe dry access, unoccupied ground and unfrozen, moist local weather. Not a river, lake, modeled aquifer or guaranteed spawn. A local named citizen area-search order can collect the same finite source within 160 m of the camp.")
 		for id in Seeds.stock_for_revision(revision):
 			_route(id,"wild_seed","Wilderness seed search on the actual current eligible cell. Seeded random outcome may yield nothing or another crop; no targeted or guaranteed reward.")

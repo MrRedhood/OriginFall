@@ -113,7 +113,7 @@ func run()->void:
 	var area_ui=scene.cultivation_panel
 	var area_labels:Array[String]=[]
 	for index in area_ui.area_task.item_count:area_labels.append(area_ui.area_task.get_item_text(index))
-	check(area_ui.area_box.visible and area_labels==["Collect wood","Collect stones","Search for seeds","Search for crops","Gather herbs","Search for domestic animals","Collect spring water","Collect salt crust"] and CultivationPanel.AREA_ACTIONS==["wood","stone","seeds","crops","herbs","animals","spring_water","halite"] and not area_ui.seed_search_button.visible,"Exact eight named citizen orders preserve original six and add finite spring/salt gathering")
+	check(area_ui.area_box.visible and area_labels==["Collect wood","Collect stones","Search for seeds","Search for crops","Gather herbs","Search for domestic animals","Collect spring water","Collect salt crust","Collect gypsum","Collect native copper","Collect cassiterite"] and CultivationPanel.AREA_ACTIONS==["wood","stone","seeds","crops","herbs","animals","spring_water","halite","gypsum_rock","native_copper","cassiterite"] and not area_ui.seed_search_button.visible,"Exact eleven named citizen orders preserve original collection and add finite mineral sources")
 	area_ui.area_pick.button_pressed=true
 	var area_center:Vector2=scene.camera.get_viewport().get_visible_rect().size*0.5
 	var area_press:=InputEventScreenTouch.new();area_press.position=area_center;area_press.index=0;area_press.pressed=true

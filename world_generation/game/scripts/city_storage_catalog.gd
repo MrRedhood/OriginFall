@@ -4,6 +4,8 @@ extends RefCounted
 ## belongs to the shared production ledger.
 const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
 const Geometry=preload("res://game/scripts/city_safety_buildings.gd")
+const MineralHaul=preload("res://game/scripts/city_mineral_haul_catalog.gd")
+const ExpandedStores=preload("res://game/scripts/city_owned_storage_variants.gd")
 static var _warehouse_mesh:ArrayMesh=null
 const ID:="BLD-000030"
 const PACK:="Storage_Preservation_003.glb"
@@ -58,20 +60,22 @@ static func aux_authored(id:String)->bool:return AUX_AUTHORED_TRIANGLES.has(id)
 # The new compact timber yard records use the same original researched placement
 # entitlement as the authored supply shops. Old empty preview shells remain inert.
 const WOOD_SORTING_IDS:=["BLD-000131","BLD-000451","BLD-000452","BLD-000453","BLD-000454","BLD-000455","BLD-000456","BLD-000458"]
-static func aux_guarded(id:String)->bool:return aux_authored(id) or id in WOOD_SORTING_IDS
+static func aux_guarded(id:String)->bool:return aux_authored(id) or id in WOOD_SORTING_IDS or ExpandedStores.has(id) or MineralHaul.has(id)
+static func aux_gate(id:String)->String:return MineralHaul.GATE if MineralHaul.has(id) else ExpandedStores.gate(id) if ExpandedStores.has(id) else AUX_AUTHORED_GATE
 const AUX_HAUL:="BLD-000781"
-static func aux_has(id:String)->bool:return AUX_STORES.has(id)
+static func aux_has(id:String)->bool:return AUX_STORES.has(id) or ExpandedStores.has(id) or MineralHaul.has(id)
+static func _aux_row(id:String)->Array:return AUX_STORES[id] if AUX_STORES.has(id) else MineralHaul.storage_row(id) if MineralHaul.has(id) else ExpandedStores.row(id)
 static func aux_matches(d:Dictionary)->bool:
 	var id:String=str(d.get("id",""))
 	if not aux_has(id):return false
-	var r:Array=AUX_STORES[id]
+	var r:Array=_aux_row(id)
 	return d.get("name")==r[0] and d.get("role")=="exterior" and d.get("era")==r[1] and d.get("site_width_m")==r[2] and d.get("site_depth_m")==r[3] and d.get("site_rule")=="drained" and Exteriors.matches(d)
-static func aux_capacity(id:String)->int:return int(AUX_STORES[id][4]) if aux_has(id) else 0
-static func aux_lot(id:String)->int:return int(AUX_STORES[id][5]) if aux_has(id) else 0
-static func aux_label(id:String)->String:return str(AUX_STORES[id][0]) if aux_has(id) else ""
-static func aux_resources(id:String)->Array:return AUX_STORES[id][6].duplicate() if aux_has(id) else []
-static func aux_allows(id:String,resource:String)->bool:return aux_has(id) and resource in AUX_STORES[id][6]
-static func aux_notes(id:String)->String:return str(AUX_STORES[id][7]) if aux_has(id) else ""
+static func aux_capacity(id:String)->int:return int(_aux_row(id)[4]) if aux_has(id) else 0
+static func aux_lot(id:String)->int:return int(_aux_row(id)[5]) if aux_has(id) else 0
+static func aux_label(id:String)->String:return str(_aux_row(id)[0]) if aux_has(id) else ""
+static func aux_resources(id:String)->Array:return _aux_row(id)[6].duplicate() if aux_has(id) else []
+static func aux_allows(id:String,resource:String)->bool:return aux_has(id) and resource in _aux_row(id)[6]
+static func aux_notes(id:String)->String:return str(_aux_row(id)[7]) if aux_has(id) else ""
 ## UI search aliases only. Actual availability and research are still
 ## determined by the existing construction and research owners.
 const STORAGE_SEARCH_ALIASES:={

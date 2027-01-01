@@ -25846,6 +25846,86 @@
       "acquisition": "Complete the abstract researched kiln flux recipe using owned dry wood and water",
       "uses": "Abstract small civilian hand-worked pane stock only; not sodium carbonate, no physical engineering or chemical process guidance",
       "source_document": "docs/buildings/originfall_buildings_batch_001.md"
+    },
+    "cane_juice_raw": {
+      "id": "cane_juice_raw",
+      "name": "Fresh pressed sugarcane juice",
+      "category": "Food ingredients",
+      "era": "Neolithic",
+      "source": "Manual sugarcane juice stall",
+      "acquisition": "Complete the exact finite paid production recipe and staffed workshop. Abstract game units; no real-world preparation guidance.",
+      "uses": "Ingredient for jaggery production; not a water ration.",
+      "source_document": "game/scripts/city_manual_workshop_variants.gd"
+    },
+    "jaggery_stock": {
+      "id": "jaggery_stock",
+      "name": "Jaggery",
+      "category": "Food ingredients",
+      "era": "Neolithic",
+      "source": "Manual jaggery cooking workshop",
+      "acquisition": "Complete the exact finite paid production recipe and staffed workshop. Abstract game units; no real-world preparation guidance.",
+      "uses": "Ingredient for jaggery rice porridge; not a complete meal.",
+      "source_document": "game/scripts/city_manual_workshop_variants.gd"
+    },
+    "dish_jaggery_rice_porridge": {
+      "id": "dish_jaggery_rice_porridge",
+      "name": "Jaggery rice porridge",
+      "category": "Food products",
+      "era": "Neolithic",
+      "source": "Existing hearth kitchen",
+      "acquisition": "Complete the exact finite paid production recipe and staffed workshop. Abstract game units; no real-world preparation guidance.",
+      "uses": "Prepared settlement ration from owned rice and jaggery; finite stock.",
+      "source_document": "game/scripts/city_manual_workshop_variants.gd"
+    },
+    "dish_vegetable_steamed_dumplings": {
+      "id": "dish_vegetable_steamed_dumplings",
+      "name": "Steamed vegetable dumplings",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Chinese dim sum shop manual kitchen",
+      "acquisition": "Complete the exact finite paid production recipe and staffed workshop. Abstract game units; no real-world preparation guidance.",
+      "uses": "Prepared settlement ration from owned flour, vegetables and fuel; finite stock.",
+      "source_document": "game/scripts/city_manual_workshop_variants.gd"
+    },
+    "dish_cooked_fish_sushi": {
+      "id": "dish_cooked_fish_sushi",
+      "name": "Cooked fish and rice sushi",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Sushi takeaway manual kitchen",
+      "acquisition": "Complete the exact finite paid production recipe and staffed workshop. Abstract game units; no real-world preparation guidance.",
+      "uses": "Prepared settlement ration from owned fish, rice, vinegar and fuel; no raw fish safety claims.",
+      "source_document": "game/scripts/city_manual_workshop_variants.gd"
+    },
+    "dish_venison_kebab": {
+      "id": "dish_venison_kebab",
+      "name": "Venison kebab",
+      "category": "Food products",
+      "era": "Bronze Age",
+      "source": "Kebab and shawarma shop manual kitchen",
+      "acquisition": "Complete the exact finite paid production recipe and staffed workshop. Abstract game units; no real-world preparation guidance.",
+      "uses": "Prepared settlement ration from owned deer meat, vegetables and fuel; no shawarma recipe claimed.",
+      "source_document": "game/scripts/city_manual_workshop_variants.gd"
+    },
+    "potato_crisps_stock": {
+      "id": "potato_crisps_stock",
+      "name": "Potato chips",
+      "category": "Food products",
+      "era": "Industrial",
+      "source": "Potato chips processing factory",
+      "acquisition": "Complete the exact finite paid production recipe and staffed workshop. Abstract game units; no real-world preparation guidance.",
+      "uses": "Prepared settlement ration; finite owned potato and oil stock.",
+      "source_document": "game/scripts/city_manual_workshop_variants.gd"
+    },
+    "tea_leaf_dried_stock": {
+      "id": "tea_leaf_dried_stock",
+      "name": "Dried tea leaf",
+      "category": "Food ingredients",
+      "era": "Industrial",
+      "source": "Tea leaf drying and grading factory",
+      "acquisition": "Complete the exact finite paid production recipe and staffed workshop. Abstract game units; no real-world preparation guidance.",
+      "uses": "Ingredient for the existing black tea stock, not hydration or food ration.",
+      "source_document": "game/scripts/city_manual_workshop_variants.gd"
     }
   },
   "workstations": {
@@ -41537,11 +41617,187 @@
       "min_hours": 24,
       "labor_hours": 18,
       "max_workers": 2
+    },
+    {
+      "id": "foodlane_press_sugarcane_juice",
+      "name": "Press sugarcane juice",
+      "inputs": {
+        "sugarcane_stalk": 10
+      },
+      "outputs": {
+        "cane_juice_raw": 5,
+        "sugarcane_bagasse": 4
+      },
+      "loss_units": 1,
+      "era": "Neolithic",
+      "tech": "food.refined",
+      "workstation": "BLD-000120",
+      "min_hours": 3,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "foodlane_boil_jaggery",
+      "name": "Boil pressed cane juice for jaggery",
+      "inputs": {
+        "cane_juice_raw": 10,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "jaggery_stock": 6
+      },
+      "loss_units": 6,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000120",
+      "min_hours": 5,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "foodlane_jaggery_rice_porridge",
+      "name": "Prepare jaggery rice porridge",
+      "inputs": {
+        "rice": 6,
+        "jaggery_stock": 2,
+        "river_freshwater": 4,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_jaggery_rice_porridge": 8
+      },
+      "loss_units": 6,
+      "era": "Neolithic",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 3,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "foodlane_vegetable_dumplings",
+      "name": "Prepare steamed vegetable dumplings",
+      "inputs": {
+        "wheat_flour": 6,
+        "cabbage": 3,
+        "carrot": 2,
+        "river_freshwater": 4,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_vegetable_steamed_dumplings": 8
+      },
+      "loss_units": 9,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "foodlane_cooked_fish_sushi",
+      "name": "Prepare cooked fish and rice sushi",
+      "inputs": {
+        "rice": 6,
+        "common_carp_meat": 3,
+        "rice_vinegar": 1,
+        "cucumber": 2,
+        "river_freshwater": 3,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_cooked_fish_sushi": 8
+      },
+      "loss_units": 9,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 5,
+      "max_workers": 2
+    },
+    {
+      "id": "foodlane_venison_kebab",
+      "name": "Prepare venison kebab",
+      "inputs": {
+        "deer_meat": 7,
+        "onion": 2,
+        "sunflower_oil": 1,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "dish_venison_kebab": 7
+      },
+      "loss_units": 5,
+      "era": "Bronze Age",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 3,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "foodlane_potato_crisps",
+      "name": "Prepare potato chips",
+      "inputs": {
+        "potato": 10,
+        "sunflower_oil": 2,
+        "halite": 1,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "potato_crisps_stock": 7
+      },
+      "loss_units": 8,
+      "era": "Industrial",
+      "tech": "food.refined",
+      "workstation": "BLD-000031",
+      "min_hours": 4,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "foodlane_dry_tea_leaf",
+      "name": "Dry tea leaf",
+      "inputs": {
+        "tea_leaf": 10,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "tea_leaf_dried_stock": 5
+      },
+      "loss_units": 7,
+      "era": "Industrial",
+      "tech": "food.preserve",
+      "workstation": "BLD-000116",
+      "min_hours": 12,
+      "labor_hours": 3,
+      "max_workers": 2
+    },
+    {
+      "id": "foodlane_prepare_dried_black_tea",
+      "name": "Prepare black tea from dried leaf",
+      "inputs": {
+        "tea_leaf_dried_stock": 2,
+        "river_freshwater": 4,
+        "dry_firewood": 1
+      },
+      "outputs": {
+        "dish_black_tea": 4
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "food.hearth",
+      "workstation": "BLD-000031",
+      "min_hours": 2,
+      "labor_hours": 2,
+      "max_workers": 2
     }
   ],
   "dependency_report": {
-    "recipe_count": 855,
-    "unique_products": 595,
+    "recipe_count": 864,
+    "unique_products": 603,
     "required_external_stock_ids": [
       "adzuki_bean_pod",
       "aetherstone",

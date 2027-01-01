@@ -77,6 +77,7 @@ func _active_count()->int:return _active_jobs.size()
 func _site(id:String,working:bool=true)->Dictionary:
 	var b:Dictionary=owner.get_instance(id)
 	if b.is_empty() or not Cache.haul_endpoint_supported(str(b.get("definition_id",""))) or b.status not in ["complete","repairing"]:return {}
+	if Cache.Stores.aux_guarded(str(b.definition_id)) and (not owner.has_method("guarded_haul_endpoint_admitted") or not owner.guarded_haul_endpoint_admitted(id)):return {}
 	if working and not owner.is_operational(id):return {}
 	return b
 func _distance(a:Dictionary,b:Dictionary)->float:
@@ -200,7 +201,7 @@ func endpoint_views(lat:float,lon:float,day:int)->Array:
 	# lot or record copying for thousands of off-window stockyards.
 	if owner.tile_placement_enabled():
 		for b in owner.building_view_nearest(lat,lon,REACH*2.0,48,Cache.LOCAL_HAUL_ADDITIONS):
-			if b.status not in ["complete","repairing"]:continue
+			if b.status not in ["complete","repairing"] or _site(str(b.id),false).is_empty():continue
 			nearest_local.append({"distance":float(b.distance_m),"id":str(b.id),"building":b})
 			if nearest_local.size()>=MAX_LOCAL_ENDPOINT_VIEWS:break
 	# Existing regional depots remain discoverable even amid dense starter

@@ -5,6 +5,7 @@ extends RefCounted
 const Playability=preload("res://game/scripts/city_playability.gd")
 const SeedEfficiency=preload("res://game/scripts/city_seed_efficiency.gd")
 const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
+const ResearchSupport=preload("res://game/scripts/city_research_support_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
@@ -128,12 +129,16 @@ func _grant(node:Dictionary,tech:String,catalog)->void:
 
 func bind(owner,catalog,base:Array)->void:
 	nodes.clear();gates.clear();technology_names.clear();starter=base.duplicate();ages=owner.ERA_ORDER.duplicate()
-	_node("medicine_novice","Novice Medicine",0,3)
-	_node("medicine_intermediate","Intermediate Medicine",ages.find("Medieval"),8,"medicine_novice")
-	_node("medicine_advanced","Advanced Medicine",ages.find("Industrial"),16,"medicine_intermediate")
+	_node("medicine_novice","Novice Medicine",0,3).methods.append("Staff researched care shelters for eligible expectant residents, mothers, children and recovering residents with owned supportive supplies.")
+	_node("medicine_intermediate","Intermediate Medicine",ages.find("Medieval"),8,"medicine_novice").methods.append("Open researched targeted treatment clinics with four paid supportive visits per available named care shift.")
+	_node("medicine_advanced","Advanced Medicine",ages.find("Industrial"),16,"medicine_intermediate").methods.append("Open researched targeted specialist centers with six paid-support visits; use owned plantain leaf and linen cloth per patient.")
 	_node("education_school","Elementary Education",ages.find("Classical"),6).methods=["One point per 30 game years while at least one elementary school is operational; duplicates do not increase output."]
 	_node("education_advanced","High School & Advanced Education",ages.find("Classical"),10,"education_school").methods=["One point per 25 game years while at least one high school or academy is operational; duplicates share a single clock."]
 	_node("education_university","University & Applied Research",ages.find("Industrial"),18,"education_advanced").methods=["One point per 15 game years while at least one university is operational.", "Research institutes accelerate only operational education clocks: strongest institute applies 3%, 10% or 20%; no stacking."]
+	# Modern support is a real new research-family gate, not a free age
+	# unlock or an independent point producer. Legacy purchases are retained.
+	if not owner.definition("BLD-000900").is_empty() and ResearchSupport.matches(owner.definition("BLD-000900"),owner):
+		_node(ResearchSupport.ADVANCED_GATE,"Advanced Research Facilitation",ages.find("Modern"),20,"education_university").methods=["Staff one operational modern research facility with a willing prior high-school graduate. Up to 20% acceleration replaces weaker institutes; no independent point or specialty recipe grant."]
 	# Currency has one ordered ladder. The authoritative economy keeps a
 	# single OriginCoin ledger, switching representation without creating
 	# money on unlock. Currency is optional; barter remains available.
@@ -203,6 +208,7 @@ func bind(owner,catalog,base:Array)->void:
 		var rank:=maxi(0,ages.find(Camp.required(d,ages,true)))
 		var gate:String=SPECIAL.get(d.id,"")
 		if PracticalSchool.alias_matches(d,owner):gate=PracticalSchool.gate(str(d.id))
+		if ResearchSupport.matches(d,owner):gate=ResearchSupport.gate(str(d.id))
 		if Census.has(str(d.id)):
 			gate=Census.GATE
 			_node(gate,"Neolithic Industry",ages.find("Neolithic"),5)
@@ -340,18 +346,20 @@ func active_tiers(owner,population:int,practical_staffed:Array=[])->Dictionary:
 		var tier:String=SCHOOL_TIERS.get(record.definition_id,"")
 		if not tier.is_empty() and not active.has(tier) and owner.is_operational(record.id):active[tier]=true
 	return active
-func institute_bonus(owner,population:int)->int:
+func institute_bonus(owner,population:int,staffed:Array=[])->int:
 	if population<=0:return 0
 	var bonus:=0
 	for record in owner.list_instances():
 		if INSTITUTES.has(record.definition_id) and owner.is_operational(record.id):
 			bonus=maxi(bonus,int(INSTITUTES[record.definition_id]))
 			if bonus>=MAX_BONUS:return MAX_BONUS
+		elif str(record.id) in staffed and ResearchSupport.entitled(owner,record) and owner.is_operational(record.id):
+			bonus=maxi(bonus,ResearchSupport.bonus(str(record.definition_id)))
 	return bonus
 func advance_day(day:int,owner,population:int,practical_staffed:Array=[])->void:
 	if day!=last_day+1:return
 	var active:=active_tiers(owner,population,practical_staffed)
-	var bonus:=institute_bonus(owner,population)
+	var bonus:=institute_bonus(owner,population,practical_staffed)
 	for tier in TIER_YEARS:
 		if not active.has(tier):continue
 		var interval:int=int(TIER_YEARS[tier])*DAYS_PER_YEAR*WORK_PER_DAY
@@ -368,7 +376,7 @@ func advance_day(day:int,owner,population:int,practical_staffed:Array=[])->void:
 func tier_view(owner,population:int,practical_staffed:Array=[])->Array:
 	var active:=active_tiers(owner,population,practical_staffed)
 	var rows:Array=[]
-	var speed:=WORK_PER_DAY+institute_bonus(owner,population)
+	var speed:=WORK_PER_DAY+institute_bonus(owner,population,practical_staffed)
 	for tier in TIER_YEARS:
 		var interval:int=TIER_YEARS[tier]*DAYS_PER_YEAR*WORK_PER_DAY
 		var progress:int=int(tier_work[tier])%interval
@@ -601,7 +609,7 @@ func query(owner,rank:int,population:int,category:String="All",offset:int=0,limi
 				n.erase("legacy_cost");n.erase("legacy_prior")
 				rows.append(n)
 			total+=1
-	return {"points":points(),"earned":earned,"spent":spent,"tiers":tier_view(owner,population,practical_staffed),"institute_bonus":institute_bonus(owner,population),"categories":categories,"branches":branch_rows,"nodes":rows,"starter_school":STARTER_SCHOOL,"total":total,"offset":begin,"next_offset":begin+rows.size() if begin+rows.size()<total else -1,"purchased_count":purchased.size(),"grant_count":_grant_count,"recipe_count":_recipe_count,"gated_building_count":gates.size(),"node_count":nodes.size(),"playable_node_count":_playable_count,"reference_node_count":nodes.size()-_playable_count,"purchased_playable_count":paid_playable,"branch_count":branches.size(),"max_nodes":MAX_NODES,"max_branches":MAX_BRANCHES,"catalog_valid":catalog_valid,"status_counts":status_counts,"status_filter":status_filter}
+	return {"points":points(),"earned":earned,"spent":spent,"tiers":tier_view(owner,population,practical_staffed),"institute_bonus":institute_bonus(owner,population,practical_staffed),"categories":categories,"branches":branch_rows,"nodes":rows,"starter_school":STARTER_SCHOOL,"total":total,"offset":begin,"next_offset":begin+rows.size() if begin+rows.size()<total else -1,"purchased_count":purchased.size(),"grant_count":_grant_count,"recipe_count":_recipe_count,"gated_building_count":gates.size(),"node_count":nodes.size(),"playable_node_count":_playable_count,"reference_node_count":nodes.size()-_playable_count,"purchased_playable_count":paid_playable,"branch_count":branches.size(),"max_nodes":MAX_NODES,"max_branches":MAX_BRANCHES,"catalog_valid":catalog_valid,"status_counts":status_counts,"status_filter":status_filter}
 
 func view(owner,rank:int,population:int,practical_staffed:Array=[])->Dictionary:
 	return query(owner,rank,population,"All",0,MAX_PAGE,"","",practical_staffed)

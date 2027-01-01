@@ -4,6 +4,7 @@ extends RefCounted
 ## teacher drawn from the uncommitted adult labor pool. Absence pauses study.
 const Research=preload("res://game/scripts/settlement_research.gd")
 const Camp=preload("res://game/scripts/settler_camp.gd")
+const ResearchSupport=preload("res://game/scripts/city_research_support_catalog.gd")
 const Practical=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SCHEMA:=1
 const MAX_DAY:=40000000
@@ -234,6 +235,43 @@ func advance_day(day:int,survival,techs:Array,era:String,workers_already_used:in
 				events.append(_graduation(id,str(people[id].display_name),tier,day))
 			_records[id]=rec
 			_attendance.append({"entity_id":id,"school_id":school.school_id,"definition_id":school.definition_id,"tier":TIERS[tier]})
+	# A single willing research mentor, selected from adults not already
+	# teaching, attending, constructing or providing other services. Existing
+	# point clocks still own every earned point; duplicate facilities never
+	# reserve more than one daily research-support worker.
+	if careers!=null and careers.has_workday(day) and not pool.is_empty() and not schools.is_empty():
+		var staffed_school_ids:=practical_staffed_ids()
+		var active_clock:=false
+		for classroom in schools:
+			if not Practical.requires_mentor(str(classroom.definition_id)) or classroom.school_id in staffed_school_ids:
+				active_clock=true;break
+		if active_clock:
+			var candidates:Array=[];var advanced_candidates:Array=[]
+			for id in pool:
+				if study_candidates.has(id):continue
+				if _prior_graduate(_records,id,1,day):candidates.append(id)
+				if _prior_graduate(_records,id,2,day):advanced_candidates.append(id)
+			var worker:String=careers.choose(candidates,"teacher",self)
+			var advanced_worker:String=careers.choose(advanced_candidates,"teacher",self)
+			if not worker.is_empty():
+				var choice:Dictionary={}
+				var previous_boost:=0
+				var rank:int=_owner.ERA_ORDER.find(era)
+				for site in _owner.list_instances():
+					var definition_id:=str(site.definition_id)
+					var bonus:=ResearchSupport.bonus(definition_id)
+					if Research.INSTITUTES.has(definition_id) and _owner.is_operational(str(site.id)):
+						previous_boost=maxi(previous_boost,int(Research.INSTITUTES[definition_id]))
+					if bonus<=previous_boost or (ResearchSupport.minimum_grade(definition_id)==2 and advanced_worker.is_empty()) or not ResearchSupport.entitled(_owner,site) or "research."+ResearchSupport.gate(definition_id) not in techs or not _owner.is_operational(str(site.id)):continue
+					var definition:Dictionary=_owner.definition(definition_id)
+					var required:int=_owner.ERA_ORDER.find(Camp.required(definition,_owner.ERA_ORDER,true))
+					if required<0 or rank<required or (bonus>=20 and rank<_owner.ERA_ORDER.find("Modern")):continue
+					if choice.is_empty() or bonus>int(choice.bonus) or (bonus==int(choice.bonus) and str(site.id)<str(choice.id)):
+						choice={"id":str(site.id),"definition_id":definition_id,"bonus":bonus}
+				if not choice.is_empty() and int(choice.bonus)>previous_boost:
+					var selected_worker:=advanced_worker if ResearchSupport.minimum_grade(choice.definition_id)==2 else worker
+					pool.erase(selected_worker)
+					_staff.append({"entity_id":selected_worker,"school_id":choice.id,"definition_id":choice.definition_id,"tier":ResearchSupport.TIER})
 	last_day=day
 	return {"ok":true,"day":day,"crew_spent_today":initial_pool-pool.size(),"events":events}
 
@@ -298,6 +336,15 @@ func validate_practical_mentors(careers)->bool:
 	var checked_shifts:=false
 	for row in _staff:
 		var def_id:=str(row.definition_id)
+		if row.tier==ResearchSupport.TIER:
+			if careers==null or careers.last_day!=last_day or not _prior_graduate(_records,str(row.entity_id),ResearchSupport.minimum_grade(def_id),last_day):return false
+			if not checked_shifts:
+				shifts=careers.view().actual_shifts;checked_shifts=true
+			var support_shift:Dictionary=shifts.get(row.entity_id,{})
+			if support_shift.get("role")!="teacher" or support_shift.get("station")!=row.school_id or not careers.willing(str(row.entity_id),"teacher",self):return false
+			var support_site:Dictionary=_owner.get_instance(str(row.school_id));var support_def:Dictionary=_owner.definition(def_id)
+			if support_site.is_empty() or str(support_site.definition_id)!=def_id or not ResearchSupport.matches(support_def,_owner) or "research."+ResearchSupport.gate(def_id) not in support_site.get("accepted_techs",[]) or int(support_site.created_day)>=last_day or int(support_site.stage_index)!=support_def.stages.size():return false
+			continue
 		var tier:int=TIERS.find(row.tier)
 		var definition:Dictionary=_owner.definition(def_id)
 		var capacity:=_physical_capacity(definition,tier)
@@ -332,16 +379,18 @@ func validate_practical_mentors(careers)->bool:
 func validate_alias_research(purchased:Dictionary)->bool:
 	for row in _staff:
 		var id:=str(row.definition_id)
-		if not Practical.is_alias(id):continue
+		var support:bool=row.tier==ResearchSupport.TIER
+		if not support and not Practical.is_alias(id):continue
 		var site:Dictionary=_owner.get_instance(str(row.school_id))
-		var gate:=Practical.gate(id)
-		if not Practical.alias_entitled(_owner,site) or not purchased.has(gate) or int(purchased[gate])>int(site.created_day):return false
+		var gate:=ResearchSupport.gate(id) if support else Practical.gate(id)
+		var entitled:=ResearchSupport.entitled(_owner,site) if support else Practical.alias_entitled(_owner,site)
+		if not entitled or not purchased.has(gate) or int(purchased[gate])>int(site.created_day):return false
 	return true
 
 func practical_staffed_ids()->Array:
 	var out:Array=[]
 	for row in _staff:
-		if Practical.requires_mentor(str(row.definition_id)):out.append(str(row.school_id))
+		if Practical.requires_mentor(str(row.definition_id)) or row.tier==ResearchSupport.TIER:out.append(str(row.school_id))
 	return out
 func teacher_assignments()->Array:return _staff.duplicate(true)
 func view()->Dictionary:
@@ -369,7 +418,8 @@ func staffing_capacity(day:int,techs:Array,era:String)->Dictionary:
 	for school in _schools(techs,era):
 		var tier:String=TIERS[int(school.tier)]
 		tiers[tier].campuses+=1;tiers[tier].seats+=int(school.seats);tiers[tier].qualified_seats+=int(school.qualified_seats)
-	for row in _staff:tiers[row.tier].staffed+=1
+	for row in _staff:
+		if tiers.has(row.tier):tiers[row.tier].staffed+=1
 	for row in _attendance:tiers[row.tier].attending+=1
 	for record in _records.values():
 		for i in TIERS.size():
@@ -441,13 +491,20 @@ func restore(raw:Variant,completed_day:int,survival)->bool:
 	var learner_users:Dictionary={}
 	var clean_staff:Array=[]
 	var clean_attendance:Array=[]
+	var support_seen:=false
 	for row in raw.staff:
-		if not row is Dictionary or not row.get("entity_id") is String or not people.has(row.entity_id) or users.has(row.entity_id) or _age_day(people[row.entity_id],completed_day)<18*365 or not row.get("school_id") is String or row.school_id.is_empty() or schools.has(row.school_id) or not Research.SCHOOL_TIERS.has(row.get("definition_id","")) or row.get("tier")!=Research.SCHOOL_TIERS[row.definition_id]:return false
-		var t:int=TIERS.find(row.tier)
+		if not row is Dictionary or not row.get("entity_id") is String or not people.has(row.entity_id) or users.has(row.entity_id) or _age_day(people[row.entity_id],completed_day)<18*365 or not row.get("school_id") is String or row.school_id.is_empty() or schools.has(row.school_id):return false
 		var teacher:Dictionary=people[row.entity_id]
 		if int(teacher.joined_day)>=completed_day or (not bool(teacher.alive) and int(teacher.death_day)<completed_day):return false
-		var d:Dictionary=_owner.definition(str(row.definition_id))
+		var d:Dictionary=_owner.definition(str(row.get("definition_id","")))
 		if d.is_empty():return false
+		if row.get("tier")==ResearchSupport.TIER:
+			if support_seen or not ResearchSupport.matches(d,_owner) or not _prior_graduate(records,str(row.entity_id),ResearchSupport.minimum_grade(str(row.definition_id)),completed_day):return false
+			support_seen=true
+			users[row.entity_id]=true;clean_staff.append(row.duplicate(true))
+			continue
+		if not Research.SCHOOL_TIERS.has(row.get("definition_id","")) or row.get("tier")!=Research.SCHOOL_TIERS[row.definition_id]:return false
+		var t:int=TIERS.find(row.tier)
 		var cap:=_physical_capacity(d,t)
 		if cap<=0:return false
 		# Career authority is restored immediately after education in a
