@@ -1,0 +1,1097 @@
+{
+  "baseline": "3a9e2df2",
+  "compact": {
+    "playable": 1379,
+    "reference_only": 989,
+    "executable_recipes": 996
+  },
+  "candidate_count": 20,
+  "ranked": [
+    {
+      "bill": {
+        "alluvial_clay": 1,
+        "cobble": 3,
+        "common_reed_thatch": 2,
+        "oak_log": 2
+      },
+      "blockers": [],
+      "direct_recipes": [],
+      "era": "Neolithic",
+      "gate": "family_1_industry",
+      "gate_status": "playable",
+      "id": "BLD-000044",
+      "material_gaps": [],
+      "name": "Hand-Tool Shed",
+      "role": "exterior",
+      "site_m": [
+        5,
+        4
+      ],
+      "site_rule": "drained",
+      "status": "reference_only",
+      "techs": []
+    },
+    {
+      "bill": {
+        "cobble": 30,
+        "oak_log": 20,
+        "river_gravel": 30
+      },
+      "blockers": [],
+      "direct_recipes": [],
+      "era": "Neolithic",
+      "gate": "family_1_industry",
+      "gate_status": "playable",
+      "id": "BLD-000041",
+      "material_gaps": [],
+      "name": "Communal Field Shelter",
+      "role": "exterior",
+      "site_m": [
+        13,
+        11
+      ],
+      "site_rule": "drained",
+      "status": "reference_only",
+      "techs": []
+    },
+    {
+      "bill": {
+        "alluvial_clay": 15,
+        "cobble": 45,
+        "common_reed_thatch": 30,
+        "oak_log": 30
+      },
+      "blockers": [],
+      "direct_recipes": [],
+      "era": "Neolithic",
+      "gate": "family_1_water",
+      "gate_status": "playable",
+      "id": "BLD-000074",
+      "material_gaps": [],
+      "name": "Primitive Water-Lifting Station",
+      "role": "exterior",
+      "site_m": [
+        16,
+        13
+      ],
+      "site_rule": "drained",
+      "status": "reference_only",
+      "techs": []
+    },
+    {
+      "bill": {
+        "alluvial_clay": 6,
+        "cobble": 18,
+        "common_reed_thatch": 12,
+        "oak_log": 12
+      },
+      "blockers": [],
+      "direct_recipes": [],
+      "era": "Neolithic",
+      "gate": "family_1_water",
+      "gate_status": "playable",
+      "id": "BLD-000059",
+      "material_gaps": [],
+      "name": "Animal Watering Trough",
+      "role": "exterior",
+      "site_m": [
+        10,
+        8
+      ],
+      "site_rule": "drained",
+      "status": "reference_only",
+      "techs": []
+    },
+    {
+      "bill": {
+        "alluvial_clay": 1,
+        "cobble": 3,
+        "common_reed_thatch": 2,
+        "oak_log": 2
+      },
+      "blockers": [],
+      "direct_recipes": [],
+      "era": "Neolithic",
+      "gate": "family_1_industry",
+      "gate_status": "playable",
+      "id": "BLD-000060",
+      "material_gaps": [],
+      "name": "Primitive Milking Shed",
+      "role": "exterior",
+      "site_m": [
+        5,
+        4
+      ],
+      "site_rule": "drained",
+      "status": "reference_only",
+      "techs": []
+    },
+    {
+      "bill": {
+        "cobble": 30,
+        "oak_log": 20,
+        "river_gravel": 30
+      },
+      "blockers": [],
+      "direct_recipes": [],
+      "era": "Neolithic",
+      "gate": "family_1_industry",
+      "gate_status": "playable",
+      "id": "PBL-000105",
+      "material_gaps": [],
+      "name": "Shearing and wool sorting yard",
+      "role": "exterior",
+      "site_m": [
+        13,
+        11
+      ],
+      "site_rule": "drained",
+      "status": "reference_only",
+      "techs": []
+    },
+    {
+      "bill": {
+        "alluvial_clay": 6,
+        "cobble": 18,
+        "common_reed_thatch": 12,
+        "oak_log": 12
+      },
+      "blockers": [],
+      "direct_recipes": [],
+      "era": "Neolithic",
+      "gate": "family_1_industry",
+      "gate_status": "playable",
+      "id": "BLD-000050",
+      "material_gaps": [],
+      "name": "Primitive Nursery Bed",
+      "role": "exterior",
+      "site_m": [
+        10,
+        8
+      ],
+      "site_rule": "drained",
+      "status": "reference_only",
+      "techs": []
+    },
+    {
+      "bill": {
+        "cobble": 15,
+        "oak_log": 10,
+        "river_gravel": 15
+      },
+      "blockers": [],
+      "direct_recipes": [],
+      "era": "Neolithic",
+      "gate": "family_1_industry",
+      "gate_status": "playable",
+      "id": "BLD-000039",
+      "material_gaps": [],
+      "name": "Wooden Footbridge",
+      "role": "exterior",
+      "site_m": [
+        6,
+        13
+      ],
+      "site_rule": "drained",
+      "status": "reference_only",
+      "techs": []
+    },
+    {
+      "bill": {
+        "alluvial_clay": 6,
+        "cobble": 18,
+        "common_reed_thatch": 12,
+        "oak_log": 12
+      },
+      "blockers": [],
+      "direct_recipes": [],
+      "era": "Neolithic",
+      "gate": "family_1_industry",
+      "gate_status": "playable",
+      "id": "BLD-000033",
+      "material_gaps": [],
+      "name": "Hand-Dug Well",
+      "role": "exterior",
+      "site_m": [
+        10,
+        8
+      ],
+      "site_rule": "drained",
+      "status": "reference_only",
+      "techs": []
+    },
+    {
+      "bill": {
+        "alluvial_clay": 6,
+        "cobble": 18,
+        "common_reed_thatch": 12,
+        "oak_log": 12
+      },
+      "blockers": [],
+      "direct_recipes": [],
+      "era": "Neolithic",
+      "gate": "family_1_food",
+      "gate_status": "playable",
+      "id": "BLD-000066",
+      "material_gaps": [],
+      "name": "Reed Fishing Weir",
+      "role": "exterior",
+      "site_m": [
+        10,
+        8
+      ],
+      "site_rule": "drained",
+      "status": "reference_only",
+      "techs": []
+    },
+    {
+      "bill": {
+        "alluvial_clay": 6,
+        "cobble": 18,
+        "common_reed_thatch": 12,
+        "oak_log": 12
+      },
+      "blockers": [],
+      "direct_recipes": [],
+      "era": "Neolithic",
+      "gate": "family_1_food",
+      "gate_status": "playable",
+      "id": "BLD-000069",
+      "material_gaps": [],
+      "name": "Earthen Fish Pond",
+      "role": "exterior",
+      "site_m": [
+        10,
+        8
+      ],
+      "site_rule": "drained",
+      "status": "reference_only",
+      "techs": []
+    },
+    {
+      "bill": {
+        "alluvial_clay": 6,
+        "cobble": 18,
+        "common_reed_thatch": 12,
+        "oak_log": 12
+      },
+      "blockers": [],
+      "direct_recipes": [],
+      "era": "Neolithic",
+      "gate": "family_1_industry",
+      "gate_status": "playable",
+      "id": "BLD-000071",
+      "material_gaps": [],
+      "name": "Hand-Dug Irrigation Ditch",
+      "role": "exterior",
+      "site_m": [
+        10,
+        8
+      ],
+      "site_rule": "drained",
+      "status": "reference_only",
+      "techs": []
+    },
+    {
+      "bill": {
+        "alluvial_clay": 6,
+        "cobble": 18,
+        "common_reed_thatch": 12,
+        "oak_log": 12
+      },
+      "blockers": [],
+      "direct_recipes": [],
+      "era": "Neolithic",
+      "gate": "family_1_industry",
+      "gate_status": "playable",
+      "id": "BLD-000072",
+      "material_gaps": [],
+      "name": "Stone-Lined Irrigation Canal",
+      "role": "exterior",
+      "site_m": [
+        10,
+        8
+      ],
+      "site_rule": "drained",
+      "status": "reference_only",
+      "techs": []
+    },
+    {
+      "bill": {
+        "ceramic_pipe": 20,
+        "concrete_mix": 28,
+        "fired_brick": 30,
+        "glass_pane": 4,
+        "river_gravel": 14,
+        "river_sand": 10,
+        "structural_steel_beam": 14
+      },
+      "blockers": [
+        "Verified river intake, watershed protection, treatment quality, filtration media and process power are not yet simulated"
+      ],
+      "direct_recipes": [
+        {
+          "era": "Industrial",
+          "id": "river_water_treatment_stock",
+          "input_chain": true,
+          "tech": "water.treatment"
+        }
+      ],
+      "era": "Industrial",
+      "gate": "family_7_industry",
+      "gate_status": "playable",
+      "id": "BLD-000661",
+      "material_gaps": [],
+      "name": "River Treatment Works",
+      "role": "processing",
+      "site_m": [
+        23.0,
+        18.0
+      ],
+      "site_rule": "freshwater_margin",
+      "status": "reference_only",
+      "techs": [
+        "masonry",
+        "industrial_construction",
+        "water.treatment"
+      ]
+    },
+    {
+      "bill": {
+        "fired_brick": 24,
+        "lime_mortar": 6,
+        "limestone": 24,
+        "oak_log": 12
+      },
+      "blockers": [],
+      "direct_recipes": [],
+      "era": "Classical",
+      "gate": "family_5_industry",
+      "gate_status": "playable",
+      "id": "BLD-000029",
+      "material_gaps": [],
+      "name": "Ice House",
+      "role": "exterior",
+      "site_m": [
+        10,
+        8
+      ],
+      "site_rule": "drained",
+      "status": "reference_only",
+      "techs": []
+    },
+    {
+      "bill": {
+        "alluvial_clay": 3,
+        "clay_pot": 3,
+        "common_reed_thatch": 10,
+        "oak_branch": 2,
+        "oak_log": 8,
+        "river_gravel": 3
+      },
+      "blockers": [
+        "Dairy water hygiene and cool storage are not yet simulated"
+      ],
+      "direct_recipes": [
+        {
+          "era": "Neolithic",
+          "id": "butter_cow_milk",
+          "input_chain": true,
+          "tech": "food.dairy"
+        },
+        {
+          "era": "Neolithic",
+          "id": "butter_goat_milk",
+          "input_chain": true,
+          "tech": "food.dairy"
+        },
+        {
+          "era": "Neolithic",
+          "id": "butter_sheep_milk",
+          "input_chain": true,
+          "tech": "food.dairy"
+        },
+        {
+          "era": "Neolithic",
+          "id": "ghee",
+          "input_chain": true,
+          "tech": "food.dairy"
+        }
+      ],
+      "era": "Neolithic",
+      "gate": "family_1_industry",
+      "gate_status": "playable",
+      "id": "BLD-000103",
+      "material_gaps": [],
+      "name": "Butter-Churning Hut",
+      "role": "processing",
+      "site_m": [
+        4.0,
+        4.2
+      ],
+      "site_rule": "dry",
+      "status": "reference_only",
+      "techs": [
+        "stone_tools",
+        "food.dairy"
+      ]
+    },
+    {
+      "bill": {
+        "alluvial_clay": 5,
+        "clay_pot": 5,
+        "common_reed_thatch": 13,
+        "limestone": 6,
+        "oak_log": 10
+      },
+      "blockers": [
+        "Dairy water hygiene and cool curing are not yet simulated"
+      ],
+      "direct_recipes": [
+        {
+          "era": "Neolithic",
+          "id": "cheese_cow_milk",
+          "input_chain": true,
+          "tech": "food.dairy"
+        },
+        {
+          "era": "Neolithic",
+          "id": "cheese_goat_milk",
+          "input_chain": true,
+          "tech": "food.dairy"
+        },
+        {
+          "era": "Neolithic",
+          "id": "cheese_sheep_milk",
+          "input_chain": true,
+          "tech": "food.dairy"
+        },
+        {
+          "era": "Neolithic",
+          "id": "foodlane6_mature_cheese",
+          "input_chain": true,
+          "tech": "food.dairy"
+        }
+      ],
+      "era": "Neolithic",
+      "gate": "family_1_industry",
+      "gate_status": "playable",
+      "id": "BLD-000104",
+      "material_gaps": [],
+      "name": "Cheesemaking Hut",
+      "role": "processing",
+      "site_m": [
+        5.7,
+        5.0
+      ],
+      "site_rule": "dry",
+      "status": "reference_only",
+      "techs": [
+        "stone_tools",
+        "food.dairy"
+      ]
+    },
+    {
+      "bill": {
+        "alluvial_clay": 15,
+        "cobble": 45,
+        "common_reed_thatch": 30,
+        "oak_log": 30
+      },
+      "blockers": [],
+      "direct_recipes": [],
+      "era": "Neolithic",
+      "gate": "family_1_industry",
+      "gate_status": "playable",
+      "id": "PBL-000134",
+      "material_gaps": [],
+      "name": "Fire watch and response station",
+      "role": "exterior",
+      "site_m": [
+        16,
+        13
+      ],
+      "site_rule": "drained",
+      "status": "reference_only",
+      "techs": []
+    },
+    {
+      "bill": {
+        "fired_brick": 24,
+        "lime_mortar": 6,
+        "limestone": 24,
+        "oak_log": 12
+      },
+      "blockers": [],
+      "direct_recipes": [],
+      "era": "Medieval",
+      "gate": "family_6_water",
+      "gate_status": "playable",
+      "id": "BLD-000136",
+      "material_gaps": [],
+      "name": "Water-Powered Sawmill",
+      "role": "exterior",
+      "site_m": [
+        10,
+        8
+      ],
+      "site_rule": "drained",
+      "status": "reference_only",
+      "techs": []
+    },
+    {
+      "bill": {
+        "clay_pot": 8,
+        "fired_brick": 27,
+        "glass_pane": 6,
+        "lime_mortar": 8,
+        "limestone": 15,
+        "oak_log": 13,
+        "river_gravel": 7
+      },
+      "blockers": [
+        "Clean-water service and cooling storage are not yet simulated"
+      ],
+      "direct_recipes": [
+        {
+          "era": "Neolithic",
+          "id": "yogurt_cow_milk",
+          "input_chain": true,
+          "tech": "food.dairy"
+        },
+        {
+          "era": "Neolithic",
+          "id": "yogurt_goat_milk",
+          "input_chain": true,
+          "tech": "food.dairy"
+        },
+        {
+          "era": "Neolithic",
+          "id": "yogurt_sheep_milk",
+          "input_chain": true,
+          "tech": "food.dairy"
+        },
+        {
+          "era": "Industrial",
+          "id": "powder_cow_milk",
+          "input_chain": true,
+          "tech": "food.refined"
+        },
+        {
+          "era": "Industrial",
+          "id": "powder_goat_milk",
+          "input_chain": true,
+          "tech": "food.refined"
+        },
+        {
+          "era": "Industrial",
+          "id": "powder_sheep_milk",
+          "input_chain": true,
+          "tech": "food.refined"
+        },
+        {
+          "era": "Neolithic",
+          "id": "cultured_buttermilk_stock",
+          "input_chain": false,
+          "tech": "food.dairy"
+        }
+      ],
+      "era": "Industrial",
+      "gate": "family_7_food",
+      "gate_status": "playable",
+      "id": "BLD-000106",
+      "material_gaps": [],
+      "name": "Dairy Processing House",
+      "role": "processing",
+      "site_m": [
+        9.1,
+        6.6
+      ],
+      "site_rule": "dry",
+      "status": "reference_only",
+      "techs": [
+        "masonry",
+        "industrial_construction"
+      ]
+    }
+  ],
+  "source_probe": {
+    "well_water": [
+      "false",
+      "reference_only"
+    ],
+    "spring_water": [
+      "true",
+      "conditional_route"
+    ],
+    "river_freshwater": [
+      "true",
+      "conditional_route"
+    ],
+    "rainwater": [
+      "true",
+      "conditional_route"
+    ],
+    "potable_water": [
+      "false",
+      "recipe_reference_only"
+    ],
+    "ice": [
+      "absent"
+    ],
+    "ice_block": [
+      "absent"
+    ],
+    "ice_chunks": [
+      "absent"
+    ],
+    "cow_milk": [
+      "true",
+      "conditional_route"
+    ],
+    "sheep_wool": [
+      "true",
+      "conditional_route"
+    ],
+    "goat_milk": [
+      "true",
+      "conditional_route"
+    ],
+    "butter": [
+      "true",
+      "conditional_route"
+    ],
+    "cheese": [
+      "true",
+      "conditional_route"
+    ],
+    "yogurt": [
+      "true",
+      "conditional_route"
+    ],
+    "cooked_poultry_egg_stock": [
+      "true",
+      "conditional_route"
+    ],
+    "common_carp_meat": [
+      "true",
+      "conditional_route"
+    ],
+    "rainbow_trout_meat": [
+      "true",
+      "conditional_route"
+    ],
+    "fish": [
+      "absent"
+    ],
+    "dry_firewood": [
+      "true",
+      "conditional_route"
+    ],
+    "civilian_stock_hand_quern": [
+      "true",
+      "conditional_route"
+    ],
+    "civilian_stock_mortar_and_pestle": [
+      "true",
+      "conditional_route"
+    ],
+    "civilian_stock_stone_grinding_slab": [
+      "true",
+      "conditional_route"
+    ],
+    "bread_wheat": [
+      "true",
+      "conditional_route"
+    ],
+    "selected_planting_bread_wheat": [
+      "true",
+      "conditional_route"
+    ],
+    "oak_log": [
+      "true",
+      "conditional_route"
+    ],
+    "oak_plank": [
+      "true",
+      "conditional_route"
+    ],
+    "rawhide_cord": [
+      "true",
+      "conditional_route"
+    ],
+    "clay_pot": [
+      "true",
+      "conditional_route"
+    ],
+    "limestone": [
+      "true",
+      "conditional_route"
+    ],
+    "alluvial_clay": [
+      "true",
+      "conditional_route"
+    ],
+    "fertilizer": [
+      "absent"
+    ],
+    "sugarcane_residue_compost": [
+      "true",
+      "conditional_route"
+    ],
+    "herbal_poultice": [
+      "true",
+      "conditional_route"
+    ]
+  },
+  "material_source_witnesses": [
+    {
+      "id": "alluvial_clay",
+      "producers": [],
+      "routes": [
+        {
+          "detail": "Nearby: qualifying seeded geological surface cell. Only finite loose stock; not an underground deposit.",
+          "kind": "nearby"
+        }
+      ],
+      "witness": true
+    },
+    {
+      "id": "cobble",
+      "producers": [],
+      "routes": [
+        {
+          "detail": "Nearby: qualifying seeded geological surface cell. Only finite loose stock; not an underground deposit.",
+          "kind": "nearby"
+        }
+      ],
+      "witness": true
+    },
+    {
+      "id": "common_reed_thatch",
+      "producers": [
+        {
+          "connected": true,
+          "era": "Stone Age",
+          "id": "reed_thatch_handbundle",
+          "input_chain": true,
+          "name": "Hand-bound reed thatch bundle at communal camp",
+          "technology": "fiber.prepare",
+          "workstation": "BLD-000031"
+        },
+        {
+          "connected": true,
+          "era": "Stone Age",
+          "id": "reed_thatch_from_reed",
+          "input_chain": true,
+          "name": "Hand-bound reed cover at communal camp",
+          "technology": "fiber.prepare",
+          "workstation": "BLD-000031"
+        },
+        {
+          "connected": true,
+          "era": "Stone Age",
+          "id": "starter_small_reed_thatch",
+          "input_chain": true,
+          "name": "Bind a small reed thatch package at communal hearth",
+          "technology": "fiber.prepare",
+          "workstation": "BLD-000031"
+        },
+        {
+          "connected": true,
+          "era": "Stone Age",
+          "id": "basket_hut_bundle_reed_thatch",
+          "input_chain": true,
+          "name": "Bundle roof and repair reed stock",
+          "technology": "fiber.prepare",
+          "workstation": "BLD-000118"
+        }
+      ],
+      "routes": [],
+      "witness": true
+    },
+    {
+      "id": "oak_log",
+      "producers": [],
+      "routes": [
+        {
+          "asset_id": "PLT-000026",
+          "detail": "Inspect a living PLT-000026 and collect its exact wood stock. Only actual mature, reachable, accessible recorded plant stock can be collected; season and knowledge may restrict collection.",
+          "kind": "plant",
+          "lane": "wood"
+        }
+      ],
+      "witness": true
+    },
+    {
+      "id": "river_gravel",
+      "producers": [
+        {
+          "connected": true,
+          "era": "Stone Age",
+          "id": "starter_hand_grade_river_gravel",
+          "input_chain": true,
+          "name": "Hand-grade river pebbles into coarse gravel at communal hearth",
+          "technology": "stone.aggregate",
+          "workstation": "BLD-000031"
+        },
+        {
+          "connected": true,
+          "era": "Stone Age",
+          "id": "river_station_grade_pebbles",
+          "input_chain": true,
+          "name": "Grade river gravel for paths and upkeep",
+          "technology": "stone.aggregate",
+          "workstation": "BLD-000162"
+        }
+      ],
+      "routes": [
+        {
+          "detail": "Nearby: qualifying seeded geological surface cell. Only finite loose stock; not an underground deposit.",
+          "kind": "nearby"
+        }
+      ],
+      "witness": true
+    },
+    {
+      "id": "ceramic_pipe",
+      "producers": [
+        {
+          "connected": true,
+          "era": "Neolithic",
+          "id": "ceramic_pipe",
+          "input_chain": true,
+          "name": "Prepare Ceramic pipe",
+          "technology": "ceramic.basic",
+          "workstation": "BLD-000262"
+        }
+      ],
+      "routes": [],
+      "witness": true
+    },
+    {
+      "id": "concrete_mix",
+      "producers": [
+        {
+          "connected": true,
+          "era": "Industrial",
+          "id": "concrete",
+          "input_chain": true,
+          "name": "Prepare Concrete mix",
+          "technology": "masonry.concrete",
+          "workstation": "BLD-000299"
+        },
+        {
+          "connected": true,
+          "era": "Industrial",
+          "id": "stonework_pozzolanic_concrete",
+          "input_chain": true,
+          "name": "Prepare pozzolanic lime-pumice concrete stock",
+          "technology": "masonry.concrete",
+          "workstation": "BLD-000195"
+        },
+        {
+          "connected": true,
+          "era": "Modern",
+          "id": "domestic_mix_graded_concrete",
+          "input_chain": true,
+          "name": "Mix graded concrete",
+          "technology": "masonry.aggregate_grade",
+          "workstation": "BLD-000299"
+        }
+      ],
+      "routes": [],
+      "witness": true
+    },
+    {
+      "id": "fired_brick",
+      "producers": [
+        {
+          "connected": true,
+          "era": "Neolithic",
+          "id": "brick_from_clay",
+          "input_chain": true,
+          "name": "Prepare Fired brick",
+          "technology": "ceramic.basic",
+          "workstation": "BLD-000040"
+        },
+        {
+          "connected": true,
+          "era": "Neolithic",
+          "id": "brick_from_ball_clay",
+          "input_chain": true,
+          "name": "Prepare Fired brick",
+          "technology": "ceramic.basic",
+          "workstation": "BLD-000262"
+        },
+        {
+          "connected": true,
+          "era": "Neolithic",
+          "id": "domestic_fire_prepared_fired_brick",
+          "input_chain": true,
+          "name": "Fire prepared fired brick",
+          "technology": "ceramic.prepared_clay",
+          "workstation": "BLD-000040"
+        },
+        {
+          "connected": true,
+          "era": "Neolithic",
+          "id": "domestic_fire_prepared_terracotta_brick",
+          "input_chain": true,
+          "name": "Fire prepared terracotta brick",
+          "technology": "ceramic.prepared_clay",
+          "workstation": "BLD-000040"
+        }
+      ],
+      "routes": [],
+      "witness": true
+    },
+    {
+      "id": "glass_pane",
+      "producers": [
+        {
+          "connected": true,
+          "era": "Industrial",
+          "id": "glass_panel_finish",
+          "input_chain": false,
+          "name": "Prepare Glass pane",
+          "technology": "material.glass_finish",
+          "workstation": "BLD-000196"
+        },
+        {
+          "connected": false,
+          "era": "Industrial",
+          "id": "civilian_glass_sheet_finish",
+          "input_chain": false,
+          "name": "Prepare Glass pane",
+          "technology": "material.glass_finish",
+          "workstation": "PBL-000155"
+        },
+        {
+          "connected": true,
+          "era": "Industrial",
+          "id": "civilian_kiln_small_glass_pane",
+          "input_chain": true,
+          "name": "Industrial small hand-worked civilian glass panes",
+          "technology": "material.civilian_hand_glass",
+          "workstation": "BLD-000040"
+        }
+      ],
+      "routes": [],
+      "witness": true
+    },
+    {
+      "id": "river_sand",
+      "producers": [],
+      "routes": [
+        {
+          "detail": "Nearby: qualifying seeded geological surface cell. Only finite loose stock; not an underground deposit.",
+          "kind": "nearby"
+        }
+      ],
+      "witness": true
+    },
+    {
+      "id": "structural_steel_beam",
+      "producers": [
+        {
+          "connected": false,
+          "era": "Industrial",
+          "id": "steel_beam",
+          "input_chain": true,
+          "name": "Prepare Structural steel beam",
+          "technology": "metal.finish",
+          "workstation": "BLD-000235"
+        },
+        {
+          "connected": true,
+          "era": "Industrial",
+          "id": "industrial_steel_beam",
+          "input_chain": true,
+          "name": "Prepare Structural steel beam (industrial station)",
+          "technology": "metal.finish",
+          "workstation": "PBL-000151"
+        },
+        {
+          "connected": true,
+          "era": "Industrial",
+          "id": "civilian_yard_steel_beam",
+          "input_chain": true,
+          "name": "Industrial civilian construction beams",
+          "technology": "metal.civilian_steel",
+          "workstation": "BLD-930004"
+        }
+      ],
+      "routes": [],
+      "witness": true
+    },
+    {
+      "id": "clay_pot",
+      "producers": [
+        {
+          "connected": true,
+          "era": "Neolithic",
+          "id": "clay_pot",
+          "input_chain": true,
+          "name": "Prepare Clay pot",
+          "technology": "ceramic.basic",
+          "workstation": "BLD-000040"
+        }
+      ],
+      "routes": [],
+      "witness": true
+    },
+    {
+      "id": "oak_branch",
+      "producers": [],
+      "routes": [
+        {
+          "asset_id": "PLT-000026",
+          "detail": "Nearby: finite litter, fibre or mature cutting from the actual named plant. Reach and maturity conditions apply.",
+          "kind": "nearby"
+        },
+        {
+          "detail": "One-time camp opening stock. Not a renewable source or a repeated receipt.",
+          "kind": "opening_stock"
+        }
+      ],
+      "witness": true
+    },
+    {
+      "id": "limestone",
+      "producers": [],
+      "routes": [
+        {
+          "detail": "Nearby: seeded V2 finite loose limestone fragments at otherwise-empty dry sedimentary freshwater margins. Requires accessible dry ground; maximum three units per site per day, no regeneration, mapped deposit or quarry. Completed Surface Stone Gathering Camp (BLD-000161) can bind this same eligible finite stock; willing named workers share its daily limit with manual collection.",
+          "kind": "nearby"
+        }
+      ],
+      "witness": true
+    },
+    {
+      "id": "lime_mortar",
+      "producers": [
+        {
+          "connected": false,
+          "era": "Classical",
+          "id": "mortar",
+          "input_chain": true,
+          "name": "Prepare Lime mortar",
+          "technology": "masonry.mortar",
+          "workstation": "BLD-000298"
+        },
+        {
+          "connected": true,
+          "era": "Classical",
+          "id": "stonework_lime_mortar",
+          "input_chain": true,
+          "name": "Prepare lime mortar at stonecutting workshop",
+          "technology": "masonry.mortar",
+          "workstation": "BLD-000195"
+        }
+      ],
+      "routes": [],
+      "witness": true
+    }
+  ]
+}

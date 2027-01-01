@@ -1,0 +1,222 @@
+{
+  "compact": {
+    "black_rice_grain": {
+      "payload_sha256": "956b45334cb27e204d31b2f1e269b5d91c1ad80a658237f1bf98de3a576905a6",
+      "receipt": {
+        "hour": 696,
+        "quantity": 10,
+        "resource": "black_rice_grain"
+      },
+      "trade": {
+        "amount": 30,
+        "arrival": "HAUL-00000001",
+        "day": 29,
+        "instance_id": "BUILD-00000006",
+        "kind": "buy",
+        "resource": "black_rice_grain",
+        "serial": 3,
+        "units": 10
+      }
+    },
+    "caraway_seed": {
+      "payload_sha256": "440568db2b24d4261f208a0478e309b1dbd2b78db823b21cffbb01770f12295c",
+      "receipt": {
+        "hour": 696,
+        "quantity": 10,
+        "resource": "caraway_seed"
+      },
+      "trade": {
+        "amount": 30,
+        "arrival": "HAUL-00000001",
+        "day": 29,
+        "instance_id": "BUILD-00000006",
+        "kind": "buy",
+        "resource": "caraway_seed",
+        "serial": 3,
+        "units": 10
+      }
+    },
+    "fenugreek_seed": {
+      "payload_sha256": "7887681f0e738594739aba3c680a0795e7c6c459def3d7e5c0a56a39ae4a4900",
+      "receipt": {
+        "hour": 696,
+        "quantity": 10,
+        "resource": "fenugreek_seed"
+      },
+      "trade": {
+        "amount": 30,
+        "arrival": "HAUL-00000001",
+        "day": 29,
+        "instance_id": "BUILD-00000006",
+        "kind": "buy",
+        "resource": "fenugreek_seed",
+        "serial": 3,
+        "units": 10
+      }
+    },
+    "galangal_rhizome": {
+      "payload_sha256": "732a04373c49e8f9eb2e25dff0a2779def24a603c6d1b309e0c385ad79b85977",
+      "receipt": {
+        "hour": 696,
+        "quantity": 10,
+        "resource": "galangal_rhizome"
+      },
+      "trade": {
+        "amount": 30,
+        "arrival": "HAUL-00000001",
+        "day": 29,
+        "instance_id": "BUILD-00000006",
+        "kind": "buy",
+        "resource": "galangal_rhizome",
+        "serial": 3,
+        "units": 10
+      }
+    },
+    "nigella_seed": {
+      "payload_sha256": "e705824bf3419266f0b871339c02bae5c42e9cc61f8c61555e22541f8ee40c19",
+      "receipt": {
+        "hour": 696,
+        "quantity": 10,
+        "resource": "nigella_seed"
+      },
+      "trade": {
+        "amount": 30,
+        "arrival": "HAUL-00000001",
+        "day": 29,
+        "instance_id": "BUILD-00000006",
+        "kind": "buy",
+        "resource": "nigella_seed",
+        "serial": 3,
+        "units": 10
+      }
+    },
+    "red_rice_grain": {
+      "payload_sha256": "055fc86c9f179cf694e44d0c801f5381396d006cb1301bf4c914718f35181837",
+      "receipt": {
+        "hour": 696,
+        "quantity": 10,
+        "resource": "red_rice_grain"
+      },
+      "trade": {
+        "amount": 30,
+        "arrival": "HAUL-00000001",
+        "day": 29,
+        "instance_id": "BUILD-00000006",
+        "kind": "buy",
+        "resource": "red_rice_grain",
+        "serial": 3,
+        "units": 10
+      }
+    }
+  },
+  "developer": {
+    "black_rice_grain": {
+      "payload_sha256": "ee05f1bc33b2da8ec7f31199f3c10440a0fe5ce9ea207b9650d06a3b82e04e2f",
+      "receipt": {
+        "hour": 696,
+        "quantity": 10,
+        "resource": "black_rice_grain"
+      },
+      "trade": {
+        "amount": 30,
+        "arrival": "HAUL-00000001",
+        "day": 29,
+        "instance_id": "BUILD-00000006",
+        "kind": "buy",
+        "resource": "black_rice_grain",
+        "serial": 3,
+        "units": 10
+      }
+    },
+    "caraway_seed": {
+      "payload_sha256": "351d9ae66ecfcc814a26f872090ed2b8483e8273153f2d72b43092919bfc5a5a",
+      "receipt": {
+        "hour": 696,
+        "quantity": 10,
+        "resource": "caraway_seed"
+      },
+      "trade": {
+        "amount": 30,
+        "arrival": "HAUL-00000001",
+        "day": 29,
+        "instance_id": "BUILD-00000006",
+        "kind": "buy",
+        "resource": "caraway_seed",
+        "serial": 3,
+        "units": 10
+      }
+    },
+    "fenugreek_seed": {
+      "payload_sha256": "d9155abeace6203e85ce65108258c6d27b5fe81de75d528f2cf09d81315cc4b7",
+      "receipt": {
+        "hour": 696,
+        "quantity": 10,
+        "resource": "fenugreek_seed"
+      },
+      "trade": {
+        "amount": 30,
+        "arrival": "HAUL-00000001",
+        "day": 29,
+        "instance_id": "BUILD-00000006",
+        "kind": "buy",
+        "resource": "fenugreek_seed",
+        "serial": 3,
+        "units": 10
+      }
+    },
+    "galangal_rhizome": {
+      "payload_sha256": "903b52d004209f1a64396b60868d9812e848c2c077348868d367d58397678311",
+      "receipt": {
+        "hour": 696,
+        "quantity": 10,
+        "resource": "galangal_rhizome"
+      },
+      "trade": {
+        "amount": 30,
+        "arrival": "HAUL-00000001",
+        "day": 29,
+        "instance_id": "BUILD-00000006",
+        "kind": "buy",
+        "resource": "galangal_rhizome",
+        "serial": 3,
+        "units": 10
+      }
+    },
+    "nigella_seed": {
+      "payload_sha256": "0d54ebec71dce57db78af1f9d2df48828b456fae99b79c23d225119f23647623",
+      "receipt": {
+        "hour": 696,
+        "quantity": 10,
+        "resource": "nigella_seed"
+      },
+      "trade": {
+        "amount": 30,
+        "arrival": "HAUL-00000001",
+        "day": 29,
+        "instance_id": "BUILD-00000006",
+        "kind": "buy",
+        "resource": "nigella_seed",
+        "serial": 3,
+        "units": 10
+      }
+    },
+    "red_rice_grain": {
+      "payload_sha256": "72f089908ef37743977ca1cfc3a5881850b2ecebcbb4ad35e6315e5e01abd2ae",
+      "receipt": {
+        "hour": 696,
+        "quantity": 10,
+        "resource": "red_rice_grain"
+      },
+      "trade": {
+        "amount": 30,
+        "arrival": "HAUL-00000001",
+        "day": 29,
+        "instance_id": "BUILD-00000006",
+        "kind": "buy",
+        "resource": "red_rice_grain",
+        "serial": 3,
+        "units": 10
+      }
+    }
+  }
+}

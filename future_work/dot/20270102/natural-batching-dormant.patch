@@ -1,0 +1,1003 @@
+--- a/world_generation/planet_preview.gd
++++ b/world_generation/planet_preview.gd
+@@ -228,6 +228,7 @@
+ 	var geometry:=_virtual_geometry_metrics()
+ 	report["active_triangles"]=geometry.triangles if geometry.complete else null
+ 	report["geometry"]=geometry
++	report["natural_batches"]=natural_batches.metrics()
+ 	# Exact coarse triangles only; terrain detail, instanced art and actors
+ 	# are additionally visible, so do not mislabel a partial figure as total.
+ 	report["world_size_km"]=[int(world.side_length_m)/1000,int(world.side_length_m)/1000]
+@@ -358,6 +359,7 @@
+ const Living=preload("res://game/scripts/living_world.gd")
+ const Motion=preload("res://vegetation_motion.gd")
+ const FloraLod=preload("res://game/scripts/vegetation_lod_policy.gd")
++const PerformanceNaturalBatches=preload("res://game/scripts/performance_natural_batches.gd")
+ const Solar=preload("res://game/scripts/solar_presentation.gd")
+ var sun_light:DirectionalLight3D
+ var sky_environment:Environment
+@@ -452,6 +454,8 @@
+ 
+ var living
+ var motion=Motion.new()
++var natural_batches=PerformanceNaturalBatches.new()
++var _performance_natural_batches_enabled:=bool(ProjectSettings.get_setting("originfall/rendering/performance_natural_batching",false))
+ var flora_lod=FloraLod.new()
+ var _flora_lod_focus:=Vector2i.ZERO
+ var _flora_lod_profile:=""
+@@ -936,6 +940,7 @@
+ 	if living!=null:living.request_days(91)
+ 
+ func _jump(lat:float,lon:float,keep_gesture:bool=false)->void:
++	_invalidate_natural_batches()
+ 	_hide_planning_panel()
+ 	_stop_citizen_follow()
+ 	if haul_panel!=null:haul_panel.hide()
+@@ -1039,6 +1044,7 @@
+ 		camera.near=maxf(.5,zoom/2600.0)
+ 	camera.position=target+Vector3(0,zoom*0.8,zoom*0.78)
+ 	camera.look_at(target,Vector3.UP)
++	if _performance_natural_batches_enabled and graphics_preferences.profile=="low":natural_batches.check_camera(camera)
+ 	var f:=world.local_sample(target.x,target.z,day) if sampled_surface.is_empty() else sampled_surface
+ 	_audio_surface={"biome":f.get("biome",-1),"forest_id":f.get("forest_id",0),"climate":f.get("climate",{}).duplicate()}
+ 	_city_temperature="%.1f"%float(f.temp)
+@@ -1058,6 +1064,7 @@
+ 				var absolute:Vector2i=world.origin_chunk+key
+ 				if absolute.x<0 or absolute.y<0 or absolute.x*World.CHUNK_M>=world.side_length_m or absolute.y*World.CHUNK_M>=world.side_length_m:continue
+ 			needed.append(key)
++	if needed_cells!=needed:_invalidate_natural_batches()
+ 	needed_cells=needed
+ 	for key in chunks.keys():
+ 		if key not in needed:
+@@ -1111,6 +1118,7 @@
+ 	return {"ready":worker==null and detail_pending==0 and life_ready and workshop!=null and workshop.ready and not chunks.is_empty(),"world_seed":str(world.world_seed),"quality":str(graphics_preferences.profile),"auto_quality":auto_graphics.enabled(),"quality_ceiling":auto_graphics.maximum_profile(),"fps_cap":int(graphics_preferences.fps_cap),"chunks":chunks.size(),"expected_chunks":needed_cells.size(),"pending_decorations":decoration_queue.size(),"pending_terrain_detail":detail_pending,"pending_natural_packs":pack_requests.size(),"rendered_animals":living.placed_animals if living!=null else 0,"animal_entities":living.ecology.entities.size() if life_ready else -1,"plant_entities":living.plants.plants.size() if life_ready else -1,"game_speed":living.game_speed if living!=null else 0.0,"map_open":map_open,"zoom":zoom}
+ 
+ func _process(_delta:float)->void:
++	if _performance_natural_batches_enabled and graphics_preferences.profile=="low" and is_instance_valid(camera):natural_batches.check_camera(camera)
+ 	_refresh_virtual_benchmark_visibility()
+ 	if auto_graphics.enabled():_observe_auto_quality(Time.get_ticks_usec(),_auto_quality_eligible())
+ 	if hud_layout!=null:hud_layout.observe_frame()
+@@ -1200,6 +1208,18 @@
+ 			var base:Dictionary=chunks[detail_cell].get_meta("terrain_base_data")
+ 			chunk_worker=Thread.new()
+ 			chunk_worker.start(_prepare_terrain_detail.bind(snapshot,base))
++	_process_natural_performance_batches()
++
++func _invalidate_natural_batches()->void:
++	if _performance_natural_batches_enabled or natural_batches.active() or natural_batches.pending_count()>0 or natural_batches.planning():natural_batches.invalidate()
++
++func _process_natural_performance_batches()->void:
++	if not _performance_natural_batches_enabled or graphics_preferences.profile!="low" or not _compact_life_lod():
++		if natural_batches.active() or natural_batches.pending_count()>0 or natural_batches.planning() or natural_batches.plan_done():natural_batches.invalidate()
++		return
++	if camp_picker!=null or map_open or chunks.is_empty() or chunk_worker!=null or not pending.is_empty() or not decoration_queue.is_empty() or not pack_requests.is_empty() or not dirty_chunks.is_empty() or not _flora_lod_swaps.is_empty():return
++	if not natural_batches.plan_done():natural_batches.prepare(chunks,world.origin_chunk,camera);return
++	natural_batches.step(self,motion)
+ 
+ func _prepare(snapshot,c:Vector2i,d:int)->Dictionary:
+ 	return snapshot.prepare_chunk_data(c,d)
+@@ -1343,11 +1363,14 @@
+ 		decoration_queue.append({"cell":c,"revision":stream_revision,"holder":holder,"id":group.asset,"mesh_name":group.mesh,"falling":group.falling,"lod_eligible":group.lod_eligible,"items":group.items})
+ 
+ func _vegetation_changed(ids:Array)->void:
++	var changed:=false
+ 	for id in ids:
+-		if plant_chunks.has(id):dirty_chunks[plant_chunks[id]]=true
++		if plant_chunks.has(id):dirty_chunks[plant_chunks[id]]=true;changed=true
++	if changed:_invalidate_natural_batches()
+ 
+ func _process_dirty_vegetation()->void:
+ 	if dirty_chunks.is_empty():return
++	if natural_batches.active() or natural_batches.pending_count()>0 or natural_batches.planning() or natural_batches.plan_done():natural_batches.invalidate()
+ 	var c=dirty_chunks.keys()[0];dirty_chunks.erase(c)
+ 	if not chunks.has(c):return
+ 	var holder:Node3D=chunks[c]
+@@ -1378,6 +1401,7 @@
+ func _refresh_vegetation_lod(focus:Vector2i)->void:
+ 	var profile:String=graphics_preferences.profile
+ 	if focus==_flora_lod_focus and profile==_flora_lod_profile:return
++	_invalidate_natural_batches()
+ 	var old_focus:=_flora_lod_focus
+ 	var old_profile:=_flora_lod_profile
+ 	_flora_lod_focus=focus;_flora_lod_profile=profile
+@@ -1680,7 +1704,7 @@
+ 	for holder in chunks.values():
+ 		if not is_instance_valid(holder):continue
+ 		for n in holder.get_children():
+-			if not n is MultiMeshInstance3D or n.is_queued_for_deletion() or not n.is_visible_in_tree() or not n.has_meta("inspect_items"):continue
++			if not n is MultiMeshInstance3D or n.is_queued_for_deletion() or (not n.is_visible_in_tree() and not natural_batches.represents(n)) or not n.has_meta("inspect_items"):continue
+ 			var mm:MultiMesh=n.multimesh
+ 			if mm==null or mm.mesh==null:continue
+ 			var items:Array=n.get_meta("inspect_items")
+@@ -2029,6 +2053,7 @@
+ 	world.set_anchor(geo[0],geo[1])
+ 	var delta:Vector2i=world.origin_chunk-old_origin
+ 	if delta==Vector2i.ZERO:return
++	_invalidate_natural_batches()
+ 	virtual_rebases+=1;stream_revision+=1;_chunk_publish_waited=false
+ 	# Keep loaded detail meshes, decorations and their local vertices. Only
+ 	# integer keys and holder transforms move. Old worker results are stale.
+@@ -3173,6 +3198,7 @@
+ 	return {"world":prepared,"map_image":map_image,"map_sha256":digest.finish().hex_encode()}
+ 
+ func _exit_tree()->void:
++	natural_batches.invalidate()
+ 	if workshop!=null and workshop.has_method("close_site_clearance"):workshop.close_site_clearance()
+ 	if worker!=null:worker.wait_to_finish()
+ 	if chunk_worker!=null:chunk_worker.wait_to_finish()
+--- /dev/null
++++ b/world_generation/game/scripts/performance_natural_batches.gd
+@@ -0,0 +1,215 @@
++extends RefCounted
++## Optional render-only coalescer for exact mature static flora groups.
++## Original chunk-owned MultiMeshes remain the single source of picking and
++## lifecycle transforms. Their geometry/resources are shared, not duplicated.
++## Only pair groups whose original bounds intersect the current frustum;
++## any camera movement restores originals synchronously before rescheduling.
++const Motion=preload("res://vegetation_motion.gd")
++const CHUNK_M:=128.0
++const MAX_GROUPS:=128
++const MAX_INSTANCES_PER_GROUP:=128
++const MAX_TOTAL_INSTANCES:=2048
++const MAX_SCAN_GROUPS:=6
++const SCAN_BUDGET_USEC:=1200
++const SETTLE_USEC:=400000
++var _pending:Array=[]
++var _active:Array=[]
++var _source_batches:Dictionary={}
++var _camera_signature:Array=[]
++var _stable_after_usec:=0
++var _planned:=false
++var _scan_cells:Array=[]
++var _scan_nodes:Array=[]
++var _scan_cell:=Vector2i.ZERO
++var _scan_groups:Dictionary={}
++var _scan_frustum:Array=[]
++var _scan_interior:=Vector3.ZERO
++var _scan_origin:=Vector2i.ZERO
++var _scanning:=false
++var _max_scan_usec:=0
++var _scan_times:Array=[]
++var _publish_times:Array=[]
++var _combined_instances:=0
++var _source_surfaces:=0
++var _combined_surfaces:=0
++var _plan_usec:=0
++var _max_publish_usec:=0
++var _invalidations:=0
++
++func active()->bool:return not _active.is_empty()
++func pending_count()->int:return _pending.size()
++func planning()->bool:return _scanning
++func plan_done()->bool:return _planned
++
++## Resume only the source render path, no changes to authoritative metadata.
++func invalidate(now_usec:int=-1)->void:
++	if not _active.is_empty() or not _pending.is_empty() or _scanning:_invalidations+=1
++	for entry in _active:
++		var combined:MultiMeshInstance3D=entry.node
++		if is_instance_valid(combined):
++			combined.hide()
++			combined.queue_free()
++		for ref in entry.sources:
++			var source:=ref.get_ref() as MultiMeshInstance3D
++			if is_instance_valid(source) and not source.is_queued_for_deletion():source.show()
++	_active.clear();_source_batches.clear();_pending.clear();_scan_cells.clear();_scan_nodes.clear();_scan_groups.clear();_scan_frustum.clear();_scanning=false
++	_combined_instances=0;_source_surfaces=0;_combined_surfaces=0;_planned=false;_plan_usec=0;_max_scan_usec=0;_max_publish_usec=0;_scan_times.clear();_publish_times.clear()
++	_stable_after_usec=(Time.get_ticks_usec() if now_usec<0 else now_usec)+SETTLE_USEC
++
++func check_camera(camera:Camera3D)->void:
++	if not is_instance_valid(camera):return
++	var signature:Array=[camera.global_transform,camera.projection,camera.fov,camera.size,camera.near,camera.far,camera.get_viewport().get_visible_rect().size]
++	if signature==_camera_signature:return
++	_camera_signature=signature
++	invalidate()
++
++func represents(source:MultiMeshInstance3D)->bool:
++	# Used exclusively by original chunk picking. The overlay itself is
++	# never an inspectable source and does not publish duplicate identities.
++	if not is_instance_valid(source):return false
++	var ref:Variant=_source_batches.get(source.get_instance_id())
++	var batch:MultiMeshInstance3D=ref.get_ref() as MultiMeshInstance3D if ref is WeakRef else null
++	return is_instance_valid(batch) and not batch.is_queued_for_deletion() and batch.is_visible_in_tree()
++
++func _source_ok(node:MultiMeshInstance3D)->bool:
++	if not is_instance_valid(node) or node.is_queued_for_deletion() or not node.is_visible_in_tree() or not node.has_meta("flora_lod_asset") or not node.has_meta("inspect_items"):return false
++	# Only actual original mature, stationary, wind-enabled geometry nodes.
++	# No custom transforms/material overrides or selectively hidden instances.
++	if node.material_override!=null or node.material_overlay!=null or node.layers!=1 or node.top_level or node.transparency!=0.0 or node.extra_cull_margin!=0.0 or node.visibility_range_begin!=0.0 or node.visibility_range_end!=0.0 or node.ignore_occlusion_culling or not node.transform.is_equal_approx(Transform3D.IDENTITY):return false
++	var mm:=node.multimesh
++	if mm==null or mm.mesh==null or not mm.use_custom_data or mm.use_colors or mm.transform_format!=MultiMesh.TRANSFORM_3D or mm.instance_count<=0 or mm.visible_instance_count>=0:return false
++	var holder:=node.get_parent() as Node3D
++	if not is_instance_valid(holder) or holder.top_level or not holder.basis.is_equal_approx(Basis.IDENTITY):return false
++	var items:Array=node.get_meta("inspect_items")
++	if items.size()!=mm.instance_count:return false
++	for item in items:
++		if float(item.get("growth_scale",1.0))<.999 or item.get("floating_stock",false) or not item.get("position",null) is Vector3 or not item.position.is_finite() or not item.get("id",null) is String or not is_finite(float(item.get("rotation",NAN))) or not is_finite(float(item.get("scale",0.0))) or float(item.get("scale",0.0))<=0.0:return false
++	# Geometry must use the existing exact static wind shader, not an
++	# arbitrary mesh material whose transform behavior is unknown.
++	for i in mm.mesh.get_surface_count():
++		var mat=mm.mesh.surface_get_material(i)
++		if not mat is ShaderMaterial or mat.shader!=Motion.WIND_SHADER or bool(mat.get_shader_parameter("moving")):return false
++	return true
++
++func _bounds(node:MultiMeshInstance3D)->AABB:
++	# Source poses are immutable until the original owner replaces this node
++	# (dirty/lifecycle) or swaps the mesh (LOD). Cache LOCAL bounds by exact
++	# mesh identity. Camera pan, rebase and repeat plans never rescan poses.
++	var mesh:=node.multimesh.mesh
++	var cache:Dictionary=node.get_meta("performance_local_bounds_cache",{})
++	if not cache.is_empty() and cache.mesh==mesh.get_instance_id() and cache.count==node.multimesh.instance_count:
++		return node.global_transform*cache.box
++	# Actual renderer already has the MultiMesh bound. Dummy/headless lacks
++	# it, so deterministically derive the same source-local bound from the
++	# exact immutable source pose metadata instead of inventing geometry.
++	var merged:=node.get_aabb()
++	if merged.size.length_squared()<=.0000001:
++		var mesh_box:=mesh.get_aabb()
++		var first:=true
++		for item in node.get_meta("inspect_items"):
++			var pose:=Transform3D(Basis(Vector3.UP,float(item.rotation)).scaled(Vector3.ONE*float(item.scale)),item.position)
++			var box:AABB=pose*mesh_box
++			if first:merged=box;first=false
++			else:merged=merged.merge(box)
++	node.set_meta("performance_local_bounds_cache",{"mesh":mesh.get_instance_id(),"count":node.multimesh.instance_count,"box":merged})
++	return node.global_transform*merged
++
++func _inside_frustum(box:AABB,planes:Array,interior:Vector3)->bool:
++	# Exact AABB support-point equivalent to testing all eight corners.
++	# For each oriented plane take its most inward AABB point. If even that
++	# point is outside, the original draw is frustum-disjoint.
++	for plane:Plane in planes:
++		var sign_value:=1.0 if plane.distance_to(interior)>=0.0 else -1.0
++		var normal:=plane.normal*sign_value
++		var point:=box.position+Vector3(box.size.x if normal.x>=0.0 else 0.0,box.size.y if normal.y>=0.0 else 0.0,box.size.z if normal.z>=0.0 else 0.0)
++		if plane.distance_to(point)*sign_value<-.001:return false
++	return true
++
++func prepare(chunks:Dictionary,origin:Vector2i,camera:Camera3D,ignore_delay:bool=false)->void:
++	if _planned or (not ignore_delay and Time.get_ticks_usec()<_stable_after_usec):return
++	var began:=Time.get_ticks_usec()
++	if not _scanning:
++		_scanning=true
++		_scan_cells=chunks.keys()
++		_scan_cells.sort_custom(func(a,b):return a.y<b.y if a.y!=b.y else a.x<b.x)
++		_scan_origin=origin
++		_scan_frustum=camera.get_frustum()
++		_scan_interior=camera.global_transform*Vector3(0.0,0.0,-(camera.near+camera.far)*.5)
++	# Never traverse every natural node in one frame. The previous one-shot
++	# scan was a measurable host hitch. A running group is indivisible, so
++	# both count and elapsed limits gate the next group, not claim preemption.
++	var examined:=0
++	while examined<MAX_SCAN_GROUPS:
++		if examined>0 and Time.get_ticks_usec()-began>=SCAN_BUDGET_USEC:break
++		if _scan_nodes.is_empty():
++			if _scan_cells.is_empty():break
++			_scan_cell=_scan_cells.pop_front()
++			if not chunks.has(_scan_cell):continue
++			_scan_nodes=chunks[_scan_cell].get_children()
++			continue
++		var child:Node=_scan_nodes.pop_front()
++		examined+=1
++		if not is_instance_valid(child) or not child is MultiMeshInstance3D:continue
++		var node:MultiMeshInstance3D=child
++		if not _source_ok(node) or not _inside_frustum(_bounds(node),_scan_frustum,_scan_interior):continue
++		var absolute:=_scan_origin+_scan_cell
++		var sector:=Vector2i(floori(absolute.x*.5),floori(absolute.y*.5))
++		var mesh:=node.multimesh.mesh
++		var key:=str(sector)+"|"+str(node.get_meta("flora_lod_asset"))+"|"+str(node.get_meta("flora_lod_tier"))+"|"+str(mesh.get_instance_id())+"|"+str(node.cast_shadow)
++		if not _scan_groups.has(key):_scan_groups[key]={"sources":[],"instances":0,"surfaces":mesh.get_surface_count()}
++		var row:Dictionary=_scan_groups[key]
++		if row.instances+node.multimesh.instance_count>MAX_INSTANCES_PER_GROUP:continue
++		row.sources.append(weakref(node));row.instances+=node.multimesh.instance_count
++	if _scan_cells.is_empty() and _scan_nodes.is_empty():
++		for row in _scan_groups.values():
++			if row.sources.size()<2:continue
++			row.saved=(row.sources.size()-1)*row.surfaces
++			_pending.append(row)
++		_pending.sort_custom(func(a,b):return a.saved>b.saved)
++		if _pending.size()>MAX_GROUPS:_pending.resize(MAX_GROUPS)
++		_scan_groups.clear();_scan_frustum.clear();_scanning=false;_planned=true
++	var elapsed:=Time.get_ticks_usec()-began
++	_plan_usec+=elapsed;_max_scan_usec=maxi(_max_scan_usec,elapsed)
++	if _scan_times.size()<MAX_INSTANCES_PER_GROUP*2:_scan_times.append(elapsed)
++
++func step(parent:Node3D,motion)->bool:
++	if _pending.is_empty():return false
++	var began:=Time.get_ticks_usec()
++	var row:Dictionary=_pending.pop_front()
++	if _combined_instances+int(row.instances)>MAX_TOTAL_INSTANCES:return false
++	var first:=row.sources[0].get_ref() as MultiMeshInstance3D
++	if not _source_ok(first):return false
++	var mesh:=first.multimesh.mesh
++	var anchor:Vector3=first.get_parent().position
++	var items:Array=[]
++	for ref in row.sources:
++		var source:=ref.get_ref() as MultiMeshInstance3D
++		if not _source_ok(source) or source.get_parent().get_parent()!=parent or source.multimesh.mesh!=mesh or source.cast_shadow!=first.cast_shadow:return false
++		var offset:Vector3=source.get_parent().position-anchor
++		for item in source.get_meta("inspect_items"):
++			items.append({"id":item.id,"position":item.position+offset,"rotation":item.rotation,"scale":item.scale})
++	if items.size()!=int(row.instances):return false
++	var mm:MultiMesh=motion.prepare_multimesh(mesh,items)
++	if mm==null or mm.instance_count!=items.size():return false
++	var node:=MultiMeshInstance3D.new();node.name="PerformanceNaturalBatch";node.position=anchor;node.cast_shadow=first.cast_shadow;node.multimesh=mm
++	node.hide();parent.add_child(node)
++	# One synchronous swap: new geometry exists before the originals are
++	# hidden. Original per-source picking transforms remain unchanged.
++	for ref in row.sources:
++		var source:=ref.get_ref() as MultiMeshInstance3D
++		source.hide();_source_batches[source.get_instance_id()]=weakref(node)
++	node.show()
++	_active.append({"node":node,"sources":row.sources})
++	_combined_instances+=items.size();_source_surfaces+=row.sources.size()*row.surfaces;_combined_surfaces+=row.surfaces
++	var elapsed:=Time.get_ticks_usec()-began
++	_max_publish_usec=maxi(_max_publish_usec,elapsed)
++	if _publish_times.size()<MAX_GROUPS:_publish_times.append(elapsed)
++	return true
++
++func _p95(samples:Array)->int:
++	if samples.is_empty():return 0
++	var copy:=samples.duplicate();copy.sort()
++	return int(copy[mini(copy.size()-1,floori(copy.size()*.95))])
++
++func metrics()->Dictionary:
++	return {"groups":_active.size(),"pending":_pending.size(),"source_groups":_source_batches.size(),"instances":_combined_instances,"source_surface_candidates":_source_surfaces,"combined_surface_candidates":_combined_surfaces,"saved_surface_candidates":_source_surfaces-_combined_surfaces,"extra_instance_buffer_upper_bytes":_combined_instances*64,"new_mesh_resources":0,"plan_usec":_plan_usec,"max_scan_usec":_max_scan_usec,"scan_p95_usec":_p95(_scan_times),"max_publish_usec":_max_publish_usec,"publish_p95_usec":_p95(_publish_times),"invalidations":_invalidations}
+--- /dev/null
++++ b/world_generation/verification/v1/verify_natural_batch_live.gd
+@@ -0,0 +1,200 @@
++extends SceneTree
++const Menu=preload("res://game/ui/world_menu_controller.tscn")
++const V=preload("res://game/scripts/virtual_world.gd")
++const SEED:=20261230
++var checks:=0
++var failures:=0
++func ck(ok:bool,label:String)->void:
++	checks+=1
++	if not ok:failures+=1;printerr("FAIL ",label)
++func _initialize()->void:call_deferred("run")
++func wait_for(condition:Callable,ms:int=90000)->bool:
++	var end:=Time.get_ticks_msec()+ms
++	while not condition.call() and Time.get_ticks_msec()<end:await create_timer(.03).timeout
++	return bool(condition.call())
++func projection(scene)->Dictionary:
++	var rows:Array=[];var pick_rows:Array=[];var total:=0;var visible:=0;var represented:=0
++	for c:Vector2i in scene.chunks:
++		for item in scene.chunks[c].get_children():
++			if not item is MultiMeshInstance3D or not item.has_meta("inspect_items") or item.multimesh==null or item.is_queued_for_deletion():continue
++			var data:Array=item.get_meta("inspect_items")
++			for row in data:
++				rows.append([row.id,row.asset,str(c),str(row.position),row.rotation,row.scale])
++			total+=data.size()
++			if item.visible:visible+=data.size()
++			elif scene.natural_batches.represents(item):represented+=data.size()
++			else:ck(false,"unrepresented hidden original "+str(item.name))
++	rows.sort_custom(func(a,b):return str(a)<str(b))
++	for hit in scene._inspect_candidates():
++		if hit.kind=="natural":pick_rows.append([hit.id,hit.asset,str(hit.transform),str(hit.bounds)])
++	pick_rows.sort_custom(func(a,b):return str(a)<str(b))
++	return {"total":total,"visible":visible,"represented":represented,"natural_ids_metadata_hash":JSON.stringify(rows).sha256_text(),"natural_pick_hash":JSON.stringify(pick_rows).sha256_text(),"picks":pick_rows.size()}
++func authority(scene)->Array:
++	return [scene.living.ecology.state_hash(),JSON.stringify(scene.living.plants.snapshot()).sha256_text(),JSON.stringify(scene.workshop.production.snapshot()).sha256_text(),JSON.stringify(scene.workshop.survival.snapshot()).sha256_text()]
++func validate_batches(scene)->void:
++	var unique:Dictionary={}
++	var rows:=0
++	for entry in scene.natural_batches._active:
++		var node:MultiMeshInstance3D=entry.node
++		var mesh:Mesh=node.multimesh.mesh
++		var index:=0
++		ck(node.visible and node.get_parent()==scene,"combined geometry actual visible")
++		for ref in entry.sources:
++			var original:MultiMeshInstance3D=ref.get_ref()
++			ck(is_instance_valid(original) and not original.visible and scene.natural_batches.represents(original),"source retained and represented")
++			ck(original.multimesh.mesh==mesh and node.cast_shadow==original.cast_shadow,"exact shared same mesh/material/cast")
++			for row in original.get_meta("inspect_items"):
++				ck(not unique.has(row.id),"one combined source per stable ID")
++				unique[row.id]=true
++				var expected:=Transform3D(Basis(Vector3.UP,float(row.rotation)).scaled(Vector3.ONE*float(row.scale)),row.position+original.get_parent().position-node.position)
++				if DisplayServer.get_name()!="headless" or not node.multimesh.buffer.is_empty():
++					ck(node.multimesh.get_instance_transform(index).is_equal_approx(expected),"actual combined transform")
++					var phase:=float(posmod(str(row.id).hash(),65521))/65521.0
++					ck(absf(node.multimesh.get_instance_custom_data(index).r-phase)<.001,"actual custom phase exact")
++				index+=1
++		ck(index==node.multimesh.instance_count,"combined exact instance count")
++		rows+=index
++	ck(rows==scene.natural_batches.metrics().instances and unique.size()==rows,"combined unique source cardinality")
++func all_mesh_ids(scene)->Dictionary:
++	var seen:Dictionary={}
++	var stack:Array[Node]=[scene]
++	while not stack.is_empty():
++		var node:Node=stack.pop_back()
++		if node.is_queued_for_deletion():continue
++		for child in node.get_children():stack.append(child)
++		if node is MeshInstance3D and node.mesh!=null:seen[node.mesh.get_instance_id()]=true
++		elif node is MultiMeshInstance3D and node.multimesh!=null and node.multimesh.mesh!=null:seen[node.multimesh.mesh.get_instance_id()]=true
++	return seen
++func fill_batches(scene)->void:
++	scene.natural_batches.check_camera(scene.camera)
++	while not scene.natural_batches.plan_done():
++		scene.natural_batches.prepare(scene.chunks,scene.world.origin_chunk,scene.camera,true);await process_frame
++	while scene.natural_batches.pending_count()>0:
++		scene.natural_batches.step(scene,scene.motion);await process_frame
++func raster_fixture(scene)->Dictionary:
++	var groups:Array=[]
++	for entry in scene.natural_batches._active:
++		var first:MultiMeshInstance3D=entry.sources[0].get_ref()
++		var id:String=first.get_meta("flora_lod_asset")
++		var tier:String=first.get_meta("flora_lod_tier")
++		var sources:Array=[]
++		for ref in entry.sources:
++			var original:MultiMeshInstance3D=ref.get_ref()
++			var records:Array=[]
++			for row in original.get_meta("inspect_items"):
++				var pos:Vector3=original.get_parent().position+row.position
++				records.append({"id":row.id,"position":[pos.x,pos.y,pos.z],"rotation":row.rotation,"scale":row.scale,"phase":float(posmod(str(row.id).hash(),65521))/65521.0})
++			sources.append(records)
++		groups.append({"id":id,"file":scene.binds[id],"mesh_node":scene.flora_lod.mesh_name(id,tier),"sources":sources})
++	var cam:Camera3D=scene.camera
++	var axes:=cam.global_transform.basis
++	var pos:=cam.global_position
++	return {"groups":groups,"camera":{"position":[pos.x,pos.y,pos.z],"basis":[[axes.x.x,axes.x.y,axes.x.z],[axes.y.x,axes.y.y,axes.y.z],[axes.z.x,axes.z.y,axes.z.z]],"fov":cam.fov,"near":cam.near,"far":cam.far,"aspect":1600.0/720.0}}
++func run()->void:
++	root.size=Vector2i(1600,720)
++	var controller:=Menu.instantiate();root.add_child(controller);await process_frame
++	controller.menu.show_play();controller.menu.seed_editor.text=str(SEED);controller.menu._start_new()
++	await controller.await_world_instance()
++	var scene=controller.world
++	ck(scene!=null,"actual scene")
++	if scene==null:quit(1);return
++	scene._performance_natural_batches_enabled=false
++	scene.set_graphics_preferences({"schema":1,"profile":"low","fps_cap":60})
++	ck(await wait_for(func():return scene.worker==null and scene.world is V and scene.workshop!=null and scene.workshop.ready),"actual current world")
++	if scene.workshop==null or not scene.workshop.ready:quit(1);return
++	ck(await wait_for(func():return scene.camp_picker!=null and not scene.camp_picker.confirm.disabled and scene.chunks.size()==scene.needed_cells.size() and scene.virtual_horizon.resident.size()==36),"actual legal camp")
++	if scene.camp_picker==null or scene.camp_picker.confirm.disabled:quit(1);return
++	scene._place_camp();scene.living.game_speed=0
++	ck(await wait_for(func():return scene.chunks.size()==25 and scene.virtual_horizon.resident.size()==36 and scene.decoration_queue.is_empty() and scene.pack_requests.is_empty() and scene._flora_lod_swaps.is_empty() and scene.settler_view.v1_metrics().visible_total==30 and scene.settler_view.v1_metrics().fallback_instances==0),"actual settled compact scene")
++	scene.set_process(false);scene.living.set_process(false)
++	var auth:=authority(scene)
++	var evidence:Array=[]
++	for zoom in [38.0,150.0,400.0,800.0]:
++		scene.natural_batches.invalidate();scene.zoom=zoom;scene._update_camera()
++		await process_frame
++		var before:Dictionary=scene._virtual_geometry_metrics()
++		var all_before:=all_mesh_ids(scene)
++		var p:=projection(scene)
++		await fill_batches(scene)
++		await process_frame
++		var after:Dictionary=scene._virtual_geometry_metrics()
++		var q:=projection(scene)
++		var m:Dictionary=scene.natural_batches.metrics()
++		validate_batches(scene)
++		ck(p.total==q.total and q.visible+q.represented==p.total and q.represented==m.instances,"all original source IDs represented exactly")
++		ck(p.natural_ids_metadata_hash==q.natural_ids_metadata_hash and p.natural_pick_hash==q.natural_pick_hash and p.picks==q.picks,"same exact metadata/picking, no selection/collision changes")
++		ck(before.triangles==after.triangles and before.unique_mesh_resources==after.unique_mesh_resources and all_mesh_ids(scene)==all_before,"exact same visible triangles and all resident mesh resource identities")
++		ck(before.visible_mesh_nodes-after.visible_mesh_nodes==m.source_groups-m.groups,"visible node difference exact")
++		ck(authority(scene)==auth,"no simulation or source changes")
++		evidence.append({"zoom":zoom,"before":before,"after":after,"projection":q,"batch":m,"all_unique_mesh_resources":all_before.size()})
++		if zoom==150.0:
++			var file:=FileAccess.open("user://natural_batch_raster_fixture.json",FileAccess.WRITE);file.store_string(JSON.stringify(raster_fixture(scene)));file.close()
++		scene.natural_batches.invalidate()
++		await process_frame
++		ck(projection(scene)==p and scene._virtual_geometry_metrics()==before,"synchronous restore exact originals")
++	# Actual camera transition restores source visibility immediately, before
++	# renderer observes changed culling. No original source can become hidden.
++	scene.zoom=150.0;scene._update_camera();await fill_batches(scene)
++	ck(scene.natural_batches.active(),"real groups active before camera transition")
++	scene._performance_natural_batches_enabled=true
++	var original_target:Vector3=scene.target
++	scene.target.x+=8.0;scene._update_camera()
++	ck(not scene.natural_batches.active() and projection(scene).represented==0,"camera movement synchronously restored originals")
++	scene.target=original_target;scene._update_camera();await fill_batches(scene)
++	ck(scene.natural_batches.active(),"new stable plan after camera returns")
++	# Exact profile change first restores all originals, prior to LOD swaps.
++	scene.set_graphics_preferences({"schema":1,"profile":"balanced","fps_cap":60})
++	ck(not scene.natural_batches.active() and projection(scene).represented==0,"Balanced quality restored original render sources")
++	scene.set_graphics_preferences({"schema":1,"profile":"low","fps_cap":60})
++	# Process actual pending mesh swaps back to Performance before re-batch.
++	scene.set_process(true)
++	ck(await wait_for(func():return scene._flora_lod_swaps.is_empty() and scene.natural_batches.active() and scene.natural_batches.pending_count()==0),"actual low tier returns to stable batches")
++	scene.set_process(false)
++	# Pick a genuine represented mature tree and use the normal stock
++	# owner transaction. Its dirty signal must clear all batch overlays
++	# before rebuilding that chunk into an original R1 falling group.
++	var context:Dictionary=scene._workshop_context()
++	var chosen:Dictionary={}
++	var best:=INF
++	for entry in scene.natural_batches._active:
++		for ref in entry.sources:
++			var original:MultiMeshInstance3D=ref.get_ref()
++			for item in original.get_meta("inspect_items"):
++				if not scene.workshop.gathering.bindings.get(item.asset,{}).get("lanes",{}).has("wood"):continue
++				var dist:float=scene.world.distance_m(context.lat,context.lon,item.lat,item.lon)
++				if dist<best:best=dist;chosen=item
++	ck(not chosen.is_empty() and best<160.0,"actual represented nearby source")
++	var accepted:Dictionary={}
++	if not chosen.is_empty():
++		var transfer:Dictionary=scene.workshop.gather_plant(scene.living.ecology,chosen,"wood",context.lat,context.lon)
++		ck(transfer.ok and transfer.units>0,"actual represented finite timber accepted")
++		if transfer.ok:
++			scene.living.accept_gather_visual(transfer.source_id,transfer.asset,transfer.kind)
++			ck(not scene.natural_batches.active() and projection(scene).represented==0,"actual dirty signal restores all source render nodes synchronously")
++			scene.set_process(true)
++			ck(await wait_for(func():return scene.falling_nodes.any(func(row):return row.item.id==chosen.id),20000),"actual original R1 fall restored")
++			scene.set_process(false)
++			for row in scene.falling_nodes:
++				if row.item.id!=chosen.id:continue
++				scene.living.visual_seconds=float(scene.living.journal.state(chosen.id).time)+2.0
++				var v:Dictionary=scene.living.vegetation_visual(chosen.id,chosen.asset)
++				scene._update_vegetation_motion()
++				ck(v.state=="falling" and v.mesh==chosen.asset+"_R1" and float(v.fall_angle)>0.0 and not scene.natural_batches.represents(row.node),"actual non-batched falling source and journal motion")
++				ck(scene.living.plants.view(chosen.id).wood==0 and scene.workshop.production.audit().valid,"actual source depleted/stock audit valid")
++				accepted={"id":chosen.id,"species":chosen.asset,"units":transfer.units,"fall_angle":v.fall_angle}
++				break
++	# Real integer rebase preserves original source holders and invalidates
++	# derived batches before shifting transforms. No world/source change.
++	scene.set_process(true)
++	ck(await wait_for(func():return scene.dirty_chunks.is_empty() and scene.decoration_queue.is_empty() and scene.natural_batches.active() and scene.natural_batches.pending_count()==0),"unaffected mature sources rebuilt after accepted fall")
++	scene.set_process(false)
++	var before_rebase_ids:int=projection(scene).picks
++	var before_rebase_authority:=authority(scene)
++	# Use exact camera macro coordinates, not a synthetic chunk dictionary.
++	var x:float=scene.world.origin_chunk.x*128.0+scene.target.x+530.0
++	var z:float=scene.world.origin_chunk.y*128.0+scene.target.z
++	scene._rebase_virtual(x,z)
++	scene._performance_natural_batches_enabled=false
++	ck(not scene.natural_batches.active() and projection(scene).picks==before_rebase_ids and authority(scene)==before_rebase_authority,"integer rebase preserves source count and authority")
++	print("NATURAL_BATCH_LIVE_QA checks=",checks," failures=",failures," evidence=",JSON.stringify(evidence)," authority=",auth," accepted=",accepted," physical_gpu=false")
++	controller.queue_free();await process_frame;quit(int(failures>0))
+--- /dev/null
++++ b/world_generation/verification/v1/verify_natural_batch_gles.py
+@@ -0,0 +1,159 @@
++"""Actual offscreen GLES3 comparison of the live scene's exact batch source
++groups, actual normalized GLB geometry/textures and same camera. This is a
++renderer submission/raster equivalence test, not Godot/Android FPS."""
++from __future__ import annotations
++import ctypes as C, io, json, math, os, pathlib, struct, sys, time
++import numpy as np
++from PIL import Image
++os.environ['EGL_PLATFORM']='surfaceless'
++egl=C.CDLL('libEGL.so.1');gl=C.CDLL('libGLESv2.so.2')
++I=C.c_int;U=C.c_uint;P=C.c_void_p;F=C.c_float
++def fn(lib,name,ret,args):
++ f=getattr(lib,name);f.restype=ret;f.argtypes=args;return f
++def g(name,ret,*args):return fn(gl,name,ret,list(args))
++d=fn(egl,'eglGetDisplay',P,[P])(None);assert d
++assert fn(egl,'eglInitialize',U,[P,C.POINTER(I),C.POINTER(I)])(d,None,None)
++assert fn(egl,'eglBindAPI',U,[U])(0x30A0)
++attrs=(I*13)(0x3033,1,0x3040,0x40,0x3024,8,0x3023,8,0x3022,8,0x3025,24,0x3038);cfg=P();n=I()
++assert fn(egl,'eglChooseConfig',U,[P,P,C.POINTER(P),I,C.POINTER(I)])(d,attrs,C.byref(cfg),1,C.byref(n)) and n.value
++ctx=fn(egl,'eglCreateContext',P,[P,P,P,P])(d,cfg,None,(I*3)(0x3098,3,0x3038))
++W,H=800,360
++surface=fn(egl,'eglCreatePbufferSurface',P,[P,P,P])(d,cfg,(I*5)(0x3057,W,0x3056,H,0x3038))
++assert ctx and surface and fn(egl,'eglMakeCurrent',U,[P,P,P,P])(d,surface,surface,ctx)
++driver=g('glGetString',C.c_char_p,U)(0x1F01).decode();version=g('glGetString',C.c_char_p,U)(0x1F02).decode()
++project=pathlib.Path(sys.argv[1]);fixture=json.load(open(sys.argv[2]));out=pathlib.Path(sys.argv[3])
++source=(project/'vegetation_wind.gdshader').read_text()
++vbody=source.split('void vertex() {',1)[1].split('void fragment()',1)[0].rsplit('}',1)[0]
++fbody=source.split('void fragment() {',1)[1].rsplit('}',1)[0]
++vs='''#version 300 es
++precision highp float;
++uniform float plant_bottom,plant_height,flex,response_exponent,flutter,wind_m_s,visual_seconds;
++uniform vec2 wind_direction;
++uniform bool moving;
++uniform mat4 MVP;
++layout(location=0) in vec3 point;
++layout(location=1) in vec2 texcoord;
++layout(location=2) in vec3 normal;
++layout(location=3) in vec4 m0;
++layout(location=4) in vec4 m1;
++layout(location=5) in vec4 m2;
++layout(location=6) in vec4 m3;
++layout(location=7) in float leaf_phase;
++out float instance_leaf_phase;
++out vec2 UV;
++out vec3 normal_world;
++void main(){vec3 VERTEX=point;mat4 MODEL_MATRIX=mat4(m0,m1,m2,m3);vec4 INSTANCE_CUSTOM=vec4(leaf_phase,0,0,0);
++'''+vbody+'''
++UV=texcoord;normal_world=mat3(MODEL_MATRIX)*normal;gl_Position=MVP*MODEL_MATRIX*vec4(VERTEX,1.0);}
++'''
++fs='''#version 300 es
++precision highp float;
++uniform sampler2D base_texture;
++uniform vec4 base_color;
++uniform float cutoff,roughness_value,metallic_value,canopy_fraction,autumn_amount;
++uniform bool cutout,vertex_color,seasonal_canopy;
++uniform vec3 autumn_pigment;
++in float instance_leaf_phase;
++in vec2 UV;
++in vec3 normal_world;
++out vec4 frag;
++void main(){vec4 COLOR=vec4(1.0);vec3 ALBEDO;float ROUGHNESS,METALLIC;
++'''+fbody+'''
++float light=0.68+0.32*abs(dot(normalize(normal_world),normalize(vec3(0.6,0.9,0.4))));
++frag=vec4(pow(clamp(ALBEDO*light,0.0,1.0),vec3(1.0/2.2)),1.0);}
++'''
++def shader(kind,src):
++ sh=g('glCreateShader',U,U)(kind);a=C.c_char_p(src.encode());g('glShaderSource',None,U,I,C.POINTER(C.c_char_p),P)(sh,1,C.byref(a),None);g('glCompileShader',None,U)(sh);ok=I();g('glGetShaderiv',None,U,U,C.POINTER(I))(sh,0x8B81,C.byref(ok))
++ if not ok.value:
++  b=C.create_string_buffer(8192);g('glGetShaderInfoLog',None,U,I,P,P)(sh,len(b),None,b);raise RuntimeError(b.value.decode())
++ return sh
++pr=g('glCreateProgram',U)()
++for kind,src in [(0x8B31,vs),(0x8B30,fs)]:g('glAttachShader',None,U,U)(pr,shader(kind,src))
++g('glLinkProgram',None,U)(pr);ok=I();g('glGetProgramiv',None,U,U,C.POINTER(I))(pr,0x8B82,C.byref(ok));assert ok.value
++g('glUseProgram',None,U)(pr);loc=g('glGetUniformLocation',I,U,C.c_char_p)
++def u1(name,val):g('glUniform1f',None,I,F)(loc(pr,name.encode()),val)
++def ub(name,val):g('glUniform1i',None,I,I)(loc(pr,name.encode()),int(val))
++def u2(name,v):g('glUniform2f',None,I,F,F)(loc(pr,name.encode()),*v)
++def u3(name,v):g('glUniform3f',None,I,F,F,F)(loc(pr,name.encode()),*v)
++def u4(name,v):g('glUniform4f',None,I,F,F,F,F)(loc(pr,name.encode()),*v)
++def matrix(name,m):
++ a=np.ascontiguousarray(np.asarray(m,dtype=np.float32).T);g('glUniformMatrix4fv',None,I,I,U,P)(loc(pr,name.encode()),1,0,a.ctypes.data)
++cam=fixture['camera'];R=np.asarray(cam['basis']).T;pos=np.asarray(cam['position']);view=np.eye(4);view[:3,:3]=R.T;view[:3,3]=-R.T@pos
++f=1/math.tan(math.radians(cam['fov'])/2);near,far=cam['near'],cam['far'];proj=np.zeros((4,4));proj[0,0]=f/cam['aspect'];proj[1,1]=f;proj[2,2]=(far+near)/(near-far);proj[2,3]=2*far*near/(near-far);proj[3,2]=-1
++matrix('MVP',proj@view);ub('moving',False);u1('wind_m_s',21);u1('visual_seconds',3.1);u1('flex',.065);u1('response_exponent',2.8);u1('flutter',.014);u2('wind_direction',(1,0));ub('vertex_color',False);ub('base_texture',0)
++g('glViewport',None,I,I,I,I)(0,0,W,H);g('glEnable',None,U)(0x0B71)
++bindings=json.load(open(project/'data/vegetation_motion_bindings.json'))
++def load_glb(path):
++ with open(path,'rb') as f:
++  f.read(12);l,t=struct.unpack('<II',f.read(8));data=json.loads(f.read(l));l,t=struct.unpack('<II',f.read(8));binary=f.read(l)
++ return data,binary
++def accessor(j,b,index):
++ a=j['accessors'][index];v=j['bufferViews'][a['bufferView']];typ={5126:'<f4',5123:'<u2',5125:'<u4',5121:'u1'}[a['componentType']];n={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4}[a['type']];offset=v.get('byteOffset',0)+a.get('byteOffset',0);stride=v.get('byteStride',n*np.dtype(typ).itemsize)
++ return np.ascontiguousarray(np.ndarray((a['count'],n),dtype=typ,buffer=b,offset=offset,strides=(stride,np.dtype(typ).itemsize)))
++def buffer(target,arr):
++ n=U();g('glGenBuffers',None,I,C.POINTER(U))(1,C.byref(n));g('glBindBuffer',None,U,U)(target,n.value);g('glBufferData',None,U,C.c_ssize_t,P,U)(target,arr.nbytes,arr.ctypes.data,0x88E4);return n.value
++def texture(j,b,mat):
++ tid=mat['pbrMetallicRoughness']['baseColorTexture']['index'];img=j['images'][j['textures'][tid]['source']];v=j['bufferViews'][img['bufferView']];o=v.get('byteOffset',0)
++ pixels=np.ascontiguousarray(np.array(Image.open(io.BytesIO(b[o:o+v['byteLength']])).convert('RGBA')))
++ n=U();g('glGenTextures',None,I,C.POINTER(U))(1,C.byref(n));g('glBindTexture',None,U,U)(0x0DE1,n.value)
++ for k,v in [(0x2801,0x2601),(0x2800,0x2601),(0x2802,0x812F),(0x2803,0x812F)]:g('glTexParameteri',None,U,U,I)(0x0DE1,k,v)
++ g('glTexImage2D',None,U,I,I,I,I,I,U,U,P)(0x0DE1,0,0x8C43,pixels.shape[1],pixels.shape[0],0,0x1908,0x1401,pixels.ctypes.data);return n.value
++mesh_cache={}
++def mesh_parts(group):
++ key=(group['file'],group['mesh_node'])
++ if key in mesh_cache:return mesh_cache[key]
++ j,b=load_glb(project/'natural_assets'/group['file']);n=next(n for n in j['nodes'] if n.get('name')==group['mesh_node']);parts=[]
++ for p in j['meshes'][n['mesh']]['primitives']:
++  mat=j['materials'][p['material']];pos=accessor(j,b,p['attributes']['POSITION']);uv=accessor(j,b,p['attributes']['TEXCOORD_0']);norm=accessor(j,b,p['attributes']['NORMAL']);indices=np.ascontiguousarray(accessor(j,b,p['indices']).astype(np.uint32))
++  parts.append({'vids':[buffer(0x8892,a) for a in (pos,uv,norm)],'ibo':buffer(0x8893,indices),'n':indices.size,'texture':texture(j,b,mat),'material':mat,'min':float(pos[:,1].min()),'height':float(np.ptp(pos[:,1]))})
++ mesh_cache[key]=parts;return parts
++def transforms(items):
++ a=np.empty((len(items),17),dtype=np.float32)
++ for i,item in enumerate(items):
++  angle=item['rotation'];co,si=math.cos(angle),math.sin(angle);s=item['scale'];x,y,z=item['position']
++  # Godot Basis(Y, angle) column-major transform, matching source
++  # MultiMesh metadata. Parent scene orientation is unchanged.
++  a[i]=[s*co,0,-s*si,0,0,s,0,0,s*si,0,s*co,0,x,y,z,1,item['phase']]
++ return a
++commands={'original':[],'combined':[]};buffer_bytes={'original':0,'combined':0}
++for group in fixture['groups']:
++ parts=mesh_parts(group)
++ for mode,sources in [('original',group['sources']),('combined',[sum(group['sources'],[])])]:
++  for items in sources:
++   a=transforms(items);b=buffer(0x8892,a);buffer_bytes[mode]+=a.nbytes
++   for part in parts:
++    commands[mode].append((part,b,len(items),group['id']))
++def draw(mode,season,read=True):
++ g('glClearColor',None,F,F,F,F)(.1,.12,.16,1);g('glClear',None,U)(0x4100)
++ calls=tris=0
++ start=time.perf_counter_ns()
++ for part,b,n,id in commands[mode]:
++  mat=part['material'];cutout=mat.get('alphaMode')=='MASK';seasonal=cutout and bindings[id].get('phenology')=='temperate_deciduous';palette={'gold':(1.42,.82,.24),'copper':(1.38,.53,.2),'red':(1.62,.39,.22)}[bindings[id].get('autumn_palette','gold')]
++  ub('cutout',cutout);ub('seasonal_canopy',seasonal);u1('cutoff',mat.get('alphaCutoff',.42));u1('roughness_value',.86);u1('metallic_value',0);u1('plant_bottom',part['min']);u1('plant_height',part['height']);u1('canopy_fraction',season[0]);u1('autumn_amount',season[1]);u3('autumn_pigment',palette);u4('base_color',mat['pbrMetallicRoughness'].get('baseColorFactor',[1,1,1,1]))
++  for i,(buf,width) in enumerate(zip(part['vids'],(3,2,3))):
++   g('glBindBuffer',None,U,U)(0x8892,buf);g('glEnableVertexAttribArray',None,U)(i);g('glVertexAttribPointer',None,U,I,U,U,I,P)(i,width,0x1406,0,0,None);g('glVertexAttribDivisor',None,U,U)(i,0)
++  g('glBindBuffer',None,U,U)(0x8892,b)
++  for i in range(5):
++   loc_i=3+i;g('glEnableVertexAttribArray',None,U)(loc_i);g('glVertexAttribPointer',None,U,I,U,U,I,P)(loc_i,4 if i<4 else 1,0x1406,0,68,P(16*i));g('glVertexAttribDivisor',None,U,U)(loc_i,1)
++  g('glBindTexture',None,U,U)(0x0DE1,part['texture']);g('glBindBuffer',None,U,U)(0x8893,part['ibo']);g('glDrawElementsInstanced',None,U,I,U,P,I)(0x0004,part['n'],0x1405,None,n);calls+=1;tris+=part['n']//3*n
++ g('glFinish',None)()
++ elapsed=(time.perf_counter_ns()-start)/1e6
++ assert g('glGetError',U)()==0
++ pixels=np.empty((H,W,4),dtype=np.uint8);g('glReadPixels',None,I,I,I,I,U,U,P)(0,0,W,H,0x1908,0x1401,pixels.ctypes.data)
++ return pixels,calls,tris,elapsed
++rows=[]
++for label,season in [('summer',(1,0)),('autumn',(.45,.8)),('winter',(0,1))]:
++ a,c1,t1,ms1=draw('original',season);b,c2,t2,ms2=draw('combined',season)
++ assert t1==t2 and c2<c1
++ changed=int(np.any(a!=b,axis=2).sum())
++ bg=np.array([26,31,41],dtype=np.uint8)
++ # Check occupancy against exact clear color [26,31,41]; raster variation at
++ # equal depth cannot turn a visible source into an absent one.
++ ma=np.any(a[:,:,:3]!=bg,axis=2);mb=np.any(b[:,:,:3]!=bg,axis=2)
++ occdiff=int(np.count_nonzero(ma!=mb))
++ rows.append({'season':label,'original_actual_gl_calls':c1,'combined_actual_gl_calls':c2,'actual_submitted_triangles_each':t1,'changed_pixels':changed,'occupancy_difference':occdiff,'total_pixels':W*H,'software_original_finish_ms':round(ms1,3),'software_combined_finish_ms':round(ms2,3)})
++ assert occdiff==0,(label,occdiff)
++ assert changed<=W*H*.001,(label,changed)
++report={'scope':'Actual GLES3 software raster of frustum-selected merged source groups from actual Godot V1 scene at same zoom150; separate from actual Godot native draw monitor. Not physical Android FPS.','renderer':driver,'version':version,'dimensions':[W,H],'group_count':len(fixture['groups']),'unique_mesh_roles':len(mesh_cache),'test_instance_buffer_bytes':buffer_bytes,'rows':rows}
++out.write_text(json.dumps(report,indent=2)+'\n')
++print('NATURAL_BATCH_GLES '+json.dumps(report))
+--- /dev/null
++++ b/world_generation/verification/v1/natural_batch_receipt.json
+@@ -0,0 +1,250 @@
++{
++  "scope": "Experimental default-off Performance-only render batching, exact main11384292 source and isolated compact candidate staged imports. Actual headless scene and independent software OpenGL ES3 raster subset; physical GPU/per-frame improvement unverified. No shared main or original release stage mutation.",
++  "setting": "originfall/rendering/performance_natural_batching",
++  "default_enabled": false,
++  "live_scene_checks": 4092,
++  "failures": 0,
++  "same_seed": 20261230,
++  "viewport": [
++    1600,
++    720
++  ],
++  "scene_observations": [
++    {
++      "after": {
++        "complete": true,
++        "scope": "resident visible mesh geometry; not GPU primitive submissions",
++        "triangles": 216343,
++        "unique_mesh_resources": 137,
++        "visible_mesh_nodes": 572
++      },
++      "all_unique_mesh_resources": 155,
++      "batch": {
++        "combined_surface_candidates": 15,
++        "extra_instance_buffer_upper_bytes": 4672,
++        "groups": 8,
++        "instances": 73,
++        "invalidations": 0,
++        "max_publish_usec": 7434,
++        "max_scan_usec": 229707,
++        "new_mesh_resources": 0,
++        "pending": 0,
++        "plan_usec": 721332,
++        "publish_p95_usec": 7434,
++        "saved_surface_candidates": 21,
++        "scan_p95_usec": 25908,
++        "source_groups": 19,
++        "source_surface_candidates": 36
++      },
++      "before": {
++        "complete": true,
++        "scope": "resident visible mesh geometry; not GPU primitive submissions",
++        "triangles": 216343,
++        "unique_mesh_resources": 137,
++        "visible_mesh_nodes": 583
++      },
++      "projection": {
++        "natural_ids_metadata_hash": "73f2b51c3c6f2de4b47763c6c99fd3138b4fcc06314eedbf8f7de8613e3fb3b9",
++        "natural_pick_hash": "7da78125792f1ae5cd7e97ab0387d2e1b2470277bda6dcb9d378c0f8ab6d1e17",
++        "picks": 1043,
++        "represented": 73,
++        "total": 1043,
++        "visible": 970
++      },
++      "zoom": 38.0
++    },
++    {
++      "after": {
++        "complete": true,
++        "scope": "resident visible mesh geometry; not GPU primitive submissions",
++        "triangles": 216343,
++        "unique_mesh_resources": 137,
++        "visible_mesh_nodes": 509
++      },
++      "all_unique_mesh_resources": 155,
++      "batch": {
++        "combined_surface_candidates": 90,
++        "extra_instance_buffer_upper_bytes": 25664,
++        "groups": 48,
++        "instances": 401,
++        "invalidations": 1,
++        "max_publish_usec": 23545,
++        "max_scan_usec": 64036,
++        "new_mesh_resources": 0,
++        "pending": 0,
++        "plan_usec": 497652,
++        "publish_p95_usec": 12546,
++        "saved_surface_candidates": 140,
++        "scan_p95_usec": 26729,
++        "source_groups": 122,
++        "source_surface_candidates": 230
++      },
++      "before": {
++        "complete": true,
++        "scope": "resident visible mesh geometry; not GPU primitive submissions",
++        "triangles": 216343,
++        "unique_mesh_resources": 137,
++        "visible_mesh_nodes": 583
++      },
++      "projection": {
++        "natural_ids_metadata_hash": "73f2b51c3c6f2de4b47763c6c99fd3138b4fcc06314eedbf8f7de8613e3fb3b9",
++        "natural_pick_hash": "7da78125792f1ae5cd7e97ab0387d2e1b2470277bda6dcb9d378c0f8ab6d1e17",
++        "picks": 1043,
++        "represented": 401,
++        "total": 1043,
++        "visible": 642
++      },
++      "zoom": 150.0
++    },
++    {
++      "after": {
++        "complete": true,
++        "scope": "resident visible mesh geometry; not GPU primitive submissions",
++        "triangles": 216343,
++        "unique_mesh_resources": 137,
++        "visible_mesh_nodes": 436
++      },
++      "all_unique_mesh_resources": 155,
++      "batch": {
++        "combined_surface_candidates": 192,
++        "extra_instance_buffer_upper_bytes": 44352,
++        "groups": 102,
++        "instances": 693,
++        "invalidations": 2,
++        "max_publish_usec": 75698,
++        "max_scan_usec": 31526,
++        "new_mesh_resources": 0,
++        "pending": 0,
++        "plan_usec": 296805,
++        "publish_p95_usec": 33422,
++        "saved_surface_candidates": 277,
++        "scan_p95_usec": 14159,
++        "source_groups": 249,
++        "source_surface_candidates": 469
++      },
++      "before": {
++        "complete": true,
++        "scope": "resident visible mesh geometry; not GPU primitive submissions",
++        "triangles": 216343,
++        "unique_mesh_resources": 137,
++        "visible_mesh_nodes": 583
++      },
++      "projection": {
++        "natural_ids_metadata_hash": "73f2b51c3c6f2de4b47763c6c99fd3138b4fcc06314eedbf8f7de8613e3fb3b9",
++        "natural_pick_hash": "7da78125792f1ae5cd7e97ab0387d2e1b2470277bda6dcb9d378c0f8ab6d1e17",
++        "picks": 1043,
++        "represented": 693,
++        "total": 1043,
++        "visible": 350
++      },
++      "zoom": 400.0
++    },
++    {
++      "after": {
++        "complete": true,
++        "scope": "resident visible mesh geometry; not GPU primitive submissions",
++        "triangles": 216343,
++        "unique_mesh_resources": 137,
++        "visible_mesh_nodes": 379
++      },
++      "all_unique_mesh_resources": 155,
++      "batch": {
++        "combined_surface_candidates": 239,
++        "extra_instance_buffer_upper_bytes": 55296,
++        "groups": 128,
++        "instances": 864,
++        "invalidations": 3,
++        "max_publish_usec": 58610,
++        "max_scan_usec": 88387,
++        "new_mesh_resources": 0,
++        "pending": 0,
++        "plan_usec": 326641,
++        "publish_p95_usec": 15614,
++        "saved_surface_candidates": 377,
++        "scan_p95_usec": 11754,
++        "source_groups": 332,
++        "source_surface_candidates": 616
++      },
++      "before": {
++        "complete": true,
++        "scope": "resident visible mesh geometry; not GPU primitive submissions",
++        "triangles": 216343,
++        "unique_mesh_resources": 137,
++        "visible_mesh_nodes": 583
++      },
++      "projection": {
++        "natural_ids_metadata_hash": "73f2b51c3c6f2de4b47763c6c99fd3138b4fcc06314eedbf8f7de8613e3fb3b9",
++        "natural_pick_hash": "7da78125792f1ae5cd7e97ab0387d2e1b2470277bda6dcb9d378c0f8ab6d1e17",
++        "picks": 1043,
++        "represented": 864,
++        "total": 1043,
++        "visible": 179
++      },
++      "zoom": 800.0
++    }
++  ],
++  "all_authority_hashes_before_after": [
++    "651d0f37fe320cfcf769194307d43565965a43baa32450a42347520b90c470e0",
++    "4bd22823699c875fc04180b3ec0bf1bed6ec0b5d1819ede654c1765a3acfddc0",
++    "dfbc84a9c219e3158f362d9fbf56f1487ef155ede0cc6c22a959632a96126598",
++    "bf8b4b546a22fff0a18c5d66c6be541886fa563a04a1dd56dfb810c2fdec246a"
++  ],
++  "accepted_actual_felling": {
++    "id": "PLANT:20261230:87577987:175155974",
++    "species": "PLT-000028",
++    "units": 240,
++    "fall_angle": 0.65503715136577
++  },
++  "gles_actual": {
++    "scope": "Actual GLES3 software raster of frustum-selected merged source groups from actual Godot V1 scene at same zoom150; separate from actual Godot native draw monitor. Not physical Android FPS.",
++    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
++    "version": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
++    "dimensions": [
++      800,
++      360
++    ],
++    "group_count": 48,
++    "unique_mesh_roles": 20,
++    "test_instance_buffer_bytes": {
++      "original": 27268,
++      "combined": 27268
++    },
++    "rows": [
++      {
++        "season": "summer",
++        "original_actual_gl_calls": 230,
++        "combined_actual_gl_calls": 90,
++        "actual_submitted_triangles_each": 61789,
++        "changed_pixels": 0,
++        "occupancy_difference": 0,
++        "total_pixels": 288000,
++        "software_original_finish_ms": 916.627,
++        "software_combined_finish_ms": 162.618
++      },
++      {
++        "season": "autumn",
++        "original_actual_gl_calls": 230,
++        "combined_actual_gl_calls": 90,
++        "actual_submitted_triangles_each": 61789,
++        "changed_pixels": 0,
++        "occupancy_difference": 0,
++        "total_pixels": 288000,
++        "software_original_finish_ms": 237.905,
++        "software_combined_finish_ms": 105.74
++      },
++      {
++        "season": "winter",
++        "original_actual_gl_calls": 230,
++        "combined_actual_gl_calls": 90,
++        "actual_submitted_triangles_each": 61789,
++        "changed_pixels": 0,
++        "occupancy_difference": 0,
++        "total_pixels": 288000,
++        "software_original_finish_ms": 131.414,
++        "software_combined_finish_ms": 252.497
++      }
++    ]
++  },
++  "gles_final_fixture_same_exact_camera_and_group_membership": true,
++  "workload_notes": "Host busy timings variable. One-shot scan prototype reached 215ms; final incremental scans still show stalls (max 229.707ms cold) and publish p95 7.4\u201333.4ms across zooms. Count/work budget limits next operation, not hard preemption. Do not turn on without physical profile."
++}
+--- /dev/null
++++ b/world_generation/verification/v1/natural_batch_raster_fixture.json
+@@ -0,0 +1 @@
++{"camera":{"aspect":2.22222222222222,"basis":[[1.0,0.0,0.0],[0.0,0.698100209236145,-0.716000080108643],[0.0,0.716000080108643,0.698100209236145]],"far":2500.0,"fov":52.0,"near":0.5,"position":[48.0,371.210754394531,165.0]},"groups":[{"file":"Wild_Fruits_Flora_001.glb","id":"PLT-000001","mesh_node":"PLT-000001_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87577992:175155968","phase":0.959326017612674,"position":[-63.1926422119141,251.394897460938,-27.0836791992188],"rotation":4.86970067451572,"scale":0.717914764312056},{"id":"PLANT:20261230:87577992:175155969","phase":0.959341279894996,"position":[-48.9531478881836,251.195648193359,-25.1144866943359],"rotation":4.02135406155908,"scale":0.896265718432267},{"id":"PLANT:20261230:87577994:175155969","phase":0.00390714427435479,"position":[-47.3505325317383,250.278564453125,-63.5091171264648],"rotation":4.2925618052965,"scale":0.775337274407659},{"id":"PLANT:20261230:87577997:175155968","phase":0.572457685322263,"position":[-62.6708221435547,250.242553710938,-105.748794555664],"rotation":0.57832785003703,"scale":1.27972061977709},{"id":"PLANT:20261230:87577998:175155970","phase":0.0934051678087941,"position":[-29.1153030395508,249.734634399414,-122.409065246582],"rotation":4.58154082332138,"scale":0.999673925107193}],[{"id":"PLANT:20261230:87577991:175155978","phase":0.439263747500801,"position":[96.9343338012695,248.823287963867,-15.8772430419922],"rotation":4.81774750005613,"scale":0.867561305112933},{"id":"PLANT:20261230:87577992:175155973","phase":0.959753361517681,"position":[20.7300510406494,249.437164306641,-22.5283126831055],"rotation":4.44361414182867,"scale":1.27491194176251},{"id":"PLANT:20261230:87577995:175155977","phase":0.528380213977198,"position":[84.4881057739258,247.732070922852,-72.2937927246094],"rotation":0.110447357015745,"scale":0.923366335045251},{"id":"PLANT:20261230:87577997:175155976","phase":0.572930816074236,"position":[66.3299102783203,248.047485351562,-106.12321472168],"rotation":2.27446794077261,"scale":0.862426518817631},{"id":"PLANT:20261230:87577998:175155975","phase":0.0934814792204026,"position":[51.3512725830078,248.266036987305,-123.395629882812],"rotation":0.131927842539905,"scale":1.24085584419819}],[{"id":"PLANT:20261230:87577988:175155966","phase":0.859373330687871,"position":[-90.7527313232422,251.580825805664,36.5030860900879],"rotation":5.66548364314968,"scale":1.22415453974351},{"id":"PLANT:20261230:87577989:175155965","phase":0.38335800735642,"position":[-107.960273742676,252.015487670898,17.2894058227539],"rotation":1.89476092902894,"scale":0.996089578837198},{"id":"PLANT:20261230:87577989:175155968","phase":0.383403794203385,"position":[-62.164680480957,251.510864257812,17.6915264129639],"rotation":0.839708687342629,"scale":0.832430470982767}],[{"id":"PLANT:20261230:87577983:175155975","phase":0.250164069534958,"position":[52.5116882324219,250.256149291992,111.364402770996],"rotation":1.32804947070666,"scale":0.722568604546864},{"id":"PLANT:20261230:87577983:175155976","phase":0.25017933181728,"position":[58.6332969665527,250.656402587891,120.887420654297],"rotation":3.53305642257507,"scale":0.732426825180848},{"id":"PLANT:20261230:87577987:175155975","phase":0.339295798293677,"position":[48.8329734802246,250.944458007812,57.5785331726074],"rotation":4.02911505848508,"scale":0.775840579753667},{"id":"PLANT:20261230:87577989:175155978","phase":0.383907449520001,"position":[95.8202819824219,251.174392700195,24.5797500610352],"rotation":6.18117847253798,"scale":1.04241599056051}]]},{"file":"Wild_Fruits_Flora_003.glb","id":"PLT-000028","mesh_node":"PLT-000028_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87577992:175155965","phase":0.959280230765709,"position":[-113.726997375488,253.228561401367,-30.2725067138672],"rotation":4.26075025958597,"scale":1.0700626076991},{"id":"PLANT:20261230:87577993:175155967","phase":0.483310694281223,"position":[-85.1540985107422,251.772171020508,-46.8228302001953],"rotation":5.5719880893039,"scale":1.06154442958606},{"id":"PLANT:20261230:87577996:175155967","phase":0.0484424840890707,"position":[-75.9551696777344,250.847915649414,-89.2083282470703],"rotation":2.61736619860393,"scale":0.811195251211149},{"id":"PLANT:20261230:87577998:175155964","phase":0.0929625616214649,"position":[-126.353057861328,249.60758972168,-127.396461486816],"rotation":5.1374623596465,"scale":0.903615533841595}],[{"id":"PLANT:20261230:87577994:175155976","phase":0.00436501274400574,"position":[64.5676727294922,247.996078491211,-62.2207641601562],"rotation":3.7331285048621,"scale":1.09853818332708},{"id":"PLANT:20261230:87577997:175155975","phase":0.572915553791914,"position":[52.4124565124512,248.359191894531,-110.043060302734],"rotation":6.24626634579661,"scale":1.15645558752886},{"id":"PLANT:20261230:87577998:175155977","phase":0.093512003785046,"position":[76.2509613037109,248.112579345703,-119.300666809082],"rotation":0.280300464249955,"scale":0.893394837804788},{"id":"PLANT:20261230:87577998:175155978","phase":0.0935272660673677,"position":[96.3345260620117,248.691177368164,-127.774681091309],"rotation":4.17633280292361,"scale":1.25966370113178}],[{"id":"PLANT:20261230:87577984:175155971","phase":0.77066894583416,"position":[-19.9705581665039,253.532821655273,98.6201324462891],"rotation":3.80087849989002,"scale":1.14017307732262},{"id":"PLANT:20261230:87577985:175155966","phase":0.294241540880023,"position":[-97.986328125,252.372253417969,87.301872253418],"rotation":0.276454218550878,"scale":1.14544503513977},{"id":"PLANT:20261230:87577987:175155971","phase":0.33923474916439,"position":[-16.7658081054688,251.613433837891,57.0822982788086],"rotation":0.913833388865635,"scale":1.19590802979465},{"id":"PLANT:20261230:87577989:175155971","phase":0.383800613543749,"position":[-11.4624557495117,251.134536743164,16.5336818695068],"rotation":3.6145969689098,"scale":1.18062882808998}],[{"id":"PLANT:20261230:87577983:175155979","phase":0.250225118664245,"position":[115.768539428711,250.168411254883,114.750518798828],"rotation":0.425963044846082,"scale":1.0251677004272},{"id":"PLANT:20261230:87577984:175155979","phase":0.770791044092734,"position":[107.545562744141,250.254745483398,105.55298614502],"rotation":1.56487796662297,"scale":0.973020148870079},{"id":"PLANT:20261230:87577985:175155979","phase":0.294790983043604,"position":[117.523628234863,250.874603271484,86.1295013427734],"rotation":2.99114563598615,"scale":1.18487108530703},{"id":"PLANT:20261230:87577986:175155973","phase":0.815265334778163,"position":[12.7046165466309,250.813888549805,72.0663146972656],"rotation":5.58240743952223,"scale":0.815200697311759},{"id":"PLANT:20261230:87577987:175155974","phase":0.339280536011355,"position":[37.4199867248535,250.884689331055,49.6772308349609],"rotation":3.0190349666617,"scale":1.25765936065356},{"id":"PLANT:20261230:87577988:175155976","phase":0.859876986004487,"position":[68.9295959472656,252.090637207031,31.6597347259521],"rotation":3.53604306638787,"scale":1.17075249583961},{"id":"PLANT:20261230:87577990:175155976","phase":0.915233283985287,"position":[63.8032264709473,251.462738037109,8.46342754364014],"rotation":3.54849700211009,"scale":0.821201573089325}]]},{"file":"Wild_Fruits_Flora_003.glb","id":"PLT-000026","mesh_node":"PLT-000026_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87577993:175155981","phase":0.484226431220525,"position":[147.516189575195,248.631546020508,-38.87841796875],"rotation":1.2292091866175,"scale":1.21097769034606},{"id":"PLANT:20261230:87577993:175155987","phase":0.484318004914455,"position":[237.026245117188,248.540451049805,-39.7313079833984],"rotation":5.26371875844823,"scale":0.9818597212815},{"id":"PLANT:20261230:87577994:175155982","phase":0.00480761893133499,"position":[161.155044555664,247.836791992188,-61.4871978759766],"rotation":2.66973164971097,"scale":1.21801585961041}],[{"id":"PLANT:20261230:87577991:175155993","phase":0.440194746722425,"position":[333.257934570312,246.713134765625,-17.0301895141602],"rotation":3.14097205009316,"scale":1.17521453493983},{"id":"PLANT:20261230:87577992:175155990","phase":0.960714885303948,"position":[291.701232910156,248.195526123047,-29.9820022583008],"rotation":4.8186032983554,"scale":1.06335176935576},{"id":"PLANT:20261230:87577995:175155989","phase":0.528914393858458,"position":[272.996398925781,247.246688842773,-80.252685546875],"rotation":1.96188083938816,"scale":1.21802900075821}],[{"id":"PLANT:20261230:87577986:175155984","phase":0.815784252377101,"position":[192.984588623047,248.782592773438,71.5868988037109],"rotation":1.43772114466887,"scale":1.26586452134227},{"id":"PLANT:20261230:87577987:175155986","phase":0.339814715892615,"position":[224.759948730469,247.58349609375,51.0092124938965],"rotation":1.85417006667198,"scale":1.28844174248559}],[{"id":"PLANT:20261230:87577984:175155992","phase":0.771691518749714,"position":[324.646606445312,249.033386230469,95.3629455566406],"rotation":4.05035948169619,"scale":0.908391560152355},{"id":"PLANT:20261230:87577985:175155989","phase":0.29529463836022,"position":[272.904449462891,249.209732055664,81.8828887939453],"rotation":0.605969140026293,"scale":0.993096067892898},{"id":"PLANT:20261230:87577986:175155990","phase":0.81622685856443,"position":[289.076019287109,248.445526123047,65.7146911621094],"rotation":5.31233954011015,"scale":1.25115543992778},{"id":"PLANT:20261230:87577986:175155993","phase":0.816272645411395,"position":[330.806335449219,249.003692626953,72.1477890014648],"rotation":1.3291650247402,"scale":1.04549055897886},{"id":"PLANT:20261230:87577989:175155993","phase":0.384838448741625,"position":[340.247619628906,246.647216796875,25.3673706054688],"rotation":3.94300929780587,"scale":1.08321517276727}]]},{"file":"Botanical_Herbs_Flora_006.glb","id":"PLT-000055","mesh_node":"PLT-000055_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87577993:175155980","phase":0.484211168938203,"position":[130.456970214844,248.644317626953,-44.5767669677734],"rotation":5.49837753619177,"scale":1.22872703891654},{"id":"PLANT:20261230:87577996:175155983","phase":0.049388745593016,"position":[174.833206176758,247.411209106445,-88.8362579345703],"rotation":0.411283764954033,"scale":0.963593020133485},{"id":"PLANT:20261230:87577996:175155986","phase":0.0494345324399811,"position":[223.145812988281,246.726272583008,-86.7709045410156],"rotation":4.45119828658799,"scale":1.08326169959421},{"id":"PLANT:20261230:87577997:175155985","phase":0.57341920910853,"position":[207.817962646484,246.602767944336,-104.600318908691],"rotation":1.35597628426926,"scale":1.25606269890259},{"id":"PLANT:20261230:87577998:175155983","phase":0.0939546099723753,"position":[173.607192993164,247.521514892578,-120.326942443848],"rotation":3.34001820255991,"scale":0.783311972712778},{"id":"PLANT:20261230:87577998:175155987","phase":0.0940156591016621,"position":[238.932281494141,245.565521240234,-123.866233825684],"rotation":0.187176854400168,"scale":1.28586824060691}],[{"id":"PLANT:20261230:87577991:175155991","phase":0.440164222157781,"position":[302.237884521484,248.104461669922,-11.8762512207031],"rotation":4.93649540451829,"scale":0.709881296013427},{"id":"PLANT:20261230:87577991:175155992","phase":0.440179484440103,"position":[314.824127197266,247.692718505859,-16.4335098266602],"rotation":1.27933482822072,"scale":0.947987442765379},{"id":"PLANT:20261230:87577992:175155989","phase":0.960348590528228,"position":[277.55224609375,248.051727294922,-26.1516036987305],"rotation":4.11341662277716,"scale":1.21933775894313},{"id":"PLANT:20261230:87577993:175155989","phase":0.484348529479098,"position":[276.264892578125,248.476303100586,-44.8470306396484],"rotation":2.86674172742322,"scale":0.917884030294551},{"id":"PLANT:20261230:87577994:175155994","phase":0.00534179881259444,"position":[352.227233886719,245.212112426758,-59.5418395996094],"rotation":5.40201288107507,"scale":1.2681937239916},{"id":"PLANT:20261230:87577997:175155990","phase":0.573846553013538,"position":[290.305450439453,245.693542480469,-103.91064453125],"rotation":1.92788941115005,"scale":1.26216121379387},{"id":"PLANT:20261230:87577998:175155991","phase":0.0944277407243479,"position":[298.943267822266,245.219268798828,-120.002746582031],"rotation":1.62426303410562,"scale":1.21953447438755}],[{"id":"PLANT:20261230:87577988:175155982","phase":0.860319592191816,"position":[155.105773925781,250.514770507812,40.7851104736328],"rotation":2.99118919290906,"scale":1.09780978392708},{"id":"PLANT:20261230:87577988:175155986","phase":0.860380641321103,"position":[223.802459716797,247.340179443359,35.2780914306641],"rotation":4.79467220853545,"scale":0.871072225631714},{"id":"PLANT:20261230:87577989:175155981","phase":0.384304268860365,"position":[140.692977905273,250.093872070312,21.7808570861816],"rotation":1.18559243035564,"scale":0.847449500089255}],[{"id":"PLANT:20261230:87577983:175155992","phase":0.251125593321225,"position":[325.147552490234,248.571594238281,121.27400970459],"rotation":5.31648136840728,"scale":1.00705755926066},{"id":"PLANT:20261230:87577984:175155996","phase":0.771752567879001,"position":[382.663604736328,247.714141845703,99.9001770019531],"rotation":5.91935737296206,"scale":0.723240920353327},{"id":"PLANT:20261230:87577985:175155990","phase":0.295660933135941,"position":[283.026794433594,249.399398803711,86.5177612304688],"rotation":0.604577404614278,"scale":0.82519161744285},{"id":"PLANT:20261230:87577985:175155992","phase":0.295691457700585,"position":[317.145599365234,249.265670776367,87.1342239379883],"rotation":2.07027923041529,"scale":0.967824760856025},{"id":"PLANT:20261230:87577989:175155988","phase":0.384411104836617,"position":[256.696319580078,246.838531494141,23.2629261016846],"rotation":2.69690299482207,"scale":1.13432122563679},{"id":"PLANT:20261230:87577989:175155992","phase":0.384823186459303,"position":[322.372711181641,247.160995483398,18.5283451080322],"rotation":3.50878085943483,"scale":0.747794382482671}]]},{"file":"Fiber_Woodland_Flora_015.glb","id":"PLT-000149","mesh_node":"PLT-000149_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87577992:175155984","phase":0.960272279116619,"position":[187.692916870117,248.653961181641,-31.4971008300781],"rotation":6.07942358457394,"scale":1.10443195989562},{"id":"PLANT:20261230:87577993:175155982","phase":0.484241693502846,"position":[154.432830810547,248.443008422852,-42.8475189208984],"rotation":1.64397860551891,"scale":1.16223139467753},{"id":"PLANT:20261230:87577994:175155983","phase":0.00482288121365669,"position":[180.944366455078,247.705276489258,-62.2784576416016],"rotation":3.62682011467572,"scale":1.04420564172054},{"id":"PLANT:20261230:87577994:175155987","phase":0.00488393034294348,"position":[240.993469238281,247.848602294922,-64.3267135620117],"rotation":6.17124902432627,"scale":1.23490001081252},{"id":"PLANT:20261230:87577995:175155983","phase":0.528822820164527,"position":[179.648849487305,247.387008666992,-76.2598571777344],"rotation":1.70963607470948,"scale":1.05550144089176},{"id":"PLANT:20261230:87577995:175155984","phase":0.528838082446849,"position":[189.626022338867,247.332382202148,-78.4301910400391],"rotation":5.94490415924871,"scale":1.25933375701277},{"id":"PLANT:20261230:87577996:175155987","phase":0.0494497947223028,"position":[242.528289794922,246.253921508789,-96.4861907958984],"rotation":4.34579687342698,"scale":0.821311029848322},{"id":"PLANT:20261230:87577996:175155988","phase":0.0494650570046245,"position":[255.123672485352,246.6435546875,-90.0953826904297],"rotation":5.85472411612595,"scale":1.11350398511323},{"id":"PLANT:20261230:87577997:175155986","phase":0.573434471390852,"position":[221.8291015625,246.226470947266,-103.748519897461],"rotation":1.70542709262081,"scale":1.08595726936402},{"id":"PLANT:20261230:87577998:175155981","phase":0.0939240854077319,"position":[142.304473876953,247.541168212891,-127.573448181152],"rotation":0.284978607092704,"scale":1.12255982431702},{"id":"PLANT:20261230:87577998:175155985","phase":0.0939851345370187,"position":[205.94221496582,246.18717956543,-125.30876159668],"rotation":4.75783659544716,"scale":0.796686904643051}],[{"id":"PLANT:20261230:87577990:175155995","phase":0.916225332336198,"position":[369.390502929688,245.401840209961,-0.468467712402344],"rotation":0.820831335804946,"scale":1.23855919350803},{"id":"PLANT:20261230:87577993:175155991","phase":0.484730086537141,"position":[298.552307128906,247.900451660156,-45.3556976318359],"rotation":5.78208918893301,"scale":0.707152392811679},{"id":"PLANT:20261230:87577995:175155988","phase":0.528899131576136,"position":[258.311370849609,247.504196166992,-76.6229095458984],"rotation":2.58775288333955,"scale":1.14387620326312},{"id":"PLANT:20261230:87577996:175155991","phase":0.0498618763449886,"position":[309.176544189453,245.987747192383,-88.7203674316406],"rotation":0.508684262623928,"scale":0.836270432330794}],[{"id":"PLANT:20261230:87577983:175155988","phase":0.250713511698539,"position":[251.408279418945,250.664962768555,121.602416992188],"rotation":6.22249754625678,"scale":0.715288068640646},{"id":"PLANT:20261230:87577984:175155981","phase":0.771172601150776,"position":[142.366622924805,250.41682434082,99.060417175293],"rotation":3.88846471025946,"scale":1.00649995846045},{"id":"PLANT:20261230:87577985:175155984","phase":0.295218326948612,"position":[190.443389892578,248.793243408203,87.6487121582031],"rotation":1.30189901712598,"scale":1.00307241720291},{"id":"PLANT:20261230:87577987:175155982","phase":0.339753666763328,"position":[156.596725463867,250.679779052734,52.188835144043],"rotation":0.843670126137157,"scale":1.04086204885545}],[{"id":"PLANT:20261230:87577983:175155995","phase":0.25117138016819,"position":[368.809112548828,248.502746582031,111.229637145996],"rotation":5.15408861380446,"scale":1.0971618815312},{"id":"PLANT:20261230:87577985:175155991","phase":0.295676195418263,"position":[304.071502685547,249.356491088867,88.3797988891602],"rotation":1.89235090608069,"scale":1.09407752668209},{"id":"PLANT:20261230:87577986:175155994","phase":0.816287907693717,"position":[346.569976806641,248.703170776367,73.1490173339844],"rotation":1.92978980025262,"scale":1.0128959923577},{"id":"PLANT:20261230:87577988:175155995","phase":0.860869034355398,"position":[370.370971679688,246.683670043945,32.8719520568848],"rotation":1.78721302005676,"scale":0.953468647810383},{"id":"PLANT:20261230:87577990:175155988","phase":0.915767463866547,"position":[257.373870849609,246.794418334961,8.44439601898193],"rotation":1.62982692995823,"scale":1.05875479167269},{"id":"PLANT:20261230:87577990:175155990","phase":0.916149020924589,"position":[290.868041992188,248.032562255859,1.85020923614502],"rotation":3.41993525507457,"scale":0.86831603933513}]]},{"file":"Fiber_Woodland_Flora_015.glb","id":"PLT-000147","mesh_node":"PLT-000147_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87577991:175155972","phase":0.439172173806871,"position":[-2.41313934326172,250.656387329102,-13.8337860107422],"rotation":2.38848550254909,"scale":0.720517926672715},{"id":"PLANT:20261230:87577993:175155968","phase":0.483325956563544,"position":[-62.0772476196289,250.950134277344,-48.4832992553711],"rotation":6.27334850556988,"scale":0.907060087009827},{"id":"PLANT:20261230:87577993:175155971","phase":0.483722775903909,"position":[-20.5178527832031,250.096755981445,-42.863151550293],"rotation":3.78635684942109,"scale":0.798935395990934},{"id":"PLANT:20261230:87577997:175155972","phase":0.572869766944949,"position":[-3.70571899414062,249.590423583984,-111.956253051758],"rotation":0.873864509537054,"scale":0.794812124080403},{"id":"PLANT:20261230:87577998:175155971","phase":0.0934204300911158,"position":[-14.7843856811523,249.922027587891,-127.825073242188],"rotation":4.47344407429899,"scale":1.0593447689709}],[{"id":"PLANT:20261230:87577991:175155975","phase":0.439217960653836,"position":[42.8929672241211,250.233139038086,-8.95294189453125],"rotation":0.396854225659083,"scale":0.70085960412438},{"id":"PLANT:20261230:87577994:175155978","phase":0.00439553730864914,"position":[94.6485214233398,247.668884277344,-59.5227355957031],"rotation":0.849013080397993,"scale":1.10600746264961}],[{"id":"PLANT:20261230:87577983:175155965","phase":0.249660414218342,"position":[-110.292541503906,254.974594116211,118.050354003906],"rotation":1.12240446636246,"scale":0.965207663301941},{"id":"PLANT:20261230:87577985:175155967","phase":0.294256803162345,"position":[-81.1356048583984,252.765472412109,88.0552139282227],"rotation":0.332772948295397,"scale":1.03718252160455},{"id":"PLANT:20261230:87577986:175155967","phase":0.814822728590833,"position":[-83.296630859375,251.781173706055,68.7286605834961],"rotation":4.27326504099697,"scale":0.894651352425409},{"id":"PLANT:20261230:87577987:175155964","phase":0.338776880694739,"position":[-127.930076599121,251.726806640625,47.8945922851562],"rotation":1.05211718329084,"scale":1.05238912820462},{"id":"PLANT:20261230:87577987:175155968","phase":0.338837929824026,"position":[-64.7108612060547,252.21110534668,49.2114868164062],"rotation":5.80268476993978,"scale":0.716448426347435}],[{"id":"PLANT:20261230:87577984:175155976","phase":0.770745257245768,"position":[64.3102188110352,250.129089355469,104.600082397461],"rotation":0.868865092328932,"scale":0.917639163330961},{"id":"PLANT:20261230:87577987:175155980","phase":0.339723142198684,"position":[126.618598937988,251.002044677734,50.3119125366211],"rotation":0.424144877591272,"scale":0.960657651378148}]]},{"file":"Botanical_Herbs_Flora_006.glb","id":"PLT-000055","mesh_node":"PLT-000055_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87577991:175155969","phase":0.438775354466507,"position":[-45.1603317260742,251.241653442383,-9.85907745361328],"rotation":3.74248834543853,"scale":1.15348440038668},{"id":"PLANT:20261230:87577994:175155968","phase":0.00389188199203309,"position":[-66.3279495239258,250.855331420898,-63.7894515991211],"rotation":2.68093294134637,"scale":0.734159067568443},{"id":"PLANT:20261230:87577994:175155970","phase":0.00427343905007555,"position":[-31.9491882324219,250.009963989258,-59.6441650390625],"rotation":1.78993319626714,"scale":0.759704022230443},{"id":"PLANT:20261230:87577995:175155970","phase":0.528273378000946,"position":[-37.4655075073242,249.739379882812,-72.840087890625],"rotation":1.48857503566981,"scale":1.22923154063953}],[{"id":"PLANT:20261230:87577992:175155977","phase":0.959814410646968,"position":[83.1779937744141,248.005386352539,-28.5452728271484],"rotation":6.24085287888432,"scale":0.723072384029195},{"id":"PLANT:20261230:87577997:175155977","phase":0.572946078356557,"position":[83.9024429321289,248.250305175781,-109.639755249023],"rotation":4.3470033244125,"scale":1.13407130717955}],[{"id":"PLANT:20261230:87577984:175155966","phase":0.770241601929152,"position":[-99.6518096923828,253.860580444336,104.886077880859],"rotation":2.06475532781714,"scale":0.952032904630542},{"id":"PLANT:20261230:87577985:175155969","phase":0.294287327726988,"position":[-42.822883605957,253.562149047852,86.3426361083984],"rotation":1.58143485213142,"scale":0.926413144835463},{"id":"PLANT:20261230:87577987:175155966","phase":0.338807405259382,"position":[-95.8119583129883,251.351516723633,52.8422317504883],"rotation":0.0298362054630388,"scale":1.07773351314372},{"id":"PLANT:20261230:87577987:175155969","phase":0.338853192106348,"position":[-47.9091644287109,252.426071166992,51.7152786254883],"rotation":1.48659672862446,"scale":1.05108196621345},{"id":"PLANT:20261230:87577989:175155972","phase":0.383815875826071,"position":[-1.09391021728516,250.957611083984,17.889720916748],"rotation":5.04737156330412,"scale":0.742151026726771}],[{"id":"PLANT:20261230:87577983:175155973","phase":0.250133544970315,"position":[18.6929779052734,251.283782958984,117.525718688965],"rotation":2.24490741637006,"scale":0.828208097316422},{"id":"PLANT:20261230:87577983:175155977","phase":0.250194594099602,"position":[80.1837005615234,250.210311889648,117.078598022461],"rotation":2.53609321706018,"scale":0.892713727426116},{"id":"PLANT:20261230:87577986:175155979","phase":0.815356908472093,"position":[113.267997741699,251.139724731445,72.7646484375],"rotation":1.62824281496703,"scale":1.11421455117604},{"id":"PLANT:20261230:87577987:175155973","phase":0.339265273729033,"position":[20.158239364624,250.680084228516,46.7330627441406],"rotation":5.37811136853286,"scale":1.07036115767917},{"id":"PLANT:20261230:87577988:175155975","phase":0.859861723722165,"position":[48.5480537414551,251.378112792969,41.5385360717773],"rotation":4.7964812032939,"scale":0.724198385991248}]]},{"file":"Wild_Fruits_Flora_003.glb","id":"PLT-000026","mesh_node":"PLT-000026_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87577991:175155967","phase":0.438744829901864,"position":[-84.2672729492188,251.860229492188,-12.6113662719727],"rotation":4.32066756299864,"scale":0.743644578495829},{"id":"PLANT:20261230:87577991:175155968","phase":0.438760092184185,"position":[-60.7245483398438,251.404510498047,-9.91587066650391],"rotation":4.87406378380162,"scale":0.986408357734982}],[{"id":"PLANT:20261230:87577993:175155975","phase":0.483783825033195,"position":[43.6330413818359,248.195678710938,-48.2044143676758],"rotation":4.86195408440697,"scale":1.22884161869476},{"id":"PLANT:20261230:87577993:175155979","phase":0.483844874162482,"position":[110.601974487305,248.091018676758,-41.8964233398438],"rotation":3.74022126421587,"scale":0.956733610041781},{"id":"PLANT:20261230:87577996:175155977","phase":0.0489461394056867,"position":[80.3686294555664,247.995254516602,-94.2715606689453],"rotation":1.74630251009933,"scale":0.843475839283073},{"id":"PLANT:20261230:87577998:175155973","phase":0.0934509546557592,"position":[16.5410327911377,249.410354614258,-118.853691101074],"rotation":4.35868095972975,"scale":1.27795656164082}],[{"id":"PLANT:20261230:87577984:175155970","phase":0.770653683551838,"position":[-26.4842910766602,253.860244750977,99.0249481201172],"rotation":4.6756954159105,"scale":1.20957519230879},{"id":"PLANT:20261230:87577985:175155968","phase":0.294272065444667,"position":[-67.3998565673828,253.129547119141,87.4523162841797],"rotation":0.157215115936688,"scale":0.947029473654474},{"id":"PLANT:20261230:87577986:175155970","phase":0.815219547931198,"position":[-26.6952438354492,252.455657958984,69.6856384277344],"rotation":2.80193889497497,"scale":0.903736985104036}],[{"id":"PLANT:20261230:87577984:175155974","phase":0.770714732681125,"position":[37.3481330871582,250.123550415039,97.5125274658203],"rotation":3.72732371321509,"scale":1.0492003124902},{"id":"PLANT:20261230:87577985:175155978","phase":0.294775720761283,"position":[91.3307571411133,250.64875793457,89.095329284668],"rotation":4.56052755287025,"scale":1.27323164621984},{"id":"PLANT:20261230:87577986:175155977","phase":0.815326383907449,"position":[75.1772079467773,251.370086669922,64.2430801391602],"rotation":0.309301478077807,"scale":0.97420154068349},{"id":"PLANT:20261230:87577988:175155977","phase":0.859892248286809,"position":[78.5166244506836,252.011260986328,32.2861671447754],"rotation":5.6975367400419,"scale":0.994382430750123},{"id":"PLANT:20261230:87577988:175155979","phase":0.859922772851452,"position":[110.132881164551,250.872131347656,39.8790473937988],"rotation":4.43007673094058,"scale":0.862228447181279},{"id":"PLANT:20261230:87577990:175155979","phase":0.915279070832252,"position":[112.0009765625,249.94905090332,5.88947296142578],"rotation":1.18173675761246,"scale":1.09688143869717}]]},{"file":"Fiber_Woodland_Flora_015.glb","id":"PLT-000149","mesh_node":"PLT-000149_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87577991:175155965","phase":0.43871430533722,"position":[-114.472366333008,252.813354492188,-7.90978240966797],"rotation":3.36784927691168,"scale":1.10517908418792},{"id":"PLANT:20261230:87577994:175155965","phase":0.00384609514506799,"position":[-110.594390869141,252.233276367188,-56.1257247924805],"rotation":4.61783952791931,"scale":1.2115657604819},{"id":"PLANT:20261230:87577995:175155969","phase":0.527907083225226,"position":[-51.8176116943359,250.165374755859,-76.0619125366211],"rotation":0.649278031029893,"scale":1.19508469835626},{"id":"PLANT:20261230:87577997:175155971","phase":0.572854504662627,"position":[-12.517219543457,249.352325439453,-103.683265686035],"rotation":0.0637620306027711,"scale":0.904305716792264},{"id":"PLANT:20261230:87577998:175155966","phase":0.0929930861861083,"position":[-98.5094375610352,249.860000610352,-119.173362731934],"rotation":3.77552180810451,"scale":1.1876514863631}],[{"id":"PLANT:20261230:87577991:175155973","phase":0.439187436089193,"position":[12.9349069595337,250.567337036133,-6.78646087646484],"rotation":4.01616537200978,"scale":1.23248753339634},{"id":"PLANT:20261230:87577991:175155976","phase":0.439233222936158,"position":[69.2826843261719,249.589416503906,-13.4941864013672],"rotation":1.9399151214919,"scale":0.884096541713968},{"id":"PLANT:20261230:87577992:175155976","phase":0.959799148364646,"position":[66.9208831787109,248.276077270508,-30.7839584350586],"rotation":2.52711529172938,"scale":0.872216541493412},{"id":"PLANT:20261230:87577997:175155974","phase":0.572900291509592,"position":[32.0411376953125,248.935256958008,-112.026969909668],"rotation":5.75817714338062,"scale":0.900632871594575}],[{"id":"PLANT:20261230:87577987:175155965","phase":0.338792142977061,"position":[-114.886489868164,251.328796386719,50.7858657836914],"rotation":0.750644262621799,"scale":0.861612651386118},{"id":"PLANT:20261230:87577989:175155966","phase":0.383373269638742,"position":[-97.0805816650391,251.699996948242,20.1802978515625],"rotation":4.94160930091784,"scale":1.29456649077803},{"id":"PLANT:20261230:87577989:175155970","phase":0.383785351261428,"position":[-34.9101791381836,251.494491577148,19.2794284820557],"rotation":2.72723509733001,"scale":1.04973207272111}],[{"id":"PLANT:20261230:87577984:175155978","phase":0.770775781810412,"position":[92.5881042480469,250.240280151367,102.566299438477],"rotation":0.822187656896081,"scale":1.1672268438466},{"id":"PLANT:20261230:87577984:175155980","phase":0.771157338868454,"position":[123.963790893555,250.537780761719,99.0372924804688],"rotation":2.32695387781271,"scale":1.15590096118669},{"id":"PLANT:20261230:87577985:175155977","phase":0.294760458478961,"position":[75.8061904907227,250.620056152344,85.8648376464844],"rotation":6.18260032943326,"scale":1.17591127477396},{"id":"PLANT:20261230:87577986:175155972","phase":0.815250072495841,"position":[1.93729472160339,251.185287475586,69.3263244628906],"rotation":2.79924472067054,"scale":1.1883182670401},{"id":"PLANT:20261230:87577990:175155977","phase":0.915248546267609,"position":[83.9551086425781,250.684509277344,2.44665718078613],"rotation":1.8373999462242,"scale":0.74967398738939}]]},{"file":"Wild_Fruits_Flora_003.glb","id":"PLT-000029","mesh_node":"PLT-000029_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87577994:175155967","phase":0.00387661970971139,"position":[-76.1864471435547,251.115493774414,-65.2598724365234],"rotation":4.75207874884134,"scale":0.780665065478843},{"id":"PLANT:20261230:87577995:175155968","phase":0.527891820942904,"position":[-62.4981002807617,250.616088867188,-75.7052459716797],"rotation":2.21475742083055,"scale":1.23143182654466},{"id":"PLANT:20261230:87577996:175155965","phase":0.0484119595244273,"position":[-110.232543945312,249.978927612305,-92.2650985717773],"rotation":1.75784503322856,"scale":0.810056472993482}],[{"id":"PLANT:20261230:87577996:175155975","phase":0.0489156148410433,"position":[52.8649024963379,248.559173583984,-93.0488433837891],"rotation":2.46834234135557,"scale":1.23106053449729},{"id":"PLANT:20261230:87577997:175155979","phase":0.572976602921201,"position":[109.46809387207,248.831481933594,-111.195816040039],"rotation":1.02223055981909,"scale":1.08364819082601}],[{"id":"PLANT:20261230:87577983:175155972","phase":0.250118282687993,"position":[-2.55522918701172,252.824493408203,114.740089416504],"rotation":6.03478208638128,"scale":1.14079659787975},{"id":"PLANT:20261230:87577985:175155965","phase":0.294226278597702,"position":[-107.662414550781,251.998489379883,82.0213928222656],"rotation":0.83496565237969,"scale":1.08112839096278}],[{"id":"PLANT:20261230:87577986:175155978","phase":0.815341646189771,"position":[95.8994827270508,251.303115844727,67.8378143310547],"rotation":2.14428758021173,"scale":1.16880525875315},{"id":"PLANT:20261230:87577987:175155979","phase":0.339356847422964,"position":[112.751083374023,251.154937744141,56.4723129272461],"rotation":3.27983539121908,"scale":0.727082552773451},{"id":"PLANT:20261230:87577988:175155978","phase":0.859907510569131,"position":[91.4737243652344,251.577346801758,38.9455299377441],"rotation":6.00356618239619,"scale":1.26348559612571},{"id":"PLANT:20261230:87577989:175155973","phase":0.383831138108393,"position":[10.6733417510986,250.833282470703,17.8881587982178],"rotation":5.22478648824192,"scale":1.03187218696432}]]},{"file":"Wild_Herbs_Flora_005.glb","id":"PLT-000051","mesh_node":"PLT-000051_R1","sources":[[{"id":"PLANT:20261230:87577995:175155981","phase":0.528792295599884,"position":[145.060623168945,247.946716308594,-80.250244140625],"rotation":5.45521683878967,"scale":1.27914840987844},{"id":"PLANT:20261230:87577997:175155984","phase":0.573403946826208,"position":[197.365081787109,246.972320556641,-104.720420837402],"rotation":1.15031254287029,"scale":0.962746382254523}],[{"id":"PLANT:20261230:87577997:175155992","phase":0.573877077578181,"position":[321.729309082031,246.121353149414,-103.293243408203],"rotation":0.017141537793264,"scale":1.1377346850176}],[{"id":"PLANT:20261230:87577987:175155981","phase":0.339738404481006,"position":[141.044311523438,251.017135620117,54.2842178344727],"rotation":0.473297315867649,"scale":0.777248386329621},{"id":"PLANT:20261230:87577987:175155984","phase":0.339784191327971,"position":[187.915084838867,248.827484130859,52.2479858398438],"rotation":1.76951843193505,"scale":1.07357366121075}]]},{"file":"Wild_Fruits_Flora_001.glb","id":"PLT-000001","mesh_node":"PLT-000001_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87577994:175155981","phase":0.00479235664901329,"position":[144.282897949219,248.322555541992,-56.1354598999023],"rotation":6.02853195613821,"scale":0.991348482710937},{"id":"PLANT:20261230:87577996:175155984","phase":0.0494040078753377,"position":[188.325988769531,247.286758422852,-90.6835250854492],"rotation":6.23004120036948,"scale":0.79320845394079},{"id":"PLANT:20261230:87577997:175155980","phase":0.573342897696922,"position":[130.511642456055,248.576522827148,-106.08837890625],"rotation":1.6254232071406,"scale":1.11260159053495}],[{"id":"PLANT:20261230:87577994:175155991","phase":0.00529601196562934,"position":[304.28125,247.09748840332,-61.9973220825195],"rotation":2.16516348558098,"scale":0.861395304725224},{"id":"PLANT:20261230:87577997:175155995","phase":0.573922864425146,"position":[371.573333740234,245.993698120117,-110.125816345215],"rotation":6.087508290161,"scale":0.95915448277218},{"id":"PLANT:20261230:87577997:175155996","phase":0.573938126707468,"position":[379.376342773438,245.697006225586,-108.018486022949],"rotation":3.31069236532742,"scale":1.01911258032504}],[{"id":"PLANT:20261230:87577983:175155986","phase":0.250682987133896,"position":[219.877655029297,249.077255249023,112.408958435059],"rotation":1.45234225893806,"scale":1.18668027328638},{"id":"PLANT:20261230:87577984:175155983","phase":0.771203125715419,"position":[177.200378417969,249.166091918945,102.147605895996],"rotation":4.64285999431668,"scale":1.19800798906852},{"id":"PLANT:20261230:87577986:175155985","phase":0.815799514659422,"position":[207.928955078125,248.152359008789,63.2256736755371],"rotation":2.97212782383194,"scale":1.10229450082513}]]},{"file":"Wild_Fruits_Flora_003.glb","id":"PLT-000028","mesh_node":"PLT-000028_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87577991:175155983","phase":0.439691091405809,"position":[170.485931396484,249.162078857422,-9.72794342041016],"rotation":3.35012839722623,"scale":1.0626656801266},{"id":"PLANT:20261230:87577991:175155988","phase":0.439767402817417,"position":[251.334838867188,247.081176757812,-7.06531524658203],"rotation":4.93814441748136,"scale":1.0395296165438},{"id":"PLANT:20261230:87577993:175155985","phase":0.484287480349812,"position":[211.115295410156,248.622283935547,-42.7881240844727],"rotation":4.76531398522251,"scale":0.857229427880249},{"id":"PLANT:20261230:87577993:175155988","phase":0.484333267196777,"position":[252.721923828125,248.394668579102,-39.8337020874023],"rotation":0.460074444070092,"scale":1.00377817764123},{"id":"PLANT:20261230:87577995:175155986","phase":0.528868607011493,"position":[218.575347900391,247.199768066406,-76.1077423095703],"rotation":4.02311930628943,"scale":1.2711747087404}],[{"id":"PLANT:20261230:87577991:175155989","phase":0.439782665099739,"position":[276.522644042969,247.662094116211,-12.0124588012695],"rotation":4.55997148893055,"scale":0.757005097184798},{"id":"PLANT:20261230:87577991:175155995","phase":0.440225271287068,"position":[367.284027099609,245.182952880859,-8.54310607910156],"rotation":3.88432589264774,"scale":0.962702814798198},{"id":"PLANT:20261230:87577991:175155996","phase":0.44024053356939,"position":[382.048522949219,244.786834716797,-10.2472305297852],"rotation":2.75160791819004,"scale":0.782120163590703},{"id":"PLANT:20261230:87577993:175155992","phase":0.484745348819462,"position":[317.704254150391,246.949081420898,-44.3524475097656],"rotation":0.119358040779926,"scale":1.07857715030135},{"id":"PLANT:20261230:87577993:175155995","phase":0.484791135666428,"position":[365.938842773438,244.817840576172,-45.9105453491211],"rotation":3.17974352512163,"scale":0.901367581170689},{"id":"PLANT:20261230:87577995:175155993","phase":0.529326475481143,"position":[331.074371337891,245.817504882812,-71.91015625],"rotation":2.83945577438391,"scale":1.24655507763222},{"id":"PLANT:20261230:87577998:175155989","phase":0.0940461836663055,"position":[273.026885986328,245.202209472656,-119.830017089844],"rotation":5.93906336518776,"scale":1.07036977818719}],[{"id":"PLANT:20261230:87577984:175155987","phase":0.771264174844706,"position":[245.090591430664,250.060668945312,96.6709747314453],"rotation":3.93134910047213,"scale":0.857475766985433},{"id":"PLANT:20261230:87577986:175155983","phase":0.815768990094779,"position":[173.109497070312,249.955139160156,63.9870910644531],"rotation":3.82512700489745,"scale":0.784249175379169}]]},{"file":"Fiber_Woodland_Flora_015.glb","id":"PLT-000147","mesh_node":"PLT-000147_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87577991:175155981","phase":0.439660566841165,"position":[144.197982788086,249.16389465332,-17.2679672241211],"rotation":5.19964287047475,"scale":0.94252860734357},{"id":"PLANT:20261230:87577992:175155987","phase":0.960318065963584,"position":[239.956237792969,248.357879638672,-29.0364303588867],"rotation":5.50369490986706,"scale":1.03648498632781},{"id":"PLANT:20261230:87577995:175155987","phase":0.528883869293814,"position":[244.14697265625,247.475128173828,-72.5942764282227],"rotation":1.9880165233479,"scale":0.968222102461486}],[{"id":"PLANT:20261230:87577991:175155994","phase":0.440210009004747,"position":[347.811645507812,245.976425170898,-12.9996948242188],"rotation":2.3237343315899,"scale":1.22228716040137},{"id":"PLANT:20261230:87577992:175155988","phase":0.960333328245906,"position":[256.906677246094,248.048614501953,-30.3371353149414],"rotation":0.938721212480689,"scale":1.0472151620999},{"id":"PLANT:20261230:87577992:175155992","phase":0.960745409868592,"position":[318.866882324219,247.179641723633,-30.4213943481445],"rotation":5.70952940599015,"scale":1.05337924526696},{"id":"PLANT:20261230:87577993:175155993","phase":0.484760611101784,"position":[334.896789550781,245.960906982422,-45.2914962768555],"rotation":0.329972165298811,"scale":1.02936302401561},{"id":"PLANT:20261230:87577993:175155994","phase":0.484775873384106,"position":[347.918151855469,245.279357910156,-46.9857711791992],"rotation":2.42791177093263,"scale":1.02971676072558},{"id":"PLANT:20261230:87577995:175155990","phase":0.529280688634178,"position":[292.22412109375,247.06120300293,-73.1778717041016],"rotation":4.37453397975905,"scale":0.782044271324782},{"id":"PLANT:20261230:87577996:175155992","phase":0.0498771386273103,"position":[319.380249023438,245.921920776367,-89.2730560302734],"rotation":5.11952880678226,"scale":0.952415663400858},{"id":"PLANT:20261230:87577997:175155991","phase":0.573861815295859,"position":[304.647216796875,245.639266967773,-112.94620513916],"rotation":5.26259672953927,"scale":0.75568962258086}],[{"id":"PLANT:20261230:87577983:175155987","phase":0.250698249416218,"position":[238.32991027832,250.165588378906,117.376640319824],"rotation":5.57898026426217,"scale":1.26975856272958},{"id":"PLANT:20261230:87577989:175155985","phase":0.384365317989652,"position":[212.038558959961,248.313690185547,18.5311393737793],"rotation":1.72672696042714,"scale":1.2841610693299},{"id":"PLANT:20261230:87577990:175155982","phase":0.915675890172616,"position":[160.275451660156,249.789199829102,9.49387359619141],"rotation":0.996196463816656,"scale":1.08040428644996},{"id":"PLANT:20261230:87577990:175155983","phase":0.915691152454938,"position":[173.513854980469,249.764129638672,7.38994455337524],"rotation":4.36712188586928,"scale":0.764053291764135},{"id":"PLANT:20261230:87577990:175155986","phase":0.915736939301903,"position":[224.076416015625,248.059341430664,5.7457857131958],"rotation":1.02365021355974,"scale":0.978535992409352}]]},{"file":"Medicinal_Grains_Flora_007.glb","id":"PLT-000067","mesh_node":"PLT-000067_R1","sources":[[{"id":"PLANT:20261230:87577995:175155966","phase":0.52786129637826,"position":[-93.4102478027344,250.992462158203,-74.7209320068359],"rotation":1.98263039544869,"scale":1.25896004203659}],[{"id":"PLANT:20261230:87577998:175155980","phase":0.0939088231254102,"position":[126.599113464355,248.102035522461,-125.020118713379],"rotation":0.0112154175723819,"scale":0.740153099522066}],[{"id":"PLANT:20261230:87577984:175155967","phase":0.770256864211474,"position":[-82.6089553833008,253.945083618164,102.583320617676],"rotation":5.57999657978484,"scale":1.28604178176543}]]},{"file":"Wild_Fruits_Flora_003.glb","id":"PLT-000027","mesh_node":"PLT-000027_R1","sources":[[{"id":"PLANT:20261230:87577995:175155967","phase":0.527876558660582,"position":[-77.6161804199219,251.069732666016,-70.7130584716797],"rotation":3.59248000869076,"scale":0.749349109013262}],[{"id":"PLANT:20261230:87577993:175155976","phase":0.483799087315517,"position":[65.0812759399414,247.880264282227,-44.76123046875],"rotation":5.41305713430626,"scale":1.27260033188974}]]},{"file":"Wild_Herbs_Flora_005.glb","id":"PLT-000051","mesh_node":"PLT-000051_R1","sources":[[{"id":"PLANT:20261230:87577996:175155970","phase":0.0488393034294348,"position":[-33.1567840576172,249.246673583984,-95.2437591552734],"rotation":5.08949602609098,"scale":1.22423591628868},{"id":"PLANT:20261230:87577996:175155972","phase":0.0488698279940782,"position":[-5.21608734130859,248.944641113281,-89.5018463134766],"rotation":5.29071623867136,"scale":1.06924487900419}],[{"id":"PLANT:20261230:87577983:175155968","phase":0.249706201065307,"position":[-60.1643447875977,255.289672851562,121.003883361816],"rotation":6.08886868401607,"scale":0.757999112670309}]]},{"file":"Wild_Fruits_Flora_001.glb","id":"PLT-000004","mesh_node":"PLT-000004_R1","sources":[[{"id":"PLANT:20261230:87577997:175155965","phase":0.572411898475298,"position":[-116.213928222656,249.529403686523,-113.060539245605],"rotation":4.90275236221514,"scale":0.72012830982922}],[{"id":"PLANT:20261230:87577990:175155971","phase":0.915156972573679,"position":[-17.9875640869141,251.206481933594,3.3358039855957],"rotation":0.408299224817424,"scale":0.943280468249358}]]},{"file":"Wild_Fruits_Flora_001.glb","id":"PLT-000002","mesh_node":"PLT-000002_R1","sources":[[{"id":"PLANT:20261230:87577991:175155979","phase":0.439279009783123,"position":[113.233627319336,249.337753295898,-9.37199401855469],"rotation":0.636440366043639,"scale":1.07834036656578}],[{"id":"PLANT:20261230:87577987:175155977","phase":0.33932632285832,"position":[79.8153839111328,251.741119384766,52.151309967041],"rotation":4.51887884859801,"scale":1.21371082612952}]]},{"file":"Wild_Fruits_Flora_002.glb","id":"PLT-000015","mesh_node":"PLT-000015_R1","sources":[[{"id":"PLANT:20261230:87577992:175155972","phase":0.95973809923536,"position":[1.39646208286285,249.796020507812,-26.2129898071289],"rotation":4.9415813416275,"scale":1.20208193124369},{"id":"PLANT:20261230:87577992:175155975","phase":0.959783886082325,"position":[43.1835899353027,248.906021118164,-26.7522659301758],"rotation":2.93588317405706,"scale":0.925363133486995},{"id":"PLANT:20261230:87577994:175155980","phase":0.0047770943666916,"position":[127.049049377441,248.521759033203,-57.1662521362305],"rotation":0.296337703701389,"scale":1.13217509101712},{"id":"PLANT:20261230:87577995:175155979","phase":0.528410738541842,"position":[116.938179016113,248.597045898438,-80.87451171875],"rotation":5.26971374992648,"scale":1.04232190816771}],[{"id":"PLANT:20261230:87577988:175155967","phase":0.859388592970193,"position":[-79.7207794189453,251.767639160156,38.6496543884277],"rotation":1.03745857735709,"scale":1.11520836493709},{"id":"PLANT:20261230:87577989:175155969","phase":0.383419056485707,"position":[-42.9256057739258,251.571105957031,20.6931056976318],"rotation":4.95216763420544,"scale":0.740129525698782},{"id":"PLANT:20261230:87577990:175155966","phase":0.914729628668671,"position":[-92.1709594726562,251.712753295898,8.72728061676025],"rotation":3.26785685705947,"scale":0.867279838569127}]]},{"file":"Wild_Fruits_Flora_001.glb","id":"PLT-000006","mesh_node":"PLT-000006_R1","sources":[[{"id":"PLANT:20261230:87577993:175155974","phase":0.483768562750874,"position":[32.2799835205078,248.10595703125,-44.708984375],"rotation":0.398304179359007,"scale":1.23730976550715}],[{"id":"PLANT:20261230:87577988:175155971","phase":0.859800674592879,"position":[-19.7145919799805,251.405670166016,36.0981521606445],"rotation":0.442498881889197,"scale":1.27740477173468}]]},{"file":"Nut_Trees_Flora_004.glb","id":"PLT-000032","mesh_node":"PLT-000032_R1","sources":[[{"id":"PLANT:20261230:87577998:175155979","phase":0.0935425283496894,"position":[113.141677856445,248.698516845703,-120.248184204102],"rotation":4.16343460238721,"scale":1.02214572845127}],[{"id":"PLANT:20261230:87577986:175155980","phase":0.815723203247814,"position":[123.360481262207,251.143753051758,70.788932800293],"rotation":5.06939178952804,"scale":1.04013120808645}]]},{"file":"Wild_Fruits_Flora_001.glb","id":"PLT-000004","mesh_node":"PLT-000004_R1","sources":[[{"id":"PLANT:20261230:87577992:175155981","phase":0.960226492269654,"position":[139.966232299805,248.961471557617,-27.8385009765625],"rotation":3.02769254219136,"scale":1.16256751011245}],[{"id":"PLANT:20261230:87577993:175155990","phase":0.484714824254819,"position":[286.871612548828,248.318832397461,-41.8643112182617],"rotation":0.852109940458944,"scale":0.840695305234145}]]},{"file":"Wild_Fruits_Flora_003.glb","id":"PLT-000029","mesh_node":"PLT-000029_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87577992:175155982","phase":0.960241754551976,"position":[162.745590209961,248.538940429688,-30.048828125],"rotation":2.46455940489933,"scale":0.830155179617067},{"id":"PLANT:20261230:87577995:175155982","phase":0.528807557882206,"position":[164.029907226562,247.458923339844,-78.9096221923828],"rotation":0.366459323003804,"scale":1.2169304193542}],[{"id":"PLANT:20261230:87577984:175155986","phase":0.771248912562385,"position":[228.536163330078,249.522125244141,105.38793182373],"rotation":4.88122764097408,"scale":1.05022805228374},{"id":"PLANT:20261230:87577985:175155982","phase":0.295187802383969,"position":[163.48030090332,250.244964599609,79.0466232299805],"rotation":4.08593560131522,"scale":0.81322231838164},{"id":"PLANT:20261230:87577988:175155981","phase":0.860304329909495,"position":[139.094161987305,250.653213500977,37.8621940612793],"rotation":3.04049756654941,"scale":1.0844144828545},{"id":"PLANT:20261230:87577988:175155988","phase":0.860411165885747,"position":[255.963653564453,246.988479614258,36.1945190429688],"rotation":0.799737306424131,"scale":1.15125502760115},{"id":"PLANT:20261230:87577989:175155984","phase":0.38435005570733,"position":[195.585601806641,249.045516967773,20.7627086639404],"rotation":3.38825766292095,"scale":1.22412158545299}]]},{"file":"Wild_Fruits_Flora_001.glb","id":"PLT-000005","mesh_node":"PLT-000005_R1","sources":[[{"id":"PLANT:20261230:87577997:175155988","phase":0.573464995955495,"position":[261.113922119141,245.928070068359,-105.47412109375],"rotation":3.3817359711947,"scale":1.29790774118058}],[{"id":"PLANT:20261230:87577984:175155985","phase":0.771233650280063,"position":[206.078491210938,248.479919433594,96.0055084228516],"rotation":3.43739260762293,"scale":0.922653805940716},{"id":"PLANT:20261230:87577988:175155985","phase":0.860365379038781,"position":[204.093597412109,248.053833007812,35.190055847168],"rotation":1.85928925005747,"scale":1.00962766339519}]]},{"file":"Wild_Fruits_Flora_003.glb","id":"PLT-000030","mesh_node":"PLT-000030_R1","sources":[[{"id":"PLANT:20261230:87577986:175155971","phase":0.815234810213519,"position":[-19.3572769165039,252.193023681641,70.6252136230469],"rotation":1.83998162797995,"scale":1.16801660604217}],[{"id":"PLANT:20261230:87577987:175155972","phase":0.339250011446712,"position":[3.52330660820007,250.826751708984,51.4876174926758],"rotation":3.53798722892524,"scale":0.789699526359187}]]},{"file":"Wild_Fruits_Flora_001.glb","id":"PLT-000001","mesh_node":"PLT-000001_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87577999:175155971","phase":0.617420369041986,"position":[-20.1988830566406,250.050811767578,-135.518768310547],"rotation":3.48628451481845,"scale":0.71255165804762},{"id":"PLANT:20261230:87578000:175155966","phase":0.327330168953465,"position":[-92.9851837158203,249.529159545898,-154.610809326172],"rotation":5.33081896915258,"scale":0.931589898761171},{"id":"PLANT:20261230:87578001:175155967","phase":0.847911356664276,"position":[-85.1748199462891,250.052459716797,-168.528533935547],"rotation":1.68819969909127,"scale":1.24065858840042},{"id":"PLANT:20261230:87578003:175155966","phase":0.892461958761313,"position":[-93.2828826904297,249.662139892578,-204.232543945312],"rotation":4.5113730782119,"scale":0.744316199721916},{"id":"PLANT:20261230:87578003:175155970","phase":0.892874040383999,"position":[-37.2292251586914,249.114471435547,-206.310241699219],"rotation":2.34296986691612,"scale":0.851860039099986}],[{"id":"PLANT:20261230:87577999:175155976","phase":0.617496680453595,"position":[64.3245086669922,247.614059448242,-145.430221557617],"rotation":2.97368489531951,"scale":1.05485013572259},{"id":"PLANT:20261230:87578001:175155974","phase":0.848369225133927,"position":[31.6073665618896,247.421936035156,-167.756225585938],"rotation":0.754615438599068,"scale":1.1715191770678},{"id":"PLANT:20261230:87578003:175155974","phase":0.892935089513286,"position":[31.2439994812012,246.084701538086,-203.857116699219],"rotation":3.31693169923506,"scale":1.14447564847976}]]},{"file":"Wild_Fruits_Flora_003.glb","id":"PLT-000028","mesh_node":"PLT-000028_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87577999:175155972","phase":0.617435631324308,"position":[-2.86441802978516,249.791229248047,-139.568832397461],"rotation":1.97944262965825,"scale":1.15317963941636},{"id":"PLANT:20261230:87578001:175155971","phase":0.848323438286961,"position":[-19.1609649658203,249.721969604492,-173.406143188477],"rotation":2.66568877904444,"scale":0.783418651150269},{"id":"PLANT:20261230:87578001:175155972","phase":0.848338700569283,"position":[-5.30252075195312,248.724166870117,-173.439575195312],"rotation":4.68354589368378,"scale":0.760414580470144},{"id":"PLANT:20261230:87578002:175155969","phase":0.37194182017979,"position":[-43.7847366333008,250.504364013672,-182.432067871094],"rotation":1.43361085395971,"scale":1.20221176860026},{"id":"PLANT:20261230:87578003:175155968","phase":0.892492483325957,"position":[-65.8570938110352,250.335144042969,-200.341583251953],"rotation":3.9662867646052,"scale":0.854516770762632},{"id":"PLANT:20261230:87578005:175155965","phase":0.937012560858351,"position":[-109.233375549316,247.912811279297,-230.949447631836],"rotation":4.22999084455855,"scale":0.884077850908077}],[{"id":"PLANT:20261230:87577999:175155979","phase":0.61754246730056,"position":[113.668647766113,248.091415405273,-136.247024536133],"rotation":2.8423572149219,"scale":1.2546981625048},{"id":"PLANT:20261230:87578000:175155979","phase":0.327879611117046,"position":[111.42064666748,247.15119934082,-152.950210571289],"rotation":2.71979499148485,"scale":1.15229300002209},{"id":"PLANT:20261230:87578001:175155973","phase":0.848353962851605,"position":[13.8777122497559,247.318267822266,-175.797073364258],"rotation":0.262922349196474,"scale":0.744999878036324},{"id":"PLANT:20261230:87578004:175155975","phase":0.416950290746478,"position":[51.1209716796875,245.73957824707,-225.276885986328],"rotation":3.71651215758537,"scale":1.20605877186454},{"id":"PLANT:20261230:87578004:175155979","phase":0.417011339875765,"position":[108.387825012207,245.739013671875,-219.918014526367],"rotation":5.28945606640811,"scale":0.930490778121394},{"id":"PLANT:20261230:87578005:175155976","phase":0.937531478457288,"position":[65.1958999633789,245.405883789062,-231.379196166992],"rotation":3.35758974756776,"scale":1.28769539268114}]]},{"file":"Fiber_Woodland_Flora_015.glb","id":"PLT-000151","mesh_node":"PLT-000151_R1","sources":[[{"id":"PLANT:20261230:87578000:175155965","phase":0.327314906671144,"position":[-109.693359375,250.024429321289,-157.954132080078],"rotation":2.63904571998454,"scale":0.940797094460948},{"id":"PLANT:20261230:87578004:175155969","phase":0.416507684559149,"position":[-45.9660263061523,248.829071044922,-217.660491943359],"rotation":5.59081799255658,"scale":1.18421038625958}],[{"id":"PLANT:20261230:87578001:175155977","phase":0.848415011980892,"position":[83.3373565673828,246.487640380859,-175.869079589844],"rotation":4.89795992158281,"scale":0.897023633027926},{"id":"PLANT:20261230:87578001:175155978","phase":0.848430274263213,"position":[95.4808349609375,246.416519165039,-173.335205078125],"rotation":2.83852492546131,"scale":0.957927863606218},{"id":"PLANT:20261230:87578002:175155979","phase":0.372445475496406,"position":[112.313209533691,245.586990356445,-190.852813720703],"rotation":5.95571101305973,"scale":0.721407332095041}]]},{"file":"Botanical_Herbs_Flora_006.glb","id":"PLT-000055","mesh_node":"PLT-000055_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87578000:175155968","phase":0.327360693518109,"position":[-62.3160400390625,249.952728271484,-151.763336181641],"rotation":1.51780954292656,"scale":0.915289832099941},{"id":"PLANT:20261230:87578001:175155965","phase":0.847880832099632,"position":[-112.491798400879,250.51545715332,-176.4853515625],"rotation":5.20084643365997,"scale":0.995483634292839},{"id":"PLANT:20261230:87578004:175155971","phase":0.416889241617191,"position":[-14.7997360229492,247.286834716797,-219.459228515625],"rotation":5.99948486039084,"scale":0.725912648917135},{"id":"PLANT:20261230:87578006:175155972","phase":0.45803635475649,"position":[-5.18070220947266,246.718811035156,-247.396270751953],"rotation":3.20483784840118,"scale":1.28598265498224}],[{"id":"PLANT:20261230:87578002:175155972","phase":0.372338639520154,"position":[1.30483937263489,247.42578125,-188.346496582031],"rotation":4.81348940488168,"scale":1.05828435595999},{"id":"PLANT:20261230:87578002:175155977","phase":0.372414950931762,"position":[78.4870071411133,246.128921508789,-184.12451171875],"rotation":6.10045280083214,"scale":0.87062012142065}]]},{"file":"Wild_Fruits_Flora_003.glb","id":"PLT-000029","mesh_node":"PLT-000029_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87578000:175155969","phase":0.32737595580043,"position":[-52.6546478271484,250.209671020508,-154.206298828125],"rotation":5.71894092268484,"scale":1.12156752237192},{"id":"PLANT:20261230:87578001:175155964","phase":0.84786556981731,"position":[-122.520431518555,250.964141845703,-175.339126586914],"rotation":2.85252331353974,"scale":0.987223485804733},{"id":"PLANT:20261230:87578003:175155971","phase":0.892889302666321,"position":[-13.4173355102539,247.68620300293,-206.978973388672],"rotation":1.45766050451253,"scale":0.977144148609202}],[{"id":"PLANT:20261230:87577999:175155975","phase":0.617481418171273,"position":[50.4550743103027,248.11344909668,-136.253540039062],"rotation":3.68434072817551,"scale":1.28343997252334},{"id":"PLANT:20261230:87577999:175155977","phase":0.617511942735917,"position":[77.9997634887695,248.024002075195,-137.038177490234],"rotation":0.400613945605404,"scale":0.903794856557527},{"id":"PLANT:20261230:87578003:175155979","phase":0.893011400924894,"position":[117.404266357422,245.747665405273,-203.627243041992],"rotation":6.26054961376442,"scale":1.21219076687106},{"id":"PLANT:20261230:87578004:175155973","phase":0.416919766181835,"position":[13.4179859161377,246.335693359375,-222.633422851562],"rotation":4.1336322137385,"scale":1.13437265699467}]]},{"file":"Wild_Fruits_Flora_001.glb","id":"PLT-000006","mesh_node":"PLT-000006_R1","sources":[[{"id":"PLANT:20261230:87578000:175155972","phase":0.327772775140795,"position":[-5.24404907226562,249.272659301758,-161.033599853516],"rotation":5.42586759194207,"scale":1.22677580366227}],[{"id":"PLANT:20261230:87578001:175155976","phase":0.84839974969857,"position":[58.527214050293,247.045394897461,-170.19384765625],"rotation":2.35833319852484,"scale":0.709155341335179},{"id":"PLANT:20261230:87578002:175155974","phase":0.372369164084797,"position":[31.1200942993164,246.648712158203,-182.976196289062],"rotation":5.13229391103175,"scale":1.18073076628183},{"id":"PLANT:20261230:87578003:175155972","phase":0.892904564948642,"position":[2.25615525245667,246.675811767578,-206.895812988281],"rotation":0.0679975851354479,"scale":1.13980990175149}]]},{"file":"Wild_Fruits_Flora_003.glb","id":"PLT-000026","mesh_node":"PLT-000026_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87578001:175155970","phase":0.84830817600464,"position":[-27.271598815918,250.227569580078,-170.409851074219],"rotation":0.635005843203623,"scale":0.885138654795074}],[{"id":"PLANT:20261230:87577998:175155976","phase":0.0934967415027243,"position":[59.1967658996582,248.002868652344,-129.020812988281],"rotation":5.22743947262488,"scale":1.26413704825758},{"id":"PLANT:20261230:87578000:175155977","phase":0.327849086552403,"position":[75.4885406494141,247.547790527344,-151.757186889648],"rotation":6.22814018221213,"scale":0.946713398232457},{"id":"PLANT:20261230:87578002:175155976","phase":0.372399688649441,"position":[69.3410949707031,246.147232055664,-187.939498901367],"rotation":0.32748775589203,"scale":1.15880634396281},{"id":"PLANT:20261230:87578003:175155976","phase":0.892965614077929,"position":[62.7295532226562,245.706436157227,-202.764617919922],"rotation":3.606491829283,"scale":1.22564698174859},{"id":"PLANT:20261230:87578006:175155976","phase":0.458097403885777,"position":[60.3313636779785,246.272109985352,-250.145889282227],"rotation":5.5553857011915,"scale":0.95667310778828}]]},{"file":"Wild_Fruits_Flora_003.glb","id":"PLT-000029","mesh_node":"PLT-000029_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87577999:175155981","phase":0.617924024358603,"position":[139.722610473633,246.939529418945,-136.379272460938],"rotation":5.51496557892948,"scale":1.17555217560174},{"id":"PLANT:20261230:87578001:175155987","phase":0.848918667297508,"position":[241.900970458984,243.591079711914,-176.394027709961],"rotation":3.06259868921732,"scale":1.24267370577095},{"id":"PLANT:20261230:87578003:175155984","phase":0.893438744829902,"position":[192.674896240234,244.511489868164,-208.411575317383],"rotation":5.67043622064672,"scale":0.711815310368228}],[{"id":"PLANT:20261230:87577999:175155990","phase":0.618412417392897,"position":[286.057159423828,243.98323059082,-140.636047363281],"rotation":5.93015377276047,"scale":1.03733878235209},{"id":"PLANT:20261230:87578000:175155991","phase":0.328764823491705,"position":[306.389099121094,243.945205688477,-154.315902709961],"rotation":0.814850013833236,"scale":0.879337805872475},{"id":"PLANT:20261230:87578000:175155994","phase":0.32881061033867,"position":[353.978057861328,244.830322265625,-156.663360595703],"rotation":4.27306234491948,"scale":1.19050177824241},{"id":"PLANT:20261230:87578002:175155995","phase":0.373391737000351,"position":[373.421722412109,242.24543762207,-183.575729370117],"rotation":4.4100726457494,"scale":1.02107038307985}]]},{"file":"Fiber_Woodland_Flora_015.glb","id":"PLT-000149","mesh_node":"PLT-000149_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87577999:175155982","phase":0.617939286640924,"position":[155.352584838867,246.154876708984,-143.603622436523],"rotation":1.5757912155401,"scale":1.01101976899012},{"id":"PLANT:20261230:87578001:175155983","phase":0.848857618168221,"position":[181.056427001953,244.182250976562,-176.174926757812],"rotation":5.15010209181654,"scale":1.18113400287979},{"id":"PLANT:20261230:87578001:175155984","phase":0.848872880450543,"position":[192.968276977539,244.566619873047,-169.716949462891],"rotation":0.437338883089275,"scale":0.709714990393126},{"id":"PLANT:20261230:87578001:175155988","phase":0.848933929579829,"position":[253.125564575195,243.786209106445,-167.325500488281],"rotation":0.0983358670093611,"scale":0.871760955998563},{"id":"PLANT:20261230:87578006:175155981","phase":0.458524747790785,"position":[142.476638793945,245.603073120117,-250.093978881836],"rotation":3.38715885929943,"scale":1.29359204787463},{"id":"PLANT:20261230:87578006:175155983","phase":0.458555272355428,"position":[179.236999511719,244.958206176758,-250.050003051758],"rotation":2.17084101213254,"scale":0.730490490435851}],[{"id":"PLANT:20261230:87578002:175155993","phase":0.373361212435708,"position":[341.241241455078,243.839279174805,-187.890808105469],"rotation":0.74205403984054,"scale":1.18847419558488},{"id":"PLANT:20261230:87578003:175155992","phase":0.893911875581874,"position":[318.289916992188,243.948974609375,-200.427474975586],"rotation":5.57531214932018,"scale":1.11426525498473},{"id":"PLANT:20261230:87578006:175155989","phase":0.458646846049358,"position":[273.836456298828,244.079330444336,-248.651138305664],"rotation":1.16152078629241,"scale":1.00779097020058}]]},{"file":"Wild_Fruits_Flora_001.glb","id":"PLT-000001","mesh_node":"PLT-000001_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87577999:175155983","phase":0.617954548923246,"position":[175.399765014648,246.141387939453,-144.549453735352],"rotation":0.773993845430805,"scale":0.770754824518578},{"id":"PLANT:20261230:87577999:175155987","phase":0.618015598052533,"position":[240.96159362793,245.249420166016,-135.438095092773],"rotation":1.34753581456017,"scale":0.780994147379414},{"id":"PLANT:20261230:87578000:175155981","phase":0.328261168175089,"position":[143.849899291992,245.044387817383,-159.887573242188],"rotation":2.68201567627571,"scale":1.01783138267595},{"id":"PLANT:20261230:87578004:175155984","phase":0.417438683780773,"position":[193.264785766602,244.833465576172,-218.215850830078],"rotation":0.605269493602885,"scale":1.27781295058216},{"id":"PLANT:20261230:87578005:175155981","phase":0.937958822362296,"position":[148.230880737305,245.239364624023,-230.947769165039],"rotation":0.792453314418949,"scale":1.08642439226919}],[{"id":"PLANT:20261230:87577998:175155996","phase":0.0945040521359564,"position":[378.708709716797,245.101684570312,-128.481628417969],"rotation":5.86503876822313,"scale":0.939628883469677},{"id":"PLANT:20261230:87578001:175155992","phase":0.849346011202515,"position":[317.325500488281,244.22135925293,-166.465347290039],"rotation":2.53360467929858,"scale":1.23969521296196},{"id":"PLANT:20261230:87578005:175155990","phase":0.93844721539659,"position":[293.572052001953,243.857238769531,-239.340408325195],"rotation":2.38494887175829,"scale":1.04907828958196}]]},{"file":"Botanical_Herbs_Flora_006.glb","id":"PLT-000055","mesh_node":"PLT-000055_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87577999:175155986","phase":0.618000335770211,"position":[223.821258544922,245.45051574707,-136.523803710938],"rotation":2.19753153703246,"scale":1.26462947473146},{"id":"PLANT:20261230:87577999:175155988","phase":0.618030860334854,"position":[250.653259277344,245.151992797852,-135.069305419922],"rotation":0.712273240936861,"scale":1.0557659287731},{"id":"PLANT:20261230:87578003:175155983","phase":0.89342348254758,"position":[175.763656616211,244.436019897461,-209.092163085938],"rotation":4.15745317801123,"scale":0.981376226284251},{"id":"PLANT:20261230:87578003:175155987","phase":0.893484531676867,"position":[245.125915527344,244.347473144531,-203.035766601562],"rotation":3.87486925955947,"scale":1.19753205287155}],[{"id":"PLANT:20261230:87578000:175155993","phase":0.328795348056348,"position":[332.341705322266,244.758041381836,-158.290664672852],"rotation":4.91552629663816,"scale":1.03973712648253},{"id":"PLANT:20261230:87578001:175155995","phase":0.84939179804948,"position":[367.909362792969,243.537780761719,-167.706146240234],"rotation":0.194483705963267,"scale":0.988826982159553},{"id":"PLANT:20261230:87578002:175155991","phase":0.373330687871064,"position":[307.452239990234,244.449859619141,-187.848007202148],"rotation":4.07375322415036,"scale":1.14946066162058},{"id":"PLANT:20261230:87578003:175155993","phase":0.893927137864196,"position":[334.162902832031,243.542449951172,-198.489044189453],"rotation":2.91800700561742,"scale":0.746218669622307}]]},{"file":"Wild_Fruits_Flora_003.glb","id":"PLT-000028","mesh_node":"PLT-000028_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87578000:175155980","phase":0.328245905892767,"position":[131.35514831543,245.532531738281,-159.800567626953],"rotation":4.60609490265735,"scale":1.25324231533019},{"id":"PLANT:20261230:87578004:175155986","phase":0.417469208345416,"position":[221.371704101562,245.308319091797,-216.677825927734],"rotation":0.999818675315134,"scale":0.88755439863892},{"id":"PLANT:20261230:87578005:175155983","phase":0.937989346926939,"position":[179.621337890625,244.845840454102,-238.987152099609],"rotation":5.03900474566869,"scale":1.09452200112609},{"id":"PLANT:20261230:87578006:175155980","phase":0.458509485508463,"position":[129.926574707031,245.607498168945,-246.977676391602],"rotation":3.80651001766796,"scale":0.720324762361275},{"id":"PLANT:20261230:87578006:175155984","phase":0.45857053463775,"position":[196.705718994141,244.783981323242,-255.532836914062],"rotation":3.76031075163873,"scale":0.754709830067451}],[{"id":"PLANT:20261230:87577999:175155989","phase":0.618046122617176,"position":[271.115509033203,244.178482055664,-144.719390869141],"rotation":1.0461067141393,"scale":1.26361615544353},{"id":"PLANT:20261230:87578001:175155994","phase":0.849376535767159,"position":[354.50390625,243.849105834961,-176.13720703125],"rotation":3.97131775451133,"scale":1.27386688886856},{"id":"PLANT:20261230:87578004:175155996","phase":0.417972863662032,"position":[380.714904785156,240.69792175293,-224.100158691406],"rotation":2.66322888229301,"scale":1.29355254536194}]]},{"file":"Fiber_Woodland_Flora_015.glb","id":"PLT-000147","mesh_node":"PLT-000147_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87578000:175155984","phase":0.328306955022054,"position":[189.536346435547,245.310913085938,-155.624496459961],"rotation":6.23030742220167,"scale":0.872963098330872},{"id":"PLANT:20261230:87578001:175155982","phase":0.848842355885899,"position":[156.723556518555,244.37272644043,-173.032653808594],"rotation":1.2779995292624,"scale":0.913247374358236},{"id":"PLANT:20261230:87578002:175155987","phase":0.372918606248378,"position":[241.921752929688,243.878982543945,-192.933074951172],"rotation":5.43852992034476,"scale":0.980408167038303},{"id":"PLANT:20261230:87578002:175155988","phase":0.3729338685307,"position":[250.968017578125,243.74787902832,-182.884460449219],"rotation":0.686512628691965,"scale":0.743472006844111},{"id":"PLANT:20261230:87578003:175155981","phase":0.893392957982937,"position":[138.454544067383,245.462692260742,-200.958511352539],"rotation":1.80283383987674,"scale":0.935243226976713}],[{"id":"PLANT:20261230:87578000:175155992","phase":0.328780085774027,"position":[315.332153320312,244.278030395508,-154.460601806641],"rotation":1.41002316952985,"scale":0.770797974835521},{"id":"PLANT:20261230:87578001:175155991","phase":0.849330748920194,"position":[302.883392333984,244.085662841797,-172.701690673828],"rotation":5.79518587526866,"scale":0.888788035413617},{"id":"PLANT:20261230:87578006:175155995","phase":0.459089452236687,"position":[370.960144042969,240.803817749023,-246.487274169922],"rotation":5.30000165475339,"scale":1.06308379572028}]]},{"file":"Wild_Fruits_Flora_001.glb","id":"PLT-000001","mesh_node":"PLT-000001_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87577991:175155960","phase":0.438637993925612,"position":[-189.516830444336,253.299880981445,-13.1097106933594],"rotation":5.96857074762814,"scale":1.13284144449646},{"id":"PLANT:20261230:87577995:175155961","phase":0.527784984966652,"position":[-174.377883911133,252.083374023438,-81.3364868164062],"rotation":3.09709221727299,"scale":0.75852185229702}],[{"id":"PLANT:20261230:87577985:175155962","phase":0.294180491750736,"position":[-158.195465087891,254.284759521484,85.5752868652344],"rotation":0.568781943835847,"scale":0.91669420935991},{"id":"PLANT:20261230:87577986:175155960","phase":0.814715892614582,"position":[-192.152114868164,254.558395385742,72.724723815918],"rotation":0.412846407233655,"scale":0.747300781145366},{"id":"PLANT:20261230:87577989:175155958","phase":0.382900138886769,"position":[-220.062515258789,253.716674804688,25.3212070465088],"rotation":4.55409431794862,"scale":0.819028202592874},{"id":"PLANT:20261230:87577990:175155962","phase":0.914668579539384,"position":[-163.584350585938,252.653213500977,6.93899154663086],"rotation":2.1763436351243,"scale":0.927591855557445}]]},{"file":"Wild_Fruits_Flora_003.glb","id":"PLT-000029","mesh_node":"PLT-000029_R2_mobile_v1","sources":[[{"id":"PLANT:20261230:87577994:175155964","phase":0.0038308328627463,"position":[-132.024383544922,252.390213012695,-59.8755569458008],"rotation":4.29642005570134,"scale":0.96227951723257},{"id":"PLANT:20261230:87577998:175155957","phase":0.0925046931518139,"position":[-239.849609375,252.309173583984,-121.254203796387],"rotation":4.11615022857551,"scale":1.26603677867262}],[{"id":"PLANT:20261230:87577987:175155957","phase":0.338319012225088,"position":[-242.197555541992,254.333374023438,50.5702514648438],"rotation":1.13264248495894,"scale":0.957404124577252},{"id":"PLANT:20261230:87577988:175155962","phase":0.859312281558584,"position":[-155.462326049805,252.812362670898,40.0965003967285],"rotation":1.19430279967297,"scale":1.29460322865965},{"id":"PLANT:20261230:87577989:175155959","phase":0.382915401169091,"position":[-205.029998779297,253.709259033203,18.3872375488281],"rotation":5.335346683055,"scale":0.847471886196859},{"id":"PLANT:20261230:87577989:175155960","phase":0.383281695944812,"position":[-194.690383911133,253.494064331055,17.1466903686523],"rotation":2.79913013322317,"scale":0.705887278358399},{"id":"PLANT:20261230:87577989:175155962","phase":0.383312220509455,"position":[-161.068634033203,252.751342773438,16.1151180267334],"rotation":2.74214989825543,"scale":0.787690513249342},{"id":"PLANT:20261230:87577989:175155964","phase":0.383342745074098,"position":[-130.175201416016,252.517700195312,23.6271362304688],"rotation":1.9166715124686,"scale":1.0044326081427},{"id":"PLANT:20261230:87577990:175155959","phase":0.91427176019902,"position":[-210.605560302734,253.842239379883,4.33324289321899],"rotation":3.97400418705327,"scale":0.727876796493249},{"id":"PLANT:20261230:87577990:175155960","phase":0.914638054974741,"position":[-194.029235839844,253.440231323242,3.44562172889709],"rotation":4.18805346266159,"scale":1.22036886127683}]]},{"file":"Wild_Fruits_Flora_001.glb","id":"PLT-000002","mesh_node":"PLT-000002_R1","sources":[[{"id":"PLANT:20261230:87577997:175155959","phase":0.571969292287969,"position":[-209.140930175781,252.469467163086,-110.343231201172],"rotation":3.07711100041723,"scale":1.14579835638674}],[{"id":"PLANT:20261230:87577984:175155964","phase":0.770211077364509,"position":[-131.289276123047,254.115676879883,95.7494049072266],"rotation":5.90752885812571,"scale":1.06582804031941},{"id":"PLANT:20261230:87577987:175155959","phase":0.338349536789732,"position":[-213.007629394531,254.313125610352,52.7635307312012],"rotation":4.05371540406825,"scale":1.09589221933665}]]},{"file":"Botanical_Herbs_Flora_006.glb","id":"PLT-000052","mesh_node":"PLT-000052_R1","sources":[[{"id":"PLANT:20261230:87577990:175155965","phase":0.914714366386349,"position":[-113.86474609375,252.613388061523,-1.13614654541016],"rotation":4.38893706364344,"scale":0.718303670370161},{"id":"PLANT:20261230:87577996:175155966","phase":0.048427221806749,"position":[-93.9286193847656,250.373901367188,-96.3892059326172],"rotation":5.38223095462351,"scale":1.1370349737988}],[{"id":"PLANT:20261230:87577983:175155967","phase":0.249690938782986,"position":[-76.5480880737305,254.789886474609,111.116165161133],"rotation":0.419770495058644,"scale":1.09016517586548},{"id":"PLANT:20261230:87577986:175155965","phase":0.81479220402619,"position":[-111.421257019043,251.379623413086,69.5408477783203],"rotation":4.06869879244492,"scale":0.891976391799737},{"id":"PLANT:20261230:87577986:175155966","phase":0.814807466308512,"position":[-97.3409805297852,251.317184448242,64.6113739013672],"rotation":2.05410385931291,"scale":1.05263775473118},{"id":"PLANT:20261230:87577990:175155969","phase":0.914775415515636,"position":[-53.3176422119141,251.312881469727,4.67926502227783],"rotation":1.98107706317972,"scale":1.28620991575821}],[{"id":"PLANT:20261230:87577983:175155980","phase":0.250591413439966,"position":[126.170501708984,250.311340332031,110.535064697266],"rotation":2.70820266769835,"scale":1.11810602155426},{"id":"PLANT:20261230:87577984:175155972","phase":0.770684208116482,"position":[1.61993634700775,252.043212890625,98.3899459838867],"rotation":6.05152974518486,"scale":0.856788657119865},{"id":"PLANT:20261230:87577986:175155974","phase":0.815280597060484,"position":[30.7046070098877,250.368621826172,72.7353134155273],"rotation":2.1219281705793,"scale":1.15000780543778},{"id":"PLANT:20261230:87577989:175155979","phase":0.383922711802323,"position":[111.100952148438,250.243118286133,15.4970750808716],"rotation":5.4370053607486,"scale":1.20985096279059}]]},{"file":"Forest_Coastal_Ornamental_Flora_019.glb","id":"PLT-000198","mesh_node":"PLT-000198_R2","sources":[[{"id":"PLANT:20261230:87577991:175155964","phase":0.438699043054898,"position":[-126.333084106445,253.175354003906,-8.67166137695312],"rotation":1.25692542482583,"scale":1.02497742424019},{"id":"PLANT:20261230:87577995:175155971","phase":0.528288640283268,"position":[-12.0062026977539,248.903701782227,-81.0856475830078],"rotation":5.42761141955173,"scale":0.813058043696479}],[{"id":"PLANT:20261230:87577997:175155973","phase":0.572885029227271,"position":[17.1469383239746,249.176605224609,-102.510467529297],"rotation":4.35293647249184,"scale":0.732580696806582}]]},{"file":"Botanical_Herbs_Flora_006.glb","id":"PLT-000052","mesh_node":"PLT-000052_R1","sources":[[{"id":"PLANT:20261230:87577990:175155987","phase":0.915752201584225,"position":[234.569091796875,247.603057861328,-1.31110382080078],"rotation":0.989551307656135,"scale":1.28490991526512},{"id":"PLANT:20261230:87577992:175155983","phase":0.960257016834297,"position":[176.839569091797,248.521545410156,-29.6328659057617],"rotation":3.74180578589829,"scale":1.04600569202844},{"id":"PLANT:20261230:87577993:175155983","phase":0.484256955785168,"position":[180.689666748047,248.168853759766,-47.39599609375],"rotation":3.40343854523842,"scale":1.07985170724795}],[{"id":"PLANT:20261230:87577989:175155987","phase":0.384395842554296,"position":[239.036224365234,246.975051879883,15.9226541519165],"rotation":3.74827406648544,"scale":0.705454162790186}]]},{"file":"Medicinal_Grains_Flora_007.glb","id":"PLT-000067","mesh_node":"PLT-000067_R1","sources":[[{"id":"PLANT:20261230:87577991:175155982","phase":0.439675829123487,"position":[163.305587768555,249.133514404297,-9.94982147216797],"rotation":5.78929038855237,"scale":0.812027497362358}],[{"id":"PLANT:20261230:87577994:175155990","phase":0.00528074968330764,"position":[283.083770751953,247.936553955078,-63.5835418701172],"rotation":0.629174496667632,"scale":0.722015365968465}]]},{"file":"Botanical_Herbs_Flora_006.glb","id":"PLT-000052","mesh_node":"PLT-000052_R1","sources":[[{"id":"PLANT:20261230:87578001:175155966","phase":0.847896094381954,"position":[-97.5825729370117,250.037322998047,-170.518432617188],"rotation":0.363770549792926,"scale":0.839646149957388},{"id":"PLANT:20261230:87578005:175155969","phase":0.937073609987638,"position":[-45.136604309082,247.683990478516,-240.291687011719],"rotation":5.46167818221928,"scale":0.874354930955151}],[{"id":"PLANT:20261230:87578000:175155975","phase":0.32781856198776,"position":[51.7000579833984,247.715850830078,-150.615036010742],"rotation":2.42613876103312,"scale":0.943802931832058},{"id":"PLANT:20261230:87578002:175155975","phase":0.372384426367119,"position":[44.9885711669922,246.42724609375,-191.373596191406],"rotation":3.34505102111363,"scale":1.23154043281988},{"id":"PLANT:20261230:87578002:175155978","phase":0.372430213214084,"position":[94.197868347168,245.546417236328,-192.930816650391],"rotation":4.59730386218542,"scale":0.735370870044162},{"id":"PLANT:20261230:87578002:175155980","phase":0.372811770272126,"position":[123.956275939941,245.509689331055,-191.608612060547],"rotation":2.00358933019649,"scale":0.715911277111578},{"id":"PLANT:20261230:87578004:175155978","phase":0.416996077593443,"position":[93.7958831787109,245.329925537109,-218.787841796875],"rotation":3.01318711840977,"scale":0.82559208158664}]]},{"file":"Botanical_Herbs_Flora_006.glb","id":"PLT-000052","mesh_node":"PLT-000052_R1","sources":[[{"id":"PLANT:20261230:87578000:175155985","phase":0.328322217304376,"position":[207.952606201172,245.125381469727,-156.838348388672],"rotation":3.33110882957033,"scale":0.969026792826609},{"id":"PLANT:20261230:87578001:175155981","phase":0.848827093603577,"position":[141.003707885742,244.770202636719,-170.229858398438],"rotation":4.76387050347217,"scale":1.25329350975961},{"id":"PLANT:20261230:87578002:175155981","phase":0.372827032554448,"position":[143.036529541016,244.953201293945,-188.646453857422],"rotation":2.23052917283467,"scale":0.875004107120914},{"id":"PLANT:20261230:87578004:175155987","phase":0.417484470627738,"position":[239.213912963867,245.276550292969,-220.686828613281],"rotation":5.9854382867167,"scale":1.01625425970007}],[{"id":"PLANT:20261230:87577999:175155993","phase":0.618458204239862,"position":[335.946411132812,245.458587646484,-143.250473022461],"rotation":4.58651042625903,"scale":1.2220070145661},{"id":"PLANT:20261230:87578003:175155990","phase":0.893881351017231,"position":[284.609924316406,244.87385559082,-202.682479858398],"rotation":5.23325966587343,"scale":0.953193033231978},{"id":"PLANT:20261230:87578004:175155989","phase":0.417514995192381,"position":[271.685607910156,245.05908203125,-221.108489990234],"rotation":5.20569318951478,"scale":1.16437001073005},{"id":"PLANT:20261230:87578005:175155993","phase":0.938493002243555,"position":[340.74267578125,241.298873901367,-234.410461425781],"rotation":2.66688629745216,"scale":1.03847249622386},{"id":"PLANT:20261230:87578006:175155993","phase":0.459058927672044,"position":[333.500244140625,241.404449462891,-246.694122314453],"rotation":4.20135203754395,"scale":1.16602202293743},{"id":"PLANT:20261230:87578006:175155994","phase":0.459074189954366,"position":[349.977386474609,240.887969970703,-255.795700073242],"rotation":4.51678750479845,"scale":1.10686406046472}]]}]}
+\ No newline at end of file
+--- /dev/null
++++ b/world_generation/PERFORMANCE_NATURAL_BATCHING.md
+@@ -0,0 +1,32 @@
++# Experimental natural render batching (default OFF)
++
++Opt in on a test build with the project setting originfall/rendering/performance_natural_batching=true. This is not enabled in the shipped default and should not be enabled solely from these headless/software results. Target is the existing virtual V2 city scene at explicit/effective Performance quality; no first-person/gameplay/world/asset changes.
++
++A bounded derived MultiMesh combines identical existing mature stationary mesh/material/resource groups inside 2×2 detail chunk sectors. Exact same source IDs, poses, custom seasonal phase, geometry and material references are retained. Only groups whose original source AABBs already intersect the current camera frustum are combined, so it does not pull an extra offscreen source into the batch merely to reduce call count. The source chunk nodes remain the sole picking and lifecycle metadata owners; they become hidden only after their exact combined representation is ready. The overlay itself does not expose pick identities. Any camera change, chunk eviction, LOD/profile change, dirty source, fall or rebase restores original nodes synchronously and invalidates all derived work. No falling/immature group is admitted, no source geometry deleted, no authoritative state changed.
++
++Preparation waits for camera/streaming settle, scans at most six source groups per invocation with a 1.2ms next-operation guard, and publishes at most one group per frame, capped at 128 groups/2,048 instances. Local source bounds cache by exact mesh identity and instance count; frustum planes use the exact AABB support-point test. This bounds work count, not operating-system preemption or hard frame latency.
++
++## Actual current-source scene A/B
++
++Godot 4.8, exact current source 11384292, isolated compact V1 imports with conservative six-tree geometry, seed 20261230, 1600×720. Actual menu, legal camp, 30 settled V1 citizen identities. 4,092/4,092 regression checks: same 1,043 source/pick IDs and metadata/bounds/transform hashes; plant/ecology/population/stock hashes unchanged; camera pan and return, normal-quality restoration, actual low-quality re-batch, accepted Beechnut source240 logs and non-batched R1 falling journal, integer rebase. 216,343 resident visible triangles, 137 visible unique mesh resources / 155 all resident unique mesh resources in every comparison unchanged. Actual Godot GPU draw counter is unavailable headless.
++
++| Zoom | Combined source groups before → after | Natural material-surface draw candidates saved | Represented instances | Extra instance buffer upper bound |
++|---|---:|---:|---:|---:|
++| 38 | 19→8 | 21 | 73 | 4,672 B |
++| 150 | 122→48 | 140 | 401 | 25,664 B |
++| 400 | 249→102 | 277 | 693 | 44,352 B |
++| 800 | 332→128 | 377 | 864 | 55,296 B |
++
++All original nodes/source buffers remain allocated for immediate restoration; combined buffers duplicate instance data only, not meshes or textures. The byte estimate assumes 16 float32 fields per instance and is not physical PSS. Small node/weak reference/bounds cache overhead is not included. Relative to 583 visible mesh nodes, experimental totals 572/509/436/379 at those zooms; total source/visible plant cardinality remains 1,043. Surface candidates are not actual Godot submitted draw calls.
++
++## Independent actual GLES3 draw and raster comparison
++
++The real scene's exact zoom150 instance fixture was exported and its camera and group membership confirmed identical on the final run. The independent software GLES3.2 llvmpipe harness reads actual V1 normalized GLB geometry, alpha textures, model poses and custom seasonal phases. With the same mesh resources and camera, it issues **230 original → 90 coalesced glDrawElementsInstanced calls** (61,789 submitted triangles each). All 288,000 framebuffer pixels are identical (zero occupancy and pixel differences) in summer, autumn and winter. This is a real software GLES draw/submission and raster test for the selected groups, separate from Godot renderer profiling. Software frame completion timing varied heavily, and this is not physical Android FPS.
++
++## Why keep OFF
++
++Shared-host final incremental scan p95 11.75–26.73ms; maximum cold scan 229.71ms and publication p95 7.43–33.42ms across zooms. Host contention is substantial; count guard cannot preempt OS stalls. It is credible draw-call reduction but not a verified physical frame pacing improvement. Default remains false. Validate target Android GPU actual draw calls, p95/p99 during pan and stationary play, power/thermal/PSS, renderer instance buffers and all original pick/appearance on physical low-end hardware before enabling. If batching introduces stutter, leave it disabled and prioritize validated low-poly art and cheaper exact shader/terrain paths.
++
++Manual reproducibility:
++- Copy verification/v1/verify_natural_batch_live.gd to an exact imported compact staged project root and run with a fresh XDG user data directory. It explicitly enables the experimental path for A/B and creates user://natural_batch_raster_fixture.json.
++- Run python verification/v1/verify_natural_batch_gles.py <staged-project> <fixture.json> <report.json> to render the exact source group subset. Stored fixture and final receipt are provided in verification/v1/.
