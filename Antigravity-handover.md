@@ -429,3 +429,14 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
   - Godot/CI checks: **unrun — Dot cloud required**.
 - **Asset changes:** None. Does not replace `city_crop_farms.gd`.
 - **Next agent:** Stop window per Dot's 08:00 IST morning cutoff; next session can harden `AG-W07` against its 8 Dot probes or `AG-M01` against its 7 probes.
+
+### 2027-01-01 08:05 IST — Antigravity — Task AG-W07-HARDEN (v2)
+- **State:** standalone hardened and tested — ready for Dot re-review (released; **NOT in-game**, design reference only alongside `city_orchards.gd`)
+- **Base main SHA / result commit SHA:** `4b73d52e` / committing & pushing next
+- **Exclusive paths:** `antigravity/tools/ag_w07_perennial_orchard.py`, `antigravity/tests/test_ag_w07_perennial_orchard.py` (3 tests covering all 8 Dot probes).
+- **What changed:** Fixed all 8 adversarial findings from Dot's `dot_review_20270101.md`: atomic planting (all validation precedes sapling debit), authoritative `AUTHORITATIVE_ORCHARD_SPECIES` table (rejects caller species/resources/yields/lifespans), calendar-derived `season_for_day(day)` (no caller season string; winter day 184 rejected), integer basis-point `disease_bp` (`0..10_000`) for associative progression (`5×1d == 1×5d`), strict `age_days <= lifespan_days` clamping on batch ticks, timber removal restricted to `senescent`/`dead` trees only, and strict semantic validation + derived `worker_days_used`, `last_harvest_year`, and removal invariants in `from_save_dict()` (defeats recomputed-digest fraud).
+- **Evidence:**
+  - `python3 antigravity/tests/test_ag_w07_perennial_orchard.py -v` → 3/3 OK in 0.005s.
+  - Godot/CI checks: **unrun — Dot cloud required**.
+- **Asset changes:** None. Does not replace `city_orchards.gd`.
+- **Next agent:** Harden `AG-M01` against its 7 Dot probes or `AG-W09` against its terrain-delta review items when authorized.
