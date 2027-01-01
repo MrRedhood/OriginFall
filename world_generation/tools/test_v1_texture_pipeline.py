@@ -2,6 +2,7 @@
 """Unit-level fail-closed GLB, derivative, atlas and stage-contract tests."""
 from __future__ import annotations
 import copy
+import configparser
 import hashlib
 import io
 import json
@@ -196,12 +197,20 @@ class TexturePipelineTests(unittest.TestCase):
 
     def test_android_filters_and_etc2_setting(self):
         project=Path(__file__).resolve().parents[1]
-        cfg=(project/"export_presets.cfg").read_text()
-        rules=[x for x in cfg.splitlines() if x.startswith("exclude_filter=")]
-        self.assertEqual(len(rules),3)
-        for rule in rules:
+        cfg=configparser.ConfigParser(interpolation=None)
+        cfg.read_string((project/"export_presets.cfg").read_text())
+        expected={"OriginFall Preview ARM64":{"arm64-v8a"},"OriginFall Preview ARMv7":{"armeabi-v7a"},"OriginFall Preview x86_64":{"x86_64"},"OriginFall Preview Universal":{"arm64-v8a","armeabi-v7a","x86","x86_64"}}
+        presets=[name for name in cfg.sections() if name.startswith("preset.") and not name.endswith(".options")]
+        self.assertEqual(len(presets),4)
+        self.assertEqual({cfg[name]["name"].strip('"') for name in presets},set(expected))
+        for name in presets:
+            entry=cfg[name];options=cfg[name+".options"]
+            self.assertEqual(entry["platform"],'"Android"')
+            rule=set(entry["exclude_filter"].strip('"').split(','))
             for token in ("assets_archive/*","assets/blender/*","assets/qa/*","assets/authoring/*","*.py","*.blend","*.part*","*_contact.jpg"):
                 self.assertIn(token,rule)
+            actual={key.removeprefix("architectures/") for key,value in options.items() if key.startswith("architectures/") and value=="true"}
+            self.assertEqual(actual,expected[entry["name"].strip('"')])
         self.assertIn("textures/vram_compression/import_etc2_astc=true",(project/"project.godot").read_text())
 
 
