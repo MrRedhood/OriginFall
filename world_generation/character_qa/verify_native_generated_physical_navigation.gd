@@ -68,8 +68,12 @@ func run()->void:
   await scroll_toward(m.menu.scroll,b)
  ck(m.menu.scroll.get_global_rect().has_point(b.get_global_rect().get_center()),"Actual touch scrolling reaches generated mode without programmatic scroll assignment")
  ck(await click(b),"Physical seed-selected native mode button reachable")
- ck(m.world!=null and str(m.world.scene_file_path).ends_with("native_generated_geographic_preview.tscn"),"Actual generated native scene")
- if m.world==null:m.queue_free();quit(1);return
+ # The physical click starts the real asynchronous scene request. Wait for
+ # its actual world instance/curtain boundary, never synthesize a second click.
+ var loaded:bool=await m.await_world_instance(90000)
+ var generated_ready:bool=loaded and m.world!=null and not m.is_loading_world() and str(m.world.scene_file_path).ends_with("native_generated_geographic_preview.tscn")
+ ck(generated_ready,"Actual generated native scene after the loading curtain")
+ if not generated_ready:m.queue_free();quit(1);return
  var w:Node=m.world
  ck(await click(w._seed),"Seed line edit reachable")
  await key(KEY_END)

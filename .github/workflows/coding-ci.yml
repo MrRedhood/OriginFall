@@ -159,6 +159,7 @@ jobs:
           python3 -m unittest discover -s antigravity/tests -p 'test_ag_a08_flora_cohort2_manifest.py' 2>&1 | tee "$out/canopy-cohort-source-unit.log"
           python3 -m unittest discover -s world_generation/tools -p 'test_v1_canopy_stage.py' 2>&1 | tee "$out/measured-canopy-stage-unit.log"
           python3 -m unittest discover -s world_generation/tools -p 'test_v1_fixture_checkout.py' 2>&1 | tee "$out/v1-sparse-copy-contract-unit.log"
+          python3 -m unittest discover -s world_generation/tools -p 'test_v1_qa_dependencies.py' 2>&1 | tee "$out/v1-qa-dependency-closure-unit.log"
           python3 -m unittest discover -s antigravity/tests -p 'test_ag_a03*.py' 2>&1 | tee "$out/closed-review-unit.log"
           python3 antigravity/tools/ag_a03_review_queue.py --repo-root "$GITHUB_WORKSPACE" --review-ledger antigravity/integration_proposals/AG-A03-reviewed/review_ledger.json --out "$out/next-unreviewed-plans.json"
 

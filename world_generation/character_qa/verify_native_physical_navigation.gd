@@ -42,8 +42,11 @@ func run()->void:
  ck(await click(main.menu.find_child("PlayButton",true,false)),"Physical Play button reachable")
  ck(main.menu.page==main.menu.Page.PLAY,"Physical Play opens world selection")
  ck(await click(main.menu.find_child("NativeSettlementButton",true,false)),"Physical native settlement button reachable")
- ck(main.world!=null,"Real native world opened")
- if main.world==null:main.queue_free();quit(1);return
+ # Actual asynchronous native load follows the real physical button event.
+ var loaded:bool=await main.await_world_instance(90000)
+ var native_ready:bool=loaded and main.world!=null and not main.is_loading_world() and str(main.world.scene_file_path).ends_with("native_canonical_preview.tscn")
+ ck(native_ready,"Real canonical native world opened after the loading curtain")
+ if not native_ready:main.queue_free();quit(1);return
  var w:Node=main.world
  ck(await click(button(w,"New founders")),"Physical founder start reachable")
  ck(await wait_day(w,0) and int(w.session.last_state.get("humans",-1))==5,"Five real founders start day zero")

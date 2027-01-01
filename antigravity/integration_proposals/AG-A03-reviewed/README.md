@@ -33,3 +33,7 @@ All 121 current keyword hypotheses have a reviewed reference-blocked disposition
 
 ### Explicit re-review: WTR-000023
 The combined developer candidate now has 861 playable and 1,504 reference plans (the distinct new census alias preserves the historical BLD-006851 reference). Original WTR-000023 moved from historical reviewed-blocked to accepted developer-only raw-water custody after exact measured source/placement, paid research provenance, conserved transfer and save evidence. The historical cohort2 evidence remains immutable, and the effective ledger now pins the separate [explicit acceptance evidence](../../../docs/production/ag_a03_timber_reopen_20270101.md). The deterministic queue result is 1,504 refs, 120 raw hypotheses, 3 accepted, 120 blocked/suppressed, zero unreviewed. This queue still does not review the other 1,384 unmatched references. Compact V1 remains unchanged.
+
+### Explicit effective re-review at developer 091debc6
+
+The [current exact re-review](effective_rereview_091debc6.md) preserves all 45 historical blocked reasons and updates only their verified effective dispositions. The independently rerun developer compiler confirms 1,387 playable / 988 reference-only plans, 19,691 checks and zero failures. The current queue reports 73 raw hypotheses, 50 accepted, 73 blocked, 73 suppressions, 0 unreviewed. These are current scoped effects, not claims of full named-feature parity. Earlier sections above remain historical snapshots.

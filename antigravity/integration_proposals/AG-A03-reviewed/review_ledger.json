@@ -1,6 +1,12 @@
 {
   "batches": [
     {
+      "additional_evidence": [
+        {
+          "path": "antigravity/integration_proposals/AG-A03-reviewed/effective_rereview_091debc6.md",
+          "sha256": "9389645fd9d0b182eba8fa2ec0bfc8b7901613c507777b4c4b91918d92955493"
+        }
+      ],
       "batch_id": "AG-A03-B1",
       "evidence_path": "docs/production/ag_batch1_acceptance_20270101.md",
       "evidence_sha256": "70cb62f0a5ec18894ca04fae6df42413070380bd717e1a8ed8b5189f943368a1",
@@ -20,40 +26,40 @@
           "reason": "Exact farmhouse owner: five actual household shelter beds after completed ordinary paid construction; no farm-production claim."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000051",
           "profile_sha256": "5ea9b41c1908f4f250e1a74ddf05a4cb22c8590f4fb6e9e1b2cc585dde9d6d54",
-          "reason": "Fixed early enclosure lacks validated species admission, useful area, capacity/forage and historical save reconciliation in existing husbandry owner."
+          "reason": "Exact paid fixed enclosure admits sheep/goat/pig through existing managed-husbandry owner; species-limited finite capacity, upkeep, reproduction and conditional goods (domestic_pig_manure, goat_manure, goat_milk, sheep_manure, sheep_milk, sheep_wool). No free livestock or extra herd."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000052",
           "profile_sha256": "1c2af79a3389bb8013caf7a0750483f9b03269d7463c94733359b0457b003b8e",
-          "reason": "Fixed early enclosure lacks validated species admission, useful area, capacity/forage and historical save reconciliation in existing husbandry owner."
+          "reason": "Exact paid fixed enclosure admits goat through existing managed-husbandry owner; species-limited finite capacity, upkeep, reproduction and conditional goods (goat_manure, goat_milk). No free livestock or extra herd."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000053",
           "profile_sha256": "24db14363d73392c306dcfaf4d582a4186f39af031a1c4a2dede1f9092340af8",
-          "reason": "Fixed early enclosure lacks validated species admission, useful area, capacity/forage and historical save reconciliation in existing husbandry owner."
+          "reason": "Exact paid fixed enclosure admits sheep through existing managed-husbandry owner; species-limited finite capacity, upkeep, reproduction and conditional goods (sheep_manure, sheep_milk, sheep_wool). No free livestock or extra herd."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000054",
           "profile_sha256": "c3a0239508c7c463a726a69a6effe2a89e8176e15a462eb57438e4566891fa39",
-          "reason": "Fixed early enclosure lacks validated species admission, useful area, capacity/forage and historical save reconciliation in existing husbandry owner."
+          "reason": "Exact paid fixed enclosure admits cattle through existing managed-husbandry owner; species-limited finite capacity, upkeep, reproduction and conditional goods (cattle_manure, cow_milk). No free livestock or extra herd."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000055",
           "profile_sha256": "2e6476c13764453987d649f04c0b9d819239918530115c949daa27d48de91dda",
-          "reason": "Fixed early enclosure lacks validated species admission, useful area, capacity/forage and historical save reconciliation in existing husbandry owner."
+          "reason": "Exact paid fixed enclosure admits pig through existing managed-husbandry owner; species-limited finite capacity, upkeep, reproduction and conditional goods (domestic_pig_manure). No free livestock or extra herd."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000056",
           "profile_sha256": "15d07cb079ab676aacfa3f07cb4e253b7b527ad9f8cdb6bab22ea226948dc9cd",
-          "reason": "Fixed early enclosure lacks validated species admission, useful area, capacity/forage and historical save reconciliation in existing husbandry owner."
+          "reason": "Exact paid fixed enclosure admits chicken/duck/turkey through existing managed-husbandry owner; species-limited finite capacity, upkeep, reproduction and conditional goods (chicken_egg, domestic_chicken_manure, domestic_duck_manure, domestic_turkey_eggs, domestic_turkey_manure, duck_egg). No free livestock or extra herd."
         },
         {
           "disposition": "reviewed_reference_blocked",
@@ -74,46 +80,46 @@
           "reason": "No witnessed ice acquisition or finite temperature-dependent melt/custody."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000551",
           "profile_sha256": "9af9ec452d0bc20f6c18b8593049ee1ed2d16ae6eb21a3dbd07eb8c4b5e6b58f",
-          "reason": "Fixed dedicated breeding shelters lack validated species admission, useful area, capacity/forage and historic save reconciliation; camel/yak compatibility is unverified."
+          "reason": "Exact paid fixed enclosure admits cattle through existing managed-husbandry owner; species-limited finite capacity, upkeep, reproduction and conditional goods (cattle_manure, cow_milk). No free livestock or extra herd."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000552",
           "profile_sha256": "d61a11f09ea9f9d45f48f634c0dc781c1401453de43ccbd94cdd0b1b5b4cbb69",
-          "reason": "Fixed dedicated breeding shelters lack validated species admission, useful area, capacity/forage and historic save reconciliation; camel/yak compatibility is unverified."
+          "reason": "Exact paid fixed enclosure admits sheep through existing managed-husbandry owner; species-limited finite capacity, upkeep, reproduction and conditional goods (sheep_manure, sheep_milk, sheep_wool). No free livestock or extra herd."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000553",
           "profile_sha256": "8270cbb853ffb364bbe86037285735dced8564d58363466adedb41a4936c0635",
-          "reason": "Fixed dedicated breeding shelters lack validated species admission, useful area, capacity/forage and historic save reconciliation; camel/yak compatibility is unverified."
+          "reason": "Exact paid fixed enclosure admits goat through existing managed-husbandry owner; species-limited finite capacity, upkeep, reproduction and conditional goods (goat_manure, goat_milk). No free livestock or extra herd."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000554",
           "profile_sha256": "2e389a02809b60c296b8948f8842e15294bb9096b3db34107705bdb121ed6772",
-          "reason": "Fixed dedicated breeding shelters lack validated species admission, useful area, capacity/forage and historic save reconciliation; camel/yak compatibility is unverified."
+          "reason": "Exact paid fixed enclosure admits pig through existing managed-husbandry owner; species-limited finite capacity, upkeep, reproduction and conditional goods (domestic_pig_manure). No free livestock or extra herd."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000555",
           "profile_sha256": "4a237ab7b7e14faa470cb52f20cbf50c8a19f518e41bf288b6be2fe43ecad8dd",
-          "reason": "Fixed dedicated breeding shelters lack validated species admission, useful area, capacity/forage and historic save reconciliation; camel/yak compatibility is unverified."
+          "reason": "Exact paid fixed enclosure admits chicken through existing managed-husbandry owner; species-limited finite capacity, upkeep, reproduction and conditional goods (chicken_egg, domestic_chicken_manure). No free livestock or extra herd."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000556",
           "profile_sha256": "44c84da06fd050e8dbbe991017e63dc033f5b55f3e4f05eb37b1ca9a85e17ec3",
-          "reason": "Fixed dedicated breeding shelters lack validated species admission, useful area, capacity/forage and historic save reconciliation; camel/yak compatibility is unverified."
+          "reason": "Exact paid fixed enclosure admits duck through existing managed-husbandry owner; species-limited finite capacity, upkeep, reproduction and conditional goods (domestic_duck_manure, duck_egg). No free livestock or extra herd."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000557",
           "profile_sha256": "5f6444e8a8257beb9e86ec75427085260a7d7b989f796054f90ef1e34716f360",
-          "reason": "Fixed dedicated breeding shelters lack validated species admission, useful area, capacity/forage and historic save reconciliation; camel/yak compatibility is unverified."
+          "reason": "Exact paid fixed enclosure admits horse through existing managed-husbandry owner; species-limited finite capacity, upkeep, reproduction and conditional goods (horse_manure). No free livestock or extra herd."
         },
         {
           "disposition": "reviewed_reference_blocked",
@@ -128,10 +134,10 @@
           "reason": "Fixed dedicated breeding shelters lack validated species admission, useful area, capacity/forage and historic save reconciliation; camel/yak compatibility is unverified."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000560",
           "profile_sha256": "7dfa7eb084f4aae6dbec950f5ac55b689ad5f7868849c3d56aa5cf167e281524",
-          "reason": "Fixed dedicated breeding shelters lack validated species admission, useful area, capacity/forage and historic save reconciliation; camel/yak compatibility is unverified."
+          "reason": "Exact paid fixed enclosure admits water buffalo through existing managed-husbandry owner; species-limited finite capacity, upkeep, reproduction and conditional goods (water_buffalo_manure, water_buffalo_milk). No free livestock or extra herd."
         },
         {
           "disposition": "reviewed_reference_blocked",
@@ -270,6 +276,10 @@
         {
           "path": "docs/production/subject_school_aliases_20270101.md",
           "sha256": "c9999b2d6c1514e1745db86c48835120aaaf6734f9b7ef3f6c3fcd2860c3f5d6"
+        },
+        {
+          "path": "antigravity/integration_proposals/AG-A03-reviewed/effective_rereview_091debc6.md",
+          "sha256": "9389645fd9d0b182eba8fa2ec0bfc8b7901613c507777b4c4b91918d92955493"
         }
       ],
       "batch_id": "AG-A03-B2",
@@ -297,16 +307,16 @@
           "reason": "Orbital freight has no actual launch, space route or cargo transfer owner. Next: Actual launch/orbit route and finite carrier cargo authority."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000856",
           "profile_sha256": "14a6f343e32455da1b3bacadf057f1a5929910ccbab0d3b30325d8d12a115f44",
-          "reason": "Teaching shelter needs exact grade/attendance/mentor and measured geometry; active CityPracticalSchool IDs 853–855,873–875,883–885 support only agronomy/carpentry/masonry. Not housing. Next: Actual exact subject education/mentor authority, original measured footprint and research."
+          "reason": "Exact paid ordinary starter-level education (metallurgy-themed) with historical craftsman mentor requirement and education_school research. No specialty credential, industrial output or computing execution."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000857",
           "profile_sha256": "3296a37c13e52bdcd90f49bfc47aeda4f70c0b98c3daf6e82a02a12bdb7304d0",
-          "reason": "Teaching shelter needs exact grade/attendance/mentor and measured geometry; active CityPracticalSchool IDs 853–855,873–875,883–885 support only agronomy/carpentry/masonry. Not housing. Next: Actual exact subject education/mentor authority, original measured footprint and research."
+          "reason": "Exact paid ordinary starter-level education (navigation-themed) with historical hauler/merchant mentor requirement and education_school research. No specialty credential, industrial output or computing execution."
         },
         {
           "disposition": "accepted_playable",
@@ -321,124 +331,124 @@
           "reason": "Actual paid engineering-themed starter-grade school, ordinary 8 seats and named mentor with prior real builder work; exact historical shell footprint/era/materials, education entitlement and historical inert-shell restore preserved. No specialist credential, medical treatment or free resource output."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000860",
           "profile_sha256": "b3a7c1ecbc85c01d9f28dd8473c13027540da45b54692d6edc23e6b3254569d6",
-          "reason": "Teaching shelter needs exact grade/attendance/mentor and measured geometry; active CityPracticalSchool IDs 853–855,873–875,883–885 support only agronomy/carpentry/masonry. Not housing. Next: Actual exact subject education/mentor authority, original measured footprint and research."
+          "reason": "Exact paid ordinary starter-level education (computing-themed) with historical teacher mentor requirement and education_advanced_research research. No specialty credential, industrial output or computing execution."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000891",
           "profile_sha256": "ab95e2402f22c86b532adefada9129db06999402cd1ecac3094242dbdccc7b0a",
-          "reason": "Separate exact civic review: authored ground envelope [24.0, 20.0] m versus historical reservation [16, 13] m; authored_geometry_exceeds_historical_reservation, no_field_specific_archive_preservation_or_staff_records_owner. No promotion."
+          "reason": "Exact paid subject-themed research support; strongest eligible staffed facility contributes up to 3% to existing education clocks; no duplicate point clock, additive stacking, specialty preservation or experimental output."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000892",
           "profile_sha256": "ef7452cf5687c76cf107a4d010245f7c781ca1747ccc26db8d8bdb7370febcf2",
-          "reason": "Separate exact civic review: authored ground envelope [25.0, 21.0] m versus historical reservation [16, 13] m; authored_geometry_exceeds_historical_reservation, no_field_specific_archive_preservation_or_staff_records_owner. No promotion."
+          "reason": "Exact paid subject-themed research support; strongest eligible staffed facility contributes up to 3% to existing education clocks; no duplicate point clock, additive stacking, specialty preservation or experimental output."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000893",
           "profile_sha256": "d35236a462ba494d4697d311475bc0c68e603ddbd501af0231658ac8747ffaef",
-          "reason": "Separate exact civic review: authored ground envelope [27.0, 22.0] m versus historical reservation [16, 13] m; authored_geometry_exceeds_historical_reservation, no_field_specific_archive_preservation_or_staff_records_owner. No promotion."
+          "reason": "Exact paid subject-themed research support; strongest eligible staffed facility contributes up to 3% to existing education clocks; no duplicate point clock, additive stacking, specialty preservation or experimental output."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000894",
           "profile_sha256": "4519fe63ee1dac72b7f7a129dfac3517a447fc6702abab49e3c9a28b1d33ad7b",
-          "reason": "Separate exact civic review: authored ground envelope [27.0, 22.0] m versus historical reservation [16, 13] m; authored_geometry_exceeds_historical_reservation, no_field_specific_archive_preservation_or_staff_records_owner. No promotion."
+          "reason": "Exact paid subject-themed research support; strongest eligible staffed facility contributes up to 3% to existing education clocks; no duplicate point clock, additive stacking, specialty preservation or experimental output."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000895",
           "profile_sha256": "be7690871ee437939d0959e32f48fc09d915a366c6b66cf583dc7fed7fb68026",
-          "reason": "Separate exact civic review: authored ground envelope [29.0, 23.0] m versus historical reservation [16, 13] m; authored_geometry_exceeds_historical_reservation, no_field_specific_archive_preservation_or_staff_records_owner. No promotion."
+          "reason": "Exact paid subject-themed research support; strongest eligible staffed facility contributes up to 3% to existing education clocks; no duplicate point clock, additive stacking, specialty preservation or experimental output."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000896",
           "profile_sha256": "9aa4a716a76860b7e8b8fd73d418c61b7cf50e77af48956774329f2175e36890",
-          "reason": "Separate exact civic review: authored ground envelope [30.0, 24.0] m versus historical reservation [16, 13] m; authored_geometry_exceeds_historical_reservation, no_field_specific_archive_preservation_or_staff_records_owner. No promotion."
+          "reason": "Exact paid subject-themed research support; strongest eligible staffed facility contributes up to 10% to existing education clocks; no duplicate point clock, additive stacking, specialty preservation or experimental output."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000897",
           "profile_sha256": "e666c37a98372b959da885730b87a246254205683ee15565903a58f7ebea6900",
-          "reason": "Separate exact civic review: authored ground envelope [31.0, 24.0] m versus historical reservation [16, 13] m; authored_geometry_exceeds_historical_reservation, no_field_specific_archive_preservation_or_staff_records_owner. No promotion."
+          "reason": "Exact paid subject-themed research support; strongest eligible staffed facility contributes up to 10% to existing education clocks; no duplicate point clock, additive stacking, specialty preservation or experimental output."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000898",
           "profile_sha256": "08404963ed992df23f045c71568e13db8725e8d947aec8d0425222d616cd4d2f",
-          "reason": "Separate exact civic review: authored ground envelope [31.0, 24.0] m versus historical reservation [16, 13] m; authored_geometry_exceeds_historical_reservation, no_field_specific_archive_preservation_or_staff_records_owner. No promotion."
+          "reason": "Exact paid subject-themed research support; strongest eligible staffed facility contributes up to 10% to existing education clocks; no duplicate point clock, additive stacking, specialty preservation or experimental output."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000899",
           "profile_sha256": "3c22d85b632ca4b057910dc65ee7996b36f8a5293dfbb4352f8ad08678a358e8",
-          "reason": "Separate exact civic review: authored ground envelope [33.0, 25.0] m versus historical reservation [16, 13] m; authored_geometry_exceeds_historical_reservation, no_field_specific_archive_preservation_or_staff_records_owner. No promotion."
+          "reason": "Exact paid subject-themed research support; strongest eligible staffed facility contributes up to 10% to existing education clocks; no duplicate point clock, additive stacking, specialty preservation or experimental output."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000900",
           "profile_sha256": "af5bbe7a3b76517ee174122bc0ad57a38e5a98f3274f6caad83e7ba8e67d2fd1",
-          "reason": "Separate exact civic review: authored ground envelope [33.0, 25.0] m versus historical reservation [16, 13] m; authored_geometry_exceeds_historical_reservation, no_field_specific_archive_preservation_or_staff_records_owner. No promotion."
+          "reason": "Exact paid subject-themed research support; strongest eligible staffed facility contributes up to 20% to existing education clocks; no duplicate point clock, additive stacking, specialty preservation or experimental output."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-001441",
           "profile_sha256": "666f79c28ea59faa40499bf96cfa3147fdbb9469e4d5821b57d07e642577d15f",
-          "reason": "River trading house is specialized trade route, not dwellings. Current dry regional transfer/finite merchant is not navigable river trade. Next: Paid actual river cargo/trade route and dry-bank/terrain access."
+          "reason": "Exact paid river-bank trading house, dry walkable approach to real river within 96m, eligible shared finite merchant and researched OriginCoin. No boat, navigable route, river cargo, automatic trade or extra merchant stock."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-001442",
           "profile_sha256": "a30af92889158da81235a1223fa014be2147bdd477a0d6932f9707d3f46f9458",
-          "reason": "River trading house is specialized trade route, not dwellings. Current dry regional transfer/finite merchant is not navigable river trade. Next: Paid actual river cargo/trade route and dry-bank/terrain access."
+          "reason": "Exact paid river-bank trading house, dry walkable approach to real river within 96m, eligible shared finite merchant and researched OriginCoin. No boat, navigable route, river cargo, automatic trade or extra merchant stock."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-001443",
           "profile_sha256": "918472ea27aa34cf09fca390efd40a6456b00788dbf2f07777990d5122c303a9",
-          "reason": "River trading house is specialized trade route, not dwellings. Current dry regional transfer/finite merchant is not navigable river trade. Next: Paid actual river cargo/trade route and dry-bank/terrain access."
+          "reason": "Exact paid river-bank trading house, dry walkable approach to real river within 96m, eligible shared finite merchant and researched OriginCoin. No boat, navigable route, river cargo, automatic trade or extra merchant stock."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-001444",
           "profile_sha256": "526256320ceb5ee95ba74eb85f9bc9ed3d4cafae40e408ae33777602bacc4bc8",
-          "reason": "River trading house is specialized trade route, not dwellings. Current dry regional transfer/finite merchant is not navigable river trade. Next: Paid actual river cargo/trade route and dry-bank/terrain access."
+          "reason": "Exact paid river-bank trading house, dry walkable approach to real river within 96m, eligible shared finite merchant and researched OriginCoin. No boat, navigable route, river cargo, automatic trade or extra merchant stock."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-001445",
           "profile_sha256": "b8ebd19a340d4eef31d2243e4fcf73f4e90c88e9694cb451178c1e2c8efe1350",
-          "reason": "River trading house is specialized trade route, not dwellings. Current dry regional transfer/finite merchant is not navigable river trade. Next: Paid actual river cargo/trade route and dry-bank/terrain access."
+          "reason": "Exact paid river-bank trading house, dry walkable approach to real river within 96m, eligible shared finite merchant and researched OriginCoin. No boat, navigable route, river cargo, automatic trade or extra merchant stock."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-001446",
           "profile_sha256": "9b1d3f909bae68fff3dc25878f955683fdc6ad75ff161ee1678385ddb869fd86",
-          "reason": "River trading house is specialized trade route, not dwellings. Current dry regional transfer/finite merchant is not navigable river trade. Next: Paid actual river cargo/trade route and dry-bank/terrain access."
+          "reason": "Exact paid river-bank trading house, dry walkable approach to real river within 96m, eligible shared finite merchant and researched OriginCoin. No boat, navigable route, river cargo, automatic trade or extra merchant stock."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-001447",
           "profile_sha256": "f6a176342f1741dbd8820cd2161417a7c10ada838a2d422696f2384d942dcc0f",
-          "reason": "River trading house is specialized trade route, not dwellings. Current dry regional transfer/finite merchant is not navigable river trade. Next: Paid actual river cargo/trade route and dry-bank/terrain access."
+          "reason": "Exact paid river-bank trading house, dry walkable approach to real river within 96m, eligible shared finite merchant and researched OriginCoin. No boat, navigable route, river cargo, automatic trade or extra merchant stock."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-001448",
           "profile_sha256": "9a11cc9c8fd6bb8432cc1a88480f0ba2bbb0932a22c7811664fd79362a18d4bc",
-          "reason": "River trading house is specialized trade route, not dwellings. Current dry regional transfer/finite merchant is not navigable river trade. Next: Paid actual river cargo/trade route and dry-bank/terrain access."
+          "reason": "Exact paid river-bank trading house, dry walkable approach to real river within 96m, eligible shared finite merchant and researched OriginCoin. No boat, navigable route, river cargo, automatic trade or extra merchant stock."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-001450",
           "profile_sha256": "7fc43e19ddf9ced9e4081305a0bf2458f92ee78ee54ca71db796fe9f2e948aaa",
-          "reason": "River trading house is specialized trade route, not dwellings. Current dry regional transfer/finite merchant is not navigable river trade. Next: Paid actual river cargo/trade route and dry-bank/terrain access."
+          "reason": "Exact paid river-bank trading house, dry walkable approach to real river within 96m, eligible shared finite merchant and researched OriginCoin. No boat, navigable route, river cargo, automatic trade or extra merchant stock."
         },
         {
           "disposition": "reviewed_reference_blocked",
@@ -519,10 +529,10 @@
           "reason": "No exact salt or sea_salt stock ID and no saltern/evaporation owner; no basalt alias. Original authored R0 width/depth exceeds reserved compact 5×4; no authored-scale placement. Next: Define canonical sea salt and prove actual conserved source/production. Preserve historical compact proxy; require explicit footprint migration before authored-scale placement."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-001828",
           "profile_sha256": "67b65dc1f08d556c2feade2f68c287ce70f745360dcf50875859c2c19efe1e94",
-          "reason": "No coastal driftwood identity; river_driftwood unwitnessed. Ordinary branch/log stock is not exact driftwood. Original authored R0 width/depth exceeds reserved compact 5×4; no authored-scale placement. Next: Finite source-specific driftwood collection, then custody. Preserve historical compact proxy; require explicit footprint migration before authored-scale placement."
+          "reason": "Paid marine-margin driftwood depot with exact collected coastal driftwood stock, finite custody and named local cargo transfer. No free driftwood, unrelated stock, or claimed authored full-scale geometry."
         },
         {
           "disposition": "reviewed_reference_blocked",
@@ -531,10 +541,10 @@
           "reason": "No witnessed exact marine shell stock; unrelated calcium substitute is not valid. Original authored R0 width/depth exceeds reserved compact 5×4; no authored-scale placement. Next: Finite identified marine shell source and collection owner. Preserve historical compact proxy; require explicit footprint migration before authored-scale placement."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-005826",
           "profile_sha256": "9a7b8d7d1bdf510b263da18c5b8b23dfedd166f028b3ef08311bda4ffd4c52ea",
-          "reason": "Dye-house processing worksite, not residence. Generic historical shell lacks exact dyeing station/recipe authority. Next: Actual paid dyeing process, suitable material/era gate, no household mapping."
+          "reason": "Paid timed natural dyeing of owned cotton by named worker via domestic_bark_dye_cotton. No automated industry or unrelated textile processes."
         },
         {
           "disposition": "reviewed_reference_blocked",
@@ -543,10 +553,10 @@
           "reason": "Animal-powered grain mill shelter is processing, not residence; no traction owner. Next: Exact crop processing and animal traction/work assignments."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-005966",
           "profile_sha256": "84d71d7ffba343a5b55048985ade99952ef2c8155252c05e12900728825f9c18",
-          "reason": "Cheese unwitnessed; aging/time/temperature processing not equivalent to generic dry stock storage. Next: Actual cheese production source and finite aging owner."
+          "reason": "Paid timed maturation of actual cheese and salt via foodlane6_mature_cheese (minimum 720 workshop hours), named labor. No refrigeration, free food or general preservation-duration bonus."
         },
         {
           "disposition": "reviewed_reference_blocked",
@@ -627,10 +637,10 @@
           "reason": "Grain stocks witnessed and original model fits, but authored profile says Modern; actual historical paid definition is Neolithic/family_1_food with logs/thatch/clay and no original gallery cell. Silent primitive-era promotion is invalid. Next: Explicit save-safe Modern canonical era/gate/site bill correction, original model/card proof; exact finite grain-only owned custody. No freight/rail claim until actual route owner."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "PBL-000025",
           "profile_sha256": "f3637cae36497e56f1b7feaa5700447b7dc6101349fa529594ddb37445f94970",
-          "reason": "Cheese/yogurt house is dairy production, not residence. Actual milk stocks do not establish dairy process. Next: Exact executable dairy/culture recipe and paid station."
+          "reason": "Paid named manual cheese production via cheese_cow_milk, cheese_sheep_milk and cheese_goat_milk, from owned milk. The exact plan does not supply yogurt, milking, refrigeration or separate ripening custody."
         },
         {
           "disposition": "reviewed_reference_blocked",
@@ -639,10 +649,10 @@
           "reason": "No cold chain or controlled-temperature preservation; ordinary stock custody cannot claim refrigeration. Next: Actual paid cold-chain utility, finite temperature/spoilage owner."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "PBL-000038",
           "profile_sha256": "a012ff3a19241f7314a50e34aa7475a7e94653fba5576924be724c2005cb3c57",
-          "reason": "Virgin wool/linen/cotton cloth is not recyclable waste. No actual sorted textile/leather scrap input or recovery/loss owner. Next: Exact waste material stream and finite recovery recipe."
+          "reason": "Paid finite recovery of textile patches from owned cotton tunics or woven linen loincloths, then reclaimed foot-wrap crafting. Exact three recipes; no leather recycling, free virgin fibers or equipment effects."
         },
         {
           "disposition": "reviewed_reference_blocked",
@@ -687,16 +697,16 @@
           "reason": "Warehouse robot charging has no automation robot, tasks, battery or power receipt. Next: Actual warehouse robot and charging owner."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "PBL-000092",
           "profile_sha256": "c0b7c9eb3a40cefe9ab14fbc05ce04ae756a2aa1adf512528d3307f9a4a12846",
-          "reason": "Turkey range shelter is livestock, not citizens. Fixed shelter lacks species admission and plot authority. Next: Extend exact managed livestock admission with fixed shelter/site/forage and old-save tests."
+          "reason": "Exact paid fixed enclosure admits turkey through existing managed-husbandry owner; species-limited finite capacity, upkeep, reproduction and conditional goods (domestic_turkey_eggs, domestic_turkey_manure). No free livestock or extra herd."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "PBL-000095",
           "profile_sha256": "83150df60d6b6293947d60c7ea5ceaec8b0e6d8a4fdf06b036b32f5d4f3ca750",
-          "reason": "Guinea fowl roost is livestock, not citizen housing. Fixed poultry enclosure owner absent. Next: Exact admitted species, finite fixed pen/food/health owner."
+          "reason": "Exact paid fixed enclosure admits guinea fowl through existing managed-husbandry owner; species-limited finite capacity, upkeep, reproduction and conditional goods (guinea_fowl_eggs, guinea_fowl_manure). No free livestock or extra herd."
         },
         {
           "disposition": "reviewed_reference_blocked",
@@ -711,10 +721,10 @@
           "reason": "Greenhouse is cultivation, not human residence. Existing specific farm plot owner lacks greenhouse climate owner. Next: Actual climate-controlled paid crop/seed and plot authority."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "PBL-000137",
           "profile_sha256": "00f6d7659e8845f2440f55c0f5b52a46845361d83a5a05df476a4257f5c5f8e9",
-          "reason": "Glass furnace/annealing house is a processor, not home. Glass pane witness does not grant this exact heat station. Next: Exact paid furnace and heat cycle/workstation recipe binding."
+          "reason": "Paid manual heat-accounted small glass pane recipe civilian_kiln_small_glass_pane, with actual charcoal and materials; no independent annealing line, float-glass or free heat."
         },
         {
           "disposition": "reviewed_reference_blocked",
@@ -723,10 +733,10 @@
           "reason": "Actual food and rainwater are witnessed; emergency essentials distribution requires incident trigger and allocation, plus raw vs potable separation. Generic dry stock does not perform this service. Next: Explicit finite emergency reserve, owned stock/release and disaster allocation; raw-water transfer separate."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "PBL-000160",
           "profile_sha256": "fbb044b9dc76c94767c9a2e2ad427662c0b44a7ddd679005415400d62a17da39",
-          "reason": "Emergency shelter is temporary incident shelter and earthquake protection, not ordinary permanent bed allocation. Next: Actual crisis activation/occupancy and protection rule, maintained site."
+          "reason": "Temporary paid weather refuge only: up to 20 idle unhoused residents per completed site within 160m of camp on dangerous hot/cold days. No earthquake resistance simulation, permanent beds, vehicle or fire response."
         },
         {
           "disposition": "reviewed_reference_blocked",
