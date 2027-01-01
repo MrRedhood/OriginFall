@@ -83,6 +83,7 @@ func _refresh()->void:
 	_selected=_choices.get_item_metadata(chosen)
 	_choices.disabled=not trip.is_empty()
 	_description.text="FIRES  ·  Day %d  ·  %d sites  ·  One watch team"%[_day,queue.size()]
+	if queue[0].deferred>0:_description.text+=" · %d deferred"%queue[0].deferred
 	_observe.text="Observe" if trip.is_empty() else "Stand down"
 	_send.text="Send watch"
 	_send.disabled=false

@@ -20,3 +20,9 @@ The case report reads the existing incident history, building repair log, stock 
 The two actions submit ordinary repair and placement commands. Reviews are checked again before execution. Placement requires an existing, researched portable shelter, a clear site inside the housing radius and sufficient available supplies. The construction owner takes payment by stage. Nothing is reserved by viewing this panel. The shelter's beds join the existing settlement allocation after construction. No new housing priority, cash, salvage rule or automatic resident move is introduced.
 
 The controlled dispatch fixture follows two residents through a day-six closure, four-bed shelter, zero-worker delay, day-eleven repair and expansion to 32 beds. The extra three eight-bed buildings use normal placement with explicitly credited test materials. Day fifteen confirms the two residents' interim registrations and capacity. The journal roundtrip covers accepted decisions. Full incident history still requires trusted host replay before this panel can resume after a session load.
+
+## Survey and save boundaries
+
+One day covers at most 32 eligible sites inside 180 m. If the nearest query overflows, the controller filters the bounded construction records for eligible sites. Existing fires with remaining fuel get the first slots. Other sites rotate in stable ID order. The count deferred appears during fire review and in damage journal entries. Deferred sites are not assessed retroactively. A day with all 32 slots occupied by ongoing fires can defer all new locations.
+
+When a route becomes unusable after arrival, confirming service clears the invalid trip without spending water. A valid arrival that lacks water remains available to retry. Pending and final trip evidence store integer elapsed time. A walking fraction is presentation data and is recomputed on resume. The controller checks both direct and JSON-decoded evidence against independently reconstructed state.

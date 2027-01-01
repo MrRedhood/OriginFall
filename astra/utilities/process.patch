@@ -115,8 +115,8 @@
 +	bad.production.inventory.dry_firewood+=1
 +	if not need(s.load_snapshot(bad).is_empty() and checkpoint()==saved,"Compensated fuel forgery refused atomically"):quit(1);return
 +	if not need(not s.load_snapshot(saved).is_empty() and s.production.aromatic_space(id).sealed==12,"Complete session reload"):quit(1);return
-+	print("ASTRA_PROCESS_QA checks=",checks," failures=0")
-+	quit(0)
++	print("ASTRA_PROCESS_QA checks=",checks," failures=",failures)
++	quit(int(failures>0))
 --- a/world_generation/production_engine.gd
 +++ b/world_generation/production_engine.gd
 @@ -5,6 +5,7 @@
@@ -414,3 +414,62 @@
  	for id in ["material_precision_prefab","material_modular_fabrication","agriculture_seed_selection","agriculture_seed_precision"]:
  		var method:Dictionary=research[id]
  		ck(method.status=="playable" and method.playable_buildings==0 and method.reference_buildings==0 and method.playable_recipes==0 and method.reference_recipes==0 and session.research.nodes[id].grants.is_empty() and id in Classifier.DIRECT_METHODS,"Direct paid research method only, not fabricated building or recipe unlock "+id)
+--- a/world_generation/game/scripts/production_quota.gd
++++ b/world_generation/game/scripts/production_quota.gd
+@@ -1,4 +1,5 @@
+ extends RefCounted
++const Aromatic=preload("res://game/scripts/city_aromatic_process.gd")
+ ## A bounded manual-workshop policy, not a second producer or stock owner.
+ ## One batch at an actual station per settled day; the existing owner alone
+ ## quotes inputs, reserves, works, consumes and commits output.
+@@ -28,7 +29,7 @@
+ 	var recipe:Dictionary=_stock.recipe(r.recipe)
+ 	if b.is_empty() or recipe.is_empty() or Industry.station(str(b.definition_id))!=recipe.workstation or not Industry.supports_recipe(str(b.definition_id),str(r.recipe)) or not recipe.outputs.has(r.output) or recipe.tech not in _techs or not _stock.catalog.era_allows(_era,recipe.era):return false
+ 	if r.size()==9:
+-		if not r.get("retain_input") is String or not recipe.inputs.has(r.retain_input) or not _whole(r.get("retain_units"),1,Production.MAX_STOCK):return false
++		if not r.get("retain_input") is String or not Aromatic.ingredients(recipe).has(r.retain_input) or not _whole(r.get("retain_units"),1,Production.MAX_STOCK):return false
+ 	elif r.has("retain_input") or r.has("retain_units"):return false
+ 	return _whole(r.get("target"),1,Production.MAX_STOCK) and _whole(r.get("workers"),1,mini(int(recipe.max_workers),_construction.crew_capacity())) and _whole(r.get("created_day"),0,_construction.current_day())
+ func _reply(ok:bool,reason:String)->Dictionary:return {"ok":ok,"reason":reason}
+@@ -80,20 +81,22 @@
+ 	var owned:int=_stock.available(r.output)
+ 	var incoming:=_projection(r.output)
+ 	var result:Dictionary={"station":r.station,"recipe":r.recipe,"output":r.output,"name":str(recipe.get("name",r.recipe)),"resource":str(_stock.resource(r.output).get("name",r.output)),"target":r.target,"owned":owned,"incoming":incoming,"enabled":r.enabled,"workers":r.workers,"ready":false,"reason":""}
++	var bill:=Aromatic.ingredients(recipe)
++	if Aromatic.match_recipe(recipe):result["batch_inputs"]=bill
+ 	if r.has("retain_input"):
+ 		var resource:String=r.retain_input
+ 		var input_owned:int=_stock.available(resource)
+ 		result["retain_input"]=resource
+ 		result["retain_units"]=int(r.retain_units)
+ 		result["input_available"]=input_owned
+-		result["input_after_batch"]=input_owned-int(recipe.inputs[resource])
++		result["input_after_batch"]=input_owned-int(bill[resource])
+ 	if not r.enabled:result.reason="Paused; existing jobs may finish"
+ 	elif owned>=r.target:result.reason="Target reached"
+ 	elif owned+incoming>=r.target:result.reason="Awaiting existing production; not owned yet"
+ 	elif not _construction.is_operational(r.station):result.reason="Station unavailable or needs repair"
+ 	elif not _stock.has_new_job_capacity():result.reason="Production job or receipt limit reached"
+ 	elif r.has("retain_input") and int(result.input_after_batch)<int(r.retain_units):
+-		result.reason="Input reserve: keep %d %s; %d available, %d requested per batch"%[int(r.retain_units),str(_stock.resource(r.retain_input).get("name",r.retain_input)),int(result.input_available),int(recipe.inputs[r.retain_input])]
++		result.reason="Input reserve: keep %d %s; %d available, %d requested per batch"%[int(r.retain_units),str(_stock.resource(r.retain_input).get("name",r.retain_input)),int(result.input_available),int(bill[r.retain_input])]
+ 	else:
+ 		for id in recipe.outputs:
+ 			if _stock.available(id)>Production.MAX_STOCK-int(recipe.outputs[id]):
+--- a/world_generation/game/scripts/production_quota_panel.gd
++++ b/world_generation/game/scripts/production_quota_panel.gd
+@@ -1,4 +1,5 @@
+ extends VBoxContainer
++const Aromatic=preload("res://game/scripts/city_aromatic_process.gd")
+ ## Presentation-only edit of a manually selected station/recipe/stock target.
+ const UITheme=preload("res://game/ui/workbench_theme.gd")
+ var output:OptionButton
+@@ -52,7 +53,7 @@
+ 			output.add_item(str(stock.resource(id).get("name",id)));output.set_item_metadata(output.item_count-1,id)
+ 			if _rule.get("output")==id:output.select(output.item_count-1)
+ 		retain_input.clear();retain_input.add_item("No input reserve");retain_input.set_item_metadata(0,"");retain_input.select(0)
+-		var inputs:Array=recipe.get("inputs",{}).keys();inputs.sort()
++		var inputs:Array=Aromatic.ingredients(recipe).keys() if recipe.has("inputs") else [];inputs.sort()
+ 		for id in inputs:
+ 			retain_input.add_item("Keep "+str(stock.resource(id).get("name",id)))
+ 			retain_input.set_item_metadata(retain_input.item_count-1,id)

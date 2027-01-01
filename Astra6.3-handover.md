@@ -236,3 +236,27 @@
 
 ### 2027-01-01 19:07 IST — Astra cloud — AS-D01/P09/Q07 pre-review regression checkpoint
 - Godot 4.8.stable.official.6b1d9928d --headless -s game/astra/verify_dispatch.gd 137/137 and verify_incidents.gd 148/148 after changes. Strict flags, native/JSON comparison, invalid arrival cancellation and overflow filtering verified. On overflow, prior active fires get priority and remaining eligible buildings rotate in the 32-site budget. Next verify occupied overflow and panel feedback.
+
+### 2027-01-01 19:08 IST — Astra cloud — AS-D01/D04/Q06 overflow review
+- 84d76d9 confirmed on main. Extend verify_dispatch to build the entire 35-plan fixture with actual finite stock and named construction, verify bounded rotation across real workdays, and expose the deferred count to the watch panel and journal.
+
+### 2027-01-01 19:09 IST — Astra cloud — AS-D01/Q06 dense-day evidence and replay
+- verify_dispatch 151/151. Real paid district of 42 eligible buildings. Reviewed 32 sites on first day, reported 10 deferred in panel and journal, retained active fire and covered all 42 over two days. Check fractional travel and JSON replay of interrupted trips before final regression.
+
+### 2027-01-01 19:09 IST — Astra cloud — AS-Q07 stand-down save cleanup
+- Regression 154/155. JSON replay passed on this route, but the finalized stand-down receipt contained the display-only walking fraction, unlike the validated pending snapshot. Reuse integer journey evidence for both and retain tests for fractional time, extra fields and JSON replay.
+
+### 2027-01-01 19:10 IST — Astra cloud — AS-U09/T03/T04/Q08 — quota and order mismatch
+- Audit of combined proposals shows material demand and repeat-job reserves read only the original plant inputs, omitting sealed workshop water, clay pot and firewood. Claim astra/utilities/process.patch, astra/trade/orders.patch and astra/verification for a cross-owner regression. Keep ordinary recipe behavior and official registry unchanged.
+
+### 2027-01-01 19:11 IST — Astra cloud — AS-T03/T04/U09 — failing forecast reproduced
+- New verify_order_inputs trial failed 2 assertions. Plan showed only herb feed, and the engine rejected a fuel reserve. Parent fixture also printed a hard-coded zero failures on child failure. Correct the quota, order, reserve selector and fixture exit status, then rerun the affected suites.
+
+### 2027-01-01 19:11 IST — Astra cloud — AS-U09/T04 cross-owner correction verified
+- verify_order_inputs now reports 47 checks at the quota stage and 104 checks at process completion, zero failures. Existing reserve 96/96. Every staged source matched a clean git apply --whitespace=error. Extend tests to exercise the actual reserve picker and a serialized quota restore, including a forged non-input.
+
+### 2027-01-01 19:13 IST — Astra cloud — AS-T03/T04/U09/Q08 review checks
+- Final quota/forecast changes on the matched, staged Godot owner tree passed verify_order_inputs 107/107 overall including the 50-check milestone, selection, guarded rule roundtrip and invalid-input rejection. Standalone process 98/98, quota 190/190, quota reserve 96/96, exchange 438/438, caravan 81/81. Android diagnostics parser 5/5 via PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s astra/verification -v. Both portable suites and the new cross-owner suite are now in combined.sh.
+
+### 2027-01-01 19:13 IST — Astra cloud — AS-Q08 pre-review handoff
+- ASTRA_JOBS=4 bash astra/verification/combined.sh completed with exit 0, all 24 unique Godot suites passed including incident 148, dispatch 155, pre-currency barter 483 and compiler 17,445 twice. Both expected fixture digests matched in the disposable project. The parallel full run started before the quota follow-up. The changed production, trade and cross-owner suites were separately verified as recorded above. The expanded 25-suite command was syntax checked, not rerun as one job. Changes remain Astra proposals. No shared game owner, acceptance checkbox, APK or CI changes.

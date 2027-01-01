@@ -172,7 +172,7 @@ func fire_queue(day:int)->Array:
 		var closes:bool=hit.opening>=_owner.MIN_OPERATIONAL_CONDITION and hit.opening-hit.damage<_owner.MIN_OPERATIONAL_CONDITION
 		var status:="waiting"
 		if _trip.get("target")==id:status="arrived" if _elapsed==_trip.eta else "en_route"
-		rows.append({"id":id,"at_risk":int(counts.get(id,0)) if closes else 0,"closing":closes,"damage":hit.damage,"status":status})
+		rows.append({"id":id,"deferred":report.deferred,"at_risk":int(counts.get(id,0)) if closes else 0,"closing":closes,"damage":hit.damage,"status":status})
 	rows.sort_custom(func(a,b):
 		if a.at_risk!=b.at_risk:return a.at_risk>b.at_risk
 		if a.closing!=b.closing:return a.closing
@@ -292,7 +292,7 @@ func settle(day:int,choice:String,target:String="",safety=null,careers=null)->Di
 	var date:=Calendar.date(day)
 	var record:={"day":day,"month":date.month,"year":date.year,"choice":choice,"target":target,"worker":responder,"receipt":receipt,"sites":report.sites,"displaced":displaced,"bed_plan":relocation}
 	if not _trip.is_empty():
-		record["dispatch"]=travel()
+		record["dispatch"]=_checkpoint(_trip,_elapsed).journey
 		record.dispatch["outcome"]="served" if choice=="bucket_watch" else "stood_down"
 		_trip={}
 		_elapsed=0
@@ -304,7 +304,8 @@ func settle(day:int,choice:String,target:String="",safety=null,careers=null)->Di
 		if record.has("dispatch"):
 			var duty:Dictionary=record.dispatch
 			_journal.record(day,"Watch %s · %s · %s · %d/%d seconds · %d route segments"%[duty.worker,duty.target,duty.outcome.replace("_"," "),duty.elapsed,duty.eta,duty.roads.size()],"result")
-		_journal.record(day,"%s Y%d · %s · %d damaged sites, %d displaced, %d without another bed. %d rainwater spent."%[date.name,date.year,choice.replace("_"," "),report.sites.size(),displaced.size(),relocation.values().count(""),COST if not responder.is_empty() else 0],"result")
+		var scope:="" if report.deferred==0 else " · %d deferred"%report.deferred
+		_journal.record(day,"%s Y%d · %s · %d damaged sites, %d displaced, %d without another bed. %d rainwater spent."%[date.name,date.year,choice.replace("_"," "),report.sites.size(),displaced.size(),relocation.values().count(""),COST if not responder.is_empty() else 0]+scope,"result")
 	return record.duplicate(true)
 
 func recovery(id:String,day:int)->Dictionary:

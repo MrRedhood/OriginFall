@@ -7,6 +7,7 @@ const Watch=preload("res://game/scripts/city_safety_buildings.gd")
 const Journal=preload("res://game/scripts/settlement_event_journal.gd")
 
 class FireGround extends FlatWorld:
+	var spark:Array=[]
 	var burning:=false
 	var second:=false
 	var storm:=false
@@ -14,6 +15,7 @@ class FireGround extends FlatWorld:
 		var tile:=super.sample(lat,lon,day)
 		var meters:Array=global_meters(lat,lon)
 		tile.climate["wildfire"]=burning and absf(meters[1]-750069)<3
+		if not spark.is_empty() and distance_m(lat,lon,spark[0],spark[1])<0.1:tile.climate.wildfire=true
 		tile.climate["storm"]=storm
 		if tile.climate.wildfire:tile.climate.temperature_c=39.0
 		if second and absf(meters[1]-750040)<3:tile.climate.wildfire=true
@@ -97,6 +99,12 @@ func run()->void:
 	check(direct.resume_response(net.pending_snapshot(),day,target,19,s.safety,s.careers),"Direct checkpoint before JSON conversion")
 	var mid:=Response.new(w,c,s.production,s.survival,journal,day-1,2)
 	var raw:Dictionary=JSON.parse_string(JSON.stringify(net.pending_snapshot()))
+	var fractional:=raw.duplicate(true)
+	fractional.journey.elapsed=19.25
+	check(not mid.resume_response(fractional,day,target,19,s.safety,s.careers),"Fractional time refused")
+	var forged:=raw.duplicate(true)
+	forged.journey.extra=true
+	check(not mid.resume_response(forged,day,target,19,s.safety,s.careers),"Unknown journey fields refused")
 	check(mid.resume_response(raw,day,target,19,s.safety,s.careers) and mid.travel()==net.travel(),"Exact mid-road location rebuilt from integer checkpoint")
 	panel.advance(eta-20)
 	check(panel._send.disabled and panel._choices.disabled,"Prevent premature service and selection changes")
@@ -162,6 +170,8 @@ func run()->void:
 	var reserve:int=s.production.available("rainwater")
 	panel._observe.pressed.emit()
 	var last:Dictionary=net.snapshot().back()
+	check(net.matches_replay(JSON.parse_string(JSON.stringify(net.snapshot()))),"Stand-down JSON replay does not depend on display fractions")
+	check(not last.dispatch.step.has("fraction"),"No transient walking fraction in saved receipt")
 	check(last.day==day and last.get("dispatch",{}).get("outcome")=="stood_down" and last.dispatch.elapsed==8,"Stand down records actual travel")
 	check(last.receipt.is_empty() and s.production.available("rainwater")==reserve and not c.is_operational(target),"No water spent or protection after stand down")
 	check(Journal.valid_snapshot(journal.snapshot(),day) and s.production.audit().valid,"Two-day journal and stock ownership")
@@ -303,10 +313,11 @@ func recovery_trial(s,w,net,day:int,target:String)->void:
 	check(restored.restore(JSON.parse_string(JSON.stringify(log)),day) and restored.snapshot().entries.size()==log.entries.size(),"Household decisions survive journal restore")
 	var entries:Array=restored.entries.filter(func(row):return row.kind=="decision")
 	check(entries.size()==2 and entries[0].text.contains(tent_id) and entries[1].text.contains(target),"Only successful requests enter the decision record")
+	var additions:Array=[]
 	var plans:=0
 	for i in 35:
 		var plan:=place(s,"BLD-000001",749895+(i%7)*11,749900+floori(i/7.0)*11)
-		if plan.ok:plans+=1
+		if plan.ok:plans+=1;additions.append(plan.instance.id)
 	check(plans>=30,"Dense district fixture")
 	var dense:=Response.new(w,c,s.production,s.survival,null,day-1,2)
 	w.burning=true
@@ -319,3 +330,47 @@ func recovery_trial(s,w,net,day:int,target:String)->void:
 		var home:Dictionary=s.survival.home_report(resident.person,day)
 		check(home.get("settled",false) and home.site==resident.bed and home.residents+home.reserved<=home.capacity and c.is_operational(home.site),"Occupied home has real capacity")
 	check(Recovery.shelter(net,s,day,incident,target,tent,point).is_empty() and s.production.audit().valid,"No extra emergency building when covered")
+	# Finish the district with normal work. No condition or capacity writes.
+	var supplies:Dictionary={}
+	for stage in c.definition("BLD-000001").stages:
+		for item in stage.materials:supplies[item]=int(supplies.get(item,0))+plans*int(stage.materials[item])
+	for item in supplies:check(s.production.credit_external(item,supplies[item],"fixture:overflow:"+item),"Finite construction inventory")
+	for i in 24:
+		for id in additions:
+			var b:Dictionary=c.get_instance(id)
+			if b.status in ["planned","building"] and b.crew==0:
+				if not s.command({"api":1,"action":"set_crew","instance_id":id,"workers":1},day).ok:break
+		day+=1
+		if not _advance(s,day):check(false,"Dense workday");return
+		if additions.all(func(id):return c.is_operational(id)):break
+	check(additions.all(func(id):return c.is_operational(id)) and s.production.audit().valid,"Paid dense district complete")
+	var logbook:=Journal.new()
+	var busy:=Response.new(w,c,s.production,s.survival,logbook,day-1,1)
+	var old:=_state(s)
+	var district:Dictionary=busy._district(c.camp_center,day)
+	check(district.rows.size()==Response.MAX_SITES and district.deferred>0,"Only 32 completed sites per survey")
+	if district.deferred<=0:return
+	var spark:Dictionary=district.rows.back()
+	w.spark=[spark.lat,spark.lon]
+	w.storm=true
+	var report:=busy.survey(day)
+	check(report==busy.survey(day) and _state(s)==old and report.sites.size()==32,"Stable read-only district survey")
+	var card:=PanelUI.new()
+	root.add_child(card)
+	card.bind(busy,day,s.safety,s.careers)
+	card.layout(Rect2(0,0,640,320))
+	check(card.visible and card._description.text.contains("%d deferred"%district.deferred),"Partial coverage visible")
+	card._observe.pressed.emit()
+	check(busy.snapshot().size()==1 and busy.snapshot()[0].get("deferred")==district.deferred,"District advances and retains skipped count")
+	check(logbook.entries.back().text.contains("%d deferred"%district.deferred),"Journal includes scope")
+	card.queue_free()
+	w.spark=[]
+	day+=1
+	if not _advance(s,day):check(false,"Next dense day");return
+	var next:=busy.survey(day)
+	var seen:Dictionary=report.sites.duplicate()
+	seen.merge(next.sites)
+	print("DENSE_WATCH first=",report.sites.size()," deferred=",district.deferred," two_days=",seen.size())
+	check(next.sites.has(spark.id) and next.sites.size()==32,"Active fire retained when sector rotates")
+	check(seen.size()==32+district.deferred,"Rotation reaches the deferred sites")
+	check(not busy.settle(day,"observe").is_empty() and busy.matches_replay(busy.snapshot()),"Dense native replay")

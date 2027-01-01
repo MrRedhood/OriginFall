@@ -75,7 +75,7 @@
 +			if policy.has("retain_input"):
 +				retention[policy.retain_input]=maxi(int(retention.get(policy.retain_input,0)),int(policy.retain_units))
 +			if int(policy.owned)+int(policy.incoming)<int(policy.target):
-+				_plus(inputs,s.production.recipe(policy.recipe).inputs)
++				_plus(inputs,policy.get("batch_inputs",s.production.recipe(policy.recipe).inputs))
 +	var floor_by_id:=requirements.duplicate()
 +	_plus(floor_by_id,inputs)
 +	_plus(floor_by_id,retention)
