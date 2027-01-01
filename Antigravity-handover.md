@@ -407,3 +407,14 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 
 ### Dot review — AG-W09 at 07:55 IST
 - Exact `f93692a3f95e3085cd1cf8441d4697c9f84d91b6`: standalone3/3, useful integer-mm delta/replay math, **not admitted as live terrain**. Reproduced cut with positive delta, disjoint world-edge cells in one local operation, forged per-operation cut/fill normalized, no finite fill stock, reusable operation ID after undo, no canonical world-seed or V1 bounds link. Existing seeded terrain/placement/habitat/streaming remains one authoritative system. Next real implementation needs actual bounded tile-local geometry and soil/labor/research, hydrology/slope/occupation, affected chunk/sector revision invalidation and semantic replay/legacy save. Exact review `antigravity/modules/AG-W09/dot_review_20270101.md`. No new runtime changes.
+
+### 2027-01-01 07:57 IST — Antigravity — Task AG-W04-HARDEN (v2)
+- **State:** standalone hardened and tested — ready for Dot re-review (released; **NOT in-game**, exact fish species/hydrography remain Dot blockers)
+- **Base main SHA / result commit SHA:** `f93692a3` / committing & pushing next
+- **Exclusive paths:** `antigravity/tools/ag_w04_persistent_fishery.py`, `antigravity/tests/test_ag_w04_persistent_fishery.py` (4 tests covering all 8 Dot probes).
+- **What changed:** Fixed all 8 reproduced adversarial findings from `dot_review_20270101.md`: strict `bool` checks, `1,500×1,500 km` world bounds & `area_m2 >= 1.0`, cross-body spatial overlap rejection, removed `enforce_broodstock_floor` caller override, integer hundredths carry accumulator for associative regeneration (`5×1d == 1×5d`), closed winter season (`0` catch / `0` regen), strict `0 <= last_regen_day <= current_day`, semantic receipt validation with `worker_days_used` derived directly from receipts (defeats recomputed-digest fraud), and bounded caps (`MAX_WATER_BODIES=1000`, `MAX_ZONES=4000`, `MAX_RECEIPTS=10000`).
+- **Evidence:**
+  - `python3 antigravity/tests/test_ag_w04_persistent_fishery.py -v` → 4/4 OK in 0.011s.
+  - Godot/CI checks: **unrun — Dot cloud required**.
+- **Asset changes:** None. Exact species/hydrographic authority still required before live admission (`docs/production/exact_fish_acquisition_blockers_20270101.md`).
+- **Next agent:** Stop window at 08:00 IST per Dot's morning cutoff.

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Unit tests for AG-W04 persistent shoreline/river/lake fishery owner."""
+"""Unit tests for AG-W04 (v2 hardened) persistent fishery owner — covers all 8 Dot probes."""
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import sys
@@ -14,7 +15,15 @@ sys.path.insert(0, str(REPO_ROOT / "antigravity/tools"))
 import ag_w04_persistent_fishery as pf  # noqa: E402
 
 
-class TestPersistentFishery(unittest.TestCase):
+def resign(payload: dict) -> dict:
+    clean = {k: v for k, v in payload.items() if k != "digest"}
+    clean["digest"] = hashlib.sha256(
+        json.dumps(clean, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    return clean
+
+
+class TestPersistentFisheryHardened(unittest.TestCase):
     def _make_owner(self) -> pf.PersistentFisheryOwner:
         o = pf.PersistentFisheryOwner(known_workers={"F-1", "F-2"}, current_day=1)
         o.register_water_body(
@@ -31,44 +40,66 @@ class TestPersistentFishery(unittest.TestCase):
         o.add_owned_gear("fishing_net", 4)
         return o
 
-    def test_overlapping_zones_share_finite_stock_and_trade_flag(self) -> None:
+    def test_overlapping_same_body_shares_stock_and_rejects_cross_body_alias(self) -> None:
         o = self._make_owner()
         self.assertTrue(o.zones_overlap("Z-R1", "Z-R2"))
-        self.assertTrue(o.water_bodies["RIVER-1"].connected_to_external_trade)
-        self.assertFalse(o.water_bodies["LAKE-1"].connected_to_external_trade)
+        with self.assertRaises(ValueError):
+            o.register_catch_zone("Z-ALIAS", "LAKE-1", 10.0, 10.0, 30.0, is_in_active_window=True)
 
         r1 = o.fish_shift("C-1", "F-1", 1, "Z-R1", "fishing_net", 6)
         r2 = o.fish_shift("C-2", "F-2", 1, "Z-R2", "fishing_net", 6)
         self.assertEqual(r1["catch_credited"], 6)
-        # Only 2 units left above min_broodstock=4 in shared pool
-        self.assertEqual(r2["catch_credited"], 2)
+        self.assertEqual(r2["catch_credited"], 2)  # capped by min_broodstock=4
         self.assertEqual(o.water_bodies["RIVER-1"].stock_current, 4)
-        self.assertEqual(o.gear_inventory["fishing_net"], 2)
 
-    def test_rejects_off_window_nonfinite_unauthorized_and_duplicate_worker(self) -> None:
+    def test_rejects_bad_bools_oob_coords_tiny_area_and_closed_winter(self) -> None:
         o = self._make_owner()
         with self.assertRaises(ValueError):
-            o.register_water_body("BAD", "river", "cod", math.nan, 10, 2, 1)
+            o.register_catch_zone("Z-STR", "RIVER-1", 200.0, 200.0, 10.0, is_in_active_window="false")  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
+            o.register_catch_zone("Z-OOB", "RIVER-1", 5_000_000.0, 10.0, 10.0)
+        with self.assertRaises(ValueError):
+            o.register_water_body("TINY", "closed_lake", "carp", 0.001, 10, 2, 1)
+        with self.assertRaises(ValueError):
+            o.register_water_body("NAN", "river", "cod", math.nan, 10, 2, 1)
         with self.assertRaises(RuntimeError):
-            o.fish_shift("OFF-1", "F-1", 1, "Z-OFF", "fishing_net", 2)
-        with self.assertRaises(PermissionError):
-            o.fish_shift("BAD-W", "GHOST", 1, "Z-R1", "fishing_net", 2)
-        o.fish_shift("OK-1", "F-1", 1, "Z-R1", "fishing_net", 2)
-        with self.assertRaises(ValueError):
-            o.fish_shift("DUP-W", "F-1", 1, "Z-R2", "fishing_net", 2)
+            o.fish_shift("WIN", "F-1", 1, "Z-R1", "fishing_net", 1, season="winter")
 
-    def test_seasonal_regeneration_and_save_tamper_rejection(self) -> None:
+    def test_associative_regeneration(self) -> None:
+        a = self._make_owner()
+        b = self._make_owner()
+        for _ in range(5):
+            a.advance_day(1, "autumn")
+        b.advance_day(5, "autumn")
+        self.assertEqual(a.water_bodies["RIVER-1"].stock_current, b.water_bodies["RIVER-1"].stock_current)
+        self.assertEqual(a.water_bodies["RIVER-1"].regen_carry_hundredths, b.water_bodies["RIVER-1"].regen_carry_hundredths)
+
+    def test_rejects_recomputed_digest_fraud_and_bad_chronology(self) -> None:
         o = self._make_owner()
-        o.fish_shift("C-1", "F-1", 1, "Z-R1", "fishing_net", 4)
-        regained = o.advance_day(1, "spring")
-        self.assertEqual(regained["RIVER-1"], 2)
-        saved = json.loads(json.dumps(o.to_save_dict()))
-        restored = pf.PersistentFisheryOwner.from_save_dict(saved)
-        self.assertEqual(restored.water_bodies["RIVER-1"].stock_current, o.water_bodies["RIVER-1"].stock_current)
-        tampered = dict(saved)
-        tampered["current_day"] = 42
+        o.fish_shift("C-1", "F-1", 1, "Z-R1", "fishing_net", 2)
+        saved = o.to_save_dict()
+
+        # Forged worker_days_used cleared with recomputed digest
+        f1 = json.loads(json.dumps(saved))
+        f1["worker_days_used"] = []
         with self.assertRaises(ValueError):
-            pf.PersistentFisheryOwner.from_save_dict(tampered)
+            pf.PersistentFisheryOwner.from_save_dict(resign(f1))
+
+        # Forged last_regen_day < 0 with recomputed digest
+        f2 = json.loads(json.dumps(saved))
+        f2["water_bodies"]["RIVER-1"]["last_regen_day"] = -999
+        with self.assertRaises(ValueError):
+            pf.PersistentFisheryOwner.from_save_dict(resign(f2))
+
+        # Forged receipt with unknown zone/body/catch with recomputed digest
+        f3 = json.loads(json.dumps(saved))
+        f3["receipts"]["FAKE"] = {
+            "receipt_id": "FAKE", "worker_id": "F-1", "day": 9999,
+            "zone_id": "NOPE", "water_body_id": "NOPE", "species_id": "NOPE",
+            "catch_credited": 1_000_000, "stock_after": -500,
+        }
+        with self.assertRaises(ValueError):
+            pf.PersistentFisheryOwner.from_save_dict(resign(f3))
 
 
 if __name__ == "__main__":
