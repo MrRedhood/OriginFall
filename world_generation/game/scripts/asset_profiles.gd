@@ -34,10 +34,13 @@ const PortableCatalog=preload("res://game/scripts/city_portable_shelter_catalog.
 const CommissionedPower=preload("res://game/scripts/city_commissioned_power.gd")
 const MaterialTrade=preload("res://game/scripts/city_player_material_trade.gd")
 const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
+const Memorial=preload("res://game/scripts/city_memorial_ground.gd")
+const PreventiveCare=preload("res://game/scripts/city_preventive_care.gd")
 const TargetedCare=preload("res://game/scripts/city_targeted_care.gd")
 const NoticeBoard=preload("res://game/scripts/city_public_notice_board.gd")
 const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
 const Tailor=preload("res://game/scripts/city_tailor_workshop.gd")
+const FieldAliases=preload("res://game/scripts/city_crop_field_aliases.gd")
 const ManualWorkshops=preload("res://game/scripts/city_manual_workshop_variants.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const YardPlots=preload("res://game/scripts/livestock_plot_catalog.gd")
@@ -158,6 +161,14 @@ func definition(asset_id:String)->Dictionary:
 		group_id+="_"+str(int(number)/int(_index.get("shard_size",128)))
 	var row:Dictionary=_group(group_id).get(asset_id,{})
 	var result:=row.duplicate(true)
+	if not result.is_empty() and is_instance_valid(construction_catalog) and RawWaterCatalog.ManualReceivers.supported(construction_catalog,construction_catalog.definition(asset_id)):
+		var receiver:Dictionary=construction_catalog.definition(asset_id)
+		result["profile_construction_scope"]="staged_construction"
+		result["description"]="Exact original archived receiver identity; historical paid %d × %d m schematic site; capacity %d abstract stock units."%[int(receiver.site_width_m),int(receiver.site_depth_m),RawWaterCatalog.ManualReceivers.capacity(asset_id)]
+		result["use"]=RawWaterCatalog.ManualReceivers.NOTES
+		result["find"]="Complete the original drained site within 160 m of a rainwater catchment; actual liquid source stock and dry local route required."
+		result["acquire"]="Unlock the original research family and pay all construction stages with owned materials and labor. Transfer only already captured basin rainwater."
+		result["status"]="Actual finite raw rainwater custody only. Existing schematic exterior and build preview retained; original asset remains archived."
 	if not result.is_empty() and asset_id==RawWaterCatalog.TIMBER_ID and is_instance_valid(construction_catalog) and RawWaterCatalog.timber_supported(construction_catalog,construction_catalog.definition(asset_id)):
 		result["profile_construction_scope"]="staged_construction"
 		result["description"]="Original authored elevated timber tank exterior, 1.43 × 1.395 m within the historical paid 6 × 6 m reservation. Capacity 16 abstract game units (not measured hydraulic volume)."
@@ -200,6 +211,12 @@ func definition(asset_id:String)->Dictionary:
 		result["use"]=CommissionedPower.equipment_description(asset_id)
 		result["acquire"]="Research actual Modern electrical family and the original site gate, fund and complete all three original paid structures, buy limited external components with earned OriginCoin, then confirm exact commissioning in the transformer project panel."
 		result["status"]="Conditional one-feeder service; no output from the generic shell or any lab instrumentation."
+	if not result.is_empty() and MaterialTrade.LocalVariants.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and MaterialTrade.LocalVariants.matches(construction_catalog.definition(asset_id)):
+		result["profile_construction_scope"]="staged_construction"
+		result["use"]=MaterialTrade.LocalVariants.notes(asset_id)
+		result["find"]="Original paid 10 × 8 m drained site. River house designs need an actual dry approach to real river water; not a boat terminal." if MaterialTrade.LocalVariants.riverside(asset_id) else "Original paid 10 × 8 m drained physical commodity counter." if asset_id==MaterialTrade.LocalVariants.EXCHANGE else "Original paid 10 × 8 m drained community barter site."
+		result["acquire"]="Research the original Neolithic Industry family, complete actual paid construction, then use the explicit merchant exchange."
+		result["status"]="Conditional playable shared merchant trade; finite purchased stock, no auto-generated income or foreign voyage."
 	if not result.is_empty() and asset_id==MaterialTrade.ID and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and MaterialTrade.matches(construction_catalog.definition(asset_id)):
 		result["profile_construction_scope"]="staged_construction"
 		result["description"]="Original authored building-materials supply yard, 11.65 × 9.85 m geometry within the unchanged paid 13 × 11 m reservation."
@@ -216,6 +233,18 @@ func definition(asset_id:String)->Dictionary:
 		result["find"]="Complete a researched board on the original drained site; select it within 120 m to read."
 		result["acquire"]="Unlock the original Neolithic Industry family and complete its existing three paid construction stages."
 		result["status"]="Verified authored board and civic-information interaction; no additional economic simulation."
+	if not result.is_empty() and asset_id==Memorial.ID and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and Memorial.matches(construction_catalog.definition(asset_id)):
+		result["profile_construction_scope"]="staged_construction"
+		result["use"]=Memorial.notes(construction_catalog.definition(asset_id))
+		result["find"]="Complete and maintain the original site within 160 m of the settlement."
+		result["acquire"]="Original research, paid construction and finite stone/branch stock for each genuine burial."
+		result["status"]="Actual deceased citizen memorials and one-time family wellbeing support."
+	if not result.is_empty() and asset_id in PreventiveCare.IDS and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and PreventiveCare.matches(construction_catalog.definition(asset_id)):
+		result["profile_construction_scope"]="staged_construction"
+		result["use"]=PreventiveCare.notes(asset_id)
+		result["find"]="Complete and maintain the original site within 160 m of the settlement."
+		result["acquire"]="Pay original researched construction materials and labor; acquire the medicine tier and finite rainwater."
+		result["status"]="Paid preventive wash visits reduce actual abstract exposure, no medical cure."
 	if not result.is_empty() and asset_id in TargetedCare.IDS and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and TargetedCare.matches(construction_catalog.definition(asset_id)):
 		result["profile_construction_scope"]="staged_construction"
 		result["use"]=TargetedCare.notes(asset_id)
@@ -228,6 +257,12 @@ func definition(asset_id:String)->Dictionary:
 		result["find"]="Complete and maintain the original researched paid exterior; select within 120 m."
 		result["acquire"]="Unlock the original era and construction research; pay existing materials and labor."
 		result["status"]="Operational local planning reports from actual owners. No other service effect."
+	if not result.is_empty() and NoticeBoard.health_has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and NoticeBoard.matches(construction_catalog.definition(asset_id)):
+		result["profile_construction_scope"]="staged_construction"
+		result["use"]=NoticeBoard.health_description(asset_id)
+		result["find"]="Complete and maintain the originally paid medical information site; select within 120 m."
+		result["acquire"]="Unlock Advanced Medicine and the original site era; pay existing construction materials and labor."
+		result["status"]="Operational read-only surveillance on the historical exterior, not specialty diagnosis."
 	if not result.is_empty() and asset_id in NoticeBoard.INFORMATION_OFFICES and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and NoticeBoard.matches(construction_catalog.definition(asset_id)):
 		result["profile_construction_scope"]="staged_construction"
 		result["use"]="Read actual settlement notices, current job requests, trade balance and nearby cargo. A local civic information terminal only; no automated administration, specialized service, additional employment or passive income."
@@ -412,9 +447,12 @@ func related_blueprint_id(asset_id:String,authority)->String:
 	if asset_id not in [Census.VISUAL,Grain.VISUAL,Reserve.VISUAL,Glass.VISUAL,Segmented.VISUAL,SeedBank.VISUAL,WoodTool.VISUAL,WoodTub.VISUAL,Cobbler.VISUAL,StarterMarket.VISUAL,MetalWorks.PIT_VISUAL,MetalWorks.BLOOM_VISUAL] or not is_instance_valid(authority) or authority!=construction_catalog:return ""
 	if not authority.has_method("tile_placement_enabled") or not authority.tile_placement_enabled() or not authority.has_method("definition") or not authority.has_method("research_family"):return ""
 	var old:Dictionary=authority.definition(asset_id)
-	# Activated historical manual-workshop plans own their current blueprint.
-	# Never resurrect the old reference-only shortcut for these exact plans.
-	if ManualWorkshops.matches(old):return ""
+	# A historical visual may itself acquire an exact live operational owner
+	# (manual production, storage, education, etc.). Never redirect such a
+	# direct blueprint to an older visually related but distinct site.
+	# Recompute using the current owner; a cached or stale reference is not
+	# proof of a live relation.
+	if old.is_empty() or production_catalog==null or not production_catalog.valid or Connections.Playability.building(old,production_catalog,authority).status!=Connections.Playability.REFERENCE:return ""
 	# These three owners are admitted in either active content tier. Require
 	# exact original reference, exact canonical paid plan, and current gate.
 	if asset_id in [StarterMarket.VISUAL,MetalWorks.PIT_VISUAL,MetalWorks.BLOOM_VISUAL]:
@@ -531,6 +569,9 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 		if asset_id=="BLD-910003":p["use"]=str(p.get("use",""))+" The Novice Medicine family unlocks this starter clinic; actual construction is still required."
 	if p.has("construction_requirements") and is_instance_valid(construction_catalog) and construction_catalog.has_method("tile_placement_enabled") and construction_catalog.tile_placement_enabled():
 		var req:Dictionary=p.construction_requirements
+		if RawWaterCatalog.ManualReceivers.supported(construction_catalog,construction_catalog.definition(asset_id)):
+			req["role"]="water";req["capacity"]=RawWaterCatalog.ManualReceivers.capacity(asset_id)
+			if p.gameplay_connection.get("kind")=="build":p.gameplay_connection["reason"]="Actual finite raw rainwater receiver after original research and paid construction; transfer already captured basin stock only."
 		if asset_id==RawWaterCatalog.TIMBER_ID and RawWaterCatalog.timber_supported(construction_catalog,construction_catalog.definition(asset_id)):
 			req["role"]="water";req["capacity"]=RawWaterCatalog.TIMBER_CAPACITY
 			if p.gameplay_connection.get("kind")=="build":p.gameplay_connection["reason"]="Actual raw rainwater receiver, capacity 16 abstract units; owned construction materials and labor, completed local capture and explicit transfer only."
@@ -557,6 +598,13 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 			p["profile_construction_scope"]="staged_construction";p["era"]=str(canonical.era)
 			p["acquire"]="Research "+ResearchSupport.gate(asset_id).replace("_"," ").capitalize()+" before placement and pay all original materials and labor."
 			if p.gameplay_connection.get("kind")=="build":p.gameplay_connection["reason"]=ResearchSupport.description(asset_id)
+		if FieldAliases.supported(canonical,construction_catalog):
+			req["role"]="farm";req["capacity"]=int(req.site_width_m)*int(req.site_depth_m)
+			p["use"]=FieldAliases.notes(asset_id)
+			p["status"]="Operational seasonal cultivation on the original fixed tile site."
+			p["find"]="Choose suitable fertile terrain, weather and available seed; rice requires nearby fresh water."
+			p["acquire"]="Purchase the historical construction family "+FieldAliases.gate(asset_id)+" and agriculture family "+FieldAliases.farm_gate(asset_id)+"; pay original construction and seed costs."
+			if p.gameplay_connection.get("kind")=="build":p.gameplay_connection["reason"]=FieldAliases.notes(asset_id)
 		if ManualWorkshops.matches(canonical):
 			req["role"]="processing"
 			if p.gameplay_connection.get("kind")=="build":p.gameplay_connection["reason"]="Actual manual production blueprint in this world; original research, owned materials and named work apply."

@@ -30,7 +30,7 @@ func run()->void:
 	check(session.configure(w),"Actual catalog and owner initialization")
 	catalog=session.catalog;def_data=session.definitions
 	var profiles:=Profiles.new(catalog);profiles.construction_catalog=session.construction;profiles.bind_gameplay_scope(w,null,session.production)
-	check(Support.ROWS.size()==48,"48 exact existing research support plans")
+	check(Support.ROWS.size()==60,"60 exact existing research support plans")
 	for id in Support.ROWS:
 		var d:Dictionary=session.construction.definition(id)
 		var evidence:=Classifier.building(d,catalog,session.construction)
@@ -38,7 +38,7 @@ func run()->void:
 		check(profiles.connection_kind(id)=="build" and profiles.inspect(id).use.contains("No new clock"),"Actual build-menu profile honest "+id)
 		for stage in d.stages:
 			for input in stage.materials:check(catalog.has_resource(input) and int(stage.materials[input])>0,"Exact finite construction materials")
-	var school_aliases:Dictionary={"BLD-000856":["starter","craftsman"],"BLD-000857":["starter","hauler"],"BLD-000861":["high","teacher"],"BLD-000862":["high","teacher"],"BLD-000863":["high","farmer"],"BLD-000866":["high","craftsman"],"BLD-000867":["high","merchant"],"BLD-000868":["high","care_worker"],"BLD-000876":["elementary","craftsman"],"BLD-000877":["elementary","hauler"],"BLD-000886":["high","craftsman"],"BLD-000887":["high","merchant"],"BLD-003031":["university","teacher"]}
+	var school_aliases:Dictionary={"BLD-000856":["starter","craftsman"],"BLD-000857":["starter","hauler"],"BLD-000861":["high","teacher"],"BLD-000862":["high","teacher"],"BLD-000863":["high","farmer"],"BLD-000866":["high","craftsman"],"BLD-000867":["high","merchant"],"BLD-000868":["high","care_worker"],"BLD-000876":["elementary","craftsman"],"BLD-000877":["elementary","hauler"],"BLD-000886":["high","craftsman"],"BLD-000887":["high","merchant"],"BLD-003031":["university","teacher"],"BLD-000860":["starter","teacher"],"BLD-000870":["high","teacher"],"BLD-000880":["elementary","teacher"],"BLD-000890":["high","teacher"]}
 	for id in school_aliases:
 		var d:Dictionary=session.construction.definition(id)
 		var evidence:=Classifier.building(d,catalog,session.construction)

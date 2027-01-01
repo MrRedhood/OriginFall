@@ -50,6 +50,12 @@ def build():
     return c
 def main():
     p=argparse.ArgumentParser();p.add_argument("--check",action="store_true");a=p.parse_args();c=build()
+    archive=ROOT/"tests/fixtures/production_catalog_855.json"
+    if archive.is_file():
+        expected=(json.dumps(c,ensure_ascii=False,indent=2)+"\n").encode()
+        if archive.read_bytes()!=expected:raise ValueError("Wrong archived exact 855 civilian steel/glass catalog")
+        print("Exact 855 civilian steel/glass predecessor reproduced; active successor untouched")
+        return
     for path,value in ((ROOT/"data/production_catalog.json",c),(ROOT/"data/production_dependency_report.json",c["dependency_report"])):
         data=(json.dumps(value,ensure_ascii=False,indent=2)+"\n").encode()
         if a.check:

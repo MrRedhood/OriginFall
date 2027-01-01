@@ -35,6 +35,7 @@ const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
 const WastewaterAuthority=preload("res://game/scripts/city_sewer_network.gd")
 const WASTEWATER_ENDPOINT_IDS=[HygieneCatalog.BATH,"PBL-000179","PBL-000180"]
+const ResearchSupport=preload("res://game/scripts/city_research_support_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
@@ -57,6 +58,7 @@ const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
 const Tailor=preload("res://game/scripts/city_tailor_workshop.gd")
 const ManualWorkshops=preload("res://game/scripts/city_manual_workshop_variants.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
+const LocalMerchant=preload("res://game/scripts/city_local_merchant_variants.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const LooseGeometry=preload("res://game/scripts/loose_sources.gd")
@@ -844,6 +846,7 @@ func _assess_excluding(definition_id:String,lat:float,lon:float,day:int,techs:Ar
 	var blockers:Array[String]=[]
 	var cautions:Array[String]=[]
 	if Footpath.is_route(definition_id) and site.has("path_error"):blockers.append(str(site.path_error))
+	if tile_placement_enabled() and LocalMerchant.riverside(definition_id) and not LocalMerchant.shore_access(_world,lat,lon):blockers.append("requires real dry river-bank approach within 96 m")
 	if not is_finite(float(sample.get("height",INF))):blockers.append("invalid terrain elevation")
 	if bool(site.get("submerged",true)):blockers.append("footprint crosses water")
 	if not is_finite(float(site.get("slope_degrees",INF))) or float(site.get("slope_degrees",INF))<0 or float(site.get("slope_degrees",INF))>float(d.max_slope_deg):blockers.append("slope exceeds "+str(d.max_slope_deg)+" degrees")
@@ -885,6 +888,9 @@ func _assess_excluding(definition_id:String,lat:float,lon:float,day:int,techs:Ar
 			if int(sample.get("biome",-1))!=11 and float(site.get("water_distance_m",INF))>1000:blockers.append("requires wetland or freshwater margin")
 			if moisture>0.92:blockers.append("unstable saturated footing")
 			cautions.append("raised floor has limited flood protection")
+	if ResearchSupport.FIELD_BIOMES.has(definition_id):
+		var field_error:=ResearchSupport.site_error(definition_id,_world.sample_base(lat,lon,day))
+		if not field_error.is_empty():blockers.append(field_error)
 	if climate is Dictionary and bool(climate.get("storm",false)):cautions.append("storm exposure")
 	for hazard in site.get("hazards",[]):
 		var h:=str(hazard)
@@ -1103,6 +1109,7 @@ func planning_sites(lat:float,lon:float,radius:float,ids:Array,unfinished:bool=f
 			# bounded nearest-set and total; construction/condition stay intact.
 			if not unfinished and role_filter.is_empty() and r.definition_id==RawWaterCatalog.TIMBER_ID and not RawWaterCatalog.timber_admitted(self,r):continue
 			if not unfinished and role_filter.is_empty() and Segmented.has(str(r.definition_id)) and not Segmented.admitted(self,r):continue
+			if not unfinished and role_filter.is_empty() and RawWaterCatalog.ManualReceivers.has(str(r.definition_id)) and not RawWaterCatalog.ManualReceivers.admitted(self,r):continue
 			var dist:=float(_world.distance_m(lat,lon,r.lat,r.lon))
 			if not is_finite(dist) or dist>radius:continue
 			count+=1
@@ -2070,6 +2077,13 @@ func housing_capacity_in_radius(lat:float,lon:float,radius:float,limit:int,excep
 
 var livestock_count:Callable
 var livestock_status:Callable
+## Exact selected site's deterministic terrain/climate evidence, no
+## inventory mutation or broad world scan.
+func research_site_sample(id:String,day:int)->Dictionary:
+	if not _records.has(id) or day<0 or day>current_day() or not ResearchSupport.has(str(_records[id].definition_id)):return {}
+	var record:Dictionary=_records[id]
+	return _world.sample(float(record.lat),float(record.lon),day)
+
 func is_operational(id:String)->bool:
 	if not structurally_ready(id):return false
 	var record:Dictionary=_records[id]
@@ -2756,7 +2770,9 @@ func guarded_haul_endpoint_admitted(id:String)->bool:
 func local_cache_view(id:String,lat:float,lon:float,day:int)->Dictionary:
 	var record:Dictionary=_records.get(id,{})
 	var custody:=_approved_supply_custody(record)
-	var view:Dictionary=_basket_storage.view(_world,_stock,record,is_operational(id) and custody,_cache_boundary(day),lat,lon)
+	var liquid:=StorageBuildings.LiquidReservoir.liquid(_world,record,day)
+	var view:Dictionary=_basket_storage.view(_world,_stock,record,is_operational(id) and custody and liquid,_cache_boundary(day),lat,lon)
+	if custody and not liquid and not view.is_empty():view["reason"]="Frozen reservoir: held stock is conserved, access resumes after thaw."
 	if not custody and not view.is_empty():view["reason"]="Historical exterior only. Build the paid researched supply store to access custody."
 	if not view.is_empty() and StarterMarket.has(str(view.definition_id)) and _starter_distribution!=null:
 		var owner=_starter_distribution.get_ref()
@@ -2772,6 +2788,7 @@ func transfer_local_cache(raw:Dictionary,lat:float,lon:float,day:int)->Dictionar
 	var id:String=raw.instance_id
 	var record:Dictionary=_records.get(id,{})
 	if not _approved_supply_custody(record):return _result(false,"Historical exterior only. Build the paid researched supply store to access custody.")
+	if not StorageBuildings.LiquidReservoir.liquid(_world,record,day):return _result(false,"Frozen reservoir: held stock is conserved, access resumes after thaw.")
 	return _basket_storage.transfer(_world,_stock,record,is_operational(id),_cache_boundary(day),raw,lat,lon)
 
 # A historical empty exterior can still load, but may not acquire a new

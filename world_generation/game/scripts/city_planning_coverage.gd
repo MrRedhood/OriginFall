@@ -10,6 +10,7 @@ const TankOwner=preload("res://game/scripts/city_raw_water_tanks.gd")
 const Hygiene=preload("res://game/scripts/city_hygiene_catalog.gd")
 const Civic=preload("res://game/scripts/city_civic_services.gd")
 const Safety=preload("res://game/scripts/city_safety_buildings.gd")
+const ResearchSupport=preload("res://game/scripts/city_research_support_catalog.gd")
 const Play=preload("res://game/scripts/city_playability.gd")
 const Survival=preload("res://game/scripts/city_citizen_survival.gd")
 const Thermal=preload("res://game/scripts/city_thermal_service.gd")
@@ -156,7 +157,10 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 			if session.civic!=null:
 				var v:Dictionary=session.civic.view();_merge_staff(staff,_staff(v.staff));_merge_staff(visits,_staff(v.visits));summary["supportive_visits_today"]=v.visits_today
 			if session.education!=null:
-				var teachers:Array=session.education.teacher_assignments();_merge_staff(staff,_staff(teachers,"school_id"));summary["teachers_today"]=teachers.size()
+				var personnel:Array=session.education.teacher_assignments()
+				var teachers:Array=personnel.filter(func(row):return row.tier!=ResearchSupport.TIER)
+				_merge_staff(staff,_staff(teachers,"school_id"));summary["teachers_today"]=teachers.size()
+				summary["research_mentors_today"]=personnel.size()-teachers.size()
 			if session.safety!=null:
 				var officers:Array=session.safety.staff_assignments();_merge_staff(staff,_staff(officers));summary["safety_staff_today"]=officers.size()
 			scope="Proximity to operational supported care, school and safety sites (160m planning radius); green indicates real named staff today, not guaranteed resident service or crime protection."

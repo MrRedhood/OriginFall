@@ -3,7 +3,10 @@ extends RefCounted
 ## A visual, construction recipe, or role label alone does not prove a
 ## working service. Use exact owner-backed IDs, real recipe bindings and
 ## implemented effects; never alter persisted construction definitions.
+const Memorial=preload("res://game/scripts/city_memorial_ground.gd")
+const PreventiveCare=preload("res://game/scripts/city_preventive_care.gd")
 const TargetedCare=preload("res://game/scripts/city_targeted_care.gd")
+const FieldAliases=preload("res://game/scripts/city_crop_field_aliases.gd")
 const PLAYABLE:="playable"
 const ResearchSupport=preload("res://game/scripts/city_research_support_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
@@ -47,7 +50,7 @@ const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const Market=preload("res://game/scripts/city_snack_market_catalog.gd")
 const Haul=preload("res://game/scripts/city_haul_catalog.gd")
 const CargoStorage=preload("res://game/scripts/local_basket_storage.gd")
-const SCHOOL_TIERS:={"BLD-000856":"starter","BLD-000857":"starter","BLD-000876":"elementary","BLD-000877":"elementary","BLD-000886":"high","BLD-000887":"high","BLD-000861":"high","BLD-000862":"high","BLD-000863":"high","BLD-000866":"high","BLD-000867":"high","BLD-000868":"high","BLD-003031":"university","BLD-000858":"starter","BLD-000859":"starter","BLD-000878":"elementary","BLD-000879":"elementary","BLD-000888":"high","BLD-000889":"high","BLD-000853":"starter","BLD-000854":"starter","BLD-000855":"starter","BLD-000873":"elementary","BLD-000874":"elementary","BLD-000875":"elementary","BLD-000883":"high","BLD-000884":"high","BLD-000885":"high","BLD-000851":"starter","BLD-000852":"starter","BLD-000871":"elementary","BLD-000872":"elementary","BLD-000881":"elementary","BLD-000882":"elementary","PBL-000046":"university","PBL-000047":"university","BLD-000031":"starter","PBL-000045":"elementary","BLD-910011":"high","BLD-910001":"university","BLD-910015":"university"}
+const SCHOOL_TIERS:={"BLD-000860":"starter","BLD-000870":"high","BLD-000880":"elementary","BLD-000890":"high","BLD-000856":"starter","BLD-000857":"starter","BLD-000876":"elementary","BLD-000877":"elementary","BLD-000886":"high","BLD-000887":"high","BLD-000861":"high","BLD-000862":"high","BLD-000863":"high","BLD-000866":"high","BLD-000867":"high","BLD-000868":"high","BLD-003031":"university","BLD-000858":"starter","BLD-000859":"starter","BLD-000878":"elementary","BLD-000879":"elementary","BLD-000888":"high","BLD-000889":"high","BLD-000853":"starter","BLD-000854":"starter","BLD-000855":"starter","BLD-000873":"elementary","BLD-000874":"elementary","BLD-000875":"elementary","BLD-000883":"high","BLD-000884":"high","BLD-000885":"high","BLD-000851":"starter","BLD-000852":"starter","BLD-000871":"elementary","BLD-000872":"elementary","BLD-000881":"elementary","BLD-000882":"elementary","PBL-000046":"university","PBL-000047":"university","BLD-000031":"starter","PBL-000045":"elementary","BLD-910011":"high","BLD-910001":"university","BLD-910015":"university"}
 const INSTITUTES:={"BLD-000921":3,"BLD-000922":3,"BLD-000923":3,"BLD-000924":3,"BLD-000925":10,"BLD-000926":10,"BLD-000927":10,"BLD-000928":3,"BLD-910010":10,"BLD-000929":20}
 
 # Only direct effects actually read by existing city owners belong here.
@@ -139,6 +142,7 @@ static func building(d:Dictionary,catalog,owner=null)->Dictionary:
 			if not products.is_empty():effects.append("conditional_livestock_products")
 		if id=="BLD-000085":effects.append("specialist_carcass_processing")
 		if id=="BLD-000100":effects.append("specialist_feather_collection")
+	if FieldAliases.supported(d,owner):effects.append("seasonal_cultivation")
 	if PracticalSchool.alias_matches(d,owner):effects.append("education")
 	if ResearchSupport.matches(d,owner):effects.append("research_speed_bonus")
 	if id in [Sewer.LIFT,Sewer.YARD] and Shell.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("paid_wastewater_route")
@@ -147,9 +151,11 @@ static func building(d:Dictionary,catalog,owner=null)->Dictionary:
 		elif id==Power.HUB:effects.append("commissioned_transformer_feeder")
 		elif id==Power.LOAD:effects.append("commissioned_sawmill_power")
 	if MaterialTrade.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("finite_player_material_trade")
+	if Memorial.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("finite_memorial_burial")
+	if PreventiveCare.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("staffed_targeted_preventive_wash")
 	if TargetedCare.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("staffed_targeted_supportive_care")
-	if NoticeBoard.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("civic_population_information" if NoticeBoard.Census.has(id) else "civic_information")
-	if RawWater.timber_supported(owner,d) or Segmented.supported(owner,d):effects.append("raw_water_storage")
+	if NoticeBoard.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("health_surveillance" if NoticeBoard.health_has(id) else ("civic_population_information" if NoticeBoard.Census.has(id) else "civic_information"))
+	if RawWater.timber_supported(owner,d) or Segmented.supported(owner,d) or RawWater.ManualReceivers.supported(owner,d):effects.append("raw_water_storage")
 	if ExtraHousing.aux_matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("housing")
 	if Storage.aux_matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():
 		effects.append("owned_storage")

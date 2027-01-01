@@ -54,7 +54,7 @@ func _tank(id:String)->Dictionary:
 	var row:Dictionary=_owner.get_instance(id)
 	if row.is_empty():return {}
 	var definition_id:=str(row.definition_id)
-	if not Tanks.has(definition_id) and not Tanks.timber_admitted(_owner,row) and not Segmented.admitted(_owner,row):return {}
+	if not Tanks.has(definition_id) and not Tanks.timber_admitted(_owner,row) and not Segmented.admitted(_owner,row) and not Tanks.ManualReceivers.admitted(_owner,row):return {}
 	return row
 func _cap(row:Dictionary)->int:return Tanks.storage_capacity(str(row.get("definition_id","")))
 func _usable(id:String,row:Dictionary)->bool:return not row.is_empty() and _owner.is_operational(id)

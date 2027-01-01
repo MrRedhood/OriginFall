@@ -54,10 +54,15 @@ func run()->void:
 	var restored:Dictionary=s.load_snapshot(old)
 	if not ck(not restored.is_empty(),"Old exact V1 save restores under new admitted suffix"):quit(1);return
 	e=restored.ecology;var now:=_snapshot(s,e,old.view);var compare:=now.duplicate(true);compare.construction.catalog_fingerprint=AliasCatalog.BASE_SHA
-	ck(compare==old and s.living_population()==30,"All prior full owner state preserved, only exact catalog fingerprint changes")
+	# A later additive production catalog legitimately writes the current
+	# digest; old exact digest membership must still be verified before
+	# normalizing only that metadata in the full state comparison.
+	ck(s.catalog.accepts_save_digest(str(old.production.catalog_digest)) and now.production.catalog_digest==s.catalog.digest,"Exact old production ancestry accepted; new snapshot binds current digest")
+	compare.production.catalog_digest=old.production.catalog_digest
+	ck(compare==old and s.living_population()==30,"All prior full owner state preserved, only exact construction and production catalog fingerprints change")
 	var counts:={"playable":0,"reference_only":0}
 	for d in s.construction.definitions():counts[Play.building(d,s.catalog,s.construction).status]+=1
-	ck(counts=={"playable":1037,"reference_only":1329},"Exact compact playable/reference counts: actual paid aliases, custody, education and manual workshops")
+	ck(counts=={"playable":1098,"reference_only":1268},"Exact compact playable/reference counts: actual paid aliases, custody, education and manual workshops")
 	for id in ["PBL-000076","PBL-000086","PBL-000090"]:
 		var d:Dictionary=s.construction.definition(id)
 		ck(not d.is_empty() and Play.building(d,s.catalog,s.construction).status==Play.PLAYABLE and s.research.gates.has(id),"Existing compact identity now admits exact research-gated custody "+id)

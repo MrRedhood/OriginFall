@@ -1,4 +1,5 @@
 extends RefCounted
+const FieldAliases=preload("res://game/scripts/city_crop_field_aliases.gd")
 ## Sparse V2 crop fields. The construction owner supplies the surveyed tile
 ## rectangle and immutable type. One ledger row per growing cycle, never one
 ## entity or resource allocation per tile. All stocks use existing catalog IDs.
@@ -182,7 +183,14 @@ func _field(instance_id:String,require_operational:bool=true)->Dictionary:
 	var r:Dictionary=owner.get_instance(instance_id)
 	if r.is_empty() or r.get("status") == "cancelled":return {}
 	var def:Dictionary=owner.definition(str(r.definition_id))
-	if def.get("role")!="farm" or not def.get("farm_kind","") in ["general","paddy","specialized"]:return {}
+	var is_alias:=FieldAliases.admitted(def,r)
+	if not is_alias and (def.get("role")!="farm" or not def.get("farm_kind","") in ["general","paddy","specialized"]):return {}
+	if is_alias:
+		# Never rewrite the construction fingerprint or its stored bill.
+		# Derive the narrower crop whitelist and exact research token here.
+		def["farm_kind"]=FieldAliases.kind(str(def.id))
+		def["farm_crops"]=FieldAliases.crops(str(def.id))
+		def["techs"]=["wood.basic","research."+FieldAliases.farm_gate(str(def.id))]
 	if require_operational and not owner.is_operational(instance_id):return {}
 	if not r.get("tiles") is Dictionary:return {}
 	var t:Dictionary=r.tiles
@@ -496,6 +504,24 @@ func validate_auto_sow_research(techs:Array,era:String,purchased:Dictionary)->bo
 			if not crop_gate.is_empty():gates.append(crop_gate)
 		for gate in gates:
 			if not purchased.has(gate) or not _whole(purchased[gate],0,int(rule.created_day)):return false
+	return true
+
+# Cross-owner historical proof for all newly admitted field aliases. Both
+# the original paid building gate and farming gates must predate sowing.
+func validate_alias_research(purchased:Dictionary)->bool:
+	for cycle in rows.values():
+		var record:Dictionary=owner.get_instance(str(cycle.field))
+		var id:=str(record.get("definition_id",""))
+		if not FieldAliases.has(id):continue
+		var d:Dictionary=owner.definition(id)
+		var gate:=FieldAliases.gate(id);var farm_gate:=FieldAliases.farm_gate(id)
+		if not FieldAliases.admitted(d,record) or not purchased.has(gate) or not _whole(purchased[gate],0,int(record.created_day)) or not purchased.has(farm_gate) or not _whole(purchased[farm_gate],0,int(cycle.ordered_day)):return false
+	for field in auto_sow:
+		var record:Dictionary=owner.get_instance(str(field))
+		var id:=str(record.get("definition_id",""))
+		if not FieldAliases.has(id):continue
+		var gate:=FieldAliases.gate(id);var farm_gate:=FieldAliases.farm_gate(id)
+		if not FieldAliases.admitted(owner.definition(id),record) or not purchased.has(gate) or not _whole(purchased[gate],0,int(record.created_day)) or not purchased.has(farm_gate) or not _whole(purchased[farm_gate],0,int(auto_sow[field].created_day)):return false
 	return true
 
 func validate_precision_research(purchased:Dictionary,production_data:Dictionary)->bool:

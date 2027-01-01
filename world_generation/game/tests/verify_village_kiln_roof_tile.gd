@@ -56,9 +56,19 @@ func place_paid(w,s,id:String,camp:Array,day:int)->Dictionary:
 	var place:Dictionary=s.construction.place(id,site[0],site[1],day,s.current_techs(),true,s.current_era())
 	if not place.ok or not s.construction.set_crew(place.instance.id,2).ok:return {}
 	return place.instance
+# Check the entire immutable 855 release against the live append-only
+# successor, not a stale exact size assumption about later releases.
+func exact_civilian_855_ancestry(current)->bool:
+	var ancestor=Catalog.new("res://tests/fixtures/production_catalog_855.json")
+	if not current.valid or not ancestor.valid or ancestor.digest!="b3894b159ebed372bee43085cc2d2f6202345199c6b165acd5a76c127794dc0f" or ancestor.list_recipes().size()!=855 or not current.accepts_save_digest(ancestor.digest):return false
+	for recipe in ancestor.list_recipes():
+		if current.recipe(recipe.id)!=recipe or not current.save_recipe_allowed(ancestor.digest,recipe.id):return false
+	for resource in ancestor.resource_ids():
+		if current.resource(resource)!=ancestor.resource(resource) or not current.save_resource_allowed(ancestor.digest,resource):return false
+	return true
 func run()->void:
 	var current=Catalog.new();var old=Catalog.new("res://tests/fixtures/production_catalog_842.json")
-	if not ck(current.valid and old.valid and old.digest==OLD_SHA and old.list_recipes().size()==842 and current.list_recipes().size()==855 and current.accepts_save_digest(old.digest) and current.compatibility_errors.is_empty(),"Pinned exact predecessor and new additive catalog"):quit(1);return
+	if not ck(current.valid and old.valid and old.digest==OLD_SHA and old.list_recipes().size()==842 and exact_civilian_855_ancestry(current) and current.accepts_save_digest(old.digest) and current.compatibility_errors.is_empty(),"Pinned exact predecessor and new additive catalog"):quit(1);return
 	var recipe:Dictionary=current.recipe(R);var original:Dictionary=old.recipe("roof_tile");var brick:Dictionary=old.recipe("brick_from_clay")
 	ck(current.recipe("roof_tile")==original and current.recipe("brick_from_clay")==brick and old.recipe(R).is_empty() and not current.save_recipe_allowed(old.digest,R),"Historical recipes unchanged; new ID unavailable in historical save")
 	var match_fields:=["inputs","outputs","loss_units","era","tech","min_hours","labor_hours","max_workers"]

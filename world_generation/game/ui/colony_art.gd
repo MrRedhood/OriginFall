@@ -301,6 +301,8 @@ static func picture(id:String)->Texture2D:
 	return t
 
 static func category(d:Dictionary)->String:
+	if StorageBuildings.LiquidReservoir.has(str(d.get("id",""))):return "Water"
+	if StorageBuildings.MineralHaul.has(str(d.get("id",""))):return "Roads"
 	if StorageBuildings.aux_has(str(d.get("id",""))):return "Stores"
 	if str(d.get("id",""))==ExtraHousing.AUX_HOUSE:return "Homes"
 	if d.has("gallery_group"):return d.gallery_group

@@ -1,6 +1,7 @@
 extends RefCounted
 ## Existing authored facilities, exact measured exterior dimensions. Only
 ## receiving/storing already collected raw rainwater is authorized here.
+const ManualReceivers=preload("res://game/scripts/city_manual_raw_receivers.gd")
 const Segmented=preload("res://game/scripts/city_segmented_raw_tank.gd")
 const Geometry=preload("res://game/scripts/city_safety_buildings.gd")
 const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
@@ -24,9 +25,9 @@ static func timber_supported(owner,d:Dictionary)->bool:return owner!=null and ow
 static func timber_admitted(owner,row:Dictionary)->bool:
 	return row.get("definition_id")==TIMBER_ID and "research."+TIMBER_GATE in row.get("accepted_techs",[]) and timber_supported(owner,owner.definition(TIMBER_ID))
 static func supports(owner,d:Dictionary)->bool:
-	return has(str(d.get("id",""))) or timber_supported(owner,d) or Segmented.supported(owner,d)
-static func active_ids()->Array:return IDS+[TIMBER_ID,Segmented.ID] if timber_tier() else IDS.duplicate()
-static func storage_capacity(id:String)->int:return TIMBER_CAPACITY if id==TIMBER_ID and timber_tier() else Segmented.CAPACITY if Segmented.has(id) and Segmented.enabled() else capacity(id)
+	return has(str(d.get("id",""))) or timber_supported(owner,d) or Segmented.supported(owner,d) or ManualReceivers.supported(owner,d)
+static func active_ids()->Array:return IDS+[TIMBER_ID,Segmented.ID]+ManualReceivers.IDS if timber_tier() else IDS+ManualReceivers.IDS
+static func storage_capacity(id:String)->int:return TIMBER_CAPACITY if id==TIMBER_ID and timber_tier() else Segmented.CAPACITY if Segmented.has(id) and Segmented.enabled() else ManualReceivers.capacity(id) if ManualReceivers.has(id) else capacity(id)
 const IDS:=["BLD-000073","BLD-000080","BLD-000674","BLD-000694"]
 # R0 bounds-derived W/D/H, site footprint centered conservatively, abstract
 # game-unit tank capacity (not inferred real hydraulic capacity).

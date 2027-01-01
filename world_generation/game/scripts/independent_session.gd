@@ -2638,6 +2638,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 	if next_hygiene!=null and next_research!=null and not next_hygiene.validate_research(next_research.purchased):return {}
 	if next_market!=null and next_research!=null and not next_market.validate_research(next_research.purchased,next_camp.era if next_camp!=null else ERA):return {}
 	if next_farms!=null:
+		if not next_farms.validate_alias_research(next_research.purchased if next_research!=null else {}):return {}
 		if not next_farms.validate_precision_research(next_research.purchased if next_research!=null else {},data.production):return {}
 		if not next_farms.auto_sow.is_empty() and (next_research==null or next_camp==null or not next_farms.validate_auto_sow_research(next_research.techs(),next_camp.era,next_research.purchased)):return {}
 		for cycle in next_farms.rows.values():

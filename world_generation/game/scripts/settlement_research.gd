@@ -5,6 +5,7 @@ extends RefCounted
 const Playability=preload("res://game/scripts/city_playability.gd")
 const SeedEfficiency=preload("res://game/scripts/city_seed_efficiency.gd")
 const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
+const NoticeBoard=preload("res://game/scripts/city_public_notice_board.gd")
 const ResearchSupport=preload("res://game/scripts/city_research_support_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
@@ -139,6 +140,8 @@ func bind(owner,catalog,base:Array)->void:
 	# unlock or an independent point producer. Legacy purchases are retained.
 	if not owner.definition("BLD-000900").is_empty() and ResearchSupport.matches(owner.definition("BLD-000900"),owner):
 		_node(ResearchSupport.ADVANCED_GATE,"Advanced Research Facilitation",ages.find("Modern"),20,"education_university").methods=["Staff one operational modern research facility with a willing prior high-school graduate. Up to 20% acceleration replaces weaker institutes; no independent point or specialty recipe grant."]
+	if not owner.definition("BLD-000910").is_empty() and ResearchSupport.matches(owner.definition("BLD-000910"),owner):
+		_node(ResearchSupport.SPACE_GATE,"Terrestrial Space Studies",ages.find("Space Age"),20,ResearchSupport.ADVANCED_GATE).methods=["Enable actual land-based research study facilities, staffed by willing previously graduated high-school mentors. Maximum +20% existing education clock only; no actual orbital facility, spacecraft or travel."]
 	# Currency has one ordered ladder. The authoritative economy keeps a
 	# single OriginCoin ledger, switching representation without creating
 	# money on unlock. Currency is optional; barter remains available.
@@ -209,6 +212,7 @@ func bind(owner,catalog,base:Array)->void:
 		var gate:String=SPECIAL.get(d.id,"")
 		if PracticalSchool.alias_matches(d,owner):gate=PracticalSchool.gate(str(d.id))
 		if ResearchSupport.matches(d,owner):gate=ResearchSupport.gate(str(d.id))
+		if NoticeBoard.health_has(str(d.id)) and NoticeBoard.matches(d):gate=NoticeBoard.health_gate(str(d.id))
 		if Census.has(str(d.id)):
 			gate=Census.GATE
 			_node(gate,"Neolithic Industry",ages.find("Neolithic"),5)
@@ -353,7 +357,7 @@ func institute_bonus(owner,population:int,staffed:Array=[])->int:
 		if INSTITUTES.has(record.definition_id) and owner.is_operational(record.id):
 			bonus=maxi(bonus,int(INSTITUTES[record.definition_id]))
 			if bonus>=MAX_BONUS:return MAX_BONUS
-		elif str(record.id) in staffed and ResearchSupport.entitled(owner,record) and owner.is_operational(record.id):
+		elif str(record.id) in staffed and ResearchSupport.entitled(owner,record) and owner.is_operational(record.id) and ResearchSupport.observation_eligible(owner,record,owner.current_day()):
 			bonus=maxi(bonus,ResearchSupport.bonus(str(record.definition_id)))
 	return bonus
 func advance_day(day:int,owner,population:int,practical_staffed:Array=[])->void:

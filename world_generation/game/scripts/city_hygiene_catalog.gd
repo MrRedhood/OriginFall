@@ -2,6 +2,7 @@ extends RefCounted
 ## Three measured authored civilian facilities. Abstract in-game comfort and
 ## supply production only. No diagnosis, clinical treatment, cure, credentials,
 ## real medical recipe, wastewater quality, or infection-control claim.
+const Preventive=preload("res://game/scripts/city_preventive_care.gd")
 const Geometry=preload("res://game/scripts/city_safety_buildings.gd")
 # Preserve the original base definition, geometry, research family and
 # construction fingerprint. These are bounded *game visit* counts, not
@@ -26,12 +27,12 @@ const ROWS:={
 static var _mesh:Dictionary={}
 static var _pictures:Dictionary={}
 static func has(id:String)->bool:return ROWS.has(id)
-static func kind(id:String)->String:return "latrine" if id==LATRINE else (str(ROWS[id][2]) if has(id) else "")
-static func gate(id:String)->String:return LATRINE_GATE if id==LATRINE else (str(ROWS[id][5]) if has(id) else "")
-static func is_service(id:String)->bool:return kind(id) in ["wash","herbal","latrine"]
-static func inputs(id:String)->Dictionary:return {"rainwater":1 if id==LATRINE else 2} if id in [BATH,LATRINE] else ({"herbal_poultice":1} if id==CENTER else {})
-static func relief(id:String)->int:return 1 if id in [BATH,LATRINE] else (2 if id==CENTER else 0)
-static func visit_capacity(id:String,definition:Dictionary)->int:return LATRINE_DAILY if id==LATRINE else int(definition.get("capacity",0))
+static func kind(id:String)->String:return "preventive" if id in Preventive.IDS else "latrine" if id==LATRINE else (str(ROWS[id][2]) if has(id) else "")
+static func gate(id:String)->String:return str(Preventive.spec(id).gate) if id in Preventive.IDS else LATRINE_GATE if id==LATRINE else (str(ROWS[id][5]) if has(id) else "")
+static func is_service(id:String)->bool:return kind(id) in ["wash","herbal","latrine","preventive"]
+static func inputs(id:String)->Dictionary:return {"rainwater":1 if id==LATRINE else 2} if id in [BATH,LATRINE]+Preventive.IDS else ({"herbal_poultice":1} if id==CENTER else {})
+static func relief(id:String)->int:return 1 if id in [BATH,LATRINE]+Preventive.IDS else (2 if id==CENTER else 0)
+static func visit_capacity(id:String,definition:Dictionary)->int:return int(Preventive.spec(id).seats) if id in Preventive.IDS and Preventive.matches(definition) else LATRINE_DAILY if id==LATRINE else int(definition.get("capacity",0))
 
 ## A game-only conservative site screen. The world lacks groundwater flow
 ## and contamination transport, so no down-gradient or drinking-water safety

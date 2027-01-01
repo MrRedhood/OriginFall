@@ -1482,6 +1482,11 @@ func _visible_region_status()->String:
 	if workshop!=null and workshop.civic!=null:
 		var care:Dictionary=workshop.civic.view()
 		summary+="\n\nSupportive care: %d actual visits · %d staffed workplaces · %d lifetime clinic / %d hospital visits."%[int(care.visits_today),care.staff.size(),int(care.total_clinic_visits),int(care.total_hospital_visits)]
+		if int(care.get("memorialized_total",0))>0 or int(care.get("memorial_waiting",0))>0:
+			summary+="\nMemorial ground: %d actual burials today, %d lifetime memorials, %d awaiting burial."%[care.get("burials_today",[]).size(),int(care.get("memorialized_total",0)),int(care.get("memorial_waiting",0))]
+			for memorial in care.get("burials_today",[]):
+				summary+="\n%s (%s) · died day %d: %s."%[memorial.name,memorial.profession if not memorial.profession.is_empty() else "no recorded profession",memorial.death_day,memorial.cause]
+
 	if workshop!=null and workshop.hygiene!=null:
 		var comfort:Dictionary=workshop.hygiene.view()
 		summary+="\n\nPublic wash and comfort: %d wash visits · %d herbal supply visits · %d actual staff."%[int(comfort.today.wash),int(comfort.today.herbal),comfort.staff.size()]

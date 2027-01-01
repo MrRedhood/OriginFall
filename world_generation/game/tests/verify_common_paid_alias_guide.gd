@@ -12,7 +12,8 @@ const Market=preload("res://game/scripts/city_starter_market.gd")
 const Metals=preload("res://game/scripts/city_commissioned_metal_stock.gd")
 const Geo=preload("res://game/scripts/physical_screen_geometry.gd")
 const Variants=preload("res://game/scripts/city_manual_workshop_variants.gd")
-const LINKS:=[[Market.VISUAL,Market.ID,""],[Metals.BLOOM_VISUAL,Metals.BLOOM,"family_4_industry"]]
+const OwnedStores=preload("res://game/scripts/city_owned_storage_variants.gd")
+const LINKS:=[[Metals.BLOOM_VISUAL,Metals.BLOOM,"family_4_industry"]]
 var checks:=0
 var failures:=0
 func ck(ok:bool,label:String)->bool:
@@ -89,7 +90,22 @@ func _tier(tier:String)->void:
 	guide.browser_scroll.ensure_control_visible(guide._asset_build_button);await process_frame
 	ck((Geo.point(guide._asset_build_button,guide._asset_build_button.size)-Geo.point(guide._asset_build_button,Vector2.ZERO)).y>=48 and guide.wants_fullscreen_guide(320),"48px active charcoal review target "+tier)
 	await _click(guide._asset_build_button)
-	ck(requests==[Market.ID,Metals.BLOOM,Metals.PIT_VISUAL] and desk.visible and desk._current_def==Metals.PIT_VISUAL and desk._place.disabled,"Only exact three paid requests; Industrial gate remains locked "+tier)
+	ck(requests==[Metals.BLOOM,Metals.PIT_VISUAL] and desk.visible and desk._current_def==Metals.PIT_VISUAL and desk._place.disabled,"Only exact two paid requests; Industrial gate remains locked "+tier)
+	desk.hide()
+	# The original market visual now owns a different Copper Age paid
+	# general store. Do not send a direct store review to starter market.
+	var store:=profiles.inspect(Market.VISUAL)
+	var store_def:Dictionary=s.construction.definition(Market.VISUAL)
+	ck(OwnedStores.has(Market.VISUAL) and OwnedStores.gate(Market.VISUAL)=="family_2_industry" and s.construction.research_family(Market.VISUAL)==OwnedStores.gate(Market.VISUAL) and Classifier.building(store_def,s.catalog,s.construction).effects==["owned_storage","local_cargo_transfer"],"Exact direct paid general store/cargo owner "+tier)
+	ck(store.gameplay_connection.kind=="build" and not store.get("construction_reference_only",false) and not store.has("related_blueprint_id") and profiles.related_blueprint_id(Market.VISUAL,s.construction).is_empty(),"Active general store never aliases starter market "+tier)
+	ck(s.construction.definition(Market.ID)==Market.definition(Market.ID) and s.construction.research_family(Market.ID).is_empty() and Classifier.building(s.construction.definition(Market.ID),s.catalog,s.construction).effects.has("owned_market_distribution"),"Separate unlocked starter market owner "+tier)
+	if ck(guide.open_asset_reference(Market.VISUAL) and guide._asset_build_button.visible and guide._asset_build_button.text=="Review blueprint","Actual direct store review "+tier):
+		await process_frame
+		guide.browser_scroll.ensure_control_visible(guide._asset_build_button);await process_frame
+		await _click(guide._asset_build_button)
+		ck(requests==[Metals.BLOOM,Metals.PIT_VISUAL,Market.VISUAL] and desk.visible and desk._current_def==Market.VISUAL and desk._place.disabled,"Physical direct store remains normal locked gate "+tier)
+	desk.hide()
+	ck(desk.select_building_definition(Market.ID) and desk._current_def==Market.ID and not s.context(pos[0],pos[1]).research_gates.has(Market.ID),"Separate starter market direct plan selection, not a guide redirect "+tier)
 	desk.hide()
 	# End on a real alias so the stale owner test below still exercises it.
 	ck(guide.open_asset_reference(Metals.BLOOM_VISUAL),"Restore genuine alias for stale owner test")
@@ -105,7 +121,7 @@ func _tier(tier:String)->void:
 		ck(profiles.related_blueprint_id(link[0],owner_alt.construction).is_empty(),"Wrong exact gate cannot link "+str(link[0]))
 	profiles.construction_catalog=s.construction;profiles.bind_gameplay_scope(w,null,s.production)
 	guide.bind_workshop(s.construction,s.production,func():return s.context(pos[0],pos[1]))
-	ck(guide.open_asset_reference("BLD-000891") and not guide._asset_build_button.visible,"Unrelated historical shell has no inferred action")
+	ck(guide.open_asset_reference("BLD-003971") and not guide._asset_build_button.visible,"Unrelated historical shell has no inferred action")
 	guide._asset_build_button.pressed.emit()
 	ck(requests.size()==3,"Unrelated reference cannot emit")
 	guide.hide()
@@ -116,6 +132,12 @@ func _tier(tier:String)->void:
 	menu.search.text=Market.VISUAL;menu._populate()
 	ck(menu.matches.size()==1 and menu.matches[0].id==Market.ID and menu.selection.id==Market.ID and not menu.preview.disabled,"Exact historical market ID reveals active starter blueprint, no All plans required")
 	menu.all_plans.button_pressed=true;menu._refresh_access(true)
+	menu.search.text=Market.VISUAL;menu._populate()
+	var store_hits:Array=menu.matches.map(func(d):return d.id)
+	ck(Market.VISUAL in store_hits and Market.ID in store_hits,"Both distinct paid store and starter market remain searchable "+tier)
+	for d in menu.matches:
+		if d.id==Market.VISUAL:ck(d.get("playability")==Classifier.PLAYABLE and menu.locked.has(d.id),"Store card playable but correctly locked "+tier)
+		if d.id==Market.ID:ck(d.get("playability")==Classifier.PLAYABLE and not menu.locked.has(d.id),"Starter market remains separately unlocked "+tier)
 	for link in LINKS:
 		menu.search.text=link[0];menu._populate()
 		var hits:Array=menu.matches.map(func(d):return d.id)
@@ -137,5 +159,5 @@ func run()->void:
 	var tiers:Array=["v1"] if prior=="v1" else ["legacy","v1"]
 	for tier in tiers:await _tier(tier)
 	ProjectSettings.set_setting("application/config/v1_content_tier",prior)
-	print("COMMON_PAID_ALIAS_GUIDE_QA checks=",checks," failures=",failures," aliases=2 activated_workshops=1 tiers=",tiers.size())
+	print("COMMON_PAID_ALIAS_GUIDE_QA checks=",checks," failures=",failures," aliases=1 activated_workshops=1 activated_stores=1 tiers=",tiers.size())
 	quit(1 if failures else 0)

@@ -9,6 +9,7 @@ const SCHEMA:=1
 const LATRINE_SCHEMA:=2
 const PREVENTIVE_SCHEMA:=3
 const WASH_SITE_SCHEMA:=4
+const PREVENTIVE_SITE_SCHEMA:=5
 const MAX_DAY:=40000000
 const MAX_VISITS:=48
 const MAX_STAFF:=8
@@ -31,6 +32,7 @@ var _preventive_priority:=false
 # The switch is derived from the live route and is not a second saved owner.
 var _witness_washes:=false
 var _has_wash_witness:=false
+var _has_preventive_witness:=false
 func witness_washes(enabled:bool)->void:_witness_washes=enabled
 
 func _init(world,production,construction,camp)->void:
@@ -46,14 +48,14 @@ func preventive_view(survival,techs:Array,era:String)->Dictionary:
 	var result:Dictionary=survival.sanitation_queue(last_day)
 	var wash_sites:=0;var seats:=0
 	for site in _sites(techs,era):
-		if site.definition_id not in [Facilities.BATH,Facilities.LATRINE]:continue
+		if site.definition_id not in [Facilities.BATH,Facilities.LATRINE]+Facilities.Preventive.IDS:continue
 		wash_sites+=1;seats+=int(site.capacity)
 	result.merge({"enabled":_preventive_priority,"paid_wash_today":washed_ids().size(),"wash_sites":wash_sites,"wash_seats":mini(MAX_VISITS,seats),"rainwater_stock":_stock.available("rainwater"),"wash_water_budget":mini(_stock.available("rainwater"),maxi(0,_owned_water()-survival.living_count()))})
 	return result
 
 func _receipt(day:int,record:Dictionary={})->String:
 	var base:="hygiene-care:%s:%d"%[str(_world.world_seed),day]
-	for lane in ["latrine","wash"]:
+	for lane in ["latrine","wash","preventive"]:
 		var field:String=lane+"_sites"
 		if not record.has(field):continue
 		var ids:Array=record[field].keys();ids.sort();var rows:PackedStringArray=[]
@@ -69,6 +71,13 @@ func _existed_for_wash(b:Dictionary,day:int)->bool:
 	if b.has("demolition") and int(b.demolition.day)<day:return false
 	var definition:Dictionary=_owner.definition(Facilities.BATH)
 	if definition.is_empty() or not b.get("id") is String:return false
+	var completion:Dictionary=_stock.reservation("build:"+str(b.id)+":stage:"+str(definition.stages.size()-1))
+	return completion.get("status")=="consumed" and int(completion.get("hour",-1))>=0 and int(completion.hour)<=day*24
+
+func _existed_for_preventive(b:Dictionary,day:int)->bool:
+	if b.has("demolition") and int(b.demolition.day)<day:return false
+	var definition:Dictionary=_owner.definition(str(b.get("definition_id","")))
+	if not Facilities.Preventive.matches(definition) or not b.get("id") is String or int(b.created_day)>=day or int(b.stage_index)!=definition.stages.size():return false
 	var completion:Dictionary=_stock.reservation("build:"+str(b.id)+":stage:"+str(definition.stages.size()-1))
 	return completion.get("status")=="consumed" and int(completion.get("hour",-1))>=0 and int(completion.hour)<=day*24
 
@@ -88,6 +97,7 @@ func _sites(techs:Array,era:String)->Array:
 		if not Facilities.is_service(id) or not _owner.is_operational(str(b.id)) or not _reachable(b):continue
 		var d:Dictionary=_owner.definition(id)
 		if "research."+Facilities.gate(id) not in techs or not _stock.catalog.era_allows(era,str(d.era)):continue
+		if id in Facilities.Preventive.IDS and (not _owner.tile_placement_enabled() or not Facilities.Preventive.matches(d)):continue
 		var capacity:=Facilities.visit_capacity(id,d)
 		if id==Facilities.LATRINE:
 			if not _owner.tile_placement_enabled() or not Facilities.latrine_site_error(_world,_owner,float(b.lat),float(b.lon),_owner.current_day()).is_empty():continue
@@ -99,9 +109,10 @@ func _record(visits:Array,witness:bool=false)->Dictionary:
 	var out:Dictionary={"wash":0,"herbal":0}
 	for v in visits:
 		var lane:=Facilities.kind(v.definition_id)
-		if lane=="latrine":
-			if not out.has("latrine"):out["latrine"]=0;out["latrine_sites"]={}
-			out.latrine+=1;out.latrine_sites[v.station]=int(out.latrine_sites.get(v.station,0))+1
+		if lane in ["latrine","preventive"]:
+			var field:String=lane+"_sites"
+			if not out.has(lane):out[lane]=0;out[field]={}
+			out[lane]+=1;out[field][v.station]=int(out[field].get(v.station,0))+1
 		else:
 			out[lane]+=1
 			if lane=="wash" and witness:
@@ -112,7 +123,8 @@ func _requirements(record:Dictionary)->Dictionary:
 	var out:Dictionary={}
 	var wash:=int(record.get("wash",0));var herbs:=int(record.get("herbal",0))
 	var pit:=int(record.get("latrine",0))
-	if wash>0 or pit>0:out["rainwater"]=wash*2+pit
+	var preventive:=int(record.get("preventive",0))
+	if wash>0 or pit>0 or preventive>0:out["rainwater"]=wash*2+pit+preventive*2
 	if herbs>0:out["herbal_poultice"]=herbs
 	return out
 func staff_assignments()->Array:return _staff.duplicate(true)
@@ -125,7 +137,7 @@ func benefits()->Dictionary:
 func washed_ids()->Array:
 	var out:Array=[]
 	for visit in _visits:
-		if Facilities.kind(visit.definition_id) in ["wash","latrine"]:out.append(str(visit.entity_id))
+		if Facilities.kind(visit.definition_id) in ["wash","latrine","preventive"]:out.append(str(visit.entity_id))
 	return out
 
 func expected_reservation_ids()->Dictionary:
@@ -152,18 +164,21 @@ func report_since(day:int)->Array:
 		for id in counts.latrine_sites:
 			if int(_pit_used.get(id,0))>=Facilities.LATRINE_CAPACITY:closed+=1
 		message="Comfort services: %d wash, %d herbal, %d latrine visits; %d pits newly full/closed. %s%s."%[counts.wash,counts.herbal,counts.latrine,closed,", ".join(names),more]
+	if counts.has("preventive"):message+=" %d targeted preventive washes."%int(counts.preventive)
 	return [{"key":"hygiene-care:%d"%last_day,"day":last_day,"kind":"event","text":message.left(240)}]
 
 func advance_day(day:int,survival,techs:Array,era:String,occupied_ids:Array=[],care_patients:Array=[],careers=null)->Dictionary:
 	if day==last_day:return {"ok":true,"day":day,"events":[]}
 	if day!=last_day+1 or day>MAX_DAY or survival==null or not survival.synchronized(day-1) or _owner.current_day()!=day or _owner.pending_work() or _stock.clock!=day*24 or _stock.is_tick_pending():return {"ok":false,"reason":"Comfort services require completed local day and preceding citizen registry."}
+	var sites:=_sites(techs,era)
+	var has_preventive:bool=sites.any(func(site):return site.definition_id in Facilities.Preventive.IDS)
 	var people:Dictionary={};var candidates:Array=[];var risks:Dictionary={}
 	for p in survival.all_residents():
 		var id:=str(p.entity_id);people[id]=p
 		if not p.alive or int(p.joined_day)>=day or day-int(p.birth_day)<5*365 or id in occupied_ids or id in care_patients:continue
-		var need:Dictionary=survival.sanitation_need(id) if _preventive_priority else {}
+		var need:Dictionary=survival.sanitation_need(id) if _preventive_priority or has_preventive else {}
 		var exposed:int=int(need.get("exposure",0));var ill:int=int(need.get("illness_days",0))
-		if _preventive_priority and (exposed>0 or ill>0):risks[id]={"exposure":exposed,"illness_days":ill}
+		if (_preventive_priority or has_preventive) and (exposed>0 or ill>0):risks[id]={"exposure":exposed,"illness_days":ill}
 		if int(p.wellbeing)<95 or risks.has(id):candidates.append(id)
 	candidates.sort_custom(func(a,b):return int(people[a].wellbeing)<int(people[b].wellbeing) if people[a].wellbeing!=people[b].wellbeing else str(a)<str(b))
 	var pool:Array=[]
@@ -175,9 +190,11 @@ func advance_day(day:int,survival,techs:Array,era:String,occupied_ids:Array=[],c
 	var limit:=maxi(0,MAX_VISITS-care_patients.size());var water_reserve:int=survival.living_count()
 	var reserve_available:=maxi(0,_owned_water()-water_reserve)
 	if _history.size()<MAX_HISTORY:
-		var sites:=_sites(techs,era)
-		if _preventive_priority:
+		if _preventive_priority or has_preventive:
 			sites.sort_custom(func(a,b):
+				var ap:bool=a.definition_id in Facilities.Preventive.IDS
+				var bp:bool=b.definition_id in Facilities.Preventive.IDS
+				if ap!=bp:return ap
 				var aw:bool=a.definition_id in [Facilities.BATH,Facilities.LATRINE]
 				var bw:bool=b.definition_id in [Facilities.BATH,Facilities.LATRINE]
 				return aw if aw!=bw else str(a.station)<str(b.station))
@@ -188,14 +205,14 @@ func advance_day(day:int,survival,techs:Array,era:String,occupied_ids:Array=[],c
 			var type:=str(site.definition_id);var inputs:=Facilities.inputs(type);var seats:=mini(int(site.capacity),limit)
 			for resource in inputs:
 				seats=mini(seats,floori(float(maxi(0,_stock.available(resource)-int(needed.get(resource,0))))/float(inputs[resource])))
-			if type in [Facilities.BATH,Facilities.LATRINE]:seats=mini(seats,floori(float(maxi(0,reserve_available-int(needed.get("rainwater",0))))/float(inputs["rainwater"])))
+			if type in [Facilities.BATH,Facilities.LATRINE]+Facilities.Preventive.IDS:seats=mini(seats,floori(float(maxi(0,reserve_available-int(needed.get("rainwater",0))))/float(inputs["rainwater"])))
 			if seats<=0:continue
 			var served:Array=[]
 			var ordered:=candidates
-			if _preventive_priority:
-				var wash:bool=type in [Facilities.BATH,Facilities.LATRINE]
+			if type in Facilities.Preventive.IDS or _preventive_priority:
+				var wash:bool=type in [Facilities.BATH,Facilities.LATRINE]+Facilities.Preventive.IDS
 				if wash:
-					ordered=candidates.duplicate()
+					ordered=candidates.filter(func(id):return risks.has(id)) if type in Facilities.Preventive.IDS else candidates.duplicate()
 					ordered.sort_custom(func(a,b):
 						var ar:Dictionary=risks.get(a,{});var br:Dictionary=risks.get(b,{})
 						var ae:int=int(ar.get("exposure",0));var be:int=int(br.get("exposure",0))
@@ -207,6 +224,8 @@ func advance_day(day:int,survival,techs:Array,era:String,occupied_ids:Array=[],c
 					# A high-wellbeing exposure-only candidate never spends
 					# a herbal kit; those are supportive visits, not washing.
 					ordered=candidates.filter(func(id):return int(people[id].wellbeing)<95)
+			elif has_preventive:
+				ordered=candidates.filter(func(id):return int(people[id].wellbeing)<95)
 			for candidate in ordered:
 				if served.size()>=seats:break
 				if candidate==worker or _roll(day,str(candidate),site.station)<250:continue
@@ -224,6 +243,7 @@ func advance_day(day:int,survival,techs:Array,era:String,occupied_ids:Array=[],c
 		if not _stock.consume_reservation(receipt):_stock.release_reservation(receipt);return {"ok":false,"reason":"Actual comfort supply consumption failed"}
 		_history[str(day)]=record
 		if record.has("wash_sites"):_has_wash_witness=true
+		if record.has("preventive_sites"):_has_preventive_witness=true
 		for id in record.get("latrine_sites",{}):_pit_used[id]=int(_pit_used.get(id,0))+int(record.latrine_sites[id])
 	last_day=day;_visits=visits;_staff=staff
 	return {"ok":true,"day":day,"events":report_since(day-1)}
@@ -242,6 +262,10 @@ func validate_research(purchased:Dictionary)->bool:
 		earliest[lane]=mini(int(earliest.get(lane,MAX_DAY+1)),first)
 	for key in _history:
 		var day:=int(key)
+		for station in _history[key].get("preventive_sites",{}):
+			var b:Dictionary=_owner.get_instance(station)
+			var gate:=Facilities.gate(str(b.get("definition_id","")))
+			if gate.is_empty() or not purchased.has(gate) or not _whole(purchased[gate],0,day) or not _existed_for_preventive(b,day):return false
 		for lane in ["wash","herbal","latrine"]:
 			if int(_history[key].get(lane,0))<=0:continue
 			var gate:=Facilities.gate(Facilities.LATRINE if lane=="latrine" else (Facilities.BATH if lane=="wash" else Facilities.CENTER))
@@ -252,6 +276,7 @@ func snapshot()->Dictionary:
 	var result:Dictionary={"schema":SCHEMA if _pit_used.is_empty() else LATRINE_SCHEMA,"last_day":last_day,"start_day":start_day,"history":_history.duplicate(true),"staff":_staff.duplicate(true),"visits":_visits.duplicate(true)}
 	if _preventive_priority:result.schema=PREVENTIVE_SCHEMA;result["preventive_priority"]=true
 	if _has_wash_witness:result.schema=WASH_SITE_SCHEMA
+	if _has_preventive_witness:result.schema=PREVENTIVE_SITE_SCHEMA
 	return result
 
 func restore(raw:Variant,completed_day:int,survival,production_data:Dictionary)->bool:
@@ -259,16 +284,16 @@ func restore(raw:Variant,completed_day:int,survival,production_data:Dictionary)-
 	if raw==null or (raw is Dictionary and raw.is_empty()):
 		for id in production_data.reservations:
 			if str(id).begins_with("hygiene-care:"):return false
-		last_day=survival.last_day;start_day=last_day;_history={};_pit_used={};_staff=[];_visits=[];_preventive_priority=false;_has_wash_witness=false;_witness_washes=false;return last_day>=maxi(0,completed_day-1) and last_day<=completed_day
-	if not raw is Dictionary or not _whole(raw.get("schema"),SCHEMA,WASH_SITE_SCHEMA) or not _whole(raw.get("last_day"),maxi(0,completed_day-1),completed_day) or not _whole(raw.get("start_day"),0,int(raw.last_day)):return false
+		last_day=survival.last_day;start_day=last_day;_history={};_pit_used={};_staff=[];_visits=[];_preventive_priority=false;_has_wash_witness=false;_has_preventive_witness=false;_witness_washes=false;return last_day>=maxi(0,completed_day-1) and last_day<=completed_day
+	if not raw is Dictionary or not _whole(raw.get("schema"),SCHEMA,PREVENTIVE_SITE_SCHEMA) or not _whole(raw.get("last_day"),maxi(0,completed_day-1),completed_day) or not _whole(raw.get("start_day"),0,int(raw.last_day)):return false
 	var priority:bool=raw.has("preventive_priority")
 	if priority and (int(raw.schema)<PREVENTIVE_SCHEMA or raw.size()!=7 or not raw.get("preventive_priority") is bool or not raw.preventive_priority):return false
 	if not priority and int(raw.schema)==PREVENTIVE_SCHEMA:return false
-	if int(raw.schema)==WASH_SITE_SCHEMA and raw.size()!=(7 if priority else 6):return false
+	if int(raw.schema)>=WASH_SITE_SCHEMA and raw.size()!=(7 if priority else 6):return false
 	var day:=int(raw.last_day)
 	if not (survival.synchronized(day) or (day>0 and day==completed_day and survival.synchronized(day-1))):return false
 	if not raw.get("history") is Dictionary or raw.history.size()>MAX_HISTORY or not raw.get("staff") is Array or raw.staff.size()>MAX_STAFF or not raw.get("visits") is Array or raw.visits.size()>MAX_VISITS:return false
-	var history:Dictionary={};var expected:Dictionary={};var fills:Dictionary={};var has_wash_witness:=false
+	var history:Dictionary={};var expected:Dictionary={};var fills:Dictionary={};var has_wash_witness:=false;var has_preventive_witness:=false
 	for key in raw.history:
 		var r=raw.history[key]
 		if not key is String or not key.is_valid_int() or str(int(key))!=key or int(key)<=int(raw.start_day) or int(key)>day or not r is Dictionary or not _whole(r.get("wash"),0,MAX_VISITS) or not _whole(r.get("herbal"),0,MAX_VISITS):return false
@@ -287,7 +312,7 @@ func restore(raw:Variant,completed_day:int,survival,production_data:Dictionary)-
 			if counted!=int(r.latrine):return false
 			daily["latrine"]=counted;daily["latrine_sites"]=per_site
 		if r.has("wash_sites"):
-			if int(raw.schema)!=WASH_SITE_SCHEMA or not r.wash_sites is Dictionary or r.wash_sites.is_empty() or r.wash_sites.size()>MAX_STAFF:return false
+			if int(raw.schema)<WASH_SITE_SCHEMA or not r.wash_sites is Dictionary or r.wash_sites.is_empty() or r.wash_sites.size()>MAX_STAFF:return false
 			var counted:=0;var per_site:Dictionary={}
 			for id in r.wash_sites:
 				if not id is String:return false
@@ -297,13 +322,26 @@ func restore(raw:Variant,completed_day:int,survival,production_data:Dictionary)-
 				var units:=int(r.wash_sites[id]);counted+=units;per_site[id]=units
 			if counted!=int(r.wash):return false
 			daily["wash_sites"]=per_site;has_wash_witness=true
+		if r.has("preventive"):
+			if int(raw.schema)!=PREVENTIVE_SITE_SCHEMA or not _owner.tile_placement_enabled() or not _whole(r.preventive,1,MAX_VISITS) or not r.get("preventive_sites") is Dictionary or r.preventive_sites.is_empty() or r.preventive_sites.size()>MAX_STAFF:return false
+			var counted:=0;var per_site:Dictionary={}
+			for id in r.preventive_sites:
+				if not id is String:return false
+				var instance:Dictionary=_owner.get_instance(id)
+				var type:=str(instance.get("definition_id",""))
+				if type not in Facilities.Preventive.IDS or not _reachable(instance) or not _existed_for_preventive(instance,int(key)):return false
+				if not _whole(r.preventive_sites[id],1,Facilities.visit_capacity(type,_owner.definition(type))):return false
+				var units:=int(r.preventive_sites[id]);counted+=units;per_site[id]=units
+			if counted!=int(r.preventive):return false
+			daily["preventive"]=counted;daily["preventive_sites"]=per_site;has_preventive_witness=true
 		if r.size()!=daily.size():return false
-		var total:=int(daily.wash)+int(daily.herbal)+int(daily.get("latrine",0))
+		var total:=int(daily.wash)+int(daily.herbal)+int(daily.get("latrine",0))+int(daily.get("preventive",0))
 		if total<1 or total>MAX_VISITS:return false
 		var receipt:=_receipt(int(key),daily);var held:Dictionary=_stock.reservation(receipt)
 		if held.get("status")!="consumed" or int(held.get("hour",-1))!=int(key)*24 or held.get("requirements")!=_requirements(daily):return false
 		expected[receipt]=true;history[key]=daily
-	if (int(raw.schema)==WASH_SITE_SCHEMA)!=has_wash_witness:return false
+	if int(raw.schema)<PREVENTIVE_SITE_SCHEMA and (int(raw.schema)==WASH_SITE_SCHEMA)!=has_wash_witness:return false
+	if (int(raw.schema)==PREVENTIVE_SITE_SCHEMA)!=has_preventive_witness:return false
 	if int(raw.schema)<PREVENTIVE_SCHEMA and (int(raw.schema)==LATRINE_SCHEMA)!=(not fills.is_empty()):return false
 	for id in production_data.reservations:
 		if str(id).begins_with("hygiene-care:") and not expected.has(id):return false
@@ -316,6 +354,7 @@ func restore(raw:Variant,completed_day:int,survival,production_data:Dictionary)-
 		if int(p.joined_day)>=day or day-int(p.birth_day)<18*365 or (int(p.death_day)>=0 and int(p.death_day)<day):return false
 		if b.is_empty() or b.definition_id!=r.definition_id or int(b.created_day)>=day or int(b.stage_index)!=_owner.definition(r.definition_id).stages.size() or not _reachable(b):return false
 		if r.definition_id==Facilities.BATH and not _existed_for_wash(b,day):return false
+		if r.definition_id in Facilities.Preventive.IDS and not _existed_for_preventive(b,day):return false
 		workers[r.entity_id]=r;sites[r.station]=0
 	var seen:Dictionary={}
 	for r in raw.visits:
@@ -329,4 +368,4 @@ func restore(raw:Variant,completed_day:int,survival,production_data:Dictionary)-
 		if sites[station]==0:return false
 	var totals:=_record(raw.visits,history.get(str(day),{}).has("wash_sites"))
 	if totals!=history.get(str(day),{"wash":0,"herbal":0}):return false
-	last_day=day;start_day=int(raw.start_day);_history=history;_pit_used=fills;_staff=raw.staff.duplicate(true);_visits=raw.visits.duplicate(true);_preventive_priority=priority;_has_wash_witness=has_wash_witness;_witness_washes=false;return true
+	last_day=day;start_day=int(raw.start_day);_history=history;_pit_used=fills;_staff=raw.staff.duplicate(true);_visits=raw.visits.duplicate(true);_preventive_priority=priority;_has_wash_witness=has_wash_witness;_has_preventive_witness=has_preventive_witness;_witness_washes=false;return true

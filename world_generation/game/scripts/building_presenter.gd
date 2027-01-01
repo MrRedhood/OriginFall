@@ -9,6 +9,7 @@ const Campus = preload("res://game/scripts/campus_catalog.gd")
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
 const ExtraHousing=preload("res://game/scripts/city_housing_expansion.gd")
+const FieldAliases=preload("res://game/scripts/city_crop_field_aliases.gd")
 const CropVisuals=preload("res://game/scripts/city_crop_visuals.gd")
 const CivicVariants=preload("res://game/scripts/city_civic_variant_catalog.gd")
 const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
@@ -468,13 +469,19 @@ func _validated_rows(raw,limit:int,max_distance_m:float)->Dictionary:
 			if not Footpath.valid_surface(r.get("path_surface"),str(r.definition_id)):return {"ok":false}
 			row["path_surface"]=r.path_surface.duplicate(true)
 		elif r.has("path_surface"):return {"ok":false}
-		if Plots.is_plot(str(r.definition_id)):
-			if not Plots.valid_size(r.get("plot_width"),r.get("plot_depth"),str(r.definition_id)):return {"ok":false}
+		var alias_plot:bool=FieldAliases.has(str(r.definition_id)) and r.has("plot_width")
+		var plot_model:=FieldAliases.render_plot(str(r.definition_id)) if alias_plot else str(r.definition_id)
+		if Plots.is_plot(str(r.definition_id)) or alias_plot:
+			if alias_plot:
+				var dimensions:=FieldAliases.dimensions(str(r.definition_id))
+				if r.get("plot_width")!=dimensions.x or r.get("plot_depth")!=dimensions.y:return {"ok":false}
+			if not Plots.valid_size(r.get("plot_width"),r.get("plot_depth"),plot_model):return {"ok":false}
 			row["plot_width"]=int(r.plot_width);row["plot_depth"]=int(r.plot_depth)
 			if not Plots.valid_surface(r.get("plot_surface"),row.plot_width,row.plot_depth):return {"ok":false}
 			row["plot_surface"]=r.plot_surface.duplicate(true)
 			if r.has("crop_visual"):
-				if not Plots.is_farm(str(r.definition_id)) or not CropVisuals.valid_state(r.crop_visual):return {"ok":false}
+				if not Plots.is_farm(plot_model) or not CropVisuals.valid_state(r.crop_visual):return {"ok":false}
+				if alias_plot and not r.crop_visual.is_empty() and str(r.crop_visual.crop) not in FieldAliases.crops(str(r.definition_id)):return {"ok":false}
 				row["crop_visual"]=r.crop_visual.duplicate(true)
 		elif r.has("crop_visual") or r.has("plot_width") or r.has("plot_depth") or r.has("plot_surface"):return {"ok":false}
 		if r.has("portable_phase"):
@@ -786,24 +793,25 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 			if _eligible_for_batch(row,d,state):_store_batch(key,mesh,asset_id,"procedural_outdoor_light",str(d.id),pos,yaw,state)
 			else:_individual(key,mesh,str(d.id),pos,yaw,state,row);_last[key]=asset_id
 			continue
+		if Plots.is_plot(str(row.definition_id)) or (FieldAliases.has(str(row.definition_id)) and row.has("plot_width")):
+			var signature:=[row.definition_id,row.plot_width,row.plot_depth,row.plot_surface,row.get("crop_visual",{})]
+			var mesh:Mesh=null
+			if _visible_nodes.has(key) and _visible_nodes[key].get_meta("plot_signature",[])==signature:mesh=_visible_nodes[key].mesh
+			else:
+				var plot_model:=FieldAliases.render_plot(str(row.definition_id)) if FieldAliases.has(str(row.definition_id)) else str(row.definition_id)
+				var base:=Plots.mesh(plot_model,row.plot_width,row.plot_depth,row.plot_surface)
+				mesh=CropVisuals.decorate(base,row.plot_width,row.plot_depth,row.plot_surface,row.get("crop_visual",{})) if base!=null else null
+			if mesh==null:unresolved+=1;continue
+			_individual(key,mesh,row.definition_id,pos,yaw,state,row)
+			_visible_nodes[key].set_meta("plot_signature",signature);_visible_nodes[key].cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			_last[key]=str(row.definition_id)+"_plot";_last_state[key]=state
+			continue
 		if (Exteriors.has(str(row.definition_id)) and not d.get("authored_winnowing_yard",false) and not d.get("authored_root_cellar",false) and not d.get("authored_notice_board",false) and not d.get("authored_material_trade",false) and not d.get("authored_timber_raw_tank",false) and not d.get("authored_aux_supply",false) and not d.get("authored_tailor",false)) or SafetyBuildings.has(str(row.definition_id)) or TrainingBuildings.has(str(row.definition_id)) or StorageBuildings.has(str(row.definition_id)) or Industry.has(str(row.definition_id)) or ExtraHousing.has(str(row.definition_id)) or CivicVariants.has(str(row.definition_id)) or SpecialStorage.has(str(row.definition_id)) or HaulCatalog.has(str(row.definition_id)) or RecipeVariants.has(str(row.definition_id)) or RawWaterCatalog.has(str(row.definition_id)) or HygieneCatalog.has(str(row.definition_id)) or PracticalSchool.has(str(row.definition_id)) or SurfaceCatalog.has(str(row.definition_id)) or SnackCatalog.has(str(row.definition_id)) or MasonryCatalog.has(str(row.definition_id)) or PortableCatalog.has(str(row.definition_id)):
 			var mesh:=ExteriorArt.mesh(str(row.definition_id)) if Exteriors.has(str(row.definition_id)) else SafetyBuildings.mesh(str(row.definition_id)) if SafetyBuildings.has(str(row.definition_id)) else TrainingBuildings.mesh(str(row.definition_id)) if TrainingBuildings.has(str(row.definition_id)) else StorageBuildings.mesh(str(row.definition_id)) if StorageBuildings.has(str(row.definition_id)) else Industry.mesh(str(row.definition_id)) if Industry.has(str(row.definition_id)) else ExtraHousing.mesh(str(row.definition_id)) if ExtraHousing.has(str(row.definition_id)) else CivicVariants.mesh(str(row.definition_id)) if CivicVariants.has(str(row.definition_id)) else SpecialStorage.mesh(str(row.definition_id)) if SpecialStorage.has(str(row.definition_id)) else HaulCatalog.mesh(str(row.definition_id)) if HaulCatalog.has(str(row.definition_id)) else RecipeVariants.mesh(str(row.definition_id)) if RecipeVariants.has(str(row.definition_id)) else RawWaterCatalog.mesh(str(row.definition_id)) if RawWaterCatalog.has(str(row.definition_id)) else HygieneCatalog.mesh(str(row.definition_id)) if HygieneCatalog.has(str(row.definition_id)) else PracticalSchool.mesh(str(row.definition_id)) if PracticalSchool.has(str(row.definition_id)) else SurfaceCatalog.mesh(str(row.definition_id)) if SurfaceCatalog.has(str(row.definition_id)) else SnackCatalog.mesh(str(row.definition_id)) if SnackCatalog.has(str(row.definition_id)) else MasonryCatalog.mesh(str(row.definition_id)) if MasonryCatalog.has(str(row.definition_id)) else PortableCatalog.mesh(str(row.definition_id))
 			if mesh==null:unresolved+=1;continue
 			var asset_id:=str(row.definition_id)+"_fixed"
 			if _eligible_for_batch(row,d,state):_store_batch(key,mesh,asset_id,"procedural_fixed",str(d.id),pos,yaw,state)
 			else:_individual(key,mesh,str(d.id),pos,yaw,state,row);_last[key]=asset_id
-			continue
-		if Plots.is_plot(str(row.definition_id)):
-			var signature:=[row.definition_id,row.plot_width,row.plot_depth,row.plot_surface,row.get("crop_visual",{})]
-			var mesh:Mesh=null
-			if _visible_nodes.has(key) and _visible_nodes[key].get_meta("plot_signature",[])==signature:mesh=_visible_nodes[key].mesh
-			else:
-				var base:=Plots.mesh(row.definition_id,row.plot_width,row.plot_depth,row.plot_surface)
-				mesh=CropVisuals.decorate(base,row.plot_width,row.plot_depth,row.plot_surface,row.get("crop_visual",{})) if base!=null else null
-			if mesh==null:unresolved+=1;continue
-			_individual(key,mesh,row.definition_id,pos,yaw,state,row)
-			_visible_nodes[key].set_meta("plot_signature",signature);_visible_nodes[key].cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			_last[key]=str(row.definition_id)+"_plot";_last_state[key]=state
 			continue
 		if Footpath.is_route(str(row.definition_id)):
 			if not _render_footpath(row,pos,yaw,state):unresolved+=1
@@ -880,6 +888,9 @@ func inspection_candidates()->Array:
 func preview_mesh(id:String)->Mesh:
 	if not _visual_defs.has(id) or Footpath.is_route(id):return null
 	if Plots.is_plot(id):return Plots.mesh(id,Plots.minimum(id),Plots.minimum(id))
+	if FieldAliases.matches(_visual_defs[id]):
+		var dims:=FieldAliases.dimensions(id)
+		return Plots.mesh(FieldAliases.render_plot(id),dims.x,dims.y)
 	if SafetyBuildings.has(id):return SafetyBuildings.mesh(id)
 	if TrainingBuildings.has(id):return TrainingBuildings.mesh(id)
 	if StorageBuildings.has(id):return StorageBuildings.mesh(id)

@@ -262,7 +262,7 @@ func advance_day(day:int,survival,techs:Array,era:String,workers_already_used:in
 					var bonus:=ResearchSupport.bonus(definition_id)
 					if Research.INSTITUTES.has(definition_id) and _owner.is_operational(str(site.id)):
 						previous_boost=maxi(previous_boost,int(Research.INSTITUTES[definition_id]))
-					if bonus<=previous_boost or (ResearchSupport.minimum_grade(definition_id)==2 and advanced_worker.is_empty()) or not ResearchSupport.entitled(_owner,site) or "research."+ResearchSupport.gate(definition_id) not in techs or not _owner.is_operational(str(site.id)):continue
+					if bonus<=previous_boost or (ResearchSupport.minimum_grade(definition_id)==2 and advanced_worker.is_empty()) or not ResearchSupport.entitled(_owner,site) or "research."+ResearchSupport.gate(definition_id) not in techs or not _owner.is_operational(str(site.id)) or not ResearchSupport.observation_eligible(_owner,site,day):continue
 					var definition:Dictionary=_owner.definition(definition_id)
 					var required:int=_owner.ERA_ORDER.find(Camp.required(definition,_owner.ERA_ORDER,true))
 					if required<0 or rank<required or (bonus>=20 and rank<_owner.ERA_ORDER.find("Modern")):continue
@@ -343,7 +343,7 @@ func validate_practical_mentors(careers)->bool:
 			var support_shift:Dictionary=shifts.get(row.entity_id,{})
 			if support_shift.get("role")!="teacher" or support_shift.get("station")!=row.school_id or not careers.willing(str(row.entity_id),"teacher",self):return false
 			var support_site:Dictionary=_owner.get_instance(str(row.school_id));var support_def:Dictionary=_owner.definition(def_id)
-			if support_site.is_empty() or str(support_site.definition_id)!=def_id or not ResearchSupport.matches(support_def,_owner) or "research."+ResearchSupport.gate(def_id) not in support_site.get("accepted_techs",[]) or int(support_site.created_day)>=last_day or int(support_site.stage_index)!=support_def.stages.size():return false
+			if support_site.is_empty() or str(support_site.definition_id)!=def_id or not ResearchSupport.matches(support_def,_owner) or "research."+ResearchSupport.gate(def_id) not in support_site.get("accepted_techs",[]) or int(support_site.created_day)>=last_day or int(support_site.stage_index)!=support_def.stages.size() or not ResearchSupport.observation_eligible(_owner,support_site,last_day):return false
 			continue
 		var tier:int=TIERS.find(row.tier)
 		var definition:Dictionary=_owner.definition(def_id)

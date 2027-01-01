@@ -6,6 +6,7 @@ const API_VERSION:=1
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
 const ExtraHousing=preload("res://game/scripts/city_housing_expansion.gd")
+const FieldAliases=preload("res://game/scripts/city_crop_field_aliases.gd")
 const CropVisuals=preload("res://game/scripts/city_crop_visuals.gd")
 const CivicVariants=preload("res://game/scripts/city_civic_variant_catalog.gd")
 const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
@@ -208,13 +209,21 @@ func render_snapshot(lat:float,lon:float,max_distance_m:float,limit:int)->Dictio
 		var xy:Array=world.local_xy(float(r.lat),float(r.lon))
 		var row:={"id":str(r.id),"definition_id":str(r.definition_id),"status":str(r.status),"condition":int(r.condition),"orientation_deg":int(r.get("orientation_deg",0)),"distance_m":float(r.distance_m),"position":[float(xy[0]),float(r.height_m)-float(world.anchor_height),float(xy[1])]}
 		if r.has("portable_phase"):row["portable_phase"]=int(r.portable_phase)
-		if Plots.is_plot(str(row.definition_id)):
+		var alias_plot:=false
+		if FieldAliases.has(str(row.definition_id)):
+			alias_plot=FieldAliases.supported(owner.definition(str(row.definition_id)),owner) and FieldAliases.admitted(owner.definition(str(row.definition_id)),owner.get_instance(str(row.id)))
+			if alias_plot:
+				# Original local dimensions plus existing orientation, not the
+				# rotated tile width/depth fed through a second rotation.
+				var dimensions:=FieldAliases.dimensions(str(row.definition_id))
+				r["plot_width"]=dimensions.x;r["plot_depth"]=dimensions.y
+		if Plots.is_plot(str(row.definition_id)) or alias_plot:
 			row["plot_width"]=int(r.plot_width);row["plot_depth"]=int(r.plot_depth)
 			var projection:=_surface_for_plot(world,owner,r,work_budget)
 			if not projection.ok:return {"ok":false,"reason":"plot_surface_unavailable"}
 			if projection.pending:pending_routes+=1;continue
 			row["plot_surface"]=projection.samples
-			if Plots.is_farm(str(row.definition_id)) and row.status in ["complete","repairing"] and _farms_ref!=null:
+			if (Plots.is_farm(str(row.definition_id)) or alias_plot) and row.status in ["complete","repairing"] and _farms_ref!=null:
 				var crop:=CropVisuals.from_owner(_farms_ref.get_ref(),row.id)
 				if not crop.is_empty():row["crop_visual"]=crop
 		if Lights.has(str(row.definition_id)) and _lighting_ref!=null:

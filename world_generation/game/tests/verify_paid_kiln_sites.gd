@@ -16,6 +16,7 @@ const TILE:="BLD-000282"
 const TARGETS:={"ball_clay":12,"fireclay":36,"alluvial_clay":80,"river_gravel":16,"limestone":24}
 const FIRECLAY_SHA:="9efa166724cff50bd222b88f8c41d520eaeb97dcd6e34252d7ea9f8215c85fbd"
 const SILICA_GEOGRAPHY_SHA:="842c982b6fc00c2cc0e560974b02703bd4d0e7376128668b887617ade5006f60"
+const OUTCROP_GEOGRAPHY_SHA:="46d094e59f092ca6e946f3687a0f1f2cd9b8e29798853075fdd1d4c6e19b8cdc"
 const OLD_GEOGRAPHY_SHA:="db45f2129f493bc88717482226e9d4f616666d422307da7595c55c5a8d1688ff"
 
 # Pin the exact additive population separately so no old record can change,
@@ -24,7 +25,7 @@ func exact_silica_additions(rows:Dictionary)->bool:
 	return rows.size()==201 and rows.values().filter(func(r):return r.resource_id=="chert").size()==98 and rows.values().filter(func(r):return r.resource_id=="flint").size()==103 and JSON.stringify(rows,"",true,true).sha256_text()==SILICA_GEOGRAPHY_SHA
 
 func collect_sources(w,s)->bool:
-	var seen:Dictionary={};var old:Dictionary={};var silica:Dictionary={};var historical_fireclay:Dictionary={};var totals:Dictionary={};var samples:=0;var ball_samples:=0;var first:Dictionary={};var first_ball:Dictionary={}
+	var prior_unchanged:=true;var outcrops:Dictionary={};var seen:Dictionary={};var old:Dictionary={};var silica:Dictionary={};var historical_fireclay:Dictionary={};var totals:Dictionary={};var samples:=0;var ball_samples:=0;var first:Dictionary={};var first_ball:Dictionary={}
 	for i in 5:
 		for z in range(120000,1400000,60000):
 			var center:float=(float(i)+.5)*float(w.side_length_m)/5.0
@@ -35,7 +36,10 @@ func collect_sources(w,s)->bool:
 					var ij:=Loose.source_indices(w,p[0],p[1]);var k:=str(ij)
 					if seen.has(k):continue
 					seen[k]=true
+					var previous:=Loose.geographic_source(w,ij[0],ij[1],true,false)
 					var source:=Loose.geographic_source(w,ij[0],ij[1])
+					if not previous.is_empty() and previous!=source:prior_unchanged=false
+					if previous.is_empty() and not source.is_empty():outcrops[k]=source
 					if source.is_empty():continue
 					var id:String=source.resource_id
 					if id=="fireclay":
@@ -52,14 +56,15 @@ func collect_sources(w,s)->bool:
 						ball_samples+=1
 						if first_ball.is_empty() and Seeds.accessible(w,source.lat,source.lon,0):first_ball=source
 					elif id in ["chert","flint"]:silica[k]=source
-					elif id!="river_magnetite_sand":old[k]=source
+					elif id!="river_magnetite_sand" and not previous.is_empty():old[k]=previous
 					if not TARGETS.has(id) or int(totals.get(id,0))>=int(TARGETS[id]) or not Seeds.accessible(w,source.lat,source.lon,0):continue
 					var r:Dictionary=s.gather_loose(source.id,source.lat,source.lon,0)
 					if r.ok:
 						totals[id]=int(totals.get(id,0))+int(r.units)
 						ck(s.loose.sites[source.id].remaining==source.capacity-r.units,"Actual finite source debit "+id)
 						if id in ["fireclay","ball_clay"]:ck(r.units==3 and not s.gather_loose(source.id,source.lat,source.lon,0).ok,"Exact daily clay cap "+id)
-	ck(seen.size()==3630 and old.size()==1337 and JSON.stringify(old,"",true,true).sha256_text()==OLD_GEOGRAPHY_SHA and exact_silica_additions(silica),"All 1337 historical source definitions unchanged, exact 201 additive silica sources in same 3630-cell audit")
+	ck(prior_unchanged and seen.size()==3630 and old.size()==1337 and JSON.stringify(old,"",true,true).sha256_text()==OLD_GEOGRAPHY_SHA and exact_silica_additions(silica),"All 1337 historical source definitions unchanged, exact 201 additive silica sources in same 3630-cell audit")
+	ck(outcrops.size()==128 and outcrops.values().all(func(row):return row.resource_id=="gypsum_rock") and JSON.stringify(outcrops,"",true,true).sha256_text()==OUTCROP_GEOGRAPHY_SHA,"Exact 128 gypsum-only new outcrops in this river transect; no copper, cassiterite or old source replacement")
 	if not ck(not first.is_empty() and TARGETS.keys().all(func(k):return int(totals.get(k,0))>=int(TARGETS[k])),"Actual finite required mineral materials: "+str(totals)):return false
 	ck(historical_fireclay.size()==226 and JSON.stringify(historical_fireclay,"",true,true).sha256_text()==FIRECLAY_SHA,"All previously authorized fireclay sources remain exact")
 	if not ck(not first_ball.is_empty(),"Actual eligible ball clay margin"):return false
@@ -170,7 +175,7 @@ func run()->void:
 	if not ck(w.configure_virtual(20261230,1500000,0,9) and e.initialize(w,Plants.new(w.world_seed),null,false) and s.configure(w) and s.ensure_gathering(e),"Actual normal V2 owner"):quit(1);return
 	s.set_site_async_generation(false)
 	var catalog_sha:String=s.catalog.digest;var fingerprint:String=s.construction.catalog_fingerprint()
-	ck((fingerprint=="70df2c9d518092d6fd03c3b17bc29145c6dcd058b32b388d69482edc1d6af54b" or s.construction._predecessor_definition_ids("70df2c9d518092d6fd03c3b17bc29145c6dcd058b32b388d69482edc1d6af54b").has(COMPLEX)) and s.catalog.list_recipes().size()==855,"No changed historical building definitions or recipes")
+	ck((fingerprint=="70df2c9d518092d6fd03c3b17bc29145c6dcd058b32b388d69482edc1d6af54b" or s.construction._predecessor_definition_ids("70df2c9d518092d6fd03c3b17bc29145c6dcd058b32b388d69482edc1d6af54b").has(COMPLEX)) and exact_civilian_855_ancestry(s.catalog),"No changed historical building definitions or recipes")
 	for id in [COMPLEX,TILE]:
 		var d:Dictionary=s.construction.definition(id);var p:=Playability.building(d,s.catalog,s.construction);var recipe_id:String=Paid.SPECS[id][0]
 		var expected:Array=[recipe_id] if id==TILE else ["brick_from_ball_clay","ceramic_pipe"]

@@ -9,6 +9,7 @@ const HaulAssets=preload("res://game/scripts/city_haul_catalog.gd")
 const TERMINAL:=HaulAssets.TERMINAL
 const TERMINAL_GATE:="family_1_storage"
 const Storage=preload("res://game/scripts/city_storage_catalog.gd")
+const LocalVariants=preload("res://game/scripts/city_local_merchant_variants.gd")
 const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
 const ID:="PBL-000148"
 const GATE:="family_1_industry"
@@ -150,9 +151,11 @@ func _food_reserve(day:int)->Dictionary:
 	var required:=people*FOOD_RESERVE_DAYS
 	return {"people":people,"available":available,"required":required,"surplus":maxi(0,available-required),"days":FOOD_RESERVE_DAYS}
 
-static func supports(id:String)->bool:return id in [ID,WAREHOUSE,TERMINAL]
-static func gate(id:String)->String:return WAREHOUSE_GATE if id==WAREHOUSE else TERMINAL_GATE if id==TERMINAL else GATE if id==ID else ""
+static func supports(id:String)->bool:return id in [ID,WAREHOUSE,TERMINAL] or LocalVariants.has(id)
+static func barter_supported(id:String)->bool:return id in [ID,LocalVariants.BARTER]
+static func gate(id:String)->String:return WAREHOUSE_GATE if id==WAREHOUSE else TERMINAL_GATE if id==TERMINAL else GATE if id==ID else LocalVariants.GATE if LocalVariants.has(id) else ""
 static func matches(d:Dictionary)->bool:
+	if LocalVariants.has(str(d.get("id",""))):return LocalVariants.matches(d)
 	if d.get("id")==WAREHOUSE:return d==Storage.definition(WAREHOUSE)
 	if d.get("id")==TERMINAL:return d==HaulAssets.definition(TERMINAL)
 	return d.get("id")==ID and d.get("role")=="exterior" and d.get("era")=="Neolithic" and d.get("exterior_style")=="yard" and float(d.get("site_width_m",0))==13.0 and float(d.get("site_depth_m",0))==11.0 and Exteriors.matches(d)
@@ -220,9 +223,10 @@ func _delivery_summary(instance:String,day:int)->Dictionary:
 func _physical_site(instance:String,lat:float,lon:float,day:int,techs:Array)->Dictionary:
 	if _world==null or _construction==null or _stock==null or _money==null or not _construction.tile_placement_enabled() or _construction.current_day()!=day or _construction.pending_work() or _stock.is_tick_pending() or int(_stock.clock)!=day*24:return {"ok":false,"reason":"Wait for the completed local city day."}
 	var site:Dictionary=_construction.get_instance(instance)
-	if site.is_empty() or not matches(_construction.definition(str(site.definition_id))):return {"ok":false,"reason":"Select the building-materials supply yard, Early Trade Warehouse or Footpath Transfer Terminal."}
+	if site.is_empty() or not matches(_construction.definition(str(site.definition_id))):return {"ok":false,"reason":"Select a verified researched trade site."}
 	if not is_finite(lat) or not is_finite(lon) or not _world.valid_location(lat,lon) or _world.distance_m(lat,lon,float(site.lat),float(site.lon))>REACH_M:return {"ok":false,"reason":"Move within 120 m of the selected trade site."}
 	if not _construction.is_operational(instance) or "research."+gate(str(site.definition_id)) not in techs:return {"ok":false,"reason":"Complete and maintain the selected researched trade site."}
+	if not LocalVariants.admitted(_construction,_world,site):return {"ok":false,"reason":"Complete the original researched trade site; a river house needs a real dry river-bank approach."}
 	return {"ok":true,"reason":"Actual local paid trade site","instance_id":instance}
 
 func _site(instance:String,lat:float,lon:float,day:int,techs:Array)->Dictionary:
@@ -239,7 +243,7 @@ func _site(instance:String,lat:float,lon:float,day:int,techs:Array)->Dictionary:
 func _barter_site(instance:String,lat:float,lon:float,day:int,techs:Array)->Dictionary:
 	var site_check:=_physical_site(instance,lat,lon,day,techs)
 	if not site_check.ok:return site_check
-	if _construction.get_instance(instance).get("definition_id")!=ID:return {"ok":false,"reason":"Before currency, use the completed researched building-materials supply yard."}
+	if not barter_supported(str(_construction.get_instance(instance).get("definition_id",""))):return {"ok":false,"reason":"Before currency, use the completed researched supply yard or open-air barter square."}
 	if "research.currency_cloth" in techs or _money.active() or not _money.synchronized(day):return {"ok":false,"reason":"Barter ends when OriginCoin is researched; use ordinary paid trade."}
 	return site_check
 
@@ -279,10 +283,11 @@ func commit_barter(raw:Dictionary,lat:float,lon:float,day:int,techs:Array)->Dict
 
 func view(instance:String,lat:float,lon:float,day:int,techs:Array,era:String="")->Dictionary:
 	var check:=_site(instance,lat,lon,day,techs)
-	var barter_mode:bool=_money!=null and not _money.active() and not "research.currency_cloth" in techs and _construction.get_instance(instance).get("definition_id")==ID
+	var barter_mode:bool=_money!=null and not _money.active() and not "research.currency_cloth" in techs and barter_supported(str(_construction.get_instance(instance).get("definition_id","")))
 	var barter_check:=_barter_site(instance,lat,lon,day,techs) if barter_mode else {"ok":false,"reason":"Barter unavailable."}
 	var rows:Array[Dictionary]=[]
-	var terminal:bool=_construction.get_instance(instance).get("definition_id")==TERMINAL
+	var site_type:=str(_construction.get_instance(instance).get("definition_id",""))
+	var terminal:bool=site_type==TERMINAL
 	var delivery_summary:=_delivery_summary(instance,day) if terminal else {}
 	var delivery_quantities:Dictionary={}
 	if terminal and _haul!=null:
@@ -290,6 +295,7 @@ func view(instance:String,lat:float,lon:float,day:int,techs:Array,era:String="")
 			if _stock_partner.has(arrival.resource) and not terminal_import(arrival.resource) and _import_unlocked(str(arrival.resource),techs,era,day) and _arrival_valid(str(arrival.id),instance,day,"sale",str(arrival.resource),int(arrival.units)):
 				var units:Array=delivery_quantities.get(arrival.resource,[]);units.append(int(arrival.units));delivery_quantities[arrival.resource]=units
 	for res in _stock_partner:
+		if not LocalVariants.accepts_good(site_type,res):continue
 		if terminal_import(res) and not terminal:continue
 		if not _import_unlocked(res,techs,era,day):continue
 		var item:Dictionary=_stock.resource(res)
@@ -307,12 +313,17 @@ func view(instance:String,lat:float,lon:float,day:int,techs:Array,era:String="")
 			for row in rows:
 				if row.id=="dry_firewood":row["winter_reserve"]=winter;break
 	var level:=standing(_sales_days)
-	return {"arrival_summary":delivery_summary,"barter_mode":barter_mode,"barter_ok":barter_check.ok,"barter_reason":barter_check.reason,"barter_serial":_barter_rows.size()+1,"barter_history_full":_barter_rows.size()>=MAX_BARTERS,"barter_count":_barter_rows.size(),"standing":level,"sales_days":_sales_days,"next_level_days":LEVEL_DAYS[level] if level<5 else 0,"ok":bool(check.ok),"reason":str(check.reason),"instance_id":instance,"day":day,"serial":_rows.size()+1,"player_balance":int(_money.public_balance) if _money!=null else 0,"merchant_balance":int(_money.treasury) if _money!=null and _money.active() else 0,"rows":rows,"limit":MAX_UNITS,"history_full":_rows.size()>=MAX_ROWS,"scope":"One shared finite abstract merchant partner; no restock or new credits. 12 expanded goods enter stock only via player sales; six separately era/research-gated finite external import lots never passively restock."+(" Retrieve warehouse-held lots into available stock before sale." if _construction.get_instance(instance).get("definition_id")==WAREHOUSE else "")+(" Actual regional delivery day only. Retrieve a whole cargo lot before sale. Five exact researched ingredients are purchase-only after a positive arrival. No foreign merchant voyage or local species source simulated." if terminal else "")}
+	var result:Dictionary={"arrival_summary":delivery_summary,"barter_mode":barter_mode,"barter_ok":barter_check.ok,"barter_reason":barter_check.reason,"barter_serial":_barter_rows.size()+1,"barter_history_full":_barter_rows.size()>=MAX_BARTERS,"barter_count":_barter_rows.size(),"standing":level,"sales_days":_sales_days,"next_level_days":LEVEL_DAYS[level] if level<5 else 0,"ok":bool(check.ok),"reason":str(check.reason),"instance_id":instance,"day":day,"serial":_rows.size()+1,"player_balance":int(_money.public_balance) if _money!=null else 0,"merchant_balance":int(_money.treasury) if _money!=null and _money.active() else 0,"rows":rows,"limit":MAX_UNITS,"history_full":_rows.size()>=MAX_ROWS,"scope":"One shared finite abstract merchant partner; no restock or new credits. 12 expanded goods enter stock only via player sales; six separately era/research-gated finite external import lots never passively restock."+(" Retrieve warehouse-held lots into available stock before sale." if _construction.get_instance(instance).get("definition_id")==WAREHOUSE else "")+(" Actual regional delivery day only. Retrieve a whole cargo lot before sale. Five exact researched ingredients are purchase-only after a positive arrival. No foreign merchant voyage or local species source simulated." if terminal else "")}
+	if site_type==LocalVariants.EXCHANGE:
+		result["minimum_trade_units"]=LocalVariants.BULK_MIN
+		result["scope"]=LocalVariants.notes(site_type)
+	return result
 
 func quote(instance:String,kind:String,resource:String,units:Variant,lat:float,lon:float,day:int,techs:Array,era:String="")->Dictionary:
 	var v:=_site(instance,lat,lon,day,techs)
 	if not v.ok:return v
 	if kind not in ["sale","buy"] or not _stock_partner.has(resource) or not whole(units,1,MAX_UNITS):return {"ok":false,"reason":"Select a supported good, direction and 1–24 whole stock units."}
+	if not LocalVariants.accepts_order(str(_construction.get_instance(instance).get("definition_id","")),resource,int(units)):return {"ok":false,"reason":"Commodity exchange accepts only its listed physical goods, in lots of 5–24 units."}
 	if terminal_import(resource) and (kind!="buy" or _construction.get_instance(instance).get("definition_id")!=TERMINAL):return {"ok":false,"reason":"This exact imported ingredient is purchase-only at the regional transfer terminal on a real delivery day."}
 	if not _import_unlocked(resource,techs,era,day):
 		var spec:=import_detail(resource)
@@ -393,7 +404,7 @@ func expected_reservation_ids()->Array:
 func _paid_site(instance:String,day:int,production:Dictionary,proofs:Dictionary)->bool:
 	if not proofs.has(instance):
 		var site:Dictionary=_construction.get_instance(instance)
-		if site.is_empty() or not matches(_construction.definition(str(site.definition_id))):return false
+		if site.is_empty() or not matches(_construction.definition(str(site.definition_id))) or not LocalVariants.historical_admitted(_construction,_world,site):return false
 		var d:Dictionary=_construction.definition(str(site.definition_id));var last:int=d.stages.size()-1
 		var final:Dictionary=production.reservations.get("build:"+instance+":stage:"+str(last),{})
 		if final.get("status")!="consumed" or not whole(final.get("hour"),0,40000000*24):return false
@@ -427,7 +438,7 @@ func _restore_barter(rows:Variant,day:int,production:Dictionary,partner:Dictiona
 		if not r is Dictionary or r.size()!=8 or not whole(r.get("serial"),serial,serial) or not whole(r.get("day"),maxi(0,last_day),day) or not r.get("instance_id") is String or not r.get("give_resource") is String or not r.get("take_resource") is String or not INITIAL.has(r.give_resource) or not INITIAL.has(r.take_resource) or r.give_resource==r.take_resource or not whole(r.get("give_units"),1,MAX_UNITS) or not whole(r.get("take_units"),1,MAX_UNITS) or not whole(r.get("value"),1,MAX_UNITS*MAX_UNIT_PRICE):return {}
 		var when:=int(r.day);var give:=int(r.give_units);var take:=int(r.take_units);var value:=int(r.value)
 		if _money.active() and int(_money.unlock_day)<when:return {}
-		if value!=price("sale",str(r.give_resource))*give or value!=price("buy",str(r.take_resource))*take or _construction.get_instance(r.instance_id).get("definition_id")!=ID or not _paid_site(r.instance_id,when,production,proofs):return {}
+		if value!=price("sale",str(r.give_resource))*give or value!=price("buy",str(r.take_resource))*take or not barter_supported(str(_construction.get_instance(r.instance_id).get("definition_id",""))) or not _paid_site(r.instance_id,when,production,proofs):return {}
 		var receipt_give:Variant=production.reservations.get(barter_receipt("give",serial,r.instance_id),null)
 		var receipt_take:Variant=production.external.get(barter_receipt("take",serial,r.instance_id),null)
 		if not receipt_give is Dictionary or receipt_give.get("status")!="consumed" or not whole(receipt_give.get("hour"),when*24,when*24) or not receipt_give.get("requirements") is Dictionary or receipt_give.requirements.size()!=1 or not whole(receipt_give.requirements.get(str(r.give_resource)),give,give):return {}
@@ -476,6 +487,7 @@ func restore(raw:Variant,day:int,production:Dictionary)->bool:
 			if is_terminal_import:any_terminal_import=true
 			if additional:any_additional_import=true
 		var quantity:=int(r.units);var when:=int(r.day);var amount:=price(str(r.kind),str(r.resource))*quantity
+		if not LocalVariants.accepts_order(str(_construction.get_instance(r.instance_id).get("definition_id","")),str(r.resource),quantity):return false
 		if r.kind=="sale" and when!=prior_sale:
 			prior_sale=when
 			sale_days+=1
@@ -515,6 +527,8 @@ func validate_research(research)->bool:
 		if research==null or not research.purchased.has(GATE):return false
 		for row in _barter_rows:
 			if int(research.purchased[GATE])>int(row.day):return false
+			var building:Dictionary=_construction.get_instance(str(row.instance_id))
+			if LocalVariants.has(str(building.get("definition_id",""))) and (research.gates.get(str(building.definition_id))!=LocalVariants.GATE or int(research.purchased[GATE])>int(building.created_day)):return false
 			if research.purchased.has("currency_cloth") and int(research.purchased["currency_cloth"])<int(row.day):return false
 	if _rows.is_empty():return true
 	if research==null or not research.purchased.has("currency_cloth") or int(research.purchased["currency_cloth"])>int(_rows[0].day):return false
@@ -524,6 +538,8 @@ func validate_research(research)->bool:
 		if not gates.has(site):gates[site]=gate(str(_construction.get_instance(site).get("definition_id","")))
 		var required:String=gates[site]
 		if required.is_empty() or not research.purchased.has(required) or int(research.purchased[required])>int(row.day):return false
+		var building:Dictionary=_construction.get_instance(site)
+		if LocalVariants.has(str(building.get("definition_id",""))) and (research.gates.get(str(building.definition_id))!=LocalVariants.GATE or int(research.purchased[required])>int(building.created_day)):return false
 		if external_import(row.resource):
 			var spec:=import_detail(row.resource)
 			if not research.purchased.has(spec.gate) or int(research.purchased[spec.gate])>int(row.day) or int(row.day)<int(spec.min_day):return false

@@ -413,6 +413,35 @@ func _record_population_month(history:Array[Dictionary],first_month:int,day:int,
 
 # Only actual living identities contribute; minors can be ill but never
 # participate in a strike or count against an adult labor authorization.
+# Public health information derived from actual completed resident needs.
+# One bounded scan, no new disease model, care action, stock or save state.
+func health_surveillance(day:int,mode:String)->Dictionary:
+	if day!=last_day or mode not in ["supportive_care","infection","children","urgent_needs","maternal","midwifery"]:return {}
+	var out:Dictionary={"day":day,"mode":mode,"living":0,"abstract_illness":0}
+	if mode=="infection":out["sanitation_danger"]=0;out["exposed"]=0
+	if mode=="supportive_care":out["low_wellbeing"]=0
+	if mode in ["children","urgent_needs","maternal"]:
+		for key in DANGER_THRESHOLDS:out[key+"_danger"]=0
+	if mode=="midwifery":
+		out["expected_next_30_game_days"]=0
+		out["births_this_month"]=births_this_month(day)
+	for id in states:
+		var st:Dictionary=states[id]
+		if int(st.death_day)>=0 or (mode=="children" and families.adult(id,day)) or (mode in ["maternal","midwifery"] and not families.gestations.has(id)):continue
+		out.living+=1
+		if int(st.illness_days)>0:out.abstract_illness+=1
+		if mode=="infection":
+			if int(st.sanitation_exposure)>0:out.exposed+=1
+			if int(st.sanitation_exposure)>=EXPOSURE_ONSET:out.sanitation_danger+=1
+		elif mode=="supportive_care":
+			if int(st.wellbeing)<95:out.low_wellbeing+=1
+		elif mode=="midwifery":
+			if int(families.gestations[id].due_day)<=day+30:out.expected_next_30_game_days+=1
+		else:
+			for key in DANGER_THRESHOLDS:
+				if int(st[key])>=int(DANGER_THRESHOLDS[key]):out[key+"_danger"]+=1
+	return out
+
 func crisis_view()->Dictionary:
 	var out:Dictionary={"day":last_day,"ill":0,"ill_adults":0,"tax_strikers":0,"exposed":0}
 	for id in states:

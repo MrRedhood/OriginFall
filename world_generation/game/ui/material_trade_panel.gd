@@ -252,7 +252,11 @@ func refresh(site:String)->void:
 	if not _currency_box.visible:
 		_barter_desk.clear();_currency_box.show();_clear_currency()
 	var rows:Array=result.get("rows",[])
-	var key:Array=[site,result.get("day",-1),result.get("serial",-1),result.get("ok",false),result.get("player_balance",0),result.get("merchant_balance",0),result.get("arrival_summary",{}),rows]
+	var minimum:=clampi(int(result.get("minimum_trade_units",1)),1,24)
+	if int(_units.min_value)!=minimum:
+		_units.min_value=minimum
+		_units.value=maxf(_units.value,minimum)
+	var key:Array=[site,minimum,result.get("day",-1),result.get("serial",-1),result.get("ok",false),result.get("player_balance",0),result.get("merchant_balance",0),result.get("arrival_summary",{}),rows]
 	_site_ready=result.get("ok",false) and not result.get("history_full",false)
 	if key!=_key:
 		var selected:=_selected_id()

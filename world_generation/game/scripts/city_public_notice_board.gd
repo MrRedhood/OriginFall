@@ -8,6 +8,13 @@ const Staffing=preload("res://game/scripts/city_staffing_report.gd")
 const ID:="PBL-000161"
 const Census=preload("res://game/scripts/city_census_office.gd")
 const GATE:="family_1_industry"
+# Exact existing medical-information facilities. They expose actual
+# completed-day surveillance counts, never a diagnosis or treatment.
+const HEALTH_REPORTS:={"BLD-000831":"supportive_care","BLD-000834":"infection","BLD-000838":"children","BLD-000840":"urgent_needs","BLD-000837":"maternal","BLD-000832":"midwifery"}
+static func health_has(id:String)->bool:return HEALTH_REPORTS.has(id)
+static func health_gate(id:String)->String:return "medicine_advanced" if health_has(id) else ""
+static func health_description(id:String)->String:
+	return str({"supportive_care":"Read actual low-wellbeing demand, supportive-care visits and owned herbal supplies.","infection":"Read actual sanitation-exposure, abstract illness and preventive washing counts.","children":"Read actual younger residents' abstract illness and survival-need danger counts.","urgent_needs":"Read actual living residents' hunger, thirst, cold, heat and illness danger counts.","maternal":"Read actual pregnant residents' abstract illness and survival needs from the existing family ledger.","midwifery":"Read actual expected births in the next 30 game days and this month's births from the existing family ledger."}.get(HEALTH_REPORTS.get(id),""))+" Read-only public health surveillance; no clinical diagnosis, treatment, automatic staffing or health bonus."
 # Exact information-office and records-hall assets; retain their immutable
 # paid exterior definitions and original research gates. No administrative
 # service, automated trade, staffing, medical or utility effects are granted.
@@ -28,6 +35,7 @@ const MAX_CARGO:=6
 
 static func matches(d:Dictionary)->bool:
 	if Census.has(str(d.get("id",""))):return Census.matches(d)
+	if health_has(str(d.get("id",""))):return Exteriors.matches(d) and d.get("role")=="exterior"
 	var service:=PublicServices.spec(str(d.get("id","")))
 	if not service.is_empty():return d.get("role")=="exterior" and d.get("name")==service.name and Exteriors.matches(d)
 	if d.get("id") in INFORMATION_OFFICES:
@@ -47,6 +55,18 @@ static func read(session,instance_id:String,actor_lat:float,actor_lon:float,day:
 	var gate:String=GATE if str(board.definition_id)==ID else str(session.research.gates.get(str(board.definition_id),"")) if session.research!=null else ""
 	if gate.is_empty() or not owner.is_operational(instance_id) or "research."+gate not in session.current_techs():return {"ok":false,"reason":"Complete and maintain the researched civic information site first."}
 	if not is_finite(actor_lat) or not is_finite(actor_lon) or session.world.distance_m(actor_lat,actor_lon,float(board.lat),float(board.lon))>READ_RADIUS:return {"ok":false,"reason":"Move the map within 120 m of this civic information site."}
+	if health_has(str(board.definition_id)):
+		if gate!=health_gate(str(board.definition_id)) or "research."+gate not in board.get("accepted_techs",[]) or session.survival==null:return {"ok":false,"reason":"Complete a newly entitled medical information site."}
+		var mode:String=HEALTH_REPORTS[str(board.definition_id)]
+		var report:Dictionary=session.survival.health_surveillance(day,mode)
+		if report.is_empty():return {"ok":false,"reason":"Wait for the actual completed health report."}
+		if mode=="supportive_care":
+			report["owned_plantain_leaf"]=session.production.available("plantain_leaf")
+			report["completed_care_visits"]=int(session.civic.view().visits_today) if session.civic!=null else 0
+		if mode=="infection":
+			var visits:Dictionary=session.hygiene.view().today if session.hygiene!=null else {}
+			report["completed_preventive_wash_visits"]=int(visits.get("wash",0))+int(visits.get("latrine",0))
+		return {"ok":true,"instance_id":instance_id,"day":day,"health_report":report,"health_scope":health_description(str(board.definition_id))}
 	if Census.has(str(board.definition_id)):
 		if gate!=Census.GATE:return {"ok":false,"reason":"Census research unavailable."}
 		# Existing actual bounded population owner; never edit any record.
@@ -82,6 +102,12 @@ static func read(session,instance_id:String,actor_lat:float,actor_lon:float,day:
 
 static func text(view:Dictionary)->String:
 	if not view.get("ok",false):return str(view.get("reason","Notice board unavailable."))
+	if view.has("health_report"):
+		var report:Dictionary=view.health_report
+		var lines:Array[String]=["Health surveillance · game day %d"%int(view.day),str(view.health_scope)]
+		for key in report:
+			if key not in ["mode","day"]:lines.append("%s: %s"%[str(key).replace("_"," ").capitalize(),str(report[key])])
+		return "\n".join(lines)
 	if view.has("public_service"):return "\n".join(PublicServices.text(view.public_service))
 	if view.has("census"):
 		var c:Dictionary=view.census

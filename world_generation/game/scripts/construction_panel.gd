@@ -7,6 +7,7 @@ const UITheme=preload("res://game/ui/workbench_theme.gd")
 var _city_style:=false
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const Tailor=preload("res://game/scripts/city_tailor_workshop.gd")
+const FieldAliases=preload("res://game/scripts/city_crop_field_aliases.gd")
 const ManualWorkshops=preload("res://game/scripts/city_manual_workshop_variants.gd")
 const HaulCatalog=preload("res://game/scripts/city_haul_catalog.gd")
 const LocalStorage=preload("res://game/scripts/local_basket_storage.gd")
@@ -814,7 +815,7 @@ func _refresh_notice_controls(row:Dictionary)->void:
 	var identity:Array=[str(row.id),int(_ctx().get("day",-1))]
 	if identity!=_notice_identity or not _authority.is_operational(str(row.id)):
 		_notice_identity=identity;_notice_info.hide();_notice_info.text=""
-	_notice_button.text="Read public notice board" if str(row.get("definition_id",""))==NoticeBoard.ID else ("Read census" if NoticeBoard.Census.has(str(row.get("definition_id",""))) else "Read civic information")
+	_notice_button.text="Read public notice board" if str(row.get("definition_id",""))==NoticeBoard.ID else ("Read census" if NoticeBoard.Census.has(str(row.get("definition_id",""))) else ("Read health surveillance" if NoticeBoard.health_has(str(row.get("definition_id",""))) else "Read civic information"))
 	_notice_button.show();_notice_button.disabled=not _authority.is_operational(str(row.id)) or _authority.pending_work()
 
 func _read_notice_board()->void:
@@ -976,7 +977,7 @@ func _refresh_definitions(changed:bool)->void:
 				if tech not in access.get("techs",[]):entitled=false;break
 			if not entitled:continue
 		var keywords:=(str(d.name)+" "+str(d.era)+" "+str(d.id)).to_lower()
-		if (role.is_empty() or str(d.get("role",""))==role or (role=="storage" and StorageCatalog.aux_has(str(d.id))) or (role=="civic" and (PracticalSchool.alias_matches(d,_authority) or ResearchSupport.matches(d,_authority))) or (role=="processing" and (Tailor.matches(d) or ManualWorkshops.matches(d)) and _authority.tile_placement_enabled()) or (role=="water" and TimberTank.timber_supported(_authority,d)) or (role=="shelter" and _authority.has_method("tile_placement_enabled") and _authority.tile_placement_enabled() and ExtraHousing.aux_matches(d))) and (query.is_empty() or keywords.contains(query)):_defs.append(d)
+		if (role.is_empty() or str(d.get("role",""))==role or (role=="storage" and StorageCatalog.aux_has(str(d.id))) or (role=="civic" and (PracticalSchool.alias_matches(d,_authority) or ResearchSupport.matches(d,_authority))) or (role=="farm" and FieldAliases.supported(d,_authority)) or (role=="processing" and (Tailor.matches(d) or ManualWorkshops.matches(d)) and _authority.tile_placement_enabled()) or (role=="water" and TimberTank.timber_supported(_authority,d)) or (role=="shelter" and _authority.has_method("tile_placement_enabled") and _authority.tile_placement_enabled() and ExtraHousing.aux_matches(d))) and (query.is_empty() or keywords.contains(query)):_defs.append(d)
 	_results_label.text="%d of %d blueprints"%[_defs.size(),_all_defs.size()]
 	if bool(access.get("research_enabled",false)):
 		_results_label.text="%d of %d playable plans"%[_defs.size(),_playable_count]
@@ -1400,10 +1401,12 @@ func _refresh_site_impl()->void:
 	if a.has("tiles"):
 		_site_label.text+="\nFootprint: %d × %d tiles (1 tile = 1 m)."%[int(a.tiles.width),int(a.tiles.depth)]
 	if _authority.has_method("tile_placement_enabled") and _authority.tile_placement_enabled():
+		if TimberTank.ManualReceivers.supported(_authority,d):_site_label.text+="\nRaw rainwater receiver: %d abstract units. Only paid local transfer and whole-lot withdrawal."%TimberTank.ManualReceivers.capacity(str(d.id))
 		if TimberTank.timber_supported(_authority,d):_site_label.text+="\nRaw rainwater receiver: %d abstract units. Only paid local transfer and whole-lot withdrawal."%TimberTank.TIMBER_CAPACITY
 		if ExtraHousing.aux_matches(d):_site_label.text+="\nShelter: %d actual resident beds after completed construction. No farm output."%ExtraHousing.AUX_HOUSE_BEDS
 		if _current_def=="BLD-000028" and StorageCatalog.aux_matches(d):_site_label.text+="\nPreserved-food custody: %d abstract stock units. No salting or preservation service."%StorageCatalog.aux_capacity(_current_def)
 		elif StorageCatalog.aux_has(_current_def) and StorageCatalog.aux_matches(d):_site_label.text+="\nManual owned-stock custody: %d abstract units, %d per lot. "%[StorageCatalog.aux_capacity(_current_def),StorageCatalog.aux_lot(_current_def)]+StorageCatalog.aux_notes(_current_def)
+		if FieldAliases.supported(d,_authority):_site_label.text+="\n"+FieldAliases.notes(_current_def)
 		if ManualWorkshops.matches(d):_site_label.text+="\n"+ManualWorkshops.notes(_current_def)
 		if Tailor.matches(d):_site_label.text+="\n"+Tailor.NOTES
 	if Plots.is_plot(_current_def):_site_label.text+="\nHold and drag terrain (%d–%d tiles per side). Size capacity: %d."%[Plots.minimum(_current_def),Plots.maximum(_current_def),int(d.capacity)]
