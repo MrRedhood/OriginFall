@@ -327,7 +327,7 @@ func _apply_auto_visual_profile()->void:
 	_refresh_water_materials()
 	if sky_environment!=null:world_effects.reset(sky_environment,animated_water_material);last_solar_tick=-1
 	TerrainPresentation.apply_quality(material,graphics_preferences.profile)
-	if is_inside_tree():_refresh_terrain_detail()
+	if is_inside_tree():_refresh_terrain_detail();_refresh_virtual_skirt_visibility()
 	if is_inside_tree():_refresh_vegetation_lod(Vector2i(floori(target.x/World.CHUNK_M),floori(target.z/World.CHUNK_M)))
 	_update_close_wildlife_inspection()
 
@@ -1066,6 +1066,7 @@ func _schedule()->void:
 			for item in chunk_natural.get(key,[]):plant_chunks.erase(item.id)
 			chunk_natural.erase(key);dirty_chunks.erase(key)
 			if living!=null:living.unwatch_chunk(key)
+	_refresh_virtual_skirt_visibility()
 	pending.clear()
 	for key in needed:
 		if not chunks.has(key) and not (chunk_worker!=null and not job_detail_only and job_revision==stream_revision and key==job_cell):pending.append(key)
@@ -1241,6 +1242,7 @@ func _create_chunk(c:Vector2i,prepared:Dictionary)->void:
 	holder.set_meta("terrain_base_mesh",ground.mesh)
 	if _is_virtual_world():
 		_make_virtual_skirts(holder,prepared)
+		_refresh_virtual_skirt_visibility()
 		if virtual_horizon!=null:virtual_horizon.set_detail_mask(needed_cells,chunks)
 	# Compact, immutable presentation input only, no owner or natural-instance
 	# records retained. Excluding wet chunks also preserves the old shoreline.
@@ -1282,6 +1284,20 @@ func _make_virtual_skirts(holder:Node3D,prepared:Dictionary)->void:
 	var m:=StandardMaterial3D.new()
 	m.vertex_color_use_as_albedo=true;m.cull_mode=BaseMaterial3D.CULL_DISABLED
 	var strip:=MeshInstance3D.new();strip.name="VirtualTerrainSkirt";strip.mesh=st.commit();strip.material_override=m;strip.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;holder.add_child(strip)
+
+## Fine chunk edges share the same authoritative sample. A fully surrounded
+## holder cannot have a fine/coarse seam. Retain its actual mesh but suppress
+## its redundant interior skirt only in Performance. Every exposed edge
+## returns immediately on neighbor eviction, before the coarse detail mask.
+func _refresh_virtual_skirt_visibility()->void:
+	if not _is_virtual_world():return
+	var low:bool=graphics_preferences.profile=="low"
+	for cell in chunks:
+		var holder:Node3D=chunks[cell]
+		var strip:=holder.get_node_or_null("VirtualTerrainSkirt") as MeshInstance3D
+		if strip==null:continue
+		var enclosed:bool=low and chunks.has(cell+Vector2i.LEFT) and chunks.has(cell+Vector2i.RIGHT) and chunks.has(cell+Vector2i.UP) and chunks.has(cell+Vector2i.DOWN)
+		if strip.visible==enclosed:strip.visible=not enclosed
 
 func _configure_water_materials()->void:
 	water_material.albedo_color=Color.WHITE
@@ -1344,7 +1360,8 @@ func _process_dirty_vegetation()->void:
 
 func _update_vegetation_motion()->void:
 	if living==null:return
-	motion.update_active_weather(living.climate,living.visual_seconds)
+	var wind_enabled:bool=graphics_preferences.profile!="low"
+	motion.update_active_weather(living.climate,living.visual_seconds,wind_enabled,not wind_enabled)
 	for i in range(falling_nodes.size()-1,-1,-1):
 		var row:Dictionary=falling_nodes[i]
 		if not is_instance_valid(row.node):falling_nodes.remove_at(i);continue
@@ -1397,7 +1414,7 @@ func _motion_mesh(id:String,raw:Mesh,mkey:String)->Mesh:
 		var tier:="R2" if mkey.ends_with("_R2") else "R0" if mkey.ends_with("_R0") else "R1"
 		wind_cache[mkey]=motion.build_mesh(raw,vegetation_bindings[id],tier,tier=="R2" and flora_lod.allowed(id,"R2"))
 	var mesh:Mesh=wind_cache[mkey]
-	motion.update_weather(mesh,living.climate if living!=null else {},living.visual_seconds if living!=null else 0.0)
+	motion.update_weather(mesh,living.climate if living!=null else {},living.visual_seconds if living!=null else 0.0,graphics_preferences.profile!="low")
 	return mesh
 
 func _request_decoration_pack(file:String)->bool:

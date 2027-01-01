@@ -63,7 +63,7 @@ func run()->void:
 	check(scene.map.is_virtual_world and scene.map.texture.get_size()==Vector2(256,256),"new square navigation map; no planet atlas")
 	check(scene.world.atlas.size()<128 and not scene.atlas_panel.catalog.is_bound(),"legacy atlas not prepared")
 	var map_button:Button=scene.hud_layout._map_button
-	check(map_button.get_meta("world_action","")=="World map" and map_button.get_meta("full_caption","")=="World map" and map_button.get_meta("short_caption","")=="Map" and map_button.tooltip_text=="World map" and map_button.text in ["World map","Map"],"exact responsive mobile map label and action")
+	check(map_button.get_meta("world_action","")=="World map" and map_button.get_meta("full_caption","")=="World map" and map_button.get_meta("short_caption","")=="Map" and map_button.tooltip_text=="World map" and map_button.get_meta("city_icon_only",false) and map_button.text.is_empty() and map_button.icon!=null and map_button.icon==scene.hud_layout._icon("map") and map_button.icon_alignment==HORIZONTAL_ALIGNMENT_CENTER,"Exact responsive mobile icon-only World map with unchanged action and accessible labels")
 	check(scene.render_window_km==12 and scene.virtual_horizon.requested.size()==36 and scene.world.side_length_m==1500000,"default hard bounded 12km render window in 1500km map")
 	check(scene.camp_picker!=null and scene.workshop.camp==null,"real camp placement flow, not a disconnected map demo")
 	if scene.virtual_benchmark!=null and scene.virtual_benchmark.has_method("set_interaction_enabled"):
@@ -206,7 +206,8 @@ func run()->void:
 	check(scene.living.game_speed==1.0,"New V2 game starts at real 1× speed")
 	check(hud._city_mode and hud._city_categories.size()==9,"V2 reference-style city HUD with eight construction groups and asset guide")
 	hud._refresh_summary()
-	check(hud._city_stats.text.contains("Population 30") and hud._city_stats.text.contains("°C"),"Actual population and camera temperature on HUD")
+	for frame in 3:await process_frame
+	check(hud._city_stats.text.contains("Population 30") and hud._city_stats.text.contains("°C") and hud._city_stat_chips.size()==3 and hud._city_stat_chips.all(func(chip):return chip.panel.visible and chip.icon.texture!=null) and hud._city_stat_chips[0].label.text=="30 Citizens" and hud._city_stat_chips[1].label.text==hud._city_stat_values[1] and hud._city_stat_chips[1].label.text.contains("°C"),"Actual visible population and camera-temperature chips, not merely hidden legacy text")
 	check(hud._stock_groups.valid and hud._stock_groups.by_id.size()==scene.workshop.catalog.resource_count() and hud._stock_group_buttons.size()==12,"Every real stock resource maps to one of 12 rail categories")
 	var inventory:Dictionary=scene.workshop.production.inventory_snapshot()
 	hud._refresh_city_stock_detail()

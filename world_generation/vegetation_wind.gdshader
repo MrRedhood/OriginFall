@@ -24,18 +24,20 @@ uniform float autumn_amount = 0.0;
 uniform vec3 autumn_pigment = vec3(1.42,0.82,0.24);
 varying float instance_leaf_phase;
 void vertex() {
-    float h = clamp((VERTEX.y - plant_bottom)/max(plant_height,0.001),0.0,1.0);
-    float strength = clamp(wind_m_s/24.0,0.0,1.0);
     instance_leaf_phase = INSTANCE_CUSTOM.x;
-    float phase = INSTANCE_CUSTOM.x * 6.2831853;
-    float t = visual_seconds;
-    vec3 local_wind = vec3(1.0,0.0,0.0);
-    if (abs(determinant(mat3(MODEL_MATRIX))) > 0.000001) {
-        local_wind = normalize(inverse(mat3(MODEL_MATRIX)) * vec3(wind_direction.x,0.0,wind_direction.y));
-    }
-    float bend = pow(h,response_exponent)*plant_height*flex*strength*(0.65+0.35*sin(t*(1.2+strength*1.8)+phase));
-    float leaf = h*h*plant_height*flutter*strength*sin(t*5.0+phase+h*8.0);
+    // Preserve seasonal canopy phase while the static mobile path avoids
+    // per-vertex matrix inversion, trigonometry and deformation.
     if (moving) {
+        float h = clamp((VERTEX.y - plant_bottom)/max(plant_height,0.001),0.0,1.0);
+        float strength = clamp(wind_m_s/24.0,0.0,1.0);
+        float phase = INSTANCE_CUSTOM.x * 6.2831853;
+        float t = visual_seconds;
+        vec3 local_wind = vec3(1.0,0.0,0.0);
+        if (abs(determinant(mat3(MODEL_MATRIX))) > 0.000001) {
+            local_wind = normalize(inverse(mat3(MODEL_MATRIX)) * vec3(wind_direction.x,0.0,wind_direction.y));
+        }
+        float bend = pow(h,response_exponent)*plant_height*flex*strength*(0.65+0.35*sin(t*(1.2+strength*1.8)+phase));
+        float leaf = h*h*plant_height*flutter*strength*sin(t*5.0+phase+h*8.0);
         VERTEX += local_wind*bend + vec3(-local_wind.z,0.0,local_wind.x)*leaf;
     }
 }

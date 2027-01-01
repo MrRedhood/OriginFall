@@ -235,6 +235,23 @@ def valid_map_state(state,visible,expanded,min_sequence=0):
 def same_map_view(a,b):
     return a.get("camera")==b.get("camera") and a.get("accepted_points")==b.get("accepted_points")
 
+def valid_camp_presence(result):
+    # Actual 30 original resident identities, with exact loaded individual
+    # or batched artwork. Performance may lower animated rigs, never people.
+    expected_ids=[f"camp-{n:02d}" for n in range(1,31)]
+    digest=hashlib.sha256(json.dumps(expected_ids,separators=(",",":")).encode()).hexdigest()
+    expected={"men":10,"women":20,"visible_residents":30,"branches":54,"resident_ids_sha256":digest}
+    if (any(result.get(k)!=v for k,v in expected.items()) or result.get("fire") is not True
+            or result.get("firelight") is not True or result.get("build") is not True):return False
+    metrics=result.get("citizen_lod")
+    if not isinstance(metrics,dict):return False
+    keys=("individual_actors","crowd_instances","visible_total","fallback_instances","desired_individuals","desired_crowd")
+    if any(type(metrics.get(k)) is not int or metrics[k]<0 for k in keys):return False
+    individuals=metrics["individual_actors"];crowd=metrics["crowd_instances"]
+    return (type(result.get("actors")) is int and result["actors"]==individuals and 1<=individuals<=30
+            and individuals+crowd==30 and metrics["visible_total"]==30 and metrics["fallback_instances"]==0
+            and metrics["desired_individuals"]==individuals and metrics["desired_crowd"]==crowd)
+
 def verify_camp_placement(process,out):
     ready = find_marker(process, "ORIGINFALL_CAMP_READY ", time.monotonic()+45)
     if ready.get("empty") is not True or ready.get("paused") is not True:
@@ -242,10 +259,7 @@ def verify_camp_placement(process,out):
     screenshot(out/"camp_placement.png")
     tap(ready["button"])
     result = find_marker(process, "ORIGINFALL_CAMP_SETTLED ", time.monotonic()+90)
-    expected = {"men":10, "women":20, "actors":30, "branches":54}
-    if (any(result.get(k) != v for k,v in expected.items())
-            or result.get("fire") is not True or result.get("firelight") is not True
-            or result.get("build") is not True):
+    if not valid_camp_presence(result):
         raise RuntimeError(f"Invalid opening scene after confirmation: {result}")
     screenshot(out/"camp_arrival.png")
     return result

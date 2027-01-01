@@ -97,7 +97,7 @@ func update_weather(mesh: Mesh, weather: Dictionary, visual_seconds: float, enab
 			else:_weather_dirty.erase(identity)
 	if season!=_last_season:_last_season=Vector2(-1,-1)
 
-func update_active_weather(weather: Dictionary, visual_seconds:float, enabled:bool=true)->void:
+func update_active_weather(weather: Dictionary, visual_seconds:float, enabled:bool=true,freeze_static_time:bool=false)->void:
 	# Compute the shared weather/time once, not once per mesh surface.
 	var wind:=clampf(float(weather.get("wind_m_s",0.0)),0,45)
 	var bearing:=float(weather.get("wind_bearing_rad",0.0))
@@ -119,6 +119,10 @@ func update_active_weather(weather: Dictionary, visual_seconds:float, enabled:bo
 			continue
 		var materials:Array=_motion_materials[id]
 		if time_only:
+			# Explicit mobile Performance mode keeps the live phenology and
+			# weak registry, but the disabled vertex clock is unobservable.
+			# Preserve exact timing of the existing public/default path.
+			if freeze_static_time and not enabled:continue
 			for ref in materials:
 				var mat:=ref.get_ref() as ShaderMaterial
 				if mat!=null:mat.set_shader_parameter("visual_seconds",seconds)

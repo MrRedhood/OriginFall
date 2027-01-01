@@ -30,6 +30,28 @@ def records():
 def wire(rows):
     return "\n".join("12-30 00:00:00.000  123  456 I godot : "+smoke.FOLLOW_MARKER+json.dumps(r,separators=(",",":")) for r in rows)
 
+class CampPresenceReceipts(unittest.TestCase):
+    def receipt(self, individuals):
+        import hashlib
+        ids=[f"camp-{n:02d}" for n in range(1,31)]
+        return {"men":10,"women":20,"actors":individuals,"visible_residents":30,"branches":54,
+                "resident_ids_sha256":hashlib.sha256(json.dumps(ids,separators=(",",":")).encode()).hexdigest(),
+                "fire":True,"firelight":True,"build":True,
+                "citizen_lod":{"individual_actors":individuals,"crowd_instances":30-individuals,"visible_total":30,
+                               "fallback_instances":0,"desired_individuals":individuals,"desired_crowd":30-individuals}}
+
+    def test_exact_animated_and_batched_residents(self):
+        self.assertTrue(smoke.valid_camp_presence(self.receipt(12)))
+        self.assertTrue(smoke.valid_camp_presence(self.receipt(30)))
+
+    def test_reject_missing_residents_placeholders_and_wrong_ids(self):
+        for key,value in [("visible_residents",29),("actors",30),("resident_ids_sha256","0"*64),("build",False)]:
+            row=self.receipt(12);row[key]=value
+            self.assertFalse(smoke.valid_camp_presence(row),key)
+        for key,value in [("crowd_instances",17),("visible_total",29),("fallback_instances",1),("desired_crowd",17),("individual_actors",True)]:
+            row=self.receipt(12);row["citizen_lod"][key]=value
+            self.assertFalse(smoke.valid_camp_presence(row),key)
+
 class FollowReceipts(unittest.TestCase):
     def rejected(self, rows, match=""):
         with self.assertRaisesRegex(RuntimeError,match):smoke.follow_markers(wire(rows))

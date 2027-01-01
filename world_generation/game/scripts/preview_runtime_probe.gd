@@ -129,8 +129,30 @@ func _find_button(n:Node,caption:String)->Button:
 		if found!=null:return found
 	return null
 
-# Observe placement without issuing a command. The emulator taps the same
-# confirmation button as the player, then waits for all streamed rigs.
+# A completed camp can be represented by exact animated individuals and
+# exact batched rest-pose residents. Temporary silhouettes are not proof
+# of finished artwork. This observation never issues a gameplay command.
+static func camp_presence(view,residents:Array)->Dictionary:
+	if not is_instance_valid(view) or residents.size()!=30 or not view.has_method("v1_metrics") or not view.has_method("inspection_candidates") or not view._arriving.is_empty():return {}
+	var metrics:Dictionary=view.v1_metrics()
+	var individuals:int=int(metrics.individual_actors);var crowd:int=int(metrics.crowd_instances)
+	if individuals<1 or individuals+crowd!=residents.size() or int(metrics.visible_total)!=residents.size() or int(metrics.fallback_instances)!=0 or individuals!=int(metrics.desired_individuals) or crowd!=int(metrics.desired_crowd):return {}
+	var expected:Dictionary={}
+	for resident in residents:
+		var id:String=str(resident.entity_id)
+		if id.is_empty() or expected.has(id):return {}
+		expected[id]=resident
+	var picks:Array=view.inspection_candidates();var observed:Dictionary={}
+	if picks.size()!=residents.size():return {}
+	for pick in picks:
+		var id:String=str(pick.get("id",""));var evidence:Dictionary=pick.get("observed",{})
+		if not expected.has(id) or observed.has(id) or pick.get("kind")!="citizen" or evidence.get("Resident ID")!=id or evidence.get("Name")!=expected[id].display_name or evidence.get("Sex")!=expected[id].sex or evidence.get("Render tier")=="Temporary silhouette":return {}
+		observed[id]=true
+	var ids:Array=observed.keys();ids.sort()
+	return {"actors":individuals,"visible_residents":ids.size(),"resident_ids_sha256":JSON.stringify(ids).sha256_text(),"citizen_lod":metrics}
+
+# The emulator taps the real confirmation button and waits for every
+# exact imported resident, even with the lower animation budget.
 func _observe_camp(scene:Node)->void:
 	if _camp_reported:return
 	var picker=scene.camp_picker
@@ -144,17 +166,21 @@ func _observe_camp(scene:Node)->void:
 		print("ORIGINFALL_CAMP_READY ",JSON.stringify({"button":at,"empty":session.camp==null and session.production.inventory_snapshot().is_empty(),"paused":scene.living.game_speed==0}))
 		return
 	var view=scene.settler_view
-	if session.camp==null or view.actors.size()!=30 or not view._arriving.is_empty():return
+	if session.camp==null:return
+	var report:=camp_presence(view,session.camp.residents)
+	if report.is_empty():return
 	var men:=0
 	var women:=0
 	for person in session.camp.residents:
 		if person.sex=="male":men+=1
 		if person.sex=="female":women+=1
+	report.merge({"men":men,"women":women,"fire":view.fire.is_visible_in_tree(),"firelight":view.firelight.is_visible_in_tree() and not view.firelight.shadow_enabled,"branches":session.production.available("oak_branch"),"build":scene.workshop_button.is_visible_in_tree(),"build_button":_center(scene.workshop_button)})
+	var line:="ORIGINFALL_CAMP_SETTLED "+JSON.stringify(report)
+	if line.to_utf8_buffer().size()>STARTUP_LOG_MAX_BYTES:
+		push_error("Camp presence receipt exceeds bounded Android log")
+		return
 	_camp_reported=true
-	var report:Dictionary={"men":men,"women":women,"actors":view.actors.size(),"fire":view.fire.is_visible_in_tree(),"firelight":view.firelight.is_visible_in_tree() and not view.firelight.shadow_enabled,"branches":session.production.available("oak_branch"),"build":scene.workshop_button.is_visible_in_tree(),"build_button":_center(scene.workshop_button)}
-	if view.has_method("v1_metrics"):
-		report["citizen_lod"]=view.v1_metrics()
-	print("ORIGINFALL_CAMP_SETTLED ",JSON.stringify(report))
+	print(line)
 
 # The catalog grew past Android's ~1024-byte per-print transport. Send
 # the full ordered ID set in bounded parts and the summary as a final
@@ -455,6 +481,9 @@ func _observe_map()->void:
 	_map_last_at=now
 	var controller:=get_tree().current_scene
 	if controller==null or not str(controller.scene_file_path).ends_with("world_menu_controller.tscn"):return
+	# A loading curtain can intercept taps even when terrain/owners are ready.
+	# Publish physical control coordinates only after the actual UI unlock.
+	if controller.has_method("is_loading_world") and controller.is_loading_world():return
 	var scene=_p(controller,"world")
 	if not scene is Node or not str(scene.scene_file_path).ends_with("planet_preview.tscn"):return
 	var map=_p(scene,"map")

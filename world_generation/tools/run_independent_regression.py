@@ -136,6 +136,8 @@ CORE = {
     'game/tests/verify_vulnerable_ration_priority.gd': ('VULNERABLE_RATION_PRIORITY_QA ', 360),
     'game/tests/verify_vulnerable_ration_session.gd': ('VULNERABLE_RATION_SESSION_QA ', 360),
     'game/tests/verify_city_thermal_service.gd': ('CITY_THERMAL_SERVICE_QA ', 180),
+    'game/tests/verify_performance_terrain_presentation.gd': ('PERFORMANCE_TERRAIN_QA ', 600),
+    'game/tests/verify_performance_scene_geometry.gd': ('PERFORMANCE_SCENE_GEOMETRY_QA ', 600),
     'game/tests/verify_opening_provision_policy.gd': ('OPENING_PROVISION_POLICY_QA ', 600),
     'game/tests/verify_citizen_performance_presence.gd': ('CITIZEN_PERFORMANCE_PRESENCE_QA ', 600),
     'game/tests/verify_startup_progress.gd': ('STARTUP_PROGRESS_QA ', 600),

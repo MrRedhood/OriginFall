@@ -40,6 +40,8 @@ func run()->void:
 	var clock:=HBoxContainer.new();ui.add_child(clock);var picker:=OptionButton.new();clock.add_child(picker)
 	var map:=TextureRect.new();ui.add_child(map);map.hide()
 	hud=HUD.new();hud.configure(ui,labels[0],labels[1],labels[2],commands,actions,m,clock,map,labels[3])
+	# Match the actual independent virtual setup before enabling the city HUD.
+	hud._decorate(hud._map_button,"World map","Map","map","WorldHUDMap");hud._map_button.text="World map"
 	hud.configure_needs(func():return {},Callable())
 	hud.configure_stocks(func():return {"oak_branch":54,"maple_log":18,"rainwater":14})
 	var catalog=Catalog.new();ck(catalog.valid,"real catalog valid")
@@ -59,7 +61,7 @@ func run()->void:
 			ck(bounds.encloses(rect(c)),"physical bounds "+str(screen)+" "+c.name+" "+str(rect(c)))
 		for c in [hud._map_button,hud._status_button,hud._needs_button,hud._menu,hud._pause_button,hud._speed_picker,hud._journal_button,bench._toggle]:
 			ck(rect(c).size.x>=47.5 and rect(c).size.y>=47.5,"48px tap "+str(screen)+" "+c.name+" "+str(rect(c)))
-		ck(hud._map_button.text.is_empty(),"icon only map")
+		ck(hud._map_button.text.is_empty() and hud._map_button.icon==hud._icon("map") and hud._map_button.icon!=null and hud._map_button.icon_alignment==HORIZONTAL_ALIGNMENT_CENTER and hud._map_button.get_meta("city_icon_only",false) and hud._map_button.get_meta("world_action","")=="World map" and hud._map_button.get_meta("full_caption","")=="World map" and hud._map_button.get_meta("short_caption","")=="Map" and hud._map_button.tooltip_text=="World map","Exact icon-only map; unchanged action, accessible caption and tooltip")
 		ck(not bench._panel.visible,"benchmark closed")
 		ck(not rect(hud._city_stats).intersects(rect(hud._map_button)),"stats no map overlap")
 		ck(not rect(hud._city_stats).intersects(rect(hud._speed_picker)),"stats no speed overlap")
@@ -70,7 +72,7 @@ func run()->void:
 			var chip:Dictionary=hud._city_stat_chips[i]
 			ck(chip.panel.visible and bounds.encloses(rect(chip.panel)),"visible status chip in physical bounds")
 			if i>0:ck(not rect(chip.panel).intersects(rect(hud._city_stat_chips[i-1].panel)),"separate status chips")
-		ck(hud._city_stat_chips[0].label.text==hud._city_stat_values[0],"population chip preserves live status")
+		ck(hud._city_stat_chips[0].label.text==hud._city_stat_values[0] and hud._city_stat_chips[0].label.text=="30 Citizens" and hud._city_stat_chips[1].label.text==hud._city_stat_values[1] and hud._city_stat_chips[1].label.text=="23°C","Visible population and temperature chips preserve exact live values")
 		var timber:Button=hud._stock_group_buttons["Timber"]
 		var badge:Dictionary=hud._stock_badges["Timber"]
 		ck(badge.count.text=="72" and rect(badge.body).size.y<rect(timber).size.y,"slim badge shows actual stock with larger touch target")

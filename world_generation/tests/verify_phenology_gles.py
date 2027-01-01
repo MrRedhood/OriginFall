@@ -173,9 +173,24 @@ for id in ['PLT-000001','PLT-000149','PLT-000159','PLT-000155','PLT-000016']:
         assert np.array_equal(spring_early,summer) and np.array_equal(spring_late,winter),id+' stable phase stagger'
     else:
         assert np.array_equal(summer,winter) and np.array_equal(summer,autumn),id+' control unchanged'
+    # Performance mode's early vertex branch must ignore both clock and
+    # wind deformation while keeping exact seasonal leaf phase. Animated
+    # Balanced/Detail still visibly bends the original geometry.
+    ub('moving',False);u1('wind_m_s',21);u1('visual_seconds',3.125)
+    static_storm=render(id,p,1,0,.25)
+    assert np.array_equal(summer,static_storm),id+' static branch independent of wind/time'
+    ub('moving',True);u1('wind_m_s',0);u1('visual_seconds',3.125)
+    still_animated=render(id,p,1,0,.25)
+    assert np.array_equal(summer,still_animated),id+' zero-wind animated branch exact'
+    u1('wind_m_s',21);u1('visual_seconds',.75)
+    moving_a=render(id,p,1,0,.25)
+    u1('visual_seconds',2.1)
+    moving_b=render(id,p,1,0,.25)
+    assert not np.array_equal(summer,moving_a) and not np.array_equal(moving_a,moving_b),id+' actual wind deformation and clock retained'
+    ub('moving',False);u1('wind_m_s',0);u1('visual_seconds',0)
     bg=np.array([26,31,41],dtype=np.uint8)
     # Count changed pixels, directly observed versus reference.
-    rows.append({'id':id,'deciduous':deciduous,'summer_winter_changed_pixels':int(np.any(summer!=winter,axis=2).sum()),'summer_autumn_changed_pixels':int(np.any(summer!=autumn,axis=2).sum()),'winter_matches_wood_only':bool(np.array_equal(winter,bark))})
+    rows.append({'id':id,'deciduous':deciduous,'summer_winter_changed_pixels':int(np.any(summer!=winter,axis=2).sum()),'summer_autumn_changed_pixels':int(np.any(summer!=autumn,axis=2).sum()),'winter_matches_wood_only':bool(np.array_equal(winter,bark)),'performance_static_matches_summer':bool(np.array_equal(summer,static_storm)),'animated_wind_changed_pixels':int(np.any(moving_a!=moving_b,axis=2).sum())})
     # Each row retains literally the same projection, normals and textures.
     ims=[Image.fromarray(a[:,:,:3]) for a in [summer,autumn,winter]]
     if id=='PLT-000001':
