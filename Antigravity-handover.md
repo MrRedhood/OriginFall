@@ -497,3 +497,17 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 ### 2027-01-01 — Dot partial AG-W02 live admission
 - Exact source `37f1ebaf8203d2ed1477e7c46011e410d453cb2c`; earlier standalone validator 2/2 and blockers independently recorded. **✅ Three verified suggested riverbank starts:** new actual Suggested seed button uses the selected Mild/Temperate/Harsh climate, exact seed and dry legal riverbank points, with approximately60m real freshwater access. The existing founding-site authority revalidates; no free stock or forced location. Actual developer QA25/25, legacy 1,000km weather/coordinates are not overridden.
 - Terrain bias, special geographic/biome IDs, disaster/objectives, and full five proposal scenarios remain unadmitted. See exact coordinate evidence in `docs/production/antigravity_v2_review_20270101.md`; no alternate regional generator was installed.
+
+### 2027-01-01 08:54 IST — Antigravity — Task AG-A11
+- **State:** standalone manifest implemented and tested — ready for Dot review/integration (released; **NOT in-game**)
+- **Base main SHA / result commit SHA:** `0ea8b5ed` / committing & pushing next
+- **Exclusive paths:** `antigravity/tools/ag_a11_build_card_coverage.py`, `antigravity/tests/test_ag_a11_build_card_coverage.py` (1 test), `antigravity/modules/AG-A11/{build_card_coverage.json,build_card_coverage.md}`.
+- **What changed:** Reconciled all **898 live playable construction plans** (`city_playability_manifest.json`, SHA-256 `ca6225013c9d2faa60cc48cd5fef3d0c8cb17abc12b7f39c34c6fe771f84c3ac`) against `v1_build_card_index.json`, standalone `developer_card_*.webp` files, `exterior_previews.json`, and `asset_profiles/*.json`. Zero live UI, atlas, or registry edits.
+- **Evidence:**
+  - `python3 -W error antigravity/tests/test_ag_a11_build_card_coverage.py -v` → 1/1 OK in 0.022s.
+  - `python3 -W error antigravity/tools/ag_a11_build_card_coverage.py --repo-root . --out-dir antigravity/modules/AG-A11` → `AG-A11 playable=898 v1_atlas=121 dev_webp=1 ext_prev=755 missing=21`.
+  - Key finding for Dot: `14` alias IDs (`BLD-920010`, `BLD-930001`–`BLD-930013`) and `7` `LGT-*` lighting plans lack direct card/profile entries under their playable ID (the 5 standalone `developer_card_*.webp` files are keyed by the original reference IDs `BLD-006851`, `INF-000097`, `PBL-000159`, `WTR-000023`, `WTR-000027`). `755` plans rely on `exterior_previews.json` gallery fallbacks; `121` have direct V1 atlas cards.
+  - Godot/CI checks: **unrun — Dot cloud required**.
+- **Asset changes:** None (read-only card coverage manifest).
+- **Integration:** Dot can add explicit alias-to-original card/profile links for `BLD-920010`/`BLD-930001–930013` and thumbnails/profiles for the 7 `LGT-*` plans where appropriate.
+- **Next agent:** **AG-A05** exact missing-material/species provenance checks or **AG-A03** next batch of unreviewed non-keyword reference plans.
