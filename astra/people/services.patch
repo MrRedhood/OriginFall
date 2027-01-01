@@ -1,0 +1,302 @@
+--- a/world_generation/game/scripts/city_civic_services.gd
++++ b/world_generation/game/scripts/city_civic_services.gd
+@@ -115,9 +115,17 @@
+ 	var candidates:Array=[]
+ 	for id in people:
+ 		var p:Dictionary=people[id]
+-		if bool(p.alive) and int(p.joined_day)<day and int(p.get("wellbeing",100))<MIN_WELLBEING:candidates.append(id)
+-	# Actual need first, stable identity tie-break. No diagnosis is inferred.
+-	candidates.sort_custom(func(a,b):return int(people[a].wellbeing)<int(people[b].wellbeing) if people[a].wellbeing!=people[b].wellbeing else str(a)<str(b))
++		if bool(p.alive) and int(p.joined_day)<day and int(p.get("wellbeing",100))<MIN_WELLBEING and id not in occupied_ids:candidates.append(id)
++	# Preserve actual wellbeing priority. Use the previous completed day's
++	# service need only to break ties, without introducing a second illness state.
++	var priority:Dictionary={}
++	for id in candidates:
++		var need:Dictionary=survival.sanitation_need(id)
++		priority[id]=[int(need.get("illness_days",0)),int(need.get("exposure",0))]
++	candidates.sort_custom(func(a,b):
++		if people[a].wellbeing!=people[b].wellbeing:return int(people[a].wellbeing)<int(people[b].wellbeing)
++		if priority[a]!=priority[b]:return priority[a]>priority[b]
++		return str(a)<str(b))
+ 	var work:Dictionary=_owner.workforce_snapshot()
+ 	var pool:Array=[]
+ 	for p in survival.workforce_residents():
+@@ -150,10 +158,25 @@
+ 			for input in spec.inputs:
+ 				seats=mini(seats,floori(float(maxi(0,_stock.available(input)-int(needed.get(input,0))))/float(spec.inputs[input])))
+ 			if seats<=0:continue
++			# Prevent a worker from also using a seat, and a prior patient
++			# from taking a shift elsewhere in the same service window.
++			if candidates.size()==1 and candidates[0]==worker:
++				var alternate:=pool.duplicate()
++				alternate.erase(worker)
++				if careers!=null:worker=careers.choose(alternate,"care_worker")
++				else:
++					worker=""
++					for other in alternate:
++						if _willing(other):worker=other;break
++				if worker.is_empty():continue
++			candidates.erase(worker)
++			seats=mini(seats,candidates.size())
++			if seats<=0:continue
+ 			pool.erase(worker)
+ 			staff.append({"entity_id":worker,"role":"care_worker","station":site.station,"definition_id":site.definition_id})
+ 			for i in seats:
+ 				var patient:String=candidates.pop_front()
++				pool.erase(patient)
+ 				visits.append({"entity_id":patient,"station":site.station,"definition_id":site.definition_id,"worker_id":worker})
+ 				for input in spec.inputs:needed[input]=int(needed.get(input,0))+int(spec.inputs[input])
+ 	if not needed.is_empty():
+--- a/world_generation/game/scripts/city_communal_leisure.gd
++++ b/world_generation/game/scripts/city_communal_leisure.gd
+@@ -60,21 +60,58 @@
+ 	for row in _visits.slice(0,3):names.append(str(row.name).left(48))
+ 	var extra: String=" and %d others"%(_visits.size()-names.size()) if _visits.size()>names.size() else ""
+ 	return [{"key":"communal-leisure:%d"%last_day,"day":last_day,"kind":"event","text":"%d citizens chose communal leisure: %s%s."%[_visits.size(),", ".join(names),extra]}]
++# One abstract leisure block. Each leg is rounded up to whole minutes.
++# Existing camp reach remains the maximum. Use last night's active home
++# for the additional personal distance check, never last year's old bed.
++const WALK_M_PER_MIN:=60.0
++const VISIT_MIN:=24
++const BLOCK_MIN:=30
++func visit_minutes(home:Dictionary,station:String)->int:
++	var b:Dictionary=_owner.get_instance(station)
++	if b.is_empty() or not _reachable(b):return -1
++	var lat:float=float(home.get("lat",_camp.point[0]))
++	var lon:float=float(home.get("lon",_camp.point[1]))
++	var d:float=_world.distance_m(lat,lon,b.lat,b.lon)
++	if not is_finite(d) or d<0.0:return -1
++	return VISIT_MIN+2*ceili(d/WALK_M_PER_MIN)
++
++static func recent_parent_loss(person:Dictionary,states:Dictionary,day:int)->bool:
++	for field in ["mother_id","father_id"]:
++		var id:String=person.get(field,"")
++		var died:int=int(states.get(id,{}).get("death_day",-1))
++		if not id.is_empty() and died>=0 and died<day and day-died<=30:return true
++	return false
++
+ func advance_day(day:int,survival,techs:Array,era:String,occupied_ids:Array=[],care_patients:Array=[])->Dictionary:
+ 	if day==last_day:return {"ok":true,"day":day,"events":[]}
+ 	if day!=last_day+1 or day>MAX_DAY or survival==null or not survival.synchronized(day-1) or _owner.current_day()!=day or _owner.pending_work() or _stock.clock!=day*24 or _stock.is_tick_pending():return {"ok":false,"reason":"Leisure requires the completed local day and preceding citizen registry."}
++	var venues:=_sites(techs,era)
++	if venues.is_empty():
++		_visits=[];last_day=day
++		return {"ok":true,"day":day,"events":[]}
++	var homes:Dictionary=survival.registered_locations()
+ 	var available:Array=[]
+-	for p in survival.all_residents():
++	var loss:Dictionary={}
++	for p in survival.living_residents():
+ 		if bool(p.alive) and int(p.joined_day)<day and int(p.get("wellbeing",100))<98 and day-int(p.birth_day)>=5*365 and p.entity_id not in occupied_ids and p.entity_id not in care_patients:available.append(p)
+-	available.sort_custom(func(a,b):return int(a.wellbeing)<int(b.wellbeing) if a.wellbeing!=b.wellbeing else str(a.entity_id)<str(b.entity_id))
++	for p in available:loss[p.entity_id]=recent_parent_loss(p,survival.states,day)
++	available.sort_custom(func(a,b):
++		if a.wellbeing!=b.wellbeing:return int(a.wellbeing)<int(b.wellbeing)
++		if loss[a.entity_id]!=loss[b.entity_id]:return loss[a.entity_id]
++		return str(a.entity_id)<str(b.entity_id))
+ 	var visits:Array=[]
+ 	var remaining:=maxi(0,MAX_VISITS-care_patients.size())
+-	for site in _sites(techs,era):
++	for site in venues:
+ 		if available.is_empty() or remaining==0:break
+ 		var served:Array=[]
++		var times:Dictionary={}
+ 		for p in available:
+ 			if served.size()>=int(site.capacity) or remaining==0:break
+ 			if _roll(day,str(p.entity_id),str(site.station))<250:continue
++			var home:Dictionary=homes.get(p.entity_id,{})
++			var key:String=str(home.get("id","camp"))
++			if not times.has(key):times[key]=visit_minutes(home,str(site.station))
++			if times[key]<0 or times[key]>BLOCK_MIN:continue
+ 			visits.append({"entity_id":str(p.entity_id),"name":str(p.display_name),"station":str(site.station),"definition_id":str(site.definition_id)})
+ 			served.append(p);remaining-=1
+ 		for p in served:available.erase(p)
+--- /dev/null
++++ b/world_generation/game/scripts/city_service_review.gd
+@@ -0,0 +1,73 @@
++extends RefCounted
++## Read-only advisory. Scheduled positions are not awarded by this query.
++const Portable=preload("res://game/scripts/city_portable_relocation.gd")
++
++static func _requests(owner,stock,shifts:Dictionary)->Dictionary:
++	var open:={"builder":0,"craftsman":0}
++	var filled:Dictionary={}
++	for shift in shifts.values():
++		if shift.role in open:
++			filled[shift.station]=int(filled.get(shift.station,0))+1
++	for project in owner.list_instances():
++		if project.status in ["planned","building","repairing"] or Portable.active(project):
++			open.builder+=maxi(0,int(project.crew)-int(filled.get(project.id,0)))
++	for job in stock.active_jobs():
++		open.craftsman+=maxi(0,int(stock.job(job).workers)-int(filled.get(job,0)))
++	return open
++
++static func backfill(day:int,owner,stock,life,jobs,school)->Dictionary:
++	if not life.synchronized(day) or not jobs.synchronized(day) or not school.synchronized(day) or owner.current_day()!=day or owner.pending_work() or stock.clock!=24*day or stock.is_tick_pending():return {}
++	var shifts:Dictionary=jobs.view().actual_shifts
++	var requests:=_requests(owner,stock,shifts)
++	var blocked:Dictionary={}
++	for p in school.view().attendance:blocked[p.entity_id]=true
++	var options:={"builder":[],"craftsman":[],"both":[]}
++	var studied:Dictionary={}
++	for person in life.workforce_residents():
++		var id:String=person.entity_id
++		if shifts.has(id) or blocked.has(id) or not life.selected_work_status(id).get("available",false) or int(person.joined_day)>=day:continue
++		var build:bool=jobs.willing(id,"builder")
++		var craft:bool=jobs.willing(id,"craftsman")
++		if not build and not craft:continue
++		if craft and school.prior_craft_foundation(id,day+1):studied[id]=true
++		options["both" if build and craft else ("builder" if build else "craftsman")].append(id)
++	var picks:={"builder":[],"craftsman":[]}
++	# Use single-role volunteers first so a flexible worker never blocks
++	# the last eligible volunteer for another role. Never count a person twice.
++	for key in options:
++		options[key].sort_custom(func(a,b):return studied.has(a) if studied.has(a)!=studied.has(b) else str(a)<str(b))
++	for role in ["craftsman","builder"]:
++		picks[role]=options[role].slice(0,requests[role])
++		while picks[role].size()<requests[role] and not options.both.is_empty():picks[role].append(options.both.pop_front())
++	var cold:=0;var hot:=0
++	for id in shifts:
++		var reading:Dictionary=life.thermal_status(id)
++		if reading.get("day")!=day or reading.get("location_kind")!="worksite":continue
++		if reading.feels=="hot":hot+=1
++		if reading.feels=="cold":cold+=1
++	return {"requests":requests,"suggestions":picks,"prior_school":picks.craftsman.filter(func(id):return studied.has(id)).size(),"cold":cold,"hot":hot}
++
++static func lines(s,day:int)->PackedStringArray:
++	if s==null or not s.synchronized(day) or s.survival==null or s.careers==null or s.education==null:return []
++	var relief:=backfill(day,s.construction,s.production,s.survival,s.careers,s.education)
++	if relief.is_empty():return []
++	var out:=PackedStringArray(["SERVICE REVIEW · DAY %d"%day])
++	var vacancies:Dictionary=relief.requests
++	if vacancies.builder+vacancies.craftsman>0:
++		for role in ["builder","craftsman"]:
++			var ids:Array=relief.suggestions[role]
++			if vacancies[role]<=0:continue
++			out.append("%s · %d open requests · %d willing and free"%[role.capitalize(),vacancies[role],ids.size()])
++			for id in ids.slice(0,3):out.append("Possible cover · "+str(s.survival.resident_profile(id).display_name)+" · "+id)
++		if relief.prior_school>0:out.append("%d craft candidates completed elementary study"%relief.prior_school)
++	if relief.hot+relief.cold>0:out.append("Worksites · %d felt hot · %d felt cold"%[relief.hot,relief.cold])
++	var diet:Dictionary=s.survival.diet_view(day)
++	if not diet.is_empty():out.append("Shared meals · %d identified groups over %d days%s"%[diet.identified_groups,diet.days," · one group all week" if diet.narrow else ""])
++	var exposed:Dictionary=s.survival.sanitation_queue(day)
++	if s.hygiene!=null and s.civic!=null:
++		out.append("Exposure · %d residents · %d ill · %d washes · %d care visits"%[exposed.exposed,exposed.ill,s.hygiene.washed_ids().size(),s.civic.view().visits_today])
++	if s.safety!=null:
++		var guard:Dictionary=s.safety.view()
++		out.append("Safety · %d staffed · %d incidents prevented · %d recoveries"%[guard.staff.size(),guard.prevented,guard.recovered])
++	if s.leisure!=null:out.append("Communal visits today · %d"%s.leisure.view().visits_today.size())
++	return out
+--- a/world_generation/game/tests/verify_city_resident_outlook.gd
++++ b/world_generation/game/tests/verify_city_resident_outlook.gd
+@@ -1,4 +1,5 @@
+ extends "res://game/tests/verify_city_communal_leisure_session.gd"
++const Review=preload("res://game/scripts/city_service_review.gd")
+ const Directory=preload("res://game/scripts/city_resident_directory.gd")
+ const Outlook=preload("res://game/scripts/city_resident_planning.gd")
+ const Selector=preload("res://game/scripts/city_selected_citizen_profile.gd")
+@@ -14,6 +15,9 @@
+ 	if failures:quit(1);return
+ 	day_to(e,s,1)
+ 	var baseline:=_checkpoint(w,s,e)
++	var review:=Review.lines(s,1)
++	ck(not review.is_empty() and "\n".join(review).contains("Shared meals") and "\n".join(review).contains("Safety"),"Existing care, safety and diet evidence")
++	ck(Review.lines(s,2).is_empty(),"No forecast from unresolved owners")
+ 	var plan:=Outlook.build(s,1)
+ 	ck(plan.living==30 and plan.years.size()==4 and plan.rooms[2]==0 and plan.offered_ages.is_empty(),"Real founding population, no invented beds or offers")
+ 	for group in plan.years:
+@@ -36,6 +40,6 @@
+ 	ck(Selector.profile_text(bio).contains("Founding resident") and Selector.profile_text(bio).contains(id),"Named profile biography")
+ 	ck(_checkpoint(w,s,e)==baseline and s.production.audit().valid,"No roster, receipt, inventory or event mutation")
+ 	var restored:Dictionary=s.load_snapshot(JSON.parse_string(JSON.stringify(baseline,"",true,true)))
+-	ck(not restored.is_empty() and Directory.page(s,1,"residents","",{},"first")==first and Outlook.build(s,1)==plan,"Exact old save projections after ordinary restore")
++	ck(not restored.is_empty() and Directory.page(s,1,"residents","",{},"first")==first and Outlook.build(s,1)==plan and Review.lines(s,1)==review,"Exact old save projections after ordinary restore")
+ 	print("ASTRA_PEOPLE_OUTLOOK_QA checks=",checks," failures=",failures)
+ 	quit(1 if failures else 0)
+--- /dev/null
++++ b/world_generation/game/tests/verify_city_service_locality.gd
+@@ -0,0 +1,64 @@
++extends "res://game/tests/verify_city_communal_leisure.gd"
++const Review=preload("res://game/scripts/city_service_review.gd")
++const Careers=preload("res://game/scripts/city_citizen_careers.gd")
++
++func run()->void:
++	def_data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))
++	def_data=Variants.expand_leisure(Variants.expand(CivicCatalog.expand(Campus.expand(def_data))))
++	catalog=Catalog.new()
++	var a:=care_setup()
++	var leisure:=Leisure.new(a.world,a.stock,a.owner,a.camp)
++	var workers:=Careers.new(a.world,a.owner)
++	var education:=Education.new(a.owner)
++	var venue:=_place_variant(a,"BLD-007026",50)
++	var clinic:=building(a,Civic.CLINIC,110)
++	var remote:=building(a,"BLD-000014",450)
++	if failed:quit(1);return
++	check(leisure.visit_minutes({},venue)<=Leisure.BLOCK_MIN and leisure.visit_minutes(a.owner.get_instance(remote),venue)>Leisure.BLOCK_MIN,"Real site distances charge both travel legs")
++	check(leisure.visit_minutes({},"unknown")==-1,"Unknown venue rejected")
++	var techs:=["research.family_5_civic","research.family_8_civic","research.medicine_novice"]
++	var guest:=""
++	var eligible_blocked:=0
++	var care_count:=0
++	var visitors:=0
++	for day in range(1,39):
++		if not workers.prepare_workday(day,a.survival,a.stock) or not advance(a.owner,day,256,true) or not workers.finish_base_work(day,a.stock) or not workers.record_hunt(day,false):
++			check(false,"Construction workday");quit(1);return
++		workers.authorize_water(day,0)
++		if not workers.record_water(day,null):check(false,"Water shift");quit(1);return
++		var occupied:Array=workers.occupied_work_ids(day)
++		if not education.advance_day(day,a.survival,techs,"Modern",0,workers,occupied).ok:check(false,"Class attendance");quit(1);return
++		var care:Dictionary=a.civic.advance_day(day,a.survival,techs,"Modern",0,workers,occupied)
++		if not care.ok:check(false,"Civic");quit(1);return
++		for shift in a.civic.staff_assignments():
++			if shift.entity_id in occupied:check(false,"Two shifts");quit(1);return
++			occupied.append(shift.entity_id)
++		for id in a.civic.benefits():
++			if id in occupied:check(false,"Patient also on duty");quit(1);return
++			care_count+=1
++		var homes:Dictionary=a.survival.registered_locations()
++		var patients:Array=a.civic.benefits().keys()
++		for id in homes:
++			if homes[id].id==remote and id not in occupied and id not in patients and leisure._roll(day,id,venue)>=250 and a.survival.states[id].wellbeing<98:eligible_blocked+=1
++		var result:Dictionary=leisure.advance_day(day,a.survival,techs,"Modern",occupied,patients)
++		if not result.ok:check(false,"Leisure");quit(1);return
++		var benefits:Dictionary=a.civic.benefits()
++		for id in leisure.benefits():
++			if homes.get(id,{}).get("id")==remote or id in occupied or id in patients:
++				check(false,"Ineligible household or duplicate shift");quit(1);return
++			visitors+=1
++		benefits.merge(leisure.benefits())
++		if not workers.advance_day(day,a.survival,education,null,a.civic).ok or not a.survival.advance_day(day,0,benefits,[]).ok:
++			check(false,"Settled day");quit(1);return
++		if day==1:
++			var forecast:=Review.backfill(day,a.owner,a.stock,a.survival,workers,education)
++			check(not forecast.is_empty() and Review.backfill(day+1,a.owner,a.stock,a.survival,workers,education).is_empty(),"Completed day only")
++			for id in forecast.suggestions.builder:
++				check(id not in occupied and id not in forecast.suggestions.craftsman and workers.willing(id,"builder"),"Backfill cannot overlap a real shift")
++	check(a.owner.is_operational(remote) and a.owner.is_operational(venue) and a.owner.is_operational(clinic),"All three paid facilities")
++	check(visitors>0 and eligible_blocked>0 and care_count>0,"Actual visits and distant residents observed")
++	check(a.stock.audit().valid and a.stock.available("plantain_leaf")==500-care_count,"One owned supply per care visit")
++	var family:={"mother_id":"parent","father_id":""}
++	check(Leisure.recent_parent_loss(family,{"parent":{"death_day":10}},40) and not Leisure.recent_parent_loss(family,{"parent":{"death_day":10}},41) and not Leisure.recent_parent_loss(family,{},40),"Boundary-only parent record check, no invented family")
++	print("ASTRA_LOCALITY_QA checks=",tested," failures=",failed," care=",care_count," visitors=",visitors," eligible_remote_days=",eligible_blocked)
++	quit(1 if failed else 0)
+--- a/world_generation/planet_preview.gd
++++ b/world_generation/planet_preview.gd
+@@ -6,6 +6,7 @@
+ const StaffingReport=preload("res://game/scripts/city_staffing_report.gd")
+ const ResidentDirectory=preload("res://game/scripts/city_resident_directory.gd")
+ const ResidentPlanning=preload("res://game/scripts/city_resident_planning.gd")
++const ServiceReview=preload("res://game/scripts/city_service_review.gd")
+ const DemographicCohorts=preload("res://game/scripts/city_demographic_cohorts.gd")
+ const HaulPanel=preload("res://game/scripts/city_haul_panel.gd")
+ const BlueprintPanel=preload("res://game/scripts/city_blueprint_panel.gd")
+@@ -2384,6 +2385,9 @@
+ 			var cohorts:=DemographicCohorts.build(day,workshop.survival,int(state.demographics.population))
+ 			if not cohorts.is_empty():state.demographics["cohorts"]=cohorts
+ 		state["resident_outlook"]=ResidentPlanning.lines(ResidentPlanning.build(workshop,day))
++		var review:PackedStringArray=state.resident_outlook
++		review.append_array(ServiceReview.lines(workshop,day))
++		state.resident_outlook=review
+ 		state["immigration"]=workshop.survival.immigration_offer(day)
+ 	return state
+ 

@@ -1,0 +1,658 @@
+--- a/world_generation/planet_preview.gd
++++ b/world_generation/planet_preview.gd
+@@ -142,5 +142,5 @@
+ 				ui_root.add_child(planning_panel)
+ 				planning_panel.configure(func():return workshop,_planning_point,_planning_dispatch)
+-				planning_panel.configure_zoning(func():return city_zoning)
++				planning_panel.configure_zoning(func():return city_zoning,_district_order)
+ 				planning_panel.quote_changed.connect(_show_blueprint_quote)
+ 				planning_panel.coverage_changed.connect(_show_planning_coverage)
+@@ -2499,4 +2499,9 @@
+ 	var rows:Variant=quote.get("rows",[])
+ 	if not rows is Array or not site_footprint.show_blueprint(world,rows,day):site_footprint.clear()
++
++func _district_order(raw:Dictionary,requested_day:int)->Dictionary:
++	if requested_day!=_current_game_day() or not _economy_settled() or map_open or camp_picker!=null or raw.get("action")!="place":
++		return {"ok":false,"reason":"Review a placeable project on a settled day."}
++	return _workshop_command(raw)
+ 
+ func _show_planning_coverage(data:Dictionary)->void:
+--- a/world_generation/game/scripts/city_zoning_registry.gd
++++ b/world_generation/game/scripts/city_zoning_registry.gd
+@@ -6,6 +6,9 @@
+ const MAX_ZONES:=128
+ const MAX_SERIAL:=1000000000
+ const TYPES: Array[String]=["residential","commercial","industrial","office","municipal"]
++const DENSITIES:=["low","medium","high"]
++const POLICIES:=["balanced","reserve","hold"]
++var _cells:Dictionary={}
+ var _rows:Array[Dictionary]=[]
+ var _next:=1
+ 
+@@ -27,6 +30,52 @@
+ 	var x:=mini(points[0].x,points[1].x);var z:=mini(points[0].y,points[1].y)
+ 	var r:Dictionary={"x":x,"z":z,"width":absi(points[0].x-points[1].x)+1,"depth":absi(points[0].y-points[1].y)+1}
+ 	return r if _rect_ok(world,r) else {}
++# A parcel touches at most four 32 m buckets. Adjacent same-use plots form
++# larger irregular districts without relaxing any individual survey limits.
++static func _buckets(t:Dictionary,margin:int=0)->Array[Vector2i]:
++	var out:Array[Vector2i]=[]
++	for z in range(floori((t.z-margin)/32.0),floori((t.z+t.depth-1+margin)/32.0)+1):
++		for x in range(floori((t.x-margin)/32.0),floori((t.x+t.width-1+margin)/32.0)+1):
++			out.append(Vector2i(x,z))
++	return out
++
++func _reindex()->void:
++	_cells.clear()
++	for i in _rows.size():
++		for key in _buckets(_rows[i].tiles):
++			if not _cells.has(key):_cells[key]=[]
++			_cells[key].append(i)
++
++static func shared(a:Dictionary,b:Dictionary)->int:
++	if a.x+a.width==b.x or b.x+b.width==a.x:
++		return maxi(0,mini(a.z+a.depth,b.z+b.depth)-maxi(a.z,b.z))
++	if a.z+a.depth==b.z or b.z+b.depth==a.z:
++		return maxi(0,mini(a.x+a.width,b.x+b.width)-maxi(a.x,b.x))
++	return 0
++
++func district(id:int)->Dictionary:
++	var first:=record(id)
++	if first.is_empty():return {}
++	var queue:Array=[first]
++	var members:Dictionary={id:true}
++	var cursor:=0
++	var area:=0
++	var lots:=0
++	while cursor<queue.size():
++		var row:Dictionary=queue[cursor]
++		cursor+=1
++		area+=int(row.tiles.width)*int(row.tiles.depth)
++		lots+=1+DENSITIES.find(str(row.get("density","low")))
++		for key in _buckets(row.tiles,1):
++			for index in _cells.get(key,[]):
++				var other:Dictionary=_rows[index]
++				if other.kind!=row.kind or members.has(other.id) or shared(row.tiles,other.tiles)==0:continue
++				queue.append(other)
++				members[other.id]=true
++	var ids:Array=members.keys()
++	ids.sort()
++	return {"ids":ids,"kind":first.kind,"area_m2":area,"lot_limit":lots}
++
+ func rows()->Array[Dictionary]:return _rows.duplicate(true)
+ func record(id:int)->Dictionary:
+ 	for row in _rows:
+@@ -35,7 +84,8 @@
+ func at_point(world,point:Variant)->Dictionary:
+ 	var rect:=rect_points(world,point,point)
+ 	if rect.is_empty():return {}
+-	for row in _rows:
++	for i in _cells.get(_buckets(rect)[0],[]):
++		var row:Dictionary=_rows[i]
+ 		if Tiles.overlaps(rect,row.tiles):return row.duplicate(true)
+ 	return {}
+ func nearby(world,point:Variant)->Array[Dictionary]:
+@@ -55,28 +105,52 @@
+ 		var geo:Array=world.from_global_meters(float(t.x)+float(t.width)*.5,float(t.z)+float(t.depth)*.5)
+ 		out.append({"lat":float(geo[0]),"lon":float(geo[1]),"width_m":t.width,"depth_m":t.depth,"orientation_deg":0,"status":"pending","zone_kind":row.kind})
+ 	return out
+-func snapshot(world)->Dictionary:return {"schema":1,"seed":str(world.world_seed),"next":_next,"rows":rows()}
++func snapshot(world)->Dictionary:
++	var extended:=_rows.any(func(r):return r.has("density"))
++	return {"schema":2 if extended else 1,"seed":str(world.world_seed),"next":_next,"rows":rows()}
+ func empty()->bool:return _rows.is_empty()
+ static func valid_snapshot(world,raw:Variant,day:int)->bool:
+-	if not Tiles.enabled(world) or not raw is Dictionary or raw.size()!=4 or raw.get("schema")!=1 or raw.get("seed")!=str(world.world_seed) or not _whole(raw.get("next"),1,MAX_SERIAL) or not raw.get("rows") is Array or raw.rows.size()>MAX_ZONES:return false
+-	var previous:=0;var rectangles:Array=[]
++	if not Tiles.enabled(world) or not raw is Dictionary or raw.size()!=4 or not _whole(raw.get("schema"),1,2) or raw.get("seed")!=str(world.world_seed) or not _whole(raw.get("next"),1,MAX_SERIAL) or not raw.get("rows") is Array or raw.rows.size()>MAX_ZONES:return false
++	var previous:=0;var rectangles:Array=[];var approvals:Dictionary={};var extended:=false
+ 	for row in raw.rows:
+-		if not row is Dictionary or row.size()!=4 or not _whole(row.get("id"),previous+1,int(raw.next)-1) or not row.get("kind") is String or row.kind not in TYPES or not _whole(row.get("day"),0,day) or not _rect_ok(world,row.get("tiles")):return false
++		if not row is Dictionary:return false
++		if row.size()!=4:
++			if raw.schema!=2 or row.size()!=7 or row.get("density") not in DENSITIES or row.get("policy") not in POLICIES or not row.get("approvals") is Array or row.approvals.size()>3:return false
++			extended=true
++			for key in row.approvals:
++				if not key is String or key.length()!=14 or not key.begins_with("BUILD-") or not key.right(8).is_valid_int() or str("BUILD-%08d"%key.right(8).to_int())!=key or key.right(8).to_int()<1 or approvals.has(key):return false
++				approvals[key]=true
++		if not _whole(row.get("id"),previous+1,int(raw.next)-1) or not row.get("kind") is String or row.kind not in TYPES or not _whole(row.get("day"),0,day) or not _rect_ok(world,row.get("tiles")):return false
+ 		previous=int(row.id)
+ 		for r in rectangles:
+ 			if Tiles.overlaps(row.tiles,r):return false
+ 		rectangles.append(row.tiles)
++	return extended==(raw.schema==2)
++
++# Provenance is display-only. Never use approval metadata to create property.
++static func approvals_exist(raw:Dictionary,owner)->bool:
++	for row in raw.rows:
++		for key in row.get("approvals",[]):
++			var b:Dictionary=owner.get_instance(key)
++			if b.is_empty() or not b.has("tiles") or int(b.created_day)<int(row.day) or not contains(row.tiles,b.tiles):return false
+ 	return true
++
++static func contains(a:Dictionary,b:Dictionary)->bool:
++	return b.x>=a.x and b.z>=a.z and b.x+b.width<=a.x+a.width and b.z+b.depth<=a.z+a.depth
++
+ func restore(world,raw:Variant,day:int)->bool:
+ 	if not valid_snapshot(world,raw,day):return false
+ 	var next_rows:Array[Dictionary]=[]
+ 	for row in raw.rows:
+ 		var t:Dictionary=row.tiles
+ 		next_rows.append({"id":int(row.id),"kind":str(row.kind),"day":int(row.day),"tiles":{"x":int(t.x),"z":int(t.z),"width":int(t.width),"depth":int(t.depth)}})
+-	_rows=next_rows;_next=int(raw.next)
++		if row.has("density"):
++			next_rows.back().merge({"density":row.density,"policy":row.policy,"approvals":row.approvals.duplicate()})
++	_rows=next_rows;_next=int(raw.next);_reindex()
+ 	return true
+ func _failure(reason:String)->Dictionary:return {"ok":false,"reason":reason}
+-func quote(world,owner,day:int,kind:String,rect:Dictionary,editing:int=0)->Dictionary:
++func quote(world,owner,day:int,kind:String,rect:Dictionary,editing:int=0,density:String="low",policy:String="balanced")->Dictionary:
++	if density not in DENSITIES or policy not in POLICIES:return _failure("Choose a supported density and development rule.")
+ 	if owner==null or not owner.matches_view_world(world) or owner.current_day()!=day or owner.pending_work() or kind not in TYPES or not _rect_ok(world,rect):return _failure("Choose 1–32 tiles per side in the completed-day city.")
+ 	if editing==0 and (_rows.size()>=MAX_ZONES or _next>=MAX_SERIAL):return _failure("Zone limit reached. Remove or edit an existing zone.")
+ 	if editing!=0 and record(editing).is_empty():return _failure("Selected zone no longer exists.")
+@@ -90,24 +164,38 @@
+ 	out.merge(evidence,true)
+ 	if not out.get("ok",false):return out
+ 	out.status="suitable"
+-	out.token=JSON.stringify([str(world.world_seed),day,_next,_rows,editing,kind,rect,evidence],"",true,true).sha256_text()
++	out.density=density;out.policy=policy
++	out.token=JSON.stringify([str(world.world_seed),day,_next,_rows,editing,kind,density,policy,rect,evidence],"",true,true).sha256_text()
+ 	out.reason="%s %d × %d tiles; %d m of maintained road frontage. Annotation only; normal Build review still required."%[kind.capitalize(),rect.width,rect.depth,out.frontage_m]
+ 	return out
+ func commit(world,owner,day:int,proposal:Dictionary)->Dictionary:
+ 	if not proposal.get("kind") is String or not proposal.get("tiles") is Dictionary or not _whole(proposal.get("editing"),0,MAX_SERIAL) or not proposal.get("token") is String:return _failure("Review a valid zone first.")
+-	var fresh:=quote(world,owner,day,proposal.kind,proposal.tiles,int(proposal.editing))
++	if not proposal.get("density") is String or not proposal.get("policy") is String:return _failure("Choose density and review.")
++	var fresh:=quote(world,owner,day,proposal.kind,proposal.tiles,int(proposal.editing),proposal.density,proposal.policy)
+ 	if not fresh.get("ok",false) or fresh.get("token","")!=proposal.token:return _failure("The site or zone review changed. Inspect again.")
+ 	var id:=int(proposal.editing)
++	var details:Dictionary={}
++	if fresh.density!="low" or fresh.policy!="balanced":
++		details={"density":fresh.density,"policy":fresh.policy,"approvals":[]}
+ 	if id==0:
+ 		id=_next;_next+=1
+-		_rows.append({"id":id,"kind":str(fresh.kind),"tiles":fresh.tiles.duplicate(true),"day":day})
++		_rows.append({"id":id,"kind":str(fresh.kind),"tiles":fresh.tiles.duplicate(true),"day":day}.merged(details))
+ 	else:
+ 		for i in _rows.size():
+ 			if int(_rows[i].id)==id:
+-				_rows[i]={"id":id,"kind":str(fresh.kind),"tiles":fresh.tiles.duplicate(true),"day":day};break
++				_rows[i]={"id":id,"kind":str(fresh.kind),"tiles":fresh.tiles.duplicate(true),"day":day}.merged(details);break
++	_reindex()
+ 	return {"ok":true,"reason":"Zone %d saved as a planning annotation. No buildings or resources created."%id,"id":id}
+ func erase(id:int)->bool:
+ 	for i in _rows.size():
+ 		if int(_rows[i].id)==id:
+-			_rows.remove_at(i);return true
++			_rows.remove_at(i);_reindex();return true
+ 	return false
++
++func note_approval(id:int,key:String)->void:
++	for row in _rows:
++		if row.id!=id:continue
++		if not row.has("density"):row.merge({"density":"low","policy":"balanced","approvals":[]})
++		row.approvals.append(key)
++		if row.approvals.size()>3:row.approvals.pop_front()
++		return
+--- a/world_generation/game/scripts/city_blueprint_panel.gd
++++ b/world_generation/game/scripts/city_blueprint_panel.gd
+@@ -51,7 +51,13 @@
+ var _zone_first:Array=[]
+ var _zone_selected:=0
+ var _zone_quote:Dictionary={}
++const Growth=preload("res://game/scripts/city_district_growth.gd")
+ var _zone_kind:OptionButton
++var _density:OptionButton
++var _policy:OptionButton
++var _growth:Dictionary={}
++var _growth_send:Callable
++var _grow:Button
+ var _zone_status:Label
+ var _zone_confirm:Button
+ var _zone_delete:Button
+@@ -63,7 +69,8 @@
+ 	if not _built:_build()
+ 	_reset()
+ 	hide()
+-func configure_zoning(provider:Callable)->void:
++func configure_zoning(provider:Callable,growth_send:Callable=Callable())->void:
++	_growth_send=growth_send
+ 	_zone_provider=provider
+ 	if is_instance_valid(_zone_tab):
+ 		var tabs:=_zone_tab.get_parent() as TabContainer
+@@ -114,10 +121,19 @@
+ 	_overlay_summary=_label(overlay,"Select a layer and inspect the current camera area.")
+ 	var zone_scroll:=ScrollContainer.new();zone_scroll.name="Zones";zone_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;tabs.add_child(zone_scroll);_zone_tab=zone_scroll
+ 	var zone_box:=VBoxContainer.new();zone_box.size_flags_horizontal=Control.SIZE_EXPAND_FILL;zone_scroll.add_child(zone_box)
+-	_label(zone_box,"District zones mark development intent only. Set corners on the 1m tile map. A maintained dirt road must share an edge; use Build for real construction.")
++	_label(zone_box,"Join same-use parcels along a shared edge. Each parcel needs maintained road frontage. Review demand and approve one paid project at a time.")
+ 	_zone_kind=OptionButton.new();_zone_kind.name="ZoneCategory";_zone_kind.custom_minimum_size.y=48
+ 	for kind in Zones.TYPES:_zone_kind.add_item(kind.capitalize())
+ 	_zone_kind.item_selected.connect(func(_i):_zone_invalidate("Category changed. Review the zone again."));zone_box.add_child(_zone_kind);_zone_controls.append(_zone_kind)
++	_density=OptionButton.new();_density.name="ZoneDensity"
++	_policy=OptionButton.new();_policy.name="ZonePolicy"
++	for item in ["Low · 1 lot","Medium · 2 lots","High · 3 lots"]:_density.add_item(item)
++	for item in ["Standard bill","Keep a second bill in reserve","Hold for manual building"]:_policy.add_item(item)
++	for picker in [_density,_policy]:
++		picker.item_selected.connect(func(_i):_zone_invalidate("Review the new parcel rules before saving."))
++		picker.custom_minimum_size.y=48
++		zone_box.add_child(picker)
++		_zone_controls.append(picker)
+ 	_zone_controls.append(_button(zone_box,"New zone","ZoneNew",_zone_reset))
+ 	_zone_controls.append(_button(zone_box,"Select zone at camera","ZoneSelect",_zone_select))
+ 	_zone_controls.append(_button(zone_box,"View nearby zones","ZoneNearby",_zone_nearby))
+@@ -127,6 +143,9 @@
+ 	_zone_controls.append(zone_review_button)
+ 	_zone_confirm=_button(zone_box,"Save reviewed zone","ZoneConfirm",_zone_commit);_zone_controls.append(_zone_confirm)
+ 	_zone_delete=_button(zone_box,"Remove selected zone","ZoneDelete",_zone_erase);_zone_controls.append(_zone_delete)
++	_zone_controls.append(_button(zone_box,"Review local demand","DistrictDemand",_growth_review))
++	_grow=_button(zone_box,"Approve paid project","DistrictApprove",_growth_approve)
++	_zone_controls.append(_grow)
+ 	_zone_status=_label(zone_box,"Select a category and first corner.")
+ 	tabs.set_tab_hidden(tabs.get_tab_idx_from_control(zone_scroll),not _zone_provider.is_valid())
+ 	tabs.tab_changed.connect(func(_i):
+@@ -402,13 +421,15 @@
+ 	return visible and _sync_owner() and _zone_owner()!=null and not _point().is_empty() and _bound_session.synchronized(int(_bound_session.construction.current_day()))
+ func _zone_update()->void:
+ 	if is_instance_valid(_zone_confirm):_zone_confirm.disabled=not bool(_zone_quote.get("ok",false))
++	if is_instance_valid(_grow):_grow.disabled=_growth.is_empty()
+ 	if is_instance_valid(_zone_delete):_zone_delete.disabled=_zone_selected==0
+ func _zone_invalidate(message:String)->void:
+-	_zone_quote={}
++	_zone_quote={};_growth={}
+ 	if not message.is_empty() and is_instance_valid(_zone_status):_zone_status.text=message
+ 	quote_changed.emit({})
+ 	_zone_update()
+ func _zone_reset()->void:
++	if is_instance_valid(_density):_density.select(0);_policy.select(0)
+ 	_zone_selected=0;_zone_first=[];_zone_invalidate("Select a category and first corner.")
+ func _zone_marker(row:Dictionary)->void:
+ 	if row.has("lat"):quote_changed.emit({"rows":[row]})
+@@ -418,7 +439,14 @@
+ 	if row.is_empty():_zone_reset();_zone_status.text="No zone under the camera.";return
+ 	_zone_selected=int(row.id);_zone_first=[]
+ 	_zone_kind.select(Zones.TYPES.find(str(row.kind)))
++	_density.select(Zones.DENSITIES.find(row.get("density","low")))
++	_policy.select(Zones.POLICIES.find(row.get("policy","balanced")))
+ 	_zone_invalidate("Zone %d · %s · %d × %d tiles. Change category, review current, set new corners, or remove."%[row.id,str(row.kind).capitalize(),row.tiles.width,row.tiles.depth])
++	var district:Dictionary=_zone_owner().district(_zone_selected)
++	_zone_status.text+="\nConnected district · %d parcels · %d m² · %d lots"%( [district.ids.size(),district.area_m2,district.lot_limit] )
++	var parcels:Dictionary=_bound_session.construction.district_parcels(row.tiles,_bound_session.construction.current_day())
++	for site in parcels.get("occupants",[]).slice(0,3):
++		_zone_status.text+="\n%s · %s · %s"%[site.id,"approved" if site.id in row.get("approvals",[]) else "existing",site.status]
+ 	var geo:Array=_bound_session.world.from_global_meters(float(row.tiles.x)+float(row.tiles.width)*.5,float(row.tiles.z)+float(row.tiles.depth)*.5)
+ 	_zone_marker({"lat":float(geo[0]),"lon":float(geo[1]),"width_m":row.tiles.width,"depth_m":row.tiles.depth,"orientation_deg":0,"status":"pending","zone_kind":row.kind})
+ func _zone_nearby()->void:
+@@ -430,13 +458,40 @@
+ 	if not _zone_context():return
+ 	_zone_first=_point()
+ 	_zone_invalidate("First corner captured. Move the camera to the opposite corner.")
++func _growth_review()->void:
++	if not _zone_context():return
++	_zone_invalidate("Select a saved parcel first.")
++	var zone:Dictionary=_zone_owner().record(_zone_selected)
++	if zone.is_empty():return
++	if not _zone_first.is_empty() or zone.kind!=Zones.TYPES[_zone_kind.selected] or zone.get("density","low")!=Zones.DENSITIES[_density.selected] or zone.get("policy","balanced")!=Zones.POLICIES[_policy.selected]:
++		_zone_status.text="Save your zoning changes before requesting a project."
++		return
++	var day:int=_bound_session.construction.current_day()
++	var state:=Growth.demand(_bound_session,day)
++	if state.is_empty():_zone_status.text="Wait for a completed settlement day.";return
++	_zone_status.text="Shortages · %d beds · %d family slots · %d unfilled requests\nThree-day gaps · %d food · %d water"%[state.bed_gap,state.family_gap,state.unfilled,state.food_gap,state.water_gap]
++	if not state.milestones.is_empty():_zone_status.text+="\n"+", ".join(state.milestones)
++	var plan:=Growth.review(_bound_session,_zone_owner(),_zone_selected,day)
++	if not plan.ok:_zone_status.text+="\n"+plan.reason;return
++	_growth=plan
++	_zone_update()
++	_zone_marker(plan.marker)
++	_zone_status.text+="\n%s · %d m frontage · %.1f° slope\n%d person-hours · %d possible builders\n%s\nUpkeep %s"%[plan.name,plan.frontage,plan.grade,plan.bill.hours,state.workers,str(plan.bill.materials),str(plan.upkeep)]
++	if plan.extension:_zone_status.text+="\nAdjacent service lot · +%d capacity after completion."%plan.capacity_delta
++
++func _growth_approve()->void:
++	if not _zone_context() or _growth.is_empty():return
++	var result:=Growth.approve(_bound_session,_zone_owner(),_growth,_growth_send)
++	_zone_invalidate(str(result.get("reason","Review again.")))
++
+ func _zone_review()->void:
+ 	if not _zone_context():return
+ 	var rect:Dictionary={}
+ 	if not _zone_first.is_empty():rect=Zones.rect_points(_bound_session.world,_zone_first,_point())
+ 	elif _zone_selected>0:rect=_zone_owner().record(_zone_selected).get("tiles",{})
+ 	if rect.is_empty():_zone_invalidate("Choose valid corners within 1–32 tiles per side.");return
+-	_zone_quote=_zone_owner().quote(_bound_session.world,_bound_session.construction,int(_bound_session.construction.current_day()),Zones.TYPES[maxi(0,_zone_kind.selected)],rect,_zone_selected)
++	_growth={}
++	_zone_quote=_zone_owner().quote(_bound_session.world,_bound_session.construction,int(_bound_session.construction.current_day()),Zones.TYPES[maxi(0,_zone_kind.selected)],rect,_zone_selected,Zones.DENSITIES[_density.selected],Zones.POLICIES[_policy.selected])
+ 	_zone_status.text=str(_zone_quote.get("reason","Zone review unavailable."))
+ 	_zone_update()
+ 	_zone_marker(_zone_quote)
+@@ -462,6 +517,8 @@
+ 	if not _sync_owner():return
+ 	if _dated_inspected_day>=0 and int(_bound_session.construction.current_day())!=_dated_inspected_day:
+ 		_clear_overlay_cells("Calendar changed. Inspect the current area again.");coverage_changed.emit({})
++	if not _growth.is_empty() and _growth.day!=_bound_session.construction.current_day():
++		_zone_invalidate("Calendar changed. Review local demand again.")
+ 	if not _zone_quote.is_empty() and int(_bound_session.construction.current_day())!=int(_zone_quote.get("day",-1)):
+ 		_zone_invalidate("Calendar changed. Review zoning again.")
+ 	if _request.is_empty():return
+--- a/world_generation/game/scripts/building_construction.gd
++++ b/world_generation/game/scripts/building_construction.gd
+@@ -1240,6 +1240,28 @@
+ 			elif grade<3 and (gap_sq<best_gap_sq or (gap_sq==best_gap_sq and route_id<best_id)):grade=2;best_gap_sq=gap_sq;best_id=route_id
+ 		rows.append({"id":str(row.id),"definition_id":str(row.definition_id),"name":str(_defs[row.definition_id].name),"lat":float(row.lat),"lon":float(row.lon),"status":str(row.status),"tiles":a.duplicate(true),"severity":grade,"route_id":best_id,"gap_m":sqrt(float(best_gap_sq)) if grade>1 else null,"shared_edge_m":best_edge})
+ 	return {"ok":true,"rows":rows,"total":count,"truncated":count>128,"legacy_sites_omitted":legacy_sites,"legacy_routes_omitted_within_2km":legacy_routes,"proximity_limit_m":FRONTAGE_NEAR_M}
++
++# Indexed, read-only plot census. A dense or untiled obstruction must
++# never become invisible to a proposed placement.
++func district_parcels(rect:Dictionary,day:int)->Dictionary:
++	if not tile_placement_enabled() or not Tiles.valid_rectangle(rect) or rect.width>32 or rect.depth>32 or rect.x+rect.width>_world.side_length_m or rect.z+rect.depth>_world.side_length_m or day!=current_day() or pending_work():return {}
++	var center:Array=_world.from_global_meters(rect.x+rect.width*0.5,rect.z+rect.depth*0.5)
++	var rows:Array=[]
++	var roads:Array=[]
++	for bucket in _local_center_buckets(center[0],center[1]):
++		for key in bucket:
++			var r:Dictionary=_records[key]
++			if r.status=="cancelled" or not r.has("tiles"):continue
++			if Tiles.overlaps(rect,r.tiles):
++				rows.append({"id":r.id,"definition_id":r.definition_id,"status":r.status,"created_day":r.created_day,"tiles":r.tiles.duplicate(),"operational":is_operational(key)})
++			elif r.definition_id==Footpath.ROAD_ID and is_operational(key):
++				var t:Dictionary=r.tiles
++				if t.x+t.width<rect.x or t.z+t.depth<rect.z or t.x>rect.x+rect.width or t.z>rect.z+rect.depth:continue
++				roads.append({"id":r.id,"tiles":t.duplicate(),"condition":r.condition})
++			if rows.size()>128 or roads.size()>128:return {}
++	rows.sort_custom(func(a,b):return a.id<b.id)
++	roads.sort_custom(func(a,b):return a.id<b.id)
++	return {"occupants":rows,"roads":roads}
+ 
+ ## Local zoning preflight. Uses the actual occupied-center index and exact
+ ## tile rectangles; only completed usable dirt-road edges authorize frontage.
+--- a/world_generation/game/scripts/independent_session.gd
++++ b/world_generation/game/scripts/independent_session.gd
+@@ -2170,6 +2170,7 @@
+ 		if not next_sewer.prepare_restore(data.get("wastewater",{})) or not next_construction.set_wastewater_service(next_sewer):return {}
+ 	elif data.has("wastewater"):return {}
+ 	if not next_construction.restore(data.construction):return {}
++	if view.has("city_zoning") and not preload("res://game/scripts/city_zoning_registry.gd").approvals_exist(view.city_zoning,next_construction):return {}
+ 	if next_camp!=null:
+ 		next_camp.update(next_construction,catalog,TECHS)
+ 		for record in next_construction.list_instances(true):
+--- /dev/null
++++ b/world_generation/game/scripts/city_district_growth.gd
+@@ -0,0 +1,146 @@
++extends RefCounted
++## One fresh player approval starts exactly one ordinary paid project.
++## No parallel stock, household, building or crew authority.
++const Zones=preload("res://game/scripts/city_zoning_registry.gd")
++const Tiles=preload("res://game/scripts/construction_tiles.gd")
++const Staffing=preload("res://game/scripts/city_staffing_report.gd")
++const Play=preload("res://game/scripts/city_playability.gd")
++const Water=preload("res://game/scripts/local_water_service.gd")
++const Market=preload("res://game/scripts/city_starter_market.gd")
++const Distribution=preload("res://game/scripts/city_starter_distribution.gd")
++const Notice=preload("res://game/scripts/city_public_notice_board.gd")
++const PLANS:={
++	"residential":["BLD-000001","BLD-000003","BLD-000005"],
++	"commercial":[Market.ID],
++	"industrial":["BLD-000025"],
++	"office":[Notice.ID],
++	"municipal":[Water.BASIN_TYPE]
++}
++const MAX_SURVEYS:=8
++
++static func _fail(reason:String)->Dictionary:return {"ok":false,"reason":reason}
++
++static func demand(s,day:int)->Dictionary:
++	if s==null or s.camp==null or s.research==null or s.survival==null or not s.synchronized(day) or s.extinct():return {}
++	var pop:Dictionary=s.survival.population_planning_report(day)
++	var staff:=Staffing.build(day,s.construction,s.production,s.survival,s.careers,s.education,s.current_techs(),s.current_era())
++	if pop.is_empty() or staff.is_empty():return {}
++	var stock:Dictionary=s.survival.ration_reserve_view()
++	var family_gap:=maxi(0,int(pop.households.registered)-int(pop.households.permanent_slots))
++	var bed_gap:=maxi(0,int(pop.population)+int(pop.households.expected)-int(pop.housing.capacity))
++	var vacant:=int(staff.roles.builder.minimum_shortfall)+int(staff.roles.craftsman.minimum_shortfall)
++	var needed:=int(pop.population)*3
++	var food_gap:=maxi(0,needed-int(stock.food))
++	var water_gap:=maxi(0,needed-int(stock.water))
++	var milestones:Array[String]=[]
++	if pop.population>=30 and int(pop.housing.shortage)==0:milestones.append("Shelter for thirty")
++	if pop.population>=30 and staff.roles.craftsman.recorded>0:milestones.append("Working industry")
++	if pop.population>=30 and staff.roles.care_worker.recorded>0:milestones.append("Staffed care")
++	return {"population":pop.population,"family_gap":family_gap,"bed_gap":bed_gap,
++		"unfilled":vacant,"workers":mini(int(staff.unallocated_requests),maxi(0,int(staff.roles.builder.willing)-int(staff.roles.builder.requested))),
++		"food_gap":food_gap,"water_gap":water_gap,"milestones":milestones,
++		"needs":{"residential":maxi(bed_gap,family_gap),"commercial":maxi(food_gap,water_gap),
++			"industrial":food_gap,"office":vacant,"municipal":water_gap}}
++
++static func _bill(s,d:Dictionary,reserve:bool)->Dictionary:
++	var materials:Dictionary={}
++	var hours:=0
++	for stage in d.stages:
++		hours+=int(stage.labor_hours)
++		for resource in stage.materials:materials[resource]=int(materials.get(resource,0))+int(stage.materials[resource])
++	var missing:Dictionary={}
++	for resource in materials:
++		var short:=int(materials[resource])*(2 if reserve else 1)-int(s.production.available(resource))
++		if short>0:missing[resource]=short
++	return {"materials":materials,"missing":missing,"hours":hours}
++
++# Candidate rectangles always start on the shared road edge. Never search
++# the entire world, rely on proximity alone, or use diagonal access.
++static func _frontage(t:Dictionary,r:Dictionary,dim:Vector2i)->Array:
++	var out:Array=[]
++	if dim.x>t.width or dim.y>t.depth or Zones.shared(t,r)<=0:return out
++	if t.x+t.width==r.x or r.x+r.width==t.x:
++		for z in range(maxi(t.z,r.z-dim.y+1),mini(t.z+t.depth-dim.y+1,r.z+r.depth)):
++			out.append({"x":t.x if r.x<t.x else t.x+t.width-dim.x,"z":z,"width":dim.x,"depth":dim.y})
++	else:
++		for x in range(maxi(t.x,r.x-dim.x+1),mini(t.x+t.width-dim.x+1,r.x+r.width)):
++			out.append({"x":x,"z":t.z if r.z<t.z else t.z+t.depth-dim.y,"width":dim.x,"depth":dim.y})
++	return out
++
++static func _fits(parcel:Dictionary,occupied:Array,extension:bool)->bool:
++	var adjacent:=false
++	for b in occupied:
++		if Tiles.overlaps(parcel,b.tiles):return false
++		if Zones.shared(parcel,b.tiles)>0:adjacent=true
++	return not extension or adjacent
++
++static func _review(s,zone:Dictionary,census:Dictionary,day:int,def_id:String,bill:Dictionary,allow_extension:bool)->Dictionary:
++	var c=s.construction
++	var d:Dictionary=c.placement_definition(def_id)
++	var count:=0
++	for road in census.roads:
++		for angle in [0,90]:
++			var dim:=Tiles.dimensions(d,angle)
++			if angle==90 and dim.x==dim.y:continue
++			for rect in _frontage(zone.tiles,road.tiles,dim):
++				if not _fits(rect,census.occupants,allow_extension):continue
++				count+=1
++				if count>MAX_SURVEYS:return _fail("No suitable site in this frontage sample.")
++				var point:Array=s.world.from_global_meters(rect.x+dim.x*.5,rect.z+dim.y*.5)
++				var dist:float=s.world.distance_m(s.camp.point[0],s.camp.point[1],point[0],point[1])
++				if not is_finite(dist) or dist>(Water.REACH_M if def_id==Water.BASIN_TYPE else Distribution.REACH_M if def_id==Market.ID else s.survival.CAMP_RADIUS_M):continue
++				var a:Dictionary=c.assess(def_id,point[0],point[1],day,s.current_techs(),s.current_era(),angle)
++				if not a.ok or a.result!="suitable" or a.get("tiles")!=rect:continue
++				var site:Dictionary=c.zoning_site_review(rect,day)
++				if not site.ok:continue
++				var order:={"api":1,"action":"place","definition_id":def_id,"lat":a.lat,"lon":a.lon,"orientation_deg":angle,"accept_conditional":false}
++				var marker:={"lat":a.lat,"lon":a.lon,"width_m":d.site_width_m,"depth_m":d.site_depth_m,"orientation_deg":angle,"status":"suitable","zone_kind":zone.kind}
++				return {"ok":true,"name":d.name,"tiles":rect,"road":site.road_id,"frontage":site.frontage_m,"grade":site.max_slope,"site":a.site_survey,
++					"extension":allow_extension,"capacity_delta":Water.BASIN_CAPACITY if def_id==Water.BASIN_TYPE else int(d.capacity),
++					"upkeep":d.maintenance.duplicate(),"order":order,"bill":bill,"marker":marker}
++	return _fail("No clear, suitable road-facing footprint in service range.")
++
++static func review(s,registry,id:int,day:int)->Dictionary:
++	var z:Dictionary=registry.record(id)
++	if z.is_empty():return _fail("Choose a saved parcel.")
++	if z.get("policy")=="hold":return _fail("This parcel is held for manual planning.")
++	var state:=demand(s,day)
++	if state.is_empty():return _fail("Settle the city calendar before planning.")
++	var c=s.construction
++	var census:Dictionary=c.district_parcels(z.tiles,day)
++	if census.is_empty() or census.roads.is_empty():return _fail("No maintained road access or too many sites.")
++	var intensity:=Zones.DENSITIES.find(z.get("density","low"))+1
++	var candidates:Array=PLANS[z.kind]
++	var def_id:String=candidates[mini(intensity,candidates.size())-1]
++	var ready:=0
++	for b in census.occupants:
++		if not Zones.contains(z.tiles,b.tiles):return _fail("An existing site crosses the parcel boundary.")
++		if not b.operational or b.created_day>=day:return _fail("Wait for existing projects and the next settled day.")
++		var d:Dictionary=c.definition(b.definition_id)
++		if b.definition_id!=def_id and not (z.kind=="residential" and d.role=="shelter"):return _fail("Manual use differs from the selected plan. Existing property is protected.")
++		ready+=1
++	if ready>=intensity:return _fail("Density limit reached.")
++	if state.needs[z.kind]<=0:return _fail("No current shortage for this use.")
++	if state.workers<=0:return _fail("No spare willing builder capacity.")
++	var def:Dictionary=c.upgraded_placement_definition(def_id,0,0,s.current_techs())
++	if def.is_empty() or Play.building(c.definition(def_id),s.catalog,c).status!=Play.PLAYABLE:return _fail("No verified operating plan.")
++	if not s.research.locked_building(def_id).is_empty():return _fail("Research the proposed building first.")
++	var bill:=_bill(s,def,z.get("policy")=="reserve")
++	if not bill.missing.is_empty():return _fail("Short of materials including any protected reserve · "+str(bill.missing))
++	var q:=_review(s,z,census,day,def_id,bill,ready>0 and z.kind in ["municipal","commercial"])
++	if not q.ok:return q
++	q.day=day
++	q.zone=id
++	q.demand=state
++	q.token=JSON.stringify([str(s.world.world_seed),z,census,q],"",true,true).sha256_text()
++	return q
++
++static func approve(s,registry,proposal:Dictionary,dispatch:Callable=Callable())->Dictionary:
++	if not proposal.get("day") is int or not proposal.get("zone") is int or not proposal.get("token") is String:return _fail("Review a project first.")
++	var q:=review(s,registry,proposal.zone,proposal.day)
++	if not q.ok or q.token!=proposal.token:return _fail("The city or site changed. Review this plan again.")
++	var result:Dictionary=dispatch.call(q.order,q.day) if dispatch.is_valid() else s.command(q.order,q.day)
++	if result.get("ok",false):
++		registry.note_approval(q.zone,result.instance.id)
++		result.reason="%s requested. Named shifts and paid stages still required."%q.name
++	return result
+--- /dev/null
++++ b/world_generation/game/tests/verify_city_district_growth.gd
+@@ -0,0 +1,128 @@
++extends "res://game/tests/verify_city_zoning.gd"
++const Growth=preload("res://game/scripts/city_district_growth.gd")
++
++func _provide(s,plan:String,tag:String,count:int=1)->void:
++	var d:Dictionary=s.construction.upgraded_placement_definition(plan,0,0,s.current_techs())
++	var bill:Dictionary=Growth._bill(s,d,false)
++	for resource in bill.materials:
++		check(s.production.credit_external(resource,count*int(bill.materials[resource]),"district-fixture:"+tag+":"+resource),"Controlled finite "+resource)
++
++func _ready(s,key:String,days:int=26)->bool:
++	for i in days:
++		if s.construction.is_operational(key):return true
++		if not _advance(s,s.construction.current_day()+1):return false
++	return s.construction.is_operational(key)
++
++func run()->void:
++	var w:=ZoneTerrain.new()
++	check(w.configure_virtual(2026123155),"Flat test world")
++	var s:=PlotSession.new()
++	check(s.configure(w),"Actual catalog")
++	if not s.ready:quit(1);return
++	var c=s.construction
++	c.require_site_clearance(_clear)
++	var camp:Array=w.from_global_meters(750070,750035)
++	check(s.found_camp(camp[0],camp[1]),"Actual 30 founders")
++	s.research.earned=30
++	check(_fixture_buy(s.research,s.research.gates[Routes.ROAD_ID],1),"Declared V2 Neolithic fixture with real road research")
++	check(s.production.credit_external("hazelnut",1800,"district-fixture:food") and s.production.credit_external("rainwater",1800,"district-fixture:water"),"Controlled finite provisions")
++	var road:=place(s,Routes.ROAD_ID,750000,750000)
++	check(road.ok,"Real road placement")
++	if not road.ok:quit(1);return
++	_provide(s,Routes.ROAD_ID,"road")
++	check(s.command({"api":1,"action":"set_crew","instance_id":road.instance.id,"workers":5},0).ok and _ready(s,road.instance.id),"Real dirt road work")
++	var day:int=c.current_day()
++	var zone:=Zone.new()
++	var t:Dictionary=road.instance.tiles
++	var rect:={"x":t.x+t.width,"z":t.z,"width":10,"depth":24}
++	for i in 4:
++		var q:=zone.quote(w,c,day,"residential",rect,0,Zone.DENSITIES[i%3],"balanced")
++		check(q.ok and zone.commit(w,c,day,q).ok,"Road-authorized district parcel")
++		rect.z+=24
++	var group:=zone.district(2)
++	check(group.ids==[1,2,3,4] and group.area_m2==960 and group.lot_limit==7,"Joined 96 m district with independent density limits")
++	check(Zone.shared({"x":2,"z":2,"width":2,"depth":2},{"x":4,"z":4,"width":2,"depth":2})==0,"Corner-only contact excluded")
++	var active:Dictionary=zone.record(1)
++	var pos:Array=w.from_global_meters(active.tiles.x+.5,active.tiles.z+.5)
++	check(zone.at_point(w,pos).id==1,"Bounded sparse membership index")
++	var saved:Dictionary=JSON.parse_string(JSON.stringify(zone.snapshot(w)))
++	var restored:=Zone.new()
++	check(saved.schema==2 and restored.restore(w,saved,day) and restored.district(1)==group,"Extended save roundtrip and rebuilt index")
++	for key in ["policy","density","approvals"]:
++		var bad:=saved.duplicate(true)
++		bad.rows[1][key]="broken"
++		check(not restored.restore(w,bad,day) and restored.district(2)==group,"Atomically reject malformed "+key)
++	check(restored.erase(2) and restored.district(1).ids==[1] and restored.district(3).ids==[3,4],"Deletion splits only affected district")
++	var state:=Growth.demand(s,day)
++	print("DISTRICT_NEEDS ",state)
++	check(state.population==30 and state.bed_gap==30 and state.workers>0 and state.food_gap==0 and state.water_gap==0,"Actual shortage and willing capacity")
++	check(s.production.reserve_inputs({"oak_branch":s.production.available("oak_branch")},"district-fixture:escrow"),"Initial branches held by existing inventory")
++	var before:=_state(s)
++	check(not Growth.review(s,zone,1,day).ok and _state(s)==before,"Unfunded review cannot commit")
++	_provide(s,"BLD-000001","first")
++	var q:=zone.quote(w,c,day,"residential",active.tiles,1,"low","reserve")
++	check(zone.commit(w,c,day,q).ok and not Growth.review(s,zone,1,day).ok,"Reserve policy keeps second bill")
++	q=zone.quote(w,c,day,"residential",active.tiles,1,"low","hold")
++	check(zone.commit(w,c,day,q).ok and not Growth.review(s,zone,1,day).ok,"Hold policy protects parcel")
++	q=zone.quote(w,c,day,"residential",active.tiles,1)
++	check(zone.commit(w,c,day,q).ok,"Approved balanced development")
++	before=_state(s)
++	var plan:=Growth.review(s,zone,1,day)
++	check(plan.ok and plan.road==road.instance.id and plan.bill.hours==18 and plan.order.definition_id=="BLD-000001" and _state(s)==before,"Exact paid shelter proposal "+str(plan))
++	if not plan.ok:quit(1);return
++	var tamper:=plan.duplicate(true)
++	tamper.token="tamper"
++	check(not Growth.approve(s,zone,tamper).ok and _state(s)==before,"Forged approval rejected")
++	w.flooded=true
++	check(not Growth.approve(s,zone,plan).ok and _state(s)==before,"Terrain changed before approval")
++	w.flooded=false
++	var panel:=PlanningPanel.new()
++	root.add_child(panel)
++	panel.configure(func():return s,func():return pos)
++	panel.configure_zoning(func():return zone)
++	panel.layout_for_viewport(Vector2(640,320));panel.open_for_world()
++	await process_frame
++	panel.find_child("PlanningTabs",true,false).current_tab=2
++	await process_frame
++	panel.find_child("ZoneSelect",true,false).pressed.emit()
++	panel.find_child("DistrictDemand",true,false).pressed.emit()
++	check(panel._growth==plan and not panel._grow.disabled and panel._grow.custom_minimum_size.y>=48,"Actual review controls present exact approved plan")
++	var initial:Dictionary=s.production.inventory_snapshot()
++	panel._grow.pressed.emit()
++	var stamped:Dictionary=zone.record(1)
++	check(stamped.get("approvals",[]).size()==1 and c.instance_count()==2 and initial==s.production.inventory_snapshot(),"One planned building, no debit until paid stage")
++	if not stamped.has("approvals"):quit(1);return
++	var id:String=stamped.approvals[0]
++	check(c.get_instance(id).status=="planned" and c.get_instance(id).tiles==plan.tiles and not Growth.approve(s,zone,plan).ok,"No duplicate or instant completion")
++	var accepted:Dictionary=zone.snapshot(w)
++	check(Zone.approvals_exist(accepted,c),"Provenance bound to actual building")
++	accepted.rows[0].approvals[0]=road.instance.id
++	check(not Zone.approvals_exist(accepted,c),"No forged cross-parcel approval")
++	check(_ready(s,id) and c.current_day()>day,"Named elapsed ordinary work completes project")
++	for resource in plan.bill.materials:
++		check(int(initial[resource])-int(s.production.available(resource))==plan.bill.materials[resource],"Exact conserved "+resource)
++	var next:=Growth.demand(s,c.current_day())
++	check(next.bed_gap==28 and not Growth.review(s,zone,1,c.current_day()).ok and s.production.audit().valid,"Two actual beds, density limit, ledger audit")
++	print("DISTRICT_PAID day=",c.current_day()," instance=",id," shortage=",next.bed_gap," bill=",plan.bill)
++	check(s.production.release_reservation("district-fixture:escrow"),"Existing stock returned exactly once")
++	var basin:=Water.BASIN_TYPE
++	_provide(s,basin,"basins",2)
++	var medical:Dictionary=zone.record(2)
++	q=zone.quote(w,c,c.current_day(),"municipal",medical.tiles,2,"medium","balanced")
++	check(q.ok and zone.commit(w,c,c.current_day(),q).ok,"Medium two-lot municipal parcel")
++	check(not Growth.review(s,zone,2,c.current_day()).ok,"No water demand when reserves are full")
++	for i in 2:
++		var key:="district-fixture:water-held-%d"%i
++		check(s.production.reserve_inputs({"rainwater":s.production.available("rainwater")},key),"Withheld existing rainwater from review")
++		var utility:=Growth.review(s,zone,2,c.current_day())
++		check(utility.ok and utility.extension==(i>0) and utility.capacity_delta==Water.BASIN_CAPACITY,"Matching road-fronted municipal project "+str(utility))
++		if not utility.ok:quit(1);return
++		var result:=Growth.approve(s,zone,utility)
++		check(result.ok and s.production.release_reservation(key),"Actual reviewed water project and stock released")
++		if not result.ok:quit(1);return
++		check(_ready(s,result.instance.id),"Paid basin completed")
++	check(_advance(s,c.current_day()+1) and s.water_service.basins.size()==2 and s.production.audit().valid,"Two actual registered basins with separate storage and finite maintenance")
++	print("DISTRICT_EXTENSION basins=",s.water_service.basins.size()," capacity=",2*Water.BASIN_CAPACITY," day=",c.current_day())
++	panel.queue_free();s.close_site_clearance();await process_frame
++	print("CITY_DISTRICT_GROWTH_QA checks=",checks," failures=",failures)
++	quit(1 if failures else 0)

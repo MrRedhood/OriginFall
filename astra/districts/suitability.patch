@@ -1,0 +1,109 @@
+--- /dev/null
++++ b/world_generation/game/scripts/city_density_survey.gd
+@@ -0,0 +1,46 @@
++extends RefCounted
++## Additional owner evidence on exact paid housing replacements only.
++## The score counts satisfied planning checks, not a price or service promise.
++const Coverage=preload("res://game/scripts/city_planning_coverage.gd")
++const Zones=preload("res://game/scripts/city_zoning_registry.gd")
++
++static func read(world,owner,candidate:Dictionary,day:int)->Dictionary:
++	if world==null or owner==null or owner.pending_work() or owner.current_day()!=day or not owner.matches_view_world(world):return {}
++	if not candidate.has("tiles") or not candidate.has("lat") or not candidate.has("lon"):return {}
++	var rect:Dictionary=candidate.tiles
++	var lat:float=candidate.lat
++	var lon:float=candidate.lon
++	var center:Dictionary=world.sample(lat,lon,180+day)
++	var observations:Array=[]
++	var climate:Dictionary=center.get("climate",{})
++	if center.get("water","none")!="none":observations.append("surface water")
++	if float(center.get("soil_moisture",0.0))>0.67:observations.append("wet soil")
++	if climate.get("storm",false):observations.append("storm")
++	if climate.get("freeze",false):observations.append("freeze")
++	if climate.get("drought",false):observations.append("drought")
++	for hazard in center.get("hazards",[]).slice(0,4):
++		if hazard is String and hazard not in observations:observations.append(hazard.left(40))
++	var frontage:=0
++	var segments:Dictionary=owner.planning_sites(lat,lon,160.0,Coverage._site_ids("routes"))
++	for segment in segments.rows:
++		if not segment.operational:continue
++		var record:Dictionary=owner.get_instance(segment.id)
++		if record.has("tiles"):frontage+=Zones.shared(rect,record.tiles)
++	var count:=0
++	var water:=0
++	var truncated:bool=segments.truncated
++	for kind in ["services","water"]:
++		var query:Dictionary=owner.planning_sites(lat,lon,Coverage.DEVELOPMENT_SERVICE_REACH_M,Coverage._site_ids(kind))
++		truncated=truncated or query.truncated
++		for site in query.rows:
++			if not site.operational:continue
++			if kind=="water":water+=1
++			else:count+=1
++	var observed:bool=center.has("soil_moisture") and center.has("water") and not climate.is_empty()
++	var score:=int(frontage>0)+int(count>0)+int(water>0)+int(observed and observations.is_empty())
++	return {"checks":score,"frontage":frontage,"services":count,"water_sites":water,"truncated":truncated,"cautions":observations,"observed":observed}
++
++static func caption(report:Dictionary)->String:
++	if report.is_empty():return "Local suitability unavailable"
++	var cautions:String=", ".join(report.cautions) if not report.cautions.is_empty() else ("none observed" if report.observed else "unknown")
++	return "Local checks %d/4 · %d m shared route edge · %d service and %d raw-water sites within 160 m%s · Exposure: %s. Proximity does not guarantee delivery."%[report.checks,report.frontage,report.services,report.water_sites," (sample capped)" if report.truncated else "",cautions]
+--- a/world_generation/game/scripts/independent_session.gd
++++ b/world_generation/game/scripts/independent_session.gd
+@@ -1290,6 +1290,7 @@
+ 	var definition:Dictionary=construction.placement_definition(target_id)
+ 	if cultivation!=null and not cultivation.obstruction(float(row.lat),float(row.lon),construction._radius(definition),day).is_empty():return {"ok":false,"reason":"Active cultivation overlaps the replacement footprint."}
+ 	q["origincoin_price"]=0;q["origincoin_available"]=0
++	q["local_checks"]=preload("res://game/scripts/city_density_survey.gd").read(world,construction,row,day)
+ 	q["token"]=JSON.stringify(q,"",true,true).sha256_text()
+ 	return q
+ 
+--- a/world_generation/game/scripts/construction_panel.gd
++++ b/world_generation/game/scripts/construction_panel.gd
+@@ -1537,6 +1537,7 @@
+ 		_density_ticket=q
+ 		_density_review.text="Confirm replacement"
+ 		_density_info.text="Permanent removal of %s (%d beds). At least %d other operational beds for %d residents. Recover %d%% of actual original paid materials (rounded down): %s. New %s (%d beds): %s materials, %d crew-hours. No new beds until completed. Full materials currently available after salvage; not reserved until ordinary stages."%[str(_authority.definition(str(q.source.definition_id)).name),int(q.source_capacity),int(q.other_operational_beds),int(q.living),int(q.demolition_quote.refund_pct),_resources(q.demolition_quote.resources),str(_authority.definition(str(q.candidate.definition_id)).name),int(q.target_capacity),_resources(q.materials),int(q.hours)]
++		if q.has("local_checks"):_density_info.text+="\n"+preload("res://game/scripts/city_density_survey.gd").caption(q.local_checks)
+ 		return
+ 	var token:=str(_density_ticket.token);_density_ticket={}
+ 	_density_review.text="Review density upgrade"
+--- a/world_generation/game/tests/verify_city_density_redevelopment.gd
++++ b/world_generation/game/tests/verify_city_density_redevelopment.gd
+@@ -30,9 +30,13 @@
+ }
+ class DensityWorld extends FlatWorld:
+ 	var soil_moisture_override:=.4
++	var drought_override:=false
++	var storm_override:=false
+ 	func sample(lat:float,lon:float,day:int=0)->Dictionary:
+ 		var row:Dictionary=super.sample(lat,lon,day)
+ 		row.soil_moisture=soil_moisture_override
++		row.climate.drought=drought_override
++		row.climate.storm=storm_override
+ 		return row
+ var s
+ var w
+@@ -226,6 +230,15 @@
+ 	if not _need(q.ok,"Fully eligible same-site quote: "+str(q.get("reason",""))):quit(1);return
+ 	check(q.candidate.tiles==s.construction.get_instance(old_id).tiles and q.candidate.orientation_deg==90 and q.candidate.status=="planned" and q.candidate.stage_index==0 and q.origincoin_price==0 and q.origincoin_available==0,"Exact same oriented footprint and real material/labor bill, no construction fee")
+ 	before=_full_state()
++	check(q.local_checks.observed and q.local_checks.cautions.is_empty(),"Candidate sampled on prior reviewed exact tiles")
++	w.storm_override=true
++	check(not s.density_redevelopment_quote(old_id,day).ok and _full_state()==before,"Storm already blocks ordinary construction")
++	w.storm_override=false
++	w.drought_override=true
++	var caution:Dictionary=s.density_redevelopment_quote(old_id,day)
++	check(caution.ok and "drought" in caution.local_checks.cautions and caution.local_checks.checks+1==q.local_checks.checks and caution.token!=q.token,"Evidence changes require a fresh site review")
++	check(not _submit(q).ok and _full_state()==before,"Stale environmental evidence cannot demolish home")
++	w.drought_override=false
+ 	var malicious:Dictionary=q.duplicate(true)
+ 	malicious.candidate.definition_id="BLD-000951"
+ 	check(not s.construction._commit_density_redevelopment(malicious,s.money,int(q.origincoin_price),s.current_techs()).ok and _full_state()==before,"Owner commit independently rejects altered target ID")
+@@ -273,6 +286,7 @@
+ 	check(panel._density_box.visible and not panel._density_review.disabled,"Real selected shelter exposes explicit density review")
+ 	before=_full_state()
+ 	panel._density_review.pressed.emit();await process_frame
++	check(panel._density_info.text.contains("Local checks") and panel._density_info.text.contains("160 m"),"Local checks shown beside paid review")
+ 	check(not panel._density_ticket.is_empty() and panel._density_info.text.contains("Permanent removal") and panel._density_info.text.contains(source.name) and panel._density_info.text.contains(target.name) and panel._density_info.text.contains("crew-hours") and not panel._density_info.text.contains("OriginCoin") and panel._density_info.text.contains("No new beds") and _full_state()==before,"Review displays exact material bill and labor, no currency charge or state mutation")
+ 	# Legitimate fixture stock acquisition changes the quoted bill availability.
+ 	check(s.production.credit_external("river_gravel",1,"fixture:density:stale"),"Explicit finite resource acquisition changes relevant stock")

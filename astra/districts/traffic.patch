@@ -1,0 +1,331 @@
+--- /dev/null
++++ b/world_generation/game/scripts/city_commute_flow.gd
+@@ -0,0 +1,107 @@
++extends RefCounted
++## One bounded, deterministic event queue for the morning pedestrian pulse.
++## A game second here measures walking work, independent of rendering speed.
++## No inventory, time or persistent worker authority.
++const MAX_TRIPS:=256
++const MAX_EDGES:=64
++const MAX_EVENTS:=8192
++const START_WINDOW:=360
++const CROSSING_HEADWAY:=1
++const PULSE_SECONDS:=20
++
++static func _later(a:Dictionary,b:Dictionary)->bool:
++	if a.at!=b.at:return a.at>b.at
++	return a.person>b.person
++
++static func _enqueue(queue:Array,event:Dictionary)->void:
++	queue.insert(queue.bsearch_custom(event,_later),event)
++
++static func _path(graph,home:String,work:String,direct:float)->Array:
++	if graph==null or home==work or not graph.exits.has(home) or not graph.entrances.has(work):return []
++	var path:PackedInt64Array=graph.get_id_path(graph.exits[home],graph.entrances[work])
++	if path.size()<4 or path.size()>MAX_EDGES+1:return []
++	var cost:=0.0
++	var edges:Array=[]
++	for i in range(1,path.size()):
++		var a:int=path[i-1]
++		var b:int=path[i]
++		var route:String=graph.route_edges[a].get(b,"")
++		var seconds:float=graph._free_flow_cost(a,b)
++		if not is_finite(seconds) or seconds<0.0:return []
++		cost+=seconds
++		edges.append({"from":a,"to":b,"route":route,"duration":maxi(1,ceili(seconds))})
++	return edges if cost<direct else []
++
++static func simulate(graph,trips:Array,details:bool=false)->Dictionary:
++	if trips.size()>MAX_TRIPS:return {}
++	var travelers:Dictionary={}
++	var paths:Dictionary={}
++	var queue:Array=[]
++	var events:=0
++	var requested:Array=[]
++	for item in trips:
++		if not item is Dictionary or not item.get("person") is String or item.person.is_empty() or travelers.has(item.person):return {}
++		if not item.get("home") is String or item.home.is_empty() or not item.get("work") is String or item.work.is_empty():return {}
++		if typeof(item.get("direct")) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(float(item.direct)) or item.direct<0 or item.direct>2200000:return {}
++		travelers[item.person]={}
++		requested.append(item)
++	requested.sort_custom(func(a,b):return a.person<b.person)
++	for item in requested:
++		var person:String=item.person
++		var key:Array=[item.home,item.work,float(item.direct)]
++		if not paths.has(key):paths[key]=_path(graph,item.home,item.work,float(item.direct))
++		var edges:Array=paths[key]
++		events+=edges.size()
++		if events>MAX_EVENTS:return {}
++		var row:={"home":item.home,"work":item.work,"arrival_s":ceili(item.direct),"wait_s":0,"network":not edges.is_empty()}
++		if details:row["legs"]=[]
++		travelers[person]=row
++		if not edges.is_empty():_enqueue(queue,{"person":person,"at":0,"step":0,"edges":edges})
++	var releases:Dictionary={}
++	var crossings:Dictionary={}
++	var usage:Dictionary={}
++	while not queue.is_empty():
++		var task:Dictionary=queue.pop_back()
++		var edge:Dictionary=task.edges[task.step]
++		var who:Dictionary=travelers[task.person]
++		var enter:int=task.at
++		var road:String=edge.route
++		if not road.is_empty():
++			var capacity:int=graph.route_capacities.get(road,0)
++			if capacity<=0:return {}
++			# Reserve a shared crossing and segment in ready-time/identity order.
++			# Opposing directions share the same entry allowance, no overtaking.
++			if not releases.has(road):releases[road]=[]
++			var window:Array=releases[road]
++			enter=maxi(enter,int(crossings.get(edge.from,0)))
++			if window.size()>=capacity:enter=maxi(enter,int(window.pop_front()))
++			crossings[edge.from]=enter+CROSSING_HEADWAY
++			window.append(enter+PULSE_SECONDS)
++			usage[road]=int(usage.get(road,0))+1
++		who.wait_s+=enter-int(task.at)
++		task.at=enter+int(edge.duration)
++		if details:who.legs.append({"from":edge.from,"to":edge.to,"route":road,"enter_s":enter,"exit_s":task.at})
++		task.step+=1
++		if task.step<task.edges.size():_enqueue(queue,task)
++		else:who.arrival_s=task.at
++	var late:Array=[]
++	var waited:=0
++	var routed:=0
++	var last:=0
++	for item in requested:
++		var row:Dictionary=travelers[item.person]
++		if row.arrival_s>START_WINDOW:late.append(item.person)
++		last=maxi(last,row.arrival_s)
++		waited+=int(row.wait_s)
++		routed+=int(row.network)
++	return {"walkers":travelers,"late":late,"routed":routed,"waiting_s":waited,"last_arrival_s":last,"usage":usage,"events":events}
++
++static func status(flow:Dictionary,person:String,second:int)->Dictionary:
++	if second<0 or not flow.get("walkers",{}).has(person):return {}
++	var row:Dictionary=flow.walkers[person]
++	if second>=row.arrival_s:return {"phase":"arrived","site":row.work,"eligible":row.arrival_s<=START_WINDOW}
++	if not row.network:return {"phase":"walking","route":""}
++	for leg in row.get("legs",[]):
++		if second<leg.enter_s:return {"phase":"yielding","node":leg.from}
++		if second<leg.exit_s:return {"phase":"walking","route":leg.route,"from":leg.from,"to":leg.to,"fraction":float(second-leg.enter_s)/float(leg.exit_s-leg.enter_s)}
++	return {"phase":"in_transit"}
+--- a/world_generation/game/scripts/building_construction.gd
++++ b/world_generation/game/scripts/building_construction.gd
+@@ -668,12 +668,20 @@
+ 		result["congestion_penalty_pct"]=maxf(0.0,100.0*(float(summary.cost)/maxf(float(summary.free_flow_cost),0.000001)-1.0))
+ 		return result
+ 
+-func commute_graph(endpoints:Dictionary)->CommuteGraph:
++func commute_graph(endpoints:Dictionary,travel_day:int=-1)->CommuteGraph:
+ 	if not tile_placement_enabled() or endpoints.size()<2:return null
+ 	var routes:Dictionary={}
++	var delays:Dictionary={}
+ 	for id in _records:
+ 		var row:Dictionary=_records[id]
+ 		if Footpath.is_route(row.definition_id) and is_operational(id) and Tiles.valid_rectangle(row.get("tiles")):
++			if travel_day>=0:
++				var tile:Dictionary=_world.sample(row.lat,row.lon,180+travel_day)
++				if tile.get("water","none")!="none":continue
++				var weather:Dictionary=tile.get("climate",{})
++				var hazard:float=0.70 if weather.get("storm",false) else (0.85 if weather.get("freeze",false) else 1.0)
++				# Ordinary wear and paid maintenance already belong to construction.
++				delays[id]=hazard*clampf(float(row.condition)/MAX_CONDITION,0.6,1.0)
+ 			routes[id]=[]
+ 	if routes.is_empty():return null
+ 	var rows:Array=routes.keys();rows.sort()
+@@ -711,7 +719,8 @@
+ 		var route:Dictionary=_records[id]
+ 		var width:=mini(int(route.tiles.width),int(route.tiles.depth))
+ 		var capacity:=maxi(1,floori(float(width*CommuteGraph.OFFERS_PER_METRE)*float(route.condition)/MAX_CONDITION))
+-		graph.link(routes[id],CommuteGraph.ROAD_SPEED if route.definition_id==Footpath.ROAD_ID else CommuteGraph.PATH_SPEED,str(id),capacity)
++		var speed:=CommuteGraph.ROAD_SPEED if route.definition_id==Footpath.ROAD_ID else CommuteGraph.PATH_SPEED
++		graph.link(routes[id],speed*float(delays.get(id,1.0)),str(id),capacity)
+ 	return graph
+ 
+ func path_layout_revision()->int:return _path_layout_revision
+--- a/world_generation/game/scripts/city_citizen_careers.gd
++++ b/world_generation/game/scripts/city_citizen_careers.gd
+@@ -218,6 +218,39 @@
+ 	if graph!=null and graph.has_method("set_work_demand"):graph.set_work_demand(trips)
+ 	for slots in groups.values():
+ 		if slots.size()>1:_shorten_commutes(slots,homes,graph)
++
++const CommuteFlow=preload("res://game/scripts/city_commute_flow.gd")
++var _last_arrivals:Dictionary={}
++
++# The saved named plan remains the sole authorization. Reopening a partially
++# completed day reuses approved names without re-running a possibly changed map.
++func arrival_summary(day:int)->Dictionary:
++	if _last_arrivals.get("day",-1)!=day:return {}
++	return _last_arrivals.duplicate(true)
++
++func _settle_commutes(day:int,jobs:Dictionary,homes:Dictionary,production)->Dictionary:
++	var endpoints:Dictionary={}
++	var trips:Array=[]
++	for job in jobs.values():
++		var site:String=job.station
++		if job.role=="craftsman":site=str(production.job(site).get("station_instance",""))
++		var row:Dictionary=_owner.get_instance(site)
++		if row.is_empty():continue
++		for id in job.people:
++			if not homes.has(id):continue
++			var home:Dictionary=homes[id]
++			endpoints[home.id]=true
++			endpoints[site]=true
++			trips.append({"person":id,"home":home.id,"work":site,"direct":_world.distance_m(home.lat,home.lon,row.lat,row.lon)})
++	if trips.is_empty():return {}
++	var graph=_owner.commute_graph(endpoints,day)
++	var batch:Dictionary=CommuteFlow.simulate(graph,trips)
++	if batch.is_empty():return {}
++	# An offer outside the six-minute assembly window cannot supply labor.
++	# No new worker is inserted and no job or material receipt is rewritten.
++	for job in jobs.values():
++		for id in batch.late:job.people.erase(id)
++	return {"day":day,"offered":trips.size(),"routed":batch.routed,"late":batch.late,"waiting_s":batch.waiting_s,"last_arrival_s":batch.last_arrival_s}
+ 
+ # Transient only during preparation. Saved named offers stay authoritative
+ # and can resume through the original API without re-evaluating education.
+@@ -266,8 +299,11 @@
+ 			if int(j.workers)<=0:continue
+ 			var people:=_take_workday(available,orders,cursors,"craftsman",int(j.workers)) if ranked else _take(pool,"craftsman",int(j.workers))
+ 			jobs["craftsman:"+str(id)]={"role":"craftsman","station":str(id),"people":people,"before":_job_before(j)}
+-	if ranked and jobs.size()>1 and survival.has_method("registered_locations"):
+-		_match_sites(jobs,survival.registered_locations(),production,prioritized)
++	_last_arrivals={}
++	if ranked and not jobs.is_empty() and survival.has_method("registered_locations") and _owner.has_method("commute_graph") and _owner.tile_placement_enabled():
++		var homes:Dictionary=survival.registered_locations()
++		if jobs.size()>1:_match_sites(jobs,homes,production,prioritized)
++		_last_arrivals=_settle_commutes(day,jobs,homes,production)
+ 	if ranked:
+ 		var free:Array=[]
+ 		for id in pool:
+@@ -736,7 +772,7 @@
+ 		var expected:=_event(people[e.entity_id],e.entity_id,e.role,d)
+ 		if e.get("key")!=expected.key or e.get("kind")!=expected.kind or e.get("text")!=expected.text or e.get("name")!=expected.name:return false
+ 		events.append(expected);prior_day=d;prior_id=e.entity_id
+-	start_day=first;last_day=final_day;_records=normalized;_shifts=shifts;_events=events;_plan=_normalize_plan(raw.plan);_last_plan=_normalize_plan(raw.last_plan)
++	_last_arrivals={};start_day=first;last_day=final_day;_records=normalized;_shifts=shifts;_events=events;_plan=_normalize_plan(raw.plan);_last_plan=_normalize_plan(raw.last_plan)
+ 	return true
+ 
+ ## Exact historical shift counts are derived from the haul owner, not from
+--- a/world_generation/game/scripts/city_blueprint_panel.gd
++++ b/world_generation/game/scripts/city_blueprint_panel.gd
+@@ -453,6 +453,10 @@
+ 	if not _zone_context():return
+ 	var rows:Array=_zone_owner().nearby(_bound_session.world,_point())
+ 	_zone_invalidate("Showing %d nearest zones within 200m (maximum 24). Green housing · blue commerce · ochre industry · violet office · teal municipal."%rows.size())
++	if _bound_session.careers!=null:
++		var pulse:Dictionary=_bound_session.careers.arrival_summary(_bound_session.construction.current_day())
++		if not pulse.is_empty():
++			_zone_status.text+="\nMorning arrivals · %d housed offers · %d via paths · %d seconds queued · %d too late"%[pulse.offered,pulse.routed,pulse.waiting_s,pulse.late.size()]
+ 	if not rows.is_empty():quote_changed.emit({"rows":rows})
+ func _zone_capture()->void:
+ 	if not _zone_context():return
+--- /dev/null
++++ b/world_generation/game/tests/verify_city_commute_flow.gd
+@@ -0,0 +1,106 @@
++extends "res://game/tests/verify_city_blueprint_planning.gd"
++const Flow=preload("res://game/scripts/city_commute_flow.gd")
++class Weather extends FlatWorld:
++	var storm:=false
++	func sample(lat:float,lon:float,day:int=0)->Dictionary:
++		var tile:=super.sample(lat,lon,day)
++		tile.climate["storm"]=storm
++		return tile
++
++func run()->void:
++	var w:=Weather.new()
++	check(w.configure_virtual(20261231),"Declared flat controlled weather")
++	var s:=PlotSession.new()
++	check(s.configure(w),"Actual v2 catalog")
++	if not s.ready:quit(1);return
++	var c=s.construction
++	c.require_site_clearance(_clear)
++	var camp:Array=w.from_global_meters(750000,750000)
++	check(s.found_camp(camp[0],camp[1]),"Real founders")
++	s.research.earned=30
++	check(_fixture_buy(s.research,s.research.gates[Routes.ROAD_ID],1),"Paid Neolithic research with accelerated point balance")
++	var ids:Array=[]
++	var supply:={"rainwater":1500,"hazelnut":1500}
++	for spec in [[Routes.ROAD_ID,80.5,120],[Routes.ID,81,174],["BLD-000001",81,68.5],["BLD-000001",81,179.5],["BLD-000001",460,68.5]]:
++		var plan:=place(s,spec[0],750000+spec[1],750000+spec[2])
++		check(plan.ok,"Place "+str(spec)+" "+str(plan.get("reason","")))
++		if not plan.ok:quit(1);return
++		ids.append(plan.instance.id)
++		var crew:=6 if ids.size()<=3 else 0
++		check(s.command({"api":1,"action":"set_crew","instance_id":plan.instance.id,"workers":crew},0).ok,"Explicit labor")
++		for stage in c.placement_definition(spec[0]).stages:
++			for res in stage.materials:supply[res]=int(supply.get(res,0))+2*int(stage.materials[res])
++	for res in supply:check(s.production.credit_external(res,int(supply[res]),"fixture:arrival:"+str(res)),"Finite controlled stock "+res)
++	var day:=0
++	while day<25 and not ids.slice(0,3).all(func(id):return c.is_operational(id)):
++		day+=1
++		if not _advance(s,day):quit(1);return
++	check(ids.slice(0,3).all(func(id):return c.is_operational(id)),"Actual paid routes and home")
++	var endpoints:Dictionary={}
++	for id in ids.slice(2):endpoints[id]=true
++	var graph=c.commute_graph(endpoints,day)
++	if graph==null:check(false,"Real maintained graph missing");quit(1);return
++	var homes:Dictionary=s.survival.registered_locations()
++	var willing:=""
++	for person in homes:
++		if homes[person].id==ids[2] and s.careers.willing(person,"builder"):willing=person;break
++	check(not willing.is_empty(),"Actual housed willing worker")
++	if willing.is_empty():quit(1);return
++	var before:=_state(s)
++	var one:={"person":willing,"home":ids[2],"work":ids[3],"direct":111.0}
++	var free:=Flow.simulate(graph,[one],true)
++	var eta:int=free.walkers[willing].arrival_s
++	check(free.routed==1 and eta<111 and free.usage.size()==2,"Real named route arrival")
++	check(Flow.status(free,willing,eta-1).phase=="walking" and Flow.status(free,willing,eta).phase=="arrived","Final approach and exact arrival boundary")
++	var synthetic:Array=[]
++	for i in 256:synthetic.append({"person":"pulse-%03d"%i,"home":ids[2],"work":ids[3],"direct":111.0})
++	var start:=Time.get_ticks_usec()
++	var detailed:=Flow.simulate(graph,synthetic,true)
++	var elapsed:=Time.get_ticks_usec()-start
++	synthetic.reverse()
++	var batch:=Flow.simulate(graph,synthetic)
++	check(batch.routed==256 and batch.events==1024 and batch.usage==detailed.usage,"Bounded 256-walker benchmark on paid graph")
++	check(batch.waiting_s>0 and batch.late.size()>0 and batch.late==detailed.late,"Over-capacity walkers queue and miss cutoff")
++	var equal:=true
++	for id in batch.walkers:
++		if batch.walkers[id].arrival_s!=detailed.walkers[id].arrival_s:equal=false
++	check(equal and batch.waiting_s==detailed.waiting_s,"All explicit and aggregate arrival times identical after reversal")
++	var second:Dictionary=detailed.walkers["pulse-001"]
++	check(Flow.status(detailed,"pulse-001",second.legs[0].exit_s).phase=="yielding","Second walker yields at shared entry")
++	check(Flow.simulate(graph,[one,one]).is_empty() and Flow.simulate(graph,synthetic+[one]).is_empty(),"Reject duplicate and oversized batches")
++	var bad:=one.duplicate();bad.direct=INF
++	check(Flow.simulate(graph,[bad]).is_empty() and Flow.status(batch,"unknown",0).is_empty(),"Reject invalid input and unknown identity")
++	print("COMMUTE_FLOW synthetic_256 events=",batch.events," waits_s=",batch.waiting_s," late=",batch.late.size()," max_arrival_s=",batch.last_arrival_s," detailed_us=",elapsed)
++	w.storm=true
++	var wet:=Flow.simulate(c.commute_graph(endpoints,day),[one])
++	check(wet.walkers[willing].arrival_s>eta,"Storm slows actual maintained walk")
++	w.storm=false
++	w.flooded=true
++	check(c.commute_graph(endpoints,day)==null,"No flooded segment grants road benefits")
++	w.flooded=false
++	var jobs:={"build":{"role":"builder","station":ids[4],"people":[willing]}}
++	var missed:Dictionary=s.careers._settle_commutes(day+1,jobs,homes,s.production)
++	check(missed.late==[willing] and jobs.build.people.is_empty(),"Distant assignment denied before named labor authorization")
++	jobs.build.station=ids[3];jobs.build.people=[willing]
++	var arrived:Dictionary=s.careers._settle_commutes(day+1,jobs,homes,s.production)
++	check(arrived.routed==1 and arrived.late.is_empty() and jobs.build.people==[willing],"Paid path serves actual same willing resident")
++	check(_state(s)==before and s.production.audit().valid,"No secondary stock movement, repair or grant")
++	check(s.command({"api":1,"action":"set_crew","instance_id":ids[3],"workers":16},day).ok,"Actual named work request")
++	day+=1
++	check(_advance(s,day),"Registered workday progresses")
++	var summary:Dictionary=s.careers.arrival_summary(day)
++	check(not summary.is_empty() and summary.routed>0 and s.careers.arrival_summary(day-1).is_empty(),"Actual prepared worker plan feeds same-day arrivals only")
++	print("COMMUTE_FLOW paid day=",day," summary=",summary," identity=",willing)
++	var repair:Dictionary=c.maintenance_repair_quote(ids[1])
++	check(repair.ok and not repair.materials.is_empty(),"Actual path maintenance bill")
++	for resource in repair.materials:
++		check(s.production.credit_external(resource,int(repair.materials[resource]),"fixture:repair:"+resource),"Finite upkeep")
++	check(s.command({"api":1,"action":"repair","instance_id":ids[1]},day).ok,"Ordinary closure for repair")
++	check(Flow.simulate(c.commute_graph(endpoints,day),[one]).routed==0,"Closed route not reused")
++	for i in 7:
++		if c.is_operational(ids[1]):break
++		day+=1
++		check(_advance(s,day),"Actual elapsed path maintenance")
++	check(c.is_operational(ids[1]) and Flow.simulate(c.commute_graph(endpoints,day),[one]).routed==1 and s.production.audit().valid,"Recovered paid route and stock audit")
++	print("CITY_COMMUTE_FLOW_QA checks=",checks," failures=",failures)
++	quit(int(failures>0))

@@ -1,0 +1,699 @@
+--- /dev/null
++++ b/world_generation/game/scripts/city_equipment_care.gd
+@@ -0,0 +1,100 @@
++extends RefCounted
++## A wear overlay for existing thermal issues and one exact industrial tool.
++## The thermal owner alone decides whether an issued garment is in service.
++## A reusable tool stays in a reservation until an intact return.
++const Clothes=preload("res://game/scripts/city_thermal_clothing.gd")
++const TOOL:="civilian_stock_flax_breaking_tool"
++const WEAR_LIMIT:={TOOL:12,Clothes.WINTER:90,Clothes.SUMMER:60}
++const PATCH:={TOOL:"oak_branch",Clothes.WINTER:"deer_sinew",Clothes.SUMMER:"flax_yarn"}
++var _life
++var _careers
++var _stock
++var _last:int
++var _tools:Dictionary={}
++var _wear:Dictionary={}
++var _events:Array=[]
++const MAX_EVENTS:=4096
++
++func _init(life,careers)->void:
++	_life=life
++	_careers=careers
++	_stock=life._stock
++	_last=life.last_day
++
++func _settled(day:int)->bool:
++	return _life.synchronized(day) and _careers.synchronized(day) and _stock.clock==day*24 and not _stock.is_tick_pending() and _life._construction.current_day()==day and not _life._construction.pending_work()
++
++func _flax_job(id:String)->String:
++	var row:Dictionary=_careers.workplace_specialty(id,_stock)
++	if row.get("recipe_id")!="flax_fiber":return ""
++	var site:Dictionary=_life._construction.get_instance(str(row.station_id))
++	return str(row.job_id) if site.get("definition_id")=="BLD-000112" else ""
++
++func checkout(id:String,day:int,techs:Array,era:String)->bool:
++	if day!=_last or not _settled(day) or _tools.has(id) or _events.size()>=MAX_EVENTS:return false
++	if not _life.selected_work_status(id).get("available",false) or _flax_job(id).is_empty():return false
++	var recipe:Dictionary=_stock.recipe("prepare_"+TOOL)
++	if recipe.is_empty() or recipe.tech not in techs or not _stock.catalog.era_allows(era,recipe.era):return false
++	var key:="equipment:%s:%d"%[id,day]
++	if not _stock.reserve_inputs({TOOL:1},key):return false
++	_tools[id]=key
++	_wear[key]=0
++	_events.append({"day":day,"type":"issued","key":key})
++	return true
++
++func _key(id:String,item:String)->String:
++	if item==TOOL:return _tools.get(id,"")
++	if item not in Clothes.IDS:return ""
++	var owner=_life.thermal.clothing
++	if not owner._active(id,item,_life.last_day):return ""
++	return "%s:%s:%d"%[item,id,owner._equipped[id][item]]
++
++func observe(day:int)->bool:
++	if day!=_last+1 or not _settled(day):return false
++	var pending:Array=[]
++	for id in _tools:
++		var key:String=_tools[id]
++		var proof:Dictionary=_stock.reservation(key)
++		if proof.get("status")!="reserved" or proof.requirements!={TOOL:1}:return false
++		var job:=_flax_job(id)
++		if not job.is_empty() and int(_wear[key])<int(WEAR_LIMIT[TOOL]):pending.append({"type":"use","day":day,"key":key,"job":job})
++	for id in _life._stable_ids():
++		var record:Dictionary=_life.thermal_status(id)
++		if record.get("day")!=day or not record.has("garment"):continue
++		var key:=_key(id,record.garment)
++		if key.is_empty():return false
++		if int(_wear.get(key,0))<int(WEAR_LIMIT[record.garment]):pending.append({"type":"worn","day":day,"key":key})
++	if _events.size()+pending.size()>MAX_EVENTS:return false
++	for row in pending:_wear[row.key]=int(_wear.get(row.key,0))+1
++	_events.append_array(pending)
++	_last=day
++	return true
++
++func condition(id:String,item:String)->Dictionary:
++	var key:=_key(id,item)
++	if key.is_empty():return {}
++	var remaining:int=int(WEAR_LIMIT[item])-int(_wear.get(key,0))
++	return {"key":key,"wear":int(_wear.get(key,0)),"uses_left":remaining,"repair_input":PATCH[item],"efficiency_percent":105 if item==TOOL and remaining>0 else 100}
++
++func repair(id:String,item:String,day:int)->bool:
++	if day!=_last or not _settled(day) or _events.size()>=MAX_EVENTS or not _life.selected_work_status(id).get("available",false):return false
++	var key:=_key(id,item)
++	if key.is_empty() or int(_wear.get(key,0))==0:return false
++	var receipt:="mend:%s:%d"%[key,day]
++	if not _stock.reserve_inputs({PATCH[item]:1},receipt):return false
++	if not _stock.consume_reservation(receipt):
++		_stock.release_reservation(receipt)
++		return false
++	_wear[key]=0
++	_events.append({"type":"repair","day":day,"key":key,"receipt":receipt})
++	return true
++
++func return_tool(id:String,day:int)->bool:
++	if day!=_last or not _settled(day) or not _tools.has(id) or _events.size()>=MAX_EVENTS:return false
++	var key:String=_tools[id]
++	if int(_wear[key])!=0 or not _stock.release_reservation(key):return false
++	_tools.erase(id)
++	_events.append({"type":"returned","day":day,"key":key})
++	return true
++
++func history()->Array:return _events.duplicate(true)
+--- /dev/null
++++ b/world_generation/game/scripts/city_household_pantry.gd
+@@ -0,0 +1,136 @@
++extends RefCounted
++## Isolated custody proposal. The production ledger holds the only quantities.
++## After a future integration the survival owner alone may debit a ration.
++## A return releases supplies for everyone, never credits replacement stock.
++const Market=preload("res://game/scripts/city_starter_market.gd")
++const MAX_ORDERS:=2048
++const RADIUS:=160.0
++const FUEL:="dry_firewood"
++const PREFIX:="pantry:"
++var _life
++var _jobs
++var _school
++var _stock
++var _owner
++var _world
++var _orders:Dictionary={}
++var _used:Dictionary={}
++var _active:Dictionary={}
++
++func _init(life,jobs,school)->void:
++	_life=life
++	_jobs=jobs
++	_school=school
++	_stock=life._stock
++	_owner=life._construction
++	_world=life._world
++
++func _ready_at(day:int)->bool:
++	return _life.synchronized(day) and _jobs.synchronized(day) and _school.synchronized(day) and _owner.current_day()==day and not _owner.pending_work() and not _stock.is_tick_pending() and _stock.clock==day*24
++
++func _receipt(row:Dictionary)->String:
++	return PREFIX+"%d:%s:%s:%s:%s"%[row.day,row.market,row.home,row.vendor,row.buyer]
++
++func _valid_items(items:Dictionary,count:int)->bool:
++	if items.is_empty() or items.size()>3:return false
++	var units:=0
++	var seen:Dictionary={}
++	for id in items:
++		if not id is String or not items[id] is int or items[id]<=0:return false
++		var kind:="food" if id in Market.FOOD and id in _life._food_ids else ("water" if id in Market.WATER and id in _life._water_ids else ("fuel" if id==FUEL else ""))
++		if kind.is_empty() or seen.has(kind) or items[id]>(2 if kind=="fuel" else count):return false
++		seen[kind]=true
++		units+=int(items[id])
++	return units<=Market.LOT
++
++func _spare(items:Dictionary)->bool:
++	var free:Dictionary=_life.ration_reserve_view()
++	# A remote household still needs its next two communal ration days.
++	var floor_units:int=2*(int(free.population)+_life.pregnancy_count())
++	for id in items:
++		if _stock.available(id)<items[id]:return false
++		if id==FUEL:
++			if _stock.available(id)-items[id]<2*_life.thermal.MAX_DAILY_HEARTHS:return false
++		elif id in _life._food_ids:free.food-=items[id]
++		else:free.water-=items[id]
++	return free.food>=floor_units and free.water>=floor_units
++
++func _close_enough(market:String,home:String)->bool:
++	var outlet:Dictionary=_owner.get_instance(market)
++	var house:Dictionary=_owner.get_instance(home)
++	if outlet.get("definition_id")!=Market.ID or house.is_empty() or _owner.definition(str(house.definition_id)).get("role")!="shelter":return false
++	var d:float=_world.distance_m(outlet.lat,outlet.lon,house.lat,house.lon)
++	var p:Array=_life._camp.point
++	if p.size()!=2:return false
++	var local:float=_world.distance_m(outlet.lat,outlet.lon,p[0],p[1])
++	return is_finite(d) and d<=RADIUS and is_finite(local) and local<=RADIUS
++
++func _available(day:int,id:String)->bool:
++	if not _life.selected_work_status(id).get("available",false) or int(_life.career_identity(id).joined_day)>=day:return false
++	if _jobs.view().actual_shifts.has(id) or _used.has([day,id]):return false
++	for a in _school.view().attendance:
++		if a.entity_id==id:return false
++	return true
++
++func _mark(key:String,row:Dictionary,active:bool)->void:
++	_orders[key]=row
++	for id in [row.market,row.vendor,row.buyer,row.home]:_used[[row.day,id]]=true
++	if active:_active[row.home]=key
++
++func shop(day:int,market:String,home:String,vendor:String,buyer:String,items:Dictionary)->Dictionary:
++	if not _ready_at(day) or _orders.size()>=MAX_ORDERS or _active.has(home) or _used.has([day,market]) or _used.has([day,home]):return {}
++	if buyer==vendor or not _available(day,vendor) or not _available(day,buyer) or not _jobs.willing(vendor,"merchant"):return {}
++	if not _owner.is_operational(market) or not _owner.is_operational(home) or not _close_enough(market,home):return {}
++	var locations:Dictionary=_life.registered_locations()
++	if locations.get(buyer,{}).get("id")!=home:return {}
++	var count:=0
++	for value in locations.values():
++		if value.id==home:count+=1
++	if not _valid_items(items,count) or not _spare(items):return {}
++	var row:={"day":day,"market":market,"home":home,"vendor":vendor,"buyer":buyer}
++	var key:=_receipt(row)
++	if not _stock.reserve_inputs(items,key):return {}
++	_mark(key,row,true)
++	return {"lot":key,"held":contents(home)}
++
++func contents(home:String)->Dictionary:
++	if not _active.has(home):return {}
++	var r:Dictionary=_stock.reservation(_active[home])
++	if r.get("status")!="reserved":return {}
++	return r.requirements.duplicate(true)
++
++func release(day:int,home:String)->bool:
++	if not _ready_at(day) or not _active.has(home):return false
++	var key:String=_active[home]
++	if day<=int(_orders[key].day) or not _stock.release_reservation(key):return false
++	_active.erase(home)
++	return true
++
++func snapshot()->Dictionary:return _orders.duplicate(true)
++
++func restore(raw:Variant,day:int)->bool:
++	if not _orders.is_empty() or not _ready_at(day) or not raw is Dictionary or raw.size()>MAX_ORDERS:return false
++	var records:Dictionary=_stock.snapshot().reservations
++	for key in records:
++		if str(key).begins_with(PREFIX) and not raw.has(key):return false
++	var trial=get_script().new(_life,_jobs,_school)
++	for key in raw:
++		var row:Variant=raw[key]
++		if not key is String or not row is Dictionary or row.size()!=5:return false
++		if not (row.get("day") is int or row.get("day") is float) or not is_finite(row.day) or row.day<1 or row.day>day or floorf(row.day)!=row.day:return false
++		for field in ["home","market","vendor","buyer"]:
++			if not row.get(field) is String or trial._used.has([int(row.day),row[field]]):return false
++		if key!=_receipt(row) or row.vendor==row.buyer or not _jobs.willing(row.vendor,"merchant") or not _close_enough(row.market,row.home):return false
++		for id in [row.vendor,row.buyer]:
++			var person:Dictionary=_life.career_identity(id)
++			if person.is_empty() or person.joined_day>=row.day or row.day-person.birth_day<18*365 or (person.death_day>=0 and person.death_day<=row.day):return false
++		var rec:Dictionary=records.get(key,{})
++		if rec.get("status") not in ["reserved","released"] or rec.hour!=int(row.day)*24 or not _valid_items(rec.requirements,Market.LOT):return false
++		if rec.status=="reserved" and trial._active.has(row.home):return false
++		var clean:Dictionary=row.duplicate()
++		clean.day=int(clean.day)
++		trial._mark(key,clean,rec.status=="reserved")
++	_orders=trial._orders
++	_active=trial._active
++	_used=trial._used
++	return true
+--- /dev/null
++++ b/world_generation/game/scripts/city_resident_directory.gd
+@@ -0,0 +1,72 @@
++extends RefCounted
++## A page of exact historical identities, detached from the settlement.
++## Stable ID anchors survive same-day additions without numeric offset drift.
++const PAGE:=12
++const HORIZON:=64
++const MODES:=["residents","living","deceased","minors","elders"]
++
++static func _matches(mode:String,needle:String,id:String,person:Dictionary,state:Dictionary,day:int)->bool:
++	var alive:=int(state.death_day)<0
++	var age:=day-int(person.birth_day)
++	if mode=="deceased" and alive:return false
++	if mode in ["living","minors","elders"] and not alive:return false
++	if mode=="minors" and age>=18*365:return false
++	if mode=="elders" and age<60*365:return false
++	return needle.is_empty() or id.to_lower().contains(needle) or str(person.display_name).to_lower().contains(needle)
++
++static func _row(life,careers,education,id:String)->Dictionary:
++	var person:Dictionary=life.resident_profile(id)
++	var fields:=PackedStringArray(["%s · %s"%[person.display_name,id]])
++	var origin:="Founding resident" if person.opening_resident else ("Born day %d"%person.birth_day if not str(person.mother_id).is_empty() else "Arrival day %d"%person.joined_day)
++	fields.append("%s · age %d"%[origin,person.age_years])
++	if not person.alive:fields.append("Died day %d · %s"%[person.death_day,person.cause])
++	else:
++		var site:String=life.families.residences.get(id,"")
++		if not site.is_empty():fields.append("Last registered home · "+site)
++		fields.append(life.selected_work_status(id).status)
++	for parent in [person.mother_id,person.father_id]:
++		if not str(parent).is_empty():fields.append("Parent · "+str(parent))
++	if not person.partner_id.is_empty():fields.append("%s · %s"%[str(person.relationship_status).capitalize(),person.partner_id])
++	for stage in education.profile(id).stages:
++		if stage.graduated_day>0:fields.append("%s · day %d"%[stage.label,stage.graduated_day])
++	var duty:Dictionary=careers.last_profession_record(id,life.last_day if person.alive else person.death_day)
++	if not duty.is_empty():fields.append("Last duty · %s · day %d"%[duty.name,duty.day])
++	return {"kind":"identity","entity_id":id,"name":person.display_name,"text":"\n".join(fields)}
++
++static func page(session,day:int,mode:String,query:String,cursor:Dictionary,direction:String)->Dictionary:
++	if mode not in MODES or direction not in ["first","older","newer"] or session==null or not session.synchronized(day) or session.survival==null or session.careers==null or session.education==null:return {}
++	var life=session.survival
++	var needle:=query.strip_edges().to_lower()
++	if needle.length()>HORIZON:return {}
++	if direction=="first":
++		if not cursor.is_empty():return {}
++	elif cursor.size()!=3 or not cursor.get("id") is String or cursor.get("mode")!=mode or cursor.get("query")!=needle:return {}
++	var anchor:String=cursor.get("id","")
++	var matches:int=0
++	var position:=-1
++	var selected:Array=[]
++	var earlier:Array=[]
++	for key in life._stable_ids():
++		var person:Dictionary=life.families.people.get(key,{})
++		if person.is_empty() or person.get("entity_id")!=key:return {}
++		if not _matches(mode,needle,key,person,life.states[key],day):continue
++		if key==anchor:position=matches
++		if direction=="newer":
++			if position<0:
++				earlier.append(key)
++				if earlier.size()>PAGE:earlier.pop_front()
++		elif selected.size()<PAGE and (direction=="first" or (position>=0 and matches>position)):selected.append(key)
++		matches+=1
++	if direction!="first" and position<0:return {}
++	if direction=="newer":selected=earlier
++	var offset:=0
++	if direction=="newer":offset=position-selected.size()
++	elif direction=="older":offset=position+1
++	var rows:Array=[]
++	for id in selected:rows.append(_row(life,session.careers,session.education,id))
++	var first:Dictionary={}
++	var last:Dictionary={}
++	if not selected.is_empty():
++		first={"mode":mode,"query":needle,"id":selected.front()}
++		last={"mode":mode,"query":needle,"id":selected.back()}
++	return {"ok":true,"day":day,"total":matches,"offset":offset,"rows":rows,"has_previous":offset>0,"has_next":offset+selected.size()<matches,"first":first,"last":last}
+--- /dev/null
++++ b/world_generation/game/scripts/city_resident_planning.gd
+@@ -0,0 +1,90 @@
++extends RefCounted
++## A query of one completed settlement day. Nothing here recruits, reserves
++## goods, registers births, projects deaths or issues school placements.
++const Education=preload("res://game/scripts/city_citizen_education.gd")
++const Families=preload("res://game/scripts/city_citizen_families.gd")
++const YEARS:=[1,5,10,20]
++
++static func room_options(layout:Dictionary)->Dictionary:
++	# Each alternative is a separate occupancy scenario. Never add them.
++	var options:={2:0,3:0,4:0,5:0}
++	for site in layout.sites.values():
++		if site.interim:continue
++		for n in options:
++			var room:int=maxi(0,int(site.slots)-int(site.used))
++			options[n]+=mini(room,floori(float(site.remaining)/n))
++	return options
++
++static func build(session,day:int)->Dictionary:
++	if session==null or not session.synchronized(day) or session.survival==null or session.education==null or session.careers==null:return {}
++	var life=session.survival
++	var plan:Dictionary=life._current_households()
++	var sites:Dictionary=plan.assigned
++	var school:Dictionary={}
++	for tier in Education.TIERS:school[tier]=[]
++	var attendance:Dictionary={}
++	for row in session.education.view().attendance:attendance[row.entity_id]=true
++	var shifts:Dictionary=session.careers.view().actual_shifts
++	var counts:Array=[]
++	for years in YEARS:
++		counts.append({"years":years,"under6":0,"school_age":0,"adult":0,"over60":0,"through30":0})
++	var elder:={"permanent":0,"interim":0,"without_bed":0,"alone":0}
++	var available:Array=[]
++	var today:=0
++	for id in life._stable_ids():
++		var state:Dictionary=life.states[id]
++		if int(state.death_day)>=0:continue
++		var person:Dictionary=life.families.people.get(id,{})
++		if person.is_empty() or int(person.joined_day)>day:return {}
++		var age:int=life.families.age_days(id,day)
++		if age<0:return {}
++		today+=1
++		for row in counts:
++			var future:int=age+365*int(row.years)
++			if future<6*365:row.under6+=1
++			elif future<18*365:row.school_age+=1
++			else:
++				row.adult+=1
++				if future>=60*365:row.over60+=1
++				if future<31*365:row.through30+=1
++		if age>=60*365:
++			if not sites.has(id):elder.without_bed+=1
++			else:
++				var site:Dictionary=plan.sites[sites[id].id]
++				if site.interim:elder.interim+=1
++				else:elder.permanent+=1
++				if site.people.size()==1:elder.alone+=1
++		if attendance.has(id):continue
++		var tier_index:int=session.education.staffing_candidate_tier(id,int(person.birth_day),int(person.joined_day),day+1)
++		if tier_index>=0:school[Education.TIERS[tier_index]].append(id)
++		if age>=18*365 and not state.withholding and not shifts.has(id) and int(person.joined_day)<day+1:
++			available.append(id)
++	# Arrival records are projected from the exact same seed and candidate
++	# date as welcome(), never appended to the authoritative people registry.
++	var guests:Array=[]
++	if life.immigration_offer(day).get("open",false):
++		for i in Families.WAVE_SIZE:
++			var candidate:Dictionary=life.families._traveller(day,i)
++			guests.append(floori(float(day-int(candidate.birth_day))/365.0))
++	var reserved:=int(plan.reserved)
++	return {"day":day,"living":today,"years":counts,"rooms":room_options(plan),"unreserved_births":maxi(0,life.pregnancy_count()-reserved),"older":elder,"eligible_without_attendance":school,"free_adults":available,"offered_ages":guests}
++
++static func lines(report:Dictionary)->PackedStringArray:
++	if report.is_empty():return []
++	var out:=PackedStringArray(["HOUSEHOLD OUTLOOK"])
++	var rooms:Dictionary=report.rooms
++	out.append("Alternative permanent room fits · groups of 2 / 3 / 4 / 5 · %d / %d / %d / %d"%[rooms[2],rooms[3],rooms[4],rooms[5]])
++	out.append("Expected children without reserved beds · %d"%report.unreserved_births)
++	var older:Dictionary=report.older
++	out.append("60+ · %d permanent · %d temporary · %d without beds · %d living alone"%[older.permanent,older.interim,older.without_bed,older.alone])
++	out.append("Available adults without a recorded shift or class · %d"%report.free_adults.size())
++	var waiting:Dictionary=report.eligible_without_attendance
++	out.append("Eligible tomorrow and absent today · starter %d · elementary %d · high %d · university %d"%[waiting.starter.size(),waiting.elementary.size(),waiting.high.size(),waiting.university.size()])
++	out.append("If everyone stays and survives, excluding future arrivals and births")
++	for row in report.years:
++		out.append("+%d yr · %d under six · %d ages 6–17 · %d adults including %d aged 60+"%[row.years,row.under6,row.school_age,row.adult,row.over60])
++	if not report.offered_ages.is_empty():
++		var ages:=PackedStringArray()
++		for age in report.offered_ages:ages.append(str(age))
++		out.append("Pending group ages · "+", ".join(ages))
++	return out
+--- a/world_generation/game/scripts/city_selected_citizen_profile.gd
++++ b/world_generation/game/scripts/city_selected_citizen_profile.gd
+@@ -9,6 +9,20 @@
+ 	if resident.is_empty() or availability.is_empty() or not availability.alive:return {}
+ 	var result:Dictionary={"id":id,"day":day,"availability":str(availability.status),"adult":bool(availability.adult),"available":bool(availability.available)}
+ 	result["education"]=education.selected_study_view(resident,day,techs,era)
++	var details:=PackedStringArray(["%s · %s · age %d"%[resident.display_name,id,resident.age_years]])
++	if resident.opening_resident:details.append("Founding resident")
++	elif str(resident.mother_id).is_empty():details.append("Arrived on day %d"%resident.joined_day)
++	else:details.append("Born on day %d"%resident.birth_day)
++	for link in ["mother_id","father_id","partner_id"]:
++		var other:Dictionary=survival.career_identity(str(resident[link]))
++		if other.is_empty():continue
++		details.append("%s · %s (%s)%s"%[link.trim_suffix("_id").capitalize(),other.display_name,resident[link]," · died day %d"%other.death_day if int(other.death_day)>=0 else ""])
++	if int(resident.married_day)>=0:details.append("Married on day %d"%resident.married_day)
++	var needs:Dictionary=survival.states[id]
++	details.append("Wellbeing %d · hunger %d · thirst %d · cold %d · heat %d"%[needs.wellbeing,needs.hunger,needs.thirst,needs.cold,needs.heat])
++	for stage in education.profile(id).stages:
++		if int(stage.graduated_day)>0:details.append("%s completed on day %d"%[stage.label,stage.graduated_day])
++	result["biography"]=details
+ 	# Minors are not offered jobs or presented occupational decisions.
+ 	if not availability.adult:
+ 		result["home"]=survival.home_report(id,day)
+@@ -48,6 +62,7 @@
+ 	if result.is_empty():return ""
+ 	var day:=int(result.day)
+ 	var lines:PackedStringArray=["Evidence: completed game day %d"%day,"Work status: "+str(result.availability)]
++	for fact in result.get("biography",[]):lines.append(fact)
+ 	var home:Dictionary=result.get("home",{})
+ 	if home.get("assigned",false):
+ 		if home.get("interim",false):lines.append("Interim shelter · moves when permanent space opens")
+--- a/world_generation/game/scripts/world_hud_layout.gd
++++ b/world_generation/game/scripts/world_hud_layout.gd
+@@ -910,6 +910,7 @@
+ 		lines.append("Ready to welcome. Work and meals begin tomorrow." if offer.reason.is_empty() else offer.reason)
+ 	elif not offer.is_empty():
+ 		lines.append("Immigration · %d welcomed · next offer day %d%s"%[offer.total,offer.next," · declined this wave" if offer.declined else ""])
++	for entry in state.get("resident_outlook",[]):lines.append(entry)
+ 	var demographics:Dictionary=state.get("demographics",{})
+ 	if not demographics.is_empty():
+ 		var housing:Dictionary=demographics.housing
+@@ -1073,7 +1074,7 @@
+ 	var title:Label=column.get_child(0);title.add_theme_color_override("font_color",CITY_INK)
+ 	_life_history_controls=HBoxContainer.new();column.add_child(_life_history_controls);_life_history_controls.hide()
+ 	_life_history_filter=OptionButton.new();_life_history_filter.name="LifeRecordFilter";_life_history_filter.fit_to_longest_item=false
+-	for name in ["All","Births","Deaths","Months"]:_life_history_filter.add_item(name)
++	for name in ["All","Births","Deaths","Months","Directory","Living","Deceased","Minors","Elders"]:_life_history_filter.add_item(name)
+ 	_life_history_controls.add_child(_life_history_filter);_life_history_filter.item_selected.connect(_life_history_filter_changed)
+ 	_life_history_search=LineEdit.new();_life_history_search.name="LifeRecordSearch";_life_history_search.placeholder_text="Name / role / cause / date";_life_history_search.max_length=96;_life_history_search.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+ 	_life_history_controls.add_child(_life_history_search);_life_history_search.text_changed.connect(func(_text):_reset_life_history_page())
+@@ -1125,7 +1126,7 @@
+ func _life_history_filter_changed(index:int)->void:
+ 	var month_mode:=index==3
+ 	var was_month_mode:=_life_history_search.placeholder_text=="Year / YYYY-MM"
+-	_life_history_search.placeholder_text="Year / YYYY-MM" if month_mode else "Name / role / cause / date"
++	_life_history_search.placeholder_text="Year / YYYY-MM" if month_mode else ("Name or ID" if index>=4 else "Name / role / cause / date")
+ 	if month_mode!=was_month_mode:_life_history_search.text=""
+ 	_reset_life_history_page()
+ 
+@@ -1147,7 +1148,7 @@
+ 	var owner_id:=str(state.get("history_owner",""))
+ 	if owner_id!=_life_history_owner:
+ 		_life_history_owner=owner_id;_life_history_cursor={};_life_history_direction="first";_life_history_signature=""
+-	var filter:String=["all","birth","death","months"][clampi(_life_history_filter.selected,0,3)]
++	var filter:String=["all","birth","death","months","residents","living","deceased","minors","elders"][clampi(_life_history_filter.selected,0,8)]
+ 	var query:=_life_history_search.text
+ 	var signature:=owner_id+":"+str(state.get("history_day",-1))+"|"+filter+"|"+query+"|"+_life_history_direction+"|"+JSON.stringify(_life_history_cursor)
+ 	if signature==_life_history_signature:return
+@@ -1167,9 +1168,12 @@
+ 	var rows:Array=page.rows
+ 	var lines:PackedStringArray=[]
+ 	var total:=int(page.total)
+-	if rows.is_empty():lines.append("No recorded months match this year/month." if filter=="months" else "No citizen birth/death records matching this search.")
++	if rows.is_empty():lines.append("No recorded months match this year/month." if filter=="months" else ("No matching citizens." if _life_history_filter.selected>=4 else "No citizen birth/death records matching this search."))
+ 	else:lines.append(("%s %d–%d of %d • completed day %d")%["Months" if filter=="months" else "Records",int(page.offset)+1,int(page.offset)+rows.size(),total,int(page.day)])
+ 	for row in rows:
++		if row.kind=="identity":
++			lines.append(row.text)
++			continue
+ 		if row.kind=="month":
+ 			var coverage:="Complete month" if row.complete else "Recorded days %d–%d of %d (partial)"%[int(row.month_day),int(row.through_month_day),int(row.month_days)]
+ 			if bool(row.current):coverage+=" • Current"
+--- /dev/null
++++ b/world_generation/game/tests/verify_city_equipment_care.gd
+@@ -0,0 +1,67 @@
++extends "res://game/tests/verify_city_selected_citizen_profile.gd"
++const Equipment=preload("res://game/scripts/city_equipment_care.gd")
++const Cloak=preload("res://game/scripts/city_thermal_clothing.gd")
++
++func dressed_day(a:Dictionary,careers,education,day:int,techs:Array)->bool:
++	if not careers.prepare_workday(day,a.survival,a.stock) or not advance(a.owner,day,256,true):return false
++	if not careers.finish_base_work(day,a.stock) or not careers.record_hunt(day,false):return false
++	careers.authorize_water(day,0)
++	if not careers.record_water(day,null):return false
++	if not education.advance_day(day,a.survival,techs,"Neolithic",0,careers,careers.occupied_work_ids(day)).ok:return false
++	return careers.advance_day(day,a.survival,education,null).ok and a.survival.advance_day(day,0,{},null,[],{"techs":techs,"shifts":careers.view().actual_shifts,"travellers":[],"visits":[]}).ok
++
++func run()->void:
++	catalog=Catalog.new()
++	def_data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))
++	var a:=fixture(false)
++	var jobs:=Career.new(a.world,a.owner)
++	var school:=Education.new(a.owner)
++	var techs:=["wood.basic","stone_tools","fiber.prepare","wood.beams"]
++	var d:Dictionary=a.owner.definition("BLD-000112")
++	add_materials(a.stock,d,"flax-shop")
++	for t in d.techs:
++		if t not in techs:techs.append(t)
++	var p:Array=a.world.geodesic(0,0,80.0,0)
++	var site:Dictionary=a.owner.place(d.id,p[0],p[1],0,techs,false,d.era)
++	check(site.ok and a.owner.set_crew(site.instance.id,8).ok,"Paid flax workshop")
++	if not site.ok:quit(1);return
++	var day:=0
++	for n in range(1,31):
++		day=n
++		if not dressed_day(a,jobs,school,n,techs):check(false,"Named day");quit(1);return
++		if a.owner.is_operational(site.instance.id):break
++	check(a.owner.is_operational(site.instance.id),"Commissioned using named work")
++	if failed:quit(1);return
++	for key in [Equipment.TOOL,Cloak.WINTER,"flax_stalk","oak_branch","deer_sinew"]:
++		check(a.stock.credit_external(key,20 if key=="flax_stalk" else 1,"fixture:equipment:"+key),"Finite component "+key)
++	var kit:=Equipment.new(a.survival,jobs)
++	check(a.survival.set_thermal_clothing_distribution(true,day),"Opt-in thermal fitting")
++	var worker:="";var wearer:=""
++	for n in 2:
++		var job:Dictionary=a.owner.start_recipe(site.instance.id,"flax_fiber",techs,"Neolithic",1)
++		check(job.ok,"Eligible finite flax recipe "+str(job.get("reason","")))
++		if not job.ok:quit(1);return
++		day+=1
++		a.world.temperatures[180+day]=12.0 if n==0 else 21.0
++		check(dressed_day(a,jobs,school,day,techs) and kit.observe(day),"Observe actual daily craft")
++		if n==0:
++			for id in jobs.view().actual_shifts:
++				if jobs.workplace_specialty(id,a.stock).get("recipe_id")=="flax_fiber":worker=id;break
++			for id in a.survival.states:
++				if a.survival.thermal_status(id).get("garment")==Cloak.WINTER:wearer=id;break
++			check(not wearer.is_empty() and not worker.is_empty(),"Actual chosen worker and cold-weather wearer")
++			if failed:quit(1);return
++			check(not kit.checkout(worker,day,techs,"Neolithic") and not kit.checkout(worker,day,[],"Industrial"),"Age and technique gate")
++			check(kit.checkout(worker,day,techs,"Industrial") and not kit.checkout(worker,day,techs,"Industrial") and a.stock.available(Equipment.TOOL)==0,"One exact held tool")
++			check(kit.condition(wearer,Cloak.WINTER).wear==1,"Existing issue consumed once")
++		check(not kit.observe(day),"Replay cannot wear twice")
++	check(kit.condition(worker,Equipment.TOOL).wear==1 and kit.condition(worker,Equipment.TOOL).efficiency_percent==105,"One actual post-issue flax shift")
++	check(kit.condition(wearer,Cloak.WINTER).wear==1,"No wear in comfortable weather")
++	check(not kit.return_tool(worker,day),"Cannot reset worn stock through return")
++	var branch:int=a.stock.available("oak_branch")
++	check(kit.repair(worker,Equipment.TOOL,day) and not kit.repair(worker,Equipment.TOOL,day) and a.stock.available("oak_branch")==branch-1,"One paid replacement handle")
++	check(kit.repair(wearer,Cloak.WINTER,day) and a.stock.available("deer_sinew")==0 and a.stock.available(Cloak.WINTER)==0,"Paid mend never remints cloak")
++	check(kit.return_tool(worker,day) and not kit.return_tool(worker,day) and a.stock.available(Equipment.TOOL)==1,"Return exact held unit")
++	check(a.stock.audit().valid,"All production receipts conserved")
++	print("ASTRA_GEAR_QA checks=",tested," failures=",failed," worker=",worker," garment=",wearer)
++	quit(1 if failed else 0)
+--- /dev/null
++++ b/world_generation/game/tests/verify_city_pantry.gd
+@@ -0,0 +1,63 @@
++extends "res://game/tests/verify_city_selected_citizen_profile.gd"
++const Pantry=preload("res://game/scripts/city_household_pantry.gd")
++const MarketSpec=preload("res://game/scripts/city_starter_market.gd")
++
++func run()->void:
++	def_data=MarketSpec.expand(JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json")))
++	catalog=Catalog.new()
++	var a:=fixture(false)
++	var techs:=["wood.basic","stone_tools"]
++	var careers:=Career.new(a.world,a.owner)
++	var education:=Education.new(a.owner)
++	var sites:=[]
++	for pair in [[MarketSpec.ID,40.0],["BLD-000014",100.0],["BLD-000014",310.0]]:
++		var d:Dictionary=a.owner.definition(pair[0])
++		add_materials(a.stock,d,"pantry-%d"%sites.size(),4)
++		var p:Array=a.world.geodesic(0,0,pair[1],0)
++		var site:Dictionary=a.owner.place(d.id,p[0],p[1],0,d.techs,false,d.era)
++		check(site.ok and a.owner.set_crew(site.instance.id,6).ok,"Place actual market/home "+str(site.get("reason","")))
++		if not site.ok:quit(1);return
++		sites.append(site.instance.id)
++	var pantry:=Pantry.new(a.survival,careers,education)
++	var day:=0
++	for d in range(1,45):
++		day=d
++		if not named_day(a,careers,education,day,techs):check(false,"Named worker day");quit(1);return
++		if sites.all(func(id):return a.owner.is_operational(id)):
++			day+=1
++			check(named_day(a,careers,education,day,techs),"Settlement completed")
++			break
++	var addresses:Dictionary=a.survival.registered_locations()
++	var buyer:="";var remote:="";var vendor:=""
++	for id in addresses:
++		if addresses[id].id==sites[1]:buyer=id
++		if addresses[id].id==sites[2]:remote=id
++	for p in a.survival.workforce_residents():
++		if p.entity_id not in [buyer,remote] and careers.willing(p.entity_id,"merchant"):vendor=p.entity_id;break
++	check(not buyer.is_empty() and not remote.is_empty() and not vendor.is_empty(),"Two actual home registrations, willing named vendor")
++	if failed:quit(1);return
++	var request:={"hazelnut":2,"spring_water":2,"dry_firewood":1}
++	var before:Dictionary=a.stock.snapshot()
++	check(pantry.shop(day,sites[0],sites[1],vendor,buyer,request).is_empty() and before==a.stock.snapshot(),"Insufficient fuel floor blocks entire basket")
++	check(a.stock.credit_external("dry_firewood",40,"fixture:pantry:fuel"),"Labelled finite fuel")
++	check(pantry.shop(day,sites[0],sites[2],vendor,remote,request).is_empty(),"No remote teleport")
++	check(pantry.shop(day,sites[0],sites[1],buyer,buyer,request).is_empty(),"Cannot simultaneously sell and collect")
++	var previous:Dictionary={}
++	for id in request:previous[id]=a.stock.available(id)
++	var result:=pantry.shop(day,sites[0],sites[1],vendor,buyer,request)
++	check(not result.is_empty() and pantry.contents(sites[1])==request,"Delivery uses one owned reservation")
++	if failed:quit(1);return
++	for id in request:check(a.stock.available(id)==previous[id]-request[id],"Conserved "+id)
++	check(pantry.shop(day,sites[0],sites[1],vendor,buyer,request).is_empty() and not pantry.release(day,sites[1]),"No duplicate or same-day release")
++	var old:=pantry.snapshot()
++	var restored:=Pantry.new(a.survival,careers,education)
++	var forged:=old.duplicate(true)
++	forged[result.lot].buyer=remote
++	check(not restored.restore(forged,day) and not restored.restore({},day),"Changed or missing ownership rejected")
++	check(restored.restore(JSON.parse_string(JSON.stringify(old)),day) and restored.contents(sites[1])==request,"Exact custody after JSON restore")
++	check(named_day(a,careers,education,day+1,techs),"Next settlement day")
++	var free:int=a.stock.available("spring_water")
++	check(restored.release(day+1,sites[1]) and a.stock.available("spring_water")==free+2 and not restored.release(day+1,sites[1]),"Actual reserved water available exactly once")
++	check(a.stock.audit().valid,"Conservation")
++	print("ASTRA_PANTRY_QA checks=",tested," failures=",failed," day=",day," buyer=",buyer," vendor=",vendor)
++	quit(1 if failed else 0)
+--- /dev/null
++++ b/world_generation/game/tests/verify_city_resident_outlook.gd
+@@ -0,0 +1,41 @@
++extends "res://game/tests/verify_city_communal_leisure_session.gd"
++const Directory=preload("res://game/scripts/city_resident_directory.gd")
++const Outlook=preload("res://game/scripts/city_resident_planning.gd")
++const Selector=preload("res://game/scripts/city_selected_citizen_profile.gd")
++func run()->void:
++	var w:=Virtual.new()
++	ck(w.configure_virtual(20261230,1500000,0,9),"V2 seed")
++	var e:=Ecology.new()
++	ck(e.initialize(w,Plants.new(w.world_seed)),"Seeded ecology")
++	var s:=Session.new()
++	ck(s.configure(w) and s.ensure_gathering(e),"Actual combined catalog")
++	var camp:=_safe_camp(w)
++	ck(not camp.is_empty() and s.found_camp(camp[0],camp[1]),"Normal founding")
++	if failures:quit(1);return
++	day_to(e,s,1)
++	var baseline:=_checkpoint(w,s,e)
++	var plan:=Outlook.build(s,1)
++	ck(plan.living==30 and plan.years.size()==4 and plan.rooms[2]==0 and plan.offered_ages.is_empty(),"Real founding population, no invented beds or offers")
++	for group in plan.years:
++		ck(group.under6+group.school_age+group.adult==30 and group.adult==30,"Same living cohort conserved")
++	ck(Outlook.build(s,2).is_empty(),"Pending day refused")
++	var options:=Outlook.room_options({"sites":{"house":{"slots":2,"used":0,"remaining":6,"interim":false},"tent":{"slots":9,"used":0,"remaining":30,"interim":true}}})
++	ck(options=={2:2,3:2,4:1,5:1},"Alternatives respect room and remaining bed limits, never count tents")
++	var first:=Directory.page(s,1,"residents","",{},"first")
++	var second:=Directory.page(s,1,"residents","",first.last,"older")
++	var third:=Directory.page(s,1,"residents","",second.last,"older")
++	ck(first.rows.size()==12 and second.rows.size()==12 and third.rows.size()==6 and not third.has_next,"Three bounded pages")
++	ck(Directory.page(s,1,"residents","",second.first,"newer")==first,"Exact previous cursor")
++	ck(Directory.page(s,1,"minors","",first.last,"older").is_empty(),"Cross-filter cursor rejected")
++	var ids:Dictionary={}
++	for row in first.rows+second.rows+third.rows:ids[row.entity_id]=true
++	ck(ids.size()==30 and Directory.page(s,1,"deceased","",{},"first").total==0,"No historical identity collisions or phantom deaths")
++	var id:String=first.rows[0].entity_id
++	ck(Directory.page(s,1,"living",id.to_upper(),{},"first").rows[0].entity_id==id,"ID search")
++	var bio:=Selector.report(id,1,s.survival,s.careers,s.education,s.construction,s.production,s.current_techs(),s.current_era())
++	ck(Selector.profile_text(bio).contains("Founding resident") and Selector.profile_text(bio).contains(id),"Named profile biography")
++	ck(_checkpoint(w,s,e)==baseline and s.production.audit().valid,"No roster, receipt, inventory or event mutation")
++	var restored:Dictionary=s.load_snapshot(JSON.parse_string(JSON.stringify(baseline,"",true,true)))
++	ck(not restored.is_empty() and Directory.page(s,1,"residents","",{},"first")==first and Outlook.build(s,1)==plan,"Exact old save projections after ordinary restore")
++	print("ASTRA_PEOPLE_OUTLOOK_QA checks=",checks," failures=",failures)
++	quit(1 if failures else 0)
+--- a/world_generation/planet_preview.gd
++++ b/world_generation/planet_preview.gd
+@@ -4,6 +4,8 @@
+ const Industry=preload("res://game/scripts/city_industry_catalog.gd")
+ const SelectedCitizenProfile=preload("res://game/scripts/city_selected_citizen_profile.gd")
+ const StaffingReport=preload("res://game/scripts/city_staffing_report.gd")
++const ResidentDirectory=preload("res://game/scripts/city_resident_directory.gd")
++const ResidentPlanning=preload("res://game/scripts/city_resident_planning.gd")
+ const DemographicCohorts=preload("res://game/scripts/city_demographic_cohorts.gd")
+ const HaulPanel=preload("res://game/scripts/city_haul_panel.gd")
+ const BlueprintPanel=preload("res://game/scripts/city_blueprint_panel.gd")
+@@ -2285,6 +2287,7 @@
+ 	if workshop==null or not workshop.ready or workshop.survival==null:return {"ok":false,"pending":true}
+ 	var day:int=workshop.survival.last_day
+ 	if not workshop.synchronized(day):return {"ok":false,"pending":true}
++	if filter in ResidentDirectory.MODES:return ResidentDirectory.page(workshop,day,filter,query,cursor,direction)
+ 	var page:Dictionary=workshop.survival.life_history_page(day,filter,query,cursor,direction,workshop.careers,workshop.safety)
+ 	return {"ok":false,"pending":false} if page.is_empty() else page
+ 
+@@ -2380,6 +2383,7 @@
+ 		if not state.demographics.is_empty():
+ 			var cohorts:=DemographicCohorts.build(day,workshop.survival,int(state.demographics.population))
+ 			if not cohorts.is_empty():state.demographics["cohorts"]=cohorts
++		state["resident_outlook"]=ResidentPlanning.lines(ResidentPlanning.build(workshop,day))
+ 		state["immigration"]=workshop.survival.immigration_offer(day)
+ 	return state
+ 

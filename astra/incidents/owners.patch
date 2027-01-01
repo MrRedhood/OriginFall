@@ -1,0 +1,26 @@
+--- a/world_generation/game/scripts/building_construction.gd
++++ b/world_generation/game/scripts/building_construction.gd
+@@ -1876,6 +1876,23 @@
+ 	return true
+ # Single exact owner rule for wear and the read-only condition estimate.
+ # This includes existing siting caution, not dynamic storm damage.
++# Internal only. Incident authority settles a bounded validated daily batch.
++func can_take_incident_damage(id:String,day:int)->bool:
++	if pending_work() or day!=current_day() or not _records.has(id):return false
++	var power=_power_provider()
++	if power!=null and power.locked_endpoint(id):return false
++	var b:Dictionary=_records[id]
++	return b.status=="complete" and int(b.condition)>0 and not Portable.active(b)
++
++func apply_incident_wear(id:String,day:int,loss:int)->bool:
++	if not can_take_incident_damage(id,day) or loss<=0 or loss>MAX_CONDITION:return false
++	var b:Dictionary=_records[id]
++	if b.status!="complete" or int(b.condition)<loss:return false
++	b.condition=int(b.condition)-loss
++	if int(b.condition)<MIN_OPERATIONAL_CONDITION:b.blocker="Incident damage requires repair"
++	_path_layout_revision+=1
++	return true
++
+ func _daily_condition_wear(r:Dictionary)->int:
+ 	var wear:=int(_record_definition(r).wear_per_day) if Plots.is_plot(str(r.definition_id)) else int(_defs[r.definition_id].wear_per_day)
+ 	if bool(r.site_conditional):wear+=maxi(1,wear/2)

@@ -1,0 +1,392 @@
+--- /dev/null
++++ b/world_generation/game/scripts/city_supply_orders.gd
+@@ -0,0 +1,165 @@
++extends RefCounted
++## Pull-only procurement and capacity review. Never advances an owner.
++## The only mutating call forwards one freshly revalidated existing command.
++const Trade=preload("res://game/scripts/city_player_material_trade.gd")
++const Store=preload("res://game/scripts/local_basket_storage.gd")
++const Market=preload("res://game/scripts/city_starter_market.gd")
++const MAX_SITES:=512
++const MAX_PROJECTS:=128
++const MAX_LINES:=16
++# Authored relative lifting effort per abstract unit, never kilograms or litres.
++const LOAD:={"oak_log":5,"cobble":3,"river_gravel":2,"common_reed_fiber":1,"alluvial_clay":2,"oak_branch":2,"willow_twig":1,"river_pebble":1,"common_reed_culm":1,"wild_apple":1,"common_reed_thatch":2,"green_firewood":3,"dry_firewood":2,"fired_brick":3,"roof_tile":3,"cut_limestone_block":5,"lime_mortar":2,"rainwater":2,"hazelnut":1}
++
++static func _ready_city(s,day:int)->bool:
++	return s!=null and s.ready and s.synchronized(day) and s.survival!=null and s.careers!=null and s.haul!=null and not s.extinct() and s.production.clock==day*24 and not s.production.trade_inflight()
++
++static func _plus(target:Dictionary,need:Dictionary)->void:
++	for id in need:target[id]=int(target.get(id,0))+int(need[id])
++
++static func _crew(s,shifts:Dictionary,station:String)->Array:
++	var names:Array=[]
++	for person in shifts:
++		var shift:Dictionary=shifts[person]
++		if shift.station!=station:continue
++		var record:Dictionary=s.survival.career_identity(person)
++		if record.is_empty():continue
++		names.append({"id":person,"name":record.display_name,"role":shift.role})
++	names.sort_custom(func(a,b):return a.id<b.id)
++	return names
++
++static func project(s,day:int,id:String)->Dictionary:
++	if not _ready_city(s,day):return {}
++	var site:Dictionary=s.construction.get_instance(id)
++	if site.is_empty():return {}
++	var forecast:Dictionary=s.construction.material_queue_forecast(id,day)
++	var crew:=_crew(s,s.careers.view().actual_shifts,id)
++	var active:Array=[]
++	for key in s.production.active_jobs():
++		var job:Dictionary=s.production.job(key)
++		if job.station_instance==id:
++			active.append({"id":key,"recipe":job.recipe_id,"requested":job.workers,"priority":s.construction.work_priority(key),"workers":_crew(s,s.careers.view().actual_shifts,key)})
++	var status:Dictionary=s.construction.progress(id)
++	return {"id":id,"day":day,"stage":status.stage_name,"labor_done":status.labor_done,"labor_total":status.labor_total,"operational":s.construction.is_operational(id),"priority":s.construction.work_priority(id),"requested":int(site.crew),"worked_today":crew,"forecast":forecast,"jobs":active}
++
++static func demand(s,day:int)->Dictionary:
++	if not _ready_city(s,day) or s.construction.instance_count()>MAX_SITES:return {}
++	var food:Dictionary=s.survival.ration_reserve_view()
++	var winter:Dictionary=s.survival.winter_reserve_view(day)
++	var retail:Dictionary=s.snack_market.reserve_view(s.survival) if s.snack_market!=null else {}
++	var protected_food:=maxi(int(food.population),int(retail.get("target",0)))
++	var requirements:Dictionary={}
++	var projects:Array=[]
++	var markets:Array=[]
++	for site in s.construction.list_instances():
++		if Market.has(site.definition_id) and s.starter_distribution!=null:
++			var market:Dictionary=s.starter_distribution.view(site.id)
++			market["site"]=site.id
++			markets.append(market)
++		if site.status not in ["planned","building","repairing"] or int(site.crew)==0:continue
++		if projects.size()>=MAX_PROJECTS:return {}
++		var bill:Dictionary=s.construction._material_forecast_bill(site)
++		if bill.is_empty():continue
++		# Held stages have already left available stock.
++		var held:bool=not str(site.receipt).is_empty()
++		if not held:_plus(requirements,bill.requirements)
++		projects.append({"id":site.id,"priority":s.construction.work_priority(site.id),"stage":bill.name,"need":bill.requirements.duplicate(),"held":held})
++	projects.sort_custom(func(a,b):return a.priority>b.priority if a.priority!=b.priority else a.id<b.id)
++	var inputs:Dictionary={}
++	var retention:Dictionary={}
++	if s.quotas!=null:
++		for policy in s.quotas.view():
++			if not policy.enabled:continue
++			if policy.has("retain_input"):
++				retention[policy.retain_input]=maxi(int(retention.get(policy.retain_input,0)),int(policy.retain_units))
++			if int(policy.owned)+int(policy.incoming)<int(policy.target):
++				_plus(inputs,s.production.recipe(policy.recipe).inputs)
++	var floor_by_id:=requirements.duplicate()
++	_plus(floor_by_id,inputs)
++	_plus(floor_by_id,retention)
++	if not winter.is_empty():_plus(floor_by_id,{"dry_firewood":int(winter.required)})
++	var apple:int=s.production.available("wild_apple")
++	_plus(floor_by_id,{"wild_apple":maxi(0,protected_food-(int(food.food)-apple))})
++	var shortage:Dictionary={}
++	for item in floor_by_id:
++		var delta:=int(floor_by_id[item])-int(s.production.available(item))
++		if delta>0:shortage[item]=delta
++	var routes:Array=s.haul.view(day).replenishment
++	for route in routes:
++		route["uncovered"]=maxi(0,int(route.target)-int(route.destination_available)-int(route.incoming))
++		route["dispatchable"]=maxi(0,int(route.source_available)-int(route.retain)) if not route.filter_blocked else 0
++	return {"day":day,"population":food.population,"ration_target":protected_food,"food_short":maxi(0,protected_food-int(food.food)),"water_short":maxi(0,int(food.population)-int(food.water)),"winter":winter,"projects":projects,"construction":requirements,"production":inputs,"retention":retention,"floor":floor_by_id,"shortage":shortage,"routes":routes,"markets":markets,"retail_used":s.snack_market.view().stock_used_today if s.snack_market!=null else {}}
++
++# One order = one explicit target and daily interval. No synthetic buyers,
++# reservations or stock from projected replenishment. Unknown weights block.
++static func review(s,site:String,lat:float,lon:float,day:int,orders:Array)->Dictionary:
++	if orders.is_empty() or orders.size()>MAX_LINES:return {}
++	var needs:=demand(s,day)
++	if needs.is_empty():return {}
++	var trade:Dictionary=s.material_trade_view(site,lat,lon,day)
++	if not trade.get("ok",false):return {}
++	var offers:Dictionary={}
++	for offer in trade.rows:offers[offer.id]=offer
++	var seen:Dictionary={}
++	var lines:Array=[]
++	for order in orders:
++		if not order is Dictionary or order.size()!=5 or not order.get("id") is String or not offers.has(order.id) or seen.has(order.id):return {}
++		if not Trade.whole(order.get("target"),0,1000000000) or not Trade.whole(order.get("first"),0,40000000) or not Trade.whole(order.get("every"),1,365) or not Trade.whole(order.get("limit"),1,Trade.MAX_UNITS):return {}
++		seen[order.id]=true
++		var id:String=order.id
++		var offer:Dictionary=offers[id]
++		var target:=maxi(int(order.target),int(needs.floor.get(id,0)))
++		var due:bool=day>=order.first and (day-int(order.first))%int(order.every)==0
++		var delta:=target-int(offer.owned)
++		var kind:="buy" if delta>0 else "sale"
++		var qty:=mini(absi(delta),int(order.limit))
++		var reason:="Target met"
++		var command:Dictionary={}
++		if not due:reason="Not scheduled today"
++		elif kind=="sale" and id=="dry_firewood" and needs.winter.is_empty():reason="Await winter forecast"
++		elif qty>0:
++			reason="No finite quote available"
++			for units in range(qty,0,-1):
++				var q:Dictionary=s.material_trade_quote(site,kind,id,units,lat,lon,day)
++				if not q.ok:continue
++				command={"api":1,"action":"confirm_material_trade","instance_id":site,"kind":kind,"resource":id,"units":units,"amount":q.amount,"serial":q.serial,"day":day}
++				if q.has("arrival"):command["arrival"]=q.arrival
++				if kind=="sale":command["keep"]=target
++				reason="Review and confirm one line"
++				break
++		lines.append({"id":id,"target":target,"owned":offer.owned,"merchant":offer.merchant,"due":due,"command":command,"reason":reason})
++	return {"lines":lines,"day":day,"standing":trade.standing,"next_serial":trade.serial,"scope":"Alternatives from one settled snapshot. Refresh after any transaction."}
++
++static func confirm(s,site:String,lat:float,lon:float,day:int,orders:Array,command:Dictionary)->Dictionary:
++	var report:=review(s,site,lat,lon,day,orders)
++	for line in report.get("lines",[]):
++		if not command.is_empty() and line.command==command:
++			return s.command_material_trade(line.command,lat,lon,day)
++	return {"ok":false,"reason":"Refresh the current order, schedule and reserves."}
++
++# Local store forecast. Existing storage owns every lot and inbound claim,
++# including the slot protected for cargo returning to its original depot.
++static func storage(s,site:String,lat:float,lon:float,day:int,id:String,n:Variant)->Dictionary:
++	if not _ready_city(s,day) or not LOAD.has(id) or not Trade.whole(n,1,1000000000):return {}
++	var owner=s.construction
++	var b:Dictionary=owner.get_instance(site)
++	if b.is_empty():return {}
++	var view:Dictionary=owner.local_cache_view(site,lat,lon,day)
++	if not view.get("ready",false):return {}
++	var occupied:=0
++	var reserved:=0
++	var transit:=0
++	for lot in view.lots:
++		if not LOAD.has(lot.resource):return {}
++		occupied+=int(lot.units)*int(LOAD[lot.resource])
++	for job in s.haul.view(day).jobs:
++		if not (job.status in ["queued","outbound","returning"]):continue
++		if job.destination!=site and not (job.source==site and job.status!="queued"):continue
++		if not LOAD.has(job.resource):return {}
++		transit+=int(job.units)
++		reserved+=int(job.units)*int(LOAD[job.resource])
++	if transit!=int(view.incoming):return {}
++	var limit:=int(view.capacity)*2
++	var room:=maxi(0,limit-occupied-reserved)
++	var units:=int(n)
++	var fit:bool=owner._basket_storage.haul_destination_available(s.production,site,b.definition_id,id,units,b)
++	return {"ready":fit and room>=units*int(LOAD[id]),"stock_eligible":fit,"load_limit":limit,"occupied":occupied,"reserved":reserved,"candidate":units*int(LOAD[id]),"basis":"Authored game load points per abstract stock unit","measured":false}
+--- /dev/null
++++ b/world_generation/game/tests/verify_astra_exchange.gd
+@@ -0,0 +1,73 @@
++extends "res://game/tests/verify_player_material_trade.gd"
++
++const Plan=preload("res://game/scripts/city_supply_orders.gd")
++
++func run()->void:
++	var w:=W.new()
++	var e:=E.new()
++	var s:=Session.new()
++	if not ck(w.configure_virtual(20261230,1500000,0,9) and e.initialize(w,Plants.new(w.world_seed),null,false) and s.configure(w) and s.ensure_gathering(e),"Normal seeded V2 city"):quit(1);return
++	s.set_site_async_generation(false)
++	var camp:=find_camp(w)
++	if not ck(not camp.is_empty() and s.found_camp(camp[0],camp[1]) and gather_other_stock(w,s,e) and collect_sources(w,s) and gather_mineral(w,s,"cobble",[43811962,87578895],70) and gather_mineral(w,s,"river_gravel",[43804466,87596256],70),"Finite gathered stock"):quit(1);return
++	var starter:=build_paid(w,s,"BLD-000031",camp,0)
++	if not ck(not starter.is_empty(),"Starter paid"):quit(1);return
++	var day:=0
++	for at in range(1,25):
++		day=at
++		if not ck(day_to(e,s,day),"Elapsed starter workday"):quit(1);return
++		if s.current_era()=="Neolithic" and s.construction.is_operational(starter.id):break
++	if not ck(s.current_era()=="Neolithic" and s.research.restore({"schema":1,"earned":10,"spent":0,"last_day":day,"purchased":{},"legacy":[]},day,s.camp.rank,s.research.starter),"QA acceleration of research points only"):quit(1);return
++	if not ck(s.command({"api":1,"action":"research_unlock","research_id":Trade.GATE},day).ok,"Purchase actual yard gate"):quit(1);return
++	var site:=build_paid(w,s,Trade.ID,camp,day)
++	if not ck(not site.is_empty(),"Actual paid yard placed"):quit(1);return
++	ck(not s.material_barter_quote(site.id,"oak_log",2,"cobble",site.lat,site.lon,day).ok,"No trade from unfinished site")
++	var forecast:=Plan.project(s,day,site.id)
++	var demand:=Plan.demand(s,day)
++	if not ck(not demand.is_empty() and forecast.forecast.ok and forecast.requested==8 and demand.construction.cobble==30 and not forecast.operational,"Unpaid stage competes for 30 cobble and requests exactly 8 workers"):quit(1);return
++	ck(demand.population==30 and demand.ration_target==30 and not demand.winter.is_empty() and demand.food_short==0 and demand.water_short==0,"Actual household and winter outlook")
++	var names:Dictionary={}
++	for at in range(day+1,day+20):
++		day=at
++		if not ck(day_to(e,s,day),"Elapsed named workday"):quit(1);return
++		var shifts:Dictionary=s.careers.view().actual_shifts
++		for id in shifts:
++			if shifts[id].role=="builder" and shifts[id].station==site.id:names[id]=true
++		if s.construction.is_operational(site.id):break
++	if not ck(not names.is_empty() and s.construction.is_operational(site.id),"Real named workers and completed site"):quit(1);return
++	var completed:=Plan.project(s,day,site.id)
++	ck(completed.operational and completed.labor_done==completed.labor_total and completed.worked_today.size()==names.size() and completed.worked_today.all(func(v):return names.has(v.id) and not v.name.is_empty()),"Observed named crew and commissioning work")
++	ck(Plan.demand(s,day).construction.is_empty() and Plan.demand(s,day+1).is_empty(),"Paid stock excluded and unsettled future rejected")
++	var opening:=checkpoint(w,s,e,camp)
++	ck(not opening.has("player_material_trade") and not s.money.active(),"No historical trade state needed")
++	var logs:int=s.production.available("oak_log")
++	var cobble:int=s.production.available("cobble")
++	var q:Dictionary=s.material_barter_quote(site.id,"oak_log",2,"cobble",site.lat,site.lon,day)
++	if not ck(q.ok and q.take_units==3,"Current merchant reprices 2 logs to 3 cobble"):quit(1);return
++	var command:={"api":1,"action":"confirm_material_barter","instance_id":q.instance_id,"give_resource":q.give_resource,"give_units":q.give_units,"take_resource":q.take_resource,"take_units":q.take_units,"value":q.value,"serial":q.serial,"day":q.day}
++	if not ck(s.command_material_barter(command,site.lat,site.lon,day).ok and s.production.available("oak_log")==logs-2 and s.production.available("cobble")==cobble+3,"Authoritative barter without duplicate stock"):quit(1);return
++	ck(not s.command_material_barter(command,site.lat,site.lon,day).ok,"Stale confirmation blocked")
++	if not ck(s.command({"api":1,"action":"research_unlock","research_id":"currency_cloth"},day).ok,"Activate actual cloth research"):quit(1);return
++	var view:Dictionary=s.material_trade_view(site.id,site.lat,site.lon,day)
++	ck(view.ok and view.rows.filter(func(r):return r.id=="cobble")[0].merchant==37 and view.rows.filter(func(r):return r.id=="oak_log")[0].merchant==22,"Same merchant after currency transition")
++	var sell:={"id":"oak_log","target":logs-3,"limit":24,"first":day,"every":2}
++	var buy:={"id":"cobble","target":cobble+12,"limit":8,"first":day,"every":2}
++	var wait_line:={"id":"river_gravel","target":0,"limit":1,"first":day+1,"every":2}
++	var orders:=[sell,buy,wait_line]
++	var plan:=Plan.review(s,site.id,site.lat,site.lon,day,orders)
++	if not ck(not plan.is_empty() and plan.lines[0].command.units==1 and plan.lines[0].command.keep==logs-3 and plan.lines[1].command.is_empty() and not plan.lines[2].due,"Reserve, zero balance and recurring schedule enforced"):quit(1);return
++	ck(Plan.review(s,site.id,site.lat,site.lon,day,[sell,sell]).is_empty(),"Duplicate order resource refused")
++	var sale:Dictionary=plan.lines[0].command
++	var altered:=sale.duplicate()
++	altered.keep=0
++	ck(not Plan.confirm(s,site.id,site.lat,site.lon,day,orders,altered).ok,"Forged reserve cannot pass planner")
++	if not ck(Plan.confirm(s,site.id,site.lat,site.lon,day,orders,sale).ok and s.money.public_balance==3,"Only actual sale earns OriginCoin"):quit(1);return
++	ck(not Plan.confirm(s,site.id,site.lat,site.lon,day,orders,sale).ok,"Duplicate sale cannot exceed reserve")
++	var refreshed:=Plan.review(s,site.id,site.lat,site.lon,day,orders)
++	ck(refreshed.lines[0].command.is_empty() and refreshed.lines[1].command.units==1 and refreshed.lines[1].command.amount==2,"At most one affordable unit from finite merchant")
++	var both:=checkpoint(w,s,e,camp)
++	var loaded:=s.load_snapshot(both)
++	ck(not loaded.is_empty() and checkpoint(w,s,loaded.ecology,camp)==both and s.money.audit().valid and s.production.audit().valid,"Mixed barter and coin restore")
++	print("ASTRA_T01_EVIDENCE day=",day," named_builders=",names.size()," barter_rows=",both.player_material_trade.barter.size()," actual_sale=",s.money.public_balance)
++	print("ASTRA_EXCHANGE_QA checks=",checks," failures=",failures)
++	quit(1 if failures else 0)
+--- /dev/null
++++ b/world_generation/game/scripts/city_carrier_orders.gd
+@@ -0,0 +1,70 @@
++extends RefCounted
++## Optional human-powered route schedule. Reuse actual cargo, worker,
++## corridor, weather and delivery owners. Never spawn a vehicle.
++const Trade=preload("res://game/scripts/city_player_material_trade.gd")
++const Plan=preload("res://game/scripts/city_supply_orders.gd")
++const Assets=preload("res://game/scripts/city_haul_catalog.gd")
++
++static func carrier(s,id:String,day:int)->Dictionary:
++	if not Plan._ready_city(s,day) or not s.haul.vehicles.has(id):return {}
++	var v:Dictionary=s.haul.vehicles[id]
++	var spec:=Assets.vehicle(v.type)
++	if spec.is_empty():return {}
++	var last:=-1
++	var trips:=0
++	var total:=0
++	var loss:=0
++	var active:Dictionary={}
++	for row in s.haul.jobs.values():
++		if row.vehicle_id!=id:continue
++		if row.id==v.active_job:
++			active={"id":row.id,"status":row.status,"destination":row.destination,"resource":row.resource,"units":row.units,"workers":row.last_workers.duplicate(),"progress_m":row.progress_m,"distance_m":row.distance_m}
++		if row.status not in ["delivered","returned"]:continue
++		trips+=1
++		last=maxi(last,row.resolved_day)
++		var spoiled:=int(row.get("regional",{}).get("loss_units",0))
++		loss+=spoiled
++		if row.status=="delivered":total+=int(row.units)-spoiled
++	var eligible:bool=v.status=="ready" and v.active_job.is_empty() and day>last and s.construction.is_operational(v.location)
++	return {"carrier":id,"type":v.type,"status":v.status,"location":v.location,"capacity":spec.load,"crew":spec.crew,"last_arrival":last,"active":active,"trips":trips,"delivered":total,"lost":loss,"ready_for_schedule":eligible}
++
++static func quote(s,request:Dictionary,lat:float,lon:float,day:int)->Dictionary:
++	if request.size()!=7 or not Plan._ready_city(s,day):return {}
++	for field in ["source","destination","lot_id","vehicle_id"]:
++		if not request.get(field) is String:return {}
++	if not Trade.whole(request.get("first"),0,day) or not Trade.whole(request.get("interval"),1,365) or not Trade.whole(request.get("retain"),0,320):return {}
++	if (day-int(request.first))%int(request.interval)!=0:return {}
++	var v:=carrier(s,request.vehicle_id,day)
++	if not v.get("ready_for_schedule",false) or v.location!=request.source:return {}
++	var command:={"api":1,"action":"haul_request_quote","source":request.source,"destination":request.destination,"lot_id":request.lot_id,"vehicle_id":request.vehicle_id,"retain_units":int(request.retain)}
++	var q:Dictionary=s.haul_quote(command,lat,lon,day)
++	if not q.get("ok",false):return {}
++	# A stationary receiving depot may report its own storage budget. Only
++	# the source receives a player command, via the original owner below.
++	var depot:Dictionary=s.construction.get_instance(request.destination)
++	var load:=Plan.storage(s,request.destination,depot.lat,depot.lon,day,q.resource,q.units)
++	if not load.get("ready",false):return {}
++	command.action="haul_request"
++	command["serial"]=q.next_serial
++	return {"day":day,"command":command,"resource":q.resource,"units":q.units,"crew":q.workers,"minimum_arrival_day":day+int(q.required_shifts),"expected_loss":q.get("estimated_loss",0),"acceptance":load,"regional":q.has("regional")}
++
++static func confirm(s,request:Dictionary,preview:Dictionary,lat:float,lon:float,day:int)->Dictionary:
++	var current:=quote(s,request,lat,lon,day)
++	if current.is_empty() or current!=preview:return {"ok":false,"reason":"Refresh schedule, lot and carrier."}
++	return s.command_haul(current.command,lat,lon,day)
++
++static func terminal(s,site:String,lat:float,lon:float,day:int)->Dictionary:
++	if not Plan._ready_city(s,day) or s.construction.get_instance(site).get("definition_id")!=Assets.TERMINAL:return {}
++	var market:Dictionary=s.material_trade_view(site,lat,lon,day)
++	if not market.get("ok",false):return {}
++	var arrivals:Array=[]
++	for row in s.haul.regional_report(day):
++		if row.destination!=site or row.status!="delivered" or not row.dispatched:continue
++		var job:Dictionary=s.haul.jobs[row.id]
++		var crew:Array=[]
++		for id in job.last_workers:
++			var person:Dictionary=s.survival.resident_profile(id)
++			if not person.is_empty():crew.append({"id":id,"name":person.display_name})
++		arrivals.append({"job":row.id,"vehicle":job.vehicle_id,"workers":crew,"source":row.source,"delivered_units":row.units,"lost":row.lost,"resource":row.resource,"dispatch":job.dispatch_day,"arrival":job.resolved_day,"eligible_sale":s.player_trade._arrival_valid(row.id,site,day,"sale",row.resource,row.units)})
++	if arrivals.is_empty():return {}
++	return {"day":day,"arrivals":arrivals,"standing":market.standing,"sale_days":market.sales_days,"merchant_balance":market.merchant_balance}
+--- a/world_generation/game/tests/verify_caravan_terminal_trade.gd
++++ b/world_generation/game/tests/verify_caravan_terminal_trade.gd
+@@ -2,6 +2,8 @@
+ ## Authentic historical start, real finite gathered materials, ordinary
+ ## paid depots/carrier and regional delivery. One finite merchant ledger.
+ const Trade=preload("res://game/scripts/city_player_material_trade.gd")
++const Schedules=preload("res://game/scripts/city_carrier_orders.gd")
++const Orders=preload("res://game/scripts/city_supply_orders.gd")
+ const Desk=preload("res://game/ui/material_trade_panel.gd")
+ const CompactPanel=preload("res://game/scripts/construction_panel.gd")
+ const CompactGeometry=preload("res://game/scripts/physical_screen_geometry.gd")
+@@ -120,10 +122,27 @@
+ 	var raw:Dictionary={"api":1,"action":"haul_request_quote","source":source_id,"destination":target_id,"lot_id":lot.receipt,"vehicle_id":carrier}
+ 	var q:Dictionary=session.haul_quote(raw,source_site.lat,source_site.lon,_day())
+ 	if not _require(q.ok and q.has("regional") and q.regional.fee_amount==0,"Actual regional cargo quote; no currency toll"):quit(1);return
+-	raw.action="haul_request";raw.serial=1
+-	var dispatched:Dictionary=session.command_haul(raw,source_site.lat,source_site.lon,_day())
++	var request:={"source":source_id,"destination":target_id,"lot_id":lot.receipt,"vehicle_id":carrier,"first":_day(),"interval":2,"retain":0}
++	var planned:=Schedules.quote(session,request,source_site.lat,source_site.lon,_day())
++	if not _require(not planned.is_empty() and planned.regional and planned.units==24 and planned.crew==2 and planned.acceptance.candidate==24 and not planned.acceptance.measured,"Quote real two-person paid carrier and authored load points"):quit(1);return
++	var altered:=request.duplicate()
++	altered.retain=1
++	check(Schedules.quote(session,altered,source_site.lat,source_site.lon,_day()).is_empty(),"Whole-lot dispatch protects retained stock")
++	altered=request.duplicate()
++	altered.first-=1
++	check(Schedules.quote(session,altered,source_site.lat,source_site.lon,_day()).is_empty(),"No out-of-cycle dispatch")
++	var tamper:=planned.duplicate(true)
++	tamper.command.serial=13
++	check(not Schedules.confirm(session,request,tamper,source_site.lat,source_site.lon,_day()).ok,"Reject changed command before lock")
++	var dispatched:Dictionary=Schedules.confirm(session,request,planned,source_site.lat,source_site.lon,_day())
+ 	if not _require(dispatched.ok,"Actual cargo dispatch"):quit(1);return
+ 	var job:String=dispatched.job.id
++	check(not Schedules.confirm(session,request,planned,source_site.lat,source_site.lon,_day()).ok,"Carrier and lot cannot be assigned twice")
++	var at_receiver:=Orders.storage(session,target_id,target_site.lat,target_site.lon,_day(),CARGO,1)
++	check(at_receiver.reserved==24 and at_receiver.occupied==0,"Incoming load counts once while source lot is locked")
++	check(Orders.storage(session,target_id,target_site.lat,target_site.lon,_day(),"missing",1).is_empty(),"Reject unknown load weights")
++	check(not Orders.storage(session,target_id,target_site.lat,target_site.lon,_day(),CARGO,25).ready,"Lot-size cap applies independently")
++	check(Schedules.terminal(session,target_id,target_site.lat,target_site.lon,_day()).is_empty(),"No fictitious partner during transit")
+ 	for i in range(12):
+ 		if session.haul.jobs[job].status=="delivered":break
+ 		check(not session.material_trade_view(target_id,target_site.lat,target_site.lon,_day()).ok,"No exchange through queued/in-transit cargo")
+@@ -131,6 +150,12 @@
+ 	if not _require(session.haul.jobs[job].status=="delivered","Real named regional delivery completed"):quit(1);return
+ 	var finished:Dictionary=session.haul.jobs[job];var day:int=_day()
+ 	if not _require(finished.regional.loss_units==0 and session.production.reservation(finished.delivery_receipt).requirements=={CARGO:24} and session.production.reservation(finished.delivery_receipt).status=="reserved","Exact regional delivered lot currently held"):quit(1);return
++	var arrival:=Schedules.terminal(session,target_id,target_site.lat,target_site.lon,day)
++	var custodian:=Schedules.carrier(session,carrier,day)
++	check(arrival.arrivals.size()==1 and arrival.arrivals[0].workers.size()==2 and not arrival.arrivals[0].eligible_sale,"Actual arriving crew and locked terminal inventory")
++	check(custodian.delivered==24 and custodian.lost==0 and custodian.location==target_id and not custodian.ready_for_schedule,"Finite carrier moved, turnaround enforced")
++	var docked:=Orders.storage(session,target_id,target_site.lat,target_site.lon,day,CARGO,1)
++	check(docked.occupied==24 and docked.reserved==0,"Delivered cargo replaces incoming claim exactly")
+ 	var tv:Dictionary=session.material_trade_view(target_id,target_site.lat,target_site.lon,day)
+ 	check(tv.ok and tv.player_balance==0 and tv.merchant_balance==12000 and not session.material_trade_quote(target_id,"sale",CARGO,24,target_site.lat,target_site.lon,day).ok,"Actual delivery enables merchant view; held cargo not sellable until retrieved")
+ 	check(tv.arrival_summary.count==1 and tv.arrival_summary.units==24 and tv.arrival_summary.held==24 and tv.arrival_summary.released==0 and tv.arrival_summary.sold==0 and tv.arrival_summary.lost==0 and tv.arrival_summary.lots[0].custody=="held","Actual delivered but held lot has exact read-only custody evidence")
+@@ -139,6 +164,7 @@
+ 	if not _require(retrieved.ok and session.production.available(CARGO)==owned+24 and session.production.reservation(finished.delivery_receipt).status=="released","Retrieve exact whole real delivered lot"):quit(1);return
+ 	var released_status:Dictionary=session.material_trade_view(target_id,target_site.lat,target_site.lon,day).arrival_summary
+ 	check(released_status.held==0 and released_status.released==24 and released_status.sold==0 and released_status.lots[0].custody=="released","Actual retrieved lot releases custody, no new stock")
++	check(Schedules.terminal(session,target_id,target_site.lat,target_site.lon,day).arrivals[0].eligible_sale,"Released lot admits exactly matched terminal trade")
+ 	q=session.material_trade_quote(target_id,"sale",CARGO,24,target_site.lat,target_site.lon,day)
+ 	if not _require(q.ok and q.arrival==job and q.amount==48,"Exact whole cargo sale quote bound to actual delivered job"):quit(1);return
+ 	check(not session.material_trade_quote(target_id,"sale",CARGO,23,target_site.lat,target_site.lon,day).ok and not session.material_trade_quote(target_id,"sale","cobble",24,target_site.lat,target_site.lon,day).ok,"Partial and unmatched cargo sales rejected")
+@@ -193,8 +219,12 @@
+ 	forged=readback.data.duplicate(true);forged.player_material_trade.schema=1
+ 	check(peer.load_snapshot(forged).is_empty(),"New arrival proof cannot masquerade as old schema")
+ 	check(equal_value(peer.snapshot(restored.ecology),restored_state),"Tamper rejects leave exact restored game unchanged")
++	var restored_market:=Schedules.terminal(peer,target_id,target_site.lat,target_site.lon,day)
++	check(not restored_market.arrivals[0].eligible_sale and restored_market.sale_days==1 and restored_market.merchant_balance==11968,"Replay preserves finite partner, sale evidence and spent arrival")
++	check(Schedules.carrier(peer,carrier,day)==custodian,"Custody and turnaround restored without separate registry")
+ 	if not verify_expanded_terminal(peer,restored,day):quit(1);return
+ 	if not _next():quit(1);return
+ 	check(not session.material_trade_view(target_id,target_site.lat,target_site.lon,_day()).ok and session.money.public_balance==32 and session.money.treasury==11968 and session.money.trade_receipts().size()==2,"Next day no new deliveries: closed terminal merchant desk, no passive wealth")
++	check(Schedules.carrier(session,carrier,day+1).ready_for_schedule and Schedules.terminal(session,target_id,target_site.lat,target_site.lon,day+1).is_empty(),"Next-day turnaround, no invented trade window")
+ 	print("CARAVAN_TERMINAL_TRADE_QA checks=",checks," failures=",failures," day=",day," job=",job," route_m=",finished.distance_m," sold_fiber=24 bought_cobble=8 player=32 merchant=11968 state_sha256=",JSON.stringify(full,"",true,true).sha256_text())
+ 	session.close_site_clearance();peer.close_site_clearance();quit(1 if failures else 0)
