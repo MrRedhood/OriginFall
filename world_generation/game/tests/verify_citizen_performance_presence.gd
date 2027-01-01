@@ -90,8 +90,14 @@ func test_mode(v1:bool)->bool:
 
 func run()->void:
 	def_data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"));catalog=Catalog.new()
-	if not await test_mode(false):quit(1);return
-	if "--v1" in OS.get_cmdline_user_args():
+	# Exact V1 export deliberately ships only V1 derivatives. A developer
+	# stage retains the original GLBs; the dual-art local diagnostic may
+	# request both modes explicitly. Never treat absent excluded legacy art
+	# as a compact runtime failure.
+	var compact:bool=ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1"
+	if not compact:
+		if not await test_mode(false):quit(1);return
+	if compact or "--v1" in OS.get_cmdline_user_args():
 		if not await test_mode(true):quit(1);return
 	print("CITIZEN_PERFORMANCE_PRESENCE_QA checks=",tested," failures=",failed)
 	quit(int(failed>0))

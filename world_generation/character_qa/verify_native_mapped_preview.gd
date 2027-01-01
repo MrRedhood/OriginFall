@@ -30,9 +30,10 @@ func run()->void:
 	var normal:Button=controller.menu.find_child("NativeSettlementButton",true,false)
 	var mapped:Button=controller.menu.find_child("MappedNativeSettlementButton",true,false)
 	ck(normal!=null and not normal.disabled and mapped!=null and not mapped.disabled,"normal and explicit mapped modes both available")
-	mapped.pressed.emit();await process_frame
+	mapped.pressed.emit()
+	var loaded:bool=await controller.await_world_instance()
 	var scene:Node=controller.world
-	ck(scene!=null and scene.name=="NativeMappedPreview" and scene.session.last_state.is_empty(),"separate mapped preview, no native world started automatically")
+	ck(loaded and not controller.is_loading_world() and scene.name=="NativeMappedPreview" and scene.session.last_state.is_empty(),"separate mapped preview, no native world started automatically")
 	if scene==null:quit(1);return
 	scene._new_founders.pressed.emit()
 	scene.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
@@ -115,9 +116,11 @@ func run()->void:
 	ck(FileAccess.file_exists(ProjectSettings.globalize_path(Binding.SAVE_ROOT).path_join(Binding.META_FILE)) and not FileAccess.file_exists(ProjectSettings.globalize_path("user://native_canonical").path_join(Binding.META_FILE)),"Save & leave writes only dedicated mapped checkpoint")
 	ck(controller.world==null and controller.menu.visible,"mapped scene safely releases owner")
 	controller.menu.show_play();await process_frame
-	controller.menu.find_child("NativeSettlementButton",true,false).pressed.emit();await process_frame
+	controller.menu.find_child("NativeSettlementButton",true,false).pressed.emit()
+	var planar_loaded:bool=await controller.await_world_instance()
 	var planar:Node=controller.world
-	ck(planar.start_world("20261227").ok and not planar.session.is_local_terrain(),"ordinary procedural native mode unchanged")
+	ck(planar_loaded and not controller.is_loading_world() and planar.start_world("20261227").ok and not planar.session.is_local_terrain(),"ordinary procedural native mode unchanged")
+	if not planar_loaded:controller.free();quit(1);return
 	ck(planar.session.chunk(0,0).terrain==1,"ordinary native origin Plains remains")
 	ck(not planar.session.load_local_checkpoint(path.path_join("native"),receipt.digest,receipt.allowed).ok,"ordinary active session cannot switch to mapped mode")
 	controller.free();await process_frame;await process_frame

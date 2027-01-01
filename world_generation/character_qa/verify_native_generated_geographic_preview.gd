@@ -22,7 +22,8 @@ func enter_seeded(controller:Node)->Node:
 	var button:Button=controller.menu.find_child("SeededNativeSettlementButton",true,false)
 	ck(button!=null and not button.disabled,"explicit seeded native mode available")
 	if button==null:return null
-	button.pressed.emit();await process_frame
+	button.pressed.emit()
+	if not await controller.await_world_instance() or controller.is_loading_world():return null
 	return controller.world
 func leave(scene:Node,controller:Node)->void:
 	scene._request_exit();scene._leave_dialog.confirmed.emit();await process_frame;await process_frame
@@ -185,6 +186,7 @@ func run()->void:
 	ck(resumed.ok and scene.session.last_state.day==1,"pending native day resumes exactly")
 	await leave(scene,controller)
 	scene=await enter_seeded(controller)
+	if scene==null:ck(false,"second real seeded menu launch returned no scene");controller.free();quit(1);return
 	scene._seed.text="-72931";scene._update_buttons()
 	started=Time.get_ticks_msec()
 	scene._new_founders.pressed.emit()

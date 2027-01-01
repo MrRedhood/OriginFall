@@ -19,8 +19,8 @@ func _run()->void:
 	ck(button!=null and not button.disabled and button.is_visible_in_tree(),"Native settlement launch visible and enabled")
 	if button==null or button.disabled:quit(1);return
 	button.pressed.emit()
-	await process_frame
-	ck(controller.world!=null and controller.world.name=="NativeCanonicalPreview" and not controller.menu.visible,"Real native scene launched from actual menu")
+	var loaded:bool=await controller.await_world_instance()
+	ck(loaded and controller.world.name=="NativeCanonicalPreview" and not controller.menu.visible and not controller.is_loading_world(),"Real native scene launched from actual menu")
 	if controller.world==null:quit(1);return
 	var scene:Node=controller.world
 	var started:Dictionary=scene.start_world("20261227")

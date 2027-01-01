@@ -116,9 +116,11 @@ func run()->void:
 	controller.menu.show_play();await process_frame
 	var button:Button=controller.menu.find_child("NativeSettlementButton",true,false)
 	ck(button!=null and not button.disabled,"native actual menu entry")
-	button.pressed.emit();await process_frame
+	button.pressed.emit()
+	var native_loaded:bool=await controller.await_world_instance()
 	var native:Node=controller.world
-	ck(native.graphics_preferences.profile=="low","committed menu graphics profile forwarded to native scene")
+	ck(native_loaded and not controller.is_loading_world() and native.graphics_preferences.profile=="low","committed menu graphics profile forwarded to native scene")
+	if not native_loaded:controller.free();quit(1);return
 	ck(native.start_world("20261227").ok,"fresh native world after menu")
 	await process_frame
 	ck(native.decorative_cover.view_snapshot().profile=="low","actual native cover uses low profile")

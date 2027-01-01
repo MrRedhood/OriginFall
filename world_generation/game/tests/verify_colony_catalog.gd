@@ -98,7 +98,8 @@ func run()->void:
 		if index>=0:
 			view._select(index)
 			check(view.info.text.contains("%.0f m"%water_owner.manual_reach(id)) and view.info.text.contains("Manual raw-water reach") and view.info.text.contains("planned only") and view.info.text.contains("Not potable water"),"Actual owner-defined manual reach and honest build card "+str(id))
-	check(water_owner.manual_reach("BLD-000654")==0.0 and water_owner.manual_reach("BLD-000661")==0.0,"Unsupported water infrastructure cannot inherit raw-water manual radius")
+	var receiver=preload("res://game/scripts/city_manual_raw_receivers.gd")
+	check(receiver.has("BLD-000654") and receiver.capacity("BLD-000654")==64 and receiver.gate("BLD-000654")=="family_1_water" and water_owner.manual_reach("BLD-000654")==160.0 and not receiver.has("BLD-000661") and water_owner.manual_reach("BLD-000661")==0.0,"Exact paid finite raw-water receiver now admitted; unsupported treatment infrastructure cannot inherit its manual radius")
 	view._filter("All");view.search.text="hospital";view._populate()
 	check(view.selection.id=="PBL-000039" and "200 m" in view.info.text,"Dedicated general hospital")
 	view.preview.pressed.emit();await frames()
@@ -299,8 +300,10 @@ func check_camp_placement()->void:
 		controller.queue_free()
 		return
 	var picker=scene.camp_picker
-	check(picker!=null and await _wait_for(func():return not picker.confirm.disabled,60000),"Opening site ready")
-	if picker==null or picker.confirm.disabled:
+	# A real player tap cannot reach the terrain or HUD while the actual
+	# startup loading curtain owns input, even if a site already validates.
+	check(picker!=null and await _wait_for(func():return not picker.confirm.disabled and not controller.is_loading_world(),150000),"Opening site genuinely interactive after startup curtain")
+	if picker==null or picker.confirm.disabled or controller.is_loading_world():
 		controller.queue_free()
 		return
 	var session=scene.workshop
@@ -315,8 +318,10 @@ func check_camp_placement()->void:
 		check(Rect2(Vector2.ZERO,scene.ui_root.size).grow(1).encloses(picker.get_global_rect()),"Camp bar fits "+str(screen))
 		check(picker.confirm.size.y*Geometry.screen_from_local(picker).y.length()>=47.5,"Camp touch size")
 	await _click_at(Geometry.point(scene.hud_layout._map_button,scene.hud_layout._map_button.size*.5))
-	check(scene.map_open and not picker.visible,"Atlas available before settling")
+	check(await _wait_for(func():return scene.map_open and not picker.visible),"Atlas available before settling via actual physical button")
+	if not scene.map_open:controller.queue_free();return
 	scene._toggle_map()
+	check(await _wait_for(func():return not scene.map_open and picker.visible),"Actual atlas closes and camp picker returns")
 	await frames()
 	var wet:Array=[]
 	for i in 256:
