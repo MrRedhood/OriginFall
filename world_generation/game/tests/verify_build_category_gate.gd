@@ -37,7 +37,7 @@ func run()->void:
 		if s.research.locked_playable_building_family(id)!=family:return false
 		research_opened.append(family);return true)
 	view.open();await frames()
-	ck(view.entries.size()==47,"Exact fresh 47 available plans")
+	ck(view.entries.size()==51,"Exact fresh 51 available plans")
 	var starter:=ids(view)
 	var before:=JSON.stringify([s.construction.snapshot(),s.production.snapshot(),s.research.snapshot()],"",true,true)
 	for group in Menu.GROUPS:
@@ -46,7 +46,7 @@ func run()->void:
 		ck(view.matches.all(func(d):return d.id in starter),"Default category excludes locked and references "+group)
 	ck(Census.ID not in starter and Timber.TIMBER_ID not in starter,"Census/timber hidden initially")
 	await click(view.all_plans)
-	ck(view.entries.filter(func(d):return d.playability==Playability.PLAYABLE).size()==1106 and view.entries.filter(func(d):return d.playability==Playability.REFERENCE).size()==1267,"Exact developer 1106 playable +1267 reference definitions")
+	ck(view.entries.filter(func(d):return d.playability==Playability.PLAYABLE).size()==1387 and view.entries.filter(func(d):return d.playability==Playability.REFERENCE).size()==988,"Exact developer 1387 playable +988 reference definitions")
 	for id in ["PBL-000076","PBL-000086","PBL-000090"]:
 		var rows:Array=view.entries.filter(func(d):return d.id==id)
 		ck(rows.size()==1 and rows[0].playability==Playability.PLAYABLE and Art.category(rows[0])=="Stores" and id not in starter and view.locked.has(id),"New exact finite custody plan is research-gated in Stores "+id)
@@ -146,7 +146,9 @@ func run()->void:
 	var v2:=Menu.new();v2.configure(p2,d2);d2.catalog=v2
 	ck(v2.set_v1_mode(true),"Actual compact art roster")
 	v2.open();await frames()
-	ck(v2.entries.size()==47,"Same 47 compact starter plans")
+	var compact_starter:=ids(v2)
+	compact_starter.sort();starter.sort()
+	ck(v2.entries.size()==51 and compact_starter==starter,"Same exact 51 compact starter plans")
 	await click(v2.all_plans)
 	await click(v2.tabs[Menu.GROUPS.find("All")])
 	await search(v2,Census.VISUAL)
@@ -166,5 +168,5 @@ func run()->void:
 	ck(ids(v2)==[Timber.TIMBER_ID] and v2.preview.disabled and v2.selection.playability==Playability.REFERENCE,"Compact timber reference cannot become operational")
 	await click(v2.all_plans)
 	ck(v2.matches.is_empty(),"Compact default water category hides timber reference")
-	print("BUILD_CATEGORY_GATE_QA checks=",checks," failures=",failures," starter=",starter.size()," developer=2373")
+	print("BUILD_CATEGORY_GATE_QA checks=",checks," failures=",failures," starter=",starter.size()," developer=2375")
 	p2.queue_free();compact.close_site_clearance();await frames();quit(int(failures>0))

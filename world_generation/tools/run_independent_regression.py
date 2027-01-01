@@ -127,7 +127,8 @@ CORE = {
     'game/tests/verify_boar_hunting.gd': ('BOAR_HUNT_QA ', 180),
     'game/tests/verify_city_calendar_research.gd': ('CITY_CALENDAR_RESEARCH_QA ', 360),
     'game/tests/verify_research_tier_live.gd': ('RESEARCH_TIER_LIVE_QA checks=614 failures=0', 420),
-    'game/tests/verify_research_clock_ui.gd': ('RESEARCH_CLOCK_UI_QA checks=387 failures=0', 420),
+    # Standard opening reserves replace 178 individual gathering receipts; all 89 nonreceipt checks remain.
+    'game/tests/verify_research_clock_ui.gd': ('RESEARCH_CLOCK_UI_QA checks=209 failures=0', 420),
     'game/tests/verify_research_action_identity.gd': ('RESEARCH_ACTION_IDENTITY_QA checks=27 failures=0', 420),
     'game/tests/verify_city_citizen_careers.gd': ('CITY_CAREERS_QA ', 360),
     'game/tests/verify_city_citizen_education.gd': ('CITY_CITIZEN_EDUCATION_QA ', 360),

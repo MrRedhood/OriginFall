@@ -208,6 +208,10 @@ func run()->void:
 	ck(scene.geo_last_result.ok and scene.session.world_key!=neg_key and scene.session.last_state.hash==negative_saved.hash and scene.geographic_binding.metadata==negative_meta,"negative source exact native and geography replay")
 	ck(FileAccess.get_file_as_string(manifest_path)==original,"negative checkpoint does not overwrite positive immutable identity")
 	ck(not FileAccess.file_exists(ProjectSettings.globalize_path(Fixed.SAVE_ROOT).path_join(Fixed.META_FILE)),"fixed source untouched")
+	await leave(scene,controller)
+	ck(is_instance_valid(controller.audio_director) and controller.audio_director.audio_snapshot().music_playing,"Actual return-to-menu soundtrack active before app teardown")
+	ck(await controller.audio_director.drain_shutdown(),"Actual native menu teardown drains detached audio-server decoder before controller disposal")
+	ck(controller.audio_director.shutdown_drained() and not controller.audio_director.audio_snapshot().music_loaded and controller.audio_director.audio_snapshot().simultaneous==0,"No retained playable audio stream at native controller teardown")
 	controller.free();await process_frame;await process_frame
 	print("NATIVE_SEEDED_GEOGRAPHIC checks=",checks," failures=",failures," positive_digest=",positive_digest," negative_digest=",negative_meta.source_digest," host_ms=", [probe_ms,positive_ms,restore_ms,negative_ms,negative_restore_ms]," positive_anchor=", [positive_meta.latitude_prad,positive_meta.longitude_prad]," negative_anchor=", [negative_meta.latitude_prad,negative_meta.longitude_prad])
 	quit(1 if failures else 0)

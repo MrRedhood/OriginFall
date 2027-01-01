@@ -27,7 +27,12 @@ func run()->void:
 			check(profile.resource_id==rid and profile.name==catalog.resource_name(rid) and profile.gameplay_connection.kind=="stock","Exact distinct real stock profile "+aid)
 			check(catalog.resource(rid).category==category and profile.get("visual_alias_resources",[]).is_empty(),"No generic or cross-category stock alias "+aid)
 			var recipes:Array=catalog.recipes_for_output(rid)
-			check(recipes.size()==1 and profile.staged_recipe_links==[recipes[0].id] and profile.recipes.size()==1,"Exact named recipe link "+aid)
+			if aid=="WEA-000109":
+				var producers:Dictionary={}
+				for recipe in recipes:producers[str(recipe.id)]=str(recipe.workstation)
+				check(rid=="apparel_scraped_fur_winter_cloak" and recipes.size()==2 and producers=={"prepare_apparel_scraped_fur_winter_cloak":"BLD-000095","early_craft_rabbit_pelt_cloak":"BLD-000096"} and profile.staged_recipe_links==["prepare_apparel_scraped_fur_winter_cloak"] and profile.recipes==profiles.recipe_lines(rid) and profile.recipes.size()==2,"Exact historical staged cloak and two live producers "+aid)
+			else:
+				check(recipes.size()==1 and profile.staged_recipe_links==[recipes[0].id] and profile.recipes.size()==1,"Exact named recipe link "+aid)
 			if category=="Textile products":check(profile.use.contains("No equipping") and profile.use.contains("protective"),"Explicit stock-only garment effect boundary "+aid)
 			var item:Texture2D=visuals.resource_icon(rid);var appearance:Texture2D=visuals.asset_icon(aid)
 			check(item is AtlasTexture and appearance is AtlasTexture and item.get_size()==Vector2(128,128) and appearance.get_size()==Vector2(128,128),"Actual imported 128px authored cell "+aid)

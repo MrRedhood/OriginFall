@@ -32,7 +32,7 @@ func live_canopy(id:String,file:String,old_count:int,far_count:int,near_count:in
 	if original==null or generated==null:actual.free();return
 	var scene:=Preview.new()
 	var policy=scene.flora_lod
-	ck(policy.mobile_far.size()==4 and policy.mesh_name(id,"R2")==id+"_R2_mobile_v1","exact compact overlay admission")
+	ck(policy.mobile_far.size()==10 and policy.mesh_name(id,"R2")==id+"_R2_mobile_v1","exact compact overlay admission")
 	var index:=MeshIndex.extract(packed,scene._is_pack_mesh_name)
 	ck(index.ok and index.meshes.has(id+"_R2_mobile_v1") and not index.meshes.has(id+"_R2"),"actual pack importer index chooses versioned mesh only")
 	if not index.ok or not index.meshes.has(id+"_R2_mobile_v1"):actual.free();scene.free();return
@@ -120,11 +120,17 @@ func _run()->void:
 					ck(actual<=baseline*.75,"audited R2 reduction "+id)
 		model.free()
 		await process_frame
-	ck(n==313 and policy.mobile_far.size()==4 and cheap==104 and compact_total<r1_total,"actual 313 low-poly natural supports, 104 lower compatible variants")
+	ck(n==313 and policy.mobile_far.size()==10 and cheap==110 and compact_total<r1_total,"actual 313 low-poly natural supports, 110 lower compatible variants")
 	await live_canopy("PLT-000055","Botanical_Herbs_Flora_006.glb",6,199,280)
 	await live_canopy("PLT-000195","Forest_Coastal_Ornamental_Flora_019.glb",184,181,244)
 	await live_canopy("PLT-000196","Forest_Coastal_Ornamental_Flora_019.glb",200,167,224)
 	await live_canopy("PLT-000199","Forest_Coastal_Ornamental_Flora_019.glb",184,176,236)
+	await live_canopy("PLT-000147","Fiber_Woodland_Flora_015.glb",6,113,152)
+	await live_canopy("PLT-000149","Fiber_Woodland_Flora_015.glb",6,146,196)
+	await live_canopy("PLT-000001","Wild_Fruits_Flora_001.glb",6,149,200)
+	await live_canopy("PLT-000026","Wild_Fruits_Flora_003.glb",6,137,184)
+	await live_canopy("PLT-000028","Wild_Fruits_Flora_003.glb",6,131,176)
+	await live_canopy("PLT-000029","Wild_Fruits_Flora_003.glb",6,137,184)
 	var presenter:=Presenter.new();root.add_child(presenter)
 	presenter.set_detail_limit(6)
 	var animal_count:=0;var animated_count:=0;var static_count:=0;var fauna_before:=0;var fauna_after:=0

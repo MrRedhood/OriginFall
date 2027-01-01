@@ -22,6 +22,7 @@ func _run()->void:
 	ck(DirAccess.copy_absolute(ProjectSettings.globalize_path(LEGACY_FIXTURE),ProjectSettings.globalize_path(path))==OK,"Exact old file in actual save location")
 	ck(menu.storage.list_worlds().worlds.any(func(row):return row.seed==SEED and not row.metadata_valid),"Old exact save found without a sidecar")
 	_load_saved(menu,SEED)
+	ck(await menu.await_world_instance(),"Actual asynchronously selected save scene instantiated")
 	if menu.world==null:quit(1);return
 	_assert_unmaterialized(menu,"old_flora")
 	ck(await wait_restore_ready(menu,false),"Actual old generated world restores through menu")
@@ -45,6 +46,7 @@ func _run()->void:
 	# metadata; the menu must not restore previous silently.
 	var f=FileAccess.open(path,FileAccess.WRITE);f.store_string("corrupt-current");f.close()
 	_load_saved(menu,SEED)
+	ck(await menu.await_world_instance(),"Actual asynchronously selected save scene instantiated")
 	if menu.world==null:quit(1);return
 	_assert_unmaterialized(menu,"legacy_recovery")
 	ck(await wait_restore_ready(menu,true),"Actual menu prepares legacy recovery world")

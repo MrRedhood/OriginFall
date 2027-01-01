@@ -24,10 +24,11 @@ func same(a:Dictionary,b:Dictionary)->bool:
 	return JSON.stringify(a,"",true,true)==JSON.stringify(b,"",true,true)
 func run()->void:
 	var old=Catalog.new(OLD);var previous=Catalog.new(PREVIOUS);var latest_ancestor=Catalog.new(EXACT_461);var prior464=Catalog.new(EXACT_464);var prior476=Catalog.new(EXACT_476);var prior484=Catalog.new(EXACT_484);var current=Catalog.new()
-	check(old.valid and previous.valid and latest_ancestor.valid and prior464.valid and prior476.valid and prior484.valid and current.valid,"Both actual catalogs validate")
+	var prior952=Catalog.new("res://tests/fixtures/production_catalog_952.json")
+	check(old.valid and previous.valid and latest_ancestor.valid and prior464.valid and prior476.valid and prior484.valid and prior952.valid and current.valid,"Both actual catalogs validate")
 	if not old.valid or not current.valid:quit(1);return
-	check(old.list_recipes().size()==364 and previous.list_recipes().size()==457 and latest_ancestor.list_recipes().size()==461 and prior464.list_recipes().size()==464 and prior476.list_recipes().size()==476 and prior484.list_recipes().size()==484 and current.list_recipes().size()==952,"Exact baseline and expansion")
-	check(current.accepts_save_digest(old.digest) and current.accepts_save_digest(previous.digest) and current.accepts_save_digest(latest_ancestor.digest) and current.accepts_save_digest(prior464.digest) and current.accepts_save_digest(prior476.digest) and current.accepts_save_digest(prior484.digest) and current.compatibility_errors.is_empty(),"Exact additive historical semantics: "+str(current.compatibility_errors))
+	check(old.list_recipes().size()==364 and previous.list_recipes().size()==457 and latest_ancestor.list_recipes().size()==461 and prior464.list_recipes().size()==464 and prior476.list_recipes().size()==476 and prior484.list_recipes().size()==484 and prior952.list_recipes().size()==952 and prior952.resource_ids().size()==2652 and prior952.digest=="17513d27c4ba396ff8134fef4262f8b120b357ae5118d64db037bee487259496" and current.list_recipes().size()==1072 and current.resource_ids().size()==2729,"Exact baseline and expansion")
+	check(current.accepts_save_digest(old.digest) and current.accepts_save_digest(previous.digest) and current.accepts_save_digest(latest_ancestor.digest) and current.accepts_save_digest(prior464.digest) and current.accepts_save_digest(prior476.digest) and current.accepts_save_digest(prior484.digest) and current.accepts_save_digest(prior952.digest) and current.compatibility_errors.is_empty(),"Exact additive historical semantics: "+str(current.compatibility_errors))
 	var e=Production.new(old)
 	check(e.credit_external("oak_log",50,"source:oak") and e.credit_external("spring_water",10,"source:water"),"Old stock")
 	check(e.reserve_inputs({"oak_log":3},"build:consumed") and e.consume_reservation("build:consumed"),"Old consumption")

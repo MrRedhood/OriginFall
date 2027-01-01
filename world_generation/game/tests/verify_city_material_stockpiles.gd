@@ -45,8 +45,9 @@ func retrieve(owner,id:String,lot:String,point:Array)->Dictionary:
 func run()->void:
 	var audit:=Special.late_summary()
 	ck(Special.LATE_IDS.size()==16 and audit.audited==18 and audit.blocked==2 and Special.IDS.size()==23,"actual exact source data")
-	for id in ["BLD-001735","BLD-001697","PBL-000034"]:
+	for id in ["BLD-001697","PBL-000034"]:
 		ck(not Special.has(id) and not Storage.supports(id),"unsupported stock/coldchain/power not faked "+id)
+	ck(not Special.has("BLD-001735") and Storage.supports("BLD-001735") and Storage.capacity_for("BLD-001735")==120 and Storage.lot_limit_for("BLD-001735")==24 and AuxStores.aux_resources("BLD-001735")==["coastal_beach_pebble"] and not AuxStores.aux_allows("BLD-001735","coastal_driftwood") and not AuxStores.aux_allows("BLD-001735","cobble"),"Exact separately admitted coastal beach-pebble custody; no stock alias")
 	# BLD-000028 retains its historical exterior definition. V2 admits
 	# only already-prepared preserved food custody, not a cold chain or
 	# a production station; the specialized-storage catalog is unchanged.
