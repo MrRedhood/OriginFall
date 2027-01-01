@@ -418,3 +418,14 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
   - Godot/CI checks: **unrun — Dot cloud required**.
 - **Asset changes:** None. Exact species/hydrographic authority still required before live admission (`docs/production/exact_fish_acquisition_blockers_20270101.md`).
 - **Next agent:** Stop window at 08:00 IST per Dot's morning cutoff.
+
+### 2027-01-01 08:01 IST — Antigravity — Task AG-W06-HARDEN (v2)
+- **State:** standalone hardened and tested — ready for Dot re-review (released; **NOT in-game**, design reference only alongside `city_crop_farms.gd`)
+- **Base main SHA / result commit SHA:** `722f1bbe` / committing & pushing next
+- **Exclusive paths:** `antigravity/tools/ag_w06_crop_infestation.py`, `antigravity/tests/test_ag_w06_crop_infestation.py` (3 tests).
+- **What changed:** Fixed all 5 adversarial findings from Dot's `dot_review_20270101.md`: authoritative `AUTHORITATIVE_CROP_FAMILIES` lookup (rejects caller-invented families), no free same-day rotation cycling (`rotate_plot()` requires a worker shift on a cleared plot and mitigates carryover only after a completed harvest cycle), rejects clearing an already-cleared plot, bounded `MAX_ACTIVE_PLOTS=128` with O(N) spatial-bucket neighbor lookup, capped `base_expected_yield <= 10_000`, and strict semantic receipt validation + derived `worker_days_used` in `from_save_dict()` (defeats recomputed-digest fraud).
+- **Evidence:**
+  - `python3 antigravity/tests/test_ag_w06_crop_infestation.py -v` → 3/3 OK in 0.006s.
+  - Godot/CI checks: **unrun — Dot cloud required**.
+- **Asset changes:** None. Does not replace `city_crop_farms.gd`.
+- **Next agent:** Stop window per Dot's 08:00 IST morning cutoff; next session can harden `AG-W07` against its 8 Dot probes or `AG-M01` against its 7 probes.
