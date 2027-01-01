@@ -345,3 +345,15 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 - **Asset changes:** None (standalone natural-world module proposal).
 - **Integration:** Dot reviews and adapts into the live fishing/shoreline owner with exact species IDs (`rainbow_trout_meat`, `common_carp_meat`, etc.) and additive save state.
 - **Next agent:** **AG-W06** (crop infestation/rotation interaction module) or **AG-W07** (perennial orchard lifecycle module).
+
+### 2027-01-01 07:46 IST — Antigravity — Task AG-W06
+- **State:** standalone implemented and tested — ready for Dot review/integration (released; **NOT in-game**)
+- **Base main SHA / result commit SHA:** `462b7eb2` / committing & pushing next
+- **Exclusive paths:** `antigravity/tools/ag_w06_crop_infestation.py`, `antigravity/tests/test_ag_w06_crop_infestation.py` (3 tests), `antigravity/modules/AG-W06/README.md`.
+- **What changed:** Delivered a standalone deterministic crop infestation & rotation interaction module (does NOT replace Dot's existing farm/early-harvest owner). Models monoculture pressure, order-independent adjacent same-family contagion, crop-rotation mitigation (60% carryover reduction), season/humidity/temperature scaling, early-salvage harvest (`growth_pct >= 60%`) vs `clear_and_replant_prep`, authoritative `known_workers`, one shift per `(worker_id, day)`, finite numeric checks, and full semantic + invariant + SHA-256 `digest` save/restore. Zero live runtime or asset edits.
+- **Evidence:**
+  - `python3 antigravity/tests/test_ag_w06_crop_infestation.py -v` → 3/3 OK in 0.006s.
+  - Godot/CI checks: **unrun — Dot cloud required**.
+- **Asset changes:** None (standalone natural-world module proposal).
+- **Integration:** Dot reviews and hooks as an additive disease/rotation layer alongside the existing farm/early-harvest owner.
+- **Next agent:** **AG-W07** (perennial orchard lifecycle module) or **AG-M01** (data-only mod/biome/era pack schema & validator).
