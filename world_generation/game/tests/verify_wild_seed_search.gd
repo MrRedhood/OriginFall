@@ -138,6 +138,12 @@ func run()->void:
 				for detail in ["near","far"]:
 					var shot:={"id":"search_"+extra,"species_id":extra,"low_poly":true,"visual_detail":detail,"life_stage":"adult"}
 					ck(presenter.show_entity(shot,Vector3.ZERO,0.0,"walk"),"Reduced domestic "+extra+" "+detail+" "+presenter.get_last_error())
+					if number in [24,25,27,50]:
+						var state:Dictionary=presenter.get_entity_visual_state(shot.id)
+						if detail=="far":
+							ck(state.get("mesh_name")==extra+"_R2" and state.get("batched",false) and state.get("far_tier")=="R2","Exact managed R2 static far role "+extra)
+						else:
+							ck(state.get("mesh_name")==extra+"_R1" and state.get("near",false) and state.get("low_poly",false),"Preserved managed R1 animated role "+extra)
 					presenter.remove_entity(shot.id)
 			# Existing dedicated juvenile assets of search-only managed species
 			# must remain renderable in the compact mobile stage after birth.

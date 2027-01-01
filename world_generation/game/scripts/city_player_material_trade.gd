@@ -22,6 +22,7 @@ const TRIANGLES:={"R0":464,"R1":368,"R2":152}
 const REACH_M:=120.0
 const MAX_UNITS:=24
 const MAX_ROWS:=4096
+const MAX_BARTERS:=4096
 const MAX_MERCHANT_UNITS:=4096
 # The original five offer balances/prices are immutable save ancestry.
 # New types enter external custody only through an actual player sale.
@@ -64,6 +65,8 @@ var _survival_ref:WeakRef
 var _used_arrival_sales:Dictionary={}
 var _stock_partner:Dictionary=initial_partner_stock()
 var _rows:Array[Dictionary]=[]
+# Separate serial namespace: pre-currency exchanges never create coin rows.
+var _barter_rows:Array[Dictionary]=[]
 # Derived from successful receipts only. All exchange locations share one partner.
 var _activity:Dictionary={}
 var _sales_days:=0
@@ -147,18 +150,70 @@ func _arrival(instance:String,day:int,kind:String,resource:String="",units:int=0
 		if _arrival_valid(id,instance,day,kind,resource,units):return id
 	return ""
 
-func _site(instance:String,lat:float,lon:float,day:int,techs:Array)->Dictionary:
+func _physical_site(instance:String,lat:float,lon:float,day:int,techs:Array)->Dictionary:
 	if _world==null or _construction==null or _stock==null or _money==null or not _construction.tile_placement_enabled() or _construction.current_day()!=day or _construction.pending_work() or _stock.is_tick_pending() or int(_stock.clock)!=day*24:return {"ok":false,"reason":"Wait for the completed local city day."}
 	var site:Dictionary=_construction.get_instance(instance)
 	if site.is_empty() or not matches(_construction.definition(str(site.definition_id))):return {"ok":false,"reason":"Select the building-materials supply yard, Early Trade Warehouse or Footpath Transfer Terminal."}
 	if not is_finite(lat) or not is_finite(lon) or not _world.valid_location(lat,lon) or _world.distance_m(lat,lon,float(site.lat),float(site.lon))>REACH_M:return {"ok":false,"reason":"Move within 120 m of the selected trade site."}
 	if not _construction.is_operational(instance) or "research."+gate(str(site.definition_id)) not in techs:return {"ok":false,"reason":"Complete and maintain the selected researched trade site."}
+	return {"ok":true,"reason":"Actual local paid trade site","instance_id":instance}
+
+func _site(instance:String,lat:float,lon:float,day:int,techs:Array)->Dictionary:
+	var site_check:=_physical_site(instance,lat,lon,day,techs)
+	if not site_check.ok:return site_check
+	var site:Dictionary=_construction.get_instance(instance)
 	if "research.currency_cloth" not in techs or not _money.active() or not _money.synchronized(day) or not _money.has_method("trade_can_transfer") or not _money.has_method("trade_commit") or not _money.has_method("trade_receipts"):return {"ok":false,"reason":"Research OriginCoin before trading. No taxes or automatic money."}
 	if site.definition_id==TERMINAL and _arrival(instance,day,"buy").is_empty():return {"ok":false,"reason":"Terminal exchange requires an actual delivered regional caravan today."}
 	return {"ok":true,"reason":"Actual local paid trade site","instance_id":instance}
 
+# The locally built materials supply yard can exchange physical goods
+# before cloth currency is researched. Other sites retain their existing
+# currency and arrival gates; barter is not a new foreign caravan.
+func _barter_site(instance:String,lat:float,lon:float,day:int,techs:Array)->Dictionary:
+	var site_check:=_physical_site(instance,lat,lon,day,techs)
+	if not site_check.ok:return site_check
+	if _construction.get_instance(instance).get("definition_id")!=ID:return {"ok":false,"reason":"Before currency, use the completed researched building-materials supply yard."}
+	if "research.currency_cloth" in techs or _money.active() or not _money.synchronized(day):return {"ok":false,"reason":"Barter ends when OriginCoin is researched; use ordinary paid trade."}
+	return site_check
+
+static func barter_receipt(kind:String,serial:int,site:String)->String:
+	return "trade:barter-%s:%08d:%s"%[kind,serial,site]
+
+func barter_quote(instance:String,give:String,give_units:Variant,take:String,lat:float,lon:float,day:int,techs:Array)->Dictionary:
+	var site_check:=_barter_site(instance,lat,lon,day,techs)
+	if not site_check.ok:return site_check
+	if give==take or not INITIAL.has(give) or not INITIAL.has(take) or not whole(give_units,1,MAX_UNITS):return {"ok":false,"reason":"Choose two distinct ordinary goods and 1–24 owned whole units. Later researched imports require currency."}
+	var q:=int(give_units)
+	var value:=price("sale",give)*q
+	var cost:=price("buy",take)
+	if cost<=0 or value%cost!=0 or value/cost>MAX_UNITS:return {"ok":false,"reason":"Give an exact whole lot with value divisible by %d. Receipt must contain 1–24 whole incoming units; no leftover money."%cost}
+	var receive:=int(value/cost)
+	if receive<1:return {"ok":false,"reason":"Offer value is too small for one incoming unit."}
+	if give in FOOD_GOODS:
+		var food:=_food_reserve(day)
+		if food.is_empty() or q>int(food.surplus):return {"ok":false,"reason":"Food barter protected: retain the next daily ration for all living residents."}
+	var serial:=_barter_rows.size()+1
+	if serial>MAX_BARTERS:return {"ok":false,"reason":"Barter history is full; all previous transactions remain recorded."}
+	if int(_stock_partner[give])>MAX_MERCHANT_UNITS-q or int(_stock_partner[take])<receive:return {"ok":false,"reason":"The finite merchant stock or receiving capacity is unavailable."}
+	if not _stock.can_barter_material(give,q,take,receive,serial,day,instance):return {"ok":false,"reason":"Insufficient owned unreserved stock, incoming capacity, or two receipt slots."}
+	return {"ok":true,"reason":"Review this exact exchange of goods; no OriginCoin.","instance_id":instance,"give_resource":give,"give_units":q,"take_resource":take,"take_units":receive,"value":value,"serial":serial,"day":day}
+
+func commit_barter(raw:Dictionary,lat:float,lon:float,day:int,techs:Array)->Dictionary:
+	if raw.size()!=10 or raw.get("api")!=1 or raw.get("action")!="confirm_material_barter" or not raw.get("instance_id") is String or not raw.get("give_resource") is String or not raw.get("take_resource") is String or not whole(raw.get("give_units"),1,MAX_UNITS) or not whole(raw.get("take_units"),1,MAX_UNITS) or not whole(raw.get("value"),1,MAX_UNITS*MAX_UNIT_PRICE) or not whole(raw.get("serial"),1,MAX_BARTERS) or not whole(raw.get("day"),day,day):return {"ok":false,"reason":"Invalid confirmed barter."}
+	var q:=barter_quote(raw.instance_id,raw.give_resource,raw.give_units,raw.take_resource,lat,lon,day,techs)
+	if not q.ok:return q
+	if int(raw.serial)!=int(q.serial) or int(raw.value)!=int(q.value) or int(raw.take_units)!=int(q.take_units):return {"ok":false,"reason":"Barter quote changed. Review a new exact exchange."}
+	if not _stock.commit_barter_material(q.give_resource,q.give_units,q.take_resource,q.take_units,q.serial,q.day,q.instance_id):return {"ok":false,"reason":"The actual stock ledger changed before barter."}
+	_stock_partner[q.give_resource]+=int(q.give_units)
+	_stock_partner[q.take_resource]-=int(q.take_units)
+	var row:Dictionary={"serial":q.serial,"day":q.day,"instance_id":q.instance_id,"give_resource":q.give_resource,"give_units":q.give_units,"take_resource":q.take_resource,"take_units":q.take_units,"value":q.value}
+	_barter_rows.append(row)
+	return {"ok":true,"reason":"Bartered %d %s for %d %s, no OriginCoin."%[q.give_units,str(_stock.resource(q.give_resource).get("name",q.give_resource)),q.take_units,str(_stock.resource(q.take_resource).get("name",q.take_resource))],"barter":row.duplicate(true)}
+
 func view(instance:String,lat:float,lon:float,day:int,techs:Array,era:String="")->Dictionary:
 	var check:=_site(instance,lat,lon,day,techs)
+	var barter_mode:bool=_money!=null and not _money.active() and not "research.currency_cloth" in techs and _construction.get_instance(instance).get("definition_id")==ID
+	var barter_check:=_barter_site(instance,lat,lon,day,techs) if barter_mode else {"ok":false,"reason":"Barter unavailable."}
 	var rows:Array[Dictionary]=[]
 	var terminal:bool=_construction.get_instance(instance).get("definition_id")==TERMINAL
 	var delivery_quantities:Dictionary={}
@@ -173,7 +228,7 @@ func view(instance:String,lat:float,lon:float,day:int,techs:Array,era:String="")
 		rows[-1]["activity"]=_activity.get(res,{}).duplicate()
 		if external_import(res):rows[-1]["finite_external_import"]=import_detail(res)
 		if terminal:rows[-1]["arrival_sale_units"]=delivery_quantities.get(res,[])
-	if check.ok:
+	if check.ok or barter_check.ok:
 		var food:=_food_reserve(day)
 		for row in rows:
 			if row.food:row["food_reserve"]=food
@@ -182,7 +237,7 @@ func view(instance:String,lat:float,lon:float,day:int,techs:Array,era:String="")
 			for row in rows:
 				if row.id=="dry_firewood":row["winter_reserve"]=winter;break
 	var level:=standing(_sales_days)
-	return {"standing":level,"sales_days":_sales_days,"next_level_days":LEVEL_DAYS[level] if level<5 else 0,"ok":bool(check.ok),"reason":str(check.reason),"instance_id":instance,"day":day,"serial":_rows.size()+1,"player_balance":int(_money.public_balance) if _money!=null else 0,"merchant_balance":int(_money.treasury) if _money!=null and _money.active() else 0,"rows":rows,"limit":MAX_UNITS,"history_full":_rows.size()>=MAX_ROWS,"scope":"One shared finite abstract merchant partner; no restock or new credits. 12 expanded goods enter stock only via player sales; six separately era/research-gated finite external import lots never passively restock."+(" Retrieve warehouse-held lots into available stock before sale." if _construction.get_instance(instance).get("definition_id")==WAREHOUSE else "")+(" Exchange only on a real regional delivery day. Retrieve one matching whole delivered lot for each sale. No foreign caravan arrival is simulated." if terminal else "")}
+	return {"barter_mode":barter_mode,"barter_ok":barter_check.ok,"barter_reason":barter_check.reason,"barter_serial":_barter_rows.size()+1,"barter_history_full":_barter_rows.size()>=MAX_BARTERS,"barter_count":_barter_rows.size(),"standing":level,"sales_days":_sales_days,"next_level_days":LEVEL_DAYS[level] if level<5 else 0,"ok":bool(check.ok),"reason":str(check.reason),"instance_id":instance,"day":day,"serial":_rows.size()+1,"player_balance":int(_money.public_balance) if _money!=null else 0,"merchant_balance":int(_money.treasury) if _money!=null and _money.active() else 0,"rows":rows,"limit":MAX_UNITS,"history_full":_rows.size()>=MAX_ROWS,"scope":"One shared finite abstract merchant partner; no restock or new credits. 12 expanded goods enter stock only via player sales; six separately era/research-gated finite external import lots never passively restock."+(" Retrieve warehouse-held lots into available stock before sale." if _construction.get_instance(instance).get("definition_id")==WAREHOUSE else "")+(" Exchange only on a real regional delivery day. Retrieve one matching whole delivered lot for each sale. No foreign caravan arrival is simulated." if terminal else "")}
 
 func quote(instance:String,kind:String,resource:String,units:Variant,lat:float,lon:float,day:int,techs:Array,era:String="")->Dictionary:
 	var v:=_site(instance,lat,lon,day,techs)
@@ -242,14 +297,18 @@ func commit(raw:Dictionary,lat:float,lon:float,day:int,techs:Array,era:String=""
 	_record(row)
 	return {"ok":true,"reason":"%s %d %s · %d OriginCoin"%["Sold" if q.kind=="sale" else "Purchased",q.units,str(_stock.resource(q.resource).get("name",q.resource)),q.amount],"trade":row.duplicate(true)}
 
-func snapshot()->Dictionary:return {} if _rows.is_empty() else {"schema":5 if _rows.any(func(row):return ELECTRICAL_IMPORTS.has(row.resource)) else 4 if _rows.any(func(row):return IMPORTS.has(row.resource)) else 3 if _rows.any(func(row):return row.resource in NEW_GOODS) else 2 if _rows.any(func(row):return row.has("arrival")) else 1,"rows":_rows.duplicate(true)}
+func snapshot()->Dictionary:
+	if not _barter_rows.is_empty():return {"schema":6,"rows":_rows.duplicate(true),"barter":_barter_rows.duplicate(true)}
+	return {} if _rows.is_empty() else {"schema":5 if _rows.any(func(row):return ELECTRICAL_IMPORTS.has(row.resource)) else 4 if _rows.any(func(row):return IMPORTS.has(row.resource)) else 3 if _rows.any(func(row):return row.resource in NEW_GOODS) else 2 if _rows.any(func(row):return row.has("arrival")) else 1,"rows":_rows.duplicate(true)}
 func expected_external_ids()->Array:
 	var out:Array=[]
+	for row in _barter_rows:out.append(barter_receipt("take",int(row.serial),str(row.instance_id)))
 	for row in _rows:
 		if row.kind=="buy":out.append(receipt("buy",int(row.serial),str(row.instance_id),str(row.get("arrival",""))))
 	return out
 func expected_reservation_ids()->Array:
 	var out:Array=[]
+	for row in _barter_rows:out.append(barter_receipt("give",int(row.serial),str(row.instance_id)))
 	for row in _rows:
 		if row.kind=="sale":out.append(receipt("sale",int(row.serial),str(row.instance_id),str(row.get("arrival",""))))
 	return out
@@ -282,13 +341,40 @@ func _completion_hours(production:Dictionary)->Array:
 	out.sort()
 	return out
 
+func _restore_barter(rows:Variant,day:int,production:Dictionary,partner:Dictionary,proofs:Dictionary)->Dictionary:
+	if not rows is Array or rows.is_empty() or rows.size()>MAX_BARTERS or _money==null or _money._legacy_currency:return {}
+	var checked:Array[Dictionary]=[]
+	var last_day:=-1
+	for i in rows.size():
+		var r:Variant=rows[i];var serial:int=i+1
+		if not r is Dictionary or r.size()!=8 or not whole(r.get("serial"),serial,serial) or not whole(r.get("day"),maxi(0,last_day),day) or not r.get("instance_id") is String or not r.get("give_resource") is String or not r.get("take_resource") is String or not INITIAL.has(r.give_resource) or not INITIAL.has(r.take_resource) or r.give_resource==r.take_resource or not whole(r.get("give_units"),1,MAX_UNITS) or not whole(r.get("take_units"),1,MAX_UNITS) or not whole(r.get("value"),1,MAX_UNITS*MAX_UNIT_PRICE):return {}
+		var when:=int(r.day);var give:=int(r.give_units);var take:=int(r.take_units);var value:=int(r.value)
+		if _money.active() and int(_money.unlock_day)<when:return {}
+		if value!=price("sale",str(r.give_resource))*give or value!=price("buy",str(r.take_resource))*take or _construction.get_instance(r.instance_id).get("definition_id")!=ID or not _paid_site(r.instance_id,when,production,proofs):return {}
+		var receipt_give:Variant=production.reservations.get(barter_receipt("give",serial,r.instance_id),null)
+		var receipt_take:Variant=production.external.get(barter_receipt("take",serial,r.instance_id),null)
+		if not receipt_give is Dictionary or receipt_give.get("status")!="consumed" or not whole(receipt_give.get("hour"),when*24,when*24) or not receipt_give.get("requirements") is Dictionary or receipt_give.requirements.size()!=1 or not whole(receipt_give.requirements.get(str(r.give_resource)),give,give):return {}
+		if not receipt_take is Dictionary or receipt_take.get("resource")!=r.take_resource or not whole(receipt_take.get("quantity"),take,take) or not whole(receipt_take.get("hour"),when*24,when*24):return {}
+		if int(partner[r.give_resource])+give>MAX_MERCHANT_UNITS or int(partner[r.take_resource])<take:return {}
+		partner[r.give_resource]+=give;partner[r.take_resource]-=take
+		checked.append({"serial":serial,"day":when,"instance_id":str(r.instance_id),"give_resource":str(r.give_resource),"give_units":give,"take_resource":str(r.take_resource),"take_units":take,"value":value})
+		last_day=when
+	return {"rows":checked,"last_day":last_day}
+
 func restore(raw:Variant,day:int,production:Dictionary)->bool:
 	var money_rows:Dictionary=_money.trade_receipts() if _money!=null and _money.has_method("trade_receipts") else {}
 	if raw==null or raw=={}:
 		if not money_rows.is_empty():return false
-		_rows=[];_rebuild_activity();_used_arrival_sales.clear();_stock_partner=initial_partner_stock();return true
-	if not raw is Dictionary or raw.size()!=2 or not whole(raw.get("schema"),1,5) or not raw.get("rows") is Array or raw.rows.is_empty() or raw.rows.size()>MAX_ROWS or money_rows.size()!=raw.rows.size() or _money==null or not _money.active():return false
+		_rows=[];_barter_rows=[];_rebuild_activity();_used_arrival_sales.clear();_stock_partner=initial_partner_stock();return true
+	if not raw is Dictionary or not whole(raw.get("schema"),1,6) or not raw.get("rows") is Array or raw.rows.size()>MAX_ROWS or money_rows.size()!=raw.rows.size() or _money==null:return false
+	var has_barter:=int(raw.schema)==6
+	if raw.size()!=(3 if has_barter else 2) or (not has_barter and (raw.rows.is_empty() or raw.has("barter"))) or (not raw.rows.is_empty() and not _money.active()):return false
 	var rows:Array[Dictionary]=[];var partner:=initial_partner_stock();var proofs:Dictionary={};var last_day:=-1
+	var barter_rows:Array[Dictionary]=[]
+	if has_barter:
+		var prior:=_restore_barter(raw.get("barter"),day,production,partner,proofs)
+		if prior.is_empty():return false
+		barter_rows=prior.rows;last_day=int(prior.last_day)
 	var sale_days:=0;var prior_sale:=-1;var discounted:=false
 	var restored_sales:Dictionary={};var any_arrival:=false;var any_new:=false;var any_import:=false;var any_electrical:=false
 	var completion_hours:Array=_completion_hours(production) if int(raw.schema)>=4 else []
@@ -335,12 +421,17 @@ func restore(raw:Variant,day:int,production:Dictionary)->bool:
 		rows.append({"serial":serial,"kind":str(r.kind),"resource":str(r.resource),"units":quantity,"amount":amount,"day":when,"instance_id":str(r.instance_id)})
 		if terminal:rows[-1]["arrival"]=r.arrival
 		last_day=when
-	var expected_schema:=5 if any_electrical else 4 if any_import else 3 if any_new else 2 if any_arrival else 1
+	var expected_schema:=6 if has_barter else 5 if any_electrical else 4 if any_import else 3 if any_new else 2 if any_arrival else 1
 	if int(raw.schema)!=expected_schema:return false
-	_rows=rows;_rebuild_activity();_stock_partner=partner;_used_arrival_sales=restored_sales
+	_rows=rows;_barter_rows=barter_rows;_rebuild_activity();_stock_partner=partner;_used_arrival_sales=restored_sales
 	return true
 
 func validate_research(research)->bool:
+	if not _barter_rows.is_empty():
+		if research==null or not research.purchased.has(GATE):return false
+		for row in _barter_rows:
+			if int(research.purchased[GATE])>int(row.day):return false
+			if research.purchased.has("currency_cloth") and int(research.purchased["currency_cloth"])<int(row.day):return false
 	if _rows.is_empty():return true
 	if research==null or not research.purchased.has("currency_cloth") or int(research.purchased["currency_cloth"])>int(_rows[0].day):return false
 	var gates:Dictionary={}

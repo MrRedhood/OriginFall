@@ -33,6 +33,7 @@ func _start_world(seed: int, restore: bool) -> void:
 	requested.call("set_requested_world", seed, restore)
 	if requested.has_method("set_virtual_world_requested"):requested.call("set_virtual_world_requested")
 	if not restore and requested.has_method("set_requested_difficulty"):requested.call("set_requested_difficulty",menu.requested_difficulty())
+	if not restore and requested.has_method("set_requested_climate"):requested.call("set_requested_climate",menu.requested_climate())
 	if not restore and requested.has_method("request_camp_placement"):
 		requested.call("request_camp_placement")
 	# Forward the committed choice, not an unconfirmed in-progress Settings page.

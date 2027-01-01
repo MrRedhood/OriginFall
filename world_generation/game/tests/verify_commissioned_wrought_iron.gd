@@ -46,7 +46,7 @@ func actual_geometry()->bool:
 	return failures==0
 
 func collect_iron(w,s)->bool:
-	var seen:Dictionary={};var old:Dictionary={};var sources:Array=[];var acquired:=0
+	var seen:Dictionary={};var old:Dictionary={};var silica:Dictionary={};var sources:Array=[];var acquired:=0
 	for i in 5:
 		for z in range(120000,1400000,60000):
 			var midpoint:float=(float(i)+.5)*float(w.side_length_m)/5.0
@@ -58,6 +58,7 @@ func collect_iron(w,s)->bool:
 					seen[key]=true
 					var d:=Loose.geographic_source(w,ij[0],ij[1])
 					if d.is_empty():continue
+					if d.resource_id in ["chert","flint"]:silica[key]=d;continue
 					if d.resource_id!=Magnetite.RESOURCE:old[key]=d;continue
 					sources.append(d)
 					if not Seeds.accessible(w,d.lat,d.lon,0):continue
@@ -69,7 +70,7 @@ func collect_iron(w,s)->bool:
 					if r.ok:
 						ck(r.units==3 and r.resource_id==Magnetite.RESOURCE and s.loose.sites[d.id].remaining==d.capacity-3 and not s.gather_loose(d.id,d.lat,d.lon,0).ok,"Finite exact daily 3-unit source, no duplicate")
 						acquired+=int(r.units)
-	if not ck(seen.size()==3630 and old.size()==1772 and JSON.stringify(old,"",true,true).sha256_text()==PREVIOUS_SOURCE_SHA and sources.size()==6 and acquired==15,"All historical source definitions exactly retained, six candidate/five actual day-zero sites"):return false
+	if not ck(seen.size()==3630 and old.size()==1772 and JSON.stringify(old,"",true,true).sha256_text()==PREVIOUS_SOURCE_SHA and exact_silica_additions(silica) and sources.size()==6 and acquired==15,"All historical sources and exact additive silica retained; six candidate/five actual magnetite sites"):return false
 	var replay:=W.new();replay.configure_virtual(w.world_seed)
 	var legacy:=W.new();legacy.configure_virtual(w.world_seed,Coords.LEGACY_SIDE_M)
 	for d in sources:

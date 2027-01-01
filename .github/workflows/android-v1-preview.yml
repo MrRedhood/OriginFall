@@ -249,6 +249,7 @@ jobs:
           cp world_generation/game/tests/{city_stock_icon_compaction_fixture,city_test_historical_wallets}.gd "$stage/game/tests/"
           cp world_generation/game/tests/{verify_city_selected_citizen_profile,verify_city_storage_overview,verify_city_storage_yard,verify_city_storage_yard_session,verify_city_thermal_service,verify_city_thermal_clothing,verify_commissioned_wrought_iron,verify_player_material_trade,verify_warehouse_material_trade,verify_expanded_merchant_goods,verify_city_legacy_migrations,verify_city_regional_session,verify_caravan_terminal_trade,verify_expanded_merchant_terminal,verify_public_notice_board,verify_civic_information_offices,verify_preventive_wash_priority,verify_city_storage_local_haul,verify_auxiliary_storage,verify_city_storage_discoverability,verify_city_root_cellar,verify_starter_market,verify_starter_market_distribution,verify_city_portable_session,verify_city_orchard_processing,verify_city_orchard_textile_visual_links,verify_city_portable_shelters,verify_industrial_fields_rev15,verify_v2_fauna_revision7,verify_city_public_leisure,verify_city_specialty_meals,verify_city_specialty_public_session,verify_city_adobe_construction,verify_city_adobe_material_catalog,verify_city_household_orchard_catalog,verify_city_household_stock_visual_links,verify_city_prepared_meals,verify_city_prepared_meal_session,verify_perennial_orchards_rev14,verify_v2_fauna_revision6,verify_city_snack_market_session,verify_virtual_region_scale,verify_city_snack_market,verify_city_retail_ration_reserve,verify_city_surface_worksites,verify_city_surface_worksites_session,verify_city_limestone_worksite_session,verify_city_rev12_stock_visual_links,verify_city_food_ordinary_stock,verify_perennial_orchards_rev13,verify_v2_fauna_revision5,verify_city_practical_school_session,verify_city_rev11_stock_visual_links,verify_city_practical_schools,verify_city_material_stockpiles,verify_city_stock_extension,verify_city_stock_refresh_cache,verify_specialty_fields_rev12,verify_v2_fauna_revision4,verify_city_vegetable_seed_catalog,verify_vegetable_fields_rev11,verify_city_hygiene_care,verify_city_hygiene_session,verify_city_pfd_visual_links,verify_city_outdoor_lighting,verify_city_outdoor_lighting_session,verify_v2_flora_revision10,verify_city_prepared_dishes,verify_v2_fauna_revision3,verify_city_recipe_variants,verify_city_raw_water_tanks,verify_city_raw_water_session,verify_settler_pause_arrival,verify_flora_profile_truth,verify_v2_flora_revision9,verify_city_communal_leisure,verify_city_communal_leisure_session,verify_village_meeting_activation,verify_city_local_haul,verify_city_haul_reserve,verify_city_haul_replenishment,verify_city_regional_replenish,verify_named_work_priority,verify_construction_material_priority,verify_construction_material_forecast,verify_maintenance_readiness,verify_city_staffing_report,verify_city_population_planning,verify_city_demographic_cohorts,verify_city_life_history,verify_city_life_history_panel,verify_city_staffing_panel,verify_alchemical_supportive_care,verify_city_regional_haul,verify_city_regional_haul_boundaries,verify_city_regional_chronology,verify_city_haul_panel,verify_city_haul_presenter,verify_city_haul_careers,verify_stone_age_bootstrap,verify_starter_craft_routes,verify_production_quota,verify_production_quota_reserve,verify_city_specialized_storage,verify_v2_fauna_revision2,verify_volcanic_margin_stock,verify_granite_margin_stock,verify_limestone_margin_stock,verify_limestone_downstream,verify_village_kiln_roof_tile,verify_paid_kiln_sites,verify_village_latrine,verify_winnowing_yard,verify_lime_material_chain,verify_pozzolanic_concrete,verify_recipe_crew_allocation,verify_project_crew_transfer,verify_crop_auto_harvest,verify_crop_auto_harvest_session,verify_crop_auto_sow,verify_crop_rotation,verify_city_resource_supply_coverage,verify_asset_connections,verify_city_housing_expansion,verify_city_nonbuilding_assets,verify_expanded_crop_assets,verify_crop_visuals,verify_v2_fauna_extension,verify_living_catalog_identity,verify_city_civic_variants,verify_construction,verify_city_calendar_research,verify_construction_tiles,verify_crop_emergency_harvest,verify_crop_emergency_harvest_session,verify_crop_soil_survey,verify_crop_soil_survey_session,verify_city_crop_farms,verify_livestock_economy,verify_wild_seed_search,verify_citizen_hunting,verify_city_citizen_survival,verify_city_public_safety,verify_construction_upgrades,verify_city_citizen_families,verify_vulnerable_ration_priority,verify_city_citizen_education,verify_city_citizen_careers,verify_city_citizen_money,verify_city_tax_wellbeing,verify_city_tax_decision,verify_city_renewable_grid,verify_city_zoning,verify_city_zoning_panel,verify_city_sewer_network,verify_city_utility_inspection,verify_civilian_steel_chain,verify_city_blueprint_planning,verify_development_survey,verify_city_blueprint_session,verify_city_density_redevelopment,verify_city_planning_ui,verify_optional_content_profiles,verify_city_crisis,verify_city_crisis_session,verify_city_area_queue,verify_crisis_newborn_exposure,verify_city_crop_weather,verify_city_wheat_residue,verify_city_wheat_residue_session,verify_city_civic_services,verify_city_storage,verify_city_named_work,verify_city_industry_catalog,verify_staffed_water_service,verify_city_water_careers,verify_new_game_difficulty,verify_virtual_game_entry,verify_virtual_world,verify_complete_asset_guide,verify_v2_mobile_lod,verify_virtual_region_state,verify_virtual_multimesh_buckets,verify_virtual_structure_markers,verify_v1_roster_policy,verify_v1_virtual_fauna,verify_v1_build_catalog,verify_housing_redevelopment,verify_colony_catalog,verify_building_static_batch,verify_async_world_menu}.gd "$stage/game/tests/"
           cp world_generation/game/tests/verify_common_paid_alias_guide.gd "$stage/game/tests/"
+          cp world_generation/game/tests/{verify_climate_scenarios,verify_precision_seed_research_session,verify_wood_sorting_yards_session,verify_pre_currency_barter,verify_boar_hunting,verify_boar_specialist,verify_silica_nodule_stock}.gd "$stage/game/tests/"
           cp world_generation/game/tests/{verify_material_research_live,verify_spring_seep_stock,verify_halite_coast_stock,verify_aux_supply_shops_session,verify_tailor_workshop_session,verify_exact_source_area_workers,verify_spring_salt_recipe_consumption,verify_selective_felling}.gd "$stage/game/tests/"
           cp world_generation/game/tests/verify_recipe_guide_refresh.gd "$stage/game/tests/"
           cp world_generation/game/tests/verify_resource_route_refresh.gd "$stage/game/tests/"
@@ -258,7 +259,7 @@ jobs:
           cp world_generation/character_qa/verify_citizen_v1_lod.gd "$stage/tests/"
           cp world_generation/tests/verify_preview_map_probe_host.gd "$stage/tests/"
           cp world_generation/tools/{verify_virtual_benchmark_soak,virtual_benchmark_soak_harness,verify_planning_probe_host,verify_citizen_follow_probe_host}.gd "$stage/tests/"
-          cp world_generation/tools/{verify_v1_fauna_roles,verify_v1_fauna_batches,verify_v1_fauna_lod_policy,verify_v1_living_fauna_lods}.gd "$stage/tests/"
+          cp world_generation/tools/{verify_v1_fauna_roles,verify_v1_fauna_batches,verify_v1_fauna_lod_policy,verify_v1_living_fauna_lods,verify_v1_domestic_fauna}.gd "$stage/tests/"
           python3 world_generation/tools/verify_v1_qa_dependencies.py --repo-root "$GITHUB_WORKSPACE" --stage "$stage"
           run_contract() {
             local rel=$1 marker=$2 label=$3
@@ -282,6 +283,10 @@ jobs:
             "game/tests/verify_complete_asset_guide.gd:COMPLETE_ASSET_GUIDE_QA"
             "game/tests/verify_city_calendar_research.gd:CITY_CALENDAR_RESEARCH_QA"
             "game/tests/verify_material_research_live.gd:MATERIAL_RESEARCH_LIVE_QA"
+            "game/tests/verify_climate_scenarios.gd:CLIMATE_SCENARIO_QA"
+            "game/tests/verify_precision_seed_research_session.gd:PRECISION_SEED_RESEARCH_LIVE_QA"
+            "game/tests/verify_wood_sorting_yards_session.gd:WOOD_SORTING_YARDS_QA"
+            "game/tests/verify_pre_currency_barter.gd:PRE_CURRENCY_BARTER_QA"
             "game/tests/verify_spring_seep_stock.gd:SPRING_SEEP_QA"
             "game/tests/verify_halite_coast_stock.gd:HALITE_COAST_QA"
             "game/tests/verify_exact_source_area_workers.gd:EXACT_SOURCE_AREA_QA"
@@ -298,6 +303,9 @@ jobs:
             "game/tests/verify_livestock_economy.gd:LIVESTOCK_ECONOMY_QA"
             "game/tests/verify_wild_seed_search.gd:WILD_SEED_SEARCH_QA"
             "game/tests/verify_citizen_hunting.gd:CITIZEN_HUNTING_QA"
+            "game/tests/verify_boar_hunting.gd:BOAR_HUNT_QA"
+            "game/tests/verify_boar_specialist.gd:BOAR_SPECIALIST_QA"
+            "game/tests/verify_silica_nodule_stock.gd:SILICA_NODULE_QA"
             "game/tests/verify_city_citizen_survival.gd:CITY_CITIZEN_SURVIVAL_QA"
             "game/tests/verify_city_public_safety.gd:CITY_PUBLIC_SAFETY_QA"
             "game/tests/verify_construction_upgrades.gd:CONSTRUCTION_UPGRADES_QA"
@@ -485,6 +493,7 @@ jobs:
             "tests/verify_planning_probe_host.gd:PLANNING_PROBE_HOST_QA"
             "tests/verify_citizen_v1_lod.gd:V1_CITIZEN_IMPORT_QA"
             "tests/verify_v1_fauna_roles.gd:V1_FAUNA_RENDER_QA"
+            "tests/verify_v1_domestic_fauna.gd:V1_DOMESTIC_FAR_QA"
             "tests/verify_v1_fauna_batches.gd:V1_FAUNA_BATCH_QA"
             "tests/verify_v1_fauna_lod_policy.gd:V1_FAUNA_LOD_POLICY_QA"
             "tests/verify_v1_living_fauna_lods.gd:V1_LIVING_FAUNA_LOD_QA"
@@ -509,6 +518,7 @@ jobs:
           if ! command -v xvfb-run >/dev/null; then sudo apt-get update && sudo apt-get install -y xvfb; fi
           export LIBGL_ALWAYS_SOFTWARE=1
           run_contract tests/verify_v1_fauna_batches.gd V1_FAUNA_BATCH_QA v1-fauna-batches-gles xvfb-run -a "$GODOT_BIN" --audio-driver Dummy
+          run_contract tests/verify_v1_domestic_fauna.gd V1_DOMESTIC_FAR_QA v1-domestic-far-gles xvfb-run -a "$GODOT_BIN" --audio-driver Dummy
           run_contract game/tests/verify_v1_build_catalog.gd V1_BUILD_CATALOG_QA v1-build-catalog-gles xvfb-run -a "$GODOT_BIN" --audio-driver Dummy
           # The rendered repeat must not load the preceding async menu fixture's save.
           # Preserve the actual isolated-data guard and all 31 gameplay checks.

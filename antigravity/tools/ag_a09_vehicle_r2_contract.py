@@ -29,6 +29,42 @@ COHORT_PACKS = (
 MAX_R2 = 200
 BLENDER_VERSION = "4.3.2"
 
+# Exact original receipt and vehicle-domain projection from 0cf0be7. The
+# complete plan/overlay hashes in the checked receipt are historical facts.
+# Later independent flora LOD admissions legitimately append unrelated rows.
+# Any change to the original three vehicle packs, their approved roles,
+# derivatives, source pins, or core selection requires an explicit re-review.
+HISTORICAL_RECEIPT_PINS = {
+    "geometry_plan_sha256": "e8088c8183b2ebe8d3ca9be260fb7253b81f0abda52bb55924be924281a32e80",
+    "geometry_overlay_sha256": "a8de81bab797c0472727955b627a3df3b4abc4218eb79d1bb9447d4a287a8ddd",
+    "core_manifest_sha256": "bfe22a221052360985739554e70723502b7282732656ef75595c2d45150cc648",
+}
+VEHICLE_COHORT_SCOPE_SHA256 = "d62c62f12a2d15b308ada738f16feb97f0f97772bb09e8b8b832d3e8dc4b3353"
+
+
+def vehicle_cohort_scope_sha256(plan: dict, overlay: dict, core: dict) -> str:
+    """Pin every current record for the three approved vehicle packs only."""
+    def exact_row(rows: list, field: str, path: str) -> dict:
+        matching = [r for r in rows if r.get(field) == path]
+        require(len(matching) == 1, f"Missing/duplicate cohort {field}: {path}")
+        return matching[0]
+
+    require(plan["schema"] == overlay["schema"] == 1 and plan["baseline"] == overlay["baseline"],
+            "Current V1 geometry plan/overlay mismatch")
+    packs = []
+    for path in COHORT_PACKS:
+        vehicles = [r for r in core["vehicles"] if r.get("repository_path") == path]
+        require(len({r["id"] for r in vehicles}) == len(vehicles), f"Duplicate selected vehicle roles: {path}")
+        packs.append({
+            "plan": exact_row(plan["lods"], "path", path),
+            "overlay": exact_row(overlay["packs"], "repository_path", path),
+            "core_pack": exact_row(core["packs"], "repository_path", path),
+            "core_vehicles": vehicles,
+        })
+    body = {"schema": 1, "baseline": plan["baseline"], "packs": packs}
+    return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False,
+                                     separators=(",", ":"), allow_nan=False).encode("utf-8")).hexdigest()
+
 
 def require(ok: bool, reason: str) -> None:
     if not ok:
@@ -63,8 +99,9 @@ def read_contract(root: Path, manifest_path: Path) -> dict[str, Any]:
     require(manifest["schema"] == 1 and manifest["task_id"] == "AG-A09-PIPELINE"
             and manifest["r2_budget"] == MAX_R2 and manifest["total_packs"] == 3
             and manifest["total_targets"] == 30, "Unexpected AG-A09 cohort manifest")
-    require(plan["schema"] == overlay["schema"] == 1 and plan["baseline"] == overlay["baseline"],
-            "Current V1 geometry plan/overlay mismatch")
+    scope_sha = vehicle_cohort_scope_sha256(plan, overlay, core)
+    require(scope_sha == VEHICLE_COHORT_SCOPE_SHA256,
+            "Original vehicle cohort records changed; explicit exact re-review required")
     manifest_rows = {r["pack_rel_path"]: r for r in manifest["packs"]}
     require(len(manifest_rows) == len(manifest["packs"]) == 3 and set(manifest_rows) == set(COHORT_PACKS),
             "Cohort pack identities changed")
@@ -130,7 +167,7 @@ def read_contract(root: Path, manifest_path: Path) -> dict[str, Any]:
     return {
         "root": root, "rows": output_rows, "manifest_sha256": sha(manifest_path),
         "geometry_plan_sha256": sha(root / PLAN), "geometry_overlay_sha256": sha(root / OVERLAY),
-        "core_manifest_sha256": sha(root / CORE), "active_ids": active_ids,
+        "core_manifest_sha256": sha(root / CORE), "vehicle_cohort_scope_sha256": scope_sha, "active_ids": active_ids,
         "future_ids": seen - active_ids, "live_ids": LIVE_CARRIERS,
     }
 

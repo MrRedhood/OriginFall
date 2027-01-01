@@ -16,6 +16,7 @@ from generate_v1_geometry import PLAN, OVERLAY, safe_rel, source_file, verify_re
 from normalize_v1_building_pivots import INTENTIONAL, model_hash, non_position_hash, center
 from v1_glb_geometry import GLB,digest
 from v1_canopy_geometry import verify_canopies
+from v1_domestic_geometry import DOMESTIC_PATH, read_domestic_rows, domestic_plan_rows, verify_domestic_pack
 from v1_stage_contract import read_core,FAUNA4_IDS,FAUNA4_SOURCE,FAUNA5_IDS,FAUNA5_SOURCE,FAUNA5_PATH,FAUNA6_IDS,FAUNA6_PACKS,FAUNA7_IDS,FAUNA7_PACKS
 
 
@@ -45,8 +46,10 @@ def main():
     args=parser.parse_args()
     root=args.repo_root.resolve();geo=args.geometry_root.resolve()
     plan=load_json(root/PLAN);overlay=load_json(root/OVERLAY)
-    packs={p["repository_path"]:p for p in overlay["packs"]}
-    require(len(packs)==len(overlay["packs"]),"duplicate overlay source paths")
+    plan["lods"]+=domestic_plan_rows(root/"world_generation")
+    all_overlays=overlay["packs"]+read_domestic_rows(root/"world_generation")
+    packs={p["repository_path"]:p for p in all_overlays}
+    require(len(packs)==len(all_overlays),"duplicate overlay source paths")
     derivative_count,derivative_bytes=verify_result(geo,packs)
     manifest=load_json(root/"world_generation/game/data/v1_core_manifest.json")
     _,core=read_core(root/"world_generation")
@@ -85,6 +88,20 @@ def main():
             rel=safe_rel(path,("assets","runtime"))
             source=source_file(root,rel)
             require(digest(source)==row["sha256"],f"Canonical LOD input changed {rel}")
+            if row.get("domestic_search") is True:
+                require(core[path].get("domestic_search") is True,"Domestic art without stage-only admission")
+                derivative=packs[path]; role=derivative["models"][0]
+                dst=geo/derivative["derivative_path"]; original=GLB(source); final=GLB(dst)
+                proof=verify_domestic_pack(original,final,role)
+                source_bytes+=source.stat().st_size;final_bytes+=dst.stat().st_size
+                source_checks+=1
+                target=mesh_project/"assets"/rel.name
+                require(not target.exists(),"Duplicate domestic staged name")
+                shutil.copyfile(dst,target)
+                case["packs"].append({"path":"res://assets/"+rel.name,"models":[proof]})
+                staged[path]=dst
+                lod_stats.append({"id":role["id"],"source_R2":None,"source_R1":role["r1_triangles"],"final_R2":role["triangles"],"domestic_search":True,"skinned":True})
+                continue
             if path in canopy_paths:
                 require(1<=len(row["ids"])<=3 and row["ids"]==sorted(set(row["ids"])) and set(row["ids"])<=set(core[path]["ids"]) and row["budget"]==200 and rel.parts[:3]==("assets","runtime","flora"),"Unexpected compact canopy cohort")
                 derivative=packs[path]
@@ -233,7 +250,7 @@ def main():
         scripts=presenter_project/"game/scripts";scripts.mkdir(parents=True)
         for name in ("animal_animation_presenter.gd","animal_water_visual.gd","animal_render_motion.gd","v1_fauna_batch.gd","v1_fauna_lod_policy.gd","v1_roster_policy.gd"):
             shutil.copyfile(root/"world_generation/game/scripts"/name,scripts/name)
-        for name in ("animal_animation_bindings.json","animal_motion_library.json","juvenile_model_bindings.json","juvenile_motion_library.json","animal_close_bindings.json","v1_geometry_overlay.json",FAUNA5_PATH.name):
+        for name in ("animal_animation_bindings.json","animal_motion_library.json","juvenile_model_bindings.json","juvenile_motion_library.json","animal_close_bindings.json","v1_geometry_overlay.json",DOMESTIC_PATH.name,FAUNA5_PATH.name):
             shutil.copyfile(root/"world_generation/game/data"/name,data/name)
         for path,dst in staged.items():
             entry=core[path]
@@ -258,6 +275,10 @@ def main():
         log=run_godot(args.godot,presenter_project,env,"res://verify_v2_shared_fauna_render.gd")
         extension_result=next((line for line in log.splitlines() if line.startswith("V2_SHARED_FAUNA_RENDER_QA ")),None)
         require(extension_result and "failures=0" in extension_result,"Missing V2 additional shared-pack fauna verification")
+        shutil.copyfile(tools/"verify_v1_domestic_fauna.gd",presenter_project/"verify_v1_domestic_fauna.gd")
+        log=run_godot(args.godot,presenter_project,env,"res://verify_v1_domestic_fauna.gd")
+        domestic_result=next((line for line in log.splitlines() if line.startswith("V1_DOMESTIC_FAR_QA ")),None)
+        require(domestic_result and "failures=0" in domestic_result,"Missing managed far verification")
         # Legacy compatibility runs with the exact unmodified wolf source
         # and no V1 marker. It must not construct a MultiMesh manager.
         legacy_project=work/"legacy_presenter"
@@ -270,13 +291,14 @@ def main():
         log=run_godot(args.godot,legacy_project,env,"res://verify_legacy_fauna_lod_compatibility.gd")
         legacy_result=next((line for line in log.splitlines() if line.startswith("LEGACY_FAUNA_LOD_COMPAT_QA ")),None)
         require(legacy_result and "failures=0" in legacy_result,"Missing legacy fauna compatibility verification")
-        report={"schema":1,"baseline":plan["baseline"],"physical_device_verified":False,"environment":"Godot actual host headless importer and local presenter, not Android GPU/FPS","source_checks":source_checks,"derived_packs":derivative_count,"derived_bytes":derivative_bytes,"selected_source_bytes":source_bytes,"selected_final_bytes":final_bytes,"lod_models":lod_stats,"building_models":buildings,"godot_import":import_report,"presenter":presenter_result,"fauna_batches":batch_result,"fauna_lod_policy":policy_result,"shared_fauna_extension":extension_result,"shared_fauna_geometry":shared_extension_geometry,"revision2_fauna_geometry":revision2_geometry,"revision3_fauna_geometry":revision3_geometry,"revision4_fauna_geometry":revision4_geometry,"revision5_original_geometry":revision5_geometry,"revision6_aquatic_geometry":revision6_geometry,"revision7_rigged_wildlife_geometry":revision7_geometry,"legacy_fauna":legacy_result}
+        report={"schema":1,"baseline":plan["baseline"],"physical_device_verified":False,"environment":"Godot actual host headless importer and local presenter, not Android GPU/FPS","source_checks":source_checks,"derived_packs":derivative_count,"derived_bytes":derivative_bytes,"selected_source_bytes":source_bytes,"selected_final_bytes":final_bytes,"lod_models":lod_stats,"building_models":buildings,"godot_import":import_report,"presenter":presenter_result,"fauna_batches":batch_result,"fauna_lod_policy":policy_result,"shared_fauna_extension":extension_result,"shared_fauna_geometry":shared_extension_geometry,"revision2_fauna_geometry":revision2_geometry,"revision3_fauna_geometry":revision3_geometry,"revision4_fauna_geometry":revision4_geometry,"revision5_original_geometry":revision5_geometry,"revision6_aquatic_geometry":revision6_geometry,"revision7_rigged_wildlife_geometry":revision7_geometry,"legacy_fauna":legacy_result,"domestic_far":domestic_result}
         if args.report:
             args.report.parent.mkdir(parents=True,exist_ok=True);args.report.write_text(json.dumps(report,indent=2)+"\n")
         print(f"V1_GEOMETRY_VERIFIED source_checks={source_checks} lod_models={len(lod_stats)} buildings={len(buildings)} godot_checks={import_report['checks']} sampled_vertices={import_report['sampled_vertices']} failures=0")
         print(presenter_result)
         print(batch_result)
         print(policy_result)
+        print(domestic_result)
         print(legacy_result)
 
 if __name__=="__main__":

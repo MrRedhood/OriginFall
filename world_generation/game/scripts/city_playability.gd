@@ -4,6 +4,7 @@ extends RefCounted
 ## working service. Use exact owner-backed IDs, real recipe bindings and
 ## implemented effects; never alter persisted construction definitions.
 const PLAYABLE:="playable"
+const SeedEfficiency=preload("res://game/scripts/city_seed_efficiency.gd")
 const REFERENCE:="reference_only"
 const Power=preload("res://game/scripts/city_commissioned_power.gd")
 const PaidKiln=preload("res://game/scripts/city_paid_kiln.gd")
@@ -51,6 +52,7 @@ const DIRECT_METHODS:=[
 	"material_efficiency","material_efficiency_advanced","material_precision_prefab","material_modular_fabrication","demolition_salvage",
 	"demolition_recovery","demolition_recycling","animal_processing","safety_watch",
 	"safety_police","agriculture_basic","agriculture_irrigated","agriculture_specialized",
+	SeedEfficiency.SELECTION,SeedEfficiency.PRECISION,
 	"education_school","education_advanced","education_university","outdoor_lighting",
 	"outdoor_oil_lighting","portable_shelters","surface_collection"
 ]

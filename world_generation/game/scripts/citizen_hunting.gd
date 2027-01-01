@@ -1,7 +1,7 @@
 extends RefCounted
 ## V2 independent town workforce hunting. This is an abstract, deterministic
 ## expedition, not a new wildlife simulator or an OriginAI human agent planner.
-## Only actual admitted, nearby, wild adult deer/rabbits may be harvested.
+## Only actual admitted, nearby, wild adult deer/rabbits/boar may be harvested.
 ## The ordinary animal carcass pool is the only source of the stock receipts.
 const POLICY:="originfall.citizen_hunting.v1"
 const INTERVAL_DAYS:=3
@@ -13,8 +13,9 @@ const METHOD:="research.animal_processing"
 const FAT_STATION:="BLD-000085" # smoke-curing hut (existing animal-food workshop)
 const FEATHER_STATION:="BLD-000100" # felt-making textile workshop
 const TOOL_MATERIALS:=["flint","river_flint_nodule","chert"]
-const BASIC:={"FAU-000030":{"deer_meat":10,"deer_hide":2},"FAU-000031":{"rabbit_meat":6,"rabbit_pelt":1}}
-const SPECIAL:={"FAU-000030":{"deer_fat":2,"deer_bone":2,"deer_sinew":1},"FAU-000031":{"rabbit_bone":1}}
+const BOAR_ASSET:="FAU-000029"
+const BASIC:={"FAU-000030":{"deer_meat":10,"deer_hide":2},"FAU-000031":{"rabbit_meat":6,"rabbit_pelt":1},BOAR_ASSET:{"boar_meat":10,"boar_hide":3}}
+const SPECIAL:={"FAU-000030":{"deer_fat":2,"deer_bone":2,"deer_sinew":1},"FAU-000031":{"rabbit_bone":1},BOAR_ASSET:{"boar_fat":2,"boar_bone":2}}
 const DAY_TICKS:=21600
 
 static func enabled(world)->bool:
@@ -55,6 +56,14 @@ static func feather_ready(owner,stock,techs:Array,era:String)->bool:
 static func _eligible(ecology,a:Dictionary)->bool:
 	return not a.is_empty() and a.get("alive")==true and a.get("life_stage")=="adult" and a.get("owner")=="" and int(a.get("represented_count",0))==1 and BASIC.has(a.get("species_id")) and (str(a.get("id","")).begins_with("W:") or str(a.get("id","")).begins_with("B:")) and ecology.profiles.get(a.species_id,{}).get("management")=="wild"
 
+static func _roll_limit(species:String)->int:
+	# A more cautious abstract expedition chance for wild boar; no new
+	# combat, weapon or fabricated injury simulation.
+	return 45 if species==BOAR_ASSET else 70
+
+static func _has_meat(quantities:Dictionary)->bool:
+	return quantities.has("deer_meat") or quantities.has("rabbit_meat") or quantities.has("boar_meat")
+
 static func _point_ok(world,p:Variant)->bool:
 	if not p is Array or p.size()!=2:return false
 	for v in p:
@@ -94,21 +103,28 @@ static func advance_day(ecology,camp,owner,stock,techs:Array,era:String,day:int,
 	if workers_already_used<0 or camp.residents.size()<CREW or available_workers<CREW or "stone_tools" not in techs:return _result("No free willing hunting crew or basic hunting knowledge")
 	if state.records.size()>=MAX_RECORDS:return _result("Hunting history capacity reached")
 	# A finite stock target prevents repeated killing simply because time passes.
-	if int(stock.available("deer_meat"))+int(stock.available("rabbit_meat"))>=30 and int(stock.available("deer_hide"))+int(stock.available("rabbit_pelt"))>=12:return _result("Food and hide targets already met")
+	if int(stock.available("deer_meat"))+int(stock.available("rabbit_meat"))+int(stock.available("boar_meat"))>=30 and int(stock.available("deer_hide"))+int(stock.available("rabbit_pelt"))+int(stock.available("boar_hide"))>=12:return _result("Food and hide targets already met")
 	var prey:Dictionary={}
+	var boar_fallback:Dictionary={}
 	var considered:=0
 	for row in ecology._nearby({"id":"","lat":float(camp.point[0]),"lon":float(camp.point[1])},REACH_M):
 		var actor:Dictionary=ecology.entities.get(row.id,{})
 		if not _eligible(ecology,actor):continue
 		considered+=1
 		if _reachable(ecology.world,camp.point,actor,day):
-			prey=actor;break
+			# Preserve deer/rabbit-first for existing settlements: a boar
+			# remains a valid finite alternative, not a guaranteed reward.
+			if actor.species_id==BOAR_ASSET:
+				if boar_fallback.is_empty():boar_fallback=actor
+			else:
+				prey=actor;break
 		if considered>=12:break
+	if prey.is_empty():prey=boar_fallback
 	if prey.is_empty():return _result("No admitted adult wild game within the settlement hunting range")
 	# No spawned game or offscreen source is conjured to satisfy demand.
 	state.attempts+=1
 	var roll:=int(("%s:%s:%d:hunt"%[ecology.world.world_seed,prey.id,day]).sha256_text().substr(0,8).hex_to_int()%100)
-	if roll>=70:return _result("Hunting expedition returned without game")
+	if roll>=_roll_limit(str(prey.species_id)):return _result("Hunting expedition returned without game")
 	var rid:String=prey.species_id
 	var outputs:Dictionary=BASIC[rid].duplicate()
 	var advanced:=advanced_ready(owner,stock,techs,era)
@@ -124,7 +140,7 @@ static func advance_day(ecology,camp,owner,stock,techs:Array,era:String,day:int,
 		if amount>0:quantities[key]=amount;capacity-=amount
 	# Do not kill solely for byproducts, nor leave an advanced tool reservation
 	# without a real specialized transfer.
-	if not quantities.has("deer_meat") and not quantities.has("rabbit_meat"):return _result("No food storage capacity")
+	if not _has_meat(quantities):return _result("No food storage capacity")
 	if not advanced.is_empty():
 		var has_special:=false
 		for key in SPECIAL[rid]:
@@ -203,7 +219,7 @@ static func validate_history(raw:Variant,data:Dictionary,archived:Dictionary,wor
 		if not _whole(rec.get("day"),INTERVAL_DAYS,int(raw.last_day)) or int(rec.day)%INTERVAL_DAYS!=0 or seen_days.has(int(rec.day)) or not _whole(rec.get("crew"),CREW,CREW) or not _whole(a.get("death_tick"),int(rec.day)*DAY_TICKS,int(rec.day)*DAY_TICKS):return false
 		seen_days[int(rec.day)]=true
 		var roll:=int(("%s:%s:%d:hunt"%[world.world_seed,id,int(rec.day)]).sha256_text().substr(0,8).hex_to_int()%100)
-		if roll>=70 or not _reachable(world,raw.origin,a,int(rec.day)):return false
+		if roll>=_roll_limit(str(a.species_id)) or not _reachable(world,raw.origin,a,int(rec.day)):return false
 		if not rec.get("claim_ids") is Array or rec.claim_ids.is_empty() or rec.claim_ids.size()>5:return false
 		for key in ["station","tool","tool_receipt"]:
 			if not rec.get(key) is String:return false
@@ -221,7 +237,7 @@ static func validate_history(raw:Variant,data:Dictionary,archived:Dictionary,wor
 			var k:String=str(q.get("resource_id",""))
 			if seen_resources.has(k) or not allowed.has(k) or not _whole(q.get("units"),1,int(allowed[k])):return false
 			seen_resources[k]=true;seen_claims[claim_id]=true
-		if not seen_resources.has("deer_meat") and not seen_resources.has("rabbit_meat"):return false
+		if not _has_meat(seen_resources):return false
 		if advanced:
 			var specialty:=false
 			for key in SPECIAL[species]:

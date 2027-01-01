@@ -18,6 +18,7 @@ const Magnetite=preload("res://game/scripts/river_magnetite_margin_stock.gd")
 const Pumice=preload("res://game/scripts/pumice_margin_stock.gd")
 const SpringSeep=preload("res://game/scripts/spring_seep_stock.gd")
 const HaliteCoast=preload("res://game/scripts/halite_coast_stock.gd")
+const SilicaNodule=preload("res://game/scripts/silica_nodule_stock.gd")
 const Wildlife=preload("res://game/scripts/animal_ecology.gd")
 const Shed=preload("res://game/scripts/wildlife_shed_stock.gd")
 const Hunt=preload("res://game/scripts/citizen_hunting.gd")
@@ -87,6 +88,7 @@ func _build(revision:int,city_v2:bool,legacy_sphere:bool)->void:
 			_route(id,"plant","Inspect a living %s and collect its exact %s stock. Only actual mature, reachable, accessible recorded plant stock can be collected; season and knowledge may restrict collection."%[asset,lane],asset,{"lane":lane})
 	_route(Shed.RESOURCE,"nearby","Nearby: naturally shed finite bird feather; eligible wildlife and reach required." + (" Also requires researched specialist animal processing, an operational textile workshop and an owned tool blank in this city." if city_v2 else ""))
 	for asset in Wildlife.CARCASS_RESOURCES:
+		if asset==Hunt.BOAR_ASSET and not city_v2:continue
 		_route(str(Wildlife.CARCASS_RESOURCES[asset]),"carcass","Select an eligible nearby deceased adult; finite carcass transfer only, never a live animal or catalog model.",asset)
 	for id in Camp.SUPPLIES:
 		_route(id,"opening_stock","One-time camp opening stock. Not a renewable source or a repeated receipt.")
@@ -119,6 +121,8 @@ func _build(revision:int,city_v2:bool,legacy_sphere:bool)->void:
 		_route(Pumice.RESOURCE,"nearby","Nearby: V2 finite loose pumice fragments at otherwise-empty dry volcanic margins; three units per site/day, safe local access, no mapped deposit, quarry or regeneration.")
 		_route(Limestone.RESOURCE,"nearby","Nearby: seeded V2 finite loose limestone fragments at otherwise-empty dry sedimentary freshwater margins. Requires accessible dry ground; maximum three units per site per day, no regeneration, mapped deposit or quarry. Completed Surface Stone Gathering Camp (BLD-000161) can bind this same eligible finite stock; willing named workers share its daily limit with manual collection.")
 		_route(HaliteCoast.RESOURCE,"nearby","Nearby: seeded finite dry warm low-relief marine salt crust in an otherwise-empty source cell beside actual sea. Safe dry access, at most three units/site/day, no regeneration. Not ocean-water conversion, mine or guaranteed spawn. A local named citizen area-search order can also collect this same finite crust within 160 m of the camp.")
+		for id in SilicaNodule.RESOURCES:
+			_route(id,"nearby","Nearby: seeded finite exposed "+id+" nodules adjoining an actual earlier limestone source on otherwise-empty dry sedimentary ground. Safe local access, three units per site/day, no quarry, conversion, guaranteed spawn or regeneration.")
 		_route(SpringSeep.RESOURCE,"nearby","Nearby: seeded fresh spring seep on an otherwise-empty inland wet hillside; finite initial pool, at most two units/day replenishment on open days. Requires safe dry access, unoccupied ground and unfrozen, moist local weather. Not a river, lake, modeled aquifer or guaranteed spawn. A local named citizen area-search order can collect the same finite source within 160 m of the camp.")
 		for id in Seeds.stock_for_revision(revision):
 			_route(id,"wild_seed","Wilderness seed search on the actual current eligible cell. Seeded random outcome may yield nothing or another crop; no targeted or guaranteed reward.")
@@ -130,7 +134,7 @@ func _build(revision:int,city_v2:bool,legacy_sphere:bool)->void:
 		_route(Farms.STRAW_RESOURCE,"farm","New bread-wheat cycles on an operational general field can yield actual weather-adjusted straw when the mature grain harvest work completes. Requires owned wheat seed and labor; grain and straw are credited together only if both fit. No conversion of harvested grain, retroactive residue or guaranteed stock.",str(Farms.CROP_ASSETS.get("bread_wheat","")),{"input_id":"bread_wheat","field_kind":"general"})
 		for asset in Hunt.BASIC:
 			for id in Hunt.BASIC[asset]:
-				_route(id,"hunting","Actual citizen hunting expeditions may acquire finite products from eligible wild adult deer/rabbits; nearby animals, free willing workers and hunting knowledge are required.",asset)
+				_route(id,"hunting","Actual citizen hunting expeditions may acquire finite products from eligible wild adult deer, rabbits and boar; nearby animals, free willing workers and hunting knowledge are required.",asset)
 		for asset in Hunt.SPECIAL:
 			for id in Hunt.SPECIAL[asset]:
 				_route(id,"hunting","Specialist hunted-animal processing requires research, an operational compatible workshop and owned tool material; finite carcass product only.",asset)

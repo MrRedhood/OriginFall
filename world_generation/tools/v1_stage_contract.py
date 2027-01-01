@@ -12,6 +12,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+from v1_domestic_geometry import DOMESTIC_PATH, domestic_stage_rows
 
 CORE_PATH = Path("game/data/v1_core_manifest.json")
 VARIANTS_PATH = Path("game/data/v1_variant_definitions.json")
@@ -21,6 +22,7 @@ GEOMETRY_PLAN_PATH = Path("game/data/v1_geometry_plan.json")
 OVERLAY_PATHS = (
     Path("game/data/v1_geometry_overlay.json"),
     Path("game/data/v1_citizen_geometry_overlay.json"),
+    DOMESTIC_PATH,
 )
 FAUNA4_PATH = Path("game/data/v4_fauna_pack.json")
 FAUNA4_IDS = {f"FAU-{n:06d}" for n in (37,38,39,41,42,43,44,45,46,47,48,50,52,53,55,56)}
@@ -169,6 +171,7 @@ def read_core(project):
         plan=read(project/GEOMETRY_PLAN_PATH)
         if any(row.get("path") in FAUNA7_PACKS for row in plan.get("lods",[])):
             raise ValueError("Missing revision-7 fauna pack descriptors")
+    rows.extend(domestic_stage_rows(project))
     if len(rows)>MAX_V1_PACKS:raise ValueError("V1 pack count exceeds bounded staging budget")
     out={}
     targets=set()
@@ -186,6 +189,7 @@ def read_core(project):
                             "sha256":digest(row["sha256"],"core source"),
                             "expected_bytes":count(row["bytes"],"source bytes"),
                             "kind":row["kind"],"ids":row["ids"],"roster_revision":row.get("roster_revision",0),"original_geometry_verified":row.get("roster_revision")==5 and row.get("repository_path")==FAUNA5_SOURCE and row.get("original_geometry_verified") is True}
+        if row.get("domestic_search") is True:out[rp.as_posix()]["domestic_search"]=True
     if sum(x["expected_bytes"] for x in out.values())>MAX_V1_RAW_BYTES:
         raise ValueError("V1 canonical pack bytes exceed bounded staging budget")
     return doc,out
@@ -207,6 +211,8 @@ def read_overlays(project, core):
                 raise ValueError("Geometry derivative must preserve basename and separate V1 source: "+str(derivative))
             if item.get("source_sha256")!=core[canonical]["sha256"]:
                 raise ValueError("Geometry overlay references different canonical source: "+canonical)
+            if (manifest==DOMESTIC_PATH)!=(core[canonical].get("domestic_search") is True):
+                raise ValueError("Domestic far overlay must match exact stage-only source")
             if core[canonical]["kind"]=="natural_support":
                 models=item.get("models")
                 if manifest!=OVERLAY_PATHS[0] or not isinstance(models,list) or not 1<=len(models)<=3:

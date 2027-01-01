@@ -281,6 +281,28 @@ func finish_trade_material(serial:int,accepted:bool)->bool:
 			_subtract(req);_external.erase(row.id)
 	_trade_inflight={};return true
 
+## A barter exchanges two distinct, bounded physical lots synchronously.
+## The merchant owner checks its own actual opposing stock and exact value
+## before calling this typed entry. No currency owner is touched.
+func can_barter_material(give:String,give_units:int,take:String,take_units:int,serial:int,day:int,site:String)->bool:
+	if not _ready() or not _trade_inflight.is_empty() or give==take or give_units<1 or give_units>24 or take_units<1 or take_units>24 or serial<1 or serial>4096 or day<0 or day>40000000 or clock!=day*24 or not catalog.has_resource(give) or not catalog.has_resource(take) or not _receipt_capacity_available(2):return false
+	var n:=site.trim_prefix("BUILD-")
+	if not site.begins_with("BUILD-") or n.length()!=8 or not n.is_valid_int() or int(n)<1 or site!="BUILD-%08d"%int(n):return false
+	var give_id:="trade:barter-give:%08d:%s"%[serial,site]
+	var take_id:="trade:barter-take:%08d:%s"%[serial,site]
+	return _receipt_identity_available(give_id) and _receipt_identity_available(take_id) and available(give)>=give_units and available(take)<=MAX_STOCK-take_units
+
+func commit_barter_material(give:String,give_units:int,take:String,take_units:int,serial:int,day:int,site:String)->bool:
+	if not can_barter_material(give,give_units,take,take_units,serial,day,site):return false
+	var debit:Dictionary={};debit[give]=give_units
+	var credit:Dictionary={};credit[take]=take_units
+	# Every check is complete before the first mutation; no callback or
+	# intermediate escrow is exposed to a caller or a save.
+	_subtract(debit);_add(credit)
+	_reservations["trade:barter-give:%08d:%s"%[serial,site]]={"status":"consumed","requirements":debit,"hour":clock}
+	_external["trade:barter-take:%08d:%s"%[serial,site]]={"resource":take,"quantity":take_units,"hour":clock}
+	return true
+
 # One synchronous, exact typed hardware debit. No intermediate held lot,
 # incomplete receipt or generic reservation namespace may authorize power.
 # The commissioned service binds the checked physical route into the ID.

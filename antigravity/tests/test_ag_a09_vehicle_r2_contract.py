@@ -47,7 +47,24 @@ class TestVehicleCohortContract(unittest.TestCase):
         actual = c.read_contract(ROOT, MANIFEST)
         receipt = json.loads(RECEIPT.read_text())
         self.assertEqual(receipt["manifest_sha256"], actual["manifest_sha256"])
-        self.assertEqual(receipt["geometry_overlay_sha256"], actual["geometry_overlay_sha256"])
+        # Keep the actual historical complete-file pins, and separately
+        # authenticate the entire current three-pack vehicle scope. Do not
+        # rewrite a receipt to claim later flora work had been generated here.
+        for field, expected in c.HISTORICAL_RECEIPT_PINS.items():
+            self.assertEqual(receipt[field], expected)
+        self.assertEqual(actual["vehicle_cohort_scope_sha256"], c.VEHICLE_COHORT_SCOPE_SHA256)
+        packs = {p["pack_rel_path"]: p for p in receipt["packs"]}
+        self.assertEqual(set(packs), set(c.COHORT_PACKS))
+        for row in actual["rows"]:
+            p = packs[row["manifest"]["pack_rel_path"]]
+            self.assertEqual((p["source_sha256"], p["source_bytes"]),
+                             (row["overlay"]["source_sha256"], row["overlay"]["source_bytes"]))
+            self.assertEqual((p["approved_v1_sha256"], p["approved_v1_bytes"]),
+                             (row["overlay"]["derivative_sha256"], row["overlay"]["bytes"]))
+            approved = {m["id"]: m["triangles"] for m in row["overlay"]["models"]}
+            preserved = {m["id"]: m["r2_triangles"] for m in p["models"]
+                         if m["disposition"] != "future_reference_derivative"}
+            self.assertEqual(preserved, approved)
         self.assertEqual(receipt["approved_v1_roles_preserved"], 11)
         self.assertEqual(receipt["new_future_roles"], 19)
         self.assertEqual(receipt["exact_under_cap_copies"], 5)
@@ -59,6 +76,36 @@ class TestVehicleCohortContract(unittest.TestCase):
         self.assertEqual(len(models), 30)
         self.assertTrue(all(not m["runtime_promoted"] and m["static"] and m["r2_triangles"] <= 200 for m in models))
         self.assertEqual({m["id"] for m in models if m["disposition"] == "future_reference_derivative"}, actual["future_ids"])
+
+    def test_scope_accepts_unrelated_flora_but_rejects_vehicle_drift(self):
+        plan, overlay, core = (c.load(ROOT / p) for p in (c.PLAN, c.OVERLAY, c.CORE))
+        expected = c.vehicle_cohort_scope_sha256(plan, overlay, core)
+        self.assertEqual(expected, c.VEHICLE_COHORT_SCOPE_SHA256)
+        # An independent flora row should not invalidate a vehicle receipt.
+        plan_other = copy.deepcopy(plan)
+        plan_other["lods"].append({"path": "assets/runtime/flora/Unrelated.glb"})
+        overlay_other = copy.deepcopy(overlay)
+        overlay_other["packs"].append({"repository_path": "assets/runtime/flora/Unrelated.glb"})
+        core_other = copy.deepcopy(core)
+        core_other["packs"].append({"repository_path": "assets/runtime/flora/Unrelated.glb"})
+        self.assertEqual(c.vehicle_cohort_scope_sha256(plan_other, overlay_other, core_other), expected)
+        # No meaningful vehicle field may drift even if the changed row still
+        # has a valid-looking source hash, ID, budget and complete geometry.
+        p = c.COHORT_PACKS[0]
+        plan_changed = copy.deepcopy(plan)
+        next(r for r in plan_changed["lods"] if r["path"] == p)["budget"] -= 1
+        self.assertNotEqual(c.vehicle_cohort_scope_sha256(plan_changed, overlay, core), expected)
+        overlay_changed = copy.deepcopy(overlay)
+        next(r for r in overlay_changed["packs"] if r["repository_path"] == p)["models"][0]["triangles"] -= 1
+        self.assertNotEqual(c.vehicle_cohort_scope_sha256(plan, overlay_changed, core), expected)
+        core_changed = copy.deepcopy(core)
+        next(r for r in core_changed["vehicles"] if r["repository_path"] == p)["name"] += " changed"
+        self.assertNotEqual(c.vehicle_cohort_scope_sha256(plan, overlay, core_changed), expected)
+        # Duplicate records must be rejected, not silently overwritten.
+        plan_dup = copy.deepcopy(plan)
+        plan_dup["lods"].append(copy.deepcopy(next(r for r in plan["lods"] if r["path"] == p)))
+        with self.assertRaisesRegex(ValueError, "Missing/duplicate cohort"):
+            c.vehicle_cohort_scope_sha256(plan_dup, overlay, core)
 
     def test_exact_under_cap_copy_preserves_all_original_bytes(self):
         before = c.GLB(self.source)

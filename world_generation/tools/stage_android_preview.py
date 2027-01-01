@@ -14,6 +14,7 @@ import re
 import shutil
 import struct
 import subprocess
+from v1_domestic_geometry import read_domestic_rows
 from v1_stage_contract import (CORE_PATH, VARIANTS_PATH, CARDS_PATH, CITIZENS_PATH, GEOMETRY_PLAN_PATH, OVERLAY_PATHS, FAUNA4_PATH, FAUNA5_PATH, FAUNA6_PATH, FAUNA7_PATH,
                                approved_card_pages, approved_legacy_additions, selected_assets, geometry_evidence_paths)
 
@@ -143,6 +144,14 @@ def manifest_assets(project, content_tier="legacy"):
             if row["adult_species_id"] in domestic:
                 bindings[model] = row
                 domestic.add(model)
+        managed_roles={r["models"][0]["id"]:r["models"][0] for r in read_domestic_rows(project)}
+        for item in selected:
+            if item.get("domestic_search") is True:
+                model=item["ids"][0]; binding=bindings.get(model,{}); role=managed_roles[model]
+                if (model not in domestic or binding.get("repository_path")!=item["repo_path"] or binding.get("sha256")!=item["sha256"]
+                        or binding.get("path")!="res://"+item["target"] or model+"_R1" not in binding.get("lods",[]) or binding.get("species_id")!=model
+                        or binding.get("native_clips")!=role["native_clips"] or len(binding.get("bones",[]))!=role["bones"]):
+                    raise ValueError("Managed far art lacks canonical active owner: "+model)
         targets = {item["target"] for item in selected}
         for model in sorted(domestic):
             row = bindings[model]
@@ -584,6 +593,7 @@ def main():
             for p in ("world_generation/tools/generate_v1_geometry.py",
                       "world_generation/tools/v1_glb_geometry.py",
                       "world_generation/tools/v1_canopy_geometry.py",
+                      "world_generation/tools/v1_domestic_geometry.py",
                       "world_generation/tools/optimize_v1_lods_blender.py",
                       "world_generation/tools/normalize_v1_building_pivots.py",
                       "assets/authoring/citizens/v1_lowpoly/build.py"):

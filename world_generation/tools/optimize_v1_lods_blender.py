@@ -21,6 +21,7 @@ from mathutils.kdtree import KDTree
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from v1_glb_geometry import GLB, digest
 from v1_canopy_geometry import verify_canopies
+from v1_domestic_geometry import DOMESTIC_SPECS, verify_domestic_pack
 
 
 def arguments():
@@ -347,6 +348,12 @@ def main():
             if canopy is not True or rel.parts[:3] != ("assets","runtime","flora") or not 1<=len(row["ids"])<=3 or row["ids"]!=sorted(set(row["ids"])) or not all(i.startswith("PLT-") for i in row["ids"]) or int(row["budget"])!=200:
                 raise ValueError("Unexpected compact canopy plan")
             original = GLB(source)
+        domestic = row.get("domestic_search",False)
+        if domestic:
+            id = row["ids"][0]
+            if domestic is not True or canopy or row["ids"]!=[id] or id not in DOMESTIC_SPECS or str(rel)!="assets/runtime/fauna/"+DOMESTIC_SPECS[id][0] or row["budget"]!=150:
+                raise ValueError("Unexpected domestic search role")
+            original=GLB(source)
         changed = False
         for asset_id in sorted(row["ids"]):
             # Per-model mutation is transactional inside a pack: never persist
@@ -355,6 +362,14 @@ def main():
             original_len = len(glb.bin)
             try:
                 model = prepare_canopy(glb, original, asset_id, int(row["budget"]), [r["id"] for r in report["models"] if r["status"]!="failed"]) if canopy else prepare_one(glb, asset_id, int(row["budget"]))
+                if domestic:
+                    if model["status"]!="generated" or model["unweighted_donor_repaired"]!=0:
+                        raise ValueError("Domestic R2 must append an unmodified rig")
+                    idx=glb.mesh_node_id(asset_id+"_R2")
+                    glb.doc["nodes"][idx].setdefault("extras",{}).update(lod="R2",future_reference_only=True)
+                    spec=DOMESTIC_SPECS[asset_id]
+                    role={"id":asset_id,"r1_triangles":spec[5],"triangles":spec[6],"bones":spec[7],"native_clips":[a["name"] for a in original.doc["animations"]]}
+                    verify_domestic_pack(original,glb,role)
                 report["models"].append(model)
                 changed |= model["status"] != "existing_verified"
             except Exception as exc:

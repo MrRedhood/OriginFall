@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "kind": "v1_domestic_search_geometry_overlay",
+  "packs": [
+    {
+      "repository_path": "assets/runtime/fauna/Donkey_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/Donkey_Refined_mobile.glb",
+      "source_sha256": "3b17d876c3d8bde291d91eef0657128fa03fc0f59f7d7dcfeb2f8ed0e850ff7c",
+      "source_bytes": 1705168,
+      "derivative_sha256": "edb9e1a21959b29d4f4c669dccc0dabe45eaacb5cc62e7a1538ea1e0081ef0b1",
+      "bytes": 1724256,
+      "models": [
+        {
+          "id": "PAN-000024",
+          "node": "PAN-000024_R2",
+          "triangles": 148,
+          "r1_triangles": 418,
+          "budget": 150,
+          "bones": 25,
+          "native_clips": [
+            "idle",
+            "walk",
+            "trot",
+            "run",
+            "graze_walk",
+            "alert",
+            "drink",
+            "groom",
+            "rest",
+            "rise",
+            "kick_defense",
+            "listen",
+            "stretch",
+            "hurt",
+            "death"
+          ],
+          "domestic_search": true
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/Mule_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/Mule_Refined_mobile.glb",
+      "source_sha256": "fa9406ad62ce9514fbb825bc99a123c57a14f0414a83aa249c572760ccdbc4c1",
+      "source_bytes": 1664168,
+      "derivative_sha256": "72f69477acfd180ce06a356283f7c5ead740570619a332b5c236af69b0bb83bc",
+      "bytes": 1682928,
+      "models": [
+        {
+          "id": "PAN-000025",
+          "node": "PAN-000025_R2",
+          "triangles": 149,
+          "r1_triangles": 420,
+          "budget": 150,
+          "bones": 25,
+          "native_clips": [
+            "idle",
+            "walk",
+            "trot",
+            "run",
+            "graze_walk",
+            "alert",
+            "drink",
+            "groom",
+            "rest",
+            "rise",
+            "kick_defense",
+            "listen",
+            "stretch",
+            "hurt",
+            "death"
+          ],
+          "domestic_search": true
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/WaterBuffalo_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/WaterBuffalo_Refined_mobile.glb",
+      "source_sha256": "1dd2da0c15c0bcac54c5b20340b5e7a760e25c9a1e4a684714f42c8ccf1f74cf",
+      "source_bytes": 1639620,
+      "derivative_sha256": "08bc5353099fad33a06c63c63e25c511ab9c805c11d6862a07f685b1378692c2",
+      "bytes": 1655292,
+      "models": [
+        {
+          "id": "PAN-000027",
+          "node": "PAN-000027_R2",
+          "triangles": 148,
+          "r1_triangles": 296,
+          "budget": 150,
+          "bones": 25,
+          "native_clips": [
+            "idle",
+            "walk",
+            "trot",
+            "run",
+            "graze_walk",
+            "alert",
+            "drink",
+            "wade",
+            "rest",
+            "rise",
+            "defense_display",
+            "listen",
+            "stretch",
+            "hurt",
+            "death"
+          ],
+          "domestic_search": true
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/DomesticCat_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/DomesticCat_Refined_mobile.glb",
+      "source_sha256": "13b6906813032f7588304df398b4df0541b9427dbce2a304fcfdc6dd30d4ceab",
+      "source_bytes": 1631420,
+      "derivative_sha256": "ed0f78416ab8f3bd61df7cc2dea7af517c33afa7b4898eb1e80c8cd8ba15b463",
+      "bytes": 1647668,
+      "models": [
+        {
+          "id": "PAN-000050",
+          "node": "PAN-000050_R2",
+          "triangles": 149,
+          "r1_triangles": 327,
+          "budget": 150,
+          "bones": 23,
+          "native_clips": [
+            "idle",
+            "walk",
+            "trot",
+            "run",
+            "stalk",
+            "alert",
+            "drink",
+            "groom",
+            "rest",
+            "rise",
+            "social_rub",
+            "vocal_pose",
+            "pounce",
+            "hurt",
+            "death"
+          ],
+          "domestic_search": true
+        }
+      ]
+    }
+  ]
+}

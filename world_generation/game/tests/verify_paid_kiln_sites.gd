@@ -15,10 +15,16 @@ const COMPLEX:="BLD-000262"
 const TILE:="BLD-000282"
 const TARGETS:={"ball_clay":12,"fireclay":36,"alluvial_clay":80,"river_gravel":16,"limestone":24}
 const FIRECLAY_SHA:="9efa166724cff50bd222b88f8c41d520eaeb97dcd6e34252d7ea9f8215c85fbd"
+const SILICA_GEOGRAPHY_SHA:="842c982b6fc00c2cc0e560974b02703bd4d0e7376128668b887617ade5006f60"
 const OLD_GEOGRAPHY_SHA:="db45f2129f493bc88717482226e9d4f616666d422307da7595c55c5a8d1688ff"
 
+# Pin the exact additive population separately so no old record can change,
+# and no arbitrary future source can quietly leave the historical digest.
+func exact_silica_additions(rows:Dictionary)->bool:
+	return rows.size()==201 and rows.values().filter(func(r):return r.resource_id=="chert").size()==98 and rows.values().filter(func(r):return r.resource_id=="flint").size()==103 and JSON.stringify(rows,"",true,true).sha256_text()==SILICA_GEOGRAPHY_SHA
+
 func collect_sources(w,s)->bool:
-	var seen:Dictionary={};var old:Dictionary={};var historical_fireclay:Dictionary={};var totals:Dictionary={};var samples:=0;var ball_samples:=0;var first:Dictionary={};var first_ball:Dictionary={}
+	var seen:Dictionary={};var old:Dictionary={};var silica:Dictionary={};var historical_fireclay:Dictionary={};var totals:Dictionary={};var samples:=0;var ball_samples:=0;var first:Dictionary={};var first_ball:Dictionary={}
 	for i in 5:
 		for z in range(120000,1400000,60000):
 			var center:float=(float(i)+.5)*float(w.side_length_m)/5.0
@@ -45,6 +51,7 @@ func collect_sources(w,s)->bool:
 					elif id=="ball_clay":
 						ball_samples+=1
 						if first_ball.is_empty() and Seeds.accessible(w,source.lat,source.lon,0):first_ball=source
+					elif id in ["chert","flint"]:silica[k]=source
 					elif id!="river_magnetite_sand":old[k]=source
 					if not TARGETS.has(id) or int(totals.get(id,0))>=int(TARGETS[id]) or not Seeds.accessible(w,source.lat,source.lon,0):continue
 					var r:Dictionary=s.gather_loose(source.id,source.lat,source.lon,0)
@@ -52,7 +59,7 @@ func collect_sources(w,s)->bool:
 						totals[id]=int(totals.get(id,0))+int(r.units)
 						ck(s.loose.sites[source.id].remaining==source.capacity-r.units,"Actual finite source debit "+id)
 						if id in ["fireclay","ball_clay"]:ck(r.units==3 and not s.gather_loose(source.id,source.lat,source.lon,0).ok,"Exact daily clay cap "+id)
-	ck(seen.size()==3630 and old.size()==1337 and JSON.stringify(old,"",true,true).sha256_text()==OLD_GEOGRAPHY_SHA,"All 1337 preexisting source definitions exactly unchanged in 3630-cell audit")
+	ck(seen.size()==3630 and old.size()==1337 and JSON.stringify(old,"",true,true).sha256_text()==OLD_GEOGRAPHY_SHA and exact_silica_additions(silica),"All 1337 historical source definitions unchanged, exact 201 additive silica sources in same 3630-cell audit")
 	if not ck(not first.is_empty() and TARGETS.keys().all(func(k):return int(totals.get(k,0))>=int(TARGETS[k])),"Actual finite required mineral materials: "+str(totals)):return false
 	ck(historical_fireclay.size()==226 and JSON.stringify(historical_fireclay,"",true,true).sha256_text()==FIRECLAY_SHA,"All previously authorized fireclay sources remain exact")
 	if not ck(not first_ball.is_empty(),"Actual eligible ball clay margin"):return false

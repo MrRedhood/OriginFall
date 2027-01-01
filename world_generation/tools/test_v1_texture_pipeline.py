@@ -12,6 +12,7 @@ import struct
 import tempfile
 import unittest
 from test_v1_canopy_stage import CompactCanopyStage
+from test_v1_domestic_stage import DomesticFarStage
 
 from PIL import Image
 from audit_runtime_glb_textures import (AuditError, inspect_glb, reconstruct_split,

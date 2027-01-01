@@ -42,6 +42,8 @@ const CLOSE_BINDINGS_PATH:="res://game/data/animal_close_bindings.json"
 const CLOSE_MAX_TRIANGLES:=8500
 const CLOSE_NAMES:={"FAU-000029":"WildBoar","FAU-000030":"Deer","FAU-000031":"Rabbit","PAN-000026":"Cattle","PAN-000051":"Sheep","PAN-000052":"DomesticGoat","PAN-000023":"Horse","FAU-000001":"African_Elephant","FAU-000004":"Bengal_Tiger"}
 var _close_bindings:Dictionary={}
+const DOMESTIC_GEOMETRY_PATH:="res://game/data/v1_domestic_geometry_overlay.json"
+const DOMESTIC_FAR_SPECS:={"PAN-000024":[418,148],"PAN-000025":[420,149],"PAN-000027":[296,148],"PAN-000050":[327,149]}
 const V1_GEOMETRY_PATH:="res://game/data/v1_geometry_overlay.json"
 var _v1_content:bool=false
 var _v1_far_bindings:Dictionary={}
@@ -170,6 +172,31 @@ func _load_v1_far_bindings() -> bool:
             _last_error="Missing shared expansion static geometry: "+id
             _v1_far_bindings.clear()
             return false
+    # A separate search-only art overlay admits no new ecology or livestock
+    # identities. Preserve their animated low-poly R1 and exact canonical rig.
+    if FileAccess.file_exists(DOMESTIC_GEOMETRY_PATH):
+        var domestic:=_read_json(DOMESTIC_GEOMETRY_PATH)
+        var admitted:Dictionary={}
+        if int(domestic.get("schema",0))!=1 or domestic.get("kind")!="v1_domestic_search_geometry_overlay" or not domestic.get("packs") is Array or domestic.packs.size()!=DOMESTIC_FAR_SPECS.size():
+            _last_error="Invalid managed far-art descriptor"
+            _v1_far_bindings.clear()
+            return false
+        for pack in domestic.packs:
+            if not pack is Dictionary or not pack.get("models") is Array or pack.models.size()!=1 or not pack.models[0] is Dictionary:
+                _last_error="Invalid managed far-art pack"
+                _v1_far_bindings.clear()
+                return false
+            var role:Dictionary=pack.models[0]
+            var id:=str(role.get("id",""))
+            var entry:Dictionary=_bindings.get(id,{})
+            var spec:Array=DOMESTIC_FAR_SPECS.get(id,[])
+            if spec.is_empty() or admitted.has(id) or _v1_far_bindings.has(id) or entry.is_empty() or entry.get("repository_path")!=pack.get("repository_path") or entry.get("sha256")!=pack.get("source_sha256") or role.get("domestic_search")!=true or role.get("node")!=id+"_R2" or role.get("triangles")!=spec[1] or role.get("r1_triangles")!=spec[0] or role.get("budget")!=150 or role.get("native_clips")!=entry.get("native_clips") or role.get("bones")!=entry.get("bones",[]).size() or not entry.get("lods",[]).has(id+"_R1") or entry.get("lods",[]).has(id+"_R2"):
+                _last_error="Invalid managed far-art role: "+id
+                _v1_far_bindings.clear()
+                return false
+            admitted[id]=true
+            _v1_far_bindings[id]={"node":role.node,"triangles":int(spec[1]),"r1_triangles":int(spec[0]),"domestic_search":true}
+            entry.lods.append(role.node)
     # Derivative roles are an explicit per-model allowlist, not an invitation
     # to render an archived model or to change ecological ownership.
     if _v1_far_bindings.is_empty():
@@ -466,6 +493,11 @@ func _instantiate(entry: Dictionary, near: bool, close:bool=false, supplied:Pack
             _last_error="Additional shared R1 geometry budget mismatch: "+mesh_name
             model.free()
             return {}
+    if _v1_content and not close and (near or far_tier=="R1") and DOMESTIC_FAR_SPECS.has(str(entry.species_id)) and _v1_far_bindings.get(str(entry.species_id),{}).get("domestic_search",false):
+        if mesh_name!=str(entry.species_id)+"_R1" or _actual_triangles(mesh.mesh)!=int(DOMESTIC_FAR_SPECS[str(entry.species_id)][0]):
+            _last_error="Managed R1 geometry budget mismatch: "+mesh_name
+            model.free()
+            return {}
     if close:
         triangles=_actual_triangles(mesh.mesh)
         if triangles<=0 or triangles>CLOSE_MAX_TRIANGLES or triangles!=int(entry.close_triangles):
@@ -676,9 +708,11 @@ func show_entity(snapshot: Dictionary, local_position: Vector3, bearing: float, 
     var want_near:bool=detail!="far" and (not _v1_content or detail not in ["mid","normal"])
     if low_poly and species in ["FAU-000061","FAU-000092","FAU-000093","FAU-000095"]:want_near=false
     var far_tier:String="R2" if _v1_content and detail=="far" else "R1"
-    # Search-only packs have an animated R1 but no approved core R2.
-    # Keep them in the existing bounded static batch at distance.
-    if _v1_content and (species.begins_with("PAN-") or species.begins_with("JUV-PAN-")) and not _v1_far_bindings.has(species):
+    # Managed animals always keep low-poly animated R1 close. Only exact
+    # admitted managed far art may switch to an optimized R2 at distance.
+    if _v1_content and _v1_far_bindings.get(species,{}).get("domestic_search",false):
+        low_poly=true
+    elif _v1_content and (species.begins_with("PAN-") or species.begins_with("JUV-PAN-")) and not _v1_far_bindings.has(species):
         far_tier="R1"
         low_poly=true
     if _entities.has(id):

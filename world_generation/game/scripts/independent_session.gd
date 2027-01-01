@@ -1424,6 +1424,14 @@ func command_material_trade(raw:Dictionary,actor_lat:float,actor_lon:float,day:i
 	if player_trade==null or not ready or not synchronized(day) or extinct() or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for the active completed local city day."}
 	return player_trade.commit(raw,actor_lat,actor_lon,day,current_techs(),current_era())
 
+func material_barter_quote(instance_id:String,give:String,give_units:Variant,take:String,actor_lat:float,actor_lon:float,day:int)->Dictionary:
+	if player_trade==null or not ready or not synchronized(day) or extinct() or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for the active completed local city day."}
+	return player_trade.barter_quote(instance_id,give,give_units,take,actor_lat,actor_lon,day,current_techs())
+
+func command_material_barter(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)->Dictionary:
+	if player_trade==null or not ready or not synchronized(day) or extinct() or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for the active completed local city day."}
+	return player_trade.commit_barter(raw,actor_lat,actor_lon,day,current_techs())
+
 func notice_board_view(instance_id:String,actor_lat:float,actor_lon:float,day:int,journal)->Dictionary:
 	if _site_read_guard.is_valid() and not bool(_site_read_guard.call()):return {"ok":false,"reason":"Wait for the local city boundary."}
 	return preload("res://game/scripts/city_public_notice_board.gd").read(self,instance_id,actor_lat,actor_lon,day,journal)
@@ -1634,6 +1642,7 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 func snapshot(ecology)->Dictionary:
 	if production==null or production.trade_inflight() or (commissioned_power!=null and commissioned_power.pending()) or not ensure_gathering(ecology):return {}
 	var data:Dictionary={"schema":SCHEMA,"world_seed":str(world.world_seed),"atlas":world.atlas_hash(),"environment":world.environment_hash(),"preview_mode":"independent_manual_workshop","ecology":ecology.snapshot(),"production":production.snapshot(),"construction":construction.snapshot(),"gathering":gathering.snapshot(),"gather_serial":gather_serial,"loose":loose.snapshot(),"loose_serial":loose_serial,"water_service":water_service.snapshot()}
+	if world.has_method("climate_scenario") and world.climate_scenario()!="temperate":data["climate_scenario"]=world.climate_scenario()
 	if not area_order.is_empty():data["area_order"]=area_order.duplicate(true)
 	if not area_queue.is_empty():data["area_queue"]=area_queue.duplicate(true)
 	if not area_progress.is_empty():data["area_progress"]=area_progress.duplicate(true)
@@ -2174,6 +2183,12 @@ func _pre_research_skills(data:Dictionary,owner,settlement)->Array:
 func _restore_validated(data:Dictionary)->Dictionary:
 	# Validate all components in fresh owners before changing any live state.
 	if not ready or _payload_flora_revision(data,int(world.world_seed))!=world.flora_revision() or data.get("atlas")!=world.atlas_hash() or data.get("environment")!=world.environment_hash():return {}
+	# Nondefault scenario is part of the immutable environment identity.
+	# Historical saves omit it; reject forged/redundant values before any owners.
+	if world.has_method("climate_scenario"):
+		var scenario:String=world.climate_scenario()
+		if (scenario=="temperate" and data.has("climate_scenario")) or (scenario!="temperate" and data.get("climate_scenario")!=scenario):return {}
+	elif data.has("climate_scenario"):return {}
 	if not data.get("ecology") is Dictionary or not data.get("production") is Dictionary or not data.get("construction") is Dictionary or not data.get("gathering") is Dictionary or not data.get("loose") is Dictionary:return {}
 	var view:Dictionary={}
 	var virtual_ledger=null
@@ -2517,7 +2532,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 			for record in next_construction.list_instances(true):
 				if record.definition_id==Winnowing.ID:winnowing_shell_seen=true
 				if Tailor.has(str(record.definition_id)):tailor_shell_seen=true
-				if StorageBuildings.aux_authored(str(record.definition_id)):
+				if StorageBuildings.aux_guarded(str(record.definition_id)):
 					var gate:=StorageBuildings.AUX_AUTHORED_GATE
 					if next_construction.research_family(str(record.definition_id))!=gate or not next_research.purchased.has(gate) or int(next_research.purchased[gate])>int(record.created_day) or "research."+gate not in record.accepted_techs:unproven_supply_shops[record.id]=true
 				if AdobePlans.is_plan(str(record.get("material_plan",""))):
@@ -2578,6 +2593,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 	if next_hygiene!=null and next_research!=null and not next_hygiene.validate_research(next_research.purchased):return {}
 	if next_market!=null and next_research!=null and not next_market.validate_research(next_research.purchased,next_camp.era if next_camp!=null else ERA):return {}
 	if next_farms!=null:
+		if not next_farms.validate_precision_research(next_research.purchased if next_research!=null else {},data.production):return {}
 		if not next_farms.auto_sow.is_empty() and (next_research==null or next_camp==null or not next_farms.validate_auto_sow_research(next_research.techs(),next_camp.era,next_research.purchased)):return {}
 		for cycle in next_farms.rows.values():
 			var spec:Dictionary=CropFarms.CROPS.get(str(cycle.get("crop","")),{})

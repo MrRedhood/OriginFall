@@ -781,9 +781,9 @@ func _confirm_power()->void:
 func _retire_power()->void:
 	if not _guard_binding() or _power_retire.disabled or _power_site!=_current_instance:return
 	_send({"action":"retire_power","hub":_power_site,"day":_authority.current_day()})
-func bind_material_trade(view_provider:Callable,quote_provider:Callable)->void:
+func bind_material_trade(view_provider:Callable,quote_provider:Callable,barter_quote_provider:Callable=Callable())->void:
 	_trade_view_provider=view_provider;_trade_quote_provider=quote_provider
-	if is_instance_valid(_trade_desk):_trade_desk.configure(view_provider,quote_provider,_send)
+	if is_instance_valid(_trade_desk):_trade_desk.configure(view_provider,quote_provider,_send,barter_quote_provider)
 	if _binding_current() and not _current_instance.is_empty():_refresh_material_trade(_authority.get_instance(_current_instance))
 
 func _clear_material_trade()->void:
@@ -1962,7 +1962,7 @@ func _send(action:Dictionary)->void:
 	if _last_ok and str(action.action) in ["set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage","set_livestock_protect_staples","set_livestock_preferred_keeper","set_livestock_collection_limit"]:_last_message=str(r.get("reason","Livestock policy updated."))
 	if _last_ok and str(action.action) in ["set_recipe_workers","transfer_project_worker","set_work_priority"]:_last_message=str(r.get("reason","Requested crew updated."))
 	if _last_ok and str(action.action) in ["commission_power","retire_power"]:_last_message=str(r.get("reason","Feeder updated."))
-	if _last_ok and str(action.action)=="confirm_material_trade":_last_message=str(r.get("reason","Actual material trade accepted."))
+	if _last_ok and str(action.action) in ["confirm_material_trade","confirm_material_barter"]:_last_message=str(r.get("reason","Actual material trade accepted."))
 	if _last_ok and str(action.action) in ["cache_deposit","cache_retrieve","cache_filter"]:_last_message=str(r.get("reason","Storage transfer accepted."))
 	if str(action.action)=="plan_route_strip":_last_message=str(r.get("reason","Route placement rejected"))
 	if _last_ok and str(action.action)=="redevelop_housing_appearance":_last_message=str(r.get("reason","Housing appearance changed; no stock change."))

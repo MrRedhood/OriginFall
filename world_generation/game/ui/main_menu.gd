@@ -1,5 +1,6 @@
 extends Control
 const Camp=preload("res://game/scripts/settler_camp.gd")
+const ClimateScenarios=preload("res://game/scripts/virtual_world_environment.gd")
 const ScreenGeometry=preload("res://game/scripts/physical_screen_geometry.gd")
 ## Standalone main menu. Saved-world UI is metadata-only, not a simulation loader.
 signal start_requested(seed: int, load_existing: bool)
@@ -26,6 +27,7 @@ var status: Label
 var seed_editor: LineEdit
 var start_button: Button
 var difficulty_picker:OptionButton
+var climate_picker:OptionButton
 var opening_hint:Label
 var pending_settings: Dictionary
 var last_graphics_application: Dictionary = {}
@@ -124,10 +126,11 @@ func _adapt_layout()->void:
 		control.custom_minimum_size.y=maxf(control.custom_minimum_size.y,_touch_height())
 	# Native dropdowns are shorter than the ordinary menu buttons unless the
 	# rows carry their own separation. Preserve physical touch comfort.
-	if is_instance_valid(difficulty_picker):
-		var popup:=difficulty_picker.get_popup()
-		popup.add_theme_font_size_override("font_size",roundi(18.0*float(settings.menu_scale)))
-		popup.add_theme_constant_override("v_separation",ceili(_touch_height()))
+	for picker in [difficulty_picker,climate_picker]:
+		if is_instance_valid(picker):
+			var popup:PopupMenu=picker.get_popup()
+			popup.add_theme_font_size_override("font_size",roundi(18.0*float(settings.menu_scale)))
+			popup.add_theme_constant_override("v_separation",ceili(_touch_height()))
 	# Small centered nav buttons must keep their physical width as well as
 	# height at 75% scale; recompute rather than retaining a larger resize.
 	var back:=_nav.get_node_or_null("BackButton") as Button
@@ -162,7 +165,7 @@ func _clear() -> void:
 	_clear_container(body);_clear_container(_nav);_clear_container(_footer)
 	_nav.hide();_footer.hide()
 	scroll.scroll_vertical=0
-	status=null;seed_editor=null;start_button=null;difficulty_picker=null;opening_hint=null
+	status=null;seed_editor=null;start_button=null;difficulty_picker=null;climate_picker=null;opening_hint=null
 
 func _flow(parent:Container,threshold:float=780.0)->BoxContainer:
 	var row:=BoxContainer.new()
@@ -319,6 +322,17 @@ func show_play() -> void:
 	opening_hint.tooltip_text="Opening construction stock also varies. No ongoing bonus; seed and population unchanged."
 	new_card.add_child(opening_hint)
 	difficulty_picker.item_selected.connect(func(_index:int):_refresh_opening_hint())
+	climate_picker=OptionButton.new()
+	climate_picker.name="WorldClimate"
+	climate_picker.custom_minimum_size.y=_touch_height()
+	climate_picker.add_theme_font_size_override("font_size",roundi(18.0*float(settings.menu_scale)))
+	climate_picker.tooltip_text="Changes weather, seasonal temperatures and rainfall, not the terrain or initial supplies."
+	for climate in ClimateScenarios.CLIMATE_IDS:
+		climate_picker.add_item("Climate: "+ClimateScenarios.climate_name(climate))
+		climate_picker.set_item_metadata(climate_picker.item_count-1,climate)
+	climate_picker.select(ClimateScenarios.CLIMATE_IDS.find("temperate"))
+	new_card.add_child(climate_picker)
+	climate_picker.item_selected.connect(func(_index:int):_refresh_opening_hint())
 	_refresh_opening_hint()
 	var native_card:=_card(primary_modes,true)
 	_tag(native_card,"02  /  AUTONOMOUS FOUNDERS",GOLD)
@@ -385,8 +399,13 @@ func requested_difficulty()->String:
 	var id:Variant=difficulty_picker.get_item_metadata(difficulty_picker.selected)
 	return id if Camp.valid_difficulty(id) else "normal"
 
+func requested_climate()->String:
+	if climate_picker==null or climate_picker.selected<0:return "temperate"
+	var id:Variant=climate_picker.get_item_metadata(climate_picker.selected)
+	return id if ClimateScenarios.valid_climate(id) else "temperate"
+
 func _refresh_opening_hint()->void:
-	if opening_hint!=null:opening_hint.text="1,500 × 1,500 km · 30 settlers. "+Camp.difficulty_summary(requested_difficulty())
+	if opening_hint!=null:opening_hint.text="1,500 × 1,500 km · 30 settlers. "+Camp.difficulty_summary(requested_difficulty())+" "+ClimateScenarios.climate_summary(requested_climate())+"."
 
 func _validate_seed(text_value: String) -> void:
 	var valid := text_value.is_empty() or (storage.canonical_seed(text_value) and text_value != "0")

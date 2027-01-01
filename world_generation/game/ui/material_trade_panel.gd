@@ -3,9 +3,13 @@ extends VBoxContainer
 ## only the explicit confirmation button submits the exact quote token.
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
+const BarterDesk=preload("res://game/ui/material_barter_panel.gd")
 var _view_provider:Callable
 var _quote_provider:Callable
 var _dispatch:Callable
+var _barter_quote_provider:Callable
+var _currency_box:VBoxContainer
+var _barter_desk
 var _site:=""
 var _quote:Dictionary={}
 var _key:Array=[]
@@ -37,25 +41,26 @@ var _touch_size:=Vector2.ZERO
 
 func _ready()->void:
 	name="MaterialTradeDesk"
-	var heading:=Label.new();heading.text="Goods trade · OriginCoin";add_child(heading)
-	_info=Label.new();_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;add_child(_info)
-	_direction=OptionButton.new();_direction.name="MaterialTradeDirection";_direction.fit_to_longest_item=false;_direction.custom_minimum_size.y=48;_direction.add_item("Sell to merchant");_direction.add_item("Buy from merchant");add_child(_direction)
-	var search_row:=HBoxContainer.new();add_child(search_row)
+	_currency_box=VBoxContainer.new();add_child(_currency_box)
+	var heading:=Label.new();heading.text="Goods trade · OriginCoin";_currency_box.add_child(heading)
+	_info=Label.new();_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_currency_box.add_child(_info)
+	_direction=OptionButton.new();_direction.name="MaterialTradeDirection";_direction.fit_to_longest_item=false;_direction.custom_minimum_size.y=48;_direction.add_item("Sell to merchant");_direction.add_item("Buy from merchant");_currency_box.add_child(_direction)
+	var search_row:=HBoxContainer.new();_currency_box.add_child(search_row)
 	_search=LineEdit.new();_search.name="MaterialTradeSearch";_search.placeholder_text="Find goods";_search.max_length=80;_search.clear_button_enabled=true;_search.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_search.custom_minimum_size.y=48;search_row.add_child(_search)
 	_stocked=Button.new();_stocked.name="MaterialTradeStocked";_stocked.text="Stocked";_stocked.toggle_mode=true;_stocked.tooltip_text="Show goods with owned stock when selling, or merchant stock when buying. A quote may still be refused.";_stocked.custom_minimum_size=Vector2(72,48);search_row.add_child(_stocked)
-	_filter_status=Label.new();_filter_status.name="MaterialTradeFilterStatus";_filter_status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_filter_status.hide();add_child(_filter_status)
-	_resource=OptionButton.new();_resource.name="MaterialTradeResource";_resource.fit_to_longest_item=false;_resource.custom_minimum_size.y=48;add_child(_resource)
-	var units_row:=HBoxContainer.new();add_child(units_row)
+	_filter_status=Label.new();_filter_status.name="MaterialTradeFilterStatus";_filter_status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_filter_status.hide();_currency_box.add_child(_filter_status)
+	_resource=OptionButton.new();_resource.name="MaterialTradeResource";_resource.fit_to_longest_item=false;_resource.custom_minimum_size.y=48;_currency_box.add_child(_resource)
+	var units_row:=HBoxContainer.new();_currency_box.add_child(units_row)
 	_units=SpinBox.new();_units.name="MaterialTradeUnits";_units.custom_minimum_size.y=48;_units.min_value=1;_units.max_value=24;_units.step=1;_units.rounded=true;_units.value=1;_units.size_flags_horizontal=Control.SIZE_EXPAND_FILL;units_row.add_child(_units)
 	max_button=Button.new();max_button.name="MaterialTradeMax";max_button.text="Max";max_button.custom_minimum_size=Vector2(64,48);max_button.tooltip_text="Review the largest valid trade without spending or transferring anything.";units_row.add_child(max_button);max_button.pressed.connect(_read_max_quote)
-	_history=Label.new();_history.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;add_child(_history)
-	_keep=SpinBox.new();_keep.name="ProtectedStock";_keep.prefix="Keep at least";_keep.min_value=0;_keep.max_value=1000000000;_keep.rounded=true;_keep.custom_minimum_size.y=48;add_child(_keep)
+	_history=Label.new();_history.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_currency_box.add_child(_history)
+	_keep=SpinBox.new();_keep.name="ProtectedStock";_keep.prefix="Keep at least";_keep.min_value=0;_keep.max_value=1000000000;_keep.rounded=true;_keep.custom_minimum_size.y=48;_currency_box.add_child(_keep)
 	_keep.value_changed.connect(func(_v):_forget_quote())
-	_winter_floor=Button.new();_winter_floor.name="UseWinterFuelFloor";_winter_floor.custom_minimum_size.y=48;_winter_floor.hide();add_child(_winter_floor)
+	_winter_floor=Button.new();_winter_floor.name="UseWinterFuelFloor";_winter_floor.custom_minimum_size.y=48;_winter_floor.hide();_currency_box.add_child(_winter_floor)
 	_winter_floor.pressed.connect(_use_winter_floor)
-	quote_button=Button.new();quote_button.name="MaterialTradeQuote";quote_button.text="Review trade quote";quote_button.custom_minimum_size.y=48;add_child(quote_button);quote_button.pressed.connect(_read_quote)
-	_quote_label=Label.new();_quote_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;add_child(_quote_label)
-	confirm_button=Button.new();confirm_button.name="ConfirmMaterialTrade";confirm_button.text="Confirm exact trade";confirm_button.custom_minimum_size.y=48;confirm_button.disabled=true;UITheme.apply_primary(confirm_button);add_child(confirm_button);confirm_button.pressed.connect(_confirm)
+	quote_button=Button.new();quote_button.name="MaterialTradeQuote";quote_button.text="Review trade quote";quote_button.custom_minimum_size.y=48;_currency_box.add_child(quote_button);quote_button.pressed.connect(_read_quote)
+	_quote_label=Label.new();_quote_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_currency_box.add_child(_quote_label)
+	confirm_button=Button.new();confirm_button.name="ConfirmMaterialTrade";confirm_button.text="Confirm exact trade";confirm_button.custom_minimum_size.y=48;confirm_button.disabled=true;UITheme.apply_primary(confirm_button);_currency_box.add_child(confirm_button);confirm_button.pressed.connect(_confirm)
 	_direction.item_selected.connect(func(_i):_filter_changed())
 	_search.text_changed.connect(func(_text):_filter_changed())
 	_stocked.toggled.connect(func(_on):_filter_changed())
@@ -65,6 +70,7 @@ func _ready()->void:
 		var action_name:String=control.name
 		control.button_down.connect(_arm_action.bind(action_name))
 		control.button_up.connect(_defer_disarm.bind(action_name))
+	_barter_desk=BarterDesk.new();add_child(_barter_desk);_barter_desk.configure(_barter_quote_provider,_dispatch)
 	get_viewport().size_changed.connect(_sync_touch_height)
 	_sync_touch_height()
 	hide()
@@ -134,11 +140,18 @@ func _use_winter_floor()->void:
 	_keep.value=maxf(_keep.value,float(forecast.required))
 	_forget_quote()
 
-func configure(view_provider:Callable,quote_provider:Callable,dispatch:Callable)->void:
-	_view_provider=view_provider;_quote_provider=quote_provider;_dispatch=dispatch
+func configure(view_provider:Callable,quote_provider:Callable,dispatch:Callable,barter_quote_provider:Callable=Callable())->void:
+	_view_provider=view_provider;_quote_provider=quote_provider;_dispatch=dispatch;_barter_quote_provider=barter_quote_provider
+	if is_instance_valid(_barter_desk):_barter_desk.configure(barter_quote_provider,dispatch)
 	clear()
 
 func clear()->void:
+	if is_instance_valid(_barter_desk):_barter_desk.clear()
+	if is_instance_valid(_currency_box):_currency_box.show()
+	_clear_currency()
+	hide()
+
+func _clear_currency()->void:
 	_syncing=true
 	if is_instance_valid(_keep):_keep.value=0
 	if is_instance_valid(_search):_search.text=""
@@ -152,7 +165,7 @@ func clear()->void:
 	_action_revision+=1
 	if is_instance_valid(confirm_button):confirm_button.disabled=true;_quote_label.text=""
 	if is_instance_valid(max_button):max_button.disabled=true
-	hide()
+	if is_instance_valid(quote_button):quote_button.disabled=true
 
 func _forget_quote()->void:
 	if _syncing:return
@@ -229,6 +242,11 @@ func refresh(site:String)->void:
 	if not is_instance_valid(quote_button) or not _view_provider.is_valid() or not _quote_provider.is_valid() or not _dispatch.is_valid():clear();return
 	var result:Variant=_view_provider.call(site)
 	if not result is Dictionary:clear();return
+	if bool(result.get("barter_mode",false)) and _barter_quote_provider.is_valid():
+		if _currency_box.visible:_clear_currency();_currency_box.hide()
+		_barter_desk.refresh(site,result);show();return
+	if not _currency_box.visible:
+		_barter_desk.clear();_currency_box.show();_clear_currency()
 	var rows:Array=result.get("rows",[])
 	var key:Array=[site,result.get("day",-1),result.get("serial",-1),result.get("ok",false),result.get("player_balance",0),result.get("merchant_balance",0),rows]
 	_site_ready=result.get("ok",false) and not result.get("history_full",false)

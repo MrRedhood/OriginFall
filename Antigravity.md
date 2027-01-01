@@ -231,3 +231,8 @@ Dot reviewed all 121 current keyword hypotheses for the 1,505 reference-only des
 
 ### AG-W09 exact disposition
 Standalone3/3 reviewed, terrain delta math is a design proposal, not active terraform. Existing world seed and local/far render/habitat authority remains unchanged; no competing owner. See precise blockers/acceptance plan `antigravity/modules/AG-W09/dot_review_20270101.md`.
+
+### 1 Jan 08:20 follow-up review
+- AG-W01 climate profiles partially integrated and actual Godot developer-stage 1,041/1,041. **Remaining:** physically consistent terrain bias; do not replace current continuous geography or double-apply climate. W02 five descriptors tested, but not accepted as actual geographic/scenario presets.
+- AG-W04/W06/W07/W09/M01 v2 standalone tests passed. New valid-interface adversarial observations demonstrate residual live-owner and replay gaps; see `docs/production/antigravity_v2_review_20270101.md` for exact commit identifiers and blockers. Do not present any of those as completed live simulation. Prioritize building/recipe-source batches and actual portable integration contracts.
+- Research growth target corrected by owner: **up to 20,000** meaningful technology entries, up to 500 branches, not a quota requiring exactly 20k. Prefer distinct supported unlocks and explicit effects; no filler.

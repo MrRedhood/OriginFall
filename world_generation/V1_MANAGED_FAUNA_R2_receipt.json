@@ -1,0 +1,252 @@
+{
+  "actual_etc2_ctex_bytes_after": 1748672,
+  "actual_etc2_ctex_bytes_before": 1748672,
+  "actual_etc2_hashes": {
+    "DomesticCat_Refined_mobile_CatAgouti_Refined_cat_R0_diffuse.jpg-042f90d5a4a340c9f851ed88c3bc1d07.etc2.ctex": "600075121481c4cd1cda7756b565b282601b95f1dcefcfff3b647baea88f62ed",
+    "DomesticCat_Refined_mobile_CatAgouti_Refined_cat_R1_diffuse.jpg-0bcc889481910f8dace0556123416f5e.etc2.ctex": "27a5f7d27fe7a5d06b3ca066c261e3d7e35e5564870d4780fc73f5cb1d6b8095",
+    "DomesticCat_Refined_mobile_cat_R0_normal.png-8ad3768e0b896a825c99d2225a66e88f.etc2.ctex": "564b52d3f6727a98565c87e7b8fb3b91a905766259eb36e5507b1b3b102d8f3e",
+    "DomesticCat_Refined_mobile_cat_R1_normal.png-b9e72c450e11caf9c69efce90dd4b81e.etc2.ctex": "4a88ab3832a801bafd364438289427ffb90efc5f37989021a091d3f5d37304e1",
+    "Donkey_Refined_mobile_Refined_donkey_R0_diffuse.jpg-e63261a496db5dbe1b2b2639b65e3fdb.etc2.ctex": "8aada0c82f00430951f447e147f74e8ecf694518c082ec565889e260e8448ea3",
+    "Donkey_Refined_mobile_Refined_donkey_R1_diffuse.jpg-a7d91cdfaf9b7690f88ed364efe6d216.etc2.ctex": "957e80e8d636d4f3eb1899eeafe6b6f1ef725f87ba303b74e53122a29bc4b382",
+    "Donkey_Refined_mobile_donkey_R0_normal.png-e0b622a3cae55e9e39a7bb18a03c8eb8.etc2.ctex": "0f543d38637271ae4836ff18f19671a4aa0c681b8100f717d170b53e015d2e5e",
+    "Donkey_Refined_mobile_donkey_R1_normal.png-3e7f6c054233922537012cd612ab51c3.etc2.ctex": "8a4b02412ff920b6a2737a380493efd4716c15b5709bbdbe44f26b0b936e7101",
+    "Mule_Refined_mobile_Refined_mule_R0_diffuse.jpg-2bf23c1bf7e85cdf10a02074fc9c2ef3.etc2.ctex": "d767235c7a263398368a96ca025f4032c60d8af59925612f9c2a7fa21c60a9a6",
+    "Mule_Refined_mobile_Refined_mule_R1_diffuse.jpg-d43aa35426675abbb30bd3994a3e0ce7.etc2.ctex": "55897189e07c9481028d91e94548bbdc4cb2e17a3b8fdf46bc82dc9228a62a16",
+    "Mule_Refined_mobile_mule_R0_normal.png-06d6550023d573bc8fc5ca565cb2f7f9.etc2.ctex": "3647ea22f279473f42ae11c7db4a23b583ddc50d874756e71546b68a3e716d93",
+    "Mule_Refined_mobile_mule_R1_normal.png-13f69609c1f1b67cbcc835c88c528eb4.etc2.ctex": "d23e38cf7b24e21a4a9aa368d057ecd83d8cffbcc0778552e013b8638b0a1b53",
+    "WaterBuffalo_Refined_mobile_Refined_waterbuffalo_R0_diffuse.jpg-725097c2b57acee214ca9e8538f27b06.etc2.ctex": "b2b8820f72874653dcbf12ebaa7b4f325446482505244b23d11c5528dd45ec5a",
+    "WaterBuffalo_Refined_mobile_Refined_waterbuffalo_R1_diffuse.jpg-97d8b6d4345bbb0f02ce0af4e0a641a7.etc2.ctex": "c7575f43abd43677aad99618f99e86a6a8677d75dd2a47e2db8bace03d23bbe8",
+    "WaterBuffalo_Refined_mobile_waterbuffalo_R0_normal.png-265eeea3f0bbd08a251c86d4797058eb.etc2.ctex": "b2bb79958ce258803c4dcb8d96be580aa348e6d0c00f47371168e3ad374df318",
+    "WaterBuffalo_Refined_mobile_waterbuffalo_R1_normal.png-e20753b90ea22eedec4cfe6fee4f163b.etc2.ctex": "abfd39473163cbb63c3e6a27369c51e2b1ad4cc2a6d5b4fc77fc7b5ab77742d7"
+  },
+  "actual_etc2_hashes_identical": true,
+  "actual_etc2_textures": 16,
+  "approved_packs": [
+    {
+      "bytes": 1724256,
+      "derivative_path": "assets/runtime/v1/fauna/Donkey_Refined_mobile.glb",
+      "derivative_sha256": "edb9e1a21959b29d4f4c669dccc0dabe45eaacb5cc62e7a1538ea1e0081ef0b1",
+      "models": [
+        {
+          "bones": 25,
+          "budget": 150,
+          "domestic_search": true,
+          "id": "PAN-000024",
+          "native_clips": [
+            "idle",
+            "walk",
+            "trot",
+            "run",
+            "graze_walk",
+            "alert",
+            "drink",
+            "groom",
+            "rest",
+            "rise",
+            "kick_defense",
+            "listen",
+            "stretch",
+            "hurt",
+            "death"
+          ],
+          "node": "PAN-000024_R2",
+          "r1_triangles": 418,
+          "triangles": 148
+        }
+      ],
+      "repository_path": "assets/runtime/fauna/Donkey_Refined_mobile.glb",
+      "source_bytes": 1705168,
+      "source_sha256": "3b17d876c3d8bde291d91eef0657128fa03fc0f59f7d7dcfeb2f8ed0e850ff7c"
+    },
+    {
+      "bytes": 1682928,
+      "derivative_path": "assets/runtime/v1/fauna/Mule_Refined_mobile.glb",
+      "derivative_sha256": "72f69477acfd180ce06a356283f7c5ead740570619a332b5c236af69b0bb83bc",
+      "models": [
+        {
+          "bones": 25,
+          "budget": 150,
+          "domestic_search": true,
+          "id": "PAN-000025",
+          "native_clips": [
+            "idle",
+            "walk",
+            "trot",
+            "run",
+            "graze_walk",
+            "alert",
+            "drink",
+            "groom",
+            "rest",
+            "rise",
+            "kick_defense",
+            "listen",
+            "stretch",
+            "hurt",
+            "death"
+          ],
+          "node": "PAN-000025_R2",
+          "r1_triangles": 420,
+          "triangles": 149
+        }
+      ],
+      "repository_path": "assets/runtime/fauna/Mule_Refined_mobile.glb",
+      "source_bytes": 1664168,
+      "source_sha256": "fa9406ad62ce9514fbb825bc99a123c57a14f0414a83aa249c572760ccdbc4c1"
+    },
+    {
+      "bytes": 1655292,
+      "derivative_path": "assets/runtime/v1/fauna/WaterBuffalo_Refined_mobile.glb",
+      "derivative_sha256": "08bc5353099fad33a06c63c63e25c511ab9c805c11d6862a07f685b1378692c2",
+      "models": [
+        {
+          "bones": 25,
+          "budget": 150,
+          "domestic_search": true,
+          "id": "PAN-000027",
+          "native_clips": [
+            "idle",
+            "walk",
+            "trot",
+            "run",
+            "graze_walk",
+            "alert",
+            "drink",
+            "wade",
+            "rest",
+            "rise",
+            "defense_display",
+            "listen",
+            "stretch",
+            "hurt",
+            "death"
+          ],
+          "node": "PAN-000027_R2",
+          "r1_triangles": 296,
+          "triangles": 148
+        }
+      ],
+      "repository_path": "assets/runtime/fauna/WaterBuffalo_Refined_mobile.glb",
+      "source_bytes": 1639620,
+      "source_sha256": "1dd2da0c15c0bcac54c5b20340b5e7a760e25c9a1e4a684714f42c8ccf1f74cf"
+    },
+    {
+      "bytes": 1647668,
+      "derivative_path": "assets/runtime/v1/fauna/DomesticCat_Refined_mobile.glb",
+      "derivative_sha256": "ed0f78416ab8f3bd61df7cc2dea7af517c33afa7b4898eb1e80c8cd8ba15b463",
+      "models": [
+        {
+          "bones": 23,
+          "budget": 150,
+          "domestic_search": true,
+          "id": "PAN-000050",
+          "native_clips": [
+            "idle",
+            "walk",
+            "trot",
+            "run",
+            "stalk",
+            "alert",
+            "drink",
+            "groom",
+            "rest",
+            "rise",
+            "social_rub",
+            "vocal_pose",
+            "pounce",
+            "hurt",
+            "death"
+          ],
+          "node": "PAN-000050_R2",
+          "r1_triangles": 327,
+          "triangles": 149
+        }
+      ],
+      "repository_path": "assets/runtime/fauna/DomesticCat_Refined_mobile.glb",
+      "source_bytes": 1631420,
+      "source_sha256": "13b6906813032f7588304df398b4df0541b9427dbce2a304fcfdc6dd30d4ceab"
+    }
+  ],
+  "baseline_commit": "0c75f42f106649af8e47381a431c6dbc5ea8c950",
+  "blender_version": "4.3.2",
+  "core_canonical_source_bytes": 269974308,
+  "geometry_bytes": 6710144,
+  "geometry_delta_bytes": 69768,
+  "gles_driver": "OpenGL API OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)",
+  "gles_presenter": "V1_DOMESTIC_FAR_QA checks=53 failures=0 models=4",
+  "godot_import": {
+    "checks": 100,
+    "failures": 0,
+    "models": [
+      {
+        "degenerate": 0,
+        "id": "PAN-000024",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 15,
+          "finite": true,
+          "poses": 60,
+          "sampled_vertices": 18540
+        },
+        "triangles": 148,
+        "vertices": 309
+      },
+      {
+        "degenerate": 0,
+        "id": "PAN-000025",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 15,
+          "finite": true,
+          "poses": 60,
+          "sampled_vertices": 18240
+        },
+        "triangles": 149,
+        "vertices": 304
+      },
+      {
+        "degenerate": 0,
+        "id": "PAN-000027",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 15,
+          "finite": true,
+          "poses": 60,
+          "sampled_vertices": 14700
+        },
+        "triangles": 148,
+        "vertices": 245
+      },
+      {
+        "degenerate": 0,
+        "id": "PAN-000050",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 15,
+          "finite": true,
+          "poses": 60,
+          "sampled_vertices": 15420
+        },
+        "triangles": 149,
+        "vertices": 257
+      }
+    ],
+    "sampled_vertices": 66900
+  },
+  "godot_version": "4.8.stable.official.6b1d9928d",
+  "headless_presenter": "V1_DOMESTIC_FAR_QA checks=49 failures=0 models=4",
+  "legacy_canonical_targets": 213,
+  "note_on_metadata": "The immutable source-reproduction output retains historical AG future_reference_only node extras. Live V1 admission is explicit in the separate verified descriptor; that historical recipe metadata is not gameplay permission.",
+  "physical_device_verified": false,
+  "purpose": "Actual V1 managed animal far-art only; same paid owners and native spawn roster, no additional packs, no original changes.",
+  "schema": 1,
+  "source_bytes": 6640376,
+  "staged_targets_v1": 179,
+  "texture_prepared_glb_bytes_after": 4414444,
+  "texture_prepared_glb_bytes_before": 4344696,
+  "texture_prepared_glb_delta_bytes": 69748
+}

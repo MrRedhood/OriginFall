@@ -177,6 +177,7 @@ func _select_crop(index:int)->void:
 	var crop:Dictionary=crops[index];selected_crop=str(crop.id)
 	crop_details.text="%d owned %s units committed • %d suitable growth days\nSow: %s · Harvest: %s\nExpected raw harvest: %d %s"%[int(crop.seed_units),str(crop.get("input_name","planting stock")),int(crop.growth_days),str(crop.sow_seasons),str(crop.harvest_seasons),int(crop.harvest_units),str(crop.output_name)]
 	crop_details.text+="\nOwned planting stock: %d; missing: %d"%[int(crop.get("seed_stock",0)),maxi(0,int(crop.seed_units)-int(crop.get("seed_stock",0)))]
+	if int(crop.get("seed_saving_pct",0))>0:crop_details.text+="\nResearched seed method: up to %d%% saving; %d units saved on this field."%[int(crop.seed_saving_pct),int(crop.seed_saved_units)]
 	if crop.has("straw_base_units"):crop_details.text+="\nPotential wheat straw: %d game units; actual harvest depends on weather, work and stock space."%int(crop.straw_base_units)
 	var reason:=str(crop.get("reason",""))
 	if not reason.is_empty():crop_details.text+="\n"+reason

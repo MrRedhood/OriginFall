@@ -26,6 +26,8 @@ var requested_start_seed:=0
 var requested_restore:=false
 var requested_virtual:=false
 var requested_difficulty:="normal"
+var requested_climate:="temperate"
+const ClimateScenarios=preload("res://game/scripts/virtual_world_environment.gd")
 const OpeningCamp=preload("res://game/scripts/settler_camp.gd")
 const FaunaRoster=preload("res://game/scripts/v1_roster_policy.gd")
 const VirtualWorld=preload("res://game/scripts/virtual_world.gd")
@@ -55,6 +57,11 @@ var render_window_km:=12
 func set_requested_difficulty(challenge:String)->bool:
 	if is_inside_tree() or requested_restore or not OpeningCamp.valid_difficulty(challenge):return false
 	requested_difficulty=challenge
+	return true
+
+func set_requested_climate(scenario:String)->bool:
+	if is_inside_tree() or requested_restore or not ClimateScenarios.valid_climate(scenario):return false
+	requested_climate=scenario
 	return true
 
 func set_virtual_world_requested()->void:
@@ -1446,6 +1453,7 @@ func _visible_region_status()->String:
 	var authority:Dictionary=virtual_regions.metrics()
 	var history:="No registered regional population or economic balances." if ledger.is_empty() else "%d registered residents • %d resource balances"%( [int(ledger.get("population",0)),ledger.get("stocks",{}).size()] )
 	var summary:="Region %d of %d • 10 × 10 km\n%s • mean elevation %.0f m • %.1f°C • rainfall %.1f mm/day\nTerrain/climate: five sampled locations, not full survey.\n%s\nRegional equation clock: day %d • %d recorded regions • %d coarse-owned • render window %d km."%[int(address.region_id)+1,int(authority.addressable_regions),regional.dominant_biome,float(regional.mean_elevation_m),float(regional.mean_temperature_c),float(regional.mean_rain_mm_day),history,int(authority.day),int(authority.regions),int(authority.coarse_regions),render_window_km]
+	if _is_virtual_world() and world.climate_scenario()!="temperate":summary+="\nClimate: "+ClimateScenarios.climate_name(world.climate_scenario())
 	if workshop!=null and workshop.camp!=null and workshop.camp.difficulty!="normal":summary+="\nOpening challenge: "+OpeningCamp.difficulty_name(workshop.camp.difficulty)
 	if workshop!=null and workshop.safety!=null:
 		var security:Dictionary=workshop.safety.view()
@@ -1888,7 +1896,7 @@ func _setup_workshop()->void:
 	construction_panel.bind_livestock_keeper_options(workshop.livestock_keeper_options)
 	construction_panel.bind_livestock_supply_check(workshop.livestock_supply_check)
 	construction_panel.bind_notice_board(_public_notice_board_view)
-	construction_panel.bind_material_trade(_material_trade_view,_material_trade_quote)
+	construction_panel.bind_material_trade(_material_trade_view,_material_trade_quote,_material_barter_quote)
 	if recipe_book!=null:recipe_book.bind_workshop(workshop.construction,workshop.production,_workshop_context)
 	workshop_dirty=true;workshop_last_day=-1;workshop_save="";pending_gather={};selected_natural_id="";pending_discovery=false;pending_loose=""
 
@@ -2043,10 +2051,10 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 		var ctx:=_workshop_context()
 		if ctx.is_empty():return {"ok":false,"reason":"Select a genuine local target."}
 		result=workshop.command_portable_shelter(cmd,float(ctx.lat),float(ctx.lon),_current_game_day())
-	elif str(cmd.get("action",""))=="confirm_material_trade":
+	elif str(cmd.get("action","")) in ["confirm_material_trade","confirm_material_barter"]:
 		var ctx:=_workshop_context()
 		if not ctx.has("lat") or not ctx.has("lon"):return {"ok":false,"reason":"Select a genuine local trade yard."}
-		result=workshop.command_material_trade(cmd,float(ctx.lat),float(ctx.lon),_current_game_day())
+		result=workshop.command_material_barter(cmd,float(ctx.lat),float(ctx.lon),_current_game_day()) if str(cmd.action)=="confirm_material_barter" else workshop.command_material_trade(cmd,float(ctx.lat),float(ctx.lon),_current_game_day())
 	elif str(cmd.get("action","")) in ["surface_bind","surface_clear"]:
 		var ctx:=_workshop_context()
 		if ctx.is_empty():return {"ok":false,"reason":"Select an actual collection worksite."}
@@ -2369,6 +2377,11 @@ func _material_trade_quote(instance_id:String,kind:String,resource:String,units:
 	if workshop==null or world==null or not workshop.ready or living==null or worker!=null or map_open:return {"ok":false,"reason":"Wait for a completed local city day."}
 	var p:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
 	return workshop.material_trade_quote(instance_id,kind,resource,units,p[0],p[1],_current_game_day())
+
+func _material_barter_quote(instance_id:String,give:String,give_units:int,take:String)->Dictionary:
+	if workshop==null or world==null or not workshop.ready or living==null or worker!=null or map_open:return {"ok":false,"reason":"Wait for a completed local city day."}
+	var p:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
+	return workshop.material_barter_quote(instance_id,give,give_units,take,p[0],p[1],_current_game_day())
 
 func _public_notice_board_view(instance_id:String)->Dictionary:
 	if workshop==null or world==null or not workshop.ready or living==null or worker!=null or map_open:return {"ok":false,"reason":"Wait for a completed local city day."}
@@ -2784,6 +2797,7 @@ func _process_workshop()->void:
 				construction_panel.bind_density_redevelopment(_density_redevelopment_quote)
 				construction_panel.bind_livestock_keeper_options(workshop.livestock_keeper_options)
 				construction_panel.bind_livestock_supply_check(workshop.livestock_supply_check)
+				construction_panel.bind_material_trade(_material_trade_view,_material_trade_quote,_material_barter_quote)
 				recipe_book.bind_workshop(workshop.construction,workshop.production,_workshop_context)
 				workshop_dirty=true
 				var view:Dictionary=restored.get("view",{})
@@ -2889,6 +2903,7 @@ func _start_new()->void:
 func _prepare_initial_world(seed:int,restore:bool=false):
 	var use_virtual:=requested_virtual and not restore
 	var virtual_side:int=VirtualCoordinates.SIDE_M
+	var climate_id:=requested_climate if use_virtual else "temperate"
 	var fauna_revision:=7 if use_virtual else 0
 	var flora_version:=World.FLORA_INDUSTRIAL_FIELDS if use_virtual else World.FLORA_SEED_STOCK
 	if restore:
@@ -2903,6 +2918,9 @@ func _prepare_initial_world(seed:int,restore:bool=false):
 					use_virtual=true;virtual_side=VirtualCoordinates.LEGACY_SIDE_M
 				else:use_virtual=saved_atlas==VirtualWorld.atlas_identity(seed)
 				if use_virtual:
+					var saved_climate:Variant=saved.data.get("climate_scenario","temperate")
+					if not ClimateScenarios.valid_climate(saved_climate) or (saved.data.has("climate_scenario") and saved_climate=="temperate") or (virtual_side==VirtualCoordinates.LEGACY_SIDE_M and saved_climate!="temperate"):return {"recovery_required":true}
+					climate_id=saved_climate
 					fauna_revision=FaunaRoster.revision_for_saved_digest(saved.data.get("ecology",{}).get("v1_fauna_roster_sha256"))
 					flora_version=World.saved_flora_revision(saved.data,seed)
 					if fauna_revision<0 or flora_version not in [World.FLORA_SEED_STOCK,World.FLORA_WILD_EXPANSION,World.FLORA_BOTANICAL_CLIPPING,World.FLORA_VEGETABLE_SEEDS,World.FLORA_SPECIALTY_FIELDS,World.FLORA_PERENNIAL_ORCHARDS,World.FLORA_WIDER_ORCHARDS,World.FLORA_INDUSTRIAL_FIELDS] or (virtual_side==VirtualCoordinates.LEGACY_SIDE_M and (fauna_revision!=0 or flora_version!=World.FLORA_SEED_STOCK)):return {"recovery_required":true}
@@ -2910,7 +2928,7 @@ func _prepare_initial_world(seed:int,restore:bool=false):
 	if restore and _v1_package() and not use_virtual:return {"recovery_required":true}
 	if use_virtual:
 		var virtual:=VirtualWorld.new()
-		return _prepared_world_result(virtual) if virtual.configure_virtual(seed,virtual_side,fauna_revision,flora_version) else null
+		return _prepared_world_result(virtual) if virtual.configure_virtual(seed,virtual_side,fauna_revision,flora_version,climate_id) else null
 	# Determine exact stored flora revision before materializing *anything*.
 	# Reference always uses its historic packaged geography. A new generated
 	# world opts into the appended supplemental layer; legacy restore stays 0.

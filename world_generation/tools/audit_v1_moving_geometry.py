@@ -14,6 +14,7 @@ from statistics import mean
 
 from generate_v1_geometry import source_file
 from v1_glb_geometry import GLB, digest
+from v1_domestic_geometry import read_domestic_rows,verify_domestic_pack
 
 
 def require(value, reason):
@@ -88,6 +89,14 @@ def main():
             fauna.append(rec)
     require(len(fauna) == 96 == len({r["id"] for r in fauna}), "Unexpected actual V1 revision 0–7 fauna coverage")
 
+    domestic=[]
+    for pack in read_domestic_rows(root/"world_generation"):
+        source=source_file(root,Path(pack["repository_path"]))
+        derivative=geometry/pack["derivative_path"]
+        require(digest(source)==pack["source_sha256"] and digest(derivative)==pack["derivative_sha256"],"Managed far-art source drift")
+        spec=pack["models"][0]
+        proof=verify_domestic_pack(GLB(source),GLB(derivative),spec)
+        domestic.append(proof)
     citizens = []
     registry = data("game/data/citizen_visual_registry_v1.json")["archetypes"]
     for item in registry:
@@ -145,6 +154,7 @@ def main():
     report = {
         "scope": "Actual geometry before texture staging; no physical-device performance claim",
         "fauna": {tier: summary(fauna, tier) for tier in ("R0", "R1", "R2")},
+        "search_only_managed_far":domestic,
         "fauna_r1_skinned": sum(r["R1"]["skinned"] for r in fauna),
         "fauna_legacy_r0_degenerate": sum(r["R0"]["degenerate"] for r in fauna),
         "citizens": {tier: summary(citizens, tier) for tier in ("R0", "R1", "R2")},

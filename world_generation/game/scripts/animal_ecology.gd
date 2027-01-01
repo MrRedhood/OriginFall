@@ -23,7 +23,7 @@ const MAX_MANAGED_RECEIPT_BYTES:=256
 const MAX_MANAGED_VALUE:=9007199254740991
 # Explicit fictional economy conversion: one existing edible carcass game
 # unit becomes one canonical stock unit, never biological kg or food advice.
-const CARCASS_RESOURCES={"FAU-000030":"deer_meat","FAU-000031":"rabbit_meat"}
+const CARCASS_RESOURCES={"FAU-000030":"deer_meat","FAU-000031":"rabbit_meat","FAU-000029":"boar_meat"}
 const CARCASS_WINDOW_TICKS:=DAY_TICKS
 const CARCASS_REACH_M:=160.0
 const CARCASS_MAX_TRANSFER:=10
@@ -257,9 +257,15 @@ func _carcass_valid(a:Dictionary)->bool:
 		return a.health>0 and a.action!="dead" and not a.has("death_reason") and a.carcass_created==0 and a.carcass_consumed==0 and a.carcass_remaining==0
 	return a.health==0 and a.action=="dead" and a.get("death_reason") is String and not a.death_reason.is_empty() and int(a.carcass_created)==capacity and int(a.carcass_consumed)+int(a.carcass_remaining)==capacity
 
+func _carcass_resource(species:String)->String:
+	# Preserve historical spherical/non-V2 save semantics. The added
+	# named species route belongs only to the current independent city.
+	if species==CitizenHunting.BOAR_ASSET and not CitizenHunting.enabled(world):return ""
+	return str(CARCASS_RESOURCES.get(species,""))
+
 func _claim_provenance_valid(a:Dictionary,max_tick:int)->bool:
 	if a.has("death_tick"):
-		if test_mode or a.alive or not (str(a.id).begins_with("W:") or str(a.id).begins_with("B:")) or not CARCASS_RESOURCES.has(a.species_id) or a.get("life_stage")=="juvenile" or a.get("owner")!="" or not _valid_care_integer(a.death_tick,max_tick) or not _valid_care_integer(a.get("last_action_tick"),max_tick) or int(a.death_tick)<int(a.last_action_tick):return false
+		if test_mode or a.alive or not (str(a.id).begins_with("W:") or str(a.id).begins_with("B:")) or _carcass_resource(str(a.species_id)).is_empty() or a.get("life_stage")=="juvenile" or a.get("owner")!="" or not _valid_care_integer(a.death_tick,max_tick) or not _valid_care_integer(a.get("last_action_tick"),max_tick) or int(a.death_tick)<int(a.last_action_tick):return false
 	if a.has("carcass_player_units"):
 		if not a.has("death_tick") or not _valid_care_integer(a.carcass_player_units,int(a.carcass_consumed)) or int(a.carcass_player_units)<1:return false
 	return true
@@ -703,16 +709,16 @@ func _kill(a:Dictionary,reason:String)->void:
 	_resolve_hand_feed(a.id,"lost",_feed_time())
 	a.carcass_created=_carcass_capacity(a)
 	a.carcass_remaining=a.carcass_created;a.carcass_consumed=0;a.death_reason=reason
-	if not test_mode and CARCASS_RESOURCES.has(a.species_id) and a.life_stage!="juvenile" and str(a.owner)=="" and (str(a.id).begins_with("W:") or str(a.id).begins_with("B:")):
+	if not test_mode and not _carcass_resource(str(a.species_id)).is_empty() and a.life_stage!="juvenile" and str(a.owner)=="" and (str(a.id).begins_with("W:") or str(a.id).begins_with("B:")):
 		# Daily approximation records death at its completed day boundary.
 		a.death_tick=fast_day*DAY_TICKS if fast_day>0 else tick
 	event_counts.deaths+=a.represented_count
 
 func carcass_offer(a:Dictionary)->Dictionary:
 	# Current read-only projection, no source creation and no stock grant.
-	if test_mode or a.is_empty() or not (str(a.id).begins_with("W:") or str(a.id).begins_with("B:")) or a.alive or int(a.carcass_remaining)<=0 or not a.has("death_tick") or not CARCASS_RESOURCES.has(a.species_id) or a.owner!="" or a.life_stage=="juvenile":return {}
+	if test_mode or a.is_empty() or not (str(a.id).begins_with("W:") or str(a.id).begins_with("B:")) or a.alive or int(a.carcass_remaining)<=0 or not a.has("death_tick") or _carcass_resource(str(a.species_id)).is_empty() or a.owner!="" or a.life_stage=="juvenile":return {}
 	if tick<int(a.death_tick) or tick-int(a.death_tick)>=CARCASS_WINDOW_TICKS:return {}
-	return {"resource_id":CARCASS_RESOURCES[a.species_id],"available":int(a.carcass_remaining)}
+	return {"resource_id":_carcass_resource(str(a.species_id)),"available":int(a.carcass_remaining)}
 
 func advance_citizen_hunt(camp,owner,stock,techs:Array,era:String,day:int,workers_already_used:int=0,named_capacity:int=-1)->Dictionary:
 	return CitizenHunting.advance_day(self,camp,owner,stock,techs,era,day,workers_already_used,named_capacity)
@@ -1696,7 +1702,7 @@ func _validate_claims(data:Dictionary,archived:Dictionary,max_tick:int)->bool:
 		if not r is Dictionary or r.size()!=8 or r.get("receipt_id")!=receipt or not r.get("source_id") is String:return false
 		var id:String=r.source_id
 		var a:Dictionary=data.entities.get(id,archived.get(id,{}))
-		if a.is_empty() or not a.has("death_tick") or not a.has("carcass_player_units") or (r.get("resource_id")!=CARCASS_RESOURCES.get(a.species_id) and not CitizenHunting.extra_claim_allowed(a,r,hunt_records)):return false
+		if a.is_empty() or not a.has("death_tick") or not a.has("carcass_player_units") or (r.get("resource_id")!=_carcass_resource(str(a.species_id)) and not CitizenHunting.extra_claim_allowed(a,r,hunt_records)):return false
 		for field in ["remaining_before","remaining_after"]:
 			if not _valid_care_integer(r.get(field),int(a.carcass_created)):return false
 		if not _valid_care_integer(r.get("units"),CARCASS_MAX_TRANSFER) or int(r.units)<1 or int(r.remaining_before)-int(r.remaining_after)!=int(r.units):return false

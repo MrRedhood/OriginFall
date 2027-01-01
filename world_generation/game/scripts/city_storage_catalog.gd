@@ -34,7 +34,15 @@ const AUX_STORES:={
 	"BLD-001829":["Coastal Reeds Intertidal Storage Shed","Neolithic",5,4,48,12,["common_reed","common_reed_culm","common_reed_fiber","common_reed_thatch","common_reed_leaves"],"Dry-ground reed custody only; no tidal-water construction, harvesting or preservation."],
 	"PBL-000076":["Pottery and ceramic market shop","Neolithic",10,8,250,50,["clay_pot","civilian_stock_clay_cooking_pot","civilian_stock_clay_griddle","civilian_stock_clay_water_jar"],"Manual custody of finished owned clay pots, cooking vessels, griddles and water jars only. Retail sales, ceramic manufacturing, autonomous transport and free stock are not implemented."],
 	"PBL-000086":["Winter clothing outfitter shop","Neolithic",10,8,250,50,["apparel_scraped_fur_winter_cloak","apparel_fur_lined_sleeping_mantle"],"Manual custody of already-owned winter cloaks and sleeping mantles only; the later Bronze Age garment recipes remain independently required. Retail sales, clothing manufacture, automatic equipment and warmth effects are not implemented here."],
-	"PBL-000090":["Rope and net supply shop","Neolithic",10,8,250,50,["hemp_rope","rawhide_cord"],"Manual custody of owned hemp rope and rawhide cord only. Nets, actual sales, manufacturing, automatic distribution and vessel or fishing bonuses are not implemented."]
+	"PBL-000090":["Rope and net supply shop","Neolithic",10,8,250,50,["hemp_rope","rawhide_cord"],"Manual custody of owned hemp rope and rawhide cord only. Nets, actual sales, manufacturing, automatic distribution and vessel or fishing bonuses are not implemented."],
+	"BLD-000131":["Log Sorting Yard","Neolithic",13,11,500,100,["oak_log","pine_log","birch_log","cedar_log","teak_log","beech_log","maple_log","ash_log","elm_log","spruce_log","fir_log","larch_log","mahogany_log","coast_redwood_log"],"Material sorting and separate dry-yard custody of the exact already-owned wood or fibre listed below. Each deposit reserves real stock by material. No log cutting, tree extraction, conversion, automatic delivery, sales or free stock."],
+	"BLD-000451":["Oak Sorting Yard","Neolithic",13,11,500,100,["oak_log","oak_branch","oak_bark"],"Material sorting and separate dry-yard custody of the exact already-owned wood or fibre listed below. Each deposit reserves real stock by material. No log cutting, tree extraction, conversion, automatic delivery, sales or free stock."],
+	"BLD-000452":["Pine Sorting Yard","Neolithic",13,11,500,100,["pine_log","stone_pine_log"],"Material sorting and separate dry-yard custody of the exact already-owned wood or fibre listed below. Each deposit reserves real stock by material. No log cutting, tree extraction, conversion, automatic delivery, sales or free stock."],
+	"BLD-000453":["Birch Sorting Yard","Neolithic",13,11,500,100,["birch_log","birch_bark"],"Material sorting and separate dry-yard custody of the exact already-owned wood or fibre listed below. Each deposit reserves real stock by material. No log cutting, tree extraction, conversion, automatic delivery, sales or free stock."],
+	"BLD-000454":["Bamboo Sorting Yard","Neolithic",13,11,500,100,["bamboo_culm"],"Material sorting and separate dry-yard custody of the exact already-owned wood or fibre listed below. Each deposit reserves real stock by material. No log cutting, tree extraction, conversion, automatic delivery, sales or free stock."],
+	"BLD-000455":["Cedar Sorting Yard","Neolithic",13,11,500,100,["cedar_log"],"Material sorting and separate dry-yard custody of the exact already-owned wood or fibre listed below. Each deposit reserves real stock by material. No log cutting, tree extraction, conversion, automatic delivery, sales or free stock."],
+	"BLD-000456":["Teak Sorting Yard","Neolithic",13,11,500,100,["teak_log"],"Material sorting and separate dry-yard custody of the exact already-owned wood or fibre listed below. Each deposit reserves real stock by material. No log cutting, tree extraction, conversion, automatic delivery, sales or free stock."],
+	"BLD-000458":["Willow Sorting Yard","Neolithic",13,11,500,100,["willow_branch","willow_twig","willow_bark_strips"],"Material sorting and separate dry-yard custody of the exact already-owned wood or fibre listed below. Each deposit reserves real stock by material. No log cutting, tree extraction, conversion, automatic delivery, sales or free stock."]
 }
 # Nine original nodes from the already-staged Starter Market pack; no new
 # GLB/card payload or change to historical paid reservations is required.
@@ -47,6 +55,10 @@ const AUX_AUTHORED_TRIANGLES:={
 	"PBL-000090":{"R0":248,"R1":176,"R2":92}
 }
 static func aux_authored(id:String)->bool:return AUX_AUTHORED_TRIANGLES.has(id)
+# The new compact timber yard records use the same original researched placement
+# entitlement as the authored supply shops. Old empty preview shells remain inert.
+const WOOD_SORTING_IDS:=["BLD-000131","BLD-000451","BLD-000452","BLD-000453","BLD-000454","BLD-000455","BLD-000456","BLD-000458"]
+static func aux_guarded(id:String)->bool:return aux_authored(id) or id in WOOD_SORTING_IDS
 const AUX_HAUL:="BLD-000781"
 static func aux_has(id:String)->bool:return AUX_STORES.has(id)
 static func aux_matches(d:Dictionary)->bool:

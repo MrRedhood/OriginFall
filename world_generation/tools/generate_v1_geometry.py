@@ -14,6 +14,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 from v1_glb_geometry import digest
+from v1_domestic_geometry import read_domestic_rows, domestic_plan_rows
 
 PLAN="world_generation/game/data/v1_geometry_plan.json"
 OVERLAY="world_generation/game/data/v1_geometry_overlay.json"
@@ -71,8 +72,9 @@ def main():
     overlay=load_json(root/OVERLAY)
     if plan.get("schema")!=1 or overlay.get("schema")!=1 or plan.get("baseline")!=overlay.get("baseline"):
         raise ValueError("Geometry plan/overlay version mismatch")
+    plan["lods"] += domestic_plan_rows(root/"world_generation")
     expected={}
-    for row in overlay["packs"]:
+    for row in overlay["packs"]+read_domestic_rows(root/"world_generation"):
         path=str(safe_rel(row["repository_path"],("assets","runtime")))
         if path in expected:raise ValueError("Duplicate canonical geometry source")
         expected[path]=row

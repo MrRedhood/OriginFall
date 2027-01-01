@@ -16,6 +16,7 @@ const MagnetiteMargin=preload("res://game/scripts/river_magnetite_margin_stock.g
 const PumiceMargin=preload("res://game/scripts/pumice_margin_stock.gd")
 const SpringSeep=preload("res://game/scripts/spring_seep_stock.gd")
 const HaliteCoast=preload("res://game/scripts/halite_coast_stock.gd")
+const SilicaNodule=preload("res://game/scripts/silica_nodule_stock.gd")
 const BAMBOO_SCHEMA:=3
 const REED_POOL_SCHEMA:=2
 const LEGACY_SCHEMA:=1
@@ -56,6 +57,9 @@ func _init(source_ecology,stock_backend)->void:
 	if WildSeedSites.enabled(world) and not production.catalog.has_resource(GraniteMargin.RESOURCE):return
 	if SpringSeep.enabled(world) and not production.catalog.has_resource(SpringSeep.RESOURCE):return
 	if HaliteCoast.enabled(world) and not production.catalog.has_resource(HaliteCoast.RESOURCE):return
+	if SilicaNodule.enabled(world):
+		for id in SilicaNodule.RESOURCES:
+			if not production.catalog.has_resource(id):return
 	if Botanical.enabled(world):
 		for asset in Botanical.PRODUCTS:
 			if not production.catalog.has_resource(str(Botanical.PRODUCTS[asset][0])):return
@@ -131,7 +135,25 @@ static func has_nearby_original_sand(world,lat:float,lon:float)->bool:
 			if s.water=="none" and int(s.get("ocean",0))==0 and int(s.get("landform_id",0)) in [21,22,23,39] and float(s.get("freshwater_distance_m",INF))<=48.0 and source_near_river(world,center[0],center[1]):return true
 	return false
 
-static func geographic_source(world,row:int,col:int)->Dictionary:
+# Resolve the pre-existing authoritative source for a neighboring cell;
+# never a recursive call into the newly added silica policy itself.
+static func has_nearby_limestone(world,lat:float,lon:float)->bool:
+	var visited:Dictionary={}
+	for i in 8:
+		var angle:=float(i)*PI/4.0
+		for reach in [32.0,64.0,96.0]:
+			var p:Array=world.geodesic(lat,lon,reach*cos(angle),reach*sin(angle))
+			if not world.valid_location(p[0],p[1]):continue
+			var ix:=source_indices(world,p[0],p[1])
+			if visited.has(ix):continue
+			visited[ix]=true
+			var center:=source_point(world,ix[0],ix[1])
+			if center.is_empty() or world.distance_m(lat,lon,center[0],center[1])>SilicaNodule.REACH_M:continue
+			var prior:=geographic_source(world,ix[0],ix[1],false)
+			if prior.get("resource_id")=="limestone":return true
+	return false
+
+static func geographic_source(world,row:int,col:int,allow_silica:bool=true)->Dictionary:
 	var pt:=source_point(world,row,col)
 	if pt.is_empty():return {}
 	var lat:float=pt[0];var lon:float=pt[1]
@@ -174,7 +196,10 @@ static func geographic_source(world,row:int,col:int)->Dictionary:
 		if not magnetite.is_empty():return magnetite
 		var spring:=SpringSeep.candidate(world,row,col,lat,lon,s)
 		if not spring.is_empty():return spring
-		return HaliteCoast.candidate(world,row,col,lat,lon,s)
+		var salt:=HaliteCoast.candidate(world,row,col,lat,lon,s)
+		if not salt.is_empty():return salt
+		if not allow_silica:return {}
+		return SilicaNodule.candidate(world,row,col,lat,lon,s,has_nearby_limestone)
 	var capacity:=20+floori(n*17) if kind=="water" else 10+floori(n*13)
 	var source_id:="SITE:%s:%s:%s:%s"%[world.world_seed,row,col,resource]
 	var evidence:="Actual freshwater sampled point" if kind=="water" else "Actual eligible terrestrial landform; finite loose surface material only"
@@ -404,6 +429,9 @@ func quote(id:String,lat:float,lon:float,era:String,permitted:bool=false,crew:bo
 	if HaliteCoast.is_crust(d):
 		if _wild_seed_occupation_guard.is_valid() and not str(_wild_seed_occupation_guard.call(float(d.lat),float(d.lon),0.0)).is_empty():return {"ready":false,"reason":"Salt crust is covered by construction"}
 		if not HaliteCoast.route_accessible(world,lat,lon,d,clock):return {"ready":false,"reason":"Salt crust requires safe dry unfrozen access"}
+	if SilicaNodule.is_nodule(d):
+		if _wild_seed_occupation_guard.is_valid() and not str(_wild_seed_occupation_guard.call(float(d.lat),float(d.lon),0.0)).is_empty():return {"ready":false,"reason":"Silica nodule is covered by construction"}
+		if not SilicaNodule.route_accessible(world,lat,lon,d,clock):return {"ready":false,"reason":"Silica nodules require safe dry local access"}
 	if SpringSeep.is_spring(d):
 		if _wild_seed_occupation_guard.is_valid() and not str(_wild_seed_occupation_guard.call(float(d.lat),float(d.lon),0.0)).is_empty():return {"ready":false,"reason":"Spring seep is covered by construction"}
 		if not SpringSeep.route_accessible(world,lat,lon,d,clock):return {"ready":false,"reason":"Spring seep requires an open, unfrozen source and safe dry access"}
@@ -605,6 +633,7 @@ func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)-
 		if d.resource_id==BallClayMargin.RESOURCE and d.evidence.contains(BallClayMargin.POLICY) and not WildSeedSites.accessible(world,float(d.lat),float(d.lon),int(r.day)):return false
 		if SpringSeep.is_spring(d) and not SpringSeep.water_open(world,d,int(r.day)):return false
 		if HaliteCoast.is_crust(d) and not HaliteCoast.accessible(world,float(d.lat),float(d.lon),int(r.day)):return false
+		if SilicaNodule.is_nodule(d) and not SilicaNodule.accessible(world,float(d.lat),float(d.lon),int(r.day)):return false
 		if r.has("worker_id"):
 			if not r.worker_id is String or not _request_ok(r.worker_id) or int(r.units)>EXACT_SOURCE_WORKER_MAX or not (SpringSeep.is_spring(d) or HaliteCoast.is_crust(d)):return false
 			var worker_day:="%d:%s"%[int(r.day),r.worker_id]

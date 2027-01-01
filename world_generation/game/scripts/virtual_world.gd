@@ -19,7 +19,11 @@ func fauna_revision()->int:return fauna_roster_revision
 func virtual_contract() -> String:
 	return Coordinates.contract_for(side_length_m)
 
-func configure_virtual(seed: int, side_m: int = Coordinates.SIDE_M, fauna_revision:int=0,flora_version:int=FLORA_SEED_STOCK) -> bool:
+func climate_scenario()->String:
+	return environment.climate_id
+
+func configure_virtual(seed: int, side_m: int = Coordinates.SIDE_M, fauna_revision:int=0,flora_version:int=FLORA_SEED_STOCK,climate_id:String="temperate") -> bool:
+	if not VirtualEnvironment.valid_climate(climate_id) or (side_m==Coordinates.LEGACY_SIDE_M and climate_id!="temperate"):return false
 	if not Coordinates.supported_side(side_m) or fauna_revision not in [0,1,2,3,4,5,6,7] or flora_version not in [FLORA_SEED_STOCK,FLORA_WILD_EXPANSION,FLORA_BOTANICAL_CLIPPING,FLORA_VEGETABLE_SEEDS,FLORA_SPECIALTY_FIELDS,FLORA_PERENNIAL_ORCHARDS,FLORA_WIDER_ORCHARDS,FLORA_INDUSTRIAL_FIELDS] or (side_m==Coordinates.LEGACY_SIDE_M and (fauna_revision!=0 or flora_version!=FLORA_SEED_STOCK)):return false
 	fauna_roster_revision=fauna_revision
 	side_length_m=side_m
@@ -30,7 +34,7 @@ func configure_virtual(seed: int, side_m: int = Coordinates.SIDE_M, fauna_revisi
 	features.seasons.assign(["Spring","Summer","Autumn","Winter","Wet season","Dry season"])
 	features.oceans.assign([{"id":1,"name":"Coastal water"}])
 	environment = VirtualEnvironment.new()
-	if not environment.configure_virtual(seed):return false
+	if not environment.configure_virtual(seed,climate_id):return false
 	terrain.configure(seed,side_length_m)
 	set_anchor(0.0,0.0)
 	return true
@@ -127,6 +131,7 @@ func environment_hash()->String:
 	ctx.start(HashingContext.HASH_SHA256)
 	ctx.update(("%s:%s:%s" % [virtual_contract(),str(world_seed),"terrain1" if side_length_m==Coordinates.LEGACY_SIDE_M else "terrain2"]).to_utf8_buffer())
 	ctx.update(environment.profile_source_bytes)
+	if climate_scenario()!="temperate":ctx.update((":climate-scenario-v1:"+climate_scenario()).to_utf8_buffer())
 	return ctx.finish().hex_encode()
 
 func floating_shore_witness(lat:float,lon:float,source:Dictionary)->Array:

@@ -3,6 +3,7 @@ extends RefCounted
 ## construction and recipe prerequisites; age, stock, labor and site checks
 ## remain in the workshop. No automatic technology grants from age alone.
 const Playability=preload("res://game/scripts/city_playability.gd")
+const SeedEfficiency=preload("res://game/scripts/city_seed_efficiency.gd")
 const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
@@ -160,6 +161,12 @@ func bind(owner,catalog,base:Array)->void:
 		_node("agriculture_basic","Field Cultivation Methods",ages.find("Neolithic"),3)
 		_node("agriculture_irrigated","Irrigated Crop Methods",ages.find("Neolithic"),3,"agriculture_basic")
 		_node("agriculture_specialized","Specialized Fibre & Oilseed Crops",ages.find("Copper Age"),5,"agriculture_basic")
+		# These are new actual field methods, not retroactively required
+		# prerequisites for previously purchased agriculture or farm plans.
+		var seed_selection:=_node(SeedEfficiency.SELECTION,"Seed Grading & Spacing",ages.find(SeedEfficiency.SELECTION_ERA),0,"agriculture_basic")
+		seed_selection.methods=["Reduce owned field propagation stock required for future sowings by up to 10%; whole-unit rounding, one-unit minimum, original crop labor, weather, seasons and yield remain."]
+		var seed_precision:=_node(SeedEfficiency.PRECISION,"Precision Seed Allocation",ages.find(SeedEfficiency.PRECISION_ERA),0,SeedEfficiency.SELECTION)
+		seed_precision.methods=["Reduce owned field propagation stock by up to 20%, replacing the earlier rate (no stacking). Manual/automatic sowing and seed-reserve estimates use the same exact cost; earlier paid cycles remain unchanged."]
 	# Mechanical effects are executed by the construction authority; these
 	# entries unlock real methods, not additional copies of the same assets.
 	var construction_levels:Dictionary={
