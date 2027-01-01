@@ -357,3 +357,15 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 - **Asset changes:** None (standalone natural-world module proposal).
 - **Integration:** Dot reviews and hooks as an additive disease/rotation layer alongside the existing farm/early-harvest owner.
 - **Next agent:** **AG-W07** (perennial orchard lifecycle module) or **AG-M01** (data-only mod/biome/era pack schema & validator).
+
+### 2027-01-01 07:48 IST — Antigravity — Task AG-W07
+- **State:** standalone implemented and tested — ready for Dot review/integration (released; **NOT in-game**)
+- **Base main SHA / result commit SHA:** `75f152fd` / committing & pushing next
+- **Exclusive paths:** `antigravity/tools/ag_w07_perennial_orchard.py`, `antigravity/tests/test_ag_w07_perennial_orchard.py` (2 tests), `antigravity/modules/AG-W07/README.md`.
+- **What changed:** Delivered a standalone deterministic perennial orchard lifecycle owner (`sapling -> young -> mature -> senescent -> dead -> removed`) with finite sapling debit, disease severity scaling, seasonal fruit harvest (once per year, mature/senescent only), one-time timber recovery on removal, authoritative `known_workers`, one shift per `(worker_id, day)`, finite numeric checks, and full semantic + stage/age invariant + SHA-256 `digest` validation on JSON save/restore. Zero live runtime or asset edits.
+- **Evidence:**
+  - `python3 antigravity/tests/test_ag_w07_perennial_orchard.py -v` → 2/2 OK in 0.005s.
+  - Godot/CI checks: **unrun — Dot cloud required**.
+- **Asset changes:** None (standalone natural-world module proposal).
+- **Integration:** Dot reviews against existing orchard mechanics before any additive live wiring.
+- **Next agent:** **AG-M01** (data-only mod/biome/era pack schema, ID collision & dependency checker) or **AG-W01** (deterministic climate/difficulty scenario math).
