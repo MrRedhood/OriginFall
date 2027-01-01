@@ -1,4 +1,6 @@
 extends "res://game/tests/verify_city_blueprint_planning.gd"
+const RecoveryPanel=preload("res://game/astra/recovery_panel.gd")
+const Recovery=preload("res://game/astra/household_recovery.gd")
 const PanelUI=preload("res://game/astra/watch_panel.gd")
 const Response=preload("res://game/astra/city_incident_response.gd")
 const Watch=preload("res://game/scripts/city_safety_buildings.gd")
@@ -141,13 +143,159 @@ func run()->void:
 	panel._send.pressed.emit()
 	check(net.travel().get("eta",0)>eta,"Storm slows the route")
 	panel.advance(8)
+	var review:=RecoveryPanel.new()
+	root.add_child(review)
+	panel.recovery_requested.connect(func(when,home):
+		review.bind(net,s,when,home,"BLD-001341",w.from_global_meters(750030,750080),safe)
+		panel.hide())
 	var reserve:int=s.production.available("rainwater")
 	panel._observe.pressed.emit()
 	var last:Dictionary=net.snapshot().back()
 	check(last.day==day and last.get("dispatch",{}).get("outcome")=="stood_down" and last.dispatch.elapsed==8,"Stand down records actual travel")
 	check(last.receipt.is_empty() and s.production.available("rainwater")==reserve and not c.is_operational(target),"No water spent or protection after stand down")
 	check(Journal.valid_snapshot(journal.snapshot(),day) and s.production.audit().valid,"Two-day journal and stock ownership")
+	check(panel._send.visible and panel._send.text=="Review housing" and not panel._send.disabled,"Housing follow-up available after stand down")
+	panel._send.pressed.emit()
+	check(review.visible and not panel.visible and review._site==target and review._event==day and review._request.disabled,"Actual incident opens correct household case")
+	review.queue_free()
 	panel.queue_free()
 	await process_frame
+	await recovery_trial(s,w,net,day,target)
 	print("ASTRA_DISPATCH_QA checks=",checks," failures=",failures)
 	quit(int(failures>0))
+func recovery_trial(s,w,net,day:int,target:String)->void:
+	var c=s.construction
+	var incident:=day
+	var before:=_state(s)
+	var first:=Recovery.report(net,s,day,incident,target)
+	print("RECOVERY_START ",first)
+	check(not first.is_empty() and first.state=="burning" and not first.can_request,"Affected residents attached to exact fire")
+	if first.is_empty():return
+	check(Recovery.report(net,s,day,incident-1,target).is_empty() and Recovery.report(net,s,day+1,incident,target).is_empty(),"Unrelated day rejected")
+	check(Recovery.repair(net,s,first).is_empty() and _state(s)==before,"No repair while burning")
+	w.burning=false
+	w.storm=false
+	day+=1
+	if not _advance(s,day):check(false,"Next day");return
+	check(not net.settle(day,"observe").is_empty(),"Rain ends fire")
+	var current:=Recovery.report(net,s,day,incident,target)
+	print("RECOVERY_AFTER ",current)
+	var tent:="BLD-001341"
+	var point:Array=w.from_global_meters(750030,750080)
+	print("SHELTER_GATE ",s.research.gates.get(tent)," ",s.current_era())
+	check(Recovery.shelter(net,s,day,incident,target,tent,point).is_empty(),"No bypass of shelter research")
+	for gate in ["family_1_industry","portable_shelters"]:
+		if not s.research.purchased.has(gate):
+			var bought:Dictionary=s.command({"api":1,"action":"research_unlock","research_id":gate},day)
+			check(bought.ok,"Existing ordered gate "+gate+" "+str(bought))
+	check(Recovery.shelter(net,s,day,incident,target,Watch.WATCH,point).is_empty() and Recovery.shelter(net,s,day,incident,target,tent,[NAN,0]).is_empty(),"Unknown shelter or invalid cursor cannot request a plan")
+	check(Recovery.shelter(net,s,day,incident,target,tent,w.from_global_meters(750081,750069)).is_empty(),"Occupied footprint rejected")
+	var offer:=Recovery.shelter(net,s,day,incident,target,tent,point)
+	print("OFFER ",offer)
+	check(not offer.is_empty() and not offer.ready and offer.missing.has("linen_cloth"),"Missing cloth prevents building")
+	if offer.is_empty():return
+	var ui:=RecoveryPanel.new()
+	root.add_child(ui)
+	var area:=Rect2(12,8,616,304)
+	ui.bind(net,s,incident,target,tent,point,area)
+	await process_frame
+	await process_frame
+	check(ui.visible and area.encloses(ui.get_rect()) and ui._place.size.y>=48 and ui._request.size.y>=48,"Safe recovery controls")
+	check(ui._place.disabled and ui._details.text.contains("linen cloth") and ui._details.text.contains(first.rows[0].name),"Affected names and exact missing goods displayed")
+	var untouched:=_state(s)
+	ui._close.pressed.emit()
+	check(not ui.visible and ui._close.size.y>=48 and Recovery.place(net,s,offer).is_empty() and _state(s)==untouched,"Close and underfunded plan cannot change stock")
+	ui.bind(net,s,incident,target,tent,point,area)
+	for key in offer.missing:
+		check(s.production.credit_external(key,int(offer.missing[key]),"fixture:relief:"+key),"Explicit limited supply "+key)
+	offer=Recovery.shelter(net,s,day,incident,target,tent,point)
+	var fake:=offer.duplicate(true)
+	fake.materials.clear()
+	check(Recovery.place(net,s,fake).is_empty(),"Edited bill rejected")
+	ui.refresh()
+	var old_count:int=c.instance_count()
+	ui._place.pressed.emit()
+	check(c.instance_count()==old_count+1 and ui._place.disabled,"Panel creates a single shelter plan")
+	var tent_id:=""
+	for row in c.list_instances():
+		if row.definition_id==tent:tent_id=row.id
+	if tent_id.is_empty():check(false,"No new tent");return
+	check(not c.is_operational(tent_id) and Recovery.place(net,s,offer).is_empty(),"No instant shelter or duplicate plan")
+	check(s.command({"api":1,"action":"set_crew","instance_id":tent_id,"workers":4},day).ok,"Request four builders")
+	var named:=false
+	for i in 12:
+		day+=1
+		if not _advance(s,day):check(false,"Shelter advancement");return
+		check(not net.settle(day,"observe").is_empty(),"Settle quiet workday")
+		if {"role":"builder","station":tent_id} in s.careers.view().actual_shifts.values():named=true
+		if c.is_operational(tent_id):break
+	check(named and c.is_operational(tent_id),"Real named labor opens temporary shelter")
+	for i in c.definition(tent).stages.size():
+		check(s.production.reservation(c._stage_receipt(tent_id,i)).get("status")=="consumed","Exact paid shelter stage "+str(i))
+	current=Recovery.report(net,s,day,incident,target)
+	print("SHELTER_RESULT ",current," ",s.survival._current_households().sites.get(tent_id))
+	check(not current.is_empty() and current.can_request,"Available repair crew and materials")
+	if current.is_empty():return
+	ui.refresh()
+	check(not ui._request.disabled,"Repair available after fire")
+	var leaves:int=s.production.available("oak_leaf")
+	check(s.production.reserve_inputs({"oak_leaf":leaves},"fixture:relief:held"),"Prior competing order")
+	ui._request.pressed.emit()
+	check(ui._request.disabled and ui._details.text.contains("Short by") and not c.repair_in_progress(target),"Changed stock refreshes panel and blocks work")
+	check(Recovery.repair(net,s,current).is_empty() and not Recovery.report(net,s,day,incident,target).can_request,"Stale repair cannot spend held leaves")
+	check(s.production.release_reservation("fixture:relief:held"),"Competing order released")
+	current=Recovery.report(net,s,day,incident,target)
+	ui.refresh()
+	ui._request.pressed.emit()
+	check(c.repair_in_progress(target) and ui._request.disabled and Recovery.repair(net,s,current).is_empty(),"One ordinary repair request")
+	if not c.repair_in_progress(target):return
+	check(s.command({"api":1,"action":"set_crew","instance_id":target,"workers":0},day).ok,"Request no labor")
+	day+=1
+	check(_advance(s,day) and not net.settle(day,"observe").is_empty() and Recovery.report(net,s,day,incident,target).state=="repairing" and not c.is_operational(target),"No worker, no recovery")
+	check(s.command({"api":1,"action":"set_crew","instance_id":target,"workers":3},day).ok,"Request willing repair crew")
+	named=false
+	for i in 6:
+		day+=1
+		if not _advance(s,day):check(false,"Repair advance");return
+		check(not net.settle(day,"observe").is_empty(),"Settle repair day")
+		if {"role":"builder","station":target} in s.careers.view().actual_shifts.values():named=true
+		if c.is_operational(target):break
+	var final:=Recovery.report(net,s,day,incident,target)
+	print("RECOVERED ",final)
+	check(named and final.state=="repaired" and final.operational and final.restored_day==day and not final.can_request,"Paid named recovery recorded once")
+	check(s.production.reservation(final.receipt).get("status")=="consumed" and s.production.available("oak_leaf")==leaves-3 and s.production.audit().valid,"Ledger confirms exactly one repair")
+	check(final.counts.unassigned==2 and current.rows.size()==2,"Building completion alone does not grant a residence")
+	var more:Array=[]
+	var large:="BLD-001346"
+	for stage in c.definition(large).stages:
+		for res in stage.materials:
+			check(s.production.credit_external(res,int(stage.materials[res])*3,"fixture:district-tents:"+res),"Finite expansion "+res)
+	for i in 3:
+		var extra:=place(s,large,750110+i*21,750043)
+		if not extra.ok:check(false,"Expansion blocked "+str(extra));return
+		more.append(extra.instance.id)
+		check(s.command({"api":1,"action":"set_crew","instance_id":extra.instance.id,"workers":4},day).ok,"Expansion work request")
+	for i in 15:
+		day+=1
+		if not _advance(s,day):check(false,"Housing expansion day");return
+		check(not net.settle(day,"observe").is_empty(),"Paid district workday")
+		if more.all(func(id):return c.is_operational(id)):break
+	for id in more:
+		for i in c.definition(large).stages.size():
+			check(s.production.reservation(c._stage_receipt(id,i)).get("status")=="consumed","No free expansion stage")
+	var covered:=Recovery.report(net,s,day,incident,target)
+	print("RELIEF_COVERED ",covered)
+	ui.refresh()
+	check(ui._place.disabled and ui._request.disabled and ui._details.text.contains("interim") and ui._details.text.contains("Repair paid"),"Panel separates interim residence and completed work")
+	var log:Dictionary=net._journal.snapshot()
+	var restored:=Journal.new()
+	check(restored.restore(JSON.parse_string(JSON.stringify(log)),day) and restored.snapshot().entries.size()==log.entries.size(),"Household decisions survive journal restore")
+	var entries:Array=restored.entries.filter(func(row):return row.kind=="decision")
+	check(entries.size()==2 and entries[0].text.contains(tent_id) and entries[1].text.contains(target),"Only successful requests enter the decision record")
+	ui.queue_free()
+	await process_frame
+	check(covered.counts.unassigned==0 and covered.counts.planned==0 and covered.counts.interim>0 and s.survival.living_count()==30,"Named displaced residents now have actual registrations")
+	for resident in covered.rows:
+		var home:Dictionary=s.survival.home_report(resident.person,day)
+		check(home.get("settled",false) and home.site==resident.bed and home.residents+home.reserved<=home.capacity and c.is_operational(home.site),"Occupied home has real capacity")
+	check(Recovery.shelter(net,s,day,incident,target,tent,point).is_empty() and s.production.audit().valid,"No extra emergency building when covered")

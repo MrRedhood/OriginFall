@@ -206,3 +206,24 @@
 
 ### 2027-01-01 16:14 IST — Astra cloud — AS-P09/D01/D04/Q06/Q07 review submission
 - Godot 4.8.stable.official.6b1d9928d --headless -s game/astra/verify_dispatch.gd 68/68 (heat + fire 7,780 before and 3,980 after, exactly three water), verify_incidents.gd 148/148. bash -n astra/verification/combined.sh passed. Full expanded runner not rerun in this pass. Dependencies and host hooks in astra/incidents/README.md. No live owners, official acceptance or CI edits. Next integrate trusted elapsed time and incident receipts under Dot review, then formal emergency service training and evacuation.
+
+### 2027-01-01 16:18 IST — Astra cloud — AS-D05/P01/Q07 — post-fire housing and paid recovery
+- Checked current main 7cb7f23, both handovers, household planner, ordinary maintenance and temporary shelter APIs. Claim astra/incidents recovery module, panel and dispatch tests, astra/README.md. Use existing household registrations and paid construction. No new saved resident, inventory or repair authority.
+
+### 2027-01-01 16:19 IST — Astra cloud — AS-D05 controlled trial — day-six closure
+- Samir and Kiran lost the two beds when the watch stood down. Day 7 repair quote requires three oak leaves, one willow twig and eight hours. Existing fixture helper attempts day-zero research when called on day 7. Replace with current-day research_unlock commands. Check shortage, stale quote, construction receipts, zero-worker delay and actual daily assignment.
+
+### 2027-01-01 16:20 IST — Astra cloud — AS-D05 paid test — bed plan is separate from repair
+- verify_dispatch 98/98. Paid temporary building BLD-001341 opened on day 9 after named work and two consumed receipts. Day 11 original repair consumed 3 oak leaves and 1 willow twig but neither displaced person held a confirmed bed in this town of 30 and eight beds. Keep current survival priorities. Add real, separately paid additional sites for full capacity and validate named interim assignments. Expose review, current resource shortfalls and explicit actions on a recovery panel.
+
+### 2027-01-01 16:20 IST — Astra cloud — AS-D05 capacity proof
+- 120/120 verify_dispatch. Three additional independently funded eight-bed shelters bring supply from eight to 32 by day 15. Original two displaced people registered at distinct interim sites with occupancy and reservations within real capacity. Add panel confirmation checks. Drop the town-wide pending tent scan in favor of ordinary per-footprint collision and current-day review.
+
+### 2027-01-01 16:21 IST — Astra cloud — AS-D04/D05/Q06 incident-to-recovery navigation
+- Extended dispatch 125/125, incident 148/148, portable shelters 850/850 and portable session 34/34. Add explicit affected-home selection to the incident result, record only accepted construction requests in the existing journal, validate its save roundtrip and reject stale or forged reviews.
+
+### 2027-01-01 16:22 IST — Astra cloud — AS-D05/Q07 navigation and journal evidence
+- 129/129 through real watch outcome selection and two accepted journal decisions, serialized and restored. Adding close/reopen and invalid location, changed occupancy and insufficient stock tests before handoff.
+
+### 2027-01-01 16:22 IST — Astra cloud — AS-D05/P01/D04/Q06/Q07 — submitted household follow-up
+- Base 7cb7f23315dc08e516b37198df503aa2112d226d. Godot 4.8 headless -s game/astra/verify_dispatch.gd 132/132, game/astra/verify_incidents.gd 148/148, game/tests/verify_city_portable_shelters.gd 850/850 and game/tests/verify_city_portable_session.gd 34/34. Affected-home selection, safe-area panel, named registrations, replayed journal decisions, blocked cursors, unpaid/stale and duplicate rejection verified. See astra/incidents/README.md. No automatic migration, free materials, salvage, full incident save activation, CI or physical device claim. Dot must wire the host and trusted event replay. Only exclusive proposals changed.

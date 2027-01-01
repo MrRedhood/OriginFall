@@ -40,7 +40,7 @@ The source checklist is [Astra6.3.md](../Astra6.3.md). Only U01 and U03 are chec
 | T01, T08 | Main barter and currency tested with proposed orders | Broader progression and acceptance |
 | T02, T03, T04, T06, T07 | Carrier, order, stock floor and load planning | More partners, recurring dispatch, labor and full automatic priorities |
 | T05 | Open | Visitor arrivals and culture services |
-| D01, D02, D04, D05 | Controlled fire, routed watch, lower-left journal and paid repair | Live orchestration, evacuation, recovery and event choices |
+| D01, D02, D04, D05 | Controlled fire, routed watch, journal, paid repair and confirmed interim registrations | Live orchestration, evacuation, salvage and whole-session replay |
 | D03 | Open | Epidemic and contamination chains |
 | M03 | Read-only mock interface | Real host compatibility and authorized integration |
 | Q04, Q12 | Receipt ceiling, research replay, household and pedestrian stress | Full town at scale and sustainable long-save strategy |

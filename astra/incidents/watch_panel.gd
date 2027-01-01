@@ -1,5 +1,6 @@
 extends PanelContainer
 ## Proposed host binds one incident day. Never advance time from UI frames.
+signal recovery_requested(event_day:int,home:String)
 var _net
 var _safety
 var _careers
@@ -94,7 +95,11 @@ func _refresh()->void:
 		_send.text="On the way" if _send.disabled else "Use 3 water"
 
 func _act()->void:
-	if _closed or _send.disabled:return
+	if _send.disabled:return
+	if _closed:
+		if _choices.visible and _choices.selected>=0:
+			recovery_requested.emit(_day,str(_choices.get_item_metadata(_choices.selected)))
+		return
 	if _net.travel().is_empty():
 		if _net.dispatch(_day,_selected,_safety,_careers).is_empty():
 			_result.text="Unavailable. Check the road, watch staff and water reserve."
@@ -116,6 +121,20 @@ func _finish(choice:String,target:String)->void:
 	_choices.hide()
 	_send.hide()
 	_observe.text="Close"
+	if not record.displaced.is_empty() and not recovery_requested.get_connections().is_empty():
+		var groups:Dictionary={}
+		for id in record.displaced.values():groups[id]=int(groups.get(id,0))+1
+		var homes:Array=groups.keys()
+		homes.sort()
+		_choices.clear()
+		for id in homes:
+			_choices.add_item("%s · %d displaced"%[id,groups[id]])
+			_choices.set_item_metadata(_choices.item_count-1,id)
+		_choices.disabled=false
+		_choices.show()
+		_send.text="Review housing"
+		_send.disabled=false
+		_send.show()
 	_description.text="Day %d · %d sites damaged · %d residents displaced"%[_day,record.sites.size(),record.displaced.size()]
 	_result.text="%d rainwater used · %d without a replacement bed"%[0 if record.receipt.is_empty() else 3,record.bed_plan.values().count("")]
 
