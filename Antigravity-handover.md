@@ -297,3 +297,15 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 - **Asset changes:** None locally.
 - **Integration:** Dot runs its pinned canopy simplification pipeline (modeled on `antigravity/tools/ag_flora_tree_future_r2.py`) across the 8 SHA-verified packs, preserves original cards/UVs/materials/wind compatibility, and checks the `policy_gate` bounds.
 - **Next agent:** P0 #5 (`AG-A05` prioritized early-survival source-chain root gap proposals) or P1 natural-world standalone modules (`AG-W03` sustainable forestry / `AG-W04` persistent fisheries).
+
+### 2027-01-01 07:25 IST — Antigravity — Task AG-W05-SPRING
+- **State:** standalone implemented and tested — ready for Dot review/integration (released; **NOT in-game**)
+- **Base main SHA / result commit SHA:** `6710151a` / committing & pushing next
+- **Exclusive paths:** `antigravity/tools/ag_w05_spring_water_source.py`, `antigravity/tests/test_ag_w05_spring_water_source.py` (4 tests), `antigravity/modules/AG-W05/README.md`.
+- **What changed:** Delivered a standalone deterministic finite natural `spring_water` extraction owner targeting the #1 missing terminal root in `docs/production/executable_recipe_gap_roots_20270101.md` (`47` direct dependent recipes / `35` hypothetical single-root closures). Produces **only** exact `spring_water` (no river/lake/rainwater aliases), deterministic cell seeding (`elevation_m >= 40`, `moisture >= 0.25`, `on_dry_land=True`, 12% gate), finite aquifer pool `18..42` units, seasonal daily recharge, per-shift worker cap `1..6`, unique receipt enforcement, depletion/duplicate/forged/backward-clock rejection, and SHA-256-verified JSON save/restore. Zero live runtime or `production_catalog.json` edits.
+- **Evidence:**
+  - `python3 antigravity/tests/test_ag_w05_spring_water_source.py -v` → 4/4 OK in 0.008s (determinism/terrain gate, conservation/depletion/recharge, duplicate/forged/invalid claims, save/restore round-trip + tamper rejection).
+  - Godot/CI checks: **unrun — Dot cloud required**.
+- **Asset changes:** None (natural terrain extraction owner proposal).
+- **Integration:** Port into Dot's live loose-source / water-source owner with an additive optional save key so legacy saves remain inert; re-run `audit_recipe_gap_roots.py` after Godot integration.
+- **Next agent:** P1 standalone **AG-W03** sustainable mature-forest harvest/replant module or **AG-W04** persistent shoreline fishery module.
