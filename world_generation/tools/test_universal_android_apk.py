@@ -6,8 +6,9 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
-from verify_android_preview_apk import verify_native_tree
+from verify_android_preview_apk import verify_native_tree, verify_size_budget
 import smoke_android_preview as smoke
 import test_android_soak_stage as stage
 import prepare_android_soak_stage as prepare
@@ -20,6 +21,21 @@ class UniversalAPKTests(unittest.TestCase):
         self.assertEqual(verify_native_tree('x86_64',[abis[0]],[libs[0]]),[libs[0]])
         for wrong_abis,wrong_libs in ((abis[:-1],libs), (abis+[abis[0]],libs), (abis,libs[:-1]), (abis,libs[:-1]+['lib/x86/not_godot.so']), (abis,libs+['lib/riscv64/libgodot_android.so'])):
             with self.assertRaises(RuntimeError):verify_native_tree('universal',wrong_abis,wrong_libs)
+
+    def test_universal_budget_preserves_original_per_abi_and_full_limits(self):
+        m=1024**2
+        def e(name,packed,raw):return SimpleNamespace(filename=name,compress_size=packed*m,file_size=raw*m)
+        abis=['x86_64','arm64-v8a','armeabi-v7a','x86']
+        libs=[e(f'lib/{abi}/libgodot_android.so',25,70) for abi in abis]
+        _, rows=verify_size_budget('universal',460*m,libs+[e('assets/content',360,390)])
+        self.assertTrue(all(row['equivalent_apk_bytes']==385*m and row['equivalent_unpacked_bytes']==460*m for row in rows.values()))
+        # Full cap remains separate even if each equivalent would fit.
+        big=[e(f'lib/{abi}/libgodot_android.so',60,170) for abi in abis]
+        with self.assertRaisesRegex(RuntimeError,'complete package cap'):verify_size_budget('universal',513*m,big)
+        with self.assertRaisesRegex(RuntimeError,'complete unpacked cap'):verify_size_budget('universal',480*m,big+[e('assets/content',120,350)])
+        with self.assertRaisesRegex(RuntimeError,'original 400 MiB'):verify_size_budget('universal',476*m,libs)
+        with self.assertRaisesRegex(RuntimeError,'original 700 MiB'):verify_size_budget('universal',460*m,libs+[e('assets/content',360,631)])
+        with self.assertRaisesRegex(RuntimeError,'original 400 MiB'):verify_size_budget('x86_64',401*m,[libs[0]])
 
     def test_universal_install_forces_lane_and_rejects_wrong_installed_abi(self):
         for expected,actual in [('x86_64','x86_64'),('armeabi-v7a','armeabi-v7a'),('arm64-v8a','arm64-v8a'),('arm64-v8a','x86_64'),('arm64-v8a','')]:
