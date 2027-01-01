@@ -82,7 +82,7 @@ def main():
     p.add_argument('--expected-abi',choices=['x86_64','armeabi-v7a','arm64-v8a'],default='x86_64')
     args=p.parse_args();out=args.output;out.mkdir(parents=True,exist_ok=True)
     report=json.loads(args.static_report.read_text())
-    if report.get('native_abi')!=args.expected_abi or set(report.get('integrated_native_libraries',{}))!={'libcanonical.so','libworkforce.so','liboriginai.so'}:
+    if report.get('native_abi')!='universal' or args.expected_abi not in report.get('native_abis',[]) or set(report.get('integrated_native_libraries',{}).get(args.expected_abi,{}))!={'libcanonical.so','libworkforce.so','liboriginai.so'}:
         raise RuntimeError('No verified matching integrated ABI APK report')
     with args.apk.open('rb') as f:
         if hashlib.file_digest(f,'sha256').hexdigest()!=report.get('sha256'):
@@ -103,7 +103,7 @@ def main():
         if education is not None:context['ci_fullscreen_education']=education
         if shell('pm','list','packages',APP).strip():
             if 'Success' not in adb('uninstall',APP,check=False):raise RuntimeError('Could not remove CI-only package')
-        install_checked_apk(args.apk,out)
+        install_checked_apk(args.apk,out,args.expected_abi)
         adb('logcat','-c')
         (out/'launch.txt').write_text(shell('am','start','-W','-n',APP+'/'+report['launcher_activity'],timeout=120))
         deadline=time.monotonic()+60

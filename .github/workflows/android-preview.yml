@@ -151,27 +151,17 @@ jobs:
           pathlib.Path(sys.argv[2]).write_text(json.dumps(report,indent=2))
           print("LINUX_ACTUAL_PREVIEW_OK",report["chunks"],report["animal_entities"],report["plant_entities"])
           PY
-      - name: Build and verify Android 7+ APKs for all three ABI targets
+      - name: Build and verify one universal Android 7+ APK
         shell: bash
         run: |
           set -euo pipefail
           source "$RUNNER_TEMP/originfall-toolchain/env.sh"
-          for abi in arm64-v8a armeabi-v7a x86_64; do
-            case "$abi" in
-              arm64-v8a) preset='OriginFall Preview ARM64' ;;
-              armeabi-v7a) preset='OriginFall Preview ARMv7' ;;
-              x86_64) preset='OriginFall Preview x86_64' ;;
-            esac
-            apk="$RUNNER_TEMP/preview-apks/OriginFall-preview-$abi.apk"
-            python3 world_generation/tools/run_preview_measured.py --log "$RUNNER_TEMP/preview-reports/export-$abi.log" --report "$RUNNER_TEMP/preview-reports/export-$abi-metrics.json" --timeout 900 -- "$GODOT_BIN" --headless --path "$RUNNER_TEMP/originfall-export" --export-debug "$preset" "$apk"
-            test -s "$apk"
-            python3 world_generation/tools/verify_android_preview_apk.py --apk "$apk" --abi "$abi" --sdk "$ANDROID_SDK_ROOT" --stage-manifest "$RUNNER_TEMP/originfall-export.manifest.json" --texture-report "$RUNNER_TEMP/preview-reports/textures.json" --report "$RUNNER_TEMP/preview-apks/$abi-static.json"
-          done
+          apk="$RUNNER_TEMP/preview-apks/OriginFall-preview-universal.apk"
+          python3 world_generation/tools/run_preview_measured.py --log "$RUNNER_TEMP/preview-reports/export-universal.log" --report "$RUNNER_TEMP/preview-reports/export-universal-metrics.json" --timeout 900 -- "$GODOT_BIN" --headless --path "$RUNNER_TEMP/originfall-export" --export-debug "OriginFall Preview Universal" "$apk"
+          test -s "$apk"
+          python3 world_generation/tools/verify_android_preview_apk.py --apk "$apk" --abi "universal" --sdk "$ANDROID_SDK_ROOT" --stage-manifest "$RUNNER_TEMP/originfall-export.manifest.json" --texture-report "$RUNNER_TEMP/preview-reports/textures.json" --report "$RUNNER_TEMP/preview-apks/universal-static.json"
           cd "$RUNNER_TEMP/preview-apks"
-          sha256sum *.apk > SHA256SUMS.txt
-          for abi in arm64-v8a armeabi-v7a x86_64; do
-            sha256sum "OriginFall-preview-$abi.apk" > "SHA256SUMS-$abi.txt"
-          done
+          sha256sum "OriginFall-preview-universal.apk" > SHA256SUMS.txt
       - name: Save private build reports
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -180,36 +170,14 @@ jobs:
           path: ${{ runner.temp }}/preview-reports/
           retention-days: 5
           if-no-files-found: error
-      - name: Upload checked arm64-v8a APK and receipt
+      - name: Upload checked universal APK and receipt
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: originfall-preview-apk-arm64-v8a
+          name: originfall-preview-apk-universal
           path: |
-            ${{ runner.temp }}/preview-apks/OriginFall-preview-arm64-v8a.apk
-            ${{ runner.temp }}/preview-apks/arm64-v8a-static.json
-            ${{ runner.temp }}/preview-apks/SHA256SUMS-arm64-v8a.txt
-          retention-days: 5
-          compression-level: 0
-          if-no-files-found: error
-      - name: Upload checked armeabi-v7a APK and receipt
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: originfall-preview-apk-armeabi-v7a
-          path: |
-            ${{ runner.temp }}/preview-apks/OriginFall-preview-armeabi-v7a.apk
-            ${{ runner.temp }}/preview-apks/armeabi-v7a-static.json
-            ${{ runner.temp }}/preview-apks/SHA256SUMS-armeabi-v7a.txt
-          retention-days: 5
-          compression-level: 0
-          if-no-files-found: error
-      - name: Upload checked x86_64 APK and receipt
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: originfall-preview-apk-x86_64
-          path: |
-            ${{ runner.temp }}/preview-apks/OriginFall-preview-x86_64.apk
-            ${{ runner.temp }}/preview-apks/x86_64-static.json
-            ${{ runner.temp }}/preview-apks/SHA256SUMS-x86_64.txt
+            ${{ runner.temp }}/preview-apks/OriginFall-preview-universal.apk
+            ${{ runner.temp }}/preview-apks/universal-static.json
+            ${{ runner.temp }}/preview-apks/SHA256SUMS.txt
           retention-days: 5
           compression-level: 0
           if-no-files-found: error
@@ -226,15 +194,12 @@ jobs:
           - api: 24
             target: default
             abi: x86_64
-            artifact_pattern: originfall-preview-apk-x86_64
           - api: 30
             target: google_apis
             abi: x86_64
-            artifact_pattern: originfall-preview-apk-x86_64
           - api: 30
             target: google_apis
             abi: armeabi-v7a
-            artifact_pattern: originfall-preview-apk-armeabi-v7a
           # Actual API35 ARM64-translated gameplay passed 52380061007.
           # Older API30 ARM64 repeatedly fails in its legacy translator
           # (retained failure receipt). API35 is the ARM64 translated gate;
@@ -242,7 +207,6 @@ jobs:
           - api: 35
             target: google_apis
             abi: arm64-v8a
-            artifact_pattern: originfall-preview-apk-arm64-v8a
     steps:
       - name: Read smoke verifier only
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -253,16 +217,15 @@ jobs:
           sparse-checkout: |
             /world_generation/tools/smoke_android_preview.py
             /world_generation/tools/run_android_runtime_matrix.sh
-      - name: Download exact single-ABI APK
+      - name: Download exact universal APK
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          pattern: ${{ matrix.artifact_pattern }}
-          merge-multiple: true
+          name: originfall-preview-apk-universal
           path: ${{ runner.temp }}/preview-apks
       - name: Confirm exact build artifact checksums
         run: |
           cd "$RUNNER_TEMP/preview-apks"
-          for sums in SHA256SUMS-*.txt; do sha256sum --check "$sums"; done
+          sha256sum --check SHA256SUMS.txt
       - name: Configure JDK 17
         uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
         with:

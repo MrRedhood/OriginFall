@@ -29,6 +29,29 @@ class NativeVerifier(unittest.TestCase):
             z.writestr('assets/native/integrated/canonical.gdextension','fixture')
             if problem!='metadata':z.writestr('assets/native/integrated/workforce.gdextension','fixture')
         return apk,{'libraries':{abi:expected}}
+    def universal_fixture(self,problem=None):
+        single=[self.fixture(abi,problem if abi=='x86' else None) for abi in ABI_MACHINE]
+        root=tempfile.TemporaryDirectory();self.addCleanup(root.cleanup)
+        apk=Path(root.name)/'universal.apk'
+        libraries={}
+        with zipfile.ZipFile(apk,'w') as z:
+            for source,native in single:
+                libraries.update(native['libraries'])
+                with zipfile.ZipFile(source) as inp:
+                    for n in inp.namelist():
+                        if n.startswith('lib/') or n not in z.namelist():
+                            z.writestr(n,inp.read(n))
+        return apk,{'libraries':libraries}
+    def test_universal_all_four_abis(self):
+        apk,native=self.universal_fixture()
+        self.assertEqual(verify_native(apk,'universal',native),native['libraries'])
+    def test_universal_reject_missing_changed_wrong_duplicate(self):
+        for bad in ['missing','changed','architecture','duplicate']:
+            apk,native=self.universal_fixture(bad)
+            with self.assertRaises(ValueError,msg=bad):verify_native(apk,'universal',native)
+        apk,native=self.universal_fixture()
+        del native['libraries']['x86']
+        with self.assertRaises(ValueError):verify_native(apk,'universal',native)
     def test_all_abis(self):
         for abi in ABI_MACHINE:
             apk,native=self.fixture(abi);self.assertEqual(verify_native(apk,abi,native),native['libraries'][abi])

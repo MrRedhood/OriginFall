@@ -12,7 +12,7 @@ failed=0
 run_one() {
     local abi=$1
     shift
-    if ! python3 "$script" --apk "$apks/OriginFall-preview-$abi.apk" --static-report "$apks/$abi-static.json" --expected-api "$api" --output "$reports/$abi" "$@"; then
+    if ! python3 "$script" --apk "$apks/OriginFall-preview-universal.apk" --static-report "$apks/universal-static.json" --expected-api "$api" --expected-abi "$abi" --output "$reports/$abi" "$@"; then
         failed=1
     fi
 }

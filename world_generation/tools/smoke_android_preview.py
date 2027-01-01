@@ -647,7 +647,7 @@ def screenshot_world_pixels(path):
         if count>=middle:median=value;break
     return {"width":width,"height":height,"crop_y":[y0,y1],"pixels":total,"exact_black_fraction":round(black/total,6),"median_luma":median}
 
-def install_checked_apk(apk,out):
+def install_checked_apk(apk,out,expected_abi=None):
     """API24 predates modern install streaming. Separate transfer and PM work.
     Record both durations and guest capacity; fail explicitly at either stage.
     Only called after dedicated-emulator/API/ABI verification in main().
@@ -667,13 +667,25 @@ def install_checked_apk(apk,out):
             raise RuntimeError('APK guest transfer size mismatch')
         stats['guest_bytes']=int(remote_bytes)
         stage=time.monotonic()
-        output=shell('pm','install','-r',remote,timeout=720)
+        # Explicit package-manager ABI override forces translated ARM execution
+        # from the same universal APK on an x86_64 emulator.
+        args=['pm','install','-r']
+        if expected_abi is not None:args+=['--abi',expected_abi]
+        output=shell(*args,remote,timeout=720)
         stats['package_manager_s']=round(time.monotonic()-stage,3)
         stats['package_manager_result']=output[-400:]
         if 'Success' not in output.splitlines():
             raise RuntimeError('APK install did not report Success: '+output[-300:])
         if not shell('pm','path',APP,timeout=30).startswith('package:'):
             raise RuntimeError('Package not installed after package manager response')
+        if expected_abi is not None:
+            package=shell('dumpsys','package',APP,timeout=30)
+            (out/'installed-package-abi.txt').write_text(package)
+            match=re.search(r'^\s*primaryCpuAbi=(\S+)\s*$',package,re.M)
+            stats['expected_abi']=expected_abi
+            stats['installed_primary_abi']=match.group(1) if match else None
+            if stats['installed_primary_abi']!=expected_abi:
+                raise RuntimeError('Installed package primary ABI differs from requested lane')
         stats['ok']=True
     except Exception as exc:
         stats.update(ok=False,error=str(exc))
@@ -691,18 +703,25 @@ def main():
     p.add_argument("--apk",type=Path,required=True)
     p.add_argument("--static-report",type=Path,required=True)
     p.add_argument("--expected-api",type=int,required=True)
+    p.add_argument("--expected-abi",choices=["arm64-v8a","armeabi-v7a","x86","x86_64"],help="Explicit selected ABI of a checked universal APK")
     p.add_argument("--allow-unsupported-translated",action="store_true")
     p.add_argument("--output",type=Path,required=True)
     a=p.parse_args()
     a.output.mkdir(parents=True,exist_ok=True)
     static=json.loads(a.static_report.read_text(encoding="utf-8"))
-    abi=static["native_abi"]
+    universal=static["native_abi"]=="universal"
+    if universal:
+        if not a.expected_abi or set(static.get("native_abis",[]))!={"arm64-v8a","armeabi-v7a","x86","x86_64"}:raise RuntimeError("Universal report requires the exact four verified ABIs and explicit runtime lane")
+        abi=a.expected_abi
+    else:
+        abi=static["native_abi"]
+        if a.expected_abi and a.expected_abi!=abi:raise RuntimeError("Runtime lane differs from checked single-ABI APK")
     api=int(getprop("ro.build.version.sdk"))
     abi_list=getprop("ro.product.cpu.abilist").split(",")
     primary=getprop("ro.product.cpu.abi")
     native_bridge=getprop("ro.dalvik.vm.native.bridge")
     translated=abi!=primary
-    context={"schema":1,"api":api,"emulator_gpu_request":"swangle","guest_opengles_version_property":getprop("ro.opengles.version"),"device_model":getprop("ro.product.model"),"device_primary_abi":primary,"device_abis":abi_list,"apk_abi":abi,"native_bridge":native_bridge,"translated_execution":translated,"emulator":True,"physical_android":False}
+    context={"schema":1,"api":api,"emulator_gpu_request":"swangle","guest_opengles_version_property":getprop("ro.opengles.version"),"device_model":getprop("ro.product.model"),"device_primary_abi":primary,"device_abis":abi_list,"apk_abi":abi,"artifact_abi":static["native_abi"],"native_bridge":native_bridge,"translated_execution":translated,"emulator":True,"physical_android":False}
     if api!=a.expected_api:raise RuntimeError(f"Unexpected emulator API: {api}")
     if getprop("ro.kernel.qemu") not in ("1","true"):
         raise RuntimeError("This script is only for the explicitly created CI emulator, not a connected user's real phone.")
@@ -725,7 +744,7 @@ def main():
             if "Success" not in result:raise RuntimeError("Failed to remove prior CI-only package")
         with a.apk.open("rb") as f:
             if hashlib.file_digest(f,"sha256").hexdigest()!=static.get("sha256"):raise RuntimeError("APK differs from checked artifact")
-        install_checked_apk(a.apk,a.output)
+        install_checked_apk(a.apk,a.output,abi if universal else None)
         adb("logcat","-c")
         # Keep the actual launcher receipt even if a translated process crashes
         # before pidof can observe it. Previous reports could not diagnose

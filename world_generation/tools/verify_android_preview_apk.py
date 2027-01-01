@@ -11,6 +11,7 @@ import zipfile
 
 MAX_APK_BYTES = 400 * 1024**2
 MAX_UNPACKED_BYTES = 700 * 1024**2
+UNIVERSAL_ABIS = {"arm64-v8a", "armeabi-v7a", "x86", "x86_64"}
 
 def run(*cmd):
     return subprocess.check_output([str(x) for x in cmd], stderr=subprocess.STDOUT, text=True)
@@ -19,10 +20,21 @@ def need(ok, description):
     if not ok:
         raise RuntimeError(description)
 
+def expected_abis(abi):
+    return UNIVERSAL_ABIS.copy() if abi == "universal" else {abi}
+
+def verify_native_tree(abi, badging_abis, names):
+    expected=expected_abis(abi)
+    need(len(badging_abis)==len(expected) and set(badging_abis)==expected, f"Unexpected native architectures {badging_abis}")
+    native=[n for n in names if n.startswith("lib/") and n.endswith(".so")]
+    need(native and {n.split("/")[1] for n in native}==expected,"APK native library tree mismatch")
+    need(all(f"lib/{arch}/libgodot_android.so" in native for arch in expected),"Missing real Godot native library for an admitted ABI")
+    return native
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--apk", type=Path, required=True)
-    p.add_argument("--abi", choices=["arm64-v8a","armeabi-v7a","x86_64"], required=True)
+    p.add_argument("--abi", choices=["arm64-v8a","armeabi-v7a","x86","x86_64","universal"], required=True)
     p.add_argument("--sdk", type=Path, required=True)
     p.add_argument("--stage-manifest", type=Path, required=True)
     p.add_argument("--texture-report", type=Path, help="Verified actual ETC2 file report")
@@ -38,7 +50,6 @@ def main():
     need("sdkVersion:'24'" in badging and "targetSdkVersion:'36'" in badging,"Android min/target SDK mismatch")
     need("uses-gl-es: '0x30000'" in badging,"GLES3 feature requirement mismatch")
     abis=re.findall(r"'([^']+)'",next((x for x in badging.splitlines() if x.startswith("native-code:")),""))
-    need(abis==[a.abi],f"Unexpected native architectures {abis}")
     forbidden_permissions=["android.permission.INTERNET","android.permission.READ_EXTERNAL_STORAGE","android.permission.WRITE_EXTERNAL_STORAGE","android.permission.MANAGE_EXTERNAL_STORAGE","android.permission.ACCESS_FINE_LOCATION","android.permission.RECORD_AUDIO","android.permission.CAMERA"]
     need(not any(x in permissions for x in forbidden_permissions),"Preview must not request network/external private device permissions")
     need(apk.stat().st_size<=MAX_APK_BYTES,"APK exceeds deliberate preview package cap")
@@ -49,9 +60,7 @@ def main():
         need(z.testzip() is None,"APK ZIP CRC failed")
         unpacked=sum(x.file_size for x in z.infolist())
         need(unpacked<=MAX_UNPACKED_BYTES,"Excessive unpacked package size budget")
-        native=[n for n in names if n.startswith("lib/") and n.endswith(".so")]
-        need(native and {n.split("/")[1] for n in native}=={a.abi},"APK native library tree mismatch")
-        need(any(n.endswith("/libgodot_android.so") for n in native),"Missing real Godot native library")
+        native=verify_native_tree(a.abi,abis,names)
         # Private content only: no authoring, QA tests, code tools, Blender assets, HQ duplicates.
         lower=[n.lower() for n in names if n.startswith("assets/")]
         bad_assets=[n for n in lower if any(segment in n.split("/") for segment in ["blender","verification","tests","tools","qa","qa_soak","authoring","assets_archive"]) or n.endswith((".blend",".blend1",".py",".md",".log")) or re.search(r"\.part[^/]*$|_contact\.(?:jpg|png|webp)$|(?:^|[/_-])master(?:$|[/_.-])",n)]
@@ -115,7 +124,7 @@ def main():
                     launcher_name=m.group(1);break
     need(launcher_name is not None,"No exported MAIN/LAUNCHER activity or alias in actual APK")
     need("org.godotengine.rendering.method" in manifest_xml and "gl_compatibility" in manifest_xml,"Godot Compatibility metadata missing")
-    report={"schema":1,"ok":True,"apk":apk.name,"sha256":h.hexdigest(),"bytes":apk.stat().st_size,"unpacked_bytes":unpacked,"zip_file_count":len(names),"native_abi":a.abi,"native_libraries":native,"min_sdk":24,"target_sdk":36,"gles_required":"3.0","application_id":"com.originfall.preview","launcher_activity":launcher_name,"raw_runtime_files":len(raw_data),"checked_asset_pack_paths":len(manifest["asset_packs"]),"verified_icon_atlas_paths":len(manifest.get("icon_atlases",[])),"signature_verification":signed,"zipalign_verification":aligned,"permissions":permissions,"verified_etc2_textures":verified_texture_count,"source_commit":manifest.get("source_commit"),"content_tier":manifest.get("content_tier","legacy"),"runtime_execution":"not verified by static APK inspection"}
+    report={"schema":1,"ok":True,"apk":apk.name,"sha256":h.hexdigest(),"bytes":apk.stat().st_size,"unpacked_bytes":unpacked,"zip_file_count":len(names),"native_abi":a.abi,"native_abis":sorted(expected_abis(a.abi)),"native_libraries":native,"min_sdk":24,"target_sdk":36,"gles_required":"3.0","application_id":"com.originfall.preview","launcher_activity":launcher_name,"raw_runtime_files":len(raw_data),"checked_asset_pack_paths":len(manifest["asset_packs"]),"verified_icon_atlas_paths":len(manifest.get("icon_atlases",[])),"signature_verification":signed,"zipalign_verification":aligned,"permissions":permissions,"verified_etc2_textures":verified_texture_count,"source_commit":manifest.get("source_commit"),"content_tier":manifest.get("content_tier","legacy"),"runtime_execution":"not verified by static APK inspection"}
     a.report.parent.mkdir(parents=True,exist_ok=True)
     a.report.write_text(json.dumps(report,indent=2),encoding="utf-8")
     print("ANDROID_APK_STATIC_OK",a.abi,report["bytes"],report["sha256"])

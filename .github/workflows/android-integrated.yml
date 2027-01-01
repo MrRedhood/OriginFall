@@ -96,7 +96,7 @@ jobs:
         run: |
           set -euo pipefail
           rustup toolchain install 1.101.0 --profile minimal
-          rustup target add --toolchain 1.101.0 aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+          rustup target add --toolchain 1.101.0 aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
           hosted_sdk="${ANDROID_HOME:?}"
           if [ ! -d "$hosted_sdk/ndk/$NDK_REVISION" ]; then
             "$hosted_sdk/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_REVISION"
@@ -160,28 +160,18 @@ jobs:
           python3 world_generation/tools/run_preview_measured.py --log "$RUNNER_TEMP/integrated-reports/planet-map-host.log" --report "$RUNNER_TEMP/integrated-reports/planet-map-host-metrics.json" --timeout 300 -- "$GODOT_BIN" --headless --path "$RUNNER_TEMP/integrated-export" --script res://tests/verify_preview_map_probe_host.gd -- --preview-map-probe
           grep -E '^PREVIEW_MAP_PROBE_HOST checks=[0-9]+ failures=0( |$)' "$RUNNER_TEMP/integrated-reports/planet-map-host.log"
           if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$RUNNER_TEMP/integrated-reports/planet-map-host.log"; then exit 1; fi
-      - name: Export and verify three single-ABI signed developer APKs
+      - name: Export and verify one universal signed developer APK
         run: |
           set -euo pipefail
           source "$RUNNER_TEMP/integrated-toolchain/env.sh"
-          for abi in arm64-v8a armeabi-v7a x86_64; do
-            case "$abi" in
-              arm64-v8a) preset='OriginFall Preview ARM64' ;;
-              armeabi-v7a) preset='OriginFall Preview ARMv7' ;;
-              x86_64) preset='OriginFall Preview x86_64' ;;
-            esac
-            apk="$RUNNER_TEMP/integrated-apks/OriginFall-integrated-$abi.apk"
-            static="$RUNNER_TEMP/integrated-apks/$abi-static.json"
-            python3 world_generation/tools/run_preview_measured.py --log "$RUNNER_TEMP/integrated-reports/export-$abi.log" --report "$RUNNER_TEMP/integrated-reports/export-$abi-metrics.json" --timeout 900 -- "$GODOT_BIN" --headless --path "$RUNNER_TEMP/integrated-export" --export-debug "$preset" "$apk"
-            if grep -E 'SCRIPT ERROR:|Parse Error:|ERROR:' "$RUNNER_TEMP/integrated-reports/export-$abi.log"; then exit 1; fi
-            python3 world_generation/tools/verify_android_preview_apk.py --apk "$apk" --abi "$abi" --sdk "$ANDROID_SDK_ROOT" --stage-manifest "$RUNNER_TEMP/integrated-export.manifest.json" --texture-report "$RUNNER_TEMP/integrated-reports/textures.json" --report "$static"
-            python3 world_generation/tools/verify_integrated_android_apk.py --apk "$apk" --abi "$abi" --native-manifest "$RUNNER_TEMP/integrated-reports/native-libraries.json" --static-report "$static"
-          done
+          apk="$RUNNER_TEMP/integrated-apks/OriginFall-integrated-universal.apk"
+          static="$RUNNER_TEMP/integrated-apks/universal-static.json"
+          python3 world_generation/tools/run_preview_measured.py --log "$RUNNER_TEMP/integrated-reports/export-universal.log" --report "$RUNNER_TEMP/integrated-reports/export-universal-metrics.json" --timeout 900 -- "$GODOT_BIN" --headless --path "$RUNNER_TEMP/integrated-export" --export-debug "OriginFall Preview Universal" "$apk"
+          if grep -E 'SCRIPT ERROR:|Parse Error:|ERROR:' "$RUNNER_TEMP/integrated-reports/export-universal.log"; then exit 1; fi
+          python3 world_generation/tools/verify_android_preview_apk.py --apk "$apk" --abi "universal" --sdk "$ANDROID_SDK_ROOT" --stage-manifest "$RUNNER_TEMP/integrated-export.manifest.json" --texture-report "$RUNNER_TEMP/integrated-reports/textures.json" --report "$static"
+          python3 world_generation/tools/verify_integrated_android_apk.py --apk "$apk" --abi "universal" --native-manifest "$RUNNER_TEMP/integrated-reports/native-libraries.json" --static-report "$static"
           cd "$RUNNER_TEMP/integrated-apks"
-          sha256sum *.apk > SHA256SUMS.txt
-          for abi in arm64-v8a armeabi-v7a x86_64; do
-            sha256sum "OriginFall-integrated-$abi.apk" > "SHA256SUMS-$abi.txt"
-          done
+          sha256sum "OriginFall-integrated-universal.apk" > SHA256SUMS.txt
       - name: Upload actual integrated build evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -190,36 +180,14 @@ jobs:
           path: ${{ runner.temp }}/integrated-reports/
           retention-days: 5
           if-no-files-found: error
-      - name: Upload checked arm64-v8a APK and receipt
+      - name: Upload checked universal APK and receipt
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: originfall-integrated-apk-arm64-v8a
+          name: originfall-integrated-apk-universal
           path: |
-            ${{ runner.temp }}/integrated-apks/OriginFall-integrated-arm64-v8a.apk
-            ${{ runner.temp }}/integrated-apks/arm64-v8a-static.json
-            ${{ runner.temp }}/integrated-apks/SHA256SUMS-arm64-v8a.txt
-          retention-days: 5
-          compression-level: 0
-          if-no-files-found: error
-      - name: Upload checked armeabi-v7a APK and receipt
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: originfall-integrated-apk-armeabi-v7a
-          path: |
-            ${{ runner.temp }}/integrated-apks/OriginFall-integrated-armeabi-v7a.apk
-            ${{ runner.temp }}/integrated-apks/armeabi-v7a-static.json
-            ${{ runner.temp }}/integrated-apks/SHA256SUMS-armeabi-v7a.txt
-          retention-days: 5
-          compression-level: 0
-          if-no-files-found: error
-      - name: Upload checked x86_64 APK and receipt
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: originfall-integrated-apk-x86_64
-          path: |
-            ${{ runner.temp }}/integrated-apks/OriginFall-integrated-x86_64.apk
-            ${{ runner.temp }}/integrated-apks/x86_64-static.json
-            ${{ runner.temp }}/integrated-apks/SHA256SUMS-x86_64.txt
+            ${{ runner.temp }}/integrated-apks/OriginFall-integrated-universal.apk
+            ${{ runner.temp }}/integrated-apks/universal-static.json
+            ${{ runner.temp }}/integrated-apks/SHA256SUMS.txt
           retention-days: 5
           compression-level: 0
           if-no-files-found: error
@@ -258,12 +226,12 @@ jobs:
             /world_generation/tools/smoke_android_preview.py
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: originfall-integrated-apk-${{ matrix.abi }}
+          name: originfall-integrated-apk-universal
           path: ${{ runner.temp }}/integrated-apks
       - name: Check exact build artifact checksums and VM acceleration
         run: |
           cd "$RUNNER_TEMP/integrated-apks"
-          sha256sum --check "SHA256SUMS-${{ matrix.abi }}.txt"
+          sha256sum --check SHA256SUMS.txt
           test -e /dev/kvm
           sudo chmod 0666 /dev/kvm
           mkdir -p "$RUNNER_TEMP/integrated-runtime"

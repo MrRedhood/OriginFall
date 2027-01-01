@@ -10,12 +10,12 @@ abi=${4:-x86_64}
 here="$(dirname "$0")"
 mkdir -p "$reports"
 failed=0
-python3 "$here/smoke_integrated_android.py" --apk "$apks/OriginFall-integrated-$abi.apk" --static-report "$apks/$abi-static.json" --expected-api "$api" --expected-abi "$abi" --output "$reports" || failed=1
+python3 "$here/smoke_integrated_android.py" --apk "$apks/OriginFall-integrated-universal.apk" --static-report "$apks/universal-static.json" --expected-api "$api" --expected-abi "$abi" --output "$reports" || failed=1
 if [ "$api" = 24 ] && [ "$abi" = x86_64 ]; then
-    python3 "$here/smoke_native_generated_android.py" --apk "$apks/OriginFall-integrated-x86_64.apk" --static-report "$apks/x86_64-static.json" --output "$reports/generated" || failed=1
+    python3 "$here/smoke_native_generated_android.py" --apk "$apks/OriginFall-integrated-universal.apk" --static-report "$apks/universal-static.json" --output "$reports/generated" || failed=1
 fi
 # The integrated APK also includes the actual independent planetary sandbox.
 # Verify its real menu/seed/start/render path on every tested ABI, rather than
 # treating an unrelated standalone preview APK as proof of the delivered game.
-python3 "$here/smoke_android_preview.py" --apk "$apks/OriginFall-integrated-$abi.apk" --static-report "$apks/$abi-static.json" --expected-api "$api" --output "$reports/independent" || failed=1
+python3 "$here/smoke_android_preview.py" --apk "$apks/OriginFall-integrated-universal.apk" --static-report "$apks/universal-static.json" --expected-api "$api" --expected-abi "$abi" --output "$reports/independent" || failed=1
 exit "$failed"

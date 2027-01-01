@@ -39,9 +39,10 @@ def prepare(source, output, repo):
                         'run/main_scene="res://qa_soak/runner.tscn"')
     cfg = replace_exact(cfg, '[originfall]\n', '[originfall]\nqa/telemetry_soak=true\n')
     preset = (source/"export_presets.cfg").read_text()
+    expected_count=4 if 'name="OriginFall Preview Universal"' in preset else 3
     preset = replace_exact(preset, 'package/unique_name="com.originfall.preview"',
-                           f'package/unique_name="{QA_PACKAGE}"', count=3)
-    preset = replace_exact(preset, 'package/name="OriginFall Preview"', 'package/name="OriginFall Telemetry QA"', count=3)
+                           f'package/unique_name="{QA_PACKAGE}"', count=expected_count)
+    preset = replace_exact(preset, 'package/name="OriginFall Preview"', 'package/name="OriginFall Telemetry QA"', count=expected_count)
     preset = replace_exact(preset, 'name="OriginFall Preview x86_64"', f'name="{QA_PRESET}"')
     harness=(repo/"world_generation/tools/virtual_benchmark_soak_harness.gd").read_text()
     harness=replace_exact(harness, 'res://tests/fixtures/confirm_camp.gd', 'res://qa_soak/confirm_camp.gd')
@@ -72,7 +73,11 @@ def zip_digest(zf, name):
 
 def verify(apk, normal_apk, sdk, stage_manifest, textures, report):
     require(apk.resolve()!=normal_apk.resolve(), "QA APK must not overwrite the normal artifact")
-    require(apk.stat().st_size<=normal_apk.stat().st_size+8*1024*1024,"Test-only APK unexpectedly expands normal runtime footprint")
+    # Keep the original +8MiB QA budget against the equivalent x86_64
+    # payload, not the larger universal APK's additional non-x86_64 libraries.
+    with zipfile.ZipFile(normal_apk) as normal:
+        other_abi_bytes=sum(n.compress_size for n in normal.infolist() if n.filename.startswith(("lib/arm64-v8a/","lib/armeabi-v7a/","lib/x86/")))
+    require(apk.stat().st_size<=normal_apk.stat().st_size-other_abi_bytes+8*1024*1024,"Test-only APK unexpectedly expands normal x86_64 runtime footprint")
     tools=sdk/"build-tools/36.1.0"
     badging=command(tools/"aapt","dump","badging",apk)
     permissions=command(tools/"aapt","dump","permissions",apk)

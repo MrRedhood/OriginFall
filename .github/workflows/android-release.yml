@@ -86,7 +86,7 @@ jobs:
         run: |
           set -euo pipefail
           rustup toolchain install 1.101.0 --profile minimal
-          rustup target add --toolchain 1.101.0 aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+          rustup target add --toolchain 1.101.0 aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
           hosted_sdk="${ANDROID_HOME:?}"
           if [ ! -d "$hosted_sdk/ndk/$NDK_REVISION" ]; then
             "$hosted_sdk/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_REVISION"
@@ -150,13 +150,13 @@ jobs:
           python3 world_generation/tools/run_preview_measured.py --log "$RUNNER_TEMP/integrated-reports/planet-map-host.log" --report "$RUNNER_TEMP/integrated-reports/planet-map-host-metrics.json" --timeout 300 -- "$GODOT_BIN" --headless --path "$RUNNER_TEMP/integrated-export" --script res://tests/verify_preview_map_probe_host.gd -- --preview-map-probe
           grep -F 'PREVIEW_MAP_PROBE_HOST checks=16 failures=0' "$RUNNER_TEMP/integrated-reports/planet-map-host.log"
           if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$RUNNER_TEMP/integrated-reports/planet-map-host.log"; then exit 1; fi
-      - name: Export unsigned ARM release
+      - name: Export unsigned universal release
         run: |
           set -euo pipefail
           source "$RUNNER_TEMP/integrated-toolchain/env.sh"
           project="$RUNNER_TEMP/integrated-export"
-          sed -i -e 's/package\/signed=true/package\/signed=false/' -e 's/architectures\/armeabi-v7a=false/architectures\/armeabi-v7a=true/' -e "s/^version\/code=.*/version\/code=$GITHUB_RUN_NUMBER/" "$project/export_presets.cfg"
-          "$GODOT_BIN" --headless --path "$project" --export-release "OriginFall Preview ARM64" "$RUNNER_TEMP/unsigned.apk"
+          sed -i -e 's/package\/signed=true/package\/signed=false/' -e "s/^version\/code=.*/version\/code=$GITHUB_RUN_NUMBER/" "$project/export_presets.cfg"
+          "$GODOT_BIN" --headless --path "$project" --export-release "OriginFall Preview Universal" "$RUNNER_TEMP/unsigned.apk"
           "$ANDROID_SDK_ROOT/build-tools/36.1.0/zipalign" -P 16 -f 4 "$RUNNER_TEMP/unsigned.apk" "$RUNNER_TEMP/aligned.apk"
       - name: Sign and verify release
         env:
@@ -176,7 +176,20 @@ jobs:
           "$tools/apksigner" verify --verbose --print-certs "$apk"
           "$tools/aapt" dump badging "$apk" > badging.txt
           if grep -q application-debuggable badging.txt; then exit 1; fi
-          for abi in arm64-v8a armeabi-v7a; do grep '^native-code:' badging.txt | grep -F "$abi"; done
+          python3 - "$apk" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/integrated-reports/native-libraries.json" <<'PYABI'
+          import json, sys, zipfile
+          from pathlib import Path
+          sys.path.insert(0, str(Path(sys.argv[2]) / "world_generation/tools"))
+          from verify_integrated_android_apk import verify_native
+          verify_native(Path(sys.argv[1]), "universal", json.loads(Path(sys.argv[3]).read_text()))
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              paths = [n for n in z.namelist() if n.startswith('lib/') and n.endswith('.so')]
+              expected = {'arm64-v8a', 'armeabi-v7a', 'x86', 'x86_64'}
+              assert {n.split('/')[1] for n in paths} == expected
+              for abi in expected:
+                  for lib in ('libgodot_android.so', 'liboriginai.so', 'libworkforce.so', 'libcanonical.so'):
+                      assert paths.count(f'lib/{abi}/{lib}') == 1, (abi, lib)
+          PYABI
           sha256sum "$apk" > SHA256SUMS.txt
       - name: Publish verified APK directly to GitHub Releases
         env:
@@ -189,5 +202,5 @@ jobs:
           gh release create "$tag" OriginFall-release.apk SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "OriginFall Android build $GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT" \
-            --notes "Download OriginFall-release.apk directly for ARM64 or ARMv7. Signed preview build from $GITHUB_SHA."
+            --notes "Download OriginFall-release.apk directly for ARM64, ARMv7, x86 or x86_64. Signed preview build from $GITHUB_SHA."
           echo "[Download OriginFall-release.apk]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$tag/OriginFall-release.apk)" >> "$GITHUB_STEP_SUMMARY"

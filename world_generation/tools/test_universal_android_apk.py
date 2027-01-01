@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Static exact ABI contracts and mocked package-manager lane selection.
+This is host verification only; actual install and device ABI evidence are CI.
+"""
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+from verify_android_preview_apk import verify_native_tree
+import smoke_android_preview as smoke
+import test_android_soak_stage as stage
+import prepare_android_soak_stage as prepare
+
+class UniversalAPKTests(unittest.TestCase):
+    def test_exact_abi_set_and_each_real_godot_library(self):
+        abis=['x86_64','arm64-v8a','armeabi-v7a','x86']
+        libs=[f'lib/{abi}/libgodot_android.so' for abi in abis]
+        self.assertEqual(verify_native_tree('universal',abis,libs),libs)
+        self.assertEqual(verify_native_tree('x86_64',[abis[0]],[libs[0]]),[libs[0]])
+        for wrong_abis,wrong_libs in ((abis[:-1],libs), (abis+[abis[0]],libs), (abis,libs[:-1]), (abis,libs[:-1]+['lib/x86/not_godot.so']), (abis,libs+['lib/riscv64/libgodot_android.so'])):
+            with self.assertRaises(RuntimeError):verify_native_tree('universal',wrong_abis,wrong_libs)
+
+    def test_universal_install_forces_lane_and_rejects_wrong_installed_abi(self):
+        for expected,actual in [('x86_64','x86_64'),('armeabi-v7a','armeabi-v7a'),('arm64-v8a','arm64-v8a'),('arm64-v8a','x86_64'),('arm64-v8a','')]:
+            with self.subTest(expected=expected,actual=actual), tempfile.TemporaryDirectory() as folder:
+                root=Path(folder);apk=root/'test.apk';apk.write_bytes(b'abc');calls=[]
+                def shell(*args,**kwargs):
+                    calls.append(args)
+                    if args[:2]==('df','/data'):return 'disk'
+                    if args[:2]==('wc','-c'):return '3 /data/local/tmp/originfall-ci.apk'
+                    if args[:2]==('pm','install'):return 'Success'
+                    if args[:2]==('pm','path'):return 'package:/data/app/base.apk'
+                    if args[:2]==('dumpsys','package'):return '\n primaryCpuAbi='+actual+'\n' if actual else 'not found'
+                    if args[:2]==('rm','-f'):return ''
+                    raise AssertionError(args)
+                with patch.object(smoke,'shell',side_effect=shell),patch.object(smoke,'adb'):
+                    if actual==expected:smoke.install_checked_apk(apk,root,expected)
+                    else:
+                        with self.assertRaises(RuntimeError):smoke.install_checked_apk(apk,root,expected)
+                self.assertIn(('pm','install','-r','--abi',expected,'/data/local/tmp/originfall-ci.apk'),calls)
+                self.assertEqual(json.loads((root/'install.json').read_text())['ok'],actual==expected)
+                self.assertTrue((root/'installed-package-abi.txt').is_file())
+
+    def test_four_preset_qa_isolation(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);source,repo=stage.StageSafety().fixture(root);out=root/'qa'
+            preset=source/'export_presets.cfg';preset.write_text(preset.read_text()+'name="OriginFall Preview Universal"\npackage/unique_name="com.originfall.preview"\npackage/name="OriginFall Preview"\n')
+            before=preset.read_bytes();prepare.prepare(source,out,repo)
+            self.assertEqual(preset.read_bytes(),before)
+            self.assertEqual((out/'export_presets.cfg').read_text().count('package/unique_name="com.originfall.telemetryqa"'),4)
+
+if __name__=='__main__':unittest.main()

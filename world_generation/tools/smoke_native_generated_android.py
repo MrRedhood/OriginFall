@@ -48,7 +48,7 @@ def main():
     static=json.loads(a.static_report.read_text())
     if getprop("ro.build.version.sdk")!="24" or getprop("ro.product.cpu.abi")!="x86_64" or getprop("ro.kernel.qemu") not in ("1","true"):
         raise RuntimeError("Requires dedicated Android 7 x86_64 emulator")
-    if static.get("native_abi")!="x86_64" or set(static.get("integrated_native_libraries",{}))!={"libcanonical.so","libworkforce.so","liboriginai.so"}:
+    if static.get("native_abi")!="universal" or "x86_64" not in static.get("native_abis",[]) or set(static.get("integrated_native_libraries",{}).get("x86_64",{}))!={"libcanonical.so","libworkforce.so","liboriginai.so"}:
         raise RuntimeError("Exact integrated x86_64 APK required")
     with a.apk.open("rb") as f:
         if hashlib.file_digest(f,"sha256").hexdigest()!=static.get("sha256"):raise RuntimeError("APK SHA mismatch")
@@ -57,7 +57,7 @@ def main():
     try:
         if shell("pm","list","packages",APP).strip():
             if "Success" not in adb("uninstall",APP,check=False):raise RuntimeError("Could not remove previous disposable CI package")
-        install_checked_apk(a.apk,out)
+        install_checked_apk(a.apk,out,"x86_64")
         adb("logcat","-c")
         (out/"launch.txt").write_text(shell("am","start","-W","-n",APP+"/"+static["launcher_activity"],timeout=120))
         deadline=time.monotonic()+60
