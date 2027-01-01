@@ -38,17 +38,18 @@ class CampPresenceReceipts(unittest.TestCase):
                 "resident_ids_sha256":hashlib.sha256(json.dumps(ids,separators=(",",":")).encode()).hexdigest(),
                 "fire":True,"firelight":True,"build":True,
                 "citizen_lod":{"individual_actors":individuals,"crowd_instances":30-individuals,"visible_total":30,
-                               "fallback_instances":0,"desired_individuals":individuals,"desired_crowd":30-individuals}}
+                               "fallback_instances":0,"desired_individuals":individuals,"desired_crowd":30-individuals,"individual_close":4}}
 
     def test_exact_animated_and_batched_residents(self):
         self.assertTrue(smoke.valid_camp_presence(self.receipt(12)))
         self.assertTrue(smoke.valid_camp_presence(self.receipt(30)))
+        self.assertFalse(smoke.valid_camp_presence(self.receipt(20)))
 
     def test_reject_missing_residents_placeholders_and_wrong_ids(self):
         for key,value in [("visible_residents",29),("actors",30),("resident_ids_sha256","0"*64),("build",False)]:
             row=self.receipt(12);row[key]=value
             self.assertFalse(smoke.valid_camp_presence(row),key)
-        for key,value in [("crowd_instances",17),("visible_total",29),("fallback_instances",1),("desired_crowd",17),("individual_actors",True)]:
+        for key,value in [("crowd_instances",17),("visible_total",29),("fallback_instances",1),("desired_crowd",17),("individual_actors",True),("individual_close",5)]:
             row=self.receipt(12);row["citizen_lod"][key]=value
             self.assertFalse(smoke.valid_camp_presence(row),key)
 

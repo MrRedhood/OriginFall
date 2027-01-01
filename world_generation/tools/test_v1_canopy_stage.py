@@ -45,6 +45,33 @@ class CompactCanopyStage(unittest.TestCase):
         self.assertEqual(len(legacy),1)
         self.assertNotIn("geometry_repo_path",legacy[0])
 
+    def test_measured_high_traffic_species(self):
+        selected=manifest_assets(PROJECT,"v1")
+        original=manifest_assets(PROJECT,"legacy")
+        exact={
+            "Fiber_Woodland_Flora_015.glb":(2709620,2727464,"b8c967234d8451b619192ae59b182eb3acc4289807b90ce0c41d327eeca050d0",["PLT-000147","PLT-000149"]),
+            "Wild_Fruits_Flora_001.glb":(2569924,2580580,"41e9b7831c6b2992381a203d605040572233edec012699f88474f6ca318625e0",["PLT-000001"]),
+            "Wild_Fruits_Flora_003.glb":(2612568,2643100,"5f38c8b8012b11a8d8d6fe2b0fc2ed90d006a814a34d05db3df410bb76f48032",["PLT-000026","PLT-000028","PLT-000029"]),
+        }
+        overlay=json.loads((PROJECT/OVERLAY_PATHS[0]).read_text())
+        self.assertEqual(len(selected),179)
+        for pack,(source_bytes,geometry_bytes,sha,ids) in exact.items():
+            active=[r for r in selected if r["target"]=="natural_assets/"+pack]
+            self.assertEqual(len(active),1)
+            self.assertEqual(active[0]["repo_path"],"assets/runtime/flora/"+pack)
+            self.assertEqual(active[0]["expected_bytes"],source_bytes)
+            self.assertEqual(active[0]["geometry_bytes"],geometry_bytes)
+            self.assertEqual(active[0]["geometry_sha256"],sha)
+            roles=next(r["models"] for r in overlay["packs"] if r["repository_path"]=="assets/runtime/flora/"+pack)
+            self.assertEqual([r["id"] for r in roles],ids)
+            legacy=next(r for r in original if r["target"]=="natural_assets/"+pack)
+            self.assertEqual(legacy["repo_path"],active[0]["repo_path"])
+            self.assertNotIn("geometry_repo_path",legacy)
+        # The fern proposal was rejected by four-angle silhouette QA; never
+        # silently admit it or change the prior exact Willow derivative.
+        self.assertFalse(any(r["id"]=="PLT-000052" for row in overlay["packs"] for r in row["models"] if r.get("mobile_canopy")))
+        self.assertEqual(sum(r.get("mobile_canopy") is True for row in overlay["packs"] for r in row["models"]),10)
+
     def test_malformed_admission_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)

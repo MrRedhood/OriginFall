@@ -22,6 +22,8 @@ func _run()->void:
 	var loaded:bool=await controller.await_world_instance()
 	ck(loaded and controller.world.name=="NativeCanonicalPreview" and not controller.menu.visible and not controller.is_loading_world(),"Real native scene launched from actual menu")
 	if controller.world==null:quit(1);return
+	var warm:Dictionary=controller.render_resource_warm_snapshot()
+	ck(warm.usec.size()==controller.MAIN_THREAD_RENDER_RESOURCES.size() and warm.retained==0 and not warm.pending and warm.usec.has("res://native_terrain_surface.gdshader"),"Exact native renderer warm completes and releases temporary owner")
 	var scene:Node=controller.world
 	var started:Dictionary=scene.start_world("20261227")
 	ck(started.ok and int(scene.session.last_state.humans)==5 and int(scene.session.last_state.day)==0,"Canonical starting world actual five humans, not synthetic")

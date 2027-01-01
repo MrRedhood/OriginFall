@@ -1,0 +1,706 @@
+{
+  "scope": "Actual exact16c compact current-stage headless A/B, not current developer f35 runtime, no GPU FPS/draw claim. The original exported compact APK and stage remained untouched. Only three existing flora imported geometry files and overlay/plan replaced in hardlink clone; original current import settings and UIDs matched.",
+  "baseline": {
+    "candidate": false,
+    "citizen_ids_hash": "1ee273e79668af3295ee069f4c156340990eb2874306d5230213df821d431b1a",
+    "ecology_hash": "651d0f37fe320cfcf769194307d43565965a43baa32450a42347520b90c470e0",
+    "geometry": {
+      "complete": true,
+      "scope": "resident visible mesh geometry; not GPU primitive submissions",
+      "triangles": 242831,
+      "unique_mesh_resources": 146,
+      "visible_mesh_nodes": 592
+    },
+    "gpu_draw_calls": null,
+    "natural": {
+      "by_id": {
+        "PLT-000001": {
+          "instances": 84,
+          "surfaces": 50,
+          "tiers": {
+            "R1": 84
+          },
+          "triangles": 16800
+        },
+        "PLT-000002": {
+          "instances": 14,
+          "surfaces": 24,
+          "tiers": {
+            "R1": 14
+          },
+          "triangles": 3584
+        },
+        "PLT-000003": {
+          "instances": 7,
+          "surfaces": 12,
+          "tiers": {
+            "R1": 7
+          },
+          "triangles": 1974
+        },
+        "PLT-000004": {
+          "instances": 14,
+          "surfaces": 24,
+          "tiers": {
+            "R1": 14
+          },
+          "triangles": 2940
+        },
+        "PLT-000005": {
+          "instances": 6,
+          "surfaces": 10,
+          "tiers": {
+            "R1": 6
+          },
+          "triangles": 1260
+        },
+        "PLT-000006": {
+          "instances": 15,
+          "surfaces": 24,
+          "tiers": {
+            "R1": 15
+          },
+          "triangles": 3600
+        },
+        "PLT-000007": {
+          "instances": 10,
+          "surfaces": 16,
+          "tiers": {
+            "R1": 10
+          },
+          "triangles": 2100
+        },
+        "PLT-000008": {
+          "instances": 7,
+          "surfaces": 12,
+          "tiers": {
+            "R1": 7
+          },
+          "triangles": 700
+        },
+        "PLT-000009": {
+          "instances": 9,
+          "surfaces": 16,
+          "tiers": {
+            "R1": 9
+          },
+          "triangles": 2160
+        },
+        "PLT-000011": {
+          "instances": 8,
+          "surfaces": 14,
+          "tiers": {
+            "state": 8
+          },
+          "triangles": 1680
+        },
+        "PLT-000015": {
+          "instances": 20,
+          "surfaces": 26,
+          "tiers": {
+            "R1": 20
+          },
+          "triangles": 4000
+        },
+        "PLT-000026": {
+          "instances": 72,
+          "surfaces": 48,
+          "tiers": {
+            "R1": 72
+          },
+          "triangles": 13248
+        },
+        "PLT-000027": {
+          "instances": 16,
+          "surfaces": 24,
+          "tiers": {
+            "R1": 16
+          },
+          "triangles": 3360
+        },
+        "PLT-000028": {
+          "instances": 103,
+          "surfaces": 48,
+          "tiers": {
+            "R1": 103
+          },
+          "triangles": 18128
+        },
+        "PLT-000029": {
+          "instances": 85,
+          "surfaces": 50,
+          "tiers": {
+            "R1": 85
+          },
+          "triangles": 15640
+        },
+        "PLT-000030": {
+          "instances": 19,
+          "surfaces": 30,
+          "tiers": {
+            "R1": 19
+          },
+          "triangles": 4294
+        },
+        "PLT-000032": {
+          "instances": 14,
+          "surfaces": 24,
+          "tiers": {
+            "R1": 14
+          },
+          "triangles": 2464
+        },
+        "PLT-000041": {
+          "instances": 11,
+          "surfaces": 9,
+          "tiers": {
+            "R1": 11
+          },
+          "triangles": 1716
+        },
+        "PLT-000042": {
+          "instances": 10,
+          "surfaces": 16,
+          "tiers": {
+            "R1": 10
+          },
+          "triangles": 1140
+        },
+        "PLT-000049": {
+          "instances": 11,
+          "surfaces": 10,
+          "tiers": {
+            "R1": 11
+          },
+          "triangles": 2420
+        },
+        "PLT-000051": {
+          "instances": 25,
+          "surfaces": 36,
+          "tiers": {
+            "R1": 25
+          },
+          "triangles": 2550
+        },
+        "PLT-000052": {
+          "instances": 77,
+          "surfaces": 24,
+          "tiers": {
+            "R1": 77
+          },
+          "triangles": 14168
+        },
+        "PLT-000053": {
+          "instances": 15,
+          "surfaces": 14,
+          "tiers": {
+            "R1": 15
+          },
+          "triangles": 3300
+        },
+        "PLT-000055": {
+          "instances": 91,
+          "surfaces": 46,
+          "tiers": {
+            "R2": 91
+          },
+          "triangles": 18109
+        },
+        "PLT-000056": {
+          "instances": 13,
+          "surfaces": 20,
+          "tiers": {
+            "state": 13
+          },
+          "triangles": 1196
+        },
+        "PLT-000058": {
+          "instances": 10,
+          "surfaces": 9,
+          "tiers": {
+            "state": 10
+          },
+          "triangles": 1080
+        },
+        "PLT-000061": {
+          "instances": 6,
+          "surfaces": 6,
+          "tiers": {
+            "R1": 6
+          },
+          "triangles": 672
+        },
+        "PLT-000067": {
+          "instances": 18,
+          "surfaces": 16,
+          "tiers": {
+            "R1": 18
+          },
+          "triangles": 1440
+        },
+        "PLT-000147": {
+          "instances": 92,
+          "surfaces": 46,
+          "tiers": {
+            "R1": 92
+          },
+          "triangles": 13984
+        },
+        "PLT-000149": {
+          "instances": 109,
+          "surfaces": 50,
+          "tiers": {
+            "R1": 109
+          },
+          "triangles": 21364
+        },
+        "PLT-000150": {
+          "instances": 7,
+          "surfaces": 14,
+          "tiers": {
+            "R1": 7
+          },
+          "triangles": 1372
+        },
+        "PLT-000151": {
+          "instances": 16,
+          "surfaces": 18,
+          "tiers": {
+            "R1": 16
+          },
+          "triangles": 3136
+        },
+        "PLT-000154": {
+          "instances": 9,
+          "surfaces": 14,
+          "tiers": {
+            "R1": 9
+          },
+          "triangles": 1584
+        },
+        "PLT-000198": {
+          "instances": 20,
+          "surfaces": 26,
+          "tiers": {
+            "R2": 20
+          },
+          "triangles": 3200
+        }
+      },
+      "natural_pick_count": 1043,
+      "natural_pick_hash": "34d76020ca1190bbb52fcc9124dfc3f6a84eb67713113b45588fd225bdb94e43",
+      "natural_surfaces": 826,
+      "natural_triangles": 190363,
+      "source_metadata_hash": "020a93031d6a30fc1b7fb24aee6ee95943471153a49d3e079880e70679e8e5a4",
+      "source_rows": 1043,
+      "unique_source_ids": 1043
+    },
+    "plant_hash": "4bd22823699c875fc04180b3ec0bf1bed6ec0b5d1819ede654c1765a3acfddc0",
+    "population_hash": "bf8b4b546a22fff0a18c5d66c6be541886fa563a04a1dd56dfb810c2fdec246a",
+    "seed": 20261230,
+    "stock_hash": "af3588e8cf8201a5865c2f5759ebb9a92c8c5a5c64265cec725155d5338a7212",
+    "zoom": 38.0
+  },
+  "candidate": {
+    "candidate": true,
+    "citizen_ids_hash": "1ee273e79668af3295ee069f4c156340990eb2874306d5230213df821d431b1a",
+    "ecology_hash": "651d0f37fe320cfcf769194307d43565965a43baa32450a42347520b90c470e0",
+    "geometry": {
+      "complete": true,
+      "scope": "resident visible mesh geometry; not GPU primitive submissions",
+      "triangles": 217495,
+      "unique_mesh_resources": 146,
+      "visible_mesh_nodes": 592
+    },
+    "gpu_draw_calls": null,
+    "natural": {
+      "by_id": {
+        "PLT-000001": {
+          "instances": 84,
+          "surfaces": 50,
+          "tiers": {
+            "R2": 84
+          },
+          "triangles": 12516
+        },
+        "PLT-000002": {
+          "instances": 14,
+          "surfaces": 24,
+          "tiers": {
+            "R1": 14
+          },
+          "triangles": 3584
+        },
+        "PLT-000003": {
+          "instances": 7,
+          "surfaces": 12,
+          "tiers": {
+            "R1": 7
+          },
+          "triangles": 1974
+        },
+        "PLT-000004": {
+          "instances": 14,
+          "surfaces": 24,
+          "tiers": {
+            "R1": 14
+          },
+          "triangles": 2940
+        },
+        "PLT-000005": {
+          "instances": 6,
+          "surfaces": 10,
+          "tiers": {
+            "R1": 6
+          },
+          "triangles": 1260
+        },
+        "PLT-000006": {
+          "instances": 15,
+          "surfaces": 24,
+          "tiers": {
+            "R1": 15
+          },
+          "triangles": 3600
+        },
+        "PLT-000007": {
+          "instances": 10,
+          "surfaces": 16,
+          "tiers": {
+            "R1": 10
+          },
+          "triangles": 2100
+        },
+        "PLT-000008": {
+          "instances": 7,
+          "surfaces": 12,
+          "tiers": {
+            "R1": 7
+          },
+          "triangles": 700
+        },
+        "PLT-000009": {
+          "instances": 9,
+          "surfaces": 16,
+          "tiers": {
+            "R1": 9
+          },
+          "triangles": 2160
+        },
+        "PLT-000011": {
+          "instances": 8,
+          "surfaces": 14,
+          "tiers": {
+            "state": 8
+          },
+          "triangles": 1680
+        },
+        "PLT-000015": {
+          "instances": 20,
+          "surfaces": 26,
+          "tiers": {
+            "R1": 20
+          },
+          "triangles": 4000
+        },
+        "PLT-000026": {
+          "instances": 72,
+          "surfaces": 48,
+          "tiers": {
+            "R2": 72
+          },
+          "triangles": 9864
+        },
+        "PLT-000027": {
+          "instances": 16,
+          "surfaces": 24,
+          "tiers": {
+            "R1": 16
+          },
+          "triangles": 3360
+        },
+        "PLT-000028": {
+          "instances": 103,
+          "surfaces": 48,
+          "tiers": {
+            "R2": 103
+          },
+          "triangles": 13493
+        },
+        "PLT-000029": {
+          "instances": 85,
+          "surfaces": 50,
+          "tiers": {
+            "R2": 85
+          },
+          "triangles": 11645
+        },
+        "PLT-000030": {
+          "instances": 19,
+          "surfaces": 30,
+          "tiers": {
+            "R1": 19
+          },
+          "triangles": 4294
+        },
+        "PLT-000032": {
+          "instances": 14,
+          "surfaces": 24,
+          "tiers": {
+            "R1": 14
+          },
+          "triangles": 2464
+        },
+        "PLT-000041": {
+          "instances": 11,
+          "surfaces": 9,
+          "tiers": {
+            "R1": 11
+          },
+          "triangles": 1716
+        },
+        "PLT-000042": {
+          "instances": 10,
+          "surfaces": 16,
+          "tiers": {
+            "R1": 10
+          },
+          "triangles": 1140
+        },
+        "PLT-000049": {
+          "instances": 11,
+          "surfaces": 10,
+          "tiers": {
+            "R1": 11
+          },
+          "triangles": 2420
+        },
+        "PLT-000051": {
+          "instances": 25,
+          "surfaces": 36,
+          "tiers": {
+            "R1": 25
+          },
+          "triangles": 2550
+        },
+        "PLT-000052": {
+          "instances": 77,
+          "surfaces": 24,
+          "tiers": {
+            "R1": 77
+          },
+          "triangles": 14168
+        },
+        "PLT-000053": {
+          "instances": 15,
+          "surfaces": 14,
+          "tiers": {
+            "R1": 15
+          },
+          "triangles": 3300
+        },
+        "PLT-000055": {
+          "instances": 91,
+          "surfaces": 46,
+          "tiers": {
+            "R2": 91
+          },
+          "triangles": 18109
+        },
+        "PLT-000056": {
+          "instances": 13,
+          "surfaces": 20,
+          "tiers": {
+            "state": 13
+          },
+          "triangles": 1196
+        },
+        "PLT-000058": {
+          "instances": 10,
+          "surfaces": 9,
+          "tiers": {
+            "state": 10
+          },
+          "triangles": 1080
+        },
+        "PLT-000061": {
+          "instances": 6,
+          "surfaces": 6,
+          "tiers": {
+            "R1": 6
+          },
+          "triangles": 672
+        },
+        "PLT-000067": {
+          "instances": 18,
+          "surfaces": 16,
+          "tiers": {
+            "R1": 18
+          },
+          "triangles": 1440
+        },
+        "PLT-000147": {
+          "instances": 92,
+          "surfaces": 46,
+          "tiers": {
+            "R2": 92
+          },
+          "triangles": 10396
+        },
+        "PLT-000149": {
+          "instances": 109,
+          "surfaces": 50,
+          "tiers": {
+            "R2": 109
+          },
+          "triangles": 15914
+        },
+        "PLT-000150": {
+          "instances": 7,
+          "surfaces": 14,
+          "tiers": {
+            "R1": 7
+          },
+          "triangles": 1372
+        },
+        "PLT-000151": {
+          "instances": 16,
+          "surfaces": 18,
+          "tiers": {
+            "R1": 16
+          },
+          "triangles": 3136
+        },
+        "PLT-000154": {
+          "instances": 9,
+          "surfaces": 14,
+          "tiers": {
+            "R1": 9
+          },
+          "triangles": 1584
+        },
+        "PLT-000198": {
+          "instances": 20,
+          "surfaces": 26,
+          "tiers": {
+            "R2": 20
+          },
+          "triangles": 3200
+        }
+      },
+      "natural_pick_count": 1043,
+      "natural_pick_hash": "34d76020ca1190bbb52fcc9124dfc3f6a84eb67713113b45588fd225bdb94e43",
+      "natural_surfaces": 826,
+      "natural_triangles": 165027,
+      "source_metadata_hash": "020a93031d6a30fc1b7fb24aee6ee95943471153a49d3e079880e70679e8e5a4",
+      "source_rows": 1043,
+      "unique_source_ids": 1043
+    },
+    "plant_hash": "4bd22823699c875fc04180b3ec0bf1bed6ec0b5d1819ede654c1765a3acfddc0",
+    "population_hash": "bf8b4b546a22fff0a18c5d66c6be541886fa563a04a1dd56dfb810c2fdec246a",
+    "seed": 20261230,
+    "stock_hash": "af3588e8cf8201a5865c2f5759ebb9a92c8c5a5c64265cec725155d5338a7212",
+    "zoom": 38.0
+  },
+  "verified_equivalence": [
+    "seed",
+    "zoom",
+    "all natural IDs",
+    "all natural pick IDs",
+    "source metadata transforms/growth",
+    "all citizen IDs",
+    "population",
+    "stock",
+    "plant authority",
+    "ecology authority",
+    "all non-target flora geometry",
+    "same natural surfaces",
+    "same scene nodes"
+  ],
+  "measured_triangle_savings": 25336,
+  "whole_scene_percent": 10.434,
+  "natural_geometry_percent": 13.309,
+  "actual_stage_etc2_proof": [
+    {
+      "file": "Wild_Fruits_Flora_001_flora_far_atlas.png-1fb22f7d17c166a9111cff0262643eb2.etc2.ctex",
+      "sha256": "d487f9b58505235093d6b2df5c964e6ffdc84be6e0d083fbbd3ccfa4d13b1560",
+      "bytes": 699140
+    },
+    {
+      "file": "Wild_Fruits_Flora_001_flora_bark_fruit.jpg-daa26e3624a5b739c147952501c99706.etc2.ctex",
+      "sha256": "0ce57b6322a4ce39510f155c49bb24a8c145aad12849a3a94cdbe3280c49c887",
+      "bytes": 174828
+    },
+    {
+      "file": "Wild_Fruits_Flora_001_flora_sprays.png-c7ebbe29bd6e9d76516f5e85675b3a6a.etc2.ctex",
+      "sha256": "f601a2cfa9c636bd3426f2f0ec7aae6977f8231680a84be1167bb7e5875ab300",
+      "bytes": 174852
+    },
+    {
+      "file": "Wild_Fruits_Flora_003_flora_bark_fruit.jpg-fb218af787e9d33fe10bef4e4f120f28.etc2.ctex",
+      "sha256": "9ac948a3ba2f0118efde8d7755bfc408b76e18d910b84ae597c5454e251a586e",
+      "bytes": 174828
+    },
+    {
+      "file": "Wild_Fruits_Flora_003_flora_sprays.png-2581d6b690999d523a3f817e0729f88a.etc2.ctex",
+      "sha256": "777cd226577455fc853a40f40365e90d59b6aca6f3516b0cb622f8e81720ab1f",
+      "bytes": 174852
+    },
+    {
+      "file": "Wild_Fruits_Flora_003_flora_far_atlas.png-1228a5dc5c3758c1fb0f7a46c9cabc62.etc2.ctex",
+      "sha256": "1948ae5046fc42eba95b9760ccd3f5aaf59611f84c9c262ee1b7b9109bca48e3",
+      "bytes": 699140
+    },
+    {
+      "file": "Fiber_Woodland_Flora_015_flora_sprays.png-a71042bddfb1de16d02bbbbdbbe7dfc9.etc2.ctex",
+      "sha256": "0394f2d074cdd649b7ff24baf3c20fe9624326248b10ab120ed8528fa0bbfe55",
+      "bytes": 174852
+    },
+    {
+      "file": "Fiber_Woodland_Flora_015_flora_bark_fruit.jpg-b61e3be99ee12ba8ab24e96eb105a487.etc2.ctex",
+      "sha256": "bcb5a8929394eb60a1bf8dd4a707fc9cbf6324d25e13ead5bcab7a177bd0b5a9",
+      "bytes": 174828
+    },
+    {
+      "file": "Fiber_Woodland_Flora_015_flora_far_atlas.png-a99913f8d9836d5a5f620e1bd51c6a3b.etc2.ctex",
+      "sha256": "db29620ae530dceed1262b73cd86c13bf2a5d3bbe460ce1b59e511d7287b478b",
+      "bytes": 699140
+    }
+  ],
+  "source_stage_preserved": true,
+  "accepted_new_species_fall": {
+    "actual_R1_triangles": 176,
+    "id": "PLANT:20261230:87577987:175155974",
+    "journal_angle": 0.655037151365773,
+    "resource": "beech_log",
+    "species": "PLT-000028",
+    "units": 240
+  },
+  "live_fall_checks": {
+    "checks": 27,
+    "failures": 0
+  },
+  "complete_actual_flora_policy": {
+    "checks": 2543,
+    "failures": 0,
+    "packs": 29,
+    "bindings": 293,
+    "changed_textures": 0
+  },
+  "actual_compact_measured_role_fixture": {
+    "checks": 181,
+    "failures": 0
+  },
+  "actual_compact_selective_felling": {
+    "checks": 22,
+    "failures": 0,
+    "selected_units": 240,
+    "retained_sources": 2,
+    "ordinary_units": 240
+  },
+  "untouched_actual_fallback_normalized_pack_sha256": {
+    "Wild_Fruits_Flora_001": "5e76c86c1a8aaced1e8bd832cf2c68a07763a15f8e73368991c3cc5f3d9fa9e8",
+    "Wild_Fruits_Flora_003": "c55c556d9d46ef195b8d2165a89e0206f7ccee8c90dc5a82dcbe6de52efe36c7",
+    "Fiber_Woodland_Flora_015": "61d3fcdbf6d5fe5dc781975cfe2862b6a810bd926c2aed2a743cd5dd1599c075"
+  }
+}

@@ -136,7 +136,7 @@ static func camp_presence(view,residents:Array)->Dictionary:
 	if not is_instance_valid(view) or residents.size()!=30 or not view.has_method("v1_metrics") or not view.has_method("inspection_candidates") or not view._arriving.is_empty():return {}
 	var metrics:Dictionary=view.v1_metrics()
 	var individuals:int=int(metrics.individual_actors);var crowd:int=int(metrics.crowd_instances)
-	if individuals<1 or individuals+crowd!=residents.size() or int(metrics.visible_total)!=residents.size() or int(metrics.fallback_instances)!=0 or individuals!=int(metrics.desired_individuals) or crowd!=int(metrics.desired_crowd):return {}
+	if individuals not in [view.V1_PERFORMANCE_ANIMATED_LIMIT,residents.size()] or int(metrics.individual_close)>4 or individuals+crowd!=residents.size() or int(metrics.visible_total)!=residents.size() or int(metrics.fallback_instances)!=0 or individuals!=int(metrics.desired_individuals) or crowd!=int(metrics.desired_crowd):return {}
 	var expected:Dictionary={}
 	for resident in residents:
 		var id:String=str(resident.entity_id)

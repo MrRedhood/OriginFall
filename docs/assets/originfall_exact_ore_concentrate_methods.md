@@ -1,0 +1,15 @@
+# Finite named ore concentrate stock methods
+
+Eleven exact already registered concentrate identities come from actual paid ore-sorting methods using the separately witnessed finite weathered ore. Every downstream recipe uses paid named workers, exact owned input, a completed original workplace, Industrial-era research, conserved abstract game stock and elapsed time. No real-world chemical instructions, automatic or powered conversion, substitute ore identity, pig iron, or discarded tailings credit. The distinct tailings are finite sorting byproducts, no fictitious use.
+
+- domestic_refine_chalcopyrite_concentrate: BLD-000211, metal.refine_chalcopyrite_concentrate; exact owned inputs {'chalcopyrite_concentrate': 6, 'charcoal': 3, 'fireclay': 1}, output {'refined_copper': 4}, 18 elapsed and 12 labor hours.
+- domestic_refine_bornite_concentrate: BLD-000211, metal.refine_bornite_concentrate; exact owned inputs {'bornite_concentrate': 6, 'charcoal': 3, 'fireclay': 1}, output {'refined_copper': 4}, 18 elapsed and 12 labor hours.
+- domestic_refine_chalcocite_concentrate: BLD-000211, metal.refine_chalcocite_concentrate; exact owned inputs {'chalcocite_concentrate': 6, 'charcoal': 3, 'fireclay': 1}, output {'refined_copper': 4}, 18 elapsed and 12 labor hours.
+- domestic_refine_malachite_concentrate: BLD-000211, metal.refine_malachite_concentrate; exact owned inputs {'malachite_concentrate': 6, 'charcoal': 3, 'fireclay': 1}, output {'refined_copper': 4}, 18 elapsed and 12 labor hours.
+- domestic_refine_azurite_concentrate: BLD-000211, metal.refine_azurite_concentrate; exact owned inputs {'azurite_concentrate': 6, 'charcoal': 3, 'fireclay': 1}, output {'refined_copper': 4}, 18 elapsed and 12 labor hours.
+- domestic_refine_magnetite_concentrate: BLD-930004, metal.refine_magnetite_concentrate; exact owned inputs {'magnetite_concentrate': 6, 'charcoal': 4, 'fireclay': 1}, output {'wrought_iron': 4}, 20 elapsed and 12 labor hours.
+- domestic_refine_hematite_concentrate: BLD-930004, metal.refine_hematite_concentrate; exact owned inputs {'hematite_concentrate': 6, 'charcoal': 4, 'fireclay': 1}, output {'wrought_iron': 4}, 20 elapsed and 12 labor hours.
+- domestic_refine_goethite_concentrate: BLD-930004, metal.refine_goethite_concentrate; exact owned inputs {'goethite_concentrate': 6, 'charcoal': 4, 'fireclay': 1}, output {'wrought_iron': 4}, 20 elapsed and 12 labor hours.
+- domestic_refine_cassiterite_concentrate: BLD-000212, metal.refine_cassiterite_concentrate; exact owned inputs {'cassiterite_concentrate': 6, 'charcoal': 3, 'fireclay': 1}, output {'tin_ingot': 3}, 18 elapsed and 11 labor hours.
+- domestic_refine_gypsum_concentrate: BLD-000268, masonry.gypsum_concentrate_plaster; exact owned inputs {'gypsum_concentrate': 6, 'dry_firewood': 2}, output {'gypsum_plaster_stock': 4}, 12 elapsed and 7 labor hours.
+- domestic_refine_kaolinite_concentrate: BLD-000255, ceramic.kaolinite_concentrate_prepare; exact owned inputs {'kaolinite_concentrate': 6, 'river_freshwater': 2}, output {'prepared_porcelain_clay': 5}, 8 elapsed and 6 labor hours.

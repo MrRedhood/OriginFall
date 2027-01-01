@@ -20,13 +20,14 @@ func _initialize()->void:call_deferred("run")
 func run()->void:
 	var policy=Policy.new()
 	var compact:bool=ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1"
-	expect(policy.mobile_far.size()==(4 if compact else 0),"Only compact V1 admits versioned canopy")
+	expect(policy.mobile_far.size()==(10 if compact else 0),"Only compact V1 admits versioned canopy")
 	var data:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://data/vegetation_motion_bindings.json"))
 	expect(data.size()==293 and policy.low_far.size()==100 and policy.high_near.size()==253,"Exact original policy catalog")
 	expect(Policy.ring_tier("low",Vector2i(2,-1),Vector2i.ZERO)=="R2" and Policy.ring_tier("low",Vector2i(1,1),Vector2i.ZERO)=="R1","Far ring only")
 	expect(Policy.ring_tier("high",Vector2i.ZERO,Vector2i.ZERO)=="R0" and Policy.ring_tier("high",Vector2i(-1,0),Vector2i.ZERO)=="R1","One central high detail chunk")
 	expect(policy.select("PLT-000193","low",Vector2i(2,2),Vector2i.ZERO,false)=="R1","Never choose optional tier for lifecycle stages")
-	expect(policy.select("PLT-000001","low",Vector2i(2,2),Vector2i.ZERO,true)=="R1","Baked summer crosscard excluded")
+	expect(policy.select("PLT-000001","low",Vector2i(2,2),Vector2i.ZERO,true)==("R2" if compact else "R1"),"Baked summer crosscard excluded; compact admits exact geometric sibling only")
+	expect(policy.select("PLT-000052","low",Vector2i(2,2),Vector2i.ZERO,true)=="R1","Fern silhouette regression held out in all tiers")
 	expect(policy.select("UNKNOWN","high",Vector2i.ZERO,Vector2i.ZERO,true)=="R1","Unknown default")
 	var pack_ids:Dictionary={}
 	for id in data:

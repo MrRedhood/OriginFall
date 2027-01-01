@@ -5,6 +5,17 @@ const Storage = preload("res://game/ui/menu_storage.gd")
 const Loading = preload("res://game/ui/loading_progress.gd")
 const AudioDirector=preload("res://game/scripts/city_audio_director.gd")
 const WORLD_PATH="res://planet_preview.tscn"
+# Godot 4.8 creates anonymous RefCounted renderer resources when these
+# authored shader/texture dependencies are first loaded on a loader thread.
+# Warm only the bounded exact presentation resources on the main thread.
+# GDScript compilation, scene data and all remaining assets stay threaded.
+const MAIN_THREAD_RENDER_RESOURCES: Array[String] = [
+	"res://terrain_surface.gdshader", "res://game/scripts/virtual_horizon.gdshader",
+	"res://vegetation_wind.gdshader", "res://weather_particles.gdshader",
+	"res://game/scripts/planet_overview_map.gdshader", "res://water_surface.gdshader",
+	"res://native_terrain_surface.gdshader", "res://game/scripts/pedestrian_path_surface.gdshader",
+	"res://game/assets/terrain_detail.png",
+]
 var _injected_scene:PackedScene
 # Explicit tooling/fixture access is lazy (never called by player startup).
 @export var world_scene:PackedScene:
@@ -17,6 +28,10 @@ var _world_seed:int
 var _loading
 var _pending:Dictionary={}
 var _resource_pending:=false
+var _warming_render_resources:=false
+var _warm_resource_cursor:=0
+var _warm_render_resources:Array[Resource]=[]
+var _warm_render_usec:Dictionary={}
 var _scene_to_enter:PackedScene
 var _loading_world:=false
 var _loading_failed:=false
@@ -97,14 +112,43 @@ func _request_world(request:Dictionary)->void:
 func _begin_resource_request()->void:
 	await get_tree().process_frame
 	if _pending.is_empty() or _loading_failed:return
+	_warm_resource_cursor=0
+	_warm_render_resources.clear();_warm_render_usec.clear()
+	_warming_render_resources=true
+	_loading.start_art()
+	_loading.show_phase("Restoring saved world…" if _pending.restore else "Preparing your world…","Preparing terrain materials.")
+
+func _warm_next_render_resource()->void:
+	# At most one resource per process frame; no fake percent or long
+	# main-thread script warm. Keep references only until the selected scene
+	# has been safely loaded/instantiated and owns its own dependencies.
+	if _warm_resource_cursor<MAIN_THREAD_RENDER_RESOURCES.size():
+		var path:String=MAIN_THREAD_RENDER_RESOURCES[_warm_resource_cursor]
+		_warm_resource_cursor+=1
+		# A future standalone compact stage may omit the optional native shader;
+		# it is not a dependency of independent gameplay in that tier.
+		if path=="res://native_terrain_surface.gdshader" and not _pending.native and not ResourceLoader.exists(path):return
+		var began:=Time.get_ticks_usec()
+		var resource:Resource=ResourceLoader.load(path,"Shader" if path.ends_with(".gdshader") else "Texture2D")
+		if resource==null:
+			_fail_loading("The selected terrain materials could not be prepared.");return
+		_warm_render_resources.append(resource)
+		_warm_render_usec[path]=Time.get_ticks_usec()-began
+		return
+	_warming_render_resources=false
 	var code:=ResourceLoader.load_threaded_request(str(_pending.path),"PackedScene")
 	if code!=OK:
 		_fail_loading("The selected world resources could not be requested.");return
 	_resource_pending=true
-	_loading.start_art()
+
+func render_resource_warm_snapshot()->Dictionary:
+	return {"usec":_warm_render_usec.duplicate(),"retained":_warm_render_resources.size(),"pending":_warming_render_resources}
+
 
 func _process(_delta:float)->void:
 	if _loading_failed:return
+	if _warming_render_resources:
+		_warm_next_render_resource();return
 	if _resource_pending:
 		var steps:Array=[]
 		var state:=ResourceLoader.load_threaded_get_status(str(_pending.path),steps)
@@ -154,6 +198,7 @@ func _enter_world(scene:PackedScene)->void:
 	if requested.has_method("set_graphics_preferences"):requested.call("set_graphics_preferences",request.graphics)
 	requested.connect(return_signal,_return_to_menu)
 	menu.hide();world=requested;add_child(world)
+	_warm_render_resources.clear()
 	if is_instance_valid(audio_director):audio_director.set_world(world)
 	_next_world_poll_ms=0
 	_loading_world=is_instance_valid(_loading) and world.has_method("startup_loading_snapshot")
@@ -169,7 +214,7 @@ func _enter_world(scene:PackedScene)->void:
 		set_process(false)
 
 func _fail_loading(reason:String)->void:
-	_resource_pending=false;_scene_to_enter=null;_loading_world=false;_loading_failed=true
+	_resource_pending=false;_warming_render_resources=false;_warm_render_resources.clear();_scene_to_enter=null;_loading_world=false;_loading_failed=true
 	set_process(false)
 	if is_instance_valid(_loading):_loading.show_failure(reason)
 	else:push_error(reason)
@@ -213,7 +258,7 @@ func _return_to_menu()->void:
 	var returning:=world;world=null
 	if is_instance_valid(audio_director):audio_director.set_world(null)
 	returning.queue_free()
-	_pending={};_loading_world=false;_loading_failed=false
+	_pending={};_warming_render_resources=false;_warm_render_resources.clear();_loading_world=false;_loading_failed=false
 	if is_instance_valid(_loading):_loading.hide_progress()
 	set_process(false)
 	storage.apply_graphics(menu.settings,get_viewport())
@@ -231,3 +276,5 @@ func _exit_tree()->void:
 		var state:=ResourceLoader.load_threaded_get_status(path)
 		if state in [ResourceLoader.THREAD_LOAD_IN_PROGRESS,ResourceLoader.THREAD_LOAD_LOADED]:ResourceLoader.load_threaded_get(path)
 		_resource_pending=false
+	_warming_render_resources=false
+	_warm_render_resources.clear()

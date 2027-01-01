@@ -245,10 +245,10 @@ def valid_camp_presence(result):
             or result.get("firelight") is not True or result.get("build") is not True):return False
     metrics=result.get("citizen_lod")
     if not isinstance(metrics,dict):return False
-    keys=("individual_actors","crowd_instances","visible_total","fallback_instances","desired_individuals","desired_crowd")
+    keys=("individual_actors","crowd_instances","visible_total","fallback_instances","desired_individuals","desired_crowd","individual_close")
     if any(type(metrics.get(k)) is not int or metrics[k]<0 for k in keys):return False
     individuals=metrics["individual_actors"];crowd=metrics["crowd_instances"]
-    return (type(result.get("actors")) is int and result["actors"]==individuals and 1<=individuals<=30
+    return (type(result.get("actors")) is int and result["actors"]==individuals and individuals in (12,30) and metrics["individual_close"]<=4
             and individuals+crowd==30 and metrics["visible_total"]==30 and metrics["fallback_instances"]==0
             and metrics["desired_individuals"]==individuals and metrics["desired_crowd"]==crowd)
 

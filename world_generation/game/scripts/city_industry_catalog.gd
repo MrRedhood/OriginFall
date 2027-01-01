@@ -121,10 +121,16 @@ static func recipe_ids(id:String)->Array:
 	return ids
 static func supports_recipe(id:String,recipe_id:String)->bool:return recipe_id in PaidMetallurgy.recipe_ids(id) if PaidMetallurgy.has(id) else recipe_id in ManualWorkshops.recipe_ids(id) if ManualWorkshops.has(id) else recipe_id in Tailor.RECIPES if Tailor.has(id) else Cobbler.enabled() and recipe_id==Cobbler.RECIPE if Cobbler.has(id) else WoodTub.enabled() and recipe_id==WoodTub.RECIPE if WoodTub.has(id) else WoodTool.enabled() and recipe_id==WoodTool.RECIPE if WoodTool.has(id) else Glass.enabled() and recipe_id==Glass.RECIPE if Glass.has(id) else recipe_id in Winnowing.RECIPES if id==Winnowing.ID else Masonry.supports_recipe(id,recipe_id) if Masonry.has(id) else RecipeVariants.supports_recipe(id,recipe_id) if RecipeVariants.has(id) else (not has(id) or recipe_id in recipe_ids(id))
 static func profession(id:String)->String:return PaidMetallurgy.profession(id) if PaidMetallurgy.has(id) else ManualWorkshops.profession(id) if ManualWorkshops.has(id) else "Tailor craftsman" if Tailor.has(id) else "Cobbler craftsman" if Cobbler.has(id) and Cobbler.enabled() else "Wooden container craftsman" if WoodTub.has(id) and WoodTub.enabled() else "Wooden tool craftsman" if WoodTool.has(id) and WoodTool.enabled() else "Glass workshop craftsman" if Glass.has(id) and Glass.enabled() else Masonry.profession(id) if Masonry.has(id) else RecipeVariants.profession(id) if RecipeVariants.has(id) else (str(PROFESSION[ROWS[id][5]]) if has(id) else "")
+static func _exact_concentrate_recipe(recipe:Dictionary)->bool:
+	var expected:Dictionary=ManualWorkshops.OreConcentrate.SPECS.get(str(recipe.get("id","")),{})
+	if expected.is_empty():return false
+	for key in expected:
+		if recipe.get(key)!=expected[key]:return false
+	return true
 static func recipes(id:String,catalog,era:String="")->Array[Dictionary]:
 	var result:Array[Dictionary]=[]
 	for recipe in catalog.list_recipes(era,station(id)):
-		if supports_recipe(id,str(recipe.id)) and (not Cobbler.has(id) or Cobbler.accepts(recipe)) and (not WoodTub.has(id) or WoodTub.accepts(recipe)) and (not WoodTool.has(id) or WoodTool.accepts(recipe)) and (not Glass.has(id) or Glass.accepts(recipe)) and (id!=Winnowing.ID or Winnowing.accepts_recipe(recipe)) and (not Tailor.has(id) or Tailor.accepts(recipe)) and (not ManualWorkshops.has(id) or ManualWorkshops.accepts(id,recipe)) and (not PaidMetallurgy.has(id) or PaidMetallurgy.spec_matches(recipe)):result.append(recipe)
+		if supports_recipe(id,str(recipe.id)) and (not ManualWorkshops.OreConcentrate.SPECS.has(str(recipe.id)) or _exact_concentrate_recipe(recipe)) and (not Cobbler.has(id) or Cobbler.accepts(recipe)) and (not WoodTub.has(id) or WoodTub.accepts(recipe)) and (not WoodTool.has(id) or WoodTool.accepts(recipe)) and (not Glass.has(id) or Glass.accepts(recipe)) and (id!=Winnowing.ID or Winnowing.accepts_recipe(recipe)) and (not Tailor.has(id) or Tailor.accepts(recipe)) and (not ManualWorkshops.has(id) or ManualWorkshops.accepts(id,recipe)) and (not PaidMetallurgy.has(id) or PaidMetallurgy.spec_matches(recipe)):result.append(recipe)
 	return result
 
 static func _load_base()->void:

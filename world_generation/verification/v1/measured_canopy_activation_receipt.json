@@ -1,0 +1,507 @@
+{
+  "schema": 1,
+  "scope": "Verified conservative V1-only candidate, six new original species, prior Willow preserved, not current released artifact. Actual exact16c compact isolated A/B 21/21 per side and new-species accepted felling27/27; fern blocked by visual review. Actual physical Android hardware performance unknown.",
+  "blender": "4.3.2",
+  "source_proof": {
+    "schema": 1,
+    "packs": [
+      {
+        "path": "assets/runtime/flora/Botanical_Herbs_Flora_006.glb",
+        "source_sha256": "243a2ed9dbc5ea29feb5ab55ae76d7eb38f051c49d8a2f0bf71d6f5eeee5a8e3",
+        "generated_sha256": "67b5710debd664157f33a2e1582bb4d619f0882a0474e037daa641d0e73ba1b7",
+        "reproduced_sha256": "67b5710debd664157f33a2e1582bb4d619f0882a0474e037daa641d0e73ba1b7",
+        "bytes": 2431868,
+        "roles": [
+          {
+            "id": "PLT-000052",
+            "node": "PLT-000052_R2_mobile_v1",
+            "triangles": 136,
+            "source_R1": 184,
+            "budget": 200,
+            "skin": false,
+            "clips": []
+          },
+          {
+            "id": "PLT-000055",
+            "node": "PLT-000055_R2_mobile_v1",
+            "triangles": 199,
+            "source_R1": 280,
+            "budget": 200,
+            "skin": false,
+            "clips": []
+          }
+        ]
+      },
+      {
+        "path": "assets/runtime/flora/Fiber_Woodland_Flora_015.glb",
+        "source_sha256": "351f229eb37ec79cc60f91327994bfd423e6ce3ec8893a5b1cc86c5547314ea6",
+        "generated_sha256": "b8c967234d8451b619192ae59b182eb3acc4289807b90ce0c41d327eeca050d0",
+        "reproduced_sha256": "b8c967234d8451b619192ae59b182eb3acc4289807b90ce0c41d327eeca050d0",
+        "bytes": 2727464,
+        "roles": [
+          {
+            "id": "PLT-000147",
+            "node": "PLT-000147_R2_mobile_v1",
+            "triangles": 113,
+            "source_R1": 152,
+            "budget": 200,
+            "skin": false,
+            "clips": []
+          },
+          {
+            "id": "PLT-000149",
+            "node": "PLT-000149_R2_mobile_v1",
+            "triangles": 146,
+            "source_R1": 196,
+            "budget": 200,
+            "skin": false,
+            "clips": []
+          }
+        ]
+      },
+      {
+        "path": "assets/runtime/flora/Wild_Fruits_Flora_001.glb",
+        "source_sha256": "06d54470a8f32189140e5ca617639195a8fbc36b7256dd8b6fd168863990cd51",
+        "generated_sha256": "41e9b7831c6b2992381a203d605040572233edec012699f88474f6ca318625e0",
+        "reproduced_sha256": "41e9b7831c6b2992381a203d605040572233edec012699f88474f6ca318625e0",
+        "bytes": 2580580,
+        "roles": [
+          {
+            "id": "PLT-000001",
+            "node": "PLT-000001_R2_mobile_v1",
+            "triangles": 149,
+            "source_R1": 200,
+            "budget": 200,
+            "skin": false,
+            "clips": []
+          }
+        ]
+      },
+      {
+        "path": "assets/runtime/flora/Wild_Fruits_Flora_003.glb",
+        "source_sha256": "560617a0830facd1474e17d86d8f55e7074675f45a4cc5c3406b0677004a9626",
+        "generated_sha256": "5f38c8b8012b11a8d8d6fe2b0fc2ed90d006a814a34d05db3df410bb76f48032",
+        "reproduced_sha256": "5f38c8b8012b11a8d8d6fe2b0fc2ed90d006a814a34d05db3df410bb76f48032",
+        "bytes": 2643100,
+        "roles": [
+          {
+            "id": "PLT-000026",
+            "node": "PLT-000026_R2_mobile_v1",
+            "triangles": 137,
+            "source_R1": 184,
+            "budget": 200,
+            "skin": false,
+            "clips": []
+          },
+          {
+            "id": "PLT-000028",
+            "node": "PLT-000028_R2_mobile_v1",
+            "triangles": 131,
+            "source_R1": 176,
+            "budget": 200,
+            "skin": false,
+            "clips": []
+          },
+          {
+            "id": "PLT-000029",
+            "node": "PLT-000029_R2_mobile_v1",
+            "triangles": 137,
+            "source_R1": 184,
+            "budget": 200,
+            "skin": false,
+            "clips": []
+          }
+        ]
+      }
+    ],
+    "prior_willow_source_unchanged": true,
+    "prior_willow_derived_role_exact_geometry": true
+  },
+  "activation_ids": [
+    "PLT-000001",
+    "PLT-000026",
+    "PLT-000028",
+    "PLT-000029",
+    "PLT-000147",
+    "PLT-000149"
+  ],
+  "retained_existing": [
+    "PLT-000055"
+  ],
+  "excluded_new_ids": {
+    "PLT-000052": "Four angle actual silhouette IoU .7091\u2013.8039; area ratio .7157\u2013.8126, held out to preserve fern density."
+  },
+  "stage_contract": {
+    "baseline": 179,
+    "conservative": 179,
+    "legacy_equal": true,
+    "exact_order_equal": true,
+    "changed_rows": [
+      [
+        "natural_assets/Fiber_Woodland_Flora_015.glb",
+        null,
+        2727464,
+        "b8c967234d8451b619192ae59b182eb3acc4289807b90ce0c41d327eeca050d0"
+      ],
+      [
+        "natural_assets/Wild_Fruits_Flora_001.glb",
+        null,
+        2580580,
+        "41e9b7831c6b2992381a203d605040572233edec012699f88474f6ca318625e0"
+      ],
+      [
+        "natural_assets/Wild_Fruits_Flora_003.glb",
+        null,
+        2643100,
+        "5f38c8b8012b11a8d8d6fe2b0fc2ed90d006a814a34d05db3df410bb76f48032"
+      ]
+    ]
+  },
+  "texture_receipt": {
+    "actual_etc2_files_equal": [
+      {
+        "file": "Botanical_Herbs_Flora_006_flora_bark_fruit.jpg-21e350d1527bf26622eb9686b65fe18a.etc2.ctex",
+        "sha256": "aee4dcd6e16068a7cd372e30acf81c935f0549729eced545fce64c12436f39f7",
+        "bytes": 174828
+      },
+      {
+        "file": "Botanical_Herbs_Flora_006_flora_far_atlas.png-41aa0fd3f845864f46a8e84d2ba311bc.etc2.ctex",
+        "sha256": "751c7b9dbbebbeb86170090996bafacd48c08580726d6c6959dba055d49f9d1e",
+        "bytes": 699140
+      },
+      {
+        "file": "Botanical_Herbs_Flora_006_flora_sprays.png-1d899380c9edc9f4594562255fed08d9.etc2.ctex",
+        "sha256": "158c6a516e06907d0d8e8fb035744e8608e16b2af2c1883d26c7b4a7499810d9",
+        "bytes": 174852
+      },
+      {
+        "file": "Fiber_Woodland_Flora_015_flora_bark_fruit.jpg-b61e3be99ee12ba8ab24e96eb105a487.etc2.ctex",
+        "sha256": "bcb5a8929394eb60a1bf8dd4a707fc9cbf6324d25e13ead5bcab7a177bd0b5a9",
+        "bytes": 174828
+      },
+      {
+        "file": "Fiber_Woodland_Flora_015_flora_far_atlas.png-a99913f8d9836d5a5f620e1bd51c6a3b.etc2.ctex",
+        "sha256": "db29620ae530dceed1262b73cd86c13bf2a5d3bbe460ce1b59e511d7287b478b",
+        "bytes": 699140
+      },
+      {
+        "file": "Fiber_Woodland_Flora_015_flora_sprays.png-a71042bddfb1de16d02bbbbdbbe7dfc9.etc2.ctex",
+        "sha256": "0394f2d074cdd649b7ff24baf3c20fe9624326248b10ab120ed8528fa0bbfe55",
+        "bytes": 174852
+      },
+      {
+        "file": "Wild_Fruits_Flora_001_flora_bark_fruit.jpg-daa26e3624a5b739c147952501c99706.etc2.ctex",
+        "sha256": "0ce57b6322a4ce39510f155c49bb24a8c145aad12849a3a94cdbe3280c49c887",
+        "bytes": 174828
+      },
+      {
+        "file": "Wild_Fruits_Flora_001_flora_far_atlas.png-1fb22f7d17c166a9111cff0262643eb2.etc2.ctex",
+        "sha256": "d487f9b58505235093d6b2df5c964e6ffdc84be6e0d083fbbd3ccfa4d13b1560",
+        "bytes": 699140
+      },
+      {
+        "file": "Wild_Fruits_Flora_001_flora_sprays.png-c7ebbe29bd6e9d76516f5e85675b3a6a.etc2.ctex",
+        "sha256": "f601a2cfa9c636bd3426f2f0ec7aae6977f8231680a84be1167bb7e5875ab300",
+        "bytes": 174852
+      },
+      {
+        "file": "Wild_Fruits_Flora_003_flora_bark_fruit.jpg-fb218af787e9d33fe10bef4e4f120f28.etc2.ctex",
+        "sha256": "9ac948a3ba2f0118efde8d7755bfc408b76e18d910b84ae597c5454e251a586e",
+        "bytes": 174828
+      },
+      {
+        "file": "Wild_Fruits_Flora_003_flora_far_atlas.png-1228a5dc5c3758c1fb0f7a46c9cabc62.etc2.ctex",
+        "sha256": "1948ae5046fc42eba95b9760ccd3f5aaf59611f84c9c262ee1b7b9109bca48e3",
+        "bytes": 699140
+      },
+      {
+        "file": "Wild_Fruits_Flora_003_flora_sprays.png-2581d6b690999d523a3f817e0729f88a.etc2.ctex",
+        "sha256": "777cd226577455fc853a40f40365e90d59b6aca6f3516b0cb622f8e81720ab1f",
+        "bytes": 174852
+      }
+    ],
+    "total_bytes": 4195280,
+    "exact_texture_receipts_equal": true
+  },
+  "gles": {
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "version": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+    "actual_glb": true,
+    "physical_device": false,
+    "rows": [
+      {
+        "id": "PLT-000001",
+        "views": [
+          {
+            "angle": 0.13,
+            "silhouette_iou": 0.9967,
+            "area_ratio": 0.9979
+          },
+          {
+            "angle": 0.79,
+            "silhouette_iou": 0.9923,
+            "area_ratio": 0.9939
+          },
+          {
+            "angle": 1.57,
+            "silhouette_iou": 0.9869,
+            "area_ratio": 0.9943
+          },
+          {
+            "angle": 2.36,
+            "silhouette_iou": 0.9921,
+            "area_ratio": 1.0032
+          }
+        ],
+        "seasonal_presentation_exact": true
+      },
+      {
+        "id": "PLT-000026",
+        "views": [
+          {
+            "angle": 0.13,
+            "silhouette_iou": 0.9941,
+            "area_ratio": 0.9941
+          },
+          {
+            "angle": 0.79,
+            "silhouette_iou": 0.9869,
+            "area_ratio": 0.9873
+          },
+          {
+            "angle": 1.57,
+            "silhouette_iou": 0.9931,
+            "area_ratio": 0.9931
+          },
+          {
+            "angle": 2.36,
+            "silhouette_iou": 0.9933,
+            "area_ratio": 0.9934
+          }
+        ],
+        "seasonal_presentation_exact": true
+      },
+      {
+        "id": "PLT-000028",
+        "views": [
+          {
+            "angle": 0.13,
+            "silhouette_iou": 0.9704,
+            "area_ratio": 0.9716
+          },
+          {
+            "angle": 0.79,
+            "silhouette_iou": 0.971,
+            "area_ratio": 0.971
+          },
+          {
+            "angle": 1.57,
+            "silhouette_iou": 0.9803,
+            "area_ratio": 0.9803
+          },
+          {
+            "angle": 2.36,
+            "silhouette_iou": 0.9665,
+            "area_ratio": 0.9675
+          }
+        ],
+        "seasonal_presentation_exact": true
+      },
+      {
+        "id": "PLT-000029",
+        "views": [
+          {
+            "angle": 0.13,
+            "silhouette_iou": 0.9907,
+            "area_ratio": 0.9916
+          },
+          {
+            "angle": 0.79,
+            "silhouette_iou": 0.9914,
+            "area_ratio": 0.9914
+          },
+          {
+            "angle": 1.57,
+            "silhouette_iou": 0.9806,
+            "area_ratio": 0.9806
+          },
+          {
+            "angle": 2.36,
+            "silhouette_iou": 0.9826,
+            "area_ratio": 0.9841
+          }
+        ],
+        "seasonal_presentation_exact": true
+      },
+      {
+        "id": "PLT-000052",
+        "views": [
+          {
+            "angle": 0.13,
+            "silhouette_iou": 0.7219,
+            "area_ratio": 0.7296
+          },
+          {
+            "angle": 0.79,
+            "silhouette_iou": 0.747,
+            "area_ratio": 0.755
+          },
+          {
+            "angle": 1.57,
+            "silhouette_iou": 0.7091,
+            "area_ratio": 0.7157
+          },
+          {
+            "angle": 2.36,
+            "silhouette_iou": 0.8039,
+            "area_ratio": 0.8126
+          }
+        ],
+        "seasonal_presentation_exact": true
+      },
+      {
+        "id": "PLT-000055",
+        "views": [
+          {
+            "angle": 0.13,
+            "silhouette_iou": 0.9907,
+            "area_ratio": 0.9919
+          },
+          {
+            "angle": 0.79,
+            "silhouette_iou": 0.9822,
+            "area_ratio": 0.983
+          },
+          {
+            "angle": 1.57,
+            "silhouette_iou": 0.975,
+            "area_ratio": 0.9755
+          },
+          {
+            "angle": 2.36,
+            "silhouette_iou": 0.9945,
+            "area_ratio": 0.995
+          }
+        ],
+        "seasonal_presentation_exact": true
+      },
+      {
+        "id": "PLT-000147",
+        "views": [
+          {
+            "angle": 0.13,
+            "silhouette_iou": 0.8845,
+            "area_ratio": 0.9161
+          },
+          {
+            "angle": 0.79,
+            "silhouette_iou": 0.8348,
+            "area_ratio": 0.8991
+          },
+          {
+            "angle": 1.57,
+            "silhouette_iou": 0.8753,
+            "area_ratio": 0.9091
+          },
+          {
+            "angle": 2.36,
+            "silhouette_iou": 0.9089,
+            "area_ratio": 0.9316
+          }
+        ],
+        "seasonal_presentation_exact": true
+      },
+      {
+        "id": "PLT-000149",
+        "views": [
+          {
+            "angle": 0.13,
+            "silhouette_iou": 0.9349,
+            "area_ratio": 0.9692
+          },
+          {
+            "angle": 0.79,
+            "silhouette_iou": 0.9297,
+            "area_ratio": 0.9685
+          },
+          {
+            "angle": 1.57,
+            "silhouette_iou": 0.9489,
+            "area_ratio": 0.9738
+          },
+          {
+            "angle": 2.36,
+            "silhouette_iou": 0.9571,
+            "area_ratio": 0.9789
+          }
+        ],
+        "seasonal_presentation_exact": true
+      }
+    ]
+  },
+  "test_receipts": {
+    "baseline_actual_import_policy": {
+      "checks": 103,
+      "failures": 0
+    },
+    "all_eight_candidate_actual_import_policy": {
+      "checks": 189,
+      "failures": 0
+    },
+    "conservative_actual_import_policy": {
+      "checks": 181,
+      "failures": 0
+    },
+    "stage_contract_unit": {
+      "checks": 4,
+      "failures": 0
+    },
+    "full_current_compact_flora_policy": {
+      "checks": 2543,
+      "failures": 0
+    },
+    "actual_new_species_live_fall": {
+      "checks": 27,
+      "failures": 0
+    },
+    "actual_compact_selective_felling": {
+      "checks": 22,
+      "failures": 0
+    }
+  },
+  "projection": {
+    "seed": 20261230,
+    "zoom": 38,
+    "instance_counts": {
+      "PLT-000055": 91,
+      "PLT-000149": 109,
+      "PLT-000028": 103,
+      "PLT-000001": 84,
+      "PLT-000029": 85,
+      "PLT-000052": 77,
+      "PLT-000147": 92,
+      "PLT-000026": 72
+    },
+    "legacy_top8_R1_triangles": 138812,
+    "current_compact_top8_with_willow": 131441,
+    "conservative_compact_top8_triangles": 106105,
+    "projected_reduction_vs_current_compact": 25336,
+    "projected_reduction_vs_measured_legacy": 32707,
+    "scope": "Prior projection confirmed exactly by current exact16c compact isolated A/B, not physical hardware performance."
+  },
+  "actual_compact_ab": {
+    "receipt": "verification/v1/measured_canopy_live_receipt.json",
+    "seed": 20261230,
+    "zoom": 38,
+    "old_resident_triangles": 242831,
+    "new_resident_triangles": 217495,
+    "actual_savings": 25336,
+    "natural_old": 190363,
+    "natural_new": 165027,
+    "natural_identity_count": 1043,
+    "citizen_identities": 30,
+    "true_gpu_draw_calls": null,
+    "actual_scene_test_checks_each": 21,
+    "actual_scene_test_failures": 0
+  }
+}

@@ -42,6 +42,8 @@ var clock:int=0
 var pending:bool=false
 var cursor:int=0
 var valid:=false
+var _coastal_sources_enabled:=true # Derived from authenticated source catalog; never persisted.
+const Catalog=preload("res://production_catalog.gd")
 var _wild_seed_occupation_guard:Callable
 # Derived current-day per-worker exact source receipt guard; never a second stock authority.
 var _named_source_day:=-1
@@ -60,8 +62,20 @@ func _init(source_ecology,stock_backend)->void:
 	if SpringSeep.enabled(world) and not production.catalog.has_resource(SpringSeep.RESOURCE):return
 	if HaliteCoast.enabled(world) and not production.catalog.has_resource(HaliteCoast.RESOURCE):return
 	if CoastalDebris.enabled(world):
+		var missing:Array[String]=[]
 		for id in CoastalDebris.RESOURCES:
-			if not production.catalog.has_resource(id):return
+			if not production.catalog.has_resource(id):missing.append(id)
+		if not missing.is_empty():
+			# Historical replay catalogs may predate this additive source family.
+			# Only an exact, pinned predecessor of the current catalog that
+			# predates every coastal resource can omit it. Current catalog or
+			# arbitrary/partially deficient catalogs still fail closed.
+			if missing.size()!=CoastalDebris.RESOURCES.size():return
+			var current=Catalog.new()
+			if not current.valid or not current.compatibility_errors.is_empty() or current.digest==production.catalog.digest or not current.accepts_save_digest(production.catalog.digest):return
+			for id in missing:
+				if not current.has_resource(id) or current.save_resource_allowed(production.catalog.digest,id):return
+			_coastal_sources_enabled=false
 	if SilicaNodule.enabled(world):
 		for id in SilicaNodule.RESOURCES:
 			if not production.catalog.has_resource(id):return
@@ -278,7 +292,7 @@ static func geographic_source(world,row:int,col:int,allow_silica:bool=true,allow
 func _site_point(row:int,col:int)->Array[float]:return source_point(world,row,col)
 func _site_indices(lat:float,lon:float)->Array[int]:return source_indices(world,lat,lon)
 func _near_river(lat:float,lon:float)->bool:return source_near_river(world,lat,lon)
-func _site_definition(row:int,col:int)->Dictionary:return geographic_source(world,row,col)
+func _site_definition(row:int,col:int)->Dictionary:return geographic_source(world,row,col,true,true,true,_coastal_sources_enabled)
 
 ## Read-only site assessment helper: a nearby naturally finite loose pebble
 ## source is geographic evidence, not an inventory, reserve or stock grant.
@@ -412,7 +426,7 @@ func _new_allowed(d:Dictionary)->bool:
 ## The planar area grid and historical loose-source grid have different origins:
 ## resolve the at-most-nine nearby centers, then verify actual membership.
 func exact_area_source(resource:String,lat:float,lon:float)->Dictionary:
-	if resource not in [SpringSeep.RESOURCE,HaliteCoast.RESOURCE]+MineralOutcrop.ALL_RESOURCES+CoastalDebris.RESOURCES or not WildSeedSites.enabled(world) or not world.valid_location(lat,lon):return {}
+	if resource not in [SpringSeep.RESOURCE,HaliteCoast.RESOURCE]+MineralOutcrop.ALL_RESOURCES+CoastalDebris.RESOURCES or not production.catalog.has_resource(resource) or not WildSeedSites.enabled(world) or not world.valid_location(lat,lon):return {}
 	var point:Array=world.global_meters(lat,lon)
 	var cell:=Vector2i(floori(float(point[0])/CELL_M),floori(float(point[1])/CELL_M))
 	var ij:=_site_indices(lat,lon)

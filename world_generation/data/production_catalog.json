@@ -27798,7 +27798,18 @@
     "masonry.concrete_shape": "Manual concrete shape stock",
     "material.glass_container": "Manual glass container stock",
     "material.glass_recovery": "Deliberate glass stock recovery",
-    "masonry.adobe_tile": "Unfired adobe tile stock"
+    "masonry.adobe_tile": "Unfired adobe tile stock",
+    "metal.refine_chalcopyrite_concentrate": "Chalcopyrite concentrate stock method",
+    "metal.refine_bornite_concentrate": "Bornite concentrate stock method",
+    "metal.refine_chalcocite_concentrate": "Chalcocite concentrate stock method",
+    "metal.refine_malachite_concentrate": "Malachite concentrate stock method",
+    "metal.refine_azurite_concentrate": "Azurite concentrate stock method",
+    "metal.refine_magnetite_concentrate": "Magnetite concentrate stock method",
+    "metal.refine_hematite_concentrate": "Hematite concentrate stock method",
+    "metal.refine_goethite_concentrate": "Goethite concentrate stock method",
+    "metal.refine_cassiterite_concentrate": "Cassiterite concentrate stock method",
+    "masonry.gypsum_concentrate_plaster": "Gypsum concentrate stock method",
+    "ceramic.kaolinite_concentrate_prepare": "Kaolinite concentrate stock method"
   },
   "recipes": [
     {
@@ -46897,10 +46908,217 @@
       "min_hours": 720,
       "labor_hours": 4,
       "max_workers": 2
+    },
+    {
+      "id": "domestic_refine_chalcopyrite_concentrate",
+      "name": "Refine owned chalcopyrite concentrate stock",
+      "inputs": {
+        "chalcopyrite_concentrate": 6,
+        "charcoal": 3,
+        "fireclay": 1
+      },
+      "outputs": {
+        "refined_copper": 4
+      },
+      "loss_units": 6,
+      "era": "Industrial",
+      "tech": "metal.refine_chalcopyrite_concentrate",
+      "workstation": "BLD-000211",
+      "min_hours": 18,
+      "labor_hours": 12,
+      "max_workers": 2
+    },
+    {
+      "id": "domestic_refine_bornite_concentrate",
+      "name": "Refine owned bornite concentrate stock",
+      "inputs": {
+        "bornite_concentrate": 6,
+        "charcoal": 3,
+        "fireclay": 1
+      },
+      "outputs": {
+        "refined_copper": 4
+      },
+      "loss_units": 6,
+      "era": "Industrial",
+      "tech": "metal.refine_bornite_concentrate",
+      "workstation": "BLD-000211",
+      "min_hours": 18,
+      "labor_hours": 12,
+      "max_workers": 2
+    },
+    {
+      "id": "domestic_refine_chalcocite_concentrate",
+      "name": "Refine owned chalcocite concentrate stock",
+      "inputs": {
+        "chalcocite_concentrate": 6,
+        "charcoal": 3,
+        "fireclay": 1
+      },
+      "outputs": {
+        "refined_copper": 4
+      },
+      "loss_units": 6,
+      "era": "Industrial",
+      "tech": "metal.refine_chalcocite_concentrate",
+      "workstation": "BLD-000211",
+      "min_hours": 18,
+      "labor_hours": 12,
+      "max_workers": 2
+    },
+    {
+      "id": "domestic_refine_malachite_concentrate",
+      "name": "Refine owned malachite concentrate stock",
+      "inputs": {
+        "malachite_concentrate": 6,
+        "charcoal": 3,
+        "fireclay": 1
+      },
+      "outputs": {
+        "refined_copper": 4
+      },
+      "loss_units": 6,
+      "era": "Industrial",
+      "tech": "metal.refine_malachite_concentrate",
+      "workstation": "BLD-000211",
+      "min_hours": 18,
+      "labor_hours": 12,
+      "max_workers": 2
+    },
+    {
+      "id": "domestic_refine_azurite_concentrate",
+      "name": "Refine owned azurite concentrate stock",
+      "inputs": {
+        "azurite_concentrate": 6,
+        "charcoal": 3,
+        "fireclay": 1
+      },
+      "outputs": {
+        "refined_copper": 4
+      },
+      "loss_units": 6,
+      "era": "Industrial",
+      "tech": "metal.refine_azurite_concentrate",
+      "workstation": "BLD-000211",
+      "min_hours": 18,
+      "labor_hours": 12,
+      "max_workers": 2
+    },
+    {
+      "id": "domestic_refine_magnetite_concentrate",
+      "name": "Refine owned magnetite concentrate stock",
+      "inputs": {
+        "magnetite_concentrate": 6,
+        "charcoal": 4,
+        "fireclay": 1
+      },
+      "outputs": {
+        "wrought_iron": 4
+      },
+      "loss_units": 7,
+      "era": "Industrial",
+      "tech": "metal.refine_magnetite_concentrate",
+      "workstation": "BLD-930004",
+      "min_hours": 20,
+      "labor_hours": 12,
+      "max_workers": 2
+    },
+    {
+      "id": "domestic_refine_hematite_concentrate",
+      "name": "Refine owned hematite concentrate stock",
+      "inputs": {
+        "hematite_concentrate": 6,
+        "charcoal": 4,
+        "fireclay": 1
+      },
+      "outputs": {
+        "wrought_iron": 4
+      },
+      "loss_units": 7,
+      "era": "Industrial",
+      "tech": "metal.refine_hematite_concentrate",
+      "workstation": "BLD-930004",
+      "min_hours": 20,
+      "labor_hours": 12,
+      "max_workers": 2
+    },
+    {
+      "id": "domestic_refine_goethite_concentrate",
+      "name": "Refine owned goethite concentrate stock",
+      "inputs": {
+        "goethite_concentrate": 6,
+        "charcoal": 4,
+        "fireclay": 1
+      },
+      "outputs": {
+        "wrought_iron": 4
+      },
+      "loss_units": 7,
+      "era": "Industrial",
+      "tech": "metal.refine_goethite_concentrate",
+      "workstation": "BLD-930004",
+      "min_hours": 20,
+      "labor_hours": 12,
+      "max_workers": 2
+    },
+    {
+      "id": "domestic_refine_cassiterite_concentrate",
+      "name": "Refine owned cassiterite concentrate stock",
+      "inputs": {
+        "cassiterite_concentrate": 6,
+        "charcoal": 3,
+        "fireclay": 1
+      },
+      "outputs": {
+        "tin_ingot": 3
+      },
+      "loss_units": 7,
+      "era": "Industrial",
+      "tech": "metal.refine_cassiterite_concentrate",
+      "workstation": "BLD-000212",
+      "min_hours": 18,
+      "labor_hours": 11,
+      "max_workers": 2
+    },
+    {
+      "id": "domestic_refine_gypsum_concentrate",
+      "name": "Refine owned gypsum concentrate stock",
+      "inputs": {
+        "gypsum_concentrate": 6,
+        "dry_firewood": 2
+      },
+      "outputs": {
+        "gypsum_plaster_stock": 4
+      },
+      "loss_units": 4,
+      "era": "Industrial",
+      "tech": "masonry.gypsum_concentrate_plaster",
+      "workstation": "BLD-000268",
+      "min_hours": 12,
+      "labor_hours": 7,
+      "max_workers": 2
+    },
+    {
+      "id": "domestic_refine_kaolinite_concentrate",
+      "name": "Refine owned kaolinite concentrate stock",
+      "inputs": {
+        "kaolinite_concentrate": 6,
+        "river_freshwater": 2
+      },
+      "outputs": {
+        "prepared_porcelain_clay": 5
+      },
+      "loss_units": 3,
+      "era": "Industrial",
+      "tech": "ceramic.kaolinite_concentrate_prepare",
+      "workstation": "BLD-000255",
+      "min_hours": 8,
+      "labor_hours": 6,
+      "max_workers": 2
     }
   ],
   "dependency_report": {
-    "recipe_count": 1058,
+    "recipe_count": 1069,
     "unique_products": 740,
     "required_external_stock_ids": [
       "adzuki_bean_pod",

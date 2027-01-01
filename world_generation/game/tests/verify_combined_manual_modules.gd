@@ -17,7 +17,7 @@ func run():
    ck(not seen.has(id),"No duplicate/shadowed distinct role "+id)
    seen[id]=true
    var row:Array=group[id]
-   var expected:Array=row[8].duplicate()+M.WoodVariants.EXTRA_RECIPES.get(id,[])+M.AdvancedMasonry.EXTRA_RECIPES.get(id,[])
+   var expected:Array=row[8].duplicate()+M.WoodVariants.EXTRA_RECIPES.get(id,[])+M.AdvancedMasonry.EXTRA_RECIPES.get(id,[])+M.OreConcentrate.EXTRA_RECIPES.get(id,[])
    ck(M.has(id) and M.recipe_ids(id)==expected and M.station(id)==row[6] and M.gate(id)==row[5] and M.notes(id).begins_with(row[9]),"Exact role, method list, source station, historical gate and guide "+id)
    for rid in expected:
     var recipe:Dictionary=c.recipe(rid)

@@ -44,5 +44,5 @@ static func profile(id:String)->Dictionary:
 	var d:=definition(id)
 	if d.is_empty():return {}
 	var use:String=d.notes
-	if id==BLOOM:use="Paid wrought-iron preparation. Later Industrial civilian stock research enables abstract steel, beam and reinforcement work using exact owned input stock. No pig iron, electricity or engineering claim."
+	if id==BLOOM:use="Paid wrought-iron preparation. Later Industrial civilian stock research enables abstract steel, beam and reinforcement work and exact separately researched sorted iron-ore concentrate stock using owned inputs. No pig iron, electricity or engineering claim."
 	return {"name":d.name,"category":"Building exterior","description":"Paid commissioned gameplay plan using preserved original exterior "+visual_id(id)+". Not a new visual asset.","use":use,"find":"Eligible dry, clear terrain; pay the exact construction and maintenance stages.","acquire":"Reach "+str(d.era)+", unlock exact research, fund real construction, reserve finite owned recipe inputs and complete named labor.","status":"Operational abstract stock production; original visual and historical reference shell retained. No actual industrial engineering or safety claim.","era":d.era,"source":d.source,"visual_asset_id":visual_id(id)}

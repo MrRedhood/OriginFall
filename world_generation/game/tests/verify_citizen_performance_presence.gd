@@ -59,7 +59,7 @@ func test_mode(v1:bool)->bool:
 		check(false,"Actual Performance import of all30");view.free();return false
 	var low:Dictionary=view.v1_metrics()
 	var low_receipt:Dictionary=CampProbe.camp_presence(view,a.camp.residents)
-	check(not low_receipt.is_empty() and low_receipt.actors==12 and low_receipt.visible_residents==30 and low_receipt.citizen_lod.crowd_instances==18,"Actual exact Performance representation satisfies Android placement receipt")
+	check(not low_receipt.is_empty() and low_receipt.actors==12 and low_receipt.visible_residents==30 and low_receipt.citizen_lod.crowd_instances==18 and low_receipt.resident_ids_sha256=="1ee273e79668af3295ee069f4c156340990eb2874306d5230213df821d431b1a","Actual exact Performance representation satisfies Android placement receipt")
 	var counts:=Counter.citizen_counts({"citizen_lod":low})
 	check(counts.total==30 and counts.R0+counts.R1+counts.R2==30 and (counts.R2==18 if v1 else counts.R1==30 and counts.R2==0),"Telemetry reports real exact R1/R2 tier, not legacy false R2")
 	check(same_ids(view,ids) and low.individual_close<=4 and low.desired_individuals==12 and low.desired_crowd==18 and low.crowd_triangles<=18*(150 if v1 else 1000),"Actual thirty unique exact rendered identities and low animation/triangle budgets")

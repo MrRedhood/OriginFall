@@ -2905,6 +2905,78 @@
           "mobile_canopy": true
         }
       ]
+    },
+    {
+      "repository_path": "assets/runtime/flora/Fiber_Woodland_Flora_015.glb",
+      "source_sha256": "351f229eb37ec79cc60f91327994bfd423e6ce3ec8893a5b1cc86c5547314ea6",
+      "source_bytes": 2709620,
+      "derivative_path": "assets/runtime/v1/flora/Fiber_Woodland_Flora_015.glb",
+      "derivative_sha256": "b8c967234d8451b619192ae59b182eb3acc4289807b90ce0c41d327eeca050d0",
+      "bytes": 2727464,
+      "models": [
+        {
+          "id": "PLT-000147",
+          "node": "PLT-000147_R2_mobile_v1",
+          "triangles": 113,
+          "budget": 200,
+          "mobile_canopy": true
+        },
+        {
+          "id": "PLT-000149",
+          "node": "PLT-000149_R2_mobile_v1",
+          "triangles": 146,
+          "budget": 200,
+          "mobile_canopy": true
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/flora/Wild_Fruits_Flora_001.glb",
+      "source_sha256": "06d54470a8f32189140e5ca617639195a8fbc36b7256dd8b6fd168863990cd51",
+      "source_bytes": 2569924,
+      "derivative_path": "assets/runtime/v1/flora/Wild_Fruits_Flora_001.glb",
+      "derivative_sha256": "41e9b7831c6b2992381a203d605040572233edec012699f88474f6ca318625e0",
+      "bytes": 2580580,
+      "models": [
+        {
+          "id": "PLT-000001",
+          "node": "PLT-000001_R2_mobile_v1",
+          "triangles": 149,
+          "budget": 200,
+          "mobile_canopy": true
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/flora/Wild_Fruits_Flora_003.glb",
+      "source_sha256": "560617a0830facd1474e17d86d8f55e7074675f45a4cc5c3406b0677004a9626",
+      "source_bytes": 2612568,
+      "derivative_path": "assets/runtime/v1/flora/Wild_Fruits_Flora_003.glb",
+      "derivative_sha256": "5f38c8b8012b11a8d8d6fe2b0fc2ed90d006a814a34d05db3df410bb76f48032",
+      "bytes": 2643100,
+      "models": [
+        {
+          "id": "PLT-000026",
+          "node": "PLT-000026_R2_mobile_v1",
+          "triangles": 137,
+          "budget": 200,
+          "mobile_canopy": true
+        },
+        {
+          "id": "PLT-000028",
+          "node": "PLT-000028_R2_mobile_v1",
+          "triangles": 131,
+          "budget": 200,
+          "mobile_canopy": true
+        },
+        {
+          "id": "PLT-000029",
+          "node": "PLT-000029_R2_mobile_v1",
+          "triangles": 137,
+          "budget": 200,
+          "mobile_canopy": true
+        }
+      ]
     }
   ]
 }

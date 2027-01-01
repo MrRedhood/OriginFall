@@ -171,7 +171,9 @@ func run()->void:
 	ck(extracted==["aroma_basil_leaf","aroma_chamomile_flower","aroma_oregano_leaf","aroma_peppermint_leaf","aroma_sage_leaf","aroma_vetiver_root"],"Only the six witnessed extractions")
 	for id in extracted:
 		ck(recipes[id].input_chain_witness and recipes[id].stations==["BLD-000117"],"Sealed batch supplier witness "+id)
-	ck(resources.size()==2728 and recipes.size()==1058 and resource_gaps==174 and recipe_gaps==194 and available.size()==904,"Exact supplier-input gaps after finite sources, hazel pruning and researched terminal purchases (not ordinary construction gaps)")
+	ck(resources.size()==2728 and recipes.size()==1069 and resource_gaps==174 and recipe_gaps==194 and available.size()==904,"Exact supplier-input gaps after finite sources, hazel pruning and researched terminal purchases (not ordinary construction gaps)")
+	for rid in ManualWorkshops.OreConcentrate.SPECS:
+		ck(recipes[rid].status=="playable" and recipes[rid].input_chain_witness and not recipes[rid].stations.is_empty(),"Exact concentrate workshop and actual input chain "+rid)
 	ck(resources["spring_water"].status=="playable" and resources["spring_water"].source_kinds==["nearby"],"Exact earned local spring water route with no invented producer or import")
 	ck(resources["halite"].status=="playable" and resources["halite"].source_kinds==["nearby"],"Exact finite coastal halite route with no invented producer or import")
 	for id in ["gypsum_rock","native_copper","cassiterite"]:
@@ -320,7 +322,9 @@ func run()->void:
 		research[id]={"status":n.playability,"playable_buildings":build_count,"reference_buildings":n.buildings.size()-build_count,"playable_recipes":recipe_count,"reference_recipes":n.recipes.size()-recipe_count,"reason":n.playability_reason}
 	for id in catalog.technology_ids():
 		techs[id]={"status":"playable" if needed.has(id) or id in Session.TECHS else "reference_only"}
-	ck(_counts(research)=={"playable":95,"reference_only":5} and _counts(techs)=={"playable":81,"reference_only":7},"Two direct material methods and two direct seed allocation methods; no invented grants")
+	for rid in ManualWorkshops.OreConcentrate.SPECS:
+		ck(techs[ManualWorkshops.OreConcentrate.SPECS[rid].tech].status=="playable","Exact backed concentrate method technology "+rid)
+	ck(_counts(research)=={"playable":95,"reference_only":5} and _counts(techs)=={"playable":92,"reference_only":7},"Two direct material/seed pairs plus eleven exact owned concentrate method tokens; no invented grants")
 	for id in ["material_precision_prefab","material_modular_fabrication","agriculture_seed_selection","agriculture_seed_precision"]:
 		var method:Dictionary=research[id]
 		ck(method.status=="playable" and method.playable_buildings==0 and method.reference_buildings==0 and method.playable_recipes==0 and method.reference_recipes==0 and session.research.nodes[id].grants.is_empty() and id in Classifier.DIRECT_METHODS,"Direct paid research method only, not fabricated building or recipe unlock "+id)

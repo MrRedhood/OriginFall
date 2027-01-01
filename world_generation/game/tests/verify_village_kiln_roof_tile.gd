@@ -9,6 +9,8 @@ const Regions=preload("res://game/scripts/virtual_region_state.gd")
 const Catalog=preload("res://production_catalog.gd")
 const Stock=preload("res://production_engine.gd")
 const Supply=preload("res://game/scripts/city_resource_supply_coverage.gd")
+const Loose=preload("res://game/scripts/loose_sources.gd")
+const Coast=preload("res://game/scripts/coastal_debris_stock.gd")
 const R:="village_kiln_roof_tile"
 const OLD_SHA:="a7932d9cd5bb77c3917d7569d28b43bbaecb914e76e4cb09fe4adadf418ed13d"
 var checks:=0
@@ -92,6 +94,16 @@ func run()->void:
 	# production grant of roof tile; real construction stages and stock owner.
 	var s:=Session.new(true)
 	if not ck(s.configure(w,old) and s.ensure_gathering(e),"Exact predecessor session with explicit finite QA-only materials"):quit(1);return
+	# This exact predecessor predates both current coastal resources.
+	# The newer geographic layer is additive only in otherwise-empty cells.
+	var coastal:Dictionary={}
+	var coastal_cells:={"coastal_driftwood":[43788681,87566632],"coastal_beach_pebble":[43788680,87566633]}
+	for resource in Coast.RESOURCES:
+		var ix:Array=coastal_cells[resource]
+		var source:=Loose.geographic_source(w,ix[0],ix[1])
+		if not ck(source.get("resource_id")==resource and Loose.geographic_source(w,ix[0],ix[1],true,true,true,false).is_empty(),"Exact later coast source has no predecessor source: "+resource):quit(1);return
+		coastal[resource]=source
+		ck(not old.has_resource(resource) and not current.save_resource_allowed(old.digest,resource) and s.loose._site_definition(ix[0],ix[1]).is_empty() and s.loose._definition(source.id,e.plant_locations).is_empty() and s.loose.exact_area_source(resource,source.lat,source.lon).is_empty() and not s.production.credit_external(resource,1,"fixture:forged_coast:"+resource),"Historical authority cannot expose or credit later coastal resource: "+resource)
 	s.set_site_async_generation(false)
 	var camp:=find_camp(w)
 	if not ck(not camp.is_empty() and s.found_camp(camp[0],camp[1]),"Real thirty-person camp"):quit(1);return
@@ -108,6 +120,9 @@ func run()->void:
 	var migrated:Dictionary=next.load_snapshot(saved)
 	if not ck(not migrated.is_empty(),"Full exact 842-digest save restores pending kiln job"):quit(1);return
 	e=migrated.ecology
+	for resource in Coast.RESOURCES:
+		var ix:Array=coastal_cells[resource]
+		ck(next.loose._site_definition(ix[0],ix[1])==coastal[resource] and next.production.available(resource)==0,"Current owner exposes exact finite coastal geography after migration, no stock credit: "+resource)
 	# The baseline dev-fixture ecology already initializes the empty
 	# citizen-hunting owner on restore. Prove the new catalog does exactly
 	# the same canonicalizing migration, then compare every persisted key.

@@ -607,6 +607,39 @@
       "sha256": "1f52afd7f610e22281ef8f9b785922db7b2f20c8ed7f3b34748292c7b04e7539",
       "source_bytes": 2751812,
       "mobile_canopy": true
+    },
+    {
+      "path": "assets/runtime/flora/Fiber_Woodland_Flora_015.glb",
+      "ids": [
+        "PLT-000147",
+        "PLT-000149"
+      ],
+      "budget": 200,
+      "sha256": "351f229eb37ec79cc60f91327994bfd423e6ce3ec8893a5b1cc86c5547314ea6",
+      "source_bytes": 2709620,
+      "mobile_canopy": true
+    },
+    {
+      "path": "assets/runtime/flora/Wild_Fruits_Flora_001.glb",
+      "ids": [
+        "PLT-000001"
+      ],
+      "budget": 200,
+      "sha256": "06d54470a8f32189140e5ca617639195a8fbc36b7256dd8b6fd168863990cd51",
+      "source_bytes": 2569924,
+      "mobile_canopy": true
+    },
+    {
+      "path": "assets/runtime/flora/Wild_Fruits_Flora_003.glb",
+      "ids": [
+        "PLT-000026",
+        "PLT-000028",
+        "PLT-000029"
+      ],
+      "budget": 200,
+      "sha256": "560617a0830facd1474e17d86d8f55e7074675f45a4cc5c3406b0677004a9626",
+      "source_bytes": 2612568,
+      "mobile_canopy": true
     }
   ],
   "buildings": [

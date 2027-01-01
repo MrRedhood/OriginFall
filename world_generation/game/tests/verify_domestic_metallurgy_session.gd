@@ -119,7 +119,7 @@ func run():
  var physicals:Dictionary={}
  for id in Metal.ALIASES:
   var d:Dictionary=s.construction.definition(id);var proof:=Classifier.building(d,s.catalog,s.construction)
-  check(Variants.matches(d) and proof.effects==["manual_recipe"] and proof.recipe_ids==Metal.ALIASES[id][8],"Exact historical metal site role "+id)
+  check(Variants.matches(d) and proof.effects==["manual_recipe"] and proof.recipe_ids==Variants.recipe_ids(id) and Metal.ALIASES[id][8].all(func(rid):return rid in proof.recipe_ids),"Exact historical metal site role "+id)
   for rid in proof.recipe_ids:check(supplies.recipe_source_chain(rid,s.construction,scope).input_chain_witness,"Actual source-chain witness "+rid)
   if not need(seed_without_metals(id,1),"Exact paid nonmetal site bill "+id):quit(1);return
   var inst:=place_real(id)
