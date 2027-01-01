@@ -1,6 +1,7 @@
 extends "res://game/tests/verify_warehouse_material_trade.gd"
 ## Builds on ordinary finite material/recipe acquisition; extends a separately
 ## restored exact legacy merchant state so the parent scenario stays unchanged.
+const TradeFixture=preload("res://game/tests/verify_player_material_trade.gd")
 const TradeDesk=preload("res://game/ui/material_trade_panel.gd")
 
 func _gather_small(w,s,e,id:String,day:int)->bool:
@@ -92,7 +93,7 @@ func verify_expansion(w,s,e,camp:Array,yard:Dictionary,hearth:Dictionary,split:D
 	for id in ["oak_branch","willow_twig","common_reed_culm","wild_apple"]:
 		if not ck(_gather_small(w,peer,ec,id,day),"Actual available raw plant/fruit stock "+id):return false
 	var before:Dictionary=peer.material_trade_view(yard.id,yard.lat,yard.lon,day)
-	if not ck(before.ok and exact_early_trade_rows(peer,before.rows) and Trade.LEGACY_INITIAL.size()==5 and Trade.NEW_GOODS.size()==12 and before.player_balance==15 and before.merchant_balance==11985,"Exactly 17 original goods plus era-admitted zero-stock exports; original pool reserved, no new player or merchant wealth"):return false
+	if not ck(before.ok and TradeFixture.exact_early_trade_rows(peer,before.rows) and Trade.LEGACY_INITIAL.size()==5 and Trade.NEW_GOODS.size()==12 and before.player_balance==15 and before.merchant_balance==11985,"Exactly 17 original goods plus era-admitted zero-stock exports; original pool reserved, no new player or merchant wealth"):return false
 	var expected:=15;var serial:=2
 	for id in Trade.NEW_GOODS:
 		var rows:Array=peer.material_trade_view(yard.id,yard.lat,yard.lon,day).rows.filter(func(row):return row.id==id)

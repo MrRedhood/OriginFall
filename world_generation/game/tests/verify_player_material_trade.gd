@@ -332,7 +332,7 @@ func run()->void:
 # goods may appear as zero-origin export-only rows at their actual era.
 # Derive the complete expected set from the authored output catalog, not
 # the view count itself. No external import is admitted in these early rows.
-func exact_early_trade_rows(owner,rows:Array,opening_base:bool=false)->bool:
+static func exact_early_trade_rows(owner,rows:Array,opening_base:bool=false)->bool:
 	var expected:Dictionary=Trade.INITIAL.duplicate()
 	var exports:Dictionary={}
 	for id in Trade.TextileExports.ids()+Trade.WoodExports.ids()+Trade.MasonryExports.ids():
