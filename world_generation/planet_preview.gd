@@ -28,6 +28,7 @@ var requested_virtual:=false
 var requested_difficulty:="normal"
 var requested_climate:="temperate"
 const ClimateScenarios=preload("res://game/scripts/virtual_world_environment.gd")
+const StartPresets=preload("res://game/scripts/virtual_start_presets.gd")
 const OpeningCamp=preload("res://game/scripts/settler_camp.gd")
 const FaunaRoster=preload("res://game/scripts/v1_roster_policy.gd")
 const VirtualWorld=preload("res://game/scripts/virtual_world.gd")
@@ -679,6 +680,15 @@ func _ready()->void:
 
 func _initial_focus()->void:
 	if _is_virtual_world():
+		# Optional exact suggested starts never grant or reserve anything.
+		# Real camp validation is repeated, and any failed witness falls back
+		# to the ordinary bounded seeded search. Saved camera is unchanged.
+		if camp_picker!=null and not requested_restore:
+			var suggested:Array=StartPresets.point(world)
+			if not suggested.is_empty() and _camp_candidate(suggested):
+				zoom=38
+				_jump(suggested[0],suggested[1])
+				return
 		# Fixed bounded spiral samples of the actual new seed. No reliance on
 		# the legacy global profile/feature arrays. Camp uses real site approval.
 		var found:=false

@@ -1,6 +1,7 @@
 extends Control
 const Camp=preload("res://game/scripts/settler_camp.gd")
 const ClimateScenarios=preload("res://game/scripts/virtual_world_environment.gd")
+const StartPresets=preload("res://game/scripts/virtual_start_presets.gd")
 const ScreenGeometry=preload("res://game/scripts/physical_screen_geometry.gd")
 ## Standalone main menu. Saved-world UI is metadata-only, not a simulation loader.
 signal start_requested(seed: int, load_existing: bool)
@@ -290,7 +291,7 @@ func show_play() -> void:
 	_page_header("WORLD SELECT","Choose a world","Offline worlds • Separate saves • Independent simulation owners")
 	# Two distinct play styles first; the bounded geographic prototypes are
 	# separate choices, not features silently bundled into canonical play.
-	var primary_modes:=_flow(body,640.0)
+	var primary_modes:=_flow(body,880.0)
 	var new_card:=_card(primary_modes,true)
 	_tag(new_card,"01  /  SEAMLESS WORLD",TEAL)
 	new_card.add_child(_label("Independent world",24))
@@ -331,10 +332,25 @@ func show_play() -> void:
 		climate_picker.add_item("Climate: "+ClimateScenarios.climate_name(climate))
 		climate_picker.set_item_metadata(climate_picker.item_count-1,climate)
 	climate_picker.select(ClimateScenarios.CLIMATE_IDS.find("temperate"))
-	new_card.add_child(climate_picker)
+	var climate_row:=HBoxContainer.new()
+	climate_row.add_theme_constant_override("separation",8)
+	new_card.add_child(climate_row)
+	climate_picker.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	climate_row.add_child(climate_picker)
+	var suggested:=_button("Suggested seed",_select_suggested_seed,"SuggestedStartSeed")
+	suggested.tooltip_text="Choose a verified riverbank seed for this climate. You can move the proposed camp normally."
+	climate_row.add_child(suggested)
 	climate_picker.item_selected.connect(func(_index:int):_refresh_opening_hint())
 	_refresh_opening_hint()
-	var native_card:=_card(primary_modes,true)
+	# Keep the independent launch unchanged, but place the three distinct
+	# local native mode cards together alongside it. On short landscape
+	# screens this keeps their actual buttons reachable without a long,
+	# inertial sweep beyond the new climate selector.
+	var native_modes:=VBoxContainer.new()
+	native_modes.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	native_modes.add_theme_constant_override("separation",8)
+	primary_modes.add_child(native_modes)
+	var native_card:=_card(native_modes,true)
 	_tag(native_card,"02  /  AUTONOMOUS FOUNDERS",GOLD)
 	native_card.add_child(_label("Native settlement",24))
 	native_card.add_child(_label("Five founders with independent agency. OriginAI owns residents, camp resources and calendar.",18,MUTED))
@@ -342,23 +358,23 @@ func show_play() -> void:
 	native_button.disabled=_v1_package() or not ClassDB.class_exists("OriginAICanonicalWorld")
 	native_card.add_child(native_button)
 	native_card.add_child(_label("Local native terrain and checkpoint, not the full sphere." if not native_button.disabled else ("Full native/recovery build required; saves retained." if _v1_package() else "Requires a native-enabled build."),16,MUTED))
-	body.add_child(_label("Legacy geographic settlement experiments",21,GOLD))
-	var geographic_modes:=_flow(body,640.0)
+	native_modes.add_child(_label("Legacy geographic settlement experiments",21,GOLD))
+	# Nested mode cards share the right column only while both captions fit;
+	# narrow or enlarged-text layouts retain an ordinary vertical scroll.
+	var geographic_modes:=_flow(native_modes,1400.0)
 	var mapped_card:=_card(geographic_modes)
-	_tag(mapped_card,"03  /  FIXED SOURCE",TEAL)
 	mapped_card.add_child(_label("Mapped local settlement",24))
-	mapped_card.add_child(_label("Verified local region, 9.6 km across, from sphere seed 42891. Class-only surface; separate checkpoint.",18,MUTED))
 	var mapped_button:=_button("Mapped local experiment",func():native_mapped_requested.emit(),"MappedNativeSettlementButton")
 	mapped_button.disabled=_v1_package() or not NativeSession.local_terrain_available()
 	mapped_card.add_child(mapped_button)
+	mapped_card.add_child(_label("Verified local region, 9.6 km across, from sphere seed 42891. Class-only surface; separate checkpoint.",18,MUTED))
 	if mapped_button.disabled:mapped_card.add_child(_label("Archived geographic build required." if _v1_package() else "Requires native local terrain schema 1.",13,MUTED))
 	var seeded_card:=_card(geographic_modes)
-	_tag(seeded_card,"04  /  CHOOSE SOURCE",TEAL)
 	seeded_card.add_child(_label("Seeded geographic settlement",24))
-	seeded_card.add_child(_label("Choose an OriginFall sphere seed and verify nine dry native chunks. Bounded class-only region; per-seed checkpoints.",18,MUTED))
 	var seeded_button:=_button("Generate local settlement",func():native_seeded_requested.emit(),"SeededNativeSettlementButton")
 	seeded_button.disabled=_v1_package() or not NativeSession.local_terrain_available()
 	seeded_card.add_child(seeded_button)
+	seeded_card.add_child(_label("Choose an OriginFall sphere seed and verify nine dry native chunks. Bounded class-only region; per-seed checkpoints.",18,MUTED))
 	if seeded_button.disabled:seeded_card.add_child(_label("Archived geographic build required." if _v1_package() else "Requires native local terrain schema 1.",13,MUTED))
 	var listing:Dictionary=storage.list_worlds()
 	_saved_section=VBoxContainer.new();_saved_section.size_flags_horizontal=Control.SIZE_EXPAND_FILL
@@ -403,6 +419,14 @@ func requested_climate()->String:
 	if climate_picker==null or climate_picker.selected<0:return "temperate"
 	var id:Variant=climate_picker.get_item_metadata(climate_picker.selected)
 	return id if ClimateScenarios.valid_climate(id) else "temperate"
+
+func _select_suggested_seed()->void:
+	if seed_editor==null:return
+	var seed:=StartPresets.seed_for(requested_climate())
+	if seed==0:return
+	seed_editor.text=str(seed)
+	_validate_seed(seed_editor.text)
+	if status!=null:status.text="Suggested riverbank seed selected. Start at the suggested camp or choose any legal site."
 
 func _refresh_opening_hint()->void:
 	if opening_hint!=null:opening_hint.text="1,500 × 1,500 km · 30 settlers. "+Camp.difficulty_summary(requested_difficulty())+" "+ClimateScenarios.climate_summary(requested_climate())+"."

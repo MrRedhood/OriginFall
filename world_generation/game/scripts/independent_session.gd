@@ -32,6 +32,7 @@ const RawTanks=preload("res://game/scripts/city_raw_water_tanks.gd")
 const Haul=preload("res://game/scripts/city_local_haul.gd")
 const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
 const Tailor=preload("res://game/scripts/city_tailor_workshop.gd")
+const ManualWorkshops=preload("res://game/scripts/city_manual_workshop_variants.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
@@ -2527,11 +2528,13 @@ func _restore_validated(data:Dictionary)->Dictionary:
 		if next_camp==null and data.has("research"):return {}
 		var winnowing_shell_seen:=false
 		var tailor_shell_seen:=false
+		var manual_shell_seen:=false
 		var unproven_supply_shops:Dictionary={}
 		if next_camp!=null:
 			for record in next_construction.list_instances(true):
 				if record.definition_id==Winnowing.ID:winnowing_shell_seen=true
 				if Tailor.has(str(record.definition_id)):tailor_shell_seen=true
+				if ManualWorkshops.has(str(record.definition_id)):manual_shell_seen=true
 				if StorageBuildings.aux_guarded(str(record.definition_id)):
 					var gate:=StorageBuildings.AUX_AUTHORED_GATE
 					if next_construction.research_family(str(record.definition_id))!=gate or not next_research.purchased.has(gate) or int(next_research.purchased[gate])>int(record.created_day) or "research."+gate not in record.accepted_techs:unproven_supply_shops[record.id]=true
@@ -2559,6 +2562,25 @@ func _restore_validated(data:Dictionary)->Dictionary:
 				if parts.size()==3 and unproven_supply_shops.has(parts[1]):return {}
 			for id in data.construction.get("storage_filters",{}).get("entries",{}):
 				if unproven_supply_shops.has(id):return {}
+		# Actual jobs at historical manual shell aliases need the original
+		# family purchased no later than placement and the exact method no
+		# later than dispatch. Empty historical shells gain nothing on load.
+		if next_camp!=null and manual_shell_seen:
+			for jid in next_stock.validation_job_ids():
+				if not str(jid).begins_with("BUILDJOB-"):continue
+				var job:Dictionary=next_stock.validation_job(jid)
+				var shell:Dictionary=next_construction.get_instance(str(job.station_instance))
+				var physical:=str(shell.get("definition_id",""))
+				if not ManualWorkshops.has(physical):continue
+				var gate:=ManualWorkshops.gate(physical)
+				var recipe:Dictionary=next_stock.catalog.recipe(str(job.recipe_id))
+				if not ManualWorkshops.accepts(physical,recipe) or next_construction.research_family(physical)!=gate or not next_research.purchased.has(gate) or int(next_research.purchased[gate])>int(shell.created_day) or "research."+gate not in shell.accepted_techs or int(next_research.purchased[gate])*24>int(job.started_at):return {}
+				var method:=str(recipe.tech)
+				var method_paid:bool=method in next_research.starter or method in next_research.legacy
+				if not method_paid:
+					for family in next_research.purchased:
+						if method in next_research.nodes[family].grants and int(next_research.purchased[family])*24<=int(job.started_at):method_paid=true;break
+				if not method_paid:return {}
 		# Existing empty historic tailoring shells are preserved. Genuine
 		# active or completed new jobs must prove the original paid family,
 		# exact accepted placement token and existing method chronology.
@@ -2590,6 +2612,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 				if int(visits.get(lane,0))==0:continue
 				var gate:="medicine_novice" if lane=="clinic" else "medicine_advanced"
 				if not next_research.purchased.has(gate) or int(next_research.purchased[gate])>int(key):return {}
+	if next_education!=null and next_research!=null and not next_education.validate_alias_research(next_research.purchased):return {}
 	if next_hygiene!=null and next_research!=null and not next_hygiene.validate_research(next_research.purchased):return {}
 	if next_market!=null and next_research!=null and not next_market.validate_research(next_research.purchased,next_camp.era if next_camp!=null else ERA):return {}
 	if next_farms!=null:

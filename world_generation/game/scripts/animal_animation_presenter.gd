@@ -43,7 +43,7 @@ const CLOSE_MAX_TRIANGLES:=8500
 const CLOSE_NAMES:={"FAU-000029":"WildBoar","FAU-000030":"Deer","FAU-000031":"Rabbit","PAN-000026":"Cattle","PAN-000051":"Sheep","PAN-000052":"DomesticGoat","PAN-000023":"Horse","FAU-000001":"African_Elephant","FAU-000004":"Bengal_Tiger"}
 var _close_bindings:Dictionary={}
 const DOMESTIC_GEOMETRY_PATH:="res://game/data/v1_domestic_geometry_overlay.json"
-const DOMESTIC_FAR_SPECS:={"PAN-000024":[418,148],"PAN-000025":[420,149],"PAN-000027":[296,148],"PAN-000050":[327,149]}
+const DOMESTIC_FAR_SPECS:={"PAN-000024":[418,148],"PAN-000025":[420,149],"PAN-000027":[296,148],"PAN-000050":[327,149],"PAN-000004":[490,148,"_R2_mobile_v1"],"PAN-000005":[484,148,"_R2_mobile_v1"],"PAN-000006":[490,148,"_R2_mobile_v1"],"PAN-000009":[490,148,"_R2_mobile_v1"],"PAN-000010":[489,148,"_R2_mobile_v1"],"PAN-000011":[490,148,"_R2_mobile_v1"],"PAN-000012":[490,148,"_R2_mobile_v1"],"PAN-000014":[482,148,"_R2_mobile_v1"],"PAN-000015":[490,148,"_R2_mobile_v1"],"PAN-000016":[490,148,"_R2_mobile_v1"],"PAN-000017":[490,148,"_R2_mobile_v1"],"PAN-000018":[486,148,"_R2_mobile_v1"],"PAN-000019":[483,148,"_R2_mobile_v1"],"PAN-000020":[490,148,"_R2_mobile_v1"],"PAN-000021":[490,148,"_R2_mobile_v1"],"PAN-000022":[490,148,"_R2_mobile_v1"],"JUV-PAN-000024":[418,148],"JUV-PAN-000027":[296,148],"JUV-PAN-000050":[327,149]}
 const V1_GEOMETRY_PATH:="res://game/data/v1_geometry_overlay.json"
 var _v1_content:bool=false
 var _v1_far_bindings:Dictionary={}
@@ -188,9 +188,12 @@ func _load_v1_far_bindings() -> bool:
                 return false
             var role:Dictionary=pack.models[0]
             var id:=str(role.get("id",""))
-            var entry:Dictionary=_bindings.get(id,{})
+            var entry:Dictionary=_bindings.get(id,_juvenile_bindings.get(id,{}))
             var spec:Array=DOMESTIC_FAR_SPECS.get(id,[])
-            if spec.is_empty() or admitted.has(id) or _v1_far_bindings.has(id) or entry.is_empty() or entry.get("repository_path")!=pack.get("repository_path") or entry.get("sha256")!=pack.get("source_sha256") or role.get("domestic_search")!=true or role.get("node")!=id+"_R2" or role.get("triangles")!=spec[1] or role.get("r1_triangles")!=spec[0] or role.get("budget")!=150 or role.get("native_clips")!=entry.get("native_clips") or role.get("bones")!=entry.get("bones",[]).size() or not entry.get("lods",[]).has(id+"_R1") or entry.get("lods",[]).has(id+"_R2"):
+            var bird:bool=spec.size()==3
+            var juvenile:bool=id.begins_with("JUV-")
+            var target:String=id+("_R2_mobile_v1" if bird else "_R2")
+            if spec.is_empty() or admitted.has(id) or _v1_far_bindings.has(id) or entry.is_empty() or entry.get("repository_path")!=pack.get("repository_path") or entry.get("sha256")!=pack.get("source_sha256") or role.get("domestic_search")!=true or role.get("domestic_bird",false)!=bird or role.get("domestic_juvenile",false)!=juvenile or (juvenile and (role.get("adult_species_id")!=id.trim_prefix("JUV-") or entry.get("adult_species_id")!=role.get("adult_species_id"))) or role.get("node")!=target or role.get("triangles")!=spec[1] or role.get("r1_triangles")!=spec[0] or role.get("budget")!=150 or role.get("native_clips")!=entry.get("native_clips") or role.get("bones")!=entry.get("bones",[]).size() or not entry.get("lods",[]).has(id+"_R1") or entry.get("lods",[]).has(target) or (bird and not entry.get("lods",[]).has(id+"_R2")):
                 _last_error="Invalid managed far-art role: "+id
                 _v1_far_bindings.clear()
                 return false

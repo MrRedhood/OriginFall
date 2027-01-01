@@ -97,6 +97,16 @@ def main():
         spec=pack["models"][0]
         proof=verify_domestic_pack(GLB(source),GLB(derivative),spec)
         domestic.append(proof)
+    # All currently stage-owned managed adults and biological juvenile
+    # dependencies must have an actual validated <=150 triangle far role.
+    # Keep this separate from native ecological roster totals.
+    managed={r["id"] for r in data("game/data/animal_species.json")["records"] if r["management"]=="managed" and r["id"].startswith("PAN-")}
+    for id, row in data("game/data/juvenile_model_bindings.json")["variants"].items():
+        if row["adult_species_id"] in managed:managed.add(id)
+    native_ids={r["id"] for r in fauna}
+    admitted_ids={r["id"] for r in domestic}
+    require(len(managed)==41 and not native_ids&admitted_ids and managed<=native_ids|admitted_ids and admitted_ids<=managed,
+            "Managed far coverage or native/admitted boundary drift")
     citizens = []
     registry = data("game/data/citizen_visual_registry_v1.json")["archetypes"]
     for item in registry:
@@ -155,6 +165,10 @@ def main():
         "scope": "Actual geometry before texture staging; no physical-device performance claim",
         "fauna": {tier: summary(fauna, tier) for tier in ("R0", "R1", "R2")},
         "search_only_managed_far":domestic,
+        "managed_far_roles":len(managed),
+        "native_managed_far_roles":len(managed&native_ids),
+        "search_only_managed_far_roles":len(admitted_ids),
+        "managed_unadmitted_far_roles":sorted(managed-native_ids-admitted_ids),
         "fauna_r1_skinned": sum(r["R1"]["skinned"] for r in fauna),
         "fauna_legacy_r0_degenerate": sum(r["R0"]["degenerate"] for r in fauna),
         "citizens": {tier: summary(citizens, tier) for tier in ("R0", "R1", "R2")},

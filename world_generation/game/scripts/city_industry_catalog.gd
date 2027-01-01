@@ -6,6 +6,7 @@ extends RefCounted
 ## run every recipe of its legacy station: the allowlist defines exact scope.
 const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
 const Tailor=preload("res://game/scripts/city_tailor_workshop.gd")
+const ManualWorkshops=preload("res://game/scripts/city_manual_workshop_variants.gd")
 const Geometry=preload("res://game/scripts/city_safety_buildings.gd")
 const BASE="res://game/data/building_definitions.json"
 # id: [authored name, canonical workstation, earliest era, measured
@@ -100,9 +101,10 @@ const WoodTool=preload("res://game/scripts/city_wood_tool_workshop.gd")
 const WoodTub=preload("res://game/scripts/city_wood_tub_workshop.gd")
 const Cobbler=preload("res://game/scripts/city_cobbler_workshop.gd")
 static func has(id:String)->bool:return ROWS.has(id)
-static func is_specialized(id:String)->bool:return Tailor.has(id) or Cobbler.has(id) or WoodTub.has(id) or WoodTool.has(id) or Glass.has(id) or has(id) or RecipeVariants.has(id) or Masonry.has(id)
-static func station(id:String)->String:return Tailor.STATION if Tailor.has(id) else Cobbler.STATION if Cobbler.has(id) else WoodTub.STATION if WoodTub.has(id) else WoodTool.STATION if WoodTool.has(id) else Glass.STATION if Glass.has(id) else Winnowing.STATION if id==Winnowing.ID else Masonry.station(id) if Masonry.has(id) else RecipeVariants.station(id) if RecipeVariants.has(id) else (str(ROWS[id][7] if ROWS[id].size()>7 else ROWS[id][1]) if has(id) else id)
+static func is_specialized(id:String)->bool:return ManualWorkshops.has(id) or Tailor.has(id) or Cobbler.has(id) or WoodTub.has(id) or WoodTool.has(id) or Glass.has(id) or has(id) or RecipeVariants.has(id) or Masonry.has(id)
+static func station(id:String)->String:return ManualWorkshops.station(id) if ManualWorkshops.has(id) else Tailor.STATION if Tailor.has(id) else Cobbler.STATION if Cobbler.has(id) else WoodTub.STATION if WoodTub.has(id) else WoodTool.STATION if WoodTool.has(id) else Glass.STATION if Glass.has(id) else Winnowing.STATION if id==Winnowing.ID else Masonry.station(id) if Masonry.has(id) else RecipeVariants.station(id) if RecipeVariants.has(id) else (str(ROWS[id][7] if ROWS[id].size()>7 else ROWS[id][1]) if has(id) else id)
 static func recipe_ids(id:String)->Array:
+	if ManualWorkshops.has(id):return ManualWorkshops.recipe_ids(id)
 	if Tailor.has(id):return Tailor.RECIPES.duplicate()
 	if Cobbler.has(id):return [Cobbler.RECIPE] if Cobbler.enabled() else []
 	if WoodTub.has(id):return [WoodTub.RECIPE] if WoodTub.enabled() else []
@@ -114,12 +116,12 @@ static func recipe_ids(id:String)->Array:
 	# definitions or their persisted catalog fingerprint.
 	if id=="BLD-000042":ids.append_array(["shell_almond_nut","shell_pistachio_nut"])
 	return ids
-static func supports_recipe(id:String,recipe_id:String)->bool:return recipe_id in Tailor.RECIPES if Tailor.has(id) else Cobbler.enabled() and recipe_id==Cobbler.RECIPE if Cobbler.has(id) else WoodTub.enabled() and recipe_id==WoodTub.RECIPE if WoodTub.has(id) else WoodTool.enabled() and recipe_id==WoodTool.RECIPE if WoodTool.has(id) else Glass.enabled() and recipe_id==Glass.RECIPE if Glass.has(id) else recipe_id in Winnowing.RECIPES if id==Winnowing.ID else Masonry.supports_recipe(id,recipe_id) if Masonry.has(id) else RecipeVariants.supports_recipe(id,recipe_id) if RecipeVariants.has(id) else (not has(id) or recipe_id in recipe_ids(id))
-static func profession(id:String)->String:return "Tailor craftsman" if Tailor.has(id) else "Cobbler craftsman" if Cobbler.has(id) and Cobbler.enabled() else "Wooden container craftsman" if WoodTub.has(id) and WoodTub.enabled() else "Wooden tool craftsman" if WoodTool.has(id) and WoodTool.enabled() else "Glass workshop craftsman" if Glass.has(id) and Glass.enabled() else Masonry.profession(id) if Masonry.has(id) else RecipeVariants.profession(id) if RecipeVariants.has(id) else (str(PROFESSION[ROWS[id][5]]) if has(id) else "")
+static func supports_recipe(id:String,recipe_id:String)->bool:return recipe_id in ManualWorkshops.recipe_ids(id) if ManualWorkshops.has(id) else recipe_id in Tailor.RECIPES if Tailor.has(id) else Cobbler.enabled() and recipe_id==Cobbler.RECIPE if Cobbler.has(id) else WoodTub.enabled() and recipe_id==WoodTub.RECIPE if WoodTub.has(id) else WoodTool.enabled() and recipe_id==WoodTool.RECIPE if WoodTool.has(id) else Glass.enabled() and recipe_id==Glass.RECIPE if Glass.has(id) else recipe_id in Winnowing.RECIPES if id==Winnowing.ID else Masonry.supports_recipe(id,recipe_id) if Masonry.has(id) else RecipeVariants.supports_recipe(id,recipe_id) if RecipeVariants.has(id) else (not has(id) or recipe_id in recipe_ids(id))
+static func profession(id:String)->String:return ManualWorkshops.profession(id) if ManualWorkshops.has(id) else "Tailor craftsman" if Tailor.has(id) else "Cobbler craftsman" if Cobbler.has(id) and Cobbler.enabled() else "Wooden container craftsman" if WoodTub.has(id) and WoodTub.enabled() else "Wooden tool craftsman" if WoodTool.has(id) and WoodTool.enabled() else "Glass workshop craftsman" if Glass.has(id) and Glass.enabled() else Masonry.profession(id) if Masonry.has(id) else RecipeVariants.profession(id) if RecipeVariants.has(id) else (str(PROFESSION[ROWS[id][5]]) if has(id) else "")
 static func recipes(id:String,catalog,era:String="")->Array[Dictionary]:
 	var result:Array[Dictionary]=[]
 	for recipe in catalog.list_recipes(era,station(id)):
-		if supports_recipe(id,str(recipe.id)) and (not Cobbler.has(id) or Cobbler.accepts(recipe)) and (not WoodTub.has(id) or WoodTub.accepts(recipe)) and (not WoodTool.has(id) or WoodTool.accepts(recipe)) and (not Glass.has(id) or Glass.accepts(recipe)) and (id!=Winnowing.ID or Winnowing.accepts_recipe(recipe)) and (not Tailor.has(id) or Tailor.accepts(recipe)):result.append(recipe)
+		if supports_recipe(id,str(recipe.id)) and (not Cobbler.has(id) or Cobbler.accepts(recipe)) and (not WoodTub.has(id) or WoodTub.accepts(recipe)) and (not WoodTool.has(id) or WoodTool.accepts(recipe)) and (not Glass.has(id) or Glass.accepts(recipe)) and (id!=Winnowing.ID or Winnowing.accepts_recipe(recipe)) and (not Tailor.has(id) or Tailor.accepts(recipe)) and (not ManualWorkshops.has(id) or ManualWorkshops.accepts(id,recipe)):result.append(recipe)
 	return result
 
 static func _load_base()->void:

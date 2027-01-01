@@ -133,9 +133,9 @@ def manifest_assets(project, content_tier="legacy"):
     if content_tier == "v1":
         selected, missing = selected_assets(project)
         if missing:raise ValueError("V1 geometry is incomplete")
-        # Search-only adults and their already authored biological juvenile
-        # dependencies use the checked animated mobile R1. They never enter
-        # the native spawn roster or replace a core derivative.
+        # Search-only adults and biological juvenile dependencies remain
+        # outside the native spawn roster. Their exact stage-only admission
+        # may select verified far art; any unadmitted role still uses R1.
         bindings = read_json(project / "game/data/animal_animation_bindings.json")["animals"]
         domestic = {row["id"] for row in read_json(project / "game/data/animal_species.json")["records"]
                     if row["management"] == "managed" and row["id"].startswith("PAN-")}
@@ -150,7 +150,8 @@ def manifest_assets(project, content_tier="legacy"):
                 model=item["ids"][0]; binding=bindings.get(model,{}); role=managed_roles[model]
                 if (model not in domestic or binding.get("repository_path")!=item["repo_path"] or binding.get("sha256")!=item["sha256"]
                         or binding.get("path")!="res://"+item["target"] or model+"_R1" not in binding.get("lods",[]) or binding.get("species_id")!=model
-                        or binding.get("native_clips")!=role["native_clips"] or len(binding.get("bones",[]))!=role["bones"]):
+                        or binding.get("native_clips")!=role["native_clips"] or len(binding.get("bones",[]))!=role["bones"]
+                        or (role.get("domestic_juvenile") is True and binding.get("adult_species_id")!=role.get("adult_species_id"))):
                     raise ValueError("Managed far art lacks canonical active owner: "+model)
         targets = {item["target"] for item in selected}
         for model in sorted(domestic):

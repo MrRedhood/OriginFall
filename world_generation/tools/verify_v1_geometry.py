@@ -100,7 +100,7 @@ def main():
                 shutil.copyfile(dst,target)
                 case["packs"].append({"path":"res://assets/"+rel.name,"models":[proof]})
                 staged[path]=dst
-                lod_stats.append({"id":role["id"],"source_R2":None,"source_R1":role["r1_triangles"],"final_R2":role["triangles"],"domestic_search":True,"skinned":True})
+                lod_stats.append({"id":role["id"],"source_R2":role.get("original_r2_triangles"),"source_R1":role["r1_triangles"],"final_R2":role["triangles"],"domestic_search":True,"skinned":True})
                 continue
             if path in canopy_paths:
                 require(1<=len(row["ids"])<=3 and row["ids"]==sorted(set(row["ids"])) and set(row["ids"])<=set(core[path]["ids"]) and row["budget"]==200 and rel.parts[:3]==("assets","runtime","flora"),"Unexpected compact canopy cohort")

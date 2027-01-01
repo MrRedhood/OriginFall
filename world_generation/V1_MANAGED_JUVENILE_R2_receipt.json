@@ -1,0 +1,549 @@
+{
+  "actual_etc2_hashes": {
+    "BuffaloCalf_mobile_waterbuffalo_HQ_diffuse.jpg-5ec3fa160f1196e2579fb845a2381cf9.etc2.ctex": "47232c42ed1883e36705d12f7fe2c5a44258943ea991c5aace27302ecaabba0d",
+    "BuffaloCalf_mobile_waterbuffalo_HQ_normal.png-9675bc244b669b96ddae8cbe00c6c8bd.etc2.ctex": "28fa08c0bfc898ee26c1f60a9b839b6b55118d4df325e5b8f9a865feab8cedca",
+    "BuffaloCalf_mobile_waterbuffalo_R1_diffuse.jpg-bd49b1ec7f81d0d90ad69d8ca462a391.etc2.ctex": "add31c83dd3dd4848bc9e66034be8c7d750f79feb82f64d5cecf6f6d87e4ce4b",
+    "BuffaloCalf_mobile_waterbuffalo_R1_normal.png-e659dbdec3991b6576be89359a2eeab6.etc2.ctex": "abfd39473163cbb63c3e6a27369c51e2b1ad4cc2a6d5b4fc77fc7b5ab77742d7",
+    "DomesticCat_Refined_mobile_CatAgouti_Refined_cat_R0_diffuse.jpg-042f90d5a4a340c9f851ed88c3bc1d07.etc2.ctex": "600075121481c4cd1cda7756b565b282601b95f1dcefcfff3b647baea88f62ed",
+    "DomesticCat_Refined_mobile_CatAgouti_Refined_cat_R1_diffuse.jpg-0bcc889481910f8dace0556123416f5e.etc2.ctex": "27a5f7d27fe7a5d06b3ca066c261e3d7e35e5564870d4780fc73f5cb1d6b8095",
+    "DomesticCat_Refined_mobile_cat_R0_normal.png-8ad3768e0b896a825c99d2225a66e88f.etc2.ctex": "564b52d3f6727a98565c87e7b8fb3b91a905766259eb36e5507b1b3b102d8f3e",
+    "DomesticCat_Refined_mobile_cat_R1_normal.png-b9e72c450e11caf9c69efce90dd4b81e.etc2.ctex": "4a88ab3832a801bafd364438289427ffb90efc5f37989021a091d3f5d37304e1",
+    "DonkeyFoal_mobile_donkey_HQ_diffuse.jpg-567db6981b15c7f4d28f4a3af122f7ef.etc2.ctex": "5940c6533fe6494cad6a810f40840c1e11c03b951b4ff1f353d13e7291c3d9b3",
+    "DonkeyFoal_mobile_donkey_HQ_normal.png-0cdb756b23ff60535d523ebd5f971358.etc2.ctex": "29f7928eb1ededc8e79c0c42a1119847356dd162d94a193377f09927ab727d52",
+    "DonkeyFoal_mobile_donkey_R1_diffuse.jpg-cf4e27fe8553419e97f5b77c4cd46a61.etc2.ctex": "4c59eca433ee6aae594485fdd843dbc2d4ee89ac7ddc64461305961c84ce7604",
+    "DonkeyFoal_mobile_donkey_R1_normal.png-6ca23a2f52294075aa73ffb41286c006.etc2.ctex": "8a4b02412ff920b6a2737a380493efd4716c15b5709bbdbe44f26b0b936e7101",
+    "Donkey_Refined_mobile_Refined_donkey_R0_diffuse.jpg-e63261a496db5dbe1b2b2639b65e3fdb.etc2.ctex": "8aada0c82f00430951f447e147f74e8ecf694518c082ec565889e260e8448ea3",
+    "Donkey_Refined_mobile_Refined_donkey_R1_diffuse.jpg-a7d91cdfaf9b7690f88ed364efe6d216.etc2.ctex": "957e80e8d636d4f3eb1899eeafe6b6f1ef725f87ba303b74e53122a29bc4b382",
+    "Donkey_Refined_mobile_donkey_R0_normal.png-e0b622a3cae55e9e39a7bb18a03c8eb8.etc2.ctex": "0f543d38637271ae4836ff18f19671a4aa0c681b8100f717d170b53e015d2e5e",
+    "Donkey_Refined_mobile_donkey_R1_normal.png-3e7f6c054233922537012cd612ab51c3.etc2.ctex": "8a4b02412ff920b6a2737a380493efd4716c15b5709bbdbe44f26b0b936e7101",
+    "Kitten_mobile_cat_HQ_diffuse.jpg-21312420911df113f3630278d8fe8855.etc2.ctex": "52ddd9e51ea46298885e5a41ec0474fb51832c8d320f567dee0ad334b7a237e5",
+    "Kitten_mobile_cat_HQ_normal.png-85c7299e6a41115a087c569d379cb5bd.etc2.ctex": "76e6eb532890c54a48a12befed84939cedaf98c936c01b783066961735f975ac",
+    "Kitten_mobile_cat_R1_diffuse.jpg-6054c6d30ab210eb20bf43c9fcd2a6b1.etc2.ctex": "998602e363d7f831a879d5c3e24cb4629a290ae37b5ca02b9379bed5335f34ff",
+    "Kitten_mobile_cat_R1_normal.png-80dacdac2092f441de2b65ff2cfe0e57.etc2.ctex": "4a88ab3832a801bafd364438289427ffb90efc5f37989021a091d3f5d37304e1",
+    "Mule_Refined_mobile_Refined_mule_R0_diffuse.jpg-2bf23c1bf7e85cdf10a02074fc9c2ef3.etc2.ctex": "d767235c7a263398368a96ca025f4032c60d8af59925612f9c2a7fa21c60a9a6",
+    "Mule_Refined_mobile_Refined_mule_R1_diffuse.jpg-d43aa35426675abbb30bd3994a3e0ce7.etc2.ctex": "55897189e07c9481028d91e94548bbdc4cb2e17a3b8fdf46bc82dc9228a62a16",
+    "Mule_Refined_mobile_mule_R0_normal.png-06d6550023d573bc8fc5ca565cb2f7f9.etc2.ctex": "3647ea22f279473f42ae11c7db4a23b583ddc50d874756e71546b68a3e716d93",
+    "Mule_Refined_mobile_mule_R1_normal.png-13f69609c1f1b67cbcc835c88c528eb4.etc2.ctex": "d23e38cf7b24e21a4a9aa368d057ecd83d8cffbcc0778552e013b8638b0a1b53",
+    "PAN-000004_Refined_mobile_OriginFall turkeyhen feather and bare-skin atlas.jpg-cbde96b00565499d1b359b2aeb2506be.etc2.ctex": "bc8fdd19a670f673524911c27753c42e5e96efdfb5120c50fe08e586efd3d728",
+    "PAN-000004_Refined_mobile_OriginFall turkeyhen feather relief normal 256.png-65d97a1a6ab77dd62902eb9c62fbe9b9.etc2.ctex": "d326f53d9bbcf60d256fc153dc22bf41699019d0f3ec6446abffe69fb74bb7b1",
+    "PAN-000005_Refined_mobile_OriginFall turkeytom feather and bare-skin atlas.jpg-6bd4bc696481add5d32856c741abb4a6.etc2.ctex": "bc8fdd19a670f673524911c27753c42e5e96efdfb5120c50fe08e586efd3d728",
+    "PAN-000005_Refined_mobile_OriginFall turkeytom feather relief normal 256.png-2fa9b658e0e342f440e6be50a61c8c34.etc2.ctex": "d326f53d9bbcf60d256fc153dc22bf41699019d0f3ec6446abffe69fb74bb7b1",
+    "PAN-000006_Refined_mobile_OriginFall poult feather and bare-skin atlas.jpg-1e4d941ff231ee7cb6764a8887b4502d.etc2.ctex": "da0349eacb32b18ebedaa3658f68b4e7be5c98e7d870fdda68e6f467979d449c",
+    "PAN-000006_Refined_mobile_OriginFall poult feather relief normal 256.png-bd620bf1a0f31200c1ca56db9eeb1f6b.etc2.ctex": "d326f53d9bbcf60d256fc153dc22bf41699019d0f3ec6446abffe69fb74bb7b1",
+    "PAN-000009_Refined_mobile_OriginFall goose feather and bare-skin atlas.jpg-fedc8a31b4ed19119a707a3f72b1d5b1.etc2.ctex": "cdcda190436a3d8e9262eb1129869dbfcb64b3722251a28437ffbea8cff1087d",
+    "PAN-000009_Refined_mobile_OriginFall goose feather relief normal 256.png-1e1b3266c57018d9e916278dbf8f39fe.etc2.ctex": "d326f53d9bbcf60d256fc153dc22bf41699019d0f3ec6446abffe69fb74bb7b1",
+    "PAN-000010_Refined_mobile_OriginFall quail feather and bare-skin atlas.jpg-f8bc5110af84ab802b7af928608ff314.etc2.ctex": "da0349eacb32b18ebedaa3658f68b4e7be5c98e7d870fdda68e6f467979d449c",
+    "PAN-000010_Refined_mobile_OriginFall quail feather relief normal 256.png-8a08240bb596748ded31a1ef7617daaf.etc2.ctex": "d326f53d9bbcf60d256fc153dc22bf41699019d0f3ec6446abffe69fb74bb7b1",
+    "PAN-000011_Refined_mobile_OriginFall guinea feather and bare-skin atlas.jpg-861152af3b3f66601a6d2cf2ac82e639.etc2.ctex": "4b4ca09f02b0a006e1b68dbf87d29b1b7235259886dde27b710c35ccfeb57b2d",
+    "PAN-000011_Refined_mobile_OriginFall guinea feather relief normal 256.png-74f24ffa1668446ee3a00be2c32febd9.etc2.ctex": "d326f53d9bbcf60d256fc153dc22bf41699019d0f3ec6446abffe69fb74bb7b1",
+    "PAN-000012_Refined_mobile_OriginFall pigeon feather and bare-skin atlas.jpg-ec7dcbb9ab05879d912a6a0d8af1e4fc.etc2.ctex": "cdcda190436a3d8e9262eb1129869dbfcb64b3722251a28437ffbea8cff1087d",
+    "PAN-000012_Refined_mobile_OriginFall pigeon feather relief normal 256.png-2507ff63aa3aea075c7447ad2aab8a35.etc2.ctex": "d326f53d9bbcf60d256fc153dc22bf41699019d0f3ec6446abffe69fb74bb7b1",
+    "PAN-000014_Refined_mobile_OriginFall gosling feather and bare-skin atlas.jpg-f213320f545ee858550c46bad9bc34f1.etc2.ctex": "cdcda190436a3d8e9262eb1129869dbfcb64b3722251a28437ffbea8cff1087d",
+    "PAN-000014_Refined_mobile_OriginFall gosling feather relief normal 256.png-207dabbf8cd795676373205a5d6b503c.etc2.ctex": "d326f53d9bbcf60d256fc153dc22bf41699019d0f3ec6446abffe69fb74bb7b1",
+    "PAN-000015_Refined_mobile_OriginFall quailchick feather and bare-skin atlas.jpg-a6120d10473fef0d88e9450da56567c0.etc2.ctex": "da0349eacb32b18ebedaa3658f68b4e7be5c98e7d870fdda68e6f467979d449c",
+    "PAN-000015_Refined_mobile_OriginFall quailchick feather relief normal 256.png-aa380b2ae7c7da506d556b8b1a140a1c.etc2.ctex": "d326f53d9bbcf60d256fc153dc22bf41699019d0f3ec6446abffe69fb74bb7b1",
+    "PAN-000016_Refined_mobile_OriginFall keet feather and bare-skin atlas.jpg-63bf8efc5bfa9bb32e4addf3a837a031.etc2.ctex": "da0349eacb32b18ebedaa3658f68b4e7be5c98e7d870fdda68e6f467979d449c",
+    "PAN-000016_Refined_mobile_OriginFall keet feather relief normal 256.png-7f1d324c951a60f93e54682177b4d0f8.etc2.ctex": "d326f53d9bbcf60d256fc153dc22bf41699019d0f3ec6446abffe69fb74bb7b1",
+    "PAN-000017_Refined_mobile_OriginFall squab feather and bare-skin atlas.jpg-0586b8d4cfde1eb329546451c71453ff.etc2.ctex": "cdcda190436a3d8e9262eb1129869dbfcb64b3722251a28437ffbea8cff1087d",
+    "PAN-000017_Refined_mobile_OriginFall squab feather relief normal 256.png-facd924ecba9a6705b6d9aa4fbb41be1.etc2.ctex": "d326f53d9bbcf60d256fc153dc22bf41699019d0f3ec6446abffe69fb74bb7b1",
+    "PAN-000018_Refined_mobile_OriginFall peahen feather and bare-skin atlas.jpg-14bf0e269d1cae9103b9d6e4968634d2.etc2.ctex": "cdcda190436a3d8e9262eb1129869dbfcb64b3722251a28437ffbea8cff1087d",
+    "PAN-000018_Refined_mobile_OriginFall peahen feather relief normal 256.png-47113f392295e0d553e7b5e6e3a890d3.etc2.ctex": "d326f53d9bbcf60d256fc153dc22bf41699019d0f3ec6446abffe69fb74bb7b1",
+    "PAN-000019_Refined_mobile_OriginFall peacock feather and bare-skin atlas.jpg-2680b63267005c70fae8638315bcd522.etc2.ctex": "74b7bb6c1ed23a59ea18ebee29a1a0be3404d92f99763104a1be7c0c995eb14f",
+    "PAN-000019_Refined_mobile_OriginFall peacock feather relief normal 256.png-e8d2f3a0294114c051e2c1162f16c73a.etc2.ctex": "d326f53d9bbcf60d256fc153dc22bf41699019d0f3ec6446abffe69fb74bb7b1",
+    "PAN-000020_Refined_mobile_OriginFall ostrich feather and bare-skin atlas.jpg-8e27ef6abe3ca8233dc42b0617d3ed93.etc2.ctex": "74b7bb6c1ed23a59ea18ebee29a1a0be3404d92f99763104a1be7c0c995eb14f",
+    "PAN-000020_Refined_mobile_OriginFall ostrich feather relief normal 256.png-c0594733d616a31fcd1f7beaabdfde50.etc2.ctex": "d326f53d9bbcf60d256fc153dc22bf41699019d0f3ec6446abffe69fb74bb7b1",
+    "PAN-000021_Refined_mobile_OriginFall emu feather and bare-skin atlas.jpg-6da40d0170d1c8c8cc81464611c8f837.etc2.ctex": "43ddfecafe7fb49fb562035751e26dfde15a362e751db626ec9419e0dd82b22d",
+    "PAN-000021_Refined_mobile_OriginFall emu feather relief normal 256.png-dff27cb61286925d77b9c62973c20ad8.etc2.ctex": "d326f53d9bbcf60d256fc153dc22bf41699019d0f3ec6446abffe69fb74bb7b1",
+    "PAN-000022_Refined_mobile_OriginFall muscovy feather and bare-skin atlas.jpg-b370a27d6756165a0cad5064d34b3c20.etc2.ctex": "cdcda190436a3d8e9262eb1129869dbfcb64b3722251a28437ffbea8cff1087d",
+    "PAN-000022_Refined_mobile_OriginFall muscovy feather relief normal 256.png-359523814732aadf9a0414bcfbe57090.etc2.ctex": "d326f53d9bbcf60d256fc153dc22bf41699019d0f3ec6446abffe69fb74bb7b1",
+    "WaterBuffalo_Refined_mobile_Refined_waterbuffalo_R0_diffuse.jpg-725097c2b57acee214ca9e8538f27b06.etc2.ctex": "b2b8820f72874653dcbf12ebaa7b4f325446482505244b23d11c5528dd45ec5a",
+    "WaterBuffalo_Refined_mobile_Refined_waterbuffalo_R1_diffuse.jpg-97d8b6d4345bbb0f02ce0af4e0a641a7.etc2.ctex": "c7575f43abd43677aad99618f99e86a6a8677d75dd2a47e2db8bace03d23bbe8",
+    "WaterBuffalo_Refined_mobile_waterbuffalo_R0_normal.png-265eeea3f0bbd08a251c86d4797058eb.etc2.ctex": "b2bb79958ce258803c4dcb8d96be580aa348e6d0c00f47371168e3ad374df318",
+    "WaterBuffalo_Refined_mobile_waterbuffalo_R1_normal.png-e20753b90ea22eedec4cfe6fee4f163b.etc2.ctex": "abfd39473163cbb63c3e6a27369c51e2b1ad4cc2a6d5b4fc77fc7b5ab77742d7"
+  },
+  "actual_etc2_hashes_identical": true,
+  "all_23_active_far_R2_triangle_sum": 3407,
+  "all_23_previous_live_far_R1_triangle_sum": 10316,
+  "blender_version": "4.3.2",
+  "canonical_managed_geometry_wrapper": {
+    "bytes": 20211896,
+    "packs": 23,
+    "source_packs": 23,
+    "verified_hashes": true
+  },
+  "combined_23_actual_etc2_bytes_after": 6557520,
+  "combined_23_actual_etc2_bytes_before": 6557520,
+  "combined_23_texture_images": 60,
+  "core_canonical_source_bytes": 283253100,
+  "gles_combined_23_presenter": "V1_DOMESTIC_FAR_QA checks=308 failures=0 models=23",
+  "gles_driver": "OpenGL API OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)",
+  "godot_combined_23_import": {
+    "checks": 574,
+    "failures": 0,
+    "models": [
+      {
+        "degenerate": 0,
+        "id": "PAN-000024",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 15,
+          "finite": true,
+          "poses": 60,
+          "sampled_vertices": 18540
+        },
+        "triangles": 148,
+        "vertices": 309
+      },
+      {
+        "degenerate": 0,
+        "id": "PAN-000025",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 15,
+          "finite": true,
+          "poses": 60,
+          "sampled_vertices": 18240
+        },
+        "triangles": 149,
+        "vertices": 304
+      },
+      {
+        "degenerate": 0,
+        "id": "PAN-000027",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 15,
+          "finite": true,
+          "poses": 60,
+          "sampled_vertices": 14700
+        },
+        "triangles": 148,
+        "vertices": 245
+      },
+      {
+        "degenerate": 0,
+        "id": "PAN-000050",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 15,
+          "finite": true,
+          "poses": 60,
+          "sampled_vertices": 15420
+        },
+        "triangles": 149,
+        "vertices": 257
+      },
+      {
+        "degenerate": 0,
+        "id": "PAN-000004",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 14,
+          "finite": true,
+          "poses": 56,
+          "sampled_vertices": 8848
+        },
+        "triangles": 148,
+        "vertices": 158
+      },
+      {
+        "degenerate": 0,
+        "id": "PAN-000005",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 15,
+          "finite": true,
+          "poses": 60,
+          "sampled_vertices": 9840
+        },
+        "triangles": 148,
+        "vertices": 164
+      },
+      {
+        "degenerate": 0,
+        "id": "PAN-000006",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 14,
+          "finite": true,
+          "poses": 56,
+          "sampled_vertices": 8960
+        },
+        "triangles": 148,
+        "vertices": 160
+      },
+      {
+        "degenerate": 0,
+        "id": "PAN-000009",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 17,
+          "finite": true,
+          "poses": 68,
+          "sampled_vertices": 11492
+        },
+        "triangles": 148,
+        "vertices": 169
+      },
+      {
+        "degenerate": 0,
+        "id": "PAN-000010",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 15,
+          "finite": true,
+          "poses": 60,
+          "sampled_vertices": 9660
+        },
+        "triangles": 148,
+        "vertices": 161
+      },
+      {
+        "degenerate": 0,
+        "id": "PAN-000011",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 15,
+          "finite": true,
+          "poses": 60,
+          "sampled_vertices": 9240
+        },
+        "triangles": 148,
+        "vertices": 154
+      },
+      {
+        "degenerate": 0,
+        "id": "PAN-000012",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 15,
+          "finite": true,
+          "poses": 60,
+          "sampled_vertices": 9540
+        },
+        "triangles": 148,
+        "vertices": 159
+      },
+      {
+        "degenerate": 0,
+        "id": "PAN-000014",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 16,
+          "finite": true,
+          "poses": 64,
+          "sampled_vertices": 9536
+        },
+        "triangles": 148,
+        "vertices": 149
+      },
+      {
+        "degenerate": 0,
+        "id": "PAN-000015",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 14,
+          "finite": true,
+          "poses": 56,
+          "sampled_vertices": 8456
+        },
+        "triangles": 148,
+        "vertices": 151
+      },
+      {
+        "degenerate": 0,
+        "id": "PAN-000016",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 14,
+          "finite": true,
+          "poses": 56,
+          "sampled_vertices": 8456
+        },
+        "triangles": 148,
+        "vertices": 151
+      },
+      {
+        "degenerate": 0,
+        "id": "PAN-000017",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 14,
+          "finite": true,
+          "poses": 56,
+          "sampled_vertices": 9128
+        },
+        "triangles": 148,
+        "vertices": 163
+      },
+      {
+        "degenerate": 0,
+        "id": "PAN-000018",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 15,
+          "finite": true,
+          "poses": 60,
+          "sampled_vertices": 10260
+        },
+        "triangles": 148,
+        "vertices": 171
+      },
+      {
+        "degenerate": 0,
+        "id": "PAN-000019",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 16,
+          "finite": true,
+          "poses": 64,
+          "sampled_vertices": 10560
+        },
+        "triangles": 148,
+        "vertices": 165
+      },
+      {
+        "degenerate": 0,
+        "id": "PAN-000020",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 14,
+          "finite": true,
+          "poses": 56,
+          "sampled_vertices": 8792
+        },
+        "triangles": 148,
+        "vertices": 157
+      },
+      {
+        "degenerate": 0,
+        "id": "PAN-000021",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 14,
+          "finite": true,
+          "poses": 56,
+          "sampled_vertices": 9184
+        },
+        "triangles": 148,
+        "vertices": 164
+      },
+      {
+        "degenerate": 0,
+        "id": "PAN-000022",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 17,
+          "finite": true,
+          "poses": 68,
+          "sampled_vertices": 10404
+        },
+        "triangles": 148,
+        "vertices": 153
+      },
+      {
+        "degenerate": 0,
+        "id": "JUV-PAN-000024",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 15,
+          "finite": true,
+          "poses": 60,
+          "sampled_vertices": 18480
+        },
+        "triangles": 148,
+        "vertices": 308
+      },
+      {
+        "degenerate": 0,
+        "id": "JUV-PAN-000027",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 15,
+          "finite": true,
+          "poses": 60,
+          "sampled_vertices": 15540
+        },
+        "triangles": 148,
+        "vertices": 259
+      },
+      {
+        "degenerate": 0,
+        "id": "JUV-PAN-000050",
+        "invalid_skin_vertices": 0,
+        "invalid_uv": 0,
+        "pose": {
+          "clips": 15,
+          "finite": true,
+          "poses": 60,
+          "sampled_vertices": 15780
+        },
+        "triangles": 149,
+        "vertices": 263
+      }
+    ],
+    "sampled_vertices": 269056
+  },
+  "godot_version": "4.8.stable.official.6b1d9928d",
+  "headless_combined_23_presenter": "V1_DOMESTIC_FAR_QA checks=285 failures=0 models=23",
+  "juvenile_active_far_R2_triangle_sum": 445,
+  "juvenile_geometry_bytes": 5316904,
+  "juvenile_geometry_delta": 52060,
+  "juvenile_previous_live_far_R1_triangle_sum": 1041,
+  "juvenile_source_bytes": 5264844,
+  "juvenile_texture_prepared_glb_bytes_after": 3432752,
+  "juvenile_texture_prepared_glb_bytes_before": 3380708,
+  "juvenile_texture_prepared_glb_delta": 52044,
+  "legacy_canonical_targets": 213,
+  "managed_adult_and_juvenile_ids": 41,
+  "native_managed_far_ids": 18,
+  "new_juvenile_import_skin_position_samples": 49800,
+  "new_juvenile_packs": [
+    {
+      "bytes": 1770652,
+      "derivative_path": "assets/runtime/v1/fauna/DonkeyFoal_mobile.glb",
+      "derivative_sha256": "26a34699c52997b9d7bda02329c4e23a6bfbbcf18852103e9cefead43785bcd4",
+      "models": [
+        {
+          "adult_species_id": "PAN-000024",
+          "bones": 25,
+          "budget": 150,
+          "domestic_juvenile": true,
+          "domestic_search": true,
+          "id": "JUV-PAN-000024",
+          "native_clips": [
+            "alert",
+            "death",
+            "drink",
+            "graze_walk",
+            "groom",
+            "hurt",
+            "idle",
+            "kick_defense",
+            "listen",
+            "rest",
+            "rise",
+            "run",
+            "stretch",
+            "trot",
+            "walk"
+          ],
+          "node": "JUV-PAN-000024_R2",
+          "r1_triangles": 418,
+          "triangles": 148
+        }
+      ],
+      "repository_path": "assets/runtime/fauna/DonkeyFoal_mobile.glb",
+      "source_bytes": 1751472,
+      "source_git_blob": "1703ab12d82c2941a6a12c64fa348af12b7a8794",
+      "source_sha256": "2e479e84dd871612048d10e772a067e909a5a6ecad1f195c369915eb2d36f3a4"
+    },
+    {
+      "bytes": 1784692,
+      "derivative_path": "assets/runtime/v1/fauna/BuffaloCalf_mobile.glb",
+      "derivative_sha256": "eb3430e7a19ad5053af07a6f57e293f5bef7bf9c2de1e31a97efc9ee427ff46f",
+      "models": [
+        {
+          "adult_species_id": "PAN-000027",
+          "bones": 25,
+          "budget": 150,
+          "domestic_juvenile": true,
+          "domestic_search": true,
+          "id": "JUV-PAN-000027",
+          "native_clips": [
+            "alert",
+            "death",
+            "defense_display",
+            "drink",
+            "graze_walk",
+            "hurt",
+            "idle",
+            "listen",
+            "rest",
+            "rise",
+            "run",
+            "stretch",
+            "trot",
+            "wade",
+            "walk"
+          ],
+          "node": "JUV-PAN-000027_R2",
+          "r1_triangles": 296,
+          "triangles": 148
+        }
+      ],
+      "repository_path": "assets/runtime/fauna/BuffaloCalf_mobile.glb",
+      "source_bytes": 1768368,
+      "source_git_blob": "b672e5f674fdd6ad08aec7cb90b2304322bc26c9",
+      "source_sha256": "f443cb6ee85d4b9182f4880a454b6464bcaf9e26bbbc01541b9516e5686d72e1"
+    },
+    {
+      "bytes": 1761560,
+      "derivative_path": "assets/runtime/v1/fauna/Kitten_mobile.glb",
+      "derivative_sha256": "d1a1df4bff0bcf66d82e5d101cf2dd246c7ed564ca96bfba5fa960d93bee90e6",
+      "models": [
+        {
+          "adult_species_id": "PAN-000050",
+          "bones": 23,
+          "budget": 150,
+          "domestic_juvenile": true,
+          "domestic_search": true,
+          "id": "JUV-PAN-000050",
+          "native_clips": [
+            "alert",
+            "death",
+            "drink",
+            "groom",
+            "hurt",
+            "idle",
+            "pounce",
+            "rest",
+            "rise",
+            "run",
+            "social_rub",
+            "stalk",
+            "trot",
+            "vocal_pose",
+            "walk"
+          ],
+          "node": "JUV-PAN-000050_R2",
+          "r1_triangles": 327,
+          "triangles": 149
+        }
+      ],
+      "repository_path": "assets/runtime/fauna/Kitten_mobile.glb",
+      "source_bytes": 1745004,
+      "source_git_blob": "67704e666b6ac3e9146cd2f0a00726c930115011",
+      "source_sha256": "659ba4c4b5baa4a6ea3a05d58e6079edec4c3f6f274ab2ed81aca0ac5fb357c8"
+    }
+  ],
+  "physical_device_verified": false,
+  "schema": 1,
+  "scope": "Final three existing dedicated managed juvenile far roles, no species or stage target additions.",
+  "source_baseline_commit": "0c75f42f106649af8e47381a431c6dbc5ea8c950",
+  "stage_only_managed_far_ids": 23,
+  "staged_targets_v1": 179,
+  "unadmitted_managed_far_ids": 0
+}

@@ -2,6 +2,7 @@ extends RefCounted
 ## Authored subject-themed school exteriors. Their actual gameplay is the
 ## existing generic grade progression and shared education-point clock,
 ## never specialist credentials or automatically granted work skills.
+const Shell=preload("res://game/scripts/city_exterior_plans.gd")
 const Geometry=preload("res://game/scripts/city_safety_buildings.gd")
 const IDS:=["BLD-000853","BLD-000854","BLD-000855","BLD-000873","BLD-000874","BLD-000875","BLD-000883","BLD-000884","BLD-000885"]
 # name, tier, subject, measured R0 W/D/H, archived source batch, exact mesh SHA.
@@ -16,17 +17,36 @@ const ROWS:={
 	"BLD-000884":["Carpentry Technical School","high","carpentry",Vector3(31,24,5.840000153),"technical_schools_089","53daadbfdee3339d51e2974b02a4387c7b406a3b24cbdc4840ae81e04c3e48db"],
 	"BLD-000885":["Masonry Technical School","high","masonry",Vector3(32,25,5.750972748),"technical_schools_089","47ded7d5221079e8ad0625db01e4fc093d21d600d417c1d1d92ff492f98e77b0"]
 }
+# Existing exact compact exterior plans. Do not alter their persisted
+# dictionaries, dimensions, recipe/material bills or catalog fingerprints.
+const ALIASES:={
+	"BLD-000858":["starter","medicine"],"BLD-000859":["starter","engineering"],
+	"BLD-000878":["elementary","medicine"],"BLD-000879":["elementary","engineering"],
+	"BLD-000888":["high","medicine"],"BLD-000889":["high","engineering"]
+}
+static func is_alias(id:String)->bool:return ALIASES.has(id)
+static func requires_mentor(id:String)->bool:return has(id) or is_alias(id)
+static func alias_matches(d:Dictionary,owner)->bool:
+	return is_alias(str(d.get("id",""))) and Shell.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled()
+static func alias_entitled(owner,site:Dictionary)->bool:
+	var id:=str(site.get("definition_id",""))
+	if owner==null or not is_alias(id) or not alias_matches(owner.definition(id),owner):return false
+	var required:=gate(id)
+	return owner.research_family(id)==required and "research."+required in site.get("accepted_techs",[])
+static func alias_description(id:String)->String:
+	return "%s-themed ordinary %s education; up to %d grade seats after real construction. Requires a willing named teacher with a prior actual %s work day and eligible learners. Shares the grade's research clock only on staffed days. No specialist credential, clinical treatment or engineering production."%[subject(id).capitalize(),tier(id),seats(id),"care-worker" if subject(id)=="medicine" else "builder"]
+
 static var _meshes:Dictionary={}
 static var _cards:Dictionary={}
 static func has(id:String)->bool:return ROWS.has(id)
-static func tier(id:String)->String:return str(ROWS[id][1]) if has(id) else ""
-static func subject(id:String)->String:return str(ROWS[id][2]) if has(id) else ""
-static func gate(id:String)->String:return str({"starter":"","elementary":"education_school","high":"education_advanced"}.get(tier(id),""))
+static func tier(id:String)->String:return str(ROWS[id][1]) if has(id) else (str(ALIASES[id][0]) if is_alias(id) else "")
+static func subject(id:String)->String:return str(ROWS[id][2]) if has(id) else (str(ALIASES[id][1]) if is_alias(id) else "")
+static func gate(id:String)->String:return "education_school" if is_alias(id) and tier(id)=="starter" else str({"starter":"","elementary":"education_school","high":"education_advanced"}.get(tier(id),""))
 static func seats(id:String)->int:return int({"starter":8,"elementary":12,"high":12}.get(tier(id),0))
 static func mentor_roles(id:String)->Array:
-	return {"agronomy":["farmer"],"carpentry":["builder","craftsman"],"masonry":["builder"]}.get(subject(id),[]).duplicate()
+	return {"agronomy":["farmer"],"carpentry":["builder","craftsman"],"masonry":["builder"],"engineering":["builder"],"medicine":["care_worker"]}.get(subject(id),[]).duplicate()
 static func mentor_eligible(definition_id:String,history:Dictionary,day:int)->bool:
-	if not has(definition_id):return false
+	if not requires_mentor(definition_id):return false
 	# A real prior role day is evidence of practical exposure, not a trade
 	# qualification or proof of a specific technique. Same-day work never
 	# qualifies an otherwise unexposed applicant.

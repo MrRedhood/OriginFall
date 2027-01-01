@@ -202,6 +202,7 @@ func bind(owner,catalog,base:Array)->void:
 	for d in owner.definitions():
 		var rank:=maxi(0,ages.find(Camp.required(d,ages,true)))
 		var gate:String=SPECIAL.get(d.id,"")
+		if PracticalSchool.alias_matches(d,owner):gate=PracticalSchool.gate(str(d.id))
 		if Census.has(str(d.id)):
 			gate=Census.GATE
 			_node(gate,"Neolithic Industry",ages.find("Neolithic"),5)
@@ -334,7 +335,8 @@ func active_tiers(owner,population:int,practical_staffed:Array=[])->Dictionary:
 	var active:Dictionary={}
 	if population<=0:return active
 	for record in owner.list_instances():
-		if PracticalSchool.has(str(record.definition_id)) and record.id not in practical_staffed:continue
+		if PracticalSchool.requires_mentor(str(record.definition_id)) and record.id not in practical_staffed:continue
+		if PracticalSchool.is_alias(str(record.definition_id)) and not PracticalSchool.alias_entitled(owner,record):continue
 		var tier:String=SCHOOL_TIERS.get(record.definition_id,"")
 		if not tier.is_empty() and not active.has(tier) and owner.is_operational(record.id):active[tier]=true
 	return active

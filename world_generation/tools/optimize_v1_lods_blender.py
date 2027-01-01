@@ -14,6 +14,7 @@ import json
 import math
 import sys
 import hashlib
+import struct
 from pathlib import Path
 import bpy
 import bmesh
@@ -21,7 +22,7 @@ from mathutils.kdtree import KDTree
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from v1_glb_geometry import GLB, digest
 from v1_canopy_geometry import verify_canopies
-from v1_domestic_geometry import DOMESTIC_SPECS, verify_domestic_pack
+from v1_domestic_geometry import DOMESTIC_SPECS, BIRD_SPECS, JUVENILE_SPECS, ACTIVE_SPECS, verify_domestic_pack
 
 
 def arguments():
@@ -324,6 +325,31 @@ def prepare_canopy(glb, original, asset_id, budget, prior_ids):
     return {**proof,"status":"generated","quality":glb.quality(dest)}
 
 
+def prepare_domestic_bird(glb, original, id):
+    before=glb.mesh_node_id(id+"_R2")
+    source_quality=original.quality(before)
+    clean_scene()
+    obj,prims,joints,uv,kd,weights,has_color=source_mesh(glb,before)
+    reduced,_,_=simplify(obj,150)
+    primitives,repaired,_=mesh_primitives(glb,reduced,prims,joints,uv,kd,weights,has_color)
+    bpy.data.meshes.remove(reduced)
+    if repaired!=0:raise ValueError("Unexpected unweighted bird repair")
+    # Correct only appended float RGBA alpha; original buffers and colors are
+    # byte-identical. This matches the pinned AG opaque-color authoring receipt.
+    for primitive in primitives:
+        a=glb.doc["accessors"][primitive["attributes"]["COLOR_0"]]
+        v=glb.doc["bufferViews"][a["bufferView"]]
+        offset=int(v.get("byteOffset",0))+int(a.get("byteOffset",0));stride=int(v.get("byteStride",16));n=int(a["count"])
+        if not (a["componentType"]==5126 and a["type"]=="VEC4" and stride>=16 and offset>=len(original.bin) and offset+(n-1)*stride+16<=len(glb.bin)):
+            raise ValueError("Only newly appended opaque bird alpha")
+        for i in range(n):struct.pack_into("<f",glb.bin,offset+i*stride+12,1.0)
+    target_name=id+"_R2_mobile_v1"
+    far=glb.append_lod_node(before,target_name,primitives)
+    extras=dict(glb.doc["nodes"][before].get("extras",{}));extras.update(lod="R2_mobile_v1",source_node=id+"_R2",future_reference_only=True)
+    glb.doc["nodes"][far]["extras"]=extras
+    return {"id":id,"node":target_name,"status":"generated","source_node":id+"_R2","source_quality":source_quality,"quality":glb.quality(far),"unweighted_donor_repaired":0}
+
+
 def main():
     args = arguments()
     if tuple(bpy.app.version)[:3] != (4,3,2):
@@ -351,7 +377,7 @@ def main():
         domestic = row.get("domestic_search",False)
         if domestic:
             id = row["ids"][0]
-            if domestic is not True or canopy or row["ids"]!=[id] or id not in DOMESTIC_SPECS or str(rel)!="assets/runtime/fauna/"+DOMESTIC_SPECS[id][0] or row["budget"]!=150:
+            if domestic is not True or canopy or row["ids"]!=[id] or id not in ACTIVE_SPECS or str(rel)!="assets/runtime/fauna/"+ACTIVE_SPECS[id][0] or row["budget"]!=150 or row.get("domestic_bird",False)!=(id in BIRD_SPECS) or row.get("domestic_juvenile",False)!=(id in JUVENILE_SPECS):
                 raise ValueError("Unexpected domestic search role")
             original=GLB(source)
         changed = False
@@ -361,14 +387,21 @@ def main():
             original_doc = copy.deepcopy(glb.doc)
             original_len = len(glb.bin)
             try:
-                model = prepare_canopy(glb, original, asset_id, int(row["budget"]), [r["id"] for r in report["models"] if r["status"]!="failed"]) if canopy else prepare_one(glb, asset_id, int(row["budget"]))
+                model = prepare_canopy(glb, original, asset_id, int(row["budget"]), [r["id"] for r in report["models"] if r["status"]!="failed"]) if canopy else prepare_domestic_bird(glb,original,asset_id) if row.get("domestic_bird") is True else prepare_one(glb, asset_id, int(row["budget"]))
                 if domestic:
                     if model["status"]!="generated" or model["unweighted_donor_repaired"]!=0:
                         raise ValueError("Domestic R2 must append an unmodified rig")
-                    idx=glb.mesh_node_id(asset_id+"_R2")
-                    glb.doc["nodes"][idx].setdefault("extras",{}).update(lod="R2",future_reference_only=True)
-                    spec=DOMESTIC_SPECS[asset_id]
-                    role={"id":asset_id,"r1_triangles":spec[5],"triangles":spec[6],"bones":spec[7],"native_clips":[a["name"] for a in original.doc["animations"]]}
+                    bird=asset_id in BIRD_SPECS
+                    juvenile=asset_id in JUVENILE_SPECS
+                    if not bird:
+                        idx=glb.mesh_node_id(asset_id+"_R2")
+                        if juvenile:
+                            glb.doc["nodes"][idx].setdefault("extras",{}).update(lod="R2",mobile_v1=True,source_node=asset_id+"_R1")
+                        else:
+                            glb.doc["nodes"][idx].setdefault("extras",{}).update(lod="R2",future_reference_only=True)
+                    spec=ACTIVE_SPECS[asset_id]
+                    role={"id":asset_id,"r1_triangles":spec[5],"triangles":spec[6],"bones":spec[7],"native_clips":[a["name"] for a in original.doc["animations"]],"domestic_bird":bird,"domestic_juvenile":juvenile}
+                    if bird:role.update(original_r2_triangles=spec[8],r0_triangles=spec[9])
                     verify_domestic_pack(original,glb,role)
                 report["models"].append(model)
                 changed |= model["status"] != "existing_verified"

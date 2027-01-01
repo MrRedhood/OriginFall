@@ -1,10 +1,12 @@
 class_name OriginFallConstructionPanel
 extends PanelContainer
+const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const Playability=preload("res://game/scripts/city_playability.gd")
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 var _city_style:=false
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const Tailor=preload("res://game/scripts/city_tailor_workshop.gd")
+const ManualWorkshops=preload("res://game/scripts/city_manual_workshop_variants.gd")
 const HaulCatalog=preload("res://game/scripts/city_haul_catalog.gd")
 const LocalStorage=preload("res://game/scripts/local_basket_storage.gd")
 const StorageCatalog=preload("res://game/scripts/city_storage_catalog.gd")
@@ -973,7 +975,7 @@ func _refresh_definitions(changed:bool)->void:
 				if tech not in access.get("techs",[]):entitled=false;break
 			if not entitled:continue
 		var keywords:=(str(d.name)+" "+str(d.era)+" "+str(d.id)).to_lower()
-		if (role.is_empty() or str(d.get("role",""))==role or (role=="storage" and StorageCatalog.aux_has(str(d.id))) or (role=="processing" and Tailor.matches(d) and _authority.tile_placement_enabled()) or (role=="water" and TimberTank.timber_supported(_authority,d)) or (role=="shelter" and _authority.has_method("tile_placement_enabled") and _authority.tile_placement_enabled() and ExtraHousing.aux_matches(d))) and (query.is_empty() or keywords.contains(query)):_defs.append(d)
+		if (role.is_empty() or str(d.get("role",""))==role or (role=="storage" and StorageCatalog.aux_has(str(d.id))) or (role=="civic" and PracticalSchool.alias_matches(d,_authority)) or (role=="processing" and (Tailor.matches(d) or ManualWorkshops.matches(d)) and _authority.tile_placement_enabled()) or (role=="water" and TimberTank.timber_supported(_authority,d)) or (role=="shelter" and _authority.has_method("tile_placement_enabled") and _authority.tile_placement_enabled() and ExtraHousing.aux_matches(d))) and (query.is_empty() or keywords.contains(query)):_defs.append(d)
 	_results_label.text="%d of %d blueprints"%[_defs.size(),_all_defs.size()]
 	if bool(access.get("research_enabled",false)):
 		_results_label.text="%d of %d playable plans"%[_defs.size(),_playable_count]
@@ -1389,6 +1391,7 @@ func _refresh_site_impl()->void:
 	_site_label.text="%s • %s\nSoil: %s • %d° facing\nDay %d • %.7f° lat / %.7f° lon"%[verdict,a.get("landform",""),a.get("soil","unknown"),_orientation_deg,key.day,rad_to_deg(key.lat),rad_to_deg(key.lon)]
 	var survey_details:String=PlacementReview.survey_detail(a.get("site_survey",{}))
 	if not survey_details.is_empty():_site_label.text+="\n"+survey_details
+	if PracticalSchool.alias_matches(d,_authority):_site_label.text+="\n"+PracticalSchool.alias_description(str(d.id))
 	_site_label.text+="\nTotal work: %s crew-hours\nMaterials (needed / available now): %s\nFirst stage missing: %s"%[hours,_resources(total,true),_resources(a.get("material_shortage",{}))]
 	if not upgrades.is_empty() and (int(upgrades.get("speed_pct",0))>0 or int(upgrades.get("material_pct",0))>0):
 		_site_label.text+="\nResearch: +%d%% build speed, %d%% material saving (actual per-material quantities rounded up)."%[int(upgrades.speed_pct),int(upgrades.material_pct)]
@@ -1399,6 +1402,7 @@ func _refresh_site_impl()->void:
 		if ExtraHousing.aux_matches(d):_site_label.text+="\nShelter: %d actual resident beds after completed construction. No farm output."%ExtraHousing.AUX_HOUSE_BEDS
 		if _current_def=="BLD-000028" and StorageCatalog.aux_matches(d):_site_label.text+="\nPreserved-food custody: %d abstract stock units. No salting or preservation service."%StorageCatalog.aux_capacity(_current_def)
 		elif StorageCatalog.aux_authored(_current_def) and StorageCatalog.aux_matches(d):_site_label.text+="\nManual owned-stock custody: %d abstract units, %d per lot. No sales or manufacture."%[StorageCatalog.aux_capacity(_current_def),StorageCatalog.aux_lot(_current_def)]
+		if ManualWorkshops.matches(d):_site_label.text+="\n"+ManualWorkshops.notes(_current_def)
 		if Tailor.matches(d):_site_label.text+="\n"+Tailor.NOTES
 	if Plots.is_plot(_current_def):_site_label.text+="\nHold and drag terrain (%d–%d tiles per side). Size capacity: %d."%[Plots.minimum(_current_def),Plots.maximum(_current_def),int(d.capacity)]
 	if not thermal.is_empty():

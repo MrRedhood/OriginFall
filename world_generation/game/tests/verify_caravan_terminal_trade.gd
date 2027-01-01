@@ -3,6 +3,8 @@ extends "res://game/tests/verify_city_regional_session.gd"
 ## paid depots/carrier and regional delivery. One finite merchant ledger.
 const Trade=preload("res://game/scripts/city_player_material_trade.gd")
 const Desk=preload("res://game/ui/material_trade_panel.gd")
+const CompactPanel=preload("res://game/scripts/construction_panel.gd")
+const CompactGeometry=preload("res://game/scripts/physical_screen_geometry.gd")
 const TRADE_SAVE="user://qa_caravan_terminal_trade.json"
 const CARGO:="common_reed_fiber"
 
@@ -62,6 +64,28 @@ func same_world(a,b,key:String="")->bool:
 # historical schema2 peer without changing the original ordinary scenario.
 func verify_expanded_terminal(peer,restored:Dictionary,day:int)->bool:return true
 
+func _compact_trade_preview(day:int,job:String,before:Dictionary)->bool:
+	root.size=Vector2i(640,320)
+	for i in 6:await process_frame
+	var panel:=CompactPanel.new();root.add_child(panel);panel.position=Vector2.ZERO;panel.size=root.get_visible_rect().size
+	var scale:=CompactGeometry.screen_from_local(panel).y.length()
+	panel.set_mobile_touch_style(ceilf(48.0/scale),roundi(14.0/scale))
+	if not _require(panel.bind(session.construction,session.production,func():return session.context(target_site.lat,target_site.lon),func(raw):return session.command_material_trade(raw,target_site.lat,target_site.lon,day)),"Actual compact selected terminal construction desk"):panel.queue_free();return false
+	panel.bind_material_trade(func(id):return session.material_trade_view(id,target_site.lat,target_site.lon,day),func(id,kind,res,units):return session.material_trade_quote(id,kind,res,units,target_site.lat,target_site.lon,day))
+	panel.show();panel._switch_tab(1)
+	if not _require(panel.select_building_instance(target_id) and panel._trade_desk.visible,"Actual selected terminal trade card in mobile building panel"):panel.queue_free();return false
+	var desk=panel._trade_desk
+	if not _require(_select(desk._resource,CARGO) and desk._info.text.contains(job+" (released)") and desk._info.text.contains("24 released"),"Actual 640×320 terminal visible delivered cargo status"):panel.queue_free();return false
+	for control in [desk.max_button,desk.quote_button,desk.confirm_button]:
+		for i in 6:await process_frame
+		panel._tab_scroll.ensure_control_visible(control)
+		for i in 6:await process_frame
+		var bounds:=Rect2(CompactGeometry.point(control,Vector2.ZERO),CompactGeometry.point(control,control.size)-CompactGeometry.point(control,Vector2.ZERO))
+		check(bounds.size.x>=47.5 and bounds.size.y>=47.5 and Rect2(Vector2.ZERO,Vector2(root.size)).grow(1).encloses(bounds),"Actual compact terminal "+str(control.name)+" remains scroll-reachable, >=48px: "+str(bounds))
+	check(equal_value(before,session.snapshot(ecology)),"Compact arrival/custody panel is read-only")
+	panel.queue_free();await process_frame
+	return true
+
 func run()->void:
 	var source:=FIXTURES+"schema1_research.json";var read:=Session._read_verified_payload(source)
 	if not _require(read.code=="payload" and FileAccess.get_sha256(source)==HASHES.schema1_research,"Authentic previous actual saved city"):quit(1);return
@@ -109,9 +133,12 @@ func run()->void:
 	if not _require(finished.regional.loss_units==0 and session.production.reservation(finished.delivery_receipt).requirements=={CARGO:24} and session.production.reservation(finished.delivery_receipt).status=="reserved","Exact regional delivered lot currently held"):quit(1);return
 	var tv:Dictionary=session.material_trade_view(target_id,target_site.lat,target_site.lon,day)
 	check(tv.ok and tv.player_balance==0 and tv.merchant_balance==12000 and not session.material_trade_quote(target_id,"sale",CARGO,24,target_site.lat,target_site.lon,day).ok,"Actual delivery enables merchant view; held cargo not sellable until retrieved")
+	check(tv.arrival_summary.count==1 and tv.arrival_summary.units==24 and tv.arrival_summary.held==24 and tv.arrival_summary.released==0 and tv.arrival_summary.sold==0 and tv.arrival_summary.lost==0 and tv.arrival_summary.lots[0].custody=="held","Actual delivered but held lot has exact read-only custody evidence")
 	var owned:int=session.production.available(CARGO)
 	var retrieved:Dictionary=session.command_local_cache({"api":1,"action":"cache_retrieve","instance_id":target_id,"lot_id":finished.delivery_receipt},target_site.lat,target_site.lon,day)
 	if not _require(retrieved.ok and session.production.available(CARGO)==owned+24 and session.production.reservation(finished.delivery_receipt).status=="released","Retrieve exact whole real delivered lot"):quit(1);return
+	var released_status:Dictionary=session.material_trade_view(target_id,target_site.lat,target_site.lon,day).arrival_summary
+	check(released_status.held==0 and released_status.released==24 and released_status.sold==0 and released_status.lots[0].custody=="released","Actual retrieved lot releases custody, no new stock")
 	q=session.material_trade_quote(target_id,"sale",CARGO,24,target_site.lat,target_site.lon,day)
 	if not _require(q.ok and q.arrival==job and q.amount==48,"Exact whole cargo sale quote bound to actual delivered job"):quit(1);return
 	check(not session.material_trade_quote(target_id,"sale",CARGO,23,target_site.lat,target_site.lon,day).ok and not session.material_trade_quote(target_id,"sale","cobble",24,target_site.lat,target_site.lon,day).ok,"Partial and unmatched cargo sales rejected")
@@ -119,16 +146,18 @@ func run()->void:
 	check(not session.material_trade_quote(target_id,"sale",CARGO,24,other[0],other[1],day).ok,"Remote terminal quote rejected")
 	var bad:=_trade_command(q);bad.arrival="HAUL-99999999"
 	var prior:Dictionary=session.snapshot(ecology)
+	if not await _compact_trade_preview(day,job,prior):quit(1);return
 	check(not session.command_material_trade(bad,target_site.lat,target_site.lon,day).ok and equal_value(prior,session.snapshot(ecology)),"Forged route confirmation changes neither owner")
 	var desk:=Desk.new();root.add_child(desk)
 	desk.configure(func(site):return session.material_trade_view(site,target_site.lat,target_site.lon,day),func(site,kind,res,units):return session.material_trade_quote(site,kind,res,units,target_site.lat,target_site.lon,day),func(cmd):return session.command_material_trade(cmd,target_site.lat,target_site.lon,day))
 	desk.refresh(target_id)
+	check(desk._info.text.contains("24 released") and desk._info.text.contains(job+" (released)"),"Actual terminal desk explains exact released delivery ID and custody")
 	check(desk.visible and not desk.quote_button.disabled and desk.quote_button.custom_minimum_size.y>=48 and desk.confirm_button.custom_minimum_size.y>=48 and _select(desk._resource,CARGO),"Actual touch-sized terminal trade desk")
 	desk._keep.value=session.production.available(CARGO)-23
 	desk.max_button.pressed.emit()
 	check(desk.confirm_button.disabled and equal_value(prior,session.snapshot(ecology)),"Max cannot split a whole delivered lot to fit protected stock")
 	desk._keep.value=0;desk.max_button.pressed.emit()
-	if not _require(not desk.confirm_button.disabled and desk._quote.units==24 and int(desk._units.value)==24 and desk._quote.arrival==job and desk._quote_label.text.contains(job) and equal_value(prior,session.snapshot(ecology)),"Actual terminal Max reviews exact whole delivery identity without any transfer"):quit(1);return
+	if not _require(not desk.confirm_button.disabled and desk._quote.units==24 and int(desk._units.value)==24 and desk._quote.arrival==job and desk._quote_label.text.contains(job) and desk._quote_label.text.contains("24 delivered, 0 lost (released)") and equal_value(prior,session.snapshot(ecology)),"Actual terminal Max reviews exact whole delivery identity without any transfer"):quit(1);return
 	desk.confirm_button.pressed.emit()
 	var rid:=Trade.receipt("sale",1,target_id,job)
 	if not _require(session.money.public_balance==48 and session.money.treasury==11952 and session.production.available(CARGO)==owned and session.production.reservation(rid).requirements=={CARGO:24},"Explicit actual delivery lot sale credits 48 and consumes real units exactly"):quit(1);return
@@ -143,6 +172,7 @@ func run()->void:
 	desk.confirm_button.pressed.emit()
 	if not _require(session.money.public_balance==32 and session.money.treasury==11968 and session.production.available("cobble")==stone+8 and session.production.snapshot().external[Trade.receipt("buy",2,target_id,job)].quantity==8,"Actual purchase consumes player credits and transfers finite merchant stock"):quit(1);return
 	var after:Dictionary=session.material_trade_view(target_id,target_site.lat,target_site.lon,day)
+	check(after.arrival_summary.sold==24 and after.arrival_summary.released==0 and after.arrival_summary.lots[0].custody=="sold","Actual sale is reflected in custody summary; imported purchases do not fabricate another arrival")
 	check(after.rows.filter(func(r):return r.id==CARGO)[0].merchant==54 and after.rows.filter(func(r):return r.id=="cobble")[0].merchant==32,"Exactly one finite merchant stock pool")
 	desk.queue_free();await process_frame
 	check(session.production.audit().valid and session.money.audit().valid and session.money.audit().tax_collected==0 and session.money.audit().freight_spent==0 and session.survival.living_count()==30,"No tax/mint/toll: actual stock, residents and OriginCoin conserved")

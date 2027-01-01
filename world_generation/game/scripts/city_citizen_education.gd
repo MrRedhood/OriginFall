@@ -97,6 +97,7 @@ func _teacher_capacity(capacity:int,tier:int,qualified:bool)->int:
 	return mini(capacity,seats)
 
 func _physical_capacity(def:Dictionary,tier:int)->int:
+	if Practical.is_alias(str(def.get("id",""))):return Practical.seats(str(def.id)) if Practical.alias_matches(def,_owner) else 0
 	var capacity:=int(def.get("capacity",0))
 	return 8 if tier==0 and capacity==0 else capacity
 
@@ -107,6 +108,7 @@ func _schools(techs:Array,era:String)->Array:
 		if not Research.SCHOOL_TIERS.has(def_id) or not _owner.is_operational(str(b.id)):continue
 		var d:Dictionary=_owner.definition(def_id)
 		if d.is_empty():continue
+		if Practical.is_alias(def_id) and not Practical.alias_entitled(_owner,b):continue
 		var rank:int=_owner.ERA_ORDER.find(era)
 		var required:int=_owner.ERA_ORDER.find(Camp.required(d,_owner.ERA_ORDER,true))
 		if required<0 or rank<required:continue
@@ -186,7 +188,8 @@ func advance_day(day:int,survival,techs:Array,era:String,workers_already_used:in
 		# is allowed to occupy more than one teaching/learning labor slot.
 		var teacher:String=""
 		var eligible_teachers:Array=pool
-		if careers!=null and Practical.has(str(school.definition_id)):
+		if Practical.is_alias(str(school.definition_id)) and (careers==null or not careers.has_workday(day)):continue
+		if careers!=null and Practical.requires_mentor(str(school.definition_id)):
 			eligible_teachers=[]
 			for id in pool:
 				if not practical_history.has(id):practical_history[id]=careers.profile(str(id)).get("work_history",{})
@@ -275,7 +278,7 @@ func selected_study_view(person:Dictionary,day:int,techs:Array,era:String)->Dict
 	for school in _schools(techs,era):
 		if int(school.tier)!=tier:continue
 		campuses+=1;seats+=int(school.seats);qualified_seats+=int(school.qualified_seats)
-		if Practical.has(str(school.definition_id)):specialist+=1
+		if Practical.requires_mentor(str(school.definition_id)):specialist+=1
 	for row in _staff:
 		if row.tier==TIERS[tier]:staff+=1
 	result["campuses"]=campuses;result["seats"]=seats;result["qualified_seats"]=qualified_seats;result["recorded_teachers"]=staff;result["specialist_campuses"]=specialist
@@ -308,17 +311,37 @@ func validate_practical_mentors(careers)->bool:
 			if _owner.has_method("get_instance"):
 				var site:Dictionary=_owner.get_instance(str(row.school_id))
 				if site.is_empty() or str(site.definition_id)!=def_id or int(site.created_day)>=last_day or int(site.stage_index)!=definition.stages.size():return false
-		if careers==null or not Practical.has(def_id):continue
+		# New alias sites cannot inherit the historical no-career teaching
+		# exception used by other old school identities.
+		if Practical.is_alias(def_id):
+			if careers==null or careers.last_day!=last_day:return false
+			if not checked_shifts:
+				shifts=careers.view().actual_shifts;checked_shifts=true
+			var alias_shift:Dictionary=shifts.get(row.entity_id,{})
+			if alias_shift.get("role")!="teacher" or alias_shift.get("station")!=row.school_id or not careers.willing(str(row.entity_id),"teacher",self):return false
+		if careers==null or not Practical.requires_mentor(def_id):continue
 		if not Practical.mentor_eligible(def_id,careers.profile(str(row.entity_id)).get("work_history",{}),last_day):return false
 		if _owner.has_method("get_instance"):
 			var building:Dictionary=_owner.get_instance(str(row.school_id));var def:Dictionary=_owner.definition(def_id)
 			if building.is_empty() or def.is_empty() or str(building.definition_id)!=def_id or int(building.created_day)>=last_day or int(building.stage_index)!=def.stages.size():return false
 	return true
 
+# Called only once the actual research owner has restored its gate
+# table. Preactivation shells without a placement entitlement are valid
+# historical buildings but cannot have a new operational class.
+func validate_alias_research(purchased:Dictionary)->bool:
+	for row in _staff:
+		var id:=str(row.definition_id)
+		if not Practical.is_alias(id):continue
+		var site:Dictionary=_owner.get_instance(str(row.school_id))
+		var gate:=Practical.gate(id)
+		if not Practical.alias_entitled(_owner,site) or not purchased.has(gate) or int(purchased[gate])>int(site.created_day):return false
+	return true
+
 func practical_staffed_ids()->Array:
 	var out:Array=[]
 	for row in _staff:
-		if Practical.has(str(row.definition_id)):out.append(str(row.school_id))
+		if Practical.requires_mentor(str(row.definition_id)):out.append(str(row.school_id))
 	return out
 func teacher_assignments()->Array:return _staff.duplicate(true)
 func view()->Dictionary:

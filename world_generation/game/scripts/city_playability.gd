@@ -4,6 +4,7 @@ extends RefCounted
 ## working service. Use exact owner-backed IDs, real recipe bindings and
 ## implemented effects; never alter persisted construction definitions.
 const PLAYABLE:="playable"
+const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const SeedEfficiency=preload("res://game/scripts/city_seed_efficiency.gd")
 const REFERENCE:="reference_only"
 const Power=preload("res://game/scripts/city_commissioned_power.gd")
@@ -14,6 +15,7 @@ const Sewer=preload("res://game/scripts/city_sewer_network.gd")
 const Shell=preload("res://game/scripts/city_exterior_plans.gd")
 const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
 const Tailor=preload("res://game/scripts/city_tailor_workshop.gd")
+const ManualWorkshops=preload("res://game/scripts/city_manual_workshop_variants.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const ExtraHousing=preload("res://game/scripts/city_housing_expansion.gd")
 const Civic=preload("res://game/scripts/city_civic_variant_catalog.gd")
@@ -42,7 +44,7 @@ const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const Market=preload("res://game/scripts/city_snack_market_catalog.gd")
 const Haul=preload("res://game/scripts/city_haul_catalog.gd")
 const CargoStorage=preload("res://game/scripts/local_basket_storage.gd")
-const SCHOOL_TIERS:={"BLD-000853":"starter","BLD-000854":"starter","BLD-000855":"starter","BLD-000873":"elementary","BLD-000874":"elementary","BLD-000875":"elementary","BLD-000883":"high","BLD-000884":"high","BLD-000885":"high","BLD-000851":"starter","BLD-000852":"starter","BLD-000871":"elementary","BLD-000872":"elementary","BLD-000881":"elementary","BLD-000882":"elementary","PBL-000046":"university","PBL-000047":"university","BLD-000031":"starter","PBL-000045":"elementary","BLD-910011":"high","BLD-910001":"university","BLD-910015":"university"}
+const SCHOOL_TIERS:={"BLD-000858":"starter","BLD-000859":"starter","BLD-000878":"elementary","BLD-000879":"elementary","BLD-000888":"high","BLD-000889":"high","BLD-000853":"starter","BLD-000854":"starter","BLD-000855":"starter","BLD-000873":"elementary","BLD-000874":"elementary","BLD-000875":"elementary","BLD-000883":"high","BLD-000884":"high","BLD-000885":"high","BLD-000851":"starter","BLD-000852":"starter","BLD-000871":"elementary","BLD-000872":"elementary","BLD-000881":"elementary","BLD-000882":"elementary","PBL-000046":"university","PBL-000047":"university","BLD-000031":"starter","PBL-000045":"elementary","BLD-910011":"high","BLD-910001":"university","BLD-910015":"university"}
 const INSTITUTES:={"BLD-000921":3,"BLD-000922":3,"BLD-000923":3,"BLD-000924":3,"BLD-000925":10,"BLD-000926":10,"BLD-000927":10,"BLD-000928":3,"BLD-910010":10,"BLD-000929":20}
 
 # Only direct effects actually read by existing city owners belong here.
@@ -62,8 +64,9 @@ const DIRECT_METHODS:=[
 static func executable_recipes(d:Dictionary,catalog,owner)->Array[String]:
 	var out:Array[String]=[]
 	if catalog==null or not catalog.valid:return out
-	if d.get("role")=="exterior" and not (owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled() and (Winnowing.matches(d) or Tailor.matches(d))):return out
+	if d.get("role")=="exterior" and not (owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled() and (Winnowing.matches(d) or Tailor.matches(d) or ManualWorkshops.matches(d))):return out
 	var id:=str(d.get("id",""))
+	if ManualWorkshops.has(id) and (not ManualWorkshops.matches(d) or owner==null or not owner.has_method("tile_placement_enabled") or not owner.tile_placement_enabled()):return out
 	if Tailor.has(id) and (not Tailor.matches(d) or owner==null or not owner.has_method("tile_placement_enabled") or not owner.tile_placement_enabled()):return out
 	if Glass.has(id) and (not Glass.matches(d) or owner==null or not owner.has_method("tile_placement_enabled") or not owner.tile_placement_enabled()):return out
 	if WoodTool.has(id) and (not WoodTool.matches(d) or owner==null or not owner.has_method("tile_placement_enabled") or not owner.tile_placement_enabled()):return out
@@ -124,7 +127,7 @@ static func building(d:Dictionary,catalog,owner=null)->Dictionary:
 		if Care.SPECS.has(id):effects.append("supportive_care")
 		if Civic.is_leisure(id) and (id!=Civic.BASE_MEETING or (owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled())):effects.append("communal_leisure")
 		if Hygiene.is_service(id) and (id!=Hygiene.LATRINE or (owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled())):effects.append("staffed_hygiene")
-		if SCHOOL_TIERS.has(id):effects.append("education")
+		if SCHOOL_TIERS.has(id) and not PracticalSchool.is_alias(id):effects.append("education")
 		if INSTITUTES.has(id):effects.append("research_speed_bonus")
 		if Plots.is_farm(id):effects.append("seasonal_cultivation")
 		elif id in Plots.LIVESTOCK_IDS:
@@ -133,6 +136,7 @@ static func building(d:Dictionary,catalog,owner=null)->Dictionary:
 			if not products.is_empty():effects.append("conditional_livestock_products")
 		if id=="BLD-000085":effects.append("specialist_carcass_processing")
 		if id=="BLD-000100":effects.append("specialist_feather_collection")
+	if PracticalSchool.alias_matches(d,owner):effects.append("education")
 	if id in [Sewer.LIFT,Sewer.YARD] and Shell.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("paid_wastewater_route")
 	if Power.supported(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():
 		if id==Power.SOLAR:effects.append("commissioned_solar_generation")
@@ -153,6 +157,7 @@ static func building(d:Dictionary,catalog,owner=null)->Dictionary:
 	if not recipes.is_empty():effects.append("manual_recipe")
 	var status:=PLAYABLE if not effects.is_empty() else REFERENCE
 	var reason:="Implemented capability: "+", ".join(effects).replace("_"," ")+". Site, research, materials, staff and operating prerequisites still apply."
+	if status==PLAYABLE and PracticalSchool.alias_matches(d,owner):reason=PracticalSchool.alias_description(id)
 	if status==REFERENCE:
 		reason="Design reference only; no verified operational effect for this definition."
 		if not d.get("operation_blockers",[]).is_empty():reason+=" Unimplemented services: "+", ".join(d.operation_blockers)+"."

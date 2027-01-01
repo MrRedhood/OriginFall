@@ -79,9 +79,12 @@ func _build(revision:int,city_v2:bool,legacy_sphere:bool)->void:
 		for id in Loose.plant_resource_ids(asset,revision):
 			_route(id,"nearby","Nearby: finite litter, fibre or mature cutting from the actual named plant. Reach and maturity conditions apply.",asset)
 	if city_v2 and revision>=Botanical.MIN_REVISION:
-		for asset in Botanical.PRODUCTS:
-			var material:String=Botanical.PRODUCTS[asset][0]
-			_route(material,"plant","Select the actual mature healthy reachable named plant and collect finite aerial clipping stock. Seasonal growth controls recovery; no roots, nectar or food.",asset,{"lane":"loose"})
+		var products:=Botanical.products_for_revision(revision)
+		for asset in products:
+			var material:String=products[asset][0]
+			var detail:="Select the actual mature healthy reachable named plant and collect finite aerial clipping stock. Seasonal growth controls recovery; no roots, nectar or food."
+			if asset==Botanical.HAZEL_ASSET:detail="Select the actual mature healthy reachable hazelnut bush and prune its finite hazel-rod stock. Slow seasonal recovery; separate from fruit, no felling, seed stock or guaranteed return."
+			_route(material,"plant",detail,asset,{"lane":"loose"})
 	for asset in data.get("profiles",{}):
 		for lane in data.profiles[asset].lanes:
 			var id:String=data.profiles[asset].lanes[lane]
@@ -111,6 +114,9 @@ func _build(revision:int,city_v2:bool,legacy_sphere:bool)->void:
 	if city_v2:
 		for resource in MaterialTrade.import_ids():
 			var offer:=MaterialTrade.import_detail(resource)
+			if offer.get("terminal_only",false):
+				_route(resource,"finite_external_trade","Purchase-only exact imported ingredient (%d opening units, no restock); requires researched food and OriginCoin, completed Footpath Transfer Terminal, and actual delivered regional caravan today. Earn coins by genuine goods sales; no local species, capture, apiary, fishery or foreign ship arrival asserted."%offer.units,"",{"building_ids":[MaterialTrade.TERMINAL],"finite_initial_units":offer.units,"research_id":offer.gate,"era":offer.era,"additional_research_id":offer.additional_gate,"arrival_required":true,"purchase_only":true})
+				continue
 			_route(resource,"finite_external_trade","Finite external merchant opening lot (%d units shared across trade sites, never passively restocked). Complete and maintain a valid researched trade site; reach %s, research %s and OriginCoin; earn finite credits by real sales. No domestic geology or manufacturing route is implied."%[offer.units,offer.era,str(offer.gate).replace("_"," ")+(" + "+str(offer.additional_gate).replace("_"," ") if offer.has("additional_gate") else "")],"",{"building_ids":[MaterialTrade.ID,MaterialTrade.WAREHOUSE,MaterialTrade.TERMINAL],"finite_initial_units":offer.units,"research_id":offer.gate,"era":offer.era})
 			if offer.has("additional_gate"):_source_index[resource][-1]["additional_research_id"]=offer.additional_gate
 		_route(Volcanic.RESOURCE,"nearby","Nearby: V2 finite dry volcanic-margin fragments, when an otherwise-empty loose-source cell passes seeded local terrain checks. Not a quarry, ore reserve or guaranteed spawn.",Volcanic.ASSET)

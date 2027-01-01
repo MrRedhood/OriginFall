@@ -1,4 +1,7 @@
-# Verified existing search-only managed animal far geometry
+# Verified existing search-only managed animal far geometry (checkpoint A)
+
+Later managed bird admission is documented in `V1_MANAGED_BIRD_R2.md`;
+this report records the earlier four-role checkpoint.
 
 This is a visual-only admission to the compact Android V1 profile, **not** a new
 species, livestock unlock, increased ecological population, or new standalone

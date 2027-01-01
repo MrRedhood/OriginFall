@@ -15,7 +15,9 @@ func direct_profiles()->void:
 	check(old.configure_virtual(CLIMATE_SEED,C.SIDE_M,0,9) and old.environment_hash()==normal.environment_hash(),"Default retains the historical environment identity")
 	check(normal.atlas_hash()==mild.atlas_hash() and mild.atlas_hash()==harsh.atlas_hash(),"Climate preserves exact seeded geography identity")
 	check(normal.environment_hash()!=mild.environment_hash() and mild.environment_hash()!=harsh.environment_hash() and harsh.environment_hash()!=normal.environment_hash(),"Recipe, crop and citizen save environment identity distinguishes scenarios")
-	check(not V.new().configure_virtual(CLIMATE_SEED,C.SIDE_M,0,9,"invalid") and not V.new().configure_virtual(CLIMATE_SEED,C.LEGACY_SIDE_M,0,9,"harsh"),"Unknown and unsupported legacy scenario reject")
+	check(not V.new().configure_virtual(CLIMATE_SEED,C.SIDE_M,0,9,"invalid") and not V.new().configure_virtual(CLIMATE_SEED,C.LEGACY_SIDE_M,0,preload("res://planet_world.gd").FLORA_SEED_STOCK,"harsh"),"Unknown and unsupported legacy scenario reject")
+	var legacy:=V.new()
+	check(legacy.configure_virtual(CLIMATE_SEED,C.LEGACY_SIDE_M,0,preload("res://planet_world.gd").FLORA_SEED_STOCK) and legacy.climate_scenario()=="temperate","Actual historical 1,000 km restore climate remains Temperate")
 	var colder:int=0;var freeze_harsh:int=0;var freeze_mild:int=0;var more_rain:int=0
 	for z in [10000.0,9999.99,10000.01,400000.0,900000.0,1400000.0]:
 		for x in [1000.0,9999.99,10000.01,350000.0,800000.0,1499000.0]:

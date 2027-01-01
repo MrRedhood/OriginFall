@@ -30,3 +30,12 @@ All four supplied positive tests passed, and the original eight invalid-interfac
 ### Climate scenario integration
 
 Three selectable weather profiles now use the game's one authoritative seeded weather stream. The actual 640×320 new-game menu and physical touch target, real selected Harsh-world camp, 1,500km world/12km window, environment-bound checked save and wrong/missing/forged profile rejection passed 1,041/1,041 developer-stage assertions. Within 252 sampled coordinate/day pairs, harsh had 157 freezes vs mild130; 144 winter observations colder and 151 rain observations wetter in mild. Shared render snapshot uses the identical profile and same base terrain, rivers, physical geography and calendar. Default Temperate stays at identical historical environment hash; explicit nondefault scenario writes a tightly validated descriptor and environment hash. Terrain bias remains pending. This is not phone performance testing.
+
+### AG-W02 partial follow-up — genuine suggested riverbank starts
+
+Instead of deploying unverified terrain-bias descriptors or claiming arbitrary biomes, three deterministic suggested seed/actual climate pairs now select legal camp points on the existing map. Actual local scan and revalidation under the weather profiles measured:
+- Mild seed 20270101: (625000,405040) m, actual fresh water distance59.691m, Alluvial river valleys, elevation317.978m.
+- Temperate seed20270102: (55060,1304980) m, actual fresh water distance59.234m, same real landform, elevation121.597m.
+- Harsh seed20270103: (585060,615160) m, actual fresh water distance59.797m, same real landform, elevation511.376m.
+
+Verified actual exact 1500km descriptors, 640×320 menu and physical touch targets, normal legal dry site/shoreline validation repeated, actual scene starts at recommended camp, wrong seed/climate and supported historic 1000km world are not overridden, no citizens or free stock before confirmation; actual normal 30 survivors and ordinary stock after. Godot developer-stage 25/25, with legacy test corrected to historical flora8. The player may relocate anywhere legal; no terrain modifications, objectives, or forced special supply. The exact five Antigravity descriptors are still reference-only as such; this safely adapts only their meaningful seed/climate suggestion concept into the game.

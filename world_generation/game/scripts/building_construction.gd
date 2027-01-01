@@ -54,6 +54,7 @@ const Power=preload("res://game/scripts/city_commissioned_power.gd")
 const PaidKiln=preload("res://game/scripts/city_paid_kiln.gd")
 const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
 const Tailor=preload("res://game/scripts/city_tailor_workshop.gd")
+const ManualWorkshops=preload("res://game/scripts/city_manual_workshop_variants.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
@@ -1985,7 +1986,7 @@ func workstations()->Array:
 		var r:Dictionary=_records[k]
 		var d:Dictionary=_defs[r.definition_id]
 		# Role/name never depend on a rotated footprint or material plan.
-		if (d.role!="processing" and not _approved_tailoring(r)) or not is_operational(k):continue
+		if (d.role!="processing" and not _approved_tailoring(r) and not _approved_manual_workshop(r)) or not is_operational(k):continue
 		var entry:Dictionary={"id":k,"definition_id":Industry.station(str(r.definition_id)),"name":d.name}
 		if Industry.is_specialized(str(r.definition_id)):
 			entry["visual_definition_id"]=r.definition_id;entry["recipe_ids"]=Industry.recipe_ids(str(r.definition_id))
@@ -2500,6 +2501,11 @@ func restore(data:Dictionary)->bool:
 					if not tile_placement_enabled() or not Cobbler.matches(_defs[Cobbler.ID]) or not Cobbler.accepts(_stock.catalog.recipe(str(job.get("recipe_id","")))):return false
 					var final_stage:Dictionary=_stock.reservation(_stage_receipt(inst,Cobbler.definition(Cobbler.ID).stages.size()-1))
 					if final_stage.get("status")!="consumed" or int(final_stage.get("hour",-1))<0 or int(job.get("started_at",-1))<int(final_stage.hour):return false
+				var physical:=str(records[inst].definition_id)
+				if ManualWorkshops.has(physical):
+					if not tile_placement_enabled() or not ManualWorkshops.matches(_defs[physical]) or not ManualWorkshops.accepts(physical,_stock.catalog.recipe(str(job.get("recipe_id","")))) or "research."+ManualWorkshops.gate(physical) not in records[inst].accepted_techs:return false
+					var final_stage:Dictionary=_stock.reservation(_stage_receipt(inst,_defs[physical].stages.size()-1))
+					if final_stage.get("status")!="consumed" or int(final_stage.get("hour",-1))<0 or int(job.get("started_at",-1))<int(final_stage.hour):return false
 				if Tailor.has(str(records[inst].definition_id)):
 					if not tile_placement_enabled() or not Tailor.matches(_defs[Tailor.ID]) or not Tailor.accepts(_stock.catalog.recipe(str(job.get("recipe_id","")))) or "research."+Tailor.GATE not in records[inst].accepted_techs:return false
 					var final_stage:Dictionary=_stock.reservation(_stage_receipt(inst,_defs[Tailor.ID].stages.size()-1))
@@ -2764,6 +2770,12 @@ func transfer_local_cache(raw:Dictionary,lat:float,lon:float,day:int)->Dictionar
 func _approved_tailoring(record:Dictionary)->bool:
 	return Tailor.has(str(record.get("definition_id",""))) and tile_placement_enabled() and Tailor.matches(_defs.get(Tailor.ID,{})) and research_family(Tailor.ID)==Tailor.GATE and "research."+Tailor.GATE in record.get("accepted_techs",[])
 
+# A pre-activation empty exterior stays inert without its historical paid
+# placement token; a recipe still needs the independent current method.
+func _approved_manual_workshop(record:Dictionary)->bool:
+	var id:=str(record.get("definition_id",""))
+	return ManualWorkshops.has(id) and tile_placement_enabled() and ManualWorkshops.matches(_defs.get(id,{})) and research_family(id)==ManualWorkshops.gate(id) and "research."+ManualWorkshops.gate(id) in record.get("accepted_techs",[])
+
 func recipe_quote(instance_id:String,recipe_id:String,techs:Array,era:String,workers:int=1)->Dictionary:
 	if not is_operational(instance_id):return {"ready":false,"reasons":["Building must be complete and operational"],"missing":{}}
 	if pending_work():return {"ready":false,"reasons":["Construction clock busy"],"missing":{}}
@@ -2780,6 +2792,10 @@ func recipe_quote(instance_id:String,recipe_id:String,techs:Array,era:String,wor
 	if Cobbler.has(str(_records[instance_id].definition_id)):
 		if not tile_placement_enabled() or not Cobbler.matches(_defs[Cobbler.ID]) or not Cobbler.accepts(_stock.catalog.recipe(recipe_id)) or "research."+Cobbler.GATE not in techs:
 			return {"ready":false,"reasons":["Requires the exact paid Industrial cobbler workshop, canonical wooden-clog recipe and Industrial Industry research."],"missing":{}}
+	var physical:=str(_records[instance_id].definition_id)
+	if ManualWorkshops.has(physical):
+		if not _approved_manual_workshop(_records[instance_id]) or not ManualWorkshops.accepts(physical,_stock.catalog.recipe(recipe_id)) or "research."+ManualWorkshops.gate(physical) not in techs:
+			return {"ready":false,"reasons":["Requires the original paid researched workshop and one exact existing manual recipe."],"missing":{}}
 	if Tailor.has(str(_records[instance_id].definition_id)):
 		if not _approved_tailoring(_records[instance_id]) or not Tailor.accepts(_stock.catalog.recipe(recipe_id)) or "research."+Tailor.GATE not in techs:
 			return {"ready":false,"reasons":["Requires the original paid researched tailor workshop and an exact existing Neolithic linen garment recipe."],"missing":{}}

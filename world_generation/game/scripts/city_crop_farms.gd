@@ -548,7 +548,7 @@ func _advance_row(r:Dictionary,day:int)->void:
 		if _residue_enabled(r):
 			# If either lane cannot fit, keep completed work pending within the
 			# existing harvest window; never publish only half a harvest.
-			if stock.commit_wheat_harvest(receipt,units,_straw_units(r),int(r.weather_damage_bp),int(r.get("fertile_tiles",0)),int(r.growth_days) if _early(r) else -1):_finish(r,day,false)
+			if stock.commit_wheat_harvest(receipt,units,_straw_units(r),int(r.weather_damage_bp),int(r.get("fertile_tiles",0)),int(r.growth_days) if _early(r) else -1,int(r.area),int(r.get("seed_efficiency_pct",0))):_finish(r,day,false)
 		elif stock.can_credit_external(output,units,receipt) and stock.credit_external(output,units,receipt):_finish(r,day,false)
 # Only orders in force at dawn may take priority. An automatic order
 # issued during this pass must not move the save cursor behind another row.

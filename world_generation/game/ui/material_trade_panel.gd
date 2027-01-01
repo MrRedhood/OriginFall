@@ -122,7 +122,10 @@ func _sync_good()->void:
 	var totals:Dictionary=row.get("activity",{})
 	_history.text="All sites · sold %d · bought %d · net %d OriginCoin"%[int(totals.get("sold",0)),int(totals.get("bought",0)),int(totals.get("earned",0))-int(totals.get("spent",0))]
 	var external:Dictionary=row.get("finite_external_import",{})
-	if not external.is_empty():_history.text+="\nFinite external import: %d opening units shared by all sites; no passive restock."%int(external.units)
+	if not external.is_empty():
+		_history.text+="\nFinite external import: %d opening units; no passive restock."%int(external.units)
+		if external.get("terminal_only",false):_history.text+=" Terminal purchase only after a real regional delivery."
+		else:_history.text+=" Shared by all trade sites."
 	var food:Dictionary=row.get("food_reserve",{})
 	if not food.is_empty():_history.text+="\nLiving rations: %d available · %d protected · %d surplus."%[food.available,food.required,food.surplus]
 	var forecast:Dictionary=row.get("winter_reserve",{})
@@ -192,6 +195,7 @@ func _rebuild_goods(selected:String,choose_first:bool)->void:
 	var buying:=_direction.selected==1
 	var at:=-1
 	for r in _all_goods:
+		if not buying and r.get("buy_only",false):continue
 		# Match actual resource name, exact ID, and authority category; support
 		# natural spaces as well as the authored underscore-separated IDs.
 		var words:=("%s %s %s"%[r.name,r.id,r.get("category","")]).to_lower()
@@ -248,7 +252,7 @@ func refresh(site:String)->void:
 	if not _currency_box.visible:
 		_barter_desk.clear();_currency_box.show();_clear_currency()
 	var rows:Array=result.get("rows",[])
-	var key:Array=[site,result.get("day",-1),result.get("serial",-1),result.get("ok",false),result.get("player_balance",0),result.get("merchant_balance",0),rows]
+	var key:Array=[site,result.get("day",-1),result.get("serial",-1),result.get("ok",false),result.get("player_balance",0),result.get("merchant_balance",0),result.get("arrival_summary",{}),rows]
 	_site_ready=result.get("ok",false) and not result.get("history_full",false)
 	if key!=_key:
 		var selected:=_selected_id()
@@ -258,6 +262,13 @@ func refresh(site:String)->void:
 	var ready:=_site_ready and not _all_goods.is_empty()
 	if ready:
 		_info.text="Player: %d OriginCoin · merchant reserve: %d\n%s"%[int(result.player_balance),int(result.merchant_balance),str(result.get("scope","No automatic sales or restock."))]
+		var arrival:Dictionary=result.get("arrival_summary",{})
+		if not arrival.is_empty():
+			_info.text+="\nToday's actual regional arrivals: %d · %d delivered · %d lost. %d held; %d released; %d sold."%[arrival.count,arrival.units,arrival.lost,arrival.held,arrival.released,arrival.sold]
+			if int(arrival.held)>0:_info.text+=" Retrieve held cargo from storage before selling."
+			var ids:Array=[]
+			for lot in arrival.lots.slice(0,3):ids.append(str(lot.id)+" ("+str(lot.custody)+")")
+			if not ids.is_empty():_info.text+="\n"+", ".join(ids)+(" +%d more"%maxi(0,int(arrival.count)-ids.size()) if int(arrival.count)>ids.size() else "")
 		if result.has("standing"):
 			var progress:="Top level" if result.standing==5 else "%d more selling days to advance"%(result.next_level_days-result.sales_days)
 			_info.text+="\nMerchant level %d/5 · %s · save %d per 10 units bought."%[result.standing,progress,result.standing-1]
@@ -338,7 +349,10 @@ func _show_quote(answer:Dictionary)->void:
 	if answer.has("saving"):
 		_quote_label.text="Buy %d × %s · %d base − %d merchant discount = %d OriginCoin"%[answer.units,str(_goods[_resource.selected].name),answer.units*answer.unit_price,answer.saving,answer.amount]
 	if answer.kind=="sale":_quote_label.text+="\nKeep at least %d units after this sale."%int(_keep.value)
-	if answer.has("arrival"):_quote_label.text+=" · Regional delivery "+str(answer.arrival)
+	if answer.has("arrival"):
+		_quote_label.text+=" · Regional delivery "+str(answer.arrival)
+		var lot:Dictionary=answer.get("arrival_custody",{})
+		if not lot.is_empty():_quote_label.text+="\nActual cargo: %d delivered, %d lost (%s)."%[lot.units,lot.lost,lot.custody]
 	if answer.has("warning"):_quote_label.text+="\n"+str(answer.warning)
 	confirm_button.disabled=false
 

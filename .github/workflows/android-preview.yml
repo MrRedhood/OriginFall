@@ -20,6 +20,7 @@ on:
       - 'world_generation/tools/optimize_preview_texture_imports.py'
       - 'world_generation/tools/audit_runtime_glb_textures.py'
       - 'world_generation/tools/v1_stage_contract.py'
+      - 'world_generation/tools/v1_domestic_geometry.py'
       - 'world_generation/tools/verify_etc2_resources.gd'
       - 'world_generation/tools/run_preview_measured.py'
       - 'world_generation/tools/setup_android_preview_toolchain.sh'
@@ -67,6 +68,7 @@ jobs:
             /world_generation/tools/optimize_preview_texture_imports.py
             /world_generation/tools/audit_runtime_glb_textures.py
             /world_generation/tools/v1_stage_contract.py
+            /world_generation/tools/v1_domestic_geometry.py
             /world_generation/tools/verify_etc2_resources.gd
             /world_generation/tools/setup_android_preview_toolchain.sh
             /world_generation/tools/run_preview_measured.py

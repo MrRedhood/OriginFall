@@ -266,6 +266,10 @@
         {
           "path": "docs/production/ag_a03_timber_reopen_20270101.md",
           "sha256": "aae272af91295b6e85f15a37aa7d1831e15c8b734fccf22c90c7a39ef7a86d04"
+        },
+        {
+          "path": "docs/production/subject_school_aliases_20270101.md",
+          "sha256": "c9999b2d6c1514e1745db86c48835120aaaf6734f9b7ef3f6c3fcd2860c3f5d6"
         }
       ],
       "batch_id": "AG-A03-B2",
@@ -305,16 +309,16 @@
           "reason": "Teaching shelter needs exact grade/attendance/mentor and measured geometry; active CityPracticalSchool IDs 853–855,873–875,883–885 support only agronomy/carpentry/masonry. Not housing. Next: Actual exact subject education/mentor authority, original measured footprint and research."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000858",
           "profile_sha256": "f94815e1d4586e1de8df7f9d32fd3d2511fa0ac1c6b8e1c09a6ffcf6b2810d48",
-          "reason": "Teaching shelter needs exact grade/attendance/mentor and measured geometry; active CityPracticalSchool IDs 853–855,873–875,883–885 support only agronomy/carpentry/masonry. Not housing. Next: Actual exact subject education/mentor authority, original measured footprint and research."
+          "reason": "Actual paid medicine-themed starter-grade school, ordinary 8 seats and named mentor with prior real care-worker work; exact historical shell footprint/era/materials, education entitlement and historical inert-shell restore preserved. No specialist credential, medical treatment or free resource output."
         },
         {
-          "disposition": "reviewed_reference_blocked",
+          "disposition": "accepted_playable",
           "id": "BLD-000859",
           "profile_sha256": "4cfc60c9b7da9a91cce9f2e2b791bba3c8dbf0415e272d034fd38959ccf52b12",
-          "reason": "Teaching shelter needs exact grade/attendance/mentor and measured geometry; active CityPracticalSchool IDs 853–855,873–875,883–885 support only agronomy/carpentry/masonry. Not housing. Next: Actual exact subject education/mentor authority, original measured footprint and research."
+          "reason": "Actual paid engineering-themed starter-grade school, ordinary 8 seats and named mentor with prior real builder work; exact historical shell footprint/era/materials, education entitlement and historical inert-shell restore preserved. No specialist credential, medical treatment or free resource output."
         },
         {
           "disposition": "reviewed_reference_blocked",

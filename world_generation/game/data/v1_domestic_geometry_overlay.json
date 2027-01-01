@@ -145,6 +145,743 @@
           "domestic_search": true
         }
       ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/PAN-000004_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/PAN-000004_Refined_mobile.glb",
+      "source_sha256": "dd9617d35f85547a758c558ed6c02a4bf20984b410dc222a74038d81100c5860",
+      "source_bytes": 468024,
+      "derivative_sha256": "ed81bcf2879d2d45af457055956c01c9a0d00c7e842678a04b121149ebee729c",
+      "bytes": 478812,
+      "models": [
+        {
+          "id": "PAN-000004",
+          "node": "PAN-000004_R2_mobile_v1",
+          "triangles": 148,
+          "r1_triangles": 490,
+          "original_r2_triangles": 196,
+          "r0_triangles": 1490,
+          "budget": 150,
+          "bones": 12,
+          "native_clips": [
+            "PAN-000004_idle_peck",
+            "idle",
+            "walk",
+            "run",
+            "drink",
+            "peck",
+            "rest",
+            "rise",
+            "alert",
+            "preen",
+            "flap",
+            "attack",
+            "hurt",
+            "death"
+          ],
+          "domestic_search": true,
+          "domestic_bird": true
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/PAN-000005_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/PAN-000005_Refined_mobile.glb",
+      "source_sha256": "949b5add4bf117c0e157ca23dd0d42d43e279c0cbb9c21ead7743f4395f439d9",
+      "source_bytes": 637308,
+      "derivative_sha256": "50421361cef34621f7afd964dd937491f415384ec060b7c4755910057b85539e",
+      "bytes": 648756,
+      "models": [
+        {
+          "id": "PAN-000005",
+          "node": "PAN-000005_R2_mobile_v1",
+          "triangles": 148,
+          "r1_triangles": 484,
+          "original_r2_triangles": 194,
+          "r0_triangles": 1480,
+          "budget": 150,
+          "bones": 25,
+          "native_clips": [
+            "PAN-000005_idle_peck",
+            "idle",
+            "walk",
+            "run",
+            "drink",
+            "peck",
+            "rest",
+            "rise",
+            "alert",
+            "preen",
+            "flap",
+            "attack",
+            "hurt",
+            "death",
+            "display"
+          ],
+          "domestic_search": true,
+          "domestic_bird": true
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/PAN-000006_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/PAN-000006_Refined_mobile.glb",
+      "source_sha256": "a29b0c1a0a907d27f8711afd83319c16a10bed43e4b083898b2e4754d63a0371",
+      "source_bytes": 461916,
+      "derivative_sha256": "271fd0ce8c9270149c5554460be127b2cadd488fc98c4fc9c167560064f00faa",
+      "bytes": 471912,
+      "models": [
+        {
+          "id": "PAN-000006",
+          "node": "PAN-000006_R2_mobile_v1",
+          "triangles": 148,
+          "r1_triangles": 490,
+          "original_r2_triangles": 196,
+          "r0_triangles": 1490,
+          "budget": 150,
+          "bones": 12,
+          "native_clips": [
+            "PAN-000006_idle_peck",
+            "idle",
+            "walk",
+            "run",
+            "drink",
+            "peck",
+            "rest",
+            "rise",
+            "alert",
+            "preen",
+            "flap",
+            "attack",
+            "hurt",
+            "death"
+          ],
+          "domestic_search": true,
+          "domestic_bird": true
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/PAN-000009_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/PAN-000009_Refined_mobile.glb",
+      "source_sha256": "da913295044d6d75b12dacf10a3dc3555024ef4c838aeb2e3d06ed30cd68fca6",
+      "source_bytes": 495616,
+      "derivative_sha256": "3f1ea9fa3cf756fd053b46e8fb20f79f1283b7dd65e8d8394d2be0f98f44a317",
+      "bytes": 506328,
+      "models": [
+        {
+          "id": "PAN-000009",
+          "node": "PAN-000009_R2_mobile_v1",
+          "triangles": 148,
+          "r1_triangles": 490,
+          "original_r2_triangles": 196,
+          "r0_triangles": 1424,
+          "budget": 150,
+          "bones": 12,
+          "native_clips": [
+            "PAN-000009_idle_peck",
+            "idle",
+            "walk",
+            "run",
+            "drink",
+            "peck",
+            "rest",
+            "rise",
+            "alert",
+            "preen",
+            "flap",
+            "attack",
+            "hurt",
+            "death",
+            "swim",
+            "dabble",
+            "fly"
+          ],
+          "domestic_search": true,
+          "domestic_bird": true
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/PAN-000010_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/PAN-000010_Refined_mobile.glb",
+      "source_sha256": "9911963b05c8f6fc74b7cec09a721ed73689730c3118c83deb1f0ad319326507",
+      "source_bytes": 478508,
+      "derivative_sha256": "483ff62c814c48717d020410386a7e5f7f70152ae9c1715b1066bac4034d6471",
+      "bytes": 489152,
+      "models": [
+        {
+          "id": "PAN-000010",
+          "node": "PAN-000010_R2_mobile_v1",
+          "triangles": 148,
+          "r1_triangles": 489,
+          "original_r2_triangles": 196,
+          "r0_triangles": 1490,
+          "budget": 150,
+          "bones": 12,
+          "native_clips": [
+            "PAN-000010_idle_peck",
+            "idle",
+            "walk",
+            "run",
+            "drink",
+            "peck",
+            "rest",
+            "rise",
+            "alert",
+            "preen",
+            "flap",
+            "attack",
+            "hurt",
+            "death",
+            "fly"
+          ],
+          "domestic_search": true,
+          "domestic_bird": true
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/PAN-000011_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/PAN-000011_Refined_mobile.glb",
+      "source_sha256": "d4310763a2d8c0cbd219b0026d3b669b7993275b596c8648f10708f7cc15d4dd",
+      "source_bytes": 494424,
+      "derivative_sha256": "bb56c042009cc996a090eeb6d07acd5365a7d37b032c11801f2ecbcd8adbde21",
+      "bytes": 504632,
+      "models": [
+        {
+          "id": "PAN-000011",
+          "node": "PAN-000011_R2_mobile_v1",
+          "triangles": 148,
+          "r1_triangles": 490,
+          "original_r2_triangles": 196,
+          "r0_triangles": 1490,
+          "budget": 150,
+          "bones": 12,
+          "native_clips": [
+            "PAN-000011_idle_peck",
+            "idle",
+            "walk",
+            "run",
+            "drink",
+            "peck",
+            "rest",
+            "rise",
+            "alert",
+            "preen",
+            "flap",
+            "attack",
+            "hurt",
+            "death",
+            "fly"
+          ],
+          "domestic_search": true,
+          "domestic_bird": true
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/PAN-000012_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/PAN-000012_Refined_mobile.glb",
+      "source_sha256": "f0f7a058433675e294e2ee0bd9de12150b766b19356792023b122c9190aa0241",
+      "source_bytes": 475988,
+      "derivative_sha256": "edef1eaf3b29a7deb3dc7ab8500182d44713bf8d5694667fd9a24e7312d7fa8d",
+      "bytes": 486420,
+      "models": [
+        {
+          "id": "PAN-000012",
+          "node": "PAN-000012_R2_mobile_v1",
+          "triangles": 148,
+          "r1_triangles": 490,
+          "original_r2_triangles": 196,
+          "r0_triangles": 1490,
+          "budget": 150,
+          "bones": 12,
+          "native_clips": [
+            "PAN-000012_idle_peck",
+            "idle",
+            "walk",
+            "run",
+            "drink",
+            "peck",
+            "rest",
+            "rise",
+            "alert",
+            "preen",
+            "flap",
+            "attack",
+            "hurt",
+            "death",
+            "fly"
+          ],
+          "domestic_search": true,
+          "domestic_bird": true
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/PAN-000014_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/PAN-000014_Refined_mobile.glb",
+      "source_sha256": "8d99617610491761455e21850868d78dedfe06cda98d827c04800b859528b81e",
+      "source_bytes": 475464,
+      "derivative_sha256": "30326012d1b3b329e9c39596a37e292cb89331f944957775811b32b056580d75",
+      "bytes": 485752,
+      "models": [
+        {
+          "id": "PAN-000014",
+          "node": "PAN-000014_R2_mobile_v1",
+          "triangles": 148,
+          "r1_triangles": 482,
+          "original_r2_triangles": 196,
+          "r0_triangles": 1328,
+          "budget": 150,
+          "bones": 12,
+          "native_clips": [
+            "PAN-000014_idle_peck",
+            "idle",
+            "walk",
+            "run",
+            "drink",
+            "peck",
+            "rest",
+            "rise",
+            "alert",
+            "preen",
+            "flap",
+            "attack",
+            "hurt",
+            "death",
+            "swim",
+            "dabble"
+          ],
+          "domestic_search": true,
+          "domestic_bird": true
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/PAN-000015_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/PAN-000015_Refined_mobile.glb",
+      "source_sha256": "8e3ed43d8e715b022e855b332de98d4689b2a87be6e4d7b725260a566215afdd",
+      "source_bytes": 462004,
+      "derivative_sha256": "cf98f3a6239288cbeb845af126d648fdde01892dfa995a2f69ac9abf05d7de38",
+      "bytes": 472440,
+      "models": [
+        {
+          "id": "PAN-000015",
+          "node": "PAN-000015_R2_mobile_v1",
+          "triangles": 148,
+          "r1_triangles": 490,
+          "original_r2_triangles": 196,
+          "r0_triangles": 1490,
+          "budget": 150,
+          "bones": 12,
+          "native_clips": [
+            "PAN-000015_idle_peck",
+            "idle",
+            "walk",
+            "run",
+            "drink",
+            "peck",
+            "rest",
+            "rise",
+            "alert",
+            "preen",
+            "flap",
+            "attack",
+            "hurt",
+            "death"
+          ],
+          "domestic_search": true,
+          "domestic_bird": true
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/PAN-000016_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/PAN-000016_Refined_mobile.glb",
+      "source_sha256": "3b5dd5200196be674172766b9e898897726e2e9ee675fe639486096da71aa219",
+      "source_bytes": 462032,
+      "derivative_sha256": "50e2dbfd378bc586d719963649ad2c8831e1ce402e1a2bd3eb14cc5436a90ae1",
+      "bytes": 472248,
+      "models": [
+        {
+          "id": "PAN-000016",
+          "node": "PAN-000016_R2_mobile_v1",
+          "triangles": 148,
+          "r1_triangles": 490,
+          "original_r2_triangles": 196,
+          "r0_triangles": 1490,
+          "budget": 150,
+          "bones": 12,
+          "native_clips": [
+            "PAN-000016_idle_peck",
+            "idle",
+            "walk",
+            "run",
+            "drink",
+            "peck",
+            "rest",
+            "rise",
+            "alert",
+            "preen",
+            "flap",
+            "attack",
+            "hurt",
+            "death"
+          ],
+          "domestic_search": true,
+          "domestic_bird": true
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/PAN-000017_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/PAN-000017_Refined_mobile.glb",
+      "source_sha256": "e9c4943b1c63e1fbf7f324371411cb481309f030132bce67b03ab0cc88b2bfa4",
+      "source_bytes": 462432,
+      "derivative_sha256": "67294b07f476a90fc77bae359e4908d40045ea2ebddd38cff9735a55a9c68133",
+      "bytes": 473368,
+      "models": [
+        {
+          "id": "PAN-000017",
+          "node": "PAN-000017_R2_mobile_v1",
+          "triangles": 148,
+          "r1_triangles": 490,
+          "original_r2_triangles": 196,
+          "r0_triangles": 1490,
+          "budget": 150,
+          "bones": 12,
+          "native_clips": [
+            "PAN-000017_idle_peck",
+            "idle",
+            "walk",
+            "run",
+            "drink",
+            "peck",
+            "rest",
+            "rise",
+            "alert",
+            "preen",
+            "flap",
+            "attack",
+            "hurt",
+            "death"
+          ],
+          "domestic_search": true,
+          "domestic_bird": true
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/PAN-000018_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/PAN-000018_Refined_mobile.glb",
+      "source_sha256": "074806b8c66086d9056c9492a41890a2fc4f446959fa720ce751fa2b8a5842e5",
+      "source_bytes": 478944,
+      "derivative_sha256": "03bed050de906b00e000de7e6228fc15f0dbb4d07b4785bed0fe8432030f408d",
+      "bytes": 490016,
+      "models": [
+        {
+          "id": "PAN-000018",
+          "node": "PAN-000018_R2_mobile_v1",
+          "triangles": 148,
+          "r1_triangles": 486,
+          "original_r2_triangles": 196,
+          "r0_triangles": 1489,
+          "budget": 150,
+          "bones": 12,
+          "native_clips": [
+            "PAN-000018_idle_peck",
+            "idle",
+            "walk",
+            "run",
+            "drink",
+            "peck",
+            "rest",
+            "rise",
+            "alert",
+            "preen",
+            "flap",
+            "attack",
+            "hurt",
+            "death",
+            "fly"
+          ],
+          "domestic_search": true,
+          "domestic_bird": true
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/PAN-000019_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/PAN-000019_Refined_mobile.glb",
+      "source_sha256": "578414cc0bb32157890432a70cb4c2c3b653a5ffeb1d1de5890cd75ffb6be884",
+      "source_bytes": 694132,
+      "derivative_sha256": "fa5d5e515067e6dc23deaea3c224e4edef199e75fb2e8ebffe36595cedf6f33c",
+      "bytes": 705428,
+      "models": [
+        {
+          "id": "PAN-000019",
+          "node": "PAN-000019_R2_mobile_v1",
+          "triangles": 148,
+          "r1_triangles": 483,
+          "original_r2_triangles": 194,
+          "r0_triangles": 1479,
+          "budget": 150,
+          "bones": 25,
+          "native_clips": [
+            "PAN-000019_idle_peck",
+            "idle",
+            "walk",
+            "run",
+            "drink",
+            "peck",
+            "rest",
+            "rise",
+            "alert",
+            "preen",
+            "flap",
+            "attack",
+            "hurt",
+            "death",
+            "fly",
+            "display"
+          ],
+          "domestic_search": true,
+          "domestic_bird": true
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/PAN-000020_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/PAN-000020_Refined_mobile.glb",
+      "source_sha256": "058c8abded70dd0329d0cd2e57e9ff8223c7624bd21d91b4a36e6ba1ce8c4174",
+      "source_bytes": 501216,
+      "derivative_sha256": "afabc46e2a476fc1822b32d31389f03d8375f6f09d4913037bf318d3a97886e8",
+      "bytes": 511928,
+      "models": [
+        {
+          "id": "PAN-000020",
+          "node": "PAN-000020_R2_mobile_v1",
+          "triangles": 148,
+          "r1_triangles": 490,
+          "original_r2_triangles": 196,
+          "r0_triangles": 1490,
+          "budget": 150,
+          "bones": 12,
+          "native_clips": [
+            "PAN-000020_idle_peck",
+            "idle",
+            "walk",
+            "run",
+            "drink",
+            "peck",
+            "rest",
+            "rise",
+            "alert",
+            "preen",
+            "flap",
+            "attack",
+            "hurt",
+            "death"
+          ],
+          "domestic_search": true,
+          "domestic_bird": true
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/PAN-000021_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/PAN-000021_Refined_mobile.glb",
+      "source_sha256": "b23fdf2cab9667aeb2c4ae94eebd35d6982a02aea6bed97371e22b5fefd93975",
+      "source_bytes": 466464,
+      "derivative_sha256": "46ecae01c7185b8d84dbb12c689d21e274e66d3d6f37ddbbf252ba9eb8b6d236",
+      "bytes": 477320,
+      "models": [
+        {
+          "id": "PAN-000021",
+          "node": "PAN-000021_R2_mobile_v1",
+          "triangles": 148,
+          "r1_triangles": 490,
+          "original_r2_triangles": 196,
+          "r0_triangles": 1490,
+          "budget": 150,
+          "bones": 12,
+          "native_clips": [
+            "PAN-000021_idle_peck",
+            "idle",
+            "walk",
+            "run",
+            "drink",
+            "peck",
+            "rest",
+            "rise",
+            "alert",
+            "preen",
+            "flap",
+            "attack",
+            "hurt",
+            "death"
+          ],
+          "domestic_search": true,
+          "domestic_bird": true
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/PAN-000022_Refined_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/PAN-000022_Refined_mobile.glb",
+      "source_sha256": "ca9af05c708177ea2c5e3898c2ce6523978996566eaa8c39ec13ff8125e2c4a4",
+      "source_bytes": 499476,
+      "derivative_sha256": "d6b0566cffa5c5299b93852d8600543c20c4935bfac8ec44704cf88898e69d67",
+      "bytes": 510336,
+      "models": [
+        {
+          "id": "PAN-000022",
+          "node": "PAN-000022_R2_mobile_v1",
+          "triangles": 148,
+          "r1_triangles": 490,
+          "original_r2_triangles": 196,
+          "r0_triangles": 1490,
+          "budget": 150,
+          "bones": 12,
+          "native_clips": [
+            "PAN-000022_idle_peck",
+            "idle",
+            "walk",
+            "run",
+            "drink",
+            "peck",
+            "rest",
+            "rise",
+            "alert",
+            "preen",
+            "flap",
+            "attack",
+            "hurt",
+            "death",
+            "swim",
+            "dabble",
+            "fly"
+          ],
+          "domestic_search": true,
+          "domestic_bird": true
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/DonkeyFoal_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/DonkeyFoal_mobile.glb",
+      "source_sha256": "2e479e84dd871612048d10e772a067e909a5a6ecad1f195c369915eb2d36f3a4",
+      "source_bytes": 1751472,
+      "derivative_sha256": "26a34699c52997b9d7bda02329c4e23a6bfbbcf18852103e9cefead43785bcd4",
+      "bytes": 1770652,
+      "models": [
+        {
+          "id": "JUV-PAN-000024",
+          "node": "JUV-PAN-000024_R2",
+          "triangles": 148,
+          "r1_triangles": 418,
+          "budget": 150,
+          "bones": 25,
+          "native_clips": [
+            "alert",
+            "death",
+            "drink",
+            "graze_walk",
+            "groom",
+            "hurt",
+            "idle",
+            "kick_defense",
+            "listen",
+            "rest",
+            "rise",
+            "run",
+            "stretch",
+            "trot",
+            "walk"
+          ],
+          "domestic_search": true,
+          "domestic_juvenile": true,
+          "adult_species_id": "PAN-000024"
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/BuffaloCalf_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/BuffaloCalf_mobile.glb",
+      "source_sha256": "f443cb6ee85d4b9182f4880a454b6464bcaf9e26bbbc01541b9516e5686d72e1",
+      "source_bytes": 1768368,
+      "derivative_sha256": "eb3430e7a19ad5053af07a6f57e293f5bef7bf9c2de1e31a97efc9ee427ff46f",
+      "bytes": 1784692,
+      "models": [
+        {
+          "id": "JUV-PAN-000027",
+          "node": "JUV-PAN-000027_R2",
+          "triangles": 148,
+          "r1_triangles": 296,
+          "budget": 150,
+          "bones": 25,
+          "native_clips": [
+            "alert",
+            "death",
+            "defense_display",
+            "drink",
+            "graze_walk",
+            "hurt",
+            "idle",
+            "listen",
+            "rest",
+            "rise",
+            "run",
+            "stretch",
+            "trot",
+            "wade",
+            "walk"
+          ],
+          "domestic_search": true,
+          "domestic_juvenile": true,
+          "adult_species_id": "PAN-000027"
+        }
+      ]
+    },
+    {
+      "repository_path": "assets/runtime/fauna/Kitten_mobile.glb",
+      "derivative_path": "assets/runtime/v1/fauna/Kitten_mobile.glb",
+      "source_sha256": "659ba4c4b5baa4a6ea3a05d58e6079edec4c3f6f274ab2ed81aca0ac5fb357c8",
+      "source_bytes": 1745004,
+      "derivative_sha256": "d1a1df4bff0bcf66d82e5d101cf2dd246c7ed564ca96bfba5fa960d93bee90e6",
+      "bytes": 1761560,
+      "models": [
+        {
+          "id": "JUV-PAN-000050",
+          "node": "JUV-PAN-000050_R2",
+          "triangles": 149,
+          "r1_triangles": 327,
+          "budget": 150,
+          "bones": 23,
+          "native_clips": [
+            "alert",
+            "death",
+            "drink",
+            "groom",
+            "hurt",
+            "idle",
+            "pounce",
+            "rest",
+            "rise",
+            "run",
+            "social_rub",
+            "stalk",
+            "trot",
+            "vocal_pose",
+            "walk"
+          ],
+          "domestic_search": true,
+          "domestic_juvenile": true,
+          "adult_species_id": "PAN-000050"
+        }
+      ]
     }
   ]
 }

@@ -57,13 +57,19 @@ func run()->void:
 	ck(compare==old and s.living_population()==30,"All prior full owner state preserved, only exact catalog fingerprint changes")
 	var counts:={"playable":0,"reference_only":0}
 	for d in s.construction.definitions():counts[Play.building(d,s.catalog,s.construction).status]+=1
-	ck(counts=={"playable":873,"reference_only":1493},"Exact compact playable/reference counts: paid aliases and actual custody/workshop sites")
+	ck(counts=={"playable":890,"reference_only":1476},"Exact compact playable/reference counts: actual paid aliases, custody, education and manual workshops")
 	for id in ["PBL-000076","PBL-000086","PBL-000090"]:
 		var d:Dictionary=s.construction.definition(id)
 		ck(not d.is_empty() and Play.building(d,s.catalog,s.construction).status==Play.PLAYABLE and s.research.gates.has(id),"Existing compact identity now admits exact research-gated custody "+id)
 	for id in ["BLD-000131","BLD-000451","BLD-000452","BLD-000453","BLD-000454","BLD-000455","BLD-000456","BLD-000458"]:
 		var d:Dictionary=s.construction.definition(id)
 		ck(not d.is_empty() and Play.building(d,s.catalog,s.construction).effects==["owned_storage"] and s.research.gates.has(id),"Existing compact wood yard admits only actual researched custody "+id)
+	for id in ["BLD-000858","BLD-000859","BLD-000878","BLD-000879","BLD-000888","BLD-000889"]:
+		var d:Dictionary=s.construction.definition(id)
+		ck(not d.is_empty() and Play.building(d,s.catalog,s.construction).effects==["education"] and s.research.gates.has(id),"Existing compact subject school admits ordinary research-gated grade education only "+id)
+	for id in ["BLD-000141","BLD-000142","BLD-000143","BLD-000144","BLD-000267","BLD-005701","BLD-005861","BLD-005916","PBL-000015","PBL-000031","PBL-000175"]:
+		var d:Dictionary=s.construction.definition(id)
+		ck(not d.is_empty() and Play.building(d,s.catalog,s.construction).effects==["manual_recipe"] and s.research.gates.has(id),"Existing compact workshop admits only real manual recipe "+id)
 	var tailor:Dictionary=s.construction.definition("PBL-000088")
 	ck(not tailor.is_empty() and Play.building(tailor,s.catalog,s.construction).effects==["manual_recipe"] and s.research.gates.has("PBL-000088"),"Existing compact tailor identity admits only the real research-gated manual recipe effect")
 	for plan in [[Reserve.ID,Reserve.VISUAL,Reserve.GATE,Reserve.PACK,Reserve.PACK_BYTES,Reserve.PACK_SHA256,1986],[Glass.ID,Glass.VISUAL,Glass.GATE,Glass.PACK,Glass.PACK_BYTES,Glass.PACK_SHA256,193]]:

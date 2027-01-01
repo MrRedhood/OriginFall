@@ -36,6 +36,7 @@ const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
 const NoticeBoard=preload("res://game/scripts/city_public_notice_board.gd")
 const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
 const Tailor=preload("res://game/scripts/city_tailor_workshop.gd")
+const ManualWorkshops=preload("res://game/scripts/city_manual_workshop_variants.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const YardPlots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
@@ -219,6 +220,14 @@ func definition(asset_id:String)->Dictionary:
 		result["find"]="Complete and maintain the original researched paid exterior; select it within 120 m to read."
 		result["acquire"]="Unlock the original construction research and era, then complete the existing paid stages."
 		result["status"]="Verified civic information interaction on the retained simplified exterior; no additional administrative simulation."
+	if not result.is_empty() and ManualWorkshops.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and ManualWorkshops.matches(construction_catalog.definition(asset_id)):
+		var actual:Dictionary=construction_catalog.definition(asset_id)
+		result["profile_construction_scope"]="staged_construction"
+		result["description"]="Original archived exterior identity; historical compact paid %d × %d m strategy preview, with actual selected manual recipes."%[int(actual.site_width_m),int(actual.site_depth_m)]
+		result["use"]=ManualWorkshops.notes(asset_id)
+		result["find"]="Complete the original drained reservation; supply exact owned inputs, the existing recipe method and available named craftsman shifts."
+		result["acquire"]="Original research family "+ManualWorkshops.gate(asset_id)+", paid stages with owned materials and labor, then the independently researched selected recipe."
+		result["status"]="Actual finite named-worker workshop; original authored geometry remains archived, paid historical construction unchanged."
 	if not result.is_empty() and Tailor.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and Tailor.matches(construction_catalog.definition(asset_id)):
 		result["profile_construction_scope"]="staged_construction"
 		result["description"]="Original authored tailor workshop exterior, approximately 4.8 × 4.43 m, within unchanged 10 × 8 tile reservation."
@@ -441,9 +450,13 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 	for id in _gather_bindings.get(asset_id,{}).get("lanes",{}).values():
 		if str(id) not in resource_ids:resource_ids.append(str(id))
 	# These are the same exact IDs the actual finite loose-source owner accepts.
-	for id in LooseSource.plant_resource_ids(asset_id):
+	var flora_revision:int=int(_connection_world.flora_revision()) if _connection_world!=null and _connection_world.has_method("flora_revision") else 10
+	# Preserve existing static profile metadata; the new optional hazel
+	# output is shown only in the actual current source policy.
+	var resource_revision:=flora_revision if asset_id=="PLT-000027" else 10
+	for id in LooseSource.plant_resource_ids(asset_id,resource_revision):
 		if id not in resource_ids:resource_ids.append(id)
-	if AnimalEcology.CARCASS_RESOURCES.has(asset_id):
+	if AnimalEcology.CARCASS_RESOURCES.has(asset_id) and (asset_id!=AnimalEcology.CitizenHunting.BOAR_ASSET or _connection_world==null or AnimalEcology.CitizenHunting.enabled(_connection_world)):
 		p["carcass_catalog_only"]=true
 		p["acquire"]=str(p.get("acquire",""))+" An explicit game-stock collection action is available only on a currently eligible, selected, unowned deceased adult. No stock from live or catalog objects."
 		var id:String=AnimalEcology.CARCASS_RESOURCES[asset_id]
@@ -511,6 +524,17 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 		if asset_id==ExtraHousing.AUX_HOUSE and ExtraHousing.aux_matches(canonical):
 			req["role"]="shelter";req["capacity"]=construction_catalog.housing_capacity_for_definition(asset_id)
 			if p.gameplay_connection.get("kind")=="build":p.gameplay_connection["reason"]="Actual shelter blueprint in this world; five resident beds after eligible researched construction with owned materials and labor."
+		if PracticalSchool.alias_matches(canonical,construction_catalog):
+			req["role"]="civic";req["capacity"]=PracticalSchool.seats(asset_id)
+			p["use"]=PracticalSchool.alias_description(asset_id)+" One shared point per "+str(preload("res://game/scripts/settlement_research.gd").TIER_YEARS[PracticalSchool.tier(asset_id)])+" staffed game years, regardless of duplicate schools."
+			p["status"]="Operational ordinary education in the existing compact exterior; no new specialist qualifications."
+			p["find"]="Choose a drained, suitable site with the existing paid footprint and normal clearance. Archived visual envelope is not the reserved runtime footprint."
+			p["profile_construction_scope"]="staged_construction";p["era"]=str(canonical.era)
+			p["acquire"]="Research "+PracticalSchool.gate(asset_id).replace("_"," ").capitalize()+" before placement, and pay the unchanged finite materials and labor. Existing unentitled shells remain inactive."
+			if p.gameplay_connection.get("kind")=="build":p.gameplay_connection["reason"]=PracticalSchool.alias_description(asset_id)
+		if ManualWorkshops.matches(canonical):
+			req["role"]="processing"
+			if p.gameplay_connection.get("kind")=="build":p.gameplay_connection["reason"]="Actual manual production blueprint in this world; original research, owned materials and named work apply."
 		if Tailor.matches(canonical):
 			req["role"]="processing"
 			if p.gameplay_connection.get("kind")=="build":p.gameplay_connection["reason"]="Actual manual tailoring blueprint in this world; original research, owned materials and named work apply."

@@ -138,10 +138,11 @@ func run()->void:
 				for detail in ["near","far"]:
 					var shot:={"id":"search_"+extra,"species_id":extra,"low_poly":true,"visual_detail":detail,"life_stage":"adult"}
 					ck(presenter.show_entity(shot,Vector3.ZERO,0.0,"walk"),"Reduced domestic "+extra+" "+detail+" "+presenter.get_last_error())
-					if number in [24,25,27,50]:
+					if number in [4,5,9,10,11,12,18,19,20,21,22,24,25,27,50]:
 						var state:Dictionary=presenter.get_entity_visual_state(shot.id)
 						if detail=="far":
-							ck(state.get("mesh_name")==extra+"_R2" and state.get("batched",false) and state.get("far_tier")=="R2","Exact managed R2 static far role "+extra)
+							var target:=extra+("_R2" if number in [24,25,27,50] else "_R2_mobile_v1")
+								ck(state.get("mesh_name")==target and state.get("batched",false) and state.get("far_tier")=="R2","Exact managed R2 static far role "+extra)
 						else:
 							ck(state.get("mesh_name")==extra+"_R1" and state.get("near",false) and state.get("low_poly",false),"Preserved managed R1 animated role "+extra)
 					presenter.remove_entity(shot.id)
@@ -164,6 +165,14 @@ func run()->void:
 				for detail in ["near","far"]:
 					var juvenile:={"id":"search_juvenile_"+baby,"species_id":baby,"taxon_model_id":adult,"low_poly":true,"visual_detail":detail,"life_stage":"juvenile","juvenile_visual_available":true,"juvenile_render_mode":"verified_juvenile"}
 					ck(presenter.show_entity(juvenile,Vector3.ZERO,0.0,"walk"),"Reduced managed juvenile "+baby+" "+detail+" "+presenter.get_last_error())
+					if baby in ["PAN-000006","PAN-000014","PAN-000015","PAN-000016","PAN-000017","JUV-PAN-000024","JUV-PAN-000027","JUV-PAN-000050"]:
+						var state:Dictionary=presenter.get_entity_visual_state(juvenile.id)
+						ck(state.get("dedicated_juvenile_model",false) and state.get("adult_species_id")==adult,"Preserved actual managed juvenile identity "+baby)
+						if detail=="far":
+							var target:=str(baby)+("_R2" if str(baby).begins_with("JUV-") else "_R2_mobile_v1")
+							ck(state.get("mesh_name")==target and state.get("batched",false),"Actual managed juvenile far art "+baby)
+						else:
+							ck(state.get("mesh_name")==baby+"_R1" and state.get("near",false),"Preserved managed juvenile R1 animation "+baby)
 					presenter.remove_entity(juvenile.id)
 			ck(babies.size()==16,"All sixteen existing managed juvenile dependencies staged")
 			presenter.free()

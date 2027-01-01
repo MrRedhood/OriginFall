@@ -61,8 +61,9 @@ func _init(source_ecology,stock_backend)->void:
 		for id in SilicaNodule.RESOURCES:
 			if not production.catalog.has_resource(id):return
 	if Botanical.enabled(world):
-		for asset in Botanical.PRODUCTS:
-			if not production.catalog.has_resource(str(Botanical.PRODUCTS[asset][0])):return
+		var products:=Botanical.products_for_revision(int(world.flora_revision()))
+		for asset in products:
+			if not production.catalog.has_resource(str(products[asset][0])):return
 	clock=int(ecology.tick)/int(ecology.DAY_TICKS);valid=true
 
 func _whole(x:Variant,lo:int,hi:int)->bool:
@@ -266,7 +267,7 @@ func _branch_definition(plant_id:String,resource:String,locations:Dictionary)->D
 	var loc:Dictionary=locations[plant_id]
 	if resource not in _plant_litter_resources(str(loc.get("asset",""))):return {}
 	if not plant_id.begins_with("PLANT:"+str(world.world_seed)+":"):return {}
-	if Botanical.enabled(world) and Botanical.PRODUCTS.has(str(loc.asset)):
+	if Botanical.enabled(world) and not Botanical.product(str(loc.asset),int(world.flora_revision())).is_empty():
 		return Botanical.definition(world,plant_id,str(loc.asset),resource,float(loc.lat),float(loc.lon))
 	if resource=="bamboo_culm":
 		# A bounded clump of accessible mature culms, never the whole root,

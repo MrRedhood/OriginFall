@@ -1,6 +1,7 @@
 extends SceneTree
 const Presenter=preload("res://game/scripts/animal_animation_presenter.gd")
-const SPECS={"PAN-000024":[418,148],"PAN-000025":[420,149],"PAN-000027":[296,148],"PAN-000050":[327,149]}
+const SPECS={"PAN-000024":[418,148],"PAN-000025":[420,149],"PAN-000027":[296,148],"PAN-000050":[327,149],"PAN-000004":[490,148,"_R2_mobile_v1"],"PAN-000005":[484,148,"_R2_mobile_v1"],"PAN-000006":[490,148,"_R2_mobile_v1"],"PAN-000009":[490,148,"_R2_mobile_v1"],"PAN-000010":[489,148,"_R2_mobile_v1"],"PAN-000011":[490,148,"_R2_mobile_v1"],"PAN-000012":[490,148,"_R2_mobile_v1"],"PAN-000014":[482,148,"_R2_mobile_v1"],"PAN-000015":[490,148,"_R2_mobile_v1"],"PAN-000016":[490,148,"_R2_mobile_v1"],"PAN-000017":[490,148,"_R2_mobile_v1"],"PAN-000018":[486,148,"_R2_mobile_v1"],"PAN-000019":[483,148,"_R2_mobile_v1"],"PAN-000020":[490,148,"_R2_mobile_v1"],"PAN-000021":[490,148,"_R2_mobile_v1"],"PAN-000022":[490,148,"_R2_mobile_v1"],"JUV-PAN-000024":[418,148],"JUV-PAN-000027":[296,148],"JUV-PAN-000050":[327,149]}
+const JUVENILE_ADULT={"PAN-000006":"PAN-000004","PAN-000014":"PAN-000009","PAN-000015":"PAN-000010","PAN-000016":"PAN-000011","PAN-000017":"PAN-000012","JUV-PAN-000024":"PAN-000024","JUV-PAN-000027":"PAN-000027","JUV-PAN-000050":"PAN-000050"}
 var checks:=0
 var failures:=0
 func ck(ok:bool,msg:String)->void:
@@ -17,10 +18,18 @@ func _run()->void:
 	var manager:Node
 	for id:String in SPECS:
 		var snap:={"id":id,"species_id":id,"visual_detail":"far","life_stage":"adult"}
+		if JUVENILE_ADULT.has(id):
+			snap["life_stage"]="juvenile"
+			snap["taxon_model_id"]=JUVENILE_ADULT[id]
+			snap["juvenile_visual_available"]=true
+			snap["juvenile_render_mode"]="verified_juvenile"
+		var target:String=id+("_R2_mobile_v1" if SPECS[id].size()==3 else "_R2")
 		var pos:=Vector3(8,0,2)
 		ck(p.show_entity(snap,pos,.3,"walk"),id+" far "+p.get_last_error())
 		var state:Dictionary=p.get_entity_visual_state(id)
-		ck(state.get("mesh_name")==id+"_R2" and state.get("far_tier")=="R2" and state.get("batched",false) and not state.get("near",true),id+" exact far R2")
+		ck(state.get("mesh_name")==target and state.get("far_tier")=="R2" and state.get("batched",false) and not state.get("near",true),id+" exact far R2")
+		if JUVENILE_ADULT.has(id):
+			ck(state.get("dedicated_juvenile_model",false) and state.get("adult_species_id")==JUVENILE_ADULT[id],id+" exact authored juvenile identity")
 		manager=p.get_node_or_null("V1StaticFauna")
 		if manager==null:
 			ck(false,"Actual static batch missing");continue
