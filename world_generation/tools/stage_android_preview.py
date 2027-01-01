@@ -361,12 +361,60 @@ def developer_card_paths(project, content_tier="legacy"):
         result.append(rel)
     return result
 
+ORIGINAL_AUDIO = {
+    "game/audio/originfall_theme.ogg": ("d73e9a18662afbee4c941670f81e51ecd5e642e00f1ce5f4d17cc5b2f420ce05", 294988),
+    "game/audio/hearth_and_horizon.ogg": ("fd02026126cdce9b071c8e878b9c0e8e995ed0e99313cd22d3c20b12f66a1a3e", 453189),
+    "game/audio/riverwork.ogg": ("1cda58b0f547344e49fbbb9fa2364ddce3194c05e3dabaa0bd490bfe16a9dac4", 518813),
+    "game/audio/fields_at_dusk.ogg": ("8e6b8d587efdf270f6696d21d0e2f991927831b24597fd1af8a3f1dd1d8d21f9", 361352),
+    "game/audio/distant_skylines.ogg": ("e4992c7a268cc5a8ef2192031901f32ca48681139be947577f5196efb66ea701", 351992),
+    "game/audio/ambient_birds.ogg": ("a63ac9820798984a7c2370ec549963a967c4cdd9c5ea907a2c6a9b2f801b614b", 9185),
+    "game/audio/ambient_crowd.ogg": ("c7c5a56e99a1031764bd93a1ad6915f037533660315b3cb2d8cab5df2ab469c4", 38628),
+    "game/audio/ambient_rain.ogg": ("6ec29439fce9ee21b0ffb37840adf0f7c49a0df924b3b706109120e3d6375e49", 77048),
+    "game/audio/ambient_wind.ogg": ("1531cc89a3ec7d99e99ea84e0c77ca70d88a45fd8062f202a0c9d4a5cafb007d", 51096),
+    "game/audio/ambient_work.ogg": ("99f9ef66e959f858b7271671e9e2839818c3f12335b39c7cb05e88060b2785ad", 11783),
+}
+
+def original_audio_paths(project):
+    # Exact original score and synthetic ambient source files only.
+    if not (project / "game/scripts/city_audio_director.gd").is_file():
+        return []
+    result = []
+    for raw,(digest,size) in ORIGINAL_AUDIO.items():
+        rel=Path(raw)
+        path=project / rel
+        if path.is_symlink() or not path.is_file() or path.stat().st_size != size or sha256(path)!=digest:
+            raise ValueError(f"Missing/mismatched original audio source: {raw}")
+        result.append(rel)
+    if sum((project / rel).stat().st_size for rel in result)>3*1024**2:
+        raise ValueError("Original audio exceeds the 3 MiB Android budget")
+    return result
+
 def source_paths(project, content_tier="legacy"):
     paths = [Path("project.godot"), Path("export_presets.cfg")]
+    paths.extend(original_audio_paths(project))
     # V1 card atlases are individually hash-verified and capped to 1024.
     for rel in (CORE_PATH,VARIANTS_PATH,CARDS_PATH,CITIZENS_PATH,FAUNA4_PATH,FAUNA5_PATH,FAUNA6_PATH,FAUNA7_PATH,*OVERLAY_PATHS):
         if (project/rel).is_file():paths.append(rel)
     paths.extend(approved_card_pages(project))
+    # The optional authored loading artwork is the only extra splash bitmap.
+    # It must stay small and may be omitted by historical source stages.
+    loading_art=Path("game/ui/loading_city.webp")
+    if (project/loading_art).is_file():
+        if (project/loading_art).is_symlink() or (project/loading_art).stat().st_size>512*1024:
+            raise ValueError("Loading artwork exceeds its 512 KiB budget")
+        paths.append(loading_art)
+    # BootSplash explicitly accepts PNG, so deliver the cheap 640x360
+    # downsample of the same original loading artwork. No live scene render
+    # or additional minimum display time is needed before engine entry.
+    boot_art=Path("game/ui/loading_city_boot.png")
+    if (project/boot_art).is_file():
+        candidate=project/boot_art
+        if candidate.is_symlink() or candidate.stat().st_size>512*1024:
+            raise ValueError("Boot artwork exceeds its 512 KiB budget")
+        with candidate.open("rb") as f:header=f.read(29)
+        if len(header)!=29 or header[:8]!=b"\x89PNG\r\n\x1a\n" or header[12:16]!=b"IHDR" or struct.unpack(">II",header[16:24])!=(640,360) or header[24:26]!=bytes((8,2)):
+            raise ValueError("Boot artwork must be exactly 640x360 RGB8 PNG")
+        paths.append(boot_art)
     if content_tier == "v1" and (not (project/CORE_PATH).is_file() or not (project/CARDS_PATH).is_file()):
         raise ValueError("V1 export requires checked core roster and build cards")
     if content_tier != "v1" and (project / "game/ui/colony_art.gd").is_file():
@@ -427,7 +475,7 @@ def validate_refs(source, paths, assets, overrides=None):
         text = ((overrides or {}).get(str(rel),source / rel)).read_text(encoding="utf-8")
         # Check static res:// filename literals; dynamically constructed dirs are
         # resolved by manifests above. Runtime file references cannot reach QA dirs.
-        for match in re.findall(r'res://([A-Za-z0-9._/-]+\.(?:gdshader|gd|tscn|tres|json|gz|glb|png|jpg|webp|svg))(?=["\'])', text):
+        for match in re.findall(r'res://([A-Za-z0-9._/-]+\.(?:gdshader|gd|tscn|tres|json|gz|glb|png|jpg|webp|svg|ogg))(?=["\'])', text):
             if match not in allowed:
                 raise ValueError(f"Missing staged static reference {match} in {rel}")
 
@@ -469,7 +517,7 @@ def main():
     icons = manifest_icons(project)
     if args.manifest_only:
         # Initial workflow sparse checkout already includes exact runtime source/data dirs.
-        for pattern in sorted({"/world_generation/tools/optional_content_packs.py"} | {"/" + x["repo_path"] for x in assets+icons} | ({"/"+x["geometry_repo_path"] for x in assets if x.get("geometry_repo_path")} if not args.geometry_root else set()) | ({"/"+p for p in geometry_evidence_paths(project)} if args.content_tier=="v1" else set())):
+        for pattern in sorted({"/world_generation/tools/optional_content_packs.py"} | ({"/world_generation/"+rel for rel in ORIGINAL_AUDIO} if (project/"game/scripts/city_audio_director.gd").is_file() else set()) | {"/" + x["repo_path"] for x in assets+icons} | ({"/"+x["geometry_repo_path"] for x in assets if x.get("geometry_repo_path")} if not args.geometry_root else set()) | ({"/"+p for p in geometry_evidence_paths(project)} if args.content_tier=="v1" else set())):
             print(pattern)
         return
     if not args.output:
@@ -602,6 +650,7 @@ def main():
         verified_blobs=verify_git_snapshot(root,args.source_commit,files)
     report = {"schema": 1, "content_tier":args.content_tier, "source_commit":args.source_commit, "source_git_verification":"verified_exact_commit" if verified_blobs else "external_verification_required" if args.source_commit else "local_uncommitted_stage", "verified_git_blob_count":len(verified_blobs), "asset_packs": [], "icon_atlases": [], "runtime_sources": [], "raw_glb_bytes": src_total, "runtime_data_bytes": data_size,"icon_bytes":icon_total}
     report["legacy_operational_extra_bytes"]=legacy_operational_extra
+    report["runtime_audio_bytes"]=sum((project/rel).stat().st_size for rel in original_audio_paths(project))
     if args.content_tier == "v1":
         report["source_raw_glb_bytes"]=src_total
         report["geometry_raw_glb_bytes"]=geometry_total
@@ -709,7 +758,12 @@ def main():
         settings=settings.replace("[rendering]\n","[rendering]\ntextures/vram_compression/import_etc2_astc=true\n",1)
     else:
         settings=re.sub(r"^textures/vram_compression/import_etc2_astc=.*$","textures/vram_compression/import_etc2_astc=true",settings,flags=re.MULTILINE)
-    if not any('run/main_scene="'+path+'"' in settings for path in ["res://planet_preview.tscn","res://game/ui/world_menu_controller.tscn"]) or 'renderer/rendering_method.mobile="gl_compatibility"' not in settings:
+    if (dest/"game/ui/loading_city_boot.png").is_file():
+        # Stage-specific static splash: the source project can still be
+        # opened by historical sparse tooling without the optional bitmap.
+        settings=re.sub(r"(?m)^boot_splash/(show_image|image|stretch_mode|minimum_display_time)=.*\n","",settings)
+        settings=settings.replace("[application]\n",'[application]\nboot_splash/show_image=true\nboot_splash/image="res://game/ui/loading_city_boot.png"\nboot_splash/stretch_mode=4\nboot_splash/minimum_display_time=0\n',1)
+    if not any('run/main_scene="'+path+'"' in settings for path in ["res://planet_preview.tscn","res://game/ui/world_menu_controller.tscn","res://game/ui/startup_bootstrap.tscn"]) or 'renderer/rendering_method.mobile="gl_compatibility"' not in settings:
         raise ValueError("Export scene or Compatibility renderer contract changed")
     config.write_text(settings, encoding="utf-8")
     report["export_project_sha256"] = sha256(config)

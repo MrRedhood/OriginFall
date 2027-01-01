@@ -309,6 +309,7 @@ static func picture(id:String)->Texture2D:
 	return t
 
 static func category(d:Dictionary)->String:
+	if preload("res://game/scripts/city_orchard_module_aliases.gd").matches(d):return "Food"
 	if preload("res://game/scripts/city_forage_worksite_aliases.gd").matches(d):return "Food"
 	if LivestockPlots.PenAliases.matches(d):return "Food"
 	if StorageBuildings.LiquidReservoir.has(str(d.get("id",""))):return "Water"

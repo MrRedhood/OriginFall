@@ -292,6 +292,7 @@ func check_camp_placement()->void:
 	controller.menu.show_play()
 	controller.menu.seed_editor.text=str(World.SEED)
 	controller.menu._start_new()
+	await controller.await_world_instance()
 	var scene=controller.world
 	if scene==null:
 		check(false,"Start New opens a fresh world")

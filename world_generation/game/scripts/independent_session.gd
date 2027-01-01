@@ -353,6 +353,7 @@ func _initialize_surface_worksites(day:int)->bool:
 	surface_worksites=SurfaceWorksites.new()
 	if not surface_worksites.configure(world,production,construction,loose,day):surface_worksites=null;return false
 	construction.set_surface_worksites(surface_worksites)
+	if survival!=null:survival.bind_occupational_surface(surface_worksites)
 	return true
 
 func set_site_read_guard(guard:Callable)->void:
@@ -789,7 +790,7 @@ func command_local_water(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)
 		return {"ok":false,"reason":"Invalid local water command"}
 	return collect_rainwater(raw.instance_id,actor_lat,actor_lon,day,WaterService.MAX_TRANSFER)
 
-const EXACT_SOURCE_TASKS:=["spring_water","halite"]+Loose.MineralOutcrop.RESOURCES
+const EXACT_SOURCE_TASKS:=["spring_water","halite"]+Loose.MineralOutcrop.ALL_RESOURCES+Loose.CoastalDebris.RESOURCES
 const EXACT_SOURCE_CAMP_REACH_M:=160.0
 const SEARCH_TASKS:=["wood","stone","seeds","crops","herbs","animals"]+EXACT_SOURCE_TASKS
 # Transient presentation feed. No stock, worker or save ownership.
@@ -1061,7 +1062,7 @@ func queue_area(task:String,lat:float,lon:float,w:int,h:int,day:int)->Dictionary
 	var parts:=cell.split(":")
 	var order:={"x":int(parts[2]),"z":int(parts[3]),"w":w,"h":h,"day":day,"task":task}
 	if not _valid_area(order,day):return {"ok":false,"reason":"Choose an area inside the world"}
-	if task in Loose.MineralOutcrop.RESOURCES and not catalog.era_allows(current_era(),str(catalog.resource(task).get("era",""))):return {"ok":false,"reason":"Reach the resource era before collecting this mineral"}
+	if task in Loose.MineralOutcrop.ALL_RESOURCES and not catalog.era_allows(current_era(),str(catalog.resource(task).get("era",""))):return {"ok":false,"reason":"Reach the resource era before collecting this mineral"}
 	if not _exact_source_area_local(order,camp):return {"ok":false,"reason":"Exact source searches must stay within 160 m of the settlement marker"}
 	for row in existing:
 		if _area_overlap(row,order):return {"ok":false,"reason":"Search area overlaps a pending order; choose distinct terrain"}
@@ -1109,6 +1110,8 @@ func _exact_source_walk_ok(task:String,point:Array,day:int)->bool:
 			if not Loose.SpringSeep.point_accessible(world,lat,lon,day):return false
 		elif task=="halite":
 			if not Loose.HaliteCoast.accessible(world,lat,lon,day):return false
+		elif task in Loose.CoastalDebris.RESOURCES:
+			if not Loose.CoastalDebris.accessible(world,lat,lon,day):return false
 		elif not Loose.MineralOutcrop.accessible(world,lat,lon,day):return false
 	return true
 
@@ -1471,7 +1474,7 @@ func haul_view(actor_lat:float,actor_lon:float,day:int)->Dictionary:
 	if Haul.Regional.enabled(world):
 		return {"ok":true,"haul":haul.view(day),"endpoints":haul.endpoint_views(actor_lat,actor_lon,day)}
 	var rows:Array=[]
-	for b in construction.building_view_nearest(actor_lat,actor_lon,320.0,48,HaulCatalog.IDS+Haul.Cache.LOCAL_HAUL_ADDITIONS):
+	for b in construction.haul_building_view_nearest(actor_lat,actor_lon,320.0,48,true):
 		if not Haul.Cache.haul_endpoint_supported(str(b.definition_id)) or b.status not in ["complete","repairing"] or haul._site(str(b.id),false).is_empty():continue
 		var row:Dictionary=construction.local_cache_view(str(b.id),actor_lat,actor_lon,day)
 		if not row.is_empty():rows.append(row)
@@ -1586,8 +1589,9 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 		if raw.action=="farm_sow":
 			if not raw.get("crop_id") is String:return {"ok":false,"reason":"Select a crop"}
 			if raw.has("manure") and (not raw.manure is String or raw.manure.is_empty()):return {"ok":false,"reason":"Select a manure type"}
-			if raw.has("soil_survey") and (typeof(raw.soil_survey)!=TYPE_BOOL or not raw.soil_survey or raw.size()!=5+int(raw.has("manure"))):return {"ok":false,"reason":"Select surveyed soil sowing explicitly"}
-			return farms.sow(raw.instance_id,raw.crop_id,expected_day,current_techs(),current_era(),raw.get("manure",""),raw.get("soil_survey",false))
+			if raw.has("seed_stock") and (not raw.seed_stock is String or raw.seed_stock.is_empty() or raw.seed_stock!=CropFarms.selected_seed_id(str(raw.crop_id))):return {"ok":false,"reason":"Choose matching selected planting stock"}
+			if raw.has("soil_survey") and (typeof(raw.soil_survey)!=TYPE_BOOL or not raw.soil_survey or raw.size()!=5+int(raw.has("manure"))+int(raw.has("seed_stock"))):return {"ok":false,"reason":"Select surveyed soil sowing explicitly"}
+			return farms.sow(raw.instance_id,raw.crop_id,expected_day,current_techs(),current_era(),raw.get("manure",""),raw.get("soil_survey",false),raw.get("seed_stock",""))
 		return farms.harvest(raw.instance_id,expected_day)
 	if raw.get("action")=="research_unlock":
 		if research==null or camp==null or not raw.get("research_id") is String:return {"ok":false,"reason":"Research unavailable"}
@@ -2430,6 +2434,8 @@ func _restore_validated(data:Dictionary)->Dictionary:
 			surface_day=int(surface_data.last_day)
 		if not next_surface.configure(world,next_stock,next_construction,next_loose,surface_day) or not next_surface.restore(surface_data,surface_day,int(lserial)):return {}
 		next_construction.set_surface_worksites(next_surface)
+		next_survival.bind_occupational_surface(next_surface)
+		if not next_survival.validate_occupational_history(next_surface) or (next_civic!=null and not next_civic.validate_trauma_history(next_surface,next_survival)):return {}
 	elif data.has("surface_worksites"):return {}
 	var next_starter_distribution=null
 	if next_survival!=null:
@@ -2567,7 +2573,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 				if ManualWorkshops.has(str(record.definition_id)) or PaidMetallurgy.has(str(record.definition_id)):manual_shell_seen=true
 				if StorageBuildings.aux_guarded(str(record.definition_id)):
 					var gate:=StorageBuildings.aux_gate(str(record.definition_id))
-					if next_construction.research_family(str(record.definition_id))!=gate or not next_research.purchased.has(gate) or int(next_research.purchased[gate])>int(record.created_day) or "research."+gate not in record.accepted_techs:unproven_supply_shops[record.id]=true
+					if next_construction.research_family(str(record.definition_id))!=gate or not next_research.purchased.has(gate) or int(next_research.purchased[gate])>int(record.created_day) or "research."+gate not in record.accepted_techs or not StorageBuildings.CoastalDepot.site_admitted(world,record):unproven_supply_shops[record.id]=true
 				if AdobePlans.is_plan(str(record.get("material_plan",""))):
 					if not next_research.purchased.has("family_1_industry") or int(next_research.purchased["family_1_industry"])>int(record.created_day) or "masonry.adobe" not in record.accepted_techs:return {}
 				for tech in record.accepted_techs:
@@ -2672,6 +2678,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 			var spec:Dictionary=CropFarms.CROPS.get(str(cycle.get("crop","")),{})
 			var gate:String=str(spec.get("required_research",""))
 			if not gate.is_empty() and (next_research==null or not next_research.purchased.has(gate) or int(next_research.purchased[gate])>int(cycle.ordered_day)):return {}
+	if next_cultivation.orchards!=null and not next_cultivation.orchards.validate_module_research(next_research.purchased if next_research!=null else {}):return {}
 	if next_cultivation.orchards!=null and not next_cultivation.orchards.rows.is_empty():
 		if next_research==null or not next_research.purchased.has("agriculture_basic"):return {}
 		for orchard_row in next_cultivation.orchards.rows.values():

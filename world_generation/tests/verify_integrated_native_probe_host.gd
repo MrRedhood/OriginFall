@@ -16,6 +16,7 @@ func run()->void:
 	var b:Button=controller.menu.find_child("NativeSettlementButton",true,false)
 	if b==null or b.disabled:quit(1);return
 	b.pressed.emit()
+	await controller.await_world_instance()
 	await settle()
 	var world:Node=controller.world
 	if world==null:quit(1);return

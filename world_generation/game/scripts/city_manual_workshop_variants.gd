@@ -4,6 +4,8 @@ extends RefCounted
 ## The existing strategy proxy/gallery displays the original reserved site.
 ## The shared production owner remains responsible for escrow, worker
 ## assignment, work time, receipts and outputs.
+const WoodVariants=preload("res://game/scripts/city_manual_wood_variants.gd")
+const AdvancedMasonry=preload("res://game/scripts/city_manual_advanced_masonry_variants.gd")
 const MasonryMetal=preload("res://game/scripts/city_manual_masonry_metal_variants.gd")
 const FoodProcessing=preload("res://game/scripts/city_manual_food_processing_variants.gd")
 const TextileRecovery=preload("res://game/scripts/city_textile_recovery.gd")
@@ -55,10 +57,10 @@ const SPECS:={
 	"vinegar_stock_rice":{"id":"vinegar_stock_rice","workstation":"BLD-000077","era":"Neolithic","tech":"food.ferment","inputs":{"rice":10.0,"spring_water":2.0},"outputs":{"rice_vinegar":8.0},"loss_units":4.0,"min_hours":48.0,"labor_hours":4.0,"max_workers":2.0},
 	"vinegar_stock_wild_apple":{"id":"vinegar_stock_wild_apple","workstation":"BLD-000077","era":"Neolithic","tech":"food.ferment","inputs":{"spring_water":2.0,"wild_apple":10.0},"outputs":{"apple_cider_vinegar":8.0},"loss_units":4.0,"min_hours":48.0,"labor_hours":4.0,"max_workers":2.0}
 }
-static func _row(id:String)->Array:return ROWS.get(id,IndustrialVariants.ROWS.get(id,FoodVariants.ROWS.get(id,Metallurgy.ALIASES.get(id,FoodProcessing.ROWS.get(id,TextileRecovery.ROWS.get(id,TextileVariants.ROWS.get(id,FeedVariants.ROWS.get(id,MasonryMetal.ROWS.get(id,[])))))))))
-static func _spec(id:String)->Dictionary:return SPECS.get(id,IndustrialVariants.SPECS.get(id,FoodVariants.SPECS.get(id,Metallurgy.SPECS.get(id,FoodProcessing.SPECS.get(id,TextileRecovery.SPECS.get(id,TextileVariants.SPECS.get(id,FeedVariants.SPECS.get(id,MasonryMetal.SPECS.get(id,{})))))))))
-static func has(id:String)->bool:return ROWS.has(id) or IndustrialVariants.ROWS.has(id) or FoodVariants.ROWS.has(id) or Metallurgy.ALIASES.has(id) or FoodProcessing.ROWS.has(id) or TextileRecovery.ROWS.has(id) or TextileVariants.ROWS.has(id) or FeedVariants.ROWS.has(id) or MasonryMetal.ROWS.has(id)
-static func ids()->Array:return ROWS.keys()+IndustrialVariants.ROWS.keys()+FoodVariants.ROWS.keys()+Metallurgy.ALIASES.keys()+FoodProcessing.ROWS.keys()+TextileRecovery.ROWS.keys()+TextileVariants.ROWS.keys()+FeedVariants.ROWS.keys()+MasonryMetal.ROWS.keys()
+static func _row(id:String)->Array:return ROWS.get(id,IndustrialVariants.ROWS.get(id,FoodVariants.ROWS.get(id,Metallurgy.ALIASES.get(id,FoodProcessing.ROWS.get(id,TextileRecovery.ROWS.get(id,TextileVariants.ROWS.get(id,FeedVariants.ROWS.get(id,MasonryMetal.ROWS.get(id,WoodVariants.ROWS.get(id,AdvancedMasonry.ROWS.get(id,[])))))))))))
+static func _spec(id:String)->Dictionary:return SPECS.get(id,IndustrialVariants.SPECS.get(id,FoodVariants.SPECS.get(id,Metallurgy.SPECS.get(id,FoodProcessing.SPECS.get(id,TextileRecovery.SPECS.get(id,TextileVariants.SPECS.get(id,FeedVariants.SPECS.get(id,MasonryMetal.SPECS.get(id,WoodVariants.SPECS.get(id,AdvancedMasonry.SPECS.get(id,{})))))))))))
+static func has(id:String)->bool:return ROWS.has(id) or IndustrialVariants.ROWS.has(id) or FoodVariants.ROWS.has(id) or Metallurgy.ALIASES.has(id) or FoodProcessing.ROWS.has(id) or TextileRecovery.ROWS.has(id) or TextileVariants.ROWS.has(id) or FeedVariants.ROWS.has(id) or MasonryMetal.ROWS.has(id) or WoodVariants.ROWS.has(id) or AdvancedMasonry.ROWS.has(id)
+static func ids()->Array:return ROWS.keys()+IndustrialVariants.ROWS.keys()+FoodVariants.ROWS.keys()+Metallurgy.ALIASES.keys()+FoodProcessing.ROWS.keys()+TextileRecovery.ROWS.keys()+TextileVariants.ROWS.keys()+FeedVariants.ROWS.keys()+MasonryMetal.ROWS.keys()+WoodVariants.ROWS.keys()+AdvancedMasonry.ROWS.keys()
 static func matches(d:Dictionary)->bool:
 	var id:=str(d.get("id",""))
 	if not has(id):return false
@@ -67,11 +69,18 @@ static func matches(d:Dictionary)->bool:
 static func gate(id:String)->String:return str(_row(id)[5]) if has(id) else ""
 static func station(id:String)->String:return str(_row(id)[6]) if has(id) else ""
 static func profession(id:String)->String:return str(_row(id)[7]) if has(id) else ""
-static func recipe_ids(id:String)->Array:return _row(id)[8].duplicate() if has(id) else []
-static func notes(id:String)->String:return str(_row(id)[9]) if has(id) else ""
+static func recipe_ids(id:String)->Array:
+	if not has(id):return []
+	return _row(id)[8].duplicate()+WoodVariants.EXTRA_RECIPES.get(id,[])+AdvancedMasonry.EXTRA_RECIPES.get(id,[])
+static func notes(id:String)->String:
+	if not has(id):return ""
+	var result:=str(_row(id)[9])
+	if WoodVariants.EXTRA_RECIPES.has(id):result+=" Also performs the matching thin-stock cutting method for panel pressing."
+	if AdvancedMasonry.EXTRA_RECIPES.has(id):result+=" Also accepts the matching paid prepared-clay batch using less fuel."
+	return result
 static func accepts(id:String,recipe:Dictionary)->bool:
 	var rid:=str(recipe.get("id",""))
-	if not has(id) or rid not in _row(id)[8] or _spec(rid).is_empty():return false
+	if not has(id) or rid not in recipe_ids(id) or _spec(rid).is_empty():return false
 	var expected:Dictionary=_spec(rid)
 	for key in expected:
 		if recipe.get(key)!=expected[key]:return false

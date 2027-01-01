@@ -78,7 +78,7 @@ func run()->void:
 	if not ck(s.construction.is_operational(yard.id) and s.construction.is_operational(other.id) and actual_paid(s,yard) and actual_paid(s,other) and not s.money.active() and s.money.public_balance==0 and s.money.treasury==0,"Both exact construction bills consumed; money still zero and inactive"):quit(1);return
 	var original:=checkpoint(w,s,e,camp)
 	var view:Dictionary=s.material_trade_view(yard.id,yard.lat,yard.lon,day)
-	ck(not view.ok and view.barter_mode and view.barter_ok and view.barter_serial==1 and view.rows.size()==17 and row(view,"cobble").merchant==40,"Actual pre-currency barter visible, no ordinary paid trade")
+	ck(not view.ok and view.barter_mode and view.barter_ok and view.barter_serial==1 and view.rows.size()==17 and view.rows.all(func(r):return Trade.INITIAL.has(r.id) and not r.get("sale_only",false)) and row(view,"cobble").merchant==40,"Actual pre-currency barter visible, no ordinary paid trade")
 	var remote:Array=w.geodesic(yard.lat,yard.lon,240,0)
 	ck(not s.material_barter_quote(yard.id,"oak_log",2,"cobble",remote[0],remote[1],day).ok and not s.material_barter_quote(starter.id,"oak_log",2,"cobble",starter.lat,starter.lon,day).ok,"Remote or wrong site refused")
 	for args in [["oak_log",1,"cobble"],["oak_log",25,"cobble"],["oak_log",2,"oak_log"],["oak_log",2,"cast_bronze"],["oak_log",2,"wild_apple"],["oak_log",1.5,"cobble"]]:

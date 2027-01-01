@@ -2,6 +2,7 @@ extends RefCounted
 ## Exact abstract finite paid metal-stock contracts. Original blocked
 ## formulas remain blocked. Only the explicitly named fuel/accounted game
 ## batch is accepted; no engineering or general utilities are simulated.
+const CivilianMaterials=preload("res://game/scripts/city_paid_civilian_materials.gd")
 const BLOCKER:="Process energy and workshop utilities are not yet simulated"
 const ALIASES:={
 	"BLD-000201":["Copper Smelting Furnace","Iron Age",10,8,"hall","family_4_industry","BLD-000211","Copper stock craftsman",["domestic_native_copper_refined_stock"],"Paid manual native-copper stock batch with finite owned native copper, charcoal and fireclay. Existing Iron Age shell construction gate remains; earlier copper method still researched. No powered or industrial yield claims."],
@@ -21,19 +22,22 @@ const SPECS:={
 	"domestic_paid_bronze_ingot":{"id":"domestic_paid_bronze_ingot","inputs":{"copper_ingot":4.0,"tin_ingot":1.0,"charcoal":2.0,"fireclay":1.0},"outputs":{"bronze_ingot":4.0},"loss_units":4.0,"era":"Bronze Age","tech":"metal.paid_bronze_casting","workstation":"BLD-000223","min_hours":18.0,"labor_hours":11.0,"max_workers":2.0},
 	"domestic_paid_cast_bronze":{"id":"domestic_paid_cast_bronze","inputs":{"bronze_ingot":4.0,"charcoal":1.0,"fireclay":1.0},"outputs":{"cast_bronze":3.0},"loss_units":3.0,"era":"Bronze Age","tech":"metal.paid_bronze_casting","workstation":"BLD-000223","min_hours":14.0,"labor_hours":8.0,"max_workers":2.0},
 }
-static func has(id:String)->bool:return BASE.has(id)
-static func gate(id:String)->String:return str(BASE[id].gate) if has(id) else ""
-static func recipe_ids(id:String)->Array:return BASE[id].recipes.duplicate() if has(id) else []
-static func profession(id:String)->String:return "Copper foundry craftsman" if id=="BLD-000221" else "Bronze foundry craftsman" if id=="BLD-000223" else ""
+static func has(id:String)->bool:return BASE.has(id) or CivilianMaterials.has(id)
+static func gate(id:String)->String:return CivilianMaterials.gate(id) if CivilianMaterials.has(id) else str(BASE[id].gate) if has(id) else ""
+static func recipe_ids(id:String)->Array:return CivilianMaterials.recipe_ids(id) if CivilianMaterials.has(id) else BASE[id].recipes.duplicate() if has(id) else []
+static func profession(id:String)->String:return CivilianMaterials.profession(id) if CivilianMaterials.has(id) else "Copper foundry craftsman" if id=="BLD-000221" else "Bronze foundry craftsman" if id=="BLD-000223" else ""
 static func notes(id:String)->String:
+ if CivilianMaterials.has(id):return CivilianMaterials.notes(id)
  return "Paid manual copper casting from owned refined copper, charcoal and fireclay; original complete Copper Age foundry and exact paid research required. No electricity, general workshop utilities or unaccounted legacy method." if id=="BLD-000221" else "Paid manual bronze alloy stock and cast stock from exact owned metals, charcoal and fireclay; complete Bronze Age foundry and exact paid research required. No electricity, general workshop utilities or unaccounted legacy method." if id=="BLD-000223" else ""
 static func matches(d:Dictionary)->bool:
  var id:=str(d.get("id",""))
+ if CivilianMaterials.has(id):return CivilianMaterials.matches(d)
  if not has(id):return false
  var row:Dictionary=BASE[id]
  return d.get("name")==row.name and d.get("role")=="processing" and d.get("era")==row.era and d.get("site_width_m")==row.width_m and d.get("site_depth_m")==row.depth_m and d.get("site_rule")=="dry" and d.get("pack_file")=="Casting_Foundries_023.glb" and d.get("operation_blockers",[])==[BLOCKER] and d.get("stages")==row.stages
 static func spec_matches(recipe:Dictionary)->bool:
  var rid:=str(recipe.get("id",""))
+ if CivilianMaterials.SPECS.has(rid):return CivilianMaterials.spec_matches(recipe)
  if not SPECS.has(rid):return false
  for key in SPECS[rid]:
   if recipe.get(key)!=SPECS[rid][key]:return false

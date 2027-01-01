@@ -5,6 +5,7 @@ extends RefCounted
 ## ordinary farm plots. No instant harvest, greenhouse, nursery, or free seed.
 const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
 const ROWS:={
+	"PBL-000210":["Jute waterlogged field module","Neolithic",13,11,"yard","family_1_water","general",["jute_seed"]],
 	"PBL-000116":["Maize row-crop field module","Neolithic",13,11,"yard","family_1_food","general",["maize"]],
 	"PBL-000117":["Millet and sorghum dryland field module","Neolithic",13,11,"yard","family_1_industry","general",["millet","pearl_millet_grain","finger_millet_grain","sorghum"]],
 	"PBL-000118":["Pulse and legume rotation field","Neolithic",13,11,"yard","family_1_industry","general",["chickpea_seed","lentil_seed","soybean_seed","pea","fava_bean","kidney_bean","black_bean","mung_bean","cowpea","pigeon_pea","urad_bean_seed","adzuki_bean_seed"]],
@@ -30,7 +31,7 @@ static func gate(id:String)->String:return str(ROWS[id][5]) if has(id) else ""
 static func kind(id:String)->String:return str(ROWS[id][6]) if has(id) else ""
 static func crops(id:String)->Array:return ROWS[id][7].duplicate() if has(id) else []
 static func farm_gate(id:String)->String:
-	if id=="PBL-000211":return "agriculture_specialized"
+	if id in ["PBL-000210","PBL-000211"]:return "agriculture_specialized"
 	match kind(id):
 		"general":return "agriculture_basic"
 		"paddy":return "agriculture_irrigated"
@@ -53,8 +54,9 @@ static func render_plot(id:String)->String:
 		"paddy":return "PBL-000114"
 		"specialized":return "PBL-000119"
 	return ""
+static func requires_freshwater(id:String)->bool:return id=="PBL-000210"
 static func notes(id:String)->String:
 	if not has(id):return ""
 	var allowed:=PackedStringArray()
 	for crop in crops(id):allowed.append(str(crop).replace("_"," ").capitalize())
-	return "Fixed historic crop site with procedural terrain and live growth preview. Original authored visual remains archived. Only listed crops: "+", ".join(allowed)+". Requires purchased agriculture knowledge, finite seeds, suitable soil, weather and seasons, and named farmer work before harvest. No nursery or protected greenhouse climate; no guaranteed yield. For variable-size fields choose the original drag-to-size farm plans."
+	return ("Wetland-margin jute only: requires nearby fresh water, moist soil and specialist fibre methods; no automatic irrigation or flooded-land construction. " if requires_freshwater(id) else "")+"Fixed historic crop site with procedural terrain and live growth preview. Original authored visual remains archived. Only listed crops: "+", ".join(allowed)+". Requires purchased agriculture knowledge, finite seeds, suitable soil, weather and seasons, and named farmer work before harvest. No nursery or protected greenhouse climate; no guaranteed yield. For variable-size fields choose the original drag-to-size farm plans."

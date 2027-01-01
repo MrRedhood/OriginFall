@@ -69,6 +69,7 @@ func _run()->void:
 	for seed in [20261227,1234567]:
 		var label:="ref" if seed==20261227 else "random"
 		timings[label+"_start_block_us"]=_launch_new(menu,seed)
+		await menu.await_world_instance()
 		_assert_unmaterialized(menu,label)
 		ck(await _wait_world(menu,seed,label+"_ready_ms"),label+" actual chunks/life/workshop ready")
 		if menu.world==null or menu.world.worker!=null or menu.world.workshop==null:quit(1);return
@@ -101,6 +102,7 @@ func _run()->void:
 			ck(not Coordinates.to_meters(saved.data.view.virtual_position).is_empty() and saved.data.view.virtual_region_state.seed==str(seed),label+" actual canonical world tuple and sparse regional checkpoint")
 		await _return_home(menu)
 		_load_saved(menu,seed)
+		await menu.await_world_instance()
 		_assert_unmaterialized(menu,label+"_reload")
 		ck(await _wait_world(menu,seed,label+"_reload_ready_ms"),label+" reload real chosen seed")
 		if menu.world==null or menu.world.workshop==null:quit(1);return

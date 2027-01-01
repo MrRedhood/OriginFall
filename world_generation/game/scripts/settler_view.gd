@@ -3,6 +3,7 @@ extends Node3D
 ## owner put crews at a job. Actor positions grant no stock or labor.
 const Resolver=preload("res://game/scripts/citizen_appearance_resolver.gd")
 const Presenter=preload("res://game/scripts/citizen_visual_presenter.gd")
+const StatusIcons=preload("res://game/scripts/citizen_status_icons.gd")
 const LIMIT_M:=160.0
 const V1_CLOSE_ZOOM:=55.0
 const V1_CLOSE_LIMIT:=4
@@ -14,10 +15,12 @@ const V1_SECTOR_M:=128.0
 const V1_INSTANCE_CAP:=64
 # Only actual nearby individual models receive status labels. Far crowd
 # buckets never spawn markers; the pool cannot grow with population.
-const THERMAL_MARKER_LIMIT:=16
+const THERMAL_MARKER_LIMIT:=8
 const THERMAL_MARKER_ZOOM:=130.0
 const THERMAL_MARKER_DISTANCE:=110.0
-const THERMAL_MARKER_PIXEL_SIZE:=.0035
+const THERMAL_MARKER_PIXEL_SIZE:=.0011
+const THERMAL_MARKER_SCREEN_GAP:=24.0
+const THERMAL_MARKER_SCREEN_SIZE:=15.0
 var resolver:=Resolver.new()
 var presenter:=Presenter.new()
 var actors:Dictionary={}
@@ -54,7 +57,8 @@ var _v1_crowd_count:=0
 var _v1_crowd_triangles:=0
 var _v1_far_label:Label3D
 var _thermal_markers:Dictionary={}
-var _thermal_pool:Array[Label3D]=[]
+var _thermal_pool:Array[Sprite3D]=[]
+var _status_icons:=StatusIcons.new()
 
 ## Only the V1 virtual world entry calls this. Legacy scenes retain their
 ## original 138-model registry and original independent R1 presentation.
@@ -551,86 +555,111 @@ func _advance_search_walks(delta:float)->void:
 			_travel_clip(i,true)
 	_sample_cursor=(_sample_cursor+SEARCH_SAMPLES_PER_FRAME)%keys.size()
 
-# Pooled labels are attached to the actual animated actor, so travel and
-# camera movement do not require per-frame position or roster scans.
+# Pooled texture pictograms follow the actual mesh bounds. The bounded
+# refresh projects candidates into screen space; no per-frame text layout.
 func _release_thermal_marker(index:int)->void:
-	var label:Label3D=_thermal_markers.get(index)
+	var marker:Sprite3D=_thermal_markers.get(index)
 	_thermal_markers.erase(index)
-	if is_instance_valid(label):
-		label.hide()
-		if label.get_parent()!=self:label.reparent(self,false)
-		label.remove_meta("resident_id")
+	if is_instance_valid(marker):
+		marker.hide()
+		if marker.get_parent()!=self:marker.reparent(self,false)
+		marker.remove_meta("resident_id")
+		marker.remove_meta("status")
 
-func _thermal_label_from_pool()->Label3D:
-	for label in _thermal_pool:
-		if is_instance_valid(label) and label.get_parent()==self and not label.visible:return label
+func _thermal_icon_from_pool()->Sprite3D:
+	for marker in _thermal_pool:
+		if is_instance_valid(marker) and marker.get_parent()==self and not marker.visible:return marker
 	if _thermal_pool.size()>=THERMAL_MARKER_LIMIT:return null
-	var label:=Label3D.new()
-	label.name="CitizenThermalStatus"
-	label.billboard=BaseMaterial3D.BILLBOARD_ENABLED
-	label.fixed_size=true
-	label.pixel_size=THERMAL_MARKER_PIXEL_SIZE
-	label.font_size=32
-	label.outline_size=10
-	label.outline_modulate=Color("#18252b")
-	label.no_depth_test=false
-	label.double_sided=true
-	label.hide()
-	add_child(label);_thermal_pool.append(label)
-	return label
+	var marker:=Sprite3D.new()
+	marker.name="CitizenNeedIcon"
+	marker.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+	marker.fixed_size=true
+	marker.pixel_size=THERMAL_MARKER_PIXEL_SIZE
+	marker.no_depth_test=false
+	marker.double_sided=true
+	marker.shaded=false
+	marker.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	marker.alpha_cut=SpriteBase3D.ALPHA_CUT_DISCARD
+	marker.hide()
+	add_child(marker);_thermal_pool.append(marker)
+	return marker
 
 func thermal_indicator_count()->int:return _thermal_markers.size()
 
-func _sync_thermal_indicators(people:Array,focus:Vector3,zoom:float)->void:
-	var selected:Array=[]
+func _status_head(actor:Node3D,index:int)->Variant:
+	# Cache actor-local mesh head once until this actor is retired. This
+	# accounts for children and authored mesh bounds rather than adult guesses.
+	if actor.has_meta("need_icon_head"):return actor.get_meta("need_icon_head")
+	var mesh:=actor.find_child(str(_recipes[index].lod.visible_mesh),true,false) as MeshInstance3D
+	if mesh==null or mesh.mesh==null or not mesh.is_visible_in_tree():return null
+	var bounds:AABB=(actor.global_transform.affine_inverse()*mesh.global_transform)*mesh.mesh.get_aabb()
+	var head:=Vector3(bounds.get_center().x,maxf(.2,bounds.end.y)+.22,bounds.get_center().z)
+	actor.set_meta("need_icon_head",head)
+	return head
+
+func _sync_thermal_indicators(people:Array,focus:Vector3,zoom:float,selected_id:String="")->void:
+	var candidates:Array=[]
+	var viewport:=get_viewport()
+	var camera:Camera3D=viewport.get_camera_3d() if viewport!=null else null
+	var screen:Rect2=viewport.get_visible_rect() if viewport!=null else Rect2()
 	if zoom<=THERMAL_MARKER_ZOOM:
-		# The existing roster is already capped at 64. Visit only actual
-		# individual actors; no authoritative population scan here.
 		for index in actors:
 			if index>=people.size() or index>=_recipes.size():continue
 			var row:Dictionary=people[index]
 			var feels:=str(row.get("thermal_feels","comfortable"))
-			# A citizen receives one actionable status, not stacked labels.
-			# The authority selects urgent needs using the journal thresholds.
 			var need:=str(row.get("need_alert",""))
-			var priority:int={"thirst":3,"hunger":2,"illness":1}.get(need,0)
+			var priority:int={"thirst":4,"hunger":3,"illness":2,"injury":2}.get(need,0)
 			var status:=need if priority>0 else feels
 			if priority==0 and feels not in ["cold","hot","mixed"]:continue
 			var actor:Node3D=actors[index]
 			if not is_instance_valid(actor) or actor.is_queued_for_deletion() or not actor.is_visible_in_tree():continue
-			var tier:=str(_recipes[index].get("tier",""))
-			if tier not in ["R0","R1"]:continue
+			if str(_recipes[index].get("tier","")) not in ["R0","R1"]:continue
 			var dist:=actor.position.distance_squared_to(focus)
 			if dist>THERMAL_MARKER_DISTANCE*THERMAL_MARKER_DISTANCE:continue
-			selected.append({"index":index,"distance":dist,"status":status,"priority":priority,"id":str(row.entity_id)})
-	selected.sort_custom(func(a,b):return a.priority>b.priority if a.priority!=b.priority else a.distance<b.distance if a.distance!=b.distance else a.id<b.id)
-	selected=selected.slice(0,THERMAL_MARKER_LIMIT)
+			var head:Variant=_status_head(actor,index)
+			if not head is Vector3:continue
+			var pixel:=Vector2.ZERO
+			if camera!=null:
+				var global_head:Vector3=actor.to_global(head)
+				if camera.is_position_behind(global_head):continue
+				pixel=camera.unproject_position(global_head)
+				if not screen.grow(-THERMAL_MARKER_SCREEN_SIZE*.5).has_point(pixel):continue
+			candidates.append({"index":index,"distance":dist,"status":status,"priority":priority,"id":str(row.entity_id),"selected":str(row.entity_id)==selected_id,"head":head,"screen":pixel})
+	candidates.sort_custom(func(a,b):return a.priority>b.priority if a.priority!=b.priority else a.selected if a.selected!=b.selected else a.distance<b.distance if a.distance!=b.distance else a.id<b.id)
+	var selected:Array=[]
+	for row in candidates:
+		if selected.size()>=THERMAL_MARKER_LIMIT:break
+		if camera!=null and selected.any(func(other):return other.screen.distance_squared_to(row.screen)<THERMAL_MARKER_SCREEN_GAP*THERMAL_MARKER_SCREEN_GAP):continue
+		selected.append(row)
 	var desired:Dictionary={}
 	for row in selected:desired[row.index]=row
 	for index in _thermal_markers.keys():
 		if not desired.has(index):_release_thermal_marker(index)
+	# Constant physical-size aim for perspective camera. Actual depth test
+	# remains enabled; occluded icons never draw through walls/terrain.
+	var size_factor:=THERMAL_MARKER_PIXEL_SIZE
+	if camera!=null and camera.projection==Camera3D.PROJECTION_PERSPECTIVE:
+		var span:=screen.size.y if camera.keep_aspect==Camera3D.KEEP_HEIGHT else screen.size.x
+		if span>0:
+			size_factor=THERMAL_MARKER_SCREEN_SIZE*2.0*tan(deg_to_rad(camera.fov)*.5)/(span*float(StatusIcons.ICON_SIZE))
 	for row in selected:
 		var index:int=row.index
-		var label:Label3D=_thermal_markers.get(index)
+		var marker:Sprite3D=_thermal_markers.get(index)
 		var actor:Node3D=actors[index]
-		if not is_instance_valid(label) or label.get_parent()!=actor:
-			if is_instance_valid(label):_release_thermal_marker(index)
-			var mesh:=actor.find_child(str(_recipes[index].lod.visible_mesh),true,false) as MeshInstance3D
-			if mesh==null or mesh.mesh==null or not mesh.is_visible_in_tree():continue
-			# Actual actor-local visible mesh bounds, not a guessed adult
-			# height. This also positions labels correctly on children.
-			var bounds:AABB=(actor.global_transform.affine_inverse()*mesh.global_transform)*mesh.mesh.get_aabb()
-			label=_thermal_label_from_pool()
-			if label==null:continue
-			label.reparent(actor,false)
-			label.position=Vector3(bounds.get_center().x,maxf(.2,bounds.end.y)+.35,bounds.get_center().z)
-			label.set_meta("resident_id",row.id)
-			_thermal_markers[index]=label
-		var text:String={"cold":"COLD","hot":"HOT","mixed":"HOT+COLD","thirst":"THIRST","hunger":"HUNGRY","illness":"SICK"}[row.status]
-		var tint:Color={"cold":Color("#bdeaff"),"hot":Color("#ffca7a"),"mixed":Color("#f3daff"),"thirst":Color("#75dcff"),"hunger":Color("#ffdf8a"),"illness":Color("#e9b8da")}[row.status]
-		if label.text!=text:label.text=text
-		if label.modulate!=tint:label.modulate=tint
-		label.show()
+		if not is_instance_valid(marker) or marker.get_parent()!=actor:
+			if is_instance_valid(marker):_release_thermal_marker(index)
+			marker=_thermal_icon_from_pool()
+			if marker==null:continue
+			marker.reparent(actor,false)
+			marker.position=row.head
+			marker.set_meta("resident_id",row.id)
+			_thermal_markers[index]=marker
+		if marker.get_meta("status","")!=row.status:
+			marker.texture=_status_icons.texture(row.status)
+			marker.set_meta("status",row.status)
+		var actor_scale:=maxf(.05,actor.global_basis.get_scale().length()/sqrt(3.0))
+		marker.pixel_size=size_factor/actor_scale
+		marker.visible=marker.texture!=null
 
 func _retire(index:int)->void:
 	_release_thermal_marker(index)
@@ -688,7 +717,7 @@ func _locate(w,camp,sites:Array,people:Array,working_ids:Array)->void:
 		if w.sample(point[0],point[1],0).water!="none":point=camp.point
 		_targets.append({"pos":_ground(w,point),"angle":angle-PI*.5})
 
-func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:Variant=null,working_override:Variant=null,search_orders:Dictionary={},render_roster:Dictionary={})->void:
+func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:Variant=null,working_override:Variant=null,search_orders:Dictionary={},render_roster:Dictionary={},selected_id:String="")->void:
 	if camp==null:
 		if _camp_id!=0:reset()
 		return
@@ -738,7 +767,7 @@ func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:V
 	_queue.clear()
 	if _v1_enabled:
 		_v1_refresh(focus,zoom,paused)
-		_sync_thermal_indicators(people,focus,zoom)
+		_sync_thermal_indicators(people,focus,zoom,selected_id)
 		return
 	for i in _targets.size():
 		var dest:Vector3=_targets[i].pos
@@ -751,7 +780,7 @@ func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:V
 			actor.rotation.y=_targets[i].angle
 			actor.get_node("CitizenMotion").speed_scale=0.0 if paused else 1.0
 		elif not _failed.has(i):_queue.append(i)
-	_sync_thermal_indicators(people,focus,zoom)
+	_sync_thermal_indicators(people,focus,zoom,selected_id)
 
 func _process(delta:float)->void:
 	_advance_walks(delta)

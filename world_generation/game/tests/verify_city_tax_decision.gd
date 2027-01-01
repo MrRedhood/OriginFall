@@ -86,6 +86,7 @@ func run()->void:
 	if controller.storage.save_exists(20261227):
 		printerr("FAIL: Test requires fresh isolated save data");quit(1);return
 	controller.menu._start_new()
+	await controller.await_world_instance()
 	var scene=controller.world
 	ck(scene!=null and await wait_until(func():return scene.workshop!=null and scene.workshop.ready and scene.camp_picker!=null,60000),"Actual city ready")
 	if scene==null or scene.camp_picker==null:quit(1);return
@@ -105,8 +106,10 @@ func run()->void:
 	var alert_hud=scene.hud_layout
 	alert_hud._journal_button.pressed.emit();alert_hud._refresh_journal()
 	ck(alert_hud._journal_dialog.visible and alert_hud._journal_alert_actions.visible and not alert_hud._journal_options.visible and alert_hud._journal_detail.text.contains("3.0 days") and alert_hud._journal_button.text.contains("Low reserve"),"Actual warning opens dated journal without fake policy choices")
+	root.size=Vector2i(640,320)
+	for i in 8:await process_frame
 	alert_hud._journal_alert_buttons["Food"].pressed.emit()
-	ck(alert_hud._stock_dialog.visible and not alert_hud._journal_dialog.visible and alert_hud._open_stock_group=="Food" and w.production.inventory_snapshot()==before_alerts,"Food stock shortcut opens actual inventory without stock mutation")
+	ck(alert_hud._stock_dialog.visible and not alert_hud._journal_dialog.visible and alert_hud._open_stock_group=="Food" and w.production.inventory_snapshot()==before_alerts,"Compact Food stock shortcut opens actual inventory without stock mutation")
 	scene._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST);await process_frame
 	# Actual compact research drawer and touch hitboxes use the same canvas.
 	root.size=Vector2i(640,320)

@@ -38,20 +38,26 @@ func _build_milestone(camp:Array,site:Dictionary,count:int)->bool:
   if homes.size()>=count:break
  if homes.size()!=count:return false
  return step_with_ecology(MineralCamp.DAYS[2] if count==3 else MineralCamp.DAYS[3]) and homes.all(func(id):return paid(id))
+func site_indices(resource:String)->Array:return MineralSites[resource]
+func source_candidate(test_world,ix:Array,p:Array,base:Dictionary,resource:String)->Dictionary:
+ if resource in Mineral.Ore.RESOURCES:return Mineral.Ore.candidate(test_world,ix[0],ix[1],p[0],p[1],base,MineralLoose.earlier_ore_witness)
+ return Mineral.candidate(test_world,ix[0],ix[1],p[0],p[1],base,MineralLoose.has_nearby_limestone,MineralLoose.has_nearby_granite)
 func test_site(resource:String)->int:
  day=0;w=World.new();s=FixtureSession.new();e=Ecology.new()
  if not need(w.configure_virtual(20261230,1500000,7,MineralBinding.LATEST_REVISION),"Actual V2 world"):return 0
- var ix:Array=MineralSites[resource]
+ var ix:Array=site_indices(resource)
  var site:=MineralLoose.geographic_source(w,ix[0],ix[1])
  if not need(Mineral.is_outcrop(site) and site.resource_id==resource and site.interval==0 and site.rate==0,"Exact actual seeded finite source "+resource):return 0
  var p:Array=MineralLoose.source_point(w,ix[0],ix[1])
  var base:Dictionary=w.sample_base(p[0],p[1],180)
  check(base.water=="none" and MineralLoose.geographic_source(w,ix[0],ix[1],true,false).is_empty(),"Previously-empty source identity, all old policies retained "+resource)
- check(site==Mineral.candidate(w,ix[0],ix[1],p[0],p[1],base,MineralLoose.has_nearby_limestone,MineralLoose.has_nearby_granite),"Exact deterministic procedural candidate "+resource)
+ check(site==source_candidate(w,ix,p,base,resource),"Exact deterministic procedural candidate "+resource)
+ if resource in Mineral.Ore.RESOURCES:
+  check(MineralLoose.geographic_source(w,ix[0],ix[1],true,true,false).is_empty() and MineralLoose.earlier_ore_witness(w,ix[0],ix[1],site.lat,site.lon,Mineral.Ore.PRECURSOR[resource]),"Exact actual earlier geology adjacency, no raw identity substitution or replacement "+resource)
  var fake:=base.duplicate(true);fake.water="river"
- check(Mineral.candidate(w,ix[0],ix[1],p[0],p[1],fake,MineralLoose.has_nearby_limestone,MineralLoose.has_nearby_granite).is_empty(),"No submerged mineral "+resource)
+ check(source_candidate(w,ix,p,fake,resource).is_empty(),"No submerged mineral "+resource)
  var legacy:=World.new();legacy.configure_virtual(w.world_seed,Coords.LEGACY_SIDE_M)
- check(Mineral.candidate(legacy,ix[0],ix[1],p[0],p[1],base,MineralLoose.has_nearby_limestone,MineralLoose.has_nearby_granite).is_empty(),"No new source in legacy world "+resource)
+ check(source_candidate(legacy,ix,p,base,resource).is_empty(),"No new source in legacy world "+resource)
  var first_day:int=0 if not Mineral.METAL_MIN_RANK.has(resource) else MineralCamp.DAYS[Mineral.METAL_MIN_RANK[resource]]
  var camp:=_camp_near(site,first_day)
  if not need(not camp.is_empty(),"Actual reachable dry camp "+resource):return 0
@@ -81,7 +87,7 @@ func test_site(resource:String)->int:
  panel.area_control=func(action:String,task:String):
   return s.queue_area(task,center[0],center[1],1,1,day) if action=="send" else {"ok":true,"reason":"Choose exact terrain"}
  var selection:int=MineralUI.AREA_ACTIONS.find(resource)
- check(selection>=8 and panel.area_task.item_count==12,"Actual named resource UI "+resource)
+ check(selection>=8 and panel.area_task.item_count==MineralUI.AREA_ACTIONS.size(),"Actual named resource UI "+resource)
  panel.area_task.select(selection);panel.area_selection(1,1);panel.area_send.pressed.emit()
  check(s.pending_area_count()==1 and s.production.available(resource)==0,"No instant stock from named UI order "+resource)
  panel.free()

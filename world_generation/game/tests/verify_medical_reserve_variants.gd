@@ -50,7 +50,7 @@ func run()->void:
 	if not need(not reload.is_empty(),"Reload verified paid sites"):quit(1);return
 	e=reload.ecology
 	s.construction.require_site_clearance(_clear)
-	if not need(s.production.credit_external("plantain_leaf",20,"fixture:medical:plantain") and s.production.credit_external("linen_cloth",5,"fixture:medical:linen"),"Explicit finite owned care inputs"):quit(1);return
+	if not need(s.production.credit_external("plantain_leaf",Medical.IDS.size()*5,"fixture:medical:plantain") and s.production.credit_external("linen_cloth",5,"fixture:medical:linen"),"Explicit finite owned care inputs"):quit(1);return
 	var receipts:Dictionary={}
 	for id in Medical.IDS:
 		var instance:String=sites[id];loc=s.construction.get_instance(instance)

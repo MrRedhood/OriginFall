@@ -13,6 +13,7 @@ var fertilizer:OptionButton
 var soil_button:Button
 var survey_sow_button:Button
 var sow_button:Button
+var selected_sow_button:Button
 var harvest_button:Button
 var early_button:Button
 var auto_harvest_button:Button
@@ -53,6 +54,12 @@ func _build_ui()->void:
 	fertilizer=OptionButton.new();fertilizer.name="FieldFertilizer";fertilizer.custom_minimum_size.y=48;fertilizer.fit_to_longest_item=false;add_child(fertilizer)
 	fertilizer.item_selected.connect(_show_dose)
 	sow_button=Button.new();sow_button.custom_minimum_size.y=44;sow_button.text="Order sowing";sow_button.pressed.connect(func():_act({"api":1,"action":"farm_sow","instance_id":selected_field,"crop_id":selected_crop}));add_child(sow_button)
+	selected_sow_button=Button.new();selected_sow_button.name="FarmSelectedSeedSow";selected_sow_button.custom_minimum_size.y=48;selected_sow_button.hide()
+	selected_sow_button.pressed.connect(func():
+		if crop_choices.selected<0 or crop_choices.selected>=crops.size():return
+		var chosen:Dictionary=crops[crop_choices.selected]
+		_act({"api":1,"action":"farm_sow","instance_id":selected_field,"crop_id":selected_crop,"seed_stock":str(chosen.get("selected_seed_id",""))}))
+	add_child(selected_sow_button)
 	soil_button=Button.new();soil_button.name="FarmSoilSurvey";soil_button.custom_minimum_size.y=48;soil_button.text="Survey field soil";soil_button.pressed.connect(func():_act({"api":1,"action":"farm_survey","instance_id":selected_field}));add_child(soil_button)
 	survey_sow_button=Button.new();survey_sow_button.name="FarmSurveySow";survey_sow_button.custom_minimum_size.y=48;survey_sow_button.text="Sow with fertile tile bonus";survey_sow_button.pressed.connect(func():_act({"api":1,"action":"farm_sow","instance_id":selected_field,"crop_id":selected_crop,"soil_survey":true}));add_child(survey_sow_button)
 	harvest_button=Button.new();harvest_button.custom_minimum_size.y=44;harvest_button.text="Order harvest";harvest_button.pressed.connect(func():_act({"api":1,"action":"farm_harvest","instance_id":selected_field}));add_child(harvest_button)
@@ -135,6 +142,7 @@ func _select_field(index:int)->void:
 		if cycle.has("weather_watch"):
 			var risk:Dictionary=cycle.weather_watch
 			details.text+="\n3-day warning · %s · %.1f%% of base yield at risk from day %d."%[risk.risk,float(risk.loss_bp)/100.0,risk.first_day]
+		if cycle.has("seed_stock"):details.text+="\nPlanted with dedicated selected stock."
 		if cycle.has("manure"):details.text+="\nFertilized · up to %d %s before weather losses"%[cycle.base_harvest_units,cycle.output_name]
 		if cycle.has("straw_harvest_units"):details.text+="\nExpected straw: %d of %d game units (weather-adjusted). Both outputs must fit stock capacity."%[int(cycle.straw_harvest_units),int(cycle.get("straw_harvestable_base_units",cycle.straw_base_units))]
 		if cycle.has("forecast"):
@@ -168,10 +176,10 @@ func _select_field(index:int)->void:
 func _show_dose(index:int)->void:
 	if crop_choices.selected<0 or crop_choices.selected>=crops.size():return
 	var crop:Dictionary=crops[crop_choices.selected]
-	sow_button.text="Order sowing • %d units"%int(crop.seed_units) if index<=0 else "Sow with manure · up to %d units"%(int(crop.harvest_units)+floori(int(crop.harvest_units)*0.2))
+	sow_button.text="Order sowing • %d units"%int(crop.seed_units) if index<=0 else ("Sow with compost · up to %d units" if index<fertilizer.item_count and fertilizer.get_item_metadata(index)=="sugarcane_residue_compost" else "Sow with manure · up to %d units")%(int(crop.harvest_units)+floori(int(crop.harvest_units)*0.2))
 
 func _select_crop(index:int)->void:
-	fertilizer.clear();fertilizer.hide();survey_sow_button.hide();survey_sow_button.disabled=true
+	fertilizer.clear();fertilizer.hide();survey_sow_button.hide();survey_sow_button.disabled=true;selected_sow_button.hide();selected_sow_button.disabled=true
 	if index<0 or index>=crops.size():
 		selected_crop="";sow_button.disabled=true;auto_sow_button.disabled=true;seed_reserve.editable=false;rotation_picker.disabled=true;crop_details.text="";return
 	var crop:Dictionary=crops[index];selected_crop=str(crop.id)
@@ -183,19 +191,25 @@ func _select_crop(index:int)->void:
 	if not reason.is_empty():crop_details.text+="\n"+reason
 	sow_button.text="Order sowing • %d units"%int(crop.seed_units)
 	sow_button.disabled=not panel_ready or not bool(crop.get("sow_ready",false))
+	if int(crop.get("selected_seed_stock",0))>0:
+		selected_sow_button.show()
+		selected_sow_button.text="Sow selected stock • %d units"%int(crop.seed_units)
+		selected_sow_button.disabled=not panel_ready or not bool(crop.get("selected_sow_ready",false))
+		selected_sow_button.tooltip_text=str(crop.get("selected_seed_reason",""))
+		crop_details.text+="\nDedicated selected planting stock: %d owned; same seed cost and harvest."%int(crop.selected_seed_stock)
 	var field:Dictionary=fields[field_choices.selected] if field_choices.selected>=0 and field_choices.selected<fields.size() else {}
 	var soil:Dictionary=field.get("survey",{})
 	if int(soil.get("fertile_tiles",0))>0:
 		var extra:=int(soil.fertile_tiles)*int(crop.harvest_units)/int(field.area)
 		crop_details.text+="\nSurveyed sowing: up to %d %s (+%d; normal seed cost, before manure). Weather, work and space still apply."%[int(crop.harvest_units)+extra,str(crop.output_name),extra]
 		survey_sow_button.show();survey_sow_button.disabled=sow_button.disabled
-	if field.get("kind","")=="general" and not sow_button.disabled and int(crop.harvest_units)>=5:
+	if field.get("kind","")=="general" and (not sow_button.disabled or not selected_sow_button.disabled) and int(crop.harvest_units)>=5:
 		fertilizer.add_item("Manual sowing · no fertilizer")
 		for option in field.get("fertilizers",[]):
 			fertilizer.add_item("%d × %s (+20%%)"%[option.units,option.name])
 			fertilizer.set_item_metadata(fertilizer.item_count-1,option.id)
 		fertilizer.show()
-		if fertilizer.item_count==1:crop_details.text+="\nOptional boost needs one manure type, 1 unit per 10 tiles rounded up."
+		if fertilizer.item_count==1:crop_details.text+="\nOptional boost needs one manure or compost type, 1 unit per 10 tiles rounded up."
 	auto_sow_button.disabled=not panel_ready or not bool(field.get("auto_sow_can_enable",false)) or not bool(crop.get("auto_sow_allowed",false))
 	seed_reserve.editable=not auto_sow_button.disabled
 	rotation_picker.clear();rotation_picker.add_item("No rotation");rotation_picker.set_item_metadata(0,"")
@@ -216,7 +230,7 @@ func _save_auto_sow()->void:
 
 func _act(cmd:Dictionary)->void:
 	if not panel_ready or not dispatch.is_valid() or selected_field.is_empty():return
-	if cmd.action=="farm_sow" and (sow_button.disabled or selected_crop.is_empty() or (cmd.get("soil_survey",false) and survey_sow_button.disabled)):return
+	if cmd.action=="farm_sow" and ((selected_sow_button.disabled if cmd.has("seed_stock") else sow_button.disabled) or selected_crop.is_empty() or (cmd.get("soil_survey",false) and survey_sow_button.disabled)):return
 	if cmd.action=="farm_survey" and soil_button.disabled:return
 	if cmd.action=="farm_sow" and fertilizer.visible and fertilizer.selected>0:
 		cmd["manure"]=fertilizer.get_item_metadata(fertilizer.selected)

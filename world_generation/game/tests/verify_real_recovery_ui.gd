@@ -20,6 +20,7 @@ func _run()->void:
 	# Isolated QA XDG directory only; never corrupt a user's actual save.
 	var c=Controller.instantiate();root.add_child(c);await process_frame
 	c._start_world(20261227,false)
+	await c.await_world_instance()
 	if not await CampStart.place(self,c.world):
 		push_error("Start New must accept the campfire before gameplay");quit(1);return
 	check(await _wait_world(c),"Actual world started")
@@ -34,7 +35,9 @@ func _run()->void:
 	c.world.world_return.emit();await process_frame;await process_frame
 	var f:=FileAccess.open(path,FileAccess.WRITE);f.store_string("truncated QA save");f.close()
 	var bad_hash:=FileAccess.get_sha256(path)
-	c._start_world(20261227,true);check(await _wait_world(c),"Actual world launch with damaged save")
+	c._start_world(20261227,true)
+	await c.await_world_instance()
+	check(await _wait_world(c),"Actual world launch with damaged save")
 	w=c.world;await _wait_save(w)
 	check(w.recovery_dialog.visible and w.workshop.save_status.get("previous_available",false),"Explicit previous generation prompt")
 	check(FileAccess.get_sha256(path)==bad_hash,"No silent current overwrite")

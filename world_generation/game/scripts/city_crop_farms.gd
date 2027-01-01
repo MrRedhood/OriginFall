@@ -261,7 +261,7 @@ func _weather(f:Dictionary,day:int)->Dictionary:
 func _site_ok(f:Dictionary)->bool:
 	var t:=_terrain(f)
 	if t.water!="none" or t.fertility<.20:return false
-	return f.kind!="paddy" or t.freshwater<=128.0
+	return (f.kind!="paddy" and not FieldAliases.requires_freshwater(str(f.definition_id))) or t.freshwater<=128.0
 func _suitable(f:Dictionary,crop:Dictionary,day:int,weather:Dictionary={})->bool:
 	var ch:=_weather(f,day) if weather.is_empty() else weather
 	var temp:=float(ch.get("temperature_c",-100));var humidity:=float(ch.get("humidity",0))
@@ -277,6 +277,11 @@ func _weather_step(r:Dictionary,day:int,ch:Dictionary,crop:Dictionary)->void:
 	if int(r.weather_streak)>=DAMAGE_ONSET:
 		if int(r.weather_damage_day)<0:r.weather_damage_day=day
 		r.weather_damage_bp=mini(DAMAGE_MAX_BP,int(r.weather_damage_bp)+DAMAGE_STEP_BP)
+# Preserve the existing one-treatment-per-cycle receipt and +20% cap.
+# Compost is another finite, actually processed fertilizer stock, never
+# an additional stacked bonus or automatic land fertilization.
+const COMPOST_RESOURCE:="sugarcane_residue_compost"
+static func fertilizer_ids()->Array:return Herd.MANURE.values()+[COMPOST_RESOURCE]
 static func manure_units(area:int)->int:
 	return ceili(float(area)/10.0)
 
@@ -288,7 +293,7 @@ func _fertilizers(f:Dictionary)->Array:
 	var options:Array=[]
 	if f.kind!="general":return options
 	var needed:=manure_units(int(f.area))
-	for resource in Herd.MANURE.values():
+	for resource in fertilizer_ids():
 		if stock.catalog.has_resource(resource) and stock.available(resource)>=needed:
 			options.append({"id":resource,"name":stock.catalog.resource_name(resource),"units":needed})
 	return options
@@ -343,40 +348,52 @@ func _sow_authorization(f:Dictionary,crop_id:String,techs:Array,era:String,requi
 	if crop.get("required_research","")=="agriculture_specialized" and (not stock.catalog.era_allows(era,"Copper Age") or "research.agriculture_specialized" not in techs):return "Requires purchased specialist fibre methods at Copper Age"
 	return ""
 
+# Dedicated optional propagation reserves; not eaten as raw food,
+# and never alter crop growth, yield, research or ordinary seed cost.
+const SELECTED_SEED_STOCKS:={"bread_wheat":"selected_planting_bread_wheat","rice":"selected_planting_rice","maize":"selected_planting_maize","barley":"selected_planting_barley","millet":"selected_planting_millet","potato":"selected_planting_potato","cotton_seed":"selected_planting_cotton_seed","flax_seed":"selected_planting_flax_seed"}
+static func selected_seed_id(crop:String)->String:return str(SELECTED_SEED_STOCKS.get(crop,""))
+func _seed_input(crop:String,requested:String)->String:
+	if requested.is_empty() or requested==crop:return crop
+	return requested if requested==selected_seed_id(crop) and stock.catalog.has_resource(requested) else ""
+
 func _seed_quote(area:int,techs:Array,era:String)->int:
 	return SeedEfficiency.units(area,SeedEfficiency.percent(techs,era,stock.catalog))
 
-func _sow_reason(f:Dictionary,crop_id:String,day:int,techs:Array,era:String)->String:
+func _sow_reason(f:Dictionary,crop_id:String,day:int,techs:Array,era:String,seed_stock:String="")->String:
 	var authorization:=_sow_authorization(f,crop_id,techs,era)
 	if not authorization.is_empty():return authorization
 	if active.has(f.id):return "A crop cycle already occupies this field"
 	if rows.size()>=MAX_HISTORY or active.size()>=MAX_ACTIVE:return "Field crop history or active crop limit reached"
 	var crop:Dictionary=CROPS[crop_id]
 	if Calendar.season_slot(day) not in crop.sow:return "Sow in "+Calendar.names(crop.sow)
-	if not _site_ok(f):return "Requires fertile dry land; rice paddy also needs nearby fresh water"
+	if not _site_ok(f):return "Requires fertile dry land; rice paddy and wetland-margin jute need nearby fresh water"
 	if not _suitable(f,crop,day):return "Current temperature, rain or soil moisture unsuitable for sowing"
 	var seed_units:=_seed_quote(int(f.area),techs,era)
-	if stock.available(crop_id)<seed_units:return "Need %d owned %s units (%d available)"%[seed_units,stock.catalog.resource_name(crop_id),stock.available(crop_id)]
+	var input_id:=_seed_input(crop_id,seed_stock)
+	if input_id.is_empty():return "Selected planting stock does not match this crop"
+	if stock.available(input_id)<seed_units:return "Need %d owned %s units (%d available)"%[seed_units,stock.catalog.resource_name(input_id),stock.available(input_id)]
 	return ""
-func sow(instance_id:String,crop_id:String,day:int,techs:Array,era:String,manure:String="",surveyed:bool=false)->Dictionary:
+func sow(instance_id:String,crop_id:String,day:int,techs:Array,era:String,manure:String="",surveyed:bool=false,seed_stock:String="")->Dictionary:
 	if not _boundary(day):return _fail("Wait for a completed field and game day")
 	var f:=_field(instance_id,false)
-	var error:=_sow_reason(f,crop_id,day,techs,era)
+	var error:=_sow_reason(f,crop_id,day,techs,era,seed_stock)
 	if not error.is_empty():return _fail(error)
 	var fertile_tiles:=int(_soil_survey(f).fertile_tiles) if surveyed else 0
 	if surveyed and fertile_tiles<=0:return _fail("No fertile dry bonus tiles were found; use normal sowing")
 	var saving:=SeedEfficiency.percent(techs,era,stock.catalog)
 	var seed_units:=SeedEfficiency.units(int(f.area),saving)
-	var id:=_cycle_id(rows.size()+1);var debit:=_seed_receipt(id);var req:Dictionary={crop_id:seed_units}
+	var input_id:=_seed_input(crop_id,seed_stock)
+	var id:=_cycle_id(rows.size()+1);var debit:=_seed_receipt(id);var req:Dictionary={input_id:seed_units}
 	if not manure.is_empty():
-		if f.kind!="general" or not Herd.MANURE.values().has(manure) or not stock.catalog.has_resource(manure):return _fail("Choose livestock manure for a general field")
+		if f.kind!="general" or not fertilizer_ids().has(manure) or not stock.catalog.has_resource(manure):return _fail("Choose owned livestock manure or compost for a general field")
 		if int(f.area)*int(CROPS[crop_id].yield)<5:return _fail("Plot too small for a whole bonus unit")
 		req[manure]=manure_units(int(f.area))
-		if stock.available(manure)<req[manure]:return _fail("Manure stock changed. Review the field.")
+		if stock.available(manure)<req[manure]:return _fail("Fertilizer stock changed. Review the field.")
 	if not stock.reserve_inputs(req,debit):return _fail(stock.last_error)
 	if not stock.consume_reservation(debit):
 		stock.release_reservation(debit);return _fail("Seed input debit refused")
 	rows[id]={"id":id,"field":instance_id,"crop":crop_id,"area":int(f.area),"ordered_day":day,"checked_day":day,"sow_work":0,"sown_day":-1,"growth_days":0,"mature_day":-1,"harvest_order_day":-1,"harvest_work":0,"harvest_day":-1,"expired_day":-1,"weather_streak":0,"weather_damage_bp":0,"weather_damage_day":-1}
+	if input_id!=crop_id:rows[id]["seed_stock"]=input_id
 	if not manure.is_empty():rows[id]["manure"]=manure
 	if surveyed:rows[id]["fertile_tiles"]=fertile_tiles
 	# Historical no-discount cycles retain their exact schema and receipts.
@@ -574,7 +591,7 @@ func _advance_row(r:Dictionary,day:int)->void:
 		if _residue_enabled(r):
 			# If either lane cannot fit, keep completed work pending within the
 			# existing harvest window; never publish only half a harvest.
-			if stock.commit_wheat_harvest(receipt,units,_straw_units(r),int(r.weather_damage_bp),int(r.get("fertile_tiles",0)),int(r.growth_days) if _early(r) else -1,int(r.area),int(r.get("seed_efficiency_pct",0))):_finish(r,day,false)
+			if stock.commit_wheat_harvest(receipt,units,_straw_units(r),int(r.weather_damage_bp),int(r.get("fertile_tiles",0)),int(r.growth_days) if _early(r) else -1,int(r.area),int(r.get("seed_efficiency_pct",0)),str(r.get("seed_stock","bread_wheat"))):_finish(r,day,false)
 		elif stock.can_credit_external(output,units,receipt) and stock.credit_external(output,units,receipt):_finish(r,day,false)
 # Only orders in force at dawn may take priority. An automatic order
 # issued during this pass must not move the save cursor behind another row.
@@ -683,6 +700,13 @@ func view(day:int,techs:Array,era:String)->Dictionary:
 			var reason:=_sow_reason(f,id,day,techs,era)
 			var seed_units:=SeedEfficiency.units(int(f.area),seed_rate)
 			crops.append({"id":id,"name":CROPS[id].name,"visual_id":CROP_ASSETS[id],"seed_units":seed_units,"seed_saving_pct":seed_rate,"seed_saved_units":int(f.area)-seed_units,"seed_stock":stock.available(id),"input_name":stock.catalog.resource_name(id),"harvest_units":int(f.area)*int(CROPS[id].yield),"output_name":stock.catalog.resource_name(str(CROPS[id].get("output",id))),"sow_ready":reason.is_empty() and _boundary(day),"auto_sow_allowed":_sow_authorization(f,id,techs,era).is_empty() and _boundary(day),"reason":reason,"sow_seasons":Calendar.names(CROPS[id].sow),"harvest_seasons":Calendar.names(CROPS[id].harvest),"growth_days":CROPS[id].days})
+			var selected:=selected_seed_id(id)
+			if not selected.is_empty() and stock.catalog.has_resource(selected):
+				var selected_reason:=_sow_reason(f,id,day,techs,era,selected)
+				crops.back()["selected_seed_id"]=selected
+				crops.back()["selected_seed_stock"]=stock.available(selected)
+				crops.back()["selected_sow_ready"]=selected_reason.is_empty() and _boundary(day)
+				crops.back()["selected_seed_reason"]=selected_reason
 			if id=="bread_wheat":crops.back()["straw_base_units"]=int(f.area)
 		var cycle:Dictionary=rows.get(active.get(f.id,""),{})
 		var reason:=_harvest_reason(cycle,f,day)
@@ -904,11 +928,12 @@ func restore(raw:Variant,day:int,production_data:Dictionary)->bool:
 	var raw_rows:Dictionary=raw.rows
 	for n in range(1,raw_rows.size()+1):
 		var id:=_cycle_id(n);var v:Variant=raw_rows.get(id)
-		if not v is Dictionary or v.size()!=(14 if legacy else 17+int(v.has("manure"))+int(v.has("fertile_tiles"))+int(v.has("early_harvest"))+int(v.has("seed_efficiency_pct"))) or v.get("id")!=id or not v.get("field") is String or not v.get("crop") is String:return false
+		if not v is Dictionary or v.size()!=(14 if legacy else 17+int(v.has("manure"))+int(v.has("fertile_tiles"))+int(v.has("early_harvest"))+int(v.has("seed_efficiency_pct"))+int(v.has("seed_stock"))) or v.get("id")!=id or not v.get("field") is String or not v.get("crop") is String:return false
 		if legacy:
 			v=v.duplicate(true);v.weather_streak=0;v.weather_damage_bp=0;v.weather_damage_day=-1
 		var f:=_field(v.field,false)
 		if not _supports(f,v.crop):return false
+		if v.has("seed_stock") and (legacy or n<=cutoff or not v.seed_stock is String or v.seed_stock.is_empty() or v.seed_stock!=selected_seed_id(str(v.crop)) or not stock.catalog.has_resource(v.seed_stock)):return false
 		var seed_units:=int(f.area)
 		if v.has("seed_efficiency_pct"):
 			if not precision_history or legacy or n<=cutoff or not SeedEfficiency.valid_pct(v.seed_efficiency_pct):return false
@@ -921,7 +946,7 @@ func restore(raw:Variant,day:int,production_data:Dictionary)->bool:
 			if not validated_soil.has(soil_key):validated_soil[soil_key]=int(_soil_survey(f,false).fertile_tiles)
 			if int(v.fertile_tiles)!=int(validated_soil[soil_key]):return false
 			has_surveyed_cycle=true
-		if v.has("manure") and (legacy or n<=cutoff or f.kind!="general" or int(f.area)*int(CROPS[v.crop].yield)<5 or not v.manure is String or not Herd.MANURE.values().has(v.manure) or not stock.catalog.has_resource(v.manure)):return false
+		if v.has("manure") and (legacy or n<=cutoff or f.kind!="general" or int(f.area)*int(CROPS[v.crop].yield)<5 or not v.manure is String or not fertilizer_ids().has(v.manure) or not stock.catalog.has_resource(v.manure)):return false
 		var crop:Dictionary=CROPS[v.crop]
 		if _residue_enabled(v,straw_cutoff):has_residue_cycle=true
 		if not _whole(v.get("area"),int(f.area),int(f.area)) or not _whole(v.get("ordered_day"),maxi(int(f.created_day),previous_order),restored_clock):return false
@@ -943,7 +968,7 @@ func restore(raw:Variant,day:int,production_data:Dictionary)->bool:
 		if int(v.harvest_day)>=0 and int(v.harvest_order_day)<0:return false
 		if not _sow_history_ok(v,f,crop) or not _growth_history_ok(v,f,crop,cutoff) or not _harvest_history_ok(v,f,crop) or not _expiry_ok(v,crop):return false
 		var seed_id:=_seed_receipt(id);var debit:Dictionary=production_data.reservations.get(seed_id,{})
-		if debit.get("status")!="consumed" or int(debit.get("hour",-1))!=order*24 or not debit.get("requirements") is Dictionary or debit.requirements.size()!=1+int(v.has("manure")) or not _whole(debit.requirements.get(v.crop),seed_units,seed_units):return false
+		if debit.get("status")!="consumed" or int(debit.get("hour",-1))!=order*24 or not debit.get("requirements") is Dictionary or debit.requirements.size()!=1+int(v.has("manure")) or not _whole(debit.requirements.get(v.get("seed_stock",v.crop)),seed_units,seed_units):return false
 		if v.has("manure"):
 			var dose:=manure_units(int(f.area))
 			if not _whole(debit.requirements.get(v.manure),dose,dose):return false

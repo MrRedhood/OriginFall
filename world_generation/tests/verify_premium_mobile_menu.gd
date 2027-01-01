@@ -102,6 +102,17 @@ func run()->void:
 			await expose(menu,settings_button);await click(settings_button,func():return menu.page==menu.Page.SETTINGS)
 			ck(menu.page==menu.Page.SETTINGS,"actual Settings touch "+title)
 			if menu.page!=menu.Page.SETTINGS:menu.show_settings();await frames()
+			for audio_name in ["MasterVolume","MusicVolume","SfxVolume","MasterMute","MusicMute","SfxMute"]:
+				var audio_control:=menu.find_child(audio_name,true,false) as Control
+				ck(audio_control!=null,"Actual audio setting "+audio_name+" "+title)
+				if audio_control!=null:
+					ck(audio_control.size.y>=60,"Audio touch control "+audio_name+" "+title)
+			var mute_toggle:=menu.find_child("MusicMute",true,false) as CheckButton
+			if mute_toggle!=null:
+				await expose(menu,mute_toggle)
+				var was_muted:=mute_toggle.button_pressed
+				await click(mute_toggle,func():return mute_toggle.button_pressed!=was_muted)
+				ck(mute_toggle.button_pressed!=was_muted and bool(menu.pending_settings.music_muted)==mute_toggle.button_pressed,"Actual physical music mute touch "+title)
 			var save:=button(menu,"SavePreferencesButton")
 			menu.scroll.scroll_vertical=100000;await frames()
 			ck(center_visible(menu,save) and save.size.y>=60,"sticky touch save at end of page "+title)

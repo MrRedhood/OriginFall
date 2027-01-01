@@ -8,6 +8,7 @@ var _city_style:=false
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const Tailor=preload("res://game/scripts/city_tailor_workshop.gd")
 const Forage=preload("res://game/scripts/city_forage_worksite_aliases.gd")
+const OrchardModules=preload("res://game/scripts/city_orchard_module_aliases.gd")
 const FieldAliases=preload("res://game/scripts/city_crop_field_aliases.gd")
 const ManualWorkshops=preload("res://game/scripts/city_manual_workshop_variants.gd")
 const HaulCatalog=preload("res://game/scripts/city_haul_catalog.gd")
@@ -992,7 +993,7 @@ func _refresh_definitions(changed:bool)->void:
 				if tech not in access.get("techs",[]):entitled=false;break
 			if not entitled:continue
 		var keywords:=(str(d.name)+" "+str(d.era)+" "+str(d.id)).to_lower()
-		if (role.is_empty() or str(d.get("role",""))==role or (role=="storage" and StorageCatalog.aux_has(str(d.id))) or (role=="civic" and (PracticalSchool.alias_matches(d,_authority) or ResearchSupport.matches(d,_authority))) or (role=="farm" and FieldAliases.supported(d,_authority)) or (role=="livestock" and Plots.PenAliases.supported(d,_authority)) or (role=="processing" and (Tailor.matches(d) or ManualWorkshops.matches(d)) and _authority.tile_placement_enabled()) or (role=="water" and TimberTank.timber_supported(_authority,d)) or (role=="shelter" and _authority.has_method("tile_placement_enabled") and _authority.tile_placement_enabled() and ExtraHousing.aux_matches(d))) and (query.is_empty() or keywords.contains(query)):_defs.append(d)
+		if (role.is_empty() or str(d.get("role",""))==role or (role=="storage" and StorageCatalog.aux_has(str(d.id))) or (role=="civic" and (PracticalSchool.alias_matches(d,_authority) or ResearchSupport.matches(d,_authority))) or (role=="farm" and (FieldAliases.supported(d,_authority) or OrchardModules.supported(d,_authority))) or (role=="livestock" and Plots.PenAliases.supported(d,_authority)) or (role=="processing" and (Tailor.matches(d) or ManualWorkshops.matches(d)) and _authority.tile_placement_enabled()) or (role=="water" and TimberTank.timber_supported(_authority,d)) or (role=="shelter" and _authority.has_method("tile_placement_enabled") and _authority.tile_placement_enabled() and ExtraHousing.aux_matches(d))) and (query.is_empty() or keywords.contains(query)):_defs.append(d)
 	_results_label.text="%d of %d blueprints"%[_defs.size(),_all_defs.size()]
 	if bool(access.get("research_enabled",false)):
 		_results_label.text="%d of %d playable plans"%[_defs.size(),_playable_count]
@@ -1424,6 +1425,7 @@ func _refresh_site_impl()->void:
 		if _current_def=="BLD-000028" and StorageCatalog.aux_matches(d):_site_label.text+="\nPreserved-food custody: %d abstract stock units. No salting or preservation service."%StorageCatalog.aux_capacity(_current_def)
 		elif StorageCatalog.aux_has(_current_def) and StorageCatalog.aux_matches(d):_site_label.text+="\nManual owned-stock custody: %d abstract units, %d per lot. "%[StorageCatalog.aux_capacity(_current_def),StorageCatalog.aux_lot(_current_def)]+StorageCatalog.aux_notes(_current_def)
 		if Forage.supported(d,_authority):_site_label.text+="\n"+Forage.notes(_current_def)
+		if OrchardModules.supported(d,_authority):_site_label.text+="\n"+OrchardModules.notes(_current_def)
 		if FieldAliases.supported(d,_authority):_site_label.text+="\n"+FieldAliases.notes(_current_def)
 		if Plots.PenAliases.supported(d,_authority):_site_label.text+="\n"+Plots.PenAliases.notes(_current_def)
 		if ManualWorkshops.matches(d):_site_label.text+="\n"+ManualWorkshops.notes(_current_def)

@@ -38,6 +38,9 @@ func collect_sources(w,s)->bool:
 					seen[k]=true
 					var previous:=Loose.geographic_source(w,ij[0],ij[1],true,false)
 					var source:=Loose.geographic_source(w,ij[0],ij[1])
+					if Loose.MineralOutcrop.Ore.is_ore(source):
+						ck(Loose.geographic_source(w,ij[0],ij[1],true,true,false).is_empty(),"New exact weathered ore did not replace earlier gypsum or geology")
+						continue
 					if not previous.is_empty() and previous!=source:prior_unchanged=false
 					if previous.is_empty() and not source.is_empty():outcrops[k]=source
 					if source.is_empty():continue

@@ -33,6 +33,22 @@ class StageSafety(unittest.TestCase):
             self.assertIn('res://qa_soak/confirm_camp.gd',(out/"qa_soak/virtual_benchmark_soak_harness.gd").read_text())
             self.assertEqual((out/"qa_soak/confirm_camp.gd").read_bytes(),b"fixture")
 
+    def test_actual_bootstrap_entry_replaced_only_in_qa_copy(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);source,repo=self.fixture(root);out=root/"qa"
+            cfg=source/"project.godot"
+            source_text=cfg.read_text().replace("world_menu_controller.tscn","startup_bootstrap.tscn")
+            cfg.write_text(source_text)
+            prepare.prepare(source,out,repo)
+            self.assertEqual(cfg.read_text(),source_text)
+            self.assertIn('run/main_scene="res://qa_soak/runner.tscn"',(out/"project.godot").read_text())
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);source,repo=self.fixture(root);out=root/"qa"
+            cfg=source/"project.godot"
+            cfg.write_text(cfg.read_text()+'\nrun/main_scene="res://game/ui/startup_bootstrap.tscn"\n')
+            with self.assertRaises(ValueError):prepare.prepare(source,out,repo)
+            self.assertFalse(out.exists())
+
     def test_refuse_nested_existing_or_non_v1_stage(self):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder);source,repo=self.fixture(root)

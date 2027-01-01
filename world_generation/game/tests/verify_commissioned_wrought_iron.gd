@@ -57,6 +57,9 @@ func collect_iron(w,s)->bool:
 					if seen.has(key):continue
 					seen[key]=true
 					var d:=Loose.geographic_source(w,ij[0],ij[1])
+					if Loose.MineralOutcrop.Ore.is_ore(d):
+						ck(Loose.geographic_source(w,ij[0],ij[1],true,true,false).is_empty(),"New exact weathered ore did not replace original magnetite or other source")
+						continue
 					if d.is_empty():continue
 					if d.resource_id in ["chert","flint"]:silica[key]=d;continue
 					if d.resource_id!=Magnetite.RESOURCE:old[key]=d;continue

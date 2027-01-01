@@ -2,6 +2,8 @@ extends "res://game/tests/verify_tailor_workshop_session.gd"
 ## Real owner, normal research purchases, exact paid named constructions,
 ## live player cache panel and bounded receipts; no fabricated output.
 const Variant=preload("res://game/scripts/city_owned_storage_variants.gd")
+const CacheAuthority=preload("res://game/scripts/local_basket_storage.gd")
+const ORIGINAL_IDS=["PBL-000075","PBL-000078","PBL-000081","PBL-000083","PBL-000084","PBL-000085","PBL-000087","PBL-000089","PBL-000170"]
 const Freight=preload("res://game/scripts/city_haul_catalog.gd")
 const CachePanel=preload("res://game/scripts/local_basket_panel.gd")
 func run()->void:
@@ -10,7 +12,10 @@ func run()->void:
  w=WaterAccessWorld.new();s=FixtureSession.new();e=Ecology.new()
  if not need(w.configure_virtual(20270101) and s.configure(w) and e.initialize(w,Plants.new(w.world_seed)) and s.ensure_gathering(e),"Actual ordinary V2 game owners"):quit(1);return
  s.construction.require_site_clearance(_clear)
- var ids:Array=Variant.ids()
+ # The original mixed-store/cargo fixture intentionally covers its exact
+ # nine roles; crop/animal food custody owns a separate 26-site session.
+ var ids:Array=ORIGINAL_IDS.duplicate()
+ check(ids.size()==9 and ids.all(func(id):return id in Variant.ids()),"All original mixed stores remain in actual expanded owner roster")
  var unique:Dictionary={}
  var scope:={"city_v2":true,"flora_revision":Binding.LATEST_REVISION}
  var supply:=Supply.new(s.catalog)
@@ -152,6 +157,13 @@ func verify_cargo(sites:Dictionary)->bool:
  if not need(carrier.ok and step_with_ecology(day+2),"Actual ordinary carrier assembly and named worker"):return false
  var vid:String=carrier.vehicle.id
  var owner_view:Dictionary=s.haul_view(dp.lat,dp.lon,day)
+ # The expanded exact logistics catalog must exceed the public arbitrary
+ # filter cap without hiding any actual admitted nearest endpoint.
+ var exact_ids:Array=CacheAuthority.LOCAL_HAUL_ADDITIONS
+ check(exact_ids.size()>32 and s.construction.building_view_nearest(dp.lat,dp.lon,320.0,48,exact_ids).is_empty(),"Public arbitrary type filter remains bounded")
+ var actual_local:Array=s.construction.haul_building_view_nearest(dp.lat,dp.lon,320.0,48)
+ check(actual_local.size()==sites.size() and actual_local.all(func(row):return row.id in sites.values()),"Trusted exact expanded local query returns precisely nine actual paid stores, no unrelated houses")
+ check(s.construction.haul_building_view_nearest(dp.lat,dp.lon,320.0,49).is_empty() and s.construction.haul_building_view_nearest(dp.lat,dp.lon,INF,48).is_empty(),"Trusted logistics query preserves exact row and spatial bounds")
  for id in sites.values():
   check(owner_view.endpoints.any(func(row):return row.id==id and row.ready),"Real local haul UI endpoint "+str(id))
  var field:String=sites["PBL-000075"];var travel:String=sites["PBL-000087"]

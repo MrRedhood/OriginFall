@@ -32,6 +32,7 @@ func run()->void:
 	controller.menu.show_play();controller.menu.seed_editor.text="20261227"
 	if controller.storage.save_exists(20261227):printerr("FAIL: Test requires isolated data");quit(1);return
 	controller.menu._start_new()
+	await controller.await_world_instance()
 	var scene=controller.world
 	ck(scene!=null and await wait_until(func():return scene.workshop!=null and scene.workshop.ready and scene.camp_picker!=null,60000),"Actual city ready")
 	if scene==null or scene.camp_picker==null:quit(1);return

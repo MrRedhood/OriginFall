@@ -30,6 +30,7 @@ func run()->void:
 	menu.menu.find_child("PlayButton",true,false).pressed.emit()
 	var seed:LineEdit=menu.menu.find_child("WorldSeed",true,false);seed.text="20261227";seed.text_changed.emit(seed.text)
 	menu.menu.find_child("StartNewButton",true,false).pressed.emit()
+	await menu.await_world_instance()
 	ck(await wait_world(menu),"actual current world is ready")
 	if menu.world==null or not menu.world.workshop.ready:quit(1);return
 	var sc=menu.world;sc.living.game_speed=0.0

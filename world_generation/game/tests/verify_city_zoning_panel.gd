@@ -12,6 +12,7 @@ func run()->void:
 	controller.menu.show_play();controller.menu.seed_editor.text=str(ZONE_TEST_SEED)
 	if controller.storage.save_exists(ZONE_TEST_SEED):printerr("Test needs isolated storage");quit(1);return
 	controller.menu._start_new()
+	await controller.await_world_instance()
 	var scene=controller.world
 	ck(scene!=null and await wait_until(func():return scene.workshop!=null and scene.workshop.ready and scene.camp_picker!=null,60000),"Actual independent seeded city ready")
 	if scene==null or scene.camp_picker==null:quit(1);return

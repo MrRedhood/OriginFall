@@ -2,6 +2,7 @@ extends RefCounted
 ## Persistent cultivated fruit trees. One local identity, one seed debit,
 ## juvenile suitable-day progress and one bounded mature fruit crop per civil
 ## year. Mature trees remain physically occupied after a harvest.
+const Modules=preload("res://game/scripts/city_orchard_module_aliases.gd")
 const Calendar=preload("res://game/scripts/settlement_calendar.gd")
 const REVISION:=13
 const POLICY:="v2_perennial_orchard_v1"
@@ -122,11 +123,18 @@ func plant(asset:String,lat:float,lon:float,day:int,era:String,techs:Array,exist
  if stock.available(str(d[0]))<1:return {"ok":false,"reason":"Gather one owned "+stock.catalog.resource_name(d[0])}
  var reason:=_site(asset,lat,lon,day)
  if not reason.is_empty():return {"ok":false,"reason":reason}
- if not obstruction(lat,lon,float(d[6]),day).is_empty() or not owner.vegetation_occupation(lat,lon,float(d[6])).is_empty() or not clear.is_valid() or not bool(clear.call(lat,lon,float(d[6]),day)):return {"ok":false,"reason":"Orchard tree needs an empty plot clear of natural plants, construction and earlier plantings"}
+ var occupation:String=owner.vegetation_occupation(lat,lon,float(d[6]))
+ var module:=""
+ if not occupation.is_empty():
+  var record:Dictionary=owner.get_instance(occupation)
+  if not Modules.admitted(owner,record,asset,lat,lon,float(d[6])) or "research."+Modules.gate(str(record.get("definition_id",""))) not in techs:return {"ok":false,"reason":"Only the exact completed matching orchard yard may contain its tree crown"}
+  module=occupation
+ if not obstruction(lat,lon,float(d[6]),day).is_empty() or not clear.is_valid() or not bool(clear.call(lat,lon,float(d[6]),day)):return {"ok":false,"reason":"Orchard tree needs an empty plot clear of natural plants and earlier plantings"}
  var id:=_id(rows.size()+1);var receipt:=_seed(id)
  if not stock.reserve_inputs({str(d[0]):1},receipt):return {"ok":false,"reason":stock.last_error}
  if not stock.consume_reservation(receipt):stock.release_reservation(receipt);return {"ok":false,"reason":"Orchard propagule debit refused"}
  rows[id]={"id":id,"asset":asset,"lat":lat,"lon":lon,"planted_day":day,"checked_day":day,"growth_days":0,"mature_day":-1,"fruit_year":_year(day),"fruit_days":0,"harvests":[]}
+ if not module.is_empty():rows[id]["module"]=module
  _weather_cache[id]=_base(lat,lon)
  return {"ok":true,"id":id,"reason":"One owned tree propagule planted; the tree remains and develops through its full suitable-day juvenile period","suitable_days_required":d[3]}
 func _tick(row:Dictionary,day:int,b:Dictionary)->void:
@@ -193,6 +201,7 @@ func view(lat:float,lon:float,day:int,era:String,techs:Array)->Dictionary:
     if not _weather_cache.has(id):_weather_cache[id]=_base(r.lat,r.lon)
     phase="ready" if _ready(r,day,_weather_cache[id]) else "season_wait"
   result.plots.append({"id":id,"asset":r.asset,"name":d[2],"state":phase,"lat":r.lat,"lon":r.lon,"distance_m":dist,"planted_day":r.planted_day,"mature_day":r.mature_day,"growth_days":r.growth_days,"required_days":d[3],"germination_days":d[4],"days_remaining":maxi(0,int(d[3])-int(r.growth_days)),"orchard":true,"fruit_days":r.fruit_days,"fruit_required":d[7],"harvest_count":r.harvests.size(),"harvest_season":Calendar.names(d[9]),"deadline_day":_deadline(r),"end_day":_end(r),"window_end":_year_start(day)+365})
+  if r.has("module"):result.plots.back()["module_id"]=r.module
  return result
 func expected_external_ids()->Array:
  var ids:Array=[]
@@ -255,7 +264,7 @@ func restore(raw:Variant,day:int,service:int,production:Dictionary,clear:Callabl
   var last_planted:=0
   for n in range(1,raw.rows.size()+1):
    var id:=_id(n);var row:Variant=raw.rows.get(id)
-   if not row is Dictionary or row.size()!=11 or not row.get("harvests") is Array or row.get("id")!=id or not row.get("asset") is String or not species.has(row.asset):return false
+   if not row is Dictionary or row.size()!=11+int(row.has("module")) or not row.get("harvests") is Array or row.get("id")!=id or not row.get("asset") is String or not species.has(row.asset):return false
    if not _whole(row.get("planted_day"),last_planted,day) or not _whole(row.get("checked_day"),int(row.planted_day),service) or not _whole(row.get("mature_day"),-1,int(row.checked_day)):return false
    var latitude:Variant=_from_bits(row.get("lat_bits"));var longitude:Variant=_from_bits(row.get("lon_bits"))
    if latitude==null or longitude==null:return false
@@ -263,7 +272,7 @@ func restore(raw:Variant,day:int,service:int,production:Dictionary,clear:Callabl
    var d:Array=species[row.asset];var planted:=int(row.planted_day);var lat:=float(row.lat);var lon:=float(row.lon)
    if planted>MAX_DAY-int(d[5]) or not _site(row.asset,lat,lon,planted).is_empty():return false
    var debit:Variant=production.get("reservations",{}).get(_seed(id),{})
-   if not debit is Dictionary or debit.get("status")!="consumed" or debit.get("requirements")!={str(d[0]):1} or int(debit.get("hour",-1))!=planted*24:return false
+   if not debit is Dictionary or debit.get("status")!="consumed" or not debit.get("requirements") is Dictionary or debit.requirements.size()!=1 or not _whole(debit.requirements.get(str(d[0])),1,1) or int(debit.get("hour",-1))!=planted*24:return false
    if not _history_valid(row,service,production,_base(lat,lon)):return false
    if not clear.is_valid() or not bool(clear.call(lat,lon,float(d[6]),planted,_end(row))):return false
    var active:=0
@@ -271,7 +280,17 @@ func restore(raw:Variant,day:int,service:int,production:Dictionary,clear:Callabl
     if _end(past)<=planted:continue
     active+=1
     if world.distance_m(lat,lon,float(past.lat),float(past.lon))<float(d[6])+float(species[past.asset][6])+1.0:return false
-   if active>=MAX_ACTIVE or (_active(row,day) and not owner.vegetation_occupation(lat,lon,float(d[6])).is_empty()):return false
+   var occupation:String=owner.vegetation_occupation(lat,lon,float(d[6]))
+   if row.has("module"):
+    if not row.module is String or row.module.is_empty():return false
+    var module:Dictionary=owner.get_instance(row.module)
+    if not Modules.admitted(owner,module,row.asset,lat,lon,float(d[6]),false):return false
+    var last_stage:int=owner.definition(str(module.definition_id)).stages.size()-1
+    var paid:Dictionary=production.reservations.get("build:"+row.module+":stage:"+str(last_stage),{})
+    if paid.get("status")!="consumed" or not _whole(paid.get("hour"),0,planted*24) or int(module.created_day)>planted:return false
+    if _active(row,day) and occupation!=row.module:return false
+   elif _active(row,day) and not occupation.is_empty():return false
+   if active>=MAX_ACTIVE:return false
    var copy:Dictionary=row.duplicate(true)
    for k in ["planted_day","checked_day","growth_days","mature_day","fruit_year","fruit_days"]:copy[k]=int(copy[k])
    for h in copy.harvests:h.year=int(h.year);h.day=int(h.day)
@@ -286,4 +305,13 @@ func restore(raw:Variant,day:int,service:int,production:Dictionary,clear:Callabl
  for id in production.get("reservations",{}):
   if str(id).begins_with("orchard:") and not debits.has(id):return false
  rows=parsed;_weather_cache.clear()
+ return true
+
+
+func validate_module_research(purchased:Dictionary)->bool:
+ for r in rows.values():
+  if not r.has("module"):continue
+  var module:Dictionary=owner.get_instance(str(r.module))
+  var id:=str(module.get("definition_id",""));var gate:=Modules.gate(id)
+  if gate.is_empty() or owner.research_family(id)!=gate or not purchased.has(gate) or int(purchased[gate])>int(module.created_day) or int(module.created_day)>int(r.planted_day):return false
  return true

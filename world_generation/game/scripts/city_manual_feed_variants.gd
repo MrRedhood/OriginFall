@@ -1,6 +1,22 @@
 extends RefCounted
 ## Exact species feed recipes and fixed paid specialist workplaces.
 const ROWS:={
+  "BLD-000057": [
+    "Fodder Drying Rack",
+    "Neolithic",
+    10,
+    8,
+    "hall",
+    "family_1_industry",
+    "BLD-000075",
+    "Dry forage preparation worker",
+    [
+      "foodlane3_mix_cattle_fodder",
+      "foodlane3_mix_sheep_fodder",
+      "foodlane3_mix_goat_fodder"
+    ],
+    "Manual dry straw and grain fodder preparation from actual seasonal harvest stock. Each recipe creates only its existing exact cattle, sheep or goat feed. Named workers and purchased mill research required; no free fodder, automatic feeding, storage, spoilage bonus or animal creation."
+  ],
   "BLD-000561": [
     "Cattle Feed Preparation House",
     "Neolithic",

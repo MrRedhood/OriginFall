@@ -6,6 +6,11 @@ extends RefCounted
 const SCHEMA:=3
 const THERMAL_SCHEMA:=4
 const RATION_PRIORITY_SCHEMA:=5
+const OCCUPATIONAL_SCHEMA:=6
+const Occupational=preload("res://game/scripts/city_occupational_injury.gd")
+var _occupational_start:=-1
+var _injuries:Dictionary={}
+var _surface_injury_ref:WeakRef
 const WeatherRefuge=preload("res://game/scripts/city_weather_refuge.gd")
 const Thermal=preload("res://game/scripts/city_thermal_service.gd")
 # Abstract game-health risk, not clinical diagnosis: untreated surface/rain
@@ -26,7 +31,7 @@ const MAX_DAY:=40000000
 const WATER_IDS:=[ "potable_water","spring_water","well_water","river_freshwater","stream_freshwater","lake_freshwater","rainwater","desalinated_water" ]
 const FOOD_FIRST:=[ "camp_fruit_nut_ration","camp_dried_wild_forage","flatbread","leavened_bread","grain_porridge","dried_fruit","dried_fish","smoked_meat","hazelnut","deer_meat","rabbit_meat" ]
 const EDIBLE_NUTS:=[ "hazelnut","chestnut","walnut","pine_nut","hickory_nut","pecan","coconut","brazil_nut","macadamia_nut" ]
-const PREPARED_FOOD:=[ "flatbread","leavened_bread","dried_fish","smoked_meat","cheese","yogurt","dried_fruit","fruit_jam","pickled_vegetables","grain_porridge","canned_beans","canned_fish","dish_arepas","dish_baguette","dish_bajra_rotla","dish_coconut_rice","dish_cornbread","dish_dhokla","dish_fafda","dish_frijoles_refritos","dish_gallo_pinto","dish_ghugni","dish_gorditas","dish_idli","dish_injera","dish_jalebi","dish_luchi","dish_makki_di_roti","dish_nordic_rye_bread","dish_pitha_assamese","dish_pithe","dish_plain_dosa","dish_puran_poli","dish_radhaballabhi","dish_sattu_paratha","dish_sel_roti","dish_tamarind_rice","dish_thalipeeth","dish_thekua","dish_upma","dish_aloo_paratha","dish_aloo_pitika","dish_alur_dom","dish_arroz_rojo","dish_baingan_bharta","dish_begun_bhaja","dish_bharli_vangi","dish_bisi_bele_bath","dish_bruschetta","dish_caldo_verde","dish_colcannon","dish_dal_dhokli","dish_dalma","dish_jollof_rice","dish_kootu","dish_lemon_rice","dish_litti_chokha","dish_masala_dosa","dish_minestrone","dish_mooli_paratha","dish_northeastern_momos","dish_pan_con_tomate","dish_rajma_chawal","dish_sambar","dish_santula","dish_sev_tameta","dish_shiro_wat","dish_thoran","dish_uttapam","dish_appam","dish_apple_crumble","dish_bafla","dish_cholar_dal","dish_dal_bafla","dish_dhokar_dalna","dish_dhuskha","dish_esquites","dish_fufu","dish_gnocchi","dish_handvo","dish_idiyappam","dish_indori_sev","dish_khopra_patties","dish_medu_vada","dish_modak","dish_moroccan_couscous","dish_northeastern_thukpa","dish_panta_bhat","dish_patishapta","dish_pongal","dish_puttu","dish_ratatouille","dish_risotto_alla_milanese","dish_tungrymbai","dish_undhiyu","dish_ven_pongal","wheat_grain_flakes","wheat_puffed_grain","wheat_sprouted_grain","dish_potato_samosa","dish_vegetable_biryani","almond_kernel","pistachio_kernel","dish_focaccia","dish_gazpacho","dish_salmorejo","dish_american_apple_pie" ,"dish_jaggery_rice_porridge","dish_vegetable_steamed_dumplings","dish_cooked_fish_sushi","dish_venison_kebab","potato_crisps_stock"]
+const PREPARED_FOOD:=[ "flatbread","leavened_bread","dried_fish","smoked_meat","cheese","yogurt","dried_fruit","fruit_jam","pickled_vegetables","grain_porridge","canned_beans","canned_fish","dish_arepas","dish_baguette","dish_bajra_rotla","dish_coconut_rice","dish_cornbread","dish_dhokla","dish_fafda","dish_frijoles_refritos","dish_gallo_pinto","dish_ghugni","dish_gorditas","dish_idli","dish_injera","dish_jalebi","dish_luchi","dish_makki_di_roti","dish_nordic_rye_bread","dish_pitha_assamese","dish_pithe","dish_plain_dosa","dish_puran_poli","dish_radhaballabhi","dish_sattu_paratha","dish_sel_roti","dish_tamarind_rice","dish_thalipeeth","dish_thekua","dish_upma","dish_aloo_paratha","dish_aloo_pitika","dish_alur_dom","dish_arroz_rojo","dish_baingan_bharta","dish_begun_bhaja","dish_bharli_vangi","dish_bisi_bele_bath","dish_bruschetta","dish_caldo_verde","dish_colcannon","dish_dal_dhokli","dish_dalma","dish_jollof_rice","dish_kootu","dish_lemon_rice","dish_litti_chokha","dish_masala_dosa","dish_minestrone","dish_mooli_paratha","dish_northeastern_momos","dish_pan_con_tomate","dish_rajma_chawal","dish_sambar","dish_santula","dish_sev_tameta","dish_shiro_wat","dish_thoran","dish_uttapam","dish_appam","dish_apple_crumble","dish_bafla","dish_cholar_dal","dish_dal_bafla","dish_dhokar_dalna","dish_dhuskha","dish_esquites","dish_fufu","dish_gnocchi","dish_handvo","dish_idiyappam","dish_indori_sev","dish_khopra_patties","dish_medu_vada","dish_modak","dish_moroccan_couscous","dish_northeastern_thukpa","dish_panta_bhat","dish_patishapta","dish_pongal","dish_puttu","dish_ratatouille","dish_risotto_alla_milanese","dish_tungrymbai","dish_undhiyu","dish_ven_pongal","wheat_grain_flakes","wheat_puffed_grain","wheat_sprouted_grain","dish_potato_samosa","dish_vegetable_biryani","almond_kernel","pistachio_kernel","dish_focaccia","dish_gazpacho","dish_salmorejo","dish_american_apple_pie" ,"dish_jaggery_rice_porridge","dish_vegetable_steamed_dumplings","dish_cooked_fish_sushi","dish_venison_kebab","potato_crisps_stock","dish_roasted_root_vegetables","dish_dried_vegetable_stew","jarred_apple_juice","jarred_pear_juice","cooked_poultry_egg_stock","dish_egg_rice_meal","matured_cheese_stock"]
 const RAW_ORCHARD14:=["apple","pear","avocado"]
 const RAW_ORCHARD13:=["peach","plum","apricot","cherry","orange","pomegranate","mango"]
 const RAW_FIELD12:=["kale","pineapple"]
@@ -215,6 +220,35 @@ func decide_immigration(day:int,wave:int,accept:bool)->Dictionary:
 	last_summary.workforce=workforce_capacity()
 	return {"ok":true,"reason":"Eight adults joined. Their first shifts and rations start tomorrow."}
 
+func bind_occupational_surface(owner)->void:_surface_injury_ref=weakref(owner) if owner!=null else null
+func occupational_status(id:String)->Dictionary:
+	var row:Dictionary=_injuries.get(id,{})
+	return row.duplicate(true)
+func historical_injuries(surface,day:int)->Dictionary:
+	var expected:Dictionary={}
+	if surface==null or _occupational_start<0 or day<_occupational_start:return expected
+	for date in range(maxi(_occupational_start,day-Occupational.MAX_DURATION+1),day+1):
+		var plan:=Occupational.next(expected,date,surface.daily_assignments(date),_world,_construction)
+		expected=plan.active
+	for id in expected.keys():
+		if not states.has(id) or (int(states[id].death_day)>=0 and int(states[id].death_day)<=day):expected.erase(id)
+	return expected
+func validate_occupational_history(surface)->bool:
+	if _occupational_start<0:return _injuries.is_empty()
+	if surface==null:return false
+	var first:=false
+	for proof in surface.daily_assignments(_occupational_start):
+		if not Occupational.injury(proof,_world,_construction).is_empty():first=true;break
+	if not first:return false
+	if historical_injuries(surface,last_day)!=_injuries:return false
+	for event in _events:
+		if not str(event.key).begins_with("crisis:occupational_injury:"):continue
+		if int(event.day)<_occupational_start:return false
+		var valid:=false
+		for proof in surface.daily_assignments(int(event.day)):
+			if not Occupational.injury(proof,_world,_construction).is_empty():valid=true;break
+		if not valid:return false
+	return true
 func synchronized(day:int)->bool:return last_day==day
 func living_count()->int:
 	var n:=0
@@ -294,7 +328,7 @@ func render_roster(limit:int=64,minor_reserve:int=16)->Dictionary:
 			var measured:Variant=call("thermal_status",id)
 			if measured is Dictionary and int(measured.get("day",-1))==last_day and measured.get("feels") in ["cold","hot","comfortable"]:
 				feels=str(measured.feels)
-		var need_alert:="thirst" if int(state.thirst)>=DANGER_THRESHOLDS.thirst else "hunger" if int(state.hunger)>=DANGER_THRESHOLDS.hunger else "illness" if int(state.illness_days)>0 else ""
+		var need_alert:="thirst" if int(state.thirst)>=DANGER_THRESHOLDS.thirst else "hunger" if int(state.hunger)>=DANGER_THRESHOLDS.hunger else "illness" if int(state.illness_days)>0 else "injury" if _injuries.has(id) else ""
 		people.append({"entity_id":id,"species_id":p.species_id,"sex":p.sex,"visual_stage":families._stage(families.age_days(id,last_day)),"display_name":p.display_name,"cold_exposure":cold,"heat_exposure":heat,"thermal_feels":feels,"need_alert":need_alert})
 		if not bool(states[id].withholding) and families.adult(id,last_day):workers.append(id)
 	return {"people":people,"working_ids":workers,"living_count":living.size()}
@@ -497,7 +531,7 @@ func selected_work_status(id:String)->Dictionary:
 	var alive:=int(state.death_day)<0
 	var adult:bool=families.adult(id,last_day)
 	var available:=alive and adult and not bool(state.withholding)
-	var status:="Deceased; no workforce" if not alive else "Child; not in workforce" if not adult else "Voluntary income-tax strike" if state.tax_strike else "Illness leave" if int(state.illness_days)>0 else "Withholding labor" if state.withholding else "Available for work"
+	var status:="Deceased; no workforce" if not alive else "Child; not in workforce" if not adult else "Voluntary income-tax strike" if state.tax_strike else "Illness leave" if int(state.illness_days)>0 else "Occupational injury recovery" if _injuries.has(id) else "Withholding labor" if state.withholding else "Available for work"
 	return {"alive":alive,"adult":adult,"available":available,"status":status}
 
 func mean_wellbeing()->float:
@@ -985,6 +1019,7 @@ func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={},washed_i
 	for id in _stable_ids():
 		if int(states[id].death_day)<0:ids.append(id)
 	if ids.is_empty():
+		_injuries.clear()
 		last_day=day;last_summary={"day":day,"living":0,"workforce":0,"food":0,"water":0,"food_missing":0,"water_missing":0,"sheltered":0,"births":0}
 		return {"ok":true,"day":day,"living":0,"workforce":0,"food":0,"water":0,"deaths":[],"births":[],"events":[]}
 	# V2 civil calendar begins in July; geography/weather use the same
@@ -994,6 +1029,10 @@ func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={},washed_i
 	if not (raw_temp is float or raw_temp is int) or not is_finite(float(raw_temp)):
 		return {"ok":false,"reason":"Authoritative settlement temperature unavailable."}
 	var temp:=float(raw_temp)
+	var surface=_surface_injury_ref.get_ref() if _surface_injury_ref!=null else null
+	var injury_plan:=Occupational.next(_injuries,day,surface.daily_assignments(day) if surface!=null and surface.last_day==day else [],_world,_construction)
+	for id in injury_plan.active.keys():
+		if id not in ids or not families.adult(id,day):injury_plan.active.erase(id);injury_plan.onset.erase(id)
 	var food:=_allocate(ids,_food_ids,"hunger",day)
 	var water:=_allocate(ids,_water_ids,"thirst",day)
 	var req:Dictionary=food.requirements.duplicate()
@@ -1026,6 +1065,13 @@ func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={},washed_i
 		total_food+=int(food.count);total_water+=int(water.count)
 	if not comfort.is_empty():thermal.commit(day,comfort)
 	var deaths:Array=[];var events:Array=[]
+	_injuries=injury_plan.active
+	if not injury_plan.onset.is_empty():
+		if _occupational_start<0:_occupational_start=day
+		var names:Array[String]=[]
+		for id in injury_plan.onset:names.append(str(_people[id].display_name)+" (Surface worker)")
+		events.append(_append_event(day,"crisis:occupational_injury:"+str(day),("%d occupational injuries at named surface worksites; temporary recovery leave. %s"%[names.size(),", ".join(names.slice(0,6))]).left(512)))
+
 	var old_food_missing:int=int(last_summary.get("food_missing",0));var old_water_missing:int=int(last_summary.get("water_missing",0))
 	var food_missing:=ids.size()-int(food.count);var water_missing:=ids.size()-int(water.count)
 	if food_missing>0 and old_food_missing==0:
@@ -1071,7 +1117,7 @@ func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={},washed_i
 			if _crisis_roll(id,day,"illness")<susceptibility:
 				st.illness_days=3+_crisis_roll(id,day,"duration")%5
 				st.sanitation_exposure=0
-		var distress:=int(not fed)*3+int(not hydrated)*5+int(local_temp<cold_limit or local_temp>heat_limit)*4+int(int(st.illness_days)>0)*2
+		var distress:=int(not fed)*3+int(not hydrated)*5+int(local_temp<cold_limit or local_temp>heat_limit)*4+int(int(st.illness_days)>0)*2+int(_injuries.get(id,{}).get("severity",0))
 		st.wellbeing=_daily_wellbeing(int(st.wellbeing),distress,tax_percent if adult else 0)
 		# A care visit is a small comfort effect, never a cure. Even the
 		# largest visit cannot offset the minimum actual deprivation loss.
@@ -1089,12 +1135,12 @@ func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={},washed_i
 		if not adult:st.tax_strike=false
 		elif prior_strike:st.tax_strike=tax_percent>40 and int(st.wellbeing)<65
 		else:st.tax_strike=tax_percent>=65 and taxed.has(id) and not st.basic_withholding and int(st.illness_days)==0 and int(st.wellbeing)<=50+_crisis_roll(id,0,"tolerance")%8 and _crisis_roll(id,day,"strike")<250
-		st.withholding=adult and (st.basic_withholding or st.tax_strike or int(st.illness_days)>0)
+		st.withholding=adult and (st.basic_withholding or st.tax_strike or int(st.illness_days)>0 or _injuries.has(id))
 		var cause:=_cause(id,st,day,families)
 		if not cause.is_empty():
 			st.death_day=day;st.cause=cause;st.withholding=false;st.sheltered=false;st.basic_withholding=false;st.tax_strike=false;st.illness_days=0;st.sanitation_exposure=0
 			st.profession=str(_people[id].get("profession","")).left(80)
-			deaths.append(_death_row(id));continue
+			_injuries.erase(id);deaths.append(_death_row(id));continue
 		var name:String=str(_people[id].display_name)
 		if bool(st.basic_withholding)!=prior_basic:
 			if st.basic_withholding:starts.append(name)
@@ -1157,6 +1203,7 @@ func snapshot()->Dictionary:
 	var climate:Dictionary=thermal.snapshot()
 	if not climate.is_empty():result["schema"]=THERMAL_SCHEMA;result["thermal"]=climate
 	if _vulnerable_rations:result["schema"]=RATION_PRIORITY_SCHEMA;result["vulnerable_rations"]=true
+	if _occupational_start>=0:result["schema"]=OCCUPATIONAL_SCHEMA;result["occupational"]={"start_day":_occupational_start,"active":_injuries.duplicate(true)}
 	return result
 
 static func _whole(value:Variant,minimum:int,maximum:int)->bool:
@@ -1170,7 +1217,8 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 	var candidate:=snapshot()
 	if raw==null or raw is Dictionary and raw.is_empty():
 		# No old save without survival records could authorize this policy.
-		if candidate.erase("vulnerable_rations"):candidate.schema=THERMAL_SCHEMA if candidate.has("thermal") else SCHEMA
+		if candidate.erase("vulnerable_rations") or candidate.has("occupational"):candidate.schema=THERMAL_SCHEMA if candidate.has("thermal") else SCHEMA
+		candidate.erase("occupational")
 		candidate.start_day=completed_day;candidate.last_day=completed_day
 		candidate.families=Families.new(int(_world.world_seed),_camp,completed_day).snapshot()
 	elif raw is Dictionary:
@@ -1178,11 +1226,12 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 	else:return false
 	var legacy:bool=candidate.get("schema")==1
 	var crisis_legacy:bool=legacy or candidate.get("schema")==2
-	var ration_priority:bool=candidate.get("schema")==RATION_PRIORITY_SCHEMA
-	var thermal_present:bool=candidate.get("schema")==THERMAL_SCHEMA or (ration_priority and candidate.has("thermal"))
+	var occupational:bool=candidate.get("schema")==OCCUPATIONAL_SCHEMA
+	var ration_priority:bool=candidate.get("schema")==RATION_PRIORITY_SCHEMA or (occupational and candidate.has("vulnerable_rations"))
+	var thermal_present:bool=candidate.get("schema")==THERMAL_SCHEMA or ((ration_priority or occupational) and candidate.has("thermal"))
 	if ration_priority and (not candidate.get("vulnerable_rations") is bool or not candidate.vulnerable_rations):return false
 	if not ration_priority and candidate.has("vulnerable_rations"):return false
-	if candidate.size()!=(9 if legacy else 10+int(ration_priority)+int(thermal_present)) or not _whole(candidate.get("schema"),1,RATION_PRIORITY_SCHEMA) or not _whole(candidate.get("last_day"),maxi(0,completed_day-1),completed_day) or not _whole(candidate.get("start_day"),0,int(candidate.last_day)):return false
+	if occupational!=candidate.has("occupational") or candidate.size()!=(9 if legacy else 10+int(ration_priority)+int(thermal_present)+int(occupational)) or not _whole(candidate.get("schema"),1,OCCUPATIONAL_SCHEMA) or not _whole(candidate.get("last_day"),maxi(0,completed_day-1),completed_day) or not _whole(candidate.get("start_day"),0,int(candidate.last_day)):return false
 	var first:=int(candidate.start_day);var day:=int(candidate.last_day)
 	if not _whole(candidate.get("ration_days"),0,day-first) or not _whole(candidate.get("total_food"),0,(day-first)*Families.MAX_LIVING) or not _whole(candidate.get("total_water"),0,(day-first)*Families.MAX_LIVING):return false
 	if not candidate.get("states") is Dictionary or not candidate.get("events") is Array or candidate.events.size()>MAX_EVENTS or not candidate.get("summary") is Dictionary:return false
@@ -1192,6 +1241,16 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 	elif not next_families.restore(candidate.get("families"),day,candidate.states,_construction):return false
 	if candidate.states.size()!=next_families.people.size():return false
 	var restored:Dictionary={}
+	var next_injuries:Dictionary={};var next_occupation_start:=-1
+	if occupational:
+		var occ:Variant=candidate.occupational
+		if not occ is Dictionary or occ.size()!=2 or not _whole(occ.get("start_day"),first+1,day) or not occ.get("active") is Dictionary or occ.active.size()>Families.MAX_LIVING:return false
+		next_occupation_start=int(occ.start_day)
+		for id in occ.active:
+			if not id is String or not next_families.people.has(id) or not next_families.adult(id,day):return false
+			var injury:=Occupational.checked(occ.active[id],str(id),day,_world,_construction,production_data)
+			if injury.is_empty() or int(injury.day)<next_occupation_start:return false
+			next_injuries[id]=injury
 	var ids:Array=next_families.people.keys();ids.sort()
 	for id in ids:
 		var st:Variant=candidate.states.get(id)
@@ -1209,10 +1268,10 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 		var expected_cause:=_cause(id,st,historical_day,next_families)
 		var adult:bool=next_families.adult(id,day)
 		if not adult and (st.withholding or st.basic_withholding or st.tax_strike):return false
-		if st.withholding!=(adult and (st.basic_withholding or st.tax_strike or int(st.illness_days)>0)):return false
+		if st.withholding!=(adult and (st.basic_withholding or st.tax_strike or int(st.illness_days)>0 or next_injuries.has(id))):return false
 		if dead and (st.basic_withholding or st.tax_strike or int(st.illness_days)>0 or int(st.sanitation_exposure)>0):return false
 		if dead:
-			if int(st.death_day)<=first or int(st.death_day)<int(person.joined_day) or st.cause not in CAUSES or st.withholding or st.sheltered:return false
+			if next_injuries.has(id) or int(st.death_day)<=first or int(st.death_day)<int(person.joined_day) or st.cause not in CAUSES or st.withholding or st.sheltered:return false
 			if st.profession!=str(person.get("profession","")).left(80):return false
 			if st.cause!=expected_cause:return false
 		elif not st.cause.is_empty() or not st.profession.is_empty() or not expected_cause.is_empty():return false
@@ -1224,8 +1283,9 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 		if not row is Dictionary or row.size()!=4 or not _whole(row.get("day"),previous_day,day) or int(row.day)<=first or row.get("kind")!="event" or not row.get("key") is String or not row.get("text") is String or row.text.is_empty() or row.text.length()>512:return false
 		var suffix:=":"+str(int(row.day))
 		var prefix:String=str(row.key).trim_suffix(suffix)
-		if str(row.key)!=prefix+suffix or prefix not in ["protest:start","protest:end","survival:food_shortage","survival:food_rations_restored","survival:water_shortage","survival:water_rations_restored","survival:hunger_danger","survival:thirst_danger","survival:cold_danger","survival:heat_danger","crisis:illness_start","crisis:illness_end","crisis:strike_start","crisis:strike_end"] or keys.has(row.key):return false
+		if str(row.key)!=prefix+suffix or prefix not in ["protest:start","protest:end","survival:food_shortage","survival:food_rations_restored","survival:water_shortage","survival:water_rations_restored","survival:hunger_danger","survival:thirst_danger","survival:cold_danger","survival:heat_danger","crisis:illness_start","crisis:illness_end","crisis:strike_start","crisis:strike_end","crisis:occupational_injury"] or keys.has(row.key):return false
 		if crisis_legacy and prefix.begins_with("crisis:"):return false
+		if prefix=="crisis:occupational_injury" and (not occupational or int(row.day)<next_occupation_start):return false
 		keys[row.key]=true;previous_day=int(row.day)
 		restored_events.append({"key":row.key,"day":previous_day,"kind":"event","text":row.text})
 	var summary:Dictionary=candidate.summary.duplicate(true)
@@ -1310,6 +1370,6 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 		if through<EXPOSURE_ONSET:return false
 		if str(event.key).begins_with("crisis:illness_start:") and int(exposed_water_days[through-1])!=int(event.day):return false
 	families=next_families;_people=families.people;thermal=next_thermal
-	states=restored;_events=restored_events;_ration_ids=receipt_ids;_vulnerable_rations=ration_priority
+	states=restored;_events=restored_events;_ration_ids=receipt_ids;_vulnerable_rations=ration_priority;_occupational_start=next_occupation_start;_injuries=next_injuries
 	start_day=first;last_day=day;ration_days=receipt_ids.size();total_food=counted_food;total_water=counted_water;last_summary=summary
 	return true

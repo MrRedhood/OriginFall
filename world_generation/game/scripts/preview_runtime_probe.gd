@@ -506,16 +506,33 @@ func _process(_delta:float)->void:
 	var now:=Time.get_ticks_msec()
 	var active:=get_tree().current_scene
 	var scene:Node=active
+	# The startup bootstrap isn't a partially loaded planet. Measure world
+	# entry from the genuine menu request, not the first opening frame.
+	if active!=null and str(active.scene_file_path).ends_with("startup_bootstrap.tscn"):
+		if _exit_after and now-_started>TIMEOUT_MS:
+			_reported=true;set_process(false);print("ORIGINFALL_PREVIEW_PROBE_RESULT ",JSON.stringify({"schema":1,"ok":false,"reason":"startup_menu_timeout"}));get_tree().quit(1)
+		return
 	if active!=null and str(active.scene_file_path).ends_with("world_menu_controller.tscn"):
 		_has_menu=true
+		# A confirmed setup/quick-start/restore uses the same actual world
+		# controller request. Capture that timestamp even when a new UI path
+		# did not activate the legacy StartNewButton.
+		var requested_at:int=int(_p(active,"_started_ms",0))
+		var queued:Variant=_p(active,"_pending",{})
+		if requested_at>0 and queued is Dictionary and not queued.is_empty() and _world_requested<0:
+			_world_requested=requested_at
 		var world_node=_p(active,"world")
 		if world_node==null:
 			var menu=_p(active,"menu")
-			if menu is Control:_menu_page(menu,now)
+			if menu is Control and menu.is_visible_in_tree():_menu_page(menu,now)
 			# A normal user can remain in the menu indefinitely. Only an explicit
 			# headless QA run has a bounded menu timeout.
-			if _exit_after and now-_started>30000:
-				_reported=true;set_process(false);print("ORIGINFALL_PREVIEW_PROBE_RESULT ",JSON.stringify({"schema":1,"ok":false,"reason":"menu_input_timeout"}));get_tree().quit(1)
+			if _exit_after:
+				var loading_requested:=_world_requested>=0
+				var deadline:=TIMEOUT_MS if loading_requested else 30000
+				var since:=_world_requested if loading_requested else _started
+				if now-since>deadline or bool(_p(active,"_loading_failed",false)):
+					_reported=true;set_process(false);print("ORIGINFALL_PREVIEW_PROBE_RESULT ",JSON.stringify({"schema":1,"ok":false,"reason":"world_scene_load_timeout_or_failure" if loading_requested else "menu_input_timeout"}));get_tree().quit(1)
 			return
 		if world_node is Node:scene=world_node
 	# Integrated developer APK contains a second observational probe. This

@@ -1,4 +1,5 @@
 extends "res://game/tests/verify_owned_storage_variants.gd"
+const HaulPanel=preload("res://game/scripts/city_haul_panel.gd")
 const FOOD_IDS=["BLD-000532", "BLD-000533", "BLD-000534", "BLD-000535", "BLD-000536", "BLD-000538", "BLD-000539", "BLD-000540", "BLD-000591", "BLD-000592", "BLD-000593", "BLD-000594", "BLD-000595", "BLD-000596", "BLD-000597", "BLD-000600", "BLD-000102", "PBL-000008", "PBL-000009", "PBL-000010", "PBL-000011", "PBL-000063", "PBL-000064", "PBL-000071", "PBL-000072", "PBL-000074"]
 func run()->void:
 	if "--compact" in OS.get_cmdline_user_args():ProjectSettings.set_setting("application/config/v1_content_tier","v1")
@@ -76,6 +77,19 @@ func run()->void:
 		if r.id==sites[FOOD_IDS[0]]:r.accepted_techs.erase("research."+Shops.aux_gate(FOOD_IDS[0]))
 	check(s.load_snapshot(forged).is_empty() and checkpoint()==saved,"Unentitled paid shell with stored cargo rejected")
 	if not need(step_with_ecology(day+8) and before.values().all(func(id):return s.haul.vehicles[id].status=="ready"),"All 26 actual material-paid named carrier assemblies"):quit(1);return
+	# The actual 26 endpoints exceed the bounded local panel budget. The
+	# owner must still discover all of them around the depot and each
+	# becomes selectable when the player moves nearer.
+	var direct:Array=s.construction.haul_building_view_nearest(dp.lat,dp.lon,320.0,48)
+	check(direct.size()==26 and direct.all(func(row):return row.id in sites.values()),"Exact trusted owner finds all 26 actual paid food sites, no unrelated houses")
+	var actor:Array=[dp.lat,dp.lon]
+	var replies:Array=[]
+	var panel:=HaulPanel.new();root.add_child(panel)
+	panel.bind(func():return s.haul_view(actor[0],actor[1],day),func(raw):return s.haul_quote(raw,actor[0],actor[1],day),func(raw):
+		var reply:Dictionary=s.command_haul(raw,actor[0],actor[1],day)
+		replies.append(reply)
+		return reply)
+	panel.open_panel();panel.set_mobile_touch_style(48,14)
 	var cargo_jobs:Dictionary={};var moved:=0
 	for id in FOOD_IDS:
 		var inst:String=sites[id];var record:Dictionary=s.construction.get_instance(inst);var resource:String=Shops.aux_resources(id)[0]
@@ -85,13 +99,18 @@ func run()->void:
 		var loading:Dictionary=s.construction.local_cache_view(depot,dp.lat,dp.lon,day)
 		var lot:Dictionary=s.command_local_cache({"api":1,"action":"cache_deposit","instance_id":depot,"resource_id":resource,"units":4,"serial":loading.next_serial},dp.lat,dp.lon,day)
 		if not need(lot.ok,"Exact actual food/dairy/egg stock loading depot "+id+" "+str(lot)):quit(1);return
-		var cmd={"api":1,"action":"haul_request","source":depot,"destination":inst,"lot_id":lot.receipt,"vehicle_id":before[id],"serial":s.haul.job_serial+1}
-		var dispatched:Dictionary=s.command_haul(cmd,dp.lat,dp.lon,day)
-		if not need(dispatched.ok,"Actual local cargo dispatch "+id+" "+str(dispatched)):quit(1);return
+		actor[0]=record.lat;actor[1]=record.lon;panel.refresh(true)
+		check(panel.panel_ready and panel._endpoints.has(inst) and panel._endpoints.has(depot) and panel._endpoints.size()<=64,"Actual bounded mobile panel finds each paid endpoint when nearby "+id)
+		if not need(select_id(panel.carrier_picker,before[id]) and select_id(panel.lot_picker,lot.receipt) and select_id(panel.destination_picker,inst) and not panel.request_button.disabled,"Actual paid carrier, genuine lot and food destination selectable "+id+" "+panel.route_details.text):quit(1);return
+		var old_replies:=replies.size()
+		panel.request_button.pressed.emit()
+		if not need(replies.size()==old_replies+1 and replies[-1].ok,"Actual mobile UI submits exact local cargo dispatch "+id+" "+str(replies)):quit(1);return
+		var dispatched:Dictionary=replies[-1]
 		cargo_jobs[id]=dispatched.job.id
 		# Bound work and escrow below existing active-job limits.
 		if cargo_jobs.size()%6==0:
 			if not need(step_with_ecology(day+6),"Real elapsed named-worker local cargo delivery batch"):quit(1);return
+	panel.queue_free();await frames()
 	if not need(step_with_ecology(day+6),"Actual last carrier batch delivered"):quit(1);return
 	for id in FOOD_IDS:
 		var inst:String=sites[id];var record:Dictionary=s.construction.get_instance(inst);var v:Dictionary=s.construction.local_cache_view(inst,record.lat,record.lon,day)
@@ -105,3 +124,10 @@ func run()->void:
 	check(checkpoint()==finished,"Exact post-delivery whole-save roundtrip")
 	print("FOOD_STORAGE_VARIANTS_QA checks=",checks," failures=",failures," sites=",sites.size()," witnessed_resources=",unique.size()," deposited_units=",FOOD_IDS.size()*4," delivered_units=",moved," named_carrier_shifts=",worked," day=",day)
 	quit(int(failures>0))
+
+func select_id(picker:OptionButton,value:String)->bool:
+	for i in picker.item_count:
+		if picker.get_item_metadata(i)==value:
+			picker.select(i);picker.item_selected.emit(i)
+			return picker.get_selected_metadata()==value
+	return false

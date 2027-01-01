@@ -53,6 +53,7 @@ func run()->void:
 	if controller.storage.save_exists(SEED):
 		printerr("Test seed already exists, will not modify it");quit(1);return
 	controller.menu._start_new()
+	await controller.await_world_instance()
 	var scene=controller.world
 	check(scene!=null,"actual menu Start New opens world")
 	if scene==null:quit(1);return
@@ -113,7 +114,7 @@ func run()->void:
 	var area_ui=scene.cultivation_panel
 	var area_labels:Array[String]=[]
 	for index in area_ui.area_task.item_count:area_labels.append(area_ui.area_task.get_item_text(index))
-	check(area_ui.area_box.visible and area_labels==["Collect wood","Collect stones","Search for seeds","Search for crops","Gather herbs","Search for domestic animals","Collect spring water","Collect salt crust","Collect gypsum","Collect native copper","Collect cassiterite"] and CultivationPanel.AREA_ACTIONS==["wood","stone","seeds","crops","herbs","animals","spring_water","halite","gypsum_rock","native_copper","cassiterite"] and not area_ui.seed_search_button.visible,"Exact eleven named citizen orders preserve original collection and add finite mineral sources")
+	check(area_ui.area_box.visible and area_labels==["Collect wood","Collect stones","Search for seeds","Search for crops","Gather herbs","Search for domestic animals","Collect spring water","Collect salt crust","Collect gypsum","Collect native copper","Collect cassiterite","Collect kaolin clay","Collect chalcopyrite ore","Collect bornite ore","Collect chalcocite ore","Collect malachite ore","Collect azurite ore","Collect cassiterite ore","Collect gypsum ore","Collect kaolinite ore","Collect magnetite ore","Collect hematite ore","Collect goethite ore","Collect coastal beach pebbles","Collect coastal driftwood"] and CultivationPanel.AREA_ACTIONS==["wood","stone","seeds","crops","herbs","animals","spring_water","halite","gypsum_rock","native_copper","cassiterite","kaolin_clay","chalcopyrite_ore","bornite_ore","chalcocite_ore","malachite_ore","azurite_ore","cassiterite_ore","gypsum_ore","kaolinite_ore","magnetite_ore","hematite_ore","goethite_ore","coastal_beach_pebble","coastal_driftwood"] and not area_ui.seed_search_button.visible,"Exact twenty-five named citizen orders preserve original collection and add finite mineral sources")
 	area_ui.area_pick.button_pressed=true
 	var area_center:Vector2=scene.camera.get_viewport().get_visible_rect().size*0.5
 	var area_press:=InputEventScreenTouch.new();area_press.position=area_center;area_press.index=0;area_press.pressed=true
@@ -459,16 +460,23 @@ func run()->void:
 		for person in thermal_roster.people:
 			person.thermal_feels="comfortable";person.need_alert=""
 		var thermal_indices:Array=[]
+		var thermal_pixels:Array=[]
 		for index in scene.settler_view.actors:
-			if index<thermal_roster.people.size() and scene.settler_view.actors[index].position.distance_to(scene.target)<=scene.settler_view.THERMAL_MARKER_DISTANCE:thermal_indices.append(index)
+			var actor:Node3D=scene.settler_view.actors[index]
+			if index>=thermal_roster.people.size() or actor.position.distance_to(scene.target)>scene.settler_view.THERMAL_MARKER_DISTANCE:continue
+			var head:Variant=scene.settler_view._status_head(actor,index)
+			if not head is Vector3 or scene.camera.is_position_behind(actor.to_global(head)):continue
+			var pixel:Vector2=scene.camera.unproject_position(actor.to_global(head))
+			if not root.get_visible_rect().grow(-15).has_point(pixel) or thermal_pixels.any(func(p):return p.distance_to(pixel)<scene.settler_view.THERMAL_MARKER_SCREEN_GAP):continue
+			thermal_indices.append(index);thermal_pixels.append(pixel)
 			if thermal_indices.size()==2:break
 		check(thermal_indices.size()==2,"Two actual nearby rendered citizens available for compact thermal marker check")
 		if thermal_indices.size()==2:
 			thermal_roster.people[thermal_indices[0]].thermal_feels="cold";thermal_roster.people[thermal_indices[1]].thermal_feels="hot"
 		scene.settler_view._sync_thermal_indicators(thermal_roster.people,scene.target,38.0)
 		var labels:Array=scene.settler_view._thermal_markers.values()
-		check(labels.size()==2 and labels.any(func(marker):return marker.text=="COLD") and labels.any(func(marker):return marker.text=="HOT"),"Actual imported citizen actors show distinct overhead status labels at compact size")
-		check(labels.all(func(marker):return marker.fixed_size and marker.font_size==32 and scene.settler_view.actors.values().has(marker.get_parent())),"Actual markers follow imported citizen actors and fixed-size readability settings")
+		check(labels.size()==2 and labels.any(func(marker):return marker.get_meta("status","")=="cold") and labels.any(func(marker):return marker.get_meta("status","")=="hot"),"Actual imported citizen actors show distinct overhead original status pictograms at compact size")
+		check(labels.all(func(marker):return marker.fixed_size and marker.texture!=null and marker.texture.get_width()==48 and not marker.no_depth_test and scene.settler_view.actors.values().has(marker.get_parent())),"Actual markers follow imported citizen actors and fixed-size readability settings")
 		for person in thermal_roster.people:person.thermal_feels="comfortable"
 		scene.settler_view._sync_thermal_indicators(thermal_roster.people,scene.target,scene.zoom)
 		check(scene.settler_view.thermal_indicator_count()==0 and JSON.stringify(scene.workshop.survival.snapshot()).sha256_text()==thermal_state_hash,"Clearing actual V1 presentation indicators is read-only")
@@ -480,7 +488,7 @@ func run()->void:
 			thermal_roster.people[thermal_indices[1]].need_alert="illness"
 			scene.settler_view._sync_thermal_indicators(thermal_roster.people,scene.target,38.0)
 			labels=scene.settler_view._thermal_markers.values()
-			check(labels.size()==2 and labels.any(func(marker):return marker.text=="THIRST") and labels.any(func(marker):return marker.text=="SICK") and not labels.any(func(marker):return marker.text=="HOT"),"Actual imported actor markers prioritize acute needs over temperature")
+			check(labels.size()==2 and labels.any(func(marker):return marker.get_meta("status","")=="thirst") and labels.any(func(marker):return marker.get_meta("status","")=="illness") and not labels.any(func(marker):return marker.get_meta("status","")=="hot"),"Actual imported actor markers prioritize acute needs over temperature")
 			for person in thermal_roster.people:
 				person.thermal_feels="comfortable";person.need_alert=""
 			scene.settler_view._sync_thermal_indicators(thermal_roster.people,scene.target,38.0)
@@ -652,6 +660,7 @@ func run()->void:
 	controller._return_to_menu()
 	await process_frame
 	controller._start_world(SEED,true)
+	await controller.await_world_instance()
 	var reopened=controller.world
 	check(await wait_for(func():return reopened!=null and reopened.worker==null and reopened.world is V and reopened.workshop!=null and reopened.workshop.camp!=null and reopened.workshop_save=="",90000),"menu restore reopens same virtual game")
 	if reopened!=null and reopened.workshop!=null and reopened.workshop.camp!=null:
@@ -762,6 +771,7 @@ func run()->void:
 			F.store_string(JSON.stringify({"payload":payload,"sha256":payload.sha256_text()}));F.close()
 			var original:=FileAccess.get_sha256(old_path)
 			controller._start_world(OLD_SEED,true)
+			await controller.await_world_instance()
 			var archived=controller.world
 			check(await wait_for(func():return archived.worker==null and archived.label.text.contains("full recovery build"),30000),"V1 explicitly directs archived save to recovery build")
 			check(FileAccess.get_sha256(old_path)==original and archived.world.atlas.is_empty(),"legacy save bytes protected, no implicit migration")

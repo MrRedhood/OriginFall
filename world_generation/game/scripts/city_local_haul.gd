@@ -200,7 +200,7 @@ func endpoint_views(lat:float,lon:float,day:int)->Array:
 	# nearest render projection is already bounded; no full-world cache
 	# lot or record copying for thousands of off-window stockyards.
 	if owner.tile_placement_enabled():
-		for b in owner.building_view_nearest(lat,lon,REACH*2.0,48,Cache.LOCAL_HAUL_ADDITIONS):
+		for b in owner.haul_building_view_nearest(lat,lon,REACH*2.0,48):
 			if b.status not in ["complete","repairing"] or _site(str(b.id),false).is_empty():continue
 			nearest_local.append({"distance":float(b.distance_m),"id":str(b.id),"building":b})
 			if nearest_local.size()>=MAX_LOCAL_ENDPOINT_VIEWS:break

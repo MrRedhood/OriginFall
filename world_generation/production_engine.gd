@@ -147,7 +147,7 @@ func commit_redevelopment_salvage(old_id:String,refund:Dictionary,new_id:String,
 ## aboveground straw at the same day boundary. The farm owner computes the
 ## weather-adjusted yield and owns all progression. No intermediary partial
 ## stock is visible; this internal transaction cannot be invoked by UI.
-func commit_wheat_harvest(harvest_id:String,grain:int,straw:int,damage_bp:int=-1,fertile_tiles:int=0,early_growth_days:int=-1,planted_area:int=-1,seed_pct:int=0)->bool:
+func commit_wheat_harvest(harvest_id:String,grain:int,straw:int,damage_bp:int=-1,fertile_tiles:int=0,early_growth_days:int=-1,planted_area:int=-1,seed_pct:int=0,seed_input:String="bread_wheat")->bool:
 	if not _ready() or clock%24!=0:return _fail("Invalid crop harvest boundary")
 	var parts:=harvest_id.split(":")
 	if parts.size()!=4 or parts[0]!="farm" or not parts[1].is_valid_int() or not parts[2].begins_with("FIELD-CYCLE-") or parts[3]!="harvest":return _fail("Invalid wheat harvest receipt")
@@ -155,8 +155,9 @@ func commit_wheat_harvest(harvest_id:String,grain:int,straw:int,damage_bp:int=-1
 	if serial.length()!=5 or not serial.is_valid_int() or int(serial)<1 or parts[2]!="FIELD-CYCLE-%05d"%int(serial):return _fail("Invalid wheat cycle identity")
 	var prefix:=harvest_id.trim_suffix(":harvest")
 	var seed:Dictionary=_reservations.get(prefix+":seed",{})
-	if seed.get("status")!="consumed" or not seed.get("requirements") is Dictionary or seed.requirements.size() not in [1,2] or not _whole(seed.requirements.get("bread_wheat"),1,40000) or not _whole(seed.get("hour"),0,clock-1):return _fail("No exact consumed wheat planting stock")
-	var paid_seed:=int(seed.requirements.bread_wheat)
+	if seed_input not in ["bread_wheat","selected_planting_bread_wheat"]:return _fail("Invalid exact wheat planting stock")
+	if seed.get("status")!="consumed" or not seed.get("requirements") is Dictionary or seed.requirements.size() not in [1,2] or not _whole(seed.requirements.get(seed_input),1,40000) or not _whole(seed.get("hour"),0,clock-1):return _fail("No exact consumed wheat planting stock")
+	var paid_seed:=int(seed.requirements[seed_input])
 	var area:=paid_seed
 	# Researched seed efficiency reduces consumed propagation stock, not
 	# the planted rectangle, yield or work. Only the actual farm owner
@@ -180,8 +181,8 @@ func commit_wheat_harvest(harvest_id:String,grain:int,straw:int,damage_bp:int=-1
 	if seed.requirements.size()==2:
 		var dose:=ceili(area/10.0)
 		for key in seed.requirements:
-			if key=="bread_wheat":continue
-			if not str(key).ends_with("_manure") or not catalog.has_resource(key) or not _whole(seed.requirements[key],dose,dose):return _fail("Invalid field amendment")
+			if key==seed_input:continue
+			if not (str(key).ends_with("_manure") or key=="sugarcane_residue_compost") or not catalog.has_resource(key) or not _whole(seed.requirements[key],dose,dose):return _fail("Invalid field amendment")
 		if area<2 or damage_bp<0 or damage_bp>5000 or damage_bp%200!=0:return _fail("Invalid amended wheat harvest")
 		var potential:=yield_area*3+floori(yield_area*3*0.2)
 		if grain!=maxi(1,floori(float(potential*(10000-damage_bp)*ripe)/float(10000*WHEAT_GROWTH_DAYS))) or straw!=floori(float(yield_area*(10000-damage_bp)*ripe)/float(10000*WHEAT_GROWTH_DAYS)):return _fail("Inconsistent amended grain and straw")

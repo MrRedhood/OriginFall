@@ -111,7 +111,8 @@ func run()->void:
 		ck(bill.status=="consumed" and bill.requirements==d.stages[i].materials,"Exact paid original material bill")
 	var original:=checkpoint(w,s,e,camp)
 	var view:Dictionary=s.material_trade_view(trade_site.id,trade_site.lat,trade_site.lon,day)
-	ck(view.ok and view.rows.size()==Trade.INITIAL.size() and Trade.LEGACY_INITIAL.size()==5 and Trade.NEW_GOODS.size()==12 and view.player_balance==0 and view.merchant_balance==12000 and view.rows.all(func(row):return int(row.merchant)==int(Trade.INITIAL[row.id])),"Explicit finite abstract counterpart lot; no player stock injection")
+	ck(view.ok and exact_early_trade_rows(s,view.rows,true) and Trade.LEGACY_INITIAL.size()==5 and Trade.NEW_GOODS.size()==12 and view.player_balance==0 and view.merchant_balance==12000,"Explicit finite abstract counterpart lot, exact era-eligible zero-stock exports; no player stock injection")
+	var expected_goods:int=view.rows.size()
 	var remote:Array=w.geodesic(trade_site.lat,trade_site.lon,240,0)
 	ck(not s.material_trade_quote(trade_site.id,"sale","oak_log",1,remote[0],remote[1],day).ok and not s.material_trade_quote(starter.id,"sale","oak_log",1,starter.lat,starter.lon,day).ok,"Remote or wrong site cannot trade")
 	ck(not s.material_trade_quote(trade_site.id,"buy","oak_log",1,trade_site.lat,trade_site.lon,day).ok and not s.material_trade_quote(trade_site.id,"sale","oak_log",25,trade_site.lat,trade_site.lon,day).ok and not s.material_trade_quote(trade_site.id,"sale","oak_log",1.5,trade_site.lat,trade_site.lon,day).ok,"Zero buyer credits and invalid quantities rejected")
@@ -138,7 +139,7 @@ func run()->void:
 	# Refreshing an open dropdown must never reinterpret a held tap on
 	# an old index after search/stock changes the rendered row list.
 	desk._resource.show_popup();await process_frame
-	if not ck(desk._resource.get_popup().visible and desk._resource.item_count==17,"Actual trade dropdown open with all original goods"):quit(1);return
+	if not ck(desk._resource.get_popup().visible and desk._resource.item_count==expected_goods,"Actual trade dropdown open with all original goods"):quit(1);return
 	desk._search.text="oak_log";desk._search.text_changed.emit(desk._search.text);await process_frame
 	if not ck(not desk._resource.get_popup().visible and desk._resource.item_count==1 and desk._selected_id()=="oak_log","Changed filtered rows close prior popup and preserve exact still-present ID"):quit(1);return
 	desk._resource.show_popup();await process_frame
@@ -160,7 +161,7 @@ func run()->void:
 	if not ck(desk._search.has_focus(),"Actual physical touch focuses trade search"):quit(1);return
 	for ch in "OAK LOG":
 		var key:=InputEventKey.new();key.pressed=true;key.unicode=ch.unicode_at(0);key.keycode=ch.unicode_at(0);root.push_input(key,false);await process_frame
-	ck(desk._search.text=="OAK LOG" and desk._goods.size()==1 and desk._selected_id()=="oak_log" and desk._filter_status.text.contains("1 / 17"),"Typed case-insensitive multiword name/ID search retains exact selected good")
+	ck(desk._search.text=="OAK LOG" and desk._goods.size()==1 and desk._selected_id()=="oak_log" and desk._filter_status.text.contains("1 / %d"%expected_goods),"Typed case-insensitive multiword name/ID search retains exact selected good")
 	desk.quote_button.pressed.emit()
 	ck(not desk.confirm_button.disabled and desk._quote.resource=="oak_log","Filtered exact good still reviews a real quote")
 	desk._search.text="unavailable-zz999";desk._search.text_changed.emit(desk._search.text)
@@ -168,10 +169,10 @@ func run()->void:
 	desk.confirm_button.pressed.emit();desk.max_button.pressed.emit()
 	ck(checkpoint(w,s,e,camp)==original,"No-match direct and Max actions alter neither ledger")
 	desk._search.text="";desk._search.text_changed.emit("")
-	ck(desk._goods.size()==17 and desk._resource.selected<0 and desk.confirm_button.disabled and desk.max_button.disabled,"Clearing search does not silently choose a replacement resource")
+	ck(desk._goods.size()==expected_goods and desk._resource.selected<0 and desk.confirm_button.disabled and desk.max_button.disabled,"Clearing search does not silently choose a replacement resource")
 	var category:String=view.rows.filter(func(r):return r.id=="oak_log")[0].category
 	desk._search.text=category;desk._search.text_changed.emit(category)
-	if not ck(not category.is_empty() and desk._goods.any(func(r):return r.id=="oak_log") and desk._goods.size()<17 and desk._resource.selected<0,"Exact category search narrows current authority goods without assigning a resource"):quit(1);return
+	if not ck(not category.is_empty() and desk._goods.any(func(r):return r.id=="oak_log") and desk._goods.size()<expected_goods and desk._resource.selected<0,"Exact category search narrows current authority goods without assigning a resource"):quit(1);return
 	desk._search.text="oak_log";desk._search.text_changed.emit(desk._search.text)
 	if not ck(desk._goods.size()==1 and select_resource(desk._resource,"oak_log") and not desk._filter_status.text.contains("Select a good"),"Exact asset ID search lets player explicitly reselect that good and clears the selection prompt"):quit(1);return
 	desk._search.text="";desk._search.text_changed.emit("")
@@ -189,7 +190,7 @@ func run()->void:
 	panel._tab_scroll.ensure_control_visible(desk._stocked)
 	for i in 6:await process_frame
 	await trade_pointer(trade_rect(desk._stocked).get_center(),true);await trade_pointer(trade_rect(desk._stocked).get_center(),false)
-	ck(not desk._stocked.button_pressed and desk._goods.size()==17 and desk._selected_id()=="oak_log","Disabling Stocked restores full genuine menu and retains selected good")
+	ck(not desk._stocked.button_pressed and desk._goods.size()==expected_goods and desk._selected_id()=="oak_log","Disabling Stocked restores full genuine menu and retains selected good")
 	desk._units.value=1;desk.quote_button.pressed.emit()
 	if not ck(not desk.confirm_button.disabled and desk._quote.resource=="oak_log","Real quote available for direct identity guard test"):quit(1);return
 	for index in desk._resource.item_count:
@@ -326,3 +327,22 @@ func run()->void:
 	ck(Trade.standing(20)==5 and Trade.discount(20,24)==9 and Trade.discount(20,1)==0,"Highest tariff preserves merchant margin")
 	print("PLAYER_MATERIAL_TRADE_QA checks=",checks," failures=",failures," day=",day," sold_logs=10 bought_clay=10 player_before=0 player_after=10 merchant_after=11990 state_sha256=",h)
 	s.close_site_clearance();quit(1 if failures else 0)
+
+# Historical ordinary goods remain exact while newly admitted manufactured
+# goods may appear as zero-origin export-only rows at their actual era.
+# Derive the complete expected set from the authored output catalog, not
+# the view count itself. No external import is admitted in these early rows.
+func exact_early_trade_rows(owner,rows:Array,opening_base:bool=false)->bool:
+	var expected:Dictionary=Trade.INITIAL.duplicate()
+	var exports:Dictionary={}
+	for id in Trade.TextileExports.ids()+Trade.WoodExports.ids()+Trade.MasonryExports.ids():
+		if owner.catalog.has_resource(id) and owner.catalog.era_allows(owner.current_era(),str(owner.catalog.resource(id).get("era",""))):
+			expected[id]=0;exports[id]=true
+	var seen:Dictionary={}
+	for row in rows:
+		if not expected.has(row.id) or seen.has(row.id):return false
+		seen[row.id]=true
+		if exports.has(row.id):
+			if row.merchant!=0 or not row.get("sale_only",false) or not row.get("player_sales_only",false) or row.buy_price!=0 or row.sell_price!=Trade.sale_only_price(row.id):return false
+		elif opening_base and int(row.merchant)!=int(expected[row.id]):return false
+	return seen.size()==expected.size()

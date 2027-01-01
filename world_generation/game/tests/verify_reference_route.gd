@@ -3,6 +3,7 @@ const W=preload("res://game/scripts/virtual_world.gd")
 const E=preload("res://game/scripts/animal_ecology.gd")
 const Plants=preload("res://plant_ecology.gd")
 const Session=preload("res://game/scripts/independent_session.gd")
+const Construction=preload("res://game/scripts/building_construction.gd")
 const Camp=preload("res://game/scripts/settler_camp.gd")
 const CensusPanel=preload("res://game/scripts/construction_panel.gd")
 const Playability=preload("res://game/scripts/city_playability.gd")
@@ -20,9 +21,9 @@ const Profiles=preload("res://game/scripts/asset_profiles.gd")
 const Guide=preload("res://game/scripts/recipe_book_panel.gd")
 const Blueprint=preload("res://game/scripts/city_blueprint_planner.gd")
 const Tiles=preload("res://game/scripts/construction_tiles.gd")
-# The former BLD-000153 probe now has a separate paid related alias; use
-# a still-blocked exact staged disaster-shelter reference, not its fake effect.
-const ReferenceID="PBL-000160"
+# Earlier PBL-000160 now has actual paid weather-refuge support. The
+# advanced microgrid shelter remains a distinct historical reference.
+const ReferenceID="PBL-000169"
 const StarterID="BLD-000031"
 
 func frames()->void:
@@ -53,6 +54,8 @@ func run()->void:
 		var previewed:Array=[]
 		view.preview_requested.connect(func(id):previewed.append(id))
 		var before:=JSON.stringify([s.construction.snapshot(),s.production.snapshot(),s.research.snapshot()],"",true,true)
+		var active:Dictionary=s.construction.definition("PBL-000160")
+		ck(not active.is_empty() and Playability.building(active,s.catalog,s.construction).effects==["temporary_weather_refuge"],tier+" former shelter now has actual paid temporary weather refuge effect only")
 		var d:Dictionary=s.construction.definition(ReferenceID)
 		ck(not d.is_empty() and Playability.building(d,s.catalog,s.construction).status==Playability.REFERENCE,tier+" exact historical shell classified reference")
 		var footprint:=Tiles.dimensions(d,0)
@@ -60,7 +63,20 @@ func run()->void:
 		var paste:=Blueprint.quote(s,{"layout":layout,"anchor":camp,"rotation":0},0)
 		ck(not paste.ok and str(paste.reason).contains("Reference-only design cannot be pasted"),tier+" exact historical shell cannot enter ordinary district paste")
 		view.open();await frames()
-		ck(view.entries.size()==47 and view.entries.all(func(row):return row.id!=ReferenceID),tier+" default hides exact historical shell")
+		# Independently derive all unlocked actionable IDs from the authoritative
+		# definition/research state, not the UI's own filtered entry list.
+		var context:Dictionary=s.context(camp[0],camp[1])
+		var expected:Array=[]
+		for plan in s.construction.definitions():
+			if Playability.building(plan,s.catalog,s.construction).status==Playability.REFERENCE:continue
+			if not str(context.get("research_gates",{}).get(plan.id,"")).is_empty():continue
+			if Construction.ERA_ORDER.find(context.era)<Construction.ERA_ORDER.find(Camp.required(plan,Construction.ERA_ORDER,true)):continue
+			if not plan.techs.all(func(tech):return tech in context.techs):continue
+			expected.append(plan.id)
+		expected.sort()
+		var visible_ids:Array=view.entries.map(func(row):return row.id)
+		visible_ids.sort()
+		ck(visible_ids==expected and StarterID in expected and ReferenceID not in expected,tier+" default exactly exposes every actionable starter and excludes reference shell; expected="+str(expected.size())+" actual="+str(visible_ids.size()))
 		await click(view.all_plans)
 		await click(view.tabs[Menu.GROUPS.find("All")])
 		view.search.text=ReferenceID;view._populate();await frames()

@@ -48,7 +48,7 @@ func run()->void:
 	var day:=10
 	if not ck(s.current_era()=="Copper Age" and buy_gate(s,"currency_metal",day),"Actual elapsed Copper Age and ordered currency metal research"):quit(1);return
 	var view:Dictionary=s.material_trade_view(yard.id,yard.lat,yard.lon,day)
-	if not ck(view.ok and view.rows.size()==17 and view.rows.all(func(row):return not Trade.IMPORTS.has(row.id)) and not s.material_trade_quote(yard.id,"buy","cast_bronze",1,yard.lat,yard.lon,day).ok,"Imports remain hidden before actual later era"):quit(1);return
+	if not ck(view.ok and exact_early_trade_rows(s,view.rows) and view.rows.all(func(row):return not Trade.IMPORTS.has(row.id)) and not s.material_trade_quote(yard.id,"buy","cast_bronze",1,yard.lat,yard.lon,day).ok,"Imports remain hidden before actual later era"):quit(1);return
 	var sale:Dictionary=s.material_trade_quote(yard.id,"sale","oak_log",24,yard.lat,yard.lon,day)
 	var logs:int=s.production.available("oak_log")
 	if not ck(sale.ok and s.command_material_trade(trade_cmd(sale),yard.lat,yard.lon,day).ok and s.money.public_balance==72 and s.production.available("oak_log")==logs-24 and s.production.reservation(Trade.receipt("sale",1,yard.id)).requirements=={"oak_log":24},"Actual naturally collected logs sold earn exactly 72 OC"):quit(1);return

@@ -1,0 +1,79 @@
+extends SceneTree
+const HUD=preload("res://game/scripts/world_hud_layout.gd")
+const Catalog=preload("res://production_catalog.gd")
+const Benchmark=preload("res://game/scripts/virtual_benchmark_overlay.gd")
+const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
+var checks=0
+var fails=0
+var clicks:Array=[]
+var hud
+func ck(ok:bool,msg:String)->void:
+	checks+=1
+	if not ok:fails+=1;push_error(msg)
+func frames(n:int=8)->void:
+	for i in n:await process_frame
+func _initialize()->void:call_deferred("run")
+func rect(c:Control)->Rect2:
+	return Rect2(Geometry.point(c,Vector2.ZERO),Geometry.point(c,c.size)-Geometry.point(c,Vector2.ZERO))
+func press(c:Control)->void:
+	var p:=Geometry.point(c,c.size*.5)
+	for down in [true,false]:
+		var ev:=InputEventMouseButton.new();ev.position=p;ev.global_position=p;ev.button_index=MOUSE_BUTTON_LEFT;ev.pressed=down
+		root.push_input(ev,false)
+		await process_frame
+	await frames()
+func run()->void:
+	root.content_scale_size=Vector2i(960,600)
+	root.content_scale_mode=Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	root.content_scale_factor=.75
+	root.content_scale_aspect=Window.CONTENT_SCALE_ASPECT_EXPAND
+	var ui:=Control.new();root.add_child(ui);ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var labels=[]
+	for i in 4:
+		var l:=Label.new();ui.add_child(l);labels.append(l)
+	var commands=[];var actions=[]
+	for i in 8:
+		var b:=Button.new();b.text="Action";ui.add_child(b);commands.append(b);b.pressed.connect(func():clicks.append(i))
+	for i in 4:
+		var b:=Button.new();b.text="Build";ui.add_child(b);actions.append(b);b.pressed.connect(func():clicks.append(i+10))
+	var m:=Button.new();ui.add_child(m)
+	var clock:=HBoxContainer.new();ui.add_child(clock);var picker:=OptionButton.new();clock.add_child(picker)
+	var map:=TextureRect.new();ui.add_child(map);map.hide()
+	hud=HUD.new();hud.configure(ui,labels[0],labels[1],labels[2],commands,actions,m,clock,map,labels[3])
+	hud.configure_needs(func():return {},Callable())
+	hud.configure_stocks(func():return {"oak_branch":54,"maple_log":18,"rainwater":14})
+	var catalog=Catalog.new();ck(catalog.valid,"real catalog valid")
+	hud.enable_city_layout(func(group):clicks.append(group),func():return {"population":30,"temperature":23,"research_points":0},func():return {"oak_branch":54,"maple_log":18,"rainwater":14},catalog)
+	hud.configure_city_journal(func():return {"day":15,"entries":[{"day":15,"text":"Thirty citizens settled"}]},Callable())
+	hud.configure_city_research(func():return {},Callable())
+	hud.configure_city_finance(func():return {})
+	hud.configure_city_workforce(func():return {})
+	hud.configure_city_planning(func():clicks.append("plan"))
+	hud._refresh_city_stock_detail()
+	var bench=Benchmark.new();root.add_child(bench)
+	for screen in [Vector2i(640,320),Vector2i(1600,720)]:
+		root.size=screen;await frames(12)
+		var bounds:=Rect2(Vector2.ZERO,Vector2(screen)).grow(1.5)
+		for c in [hud._map_button,hud._status_button,hud._needs_button,hud._menu,hud._pause_button,hud._speed_picker,hud._city_stats,hud._city_stock_scroll,hud._city_dock_scroll,hud._journal_button,bench._toggle]:
+			ck(bounds.encloses(rect(c)),"physical bounds "+str(screen)+" "+c.name+" "+str(rect(c)))
+		for c in [hud._map_button,hud._status_button,hud._needs_button,hud._menu,hud._pause_button,hud._speed_picker,hud._journal_button,bench._toggle]:
+			ck(rect(c).size.x>=47.5 and rect(c).size.y>=47.5,"48px tap "+str(screen)+" "+c.name+" "+str(rect(c)))
+		ck(hud._map_button.text.is_empty(),"icon only map")
+		ck(not bench._panel.visible,"benchmark closed")
+		ck(not rect(hud._city_stats).intersects(rect(hud._map_button)),"stats no map overlap")
+		ck(not rect(hud._city_stats).intersects(rect(hud._speed_picker)),"stats no speed overlap")
+		ck(not rect(hud._city_stock_scroll).intersects(rect(hud._journal_button)),"stock/event separate")
+		ck(not rect(hud._city_stock_scroll).intersects(rect(hud._city_dock_scroll)),"stock/dock separate")
+		var timber:Button=hud._stock_group_buttons["Timber"]
+		ck(timber.text=="Timber\n72","exact live amount")
+		await press(timber);ck(hud._stock_dialog.visible,"real inventory opens");hud.close_details_if_open()
+		if hud._dock_next.visible:
+			var prior:int=hud._city_dock_scroll.scroll_horizontal
+			await press(hud._dock_next);ck(hud._city_dock_scroll.scroll_horizontal>prior,"actual next arrow")
+			await press(hud._dock_prev);ck(hud._city_dock_scroll.scroll_horizontal==prior,"actual previous arrow")
+		hud._city_dock_scroll.ensure_control_visible(hud._city_categories[0]);await frames()
+		await press(hud._city_categories[0]);ck("Homes" in clicks,"actual category handler")
+		print("HUD ",screen," top=",rect(hud._city_stats)," clock=",rect(clock)," dock=",rect(hud._city_dock_scroll)," rail=",rect(hud._city_stock_scroll)," event=",rect(hud._journal_button)," stats toggle=",rect(bench._toggle)," arrows=",hud._dock_next.visible," dock required=",hud._city_dock_row.get_combined_minimum_size())
+		await frames()
+	print("COMPACT_CITY_HUD_QA checks=",checks," failures=",fails)
+	quit(1 if fails else 0)

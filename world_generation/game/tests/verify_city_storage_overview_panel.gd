@@ -11,6 +11,7 @@ func run()->void:
 	controller.menu.show_play();controller.menu.seed_editor.text=str(STORE_SEED)
 	if controller.storage.save_exists(STORE_SEED):printerr("Existing QA seed; refusing overwrite");quit(1);return
 	controller.menu._start_new()
+	await controller.await_world_instance()
 	var scene=controller.world
 	if scene==null:quit(1);return
 	var ready:=await wait_for(func():return scene.workshop!=null and scene.workshop.ready and scene.camp_picker!=null and not scene.camp_picker.confirm.disabled and scene.living.focus_job==null and scene.living.requested.is_empty(),90000)

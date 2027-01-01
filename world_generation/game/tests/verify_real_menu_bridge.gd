@@ -20,6 +20,7 @@ func _run()->void:
 	var seed_input:LineEdit=menu.menu.find_child("WorldSeed",true,false)
 	seed_input.text="20261227";seed_input.text_changed.emit(seed_input.text)
 	menu.menu.find_child("StartNewButton",true,false).pressed.emit()
+	await menu.await_world_instance()
 	if not await CampStart.place(self,menu.world):
 		push_error("Start New must accept the campfire before gameplay");quit(1);return
 	check(await _wait_world(menu),"Actual Play / Start New launches seeded world")
@@ -37,6 +38,7 @@ func _run()->void:
 	var load_button=menu.menu.find_child("LoadSeed_20261227",true,false)
 	check(load_button!=null,"Actual saved world listed")
 	if load_button!=null:load_button.pressed.emit()
+	await menu.await_world_instance()
 	check(await _wait_world(menu),"Load world launches exact seed")
 	end=Time.get_ticks_msec()+25000
 	while menu.world!=null and menu.world.workshop_save!="" and Time.get_ticks_msec()<end:await create_timer(.1).timeout

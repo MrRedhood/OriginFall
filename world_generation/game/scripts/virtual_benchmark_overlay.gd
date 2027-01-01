@@ -52,8 +52,9 @@ func _ready()->void:
 	add_child(controls)
 	_toggle=Button.new()
 	_toggle.name="BenchmarkToggle"
-	_toggle.text="Benchmark"
-	_toggle.custom_minimum_size=Vector2(126,48)
+	_toggle.text="Stats"
+	_toggle.tooltip_text="Open performance benchmark and sampling"
+	_toggle.custom_minimum_size=Vector2(48,48)
 	_toggle.toggle_mode=true
 	_toggle.toggled.connect(set_open)
 	controls.add_child(_toggle)
@@ -102,12 +103,12 @@ func _ready()->void:
 ## A 640×320 landscape viewport stretches the logical UI; keep controls
 ## accessible while retaining the compact right-hand panel.
 func _adapt_touch()->void:
-	for pair in [[_toggle,126.0],[_window_choice,126.0],[_duration,86.0],[_sample,126.0],[_copy_button,126.0]]:
+	for pair in [[_toggle,48.0],[_window_choice,126.0],[_duration,86.0],[_sample,126.0],[_copy_button,126.0]]:
 		var control:Control=pair[0]
 		if not is_instance_valid(control):continue
 		var transform:=ScreenGeometry.window_from_local(control)
 		var sx:=maxf(0.01,transform.x.length());var sy:=maxf(0.01,transform.y.length())
-		control.custom_minimum_size=Vector2(maxf(pair[1],ceilf(48.0/sx)),maxf(44.0,ceilf(48.0/sy)))
+		control.custom_minimum_size=Vector2(maxf(pair[1],ceilf(48.0/sx)),maxf(36.0 if control==_toggle else 44.0,ceilf(48.0/sy)))
 
 ## Modal actions own touch input, and an interrupted sample is not a result.
 func set_interaction_enabled(enabled:bool)->void:

@@ -56,6 +56,7 @@ func run()->void:
 	controller.menu.seed_editor.text=str(CLIMATE_SEED)
 	if controller.storage.save_exists(CLIMATE_SEED):check(false,"Dedicated QA seed already exists");controller.queue_free();await process_frame;quit(1);return
 	controller.menu.start_button.pressed.emit()
+	await controller.await_world_instance()
 	var scene=controller.world
 	check(scene!=null and scene.requested_climate=="harsh","Menu passes committed choice into real world")
 	if scene==null:controller.queue_free();await process_frame;quit(1);return

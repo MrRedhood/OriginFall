@@ -6,7 +6,10 @@ static func place(tree:SceneTree,scene,east_m:float=0.0)->bool:
 	if scene==null or scene.camp_picker==null:return false
 	var deadline:=Time.get_ticks_msec()+150000
 	var button:Button=scene.camp_picker.confirm
-	while button.disabled and Time.get_ticks_msec()<deadline:
+	# A real tap cannot pass through the controller's loading surface,
+	# even when the camp candidate briefly validates before chunks publish.
+	var controller=scene.get_parent()
+	while (button.disabled or (controller!=null and controller.has_method("is_loading_world") and controller.is_loading_world())) and Time.get_ticks_msec()<deadline:
 		await tree.create_timer(.05).timeout
 	if east_m!=0 and not button.disabled:
 		# Keep the chosen camp away from the protected clearance test tree.

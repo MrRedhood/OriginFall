@@ -29,6 +29,7 @@ func run()->void:
 	check(controller.menu.seed_editor.text==str(Presets.seed_for("harsh")) and controller.menu.requested_climate()=="harsh","Suggested button sets exact seed, not arbitrary terrain")
 	if controller.storage.save_exists(Presets.seed_for("harsh")):check(false,"QA seed already used");controller.queue_free();await process_frame;quit(1);return
 	controller.menu.start_button.pressed.emit()
+	await controller.await_world_instance()
 	var scene=controller.world
 	check(scene!=null,"Live world requested by player")
 	if scene==null:controller.queue_free();await process_frame;quit(1);return

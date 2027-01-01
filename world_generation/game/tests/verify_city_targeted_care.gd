@@ -12,8 +12,9 @@ func run()->void:
 	var camp:Array=w.from_global_meters(750000,750000)
 	check(s.found_camp(camp[0],camp[1]),"Actual settlement")
 	s.camp.rank=8;s.research.earned=1000
+	var ordinary_ids:Array=Targeted.IDS.filter(func(id):return id not in Targeted.TRAUMA_IDS)
 	var supplies:Dictionary={"hazelnut":20000,"rainwater":20000,"plantain_leaf":1000,"linen_cloth":1000}
-	for id in Targeted.IDS:
+	for id in ordinary_ids:
 		var d:Dictionary=s.construction.definition(id)
 		var spec:=Targeted.spec(id)
 		check(Targeted.matches(d),"Exact retained identity and paid shell "+id+" "+str(d.name)+" "+str(spec.name))
@@ -23,13 +24,13 @@ func run()->void:
 			for res in stage.materials:supplies[res]=int(supplies.get(res,0))+int(stage.materials[res])
 	for res in supplies:check(s.production.credit_external(res,int(supplies[res]),"fixture:targeted-care:"+str(res)),"Explicit finite fixture supply")
 	var sites:Array=[]
-	for i in Targeted.IDS.size():
-		var p:=place(s,Targeted.IDS[i],750022+(i%4)*24,750022+floori(float(i)/4)*24)
-		check(p.ok,"Paid actual site "+str(Targeted.IDS[i])+" "+str(p.get("blockers",p.get("reason",""))))
+	for i in ordinary_ids.size():
+		var p:=place(s,ordinary_ids[i],750022+(i%4)*24,750022+floori(float(i)/4)*24)
+		check(p.ok,"Paid actual site "+str(ordinary_ids[i])+" "+str(p.get("blockers",p.get("reason",""))))
 		if not p.ok:continue
 		sites.append(p.instance)
 		check(s.command({"api":1,"action":"set_crew","instance_id":p.instance.id,"workers":0},0).ok,"Actual work initially unassigned")
-	if sites.size()!=Targeted.IDS.size():quit(1);return
+	if sites.size()!=ordinary_ids.size():quit(1);return
 	var day:=0
 	while day<120:
 		var unfinished:Array=[]
@@ -99,6 +100,6 @@ func run()->void:
 			forged.history[str(day)].targeted[site.definition_id]+=1
 			check(not Civic.new(w,s.production,s.construction).restore(forged,day,s.survival,s.production.snapshot()),"Tampered specialty count rejected")
 		check(s.production.audit().valid,"Real supply ledger valid")
-	check(visited.size()==Targeted.IDS.size(),"Every exact medical site served intended cohort")
+	check(visited.size()==ordinary_ids.size(),"Every exact medical site served intended cohort")
 	print("CITY_TARGETED_CARE_QA checks=",checks," failures=",failures," served_sites=",visited.size()," day=",day)
 	s.close_site_clearance();quit(1 if failures else 0)

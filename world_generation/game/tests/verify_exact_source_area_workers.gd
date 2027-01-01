@@ -70,7 +70,7 @@ func _test_real_source(resource:String,source_row:int,source_col:int)->void:
 	var panel:=CultivationUI.new();root.add_child(panel);panel.bind(func():return s.cultivation_view(camp[0],camp[1],0),func(_cmd):return {})
 	panel.area_control=func(action:String,task:String):
 		return s.queue_area(task,center[0],center[1],1,1,0) if action=="send" else {"ok":true,"reason":"Choose the exact test terrain cell"}
-	ck(panel.area_task.item_count==11 and panel.area_task.get_item_text(6)=="Collect spring water" and panel.area_task.get_item_text(7)=="Collect salt crust","Real cultivation UI offers both exact named source jobs")
+	ck(panel.area_task.item_count==25 and panel.area_task.get_item_text(6)=="Collect spring water" and panel.area_task.get_item_text(7)=="Collect salt crust","Real cultivation UI offers both exact named source jobs")
 	panel.area_task.select(6 if resource=="spring_water" else 7)
 	panel.area_selection(1,1);panel.area_send.pressed.emit()
 	ck(s.pending_area_count()==1 and s.area_order.task==resource and s.production.available(resource)==0 and s.loose.receipts.is_empty(),"Actual UI queues one source task, grants no stock")

@@ -135,8 +135,10 @@ func _build(revision:int,city_v2:bool,legacy_sphere:bool)->void:
 		_route(HaliteCoast.RESOURCE,"nearby","Nearby: seeded finite dry warm low-relief marine salt crust in an otherwise-empty source cell beside actual sea. Safe dry access, at most three units/site/day, no regeneration. Not ocean-water conversion, mine or guaranteed spawn. A local named citizen area-search order can also collect this same finite crust within 160 m of the camp.")
 		for id in SilicaNodule.RESOURCES:
 			_route(id,"nearby","Nearby: seeded finite exposed "+id+" nodules adjoining an actual earlier limestone source on otherwise-empty dry sedimentary ground. Safe local access, three units per site/day, no quarry, conversion, guaranteed spawn or regeneration.")
-		for id in MineralOutcrop.RESOURCES:
-			_route(id,"nearby",str(MineralOutcrop.DETAILS[id])+" Safe dry route, maximum three units per site/day, finite non-regenerating. No mine, guaranteed spawn or fabricated product. Named local citizen search available within 160 m after exact resource era.")
+		for id in MineralOutcrop.ALL_RESOURCES:
+			_route(id,"nearby",MineralOutcrop.detail(id)+" Safe dry route, maximum three units per site/day, finite non-regenerating. No mine, guaranteed spawn or fabricated product. Named local citizen search available within 160 m after exact resource era.")
+		for id in Loose.CoastalDebris.RESOURCES:
+			_route(id,"nearby",str(Loose.CoastalDebris.DETAILS[id])+" Maximum three units per site/day, finite and non-regenerating. Named local citizen area search within 160 m, safe dry route. No guaranteed spawn, generic river stock or free goods.")
 		_route(SpringSeep.RESOURCE,"nearby","Nearby: seeded fresh spring seep on an otherwise-empty inland wet hillside; finite initial pool, at most two units/day replenishment on open days. Requires safe dry access, unoccupied ground and unfrozen, moist local weather. Not a river, lake, modeled aquifer or guaranteed spawn. A local named citizen area-search order can collect the same finite source within 160 m of the camp.")
 		for id in Seeds.stock_for_revision(revision):
 			_route(id,"wild_seed","Wilderness seed search on the actual current eligible cell. Seeded random outcome may yield nothing or another crop; no targeted or guaranteed reward.")

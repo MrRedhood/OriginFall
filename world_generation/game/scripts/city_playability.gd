@@ -6,6 +6,7 @@ extends RefCounted
 const Memorial=preload("res://game/scripts/city_memorial_ground.gd")
 const PreventiveCare=preload("res://game/scripts/city_preventive_care.gd")
 const TargetedCare=preload("res://game/scripts/city_targeted_care.gd")
+const OrchardModules=preload("res://game/scripts/city_orchard_module_aliases.gd")
 const FieldAliases=preload("res://game/scripts/city_crop_field_aliases.gd")
 const DistrictThermal=preload("res://game/scripts/city_thermal_service.gd")
 const WeatherRefuge=preload("res://game/scripts/city_weather_refuge.gd")
@@ -168,6 +169,7 @@ static func building(d:Dictionary,catalog,owner=null)->Dictionary:
 		if id=="BLD-000085":effects.append("specialist_carcass_processing")
 		if id=="BLD-000100":effects.append("specialist_feather_collection")
 	if FieldAliases.supported(d,owner):effects.append("seasonal_cultivation")
+	if OrchardModules.supported(d,owner):effects.append("perennial_orchard_cultivation")
 	if Forage.supported(d,owner):effects.append("finite_wilderness_collection")
 	if Plots.PenAliases.supported(d,owner):
 		effects.append_array(["managed_animal_assignment","managed_livestock_upkeep","managed_livestock_reproduction"])
@@ -197,7 +199,7 @@ static func building(d:Dictionary,catalog,owner=null)->Dictionary:
 	if ExtraHousing.aux_matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("housing")
 	if Storage.aux_matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():
 		effects.append("owned_storage")
-		if id==Storage.AUX_HAUL or Storage.MineralHaul.has(id) or Storage.ExpandedStores.has(id) or Storage.MedicalSupply.has(id):effects.append("local_cargo_transfer")
+		if id==Storage.AUX_HAUL or Storage.MineralHaul.has(id) or Storage.ExpandedStores.has(id) or Storage.MedicalSupply.has(id) or Storage.CoastalDepot.has(id):effects.append("local_cargo_transfer")
 	if Grain.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("owned_storage")
 	if Reserve.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("owned_storage")
 	if SeedBank.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("owned_storage")

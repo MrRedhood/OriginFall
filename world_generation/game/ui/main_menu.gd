@@ -5,6 +5,7 @@ const StartPresets=preload("res://game/scripts/virtual_start_presets.gd")
 const ScreenGeometry=preload("res://game/scripts/physical_screen_geometry.gd")
 ## Standalone main menu. Saved-world UI is metadata-only, not a simulation loader.
 signal start_requested(seed: int, load_existing: bool)
+signal preferences_saved(settings: Dictionary)
 signal exit_requested
 signal native_requested
 signal native_mapped_requested
@@ -478,7 +479,14 @@ func show_settings() -> void:
 	slider.custom_minimum_size.y = BASE_TOUCH
 	slider.value_changed.connect(func(value: float): pending_settings.master_volume = value; volume_label.text = "Master volume: %d%%" % roundi(value * 100.0))
 	audio_card.add_child(slider)
-	audio_card.add_child(_label("Applies to the game's master audio bus.", 14, MUTED))
+	var master_toggle:=CheckButton.new()
+	master_toggle.name="MasterMute";master_toggle.text="Mute all sound";master_toggle.button_pressed=bool(settings.master_muted);master_toggle.custom_minimum_size.y=BASE_TOUCH
+	master_toggle.toggled.connect(func(value:bool):pending_settings.master_muted=value)
+	audio_card.add_child(master_toggle)
+	audio_card.add_child(_label("Applies to the entire game.", 14, MUTED))
+	_add_sound_preference(audio_card,"Music","music_volume","music_muted","MusicVolume","MusicMute")
+	_add_sound_preference(audio_card,"Ambient / SFX","sfx_volume","sfx_muted","SfxVolume","SfxMute")
+	audio_card.add_child(_label("Music and world ambience are independent, offline and optional.",14,MUTED))
 	var access_card := _card(basics)
 	_tag(access_card,"ACCESSIBILITY",TEAL)
 	access_card.add_child(_label("Menu text size", 20))
@@ -511,6 +519,19 @@ func show_settings() -> void:
 	_footer.add_child(apply_button)
 	_adapt_layout()
 
+func _add_sound_preference(parent:VBoxContainer,title:String,volume_key:String,mute_key:String,slider_name:String,mute_name:String)->void:
+	var caption:=_label("%s: %d%%"%[title,roundi(float(settings[volume_key])*100.0)],20)
+	parent.add_child(caption)
+	var slider:=HSlider.new()
+	slider.name=slider_name;slider.min_value=0;slider.max_value=1;slider.step=.05
+	slider.value=float(settings[volume_key]);slider.custom_minimum_size.y=BASE_TOUCH
+	slider.value_changed.connect(func(value:float):pending_settings[volume_key]=value;caption.text="%s: %d%%"%[title,roundi(value*100.0)])
+	parent.add_child(slider)
+	var toggle:=CheckButton.new()
+	toggle.name=mute_name;toggle.text="Mute "+title.to_lower();toggle.button_pressed=bool(settings[mute_key]);toggle.custom_minimum_size.y=BASE_TOUCH
+	toggle.toggled.connect(func(value:bool):pending_settings[mute_key]=value)
+	parent.add_child(toggle)
+
 func _commit_settings() -> void:
 	if not storage.write_settings(pending_settings):
 		status.text = "Preferences could not be saved. Try again."
@@ -518,6 +539,7 @@ func _commit_settings() -> void:
 		return
 	settings = pending_settings.duplicate(true)
 	storage.apply_audio(settings)
+	preferences_saved.emit(settings.duplicate(true))
 	last_graphics_application = storage.apply_graphics(settings, get_viewport())
 	_apply_theme()
 	show_settings()

@@ -849,6 +849,7 @@ func _assess_excluding(definition_id:String,lat:float,lon:float,day:int,techs:Ar
 	var blockers:Array[String]=[]
 	var cautions:Array[String]=[]
 	if Footpath.is_route(definition_id) and site.has("path_error"):blockers.append(str(site.path_error))
+	if tile_placement_enabled() and StorageBuildings.CoastalDepot.has(definition_id) and not StorageBuildings.CoastalDepot.Coast.shore_access(_world,lat,lon,160.0):blockers.append("requires actual dry marine shore within 160 m")
 	if tile_placement_enabled() and LocalMerchant.riverside(definition_id) and not LocalMerchant.shore_access(_world,lat,lon):blockers.append("requires real dry river-bank approach within 96 m")
 	if not is_finite(float(sample.get("height",INF))):blockers.append("invalid terrain elevation")
 	if bool(site.get("submerged",true)):blockers.append("footprint crosses water")
@@ -1386,7 +1387,23 @@ func _local_center_buckets(lat:float,lon:float)->Array:
 	return buckets
 
 func building_view_nearest(lat:float,lon:float,max_distance_m:float,limit:int,definition_ids:Array=[])->Array:
-	if _world==null or not _coord_valid(lat,lon) or not is_finite(max_distance_m) or max_distance_m<1 or max_distance_m>MAX_VIEW_RADIUS_M or limit<=0 or limit>MAX_VIEW_ROWS or definition_ids.size()>32:return []
+	# Generic caller-supplied filters remain capped; expanded internal
+	# logistics must query its exact authoritative catalog, not bypass it.
+	if definition_ids.size()>32:return []
+	return _building_view_nearest(lat,lon,max_distance_m,limit,definition_ids)
+
+func haul_building_view_nearest(lat:float,lon:float,max_distance_m:float,limit:int,include_depots:bool=false)->Array:
+	# The caller cannot supply arbitrary IDs. These are the exact supported
+	# local custody plans, optionally the existing depot catalog; spatial
+	# and result row limits are unchanged. One scan even above 32 types.
+	var ids:Array=BasketStorage.LOCAL_HAUL_ADDITIONS
+	if include_depots:ids=HaulCatalog.IDS+ids
+	return _building_view_nearest(lat,lon,max_distance_m,limit,ids)
+
+func _building_view_nearest(lat:float,lon:float,max_distance_m:float,limit:int,definition_ids:Array)->Array:
+	if _world==null or not _coord_valid(lat,lon) or not is_finite(max_distance_m) or max_distance_m<1 or max_distance_m>MAX_VIEW_RADIUS_M or limit<=0 or limit>MAX_VIEW_ROWS:return []
+	var allowed:Dictionary={}
+	for definition_id in definition_ids:allowed[definition_id]=true
 	# Known metric owner, exact same center/radius/cap, no role filter.
 	# The IDs/distances depend only on occupied centers, not construction
 	# status/condition/crew. Project fresh scalar rows on every call; a
@@ -1403,7 +1420,7 @@ func building_view_nearest(lat:float,lon:float,max_distance_m:float,limit:int,de
 		for bucket in buckets:
 			for id in bucket:
 				var row:Dictionary=_records[id]
-				if row.status=="cancelled" or (not definition_ids.is_empty() and row.definition_id not in definition_ids):continue
+				if row.status=="cancelled" or (not allowed.is_empty() and not allowed.has(row.definition_id)):continue
 				var dist:=float(_world.distance_m(lat,lon,float(row.lat),float(row.lon)))
 				if not is_finite(dist) or dist>max_distance_m:continue
 				if nearest.size()==limit:
@@ -2779,7 +2796,7 @@ func _approved_supply_custody(row:Dictionary)->bool:
 	var type:=str(row.get("definition_id",""))
 	if not StorageBuildings.aux_guarded(type):return true
 	var gate:=StorageBuildings.aux_gate(type)
-	return tile_placement_enabled() and StorageBuildings.aux_matches(_defs.get(type,{})) and (not research_active() or (research_family(type)==gate and "research."+gate in row.get("accepted_techs",[])))
+	return tile_placement_enabled() and StorageBuildings.aux_matches(_defs.get(type,{})) and StorageBuildings.CoastalDepot.site_admitted(_world,row) and (not research_active() or (research_family(type)==gate and "research."+gate in row.get("accepted_techs",[])))
 
 func guarded_haul_endpoint_admitted(id:String)->bool:
 	var row:Dictionary=_records.get(id,{})
@@ -2840,7 +2857,7 @@ func recipe_quote(instance_id:String,recipe_id:String,techs:Array,era:String,wor
 	if PaidMetallurgy.has(physical):
 		var family:=PaidMetallurgy.gate(physical)
 		if not PaidMetallurgy.accepts(_defs[physical],_stock.catalog.recipe(recipe_id),tile_placement_enabled()) or research_family(physical)!=family or "research."+family not in _records[instance_id].accepted_techs or "research."+family not in techs:
-			return {"ready":false,"reasons":["Requires the exact completed paid casting foundry, original research and fuel-accounted stock recipe."],"missing":{}}
+			return {"ready":false,"reasons":["Requires the exact completed paid material workshop, original research and owned manual stock recipe."],"missing":{}}
 	if ManualWorkshops.has(physical):
 		if not _approved_manual_workshop(_records[instance_id]) or not ManualWorkshops.accepts(physical,_stock.catalog.recipe(recipe_id)) or "research."+ManualWorkshops.gate(physical) not in techs:
 			return {"ready":false,"reasons":["Requires the original paid researched workshop and one exact existing manual recipe."],"missing":{}}

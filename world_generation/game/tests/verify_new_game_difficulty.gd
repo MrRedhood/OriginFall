@@ -88,6 +88,7 @@ func run()->void:
 	controller.menu.seed_editor.text=str(DIFFICULTY_SEED)
 	if controller.storage.save_exists(DIFFICULTY_SEED):check(false,"Dedicated QA seed already exists");controller.queue_free();await process_frame;quit(1);return
 	controller.menu.start_button.pressed.emit()
+	await controller.await_world_instance()
 	var scene=controller.world
 	check(scene!=null and scene.requested_difficulty=="extreme","Actual menu/controller passes selected profile to new world")
 	if scene==null:controller.queue_free();await process_frame;quit(1);return

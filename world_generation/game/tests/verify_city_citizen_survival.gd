@@ -47,15 +47,15 @@ func thermal_marker_test()->void:
 		view._targets.append({"pos":actor.position,"angle":0.0})
 		view._recipes.append({"entity_id":person.entity_id,"display_name":person.display_name,"tier":"R1","lod":{"visible_mesh":"ThermalFixtureMesh"}})
 	view._sync_thermal_indicators(roster.people,Vector3.ZERO,100)
-	check(view.actors.size()==20 and view.thermal_indicator_count()==View.THERMAL_MARKER_LIMIT and view._thermal_pool.size()==View.THERMAL_MARKER_LIMIT,"Actual Godot actor fixture uses bounded 16-label overhead pool")
+	check(view.actors.size()==20 and view.thermal_indicator_count()==View.THERMAL_MARKER_LIMIT and view._thermal_pool.size()==View.THERMAL_MARKER_LIMIT,"Actual Godot actor fixture uses bounded eight-icon overhead pool")
 	if view.thermal_indicator_count()==0:view.free();return
-	var cold_color:Color=view._thermal_markers.values()[0].modulate
+	var cold_texture:Texture2D=view._thermal_markers.values()[0].texture
 	var index:int=view._thermal_markers.keys()[0]
-	var label:Label3D=view._thermal_markers[index]
+	var label:Sprite3D=view._thermal_markers[index]
 	var actor:Node3D=view.actors[index]
 	var resident_id:String=roster.people[index].entity_id
-	check(label.text=="COLD" and label.fixed_size and label.billboard==BaseMaterial3D.BILLBOARD_ENABLED and label.font_size==32 and label.get_parent()==actor and label.get_meta("resident_id")==resident_id,"Readable cyan camera-facing cold indicator attached to actual exact rendered citizen")
-	check(view._thermal_markers.values().all(func(marker):return marker.text=="COLD" and marker.visible and marker.get_parent()!=view),"Only real visible individual actors display cold indicators")
+	check(label.get_meta("status","")=="cold" and label.fixed_size and label.billboard==BaseMaterial3D.BILLBOARD_ENABLED and label.texture!=null and label.texture.get_width()==48 and not label.no_depth_test and label.get_parent()==actor and label.get_meta("resident_id")==resident_id,"Readable cyan camera-facing cold indicator attached to actual exact rendered citizen")
+	check(view._thermal_markers.values().all(func(marker):return marker.get_meta("status","")=="cold" and marker.visible and marker.get_parent()!=view),"Only real visible individual actors display cold indicators")
 	var before:=label.global_position;var motion:=Vector3(2,0,1)
 	var follow_before:Dictionary=view.follow_sample(resident_id)
 	actor.position+=motion
@@ -76,16 +76,34 @@ func thermal_marker_test()->void:
 	check(hot.people.all(func(row):return row.thermal_feels=="hot" and int(row.heat_exposure)==int(a.survival.states[row.entity_id].heat) and int(row.heat_exposure)>0),"Actual hot exposure projected from the existing survival rule")
 	view._sync_thermal_indicators(hot.people,Vector3.ZERO,100)
 	check(view.thermal_indicator_count()==View.THERMAL_MARKER_LIMIT and view._thermal_pool.map(func(marker):return marker.get_instance_id())==ids,"Hot markers reuse the existing bounded pool, no allocation churn")
-	check(view._thermal_markers.values().all(func(marker):return marker.text=="HOT" and marker.modulate!=cold_color),"Actual hot state uses distinct text and warm color")
+	check(view._thermal_markers.values().all(func(marker):return marker.get_meta("status","")=="hot" and marker.texture!=cold_texture),"Actual hot state uses distinct original hot icon texture")
 	view._sync_thermal_indicators(hot.people,Vector3.ZERO,300)
 	check(view.thermal_indicator_count()==0 and view._thermal_pool.all(func(marker):return not marker.visible and marker.get_parent()==view),"Crowd/far zoom suppresses all individual thermal labels")
 	view._sync_thermal_indicators(hot.people,Vector3.ZERO,100)
-	var retiring_index:int=view._thermal_markers.keys()[0];var retiring_label:Label3D=view._thermal_markers[retiring_index]
+	var retiring_index:int=view._thermal_markers.keys()[0];var retiring_label:Sprite3D=view._thermal_markers[retiring_index]
 	view._retire(retiring_index)
 	check(not retiring_label.visible and retiring_label.get_parent()==view and not view._thermal_markers.has(retiring_index),"Actual actor retirement releases label to shared pool before deferred deletion")
-	view.reset();check(view.thermal_indicator_count()==0,"Owner reset clears all thermal labels")
+	# Actual camera projection: cluster every actor to the same pixel and
+	# select one living identity. Only a single pictogram may occupy it.
+	var camera:=Camera3D.new();root.add_child(camera);camera.position=Vector3(0,4,12);camera.look_at(Vector3(0,1,0));camera.current=true
+	for i in view.actors:
+		view.actors[i].position=Vector3(float(i)*.002,0,0)
+	var wanted:int=view.actors.keys().back()
+	var wanted_id:String=hot.people[wanted].entity_id
+	view._sync_thermal_indicators(hot.people,Vector3.ZERO,38,wanted_id)
+	check(view.thermal_indicator_count()==1 and view._thermal_markers.has(wanted),"Actual clustered screen pixels show only selected resident's single icon")
+	# An acute need in that same occupied screen cell takes priority.
+	var urgent:int=view.actors.keys()[0]
+	hot.people[urgent].need_alert="thirst"
+	view._sync_thermal_indicators(hot.people,Vector3.ZERO,38,wanted_id)
+	check(view.thermal_indicator_count()==1 and view._thermal_markers.has(urgent) and view._thermal_markers[urgent].get_meta("status")=="thirst","Actual overlapping acute icon outranks comfort-only selection")
+	for i in view.actors:view.actors[i].position=Vector3(1000,0,1000)
+	view._sync_thermal_indicators(hot.people,Vector3.ZERO,38)
+	check(view.thermal_indicator_count()==0,"Distant/offscreen residents do not render icon clutter")
+	camera.free()
+	view.reset();check(view.thermal_indicator_count()==0,"Owner reset clears all thermal icons")
 	view.free()
-	print("CITIZEN_THERMAL_MARKER_EVIDENCE ",JSON.stringify({"cold":roster.people[0].cold_exposure,"normal_cold":normal.people[0].cold_exposure,"normal_heat":normal.people[0].heat_exposure,"hot":hot.people[0].heat_exposure,"pool_cap":View.THERMAL_MARKER_LIMIT,"zoom":100,"scope":"host actual survival + synthetic geometry actor fixture with real Label3D; no Android physical FPS claim"}))
+	print("CITIZEN_THERMAL_MARKER_EVIDENCE ",JSON.stringify({"cold":roster.people[0].cold_exposure,"normal_cold":normal.people[0].cold_exposure,"normal_heat":normal.people[0].heat_exposure,"hot":hot.people[0].heat_exposure,"pool_cap":View.THERMAL_MARKER_LIMIT,"zoom":100,"scope":"host actual survival + synthetic geometry actor fixture with real Sprite3D; no Android physical FPS claim"}))
 
 func need_fixture_view(people:Array)->Node3D:
 	var view:=View.new();root.add_child(view)
@@ -106,7 +124,7 @@ func urgent_need_marker_test()->void:
 	var owner_before:String=JSON.stringify(a.survival.snapshot()).sha256_text()
 	var stock_before:String=JSON.stringify(a.stock.snapshot()).sha256_text()
 	view._sync_thermal_indicators(roster.people,Vector3.ZERO,100)
-	check(view.thermal_indicator_count()==View.THERMAL_MARKER_LIMIT and view._thermal_pool.size()==View.THERMAL_MARKER_LIMIT and view._thermal_markers.values().all(func(label):return label.text=="THIRST" and label.fixed_size),"Actual urgent thirst draws exactly one bounded readable label on each visible individual")
+	check(view.thermal_indicator_count()==View.THERMAL_MARKER_LIMIT and view._thermal_pool.size()==View.THERMAL_MARKER_LIMIT and view._thermal_markers.values().all(func(label):return label.get_meta("status","")=="thirst" and label.fixed_size),"Actual urgent thirst draws exactly one bounded readable label on each visible individual")
 	check(JSON.stringify(a.survival.snapshot()).sha256_text()==owner_before and JSON.stringify(a.stock.snapshot()).sha256_text()==stock_before,"Need labels do not change survival or consume stock")
 	var ids:Array=view._thermal_pool.map(func(label):return label.get_instance_id())
 	check(a.stock.credit_external("spring_water",15,"fixture:need_water_partial"),"Actual finite partial water replenishment")
@@ -114,15 +132,15 @@ func urgent_need_marker_test()->void:
 	var mixed:Dictionary=a.survival.render_roster(20)
 	var still_thirsty:Array=mixed.people.filter(func(row):return row.need_alert=="thirst")
 	var only_hungry:Array=mixed.people.filter(func(row):return row.need_alert=="hunger")
-	check(not still_thirsty.is_empty() and not only_hungry.is_empty() and still_thirsty.size()<=View.THERMAL_MARKER_LIMIT,"Actual ration scarcity distinguishes named citizens")
+	check(not still_thirsty.is_empty() and not only_hungry.is_empty() and still_thirsty.size()<=mixed.people.size(),"Actual ration scarcity distinguishes named citizens")
 	view._sync_thermal_indicators(mixed.people,Vector3.ZERO,100)
-	check(view.thermal_indicator_count()==View.THERMAL_MARKER_LIMIT and view._thermal_markers.values().filter(func(label):return label.text=="THIRST").size()==still_thirsty.size(),"Scarce indicator slots prioritize every visible urgent thirst over hunger")
+	check(view.thermal_indicator_count()==View.THERMAL_MARKER_LIMIT and view._thermal_markers.values().filter(func(label):return label.get_meta("status","")=="thirst").size()==mini(still_thirsty.size(),View.THERMAL_MARKER_LIMIT),"Scarce indicator slots prioritize urgent thirst over hunger")
 	check(a.stock.credit_external("spring_water",120,"fixture:need_water_restock"),"Actual finite water replenishment")
 	tick(a,14)
 	var hungry:Dictionary=a.survival.render_roster(20)
 	check(hungry.people.all(func(row):return row.need_alert=="hunger" and int(a.survival.states[row.entity_id].hunger)==14 and int(a.survival.states[row.entity_id].thirst)<3),"Rehydrated citizens retain actual dangerous hunger, not stale thirst")
 	view._sync_thermal_indicators(hungry.people,Vector3.ZERO,100)
-	check(view._thermal_markers.values().all(func(label):return label.text=="HUNGRY") and view._thermal_pool.map(func(label):return label.get_instance_id())==ids,"Existing pool switches to hunger without new allocation")
+	check(view._thermal_markers.values().all(func(label):return label.get_meta("status","")=="hunger") and view._thermal_pool.map(func(label):return label.get_instance_id())==ids,"Existing pool switches to hunger without new allocation")
 	check(a.stock.credit_external("hazelnut",90,"fixture:need_food_restock"),"Actual finite food replenishment")
 	tick(a,15)
 	check(a.survival.render_roster(20).people.all(func(row):return row.need_alert=="hunger"),"One meal does not hide a persistently dangerous hunger level")
@@ -141,7 +159,7 @@ func urgent_need_marker_test()->void:
 	check(not sick.is_empty() and sick.size()==b.survival.crisis_view().ill,"Actual risky water consumption eventually creates exact eligible illness labels")
 	var sick_view:=need_fixture_view(illness.people)
 	sick_view._sync_thermal_indicators(illness.people,Vector3.ZERO,100)
-	check(not sick.is_empty() and sick_view.thermal_indicator_count()==mini(sick.size(),View.THERMAL_MARKER_LIMIT) and sick_view._thermal_markers.values().all(func(label):return label.text=="SICK"),"Actual ill residents display one sickness marker, healthy neighbors do not")
+	check(not sick.is_empty() and sick_view.thermal_indicator_count()==mini(sick.size(),View.THERMAL_MARKER_LIMIT) and sick_view._thermal_markers.values().all(func(label):return label.get_meta("status","")=="illness"),"Actual ill residents display one sickness marker, healthy neighbors do not")
 	check(b.stock.credit_external("spring_water",1000,"fixture:need_safe_water"),"Actual protected water replenishment")
 	for offset in 7:
 		day+=1;check(advance(b.owner,day,128,true) and b.survival.advance_day(day,0,{},[]).ok,"Actual modern daily hygiene boundary "+str(day))

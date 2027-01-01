@@ -1,0 +1,314 @@
+{
+  "render": "Blender 4.3.2 CYCLES; original imported R0 mesh/material clones; exact original road, boulevard, quay and streetlight meshes; only ground, junctions, sidewalk courts, river and lighting staging",
+  "asset_ids": {
+    "BLD-000994": {
+      "source": "assets/runtime/buildings/Multiunit_Residences_100.glb",
+      "node": "BLD-000994_R0",
+      "sha256": "61d3f564d2d676354b725873f22e59700e3eadff8dc245179cd3c37fd2dcb4a1",
+      "instances": 1
+    },
+    "BLD-000996": {
+      "source": "assets/runtime/buildings/Multiunit_Residences_100.glb",
+      "node": "BLD-000996_R0",
+      "sha256": "61d3f564d2d676354b725873f22e59700e3eadff8dc245179cd3c37fd2dcb4a1",
+      "instances": 1
+    },
+    "BLD-000997": {
+      "source": "assets/runtime/buildings/Multiunit_Residences_100.glb",
+      "node": "BLD-000997_R0",
+      "sha256": "61d3f564d2d676354b725873f22e59700e3eadff8dc245179cd3c37fd2dcb4a1",
+      "instances": 1
+    },
+    "BLD-001103": {
+      "source": "assets/runtime/buildings/Community_Offices_111.glb",
+      "node": "BLD-001103_R0",
+      "sha256": "60f4878c76fbba6a8e5d935e01f151cbda407859e1e771a5ce5d4d40193879e3",
+      "instances": 1
+    },
+    "BLD-001108": {
+      "source": "assets/runtime/buildings/Community_Offices_111.glb",
+      "node": "BLD-001108_R0",
+      "sha256": "60f4878c76fbba6a8e5d935e01f151cbda407859e1e771a5ce5d4d40193879e3",
+      "instances": 1
+    },
+    "BLD-001250": {
+      "source": "assets/runtime/buildings/Harbor_Residences_125.glb",
+      "node": "BLD-001250_R0",
+      "sha256": "f87767e1633dc94ceec1d8e1ff2aca5900a86238ecf11e62f56a95773d800b17",
+      "instances": 1
+    },
+    "BLD-001439": {
+      "source": "assets/runtime/buildings/Canal-Side_Residences_144.glb",
+      "node": "BLD-001439_R0",
+      "sha256": "3106737bb52ace3c8174dc08594842baab89f410c0c320323dec735ce4fc6bc4",
+      "instances": 2
+    },
+    "BLD-007006": {
+      "source": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb",
+      "node": "BLD-007006_R0",
+      "sha256": "cf291274df61419d28292c3f0e60fd6abc3e026b6278e4d9a95c3ffdfc5f24b7",
+      "instances": 1
+    },
+    "BLD-007021": {
+      "source": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb",
+      "node": "BLD-007021_R0",
+      "sha256": "cf291274df61419d28292c3f0e60fd6abc3e026b6278e4d9a95c3ffdfc5f24b7",
+      "instances": 1
+    },
+    "BLD-007026": {
+      "source": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb",
+      "node": "BLD-007026_R0",
+      "sha256": "cf291274df61419d28292c3f0e60fd6abc3e026b6278e4d9a95c3ffdfc5f24b7",
+      "instances": 1
+    },
+    "BLD-007031": {
+      "source": "assets/runtime/buildings/legacy/Legacy_Exterior_Buildings_004.glb",
+      "node": "BLD-007031_R0",
+      "sha256": "cf291274df61419d28292c3f0e60fd6abc3e026b6278e4d9a95c3ffdfc5f24b7",
+      "instances": 1
+    },
+    "INF-000014": {
+      "source": "assets/runtime/infrastructure/Infrastructure_Routes_001.glb",
+      "node": "INF-000014_R0",
+      "sha256": "3d00ffc9823f7587c93ba991c22de86ac22a65e84ac028b6c0592019e2d127ee",
+      "instances": 260
+    },
+    "INF-000016": {
+      "source": "assets/runtime/infrastructure/Infrastructure_Routes_001.glb",
+      "node": "INF-000016_R0",
+      "sha256": "3d00ffc9823f7587c93ba991c22de86ac22a65e84ac028b6c0592019e2d127ee",
+      "instances": 24
+    },
+    "INF-000059": {
+      "source": "assets/runtime/infrastructure/Infrastructure_Transit_Shore_003.glb",
+      "node": "INF-000059_R0",
+      "sha256": "3b1d81dde32c11dd5321ffd64de0cdd50afe473dcd24004bd87d0c77b01eea26",
+      "instances": 21
+    },
+    "INF-000060": {
+      "source": "assets/runtime/infrastructure/Infrastructure_Transit_Shore_003.glb",
+      "node": "INF-000060_R0",
+      "sha256": "3b1d81dde32c11dd5321ffd64de0cdd50afe473dcd24004bd87d0c77b01eea26",
+      "instances": 4
+    },
+    "INF-000061": {
+      "source": "assets/runtime/infrastructure/Infrastructure_Transit_Shore_003.glb",
+      "node": "INF-000061_R0",
+      "sha256": "3b1d81dde32c11dd5321ffd64de0cdd50afe473dcd24004bd87d0c77b01eea26",
+      "instances": 1
+    },
+    "LGT-000049": {
+      "source": "assets/runtime/lighting/Lighting_Modern_004.glb",
+      "node": "LGT-000049_R0_off",
+      "sha256": "64289b243e8ae562256102945b8ea260f75d4faf66c46969c45215ddd4f23df8",
+      "instances": 16
+    },
+    "LGT-000051": {
+      "source": "assets/runtime/lighting/Lighting_Modern_004.glb",
+      "node": "LGT-000051_R0_off",
+      "sha256": "64289b243e8ae562256102945b8ea260f75d4faf66c46969c45215ddd4f23df8",
+      "instances": 21
+    },
+    "LGT-000052": {
+      "source": "assets/runtime/lighting/Lighting_Modern_004.glb",
+      "node": "LGT-000052_R0_off",
+      "sha256": "64289b243e8ae562256102945b8ea260f75d4faf66c46969c45215ddd4f23df8",
+      "instances": 3
+    },
+    "PBL-000039": {
+      "source": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "node": "PBL-000039_R0",
+      "sha256": "ecaf00c7929c5decb6a8bd7525b619bdb8d44a3be0a38d3ae53f33239a2e323b",
+      "instances": 1
+    },
+    "PBL-000048": {
+      "source": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "node": "PBL-000048_R0",
+      "sha256": "ecaf00c7929c5decb6a8bd7525b619bdb8d44a3be0a38d3ae53f33239a2e323b",
+      "instances": 2
+    },
+    "PBL-000049": {
+      "source": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "node": "PBL-000049_R0",
+      "sha256": "ecaf00c7929c5decb6a8bd7525b619bdb8d44a3be0a38d3ae53f33239a2e323b",
+      "instances": 6
+    },
+    "PBL-000050": {
+      "source": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "node": "PBL-000050_R0",
+      "sha256": "ecaf00c7929c5decb6a8bd7525b619bdb8d44a3be0a38d3ae53f33239a2e323b",
+      "instances": 2
+    },
+    "PBL-000051": {
+      "source": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "node": "PBL-000051_R0",
+      "sha256": "ecaf00c7929c5decb6a8bd7525b619bdb8d44a3be0a38d3ae53f33239a2e323b",
+      "instances": 4
+    },
+    "PBL-000053": {
+      "source": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+      "node": "PBL-000053_R0",
+      "sha256": "ecaf00c7929c5decb6a8bd7525b619bdb8d44a3be0a38d3ae53f33239a2e323b",
+      "instances": 1
+    },
+    "PBL-000071": {
+      "source": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "node": "PBL-000071_R0",
+      "sha256": "066e5f4bb0cb07fe929199a9de5a983a2f2a2664aac38babc66a8807bde996ca",
+      "instances": 1
+    },
+    "PBL-000077": {
+      "source": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "node": "PBL-000077_R0",
+      "sha256": "066e5f4bb0cb07fe929199a9de5a983a2f2a2664aac38babc66a8807bde996ca",
+      "instances": 4
+    },
+    "PBL-000079": {
+      "source": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "node": "PBL-000079_R0",
+      "sha256": "066e5f4bb0cb07fe929199a9de5a983a2f2a2664aac38babc66a8807bde996ca",
+      "instances": 3
+    },
+    "PBL-000081": {
+      "source": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "node": "PBL-000081_R0",
+      "sha256": "066e5f4bb0cb07fe929199a9de5a983a2f2a2664aac38babc66a8807bde996ca",
+      "instances": 3
+    },
+    "PBL-000084": {
+      "source": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+      "node": "PBL-000084_R0",
+      "sha256": "066e5f4bb0cb07fe929199a9de5a983a2f2a2664aac38babc66a8807bde996ca",
+      "instances": 2
+    },
+    "PBL-000145": {
+      "source": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "node": "PBL-000145_R0",
+      "sha256": "afb9a4784e578a579aa3bf17c64298307fd7923fb8d4a72daf1395808b0ce60b",
+      "instances": 1
+    },
+    "PBL-000146": {
+      "source": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+      "node": "PBL-000146_R0",
+      "sha256": "afb9a4784e578a579aa3bf17c64298307fd7923fb8d4a72daf1395808b0ce60b",
+      "instances": 6
+    },
+    "PLT-000001": {
+      "source": "assets/runtime/flora/Wild_Fruits_Flora_001.glb",
+      "node": "PLT-000001_R0",
+      "sha256": "06d54470a8f32189140e5ca617639195a8fbc36b7256dd8b6fd168863990cd51",
+      "instances": 15
+    },
+    "PLT-000002": {
+      "source": "assets/runtime/flora/Wild_Fruits_Flora_001.glb",
+      "node": "PLT-000002_R0",
+      "sha256": "06d54470a8f32189140e5ca617639195a8fbc36b7256dd8b6fd168863990cd51",
+      "instances": 20
+    },
+    "PLT-000157": {
+      "source": "assets/runtime/flora/Timber_Palm_Flora_016.glb",
+      "node": "PLT-000157_R0",
+      "sha256": "d778cb2340c02cd08469dc1da3d1d108c2c639d24fa8d9a2423b82c4081c5a7e",
+      "instances": 54
+    },
+    "PLT-000158": {
+      "source": "assets/runtime/flora/Timber_Palm_Flora_016.glb",
+      "node": "PLT-000158_R0",
+      "sha256": "d778cb2340c02cd08469dc1da3d1d108c2c639d24fa8d9a2423b82c4081c5a7e",
+      "instances": 42
+    },
+    "PLT-000166": {
+      "source": "assets/runtime/flora/Timber_Palm_Flora_016.glb",
+      "node": "PLT-000166_R0",
+      "sha256": "d778cb2340c02cd08469dc1da3d1d108c2c639d24fa8d9a2423b82c4081c5a7e",
+      "instances": 54
+    },
+    "VEH-000007": {
+      "source": "assets/runtime/vehicles/Vehicles_HumanPowered_001.glb",
+      "node": "VEH-000007_R0",
+      "sha256": "28e5f1ccd03ca04fa2a89cadfd15563653539c194a7ae479695ddc09f14f725a",
+      "instances": 1
+    },
+    "VEH-000010": {
+      "source": "assets/runtime/vehicles/Vehicles_HumanPowered_001.glb",
+      "node": "VEH-000010_R0",
+      "sha256": "28e5f1ccd03ca04fa2a89cadfd15563653539c194a7ae479695ddc09f14f725a",
+      "instances": 1
+    },
+    "VEH-000032": {
+      "source": "assets/runtime/vehicles/Vehicles_Civilian_Watercraft_004.glb",
+      "node": "VEH-000032_R0",
+      "sha256": "37ccc62340e57486850f06184a1b009c043c733ac8eb4474090438a465c88ba2",
+      "instances": 1
+    },
+    "VEH-000040": {
+      "source": "assets/runtime/vehicles/Vehicles_Civilian_Watercraft_004.glb",
+      "node": "VEH-000040_R0",
+      "sha256": "37ccc62340e57486850f06184a1b009c043c733ac8eb4474090438a465c88ba2",
+      "instances": 1
+    },
+    "VEH-000059": {
+      "source": "assets/runtime/vehicles/Vehicles_Civilian_Road_006.glb",
+      "node": "VEH-000059_R0",
+      "sha256": "a35c18a72e5d341dbb6922805e64354bace568ebcf3db7c70855b56938bda9a3",
+      "instances": 3
+    },
+    "VEH-000060": {
+      "source": "assets/runtime/vehicles/Vehicles_Civilian_Road_006.glb",
+      "node": "VEH-000060_R0",
+      "sha256": "a35c18a72e5d341dbb6922805e64354bace568ebcf3db7c70855b56938bda9a3",
+      "instances": 3
+    },
+    "VEH-000061": {
+      "source": "assets/runtime/vehicles/Vehicles_Civilian_Road_006.glb",
+      "node": "VEH-000061_R0",
+      "sha256": "a35c18a72e5d341dbb6922805e64354bace568ebcf3db7c70855b56938bda9a3",
+      "instances": 1
+    },
+    "VEH-000063": {
+      "source": "assets/runtime/vehicles/Vehicles_Civilian_Road_006.glb",
+      "node": "VEH-000063_R0",
+      "sha256": "a35c18a72e5d341dbb6922805e64354bace568ebcf3db7c70855b56938bda9a3",
+      "instances": 2
+    },
+    "VEH-000065": {
+      "source": "assets/runtime/vehicles/Vehicles_Civilian_Freight_007.glb",
+      "node": "VEH-000065_R0",
+      "sha256": "cc39ba9b762a9e09447e4349f576925f96406e8244c0cc71e357389a07cb6f6e",
+      "instances": 1
+    },
+    "VEH-000069": {
+      "source": "assets/runtime/vehicles/Vehicles_Civilian_Freight_007.glb",
+      "node": "VEH-000069_R0",
+      "sha256": "cc39ba9b762a9e09447e4349f576925f96406e8244c0cc71e357389a07cb6f6e",
+      "instances": 1
+    },
+    "VEH-000070": {
+      "source": "assets/runtime/vehicles/Vehicles_Civilian_Freight_007.glb",
+      "node": "VEH-000070_R0",
+      "sha256": "cc39ba9b762a9e09447e4349f576925f96406e8244c0cc71e357389a07cb6f6e",
+      "instances": 1
+    },
+    "VEH-000071": {
+      "source": "assets/runtime/vehicles/Vehicles_Civilian_Freight_007.glb",
+      "node": "VEH-000071_R0",
+      "sha256": "cc39ba9b762a9e09447e4349f576925f96406e8244c0cc71e357389a07cb6f6e",
+      "instances": 2
+    }
+  },
+  "paved_road_palette_source": "world_generation/game/scripts/city_paved_road_variants.gd",
+  "resolution": [
+    1280,
+    720
+  ],
+  "output": {
+    "path": "world_generation/game/ui/loading_city.webp",
+    "format": "WebP",
+    "width_px": 1280,
+    "height_px": 720,
+    "bytes": 198812,
+    "sha256": "df18d3d61d627dfd58611e3080eef8cf85d5f6661d9ea9a6b20aef468a461618",
+    "quality": 86,
+    "postprocess": "gentle lower-third readability scrim and edge vignette; slight saturation"
+  }
+}

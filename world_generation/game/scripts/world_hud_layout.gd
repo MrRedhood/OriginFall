@@ -97,6 +97,8 @@ var _city_dock_row:HBoxContainer
 var _city_stock_scroll:ScrollContainer
 var _city_categories:Array[Button]=[]
 var _city_stats:Label
+var _dock_prev:Button
+var _dock_next:Button
 var _research_provider:Callable
 var _research_dispatch:Callable
 var _research_button:Button
@@ -309,7 +311,8 @@ func enable_city_layout(category_handler:Callable,status_provider:Callable,inven
 	_resume_speed_index=1
 	_city_stats=_short_label("Preparing settlement",CITY_INK,16)
 	_city_stats.name="SettlementPopulationWeather"
-	_city_stats.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	_city_stats.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
+	_city_stats.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	for label in [_brand,_compact_clock,_context,_event]:
 		label.add_theme_color_override("font_color",CITY_INK)
 	for panel in [_header,_dock]:
@@ -322,6 +325,15 @@ func enable_city_layout(category_handler:Callable,status_provider:Callable,inven
 	_city_dock_scroll.scroll_deadzone=10
 	_root.add_child(_city_dock_scroll)
 	_city_dock_row=HBoxContainer.new();_city_dock_row.add_theme_constant_override("separation",GAP);_city_dock_scroll.add_child(_city_dock_row)
+	# A visible, original pair of page arrows makes every category discoverable
+	# on narrow screens while preserving the ordinary touch-drag scroll path.
+	_dock_prev=Button.new();_dock_prev.name="SettlementDockPrevious";_dock_prev.text="‹";_dock_prev.tooltip_text="Previous building categories"
+	_dock_next=Button.new();_dock_next.name="SettlementDockNext";_dock_next.text="›";_dock_next.tooltip_text="More building categories"
+	for arrow in [_dock_prev,_dock_next]:_city_button(arrow,null,false);_root.add_child(arrow);arrow.alignment=HORIZONTAL_ALIGNMENT_CENTER
+	_dock_prev.pressed.connect(func():_scroll_city_dock(-1))
+	_dock_next.pressed.connect(func():_scroll_city_dock(1))
+	_city_dock_scroll.get_h_scroll_bar().value_changed.connect(func(_value):_update_dock_arrows())
+	_city_dock_row.minimum_size_changed.connect(_queue_layout)
 	var build:Button=_actions[0]
 	build.reparent(_city_dock_row,false);_city_button(build,Art.icon("All"))
 	for group in BUILD_GROUPS+["Assets"]:
@@ -1281,6 +1293,7 @@ func choosing_camp(active:bool)->void:
 		if is_instance_valid(control):control.visible=not active
 	if _city_mode:
 		_stock_row.hide();_city_dock_scroll.visible=not active;_city_stock_scroll.visible=not active
+		_dock_prev.visible=not active;_dock_next.visible=not active
 		if is_instance_valid(_journal_button):_journal_button.visible=not active
 		if is_instance_valid(_research_button):_research_button.visible=not active
 		if is_instance_valid(_finance_button):_finance_button.visible=not active
@@ -1474,7 +1487,7 @@ func _refresh_city_stock_detail()->void:
 			var button:Button=_stock_group_buttons[group]
 			var amount:=int(_city_stock_totals.get(group,0))
 			var caption:="%s\n%d"%[group,amount]
-			if button.text!=caption:button.text=caption
+			if button.text!=caption:button.text=caption;_queue_layout()
 			var tip:="%s: %d available abstract stock units. Open inventory."%[group,amount]
 			if button.tooltip_text!=tip:button.tooltip_text=tip
 	if not _stock_dialog.visible:return
@@ -1548,8 +1561,9 @@ func _refresh_summary()->void:
 	if _city_mode and is_instance_valid(_city_stats):
 		var actual:Dictionary=_city_status_provider.call() if _city_status_provider.is_valid() else {}
 		var date:=SettlementCalendar.date(current_day)
-		_city_stats.text="Population %s  •  %s°C  •  %s %d, Year %d  •  %s"%[str(actual.get("population","—")),str(actual.get("temperature","—")),date.name,date.day,date.year,date.season]
-		if bool(actual.get("calendar_catching_up",false)):_city_stats.text+=" • Calendar catching up"
+		var stats_text:="Population %s  •  %s°C  •  %s %d, Year %d  •  %s"%[str(actual.get("population","—")),str(actual.get("temperature","—")),date.name,date.day,date.year,date.season]
+		if bool(actual.get("calendar_catching_up",false)):stats_text+=" • Calendar catching up"
+		if _city_stats.text!=stats_text:_city_stats.text=stats_text;_queue_layout()
 		_city_stats.tooltip_text=_city_stats.text
 		if is_instance_valid(_research_button):_research_button.text="%d RP"%int(actual.get("research_points",0))
 		if is_instance_valid(_finance_button):
@@ -1687,9 +1701,9 @@ func _physical_style()->void:
 		var dpi:=float(DisplayServer.screen_get_dpi())
 		if dpi>=100 and dpi<=1000:physical_touch=clampf(48.0*dpi/160.0,48.0,76.0)
 	# Keep the previous physical tap floor after the 25% canvas shrink.
-	_touch=clampf(physical_touch/scale,TOUCH_HEIGHT,128.0)
-	_font=clampi(roundi(13.0/scale),16,34)
-	_small_font=clampi(roundi(11.0/scale),14,30)
+	_touch=clampf(physical_touch/scale,36.0 if _city_mode else TOUCH_HEIGHT,128.0)
+	_font=clampi(roundi(13.0/scale),12 if _city_mode else 16,34)
+	_small_font=clampi(roundi(11.0/scale),10 if _city_mode else 14,30)
 	var style_key:=Vector3(_touch,_font,_small_font)
 	if _last_style_key.is_equal_approx(style_key):return
 	_last_style_key=style_key
@@ -1858,45 +1872,79 @@ func _layout()->void:
 	for modal in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog,_finance_dialog,_workforce_dialog]:_fit_modal(modal)
 
 
+func _scroll_city_dock(direction:int)->void:
+	var bar:=_city_dock_scroll.get_h_scroll_bar()
+	# Advance by complete button strides, retaining one nearby category.
+	var stride:=_touch+GAP
+	var count:=maxi(1,int(_city_dock_scroll.size.x/stride)-1)
+	_city_dock_scroll.scroll_horizontal=roundi(clampf(float(_city_dock_scroll.scroll_horizontal)+direction*count*stride,0.0,maxf(0.0,bar.max_value-bar.page)))
+	_update_dock_arrows()
+
+func _update_dock_arrows()->void:
+	if not is_instance_valid(_dock_next):return
+	var bar:=_city_dock_scroll.get_h_scroll_bar()
+	_dock_prev.disabled=bar.value<=1.0
+	_dock_next.disabled=bar.value>=bar.max_value-bar.page-1.0
+
 func _layout_city_header(left:float,right:float,top:float,bottom:float,width:float,compact:bool)->void:
-	# Top-left clock/pause; compact informational center; top-right management.
+	# Discrete compact controls; no uninterrupted blank banner across terrain.
 	var h:=_touch
 	var cursor:=right
 	for button in [_menu,_status_button,_needs_button,_map_button]:
 		if not is_instance_valid(button) or not button.visible:continue
-		button.text="Map" if button==_map_button else ""
-		var w:=maxf(_touch,button.get_combined_minimum_size().x)
-		cursor-=w;button.position=Vector2(cursor,top);button.size=Vector2(w,h);cursor-=GAP
-	var clock_w:=minf(maxf(_touch*2.3,150.0),maxf(_touch*2.0,cursor-left-140.0))
+		button.text="" # Map icon is its own control, never overlaid with text.
+		cursor-=h;button.position=Vector2(cursor,top);button.size=Vector2(h,h);cursor-=GAP
+	var clock_w:=maxf(h*2.3,112.0)
 	_clock.position=Vector2(left,top);_clock.size=Vector2(clock_w,h)
 	_speed_picker.fit_to_longest_item=false
 	_speed_picker.custom_minimum_size.x=_touch
 	_pause_button.custom_minimum_size.x=_touch
-	_brand.visible=false;_context.visible=false
-	_compact_clock.visible=false
-	var stat_y:=top+h+2.0
-	_fit_label(_city_stats,left,stat_y,width,maxf(22.0,_city_stats.get_combined_minimum_size().y))
+	_brand.visible=false;_context.visible=false;_compact_clock.visible=false;_event.visible=false
 	_city_stats.add_theme_font_size_override("font_size",_small_font)
-	_event.visible=false
-	hud_bottom=stat_y+_city_stats.size.y
-	_header.position=Vector2(left-3,top-3);_header.size=Vector2(width+6,hud_bottom-top+6)
-	var dock_h:=_touch+14.0
+	var label_min:=_city_stats.get_theme_font("font").get_string_size(_city_stats.text,HORIZONTAL_ALIGNMENT_LEFT,-1,_small_font).x+12.0
+	var inline_left:=left+clock_w+GAP
+	var inline_width:=cursor-inline_left
+	var stat_x:=inline_left if inline_width>=label_min else left
+	var stat_y:=top if inline_width>=label_min else top+h+3.0
+	var stat_h:=h if stat_y==top else maxf(20.0,_city_stats.get_combined_minimum_size().y+4.0)
+	var stat_w:=minf(label_min,inline_width if stat_y==top else width)
+	_fit_label(_city_stats,stat_x+5.0,stat_y,stat_w-10.0,stat_h)
+	hud_bottom=stat_y+stat_h
+	_header.position=Vector2(stat_x,stat_y);_header.size=Vector2(stat_w,stat_h)
+	var dock_h:=h+10.0
 	_action_top=bottom-dock_h if not _choosing_camp else bottom
-	_dock.position=Vector2(left-3,_action_top-3);_dock.size=Vector2(width+6,dock_h+6)
-	_city_dock_scroll.position=Vector2(left,_action_top);_city_dock_scroll.size=Vector2(width,dock_h)
 	for child in _city_dock_row.get_children():
 		if child is Button:
-			child.custom_minimum_size=Vector2(_touch*1.6 if child in [_research_button,_finance_button,_workforce_button,_planning_button] else _touch,_touch)
-			child.add_theme_constant_override("icon_max_width",roundi(_touch*.52))
-	_city_stock_scroll.position=Vector2(left,hud_bottom+6.0)
-	var journal_h:=_touch+3.0 if is_instance_valid(_journal_button) and not _choosing_camp else 0.0
-	_city_stock_scroll.size=Vector2(clampf(width*.15,112.0,160.0),maxf(1.0,_action_top-hud_bottom-12.0-journal_h))
+			var extended:=child in [_research_button,_finance_button,_workforce_button,_planning_button]
+			child.custom_minimum_size=Vector2(h*1.25 if extended else h,h)
+			child.add_theme_constant_override("icon_max_width",roundi(h*.46))
+			if extended:child.add_theme_font_size_override("font_size",_small_font)
+	var required:=_city_dock_row.get_combined_minimum_size().x
+	var arrows:=required>width and not _choosing_camp
+	_dock_prev.visible=arrows;_dock_next.visible=arrows
+	var dock_width:=minf(width,required+2.0) if not arrows else width
+	var dock_x:=left+(width-dock_width)*0.5
+	var arrow_space:=h+GAP if arrows else 0.0
+	_dock.position=Vector2(dock_x-3,_action_top-3);_dock.size=Vector2(dock_width+6,dock_h+6)
+	_city_dock_scroll.position=Vector2(dock_x+arrow_space,_action_top);_city_dock_scroll.size=Vector2(maxf(1.0,dock_width-arrow_space*2.0),dock_h)
+	for pair in [[_dock_prev,dock_x],[_dock_next,dock_x+dock_width-h]]:
+		var arrow:Button=pair[0];arrow.custom_minimum_size=Vector2(h,h);arrow.position=Vector2(pair[1],_action_top);arrow.size=Vector2(h,h)
+	_update_dock_arrows.call_deferred()
+	_city_stock_scroll.position=Vector2(left,hud_bottom+4.0)
+	var journal_h:=h+2.0 if is_instance_valid(_journal_button) and not _choosing_camp else 0.0
+	var rail_width:=maxf(h*1.8,84.0)
+	for button in _stock_group_buttons.values():
+		button.add_theme_font_size_override("font_size",_small_font);button.custom_minimum_size=Vector2(0,h)
+		button.add_theme_constant_override("icon_max_width",roundi(h*.35))
+		# Account for the actual widest category and current stock amount.
+		var stock_font:Font=button.get_theme_font("font")
+		for line in button.text.split("\n"):
+			rail_width=maxf(rail_width,stock_font.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,_small_font).x+h*.75+10.0)
+	_city_stock_scroll.size=Vector2(minf(rail_width,width*.30),maxf(1.0,_action_top-hud_bottom-10.0-journal_h))
 	if is_instance_valid(_journal_button):
 		_journal_button.position=Vector2(left,_action_top-journal_h-4.0)
-		_journal_button.size=Vector2(clampf(width*.38,220.0,420.0),maxf(_touch,journal_h))
+		_journal_button.size=Vector2(clampf(width*.33,170.0,320.0),maxf(h,journal_h))
 		_journal_button.add_theme_font_size_override("font_size",_small_font)
-	for button in _stock_group_buttons.values():
-		button.add_theme_font_size_override("font_size",_small_font);button.custom_minimum_size=Vector2(0,_touch)
 	for label in _stock_names.values():label.add_theme_font_size_override("font_size",maxi(12,_small_font-2))
 	for value in _stock_cells.values():value.add_theme_font_size_override("font_size",_font)
 

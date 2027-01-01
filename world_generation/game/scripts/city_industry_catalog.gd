@@ -117,6 +117,7 @@ static func recipe_ids(id:String)->Array:
 	# Additive runtime specialization does not rewrite historical construction
 	# definitions or their persisted catalog fingerprint.
 	if id=="BLD-000042":ids.append_array(["shell_almond_nut","shell_pistachio_nut"])
+	if id=="BLD-000134":ids.append_array(["domestic_cut_oak_panel_stock","domestic_cut_pine_panel_stock"])
 	return ids
 static func supports_recipe(id:String,recipe_id:String)->bool:return recipe_id in PaidMetallurgy.recipe_ids(id) if PaidMetallurgy.has(id) else recipe_id in ManualWorkshops.recipe_ids(id) if ManualWorkshops.has(id) else recipe_id in Tailor.RECIPES if Tailor.has(id) else Cobbler.enabled() and recipe_id==Cobbler.RECIPE if Cobbler.has(id) else WoodTub.enabled() and recipe_id==WoodTub.RECIPE if WoodTub.has(id) else WoodTool.enabled() and recipe_id==WoodTool.RECIPE if WoodTool.has(id) else Glass.enabled() and recipe_id==Glass.RECIPE if Glass.has(id) else recipe_id in Winnowing.RECIPES if id==Winnowing.ID else Masonry.supports_recipe(id,recipe_id) if Masonry.has(id) else RecipeVariants.supports_recipe(id,recipe_id) if RecipeVariants.has(id) else (not has(id) or recipe_id in recipe_ids(id))
 static func profession(id:String)->String:return PaidMetallurgy.profession(id) if PaidMetallurgy.has(id) else ManualWorkshops.profession(id) if ManualWorkshops.has(id) else "Tailor craftsman" if Tailor.has(id) else "Cobbler craftsman" if Cobbler.has(id) and Cobbler.enabled() else "Wooden container craftsman" if WoodTub.has(id) and WoodTub.enabled() else "Wooden tool craftsman" if WoodTool.has(id) and WoodTool.enabled() else "Glass workshop craftsman" if Glass.has(id) and Glass.enabled() else Masonry.profession(id) if Masonry.has(id) else RecipeVariants.profession(id) if RecipeVariants.has(id) else (str(PROFESSION[ROWS[id][5]]) if has(id) else "")
@@ -182,7 +183,7 @@ static func profile(id:String)->Dictionary:
 	var d:=definition(id)
 	if d.is_empty():return {}
 	var r:Array=ROWS[id]
-	return {"name":d.name,"category":"Industry","description":"%s · %.2f × %.2f m measured original model footprint."%[d.name,d.width_m,d.depth_m],"use":d.notes,"find":"Build only on an eligible "+str(d.site_rule).replace("_"," ")+" site; collect or deliver the required owned materials.","acquire":"Meet era and shared research prerequisites; provide actual construction materials and workers. Supported recipe IDs: "+", ".join(r[6])+".","status":"Playable production building with compact strategy exterior; original archive artwork preserved.","era":d.era,"source":d.source}
+	return {"name":d.name,"category":"Industry","description":"%s · %.2f × %.2f m measured original model footprint."%[d.name,d.width_m,d.depth_m],"use":d.notes,"find":"Build only on an eligible "+str(d.site_rule).replace("_"," ")+" site; collect or deliver the required owned materials.","acquire":"Meet era and shared research prerequisites; provide actual construction materials and workers. Supported recipe IDs: "+", ".join(recipe_ids(id))+".","status":"Playable production building with compact strategy exterior; original archive artwork preserved.","era":d.era,"source":d.source}
 
 static func _palette(form:String)->Array:
 	match form:

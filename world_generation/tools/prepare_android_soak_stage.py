@@ -35,8 +35,11 @@ def prepare(source, output, repo):
             "QA stage must be a new separate directory")
     cfg = (source/"project.godot").read_text()
     require('config/v1_content_tier="v1"' in cfg, "QA soak requires the actual V1 stage")
-    cfg = replace_exact(cfg, 'run/main_scene="res://game/ui/world_menu_controller.tscn"',
-                        'run/main_scene="res://qa_soak/runner.tscn"')
+    entry='run/main_scene="res://game/ui/startup_bootstrap.tscn"'
+    legacy='run/main_scene="res://game/ui/world_menu_controller.tscn"'
+    require(cfg.count(entry)+cfg.count(legacy)==1,"QA stage must have exactly one known player entry scene")
+    if entry not in cfg:entry=legacy
+    cfg = replace_exact(cfg,entry,'run/main_scene="res://qa_soak/runner.tscn"')
     cfg = replace_exact(cfg, '[originfall]\n', '[originfall]\nqa/telemetry_soak=true\n')
     preset = (source/"export_presets.cfg").read_text()
     expected_count=4 if 'name="OriginFall Preview Universal"' in preset else 3

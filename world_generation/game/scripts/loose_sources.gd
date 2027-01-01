@@ -15,6 +15,7 @@ const FireclayMargin=preload("res://game/scripts/fireclay_margin_stock.gd")
 const MagnetiteMargin=preload("res://game/scripts/river_magnetite_margin_stock.gd")
 const PumiceMargin=preload("res://game/scripts/pumice_margin_stock.gd")
 const SpringSeep=preload("res://game/scripts/spring_seep_stock.gd")
+const CoastalDebris=preload("res://game/scripts/coastal_debris_stock.gd")
 const HaliteCoast=preload("res://game/scripts/halite_coast_stock.gd")
 const MineralOutcrop=preload("res://game/scripts/mineral_outcrop_stock.gd")
 const SilicaNodule=preload("res://game/scripts/silica_nodule_stock.gd")
@@ -58,11 +59,14 @@ func _init(source_ecology,stock_backend)->void:
 	if WildSeedSites.enabled(world) and not production.catalog.has_resource(GraniteMargin.RESOURCE):return
 	if SpringSeep.enabled(world) and not production.catalog.has_resource(SpringSeep.RESOURCE):return
 	if HaliteCoast.enabled(world) and not production.catalog.has_resource(HaliteCoast.RESOURCE):return
+	if CoastalDebris.enabled(world):
+		for id in CoastalDebris.RESOURCES:
+			if not production.catalog.has_resource(id):return
 	if SilicaNodule.enabled(world):
 		for id in SilicaNodule.RESOURCES:
 			if not production.catalog.has_resource(id):return
 	if MineralOutcrop.enabled(world):
-		for id in MineralOutcrop.RESOURCES:
+		for id in MineralOutcrop.ALL_RESOURCES:
 			if not production.catalog.has_resource(id):return
 	if Botanical.enabled(world):
 		var products:=Botanical.products_for_revision(int(world.flora_revision()))
@@ -177,7 +181,41 @@ static func has_nearby_granite(world,lat:float,lon:float)->bool:
 			if prior.get("resource_id")=="granite":return true
 	return false
 
-static func geographic_source(world,row:int,col:int,allow_silica:bool=true,allow_outcrop:bool=true)->Dictionary:
+## Prior immutable geological stock beside this cell; never consult the new
+## ore resolver while witnessing it. At most twelve exact source centers.
+static func earlier_ore_witness(world,row:int,col:int,lat:float,lon:float,resource:String)->bool:
+	for offset in [Vector2i(-1,-1),Vector2i(0,-1),Vector2i(1,-1),Vector2i(-1,0),Vector2i(1,0),Vector2i(-1,1),Vector2i(0,1),Vector2i(1,1),Vector2i(-2,0),Vector2i(2,0),Vector2i(0,-2),Vector2i(0,2)]:
+		var rr:int=row+offset.y;var cc:int=col+offset.x
+		# Reject the exact earlier source's deterministic selection before
+		# sampling terrain or walking nested adjacency policies.
+		var signature:=("%s:%s:%d:%d"%[MagnetiteMargin.POLICY if resource=="river_magnetite_sand" else MineralOutcrop.POLICY,str(world.world_seed),rr,cc]).sha256_text()
+		if resource=="kaolin_clay":signature=("%s:kaolin:%s:%d:%d"%[MineralOutcrop.POLICY,str(world.world_seed),rr,cc]).sha256_text()
+		var chance:float=MagnetiteMargin.CHANCE if resource=="river_magnetite_sand" else MineralOutcrop.CHANCE
+		if float(signature.left(8).hex_to_int())/4294967296.0>=chance:continue
+		var pt:=source_point(world,rr,cc)
+		if pt.is_empty() or world.distance_m(lat,lon,pt[0],pt[1])>MineralOutcrop.Ore.MAX_WITNESS_REACH:continue
+		var base:Dictionary=world.sample_base(pt[0],pt[1],180)
+		# Cheap group-specific prior-source rejection.
+		var biome:=int(base.get("biome",-1));var height:=float(base.get("height",0));var moisture:=float(base.get("moisture",1));var distance:=float(base.get("freshwater_distance_m",INF))
+		if base.get("water")!="none":continue
+		if resource in ["gypsum_rock","river_magnetite_sand"] and (biome!=11 or height<=2 or distance<=48 or distance>192):continue
+		if resource=="native_copper" and (biome in [0,8,10,14] or height<150 or moisture>.66):continue
+		if resource=="cassiterite" and (biome not in [2,3,4,5,7] or height<300 or moisture>.70):continue
+		if resource=="kaolin_clay" and (biome not in [2,3,4,5,7] or height<150 or moisture<.50 or distance<=48):continue
+		var candidate:Dictionary={}
+		if resource=="river_magnetite_sand":
+			candidate=MagnetiteMargin.candidate(world,rr,cc,pt[0],pt[1],base,has_nearby_original_sand,source_near_river)
+		else:
+			candidate=MineralOutcrop.candidate(world,rr,cc,pt[0],pt[1],base,has_nearby_limestone,has_nearby_granite)
+		if candidate.get("resource_id")!=resource:continue
+		# Verify precedence of every prior occupied source; candidate alone
+		# is not evidence of the actual selected geography.
+		var old:=geographic_source(world,rr,cc,true,false,false)
+		if resource=="river_magnetite_sand" and old==candidate:return true
+		if resource!="river_magnetite_sand" and old.is_empty():return true
+	return false
+
+static func geographic_source(world,row:int,col:int,allow_silica:bool=true,allow_outcrop:bool=true,allow_weathered_ore:bool=true,allow_coastal:bool=true)->Dictionary:
 	var pt:=source_point(world,row,col)
 	if pt.is_empty():return {}
 	var lat:float=pt[0];var lon:float=pt[1]
@@ -225,7 +263,11 @@ static func geographic_source(world,row:int,col:int,allow_silica:bool=true,allow
 		if not allow_silica:return {}
 		var silica:=SilicaNodule.candidate(world,row,col,lat,lon,s,has_nearby_limestone)
 		if not silica.is_empty() or not allow_outcrop:return silica
-		return MineralOutcrop.candidate(world,row,col,lat,lon,s,has_nearby_limestone,has_nearby_granite)
+		var prior_outcrop:=MineralOutcrop.candidate(world,row,col,lat,lon,s,has_nearby_limestone,has_nearby_granite)
+		if not prior_outcrop.is_empty() or not allow_weathered_ore:return prior_outcrop
+		var prior_ore:=MineralOutcrop.Ore.candidate(world,row,col,lat,lon,s,earlier_ore_witness)
+		if not prior_ore.is_empty() or not allow_coastal:return prior_ore
+		return CoastalDebris.candidate(world,row,col,lat,lon,s)
 	var capacity:=20+floori(n*17) if kind=="water" else 10+floori(n*13)
 	var source_id:="SITE:%s:%s:%s:%s"%[world.world_seed,row,col,resource]
 	var evidence:="Actual freshwater sampled point" if kind=="water" else "Actual eligible terrestrial landform; finite loose surface material only"
@@ -370,7 +412,7 @@ func _new_allowed(d:Dictionary)->bool:
 ## The planar area grid and historical loose-source grid have different origins:
 ## resolve the at-most-nine nearby centers, then verify actual membership.
 func exact_area_source(resource:String,lat:float,lon:float)->Dictionary:
-	if resource not in [SpringSeep.RESOURCE,HaliteCoast.RESOURCE]+MineralOutcrop.RESOURCES or not WildSeedSites.enabled(world) or not world.valid_location(lat,lon):return {}
+	if resource not in [SpringSeep.RESOURCE,HaliteCoast.RESOURCE]+MineralOutcrop.ALL_RESOURCES+CoastalDebris.RESOURCES or not WildSeedSites.enabled(world) or not world.valid_location(lat,lon):return {}
 	var point:Array=world.global_meters(lat,lon)
 	var cell:=Vector2i(floori(float(point[0])/CELL_M),floori(float(point[1])/CELL_M))
 	var ij:=_site_indices(lat,lon)
@@ -390,6 +432,8 @@ func exact_area_source(resource:String,lat:float,lon:float)->Dictionary:
 			var proposed:Dictionary={}
 			if resource==SpringSeep.RESOURCE:proposed=SpringSeep.candidate(world,row,col,p[0],p[1],base)
 			elif resource==HaliteCoast.RESOURCE:proposed=HaliteCoast.candidate(world,row,col,p[0],p[1],base)
+			elif resource in CoastalDebris.RESOURCES:proposed=CoastalDebris.candidate(world,row,col,p[0],p[1],base)
+			elif resource in MineralOutcrop.Ore.RESOURCES:proposed=MineralOutcrop.Ore.candidate(world,row,col,p[0],p[1],base,earlier_ore_witness)
 			else:proposed=MineralOutcrop.candidate(world,row,col,p[0],p[1],base,has_nearby_limestone,has_nearby_granite)
 			if not proposed.is_empty() and proposed.resource_id!=resource:continue
 			if proposed.is_empty():continue
@@ -456,6 +500,9 @@ func quote(id:String,lat:float,lon:float,era:String,permitted:bool=false,crew:bo
 	if d.resource_id==BallClayMargin.RESOURCE and d.evidence.contains(BallClayMargin.POLICY):
 		if _wild_seed_occupation_guard.is_valid() and not str(_wild_seed_occupation_guard.call(float(d.lat),float(d.lon),0.0)).is_empty():return {"ready":false,"reason":"Ball clay surface fragment is covered by construction"}
 		if not WildSeedSites.accessible(world,lat,lon,clock) or not WildSeedSites.accessible(world,float(d.lat),float(d.lon),clock):return {"ready":false,"reason":"Ball clay fragments require accessible dry ground without deep snow or storm"}
+	if CoastalDebris.is_debris(d):
+		if _wild_seed_occupation_guard.is_valid() and not str(_wild_seed_occupation_guard.call(float(d.lat),float(d.lon),0.0)).is_empty():return {"ready":false,"reason":"Coastal debris is covered by construction"}
+		if not CoastalDebris.route_accessible(world,lat,lon,d,clock):return {"ready":false,"reason":"Coastal debris requires safe dry local access"}
 	if HaliteCoast.is_crust(d):
 		if _wild_seed_occupation_guard.is_valid() and not str(_wild_seed_occupation_guard.call(float(d.lat),float(d.lon),0.0)).is_empty():return {"ready":false,"reason":"Salt crust is covered by construction"}
 		if not HaliteCoast.route_accessible(world,lat,lon,d,clock):return {"ready":false,"reason":"Salt crust requires safe dry unfrozen access"}
@@ -489,7 +536,7 @@ func quote(id:String,lat:float,lon:float,era:String,permitted:bool=false,crew:bo
 	if count<=0:return {"ready":false,"reason":"This wilderness seed cache has already been collected" if d.kind=="wild_seed" else "Source exhausted or destination full"}
 	if room<=0 or (d.kind=="wild_seed" and room<count):return {"ready":false,"reason":"Insufficient destination storage" if d.kind=="wild_seed" else "Source exhausted or destination full"}
 	var available:=mini(count,room)
-	if d.kind=="surface_geology":
+	if d.kind in ["surface_geology","coastal_debris"]:
 		var row:Dictionary=sites.get(pool_id,{})
 		var taken:int=int(row.get("daily_taken",0)) if int(row.get("last_day",-1))==clock else 0
 		available=mini(available,CALDERA_DAILY_LIMIT-taken)
@@ -520,7 +567,7 @@ func gather(cmd:Dictionary,lat:float,lon:float,era:String,permitted:bool=false,c
 	var q:=quote(id,lat,lon,era,true,crew)
 	if not q.ready:return _fail(q.reason)
 	if cmd.has("worker_id"):
-		if not SpringSeep.is_spring(q) and not HaliteCoast.is_crust(q) and not MineralOutcrop.is_outcrop(q):return _fail("Named exact-source shift requires a verified exact source")
+		if not SpringSeep.is_spring(q) and not HaliteCoast.is_crust(q) and not MineralOutcrop.is_outcrop(q) and not CoastalDebris.is_debris(q):return _fail("Named exact-source shift requires a verified exact source")
 		if _named_source_day==clock and _named_source_workers.has(worker):return _fail("This named worker has already collected a source today")
 	if qty>q.available:return _fail("Insufficient finite source or destination capacity")
 	if q.kind=="wild_seed" and qty!=q.stock:return _fail("A wilderness seed cache must be collected once as a whole")
@@ -539,7 +586,7 @@ func gather(cmd:Dictionary,lat:float,lon:float,era:String,permitted:bool=false,c
 		if created:sites.erase(pool_id);renewable_ids.erase(pool_id)
 		else:row.remaining=int(row.remaining)+qty;row.consumed=int(row.consumed)-qty
 		return _fail("Destination declined; source unchanged")
-	if q.kind=="surface_geology":
+	if q.kind in ["surface_geology","coastal_debris"]:
 		# Commit the daily counter only after the destination accepted stock.
 		row.daily_taken=(int(row.get("daily_taken",0)) if int(row.last_day)==clock else 0)+qty
 		row.last_day=clock
@@ -631,7 +678,7 @@ func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)-
 			if s.schema!=BOTANICAL_SCHEMA:return false
 			has_clipping=true
 		if expected.kind=="plant_cutting" and int(s.schema) not in [BAMBOO_SCHEMA,SCHEMA,WILD_SEED_SCHEMA,BOTANICAL_SCHEMA]:return false
-		if expected.kind=="surface_geology" and int(s.schema) not in [SCHEMA,WILD_SEED_SCHEMA,BOTANICAL_SCHEMA]:return false
+		if expected.kind in ["surface_geology","coastal_debris"] and int(s.schema) not in [SCHEMA,WILD_SEED_SCHEMA,BOTANICAL_SCHEMA]:return false
 		if expected.kind=="wild_seed" and int(s.schema) not in [WILD_SEED_SCHEMA,BOTANICAL_SCHEMA]:return false
 		var defn:Dictionary=row.definition
 		for key in ["id","kind","resource_id","plant_id","evidence"]:
@@ -642,7 +689,7 @@ func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)-
 			if typeof(defn.get(key)) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(float(defn[key])) or absf(float(defn[key])-float(expected[key]))>0.000000000001:return false
 		if not _whole(row.get("initial"),int(expected.capacity),int(expected.capacity)) or not _whole(row.get("remaining"),0,int(expected.capacity)) or not _whole(row.get("regenerated"),0,1000000000) or not _whole(row.get("consumed"),0,1000000000) or not _whole(row.get("registered_day"),0,int(s.clock)) or not _whole(row.get("last_day"),int(row.registered_day),int(s.clock)+(1 if s.pending else 0)):return false
 		if int(row.initial)+int(row.regenerated)-int(row.consumed)!=int(row.remaining):return false
-		if expected.kind=="surface_geology":
+		if expected.kind in ["surface_geology","coastal_debris"]:
 			if not _whole(row.get("daily_taken"),1,CALDERA_DAILY_LIMIT) or int(row.last_day)>int(s.clock):return false
 		elif row.has("daily_taken"):return false
 		if expected.kind=="wild_seed" and (int(row.consumed)!=int(expected.capacity) or int(row.remaining)!=0 or int(row.last_day)!=int(row.registered_day)):return false
@@ -668,8 +715,9 @@ func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)-
 		if HaliteCoast.is_crust(d) and not HaliteCoast.accessible(world,float(d.lat),float(d.lon),int(r.day)):return false
 		if SilicaNodule.is_nodule(d) and not SilicaNodule.accessible(world,float(d.lat),float(d.lon),int(r.day)):return false
 		if MineralOutcrop.is_outcrop(d) and not MineralOutcrop.accessible(world,float(d.lat),float(d.lon),int(r.day)):return false
+		if CoastalDebris.is_debris(d) and not CoastalDebris.accessible(world,float(d.lat),float(d.lon),int(r.day)):return false
 		if r.has("worker_id"):
-			if not r.worker_id is String or not _request_ok(r.worker_id) or int(r.units)>EXACT_SOURCE_WORKER_MAX or not (SpringSeep.is_spring(d) or HaliteCoast.is_crust(d) or MineralOutcrop.is_outcrop(d)):return false
+			if not r.worker_id is String or not _request_ok(r.worker_id) or int(r.units)>EXACT_SOURCE_WORKER_MAX or not (SpringSeep.is_spring(d) or HaliteCoast.is_crust(d) or MineralOutcrop.is_outcrop(d) or CoastalDebris.is_debris(d)):return false
 			var worker_day:="%d:%s"%[int(r.day),r.worker_id]
 			if named_workers.has(worker_day):return false
 			named_workers[worker_day]=true
@@ -677,7 +725,7 @@ func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)-
 		var ext:Dictionary=stock_save.external[r.receipt_id]
 		if ext.get("resource")!=r.resource_id or ext.get("quantity")!=r.units or ext.get("hour")!=r.production_hour:return false
 		seen[r.receipt_id]=true;totals[pool_id]=int(totals.get(pool_id,0))+int(r.units)
-		if int(d.interval)>0 or d.kind=="surface_geology":
+		if int(d.interval)>0 or d.kind in ["surface_geology","coastal_debris"]:
 			if not consumed_by_day.has(pool_id):consumed_by_day[pool_id]={}
 			var by_day:Dictionary=consumed_by_day[pool_id]
 			var day:=int(r.day)
@@ -685,7 +733,7 @@ func validate_snapshot(s:Dictionary,stock_save:Dictionary,life_save:Dictionary)-
 	for id in s.sites:
 		if int(totals.get(id,0))!=int(s.sites[id].consumed):return false
 		if int(s.sites[id].definition.interval)>0 and not _possible_renewable_history(s.sites[id],consumed_by_day.get(id,{})):return false
-		if s.sites[id].definition.kind=="surface_geology":
+		if s.sites[id].definition.kind in ["surface_geology","coastal_debris"]:
 			var row:Dictionary=s.sites[id];var by_day:Dictionary=consumed_by_day.get(id,{})
 			if by_day.is_empty():return false
 			var days:Array=by_day.keys();days.sort()
@@ -712,7 +760,7 @@ func restore(s:Dictionary)->bool:
 	for id in sites:
 		sites[id].definition=_definition(id,ecology.plant_locations)
 		for k in ["initial","remaining","regenerated","consumed","registered_day","last_day"]:sites[id][k]=int(sites[id][k])
-		if sites[id].definition.kind=="surface_geology":sites[id].daily_taken=int(sites[id].daily_taken)
+		if sites[id].definition.kind in ["surface_geology","coastal_debris"]:sites[id].daily_taken=int(sites[id].daily_taken)
 		if sites[id].definition.interval>0:renewable_ids.append(id)
 	for id in receipts:
 		receipts[id].pool_id=_pool_id(receipts[id].source_id)

@@ -12,6 +12,7 @@ const Stores=preload("res://game/scripts/city_storage_catalog.gd")
 const Classifier=preload("res://game/scripts/city_playability.gd")
 const Profiles=preload("res://game/scripts/asset_profiles.gd")
 const Art=preload("res://game/ui/colony_art.gd")
+const PenAliases=preload("res://game/scripts/city_livestock_housing_aliases.gd")
 const HOUSE:="BLD-000046"
 const STORE:="BLD-000028"
 const HEARTH:="BLD-000031"
@@ -55,7 +56,10 @@ func _ui(c,p,point:Array,research,profiles)->void:
 	access.era="Bronze Age";access.research_gates={};access.techs=["research."+research.gates[HOUSE],"research."+research.gates[STORE]]
 	panel.refresh()
 	check(panel._defs.any(func(d):return d.id==HOUSE) and panel._defs.any(func(d):return d.id==STORE),"Both exact plans visible by default after eligible era/research context")
-	check(not panel._defs.any(func(d):return d.id in ["BLD-000044","BLD-000029","BLD-000033","BLD-000051"]),"Unverified batch designs still absent")
+	check(not panel._defs.any(func(d):return d.id in ["BLD-000044","BLD-000029","BLD-000033"]),"Unverified batch designs still absent")
+	var pen:Dictionary=c.definition("BLD-000051")
+	var effect:Dictionary=Classifier.building(pen,catalog,c)
+	check(PenAliases.matches(pen) and effect.status==Classifier.PLAYABLE and "managed_animal_assignment" in effect.effects and "managed_livestock_upkeep" in effect.effects and "managed_livestock_reproduction" in effect.effects,"Promoted Woven Animal Pen now has actual managed livestock effects, not an inert shell")
 	for i in panel._role_picker.item_count:
 		if panel._role_picker.get_item_metadata(i)=="shelter":panel._role_picker.select(i);panel._refresh_definitions(true);break
 	check(panel._defs.any(func(d):return d.id==HOUSE) and not panel._defs.any(func(d):return d.id==STORE),"Farmhouse visible in actual shelter filter, not storage")

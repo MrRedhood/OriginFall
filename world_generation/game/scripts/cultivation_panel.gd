@@ -27,7 +27,9 @@ var area_send:Button
 var area_cancel_pending:Button
 var area_size:Label
 var area_control:Callable
-const AREA_ACTIONS:=["wood","stone","seeds","crops","herbs","animals","spring_water","halite","gypsum_rock","native_copper","cassiterite","kaolin_clay"]
+const CoastalDebris=preload("res://game/scripts/coastal_debris_stock.gd")
+const Ore=preload("res://game/scripts/ore_weathering_stock.gd")
+const AREA_ACTIONS:=["wood","stone","seeds","crops","herbs","animals","spring_water","halite","gypsum_rock","native_copper","cassiterite","kaolin_clay"]+Ore.RESOURCES+CoastalDebris.RESOURCES
 
 func area_selection(width:int,height:int)->void:
 	area_send.disabled=width<=0 or height<=0
@@ -37,6 +39,8 @@ func _area_controls(col:Control)->void:
 	area_box=VBoxContainer.new();col.add_child(area_box);area_box.hide()
 	area_task=OptionButton.new();area_task.custom_minimum_size.y=44
 	for title in ["Collect wood","Collect stones","Search for seeds","Search for crops","Gather herbs","Search for domestic animals","Collect spring water","Collect salt crust","Collect gypsum","Collect native copper","Collect cassiterite","Collect kaolin clay"]:area_task.add_item(title)
+	for id in Ore.RESOURCES:area_task.add_item("Collect "+Ore.title(id).to_lower())
+	for title in ["Collect coastal beach pebbles","Collect coastal driftwood"]:area_task.add_item(title)
 	area_box.add_child(area_task)
 	area_size=Label.new();area_size.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;area_box.add_child(area_size)
 	area_pick=Button.new();area_pick.toggle_mode=true;area_pick.text="Select search area";area_pick.custom_minimum_size.y=44;area_box.add_child(area_pick)
@@ -202,6 +206,7 @@ func _select(index:int)->void:
 		details.text="%s • living perennial tree • planted day %d\n%d/%d suitable juvenile days • %s"%[row.name,row.planted_day,row.growth_days,row.required_days,str(row.state).replace("_"," ").capitalize()]
 		if int(row.mature_day)>=0:details.text+="\nFruit development: %d/%d suitable days • harvested seasons: %d\nTree remains until its modeled lifespan ends on day %d."%[int(row.fruit_days),int(row.fruit_required),int(row.harvest_count),int(row.end_day)]
 		else:details.text+="\nWeather-limited juvenile growth; no instant crop."
+		if row.has("module_id"):details.text+="\nPaid orchard yard: "+str(row.module_id)
 	elif row.has("asset"):
 		details.text="%s • planted day %d\n%d/%d suitable days • %s"%[row.name,row.planted_day,row.growth_days,row.required_days,row.state.capitalize()]
 		if int(row.mature_day)>=0:details.text+="\nFirst crop day %d • collect through day %d"%[row.mature_day,int(row.window_end)-1]

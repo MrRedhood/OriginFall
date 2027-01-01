@@ -93,6 +93,9 @@ func _sites(techs:Array,era:String)->Array:
 		var a_urgent:bool=a.definition_id in Targeted.EMERGENCY_IDS
 		var b_urgent:bool=b.definition_id in Targeted.EMERGENCY_IDS
 		if a_urgent!=b_urgent:return a_urgent
+		var a_trauma:bool=a.definition_id in Targeted.TRAUMA_IDS
+		var b_trauma:bool=b.definition_id in Targeted.TRAUMA_IDS
+		if a_trauma!=b_trauma:return a_trauma
 		return str(a.tier)>str(b.tier) if a.tier!=b.tier else str(a.station)<str(b.station))
 	return sites
 func _record(visits:Array)->Dictionary:
@@ -192,12 +195,15 @@ func advance_day(day:int,survival,techs:Array,era:String,workers_already_used:in
 	if day==last_day:return {"ok":true,"day":day,"crew_spent_today":0,"events":[]}
 	if day!=last_day+1 or day>MAX_DAY or workers_already_used<0 or survival==null or _owner.current_day()!=day or _owner.pending_work() or _stock.clock!=day*24 or _stock.is_tick_pending() or not survival.synchronized(day-1):return {"ok":false,"reason":"Supportive care requires the next completed construction/stock boundary and previous citizen registry."}
 	var people:=_people(survival)
-	var candidates:Array=[]
+	var candidates:Array=[];var exceptional:Array=[]
 	for id in people:
 		var p:Dictionary=people[id]
-		if bool(p.alive) and int(p.joined_day)<day and int(p.get("wellbeing",100))<MIN_WELLBEING:candidates.append(id)
+		if not bool(p.alive) or int(p.joined_day)>=day:continue
+		if int(p.get("wellbeing",100))<MIN_WELLBEING:candidates.append(id)
+		elif (survival.has_method("urgent_danger") and survival.urgent_danger(id)) or (survival.has_method("occupational_status") and not survival.occupational_status(id).is_empty()):exceptional.append(id)
 	# Actual need first, stable identity tie-break. No diagnosis is inferred.
 	candidates.sort_custom(func(a,b):return int(people[a].wellbeing)<int(people[b].wellbeing) if people[a].wellbeing!=people[b].wellbeing else str(a)<str(b))
+	exceptional.sort_custom(func(a,b):return str(a)<str(b))
 	var work:Dictionary=_owner.workforce_snapshot()
 	var pool:Array=[]
 	for p in survival.workforce_residents():
@@ -219,7 +225,7 @@ func advance_day(day:int,survival,techs:Array,era:String,workers_already_used:in
 	var target_context:Dictionary={}
 	if _history.size()<MAX_ACTIVE_DAYS:
 		for site in _sites(techs,era):
-			if staff.size()>=MAX_SHIFTS or pool.is_empty() or candidates.is_empty():break
+			if staff.size()>=MAX_SHIFTS or pool.is_empty() or (candidates.is_empty() and exceptional.is_empty()):break
 			var worker:String=""
 			if careers!=null:worker=careers.choose(pool,"care_worker")
 			else:
@@ -230,7 +236,8 @@ func advance_day(day:int,survival,techs:Array,era:String,workers_already_used:in
 			var eligible:Array=candidates
 			if site.definition_id in Targeted.IDS:
 				if target_context.is_empty():target_context=Targeted.context(survival,day)
-				eligible=candidates.filter(func(id):return Targeted.eligible(spec,people[id],survival,day,target_context))
+				var pool_of_patients:Array=candidates+exceptional if spec.cohort in ["urgent","injured"] else candidates
+				eligible=pool_of_patients.filter(func(id):return Targeted.eligible(spec,people[id],survival,day,target_context))
 			var seats:int=mini(int(site.seats),eligible.size())
 			for input in spec.inputs:
 				seats=mini(seats,floori(float(maxi(0,_stock.available(input)-int(needed.get(input,0))))/float(spec.inputs[input])))
@@ -239,7 +246,7 @@ func advance_day(day:int,survival,techs:Array,era:String,workers_already_used:in
 			staff.append({"entity_id":worker,"role":"care_worker","station":site.station,"definition_id":site.definition_id})
 			for i in seats:
 				var patient:String=eligible[i] if site.definition_id in Targeted.IDS else candidates.front()
-				candidates.erase(patient)
+				candidates.erase(patient);exceptional.erase(patient)
 				visits.append({"entity_id":patient,"station":site.station,"definition_id":site.definition_id,"worker_id":worker})
 				for input in spec.inputs:needed[input]=int(needed.get(input,0))+int(spec.inputs[input])
 	var burials:Array=[]
@@ -339,6 +346,20 @@ func _validate_targeted_research(purchased:Dictionary)->bool:
 			while cursor<times.size() and int(times[cursor])<=d:
 				available+=int(changes[times[cursor]]);cursor+=1
 			if int(_history[str(d)].targeted[id])>available:return false
+	return true
+
+# Every paid trauma visit requires a real pre-existing injury in the
+# exact historical surface-receipt owner. No generic wellbeing cohort.
+func validate_trauma_history(surface,survival)->bool:
+	for key in _history:
+		var count:=0
+		for id in Targeted.TRAUMA_IDS:count+=int(_history[key].get("targeted",{}).get(id,0))
+		if count<=0:continue
+		var actual:Dictionary=survival.historical_injuries(surface,int(key)-1)
+		if actual.size()<count:return false
+		if int(key)==last_day:
+			for visit in _visits:
+				if visit.definition_id in Targeted.TRAUMA_IDS and not actual.has(visit.entity_id):return false
 	return true
 
 func snapshot()->Dictionary:

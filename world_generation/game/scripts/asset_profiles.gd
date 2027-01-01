@@ -46,6 +46,7 @@ const Ranger=preload("res://game/scripts/city_forest_ranger.gd")
 const NoticeBoard=preload("res://game/scripts/city_public_notice_board.gd")
 const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
 const Tailor=preload("res://game/scripts/city_tailor_workshop.gd")
+const OrchardModules=preload("res://game/scripts/city_orchard_module_aliases.gd")
 const FieldAliases=preload("res://game/scripts/city_crop_field_aliases.gd")
 const ManualWorkshops=preload("res://game/scripts/city_manual_workshop_variants.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
@@ -350,9 +351,14 @@ func definition(asset_id:String)->Dictionary:
 		if PaidMetallurgy.recipe_ids(asset_id).all(func(rid):return PaidMetallurgy.accepts(foundry,production_catalog.recipe(rid),construction_catalog.tile_placement_enabled())):
 			result["profile_construction_scope"]="staged_construction"
 			result["use"]=PaidMetallurgy.notes(asset_id)
-			result["find"]="Complete the original foundry on suitable dry terrain after actual research."
-			result["acquire"]="Fund original stages and maintenance. Supply exact owned metal stock, charcoal and fireclay before paying labor and time."
-			result["status"]="Actual paid manual metal stock, original saved construction definition retained."
+			if PaidMetallurgy.CivilianMaterials.has(asset_id):
+				result["find"]="Complete the original material workshop on its verified terrain and paid research."
+				result["acquire"]="Fund original stages and maintenance; supply exact owned recipe stock, labor and elapsed time."
+				result["status"]="Actual paid manual material stock; original saved construction definition retained. No powered utilities."
+			else:
+				result["find"]="Complete the original foundry on suitable dry terrain after actual research."
+				result["acquire"]="Fund original stages and maintenance. Supply exact owned metal stock, charcoal and fireclay before paying labor and time."
+				result["status"]="Actual paid manual metal stock, original saved construction definition retained."
 	if not result.is_empty() and PaidKiln.SPECS.has(asset_id) and is_instance_valid(construction_catalog) and production_catalog!=null:
 		var kiln:Dictionary=construction_catalog.definition(asset_id)
 		var recipe_id:String=PaidKiln.SPECS[asset_id][0]
@@ -660,6 +666,13 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 			p["find"]="Choose suitable terrain/biome and actual nearby eligible source; local safe dry route required."
 			p["acquire"]="Pay original construction stages"+(" and purchase "+Forage.gate(asset_id) if not Forage.gate(asset_id).is_empty() else " with basic starter knowledge")+"."
 			if p.gameplay_connection.get("kind")=="build":p.gameplay_connection["reason"]=Forage.notes(asset_id)
+		if OrchardModules.supported(canonical,construction_catalog):
+			req["role"]="farm"
+			p["use"]=OrchardModules.notes(asset_id)
+			p["status"]="Operational matching perennial orchard planting yard."
+			p["find"]="Choose dry fertile nonsaline land in the actual tree habitat; leave a clear crown slot inside the footprint."
+			p["acquire"]="Purchase historical "+OrchardModules.gate(asset_id)+" and basic agriculture, pay all original stages and own the exact tree propagule."
+			if p.gameplay_connection.get("kind")=="build":p.gameplay_connection["reason"]=OrchardModules.notes(asset_id)
 		if FieldAliases.supported(canonical,construction_catalog):
 			req["role"]="farm";req["capacity"]=int(req.site_width_m)*int(req.site_depth_m)
 			p["use"]=FieldAliases.notes(asset_id)

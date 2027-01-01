@@ -1,7 +1,9 @@
 extends RefCounted
 ## Small metadata/settings only. World JSON is validated by the actual world restore implementation.
 const QualityProfiles = preload("res://game/scripts/preview_quality_profiles.gd")
-const SETTINGS_SCHEMA := 2
+const SETTINGS_SCHEMA := 3
+const DEFAULT_MUSIC_VOLUME := 0.55
+const DEFAULT_SFX_VOLUME := 0.65
 const SAVE_PREFIX := "originfall_world_"
 const SAVE_SUFFIX := ".json"
 const PREVIOUS_SUFFIX := ".json.prev"
@@ -136,7 +138,7 @@ func list_worlds() -> Dictionary:
 	return {"worlds": result, "truncated": truncated}
 
 func default_settings() -> Dictionary:
-	return {"schema": SETTINGS_SCHEMA, "master_volume": 0.75, "menu_scale": 1.0, "graphics": QualityProfiles.default_preferences()}
+	return {"schema": SETTINGS_SCHEMA, "master_volume": 0.75, "master_muted": false, "music_volume": DEFAULT_MUSIC_VOLUME, "music_muted": false, "sfx_volume": DEFAULT_SFX_VOLUME, "sfx_muted": false, "menu_scale": 1.0, "graphics": QualityProfiles.default_preferences()}
 
 func _valid_audio_accessibility(raw: Dictionary) -> bool:
 	var volume: Variant = raw.get("master_volume")
@@ -146,21 +148,27 @@ func _valid_audio_accessibility(raw: Dictionary) -> bool:
 func _valid_legacy_settings(raw: Dictionary) -> bool:
 	return raw.size() == 3 and raw.get("schema") == 1 and _valid_audio_accessibility(raw)
 
+func _valid_v2_settings(raw: Dictionary) -> bool:
+	return raw.size() == 4 and raw.get("schema") == 2 and _valid_audio_accessibility(raw) and QualityProfiles.is_valid(raw.get("graphics"))
+
+func _unit_volume(value: Variant) -> bool:
+	return (value is int or value is float) and is_finite(float(value)) and float(value) >= 0.0 and float(value) <= 1.0
+
 func _valid_settings(raw: Dictionary) -> bool:
-	return raw.size() == 4 and raw.get("schema") == SETTINGS_SCHEMA and _valid_audio_accessibility(raw) and QualityProfiles.is_valid(raw.get("graphics"))
+	return raw.size() == 9 and raw.get("schema") == SETTINGS_SCHEMA and _valid_audio_accessibility(raw) and QualityProfiles.is_valid(raw.get("graphics")) and _unit_volume(raw.get("music_volume")) and _unit_volume(raw.get("sfx_volume")) and raw.get("master_muted") is bool and raw.get("music_muted") is bool and raw.get("sfx_muted") is bool
 
 func _upgrade_legacy(raw: Dictionary) -> Dictionary:
-	return {"schema": SETTINGS_SCHEMA, "master_volume": float(raw.master_volume), "menu_scale": float(raw.menu_scale), "graphics": QualityProfiles.default_preferences()}
+	return {"schema": SETTINGS_SCHEMA, "master_volume": float(raw.master_volume), "master_muted": false, "music_volume": DEFAULT_MUSIC_VOLUME, "music_muted": false, "sfx_volume": DEFAULT_SFX_VOLUME, "sfx_muted": false, "menu_scale": float(raw.menu_scale), "graphics": QualityProfiles.normalize(raw.graphics) if _valid_v2_settings(raw) else QualityProfiles.default_preferences()}
 
 func _canonical_settings(raw: Dictionary) -> Dictionary:
-	return {"schema": SETTINGS_SCHEMA, "master_volume": float(raw.master_volume), "menu_scale": float(raw.menu_scale), "graphics": QualityProfiles.normalize(raw.graphics)}
+	return {"schema": SETTINGS_SCHEMA, "master_volume": float(raw.master_volume), "master_muted": raw.master_muted, "music_volume": float(raw.music_volume), "music_muted": raw.music_muted, "sfx_volume": float(raw.sfx_volume), "sfx_muted": raw.sfx_muted, "menu_scale": float(raw.menu_scale), "graphics": QualityProfiles.normalize(raw.graphics)}
 
 func read_settings() -> Dictionary:
 	var path := base_dir.path_join("originfall_menu_settings.json")
 	var raw := _read_small_json(path, MAX_SETTINGS_BYTES)
 	if _valid_settings(raw):
 		return _canonical_settings(raw)
-	if _valid_legacy_settings(raw):
+	if _valid_legacy_settings(raw) or _valid_v2_settings(raw):
 		# If storage is temporarily unavailable, retain the legacy preferences
 		# in memory and retry persistence next time instead of losing valid values.
 		var upgraded := _upgrade_legacy(raw)
@@ -170,7 +178,7 @@ func read_settings() -> Dictionary:
 
 func write_settings(settings: Dictionary) -> bool:
 	# Maintain the old caller contract while never writing a new schema-1 file.
-	var canonical := _upgrade_legacy(settings) if _valid_legacy_settings(settings) else settings
+	var canonical := _upgrade_legacy(settings) if _valid_legacy_settings(settings) or _valid_v2_settings(settings) else settings
 	return _valid_settings(canonical) and _atomic_json(base_dir.path_join("originfall_menu_settings.json"), _canonical_settings(canonical))
 
 func graphics_preferences(settings: Dictionary) -> Dictionary:
@@ -184,5 +192,23 @@ func apply_audio(settings: Dictionary) -> void:
 	if master < 0:
 		return
 	var volume := clampf(float(settings.get("master_volume", 0.75)), 0.0, 1.0)
-	AudioServer.set_bus_mute(master, volume == 0.0)
+	AudioServer.set_bus_mute(master, bool(settings.get("master_muted",false)) or volume == 0.0)
 	AudioServer.set_bus_volume_db(master, linear_to_db(maxf(volume, 0.0001)))
+	_apply_channel(&"OriginFallMusic",settings.get("music_volume",DEFAULT_MUSIC_VOLUME),bool(settings.get("music_muted",false)),DEFAULT_MUSIC_VOLUME)
+	_apply_channel(&"OriginFallSFX",settings.get("sfx_volume",DEFAULT_SFX_VOLUME),bool(settings.get("sfx_muted",false)),DEFAULT_SFX_VOLUME)
+
+static func ensure_audio_bus(name: StringName) -> int:
+	var index := AudioServer.get_bus_index(name)
+	if index >= 0:
+		return index
+	AudioServer.add_bus()
+	index = AudioServer.bus_count - 1
+	AudioServer.set_bus_name(index, name)
+	AudioServer.set_bus_send(index, &"Master")
+	return index
+
+static func _apply_channel(name: StringName, raw: Variant, muted: bool, fallback: float) -> void:
+	var index := ensure_audio_bus(name)
+	var volume := clampf(float(raw), 0.0, 1.0) if (raw is float or raw is int) and is_finite(float(raw)) else fallback
+	AudioServer.set_bus_volume_db(index, linear_to_db(maxf(volume, 0.0001)))
+	AudioServer.set_bus_mute(index, muted or volume == 0.0)

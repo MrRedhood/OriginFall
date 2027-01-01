@@ -82,9 +82,16 @@ func _run() -> void:
 	check(not storage.write_settings({"schema":1,"master_volume":2.0,"menu_scale":1.0}), "invalid preference rejected")
 	write_small(base.path_join("originfall_menu_settings.json"), '{"schema":1,"master_volume":0.45,"menu_scale":1.25}')
 	var migrated := storage.read_settings()
-	check(migrated.schema==2 and migrated.master_volume==0.45 and migrated.menu_scale==1.25 and migrated.graphics==Profiles.default_preferences(),"legacy valid settings migrate, audio/text retained")
-	check(storage._read_small_json(base.path_join("originfall_menu_settings.json"),4096).schema==2,"valid legacy file atomically migrated on read")
+	check(migrated.schema==3 and migrated.master_volume==0.45 and migrated.menu_scale==1.25 and migrated.graphics==Profiles.default_preferences(),"legacy valid settings migrate, audio/text retained")
+	check(storage._read_small_json(base.path_join("originfall_menu_settings.json"),4096).schema==3,"valid legacy file atomically migrated on read")
 	check(storage.write_settings({"schema":1,"master_volume":0.45,"menu_scale":1.25}),"legacy caller writes only current schema")
+	write_small(base.path_join("originfall_menu_settings.json"),'{"schema":2,"master_volume":0.45,"menu_scale":1.25,"graphics":{"schema":1,"profile":"balanced","fps_cap":60}}')
+	var v2:=storage.read_settings()
+	check(v2.schema==3 and v2.music_volume==0.55 and v2.sfx_volume==0.65 and not v2.master_muted and not v2.music_muted and not v2.sfx_muted and v2.graphics==Profiles.default_preferences(),"Schema2 migrated with exact prior graphics/audio and safe independent default channels")
+	var bad_audio:=v2.duplicate(true);bad_audio.music_volume=1.1
+	check(not storage.write_settings(bad_audio),"Invalid music volume rejected")
+	bad_audio=v2.duplicate(true);bad_audio.sfx_muted="yes"
+	check(not storage.write_settings(bad_audio),"Invalid mute type rejected")
 	var invalid_graphics := migrated.duplicate(true)
 	invalid_graphics.graphics.fps_cap=59
 	check(not storage.write_settings(invalid_graphics) and storage.read_settings().graphics.fps_cap==60,"invalid graphics rejected without damaging settings")
@@ -136,6 +143,16 @@ func _run() -> void:
 	check(menu.page == menu.Page.SETTINGS, "Settings navigates")
 	var slider := menu.find_child("MasterVolume",true,false) as HSlider
 	slider.value = 0
+	var music:=menu.find_child("MusicVolume",true,false) as HSlider
+	var sfx:=menu.find_child("SfxVolume",true,false) as HSlider
+	var music_toggle:=menu.find_child("MusicMute",true,false) as CheckButton
+	var sfx_toggle:=menu.find_child("SfxMute",true,false) as CheckButton
+	var master_toggle:=menu.find_child("MasterMute",true,false) as CheckButton
+	check(music!=null and sfx!=null and music_toggle!=null and sfx_toggle!=null and master_toggle!=null,"Actual three volume and three mute preferences")
+	music.value=.35;sfx.value=.8;music_toggle.button_pressed=true;sfx_toggle.button_pressed=false
+	var music_bus:=AudioServer.get_bus_index("OriginFallMusic")
+	var sfx_bus:=AudioServer.get_bus_index("OriginFallSFX")
+	check(not AudioServer.is_bus_mute(music_bus) and is_equal_approx(AudioServer.get_bus_volume_db(music_bus),linear_to_db(.55)),"Unsaved preferences do not change music bus")
 	var scale := menu.find_child("MenuScale",true,false) as OptionButton
 	scale.item_selected.emit(2)
 	var profile := menu.find_child("GraphicsProfile",true,false) as OptionButton
@@ -151,9 +168,11 @@ func _run() -> void:
 	storage.base_dir=original_base
 	menu.find_child("SavePreferencesButton",true,false).pressed.emit()
 	check(AudioServer.is_bus_mute(master),"master bus mute actually applied")
+	check(AudioServer.is_bus_mute(music_bus) and not AudioServer.is_bus_mute(sfx_bus) and is_equal_approx(AudioServer.get_bus_volume_db(music_bus),linear_to_db(.35)) and is_equal_approx(AudioServer.get_bus_volume_db(sfx_bus),linear_to_db(.8)),"Actual independent music/SFX buses applied")
+	check(storage.read_settings().music_muted and not storage.read_settings().sfx_muted and storage.read_settings().music_volume==.35 and storage.read_settings().sfx_volume==.8,"Independent audio settings persisted")
 	check(menu.theme.default_font_size == 27,"menu font scale applied")
 	check(storage.read_settings().master_volume == 0.0 and storage.read_settings().menu_scale == 1.5, "preferences persisted")
-	check(storage.read_settings().schema==2 and storage.read_settings().graphics=={"schema":1,"profile":"low","fps_cap":45},"graphics preferences persisted")
+	check(storage.read_settings().schema==3 and storage.read_settings().graphics=={"schema":1,"profile":"low","fps_cap":45},"graphics preferences persisted")
 	check(Engine.max_fps==45 and is_equal_approx(root.scaling_3d_scale,0.7) and is_equal_approx(Engine.time_scale,time_scale_before),"actual cap and viewport scale applied, time unchanged")
 	# Android Back from Settings discards uncommitted changes, and Home confirms exit.
 	(menu.find_child("GraphicsProfile",true,false) as OptionButton).item_selected.emit(2)

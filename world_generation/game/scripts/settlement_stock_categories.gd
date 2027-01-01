@@ -8,11 +8,11 @@ const MAP:={
 	"Prepared camp food":"Food","Food products":"Food","Food ingredients":"Food","Fermented products":"Food","Grains and crops":"Food","Roots and vegetables":"Food","Orchard and plantation crops":"Food","Wild fruits":"Food","Nuts and seeds":"Food","Wild greens and roots":"Food","Legumes":"Food","Crop-specific resources":"Food",
 	"Water":"Water","Tree products":"Timber","Wild tree products":"Timber",
 	"Stone and earth":"Stone","Soils and sediments":"Stone","Stone-specific construction products":"Stone","River & floodplain":"Stone","Cave & karst":"Stone",
-	"Fiber crops":"Plants","Wetland plants":"Plants","Named botanical materials":"Plants","Species-specific plant products":"Plants","Fungi and cultures":"Plants","Fungal materials":"Plants","Fungi":"Plants","Aquatic plants and algae":"Plants","Marine plants":"Plants",
+	"Agricultural inputs":"Plants","Fiber crops":"Plants","Wetland plants":"Plants","Named botanical materials":"Plants","Species-specific plant products":"Plants","Fungi and cultures":"Plants","Fungal materials":"Plants","Fungi":"Plants","Aquatic plants and algae":"Plants","Marine plants":"Plants",
 	"Animal products":"Animals","Livestock provisions":"Animals","Species-specific animal products":"Animals","Livestock-specific products":"Animals","Insect-derived resources":"Animals",
 	"Species-specific aquatic products":"Aquatic","Marine aquatic":"Aquatic","Freshwater aquatic":"Aquatic",
 	"Minerals":"Minerals","Ores":"Minerals","Refined metals":"Minerals","Gemstones":"Minerals","Named geological resources":"Minerals","Mineral-specific extraction products":"Minerals",
-	"Construction products":"Goods","Textile products":"Goods",
+	"Construction products":"Goods","Textile products":"Goods","Manufactured goods":"Goods",
 	"Fuel":"Energy","Electrical":"Energy",
 	"Medical":"Medical","Chemicals":"Medical","Medicinal and aromatic plants":"Medical",
 	"Space":"Advanced","Fictional":"Advanced"

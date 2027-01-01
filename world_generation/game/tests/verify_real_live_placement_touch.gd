@@ -108,6 +108,7 @@ func run()->void:
 	menu.menu.find_child("PlayButton",true,false).pressed.emit()
 	var seed:LineEdit=menu.menu.find_child("WorldSeed",true,false);seed.text="20261227";seed.text_changed.emit(seed.text)
 	menu.menu.find_child("StartNewButton",true,false).pressed.emit()
+	await menu.await_world_instance()
 	if not await CampStart.place(self,menu.world):
 		push_error("Start New must accept the campfire before gameplay");quit(1);return
 	ck(await wait_world(menu),"actual menu launches deterministic world and local owners")

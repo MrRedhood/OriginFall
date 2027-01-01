@@ -495,6 +495,85 @@ var pack_requests:Dictionary={}
 var pack_failures:Dictionary={}
 var new_button:Button
 var generation_seed:=0
+# Materialized data has a single owner; the loader reports real milestones.
+var _startup_mutex:=Mutex.new()
+var _startup_worker_phase:="Preparing terrain"
+var _startup_error:=""
+var _startup_restore_requested:=false
+var _startup_restore_handled:=false
+var _startup_begin_ms:=0
+const STARTUP_DEADLINE_MS:=240000
+func _startup_set_worker_phase(phase:String)->void:
+	_startup_mutex.lock();_startup_worker_phase=phase;_startup_mutex.unlock()
+func _startup_get_worker_phase()->String:
+	_startup_mutex.lock();var phase:=_startup_worker_phase;_startup_mutex.unlock()
+	return phase
+func _startup_citizen_counts()->Dictionary:
+	# The initial view never materializes all citizens: inspect only actual
+	# ≤64 local presentation targets and the existing authored LOD policy.
+	if workshop==null or workshop.camp==null:return {"expected":0,"published":0,"bound":true}
+	if settler_view==null or settler_view._camp_id!=workshop.camp.get_instance_id():return {"expected":0,"published":0,"bound":false}
+	var expected:=0
+	var failed_required:=0
+	for i in mini(settler_view._targets.size(),SettlerView.V1_INSTANCE_CAP):
+		var distance:float=settler_view._targets[i].pos.distance_to(target)
+		var want:bool=(zoom<=215.0 and distance<=SettlerView.LIMIT_M) or (settler_view._v1_enabled and zoom<=SettlerView.V1_CROWD_ZOOM and distance<=SettlerView.V1_CROWD_DISTANCE)
+		if want:
+			expected+=1
+			if settler_view._failed.has(i):failed_required+=1
+	var visible:Dictionary=settler_view.v1_metrics()
+	return {"expected":expected,"published":int(visible.individual_actors)+int(visible.crowd_instances),"bound":true,"failed_required":failed_required}
+func startup_loading_snapshot()->Dictionary:
+	if not _startup_error.is_empty():return {"failed":true,"detail":_startup_error}
+	if worker!=null:return {"title":_startup_get_worker_phase(),"detail":"Preparing the selected seed and verified data offline."}
+	if _startup_begin_ms>0 and Time.get_ticks_msec()-_startup_begin_ms>STARTUP_DEADLINE_MS:
+		return {"failed":true,"detail":"The initial local view did not finish. Try again or return to the menu. Your saved files were not replaced."}
+	if _startup_restore_requested and not _startup_restore_handled:
+		return {"title":"Restoring your settlement…","detail":"Waiting for the validated save and local simulation boundary."}
+	if _startup_restore_handled and is_instance_valid(recovery_dialog) and recovery_dialog.visible:
+		# Explicit recovery choice belongs to the original real recovery UI.
+		return {"ready":true}
+	var total:=needed_cells.size()
+	var count:=chunks.size()
+	var owners_ready:bool=workshop!=null and workshop.ready and living!=null and living.ready_for_life and living.focus_job==null and living.requested.is_empty()
+	# Actual first-view mesh count; do not confuse 12km with loading 1,500km.
+	var terrain_ready:=total>0 and count>=total and pending.is_empty()
+	if not terrain_ready:
+		return {"title":"Streaming local terrain…","detail":"%d / %d local chunks published."%[count,total],"fraction":float(count)/float(total) if total>0 and count<total else -1.0}
+	if _is_virtual_world() and virtual_horizon!=null:
+		var coarse:Dictionary=virtual_horizon.metrics()
+		# At close settlement zoom all base detail chunks are already present.
+		# One nearest coarse sector suffices behind them; a saved distant
+		# camera requests its complete bounded coarse window.
+		var coarse_needed:int=int(coarse.coarse_requested) if zoom>=500.0 else mini(1,int(coarse.coarse_requested))
+		if int(coarse.coarse_loaded)<coarse_needed:
+			return {"title":"Preparing the surrounding view…","detail":"%d / %d needed terrain sectors."%[int(coarse.coarse_loaded),coarse_needed],"fraction":float(coarse.coarse_loaded)/float(coarse_needed)}
+	# Scenery streaming still uses its normal bounded queue. Only currently
+	# visible local groups hold the curtain; far decoration/optional LOD
+	# upgrades do not. Missing decor has the existing safe terrain fallback.
+	var center:=Vector2i(floori(target.x/World.CHUNK_M),floori(target.z/World.CHUNK_M))
+	var visible_ring:=clampi(ceili(zoom*1.25/World.CHUNK_M),0,2)
+	var local_groups:=0
+	for q in decoration_queue:
+		var d:Vector2i=q.cell-center
+		if q.revision==stream_revision and maxi(absi(d.x),absi(d.y))<=visible_ring and not pack_failures.has(str(binds.get(q.id,""))):local_groups+=1
+	if local_groups>0:
+		return {"title":"Placing local scenery…","detail":"%d visible-area decoration groups remaining."%local_groups}
+	if not owners_ready:return {"title":"Preparing local life…","detail":"Waiting for the actual settlement and ecology boundary."}
+	var animal_expected:int=mini(living.actor_snapshots.size(),living.presenter.max_entities)
+	var animal_published:int=living.placed_animals
+	# Wildlife is optional presentation; a missing ambient animal pack
+	# must not strand a valid settlement. Its existing failed-pack receipt
+	# remains available for diagnostics. Pending real requests still settle.
+	if not living.presenter._pending_packs.is_empty() or (animal_published<animal_expected and living.presenter._failed_packs.is_empty()):
+		return {"title":"Publishing nearby wildlife…","detail":"%d / %d local animals rendered."%[animal_published,animal_expected],"fraction":float(animal_published)/float(animal_expected) if animal_expected>0 and animal_published<animal_expected else -1.0}
+	var citizens:=_startup_citizen_counts()
+	if int(citizens.get("failed_required",0))>0:return {"failed":true,"detail":"A nearby resident could not be rendered from its required model. Your settlement save was not modified."}
+	if not citizens.bound or int(citizens.published)<int(citizens.expected):
+		return {"title":"Publishing nearby residents…","detail":"%d / %d eligible local citizens rendered."%[int(citizens.published),int(citizens.expected)],"fraction":float(citizens.published)/float(citizens.expected) if int(citizens.expected)>0 else -1.0}
+	var hud_ready:bool=is_instance_valid(ui_root) and ui_root.is_visible_in_tree() and is_instance_valid(menu_button) and is_instance_valid(camera) and hud_layout!=null
+	if not hud_ready:return {"title":"Preparing settlement controls…","detail":"Waiting for the actual interactive HUD."}
+	return {"ready":true}
 
 func enable_development_fixture_before_tree()->void:
 	# Explicit host QA only. Not a player command, not serialized, no menu path.
@@ -673,10 +752,13 @@ func _ready()->void:
 	generation_seed=requested_start_seed if requested_start_seed!=0 else World.SEED
 	new_button.disabled=true
 	label.text="Preparing seamless virtual world…" if requested_virtual else ("Loading reference planet offline…" if generation_seed==World.SEED else "Preparing archived geography…")
+	_startup_restore_requested=requested_restore
+	_startup_begin_ms=Time.get_ticks_msec()
 	worker=Thread.new()
-	if worker.start(_prepare_initial_world.bind(generation_seed,requested_restore))!=OK:
+	if worker.start(_prepare_world_start.bind(generation_seed,requested_restore,profile_catalog.production_catalog))!=OK:
 		worker=null;new_button.disabled=false
 		label.text="Could not start world preparation. Return to the menu and try again."
+		_startup_error=label.text
 
 func _initial_focus()->void:
 	if _is_virtual_world():
@@ -888,6 +970,53 @@ func _update_surface_phase(lat:float,lon:float)->void:
 		animated_water_material.set_shader_parameter("origin_wave_b",0.0)
 
 var _city_temperature:String="—"
+# Last actual camera-local climate/vegetation sample, shared with visual
+# sky and HUD. Audio never performs a new world/terrain survey.
+var _audio_surface:Dictionary={}
+var _audio_daylight:=false
+
+func local_audio_context()->Dictionary:
+	# Called at most once every 1.2 real seconds by the single scene
+	# audio owner. No background region, full citizen or world scan.
+	if not is_visible_in_tree() or map_open or camp_picker!=null or worker!=null or zoom>220 or _audio_surface.is_empty() or chunks.is_empty() or living==null or not living.ready_for_life or living.focus_job!=null:
+		return {}
+	var climate:Dictionary=_audio_surface.get("climate",{})
+	var rain:=float(climate.get("precipitation_mm_day",0.0))
+	var wind:=float(climate.get("wind_m_s",0.0))
+	var storm:=bool(climate.get("storm",false))
+	var wet:=rain>3.0 and not bool(climate.get("freeze",false))
+	var weather:="rain" if wet else "wind" if wind>5.0 or storm else ""
+	var weather_volume:=clampf(rain/22.0,.12,.72) if wet else clampf(wind/14.0,.12,.6) if weather=="wind" else 0.0
+	var birds:=0.0
+	# Forest is witnessed by the same actual rendered terrain and climate.
+	# A generic forest bed is not an individual animal action or spawn.
+	var forest:=int(_audio_surface.get("forest_id",0))>0 or int(_audio_surface.get("biome",-1)) in [1,2,3]
+	if forest and _audio_daylight and not storm and not wet:birds=.38
+	# A nearby rendered wild bird can also give low background chirps in
+	# open terrain; no claim it is vocalising, and no fabricated animal.
+	if _audio_daylight and not storm and not wet and living.presenter!=null:
+		for row in living.presenter.inspection_candidates():
+			if str(row.get("adult","")) in ["FAU-000061","FAU-000063","FAU-000064","FAU-000065","FAU-000066"] and (row.transform.origin-target).length_squared()<14400.0:
+				birds=.58;break
+	var people:=0
+	# Bounded published resident instances only, not the settlement's
+	# off-window population. No dialogues or individual speech content.
+	if settler_view!=null and zoom<=160:
+		for row in settler_view.inspection_candidates():
+			if (row.transform.origin-target).length_squared()<10000.0:people+=1
+	var crowd:=clampf(float(people-4)/20.0,0.0,.65) if people>=5 else 0.0
+	var work:Dictionary={}
+	# Actual near visible construction changes only. Presentation snapshots
+	# compare cumulative paid labor, not a requested crew or assumed event.
+	# Work is sampled at a settled simulation boundary to avoid partial data.
+	if zoom<=160 and building_presenter!=null and workshop!=null and workshop.ready and workshop.synchronized(_current_game_day()):
+		for row in building_presenter.inspection_candidates():
+			if (row.transform.origin-target).length_squared()>14400.0:continue
+			var p:Dictionary=workshop.construction.progress(str(row.id))
+			if not p.is_empty() and p.get("status","") in ["planned","building","complete"]:
+				work[str(row.id)]=int(p.get("labor_done",0))
+	return {"ready":true,"birds":birds,"crowd":crowd,"weather":weather,"weather_volume":weather_volume,"work":work,"paused":living.game_speed<=0.0}
+
 func _update_camera(sampled_surface:Dictionary={})->void:
 	if _is_virtual_world() and living!=null and living.has_method("set_virtual_view_zoom"):living.set_virtual_view_zoom(zoom)
 	if _is_virtual_world():
@@ -896,6 +1025,7 @@ func _update_camera(sampled_surface:Dictionary={})->void:
 	camera.position=target+Vector3(0,zoom*0.8,zoom*0.78)
 	camera.look_at(target,Vector3.UP)
 	var f:=world.local_sample(target.x,target.z,day) if sampled_surface.is_empty() else sampled_surface
+	_audio_surface={"biome":f.get("biome",-1),"forest_id":f.get("forest_id",0),"climate":f.get("climate",{}).duplicate()}
 	_city_temperature="%.1f"%float(f.temp)
 	var title:String=World.BIOMES[f.biome]
 	if f.ocean>0:title=world.features.oceans[f.ocean-1].name
@@ -943,6 +1073,7 @@ func _update_solar()->void:
 	# this one bounded sample for camera HUD; no separate weather query/scan.
 	var sampled:Dictionary=world.sample(ll[0],ll[1],180+tick/Solar.DAY_TICKS)
 	var sky:=Solar.state(ll[0],ll[1],tick,sampled.get("climate",{}))
+	_audio_daylight=float(sky.altitude_degrees)>0.0
 	if building_presenter!=null and building_presenter.set_lighting_night(float(sky.altitude_degrees)<0.0):workshop_dirty=true
 	day=int(sky.day)
 	var light_position:Vector3=sky.direction*1000.0
@@ -983,7 +1114,7 @@ func _process(_delta:float)->void:
 		# The survival owner supplies a render-only projection capped at the
 		# display budget; gameplay still uses its full authoritative roster.
 		var roster:Dictionary=workshop.survival.render_roster(SettlerView.V1_INSTANCE_CAP) if workshop.survival!=null else {}
-		settler_view.refresh(world,workshop.camp,workshop.construction,target,zoom,living.game_speed<=0,null,null,workshop.search_walks,roster)
+		settler_view.refresh(world,workshop.camp,workshop.construction,target,zoom,living.game_speed<=0,null,null,workshop.search_walks,roster,followed_citizen_id)
 	_update_citizen_follow()
 	_update_vegetation_motion()
 	if worker!=null:
@@ -993,13 +1124,17 @@ func _process(_delta:float)->void:
 			# main/render thread only creates the texture after joining it.
 			if generated is Dictionary and generated.get("recovery_required",false):
 				label.text="This saved world uses archived geography or damaged metadata. Open the full recovery build. No files were changed."
+				_startup_error=label.text
 			elif generated is Dictionary and generated.get("world") is World and generated.get("map_image") is Image and not generated.map_image.is_empty():
 				world=generated.world
-				_setup_workshop()
+				_setup_workshop(generated.get("prepared_workshop"))
+				if workshop==null or not workshop.ready:
+					_startup_error="The settlement catalog failed validation. Existing saves were not modified.";return
 				if _is_virtual_world():
 					if not _virtual_ready():
 						world=World.new();workshop.ready=false
 						label.text="V1 content stage incomplete: "+_virtual_setup_error+". No existing save was modified; return to the menu."
+						_startup_error=label.text
 						push_error("V1 startup rejected: "+_virtual_setup_error)
 						return
 				else:atlas_panel.bind_world(world)
@@ -1008,6 +1143,7 @@ func _process(_delta:float)->void:
 				if requested_restore:workshop_save="restore";requested_restore=false
 			else:
 				label.text="Could not prepare world. Your existing save and legacy source are unchanged. Return to menu."
+				_startup_error=label.text
 		return
 	if world.atlas.is_empty():return
 	# Cold pack/wind work and a new chunk upload used to accumulate in
@@ -1537,9 +1673,12 @@ func _citizen_health_observed(id:String)->Dictionary:
 	var illness:int=int(crisis.get("illness_days",0))
 	var availability:Dictionary=workshop.survival.selected_work_status(id)
 	var status:=str(availability.get("status","Record unavailable"))
-	return {"Hunger deficit":int(st.hunger),"Water deficit":int(st.thirst),"Wellbeing":int(st.wellbeing),
+	var observed:Dictionary={"Hunger deficit":int(st.hunger),"Water deficit":int(st.thirst),"Wellbeing":int(st.wellbeing),
 		"Work status":status,"Age (game years)":age,"Relationship":str(resident.get("relationship_status","single")).capitalize() if age>=18 else "Not applicable",
 		"Sanitation illness":"Recovering; %d game day(s) remaining"%illness if illness>0 else "No current modeled illness"}
+	var injury:Dictionary=workshop.survival.occupational_status(id)
+	if not injury.is_empty():observed["Occupational injury"]="Surface extraction recovery, level %d; %d game day(s) remaining"%[int(injury.severity),maxi(0,int(injury.until)-int(workshop.survival.last_day))]
+	return observed
 
 # Read only the actual selected citizen at a coherent completed owner
 # boundary. No projection of the rest of the resident roster.
@@ -1891,14 +2030,18 @@ func _rebase_virtual(x:float,z:float)->void:
 	workshop_dirty=true
 	_sync_virtual_window()
 
-func _setup_workshop()->void:
+func _setup_workshop(prepared=null)->void:
 	_stop_citizen_follow()
 	if workshop!=null and workshop.has_method("close_site_clearance"):workshop.close_site_clearance()
 	if settler_view!=null:settler_view.reset()
 	if haul_presenter!=null:haul_presenter.clear()
 	if haul_panel!=null:haul_panel.hide()
-	workshop=IndependentSession.new(_development_fixture_mode)
-	if not workshop.configure(world,profile_catalog.production_catalog):return
+	if prepared!=null:
+		workshop=prepared
+		if not workshop.ready or workshop.world!=world:return
+	else:
+		workshop=IndependentSession.new(_development_fixture_mode)
+		if not workshop.configure(world,profile_catalog.production_catalog):return
 	workshop.set_site_read_guard(func():return living!=null and living.focus_job==null and living.ready_for_life and living.world==world and living._at_boundary() and workshop.synchronized(_current_game_day()))
 	workshop.set_site_async_generation(true)
 	building_presenter.bind(world,workshop.construction)
@@ -2384,6 +2527,8 @@ func _city_workforce_view()->Dictionary:
 		var row:Dictionary={"id":id,"name":str(person.display_name),"age":int(person.age_years),"role":status,"station":station,"preference":"" if child else str(workshop.careers.profile(id).get("preferred",""))}
 		var crisis:Dictionary=workshop.survival.crisis_status(id)
 		if int(crisis.get("illness_days",0))>0:row["health_note"]="Ill; %d game day(s) remaining"%int(crisis.illness_days)
+		var injury:Dictionary=workshop.survival.occupational_status(id)
+		if not injury.is_empty():row["health_note"]="Occupational recovery; %d game day(s) remaining"%maxi(0,int(injury.until)-int(workshop.survival.last_day))
 		if crisis.get("tax_strike",false):row["labor_note"]="Voluntary income-tax strike"
 		if active_money and not child:row["paid"]=int(workshop.money.profile(id).get("last_income",0))
 		residents.append(row);counts[status]=int(counts.get(status,0))+1
@@ -2803,9 +2948,11 @@ func _process_workshop()->void:
 			if saved:world_saved.emit(world.world_seed,d)
 		else:
 			var restored:Dictionary=workshop.restore_previous(path) if op=="restore_previous" else workshop.restore_file(path)
+			if _startup_restore_requested and op=="restore":_startup_restore_handled=true
 			if restored.is_empty():
 				living.message=str(workshop.save_status.get("message","No compatible world save"))
 				if op=="restore" and workshop.save_status.get("previous_available",false):recovery_dialog.popup_centered()
+				elif _startup_restore_requested and op=="restore":_startup_error=living.message
 			elif living.apply_independent_restore(restored):
 				building_presenter.bind(world,workshop.construction)
 				building_presenter.bind_farms(workshop.farms)
@@ -2922,6 +3069,16 @@ func _start_new()->void:
 	generation_seed=int(Time.get_unix_time_from_system())*1000+int(randi()%1000)
 	new_button.disabled=true;label.text="Generating new 10 trillion km² planet offline…"
 	worker=Thread.new();worker.start(_generate.bind(generation_seed))
+func _prepare_world_start(seed:int,restore:bool,catalog):
+	_startup_set_worker_phase("Checking saved world…" if restore else "Generating terrain…")
+	var result:Variant=_prepare_initial_world(seed,restore)
+	if not result is Dictionary or not result.get("world") is World:return result
+	_startup_set_worker_phase("Preparing settlement catalog…")
+	var prepared=IndependentSession.new(_development_fixture_mode)
+	if not prepared.configure(result.world,catalog):return null
+	result["prepared_workshop"]=prepared
+	return result
+
 func _prepare_initial_world(seed:int,restore:bool=false):
 	var use_virtual:=requested_virtual and not restore
 	var virtual_side:int=VirtualCoordinates.SIDE_M
@@ -2976,6 +3133,7 @@ func _generate(seed:int):
 func _prepared_world_result(prepared:World)->Dictionary:
 	# Detached Image is CPU data only: no SceneTree, texture upload or
 	# scene/RenderingServer mutation while on the generation worker.
+	_startup_set_worker_phase("Preparing world map…")
 	var map_image:=prepared.environment_map_image()
 	var digest:=HashingContext.new()
 	digest.start(HashingContext.HASH_SHA256)
