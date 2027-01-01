@@ -56,6 +56,7 @@ CORE = {
     'game/tests/verify_terminal_honey_chain.gd': ('TERMINAL_HONEY_CHAIN_QA ', 600),
     'game/tests/verify_hazel_rod_pruning.gd': ('HAZEL_ROD_QA ', 300),
     'game/tests/verify_manual_workshop_variants.gd': ('MANUAL_WORKSHOP_VARIANTS_QA ', 480),
+    'game/tests/verify_early_hide_food_workshops.gd': ('EARLY_HIDE_FOOD_QA ', 480),
     'game/tests/verify_industrial_manual_variants.gd': ('INDUSTRIAL_MANUAL_VARIANTS_QA ', 600),
     'game/tests/verify_domestic_metallurgy_session.gd': ('DOMESTIC_METALLURGY_QA ', 600),
     'game/tests/verify_textile_preparation_variants.gd': ('TEXTILE_PREPARATION_VARIANTS_QA ', 600),

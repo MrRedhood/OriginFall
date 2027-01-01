@@ -83,7 +83,9 @@ func verify_extra(_w,s,owner,instance:String,kiln:String,techs:Array,day:int)->b
 	var old:=Catalog.new("res://tests/fixtures/production_catalog_846.json")
 	var source:=Supply.new(s.catalog)
 	var desc:=source.describe("concrete_mix",owner,null,{"city_v2":true})
-	ck(desc.producers.any(func(q):return q.id=="stonework_pozzolanic_concrete" and q.connected) and desc.producers.any(func(q):return q.id=="concrete" and not q.connected),"Guide distinguishes genuine pozzolanic route from blocked original")
+	# The later paid Concrete Masonry Works now owns both Portland recipes.
+	# Guide connectivity is station compatibility, never proof of free material.
+	ck(desc.producers.any(func(q):return q.id=="stonework_pozzolanic_concrete" and q.workstation=="BLD-000195" and q.connected) and desc.producers.any(func(q):return q.id=="concrete" and q.workstation=="BLD-000299" and q.connected) and desc.producers.any(func(q):return q.id=="domestic_mix_graded_concrete" and q.workstation=="BLD-000299" and q.connected),"Guide distinguishes paid pozzolanic and later Portland routes at their exact respective stations")
 	ck(source.source_routes("pumice",9,true).size()==1 and source.source_routes("pumice",9,true)[0].detail.contains("V2 finite"),"Guide exposes real V2 geography only, no fictional caldera")
 	# Actual normal family gates; finite accelerated QA points (not a game grant).
 	var research=s.research
@@ -106,7 +108,7 @@ func verify_extra(_w,s,owner,instance:String,kiln:String,techs:Array,day:int)->b
 	techs.append_array(s.current_techs())
 	var p:="pumice_rough_block";var a:="stonework_pumice_aggregate";var c:="stonework_pozzolanic_concrete"
 	ck("stone.aggregate" in techs,"Research actually includes aggregate knowledge")
-	ck(not owner.recipe_quote(instance,c,techs,"Classical",1).ready and not owner.recipe_quote(instance,c,[],"Industrial",1).ready and not owner.recipe_quote(kiln,c,techs,"Industrial",1).ready,"Industrial era, exact technology and station required")
+	ck(not owner.recipe_quote(instance,c,techs,"Classical",1).ready and not owner.recipe_quote(instance,c,[],"Industrial",1).ready and not owner.recipe_quote(kiln,c,techs,"Industrial",1).ready and not owner.recipe_quote(instance,"concrete",techs,"Industrial",1).ready,"Industrial era, exact technology and respective recipe station required")
 	for i in 2:
 		var job:Dictionary=owner.start_recipe(instance,p,techs,"Industrial",1)
 		if not ck(job.ok and advance_owner(owner,day+1),"Paid stone workshop prepares owned volcanic stock"):return false

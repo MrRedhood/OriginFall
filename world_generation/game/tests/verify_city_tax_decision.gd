@@ -83,6 +83,12 @@ func run()->void:
 	var controller=Menu.instantiate();root.add_child(controller);current_scene=controller
 	await process_frame
 	controller.menu.show_play();controller.menu.seed_editor.text="20261227"
+	# This dedicated shortage test deliberately chooses the actual shorter
+	# opening policy, not the new Standard 30-day stock or test-crediting rations.
+	var difficulty:OptionButton=controller.menu.difficulty_picker
+	ck(difficulty!=null and difficulty.get_item_metadata(3)=="extreme","Actual Extreme opening available for finite scarcity fixture")
+	if difficulty==null:controller.queue_free();await process_frame;quit(1);return
+	difficulty.select(3);difficulty.item_selected.emit(3)
 	if controller.storage.save_exists(20261227):
 		printerr("FAIL: Test requires fresh isolated save data");quit(1);return
 	controller.menu._start_new()
@@ -97,15 +103,29 @@ func run()->void:
 	var w=scene.workshop
 	ck(w.survival.all_residents().all(func(person):return w.survival.resident_profile(str(person.entity_id))==person),"Direct inspector projects the identical actual resident without full-list scans")
 	ck(w.survival.resident_profile("missing-resident").is_empty(),"Unknown resident inspector fails closed")
+	var opening_day:int=scene._current_game_day()
+	var opening:Dictionary=w.survival.ration_reserve_view()
+	ck(w.camp.difficulty=="extreme" and opening_day==0 and opening.population==30 and opening.food==210 and opening.water==210 and scene._city_journal_view().reserve_alerts.is_empty(),"Real Extreme seven-day opening stock, initially no shortage")
+	scene.living.request_days(4)
+	ck(await wait_until(func():return scene._current_game_day()>=opening_day+4 and scene._economy_settled(),180000),"Four actual ration days advance without fixture stock changes")
+	var fourth:Dictionary=w.survival.ration_reserve_view()
+	var fourth_alerts:Array=scene._city_journal_view().reserve_alerts
+	# Real autonomous activity supplied eligible food during these days.
+	# Water reaches the three-day threshold first; no invented food deficit.
+	ck(scene._current_game_day()==4 and fourth.population==30 and fourth.water==90 and fourth.food>90 and fourth_alerts.size()==1 and fourth_alerts[0].group=="Water" and fourth_alerts[0].text.contains("3.0 days"),"Exact three-day Water threshold, actual replenished Food stays above threshold")
+	scene.living.request_days(1)
+	ck(await wait_until(func():return scene._current_game_day()>=5 and scene._economy_settled(),180000),"One more actual day reaches both ration thresholds")
 	var day:int=scene._current_game_day()
 	# A current owner-backed shortage is an alert, not a forced decision.
 	var reserves:Dictionary=w.survival.ration_reserve_view()
 	var starting_alerts:Array=scene._city_journal_view().reserve_alerts
-	ck(reserves.population==30 and reserves.food==90 and reserves.water==90 and starting_alerts.size()==2,"Actual initial three-day supply generates two reserve warnings")
+	ck(day==5 and reserves.population==30 and reserves.water==60 and reserves.food>=60 and reserves.food<=90 and starting_alerts.size()==2 and starting_alerts[0].group=="Food" and starting_alerts[1].group=="Water" and starting_alerts.all(func(alert):return alert.severity=="Low reserve"),"Actual day-five finite stock generates exactly Food and Water low-reserve warnings")
+	print("CITY_TAX_RESERVE_EVIDENCE fourth=",JSON.stringify(fourth)," fifth=",JSON.stringify(reserves))
+	var food_days:="%.1f days"%(float(reserves.food)/30.0)
 	var before_alerts:Dictionary=w.production.inventory_snapshot()
 	var alert_hud=scene.hud_layout
 	alert_hud._journal_button.pressed.emit();alert_hud._refresh_journal()
-	ck(alert_hud._journal_dialog.visible and alert_hud._journal_alert_actions.visible and not alert_hud._journal_options.visible and alert_hud._journal_detail.text.contains("3.0 days") and alert_hud._journal_button.text.contains("Low reserve"),"Actual warning opens dated journal without fake policy choices")
+	ck(alert_hud._journal_dialog.visible and alert_hud._journal_alert_actions.visible and not alert_hud._journal_options.visible and alert_hud._journal_detail.text.contains(food_days) and alert_hud._journal_detail.text.contains("2.0 days") and alert_hud._journal_button.text.contains("Low reserve"),"Actual warning opens dated journal without fake policy choices")
 	root.size=Vector2i(640,320)
 	for i in 8:await process_frame
 	alert_hud._journal_alert_buttons["Food"].pressed.emit()

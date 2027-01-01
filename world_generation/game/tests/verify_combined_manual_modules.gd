@@ -11,7 +11,7 @@ func run():
  var c=C.new()
  ck(c.valid and c.compatibility_errors.is_empty(),"Exact current catalog with both additive cohorts")
  var seen:Dictionary={}
- var groups:=[M.ROWS,M.IndustrialVariants.ROWS,M.FoodVariants.ROWS,M.Metallurgy.ALIASES,M.FoodProcessing.ROWS,M.TextileRecovery.ROWS,M.TextileVariants.ROWS,M.FeedVariants.ROWS,M.MasonryMetal.ROWS,M.WoodVariants.ROWS,M.AdvancedMasonry.ROWS]
+ var groups:=[M.EarlyCraft.ROWS,M.ROWS,M.IndustrialVariants.ROWS,M.FoodVariants.ROWS,M.Metallurgy.ALIASES,M.FoodProcessing.ROWS,M.TextileRecovery.ROWS,M.TextileVariants.ROWS,M.FeedVariants.ROWS,M.MasonryMetal.ROWS,M.WoodVariants.ROWS,M.AdvancedMasonry.ROWS]
  for group in groups:
   for id in group:
    ck(not seen.has(id),"No duplicate/shadowed distinct role "+id)
@@ -26,7 +26,7 @@ func run():
      var bad:=recipe.duplicate(true)
      var input_id:String=bad.inputs.keys()[0];bad.inputs[input_id]+=1
      ck(not M.accepts(id,bad),"Modified stock contract denied "+id+"/"+rid)
- ck(M.ids().size()==seen.size() and M.ids().all(func(id):return seen.has(id)),"All 11 owner groups preserve exact distinct identities")
+ ck(M.ids().size()==seen.size() and M.ids().all(func(id):return seen.has(id)),"All 12 owner groups preserve exact distinct identities")
  ck(M.FoodVariants.ROWS.keys().all(func(id):return M.recipe_ids(id)==M.FoodVariants.ROWS[id][8]),"All current food selected/compost/orchard/jute exact recipe rows unchanged")
  print("COMBINED_MANUAL_MODULES_QA checks=",checks," failures=",failures," sites=",seen.size()," food_sites=",M.FoodVariants.ROWS.size()," wood_sites=",M.WoodVariants.ROWS.size()," advanced_masonry_sites=",M.AdvancedMasonry.ROWS.size())
  quit(int(failures>0))

@@ -27296,6 +27296,16 @@
       "acquisition": "Actual named-worker timed preparation of owned exact inputs; abstract game stock units.",
       "uses": "Finite finished cheese ration; actual elapsed maturation recipe, not a cold-chain or shelf-life buff.",
       "source_document": "game/scripts/city_manual_food_variants.gd"
+    },
+    "cured_deer_hide_stock": {
+      "id": "cured_deer_hide_stock",
+      "name": "Salt-cured deer hide stock",
+      "category": "Animal products",
+      "era": "Neolithic",
+      "source": "Actual manual Hide Curing Shed batch from owned deer hide and halite.",
+      "acquisition": "Complete the exact named curing job at BLD-000092 with paid inputs and timed named labor.",
+      "uses": "Finite prepared hide for the Primitive Tannery. No automatic preservation, wearing, inventory decay or safety guarantee.",
+      "source_document": "docs/production/early_hide_and_food_workshops_20270102.md"
     }
   },
   "workstations": {
@@ -27502,7 +27512,10 @@
     "BLD-005796": "Concrete recycling plant",
     "PBL-000154": "Glass bottle and container factory",
     "BLD-006496": "Glass recycling yard exterior",
-    "BLD-000281": "Adobe Tile Workshop"
+    "BLD-000281": "Adobe Tile Workshop",
+    "BLD-000092": "Hide Curing Shed",
+    "BLD-000093": "Primitive Tannery",
+    "BLD-000096": "Fur-Processing Hut"
   },
   "workstation_sources": {
     "BLD-000133": "docs/assets/asset_status.md",
@@ -27708,7 +27721,10 @@
     "BLD-005796": "docs/assets/originfall_domestic_masonry_chains.md",
     "PBL-000154": "docs/assets/originfall_domestic_masonry_chains.md",
     "BLD-006496": "docs/assets/originfall_domestic_masonry_chains.md",
-    "BLD-000281": "docs/assets/originfall_domestic_masonry_chains.md"
+    "BLD-000281": "docs/assets/originfall_domestic_masonry_chains.md",
+    "BLD-000092": "docs/assets/asset_status.md",
+    "BLD-000093": "docs/assets/asset_status.md",
+    "BLD-000096": "docs/assets/asset_status.md"
   },
   "technologies": {
     "wood.basic": "Wood / Basic",
@@ -47115,11 +47131,66 @@
       "min_hours": 8,
       "labor_hours": 6,
       "max_workers": 2
+    },
+    {
+      "id": "early_cure_deer_hide",
+      "name": "Salt-cure owned deer hide stock",
+      "inputs": {
+        "deer_hide": 6,
+        "halite": 2
+      },
+      "outputs": {
+        "cured_deer_hide_stock": 5
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "fiber.leather",
+      "workstation": "BLD-000092",
+      "min_hours": 24,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "early_tan_cured_deer_hide",
+      "name": "Hand-tan owned cured hide stock",
+      "inputs": {
+        "cured_deer_hide_stock": 5,
+        "oak_bark": 2,
+        "river_freshwater": 3
+      },
+      "outputs": {
+        "tanned_leather": 4
+      },
+      "loss_units": 6,
+      "era": "Neolithic",
+      "tech": "fiber.leather",
+      "workstation": "BLD-000093",
+      "min_hours": 48,
+      "labor_hours": 8,
+      "max_workers": 2
+    },
+    {
+      "id": "early_craft_rabbit_pelt_cloak",
+      "name": "Hand-craft scraped fur winter cloak",
+      "inputs": {
+        "rabbit_pelt": 4,
+        "rawhide_cord": 2
+      },
+      "outputs": {
+        "apparel_scraped_fur_winter_cloak": 1
+      },
+      "loss_units": 5,
+      "era": "Bronze Age",
+      "tech": "fiber.leather",
+      "workstation": "BLD-000096",
+      "min_hours": 24,
+      "labor_hours": 8,
+      "max_workers": 2
     }
   ],
   "dependency_report": {
-    "recipe_count": 1069,
-    "unique_products": 740,
+    "recipe_count": 1072,
+    "unique_products": 741,
     "required_external_stock_ids": [
       "adzuki_bean_pod",
       "aetherstone",

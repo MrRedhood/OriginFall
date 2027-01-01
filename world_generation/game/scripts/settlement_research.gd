@@ -2,6 +2,7 @@ extends RefCounted
 ## One research ledger, one payment per technology family. Grants actual
 ## construction and recipe prerequisites; age, stock, labor and site checks
 ## remain in the workshop. No automatic technology grants from age alone.
+const EarlyCraft=preload("res://game/scripts/city_early_hide_food_workshops.gd")
 const Playability=preload("res://game/scripts/city_playability.gd")
 const SeedEfficiency=preload("res://game/scripts/city_seed_efficiency.gd")
 const SolarLight=preload("res://game/scripts/city_solar_streetlight_catalog.gd")
@@ -211,6 +212,9 @@ func bind(owner,catalog,base:Array)->void:
 	for d in owner.definitions():
 		var rank:=maxi(0,ages.find(Camp.required(d,ages,true)))
 		var gate:String=SPECIAL.get(d.id,"")
+		if EarlyCraft.NEW_GATES.has(str(d.id)):
+			var grant:Array=EarlyCraft.NEW_GATES[str(d.id)]
+			gate=str(grant[0]);_node(gate,str(grant[1]),int(grant[2]),int(grant[3]))
 		if PracticalSchool.alias_matches(d,owner):gate=PracticalSchool.gate(str(d.id))
 		if ResearchSupport.matches(d,owner):gate=ResearchSupport.gate(str(d.id))
 		if SolarLight.matches(d,owner):

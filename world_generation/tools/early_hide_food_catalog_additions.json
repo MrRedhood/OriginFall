@@ -1,0 +1,82 @@
+{
+  "resources": {
+    "cured_deer_hide_stock": {
+      "id": "cured_deer_hide_stock",
+      "name": "Salt-cured deer hide stock",
+      "category": "Animal products",
+      "era": "Neolithic",
+      "source": "Actual manual Hide Curing Shed batch from owned deer hide and halite.",
+      "acquisition": "Complete the exact named curing job at BLD-000092 with paid inputs and timed named labor.",
+      "uses": "Finite prepared hide for the Primitive Tannery. No automatic preservation, wearing, inventory decay or safety guarantee.",
+      "source_document": "docs/production/early_hide_and_food_workshops_20270102.md"
+    }
+  },
+  "workstations": {
+    "BLD-000092": "Hide Curing Shed",
+    "BLD-000093": "Primitive Tannery",
+    "BLD-000096": "Fur-Processing Hut"
+  },
+  "workstation_sources": {
+    "BLD-000092": "docs/assets/asset_status.md",
+    "BLD-000093": "docs/assets/asset_status.md",
+    "BLD-000096": "docs/assets/asset_status.md"
+  },
+  "technologies": {},
+  "recipes": [
+    {
+      "id": "early_cure_deer_hide",
+      "name": "Salt-cure owned deer hide stock",
+      "inputs": {
+        "deer_hide": 6,
+        "halite": 2
+      },
+      "outputs": {
+        "cured_deer_hide_stock": 5
+      },
+      "loss_units": 3,
+      "era": "Neolithic",
+      "tech": "fiber.leather",
+      "workstation": "BLD-000092",
+      "min_hours": 24,
+      "labor_hours": 4,
+      "max_workers": 2
+    },
+    {
+      "id": "early_tan_cured_deer_hide",
+      "name": "Hand-tan owned cured hide stock",
+      "inputs": {
+        "cured_deer_hide_stock": 5,
+        "oak_bark": 2,
+        "river_freshwater": 3
+      },
+      "outputs": {
+        "tanned_leather": 4
+      },
+      "loss_units": 6,
+      "era": "Neolithic",
+      "tech": "fiber.leather",
+      "workstation": "BLD-000093",
+      "min_hours": 48,
+      "labor_hours": 8,
+      "max_workers": 2
+    },
+    {
+      "id": "early_craft_rabbit_pelt_cloak",
+      "name": "Hand-craft scraped fur winter cloak",
+      "inputs": {
+        "rabbit_pelt": 4,
+        "rawhide_cord": 2
+      },
+      "outputs": {
+        "apparel_scraped_fur_winter_cloak": 1
+      },
+      "loss_units": 5,
+      "era": "Bronze Age",
+      "tech": "fiber.leather",
+      "workstation": "BLD-000096",
+      "min_hours": 24,
+      "labor_hours": 8,
+      "max_workers": 2
+    }
+  ]
+}

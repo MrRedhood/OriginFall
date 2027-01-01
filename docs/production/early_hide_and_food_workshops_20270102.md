@@ -1,0 +1,23 @@
+# Six paid early food, hide and fur workshops (2027-01-02)
+
+This pass activates six exact previously inert historical visual plans, keeping their old exterior definitions, asset files, footprints, costs and stage/receipt IDs intact. All jobs use the existing named worker, research, stock escrow, elapsed time and replay authority. The existing original early-era shells are still visible as references before the actual entitlement; no extra housing, hunting, live slaughter, automatic safety, food refrigeration, industrial wastewater processing or other effect is asserted.
+
+| Historical visual | Paid operational scope | Gate |
+|---|---|---|
+| BLD-000081 Primitive Butcher’s Shelter | Three unchanged deer, boar and rabbit meat-trimming jobs using actual owned meat | Neolithic Food |
+| BLD-000086 Meat Drying Racks | Three unchanged paid trimmed-meat smoke-drying jobs, finite fuel and time | Neolithic Food |
+| BLD-000091 Hide Scraping Shelter | Existing exact deer-hide rawhide-strip-bundle job | Bronze Age Industry |
+| BLD-000092 Hide Curing Shed | Explicit deer hide and halite into distinct salt-cured hide stock | Neolithic Industry |
+| BLD-000093 Primitive Tannery | Actual consumed cured hide, oak bark and river freshwater into tanned leather stock | Neolithic Industry |
+| BLD-000096 Fur-Processing Hut | Explicit rabbit pelt and rawhide cord into existing wearable winter cloak inventory | Bronze Age Industry |
+
+The three new recipes use existing leatherwork knowledge, finite abstract stock units, authored historical owner IDs and no new free gates. Exact resource and production records are append-only: current 1,069 retained recipes become 1,072, 2,728 retained resources become 2,729, all 99 prior technology tokens unchanged, and three exact workstations added. Earlier content is preserved byte-for-byte in the 1,069-rule fixture and 29 cohort compatibility manifest. Newly introduced intermediate stock can never appear under that historical digest.
+
+The winter cloak is not free or permanent. The existing optional Needs clothing distribution may consume one actually crafted unit on a cold adult, applying its existing +6°C perceived-temperature benefit during the 365-day service interval. No child fitting, new rig or real-world clothing performance claim. Salt curing/tanning quantities are abstract game units only; not a real processing recipe or safety/chemical guide.
+
+## Evidence
+
+- Developer: 294/294 focused real-session checks. Actual staged V1: 295/295. Six real sites, ten completed named jobs and 22 verified worker-shift observations. Fixture credits are limited to explicit finite raw input/material test lots; **no fixture credits for trimmed meats or cured hide**. Three real butcher jobs supplied all three dryer jobs; 24 trimmed meat → 18 smoked meat. One cure job supplied all five actually produced cured hide units to the four-unit leather job. One rabbit-pelt cloak was actually produced and issued to one cold adult in a controlled cold-temperature test through the normal opted-in survival policy. Full active-job and completed-stock save/replay; pre-entitlement old empty shells remain inert; forged recipe/footprint/gate rejected.
+- Developer exact compiler 19,689/19,689: 1,387 playable construction plans / 988 reference-only; 996 executable recipes / 76 references; 1,080 playable resources / 1,649 references; 906 source-chain witnesses. New playable IDs exactly the six above; recipes exactly early_cure_deer_hide, early_tan_cured_deer_hide, early_craft_rabbit_pelt_cloak. No previous playable identity removed; new playable resources cured_deer_hide_stock and tanned_leather. Existing cloak inventory already playable as thermal stock, now has actual production source. Original 95/5 research families and 92/7 playable/reference technology token counts unchanged.
+- Exact 29-ancestor compatibility 110,316/110,316, compact history 106,577 bytes. The exact predecessor resource, workstation, source, technology maps and every recipe prefix were independently compared to the new catalog with no changed prior record. Predecessor SHA256 0ddaeee5b32b01e4e364865390304fa986790c6f2cb40b9543d50bf8ec4fed1c; new data SHA256 500f12d18c00bc41f24fb20849af76ef2e31126433da6e5aca353f25f65c9e02; compatibility SHA256 5689485b58f2f7bc3361bff3c0ae1092bd8e57894e1fad6a5069daf3b5e56ded.
+- The immutable historical Vegetable Tannery, dairy buildings, powered production and river fish cold-chain houses remain reference-only where their own distinct water, refrigeration, industrial power and operation blockers are not satisfied. No blanket bypass was introduced.

@@ -9,12 +9,16 @@ const FeedVariants=preload("res://game/scripts/city_manual_feed_variants.gd")
 const TextileVariants=preload("res://game/scripts/city_manual_textile_variants.gd")
 const FoodVariants=preload("res://game/scripts/city_manual_food_variants.gd")
 const IndustrialVariants=preload("res://game/scripts/city_manual_industrial_variants.gd")
-func variant_ids()->Array:return Variants.ids().filter(func(id):return not IndustrialVariants.ROWS.has(id) and not FoodVariants.ROWS.has(id) and not FoodProcessing.ROWS.has(id) and not TextileRecovery.ROWS.has(id) and not TextileVariants.ROWS.has(id) and not FeedVariants.ROWS.has(id) and not Variants.MasonryMetal.ROWS.has(id) and not Variants.WoodVariants.ROWS.has(id) and not Variants.AdvancedMasonry.ROWS.has(id) and not Variants.Metallurgy.ALIASES.has(id))
+func variant_ids()->Array:return Variants.ids().filter(func(id):return not Variants.EarlyCraft.ROWS.has(id) and not IndustrialVariants.ROWS.has(id) and not FoodVariants.ROWS.has(id) and not FoodProcessing.ROWS.has(id) and not TextileRecovery.ROWS.has(id) and not TextileVariants.ROWS.has(id) and not FeedVariants.ROWS.has(id) and not Variants.MasonryMetal.ROWS.has(id) and not Variants.WoodVariants.ROWS.has(id) and not Variants.AdvancedMasonry.ROWS.has(id) and not Variants.Metallurgy.ALIASES.has(id))
 func legacy_test_id(ids:Array)->String:return "BLD-000141"
 func result_marker()->String:return "MANUAL_WORKSHOP_VARIANTS_QA"
 func build_workers()->int:return 2
 func build_deadline()->int:return 175
 func test_era()->String:return "Industrial"
+func make_world():return WaterAccessWorld.new()
+func fund_job_input(site_id:String,recipe_id:String,resource:String,amount:int)->bool:
+ return s.production.credit_external(resource,amount,"fixture:manual:job:"+site_id+":"+recipe_id+":"+resource)
+func finish_batch_checks(_outputs:Dictionary)->bool:return true
 func era_day()->int:return 140
 func ensure_method(tech:String)->bool:
  if tech in s.current_techs():return true
@@ -26,7 +30,7 @@ func ensure_method(tech:String)->bool:
 func run()->void:
  if "--compact" in OS.get_cmdline_user_args():ProjectSettings.set_setting("application/config/v1_content_tier","v1")
  root.size=Vector2i(640,320);await frames()
- w=WaterAccessWorld.new();s=FixtureSession.new();e=Ecology.new()
+ w=make_world();s=FixtureSession.new();e=Ecology.new()
  if not need(w.configure_virtual(20270101) and s.configure(w) and e.initialize(w,Plants.new(w.world_seed)) and s.ensure_gathering(e),"Actual normal V2 game owners"):quit(1);return
  s.construction.require_site_clearance(_clear)
  var fingerprint:String=s.construction.catalog_fingerprint()
@@ -120,7 +124,7 @@ func run()->void:
    var recipe:Dictionary=s.catalog.recipe(rid)
    check(not s.construction.recipe_quote(inst,rid,[recipe.tech],s.current_era(),1).ready,"Independent paid site gate required "+rid)
    for res in recipe.inputs:
-    check(s.production.credit_external(res,int(recipe.inputs[res]),"fixture:manual:job:"+id+":"+rid+":"+res),"Finite owned exact input "+id+"/"+rid+"/"+res)
+    check(fund_job_input(id,rid,res,int(recipe.inputs[res])),"Finite owned exact input "+id+"/"+rid+"/"+res)
    var panel:=Desk.new();root.add_child(panel);panel.position=Vector2.ZERO;panel.size=root.get_visible_rect().size
    var results:Array[Dictionary]=[]
    var dispatch:=func(action:Dictionary):
@@ -158,6 +162,7 @@ func run()->void:
    completed+=1
    for output in recipe.outputs:outputs[output]=int(outputs.get(output,0))+int(recipe.outputs[output])
  check(completed==total_recipes and shifts>0,"Every actual exact station recipe completed with named worker evidence")
+ if not need(finish_batch_checks(outputs),"Actual post-production operational checks"):quit(1);return
  var finished:=checkpoint();loaded=s.load_snapshot(finished)
  if not need(not loaded.is_empty(),"Full completed workshop history saved and restored"):quit(1);return
  e=loaded.ecology;check(checkpoint()==finished and s.construction.catalog_fingerprint()==fingerprint,"Exact unchanged historical catalog fingerprint and complete stock/work replay")
