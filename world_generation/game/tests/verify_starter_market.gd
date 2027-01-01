@@ -1,5 +1,6 @@
 extends "res://game/tests/verify_winnowing_yard.gd"
 const Starter=preload("res://game/scripts/city_starter_market.gd")
+const Cobbler=preload("res://game/scripts/city_cobbler_workshop.gd")
 const Cache=preload("res://game/scripts/local_basket_storage.gd")
 
 func meshes_market(node:Node,out:Dictionary)->void:
@@ -22,7 +23,11 @@ func market_appearance(w,s,inst:String)->bool:
 	var entry:Dictionary=source.visual_catalog().definitions.filter(func(r):return r.id==Starter.ID)[0]
 	ck(entry.authored_starter_market and entry.pack_file==Starter.PACK and entry.mesh_roles==Starter.ROLES,"Approved real asset bound to new gameplay-only ID")
 	var presenter:=Presenter.new();root.add_child(presenter)
-	if not ck(presenter.bind_source(source) and presenter._allowed[Starter.PACK].size()==3,"Strict exact 3-node approval"):presenter.queue_free();return false
+	var approved:Dictionary={}
+	for role in Starter.GEOMETRY:approved[Starter.VISUAL+"_"+role]=true
+	if Cobbler.enabled():
+		for role in Cobbler.TRIANGLES:approved[Cobbler.VISUAL+"_"+str(role)]=true
+	if not ck(presenter.bind_source(source) and presenter._allowed.get(Starter.PACK,{})==approved,"Strict exact market and developer-only cobbler node approval"):presenter.queue_free();return false
 	var site:Dictionary=s.construction.get_instance(inst);w.set_anchor(site.lat,site.lon)
 	for pair in [[0.0,"R0"],[150.0,"R1"],[380.0,"R2"]]:
 		var cam:Array=w.geodesic(site.lat,site.lon,float(pair[0]),0.0)
