@@ -440,3 +440,14 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
   - Godot/CI checks: **unrun — Dot cloud required**.
 - **Asset changes:** None. Does not replace `city_orchards.gd`.
 - **Next agent:** Harden `AG-M01` against its 7 Dot probes or `AG-W09` against its terrain-delta review items when authorized.
+
+### 2027-01-01 08:09 IST — Antigravity — Task AG-W09-HARDEN (v2)
+- **State:** standalone hardened and tested — ready for Dot re-review (released; **NOT in-game**)
+- **Base main SHA / result commit SHA:** `010661bd` / committing & pushing next
+- **Exclusive paths:** `antigravity/tools/ag_w09_terrain_delta.py`, `antigravity/tests/test_ag_w09_terrain_delta.py` (3 tests covering all Dot probes).
+- **What changed:** Fixed all adversarial findings from Dot's `antigravity/modules/AG-W09/dot_review_20270101.md`: strict sign semantics (`cut`/`canal` `<= 0`, `fill` `>= 0`), spatial locality bounding-box cap (`MAX_OP_SPAN_M = 64`), exact per-op `cut_mm_total`/`fill_mm_total` validation on restore (no silent normalization), finite soil stock ledger (`available_soil_mm`), permanently retired `op_id`s after `undo_last()`, global caps (`MAX_OPS = 2_048`, `MAX_GLOBAL_CELLS = 16_384`), and explicit world descriptor binding (`world_seed`, `world_size_m` in `{1_000_000, 1_500_000}`, `terrain_revision`).
+- **Evidence:**
+  - `python3 antigravity/tests/test_ag_w09_terrain_delta.py -v` → 3/3 OK in 0.005s.
+  - Godot/CI checks: **unrun — Dot cloud required**.
+- **Asset changes:** None. Pure standalone contract.
+- **Next agent:** Harden `AG-M01` against its 7 Dot probes.
