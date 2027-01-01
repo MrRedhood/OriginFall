@@ -61,6 +61,15 @@ func run()->void:
 			s.survival.states[id].wellbeing=60
 			s.survival.states[id].cold=0
 			s.survival.states[id].heat=0
+		if spec.cohort=="urgent":
+			# The test uses existing real counters, not fictional injury.
+			for resident in s.survival.states:
+				if s.survival.states[resident].death_day>=0:continue
+				for field in Survival.DANGER_THRESHOLDS:s.survival.states[resident][field]=0
+			var field:String=["hunger","thirst","cold"][Targeted.EMERGENCY_IDS.find(str(site.definition_id))]
+			s.survival.states["camp-14"][field]=int(Survival.DANGER_THRESHOLDS[field])
+			s.survival.states["camp-15"][field]=int(Survival.DANGER_THRESHOLDS[field])-1
+			check(s.survival.urgent_danger("camp-14") and not s.survival.urgent_danger("camp-15"),"Exact danger boundary, merely low wellbeing or subthreshold need not eligible")
 		s.survival.states["camp-13"].illness_days=3
 		s.survival.states["camp-13"].sanitation_exposure=8
 		var eligible:Dictionary={}

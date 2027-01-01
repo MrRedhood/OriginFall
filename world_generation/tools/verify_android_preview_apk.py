@@ -14,6 +14,7 @@ MAX_UNPACKED_BYTES = 700 * 1024**2
 MAX_UNIVERSAL_APK_BYTES = 512 * 1024**2
 MAX_UNIVERSAL_UNPACKED_BYTES = 1024 * 1024**2
 UNIVERSAL_ABIS = {"arm64-v8a", "armeabi-v7a", "x86", "x86_64"}
+NATIVE_INTEGRATED_ABIS = {"arm64-v8a", "armeabi-v7a", "x86_64"}
 
 def run(*cmd):
     return subprocess.check_output([str(x) for x in cmd], stderr=subprocess.STDOUT, text=True)
@@ -23,7 +24,9 @@ def need(ok, description):
         raise RuntimeError(description)
 
 def expected_abis(abi):
-    return UNIVERSAL_ABIS.copy() if abi == "universal" else {abi}
+    if abi == "universal": return UNIVERSAL_ABIS.copy()
+    if abi == "native-integrated": return NATIVE_INTEGRATED_ABIS.copy()
+    return {abi}
 
 def verify_native_tree(abi, badging_abis, names):
     expected=expected_abis(abi)
@@ -47,7 +50,7 @@ def verify_size_budget(abi, apk_bytes, infos):
         if len(parts)==3 and parts[0]=="lib" and parts[1] in per_abi and parts[-1].endswith(".so"):
             per_abi[parts[1]]["compressed_native_bytes"]+=entry.compress_size
             per_abi[parts[1]]["unpacked_native_bytes"]+=entry.file_size
-    if abi=="universal":
+    if abi in {"universal","native-integrated"}:
         need(apk_bytes<=MAX_UNIVERSAL_APK_BYTES,"Universal APK exceeds complete package cap (512 MiB)")
         need(unpacked<=MAX_UNIVERSAL_UNPACKED_BYTES,"Universal APK exceeds complete unpacked cap (1 GiB)")
     for arch,row in per_abi.items():
@@ -62,7 +65,7 @@ def verify_size_budget(abi, apk_bytes, infos):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--apk", type=Path, required=True)
-    p.add_argument("--abi", choices=["arm64-v8a","armeabi-v7a","x86","x86_64","universal"], required=True)
+    p.add_argument("--abi", choices=["arm64-v8a","armeabi-v7a","x86","x86_64","universal","native-integrated"], required=True)
     p.add_argument("--sdk", type=Path, required=True)
     p.add_argument("--stage-manifest", type=Path, required=True)
     p.add_argument("--texture-report", type=Path, help="Verified actual ETC2 file report")
@@ -150,7 +153,7 @@ def main():
                     launcher_name=m.group(1);break
     need(launcher_name is not None,"No exported MAIN/LAUNCHER activity or alias in actual APK")
     need("org.godotengine.rendering.method" in manifest_xml and "gl_compatibility" in manifest_xml,"Godot Compatibility metadata missing")
-    report={"schema":1,"ok":True,"apk":apk.name,"sha256":h.hexdigest(),"bytes":apk.stat().st_size,"unpacked_bytes":unpacked,"zip_file_count":len(names),"native_abi":a.abi,"native_abis":sorted(expected_abis(a.abi)),"native_libraries":native,"native_size_budget":per_abi,"full_package_limit_bytes":MAX_UNIVERSAL_APK_BYTES if a.abi=="universal" else MAX_APK_BYTES,"full_unpacked_limit_bytes":MAX_UNIVERSAL_UNPACKED_BYTES if a.abi=="universal" else MAX_UNPACKED_BYTES,"min_sdk":24,"target_sdk":36,"gles_required":"3.0","application_id":"com.originfall.preview","launcher_activity":launcher_name,"raw_runtime_files":len(raw_data),"checked_asset_pack_paths":len(manifest["asset_packs"]),"verified_icon_atlas_paths":len(manifest.get("icon_atlases",[])),"signature_verification":signed,"zipalign_verification":aligned,"permissions":permissions,"verified_etc2_textures":verified_texture_count,"source_commit":manifest.get("source_commit"),"content_tier":manifest.get("content_tier","legacy"),"runtime_execution":"not verified by static APK inspection"}
+    report={"schema":1,"ok":True,"apk":apk.name,"sha256":h.hexdigest(),"bytes":apk.stat().st_size,"unpacked_bytes":unpacked,"zip_file_count":len(names),"native_abi":a.abi,"native_abis":sorted(expected_abis(a.abi)),"native_libraries":native,"native_size_budget":per_abi,"full_package_limit_bytes":MAX_UNIVERSAL_APK_BYTES if a.abi in {"universal","native-integrated"} else MAX_APK_BYTES,"full_unpacked_limit_bytes":MAX_UNIVERSAL_UNPACKED_BYTES if a.abi in {"universal","native-integrated"} else MAX_UNPACKED_BYTES,"min_sdk":24,"target_sdk":36,"gles_required":"3.0","application_id":"com.originfall.preview","launcher_activity":launcher_name,"raw_runtime_files":len(raw_data),"checked_asset_pack_paths":len(manifest["asset_packs"]),"verified_icon_atlas_paths":len(manifest.get("icon_atlases",[])),"signature_verification":signed,"zipalign_verification":aligned,"permissions":permissions,"verified_etc2_textures":verified_texture_count,"source_commit":manifest.get("source_commit"),"content_tier":manifest.get("content_tier","legacy"),"runtime_execution":"not verified by static APK inspection"}
     a.report.parent.mkdir(parents=True,exist_ok=True)
     a.report.write_text(json.dumps(report,indent=2),encoding="utf-8")
     print("ANDROID_APK_STATIC_OK",a.abi,report["bytes"],report["sha256"])

@@ -196,6 +196,7 @@ func _rebuild_goods(selected:String,choose_first:bool)->void:
 	var at:=-1
 	for r in _all_goods:
 		if not buying and r.get("buy_only",false):continue
+		if buying and r.get("sale_only",false):continue
 		# Match actual resource name, exact ID, and authority category; support
 		# natural spaces as well as the authored underscore-separated IDs.
 		var words:=("%s %s %s"%[r.name,r.id,r.get("category","")]).to_lower()
@@ -203,7 +204,7 @@ func _rebuild_goods(selected:String,choose_first:bool)->void:
 		if not tokens.is_empty() and not Array(tokens).all(func(token):return words.contains(token)):continue
 		if _stocked.button_pressed and int(r.merchant if buying else r.owned)<=0:continue
 		var index:=_goods.size();_goods.append(r)
-		var caption:="%s · you %d / merchant %d"%[r.name,r.owned,r.merchant]+(" · food" if r.get("food",false) else "")+(" · sale lots "+str(r.arrival_sale_units) if r.has("arrival_sale_units") else "")
+		var caption:="%s · you %d / merchant %d"%[r.name,r.owned,r.merchant]+(" · food" if r.get("food",false) else "")+(" · export only" if r.get("sale_only",false) else "")+(" · sale lots "+str(r.arrival_sale_units) if r.has("arrival_sale_units") else "")
 		signature.append([str(r.id),caption])
 		if str(r.id)==selected:at=index
 	if signature!=_goods_signature:

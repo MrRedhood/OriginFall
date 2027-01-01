@@ -2,6 +2,8 @@ extends RefCounted
 ## Explicit compact admission chronology. Any later alias or changed common
 ## catalogue must have an independently reviewed append/migration contract;
 ## never insert earlier developer-only rows into this V1 tail implicitly.
+const Paved=preload("res://game/scripts/city_paved_road_variants.gd")
+const PRE_ROADS_DEVELOPER_COUNT:=2373
 const Reserve=preload("res://game/scripts/city_manual_reserve_depot.gd")
 const Glass=preload("res://game/scripts/city_glass_workshop.gd")
 const BASE_COUNT:=2364
@@ -26,7 +28,17 @@ static func developer_predecessor_ids(catalog:Dictionary,fingerprint:String)->Di
 	base.records=catalog.records.slice(0,BASE_COUNT)
 	base.compatible_prefix_counts=catalog.get("compatible_prefix_counts",[]).filter(func(n):return int(n)<BASE_COUNT)
 	var prior:=expand(base)
-	if prior.is_empty() or JSON.stringify(prior).sha256_text()!=fingerprint:return {}
+	if prior.is_empty():return {}
+	if JSON.stringify(prior).sha256_text()!=fingerprint:
+		# Exact new compact chronology: its two existing paid aliases,
+		# followed by the same two canonical paved road definitions at the
+		# reviewed append-only developer suffix. Older V1 fingerprints are
+		# still accepted above; arbitrary subsets are not reconstructed.
+		if catalog.records.size()<PRE_ROADS_DEVELOPER_COUNT+Paved.IDS.size():return {}
+		for i in Paved.IDS.size():
+			if catalog.records[PRE_ROADS_DEVELOPER_COUNT+i]!=Paved.definition(Paved.IDS[i]):return {}
+		prior=Paved.expand(prior)
+		if prior.is_empty() or JSON.stringify(prior).sha256_text()!=fingerprint:return {}
 	var allowed:Dictionary={}
 	for row in prior.records:allowed[row.id]=true
 	return allowed

@@ -48,7 +48,7 @@ def main():
     static=json.loads(a.static_report.read_text())
     if getprop("ro.build.version.sdk")!="24" or getprop("ro.product.cpu.abi")!="x86_64" or getprop("ro.kernel.qemu") not in ("1","true"):
         raise RuntimeError("Requires dedicated Android 7 x86_64 emulator")
-    if static.get("native_abi")!="universal" or "x86_64" not in static.get("native_abis",[]) or set(static.get("integrated_native_libraries",{}).get("x86_64",{}))!={"libcanonical.so","libworkforce.so","liboriginai.so"}:
+    if static.get("native_abi")!="native-integrated" or "x86_64" not in static.get("native_abis",[]) or set(static.get("integrated_native_libraries",{}).get("x86_64",{}))!={"libcanonical.so","libworkforce.so","liboriginai.so"}:
         raise RuntimeError("Exact integrated x86_64 APK required")
     with a.apk.open("rb") as f:
         if hashlib.file_digest(f,"sha256").hexdigest()!=static.get("sha256"):raise RuntimeError("APK SHA mismatch")

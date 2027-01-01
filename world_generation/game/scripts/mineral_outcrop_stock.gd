@@ -4,7 +4,7 @@ extends RefCounted
 ## and no existing stock identity is rerolled, created by a building or mined
 ## from a generic pebble. No mapped deep deposit or real-world mineral claim.
 const POLICY:="virtual_industrial_outcrop_v1"
-const RESOURCES:=["gypsum_rock","native_copper","cassiterite"]
+const RESOURCES:=["gypsum_rock","native_copper","cassiterite","kaolin_clay"]
 const CHANCE:=.28
 const REACH_M:=96.0
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
@@ -12,7 +12,8 @@ const METAL_MIN_RANK:={"native_copper":2,"cassiterite":3}
 const DETAILS:={
 	"gypsum_rock":"Nearby: finite V2 exposed gypsum fragments in an otherwise-empty dry sedimentary margin adjoining actual existing limestone stock.",
 	"native_copper":"Nearby: finite V2 native-copper fragments in an otherwise-empty dry volcanic fringe adjoining actual volcanic terrain.",
-	"cassiterite":"Nearby: finite V2 cassiterite fragments in an otherwise-empty dry foothill adjoining actual existing granite stock."
+	"cassiterite":"Nearby: finite V2 cassiterite fragments in an otherwise-empty dry foothill adjoining actual existing granite stock.",
+	"kaolin_clay":"Nearby: finite V2 weathered kaolin-clay pockets in otherwise-empty humid foothill cells adjoining actual earlier granite fragments."
 }
 static func enabled(world)->bool:
 	return world!=null and world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2" and world.has_method("sample_base") and world.has_method("valid_location")
@@ -34,13 +35,18 @@ static func candidate(world,row:int,col:int,lat:float,lon:float,base:Dictionary,
 	var sedimentary:=biome==11 and height>2.0 and distance>48.0 and distance<=192.0
 	var volcanic:=biome not in [0,8,10,14] and height>=150.0 and moisture<=.66
 	var foothill:=biome in [2,3,4,5,7] and height>=300.0 and moisture<=.7
-	if not (sedimentary or volcanic or foothill):return {}
 	var signature:=("%s:%s:%d:%d"%[POLICY,str(world.world_seed),row,col]).sha256_text()
-	if float(signature.left(8).hex_to_int())/4294967296.0>=CHANCE:return {}
 	var resource:=""
-	if sedimentary and bool(limestone_witness.call(world,lat,lon)):resource="gypsum_rock"
-	elif volcanic and _volcanic_witness(world,lat,lon):resource="native_copper"
-	elif foothill and bool(granite_witness.call(world,lat,lon)):resource="cassiterite"
+	# Earlier three outcrop policies retain first selection and unchanged
+	# deterministic signature; only a previously empty cell may add clay.
+	if (sedimentary or volcanic or foothill) and float(signature.left(8).hex_to_int())/4294967296.0<CHANCE:
+		if sedimentary and bool(limestone_witness.call(world,lat,lon)):resource="gypsum_rock"
+		elif volcanic and _volcanic_witness(world,lat,lon):resource="native_copper"
+		elif foothill and bool(granite_witness.call(world,lat,lon)):resource="cassiterite"
+	if resource.is_empty() and biome in [2,3,4,5,7] and height>=150.0 and moisture>=.50 and distance>48.0:
+		var clay_signature:=("%s:kaolin:%s:%d:%d"%[POLICY,str(world.world_seed),row,col]).sha256_text()
+		if float(clay_signature.left(8).hex_to_int())/4294967296.0<.28 and bool(granite_witness.call(world,lat,lon)):
+			resource="kaolin_clay";signature=clay_signature
 	if resource.is_empty():return {}
 	var capacity:=6+posmod(signature.substr(8,8).hex_to_int(),5)
 	return {"id":"SITE:%s:%d:%d:%s"%[str(world.world_seed),row,col,resource],"kind":"surface_geology","resource_id":resource,"lat":lat,"lon":lon,"capacity":capacity,"interval":0,"rate":0,"plant_id":"","evidence":str(DETAILS[resource])+" Max three units per site/day; no deep deposit, quarry, guaranteed spawn or regeneration. "+POLICY}

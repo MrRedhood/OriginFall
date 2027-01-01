@@ -7,6 +7,7 @@ const UITheme=preload("res://game/ui/workbench_theme.gd")
 var _city_style:=false
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const Tailor=preload("res://game/scripts/city_tailor_workshop.gd")
+const Forage=preload("res://game/scripts/city_forage_worksite_aliases.gd")
 const FieldAliases=preload("res://game/scripts/city_crop_field_aliases.gd")
 const ManualWorkshops=preload("res://game/scripts/city_manual_workshop_variants.gd")
 const HaulCatalog=preload("res://game/scripts/city_haul_catalog.gd")
@@ -36,6 +37,7 @@ var _plot_dragging:=false
 # restores the previous reviewed shape, never a placement authorization.
 var _plot_pre_drag:Dictionary={}
 const Art=preload("res://game/ui/colony_art.gd")
+const WeatherRefuge=preload("res://game/scripts/city_weather_refuge.gd")
 const Thermal=preload("res://game/scripts/city_thermal_service.gd")
 const ManualWater=preload("res://game/scripts/city_raw_water_tanks.gd")
 const TimberTank=preload("res://game/scripts/city_raw_water_catalog.gd")
@@ -264,6 +266,10 @@ var _surface_signature:=""
 var _light_label:Label
 var _light_toggle:Button
 var _light_enabled:=true
+var _light_solar:=false
+var _light_oil_extra:=false
+var _light_commissioned:=false
+var _light_retire:Button
 var _water_label:RichTextLabel
 var _collect_water:Button
 var _start:Button
@@ -620,8 +626,14 @@ func _build_ui()->void:
 		_surface_bind.disabled=not bool(_surface_rows[i].bind_ready))
 	_light_label=Label.new();_light_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;col.add_child(_light_label);_light_label.hide()
 	_light_toggle=_button(col,"Toggle outdoor light",func():
-		if _guard_binding() and not _light_toggle.disabled:_send({"action":"set_outdoor_light","instance_id":_current_instance,"enabled":not _light_enabled}))
+		if _guard_binding() and not _light_toggle.disabled:
+			if _light_solar and not _light_commissioned:_send({"action":"commission_solar_light","instance_id":_current_instance})
+			elif _light_oil_extra and not _light_commissioned:_send({"action":"commission_oil_fixture","instance_id":_current_instance})
+			else:_send({"action":"set_outdoor_light","instance_id":_current_instance,"enabled":not _light_enabled}))
 	_light_toggle.hide()
+	_light_retire=_button(col,"Retire solar light (no refund)",func():
+		if _guard_binding() and not _light_retire.disabled:_send({"action":"retire_solar_light","instance_id":_current_instance}))
+	_light_retire.hide()
 	_water_label.hide();_collect_water.hide();_collect_water.disabled=true
 	_supply_box=VBoxContainer.new();col.add_child(_supply_box);_supply_box.hide()
 	_heading(_supply_box,"Project supplies")
@@ -724,6 +736,7 @@ func set_mobile_touch_style(height:float,font:int)->void:
 	if _surface_panel!=null:
 		for control in [_surface_picker,_surface_bind,_surface_clear]:control.custom_minimum_size.y=height;control.add_theme_font_size_override("font_size",font)
 	if _light_toggle!=null:_light_toggle.custom_minimum_size.y=height;_light_toggle.add_theme_font_size_override("font_size",font)
+	if _light_retire!=null:_light_retire.custom_minimum_size.y=height;_light_retire.add_theme_font_size_override("font_size",font)
 	if _haul_button!=null:_haul_button.custom_minimum_size.y=height;_haul_button.add_theme_font_size_override("font_size",font)
 	if _route_strip_panel!=null:_route_strip_panel.set_mobile_touch_style(height,font)
 
@@ -800,6 +813,8 @@ func _refresh_material_trade(row:Dictionary)->void:
 		_trade_desk.clear();return
 	_trade_desk.refresh(str(row.id))
 
+var _refuge_provider:Callable
+func bind_weather_refuge(provider:Callable)->void:_refuge_provider=provider
 func bind_notice_board(provider:Callable)->void:
 	_notice_provider=provider
 	if _binding_current() and not _current_instance.is_empty():_refresh_notice_controls(_authority.get_instance(_current_instance))
@@ -977,7 +992,7 @@ func _refresh_definitions(changed:bool)->void:
 				if tech not in access.get("techs",[]):entitled=false;break
 			if not entitled:continue
 		var keywords:=(str(d.name)+" "+str(d.era)+" "+str(d.id)).to_lower()
-		if (role.is_empty() or str(d.get("role",""))==role or (role=="storage" and StorageCatalog.aux_has(str(d.id))) or (role=="civic" and (PracticalSchool.alias_matches(d,_authority) or ResearchSupport.matches(d,_authority))) or (role=="farm" and FieldAliases.supported(d,_authority)) or (role=="processing" and (Tailor.matches(d) or ManualWorkshops.matches(d)) and _authority.tile_placement_enabled()) or (role=="water" and TimberTank.timber_supported(_authority,d)) or (role=="shelter" and _authority.has_method("tile_placement_enabled") and _authority.tile_placement_enabled() and ExtraHousing.aux_matches(d))) and (query.is_empty() or keywords.contains(query)):_defs.append(d)
+		if (role.is_empty() or str(d.get("role",""))==role or (role=="storage" and StorageCatalog.aux_has(str(d.id))) or (role=="civic" and (PracticalSchool.alias_matches(d,_authority) or ResearchSupport.matches(d,_authority))) or (role=="farm" and FieldAliases.supported(d,_authority)) or (role=="livestock" and Plots.PenAliases.supported(d,_authority)) or (role=="processing" and (Tailor.matches(d) or ManualWorkshops.matches(d)) and _authority.tile_placement_enabled()) or (role=="water" and TimberTank.timber_supported(_authority,d)) or (role=="shelter" and _authority.has_method("tile_placement_enabled") and _authority.tile_placement_enabled() and ExtraHousing.aux_matches(d))) and (query.is_empty() or keywords.contains(query)):_defs.append(d)
 	_results_label.text="%d of %d blueprints"%[_defs.size(),_all_defs.size()]
 	if bool(access.get("research_enabled",false)):
 		_results_label.text="%d of %d playable plans"%[_defs.size(),_playable_count]
@@ -1376,7 +1391,9 @@ func _refresh_site_impl()->void:
 	var water_reach:=ManualWater.manual_reach(_current_def)
 	var market_range:=Art.market_preview_spec(_current_def)
 	var radius:=int(Art.RANGES.get(_current_def,0))
-	if not thermal.is_empty():
+	if str(thermal.get("mode",""))=="dual":
+		_range_caption="64 m heat / dry-air cooling · planned only"
+	elif not thermal.is_empty():
 		_range_caption="%s m %s · planned only"%[str(thermal.radius_m),"heating" if str(thermal.mode)=="heat" else "cooling / shade"]
 	elif water_reach>0:
 		_range_caption="%.0f m manual raw-water reach · planned only"%water_reach
@@ -1406,7 +1423,9 @@ func _refresh_site_impl()->void:
 		if ExtraHousing.aux_matches(d):_site_label.text+="\nShelter: %d actual resident beds after completed construction. No farm output."%ExtraHousing.AUX_HOUSE_BEDS
 		if _current_def=="BLD-000028" and StorageCatalog.aux_matches(d):_site_label.text+="\nPreserved-food custody: %d abstract stock units. No salting or preservation service."%StorageCatalog.aux_capacity(_current_def)
 		elif StorageCatalog.aux_has(_current_def) and StorageCatalog.aux_matches(d):_site_label.text+="\nManual owned-stock custody: %d abstract units, %d per lot. "%[StorageCatalog.aux_capacity(_current_def),StorageCatalog.aux_lot(_current_def)]+StorageCatalog.aux_notes(_current_def)
+		if Forage.supported(d,_authority):_site_label.text+="\n"+Forage.notes(_current_def)
 		if FieldAliases.supported(d,_authority):_site_label.text+="\n"+FieldAliases.notes(_current_def)
+		if Plots.PenAliases.supported(d,_authority):_site_label.text+="\n"+Plots.PenAliases.notes(_current_def)
 		if ManualWorkshops.matches(d):_site_label.text+="\n"+ManualWorkshops.notes(_current_def)
 		if Tailor.matches(d):_site_label.text+="\n"+Tailor.NOTES
 	if Plots.is_plot(_current_def):_site_label.text+="\nHold and drag terrain (%d–%d tiles per side). Size capacity: %d."%[Plots.minimum(_current_def),Plots.maximum(_current_def),int(d.capacity)]
@@ -1432,7 +1451,7 @@ func _refresh_site_impl()->void:
 	if Footpath.is_route(_current_def):
 		var adjacent:Array=a.get("path_adjacency",[])
 		var maintained:Array=a.get("path_maintained_adjacency",[])
-		_site_label.text+="\nNeolithic dirt road. Touching road/path segments: %d (%d maintained). No cart/traffic simulation."%[adjacent.size(),maintained.size()] if _current_def==Footpath.ROAD_ID else "\nPedestrian path only. Touching segments: %d (%d maintained). No cart/traffic simulation."%[adjacent.size(),maintained.size()]
+		_site_label.text+="\nMaintained road walking speed %.2f×. Touching road/path segments: %d (%d maintained). No cart/traffic simulation."%[Footpath.speed_for(_current_def),adjacent.size(),maintained.size()] if Footpath.Paved.has(_current_def) else "\nNeolithic dirt road. Touching road/path segments: %d (%d maintained). No cart/traffic simulation."%[adjacent.size(),maintained.size()] if _current_def==Footpath.ROAD_ID else "\nPedestrian path only. Touching segments: %d (%d maintained). No cart/traffic simulation."%[adjacent.size(),maintained.size()]
 		if bool(ctx.get("path_snapped",false)):_site_label.text+="\nSnapped %.1f m to %s edge."%[float(ctx.get("snap_distance_m",0)),str(ctx.get("snap_source_id",""))]
 		elif _path_snap.button_pressed:_site_label.text+="\nMove within %.1f m of a neighboring path edge to snap."%Footpath.SNAP_RADIUS_M
 	if bool(key.clock_busy):_site_label.text+="\nWaiting for the current calendar work to finish."
@@ -1591,7 +1610,7 @@ func _refresh_instance()->void:
 	if _raw_water_panel!=null:_raw_water_panel.hide()
 	if _portable_panel!=null:_portable_panel.hide()
 	if _surface_panel!=null:_surface_panel.hide()
-	if _light_label!=null:_light_label.hide();_light_toggle.hide()
+	if _light_label!=null:_light_label.hide();_light_toggle.hide();_light_retire.hide()
 	if _livestock_breeding_box!=null:_livestock_breeding_box.hide()
 	if _current_instance.is_empty():
 		_refresh_material_queue_review({})
@@ -1613,6 +1632,9 @@ func _refresh_instance()->void:
 	_crew.value=int(b.crew)
 	_work_label.text="%s • %s\n%s/%s crew-hours • condition %.1f%%\nCrew: %s | Missing: %s"%[str(b.status).capitalize(),p.stage_name,p.labor_done,p.labor_total,p.condition_percent,b.crew,_resources(p.material_shortage)]
 	_work_label.text+="\nOrientation: %d°"%int(b.get("orientation_deg",0))
+	if b.get("definition_id")==WeatherRefuge.ID and _refuge_provider.is_valid():
+		var refuge:Dictionary=_refuge_provider.call(str(b.id))
+		if not refuge.is_empty():_work_label.text+="\nWeather refuge: %d / %d admitted today. Not permanent housing."%[refuge.served,refuge.capacity]
 	if not _project_priority_ticket.is_empty():_work_label.text+="\nPriority applies to willing crew and new material requests; reserved materials stay with their project."
 	if p.has("construction_upgrade"):
 		var upgrade:Dictionary=p.construction_upgrade
@@ -1707,8 +1729,20 @@ func _refresh_instance()->void:
 		if c.has("lat") and c.has("lon"):
 			var lamp:Dictionary=_authority.local_light_view(_current_instance,float(c.lat),float(c.lon),int(c.get("day",_authority.current_day())))
 			if not lamp.is_empty():
-				_light_enabled=bool(lamp.enabled);_light_label.text="Night lighting · "+("Enabled" if lamp.enabled else "Disabled")+" · "+("Fuel paid" if lamp.funded else "Not funded today")+"\nOne owned "+str(lamp.fuel).replace("_"," ")+" per funded night."
-				_light_label.show();_light_toggle.text="Disable lamp" if _light_enabled else "Enable lamp";_light_toggle.disabled=not bool(lamp.ready);_light_toggle.show()
+				_light_enabled=bool(lamp.enabled);_light_solar=bool(lamp.get("solar",false));_light_oil_extra=bool(lamp.get("oil_extra",false));_light_commissioned=bool(lamp.get("commissioned",false))
+				if _light_solar:
+					var retired:bool=lamp.get("retired",false)
+					_light_label.text="Off-grid solar · "+("Retired (no hardware refund)" if retired else ("Charge reserve %d / 1 · Generation %d · %s"%[lamp.charge,lamp.generation,"Funded night" if lamp.funded else "Dark tonight"] if _light_commissioned else "Commission with one solar cell, battery cell, LED emitter and insulated cable. Missing: "+str(lamp.missing)))
+					_light_toggle.text=("Disable lamp" if _light_enabled else "Enable lamp") if _light_commissioned else "Commission solar light"
+					_light_toggle.disabled=not bool(lamp.ready) or retired or (not _light_commissioned and (not lamp.missing.is_empty() or not lamp.operational));_light_toggle.show()
+					_light_retire.visible=_light_commissioned and not retired;_light_retire.disabled=not bool(lamp.ready)
+					_light_label.show()
+				elif _light_oil_extra and not _light_commissioned:
+					_light_label.text=("Install stationary fat-burning fixture · requires Neolithic outdoor fire lighting research." if lamp.get("fat_fixture",false) else "Install stationary oil fixture · requires Bronze outdoor oil lighting research.")+" Parts: "+str(lamp.install_bill)+" · Missing: "+str(lamp.missing)
+					_light_label.show();_light_toggle.text="Install fat fixture" if lamp.get("fat_fixture",false) else "Install oil fixture";_light_toggle.disabled=not bool(lamp.ready) or not lamp.operational or not lamp.missing.is_empty() or "research."+str(lamp.install_method) not in c.get("techs",[]);_light_toggle.show()
+				else:
+					_light_enabled=bool(lamp.enabled);_light_label.text="Night lighting · "+("Enabled" if lamp.enabled else "Disabled")+" · "+("Fuel paid" if lamp.funded else "Not funded today")+"\nOne owned "+str(lamp.fuel).replace("_"," ")+" per funded night."
+					_light_label.show();_light_toggle.text="Disable lamp" if _light_enabled else "Enable lamp";_light_toggle.disabled=not bool(lamp.ready);_light_toggle.show()
 	if _authority.has_method("local_water_view"):
 		var c:=_ctx()
 		if c.has("lat") and c.has("lon"):
@@ -1777,6 +1811,7 @@ func _refresh_surface_panel(view:Dictionary)->void:
 	_surface_panel.show()
 	var selected:Dictionary=view.get("selected",{})
 	var details:="Finite surface collection • up to %d willing workers, %d units per shift. No ore excavation."%[int(view.worker_limit),int(view.units_per_worker)]
+	if view.get("kind")=="wilderness_collection":details="Finite wilderness collection • up to %d willing workers, %d units per shift. Seed caches are collected whole once; no guaranteed discovery."%[int(view.worker_limit),int(view.units_per_worker)]
 	if not selected.is_empty():details+="\nAssigned: %s · %d units remain · %d currently available"%[str(selected.resource),int(selected.stock),int(selected.available)]
 	if not view.get("reason","").is_empty():details+="\n"+str(view.reason)
 	_surface_label.text=details

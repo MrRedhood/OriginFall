@@ -1,0 +1,7 @@
+# Android player distribution contract — 2027-01-01
+
+Aman requested one universal APK, not per-ABI downloads, and a direct `.apk` file (no user-facing ZIP). The standalone 4-ABI player supports `arm64-v8a`, `armeabi-v7a`, `x86`, and `x86_64` on Android API 24+ with GLES 3. Device RAM, hardware and Android install policies still matter. CI may internally retain ZIP-wrapped artifacts for diagnostics, but player distribution must be the extracted, signed APK itself, never a ZIP download.
+
+Test checkpoint: source `502ae8fa78dc4eee8eee51e21a87bfac8a819942`, developer tier, 458,586,266 bytes, SHA-256 `f65051551d926d8ce91f178a11d70371c57caa788c72a8b1d2fb6e73acf3389d`. Actual optimized universal package signature, zip alignment, CRC, all four ABI libraries, API 24/target 36, all 611 ETC2 texture files and actual Godot ETC2/mipmap checks passed. Exact runtime source receipt covered 439 unchanged source files. Earlier same-source developer run 53170706149 passed four emulator configurations; this new universal APK itself has not yet been run on a physical device or emulator. It is not V1 compact/3 GB certification.
+
+Optional OriginAI native integrated QA uses only architectures actually supported at its pinned version. Do not exclude x86 from the universal standalone player or mislabel a native-only artifact as universal. Signed release candidate is manual-only and must pass static and same-byte Android smoke before publication; deliver the APK itself rather than using Actions ZIP as the user-facing download.

@@ -19,6 +19,7 @@ const WoodTool=preload("res://game/scripts/city_wood_tool_workshop.gd")
 const WoodTub=preload("res://game/scripts/city_wood_tub_workshop.gd")
 const Cobbler=preload("res://game/scripts/city_cobbler_workshop.gd")
 const Tailor=preload("res://game/scripts/city_tailor_workshop.gd")
+const Forage=preload("res://game/scripts/city_forage_worksite_aliases.gd")
 const ManualWorkshops=preload("res://game/scripts/city_manual_workshop_variants.gd")
 const MAX_DAY:=40000000
 const MAX_PEOPLE:=4096
@@ -482,9 +483,12 @@ func _surface_rows(surface,day:int)->Variant:
 	if not rows is Array or rows.size()>MAX_SURFACE_WORKERS:return null
 	var seen:Dictionary={}
 	for row in rows:
-		if not row is Dictionary or row.size()!=8 or not row.get("entity_id") is String or row.entity_id.is_empty() or seen.has(row.entity_id) or not row.get("station") is String or not _whole(row.get("day"),day,day) or not _whole(row.get("units"),1,2) or not row.get("source_id") is String or not row.get("resource_id") is String or not row.get("request_id") is String or not row.get("receipt_id") is String:return null
+		if not row is Dictionary or row.size()!=8 or not row.get("entity_id") is String or row.entity_id.is_empty() or seen.has(row.entity_id) or not row.get("station") is String or not _whole(row.get("day"),day,day) or not _whole(row.get("units"),1,4) or not row.get("source_id") is String or not row.get("resource_id") is String or not row.get("request_id") is String or not row.get("receipt_id") is String:return null
 		var building:Dictionary=_owner.get_instance(row.station)
-		if building.is_empty() or _owner.definition(str(building.definition_id)).get("role")!="surface_collection" or surface.proof(row.entity_id,day)!=row:return null
+		if building.is_empty() or surface.proof(row.entity_id,day)!=row:return null
+		if Forage.admitted(_owner,building):
+			if int(row.units)>(4 if Forage.mode(str(building.definition_id))=="seed" else 2):return null
+		elif _owner.definition(str(building.definition_id)).get("role")!="surface_collection" or int(row.units)>2:return null
 		seen[row.entity_id]=true
 	return rows
 
@@ -617,7 +621,11 @@ func profile(entity_id:String)->Dictionary:
 	for role in ranked:interests.append({"role":role,"name":INTERESTS[role],"implemented":SUPPORTED.has(role),"willing":willing(entity_id,role)})
 	var record:Dictionary=_records.get(entity_id,{})
 	var shift:Dictionary=_shifts.get(entity_id,{})
-	return {"entity_id":entity_id,"interests":interests,"preferred":INTERESTS[ranked[0]],"current_role":str(SUPPORTED.get(shift.get("role",""),"")),"last_profession":last_profession(entity_id),"last_work_day":int(record.get("last_day",0)),"work_history":record.get("roles",{}).duplicate(true),"current_station":str(shift.get("station",""))}
+	var current:=str(SUPPORTED.get(shift.get("role",""),""))
+	if shift.get("role")=="surface_collector":
+		var building:Dictionary=_owner.get_instance(str(shift.get("station","")))
+		if Forage.admitted(_owner,building):current=Forage.profession(str(building.definition_id))
+	return {"entity_id":entity_id,"interests":interests,"preferred":INTERESTS[ranked[0]],"current_role":current,"last_profession":last_profession(entity_id),"last_work_day":int(record.get("last_day",0)),"work_history":record.get("roles",{}).duplicate(true),"current_station":str(shift.get("station",""))}
 
 func workplace_specialty(entity_id:String,production)->Dictionary:
 	var shift:Dictionary=_shifts.get(entity_id,{})

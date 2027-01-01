@@ -153,7 +153,7 @@ func run()->void:
 	check(profiles.related_blueprint_id(WoodTool.VISUAL,s.construction)==WoodTool.ID and profiles.inspect(WoodTool.VISUAL).gameplay_connection.kind=="reference","Original guide remains reference, separate exact related paid alias")
 	ProjectSettings.set_setting("application/config/v1_content_tier","v1")
 	var compact:=Session.new()
-	check(compact.configure(w) and compact.definitions.records.size()==2366 and compact.construction.definition(WoodTool.ID).is_empty() and not Industry.supports_recipe(WoodTool.ID,WoodTool.RECIPE) and profiles.related_blueprint_id(WoodTool.VISUAL,s.construction).is_empty(),"Compact V1 exact sequence excludes developer tool alias and stale link")
+	check(compact.configure(w) and compact.definitions.records.size()==2368 and compact.construction.definition(WoodTool.ID).is_empty() and not Industry.supports_recipe(WoodTool.ID,WoodTool.RECIPE) and profiles.related_blueprint_id(WoodTool.VISUAL,s.construction).is_empty(),"Compact V1 exact sequence excludes developer tool alias and stale link")
 	ProjectSettings.set_setting("application/config/v1_content_tier","unknown")
 	check(not WoodTool.enabled() and not WoodTool.accepts(recipe) and profiles.related_blueprint_id(WoodTool.VISUAL,s.construction).is_empty(),"Unknown content tier denies exact alias")
 	ProjectSettings.set_setting("application/config/v1_content_tier",original_tier)

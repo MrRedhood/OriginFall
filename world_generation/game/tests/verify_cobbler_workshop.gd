@@ -160,7 +160,7 @@ func run()->void:
 	check(profiles.related_blueprint_id(Cobbler.VISUAL,s.construction)==Cobbler.ID and profiles.inspect(Cobbler.VISUAL).gameplay_connection.kind=="reference","Original guide remains reference, separate exact related paid alias")
 	ProjectSettings.set_setting("application/config/v1_content_tier","v1")
 	var compact:=Session.new()
-	check(compact.configure(w) and compact.definitions.records.size()==2366 and compact.construction.definition(Cobbler.ID).is_empty() and not Industry.supports_recipe(Cobbler.ID,Cobbler.RECIPE) and profiles.related_blueprint_id(Cobbler.VISUAL,s.construction).is_empty(),"Compact V1 exact sequence excludes developer cobbler alias and stale link")
+	check(compact.configure(w) and compact.definitions.records.size()==2368 and compact.construction.definition(Cobbler.ID).is_empty() and not Industry.supports_recipe(Cobbler.ID,Cobbler.RECIPE) and profiles.related_blueprint_id(Cobbler.VISUAL,s.construction).is_empty(),"Compact V1 exact sequence excludes developer cobbler alias and stale link")
 	var compact_source:=ViewSource.new();var compact_presenter:=Presenter.new();root.add_child(compact_presenter)
 	check(compact_source.configure(w,compact.construction) and compact_presenter.bind_source(compact_source) and compact_presenter._allowed.get(Cobbler.PACK,{})==compact_approved,"Actual compact V1 source retains exactly 15 market/supply/tailor nodes; no cobbler render activation")
 	compact_presenter.queue_free();await process_frame

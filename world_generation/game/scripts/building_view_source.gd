@@ -13,6 +13,8 @@ const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
 const HaulCatalog=preload("res://game/scripts/city_haul_catalog.gd")
 const RecipeVariants=preload("res://game/scripts/city_recipe_variants.gd")
 const RawWaterCatalog=preload("res://game/scripts/city_raw_water_catalog.gd")
+const OilExtras=preload("res://game/scripts/city_oil_fixture_extras.gd")
+const SolarLight=preload("res://game/scripts/city_solar_streetlight_catalog.gd")
 const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
@@ -150,7 +152,7 @@ func visual_catalog()->Dictionary:
 func _surface_for_path(world,owner,r:Dictionary,budget:Array[int])->Dictionary:
 	var route_id:=str(r.definition_id)
 	# Preserve the immutable surveyed roadbed, not 153 world samples each day.
-	var day:=int(r.created_day) if route_id==Footpath.ROAD_ID else int(owner.current_day())
+	var day:=int(r.created_day) if Footpath.is_road(route_id) else int(owner.current_day())
 	var id:=str(r.id)
 	var identity:=[float(r.lat),float(r.lon),float(r.height_m),int(r.get("orientation_deg",0)),route_id,day]
 	var state:Dictionary=_path_surface_cache.get(id,{})
@@ -161,12 +163,12 @@ func _surface_for_path(world,owner,r:Dictionary,budget:Array[int])->Dictionary:
 	# This avoids 48 × 153 terrain evaluations on a single camera refresh.
 	var samples:Array=state.samples
 	var left:=Footpath.point_count(route_id)-samples.size()
-	var work:=mini(left,budget[0]) if route_id==Footpath.ROAD_ID else left
+	var work:=mini(left,budget[0]) if Footpath.is_road(route_id) else left
 	for count in range(work):
 		var sample:=Footpath.surface_sample(world,identity[0],identity[1],identity[3],day,identity[2],route_id,samples.size())
 		if sample.is_empty():return {"ok":false}
 		samples.append(sample)
-	if route_id==Footpath.ROAD_ID:budget[0]-=work
+	if Footpath.is_road(route_id):budget[0]-=work
 	# Don't allocate an empty cache record for every queued unseen route.
 	if samples.is_empty():return {"ok":true,"pending":true}
 	_path_surface_lru.erase(id);_path_surface_lru.append(id)
@@ -217,7 +219,13 @@ func render_snapshot(lat:float,lon:float,max_distance_m:float,limit:int)->Dictio
 				# rotated tile width/depth fed through a second rotation.
 				var dimensions:=FieldAliases.dimensions(str(row.definition_id))
 				r["plot_width"]=dimensions.x;r["plot_depth"]=dimensions.y
-		if Plots.is_plot(str(row.definition_id)) or alias_plot:
+		var pen_alias:=false
+		if Plots.PenAliases.supported(owner.definition(str(row.definition_id)),owner):
+			var pen:=Plots.pen_record(owner.get_instance(str(row.id)))
+			pen_alias=not pen.is_empty()
+			if pen_alias:
+				r["plot_width"]=pen.plot_width;r["plot_depth"]=pen.plot_depth
+		if Plots.is_plot(str(row.definition_id)) or alias_plot or pen_alias:
 			row["plot_width"]=int(r.plot_width);row["plot_depth"]=int(r.plot_depth)
 			var projection:=_surface_for_plot(world,owner,r,work_budget)
 			if not projection.ok:return {"ok":false,"reason":"plot_surface_unavailable"}
@@ -226,7 +234,7 @@ func render_snapshot(lat:float,lon:float,max_distance_m:float,limit:int)->Dictio
 			if (Plots.is_farm(str(row.definition_id)) or alias_plot) and row.status in ["complete","repairing"] and _farms_ref!=null:
 				var crop:=CropVisuals.from_owner(_farms_ref.get_ref(),row.id)
 				if not crop.is_empty():row["crop_visual"]=crop
-		if Lights.has(str(row.definition_id)) and _lighting_ref!=null:
+		if (Lights.has(str(row.definition_id)) or SolarLight.matches(owner.definition(str(row.definition_id)),owner) or OilExtras.matches(owner.definition(str(row.definition_id)),owner)) and _lighting_ref!=null:
 			var lighting=_lighting_ref.get_ref()
 			if lighting!=null:row["lamp_funded"]=bool(lighting.state(row.id).get("lit",false))
 		if Footpath.is_route(str(row.definition_id)):

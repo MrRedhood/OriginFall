@@ -35,7 +35,7 @@ static func _site_support(recipe:Dictionary,construction)->bool:
 	var exact:Dictionary=construction.definition(station)
 	if not exact.is_empty() and exact.get("role")!="exterior" and Industry.supports_recipe(station,rid):
 		var status:=Reference.describe(recipe,construction)
-		if status.is_empty() or status.begins_with("Conditional sealed extraction ") or status.begins_with("Conditional local water service:") or status.begins_with("Conditional paid kiln service:") or status.begins_with("Conditional commissioned power:"):return true
+		if status.is_empty() or status.begins_with("Conditional sealed extraction ") or status.begins_with("Conditional local water service:") or status.begins_with("Conditional exact paid manual metal stock:") or status.begins_with("Conditional paid kiln service:") or status.begins_with("Conditional commissioned power:"):return true
 	# Some authored canonical shells remain blocked, while a separate paid
 	# exact manual site may actually execute the same stock recipe. Resolve
 	# the live definition, not an inferred producer from the recipe name.

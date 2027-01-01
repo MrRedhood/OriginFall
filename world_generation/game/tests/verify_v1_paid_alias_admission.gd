@@ -44,7 +44,9 @@ func run()->void:
 	var w:=World.new();var s:=Session.new();var e:=Ecology.new()
 	if not ck(w.configure_virtual(20261230,1500000,0,9) and s.configure(w) and e.initialize(w,Plants.new(w.world_seed),null,false) and s.ensure_gathering(e),"Actual compact V1 world and owners"):quit(1);return
 	var fingerprint:String=s.construction.catalog_fingerprint()
-	ck(s.definitions.records.size()==2366 and s.definitions.records.slice(2364).map(func(d):return d.id)==AliasCatalog.IDS and 2364 in s.definitions.compatible_prefix_counts and 2365 in s.definitions.compatible_prefix_counts,"Explicit chronological V1 suffix Reserve then Glass")
+	var old_compact:Dictionary=s.definitions.duplicate(true);old_compact.records.resize(2366);old_compact.compatible_prefix_counts=old_compact.compatible_prefix_counts.filter(func(n):return int(n)<2366)
+	var old_compact_sha:String=JSON.stringify(old_compact).sha256_text()
+	ck(s.definitions.records.size()==2368 and s.definitions.records.slice(2364,2366).map(func(d):return d.id)==AliasCatalog.IDS and s.definitions.records.slice(2366).map(func(d):return d.id)==["BLD-920002","BLD-920003"] and 2364 in s.definitions.compatible_prefix_counts and 2365 in s.definitions.compatible_prefix_counts and 2366 in s.definitions.compatible_prefix_counts,"Explicit chronological V1 suffix Reserve then Glass, then both paved roads")
 	var historical:Dictionary=s.construction._predecessor_definition_ids(AliasCatalog.BASE_SHA)
 	ck(historical.size()==2364 and not historical.has(Reserve.ID) and not historical.has(Glass.ID),"Exact old V1 prefix excludes both new paid IDs")
 	for id in [Census.ID,Grain.ID,Segmented.ID]:ck(s.construction.definition(id).is_empty(),"Other developer-only alias remains absent "+id)
@@ -119,7 +121,9 @@ func run()->void:
 	var dev:=Session.new()
 	if not ck(dev.configure(w) and dev.ensure_gathering(e),"Actual developer reader"):quit(1);return
 	var allowed:Dictionary=dev.construction._predecessor_definition_ids(fingerprint)
-	ck(allowed.size()==2366 and allowed.has(Reserve.ID) and allowed.has(Glass.ID) and not allowed.has(Census.ID) and not allowed.has(Grain.ID) and not allowed.has(Segmented.ID),"Exact reconstructed compact alternate excludes all developer-only alias IDs")
+	ck(allowed.size()==2368 and allowed.has("BLD-920002") and allowed.has("BLD-920003") and allowed.has(Reserve.ID) and allowed.has(Glass.ID) and not allowed.has(Census.ID) and not allowed.has(Grain.ID) and not allowed.has(Segmented.ID),"Exact reconstructed compact alternate excludes all developer-only alias IDs")
+	var old_allowed:Dictionary=dev.construction._predecessor_definition_ids(old_compact_sha)
+	ck(old_allowed.size()==2366 and old_allowed.has(Reserve.ID) and old_allowed.has(Glass.ID) and not old_allowed.has("BLD-920002") and not old_allowed.has("BLD-920003"),"Actual old compact alternate fingerprint still admits exactly its historical IDs")
 	ck(dev.construction._predecessor_definition_ids("0".repeat(64)).is_empty(),"Arbitrary alternate fingerprint rejected")
 	var migrated:=dev.load_snapshot(now)
 	if not ck(not migrated.is_empty(),"Actual current compact writer loads in developer"):quit(1);return
@@ -129,5 +133,5 @@ func run()->void:
 	ck(s.load_snapshot(_snapshot(dev,migrated.ecology,now.view)).is_empty(),"Unknown larger developer save fingerprint not silently admitted by compact reader")
 	ProjectSettings.set_setting("application/config/v1_content_tier",original_tier)
 	s.close_site_clearance();dev.close_site_clearance()
-	print("V1_PAID_ALIAS_ADMISSION_QA checks=",checks," failures=",failures," base=2364 active=2366 fingerprint=",fingerprint)
+	print("V1_PAID_ALIAS_ADMISSION_QA checks=",checks," failures=",failures," base=2364 active=2368 fingerprint=",fingerprint)
 	quit(int(failures>0))

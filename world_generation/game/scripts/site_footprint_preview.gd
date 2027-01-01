@@ -81,7 +81,7 @@ func show_quote(world,quote:Dictionary,day:int)->bool:
 	for i in range(4):
 		# Long road quotes follow the same ≤2m terrain resolution as the
 		# actual mesh. Preserve the existing exact geometry for all other sites.
-		var steps:=clampi(ceili(edges[i].distance_to(edges[(i+1)%4])/2.0),2,50) if quote.get("definition_id","")==Routes.ROAD_ID else 2
+		var steps:=clampi(ceili(edges[i].distance_to(edges[(i+1)%4])/2.0),2,50) if Routes.is_road(str(quote.get("definition_id",""))) else 2
 		for j in range(steps):
 			var a:Vector2=edges[i].lerp(edges[(i+1)%4],float(j)/steps)
 			var b:Vector2=inner[i].lerp(inner[(i+1)%4],float(j)/steps)

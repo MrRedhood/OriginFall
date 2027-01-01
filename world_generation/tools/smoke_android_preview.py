@@ -709,9 +709,11 @@ def main():
     a=p.parse_args()
     a.output.mkdir(parents=True,exist_ok=True)
     static=json.loads(a.static_report.read_text(encoding="utf-8"))
-    universal=static["native_abi"]=="universal"
+    multi_abi_sets={"universal":{"arm64-v8a","armeabi-v7a","x86","x86_64"},"native-integrated":{"arm64-v8a","armeabi-v7a","x86_64"}}
+    universal=static["native_abi"] in multi_abi_sets
     if universal:
-        if not a.expected_abi or set(static.get("native_abis",[]))!={"arm64-v8a","armeabi-v7a","x86","x86_64"}:raise RuntimeError("Universal report requires the exact four verified ABIs and explicit runtime lane")
+        expected=multi_abi_sets[static["native_abi"]]
+        if a.expected_abi not in expected or set(static.get("native_abis",[]))!=expected:raise RuntimeError("Multi-ABI report requires its exact supported ABI set and explicit runtime lane")
         abi=a.expected_abi
     else:
         abi=static["native_abi"]

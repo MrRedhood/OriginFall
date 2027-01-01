@@ -82,7 +82,7 @@ def main():
     p.add_argument('--expected-abi',choices=['x86_64','armeabi-v7a','arm64-v8a'],default='x86_64')
     args=p.parse_args();out=args.output;out.mkdir(parents=True,exist_ok=True)
     report=json.loads(args.static_report.read_text())
-    if report.get('native_abi')!='universal' or args.expected_abi not in report.get('native_abis',[]) or set(report.get('integrated_native_libraries',{}).get(args.expected_abi,{}))!={'libcanonical.so','libworkforce.so','liboriginai.so'}:
+    if report.get('native_abi')!='native-integrated' or args.expected_abi not in report.get('native_abis',[]) or set(report.get('integrated_native_libraries',{}).get(args.expected_abi,{}))!={'libcanonical.so','libworkforce.so','liboriginai.so'}:
         raise RuntimeError('No verified matching integrated ABI APK report')
     with args.apk.open('rb') as f:
         if hashlib.file_digest(f,'sha256').hexdigest()!=report.get('sha256'):

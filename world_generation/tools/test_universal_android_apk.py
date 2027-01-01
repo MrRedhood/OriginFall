@@ -22,6 +22,13 @@ class UniversalAPKTests(unittest.TestCase):
         for wrong_abis,wrong_libs in ((abis[:-1],libs), (abis+[abis[0]],libs), (abis,libs[:-1]), (abis,libs[:-1]+['lib/x86/not_godot.so']), (abis,libs+['lib/riscv64/libgodot_android.so'])):
             with self.assertRaises(RuntimeError):verify_native_tree('universal',wrong_abis,wrong_libs)
 
+    def test_internal_native_qa_distinct_from_universal_player(self):
+        abis=['x86_64','arm64-v8a','armeabi-v7a']
+        libs=[f'lib/{abi}/libgodot_android.so' for abi in abis]
+        self.assertEqual(verify_native_tree('native-integrated',abis,libs),libs)
+        with self.assertRaises(RuntimeError):verify_native_tree('universal',abis,libs)
+        with self.assertRaises(RuntimeError):verify_native_tree('native-integrated',abis+['x86'],libs+['lib/x86/libgodot_android.so'])
+        with self.assertRaises(RuntimeError):verify_native_tree('native-integrated',abis[:-1],libs[:-1])
     def test_universal_budget_preserves_original_per_abi_and_full_limits(self):
         m=1024**2
         def e(name,packed,raw):return SimpleNamespace(filename=name,compress_size=packed*m,file_size=raw*m)

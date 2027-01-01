@@ -6,6 +6,7 @@ extends RefCounted
 const SCHEMA:=3
 const THERMAL_SCHEMA:=4
 const RATION_PRIORITY_SCHEMA:=5
+const WeatherRefuge=preload("res://game/scripts/city_weather_refuge.gd")
 const Thermal=preload("res://game/scripts/city_thermal_service.gd")
 # Abstract game-health risk, not clinical diagnosis: untreated surface/rain
 # rations increase exposure; completed washing and protected-source rations
@@ -457,6 +458,14 @@ func crisis_view()->Dictionary:
 # Small optional profile query; no change to the full resident row or
 # bounded render projection. Unknown/dead IDs expose no current symptoms.
 # Previous completed daily evidence, not a diagnosis or new exposure model.
+# Existing completed-day survival warning thresholds, not a new injury model.
+func urgent_danger(id:String)->bool:
+	var st:Dictionary=states.get(id,{})
+	if st.is_empty() or int(st.death_day)>=0:return false
+	for field in DANGER_THRESHOLDS:
+		if int(st[field])>=int(DANGER_THRESHOLDS[field]):return true
+	return false
+
 func sanitation_need(id:String)->Dictionary:
 	var st:Dictionary=states.get(id,{})
 	if st.is_empty() or int(st.death_day)>=0:return {}
@@ -991,15 +1000,19 @@ func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={},washed_i
 	req.merge(water.requirements)
 	var sheltered:=_sheltered(ids,day,temp)
 	var homes:=_homes() if not sheltered.is_empty() else []
-	var comfort:Dictionary={}
+	var comfort:Dictionary={};var evacuation:Dictionary={}
 	if thermal_context is Dictionary:
 		var locations:=_thermal_positions(ids,sheltered,thermal_context,homes)
+		if _construction.tile_placement_enabled():
+			evacuation=WeatherRefuge.plan(_world,_construction,_camp.point,day,locations,_order(ids,"cold" if temp<15 else "heat",day),thermal_context.get("techs",[]),sample)
+			locations.merge(evacuation,true)
 		var adults:Dictionary={}
 		for id in ids:
 			if families.adult(id,day):adults[id]=true
-		comfort=thermal.prepare(day,locations,_order(ids,"cold" if temp<15 else "heat",day),thermal_context.get("techs",[]),adults)
+		comfort=thermal.prepare(day,locations,_order(ids,"cold" if temp<15 else "heat",day),thermal_context.get("techs",[]),adults,water.requirements)
 		if not comfort.ok:return comfort
 		if int(comfort.fuel)>0:req[Thermal.FUEL]=int(comfort.fuel)
+		if int(comfort.cooling)>0:req[Thermal.COOLANT]=int(req.get(Thermal.COOLANT,0))+int(comfort.cooling)
 		req.merge(comfort.clothing.requirements)
 	if not req.is_empty():
 		var receipt:=_receipt(day)
@@ -1034,8 +1047,8 @@ func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={},washed_i
 		var st:Dictionary=states[id]
 		var person_index:=str(id).get_slice("-",1).to_int()
 		var adult:bool=families.adult(id,day)
-		var fed:bool=food.people.has(id);var hydrated:bool=water.people.has(id);var inside:bool=sheltered.has(id)
-		st.sheltered=inside
+		var fed:bool=food.people.has(id);var hydrated:bool=water.people.has(id);var inside:bool=sheltered.has(id) or evacuation.has(id)
+		st.sheltered=sheltered.has(id)
 		var local_temp:float=float(comfort.get("latest",{}).get(id,{}).get("effective_c",temp))
 		var cold_limit:= (-8.0 if adult else -5.0) if inside else (2.0 if adult else 5.0)
 		var heat_limit:= (38.0 if adult else 36.0) if inside else (32.0 if adult else 30.0)
@@ -1263,13 +1276,15 @@ func restore(raw:Variant,completed_day:int,production_data:Dictionary)->bool:
 		var ration_food:=0;var ration_water:=0;var exposed:=false;var fuel:=0;var garments:Dictionary={}
 		for resource in receipt.requirements:
 			var amount:Variant=receipt.requirements[resource]
-			if not _whole(amount,1,Families.MAX_LIVING):return false
+			if not _whole(amount,1,Families.MAX_LIVING+(next_thermal.cooling_on_day(ration_day) if resource==Thermal.COOLANT else 0)):return false
 			if resource==Thermal.FUEL:fuel=int(amount)
 			elif resource in Thermal.Clothing.IDS:garments[resource]=int(amount)
 			elif resource in _food_ids:ration_food+=int(amount)
 			elif resource in _water_ids:
-				ration_water+=int(amount)
-				if resource in EXPOSED_WATER_IDS:exposed=true
+				var drinking:int=int(amount)-(next_thermal.cooling_on_day(ration_day) if resource==Thermal.COOLANT else 0)
+				if drinking<0:return false
+				ration_water+=drinking
+				if drinking>0 and resource in EXPOSED_WATER_IDS:exposed=true
 			else:return false
 		var change_index:int=change_days.bsearch(ration_day,false)-1
 		var alive_before:int=population_totals[change_index] if change_index>=0 else 0

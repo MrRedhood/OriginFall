@@ -26,12 +26,15 @@ const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
 const HaulCatalog=preload("res://game/scripts/city_haul_catalog.gd")
 const RecipeVariants=preload("res://game/scripts/city_recipe_variants.gd")
 const RawWaterCatalog=preload("res://game/scripts/city_raw_water_catalog.gd")
+const OilExtras=preload("res://game/scripts/city_oil_fixture_extras.gd")
+const SolarLight=preload("res://game/scripts/city_solar_streetlight_catalog.gd")
 const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const OutdoorLighting=preload("res://game/scripts/city_outdoor_lighting.gd")
 const RawTanks=preload("res://game/scripts/city_raw_water_tanks.gd")
 const Haul=preload("res://game/scripts/city_local_haul.gd")
 const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
 const Tailor=preload("res://game/scripts/city_tailor_workshop.gd")
+const PaidMetallurgy=preload("res://game/scripts/city_paid_metallurgy.gd")
 const ManualWorkshops=preload("res://game/scripts/city_manual_workshop_variants.gd")
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
 const StorageBuildings=preload("res://game/scripts/city_storage_catalog.gd")
@@ -178,6 +181,7 @@ func found_camp(lat:float,lon:float,difficulty:String="normal")->bool:
 	if Tiles.enabled(world) and not _development_fixture:
 		survival=Survival.new(world,production,construction,camp)
 		safety=PublicSafety.new(world,production,construction,camp)
+		if gathering!=null:gathering.set_ranger_safety(safety)
 		education=CitizenEducation.new(construction)
 		civic=Civic.new(world,production,construction)
 		hygiene=Hygiene.new(world,production,construction,camp)
@@ -297,6 +301,9 @@ func configure(w,catalog_override=null)->bool:
 			definitions=WoodTool.expand(definitions)
 			definitions=WoodTub.expand(definitions)
 			definitions=Cobbler.expand(definitions)
+	if Tiles.enabled(w):
+		definitions=routes.Paved.expand(definitions)
+		if definitions.is_empty():return false
 	production=Production.new(catalog)
 	construction=Construction.new()
 	ready=construction.configure(world,production,definitions,0,2)
@@ -335,6 +342,7 @@ func ensure_gathering(ecology)->bool:
 	if gathering==null or gathering.ecology!=ecology:
 		gathering=Gather.new(ecology,production)
 		loose=Loose.new(ecology,production)
+	gathering.set_ranger_safety(safety)
 	if survival!=null and surface_worksites==null and not _initialize_surface_worksites(survival.last_day):return false
 	if site_clearance==null or site_clearance.ecology!=ecology:
 		_bind_site_clearance(ecology)
@@ -891,6 +899,7 @@ func _clearance_shift(day:int,workers:Array,occupied:Array)->void:
 	for row in a.vegetation.obstructions:rows[row.id]=row
 	var center:=_clearance_center(clearance_order)
 	var assignments:Array=[];var pending:Array=[];_clearance_visuals=[]
+	var protected_wait:=0
 	for id in clearance_order.sources:
 		if not rows.has(id):
 			# A truncated list cannot prove the absent source is gone.
@@ -906,8 +915,12 @@ func _clearance_shift(day:int,workers:Array,occupied:Array)->void:
 			pending.append(id);continue
 		var worker:String=workers[assignments.size()]
 		var request:="manual:"+str(gather_serial+1)+":clear:"+str(day)+":"+worker
-		var receipt:Dictionary=gathering.gather({"api":1,"action":"gather_plant","request_id":request,"source_id":id,"quantity":int(q.source_stock),"kind":"wood"},center[0],center[1],current_era(),true)
-		if not receipt.ok or receipt.get("replayed",false):pending.append(id);continue
+		var command:Dictionary={"api":1,"action":"gather_plant","request_id":request,"source_id":id,"quantity":int(q.source_stock),"kind":"wood"}
+		if q.has("ranger_protection"):command["retain_mature"]=true
+		var receipt:Dictionary=gathering.gather(command,center[0],center[1],current_era(),true)
+		if not receipt.ok or receipt.get("replayed",false):
+			if q.has("ranger_protection"):protected_wait+=1
+			pending.append(id);continue
 		gather_serial+=1
 		_clearance_visuals.append({"source":id,"asset":receipt.asset})
 		assignments.append({"worker":worker,"receipt":request,"source":id})
@@ -915,6 +928,7 @@ func _clearance_shift(day:int,workers:Array,occupied:Array)->void:
 		search_walks[worker]={"point":[row.latitude,row.longitude],"day":day,"task":"wood"}
 	if not assignments.is_empty():_clearance_daily_shift={"day":day,"assignments":assignments}
 	clearance_notice="Worker clearance: %d actual trees felled today; %d exact sources pending. Review site before placing."%[assignments.size(),pending.size()]
+	if protected_wait>0:clearance_notice+=" %d protected tree(s) need two other standing mature trees."%protected_wait
 	if pending.is_empty():clearance_order={};_worker_clearance_adapter=null
 	else:clearance_order.sources=pending
 
@@ -1051,7 +1065,7 @@ func queue_area(task:String,lat:float,lon:float,w:int,h:int,day:int)->Dictionary
 	if not _exact_source_area_local(order,camp):return {"ok":false,"reason":"Exact source searches must stay within 160 m of the settlement marker"}
 	for row in existing:
 		if _area_overlap(row,order):return {"ok":false,"reason":"Search area overlaps a pending order; choose distinct terrain"}
-	if task=="animals" and not construction.list_instances().any(func(r):return r.definition_id in Plots.LIVESTOCK_IDS and construction.structurally_ready(r.id)):
+	if task=="animals" and not construction.list_instances().any(func(r):return not Plots.pen_record(r).is_empty() and construction.structurally_ready(r.id)):
 		return {"ok":false,"reason":"Finish a compatible pasture first"}
 	existing.append(order);_set_area_orders(existing)
 	area_report="";pasture_notice=""
@@ -1221,14 +1235,16 @@ func search_wild_animals(actor_lat:float,actor_lon:float,day:int)->Dictionary:
 	if Ecology.AnimalSites.cell_id(world,actor_lat,actor_lon).is_empty() or not Ecology.AnimalSites.accessible(world,actor_lat,actor_lon,day):
 		return {"ok":false,"reason":"Choose dry wilderness in clear weather"}
 	if not construction.vegetation_occupation(actor_lat,actor_lon,2.0).is_empty():return {"ok":false,"reason":"Choose open wilderness away from buildings"}
-	if not construction.list_instances().any(func(r):return r.definition_id in Plots.LIVESTOCK_IDS and construction.structurally_ready(r.id)):
+	if not construction.list_instances().any(func(r):return not Plots.pen_record(r).is_empty() and construction.structurally_ready(r.id)):
 		return {"ok":false,"reason":"Complete a pasture or animal shelter first"}
 	pasture_trip={"lat":actor_lat,"lon":actor_lon,"day":day,"phase":0,"worker":"","pen":""}
 	pasture_notice=""
 	return {"ok":true,"reason":"Search queued for this wilderness area"}
 
 func _pen_fits(r:Dictionary,species:String,life)->bool:
-	if r.is_empty() or not r.definition_id in Plots.LIVESTOCK_IDS or not construction.structurally_ready(r.id):return false
+	r=Plots.pen_record(r)
+	if r.is_empty() or not construction.structurally_ready(r.id):return false
+	if Plots.PenAliases.has(str(r.definition_id)) and (not Plots.PenAliases.supported(construction.definition(r.definition_id),construction) or "research."+Plots.PenAliases.gate(r.definition_id) not in current_techs()):return false
 	if not Plots.supports_species(r.definition_id,species):return false
 	return life.pasture_count(r)<floori(float(r.plot_width*r.plot_depth)/20.0)
 
@@ -1283,7 +1299,7 @@ func _pasture_shift(day:int,workers:Array,occupied:Array)->void:
 		return
 	var ids:Array=life.admit_managed(site.receipt,site.model,pen.lat,pen.lon,1,0,pen)
 	if ids.is_empty():_end_trip("Admission failed • no animal delivered");return
-	_end_trip(str(job.worker)+" brought "+species+" to "+Plots.NAMES[pen.definition_id])
+	_end_trip(str(job.worker)+" brought "+species+" to "+Plots.livestock_name(pen.definition_id))
 
 func _valid_pasture_trip(job:Variant,life,owner,people)->bool:
 	if not job is Dictionary:return false
@@ -1295,7 +1311,7 @@ func _valid_pasture_trip(job:Variant,life,owner,people)->bool:
 	if Ecology.AnimalSites.cell_id(world,job.lat,job.lon).is_empty():return false
 	if job.phase==0:return job.worker=="" and job.pen==""
 	var site:Dictionary=life.animal_discovery_site(job.lat,job.lon)
-	return not site.is_empty() and not life.managed_receipts.has(site.receipt) and owner.get_instance(job.pen).get("definition_id","") in Plots.LIVESTOCK_IDS and people.all_residents().any(func(c):return c.entity_id==job.worker)
+	return not site.is_empty() and not life.managed_receipts.has(site.receipt) and not Plots.pen_record(owner.get_instance(job.pen)).is_empty() and people.all_residents().any(func(c):return c.entity_id==job.worker)
 
 func search_wild_seeds(actor_lat:float,actor_lon:float,day:int)->Dictionary:
 	if not ready or camp==null or loose==null or not Tiles.enabled(world) or not synchronized(day) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for settled wilderness search"}
@@ -1395,10 +1411,17 @@ func command_surface_worksite(raw:Dictionary,actor_lat:float,actor_lon:float,day
 	return {"ok":false,"reason":"Invalid surface worksite command."}
 
 func command_outdoor_light(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)->Dictionary:
-	if raw.get("api")!=1 or raw.get("action")!="set_outdoor_light" or not raw.get("instance_id") is String or not raw.get("enabled") is bool or lighting==null or not synchronized(day) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for a completed local game day."}
+	if raw.get("api")!=1 or raw.get("action") not in ["set_outdoor_light","commission_solar_light","retire_solar_light","commission_oil_fixture"] or not raw.get("instance_id") is String or lighting==null or not synchronized(day) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for a completed local game day."}
 	var row:Dictionary=construction.get_instance(raw.instance_id)
-	if row.is_empty() or not Lights.has(str(row.definition_id)) or not is_finite(actor_lat) or not is_finite(actor_lon) or world.distance_m(actor_lat,actor_lon,float(row.lat),float(row.lon))>160.0:return {"ok":false,"reason":"Move within 160 m of the installed lamp."}
-	return lighting.set_enabled(raw.instance_id,raw.enabled)
+	if row.is_empty() or (not Lights.has(str(row.definition_id)) and not SolarLight.matches(construction.definition(str(row.definition_id)),construction) and not OilExtras.matches(construction.definition(str(row.definition_id)),construction)) or not is_finite(actor_lat) or not is_finite(actor_lon) or world.distance_m(actor_lat,actor_lon,float(row.lat),float(row.lon))>160.0:return {"ok":false,"reason":"Move within 160 m of the installed lamp."}
+	match raw.get("action"):
+		"set_outdoor_light":
+			if not raw.get("enabled") is bool:return {"ok":false,"reason":"Invalid lamp toggle."}
+			return lighting.set_enabled(raw.instance_id,raw.enabled)
+		"commission_oil_fixture":return lighting.commission_oil(raw.instance_id,current_techs(),current_era())
+		"commission_solar_light":return lighting.solar.commission(raw.instance_id,current_techs(),current_era())
+		"retire_solar_light":return lighting.solar.retire(raw.instance_id)
+	return {"ok":false,"reason":"Unsupported lamp action."}
 
 func command_raw_water_tank(raw:Dictionary,actor_lat:float,actor_lon:float,day:int)->Dictionary:
 	if raw.get("api")!=1 or raw_tanks==null or not synchronized(day) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for the completed city day."}
@@ -2541,7 +2564,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 			for record in next_construction.list_instances(true):
 				if record.definition_id==Winnowing.ID:winnowing_shell_seen=true
 				if Tailor.has(str(record.definition_id)):tailor_shell_seen=true
-				if ManualWorkshops.has(str(record.definition_id)):manual_shell_seen=true
+				if ManualWorkshops.has(str(record.definition_id)) or PaidMetallurgy.has(str(record.definition_id)):manual_shell_seen=true
 				if StorageBuildings.aux_guarded(str(record.definition_id)):
 					var gate:=StorageBuildings.aux_gate(str(record.definition_id))
 					if next_construction.research_family(str(record.definition_id))!=gate or not next_research.purchased.has(gate) or int(next_research.purchased[gate])>int(record.created_day) or "research."+gate not in record.accepted_techs:unproven_supply_shops[record.id]=true
@@ -2587,10 +2610,11 @@ func _restore_validated(data:Dictionary)->Dictionary:
 				var job:Dictionary=next_stock.validation_job(jid)
 				var shell:Dictionary=next_construction.get_instance(str(job.station_instance))
 				var physical:=str(shell.get("definition_id",""))
-				if not ManualWorkshops.has(physical):continue
-				var gate:=ManualWorkshops.gate(physical)
+				if not ManualWorkshops.has(physical) and not PaidMetallurgy.has(physical):continue
+				var gate:=PaidMetallurgy.gate(physical) if PaidMetallurgy.has(physical) else ManualWorkshops.gate(physical)
 				var recipe:Dictionary=next_stock.catalog.recipe(str(job.recipe_id))
-				if not ManualWorkshops.accepts(physical,recipe) or next_construction.research_family(physical)!=gate or not next_research.purchased.has(gate) or int(next_research.purchased[gate])>int(shell.created_day) or "research."+gate not in shell.accepted_techs or int(next_research.purchased[gate])*24>int(job.started_at):return {}
+				var exact:bool=PaidMetallurgy.accepts(next_construction.definition(physical),recipe,next_construction.tile_placement_enabled()) if PaidMetallurgy.has(physical) else ManualWorkshops.accepts(physical,recipe)
+				if not exact or next_construction.research_family(physical)!=gate or not next_research.purchased.has(gate) or int(next_research.purchased[gate])>int(shell.created_day) or "research."+gate not in shell.accepted_techs or int(next_research.purchased[gate])*24>int(job.started_at):return {}
 				var method:=str(recipe.tech)
 				var method_paid:bool=method in next_research.starter or method in next_research.legacy
 				if not method_paid:
@@ -2623,6 +2647,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 					if next_construction.get_instance(str(job.station_instance)).get("definition_id")!=Winnowing.ID:continue
 					if not next_research.purchased.has(Winnowing.GATE) or int(next_research.purchased[Winnowing.GATE])*24>int(job.started_at) or "food.mill" not in next_research.techs():return {}
 	elif data.has("research"):return {}
+	if not next_ecology.husbandry.validate_alias_research(next_construction,next_research.purchased if next_research!=null else {}):return {}
 	if next_research!=null and next_camp!=null and not next_ecology.husbandry.pens.is_empty() and next_ecology.husbandry.last_day!=next_research.last_day:return {}
 	if next_money!=null and next_research!=null and not next_money.validate_currency(next_research.techs(),next_research.purchased):return {}
 	if next_civic!=null and next_research!=null:
@@ -2634,7 +2659,9 @@ func _restore_validated(data:Dictionary)->Dictionary:
 				if int(visits.get(lane,0))==0:continue
 				var gate:="medicine_novice" if lane=="clinic" else "medicine_advanced"
 				if not next_research.purchased.has(gate) or int(next_research.purchased[gate])>int(key):return {}
+	if next_surface!=null and not next_surface.validate_forage_research(next_research.purchased if next_research!=null else {}):return {}
 	if next_education!=null and next_research!=null and not next_education.validate_alias_research(next_research.purchased):return {}
+	if next_lighting!=null and (not next_lighting.solar.validate_research(next_research.purchased if next_research!=null else {}) or not next_lighting.validate_extra_research(next_research.purchased if next_research!=null else {})):return {}
 	if next_hygiene!=null and next_research!=null and not next_hygiene.validate_research(next_research.purchased):return {}
 	if next_market!=null and next_research!=null and not next_market.validate_research(next_research.purchased,next_camp.era if next_camp!=null else ERA):return {}
 	if next_farms!=null:
@@ -2651,7 +2678,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 			if int(next_research.purchased["agriculture_basic"])>int(orchard_row.planted_day):return {}
 	if next_safety!=null and next_research!=null and not next_safety.validate_research(next_research.purchased):return {}
 	var next_techs:Array=next_research.techs() if next_research!=null else (next_camp.skills if next_camp!=null else TECHS)
-	if next_survival!=null and (not next_survival.thermal.validate_research(next_techs) or not next_survival.thermal.validate_location_evidence(next_careers,next_leisure)):return {}
+	if next_survival!=null and (not next_survival.thermal.validate_research(next_techs,next_research.purchased if next_research!=null else {}) or not next_survival.thermal.validate_location_evidence(next_careers,next_leisure)):return {}
 	var next_quota=Quota.new(next_construction,next_stock,next_techs,next_camp.era if next_camp!=null else ERA)
 	var base_settled:bool=not next_construction.pending_work() and not next_stock.is_tick_pending() and next_loose.clock==next_construction.current_day() and not next_loose.pending and next_water.clock==next_construction.current_day() and not next_water.pending and (next_raw_tanks==null or next_raw_tanks.synchronized(next_construction.current_day())) and next_cultivation.synchronized(next_construction.current_day()) and (next_farms==null or next_farms.synchronized(next_construction.current_day())) and (next_survival==null or next_survival.synchronized(next_construction.current_day())) and (next_safety==null or next_safety.synchronized(next_construction.current_day())) and (next_education==null or next_education.synchronized(next_construction.current_day())) and (next_civic==null or next_civic.synchronized(next_construction.current_day())) and (next_hygiene==null or next_hygiene.synchronized(next_construction.current_day())) and (next_surface==null or next_surface.synchronized(next_construction.current_day())) and (next_market==null or next_market.synchronized(next_construction.current_day())) and (next_starter_distribution==null or next_starter_distribution.synchronized(next_construction.current_day())) and (next_leisure==null or next_leisure.synchronized(next_construction.current_day())) and (next_haul==null or next_haul.last_day==next_construction.current_day()) and (next_lighting==null or next_lighting.last_day==next_construction.current_day()) and (next_careers==null or next_careers.synchronized(next_construction.current_day())) and (next_money==null or next_money.synchronized(next_construction.current_day()))
 	if not next_quota.restore(data.get("quotas",{}),base_settled):return {}
@@ -2723,6 +2750,7 @@ func _apply_restored(validated:Dictionary,generation:String)->Dictionary:
 	production=validated.production;construction=validated.construction;gathering=validated.gathering;gather_serial=validated.gather_serial;loose=validated.loose;loose_serial=validated.loose_serial;water_service=validated.water_service;raw_tanks=validated.get("raw_tanks");cultivation=validated.cultivation;farms=validated.get("farms");quotas=validated.quotas
 	district=validated.get("district")
 	camp=validated.get("camp");research=validated.get("research");survival=validated.get("survival");safety=validated.get("safety");education=validated.get("education");civic=validated.get("civic");hygiene=validated.get("hygiene");sewer=validated.get("sewer");surface_worksites=validated.get("surface_worksites");snack_market=validated.get("snack_market");starter_distribution=validated.get("starter_distribution");leisure=validated.get("leisure");haul=validated.get("haul");lighting=validated.get("lighting");careers=validated.get("careers");money=validated.get("money");player_trade=validated.get("player_trade");commissioned_power=validated.get("commissioned_power");workday=int(validated.get("workday",-1));workday_preused=int(validated.get("workday_preused",0));workday_hunt_used=int(validated.get("workday_hunt_used",0))
+	gathering.set_ranger_safety(safety)
 	wildlife_observations=validated.wildlife_observations
 	# The candidate owner/calendar pair was already validated and bound during restore.
 	# Do not retroactively invalidate valid historical buildings. Rebind only new placement assessment.

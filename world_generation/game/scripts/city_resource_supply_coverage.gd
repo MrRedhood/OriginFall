@@ -86,6 +86,9 @@ func _build(revision:int,city_v2:bool,legacy_sphere:bool)->void:
 			var material:String=products[asset][0]
 			var detail:="Select the actual mature healthy reachable named plant and collect finite aerial clipping stock. Seasonal growth controls recovery; no roots, nectar or food."
 			if asset==Botanical.HAZEL_ASSET:detail="Select the actual mature healthy reachable hazelnut bush and prune its finite hazel-rod stock. Slow seasonal recovery; separate from fruit, no felling, seed stock or guaranteed return."
+			if asset==Botanical.NETTLE_ASSET:detail="Select an actual healthy mature reachable nettle plant. Collect its exact finite raw fibrous aerial stems, distinct from edible leaves. Slow scheduled growth-dependent recovery; prepare/spin/weave separately. No cloth, seed, root or passive credit."
+			if asset==Botanical.PINE_RESIN_ASSET:detail="Select an actual healthy mature reachable pine. Collect finite exact raw resin from the living tree, with separate slow seasonal recovery. No trunk felling or processed adhesive stock."
+			if asset==Botanical.CORK_BARK_ASSET:detail="Select an actual healthy mature reachable cork oak. Collect finite exact raw cork bark, distinct from acorns and trunk stock; very slow growth-dependent recovery. No cork panel or insulation grant."
 			_route(material,"plant",detail,asset,{"lane":"loose"})
 	for asset in data.get("profiles",{}):
 		for lane in data.profiles[asset].lanes:
@@ -121,6 +124,7 @@ func _build(revision:int,city_v2:bool,legacy_sphere:bool)->void:
 				continue
 			_route(resource,"finite_external_trade","Finite external merchant opening lot (%d units shared across trade sites, never passively restocked). Complete and maintain a valid researched trade site; reach %s, research %s and OriginCoin; earn finite credits by real sales. No domestic geology or manufacturing route is implied."%[offer.units,offer.era,str(offer.gate).replace("_"," ")+(" + "+str(offer.additional_gate).replace("_"," ") if offer.has("additional_gate") else "")],"",{"building_ids":[MaterialTrade.ID,MaterialTrade.WAREHOUSE,MaterialTrade.TERMINAL],"finite_initial_units":offer.units,"research_id":offer.gate,"era":offer.era})
 			if offer.has("additional_gate"):_source_index[resource][-1]["additional_research_id"]=offer.additional_gate
+			if offer.get("buy_only",false):_source_index[resource][-1]["purchase_only"]=true
 		_route(Volcanic.RESOURCE,"nearby","Nearby: V2 finite dry volcanic-margin fragments, when an otherwise-empty loose-source cell passes seeded local terrain checks. Not a quarry, ore reserve or guaranteed spawn.",Volcanic.ASSET)
 		_route(Granite.RESOURCE,"nearby","Nearby: V2 finite procedurally placed granite fragments in eligible otherwise-empty dry foothill cells adjoining actual alpine terrain. Collection requires safe local access, remains capped at three units per site per day, and never implies a mapped deposit, quarry or guaranteed spawn.",Granite.ASSET)
 		_route(BallClay.RESOURCE,"nearby","Nearby: V2 finite ball clay at otherwise-empty moist wetland soil margins adjoining verified original alluvial clay stock. Safe dry-footed access, maximum three units/site/day; no excavation, quarry, guaranteed spawn or regeneration.")

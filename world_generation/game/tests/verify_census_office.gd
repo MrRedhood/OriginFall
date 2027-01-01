@@ -30,7 +30,7 @@ func run()->void:
 	# Genuine current compact writer: the two additional admitted V1 paid
 	# aliases use the explicit authenticated alternate catalog below.
 	ProjectSettings.set_setting("application/config/v1_content_tier","v1")
-	if not ck(s.configure(w) and s.ensure_gathering(e) and s.definitions.records.size()==2366 and s.construction._predecessor_definition_ids(OLD_FINGERPRINT).size()==2364 and s.construction.definition(Census.ID).is_empty(),"Current compact V1 exact append and historical common prefix"):quit(1);return
+	if not ck(s.configure(w) and s.ensure_gathering(e) and s.definitions.records.size()==2368 and s.construction._predecessor_definition_ids(OLD_FINGERPRINT).size()==2364 and s.construction.definition(Census.ID).is_empty(),"Current compact V1 exact append and historical common prefix"):quit(1);return
 	var compact_fingerprint:String=s.construction.catalog_fingerprint()
 	var camp:=temperate_camp(w)
 	if not ck(not camp.is_empty() and s.found_camp(camp[0],camp[1]),"Actual original 30 founders"):quit(1);return
@@ -47,7 +47,7 @@ func run()->void:
 	var d:Dictionary=s.construction.definition(Census.ID)
 	var legacy:Dictionary=s.construction.definition(Census.VISUAL)
 	var prior:=s.definitions.duplicate(true);prior.records.resize(2364);prior.compatible_prefix_counts=prior.compatible_prefix_counts.filter(func(n):return int(n)<2364)
-	ck(s.definitions.records.size()==2365+int(preload("res://game/scripts/city_grain_elevator.gd").enabled())+int(preload("res://game/scripts/city_manual_reserve_depot.gd").enabled())+int(preload("res://game/scripts/city_glass_workshop.gd").enabled())+int(preload("res://game/scripts/city_segmented_raw_tank.gd").enabled())+int(preload("res://game/scripts/city_seed_bank.gd").enabled())+int(preload("res://game/scripts/city_wood_tool_workshop.gd").enabled())+int(preload("res://game/scripts/city_wood_tub_workshop.gd").enabled())+int(preload("res://game/scripts/city_cobbler_workshop.gd").enabled()) and s.definitions.records[2364].id==Census.ID and 2364 in s.definitions.compatible_prefix_counts and JSON.stringify(prior).sha256_text()==OLD_FINGERPRINT,"Exact previous prefix; append one paid alias only")
+	ck(s.definitions.records.size()==2365+2+int(preload("res://game/scripts/city_grain_elevator.gd").enabled())+int(preload("res://game/scripts/city_manual_reserve_depot.gd").enabled())+int(preload("res://game/scripts/city_glass_workshop.gd").enabled())+int(preload("res://game/scripts/city_segmented_raw_tank.gd").enabled())+int(preload("res://game/scripts/city_seed_bank.gd").enabled())+int(preload("res://game/scripts/city_wood_tool_workshop.gd").enabled())+int(preload("res://game/scripts/city_wood_tub_workshop.gd").enabled())+int(preload("res://game/scripts/city_cobbler_workshop.gd").enabled()) and s.definitions.records[2364].id==Census.ID and 2364 in s.definitions.compatible_prefix_counts and JSON.stringify(prior).sha256_text()==OLD_FINGERPRINT,"Exact previous prefix; append one paid alias only")
 	ck(legacy.site_width_m==10 and legacy.site_depth_m==8 and Playability.building(legacy,s.catalog,s.construction).status=="reference_only" and not Notice.matches(legacy),"Historical undersized shell remains reference-only")
 	ck(Census.matches(d) and d.width_m==10.3 and d.depth_m==8.8 and d.site_width_m==12 and d.site_depth_m==10 and s.research.gates[Census.ID]==Census.GATE and Playability.building(d,s.catalog,s.construction).effects==["civic_population_information"],"Genuine exact larger paid census plan and old research family")
 	var first:Dictionary=checkpoint(w,s,e,camp)

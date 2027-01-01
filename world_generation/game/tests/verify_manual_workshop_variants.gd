@@ -3,11 +3,19 @@ extends "res://game/tests/verify_tailor_workshop_session.gd"
 ## complete named-worker construction, all exact recipe station jobs and
 ## full producer ledger replay. No fake stock/output or automatic machinery.
 const Variants=preload("res://game/scripts/city_manual_workshop_variants.gd")
+const FoodProcessing=preload("res://game/scripts/city_manual_food_processing_variants.gd")
+const TextileRecovery=preload("res://game/scripts/city_textile_recovery.gd")
+const FeedVariants=preload("res://game/scripts/city_manual_feed_variants.gd")
+const TextileVariants=preload("res://game/scripts/city_manual_textile_variants.gd")
 const FoodVariants=preload("res://game/scripts/city_manual_food_variants.gd")
 const IndustrialVariants=preload("res://game/scripts/city_manual_industrial_variants.gd")
-func variant_ids()->Array:return Variants.ids().filter(func(id):return not IndustrialVariants.ROWS.has(id) and not FoodVariants.ROWS.has(id))
+func variant_ids()->Array:return Variants.ids().filter(func(id):return not IndustrialVariants.ROWS.has(id) and not FoodVariants.ROWS.has(id) and not FoodProcessing.ROWS.has(id) and not TextileRecovery.ROWS.has(id) and not TextileVariants.ROWS.has(id) and not FeedVariants.ROWS.has(id) and not Variants.MasonryMetal.ROWS.has(id) and not Variants.Metallurgy.ALIASES.has(id))
 func legacy_test_id(ids:Array)->String:return "BLD-000141"
 func result_marker()->String:return "MANUAL_WORKSHOP_VARIANTS_QA"
+func build_workers()->int:return 2
+func build_deadline()->int:return 175
+func test_era()->String:return "Industrial"
+func era_day()->int:return 140
 func ensure_method(tech:String)->bool:
  if tech in s.current_techs():return true
  var nodes:Array=s.research.nodes.values().filter(func(n):return tech in n.grants)
@@ -67,7 +75,7 @@ func run()->void:
   homes.append(home)
  if not need(step_with_ecology(20) and s.current_era()=="Bronze Age" and homes.all(func(id):return paid(id)),"Actual earned Bronze milestone and named-worker housing"):quit(1);return
  if not need(s.research.restore({"schema":1,"earned":300,"spent":0,"last_day":day,"purchased":{},"legacy":[]},day,s.camp.rank,s.research.starter),"Explicit inherited research-points fixture only"):quit(1);return
- if not need(step_with_ecology(140) and s.current_era()=="Industrial" and s.living_population()>0,"Actual elapsed Industrial milestone"):quit(1);return
+ if not need(step_with_ecology(era_day()) and s.current_era()==test_era() and s.living_population()>0,"Actual elapsed Industrial milestone"):quit(1);return
  var invalid_point:Array=w.from_global_meters(750105,750100)
  var before:=checkpoint()
  check(not s.command({"api":1,"action":"place","definition_id":"BLD-000141","lat":invalid_point[0],"lon":invalid_point[1],"accept_conditional":true,"techs":["research.family_7_industry"],"era":"Industrial"},day).ok and checkpoint()==before,"Forged client family cannot bypass actual gate")
@@ -86,11 +94,11 @@ func run()->void:
  var physicals:Dictionary={};var i:=0
  for id in ids:
   if not need(seed_bill(id,1,"manual-site-"+id),"Finite exact historical construction materials "+id):quit(1);return
-  var inst:=request(id,750108+(i%4)*24,750100+floori(float(i)/4.)*24,2)
+  var inst:=request(id,750108+(i%4)*24,750100+floori(float(i)/4.)*24,build_workers())
   if not need(not inst.is_empty(),"Actual paid site placement "+id):quit(1);return
   physicals[id]=inst;i+=1
   check(not s.construction.recipe_quote(inst,Variants.recipe_ids(id)[0],s.current_techs(),s.current_era(),1).ready,"Unfinished shell has no operation "+id)
- if not need(step_with_ecology(175) and physicals.values().all(func(id):return s.construction.is_operational(id) and paid(id)),"All actual paid named-worker completed sites"):quit(1);return
+ if not need(step_with_ecology(build_deadline()) and physicals.values().all(func(id):return s.construction.is_operational(id) and paid(id)),"All actual paid named-worker completed sites"):quit(1);return
  for id in ids:
   var inst:String=physicals[id]
   check(s.construction.workstations().any(func(row):return row.id==inst and row.definition_id==Variants.station(id) and row.visual_definition_id==id and row.recipe_ids==Variants.recipe_ids(id)),"Exact physical paid station in actual owner projection "+id)

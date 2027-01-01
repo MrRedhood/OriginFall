@@ -24,6 +24,7 @@ var binding_digest:String=""
 var valid:=false
 var receipts:Dictionary={}
 var last_registration_error:=""
+var _ranger_safety:WeakRef
 func _init(source_ecology,stock_backend)->void:
 	ecology=source_ecology;production=stock_backend
 	if ecology==null or production==null:return
@@ -41,6 +42,16 @@ func _init(source_ecology,stock_backend)->void:
 			if kind=="edible" and int(plants.profiles[asset].edible_capacity)==0:return
 			if kind=="wood" and int(plants.profiles[asset].wood_capacity)==0:return
 	bindings=data.profiles;binding_digest=data.digest;valid=true
+
+func set_ranger_safety(safety)->void:
+	_ranger_safety=weakref(safety) if safety!=null else null
+
+func ranger_protection(source_id:String)->Dictionary:
+	if _ranger_safety==null or not selective_felling_enabled() or not ecology.plant_locations.has(source_id):return {}
+	var safety=_ranger_safety.get_ref()
+	if safety==null:return {}
+	var loc:Dictionary=ecology.plant_locations[source_id]
+	return safety.ranger_protection(float(loc.lat),float(loc.lon),int(ecology.tick)/ecology.DAY_TICKS)
 
 func _boundary()->bool:
 	return valid and not plants.pending and ecology.pending.is_empty() and ecology.fast_day==0 and not production.is_tick_pending()
@@ -91,7 +102,11 @@ func quote(source_id:String,kind:String,actor_lat:float,actor_lon:float,era:Stri
 	if available_units<=0:return {"ready":false,"reason":"Source stock depleted"}
 	var room:int=production.MAX_STOCK-production.available(resource_id)
 	if room<=0 or (kind=="wood" and room<available_units):return {"ready":false,"reason":"Insufficient destination capacity"}
-	return {"ready":true,"reason":"","source_id":source_id,"asset":state.asset,"generation":state.generation,"kind":kind,"resource_id":resource_id,"resource_name":meta.name,"available":mini(room,available_units),"source_stock":available_units,"whole":kind=="wood","distance_m":distance,"location":{"lat":loc.lat,"lon":loc.lon},"evidence":mapping.evidence[kind]}
+	var result:Dictionary={"ready":true,"reason":"","source_id":source_id,"asset":state.asset,"generation":state.generation,"kind":kind,"resource_id":resource_id,"resource_name":meta.name,"available":mini(room,available_units),"source_stock":available_units,"whole":kind=="wood","distance_m":distance,"location":{"lat":loc.lat,"lon":loc.lon},"evidence":mapping.evidence[kind]}
+	if kind=="wood":
+		var protection:=ranger_protection(source_id)
+		if not protection.is_empty():result["ranger_protection"]=protection
+	return result
 
 func register_candidate(item:Dictionary,actor_lat:float,actor_lon:float,permitted:bool=false,verified_loose_mapping:bool=false)->bool:
 	## Explicit selection can materialize a genuine procedural source.
@@ -173,6 +188,7 @@ func gather(command:Dictionary,actor_lat:float,actor_lon:float,era:String,permit
 	if receipts.size()>=MAX_RECEIPTS:return _failure("Gathering receipt limit reached")
 	var q:=quote(command.source_id,command.kind,actor_lat,actor_lon,era,true)
 	if not q.ready:return _failure(q.reason)
+	if command.kind=="wood" and q.has("ranger_protection") and not command.has("retain_mature"):return _failure("Staffed forest ranger protection: choose selective felling and retain two other actual mature timber trees within 96 m.")
 	var retained:Array[Dictionary]=[]
 	if command.has("retain_mature"):
 		retained=woodland_reserve(command.source_id)

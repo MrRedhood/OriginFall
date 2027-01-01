@@ -3,6 +3,7 @@ extends RefCounted
 ## Reading a genuine paid operational board is a read-only interaction. It
 ## exposes current settlement-wide policy/jobs/events and nearby cargo only.
 const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
+const ForestSurvey=preload("res://game/scripts/city_forest_survey_report.gd")
 const PublicServices=preload("res://game/scripts/city_public_service_report.gd")
 const Staffing=preload("res://game/scripts/city_staffing_report.gd")
 const ID:="PBL-000161"
@@ -34,6 +35,7 @@ const MAX_NOTICES:=6
 const MAX_CARGO:=6
 
 static func matches(d:Dictionary)->bool:
+	if ForestSurvey.matches(d):return true
 	if Census.has(str(d.get("id",""))):return Census.matches(d)
 	if health_has(str(d.get("id",""))):return Exteriors.matches(d) and d.get("role")=="exterior"
 	var service:=PublicServices.spec(str(d.get("id","")))
@@ -55,6 +57,11 @@ static func read(session,instance_id:String,actor_lat:float,actor_lon:float,day:
 	var gate:String=GATE if str(board.definition_id)==ID else str(session.research.gates.get(str(board.definition_id),"")) if session.research!=null else ""
 	if gate.is_empty() or not owner.is_operational(instance_id) or "research."+gate not in session.current_techs():return {"ok":false,"reason":"Complete and maintain the researched civic information site first."}
 	if not is_finite(actor_lat) or not is_finite(actor_lon) or session.world.distance_m(actor_lat,actor_lon,float(board.lat),float(board.lon))>READ_RADIUS:return {"ok":false,"reason":"Move the map within 120 m of this civic information site."}
+	if str(board.definition_id)==ForestSurvey.ID:
+		if "research."+gate not in board.get("accepted_techs",[]):return {"ok":false,"reason":"Complete the originally researched forest survey hut."}
+		var survey:=ForestSurvey.read(session,board,day)
+		if survey.is_empty():return {"ok":false,"reason":"Local living ecology survey unavailable."}
+		return {"ok":true,"instance_id":instance_id,"day":day,"forest_survey":survey}
 	if health_has(str(board.definition_id)):
 		if gate!=health_gate(str(board.definition_id)) or "research."+gate not in board.get("accepted_techs",[]) or session.survival==null:return {"ok":false,"reason":"Complete a newly entitled medical information site."}
 		var mode:String=HEALTH_REPORTS[str(board.definition_id)]
@@ -108,6 +115,7 @@ static func text(view:Dictionary)->String:
 		for key in report:
 			if key not in ["mode","day"]:lines.append("%s: %s"%[str(key).replace("_"," ").capitalize(),str(report[key])])
 		return "\n".join(lines)
+	if view.has("forest_survey"):return ForestSurvey.text(view.forest_survey)
 	if view.has("public_service"):return "\n".join(PublicServices.text(view.public_service))
 	if view.has("census"):
 		var c:Dictionary=view.census

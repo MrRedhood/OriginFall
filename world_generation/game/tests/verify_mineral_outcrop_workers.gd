@@ -9,7 +9,7 @@ const MineralBinding=preload("res://game/scripts/gather_binding_catalog.gd")
 const MineralUI=preload("res://game/scripts/cultivation_panel.gd")
 const MineralCamp=preload("res://game/scripts/settler_camp.gd")
 const MineralLoose=preload("res://game/scripts/loose_sources.gd")
-const MineralSites={"gypsum_rock":[43808683,87559677],"native_copper":[43811965,87567608],"cassiterite":[43811967,87579010]}
+const MineralSites={"gypsum_rock":[43808683,87559677],"native_copper":[43811965,87567608],"cassiterite":[43811967,87579010],"kaolin_clay":[43811498,87564487]}
 func _camp_near(site:Dictionary,first_day:int)->Array:
  for distance in [48.0,64.0,80.0,96.0,128.0]:
   for i in 16:
@@ -52,7 +52,7 @@ func test_site(resource:String)->int:
  check(Mineral.candidate(w,ix[0],ix[1],p[0],p[1],fake,MineralLoose.has_nearby_limestone,MineralLoose.has_nearby_granite).is_empty(),"No submerged mineral "+resource)
  var legacy:=World.new();legacy.configure_virtual(w.world_seed,Coords.LEGACY_SIDE_M)
  check(Mineral.candidate(legacy,ix[0],ix[1],p[0],p[1],base,MineralLoose.has_nearby_limestone,MineralLoose.has_nearby_granite).is_empty(),"No new source in legacy world "+resource)
- var first_day:int=0 if resource=="gypsum_rock" else MineralCamp.DAYS[Mineral.METAL_MIN_RANK[resource]]
+ var first_day:int=0 if not Mineral.METAL_MIN_RANK.has(resource) else MineralCamp.DAYS[Mineral.METAL_MIN_RANK[resource]]
  var camp:=_camp_near(site,first_day)
  if not need(not camp.is_empty(),"Actual reachable dry camp "+resource):return 0
  if not need(s.configure(w) and e.initialize(w,Plants.new(w.world_seed)) and s.ensure_gathering(e) and s.found_camp(camp[0],camp[1]) and s.survival.living_count()==30,"Actual independent settlement and thirty named citizens "+resource):return 0
@@ -67,7 +67,7 @@ func test_site(resource:String)->int:
  check(s.loose.exact_area_source(resource,center[0],center[1])==site,"Exact selected planar source cell "+resource)
  var far:Array=w.geodesic(camp[0],camp[1],500,0)
  check(not s.queue_area(resource,far[0],far[1],1,1,day).ok,"Far named collection rejected "+resource)
- if resource!="gypsum_rock":
+ if Mineral.METAL_MIN_RANK.has(resource):
   check(not s.queue_area(resource,center[0],center[1],1,1,0).ok and not s.gather_loose(site.id,site.lat,site.lon,0).ok,"Exact earlier resource-era gate "+resource)
   if not need(_build_milestone(camp,site,3 if resource=="native_copper" else 5),"Real paid structures and calendar unlock mineral era "+resource):return 0
   check(s.current_era()==str(s.catalog.resource(resource).era),"Actual resource era reached "+resource)
@@ -81,13 +81,13 @@ func test_site(resource:String)->int:
  panel.area_control=func(action:String,task:String):
   return s.queue_area(task,center[0],center[1],1,1,day) if action=="send" else {"ok":true,"reason":"Choose exact terrain"}
  var selection:int=MineralUI.AREA_ACTIONS.find(resource)
- check(selection>=8 and panel.area_task.item_count==11,"Actual named resource UI "+resource)
+ check(selection>=8 and panel.area_task.item_count==12,"Actual named resource UI "+resource)
  panel.area_task.select(selection);panel.area_selection(1,1);panel.area_send.pressed.emit()
  check(s.pending_area_count()==1 and s.production.available(resource)==0,"No instant stock from named UI order "+resource)
  panel.free()
  if not need(step_with_ecology(start+1),"Actual named workday "+resource):return 0
  var first:=checkpoint()
- if resource!="gypsum_rock":
+ if Mineral.METAL_MIN_RANK.has(resource):
   var early:Dictionary=first.loose.receipts.duplicate(true)
   early["manual:1"].production_hour=0
   check(not Mineral.validate_era_history(early,s.construction,s.production,s.camp,MineralCamp.DAYS,MineralCamp.TARGETS),"No claimed early stock before paid historical milestones "+resource)

@@ -4,6 +4,7 @@ extends RefCounted
 ## remain in the workshop. No automatic technology grants from age alone.
 const Playability=preload("res://game/scripts/city_playability.gd")
 const SeedEfficiency=preload("res://game/scripts/city_seed_efficiency.gd")
+const SolarLight=preload("res://game/scripts/city_solar_streetlight_catalog.gd")
 const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const NoticeBoard=preload("res://game/scripts/city_public_notice_board.gd")
 const ResearchSupport=preload("res://game/scripts/city_research_support_catalog.gd")
@@ -197,9 +198,9 @@ func bind(owner,catalog,base:Array)->void:
 		if id.begins_with("construction_"):_tag(method,"People")
 	if not owner.definition("LGT-000006").is_empty():
 		var lighting:=_node("outdoor_lighting","Outdoor Fire Lighting",ages.find("Neolithic"),3)
-		lighting.methods=["Build actual funded outdoor fire fixtures. Each lit night consumes owned fuel."];_tag(lighting,"Lighting")
+		lighting.methods=["Build actual funded outdoor fire fixtures. Each lit night consumes owned fuel.","Install the historical stationary stone lamp with separately paid stone/wick. Each funded night requires an owned deer fat game-stock unit."];_tag(lighting,"Lighting")
 		var oil:=_node("outdoor_oil_lighting","Outdoor Oil Lighting",ages.find("Bronze Age"),5,"outdoor_lighting")
-		oil.methods=["Fund actual oil lanterns with owned sesame oil. No electricity or automatic fuel."];_tag(oil,"Lighting")
+		oil.methods=["Fund actual oil lanterns with owned sesame oil. No electricity or automatic fuel.","Install the separately paid original clay wick lamp and stationary ceramic urn after completing their own historical sites."];_tag(oil,"Lighting")
 	if not owner.definition("BLD-001341").is_empty():
 		_node("family_1_industry","Neolithic Industry",ages.find("Neolithic"),5)
 		var portable:=_node("portable_shelters","Portable Fabric Shelters",ages.find("Neolithic"),5,"family_1_industry")
@@ -212,6 +213,9 @@ func bind(owner,catalog,base:Array)->void:
 		var gate:String=SPECIAL.get(d.id,"")
 		if PracticalSchool.alias_matches(d,owner):gate=PracticalSchool.gate(str(d.id))
 		if ResearchSupport.matches(d,owner):gate=ResearchSupport.gate(str(d.id))
+		if SolarLight.matches(d,owner):
+			gate=SolarLight.GATE
+			_node(gate,"Modern Industry",ages.find("Modern"),19)
 		if NoticeBoard.health_has(str(d.id)) and NoticeBoard.matches(d):gate=NoticeBoard.health_gate(str(d.id))
 		if Census.has(str(d.id)):
 			gate=Census.GATE
@@ -311,6 +315,7 @@ func bind(owner,catalog,base:Array)->void:
 		var q:Dictionary=catalog.recipe(id)
 		if not q.is_empty():required_techs[q.tech]=true
 	Playability.classify_research(nodes,building_status,supported_recipes,required_techs)
+	if building_status.get("PBL-000147",{}).get("status")==Playability.PLAYABLE and nodes.has("family_8_energy"):nodes["family_8_energy"].methods.append("Operate paid local district heat and dry-air evaporative cooling after construction; protects drinking water first.")
 	_reindex()
 	if owner.has_method("set_research_gates"):owner.set_research_gates(gates)
 

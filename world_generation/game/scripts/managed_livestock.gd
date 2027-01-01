@@ -15,6 +15,9 @@ const COLLECTION_UNLIMITED:=1000000000
 const WATER_IDS:=["river_freshwater","lake_freshwater","stream_freshwater","rainwater","spring_water","well_water","potable_water","desalinated_water"]
 const PLANT_FEED:=["duckweed_biomass","azolla_fern_feed_meal","barley","oats","maize","bread_wheat","millet","carrot"]
 const DEDICATED_FODDER:=["duckweed_biomass","azolla_fern_feed_meal"]
+# Species-specific prepared feed is optional and additive to historical
+# forage and staple policy. Only owned, era-eligible stock is spent.
+const SPECIES_FEED:={"cattle":"prepared_cattle_fodder","sheep":"prepared_sheep_fodder","goat":"prepared_goat_fodder","pig":"prepared_pig_fodder","chicken":"prepared_chicken_fodder","duck":"prepared_duck_fodder","horse":"prepared_horse_fodder","water_buffalo":"prepared_water_buffalo_fodder"}
 const MEAT_FEED:=["rabbit_meat","deer_meat","chicken_meat","duck_meat","catfish","freshwater_salmon"]
 const EGGS:={"chicken":"chicken_egg","duck":"duck_egg","turkey":"domestic_turkey_eggs","goose":"domestic_goose_eggs","quail":"domestic_quail_eggs","guinea_fowl":"guinea_fowl_eggs","pigeon":"domestic_pigeon_eggs","muscovy_duck":"muscovy_duck_eggs","ostrich":"ostrich_egg","emu":"emu_egg"}
 const MILK:={"cattle":"cow_milk","sheep":"sheep_milk","goat":"goat_milk","water_buffalo":"water_buffalo_milk","donkey":"domestic_donkey_milk"}
@@ -46,10 +49,16 @@ static func _species_outputs(species:String)->Array[String]:
 
 static func _plot_outputs(definition_id:String)->Array[String]:
 	var out:Array[String]=[]
-	for species in Plots.ALLOWED_SPECIES.get(definition_id,[]):
+	for species in Plots.livestock_species(definition_id):
 		for resource in _species_outputs(species):
 			if resource not in out:out.append(resource)
 	return out
+
+static func _plot_species_feeds(id:String)->Array:
+	var result:Array=[]
+	for kind in Plots.livestock_species(id):
+		if SPECIES_FEED.has(kind):result.append(SPECIES_FEED[kind])
+	return result
 
 static func _whole(value:Variant,low:int,high:int)->bool:
 	return (value is int or value is float) and is_finite(float(value)) and floorf(float(value))==float(value) and value>=low and value<=high
@@ -61,7 +70,7 @@ static func _capacity(p:Dictionary)->int:return int(p.w)*int(p.d)/20
 static func _forage_capacity(p:Dictionary)->int:return int(p.w)*int(p.d)/2
 
 static func _valid_record(record:Dictionary)->bool:
-	return record.get("id") is String and not str(record.id).is_empty() and str(record.id).length()<=90 and ":" not in str(record.id) and record.get("definition_id") in Plots.LIVESTOCK_IDS and Plots.valid_size(record.get("plot_width"),record.get("plot_depth"),record.definition_id)
+	return record.get("id") is String and not str(record.id).is_empty() and str(record.id).length()<=90 and ":" not in str(record.id) and Plots.is_livestock_site(str(record.get("definition_id",""))) and Plots.valid_livestock_size(record.get("plot_width"),record.get("plot_depth"),record.definition_id)
 
 func pen_for(receipt:String)->String:return str(assignments.get(receipt,""))
 func count(pen:String)->int:return members.get(pen,{}).size()
@@ -74,6 +83,7 @@ func breeding_target(pen:String)->int:
 	return int(pens[pen].get("breed_target",capacity(pen))) if pens.has(pen) else 0
 
 func set_breeding_target(record:Dictionary,target:Variant)->bool:
+	record=Plots.pen_record(record)
 	if not _valid_record(record) or record.get("status")!="complete" or not _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000):return false
 	var pen:String=record.id
 	if not pens.has(pen):return false
@@ -89,6 +99,7 @@ func supply_priority(pen:String)->int:
 	return int(pens[pen].get("supply_priority",1)) if pens.has(pen) else 1
 
 func set_supply_priority(record:Dictionary,value:Variant)->bool:
+	record=Plots.pen_record(record)
 	if not _valid_record(record) or record.get("status")!="complete" or not _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000) or not _whole(value,0,2):return false
 	var pen:String=record.id
 	if not pens.has(pen):return false
@@ -105,6 +116,7 @@ func welfare_triage(pen:String)->bool:
 	return bool(pens[pen].get("welfare_triage",false)) if pens.has(pen) else false
 
 func set_welfare_triage(record:Dictionary,value:Variant)->bool:
+	record=Plots.pen_record(record)
 	if not _valid_record(record) or record.get("status")!="complete" or not _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000) or not value is bool:return false
 	var pen:String=record.id
 	if not pens.has(pen):return false
@@ -126,6 +138,7 @@ func protect_staples(pen:String)->bool:
 	return bool(pens[pen].get("protect_staples",false)) if pens.has(pen) else false
 
 func set_protect_staples(record:Dictionary,value:Variant)->bool:
+	record=Plots.pen_record(record)
 	if not _valid_record(record) or record.get("status")!="complete" or not _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000) or not value is bool:return false
 	var pen:String=record.id
 	if not pens.has(pen):return false
@@ -141,6 +154,7 @@ func care_target(pen:String)->String:
 	return str(pens[pen].get("care_target","")) if pens.has(pen) else ""
 
 func set_care_target(record:Dictionary,animal:Dictionary,enabled:Variant)->bool:
+	record=Plots.pen_record(record)
 	if not _valid_record(record) or record.get("status")!="complete" or not _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000) or not enabled is bool:return false
 	var id:String=record.id
 	if not pens.has(id) or not animal.get("alive",false) or not animal.get("id") is String or pen_for(str(animal.get("owner","")))!=id or not members.get(id,{}).has(animal.id):return false
@@ -163,6 +177,7 @@ func keeper_requested_elsewhere(pen:String,worker:String)->bool:
 	return false
 
 func set_preferred_keeper(record:Dictionary,value:Variant)->bool:
+	record=Plots.pen_record(record)
 	if not _valid_record(record) or record.get("status")!="complete" or not _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000) or not value is String or value.length()>120:return false
 	var pen:String=record.id
 	if not pens.has(pen):return false
@@ -180,6 +195,7 @@ func collection_limit(pen:String,resource:String)->int:
 	return int(pens[pen].get("collection_limits",{}).get(resource,COLLECTION_UNLIMITED)) if pens.has(pen) else COLLECTION_UNLIMITED
 
 func set_collection_limit(record:Dictionary,resource:Variant,value:Variant)->bool:
+	record=Plots.pen_record(record)
 	if not _valid_record(record) or record.get("status")!="complete" or not _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000) or not resource is String or resource not in _plot_outputs(record.definition_id) or not _whole(value,0,COLLECTION_UNLIMITED):return false
 	var id:String=record.id
 	if not pens.has(id):return false
@@ -193,6 +209,7 @@ func set_collection_limit(record:Dictionary,resource:Variant,value:Variant)->boo
 	return true
 
 func can_assign(record:Dictionary,species:String,receipt:String,quantity:int=1)->bool:
+	record=Plots.pen_record(record)
 	if not _valid_record(record) or record.get("status")!="complete" or not _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000) or history.size()>=MAX_HISTORY or receipt.is_empty() or assignments.has(receipt) or quantity<1 or not Plots.supports_species(record.definition_id,species):return false
 	var id:String=record.id
 	if pens.has(id):
@@ -202,6 +219,7 @@ func can_assign(record:Dictionary,species:String,receipt:String,quantity:int=1)-
 	return count(id)+quantity<=int(record.plot_width)*int(record.plot_depth)/20
 
 func assign(record:Dictionary,species:String,receipt:String,quantity:int=1)->bool:
+	record=Plots.pen_record(record)
 	if not can_assign(record,species,receipt,quantity):return false
 	var id:String=record.id
 	if not pens.has(id):
@@ -316,6 +334,8 @@ func _ration_row(a:Dictionary,profile:Dictionary,forage:int,served:bool,stock,in
 	var food:=grazed;var water:=0
 	if served:
 		var feed_ids:Array=MEAT_FEED if profile.diet in ["predator","scavenger"] else plant_feed
+		if profile.diet not in ["predator","scavenger"] and SPECIES_FEED.has(str(a.species_key)):
+			feed_ids=[SPECIES_FEED[str(a.species_key)]]+feed_ids
 		food+=_allocate(stock,feed_ids,food_need-food,inputs,earlier,era)
 		water=_allocate(stock,WATER_IDS,water_need,inputs,earlier,era)
 	return {"food_need":food_need,"water_need":water_need,"food_assigned":food,"water_assigned":water,"food_left":food,"water_left":water,"grazed":grazed}
@@ -325,6 +345,7 @@ func _ration_row(a:Dictionary,profile:Dictionary,forage:int,served:bool,stock,in
 # preparation with today's free stock/forage, without forecast growth or
 # competing future human/pen/worker claims. It is never a reservation.
 func supply_check(record:Dictionary,life,owner,stock,era:String,day:int,candidates:Array)->Dictionary:
+	record=Plots.pen_record(record)
 	if not _valid_record(record) or not pens.has(str(record.id)) or not owner.structurally_ready(record.id) or day!=last_day or int(life.tick)!=day*life.DAY_TICKS or owner.current_day()!=day or owner.pending_work() or stock.clock!=day*24 or stock.is_tick_pending() or not life.pending.is_empty() or life.fast_day!=0 or not life.plant_weather_ids.is_empty() or (life.plants!=null and life.plants.pending) or life.test_mode:return {"ok":false,"reason":"Wait for a completed managed-pen day."}
 	var id:String=record.id
 	var p:Dictionary=pens[id]
@@ -515,7 +536,7 @@ func prepare(day:int,life,owner,stock,workers:Array,era:String)->bool:
 		var ids:=_ration_order(id,life)
 		var previous:Dictionary=p.rations
 		p.rations={};p.keepers=[];p.outputs={}
-		p.ready=not record.is_empty() and owner.structurally_ready(id)
+		p.ready=_valid_record(Plots.pen_record(record)) and owner.structurally_ready(id)
 		new_pens[id]=p
 		if not p.ready or ids.is_empty():continue
 		if history.size()+new_rows.size()>=MAX_HISTORY:
@@ -584,6 +605,7 @@ func prepare(day:int,life,owner,stock,workers:Array,era:String)->bool:
 	return true
 
 func view(record:Dictionary,life)->Dictionary:
+	record=Plots.pen_record(record)
 	if not _valid_record(record):return {}
 	var id:String=record.id
 	var p:Dictionary=pens.get(id,{})
@@ -648,7 +670,7 @@ func restore(raw:Variant,receipts:Dictionary,actors:Dictionary,cold,day:int)->bo
 	var seen_preferences:Dictionary={}
 	for id in raw.pens:
 		var p:Variant=raw.pens[id]
-		if not id is String or id.is_empty() or id.length()>90 or ":" in id or not p is Dictionary or p.size()!=8+int(p.has("breed_target"))+int(p.has("supply_priority"))+int(p.has("welfare_triage"))+int(p.has("protect_staples"))+int(p.has("preferred_keeper"))+int(p.has("care_target"))+int(p.has("collection_limits")) or p.get("definition_id") not in Plots.LIVESTOCK_IDS or not Plots.valid_size(p.get("w"),p.get("d"),p.definition_id) or not _whole(p.get("forage"),0,_forage_capacity(p)) or not p.get("ready") is bool or not p.get("keepers") is Array or p.keepers.size()>MAX_KEEPERS or not p.get("rations") is Dictionary or p.rations.size()>_capacity(p) or not _units(p.get("outputs"),_plot_outputs(p.definition_id),_capacity(p)):return false
+		if not id is String or id.is_empty() or id.length()>90 or ":" in id or not p is Dictionary or p.size()!=8+int(p.has("breed_target"))+int(p.has("supply_priority"))+int(p.has("welfare_triage"))+int(p.has("protect_staples"))+int(p.has("preferred_keeper"))+int(p.has("care_target"))+int(p.has("collection_limits")) or not Plots.is_livestock_site(str(p.get("definition_id",""))) or not Plots.valid_livestock_size(p.get("w"),p.get("d"),p.definition_id) or not _whole(p.get("forage"),0,_forage_capacity(p)) or not p.get("ready") is bool or not p.get("keepers") is Array or p.keepers.size()>MAX_KEEPERS or not p.get("rations") is Dictionary or p.rations.size()>_capacity(p) or not _units(p.get("outputs"),_plot_outputs(p.definition_id),_capacity(p)):return false
 		# Explicit default is noncanonical; absent means the exact old default.
 		if p.has("breed_target") and not _whole(p.breed_target,0,_capacity(p)-1):return false
 		if p.has("supply_priority") and (not _whole(p.supply_priority,0,2) or int(p.supply_priority)==1):return false
@@ -694,7 +716,7 @@ func restore(raw:Variant,receipts:Dictionary,actors:Dictionary,cold,day:int)->bo
 		var r:Variant=raw.history[key]
 		if not key is String or not r is Dictionary or r.size()!=7 or not r.get("pen") is String or not raw.pens.has(r.pen) or not _whole(r.get("day"),0,int(raw.day)) or key!=_key(r.pen,int(r.day)):return false
 		var p:Dictionary=raw.pens[r.pen];var cap:=_forage_capacity(p)
-		if not _units(r.get("inputs"),PLANT_FEED+MEAT_FEED+WATER_IDS,12*_capacity(p)) or not _units(r.get("outputs"),_plot_outputs(p.definition_id),_capacity(p)) or not _whole(r.get("forage_before"),0,cap) or not _whole(r.get("forage_growth"),0,cap-int(r.forage_before)) or not _whole(r.get("forage_used"),0,int(r.forage_before)+int(r.forage_growth)):return false
+		if not _units(r.get("inputs"),PLANT_FEED+MEAT_FEED+WATER_IDS+_plot_species_feeds(str(p.definition_id)),12*_capacity(p)) or not _units(r.get("outputs"),_plot_outputs(p.definition_id),_capacity(p)) or not _whole(r.get("forage_before"),0,cap) or not _whole(r.get("forage_growth"),0,cap-int(r.forage_before)) or not _whole(r.get("forage_used"),0,int(r.forage_before)+int(r.forage_growth)):return false
 		if not verified_rows.has(r.pen):verified_rows[r.pen]=[]
 		verified_rows[r.pen].append(r)
 	for id in raw.pens:
@@ -740,6 +762,7 @@ func validate_owners(owner,life,stock:Dictionary,day:int,people=null)->bool:
 	if last_day>day or (last_day>=0 and day-last_day>1):return false
 	var records:Dictionary={}
 	var species_outputs:Dictionary={}
+	var species_feed:Dictionary={}
 	var citizen_ids:Dictionary={}
 	if people!=null:
 		# Include dead/former workers; a saved prior day's shift need not
@@ -750,10 +773,15 @@ func validate_owners(owner,life,stock:Dictionary,day:int,people=null)->bool:
 		if source.is_empty():return false
 		var pen:String=assignments[receipt]
 		if not species_outputs.has(pen):species_outputs[pen]={}
-		for resource in _species_outputs(life.profiles[source.model].species_key):species_outputs[pen][resource]=true
+		var species:String=life.profiles[source.model].species_key
+		for resource in _species_outputs(species):species_outputs[pen][resource]=true
+		if SPECIES_FEED.has(species):
+			if not species_feed.has(pen):species_feed[pen]={}
+			species_feed[pen][SPECIES_FEED[species]]=true
 	for id in pens:
 		var p:Dictionary=pens[id]
-		var record:Dictionary=owner.get_instance(id)
+		var record:Dictionary=Plots.pen_record(owner.get_instance(id))
+		if Plots.PenAliases.has(str(p.definition_id)) and not Plots.PenAliases.supported(owner.definition(str(p.definition_id)),owner):return false
 		if not _valid_record(record) or record.definition_id!=p.definition_id or int(record.plot_width)!=int(p.w) or int(record.plot_depth)!=int(p.d):return false
 		records[id]=record
 		if p.has("preferred_keeper"):
@@ -772,7 +800,9 @@ func validate_owners(owner,life,stock:Dictionary,day:int,people=null)->bool:
 		var witness:Dictionary={"w":p.w,"d":p.d,"forage":row.forage_before}
 		if int(row.forage_growth)!=_growth(witness,records[row.pen],life,int(row.day)):return false
 		var input_total:=0;var output_total:=0
-		for n in row.inputs.values():input_total+=int(n)
+		for resource in row.inputs:
+			if resource in SPECIES_FEED.values() and not species_feed.get(row.pen,{}).has(resource):return false
+			input_total+=int(row.inputs[resource])
 		for n in row.outputs.values():output_total+=int(n)
 		if input_total>_capacity(p)*12 or output_total>_capacity(p)*3:return false
 		if not row.inputs.is_empty():
@@ -795,3 +825,13 @@ func supply_ids()->Array[String]:
 	for key in history:
 		if not history[key].inputs.is_empty():out.append(_supply(key))
 	return out
+
+
+func validate_alias_research(owner,purchased:Dictionary)->bool:
+	for id in pens:
+		var type:=str(pens[id].definition_id)
+		if not Plots.PenAliases.has(type):continue
+		var record:Dictionary=Plots.pen_record(owner.get_instance(id))
+		var gate:=Plots.PenAliases.gate(type)
+		if record.is_empty() or not Plots.PenAliases.supported(owner.definition(type),owner) or owner.research_family(type)!=gate or not purchased.has(gate) or int(purchased[gate])>int(record.created_day):return false
+	return true

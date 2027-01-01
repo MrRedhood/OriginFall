@@ -90,6 +90,9 @@ func _sites(techs:Array,era:String)->Array:
 		var a_targeted:bool=a.definition_id in Targeted.IDS
 		var b_targeted:bool=b.definition_id in Targeted.IDS
 		if a_targeted!=b_targeted:return a_targeted
+		var a_urgent:bool=a.definition_id in Targeted.EMERGENCY_IDS
+		var b_urgent:bool=b.definition_id in Targeted.EMERGENCY_IDS
+		if a_urgent!=b_urgent:return a_urgent
 		return str(a.tier)>str(b.tier) if a.tier!=b.tier else str(a.station)<str(b.station))
 	return sites
 func _record(visits:Array)->Dictionary:

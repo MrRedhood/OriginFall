@@ -2,6 +2,7 @@ extends RefCounted
 ## Exact local pedestrian path and Neolithic dirt road construction definitions.
 ## Terrain-following runtime mesh is a projection, never an additional primary art asset.
 ## This appended blueprint uses the ordinary construction/production receipts.
+const Paved=preload("res://game/scripts/city_paved_road_variants.gd")
 const ID:="BLD-920001"
 const ROAD_ID:="BLD-000038"
 const ROAD_WIDTH_M:=3.0
@@ -34,13 +35,15 @@ static func road_definition()->Dictionary:
 	# values; soil in situ is compacted, not magically credited to inventory.
 	return {"id":ROAD_ID,"name":"Dirt Road Segment","era":"Neolithic","width_m":ROAD_WIDTH_M,"depth_m":ROAD_LENGTH_M,"site_width_m":ROAD_WIDTH_M,"site_depth_m":ROAD_LENGTH_M,"max_slope_deg":ROAD_MAX_SLOPE,"capacity":0,"role":"road","techs":["stone_tools","stone.aggregate","wood.basic"],"stages":[{"name":"Prepare and drain roadbed","labor_hours":48,"materials":{"river_pebble":80,"river_gravel":40}},{"name":"Compact earthen surface","labor_hours":48,"materials":{"river_gravel":160}}],"maintenance":{"river_gravel":16},"wear_per_day":18,"workstation_tags":[],"site_rule":"drained","notes":"Canonical BLD-000038 100 × 3 m packed-earth dirt road. Geometry and maintained adjacency only; no vehicle movement, speed, traffic, haulage or logistics systems.","asset_path":"","pack_file":"","mesh_roles":{},"state_mesh_proxy":true,"procedural_path":true,"source":"neolithic_road_catalog_v1","art_reference_id":ROAD_ID}
 
-static func is_route(id:String)->bool:return id==ID or id==ROAD_ID
+static func is_route(id:String)->bool:return id==ID or id==ROAD_ID or Paved.has(id)
+static func is_road(id:String)->bool:return id==ROAD_ID or Paved.has(id)
+static func speed_for(id:String)->float:return Paved.speed(id) if Paved.has(id) else 1.5 if id==ROAD_ID else 1.25
 static func definition_for(id:String)->Dictionary:
-	return definition() if id==ID else road_definition() if id==ROAD_ID else {}
+	return definition() if id==ID else road_definition() if id==ROAD_ID else Paved.definition(id)
 static func dimensions(id:String)->Vector2:
-	return Vector2(ROAD_WIDTH_M,ROAD_LENGTH_M) if id==ROAD_ID else Vector2(WIDTH_M,LENGTH_M)
-static func grid_long(id:String)->int:return ROAD_GRID_LONG if id==ROAD_ID else GRID_LONG
-static func max_slope(id:String)->float:return ROAD_MAX_SLOPE if id==ROAD_ID else MAX_SLOPE
+	return Paved.dimensions(id) if Paved.has(id) else Vector2(ROAD_WIDTH_M,ROAD_LENGTH_M) if id==ROAD_ID else Vector2(WIDTH_M,LENGTH_M)
+static func grid_long(id:String)->int:return maxi(2,ceili(Paved.dimensions(id).y/2.0)) if Paved.has(id) else ROAD_GRID_LONG if id==ROAD_ID else GRID_LONG
+static func max_slope(id:String)->float:return Paved.slope(id) if Paved.has(id) else ROAD_MAX_SLOPE if id==ROAD_ID else MAX_SLOPE
 static func point_count(id:String)->int:return (grid_long(id)+1)*(GRID_WIDE+1)
 
 static func expand_road(base:Dictionary)->Dictionary:
@@ -139,6 +142,7 @@ static func surface_sample(world,lat:float,lon:float,orientation:int,day:int,bas
 	var gravel:=Color("#9b9178").lerp(Color("#b1a58c"),float((j*7+i*3)%5)/5.0)
 	if id==ROAD_ID:
 		gravel=Color("#86714f").lerp(Color("#a18b65"),float((j*7+i*3)%5)/5.0)
+	if Paved.has(id):gravel=Paved.paving_color(id,j,i)
 	var color:=gravel.lerp(terrain,0.32 if i==0 or i==GRID_WIDE else 0.12)
 	return [float(q.height)-base_height,clampf(color.r,0,1),clampf(color.g,0,1),clampf(color.b,0,1)]
 

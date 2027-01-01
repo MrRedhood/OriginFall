@@ -7,6 +7,9 @@ const Memorial=preload("res://game/scripts/city_memorial_ground.gd")
 const PreventiveCare=preload("res://game/scripts/city_preventive_care.gd")
 const TargetedCare=preload("res://game/scripts/city_targeted_care.gd")
 const FieldAliases=preload("res://game/scripts/city_crop_field_aliases.gd")
+const DistrictThermal=preload("res://game/scripts/city_thermal_service.gd")
+const WeatherRefuge=preload("res://game/scripts/city_weather_refuge.gd")
+const Ranger=preload("res://game/scripts/city_forest_ranger.gd")
 const PLAYABLE:="playable"
 const ResearchSupport=preload("res://game/scripts/city_research_support_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
@@ -43,8 +46,12 @@ const Water=preload("res://game/scripts/local_water_service.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
 const Safety=preload("res://game/scripts/city_safety_buildings.gd")
 const Training=preload("res://game/scripts/city_training_buildings.gd")
+const Hunt=preload("res://game/scripts/citizen_hunting.gd")
+const OilExtras=preload("res://game/scripts/city_oil_fixture_extras.gd")
+const SolarLight=preload("res://game/scripts/city_solar_streetlight_catalog.gd")
 const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const Hygiene=preload("res://game/scripts/city_hygiene_catalog.gd")
+const Forage=preload("res://game/scripts/city_forage_worksite_aliases.gd")
 const Surface=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const Market=preload("res://game/scripts/city_snack_market_catalog.gd")
@@ -94,17 +101,35 @@ static func livestock_product_route(resource_id:String)->Dictionary:
 	if resource_id=="sheep_wool" and "sheep" not in species:species.append("sheep")
 	species.sort()
 	var plots:Array[String]=[]
-	for id in Plots.LIVESTOCK_IDS:
+	for id in Plots.livestock_ids():
 		if species.any(func(key):return Plots.supports_species(id,key)):plots.append(id)
 	plots.sort()
 	return {"species":species,"plots":plots}
 
 static func livestock_plot_products(plot_id:String,catalog)->Array[String]:
 	var products:Array[String]=[]
-	if plot_id not in Plots.LIVESTOCK_IDS or catalog==null or not catalog.valid:return products
+	if not Plots.is_livestock_site(plot_id) or catalog==null or not catalog.valid:return products
 	for id in Managed.output_resources():
 		if catalog.has_resource(id) and plot_id in livestock_product_route(id).plots:products.append(id)
 	return products
+
+## This fixture's four distinct commissioning parts must all have
+## researched finite merchant routes. Metadata-only battery/LED resources
+## never surface as a working light before their actual import owners land.
+static func solar_hardware_routes()->bool:
+	for part in SolarLight.BILL:
+		if not MaterialTrade.external_import(part):return false
+		var offer:Dictionary=MaterialTrade.import_detail(part)
+		if int(offer.get("units",0))<int(SolarLight.BILL[part]) or offer.get("era")!="Modern" or offer.get("gate")!="currency_digital" or offer.get("additional_gate")!="family_8_industry":return false
+	return true
+
+## Exact current executable station routes, not mere recipe metadata.
+static func oil_fixture_routes(catalog,owner)->bool:
+	if catalog==null or not catalog.valid or owner==null or not owner.has_method("definition"):return false
+	for row in [["press_sesame_seed","BLD-000076","sesame_seed","sesame_oil",10,3],["clay_pot","BLD-000040","alluvial_clay","clay_pot",8,6]]:
+		var recipe:Dictionary=catalog.recipe(row[0]);var station:Dictionary=owner.definition(row[1])
+		if recipe.get("workstation")!=row[1] or station.is_empty() or int(recipe.get("inputs",{}).get(row[2],0))!=row[4] or int(recipe.get("outputs",{}).get(row[3],0))!=row[5] or row[0] not in executable_recipes(station,catalog,owner):return false
+	return catalog.has_resource("limestone") and catalog.has_resource("common_reed_fiber")
 
 static func building(d:Dictionary,catalog,owner=null)->Dictionary:
 	var id:=str(d.get("id",""))
@@ -143,23 +168,36 @@ static func building(d:Dictionary,catalog,owner=null)->Dictionary:
 		if id=="BLD-000085":effects.append("specialist_carcass_processing")
 		if id=="BLD-000100":effects.append("specialist_feather_collection")
 	if FieldAliases.supported(d,owner):effects.append("seasonal_cultivation")
+	if Forage.supported(d,owner):effects.append("finite_wilderness_collection")
+	if Plots.PenAliases.supported(d,owner):
+		effects.append_array(["managed_animal_assignment","managed_livestock_upkeep","managed_livestock_reproduction"])
+		products=livestock_plot_products(id,catalog)
+		if not products.is_empty():effects.append("conditional_livestock_products")
 	if PracticalSchool.alias_matches(d,owner):effects.append("education")
 	if ResearchSupport.matches(d,owner):effects.append("research_speed_bonus")
+	if OilExtras.matches(d,owner):
+		if id==OilExtras.FAT_ID:
+			if catalog!=null and catalog.valid and catalog.has_resource("deer_fat") and int(Hunt.SPECIAL["FAU-000030"].deer_fat)==2 and not owner.definition(Hunt.FAT_STATION).is_empty() and catalog.has_resource("limestone") and catalog.has_resource("common_reed_fiber"):effects.append("paid_fuelled_fat_fixture")
+		elif oil_fixture_routes(catalog,owner):effects.append("paid_fuelled_oil_fixture")
+	if SolarLight.matches(d,owner) and solar_hardware_routes():effects.append("paid_offgrid_solar_light")
 	if id in [Sewer.LIFT,Sewer.YARD] and Shell.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("paid_wastewater_route")
 	if Power.supported(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():
 		if id==Power.SOLAR:effects.append("commissioned_solar_generation")
 		elif id==Power.HUB:effects.append("commissioned_transformer_feeder")
 		elif id==Power.LOAD:effects.append("commissioned_sawmill_power")
 	if MaterialTrade.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("finite_player_material_trade")
+	if DistrictThermal.district_matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("finite_district_thermal_refuge")
+	if WeatherRefuge.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("temporary_weather_refuge")
+	if Ranger.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("staffed_local_forest_protection")
 	if Memorial.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("finite_memorial_burial")
 	if PreventiveCare.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("staffed_targeted_preventive_wash")
 	if TargetedCare.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("staffed_targeted_supportive_care")
-	if NoticeBoard.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("health_surveillance" if NoticeBoard.health_has(id) else ("civic_population_information" if NoticeBoard.Census.has(id) else "civic_information"))
+	if NoticeBoard.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("authoritative_forest_survey" if NoticeBoard.ForestSurvey.matches(d) else "health_surveillance" if NoticeBoard.health_has(id) else ("civic_population_information" if NoticeBoard.Census.has(id) else "civic_information"))
 	if RawWater.timber_supported(owner,d) or Segmented.supported(owner,d) or RawWater.ManualReceivers.supported(owner,d):effects.append("raw_water_storage")
 	if ExtraHousing.aux_matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("housing")
 	if Storage.aux_matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():
 		effects.append("owned_storage")
-		if id==Storage.AUX_HAUL or Storage.MineralHaul.has(id) or Storage.ExpandedStores.has(id):effects.append("local_cargo_transfer")
+		if id==Storage.AUX_HAUL or Storage.MineralHaul.has(id) or Storage.ExpandedStores.has(id) or Storage.MedicalSupply.has(id):effects.append("local_cargo_transfer")
 	if Grain.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("owned_storage")
 	if Reserve.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("owned_storage")
 	if SeedBank.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("owned_storage")
@@ -170,6 +208,8 @@ static func building(d:Dictionary,catalog,owner=null)->Dictionary:
 	var reason:="Implemented capability: "+", ".join(effects).replace("_"," ")+". Site, research, materials, staff and operating prerequisites still apply."
 	if status==PLAYABLE and PracticalSchool.alias_matches(d,owner):reason=PracticalSchool.alias_description(id)
 	if status==PLAYABLE and ResearchSupport.matches(d,owner):reason=ResearchSupport.description(id)
+	if status==PLAYABLE and WeatherRefuge.matches(d):reason=WeatherRefuge.notes()
+	if status==PLAYABLE and DistrictThermal.district_matches(d):reason=DistrictThermal.spec(id).technology
 	if status==REFERENCE:
 		reason="Design reference only; no verified operational effect for this definition."
 		if not d.get("operation_blockers",[]).is_empty():reason+=" Unimplemented services: "+", ".join(d.operation_blockers)+"."

@@ -2,6 +2,8 @@ class_name OriginFallAssetProfiles
 extends RefCounted
 ## Read-only visual catalog. A definition ID is not an instance or ownership ID.
 ## Load at most three group_ids; do not eagerly load all art or metadata.
+const DistrictThermal=preload("res://game/scripts/city_thermal_service.gd")
+const WeatherRefuge=preload("res://game/scripts/city_weather_refuge.gd")
 const ThermalClothing=preload("res://game/scripts/city_thermal_clothing.gd")
 const Connections=preload("res://game/scripts/asset_connections.gd")
 const Civic=preload("res://game/scripts/civic_catalog.gd")
@@ -12,10 +14,13 @@ const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
 const HaulCatalog=preload("res://game/scripts/city_haul_catalog.gd")
 const RecipeVariants=preload("res://game/scripts/city_recipe_variants.gd")
 const RawWaterCatalog=preload("res://game/scripts/city_raw_water_catalog.gd")
+const OilExtras=preload("res://game/scripts/city_oil_fixture_extras.gd")
+const SolarLight=preload("res://game/scripts/city_solar_streetlight_catalog.gd")
 const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
 const ResearchSupport=preload("res://game/scripts/city_research_support_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
+const Forage=preload("res://game/scripts/city_forage_worksite_aliases.gd")
 const SurfaceCatalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const MetalWorks=preload("res://game/scripts/city_commissioned_metal_stock.gd")
 const Census=preload("res://game/scripts/city_census_office.gd")
@@ -37,6 +42,7 @@ const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
 const Memorial=preload("res://game/scripts/city_memorial_ground.gd")
 const PreventiveCare=preload("res://game/scripts/city_preventive_care.gd")
 const TargetedCare=preload("res://game/scripts/city_targeted_care.gd")
+const Ranger=preload("res://game/scripts/city_forest_ranger.gd")
 const NoticeBoard=preload("res://game/scripts/city_public_notice_board.gd")
 const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
 const Tailor=preload("res://game/scripts/city_tailor_workshop.gd")
@@ -49,6 +55,7 @@ const TrainingBuildings=preload("res://game/scripts/city_training_buildings.gd")
 const EarlyWorkplaces=preload("res://game/scripts/early_workplace_catalog.gd")
 const RiverWorkplace=preload("res://game/scripts/river_workplace_catalog.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
+const PaidMetallurgy=preload("res://game/scripts/city_paid_metallurgy.gd")
 const PaidKiln=preload("res://game/scripts/city_paid_kiln.gd")
 const RecipeReferenceStatus=preload("res://game/scripts/recipe_reference_status.gd")
 const BASE = "res://game/data/asset_profiles/"
@@ -150,6 +157,7 @@ func definition(asset_id:String)->Dictionary:
 	if Lights.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==Lights.definition(asset_id):return Lights.profile(asset_id)
 	if asset_id in HaulCatalog.VEHICLES and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(HaulCatalog.LOADING)==HaulCatalog.definition(HaulCatalog.LOADING):return HaulCatalog.vehicle_profile(asset_id)
 	# Gameplay-only definition, not a primary art entry or search-index count.
+	if Footpath.Paved.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==Footpath.Paved.definition(asset_id):return Footpath.Paved.profile(asset_id)
 	if asset_id==Footpath.ID:
 		return Footpath.profile() if is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==Footpath.definition() else {}
 	if asset_id==Footpath.ROAD_ID and is_instance_valid(construction_catalog) and construction_catalog.has_method("definition") and construction_catalog.definition(asset_id)==Footpath.road_definition():
@@ -161,6 +169,10 @@ func definition(asset_id:String)->Dictionary:
 		group_id+="_"+str(int(number)/int(_index.get("shard_size",128)))
 	var row:Dictionary=_group(group_id).get(asset_id,{})
 	var result:=row.duplicate(true)
+	var road_blueprint:=Footpath.Paved.blueprint(asset_id)
+	if not result.is_empty() and not road_blueprint.is_empty() and is_instance_valid(construction_catalog) and construction_catalog.definition(road_blueprint)==Footpath.Paved.definition(road_blueprint):
+		result["functional_blueprint_id"]=road_blueprint
+		result["use"]=str(result.get("use",""))+" New paid functional terrain-following road blueprint: "+road_blueprint+". This original historical exterior remains reference-only."
 	if not result.is_empty() and is_instance_valid(construction_catalog) and RawWaterCatalog.ManualReceivers.supported(construction_catalog,construction_catalog.definition(asset_id)):
 		var receiver:Dictionary=construction_catalog.definition(asset_id)
 		result["profile_construction_scope"]="staged_construction"
@@ -226,6 +238,41 @@ func definition(asset_id:String)->Dictionary:
 		result["status"]="Finite player barter and currency goods trading implemented; no global NPC civilizations, merchant circulation or automatic income."
 	if not result.is_empty() and asset_id in ["PBL-000179","PBL-000180"] and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and Exteriors.matches(construction_catalog.definition(asset_id)):
 		result=result.duplicate(true);result["profile_construction_scope"]="staged_construction";result["use"]="Completed local wastewater route endpoint: connect in Plan to the researched bathhouse and other endpoint using owned ceramic pipe. Finite paid-wash accounting, no stock output or drinking water.";result["status"]="Conditional playable service endpoint; requires a complete installed route. Only installed endpoints of a fully drained, retired route may be demolished; ordinary researched stage salvage only."
+	if not result.is_empty() and asset_id==NoticeBoard.ForestSurvey.ID and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and NoticeBoard.ForestSurvey.matches(construction_catalog.definition(asset_id)):
+		result["profile_construction_scope"]="staged_construction"
+		result["use"]=NoticeBoard.ForestSurvey.notes()
+		result["find"]="Complete the original researched hut and inspect nearby materialized woodland."
+		result["acquire"]="Pay original materials and labor; unlock original construction research."
+		result["status"]="Actual read-only forest source survey; no harvesting, replanting or patrol."
+	if not result.is_empty() and OilExtras.has(asset_id) and is_instance_valid(construction_catalog) and OilExtras.matches(construction_catalog.definition(asset_id),construction_catalog):
+		result["profile_construction_scope"]="staged_construction";result["use"]=OilExtras.notes(asset_id)
+		result["find"]="Dedicated drained historical site, not a wall-mounted or handheld lamp."
+		result["acquire"]="Complete original construction, then "+("Neolithic outdoor fire lighting" if asset_id==OilExtras.FAT_ID else "Bronze outdoor oil lighting")+" research and owned installation parts: "+str(OilExtras.bill(asset_id))
+		result["status"]="Exact original authored night fixture, daily owned "+OilExtras.fuel(asset_id).replace("_"," ")+", no automatic heat or service."
+	if not result.is_empty() and SolarLight.has(asset_id) and is_instance_valid(construction_catalog) and SolarLight.matches(construction_catalog.definition(asset_id),construction_catalog):
+		result["profile_construction_scope"]="staged_construction"
+		result["use"]=SolarLight.NOTES
+		result["find"]="Original drained Modern street site; select within 160m to commission or retire."
+		result["acquire"]="Unlock Modern Industry, complete the original finite building stages, then pay the four distinct owned hardware parts."
+		result["status"]="Original authored off/lit mobile geometry; paid weather-driven local battery only, no grid."
+	if not result.is_empty() and asset_id==DistrictThermal.DISTRICT and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and DistrictThermal.district_matches(construction_catalog.definition(asset_id)):
+		result["profile_construction_scope"]="staged_construction"
+		result["use"]=DistrictThermal.spec(asset_id).technology
+		result["find"]="Complete the original 10 × 8 m site. Real heat/cooling only within 64 m after Modern Energy research."
+		result["acquire"]="Pay the original three material and labor stages, then unlock Modern Energy. Finite firewood or rainwater is needed each active day."
+		result["status"]="Actual local daily thermal relief, dry-air evaporative cooling only. Drinking priority, no refrigerant/electric AC, not a pipe network."
+	if not result.is_empty() and asset_id==WeatherRefuge.ID and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and WeatherRefuge.matches(construction_catalog.definition(asset_id)):
+		result["profile_construction_scope"]="staged_construction"
+		result["use"]=WeatherRefuge.notes()
+		result["find"]="Paid and maintained covered site within 160m of camp; must remain on dry ground."
+		result["acquire"]="Complete original ordered research, all finite construction materials and real crew hours."
+		result["status"]="Actual temporary thermal weather refuge for idle homeless residents; no permanent housing capacity or earthquake protection."
+	if not result.is_empty() and asset_id==Ranger.ID and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and Ranger.matches(construction_catalog.definition(asset_id)):
+		result["profile_construction_scope"]="staged_construction"
+		result["use"]=Ranger.notes()
+		result["find"]="Complete and maintain the original researched outpost within 160 m of the settlement."
+		result["acquire"]="Pay original construction bill and acquire Watch research before staffed forestry duty."
+		result["status"]="Actual local named forestry watch and selective-felling protection; no crime or resource bonus."
 	if not result.is_empty() and asset_id==NoticeBoard.ID and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and NoticeBoard.matches(construction_catalog.definition(asset_id)):
 		result["profile_construction_scope"]="staged_construction"
 		result["description"]="Original authored public information board, 3 × 1.8 m exterior within the historical paid 10 × 8 m site."
@@ -298,6 +345,14 @@ func definition(asset_id:String)->Dictionary:
 			result["find"]="Verified dry, non-flooded ground within 160 m of camp and separated from surface freshwater and built water facilities. Game separation only; groundwater flow is not modeled."
 			result["acquire"]="Complete the original paid Neolithic latrine after its existing research gate and maintain the structure. Pit filling is tracked separately and repairs do not empty it."
 			result["status"]="Actual limited staffed sanitation and handwashing; permanently closed when its finite game pit is full."
+	if not result.is_empty() and PaidMetallurgy.has(asset_id) and is_instance_valid(construction_catalog) and production_catalog!=null:
+		var foundry:Dictionary=construction_catalog.definition(asset_id)
+		if PaidMetallurgy.recipe_ids(asset_id).all(func(rid):return PaidMetallurgy.accepts(foundry,production_catalog.recipe(rid),construction_catalog.tile_placement_enabled())):
+			result["profile_construction_scope"]="staged_construction"
+			result["use"]=PaidMetallurgy.notes(asset_id)
+			result["find"]="Complete the original foundry on suitable dry terrain after actual research."
+			result["acquire"]="Fund original stages and maintenance. Supply exact owned metal stock, charcoal and fireclay before paying labor and time."
+			result["status"]="Actual paid manual metal stock, original saved construction definition retained."
 	if not result.is_empty() and PaidKiln.SPECS.has(asset_id) and is_instance_valid(construction_catalog) and production_catalog!=null:
 		var kiln:Dictionary=construction_catalog.definition(asset_id)
 		var recipe_id:String=PaidKiln.SPECS[asset_id][0]
@@ -598,6 +653,13 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 			p["profile_construction_scope"]="staged_construction";p["era"]=str(canonical.era)
 			p["acquire"]="Research "+ResearchSupport.gate(asset_id).replace("_"," ").capitalize()+" before placement and pay all original materials and labor."
 			if p.gameplay_connection.get("kind")=="build":p.gameplay_connection["reason"]=ResearchSupport.description(asset_id)
+		if Forage.supported(canonical,construction_catalog):
+			req["role"]="surface_collection"
+			p["use"]=Forage.notes(asset_id)
+			p["status"]="Operational finite local wilderness collection."
+			p["find"]="Choose suitable terrain/biome and actual nearby eligible source; local safe dry route required."
+			p["acquire"]="Pay original construction stages"+(" and purchase "+Forage.gate(asset_id) if not Forage.gate(asset_id).is_empty() else " with basic starter knowledge")+"."
+			if p.gameplay_connection.get("kind")=="build":p.gameplay_connection["reason"]=Forage.notes(asset_id)
 		if FieldAliases.supported(canonical,construction_catalog):
 			req["role"]="farm";req["capacity"]=int(req.site_width_m)*int(req.site_depth_m)
 			p["use"]=FieldAliases.notes(asset_id)
@@ -605,6 +667,13 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 			p["find"]="Choose suitable fertile terrain, weather and available seed; rice requires nearby fresh water."
 			p["acquire"]="Purchase the historical construction family "+FieldAliases.gate(asset_id)+" and agriculture family "+FieldAliases.farm_gate(asset_id)+"; pay original construction and seed costs."
 			if p.gameplay_connection.get("kind")=="build":p.gameplay_connection["reason"]=FieldAliases.notes(asset_id)
+		if YardPlots.PenAliases.supported(canonical,construction_catalog):
+			req["role"]="livestock";req["capacity"]=int(req.site_width_m*req.site_depth_m/20)
+			p["use"]=YardPlots.PenAliases.notes(asset_id)
+			p["status"]="Operational species-specific managed animal enclosure."
+			p["find"]="Choose drained terrain and discover eligible animals in wilderness."
+			p["acquire"]="Purchase historical construction family "+YardPlots.PenAliases.gate(asset_id)+"; pay original construction stages and finite herd upkeep."
+			if p.gameplay_connection.get("kind")=="build":p.gameplay_connection["reason"]=YardPlots.PenAliases.notes(asset_id)
 		if ManualWorkshops.matches(canonical):
 			req["role"]="processing"
 			if p.gameplay_connection.get("kind")=="build":p.gameplay_connection["reason"]="Actual manual production blueprint in this world; original research, owned materials and named work apply."

@@ -9,6 +9,7 @@ const HaulAssets=preload("res://game/scripts/city_haul_catalog.gd")
 const TERMINAL:=HaulAssets.TERMINAL
 const TERMINAL_GATE:="family_1_storage"
 const Storage=preload("res://game/scripts/city_storage_catalog.gd")
+const TextileExports=preload("res://game/scripts/city_textile_exports.gd")
 const LocalVariants=preload("res://game/scripts/city_local_merchant_variants.gd")
 const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
 const ID:="PBL-000148"
@@ -71,17 +72,23 @@ const ADDITIONAL_TERMINAL_IMPORTS:={
 	"copper_ingot":{"units":24,"gate":"currency_metal","additional_gate":"family_2_industry","era":"Copper Age","rank":2,"min_day":Camp.DAYS[2],"min_structures":Camp.TARGETS[2],"terminal_only":true,"buy_only":true},
 	"bronze_ingot":{"units":48,"gate":"currency_metal","additional_gate":"family_3_industry","era":"Bronze Age","rank":3,"min_day":Camp.DAYS[3],"min_structures":Camp.TARGETS[3],"terminal_only":true,"buy_only":true}}
 const ADDITIONAL_IMPORT_PRICES:={"nile_tilapia_meat":2,"cayenne_pepper_fruit":2,"paprika_pepper_fruit":2,"anise_seed":2,"black_pepper_peppercorn":2,"cumin_seed":2,"groundnut_seed":2,"arabica_coffee_bean":2,"robusta_coffee_bean":2,"english_oak_log":2,"scots_pine_log":2,"silver_birch_log":2,"western_red_cedar_log":2,"aspergillus_oryzae_spore_culture":3,"refined_copper":3,"copper_ingot":3,"bronze_ingot":3}
+# Separate schema9 hardware opening lots. No new manufacturing or free stock.
+const SOLAR_DEVICE_IMPORTS:={
+	"lithium_ion_battery_cell":{"units":16,"gate":"currency_digital","additional_gate":"family_8_industry","era":"Modern","rank":8,"min_day":Camp.DAYS[8],"min_structures":Camp.TARGETS[8],"buy_only":true},
+	"led_emitter":{"units":16,"gate":"currency_digital","additional_gate":"family_8_industry","era":"Modern","rank":8,"min_day":Camp.DAYS[8],"min_structures":Camp.TARGETS[8],"buy_only":true}}
 static func terminal_import(resource:String)->bool:return TERMINAL_IMPORTS.has(resource) or ADDITIONAL_TERMINAL_IMPORTS.has(resource)
+static func purchase_only_import(resource:String)->bool:return terminal_import(resource) or SOLAR_DEVICE_IMPORTS.has(resource)
 
 const IMPORT_SELL_PRICE:={"cast_bronze":3,"aluminum_ingot":3,"solar_cell":3,"transformer_core":3,"insulated_cable":3,"electric_motor":3,"atlantic_cod_meat":2,"common_carp_meat":2,"rainbow_trout_meat":2,"atlantic_salmon_meat":2,"western_honey_bee_honey":2}
 const MAX_UNIT_PRICE:=4
 static func initial_partner_stock()->Dictionary:
 	var result:=INITIAL.duplicate()
 	for resource in import_ids():result[resource]=int(import_detail(resource).units)
+	for resource in TextileExports.ids():result[resource]=0
 	return result
-static func import_ids()->Array:return IMPORTS.keys()+ELECTRICAL_IMPORTS.keys()+TERMINAL_IMPORTS.keys()+ADDITIONAL_TERMINAL_IMPORTS.keys()
-static func external_import(resource:String)->bool:return IMPORTS.has(resource) or ELECTRICAL_IMPORTS.has(resource) or terminal_import(resource)
-static func import_detail(resource:String)->Dictionary:return IMPORTS.get(resource,ELECTRICAL_IMPORTS.get(resource,TERMINAL_IMPORTS.get(resource,ADDITIONAL_TERMINAL_IMPORTS.get(resource,{})))).duplicate()
+static func import_ids()->Array:return IMPORTS.keys()+ELECTRICAL_IMPORTS.keys()+TERMINAL_IMPORTS.keys()+ADDITIONAL_TERMINAL_IMPORTS.keys()+SOLAR_DEVICE_IMPORTS.keys()
+static func external_import(resource:String)->bool:return IMPORTS.has(resource) or ELECTRICAL_IMPORTS.has(resource) or purchase_only_import(resource)
+static func import_detail(resource:String)->Dictionary:return IMPORTS.get(resource,ELECTRICAL_IMPORTS.get(resource,TERMINAL_IMPORTS.get(resource,ADDITIONAL_TERMINAL_IMPORTS.get(resource,SOLAR_DEVICE_IMPORTS.get(resource,{}))))).duplicate()
 func _import_unlocked(resource:String,techs:Array,era:String,day:int)->bool:
 	if not external_import(resource):return true
 	var spec:Dictionary=import_detail(resource)
@@ -162,7 +169,9 @@ static func matches(d:Dictionary)->bool:
 static func receipt(kind:String,serial:int,site:String,arrival:String="")->String:return "trade:%s:%08d:%s"%[kind,serial,site]+(":"+arrival if not arrival.is_empty() else "")
 static func whole(v:Variant,lo:int,hi:int)->bool:return (v is int or v is float) and is_finite(float(v)) and float(v)==floorf(float(v)) and int(v)>=lo and int(v)<=hi
 static func price(kind:String,resource:String)->int:
-	if kind=="sale" and terminal_import(resource):return 0
+	if TextileExports.has(resource):return TextileExports.price(resource) if kind=="sale" else 0
+	if kind=="sale" and purchase_only_import(resource):return 0
+	if SOLAR_DEVICE_IMPORTS.has(resource):return 4 if kind=="buy" else 0
 	if kind not in ["buy","sale"] or not (SELL_PRICE.has(resource) or IMPORT_SELL_PRICE.has(resource) or ADDITIONAL_IMPORT_PRICES.has(resource)):return 0
 	return int(SELL_PRICE.get(resource,IMPORT_SELL_PRICE.get(resource,ADDITIONAL_IMPORT_PRICES.get(resource,0))))+int(kind=="buy")
 
@@ -219,6 +228,9 @@ func _delivery_summary(instance:String,day:int)->Dictionary:
 		if lot.custody!="lost":out[lot.custody]+=lot.units
 		if out.lots.size()<8:out.lots.append(lot)
 	return out
+
+static func max_order_unit_price(kind:String,resource:String)->int:
+	return TextileExports.price(resource) if kind=="sale" and TextileExports.has(resource) else MAX_UNIT_PRICE
 
 func _physical_site(instance:String,lat:float,lon:float,day:int,techs:Array)->Dictionary:
 	if _world==null or _construction==null or _stock==null or _money==null or not _construction.tile_placement_enabled() or _construction.current_day()!=day or _construction.pending_work() or _stock.is_tick_pending() or int(_stock.clock)!=day*24:return {"ok":false,"reason":"Wait for the completed local city day."}
@@ -292,17 +304,19 @@ func view(instance:String,lat:float,lon:float,day:int,techs:Array,era:String="")
 	var delivery_quantities:Dictionary={}
 	if terminal and _haul!=null:
 		for arrival in _haul.regional_report(day):
-			if _stock_partner.has(arrival.resource) and not terminal_import(arrival.resource) and _import_unlocked(str(arrival.resource),techs,era,day) and _arrival_valid(str(arrival.id),instance,day,"sale",str(arrival.resource),int(arrival.units)):
+			if _stock_partner.has(arrival.resource) and not purchase_only_import(arrival.resource) and _import_unlocked(str(arrival.resource),techs,era,day) and _arrival_valid(str(arrival.id),instance,day,"sale",str(arrival.resource),int(arrival.units)):
 				var units:Array=delivery_quantities.get(arrival.resource,[]);units.append(int(arrival.units));delivery_quantities[arrival.resource]=units
 	for res in _stock_partner:
 		if not LocalVariants.accepts_good(site_type,res):continue
+		if TextileExports.has(res) and (not _stock.catalog.has_resource(res) or not _stock.catalog.era_allows(era,str(_stock.resource(res).get("era","")))):continue
 		if terminal_import(res) and not terminal:continue
 		if not _import_unlocked(res,techs,era,day):continue
 		var item:Dictionary=_stock.resource(res)
 		rows.append({"id":res,"name":str(item.get("name",res)),"category":str(item.get("category","")),"owned":int(_stock.available(res)),"merchant":int(_stock_partner[res]),"sell_price":price("sale",res),"buy_price":price("buy",res),"food":res in FOOD_GOODS,"player_sales_only":res in NEW_GOODS})
 		rows[-1]["activity"]=_activity.get(res,{}).duplicate()
 		if external_import(res):rows[-1]["finite_external_import"]=import_detail(res)
-		if terminal_import(res):rows[-1]["buy_only"]=true
+		if purchase_only_import(res):rows[-1]["buy_only"]=true
+		if TextileExports.has(res):rows[-1]["sale_only"]=true;rows[-1]["player_sales_only"]=true
 		if terminal:rows[-1]["arrival_sale_units"]=delivery_quantities.get(res,[])
 	if check.ok or barter_check.ok:
 		var food:=_food_reserve(day)
@@ -324,6 +338,8 @@ func quote(instance:String,kind:String,resource:String,units:Variant,lat:float,l
 	if not v.ok:return v
 	if kind not in ["sale","buy"] or not _stock_partner.has(resource) or not whole(units,1,MAX_UNITS):return {"ok":false,"reason":"Select a supported good, direction and 1–24 whole stock units."}
 	if not LocalVariants.accepts_order(str(_construction.get_instance(instance).get("definition_id","")),resource,int(units)):return {"ok":false,"reason":"Commodity exchange accepts only its listed physical goods, in lots of 5–24 units."}
+	if TextileExports.has(resource) and (kind!="sale" or not _stock.catalog.has_resource(resource) or not _stock.catalog.era_allows(era,str(_stock.resource(resource).get("era","")))):return {"ok":false,"reason":"This exact produced textile is sale-only at its admitted era; no merchant buyback."}
+	if SOLAR_DEVICE_IMPORTS.has(resource) and kind!="buy":return {"ok":false,"reason":"Exact external solar hardware is purchase-only, no resale."}
 	if terminal_import(resource) and (kind!="buy" or _construction.get_instance(instance).get("definition_id")!=TERMINAL):return {"ok":false,"reason":"This exact imported ingredient is purchase-only at the regional transfer terminal on a real delivery day."}
 	if not _import_unlocked(resource,techs,era,day):
 		var spec:=import_detail(resource)
@@ -359,7 +375,7 @@ func quote(instance:String,kind:String,resource:String,units:Variant,lat:float,l
 
 func commit(raw:Dictionary,lat:float,lon:float,day:int,techs:Array,era:String="")->Dictionary:
 	if raw.has("keep") and (raw.get("kind")!="sale" or not whole(raw.keep,0,1000000000)):return {"ok":false,"reason":"Invalid sale reserve."}
-	if raw.size()-int(raw.has("keep"))!=(10 if raw.has("arrival") else 9) or (raw.has("arrival") and not raw.arrival is String) or raw.get("api")!=1 or raw.get("action")!="confirm_material_trade" or not raw.get("instance_id") is String or not raw.get("kind") is String or not raw.get("resource") is String or not whole(raw.get("units"),1,MAX_UNITS) or not whole(raw.get("day"),day,day) or not whole(raw.get("serial"),1,MAX_ROWS) or not whole(raw.get("amount"),1,MAX_UNITS*MAX_UNIT_PRICE):return {"ok":false,"reason":"Invalid confirmed trade."}
+	if raw.size()-int(raw.has("keep"))!=(10 if raw.has("arrival") else 9) or (raw.has("arrival") and not raw.arrival is String) or raw.get("api")!=1 or raw.get("action")!="confirm_material_trade" or not raw.get("instance_id") is String or not raw.get("kind") is String or not raw.get("resource") is String or not whole(raw.get("units"),1,MAX_UNITS) or not whole(raw.get("day"),day,day) or not whole(raw.get("serial"),1,MAX_ROWS) or not whole(raw.get("amount"),1,MAX_UNITS*max_order_unit_price(str(raw.get("kind","")),str(raw.get("resource","")))):return {"ok":false,"reason":"Invalid confirmed trade."}
 	var q:=quote(raw.instance_id,raw.kind,raw.resource,raw.units,lat,lon,day,techs,era)
 	if not q.ok:return q
 	if raw.has("keep") and _stock.available(q.resource)-int(q.units)<int(raw.keep):
@@ -381,13 +397,22 @@ func commit(raw:Dictionary,lat:float,lon:float,day:int,techs:Array,era:String=""
 	_record(row)
 	return {"ok":true,"reason":"%s %d %s · %d OriginCoin"%["Sold" if q.kind=="sale" else "Purchased",q.units,str(_stock.resource(q.resource).get("name",q.resource)),q.amount],"trade":row.duplicate(true)}
 
+static func history_schema(rows:Array,barters:Array)->int:
+	if rows.any(func(row):return TextileExports.has(row.resource)):return 10
+	if rows.any(func(row):return SOLAR_DEVICE_IMPORTS.has(row.resource)):return 9
+	if rows.any(func(row):return ADDITIONAL_TERMINAL_IMPORTS.has(row.resource)):return 8
+	if rows.any(func(row):return terminal_import(row.resource)):return 7
+	if not barters.is_empty():return 6
+	if rows.any(func(row):return ELECTRICAL_IMPORTS.has(row.resource)):return 5
+	if rows.any(func(row):return IMPORTS.has(row.resource)):return 4
+	if rows.any(func(row):return row.resource in NEW_GOODS):return 3
+	return 2 if rows.any(func(row):return row.has("arrival")) else 1
+
 func snapshot()->Dictionary:
-	if _rows.any(func(row):return terminal_import(row.resource)):
-		var result:Dictionary={"schema":8 if _rows.any(func(row):return ADDITIONAL_TERMINAL_IMPORTS.has(row.resource)) else 7,"rows":_rows.duplicate(true)}
-		if not _barter_rows.is_empty():result["barter"]=_barter_rows.duplicate(true)
-		return result
-	if not _barter_rows.is_empty():return {"schema":6,"rows":_rows.duplicate(true),"barter":_barter_rows.duplicate(true)}
-	return {} if _rows.is_empty() else {"schema":5 if _rows.any(func(row):return ELECTRICAL_IMPORTS.has(row.resource)) else 4 if _rows.any(func(row):return IMPORTS.has(row.resource)) else 3 if _rows.any(func(row):return row.resource in NEW_GOODS) else 2 if _rows.any(func(row):return row.has("arrival")) else 1,"rows":_rows.duplicate(true)}
+	if _rows.is_empty() and _barter_rows.is_empty():return {}
+	var result:Dictionary={"schema":history_schema(_rows,_barter_rows),"rows":_rows.duplicate(true)}
+	if not _barter_rows.is_empty():result["barter"]=_barter_rows.duplicate(true)
+	return result
 func expected_external_ids()->Array:
 	var out:Array=[]
 	for row in _barter_rows:out.append(barter_receipt("take",int(row.serial),str(row.instance_id)))
@@ -454,8 +479,8 @@ func restore(raw:Variant,day:int,production:Dictionary)->bool:
 	if raw==null or raw=={}:
 		if not money_rows.is_empty():return false
 		_rows=[];_barter_rows=[];_rebuild_activity();_used_arrival_sales.clear();_stock_partner=initial_partner_stock();return true
-	if not raw is Dictionary or not whole(raw.get("schema"),1,8) or not raw.get("rows") is Array or raw.rows.size()>MAX_ROWS or money_rows.size()!=raw.rows.size() or _money==null:return false
-	var has_barter:bool=int(raw.schema)==6 or (int(raw.schema) in [7,8] and raw.has("barter"))
+	if not raw is Dictionary or not whole(raw.get("schema"),1,10) or not raw.get("rows") is Array or raw.rows.size()>MAX_ROWS or money_rows.size()!=raw.rows.size() or _money==null:return false
+	var has_barter:bool=int(raw.schema)==6 or (int(raw.schema) in [7,8,9,10] and raw.has("barter"))
 	if raw.size()!=(3 if has_barter else 2) or (not has_barter and (raw.rows.is_empty() or raw.has("barter"))) or (not raw.rows.is_empty() and not _money.active()):return false
 	var rows:Array[Dictionary]=[];var partner:=initial_partner_stock();var proofs:Dictionary={};var last_day:=-1
 	var barter_rows:Array[Dictionary]=[]
@@ -464,28 +489,24 @@ func restore(raw:Variant,day:int,production:Dictionary)->bool:
 		if prior.is_empty():return false
 		barter_rows=prior.rows;last_day=int(prior.last_day)
 	var sale_days:=0;var prior_sale:=-1;var discounted:=false
-	var restored_sales:Dictionary={};var any_arrival:=false;var any_new:=false;var any_import:=false;var any_electrical:=false
-	var any_terminal_import:=false
-	var any_additional_import:=false
+	var restored_sales:Dictionary={}
 	var completion_hours:Array=_completion_hours(production) if int(raw.schema)>=4 else []
 	for i in raw.rows.size():
 		var r:Variant=raw.rows[i];var serial:int=i+1
-		if not r is Dictionary or r.size()!=(8 if r.has("arrival") else 7) or (r.has("arrival") and (int(raw.schema)<2 or not r.arrival is String)) or not whole(r.get("serial"),serial,serial) or r.get("kind") not in ["sale","buy"] or not partner.has(r.get("resource")) or not r.get("instance_id") is String or not whole(r.get("units"),1,MAX_UNITS) or not whole(r.get("day"),maxi(0,last_day),day) or not whole(r.get("amount"),1,MAX_UNITS*MAX_UNIT_PRICE):return false
+		if not r is Dictionary or r.size()!=(8 if r.has("arrival") else 7) or (r.has("arrival") and (int(raw.schema)<2 or not r.arrival is String)) or not whole(r.get("serial"),serial,serial) or r.get("kind") not in ["sale","buy"] or not partner.has(r.get("resource")) or not r.get("instance_id") is String or not whole(r.get("units"),1,MAX_UNITS) or not whole(r.get("day"),maxi(0,last_day),day) or not whole(r.get("amount"),1,MAX_UNITS*max_order_unit_price(str(r.get("kind","")),str(r.get("resource","")))):return false
+		if TextileExports.has(r.resource) and (int(raw.schema)!=10 or r.kind!="sale" or not _stock.catalog.has_resource(r.resource)):return false
 		if r.resource in NEW_GOODS:
 			if int(raw.schema)<3:return false
-			any_new=true
 		if external_import(r.resource):
 			var spec:=import_detail(r.resource)
 			var needed:=int(spec.min_structures)
 			var electrical:=ELECTRICAL_IMPORTS.has(r.resource)
 			var is_terminal_import:=terminal_import(r.resource)
 			var additional:=ADDITIONAL_TERMINAL_IMPORTS.has(r.resource)
+			var solar_device:=SOLAR_DEVICE_IMPORTS.has(r.resource)
+			if solar_device and r.kind!="buy":return false
 			if is_terminal_import and (r.kind!="buy" or _construction.get_instance(r.instance_id).get("definition_id")!=TERMINAL):return false
-			if int(raw.schema)<(8 if additional else 7 if is_terminal_import else 5 if electrical else 4) or int(r.day)<int(spec.min_day) or completion_hours.size()<needed or int(completion_hours[needed-1])>int(r.day)*24:return false
-			any_import=true
-			if electrical:any_electrical=true
-			if is_terminal_import:any_terminal_import=true
-			if additional:any_additional_import=true
+			if int(raw.schema)<(9 if solar_device else 8 if additional else 7 if is_terminal_import else 5 if electrical else 4) or int(r.day)<int(spec.min_day) or completion_hours.size()<needed or int(completion_hours[needed-1])>int(r.day)*24:return false
 		var quantity:=int(r.units);var when:=int(r.day);var amount:=price(str(r.kind),str(r.resource))*quantity
 		if not LocalVariants.accepts_order(str(_construction.get_instance(r.instance_id).get("definition_id","")),str(r.resource),quantity):return false
 		if r.kind=="sale" and when!=prior_sale:
@@ -503,7 +524,6 @@ func restore(raw:Variant,day:int,production:Dictionary)->bool:
 		if terminal!=r.has("arrival"):return false
 		if terminal:
 			if not _arrival_valid(r.arrival,r.instance_id,when,str(r.kind),str(r.resource),quantity,production,true,restored_sales):return false
-			any_arrival=true
 			if r.kind=="sale":restored_sales[r.arrival]=true
 		var id:=receipt(r.kind,serial,r.instance_id,str(r.get("arrival","")))
 		if r.kind=="sale":
@@ -517,7 +537,7 @@ func restore(raw:Variant,day:int,production:Dictionary)->bool:
 		rows.append({"serial":serial,"kind":str(r.kind),"resource":str(r.resource),"units":quantity,"amount":amount,"day":when,"instance_id":str(r.instance_id)})
 		if terminal:rows[-1]["arrival"]=r.arrival
 		last_day=when
-	var expected_schema:=8 if any_additional_import else 7 if any_terminal_import else 6 if has_barter else 5 if any_electrical else 4 if any_import else 3 if any_new else 2 if any_arrival else 1
+	var expected_schema:=history_schema(rows,barter_rows)
 	if int(raw.schema)!=expected_schema:return false
 	_rows=rows;_barter_rows=barter_rows;_rebuild_activity();_stock_partner=partner;_used_arrival_sales=restored_sales
 	return true

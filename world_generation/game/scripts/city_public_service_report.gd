@@ -32,7 +32,7 @@ static func relevant(domain:int,d:Dictionary)->bool:
 	match domain:
 		4:return role in ["storage","trade","road","path"] or _words(name,["merchant","trading","market","cargo","carrier","logistics","freight","warehouse","transfer","depot"])
 		5:return role=="water" or _words(name,["water","sewer","sanitation","latrine","drain","reservoir","well","bathhouse"])
-		6:return role in ["farm","livestock"] or Plots.is_farm(str(d.get("id",""))) or str(d.get("id","")) in Plots.LIVESTOCK_IDS or _words(name,["farm","pasture","orchard","grain","barn","seed","fodder","fertilizer","herd","garden"])
+		6:return role in ["farm","livestock"] or Plots.is_farm(str(d.get("id",""))) or Plots.is_livestock_site(str(d.get("id",""))) or _words(name,["farm","pasture","orchard","grain","barn","seed","fodder","fertilizer","herd","garden"])
 		7:return role=="processing" or not d.get("workstation_tags",[]).is_empty()
 		8:return _words(name,["care","clinic","hospital","herbal","medicine","medical","health","latrine","bathhouse","sanitary","dispensary"])
 		9:return _words(name,["guard","watch","police","safety","fire","shelter","hearth","emergency","hospital"])

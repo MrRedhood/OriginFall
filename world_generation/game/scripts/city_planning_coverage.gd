@@ -38,7 +38,7 @@ static func _site_ids(mode:String)->Array:
 		"hygiene":return [Hygiene.BATH,Hygiene.CENTER,Hygiene.LATRINE]
 		"services":return Civic.SPECS.keys()+Safety.IDS+Play.SCHOOL_TIERS.keys()
 		"routes":return [Routes.ID,Routes.ROAD_ID]
-		"heat","cool":return Thermal.IDS.filter(func(id):return str(Thermal.spec(id).get("mode",""))==mode)
+		"heat","cool":return Thermal.IDS.filter(func(id):return str(Thermal.spec(id,mode).get("mode",""))==mode)
 	return []
 static func _fail(msg:String)->Dictionary:return {"ok":false,"reason":msg,"cells":[]}
 static func _severity(site:Dictionary,mode:String)->int:
@@ -126,7 +126,7 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 		# greatest actual service radius; no whole-world search or fixed fake range.
 		var extent:=float(GRID-1)*.5*cell_m*sqrt(2.0)
 		var reach:=0.0
-		for id in _site_ids(mode):reach=maxf(reach,float(Thermal.spec(id).get("radius_m",0)))
+		for id in _site_ids(mode):reach=maxf(reach,float(Thermal.spec(id,mode).get("radius_m",0)))
 		query_radius=ceilf(extent+reach+1.0)
 		if not is_finite(query_radius) or query_radius>600.0:return _fail("Thermal service exceeds the bounded local inspection range.")
 	var selected:Dictionary=c.planning_frontage(float(point[0]),float(point[1])) if mode=="frontage" else c.planning_condition(float(point[0]),float(point[1])) if mode=="condition" else c.planning_sites(float(point[0]),float(point[1]),query_radius,_site_ids(mode),mode=="bottlenecks","shelter" if mode=="housing" else "")
@@ -228,7 +228,7 @@ static func view(session,point:Variant,mode:String,day:int)->Dictionary:
 				var status_key:String=["","structurally_unavailable","worn_at_or_below_50_percent","above_50_percent"][int(site.severity)]
 				summary[status_key]=int(summary[status_key])+1
 			"heat","cool":
-				var thermal:Dictionary=thermal_owner.coverage_site(str(site.id),day)
+				var thermal:Dictionary=thermal_owner.coverage_site(str(site.id),day,mode)
 				if thermal.is_empty() or str(thermal.get("mode",""))!=mode or str(thermal.get("instance_id",""))!=str(site.id) or not is_finite(float(thermal.get("radius_m",0))) or float(thermal.get("radius_m",0))<=0:return _fail("Current thermal owner evidence unavailable.")
 				site["thermal"]=thermal
 				site["severity"]=1 if not bool(thermal.get("operational",false)) or not bool(thermal.get("researched",false)) else 3 if bool(thermal.get("active",false)) else 2

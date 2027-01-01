@@ -1,0 +1,2322 @@
+{
+  "schema": 1,
+  "base_sha256": "c61973d130c8f44b9660befe1f9aca4cf007c2b7954318fda6e1d921fa6d907b",
+  "additions": {
+    "resources": {
+      "cleaned_barley_grain": {
+        "id": "cleaned_barley_grain",
+        "name": "Cleaned barley grain",
+        "category": "Food ingredients",
+        "era": "Neolithic",
+        "source": "Finite processing at Barley Cleaning Mill",
+        "acquisition": "Complete the exact reviewed paid manual workplace recipe with owned inputs and actual named labor; game stock units only.",
+        "uses": "Ingredient for exact kitchen preparation and later packing; not automatically edible or planting seed.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "cleaned_maize_grain": {
+        "id": "cleaned_maize_grain",
+        "name": "Cleaned maize grain",
+        "category": "Food ingredients",
+        "era": "Neolithic",
+        "source": "Finite processing at Maize Cleaning Mill",
+        "acquisition": "Complete the exact reviewed paid manual workplace recipe with owned inputs and actual named labor; game stock units only.",
+        "uses": "Ingredient for exact kitchen preparation and later packing; not automatically edible or planting seed.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "cleaned_millet_grain": {
+        "id": "cleaned_millet_grain",
+        "name": "Cleaned millet grain",
+        "category": "Food ingredients",
+        "era": "Neolithic",
+        "source": "Finite processing at Millet Cleaning Mill",
+        "acquisition": "Complete the exact reviewed paid manual workplace recipe with owned inputs and actual named labor; game stock units only.",
+        "uses": "Ingredient for exact kitchen preparation and later packing; not automatically edible or planting seed.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "cleaned_buckwheat_grain": {
+        "id": "cleaned_buckwheat_grain",
+        "name": "Cleaned buckwheat grain",
+        "category": "Food ingredients",
+        "era": "Neolithic",
+        "source": "Finite processing at Buckwheat Cleaning Mill",
+        "acquisition": "Complete the exact reviewed paid manual workplace recipe with owned inputs and actual named labor; game stock units only.",
+        "uses": "Ingredient for exact kitchen preparation and later packing; not automatically edible or planting seed.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "cleaned_cassava_root": {
+        "id": "cleaned_cassava_root",
+        "name": "Cleaned cassava root",
+        "category": "Food ingredients",
+        "era": "Neolithic",
+        "source": "Finite processing at Cassava Cleaning Mill",
+        "acquisition": "Complete the exact reviewed paid manual workplace recipe with owned inputs and actual named labor; game stock units only.",
+        "uses": "Ingredient for exact kitchen preparation and later packing; not automatically edible or planting seed.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "fermented_oat_slurry": {
+        "id": "fermented_oat_slurry",
+        "name": "Fermented oat slurry",
+        "category": "Food ingredients",
+        "era": "Neolithic",
+        "source": "Finite processing at Oat Fermentation House",
+        "acquisition": "Complete the exact reviewed paid manual workplace recipe with owned inputs and actual named labor; game stock units only.",
+        "uses": "Intermediate for a specific later cooked food batch, not a ready survival ration.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "fermented_maize_dough": {
+        "id": "fermented_maize_dough",
+        "name": "Fermented maize dough",
+        "category": "Food ingredients",
+        "era": "Neolithic",
+        "source": "Finite processing at Maize Fermentation House",
+        "acquisition": "Complete the exact reviewed paid manual workplace recipe with owned inputs and actual named labor; game stock units only.",
+        "uses": "Intermediate for a specific later cooked food batch, not a ready survival ration.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "fermented_millet_grain": {
+        "id": "fermented_millet_grain",
+        "name": "Fermented millet grain",
+        "category": "Food ingredients",
+        "era": "Neolithic",
+        "source": "Finite processing at Millet Fermentation House",
+        "acquisition": "Complete the exact reviewed paid manual workplace recipe with owned inputs and actual named labor; game stock units only.",
+        "uses": "Intermediate for a specific later cooked food batch, not a ready survival ration.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "fermented_sorghum_slurry": {
+        "id": "fermented_sorghum_slurry",
+        "name": "Fermented sorghum slurry",
+        "category": "Food ingredients",
+        "era": "Neolithic",
+        "source": "Finite processing at Sorghum Fermentation House",
+        "acquisition": "Complete the exact reviewed paid manual workplace recipe with owned inputs and actual named labor; game stock units only.",
+        "uses": "Intermediate for a specific later cooked food batch, not a ready survival ration.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "fermented_buckwheat_batter": {
+        "id": "fermented_buckwheat_batter",
+        "name": "Fermented buckwheat batter",
+        "category": "Food ingredients",
+        "era": "Bronze Age",
+        "source": "Finite processing at Buckwheat Fermentation House",
+        "acquisition": "Complete the exact reviewed paid manual workplace recipe with owned inputs and actual named labor; game stock units only.",
+        "uses": "Intermediate for a specific later cooked food batch, not a ready survival ration.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "basket_packed_barley": {
+        "id": "basket_packed_barley",
+        "name": "Basket-packed barley",
+        "category": "Food ingredients",
+        "era": "Industrial",
+        "source": "Finite processing at Barley Food Packaging Works",
+        "acquisition": "Complete the exact reviewed paid manual workplace recipe with owned inputs and actual named labor; game stock units only.",
+        "uses": "Finite packed crop ingredient for an exact meal recipe; no automatic shelf-life, retail sale or return of packaging stock.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "basket_packed_rye": {
+        "id": "basket_packed_rye",
+        "name": "Basket-packed rye",
+        "category": "Food ingredients",
+        "era": "Industrial",
+        "source": "Finite processing at Rye Food Packaging Works",
+        "acquisition": "Complete the exact reviewed paid manual workplace recipe with owned inputs and actual named labor; game stock units only.",
+        "uses": "Finite packed crop ingredient for an exact meal recipe; no automatic shelf-life, retail sale or return of packaging stock.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "basket_packed_oat": {
+        "id": "basket_packed_oat",
+        "name": "Basket-packed oat",
+        "category": "Food ingredients",
+        "era": "Industrial",
+        "source": "Finite processing at Oat Food Packaging Works",
+        "acquisition": "Complete the exact reviewed paid manual workplace recipe with owned inputs and actual named labor; game stock units only.",
+        "uses": "Finite packed crop ingredient for an exact meal recipe; no automatic shelf-life, retail sale or return of packaging stock.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "basket_packed_rice": {
+        "id": "basket_packed_rice",
+        "name": "Basket-packed rice",
+        "category": "Food ingredients",
+        "era": "Industrial",
+        "source": "Finite processing at Rice Food Packaging Works",
+        "acquisition": "Complete the exact reviewed paid manual workplace recipe with owned inputs and actual named labor; game stock units only.",
+        "uses": "Finite packed crop ingredient for an exact meal recipe; no automatic shelf-life, retail sale or return of packaging stock.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "basket_packed_maize": {
+        "id": "basket_packed_maize",
+        "name": "Basket-packed maize",
+        "category": "Food ingredients",
+        "era": "Industrial",
+        "source": "Finite processing at Maize Food Packaging Works",
+        "acquisition": "Complete the exact reviewed paid manual workplace recipe with owned inputs and actual named labor; game stock units only.",
+        "uses": "Finite packed crop ingredient for an exact meal recipe; no automatic shelf-life, retail sale or return of packaging stock.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "basket_packed_millet": {
+        "id": "basket_packed_millet",
+        "name": "Basket-packed millet",
+        "category": "Food ingredients",
+        "era": "Industrial",
+        "source": "Finite processing at Millet Food Packaging Works",
+        "acquisition": "Complete the exact reviewed paid manual workplace recipe with owned inputs and actual named labor; game stock units only.",
+        "uses": "Finite packed crop ingredient for an exact meal recipe; no automatic shelf-life, retail sale or return of packaging stock.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "basket_packed_sorghum": {
+        "id": "basket_packed_sorghum",
+        "name": "Basket-packed sorghum",
+        "category": "Food ingredients",
+        "era": "Industrial",
+        "source": "Finite processing at Sorghum Food Packaging Works",
+        "acquisition": "Complete the exact reviewed paid manual workplace recipe with owned inputs and actual named labor; game stock units only.",
+        "uses": "Finite packed crop ingredient for an exact meal recipe; no automatic shelf-life, retail sale or return of packaging stock.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "basket_packed_buckwheat": {
+        "id": "basket_packed_buckwheat",
+        "name": "Basket-packed buckwheat",
+        "category": "Food ingredients",
+        "era": "Industrial",
+        "source": "Finite processing at Buckwheat Food Packaging Works",
+        "acquisition": "Complete the exact reviewed paid manual workplace recipe with owned inputs and actual named labor; game stock units only.",
+        "uses": "Finite packed crop ingredient for an exact meal recipe; no automatic shelf-life, retail sale or return of packaging stock.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "basket_packed_cassava": {
+        "id": "basket_packed_cassava",
+        "name": "Basket-packed cassava",
+        "category": "Food ingredients",
+        "era": "Industrial",
+        "source": "Finite processing at Cassava Food Packaging Works",
+        "acquisition": "Complete the exact reviewed paid manual workplace recipe with owned inputs and actual named labor; game stock units only.",
+        "uses": "Finite packed crop ingredient for an exact meal recipe; no automatic shelf-life, retail sale or return of packaging stock.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "reclaimed_textile_patch": {
+        "id": "reclaimed_textile_patch",
+        "name": "Reclaimed textile patch stock",
+        "category": "Textile products",
+        "era": "Modern",
+        "source": "Recovered usable fabric portions from already-owned cotton tunics or woven loincloths at the exact paid Textile and Leather Recycling Depot.",
+        "acquisition": "Complete one explicitly researched, named-worker recovery batch. Owned garments are consumed and only the inspected abstract usable remainder is credited.",
+        "uses": "Finite reclaimed textile craft stock for the exact reclaimed patch foot-wrap recipe, and finite owned-material storage. Not virgin cotton/flax, fresh cloth, tanned leather or a free textile source.",
+        "source_document": "docs/production/originfall_textile_recovery.md"
+      },
+      "reclaimed_patch_foot_wrap": {
+        "id": "reclaimed_patch_foot_wrap",
+        "name": "Reclaimed patch foot-wrap",
+        "category": "Textile products",
+        "era": "Modern",
+        "source": "Exact researched handcraft at the Textile and Leather Recycling Depot using owned reclaimed textile patches and hemp rope.",
+        "acquisition": "Complete the exact recipe with finite owned material, real paid workshop, ordinary research and named work. No automatic equipment assignment.",
+        "uses": "Distinct crafted inventory stock only, storable in approved footwear and apparel retail storage. No wearer assignment, fit, temperature, safety certification, medical or speed benefit.",
+        "source_document": "docs/production/originfall_textile_recovery.md"
+      },
+      "hemp_fiber": {
+        "id": "hemp_fiber",
+        "name": "Hemp fiber",
+        "category": "Textile products",
+        "era": "Neolithic",
+        "source": "Hemp Fiber Preparation House",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Input to exact hemp yarn spinning; no automatic garment or productivity.",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "hemp_yarn": {
+        "id": "hemp_yarn",
+        "name": "Hemp yarn",
+        "category": "Textile products",
+        "era": "Neolithic",
+        "source": "Hemp Spinning Workshop",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Input to exact hemp cloth weaving; not a wool or linen substitute.",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "hemp_cloth": {
+        "id": "hemp_cloth",
+        "name": "Hemp cloth",
+        "category": "Textile products",
+        "era": "Neolithic",
+        "source": "Hemp Weaving Hall",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Input to exact hemp bark dyeing or finishing stock; produced cloth is not a garment or assigned equipment.",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "jute_yarn": {
+        "id": "jute_yarn",
+        "name": "Jute yarn",
+        "category": "Textile products",
+        "era": "Neolithic",
+        "source": "Jute Spinning Workshop",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Input to exact jute cloth weaving; not a wool or linen substitute.",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "jute_cloth": {
+        "id": "jute_cloth",
+        "name": "Jute cloth",
+        "category": "Textile products",
+        "era": "Neolithic",
+        "source": "Jute Weaving Hall",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Input to exact jute bark dyeing or finishing stock; produced cloth is not a garment or assigned equipment.",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "ramie_yarn": {
+        "id": "ramie_yarn",
+        "name": "Ramie yarn",
+        "category": "Textile products",
+        "era": "Neolithic",
+        "source": "Ramie Spinning Workshop",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Input to exact ramie cloth weaving; not a wool or linen substitute.",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "ramie_cloth": {
+        "id": "ramie_cloth",
+        "name": "Ramie cloth",
+        "category": "Textile products",
+        "era": "Neolithic",
+        "source": "Ramie Weaving Hall",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Input to exact ramie bark dyeing or finishing stock; produced cloth is not a garment or assigned equipment.",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "prepared_nettle_fiber": {
+        "id": "prepared_nettle_fiber",
+        "name": "Prepared nettle fiber",
+        "category": "Textile products",
+        "era": "Neolithic",
+        "source": "Nettle Fiber Preparation House",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Input to exact nettle yarn spinning; no automatic garment or productivity.",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "nettle_yarn": {
+        "id": "nettle_yarn",
+        "name": "Nettle yarn",
+        "category": "Textile products",
+        "era": "Neolithic",
+        "source": "Nettle Spinning Workshop",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Input to exact nettle cloth weaving; not a wool or linen substitute.",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "nettle_cloth": {
+        "id": "nettle_cloth",
+        "name": "Nettle cloth",
+        "category": "Textile products",
+        "era": "Neolithic",
+        "source": "Nettle Weaving Hall",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Input to exact nettle bark dyeing or finishing stock; produced cloth is not a garment or assigned equipment.",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "bamboo_fiber": {
+        "id": "bamboo_fiber",
+        "name": "Bamboo fiber",
+        "category": "Textile products",
+        "era": "Neolithic",
+        "source": "Bamboo Fiber Fiber Preparation House",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Input to exact bamboo yarn spinning; no automatic garment or productivity.",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "bamboo_yarn": {
+        "id": "bamboo_yarn",
+        "name": "Bamboo yarn",
+        "category": "Textile products",
+        "era": "Neolithic",
+        "source": "Bamboo Fiber Spinning Workshop",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Input to exact bamboo cloth weaving; not a wool or linen substitute.",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "bamboo_cloth": {
+        "id": "bamboo_cloth",
+        "name": "Bamboo cloth",
+        "category": "Textile products",
+        "era": "Neolithic",
+        "source": "Bamboo Fiber Weaving Hall",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Input to exact bamboo bark dyeing or finishing stock; produced cloth is not a garment or assigned equipment.",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "washed_wool": {
+        "id": "washed_wool",
+        "name": "Washed wool",
+        "category": "Textile products",
+        "era": "Neolithic",
+        "source": "Wool Washing Station",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Input to exact carded wool preparation; not equipped clothing.",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "carded_wool": {
+        "id": "carded_wool",
+        "name": "Carded wool",
+        "category": "Textile products",
+        "era": "Iron Age",
+        "source": "Wool Carding Workshop",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Input to exact prepared-stock spinning into canonical wool yarn.",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "bark_dyed_linen_cloth": {
+        "id": "bark_dyed_linen_cloth",
+        "name": "Bark-dyed linen cloth",
+        "category": "Textile products",
+        "era": "Bronze Age",
+        "source": "Flax Dyeing House",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Produced-only sale stock for finite researched merchant trade (no passive merchant import or assigned apparel).",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "finished_linen_cloth": {
+        "id": "finished_linen_cloth",
+        "name": "Finished linen cloth",
+        "category": "Textile products",
+        "era": "Neolithic",
+        "source": "Flax Textile Finishing Works",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Produced-only sale stock for finite researched merchant trade (no passive merchant import or assigned apparel).",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "bark_dyed_hemp_cloth": {
+        "id": "bark_dyed_hemp_cloth",
+        "name": "Bark-dyed hemp cloth",
+        "category": "Textile products",
+        "era": "Bronze Age",
+        "source": "Hemp Dyeing House",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Produced-only sale stock for finite researched merchant trade (no passive merchant import or assigned apparel).",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "finished_hemp_cloth": {
+        "id": "finished_hemp_cloth",
+        "name": "Finished hemp cloth",
+        "category": "Textile products",
+        "era": "Neolithic",
+        "source": "Hemp Textile Finishing Works",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Produced-only sale stock for finite researched merchant trade (no passive merchant import or assigned apparel).",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "bark_dyed_cotton_cloth": {
+        "id": "bark_dyed_cotton_cloth",
+        "name": "Bark-dyed cotton cloth",
+        "category": "Textile products",
+        "era": "Bronze Age",
+        "source": "Cotton Dyeing House",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Produced-only sale stock for finite researched merchant trade (no passive merchant import or assigned apparel).",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "finished_cotton_cloth": {
+        "id": "finished_cotton_cloth",
+        "name": "Finished cotton cloth",
+        "category": "Textile products",
+        "era": "Neolithic",
+        "source": "Cotton Textile Finishing Works",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Produced-only sale stock for finite researched merchant trade (no passive merchant import or assigned apparel).",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "bark_dyed_wool_cloth": {
+        "id": "bark_dyed_wool_cloth",
+        "name": "Bark-dyed wool cloth",
+        "category": "Textile products",
+        "era": "Bronze Age",
+        "source": "Wool Dyeing House",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Produced-only sale stock for finite researched merchant trade (no passive merchant import or assigned apparel).",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "finished_wool_cloth": {
+        "id": "finished_wool_cloth",
+        "name": "Finished wool cloth",
+        "category": "Textile products",
+        "era": "Neolithic",
+        "source": "Wool Textile Finishing Works",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Produced-only sale stock for finite researched merchant trade (no passive merchant import or assigned apparel).",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "bark_dyed_jute_cloth": {
+        "id": "bark_dyed_jute_cloth",
+        "name": "Bark-dyed jute cloth",
+        "category": "Textile products",
+        "era": "Bronze Age",
+        "source": "Jute Dyeing House",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Produced-only sale stock for finite researched merchant trade (no passive merchant import or assigned apparel).",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "finished_jute_cloth": {
+        "id": "finished_jute_cloth",
+        "name": "Finished jute cloth",
+        "category": "Textile products",
+        "era": "Neolithic",
+        "source": "Jute Textile Finishing Works",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Produced-only sale stock for finite researched merchant trade (no passive merchant import or assigned apparel).",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "bark_dyed_ramie_cloth": {
+        "id": "bark_dyed_ramie_cloth",
+        "name": "Bark-dyed ramie cloth",
+        "category": "Textile products",
+        "era": "Bronze Age",
+        "source": "Ramie Dyeing House",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Produced-only sale stock for finite researched merchant trade (no passive merchant import or assigned apparel).",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "finished_ramie_cloth": {
+        "id": "finished_ramie_cloth",
+        "name": "Finished ramie cloth",
+        "category": "Textile products",
+        "era": "Neolithic",
+        "source": "Ramie Textile Finishing Works",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Produced-only sale stock for finite researched merchant trade (no passive merchant import or assigned apparel).",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "bark_dyed_nettle_cloth": {
+        "id": "bark_dyed_nettle_cloth",
+        "name": "Bark-dyed nettle cloth",
+        "category": "Textile products",
+        "era": "Bronze Age",
+        "source": "Nettle Dyeing House",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Produced-only sale stock for finite researched merchant trade (no passive merchant import or assigned apparel).",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "finished_nettle_cloth": {
+        "id": "finished_nettle_cloth",
+        "name": "Finished nettle cloth",
+        "category": "Textile products",
+        "era": "Neolithic",
+        "source": "Nettle Textile Finishing Works",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Produced-only sale stock for finite researched merchant trade (no passive merchant import or assigned apparel).",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "bark_dyed_bamboo_cloth": {
+        "id": "bark_dyed_bamboo_cloth",
+        "name": "Bark-dyed bamboo cloth",
+        "category": "Textile products",
+        "era": "Bronze Age",
+        "source": "Bamboo Fiber Dyeing House",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Produced-only sale stock for finite researched merchant trade (no passive merchant import or assigned apparel).",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "finished_bamboo_cloth": {
+        "id": "finished_bamboo_cloth",
+        "name": "Finished bamboo cloth",
+        "category": "Textile products",
+        "era": "Neolithic",
+        "source": "Bamboo Fiber Textile Finishing Works",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Produced-only sale stock for finite researched merchant trade (no passive merchant import or assigned apparel).",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "woven_wool_rug": {
+        "id": "woven_wool_rug",
+        "name": "Woven wool rug",
+        "category": "Textile products",
+        "era": "Classical",
+        "source": "Carpet and rug workshop storefront",
+        "acquisition": "Complete the exact researched paid manual textile batch using finite owned inputs, actual completed compatible workshop, named labor and elapsed work. Abstract game stock units.",
+        "uses": "Produced-only crafted textile sale stock (one rug inventory unit; no automatic decoration or happiness grant).",
+        "source_document": "docs/assets/originfall_domestic_textile_chains.md"
+      },
+      "prepared_cattle_fodder": {
+        "id": "prepared_cattle_fodder",
+        "name": "Cattle prepared fodder",
+        "category": "Livestock provisions",
+        "era": "Neolithic",
+        "source": "Exact paid Cattle Feed Preparation House",
+        "acquisition": "Process owned crop stock in the fixed historical researched feed workshop with named workers and timed batch; abstract game units, not a real-world feeding formulation.",
+        "uses": "Only matching managed cattle ration allocation. Dedicated feed can preserve shared staple foods. No immediate animal growth, health bonus or direct human ration.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "prepared_sheep_fodder": {
+        "id": "prepared_sheep_fodder",
+        "name": "Sheep prepared fodder",
+        "category": "Livestock provisions",
+        "era": "Neolithic",
+        "source": "Exact paid Sheep Feed Preparation House",
+        "acquisition": "Process owned crop stock in the fixed historical researched feed workshop with named workers and timed batch; abstract game units, not a real-world feeding formulation.",
+        "uses": "Only matching managed sheep ration allocation. Dedicated feed can preserve shared staple foods. No immediate animal growth, health bonus or direct human ration.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "prepared_goat_fodder": {
+        "id": "prepared_goat_fodder",
+        "name": "Goat prepared fodder",
+        "category": "Livestock provisions",
+        "era": "Neolithic",
+        "source": "Exact paid Goat Feed Preparation House",
+        "acquisition": "Process owned crop stock in the fixed historical researched feed workshop with named workers and timed batch; abstract game units, not a real-world feeding formulation.",
+        "uses": "Only matching managed goat ration allocation. Dedicated feed can preserve shared staple foods. No immediate animal growth, health bonus or direct human ration.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "prepared_pig_fodder": {
+        "id": "prepared_pig_fodder",
+        "name": "Pig prepared fodder",
+        "category": "Livestock provisions",
+        "era": "Neolithic",
+        "source": "Exact paid Pig Feed Preparation House",
+        "acquisition": "Process owned crop stock in the fixed historical researched feed workshop with named workers and timed batch; abstract game units, not a real-world feeding formulation.",
+        "uses": "Only matching managed pig ration allocation. Dedicated feed can preserve shared staple foods. No immediate animal growth, health bonus or direct human ration.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "prepared_chicken_fodder": {
+        "id": "prepared_chicken_fodder",
+        "name": "Chicken prepared fodder",
+        "category": "Livestock provisions",
+        "era": "Neolithic",
+        "source": "Exact paid Chicken Feed Preparation House",
+        "acquisition": "Process owned crop stock in the fixed historical researched feed workshop with named workers and timed batch; abstract game units, not a real-world feeding formulation.",
+        "uses": "Only matching managed chicken ration allocation. Dedicated feed can preserve shared staple foods. No immediate animal growth, health bonus or direct human ration.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "prepared_duck_fodder": {
+        "id": "prepared_duck_fodder",
+        "name": "Duck prepared fodder",
+        "category": "Livestock provisions",
+        "era": "Neolithic",
+        "source": "Exact paid Duck Feed Preparation House",
+        "acquisition": "Process owned crop stock in the fixed historical researched feed workshop with named workers and timed batch; abstract game units, not a real-world feeding formulation.",
+        "uses": "Only matching managed duck ration allocation. Dedicated feed can preserve shared staple foods. No immediate animal growth, health bonus or direct human ration.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "prepared_horse_fodder": {
+        "id": "prepared_horse_fodder",
+        "name": "Horse prepared fodder",
+        "category": "Livestock provisions",
+        "era": "Neolithic",
+        "source": "Exact paid Horse Feed Preparation House",
+        "acquisition": "Process owned crop stock in the fixed historical researched feed workshop with named workers and timed batch; abstract game units, not a real-world feeding formulation.",
+        "uses": "Only matching managed horse ration allocation. Dedicated feed can preserve shared staple foods. No immediate animal growth, health bonus or direct human ration.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      },
+      "prepared_water_buffalo_fodder": {
+        "id": "prepared_water_buffalo_fodder",
+        "name": "Water Buffalo prepared fodder",
+        "category": "Livestock provisions",
+        "era": "Neolithic",
+        "source": "Exact paid Buffalo Feed Preparation House",
+        "acquisition": "Process owned crop stock in the fixed historical researched feed workshop with named workers and timed batch; abstract game units, not a real-world feeding formulation.",
+        "uses": "Only matching managed water buffalo ration allocation. Dedicated feed can preserve shared staple foods. No immediate animal growth, health bonus or direct human ration.",
+        "source_document": "game/scripts/city_manual_food_variants.gd"
+      }
+    },
+    "workstations": {
+      "BLD-000211": "Copper Refining Works",
+      "BLD-000212": "Tin Refining Works",
+      "PBL-000038": "Textile and leather recycling depot",
+      "BLD-000402": "Hemp Fiber Preparation House",
+      "BLD-000412": "Hemp Spinning Workshop",
+      "BLD-000422": "Hemp Weaving Hall",
+      "BLD-000416": "Jute Spinning Workshop",
+      "BLD-000426": "Jute Weaving Hall",
+      "BLD-000417": "Ramie Spinning Workshop",
+      "BLD-000427": "Ramie Weaving Hall",
+      "BLD-000408": "Nettle Fiber Preparation House",
+      "BLD-000418": "Nettle Spinning Workshop",
+      "BLD-000428": "Nettle Weaving Hall",
+      "BLD-000409": "Bamboo Fiber Fiber Preparation House",
+      "BLD-000419": "Bamboo Fiber Spinning Workshop",
+      "BLD-000429": "Bamboo Fiber Weaving Hall",
+      "BLD-000111": "Fiber Retting Station",
+      "BLD-000097": "Wool Washing Station",
+      "BLD-000098": "Wool Carding Workshop",
+      "BLD-000431": "Flax Dyeing House",
+      "BLD-000441": "Flax Textile Finishing Works",
+      "BLD-000432": "Hemp Dyeing House",
+      "BLD-000442": "Hemp Textile Finishing Works",
+      "BLD-000433": "Cotton Dyeing House",
+      "BLD-000443": "Cotton Textile Finishing Works",
+      "BLD-000434": "Wool Dyeing House",
+      "BLD-000444": "Wool Textile Finishing Works",
+      "BLD-000436": "Jute Dyeing House",
+      "BLD-000446": "Jute Textile Finishing Works",
+      "BLD-000437": "Ramie Dyeing House",
+      "BLD-000447": "Ramie Textile Finishing Works",
+      "BLD-000438": "Nettle Dyeing House",
+      "BLD-000448": "Nettle Textile Finishing Works",
+      "BLD-000439": "Bamboo Fiber Dyeing House",
+      "BLD-000449": "Bamboo Fiber Textile Finishing Works",
+      "PBL-000091": "Carpet and rug workshop storefront"
+    },
+    "workstation_sources": {
+      "BLD-000211": "docs/assets/asset_status.md",
+      "BLD-000212": "docs/assets/asset_status.md",
+      "PBL-000038": "docs/production/originfall_textile_recovery.md",
+      "BLD-000402": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000412": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000422": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000416": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000426": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000417": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000427": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000408": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000418": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000428": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000409": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000419": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000429": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000111": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000097": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000098": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000431": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000441": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000432": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000442": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000433": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000443": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000434": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000444": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000436": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000446": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000437": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000447": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000438": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000448": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000439": "docs/assets/originfall_domestic_textile_chains.md",
+      "BLD-000449": "docs/assets/originfall_domestic_textile_chains.md",
+      "PBL-000091": "docs/assets/originfall_domestic_textile_chains.md"
+    },
+    "technologies": {
+      "metal.native_copper_refine": "Native copper stock refining",
+      "metal.cassiterite_refine": "Tin ore stock refining",
+      "metal.paid_copper_casting": "Copper stock casting",
+      "metal.paid_bronze_casting": "Bronze stock casting",
+      "fiber.reclaim_textile": "Civilian textile recovery / Reclaimed patches and wrapped footwear",
+      "textile.bast_prepare": "Bast fiber preparation",
+      "textile.bast_spin": "Species-specific bast yarn spinning",
+      "textile.bast_weave": "Species-specific bast cloth weaving",
+      "textile.flax_ret": "Water-based flax retting",
+      "textile.wool_wash": "Wool washing",
+      "textile.wool_card": "Wool carding and prepared-stock spinning",
+      "textile.bark_dye": "Natural bark textile dye stock",
+      "textile.finish_wash": "Finished textile stock",
+      "textile.rug_weave": "Woven wool rug stock"
+    },
+    "recipes": [
+      {
+        "id": "foodlane2_clean_barley",
+        "name": "Clean barley stock",
+        "inputs": {
+          "barley": 10
+        },
+        "outputs": {
+          "cleaned_barley_grain": 8
+        },
+        "loss_units": 2,
+        "era": "Neolithic",
+        "tech": "food.mill",
+        "workstation": "BLD-000075",
+        "min_hours": 4,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_cook_cleaned_barley_grain",
+        "name": "Cook barley meal",
+        "inputs": {
+          "cleaned_barley_grain": 6,
+          "river_freshwater": 4,
+          "dry_firewood": 2
+        },
+        "outputs": {
+          "grain_porridge": 7
+        },
+        "loss_units": 5,
+        "era": "Neolithic",
+        "tech": "food.hearth",
+        "workstation": "BLD-000031",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_clean_maize",
+        "name": "Clean maize stock",
+        "inputs": {
+          "maize": 10
+        },
+        "outputs": {
+          "cleaned_maize_grain": 8
+        },
+        "loss_units": 2,
+        "era": "Neolithic",
+        "tech": "food.mill",
+        "workstation": "BLD-000075",
+        "min_hours": 4,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_cook_cleaned_maize_grain",
+        "name": "Cook maize meal",
+        "inputs": {
+          "cleaned_maize_grain": 6,
+          "river_freshwater": 4,
+          "dry_firewood": 2
+        },
+        "outputs": {
+          "grain_porridge": 7
+        },
+        "loss_units": 5,
+        "era": "Neolithic",
+        "tech": "food.hearth",
+        "workstation": "BLD-000031",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_clean_millet",
+        "name": "Clean millet stock",
+        "inputs": {
+          "millet": 10
+        },
+        "outputs": {
+          "cleaned_millet_grain": 8
+        },
+        "loss_units": 2,
+        "era": "Neolithic",
+        "tech": "food.mill",
+        "workstation": "BLD-000075",
+        "min_hours": 4,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_cook_cleaned_millet_grain",
+        "name": "Cook millet meal",
+        "inputs": {
+          "cleaned_millet_grain": 6,
+          "river_freshwater": 4,
+          "dry_firewood": 2
+        },
+        "outputs": {
+          "grain_porridge": 7
+        },
+        "loss_units": 5,
+        "era": "Neolithic",
+        "tech": "food.hearth",
+        "workstation": "BLD-000031",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_clean_buckwheat",
+        "name": "Clean buckwheat stock",
+        "inputs": {
+          "buckwheat_seed": 10
+        },
+        "outputs": {
+          "cleaned_buckwheat_grain": 8
+        },
+        "loss_units": 2,
+        "era": "Neolithic",
+        "tech": "food.mill",
+        "workstation": "BLD-000075",
+        "min_hours": 4,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_cook_cleaned_buckwheat_grain",
+        "name": "Cook buckwheat meal",
+        "inputs": {
+          "cleaned_buckwheat_grain": 6,
+          "river_freshwater": 4,
+          "dry_firewood": 2
+        },
+        "outputs": {
+          "grain_porridge": 7
+        },
+        "loss_units": 5,
+        "era": "Neolithic",
+        "tech": "food.hearth",
+        "workstation": "BLD-000031",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_clean_cassava",
+        "name": "Clean cassava stock",
+        "inputs": {
+          "cassava_root": 10
+        },
+        "outputs": {
+          "cleaned_cassava_root": 8,
+          "cassava_peel": 1
+        },
+        "loss_units": 1,
+        "era": "Neolithic",
+        "tech": "food.mill",
+        "workstation": "BLD-000075",
+        "min_hours": 4,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_cook_cleaned_cassava_root",
+        "name": "Cook cassava meal",
+        "inputs": {
+          "cleaned_cassava_root": 6,
+          "yam_tuber": 3,
+          "river_freshwater": 4,
+          "dry_firewood": 2
+        },
+        "outputs": {
+          "dish_fufu": 7
+        },
+        "loss_units": 8,
+        "era": "Neolithic",
+        "tech": "food.hearth",
+        "workstation": "BLD-000031",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_ferment_oat",
+        "name": "Ferment oat stock",
+        "inputs": {
+          "oats": 8,
+          "river_freshwater": 3
+        },
+        "outputs": {
+          "fermented_oat_slurry": 8
+        },
+        "loss_units": 3,
+        "era": "Neolithic",
+        "tech": "food.ferment",
+        "workstation": "BLD-000077",
+        "min_hours": 24,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_cook_fermented_oat_slurry",
+        "name": "Cook oat fermented meal",
+        "inputs": {
+          "fermented_oat_slurry": 6,
+          "river_freshwater": 4,
+          "dry_firewood": 2
+        },
+        "outputs": {
+          "grain_porridge": 7
+        },
+        "loss_units": 5,
+        "era": "Neolithic",
+        "tech": "food.hearth",
+        "workstation": "BLD-000031",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_ferment_maize",
+        "name": "Ferment maize stock",
+        "inputs": {
+          "maize": 8,
+          "river_freshwater": 3
+        },
+        "outputs": {
+          "fermented_maize_dough": 8
+        },
+        "loss_units": 3,
+        "era": "Neolithic",
+        "tech": "food.ferment",
+        "workstation": "BLD-000077",
+        "min_hours": 24,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_cook_fermented_maize_dough",
+        "name": "Cook maize fermented meal",
+        "inputs": {
+          "fermented_maize_dough": 6,
+          "river_freshwater": 4,
+          "dry_firewood": 2
+        },
+        "outputs": {
+          "flatbread": 7
+        },
+        "loss_units": 5,
+        "era": "Neolithic",
+        "tech": "food.hearth",
+        "workstation": "BLD-000031",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_ferment_millet",
+        "name": "Ferment millet stock",
+        "inputs": {
+          "millet": 8,
+          "river_freshwater": 3
+        },
+        "outputs": {
+          "fermented_millet_grain": 8
+        },
+        "loss_units": 3,
+        "era": "Neolithic",
+        "tech": "food.ferment",
+        "workstation": "BLD-000077",
+        "min_hours": 24,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_cook_fermented_millet_grain",
+        "name": "Cook millet fermented meal",
+        "inputs": {
+          "fermented_millet_grain": 6,
+          "river_freshwater": 4,
+          "dry_firewood": 2
+        },
+        "outputs": {
+          "grain_porridge": 7
+        },
+        "loss_units": 5,
+        "era": "Neolithic",
+        "tech": "food.hearth",
+        "workstation": "BLD-000031",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_ferment_sorghum",
+        "name": "Ferment sorghum stock",
+        "inputs": {
+          "sorghum_grain": 8,
+          "river_freshwater": 3
+        },
+        "outputs": {
+          "fermented_sorghum_slurry": 8
+        },
+        "loss_units": 3,
+        "era": "Neolithic",
+        "tech": "food.ferment",
+        "workstation": "BLD-000077",
+        "min_hours": 24,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_cook_fermented_sorghum_slurry",
+        "name": "Cook sorghum fermented meal",
+        "inputs": {
+          "fermented_sorghum_slurry": 6,
+          "river_freshwater": 4,
+          "dry_firewood": 2
+        },
+        "outputs": {
+          "grain_porridge": 7
+        },
+        "loss_units": 5,
+        "era": "Neolithic",
+        "tech": "food.hearth",
+        "workstation": "BLD-000031",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_ferment_buckwheat",
+        "name": "Ferment buckwheat stock",
+        "inputs": {
+          "buckwheat_flour": 8,
+          "river_freshwater": 3
+        },
+        "outputs": {
+          "fermented_buckwheat_batter": 8
+        },
+        "loss_units": 3,
+        "era": "Bronze Age",
+        "tech": "food.ferment",
+        "workstation": "BLD-000077",
+        "min_hours": 24,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_cook_fermented_buckwheat_batter",
+        "name": "Cook buckwheat fermented meal",
+        "inputs": {
+          "fermented_buckwheat_batter": 6,
+          "river_freshwater": 4,
+          "dry_firewood": 2
+        },
+        "outputs": {
+          "flatbread": 7
+        },
+        "loss_units": 5,
+        "era": "Bronze Age",
+        "tech": "food.hearth",
+        "workstation": "BLD-000031",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_pack_barley",
+        "name": "Pack barley stock into owned baskets",
+        "inputs": {
+          "cleaned_barley_grain": 6,
+          "civilian_stock_woven_food_basket": 1
+        },
+        "outputs": {
+          "basket_packed_barley": 6
+        },
+        "loss_units": 1,
+        "era": "Industrial",
+        "tech": "food.refined",
+        "workstation": "PBL-000033",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_cook_basket_packed_barley",
+        "name": "Cook packed barley meal",
+        "inputs": {
+          "basket_packed_barley": 6,
+          "river_freshwater": 4,
+          "dry_firewood": 2
+        },
+        "outputs": {
+          "grain_porridge": 7
+        },
+        "loss_units": 5,
+        "era": "Industrial",
+        "tech": "food.hearth",
+        "workstation": "BLD-000031",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_pack_rye",
+        "name": "Pack rye stock into owned baskets",
+        "inputs": {
+          "rye_grain": 6,
+          "civilian_stock_woven_food_basket": 1
+        },
+        "outputs": {
+          "basket_packed_rye": 6
+        },
+        "loss_units": 1,
+        "era": "Industrial",
+        "tech": "food.refined",
+        "workstation": "PBL-000033",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_cook_basket_packed_rye",
+        "name": "Cook packed rye meal",
+        "inputs": {
+          "basket_packed_rye": 6,
+          "river_freshwater": 4,
+          "dry_firewood": 2
+        },
+        "outputs": {
+          "grain_porridge": 7
+        },
+        "loss_units": 5,
+        "era": "Industrial",
+        "tech": "food.hearth",
+        "workstation": "BLD-000031",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_pack_oat",
+        "name": "Pack oat stock into owned baskets",
+        "inputs": {
+          "oat_grain": 6,
+          "civilian_stock_woven_food_basket": 1
+        },
+        "outputs": {
+          "basket_packed_oat": 6
+        },
+        "loss_units": 1,
+        "era": "Industrial",
+        "tech": "food.refined",
+        "workstation": "PBL-000033",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_cook_basket_packed_oat",
+        "name": "Cook packed oat meal",
+        "inputs": {
+          "basket_packed_oat": 6,
+          "river_freshwater": 4,
+          "dry_firewood": 2
+        },
+        "outputs": {
+          "grain_porridge": 7
+        },
+        "loss_units": 5,
+        "era": "Industrial",
+        "tech": "food.hearth",
+        "workstation": "BLD-000031",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_pack_rice",
+        "name": "Pack rice stock into owned baskets",
+        "inputs": {
+          "rice": 6,
+          "civilian_stock_woven_food_basket": 1
+        },
+        "outputs": {
+          "basket_packed_rice": 6
+        },
+        "loss_units": 1,
+        "era": "Industrial",
+        "tech": "food.refined",
+        "workstation": "PBL-000033",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_cook_basket_packed_rice",
+        "name": "Cook packed rice meal",
+        "inputs": {
+          "basket_packed_rice": 6,
+          "river_freshwater": 4,
+          "dry_firewood": 2
+        },
+        "outputs": {
+          "grain_porridge": 7
+        },
+        "loss_units": 5,
+        "era": "Industrial",
+        "tech": "food.hearth",
+        "workstation": "BLD-000031",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_pack_maize",
+        "name": "Pack maize stock into owned baskets",
+        "inputs": {
+          "cleaned_maize_grain": 6,
+          "civilian_stock_woven_food_basket": 1
+        },
+        "outputs": {
+          "basket_packed_maize": 6
+        },
+        "loss_units": 1,
+        "era": "Industrial",
+        "tech": "food.refined",
+        "workstation": "PBL-000033",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_cook_basket_packed_maize",
+        "name": "Cook packed maize meal",
+        "inputs": {
+          "basket_packed_maize": 6,
+          "river_freshwater": 4,
+          "dry_firewood": 2
+        },
+        "outputs": {
+          "grain_porridge": 7
+        },
+        "loss_units": 5,
+        "era": "Industrial",
+        "tech": "food.hearth",
+        "workstation": "BLD-000031",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_pack_millet",
+        "name": "Pack millet stock into owned baskets",
+        "inputs": {
+          "cleaned_millet_grain": 6,
+          "civilian_stock_woven_food_basket": 1
+        },
+        "outputs": {
+          "basket_packed_millet": 6
+        },
+        "loss_units": 1,
+        "era": "Industrial",
+        "tech": "food.refined",
+        "workstation": "PBL-000033",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_cook_basket_packed_millet",
+        "name": "Cook packed millet meal",
+        "inputs": {
+          "basket_packed_millet": 6,
+          "river_freshwater": 4,
+          "dry_firewood": 2
+        },
+        "outputs": {
+          "grain_porridge": 7
+        },
+        "loss_units": 5,
+        "era": "Industrial",
+        "tech": "food.hearth",
+        "workstation": "BLD-000031",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_pack_sorghum",
+        "name": "Pack sorghum stock into owned baskets",
+        "inputs": {
+          "sorghum_grain": 6,
+          "civilian_stock_woven_food_basket": 1
+        },
+        "outputs": {
+          "basket_packed_sorghum": 6
+        },
+        "loss_units": 1,
+        "era": "Industrial",
+        "tech": "food.refined",
+        "workstation": "PBL-000033",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_cook_basket_packed_sorghum",
+        "name": "Cook packed sorghum meal",
+        "inputs": {
+          "basket_packed_sorghum": 6,
+          "river_freshwater": 4,
+          "dry_firewood": 2
+        },
+        "outputs": {
+          "grain_porridge": 7
+        },
+        "loss_units": 5,
+        "era": "Industrial",
+        "tech": "food.hearth",
+        "workstation": "BLD-000031",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_pack_buckwheat",
+        "name": "Pack buckwheat stock into owned baskets",
+        "inputs": {
+          "cleaned_buckwheat_grain": 6,
+          "civilian_stock_woven_food_basket": 1
+        },
+        "outputs": {
+          "basket_packed_buckwheat": 6
+        },
+        "loss_units": 1,
+        "era": "Industrial",
+        "tech": "food.refined",
+        "workstation": "PBL-000033",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_cook_basket_packed_buckwheat",
+        "name": "Cook packed buckwheat meal",
+        "inputs": {
+          "basket_packed_buckwheat": 6,
+          "river_freshwater": 4,
+          "dry_firewood": 2
+        },
+        "outputs": {
+          "grain_porridge": 7
+        },
+        "loss_units": 5,
+        "era": "Industrial",
+        "tech": "food.hearth",
+        "workstation": "BLD-000031",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_pack_cassava",
+        "name": "Pack cassava stock into owned baskets",
+        "inputs": {
+          "cleaned_cassava_root": 6,
+          "civilian_stock_woven_food_basket": 1
+        },
+        "outputs": {
+          "basket_packed_cassava": 6
+        },
+        "loss_units": 1,
+        "era": "Industrial",
+        "tech": "food.refined",
+        "workstation": "PBL-000033",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane2_cook_basket_packed_cassava",
+        "name": "Cook packed cassava meal",
+        "inputs": {
+          "basket_packed_cassava": 6,
+          "yam_tuber": 3,
+          "river_freshwater": 4,
+          "dry_firewood": 2
+        },
+        "outputs": {
+          "dish_fufu": 7
+        },
+        "loss_units": 8,
+        "era": "Industrial",
+        "tech": "food.hearth",
+        "workstation": "BLD-000031",
+        "min_hours": 3,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_native_copper_refined_stock",
+        "name": "Manual native copper refining",
+        "inputs": {
+          "native_copper": 6,
+          "charcoal": 2,
+          "fireclay": 1
+        },
+        "outputs": {
+          "refined_copper": 4
+        },
+        "loss_units": 5,
+        "era": "Copper Age",
+        "tech": "metal.native_copper_refine",
+        "workstation": "BLD-000211",
+        "min_hours": 16,
+        "labor_hours": 10,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_cassiterite_tin_stock",
+        "name": "Manual cassiterite tin-stock batch",
+        "inputs": {
+          "cassiterite": 6,
+          "charcoal": 3,
+          "fireclay": 1
+        },
+        "outputs": {
+          "tin_ingot": 3
+        },
+        "loss_units": 7,
+        "era": "Bronze Age",
+        "tech": "metal.cassiterite_refine",
+        "workstation": "BLD-000212",
+        "min_hours": 18,
+        "labor_hours": 11,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_paid_copper_ingot",
+        "name": "Paid copper casting stock",
+        "inputs": {
+          "refined_copper": 6,
+          "charcoal": 2,
+          "fireclay": 1
+        },
+        "outputs": {
+          "copper_ingot": 5
+        },
+        "loss_units": 4,
+        "era": "Copper Age",
+        "tech": "metal.paid_copper_casting",
+        "workstation": "BLD-000221",
+        "min_hours": 16,
+        "labor_hours": 10,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_paid_bronze_ingot",
+        "name": "Paid bronze alloy stock",
+        "inputs": {
+          "copper_ingot": 4,
+          "tin_ingot": 1,
+          "charcoal": 2,
+          "fireclay": 1
+        },
+        "outputs": {
+          "bronze_ingot": 4
+        },
+        "loss_units": 4,
+        "era": "Bronze Age",
+        "tech": "metal.paid_bronze_casting",
+        "workstation": "BLD-000223",
+        "min_hours": 18,
+        "labor_hours": 11,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_paid_cast_bronze",
+        "name": "Paid cast bronze stock",
+        "inputs": {
+          "bronze_ingot": 4,
+          "charcoal": 1,
+          "fireclay": 1
+        },
+        "outputs": {
+          "cast_bronze": 3
+        },
+        "loss_units": 3,
+        "era": "Bronze Age",
+        "tech": "metal.paid_bronze_casting",
+        "workstation": "BLD-000223",
+        "min_hours": 14,
+        "labor_hours": 8,
+        "max_workers": 2
+      },
+      {
+        "id": "reclaim_owned_cotton_tunics",
+        "name": "Recover textile patches from owned cotton tunics",
+        "inputs": {
+          "apparel_cotton_tunic": 3
+        },
+        "outputs": {
+          "reclaimed_textile_patch": 2
+        },
+        "loss_units": 1,
+        "era": "Modern",
+        "tech": "fiber.reclaim_textile",
+        "workstation": "PBL-000038",
+        "min_hours": 6,
+        "labor_hours": 5,
+        "max_workers": 2
+      },
+      {
+        "id": "reclaim_owned_linen_loincloths",
+        "name": "Recover textile patches from owned woven loincloths",
+        "inputs": {
+          "apparel_early_woven_loincloth": 3
+        },
+        "outputs": {
+          "reclaimed_textile_patch": 2
+        },
+        "loss_units": 1,
+        "era": "Modern",
+        "tech": "fiber.reclaim_textile",
+        "workstation": "PBL-000038",
+        "min_hours": 6,
+        "labor_hours": 5,
+        "max_workers": 2
+      },
+      {
+        "id": "craft_reclaimed_patch_foot_wrap",
+        "name": "Craft reclaimed patch foot-wrap",
+        "inputs": {
+          "reclaimed_textile_patch": 2,
+          "hemp_rope": 1
+        },
+        "outputs": {
+          "reclaimed_patch_foot_wrap": 1
+        },
+        "loss_units": 2,
+        "era": "Modern",
+        "tech": "fiber.reclaim_textile",
+        "workstation": "PBL-000038",
+        "min_hours": 6,
+        "labor_hours": 5,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_prepare_hemp_fiber",
+        "name": "Prepare hemp fiber stock",
+        "inputs": {
+          "hemp_stalk": 6,
+          "river_freshwater": 2
+        },
+        "outputs": {
+          "hemp_fiber": 4
+        },
+        "loss_units": 4,
+        "era": "Neolithic",
+        "tech": "textile.bast_prepare",
+        "workstation": "BLD-000402",
+        "min_hours": 12,
+        "labor_hours": 8,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_spin_hemp_yarn",
+        "name": "Spin hemp yarn",
+        "inputs": {
+          "hemp_fiber": 4
+        },
+        "outputs": {
+          "hemp_yarn": 3
+        },
+        "loss_units": 1,
+        "era": "Neolithic",
+        "tech": "textile.bast_spin",
+        "workstation": "BLD-000412",
+        "min_hours": 6,
+        "labor_hours": 7,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_weave_hemp_cloth",
+        "name": "Weave hemp cloth",
+        "inputs": {
+          "hemp_yarn": 4
+        },
+        "outputs": {
+          "hemp_cloth": 3
+        },
+        "loss_units": 1,
+        "era": "Neolithic",
+        "tech": "textile.bast_weave",
+        "workstation": "BLD-000422",
+        "min_hours": 10,
+        "labor_hours": 9,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_spin_jute_yarn",
+        "name": "Spin jute yarn",
+        "inputs": {
+          "jute_fiber": 4
+        },
+        "outputs": {
+          "jute_yarn": 3
+        },
+        "loss_units": 1,
+        "era": "Neolithic",
+        "tech": "textile.bast_spin",
+        "workstation": "BLD-000416",
+        "min_hours": 6,
+        "labor_hours": 7,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_weave_jute_cloth",
+        "name": "Weave jute cloth",
+        "inputs": {
+          "jute_yarn": 4
+        },
+        "outputs": {
+          "jute_cloth": 3
+        },
+        "loss_units": 1,
+        "era": "Neolithic",
+        "tech": "textile.bast_weave",
+        "workstation": "BLD-000426",
+        "min_hours": 10,
+        "labor_hours": 9,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_spin_ramie_yarn",
+        "name": "Spin ramie yarn",
+        "inputs": {
+          "ramie_fiber": 4
+        },
+        "outputs": {
+          "ramie_yarn": 3
+        },
+        "loss_units": 1,
+        "era": "Neolithic",
+        "tech": "textile.bast_spin",
+        "workstation": "BLD-000417",
+        "min_hours": 6,
+        "labor_hours": 7,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_weave_ramie_cloth",
+        "name": "Weave ramie cloth",
+        "inputs": {
+          "ramie_yarn": 4
+        },
+        "outputs": {
+          "ramie_cloth": 3
+        },
+        "loss_units": 1,
+        "era": "Neolithic",
+        "tech": "textile.bast_weave",
+        "workstation": "BLD-000427",
+        "min_hours": 10,
+        "labor_hours": 9,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_prepare_nettle_fiber",
+        "name": "Prepare nettle fiber stock",
+        "inputs": {
+          "nettle_fiber": 4,
+          "river_freshwater": 2
+        },
+        "outputs": {
+          "prepared_nettle_fiber": 3
+        },
+        "loss_units": 3,
+        "era": "Neolithic",
+        "tech": "textile.bast_prepare",
+        "workstation": "BLD-000408",
+        "min_hours": 12,
+        "labor_hours": 8,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_spin_nettle_yarn",
+        "name": "Spin nettle yarn",
+        "inputs": {
+          "prepared_nettle_fiber": 3
+        },
+        "outputs": {
+          "nettle_yarn": 2
+        },
+        "loss_units": 1,
+        "era": "Neolithic",
+        "tech": "textile.bast_spin",
+        "workstation": "BLD-000418",
+        "min_hours": 6,
+        "labor_hours": 7,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_weave_nettle_cloth",
+        "name": "Weave nettle cloth",
+        "inputs": {
+          "nettle_yarn": 4
+        },
+        "outputs": {
+          "nettle_cloth": 3
+        },
+        "loss_units": 1,
+        "era": "Neolithic",
+        "tech": "textile.bast_weave",
+        "workstation": "BLD-000428",
+        "min_hours": 10,
+        "labor_hours": 9,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_prepare_bamboo_fiber",
+        "name": "Prepare bamboo fiber stock",
+        "inputs": {
+          "bamboo_culm": 8,
+          "river_freshwater": 2
+        },
+        "outputs": {
+          "bamboo_fiber": 4
+        },
+        "loss_units": 6,
+        "era": "Neolithic",
+        "tech": "textile.bast_prepare",
+        "workstation": "BLD-000409",
+        "min_hours": 12,
+        "labor_hours": 8,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_spin_bamboo_yarn",
+        "name": "Spin bamboo yarn",
+        "inputs": {
+          "bamboo_fiber": 4
+        },
+        "outputs": {
+          "bamboo_yarn": 3
+        },
+        "loss_units": 1,
+        "era": "Neolithic",
+        "tech": "textile.bast_spin",
+        "workstation": "BLD-000419",
+        "min_hours": 6,
+        "labor_hours": 7,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_weave_bamboo_cloth",
+        "name": "Weave bamboo cloth",
+        "inputs": {
+          "bamboo_yarn": 4
+        },
+        "outputs": {
+          "bamboo_cloth": 3
+        },
+        "loss_units": 1,
+        "era": "Neolithic",
+        "tech": "textile.bast_weave",
+        "workstation": "BLD-000429",
+        "min_hours": 10,
+        "labor_hours": 9,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_ret_flax_fiber",
+        "name": "Prepare flax fiber by paid retting",
+        "inputs": {
+          "flax_stalk": 6,
+          "river_freshwater": 3
+        },
+        "outputs": {
+          "flax_fiber": 4
+        },
+        "loss_units": 5,
+        "era": "Neolithic",
+        "tech": "textile.flax_ret",
+        "workstation": "BLD-000111",
+        "min_hours": 24,
+        "labor_hours": 6,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_wash_wool",
+        "name": "Wash wool stock",
+        "inputs": {
+          "sheep_wool": 6,
+          "river_freshwater": 3
+        },
+        "outputs": {
+          "washed_wool": 5
+        },
+        "loss_units": 4,
+        "era": "Neolithic",
+        "tech": "textile.wool_wash",
+        "workstation": "BLD-000097",
+        "min_hours": 8,
+        "labor_hours": 6,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_card_wool",
+        "name": "Card clean wool stock",
+        "inputs": {
+          "washed_wool": 5
+        },
+        "outputs": {
+          "carded_wool": 4
+        },
+        "loss_units": 1,
+        "era": "Iron Age",
+        "tech": "textile.wool_card",
+        "workstation": "BLD-000098",
+        "min_hours": 6,
+        "labor_hours": 6,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_spin_carded_wool",
+        "name": "Spin prepared wool into yarn",
+        "inputs": {
+          "carded_wool": 4
+        },
+        "outputs": {
+          "wool_yarn": 3
+        },
+        "loss_units": 1,
+        "era": "Iron Age",
+        "tech": "textile.wool_card",
+        "workstation": "BLD-000414",
+        "min_hours": 6,
+        "labor_hours": 7,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_bark_dye_linen",
+        "name": "Bark dye linen cloth stock",
+        "inputs": {
+          "linen_cloth": 3,
+          "oak_bark": 2,
+          "river_freshwater": 2,
+          "dry_firewood": 1
+        },
+        "outputs": {
+          "bark_dyed_linen_cloth": 2
+        },
+        "loss_units": 6,
+        "era": "Bronze Age",
+        "tech": "textile.bark_dye",
+        "workstation": "BLD-000431",
+        "min_hours": 16,
+        "labor_hours": 8,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_finish_linen_cloth",
+        "name": "Finish linen cloth stock",
+        "inputs": {
+          "linen_cloth": 3,
+          "river_freshwater": 2
+        },
+        "outputs": {
+          "finished_linen_cloth": 2
+        },
+        "loss_units": 3,
+        "era": "Neolithic",
+        "tech": "textile.finish_wash",
+        "workstation": "BLD-000441",
+        "min_hours": 8,
+        "labor_hours": 7,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_bark_dye_hemp",
+        "name": "Bark dye hemp cloth stock",
+        "inputs": {
+          "hemp_cloth": 3,
+          "oak_bark": 2,
+          "river_freshwater": 2,
+          "dry_firewood": 1
+        },
+        "outputs": {
+          "bark_dyed_hemp_cloth": 2
+        },
+        "loss_units": 6,
+        "era": "Bronze Age",
+        "tech": "textile.bark_dye",
+        "workstation": "BLD-000432",
+        "min_hours": 16,
+        "labor_hours": 8,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_finish_hemp_cloth",
+        "name": "Finish hemp cloth stock",
+        "inputs": {
+          "hemp_cloth": 3,
+          "river_freshwater": 2
+        },
+        "outputs": {
+          "finished_hemp_cloth": 2
+        },
+        "loss_units": 3,
+        "era": "Neolithic",
+        "tech": "textile.finish_wash",
+        "workstation": "BLD-000442",
+        "min_hours": 8,
+        "labor_hours": 7,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_bark_dye_cotton",
+        "name": "Bark dye cotton cloth stock",
+        "inputs": {
+          "cotton_cloth": 3,
+          "oak_bark": 2,
+          "river_freshwater": 2,
+          "dry_firewood": 1
+        },
+        "outputs": {
+          "bark_dyed_cotton_cloth": 2
+        },
+        "loss_units": 6,
+        "era": "Bronze Age",
+        "tech": "textile.bark_dye",
+        "workstation": "BLD-000433",
+        "min_hours": 16,
+        "labor_hours": 8,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_finish_cotton_cloth",
+        "name": "Finish cotton cloth stock",
+        "inputs": {
+          "cotton_cloth": 3,
+          "river_freshwater": 2
+        },
+        "outputs": {
+          "finished_cotton_cloth": 2
+        },
+        "loss_units": 3,
+        "era": "Neolithic",
+        "tech": "textile.finish_wash",
+        "workstation": "BLD-000443",
+        "min_hours": 8,
+        "labor_hours": 7,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_bark_dye_wool",
+        "name": "Bark dye wool cloth stock",
+        "inputs": {
+          "wool_cloth": 3,
+          "oak_bark": 2,
+          "river_freshwater": 2,
+          "dry_firewood": 1
+        },
+        "outputs": {
+          "bark_dyed_wool_cloth": 2
+        },
+        "loss_units": 6,
+        "era": "Bronze Age",
+        "tech": "textile.bark_dye",
+        "workstation": "BLD-000434",
+        "min_hours": 16,
+        "labor_hours": 8,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_finish_wool_cloth",
+        "name": "Finish wool cloth stock",
+        "inputs": {
+          "wool_cloth": 3,
+          "river_freshwater": 2
+        },
+        "outputs": {
+          "finished_wool_cloth": 2
+        },
+        "loss_units": 3,
+        "era": "Neolithic",
+        "tech": "textile.finish_wash",
+        "workstation": "BLD-000444",
+        "min_hours": 8,
+        "labor_hours": 7,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_bark_dye_jute",
+        "name": "Bark dye jute cloth stock",
+        "inputs": {
+          "jute_cloth": 3,
+          "oak_bark": 2,
+          "river_freshwater": 2,
+          "dry_firewood": 1
+        },
+        "outputs": {
+          "bark_dyed_jute_cloth": 2
+        },
+        "loss_units": 6,
+        "era": "Bronze Age",
+        "tech": "textile.bark_dye",
+        "workstation": "BLD-000436",
+        "min_hours": 16,
+        "labor_hours": 8,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_finish_jute_cloth",
+        "name": "Finish jute cloth stock",
+        "inputs": {
+          "jute_cloth": 3,
+          "river_freshwater": 2
+        },
+        "outputs": {
+          "finished_jute_cloth": 2
+        },
+        "loss_units": 3,
+        "era": "Neolithic",
+        "tech": "textile.finish_wash",
+        "workstation": "BLD-000446",
+        "min_hours": 8,
+        "labor_hours": 7,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_bark_dye_ramie",
+        "name": "Bark dye ramie cloth stock",
+        "inputs": {
+          "ramie_cloth": 3,
+          "oak_bark": 2,
+          "river_freshwater": 2,
+          "dry_firewood": 1
+        },
+        "outputs": {
+          "bark_dyed_ramie_cloth": 2
+        },
+        "loss_units": 6,
+        "era": "Bronze Age",
+        "tech": "textile.bark_dye",
+        "workstation": "BLD-000437",
+        "min_hours": 16,
+        "labor_hours": 8,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_finish_ramie_cloth",
+        "name": "Finish ramie cloth stock",
+        "inputs": {
+          "ramie_cloth": 3,
+          "river_freshwater": 2
+        },
+        "outputs": {
+          "finished_ramie_cloth": 2
+        },
+        "loss_units": 3,
+        "era": "Neolithic",
+        "tech": "textile.finish_wash",
+        "workstation": "BLD-000447",
+        "min_hours": 8,
+        "labor_hours": 7,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_bark_dye_nettle",
+        "name": "Bark dye nettle cloth stock",
+        "inputs": {
+          "nettle_cloth": 3,
+          "oak_bark": 2,
+          "river_freshwater": 2,
+          "dry_firewood": 1
+        },
+        "outputs": {
+          "bark_dyed_nettle_cloth": 2
+        },
+        "loss_units": 6,
+        "era": "Bronze Age",
+        "tech": "textile.bark_dye",
+        "workstation": "BLD-000438",
+        "min_hours": 16,
+        "labor_hours": 8,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_finish_nettle_cloth",
+        "name": "Finish nettle cloth stock",
+        "inputs": {
+          "nettle_cloth": 3,
+          "river_freshwater": 2
+        },
+        "outputs": {
+          "finished_nettle_cloth": 2
+        },
+        "loss_units": 3,
+        "era": "Neolithic",
+        "tech": "textile.finish_wash",
+        "workstation": "BLD-000448",
+        "min_hours": 8,
+        "labor_hours": 7,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_bark_dye_bamboo",
+        "name": "Bark dye bamboo cloth stock",
+        "inputs": {
+          "bamboo_cloth": 3,
+          "oak_bark": 2,
+          "river_freshwater": 2,
+          "dry_firewood": 1
+        },
+        "outputs": {
+          "bark_dyed_bamboo_cloth": 2
+        },
+        "loss_units": 6,
+        "era": "Bronze Age",
+        "tech": "textile.bark_dye",
+        "workstation": "BLD-000439",
+        "min_hours": 16,
+        "labor_hours": 8,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_finish_bamboo_cloth",
+        "name": "Finish bamboo cloth stock",
+        "inputs": {
+          "bamboo_cloth": 3,
+          "river_freshwater": 2
+        },
+        "outputs": {
+          "finished_bamboo_cloth": 2
+        },
+        "loss_units": 3,
+        "era": "Neolithic",
+        "tech": "textile.finish_wash",
+        "workstation": "BLD-000449",
+        "min_hours": 8,
+        "labor_hours": 7,
+        "max_workers": 2
+      },
+      {
+        "id": "domestic_weave_wool_rug",
+        "name": "Weave wool rug stock",
+        "inputs": {
+          "wool_yarn": 10,
+          "flax_yarn": 2
+        },
+        "outputs": {
+          "woven_wool_rug": 1
+        },
+        "loss_units": 11,
+        "era": "Classical",
+        "tech": "textile.rug_weave",
+        "workstation": "PBL-000091",
+        "min_hours": 16,
+        "labor_hours": 12,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane3_mix_cattle_fodder",
+        "name": "Cattle fodder preparation",
+        "inputs": {
+          "barley": 6,
+          "bread_wheat_straw": 4
+        },
+        "outputs": {
+          "prepared_cattle_fodder": 8
+        },
+        "loss_units": 2,
+        "era": "Neolithic",
+        "tech": "food.mill",
+        "workstation": "BLD-000075",
+        "min_hours": 4,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane3_mix_sheep_fodder",
+        "name": "Sheep fodder preparation",
+        "inputs": {
+          "oats": 6,
+          "bread_wheat_straw": 4
+        },
+        "outputs": {
+          "prepared_sheep_fodder": 8
+        },
+        "loss_units": 2,
+        "era": "Neolithic",
+        "tech": "food.mill",
+        "workstation": "BLD-000075",
+        "min_hours": 4,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane3_mix_goat_fodder",
+        "name": "Goat fodder preparation",
+        "inputs": {
+          "millet": 6,
+          "bread_wheat_straw": 4
+        },
+        "outputs": {
+          "prepared_goat_fodder": 8
+        },
+        "loss_units": 2,
+        "era": "Neolithic",
+        "tech": "food.mill",
+        "workstation": "BLD-000075",
+        "min_hours": 4,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane3_mix_pig_fodder",
+        "name": "Pig fodder preparation",
+        "inputs": {
+          "barley": 5,
+          "potato": 5
+        },
+        "outputs": {
+          "prepared_pig_fodder": 8
+        },
+        "loss_units": 2,
+        "era": "Neolithic",
+        "tech": "food.mill",
+        "workstation": "BLD-000075",
+        "min_hours": 4,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane3_mix_chicken_fodder",
+        "name": "Chicken fodder preparation",
+        "inputs": {
+          "maize": 6,
+          "millet": 4
+        },
+        "outputs": {
+          "prepared_chicken_fodder": 8
+        },
+        "loss_units": 2,
+        "era": "Neolithic",
+        "tech": "food.mill",
+        "workstation": "BLD-000075",
+        "min_hours": 4,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane3_mix_duck_fodder",
+        "name": "Duck fodder preparation",
+        "inputs": {
+          "maize": 6,
+          "pea": 4
+        },
+        "outputs": {
+          "prepared_duck_fodder": 8
+        },
+        "loss_units": 2,
+        "era": "Neolithic",
+        "tech": "food.mill",
+        "workstation": "BLD-000075",
+        "min_hours": 4,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane3_mix_horse_fodder",
+        "name": "Horse fodder preparation",
+        "inputs": {
+          "oats": 6,
+          "barley": 4
+        },
+        "outputs": {
+          "prepared_horse_fodder": 8
+        },
+        "loss_units": 2,
+        "era": "Neolithic",
+        "tech": "food.mill",
+        "workstation": "BLD-000075",
+        "min_hours": 4,
+        "labor_hours": 4,
+        "max_workers": 2
+      },
+      {
+        "id": "foodlane3_mix_water_buffalo_fodder",
+        "name": "Water Buffalo fodder preparation",
+        "inputs": {
+          "barley": 6,
+          "bread_wheat_straw": 4
+        },
+        "outputs": {
+          "prepared_water_buffalo_fodder": 8
+        },
+        "loss_units": 2,
+        "era": "Neolithic",
+        "tech": "food.mill",
+        "workstation": "BLD-000075",
+        "min_hours": 4,
+        "labor_hours": 4,
+        "max_workers": 2
+      }
+    ]
+  },
+  "scope": "Exact abstract city-builder stock, source-backed paid named production only. No real engineering instructions."
+}

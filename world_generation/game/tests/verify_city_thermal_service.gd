@@ -47,7 +47,7 @@ func _complete(a:Dictionary,ids:Array,techs:Array=[])->bool:
 
 func run()->void:
 	def_data=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"));catalog=Catalog.new()
-	check(Thermal.spec("HUT-000130").is_empty() and Thermal.spec("PBL-000147").is_empty(),"No unsupported electric AC or district plant")
+	check(Thermal.spec("HUT-000130").is_empty() and Thermal.spec("PBL-000147").mode=="dual","No unsupported electric AC; district thermal refuge has finite dual mode")
 	var a:=setup(20.0,{"hazelnut":2500,"spring_water":2500,"dry_firewood":2})
 	var hearth:=_place(a,Thermal.HEAT_ID,8.0,0.0)
 	var house:=_place(a,"BLD-000001",60.0,0.0)

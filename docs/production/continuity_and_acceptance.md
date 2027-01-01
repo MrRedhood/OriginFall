@@ -579,3 +579,9 @@ See [exact 20-commit review](agent_review_evening_20270101.md). Genuine narrow i
 
 ### Overnight batch 2 (Jan 2 target build)
 [Real implementation and test details](overnight_playable_batch2_20270102.md). Final combined compiler 17,704 checks, zero failures, 1,106 functional developer plans / 1,267 reference-only, 94 operational research families, 782 executable recipes, 722 source-chain witnesses. New real paid research, field, medical information/care, memorial, merchant, liquid and crop plot owners. Correct historical 855 builder audit, full old V1 exact save digest metadata compare, and obsolete linked visual shortcut. Native CI still needs full green on exact revision.
+
+### 23:05 IST universal direct APK and 23:08 future task isolation
+Delivered the exact original-source 502ae8fa developer APK with 4 ABI libraries, 611 actual ETC2 textures and direct Library link (no ZIP); 458,586,266 bytes. Exact new package static verification green; physical device smoke pending. Aman replaced all previous Astra and Antigravity task queues with isolated 32+32 future-only tasks at be70a27d; archived both old lists and preserved append-only handovers. No external-agent future work may change the 6 AM APK.
+
+### Overnight batch 3 — next tested checkpoint
+[Exact evidence](overnight_playable_batch3_20270102.md). Developer 1,269 playable/1,106 reference-only, 870/82 recipes, 95/5 research families and 790 source-chain witnesses. Current compiled source with genuine named work and finite stock, 18,552/18,552. Stock category guard correction for Food ingredients and Livestock provisions verified 5,312/5,312. Native OriginAI unsupported x86 remains optional QA only; universal standalone includes four CPU architectures. Wait for exact V1 CI and physical test; direct 23:05 APK remains immutable.

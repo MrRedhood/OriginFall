@@ -61,16 +61,27 @@ static func to_geo(x: float, z: float, side_m: int = SIDE_M) -> Array[float]:
 	var half := float(side_m) * 0.5
 	return [(half - z) / COMPAT_RADIUS, (x - half) / COMPAT_RADIUS]
 
+# Angle compatibility codecs and JSON round-trips can differ by a few
+# nanometres, which must not silently change exact integer region/chunk
+# ownership after saving. Use the existing sub-micrometre outer-boundary
+# tolerance only at mathematical grid edges; do not quantize regular
+# positions or accept a neighboring region in the save validator.
+const ADAPTER_BOUNDARY_EPS_M:float=1e-7
+static func _canonical_adapter_axis(value:float,side_m:int)->float:
+	if not is_finite(value):return value
+	var region_edge:float=roundf(value/REGION_M)*REGION_M
+	if region_edge>=0.0 and region_edge<=side_m and absf(value-region_edge)<ADAPTER_BOUNDARY_EPS_M:return region_edge
+	var chunk_edge:float=roundf(value/CHUNK_M)*CHUNK_M
+	if chunk_edge>=0.0 and chunk_edge<=side_m and absf(value-chunk_edge)<ADAPTER_BOUNDARY_EPS_M:return chunk_edge
+	return value
+
 static func from_geo(lat: float, lon: float, side_m: int = SIDE_M) -> Array[float]:
 	var half := float(side_m) * 0.5
 	var x:=half+lon*COMPAT_RADIUS
 	var z:=half-lat*COMPAT_RADIUS
-	# Correct double-rounding only at exact outer boundary projections.
-	if absf(x)<1e-7:x=0.0
-	if absf(z)<1e-7:z=0.0
-	if absf(x-side_m)<1e-7:x=side_m
-	if absf(z-side_m)<1e-7:z=side_m
-	return [x,z]
+	# The side lengths are integer REGION_M multiples, so the same exact
+	# rule also preserves the previous exclusive outer-boundary behavior.
+	return [_canonical_adapter_axis(x,side_m),_canonical_adapter_axis(z,side_m)]
 
 static func bound_meters(x: float, z: float, side_m: int = SIDE_M) -> Array[float]:
 	# Upper world boundary is exclusive. The 1 cm margin tolerates float32

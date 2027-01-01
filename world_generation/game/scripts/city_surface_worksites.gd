@@ -2,6 +2,7 @@ extends RefCounted
 ## One owned loose-source authority, one shared receipt sequence, no simulated
 ## quarry reserves. The worksite adds voluntary local labor, not a new stock pool.
 const Catalog=preload("res://game/scripts/city_surface_worksite_catalog.gd")
+const Forage=preload("res://game/scripts/city_forage_worksite_aliases.gd")
 const Loose=preload("res://game/scripts/loose_sources.gd")
 const MAX_DAY:=40000000
 const MAX_SITES:=128
@@ -32,7 +33,7 @@ func _boundary(day:int)->bool:return _build!=null and _stock!=null and _loose!=n
 func _record(id:String)->Dictionary:
 	if _build==null:return {}
 	var r:Dictionary=_build.get_instance(id)
-	if r.is_empty() or not Catalog.has(str(r.get("definition_id"))) or r.get("status") not in ["complete","repairing"]:return {}
+	if r.is_empty() or not (Catalog.has(str(r.get("definition_id"))) or Forage.admitted(_build,r)) or r.get("status") not in ["complete","repairing"]:return {}
 	return r
 func _local(r:Dictionary,lat:float,lon:float)->bool:
 	if r.is_empty() or not is_finite(lat) or not is_finite(lon) or absf(lat)>PI/2 or absf(lon)>PI:return false
@@ -42,9 +43,10 @@ func _camp_route(r:Dictionary,day:int)->bool:
 	if not _build.camp_center is Array or _build.camp_center.size()!=2:return false
 	return Loose.dry_pebble_route(_world,float(_build.camp_center[0]),float(_build.camp_center[1]),r,day)
 func _source(id:String)->Dictionary:
-	if not id.begins_with("SITE:") or id.length()>120:return {}
+	if not (id.begins_with("SITE:") or id.begins_with("SEED:") or id.begins_with("herbs:SEED:") or id.begins_with("crops:SEED:")) or id.length()>120:return {}
 	var d:Dictionary=_loose._definition(id,{})
-	if d.is_empty() or d.get("kind") not in ["stone","surface_geology"] or int(d.get("interval",-1))!=0 or int(d.get("rate",-1))!=0:return {}
+	if d.is_empty():return {}
+	if not (d.get("kind") in ["wild_seed","area_forage"] or (d.get("kind") in ["stone","surface_geology"] and int(d.get("interval",-1))==0 and int(d.get("rate",-1))==0)):return {}
 	if _world.has_method("valid_location") and not _world.valid_location(float(d.lat),float(d.lon)):return {}
 	return d
 func _source_route(row:Dictionary,source:Dictionary,day:int)->bool:
@@ -54,22 +56,51 @@ func _foreign_binding(source_id:String,station:String)->bool:
 	for id in _bindings:
 		if id!=station and _bindings[id].source_id==source_id:return true
 	return false
+func _matches_source(row:Dictionary,source:Dictionary)->bool:
+	if row.is_empty() or source.is_empty():return false
+	var id:=str(row.definition_id)
+	if Forage.has(id):return Forage.supports(id,source,_world)
+	return source.get("kind") in ["stone","surface_geology"] and Catalog.supports(id,str(source.get("resource_id","")))
+func _source_units(row:Dictionary,source:Dictionary)->int:
+	return 4 if Forage.has(str(row.get("definition_id",""))) and source.get("kind")=="wild_seed" else MAX_UNITS
 func _source_quote(station:String,row:Dictionary,source:Dictionary,day:int,era:String)->Dictionary:
-	if source.is_empty() or not Catalog.supports(str(row.get("definition_id")),str(source.get("resource_id"))):return {"ready":false,"reason":"Source material does not fit this worksite"}
+	if not _matches_source(row,source):return {"ready":false,"reason":"Source material does not fit this worksite"}
 	if _foreign_binding(source.id,station):return {"ready":false,"reason":"Source already linked to another local worksite"}
 	if not _source_route(row,source,day):return {"ready":false,"reason":"No safe dry route within 96 m"}
 	if not _build.vegetation_occupation(float(source.lat),float(source.lon),0.0).is_empty():return {"ready":false,"reason":"Source is covered by construction"}
 	if not _camp_route(row,day):return {"ready":false,"reason":"No safe local worker route from camp within 96 m"}
+	if Forage.has(str(row.definition_id)):
+		return _loose.quote(source.id,float(source.lat),float(source.lon),era,true,true)
 	return _loose.quote(source.id,float(row.lat),float(row.lon),era,true)
 func _choices(station:String,row:Dictionary,day:int,era:String)->Array:
 	var out:Array=[];var seen:Dictionary={}
+	if Forage.has(str(row.definition_id)):
+		# At most 49 deterministic 32m cells. Paid local camp and worker
+		# route still required; no full-map seed search or new source stock.
+		var mode:=Forage.mode(str(row.definition_id))
+		for z in range(-3,4):
+			for x in range(-3,4):
+				var point:Array=_world.geodesic(float(row.lat),float(row.lon),x*Forage.SeedSites.CELL_M,z*Forage.SeedSites.CELL_M)
+				var seed:=Forage.SeedSites.cell_id(_world,point[0],point[1])
+				if seed.is_empty():continue
+				var id:=seed if mode=="seed" else mode+":"+seed
+				var d:=_source(id)
+				if d.is_empty() or seen.has(id) or not _matches_source(row,d):continue
+				seen[id]=true
+				var distance:float=_world.distance_m(float(row.lat),float(row.lon),float(d.lat),float(d.lon))
+				if not is_finite(distance) or distance>REACH:continue
+				var q:=_source_quote(station,row,d,day,era)
+				var stock:int=int(_loose.sites.get(id,{}).get("remaining",d.capacity))
+				out.append({"id":id,"resource_id":d.resource_id,"resource":str(_stock.resource(d.resource_id).get("name",d.resource_id)),"stock":stock,"available":int(q.get("available",0)),"distance_m":distance,"reason":str(q.get("reason","")),"bind_ready":bool(q.get("ready",false))})
+		out.sort_custom(func(a,b):return a.distance_m<b.distance_m if a.distance_m!=b.distance_m else a.id<b.id)
+		return out
 	for z in range(-2,3):
 		for x in range(-2,3):
 			var point:Array=_world.geodesic(float(row.lat),float(row.lon),x*Loose.CELL_M,z*Loose.CELL_M)
 			if _world.has_method("valid_location") and not _world.valid_location(point[0],point[1]):continue
 			var ij:=Loose.source_indices(_world,point[0],point[1])
 			var d:=Loose.geographic_source(_world,ij[0],ij[1])
-			if d.is_empty() or seen.has(d.id) or not Catalog.supports(str(row.definition_id),str(d.resource_id)):continue
+			if d.is_empty() or seen.has(d.id) or not _matches_source(row,d):continue
 			seen[d.id]=true
 			var distance:float=_world.distance_m(float(row.lat),float(row.lon),float(d.lat),float(d.lon))
 			if not is_finite(distance) or distance>REACH:continue
@@ -92,7 +123,7 @@ func view(instance:String,lat:float,lon:float,day:int,era:String)->Dictionary:
 		if not d.is_empty():
 			var q:=_source_quote(instance,row,d,day,era) if ready else {}
 			selected={"id":d.id,"resource_id":d.resource_id,"resource":str(_stock.resource(d.resource_id).get("name",d.resource_id)),"stock":int(_loose.sites.get(d.id,{}).get("remaining",d.capacity)),"available":int(q.get("available",0)),"reason":str(q.get("reason",reason)),"bind_ready":bool(q.get("ready",false))}
-	return {"kind":"surface_collection","id":instance,"definition_id":row.definition_id,"ready":ready,"reason":reason,"binding":binding,"selected":selected,"candidates":candidates,"worker_limit":MAX_WORKERS_PER_SITE,"units_per_worker":MAX_UNITS}
+	return {"kind":"wilderness_collection" if Forage.has(str(row.definition_id)) else "surface_collection","id":instance,"definition_id":row.definition_id,"ready":ready,"reason":reason,"binding":binding,"selected":selected,"candidates":candidates,"worker_limit":MAX_WORKERS_PER_SITE,"units_per_worker":4 if Forage.mode(str(row.definition_id))=="seed" else MAX_UNITS}
 func bind_source(instance:String,source_id:String,lat:float,lon:float,day:int,era:String)->Dictionary:
 	var row:=_record(instance)
 	if not _local(row,lat,lon) or not _build.is_operational(instance) or not synchronized(day) or not _boundary(day):return _fail("Complete accessible worksite and completed day required")
@@ -140,9 +171,10 @@ func advance_day(day:int,worker_ids:Array,era:String,serial:int)->Dictionary:
 			if worker_index>=worker_ids.size() or _history.size()>=MAX_HISTORY or serial>=Loose.MAX_RECEIPTS:break
 			var q:=_source_quote(station,row,d,day,era)
 			if not q.get("ready",false):break
-			var units:=mini(MAX_UNITS,int(q.available));var requested:="manual:"+str(serial+1)
+			var units:=mini(_source_units(row,d),int(q.available));var requested:="manual:"+str(serial+1)
 			if units<=0:break
-			var result:Dictionary=_loose.gather({"api":1,"action":"gather_loose","request_id":requested,"source_id":d.id,"quantity":units},float(row.lat),float(row.lon),era,true)
+			var forage:=Forage.has(str(row.definition_id))
+			var result:Dictionary=_loose.gather({"api":1,"action":"gather_loose","request_id":requested,"source_id":d.id,"quantity":units},float(d.lat) if forage else float(row.lat),float(d.lon) if forage else float(row.lon),era,true,forage)
 			if not result.ok:break
 			if result.get("replayed",false):return _fail("Unexpected repeated surface work receipt",serial)
 			serial+=1
@@ -174,11 +206,11 @@ func restore(raw:Variant,completed_day:int,loose_serial:int)->bool:
 		var d:=_source(b.source_id)
 		# Historical binding survives later weather or occupation. There must
 		# still be a genuine immutable source identity within local reach.
-		if d.is_empty() or not Catalog.supports(r.definition_id,d.resource_id) or _world.distance_m(r.lat,r.lon,d.lat,d.lon)>REACH:return false
+		if d.is_empty() or not _matches_source(r,d) or _world.distance_m(r.lat,r.lon,d.lat,d.lon)>REACH:return false
 		bindings[id]={"source_id":b.source_id,"bound_day":int(b.bound_day)};bound[b.source_id]=true
 	var history:Array=[];var seen:Dictionary={};var receipts:Dictionary={};var prior_day:=0;var prior_station:="";var prior_serial:=0;var daily:=0;var site_workers:=0
 	for proof_row in raw.history:
-		if not proof_row is Dictionary or proof_row.size()!=8 or not proof_row.get("entity_id") is String or proof_row.entity_id.is_empty() or proof_row.entity_id.length()>120 or not proof_row.get("station") is String or not proof_row.get("source_id") is String or not proof_row.get("resource_id") is String or not proof_row.get("request_id") is String or not proof_row.get("receipt_id") is String or not _whole(proof_row.get("day"),1,completed_day) or not _whole(proof_row.get("units"),1,MAX_UNITS):return false
+		if not proof_row is Dictionary or proof_row.size()!=8 or not proof_row.get("entity_id") is String or proof_row.entity_id.is_empty() or proof_row.entity_id.length()>120 or not proof_row.get("station") is String or not proof_row.get("source_id") is String or not proof_row.get("resource_id") is String or not proof_row.get("request_id") is String or not proof_row.get("receipt_id") is String or not _whole(proof_row.get("day"),1,completed_day) or not _whole(proof_row.get("units"),1,4):return false
 		var r:=_record(proof_row.station);var day:=int(proof_row.day);var worker:String=proof_row.entity_id
 		var req:String=proof_row.request_id;var parts:=req.split(":")
 		if r.is_empty() or day<=int(r.created_day) or parts.size()!=2 or parts[0]!="manual" or not parts[1].is_valid_int():return false
@@ -191,14 +223,29 @@ func restore(raw:Variant,completed_day:int,loose_serial:int)->bool:
 		daily+=1;site_workers+=1
 		if daily>MAX_WORKERS or site_workers>MAX_WORKERS_PER_SITE:return false
 		var d:=_source(proof_row.source_id)
-		if d.is_empty() or d.resource_id!=proof_row.resource_id or not Catalog.supports(r.definition_id,d.resource_id) or not _source_route(r,d,day) or not _camp_route(r,day):return false
+		if d.is_empty() or d.resource_id!=proof_row.resource_id or not _matches_source(r,d) or int(proof_row.units)>_source_units(r,d) or not _source_route(r,d,day) or not _camp_route(r,day):return false
 		var rec:Dictionary=_loose.receipts.get(req,{})
 		if rec.get("request_id")!=req or rec.get("receipt_id")!=proof_row.receipt_id or rec.get("source_id")!=proof_row.source_id or rec.get("resource_id")!=proof_row.resource_id or int(rec.get("units",-1))!=int(proof_row.units) or int(rec.get("day",-1))!=day or int(rec.get("production_hour",-1))!=day*24:return false
-		var built:Dictionary=_stock.reservation("build:"+proof_row.station+":stage:1")
+		var stage:int=1
+		if Forage.has(str(r.definition_id)):stage=_build.definition(str(r.definition_id)).stages.size()-1
+		var built:Dictionary=_stock.reservation("build:"+proof_row.station+":stage:"+str(stage))
 		if built.get("status")!="consumed" or int(built.get("hour",-1))<0 or int(built.hour)>day*24:return false
 		var copy:Dictionary=proof_row.duplicate(true);copy.day=day;copy.units=int(copy.units);history.append(copy)
 		seen[worker+":"+str(day)]=true;receipts[req]=true;prior_day=day;prior_station=proof_row.station;prior_serial=serial
 	# No authoritative mutation before the entire linked history validates.
 	_bindings=bindings;_history.clear();_by_worker_day.clear();_by_day.clear();_worker_history.clear();last_day=completed_day
 	for row in history:_history_add(row)
+	return true
+
+
+func validate_forage_research(purchased:Dictionary)->bool:
+	var ids:Dictionary={}
+	for id in _bindings:ids[id]=true
+	for row in _history:ids[row.station]=true
+	for id in ids:
+		var r:=_record(str(id));var type:=str(r.get("definition_id",""))
+		if not Forage.has(type):continue
+		if not Forage.admitted(_build,r):return false
+		var gate:=Forage.gate(type)
+		if _build.research_family(type)!=gate or not gate.is_empty() and (not purchased.has(gate) or int(purchased[gate])>int(r.created_day)):return false
 	return true

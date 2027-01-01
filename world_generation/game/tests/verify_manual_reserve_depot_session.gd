@@ -95,7 +95,7 @@ func run()->void:
 		var current:=checkpoint();current.construction.catalog_fingerprint=saved.construction.catalog_fingerprint
 		check(current==saved and s.construction.local_cache_view(id,site.lat,site.lon,day).used==25,"Exact paid held-lot/worker/research state after cross-tier migration")
 		var admitted:Dictionary=s.construction._predecessor_definition_ids(saved.construction.catalog_fingerprint)
-		check(admitted.size()==2366 and admitted.has(Reserve.ID) and not admitted.has("BLD-930005") and not admitted.has("BLD-930009"),"Exact compact alternate authorizes only its own historical IDs")
+		check(admitted.size()==2368 and admitted.has("BLD-920002") and admitted.has("BLD-920003") and admitted.has(Reserve.ID) and not admitted.has("BLD-930005") and not admitted.has("BLD-930009"),"Exact compact alternate authorizes only its own historical IDs")
 		var forged:=saved.duplicate(true)
 		for row in forged.construction.buildings:
 			if row.id==id:row.definition_id="BLD-930005"

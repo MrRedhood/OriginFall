@@ -1,4 +1,5 @@
 extends RefCounted
+const PenAliases=preload("res://game/scripts/city_livestock_housing_aliases.gd")
 ## Existing archived asset identities, now buildable procedural plot
 ## exterior variants. Dimensions, materials and labor derive from a bounded
 ## immutable rectangle; no 40,000 generated definitions or per-tile Nodes.
@@ -14,8 +15,14 @@ const FARM_CROPS:={"PBL-000114":["rice"],"PBL-000113":["sugarcane_stalk"],"PBL-0
 const FARM_NAMES:={"PBL-000115":"General Crop Farm","PBL-000114":"Rice Paddy Farm","PBL-000113":"Sugarcane Farm","PBL-000208":"Cotton Farm","PBL-000209":"Flax Farm","PBL-000119":"Oilseed Farm"}
 const NAMES:={PASTURE:"Rotational Grazing Pasture",BARN:"Cattle Barn & Feed Yard","PBL-000093":"Turkey Nesting Paddock","PBL-000098":"Ostrich Paddock & Shade","PBL-000099":"Poultry Coop Pasture","PBL-000204":"Draft-Animal Care Barn"}
 const ALLOWED_SPECIES={PASTURE:["sheep","goat","cattle","horse","donkey","water_buffalo","pig","mule","emu","dog","cat"],BARN:["cattle","water_buffalo"],"PBL-000093":["turkey"],"PBL-000098":["ostrich"],"PBL-000099":["chicken","duck","muscovy_duck","goose","turkey","quail","guinea_fowl","pigeon","peafowl"],"PBL-000204":["horse","mule","donkey"]}
-static func supports_species(id:String,species:String)->bool:return species in ALLOWED_SPECIES.get(id,[])
-static func has_shelter(id:String)->bool:return id in [BARN,"PBL-000098","PBL-000099","PBL-000204"]
+static func livestock_ids()->Array:return LIVESTOCK_IDS+PenAliases.ids()
+static func is_livestock_site(id:String)->bool:return id in LIVESTOCK_IDS or PenAliases.has(id)
+static func livestock_species(id:String)->Array:return PenAliases.species(id) if PenAliases.has(id) else ALLOWED_SPECIES.get(id,[])
+static func supports_species(id:String,species:String)->bool:return species in livestock_species(id)
+static func livestock_name(id:String)->String:return PenAliases.name(id) if PenAliases.has(id) else str(NAMES.get(id,""))
+static func valid_livestock_size(w:Variant,d:Variant,id:String)->bool:return PenAliases.valid_size(id,w,d) if PenAliases.has(id) else id in LIVESTOCK_IDS and valid_size(w,d,id)
+static func pen_record(r:Dictionary)->Dictionary:return PenAliases.normalized_record(r) if is_livestock_site(str(r.get("definition_id",""))) else {}
+static func has_shelter(id:String)->bool:return PenAliases.shelter(id) or id in [BARN,"PBL-000098","PBL-000099","PBL-000204"]
 static func is_plot(id:String)->bool:return id in IDS
 static func is_farm(id:String)->bool:return id in FARM_IDS
 static func is_storage_yard(id:String)->bool:return id==STORAGE_YARD
@@ -82,7 +89,9 @@ static func valid_surface(value:Variant,w:int,d:int)->bool:
 		if not (height is int or height is float) or not is_finite(float(height)) or absf(float(height))>1000:return false
 	return true
 static func mesh(id:String,w:int,d:int,heights:Array=[])->ArrayMesh:
-	if not is_plot(id) or not valid_size(w,d,id):return null
+	if PenAliases.has(id):
+		if not valid_livestock_size(w,d,id):return null
+	elif not is_plot(id) or not valid_size(w,d,id):return null
 	if is_storage_yard(id):return _yard_mesh(w,d,heights)
 	if is_farm(id):return _farm_mesh(id,w,d,heights)
 	var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)

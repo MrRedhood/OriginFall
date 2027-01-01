@@ -2,6 +2,21 @@ name: OriginFall Android V1 core export
 
 on:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      signed_release:
+        description: Export a signed non-debug standalone V1 candidate via the manual release workflow.
+        type: boolean
+        default: false
+    secrets:
+      KEYSTORE_BASE64:
+        required: false
+      KEYSTORE_PASSWORD:
+        required: false
+      KEY_ALIAS:
+        required: false
+      KEY_PASSWORD:
+        required: false
   push:
     branches: [main, fix/live-placement-tile-quote]
     paths:
@@ -28,8 +43,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: originfall-v1-android-${{ github.ref }}
-  cancel-in-progress: true
+  group: originfall-v1-android-${{ github.ref }}-${{ inputs.signed_release && 'signed' || 'debug' }}
+  cancel-in-progress: ${{ !inputs.signed_release }}
 
 jobs:
   build:
@@ -37,6 +52,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
+      - name: Require signing credentials for signed candidate only
+        if: inputs.signed_release == true
+        env:
+          READY: ${{ secrets.KEYSTORE_BASE64 != '' && secrets.KEYSTORE_PASSWORD != '' && secrets.KEY_ALIAS != '' && secrets.KEY_PASSWORD != '' }}
+        run: |
+          test "$READY" = true || { echo "::error::Set the four release signing secrets before starting a signed candidate"; exit 1; }
       - name: Read exact V1 source and build contracts
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -78,6 +99,7 @@ jobs:
             /world_generation/tests/fixtures/production_catalog_848.json
             /world_generation/tests/fixtures/production_catalog_850.json
             /world_generation/tests/fixtures/production_catalog_855.json
+            /world_generation/tests/fixtures/production_catalog_864.json
             /world_generation/tests/fixtures/village_meeting_pre_activation.json
             /world_generation/tests/fixtures/village_latrine_pre_activation.json
             /world_generation/tests/fixtures/winnowing_yard_pre_activation.json
@@ -124,6 +146,7 @@ jobs:
           test "$(git hash-object world_generation/tests/fixtures/production_catalog_848.json)" = 60e3d2dba15cd6eb8d7f8a4971214f7354bf5a3e
           test "$(git hash-object world_generation/tests/fixtures/production_catalog_850.json)" = 2089326f32768a458a7d42180298ecb968a49248
           test "$(git hash-object world_generation/tests/fixtures/production_catalog_855.json)" = d9f65ca7331d12b47cd062f82424e6e23d7a9627
+          test "$(git hash-object world_generation/tests/fixtures/production_catalog_864.json)" = 3fe0ac13503d0bb89c3c90123242e799f4b904cc
           test "$(git hash-object world_generation/tests/fixtures/production_catalog_846.json)" = 088c785efe991000281bc985ee661836d9b3f1a8
           test "$(git hash-object world_generation/tests/fixtures/village_meeting_pre_activation.json)" = ea4aca385a9b77596f8348d4f5a18ac27ff0414d
           test "$(git hash-object world_generation/tests/fixtures/village_latrine_pre_activation.json)" = 1853fed9363e4a1a52a59f0354247604af319ebe
@@ -239,7 +262,7 @@ jobs:
           stage="$RUNNER_TEMP/v1-export"
           reports="$RUNNER_TEMP/v1-reports"
           mkdir -p "$stage/game/tests" "$stage/tests/fixtures"
-          cp world_generation/tests/fixtures/{confirm_camp.gd,production_catalog_522.json,production_catalog_652.json,production_catalog_682.json,production_catalog_683.json,production_catalog_742.json,production_catalog_787.json,production_catalog_789.json,production_catalog_800.json,production_catalog_842.json,production_catalog_843.json,production_catalog_846.json,production_catalog_848.json,production_catalog_850.json,production_catalog_855.json,village_meeting_pre_activation.json,village_latrine_pre_activation.json,winnowing_yard_pre_activation.json} "$stage/tests/fixtures/"
+          cp world_generation/tests/fixtures/{confirm_camp.gd,production_catalog_522.json,production_catalog_652.json,production_catalog_682.json,production_catalog_683.json,production_catalog_742.json,production_catalog_787.json,production_catalog_789.json,production_catalog_800.json,production_catalog_842.json,production_catalog_843.json,production_catalog_846.json,production_catalog_848.json,production_catalog_850.json,production_catalog_855.json,production_catalog_864.json,village_meeting_pre_activation.json,village_latrine_pre_activation.json,winnowing_yard_pre_activation.json} "$stage/tests/fixtures/"
           mkdir -p "$stage/tests/fixtures/city_legacy"
           cp world_generation/tests/fixtures/city_legacy/schema1_research.json "$stage/tests/fixtures/city_legacy/"
           # Tests copied AFTER import and excluded from every Android APK.
@@ -254,7 +277,7 @@ jobs:
           cp world_generation/game/tests/verify_common_paid_alias_guide.gd "$stage/game/tests/"
           cp world_generation/game/tests/{verify_climate_scenarios,verify_suggested_world_starts,verify_precision_seed_research_session,verify_precision_wheat_residue,verify_wood_sorting_yards_session,verify_pre_currency_barter,verify_boar_hunting,verify_boar_specialist,verify_silica_nodule_stock}.gd "$stage/game/tests/"
           cp world_generation/game/tests/{verify_manual_workshop_variants,verify_hazel_rod_pruning,verify_terminal_ingredient_imports,verify_terminal_honey_chain,verify_subject_school_alias_mentors,verify_subject_school_alias_session}.gd "$stage/game/tests/"
-          cp world_generation/game/tests/{verify_city_health_surveillance,verify_city_research_field_observation,verify_city_preventive_facilities,verify_manual_raw_receivers_session,verify_local_merchant_variants,verify_food_field_aliases_session,verify_city_memorial_ground,verify_liquid_reservoir_session,verify_industrial_manual_variants,verify_city_public_service_reports,verify_city_targeted_care,verify_city_research_support,verify_food_manual_variants,verify_owned_storage_variants,verify_city_mineral_haul_session,verify_mineral_outcrop_workers,verify_terminal_expansion_v8,verify_w08_adult_sex_mix,verify_city_aromatic_process}.gd "$stage/game/tests/"
+          cp world_generation/game/tests/{verify_stock_category_coverage,verify_food_storage_variants,verify_coordinate_save_boundaries,verify_city_forest_survey,verify_city_ranger_protection,verify_city_paved_road_session,verify_domestic_metallurgy_session,verify_textile_recovery,verify_textile_export_trade,verify_textile_preparation_variants,verify_textile_finishing_variants,verify_domestic_textile_chain_session,verify_nettle_fiber_clipping,verify_food_crop_processing_session,verify_food_livestock_housing_session,verify_food_species_fodder_session,verify_city_solar_streetlight,verify_medical_reserve_variants,verify_city_health_surveillance,verify_city_research_field_observation,verify_city_preventive_facilities,verify_manual_raw_receivers_session,verify_local_merchant_variants,verify_food_field_aliases_session,verify_city_memorial_ground,verify_liquid_reservoir_session,verify_industrial_manual_variants,verify_city_public_service_reports,verify_city_targeted_care,verify_city_research_support,verify_food_manual_variants,verify_owned_storage_variants,verify_city_mineral_haul_session,verify_mineral_outcrop_workers,verify_terminal_expansion_v8,verify_w08_adult_sex_mix,verify_city_aromatic_process,verify_food_forage_aliases_session,verify_city_weather_refuge,verify_district_thermal_refuge,verify_tree_raw_material_clipping,verify_masonry_metal_variants,verify_city_oil_fixture_extras,verify_city_fat_fixture}.gd "$stage/game/tests/"
           cp world_generation/game/tests/{verify_material_research_live,verify_spring_seep_stock,verify_halite_coast_stock,verify_aux_supply_shops_session,verify_tailor_workshop_session,verify_exact_source_area_workers,verify_spring_salt_recipe_consumption,verify_selective_felling}.gd "$stage/game/tests/"
           cp world_generation/game/tests/verify_recipe_guide_refresh.gd "$stage/game/tests/"
           cp world_generation/game/tests/verify_resource_route_refresh.gd "$stage/game/tests/"
@@ -295,18 +318,29 @@ jobs:
             "game/tests/verify_wood_sorting_yards_session.gd:WOOD_SORTING_YARDS_QA"
             "game/tests/verify_manual_workshop_variants.gd:MANUAL_WORKSHOP_VARIANTS_QA"
             "game/tests/verify_industrial_manual_variants.gd:INDUSTRIAL_MANUAL_VARIANTS_QA"
+            "game/tests/verify_domestic_metallurgy_session.gd:DOMESTIC_METALLURGY_QA"
+            "game/tests/verify_textile_preparation_variants.gd:TEXTILE_PREPARATION_VARIANTS_QA"
+            "game/tests/verify_textile_finishing_variants.gd:TEXTILE_FINISHING_VARIANTS_QA"
+            "game/tests/verify_domestic_textile_chain_session.gd:DOMESTIC_TEXTILE_CHAIN_QA"
             "game/tests/verify_food_manual_variants.gd:FOOD_MANUAL_VARIANTS_QA"
+            "game/tests/verify_food_crop_processing_session.gd:FOOD_CROP_PROCESSING_QA"
             "game/tests/verify_food_field_aliases_session.gd:FOOD_FIELD_ALIASES_QA"
+            "game/tests/verify_food_livestock_housing_session.gd:FOOD_LIVESTOCK_HOUSING_QA"
+            "game/tests/verify_food_species_fodder_session.gd:FOOD_SPECIES_FODDER_QA"
             "game/tests/verify_owned_storage_variants.gd:OWNED_STORAGE_VARIANTS_QA"
+            "game/tests/verify_textile_recovery.gd:TEXTILE_RECOVERY_QA"
+            "game/tests/verify_textile_export_trade.gd:TEXTILE_EXPORT_TRADE_QA"
             "game/tests/verify_city_mineral_haul_session.gd:MINERAL_HAUL_SESSION_QA"
             "game/tests/verify_manual_raw_receivers_session.gd:MANUAL_RAW_RECEIVERS_SESSION_QA"
             "game/tests/verify_liquid_reservoir_session.gd:LIQUID_RESERVOIR_SESSION_QA"
             "game/tests/verify_mineral_outcrop_workers.gd:MINERAL_OUTCROP_WORKERS_QA"
+            "game/tests/verify_nettle_fiber_clipping.gd:NETTLE_FIBER_QA"
             "game/tests/verify_hazel_rod_pruning.gd:HAZEL_ROD_QA"
             "game/tests/verify_terminal_ingredient_imports.gd:TERMINAL_INGREDIENT_IMPORTS_QA"
             "game/tests/verify_terminal_expansion_v8.gd:TERMINAL_EXPANSION_V8_QA"
             "game/tests/verify_local_merchant_variants.gd:LOCAL_MERCHANT_VARIANTS_QA"
             "game/tests/verify_city_aromatic_process.gd:ASTRA_PROCESS_QA"
+            "game/tests/verify_city_solar_streetlight.gd:CITY_SOLAR_STREETLIGHT_QA"
             "game/tests/verify_terminal_honey_chain.gd:TERMINAL_HONEY_CHAIN_QA"
             "game/tests/verify_subject_school_alias_mentors.gd:SUBJECT_SCHOOL_ALIAS_MENTORS_QA"
             "game/tests/verify_subject_school_alias_session.gd:SUBJECT_SCHOOL_ALIAS_SESSION_QA"
@@ -342,6 +376,8 @@ jobs:
             "game/tests/verify_city_tax_wellbeing.gd:CITY_TAX_WELLBEING_QA"
             "game/tests/verify_city_tax_decision.gd:CITY_TAX_DECISION_QA"
             "game/tests/verify_city_blueprint_planning.gd:CITY_BLUEPRINT_PLANNING_QA"
+            "game/tests/verify_city_paved_road_session.gd:CITY_PAVED_ROAD_SESSION_QA"
+            "game/tests/verify_coordinate_save_boundaries.gd:COORDINATE_SAVE_BOUNDARIES_QA"
             "game/tests/verify_civilian_steel_chain.gd:CIVILIAN_STEEL_CHAIN_QA"
             "game/tests/verify_city_sewer_network.gd:CITY_SEWER_NETWORK_QA"
             "game/tests/verify_city_utility_inspection.gd:CITY_UTILITY_INSPECTION_QA"
@@ -376,12 +412,24 @@ jobs:
             "game/tests/verify_public_notice_board.gd:PUBLIC_NOTICE_BOARD_QA"
             "game/tests/verify_civic_information_offices.gd:CIVIC_INFORMATION_OFFICES_QA"
             "game/tests/verify_city_public_service_reports.gd:CITY_PUBLIC_SERVICE_REPORTS_QA"
+            "game/tests/verify_food_storage_variants.gd:FOOD_STORAGE_VARIANTS_QA"
+            "game/tests/verify_food_forage_aliases_session.gd:FOOD_FORAGE_ALIASES_QA"
+            "game/tests/verify_city_weather_refuge.gd:WEATHER_REFUGE_QA"
+            "game/tests/verify_district_thermal_refuge.gd:DISTRICT_REFUGE_QA"
+            "game/tests/verify_tree_raw_material_clipping.gd:TREE_RAW_MATERIAL_QA"
+            "game/tests/verify_masonry_metal_variants.gd:MASONRY_METAL_VARIANTS_QA"
+            "game/tests/verify_city_oil_fixture_extras.gd:CITY_OIL_FIXTURE_EXTRAS_QA"
+            "game/tests/verify_city_fat_fixture.gd:CITY_FAT_FIXTURE_QA"
+            "game/tests/verify_stock_category_coverage.gd:STOCK_CATEGORY_COVERAGE_QA"
             "game/tests/verify_city_targeted_care.gd:CITY_TARGETED_CARE_QA"
+            "game/tests/verify_medical_reserve_variants.gd:MEDICAL_RESERVE_VARIANTS_QA"
             "game/tests/verify_city_preventive_facilities.gd:CITY_PREVENTIVE_FACILITIES_QA"
             "game/tests/verify_city_memorial_ground.gd:CITY_MEMORIAL_GROUND_QA"
             "game/tests/verify_city_research_support.gd:CITY_RESEARCH_SUPPORT_QA"
             "game/tests/verify_city_research_field_observation.gd:CITY_RESEARCH_FIELD_OBSERVATION_QA"
             "game/tests/verify_city_health_surveillance.gd:CITY_HEALTH_SURVEILLANCE_QA"
+            "game/tests/verify_city_forest_survey.gd:CITY_FOREST_SURVEY_QA"
+            "game/tests/verify_city_ranger_protection.gd:CITY_RANGER_PROTECTION_QA"
             "game/tests/verify_preventive_wash_priority.gd:PREVENTIVE_WASH_PRIORITY_QA"
             "game/tests/verify_city_storage_local_haul.gd:CITY_STORAGE_LOCAL_HAUL_QA"
             "game/tests/verify_auxiliary_storage.gd:AUXILIARY_STORAGE_QA"
@@ -561,12 +609,49 @@ jobs:
           XDG_DATA_HOME="$RUNNER_TEMP/soak-render-data" XDG_CACHE_HOME="$RUNNER_TEMP/soak-render-cache" XDG_CONFIG_HOME="$RUNNER_TEMP/soak-render-config" run_contract tests/verify_virtual_benchmark_soak.gd VIRTUAL_BENCHMARK_SOAK_QA v1-soak-gles xvfb-run -a "$GODOT_BIN" --audio-driver Dummy
           python3 world_generation/tools/test_android_soak_telemetry.py --godot-log "$reports/v1-soak-gles.log" rendered | tee "$reports/v1-soak-gles-wire.log"
 
-      - name: Export and statically inspect one universal V1 Android APK
+      - name: Export one debug universal V1 Android APK
+        if: inputs.signed_release != true
         run: |
           set -euo pipefail
           source "$RUNNER_TEMP/v1-toolchain/env.sh"
           apk="$RUNNER_TEMP/v1-apks/OriginFall-v1-universal.apk"
           python3 world_generation/tools/run_preview_measured.py --log "$RUNNER_TEMP/v1-reports/export-universal.log" --report "$RUNNER_TEMP/v1-reports/export-universal-metrics.json" --timeout 900 -- "$GODOT_BIN" --headless --path "$RUNNER_TEMP/v1-export" --export-debug "OriginFall Preview Universal" "$apk"
+
+      - name: Export, align and sign one standalone universal V1 release candidate
+        if: inputs.signed_release == true
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          source "$RUNNER_TEMP/v1-toolchain/env.sh"
+          project="$RUNNER_TEMP/v1-export"
+          tools="$ANDROID_SDK_ROOT/build-tools/36.1.0"
+          private=$(mktemp -d "$RUNNER_TEMP/signing.XXXXXX")
+          trap 'rm -rf "$private"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$private/release.p12"
+          sed -i -e 's/package\/signed=true/package\/signed=false/' -e "s/^version\/code=.*/version\/code=$GITHUB_RUN_NUMBER/" "$project/export_presets.cfg"
+          python3 world_generation/tools/run_preview_measured.py --log "$RUNNER_TEMP/v1-reports/export-universal.log" --report "$RUNNER_TEMP/v1-reports/export-universal-metrics.json" --timeout 900 -- "$GODOT_BIN" --headless --path "$project" --export-release "OriginFall Preview Universal" "$private/unsigned.apk"
+          "$tools/zipalign" -P 16 -f 4 "$private/unsigned.apk" "$private/aligned.apk"
+          apk="$RUNNER_TEMP/v1-apks/OriginFall-v1-universal.apk"
+          "$tools/apksigner" sign --ks "$private/release.p12" --ks-type PKCS12 --ks-key-alias "$KEY_ALIAS" --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD --out "$apk" "$private/aligned.apk"
+          "$tools/apksigner" verify --min-sdk-version 24 --verbose --print-certs "$apk"
+          "$tools/aapt" dump badging "$apk" > "$RUNNER_TEMP/v1-reports/release-badging.txt"
+          if grep -q application-debuggable "$RUNNER_TEMP/v1-reports/release-badging.txt"; then exit 1; fi
+          python3 - "$apk" <<'PYABI'
+          import sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              assert not any(n.startswith('lib/') and n.rsplit('/',1)[-1] in {'liboriginai.so','libworkforce.so','libcanonical.so'} for n in z.namelist()), 'Native integrated mode must not be silently advertised by the four-ABI standalone release'
+          PYABI
+
+      - name: Statically inspect exact exported universal APK (debug or signed candidate)
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/v1-toolchain/env.sh"
+          apk="$RUNNER_TEMP/v1-apks/OriginFall-v1-universal.apk"
           if grep -E 'SCRIPT ERROR:|Parse Error:|^ERROR:' "$RUNNER_TEMP/v1-reports/export-universal.log"; then exit 1; fi
           python3 world_generation/tools/verify_android_preview_apk.py --apk "$apk" --abi universal --sdk "$ANDROID_SDK_ROOT" --stage-manifest "$RUNNER_TEMP/v1-export.manifest.json" --texture-report "$RUNNER_TEMP/v1-reports/textures.json" --report "$RUNNER_TEMP/v1-apks/universal-static.json"
           (cd "$RUNNER_TEMP/v1-apks" && sha256sum OriginFall-v1-universal.apk > SHA256SUMS.txt)
@@ -574,7 +659,7 @@ jobs:
       - name: Upload checked universal V1 player APK
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: originfall-v1-core-apk-universal
+          name: ${{ inputs.signed_release && 'originfall-v1-signed-candidate-universal' || 'originfall-v1-core-apk-universal' }}
           path: |
             ${{ runner.temp }}/v1-apks/OriginFall-v1-universal.apk
             ${{ runner.temp }}/v1-apks/universal-static.json
@@ -584,6 +669,7 @@ jobs:
           if-no-files-found: error
 
       - name: Build separate test-only Android telemetry QA APK (native x86_64)
+        if: inputs.signed_release != true
         run: |
           set -euo pipefail
           source "$RUNNER_TEMP/v1-toolchain/env.sh"
@@ -598,6 +684,7 @@ jobs:
           (cd "$RUNNER_TEMP/v1-soak-apks" && sha256sum OriginFall-telemetry-QA-x86_64.apk > SHA256SUMS.txt)
 
       - name: Upload disposable QA-only APK (not a player/release build)
+        if: inputs.signed_release != true
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: originfall-v1-telemetry-qa-only-x86_64
@@ -651,10 +738,10 @@ jobs:
       - name: Download same exact V1 universal artifact
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: originfall-v1-core-apk-universal
+          name: ${{ inputs.signed_release && 'originfall-v1-signed-candidate-universal' || 'originfall-v1-core-apk-universal' }}
           path: ${{ runner.temp }}/v1-apks
       - name: Download separate QA-only Android telemetry fixture
-        if: matrix.api == 24 && matrix.abi == 'x86_64'
+        if: inputs.signed_release != true && matrix.api == 24 && matrix.abi == 'x86_64'
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: originfall-v1-telemetry-qa-only-x86_64
@@ -679,6 +766,7 @@ jobs:
         env:
           V1_API: ${{ matrix.api }}
           V1_ABI: ${{ matrix.abi }}
+          V1_SIGNED_RELEASE: ${{ inputs.signed_release == true }}
         with:
           api-level: ${{ matrix.api }}
           target: ${{ matrix.target }}
@@ -693,7 +781,7 @@ jobs:
           disable-animations: true
           script: |
             python3 world_generation/tools/smoke_android_preview.py --apk "$RUNNER_TEMP/v1-apks/OriginFall-v1-universal.apk" --static-report "$RUNNER_TEMP/v1-apks/universal-static.json" --expected-abi "$V1_ABI" --expected-api "$V1_API" --output "$RUNNER_TEMP/v1-runtime-reports"
-            if [ "$V1_API" = 24 ] && [ "$V1_ABI" = x86_64 ]; then (cd "$RUNNER_TEMP/v1-soak-apks" && sha256sum --check SHA256SUMS.txt) && python3 world_generation/tools/run_android_soak_ci.py --apk "$RUNNER_TEMP/v1-soak-apks/OriginFall-telemetry-QA-x86_64.apk" --static-report "$RUNNER_TEMP/v1-soak-apks/qa-static.json" --output "$RUNNER_TEMP/v1-runtime-reports/telemetry-soak"; fi
+            if [ "$V1_SIGNED_RELEASE" != true ] && [ "$V1_API" = 24 ] && [ "$V1_ABI" = x86_64 ]; then (cd "$RUNNER_TEMP/v1-soak-apks" && sha256sum --check SHA256SUMS.txt) && python3 world_generation/tools/run_android_soak_ci.py --apk "$RUNNER_TEMP/v1-soak-apks/OriginFall-telemetry-QA-x86_64.apk" --static-report "$RUNNER_TEMP/v1-soak-apks/qa-static.json" --output "$RUNNER_TEMP/v1-runtime-reports/telemetry-soak"; fi
       - name: Upload actual V1 emulator evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -702,3 +790,14 @@ jobs:
           path: ${{ runner.temp }}/v1-runtime-reports/
           retention-days: 5
           if-no-files-found: warn
+
+
+  signed-candidate-verified:
+    if: inputs.signed_release == true
+    needs: [build, runtime]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Mark checked signed candidate ready for separate manual review
+        run: |
+          echo "Signed standalone V1 universal candidate passed static and four existing emulator runtime lanes (ARMv7, ARM64, two x86_64 API levels). 32-bit x86 static only." >> "$GITHUB_STEP_SUMMARY"
+          echo "No native OriginAI mode, no physical phone certification, and no automatic public Release publication. Candidate APK artifact: originfall-v1-signed-candidate-universal." >> "$GITHUB_STEP_SUMMARY"

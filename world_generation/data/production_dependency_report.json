@@ -1,6 +1,6 @@
 {
-  "recipe_count": 864,
-  "unique_products": 603,
+  "recipe_count": 952,
+  "unique_products": 666,
   "required_external_stock_ids": [
     "adzuki_bean_pod",
     "aetherstone",
@@ -59,6 +59,7 @@
     "bornite_ore",
     "brazil_nut",
     "bread_wheat",
+    "bread_wheat_straw",
     "breadfruit_tree_log",
     "breccia_rough_block",
     "buckwheat_seed",
@@ -69,6 +70,7 @@
     "cardamom_pod",
     "carrot",
     "cassava_root",
+    "cassiterite",
     "cassiterite_ore",
     "cattle_hide",
     "cattle_manure",
@@ -238,6 +240,8 @@
     "mustard_seed",
     "mutton",
     "nameko_fresh_biomass",
+    "native_copper",
+    "nettle_fiber",
     "nigella_seed",
     "nile_tilapia_meat",
     "nori_laver_blade",
@@ -293,7 +297,6 @@
     "rapeseed_seed",
     "raspberry",
     "red_rice_grain",
-    "refined_copper",
     "reindeer_meat",
     "reishi_fresh_biomass",
     "rhizopus_oligosporus_spore_culture",
@@ -363,7 +366,6 @@
     "teff",
     "teff_grain",
     "thyme_leaf",
-    "tin_ingot",
     "tomato",
     "trachyte_rough_block",
     "travertine_rough_block",
@@ -540,5 +542,5 @@
     }
   ],
   "cycles": [],
-  "uncovered_resource_count": 1988
+  "uncovered_resource_count": 1986
 }

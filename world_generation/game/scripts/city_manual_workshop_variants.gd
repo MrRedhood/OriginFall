@@ -4,6 +4,12 @@ extends RefCounted
 ## The existing strategy proxy/gallery displays the original reserved site.
 ## The shared production owner remains responsible for escrow, worker
 ## assignment, work time, receipts and outputs.
+const MasonryMetal=preload("res://game/scripts/city_manual_masonry_metal_variants.gd")
+const FoodProcessing=preload("res://game/scripts/city_manual_food_processing_variants.gd")
+const TextileRecovery=preload("res://game/scripts/city_textile_recovery.gd")
+const Metallurgy=preload("res://game/scripts/city_paid_metallurgy.gd")
+const FeedVariants=preload("res://game/scripts/city_manual_feed_variants.gd")
+const TextileVariants=preload("res://game/scripts/city_manual_textile_variants.gd")
 const FoodVariants=preload("res://game/scripts/city_manual_food_variants.gd")
 const IndustrialVariants=preload("res://game/scripts/city_manual_industrial_variants.gd")
 const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
@@ -49,10 +55,10 @@ const SPECS:={
 	"vinegar_stock_rice":{"id":"vinegar_stock_rice","workstation":"BLD-000077","era":"Neolithic","tech":"food.ferment","inputs":{"rice":10.0,"spring_water":2.0},"outputs":{"rice_vinegar":8.0},"loss_units":4.0,"min_hours":48.0,"labor_hours":4.0,"max_workers":2.0},
 	"vinegar_stock_wild_apple":{"id":"vinegar_stock_wild_apple","workstation":"BLD-000077","era":"Neolithic","tech":"food.ferment","inputs":{"spring_water":2.0,"wild_apple":10.0},"outputs":{"apple_cider_vinegar":8.0},"loss_units":4.0,"min_hours":48.0,"labor_hours":4.0,"max_workers":2.0}
 }
-static func _row(id:String)->Array:return ROWS.get(id,IndustrialVariants.ROWS.get(id,FoodVariants.ROWS.get(id,[])))
-static func _spec(id:String)->Dictionary:return SPECS.get(id,IndustrialVariants.SPECS.get(id,FoodVariants.SPECS.get(id,{})))
-static func has(id:String)->bool:return ROWS.has(id) or IndustrialVariants.ROWS.has(id) or FoodVariants.ROWS.has(id)
-static func ids()->Array:return ROWS.keys()+IndustrialVariants.ROWS.keys()+FoodVariants.ROWS.keys()
+static func _row(id:String)->Array:return ROWS.get(id,IndustrialVariants.ROWS.get(id,FoodVariants.ROWS.get(id,Metallurgy.ALIASES.get(id,FoodProcessing.ROWS.get(id,TextileRecovery.ROWS.get(id,TextileVariants.ROWS.get(id,FeedVariants.ROWS.get(id,MasonryMetal.ROWS.get(id,[])))))))))
+static func _spec(id:String)->Dictionary:return SPECS.get(id,IndustrialVariants.SPECS.get(id,FoodVariants.SPECS.get(id,Metallurgy.SPECS.get(id,FoodProcessing.SPECS.get(id,TextileRecovery.SPECS.get(id,TextileVariants.SPECS.get(id,FeedVariants.SPECS.get(id,MasonryMetal.SPECS.get(id,{})))))))))
+static func has(id:String)->bool:return ROWS.has(id) or IndustrialVariants.ROWS.has(id) or FoodVariants.ROWS.has(id) or Metallurgy.ALIASES.has(id) or FoodProcessing.ROWS.has(id) or TextileRecovery.ROWS.has(id) or TextileVariants.ROWS.has(id) or FeedVariants.ROWS.has(id) or MasonryMetal.ROWS.has(id)
+static func ids()->Array:return ROWS.keys()+IndustrialVariants.ROWS.keys()+FoodVariants.ROWS.keys()+Metallurgy.ALIASES.keys()+FoodProcessing.ROWS.keys()+TextileRecovery.ROWS.keys()+TextileVariants.ROWS.keys()+FeedVariants.ROWS.keys()+MasonryMetal.ROWS.keys()
 static func matches(d:Dictionary)->bool:
 	var id:=str(d.get("id",""))
 	if not has(id):return false

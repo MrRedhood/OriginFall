@@ -120,7 +120,7 @@ func run()->void:
 		var current:=checkpoint();current.construction.catalog_fingerprint=active.construction.catalog_fingerprint
 		check(current==active and s.production.job(jid).station_instance==id,"Exact active funding/job/worker state after cross-tier migration")
 		var admitted:Dictionary=s.construction._predecessor_definition_ids(active.construction.catalog_fingerprint)
-		check(admitted.size()==2366 and admitted.has(Glass.ID) and not admitted.has("BLD-930005") and not admitted.has("BLD-930009"),"Exact compact alternate excludes developer-only IDs")
+		check(admitted.size()==2368 and admitted.has("BLD-920002") and admitted.has("BLD-920003") and admitted.has(Glass.ID) and not admitted.has("BLD-930005") and not admitted.has("BLD-930009"),"Exact compact alternate excludes developer-only IDs")
 		var forged:=active.duplicate(true)
 		for row in forged.construction.buildings:
 			if row.id==id:row.definition_id="BLD-930006"

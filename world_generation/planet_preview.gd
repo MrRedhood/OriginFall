@@ -1468,6 +1468,7 @@ func _visible_region_status()->String:
 	if workshop!=null and workshop.safety!=null:
 		var security:Dictionary=workshop.safety.view()
 		summary+="\n\nPublic safety • last completed day %d\n%d guards · %d watch guards · %d police officers\nTheft risk: %.1f%% per opportunity · %d prevented · %d cases recovered"%[int(security.day),int(security.guard_count),int(security.watch_count),int(security.police_count),float(security.risk_permille)/10,int(security.prevented),int(security.recovered)]
+		if int(security.get("ranger_count",0))>0:summary+="\nForest conservation: %d named ranger duty shifts; local selective-felling protection, no theft bonus."%int(security.ranger_count)
 		var missing:PackedStringArray=[]
 		for id in security.missing_stock:missing.append("%s %d"%[workshop.catalog.resource_name(str(id)),int(security.missing_stock[id])])
 		if not missing.is_empty():summary+="\nMissing stock held in theft escrow: "+", ".join(missing)
@@ -1911,6 +1912,7 @@ func _setup_workshop()->void:
 	construction_panel.bind_livestock_keeper_options(workshop.livestock_keeper_options)
 	construction_panel.bind_livestock_supply_check(workshop.livestock_supply_check)
 	construction_panel.bind_notice_board(_public_notice_board_view)
+	construction_panel.bind_weather_refuge(_weather_refuge_view)
 	construction_panel.bind_material_trade(_material_trade_view,_material_trade_quote,_material_barter_quote)
 	if recipe_book!=null:recipe_book.bind_workshop(workshop.construction,workshop.production,_workshop_context)
 	workshop_dirty=true;workshop_last_day=-1;workshop_save="";pending_gather={};selected_natural_id="";pending_discovery=false;pending_loose=""
@@ -2008,6 +2010,10 @@ func _density_redevelopment_quote(id:String)->Dictionary:
 	if workshop==null or not workshop.ready or living==null or worker!=null or map_open:return {"ok":false,"reason":"Wait for the local world boundary."}
 	return workshop.density_redevelopment_quote(id,_current_game_day())
 
+func _weather_refuge_view(id:String)->Dictionary:
+	if workshop==null or workshop.survival==null or not workshop.synchronized(_current_game_day()):return {}
+	return workshop.survival.thermal.refuge_view(id,_current_game_day())
+
 func _workshop_context()->Dictionary:
 	if workshop==null or not workshop.ready:return {}
 	var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
@@ -2074,7 +2080,7 @@ func _workshop_command(cmd:Dictionary)->Dictionary:
 		var ctx:=_workshop_context()
 		if ctx.is_empty():return {"ok":false,"reason":"Select an actual collection worksite."}
 		result=workshop.command_surface_worksite(cmd,float(ctx.lat),float(ctx.lon),_current_game_day())
-	elif str(cmd.get("action",""))=="set_outdoor_light":
+	elif str(cmd.get("action","")) in ["set_outdoor_light","commission_solar_light","retire_solar_light","commission_oil_fixture"]:
 		var ctx:=_workshop_context()
 		if ctx.is_empty():return {"ok":false,"reason":"Select an actual lamp."}
 		result=workshop.command_outdoor_light(cmd,float(ctx.lat),float(ctx.lon),_current_game_day())
@@ -2812,6 +2818,7 @@ func _process_workshop()->void:
 				construction_panel.bind_density_redevelopment(_density_redevelopment_quote)
 				construction_panel.bind_livestock_keeper_options(workshop.livestock_keeper_options)
 				construction_panel.bind_livestock_supply_check(workshop.livestock_supply_check)
+				construction_panel.bind_weather_refuge(_weather_refuge_view)
 				construction_panel.bind_material_trade(_material_trade_view,_material_trade_quote,_material_barter_quote)
 				recipe_book.bind_workshop(workshop.construction,workshop.production,_workshop_context)
 				workshop_dirty=true

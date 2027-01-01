@@ -73,6 +73,26 @@ func run()->void:
 	if not need(checkpoint()==trade_save,"Exact schema5 ordinary full fixture checkpoint; legacy and equipment owner balances preserved"):quit(1);return
 	var bad:=trade_save.duplicate(true);bad.player_material_trade.schema=4
 	check(s.load_snapshot(bad).is_empty() and checkpoint()==trade_save,"Schema4 cannot claim equipment purchases")
+	# Separate real peer branch proves schema9 hardware purchases without
+	# mutating historical schema5 commissioning balances/receipts.
+	var hardware_peer:=FixtureSession.new()
+	if not need(hardware_peer.configure(w),"Actual second owner for solar hardware purchases"):quit(1);return
+	var hw_loaded:Dictionary=hardware_peer.load_snapshot(trade_save)
+	if not need(not hw_loaded.is_empty(),"Actual paid yard and researched Modern stock restore"):quit(1);return
+	var hw_view:Dictionary=hardware_peer.material_trade_view(yard_id,yard.lat,yard.lon,day)
+	for id in Trade.SOLAR_DEVICE_IMPORTS:
+		var offers:Array=hw_view.rows.filter(func(row):return row.id==id)
+		if not need(offers.size()==1 and offers[0].merchant==16 and offers[0].owned==0 and offers[0].buy_only and offers[0].buy_price==4,"Exact finite hardware lot "+id):quit(1);return
+		var q:Dictionary=hardware_peer.material_trade_quote(yard_id,"buy",id,2,yard.lat,yard.lon,day)
+		if not need(q.ok and hardware_peer.command_material_trade(trade_cmd(q),yard.lat,yard.lon,day).ok and hardware_peer.production.available(id)==2 and not hardware_peer.material_trade_quote(yard_id,"sale",id,1,yard.lat,yard.lon,day).ok,"Actual owned hardware purchase, resale blocked "+id):quit(1);return
+	var hw_snapshot:Dictionary=hardware_peer.snapshot(hw_loaded.ecology)
+	hw_snapshot["view"]=trade_save.view.duplicate(true)
+	hw_snapshot=normalized(hw_snapshot)
+	if not need(not hw_snapshot.is_empty() and hardware_peer.money.public_balance==44 and hw_snapshot.player_material_trade.schema==9,"Actual sixteen coins consumed; schema9 only after new lots"):quit(1);return
+	var hw_resume:Dictionary=hardware_peer.load_snapshot(hw_snapshot)
+	if not need(not hw_resume.is_empty() and hardware_peer.production.available("led_emitter")==2 and hardware_peer.production.available("lithium_ion_battery_cell")==2,"Exact hardware history restores"):quit(1);return
+	var lower_schema:=hw_snapshot.duplicate(true);lower_schema.player_material_trade.schema=8
+	check(hardware_peer.load_snapshot(lower_schema).is_empty(),"Earlier history cannot claim new hardware purchases")
 	var coords:=[[750200.,750140.],[750270.,750140.],[750335.,750140.]]
 	var sites:Array=[]
 	for i in Power.TYPES.size():

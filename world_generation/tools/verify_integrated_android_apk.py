@@ -8,11 +8,11 @@ import struct
 import zipfile
 
 LIBRARIES={'liboriginai.so','libworkforce.so','libcanonical.so'}
-ABI_MACHINE={'arm64-v8a':(2,183),'armeabi-v7a':(1,40),'x86':(1,3),'x86_64':(2,62)}
+ABI_MACHINE={'arm64-v8a':(2,183),'armeabi-v7a':(1,40),'x86_64':(2,62)}
 def verify_native(apk:Path,abi:str,native:dict)->dict:
-    abis=sorted(ABI_MACHINE) if abi=='universal' else [abi]
-    if abi=='universal' and set(native['libraries'])!=set(abis):
-        raise ValueError('Incomplete universal native build manifest')
+    abis=sorted(ABI_MACHINE) if abi=='native-integrated' else [abi]
+    if abi=='native-integrated' and set(native['libraries'])!=set(abis):
+        raise ValueError('Incomplete native QA build manifest')
     found={}
     with zipfile.ZipFile(apk) as z:
         relevant=[name for name in z.namelist() if Path(name).name in LIBRARIES]
@@ -38,19 +38,19 @@ def verify_native(apk:Path,abi:str,native:dict)->dict:
         for extension in ('canonical.gdextension','workforce.gdextension'):
             if not any(n in z.namelist() for n in [f'assets/native/integrated/{extension}',f'assets/native/integrated/{extension}.remap']):
                 raise ValueError(f'Missing GDExtension metadata: {extension}')
-    return found if abi=='universal' else found[abi]
+    return found if abi=='native-integrated' else found[abi]
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--apk',type=Path,required=True);p.add_argument('--abi',choices=[*ABI_MACHINE,"universal"],required=True)
+    p.add_argument('--apk',type=Path,required=True);p.add_argument('--abi',choices=[*ABI_MACHINE,"native-integrated"],required=True)
     p.add_argument('--native-manifest',type=Path,required=True);p.add_argument('--static-report',type=Path,required=True)
     a=p.parse_args()
     native=json.loads(a.native_manifest.read_text())
     report=json.loads(a.static_report.read_text())
     if report.get('ok') is not True or report.get('native_abi')!=a.abi or native.get('schema')!=1 or native.get('android_api')!=24:
         raise ValueError('Missing static or native API24 verification')
-    if a.abi=='universal' and set(report.get('native_abis',[]))!=set(ABI_MACHINE):
-        raise ValueError('Missing exact universal static ABI verification')
+    if a.abi=='native-integrated' and set(report.get('native_abis',[]))!=set(ABI_MACHINE):
+        raise ValueError('Missing exact native QA static ABI verification')
     with a.apk.open('rb') as f:
         if hashlib.file_digest(f,'sha256').hexdigest()!=report.get('sha256'):
             raise ValueError('APK differs from static verification')

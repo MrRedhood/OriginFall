@@ -31,6 +31,8 @@ const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
 const HaulCatalog=preload("res://game/scripts/city_haul_catalog.gd")
 const RecipeVariants=preload("res://game/scripts/city_recipe_variants.gd")
 const RawWaterCatalog=preload("res://game/scripts/city_raw_water_catalog.gd")
+const OilExtras=preload("res://game/scripts/city_oil_fixture_extras.gd")
+const SolarLight=preload("res://game/scripts/city_solar_streetlight_catalog.gd")
 const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
 const WastewaterAuthority=preload("res://game/scripts/city_sewer_network.gd")
@@ -53,6 +55,7 @@ const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const Power=preload("res://game/scripts/city_commissioned_power.gd")
 const Aromatic=preload("res://game/scripts/city_aromatic_process.gd")
+const PaidMetallurgy=preload("res://game/scripts/city_paid_metallurgy.gd")
 const PaidKiln=preload("res://game/scripts/city_paid_kiln.gd")
 const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
 const Tailor=preload("res://game/scripts/city_tailor_workshop.gd")
@@ -571,7 +574,7 @@ class CommuteGraph extends AStar2D:
 	var results:Dictionary={}
 
 	func _estimate_cost(a:int,b:int)->float:
-		return get_point_position(a).distance_to(get_point_position(b))/ROAD_SPEED
+		return get_point_position(a).distance_to(get_point_position(b))/Footpath.Paved.MAX_SPEED
 
 	func _free_flow_cost(a:int,b:int)->float:
 		return get_point_position(a).distance_to(get_point_position(b))/float(speeds[a].get(b,1.0))
@@ -716,7 +719,7 @@ func commute_graph(endpoints:Dictionary)->CommuteGraph:
 		var route:Dictionary=_records[id]
 		var width:=mini(int(route.tiles.width),int(route.tiles.depth))
 		var capacity:=maxi(1,floori(float(width*CommuteGraph.OFFERS_PER_METRE)*float(route.condition)/MAX_CONDITION))
-		graph.link(routes[id],CommuteGraph.ROAD_SPEED if route.definition_id==Footpath.ROAD_ID else CommuteGraph.PATH_SPEED,str(id),capacity)
+		graph.link(routes[id],Footpath.speed_for(str(route.definition_id)),str(id),capacity)
 	return graph
 
 func path_layout_revision()->int:return _path_layout_revision
@@ -1269,7 +1272,7 @@ func zoning_site_review(rect:Dictionary,day:int)->Dictionary:
 				continue
 			var b:Dictionary=record.tiles
 			if Tiles.overlaps(rect,b):return {"ok":false,"reason":"The zone crosses occupied or reserved construction tiles."}
-			if record.definition_id!=Footpath.ROAD_ID or not is_operational(str(id)):continue
+			if not Footpath.is_road(str(record.definition_id)) or not is_operational(str(id)):continue
 			var edge:=0
 			if rect.x+rect.width==b.x or b.x+b.width==rect.x:edge=maxi(edge,mini(int(rect.z+rect.depth),int(b.z+b.depth))-maxi(int(rect.z),int(b.z)))
 			if rect.z+rect.depth==b.z or b.z+b.depth==rect.z:edge=maxi(edge,mini(int(rect.x+rect.width),int(b.x+b.width))-maxi(int(rect.x),int(b.x)))
@@ -1347,7 +1350,7 @@ func _building_view_row(r:Dictionary)->Dictionary:
 	var out:={"id":str(r.id),"definition_id":str(r.definition_id),"status":str(r.status),"condition":int(r.condition),"lat":float(r.lat),"lon":float(r.lon),"height_m":float(r.height_m),"orientation_deg":int(r.orientation_deg)}
 	# Road projection caches the immutable surveyed construction-day roadbed.
 	if Portable.active(r):out["portable_phase"]=portable_view(str(r.id)).phase
-	if r.definition_id==Footpath.ROAD_ID:out["created_day"]=int(r.created_day)
+	if Footpath.is_road(str(r.definition_id)):out["created_day"]=int(r.created_day)
 	if Plots.is_plot(str(r.definition_id)):out["plot_width"]=int(r.plot_width);out["plot_depth"]=int(r.plot_depth)
 	return out
 
@@ -1604,6 +1607,7 @@ func wastewater_demolition_endpoint(id:String)->bool:
 	return _records.has(id) and _exact_wastewater_endpoint(str(_records[id].definition_id))
 
 func _demolition_safe(d:Dictionary)->bool:
+	if SolarLight.matches(_defs.get(str(d.id),{}),self):return true
 	if str(d.id) in WASTEWATER_ENDPOINT_IDS:return _exact_wastewater_endpoint(str(d.id))
 	return str(d.role) in ["shelter","processing"] and str(d.id) not in Upgrades.TRAINING_IDS and not SafetyBuildings.has(str(d.id)) and str(d.id) not in ["BLD-000085","BLD-000100"] and d.get("operation_blockers",[]).is_empty()
 
@@ -1622,6 +1626,8 @@ func _demolition_refund(r:Dictionary,d:Dictionary,pct:int)->Dictionary:
 func demolition_quote(id:String,techs:Array)->Dictionary:
 	var power=_power_provider()
 	if power!=null and power.locked_endpoint(id):return _result(false,"Retire the commissioned feeder before modifying its endpoints.")
+	var lights=_outdoor_lighting_ref.get_ref() if _outdoor_lighting_ref!=null else null
+	if _records.has(id) and str(_records[id].definition_id)==SolarLight.ID and (lights==null or lights.solar.locked_endpoint(id)):return _result(false,"Retire the commissioned solar streetlight before demolition.")
 	if not _valid_techs(techs) or pending_work() or not _records.has(id) or _stock.is_tick_pending():return _result(false,"clock_busy_or_unknown_building")
 	var r:Dictionary=_records[id]
 	var d:=_record_definition(r)
@@ -2087,7 +2093,7 @@ func research_site_sample(id:String,day:int)->Dictionary:
 func is_operational(id:String)->bool:
 	if not structurally_ready(id):return false
 	var record:Dictionary=_records[id]
-	if record.definition_id in Plots.LIVESTOCK_IDS:
+	if not Plots.pen_record(record).is_empty():
 		return livestock_count.is_valid() and int(livestock_count.call(record))>0
 	return true
 
@@ -2219,7 +2225,7 @@ func progress(id:String)->Dictionary:
 		if int(r.stage_index)<d.stages.size() and r.status in ["planned","building"]:result["stage_materials"]=_stage_materials(r,d,int(r.stage_index)).duplicate(true)
 	if Portable.active(r):
 		result["portable"]=portable_view(id);result["stage_name"]=["Packing","Travel","Erecting","Finished"][int(result.portable.phase)]
-	if r.definition_id in Plots.LIVESTOCK_IDS and livestock_status.is_valid():
+	if not Plots.pen_record(r).is_empty() and livestock_status.is_valid():
 		result["livestock"]=livestock_status.call(r)
 	if Footpath.is_route(str(r.definition_id)):result["path_connectivity"]=path_connectivity(id)
 	return result
@@ -2517,6 +2523,10 @@ func restore(data:Dictionary)->bool:
 					var final_stage:Dictionary=_stock.reservation(_stage_receipt(inst,Cobbler.definition(Cobbler.ID).stages.size()-1))
 					if final_stage.get("status")!="consumed" or int(final_stage.get("hour",-1))<0 or int(job.get("started_at",-1))<int(final_stage.hour):return false
 				var physical:=str(records[inst].definition_id)
+				if PaidMetallurgy.has(physical):
+					if not PaidMetallurgy.accepts(_defs[physical],_stock.catalog.recipe(str(job.get("recipe_id",""))),tile_placement_enabled()) or "research."+PaidMetallurgy.gate(physical) not in records[inst].accepted_techs:return false
+					var metal_stage:Dictionary=_stock.reservation(_stage_receipt(inst,_defs[physical].stages.size()-1))
+					if metal_stage.get("status")!="consumed" or int(metal_stage.get("hour",-1))<0 or int(job.get("started_at",-1))<int(metal_stage.hour):return false
 				if ManualWorkshops.has(physical):
 					if not tile_placement_enabled() or not ManualWorkshops.matches(_defs[physical]) or not ManualWorkshops.accepts(physical,_stock.catalog.recipe(str(job.get("recipe_id","")))) or "research."+ManualWorkshops.gate(physical) not in records[inst].accepted_techs:return false
 					var final_stage:Dictionary=_stock.reservation(_stage_receipt(inst,_defs[physical].stages.size()-1))
@@ -2664,6 +2674,14 @@ func _water_provider():
 	# Session owns the utility; the back-reference must not cycle RefCounts.
 	return _utility_service.get_ref() if _utility_service!=null else null
 
+func solar_site_climate(id:String,day:int)->Dictionary:
+	if not _records.has(id) or day<0 or day>_day:return {}
+	var row:Dictionary=_records[id]
+	if not SolarLight.matches(_defs.get(str(row.definition_id),{}),self):return {}
+	var sample:Dictionary=_world.sample(float(row.lat),float(row.lon),day)
+	var climate:Variant=sample.get("climate")
+	return climate if climate is Dictionary else {}
+
 var _outdoor_lighting_ref:WeakRef
 func set_outdoor_lighting(provider)->void:
 	_outdoor_lighting_ref=weakref(provider) if provider!=null else null
@@ -2671,7 +2689,7 @@ func local_light_view(instance_id:String,lat:float,lon:float,day:int)->Dictionar
 	if _outdoor_lighting_ref==null:return {}
 	var service=_outdoor_lighting_ref.get_ref()
 	var row:Dictionary=_records.get(instance_id,{})
-	if service==null or row.is_empty() or not Lights.has(str(row.definition_id)):return {}
+	if service==null or row.is_empty() or (not Lights.has(str(row.definition_id)) and not SolarLight.matches(_defs.get(str(row.definition_id),{}),self) and not OilExtras.matches(_defs.get(str(row.definition_id),{}),self)):return {}
 	var data:Dictionary=service.state(instance_id)
 	if data.is_empty():return {}
 	data["ready"]=_cache_boundary(day) and service.last_day==day and _coord_valid(lat,lon) and _world.distance_m(lat,lon,row.lat,row.lon)<=160.0
@@ -2819,6 +2837,10 @@ func recipe_quote(instance_id:String,recipe_id:String,techs:Array,era:String,wor
 		if not tile_placement_enabled() or not Cobbler.matches(_defs[Cobbler.ID]) or not Cobbler.accepts(_stock.catalog.recipe(recipe_id)) or "research."+Cobbler.GATE not in techs:
 			return {"ready":false,"reasons":["Requires the exact paid Industrial cobbler workshop, canonical wooden-clog recipe and Industrial Industry research."],"missing":{}}
 	var physical:=str(_records[instance_id].definition_id)
+	if PaidMetallurgy.has(physical):
+		var family:=PaidMetallurgy.gate(physical)
+		if not PaidMetallurgy.accepts(_defs[physical],_stock.catalog.recipe(recipe_id),tile_placement_enabled()) or research_family(physical)!=family or "research."+family not in _records[instance_id].accepted_techs or "research."+family not in techs:
+			return {"ready":false,"reasons":["Requires the exact completed paid casting foundry, original research and fuel-accounted stock recipe."],"missing":{}}
 	if ManualWorkshops.has(physical):
 		if not _approved_manual_workshop(_records[instance_id]) or not ManualWorkshops.accepts(physical,_stock.catalog.recipe(recipe_id)) or "research."+ManualWorkshops.gate(physical) not in techs:
 			return {"ready":false,"reasons":["Requires the original paid researched workshop and one exact existing manual recipe."],"missing":{}}

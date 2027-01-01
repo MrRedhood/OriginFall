@@ -16,6 +16,8 @@ const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
 const HaulCatalog=preload("res://game/scripts/city_haul_catalog.gd")
 const RecipeVariants=preload("res://game/scripts/city_recipe_variants.gd")
 const RawWaterCatalog=preload("res://game/scripts/city_raw_water_catalog.gd")
+const OilExtras=preload("res://game/scripts/city_oil_fixture_extras.gd")
+const SolarLight=preload("res://game/scripts/city_solar_streetlight_catalog.gd")
 const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
@@ -471,11 +473,14 @@ func _validated_rows(raw,limit:int,max_distance_m:float)->Dictionary:
 		elif r.has("path_surface"):return {"ok":false}
 		var alias_plot:bool=FieldAliases.has(str(r.definition_id)) and r.has("plot_width")
 		var plot_model:=FieldAliases.render_plot(str(r.definition_id)) if alias_plot else str(r.definition_id)
-		if Plots.is_plot(str(r.definition_id)) or alias_plot:
+		var pen_alias:bool=Plots.PenAliases.has(str(r.definition_id)) and r.has("plot_width")
+		if Plots.is_plot(str(r.definition_id)) or alias_plot or pen_alias:
 			if alias_plot:
 				var dimensions:=FieldAliases.dimensions(str(r.definition_id))
 				if r.get("plot_width")!=dimensions.x or r.get("plot_depth")!=dimensions.y:return {"ok":false}
-			if not Plots.valid_size(r.get("plot_width"),r.get("plot_depth"),plot_model):return {"ok":false}
+			if pen_alias:
+				if not Plots.valid_livestock_size(r.get("plot_width"),r.get("plot_depth"),plot_model):return {"ok":false}
+			elif not Plots.valid_size(r.get("plot_width"),r.get("plot_depth"),plot_model):return {"ok":false}
 			row["plot_width"]=int(r.plot_width);row["plot_depth"]=int(r.plot_depth)
 			if not Plots.valid_surface(r.get("plot_surface"),row.plot_width,row.plot_depth):return {"ok":false}
 			row["plot_surface"]=r.plot_surface.duplicate(true)
@@ -488,7 +493,7 @@ func _validated_rows(raw,limit:int,max_distance_m:float)->Dictionary:
 			if not PortableCatalog.has(str(r.definition_id)) or r.status!="complete" or not _valid_number(r.portable_phase) or float(r.portable_phase)!=floorf(float(r.portable_phase)) or int(r.portable_phase) not in [0,1,2]:return {"ok":false}
 			row["portable_phase"]=int(r.portable_phase)
 		if r.has("lamp_funded"):
-			if not Lights.has(str(r.definition_id)) or not r.lamp_funded is bool:return {"ok":false}
+			if (not Lights.has(str(r.definition_id)) and not SolarLight.has(str(r.definition_id)) and not OilExtras.has(str(r.definition_id))) or not r.lamp_funded is bool:return {"ok":false}
 			row["lamp_funded"]=r.lamp_funded
 		if r.has("labor_progress_bp"):
 			var progress:Variant=r.labor_progress_bp
@@ -784,16 +789,17 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		if WoodTool.has(str(d.id)):pos.y-=WoodTool.SOURCE_MIN_Y
 		if Segmented.has(str(d.id)):pos.y-=Segmented.SOURCE_MIN_Y
 		var yaw:float=-deg_to_rad(float(row.orientation_deg))
-		if Lights.has(str(row.definition_id)):
+		if Lights.has(str(row.definition_id)) or SolarLight.has(str(row.definition_id)) or OilExtras.has(str(row.definition_id)):
 			var lit:bool=_lighting_night and bool(row.get("lamp_funded",false)) and row.status=="complete"
 			var near:bool=float(row.distance_m)<near_distance_m
-			var mesh:=Lights.mesh(str(row.definition_id),lit,near)
+			var mesh:=SolarLight.mesh(lit,near) if SolarLight.has(str(row.definition_id)) else OilExtras.mesh(str(row.definition_id),lit,near) if OilExtras.has(str(row.definition_id)) else Lights.mesh(str(row.definition_id),lit,near)
 			if mesh==null:unresolved+=1;continue
+			if SolarLight.has(str(row.definition_id)):pos.y-=0.009
 			var asset_id:=str(row.definition_id)+("_lit" if lit else "_off")+("_near" if near else "_far")
 			if _eligible_for_batch(row,d,state):_store_batch(key,mesh,asset_id,"procedural_outdoor_light",str(d.id),pos,yaw,state)
 			else:_individual(key,mesh,str(d.id),pos,yaw,state,row);_last[key]=asset_id
 			continue
-		if Plots.is_plot(str(row.definition_id)) or (FieldAliases.has(str(row.definition_id)) and row.has("plot_width")):
+		if Plots.is_plot(str(row.definition_id)) or ((FieldAliases.has(str(row.definition_id)) or Plots.PenAliases.has(str(row.definition_id))) and row.has("plot_width")):
 			var signature:=[row.definition_id,row.plot_width,row.plot_depth,row.plot_surface,row.get("crop_visual",{})]
 			var mesh:Mesh=null
 			if _visible_nodes.has(key) and _visible_nodes[key].get_meta("plot_signature",[])==signature:mesh=_visible_nodes[key].mesh
@@ -888,6 +894,9 @@ func inspection_candidates()->Array:
 func preview_mesh(id:String)->Mesh:
 	if not _visual_defs.has(id) or Footpath.is_route(id):return null
 	if Plots.is_plot(id):return Plots.mesh(id,Plots.minimum(id),Plots.minimum(id))
+	if Plots.PenAliases.matches(_visual_defs[id]):
+		var dims:=Plots.PenAliases.dimensions(id)
+		return Plots.mesh(id,dims.x,dims.y)
 	if FieldAliases.matches(_visual_defs[id]):
 		var dims:=FieldAliases.dimensions(id)
 		return Plots.mesh(FieldAliases.render_plot(id),dims.x,dims.y)
@@ -901,6 +910,8 @@ func preview_mesh(id:String)->Mesh:
 	if HaulCatalog.has(id):return HaulCatalog.mesh(id)
 	if RecipeVariants.has(id):return RecipeVariants.mesh(id)
 	if RawWaterCatalog.has(id):return RawWaterCatalog.mesh(id)
+	if SolarLight.has(id):return SolarLight.mesh(false,true)
+	if OilExtras.has(id):return OilExtras.mesh(id,false,true)
 	if Exteriors.has(id) and not _visual_defs[id].get("authored_winnowing_yard",false) and not _visual_defs[id].get("authored_root_cellar",false) and not _visual_defs[id].get("authored_notice_board",false) and not _visual_defs[id].get("authored_material_trade",false) and not _visual_defs[id].get("authored_timber_raw_tank",false) and not _visual_defs[id].get("authored_aux_supply",false) and not _visual_defs[id].get("authored_tailor",false):return ExteriorArt.mesh(id)
 	if PortableCatalog.has(id):return PortableCatalog.mesh(id)
 	if MasonryCatalog.has(id):return MasonryCatalog.mesh(id)

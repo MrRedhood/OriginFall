@@ -108,6 +108,8 @@ const SpecialStorage=preload("res://game/scripts/city_specialized_storage.gd")
 const HaulCatalog=preload("res://game/scripts/city_haul_catalog.gd")
 const RecipeVariants=preload("res://game/scripts/city_recipe_variants.gd")
 const RawWaterCatalog=preload("res://game/scripts/city_raw_water_catalog.gd")
+const OilExtras=preload("res://game/scripts/city_oil_fixture_extras.gd")
+const SolarLight=preload("res://game/scripts/city_solar_streetlight_catalog.gd")
 const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
 const HygieneCatalog=preload("res://game/scripts/city_hygiene_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
@@ -128,6 +130,7 @@ const MarketRationOwner=preload("res://game/scripts/city_starter_distribution.gd
 const MarketCargoOwner=preload("res://game/scripts/city_local_haul.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const MasonryCatalog=preload("res://game/scripts/city_masonry_workshop_catalog.gd")
+const PavedRoads=preload("res://game/scripts/city_paved_road_variants.gd")
 const Exteriors=preload("res://game/scripts/city_exterior_plans.gd")
 const ExteriorArt=preload("res://game/scripts/city_exterior_art.gd")
 const PortableCatalog=preload("res://game/scripts/city_portable_shelter_catalog.gd")
@@ -229,6 +232,8 @@ static func v1_picture(id:String)->Texture2D:
 	if RecipeVariants.has(id):return RecipeVariants.picture(id)
 	if RawWaterCatalog.has(id):return RawWaterCatalog.picture(id)
 	if id==RawWaterCatalog.TIMBER_ID and RawWaterCatalog.timber_tier():return icon("Water")
+	if SolarLight.has(id):return SolarLight.picture()
+	if OilExtras.has(id):return OilExtras.picture(id)
 	if Exteriors.has(id):
 		var render:=exterior(Exteriors.cell(id))
 		return render if render!=null else ExteriorArt.icon(id)
@@ -278,6 +283,8 @@ static func picture(id:String)->Texture2D:
 	if RecipeVariants.has(id):return RecipeVariants.picture(id)
 	if RawWaterCatalog.has(id):return RawWaterCatalog.picture(id)
 	if id==RawWaterCatalog.TIMBER_ID and RawWaterCatalog.timber_tier():return icon("Water")
+	if SolarLight.has(id):return SolarLight.picture()
+	if OilExtras.has(id):return OilExtras.picture(id)
 	if Exteriors.has(id):
 		var render:=exterior(Exteriors.cell(id))
 		return render if render!=null else ExteriorArt.icon(id)
@@ -289,6 +296,7 @@ static func picture(id:String)->Texture2D:
 	if HygieneCatalog.has(id):return HygieneCatalog.picture(id)
 	if Lights.has(id):return Lights.picture(id)
 	if LivestockPlots.is_plot(id):return plot_picture(id)
+	if PavedRoads.has(id):return picture(PavedRoads.visual(id))
 	if id=="BLD-920001":return icon("Path")
 	if id=="BLD-000038":
 		return exterior(0) if ResourceLoader.exists(LEGACY_UI_DIR+"exteriors_00.webp","Texture2D") else v1_picture(id)
@@ -301,6 +309,8 @@ static func picture(id:String)->Texture2D:
 	return t
 
 static func category(d:Dictionary)->String:
+	if preload("res://game/scripts/city_forage_worksite_aliases.gd").matches(d):return "Food"
+	if LivestockPlots.PenAliases.matches(d):return "Food"
 	if StorageBuildings.LiquidReservoir.has(str(d.get("id",""))):return "Water"
 	if StorageBuildings.MineralHaul.has(str(d.get("id",""))):return "Roads"
 	if StorageBuildings.aux_has(str(d.get("id",""))):return "Stores"

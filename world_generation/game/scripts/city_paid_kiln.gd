@@ -2,10 +2,12 @@ extends RefCounted
 ## Three existing canonical hand-fired game recipes explicitly account for
 ## finite fuel, feedstock, loss, time and labor. No generic heat capability
 ## or new kiln engineering claim; other blocked routes remain.
+const Metallurgy=preload("res://game/scripts/city_paid_metallurgy.gd")
 const BLOCKER:="Process fuel and kiln operation are not yet simulated"
 const SPECS:={"BLD-000262":["ceramic_pipe","ceramic_pipe",6],"BLD-000282":["roof_tile","roof_tile",5]}
 
 static func accepts(definition:Dictionary,recipe:Dictionary,enabled:bool)->bool:
+	if Metallurgy.accepts(definition,recipe,enabled):return true
 	var id:=str(definition.get("id",""))
 	if not enabled or not SPECS.has(id) or definition.get("role")!="processing" or definition.get("operation_blockers",[])!=[BLOCKER]:return false
 	var spec:Array=SPECS[id]

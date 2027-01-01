@@ -26,7 +26,7 @@ static func quote(session,request:Dictionary,day:int)->Dictionary:
 	if not offset.is_finite():return _fail("Invalid route endpoint.")
 	var along:float=offset.x if axis_east else offset.y
 	var cross:float=offset.y if axis_east else offset.x
-	var maximum:=MAX_ROAD_SEGMENTS if id==Routes.ROAD_ID else MAX_PATH_SEGMENTS
+	var maximum:=MAX_ROAD_SEGMENTS if Routes.is_road(id) else MAX_PATH_SEGMENTS
 	if absf(cross)>minf(MAX_ENDPOINT_OFFSET_M,length*2.0):return _fail("Move the end closer to the selected straight cardinal direction; no diagonal or bent run.")
 	if absf(along)<length*.5:return _fail("Move at least one segment towards the desired endpoint.")
 	if absf(along)>length*(float(maximum)-.5):return _fail("Route exceeds the %d-segment cap; choose a nearer end."%maximum)
